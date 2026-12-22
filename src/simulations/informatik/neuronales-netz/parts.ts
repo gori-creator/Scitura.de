@@ -85,7 +85,6 @@ export function setLegend(v: View, set: PointSet, x: number, y: number): number 
   return cx - x;
 }
 
-
 /* ------------------------------------------------------------------ */
 /* Netzbild                                                             */
 /* ------------------------------------------------------------------ */
@@ -95,10 +94,10 @@ export interface NetLook {
   values?: readonly (readonly number[])[];
   /** Gewähltes Neuron: Schicht (0 = erste versteckte) und Nummer. */
   selected?: readonly [number, number] | null;
+  /** Nur diese Verbindung hervorheben: Schicht, Neuron, Eingang. */
+  edge?: readonly [number, number, number];
   tap?: boolean;
   hidden?: boolean;
-  /** Eingaben beschriften (sonst x₁, x₂). */
-  names?: readonly [string, string];
 }
 /** Name eines Neurons, z. B. „Neuron 2“, „Neuron 1.3“ oder „Ausgabe“. */
 export function neuronName(v: Tv, sizes: readonly number[], layer: number, j: number): string {
@@ -118,7 +117,8 @@ export function drawNet(v: View, r: Rect, sizes: readonly number[], net: Network
     for (let j = 0; j < sizes[k + 1]!; j++)
       for (let i = 0; i < sizes[k]!; i++) {
         const w = net ? net.w[k]![j]![i]! : 0;
-        const on = !sel || (sel[0] === k && sel[1] === j);
+        const { edge } = look;
+        const on = edge ? edge[0] === k && edge[1] === j && edge[2] === i : !sel || (sel[0] === k && sel[1] === j);
         const col = !net ? v.th.muted : w < 0 ? badColor(v) : okColor(v);
         g.save();
         g.strokeStyle = withAlpha(col, on ? 0.9 : 0.22);
@@ -313,7 +313,7 @@ export interface CurveLook {
   best?: number | null;
   mini?: boolean;
 }
-const TOP = 0.36;
+const TOP = 0.52;
 export function drawCurve(v: View, r: Rect, look: CurveLook): void {
   const g = v.g;
   const th = v.th;
@@ -337,13 +337,14 @@ export function drawCurve(v: View, r: Rect, look: CurveLook): void {
         g.fillRect(p.x + i * w, p.y, w, p.h);
       }
       text(v, v.fmt.num(s), p.x + (i + 0.5) * w, p.y + p.h + 14, { size: 11.5, align: 'center', weight: s === look.epoch ? 700 : 400, color: th.muted });
-      v.hit(`stop-${s}`, { x: p.x + i * w, y: p.y, w, h: p.h + 16 }, v.tr('epoch', { n: v.fmt.num(s) }));
+      // Schmal wären die Spalten zu eng für den Finger; dort gibt es eigene Knöpfe
+      if (!v.compact) v.hit(`stop-${s}`, { x: p.x + i * w, y: p.y, w, h: p.h + 16 }, v.tr('epoch', { n: v.fmt.num(s) }));
     });
   }
   g.strokeStyle = withAlpha(th.text, 0.14);
   g.lineWidth = 1;
   if (!m)
-    for (const e of [0, 0.1, 0.2, 0.3]) {
+    for (const e of [0, 0.2, 0.4]) {
       g.beginPath();
       g.moveTo(p.x, py(e));
       g.lineTo(p.x + p.w, py(e));

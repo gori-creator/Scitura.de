@@ -80,7 +80,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF3.3",
               title: L("Maschinelles Lernen mit neuronalen Netzen", "Machine learning with neural networks"),
               summary: L("Grundlegende Funktionsweise künstlicher neuronaler Netze an Anwendungsbeispielen beschreiben.", "Describing the basic working of artificial neural networks in application examples."),
-              simulations: ["kuenstliches-neuron"],
+              simulations: ["kuenstliches-neuron", "neuronales-netz"],
             },
           ],
         },
@@ -149,7 +149,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP4",
           title: L("Künstliche Intelligenz und maschinelles Lernen", "Artificial intelligence and machine learning"),
           summary: L("Überwachtes, unüberwachtes und bestärkendes Lernen an Beispielen, Einfluss der Trainingsdaten auf die Ergebnisse, gesellschaftliche Bedeutung.", "Supervised, unsupervised and reinforcement learning with examples, influence of training data on the results, societal significance."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
         },
         {
           code: "WP5",
@@ -221,7 +221,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen", "Qualification phase: artificial intelligence and machine learning"),
           summary: L("Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software.", "Types of machine learning, one classification and one clustering method, artificial neural networks (layers, weights, forward propagation, basic idea of backpropagation), evaluating AI models (bias, over- and underfitting, specificity, precision); in the advanced course also training and testing with software."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
         },
         {
           code: "Q5",

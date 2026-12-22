@@ -39,7 +39,8 @@ export function drawTrial(v: View, r: Rect, s: TrialState): void {
   const top = 54;
   const gap = 8;
   const w = (r.w - 16 - gap * (cols - 1)) / cols;
-  const h = Math.min(230, (r.h - bh - 16 - top - gap * (rows - 1)) / rows);
+  const tall = !v.compact && n <= 3;
+  const h = Math.min(tall ? 380 : 230, (r.h - bh - 16 - top - gap * (rows - 1)) / rows);
   s.courses.forEach((c, i) => drawCell(v, { x: 8 + (i % cols) * (w + gap), y: top + Math.floor(i / cols) * (h + gap), w, h }, s, c, i));
 }
 
@@ -57,15 +58,38 @@ function drawCell(v: View, r: Rect, s: TrialState, c: Course | null, i: number):
   const name = trialName(v, s.vary, i);
   text(v, name, r.x + 8, r.y + 17, { size: 13, weight: 700 });
   const net = c ? trainTo(c, TRIAL_EPOCHS) : null;
+  const score = (rows: PointSet['train']) => (s.hidden || !net ? '?' : `${hits(net, rows)}/${rows.length}`);
+  v.hit(`trial-${i}`, r, name);
+  // Hohe Kachel: Karte oben, Kurve und Zahlen darunter
+  if (r.h > r.w * 1.2) {
+    const side = r.w - 14;
+    drawMap(v, { x: r.x + 7, y: r.y + 26, w: side, h: side }, s.set, { rows: s.set.train, net: s.hidden ? null : net, mini: true });
+    const y = r.y + side + 34;
+    if (net) drawCurve(v, { x: r.x + 7, y, w: side * 0.5, h: r.y + r.h - y - 8 }, { train: c!.train, epoch: TRIAL_EPOCHS, end: TRIAL_EPOCHS, hidden: s.hidden, mini: true });
+    const x = r.x + 7 + side * 0.5 + 10;
+    text(v, v.tr('vErrShort'), x, y + 12, { size: 11.5, color: v.th.muted });
+    text(v, `${v.tr('vTrain')} ${score(s.set.train)}`, x, y + 36, { size: 12.5, weight: 600 });
+    text(v, `Test ${score(s.set.test)}`, x, y + 55, { size: 12.5, weight: 600 });
+    return;
+  }
+  // Schmale Kachel: Zahlen in zwei Zeilen unter der Karte
+  if (r.w < 200) {
+    const side = Math.min(r.h - 66, r.w * 0.58);
+    drawMap(v, { x: r.x + 7, y: r.y + 25, w: side, h: side }, s.set, { rows: s.set.train, net: s.hidden ? null : net, mini: true });
+    const cx = r.x + side + 14;
+    text(v, v.tr('vErrShort'), cx, r.y + 35, { size: 11, color: v.th.muted });
+    if (net) drawCurve(v, { x: cx, y: r.y + 40, w: r.x + r.w - 7 - cx, h: side - 15 }, { train: c!.train, epoch: TRIAL_EPOCHS, end: TRIAL_EPOCHS, hidden: s.hidden, mini: true });
+    text(v, `${v.tr('vTrain')} ${score(s.set.train)}`, r.x + 8, r.y + 25 + side + 16, { size: 12, weight: 600 });
+    text(v, `Test ${score(s.set.test)}`, r.x + 8, r.y + 25 + side + 32, { size: 12, weight: 600 });
+    return;
+  }
   const side = Math.min(r.h - 32, r.w * 0.56);
   const y = r.y + 25 + (r.h - 32 - side) / 2;
   drawMap(v, { x: r.x + 7, y, w: side, h: side }, s.set, { rows: s.set.train, net: s.hidden ? null : net, mini: true });
   const x = r.x + side + 15;
   const w = r.x + r.w - 8 - x;
-  text(v, v.tr(w < 80 ? 'vErrShort' : 'vErr'), x, y + 10, { size: 11, color: v.th.muted });
+  text(v, v.tr('vErr'), x, y + 10, { size: 11, color: v.th.muted });
   if (net) drawCurve(v, { x, y: y + 14, w, h: Math.max(24, side - 50) }, { train: c!.train, epoch: TRIAL_EPOCHS, end: TRIAL_EPOCHS, hidden: s.hidden, mini: true });
-  const score = (rows: PointSet['train']) => (s.hidden || !net ? '?' : `${hits(net, rows)}/${rows.length}`);
   text(v, `${v.tr('vTrain')} ${score(s.set.train)}`, x, y + side - 19, { size: 11.5, weight: 600 });
   text(v, `Test ${score(s.set.test)}`, x, y + side - 3, { size: 11.5, weight: 600 });
-  v.hit(`trial-${i}`, r, name);
 }

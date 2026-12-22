@@ -203,6 +203,14 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   keksVerbrannt: (p) => {
     cookie(3, 0.9)(p);
     oval(p, 80, 62, 46, 44, p.grey);
+    p.path([
+      [40, 50],
+      [58, 58],
+      [70, 50],
+      [84, 74],
+      [100, 66],
+      [122, 78],
+    ]);
     for (const x of [62, 80, 98])
       p.path([
         [x, 14],

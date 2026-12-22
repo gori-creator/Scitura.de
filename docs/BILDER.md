@@ -4672,6 +4672,27 @@ Steckbrief: `docs/informatik/steckbriefe/kuenstliches-neuron.md`. Ablage `src/as
 | `zaun` | `src/assets/sims/kuenstliches-neuron/zaun.webp` | 384 × 384 | Üben (Trenngerade) | gezeichneter Lattenzaun |
 | `treppenlicht` | `src/assets/sims/kuenstliches-neuron/zwei-lichtschalter.webp` | 384 × 384 | Üben (XOR) | zwei gezeichnete Schalter |
 
+### Neuronales Netz trainieren (neuronales-netz)
+
+Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets/sims/neuronales-netz/`. Ein Foto ist aus einer anderen Simulation übernommen (Prompt dort), 13 noch nicht geliefert (Runde 37 Nr. 1–13); Titelbild Runde 37 Nr. 14, bis dahin `thumb.svg`. Netze, Karten und Kurven sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 37.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `stoppuhr` | `src/assets/sims/neuronales-netz/stoppuhr.webp` (aus `messunsicherheit/stoppuhr.webp`) | 384 × 448 | Üben (Epoche) | gezeichnetes Motiv |
+| `tomateReif` | `src/assets/sims/neuronales-netz/tomate-reif.webp` | 384 × 384 | Vorwärtsrechnen, Training (Tomaten) | gezeichnete rote Tomate |
+| `tomateGruen` | `src/assets/sims/neuronales-netz/tomate-gruen.webp` | 384 × 384 | Vorwärtsrechnen, Training (Tomaten) | gezeichnete grüne Tomate |
+| `keks` | `src/assets/sims/neuronales-netz/keks.webp` | 384 × 384 | Vorwärtsrechnen, Training, Überanpassung (Kekse) | gezeichneter heller Keks |
+| `keksVerbrannt` | `src/assets/sims/neuronales-netz/keks-verbrannt.webp` | 384 × 384 | Vorwärtsrechnen, Training (Kekse) | gezeichneter dunkler Keks mit Rauch |
+| `sockenGleich` | `src/assets/sims/neuronales-netz/socken-gleich.webp` | 384 × 384 | Vorwärtsrechnen, Training (Sockenpaar) | zwei gezeichnete gleiche Socken |
+| `sockenVerschieden` | `src/assets/sims/neuronales-netz/socken-verschieden.webp` | 384 × 384 | Vorwärtsrechnen, Training (Sockenpaar) | zwei gezeichnete verschiedene Socken |
+| `wiese` | `src/assets/sims/neuronales-netz/wiese.webp` | 384 × 384 | Vorwärtsrechnen, Training (Flussufer) | gezeichnetes Grasstück |
+| `wasser` | `src/assets/sims/neuronales-netz/wasser.webp` | 384 × 384 | Vorwärtsrechnen, Training (Flussufer) | gezeichnete Wasserfläche mit Wellen |
+| `mischpult` | `src/assets/sims/neuronales-netz/mischpult.webp` | 384 × 384 | Üben (Was wird beim Training verändert?) | gezeichnetes Mischpult |
+| `tal` | `src/assets/sims/neuronales-netz/tal-mit-kugel.webp` | 384 × 384 | Ein Gewicht; Üben (Gradient Descent) | gezeichnetes Profil mit zwei Tälern und Kugel |
+| `heft` | `src/assets/sims/neuronales-netz/vokabelheft.webp` | 384 × 384 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | gezeichnetes aufgeschlagenes Heft |
+| `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
+| `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Grenze ohne versteckte Schicht) | gezeichneter Wanderstiefel |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

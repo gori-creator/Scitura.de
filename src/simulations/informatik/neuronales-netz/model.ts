@@ -115,7 +115,7 @@ export const showcase = (): Slice => makeSlice({ set: setOf('ufer'), n1: 2, n2: 
 export function makeSlice(c: Config, at: Slice['at'], epochs: number): Slice {
   return { net: cloneNetwork(trainTo(startCourse(c), epochs)), rows: scaleRows(c.set.train), at };
 }
-const withWeight = (s: Slice, w: number): Network => {
+export const withWeight = (s: Slice, w: number): Network => {
   const n = cloneNetwork(s.net);
   n.w[s.at[0]]![s.at[1]]![s.at[2]] = w;
   return n;

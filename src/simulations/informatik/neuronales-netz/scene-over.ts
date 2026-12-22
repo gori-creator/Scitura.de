@@ -1,9 +1,9 @@
 /** Ansicht „Überanpassung“: kleines und großes Netz an fehlerhaften Daten, Trainings- und Testfehler. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { networkSize } from '../../../sim-core/info';
-import { text, type View } from './common';
+import { chip, text, type View } from './common';
 import { FLIPPED, NOISY } from './data';
-import { bestEpoch, hits, netName, sizesOf, trainTo, type Course } from './model';
+import { bestEpoch, hits, MAX_EPOCH, netName, sizesOf, STOPS, trainTo, type Course } from './model';
 import { banner, drawCurve, drawMap, setLegend, titleRow, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
 
@@ -45,7 +45,7 @@ export function drawOver(v: View, r: Rect, s: OverState): void {
     const sizes = sizesOf(q.c.config.n1, q.c.config.n2);
     return { c: q.c, net: trainTo(q.c, s.epoch), name: v.tr(q.key, { s: netName(sizes), n: networkSize(sizes) }) };
   });
-  const curve = (c: Course) => ({ train: c.train, test: c.test, epoch: s.epoch, end: 1000, stops: true, hidden: s.hidden, best: s.epoch && !s.hidden ? bestEpoch(c, s.epoch) : null });
+  const curve = (c: Course) => ({ train: c.train, test: c.test, epoch: s.epoch, end: MAX_EPOCH, stops: true, hidden: s.hidden, best: s.epoch && !s.hidden ? bestEpoch(c, s.epoch) : null });
   const score = (q: (typeof cols)[number]) => (s.hidden ? '?' : v.tr('oScore', { k: hits(q.net, NOISY.train), n: NOISY.train.length, m: hits(q.net, NOISY.test), t: NOISY.test.length }));
   if (!v.compact) {
     const w = (r.w - 32) / 2;
@@ -59,12 +59,18 @@ export function drawOver(v: View, r: Rect, s: OverState): void {
       score(q)
         .split(' · ')
         .forEach((t, k) => text(v, t, tx, 108 + k * 19, { size: 13.5, weight: 700 }));
-      drawTile(v, { x: tx, y: 142, w: w - side - 12, h: side + 78 - 142 }, i ? 'heft' : 'keks', v.tr(i ? 'oNoteBig' : 'oNoteSmall'));
+      drawTile(v, { x: tx, y: 142, w: w - side - 12, h: side + 78 - 142 }, i ? 'heft' : 'keks', s.hidden || s.epoch < 300 ? '' : v.tr(i ? 'oNoteBig' : 'oNoteSmall'));
       drawCurve(v, { x, y: 276, w, h: bottom - 276 }, curve(q.c));
     });
     return;
   }
-  const h = (bottom - 54) / 2;
+  const h = (bottom - 54 - 52) / 2;
+  const cw = (r.w - 16 - 5 * (STOPS.length - 1)) / STOPS.length;
+  STOPS.forEach((e, i) => {
+    const box: Rect = { x: 8 + i * (cw + 5), y: bottom - 47, w: cw, h: 47 };
+    chip(v, box, v.fmt.num(e), { active: e === s.epoch });
+    v.hit(`stop-${e}`, box, v.tr('epoch', { n: v.fmt.num(e) }));
+  });
   cols.forEach((q, i) => {
     const y = 54 + i * h;
     text(v, q.name, 8, y + 12, { size: 13, weight: 700 });

@@ -1,5 +1,77 @@
 # Bilder-Wunschliste
 
+## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Netze, Karten und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die beiden Gruppen der Daten und Vergleiche aus dem Alltag. Ein Foto ist schon da und aus einer anderen Simulation übernommen (Stoppuhr). Die zwei Tomaten sind dieselben wie in Runde 36: **nicht neu erzeugen, nur zusätzlich in den Ordner `neuronales-netz` legen.** Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Paare in einem Lauf erzeugen:** 3 und 4 (Kekse), 5 und 6 (Socken), 7 und 8 (Wiese und Wasser).
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tomate-reif.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 2 | `tomate-gruen.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 3 | `keks.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 4 | `keks-verbrannt.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 5 | `socken-gleich.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 6 | `socken-verschieden.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 7 | `wiese.webp` | 384 × 384 | transparent | neuronales-netz | mittel | offen |
+| 8 | `wasser.webp` | 384 × 384 | transparent | neuronales-netz | mittel | offen |
+| 9 | `mischpult.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 10 | `tal-mit-kugel.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 11 | `vokabelheft.webp` | 384 × 384 | transparent | neuronales-netz | hoch | offen |
+| 12 | `zahnraeder.webp` | 384 × 384 | transparent | neuronales-netz | mittel | offen |
+| 13 | `wanderstiefel.webp` | 384 × 384 | transparent | neuronales-netz | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete rote Tomate | Gruppe „reif“; dieselbe Datei wie Runde 37 Nr. 7 verwenden, nur ein zweites Mal ablegen. |
+| 2 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete grüne Tomate | Gruppe „unreif“; dieselbe Datei wie Runde 37 Nr. 8 verwenden. |
+| 3 | Vorwärtsrechnen, Training, Überanpassung (Kekse) | ca. 160 × 75 / – | gezeichneter heller Keks | Gruppe „gelungen“. |
+| 4 | Vorwärtsrechnen, Training (Kekse) | ca. 160 × 75 / – | gezeichneter dunkler Keks mit Rauch | Gruppe „misslungen“; gleiche Form und Größe wie der gelungene Keks. |
+| 5 | Vorwärtsrechnen, Training (Sockenpaar) | ca. 160 × 75 / – | zwei gezeichnete gleiche Socken | Gruppe „passt“. |
+| 6 | Vorwärtsrechnen, Training (Sockenpaar) | ca. 160 × 75 / – | zwei gezeichnete verschiedene Socken | Gruppe „passt nicht“; gleiche Lage wie beim passenden Paar. |
+| 7 | Vorwärtsrechnen, Training (Flussufer) | ca. 160 × 75 / – | gezeichnetes Grasstück | Gruppe „Wiese“. |
+| 8 | Vorwärtsrechnen, Training (Flussufer) | ca. 160 × 75 / – | gezeichnete Wasserfläche mit Wellen | Gruppe „Wasser“; gleiche Blockform wie die Wiese. |
+| 9 | Üben (Was wird beim Training verändert?) | ca. 270 × 206 / ca. 290 × 170 | gezeichnetes Mischpult | Viele Regler, die man ein wenig verstellt: Vergleich für Gewichte. |
+| 10 | Ein Gewicht; Üben (Gradient Descent) | ca. 250 × 80 / ca. 160 × 78 | gezeichnetes Profil mit zwei Tälern und Kugel | Bild für den Weg bergab; zeigt auch, dass es mehrere Täler gibt. |
+| 11 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | ca. 160 × 100 / – | gezeichnetes aufgeschlagenes Heft | Auswendig lernen statt verstehen: Vergleich für Überanpassung. |
+| 12 | Üben (Startgewichte, Backpropagation) | ca. 270 × 206 / ca. 290 × 170 | zwei gezeichnete Zahnräder | Eine Änderung wirkt durch alle Schichten weiter: Vergleich für die Kettenregel. |
+| 13 | Üben (Grenze ohne versteckte Schicht) | ca. 270 × 206 / ca. 290 × 170 | gezeichneter Wanderstiefel | Schritt für Schritt: Bild für das Vorgehen in kleinen Schritten. |
+
+### Prompts
+
+1. > Use the finished picture from round 36 no. 7 (ripe red tomato); do not generate a new one
+2. > Use the finished picture from round 36 no. 8 (unripe green tomato); do not generate a new one
+3. > A single perfectly baked round golden-brown chocolate chip cookie, seen from the front at a slightly raised angle
+4. > A single badly burnt round chocolate chip cookie, almost black with cracked surface, same shape, same size and same camera angle as a normal cookie
+5. > Two identical dark blue knitted socks lying side by side, both toes pointing to the right, seen from above
+6. > One dark blue knitted sock and one cream-white knitted sock lying side by side, both toes pointing to the right, seen from above
+7. > A square cut-out block of lush green meadow with grass and a few small white daisies, thin layer of soil visible at the front edge, seen at a slightly raised angle
+8. > A square cut-out block of clear blue river water with gentle ripples on the surface, same block shape and same camera angle as a square block of meadow
+9. > A small black audio mixing desk with several rows of round knobs and sliding faders in different positions, seen from the front at a raised angle, no symbols or scales on it
+10. > A smooth wooden toy track seen exactly from the side with two valleys, the right valley clearly deeper than the left one, one orange marble resting high on the left slope
+11. > An open school exercise book lying flat with a vertical line in the middle of each page and neat unreadable wavy pencil scribbles in two columns, a yellow pencil beside it, seen from a raised angle
+12. > Three interlocking metal gears of different sizes, one brass, one steel, one copper, seen from the front
+13. > A pair of sturdy brown leather hiking boots with red laces standing side by side, seen from the front at a slight angle, no logo
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `neuronales-netz` | two small glass spheres on the left, four larger translucent glass spheres in a column in the middle and one shining glass sphere on the right, all neighbouring columns connected by glowing cables of different thickness | offen |
+
 ## Runde 36 · Informatik: Bilder für `kuenstliches-neuron` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–35 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r36-<lauf>`.

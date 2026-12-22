@@ -635,7 +635,21 @@ export const informatik: Subject = {
         ]),
         topic('neuronale-netze', L('Neuronale Netze', 'Neural networks'), [
           // Nr. 17 in docs/INFORMATIK-PLAN.md
-          planned('neuronales-netz', L('Neuronales Netz trainieren', 'Training a neural network'), [7, 13]),
+          {
+            id: 'neuronales-netz',
+            status: 'ready',
+            slug: L('neuronales-netz', 'neural-network'),
+            title: L('Neuronales Netz trainieren', 'Training a neural network'),
+            summary: L(
+              'Ein kleines neuronales Netz Neuron für Neuron durchrechnen, live trainieren und zusehen, wie der Fehler sinkt. Neuronen, Schichten, Lernrate und Startgewichte in Versuchen vergleichen, Überanpassung mit Testdaten erkennen. Mit Gradient Descent und Aufgaben.',
+              'Calculate a small neural network neuron by neuron, train it live and watch the error fall. Compare neurons, layers, learning rate and starting weights in trials, recognise overfitting with test data. With gradient descent and tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['neuronales Netz', 'künstliche Intelligenz', 'KI', 'maschinelles Lernen', 'Training', 'Trainingsdaten', 'Testdaten', 'Fehler', 'Epoche', 'Lernrate', 'Gewicht', 'Bias', 'versteckte Schicht', 'Hyperparameter', 'Gradient Descent', 'Gradientenabstieg', 'Backpropagation', 'Überanpassung', 'Overfitting', 'Aktivierungsfunktion', 'Klassifikation'],
+              ['neural network', 'artificial intelligence', 'AI', 'machine learning', 'training', 'training data', 'test data', 'error', 'loss', 'epoch', 'learning rate', 'weight', 'bias', 'hidden layer', 'hyperparameter', 'gradient descent', 'backpropagation', 'overfitting', 'activation function', 'classification'],
+            ),
+          },
         ]),
         topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
           // Nr. 68 in docs/INFORMATIK-PLAN.md

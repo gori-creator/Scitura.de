@@ -69,12 +69,20 @@ interface Fact {
 const WORDS: readonly Fact[] = [
   {
     q: txt('Wo steckt nach dem Training das „Gelernte“ in einem neuronalen Netz?', 'After training, where is what was “learned” stored in a neural network?'),
-    items: [txt('In den Zahlen für Gewichte und Bias.', 'In the numbers for weights and bias.'), txt('In einer Liste mit Wenn-dann-Regeln.', 'In a list of if-then rules.'), txt('In einem Text, den jemand geschrieben hat.', 'In a text that somebody wrote.')],
+    items: [
+      txt('In den Zahlen für Gewichte und Bias.', 'In the numbers for weights and bias.'),
+      txt('In einer Liste mit Wenn-dann-Regeln.', 'In a list of if-then rules.'),
+      txt('In einem Text, den jemand geschrieben hat.', 'In a text that somebody wrote.'),
+    ],
     why: txt('Training ändert nur Zahlen. Niemand schreibt auf, was ein einzelnes Neuron tun soll.', 'Training only changes numbers. Nobody writes down what a single neuron should do.'),
   },
   {
     q: txt('Wozu gibt es Testpunkte, die beim Training nicht vorkommen?', 'Why are there test points that are not used in training?'),
-    items: [txt('Sie zeigen, ob das Netz auch bei neuen Daten passt.', 'They show whether the network also fits new data.'), txt('Mit ihnen läuft das Training schneller.', 'They make training faster.'), txt('Sie ersetzen falsche Trainingspunkte.', 'They replace wrong training points.')],
+    items: [
+      txt('Sie zeigen, ob das Netz auch bei neuen Daten passt.', 'They show whether the network also fits new data.'),
+      txt('Mit ihnen läuft das Training schneller.', 'They make training faster.'),
+      txt('Sie ersetzen falsche Trainingspunkte.', 'They replace wrong training points.'),
+    ],
     why: txt('Bei den Trainingspunkten kann ein Netz gut sein, obwohl es sie nur nachbildet. Neue Daten decken das auf.', 'A network can do well on the training points although it only copies them. New data reveal that.'),
   },
   {
@@ -109,7 +117,10 @@ const DEEP: readonly Fact[] = [
       txt('Die beste Zahl der Schichten.', 'The best number of layers.'),
       txt('Die Reihenfolge der Trainingspunkte.', 'The order of the training points.'),
     ],
-    why: txt('Mit der Kettenregel nutzt jede Schicht Zwischenergebnisse der nächsten. Den Schritt selbst macht dann Gradient Descent.', 'With the chain rule each layer uses intermediate results of the next one. Gradient descent then takes the step.'),
+    why: txt(
+      'Mit der Kettenregel nutzt jede Schicht Zwischenergebnisse der nächsten. Den Schritt selbst macht dann Gradient Descent.',
+      'With the chain rule each layer uses intermediate results of the next one. Gradient descent then takes the step.',
+    ),
   },
   {
     q: txt('Ein Netz hat keine versteckte Schicht. Welche Grenze kann es ziehen?', 'A network has no hidden layer. Which border can it draw?'),
@@ -179,7 +190,11 @@ export function makeTask(n: number): NetTask {
       return {
         ...base,
         sizes,
-        question: both((l) => (l === 'de' ? `Ein Netz hat 2 Eingaben, ${sizes[1]} versteckte Neuronen und 1 Ausgabe-Neuron. Wie viele Verbindungen (Gewichte) hat es? Den Bias zählst du nicht mit.` : `A network has 2 inputs, ${sizes[1]} hidden neurons and 1 output neuron. How many connections (weights) does it have? Do not count the bias.`)),
+        question: both((l) =>
+          l === 'de'
+            ? `Ein Netz hat 2 Eingaben, ${sizes[1]} versteckte Neuronen und 1 Ausgabe-Neuron. Wie viele Verbindungen (Gewichte) hat es? Den Bias zählst du nicht mit.`
+            : `A network has 2 inputs, ${sizes[1]} hidden neurons and 1 output neuron. How many connections (weights) does it have? Do not count the bias.`,
+        ),
         answer: 3 * sizes[1]!,
         solution: both(() => `2 · ${sizes[1]} + ${sizes[1]} · 1 = ${3 * sizes[1]!}`),
       };
@@ -193,7 +208,11 @@ export function makeTask(n: number): NetTask {
       return {
         ...base,
         curves: order.map((i) => rateCurves()[i]!),
-        question: both((l) => (l === 'de' ? `Dreimal dasselbe Netz, nur die Lernrate ist verschieden. Bei welcher Fehlerkurve ist sie ${RATE_WORDS[ask]!.de}?` : `The same network three times, only the learning rate differs. For which error curve is it ${RATE_WORDS[ask]!.en}?`)),
+        question: both((l) =>
+          l === 'de'
+            ? `Dreimal dasselbe Netz, nur die Lernrate ist verschieden. Bei welcher Fehlerkurve ist sie ${RATE_WORDS[ask]!.de}?`
+            : `The same network three times, only the learning rate differs. For which error curve is it ${RATE_WORDS[ask]!.en}?`,
+        ),
         options: ['A', 'B', 'C'].map((c) => txt(c, c)),
         answer: k,
         solution: both((l) => `${'ABC'[k]}. ${RATE_WHY[ask]![l]}`),
@@ -221,10 +240,15 @@ export function makeTask(n: number): NetTask {
       return {
         ...base,
         question: both((l) =>
-          l === 'de' ? `Gradient Descent: Ein Gewicht ist ${num(w).de}, die Steigung des Fehlers dort ${num(slope).de}, die Lernrate ${num(rate).de}. Wie groß ist das neue Gewicht?` : `Gradient descent: a weight is ${num(w).en}, the slope of the error there is ${num(slope).en}, the learning rate ${num(rate).en}. What is the new weight?`,
+          l === 'de'
+            ? `Gradient Descent: Ein Gewicht ist ${num(w).de}, die Steigung des Fehlers dort ${num(slope).de}, die Lernrate ${num(rate).de}. Wie groß ist das neue Gewicht?`
+            : `Gradient descent: a weight is ${num(w).en}, the slope of the error there is ${num(slope).en}, the learning rate ${num(rate).en}. What is the new weight?`,
         ),
         answer: next,
-        solution: both((l) => `${num(w)[l]} − ${num(rate)[l]} · ${inTerm(slope, l)} = ${num(next)[l]}. ${l === 'de' ? (slope > 0 ? 'Positive Steigung: Das Gewicht wird kleiner.' : 'Negative Steigung: Das Gewicht wird größer.') : slope > 0 ? 'Positive slope: the weight becomes smaller.' : 'Negative slope: the weight becomes larger.'}`),
+        solution: both(
+          (l) =>
+            `${num(w)[l]} − ${num(rate)[l]} · ${inTerm(slope, l)} = ${num(next)[l]}. ${l === 'de' ? (slope > 0 ? 'Positive Steigung: Das Gewicht wird kleiner.' : 'Negative Steigung: Das Gewicht wird größer.') : slope > 0 ? 'Positive slope: the weight becomes smaller.' : 'Negative slope: the weight becomes larger.'}`,
+        ),
       };
     }
     case 8: {
@@ -271,19 +295,25 @@ export function makeTask(n: number): NetTask {
         table: { heads: [txt('Epoche', 'epoch'), txt('Trainingsfehler', 'training error'), txt('Testfehler', 'test error')], rows },
         question: txt('Nach welcher Epoche passt dieses Netz am besten zu neuen Daten?', 'After which epoch does this network fit new data best?'),
         answer: epochs[low]!,
-        solution: both((l) => (l === 'de' ? `Nach Epoche ${epochs[low]}: Dort ist der Testfehler am kleinsten. Danach sinkt nur noch der Trainingsfehler.` : `After epoch ${epochs[low]}: there the test error is smallest. After that only the training error keeps falling.`)),
+        solution: both((l) =>
+          l === 'de'
+            ? `Nach Epoche ${epochs[low]}: Dort ist der Testfehler am kleinsten. Danach sinkt nur noch der Trainingsfehler.`
+            : `After epoch ${epochs[low]}: there the test error is smallest. After that only the training error keeps falling.`,
+        ),
       };
     }
     case 11:
       return fact(DEEP[round % DEEP.length]!);
     default: {
-      const model = ([
-        [4, 2],
-        [3, 3],
-        [5, 2],
-        [2, 4],
-      ] as const)[round % 4]!;
-      const sizes = sizesOf(...model);
+      const model = (
+        [
+          [4, 2],
+          [3, 3],
+          [5, 2],
+          [2, 4],
+        ] as const
+      )[round % 4]!;
+      const sizes = sizesOf(model[0], model[1]);
       const size = networkSize(sizes);
       const neurons = model[0] + model[1];
       return {

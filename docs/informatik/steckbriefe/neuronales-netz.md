@@ -59,4 +59,4 @@ Neu: `src/sim-core/info/learn/network.ts` (Vorwärtsrechnen, Fehler, Backpropaga
 
 ## Bilder
 
-Runde 37 in `docs/BILDER-WUNSCHLISTE.md`.
+Ein Foto aus einer anderen Simulation übernommen (Stoppuhr), 13 neue (davon zwei Tomaten aus Runde 36) und das Titelbild bestellt: Runde 37 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

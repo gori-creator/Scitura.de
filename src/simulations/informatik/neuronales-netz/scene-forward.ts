@@ -1,7 +1,7 @@
 /** Ansicht „Vorwärtsrechnen“: Eine Stelle wählen und jedes Neuron nachrechnen. */
 import type { Rect } from '../../../sim-core';
 import { forwardNetwork, type HiddenKind, type Network } from '../../../sim-core/info';
-import { heading, paragraph, text, type View } from './common';
+import { heading, paragraph, text, wrap, type View } from './common';
 import { scale, type PointSet } from './data';
 import { netName, sub } from './model';
 import { badColor, banner, drawMap, drawNet, mainColor, neuronName, okColor, panel, setLegend, titleRow, type Message, type Tv } from './parts';
@@ -75,18 +75,24 @@ function drawWork(v: View, r: Rect, s: ForwardState): void {
   const cols = w.products.length > 2 ? 2 : 1;
   const per = Math.ceil(w.products.length / cols);
   const from = k ? 'a' : 'x';
-  const lh = 17;
+  const roomy = !v.compact && per <= 2;
+  const lh = roomy ? 24 : 17;
+  const big = roomy ? 1.5 : 0;
   w.products.forEach((p, i) => {
     const cx = x + Math.floor(i / per) * ((r.w - 16) / cols);
-    const cy = r.y + 34 + (i % per) * lh;
-    text(v, `w${sub(i + 1)}·${from}${sub(i + 1)}`, cx, cy, { size: 11.5, color: v.th.muted });
-    text(v, s.hidden ? `${p.split(' = ')[0]} = ?` : p, cx + 40, cy, { size: 12, weight: 600, color: p.startsWith('−') ? badColor(v) : okColor(v) });
+    const cy = r.y + (roomy ? 40 : 34) + (i % per) * lh;
+    // Schmal und zweispaltig ist kein Platz für die Namen der Gewichte
+    const names = !v.compact || cols === 1;
+    if (names) text(v, `w${sub(i + 1)}·${from}${sub(i + 1)}`, cx, cy, { size: 11.5 + big, color: v.th.muted });
+    text(v, s.hidden ? `${p.split(' = ')[0]} = ?` : p, cx + (names ? 40 + 3 * big : 0), cy, { size: 12 + big, weight: 600, color: s.hidden ? v.th.text : p.includes('= −') ? badColor(v) : okColor(v) });
   });
-  let y = r.y + 36 + per * lh;
+  let y = r.y + (roomy ? 42 : 36) + per * lh;
   const hide = s.hidden;
-  text(v, `${v.tr('bias')} ${v.fmt.num(w.bias, 2)}`, x, y, { size: 12.5, weight: 600 });
-  text(v, `${v.tr('sum')} z = ${hide ? '?' : v.fmt.num(w.sum, 2)}`, x + (v.compact ? 100 : 130), y, { size: 12.5, weight: 700 });
-  y += 19;
-  text(v, `${v.tr('out')} = ${w.kind === 'relu' ? 'ReLU' : w.kind}(z) = ${hide ? '?' : v.fmt.num(w.out, 2)}`, x, y, { size: 13, weight: 700, color: mainColor(v) });
-  if (r.y + r.h - y > 24) paragraph(v, v.tr('fScale', { a: v.fmt.num(s.x[0], 2), b: v.fmt.num(scale(s.x)[0]!, 2) }), x, y + 5, r.w - 20, { size: 11.5, color: v.th.muted, maxLines: Math.max(1, Math.floor((r.y + r.h - y - 5) / 16)) });
+  text(v, `${v.tr('bias')} ${v.fmt.num(w.bias, 2)}`, x, y, { size: 12.5 + big, weight: 600 });
+  text(v, `${v.tr('sum')} z = ${hide ? '?' : v.fmt.num(w.sum, 2)}`, x + (v.compact ? 100 : 130), y, { size: 12.5 + big, weight: 700 });
+  y += roomy ? 25 : 19;
+  text(v, `${v.tr('out')} = ${w.kind === 'relu' ? 'ReLU' : w.kind}(z) ≈ ${hide ? '?' : v.fmt.num(w.out, 2)}`, x, y, { size: 13 + big, weight: 700, color: mainColor(v) });
+  const note = v.tr('fScale', { a: v.fmt.num(s.x[0], 2), b: v.fmt.num(scale(s.x)[0]!, 2) });
+  const room = Math.floor((r.y + r.h - y - 5) / 16);
+  if (room >= wrap(v, note, r.w - 20, 11.5).length) paragraph(v, note, x, y + 5 + 3 * big, r.w - 20, { size: 11.5, color: v.th.muted });
 }

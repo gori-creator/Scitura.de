@@ -1,7 +1,7 @@
 /** Ansicht „Ein Gewicht“: Fehler als Kurve über einem Gewicht, Gradient Descent Schritt für Schritt. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { heading, paragraph, text, type View } from './common';
-import { SLICE_RANGE, sliceError, sliceSlope, valleys, type Slice } from './model';
+import { SLICE_RANGE, sliceError, sliceSlope, valleys, withWeight, type Slice } from './model';
 import { badColor, banner, drawNet, mainColor, okColor, panel, titleRow, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
 
@@ -19,9 +19,11 @@ export function placeOf(s: WeightState): 'low' | 'high' | 'jump' | 'way' {
   const deep = v.reduce((a, b) => (sliceError(s.slice, b) < sliceError(s.slice, a) ? b : a));
   const step = Math.abs(s.rate * sliceSlope(s.slice, w));
   if (step < 0.03 && v.some((q) => Math.abs(q - w) < 0.15)) return Math.abs(deep - w) < 0.15 ? 'low' : 'high';
-  // Drei Schritte hintereinander mit wechselnder Richtung: Es springt hin und her
-  const d = s.path.slice(-4).map((q, i, a) => (i ? q - a[i - 1]! : 0)).slice(1);
-  return d.length === 3 && d.every((q, i) => Math.abs(q) > 0.1 && (!i || q > 0 !== d[i - 1]! > 0)) ? 'jump' : 'way';
+  // Große Schritte mit mehrfach wechselnder Richtung: Es springt hin und her
+  const d = s.path.slice(1).map((q, i) => q - s.path[i]!);
+  const recent = d.slice(-5);
+  const turns = recent.slice(1).filter((q, i) => q > 0 !== recent[i]! > 0).length;
+  return turns >= 2 && recent.every((q) => Math.abs(q) > 0.1) ? 'jump' : 'way';
 }
 export function weightMessage(v: Tv, s: WeightState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
@@ -35,6 +37,7 @@ export function weightMessage(v: Tv, s: WeightState): Message {
 export function drawWeight(v: View, r: Rect, s: WeightState): void {
   titleRow(v, v.tr('wTitle'), r.w, v.tr('wStep', { n: s.path.length - 1 }));
   const m = weightMessage(v, s);
+  const net = withWeight(s.slice, s.hidden ? s.path[0]! : s.path.at(-1)!);
   if (!v.compact) {
     const bh = banner(v, 8, r.h - 58, r.w - 16, m, 50);
     const bottom = r.h - bh - 16;
@@ -43,7 +46,7 @@ export function drawWeight(v: View, r: Rect, s: WeightState): void {
     const w = r.w - x - 8;
     drawSum(v, { x, y: 34, w, h: 170 }, s);
     heading(v, v.tr('wWhich'), x, 224);
-    drawNet(v, { x, y: 230, w, h: 84 }, s.slice.net.sizes, s.slice.net, { selected: [s.slice.at[0], s.slice.at[1]] });
+    drawNet(v, { x, y: 230, w, h: 84 }, s.slice.net.sizes, net, { edge: s.slice.at });
     drawTile(v, { x, y: 322, w, h: bottom - 322 }, 'tal', v.tr('wTile'));
     return;
   }
@@ -52,7 +55,7 @@ export function drawWeight(v: View, r: Rect, s: WeightState): void {
   drawSlice(v, { x: 4, y: 30, w: r.w - 8, h: bottom - 30 - 238 }, s);
   drawSum(v, { x: 8, y: bottom - 230, w: r.w - 16, h: 144 }, s);
   const half = (r.w - 24) / 2;
-  drawNet(v, { x: 8, y: bottom - 78, w: half, h: 76 }, s.slice.net.sizes, s.slice.net, { selected: [s.slice.at[0], s.slice.at[1]] });
+  drawNet(v, { x: 8, y: bottom - 78, w: half, h: 76 }, s.slice.net.sizes, net, { edge: s.slice.at });
   drawTile(v, { x: 16 + half, y: bottom - 78, w: half, h: 78 }, 'tal');
 }
 
