@@ -9,7 +9,7 @@ import { drawTile, type ImageKey } from './tiles';
 
 /** Bei den Wissensfragen wechselt das Bild mit dem Thema. */
 const WORD_TILES: readonly ImageKey[] = ['spiegel', 'matroschka', 'teller', 'teller'];
-const DEEP_TILES: readonly ImageKey[] = ['kaninchen', 'karussell', 'teller', 'hanoi'];
+const DEEP_TILES: readonly ImageKey[] = ['kaninchen', 'spieluhr', 'teller', 'hanoi'];
 /** Kachel zur Aufgabe (nur bei Aufgaben ohne eigene Zeichnung). */
 function tileOf(task: RecTask): ImageKey | undefined {
   const round = Math.floor((task.n - 1) / 12);

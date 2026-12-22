@@ -51,7 +51,8 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
     if (!firsts.has(n.label)) first.add(n.id);
     firsts.add(n.label);
   }
-  const treeH = wide ? 268 : 264;
+  const long = s.memo && s.program.id === 'wege';
+  const treeH = wide ? (long ? 190 : 224) : long ? 244 : 264;
   const box: Rect = { x: 8, y: 34, w: r.w - 16, h: treeH };
   const shown = new Set(seen.map((n) => n.id));
   const boxes = drawCallTree(v.g, v.th, box, s.trace.nodes, layoutTree(s.trace.nodes), (id) => {
@@ -121,7 +122,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
 
 /** Wie stark wächst die Zahl der Aufrufe von fib(n)? */
 function drawGrowth(v: View, r: Rect, s: TreeState): void {
-  const cols = [10, 20, 40];
+  const cols = [10, 20, 30];
   const x = (i: number) => r.x + 62 + ((r.w - 62) * (i + 1)) / cols.length;
   text(v, 'fib(n)', r.x, r.y + 12, { size: 12, mono: true, color: v.th.muted });
   cols.forEach((n, i) => text(v, `n = ${n}`, x(i), r.y + 12, { size: 12, align: 'right', color: v.th.muted }));

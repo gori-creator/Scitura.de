@@ -163,6 +163,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.3",
           title: L("Q1 Rekursion", "Q1 Recursion"),
           summary: L("Rekursive Grafiken und Funktionen, „teile und herrsche“, Abbruchbedingung, Parameterübergabe, einfache und mehrfache Rekursion, Vergleich mit Iteration; erhöhtes Niveau: Backtracking.", "Recursive graphics and functions, divide and conquer, termination condition, parameter passing, single and multiple recursion, comparison with iteration; advanced level: backtracking."),
+          simulations: ["rekursion"],
         },
         {
           code: "Q1.4",

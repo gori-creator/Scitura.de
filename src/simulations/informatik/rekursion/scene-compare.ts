@@ -41,7 +41,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     { label: v.tr('cMost'), value: q(Math.max(...heights.slice(0, at + 1))), color: deepColor(v) },
   ];
   const loopItems = [
-    { label: v.tr('cPasses'), value: q(passes), color: mainColor(v) },
+    { label: v.tr(wide ? 'cPasses' : 'cPassesShort'), value: q(passes), color: mainColor(v) },
     { label: v.tr('cMost'), value: q(s.at ? 1 : 0), color: mainColor(v) },
   ];
   if (wide) {
@@ -53,19 +53,19 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     stats(v, { x: x2, y: 218, w, h: 50 }, loopItems);
     drawHeights(v, { x: 8, y: 276, w, h: bottom - 276 }, s, heights);
     drawRows(v, { x: x2, y: 276, w: w - 118, h: bottom - 276 }, s, passes);
-    drawTile(v, { x: r.w - 118, y: 280, w: 110, h: bottom - 280 }, 'karussell', v.tr('cTile'));
+    drawTile(v, { x: r.w - 118, y: 280, w: 110, h: bottom - 280 }, 'spieluhr', v.tr('cTile'));
     return;
   }
   const w = r.w - 16;
   let y = 30;
-  y += codeBox(v, { x: 8, y, w, maxH: 118 }, s.pair.recursive(s.n), 0, v.tr('cRec')) + 5;
+  y += codeBox(v, { x: 8, y, w, maxH: 116 }, s.pair.recursive(s.n), 0, v.tr('cRec')) + 5;
   stats(v, { x: 8, y, w, h: 46 }, recItems);
   y += 50;
   drawHeights(v, { x: 8, y, w, h: 100 }, s, heights);
   y += 104;
-  const h = codeBox(v, { x: 8, y, w, maxH: 134 }, s.pair.loop(s.n), 0, v.tr('cLoop'));
+  const h = codeBox(v, { x: 8, y, w, maxH: 146 }, s.pair.loop(s.n), 0, v.tr('cLoop'));
   y += h + 5;
-  const half = w * 0.42;
+  const half = w * 0.52;
   drawRows(v, { x: 8, y, w: w - half - 10, h: bottom - y }, s, passes);
   stats(v, { x: 8 + w - half, y, w: half, h: Math.min(60, bottom - y) }, loopItems);
 }
@@ -84,7 +84,8 @@ function drawHeights(v: View, r: Rect, s: CompareState, heights: readonly number
   g.save();
   g.lineWidth = 1;
   const every = top > 5 ? 2 : 1;
-  for (let k = 0; k <= top; k += every) {
+  // Verdeckt keine Zahlen an der Achse, sie würden die Höhe verraten
+  for (let k = 0; k <= (s.hidden ? 0 : top); k += every) {
     g.strokeStyle = withAlpha(v.th.text, k ? 0.13 : 0.5);
     g.beginPath();
     g.moveTo(p.x, py(k));
@@ -155,9 +156,13 @@ function drawRows(v: View, r: Rect, s: CompareState, passes: number): void {
   vars.forEach((name, i) => text(v, name, r.x + (i + 0.5) * cw, r.y + 29, { size: 12.5, mono: true, weight: 700, align: 'center' }));
   const room = Math.max(1, Math.floor((r.h - 36) / 18));
   const from = Math.max(0, passes - room + 1);
+  if (s.hidden) {
+    text(v, '?', r.x + r.w / 2, r.y + 54, { size: 18, weight: 700, align: 'center', color: v.th.muted });
+    return;
+  }
   for (let k = from; k <= passes; k++) {
     const y = r.y + 36 + (k - from) * 18;
     if (k === passes) panel(v, { x: r.x, y, w: r.w, h: 18 });
-    s.loop.rows[k]!.forEach((val, i) => text(v, s.hidden ? '?' : val, r.x + (i + 0.5) * cw, y + 13.5, { size: 12.5, mono: true, align: 'center', weight: k === passes ? 700 : 400 }));
+    s.loop.rows[k]!.forEach((val, i) => text(v, val, r.x + (i + 0.5) * cw, y + 13.5, { size: 12.5, mono: true, align: 'center', weight: k === passes ? 700 : 400 }));
   }
 }

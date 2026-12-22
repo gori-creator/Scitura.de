@@ -30,7 +30,7 @@ export function drawFigureScene(v: View, r: Rect, s: FigureState): void {
   const wide = !v.compact;
   titleRow(v, `${s.figure.label[v.lang]}`, r.w, v.tr('gDepth', { t: s.depth }));
   const bottom = footer(v, r, figureMessage(v, s));
-  const art: Rect = wide ? { x: 8, y: 34, w: 400, h: bottom - 34 } : { x: 8, y: 32, w: r.w - 16, h: 250 };
+  const art: Rect = wide ? { x: 8, y: 34, w: 400, h: bottom - 34 } : { x: 8, y: 32, w: r.w - 16, h: 232 };
   panel(v, art);
   if (s.hidden) text(v, '?', art.x + art.w / 2, art.y + art.h / 2, { size: 40, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
   else drawSegments(v, { x: art.x + 14, y: art.y + 14, w: art.w - 28, h: art.h - 28 }, s);
@@ -38,7 +38,7 @@ export function drawFigureScene(v: View, r: Rect, s: FigureState): void {
   if (wide) {
     const x = art.x + art.w + 14;
     const w = r.w - x - 8;
-    const h = codeBox(v, { x, y: 34, w, maxH: 240 }, source);
+    const h = codeBox(v, { x, y: 34, w, maxH: 276 }, source);
     const y = 34 + h + 8;
     drawTable(v, { x, y, w: 196, h: bottom - y }, s);
     const [key, cap] = TILES[s.figure.id]!;
@@ -46,31 +46,33 @@ export function drawFigureScene(v: View, r: Rect, s: FigureState): void {
     return;
   }
   const y = art.y + art.h + 8;
-  drawTable(v, { x: 8, y, w: r.w - 16, h: 92 }, s);
-  const cy = y + 98;
+  const cw = Math.min(196, r.w - 16 - 142);
+  codeBox(v, { x: 8, y, w: cw, maxH: bottom - y }, source);
+  const x = 8 + cw + 8;
+  drawTable(v, { x, y, w: r.w - 8 - x, h: 150 }, s);
   const [key] = TILES[s.figure.id]!;
-  codeBox(v, { x: 8, y: cy, w: r.w - 16 - 108, maxH: bottom - cy }, source);
-  drawTile(v, { x: r.w - 108, y: cy, w: 100, h: Math.min(110, bottom - cy) }, key);
+  drawTile(v, { x, y: y + 158, w: r.w - 8 - x, h: Math.min(116, bottom - y - 158) }, key);
 }
 
 /** Tiefe, Zahl der Strecken und Gesamtlänge für die letzten Tiefen. */
 function drawTable(v: View, r: Rect, s: FigureState): void {
   const rows = Math.max(2, Math.min(5, Math.floor((r.h - 34) / 18)));
   const from = Math.max(0, Math.min(s.depth - rows + 2, s.figure.maxDepth - rows + 1));
-  const cols = [r.x + 24, r.x + r.w * 0.58, r.x + r.w - 4];
+  const cols = v.compact ? [r.x + 17, r.x + r.w * 0.68, r.x + r.w] : [r.x + 24, r.x + r.w * 0.58, r.x + r.w - 4];
   text(v, v.tr('gColDepth'), cols[0]!, r.y + 12, { size: 12, weight: 600, align: 'center', color: v.th.muted });
   text(v, v.tr(s.figure.id === 'baum' ? 'gColBranches' : 'gColLines'), cols[1]!, r.y + 12, { size: 12, weight: 600, align: 'right', color: v.th.muted });
   text(v, v.tr('gColLength'), cols[2]!, r.y + 12, { size: 12, weight: 600, align: 'right', color: v.th.muted });
-  for (let k = 0; k < rows; k++) {
-    const t = from + k;
+  // Verdeckte Aufgabe: Anfang als Starthilfe und die gesuchte Tiefe
+  const list = Array.from({ length: rows }, (_, k) => (s.hidden ? (k === rows - 1 ? Math.max(k, s.depth) : k) : from + k));
+  for (const [k, t] of list.entries()) {
     const y = r.y + 31 + k * 18;
     const on = t === s.depth;
-    // Bei verdeckter Aufgabe bleiben die ersten beiden Zeilen als Starthilfe
+    // Die ersten beiden Zeilen bleiben sichtbar
     const known = !s.hidden || t < Math.min(2, s.depth);
     const o = { size: 13, weight: on ? 700 : 400, color: on ? mainColor(v) : v.th.text } as const;
-    text(v, `${on ? '▸ ' : ''}${t}`, cols[0]!, y, { ...o, align: 'center' });
+    text(v, `${on && !v.compact ? '▸ ' : ''}${t}`, cols[0]!, y, { ...o, align: 'center' });
     text(v, known ? v.fmt.num(lineCount(s.figure.id, t)) : '?', cols[1]!, y, { ...o, align: 'right' });
-    text(v, known ? `${v.fmt.num(relativeLength(s.figure.id, t, s.factor), 2)} · ℓ` : '?', cols[2]!, y, { ...o, align: 'right' });
+    text(v, known ? `${v.fmt.num(relativeLength(s.figure.id, t, s.factor), v.compact ? 1 : 2)} ℓ` : '?', cols[2]!, y, { ...o, align: 'right' });
   }
   const end = r.y + 31 + rows * 18;
   if (r.y + r.h - end > 12) paragraph(v, v.tr(s.figure.id === 'baum' ? 'gEllTree' : s.figure.id === 'koch' ? 'gEll' : 'gEllShape'), r.x, end - 8, r.w, { size: 12, color: v.th.muted, maxLines: 2 });

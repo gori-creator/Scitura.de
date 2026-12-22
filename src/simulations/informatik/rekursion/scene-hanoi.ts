@@ -51,12 +51,12 @@ export function drawHanoi(v: View, r: Rect, s: HanoiState): void {
   const min = minMoves(s.n);
   titleRow(v, `Tower of Hanoi${wide ? ` · ${v.tr('hDiscs', { n: s.n })}` : ''}`, r.w, s.self ? v.tr('hMoves', { k: s.at }) : s.hidden ? '' : v.tr('moveOf', { k: s.at, n: min }));
   const bottom = footer(v, r, hanoiMessage(v, s));
-  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: wide ? 236 : 188 };
+  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: s.self ? (wide ? 300 : 196) : wide ? 228 : 184 };
   drawTowers(v, towers, s);
   let y = towers.y + towers.h + 10;
   if (!s.self) {
-    drawRuler(v, { x: 8, y, w: towers.w, h: wide ? 92 : 70 }, s);
-    y += wide ? 100 : 78;
+    drawRuler(v, { x: 8, y, w: towers.w, h: wide ? 100 : 82 }, s);
+    y += wide ? 106 : 88;
   }
   if (wide) {
     const x = 462;
@@ -108,7 +108,7 @@ function drawTowers(v: View, r: Rect, s: HanoiState): void {
     g.fillStyle = withAlpha(v.th.text, 0.25);
     g.fill();
     if (s.self) {
-      const box: Rect = { x: r.x + p * colW + 3, y: r.y, w: colW - 6, h: r.h };
+      const box: Rect = { x: r.x + p * colW + 3, y: r.y, w: colW - 6, h: r.h + 6 };
       if (s.picked === p || s.tip?.from === p || s.tip?.to === p) {
         roundRect(g, box.x, box.y, box.w, box.h, 10);
         g.strokeStyle = s.picked === p ? mainColor(v) : warmColor(v);
@@ -163,7 +163,7 @@ function drawTowers(v: View, r: Rect, s: HanoiState): void {
 function drawRuler(v: View, r: Rect, s: HanoiState): void {
   const g = v.g;
   const { moves } = s.plan;
-  const plot: Rect = { x: r.x, y: r.y + 18, w: r.w, h: r.h - 34 };
+  const plot: Rect = { x: r.x, y: r.y + 31, w: r.w, h: r.h - 47 };
   text(v, v.tr('hRuler'), r.x, r.y + 11, { size: 12, weight: 600, color: v.th.muted });
   if (s.hidden) {
     text(v, '?', plot.x + plot.w / 2, plot.y + plot.h / 2, { size: 20, weight: 700, align: 'center', base: 'middle', color: v.th.muted });

@@ -58,4 +58,4 @@ Neu: `src/sim-core/info/calls/` (Aufrufe eines Programms als Schritte, Stapel un
 
 ## Bilder
 
-Runde 38 in `docs/BILDER-WUNSCHLISTE.md`.
+Drei Fotos aus anderen Simulationen übernommen (Matroschka, Tellerstapel, Treppe), 12 neue und das Titelbild bestellt: Runde 38 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

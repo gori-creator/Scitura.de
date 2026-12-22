@@ -4693,6 +4693,28 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
 | `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
 
+### Rekursion (rekursion)
+
+Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/rekursion/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 38 Nr. 1–12); Titelbild Runde 38 Nr. 13, bis dahin `thumb.svg`. Stapel, Bäume, Türme und Grafiken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 38.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/rekursion/matroschka.webp` (aus `pseudocode-werkstatt/matroschka.webp`) | 384 × 384 | Aufrufstapel (Fakultät), Aufrufbaum (Kette), Üben (Funktion reparieren) | gezeichnetes Motiv |
+| `teller` | `src/assets/sims/rekursion/tellerstapel.webp` (aus `pseudocode-werkstatt/tellerstapel.webp`) | 384 × 384 | Aufrufstapel (Zweierpotenz), Üben (Stapel) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/rekursion/treppe.webp` (aus `roboter-programmieren/treppe.webp`) | 384 × 384 | Aufrufstapel (Summe) | gezeichnetes Motiv |
+| `spiegel` | `src/assets/sims/rekursion/spiegel-im-spiegel.webp` | 384 × 384 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | gezeichnete ineinander liegende Rahmen |
+| `domino` | `src/assets/sims/rekursion/dominosteine.webp` | 384 × 384 | Aufrufstapel (Quersumme) | gezeichnete kippende Steine |
+| `bumerang` | `src/assets/sims/rekursion/bumerang.webp` | 384 × 384 | Aufrufstapel (Ausgabe davor und danach) | gezeichneter Bumerang |
+| `notizen` | `src/assets/sims/rekursion/notizzettel.webp` | 384 × 384 | Aufrufbaum (mit Merken) | drei gezeichnete Zettel |
+| `kaninchen` | `src/assets/sims/rekursion/kaninchen.webp` | 384 × 384 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | zwei gezeichnete Kaninchen |
+| `gitter` | `src/assets/sims/rekursion/gehwegplatten.webp` | 384 × 384 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | gezeichnetes Plattengitter mit Weg |
+| `hanoi` | `src/assets/sims/rekursion/hanoi-holzspiel.webp` | 384 × 384 | Tower of Hanoi (selbst spielen); Üben | gezeichnetes Brett mit drei Stäben |
+| `farn` | `src/assets/sims/rekursion/farnwedel.webp` | 384 × 384 | Grafik (Koch-Kurve) | gezeichneter Farn |
+| `romanesco` | `src/assets/sims/rekursion/romanesco.webp` | 384 × 384 | Grafik (Sierpinski-Dreieck) | gezeichnete Röschen in Spiralen |
+| `eiskristall` | `src/assets/sims/rekursion/eiskristall.webp` | 384 × 384 | Grafik (Koch-Schneeflocke) | gezeichneter sechsstrahliger Stern |
+| `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
+| `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

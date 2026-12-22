@@ -59,7 +59,9 @@ export function footer(v: View, r: Rect, m: Message): number {
 }
 /** Programmtext mit hervorgehobener Zeile. Gibt die Höhe zurück. */
 export function codeBox(v: View, r: { x: number; y: number; w: number; maxH: number }, source: string, active = 0, title = ''): number {
-  const lines = source.split('\n');
+  let lines = source.split('\n');
+  // Wird es zu eng, entfällt die letzte Zeile mit dem ersten Aufruf (unter 11 px ist nichts lesbar)
+  if ((lines.length + (title ? 1.4 : 0)) * 16 + 18 > r.maxH && /^print\(/.test(lines[lines.length - 1]!)) lines = lines.slice(0, -2);
   const want = v.compact ? 12.5 : 14;
   const h = Math.min(r.maxH, (lines.length + (title ? 1.4 : 0)) * want * 1.45 + 18);
   drawCodePanel(v.g, v.th, { x: r.x, y: r.y, w: r.w, h, lines, active, title, size: want, numbers: !v.compact });

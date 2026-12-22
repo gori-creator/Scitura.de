@@ -20,7 +20,7 @@ export const IMAGES = {
   winterbaum: 'winterbaum.webp',
   dreiecke: 'dreieck-puzzle.webp',
   treppe: 'treppe.webp',
-  karussell: 'spieluhr.webp',
+  spieluhr: 'spieluhr.webp',
   gitter: 'gehwegplatten.webp',
 } as const;
 
@@ -276,7 +276,7 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     pts.push([146, 106]);
     p.path(pts, p.grey, true);
   },
-  karussell: (p) => {
+  spieluhr: (p) => {
     p.box(30, 66, 100, 42, 6, p.fill(3, 0.4));
     p.oval(80, 66, 50, 14, p.fill(3, 0.25));
     p.box(56, 40, 48, 20, 8, p.grey);

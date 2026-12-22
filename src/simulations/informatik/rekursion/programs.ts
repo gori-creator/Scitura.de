@@ -110,7 +110,8 @@ export const PROGRAMS: readonly Program[] = [
     needs: ['word'],
     faults: false,
     source: (x) => lines('def reverse(s, i):', '    if i == len(s):', '        return ""', '    return reverse(s, i + 1) + s[i]', '', `print(reverse("${x.word}", 0))`),
-    waits: ([s, i], next) => `${next} + "${String(s)[Number(i)] ?? ''}"`,
+    // Das ganze Wort steht schon links im Kasten, hier genügt s
+    waits: ([s, i], next) => `${next.replace(/^reverse\('[^']*'/, 'reverse(s')} + '${String(s)[Number(i)] ?? ''}'`,
   },
 ];
 export const programOf = (id: string): Program => PROGRAMS.find((p) => p.id === id) ?? PROGRAMS[0]!;
@@ -156,7 +157,8 @@ export const TREE_PROGRAMS: readonly TreeProgram[] = [
             '    if a == 0 or b == 0:',
             '        return 1',
             '    if memo[a][b] == -1:',
-            '        memo[a][b] = ways(a - 1, b) + ways(a, b - 1)',
+            '        left = ways(a - 1, b)',
+            '        memo[a][b] = left + ways(a, b - 1)',
             '    return memo[a][b]',
             '',
             `print(ways(${a}, ${b}))`,
@@ -291,7 +293,7 @@ export const PAIRS: readonly Pair[] = [
     recursive: (n) => programOf('fakt').source(input(n), 'ok'),
     loop: (n) => lines('def factorial(n):', '    result = 1', '    for i in range(1, n + 1):', '        result = result * i', '    return result', '', `print(factorial(${n}))`),
     vars: ['i', 'result'],
-    lesson: txt('Gleich viele Schritte, aber die Rekursion braucht einen wachsenden Stapel.', 'Equally many steps, but recursion needs a growing stack.'),
+    lesson: txt('Etwa gleich viel Arbeit, aber die Rekursion braucht einen wachsenden Stapel.', 'About the same amount of work, but recursion needs a growing stack.'),
   },
   {
     id: 'summe',

@@ -1,5 +1,72 @@
 # Bilder-Wunschliste
 
+## Runde 38 · Informatik: Bilder für `rekursion` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r38-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Stapel, Bäume, Türme und Grafiken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vorbilder aus Natur und Alltag. Drei Fotos sind schon da und aus anderen Simulationen übernommen (Matroschka, Tellerstapel, Treppe). Steckbrief: `docs/informatik/steckbriefe/rekursion.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spiegel-im-spiegel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 2 | `dominosteine.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 3 | `bumerang.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 4 | `notizzettel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 5 | `kaninchen.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 6 | `gehwegplatten.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+| 7 | `hanoi-holzspiel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 8 | `farnwedel.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 9 | `romanesco.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 10 | `eiskristall.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 11 | `winterbaum.webp` | 384 × 384 | transparent | rekursion | hoch | offen |
+| 12 | `spieluhr.webp` | 384 × 384 | transparent | rekursion | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | ca. 340 × 130 / – | gezeichnete ineinander liegende Rahmen | Das Bild enthält sich selbst: der bekannteste Vergleich für Rekursion. |
+| 2 | Aufrufstapel (Quersumme) | ca. 340 × 130 / – | gezeichnete kippende Steine | Ein Schritt löst den nächsten, kleineren aus. |
+| 3 | Aufrufstapel (Ausgabe davor und danach) | ca. 340 × 130 / – | gezeichneter Bumerang | Hinweg und Rückweg: erst los, dann in umgekehrter Reihenfolge zurück. |
+| 4 | Aufrufbaum (mit Merken) | ca. 100 × 80 / – | drei gezeichnete Zettel | Ergebnisse aufschreiben und nachsehen: Vergleich für Memoization. |
+| 5 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | ca. 100 × 80 / – | zwei gezeichnete Kaninchen | Fibonacci hat die Folge an sich vermehrenden Kaninchen beschrieben. |
+| 6 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | ca. 100 × 80 / – | gezeichnetes Plattengitter mit Weg | Felder, über die man nach rechts und oben gehen kann. |
+| 7 | Tower of Hanoi (selbst spielen); Üben | ca. 290 × 220 / ca. 330 × 150 | gezeichnetes Brett mit drei Stäben | Das echte Spiel zum Anfassen. |
+| 8 | Grafik (Koch-Kurve) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter Farn | Selbstähnlichkeit in der Natur: Jeder Seitenzweig sieht aus wie der ganze Wedel. |
+| 9 | Grafik (Sierpinski-Dreieck) | ca. 150 × 90 / ca. 140 × 116 | gezeichnete Röschen in Spiralen | Selbstähnliches Gemüse aus dem Alltag. |
+| 10 | Grafik (Koch-Schneeflocke) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter sechsstrahliger Stern | Verzweigungen an Verzweigungen, sechs gleiche Arme. |
+| 11 | Grafik (Baum) | ca. 150 × 90 / ca. 140 × 116 | gezeichneter verzweigter Baum | Vorbild der Grafik: Äste mit kleineren Ästen. |
+| 12 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | ca. 100 × 80 / – | gezeichnete Spieluhr mit Kurbel | Die Walze dreht immer dieselbe Runde: Vergleich für die Schleife. |
+
+### Prompts
+
+1. > A round table mirror with a plain wooden frame that reflects itself again and again in a second mirror opposite, so that the same frame appears smaller and smaller inside it, seen from the front, no person visible in the reflection
+2. > A row of seven blank wooden domino tiles, red and blue alternating, the first three on the left tipping over one after the other to the right, the others still upright, seen from the side, no dots on them
+3. > A plain wooden boomerang with two simple orange stripes, seen from above, no figures or ornaments
+4. > A small stack of square yellow, green and blue sticky notes with a few unreadable wavy pencil lines on the top one, a short pencil lying across it, seen from a raised angle
+5. > Two brown rabbits sitting side by side, one adult and one smaller young rabbit, both facing the viewer
+6. > A rectangular patch of paving made of 4 by 3 light grey square concrete slabs with narrow joints, seen exactly from above
+7. > A wooden Tower of Hanoi puzzle: a flat wooden base with exactly three upright pegs, five round wooden discs of clearly different sizes in different colours stacked on the left peg with the largest at the bottom, the other two pegs empty, seen from the front at a slightly raised angle
+8. > A single green fern frond standing upright, every side branch clearly repeating the shape of the whole frond, seen from the front
+9. > A whole head of green Romanesco broccoli with its spiral of small pointed cones made of smaller cones, seen from a raised angle
+10. > A single six-armed snow crystal with branches on every arm, macro photograph, pale blue ice clearly visible against any background, exactly six arms, seen from the front
+11. > A single bare deciduous tree in winter without leaves, the trunk splitting into two branches again and again down to fine twigs, dark brown, seen exactly from the side
+12. > A small wooden hand-cranked music box, lid open, with a brass cylinder with little pins and a steel comb visible, a small crank on the right side, seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `rekursion` | a large open red wooden nesting doll with a smaller green one standing inside it, inside that a still smaller blue one, and beside them a row of further dolls getting smaller and smaller towards the distance | offen |
+
 ## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.

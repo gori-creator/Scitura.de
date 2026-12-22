@@ -95,18 +95,18 @@ export function drawStack(v: View, r: Rect, s: StackState): void {
   if (wide) {
     y += paragraph(v, s.program.idea[v.lang], 8, y, lw, { size: 13.5, maxLines: 3 }) + 8;
     text(v, v.tr('output'), 8, y + 12, { size: 12.5, weight: 700, color: v.th.muted });
-    // Viele Zeilen in zwei Spalten
-    const rows = waveOut ? 5 : 1;
+    // Viele Zeilen in Spalten
+    const rows = waveOut ? 4 : 1;
     const oh = rows * 17 + 10;
     panel(v, { x: 70, y: y - 2, w: lw - 62, h: oh });
-    const shown = lines.slice(-rows * 3);
+    const shown = lines.slice(-rows * 4);
     if (!shown.length) text(v, s.hidden && step.printed ? '?' : '–', 80, y + 13, { size: 13, mono: true, color: v.th.muted });
-    shown.forEach((ln, i) => text(v, ln, 80 + Math.floor(i / rows) * 88, y + 13 + (i % rows) * 17, { size: 13, mono: true, weight: 700 }));
+    shown.forEach((ln, i) => text(v, ln, 80 + Math.floor(i / rows) * 66, y + 13 + (i % rows) * 17, { size: 13, mono: true, weight: 700 }));
     y += oh + 8;
     if (bottom - y > 70) drawTile(v, { x: 8, y, w: lw, h: bottom - y }, TILES[s.program.id]!);
   } else if (lines.length && waveOut) {
-    paragraph(v, `${v.tr('output')}: ${lines.slice(-8).join(', ')}`, 8, bottom - 34, lw, { size: 12.5, maxLines: 2 });
-    stackBox.h -= 40;
+    paragraph(v, `${v.tr('output')}: ${lines.join(', ')}`, 8, bottom - 50, lw, { size: 12.5, maxLines: 3 });
+    stackBox.h -= 58;
   }
   drawFrames(v, stackBox, s);
 }
