@@ -4605,6 +4605,33 @@ Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/ass
 | `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
 | `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
 
+### Transposition: die Skytale (transposition)
+
+Steckbrief: `docs/informatik/steckbriefe/transposition.md`. Ablage `src/assets/sims/transposition/`. Sechs neue Fotos (Runde 113 Nr. 1–6) stehen noch aus, dort steht die Ersatzgrafik; 14 Fotos sind aus anderen Simulationen übernommen. Stab, Band, Tabellen und Säulen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 113, bzw. beim Ursprungsbild.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `lederband` | `src/assets/sims/transposition/skytale-lederband.webp` | 512 × 384 | Skytale (Holz); Beispiele zur Skytale | Holzstab mit schräg gewickeltem Band |
+| `riemen` | `src/assets/sims/transposition/lederriemen.webp` | 512 × 384 | Skytale (Verschlüsseln); Üben | aufgerollter Riemen |
+| `geschenk` | `src/assets/sims/transposition/geschenkband.webp` | 512 × 384 | Zweimal verschlüsseln; Üben | Geschenk mit Schleife |
+| `stift` | `src/assets/sims/transposition/band-bleistift.webp` | 512 × 384 | Skytale mit Bleistift | Bleistift mit gewickeltem Band |
+| `rohr` | `src/assets/sims/transposition/messingrohr.webp` | 512 × 384 | Skytale aus Messing | Messingrohr mit Glanz |
+| `stuehle` | `src/assets/sims/transposition/stuhlreihen.webp` | 512 × 384 | Zeilen und Spalten; Üben | Stuhlreihen von oben |
+| `holz` | `src/assets/sims/transposition/holzstab.webp` (aus `einfacher-stromkreis/holzstab.webp`) | wie Original | Üben (Zeilenlänge) | Stab |
+| `karo` | `src/assets/sims/transposition/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | wie Original | Spalten (aufgefüllt); Üben | Karopapier |
+| `zaun` | `src/assets/sims/transposition/zaun-verzinkt.webp` (aus `korrosion/zaun-verzinkt.webp`) | wie Original | Gartenzaun; Knacken; Üben | Zaunlatten |
+| `puzzle` | `src/assets/sims/transposition/puzzle.webp` (aus `routing/puzzle.webp`) | wie Original | Knacken (Spalten) | vier Puzzleteile |
+| `karten` | `src/assets/sims/transposition/spielkarten.webp` (aus `suchen/spielkarten.webp`) | wie Original | Vergleich; Üben | vier Spielkarten |
+| `brief` | `src/assets/sims/transposition/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie Original | Zweimal verschlüsseln | Umschlag mit Siegel |
+| `umschlag` | `src/assets/sims/transposition/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | wie Original | Üben (Entschlüsseln) | Umschlag mit Marke |
+| `tafel` | `src/assets/sims/transposition/wachstafel.webp` (aus `caesar/wachstafel.webp`) | wie Original | Reserve: Üben | zwei Wachstafeln |
+| `schloss` | `src/assets/sims/transposition/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie Original | Üben (Zahl der Reihenfolgen) | Zahlenschloss |
+| `bund` | `src/assets/sims/transposition/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie Original | Knacken (Stabdicken) | Schlüsselring |
+| `lupe` | `src/assets/sims/transposition/lupe.webp` (aus `grammatiken/lupe.webp`) | wie Original | Vergleich; Üben (Knacken) | Lupe |
+| `perlen` | `src/assets/sims/transposition/perlenkette.webp` (aus `listen/perlenkette.webp`) | wie Original | Gartenzaun; Üben | Perlen an einer Schnur |
+| `steine` | `src/assets/sims/transposition/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie Original | Vergleich | vier Buchstabensteine |
+| `uhr` | `src/assets/sims/transposition/stoppuhr.webp` (aus `handlungsreisender/stoppuhr.webp`) | wie Original | Üben | Stoppuhr |
+
 ### Caesar-Verschlüsselung (caesar)
 
 Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos (Runde 29 Nr. 1–10): 8 eingebaut 22.12.2026, 2 noch offen (`lupe-geheimtext.webp`, `rechenzentrum.webp`), dort steht die Ersatzgrafik; Titelbild Runde 29 Nr. 11, eingebaut. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.

@@ -36,7 +36,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF1.2",
               title: L("Verschlüsselungsverfahren", "Encryption methods"),
               summary: L("Einfaches Transpositionsverfahren; Verschlüsselungsverfahren unter Sicherheitsaspekten vergleichen.", "A simple transposition cipher; comparing encryption methods with respect to security."),
-              simulations: ["caesar"],
+              simulations: ["transposition", "caesar"],
             },
           ],
         },

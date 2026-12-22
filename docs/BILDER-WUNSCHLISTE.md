@@ -1,5 +1,51 @@
 # Bilder-Wunschliste
 
+## Runde 113 · Informatik: Bilder für `transposition` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r113-<lauf>`.
+
+Stab, Band, Tabellen und Säulen zeichnet die Simulation selbst; die Fotos zeigen die Dinge dazu. 14 weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/transposition.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `skytale-lederband.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+| 2 | `lederriemen.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 3 | `geschenkband.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 4 | `band-bleistift.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+| 5 | `messingrohr.webp` | 512 × 384 | transparent | transposition | mittel | offen |
+| 6 | `stuhlreihen.webp` | 512 × 384 | transparent | transposition | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Skytale: Kachel unter bzw. neben dem Stab | ca. 200 × 150 / ca. 340 × 120 | Holzstab mit schräg gewickeltem Band |
+| 2 | Skytale: Kachel unter der Tabelle; Üben (Entschlüsseln) | ca. 200 × 150 / ca. 340 × 120 | aufgerollter Riemen |
+| 3 | Zweimal: Kachel; Üben (zweimal) | ca. 200 × 150 / ca. 340 × 120 | Geschenk mit Schleife |
+| 4 | Skytale mit „Bleistift“ | ca. 200 × 150 / ca. 340 × 120 | Bleistift mit gewickeltem Band |
+| 5 | Skytale mit „Messing“ | ca. 200 × 150 / ca. 340 × 120 | Messingrohr mit Glanz |
+| 6 | Zeilen und Spalten: Spalten wie Stuhlreihen | ca. 200 × 150 / ca. 340 × 120 | Stuhlreihen von oben |
+
+### Prompts
+
+1. > A round wooden stick about 30 centimetres long with a narrow leather strap wound tightly around it in a spiral, the strap blank, lying at a slight diagonal
+2. > A long narrow tan leather strap loosely rolled into a coil with one end unrolled, blank surface
+3. > A small wrapped gift box with a red ribbon tied into a bow and a loose spool of the same ribbon beside it
+4. > A yellow pencil with a narrow white paper strip wound around its middle in a tight spiral, the strip blank
+5. > A short polished brass tube lying at a slight diagonal with a narrow strip of parchment wound around it in a spiral, the strip blank
+6. > Three neat rows of four simple wooden school chairs seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `transposition` | a round wooden stick with a narrow leather strip wound around it in a spiral, the strip carrying a few small blank coloured squares along the stick, part of the strip unrolled onto the table | offen |
+
+
 ## Runde 53 · Informatik: Bilder für `objekte-klassen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–52 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r53-<lauf>`.

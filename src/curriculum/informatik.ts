@@ -856,7 +856,22 @@ export const informatik: Subject = {
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
-          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+          {
+            id: 'transposition',
+            status: 'ready',
+            slug: L('transposition-skytale', 'transposition-scytale'),
+            title: L('Transposition: die Skytale', 'Transposition: the scytale'),
+            summary: L(
+              'Text um einen Stab wickeln, Spalten nach einem Schlüsselwort vertauschen, mit dem Gartenzaun schreiben, Geheimtexte knacken und sehen, warum die Buchstabenhäufigkeit gleich bleibt. Mit Aufgaben.',
+              'Wrap text around a stick, rearrange columns by a keyword, write a rail fence, break ciphertexts and see why the letter frequencies stay the same. With tasks.',
+            ),
+            grades: [5, 11],
+            kmk: [],
+            keywords: L(
+              ['Transposition', 'Skytale', 'Spaltentransposition', 'Gartenzaun', 'Rail Fence', 'Verschlüsselung', 'Schlüsselwort', 'Klartext', 'Geheimtext', 'Buchstabenhäufigkeit', 'Substitution', 'Kryptologie', 'Geheimschrift', 'Anagramm'],
+              ['transposition', 'scytale', 'columnar transposition', 'rail fence', 'cipher', 'encryption', 'keyword', 'plaintext', 'ciphertext', 'letter frequency', 'substitution', 'cryptology', 'secret writing', 'anagram'],
+            ),
+          },
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md
