@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **259 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **251 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,9 +306,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (173)
+## Informatik (165)
 
-### Baden-Württemberg · Gymnasium (16)
+### Baden-Württemberg · Gymnasium (15)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -324,12 +324,11 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | BF1 | Basisfach: Bitebene | Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand. |
 | 11/12 | BF2 | Basisfach: Datenstrukturen | Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO). |
 | 11/12 | BF6 | Basisfach: Rekursion | Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke). |
-| 11/12 | BF7 | Basisfach: Rechner und Netze | Aufbau und Befehlszyklus einer Von-Neumann-Modellmaschine (Busse, Rechenwerk, Register, Steuerwerk, Speicher), Mikroprogramme für Assemblerbefehle in einer Simulationsumgebung. |
 | 11/12 | LF1 | Leistungsfach: Bitebene | Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung). |
 | 11/12 | LF2 | Leistungsfach: Datenstrukturen | Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek. |
 | 11/12 | LF6 | Leistungsfach: Rekursion | Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem). |
 
-### Bayern · Gymnasium (15)
+### Bayern · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -344,7 +343,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Inf12 2 | Listen (ca. 21 Std.) | Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste. |
 | 12 | Inf12 5 | Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.) | Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.). |
 | 12 | Inf12 6 | Informationssicherheit (ca. 6 Std.) | Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen. |
-| 13 | Inf13 2 | Funktionsweise eines Rechners (nur grundlegend in 13) (ca. 16 Std.) | Komponenten und von-Neumann-Architektur, Registermaschine, Assemblerprogramme mit einer Simulation. |
 | 13 | Inf13 3 | Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.) | Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP. |
 | 13 | Inf13 4 | Künstliche Intelligenz (ca. 18 Std.) | Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
@@ -395,11 +393,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | S3.3 | Künstliche Intelligenz und maschinelles Lernen (Themenfeld 3, Wahlmodul) | Überwachtes, unüberwachtes und Verstärkungslernen, Aktivierungsfunktionen, künstliche neuronale Netze (Trainieren, Testen, Gewichte variieren), Reflexion des Einsatzes, ethische Fragen (Diskriminierung durch Algorithmen); erhöhtes Niveau: Modellierung und Implementierung eines einschichtigen Netzes, Vergleich von Aktivierungsfunktionen. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
-### Hessen · Gymnasium (16)
+### Hessen · Gymnasium (14)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | T1.1 | Hardware und Rechnerarchitektur › Aufbau eines Computers | Historische Entwicklung, Bestandteile (Prozessor, Register, Arbeitsspeicher, Ein-/Ausgabe), EVA-Prinzip und von-Neumann-Architektur. |
 | 7–10 | T1.3 | Hardware und Rechnerarchitektur › Umweltbilanz analoger und digitaler Medien | Umweltwirkungen von Herstellung, Nutzung und Entsorgung, z. B. Papier im Vergleich zum Computer. |
 | 7–10 | T2.2 | Internet und HTML › Hypertext, HTML und CSS | Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien. |
 | 7–10 | T2.3 | Internet und HTML › Recht, Sicherheit und Gesellschaft | Datenschutz und Datensicherheit, Urheber- und Persönlichkeitsrecht, Chancen und Risiken der Internetnutzung und von Big Data, barrierefreie Internetseiten. |
@@ -413,10 +410,9 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.1 | Q3 Formale Sprachen und Grammatiken | Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie. |
 | 13 | Q3.3 | Q3 Kellerautomat | Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem. |
 | 13 | Q3.4 | Q3 Turingmaschine | Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem. |
-| 13 | Q3.5 | Q3 Registermaschine | Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (14)
+### Mecklenburg-Vorpommern · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -432,14 +428,12 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q3.1 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Entwicklung von Software | Konzepte der Objektorientierung, Vorgehensmodell, Qualitätskriterien (Robustheit, Wiederverwendbarkeit, Korrektheit, Effizienz). |
 | 11/12 | Q3.2 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Modellierung | Klassen, Attribute, Methoden, Konstruktoren, Datenkapselung, Klassen- und Sequenzdiagramme. |
 | 11/12 | Q3.3 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Programmierung | Klassen implementieren, Objekte erzeugen und verwalten (Listen), grafische Oberflächen anbinden; im Leistungskurs Polymorphie. |
-| 11/12 | Q4 | Rechnerarchitektur (ca. 6/10 Std.) | Von-Neumann-Rechner als Struktur- und Arbeitsmodell mit Befehlszyklus und von-Neumann-Flaschenhals, maschinennahe Programme in einer Simulation; im Leistungskurs Harvard-Architektur sowie Halbaddierer und Flip-Flop aus Logik-Gattern. |
 | 11/12 | Q6.2 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Formale Sprachen und Grammatiken (nur Leistungskurs) | Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat. |
 
-### Niedersachsen · Gymnasium (6)
+### Niedersachsen · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 5–10 | S2.1 | Aufbau von Computersystemen | Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle. |
 | 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
 | 12/13 | LF1.2 | Algorithmen und Datenstrukturen › Klassen und Objekte | Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen. |
 | 12/13 | LF2.2 | Informationen und Daten › Datenschutz | Chancen und Risiken der automatisierten Datenanalyse. |
@@ -463,7 +457,7 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | Q4 | Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen | Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software. |
 | 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (10)
+### Rheinland-Pfalz · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -473,12 +467,11 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
 | 9/10 | ISN.3 | Informatiksysteme und Netze › Schutz von Informatiksystemen und künstliche Neuronen | Authentifizierungsmethoden und Sicherheitsfunktionen; Schwellenwerte und Kantengewichte eines künstlichen Neurons nach einer vereinfachten Lernregel anpassen. |
 | 9/10 | ID.3 | Information und Daten › Daten, Codierung und maschinelles Lernen | Codierungen beschreiben und verwenden, Daten interpretieren, Einfluss der Daten auf Verfahren des maschinellen Lernens. |
-| 11–13 | LF2 | Leistungsfach: Aufbau und Funktionsweise eines Rechners | Assembler und Maschinensprache, Übersetzung und Interpretation, Komponenten eines Rechners, Befehlszyklus, Steuerwerk, Bewertung des Rechnerkonzepts, grundlegende Funktionen eines Betriebssystems. |
 | 11–13 | LF5 | Leistungsfach: Grenzen algorithmisch arbeitender Systeme | Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen. |
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (28)
+### Saarland · Gymnasium (27)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -501,7 +494,6 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | 9.2.2 | Künstliche Intelligenz: Maschinelles Lernen am Beispiel von Entscheidungsbäumen (ca. 45 %) › Chancen und Risiken | Beispiele aus dem Alltag (z. B. Empfehlungsdienste, autonomes Fahren) und ethische Leitlinien für maschinelles Lernen. |
 | 10 | 10.2.1 | Algorithmen und Programmierung: Informatisches Problemlösen (ca. 25 %) › Problemverständnis, Lösungsentwicklung, Aufwand und Bewertung | Abstrakte Darstellung von Probleminstanzen, optimale Lösung, Brute-Force-Ansatz, Heuristik (z. B. Greedy), Aufwandsvergleich; Beispiele wie Handlungsreisender, kürzeste Wege, Rucksack, Behälter- und Aufgabenplanung. |
 | 10 | 10.3.1 | Künstliche Intelligenz: Sprachmodelle (ca. 25 %) › Sprachmodelle: n-Gramm-Analyse und Textgenerierung | Regelbasierte Systeme und n-Gramm-Modelle, n-Gramm-Wahrscheinlichkeiten aus Textkörpern, Auswahl des Folgewortes mit Sampling-Strategien, Halluzination, Vergleich mit modernen LLMs. |
-| 11 | E1.1 | Grundbegriffe (5 Std.) › Aufbau und Funktionsweise von Informatiksystemen | Hardware (Zentraleinheit, Prozessor, Speicher, Ein- und Ausgabe), Software, Rechnerarchitektur und Von-Neumann-Prinzipien. |
 | 12 | H1 | Objektorientierte Modellierung/Programmierung (GK 25 %, LK 15 %) | Message-Passing-Modell, Klassen, Objekte, Konstruktoren, Methoden, UML; im Leistungskurs zusätzlich Vererbung und Polymorphie. |
 | 12 | H2 | Rekursion (10 %) | Rekursive Methoden, lineare und baumförmige Aufrufschemata, Fakultät und Fibonacci; im LK endständige Rekursion und Potenz (square-and-multiply). |
 | 12 | H4 | Dynamische Datenstrukturen: lineare Listen und binäre Bäume (GK 15 %, LK 10 %) | Binäre Bäume und Suchbäume mit Suchen, Einfügen, Löschen und Baumdurchläufen; im LK zusätzlich lineare Listen, Stack, Queue und strukturelle Induktion. |

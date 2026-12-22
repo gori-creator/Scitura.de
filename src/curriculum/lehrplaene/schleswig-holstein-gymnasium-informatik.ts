@@ -47,7 +47,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "von-neumann-rechner"],
         },
         {
           code: "I3",
@@ -101,7 +101,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK1",
           title: L("Betriebs- und Kommunikationssysteme: Speicher und Rechner", "Operating and communication systems: memory and computers"),
           summary: L("Binäre Repräsentation von Wahrheitswerten, Zahlen, Zeichen und Farbwerten, Ganz- und Fließkommazahlen, Hardwarekomponenten, Von-Neumann-Modell mit Steuer-, Rechen- und Speicherwerk und Fetch-Zyklus, Assemblerprogramme, Schaltnetze aus Gattern, Halb- und Volladdierer.", "Binary representation of truth values, numbers, characters and colour values, integers and floating-point numbers, hardware components, von Neumann model with control unit, ALU and memory and fetch cycle, assembler programs, circuits from gates, half and full adders."),
-          simulations: ["binaerzahlen", "pixelgrafik", "logikgatter"],
+          simulations: ["binaerzahlen", "pixelgrafik", "logikgatter", "von-neumann-rechner"],
         },
         {
           code: "BK2",

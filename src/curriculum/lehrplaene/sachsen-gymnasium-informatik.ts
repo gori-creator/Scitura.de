@@ -140,7 +140,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK1",
           title: L("Grundkurs LB 1: Technische Informatik (10 Ustd.)", "Basic course LA 1: technical computer science (10 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.", "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "GK2",
@@ -187,7 +187,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK1",
           title: L("Leistungskurs LB 1: Technische Informatik (18 Ustd.)", "Advanced course LA 1: technical computer science (18 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen, Simulation, Von-Neumann-Rechner, Entwicklungen der Rechnerarchitektur.", "Theoretical foundations of digital circuits, simulation, von Neumann computer, developments in computer architecture."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "LK2",

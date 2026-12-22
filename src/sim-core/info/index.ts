@@ -13,6 +13,8 @@
  * - `automaton`: endliche Automaten (Ausführen, Vergleich, kleinste Zustandszahl, Zustandsdiagramm, Editor)
  * - `crypto`: klassische Verschlüsselung (Text vorbereiten, Caesar, Substitution, Häufigkeiten, Chiffrierscheibe), Rechnen mit Resten und kleine Schlüsselpaare
  * - `net`: Webadressen zerlegen, IPv4-Adressen, schnellster Weg im Netz, Gerätesymbole
+ * - `sql`: kleine lesende SQL-Teilmenge mit Zwischenschritten und Relationenalgebra
+ * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
  */
 export * from './steps';
 export * from './bits';
@@ -26,3 +28,4 @@ export * from './automaton';
 export * from './crypto';
 export * from './net';
 export * from './sql';
+export * from './machine';

@@ -30,6 +30,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.1",
               title: L("Aufbau eines Computers", "Structure of a computer"),
               summary: L("Historische Entwicklung, Bestandteile (Prozessor, Register, Arbeitsspeicher, Ein-/Ausgabe), EVA-Prinzip und von-Neumann-Architektur.", "Historical development, components (processor, registers, main memory, input/output), the IPO principle and von Neumann architecture."),
+              simulations: ["von-neumann-rechner"],
             },
             {
               code: "T1.2",
@@ -233,6 +234,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.5",
           title: L("Q3 Registermaschine", "Q3 Register machine"),
           summary: L("Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit.", "Structure and function, instruction set with syntax and semantics, simple register machine programs (close to assembler), classifying problems (polynomial running time, asymptotic running time); advanced level: register machine computability."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Q4.1",

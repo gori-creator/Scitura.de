@@ -153,7 +153,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.3",
           title: L("Grundlagen der Digitalisierung (ca. 8 Std.)", "Fundamentals of digitalisation (approx. 8 h)"),
           summary: L("Von-Neumann-Modell mit Simulation maschinennaher Programmierung, binäre Signale (logische Verknüpfung von Bits, binäre Addition), Grenzen der Zahlendarstellung, Chancen und Risiken der Digitalisierung.", "Von Neumann model with a simulation of low-level programming, binary signals (logical operations on bits, binary addition), limits of number representation, opportunities and risks of digitalisation."),
-          simulations: ["binaerzahlen", "logikgatter"],
+          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner"],
         },
       ],
     },
@@ -226,6 +226,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Rechnerarchitektur (ca. 6/10 Std.)", "Computer architecture (approx. 6/10 h)"),
           summary: L("Von-Neumann-Rechner als Struktur- und Arbeitsmodell mit Befehlszyklus und von-Neumann-Flaschenhals, maschinennahe Programme in einer Simulation; im Leistungskurs Harvard-Architektur sowie Halbaddierer und Flip-Flop aus Logik-Gattern.", "Von Neumann computer as a structural and working model with instruction cycle and von Neumann bottleneck, low-level programs in a simulation; in the advanced course Harvard architecture as well as half adder and flip-flop built from logic gates."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Q5",

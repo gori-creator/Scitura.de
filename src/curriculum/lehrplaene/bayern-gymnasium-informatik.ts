@@ -188,7 +188,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 4",
           title: L("Funktionsweise eines Rechners (nur erhöht) (ca. 26 Std.)", "How a computer works (advanced level only) (approx. 26 h)"),
           summary: L("Komponenten und von-Neumann-Architektur, Zahlendarstellung (ganze Zahlen), logische Funktionen mit Transistorschaltungen, disjunktive Normalform, NAND-Universalität, Registermaschine und Assembler.", "Components and von Neumann architecture, number representation (integers), logic functions with transistor circuits, disjunctive normal form, NAND universality, register machine and assembly language."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "von-neumann-rechner"],
         },
         {
           code: "Inf12 5",
@@ -223,6 +223,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 2",
           title: L("Funktionsweise eines Rechners (nur grundlegend in 13) (ca. 16 Std.)", "How a computer works (basic level in grade 13 only) (approx. 16 h)"),
           summary: L("Komponenten und von-Neumann-Architektur, Registermaschine, Assemblerprogramme mit einer Simulation.", "Components and von Neumann architecture, register machine, assembly programs with a simulation."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "Inf13 3",

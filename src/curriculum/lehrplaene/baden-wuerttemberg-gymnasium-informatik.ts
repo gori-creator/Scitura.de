@@ -233,6 +233,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF7",
           title: L("Basisfach: Rechner und Netze", "Basic course: computers and networks"),
           summary: L("Aufbau und Befehlszyklus einer Von-Neumann-Modellmaschine (Busse, Rechenwerk, Register, Steuerwerk, Speicher), Mikroprogramme für Assemblerbefehle in einer Simulationsumgebung.", "Structure and instruction cycle of a von Neumann model machine (buses, ALU, registers, control unit, memory), micro-programs for assembler instructions in a simulation environment."),
+          simulations: ["von-neumann-rechner"],
         },
         {
           code: "BF8",
@@ -289,7 +290,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "routing"],
+          simulations: ["logikgatter", "routing", "von-neumann-rechner"],
         },
         {
           code: "LF8",

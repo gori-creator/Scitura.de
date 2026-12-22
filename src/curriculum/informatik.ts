@@ -355,7 +355,21 @@ export const informatik: Subject = {
         ]),
         topic('von-neumann', L('Von-Neumann-Rechner', 'Von Neumann computer'), [
           // Nr. 14 in docs/INFORMATIK-PLAN.md
-          planned('von-neumann-rechner', L('Von-Neumann-Rechner und Assembler', 'Von Neumann computer and assembly language'), [9, 13]),
+          {
+            id: 'von-neumann-rechner',
+            status: 'ready',
+            slug: L('von-neumann-rechner-assembler', 'von-neumann-computer-assembly'),
+            title: L('Von-Neumann-Rechner und Assembler', 'Von Neumann computer and assembly language'),
+            summary: L(
+              'Den Bauplan des Rechners antippen, einem Befehl beim Holen, Dekodieren und Ausführen über den Bus folgen, eigene Programme in Assembler schreiben und Schritt für Schritt ausführen, Speicherzellen als Befehl oder Zahl lesen und den Flaschenhals mit der Harvard-Architektur vergleichen. Mit Aufgaben.',
+              'Tap the plan of the computer, follow an instruction along the bus as it is fetched, decoded and executed, write your own assembly programs and run them step by step, read memory cells as an instruction or a number and compare the bottleneck with the Harvard architecture. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Von-Neumann-Rechner', 'Von-Neumann-Architektur', 'Assembler', 'Maschinensprache', 'Registermaschine', 'Befehlszyklus', 'Steuerwerk', 'Rechenwerk', 'Speicherwerk', 'Bus', 'Adressbus', 'Datenbus', 'Befehlszähler', 'Befehlsregister', 'Akkumulator', 'CPU', 'Prozessor', 'Arbeitsspeicher', 'Flaschenhals', 'Harvard-Architektur', 'Rechnerarchitektur', 'EVA-Prinzip'],
+              ['von Neumann computer', 'von Neumann architecture', 'assembly language', 'assembler', 'machine code', 'register machine', 'instruction cycle', 'fetch decode execute', 'control unit', 'arithmetic unit', 'ALU', 'memory', 'bus', 'address bus', 'data bus', 'program counter', 'instruction register', 'accumulator', 'CPU', 'processor', 'bottleneck', 'Harvard architecture', 'computer architecture'],
+            ),
+          },
         ]),
         topic('addierer', L('Addierer', 'Adders'), [
           // Nr. 38 in docs/INFORMATIK-PLAN.md

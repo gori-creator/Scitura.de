@@ -300,6 +300,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "E1.1",
               title: L("Aufbau und Funktionsweise von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Hardware (Zentraleinheit, Prozessor, Speicher, Ein- und Ausgabe), Software, Rechnerarchitektur und Von-Neumann-Prinzipien.", "Hardware (central unit, processor, memory, input and output), software, computer architecture and von Neumann principles."),
+              simulations: ["von-neumann-rechner"],
             },
             {
               code: "E1.2",
