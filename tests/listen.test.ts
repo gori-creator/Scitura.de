@@ -371,7 +371,7 @@ describe('Einbindung', () => {
 
 describe('Lernmaterial und eigene Zahlen', () => {
   it('Aufgabe zur Adresse: Anfang 1148, f[6] bei 1172', () => {
-    const m = memoryOf(values(8, 1), 1);
+    const m = memoryOf(values(8, 81), 1);
     expect([addressOf(m.field), addressOf(m.field + 6)]).toEqual([1148, 1172]);
   });
   it('meldet unbrauchbare eigene Zahlen', () => {
