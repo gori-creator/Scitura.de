@@ -58,3 +58,5 @@ Neu: `src/sim-core/info/net` (Webadresse zerlegen, IPv4 prüfen, schnellster Weg
 ## Bilder
 
 Runde 31 in `docs/BILDER-WUNSCHLISTE.md`: `laptop`, `heimrouter`, `netzrouter`, `server`, `telefonbuch`, `umschlag`, `briefkaesten`, `umleitung`, `stoppuhr`, `seekabel`, `strassenschild`. Netz, Nachrichten, Browserfenster und Tabellen bleiben gezeichnet.
+
+Am Handy (unter 560 Einheiten Breite) hat der Netzplan eine eigene Anordnung: Weg nach draußen oben, Router in der Mitte, Server unten.
