@@ -80,7 +80,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF3.3",
               title: L("Maschinelles Lernen mit neuronalen Netzen", "Machine learning with neural networks"),
               summary: L("Grundlegende Funktionsweise künstlicher neuronaler Netze an Anwendungsbeispielen beschreiben.", "Describing the basic working of artificial neural networks in application examples."),
-              simulations: ["kuenstliches-neuron", "neuronales-netz"],
+              simulations: ["kuenstliches-neuron"],
             },
           ],
         },

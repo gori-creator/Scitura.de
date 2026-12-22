@@ -34,8 +34,8 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
 |---|---|---|---|---|
-| 1 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete rote Tomate | Gruppe „reif“; dieselbe Datei wie Runde 37 Nr. 7 verwenden, nur ein zweites Mal ablegen. |
-| 2 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete grüne Tomate | Gruppe „unreif“; dieselbe Datei wie Runde 37 Nr. 8 verwenden. |
+| 1 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete rote Tomate | Gruppe „reif“; dieselbe Datei wie Runde 36 Nr. 7 verwenden, nur ein zweites Mal ablegen. |
+| 2 | Vorwärtsrechnen, Training (Tomaten) | ca. 160 × 75 / – | gezeichnete grüne Tomate | Gruppe „unreif“; dieselbe Datei wie Runde 36 Nr. 8 verwenden. |
 | 3 | Vorwärtsrechnen, Training, Überanpassung (Kekse) | ca. 160 × 75 / – | gezeichneter heller Keks | Gruppe „gelungen“. |
 | 4 | Vorwärtsrechnen, Training (Kekse) | ca. 160 × 75 / – | gezeichneter dunkler Keks mit Rauch | Gruppe „misslungen“; gleiche Form und Größe wie der gelungene Keks. |
 | 5 | Vorwärtsrechnen, Training (Sockenpaar) | ca. 160 × 75 / – | zwei gezeichnete gleiche Socken | Gruppe „passt“. |

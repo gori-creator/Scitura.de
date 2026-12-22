@@ -1,6 +1,6 @@
 # Neuronales Netz trainieren (neuronales-netz) – Schwerpunkt
 
-Klassenstufen: 7–13 · Länder: BY Inf11 4, Inf13 4; BE/BB in-3.3; HH M5, S3.3; NW IF3.3, WP4, Q4; SH AD2; SN LK10 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `neuronale-netze`, `klassifikation-daten`
+Klassenstufen: 7–13 · Länder: BY Inf11 4, Inf13 4; BE/BB in-3.3; HH M5, S3.3; NW WP4, Q4; SH AD2; SN LK10 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `neuronale-netze`, `klassifikation-daten`
 
 ## Lernziele
 
