@@ -25,7 +25,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.1",
           title: L("Aufbau von Netzwerken (Schwerpunkt Internet)", "Structure of networks (focus on the internet)"),
           summary: L("Bausteine und Aufbau von Netzwerken, Weg einer Nachricht durch das Internet, Adressen und Dienste; Basis, Vertiefung und Ergänzung steigern Tiefe und Abstraktion.", "Components and structure of networks, path of a message through the internet, addresses and services; basic, advanced and supplementary levels increase depth and abstraction."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "netzwerk-adressen"],
         },
         {
           code: "S1.2",
@@ -139,7 +139,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Grundlegende Codierungen wie Dualzahlen, ASCII und RGB; zentrale Komponenten eines Informatiksystems und dezentraler Aufbau des Internets mit Client, Server, Router und DNS, Kommunikationswege und Sicherheit.", "Basic codings such as binary numbers, ASCII and RGB; central components of a computer system and the decentralised structure of the internet with client, server, router and DNS, communication paths and security."),
-              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg"],
+              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg", "netzwerk-adressen"],
             },
           ],
         },
@@ -196,6 +196,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code).", "Data compression (run-length coding, Huffman coding) and a protocol for data transmission. Advanced level only: designing a compression method, lossless and lossy compression, error detection and correction (parity bit, (7,4) Hamming code)."),
+              simulations: ["netzwerk-adressen"],
             },
             {
               code: "LF2.4",

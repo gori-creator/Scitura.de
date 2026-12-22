@@ -67,7 +67,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.3",
           title: L("IMP Informatik: Rechner und Netze", "IMP computer science: computers and networks"),
           summary: L("Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links.", "Structure of a local network, unique addressing, packet-oriented transmission, protocols, name resolution (DNS), a local network with DNS and web server in a simulation environment, own web pages with links."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "netzwerk-adressen"],
         },
         {
           code: "8.4",
@@ -160,7 +160,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("IMP Informatik: Schaltnetze, Speicher und Netzwerke", "IMP computer science: circuits, memory and networks"),
           summary: L("Gatter AND, OR, NOT, NAND, NOR, XOR, Schaltnetze und Wahrheitstafeln, Halb- und Volladdierer bis Mehrbitaddierer, bistabile Bauteile (Latch, Flipflop), Subnetze, Routing und Namensauflösung in Simulationsumgebungen.", "Gates AND, OR, NOT, NAND, NOR, XOR, circuits and truth tables, half and full adders up to multi-bit adders, bistable components (latch, flip-flop), subnets, routing and name resolution in simulation environments."),
-          simulations: ["logikgatter", "addierer", "flipflop", "routing"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "netzwerk-adressen"],
         },
         {
           code: "10.3",
@@ -183,7 +183,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B10.1",
           title: L("Brückenkurs: Rechner und Netze (Klasse 10)", "Bridge course: computers and networks (grade 10)"),
           summary: L("Lokales Netz mit Komponenten, Adressierung, Namensauflösung per DNS, Netz mit Webserver in einer Simulationsumgebung, lokale und globale Adressen (Subnetzmaske), Routingszenario.", "Local network with components, addressing, name resolution via DNS, a network with web server in a simulation environment, local and global addresses (subnet mask), a routing scenario."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen"],
         },
         {
           code: "B10.2",
