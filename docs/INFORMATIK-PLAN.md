@@ -61,12 +61,27 @@ Themen, die in den meisten Ländern vorkommen und sich besonders gut simulieren 
 
 **Baut Sitzung I** (seit 22.12.2026).
 
+### Sortieren neu aufgeteilt (Projektleitung, 22.12.2026)
+
+Jeder Sortieralgorithmus bekommt eine **eigene Simulation**: `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort` (Nr. 6a–6c, 19, 19a; die frühere gemeinsame Nr. 19 `mergesort-quicksort` entfällt). Dazu bleibt **eine allgemeine Simulation** `sortieren` (Nr. 6, ID und Adresse unverändert) über Sortieralgorithmen insgesamt und ihren Vergleich.
+
+- **`sortieren` umbauen:** Selbst sortieren (Was heißt sortieren?); Wettlauf mit allen fünf Verfahren, frei wählbar und mit denselben Daten; Aufwand messen mit allen fünf Kurven; neu „Eigenschaften im Vergleich“ (günstigster, mittlerer, ungünstigster Fall, stabil, zusätzlicher Speicher) und „Welches Verfahren passt?“ mit Alltagsfällen; Üben zum Vergleichen. Die Ansicht „Schritt für Schritt“ bleibt kurz erhalten, damit geteilte Links weiter gehen, und verweist auf die einzelnen Simulationen.
+- **Einzelne Simulationen:** Jede geht bei ihrem Verfahren in die Tiefe (selbst ausführen, Programm Zeile für Zeile, eigene Eingaben, was dieses Verfahren besonders macht, typische Fehler, Üben) und wiederholt nicht den allgemeinen Vergleich. Alle verlinken untereinander und auf `sortieren`.
+- **Kern:** Die fünf Algorithmen stehen einmal in `src/sim-core/info/sort/` (reine Funktionen mit Schritten, Zählern und Programmzeile); `model.ts` von `sortieren` zieht dorthin um. Alle Simulationen lesen dieselben Schritte, damit Zahlen überall gleich sind. Bestehende Tests bleiben und werden erweitert.
+- **Reihenfolge:** Kern und `bubble-sort` in einem PR, danach `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort`, zum Schluss der Umbau von `sortieren` mit allen fünf Verfahren.
+- **Umfang:** Weil Algorithmus und Zeichnung im Kern liegen, zählt für die drei einfachen Verfahren die Tiefe (mindestens 4 Ansichten, 8 Aufgabenarten, eigene Bilder), nicht die Zeilenzahl.
+- **Bilder** je Verfahren von Anfang an (z. B. Spielkarten auf der Hand, Seifenblasen, zwei Kartenstapel); die vorhandenen Fotos aus `sortieren` mitbenutzen.
+
 Kern der Oberstufe in BY, MV, NI, SL, SN und ST; dazu Struktogramm (nutzt die Lehrsprache aus Nr. 3), Objektorientierung und Datenbankentwurf.
 
 | Nr. | ID | Titel | Prio | Klasse | Kurzbeschreibung | Ansichten | Themen | Länder-Lernbereiche (Länder) |
 |---|---|---|---|---|---|---|---|---|
 | 18 | `rekursion` | Rekursion | S | 10–13 | Aufrufe als Stapel und als Baum: Fakultät, Fibonacci (doppelte Arbeit sichtbar), ggT, Türme von Hanoi, rekursive Grafik (Baum, Koch-Kurve) mit Turtle; Vergleich mit Iteration. | Aufrufstapel; Aufrufbaum; Türme von Hanoi; Fraktale; Rekursion und Iteration | `rekursion` | BY Inf12 1; BW BF6, LF6; BE/BB 3.10; HB Q2, Q8; HH S1, S3.1; HE Q1.3; MV Q2.2; NI 12–13 LF1.1; NW Q2; RP LF4; SL H2; SH AD1, AD2; SN GK2, LK2; TH Q4.3 (15) |
-| 19 | `mergesort-quicksort` | Teile und herrsche: Mergesort und Quicksort | N | 11–13 | Zerlegen und Zusammenfügen als Baum; Pivot-Wahl bei Quicksort und schlechtester Fall; Vergleiche zählen und gegen einfache Verfahren antreten lassen. | Mergesort; Quicksort; Pivot und schlechtester Fall; Vergleich mit einfachen Verfahren | `sortieren-effizient`, `komplexitaet` | BY Inf13 3; BW BF5, BF6, LF5; HE Q1.2; MV Q2.2; NI 12–13 LF1.1; NW Q2; RP LF4; SL H3; SH AD2; SN LK2; TH Q4.3 (11) |
+| 19 | `merge-sort` | Merge Sort | N | 11–13 | Teile und herrsche: Zerlegen und Zusammenfügen als Baum, Zusammenfügen zweier sortierter Stapel zum Selbermachen, zusätzlicher Speicher, stabil. | Zusammenfügen selbst machen; Schritt für Schritt; Baum der Aufrufe; Aufwand (n log n); Üben | `sortieren-effizient`, `komplexitaet` | BY Inf13 3; BW BF5, BF6, LF5; HE Q1.2; MV Q2.2; NI 12–13 LF1.1; NW Q2; RP LF4; SL H3; SH AD2; SN LK2; TH Q4.3 (11) |
+| 19a | `quicksort` | Quicksort | N | 11–13 | Aufteilen um ein Pivot, Pivot-Wahl (erstes, mittleres, zufälliges, Median aus drei), günstiger und ungünstigster Fall, an Ort und Stelle, nicht stabil. | Aufteilen selbst machen; Schritt für Schritt; Baum der Aufrufe; Pivot-Wahl und schlechtester Fall; Üben | `sortieren-effizient`, `komplexitaet` | BY Inf13 3; BW BF5, BF6, LF5; HE Q1.2; MV Q2.2; NI 12–13 LF1.1; NW Q2; RP LF4; SL H3; SH AD2; SN LK2; TH Q4.3 (11) |
+| 6a | `bubble-sort` | Bubble Sort | N | 8–13 | Nachbarn vergleichen und tauschen, große Werte steigen auf; mit und ohne vorzeitigen Abbruch; stabil. | Selbst tauschen; Schritt für Schritt; Durchläufe; Aufwand und Abbruch; Üben | `sortieren` | BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH S1; HE Q1.2; MV 8.2, Q2.2; NI 12–13 LF1.3; NW EF2, Q2; RP GF4, LF4; SL H3; SH AD1; SN LK2, LK3; ST 10.1.2; TH Q4.3 (14) |
+| 6b | `selection-sort` | Selection Sort | N | 8–13 | Minimum suchen und nach vorn tauschen; immer gleich viele Vergleiche, wenige Vertauschungen; warum nicht stabil. | Minimum selbst suchen; Schritt für Schritt; Vergleiche gegen Vertauschungen; Stabilität; Üben | `sortieren` | BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH S1; HE Q1.2; MV 8.2, Q2.2; NI 12–13 LF1.3; NW EF2, Q2; RP GF4, LF4; SL H3; SH AD1; SN LK2, LK3; ST 10.1.2; TH Q4.3 (14) |
+| 6c | `insertion-sort` | Insertion Sort | N | 8–13 | Karten auf der Hand einsortieren, Verschieben statt Tauschen; stark bei fast sortierten Daten; stabil. | Karten selbst einsortieren; Schritt für Schritt; fast sortierte Daten; Aufwand; Üben | `sortieren` | BY Inf11 1s; BW 9.2, B9.2, BF5, LF5; HB Q2; HH S1; HE Q1.2; MV 8.2, Q2.2; NI 12–13 LF1.3; NW EF2, Q2; RP GF4, LF4; SL H3; SH AD1; SN LK2, LK3; ST 10.1.2; TH Q4.3 (14) |
 | 20 | `laufzeit` | Laufzeit und O-Notation | S | 10–13 | Schritte zählen und Laufzeit messen für wachsendes n; Wachstumskurven (1, log n, n, n log n, n², 2ⁿ) und „was schafft der Rechner in einer Sekunde“; bester, mittlerer, schlechtester Fall; O-Notation als obere Schranke; Ausblick P und NP. | Schritte zählen; Wachstum vergleichen; Fälle; O-Notation | `komplexitaet`, `optimierung` | BY Inf13 3; BW BF5, LF5; HB Q2; HH S3.1; HE Q1.2, Q3.5; MV Q2.2; NI S3.2, 12–13 LF1.1; NW Q2; RP GF4, LF4, LF5; SL 10.2.1, H5; SH AD1; SN GK2, LK3; TH Q4.1 (13) |
 | 21 | `listen` | Feld und verkettete Liste | N | 9–13 | Feld mit Index: lesen, schreiben, Minimum, Summe, lineare Suche schrittweise; Einfügen und Löschen verschiebt Elemente; verkettete Liste: Zeiger umhängen; Aufwand im Vergleich. | Feld; Einfügen und Löschen im Feld; verkettete Liste; Vergleich | `listen-felder` | BY Inf10 2, Inf11 1s, Inf12 2; BW 8.2, 9.2, BF2, LF2; HB Q2, Q8; HH M3, S3.1; HE Q1.4; MV 9.1, Q2.1, Q3.3; NI 12–13 LF1.3; NW Q1, Q2; RP LF4; SL 10.1.2, E3, H4; SH A3, AD3; SN LK2; ST K1.2; TH Q4.3 (14) |
 | 22 | `stapel-schlange` | Stapel und Schlange | N | 11–13 | push/pop und enqueue/dequeue animiert; Anwendungen: Klammerprüfung, Rückgängig-Funktion, Warteschlange am Drucker; Umsetzung mit Feld oder Liste. | Stapel; Schlange; Anwendungen; Umsetzung | `stapel-schlange` | BW BF2, LF2; HB Q2, Q8; HE Q1.4; NI 12–13 LF1.3; NW Q1; SL H4; SN LK2; TH Q4.3 (8) |
@@ -259,7 +274,7 @@ Grundlage für die spätere Eintragung in `src/curriculum/lehrplaene/<land>-gymn
 | Inf10 2 | `listen`, `objekte-klassen` |
 | Inf10 3 | *Methode* (keine Simulation) |
 | Inf11 1 | `graphen`, `dijkstra` |
-| Inf11 1s | `pseudocode-werkstatt`, `listen`, `sortieren`, `huffman`, `dijkstra` |
+| Inf11 1s | `pseudocode-werkstatt`, `listen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `huffman`, `dijkstra` |
 | Inf11 2 | `pruefziffern`, `pixelgrafik`, `binaerzahlen`, `caesar`, `vigenere`, `haeufigkeitsanalyse`, `asymmetrische-verschluesselung`, `hashwert-signatur` |
 | Inf11 3 | `internet-weg`, `netzwerk-adressen`, `schichtenmodell`, `routing` |
 | Inf11 4 | `entscheidungsbaum`, `naechste-nachbarn`, `klassifikation`, `kuenstliches-neuron`, `neuronales-netz` |
@@ -273,7 +288,7 @@ Grundlage für die spätere Eintragung in `src/curriculum/lehrplaene/<land>-gymn
 | Inf12 7 | *Methode* (keine Simulation) |
 | Inf13 1 | `endliche-automaten`, `grammatiken`, `nea-dea`, `turingmaschine` |
 | Inf13 2 | `von-neumann-rechner` |
-| Inf13 3 | `laufzeit`, `passwoerter`, `halteproblem`, `turingmaschine`, `handlungsreisender`, `mergesort-quicksort` |
+| Inf13 3 | `laufzeit`, `passwoerter`, `halteproblem`, `turingmaschine`, `handlungsreisender`, `merge-sort`, `quicksort` |
 | Inf13 4 | `neuronales-netz`, `k-means`, `wissensbasis` |
 | Inf13 5 | `mikrocontroller` |
 
@@ -321,14 +336,14 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | 8.M1 | `binaerzahlen`, `binaer-rechnen` |
 | 8.M2 | `graphen`, `handlungsreisender`, `aussagenlogik` |
 | 9.1 | `abtasten`, `lauflaengencodierung`, `huffman`, `dijkstra`, `handlungsreisender` |
-| 9.2 | `pseudocode-werkstatt`, `listen`, `sortieren` |
+| 9.2 | `pseudocode-werkstatt`, `listen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort` |
 | 9.3 | `phishing` |
 | 9.M1 | `pruefziffern` |
 | 9.M2 | `aussagenlogik` |
 | 9.P1 | `logikgatter`, `mikrocontroller` |
 | 9.P2 | `tabellenkalkulation`, `systemdynamik` |
 | B9.1 | `binaerzahlen`, `lauflaengencodierung` |
-| B9.2 | `pseudocode-werkstatt`, `sortieren` |
+| B9.2 | `pseudocode-werkstatt`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort` |
 | 10.1 | `pixelgrafik`, `pseudocode-werkstatt` |
 | 10.2 | `logikgatter`, `addierer`, `flipflop`, `netzwerk-adressen`, `routing` |
 | 10.3 | `asymmetrische-verschluesselung`, `hashwert-signatur` |
@@ -340,8 +355,8 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | BF2 | `listen`, `binaerbaum`, `stapel-schlange`, `graphen` |
 | BF3 | `datenbank-tabellen`, `er-modell`, `normalisierung`, `sql-abfragen` |
 | BF4 | `pseudocode-werkstatt`, `objekte-klassen`, `struktogramm` |
-| BF5 | `suchen`, `sortieren`, `mergesort-quicksort`, `laufzeit`, `graphen`, `dijkstra` |
-| BF6 | `rekursion`, `mergesort-quicksort` |
+| BF5 | `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort`, `laufzeit`, `graphen`, `dijkstra` |
+| BF6 | `rekursion`, `merge-sort`, `quicksort` |
 | BF7 | `von-neumann-rechner` |
 | BF8 | `asymmetrische-verschluesselung`, `hashwert-signatur`, `https-hybrid`, `datenspuren` |
 | BF9 | `endliche-automaten`, `automat-mit-ausgabe` |
@@ -350,7 +365,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | LF2 | `listen`, `binaerbaum`, `stapel-schlange`, `graphen` |
 | LF3 | `datenbank-tabellen`, `er-modell`, `normalisierung`, `sql-abfragen` |
 | LF4 | `pseudocode-werkstatt`, `objekte-klassen`, `struktogramm` |
-| LF5 | `binaerbaum`, `suchen`, `sortieren`, `mergesort-quicksort`, `laufzeit`, `graphen`, `dijkstra`, `handlungsreisender` |
+| LF5 | `binaerbaum`, `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort`, `laufzeit`, `graphen`, `dijkstra`, `handlungsreisender` |
 | LF6 | `rekursion` |
 | LF7 | `logikgatter`, `addierer`, `flipflop`, `aussagenlogik`, `von-neumann-rechner`, `routing`, `schichtenmodell` |
 | LF8 | `asymmetrische-verschluesselung`, `hashwert-signatur`, `https-hybrid`, `datenspuren`, `phishing` |
@@ -374,7 +389,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | 4.2 | `datenspuren`, `suchmaschine`, `datenbank-tabellen` |
 | 4.3 | *ohne Simulation:* Diskussion (Digitalisierung, Arbeitswelt, Verwaltung) |
 | Q1 | `datenspuren`, `phishing`, `caesar`, `asymmetrische-verschluesselung`, `hashwert-signatur`, `passwoerter` |
-| Q2 | `sortieren`, `suchen`, `rekursion`, `laufzeit`, `listen`, `stapel-schlange`, `struktogramm` |
+| Q2 | `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen`, `rekursion`, `laufzeit`, `listen`, `stapel-schlange`, `struktogramm` |
 | Q3 | `pseudocode-werkstatt` |
 | Q4 | `objekte-klassen` |
 | Q5 | `sql-abfragen`, `er-modell`, `normalisierung`, `datenbank-tabellen`, `dateisystem` |
@@ -401,7 +416,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | W7 | `pixelgrafik`, `vektorgrafik`, `lauflaengencodierung` |
 | W8 | `endliche-automaten`, `automat-mit-ausgabe` |
 | I1 | *Methode* (keine Simulation) |
-| S1 | `objekte-klassen`, `rekursion`, `sortieren`, `suchen` |
+| S1 | `objekte-klassen`, `rekursion`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen` |
 | S2.1 | `schichtenmodell`, `internet-weg`, `netzwerk-adressen`, `routing`, `phishing` |
 | S2.2 | `caesar`, `haeufigkeitsanalyse`, `vigenere`, `asymmetrische-verschluesselung`, `rsa`, `diffie-hellman`, `hashwert-signatur`, `https-hybrid` |
 | S3.1 | `graphen`, `dijkstra`, `rekursion`, `laufzeit`, `binaerbaum`, `listen` |
@@ -430,7 +445,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | E.4 | *Methode* (keine Simulation) |
 | E.5 | `caesar`, `transposition`, `haeufigkeitsanalyse`, `diffie-hellman`, `rsa`, `hashwert-signatur` |
 | Q1.1 | `objekte-klassen` |
-| Q1.2 | `suchen`, `sortieren`, `mergesort-quicksort`, `laufzeit` |
+| Q1.2 | `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort`, `laufzeit` |
 | Q1.3 | `rekursion` |
 | Q1.4 | `listen`, `stapel-schlange`, `binaerbaum` |
 | Q1.5 | `graphen` |
@@ -461,7 +476,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | 7.2 | `caesar`, `passwoerter` |
 | 7.3 | `tabellenkalkulation` |
 | 8.1 | `mikrocontroller`, `abtasten` |
-| 8.2 | `tabellenkalkulation`, `sortieren` |
+| 8.2 | `tabellenkalkulation`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort` |
 | 8.3 | `suchmaschine` |
 | 9.1 | `mikrocontroller`, `listen`, `computer-aufbau` |
 | 9.2 | *ohne Simulation:* Anwendungskompetenz (Publikationen), sollte als Methode markiert werden |
@@ -472,7 +487,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | Q1.1 | `sql-abfragen` |
 | Q1.2 | `er-modell`, `normalisierung` |
 | Q2.1 | `listen`, `struktogramm`, `pseudocode-werkstatt` |
-| Q2.2 | `sortieren`, `mergesort-quicksort`, `laufzeit`, `rekursion` |
+| Q2.2 | `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort`, `laufzeit`, `rekursion` |
 | Q3.1 | `objekte-klassen` |
 | Q3.2 | `objekte-klassen` |
 | Q3.3 | `objekte-klassen`, `listen` |
@@ -504,9 +519,9 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | 11 LF2.1 | `transposition`, `caesar`, `haeufigkeitsanalyse` |
 | 11 LF2.2 | `datenspuren` |
 | 11 LF2.3 | `binaerzahlen`, `zeichencodierung`, `pixelgrafik`, `internet-weg`, `netzwerk-adressen` |
-| 12–13 LF1.1 | `pseudocode-werkstatt`, `laufzeit`, `rekursion`, `mergesort-quicksort` |
+| 12–13 LF1.1 | `pseudocode-werkstatt`, `laufzeit`, `rekursion`, `merge-sort`, `quicksort` |
 | 12–13 LF1.2 | `objekte-klassen` |
-| 12–13 LF1.3 | `listen`, `suchen`, `sortieren`, `stapel-schlange`, `binaerbaum` |
+| 12–13 LF1.3 | `listen`, `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `stapel-schlange`, `binaerbaum` |
 | 12–13 LF2.1 | `vigenere`, `asymmetrische-verschluesselung`, `hashwert-signatur`, `blockchiffre` |
 | 12–13 LF2.2 | `datenspuren` |
 | 12–13 LF2.3 | `lauflaengencodierung`, `huffman`, `schichtenmodell`, `paritaet-hamming` |
@@ -537,11 +552,11 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | WP5 | `logikgatter`, `addierer`, `dateisystem`, `computer-aufbau` |
 | WP6 | `passwoerter`, `datenspuren`, `phishing` |
 | EF1 | `objekte-klassen` |
-| EF2 | `pseudocode-werkstatt`, `struktogramm`, `suchen`, `sortieren` |
+| EF2 | `pseudocode-werkstatt`, `struktogramm`, `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort` |
 | EF3 | `klassifikation`, `k-means`, `entscheidungsbaum`, `sprachmodell` |
 | EF4 | `sprachmodell`, `datenspuren`, `passwoerter`, `phishing` |
 | Q1 | `objekte-klassen`, `listen`, `stapel-schlange`, `binaerbaum`, `graphen`, `asymmetrische-verschluesselung`, `diffie-hellman`, `rsa`, `er-modell`, `normalisierung`, `datenbank-tabellen` |
-| Q2 | `rekursion`, `mergesort-quicksort`, `suchen`, `sortieren`, `laufzeit`, `listen`, `binaerbaum` |
+| Q2 | `rekursion`, `merge-sort`, `quicksort`, `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `laufzeit`, `listen`, `binaerbaum` |
 | Q3 | `endliche-automaten`, `nea-dea`, `grammatiken`, `kellerautomat`, `sql-abfragen`, `schichtenmodell` |
 | Q4 | `klassifikation`, `k-means`, `neuronales-netz`, `kuenstliches-neuron`, `entscheidungsbaum`, `sprachmodell` |
 | Q5 | `datenspuren`, `passwoerter`, `phishing`, `sprachmodell` |
@@ -566,13 +581,13 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | GF1 | `html-css`, `binaerzahlen`, `zeichencodierung`, `pixelgrafik`, `vektorgrafik`, `datenbank-tabellen`, `datenspuren` |
 | GF2 | `von-neumann-rechner`, `computer-aufbau`, `logikgatter`, `addierer`, `flipflop` |
 | GF3 | `internet-weg`, `schichtenmodell`, `netzwerk-adressen`, `phishing`, `asymmetrische-verschluesselung`, `hashwert-signatur` |
-| GF4 | `pseudocode-werkstatt`, `struktogramm`, `laufzeit`, `handlungsreisender`, `turingmaschine`, `halteproblem`, `sortieren`, `suchen` |
+| GF4 | `pseudocode-werkstatt`, `struktogramm`, `laufzeit`, `handlungsreisender`, `turingmaschine`, `halteproblem`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen` |
 | GF5 | `endliche-automaten`, `automat-mit-ausgabe`, `objekte-klassen` |
 | GF6 | *Methode* (keine Simulation) |
 | LF1 | `grammatiken`, `endliche-automaten`, `kellerautomat`, `turingmaschine` |
 | LF2 | `von-neumann-rechner`, `scheduling` |
 | LF3 | `schichtenmodell`, `internet-weg`, `routing`, `asymmetrische-verschluesselung`, `rsa`, `hashwert-signatur` |
-| LF4 | `rekursion`, `sortieren`, `suchen`, `mergesort-quicksort`, `laufzeit`, `listen`, `binaerbaum`, `graphen` |
+| LF4 | `rekursion`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen`, `merge-sort`, `quicksort`, `laufzeit`, `listen`, `binaerbaum`, `graphen` |
 | LF5 | `turingmaschine`, `halteproblem`, `handlungsreisender`, `laufzeit` |
 | LF6 | `endliche-automaten`, `objekte-klassen` |
 | LF7 | `wissensbasis` |
@@ -620,7 +635,7 @@ Aufbaukurs Informatik 7, Informatik-Mathematik-Physik (IMP) 8–10, Brückenkurs
 | E5 | `vigenere`, `haeufigkeitsanalyse`, `endliche-automaten` |
 | H1 | `objekte-klassen` |
 | H2 | `rekursion` |
-| H3 | `suchen`, `sortieren`, `mergesort-quicksort` |
+| H3 | `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort` |
 | H4 | `binaerbaum`, `listen`, `stapel-schlange` |
 | H5 | `laufzeit`, `handlungsreisender` |
 | H6 | `diffie-hellman`, `rsa`, `hashwert-signatur`, `https-hybrid` |
@@ -650,8 +665,8 @@ Fachanforderungen 2021 (Archivfassung). Map-Reduce und NoSQL in DB2 sind nur üb
 | BK1 | `binaerzahlen`, `zeichencodierung`, `pixelgrafik`, `binaer-rechnen`, `von-neumann-rechner`, `logikgatter`, `addierer` |
 | BK2 | `scheduling`, `dateisystem`, `synchronisation` |
 | BK3 | `schichtenmodell`, `routing`, `netzwerk-adressen`, `phishing`, `internet-weg` |
-| AD1 | `sortieren`, `suchen`, `laufzeit`, `handlungsreisender`, `dijkstra`, `rekursion` |
-| AD2 | `pseudocode-werkstatt`, `rekursion`, `mergesort-quicksort`, `synchronisation`, `neuronales-netz`, `klassifikation`, `k-means` |
+| AD1 | `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen`, `laufzeit`, `handlungsreisender`, `dijkstra`, `rekursion` |
+| AD2 | `pseudocode-werkstatt`, `rekursion`, `merge-sort`, `quicksort`, `synchronisation`, `neuronales-netz`, `klassifikation`, `k-means` |
 | AD3 | `objekte-klassen`, `listen`, `binaerbaum` |
 | DB1 | `datenbank-tabellen`, `sql-abfragen`, `er-modell`, `normalisierung` |
 | DB2 | `datenspuren` |
@@ -687,8 +702,8 @@ Fachanforderungen 2021 (Archivfassung). Map-Reduce und NoSQL in DB2 sind nur üb
 | GK7 | *Methode* (keine Simulation) |
 | GK8 | `lineare-regression`, `mikrocontroller` |
 | LK1 | `logikgatter`, `addierer`, `flipflop`, `von-neumann-rechner` |
-| LK2 | `listen`, `stapel-schlange`, `binaerbaum`, `rekursion`, `dijkstra`, `sortieren`, `mergesort-quicksort` |
-| LK3 | `laufzeit`, `suchen`, `sortieren`, `halteproblem` |
+| LK2 | `listen`, `stapel-schlange`, `binaerbaum`, `rekursion`, `dijkstra`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `merge-sort`, `quicksort` |
+| LK3 | `laufzeit`, `suchen`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `halteproblem` |
 | LK4 | `objekte-klassen` |
 | LK5 | *ohne Simulation:* Softwareentwicklung (MVC, Versionsverwaltung, agile Methoden), sollte als Methode markiert werden |
 | LK6 | `grammatiken`, `endliche-automaten`, `kellerautomat`, `nea-dea` |
@@ -708,7 +723,7 @@ Fachanforderungen 2021 (Archivfassung). Map-Reduce und NoSQL in DB2 sind nur üb
 | 9.2.1 | `binaerzahlen`, `zeichencodierung`, `datenmengen` |
 | 9.2.2 | `logikgatter`, `addierer`, `flipflop`, `computer-aufbau`, `von-neumann-rechner`, `dateisystem`, `scheduling` |
 | 10.1.1 | `objekte-klassen` |
-| 10.1.2 | `pseudocode-werkstatt`, `struktogramm`, `sortieren`, `caesar`, `suchen` |
+| 10.1.2 | `pseudocode-werkstatt`, `struktogramm`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `caesar`, `suchen` |
 | 10.2.1 | `endliche-automaten`, `grammatiken` |
 | 10.2.2 | `schichtenmodell`, `netzwerk-adressen`, `routing`, `phishing` |
 | K1.1 | `objekte-klassen`, `automat-mit-ausgabe` |
@@ -746,6 +761,6 @@ Fachanforderungen 2021 (Archivfassung). Map-Reduce und NoSQL in DB2 sind nur üb
 | E3.3 | *Methode* (keine Simulation) |
 | Q4.1 | `grammatiken`, `endliche-automaten`, `turingmaschine`, `halteproblem`, `laufzeit`, `handlungsreisender` |
 | Q4.2 | `von-neumann-rechner`, `binaerzahlen`, `binaer-rechnen`, `datenmengen`, `abtasten`, `logikgatter`, `addierer`, `flipflop` |
-| Q4.3 | `pseudocode-werkstatt`, `rekursion`, `sortieren`, `suchen`, `mergesort-quicksort`, `objekte-klassen`, `listen`, `stapel-schlange`, `binaerbaum`, `graphen` |
+| Q4.3 | `pseudocode-werkstatt`, `rekursion`, `sortieren`, `bubble-sort`, `selection-sort`, `insertion-sort`, `suchen`, `merge-sort`, `quicksort`, `objekte-klassen`, `listen`, `stapel-schlange`, `binaerbaum`, `graphen` |
 | Q4.4 | `internet-weg`, `schichtenmodell`, `netzwerk-adressen`, `routing`, `lauflaengencodierung`, `huffman`, `caesar`, `asymmetrische-verschluesselung`, `datenspuren`, `phishing` |
 
