@@ -78,7 +78,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.1.2",
               title: L("Algorithmen in einer textbasierten Sprache, Sortieren und Verschlüsseln", "Algorithms in a text-based language, sorting and encrypting"),
               summary: L("Algorithmische Grundbausteine textbasiert umsetzen und grafisch darstellen; ein elementares Sortierverfahren und ein elementares Verschlüsselungsverfahren implementieren und testen; mögliche Vertiefung mit weiterem Sortier-, Verschlüsselungs- oder Suchverfahren.", "Implementing basic algorithmic building blocks in text and showing them graphically; implementing and testing an elementary sorting method and an elementary encryption method; possible extension with another sorting, encryption or search method."),
-              simulations: ["sortieren", "pseudocode-werkstatt", "suchen", "caesar"],
+              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "caesar"],
             },
           ],
         },

@@ -275,9 +275,3 @@ export const STRINGS = {
     rCompare: 'both return {o}',
   },
 };
-
-/** Setzt Werte ein: {n} ist die Zahl, {n|Zug|Züge} wählt danach Einzahl oder Mehrzahl. */
-export const fill = (s: string, vars: Record<string, string | number> = {}): string =>
-  s
-    .replace(/\{(\w+)\|([^|}]*)\|([^|}]*)\}/g, (_m: string, k: string, one: string, many: string) => (String(vars[k]) === '1' ? one : many))
-    .replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));

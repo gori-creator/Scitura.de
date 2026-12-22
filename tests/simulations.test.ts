@@ -25,6 +25,8 @@ describe.each(Object.entries(registry))('Simulation %s', (id, load) => {
     for (const param of def.params as readonly ParamDef[]) {
       expect(param.key, 'Schlüssel dürfen nicht mit _ beginnen').not.toMatch(/^_/);
       expect(valuesEqual(sanitize(param, param.default), param.default), param.key).toBe(true);
+      // sanitize ersetzt Unbekanntes durch den Standardwert; ein falscher Standard fiele sonst nicht auf
+      if (param.type === 'choice') expect(param.options.map((o) => o.value), param.key).toContain(param.default);
       for (const lang of LANGS) expect(param.label[lang].trim(), param.key).not.toBe('');
       if (param.group) expect(def.groups?.some((g) => g.id === param.group), param.key).toBe(true);
     }

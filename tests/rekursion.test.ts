@@ -35,7 +35,8 @@ import { hanoiMessage, moveAt, phaseOf, sup } from '../src/simulations/informati
 import { judgeText, partsOf } from '../src/simulations/informatik/rekursion/scene-quiz';
 import { ideaText, stackMessage, stackRows, workOf } from '../src/simulations/informatik/rekursion/scene-stack';
 import { repeated, seenNodes, treeMessage } from '../src/simulations/informatik/rekursion/scene-tree';
-import { fill, STRINGS } from '../src/simulations/informatik/rekursion/strings';
+import { fill } from '../src/sim-core/info';
+import { STRINGS } from '../src/simulations/informatik/rekursion/strings';
 import { checkTask, DEEP, fixCode, fixSource, GOALS, judgeFix, makeTask, parseFix, SLOTS, TASK_COUNT, WORDS } from '../src/simulations/informatik/rekursion/tasks';
 
 type Lang = 'de' | 'en';

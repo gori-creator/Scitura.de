@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import type { CallTrace } from '../../../sim-core/info';
+import { fill, type CallTrace } from '../../../sim-core/info';
 import type { Lang, View } from './common';
 import { bestMove, END, hanoiPlan, legal, lineCount, loopTrace, minMoves, pairTrace, parseMoves, PEGS, solved, stackTrace, startTowers, topDisc, towersAfter, treeTrace, type Move } from './model';
 import { PRESETS } from './presets';
@@ -10,7 +10,7 @@ import { drawHanoi, hanoiMessage, moveAt, type HanoiState } from './scene-hanoi'
 import { drawQuiz, judgeText, partsOf } from './scene-quiz';
 import { ideaText, drawStack, stackMessage, type StackState } from './scene-stack';
 import { drawTree, treeMessage, type TreeState } from './scene-tree';
-import { fill, STRINGS } from './strings';
+import { STRINGS } from './strings';
 import { checkTask, fixCode, makeTask, SLOTS, type RecTask, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
 

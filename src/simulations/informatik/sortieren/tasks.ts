@@ -1,14 +1,17 @@
 /**
- * Übungsaufgaben zu den Sortierverfahren: 12 Arten, die ersten sechs auf dem
- * Grundniveau, die anderen auf erhöhtem Niveau. Die Zahlen wechseln mit der
+ * Übungsaufgaben zu den Sortierverfahren: 18 Arten. 1 bis 6 und 13 bis
+ * 15 haben Grundniveau, 7 bis 12 und 16 bis 18 erhöhtes Niveau; ab 13 geht es
+ * um den Vergleich aller fünf Verfahren. Die Zahlen wechseln mit der
  * Aufgabennummer (reproduzierbar, `seededRandom`); jede Lösung kommt aus dem
  * Modell (`runSort`), nicht aus einer zweiten Rechnung.
  */
 import { seededRandom } from '../../../sim-core';
-import { txt, type Txt } from '../../../sim-core/info';
-import { ALGO_SHORT, inversions, isSorted, makeInput, pairs, runSort, type Algo } from './model';
+import { count, txt, type Txt } from '../../../sim-core/info';
+import { CASES } from './cases';
+import { ALGO_SHORT, ANY_SHORT, FIVE, inversions, isSorted, makeInput, mergeBounds, pairs, runSort, workOf, type Algo, type FiveAlgo } from './model';
 
-export const TASK_COUNT = 12;
+export const TASK_COUNT = 18;
+export const isBasic = (kind: number): boolean => kind <= 6 || (kind >= 13 && kind <= 15);
 
 export interface SortTask {
   /** Aufgabennummer (ab 1). */
@@ -71,10 +74,10 @@ function stateOptions(correct: number[], pool: number[][], rand: () => number): 
 }
 
 /** Eingabe, die nicht schon sortiert ist (feste Reihe von Seeds). */
-function unsortedInput(n: number, seed: number): number[] {
+function unsortedInput(n: number, seed: number, ok: (a: readonly number[]) => boolean = () => true): number[] {
   for (let s = seed; s < seed + 50; s++) {
     const a = makeInput('random', n, s);
-    if (!isSorted(a)) return a;
+    if (!isSorted(a) && ok(a)) return a;
   }
   return makeInput('reversed', n);
 }
@@ -91,23 +94,16 @@ function firstSwapOnly(input: readonly number[]): number[] {
   return a;
 }
 
-/** Aufgabe Nummer n (nach 12 beginnt die Reihe mit neuen Zahlen von vorn). */
+/** Aufgabe Nummer n (nach 18 beginnt die Reihe mit neuen Zahlen von vorn). */
 export function makeTask(n: number): SortTask {
   const nn = Math.max(1, Math.round(Number.isFinite(n) ? n : 1));
   const kind = ((nn - 1) % TASK_COUNT) + 1;
   const round = Math.floor((nn - 1) / TASK_COUNT);
   const rand = seededRandom(nn * 37 + kind * 101 + 5);
-  const level: 'basic' | 'advanced' = kind <= 6 ? 'basic' : 'advanced';
+  const level: 'basic' | 'advanced' = isBasic(kind) ? 'basic' : 'advanced';
   const base = { n: nn, kind, level };
   const noShow = { show: [] as number[], showLabel: txt('', '') };
-  const choiceState = (
-    question: Txt,
-    input: number[],
-    correct: number[],
-    pool: number[][],
-    solution: Txt,
-    label: Txt = txt('Ausgangsreihung', 'Starting array'),
-  ): SortTask => {
+  const choiceState = (question: Txt, input: number[], correct: number[], pool: number[][], solution: Txt, label: Txt = txt('Ausgangsreihung', 'Starting array')): SortTask => {
     const s = stateOptions(correct, pool, rand);
     return {
       ...base,
@@ -187,7 +183,8 @@ export function makeTask(n: number): SortTask {
     case 4: {
       // Zustand nach dem 1. Durchlauf von Selection Sort
       const size = 5 + (round % 2);
-      const input = unsortedInput(size, nn * 5);
+      // Steht das Minimum schon vorn, ändert der erste Durchlauf nichts: neu ziehen
+      const input = unsortedInput(size, nn * 5, (a) => a[0] !== Math.min(...a));
       const run = runSort('selection', input);
       const pool = [runSort('bubble', input).passes[0]!, runSort('insertion', input).passes[0]!, firstSwapOnly(input), run.passes[1] ?? input];
       const min = Math.min(...input);
@@ -261,8 +258,8 @@ export function makeTask(n: number): SortTask {
         answer: sw,
         unit: txt('Vertauschungen', 'swaps'),
         solution: txt(
-          `Jede Vertauschung beseitigt genau einen Fehlstand (ein Paar, das in falscher Reihenfolge steht). ${arr(input)} hat ${inversions(input)} Fehlstände, also ${sw} Vertauschungen.`,
-          `Every swap removes exactly one inversion (a pair in the wrong order). ${arr(input)} has ${inversions(input)} inversions, so ${sw} swaps.`,
+          `Jede Vertauschung beseitigt genau einen Fehlstand (ein Paar, das in falscher Reihenfolge steht). ${arr(input)} hat ${count(inversions(input), 'Fehlstand', 'Fehlstände')}, also ${count(sw, 'Vertauschung', 'Vertauschungen')}.`,
+          `Every swap removes exactly one inversion (a pair in the wrong order). ${arr(input)} has ${count(inversions(input), 'inversion', 'inversions')}, so ${count(sw, 'swap', 'swaps')}.`,
         ),
         show: input,
         showLabel: txt('Eingabe', 'Input'),
@@ -277,16 +274,13 @@ export function makeTask(n: number): SortTask {
       const cmp = run.counters.comparisons!;
       return {
         ...base,
-        question: txt(
-          `Insertion Sort bekommt ${arr(input)}. Wie viele Verschiebungen werden insgesamt gemacht?`,
-          `Insertion Sort gets ${arr(input)}. How many shifts are made in total?`,
-        ),
+        question: txt(`Insertion Sort bekommt ${arr(input)}. Wie viele Verschiebungen werden insgesamt gemacht?`, `Insertion Sort gets ${arr(input)}. How many shifts are made in total?`),
         options: null,
         answer: sh,
         unit: txt('Verschiebungen', 'shifts'),
         solution: txt(
-          `Jede Verschiebung beseitigt einen Fehlstand: ${arr(input)} hat ${inversions(input)} Fehlstände, also ${sh} Verschiebungen. Vergleiche: ${cmp}, das sind Verschiebungen plus höchstens ein Vergleich je Element, das nicht ganz nach links wandert.`,
-          `Every shift removes an inversion: ${arr(input)} has ${inversions(input)} inversions, so ${sh} shifts. Comparisons: ${cmp}, which is the shifts plus at most one comparison for each element that does not travel all the way to the left.`,
+          `Jede Verschiebung beseitigt einen Fehlstand: ${arr(input)} hat ${count(inversions(input), 'Fehlstand', 'Fehlstände')}, also ${count(sh, 'Verschiebung', 'Verschiebungen')}. Vergleiche: ${cmp}, das sind Verschiebungen plus höchstens ein Vergleich je Element, das nicht ganz nach links wandert.`,
+          `Every shift removes an inversion: ${arr(input)} has ${count(inversions(input), 'inversion', 'inversions')}, so ${count(sh, 'shift', 'shifts')}. Comparisons: ${cmp}, which is the shifts plus at most one comparison for each element that does not travel all the way to the left.`,
         ),
         show: input,
         showLabel: txt('Eingabe', 'Input'),
@@ -319,7 +313,11 @@ export function makeTask(n: number): SortTask {
       const v = 2 + (nn % 3);
       // [v_a, v_b, 1]: gleiche Werte vorn, der kleinste ganz hinten
       const input = [v, v, 1];
-      const run = runSort(wanted, input.map((x, i) => x * 10 + i), { key: (x) => Math.floor(x / 10) });
+      const run = runSort(
+        wanted,
+        input.map((x, i) => x * 10 + i),
+        { key: (x) => Math.floor(x / 10) },
+      );
       const tag = (x: number) => (Math.floor(x / 10) === v ? `${v}${'ab'[x % 10]!}` : String(Math.floor(x / 10)));
       const result = run.result.map(tag);
       const correctTxt = `[${result.join(', ')}]`;
@@ -327,7 +325,11 @@ export function makeTask(n: number): SortTask {
       const swappedTxt = `[1, ${v}b, ${v}a]`;
       const pool = [stableTxt, swappedTxt, `[${v}a, 1, ${v}b]`, `[${v}b, ${v}a, 1]`];
       const opts = [correctTxt, ...pool.filter((p) => p !== correctTxt)].slice(0, 4);
-      const s = shuffled(opts.map((o) => txt(o, o)), 0, rand);
+      const s = shuffled(
+        opts.map((o) => txt(o, o)),
+        0,
+        rand,
+      );
       return {
         ...base,
         question: txt(
@@ -340,9 +342,7 @@ export function makeTask(n: number): SortTask {
           wanted === 'selection'
             ? `Das Minimum 1 wird mit ${v}a vertauscht und landet hinter ${v}b: ${correctTxt}. Selection Sort ist nicht stabil.`
             : `Gleiche Werte werden nie vertauscht oder überholt: ${correctTxt}. Dieses Verfahren ist stabil.`,
-          wanted === 'selection'
-            ? `The minimum 1 is swapped with ${v}a and ends up behind ${v}b: ${correctTxt}. Selection Sort is not stable.`
-            : `Equal values are never swapped or overtaken: ${correctTxt}. This method is stable.`,
+          wanted === 'selection' ? `The minimum 1 is swapped with ${v}a and ends up behind ${v}b: ${correctTxt}. Selection Sort is not stable.` : `Equal values are never swapped or overtaken: ${correctTxt}. This method is stable.`,
         ),
         show: [],
         showLabel: txt('', ''),
@@ -358,10 +358,7 @@ export function makeTask(n: number): SortTask {
       const correct = run.passes[1]!;
       const pool = [run.passes[0]!, run.passes[2] ?? run.result, runSort(algo === 'bubble' ? 'insertion' : 'bubble', input).passes[1]!, run.result];
       return choiceState(
-        txt(
-          `${ALGO_SHORT[algo].de} sortiert ${arr(input)}. Wie sieht die Reihung nach dem zweiten Durchlauf aus?`,
-          `${ALGO_SHORT[algo].en} sorts ${arr(input)}. What does the array look like after the second pass?`,
-        ),
+        txt(`${ALGO_SHORT[algo].de} sortiert ${arr(input)}. Wie sieht die Reihung nach dem zweiten Durchlauf aus?`, `${ALGO_SHORT[algo].en} sorts ${arr(input)}. What does the array look like after the second pass?`),
         input,
         correct,
         pool,
@@ -369,9 +366,7 @@ export function makeTask(n: number): SortTask {
           algo === 'bubble'
             ? `Nach dem zweiten Durchlauf stehen die zwei größten Elemente rechts: ${arr(correct)}.`
             : `Nach dem zweiten Durchlauf sind die ersten drei Elemente zueinander sortiert, der Rest ist unverändert: ${arr(correct)}.`,
-          algo === 'bubble'
-            ? `After the second pass the two largest elements are at the right: ${arr(correct)}.`
-            : `After the second pass the first three elements are sorted among themselves, the rest is unchanged: ${arr(correct)}.`,
+          algo === 'bubble' ? `After the second pass the two largest elements are at the right: ${arr(correct)}.` : `After the second pass the first three elements are sorted among themselves, the rest is unchanged: ${arr(correct)}.`,
         ),
       );
     }
@@ -382,13 +377,14 @@ export function makeTask(n: number): SortTask {
       const optsEn = ['already sorted', 'sorted in reverse', 'random', 'the same for every input'];
       const correct = algo === 'selection' ? 3 : 0;
       const idx = [0, 1, 2, 3];
-      const s = shuffled(idx.map((i) => txt(optsDe[i]!, optsEn[i]!)), correct, rand);
+      const s = shuffled(
+        idx.map((i) => txt(optsDe[i]!, optsEn[i]!)),
+        correct,
+        rand,
+      );
       return {
         ...base,
-        question: txt(
-          `Für welche Eingabe braucht ${ALGO_SHORT[algo].de} (mit strikten Vergleichen) die wenigsten Vergleiche?`,
-          `For which input does ${ALGO_SHORT[algo].en} (with strict comparisons) need the fewest comparisons?`,
-        ),
+        question: txt(`Für welche Eingabe braucht ${ALGO_SHORT[algo].de} (mit strikten Vergleichen) die wenigsten Vergleiche?`, `For which input does ${ALGO_SHORT[algo].en} (with strict comparisons) need the fewest comparisons?`),
         options: s.items,
         answer: s.answer,
         solution: txt(
@@ -416,23 +412,179 @@ export function makeTask(n: number): SortTask {
       const passes = run.passes.length;
       return {
         ...base,
-        question: txt(
-          `Bubble Sort mit vorzeitigem Abbruch sortiert ${arr(input)}. Wie viele Vergleiche macht er insgesamt?`,
-          `Bubble Sort with early exit sorts ${arr(input)}. How many comparisons does it make in total?`,
-        ),
+        question: txt(`Bubble Sort mit vorzeitigem Abbruch sortiert ${arr(input)}. Wie viele Vergleiche macht er insgesamt?`, `Bubble Sort with early exit sorts ${arr(input)}. How many comparisons does it make in total?`),
         options: null,
         answer: c,
         unit: txt('Vergleiche', 'comparisons'),
         solution: txt(
-          `Es braucht ${passes} Durchläufe (der letzte ohne Tausch). Die Durchläufe haben ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} Vergleiche. Ohne Abbruch wären es ${pairs(size)}.`,
-          `It needs ${passes} passes (the last one without a swap). The passes have ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} comparisons. Without early exit it would be ${pairs(size)}.`,
+          `Es braucht ${count(passes, 'Durchlauf', 'Durchläufe')} (der letzte ohne Tausch). Die Durchläufe haben ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} Vergleiche. Ohne Abbruch wären es ${pairs(size)}.`,
+          `It needs ${count(passes, 'pass', 'passes')} (the last one without a swap). The passes have ${Array.from({ length: passes }, (_, i) => size - 1 - i).join(' + ')} = ${c} comparisons. Without early exit it would be ${pairs(size)}.`,
         ),
         show: input,
         showLabel: txt('Eingabe (fast sortiert)', 'Input (almost sorted)'),
       };
     }
+    case 13: {
+      // Wer braucht auf dieser Eingabe die wenigsten Vergleiche?
+      const algos: FiveAlgo[] = ['selection', 'insertion', 'merge', 'quick'];
+      const kinds = ['reversed', 'sorted', 'random'] as const;
+      let input = makeInput(kinds[round % 3]!, 8, nn);
+      const count = () => algos.map((a) => workOf(a, input).cmp);
+      let c = count();
+      // Bei Gleichstand an der Spitze wäre die Frage nicht eindeutig
+      if (c.filter((x) => x === Math.min(...c)).length > 1) {
+        input = makeInput('reversed', 8);
+        c = count();
+      }
+      const best = c.indexOf(Math.min(...c));
+      const s = shuffled(
+        algos.map((a) => ANY_SHORT[a]),
+        best,
+        rand,
+      );
+      const list = (lang: 'de' | 'en') => algos.map((a, i) => `${ANY_SHORT[a][lang]} ${c[i]}`).join(', ');
+      return {
+        ...base,
+        question: txt(
+          'Welches Verfahren braucht für diese Reihung die wenigsten Vergleiche? (Quicksort nimmt den letzten Wert als Pivot.)',
+          'Which algorithm needs the fewest comparisons for this array? (Quicksort takes the last value as pivot.)',
+        ),
+        options: s.items,
+        answer: s.answer,
+        solution: txt(
+          `Gezählt: ${list('de')}. ${algos[best] === 'insertion' ? (isSorted(input) ? 'Schon sortierte Daten sind der günstigste Fall für Insertion Sort.' : 'Die Liste hat nur wenige Fehlstände, das hilft Insertion Sort.') : algos[best] === 'merge' ? 'Merge Sort halbiert immer, die Reihenfolge ist ihm fast egal.' : 'Hier teilt der Pivot günstig auf.'}`,
+          `Counted: ${list('en')}. ${algos[best] === 'insertion' ? (isSorted(input) ? 'Data that is already sorted is the best case for Insertion Sort.' : 'The list has only few inversions, which helps Insertion Sort.') : algos[best] === 'merge' ? 'Merge Sort always halves, it hardly cares about the order.' : 'Here the pivot splits well.'}`,
+        ),
+        show: input,
+        showLabel: txt('Eingabe', 'Input'),
+      };
+    }
+    case 14: {
+      // Eigenschaften: eine Aussage trifft auf genau ein Verfahren zu
+      const unstable: FiveAlgo = round % 2 === 0 ? 'selection' : 'quick';
+      const qs: { q: Txt; algos: FiveAlgo[]; sol: Txt }[] = [
+        {
+          q: txt('Welches dieser Verfahren ist nicht stabil?', 'Which of these algorithms is not stable?'),
+          algos: [unstable, 'bubblestop', 'insertion', 'merge'],
+          sol: txt(`${ANY_SHORT[unstable].de} tauscht über weite Strecken. Dabei kann ein Wert über einen gleichen springen.`, `${ANY_SHORT[unstable].en} swaps over long distances. A value can jump over an equal one.`),
+        },
+        {
+          q: txt('Welches Verfahren braucht zum Sortieren eine zweite Liste?', 'Which algorithm needs a second list for sorting?'),
+          algos: ['merge', 'selection', 'insertion', 'quick'],
+          sol: txt('Merge Sort mischt zwei Teile in eine neue Liste. Die anderen sortieren in der Liste selbst.', 'Merge Sort merges two parts into a new list. The others sort inside the list itself.'),
+        },
+        {
+          q: txt('Welches Verfahren macht für jede Eingabe der Länge n gleich viele Vergleiche?', 'Which algorithm makes the same number of comparisons for every input of length n?'),
+          algos: ['selection', 'bubblestop', 'insertion', 'quick'],
+          sol: txt('Selection Sort sucht immer den ganzen Rest ab: n(n−1)/2 Vergleiche, egal wie die Werte liegen.', 'Selection Sort always searches the whole rest: n(n−1)/2 comparisons, however the values are arranged.'),
+        },
+      ];
+      const t = qs[round % 3]!;
+      const s = shuffled(
+        t.algos.map((a) => ANY_SHORT[a]),
+        0,
+        rand,
+      );
+      return { ...base, ...noShow, question: t.q, options: s.items, answer: s.answer, solution: t.sol };
+    }
+    case 15: {
+      // Wachstum aus zwei gezählten Werten erkennen
+      const size = 200 + 100 * (round % 4);
+      const cfg = (
+        [
+          { a: 'selection', k: 'random', o: 2 },
+          { a: 'merge', k: 'random', o: 1 },
+          { a: 'insertion', k: 'sorted', o: 0 },
+        ] as const
+      )[round % 3]!;
+      const [c1, c2] = [size, 2 * size].map((m) => workOf(cfg.a, makeInput(cfg.k, m, 1, m)).cmp) as [number, number];
+      const opts = [
+        txt('wie n: doppelt so viele Werte, doppelt so viele Vergleiche', 'like n: twice the values, twice the comparisons'),
+        txt('wie n · log n: etwas mehr als doppelt so viele Vergleiche', 'like n · log n: a little more than twice the comparisons'),
+        txt('wie n²: viermal so viele Vergleiche', 'like n²: four times the comparisons'),
+      ];
+      const f = c2 / c1;
+      const [fd, fe] = [f.toFixed(2).replace('.', ','), f.toFixed(2)];
+      return {
+        ...base,
+        ...noShow,
+        question: txt(
+          `Ein Verfahren braucht für ${size} Werte ${c1} Vergleiche und für ${2 * size} Werte ${c2}. Wie wächst sein Aufwand?`,
+          `An algorithm needs ${c1} comparisons for ${size} values and ${c2} for ${2 * size} values. How does its cost grow?`,
+        ),
+        options: opts,
+        answer: cfg.o,
+        solution: txt(
+          `${c2} : ${c1} ≈ ${fd}. Gezählt wurde ${ANY_SHORT[cfg.a].de}${cfg.a === 'insertion' ? ' auf schon sortierten Daten' : ''}.`,
+          `${c2} : ${c1} ≈ ${fe}. The counted algorithm was ${ANY_SHORT[cfg.a].en}${cfg.a === 'insertion' ? ' on data that was already sorted' : ''}.`,
+        ),
+      };
+    }
+    case 16: {
+      // Merge Sort: Höchstzahl der Vergleiche für Zweierpotenzen
+      const levels = 3 + (round % 4);
+      const size = 2 ** levels;
+      const max = mergeBounds(size).max;
+      return {
+        ...base,
+        ...noShow,
+        question: txt(
+          `Merge Sort sortiert ${size} Werte. Beim Mischen zu k Werten sind es höchstens k − 1 Vergleiche. Wie viele Vergleiche sind es insgesamt höchstens?`,
+          `Merge Sort sorts ${size} values. Merging into k values takes at most k − 1 comparisons. What is the largest possible total number of comparisons?`,
+        ),
+        options: null,
+        answer: max,
+        unit: txt('Vergleiche', 'comparisons'),
+        solution: txt(
+          `Von unten nach oben: ${Array.from({ length: levels }, (_, i) => `${size / 2 ** (i + 1)} · ${2 ** (i + 1) - 1}`).join(' + ')} = ${max}. Selection Sort bräuchte ${pairs(size)}.`,
+          `From bottom to top: ${Array.from({ length: levels }, (_, i) => `${size / 2 ** (i + 1)} · ${2 ** (i + 1) - 1}`).join(' + ')} = ${max}. Selection Sort would need ${pairs(size)}.`,
+        ),
+      };
+    }
+    case 17: {
+      // Quicksort auf sortierter Liste
+      const size = 9 + ((round * 3) % 8);
+      return {
+        ...base,
+        ...noShow,
+        question: txt(
+          `Quicksort nimmt immer den letzten Wert als Pivot. Die Liste mit ${size} verschiedenen Werten ist schon sortiert. Wie viele Vergleiche sind es?`,
+          `Quicksort always takes the last value as pivot. The list of ${size} different values is already sorted. How many comparisons are there?`,
+        ),
+        options: null,
+        answer: workOf('quick', makeInput('sorted', size)).cmp,
+        unit: txt('Vergleiche', 'comparisons'),
+        solution: txt(
+          `Der Pivot ist jedes Mal der größte Wert, der Rest wird nur um eins kürzer: ${size - 1} + ${size - 2} + … + 1 = ${pairs(size)}. So viele braucht Selection Sort immer.`,
+          `The pivot is the largest value every time, the rest gets only one shorter: ${size - 1} + ${size - 2} + … + 1 = ${pairs(size)}. That is what Selection Sort always needs.`,
+        ),
+      };
+    }
+    case 18: {
+      // Passendes Verfahren zu einem Alltagsfall
+      const c = CASES[(round * 3 + 2) % CASES.length]!;
+      const best = FIVE.find((a) => c.verdict[a][0] === 2)!;
+      const others = FIVE.filter((a) => a !== best);
+      others.splice(
+        others.findIndex((a) => c.verdict[a][0] === 0),
+        1,
+      );
+      const s = shuffled(
+        [best, ...others].map((a) => ANY_SHORT[a]),
+        0,
+        rand,
+      );
+      return {
+        ...base,
+        ...noShow,
+        question: txt(`${c.title.de}: ${c.story.de} Welches Verfahren passt am besten?`, `${c.title.en}: ${c.story.en} Which algorithm fits best?`),
+        options: s.items,
+        answer: s.answer,
+        solution: txt(`${ANY_SHORT[best].de}. Darauf kommt es an: ${c.need.de}`, `${ANY_SHORT[best].en}. What matters: ${c.need.en}`),
+      };
+    }
   }
-  // unerreichbar (kind ist 1 … 12), hält den Typ geschlossen
+  // unerreichbar (kind ist 1 … 18), hält den Typ geschlossen
   return { ...base, question: txt('', ''), options: null, answer: 0, solution: txt('', ''), ...noShow };
 }
 

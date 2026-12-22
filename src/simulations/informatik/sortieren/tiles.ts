@@ -13,12 +13,21 @@ export const IMAGES = {
   kloetze: 'holzkloetze.webp',
   uhr: 'stoppuhr.webp',
   flagge: 'zielflagge.webp',
+  pokal: 'pokal.webp',
+  wetter: 'wetterstation.webp',
+  preis: 'preisschild.webp',
+  kiste: 'holzkiste.webp',
+  rettung: 'krankenwagen.webp',
+  arm: 'roboterarm.webp',
+  klemm: 'klemmbrett.webp',
+  figuren: 'spielfiguren-gleich.webp',
+  leeresregal: 'regal-leer.webp',
 } as const;
 
 export type ImageKey = keyof typeof IMAGES;
 
 /** Seitenverhältnis (Breite : Höhe) der bestellten Fotos. */
-export const RATIO: Record<ImageKey, number> = { karten: 4 / 3, regal: 2, waage: 1, blasen: 1, kloetze: 4 / 3, uhr: 1, flagge: 3 / 2 };
+export const RATIO: Record<ImageKey, number> = { karten: 4 / 3, regal: 2, waage: 1, blasen: 1, kloetze: 4 / 3, uhr: 1, flagge: 3 / 2, pokal: 1, wetter: 1, preis: 2.6, kiste: 1, rettung: 2.18, arm: 1, klemm: 4 / 3, figuren: 1, leeresregal: 1 };
 
 /** Unterschriften; kleine Symbole (Waage, Stoppuhr, Flagge) stehen ohne. */
 const CAPTIONS = {
@@ -177,5 +186,84 @@ const DRAWINGS: Record<ImageKey, (v: View) => void> = {
       [22, 114],
     ]);
     for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) box(v, 24 + i * 26, 12 + j * 19, 26, 19, 0, (i + j) % 2 ? v.th.bg : withAlpha(v.th.text, 0.8));
+  },
+  pokal: (v) => {
+    path(v, [[48, 26], [30, 30], [34, 54], [54, 58]]);
+    path(v, [[112, 26], [130, 30], [126, 54], [106, 58]]);
+    box(v, 50, 14, 60, 54, 20, soft(v, 3, 0.7));
+    box(v, 74, 68, 12, 24, 1, soft(v, 3, 0.7));
+    box(v, 54, 92, 52, 14, 3, grey(v));
+  },
+  // Mast mit Windmesser und Messkasten
+  wetter: (v) => {
+    path(v, [[80, 20], [80, 114]]);
+    path(v, [[50, 20], [110, 20]]);
+    for (const x of [48, 80, 112]) disc(v, x, 20, 9, soft(v, 0, 0.5));
+    box(v, 56, 50, 48, 38, 4, v.th.bg);
+    for (let i = 0; i < 4; i++) box(v, 60, 54 + i * 8, 40, 5, 1, soft(v, 0, 0.25));
+  },
+  preis: (v) => {
+    v.g.beginPath();
+    v.g.moveTo(20, 60);
+    v.g.lineTo(54, 24);
+    v.g.lineTo(142, 24);
+    v.g.lineTo(142, 96);
+    v.g.lineTo(54, 96);
+    v.g.closePath();
+    v.g.fillStyle = soft(v, 3, 0.5);
+    v.g.fill();
+    v.g.stroke();
+    disc(v, 50, 60, 7, v.th.bg);
+  },
+  kiste: (v) => {
+    box(v, 28, 14, 104, 94, 3, soft(v, 3, 0.4));
+    box(v, 28, 14, 104, 16, 2, soft(v, 3, 0.6));
+    box(v, 28, 92, 104, 16, 2, soft(v, 3, 0.6));
+    path(v, [[32, 90], [128, 32]]);
+  },
+  rettung: (v) => {
+    box(v, 12, 34, 92, 56, 5, v.th.bg);
+    box(v, 104, 50, 42, 40, 6, v.th.bg);
+    box(v, 112, 56, 24, 16, 2, soft(v, 0, 0.45));
+    box(v, 50, 42, 10, 30, 1, soft(v, 1, 0.8));
+    box(v, 40, 52, 30, 10, 1, soft(v, 1, 0.8));
+    box(v, 84, 24, 16, 10, 3, soft(v, 0, 0.8));
+    for (const x of [38, 122]) disc(v, x, 92, 12, withAlpha(v.th.text, 0.6));
+  },
+  // Gelenkarm mit Greifer
+  arm: (v) => {
+    box(v, 26, 98, 60, 14, 3, grey(v));
+    v.g.save();
+    v.g.lineWidth = 13;
+    path(v, [[56, 96], [48, 46], [104, 24], [122, 58]]);
+    v.g.restore();
+    for (const [x, y] of [[56, 94], [48, 46], [104, 24]] as const) disc(v, x, y, 9, soft(v, 3, 0.8));
+    path(v, [[112, 78], [112, 62], [132, 62], [132, 78]]);
+  },
+  klemm: (v) => {
+    box(v, 40, 12, 80, 102, 5, soft(v, 3, 0.4));
+    box(v, 48, 24, 64, 82, 2, v.th.bg);
+    box(v, 64, 6, 32, 14, 4, grey(v));
+    for (let i = 0; i < 5; i++) path(v, [[56, 38 + i * 14], [104, 38 + i * 14]]);
+  },
+  // Zwei gleiche Spielfiguren hintereinander, dahinter eine andere
+  figuren: (v) => {
+    for (const [x, c] of [[40, 0], [80, 0], [122, 3]] as const) {
+      box(v, x - 14, 96, 28, 10, 3, soft(v, c, 0.6));
+      v.g.beginPath();
+      v.g.moveTo(x - 11, 96);
+      v.g.lineTo(x - 4, 50);
+      v.g.lineTo(x + 4, 50);
+      v.g.lineTo(x + 11, 96);
+      v.g.closePath();
+      v.g.fillStyle = soft(v, c, 0.6);
+      v.g.fill();
+      v.g.stroke();
+      disc(v, x, 42, 12, soft(v, c, 0.6));
+    }
+  },
+  leeresregal: (v) => {
+    box(v, 16, 14, 128, 94, 2, grey(v));
+    for (const y of [20, 50, 80]) box(v, 22, y, 116, 24, 1, v.th.bg);
   },
 };
