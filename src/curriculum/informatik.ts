@@ -221,19 +221,61 @@ export const informatik: Subject = {
             slug: L('sortieren', 'sorting'),
             title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
             summary: L(
-              'Balken oder Karten selbst sortieren, dann Bubble Sort, Selection Sort und Insertion Sort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
-              'Sort bars or cards yourself, then follow Bubble Sort, Selection Sort and Insertion Sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
+              'Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort auf denselben Daten um die Wette laufen lassen: Vergleiche und Bewegungen zählen, Aufwand über n, günstigster und ungünstigster Fall, Stabilität und Speicher. Für Alltagsfälle das passende Verfahren wählen. Mit Aufgaben.',
+              'Let Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quicksort race on the same data: count comparisons and moves, cost over n, best and worst case, stability and memory. Then choose fitting algorithms for everyday cases. With tasks.',
             ),
             grades: [8, 13],
             keywords: L(
-              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
-              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
+              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Merge Sort', 'Quicksort', 'Bubblesort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleich', 'stabil', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
+              ['sorting', 'sorting algorithm', 'Bubble Sort', 'Selection Sort', 'Insertion Sort', 'Merge Sort', 'Quicksort', 'comparing', 'stable', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
             ),
           },
           // Nr. 6a bis 6c in docs/INFORMATIK-PLAN.md
-          planned('bubble-sort', L('Bubble Sort', 'Bubble Sort'), [8, 13]),
-          planned('selection-sort', L('Selection Sort', 'Selection Sort'), [8, 13]),
-          planned('insertion-sort', L('Insertion Sort', 'Insertion Sort'), [8, 13]),
+          {
+            id: 'bubble-sort',
+            status: 'ready',
+            slug: L('bubble-sort', 'bubble-sort'),
+            title: L('Bubble Sort', 'Bubble Sort'),
+            summary: L(
+              'Nachbarn selbst vergleichen und tauschen, das Programm Zeile für Zeile verfolgen, den Weg einzelner Werte durch die Durchläufe sehen, Vergleiche mit und ohne vorzeitigen Abbruch zählen und typische Programmfehler finden. Mit Aufgaben.',
+              'Compare and swap neighbours yourself, follow the program line by line, see the path of single values through the passes, count comparisons with and without early exit and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Bubble Sort', 'Bubblesort', 'Sortieren', 'Sortieren durch Vertauschen', 'Nachbarn tauschen', 'Durchlauf', 'vorzeitiger Abbruch', 'Vergleiche', 'Vertauschungen', 'Fehlstand', 'stabil', 'quadratisch', 'Programmfehler', 'Algorithmus'],
+              ['Bubble Sort', 'sorting', 'swap neighbours', 'pass', 'early exit', 'comparisons', 'swaps', 'inversion', 'stable', 'quadratic', 'debugging', 'algorithm'],
+            ),
+          },
+          {
+            id: 'selection-sort',
+            status: 'ready',
+            slug: L('selection-sort', 'selection-sort'),
+            title: L('Selection Sort', 'Selection Sort'),
+            summary: L(
+              'Das Minimum verdeckter Karten selbst suchen, das Programm Zeile für Zeile verfolgen, viele Vergleiche und wenige Vertauschungen zählen, sehen, warum das Verfahren nicht stabil ist, und typische Programmfehler finden. Mit Aufgaben.',
+              'Find the minimum of covered cards yourself, follow the program line by line, count many comparisons and few swaps, see why the algorithm is not stable and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Selection Sort', 'Sortieren', 'Sortieren durch Auswählen', 'Minimum suchen', 'Vergleiche', 'Vertauschungen', 'stabil', 'Stabilität', 'quadratisch', 'Durchlauf', 'Programmfehler', 'Algorithmus'],
+              ['Selection Sort', 'sorting', 'find the minimum', 'comparisons', 'swaps', 'stable', 'stability', 'quadratic', 'pass', 'debugging', 'algorithm'],
+            ),
+          },
+          {
+            id: 'insertion-sort',
+            status: 'ready',
+            slug: L('insertion-sort', 'insertion-sort'),
+            title: L('Insertion Sort', 'Insertion Sort'),
+            summary: L(
+              'Karten selbst in eine sortierte Hand einsortieren, das Programm Zeile für Zeile verfolgen, sehen, warum fast sortierte Daten kaum Arbeit machen, günstigsten und ungünstigsten Fall vergleichen und typische Programmfehler finden. Mit Aufgaben.',
+              'Sort cards into a sorted hand yourself, follow the program line by line, see why almost sorted data is hardly any work, compare the best and the worst case and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Insertion Sort', 'Sortieren', 'Sortieren durch Einfügen', 'Einsortieren', 'Verschieben', 'Vergleiche', 'fast sortiert', 'Fehlstand', 'günstigster Fall', 'stabil', 'Programmfehler', 'Algorithmus'],
+              ['Insertion Sort', 'sorting', 'insert', 'shift', 'comparisons', 'almost sorted', 'inversion', 'best case', 'worst case', 'stable', 'debugging', 'algorithm'],
+            ),
+          },
         ]),
         topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
           // Nr. 21 in docs/INFORMATIK-PLAN.md
@@ -245,7 +287,21 @@ export const informatik: Subject = {
         ]),
         topic('komplexitaet', L('Laufzeit und Komplexität', 'Running time and complexity'), [
           // Nr. 20 in docs/INFORMATIK-PLAN.md
-          planned('laufzeit', L('Laufzeit und O-Notation', 'Running time and big-O notation'), [10, 13]),
+          {
+            id: 'laufzeit',
+            status: 'ready',
+            slug: L('laufzeit', 'running-time'),
+            title: L('Laufzeit und O-Notation', 'Running time and big-O notation'),
+            summary: L(
+              'Schritte kleiner Programme zählen und auf dem eigenen Gerät stoppen, Wachstum von log n bis 2ⁿ vergleichen, besten und schlechtesten Fall finden und eine obere Schranke begründen. Zum Schluss: Lösungen finden oder nur prüfen, P und NP. Mit Aufgaben.',
+              'Count the steps of small programs and time them on your own device, compare growth from log n to 2ⁿ, find the best and worst case and justify an upper bound. Finally: finding solutions or just checking them, P and NP. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Laufzeit', 'O-Notation', 'Landau-Notation', 'Komplexität', 'Aufwand', 'Schritte zählen', 'Wachstum', 'logarithmisch', 'linear', 'quadratisch', 'exponentiell', 'bester Fall', 'schlechtester Fall', 'obere Schranke', 'P und NP', 'Brute Force'],
+              ['running time', 'big-O notation', 'complexity', 'cost', 'counting steps', 'growth', 'logarithmic', 'linear', 'quadratic', 'exponential', 'best case', 'worst case', 'upper bound', 'P and NP', 'brute force'],
+            ),
+          },
         ]),
         topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
           // Nr. 25 in docs/INFORMATIK-PLAN.md
@@ -257,8 +313,36 @@ export const informatik: Subject = {
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
           // Nr. 19 und 19a in docs/INFORMATIK-PLAN.md
-          planned('merge-sort', L('Merge Sort', 'Merge Sort'), [11, 13]),
-          planned('quicksort', L('Quicksort', 'Quicksort'), [11, 13]),
+          {
+            id: 'merge-sort',
+            status: 'ready',
+            slug: L('merge-sort', 'merge-sort'),
+            title: L('Merge Sort', 'Merge Sort'),
+            summary: L(
+              'Zwei sortierte Stapel selbst mischen, das Programm mit dem Baum der Teile Schritt für Schritt verfolgen, die Reihenfolge der Aufrufe erkunden, den Aufwand n · log₂ n Ebene für Ebene sehen und typische Programmfehler finden. Mit Aufgaben.',
+              'Merge two sorted piles yourself, follow the program with the tree of parts step by step, explore the order of the calls, see the cost n · log₂ n level by level and find typical programming faults. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Merge Sort', 'Sortieren', 'Mischen', 'Zusammenfügen', 'Teile und herrsche', 'Rekursion', 'Aufrufbaum', 'n log n', 'Vergleiche', 'stabil', 'Speicherbedarf', 'Programmfehler'],
+              ['Merge Sort', 'sorting', 'merge', 'divide and conquer', 'recursion', 'call tree', 'n log n', 'comparisons', 'stable', 'extra memory', 'debugging'],
+            ),
+          },
+          {
+            id: 'quicksort',
+            status: 'ready',
+            slug: L('quicksort', 'quicksort'),
+            title: L('Quicksort', 'Quicksort'),
+            summary: L(
+              'Eine Liste selbst um den Pivot aufteilen, das Programm mit dem Baum der Teile Schritt für Schritt verfolgen, die Reihenfolge der Aufrufe erkunden, fünf Regeln für die Pivot-Wahl vergleichen, den schlechtesten Fall entdecken und typische Programmfehler finden. Mit Aufgaben.',
+              'Split a list around the pivot yourself, follow the program with the tree of parts step by step, explore the order of the calls, compare five rules for choosing the pivot, discover the worst case and find typical programming faults. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Quicksort', 'Sortieren', 'Pivot', 'Partition', 'Aufteilen', 'Teile und herrsche', 'Rekursion', 'Aufrufbaum', 'Median aus drei', 'schlechtester Fall', 'nicht stabil', 'in place', 'Programmfehler'],
+              ['Quicksort', 'sorting', 'pivot', 'partition', 'divide and conquer', 'recursion', 'call tree', 'median of three', 'worst case', 'not stable', 'in place', 'debugging'],
+            ),
+          },
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
           // Nr. 22 in docs/INFORMATIK-PLAN.md

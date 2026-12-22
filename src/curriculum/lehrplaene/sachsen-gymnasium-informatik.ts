@@ -147,7 +147,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
-          simulations: ["pseudocode-werkstatt", "rekursion"],
+          simulations: ["pseudocode-werkstatt", "rekursion", "laufzeit"],
         },
         {
           code: "GK3",
@@ -194,13 +194,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK2",
           title: L("Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)", "Advanced course LA 2: data structures and algorithms (32 lessons)"),
           summary: L("Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.", "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."),
-          simulations: ["sortieren", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "rekursion"],
         },
         {
           code: "LK3",
           title: L("Leistungskurs LB 3: Komplexität von Algorithmen und Berechenbarkeit (14 Ustd.)", "Advanced course LA 3: complexity of algorithms and computability (14 lessons)"),
           summary: L("Effizienz und Komplexität von Sortier- und Suchalgorithmen, Grenzen der Berechenbarkeit, Entscheidungsprobleme.", "Efficiency and complexity of sorting and search algorithms, limits of computability, decision problems."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "laufzeit"],
         },
         {
           code: "LK4",

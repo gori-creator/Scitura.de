@@ -157,7 +157,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.2",
           title: L("Q1 Such- und Sortieralgorithmen", "Q1 Search and sort algorithms"),
           summary: L("Lineare und binäre Suche, einfache Sortierverfahren mit quadratischer Laufzeit, Analyse und Bewertung der Laufzeit; erhöhtes Niveau: ein effizienter Sortieralgorithmus.", "Linear and binary search, simple sorting methods with quadratic running time, analysing and evaluating running time; advanced level: one efficient sorting algorithm."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "Q1.3",
@@ -237,7 +237,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.5",
           title: L("Q3 Registermaschine", "Q3 Register machine"),
           summary: L("Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit.", "Structure and function, instruction set with syntax and semantics, simple register machine programs (close to assembler), classifying problems (polynomial running time, asymptotic running time); advanced level: register machine computability."),
-          simulations: ["von-neumann-rechner"],
+          simulations: ["von-neumann-rechner", "laufzeit"],
         },
         {
           code: "Q4.1",
