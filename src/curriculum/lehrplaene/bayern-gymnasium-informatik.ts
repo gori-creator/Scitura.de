@@ -132,6 +132,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1",
           title: L("Graphen (ca. 10 Std.)", "Graphs (approx. 10 h)"),
           summary: L("Vernetzte Strukturen als Graphen modellieren, Adjazenzmatrix, Breitensuche und Dijkstra-Algorithmus (nur NTG).", "Modelling networked structures as graphs, adjacency matrix, breadth-first search and Dijkstra’s algorithm (NTG only)."),
+          simulations: ["graphen"],
         },
         {
           code: "Inf11 1s",
@@ -174,7 +175,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 1",
           title: L("Rekursion (ca. 8 Std.)", "Recursion (approx. 8 h)"),
           summary: L("Rekursive Algorithmen analysieren und implementieren (z. B. ggT, selbstähnliche Figuren), Vergleich mit Iteration, Tiefensuche in Graphen.", "Analysing and implementing recursive algorithms (e.g. gcd, self-similar figures), comparison with iteration, depth-first search in graphs."),
-          simulations: ["rekursion"],
+          simulations: ["rekursion", "graphen"],
         },
         {
           code: "Inf12 2",

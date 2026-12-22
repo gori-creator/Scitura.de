@@ -99,6 +99,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.W",
           title: L("Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen", "Elective areas: content management, digitisation of data, graphs"),
           summary: L("Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme.", "Content management systems, digitising images, text and audio, graphs for visualising computing problems."),
+          simulations: ["graphen"],
         },
       ],
     },

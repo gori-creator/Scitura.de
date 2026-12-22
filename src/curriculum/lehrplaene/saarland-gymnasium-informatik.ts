@@ -405,6 +405,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H10",
           title: L("Graphentheorie (nur LK, 10 %)", "Graph theory (advanced course only, 10 %)"),
           summary: L("Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem.", "Graphs and their representation (sets, adjacency list and matrix), breadth- and depth-first search, spanning trees, Dijkstra, Hamiltonian cycle and travelling salesman problem."),
+          simulations: ["graphen"],
         },
       ],
     },

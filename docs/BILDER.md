@@ -5069,6 +5069,31 @@ Steckbrief: `docs/informatik/steckbriefe/binaerbaum.md`. Ablage `src/assets/sims
 | `kettenglieder` | `src/assets/sims/binaerbaum/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Höhe (Kette); Üben | gezeichnete Kettenglieder |
 | `pokal` | `src/assets/sims/binaerbaum/pokal.webp` (Kopie aus `sortieren`, sobald geliefert) | 384 × 384 | Üben | gezeichneter Pokal |
 
+### Graphen (graphen)
+
+Steckbrief: `docs/informatik/steckbriefe/graphen.md`. Ablage `src/assets/sims/graphen/`. 6 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 49 Nr. 1–12); Titelbild Runde 49 Nr. 13, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 49.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `heckenlabyrinth` | `src/assets/sims/graphen/heckenlabyrinth.webp` (aus `halteproblem/heckenlabyrinth.webp`) | 384 × 384 | Durchsuchen (Labyrinth); Üben | gezeichnetes Motiv |
+| `netzwerkkabel` | `src/assets/sims/graphen/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `erde` | `src/assets/sims/graphen/erde.webp` (aus `planetenbahnen/erde.webp`) | 384 × 384 | Durchsuchen (zwei Teile); Üben | gezeichnetes Motiv |
+| `briefkaesten` | `src/assets/sims/graphen/briefkaesten.webp` (aus `internet-weg/briefkaesten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `strassensperre` | `src/assets/sims/graphen/strassensperre.webp` (aus `routing/strassensperre.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/graphen/puzzle.webp` (aus `routing/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `freundschaftsbaender` | `src/assets/sims/graphen/freundschaftsbaender.webp` | 384 × 384 | Modellieren (Freundschaft); Üben | zwei gezeichnete, verschlungene Bänder |
+| `einbahnstrasse` | `src/assets/sims/graphen/einbahnstrasse.webp` | 384 × 384 | Modellieren („folgt“); Üben | gezeichnetes blaues Schild mit Pfeil |
+| `landkarte` | `src/assets/sims/graphen/landkarte.webp` | 384 × 384 | Modellieren (Straßen); Üben | gezeichnete Faltkarte mit Weg |
+| `adressbuch` | `src/assets/sims/graphen/adressbuch.webp` | 384 × 384 | Matrix und Liste; Üben | gezeichnetes Buch mit Registerlaschen |
+| `schachbrett` | `src/assets/sims/graphen/schachbrett.webp` | 384 × 384 | Matrix und Liste; Üben | gezeichnetes Schachbrett |
+| `wasserringe` | `src/assets/sims/graphen/wasserringe.webp` | 384 × 384 | Durchsuchen (Breitensuche); Üben | gezeichnete Ringe im Wasser |
+| `wollknaeuel` | `src/assets/sims/graphen/wollknaeuel.webp` | 384 × 384 | Durchsuchen (Tiefensuche); Üben | gezeichnetes Knäuel mit losem Faden |
+| `kabeltrommel` | `src/assets/sims/graphen/kabeltrommel.webp` | 384 × 384 | Spannbaum; Üben | gezeichnete Trommel mit blauem Kabel |
+| `schneepflug` | `src/assets/sims/graphen/schneepflug.webp` | 384 × 384 | Wege (Eulerweg); Üben | gezeichnetes Räumfahrzeug mit Schild |
+| `koffer` | `src/assets/sims/graphen/koffer.webp` | 384 × 384 | Wege (Hamiltonweg) | gezeichneter Koffer mit Riemen |
+| `steinbruecke` | `src/assets/sims/graphen/steinbruecke.webp` | 384 × 384 | Üben (Gibt es einen Eulerweg?) | gezeichnete Bogenbrücke |
+| `spinnennetz` | `src/assets/sims/graphen/spinnennetz.webp` | 384 × 384 | Üben (Grad, Breitensuche) | gezeichnetes Netz |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

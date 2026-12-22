@@ -167,7 +167,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q8",
           title: L("Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar)", "Special algorithms and dynamic data structures (can be omitted in the basic course)"),
           summary: L("Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen.", "Special algorithms (knapsack problem, travelling salesman, eight queens), lists, queues, stacks, trees, graphs, search strategies in graphs, operations on dynamic data structures."),
-          simulations: ["rekursion", "listen", "stapel-schlange", "binaerbaum"],
+          simulations: ["rekursion", "listen", "stapel-schlange", "binaerbaum", "graphen"],
         },
       ],
     },

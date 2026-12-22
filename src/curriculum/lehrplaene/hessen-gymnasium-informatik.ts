@@ -175,6 +175,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.5",
           title: L("Q1 Graphen (nur Leistungskurs)", "Q1 Graphs (advanced course only)"),
           summary: L("Knoten, Kanten, Grad, Pfade, gerichtete und ungerichtete Graphen mit und ohne Gewichte, Adjazenzlisten, Tiefensuche, Breitensuche, kürzeste Wege mit Breitensuche.", "Nodes, edges, degree, paths, directed and undirected graphs with and without weights, adjacency lists, depth-first search, breadth-first search, shortest paths with breadth-first search."),
+          simulations: ["graphen"],
         },
         {
           code: "Q2.1",

@@ -1,5 +1,72 @@
 # Bilder-Wunschliste
 
+## Runde 49 · Informatik: Bilder für `graphen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–48 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r49-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Graphen, Matrizen, Listen und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Sechs Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/graphen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `freundschaftsbaender.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 2 | `einbahnstrasse.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 3 | `landkarte.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 4 | `adressbuch.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 5 | `schachbrett.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 6 | `wasserringe.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 7 | `wollknaeuel.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 8 | `kabeltrommel.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 9 | `schneepflug.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 10 | `koffer.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 11 | `steinbruecke.webp` | 384 × 384 | transparent | graphen | mittel | offen |
+| 12 | `spinnennetz.webp` | 384 × 384 | transparent | graphen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Modellieren (Freundschaft); Üben | ca. 138 × 100 / ca. 356 × 60 | zwei gezeichnete, verschlungene Bänder | Eine Freundschaft gilt in beide Richtungen. |
+| 2 | Modellieren („folgt“); Üben | ca. 138 × 100 / ca. 356 × 60 | gezeichnetes blaues Schild mit Pfeil | Ein Pfeil gilt nur in eine Richtung. |
+| 3 | Modellieren (Straßen); Üben | ca. 138 × 100 / ca. 356 × 60 | gezeichnete Faltkarte mit Weg | Auf der Karte zählt auch die Länge der Straße. |
+| 4 | Matrix und Liste; Üben | ca. 110 × 90 / ca. 200 × 100 | gezeichnetes Buch mit Registerlaschen | Die Liste nennt nur echte Nachbarn, wie ein Adressbuch. |
+| 5 | Matrix und Liste; Üben | ca. 110 × 90 / ca. 200 × 100 | gezeichnetes Schachbrett | Die Matrix hat für jedes Paar ein Feld. |
+| 6 | Durchsuchen (Breitensuche); Üben | ca. 112 × 100 / – | gezeichnete Ringe im Wasser | Die Breitensuche breitet sich aus wie Ringe im Wasser. |
+| 7 | Durchsuchen (Tiefensuche); Üben | ca. 112 × 100 / – | gezeichnetes Knäuel mit losem Faden | Am Faden findet man aus dem Labyrinth zurück. |
+| 8 | Spannbaum; Üben | ca. 160 × 130 / ca. 180 × 140 | gezeichnete Trommel mit blauem Kabel | Kabel verlegen kostet: Gesucht ist das billigste Netz. |
+| 9 | Wege (Eulerweg); Üben | ca. 258 × 150 / ca. 356 × 108 | gezeichnetes Räumfahrzeug mit Schild | Jede Straße soll genau einmal geräumt werden. |
+| 10 | Wege (Hamiltonweg) | ca. 258 × 150 / ca. 356 × 108 | gezeichneter Koffer mit Riemen | Eine Rundreise besucht jeden Ort einmal. |
+| 11 | Üben (Gibt es einen Eulerweg?) | ca. 330 × 206 / – | gezeichnete Bogenbrücke | Sieben Brücken waren der Anfang der Graphentheorie. |
+| 12 | Üben (Grad, Breitensuche) | ca. 330 × 206 / – | gezeichnetes Netz | Viele Fäden treffen sich in Knoten. |
+
+### Prompts
+
+1. > Two colourful woven friendship bracelets, one blue and one orange, looped through each other like two chain links, seen from above
+2. > A rectangular blue one-way street sign with a single plain white arrow pointing right, mounted on a grey metal post, no letters, front view
+3. > An unfolded paper road map lying flat with visible folds, simple coloured roads, green areas and a blue river, three red map pins stuck in, no letters and no digits, seen from above at an angle
+4. > A closed address book with a plain dark red cover and coloured blank index tabs along the right edge, seen from above at a slight angle
+5. > An empty wooden chessboard with light and dark squares, no pieces, seen from above at an angle
+6. > A round shallow glass bowl of clear blue water with several clean circular ripples spreading from one falling drop in the centre, seen from above at an angle
+7. > A ball of thick red wool yarn with a long loose thread curling away from it to the right, side view
+8. > A large wooden cable drum with thick blue cable wound around it, standing upright, slight three-quarter view
+9. > An orange snow plough truck with a large angled plough blade at the front, no driver visible, no lettering, side view facing left
+10. > A vintage brown leather suitcase with two straps and brass locks, standing upright, front view at a slight angle
+11. > A small old stone arch bridge model with two round arches, isolated like a cut-out, side view
+12. > A complete regular spider web made of thick clearly visible white-grey threads with small dew drops, front view, no spider
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `graphen` | a wooden board with eight coloured pins connected by tight strings that form a network, one path of strings from the left pin to the right pin in bright orange, the other strings blue, seen from above at an angle | offen |
+
 ## Runde 48 · Informatik: Bilder für `binaerbaum` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–47 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r48-<lauf>`.
