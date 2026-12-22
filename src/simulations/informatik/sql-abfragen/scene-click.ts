@@ -53,10 +53,13 @@ export function drawClick(v: View, r: Rect, s: ClickView): void {
   };
   const m = clickMessage(v, s);
   if (v.compact) {
-    let y = 30;
-    y += sqlBox(v, pad, y, full, lines) + 6;
-    y += banner(v, pad, y, full, m.text, m.tone, 40) + 6;
-    y += grid(v, pad, y, full, columns, t.rows, { ...tap, rowH: 46, headH: 46, minCol: 46, size: 12.5, stretch: true }).h + 8;
+    // Neun Zeilen zu 45 px brauchen fast die ganze Höhe: SQL dann auf höchstens drei Zeilen
+    const long = t.rows.length > 8;
+    let y = long ? 27 : 30;
+    y += sqlBox(v, pad, y, full, long && lines.length > 3 ? [`${lines[0]} ${lines[1]}`, ...lines.slice(2)] : lines) + (long ? 4 : 6);
+    y += banner(v, pad, y, full, m.text, m.tone, 40) + (long ? 4 : 6);
+    const rowH = long ? 45 : 46;
+    y += grid(v, pad, y, full, columns, t.rows, { ...tap, rowH, headH: rowH, minCol: 46, size: 12.5, stretch: true }).h + 8;
     if (r.h - y > 70) drawTile(v, { x: pad, y, w: full, h: Math.min(150, r.h - y - 6) }, 'sieb', r.h - y > 110 ? v.tr('kTile') : '');
     return;
   }

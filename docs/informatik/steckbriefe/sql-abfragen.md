@@ -60,4 +60,4 @@ Neu: `src/sim-core/info/sql/` (Zerteiler, Auswertung mit Zwischenschritten, Rela
 
 ## Bilder
 
-Runde 33 in `docs/BILDER-WUNSCHLISTE.md`: `buecherregal`, `karteikasten`, `sieb`, `lupe`, `reissverschluss`, `muenzen`, `kuehe`, `trichter`, `zoo`, `rechenschieber`. Tabellen, Paare und Operatorbaum bleiben gezeichnet.
+Runde 33 in `docs/BILDER-WUNSCHLISTE.md`: `buecherregal`, `karteikasten`, `sieb`, `lupe`, `reissverschluss`, `muenzen`, `waesche`, `trichter`, `zoo`, `rechenschieber`. Tabellen, Paare und Operatorbaum bleiben gezeichnet.

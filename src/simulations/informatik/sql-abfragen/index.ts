@@ -213,6 +213,8 @@ export default defineSimulation({
   strings: STRINGS,
 
   mount(ctx) {
+    /** Unterstrich in Namen wie gehege_id ist hier kein Index, sondern ein echtes Zeichen. */
+    const plain = (s: string) => s.replace(/_/g, '\\_');
     const surface = new Surface(ctx, ctx.t('canvas'));
     surface.autoZoom(760, 490);
     const p = ctx.params;
@@ -356,9 +358,9 @@ export default defineSimulation({
       const names: Record<Mode, string> = { klick: 'canvasClick', tippen: 'canvasType', verbund: 'canvasJoin', gruppe: 'canvasGroup', algebra: 'canvasAlgebra', ueben: 'canvasQuiz' };
       surface.canvas.setAttribute('aria-label', ctx.t(names[mode()]));
       const d = details();
-      ctx.readout('info', message());
-      ctx.readout('key', d.key);
-      ctx.readout('res', d.res);
+      ctx.readout('info', plain(message()));
+      ctx.readout('key', plain(d.key));
+      ctx.readout('res', plain(d.res));
       ctx.requestRender();
     }
 

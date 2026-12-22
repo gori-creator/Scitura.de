@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 33 · Informatik: Bilder für `sql-abfragen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–32 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r33-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tabellen, SQL-Text, Verbindungslinien und Operatorbäume zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `buecherregal.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 2 | `karteikasten.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 3 | `sieb.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 4 | `lupe.webp` | 512 × 384 | transparent | sql-abfragen | mittel | offen |
+| 5 | `reissverschluss.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 6 | `muenzen.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 7 | `waeschekoerbe.webp` | 512 × 384 | transparent | sql-abfragen | mittel | offen |
+| 8 | `trichter.webp` | 512 × 384 | transparent | sql-abfragen | hoch | offen |
+| 9 | `zoo.webp` | 512 × 384 | transparent | sql-abfragen | mittel | offen |
+| 10 | `abakus.webp` | 512 × 384 | transparent | sql-abfragen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Filtern per Klick (Bibliothek); Üben (Arten 4, 6) | ca. 400 × 60 bis 200 / ca. 310 × 130 | Regal mit zwei Reihen bunter Bücher | Die Beispieldatenbank ist eine Schulbibliothek. |
+| 2 | SQL tippen (Überblick, Fehler); Üben (Art 1) | ca. 370 × 170 / ca. 330 × 200 | Kasten mit vier Karten und Reitern | Jede Karte ist ein Datensatz, der Kasten ist die Tabelle. |
+| 3 | Filtern per Klick; SQL tippen (WHERE, 390 px); Üben (Arten 2, 3) | ca. 320 × 60 bis 170 / ca. 330 × 100 bis 150 | Küchensieb mit großen und kleinen Kugeln | WHERE lässt nur passende Zeilen durch, wie ein Sieb. |
+| 4 | SQL tippen; Üben (Art 5) | ca. 200 × 110 / ca. 330 × 150 | Blatt mit Linien und Lupe | Genau hinsehen: Welche Zeilen passen? |
+| 5 | Verbund; Üben (Art 7) | ca. 285 × 130 bis 210 / ca. 330 × 130 | halb geschlossener Reißverschluss in zwei Farben | Beim Verbund greifen passende Zeilen ineinander. |
+| 6 | Gruppieren; Üben (Art 9) | ca. 390 × 80 bis 165 / ca. 330 × 100 bis 150 | drei verschieden hohe Münzstapel | Erst gleiche Münzen stapeln, dann zählen: GROUP BY und COUNT. |
+| 7 | Gruppieren (breit); Üben (Arten 10, 12) | ca. 330 × 85 bis 100 / ca. 310 × 130 | drei Körbe mit sortierter Wäsche | Sortieren nach einem Merkmal ergibt Gruppen. |
+| 8 | Relationenalgebra; Üben (Art 11) | ca. 360 × 80 bis 180 / ca. 330 × 80 bis 180 | Trichter mit Kugeln oben und unten | Selektion und Projektion lassen Zeilen und Spalten weg. |
+| 9 | Filtern per Klick (Zoo); Üben (Art 6) | ca. 400 × 60 bis 180 / ca. 310 × 130 | Tierfigur hinter Gitterstäben | Die zweite Beispieldatenbank ist ein Zoo. |
+| 10 | Üben (Art 8) | ca. 350 × 170 / ca. 310 × 130 | Rechenrahmen mit vier Reihen Kugeln | SUM, AVG und COUNT rechnen eine Spalte zusammen. |
+
+### Prompts
+
+1. > A small wooden bookshelf with two rows of books with plain coloured spines without any writing, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3
+2. > An open wooden index card box with blank cards and a few coloured divider tabs, one card pulled up slightly, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A metal kitchen colander holding large red and orange balls while small blue balls fall out below, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A magnifying glass lying on a sheet of paper with blank ruled lines, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A half-closed large zip with one blue and one green fabric side and an orange metal slider, seen from the front, vertical, centred and filling about 85 % of the image height, landscape format 4 : 3
+6. > Three neat stacks of plain blank coins of different heights in copper, silver and gold colour, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > Three small laundry baskets side by side with folded clothes sorted by colour, one basket blue, one red, one green, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A blue plastic funnel with three coloured balls above it and one ball leaving at the bottom, seen from the side, centred and filling about 85 % of the image height, landscape format 4 : 3
+9. > Small toy zoo animals, an elephant, a lion and two penguins, standing next to each other behind a low wooden toy fence, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > A wooden abacus with four rows of coloured beads, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `sql-abfragen` | a school library card index and a bookshelf in the background, in front a glowing grid of blank table rows floating above a dark desk, three of the rows highlighted in blue and flowing into a second smaller table | offen |
+
 ## Runde 32 · Informatik: Bilder für `routing` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–31 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r32-<lauf>`.

@@ -2899,6 +2899,12 @@ em .hat::after {
   font-size: 0.9em;
 }
 
+/* Lange Programmzeilen rollen in ihrem Kasten, sonst wird die Seite am Handy zu breit */
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* Lösungen: dezente Zeile mit Pfeil statt Kasten; geöffnet mit feiner Linie links */
 .prose details {
   margin: 0.4em 0 1.2em;

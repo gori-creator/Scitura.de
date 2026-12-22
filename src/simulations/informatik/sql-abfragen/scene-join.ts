@@ -72,8 +72,8 @@ export function drawJoin(v: View, r: Rect, s: JoinState): void {
   }
 
   // Beide Tabellen nebeneinander, dazwischen Platz für die Verbindungen
-  const gap = v.compact ? 34 : 70;
-  const area = v.compact ? full : 440;
+  const gap = v.compact ? 34 : 60;
+  const area = v.compact ? full : 396;
   const lw = (area - gap) * (v.compact ? 0.56 : 0.55);
   const rw = area - gap - lw;
   const rowH = v.compact ? 20 : 30;
@@ -122,7 +122,7 @@ export function drawJoin(v: View, r: Rect, s: JoinState): void {
   const rows = d.matches.filter((x) => done(x.l));
   const columns: GridColumn[] = [...ls.map((i) => ({ name: lc[i]!.name })), ...rs.map((i) => ({ name: lc.some((c) => c.name === rc[i]!.name) || rc[i]!.name === 'id' ? `${d.right.name}.${rc[i]!.name}` : rc[i]!.name }))];
   const values = rows.map((x) => [...ls.map((i) => d.left.rows[x.l]![i]!), ...rs.map((i) => d.right.rows[x.r]![i]!)]);
-  const [x, w] = v.compact ? [pad, full] : [pad + area + 20, full - area - 20];
+  const [x, w] = v.compact ? [pad, full] : [pad + area + 14, full - area - 14];
   let top = v.compact ? y + Math.max(left.h, right.h) + 8 : y - 18;
   if (step === 1) {
     const room = r.h - top - 8;

@@ -4574,6 +4574,23 @@ Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/ro
 | `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
 | `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
 
+### Datenbanken abfragen mit SQL (sql-abfragen)
+
+Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md`. Ablage `src/assets/sims/sql-abfragen/`. Zehn Fotos, noch nicht geliefert (Runde 33 Nr. 1–10); Titelbild Runde 33 Nr. 11, bis dahin `thumb.svg`. Tabellen, SQL-Text, Verbindungslinien und Operatorbäume sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 33.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `buecherregal` | `src/assets/sims/sql-abfragen/buecherregal.webp` | 512 × 384 | Filtern per Klick (Bibliothek); Üben (Arten 4, 6) | Regal mit zwei Reihen bunter Bücher |
+| `karteikasten` | `src/assets/sims/sql-abfragen/karteikasten.webp` | 512 × 384 | SQL tippen (Überblick, Fehler); Üben (Art 1) | Kasten mit vier Karten und Reitern |
+| `sieb` | `src/assets/sims/sql-abfragen/sieb.webp` | 512 × 384 | Filtern per Klick; SQL tippen (WHERE, 390 px); Üben (Arten 2, 3) | Küchensieb mit großen und kleinen Kugeln |
+| `lupe` | `src/assets/sims/sql-abfragen/lupe.webp` | 512 × 384 | SQL tippen; Üben (Art 5) | Blatt mit Linien und Lupe |
+| `reissverschluss` | `src/assets/sims/sql-abfragen/reissverschluss.webp` | 512 × 384 | Verbund; Üben (Art 7) | halb geschlossener Reißverschluss in zwei Farben |
+| `muenzen` | `src/assets/sims/sql-abfragen/muenzen.webp` | 512 × 384 | Gruppieren; Üben (Art 9) | drei verschieden hohe Münzstapel |
+| `waesche` | `src/assets/sims/sql-abfragen/waeschekoerbe.webp` | 512 × 384 | Gruppieren (breit); Üben (Arten 10, 12) | drei Körbe mit sortierter Wäsche |
+| `trichter` | `src/assets/sims/sql-abfragen/trichter.webp` | 512 × 384 | Relationenalgebra; Üben (Art 11) | Trichter mit Kugeln oben und unten |
+| `zoo` | `src/assets/sims/sql-abfragen/zoo.webp` | 512 × 384 | Filtern per Klick (Zoo); Üben (Art 6) | Tierfigur hinter Gitterstäben |
+| `rechenschieber` | `src/assets/sims/sql-abfragen/abakus.webp` | 512 × 384 | Üben (Art 8) | Rechenrahmen mit vier Reihen Kugeln |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

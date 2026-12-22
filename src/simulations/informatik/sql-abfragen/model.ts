@@ -116,7 +116,7 @@ export const SAMPLES: readonly Sample[] = [
   { id: 's1', db: 'bib', label: txt('Krimis nach 2010', 'Crime books after 2010'), sql: txt("SELECT titel, jahr FROM buch WHERE art = 'Krimi' AND jahr > 2010", "SELECT title, year FROM book WHERE genre = 'Crime' AND year > 2010") },
   { id: 's2', db: 'bib', label: txt('Die drei dicksten Bücher', 'The three thickest books'), sql: txt('SELECT titel, seiten FROM buch ORDER BY seiten DESC LIMIT 3', 'SELECT title, pages FROM book ORDER BY pages DESC LIMIT 3') },
   { id: 's3', db: 'bib', label: txt('Welche Klassen gibt es?', 'Which classes are there?'), sql: txt('SELECT DISTINCT klasse FROM leser ORDER BY klasse', 'SELECT DISTINCT class FROM reader ORDER BY class') },
-  { id: 's4', db: 'bib', label: txt('Titel mit „te“ in der Mitte', 'Titles containing “an”'), sql: txt("SELECT titel FROM buch WHERE titel LIKE '%te%'", "SELECT title FROM book WHERE title LIKE '%an%'") },
+  { id: 's4', db: 'bib', label: txt('Titel, die „te“ enthalten', 'Titles containing “an”'), sql: txt("SELECT titel FROM buch WHERE titel LIKE '%te%'", "SELECT title FROM book WHERE title LIKE '%an%'") },
   {
     id: 's5',
     db: 'bib',

@@ -146,9 +146,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       g.restore();
       text(v, String(i + 1), rr.x + 18, rr.y + rr.h / 2, { size: 14, weight: 700, align: 'center', base: 'middle', color: accent });
       const code = /^SELECT .* FROM /.test(o[v.lang]);
-      const size = code ? 12 : 13.5;
-      const lines = wrap(v, o[v.lang], rr.w - 60, size, 400, code).slice(0, 3);
-      const lh = lines.length > 2 ? 14 : 17;
+      let size = code ? 12 : 13.5;
+      let lines = wrap(v, o[v.lang], rr.w - 60, size, 400, code);
+      // Drei Zeilen passen nur knapp: erst etwas kleiner versuchen
+      if (lines.length > 2) {
+        size = code ? 11 : 12.5;
+        lines = wrap(v, o[v.lang], rr.w - 60, size, 400, code).slice(0, 3);
+      }
+      const lh = lines.length > 2 ? 12.5 : 17;
       lines.forEach((ln, k) => text(v, ln, rr.x + 36, rr.y + rr.h / 2 + (k - (lines.length - 1) / 2) * lh, { size, mono: code, base: 'middle' }));
       if (correct) text(v, '✓', rr.x + rr.w - 14, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[2]!, align: 'center', base: 'middle' });
       if (wrong) text(v, '✗', rr.x + rr.w - 14, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[1]!, align: 'center', base: 'middle' });
