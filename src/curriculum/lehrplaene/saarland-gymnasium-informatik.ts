@@ -398,6 +398,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H9",
           title: L("Berechenbarkeit und ihre Grenzen (nur LK, 10 %)", "Computability and its limits (advanced course only, 10 %)"),
           summary: L("Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine.", "Turing machine, Turing machine programs, busy beaver function, halting problem, universal machine."),
+          simulations: ["turingmaschine"],
         },
         {
           code: "H10",
