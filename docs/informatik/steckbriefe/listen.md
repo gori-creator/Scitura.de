@@ -60,4 +60,4 @@ Lehrsprache (Programme laufen im Interpreter, jeder Schritt stammt daraus), Code
 
 ## Bilder
 
-6 Fotos aus anderen Simulationen übernommen, 4 kommen als Kopie, sobald sie für andere Simulationen geliefert sind, 8 neue und das Titelbild bestellt: Runde 46 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+7 Fotos aus anderen Simulationen übernommen, 3 kommen als Kopie, sobald sie für andere Simulationen geliefert sind, 8 neue und das Titelbild bestellt: Runde 46 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
