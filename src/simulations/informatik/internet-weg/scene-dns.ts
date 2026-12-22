@@ -45,7 +45,7 @@ export function drawDns(v: View, r: Rect, s: DnsState): void {
   const steps = dnsSteps(s.site, s.cache);
   const step = Math.max(0, Math.min(steps.length, s.step));
   const known = steps.length === 0;
-  titleRow(v, v.tr(v.compact ? 'dTitleC' : 'dTitle', { h: siteOf(s.site).host[v.lang] }), r.w, known ? undefined : { i: step, n: steps.length });
+  titleRow(v, v.tr(v.compact ? 'dTitleC' : 'dTitle', { h: siteOf(s.site).host[v.lang] }), r.w, known ? undefined : { i: step, n: s.hidden ? null : steps.length });
   const map: Rect = { x: 4, y: 36, w: r.w - 8, h: v.compact ? 292 : 270 };
   const L = dnsLayout(map, v.compact);
   const c = step ? steps[step - 1]! : null;

@@ -38,7 +38,7 @@ export function drawHttp(v: View, r: Rect, s: HttpState): void {
   const bx = 8 + lw - size / 2 - (v.compact ? 22 : 20);
   const top = 34 + size / 2;
   const g = v.g;
-  const rowH = v.compact ? 44 : 50;
+  const rowH = v.compact ? 46 : 50;
   const y0 = top + size / 2 + 32;
   const yEnd = y0 + (list.length - 1) * rowH + 18;
   g.save();
@@ -196,8 +196,8 @@ export function drawLoad(v: View, r: Rect, s: LoadState): void {
   const q = s.hidden ? '?' : null;
   const n = s.images + 2;
   const kB = SIZE.html + SIZE.css + s.images * SIZE.bild;
-  y += paragraph(v, v.tr('lCalcWait', { n: n + 2, p: s.ping, t: q ?? timeText(v, sum.wait) }), x, y, cw, { size: 13, maxLines: 2 }) + 2;
-  y += paragraph(v, v.tr('lCalcSend', { k: v.fmt.num(kB, 0), r: s.rate, t: q ?? timeText(v, sum.send) }), x, y, cw, { size: 13, maxLines: 2 }) + 4;
+  y += paragraph(v, v.tr('lCalcWait', { n: q ?? n + 2, p: s.ping, t: q ?? timeText(v, sum.wait) }), x, y, cw, { size: 13, maxLines: 2 }) + 2;
+  y += paragraph(v, v.tr('lCalcSend', { k: q ?? v.fmt.num(kB, 0), r: s.rate, t: q ?? timeText(v, sum.send) }), x, y, cw, { size: 13, maxLines: 2 }) + 4;
   if (r.h - y > 34) y += paragraph(v, v.tr('lNote'), x, y, cw, { size: 12, color: v.th.muted, maxLines: 3 }) + 6;
   if (tw) drawTile(v, { x: r.w - 8 - tw, y: top, w: tw, h: r.h - top - 6 }, 'stoppuhr', v.tr('tileWatch'));
   else if (r.h - y > 84) drawTile(v, { x, y, w, h: r.h - y - 6 }, 'stoppuhr', v.tr('tileWatch'));

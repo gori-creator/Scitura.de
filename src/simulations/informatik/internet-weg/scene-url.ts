@@ -106,7 +106,7 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
   // Liste der Teile
   const tw = v.compact ? 0 : 210;
   const lw = w - (tw ? tw + 14 : 0);
-  const rowH = v.compact ? 44 : 54;
+  const rowH = v.compact ? 46 : 54;
   const cols = v.compact ? 1 : 2;
   const cwid = (lw - (cols - 1) * 8) / cols;
   const listTop = y;

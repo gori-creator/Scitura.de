@@ -102,7 +102,7 @@ export function drawMap(v: View, r: Rect, s: MapState): MapLayout {
     g.restore();
     text(v, name, p.x, ly, { size: 11.5, weight: 600, align: 'center' });
     if (s.tap) {
-      const h = Math.max(44, L.size);
+      const h = Math.max(46, L.size);
       v.hit(`node-${n.id}`, { x: p.x - h / 2, y: p.y - h / 2, w: h, h }, v.tr(off ? 'nodeOff' : 'nodeOn', { n: name }));
     }
   }

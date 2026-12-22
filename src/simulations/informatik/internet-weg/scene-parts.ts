@@ -231,7 +231,7 @@ export function browserWindow(v: View, r: Rect, screen: Screen, host: string): v
 }
 
 /** Titelzeile mit Schrittzähler rechts. */
-export function titleRow(v: View, s: string, w: number, step?: { i: number; n: number }): void {
+export function titleRow(v: View, s: string, w: number, step?: { i: number; n: number | null }): void {
   text(v, s, 8, 21, { size: v.compact ? 14 : 16, weight: 700 });
-  if (step) text(v, v.tr(v.compact ? 'stepShort' : 'stepOf', step), w - 8, 21, { size: 12.5, weight: 600, align: 'right', color: v.th.muted });
+  if (step) text(v, step.n === null ? v.tr('stepOnly', { i: step.i }) : v.tr(v.compact ? 'stepShort' : 'stepOf', { i: step.i, n: step.n }), w - 8, 21, { size: 12.5, weight: 600, align: 'right', color: v.th.muted });
 }

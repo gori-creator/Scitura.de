@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { measure, paragraph, text, type View } from './common';
-import { DEVICES, NAT_STEPS, packetAt, PUBLIC_IP, SERVER_IP, SERVICES, type ServiceId } from './model';
+import { DEVICES, NAT_STEPS, packetAt, PUBLIC_IP, SERVICES, type ServiceId } from './model';
 import { along, answerColor, arrowHead, askColor, banner, device, letter, titleRow, type Pt, type Tone } from './scene-parts';
 import { drawTile } from './tiles';
 
@@ -97,7 +97,7 @@ export function drawAddr(v: View, r: Rect, s: AddrState): void {
   device(v, 'home', L.home.x, L.home.y, L.size, { active: s.step === 3 || s.step === 5, color: v.th.series[4] });
   under(L.home, v.tr('aHome'), PUBLIC_IP, true, v.compact);
   device(v, 'server', L.web.x, L.web.y, L.size, { active: s.step === 4, color: answerColor(v) });
-  under(L.web, v.tr('aServer'), SERVER_IP, false, v.compact);
+  under(L.web, v.tr('aServer'), SERVICES[s.service].ip, false, v.compact);
   const me = L.dev[s.device]!;
   const way: [Pt, Pt] | null = s.step === 2 ? [me, L.home] : s.step === 3 ? [L.home, L.web] : s.step === 4 ? [L.web, L.home] : s.step === 5 ? [L.home, me] : null;
   if (way) {
@@ -165,7 +165,7 @@ function drawTable(v: View, x: number, y: number, w: number, s: AddrState): numb
     g.fillStyle = mine && known ? withAlpha(v.th.series[1]!, v.th.dark ? 0.24 : 0.12) : withAlpha(v.th.text, 0.04);
     g.fillRect(x, ry, w, rowH - 2);
     g.restore();
-    const hide = s.hidden && mine;
+    const hide = s.hidden;
     let fs = 12.5;
     while (fs > 11 && measure(v, `${d.ip}:${d.port}`, fs, 700, true) > x + w - c2 - 4) fs -= 0.5;
     text(v, known ? (hide ? '?' : String(d.outPort)) : '…', x + 6, ry + rowH / 2 - 1, { size: fs, mono: true, base: 'middle', weight: mine ? 700 : 400 });

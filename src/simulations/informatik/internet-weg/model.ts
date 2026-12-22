@@ -66,7 +66,7 @@ export const NODES: readonly NetNode[] = [
     code: '1',
     job: txt('Ein Router: Er liest die Zieladresse und gibt die Daten an die nächste Station weiter.', 'A router: it reads the destination address and passes the data on to the next station.'),
   },
-  { id: 'r2', kind: 'router', name: txt('R2', 'R2'), u: 0.5, v: 0.86, code: '2', job: txt('Ein Router auf dem anderen Weg. Er wird gebraucht, wenn R1 ausfällt.', 'A router on the other route. It is needed when R1 fails.') },
+  { id: 'r2', kind: 'router', name: txt('R2', 'R2'), u: 0.5, v: 0.86, code: '2', job: txt('Ein Router auf dem zweiten Weg. Über ihn geht es auch, wenn R1 ausfällt.', 'A router on the second route. It also works when R1 fails.') },
   { id: 'r3', kind: 'router', name: txt('R3', 'R3'), u: 0.665, v: 0.5, code: '3', job: txt('Ein Router mit vier Leitungen, ein Knotenpunkt in diesem Netz.', 'A router with four lines, a hub in this network.') },
   {
     id: 'r4',
@@ -577,12 +577,11 @@ export const DEVICES: readonly HomeDevice[] = [
 export const PUBLIC_IP = '198.51.100.7';
 
 export const SERVICES = {
-  web: { port: 443, name: txt('Webseite (https)', 'Web page (https)') },
-  mail: { port: 993, name: txt('E-Mail abrufen', 'Fetch e-mail') },
-  dns: { port: 53, name: txt('Name nachschlagen (DNS)', 'Look up a name (DNS)') },
+  web: { port: 443, ip: '203.0.113.10', name: txt('Webseite (https)', 'Web page (https)') },
+  mail: { port: 993, ip: '203.0.113.25', name: txt('E-Mail abrufen', 'Fetch e-mail') },
+  dns: { port: 53, ip: '203.0.113.53', name: txt('Name nachschlagen (DNS)', 'Look up a name (DNS)') },
 } as const;
 export type ServiceId = keyof typeof SERVICES;
-export const SERVER_IP = '203.0.113.10';
 
 export const NAT_STEPS = 5;
 
@@ -591,7 +590,7 @@ export function packetAt(step: number, device: number, service: ServiceId): { fr
   const d = DEVICES[device]!;
   const inside = `${d.ip}:${d.port}`;
   const outside = `${PUBLIC_IP}:${d.outPort}`;
-  const server = `${SERVER_IP}:${SERVICES[service].port}`;
+  const server = `${SERVICES[service].ip}:${SERVICES[service].port}`;
   if (step <= 2) return { from: inside, to: server };
   if (step === 3) return { from: outside, to: server };
   if (step === 4) return { from: server, to: outside };

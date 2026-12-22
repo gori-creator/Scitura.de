@@ -255,7 +255,7 @@ export default defineSimulation({
     function goTo(k: number): void {
       const next = Math.max(1, Math.min(length(), k));
       if (String(p.st) !== String(next)) ctx.set({ st: String(next) });
-      if (length()) ctx.announce(`${tr('stepOf', { i: next, n: length() })}: ${message()}`);
+      if (length()) ctx.announce(`${veiled() ? tr('stepOnly', { i: next }) : tr('stepOf', { i: next, n: length() })}: ${message()}`);
     }
 
     /* ---------------- Antippen ---------------- */
@@ -329,7 +329,7 @@ export default defineSimulation({
         case 'url': {
           const u = splitUrl(urlText());
           if ('error' in u) return { key: null, res: null };
-          return { key: `${tr('uName_port')}: ${u.port}`, res: `${tr('uName_host')}: ${u.host} · Domain: ${hostParts(u.host)?.domain ?? '–'}` };
+          return { key: veiled() ? null : `${tr('uName_port')}: ${u.port}`, res: `${tr('uName_host')}: ${u.host} · Domain: ${hostParts(u.host)?.domain ?? '–'}` };
         }
         case 'dns': {
           const site = siteOf(String(p.hn));
@@ -339,15 +339,15 @@ export default defineSimulation({
           if (isLoad(p)) {
             const s = loadState();
             const t = loadSum(s.ping, s.rate, s.images);
-            return { key: tr('lCalcWait', { n: s.images + 4, p: s.ping, t: '…' }), res: timeText(tv, t.total) };
+            return { key: veiled() ? null : tr('lCalcWait', { n: s.images + 4, p: s.ping, t: timeText(tv, t.wait) }), res: timeText(tv, t.total) };
           }
           const list = HTTP[p.pg as PageCase];
           const last = list[Math.min(list.length, step() + (list[step() - 1]!.dir === 'hin' ? 1 : 0)) - 1]!;
-          return { key: list[step() - 1]!.dir === 'hin' ? list[step() - 1]!.label[lang] : null, res: veiled() || list[step() - 1]!.status ? `${last.label[lang]}` : null };
+          return { key: list[step() - 1]!.dir === 'hin' ? list[step() - 1]!.label[lang] : null, res: last.label[lang] };
         }
         case 'adressen': {
           const s = addrState();
-          return { key: `${DEVICES[s.device]!.name[lang]}: ${DEVICES[s.device]!.ip}`, res: step() >= 3 || veiled() ? tr('aSees', { pub: `${PUBLIC_IP}:${DEVICES[s.device]!.outPort}` }) : null };
+          return { key: `${DEVICES[s.device]!.name[lang]}: ${DEVICES[s.device]!.ip}`, res: tr('aSees', { pub: `${PUBLIC_IP}:${DEVICES[s.device]!.outPort}` }) };
         }
         default:
           return { key: null, res: null };

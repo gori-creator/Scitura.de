@@ -2890,6 +2890,8 @@ em .hat::after {
 }
 
 .prose code {
+  /* Lange Webadressen dürfen am Handy umbrechen */
+  overflow-wrap: break-word;
   padding: 1px 5px;
   border-radius: 5px;
   background: var(--surface-2);

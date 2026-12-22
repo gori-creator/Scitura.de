@@ -24,7 +24,6 @@ import {
   parseOff,
   PUBLIC_IP,
   routeTo,
-  SERVER_IP,
   SERVICES,
   SITES,
   SIZE,
@@ -113,7 +112,7 @@ describe('Anordnung', () => {
       [{ x: 4, y: 32, w: 345, h: 306 }, true],
     ] as const) {
       const L = mapLayout(r, compact);
-      const min = Math.max(44, L.size);
+      const min = Math.max(46, L.size);
       const list = NODES.map((n) => L.pos[n.id]);
       list.forEach((p, i) => {
         expect(p.x - min / 2).toBeGreaterThanOrEqual(r.x - 1);
@@ -288,7 +287,7 @@ describe('Absender und Ports', () => {
   it('Adressen nur aus privaten Bereichen und Dokumentationsbereichen', () => {
     const doc = (s: string) => ['192.0.2.', '198.51.100.', '203.0.113.'].some((x) => s.startsWith(x)) && parseIpv4(s) !== null;
     expect(DEVICES.every((d) => isPrivateIpv4(d.ip))).toBe(true);
-    for (const ip of [PUBLIC_IP, SERVER_IP, ...Object.values(SITES).flatMap((s) => (s.ip ? [s.ip] : []))]) expect(doc(ip), ip).toBe(true);
+    for (const ip of [PUBLIC_IP, ...Object.values(SERVICES).map((s) => s.ip), ...Object.values(SITES).flatMap((s) => (s.ip ? [s.ip] : []))]) expect(doc(ip), ip).toBe(true);
   });
   it('draußen gibt es keine private Adresse, und die Antwort findet zurück', () => {
     for (let d = 0; d < DEVICES.length; d++)
