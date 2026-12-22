@@ -110,7 +110,7 @@ Wo es passt: erst schätzen („Was gibt das Programm aus?“, „Wie viele Verg
 Informatik beginnt je nach Land in Klasse 5 bis 9. Jede Sek.-I-Simulation hat eine Ansicht ohne Vorwissen (kurze Sätze, große Bedienelemente, keine Formeln); jede Oberstufen-Simulation eine vertiefte Ansicht für den Leistungskurs. Aufgaben auf beiden Niveaus.
 
 ### 3.5 Für die Lehrkraft
-Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet. Das Lernmaterial nennt **keine Ländernamen** (Regel des Projekts, `tests/lernmaterial-neutral.test.ts`); der Lehrplanbezug je Land steht in den Länder-Lehrplänen (`src/curriculum/lehrplaene/`) und im Steckbrief. Wo sinnvoll, nennt das Lernmaterial eine Unplugged-Variante für den Unterricht.
+Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet (Ausnahme: Programme der Lehrsprache; sie laufen im eigenen Interpreter mit Grenzen für Schritte, Ausgabe, Text und Listen und dürfen sofort ein Ergebnis zeigen). Das Lernmaterial nennt **keine Ländernamen** (Regel des Projekts, `tests/lernmaterial-neutral.test.ts`); der Lehrplanbezug je Land steht in den Länder-Lehrplänen (`src/curriculum/lehrplaene/`) und im Steckbrief. Wo sinnvoll, nennt das Lernmaterial eine Unplugged-Variante für den Unterricht.
 
 ## 4. Einheitliches Aussehen
 

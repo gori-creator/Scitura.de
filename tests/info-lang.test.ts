@@ -37,6 +37,53 @@ function errorOf(src: string): LangError {
   return r.error;
 }
 
+describe('Grenzen gegen Programme, die die Seite lahmlegen', () => {
+  it('hält Listen an, die sich selbst enthalten', () => {
+    expect(errorOf('a = []\na.append(a)\nprint(a)').code).toBe('nestLimit');
+    expect(errorOf('a = [0]\na[0] = a').code).toBe('nestLimit');
+    expect(errorOf('a = [[]]\nb = a[0]\nb.insert(0, a)').code).toBe('nestLimit');
+  });
+  it('hält Listen an, die sich in jedem Schritt verdoppeln', () => {
+    expect(errorOf('a = [0]\nfor i in range(40):\n    a = [a, a]').code).toBe('nestLimit');
+    expect(errorOf('a = [0]\nfor i in range(40):\n    a = [a] * 2').code).toBe('nestLimit');
+  });
+  it('schreibt nachträglich gewachsene Listen verkürzt und vergleicht sie nicht', () => {
+    const grow = 'x = [0]\na = [x] * 900\nfor i in range(900):\n    x.append(i)\n';
+    expect(out(`${grow}print(a)`)).toEqual(['[...]']);
+    expect(errorOf(`${grow}b = a == a[0:900]`).code).toBeTruthy();
+    expect(errorOf(`${grow}print(a == [x])`).code).toBe('nestLimit');
+  });
+  it('erlaubt übliche verschachtelte Listen', () => {
+    expect(out('g = []\nfor i in range(30):\n    g.append([i] * 30)\nprint(len(g), g[29][0])')).toEqual(['30 29']);
+    expect(out('print([[1, 2], [3, [4]]])')).toEqual(['[[1, 2], [3, [4]]]']);
+  });
+  it('meldet zu tiefe Klammern und Vorzeichen als Schreibfehler', () => {
+    const code = (s: string) => {
+      try {
+        parseProgram(s);
+        return '';
+      } catch (e) {
+        return (e as LangError).code;
+      }
+    };
+    expect(code(`x = ${'('.repeat(1700)}1${')'.repeat(1700)}`)).toBe('tooDeep');
+    expect(code(`x = ${'['.repeat(1700)}1${']'.repeat(1700)}`)).toBe('tooDeep');
+    expect(code(`x = ${'-'.repeat(3000)}1`)).toBe('tooDeep');
+    expect(code(`x = ${'not '.repeat(900)}1`)).toBe('tooDeep');
+    expect(code(`x = ${'2**'.repeat(1200)}1`)).toBe('tooDeep');
+    expect(code(`x = ${'('.repeat(25)}1${')'.repeat(25)}`)).toBe('');
+    expect(out(`print(${'1+'.repeat(1900)}1)`)).toEqual(['1901']);
+  });
+  it('nennt bei zu viel Ausgabe die Ausgabe, nicht eine Liste', () => {
+    const e = errorOf('while True:\n    print(1)');
+    expect(e.code).toBe('outputLimit');
+    expect(errorMessage(e, 'de')).toContain('500 Ausgabezeilen');
+  });
+  it('sagt, wenn ein Wert nicht in der Liste vorkommt', () => {
+    expect(errorMessage(errorOf('print([1, 2].index(5))'), 'de')).toContain('5 in der Liste gesucht');
+  });
+});
+
 describe('Lexer', () => {
   it('erzeugt INDENT und DEDENT', () => {
     const kinds = tokenize('if x:\n    y = 1\nz = 2').map((t) => t.kind);

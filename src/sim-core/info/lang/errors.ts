@@ -183,8 +183,8 @@ const MESSAGES: Record<string, Template> = {
     en: 'In line {line} {a} has no elements that can be accessed with [ ].',
   },
   notIterable: {
-    de: 'In Zeile {line} kann die `for`-Schleife nicht laufen: Der Wert ist {a}. Möglich sind eine Liste, ein Text oder `range(…)`.',
-    en: 'In line {line} the `for` loop cannot run over {a} (only over a list, a text or `range(…)`).',
+    de: 'In Zeile {line} lässt sich {a} nicht Element für Element durchlaufen. Möglich sind eine Liste, ein Text oder `range(…)`.',
+    en: 'In line {line} {a} cannot be gone through element by element (only a list, a text or `range(…)`).',
   },
   numberTooBig: {
     de: 'In Zeile {line} wird eine Zahl zu groß für die Lehrsprache.',
@@ -193,6 +193,22 @@ const MESSAGES: Record<string, Template> = {
   listTooLong: {
     de: 'In Zeile {line} wird eine Liste länger als {max} Elemente (Grenze der Lehrsprache).',
     en: 'In line {line} a list gets longer than {max} elements (limit of the teaching language).',
+  },
+  nestLimit: {
+    de: 'In Zeile {line} sind Listen zu tief ineinander verschachtelt oder zusammen zu groß (höchstens {max} Ebenen und {n} Elemente). Enthält sich eine Liste selbst?',
+    en: 'In line {line} lists are nested too deeply or too large in total (at most {max} levels and {n} elements). Does a list contain itself?',
+  },
+  tooDeep: {
+    de: 'In Zeile {line} sind zu viele Klammern oder Vorzeichen ineinander verschachtelt.',
+    en: 'In line {line} too many brackets or signs are nested inside each other.',
+  },
+  outputLimit: {
+    de: 'Angehalten nach {max} Ausgabezeilen (Zeile {line}). Vielleicht endet eine Schleife nie: Ändert sich ihre Bedingung?',
+    en: 'Stopped after {max} lines of output (line {line}). Maybe a loop never ends: does its condition change?',
+  },
+  notInList: {
+    de: 'In Zeile {line} wird {a} in der Liste gesucht, kommt dort aber nicht vor.',
+    en: 'In line {line} {a} is searched in the list but does not occur there.',
   },
   strTooLong: {
     de: 'In Zeile {line} wird ein Text länger als {max} Zeichen (Grenze der Lehrsprache).',

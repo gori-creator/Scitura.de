@@ -140,7 +140,7 @@ Fehler sind **Hinweise, keine Strafe**. Die Meldung nennt die **Zeile** und den 
 | „In Zeile 1 kenne ich den Namen „mvoe“ nicht … Meintest du „move“?“ | Tippfehler im Befehl. |
 | „Angehalten nach 2000 Schritten (Schrittgrenze).“ | Eine Schleife hört nicht auf, etwa `while True:`. Prüfe, ob sich die Bedingung je ändert. |
 
-Die Schrittgrenze ist eine **Schutzgrenze**: Sie beweist nicht, dass ein Programm unendlich läuft, sie bricht nur nach 2000 Schritten ab. Außerdem gilt: höchstens 50 verschachtelte Aufrufe und ein Programmtext im Link bis 2000 Zeichen.
+Die Schrittgrenze ist eine **Schutzgrenze**: Sie beweist nicht, dass ein Programm unendlich läuft, sie bricht nur nach 2000 Schritten ab. Außerdem gilt: höchstens 50 verschachtelte Aufrufe und ein Programmtext im Link bis 4000 Zeichen.
 
 ## Blöcke und Text: dasselbe Programm
 
@@ -237,7 +237,7 @@ Mit Schleife: 5 Blöcke (die Schleife und 4 Befehle darin), 16 ausgeführte Befe
 <details>
 <summary>Lösung</summary>
 
-Der Roboter sammelt 5 Münzen (10 Befehle), das Programm endet ohne Fehler, aber die Meldung lautet: „Programm fertig, aber noch nicht gelöst: Es liegen noch 1 Münze in der Welt.“ Nötig ist `range(6)`. Zähle die Durchläufe, nicht den letzten Wert von `i`.
+Der Roboter sammelt 5 Münzen (10 Befehle), das Programm endet ohne Fehler, aber die Meldung lautet: „Programm fertig, aber noch nicht gelöst: Es liegt noch 1 Münze in der Welt.“ Nötig ist `range(6)`. Zähle die Durchläufe, nicht den letzten Wert von `i`.
 
 </details>
 

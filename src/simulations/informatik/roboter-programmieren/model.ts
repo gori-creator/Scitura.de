@@ -407,7 +407,7 @@ export function checkGoals(start: World, end: World, goals: readonly Goal[], out
     if (g === 'reach' && end.goal !== cellIndex(end, end.x, end.y)) missing.push(txt('Der Roboter steht nicht auf dem Ziel.', 'The robot is not on the goal.'));
     if (g === 'coins') {
       const left = coinsLeft(end);
-      if (left > 0) missing.push(txt(`Es liegen noch ${left} Münze${left === 1 ? '' : 'n'} in der Welt.`, `${left} coin${left === 1 ? '' : 's'} still lie${left === 1 ? 's' : ''} in the world.`));
+      if (left > 0) missing.push(txt(`Es ${left === 1 ? 'liegt' : 'liegen'} noch ${left} Münze${left === 1 ? '' : 'n'} in der Welt.`, `${left} coin${left === 1 ? '' : 's'} still lie${left === 1 ? 's' : ''} in the world.`));
     }
     if (g === 'paint' && !paintMatches(end)) {
       const wrong = end.painted.filter((p, i) => p && !end.target[i]).length;

@@ -5,7 +5,7 @@
  * im Ablauf ansehen.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { chip, heading, paragraph, text, type View } from './common';
+import { chip, heading, measure, paragraph, text, type View } from './common';
 import type { CaseResult } from './model';
 import type { Exercise } from './programs';
 import { drawEditorArea, drawStatus, fitMono, statusHeight, type EditorAreaState, type Status } from './scene-write';
@@ -35,13 +35,24 @@ export function drawCases(v: View, r: Rect, results: readonly CaseResult[], sele
   let y = r.y + 20;
   const rowH = v.compact ? 48 : 44;
   const markW = 30;
-  const callW = (r.w - markW) * 0.42;
-  const expW = (r.w - markW) * 0.24;
-  const gotW = r.w - markW - callW - expW;
+  const gotOf = (res: CaseResult) => (res.status === 'error' ? v.tr('gotError') : (res.got ?? ''));
+  // Spalten nach Inhalt; passt der Aufruf so nicht ganz hin, bekommt er eine eigene Zeile
+  const need = (head: string, values: string[]) => Math.max(measure(v, v.tr(head), 12, 600), ...values.map((s) => measure(v, s, 13, 700, true))) + 14;
+  const free = r.w - markW;
+  const callNeed = need('colCall', results.map((q) => q.test.call));
+  const expNeed = need('colExpect', results.map((q) => q.test.expect));
+  const gotNeed = need('colGot', results.map(gotOf));
+  const stacked = callNeed + expNeed + gotNeed > free;
+  const spare = stacked ? 0 : (free - callNeed - expNeed - gotNeed) / 3;
+  const callW = stacked ? free : callNeed + spare;
+  const expW = stacked ? free / 2 : expNeed + spare;
+  const gotW = stacked ? free / 2 : free - callW - expW;
   // Kopf
   text(v, v.tr('colCall'), r.x + markW, y + 12, { size: 12, color: v.th.muted, weight: 600 });
-  text(v, v.tr('colExpect'), r.x + markW + callW, y + 12, { size: 12, color: v.th.muted, weight: 600 });
-  text(v, v.tr('colGot'), r.x + markW + callW + expW, y + 12, { size: 12, color: v.th.muted, weight: 600 });
+  if (!stacked) {
+    text(v, v.tr('colExpect'), r.x + markW + callW, y + 12, { size: 12, color: v.th.muted, weight: 600 });
+    text(v, v.tr('colGot'), r.x + markW + callW + expW, y + 12, { size: 12, color: v.th.muted, weight: 600 });
+  }
   y += 18;
   results.forEach((res, i) => {
     const rr: Rect = { x: r.x, y, w: r.w, h: rowH };
@@ -57,11 +68,22 @@ export function drawCases(v: View, r: Rect, results: readonly CaseResult[], sele
     g.stroke();
     g.restore();
     text(v, m.mark, rr.x + markW / 2 + 2, rr.y + rowH / 2 + 1, { size: 17, weight: 700, color: col, align: 'center', base: 'middle' });
-    const cy = rr.y + rowH / 2 + 1;
-    text(v, fitMono(v, res.test.call, callW - 8, 13), rr.x + markW, cy, { size: 13, mono: true, base: 'middle' });
-    text(v, fitMono(v, res.test.expect, expW - 8, 13), rr.x + markW + callW, cy, { size: 13, mono: true, base: 'middle' });
-    const got = res.status === 'error' ? v.tr('gotError') : (res.got ?? '');
-    text(v, fitMono(v, got, gotW - 8, 13), rr.x + markW + callW + expW, cy, { size: 13, mono: true, base: 'middle', weight: res.status === 'pass' ? 400 : 700, color: res.status === 'pass' ? v.th.text : col });
+    const callY = rr.y + (stacked ? rowH * 0.3 : rowH / 2) + 1;
+    const cy = stacked ? rr.y + rowH * 0.72 : callY;
+    text(v, fitMono(v, res.test.call, callW - 8, 13), rr.x + markW, callY, { size: 13, mono: true, base: 'middle' });
+    // In der zweizeiligen Fassung steht die Überschrift vor jedem Wert
+    const cell = (head: string, x: number, w: number): [number, number] => {
+      if (!stacked) return [x, w - 8];
+      const label = `${v.tr(head)} `;
+      text(v, label, x, cy, { size: 12, color: v.th.muted, base: 'middle' });
+      const lw = measure(v, label, 12) + 3;
+      return [x + lw, w - lw - 8];
+    };
+    const [ex, ew] = cell('colExpect', rr.x + markW + (stacked ? 0 : callW), expW);
+    text(v, fitMono(v, res.test.expect, ew, 13), ex, cy, { size: 13, mono: true, base: 'middle' });
+    const got = gotOf(res);
+    const [gx, gw] = cell('colGot', rr.x + markW + (stacked ? expW : callW + expW), gotW);
+    text(v, fitMono(v, got, gw, 13), gx, cy, { size: 13, mono: true, base: 'middle', weight: res.status === 'pass' ? 400 : 700, color: res.status === 'pass' ? v.th.text : col });
     const label = `${v.tr(m.label)}: ${res.test.call}, ${v.tr('colExpect')} ${res.test.expect}, ${v.tr('colGot')} ${got}`;
     v.hit(`case${i}`, rr, label);
     y += rowH + 5;

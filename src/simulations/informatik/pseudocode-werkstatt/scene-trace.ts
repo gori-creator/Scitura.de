@@ -203,7 +203,7 @@ export function drawTraceTable(v: View, r: Rect, tr: Trace, upto: number, curren
     if (scope) text(v, fitMono(v, scope, c.w - 8, 11), x + 4, headY + 25, { size: 11, base: 'middle', color: v.th.muted });
     x += c.w;
   }
-  if (hiddenCols > 0) text(v, v.tr('colsHidden', { n: hiddenCols }), r.x + r.w - 10, r.y + 16, { size: 11.5, color: v.th.muted, align: 'right' });
+  if (hiddenCols > 0) text(v, v.tr(hiddenCols === 1 ? 'colsHidden1' : 'colsHidden', { n: hiddenCols }), r.x + r.w - 10, r.y + 16, { size: 11.5, color: v.th.muted, align: 'right' });
   else if (start > 0) text(v, v.tr('rowsHidden', { n: start }), r.x + r.w - 10, r.y + 16, { size: 11.5, color: v.th.muted, align: 'right' });
   let y = headY + headH;
   shownRows.forEach(({ row, idx }) => {

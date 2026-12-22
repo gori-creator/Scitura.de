@@ -196,7 +196,6 @@ export function makeTask(n: number): RobotTask {
         world,
         options: null,
         answer: line,
-        unit: txt('Zeile', 'line'),
         solution: txt(
           `Vor dem Roboter sind ${len} freie Felder. Die ersten ${len} move() klappen, das nächste in Zeile ${line} stößt gegen die Wand: „Vor dem Roboter ist eine Wand …“.`,
           `There are ${len} free squares in front of the robot. The first ${len} move() work, the next one in line ${line} hits the wall: “There is a wall in front of the robot …”.`,
@@ -241,8 +240,8 @@ export function makeTask(n: number): RobotTask {
         options: null,
         answer: out,
         solution: txt(
-          `count beginnt bei 0 und wird auf jedem Münzfeld um 1 erhöht („count = count + 1“ heißt: alten Wert nehmen, 1 addieren, wieder speichern). Es liegen ${out} Münzen im Gang.`,
-          `count starts at 0 and is increased by 1 on every coin square (“count = count + 1” means: take the old value, add 1, store it again). There are ${out} coins in the corridor.`,
+          `count beginnt bei 0 und wird auf jedem Münzfeld um 1 erhöht („count = count + 1“ heißt: alten Wert nehmen, 1 addieren, wieder speichern). Im Gang ${out === 1 ? 'liegt 1 Münze' : `liegen ${out} Münzen`}.`,
+          `count starts at 0 and is increased by 1 on every coin square (“count = count + 1” means: take the old value, add 1, store it again). There ${out === 1 ? 'is 1 coin' : `are ${out} coins`} in the corridor.`,
         ),
       };
     }
