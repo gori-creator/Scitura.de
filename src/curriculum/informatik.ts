@@ -648,7 +648,21 @@ export const informatik: Subject = {
         ]),
         topic('aussagenlogik', L('Aussagenlogik', 'Propositional logic'), [
           // Nr. 37 in docs/INFORMATIK-PLAN.md
-          planned('aussagenlogik', L('Aussagenlogik und Wahrheitstafeln', 'Propositional logic and truth tables'), [6, 13]),
+          {
+            id: 'aussagenlogik',
+            status: 'ready',
+            slug: L('aussagenlogik-wahrheitstafeln', 'propositional-logic-truth-tables'),
+            title: L('Aussagenlogik und Wahrheitstafeln', 'Propositional logic and truth tables'),
+            summary: L(
+              'Und, oder, nicht: Aussagen aus dem Alltag verknüpfen, Wahrheitstafeln ausfüllen, Bedingungen in Programmen auswerten, Ausdrücke umformen und mit dem KV-Diagramm vereinfachen. Mit Aufgaben.',
+              'And, or, not: combine everyday statements, fill in truth tables, evaluate conditions in programs, rewrite expressions and simplify them with a Karnaugh map. With tasks.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Aussagenlogik', 'Wahrheitstafel', 'Wahrheitstabelle', 'UND', 'ODER', 'NICHT', 'XOR', 'entweder-oder', 'wenn-dann', 'Implikation', 'Bedingung', 'and or not', 'Kurzschlussauswertung', 'De Morgan', 'boolesche Algebra', 'disjunktive Normalform', 'DNF', 'KV-Diagramm', 'Karnaugh-Veitch'],
+              ['propositional logic', 'truth table', 'AND', 'OR', 'NOT', 'XOR', 'either-or', 'if-then', 'implication', 'condition', 'short-circuit evaluation', 'De Morgan', 'Boolean algebra', 'disjunctive normal form', 'DNF', 'Karnaugh map'],
+            ),
+          },
         ]),
         topic('physical-computing', L('Physical Computing', 'Physical computing'), [
           // Nr. 55 in docs/INFORMATIK-PLAN.md
@@ -790,7 +804,21 @@ export const informatik: Subject = {
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md
-          planned('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [9, 13]),
+          {
+            id: 'schichtenmodell',
+            status: 'ready',
+            slug: L('protokolle-und-schichtenmodell', 'protocols-and-the-layer-model'),
+            title: L('Protokolle und Schichtenmodell', 'Protocols and the layer model'),
+            summary: L(
+              'Eine Nachricht wird Schicht für Schicht verpackt und ausgepackt, Protokolle werden den Schichten zugeordnet, TCP wiederholt verlorene Pakete, UDP nicht, und die Köpfe kosten Platz. Mit Aufgaben.',
+              'A message is wrapped and unwrapped layer by layer, protocols are sorted into layers, TCP repeats lost packets and UDP does not, and the headers take up room. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Protokoll', 'Schichtenmodell', 'TCP/IP', 'OSI', 'TCP', 'UDP', 'IP', 'Ethernet', 'MAC-Adresse', 'Port', 'Kapselung', 'Verpacken', 'Handshake', 'Sequenznummer', 'Bestätigung', 'Paketverlust', 'Overhead', 'Header'],
+              ['protocol', 'layer model', 'TCP/IP', 'OSI', 'TCP', 'UDP', 'IP', 'Ethernet', 'MAC address', 'port', 'encapsulation', 'handshake', 'sequence number', 'acknowledgement', 'packet loss', 'overhead', 'header'],
+            ),
+          },
         ]),
       ],
     }),
