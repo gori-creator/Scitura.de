@@ -46,7 +46,7 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 | 10 | Ein Gewicht; Üben (Gradient Descent) | ca. 250 × 80 / ca. 160 × 78 | gezeichnetes Profil mit zwei Tälern und Kugel | Bild für den Weg bergab; zeigt auch, dass es mehrere Täler gibt. |
 | 11 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | ca. 160 × 100 / – | gezeichnetes aufgeschlagenes Heft | Auswendig lernen statt verstehen: Vergleich für Überanpassung. |
 | 12 | Üben (Startgewichte, Backpropagation) | ca. 270 × 206 / ca. 290 × 170 | zwei gezeichnete Zahnräder | Eine Änderung wirkt durch alle Schichten weiter: Vergleich für die Kettenregel. |
-| 13 | Üben (Grenze ohne versteckte Schicht) | ca. 270 × 206 / ca. 290 × 170 | gezeichneter Wanderstiefel | Schritt für Schritt: Bild für das Vorgehen in kleinen Schritten. |
+| 13 | Üben (Gradient Descent) | ca. 270 × 206 / ca. 290 × 170 | gezeichneter Wanderstiefel | Schritt für Schritt: Bild für das Vorgehen in kleinen Schritten. |
 
 ### Prompts
 

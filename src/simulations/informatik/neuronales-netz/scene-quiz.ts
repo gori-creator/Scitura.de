@@ -7,15 +7,14 @@ import { badColor, drawCurve, drawNet, mainColor, okColor, panel, type Tv } from
 import { CURVE_EPOCHS, judgeBuild, parseBuild, type NetTask, type Verdict } from './tasks';
 import { drawTile, type ImageKey } from './tiles';
 
-/** Kachel je Aufgabenart (nur bei Aufgaben ohne eigene Zeichnung). */
-const TASK_TILE: Partial<Record<number, ImageKey>> = { 7: 'tal' };
 /** Bei den Wissensfragen wechselt das Bild mit dem Thema. */
 const WORD_TILES: readonly ImageKey[] = ['mischpult', 'heft', 'stoppuhr', 'zahnraeder'];
-const DEEP_TILES: readonly ImageKey[] = ['heft', 'wanderer', 'zahnraeder', 'mischpult'];
+const DEEP_TILES: readonly ImageKey[] = ['heft', 'zahnraeder', 'tomateReif', 'mischpult'];
+/** Kachel zur Aufgabe (nur bei Aufgaben ohne eigene Zeichnung). */
 function tileOf(task: NetTask): ImageKey | undefined {
   const round = Math.floor((task.n - 1) / 12);
   if (task.kind === 3 || task.kind === 5) return WORD_TILES[(round * 2 + (task.kind === 5 ? 1 : 0)) % 4];
-  return task.kind === 11 ? DEEP_TILES[round % 4] : TASK_TILE[task.kind];
+  return task.kind === 11 ? DEEP_TILES[round % 4] : task.kind === 7 ? (round % 2 ? 'wanderer' : 'tal') : undefined;
 }
 
 export interface QuizState {

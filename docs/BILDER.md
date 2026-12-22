@@ -4691,7 +4691,7 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `tal` | `src/assets/sims/neuronales-netz/tal-mit-kugel.webp` | 384 × 384 | Ein Gewicht; Üben (Gradient Descent) | gezeichnetes Profil mit zwei Tälern und Kugel |
 | `heft` | `src/assets/sims/neuronales-netz/vokabelheft.webp` | 384 × 384 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | gezeichnetes aufgeschlagenes Heft |
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
-| `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Grenze ohne versteckte Schicht) | gezeichneter Wanderstiefel |
+| `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
 
 ## Vorschaubilder beim Teilen (og:image)
 

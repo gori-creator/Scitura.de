@@ -65,6 +65,7 @@ interface Pen {
   label: (s: string, x: number, y: number, size?: number) => void;
   fill: (i: number, a?: number) => string;
   grey: string;
+  dark: boolean;
   ink: string;
 }
 
@@ -111,6 +112,7 @@ function withPen(v: View, r: Rect, f: (p: Pen) => void): void {
       g.fillText(t, x, y);
     },
     fill: (i, a = 0.35) => withAlpha(th.series[i]!, th.dark ? Math.min(1, a + 0.1) : a),
+    dark: th.dark,
     grey: withAlpha(th.text, 0.12),
     ink: withAlpha(th.text, 0.65),
   });
@@ -201,8 +203,7 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   tomateGruen: tomato(2),
   keks: cookie(3, 0.4),
   keksVerbrannt: (p) => {
-    cookie(3, 0.9)(p);
-    oval(p, 80, 62, 46, 44, p.grey);
+    cookie(3, p.dark ? 0.16 : 0.9)(p);
     p.path([
       [40, 50],
       [58, 58],
