@@ -120,11 +120,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.2",
               title: L("Grundlagen der klassischen Kryptologie", "Foundations of classical cryptology"),
               summary: L("Klartext, Geheimtext, Schlüssel; Transposition (z. B. Skytale) und Substitution (Cäsar, Vigenère); Prinzip von Kerckhoffs.", "Plaintext, ciphertext, key; transposition (for example scytale) and substitution (Caesar, Vigenère); Kerckhoffs’s principle."),
+              simulations: ["caesar"],
             },
             {
               code: "8.1.3",
               title: L("Angriffsmöglichkeiten", "Attack options"),
               summary: L("Brute-Force-Angriff, Known-Plaintext-Angriff und Häufigkeitsanalyse; Sicherheit der Verfahren beurteilen.", "Brute-force attack, known-plaintext attack and frequency analysis; judging the security of ciphers."),
+              simulations: ["caesar"],
             },
             {
               code: "8.1.4",
@@ -321,6 +323,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E4",
           title: L("Klassische kryptographische Verfahren (5 Std.)", "Classical cryptographic methods (5 h)"),
           summary: L("Grundbegriffe der Chiffrierung, historische Transpositions- und Substitutionsverfahren, Kerckhoffs, One-Time-Pad und Angriffsarten.", "Basic concepts of encryption, historical transposition and substitution ciphers, Kerckhoffs, one-time pad and types of attack."),
+          simulations: ["caesar"],
         },
         {
           code: "E5",
@@ -377,6 +380,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H7",
           title: L("Kryptologie (GK 20 %, im LK in Halbjahr 2)", "Cryptology (GK 20 %, advanced course in half-year 2)"),
           summary: L("Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels).", "Scytale, Caesar, Vigenère and attacks, Diffie-Hellman and RSA with small numbers (GK without computing the private key)."),
+          simulations: ["caesar"],
         },
         {
           code: "H8",

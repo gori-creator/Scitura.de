@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 29 · Informatik: Bilder für `caesar` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–28 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r29-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Chiffrierscheibe, Alphabete, Texte und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/caesar.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Ausnahme Nr. 8:** Dort „no text“ durch „no text except the six single letters“ ersetzen. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `chiffrierscheibe.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 2 | `brief-siegel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 3 | `wachstafel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 4 | `zettel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 5 | `zahlenschloss.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 6 | `schluesselbund.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 7 | `lupe-geheimtext.webp` | 512 × 384 | transparent | caesar | mittel | offen |
+| 8 | `buchstabensteine.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 9 | `rechenzentrum.webp` | 512 × 384 | transparent | caesar | mittel | offen |
+| 10 | `schloss-bauplan.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Chiffrierscheibe: neben der gezeichneten Scheibe | ca. 210 × 110 / entfällt | zwei Scheiben mit Buchstaben | Die gezeichnete Scheibe wird zum echten Werkzeug, das man anfassen und basteln kann. |
+| 2 | Ver- und Entschlüsseln; Üben | ca. 240 × 170 / ca. 330 × 150 | Umschlag mit Siegel | Ein Siegel zeigt nur, ob jemand geöffnet hat; geheim ist der Inhalt erst durch Verschlüsseln. |
+| 3 | Ver- und Entschlüsseln; Üben | ca. 240 × 170 / nur Üben | zwei Wachstafeln mit Griffel | So schrieb man zu Caesars Zeit kurze Nachrichten. |
+| 4 | Ver- und Entschlüsseln; Zweimal verschlüsseln; Üben | ca. 240 × 170 / nur Üben | gefalteter Zettel mit Geheimtext | Die Nachricht aus dem Alltag: Der Zettel geht durch viele Hände. |
+| 5 | Wie viele Schlüssel?; Üben | ca. 170 × 120 / nur Üben | Zahlenschloss mit vier Rädern | Bekannter Schlüsselraum: vier Räder, 10 000 Stellungen. |
+| 6 | Knacken: alle Schlüssel probieren | ca. 240 × 170 / entfällt | Ring mit sieben Schlüsseln | Brute Force heißt: jeden Schlüssel am Bund ins Schloss stecken. |
+| 7 | Knacken mit Tipp; Üben | ca. 240 × 150 / nur Üben | Lupe über einem Blatt mit Geheimtext | Genau hinsehen: Welche Zeichen kommen oft vor? |
+| 8 | Beliebige Substitution; Üben | ca. 190 × 150 / nur Üben | sechs Holzsteine mit Buchstaben | Buchstaben, die ihre Plätze tauschen. |
+| 9 | Wie viele Schlüssel?; Üben | ca. 170 × 120 / nur Üben | drei Serverschränke | Die einstellbaren Versuche pro Sekunde kommen von solchen Rechnern. |
+| 10 | Was weiß Eve? (Prinzip von Kerckhoffs) | ca. 200 × 200 / ca. 330 × 100 | Bauplan eines Schlosses, Schlüssel gestrichelt | Den Bauplan darf jeder kennen; ohne den Schlüssel bleibt das Schloss zu. |
+
+### Prompts
+
+1. > Two concentric brass cipher discs of different size on a common centre pin, both rims engraved with evenly spaced blank segments, the smaller inner disc turned slightly, seen from above at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+2. > An old folded letter made of thick cream paper closed with a round red wax seal with a plain pattern, lying flat, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > An ancient Roman wax tablet of two hinged wooden panels with dark smooth blank wax, opened flat, a metal stylus lying across it, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A small sheet of squared notebook paper folded twice and partly opened again, showing sharp creases, a pencil lying next to it, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A sturdy brass combination padlock with four blank ribbed metal wheels, closed, standing upright, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+6. > A large iron ring with about twenty-five different old metal keys fanned out, lying flat, seen from above, centred and filling about 90 % of the image height, landscape format 4 : 3
+7. > A classic magnifying glass with a wooden handle lying on a sheet of paper covered with rows of small abstract ink symbols that are not letters, some symbols enlarged by the lens, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > Six small square wooden letter tiles scattered loosely, each printed with exactly one black capital letter: Q, E, R, X, A, K, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > Three tall black server racks side by side with rows of plain modules and tiny green status lights, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+10. > A closed brass cylinder lock lying on an unrolled blue technical drawing with fine white line art of the same lock and no writing, no key visible, seen from above at a slight angle, centred and filling about 90 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `caesar` | two large concentric metal cipher discs with evenly spaced blank segments on a dark table, the inner disc turned, one segment pair across both rings glowing brightly, a red wax seal in the blurred background | offen |
+
 ## Runde 28 · Informatik: Bilder für `endliche-automaten` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–27 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r28-<lauf>`.

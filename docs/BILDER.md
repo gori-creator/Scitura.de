@@ -4504,6 +4504,23 @@ Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/ass
 | `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
 | `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
 
+### Caesar-Verschlüsselung (caesar)
+
+Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos, noch nicht geliefert (Runde 29 Nr. 1–10); Titelbild Runde 29 Nr. 11, bis dahin `thumb.svg`. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `scheibe` | `src/assets/sims/caesar/chiffrierscheibe.webp` | 512 × 384 | Chiffrierscheibe: neben der gezeichneten Scheibe | zwei Scheiben mit Buchstaben |
+| `brief` | `src/assets/sims/caesar/brief-siegel.webp` | 512 × 384 | Ver- und Entschlüsseln; Üben | Umschlag mit Siegel |
+| `tafel` | `src/assets/sims/caesar/wachstafel.webp` | 512 × 384 | Ver- und Entschlüsseln; Üben | zwei Wachstafeln mit Griffel |
+| `zettel` | `src/assets/sims/caesar/zettel.webp` | 512 × 384 | Ver- und Entschlüsseln; Zweimal verschlüsseln; Üben | gefalteter Zettel mit Geheimtext |
+| `schloss` | `src/assets/sims/caesar/zahlenschloss.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | Zahlenschloss mit vier Rädern |
+| `bund` | `src/assets/sims/caesar/schluesselbund.webp` | 512 × 384 | Knacken: alle Schlüssel probieren | Ring mit sieben Schlüsseln |
+| `lupe` | `src/assets/sims/caesar/lupe-geheimtext.webp` | 512 × 384 | Knacken mit Tipp; Üben | Lupe über einem Blatt mit Geheimtext |
+| `buchstaben` | `src/assets/sims/caesar/buchstabensteine.webp` | 512 × 384 | Beliebige Substitution; Üben | sechs Holzsteine mit Buchstaben |
+| `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
+| `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

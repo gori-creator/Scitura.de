@@ -449,7 +449,21 @@ export const informatik: Subject = {
       topics: [
         topic('klassische-verschluesselung', L('Klassische Verschlüsselung', 'Classical encryption'), [
           // Nr. 9 in docs/INFORMATIK-PLAN.md
-          planned('caesar', L('Caesar-Verschlüsselung', 'Caesar encryption'), [5, 11]),
+          {
+            id: 'caesar',
+            status: 'ready',
+            slug: L('caesar-verschluesselung', 'caesar-cipher'),
+            title: L('Caesar-Verschlüsselung', 'Caesar cipher'),
+            summary: L(
+              'Chiffrierscheibe drehen, eigene Nachrichten ver- und entschlüsseln, Geheimtexte mit allen 25 Schlüsseln knacken, das Alphabet beliebig mischen und prüfen, wie sicher das ist. Mit Aufgaben.',
+              'Turn the cipher disc, encrypt and decrypt your own messages, break ciphertexts with all 25 keys, shuffle the alphabet in any way and check how secure that is. With tasks.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Caesar', 'Cäsar', 'Verschlüsselung', 'verschlüsseln', 'entschlüsseln', 'Chiffrierscheibe', 'Klartext', 'Geheimtext', 'Schlüssel', 'Schlüsselraum', 'Brute Force', 'Substitution', 'monoalphabetisch', 'Kerckhoffs', 'Geheimschrift', 'Kryptologie'],
+              ['Caesar', 'cipher', 'encryption', 'encrypt', 'decrypt', 'cipher disc', 'plaintext', 'ciphertext', 'key', 'key space', 'brute force', 'substitution', 'monoalphabetic', 'Kerckhoffs', 'secret writing', 'cryptology'],
+            ),
+          },
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md

@@ -57,7 +57,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "2.2",
               title: L("Darstellungsformen von Daten", "Forms of representing data"),
               summary: L("Binärsystem, Umwandlung von Dezimalzahlen und Buchstaben in Bitmuster, 1D- und 2D-Codes mit Fehlertoleranz, Signal–Nachricht–Information, Pixelgrafiken; im 4-stündigen Niveau Mobilfunknetz, Steganografie, Caesar-Verschlüsselung und Alberti-Scheibe.", "Binary system, converting decimal numbers and letters into bit patterns, 1D and 2D codes with error tolerance, signal–message–information, pixel graphics; at the 4-hour level mobile networks, steganography, Caesar encryption and the Alberti disc."),
-              simulations: ["binaerzahlen", "pixelgrafik"],
+              simulations: ["binaerzahlen", "pixelgrafik", "caesar"],
             },
             {
               code: "2.3",
@@ -125,6 +125,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Informatik und Gesellschaft, Datenschutz und Datensicherheit", "Computer science and society, data protection and security"),
           summary: L("Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.", "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."),
+          simulations: ["caesar"],
         },
         {
           code: "Q2",

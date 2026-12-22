@@ -36,6 +36,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF1.2",
               title: L("Verschlüsselungsverfahren", "Encryption methods"),
               summary: L("Einfaches Transpositionsverfahren; Verschlüsselungsverfahren unter Sicherheitsaspekten vergleichen.", "A simple transposition cipher; comparing encryption methods with respect to security."),
+              simulations: ["caesar"],
             },
           ],
         },
@@ -128,7 +129,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP1",
           title: L("Information und Daten", "Information and data"),
           summary: L("Daten verarbeiten mit einer Programmiersprache (logische und arithmetische Operationen, Datentypen), Codierung von Pixel- und Vektorgrafiken, Substitutionsverfahren zum Verschlüsseln und Beurteilen von Verschlüsselungsverfahren.", "Processing data with a programming language (logical and arithmetic operations, data types), coding of raster and vector graphics, substitution ciphers for encrypting and assessing encryption methods."),
-          simulations: ["pseudocode-werkstatt", "pixelgrafik"],
+          simulations: ["pseudocode-werkstatt", "pixelgrafik", "caesar"],
         },
         {
           code: "WP2",

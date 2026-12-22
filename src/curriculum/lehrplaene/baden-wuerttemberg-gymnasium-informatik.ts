@@ -41,6 +41,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.4",
           title: L("Informationsgesellschaft und Datensicherheit", "Information society and data security"),
           summary: L("Schutzziele Verfügbarkeit, Vertraulichkeit und Integrität, Cäsar- und monoalphabetische Verschlüsselung samt Angriffen (Brute Force, Häufigkeitsanalyse), Datenschutz, Recht am Bild, Urheberrecht, personenbezogene Daten bei Diensten.", "Protection goals availability, confidentiality and integrity, Caesar and monoalphabetic encryption with attacks (brute force, frequency analysis), data protection, image rights, copyright, personal data in services."),
+          simulations: ["caesar"],
         },
       ],
     },
@@ -165,6 +166,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie (RSA)", "IMP mathematics: mathematical foundations of cryptology (RSA)"),
           summary: L("Modulare Arithmetik, Kongruenzgleichungen mit dem euklidischen Algorithmus, Cäsar als modulare Addition, modulare Multiplikation und Inverse, Einwegfunktion Primfaktorprodukt, modulares Potenzieren, RSA an kleinen Beispielen.", "Modular arithmetic, congruence equations with the Euclidean algorithm, Caesar as modular addition, modular multiplication and inverses, one-way function product of primes, modular exponentiation, RSA with small examples."),
+          simulations: ["caesar"],
         },
         {
           code: "10.M2",

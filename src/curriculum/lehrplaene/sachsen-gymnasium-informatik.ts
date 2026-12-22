@@ -70,6 +70,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.W",
           title: L("Wahlbereiche: Verschlüsselung von Informationen, Computer im Alltag, Computerspiele", "Elective areas: encryption of information, computers in daily life, computer games"),
           summary: L("Historische Verfahren (Substitution wie Cäsar oder Vigenère), Implementierung eines Spiels.", "Historical ciphers (substitution such as Caesar or Vigenère), implementing a game."),
+          simulations: ["caesar"],
         },
       ],
     },
