@@ -532,7 +532,7 @@ export default defineSimulation({
       const adj = parseSkeleton(iso.code);
       const nm = nameSkeleton(adj);
       const leftW = narrow ? W - 2 * pad : W * 0.56;
-      const molH = narrow ? H * 0.3 : H * 0.5;
+      const molH = narrow ? H * 0.3 : H * 0.56;
       text(`${formulaPlain(c)} · ${tx('Isomer', 'isomer')} ${idx} ${tx('von', 'of')} ${isomerCount(c)}`, pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
       drawStyled(adj, nm.chain, p.ist as Sty, { x: pad, y: pad + 22, w: leftW, h: molH - 22 }, { highlight: true, numbers: true });
       // Schritte
