@@ -55,4 +55,4 @@ Neu im Kern: `src/sim-core/info/sort` mit allen fünf Verfahren (Schritte, Zähl
 
 ## Bilder
 
-Runde 39 in `docs/BILDER-WUNSCHLISTE.md`.
+4 Fotos aus anderen Simulationen übernommen, 8 neue und das Titelbild bestellt: Runde 39 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

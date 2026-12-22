@@ -178,7 +178,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Iterative Algorithmen mit Variablen, Kontrollstrukturen und Struktogrammen, Modularisierung durch Unterprogramme, Suchen und Sortieren, Testen mit Fehlermeldungen.", "Iterative algorithms with variables, control structures and structure diagrams, modularisation with subroutines, searching and sorting, testing with error messages."),
-          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "pseudocode-werkstatt", "suchen"],
         },
         {
           code: "EF3",
@@ -209,7 +209,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Qualifikationsphase: Algorithmen", "Qualification phase: algorithms"),
           summary: L("Iterative und rekursive Algorithmen, Teilen und Herrschen (Leistungskurs auch Backtracking), Suchen und Sortieren iterativ und rekursiv, dynamische Datenstrukturen, Beurteilung nach Speicherbedarf und Zahl der Operationen.", "Iterative and recursive algorithms, divide and conquer (advanced course also backtracking), searching and sorting iteratively and recursively, dynamic data structures, assessment by memory use and number of operations."),
-          simulations: ["sortieren", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "suchen", "rekursion"],
         },
         {
           code: "Q3",

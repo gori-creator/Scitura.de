@@ -4715,6 +4715,25 @@ Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/
 | `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
 | `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
 
+### Bubble Sort (bubble-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/bubble-sort.md`. Ablage `src/assets/sims/bubble-sort/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 39 Nr. 1–8); Titelbild Runde 39 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 39.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `blasen` | `src/assets/sims/bubble-sort/seifenblasen.webp` (aus `sortieren/seifenblasen.webp`) | 384 × 384 | Selbst tauschen; Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `uhr` | `src/assets/sims/bubble-sort/stoppuhr.webp` (aus `sortieren/stoppuhr.webp`) | 384 × 384 | Aufwand ohne Abbruch; Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/bubble-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Üben (Wissensfragen) | gezeichnetes Motiv |
+| `kloetze` | `src/assets/sims/bubble-sort/holzkloetze.webp` (aus `sortieren/holzkloetze.webp`) | 384 × 384 | Üben (Vertauschungen) | gezeichnetes Motiv |
+| `glas` | `src/assets/sims/bubble-sort/sprudelglas.webp` | 384 × 384 | Selbst tauschen (fertig); Üben | gezeichnetes Glas mit Blasen |
+| `matroschkas` | `src/assets/sims/bubble-sort/matroschkas-unsortiert.webp` | 384 × 384 | Selbst tauschen; Üben (Nachbarn vergleichen) | vier gezeichnete Puppen verschiedener Größe |
+| `hase` | `src/assets/sims/bubble-sort/hase.webp` | 384 × 384 | Durchläufe (Weg großer Werte); Üben | gezeichneter Hase |
+| `schildkroete` | `src/assets/sims/bubble-sort/schildkroete.webp` | 384 × 384 | Durchläufe (Weg kleiner Werte); Üben | gezeichnete Schildkröte |
+| `treppe` | `src/assets/sims/bubble-sort/holztreppe.webp` | 384 × 384 | Aufwand und Abbruch; Üben | gezeichnete Treppe |
+| `stopp` | `src/assets/sims/bubble-sort/stoppschild.webp` | 384 × 384 | Aufwand mit Abbruch; Schritt für Schritt (mit Abbruch); Üben | gezeichnetes Achteck auf einem Pfosten |
+| `glaeser` | `src/assets/sims/bubble-sort/drei-glaeser.webp` | 384 × 384 | Fehler finden (Tauschen) | drei gezeichnete Gläser |
+| `kaefer` | `src/assets/sims/bubble-sort/marienkaefer.webp` | 384 × 384 | Fehler finden (alle übrigen); Üben | gezeichneter Marienkäfer |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

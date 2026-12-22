@@ -231,7 +231,21 @@ export const informatik: Subject = {
             ),
           },
           // Nr. 6a bis 6c in docs/INFORMATIK-PLAN.md
-          planned('bubble-sort', L('Bubble Sort', 'Bubble Sort'), [8, 13]),
+          {
+            id: 'bubble-sort',
+            status: 'ready',
+            slug: L('bubble-sort', 'bubble-sort'),
+            title: L('Bubble Sort', 'Bubble Sort'),
+            summary: L(
+              'Nachbarn selbst vergleichen und tauschen, das Programm Zeile für Zeile verfolgen, den Weg einzelner Werte durch die Durchläufe sehen, Vergleiche mit und ohne vorzeitigen Abbruch zählen und typische Programmfehler finden. Mit Aufgaben.',
+              'Compare and swap neighbours yourself, follow the program line by line, see the path of single values through the passes, count comparisons with and without early exit and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Bubble Sort', 'Bubblesort', 'Sortieren', 'Sortieren durch Vertauschen', 'Nachbarn tauschen', 'Durchlauf', 'vorzeitiger Abbruch', 'Vergleiche', 'Vertauschungen', 'Fehlstand', 'stabil', 'quadratisch', 'Programmfehler', 'Algorithmus'],
+              ['Bubble Sort', 'sorting', 'swap neighbours', 'pass', 'early exit', 'comparisons', 'swaps', 'inversion', 'stable', 'quadratic', 'debugging', 'algorithm'],
+            ),
+          },
           planned('selection-sort', L('Selection Sort', 'Selection Sort'), [8, 13]),
           planned('insertion-sort', L('Insertion Sort', 'Insertion Sort'), [8, 13]),
         ]),

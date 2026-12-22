@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 39 · Informatik: Bilder für `bubble-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–38 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r39-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Listen, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus Alltag und Natur. Vier Fotos sind schon da und aus `sortieren` übernommen (Seifenblasen, Stoppuhr, Spielkarten, Holzklötze). Steckbrief: `docs/informatik/steckbriefe/bubble-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `sprudelglas.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 2 | `matroschkas-unsortiert.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 3 | `hase.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 4 | `schildkroete.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 5 | `holztreppe.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 6 | `stoppschild.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 7 | `drei-glaeser.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+| 8 | `marienkaefer.webp` | 384 × 384 | transparent | bubble-sort | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst tauschen (fertig); Üben | ca. 200 × 160 / ca. 330 × 120 | gezeichnetes Glas mit Blasen | Zeigt, woher der Name kommt: Die Blasen steigen auf und werden nach oben größer. |
+| 2 | Selbst tauschen; Üben (Nachbarn vergleichen) | ca. 200 × 160 / ca. 330 × 120 | vier gezeichnete Puppen verschiedener Größe | Größen, die man mit einem Blick auf zwei Nachbarn vergleichen kann. |
+| 3 | Durchläufe (Weg großer Werte); Üben | ca. 206 × 136 / – | gezeichneter Hase | Große Werte kommen in einem Durchlauf weit nach hinten. |
+| 4 | Durchläufe (Weg kleiner Werte); Üben | ca. 206 × 136 / – | gezeichnete Schildkröte | Kleine Werte rücken je Durchlauf nur einen Platz vor. |
+| 5 | Aufwand und Abbruch; Üben | ca. 170 × 112 / – | gezeichnete Treppe | Die Vergleiche bilden eine Treppe: Jeder Durchlauf ist eine Stufe kürzer. |
+| 6 | Aufwand mit Abbruch; Schritt für Schritt (mit Abbruch); Üben | ca. 170 × 112 / – | gezeichnetes Achteck auf einem Pfosten | Vorzeitiger Abbruch: Hier ist Schluss. |
+| 7 | Fehler finden (Tauschen) | ca. 396 × 180 / ca. 330 × 90 | drei gezeichnete Gläser | Zum Vertauschen zweier Inhalte braucht man ein drittes Glas, im Programm eine Zwischenablage. |
+| 8 | Fehler finden (alle übrigen); Üben | ca. 396 × 180 / ca. 330 × 90 | gezeichneter Marienkäfer | Das Wort Bug für Programmfehler heißt übersetzt Käfer. |
+
+### Prompts
+
+1. > A tall clear glass of sparkling mineral water with many distinct gas bubbles rising, small bubbles at the bottom and clearly larger ones near the top, seen exactly from the side
+2. > Four closed wooden nesting dolls of clearly different sizes standing next to each other in a row in unsorted order: medium, very small, largest, small, painted in red, yellow, green and blue, seen from the front
+3. > A brown hare running at full stretch to the right, seen exactly from the side
+4. > A tortoise walking slowly to the left, seen exactly from the side, whole body visible
+5. > A small free-standing wooden staircase with exactly five steps, going up from left to right, seen exactly from the side so that the stepped outline is clearly visible
+6. > A plain red octagonal road sign with a white rim on a grey metal post, the red face completely empty without any lettering, seen from the front
+7. > Three identical straight drinking glasses side by side: the left one half filled with blue water, the middle one completely empty, the right one half filled with red water, seen exactly from the front
+8. > A single red ladybird with black spots, macro photograph seen from above, legs and antennae visible
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `bubble-sort` | five upright wooden bars of clearly different heights in a row on a table in unsorted order, two neighbouring bars in the middle lifted slightly and changing places, a few large shiny soap bubbles rising above them | offen |
+
 ## Runde 38 · Informatik: Bilder für `rekursion` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r38-<lauf>`.
