@@ -121,7 +121,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.3",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "Properties of algorithms (general, executable, finite, unambiguous), problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."),
-          simulations: ["pseudocode-werkstatt", "endliche-automaten", "halteproblem"],
+          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
         },
         {
           code: "W2.4",

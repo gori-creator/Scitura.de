@@ -181,14 +181,29 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.disc(103, 81, 6, p.fill(3, 0.8));
   },
   moebius: (p) => {
-    p.path([[24, 60], [46, 34], [70, 40], [96, 74], [120, 86], [140, 62], [124, 38], [96, 44], [70, 80], [44, 88]], undefined, true);
-    p.path([[34, 60], [50, 46], [66, 50], [94, 86], [126, 96], [150, 64], [128, 28], [90, 34], [66, 68], [46, 76]], p.fill(4, 0.25), true);
+    // Band mit halber Drehung: Kreis in der Ebene, Breite dreht sich um 180°
+    const at = (t: number, w: number): [number, number] => {
+      const r = 48 + w * Math.cos(t / 2);
+      return [80 + r * Math.cos(t) * 1.15, 60 + r * Math.sin(t) * 0.55 - w * Math.sin(t / 2)];
+    };
+    const n = 28;
+    for (let i = 0; i < n; i++) {
+      const [t0, t1] = [(i / n) * 2 * Math.PI, ((i + 1) / n) * 2 * Math.PI];
+      p.path([at(t0, -15), at(t1, -15), at(t1, 15), at(t0, 15)], p.fill(4, 0.2 + 0.25 * Math.abs(Math.cos(t0 / 2))), true);
+    }
   },
   endlostreppe: (p) => {
-    const ring: [number, number][] = [[30, 66], [46, 56], [62, 46], [78, 36], [96, 44], [114, 54], [132, 64], [114, 76], [96, 88], [78, 98], [62, 88], [46, 77]];
-    p.path(ring, p.fill(5, 0.3), true);
-    for (const [x, y] of ring) p.path([[x, y], [x, y - 8]]);
-    p.path(ring.map(([x, y]) => [x, y - 8]), undefined, true);
+    // Quadratischer Treppenring: Jede Stufe liegt höher als die vorige, und doch schließt er sich
+    const cells: [number, number][] = [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1]];
+    const order = cells.map((c, i) => ({ c, i })).sort((a, b) => a.c[0] + a.c[1] - (b.c[0] + b.c[1]));
+    for (const { c, i } of order) {
+      const x = 80 + (c[0] - c[1]) * 18;
+      const y = 36 + (c[0] + c[1]) * 10;
+      const h = 6 + i * 2.2;
+      p.path([[x - 18, y - h], [x, y + 10 - h], [x, y + 16], [x - 18, y + 6]], p.fill(5, 0.55), true);
+      p.path([[x, y + 10 - h], [x + 18, y - h], [x + 18, y + 6], [x, y + 16]], p.fill(5, 0.8), true);
+      p.path([[x, y - 10 - h], [x + 18, y - h], [x, y + 10 - h], [x - 18, y - h]], p.fill(5, 0.25), true);
+    }
   },
   spiegel: (p) => {
     for (let i = 0; i < 4; i++) p.box(20 + i * 14, 12 + i * 10, 120 - i * 28, 96 - i * 20, 3, p.fill(0, 0.1 + i * 0.07));

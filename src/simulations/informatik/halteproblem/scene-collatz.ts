@@ -33,6 +33,7 @@ function chart(v: View, r: Rect, s: CollatzView): void {
   const g = v.g;
   if (s.hidden) {
     paragraph(v, v.tr('hidCollatz'), r.x + 12, r.y + 12, r.w - 24, { size: 13.5, maxLines: 4 });
+    tileIfRoom(v, { x: r.x + 12, y: r.y + 90, w: r.w - 24, h: r.h - 100 }, 'lupe', '', 260);
     return;
   }
   const values = s.c.seq.map(Number);
@@ -42,7 +43,7 @@ function chart(v: View, r: Rect, s: CollatzView): void {
   const px = r.x + 10;
   const py = r.y + 26;
   const pw = r.w - 20;
-  const ph = r.h - 46;
+  const ph = r.h - 54;
   const span = Math.max(1, values.length - 1);
   const at = (i: number) => [px + (pw * i) / span, py + ph - (ph * scale(values[i]!)) / max] as const;
   text(v, v.tr(s.log ? 'chartLog' : 'chartLin'), r.x + 10, r.y + 17, { size: 12, color: v.th.muted });
@@ -126,7 +127,8 @@ export function drawCollatz(v: View, r: Rect, s: CollatzView): void {
     const ch = Math.max(150, Math.min(210, r.h * 0.27));
     chart(v, { x, y, w, h: ch }, s);
     y += ch + 6;
-    y += banner(v, x, y, w, msg, done ? 'ok' : 'plain', 60) + 4;
+    // Verdeckt steht der Hinweis schon im Diagramm
+    if (!s.hidden) y += banner(v, x, y, w, msg, done ? 'ok' : 'plain', 60) + 4;
     y += seq(x, y, w, 4) + 6;
     y += banner(v, x, y, w, v.tr('cOpen'), 'warn', 86) + 6;
     tileIfRoom(v, { x, y, w, h: r.y + r.h - 4 - y }, 'hagel', v.tr('cHail'), 170);

@@ -58,7 +58,12 @@ In the [diagonal table](?mode=widerspruch&tl=tabelle&sz=4) strange does the oppo
 
 ### Fool the checker
 
-The checker [patience up to k](?mode=pruefer&pc=bound&kb=100&gt=11111111111) is fooled by programs that halt late. The [careful checker](?mode=pruefer&pc=careful&kb=100&gt=11111111111) may say “don’t know” and is then never wrong, but incomplete.
+- **Loop glance:** no loop means it halts, a loop means it runs forever. Counterexample: every program with a loop that still halts.
+- **Patience up to k:** [try k = 100](?mode=pruefer&pc=bound&kb=100&gt=11111111111). Programs that halt later fool it.
+- **Repetition finder:** if it finds no repeated state it guesses “halts”. With growing numbers that is wrong.
+- **Careful checker:** it may say [“don’t know”](?mode=pruefer&pc=careful&kb=100&gt=11111111111). Then it is never wrong, but incomplete.
+
+Every checker that always answers yes or no can be fooled by a suitable `strange`.
 
 ### Classify
 
@@ -82,10 +87,31 @@ By the **Church–Turing thesis** (a thesis, not a proven theorem) whatever can 
 
    </details>
 
-3. Why does a faster computer not help with the halting problem?
+3. The program `x = 1; while x != 0: x = x * 2 % 10` runs forever. How can you tell for certain? [Load task](?mode=halt&pg=digits&_hide=1)
+   <details><summary>Show solution</summary>
+
+   x takes the values 1, 2, 4, 8, 6, 2, … There are only ten possible values and 2 comes back. From then on everything repeats and 0 never appears.
+
+   </details>
+
+4. From which k on is the checker “patience up to k” right about counting down from 10 in steps of 3? [Load task](?mode=pruefer&pc=bound&kb=10&_hide=1)
+   <details><summary>Show solution</summary>
+
+   The program needs 11 steps: `n = 10`, five tested conditions, four subtractions and the output. With k = 10 the checker still says “runs forever” (wrong), from k = 11 it is right. For every fixed k there is a program that takes longer.
+
+   </details>
+
+5. Why does a faster computer not help with the halting problem?
    <details><summary>Show solution</summary>
 
    It only runs the same steps faster. A non-halting program has infinitely many steps, and the contradiction uses no time at all.
+
+   </details>
+
+6. Is “Does this program halt within 1000 steps?” decidable? [Load task](?mode=klassen&kt=4&_hide=1)
+   <details><summary>Show solution</summary>
+
+   Yes. Run at most 1000 steps and you know the answer. The fixed limit is what separates this from the halting problem.
 
    </details>
 
@@ -94,3 +120,6 @@ By the **Church–Turing thesis** (a thesis, not a proven theorem) whatever can 
 - Let the class vote before each run.
 - Play the contradiction as a game: one group is `halts` and must answer, another is `strange` and does the opposite.
 - Unplugged: a table of yes/no cards on the board, flip the diagonal and search for a matching row.
+- Address typical misconceptions: “you just have to wait long enough”, “a faster computer will manage it”, “undecidable means nobody knows it for any program”, “it just has not been solved yet”.
+- Connections: the Turing machine provides the model, running time analysis the line between “solvable” and “solvable in practice”.
+- Please check the exact curriculum link against your own syllabus.

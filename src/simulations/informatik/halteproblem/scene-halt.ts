@@ -66,6 +66,8 @@ function chart(v: View, r: Rect, s: HaltView): void {
   text(v, v.tr('chartTitle', { x: s.def.watch }), r.x + 8, r.y + 16, { size: 12, color: v.th.muted });
   if (nums.length < 2) {
     paragraph(v, v.tr('chartEmpty'), r.x + 8, r.y + 24, r.w - 16, { size: 12, color: v.th.muted, maxLines: 3 });
+    // Leerer Verlauf: Bild zum Programm statt freier Fläche
+    if (r.h >= 200) drawTile(v, { x: r.x + 8, y: r.y + 70, w: r.w - 16, h: Math.min(r.h - 80, 260) }, 'lupe');
     return;
   }
   const max = Math.max(...nums);
@@ -137,7 +139,7 @@ export function drawHalt(v: View, r: Rect, s: HaltView): void {
   const title = s.def.title[v.lang];
   const lines = s.def.lines.length;
   const why = !s.hidden && s.why ? v.tr('whyLead') + ' ' + s.def.proof[v.lang] : '';
-  const code = (cx: number, cy: number, cw: number, ch: number) => drawCodePanel(v.g, v.th, { x: cx, y: cy, w: cw, h: ch, lines: s.def.lines, active: s.trace.steps[s.k]?.line ?? 0, size: 14 });
+  const code = (cx: number, cy: number, cw: number, ch: number) => drawCodePanel(v.g, v.th, { x: cx, y: cy, w: cw, h: ch, lines: s.def.lines, active: s.trace.steps[s.k]?.line ?? 0, size: 14, numbers: !v.compact });
 
   if (v.compact) {
     let y = r.y + 4;
@@ -156,8 +158,8 @@ export function drawHalt(v: View, r: Rect, s: HaltView): void {
     const rest = r.y + r.h - 4 - y;
     if (rest >= 80) {
       const half = (w - 6) / 2;
-      chart(v, { x, y, w: half + 40, h: Math.min(rest, 170) }, s);
-      tileIfRoom(v, { x: x + half + 46, y, w: half - 40, h: rest }, s.def.image, '', 170);
+      chart(v, { x, y, w: half + 40, h: Math.min(rest, 330) }, s);
+      tileIfRoom(v, { x: x + half + 46, y, w: half - 40, h: rest }, s.def.image, '', 330);
     }
     return;
   }
@@ -186,5 +188,5 @@ export function drawHalt(v: View, r: Rect, s: HaltView): void {
   sy += variables(v, sx, sy, sw, s) + 8;
   sy += banner(v, sx, sy, sw, msg.text, msg.tone, 110) + 8;
   const rest = r.y + r.h - pad - sy;
-  if (rest >= 64) drawTile(v, { x: sx, y: sy, w: sw, h: Math.min(rest, 210) }, s.def.image);
+  if (rest >= 64) drawTile(v, { x: sx, y: sy, w: sw, h: Math.min(rest, 300) }, s.def.image);
 }

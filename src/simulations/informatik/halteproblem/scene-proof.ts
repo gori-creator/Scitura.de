@@ -40,7 +40,8 @@ function arrow(v: View, x1: number, y1: number, x2: number, y2: number, color: s
 }
 
 /** Schaubild: Aufruf → halts → Zweig; darunter Behauptung und Wirklichkeit. */
-function diagram(v: View, r: Rect, s: ProofView): void {
+/** Gibt die belegte Höhe zurück. */
+function diagram(v: View, r: Rect, s: ProofView): number {
   const k = s.hidden ? Math.min(s.k, HIDDEN_END) : s.k;
   const guess = k >= 2 ? s.guess : 'offen';
   const taken = k >= 3 ? guess : 'offen';
@@ -68,7 +69,7 @@ function diagram(v: View, r: Rect, s: ProofView): void {
   node(left, 'while True ⟳', taken === 'ja', v.tr('brForever'));
   node(right, 'return ■', taken === 'nein', v.tr('brHalts'));
   let y = by + left.h + 10;
-  if (guess === 'offen' || r.y + r.h - y < 46) return;
+  if (guess === 'offen' || r.y + r.h - y < 46) return y - r.y;
   const contradiction = k >= 5;
   const row = (label: string, value: string, tone: Tone) => {
     const h = 21;
@@ -78,6 +79,7 @@ function diagram(v: View, r: Rect, s: ProofView): void {
   };
   row(v.tr('claimed'), v.tr(guess === 'ja' ? 'wHalts' : 'wForever') + (contradiction ? ' ✗' : ''), contradiction ? 'no' : 'plain');
   row(v.tr('really'), k >= 4 ? v.tr(guess === 'ja' ? 'wForever' : 'wHalts') : '…', 'plain');
+  return y - r.y;
 }
 
 export function drawProof(v: View, r: Rect, s: ProofView): void {
@@ -102,8 +104,7 @@ export function drawProof(v: View, r: Rect, s: ProofView): void {
     if (k >= 2) y += buttonRow(v, x, y, w, answerButtons(v, s), 2) + 8;
     if (note) y += paragraph(v, note, x, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 6;
     const dh = Math.min(250, r.y + r.h - 4 - y);
-    diagram(v, { x, y, w, h: dh }, s);
-    y += dh + 6;
+    y += diagram(v, { x, y, w, h: dh }, s) + 8;
     tileIfRoom(v, { x, y, w, h: r.y + r.h - 4 - y }, 'spiegel', '', 130);
     return;
   }
@@ -123,9 +124,8 @@ export function drawProof(v: View, r: Rect, s: ProofView): void {
   const sx = x + lw + 14;
   const sw = w - lw - 14;
   const dh = Math.min(330, r.h - 2 * pad);
-  diagram(v, { x: sx, y: r.y + pad, w: sw, h: dh }, s);
-  const rest = r.h - 2 * pad - dh - 8;
-  tileIfRoom(v, { x: sx, y: r.y + pad + dh + 8, w: sw, h: rest }, 'stempel', '', 170);
+  const used = diagram(v, { x: sx, y: r.y + pad, w: sw, h: dh }, s) + 10;
+  tileIfRoom(v, { x: sx, y: r.y + pad + used, w: sw, h: r.h - 2 * pad - used }, 'stempel', '', 240);
 }
 
 export interface DiagonalView {

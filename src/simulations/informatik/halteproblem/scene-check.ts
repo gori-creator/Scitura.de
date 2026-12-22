@@ -73,10 +73,12 @@ export function drawCheck(v: View, r: Rect, s: CheckView, res: Results): void {
   const rule = checker.rule[v.lang] + (checker.usesK ? ' ' + v.tr('kIs', { k: s.k }) : '');
   const msg = summary(v, s, res);
   const cur = s.current >= 0 ? PROGRAMS[s.current]! : null;
+  // Nur zeigen, wenn das ganze Programm hineinpasst
   const code = (cx: number, cy: number, cw: number, ch: number) => {
-    if (!cur || ch < 60) return 0;
-    const h = Math.min(ch, cur.lines.length * 19 + 34);
-    drawCodePanel(v.g, v.th, { x: cx, y: cy, w: cw, h, lines: cur.lines, active: 0, title: cur.title[v.lang], size: 13 });
+    if (!cur) return 0;
+    const h = cur.lines.length * 17 + 34;
+    if (h > ch) return 0;
+    drawCodePanel(v.g, v.th, { x: cx, y: cy, w: cw, h, lines: cur.lines, active: 0, title: cur.title[v.lang], size: 12, numbers: false });
     return h;
   };
 

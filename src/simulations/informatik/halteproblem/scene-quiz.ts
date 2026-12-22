@@ -51,7 +51,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const material = (mx: number, my: number, mw: number): number => {
     if (task.code) {
       const h = task.code.length * 19 + 20;
-      drawCodePanel(v.g, v.th, { x: mx, y: my, w: mw, h, lines: task.code, active: 0, size: 13.5 });
+      drawCodePanel(v.g, v.th, { x: mx, y: my, w: mw, h, lines: task.code, active: 0, size: 13.5, numbers: !v.compact });
       return h + 8;
     }
     if (task.table) {
@@ -73,7 +73,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (wide) {
     const gw = Math.round(full * 0.44);
     let gy = y + material(x, y, gw);
-    tileIfRoom(v, { x, y: gy, w: gw, h: bottom - gy }, tile, '', 210);
+    tileIfRoom(v, { x, y: gy, w: gw, h: bottom - gy }, tile, '', 320);
     qx = x + gw + 16;
     w = full - gw - 16;
   } else y += material(x, y, full);
@@ -121,6 +121,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     else if (!s.hidden && s.verdict === 'wrong') y += paragraph(v, v.tr('qAgain'), qx, y, w, { size: 13, color: v.th.muted, maxLines: 2 }) + 4;
   }
   // Freier Platz unten: Bild (breit schon links, außer links steht nichts mehr frei)
-  if (!wide && bottom - y >= 80) drawTile(v, { x, y: bottom - Math.min(bottom - y - 4, 170), w: full, h: Math.min(bottom - y - 4, 170) }, tile);
-  else if (wide && bottom - y >= 110) drawTile(v, { x: qx, y: y + 6, w, h: Math.min(bottom - y - 6, 160) }, task.kind % 2 ? 'klemmbrett' : 'lupe');
+  if (!wide) tileIfRoom(v, { x, y: y + 6, w: full, h: bottom - y - 6 }, tile, '', 340);
+  else if (bottom - y >= 110) drawTile(v, { x: qx, y: y + 6, w, h: Math.min(bottom - y - 6, 260) }, task.kind % 2 ? 'klemmbrett' : 'lupe');
 }
