@@ -105,7 +105,7 @@ function drawColumns(v: View, r: Rect, s: CrackState, x: number, top: number, fu
   const box = (bx: number, by: number, bw: number): number => {
     let yy = by;
     yy += label(v, bx, yy, v.tr('cFactTitle'));
-    const cols = bw < 210 ? 2 : 3;
+    const cols = bw < 250 ? 2 : 3;
     const cw = bw / cols;
     for (let k = 2; k <= 10; k++) {
       const cx = bx + ((k - 2) % cols) * cw;
