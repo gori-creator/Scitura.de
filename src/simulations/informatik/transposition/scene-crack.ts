@@ -105,7 +105,7 @@ function drawColumns(v: View, r: Rect, s: CrackState, x: number, top: number, fu
   const box = (bx: number, by: number, bw: number): number => {
     let yy = by;
     yy += label(v, bx, yy, v.tr('cFactTitle'));
-    const cols = 3;
+    const cols = bw < 210 ? 2 : 3;
     const cw = bw / cols;
     for (let k = 2; k <= 10; k++) {
       const cx = bx + ((k - 2) % cols) * cw;
@@ -119,7 +119,7 @@ function drawColumns(v: View, r: Rect, s: CrackState, x: number, top: number, fu
       }
       text(v, `${k}! = ${v.fmt.num(columnKeys(k))}`, cx + 4, cy + 14, { size: 12, weight: k === w ? 700 : 400 });
     }
-    return yy + 3 * 20 - by;
+    return yy + Math.ceil(9 / cols) * 20 - by;
   };
   if (side) {
     const sx = x + left + 14;
