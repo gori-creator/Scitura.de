@@ -143,6 +143,7 @@ function parse(sql: string): Query {
       k++;
       return { kind: 'value', value: Number(t.value), pos: t.pos };
     }
+    if (accept('NULL')) return { kind: 'value', value: null, pos: t.pos };
     if (t.kind === 'text') {
       k++;
       return { kind: 'value', value: t.value, pos: t.pos };

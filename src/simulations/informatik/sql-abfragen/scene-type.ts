@@ -1,6 +1,6 @@
 /** Ansicht „SQL tippen“: Abfrage in der Reihenfolge der Auswertung, Schritt für Schritt. */
 import { type Rect } from '../../../sim-core';
-import { findTable, runSql, tokenizeSql, type Condition, type Operand, type Query, type Relation, type ResultColumn, type SqlError, type SqlRun, type Stage, type Table } from '../../../sim-core/info';
+import { conditionOperands, findTable, runSql, tokenizeSql, type Condition, type Operand, type Query, type Relation, type ResultColumn, type SqlError, type SqlRun, type Stage, type Table } from '../../../sim-core/info';
 import { heading, paragraph, type View } from './common';
 import { DATABASES, DB_NAMES, type DbId, type Lang } from './data';
 import { lineOfStage } from './model';
@@ -42,11 +42,13 @@ export function typeMessage(v: Tv, s: TypeState): { text: string; tone: Tone } {
   const ref = st.kind === 'join' ? r.query.from[k]! : r.query.from[0]!;
   const vars: Record<string, string | number> = { a, b, d: a - b, t: ref.name, p: st.pairs ?? 0, c: nameList(st.after), g: r.query.groupBy.map((x) => x.name).join(', ') };
   const key = st.kind === 'join' ? (ref.on ? 't_join' : 't_cross') : st.kind === 'group' && !r.query.groupBy.length ? 't_groupAll' : `t_${st.kind}`;
-  return { text: v.tr(key, vars) + (last ? ` ${v.tr(b === 1 ? 'tEndOne' : 'tEnd', { n: b })}` : ''), tone: last ? 'ok' : 'info' };
+  // „= NULL“ ist erlaubt, passt aber nie: gleich sagen, wie es richtig geht
+  const nullish = st.kind === 'where' && conditionOperands(r.query.where).some((o) => o.kind === 'value' && o.value === null);
+  return { text: v.tr(key, vars) + (nullish ? ` ${v.tr('tNull')}` : '') + (last ? ` ${v.tr(b === 1 ? 'tEndOne' : 'tEnd', { n: b })}` : ''), tone: last ? 'ok' : 'info' };
 }
 
-/** Spalten, die in der Abfrage vorkommen (bei * alle). */
-export function usedColumns(q: Query, columns: readonly ResultColumn[]): boolean[] {
+/** Spalten, die in der Abfrage vorkommen (bei * alle); Verbund-Bedingungen erst ab der Tabelle Nr. `joined`. */
+export function usedColumns(q: Query, columns: readonly ResultColumn[], joined = 0): boolean[] {
   const refs: { table: string | null; name: string }[] = [];
   const op = (o: Operand | null) => {
     if (o?.kind === 'column') refs.push(o);
@@ -65,7 +67,7 @@ export function usedColumns(q: Query, columns: readonly ResultColumn[]): boolean
     }
   };
   q.items.forEach((x) => op(x.expr));
-  q.from.forEach((t) => cond(t.on));
+  q.from.slice(joined).forEach((t) => cond(t.on));
   cond(q.where);
   q.groupBy.forEach(op);
   cond(q.having);
@@ -81,22 +83,28 @@ interface Shown {
   more: number;
 }
 /** Wählt die Spalten einer Zwischentabelle: benutzte zuerst, weitere nur, wenn Platz ist. */
-function choose(v: View, rel: Relation, q: Query, w: number, raw: boolean): Shown {
+function choose(v: View, rel: Relation, q: Query, w: number, raw: boolean, joined: number): Shown {
   const twice = (n: string) => rel.columns.filter((c) => c.name === n).length > 1;
   const cols: GridColumn[] = rel.columns.map((c) => ({ name: twice(c.name) && c.table ? `${c.table}.${c.name}` : c.name }));
   let pick = cols.map((_, i) => i);
+  const need = (list: number[]) =>
+    gridWidths(
+      v,
+      list.map((i) => cols[i]!),
+      rel.rows.map((r) => list.map((i) => r.values[i]!)),
+      12,
+    ).reduce((s, n) => s + n, 0);
   if (raw) {
-    const used = usedColumns(q, rel.columns);
-    const need = (list: number[]) =>
-      gridWidths(
-        v,
-        list.map((i) => cols[i]!),
-        rel.rows.map((r) => list.map((i) => r.values[i]!)),
-        12,
-      ).reduce((s, n) => s + n, 0);
-    if (need(pick) > w) pick = pick.filter((i) => used[i]);
+    // Erst unbenutzte Spalten weglassen, dann die Schlüssel schon verbundener Tabellen
+    for (const from of [0, joined]) {
+      if (need(pick) <= w) break;
+      const used = usedColumns(q, rel.columns, from);
+      pick = pick.filter((i) => used[i]);
+    }
     if (!pick.length) pick = [0];
   }
+  // Immer noch zu breit (SELECT * über mehrere Tabellen): hinten kürzen
+  while (pick.length > 2 && need(pick) > w) pick.pop();
   return { columns: pick.map((i) => cols[i]!), pick, more: cols.length - pick.length };
 }
 
@@ -105,7 +113,7 @@ function schemaText(v: View, db: DbId): string {
 }
 
 /** Ausgangstabellen der Abfrage; auf dem Handy mit weniger Zeilen, wenn der Platz fehlt. */
-function drawSources(v: View, x: number, y: number, w: number, h: number, run: SqlRun, db: DbId): number {
+function drawSources(v: View, x: number, y: number, w: number, h: number, run: SqlRun, db: DbId): { h: number; w: number } {
   const tables = run.query.from.flatMap((f) => findTable(DATABASES[db][v.lang], f.name) ?? []).filter((t, i, all) => all.indexOf(t) === i);
   const widths = tables.map((t) => gridWidths(v, tableColumns(t), t.rows, v.compact ? 11 : 12).reduce((s, n) => s + n, 0));
   const side = widths.reduce((s, n) => s + n, 0) + 10 * (tables.length - 1) <= w;
@@ -121,7 +129,7 @@ function drawSources(v: View, x: number, y: number, w: number, h: number, run: S
       used = Math.max(used, box.h + 22);
     } else used += box.h + 26;
   });
-  return used;
+  return { h: used, w: side ? at - x : w };
 }
 
 export function drawType(v: View, r: Rect, s: TypeState): void {
@@ -160,8 +168,10 @@ export function drawType(v: View, r: Rect, s: TypeState): void {
   y += banner(v, pad, y, full, m.text, m.tone, 40) + 10;
   if (!stage) {
     const used = drawSources(v, pad, y, full, r.h - y - (v.compact ? 8 : 44), run, s.db);
-    const left = r.h - y - used;
-    if (v.compact && left > 90) drawTile(v, { x: pad, y: y + used + 6, w: full, h: Math.min(170, left - 14) }, 'lupe', left > 130 ? v.tr('tTile') : '');
+    const left = r.h - y - used.h;
+    const free = full - used.w - 16;
+    if (!v.compact && free > 180) drawTile(v, { x: r.w - pad - Math.min(free, 380), y: y + 18, w: Math.min(free, 380), h: Math.max(120, used.h - 20) }, 'karteikasten', v.tr('tTileKasten'));
+    if (v.compact && left > 90) drawTile(v, { x: pad, y: y + used.h + 6, w: full, h: Math.min(170, left - 14) }, 'lupe', left > 130 ? v.tr('tTile') : '');
     else if (!v.compact && left > 34) paragraph(v, v.tr('keyNote'), pad + 2, r.h - 30, full, { size: 12.5, color: v.th.muted, maxLines: 1 });
     return;
   }
@@ -169,11 +179,13 @@ export function drawType(v: View, r: Rect, s: TypeState): void {
   const filter = Boolean(stage.keep);
   const raw = (k: Stage['kind'], after: boolean) => ['from', 'join', 'where'].includes(k) || (!after && (k === 'group' || k === 'select') && !run.stages.some((x) => x.kind === 'group' && x !== stage));
   const colW = v.compact ? full : (full - 20) / 2;
+  /** Nummer der Tabelle, die in diesem Schritt dazukommt (danach: alle verbunden). */
+  const joined = stage.kind === 'join' ? run.stages.indexOf(stage) : run.query.from.length;
   const groupOf = new Map<number, number>();
   if (stage.kind === 'group') stage.groups!.forEach((g, i) => g.forEach((row) => groupOf.set(row, i)));
   const draw = (rel: Relation, after: boolean, x: number, top: number, maxH: number): number => {
-    const c = choose(v, rel, run.query, colW, raw(stage.kind, after));
-    heading(v, v.tr(after ? 'tAfter' : 'tBefore', { n: rel.rows.length }) + (c.more ? ` · ${v.tr(c.more === 1 ? 'tMoreColsOne' : 'tMoreCols', { n: c.more })}` : ''), x + 2, top + 12);
+    const c = choose(v, rel, run.query, colW, raw(stage.kind, after), joined);
+    heading(v, v.tr((after ? 'tAfter' : 'tBefore') + (rel.rows.length === 1 ? 'One' : ''), { n: rel.rows.length }) + (c.more ? ` · ${v.tr(c.more === 1 ? 'tMoreColsOne' : 'tMoreCols', { n: c.more })}` : ''), x + 2, top + 12);
     return (
       20 +
       grid(
@@ -210,8 +222,8 @@ export function drawType(v: View, r: Rect, s: TypeState): void {
     drawTile(v, { x, y: y + 18, w: colW, h: Math.min(170, Math.max(90, h - 18)) }, 'karteikasten', v.tr('tTileKasten'));
     return;
   }
-  draw(stage.before, false, pad, y, room);
-  draw(stage.after, true, pad + colW + 20, y, room);
+  const h = Math.max(draw(stage.before, false, pad, y, room), draw(stage.after, true, pad + colW + 20, y, room));
+  if (room - h > 110) drawTile(v, { x: pad, y: y + h + 14, w: full, h: Math.min(170, room - h - 16) }, 'karteikasten', v.tr('tTileKasten'));
 }
 
 /** Kurzform des Ergebnisses für die Anzeige „Ergebnis“. */

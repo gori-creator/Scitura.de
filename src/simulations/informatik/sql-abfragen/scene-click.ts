@@ -85,5 +85,5 @@ export function drawClick(v: View, r: Rect, s: ClickView): void {
     if (r.h - y > 100) drawTile(v, { x, y, w, h: r.h - y - 8 }, 'sieb', v.tr('kTile'));
   }
   const low = 52 + box.h + 12;
-  if (r.h - low > 90) drawTile(v, { x: pad, y: low, w: lw, h: r.h - low - 8 }, 'buecherregal', v.tr('keyNote'));
+  if (r.h - low > 90) drawTile(v, { x: pad, y: low, w: lw, h: r.h - low - 8 }, s.table === 'tier' || s.table === 'gehege' ? 'zoo' : 'buecherregal', v.tr('keyNote'));
 }

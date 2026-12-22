@@ -48,11 +48,14 @@ const KEYWORDS = new Set<string>(SQL_KEYWORDS);
 
 /** SQL-Zeilen im Kasten, Schlüsselwörter fett; `active` hinterlegt eine Zeile. Gibt die Höhe zurück. */
 export function sqlBox(v: View, x: number, y: number, w: number, lines: readonly string[], active = -1): number {
-  const size = v.compact ? 12 : 13.5;
+  let size = v.compact ? 12 : 13.5;
+  // Lieber etwas kleiner als eine Bedingung in zwei Zeilen
+  const longest = Math.max(...lines.map((l) => l.length));
+  while (size > 11.5 && longest * measure(v, 'M', size, 400, true) > w - 24) size -= 0.5;
   const lh = v.compact ? 18 : 20;
   const cw = measure(v, 'M', size, 400, true);
   const g = v.g;
-  const rows = lines.flatMap((line, i) => wrap(v, line, w - 24 - 2 * cw, size, 400, true).map((s, k) => ({ s: k ? `  ${s}` : s, i })));
+  const rows = lines.flatMap((line, i) => wrap(v, line, longest * cw > w - 20 ? w - 24 - 2 * cw : w, size, 400, true).map((s, k) => ({ s: k ? `  ${s}` : s, i })));
   const h = rows.length * lh + 10;
   g.save();
   roundRect(g, x, y, w, h, 7);
@@ -87,7 +90,17 @@ export function errorBox(v: View, x: number, y: number, w: number, sql: string, 
   const cw = measure(v, 'M', size, 400, true);
   const per = Math.max(10, Math.floor((w - 20) / cw));
   const chars = [...`${sql} `];
-  const rows = Math.ceil(chars.length / per);
+  // Lage jedes Zeichens; Wörter kommen als Ganzes in die nächste Zeile
+  const at: { col: number; row: number }[] = [];
+  let [col, row] = [0, 0];
+  chars.forEach((c, i) => {
+    const end = chars.indexOf(' ', i);
+    const word = i === 0 || chars[i - 1] === ' ' ? (end < 0 ? chars.length : end) - i : 1;
+    if (col > 0 && col + Math.min(word, per) > per && c !== ' ') [col, row] = [0, row + 1];
+    at.push({ col, row });
+    col++;
+  });
+  const rows = row + 1;
   const h = rows * lh + 10;
   const g = v.g;
   g.save();
@@ -96,8 +109,8 @@ export function errorBox(v: View, x: number, y: number, w: number, sql: string, 
   g.fill();
   g.restore();
   chars.forEach((c, i) => {
-    const cx = x + 10 + (i % per) * cw;
-    const cy = y + 5 + Math.floor(i / per) * lh;
+    const cx = x + 10 + at[i]!.col * cw;
+    const cy = y + 5 + at[i]!.row * lh;
     const bad = i >= pos && i < pos + Math.max(1, length);
     if (bad) {
       g.save();
@@ -256,7 +269,7 @@ export function grid(v: View, x: number, y: number, maxW: number, columns: reado
     });
     if (out) {
       g.save();
-      g.strokeStyle = withAlpha(v.th.muted, 0.8);
+      g.strokeStyle = withAlpha(v.th.muted, 0.55);
       g.beginPath();
       g.moveTo(x + 4, ry + rowH / 2);
       g.lineTo(x + w - 4, ry + rowH / 2);

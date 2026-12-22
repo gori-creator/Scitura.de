@@ -76,7 +76,7 @@ export function drawJoin(v: View, r: Rect, s: JoinState): void {
   const area = v.compact ? full : 440;
   const lw = (area - gap) * (v.compact ? 0.56 : 0.55);
   const rw = area - gap - lw;
-  const rowH = v.compact ? 20 : 26;
+  const rowH = v.compact ? 20 : 30;
   heading(v, d.left.name, pad + 2, y + 12);
   heading(v, d.right.name, pad + lw + gap + 2, y + 12);
   y += 18;
@@ -140,5 +140,7 @@ export function drawJoin(v: View, r: Rect, s: JoinState): void {
   const list = cut ? values.slice(values.length - room) : values;
   const src = cut ? rows.slice(rows.length - room) : rows;
   const box = grid(v, x, top, w, columns, list, { rowH: rh, size: v.compact ? 11.5 : 12, tint: (i) => (src[i]!.l === now ? mainColor(v) : null) });
+  const free = r.h - top - box.h - 20;
+  if (!cut && free > 100) drawTile(v, { x, y: top + box.h + 14, w, h: Math.min(v.compact ? 130 : 180, free) }, 'reissverschluss');
   if (cut) text(v, v.tr('jBefore', { n: values.length - room }), x + 2, top + box.h + 15, { size: 12, color: v.th.muted });
 }

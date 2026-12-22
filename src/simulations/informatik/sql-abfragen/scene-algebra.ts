@@ -1,6 +1,6 @@
 /** Ansicht „Relationenalgebra“: Operatorbaum mit Zeilenzahlen und Zwischenergebnissen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { algebraLabel, algebraText, evalAlgebra, type AlgebraNode } from '../../../sim-core/info';
+import { algebraLabel, algebraText, conditionOperands, evalAlgebra, type AlgebraNode, type ColumnRef } from '../../../sim-core/info';
 import { heading, measure, paragraph, text, type View } from './common';
 import { DATABASES } from './data';
 import { algebraCase, algebraTree, nodesOf, pairCount } from './model';
@@ -43,6 +43,11 @@ export function algebraCompare(v: Tv, s: AlgebraState): string | null {
   return v.tr('aCompare', { a: pairCount(c.late[v.lang], db), b: pairCount(c.early[v.lang], db) });
 }
 
+/** Alle Spalten, die im Baum genannt werden. */
+function usedNames(tree: AlgebraNode): ColumnRef[] {
+  return nodesOf(tree).flatMap(({ node }) => (node.op === 'project' ? [...node.columns] : conditionOperands(node.op === 'select' ? node.where : node.op === 'join' ? node.on : null).flatMap((o) => (o.kind === 'column' ? [o] : []))));
+}
+
 interface Placed {
   path: string;
   node: AlgebraNode;
@@ -77,8 +82,8 @@ export function drawAlgebra(v: View, r: Rect, s: AlgebraState): void {
   const depth = Math.max(...nodesOf(tree).map((n) => n.path.length));
   let y = 32;
   y += paragraph(v, algebraText(tree), pad + 2, y, full - 4, { size: v.compact ? 12.5 : 14.5, weight: 600, maxLines: 3 }) + 8;
-  const area: Rect = v.compact ? { x: pad, y, w: full, h: 0 } : { x: pad, y: y + 6, w: 420, h: 0 };
-  const rowH = v.compact ? boxH + 17 : Math.min(88, (r.h - y - 60) / (depth + 1));
+  const area: Rect = v.compact ? { x: pad, y, w: full, h: 0 } : { x: pad, y: y + 6, w: 364, h: 0 };
+  const rowH = v.compact ? boxH + 17 : Math.min(100, (r.h - y - 60) / (depth + 1));
   const nodes = place(tree, area, rowH);
   const at = (p: string) => nodes.find((n) => n.path === p)!;
   // Kanten mit der Zahl der Zeilen, die nach oben gehen
@@ -97,7 +102,8 @@ export function drawAlgebra(v: View, r: Rect, s: AlgebraState): void {
   const widest = v.compact ? full / 2 - 6 : area.w / 2 - 8;
   for (const n of nodes) {
     const { symbol, sub } = algebraLabel(n.node);
-    const rows = s.hidden ? '?' : v.tr('aRows', { n: evalAlgebra(n.node, db).rows.length });
+    const count = evalAlgebra(n.node, db).rows.length;
+    const rows = s.hidden ? '?' : v.tr(count === 1 ? 'aRowsOne' : 'aRows', { n: count });
     const on = n.path === chosen.path && !s.hidden;
     const table = n.node.op === 'table';
     const small = 12;
@@ -139,7 +145,13 @@ export function drawAlgebra(v: View, r: Rect, s: AlgebraState): void {
     return;
   }
   const rel = evalAlgebra(chosen.node, db);
-  heading(v, v.tr('aResult'), x + 2, top + 12);
+  // Nach dem Verbund wird es breit: nur Spalten zeigen, die im Baum vorkommen
+  const used = usedNames(tree);
+  const all = rel.columns.map((_, i) => i);
+  const some = all.filter((i) => used.some((u) => u.name === rel.columns[i]!.name && (!u.table || u.table === rel.columns[i]!.table)));
+  const pick = rel.columns.length > 5 && some.length ? some : all;
+  const more = all.length - pick.length;
+  heading(v, v.tr('aResult') + (more ? ` · ${v.tr(more === 1 ? 'tMoreColsOne' : 'tMoreCols', { n: more })}` : ''), x + 2, top + 12);
   top += 18;
   const twice = (n: string) => rel.columns.filter((q) => q.name === n).length > 1;
   const foot = compare ? (v.compact ? 40 : 44) : 6;
@@ -149,8 +161,8 @@ export function drawAlgebra(v: View, r: Rect, s: AlgebraState): void {
       x,
       top,
       w,
-      rel.columns.map((q) => ({ name: twice(q.name) && q.table ? `${q.table}.${q.name}` : q.name })),
-      rel.rows.map((q) => q.values),
+      pick.map((i) => rel.columns[i]!).map((q) => ({ name: twice(q.name) && q.table ? `${q.table}.${q.name}` : q.name })),
+      rel.rows.map((q) => pick.map((i) => q.values[i]!)),
       { rowH: v.compact ? 18 : 21, size: v.compact ? 11.5 : 12, maxH: r.h - top - foot - 4 },
     ).h + 8;
   if (compare) top += paragraph(v, compare, x + 2, top, w - 4, { size: 12.5, weight: 600, maxLines: 2 }) + 6;

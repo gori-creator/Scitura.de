@@ -16,6 +16,8 @@ export interface GroupState {
 }
 export interface GroupRow {
   key: string;
+  /** Name in Sätzen; bei Zahlen und NULL mit der Spalte davor („leser_id 1“). */
+  name: string;
   /** Zeilennummern in der Tabelle. */
   rows: readonly number[];
   values: number[];
@@ -30,7 +32,8 @@ export function groupRows(v: Pick<View, 'fmt' | 'lang'>, s: Pick<GroupState, 'id
   const stage = groupRun(s.id, s.fn, 0, v.lang).stages.find((x) => x.kind === 'group')!;
   return stage.after.rows.map((r, i) => {
     const rows = stage.groups![i]!;
-    return { key: cellText(v, r.values[0]!), rows, values: rows.map((k) => Number(t.rows[k]![spec.value])), result: Number(r.values[1]), kept: rows.length >= s.having };
+    const key = cellText(v, r.values[0]!);
+    return { key, name: typeof r.values[0] === 'string' ? key : `${t.columns[spec.by]!.name} ${key}`, rows, values: rows.map((k) => Number(t.rows[k]![spec.value])), result: Number(r.values[1]), kept: rows.length >= s.having };
   });
 }
 
@@ -41,10 +44,11 @@ export function groupCalc(v: Tv, s: Pick<GroupState, 'fn'>, g: GroupRow): string
   const sum = g.values.reduce((a, b) => a + b, 0);
   const plus = list.join(' + ');
   const n = g.rows.length;
-  if (s.fn === 'count') return v.tr(n === 1 ? 'gCountOne' : 'gCount', { g: g.key, n });
-  if (s.fn === 'sum') return v.tr('gCalc', { g: g.key, c: n > 1 ? `${plus} = ${num(sum)}` : num(sum) });
-  if (s.fn === 'avg') return v.tr('gCalc', { g: g.key, c: `${n > 1 ? `(${plus})` : plus} : ${n} ${Math.abs(g.result * 10 - Math.round(g.result * 10)) > 1e-9 ? '≈' : '='} ${num(g.result)}` });
-  return v.tr(s.fn === 'min' ? 'gMin' : 'gMax', { g: g.key, l: list.join(', '), c: num(g.result) });
+  if (s.fn === 'count') return v.tr(n === 1 ? 'gCountOne' : 'gCount', { g: g.name, n });
+  if (s.fn === 'sum') return v.tr('gCalc', { g: g.name, c: n > 1 ? `${plus} = ${num(sum)}` : num(sum) });
+  if (s.fn === 'avg') return v.tr('gCalc', { g: g.name, c: `${n > 1 ? `(${plus})` : plus} : ${n} ${Math.abs(g.result * 10 - Math.round(g.result * 10)) > 1e-9 ? '≈' : '='} ${num(g.result)}` });
+  if (n === 1) return v.tr('gSingle', { g: g.name, c: num(g.result) });
+  return v.tr(s.fn === 'min' ? 'gMin' : 'gMax', { g: g.name, l: list.join(', '), c: num(g.result) });
 }
 
 export function groupMessage(v: Tv, s: GroupState): { text: string; tone: Tone } {
@@ -53,7 +57,7 @@ export function groupMessage(v: Tv, s: GroupState): { text: string; tone: Tone }
   const g = list[s.pick] ?? list[0]!;
   if (s.having > 1) {
     const kept = list.filter((x) => x.kept).length;
-    if (!g.kept) return { text: v.tr(g.rows.length === 1 ? 'gDroppedOne' : 'gDropped', { g: g.key, n: g.rows.length, h: s.having }), tone: 'no' };
+    if (!g.kept) return { text: v.tr(g.rows.length === 1 ? 'gDroppedOne' : 'gDropped', { g: g.name, n: g.rows.length, h: s.having }), tone: 'no' };
     return { text: `${groupCalc(v, s, g)} ${v.tr('gHaving', { k: kept, n: list.length })}`, tone: 'ok' };
   }
   return { text: `${groupCalc(v, s, g)} ${v.tr('gGroups', { n: list.length })}`, tone: 'info' };
@@ -91,7 +95,7 @@ export function drawGroup(v: View, r: Rect, s: GroupState): void {
   const x = pad + (lw ? lw + 18 : 0);
   const w = r.w - x - pad;
   const resW = v.compact ? 74 : 96;
-  const keyW = Math.min(w * 0.34, Math.max(64, ...list.map((q) => measure(v, q.key, 13.5, 700) + 26)));
+  const keyW = Math.min(w * 0.34, Math.max(64, measure(v, t.columns[spec.by]!.name, 12.5, 700) + 20, ...list.map((q) => measure(v, q.key, 13.5, 700) + 26)));
   heading(v, t.columns[spec.by]!.name, x + 12, y + 12);
   heading(v, s.fn === 'count' ? v.tr('gRows') : t.columns[spec.value]!.name, x + keyW + 4, y + 12);
   text(v, s.fn === 'count' ? 'COUNT(*)' : s.fn.toUpperCase(), x + w - 10, y + 12, { size: 12.5, weight: 700, align: 'right', color: v.th.muted });

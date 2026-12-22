@@ -26,26 +26,55 @@ const TASK_TILE: Record<number, ImageKey> = {
   12: 'waesche',
 };
 
+/** Aufgaben über zwei ganze Tabellen zeigen das Motiv ihrer Datenbank. */
+const tileOf = (t: SqlTask): ImageKey => (t.kind === 6 && t.db === 'bib' ? 'buecherregal' : (TASK_TILE[t.kind] ?? 'lupe'));
+
 /** Zeilen, die ganz aus SQL oder einem Ausdruck bestehen, stehen in fester Breite. */
 const isCode = (line: string) => /^(SELECT |π|σ)/.test(line);
 
 /** Tabellen zur Aufgabe nebeneinander oder untereinander; gibt die Höhe zurück. */
 function drawTables(v: View, x: number, y: number, w: number, maxH: number, task: SqlTask): number {
-  const list = task.tables.map((i) => DATABASES[task.db][v.lang][i]!);
   const size = v.compact ? 11 : 12;
-  const widths = list.map((t) => gridWidths(v, tableColumns(t), t.rows, size).reduce((s, n) => s + n, 0));
-  const total = widths.reduce((s, n) => s + n, 0) + 10 * (list.length - 1);
-  const side = total <= w || v.compact;
-  // Etwas zu breit auf dem Handy: beide Tabellen gleichmäßig stauchen
-  const scale = Math.min(1, (w - 10 * (list.length - 1)) / (total - 10 * (list.length - 1)));
+  const list = task.tables.map((i) => {
+    const t = DATABASES[task.db][v.lang][i]!;
+    return { t, cols: t.columns.map((_, k) => k) };
+  });
+  const gaps = 10 * (list.length - 1);
+  const widthOf = (q: (typeof list)[number]) => {
+    const all = tableColumns(q.t);
+    return gridWidths(
+      v,
+      q.cols.map((k) => all[k]!),
+      q.t.rows.map((r) => q.cols.map((k) => r[k]!)),
+      size,
+    ).reduce((s, n) => s + n, 0);
+  };
+  const total = () => list.reduce((s, q) => s + widthOf(q), gaps);
+  // Schmal und zu breit: Spalten weglassen, die für den Verbund nicht wichtig sind
+  while (v.compact && list.length > 1 && total() > w) {
+    const q = list.find((x) => x.cols.length > 3 || (x.t.columns.length > 3 && x.cols.length > 2));
+    const drop = q?.cols.find((k) => k >= 2 && !q.t.columns[k]!.key);
+    if (!q || drop === undefined) break;
+    q.cols = q.cols.filter((k) => k !== drop);
+  }
+  const widths = list.map(widthOf);
+  const side = v.compact || total() <= w;
   let at = x;
   let used = 0;
-  list.forEach((t, i) => {
+  list.forEach(({ t, cols }, i) => {
     const ty = side ? y : y + used;
-    heading(v, t.name, at + 2, ty + 11);
-    const box = grid(v, at, ty + 16, side ? widths[i]! * scale + 1 : w, tableColumns(t), t.rows, { size, rowH: v.compact ? 17 : 19, maxH: side ? maxH - 18 : undefined });
+    heading(v, cols.length < t.columns.length ? v.tr('qPart', { t: t.name }) : t.name, at + 2, ty + 11);
+    const box = grid(
+      v,
+      at,
+      ty + 16,
+      side ? widths[i]! + 1 : w,
+      cols.map((k) => tableColumns(t)[k]!),
+      t.rows.map((r) => cols.map((k) => r[k]!)),
+      { size, rowH: v.compact ? 17 : 19, maxH: side ? maxH - 18 : undefined },
+    );
     if (side) {
-      at += widths[i]! * scale + 11;
+      at += widths[i]! + 11;
       used = Math.max(used, box.h + 20);
     } else used += box.h + 24;
   });
@@ -87,12 +116,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const tw = 350;
     const used = drawTables(v, x + full - tw, y - 4, tw, c.h - 50, task);
     const left = c.y + c.h - (y + used) - 12;
-    if (left > 90) drawTile(v, { x: x + full - tw, y: y + used + 4, w: tw, h: Math.min(170, left) }, TASK_TILE[task.kind] ?? 'lupe');
+    if (left > 90) drawTile(v, { x: x + full - tw, y: y + used + 4, w: tw, h: Math.min(170, left) }, tileOf(task));
     w = full - tw - 18;
   }
   for (const line of task.question[v.lang].split('\n')) y += paragraph(v, line, qx, y, w, { size: isCode(line) ? (wide ? 13.5 : 12) : wide ? 15 : 13.5, weight: 500, mono: isCode(line), maxLines: 7 });
   y += 6;
-  if (!wide) y += drawTables(v, c.x + 6, y, c.w - 12, 176, task) + 4;
+  if (!wide) y += drawTables(v, qx, y, full, 200, task) + 4;
   if (task.options) {
     text(v, v.tr('qHow'), qx, y + 11, { size: 12.5, color: v.th.muted });
     y += 19;
@@ -143,7 +172,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   // Schmal: Das Bild füllt den freien Platz zwischen Aufgabe und Hilfe
   if (!wide && bottom - y > 230) {
     const h = Math.min(170, bottom - y - 110);
-    drawTile(v, { x, y: bottom - h - 10, w: full, h }, TASK_TILE[task.kind] ?? 'lupe');
+    drawTile(v, { x, y: bottom - h - 10, w: full, h }, tileOf(task));
     bottom -= h + 10;
   }
 
