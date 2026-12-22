@@ -18,7 +18,7 @@ Klassenstufen: 7–13 · Länder: BY Inf11 4, Inf13 4; BE/BB in-3.3; HH M5, S3.3
 - Versteckte Schichten: tanh (Standard), ReLU oder Sigmoid. Ausgabe: immer Sigmoid, also eine Zahl zwischen 0 und 1. Ab 0,5 zählt sie als 1.
 - Fehler = mittlerer quadratischer Fehler (Ausgabe − Soll)².
 - Eine Epoche geht einmal durch alle Trainingspunkte. Geändert wird nach je fünf Punkten (Mini-Batch).
-- Startgewichte kommen aus einer Startnummer 1 bis 5. Gleiche Einstellungen ergeben immer dasselbe Ergebnis.
+- Startgewichte kommen aus einer Startnummer 1 bis 6. Gleiche Einstellungen ergeben immer dasselbe Ergebnis.
 - Alle Punkte sind erfunden: 40 Trainings- und 40 Testpunkte je Beispiel. In „Überanpassung“ sind es 30 Trainingspunkte, 4 davon absichtlich falsch beschriftet.
 
 ## Fehlvorstellungen und wie die Simulation sie widerlegt
