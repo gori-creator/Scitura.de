@@ -9,6 +9,8 @@ import { ALPHABET, caesar, LETTERS, letterIndex } from './letters';
  *
  * Deutsch: A. Beutelspacher, „Kryptologie“ (Vieweg), Tabelle der
  * Buchstabenhäufigkeiten; dort zusätzlich ß mit 0,31 %, hier weggelassen.
+ * Die häufigsten Werte sind mit Unterrichtsmaterial der Universität Wuppertal
+ * (Spioncamp) abgeglichen, die Zuordnung zum Buch nicht.
  * Englisch: R. E. Lewand, „Cryptological Mathematics“ (MAA, 2000).
  * Andere Textsammlungen liefern leicht andere Werte.
  */
