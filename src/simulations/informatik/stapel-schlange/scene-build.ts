@@ -31,7 +31,7 @@ export function buildMessage(v: Tv, s: BuildView): Message {
     return { text: v.tr(key, { i: wrong, a: b.a, n: b.n, p: putAt(b) }), tone: 'no' };
   }
   const last = b.moves.at(-1);
-  if (last === 't') return { text: v.tr(b.id === 'ruecken' ? 'iTookShift' : b.id === 'ring' ? 'iTookRing' : 'iTook', { x: b.taken!, k: b.shifts, a: b.a }), tone: 'ok' };
+  if (last === 't') return { text: v.tr(b.id === 'ruecken' && b.shifts > 0 ? 'iTookShift' : b.id === 'ring' ? 'iTookRing' : 'iTook', { x: b.taken!, k: b.shifts, a: b.a }), tone: 'ok' };
   if (op === 'put' && isFull(b)) return { text: v.tr(isLinked(b.id) ? 'iFullList' : 'iFull'), tone: 'info' };
   if (op === 'take' && b.n === 0) return { text: v.tr('iNone'), tone: 'info' };
   if (last === 'h' && op === 'put') return { text: v.tr(b.id === 'ring' && (b.a + b.n - 1) % SLOTS < b.a ? 'iPutWrap' : 'iPut', { x: b.content.at(-1)!, w: b.next }), tone: 'ok' };

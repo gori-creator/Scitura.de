@@ -13,7 +13,7 @@ export const PRESETS = [
   { id: 'jam', label: L('Stau auf der Autobahn', 'Traffic jam on the motorway'), values: val({ mode: 'navi', ng: 'min', nt: 'H', nj: 'CF', nw: '' }) },
   { id: 'hops', label: L('Wenigste Straßen', 'Fewest roads'), values: val({ mode: 'navi', ng: 'kanten', nt: 'H', nj: '', nw: '' }) },
   { id: 'swamp', label: L('Um den Sumpf herum', 'Around the swamp'), values: val({ mode: 'gelaende', fo: 'sumpf', ff: '', fa: 'dijkstra', fs: '0' }) },
-  { id: 'steps', label: L('Breitensuche im Sumpf', 'Breadth-first in the swamp'), values: val({ mode: 'gelaende', fo: 'sumpf', ff: '', fa: 'breite', fs: '36' }) },
+  { id: 'steps', label: L('BFS im Sumpf', 'BFS in the swamp'), values: val({ mode: 'gelaende', fo: 'sumpf', ff: '', fa: 'breite', fs: '36' }) },
   { id: 'astar', label: L('A* auf der Ebene', 'A* on the plain'), values: val({ mode: 'gelaende', fo: 'ebene', ff: '', fa: 'astern', fs: '0' }) },
   { id: 'negative', label: L('Negative Kante', 'Negative edge'), values: val({ mode: 'grenzen', kw: -4, kp: false, kg: '' }) },
   { id: 'surcharge', label: L('Hilft ein Zuschlag?', 'Does a surcharge help?'), values: val({ mode: 'grenzen', kw: -4, kp: true, kg: '' }) },

@@ -45,7 +45,7 @@ import {
   type Ground,
 } from '../src/simulations/informatik/dijkstra/graph';
 import { BACK, codeIn, DIJKSTRA, fullProgram } from '../src/simulations/informatik/dijkstra/programs';
-import { backMessage, backView } from '../src/simulations/informatik/dijkstra/scene-back';
+import { backMessage, backView, drawBack } from '../src/simulations/informatik/dijkstra/scene-back';
 import { fieldMessage, fieldView } from '../src/simulations/informatik/dijkstra/scene-field';
 import { limitsMessage } from '../src/simulations/informatik/dijkstra/scene-limits';
 import { arrived, measures, naviMessage, naviView } from '../src/simulations/informatik/dijkstra/scene-navi';
@@ -416,5 +416,55 @@ describe('Beschreibung der Simulation', () => {
       }
     }
     expect(modes.size).toBe(6);
+  });
+});
+
+describe('Prüfpunkte: Schreibweise der Antwort', () => {
+  const task = { ...makeTask(1), options: null, answer: 10000 };
+  it('liest keine Kommazahl als ganze Zahl', () => {
+    for (const bad of ['1.5', '1,5', '1 5', '10.00', '10,00']) {
+      expect(checkTask({ ...task, answer: 15 }, bad, 'de'), bad).toBe('invalid');
+      expect(checkTask({ ...task, answer: 15 }, bad, 'en'), bad).toBe('invalid');
+    }
+  });
+  it('nimmt Tausendertrennung je Sprache an', () => {
+    for (const ok of ['10000', '10 000', '10\u202f000']) expect(checkTask(task, ok, 'de')).toBe('ok');
+    expect(checkTask(task, '10.000', 'de')).toBe('ok');
+    expect(checkTask(task, '10,000', 'en')).toBe('ok');
+    expect(checkTask(task, '10,000', 'de')).toBe('invalid');
+    expect(checkTask(task, '10.000', 'en')).toBe('invalid');
+  });
+});
+
+/** Zeichnet in eine Attrappe und merkt sich Rechtecke und Texte samt Farbe. */
+function fakeCanvas(lang: 'de' | 'en' = 'de') {
+  const texts: { s: string; color: string }[] = [];
+  const rects: number[][] = [];
+  const state: Record<string, unknown> = {};
+  const g = new Proxy(state, {
+    get: (o, k: string) => {
+      if (k in o) return o[k];
+      if (k === 'measureText') return (s: string) => ({ width: s.length * 7 });
+      if (k === 'fillText') return (s: string) => texts.push({ s, color: String(o.fillStyle) });
+      if (k === 'rect') return (...a: number[]) => rects.push(a);
+      if (k.startsWith('create')) return () => ({ addColorStop: () => {} });
+      return () => {};
+    },
+  }) as unknown as CanvasRenderingContext2D;
+  const th = { bg: '#ffffff', text: '#111111', muted: '#666666', grid: '#dddddd', axis: '#333333', font: 'sans-serif', dark: false, series: ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2'] };
+  return { texts, rects, v: { ...view(lang), g, th, compact: false, hit: () => {}, image: () => null } as never };
+}
+
+describe('Prüfpunkt: „Weg ablesen“ verdeckt', () => {
+  const count = (hidden: boolean, goal: number) => {
+    const f = fakeCanvas();
+    drawBack(f.v, { x: 0, y: 0, w: 760, h: 420 }, { ...backView(1, goal, ''), wrong: null, hidden });
+    // Kästchen des Wegs sind 30 hoch
+    return f.rects.filter((a) => a[3] === 30).length;
+  };
+  it('verrät die Weglänge nicht durch die Zahl der Kästchen', () => {
+    for (const goal of [4, 5, 6, 7]) expect(count(true, goal)).toBe(1);
+    // Gegenprobe: offen ist der Weg am Anfang ein Kästchen, erst am Ende vollständig
+    expect(count(false, 7)).toBe(1);
   });
 });

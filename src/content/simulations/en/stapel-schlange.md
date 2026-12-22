@@ -232,7 +232,7 @@ In the job “replace the second shape”, circle, square, triangle is to become
 
 ## The printer: a queue
 
-Several devices send jobs to one printer. The printer can only print one at a time. The others wait. Here we assume: **one page takes one minute.** A job that has started is printed to the end.
+Several devices send jobs to one printer. The printer can only print one at a time. The others wait. Here we assume: **one page takes one minute.** A job that has started is printed to the end. A job that arrives in exactly the minute the printer becomes free already counts when the next one is chosen.
 
 **waiting time = start − arrival**
 

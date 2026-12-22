@@ -5029,6 +5029,26 @@ Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/f
 | `uhr` | `src/assets/sims/flipflop/armbanduhr.webp` | 384 × 384 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr |
 | `stift` | `src/assets/sims/flipflop/druckkugelschreiber.webp` | 384 × 384 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber |
 
+### Rechnen mit Binärzahlen (binaer-rechnen)
+
+Steckbrief: `docs/informatik/steckbriefe/binaer-rechnen.md`. Ablage `src/assets/sims/binaer-rechnen/`. Sieben Fotos sind aus anderen Simulationen übernommen (Prompts dort); die übrigen sieben sind noch nicht geliefert (Runde 109 und frühere Runden 45/102); Titelbild Runde 109 Nr. 4, bis dahin `thumb.svg`. Bits, Zahlenkreis, Tafeln und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 109.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `kilometer` | `src/assets/sims/binaer-rechnen/kilometerzaehler.webp` | 512 × 384 | Überlauf (ohne Vorzeichen); Üben (Wert im Speicher) | gezeichnetes Zählwerk mit sechs Walzen |
+| `uhr` | `src/assets/sims/binaer-rechnen/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Überlauf ohne Vorzeichen bei 4 Bit | gezeichnete Uhr |
+| `zaehlwerk` | `src/assets/sims/binaer-rechnen/zaehlwerk.webp` (aus `laufzeit/handzaehler.webp`) | 384 × 384 | Addieren (4 Bit); Üben (Überträge) | gezeichnetes Zählwerk |
+| `rechner` | `src/assets/sims/binaer-rechnen/taschenrechner.webp` | 512 × 384 | Multiplizieren; Üben (Multiplikation) | gezeichneter Taschenrechner |
+| `thermo` | `src/assets/sims/binaer-rechnen/thermometer.webp` (aus `zahlengerade/thermometer.webp`) | 200 × 1410 | Überlauf mit Vorzeichen; Bitmuster lesen; Üben (Lesen) | gezeichnetes Thermometer |
+| `konto` | `src/assets/sims/binaer-rechnen/kontoauszug.webp` | 512 × 384 | Subtrahieren; Üben (Subtraktion) | gezeichnetes Blatt mit Zeilen |
+| `aufzug` | `src/assets/sims/binaer-rechnen/aufzugtasten.webp` (aus `endliche-automaten/aufzugtasten.webp`) | 512 × 384 | Gegenzahl; Üben (Umkehren) | gezeichnete Aufzugtasten |
+| `abakus` | `src/assets/sims/binaer-rechnen/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Üben (Spalte) | gezeichneter Rechenrahmen |
+| `sparschwein` | `src/assets/sims/binaer-rechnen/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Rechts schieben | gezeichnetes Sparschwein |
+| `speicher` | `src/assets/sims/binaer-rechnen/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 768 × 256 | Addieren (8 Bit); Üben (Lesen der Bits) | gezeichneter Speicherriegel |
+| `heft` | `src/assets/sims/binaer-rechnen/rechenheft.webp` | 512 × 384 | Selbst rechnen; Üben (Addieren) | gezeichnete Heftseite |
+| `prozessor` | `src/assets/sims/binaer-rechnen/prozessor.webp` | 512 × 384 | Üben (Carry und Overflow) | gezeichneter Prozessor |
+| `papier` | `src/assets/sims/binaer-rechnen/papier-gefaltet.webp` | 512 × 384 | Links schieben; Üben (Shift) | gezeichnetes gefaltetes Blatt |
+| `punkte` | `src/assets/sims/binaer-rechnen/punktezaehler.webp` | 512 × 384 | Üben (arithmetischer Shift) | gezeichneter Punktezähler |
 ### Nichtdeterministische Automaten (nea-dea)
 
 Steckbrief: `docs/informatik/steckbriefe/nea-dea.md`. Ablage `src/assets/sims/nea-dea/`. 17 Fotos, noch nicht geliefert (Runde 106 Nr. 1–17). Diagramme, Bäume, Tabellen, Bänder und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 106.

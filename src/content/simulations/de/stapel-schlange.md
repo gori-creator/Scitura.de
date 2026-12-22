@@ -232,7 +232,7 @@ Beim Auftrag „zweite Form ersetzen“ soll aus Kreis, Quadrat, Dreieck das Bil
 
 ## Der Drucker: eine Schlange
 
-Mehrere Geräte schicken Aufträge an einen Drucker. Der Drucker kann immer nur einen drucken. Die anderen warten. Hier gilt als Annahme: **Eine Seite dauert eine Minute.** Ein begonnener Auftrag wird zu Ende gedruckt.
+Mehrere Geräte schicken Aufträge an einen Drucker. Der Drucker kann immer nur einen drucken. Die anderen warten. Hier gilt als Annahme: **Eine Seite dauert eine Minute.** Ein begonnener Auftrag wird zu Ende gedruckt. Trifft ein Auftrag genau in der Minute ein, in der der Drucker frei wird, zählt er bei der Wahl des nächsten schon mit.
 
 **Wartezeit = Beginn − Ankunft**
 
