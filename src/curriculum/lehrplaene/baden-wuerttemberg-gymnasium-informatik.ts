@@ -228,6 +228,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF6",
           title: L("Basisfach: Rekursion", "Basic course: recursion"),
           summary: L("Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke).", "Recursive algorithms with base case and recursive step (towers of Hanoi, tree traversal), divide and conquer, implementation (factorial, Fibonacci, Koch snowflake)."),
+          simulations: ["rekursion"],
         },
         {
           code: "BF7",
@@ -285,6 +286,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF6",
           title: L("Leistungsfach: Rekursion", "Advanced course: recursion"),
           summary: L("Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem).", "As in the basic course, in addition showing recursion on the call stack and as a tree, comparing iterative and recursive solutions, backtracking (eight queens)."),
+          simulations: ["rekursion"],
         },
         {
           code: "LF7",
