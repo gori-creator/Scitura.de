@@ -5094,6 +5094,29 @@ Steckbrief: `docs/informatik/steckbriefe/graphen.md`. Ablage `src/assets/sims/gr
 | `steinbruecke` | `src/assets/sims/graphen/steinbruecke.webp` | 384 × 384 | Üben (Gibt es einen Eulerweg?) | gezeichnete Bogenbrücke |
 | `spinnennetz` | `src/assets/sims/graphen/spinnennetz.webp` | 384 × 384 | Üben (Grad, Breitensuche) | gezeichnetes Netz |
 
+### Dijkstra (dijkstra)
+
+Steckbrief: `docs/informatik/steckbriefe/dijkstra.md`. Ablage `src/assets/sims/dijkstra/`. 5 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 50 Nr. 1–10); Titelbild Runde 50 Nr. 11, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 50.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `klemmbrett` | `src/assets/sims/dijkstra/klemmbrett.webp` (aus `grammatiken/klemmbrett.webp`) | 384 × 384 | Tabelle; Üben | gezeichnetes Motiv |
+| `strassensperre` | `src/assets/sims/dijkstra/strassensperre.webp` (aus `routing/strassensperre.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/dijkstra/stoppuhr.webp` (aus `laufzeit/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `muenzen` | `src/assets/sims/dijkstra/muenzen.webp` (aus `quicksort/muenzen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `landkarte` | `src/assets/sims/dijkstra/landkarte.webp` (folgt als Kopie aus `graphen/landkarte.webp`, Runde 49) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
+| `netzwerkkabel` | `src/assets/sims/dijkstra/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `navigationsgeraet` | `src/assets/sims/dijkstra/navigationsgeraet.webp` | 384 × 384 | Navigation (Kilometer); Üben | gezeichnetes Navi mit Route |
+| `tacho` | `src/assets/sims/dijkstra/tacho.webp` | 384 × 384 | Navigation (Minuten); Üben | gezeichnetes Rundinstrument mit Zeiger |
+| `wegweiser` | `src/assets/sims/dijkstra/wegweiser.webp` | 384 × 384 | Navigation (wenigste Straßen); Üben | gezeichneter Pfosten mit zwei Schildern |
+| `brotkrumen` | `src/assets/sims/dijkstra/brotkrumen.webp` | 384 × 384 | Weg ablesen; Üben | gezeichnete Krumenspur |
+| `gummistiefel` | `src/assets/sims/dijkstra/gummistiefel.webp` | 384 × 384 | Gelände; Üben | gezeichnetes Paar Gummistiefel |
+| `gutschein` | `src/assets/sims/dijkstra/gutschein.webp` | 384 × 384 | Grenzen (negative Kante); Üben | gezeichneter Abschnitt mit Perforation |
+| `autobahnkreuz` | `src/assets/sims/dijkstra/autobahnkreuz.webp` | 384 × 384 | Üben | gezeichnete Kreuzung mit vier Schleifen |
+| `stau` | `src/assets/sims/dijkstra/stau.webp` | 384 × 384 | Üben | gezeichnete Autoschlange auf zwei Spuren |
+| `lieferwagen` | `src/assets/sims/dijkstra/lieferwagen.webp` | 384 × 384 | Üben | gezeichneter Lieferwagen |
+| `ubahnplan` | `src/assets/sims/dijkstra/ubahnplan.webp` | 384 × 384 | Üben | gezeichnete farbige Linien mit Haltepunkten |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

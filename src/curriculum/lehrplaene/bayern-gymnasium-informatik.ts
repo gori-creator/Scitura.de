@@ -132,13 +132,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1",
           title: L("Graphen (ca. 10 Std.)", "Graphs (approx. 10 h)"),
           summary: L("Vernetzte Strukturen als Graphen modellieren, Adjazenzmatrix, Breitensuche und Dijkstra-Algorithmus (nur NTG).", "Modelling networked structures as graphs, adjacency matrix, breadth-first search and Dijkstra’s algorithm (NTG only)."),
-          simulations: ["graphen"],
+          simulations: ["graphen", "dijkstra"],
         },
         {
           code: "Inf11 1s",
           title: L("Algorithmik (nur spät beginnende Informatik) (ca. 22 Std.)", "Algorithmics (late-starting computer science only) (approx. 22 h)"),
           summary: L("Variablen, Datentypen, Kontrollstrukturen und Funktionen, lineare Datenstruktur (Liste oder Feld), Algorithmen mit Alltagsrelevanz (Sortieren, Kompression, kürzeste Wege), Testen.", "Variables, data types, control structures and functions, linear data structure (list or array), algorithms with everyday relevance (sorting, compression, shortest paths), testing."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen", "dijkstra"],
         },
         {
           code: "Inf11 2",

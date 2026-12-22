@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 50 · Informatik: Bilder für `dijkstra` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–49 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r50-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Straßennetz, Tabelle, Gelände und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen, die `landkarte` kommt nach Lieferung von Runde 49 als Kopie dazu. Steckbrief: `docs/informatik/steckbriefe/dijkstra.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `navigationsgeraet.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 2 | `tacho.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 3 | `wegweiser.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 4 | `brotkrumen.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 5 | `gummistiefel.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 6 | `gutschein.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 7 | `autobahnkreuz.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 8 | `stau.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 9 | `lieferwagen.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 10 | `ubahnplan.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Navigation (Kilometer); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichnetes Navi mit Route | Ein Navi sucht den kürzesten Weg. |
+| 2 | Navigation (Minuten); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichnetes Rundinstrument mit Zeiger | Schnell ist nicht dasselbe wie kurz. |
+| 3 | Navigation (wenigste Straßen); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichneter Pfosten mit zwei Schildern | An jeder Kreuzung muss man sich entscheiden. |
+| 4 | Weg ablesen; Üben | ca. 130 × 66 / – | gezeichnete Krumenspur | Die Vorgänger sind eine Spur zurück zum Start. |
+| 5 | Gelände; Üben | ca. 280 × 104 / ca. 356 × 106 | gezeichnetes Paar Gummistiefel | Durch den Sumpf geht es, aber es kostet viel. |
+| 6 | Grenzen (negative Kante); Üben | ca. 266 × 118 / ca. 356 × 48 | gezeichneter Abschnitt mit Perforation | Ein Gutschein ist wie eine Kante mit negativem Gewicht. |
+| 7 | Üben | ca. 330 × 200 / – | gezeichnete Kreuzung mit vier Schleifen | Ein großes Straßennetz hat viele Kreuzungen. |
+| 8 | Üben | ca. 330 × 200 / – | gezeichnete Autoschlange auf zwei Spuren | Ein Stau ändert die Gewichte. |
+| 9 | Üben | ca. 330 × 200 / – | gezeichneter Lieferwagen | Lieferdienste brauchen kurze Wege. |
+| 10 | Üben | ca. 330 × 200 / – | gezeichnete farbige Linien mit Haltepunkten | Ein Liniennetz ist ein Graph. |
+
+### Prompts
+
+1. > A car navigation device on a small windscreen mount, its screen showing a simple coloured map with one thick blue route line, no letters and no digits, front view at a slight angle
+2. > A round car speedometer gauge with a black face, plain white tick marks without any digits and a red needle pointing to the upper right, front view
+3. > A wooden signpost with two blank arrow boards pointing in opposite directions, no letters, front view
+4. > A curved trail of large bread crumbs leading from the lower left to a torn piece of bread roll at the upper right, seen from above at an angle
+5. > A pair of dark green rubber boots with some mud on the soles, standing next to each other, side view
+6. > A single red and white paper coupon with a perforated tear-off edge and a blank golden seal, no letters, no digits, lying flat, seen from above at a slight angle
+7. > A small scale model of a cloverleaf motorway interchange with four round loops and an overpass, grey roads with white lines on green ground, seen from above at an angle
+8. > A short section of a two-lane road model densely filled with small toy cars standing bumper to bumper, no lettering, seen from above at an angle
+9. > A plain white delivery van without any lettering, no driver visible, side view facing right
+10. > A folded pocket metro map lying open, showing only thick coloured lines with white round station dots, no letters and no digits, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `dijkstra` | a miniature landscape with small roads connecting eight tiny village models, one winding route through the villages glowing bright orange from the left village to a red flag at the right village, the other roads grey, seen from above at an angle | offen |
+
 ## Runde 49 · Informatik: Bilder für `graphen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–48 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r49-<lauf>`.

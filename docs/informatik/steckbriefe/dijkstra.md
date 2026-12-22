@@ -1,6 +1,6 @@
 # Kürzeste Wege mit Dijkstra (dijkstra) – Schwerpunkt
 
-Klassenstufen: 10–13 · Länder: BY Inf11 1, Inf11 1s; BW 9.1, BF5, LF5; HH S3.1; SL 10.2.1, H10; SH AD1; SN LK2 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `kuerzeste-wege`, `graphen` · Baut auf `graphen` (Nr. 24) auf.
+Klassenstufen: 9–13 (Klasse 9 wegen BW 9.1) · Länder: BY Inf11 1, Inf11 1s; BW 9.1, BF5, LF5; HH S3.1; SL 10.2.1, H10; SH AD1; SN LK2 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `kuerzeste-wege`, `graphen` · Baut auf `graphen` (Nr. 24) auf.
 
 ## Lernziele
 
@@ -43,9 +43,9 @@ Klassenstufen: 10–13 · Länder: BY Inf11 1, Inf11 1s; BW 9.1, BF5, LF5; HH S3
 
 ## Prüfwerte
 
-- Netz 1 ab A: Abstände A 0, B 9, C 4, D 5, E 15, F 6, G 16, H 18; fertig in der Reihenfolge A, C, D, F, B, E, G, H; Weg A–C–D–G–H.
+- Netz 1 ab A: Abstände A 0, B 9, C 4, D 5, E 15, F 6, G 16, H 18; fertig in der Reihenfolge A, C, D, F, B, E, G, H; Weg A–C–D–G–H; 21 Schritte.
 - Navigation A nach H: 29 km über A–B–D–G–H; 28 min über A–C–F–G–H; mit Stau auf C–F 32 min über A–B–D–G–H; 3 Kanten über A–D–G–H.
-- Gelände „Sumpf“: Breitensuche 36 Felder, Kosten 26; Dijkstra 35 Felder, Kosten 11; A* 20 Felder, Kosten 11.
+- Gelände „Sumpf“: Breitensuche 36 Felder, Kosten 26; Dijkstra 35 Felder, Kosten 11; A* 20 Felder, Kosten 11. „Mauer“: 38, 38 und 19 Felder, immer Kosten 11. „Ebene“: 36, 36 und 8 Felder, immer Kosten 7.
 - Negative Kante C → B: ab −3 falsch (gefunden 5, richtig 4).
 
 ## Verwendete Kern-Bausteine
@@ -60,4 +60,4 @@ Lehrsprache (Programme laufen im Test im Interpreter), Code-Feld, `fill`.
 
 ## Bilder
 
-Runde 50 in `docs/BILDER-WUNSCHLISTE.md`.
+5 Fotos aus anderen Simulationen übernommen, 10 neue und das Titelbild bestellt: Runde 50 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

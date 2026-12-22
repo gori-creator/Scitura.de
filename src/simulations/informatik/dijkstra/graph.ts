@@ -164,7 +164,11 @@ export type Goal = 'km' | 'min' | 'kanten';
 export const JAM = 4;
 /** Staus als Kantennamen „CF AB“. */
 export const parseJams = (raw: string): number[] => STREETS.map((_, i) => i).filter((i) => raw.split(/[ +]/).includes(letter(STREETS[i]!.a) + letter(STREETS[i]!.b)));
-export const writeJams = (list: readonly number[]): string => [...list].sort((a, b) => a - b).map((i) => letter(STREETS[i]!.a) + letter(STREETS[i]!.b)).join(' ');
+export const writeJams = (list: readonly number[]): string =>
+  [...list]
+    .sort((a, b) => a - b)
+    .map((i) => letter(STREETS[i]!.a) + letter(STREETS[i]!.b))
+    .join(' ');
 export function naviGraph(goal: Goal, jams: readonly number[]): Graph {
   const w = (s: Street, i: number) => (goal === 'km' ? s.km : goal === 'kanten' ? 1 : s.km * PACE[s.road] * (jams.includes(i) ? JAM : 1));
   return { n: 8, directed: false, weighted: true, at: NET_AT, edges: STREETS.map((s, i) => ({ a: s.a, b: s.b, w: w(s, i) })) };
@@ -172,7 +176,8 @@ export function naviGraph(goal: Goal, jams: readonly number[]): Graph {
 /** Eigener Weg als Buchstaben; alles ab dem ersten unmöglichen Schritt fällt weg. */
 export function parsePath(g: Graph, start: number, raw: string): number[] {
   const out = [start];
-  for (const ch of raw) {
+  // Der Start darf in Links mit dabeistehen
+  for (const ch of raw.replace(letter(start), '')) {
     const k = indexOf(ch);
     if (k < 0 || k >= g.n || out.includes(k) || edgeBetween(g, out[out.length - 1]!, k) < 0) break;
     out.push(k);
@@ -202,7 +207,7 @@ export function parseField(raw: string): Ground[] {
   return Array.from({ length: COLS * ROWS }, (_, i) => {
     const c = raw[i] as Ground | undefined;
     const x = c && c in GROUND ? c : 'w';
-    return (i === FIELD_START || i === FIELD_GOAL) ? 'w' : x;
+    return i === FIELD_START || i === FIELD_GOAL ? 'w' : x;
   });
 }
 export const fieldNeighbours = (i: number): number[] => {
@@ -237,7 +242,7 @@ export function searchField(field: readonly Ground[], method: Method): FieldRun 
     const open = field.map((_, i) => i).filter((i) => !done[i] && dist[i]! < Infinity);
     if (!open.length) break;
     // A* nimmt bei Gleichstand das Feld, das näher am Ziel liegt
-    const k = open.reduce((a, b) => (rank(b) - rank(a) || (method === 'astern' ? airline(b) - airline(a) : 0) || seen[b]! - seen[a]!) < 0 ? b : a);
+    const k = open.reduce((a, b) => ((rank(b) - rank(a) || (method === 'astern' ? airline(b) - airline(a) : 0) || seen[b]! - seen[a]!) < 0 ? b : a));
     done[k] = true;
     order.push(k);
     if (k === FIELD_GOAL) break;

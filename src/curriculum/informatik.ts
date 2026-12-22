@@ -333,7 +333,22 @@ export const informatik: Subject = {
         ]),
         topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
           // Nr. 25 in docs/INFORMATIK-PLAN.md
-          planned('dijkstra', L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'), [10, 13]),
+          // Nr. 25 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'dijkstra',
+            status: 'ready',
+            slug: L('dijkstra', 'dijkstra'),
+            title: L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'),
+            summary: L(
+              'Den Dijkstra-Algorithmus mit Tabelle und Prioritätsliste selbst ausführen und den Weg über die Vorgänger ablesen. Als Navi Kilometer, Minuten und Staus vergleichen, im Gelände Breitensuche und A* daneben laufen lassen und mit negativen Kanten eine Grenze finden. Mit Aufgaben auf zwei Niveaus.',
+              'Carry out Dijkstra’s algorithm yourself with a table and a priority queue and read the path from the predecessors. As a navigation device compare kilometres, minutes and traffic jams, run breadth-first search and A* next to it in a terrain and find a limit with negative edges. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Dijkstra', 'kürzester Weg', 'kürzeste Wege', 'gewichteter Graph', 'Abstand', 'Vorgänger', 'Prioritätsliste', 'Prioritätswarteschlange', 'Greedy', 'Navigation', 'Navi', 'Routenplaner', 'A*', 'A-Stern', 'Heuristik', 'negative Kante', 'Breitensuche'],
+              ['Dijkstra', 'shortest path', 'shortest paths', 'weighted graph', 'distance', 'predecessor', 'priority queue', 'greedy', 'navigation', 'route planner', 'A*', 'A star', 'heuristic', 'negative edge', 'breadth-first search'],
+            ),
+          },
         ]),
         topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
           // Nr. 26 in docs/INFORMATIK-PLAN.md
