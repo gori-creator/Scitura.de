@@ -25,7 +25,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M1",
           title: L("Blockbasierte Programmierung", "Block-based programming"),
           summary: L("Pflichtmodul (Softwareentwicklung): elementare algorithmische Strukturen, Variablen und Datentypen, Schleifen, Verzweigungen sowie Wahrheitswerte und logische Operatoren in einer blockbasierten Umgebung; optional Funktionen und Projekte mit Mikrocontrollern.", "Compulsory module (software development): elementary algorithmic structures, variables and data types, loops, branches, truth values and logical operators in a block-based environment; optionally functions and microcontroller projects."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "aussagenlogik"],
         },
         {
           code: "M2",

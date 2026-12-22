@@ -110,7 +110,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Lernbereich 1: Algorithmen (11 Ustd.)", "Learning area 1: algorithms (11 lessons)"),
           summary: L("Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.", "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "aussagenlogik"],
         },
         {
           code: "10.2",
