@@ -30,7 +30,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Algorithmen aus dem Alltag, Anweisung, Sequenz, Schleife, Verzweigung und Bedingung, Variablen als Wertespeicher, Flussdiagramme lesen, Umsetzung in einer visuellen Programmierumgebung, Code schrittweise nachvollziehen und testen.", "Everyday algorithms, instruction, sequence, loop, branch and condition, variables as value stores, reading flow charts, implementing in a visual programming environment, tracing and testing code step by step."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "7.3",
@@ -55,6 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
+          simulations: ["graphen"],
         },
         {
           code: "8.2",
@@ -77,12 +78,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie", "IMP mathematics: mathematical foundations of cryptology"),
           summary: L("Dezimal-, Binär- und Hexadezimalsystem, Umwandeln, Addition und eine weitere Rechenart im Binärsystem, Teilbarkeitsregeln, Primfaktorzerlegung, Teilermenge.", "Decimal, binary and hexadecimal systems, converting, addition and a further operation in binary, divisibility rules, prime factorisation, set of divisors."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "binaer-rechnen"],
         },
         {
           code: "8.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen", "IMP mathematics: propositional logic and graphs"),
           summary: L("Graphbegriffe (Knoten, Kanten, Euler- und Hamilton-Wege), Königsberger Brücken, einfache Handlungsreisenden-Probleme, bewertete Graphen, systematisches Lösen von Logikrätseln.", "Graph terms (nodes, edges, Euler and Hamilton paths), Königsberg bridges, simple travelling-salesman problems, weighted graphs, solving logic puzzles systematically."),
+          simulations: ["aussagenlogik", "graphen", "handlungsreisender"],
         },
       ],
     },
@@ -95,6 +97,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet.", "Digitising analogue signals (sampling rate, sampling depth, data quantity), lossless and lossy compression, run-length encoding by hand, shortest paths and Dijkstra algorithm, brute force as unsuitable."),
+          simulations: ["dijkstra", "handlungsreisender"],
         },
         {
           code: "9.2",
@@ -116,6 +119,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen (Wahrheitstafeln)", "IMP mathematics: propositional logic and graphs (truth tables)"),
           summary: L("Wahrheitstafeln für UND, ODER, NICHT, Subjunktion und Äquivalenz, zusammengesetzte Aussagen, Logikrätsel mit bis zu vier Aussagenvariablen.", "Truth tables for AND, OR, NOT, implication and equivalence, compound statements, logic puzzles with up to four variables."),
+          simulations: ["aussagenlogik"],
         },
         {
           code: "9.P1",
@@ -175,6 +179,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen (Beweisen)", "IMP mathematics: propositional logic and graphs (proving)"),
           summary: L("Umkehrung und Kontraposition, De Morgansche Regeln mit Wahrheitstafeln, zusammengesetzte Aussagen, Beweis durch Kontraposition.", "Converse and contrapositive, De Morgan rules with truth tables, compound statements, proof by contraposition."),
+          simulations: ["aussagenlogik"],
         },
         {
           code: "B10.1",
@@ -200,12 +205,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF1",
           title: L("Basisfach: Bitebene", "Basic course: bit level"),
           summary: L("Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand.", "Negative numbers in ones and twos complement, addition and subtraction by hand, overflow and precision, features of codes (prefix-free, fixed or variable length), Huffman coding with a tree by hand."),
+          simulations: ["binaer-rechnen"],
         },
         {
           code: "BF2",
           title: L("Basisfach: Datenstrukturen", "Basic course: data structures"),
           summary: L("Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO).", "Implementing singly linked lists and binary trees, graphs as adjacency matrix and list, graph terms, abstract data types stack (LIFO) and queue (FIFO)."),
-          simulations: ["listen"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum", "graphen"],
         },
         {
           code: "BF3",
@@ -217,13 +223,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF4",
           title: L("Basisfach: Strukturierte und objektorientierte Programmierung", "Basic course: structured and object-oriented programming"),
           summary: L("Variablen, Datentypen und Typumwandlung, Zeichenketten, Klassen mit Attributen und Methoden, Referenzen, Zugriffsmodifikatoren und Kapselung, Konstruktoren, Vererbung, Struktogramm und Pseudocode, UML-Klassendiagramme, Kommentieren und Dokumentation.", "Variables, data types and type casts, strings, classes with attributes and methods, references, access modifiers and encapsulation, constructors, inheritance, Nassi-Shneiderman diagrams and pseudocode, UML class diagrams, commenting and documentation."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm", "objekte-klassen"],
         },
         {
           code: "BF5",
           title: L("Basisfach: Algorithmen auf Datenstrukturen", "Basic course: algorithms on data structures"),
           summary: L("Lineare und binäre Suche, Breiten- und Tiefensuche auf Bäumen, Bubblesort, Selectionsort und Insertionsort, ein rekursives Sortierverfahren (Mergesort oder Quicksort), Laufzeit in O-Notation und Stabilität, kürzeste Wege mit Dijkstra von Hand.", "Linear and binary search, breadth-first and depth-first search on trees, bubble, selection and insertion sort, a recursive sorting method (merge sort or quicksort), running time in big-O and stability, shortest paths with Dijkstra by hand."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit", "dijkstra"],
         },
         {
           code: "BF6",
@@ -259,12 +265,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Bitebene", "Advanced course: bit level"),
           summary: L("Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung).", "Twos complement and overflow, fixed-point representation, extending text encodings (code pages, escapes), Huffman and LZW by hand, hash functions (non-invertibility, collisions, integrity checks)."),
+          simulations: ["binaer-rechnen"],
         },
         {
           code: "LF2",
           title: L("Leistungsfach: Datenstrukturen", "Advanced course: data structures"),
           summary: L("Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek.", "Two-dimensional arrays, implementing linked lists and binary trees, graphs with trees as a special case, ADT set, implementing stack and queue with operations, data structures for use cases (road network, bracket expressions), a graph algorithm with a library."),
-          simulations: ["listen"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum", "graphen"],
         },
         {
           code: "LF3",
@@ -276,13 +283,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Strukturierte und objektorientierte Programmierung", "Advanced course: structured and object-oriented programming"),
           summary: L("Wie im Basisfach, zusätzlich Nullpointerfehler, Klassen- und Objektmitglieder, Lebenszyklus von Objekten, generische Typen, Collections und Iteration, Polymorphie, abstrakte Klassen.", "As in the basic course, in addition null pointer errors, class and object members, object life cycle, generic types, collections and iteration, polymorphism, abstract classes."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm", "objekte-klassen"],
         },
         {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit", "binaerbaum", "graphen", "dijkstra", "handlungsreisender"],
         },
         {
           code: "LF6",
@@ -294,7 +301,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner", "schichtenmodell"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner", "schichtenmodell", "aussagenlogik"],
         },
         {
           code: "LF8",
