@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 52 · Informatik: Bilder für `struktogramm` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–51 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r52-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Struktogramm, Programmablaufplan und Belegungstabelle zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen, worum es im jeweiligen Algorithmus geht, und Beispiele aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/struktogramm.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zollstock.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 2 | `fahrkarten.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 3 | `heizung.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 4 | `rakete.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 5 | `bauplan.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 6 | `kochbuch.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+| 7 | `waschmaschine.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+| 8 | `weiche.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Drei Darstellungen und Ausführen (Rechteck); Üben | ca. 218 × 170 und 350 × 170 / – | gezeichneter Zollstock im Zickzack | Umfang und Fläche beginnen mit dem Messen. |
+| 2 | Drei Darstellungen und Ausführen (Fahrkarte); Üben | ca. 218 × 170 und 350 × 170 / – | zwei gezeichnete Fahrkarten | Der Preis hängt vom Alter ab: eine Verzweigung. |
+| 3 | Drei Darstellungen und Ausführen (Heizung); Üben | ca. 218 × 170 und 350 × 170 / – | gezeichneter Heizkörper mit Drehknopf | Drei Fälle, eine Stufe: Verzweigung in der Verzweigung. |
+| 4 | Drei Darstellungen und Ausführen (Countdown) | ca. 218 × 170 und 350 × 170 / – | gezeichnete Rakete | Vor dem Start wird rückwärts gezählt: eine Schleife. |
+| 5 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichneter Grundriss | Ein Struktogramm ist ein Bauplan für ein Programm. |
+| 6 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnetes offenes Buch mit Teller | Ein Rezept ist auch eine Folge von Anweisungen. |
+| 7 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnete Waschmaschine | Trommel drehen, bis die Zeit um ist: Schleifen im Alltag. |
+| 8 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnete Gleise mit Abzweig | An der Weiche geht es nur auf einem Gleis weiter, wie bei der Verzweigung. |
+
+### Prompts
+
+1. > A yellow wooden folding ruler half unfolded in a zigzag, only tick marks without any numbers or lettering, seen from above at an angle
+2. > Two blank paper train tickets, one orange and one light blue, slightly overlapping, with a punched hole and plain coloured stripes instead of text, seen from above at an angle
+3. > A white ribbed radiator with a round white thermostat knob on its right side, plain marks without numbers, front view at a slight angle
+4. > A small red and white toy rocket model standing upright on three fins, without any lettering or flags, front view at a slight angle
+5. > A blue architectural blueprint sheet with a simple white floor plan, no lettering or numbers, slightly curled at one edge, seen from above at an angle
+6. > An open cookbook with one photo of a bowl of soup and grey lines instead of readable text, a wooden spoon lying beside it, seen from above at an angle
+7. > A white front-loading washing machine with a closed round glass door and blue laundry inside, no lettering or logo, front view at a slight angle
+8. > A railway switch where one track splits into two, gravel bed, no trains, no signs, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `struktogramm` | a wooden table with coloured building blocks arranged like a flow diagram: one diamond-shaped block in the middle, two paths of rectangular blocks leaving it to the left and right and joining again below, connected by wooden arrows, no lettering, seen from above at an angle | offen |
+
 ## Runde 51 · Informatik: Bilder für `handlungsreisender` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–50 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r51-<lauf>`.

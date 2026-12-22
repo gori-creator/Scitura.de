@@ -59,7 +59,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.3",
           title: L("Beschreibung von Abläufen durch Algorithmen (ca. 11 Std.)", "Describing processes with algorithms (approx. 11 h)"),
           summary: L("Abläufe analysieren und als Algorithmen beschreiben, mit algorithmischen Bausteinen in einer Programmierumgebung umsetzen.", "Analysing processes and describing them as algorithms, implementing them with algorithmic building blocks in a programming environment."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "NT7 2.4",

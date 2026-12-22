@@ -58,18 +58,18 @@ export function rowFor(v: View, parts: readonly Part[], w: number, h: number, bi
   while (rowH > 24 && nassiLayout(parts, 0, 0, w, { measure: () => 0, rowH, max: 11 }).h > h) rowH -= 1;
   return rowH;
 }
-/** Struktogramm oder Programmablaufplan im Rechteck; `tap` liefert die Beschriftung antippbarer Teile. */
-export function drawDiagram(v: View, kind: Diagram, parts: readonly Part[], r: Rect, m: FlowMarks, tap?: (id: number) => string): void {
+/** Struktogramm oder Programmablaufplan im Rechteck (gibt die Höhe zurück); `tap` liefert die Beschriftung antippbarer Teile. */
+export function drawDiagram(v: View, kind: Diagram, parts: readonly Part[], r: Rect, m: FlowMarks, tap?: (id: number) => string): number {
   const measureMono = monoMeasure(v);
   if (kind === 'struktogramm') {
     const layout = nassiLayout(parts, r.x, r.y, r.w, { measure: measureMono, rowH: rowFor(v, parts, r.w, r.h, v.compact ? 46 : 38), max: v.compact ? 14 : 14.5 });
     drawNassi(v, layout, m);
     if (tap) for (const b of layout.boxes) if (b.kind !== 'empty') v.hit(`p-${b.id}`, b.head, tap(b.id));
-    return;
+    return layout.h;
   }
   const layout = flowLayout(parts, r.x, r.y, r.w, r.h, { measure: measureMono, max: 14, start: v.tr('capStart'), end: v.tr('capEnd') });
   drawFlow(v, layout, m);
-  if (!tap) return;
+  if (!tap) return layout.h;
   for (const n of layout.nodes) {
     if (!n.id) continue;
     // Kleine Kästen bekommen auf dem Handy eine größere Tippfläche
@@ -77,4 +77,5 @@ export function drawDiagram(v: View, kind: Diagram, parts: readonly Part[], r: R
     const w = Math.max(48, n.w);
     v.hit(`p-${n.id}`, { x: n.x - w / 2, y: n.y - h / 2, w, h }, tap(n.id));
   }
+  return layout.h;
 }

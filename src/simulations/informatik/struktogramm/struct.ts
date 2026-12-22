@@ -1,5 +1,5 @@
 /** Aufbau eines Algorithmus: aus dem Syntaxbaum der Lehrsprache entstehen die Teile, die beide Diagramme zeichnen. */
-import { parseProgram, printExpr, printProgram, type Expr, type Stmt } from '../../../sim-core/info';
+import { parseProgram, printExpr as plain, printProgram, type Expr, type Stmt } from '../../../sim-core/info';
 
 /** Teil des Algorithmus. `id` ist die Zeile im Pseudocode, damit gehören alle Darstellungen zusammen. */
 export type Part =
@@ -8,6 +8,8 @@ export type Kind = 'input' | 'output' | 'act' | 'if' | 'while' | 'for';
 
 export const kindOf = (p: Part): Kind => (p.k === 'io' ? (p.input ? 'input' : 'output') : p.k === 'loop' ? (p.count ? 'for' : 'while') : p.k);
 
+/** Text wie im Pseudocode: Zeichenketten in doppelten Anführungszeichen. */
+const printExpr = (e: Expr): string => plain(e).replace(/'/g, '"');
 const isPrint = (e: Expr): boolean => e.k === 'call' && e.fn.k === 'name' && e.fn.id === 'print';
 
 export function partsOf(body: readonly Stmt[]): Part[] {
@@ -25,7 +27,7 @@ export function partsOf(body: readonly Stmt[]): Part[] {
     } else if (s.k === 'while') out.push({ k: 'loop', id: s.line, head: `while ${printExpr(s.cond)}`, count: false, body: partsOf(s.body) });
     else if (s.k === 'for') out.push({ k: 'loop', id: s.line, head: `for ${s.var} in ${printExpr(s.iter)}`, count: true, body: partsOf(s.body) });
     else if (s.k === 'expr' && isPrint(s.e)) out.push({ k: 'io', id: s.line, text: printExpr(s.e), input: false });
-    else out.push({ k: 'act', id: s.line, text: printProgram([s]) });
+    else out.push({ k: 'act', id: s.line, text: printProgram([s]).replace(/'/g, '"') });
   }
   return out;
 }

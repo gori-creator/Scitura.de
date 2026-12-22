@@ -22,11 +22,13 @@ export interface Trace {
   output: string[];
   /** Fertig ohne Fehler und ohne Schrittgrenze. */
   ok: boolean;
+  /** Abbruch wegen eines Fehlers, zum Beispiel beim Teilen durch 0 (sonst: zu viele Schritte). */
+  fault: boolean;
   /** Schleifendurchläufe und Prüfungen von Schleifenbedingungen. */
   rounds: number;
   checks: number;
 }
-export const MAX_STEPS = 400;
+export const MAX_STEPS = 1000;
 
 const cache = new Map<string, Trace>();
 export function traceOf(shown: string, values: readonly number[]): Trace {
@@ -73,7 +75,7 @@ export function traceOf(shown: string, values: readonly number[]): Trace {
   });
   const ok = run.ok;
   push({ kind: ok ? 'end' : 'limit', line: 0 });
-  const trace: Trace = { steps, names, output: run.output, ok, rounds, checks };
+  const trace: Trace = { steps, names, output: run.output, ok, fault: !ok && run.error?.kind !== 'limit', rounds, checks };
   if (cache.size > 300) cache.clear();
   cache.set(source, trace);
   return trace;

@@ -53,7 +53,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Lernbereich 1: Algorithmen (9 Ustd.)", "Learning area 1: algorithms (9 lessons)"),
           summary: L("Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag.", "Concept and properties of algorithms, sequence, branch and repetition (counting, pre-test and post-test loops) in block languages, importance of algorithms in daily life."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "8.2",

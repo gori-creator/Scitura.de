@@ -4,8 +4,10 @@ import { heading, measure, text, type View } from './common';
 import { drawDiagram, type Diagram } from './draw';
 import { footer, mainColor, stats, titleRow, warmColor, type Message, type Tv } from './parts';
 import { sourceOf, type Algo } from './programs';
+import { ALGO_TILE } from './scene-forms';
 import { labelOf, readParts, walkParts, type Part } from './struct';
 import { traceOf, type Trace, type TraceStep } from './trace';
+import { drawTile } from './tiles';
 
 export interface RunView {
   algo: Algo;
@@ -36,7 +38,7 @@ export function runMessage(v: Tv, s: RunView): Message {
   if (!t) return { text: v.tr('aStart'), tone: 'info' };
   const part = [...walkParts(s.parts)].find((p) => p.id === t.line);
   if (t.kind === 'end') return { text: v.tr('aEnd', { k: s.trace.steps.length - 1, o: outputList(s.trace.output) }), tone: 'ok' };
-  if (t.kind === 'limit') return { text: v.tr('aLimit'), tone: 'no' };
+  if (t.kind === 'limit') return { text: v.tr(s.trace.fault ? 'aZero' : 'aLimit'), tone: 'no' };
   if (t.kind === 'print') return { text: v.tr('aOut', { x: t.out! }), tone: 'info' };
   if (t.kind === 'cond' && part?.k === 'loop' && part.count) {
     const name = /^for (\w+) /.exec(part.head)![1]!;
@@ -112,7 +114,9 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
     { label: v.tr('tOut'), value: out.length > (wide ? 14 : 11) ? `… ${out.split(', ').slice(-2).join(', ')}` : out, color: warmColor(v) },
   ];
   if (wide) {
-    drawDiagram(v, s.diagram, s.parts, { x: 8, y: 38, w: 350, h: bottom - 38 }, marks);
+    const h = drawDiagram(v, s.diagram, s.parts, { x: 8, y: 38, w: 350, h: bottom - 38 }, marks);
+    const free = bottom - 38 - h - 14;
+    if (free > 80) drawTile(v, { x: 8, y: bottom - free, w: 350, h: free }, ALGO_TILE[s.algo.key]!);
     const x = 376;
     const w = r.w - x - 8;
     heading(v, v.tr('tTitle'), x, 46);

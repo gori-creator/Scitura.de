@@ -149,7 +149,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("Problemlösen durch Programmieren (ca. 14 Std.)", "Problem solving by programming (approx. 14 h)"),
           summary: L("Probleme spezifizieren, Lösungsideen als Struktogramm oder Pseudocode, in einer imperativen textuellen Sprache umsetzen mit Schleifen, Verzweigungen, Datentypen und Funktionen, Testen und Fehlerbeseitigung.", "Specifying problems, solution ideas as structure diagram or pseudocode, implementing in an imperative text-based language with loops, branches, data types and functions, testing and debugging."),
-          simulations: ["pseudocode-werkstatt", "grammatiken"],
+          simulations: ["pseudocode-werkstatt", "grammatiken", "struktogramm"],
         },
         {
           code: "10.3",
@@ -192,7 +192,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q2.1",
               title: L("Algorithmen und Datenstruktur Liste", "Algorithms and the list data structure"),
               summary: L("Kontrollstrukturen, Funktionen, Listenoperationen (Anfügen, Löschen, Ändern, Zurückgeben).", "Control structures, functions, list operations (append, delete, change, return)."),
-              simulations: ["pseudocode-werkstatt", "listen"],
+              simulations: ["pseudocode-werkstatt", "listen", "struktogramm"],
             },
             {
               code: "Q2.2",

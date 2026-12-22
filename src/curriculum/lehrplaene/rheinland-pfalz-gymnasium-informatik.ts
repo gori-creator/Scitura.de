@@ -25,7 +25,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT1",
           title: L("Von der Idee zum Code(n)", "From idea to code"),
           summary: L("Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden.", "Carrying out everyday procedures step by step, splitting them into single steps and representing them formally (pseudocode, flow chart), simple programs with loops, branches and variables in a block-based environment, also with microcontroller and sensor; IPO principle in computer systems. Approach in the draft: 20 hours."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "LT2",
@@ -162,7 +162,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender", "struktogramm"],
         },
         {
           code: "GF5",

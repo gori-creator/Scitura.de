@@ -49,7 +49,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF2.1",
               title: L("Algorithmen und algorithmische Grundkonzepte", "Algorithms and basic algorithmic concepts"),
               summary: L("Eindeutige Handlungsvorschriften formulieren, in Programmablaufplan oder Struktogramm überführen, schrittweise ausführen; Sequenz, Verzweigung und Schleife erkennen.", "Formulating unambiguous instructions, turning them into flowcharts or structograms, executing them step by step; recognising sequence, branch and loop."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "struktogramm"],
             },
             {
               code: "IF2.2",
@@ -137,7 +137,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (Endlichkeit, Eindeutigkeit, Terminierung), Darstellung in verschiedenen Repräsentationen, Variablen und Parameter, Modularisierung, Quelltexte kommentieren und ändern, Testen und Beurteilen von Algorithmen.", "Properties of algorithms (finiteness, definiteness, termination), representation in different forms, variables and parameters, modularisation, commenting and changing source code, testing and assessing algorithms."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "WP3",
@@ -179,7 +179,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Iterative Algorithmen mit Variablen, Kontrollstrukturen und Struktogrammen, Modularisierung durch Unterprogramme, Suchen und Sortieren, Testen mit Fehlermeldungen.", "Iterative algorithms with variables, control structures and structure diagrams, modularisation with subroutines, searching and sorting, testing with error messages."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "struktogramm"],
         },
         {
           code: "EF3",

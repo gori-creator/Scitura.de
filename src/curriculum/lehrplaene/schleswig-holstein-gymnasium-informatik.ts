@@ -58,7 +58,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A1",
           title: L("Algorithmen und Programmierung: Formulieren und Implementieren", "Algorithms and programming: formulating and implementing"),
           summary: L("Algorithmen aus dem Alltag, Pseudocode, Sequenz, Verzweigung, Wiederholung mit fester Anzahl und mit Abbruchbedingung, Verschachtelung, Variablen und Datentypen, Umsetzung in einer grafischen Programmierumgebung, Wirkung von Algorithmen auf Entscheidungen.", "Everyday algorithms, pseudocode, sequence, branch, repetition with fixed count and with exit condition, nesting, variables and data types, implementation in a graphical programming environment, effect of algorithms on decisions."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "A2",

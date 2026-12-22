@@ -5143,6 +5143,30 @@ Steckbrief: `docs/informatik/steckbriefe/handlungsreisender.md`. Ablage `src/ass
 | `umzugskartons` | `src/assets/sims/handlungsreisender/umzugskartons.webp` | 384 × 384 | Üben | gezeichneter Stapel aus drei Kartons |
 | `muellauto` | `src/assets/sims/handlungsreisender/muellauto.webp` | 384 × 384 | Üben | gezeichnetes Müllauto |
 
+### Struktogramm (struktogramm)
+
+Steckbrief: `docs/informatik/steckbriefe/struktogramm.md`. Ablage `src/assets/sims/struktogramm/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 52 Nr. 1–8); Titelbild Runde 52 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 52.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `eierkarton` | `src/assets/sims/struktogramm/eierkarton.webp` (aus `laufzeit/eierkarton.webp`) | 384 × 384 | Vielfache; Üben | gezeichnetes Motiv |
+| `fliesen` | `src/assets/sims/struktogramm/fliesen.webp` (aus `roboter-programmieren/fliesen.webp`) | 384 × 384 | Euclidean Algorithm; Üben | gezeichnetes Motiv |
+| `spielwuerfel` | `src/assets/sims/struktogramm/spielwuerfel.webp` (aus `quicksort/spielwuerfel.webp`) | 384 × 384 | Collatz-Folge; Üben | gezeichnetes Motiv |
+| `abakus` | `src/assets/sims/struktogramm/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 384 × 384 | Summe; Üben | gezeichnetes Motiv |
+| `bausteine` | `src/assets/sims/struktogramm/bausteine.webp` (aus `roboter-programmieren/bausteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/struktogramm/notizblock.webp` (aus `pseudocode-werkstatt/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/struktogramm/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/struktogramm/sanduhr.webp` (aus `laufzeit/sanduhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/struktogramm/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `zollstock` | `src/assets/sims/struktogramm/zollstock.webp` | 384 × 384 | Drei Darstellungen und Ausführen (Rechteck); Üben | gezeichneter Zollstock im Zickzack |
+| `fahrkarten` | `src/assets/sims/struktogramm/fahrkarten.webp` | 384 × 384 | Drei Darstellungen und Ausführen (Fahrkarte); Üben | zwei gezeichnete Fahrkarten |
+| `heizung` | `src/assets/sims/struktogramm/heizung.webp` | 384 × 384 | Drei Darstellungen und Ausführen (Heizung); Üben | gezeichneter Heizkörper mit Drehknopf |
+| `rakete` | `src/assets/sims/struktogramm/rakete.webp` | 384 × 384 | Drei Darstellungen und Ausführen (Countdown) | gezeichnete Rakete |
+| `bauplan` | `src/assets/sims/struktogramm/bauplan.webp` | 384 × 384 | Üben | gezeichneter Grundriss |
+| `kochbuch` | `src/assets/sims/struktogramm/kochbuch.webp` | 384 × 384 | Üben | gezeichnetes offenes Buch mit Teller |
+| `waschmaschine` | `src/assets/sims/struktogramm/waschmaschine.webp` | 384 × 384 | Üben | gezeichnete Waschmaschine |
+| `weiche` | `src/assets/sims/struktogramm/weiche.webp` | 384 × 384 | Üben | gezeichnete Gleise mit Abzweig |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

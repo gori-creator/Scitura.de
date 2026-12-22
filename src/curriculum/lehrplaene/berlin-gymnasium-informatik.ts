@@ -47,7 +47,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.5",
           title: L("Algorithmisches Problemlösen", "Algorithmic problem solving"),
           summary: L("Eigenschaften und Darstellung von Algorithmen, algorithmische Grundstrukturen (Sequenz, Verzweigung, Wiederholung), Variablen und Prozeduren, Analysieren, Modifizieren und Implementieren, Grundlagen der Objektorientierung.", "Properties and representation of algorithms, basic algorithmic structures (sequence, branch, repetition), variables and procedures, analysing, modifying and implementing, basics of object orientation."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "3.6",
@@ -94,7 +94,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "in-Z2",
           title: L("Programmentwicklung (neu beginnend, Kurshalbjahr 2)", "Program development (new start, half-year 2)"),
           summary: L("Zusatzkurs für den Neubeginn: Grundlagen von objektorientierter Analyse, Entwurf und Programmierung (Klasse, Attribut, Methode, Instanz), Klassendiagramm, Struktogramm, Pseudocode, elementare Daten- und Steuerstrukturen, Software-Life-Cycle, Ergonomie.", "Additional course for starting the subject: basics of object-oriented analysis, design and programming (class, attribute, method, instance), class diagram, structure diagram, pseudocode, elementary data and control structures, software life cycle, ergonomics."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "in-1",

@@ -305,7 +305,7 @@ function kindFault(rand: Rand, round: number): Draft {
     },
     {
       code: 'm = 1\nfor i in range(1, n + 1):\n    m = 1\n    m = m * 2\nprint(m)',
-      goal: txt('Es soll n-mal verdoppelt werden, heraus kommt aber immer 2.', 'It should double n times, but the result is always 2.'),
+      goal: txt('Es soll n-mal verdoppelt werden, für n ≥ 1 kommt aber immer 2 heraus.', 'It should double n times, but for n ≥ 1 the result is always 2.'),
       o: [
         txt('m = 1 im Körper setzt m jedes Mal zurück.', 'm = 1 in the body resets m every time.'),
         txt('Die Schleife läuft nur einmal.', 'The loop runs only once.'),

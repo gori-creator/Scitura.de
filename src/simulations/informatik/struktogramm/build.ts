@@ -91,7 +91,7 @@ export const JOBS: readonly Job[] = [
       [-5, -2, -9],
     ],
     solution: 'de(b)a(f)c',
-    tip: txt('Beginne mit m = a. Mit m = 0 geht es bei negativen Zahlen schief.', 'Start with m = a. With m = 0 it goes wrong for negative numbers.'),
+    tip: txt('Beginne mit m = a. Mit m = 0 wird a nie beachtet.', 'Start with m = a. With m = 0 the value a is never considered.'),
   },
   {
     name: txt('Vielfache zählen', 'Counting multiples'),

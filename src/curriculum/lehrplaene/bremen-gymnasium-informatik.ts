@@ -82,7 +82,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "3.2",
               title: L("Einfache Algorithmen", "Simple algorithms"),
               summary: L("Abläufe als Algorithmen in Alltagssprache und als Diagramm darstellen, Algorithmus mit Kontrollstrukturen entwerfen, Grenzen von Algorithmen und von KI an Beispielen erläutern.", "Describing procedures as algorithms in everyday language and as diagrams, designing an algorithm with control structures, explaining the limits of algorithms and of AI with examples."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "struktogramm"],
             },
             {
               code: "3.3",
@@ -132,7 +132,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Algorithmen und Datenstrukturen", "Algorithms and data structures"),
           summary: L("Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.", "Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit", "listen", "stapel-schlange"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit", "listen", "stapel-schlange", "struktogramm"],
         },
         {
           code: "Q3",

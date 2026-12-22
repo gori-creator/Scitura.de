@@ -83,7 +83,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T3.2",
               title: L("Algorithmen beschreiben und umsetzen", "Describing and implementing algorithms"),
               summary: L("Eigenschaften von Algorithmen, grafische Darstellungen und Pseudocode, Quellcode, Compiler und Interpreter, Fehleranalyse und Testen.", "Properties of algorithms, graphical representations and pseudocode, source code, compilers and interpreters, error analysis and testing."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "struktogramm"],
             },
             {
               code: "T3.3",
@@ -127,7 +127,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.3",
           title: L("Grundlagen der Programmierung", "Fundamentals of programming"),
           summary: L("Einfache und strukturierte Datentypen, Variablen, Operationen, logische Ausdrücke, Typkonvertierung, Algorithmen mit Kontrollstrukturen und Struktogramm, Methoden mit Parametern und Rückgabewert, einfache grafische Oberflächen mit Ereignissteuerung (objektorientierte Sprache, Modellierung noch nicht im Mittelpunkt). Der Plan nennt etwa 16 von 24 Wochen für dieses Feld.", "Simple and structured data types, variables, operations, logical expressions, type conversion, algorithms with control structures and structure charts, methods with parameters and return values, simple graphical interfaces with event handling (object-oriented language, modelling not yet the focus). The plan allots about 16 of 24 weeks to this field."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "E.4",

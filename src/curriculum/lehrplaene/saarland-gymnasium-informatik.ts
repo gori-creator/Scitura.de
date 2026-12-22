@@ -85,7 +85,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.3.1",
               title: L("Einführung in die Programmierung", "Introduction to programming"),
               summary: L("Programme analysieren, modifizieren und entwerfen, testen, Probleme zerlegen; Algorithmus als präzise Beschreibung eines Handlungsablaufs.", "Analysing, modifying and designing programs, testing, splitting problems; algorithm as a precise description of a course of action."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "struktogramm"],
             },
           ],
         },
@@ -150,7 +150,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.2.1",
               title: L("Algorithmen entwerfen, implementieren und beurteilen", "Designing, implementing and assessing algorithms"),
               summary: L("Variablen, arithmetische, Vergleichs- und Boolesche Operatoren, Variablenbelegungstabellen, Funktionen als Unterprogramme und Modularisierung.", "Variables, arithmetic, comparison and Boolean operators, variable assignment tables, functions as subprograms and modularisation."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "struktogramm"],
             },
             {
               code: "8.2.2",

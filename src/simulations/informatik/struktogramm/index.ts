@@ -205,7 +205,7 @@ export default defineSimulation({
         case 'ablauf': {
           const { trace, step } = running();
           if (!veil && step < trace.steps.length) return null;
-          return trace.ok ? tr('rRun', { o: outputList(trace.output), k: trace.rounds, c: trace.checks }) : tr('aLimit');
+          return trace.ok ? tr('rRun', { o: outputList(trace.output), k: trace.rounds, c: trace.checks }) : tr(trace.fault ? 'aZero' : 'aLimit');
         }
         case 'bauen': {
           const s = building();

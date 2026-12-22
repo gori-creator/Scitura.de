@@ -51,7 +51,7 @@ const SIDE = 13;
 /** Platz für „nein“ rechts neben der Raute. */
 const LABEL = 27;
 const boxW = (s: string, f: Fit, slant = 0): number => f.m(s, f.size) + 16 + slant;
-const diamondW = (s: string, f: Fit): number => f.m(s, f.size) * 1.35 + 26;
+const diamondW = (s: string, f: Fit): number => f.m(s, f.size) * 1.42 + 24;
 /** Zählschleifen stehen als Frage in der Raute. */
 export const questionOf = (p: Part): string =>
   p.k === 'loop'
