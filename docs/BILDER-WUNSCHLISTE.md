@@ -1,5 +1,69 @@
 # Bilder-Wunschliste
 
+## Runde 31 · Informatik: Bilder für `internet-weg` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–30 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r31-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Netz, Nachrichten, Browserfenster, Adressen und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Nr. 1–4 erscheinen zusätzlich **klein als Gerätesymbol** im Netzplan (ab 32 px): klare Form, kräftiger Umriss, keine feinen Einzelheiten nötig. Steckbrief: `docs/informatik/steckbriefe/internet-weg.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände. Bildschirme nur bei Nr. 1, dort dunkel und leer.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `laptop.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 2 | `heimrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 3 | `netzrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 4 | `server.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 5 | `telefonbuch.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 6 | `briefumschlag.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 7 | `briefkaesten.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 8 | `umleitungsschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 9 | `stoppuhr.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 10 | `seekabel.webp` | 512 × 384 | transparent | internet-weg | mittel | offen |
+| 11 | `strassenschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Netzplan, Ablauf, Absender und Ports; Die ganze Reise; Üben | ca. 46 bis 180 × 46 bis 150 / ca. 36 × 36, Üben ca. 280 × 140 | Laptop | Der eigene Rechner als Startpunkt: Die Seite ist noch nicht darauf. |
+| 2 | Netzplan; Die ganze Reise (Schritt 4); Absender und Ports | ca. 46 bis 180 × 46 bis 150 / ca. 36 × 36 | Kasten mit Antenne und Lämpchen | Den Kasten kennen alle, seine Aufgabe kaum jemand. |
+| 3 | Netzplan (R1 bis R5); Die ganze Reise (Schritt 7) | ca. 46 bis 180 × 46 bis 150 / ca. 36 × 36 | Kreis mit vier Pfeilen | Router im Netz sehen anders aus als der Kasten zu Hause. |
+| 4 | Netzplan, Namen auflösen, Anfrage und Antwort; Üben | ca. 46 bis 180 × 46 bis 150 / ca. 36 × 36, Üben ca. 280 × 140 | drei gestapelte Einschübe | Ein Server ist ein Rechner, keine Wolke. |
+| 5 | Namen auflösen; Die ganze Reise (Schritte 2 und 3); Üben | ca. 190 × 130 / ca. 330 × 90 | aufgeschlagenes Buch mit zwei Spalten | DNS macht aus Namen Nummern, wie ein Telefonbuch. |
+| 6 | Anfrage und Antwort; Die ganze Reise (Schritte 5 und 8); Üben | ca. 330 × 240 / ca. 330 × 90 | Umschlag mit Briefmarke und zwei Zeilen | Jede Anfrage braucht Absender und Ziel. |
+| 7 | Absender und Ports; Üben | ca. 130 × 130 / nur Üben ca. 280 × 140 | Anlage mit sechs Briefkästen | Eine Hausadresse, viele Briefkästen: Das ist die Idee der Ports. |
+| 8 | Netz und Umwege; Üben | ca. 200 × 140 / ca. 330 × 90 | gelbes Pfeilschild am Pfosten | Der Umweg im Netz ist wie eine Umleitung auf der Straße. |
+| 9 | Anfrage und Antwort, Ladezeit; Üben | ca. 190 × 170 / ca. 330 × 110 bis 170 | Stoppuhr ohne Zahlen | Ladezeit ist messbar, und Zehntelsekunden zählen. |
+| 10 | Die ganze Reise (Schritt 9) | ca. 180 × 150 / entfällt | Schiff über einem Kabel im Meer | Das Internet liegt zum großen Teil als Kabel im Meer, nicht im Himmel. |
+| 11 | Adresse zerlegen; Anfrage und Antwort (umgezogen); Üben | ca. 210 × 190 / ca. 330 × 90 bis 180 | zwei Schilder an einem Pfosten | Auch eine Postadresse hat feste Teile. |
+
+### Prompts
+
+1. > A generic open grey laptop with a plain dark blank screen, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+2. > A plain white home internet router with two short antennas and three small green status lights, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A flat dark grey rack-mount network router with two rows of empty network sockets and a few blue cables plugged in, seen from the front at a slight angle, centred and filling about 90 % of the image width, landscape format 4 : 3
+4. > A single tall black server cabinet with rows of plain modules and tiny green status lights, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+5. > A thick old telephone directory lying open, thin yellowish pages with columns of fine illegible grey lines, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > A cream paper envelope lying flat with a plain blue postage stamp without any motif and a few blank grey lines where the addresses would be, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+7. > A block of six identical grey metal apartment letterboxes in two columns, one with a red door, blank name plates, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+8. > A yellow arrow-shaped road detour sign with one plain black arrow and no writing, mounted on a grey metal post with a small red and white barrier in front, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+9. > A classic silver mechanical stopwatch with a white dial with plain tick marks and no numerals, one black hand, seen from the front, centred and filling about 90 % of the image height, landscape format 4 : 3
+10. > A short cut piece of a thick black submarine communications cable with its layers peeled back in steps, showing steel wires, a copper tube and a few thin coloured glass fibres at the tip, seen from the side, centred and filling about 90 % of the image width, landscape format 4 : 3
+11. > A grey metal post with two blank blue street name signs pointing in different directions and one small blank white house number plate below, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `internet-weg` | a laptop with a plain softly glowing screen on the left and a server cabinet on the right on a dark table, connected by a web of several router boxes with cables, one continuous path of cables glowing brightly through the web | offen |
+
 ## Runde 30 · Informatik: Bilder für `asymmetrische-verschluesselung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–29 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r30-<lauf>`.

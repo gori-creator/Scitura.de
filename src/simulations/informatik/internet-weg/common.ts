@@ -72,6 +72,13 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
         lines.push(line);
         line = word;
       } else line = next;
+      // Webadressen haben keine Leerzeichen: an beliebiger Stelle umbrechen
+      while (line.length > 1 && measure(v, line, size, weight, mono) > width) {
+        let k = line.length - 1;
+        while (k > 1 && measure(v, line.slice(0, k), size, weight, mono) > width) k--;
+        lines.push(line.slice(0, k));
+        line = line.slice(k);
+      }
     }
     lines.push(line);
   }

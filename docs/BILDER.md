@@ -4539,6 +4539,24 @@ Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Abl
 | `uhr` | `src/assets/sims/asymmetrische-verschluesselung/wanduhr.webp` | 512 × 384 | Kleine Zahlen, Rechnen; Üben | runde Uhr mit zwei Zeigern |
 | `chip` | `src/assets/sims/asymmetrische-verschluesselung/chipkarte.webp` | 512 × 384 | Kleine Zahlen, Angriff auf n; Üben | Karte mit goldenem Chip |
 
+### Wie eine Webseite zu dir kommt (internet-weg)
+
+Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/sims/internet-weg/`. Elf Fotos, noch nicht geliefert (Runde 31 Nr. 1–11); Titelbild Runde 31 Nr. 12, bis dahin `thumb.svg`. Netz, Nachrichten, Browserfenster, Adressen und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 31.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `laptop` | `src/assets/sims/internet-weg/laptop.webp` | 512 × 384 | Netzplan, Ablauf, Absender und Ports; Die ganze Reise; Üben | Laptop |
+| `heimrouter` | `src/assets/sims/internet-weg/heimrouter.webp` | 512 × 384 | Netzplan; Die ganze Reise (Schritt 4); Absender und Ports | Kasten mit Antenne und Lämpchen |
+| `netzrouter` | `src/assets/sims/internet-weg/netzrouter.webp` | 512 × 384 | Netzplan (R1 bis R5); Die ganze Reise (Schritt 7) | Kreis mit vier Pfeilen |
+| `server` | `src/assets/sims/internet-weg/server.webp` | 512 × 384 | Netzplan, Namen auflösen, Anfrage und Antwort; Üben | drei gestapelte Einschübe |
+| `telefonbuch` | `src/assets/sims/internet-weg/telefonbuch.webp` | 512 × 384 | Namen auflösen; Die ganze Reise (Schritte 2 und 3); Üben | aufgeschlagenes Buch mit zwei Spalten |
+| `umschlag` | `src/assets/sims/internet-weg/briefumschlag.webp` | 512 × 384 | Anfrage und Antwort; Die ganze Reise (Schritte 5 und 8); Üben | Umschlag mit Briefmarke und zwei Zeilen |
+| `briefkaesten` | `src/assets/sims/internet-weg/briefkaesten.webp` | 512 × 384 | Absender und Ports; Üben | Anlage mit sechs Briefkästen |
+| `umleitung` | `src/assets/sims/internet-weg/umleitungsschild.webp` | 512 × 384 | Netz und Umwege; Üben | gelbes Pfeilschild am Pfosten |
+| `stoppuhr` | `src/assets/sims/internet-weg/stoppuhr.webp` | 512 × 384 | Anfrage und Antwort, Ladezeit; Üben | Stoppuhr ohne Zahlen |
+| `seekabel` | `src/assets/sims/internet-weg/seekabel.webp` | 512 × 384 | Die ganze Reise (Schritt 9) | Schiff über einem Kabel im Meer |
+| `strassenschild` | `src/assets/sims/internet-weg/strassenschild.webp` | 512 × 384 | Adresse zerlegen; Anfrage und Antwort (umgezogen); Üben | zwei Schilder an einem Pfosten |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

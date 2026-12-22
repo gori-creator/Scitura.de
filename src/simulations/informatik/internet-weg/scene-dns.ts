@@ -78,7 +78,7 @@ export function drawDns(v: View, r: Rect, s: DnsState): void {
   for (const [a, b] of links) {
     const list = done.get([a, b].sort().join('-'));
     if (!list) continue;
-    const m = along([L.pos[a], L.pos[b]], a === 'browser' ? 0.5 : v.compact ? 0.54 : 0.68);
+    const m = along([L.pos[a], L.pos[b]], a === 'browser' ? 0.5 : v.compact ? 0.6 : 0.68);
     const hot = c && ((c.from === a && c.to === b) || (c.from === b && c.to === a));
     if (!hot) tag(v, list.join(' · '), m.x, m.y, v.th.muted, map.x, map.x + map.w, 11.5);
   }
@@ -97,7 +97,7 @@ export function drawDns(v: View, r: Rect, s: DnsState): void {
     arrowHead(v, a, along([a, b], 1 - (L.size / 2 + 5) / d), col, 13);
     const p = along([a, b], s.move ?? 0.5);
     letter(v, p.x, p.y, col);
-    tag(v, c.label[v.lang], p.x, p.y - 26, col, map.x + 2, map.x + map.w - 2);
+    tag(v, c.label[v.lang], p.x, v.compact ? p.y - L.size / 2 - 14 : p.y - 26, col, map.x + 2, map.x + map.w - 2);
   }
   const msg = dnsMessage(v, s);
   let y = map.y + map.h + 8;
