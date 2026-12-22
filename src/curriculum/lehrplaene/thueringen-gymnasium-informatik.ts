@@ -121,7 +121,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.3",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "Properties of algorithms (general, executable, finite, unambiguous), problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."),
-          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
+          simulations: ["pseudocode-werkstatt", "endliche-automaten", "halteproblem"],
         },
         {
           code: "W2.4",
@@ -176,7 +176,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Theoretische Informatik", "Theoretical computer science"),
           summary: L("Natürliche und formale Sprachen, Syntax und Semantik, Wörter mit Grammatiken ableiten, EBNF, endlicher Automat, Halteproblem, Zeit- und Speicherverhalten, praktisch unlösbare Probleme; erhöhtes Niveau: deterministische Automaten entwerfen, einfache Interpreter, Turingmaschine, Church-Turing-These, Unentscheidbarkeit des Halteproblems, O-Notation, polynomialer und exponentieller Aufwand, Heuristiken.", "Natural and formal languages, syntax and semantics, deriving words with grammars, EBNF, finite automaton, halting problem, time and space behaviour, practically unsolvable problems; higher level: designing deterministic automata, simple interpreters, Turing machine, Church–Turing thesis, undecidability of the halting problem, big-O notation, polynomial and exponential cost, heuristics."),
-          simulations: ["endliche-automaten", "laufzeit", "turingmaschine", "grammatiken"],
+          simulations: ["endliche-automaten", "laufzeit", "turingmaschine", "grammatiken", "halteproblem"],
         },
         {
           code: "Q4.2",

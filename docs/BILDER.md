@@ -4942,6 +4942,37 @@ Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`. Ablage `src/assets/sims/l
 | `puzzle` | `src/assets/sims/laufzeit/puzzle.webp` | 384 × 384 | Finden und prüfen; Üben | drei gezeichnete Puzzleteile |
 | `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
 | `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+### Grenzen der Berechenbarkeit (halteproblem)
+
+Steckbrief: `docs/informatik/steckbriefe/halteproblem.md`. Ablage `src/assets/sims/halteproblem/`. 15 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 noch nicht geliefert (Runde 108 Nr. 1–9); Titelbild Runde 108 Nr. 10, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 108.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sanduhr` | `src/assets/sims/halteproblem/sanduhr.webp` (aus `laufzeit/sanduhr.webp`) | wie dort | Programm „Herunterzählen“ | gezeichnete Sanduhr |
+| `stoppuhr` | `src/assets/sims/halteproblem/stoppuhr.webp` (aus `laufzeit/stoppuhr.webp`) | wie dort | Prüfer austricksen, Einordnen, Üben | gezeichnete Stoppuhr |
+| `laptop` | `src/assets/sims/halteproblem/laptop.webp` (aus `laufzeit/laptop.webp`) | wie dort | Einordnen | gezeichneter Rechner |
+| `lupe` | `src/assets/sims/halteproblem/lupe.webp` (aus `laufzeit/lupe.webp`) | wie dort | Programm „Quadratzahl suchen“, Üben | gezeichnete Lupe |
+| `buch` | `src/assets/sims/halteproblem/woerterbuch.webp` (aus `laufzeit/woerterbuch.webp`) | wie dort | Programm „Ungerade vollkommene Zahl“ | aufgeschlagenes Buch |
+| `treppe` | `src/assets/sims/halteproblem/treppe.webp` (aus `rekursion/treppe.webp`) | wie dort | Programm „Immer größer“ | gezeichnete Treppe |
+| `labyrinth` | `src/assets/sims/halteproblem/heckenlabyrinth.webp` (aus `roboter-programmieren/heckenlabyrinth.webp`) | wie dort | Üben | gezeichnetes Labyrinth |
+| `roboter` | `src/assets/sims/halteproblem/lernroboter.webp` (aus `roboter-programmieren/lernroboter.webp`) | wie dort | Üben | gezeichneter Roboter |
+| `zaehler` | `src/assets/sims/halteproblem/handzaehler.webp` (aus `roboter-programmieren/handzaehler.webp`) | wie dort | Programm „Vollkommene Zahl“ | gezeichneter Handzähler |
+| `klemmbrett` | `src/assets/sims/halteproblem/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | wie dort | Prüfer austricksen | gezeichnetes Klemmbrett |
+| `kartei` | `src/assets/sims/halteproblem/karteikasten.webp` (aus `insertion-sort/karteikasten.webp`) | wie dort | Einordnen, Üben | gezeichneter Karteischrank |
+| `stempel` | `src/assets/sims/halteproblem/stempel.webp` (aus `endliche-automaten/stempel.webp`) | wie dort | Der Widerspruch | gezeichneter Stempel |
+| `waage` | `src/assets/sims/halteproblem/balkenwaage.webp` (aus `kuenstliches-neuron/balkenwaage.webp`) | wie dort | Üben | gezeichnete Waage |
+| `wuerfel` | `src/assets/sims/halteproblem/spielwuerfel.webp` (aus `quicksort/spielwuerfel.webp`) | wie dort | Diagonaltabelle, Üben | gezeichneter Würfel |
+| `schluessel` | `src/assets/sims/halteproblem/schluesselbund.webp` (aus `grammatiken/schluesselbund.webp`) | wie dort | Programm „Eulers Primzahlformel“ | gezeichneter Schlüsselbund |
+| `hamsterrad` | `src/assets/sims/halteproblem/hamsterrad.webp` | 512 × 384 | Programm „Letzte Ziffer verdoppeln“, Üben | gezeichnetes Rad mit Maus |
+| `moebius` | `src/assets/sims/halteproblem/moebiusband.webp` | 512 × 384 | Programm „Hin und her“ | gezeichnetes verschlungenes Band |
+| `endlostreppe` | `src/assets/sims/halteproblem/endlostreppe.webp` | 512 × 384 | Programm „Zehn überspringen“ | gezeichneter Treppenring |
+| `spiegel` | `src/assets/sims/halteproblem/spiegel-im-spiegel.webp` | 512 × 384 | Der Widerspruch (Beweis und Tabelle) | vier ineinander liegende Rahmen |
+| `domino` | `src/assets/sims/halteproblem/dominoreihe.webp` | 512 × 384 | Programm „Ohne Schleife“ | gezeichnete Dominosteine |
+| `schneekugel` | `src/assets/sims/halteproblem/schneekugel.webp` | 512 × 384 | Üben | gezeichnete Kugel mit Sockel |
+| `marken` | `src/assets/sims/halteproblem/wartemarken.webp` | 512 × 384 | Üben | gezeichneter Spender mit Zettel |
+| `hagel` | `src/assets/sims/halteproblem/hagelkoerner.webp` | 512 × 384 | Collatz-Folge (auf und ab wie Hagel) | sieben gezeichnete Körner |
+| `karussell` | `src/assets/sims/halteproblem/karussell.webp` | 512 × 384 | Üben | gezeichnetes Karussell |
+
 ### Speichern mit Flipflops (flipflop)
 
 Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/flipflop/`. Fünfzehn Fotos, noch nicht geliefert (Runde 104 Nr. 1–15); Titelbild Runde 104 Nr. 16, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Diagramme, Register und Zähler sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 104.
