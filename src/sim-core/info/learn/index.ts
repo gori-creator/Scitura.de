@@ -1,4 +1,4 @@
-/** Maschinelles Lernen an kleinen Datensätzen: Beispiele, Auszählen, Entscheidungsbaum. */
+/** Maschinelles Lernen an kleinen Datensätzen: Beispiele, Auszählen, Entscheidungsbaum, künstliches Neuron. */
 export { confusion, countLabels, majority, mistakes, type Example as LearnExample, type Feature as LearnFeature } from './data';
 export {
   allNodes as treeNodes,
@@ -26,3 +26,21 @@ export {
   type TreeNode as DecisionNode,
   type TreeQuestion,
 } from './tree';
+export {
+  activate,
+  boundary as neuronLine,
+  firingArea,
+  learnFrom as learnNeuronFrom,
+  neuronMistakes,
+  output as neuronOutput,
+  separable as separableByLine,
+  tidy,
+  trainNeuron,
+  weightedSum,
+  type Activation,
+  type Box as PlotBox,
+  type Neuron,
+  type NeuronExample,
+  type NeuronRun,
+  type NeuronStep,
+} from './neuron';
