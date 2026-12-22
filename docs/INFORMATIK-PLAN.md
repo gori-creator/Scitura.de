@@ -59,6 +59,8 @@ Themen, die in den meisten Ländern vorkommen und sich besonders gut simulieren 
 
 ## Welle 2 – Algorithmen, Datenstrukturen und Modellierung (13)
 
+**Baut Sitzung I** (seit 22.12.2026).
+
 Kern der Oberstufe in BY, MV, NI, SL, SN und ST; dazu Struktogramm (nutzt die Lehrsprache aus Nr. 3), Objektorientierung und Datenbankentwurf.
 
 | Nr. | ID | Titel | Prio | Klasse | Kurzbeschreibung | Ansichten | Themen | Länder-Lernbereiche (Länder) |
@@ -79,6 +81,8 @@ Kern der Oberstufe in BY, MV, NI, SL, SN und ST; dazu Struktogramm (nutzt die Le
 
 ## Welle 3 – Theoretische und Technische Informatik (10)
 
+**Baut die Leitung, Sitzung A** (seit 22.12.2026).
+
 Automaten, Sprachen, Berechenbarkeit; Logik, Addierer, Speicher. Nr. 37–40 werden auch in der Sek. I gebraucht (ST 9, RP 9/10, HH, MV 10).
 
 | Nr. | ID | Titel | Prio | Klasse | Kurzbeschreibung | Ansichten | Themen | Länder-Lernbereiche (Länder) |
@@ -95,6 +99,8 @@ Automaten, Sprachen, Berechenbarkeit; Logik, Addierer, Speicher. Nr. 37–40 wer
 | 40 | `binaer-rechnen` | Rechnen mit Binärzahlen | N | 7–12 | Schriftliche Addition im Binärsystem, Überlauf bei fester Bitbreite, negative Zahlen im Zweierkomplement, Schieben als Verdoppeln, Multiplizieren. | Addieren; Überlauf; Zweierkomplement; Schieben und Multiplizieren | `binaer-rechnen`, `binaerzahlen` | BY Inf12 4; BW 8.M1, BF1, LF1; BE/BB 3.4; HB Q7; HE Q4.1; MV 10.3; SH D2, BK1; SN 7.W; TH Q4.2 (10) |
 
 ## Welle 4 – Daten, Codierung und Systeme in der Sek. I (15)
+
+**Baut Sitzung I.**
 
 Grundlagenthemen ab Klasse 5. Einfache Sprache und große Bedienelemente; Mikrocontroller nutzt den Block-Editor aus Nr. 2.
 
@@ -117,6 +123,8 @@ Grundlagenthemen ab Klasse 5. Einfache Sprache und große Bedienelemente; Mikroc
 | 55 | `mikrocontroller` | Mikrocontroller mit Sensoren und Aktoren | S | 7–13 | Virtueller Mikrocontroller mit LED-Feld, Tastern, Licht- und Temperatursensor, Motor; blockbasiert programmieren (Kern aus Nr. 2); Messwerte als Liste und Diagramm; Schwellwert-Steuerung; Ausblick Internet der Dinge. | Ausgabe; Eingabe und Sensoren; Messwerte; Steuern und Regeln; Internet der Dinge | `physical-computing` | BY Inf13 5; BW 9.P1; BE/BB 3.2, 3.9; HB 3.1, 3.3; HH W1, W6; MV 8.1, 9.1; NI S4.3; RP LT1, ISN.1; SH I2; SN 10.W, GK8, LK7; TH H9.2.2, W2.5.1 (12) |
 
 ## Welle 5 – Netze, Sicherheit, KI und Gesellschaft (17)
+
+**Baut die Leitung, Sitzung A.**
 
 Vertiefung zu Welle 1: weitere Netz- und Kryptothemen, weitere Lernverfahren, Datenschutz. Datenschutz ist sehr verbreitet, als Simulation aber schwächer; darum hier.
 
@@ -141,6 +149,8 @@ Vertiefung zu Welle 1: weitere Netz- und Kryptothemen, weitere Lernverfahren, Da
 | 72 | `spielbaum` | Spielbäume: NIM und Tic-Tac-Toe | N | 7–11 | Gegen den Rechner spielen, Spielbaum aufklappen, Gewinnstellungen markieren; Minimax als Vertiefung; Mensch oder Maschine (Turing-Test-Bezug). | Spielen; Spielbaum; Gewinnstrategie; Minimax | `spielbaum` | SL 7.4.1; TH W7.3.3, H9.2.1, W2.5.2 (2) |
 
 ## Welle 6 – Wahlthemen und Vertiefung (13)
+
+**Nr. 73–79 baut die Leitung (Sitzung A), Nr. 80–85 Sitzung I.**
 
 Themen aus nur einem bis vier Ländern, meist Wahl oder Leistungskurs. Bewusst schlank (Stufe N, zwei bis drei Ansichten). Bauen nach Entscheidung der Projektleitung (offene Frage 7).
 
