@@ -137,10 +137,10 @@ function drawHelp(env: Env, type: string, x: number, y: number, w: number, h: nu
   };
   if (!HIDE_BINARY.has(type)) row(env.tx('Stellenwerte zur Basis 2', 'Place values in base 2'), 2, 8);
   if (!HIDE_HEX_PLACES.has(type)) row(env.tx('Stellenwerte zur Basis 16', 'Place values in base 16'), 16, 4);
-  // Foto ganz unten in der Merkhilfe: nur wenn Platz bleibt und das Foto da ist (ohne Ersatzgrafik)
+  // Foto ganz unten in der Merkhilfe: nur wenn Platz bleibt
   const tape = (): void => {
     const picH = Math.min(80, y + h - cy - 28);
-    if (picH >= 44 && env.image('lochstreifen')) drawStackTile(env, 'lochstreifen', ix + iw / 2, cy + 4, Math.min(iw, picH * 3), iw);
+    if (picH >= 44) drawStackTile(env, 'lochstreifen', ix + iw / 2, cy + 4, Math.min(iw, picH * 3), iw);
   };
   if (HIDE_HEX_DIGITS.has(type)) return tape();
   label(env, env.tx('Hex-Ziffern und ihr Wert', 'Hex digits and their value'), ix, cy, { size: 13 });

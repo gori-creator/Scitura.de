@@ -625,7 +625,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 11 | `caesar` | two large concentric metal cipher discs with evenly spaced blank segments on a dark table, the inner disc turned, one segment pair across both rings glowing brightly, a red wax seal in the blurred background | offen |
 
-## Runde 28 · Informatik: Bilder für `endliche-automaten` · offen (22.12.2026)
+## Runde 28 · Informatik: Bilder für `endliche-automaten` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–27 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r28-<lauf>`.
 
@@ -639,16 +639,16 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `drehkreuz.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 2 | `stehlampe.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
-| 3 | `fussgaengertaste.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 4 | `tastenschloss.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 5 | `getraenkeautomat.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 6 | `aufzugtasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
-| 7 | `lochstreifen.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 8 | `stempel.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
-| 9 | `baukasten.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
-| 10 | `setzkasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
+| 1 | `drehkreuz.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 2 | `stehlampe.webp` | 512 × 384 | transparent | endliche-automaten | mittel | eingebaut 22.12.2026 |
+| 3 | `fussgaengertaste.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 4 | `tastenschloss.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 5 | `getraenkeautomat.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 6 | `aufzugtasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | eingebaut 22.12.2026 |
+| 7 | `lochstreifen.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 8 | `stempel.webp` | 512 × 384 | transparent | endliche-automaten | mittel | eingebaut 22.12.2026 |
+| 9 | `baukasten.webp` | 512 × 384 | transparent | endliche-automaten | hoch | eingebaut 22.12.2026 |
+| 10 | `setzkasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | eingebaut 22.12.2026 |
 
 ### Wo und warum
 
@@ -684,9 +684,9 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 11 | `endliche-automaten` | three large glossy spheres on a dark table connected by curved glowing arrows, one sphere with a double ring lit up brightly, a small light point travelling along one of the arrows | offen |
+| 11 | `endliche-automaten` | three large glossy spheres on a dark table connected by curved glowing arrows, one sphere with a double ring lit up brightly, a small light point travelling along one of the arrows | eingebaut 22.12.2026 |
 
-## Runde 27 · Informatik: Bilder für `suchen` · offen (22.12.2026)
+## Runde 27 · Informatik: Bilder für `suchen` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–26 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r27-<lauf>`.
 
@@ -700,16 +700,16 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `schatztruhe.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 2 | `huetchen.webp` | 512 × 384 | transparent | suchen | mittel | offen |
-| 3 | `spielkarten.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 4 | `buecherregal.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 5 | `woerterbuch.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 6 | `schluesselbund.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 7 | `heuhaufen.webp` | 512 × 384 | transparent | suchen | mittel | offen |
-| 8 | `kassenscanner.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 9 | `karteikasten.webp` | 512 × 384 | transparent | suchen | hoch | offen |
-| 10 | `paketlager.webp` | 512 × 384 | transparent | suchen | mittel | offen |
+| 1 | `schatztruhe.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 2 | `huetchen.webp` | 512 × 384 | transparent | suchen | mittel | eingebaut 22.12.2026 |
+| 3 | `spielkarten.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 4 | `buecherregal.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 5 | `woerterbuch.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 6 | `schluesselbund.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 7 | `heuhaufen.webp` | 512 × 384 | transparent | suchen | mittel | eingebaut 22.12.2026 |
+| 8 | `kassenscanner.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 9 | `karteikasten.webp` | 512 × 384 | transparent | suchen | hoch | eingebaut 22.12.2026 |
+| 10 | `paketlager.webp` | 512 × 384 | transparent | suchen | mittel | eingebaut 22.12.2026 |
 
 ### Wo und warum
 
@@ -745,10 +745,10 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 11 | `suchen` | a long row of closed identical boxes with one box in the middle lifted open and glowing from inside, a big magnifying glass hovering above it | offen |
+| 11 | `suchen` | a long row of closed identical boxes with one box in the middle lifted open and glowing from inside, a big magnifying glass hovering above it | eingebaut 22.12.2026 |
 
 
-## Runde 26 · Informatik: Bilder für `logikgatter` · offen (22.12.2026)
+## Runde 26 · Informatik: Bilder für `logikgatter` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–25 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r26-<lauf>`.
 
@@ -762,18 +762,18 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `zweihandpresse.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 2 | `klingel.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 3 | `kuehlschrank.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 4 | `treppenlicht.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 5 | `warnlampe.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 6 | `parkhaus.webp` | 512 × 384 | transparent | logikgatter | mittel | offen |
-| 7 | `waage.webp` | 512 × 384 | transparent | logikgatter | mittel | offen |
-| 8 | `alarmanlage.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 9 | `steckbrett.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 10 | `relais.webp` | 384 × 384 | transparent | logikgatter | mittel | offen |
-| 11 | `nand-chip.webp` | 512 × 384 | transparent | logikgatter | hoch | offen |
-| 12 | `wafer.webp` | 384 × 384 | transparent | logikgatter | mittel | offen |
+| 1 | `zweihandpresse.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 2 | `klingel.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 3 | `kuehlschrank.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 4 | `treppenlicht.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 5 | `warnlampe.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 6 | `parkhaus.webp` | 512 × 384 | transparent | logikgatter | mittel | eingebaut 22.12.2026 |
+| 7 | `waage.webp` | 512 × 384 | transparent | logikgatter | mittel | eingebaut 22.12.2026 |
+| 8 | `alarmanlage.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 9 | `steckbrett.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 10 | `relais.webp` | 384 × 384 | transparent | logikgatter | mittel | eingebaut 22.12.2026 |
+| 11 | `nand-chip.webp` | 512 × 384 | transparent | logikgatter | hoch | eingebaut 22.12.2026 |
+| 12 | `wafer.webp` | 384 × 384 | transparent | logikgatter | mittel | eingebaut 22.12.2026 |
 
 ### Wo und warum
 
@@ -813,10 +813,10 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 13 | `logikgatter` | two chunky toggle switches on the left, one up and one down, glowing wires running from them into a rounded block in the middle and on to a bright light bulb on the right | offen |
+| 13 | `logikgatter` | two chunky toggle switches on the left, one up and one down, glowing wires running from them into a rounded block in the middle and on to a bright light bulb on the right | eingebaut 22.12.2026 |
 
 
-## Runde 25 · Informatik: Bilder für `pixelgrafik` · offen (21.12.2026)
+## Runde 25 · Informatik: Bilder für `pixelgrafik` · eingebaut 22.12.2026
 
 **Auftrag:** wie Runden 22–24 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r25-<lauf>`.
 
@@ -830,16 +830,16 @@ Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel bzw.
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `papagei.webp` | 512 × 384 | deckend | pixelgrafik | hoch | offen |
-| 2 | `obstschale.webp` | 512 × 384 | deckend | pixelgrafik | hoch | offen |
-| 3 | `leuchtturm.webp` | 512 × 384 | deckend | pixelgrafik | mittel | offen |
-| 4 | `buegelperlen.webp` | 512 × 384 | transparent | pixelgrafik | hoch | offen |
-| 5 | `kreuzstich.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
-| 6 | `scheinwerfer.webp` | 512 × 384 | transparent | pixelgrafik | hoch | offen |
-| 7 | `tuschkasten.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
-| 8 | `mosaik.webp` | 512 × 384 | transparent | pixelgrafik | mittel | offen |
-| 9 | `kamera.webp` | 384 × 384 | transparent | pixelgrafik | mittel | offen |
-| 10 | `speicherkarte.webp` | 384 × 384 | transparent | pixelgrafik | niedrig | offen |
+| 1 | `papagei.webp` | 512 × 384 | deckend | pixelgrafik | hoch | eingebaut 22.12.2026 |
+| 2 | `obstschale.webp` | 512 × 384 | deckend | pixelgrafik | hoch | eingebaut 22.12.2026 |
+| 3 | `leuchtturm.webp` | 512 × 384 | deckend | pixelgrafik | mittel | eingebaut 22.12.2026 |
+| 4 | `buegelperlen.webp` | 512 × 384 | transparent | pixelgrafik | hoch | eingebaut 22.12.2026 |
+| 5 | `kreuzstich.webp` | 512 × 384 | transparent | pixelgrafik | mittel | eingebaut 22.12.2026 |
+| 6 | `scheinwerfer.webp` | 512 × 384 | transparent | pixelgrafik | hoch | eingebaut 22.12.2026 |
+| 7 | `tuschkasten.webp` | 512 × 384 | transparent | pixelgrafik | mittel | eingebaut 22.12.2026 |
+| 8 | `mosaik.webp` | 512 × 384 | transparent | pixelgrafik | mittel | eingebaut 22.12.2026 |
+| 9 | `kamera.webp` | 384 × 384 | transparent | pixelgrafik | mittel | eingebaut 22.12.2026 |
+| 10 | `speicherkarte.webp` | 384 × 384 | transparent | pixelgrafik | niedrig | eingebaut 22.12.2026 |
 
 ### Wo und warum
 
@@ -875,10 +875,10 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 11 | `pixelgrafik` | a large magnifying glass over a simple picture of a house and a tree, inside the lens the picture breaks up into clearly visible square pixels, beside it three small overlapping light circles in red, green and blue | offen |
+| 11 | `pixelgrafik` | a large magnifying glass over a simple picture of a house and a tree, inside the lens the picture breaks up into clearly visible square pixels, beside it three small overlapping light circles in red, green and blue | eingebaut 22.12.2026 |
 
 
-## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · zum größten Teil eingebaut (21.12.2026)
+## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · eingebaut 22.12.2026
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -896,11 +896,11 @@ Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gez
 | 2 | `eierkarton.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut |
 | 3 | `perlenkette.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut |
 | 4 | `matroschka.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
-| 5 | `lupe.webp` | 384 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
-| 6 | `notizblock.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
+| 5 | `lupe.webp` | 384 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut 22.12.2026 |
+| 6 | `notizblock.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut 22.12.2026 |
 | 7 | `tellerstapel.webp` | 384 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
 | 8 | `klemmbrett.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
-| 9 | `zahnraeder.webp` | 512 × 384 | transparent | pseudocode-werkstatt | niedrig | offen |
+| 9 | `zahnraeder.webp` | 512 × 384 | transparent | pseudocode-werkstatt | niedrig | eingebaut 22.12.2026 |
 
 ### Wo und warum
 
@@ -937,7 +937,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | 10 | `pseudocode-werkstatt` | a spiral notepad with a hand-drawn empty table grid and a pencil, beside it a small stack of plates and a chest of drawers with one drawer open, all on a light desk | eingebaut |
 
 
-## Runde 23 · Informatik: Bilder für `roboter-programmieren` · zum größten Teil eingebaut (21.12.2026)
+## Runde 23 · Informatik: Bilder für `roboter-programmieren` · eingebaut 22.12.2026
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -956,9 +956,9 @@ Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gez
 | 3 | `treppe.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
 | 4 | `muenzen.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
 | 5 | `heckenlabyrinth.webp` | 768 × 384 | deckend | roboter-programmieren | hoch | eingebaut |
-| 6 | `fliesen.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 7 | `handzaehler.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 8 | `bausteine.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
+| 6 | `fliesen.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut 22.12.2026 |
+| 7 | `handzaehler.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | eingebaut 22.12.2026 |
+| 8 | `bausteine.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut 22.12.2026 |
 | 9 | `pfeilkarten.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
 | 10 | `spielmatte.webp` | 512 × 384 | transparent | roboter-programmieren | niedrig | eingebaut |
 
@@ -999,7 +999,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | 11 | `roboter-programmieren` | a small round white educational floor robot without a face standing on a large grid play mat, a few gold coins lying on some squares of the grid, next to the mat three white cards with arrows | eingebaut |
 
 
-## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · zum größten Teil eingebaut (21.12.2026)
+## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · eingebaut 22.12.2026
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -1018,15 +1018,15 @@ Nr. 1–7: `binaerzahlen`; Nr. 8–14: `sortieren`. Alle Stellen sind neu und br
 | 3 | `speicherriegel.webp` | 768 × 256 | transparent | binaerzahlen | mittel | eingebaut |
 | 4 | `kaffeetasse.webp` | 384 × 384 | transparent | binaerzahlen | mittel | eingebaut |
 | 5 | `farbfaecher.webp` | 512 × 384 | transparent | binaerzahlen | mittel | eingebaut |
-| 6 | `abakus.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
-| 7 | `lochstreifen.webp` | 768 × 256 | transparent | binaerzahlen | niedrig | offen |
+| 6 | `abakus.webp` | 512 × 384 | transparent | binaerzahlen | mittel | eingebaut 22.12.2026 |
+| 7 | `lochstreifen.webp` | 768 × 256 | transparent | binaerzahlen | niedrig | eingebaut 22.12.2026 |
 | 8 | `spielkarten-faecher.webp` | 512 × 384 | transparent | sortieren | hoch | eingebaut |
 | 9 | `buecherregal.webp` | 768 × 384 | transparent | sortieren | hoch | eingebaut |
 | 10 | `balkenwaage.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
 | 11 | `seifenblasen.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
 | 12 | `holzkloetze.webp` | 512 × 384 | transparent | sortieren | mittel | eingebaut |
 | 13 | `stoppuhr.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
-| 14 | `zielflagge.webp` | 384 × 256 | transparent | sortieren | niedrig | offen |
+| 14 | `zielflagge.webp` | 384 × 256 | transparent | sortieren | niedrig | eingebaut 22.12.2026 |
 
 ### Wo und warum
 

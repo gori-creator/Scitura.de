@@ -71,7 +71,7 @@ function drawBreakdown(env: Env, s: BasesState, x: number, y: number, w: number,
     y += BLOCK_H;
   }
   // Summe der Produkte, nur wenn alle Glieder darüber zu sehen sind
-  if (!complete) return;
+  if (!complete) return maxY;
   const parts = table.filter((t) => t.value > 0).map((t) => dn(t.value, env.lang));
   const sumText = env.hidden ? `? = ${dn(s.n, env.lang)}` : `${parts.length ? parts.join(' + ') : '0'} = ${dn(s.n, env.lang)}`;
   g.font = `600 14px ${theme.font}`;

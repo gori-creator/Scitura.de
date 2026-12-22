@@ -4375,7 +4375,7 @@ Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Reg
 
 ### Binärzahlen und Stellenwertsysteme (binaerzahlen)
 
-Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent (Runde 22 Nr. 1–7), fünf eingebaut, `abakus` und `lochstreifen` noch nicht geliefert; Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
+Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent (Runde 22 Nr. 1–7), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 15, eingebaut.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4385,11 +4385,11 @@ Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/si
 | `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe`: breit rechts neben den Gruppenzeilen (neben der Merktabelle kein Platz), bei 390 px unter Merktabelle und Hinweis | gezeichnete Tasse |
 | `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“, nur breite Bühne: bei 8 und 4 Bit unter der Merktabelle, bei 16 Bit rechts neben den Gruppenzeilen | Fächer aus sechs Farbstreifen |
 | `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unter der Stellenwert-Tabelle (breite Bühne ab 640, wenn Platz) | gezeichneter Abakus |
-| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, unten in der Merkhilfe (breite Bühne); nur wenn Platz bleibt, bei 1280 px bei Aufgabenarten mit ausgeblendeten Zeilen | ausblenden |
+| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, unten in der Merkhilfe (breite Bühne); nur wenn Platz bleibt, bei 1280 px bei Aufgabenarten mit ausgeblendeten Zeilen | Papierstreifen mit Lochreihen |
 
 ### Sortierverfahren im Vergleich (sortieren)
 
-Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), sechs eingebaut, `zielflagge` noch nicht geliefert; Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), eingebaut 22.12.2026; Titelbild Runde 22 Nr. 16, eingebaut. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4403,7 +4403,7 @@ Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/
 
 ### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
 
-Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos, noch nicht geliefert (Runde 23 Nr. 1–10); Titelbild Runde 23 Nr. 11, bis dahin `thumb.svg`. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/assets/sims/roboter-programmieren/`. Zehn Fotos (Runde 23 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 23 Nr. 11, eingebaut. Roboter, Münzen, Wände, Zielfelder und Farbe bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4420,7 +4420,7 @@ Steckbrief: `docs/informatik/steckbriefe/roboter-programmieren.md`. Ablage `src/
 
 ### Programmieren Schritt für Schritt (pseudocode-werkstatt)
 
-Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos, noch nicht geliefert (Runde 24 Nr. 1–9); Titelbild Runde 24 Nr. 10, bis dahin `thumb.svg`. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/assets/sims/pseudocode-werkstatt/`. Neun Fotos (Runde 24 Nr. 1–9), eingebaut 22.12.2026; Titelbild Runde 24 Nr. 10, eingebaut. Code, Tracetabelle, Variablen, Aufrufstapel und Testergebnisse bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4436,7 +4436,7 @@ Steckbrief: `docs/informatik/steckbriefe/pseudocode-werkstatt.md`. Ablage `src/a
 
 ### Pixel, Auflösung und Farben (pixelgrafik)
 
-Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos, noch nicht geliefert (Runde 25 Nr. 1–10); Titelbild Runde 25 Nr. 11, bis dahin `thumb.svg`. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
+Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sims/pixelgrafik/`. Zehn Fotos (Runde 25 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 25 Nr. 11, eingebaut. Gitter, Bits, Lichtkreise und Zahlen bleiben gezeichnet. Die Fotos `foto1`–`foto3` sind Inhalt: Die Ansicht „Auflösung und Speicher“ liest ihre Farben und zerlegt sie in Pixel; ohne Foto nimmt sie die gezeichnete Szene.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4453,7 +4453,7 @@ Steckbrief: `docs/informatik/steckbriefe/pixelgrafik.md`. Ablage `src/assets/sim
 
 ### Logikgatter und Schaltnetze (logikgatter)
 
-Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos, noch nicht geliefert (Runde 26 Nr. 1–12); Titelbild Runde 26 Nr. 13, bis dahin `thumb.svg`. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sims/logikgatter/`. Zwölf Fotos (Runde 26 Nr. 1–12), eingebaut 22.12.2026; Titelbild Runde 26 Nr. 13, eingebaut. Gatter, Leitungen, Schalter, Tafeln und KV-Diagramm bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4472,7 +4472,7 @@ Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sim
 
 ### Lineare und binäre Suche (suchen)
 
-Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
+Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos (Runde 27 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 27 Nr. 11, eingebaut. Die Ansicht „Üben“ zeigt je Aufgabenart eine der Kacheln. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -4489,7 +4489,7 @@ Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suc
 
 ### Endliche Automaten (endliche-automaten)
 
-Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos, noch nicht geliefert (Runde 28 Nr. 1–10); Titelbild Runde 28 Nr. 11, bis dahin `thumb.svg`. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
+Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos (Runde 28 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 28 Nr. 11, eingebaut. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
