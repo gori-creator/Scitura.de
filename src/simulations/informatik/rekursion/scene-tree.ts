@@ -108,7 +108,7 @@ export function drawTree(v: View, r: Rect, s: TreeState): void {
   if (!wide) {
     stats(v, { x: 8, y, w: r.w - 16, h: 48 }, items);
     y += 54;
-    if (bottom - y > 60) codeBox(v, { x: 8, y, w: r.w - 16, maxH: bottom - y }, s.program.source(s.n, s.m, s.memo), step.line);
+    if (bottom - y > 60) codeBox(v, { x: 8, y, w: r.w - 16, maxH: bottom - y }, s.program.source(s.n, s.m, s.memo), s.hidden ? 0 : step.line);
     return;
   }
   const cw = 356;

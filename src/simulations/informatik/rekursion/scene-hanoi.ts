@@ -51,7 +51,7 @@ export function drawHanoi(v: View, r: Rect, s: HanoiState): void {
   const min = minMoves(s.n);
   titleRow(v, `Tower of Hanoi${wide ? ` · ${v.tr('hDiscs', { n: s.n })}` : ''}`, r.w, s.self ? v.tr('hMoves', { k: s.at }) : s.hidden ? '' : v.tr('moveOf', { k: s.at, n: min }));
   const bottom = footer(v, r, hanoiMessage(v, s));
-  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: s.self ? (wide ? 300 : 196) : wide ? 228 : 184 };
+  const towers: Rect = { x: 8, y: 34, w: wide ? 440 : r.w - 16, h: s.self ? (wide ? 300 : 196) : wide ? 228 : s.n <= 4 ? 126 : 184 };
   drawTowers(v, towers, s);
   let y = towers.y + towers.h + 10;
   if (!s.self) {
@@ -70,6 +70,13 @@ export function drawHanoi(v: View, r: Rect, s: HanoiState): void {
     const h = codeBox(v, { x, y: 34, w, maxH: 178 }, hanoiSource(s.n), activeLine(s));
     drawOpenCalls(v, { x, y: 34 + h + 10, w, h: bottom - 44 - h }, s);
     stats(v, { x: 8, y, w: towers.w, h: Math.min(54, bottom - y) }, statItems(v, s));
+    return;
+  }
+  // Bei wenigen Scheiben steht statt der Kennzahlen das Programm da (Zug und Zugzahl stehen im Titel)
+  if (!s.self && s.n <= 4) {
+    const calls = 22 + s.n * 20;
+    y += codeBox(v, { x: 8, y, w: r.w - 16, maxH: bottom - y - calls - 8 }, hanoiSource(s.n), activeLine(s)) + 8;
+    drawOpenCalls(v, { x: 8, y, w: r.w - 16, h: bottom - y }, s);
     return;
   }
   stats(v, { x: 8, y, w: r.w - 16, h: 48 }, statItems(v, s));
@@ -94,7 +101,9 @@ function drawTowers(v: View, r: Rect, s: HanoiState): void {
   const g = v.g;
   const colW = r.w / 3;
   const base = r.y + r.h - 24;
-  const dh = Math.min(26, (r.h - 60) / Math.max(5, s.n));
+  // Am Handy ist das Feld bei wenigen Scheiben niedriger, dann reichen kürzere Stäbe
+  const slots = v.compact && !s.self && s.n <= 4 ? Math.max(3, s.n) : Math.max(5, s.n);
+  const dh = Math.min(26, (r.h - 60) / slots);
   const widest = colW - 14;
   g.save();
   roundRect(g, r.x, base, r.w, 8, 4);
@@ -103,7 +112,7 @@ function drawTowers(v: View, r: Rect, s: HanoiState): void {
   const last = !s.self && !s.hidden && s.at ? s.plan.moves[s.at - 1]! : null;
   for (let p = 0; p < 3; p++) {
     const cx = r.x + (p + 0.5) * colW;
-    const top = base - dh * Math.max(5, s.n) - 16;
+    const top = base - dh * slots - 16;
     roundRect(g, cx - 4, top, 8, base - top, 4);
     g.fillStyle = withAlpha(v.th.text, 0.25);
     g.fill();
@@ -140,7 +149,7 @@ function drawTowers(v: View, r: Rect, s: HanoiState): void {
   if (last) {
     // Bogen vom alten zum neuen Stab
     const [x1, x2] = [r.x + (last.from + 0.5) * colW, r.x + (last.to + 0.5) * colW];
-    const y = base - dh * Math.max(5, s.n) - 18;
+    const y = base - dh * slots - 18;
     g.strokeStyle = mainColor(v);
     g.fillStyle = mainColor(v);
     g.lineWidth = 2.2;

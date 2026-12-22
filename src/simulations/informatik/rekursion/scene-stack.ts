@@ -27,6 +27,10 @@ export function workOf(s: Pick<StackState, 'program' | 'trace'>, node: CallNode)
   return work === val ? val : `${work} = ${val}`;
 }
 
+/** Idee des Programms; mit eingebautem Fehler steht dort, was falsch ist. */
+export const ideaText = (v: Pick<Tv, 'tr' | 'lang'>, p: StackState['program'], fault: Fault): string =>
+  !p.faults || fault === 'ok' ? p.idea[v.lang] : v.tr(fault === 'ohne' ? 'sFaultOhne' : 'sFaultGleich');
+
 export function stackMessage(v: Tv, s: StackState): Message {
   const step = s.trace.steps[s.at]!;
   const node = s.trace.nodes[step.node];
@@ -35,7 +39,7 @@ export function stackMessage(v: Tv, s: StackState): Message {
   const say = (key: string, tone: Message['tone'] = 'info', vars: Record<string, string | number> = {}): Message => ({ text: v.tr(key, { c: name, n, ...vars }), tone });
   if (step.k === 'start') return say('sStart');
   if (step.k === 'call') return say(n === 1 ? 'sCall1' : 'sCall');
-  if (step.k === 'cond') return step.yes ? say('sBase', 'ok') : say('sNoBase');
+  if (step.k === 'cond') return step.yes ? say('sBase', 'ok') : say(s.program.faults && s.fault === 'gleich' ? 'sNoBaseSame' : 'sNoBase');
   if (step.k === 'print') return n ? say('sPrint') : s.hidden ? { text: v.tr('guess'), tone: 'info' } : say('sResult', 'ok', { o: s.trace.output[step.printed - 1] ?? '' });
   if (step.k === 'limit') return say('sLimit', 'no', { m: STACK_LIMIT });
   if (step.k === 'return') {
@@ -93,15 +97,16 @@ export function drawStack(v: View, r: Rect, s: StackState): void {
   const lines = s.hidden ? [] : s.trace.output.slice(0, step.printed);
   const waveOut = s.program.id === 'welle';
   if (wide) {
-    y += paragraph(v, s.program.idea[v.lang], 8, y, lw, { size: 13.5, maxLines: 3 }) + 8;
+    y += paragraph(v, ideaText(v, s.program, s.fault), 8, y, lw, { size: 13.5, maxLines: 3 }) + 8;
     text(v, v.tr('output'), 8, y + 12, { size: 12.5, weight: 700, color: v.th.muted });
     // Viele Zeilen in Spalten
     const rows = waveOut ? 4 : 1;
     const oh = rows * 17 + 10;
     panel(v, { x: 70, y: y - 2, w: lw - 62, h: oh });
     const shown = lines.slice(-rows * 4);
+    if (shown.length < lines.length) shown[0] = '…';
     if (!shown.length) text(v, s.hidden && step.printed ? '?' : '–', 80, y + 13, { size: 13, mono: true, color: v.th.muted });
-    shown.forEach((ln, i) => text(v, ln, 80 + Math.floor(i / rows) * 66, y + 13 + (i % rows) * 17, { size: 13, mono: true, weight: 700 }));
+    shown.forEach((ln, i) => text(v, ln, 78 + Math.floor(i / rows) * 68, y + 13 + (i % rows) * 17, { size: waveOut ? 12 : 13, mono: true, weight: 700 }));
     y += oh + 8;
     if (bottom - y > 70) drawTile(v, { x: 8, y, w: lw, h: bottom - y }, TILES[s.program.id]!);
   } else if (lines.length && waveOut) {
