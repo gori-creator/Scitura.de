@@ -24,7 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "objekte-klassen"],
         },
         {
           code: "NT6 2.2",
@@ -59,7 +59,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.3",
           title: L("Beschreibung von Abläufen durch Algorithmen (ca. 11 Std.)", "Describing processes with algorithms (approx. 11 h)"),
           summary: L("Abläufe analysieren und als Algorithmen beschreiben, mit algorithmischen Bausteinen in einer Programmierumgebung umsetzen.", "Analysing processes and describing them as algorithms, implementing them with algorithmic building blocks in a programming environment."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "NT7 2.4",
@@ -89,7 +89,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 3",
           title: L("Grundlagen der objektorientierten Modellierung und Programmierung (ca. 26 Std.)", "Fundamentals of object-oriented modelling and programming (approx. 26 h)"),
           summary: L("Klassen, Attribute, Methoden, Zustandsänderung durch Wertzuweisung, Kontrollstrukturen und Algorithmen, Klassendiagramm, Vererbung.", "Classes, attributes, methods, state change by assignment, control structures and algorithms, class diagram, inheritance."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "objekte-klassen"],
         },
         {
           code: "Inf9 4",
@@ -113,6 +113,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 2",
           title: L("Objektorientierte Modellierung und Programmierung (ca. 27 Std.)", "Object-oriented modelling and programming (approx. 27 h)"),
           summary: L("Eindimensionale Datenstruktur (Array), Objektbeziehungen und Kommunikation, Referenzen, Verwaltung von Objekten, Polymorphismus.", "One-dimensional data structure (array), object relations and communication, references, managing objects, polymorphism."),
+          simulations: ["listen", "objekte-klassen"],
         },
         {
           code: "Inf10 3",
@@ -131,12 +132,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 1",
           title: L("Graphen (ca. 10 Std.)", "Graphs (approx. 10 h)"),
           summary: L("Vernetzte Strukturen als Graphen modellieren, Adjazenzmatrix, Breitensuche und Dijkstra-Algorithmus (nur NTG).", "Modelling networked structures as graphs, adjacency matrix, breadth-first search and Dijkstra’s algorithm (NTG only)."),
+          simulations: ["graphen", "dijkstra"],
         },
         {
           code: "Inf11 1s",
           title: L("Algorithmik (nur spät beginnende Informatik) (ca. 22 Std.)", "Algorithmics (late-starting computer science only) (approx. 22 h)"),
           summary: L("Variablen, Datentypen, Kontrollstrukturen und Funktionen, lineare Datenstruktur (Liste oder Feld), Algorithmen mit Alltagsrelevanz (Sortieren, Kompression, kürzeste Wege), Testen.", "Variables, data types, control structures and functions, linear data structure (list or array), algorithms with everyday relevance (sorting, compression, shortest paths), testing."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "listen", "dijkstra"],
         },
         {
           code: "Inf11 2",
@@ -173,24 +175,25 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 1",
           title: L("Rekursion (ca. 8 Std.)", "Recursion (approx. 8 h)"),
           summary: L("Rekursive Algorithmen analysieren und implementieren (z. B. ggT, selbstähnliche Figuren), Vergleich mit Iteration, Tiefensuche in Graphen.", "Analysing and implementing recursive algorithms (e.g. gcd, self-similar figures), comparison with iteration, depth-first search in graphs."),
-          simulations: ["rekursion"],
+          simulations: ["rekursion", "graphen"],
         },
         {
           code: "Inf12 2",
           title: L("Listen (ca. 21 Std.)", "Lists (approx. 21 h)"),
           summary: L("Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste.", "Modelling and implementing singly linked lists (insert, delete), sequence diagrams, flexible use of lists."),
+          simulations: ["listen"],
         },
         {
           code: "Inf12 3",
           title: L("Bäume bzw. Binärbäume (ca. 14 Std.)", "Trees and binary trees (approx. 14 h)"),
           summary: L("Geordnete Binärbäume modellieren, rekursive Algorithmen (Traversierung, Suche), Vergleich mit Listen bei der Zahl der Schlüsselvergleiche; erhöht (16 Std., „Bäume“) auch allgemeine Bäume.", "Modelling ordered binary trees, recursive algorithms (traversal, search), comparison with lists by the number of key comparisons; advanced level (16 h, “trees”) also general trees."),
-          simulations: ["suchen"],
+          simulations: ["suchen", "binaerbaum"],
         },
         {
           code: "Inf12 4",
           title: L("Funktionsweise eines Rechners (nur erhöht) (ca. 26 Std.)", "How a computer works (advanced level only) (approx. 26 h)"),
           summary: L("Komponenten und von-Neumann-Architektur, Zahlendarstellung (ganze Zahlen), logische Funktionen mit Transistorschaltungen, disjunktive Normalform, NAND-Universalität, Registermaschine und Assembler.", "Components and von Neumann architecture, number representation (integers), logic functions with transistor circuits, disjunctive normal form, NAND universality, register machine and assembly language."),
-          simulations: ["logikgatter", "von-neumann-rechner", "aussagenlogik"],
+          simulations: ["logikgatter", "von-neumann-rechner", "aussagenlogik", "binaer-rechnen"],
         },
         {
           code: "Inf12 5",
@@ -219,7 +222,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 1",
           title: L("Formale Sprachen und Automaten (ca. 16 Std.)", "Formal languages and automata (approx. 16 h)"),
           summary: L("Formale Sprachen im Alltag, Grammatiken, endliche Automaten entwerfen und implementieren, Grenzen regulärer Sprachen; erhöht (ca. 24 Std.) zusätzlich Nichtdeterminismus und Turingmaschine.", "Formal languages in everyday life, grammars, designing and implementing finite automata, limits of regular languages; advanced level (about 24 h) additionally nondeterminism and Turing machines."),
-          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
+          simulations: ["endliche-automaten", "turingmaschine", "nea-dea", "grammatiken"],
         },
         {
           code: "Inf13 2",
@@ -231,7 +234,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
-          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem"],
+          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
         },
         {
           code: "Inf13 4",

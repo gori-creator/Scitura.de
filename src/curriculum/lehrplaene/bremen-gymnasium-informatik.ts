@@ -82,7 +82,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "3.2",
               title: L("Einfache Algorithmen", "Simple algorithms"),
               summary: L("Abläufe als Algorithmen in Alltagssprache und als Diagramm darstellen, Algorithmus mit Kontrollstrukturen entwerfen, Grenzen von Algorithmen und von KI an Beispielen erläutern.", "Describing procedures as algorithms in everyday language and as diagrams, designing an algorithm with control structures, explaining the limits of algorithms and of AI with examples."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "struktogramm"],
             },
             {
               code: "3.3",
@@ -132,7 +132,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Algorithmen und Datenstrukturen", "Algorithms and data structures"),
           summary: L("Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.", "Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit", "listen", "stapel-schlange", "struktogramm"],
         },
         {
           code: "Q3",
@@ -144,6 +144,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Objektorientierte Modellierung und Programmierung", "Object-oriented modelling and programming"),
           summary: L("Klassen, Objekte, Attribute, Methoden, Phasen OOA, OOD und OOP, Klassendiagramme (UML), Beziehungen zwischen Klassen, Datenkapselung, Vererbung, Polymorphie, Phasen des Softwareentwicklungsprozesses, Gestaltung von Benutzungsschnittstellen und Gebrauchstauglichkeit.", "Classes, objects, attributes, methods, phases OOA, OOD and OOP, class diagrams (UML), relations between classes, encapsulation, inheritance, polymorphism, phases of the software development process, designing user interfaces and usability."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "Q5",
@@ -161,13 +162,13 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q7",
           title: L("Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)", "Technical computer science and distributed systems (can be omitted in the basic course)"),
           summary: L("Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.", "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."),
-          simulations: ["binaerzahlen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "Q8",
           title: L("Spezielle Algorithmen und dynamische Datenstrukturen (für den Grundkurs verzichtbar)", "Special algorithms and dynamic data structures (can be omitted in the basic course)"),
           summary: L("Spezielle Algorithmen (Rucksackproblem, Handlungsreisender, Acht-Damen-Problem), Listen, Schlangen, Stapel, Bäume, Graphen, Suchstrategien in Graphen, Operationen auf dynamischen Datenstrukturen.", "Special algorithms (knapsack problem, travelling salesman, eight queens), lists, queues, stacks, trees, graphs, search strategies in graphs, operations on dynamic data structures."),
-          simulations: ["rekursion"],
+          simulations: ["rekursion", "listen", "stapel-schlange", "binaerbaum", "graphen", "handlungsreisender"],
         },
       ],
     },

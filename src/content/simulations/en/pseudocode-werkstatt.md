@@ -129,6 +129,8 @@ Output: `56`, the first number after 50 divisible by 7. `continue` skips the res
 
 **Nested loops:** with `for n in range(2, 31)` and an inner loop `for d in range(2, n)`, the inner loop starts again from the beginning for every `n`. The example “Primes up to 30” uses this and ends the inner loop with `break` as soon as a divisor is found.
 
+How branches and loops look as a drawing is shown in [Structure diagram, flowchart and pseudocode](../structure-diagram/).
+
 ## Lists and strings
 
 A **list** holds several values in a fixed order, `[4, 9, 2]`. The **index starts at 0**: `f[0]` is the first element, `f[len(f) - 1]` the last. A list with 3 elements has the indices 0, 1, 2; `f[3]` does not exist. (Some structure diagrams and textbooks count from 1; the simulation always counts from 0.)

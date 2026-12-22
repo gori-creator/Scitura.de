@@ -67,13 +67,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S3.1",
           title: L("Algorithmusbegriff", "Concept of an algorithm"),
           summary: L("Algorithmen aus dem Alltag, Eigenschaften eines Algorithmus, Darstellung als Ablaufbeschreibung.", "Everyday algorithms, properties of an algorithm, representation as a process description."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "S3.2",
           title: L("Algorithmisieren und Implementieren", "Algorithmising and implementing"),
           summary: L("Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.", "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "laufzeit"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "laufzeit", "struktogramm", "objekte-klassen"],
         },
         {
           code: "S4.1",
@@ -109,7 +109,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Anweisung, Sequenz, Schleife und Verzweigung; Algorithmen entwerfen und darstellen; Variablen, Wertzuweisung und Tracetabelle; Operationen zur Strukturierung.", "Statement, sequence, loop and branch; designing and presenting algorithms; variables, assignment and trace tables; operations for structuring code."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "struktogramm"],
             },
             {
               code: "LF1.2",
@@ -166,12 +166,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.2",
               title: L("Klassen und Objekte", "Classes and objects"),
               summary: L("Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen.", "Algorithms using given and own classes and objects. Advanced level only: designing classes and relations (association, inheritance) and showing them in class diagrams."),
+              simulations: ["objekte-klassen"],
             },
             {
               code: "LF1.3",
               title: L("Statische und dynamische Datenstrukturen", "Static and dynamic data structures"),
               summary: L("Reihungen (ein- und zweidimensional) verwalten, suchen und sortieren; Stapel, Schlange und dynamische Reihung. Nur eA: Binärbaum, Baumdurchläufe (pre-, in-, postorder), binäre Suchbäume.", "Managing, searching and sorting arrays (one- and two-dimensional); stack, queue and dynamic array. Advanced level only: binary tree, tree traversals (pre-, in-, postorder), binary search trees."),
-              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen"],
+              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "listen", "stapel-schlange", "binaerbaum"],
             },
           ],
         },
@@ -213,7 +214,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF3.1",
               title: L("Automatenmodelle", "Automaton models"),
               summary: L("Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat.", "Deterministic finite automaton and Mealy machine, developing and analysing state graphs, limits of finite automata. Advanced level only: pushdown automaton."),
-              simulations: ["endliche-automaten", "automat-mit-ausgabe"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "kellerautomat"],
             },
             {
               code: "LF3.2",

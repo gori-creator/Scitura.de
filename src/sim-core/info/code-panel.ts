@@ -15,6 +15,7 @@ import type { Lang } from '../../i18n/config';
 export const KEYWORDS = new Set([
   'def', 'return', 'if', 'elif', 'else', 'for', 'while', 'in', 'range', 'and', 'or', 'not',
   'True', 'False', 'None', 'break', 'continue', 'len', 'print', 'swap',
+  'class', 'is', 'pass',
 ]);
 
 export interface CodeToken {

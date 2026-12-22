@@ -49,7 +49,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF2.1",
               title: L("Algorithmen und algorithmische Grundkonzepte", "Algorithms and basic algorithmic concepts"),
               summary: L("Eindeutige Handlungsvorschriften formulieren, in Programmablaufplan oder Struktogramm überführen, schrittweise ausführen; Sequenz, Verzweigung und Schleife erkennen.", "Formulating unambiguous instructions, turning them into flowcharts or structograms, executing them step by step; recognising sequence, branch and loop."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "struktogramm"],
             },
             {
               code: "IF2.2",
@@ -137,7 +137,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP2",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (Endlichkeit, Eindeutigkeit, Terminierung), Darstellung in verschiedenen Repräsentationen, Variablen und Parameter, Modularisierung, Quelltexte kommentieren und ändern, Testen und Beurteilen von Algorithmen.", "Properties of algorithms (finiteness, definiteness, termination), representation in different forms, variables and parameters, modularisation, commenting and changing source code, testing and assessing algorithms."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "WP3",
@@ -173,12 +173,13 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF1",
           title: L("Einführungsphase: Daten und ihre Strukturierung", "Introductory phase: data and their structuring"),
           summary: L("Objektorientierte Klassenmodellierung (Attribute, Methoden mit Parametern und Rückgaben, Sichtbarkeit), Assoziation und Vererbung, Klassendiagramme, Datentypen, eindimensionale Felder, Klassen implementieren.", "Object-oriented class modelling (attributes, methods with parameters and return values, visibility), association and inheritance, class diagrams, data types, one-dimensional arrays, implementing classes."),
+          simulations: ["listen", "objekte-klassen"],
         },
         {
           code: "EF2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Iterative Algorithmen mit Variablen, Kontrollstrukturen und Struktogrammen, Modularisierung durch Unterprogramme, Suchen und Sortieren, Testen mit Fehlermeldungen.", "Iterative algorithms with variables, control structures and structure diagrams, modularisation with subroutines, searching and sorting, testing with error messages."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "struktogramm"],
         },
         {
           code: "EF3",
@@ -203,19 +204,19 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Qualifikationsphase: Daten und ihre Strukturierung", "Qualification phase: data and their structuring"),
           summary: L("Objektorientierte Entwürfe (Vererbung, Polymorphie, abstrakte Klassen; im Leistungskurs auch Schnittstellen), ein- und mehrdimensionale Felder, Stapel, Schlange, Liste, Baum (Leistungskurs auch Graphen), symmetrische und asymmetrische Verschlüsselung, relationale Datenbanken (ER-Modell, Schema, Schlüssel, 1. bis 3. Normalform).", "Object-oriented designs (inheritance, polymorphism, abstract classes; in the advanced course also interfaces), one- and multi-dimensional arrays, stack, queue, list, tree (advanced course also graphs), symmetric and asymmetric encryption, relational databases (ER model, schema, keys, first to third normal form)."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen"],
         },
         {
           code: "Q2",
           title: L("Qualifikationsphase: Algorithmen", "Qualification phase: algorithms"),
           summary: L("Iterative und rekursive Algorithmen, Teilen und Herrschen (Leistungskurs auch Backtracking), Suchen und Sortieren iterativ und rekursiv, dynamische Datenstrukturen, Beurteilung nach Speicherbedarf und Zahl der Operationen.", "Iterative and recursive algorithms, divide and conquer (advanced course also backtracking), searching and sorting iteratively and recursively, dynamic data structures, assessment by memory use and number of operations."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit", "listen", "binaerbaum"],
         },
         {
           code: "Q3",
           title: L("Qualifikationsphase: Formale Sprachen und Automaten", "Qualification phase: formal languages and automata"),
           summary: L("Deterministische und nichtdeterministische endliche Automaten, reguläre Grammatiken, Grenzen regulärer Sprachen, Syntax und Semantik, Datenbanksprache (Abfragen); im Leistungskurs zusätzlich Kellerautomaten, kontextfreie Grammatiken, reguläre Ausdrücke und Netzprotokolle nach dem Client-Server-Modell.", "Deterministic and nondeterministic finite automata, regular grammars, limits of regular languages, syntax and semantics, database language (queries); in the advanced course additionally pushdown automata, context-free grammars, regular expressions and network protocols in the client-server model."),
-          simulations: ["endliche-automaten", "sql-abfragen", "grammatiken"],
+          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea", "grammatiken", "kellerautomat"],
         },
         {
           code: "Q4",

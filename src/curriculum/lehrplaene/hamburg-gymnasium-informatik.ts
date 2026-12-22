@@ -37,7 +37,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M3",
           title: L("Textbasierte Programmierung", "Text-based programming"),
           summary: L("Pflichtmodul (Softwareentwicklung): Algorithmen beschreiben und formalisieren (Struktogramm, Programmablaufplan) und in einer textbasierten Sprache wie Python umsetzen; Variablen, Datentypen, Funktionen, Boolesche Ausdrücke, Testen; optional Listen, Dictionaries, Arrays.", "Compulsory module (software development): describing and formalising algorithms (structure diagrams, flowcharts) and implementing them in a text-based language such as Python; variables, data types, functions, Boolean expressions, testing; optionally lists, dictionaries, arrays."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "listen", "struktogramm"],
         },
         {
           code: "M4",
@@ -118,7 +118,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S1",
           title: L("Objektorientierte Modellierung und Implementierung (Themenfeld 1)", "Object-oriented modelling and implementation (topic field 1)"),
           summary: L("Klassendiagramme (Klassen, Attribute, Methoden, Sichtbarkeit; Assoziation, Vererbung), Datentypen und Operationen (Zahlen, Wahrheitswerte, Text, Listen), Kontrollstrukturen, Gültigkeitsbereich, Verfahren wie Rekursion sowie Sortieren und Suchen, Kriterien guten Klassenentwurfs (Kopplung, Kohäsion), Tests und Fehlermeldungen, Bibliotheken; erhöhtes Niveau: Klassenhierarchie, Polymorphie, abstrakte Klassen, grafische Oberflächen mit Ereignissen, Aggregation, Komposition.", "Class diagrams (classes, attributes, methods, visibility; association, inheritance), data types and operations (numbers, Booleans, text, lists), control structures, scope, techniques such as recursion as well as sorting and searching, criteria for good class design (coupling, cohesion), tests and error messages, libraries; higher level: class hierarchy, polymorphism, abstract classes, graphical interfaces with events, aggregation, composition."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "objekte-klassen"],
         },
         {
           code: "S2.1",
@@ -136,7 +136,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.1",
           title: L("Intelligente Suchverfahren (Themenfeld 3, Wahlmodul)", "Intelligent search methods (topic field 3, elective module)"),
           summary: L("Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität.", "Divide and conquer, iteration, search space as a graph, depth-first and breadth-first search, backtracking, heuristics, greedy algorithms (Dijkstra, Prim, Kruskal), data structures list and tree, recursion and tail recursion, big-O notation; higher level: A* algorithm, limits of computability, time complexity."),
-          simulations: ["rekursion", "laufzeit"],
+          simulations: ["rekursion", "laufzeit", "listen", "binaerbaum", "graphen", "dijkstra"],
         },
         {
           code: "S3.2",

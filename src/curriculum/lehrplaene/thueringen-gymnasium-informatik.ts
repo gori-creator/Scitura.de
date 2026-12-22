@@ -25,6 +25,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.1",
           title: L("Informatiksysteme kompetent nutzen", "Using computer systems competently"),
           summary: L("Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.", "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "2.1.2",
@@ -74,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen"],
         },
         {
           code: "W7.2",
@@ -121,7 +122,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.3",
           title: L("Algorithmen", "Algorithms"),
           summary: L("Eigenschaften von Algorithmen (allgemeingültig, ausführbar, endlich, eindeutig), nicht algorithmisch lösbare Probleme, Grundbausteine verbal und grafisch, Syntax und Semantik, Variablen und Wertzuweisungen, Fehleranalyse, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "Properties of algorithms (general, executable, finite, unambiguous), problems not solvable by algorithms, basic building blocks verbally and graphically, syntax and semantics, variables and assignments, error analysis, changing and extending programs, automaton and state diagram."),
-          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
+          simulations: ["pseudocode-werkstatt", "endliche-automaten", "struktogramm"],
         },
         {
           code: "W2.4",
@@ -164,7 +165,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Wie Klassenstufe 9/10: Eigenschaften von Algorithmen, Grundbausteine, Variablen, Programme ändern und ergänzen, Automat und Zustandsdiagramm.", "As in grades 9/10: properties of algorithms, basic building blocks, variables, changing and extending programs, automaton and state diagram."),
-          simulations: ["pseudocode-werkstatt", "endliche-automaten"],
+          simulations: ["pseudocode-werkstatt", "endliche-automaten", "struktogramm"],
         },
         {
           code: "E3.3",
@@ -176,19 +177,19 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Theoretische Informatik", "Theoretical computer science"),
           summary: L("Natürliche und formale Sprachen, Syntax und Semantik, Wörter mit Grammatiken ableiten, EBNF, endlicher Automat, Halteproblem, Zeit- und Speicherverhalten, praktisch unlösbare Probleme; erhöhtes Niveau: deterministische Automaten entwerfen, einfache Interpreter, Turingmaschine, Church-Turing-These, Unentscheidbarkeit des Halteproblems, O-Notation, polynomialer und exponentieller Aufwand, Heuristiken.", "Natural and formal languages, syntax and semantics, deriving words with grammars, EBNF, finite automaton, halting problem, time and space behaviour, practically unsolvable problems; higher level: designing deterministic automata, simple interpreters, Turing machine, Church–Turing thesis, undecidability of the halting problem, big-O notation, polynomial and exponential cost, heuristics."),
-          simulations: ["endliche-automaten", "laufzeit", "turingmaschine", "grammatiken", "halteproblem"],
+          simulations: ["endliche-automaten", "laufzeit", "turingmaschine", "grammatiken", "halteproblem", "handlungsreisender"],
         },
         {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "Q4.3",
           title: L("Praktische Informatik", "Practical computer science"),
           summary: L("Algorithmusbegriff, Grundstrukturen, iterative und rekursive Algorithmen, Such- und Sortieralgorithmen, Programmierparadigmen, Datentypen, Objekt, Klasse, Vererbung, Klassendiagramme, Backtracking und Teile und Herrsche; erhöhtes Niveau: dynamische Datenstrukturen (verkettete Liste, Stapel, Schlange, binärer Baum, Graph, Wegsuche), Polymorphie, Entwerfen und Implementieren rekursiver Algorithmen, Testen und Dokumentieren.", "Concept of an algorithm, basic structures, iterative and recursive algorithms, search and sort algorithms, programming paradigms, data types, object, class, inheritance, class diagrams, backtracking and divide and conquer; higher level: dynamic data structures (linked list, stack, queue, binary tree, graph, path search), polymorphism, designing and implementing recursive algorithms, testing and documenting."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "pseudocode-werkstatt", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "pseudocode-werkstatt", "suchen", "rekursion", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen"],
         },
         {
           code: "Q4.4",

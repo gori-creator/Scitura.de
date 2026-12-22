@@ -25,7 +25,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT1",
           title: L("Von der Idee zum Code(n)", "From idea to code"),
           summary: L("Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden.", "Carrying out everyday procedures step by step, splitting them into single steps and representing them formally (pseudocode, flow chart), simple programs with loops, branches and variables in a block-based environment, also with microcontroller and sensor; IPO principle in computer systems. Approach in the draft: 20 hours."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "LT2",
@@ -162,13 +162,13 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "laufzeit", "turingmaschine", "halteproblem"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender", "struktogramm"],
         },
         {
           code: "GF5",
           title: L("Grundfach: Informatische Modellierung", "Basic course: computing modelling"),
           summary: L("Zustandsbasierte Modelle (Basiskonzepte, Darstellung, Systembeschreibung, Simulation), objektorientierte Modellierung (Basiskonzepte, Beziehungen, Vererbung, Prinzipien) und Implementierung zu einfachen Problembereichen.", "State-based models (basic concepts, representation, system description, simulation), object-oriented modelling (basic concepts, relations, inheritance, principles) and implementation for simple problem domains."),
-          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "objekte-klassen"],
         },
         {
           code: "GF6",
@@ -180,7 +180,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
+          simulations: ["endliche-automaten", "grammatiken", "turingmaschine", "kellerautomat"],
         },
         {
           code: "LF2",
@@ -198,19 +198,19 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Algorithmen und Datenstrukturen", "Advanced course: algorithms and data structures"),
           summary: L("Algorithmusbegriff, Basiskonzepte und Kontrollstrukturen (auch Rekursion), Datenstrukturen, Entwurfsstrategien, Standardalgorithmen, Korrektheit und Effizienz.", "Concept of algorithm, basic concepts and control structures (also recursion), data structures, design strategies, standard algorithms, correctness and efficiency."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit", "listen", "binaerbaum", "graphen"],
         },
         {
           code: "LF5",
           title: L("Leistungsfach: Grenzen algorithmisch arbeitender Systeme", "Advanced course: limits of algorithmic systems"),
           summary: L("Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen.", "Making the concept of algorithm precise (Turing machine, register machine, WHILE language, Church–Turing thesis), computability and decidability, non-computable functions, the halting problem, exponential effort (travelling salesman, knapsack), approximations."),
-          simulations: ["laufzeit", "turingmaschine", "halteproblem"],
+          simulations: ["laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
         },
         {
           code: "LF6",
           title: L("Leistungsfach: Informatische Modellierung", "Advanced course: computing modelling"),
           summary: L("Zustandsbasierte Modelle zu komplexeren Problembereichen, objektorientierte Modellierung mit Entwurfsmustern und Darstellung, Implementierung.", "State-based models for more complex problem domains, object-oriented modelling with design patterns and representation, implementation."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "objekte-klassen"],
         },
         {
           code: "LF7",
