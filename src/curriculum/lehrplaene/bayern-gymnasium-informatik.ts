@@ -146,7 +146,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 3",
           title: L("Kommunikation in Netzwerken, Internet (ca. 10 Std.)", "Communication in networks, the internet (approx. 10 h)"),
           summary: L("Aufbau des Internets (Client, Server, Router; MAC- und IP-Adresse, DNS, Port), Schichtenmodell, Client-Server-Zusammenspiel, Chancen und Risiken; bei spät beginnender Informatik ca. 9 Std., ohne eigenen Client.", "Structure of the internet (client, server, router; MAC and IP address, DNS, port), layer model, client-server interplay, opportunities and risks; for late-starting computer science about 9 h, without implementing a client."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "routing"],
         },
         {
           code: "Inf11 4",

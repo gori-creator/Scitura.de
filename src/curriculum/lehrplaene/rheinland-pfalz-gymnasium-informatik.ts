@@ -187,7 +187,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Kommunikation in Rechnernetzen", "Advanced course: communication in computer networks"),
           summary: L("Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur.", "Structures of communication systems, basic problems and approaches, layered architecture, services and protocols of the internet, security goals, modern encryption and signing (including the basic principle of RSA), security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing"],
         },
         {
           code: "LF4",

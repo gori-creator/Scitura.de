@@ -67,7 +67,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.3",
               title: L("Das Internet: Aufbau und Funktionsweise", "The internet: structure and function"),
               summary: L("Client, Heimrouter, Provider, Router und Server, dezentraler Aufbau, Ablauf einer Client-Server-Kommunikation.", "Client, home router, provider, router and server, decentralised structure, course of a client-server communication."),
-              simulations: ["internet-weg"],
+              simulations: ["internet-weg", "routing"],
             },
             {
               code: "7.2.4",

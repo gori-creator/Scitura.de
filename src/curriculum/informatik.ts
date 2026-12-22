@@ -403,7 +403,21 @@ export const informatik: Subject = {
         ]),
         topic('routing-pakete', L('Pakete und Routing', 'Packets and routing'), [
           // Nr. 12 in docs/INFORMATIK-PLAN.md
-          planned('routing', L('Datenpakete und Routing', 'Data packets and routing'), [7, 13]),
+          {
+            id: 'routing',
+            status: 'ready',
+            slug: L('datenpakete-und-routing', 'data-packets-and-routing'),
+            title: L('Datenpakete und Routing', 'Data packets and routing'),
+            summary: L(
+              'Nachricht in nummerierte Pakete zerlegen und wieder zusammensetzen, Leitungen kappen und Umwege sehen, Routingtabellen lesen, ausfüllen und durch Austausch entstehen lassen, längstes Präfix finden. Mit Aufgaben.',
+              'Split a message into numbered packets and put it back together, cut lines and see detours, read routing tables, fill them in and let them arise from exchange, find the longest prefix. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Datenpaket', 'Paket', 'Paketvermittlung', 'Router', 'Routing', 'Routingtabelle', 'Weg', 'Umweg', 'Ausfall', 'Laufzeit', 'Netz', 'Graph', 'Schleife', 'TTL', 'Distanzvektor', 'Zählen bis unendlich', 'Präfix', 'IP-Adresse', 'TCP/IP'],
+              ['data packet', 'packet', 'packet switching', 'router', 'routing', 'routing table', 'route', 'detour', 'failure', 'travel time', 'network', 'graph', 'loop', 'TTL', 'distance vector', 'counting to infinity', 'prefix', 'IP address', 'TCP/IP'],
+            ),
+          },
         ]),
         topic('suchmaschinen', L('Suchmaschinen', 'Search engines'), [
           // Nr. 54 in docs/INFORMATIK-PLAN.md
