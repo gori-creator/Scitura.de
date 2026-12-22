@@ -29,7 +29,7 @@ The rule only works if **both parts are sorted**. Otherwise a smaller card might
 Where do the sorted parts come from? Merge Sort turns one task into smaller tasks of the same kind:
 
 1. **Divide:** the list is split in the middle.
-2. **Solve:** each half is sorted with Merge Sort. This is [recursion](../recursion/): the function calls itself.
+2. **Solve:** each half is sorted with Merge Sort. This is [recursion](../../algorithms-programming/recursion/): the function calls itself.
 3. **Combine:** the two sorted halves are merged.
 
 The splitting goes on until a part has only **one** value. A single value is always sorted. This idea is called **divide and conquer**.

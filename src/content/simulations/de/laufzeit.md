@@ -64,7 +64,7 @@ def wege(k):
 print(wege(n))
 ```
 
-Das ist [Rekursion](../rekursion/): Die Funktion ruft sich selbst auf. Die Simulation lässt hier nur n bis 8 zu. Den Wert für 16 rechnest du mit der Formel.
+Das ist [Rekursion](../../algorithmen-programmierung/rekursion/): Die Funktion ruft sich selbst auf. Die Simulation lässt hier nur n bis 8 zu. Den Wert für 16 rechnest du mit der Formel.
 
 [Halbieren](?mode=zaehlen&zp=halb&zn=16) · [Alle Auswahlen](?mode=zaehlen&zp=auswahl&zk=6)
 
@@ -171,7 +171,7 @@ Gezählt werden Vergleiche:
 
 Bei Linear Search und Binary Search wird jeder Platz gleich oft gesucht, und der Wert ist in der Liste. Bei den Sortierverfahren werden alle Reihenfolgen verschiedener Werte gezählt.
 
-Ein größeres n ist **kein** schlechterer Fall. Mehr dazu findest du bei [Suchen](../suchen/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/). Mehrere Sortierverfahren vergleichst du in [Sortierverfahren im Vergleich](../sortieren/).
+Ein größeres n ist **kein** schlechterer Fall. Mehr dazu findest du bei [Suchen](../lineare-binaere-suche/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) und [Quicksort](../quicksort/). Mehrere Sortierverfahren vergleichst du in [Sortierverfahren im Vergleich](../sortieren/).
 
 [Linear Search](?mode=faelle&fa=linear&fn=8&fk=0) · [Insertion Sort](?mode=faelle&fa=insertion&fs=5&fk=0) · [Quicksort](?mode=faelle&fa=quick&fs=5&fk=0)
 

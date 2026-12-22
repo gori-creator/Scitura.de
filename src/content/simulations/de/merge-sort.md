@@ -29,7 +29,7 @@ Die Regel klappt nur, wenn **beide Teile sortiert** sind. Sonst könnte weiter h
 Woher kommen die sortierten Teile? Merge Sort macht aus einer Aufgabe kleinere Aufgaben derselben Art:
 
 1. **Teilen:** Die Liste wird in der Mitte geteilt.
-2. **Lösen:** Jede Hälfte wird mit Merge Sort sortiert. Das ist [Rekursion](../rekursion/): Die Funktion ruft sich selbst auf.
+2. **Lösen:** Jede Hälfte wird mit Merge Sort sortiert. Das ist [Rekursion](../../algorithmen-programmierung/rekursion/): Die Funktion ruft sich selbst auf.
 3. **Zusammensetzen:** Die beiden sortierten Hälften werden gemischt.
 
 Geteilt wird so lange, bis ein Teil nur noch **einen** Wert hat. Ein einzelner Wert ist immer sortiert. Diese Idee heißt **Teile und herrsche**.

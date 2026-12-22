@@ -32,7 +32,7 @@ After splitting **only the pivot** is in the right place. It is already in its f
 Quicksort turns one large task into smaller tasks of the same kind:
 
 1. **Divide:** the list is split around the pivot.
-2. **Solve:** the left and the right part are sorted with Quicksort. This is [recursion](../recursion/): the function calls itself.
+2. **Solve:** the left and the right part are sorted with Quicksort. This is [recursion](../../algorithms-programming/recursion/): the function calls itself.
 3. **Combine:** here there is **nothing to do**.
 
 Why is there nothing to do? Everything smaller is on the left of the pivot, everything else on the right. Once both parts are sorted on their own, the whole list is sorted. The parts are already in the right place inside the same list.

@@ -64,7 +64,7 @@ def wege(k):
 print(wege(n))
 ```
 
-(`wege` means “ways”.) This is [recursion](../rekursion/): the function calls itself. Here the simulation only allows n up to 8. You get the value for 16 from the formula.
+(`wege` means “ways”.) This is [recursion](../../algorithms-programming/recursion/): the function calls itself. Here the simulation only allows n up to 8. You get the value for 16 from the formula.
 
 [Halving](?mode=zaehlen&zp=halb&zn=16) · [All selections](?mode=zaehlen&zp=auswahl&zk=6)
 
@@ -171,7 +171,7 @@ Comparisons are counted:
 
 For Linear Search and Binary Search every position is searched for equally often, and the value is in the list. For the sorting algorithms all orders of different values are counted.
 
-A larger n is **not** a worse case. You find more in [searching](../suchen/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/). You can compare several sorting algorithms in [sorting algorithms compared](../sortieren/).
+A larger n is **not** a worse case. You find more in [searching](../linear-binary-search/), [Insertion Sort](../insertion-sort/), [Merge Sort](../merge-sort/) and [Quicksort](../quicksort/). You can compare several sorting algorithms in [sorting algorithms compared](../sorting/).
 
 [Linear Search](?mode=faelle&fa=linear&fn=8&fk=0) · [Insertion Sort](?mode=faelle&fa=insertion&fs=5&fk=0) · [Quicksort](?mode=faelle&fa=quick&fs=5&fk=0)
 

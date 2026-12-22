@@ -32,7 +32,7 @@ Nach dem Aufteilen liegt **nur der Pivot** richtig. Er steht schon auf seinem en
 Quicksort macht aus einer großen Aufgabe kleinere Aufgaben derselben Art:
 
 1. **Teilen:** Die Liste wird um den Pivot aufgeteilt.
-2. **Lösen:** Der linke und der rechte Teil werden mit Quicksort sortiert. Das ist [Rekursion](../rekursion/): Die Funktion ruft sich selbst auf.
+2. **Lösen:** Der linke und der rechte Teil werden mit Quicksort sortiert. Das ist [Rekursion](../../algorithmen-programmierung/rekursion/): Die Funktion ruft sich selbst auf.
 3. **Zusammensetzen:** Hier ist **nichts zu tun**.
 
 Warum ist nichts zu tun? Links vom Pivot steht alles Kleinere, rechts alles andere. Sind beide Teile für sich sortiert, ist die ganze Liste schon sortiert. Die Teile liegen nämlich an der richtigen Stelle in derselben Liste.
