@@ -274,7 +274,7 @@ export default defineSimulation({
       // Fossile Speicher zwischen Pflanzen und Meer, damit sich nichts überdeckt (auch breit:
       // in der alten Anordnung lag der Pfeil Böden → Atmosphäre hinter Pflanzen und Kohle)
       const pos = (id: keyof typeof POS): [number, number] => ({ ...POS, pflanzen: [0, 0.47], ozean: [1, 0.47], fossil: [0.5, 0.47], boden: [0, 0.88], tiefsee: [1, 0.88] } as typeof POS)[id];
-      const at = (id: keyof typeof POS): [number, number] => [12 + bw / 2 + pos(id)[0] * (dw - 24 - bw), 8 + bh / 2 + pos(id)[1] * (dh - 16 - bh)];
+      const at = (id: keyof typeof POS): [number, number] => [16 + bw / 2 + pos(id)[0] * (dw - 32 - bw), 8 + bh / 2 + pos(id)[1] * (dh - 16 - bh)];
       const sel = p.rv as ReservoirId;
       const nat = t.series[2]!;
       const hum = t.series[3]!;
@@ -313,6 +313,29 @@ export default defineSimulation({
         const [x1, y1, x2, y2] = edge(a, b);
         const w = Math.max(1.5, Math.sqrt(f.gt) * (narrow ? 0.7 : 0.85));
         const col = f.human ? hum : withAlpha(nat, 0.85);
+        if (f.from === 'boden' && f.to === 'atm') {
+          // Außen herum: Der Rückfluss bleibt links von den Pflanzenkästen.
+          const lane = 7;
+          const startX = a[0] - bw / 2 - 3;
+          const endX = b[0] - bw / 2 - 4;
+          g.save();
+          g.strokeStyle = col;
+          g.lineWidth = w;
+          g.lineJoin = 'round';
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(startX, a[1]);
+          g.lineTo(lane, a[1]);
+          g.lineTo(lane, b[1]);
+          g.lineTo(endX - 18, b[1]);
+          g.stroke();
+          g.restore();
+          arrow(endX - 19, b[1], endX, b[1], w, col);
+          const my = (at('pflanzen')[1] + a[1]) / 2;
+          text(num(f.gt, 0), lane + 9, my, { size: fs, weight: 700, color: t.text, base: 'middle' });
+          placed.push([lane + 16, my]);
+          continue;
+        }
         arrow(x1 + nx * off, y1 + ny * off, x2 + nx * off, y2 + ny * off, w, col);
         const lo = off === 0 ? 16 : off + Math.sign(off) * 12;
         const tPos = [0.5, 0.35, 0.65, 0.25, 0.75].find((q) => free(x1 + (x2 - x1) * q + nx * lo, y1 + (y2 - y1) * q + ny * lo)) ?? 0.5;
