@@ -117,7 +117,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ID.1",
               title: L("Modellierung und Datenbanken (Kontext Die Welt im Modell)", "Modelling and databases (context The world in a model)"),
               summary: L("Daten und Beziehungen in mehreren Tabellen ablegen, Primär- und Fremdschlüssel, neue Informationen aus vernetzten Daten gewinnen, Grenzen der Modellierung.", "Storing data and relations in several tables, primary and foreign keys, gaining new information from linked data, limits of modelling."),
-              simulations: ["sql-abfragen"],
+              simulations: ["sql-abfragen", "er-modell"],
             },
             {
               code: "ID.2",
@@ -156,7 +156,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "GF4",
@@ -192,7 +192,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Kommunikation in Rechnernetzen", "Advanced course: communication in computer networks"),
           summary: L("Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur.", "Structures of communication systems, basic problems and approaches, layered architecture, services and protocols of the internet, security goals, modern encryption and signing (including the basic principle of RSA), security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing", "schichtenmodell"],
         },
         {
           code: "LF4",

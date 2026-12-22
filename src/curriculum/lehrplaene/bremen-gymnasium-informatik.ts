@@ -35,6 +35,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "1.2",
               title: L("Aufbau und Funktion von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Hardwarekomponenten und ihre Funktionen, Speicherorte und -medien; für das 4-stündige Niveau auch die lokale Infrastruktur zur Datenübertragung.", "Hardware components and their functions, storage places and media; at the 4-hour level also the local infrastructure for data transmission."),
+              simulations: ["netzwerk-adressen"],
             },
             {
               code: "1.3",
@@ -150,7 +151,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q5",
           title: L("Dateien und Datenbanken", "Files and databases"),
           summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "Q6",
@@ -162,7 +163,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q7",
           title: L("Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)", "Technical computer science and distributed systems (can be omitted in the basic course)"),
           summary: L("Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.", "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."),
-          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "Q8",

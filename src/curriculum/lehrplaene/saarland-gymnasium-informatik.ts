@@ -150,7 +150,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.2.1",
               title: L("Algorithmen entwerfen, implementieren und beurteilen", "Designing, implementing and assessing algorithms"),
               summary: L("Variablen, arithmetische, Vergleichs- und Boolesche Operatoren, Variablenbelegungstabellen, Funktionen als Unterprogramme und Modularisierung.", "Variables, arithmetic, comparison and Boolean operators, variable assignment tables, functions as subprograms and modularisation."),
-              simulations: ["pseudocode-werkstatt", "struktogramm"],
+              simulations: ["pseudocode-werkstatt", "aussagenlogik", "struktogramm"],
             },
             {
               code: "8.2.2",
@@ -204,11 +204,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.2",
               title: L("Datenbankentwurf (Datenmodellierung)", "Database design (data modelling)"),
               summary: L("Objekte, Klassen und Attribute, binäre Beziehungen mit Kardinalitäten, ER- oder UML-Diagramm.", "Objects, classes and attributes, binary relations with cardinalities, ER or UML diagram."),
+              simulations: ["er-modell"],
             },
             {
               code: "9.1.3",
               title: L("Relationales Schema", "Relational schema"),
               summary: L("Konzeptuelles in relationales Schema überführen, Primär- und Fremdschlüssel, Redundanz und Aufspaltung in Tabellen.", "Converting a conceptual schema to a relational schema, primary and foreign keys, redundancy and splitting into tables."),
+              simulations: ["er-modell", "normalisierung"],
             },
             {
               code: "9.1.4",

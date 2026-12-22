@@ -92,6 +92,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.3.2",
           title: L("Wahlpflichtthema Technische Informatik (7/8)", "Elective topic technical computer science (7/8)"),
           summary: L("Hardwarekomponenten mit technischen Parametern beschreiben, Hard- und Software einteilen, Softwarelizenzen, Zusammenwirken der Komponenten, Konfiguration eines Systems, Aufbau lokaler Netzwerke.", "Describing hardware components by technical parameters, classifying hardware and software, software licences, interplay of system components, configuring a system, structure of local networks."),
+          simulations: ["netzwerk-adressen"],
         },
         {
           code: "W7.3.3",
@@ -195,7 +196,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.4",
           title: L("Angewandte Informatik", "Applied computer science"),
           summary: L("Projektarbeit, Client-Server-Modell, Schichtenmodell, IP-Adresse, Namensauflösung mit DNS, Routing von Datenpaketen, Datenkompression, symmetrische Verschlüsselung (erhöhtes Niveau: auch asymmetrisch), Sicherheit von Verfahren und Angriffe, Datenschutz, Datensicherheit und Urheberrecht, soziale Netzwerke.", "Project work, client-server model, layer model, IP address, name resolution with DNS, routing of data packets, data compression, symmetric encryption (higher level: also asymmetric), security of methods and attacks, data protection, data security and copyright, social networks."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
         },
       ],
     },

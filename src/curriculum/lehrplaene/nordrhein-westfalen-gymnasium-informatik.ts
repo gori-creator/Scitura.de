@@ -204,7 +204,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Qualifikationsphase: Daten und ihre Strukturierung", "Qualification phase: data and their structuring"),
           summary: L("Objektorientierte Entwürfe (Vererbung, Polymorphie, abstrakte Klassen; im Leistungskurs auch Schnittstellen), ein- und mehrdimensionale Felder, Stapel, Schlange, Liste, Baum (Leistungskurs auch Graphen), symmetrische und asymmetrische Verschlüsselung, relationale Datenbanken (ER-Modell, Schema, Schlüssel, 1. bis 3. Normalform).", "Object-oriented designs (inheritance, polymorphism, abstract classes; in the advanced course also interfaces), one- and multi-dimensional arrays, stack, queue, list, tree (advanced course also graphs), symmetric and asymmetric encryption, relational databases (ER model, schema, keys, first to third normal form)."),
-          simulations: ["asymmetrische-verschluesselung", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen"],
+          simulations: ["asymmetrische-verschluesselung", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen", "er-modell", "normalisierung"],
         },
         {
           code: "Q2",
@@ -216,7 +216,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q3",
           title: L("Qualifikationsphase: Formale Sprachen und Automaten", "Qualification phase: formal languages and automata"),
           summary: L("Deterministische und nichtdeterministische endliche Automaten, reguläre Grammatiken, Grenzen regulärer Sprachen, Syntax und Semantik, Datenbanksprache (Abfragen); im Leistungskurs zusätzlich Kellerautomaten, kontextfreie Grammatiken, reguläre Ausdrücke und Netzprotokolle nach dem Client-Server-Modell.", "Deterministic and nondeterministic finite automata, regular grammars, limits of regular languages, syntax and semantics, database language (queries); in the advanced course additionally pushdown automata, context-free grammars, regular expressions and network protocols in the client-server model."),
-          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea", "grammatiken", "kellerautomat"],
+          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea", "grammatiken", "kellerautomat", "schichtenmodell"],
         },
         {
           code: "Q4",

@@ -4702,6 +4702,53 @@ Steckbrief: `docs/informatik/steckbriefe/routing.md`. Ablage `src/assets/sims/ro
 | `navi` | `src/assets/sims/routing/navi.webp` | 512 × 384 | Leitung kappen (neuer Weg); Üben (Art 6) | Navigationsgerät mit Weg und Zielpunkt |
 | `hausnummern` | `src/assets/sims/routing/hausnummern.webp` | 512 × 384 | Adresse und Tabelle; Üben (Art 11) | drei bunte Häuser mit Nummern |
 
+### Adressen im Netz: IP, MAC und Subnetz (netzwerk-adressen)
+
+Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`. Ablage `src/assets/sims/netzwerk-adressen/`. Elf Fotos sind aus anderen Simulationen übernommen (Kopien). Vier neue (Runde 112) sind offen: `drucker.webp`, `klingelschild.webp`, `typenschild.webp`, `telefon.webp`; dort steht die Ersatzgrafik. Leitungen, Bits, Tabellen und Nachrichten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 112.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `laptop` | `src/assets/sims/netzwerk-adressen/laptop.webp` | 512 × 384 | Heimnetz; MAC und Switch; Ping; NAT; Üben | Laptop (aus `internet-weg`) |
+| `handy` | `src/assets/sims/netzwerk-adressen/handy.webp` | 265 × 565 | Heimnetz; NAT; Üben | Handy (aus `laufzeit`) |
+| `drucker` | `src/assets/sims/netzwerk-adressen/drucker.webp` | 512 × 384 | Heimnetz; Ping; Üben | Drucker mit Papier |
+| `fernseher` | `src/assets/sims/netzwerk-adressen/fernseher.webp` | 512 × 384 | Heimnetz; Üben | Fernseher (aus `leistung`) |
+| `router` | `src/assets/sims/netzwerk-adressen/heimrouter.webp` | 512 × 384 | Heimnetz; Ping; NAT | Kasten mit Antenne (aus `internet-weg`) |
+| `switch` | `src/assets/sims/netzwerk-adressen/netzrouter.webp` | 512 × 384 | Heimnetz; Ping; Üben | Kasten mit sechs Buchsen (aus `internet-weg`) |
+| `server` | `src/assets/sims/netzwerk-adressen/server.webp` | 512 × 384 | Ping; NAT; Üben | drei Einschübe (aus `internet-weg`) |
+| `briefkaesten` | `src/assets/sims/netzwerk-adressen/briefkaesten.webp` | 512 × 384 | MAC und Switch; Üben | Anlage mit sechs Kästen (aus `internet-weg`) |
+| `hausnummern` | `src/assets/sims/netzwerk-adressen/hausnummern.webp` | 512 × 384 | IP und Subnetz; Üben | drei Häuser mit Nummern (aus `routing`) |
+| `steckdose` | `src/assets/sims/netzwerk-adressen/steckdosenleiste.webp` | 1024 × 384 | MAC und Switch (Gegenbeispiel); Üben | Leiste mit Steckdosen (aus `stromwirkungen`) |
+| `umschlag` | `src/assets/sims/netzwerk-adressen/briefumschlag.webp` | 512 × 384 | Ping; Üben | Umschlag (aus `internet-weg`) |
+| `telefonbuch` | `src/assets/sims/netzwerk-adressen/telefonbuch.webp` | 512 × 384 | NAT; Üben | aufgeschlagenes Buch (aus `internet-weg`) |
+| `klingelschild` | `src/assets/sims/netzwerk-adressen/klingelschild.webp` | 512 × 384 | Heimnetz; zwei Wohnungen; Üben | Tafel mit drei Klingeln |
+| `typenschild` | `src/assets/sims/netzwerk-adressen/typenschild.webp` | 512 × 384 | ARP; IPv6; Üben | Schild mit Strichcode |
+| `telefon` | `src/assets/sims/netzwerk-adressen/telefon.webp` | 512 × 384 | IP und Subnetz (anderes Netz); Üben | Tischtelefon |
+### Protokolle und Schichtenmodell (schichtenmodell)
+
+Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`. Ablage `src/assets/sims/schichtenmodell/`. Dreizehn Fotos sind aus anderen Simulationen übernommen; sechs neue (Runde 111 Nr. 1–6) und das Titelbild (Nr. 7) fehlen noch, dort steht die Ersatzgrafik bzw. `thumb.svg`. Schichten, Köpfe, Pfeile und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 111.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `umschlag` | `src/assets/sims/schichtenmodell/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 512 × 384 | Verpacken; Üben (Art 1) | Umschlag mit zwei Linien und Marke |
+| `paket` | `src/assets/sims/schichtenmodell/paket.webp` (aus `routing/paket.webp`) | 512 × 384 | TCP gegen UDP (Datei) | Karton mit Klebeband |
+| `matroschka` | `src/assets/sims/schichtenmodell/matroschka.webp` (aus `kellerautomat/matroschka.webp`) | 512 × 384 | Verpacken (Kopf in Kopf); OSI-Vergleich; Üben (Arten 3, 8) | drei Puppen verschiedener Größe |
+| `dosentelefon` | `src/assets/sims/schichtenmodell/dosentelefon.webp` (aus `routing/dosentelefon.webp`) | 512 × 384 | TCP gegen UDP (Videoanruf) | zwei Dosen mit Schnur |
+| `laptop` | `src/assets/sims/schichtenmodell/laptop.webp` (aus `internet-weg/laptop.webp`) | 512 × 384 | Verpacken (Sender) | Laptop |
+| `server` | `src/assets/sims/schichtenmodell/server.webp` (aus `internet-weg/server.webp`) | 512 × 384 | Verpacken (Empfänger) | drei Einschübe |
+| `router` | `src/assets/sims/schichtenmodell/netzrouter.webp` (aus `internet-weg/netzrouter.webp`) | 512 × 384 | Verpacken (Router); Üben (Art 7) | Kasten mit Antennen und Lämpchen |
+| `briefkaesten` | `src/assets/sims/schichtenmodell/briefkaesten.webp` (aus `internet-weg/briefkaesten.webp`) | 512 × 384 | Kopffelder zuordnen | Anlage mit sechs Fächern |
+| `hausnummern` | `src/assets/sims/schichtenmodell/hausnummern.webp` (aus `routing/hausnummern.webp`) | 512 × 384 | Üben (Art 4) | drei Häuser mit Nummern |
+| `puzzle` | `src/assets/sims/schichtenmodell/puzzle.webp` (aus `routing/puzzle.webp`) | 512 × 384 | Reserve für Lernmaterial und Üben | vier Puzzleteile |
+| `stoppuhr` | `src/assets/sims/schichtenmodell/stoppuhr.webp` (aus `internet-weg/stoppuhr.webp`) | 512 × 384 | TCP (Zeitablauf); Üben (Art 12) | Stoppuhr ohne Zahlen |
+| `sortierfach` | `src/assets/sims/schichtenmodell/sortierfaecher.webp` (aus `routing/sortierfaecher.webp`) | 512 × 384 | Üben (Art 2) | Regal mit neun Fächern |
+| `telefonbuch` | `src/assets/sims/schichtenmodell/telefonbuch.webp` (aus `internet-weg/telefonbuch.webp`) | 512 × 384 | TCP gegen UDP (DNS) | aufgeschlagenes Buch |
+| `lieferwagen` | `src/assets/sims/schichtenmodell/lieferwagen.webp` | 512 × 384 | Overhead; Üben (Art 11) | Kastenwagen mit Paket |
+| `einschreiben` | `src/assets/sims/schichtenmodell/einschreiben.webp` | 512 × 384 | TCP (Bestätigung); Üben (Art 5) | Umschlag mit Rückschein |
+| `postkarte` | `src/assets/sims/schichtenmodell/postkarte.webp` | 512 × 384 | Üben (Art 6) | Postkarte mit Marke und Zeilen |
+| `megafon` | `src/assets/sims/schichtenmodell/megafon.webp` | 512 × 384 | TCP gegen UDP (Spiel) | Megafon mit Schallbögen |
+| `headset` | `src/assets/sims/schichtenmodell/headset.webp` | 512 × 384 | Aufgaben der Schichten | Kopfhörer mit Mikrofon |
+| `briefwaage` | `src/assets/sims/schichtenmodell/briefwaage.webp` | 512 × 384 | Overhead; Üben (Arten 9, 10) | Waage mit Umschlag |
+
 ### Datenbanken abfragen mit SQL (sql-abfragen)
 
 Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md`. Ablage `src/assets/sims/sql-abfragen/`. Zehn Fotos, noch nicht geliefert (Runde 33 Nr. 1–10); Titelbild Runde 33 Nr. 11, bis dahin `thumb.svg`. Tabellen, SQL-Text, Verbindungslinien und Operatorbäume sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 33.
@@ -5299,6 +5346,52 @@ Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`. Ablage `src/assets
 | `elektroauto` | `src/assets/sims/objekte-klassen/elektroauto.webp` | 384 × 384 | Vererbung (Fahrzeuge); Üben | gezeichnetes Auto an der Ladesäule |
 | `fernbedienung` | `src/assets/sims/objekte-klassen/fernbedienung.webp` | 384 × 384 | Üben | gezeichnete Fernbedienung |
 
+### ER-Modell und relationales Schema (er-modell)
+
+Steckbrief: `docs/informatik/steckbriefe/er-modell.md`. Ablage `src/assets/sims/er-modell/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 54 Nr. 1–5); Titelbild Runde 54 Nr. 6, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 54.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `klassenzimmer` | `src/assets/sims/er-modell/klassenzimmer.webp` (aus `luft/luft-klassenzimmer.webp`) | 384 × 384 | Beispiel Schule; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `fussball` | `src/assets/sims/er-modell/fussball.webp` (aus `diagramme/fussball.webp`) | 384 × 384 | Beispiel Sportverein; Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/er-modell/buecherregal.webp` (aus `listen/buecherregal.webp`) | 384 × 384 | Beispiel Bibliothek; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/er-modell/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/er-modell/ausweis.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 384 × 384 | Kardinalitäten (Person und Ausweis); Üben | gezeichnetes Motiv |
+| `schluesselbund` | `src/assets/sims/er-modell/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | 384 × 384 | Üben (Primär- und Fremdschlüssel) | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/er-modell/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/er-modell/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/er-modell/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/er-modell/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `otter` | `src/assets/sims/er-modell/otter.webp` | 384 × 384 | Beispiel Zoo; Kardinalitäten; Üben | gezeichneter Otter am Wasser |
+| `wohnhaus` | `src/assets/sims/er-modell/wohnhaus.webp` | 384 × 384 | Kardinalitäten (Haus und Wohnung) | gezeichnetes Haus mit sechs Fenstern |
+| `aktenordner` | `src/assets/sims/er-modell/aktenordner.webp` | 384 × 384 | Üben (Zahl der Tabellen) | vier gezeichnete Ordner |
+| `formen` | `src/assets/sims/er-modell/formen.webp` | 384 × 384 | Üben (Zeichen im Diagramm) | gezeichnete Rechtecke, Raute und Ellipsen mit Linien |
+| `faden` | `src/assets/sims/er-modell/faden.webp` | 384 × 384 | Üben (Verbindungen) | gezeichnete Pinnwand mit Fäden |
+
+### Redundanz, Anomalien und Normalformen (normalisierung)
+
+Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/sims/normalisierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 55 Nr. 1–7); Titelbild Runde 55 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 55.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `roboter` | `src/assets/sims/normalisierung/roboter.webp` (aus `halteproblem/lernroboter.webp`) | 384 × 384 | Beispiel Kurse; Üben | gezeichnetes Motiv |
+| `kassenbon` | `src/assets/sims/normalisierung/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `filzstifte` | `src/assets/sims/normalisierung/filzstifte.webp` (aus `chromatografie/filzstifte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/normalisierung/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Verbund; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/normalisierung/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/normalisierung/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Zerlegen (3. Normalform); Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/normalisierung/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `radiergummi` | `src/assets/sims/normalisierung/radiergummi.webp` (aus `stapel-schlange/radiergummi.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schere` | `src/assets/sims/normalisierung/schere.webp` (aus `magnete/schere.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/normalisierung/notizblock.webp` (aus `pseudocode-werkstatt/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schulhefte` | `src/assets/sims/normalisierung/schulhefte.webp` | 384 × 384 | Beispiel Schulladen; Üben | gezeichneter Stapel mit vier Heften |
+| `staffelstaebe` | `src/assets/sims/normalisierung/staffelstaebe.webp` | 384 × 384 | Beispiel Sportfest; Üben | vier gezeichnete Stäbe |
+| `schachbrett` | `src/assets/sims/normalisierung/schachbrett.webp` | 384 × 384 | Üben | gezeichnetes Brett mit zwei Figuren |
+| `umzugskartons` | `src/assets/sims/normalisierung/umzugskartons.webp` | 384 × 384 | Üben (Änderungsanomalie: Umzug ins neue Büro) | drei gezeichnete Kartons |
+| `aktenvernichter` | `src/assets/sims/normalisierung/aktenvernichter.webp` | 384 × 384 | Üben (Löschanomalie) | gezeichnetes Gerät mit Papierstreifen |
+| `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
+| `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
@@ -5320,6 +5413,31 @@ Datei `src/assets/og/mathematik.jpg`, 1200 × 630, deckend.
 Datei `src/assets/og/physik.jpg`, 1200 × 630, deckend.
 
 > Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four physics objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a white light ray into a small rainbow fan, a bar magnet with neat curved field lines and a small compass, and a simple circuit with a battery and a light bulb, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### Aussagenlogik und Wahrheitstafeln (aussagenlogik)
+
+Steckbrief: `docs/informatik/steckbriefe/aussagenlogik.md`. Ablage `src/assets/sims/aussagenlogik/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 110 Nr. 1–6); Titelbild Runde 110 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 110.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `schluessel` | `src/assets/sims/aussagenlogik/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie dort | Tür mit zwei Schlössern | gezeichnete Schlüssel |
+| `alarm` | `src/assets/sims/aussagenlogik/alarmanlage.webp` (aus `logikgatter/alarmanlage.webp`) | wie dort | Alarmanlage | gezeichnete Sirene |
+| `thermometer` | `src/assets/sims/aussagenlogik/thermometer.webp` (aus `gasgesetze/thermometer.webp`) | wie dort | Bedingung „Heizung“ | gezeichnetes Thermometer |
+| `lupe` | `src/assets/sims/aussagenlogik/lupe.webp` (aus `farben/lupe.webp`) | wie dort | Bedingung „x > 3 or 5“, Üben | gezeichnete Lupe |
+| `waage` | `src/assets/sims/aussagenlogik/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | wie dort | Kurzschluss, Vereinfachen | gezeichnete Waage |
+| `kartei` | `src/assets/sims/aussagenlogik/karteikasten.webp` (aus `halteproblem/karteikasten.webp`) | wie dort | Schleife, Üben | gezeichneter Karteikasten |
+| `aufzug` | `src/assets/sims/aussagenlogik/aufzugtasten.webp` (aus `endliche-automaten/aufzugtasten.webp`) | wie dort | Szene „Aufzug“ | gezeichnete Tastenleiste |
+| `drehkreuz` | `src/assets/sims/aussagenlogik/drehkreuz.webp` (aus `endliche-automaten/drehkreuz.webp`) | wie dort | Umformen, Üben | gezeichnetes Drehkreuz |
+| `klemmbrett` | `src/assets/sims/aussagenlogik/klemmbrett.webp` (aus `grammatiken/klemmbrett.webp`) | wie dort | Tafel (Fehlermeldung), Üben | gezeichnetes Klemmbrett |
+| `steckbrett` | `src/assets/sims/aussagenlogik/steckbrett.webp` (aus `logikgatter/steckbrett.webp`) | wie dort | Wahrheitstafel, Üben | gezeichnetes Steckbrett |
+| `klingel` | `src/assets/sims/aussagenlogik/klingel.webp` (aus `einfacher-stromkreis/klingel.webp`) | wie dort | Üben | gezeichnete Klingel |
+| `presse` | `src/assets/sims/aussagenlogik/zweihandpresse.webp` (aus `logikgatter/zweihandpresse.webp`) | wie dort | KV-Diagramm, Üben | gezeichnete Presse |
+| `schirm` | `src/assets/sims/aussagenlogik/regenschirm.webp` | 512 × 384 | Szene „Regenschirm“ | gezeichneter Schirm |
+| `latte` | `src/assets/sims/aussagenlogik/messlatte.webp` | 512 × 384 | Szene und Bedingung „Achterbahn“ | gezeichnete Messlatte mit Zeiger |
+| `ampel` | `src/assets/sims/aussagenlogik/ampel.webp` | 512 × 384 | Szene „Fußgängerampel“, Rangfolge, Üben | gezeichnete Fußgängerampel |
+| `suppe` | `src/assets/sims/aussagenlogik/eis-und-kuchen.webp` | 512 × 384 | Szene „Nachtisch“, Üben | gezeichnetes Eis und Kuchenstück |
+| `fahrrad` | `src/assets/sims/aussagenlogik/fahrradlicht.webp` | 512 × 384 | Szene „Fahrradlicht“ | gezeichnetes Fahrrad mit Lampe |
+| `spuelmaschine` | `src/assets/sims/aussagenlogik/spuelmaschine.webp` | 512 × 384 | Szene „Spülmaschine“, Üben | gezeichnete Spülmaschine |
 
 ### `lehrkraefte.jpg` – Infoseite „Für Lehrkräfte“
 

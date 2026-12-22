@@ -54,7 +54,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.1",
               title: L("Aufbau und Dienste des Internets", "Structure and services of the internet"),
               summary: L("Lokale und globale Netze, Client und Webserver, Netzwerkdienste und -protokolle, Funktionsweise eines Browsers, Aufbau einer URL.", "Local and global networks, client and web server, network services and protocols, how a browser works, structure of a URL."),
-              simulations: ["internet-weg"],
+              simulations: ["internet-weg", "netzwerk-adressen", "schichtenmodell"],
             },
             {
               code: "T2.2",
@@ -97,7 +97,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T4",
           title: L("Grundlagen Datenbanken", "Database fundamentals"),
           summary: L("Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten.", "Databases in everyday life, table versus database, redundancy and inconsistency, entity-relationship diagram, table structure, database with several tables, editing records, simple queries (selection, projection), personal data."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "T5",
@@ -116,7 +116,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.1",
           title: L("Internetprotokolle", "Internet protocols"),
           summary: L("Rechnernetze als Vorstufe des Internets (Aufbau, Komponenten), IP-Adresse, Domain Name System, TCP/IP-Referenzmodell, Client-Server-Architektur mit Dienst, Protokoll und Sicherheitsaspekten; Protokollanalyse z. B. an POP3 oder SMTP.", "Computer networks as a first step to the internet (structure, components), IP address, Domain Name System, TCP/IP reference model, client-server architecture with service, protocol and security aspects; protocol analysis e.g. of POP3 or SMTP."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "E.2",
@@ -182,6 +182,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.1",
           title: L("Q2 ER- und Relationenmodell", "Q2 ER and relational model"),
           summary: L("ER-Modell (Entität, Attribut, Beziehungstyp, Kardinalität, Optionalität, schwacher Entitätstyp), Relationenmodell (Schlüssel, Schema, Tabellen); erhöhtes Niveau: rekursive und ternäre Beziehungen, Anomalien und Normalformen 1 bis 3.", "ER model (entity, attribute, relationship type, cardinality, optionality, weak entity type), relational model (keys, schema, tables); advanced level: recursive and ternary relationships, anomalies and normal forms 1 to 3."),
+          simulations: ["er-modell", "normalisierung"],
         },
         {
           code: "Q2.2",
@@ -246,7 +247,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
           summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
-          simulations: ["logikgatter", "addierer", "flipflop", "binaer-rechnen"],
+          simulations: ["logikgatter", "addierer", "flipflop", "aussagenlogik", "binaer-rechnen"],
         },
         {
           code: "Q4.2",
