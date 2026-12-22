@@ -127,6 +127,6 @@ export function drawNear(v: View, r: Rect, s: NearView): void {
     { label: v.tr('left'), value: String(s.cities.length - path.length) },
   ]);
   list({ x, y: 94, w, h: 72 });
-  codeBox(v, { x, y: 172, w, maxH: 176 }, codeIn(NEAREST, v.lang).replace(/ {4}/g, '  '), 0, '', false);
+  codeBox(v, { x: x - 11, y: 172, w: w + 11, maxH: 176 }, codeIn(NEAREST, v.lang).replace(/ {4}/g, '  '), 0, '', false);
   paragraph(v, v.tr('bRule'), x, 356, w, { size: 13, maxLines: Math.max(1, Math.floor((bottom - 356) / 18)) });
 }

@@ -7,12 +7,12 @@ import type { Matrix } from './tour';
 export const NEAREST = `weg = [start]
 while len(weg) < n:
     d = D[weg[-1]]
-    beste = -1
+    ziel = -1
     for k in range(n):
         if k not in weg:
-            if beste == -1 or d[k] < d[beste]:
-                beste = k
-    weg.append(beste)
+            if ziel == -1 or d[k] < d[ziel]:
+                ziel = k
+    weg.append(ziel)
 print(weg)`;
 /** Greedy für den Rucksack: `folge` ist die Reihenfolge nach der Regel. */
 export const PACK = `frei = platz
@@ -25,7 +25,7 @@ print(rucksack)`;
 
 const WORDS: readonly (readonly [RegExp, string])[] = [
   [/\bweg\b/g, 'path'],
-  [/\bbeste\b/g, 'best'],
+  [/\bziel\b/g, 'best'],
   [/\bfrei\b/g, 'free'],
   [/\bplatz\b/g, 'room'],
   [/\brucksack\b/g, 'bag'],

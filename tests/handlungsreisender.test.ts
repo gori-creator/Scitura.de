@@ -316,7 +316,7 @@ describe('Programme laufen im Interpreter', () => {
         }
   });
   it('englische Fassung enthält keine deutschen Namen', () => {
-    for (const s of [NEAREST, PACK]) expect(codeIn(s, 'en')).not.toMatch(/weg|beste|frei|platz|rucksack|folge|gewicht/);
+    for (const s of [NEAREST, PACK]) expect(codeIn(s, 'en')).not.toMatch(/weg|ziel|frei|platz|rucksack|folge|gewicht/);
   });
 });
 

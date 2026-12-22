@@ -1,5 +1,5 @@
 /** Ansicht „Rucksack“: selbst packen, Greedy-Regeln und bestes Ergebnis. */
-import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { formatNumber, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { paragraph, text, type View } from './common';
 import { bars } from './draw-map';
 import { bestPack, greedy, orderBy, ratio, RULES, sumV, sumW, type Item, type Rule } from './pack';
@@ -54,7 +54,7 @@ export function drawPack(v: View, r: Rect, s: PackView): void {
   const head = (key: string, i: number) => text(v, v.tr(key), cx[i]!, 42, { size: 11.5, align: 'right', color: v.th.muted });
   head(wide ? 'gWeight' : 'kg', 0);
   head(wide ? 'gValue' : 'gPts', 1);
-  head('gRatio', 2);
+  head(wide ? 'gRatio' : 'gRatioS', 2);
   head('gRank', 3);
   const rh = wide ? 51 : 50;
   items.forEach((it, i) => {
@@ -77,7 +77,7 @@ export function drawPack(v: View, r: Rect, s: PackView): void {
     const num = (label: string, k: number, color?: string) => text(v, label, cx[k]!, mid, { size: 13.5, mono: true, align: 'right', base: 'middle', color });
     num(`${it.w}${wide ? ' kg' : ''}`, 0);
     num(String(it.v), 1);
-    num(v.fmt.num(ratio(it), 2), 2);
+    num(formatNumber(ratio(it), v.lang, { decimals: 2, fixed: true }), 2);
     num(String(rank.indexOf(i) + 1), 3, mainColor(v));
     if (!s.hidden) v.hit(`g-${i}`, box, v.tr('gItem', { x: name, w: it.w, p: it.v }));
   });
