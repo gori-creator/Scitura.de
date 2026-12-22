@@ -38,7 +38,7 @@ export const STRINGS = {
     resAccept: 'akzeptiert',
     resReject: 'nicht akzeptiert',
     resTape: 'Band: {t}',
-    resLimit: 'angehalten nach {k} Schritten',
+    resLimit: 'Angehalten nach {k} Schritten',
     sampleMore: 'Tippe einen Zustand an, um seine Zeile zu sehen.',
 
     goal: 'Auftrag',
@@ -132,7 +132,7 @@ export const STRINGS = {
     resAccept: 'accepted',
     resReject: 'not accepted',
     resTape: 'Tape: {t}',
-    resLimit: 'stopped after {k} steps',
+    resLimit: 'Stopped after {k} steps',
     sampleMore: 'Tap a state to see its row.',
 
     goal: 'Task',

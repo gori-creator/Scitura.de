@@ -19,6 +19,8 @@ export interface QuizState {
 
 /** Kachel bei Aufgaben ohne Tabelle. */
 const TASK_TILE: Partial<Record<number, ImageKey>> = { 6: 'werkbank', 11: 'uhr', 12: 'lupe' };
+/** Kachel im freien Platz bei Aufgaben mit Tabelle (verrät nichts über die Lösung). */
+const EXTRA_TILES: readonly ImageKey[] = ['rolle', 'stift', 'lupe', 'werkbank', 'uhr'];
 
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const pad = 8;
@@ -40,6 +42,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   y += 26;
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
   const m = task.machine;
+  const extra = EXTRA_TILES[task.kind % EXTRA_TILES.length]!;
 
   let w = full;
   let qx = x;
@@ -53,6 +56,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       }
       const rowH = Math.max(22, Math.min(32, (c.y + c.h - 16 - gy - 22) / m.rules.length));
       drawTable(v, x, gy, gw, m, { rowH });
+      gy += tableHeight(m, rowH) + 14;
+      const free = c.y + c.h - 14 - gy;
+      if (free >= 90) drawTile(v, { x, y: gy, w: Math.min(gw, 340), h: Math.min(free, 230) }, extra);
       qx = x + gw + 18;
       w = full - gw - 18;
     } else {
@@ -111,7 +117,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     }
   }
 
-  if (!s.verdict) return;
+  if (!s.verdict) {
+    const free = c.y + c.h - 14 - y;
+    if (m && !wide && free >= 90) drawTile(v, { x, y: c.y + c.h - 14 - Math.min(free - 6, 170), w: full, h: Math.min(free - 6, 170) }, extra);
+    return;
+  }
   const col = s.verdict === 'ok' ? v.th.series[2]! : s.verdict === 'wrong' ? v.th.series[1]! : v.th.muted;
   const mark = s.verdict === 'ok' ? '✓ ' : s.verdict === 'wrong' ? '✗ ' : '';
   y += paragraph(v, mark + v.tr(s.verdict === 'ok' ? 'qOk' : s.verdict === 'wrong' ? 'qNo' : 'qInvalid'), qx, y, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 2;

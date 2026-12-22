@@ -360,7 +360,7 @@ describe('Eigene Maschine', () => {
     const r = simulate(exampleById('inc').machine, '1011', 100);
     expect(outcome(de, { kind: 'compute' }, r).text).toBe('Band: 1100');
     expect(outcome(de, { kind: 'decide' }, r).text).toBe('akzeptiert');
-    expect(outcome(de, null, simulate(exampleById('pendel').machine, '1', 20)).text).toBe('angehalten nach 20 Schritten');
+    expect(outcome(de, null, simulate(exampleById('pendel').machine, '1', 20)).text).toBe('Angehalten nach 20 Schritten');
     expect(rulesOf(de, exampleById('flip').machine, 0)).toEqual(['□ → □ N q1', '0 → 1 R q0', '1 → 0 R q0']);
     expect(rulesOf(de, exampleById('flip').machine, 1)).toEqual(['keine Regel (Halt)']);
   });
