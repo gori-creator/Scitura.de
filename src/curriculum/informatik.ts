@@ -309,7 +309,21 @@ export const informatik: Subject = {
         ]),
         topic('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [
           // Nr. 5 in docs/INFORMATIK-PLAN.md
-          planned('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [8, 13]),
+          {
+            id: 'logikgatter',
+            status: 'ready',
+            slug: L('logikgatter-schaltnetze', 'logic-gates-circuits'),
+            title: L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'),
+            summary: L(
+              'UND, ODER, NICHT, XOR, NAND und NOR mit Schaltern und Lampe ausprobieren, eigene Schaltungen bauen und mit der Wahrheitstafel prüfen, aus einer Tafel die Normalform ablesen, mit dem KV-Diagramm vereinfachen und alles nur aus NAND-Gattern nachbauen. Mit Aufgaben.',
+              'Try AND, OR, NOT, XOR, NAND and NOR with switches and a lamp, build your own circuits and check them with the truth table, read the normal form from a table, simplify it with a Karnaugh map and rebuild everything from NAND gates only. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Logikgatter', 'Gatter', 'UND', 'ODER', 'NICHT', 'XOR', 'NAND', 'NOR', 'Schaltnetz', 'Wahrheitstafel', 'Wahrheitstabelle', 'boolesche Algebra', 'De Morgan', 'disjunktive Normalform', 'DNF', 'KV-Diagramm', 'Karnaugh-Veitch', 'Digitaltechnik', 'Aussagenlogik', 'Multiplexer'],
+              ['logic gate', 'AND', 'OR', 'NOT', 'XOR', 'NAND', 'NOR', 'combinational circuit', 'truth table', 'Boolean algebra', 'De Morgan', 'disjunctive normal form', 'DNF', 'Karnaugh map', 'digital electronics', 'propositional logic', 'multiplexer'],
+            ),
+          },
         ]),
         topic('von-neumann', L('Von-Neumann-Rechner', 'Von Neumann computer'), [
           // Nr. 14 in docs/INFORMATIK-PLAN.md

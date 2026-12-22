@@ -9,6 +9,7 @@
  * - `style`: Rollen (Farbe + Form) und Monospace-Schrift
  * - `lang`: Lehrsprache (Lexer, Parser, Interpreter, Fehlermeldungen, Textausgabe)
  * - `blocks`: Block-Editor (Palette, Ziehen, Einfügemarke, Felder, Tastatur)
+ * - `circuit`: Schaltnetze (Auswertung, Wahrheitstafel, KV-Diagramm, Symbole, Schaltungs-Editor)
  */
 export * from './steps';
 export * from './bits';
@@ -17,3 +18,4 @@ export * from './code-panel';
 export * from './style';
 export * from './lang';
 export * from './blocks';
+export * from './circuit';

@@ -86,7 +86,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S4.3",
           title: L("Technische Realisierung automatisierter Prozesse", "Technical realisation of automated processes"),
           summary: L("Sensoren und Aktoren, Roboter, Steuerungsalgorithmus, einfache Schaltnetze.", "Sensors and actuators, robots, control algorithm, simple switching circuits."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "logikgatter"],
         },
       ],
     },

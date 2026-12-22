@@ -129,7 +129,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.1",
           title: L("Wahlpflichtthema Technische Informatik", "Elective topic technical computer science"),
           summary: L("Software klassifizieren und Lizenzen unterscheiden, Roboter und Automaten, logische Grundbausteine (AND, OR, NOT, XOR, NAND, NOR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.", "Classifying software and distinguishing licences, robots and automata, basic logic blocks (AND, OR, NOT, XOR, NAND, NOR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "logikgatter"],
         },
         {
           code: "W2.5.2",
@@ -176,7 +176,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "logikgatter"],
         },
         {
           code: "Q4.3",

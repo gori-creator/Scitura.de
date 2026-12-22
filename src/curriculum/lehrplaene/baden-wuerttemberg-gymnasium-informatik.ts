@@ -118,6 +118,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.P1",
           title: L("IMP Physik: Elektrodynamik und Informationsverarbeitung", "IMP physics: electrodynamics and information processing"),
           summary: L("Logische Schaltungen mit UND und ODER (zum Beispiel mit Relais), Leitungsvorgänge in Halbleitern, Diode, Transistor als Schalter und Verstärker, Sensoren aus Alltagsgeräten.", "Logic circuits with AND and OR (for example with relays), conduction in semiconductors, diode, transistor as switch and amplifier, sensors in everyday devices."),
+          simulations: ["logikgatter"],
         },
         {
           code: "9.P2",
@@ -153,6 +154,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("IMP Informatik: Schaltnetze, Speicher und Netzwerke", "IMP computer science: circuits, memory and networks"),
           summary: L("Gatter AND, OR, NOT, NAND, NOR, XOR, Schaltnetze und Wahrheitstafeln, Halb- und Volladdierer bis Mehrbitaddierer, bistabile Bauteile (Latch, Flipflop), Subnetze, Routing und Namensauflösung in Simulationsumgebungen.", "Gates AND, OR, NOT, NAND, NOR, XOR, circuits and truth tables, half and full adders up to multi-bit adders, bistable components (latch, flip-flop), subnets, routing and name resolution in simulation environments."),
+          simulations: ["logikgatter"],
         },
         {
           code: "10.3",
@@ -276,6 +278,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
+          simulations: ["logikgatter"],
         },
         {
           code: "LF8",

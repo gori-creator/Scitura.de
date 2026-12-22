@@ -149,6 +149,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP5",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Anwendungsbereiche vernetzter Informatiksysteme, logische Schaltungen mit digitalen Werkzeugen erstellen, simulieren und bewerten, strukturierte Dateiverwaltung.", "Fields of application of networked computer systems, creating, simulating and assessing logic circuits with digital tools, structured file management."),
+          simulations: ["logikgatter"],
         },
         {
           code: "WP6",
