@@ -5272,6 +5272,28 @@ Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`. Ablage `src/assets
 | `elektroauto` | `src/assets/sims/objekte-klassen/elektroauto.webp` | 384 × 384 | Vererbung (Fahrzeuge); Üben | gezeichnetes Auto an der Ladesäule |
 | `fernbedienung` | `src/assets/sims/objekte-klassen/fernbedienung.webp` | 384 × 384 | Üben | gezeichnete Fernbedienung |
 
+### ER-Modell und relationales Schema (er-modell)
+
+Steckbrief: `docs/informatik/steckbriefe/er-modell.md`. Ablage `src/assets/sims/er-modell/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 54 Nr. 1–5); Titelbild Runde 54 Nr. 6, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 54.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `klassenzimmer` | `src/assets/sims/er-modell/klassenzimmer.webp` (aus `luft/luft-klassenzimmer.webp`) | 384 × 384 | Beispiel Schule; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `fussball` | `src/assets/sims/er-modell/fussball.webp` (aus `diagramme/fussball.webp`) | 384 × 384 | Beispiel Sportverein; Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/er-modell/buecherregal.webp` (aus `listen/buecherregal.webp`) | 384 × 384 | Beispiel Bibliothek; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/er-modell/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/er-modell/ausweis.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 384 × 384 | Kardinalitäten (Person und Ausweis); Üben | gezeichnetes Motiv |
+| `schluesselbund` | `src/assets/sims/er-modell/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | 384 × 384 | Üben (Primär- und Fremdschlüssel) | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/er-modell/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/er-modell/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/er-modell/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/er-modell/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `otter` | `src/assets/sims/er-modell/otter.webp` | 384 × 384 | Beispiel Zoo; Kardinalitäten; Üben | gezeichneter Otter am Wasser |
+| `wohnhaus` | `src/assets/sims/er-modell/wohnhaus.webp` | 384 × 384 | Kardinalitäten (Haus und Wohnung) | gezeichnetes Haus mit sechs Fenstern |
+| `aktenordner` | `src/assets/sims/er-modell/aktenordner.webp` | 384 × 384 | Üben (Zahl der Tabellen) | vier gezeichnete Ordner |
+| `formen` | `src/assets/sims/er-modell/formen.webp` | 384 × 384 | Üben (Zeichen im Diagramm) | gezeichnete Rechtecke, Raute und Ellipsen mit Linien |
+| `faden` | `src/assets/sims/er-modell/faden.webp` | 384 × 384 | Üben (Verbindungen) | gezeichnete Pinnwand mit Fäden |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

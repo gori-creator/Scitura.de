@@ -215,7 +215,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF3",
           title: L("Basisfach: Relationale Datenbanksysteme", "Basic course: relational database systems"),
           summary: L("Komponenten eines Datenbanksystems, relationales Modell, Schlüssel, ER- oder Klassendiagramm modellieren, dritte Normalform, SQL-Abfragen mit Projektion, Selektion und Verbund, Einfügen, Ändern, Löschen.", "Components of a database system, relational model, keys, modelling with ER or class diagrams, third normal form, SQL queries with projection, selection and join, inserting, updating, deleting."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "BF4",
@@ -275,7 +275,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Relationale Datenbanksysteme", "Advanced course: relational database systems"),
           summary: L("Wie im Basisfach, zusätzlich Aggregatfunktionen und Gruppierung in SQL-Abfragen sowie ER-Diagramm und UML-Klassendiagramm zur Modellierung.", "As in the basic course, in addition aggregate functions and grouping in SQL queries as well as ER and UML class diagrams for modelling."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "LF4",

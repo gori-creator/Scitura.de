@@ -818,7 +818,21 @@ export const informatik: Subject = {
         ]),
         topic('er-modell', L('ER-Modell', 'ER model'), [
           // Nr. 29 in docs/INFORMATIK-PLAN.md
-          planned('er-modell', L('ER-Modell und relationales Schema', 'ER model and relational schema'), [9, 13]),
+          {
+            id: 'er-modell',
+            status: 'ready',
+            slug: L('er-modell', 'er-model'),
+            title: L('ER-Modell und relationales Schema', 'ER model and relational schema'),
+            summary: L(
+              'In einem kurzen Text Entitätstypen, Attribute und Beziehungen finden, während das ER-Diagramm mitwächst. Kardinalitäten an verbundenen Datensätzen ausprobieren und das Diagramm Schritt für Schritt in Tabellen mit Primär- und Fremdschlüsseln überführen. Mit Aufgaben auf zwei Niveaus.',
+              'Find entity types, attributes and relationships in a short text while the ER diagram grows. Try out cardinalities with linked records and turn the diagram step by step into tables with primary and foreign keys. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['ER-Modell', 'ER-Diagramm', 'Entity-Relationship', 'Entität', 'Entitätstyp', 'Attribut', 'Beziehung', 'Kardinalität', '1:n', 'n:m', 'Primärschlüssel', 'Fremdschlüssel', 'relationales Schema', 'Datenbankentwurf', 'Zwischentabelle', 'Chen-Notation'],
+              ['ER model', 'ER diagram', 'entity relationship', 'entity', 'entity type', 'attribute', 'relationship', 'cardinality', '1:n', 'n:m', 'primary key', 'foreign key', 'relational schema', 'database design', 'junction table', 'Chen notation'],
+            ),
+          },
         ]),
         topic('normalisierung', L('Normalisierung', 'Normalisation'), [
           // Nr. 30 in docs/INFORMATIK-PLAN.md
