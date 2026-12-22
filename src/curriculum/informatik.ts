@@ -306,7 +306,7 @@ export const informatik: Subject = {
               'Freundschaften, „folgt“ und Straßen als Graph zeichnen und als Matrix und Liste speichern. Breitensuche mit Schlange und Tiefensuche mit Stapel selbst ausführen, minimale Spannbäume mit Kruskal und Prim finden, Eulerwege beurteilen. Mit Aufgaben auf zwei Niveaus.',
               'Draw friendships, “follows” and roads as a graph and store it as a matrix and a list. Carry out breadth-first search with a queue and depth-first search with a stack, find minimum spanning trees with Kruskal and Prim, judge Euler paths. With tasks on two levels.',
             ),
-            grades: [9, 13],
+            grades: [8, 13],
             keywords: L(
               ['Graph', 'Knoten', 'Kante', 'Adjazenzmatrix', 'Adjazenzliste', 'gerichtet', 'gewichtet', 'Breitensuche', 'Tiefensuche', 'BFS', 'DFS', 'Backtracking', 'Spannbaum', 'Kruskal', 'Prim', 'Greedy', 'Eulerweg', 'Hamiltonweg', 'Haus vom Nikolaus', 'Königsberger Brückenproblem'],
               ['graph', 'node', 'vertex', 'edge', 'adjacency matrix', 'adjacency list', 'directed', 'weighted', 'breadth-first search', 'depth-first search', 'BFS', 'DFS', 'backtracking', 'spanning tree', 'Kruskal', 'Prim', 'greedy', 'Euler path', 'Hamiltonian path', 'bridges of Königsberg'],
