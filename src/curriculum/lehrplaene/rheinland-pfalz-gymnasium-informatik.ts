@@ -98,7 +98,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ISN.2",
               title: L("Rechnen und Speichern mit Logikgattern", "Computing and storing with logic gates"),
               summary: L("Grundverständnis der technischen Funktionsweise: Logikgatter (NOT, AND, OR, XOR), einfache Rechen- und Speicherschaltungen.", "Basic understanding of the technology: logic gates (NOT, AND, OR, XOR), simple arithmetic and memory circuits."),
-              simulations: ["logikgatter"],
+              simulations: ["logikgatter", "addierer"],
             },
             {
               code: "ISN.3",
@@ -150,7 +150,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF2",
           title: L("Grundfach: Aufbau und Funktionsweise eines Rechners", "Basic course: structure and operation of a computer"),
           summary: L("Assembler und Maschinensprache (Registermaschine als Modellrechner), Übersetzung und Interpretation, Komponenten eines Rechners (Von-Neumann-Architektur, Buskonzept), logische Grundlagen, Schaltnetze und Schaltwerke.", "Assembler and machine language (register machine as a model computer), translation and interpretation, components of a computer (von Neumann architecture, bus concept), logic basics, combinational and sequential circuits."),
-          simulations: ["logikgatter", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "von-neumann-rechner"],
         },
         {
           code: "GF3",

@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 102 · Informatik: Bilder für `addierer` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r102-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Wahrheitstafeln, die Addiererkette und das Zeitdiagramm zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/addierer.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `steckbrett.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 2 | `rechenrahmen.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 3 | `addiererbaustein.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 4 | `zaehlwerk.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 5 | `rechenheft.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 6 | `prozessor.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 7 | `dominosteine.webp` | 384 × 384 | transparent | addierer | hoch | offen |
+| 8 | `stoppuhr.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 9 | `taschenrechner.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+| 10 | `rechenmaschine.webp` | 384 × 384 | transparent | addierer | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | Halbaddierer; Üben (Halbaddierer) | gezeichnetes Steckbrett mit Baustein und Lämpchen | Halbaddierer zum Nachbauen. |
+| 2 | Halbaddierer; Üben (Wert) | gezeichneter Rechenrahmen | Ein voller Stab wird in den nächsten übertragen. |
+| 3 | Volladdierer; Üben (Volladdierer, Gatterzahl) | gezeichneter Baustein mit 16 Beinchen | Echte Volladdierer gibt es als Baustein. |
+| 4 | Addierwerk (4 Bit) | gezeichnetes Zählwerk mit vier Walzen | Jedes Rad stößt beim Überlauf das nächste an. |
+| 5 | Üben (schriftlich addieren) | gezeichnete Heftseite mit Kästchen | Schriftliche Addition als Vorbild. |
+| 6 | Addierwerk (8 Bit) | gezeichneter Prozessor mit Anschlüssen | Addierwerke stecken in jedem Prozessor. |
+| 7 | Laufzeit; Üben (Zeiten) | gezeichnete kippende Dominosteine | Der Übertrag läuft wie eine Kettenreaktion. |
+| 8 | Laufzeit; Üben (längster Weg) | gezeichnete Stoppuhr | Laufzeit kostet Zeit. |
+| 9 | Üben (Summe) | gezeichneter Taschenrechner | Rechner addieren mit genau solchen Schaltungen. |
+| 10 | Üben (Übertrag, Formeln) | gezeichnete Zahnräder mit Kurbel | Schon mechanische Rechner mussten Überträge weiterreichen. |
+
+### Prompts
+
+1. > A small solderless electronics breadboard with two tiny push switches, two small round LEDs and one black chip, connected by a few short coloured jumper wires, seen from above at a slight angle
+2. > A wooden counting frame abacus with three horizontal rods and coloured beads pushed partly to the left, front view
+3. > A black integrated circuit chip with sixteen silver pins in two rows, a small half-round notch on one short side, completely blank top, seen from above at a slight angle
+4. > A mechanical drum counter with four white blank number wheels side by side in a metal frame, the rightmost wheel caught halfway between two positions, completely blank wheels, front view
+5. > An open squared-paper school exercise book with a yellow pencil lying across it, pages with only a few short unreadable pencil strokes and one ruled horizontal line, seen from a raised angle
+6. > A computer processor chip with a square silver heat spreader on a green circuit substrate, seen from above at a slight angle, completely blank surface
+7. > A row of seven black domino tiles standing on a light wooden board, the leftmost ones already toppling into each other like a chain reaction and the rightmost still upright, side view
+8. > A classic silver mechanical stopwatch with a blank white dial with tick marks only, front view
+9. > A simple grey pocket calculator with a blank display and blank keys, seen from above at a slight angle
+10. > An old brass mechanical calculating machine with visible interlocking gears and a small side crank, no dials with digits, seen from a raised angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `addierer` | three identical rounded translucent glass blocks in a row, connected by one glowing cable that passes a bright spark from the right block to the left one, two small lit marbles above each block and one below | offen |
+
 ## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.

@@ -373,7 +373,21 @@ export const informatik: Subject = {
         ]),
         topic('addierer', L('Addierer', 'Adders'), [
           // Nr. 38 in docs/INFORMATIK-PLAN.md
-          planned('addierer', L('Halb- und Volladdierer', 'Half and full adders'), [9, 13]),
+          {
+            id: 'addierer',
+            status: 'ready',
+            slug: L('halbaddierer-volladdierer', 'half-and-full-adder'),
+            title: L('Halb- und Volladdierer', 'Half and full adders'),
+            summary: L(
+              'Vom Halbaddierer aus XOR und UND über den Volladdierer zum Addierwerk mit 4 oder 8 Bit: den Übertrag Stelle für Stelle durchlaufen sehen, mit der schriftlichen Addition vergleichen, Überlauf erkennen und die Laufzeit in Gatterstufen zählen. Mit Aufgaben.',
+              'From the half adder made of XOR and AND to the full adder and a 4 or 8 bit adder: watch the carry ripple position by position, compare with written addition, spot overflow and count the delay in gate levels. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Addierer', 'Halbaddierer', 'Volladdierer', 'Addierwerk', 'Ripple-Carry', 'Übertrag', 'Überlauf', 'Binäraddition', 'Rechenwerk', 'ALU', 'Gatterlaufzeit', 'XOR', 'UND', 'Digitaltechnik', 'Carry-Lookahead'],
+              ['adder', 'half adder', 'full adder', 'ripple carry adder', 'carry', 'overflow', 'binary addition', 'arithmetic logic unit', 'ALU', 'gate delay', 'XOR', 'AND', 'digital electronics', 'carry lookahead'],
+            ),
+          },
         ]),
         topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
           // Nr. 39 in docs/INFORMATIK-PLAN.md

@@ -4693,6 +4693,23 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
 | `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
 
+### Halb- und Volladdierer (addierer)
+
+Steckbrief: `docs/informatik/steckbriefe/addierer.md`. Ablage `src/assets/sims/addierer/`. Zehn Fotos, noch nicht geliefert (Runde 102 Nr. 1–10); Titelbild Runde 102 Nr. 11, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Kette und Zeitdiagramm sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 102.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `brett` | `src/assets/sims/addierer/steckbrett.webp` | 384 × 384 | Halbaddierer; Üben (Halbaddierer) | gezeichnetes Steckbrett mit Baustein und Lämpchen |
+| `abakus` | `src/assets/sims/addierer/rechenrahmen.webp` | 384 × 384 | Halbaddierer; Üben (Wert) | gezeichneter Rechenrahmen |
+| `baustein` | `src/assets/sims/addierer/addiererbaustein.webp` | 384 × 384 | Volladdierer; Üben (Volladdierer, Gatterzahl) | gezeichneter Baustein mit 16 Beinchen |
+| `zaehlwerk` | `src/assets/sims/addierer/zaehlwerk.webp` | 384 × 384 | Addierwerk (4 Bit) | gezeichnetes Zählwerk mit vier Walzen |
+| `heft` | `src/assets/sims/addierer/rechenheft.webp` | 384 × 384 | Üben (schriftlich addieren) | gezeichnete Heftseite mit Kästchen |
+| `prozessor` | `src/assets/sims/addierer/prozessor.webp` | 384 × 384 | Addierwerk (8 Bit) | gezeichneter Prozessor mit Anschlüssen |
+| `domino` | `src/assets/sims/addierer/dominosteine.webp` | 384 × 384 | Laufzeit; Üben (Zeiten) | gezeichnete kippende Dominosteine |
+| `uhr` | `src/assets/sims/addierer/stoppuhr.webp` | 384 × 384 | Laufzeit; Üben (längster Weg) | gezeichnete Stoppuhr |
+| `rechner` | `src/assets/sims/addierer/taschenrechner.webp` | 384 × 384 | Üben (Summe) | gezeichneter Taschenrechner |
+| `maschine` | `src/assets/sims/addierer/rechenmaschine.webp` | 384 × 384 | Üben (Übertrag, Formeln) | gezeichnete Zahnräder mit Kurbel |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
