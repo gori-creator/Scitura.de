@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import { drawBeaker, drawBurette, drawLabBench, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawBeaker, drawBurette, drawLabBench, elementBySymbol, labelColorOn, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { SurfacePointer } from '../../../sim-core/surface';
 import {
   atomRadius,
@@ -635,7 +635,7 @@ export default defineSimulation({
             g.stroke();
           }
           g.restore();
-          const txtCol = f !== null && f > 0.55 ? (t.dark ? t.text : '#ffffff') : t.text;
+          const txtCol = f === null ? t.text : labelColorOn(fill, t);
           label(s, x + cw / 2, y + chH * 0.46, { align: 'center', size: Math.min(15, chH * 0.36), color: txtCol, weight: 800 });
           const e = en(s);
           label(e === null ? '–' : fmt2(e), x + cw / 2, y + chH * 0.82, { align: 'center', size: Math.max(11, Math.min(12, chH * 0.27)), color: txtCol, weight: 500 });
@@ -762,7 +762,7 @@ export default defineSimulation({
           const B = project(end, v);
           // seitlich versetzt, solange die Pfeile noch an der Bindung liegen
           const nrm = unit2(-(B.y - A.y), B.x - A.x);
-          const off = (1 - e) * (o.small ? 10 : 15);
+          const off = (1 - e) * (o.small ? 14 : 19);
           drawDipoleArrow(g, A.x + nrm.x * off, A.y + nrm.y * off, B.x + nrm.x * off, B.y + nrm.y * off, withAlpha(arrowCol(), 0.95), o.small ? 2.2 : 3);
         });
       }
@@ -936,7 +936,7 @@ export default defineSimulation({
       for (let y = tipY + 2; y <= endY; y += 4) pts.push({ x: jetX + jetOffset(y - tipY, rodY - tipY, max), y });
       const landX = pts[pts.length - 1]!.x;
       drawBeaker(g, { x: Math.max(jetX + 6, landX - 4), y: beakerY, h: beakerH, theme: t, level: 0.35, liquid: liquidColor(t, l.dipole > 0 ? 0 : 3), marks: false });
-      drawJet(g, pts, liquidColor(t, l.dipole > 0 ? 0 : 3), 3.2, time);
+      drawJet(g, pts, liquidColor(t, l.dipole > 0 ? 0 : 3), 3.2, time, t);
       // Stab von rechts
       drawRod(g, rodX, rodY - 9, stage.x + stage.w - rodX - 4, 18, ch, {
         theme: t,
@@ -964,7 +964,7 @@ export default defineSimulation({
       label(
         rodName,
         Math.min(rodX + 6, stage.x + stage.w - 6 - rodNameW),
-        rodY - 16,
+        rodY - 21,
         {
           size: 12,
           color: t.text,

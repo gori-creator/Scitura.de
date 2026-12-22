@@ -112,7 +112,7 @@ function drawDiagram(v: View, c: Rect, s: EnergyState): void {
     g.fill();
     g.restore();
     tops[id] = { x: ax, y: yl };
-    if (s.numbers || s.simple) label(v, `${v.fmt.num(h.dH, 0)}`, ax + 5, (yl + y0) / 2, { size: 11.5, color: col, weight: 600, halo: true });
+    if (s.numbers || s.simple) label(v, `${v.fmt.num(h.dH, 0)}`, ax + 10, (yl + y0) / 2, { size: 11.5, color: col, weight: 600, halo: true });
     // kleine Formel über dem Niveau
     const rr = Math.min(cw * 0.2, 18);
     drawRing(v, ax, yl - rr - 8, rr, { doubles: HYD_DOUBLES[id], circle: id === 'benzol', lineWidth: 1.5, color: h.hypothetical ? v.th.muted : v.th.text });

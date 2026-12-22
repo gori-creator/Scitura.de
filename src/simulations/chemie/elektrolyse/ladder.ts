@@ -188,6 +188,10 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     g.setLineDash([5, 4]);
     g.beginPath();
     g.moveTo(catX + 30, yC);
+    if (box.w < 480) {
+      g.lineTo(catX + 40, yC);
+      g.moveTo(xb - 8, yC);
+    }
     g.lineTo(xb, yC);
     g.moveTo(xb, yA);
     g.lineTo(anX + 30, yA);

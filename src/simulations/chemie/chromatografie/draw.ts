@@ -4,7 +4,7 @@
  * Farben nur aus dem Theme und den Indikatorfarben (`IndicatorPalette`).
  */
 import { roundRect, softShadow, withAlpha, type Rect } from '../../../sim-core';
-import { beakerProfile, drawVessel, glassColors, liquidColor, mixColor, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import { beakerProfile, drawSphere, drawVessel, glassColors, liquidColor, mixColor, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import { DYES, PAPER, SAMPLES, type DyeId, type LaneId, type Spot } from './model';
 
 export type Img = (CanvasImageSource & { width: number; height: number }) | null;
@@ -377,10 +377,7 @@ export function drawGcDevice(g: CanvasRenderingContext2D, r: Rect, o: { theme: C
   if (o.running) {
     // kleine Gasportion läuft auf der Wendel
     const a = o.time * 3;
-    g.fillStyle = '#ffe8a0';
-    g.beginPath();
-    g.arc(cx + R * Math.cos(a), cy + R * 0.92 * Math.sin(a), 3, 0, Math.PI * 2);
-    g.fill();
+    drawSphere(g, cx + R * Math.cos(a), cy + R * 0.92 * Math.sin(a), 3, o.theme.series[3]!, { dark: o.theme.dark });
   }
   g.restore();
   return { inlet, outlet };

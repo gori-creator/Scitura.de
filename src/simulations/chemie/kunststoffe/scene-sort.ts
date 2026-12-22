@@ -51,6 +51,7 @@ function drawLab(v: View, r: Rect, s: SortView): void {
   const inner: Rect = { x: r.x + 12, y: y0 + 2, w: r.w - 24, h: r.y + r.h - y0 - 26 };
   const slot = inner.w / Math.max(2, st.length);
   const bh = Math.min(inner.h * 0.56, (slot - 24) / 0.78, 220);
+  if (bh <= 0) return;
   const floor = inner.y + bh + 8;
   st.forEach((stage, i) => {
     const cx = inner.x + slot * (i + 0.5);

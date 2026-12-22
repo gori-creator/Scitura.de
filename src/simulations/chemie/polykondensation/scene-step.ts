@@ -5,6 +5,7 @@
  * Vergleich, das Histogramm der Molekülgrößen und Kennzahlen.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
+import { drawWaterMolecule } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, font, label, measure, paragraph, polyline, ticks, type View } from './common';
 import { carothers, hash, maxDegree, meanDegree, stepStateAt, type StepRun } from './model';
 
@@ -85,19 +86,11 @@ function drawParticles(v: View, r: Rect, s: StepView): void {
   const lw = Math.max(3, side * 0.012);
   // abgespaltenes Wasser als kleine gewinkelte Moleküle
   const nW = Math.min(90, st.water);
-  g.save();
-  g.strokeStyle = withAlpha(cW, 0.7);
-  g.lineWidth = 1.4;
   for (let i = 0; i < nW; i++) {
     const q = P({ x: 0.03 + hash(i * 19 + 3) * 0.94, y: 0.03 + hash(i * 23 + 9) * 0.94 });
     const wob = v.still ? 0 : Math.sin(v.time * 1.5 + i) * 1.5;
-    g.beginPath();
-    g.moveTo(q.x - 3, q.y + 2 + wob);
-    g.lineTo(q.x, q.y + wob);
-    g.lineTo(q.x + 3, q.y + 2 + wob);
-    g.stroke();
+    drawWaterMolecule(g, { x: q.x, y: q.y + wob, radius: 2.5, angle: i * 0.6, theme: v.th, colors: v.colors, alpha: 0.8 });
   }
-  g.restore();
   // Moleküle: Kette aus Monomeren entlang eines Zufallswegs
   for (const ch of st.chains) {
     const seed = Math.min(...ch) + 1;
@@ -214,7 +207,7 @@ function drawStats(v: View, r: Rect, s: StepView): void {
     const bw = hw / counts.length;
     label(v, v.tr('histTitle'), r.x + 16, hy + 6, { size: 11.5, color: v.th.muted });
     const base = hy + histH - 14;
-    const top = hy + 18;
+    const top = hy + 31;
     counts.forEach((c, i) => {
       const h = ((base - top) * c) / maxC;
       g.save();
