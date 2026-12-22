@@ -39,6 +39,13 @@ export function boundSpan(s: Pick<BoundState, 'p' | 'g' | 'c' | 'm'>): number {
   return [12, 20, 30, 50, 80, 120, 200, 300].find((x) => x >= want) ?? 300;
 }
 
+/** Werte der Tabelle: rund um n₀, dazu die erste Stelle, an der die Schranke reißt (nicht bei verdeckten Ergebnissen). */
+export function tableOf(s: BoundState): number[] {
+  const at = s.hidden ? null : firstBreak(s.p, s.g, s.c, s.m);
+  const far = at !== null && at > 2 * s.m ? at : 10 * s.m;
+  return [...new Set([1, Math.max(2, Math.round(s.m / 2)), s.m, at !== null && at > s.m && at < 2 * s.m ? at : 2 * s.m, far])].sort((a, b) => a - b).slice(-4);
+}
+
 export function drawBound(v: View, r: Rect, s: BoundState): void {
   const wide = !v.compact;
   titleRow(v, v.tr('bTitle'), r.w);
@@ -98,8 +105,7 @@ export function drawBound(v: View, r: Rect, s: BoundState): void {
     v.hit(`bound-${b}`, q, v.tr('bPick', { t: TERM[b] }));
   });
   y += gridH + 8;
-  // Tabelle: Werte rund um n₀
-  const ns = [...new Set([1, Math.max(2, Math.round(s.m / 2)), s.m, 2 * s.m, 10 * s.m])].sort((a, b) => a - b).slice(-4);
+  const ns = tableOf(s);
   const rows = wide ? ns : ns.slice(-3);
   const rh = wide ? 22 : 20;
   text(v, 'n', x + w * 0.2, y + 12, { size: 12.5, weight: 700, align: 'right', color: v.th.muted });
@@ -109,7 +115,7 @@ export function drawBound(v: View, r: Rect, s: BoundState): void {
     const yy = y + 18 + rh * (i + 0.6);
     const good = f1(n) <= f2(n) * (1 + 1e-12);
     const o = { size: 13, align: 'right', base: 'middle', mono: true } as const;
-    text(v, v.fmt.num(n), x + w * 0.2, yy, o);
+    text(v, big(v, n, 0, 1e6), x + w * 0.2, yy, o);
     text(v, s.hidden ? '?' : big(v, f1(n)), x + w * 0.52, yy, o);
     text(v, s.hidden ? '?' : big(v, f2(n)), x + w * 0.88, yy, o);
     if (!s.hidden) text(v, good ? '✓' : '✗', x + w * 0.96, yy, { size: 14, weight: 700, align: 'center', base: 'middle', color: good ? okColor(v) : badColor(v) });

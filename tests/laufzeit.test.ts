@@ -34,7 +34,7 @@ import {
   type Doubling,
 } from '../src/simulations/informatik/laufzeit/model';
 import { PRESETS } from '../src/simulations/informatik/laufzeit/presets';
-import { boundMessage, boundSpan, judgeBound } from '../src/simulations/informatik/laufzeit/scene-bound';
+import { boundMessage, boundSpan, judgeBound, tableOf } from '../src/simulations/informatik/laufzeit/scene-bound';
 import { caseMessage, caseState } from '../src/simulations/informatik/laufzeit/scene-cases';
 import { countMessage, markedCode } from '../src/simulations/informatik/laufzeit/scene-count';
 import { growthMessage, topOf } from '../src/simulations/informatik/laufzeit/scene-growth';
@@ -300,6 +300,14 @@ describe('Obere Schranke', () => {
                 if (n0 > 1) expect(ok(firstBreak(p, g, k, 1)!)).toBe(false);
               }
             }
+  });
+  it('Die Tabelle zeigt die Stelle, an der die Schranke reißt', () => {
+    const p = { a: 1, b: 0, c: 0 };
+    const s = { p, g: 'n' as const, c: 20, m: 1, hidden: false };
+    expect(tableOf(s)).toEqual([1, 2, 21]);
+    expect(tableOf({ ...s, m: 15 })).toEqual([8, 15, 21, 150]);
+    expect(tableOf({ ...s, hidden: true })).toEqual([1, 2, 10]);
+    expect(tableOf({ p: f, g: 'n2', c: 4, m: 7, hidden: false })).toEqual([4, 7, 14, 70]);
   });
   it('Urteil und Meldung', () => {
     const j = (g: 'n' | 'n2' | '2n', c: number, m: number) => judgeBound({ p: f, g, c, m });
