@@ -101,7 +101,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK1",
           title: L("Betriebs- und Kommunikationssysteme: Speicher und Rechner", "Operating and communication systems: memory and computers"),
           summary: L("Binäre Repräsentation von Wahrheitswerten, Zahlen, Zeichen und Farbwerten, Ganz- und Fließkommazahlen, Hardwarekomponenten, Von-Neumann-Modell mit Steuer-, Rechen- und Speicherwerk und Fetch-Zyklus, Assemblerprogramme, Schaltnetze aus Gattern, Halb- und Volladdierer.", "Binary representation of truth values, numbers, characters and colour values, integers and floating-point numbers, hardware components, von Neumann model with control unit, ALU and memory and fetch cycle, assembler programs, circuits from gates, half and full adders."),
-          simulations: ["binaerzahlen", "pixelgrafik", "logikgatter", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "pixelgrafik", "logikgatter", "addierer", "von-neumann-rechner"],
         },
         {
           code: "BK2",
