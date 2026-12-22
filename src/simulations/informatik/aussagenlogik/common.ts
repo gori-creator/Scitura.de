@@ -134,7 +134,13 @@ export function chip(v: View, r: Rect, b: Button, size = 13): void {
   const accent = v.th.series[0]!;
   box(v, r, b.active ? { color: accent, fill: v.th.dark ? 0.28 : 0.14, line: 2 } : {});
   const s = fitSize(v, b.label, r.w - 14, size, 600);
-  text(v, b.label, r.x + r.w / 2, r.y + r.h / 2, { size: s, weight: 600, align: 'center', base: 'middle', color: b.disabled ? v.th.muted : v.th.text });
+  const style = { size: s, weight: 600, align: 'center', base: 'middle', color: b.disabled ? v.th.muted : v.th.text } as const;
+  // Zu langes Wort mit Bindestrich („ENTWEDER-ODER“ am Handy) auf zwei Zeilen
+  const cut = b.label.indexOf('-') + 1;
+  if (cut > 1 && r.h >= 40 && measure(v, b.label, s, 600) > r.w - 8) {
+    text(v, b.label.slice(0, cut), r.x + r.w / 2, r.y + r.h / 2 - s * 0.6, style);
+    text(v, b.label.slice(cut), r.x + r.w / 2, r.y + r.h / 2 + s * 0.6, style);
+  } else text(v, b.label, r.x + r.w / 2, r.y + r.h / 2, style);
   if (!b.disabled) v.hit(b.id, r, b.aria ?? (b.active ? `${b.label} ✓` : b.label));
 }
 
