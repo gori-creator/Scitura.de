@@ -1,3 +1,5 @@
+import { substitution } from '../src/simulations/chemie/nukleophile-substitution/reactions';
+import { skeletalFrame } from '../src/sim-core/chem';
 /**
  * Skelettformel: Kein C-Atom darf unsichtbar sein (gerade durchlaufende Linie).
  * Prüffunktion `skeletalIssues` und alle Simulationen, die eine Skelettformel zeigen.
@@ -139,4 +141,11 @@ describe('Skelettformel in allen Simulationen ohne unsichtbare C-Atome', () => {
       for (const k of ['prim-X', 'tert-X', 'prim-rad'] as const) expect(ids(RS.isobutylMolecule(k, x)), `${k} ${x}`).toEqual([]);
     }
   });
+});
+
+it('Nukleophile Substitution: alle Schlüsselbilder einschließlich der Übergangszustände', () => {
+  for (const id of ['sn2', 'sn2b', 'sn1'] as const) {
+    const { atoms, frames } = substitution(id);
+    for (const frame of frames) expect(skeletalIssues(skeletalFrame(atoms, frame)), id + ' · ' + frame.at).toEqual([]);
+  }
 });
