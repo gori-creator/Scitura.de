@@ -373,8 +373,18 @@ export const informatik: Subject = {
           },
         ]),
         topic('baeume', L('Bäume', 'Trees'), [
-          // Nr. 23 in docs/INFORMATIK-PLAN.md
-          planned('binaerbaum', L('Binäre Suchbäume', 'Binary search trees'), [11, 13]),
+          {
+            id: 'binaerbaum',
+            slug: { de: 'binaere-suchbaeume', en: 'binary-search-trees' },
+            title: L('Binäre Suchbäume', 'Binary search trees'),
+            summary: L(
+              'Im Suchbaum suchen, Werte einfügen und löschen, den Baum in Preorder, Inorder und Postorder durchlaufen. Dieselben Werte ergeben einen flachen Baum oder eine Kette; der Vergleich mit Feld und Liste zeigt, warum das zählt. Mit Aufgaben auf zwei Niveaus.',
+              'Search in a search tree, insert and delete values, traverse the tree in preorder, inorder and postorder. The same values give a flat tree or a chain; the comparison with array and list shows why that matters. With tasks on two levels.',
+            ),
+            grades: [11, 13],
+            status: 'ready',
+            keywords: { de: ['Suchbaum', 'Binärbaum', 'Baum', 'Knoten', 'Wurzel', 'Blatt', 'Teilbaum', 'Höhe', 'Preorder', 'Inorder', 'Postorder', 'Traversierung', 'Rekursion', 'entartet', 'ausgeglichen', 'AVL-Baum'], en: ['search tree', 'binary tree', 'BST', 'node', 'root', 'leaf', 'subtree', 'height', 'preorder', 'inorder', 'postorder', 'traversal', 'recursion', 'degenerate', 'balanced', 'AVL tree'] },
+          },
         ]),
       ],
     }),
