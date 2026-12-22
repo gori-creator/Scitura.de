@@ -5,7 +5,7 @@
 import { seededRandom } from '../../../sim-core';
 import { runSource, txt, type Txt } from '../../../sim-core/info';
 import { runField, sourceOf, values } from './field';
-import { addressOf, listOf, memoryOf, MOVES, NONE, playLink, SOLUTION, type LinkOp } from './linked';
+import { addressOf, codeIn, listOf, memoryOf, MOVES, NONE, playLink, SOLUTION, type LinkOp } from './linked';
 
 export const TASK_COUNT = 12;
 export const BASIC = 6;
@@ -208,23 +208,23 @@ const codeOf = (op: LinkOp, moves: string) => [...moves].map((m) => MOVES[op].fi
 const kindPointers: Maker = (rand, round) => {
   const op = (['mitte', 'weg', 'vorn'] as const)[round % 3]!;
   const task: Record<typeof op, Txt> = {
-    mitte: txt('Der Knoten neu soll direkt hinter den Knoten v. Welche Anweisungen sind richtig, in dieser Reihenfolge?', 'The node neu is to go directly behind the node v. Which statements are correct, in this order?'),
+    mitte: txt('Der Knoten neu soll direkt hinter den Knoten v. Welche Anweisungen sind richtig, in dieser Reihenfolge?', 'The node new is to go directly behind the node v. Which statements are correct, in this order?'),
     weg: txt('Der Knoten direkt hinter v soll aus der Liste. Welche Anweisung ist richtig?', 'The node directly behind v is to leave the list. Which statement is correct?'),
-    vorn: txt('Der Knoten neu soll an den Anfang der Liste. Welche Anweisungen sind richtig, in dieser Reihenfolge?', 'The node neu is to go to the front of the list. Which statements are correct, in this order?'),
+    vorn: txt('Der Knoten neu soll an den Anfang der Liste. Welche Anweisungen sind richtig, in dieser Reihenfolge?', 'The node new is to go to the front of the list. Which statements are correct, in this order?'),
   };
   const options: Record<typeof op, string[]> = { mitte: ['ba', 'ab', 'ca', 'b'], weg: ['c', 'a', 'b'], vorn: ['ca', 'ac', 'cb', 'a'] };
   const why: Record<typeof op, Txt> = {
     mitte: txt(
       'Zuerst zeigt neu auf den Rest der Liste. Erst danach darf v auf neu zeigen. Andersherum ist der Weg zum Rest verloren.',
-      'First neu points to the rest of the list. Only then may v point to neu. The other way round, the way to the rest is lost.',
+      'First, new points to the rest of the list. Only then may v point to neu. The other way round, the way to the rest is lost.',
     ),
     weg: txt('v zeigt danach auf den übernächsten Knoten. Der Knoten dazwischen ist nicht mehr erreichbar.', 'After that v points to the node after the next one. The node in between can no longer be reached.'),
-    vorn: txt('Zuerst zeigt neu auf den bisher ersten Knoten. Erst danach darf start auf neu zeigen.', 'First neu points to the node that was first so far. Only then may start point to neu.'),
+    vorn: txt('Zuerst zeigt neu auf den bisher ersten Knoten. Erst danach darf start auf neu zeigen.', 'First, new points to the node that was first so far. Only then may start point to new.'),
   };
   return {
     question: task[op],
     ...choice(
-      options[op].map((m) => same(codeOf(op, m))),
+      options[op].map((m) => txt(codeOf(op, m), codeIn(codeOf(op, m), 'en'))),
       rand,
     ),
     solution: why[op],
@@ -346,7 +346,7 @@ const kindWrongOrder: Maker = (rand, round) => {
     question: mitte
       ? txt(
           `Liste: ${list.join(' → ')} → None. v zeigt auf ${list[1]}. Der Knoten neu hat den Wert ${w} und zeigt auf None. Ausgeführt wird nur v.next = neu. Was steht jetzt in der Liste?`,
-          `List: ${list.join(' → ')} → None. v points to ${list[1]}. The node neu has the value ${w} and points to None. Only v.next = neu is executed. What is in the list now?`,
+          `List: ${list.join(' → ')} → None. v points to ${list[1]}. The node new has the value ${w} and points to None. Only v.next = new is executed. What is in the list now?`,
         )
       : txt(
           `Liste: ${list.join(' → ')} → None. v zeigt auf ${list[1]}. Ausgeführt wird v.next = None. Was steht jetzt in der Liste?`,
@@ -354,7 +354,7 @@ const kindWrongOrder: Maker = (rand, round) => {
         ),
     ...choice(unique(all), rand),
     solution: mitte
-      ? txt(`v zeigt auf neu, und neu zeigt auf None. ${list[2]} und ${list[3]} sind von start aus nicht mehr erreichbar.`, `v points to neu, and neu points to None. ${list[2]} and ${list[3]} can no longer be reached from start.`)
+      ? txt(`v zeigt auf neu, und neu zeigt auf None. ${list[2]} und ${list[3]} sind von start aus nicht mehr erreichbar.`, `v points to new, and new points to None. ${list[2]} and ${list[3]} can no longer be reached from start.`)
       : txt(`Die Liste endet jetzt bei ${list[1]}. Alles dahinter ist verloren, nicht nur ein Knoten.`, `The list now ends at ${list[1]}. Everything behind it is lost, not just one node.`),
   };
 };

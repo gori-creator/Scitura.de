@@ -1,7 +1,7 @@
 /** Ansicht „Zeiger umhängen“: Anweisungen in selbst gewählter Reihenfolge ausführen. */
 import type { Rect } from '../../../sim-core';
 import { chip, heading, paragraph, text, wrap, type View } from './common';
-import { MOVES, NONE, type LinkOp, type LinkState, type LinkTask } from './linked';
+import { codeIn, MOVES, NONE, type LinkOp, type LinkState, type LinkTask } from './linked';
 import { badColor, deepColor, footer, mainColor, okColor, panel, titleRow, warmColor, type Message, type Tv } from './parts';
 import { curve, line, nodeBox } from './shapes';
 import { drawTile, type ImageKey } from './tiles';
@@ -24,7 +24,7 @@ export function linkMessage(v: Tv, s: LinkView): Message {
   if (state.lost.length) return { text: v.tr(state.lost.length === 1 ? 'lLost1' : 'lLost', vars), tone: 'no' };
   if (!state.moves) return { text: v.tr(`lAsk_${task.op}`, vars), tone: 'info' };
   const next = MOVES[task.op].find((m) => m.id === state.moves.at(-1));
-  return { text: v.tr('lStep', { code: next?.code ?? '' }), tone: 'info' };
+  return { text: v.tr('lStep', { code: codeIn(next?.code ?? '', v.lang) }), tone: 'info' };
 }
 
 function drawChain(v: View, r: Rect, s: LinkView): void {
@@ -72,7 +72,7 @@ function drawChain(v: View, r: Rect, s: LinkView): void {
     // Name neben dem Knoten: rechts, am Rand links
     const b = pos[neu]!;
     const right = b.x + w + 40 < r.x + r.w;
-    text(v, 'neu', right ? b.x + w + 8 : b.x - 8, b.y + h / 2, { size: 14, weight: 700, mono: true, align: right ? 'left' : 'right', base: 'middle', color: okColor(v) });
+    text(v, codeIn('neu', v.lang), right ? b.x + w + 8 : b.x - 8, b.y + h / 2, { size: 14, weight: 700, mono: true, align: right ? 'left' : 'right', base: 'middle', color: okColor(v) });
   }
   chain.next.forEach((to, i) => {
     if (to === NONE) return;
@@ -134,9 +134,9 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
     const box: Rect = { x: 8, y, w: lw, h: bh };
     const order = [...s.state.moves].flatMap((x, i) => (x === m.id ? [`${i + 1}.`] : []));
     chip(v, box, '', { active: order.length > 0, disabled: off });
-    text(v, m.code, 22, y + bh / 2 + 1, { size: 15, weight: 700, mono: true, base: 'middle', color: off && !order.length ? v.th.muted : undefined });
+    text(v, codeIn(m.code, v.lang), 22, y + bh / 2 + 1, { size: 15, weight: 700, mono: true, base: 'middle', color: off && !order.length ? v.th.muted : undefined });
     if (order.length) text(v, order.join(' '), 8 + lw - 12, y + bh / 2 + 1, { size: 14, weight: 700, align: 'right', base: 'middle', color: mainColor(v) });
-    if (!off) v.hit(`l-${m.id}`, box, v.tr('lTap', { code: m.code }));
+    if (!off) v.hit(`l-${m.id}`, box, v.tr('lTap', { code: codeIn(m.code, v.lang) }));
     y += bh + 5;
   });
   if (wide) {

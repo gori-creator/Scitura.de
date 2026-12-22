@@ -1,7 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import type { Lang, View } from './common';
 import { CAPACITY, MIN_N, parseOwn, playShift, PROGRAMS, runField, shiftsNeeded, values, type FieldRun, type ProgramId, type ProgramInput, type ShiftOp, type ShiftTask } from './field';
-import { addressOf, addsNode, costOf, JOBS, lastV, LINK_OPS, MAX_MOVES, memoryOf, MOVES, playLink, SOLUTION, type JobId, type LinkOp, type LinkTask, type Winner } from './linked';
+import { addressOf, addsNode, codeIn, costOf, JOBS, lastV, LINK_OPS, MAX_MOVES, memoryOf, MOVES, playLink, SOLUTION, type JobId, type LinkOp, type LinkTask, type Winner } from './linked';
 import { PRESETS } from './presets';
 import { compareMessage, decodeGuesses, drawCompare, encodeGuesses, type CompareState } from './scene-compare';
 import { drawField, fieldMessage, type FieldState } from './scene-field';
@@ -319,7 +319,7 @@ export default defineSimulation({
         case 'zeiger': {
           const s = linkState();
           const { op } = s.task;
-          return veil || s.state.done ? [...SOLUTION[op]].map((m) => MOVES[op].find((x) => x.id === m)!.code).join(tr('rZeigerThen')) : null;
+          return veil || s.state.done ? [...SOLUTION[op]].map((m) => codeIn(MOVES[op].find((x) => x.id === m)!.code, lang)).join(tr('rZeigerThen')) : null;
         }
         case 'speicher': {
           const s = memoryState();

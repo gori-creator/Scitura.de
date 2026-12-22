@@ -61,6 +61,8 @@ export const MOVES: Record<LinkOp, readonly { id: MoveId; code: string; run: Cha
     { id: 'c', code: 'start.next = None', run: (c) => setNext(c, c.start, NONE) },
   ],
 };
+/** Anweisung in der Sprache der Seite: Der neue Knoten heißt `neu` bzw. `new`. */
+export const codeIn = (code: string, lang: 'de' | 'en'): string => (lang === 'en' ? code.replace(/\bneu\b/g, 'new') : code);
 /** Richtige Reihenfolge der Anweisungen. */
 export const SOLUTION: Record<LinkOp, string> = { mitte: 'ba', vorn: 'ca', weg: 'c', wegvorn: 'a' };
 /** Höchstzahl der Züge, die mitgespielt werden. */
