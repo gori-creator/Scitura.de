@@ -4734,6 +4734,25 @@ Steckbrief: `docs/informatik/steckbriefe/bubble-sort.md`. Ablage `src/assets/sim
 | `glaeser` | `src/assets/sims/bubble-sort/drei-glaeser.webp` | 384 × 384 | Fehler finden (Tauschen) | drei gezeichnete Gläser |
 | `kaefer` | `src/assets/sims/bubble-sort/marienkaefer.webp` | 384 × 384 | Fehler finden (alle übrigen); Üben | gezeichneter Marienkäfer |
 
+### Selection Sort (selection-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/selection-sort.md`. Ablage `src/assets/sims/selection-sort/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 40 Nr. 1–8); Titelbild Runde 40 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 40.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/selection-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/selection-sort/balkenwaage.webp` (aus `sortieren/balkenwaage.webp`) | 384 × 384 | Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/selection-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Üben (Stabilität) | gezeichnetes Motiv |
+| `kloetze` | `src/assets/sims/selection-sort/holzkloetze.webp` (aus `sortieren/holzkloetze.webp`) | 384 × 384 | Üben (Vertauschungen) | gezeichnetes Motiv |
+| `verdeckt` | `src/assets/sims/selection-sort/karten-verdeckt.webp` | 384 × 384 | Minimum selbst suchen; Üben | vier gezeichnete Karten, eine davon aufgedeckt |
+| `apfelkorb` | `src/assets/sims/selection-sort/apfelkorb.webp` | 384 × 384 | Minimum selbst suchen; Üben | gezeichneter Korb mit Äpfeln |
+| `gabelstapler` | `src/assets/sims/selection-sort/gabelstapler.webp` | 384 × 384 | Schritt für Schritt (beim Tausch); Üben | gezeichneter Stapler mit Kiste |
+| `klavier` | `src/assets/sims/selection-sort/klavier.webp` | 384 × 384 | Vergleiche und Tausche; Üben | gezeichnetes Klavier |
+| `enten` | `src/assets/sims/selection-sort/zwei-enten.webp` | 384 × 384 | Stabilität (mit Tauschen); Üben | zwei gleich große gezeichnete Enten, eine mit Schleife |
+| `stifte` | `src/assets/sims/selection-sort/buntstifte.webp` | 384 × 384 | Üben (Durchlauf, Liste) | fünf gezeichnete Stifte verschiedener Länge |
+| `strichliste` | `src/assets/sims/selection-sort/strichliste.webp` | 384 × 384 | Vergleiche und Tausche; Üben | gezeichnetes Blatt mit Fünferbündeln |
+| `kisten` | `src/assets/sims/selection-sort/umzugskisten.webp` | 384 × 384 | Stabilität (mit Einschieben) | drei gezeichnete Kartons |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

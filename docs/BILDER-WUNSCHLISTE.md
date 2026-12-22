@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 40 · Informatik: Bilder für `selection-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–39 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r40-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Balken, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Vier Fotos sind schon da und übernommen (Lupe, Balkenwaage, Spielkarten, Holzklötze). Steckbrief: `docs/informatik/steckbriefe/selection-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `karten-verdeckt.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 2 | `apfelkorb.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 3 | `gabelstapler.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 4 | `klavier.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 5 | `zwei-enten.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+| 6 | `buntstifte.webp` | 384 × 384 | transparent | selection-sort | mittel | offen |
+| 7 | `strichliste.webp` | 384 × 384 | transparent | selection-sort | mittel | offen |
+| 8 | `umzugskisten.webp` | 384 × 384 | transparent | selection-sort | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Minimum selbst suchen; Üben | ca. 200 × 130 / ca. 330 × 180 | vier gezeichnete Karten, eine davon aufgedeckt | Ein Programm sieht nie alle Werte auf einmal, sondern immer nur einzelne. |
+| 2 | Minimum selbst suchen; Üben | ca. 200 × 130 / ca. 330 × 180 | gezeichneter Korb mit Äpfeln | So sucht man von Hand: immer den kleinsten heraus. |
+| 3 | Schritt für Schritt (beim Tausch); Üben | ca. 372 × 138 / – | gezeichneter Stapler mit Kiste | Umräumen kostet Kraft, deshalb zählt jeder Tausch. |
+| 4 | Vergleiche und Tausche; Üben | ca. 173 × 112 / – | gezeichnetes Klavier | Schweres trägt man ungern: Wenige Tausche lohnen sich. |
+| 5 | Stabilität (mit Tauschen); Üben | ca. 220 × 128 / – | zwei gleich große gezeichnete Enten, eine mit Schleife | Gleich groß, aber nicht dieselbe: Darum geht es bei der Stabilität. |
+| 6 | Üben (Durchlauf, Liste) | ca. 330 × 206 / ca. 300 × 170 | fünf gezeichnete Stifte verschiedener Länge | Eine unsortierte Reihe, die man mit einem Blick versteht. |
+| 7 | Vergleiche und Tausche; Üben | ca. 173 × 112 / – | gezeichnetes Blatt mit Fünferbündeln | Vergleiche lassen sich vorher abzählen. |
+| 8 | Stabilität (mit Einschieben) | ca. 220 × 128 / – | drei gezeichnete Kartons | Beim Einschieben muss alles dazwischen weiterrücken. |
+
+### Prompts
+
+1. > Four playing-card sized blank cards lying next to each other in a row, three of them face down with a plain blue patterned back, the second one turned face up showing an empty cream-coloured face, seen from directly above
+2. > A woven wicker basket filled with red apples of clearly different sizes, one very small apple lying on top in front, seen slightly from above
+3. > A small yellow forklift truck without a driver carrying one wooden crate on its fork, seen exactly from the side, facing right
+4. > A brown upright piano with the keyboard lid open and the keys visible, seen from the front
+5. > Two identical yellow rubber ducks of exactly the same size side by side, the left one wearing a small blue bow tie, the right one without, seen from the side, both facing right
+6. > Five coloured pencils of clearly different lengths standing upright side by side with the tips up, in unsorted order: medium blue, short red, longest green, very short orange, long purple, seen exactly from the front
+7. > A small sheet of cream-coloured paper with three rows of hand-drawn tally marks in dark ink, each row one bundle of four vertical strokes crossed by a diagonal fifth stroke, seen from directly above
+8. > Three plain brown cardboard moving boxes, two stacked on top of each other on the left and a smaller one next to them on the right, closed with brown tape, seen slightly from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `selection-sort` | five face-down blue-backed cards in a row on a wooden table, the shortest of five coloured wooden bars standing behind them is lifted out of the row, a brass magnifying glass lying next to it | offen |
+
 ## Runde 39 · Informatik: Bilder für `bubble-sort` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–38 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r39-<lauf>`.

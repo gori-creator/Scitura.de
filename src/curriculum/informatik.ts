@@ -246,7 +246,21 @@ export const informatik: Subject = {
               ['Bubble Sort', 'sorting', 'swap neighbours', 'pass', 'early exit', 'comparisons', 'swaps', 'inversion', 'stable', 'quadratic', 'debugging', 'algorithm'],
             ),
           },
-          planned('selection-sort', L('Selection Sort', 'Selection Sort'), [8, 13]),
+          {
+            id: 'selection-sort',
+            status: 'ready',
+            slug: L('selection-sort', 'selection-sort'),
+            title: L('Selection Sort', 'Selection Sort'),
+            summary: L(
+              'Das Minimum verdeckter Karten selbst suchen, das Programm Zeile für Zeile verfolgen, viele Vergleiche und wenige Vertauschungen zählen, sehen, warum das Verfahren nicht stabil ist, und typische Programmfehler finden. Mit Aufgaben.',
+              'Find the minimum of covered cards yourself, follow the program line by line, count many comparisons and few swaps, see why the algorithm is not stable and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Selection Sort', 'Sortieren', 'Sortieren durch Auswählen', 'Minimum suchen', 'Vergleiche', 'Vertauschungen', 'stabil', 'Stabilität', 'quadratisch', 'Durchlauf', 'Programmfehler', 'Algorithmus'],
+              ['Selection Sort', 'sorting', 'find the minimum', 'comparisons', 'swaps', 'stable', 'stability', 'quadratic', 'pass', 'debugging', 'algorithm'],
+            ),
+          },
           planned('insertion-sort', L('Insertion Sort', 'Insertion Sort'), [8, 13]),
         ]),
         topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
