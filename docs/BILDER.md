@@ -5174,7 +5174,7 @@ Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`. Ablage `src/assets
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
 | `sparschwein` | `src/assets/sims/objekte-klassen/sparschwein.webp` (aus `e-funktion/sparschwein.webp`) | 384 × 384 | Klasse Konto; Üben | gezeichnetes Motiv |
-| `lampe` | `src/assets/sims/objekte-klassen/lampe-an.webp` (aus `kuenstliches-neuron/lampe-an.webp`) | 384 × 384 | Klasse Lampe; Üben | gezeichnetes Motiv |
+| `lampe` | `src/assets/sims/objekte-klassen/lampe.webp` (aus `kuenstliches-neuron/lampe-an.webp`) | 384 × 384 | Klasse Lampe; Üben | gezeichnetes Motiv |
 | `hund` | `src/assets/sims/objekte-klassen/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Klasse Hund; Vererbung; Üben | gezeichnetes Motiv |
 | `katze` | `src/assets/sims/objekte-klassen/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 384 × 384 | Vererbung (Katze) | gezeichnetes Motiv |
 | `fahrrad` | `src/assets/sims/objekte-klassen/fahrrad.webp` (aus `entscheidungsbaum/fahrrad.webp`) | 384 × 384 | Klasse Fahrrad; Beziehungen; Vererbung | gezeichnetes Motiv |

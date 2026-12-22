@@ -143,6 +143,9 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** Zustand, der verdeckt gezeigt wurde: Nach dem Aufdecken bleibt sein Ergebnis stehen, auch vor dem letzten Schritt. */
+    let asked = '';
+    const topic = () => [p.mode, p.rk, p.vf, p.vk, p.vm].join();
     /** Bei Aufträgen bleibt das Bild sichtbar, nur die Musterlösung ist verdeckt. */
     const objects = () => ({ ...objectsView(String(p.oc), whole(p.ow, 0), Number(p.om)), hidden: veiled() && p.om === '0' });
     const factory = () => ({ ...factoryView(String(p.kk), String(p.ks), whole(p.ki, 0), p.kl as Look), hidden: veiled() });
@@ -239,7 +242,8 @@ export default defineSimulation({
     /* ---------------- Anzeige ---------------- */
     /** Ergebnis je Ansicht (durch Aufgabenlinks verdeckbar). */
     function result(): string | null {
-      const veil = veiled();
+      if (veiled()) asked = topic();
+      const veil = asked === topic();
       switch (mode()) {
         case 'objekte': {
           const s = objects();
@@ -285,13 +289,15 @@ export default defineSimulation({
       }
     }
     const cap = (m: Mode) => m[0]!.toUpperCase() + m.slice(1);
+    /** Unterstriche in Namen wie „ist_leer“ sollen im Ergebnisfeld nicht als Tiefstellung erscheinen. */
+    const plain = (t: string | null) => t && t.replace(/_/g, '\\_');
     function refresh(): void {
       const m = mode();
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas${cap(m)}`));
-      ctx.readout('info', message());
+      ctx.readout('info', plain(message()));
       // Die Idee würde bei verdeckten Aufgaben oft schon die Antwort verraten
       ctx.readout('key', veiled() || m === 'ueben' ? null : tr(`i${cap(m)}`));
-      ctx.readout('res', result());
+      ctx.readout('res', plain(result()));
       ctx.requestRender();
     }
     function halt(): void {
