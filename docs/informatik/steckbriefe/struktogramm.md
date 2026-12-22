@@ -1,6 +1,6 @@
 # Struktogramm, Programmablaufplan und Pseudocode (struktogramm) – Standard
 
-Klassenstufen: 6–13 · Länder: BY NT7 2.3; BW 7.2, BF4, LF4; BE/BB 3.5, in-Z2; HB 3.2, Q2; HH M3; HE T3.2, E.3; MV 10.2, Q2.1; NI S3.1, S3.2, 11 LF1.1; NW IF2.1, WP2, EF2; RP LT1, GF4; SL 7.3.1, 8.2.1; SH A1; SN 8.1; ST 10.1.2; TH H9.1, W2.3, E3.2 (16) (aus `docs/INFORMATIK-PLAN.md`) · Themen: `darstellung-algorithmen`, `variablen-datentypen` · Baut auf `pseudocode-werkstatt` (Nr. 3) auf.
+Klassenstufen: 6–13 · Länder: BY NT7 2.3; BW 7.2, BF4, LF4; BE/BB 3.5, in-Z2; HB 3.2, Q2; HH M3; HE T3.2, E.3; MV 10.2, Q2.1; NI S3.1, S3.2, 11 LF1.1; NW IF2.1, WP2, EF2; RP LT1, GF4; SL 7.3.1, 8.2.1; SH A1; SN 8.1; ST 10.1.2; TH W2.3, E3.2 (16; H9.1 aus dem Plan gibt es in den erfassten Daten nicht, W2.3 deckt Klasse 9 ab) (aus `docs/INFORMATIK-PLAN.md`) · Themen: `darstellung-algorithmen`, `variablen-datentypen` · Baut auf `pseudocode-werkstatt` (Nr. 3) auf.
 
 ## Lernziele
 
@@ -26,7 +26,7 @@ Klassenstufen: 6–13 · Länder: BY NT7 2.3; BW 7.2, BF4, LF4; BE/BB 3.5, in-Z2
 | --- | --- |
 | „Ein Struktogramm ist ein anderes Programm als der Code.“ | „Drei Darstellungen“: Antippen eines Teils hebt dieselbe Stelle überall hervor. |
 | „Beide Zweige einer Verzweigung werden nacheinander ausgeführt.“ | „Ausführen“, Fahrkarte: Nur ein Zweig leuchtet auf, der andere wird übersprungen. |
-| „Die Schleife hört sofort auf, wenn die Bedingung falsch wird.“ | „Ausführen“, Euclidean Algorithm: Der Körper läuft zu Ende, erst dann wird wieder geprüft. |
+| „Die Schleife hört sofort auf, wenn die Bedingung falsch wird.“ | „Ausführen“, Collatz-Folge ab 6: n wird 1, trotzdem wird z noch erhöht. Erst dann wird wieder geprüft. |
 | „Die Bedingung wird so oft geprüft, wie die Schleife läuft.“ | Zähler: Prüfungen = Durchläufe + 1. |
 | „Was unter der Schleife steht, gehört zur Schleife.“ | „Bauen“: `print(s)` in der Schleife gibt jede Zwischensumme aus, der Testfall schlägt fehl. |
 | „Die Reihenfolge der Anweisungen ist egal.“ | „Bauen“, Tauschen: `a = b` vor `h = a` verliert einen Wert. |

@@ -275,7 +275,7 @@ function kindFault(rand: Rand, round: number): Draft {
       goal: txt('Es soll nur die fertige Summe ausgegeben werden.', 'Only the final sum should be printed.'),
       o: [
         txt('print(s) gehört unter die Schleife.', 'print(s) belongs below the loop.'),
-        txt('s = 0 gehört in die Schleife.', 's = 0 belongs into the loop.'),
+        txt('s = 0 gehört in die Schleife.', 's = 0 belongs in the loop.'),
         txt('Es fehlt i = i + 1.', 'i = i + 1 is missing.'),
         txt('range muss bei n enden.', 'range must end at n.'),
       ],
@@ -290,7 +290,7 @@ function kindFault(rand: Rand, round: number): Draft {
         txt('print(z) steht an der falschen Stelle.', 'print(z) is in the wrong place.'),
         txt('n > 0 müsste n < 0 heißen.', 'n > 0 should be n < 0.'),
       ],
-      s: txt('Die Bedingung bleibt immer wahr. In den Körper gehört zum Beispiel n = n − 1.', 'The condition stays true for ever. For example n = n − 1 belongs into the body.'),
+      s: txt('Die Bedingung bleibt immer wahr. In den Körper gehört zum Beispiel n = n − 1.', 'The condition stays true for ever. For example n = n − 1 belongs in the body.'),
     },
     {
       code: 's = 0\nfor i in range(1, n):\n    s = s + i\nprint(s)',
@@ -298,7 +298,7 @@ function kindFault(rand: Rand, round: number): Draft {
       o: [
         txt('range endet zu früh, richtig ist n + 1.', 'range ends too early, n + 1 is right.'),
         txt('s muss mit 1 beginnen.', 's must start with 1.'),
-        txt('print(s) gehört in die Schleife.', 'print(s) belongs into the loop.'),
+        txt('print(s) gehört in die Schleife.', 'print(s) belongs in the loop.'),
         txt('Es muss s = i heißen.', 'It must be s = i.'),
       ],
       s: txt('range(1, 4) liefert 1, 2, 3. Die obere Grenze gehört nicht dazu.', 'range(1, 4) gives 1, 2, 3. The upper bound is not included.'),

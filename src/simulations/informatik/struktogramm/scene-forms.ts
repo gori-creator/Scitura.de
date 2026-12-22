@@ -3,6 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { chip, heading, text, type View } from './common';
 import { drawCode, drawDiagram, type Diagram } from './draw';
 import { footer, titleRow, type Message, type Tv } from './parts';
+import { nassiLayout } from './nassi';
 import { sourceOf, type Algo } from './programs';
 import { kindOf, labelOf, readParts, walkParts, type Kind, type Part } from './struct';
 import { drawTile, type ImageKey } from './tiles';
@@ -74,9 +75,14 @@ export function drawForms(v: View, r: Rect, s: FormsView): void {
     chip(v, box, name, { active: s.diagram === d });
     v.hit(`d-${d}`, box, name);
   });
-  const lines = s.source.split('\n').length;
-  const ch = Math.min(lines * (s.diagram === 'pap' ? 16 : 18) + 12, 172);
-  text(v, v.tr('fCode'), 8, bottom - ch - 6, { size: 12, weight: 700, color: v.th.muted });
-  drawCode(v, { x: 8, y: bottom - ch, w: r.w - 16, h: ch }, s.source, active);
+  // Lange Algorithmen: Die Diagramme brauchen große Tippflächen, der Pseudocode zeigt dann einen Ausschnitt
+  const lines = s.source.split('\n');
+  const big = Math.min(bottom - 84 - (s.diagram === 'pap' ? 262 : nassiLayout(s.parts, 0, 0, r.w - 16, { measure: () => 0, rowH: 46, max: 11 }).h) - 24, lines.length * 18 + 12);
+  const count = Math.max(3, Math.min(lines.length, Math.floor((big - 12) / 16)));
+  const at = active ? active - 1 : 0;
+  const from = Math.min(Math.max(0, at - Math.floor(count / 2)), lines.length - count);
+  const ch = Math.max(big, count * 16 + 12);
+  text(v, v.tr(count < lines.length ? 'fCodePart' : 'fCode', { a: from + 1, b: from + count }), 8, bottom - ch - 6, { size: 12, weight: 700, color: v.th.muted });
+  drawCode(v, { x: 8, y: bottom - ch, w: r.w - 16, h: ch }, lines.slice(from, from + count).join('\n'), active ? active - from : 0);
   drawDiagram(v, s.diagram, s.parts, { x: 8, y: 84, w: r.w - 16, h: bottom - ch - 24 - 84 }, { active }, tap);
 }

@@ -44,7 +44,7 @@ export const JOBS: readonly Job[] = [
     goal: txt('Unter 14 Jahren kostet die Fahrkarte 2 Euro, sonst 3 Euro. Gib den Preis aus.', 'Under the age of 14 the ticket costs 2 euros, otherwise 3 euros. Print the price.'),
     inputs: ['alter'],
     blocks: [act('preis = 3'), { kind: 'ifelse', text: 'if alter < 14' }, out('preis'), act('preis = 2')],
-    tests: [[10], [14], [30]],
+    tests: [[13], [14], [30]],
     solution: 'b(d)(a)c',
     tip: txt('In jeden Zweig gehört ein Preis. Mit 14 gilt schon der volle Preis.', 'Each branch needs one price. At 14 the full price already applies.'),
   },
@@ -68,7 +68,7 @@ export const JOBS: readonly Job[] = [
     blocks: [act('s = s + i'), out('s'), { kind: 'for', text: 'for i in range(1, n + 1)' }, act('s = 0')],
     tests: [[4], [1], [0]],
     solution: 'dc(a)b',
-    tip: txt('In die Schleife gehört nur, was bei jeder Zahl neu geschieht.', 'Only what happens again for each number belongs into the loop.'),
+    tip: txt('In die Schleife gehört nur, was bei jeder Zahl neu geschieht.', 'Only what happens again for each number belongs in the loop.'),
   },
   {
     name: txt('Verdoppeln', 'Doubling'),
@@ -104,7 +104,7 @@ export const JOBS: readonly Job[] = [
       [5, 7],
     ],
     solution: 'ce(b(a))d',
-    tip: txt('Die Verzweigung gehört in die Schleife: Jede Zahl wird geprüft.', 'The branch belongs into the loop: every number is tested.'),
+    tip: txt('Die Verzweigung gehört in die Schleife: Jede Zahl wird geprüft.', 'The branch belongs in the loop: every number is tested.'),
   },
   {
     name: txt('Euclidean Algorithm', 'Euclidean algorithm'),

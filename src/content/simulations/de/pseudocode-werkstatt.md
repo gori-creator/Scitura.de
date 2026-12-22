@@ -129,6 +129,8 @@ Ausgabe: `56`, die erste durch 7 teilbare Zahl nach 50. `continue` überspringt 
 
 **Verschachtelte Schleifen:** Bei `for n in range(2, 31)` mit innerer Schleife `for d in range(2, n)` startet die innere Schleife für jedes `n` von vorn. Das Beispiel „Primzahlen bis 30“ nutzt das und beendet die innere Schleife mit `break`, sobald ein Teiler gefunden ist.
 
+Wie Verzweigungen und Schleifen als Zeichnung aussehen, zeigt [Struktogramm, Programmablaufplan und Pseudocode](../struktogramm/).
+
 ## Listen und Zeichenketten
 
 Eine **Liste** hält mehrere Werte in fester Reihenfolge, `[4, 9, 2]`. Der **Index beginnt bei 0**: `f[0]` ist das erste Element, `f[len(f) - 1]` das letzte. Eine Liste mit 3 Elementen hat die Indizes 0, 1, 2; `f[3]` gibt es nicht. (Manche Struktogramme und Schulbücher zählen ab 1; die Simulation immer ab 0.)
