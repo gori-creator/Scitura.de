@@ -348,7 +348,7 @@ function placeFree(edges: EdgePath[], c: readonly Pt[], R: number, start: DfaLay
           if (over) n += 200 + over * 4;
         }
         for (const p of c) {
-          const depth = circleDepth(q, p, R + 2);
+          const depth = circleDepth(q, p, R + 1);
           if (depth) n += 60 + depth * 2;
         }
         for (const o of names) if (overlap(o, q)) n += 80;
@@ -357,7 +357,7 @@ function placeFree(edges: EdgePath[], c: readonly Pt[], R: number, start: DfaLay
         if (n >= bad) continue;
         // Pfeile: der eigene darf nicht durchgestrichen werden, fremde möglichst auch nicht
         for (const o of edges) {
-          if (o.pts.some((z) => inRect(q, z.x, z.y))) n += o === e ? 14 : 18;
+          if (o.pts.some((z) => inRect(q, z.x, z.y))) n += o === e ? 30 : 18;
           if (n >= bad) break;
         }
         if (n < bad) {
