@@ -35,6 +35,8 @@ export interface View {
   still: boolean;
   /** Schmale Bühne (Handy hochkant). */
   compact: boolean;
+  /** Geladenes Foto oder null (dann Ersatzgrafik). */
+  image: (key: string) => HTMLImageElement | null;
 }
 
 export const L = (de: string, en: string) => ({ de, en });

@@ -5,6 +5,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { counterItems, drawCodePanel, drawCounters, StepPlayer, type ArrayStyle } from '../../../sim-core/info';
 import { card, codeFontSize, codePanelHeight, drawSortArray, drawVars, legendRow, legendSorted, narrowIndent, paragraph, text, type View } from './common';
+import { drawSideTile, RATIO } from './tiles';
 import { ALGO_NAME, CODE, counterNames, STABLE, type Algo, type SortRun, type SortState } from './model';
 
 export interface StepsState {
@@ -81,6 +82,11 @@ export function drawSteps(v: View, r: Rect, s: StepsState): void {
     drawCodePanel(v.g, v.th, { x: right.x, y: right.y, w: right.w, h: codeH, lines, active: s.player.step.line, title: v.tr('codeTitle'), size });
     drawCounters(v.g, v.th, { x: right.x, y: right.y + codeH + 14, w: right.w, items, size: 15 });
     drawVars(v, st.vars, right.x, right.y + codeH + 14 + countersH + 10, right.w);
+    // Foto zum Verfahren unter Zählern und Variablen (deren Zeile ist immer freigehalten)
+    const top = right.y + codeH + 14 + countersH + 10 + 18;
+    const h = Math.min(105, right.y + right.h - top);
+    const key = s.algo === 'insertion' ? 'karten' : s.algo === 'selection' ? 'kloetze' : 'blasen';
+    if (h >= 52) drawSideTile(v, key, right.x, top, h, Math.min(190, right.w - h * RATIO[key] - 10));
     return;
   }
 

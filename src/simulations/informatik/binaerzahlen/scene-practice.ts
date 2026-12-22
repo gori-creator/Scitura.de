@@ -8,6 +8,7 @@
 import { drawBitLamps } from '../../../sim-core/info';
 import { drawBanner, drawPanel, drawWrapped, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
 import { lampGrid } from './scene-lamps';
+import { drawStackTile } from './tiles';
 import { placeValues, power, type Task, type Verdict } from './model';
 import { DIGITS } from '../../../sim-core/info';
 
@@ -136,7 +137,12 @@ function drawHelp(env: Env, type: string, x: number, y: number, w: number, h: nu
   };
   if (!HIDE_BINARY.has(type)) row(env.tx('Stellenwerte zur Basis 2', 'Place values in base 2'), 2, 8);
   if (!HIDE_HEX_PLACES.has(type)) row(env.tx('Stellenwerte zur Basis 16', 'Place values in base 16'), 16, 4);
-  if (HIDE_HEX_DIGITS.has(type)) return;
+  // Foto ganz unten in der Merkhilfe: nur wenn Platz bleibt und das Foto da ist (ohne Ersatzgrafik)
+  const tape = (): void => {
+    const picH = Math.min(80, y + h - cy - 28);
+    if (picH >= 44 && env.image('lochstreifen')) drawStackTile(env, 'lochstreifen', ix + iw / 2, cy + 4, Math.min(iw, picH * 3), iw);
+  };
+  if (HIDE_HEX_DIGITS.has(type)) return tape();
   label(env, env.tx('Hex-Ziffern und ihr Wert', 'Hex digits and their value'), ix, cy, { size: 13 });
   cy += 22;
   const cols = 8;
@@ -151,7 +157,7 @@ function drawHelp(env: Env, type: string, x: number, y: number, w: number, h: nu
   if (cy + 40 < y + h) {
     env.g.font = `500 13px ${theme.font}`;
     env.g.fillStyle = theme.muted;
-    drawWrapped(
+    cy = drawWrapped(
       env,
       env.tx(
         'Eine Hex-Ziffer steht für genau vier Bits. Dezimal → binär: fortlaufend durch 2 teilen und die Reste von unten nach oben lesen.',
@@ -163,4 +169,5 @@ function drawHelp(env: Env, type: string, x: number, y: number, w: number, h: nu
       19,
     );
   }
+  tape();
 }

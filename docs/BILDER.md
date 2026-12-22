@@ -4375,31 +4375,31 @@ Ab 21.12.2026 plant jede Informatik-Simulation so viele Bilder wie möglich (Reg
 
 ### Binärzahlen und Stellenwertsysteme (binaerzahlen)
 
-Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 1–7); Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
+Steckbrief: `docs/informatik/steckbriefe/binaerzahlen.md`. Ablage `src/assets/sims/binaerzahlen/`. Sieben Fotos, alle transparent (Runde 22 Nr. 1–7), fünf eingebaut, `abakus` und `lochstreifen` noch nicht geliefert; Titelbild Runde 22 Nr. 15, bis dahin `thumb.svg`.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
-| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen, Kachel „1 Bit: an oder aus“ | gezeichneter Kippschalter |
-| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen, Kachel „Bits im Alltag“ (breite Bühne) | Spalten kleiner Kreise |
-| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ | Platine mit acht Chips |
-| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe` | gezeichnete Tasse |
-| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“ (breite Bühne) | Fächer aus sechs Farbstreifen |
-| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unten (breite Bühne) | gezeichneter Abakus |
-| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, Merkhilfe unten (breite Bühne, nur wenn Platz) | ausblenden |
+| `schalter` | `src/assets/sims/binaerzahlen/lichtschalter.webp` | 384 × 384 | Bit-Lampen (4 und 8 Bit), Kachel „1 Bit: an oder aus“ rechts unter der Summenzeile (statt neben den Zahlkarten: dort kein Platz); nur breite Bühne | gezeichneter Kippschalter |
+| `uhr` | `src/assets/sims/binaerzahlen/binaeruhr.webp` | 512 × 384 | Bit-Lampen (4 und 8 Bit), Kachel „Bits im Alltag“ links unter der Summenzeile; nur breite Bühne | Spalten kleiner Kreise |
+| `ram` | `src/assets/sims/binaerzahlen/speicherriegel.webp` | 768 × 256 | Bit-Lampen bei 16 Bit, Kachel „16 Bit = 2 Byte“ links neben der Summenzeile, Unterschrift rechts davon; entfällt bei 390 px (kein Platz unter den Lampen) und bei mehrzeiliger Summe | Platine mit acht Chips |
+| `tasse` | `src/assets/sims/binaerzahlen/kaffeetasse.webp` | 384 × 384 | Hexadezimal, Beispiel `hexcafe`: breit rechts neben den Gruppenzeilen (neben der Merktabelle kein Platz), bei 390 px unter Merktabelle und Hinweis | gezeichnete Tasse |
+| `farben` | `src/assets/sims/binaerzahlen/farbfaecher.webp` | 512 × 384 | Hexadezimal, Kachel „Hex im Alltag: Farbcodes“, nur breite Bühne: bei 8 und 4 Bit unter der Merktabelle, bei 16 Bit rechts neben den Gruppenzeilen | Fächer aus sechs Farbstreifen |
+| `abakus` | `src/assets/sims/binaerzahlen/abakus.webp` | 512 × 384 | Stellenwertsysteme vergleichen, rechte Spalte unter der Stellenwert-Tabelle (breite Bühne ab 640, wenn Platz) | gezeichneter Abakus |
+| `lochstreifen` | `src/assets/sims/binaerzahlen/lochstreifen.webp` | 768 × 256 | Üben, unten in der Merkhilfe (breite Bühne); nur wenn Platz bleibt, bei 1280 px bei Aufgabenarten mit ausgeblendeten Zeilen | ausblenden |
 
 ### Sortierverfahren im Vergleich (sortieren)
 
-Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent, noch nicht geliefert (Runde 22 Nr. 8–14); Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
+Steckbrief: `docs/informatik/steckbriefe/sortieren.md`. Ablage `src/assets/sims/sortieren/`. Sieben Fotos, alle transparent (Runde 22 Nr. 8–14), sechs eingebaut, `zielflagge` noch nicht geliefert; Titelbild Runde 22 Nr. 16, bis dahin `thumb.svg`. Spielkarten nur von der Rückseite, Buchrücken ohne Schrift.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
-| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort (rechts unter den Zählern) | Fächer aus fünf Kartenrücken |
-| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren, Kachel neben bzw. über den Balken | Regal mit unterschiedlich hohen Rechtecken |
-| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, neben dem Zähler „Vergleiche“ | gezeichnete Balkenwaage |
-| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort (rechts unter den Zählern) | Kreise verschiedener Größe |
-| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort (rechts unter den Zählern) | Klötze verschiedener Höhe |
-| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf (Kopfzeile), Aufwand messen (rechte Karte) | gezeichnete Stoppuhr |
-| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Kasten des Siegers (zusätzlich zu „Platz 1“) | karierte Flagge |
+| `karten` | `src/assets/sims/sortieren/spielkarten-faecher.webp` | 512 × 384 | Schritt für Schritt mit Insertion Sort, rechts unter Zählern und Variablen (breite Bühne); bei „Selbst sortieren“ nicht eingebaut | Fächer aus fünf Kartenrücken |
+| `regal` | `src/assets/sims/sortieren/buecherregal.webp` | 768 × 384 | Selbst sortieren: breit links neben den Balken (nur wenn der Rand reicht, also bei wenigen Elementen), bei 390 px über den Balken (entfällt im gelösten Zustand, wenn die Balken sonst zu niedrig würden) | Regal mit unterschiedlich hohen Rechtecken |
+| `waage` | `src/assets/sims/sortieren/balkenwaage.webp` | 384 × 384 | Selbst sortieren, links neben dem Zähler „Vergleiche“ (ohne Unterschrift) | gezeichnete Balkenwaage |
+| `blasen` | `src/assets/sims/sortieren/seifenblasen.webp` | 384 × 384 | Schritt für Schritt mit Bubble Sort, rechts unter Zählern und Variablen (breite Bühne) | Kreise verschiedener Größe |
+| `kloetze` | `src/assets/sims/sortieren/holzkloetze.webp` | 512 × 384 | Schritt für Schritt mit Selection Sort, rechts unter Zählern und Variablen (breite Bühne) | Klötze verschiedener Höhe |
+| `uhr` | `src/assets/sims/sortieren/stoppuhr.webp` | 384 × 384 | Wettlauf: breit links vor der Kopfzeile, bei 390 px rechts oben; Aufwand messen: unten in der rechten bzw. unteren Karte, wenn Platz (ohne Unterschrift) | gezeichnete Stoppuhr |
+| `flagge` | `src/assets/sims/sortieren/zielflagge.webp` | 384 × 256 | Wettlauf, Karte des Siegers zusätzlich zu „Platz 1“: breit rechts in der Namenszeile (nur wenn neben dem Namen Platz ist), bei 390 px links über den kurzen Balken | karierte Flagge |
 
 ### Programmieren mit Blöcken: Roboter in der Miniwelt (roboter-programmieren)
 

@@ -36,6 +36,8 @@ export interface Env {
   focusId: string | null;
   /** Wird beim Zeichnen gefüllt: antippbare Flächen. */
   hits: Hit[];
+  /** Geladenes Foto oder null (dann Ersatzgrafik). */
+  image(key: string): HTMLImageElement | null;
   tx(de: string, en: string): string;
 }
 

@@ -6,6 +6,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { counterItems, drawCounters, StepPlayer, type ArrayStyle } from '../../../sim-core/info';
 import { card, drawSortArray, legendRow, text, type View } from './common';
+import { drawPicture } from './tiles';
 import { ALGO_SHORT, counterNames, placements, stepAtTick, stepTicks, totalTicks, type Algo, type SortRun, type SortState } from './model';
 
 export interface Racer {
@@ -47,8 +48,12 @@ export function drawRace(v: View, r: Rect, s: RaceState): void {
   const tShown = Math.floor(s.t + 1e-9);
   const maxT = raceLength(s.racers);
   const head = wide ? 46 : 58;
-  text(v, v.tr('raceTitle', { t: tShown }), r.x + pad, r.y + pad + 14, { size: wide ? 16 : 14.5, weight: 700 });
-  if (wide) text(v, `${s.inputLabel} · ${v.tr('raceUnit')}`, r.x + pad, r.y + pad + 33, { size: 12.5, color: v.th.muted });
+  // Stoppuhr: breit links vor der Kopfzeile, schmal rechts oben (dort ist Platz)
+  const clock = wide ? 40 : 32;
+  drawPicture(v, 'uhr', { x: wide ? r.x + pad : r.x + r.w - pad - clock, y: r.y + pad - 2, w: clock, h: clock }, false);
+  const headX = r.x + pad + (wide ? clock + 8 : 0);
+  text(v, v.tr('raceTitle', { t: tShown }), headX, r.y + pad + 14, { size: wide ? 16 : 14.5, weight: 700 });
+  if (wide) text(v, `${s.inputLabel} · ${v.tr('raceUnit')}`, headX, r.y + pad + 33, { size: 12.5, color: v.th.muted });
   else {
     text(v, s.inputLabel, r.x + pad, r.y + pad + 32, { size: 12.5, color: v.th.muted });
     text(v, v.tr('raceUnit'), r.x + pad, r.y + pad + 48, { size: 12.5, color: v.th.muted });
@@ -66,7 +71,8 @@ export function drawRace(v: View, r: Rect, s: RaceState): void {
     const accent = finished ? v.th.series[2]! : v.th.series[0]!;
     card(v, box, accent);
     const name = ALGO_SHORT[rc.algo][v.lang];
-    const status = finished ? v.tr('racePlace', { k: ranks[k]!, t: rc.total }) : v.tr('raceRunning');
+    // Am Handy stehen Name und Platz in einer Zeile, deshalb dort kürzer
+    const status = finished ? v.tr(wide ? 'racePlace' : 'racePlaceShort', { k: ranks[k]!, t: rc.total }) : v.tr('raceRunning');
     const inner: Rect = { x: box.x + 10, y: box.y + 8, w: box.w - 20, h: box.h - 16 };
     text(v, name, inner.x, inner.y + 14, { size: 14.5, weight: 700 });
     if (wide) text(v, status, inner.x, inner.y + 33, { size: 12.5, color: finished ? v.th.series[2]! : v.th.muted, weight: finished ? 700 : 400 });
@@ -84,6 +90,14 @@ export function drawRace(v: View, r: Rect, s: RaceState): void {
       v.g.lineWidth = 2.5;
       v.g.strokeRect(box.x + 3, box.y + 3, box.w - 6, box.h - 6);
       v.g.restore();
+      // Zielflagge zusätzlich zum Text; breit rechts in der Namenszeile, schmal links über den (sortierten) kurzen Balken
+      v.g.save();
+      v.g.font = `700 14.5px ${v.th.font}`;
+      const nameW = v.g.measureText(name).width;
+      v.g.restore();
+      const fw = wide ? 36 : 30;
+      if (!wide) drawPicture(v, 'flagge', { x: inner.x, y: inner.y + 20, w: fw, h: fw / 1.5 }, false);
+      else if (nameW + fw + 8 <= inner.w) drawPicture(v, 'flagge', { x: inner.x + inner.w - fw, y: inner.y - 1, w: fw, h: fw / 1.5 }, false);
     }
   });
   if (maxT === 0) text(v, v.tr('raceNothing'), r.x + r.w / 2, r.y + r.h / 2, { size: 14, align: 'center', color: v.th.muted });

@@ -33,6 +33,7 @@ import { drawConvert } from './scene-convert';
 import { drawHex, nibbleSentence } from './scene-hex';
 import { drawLamps, type LampsState } from './scene-lamps';
 import { drawPractice, verdictSentence } from './scene-practice';
+import { IMAGES } from './tiles';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -44,6 +45,7 @@ type Mode = 'lampen' | 'umrechnen' | 'hex' | 'basen' | 'ueben';
  */
 export default defineSimulation({
   id: 'binaerzahlen',
+  images: { ...IMAGES },
   layout: { aspect: 1.6, aspectNarrow: 0.8, aspectPhone: 0.56 },
   animated: true,
   animatedIf: (v) => v.mode === 'umrechnen',
@@ -443,6 +445,7 @@ export default defineSimulation({
         reduced: false,
         focusId: ctx.keyFocus,
         hits: [],
+        image: (key) => ctx.images.get(key) ?? null,
         tx,
       };
     }

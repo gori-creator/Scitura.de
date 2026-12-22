@@ -5,6 +5,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { card, paragraph, text, type View } from './common';
+import { drawPicture } from './tiles';
 import { ALGO_NAME, COST_KINDS, MAX_N, moveCounter, type Algo, type CostKind, type Metric } from './model';
 
 export type Curve = { n: number; v: number }[];
@@ -202,7 +203,11 @@ export function drawCost(v: View, r: Rect, s: CostState): void {
       const col = s.verdict === 'ok' ? v.th.series[2]! : v.th.series[1]!;
       const key = { ok: 'costOk', low: 'costLow', high: 'costHigh', invalid: 'costInvalid' }[s.verdict];
       const exact = s.curves[s.kind].find((q) => q.n === s.n)?.v ?? 0;
-      paragraph(v, v.tr(key, { v: fmtVal(exact) }), ix, y, iw, { size: 13, color: col, weight: 700, maxLines: 3 });
+      y += paragraph(v, v.tr(key, { v: fmtVal(exact) }), ix, y, iw, { size: 13, color: col, weight: 700, maxLines: 3 });
     }
   }
+  // Stoppuhr unten in der Karte, nur wenn unter dem Text Platz ist
+  const room = infoBox.y + infoBox.h - 8 - y - 4;
+  const size = Math.min(wide ? 90 : 44, room);
+  if (size >= 32) drawPicture(v, 'uhr', { x: infoBox.x + (infoBox.w - size) / 2, y: infoBox.y + infoBox.h - 8 - size, w: size, h: size }, false);
 }
