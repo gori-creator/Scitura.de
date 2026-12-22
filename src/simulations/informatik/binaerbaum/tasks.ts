@@ -71,11 +71,11 @@ const kindPath: Maker = (rand, _round, seed) => {
   const x = at(t, pick(deep, rand))!.value;
   const way = visited(t, x);
   const flat = traverse(t, 'pre').map((p) => at(t, p)!.value);
-  const wrongTurn = at(t, search(t, x).end[0] === 'l' ? 'r' : 'l')!.value;
+  const wrongTurn = at(t, search(t, x).end[0] === 'l' ? 'r' : 'l');
   return {
     question: txt(`Gesucht wird ${x}. Welche Knoten sieht die Suche an, der Reihe nach?`, `We search for ${x}. Which nodes does the search look at, in order?`),
     tree: t,
-    ...choice(unique([way.join(', '), flat.slice(0, flat.indexOf(x) + 1).join(', '), [way[0], wrongTurn, ...way.slice(2)].join(', '), way.slice(1).join(', '), [...way].reverse().join(', ')]), rand),
+    ...choice(unique([way.join(', '), flat.slice(0, flat.indexOf(x) + 1).join(', '), ...(wrongTurn ? [[way[0], wrongTurn.value, ...way.slice(2)].join(', ')] : []), way.slice(1).join(', '), [...way].reverse().join(', ')]), rand),
     solution: txt(`An jedem Knoten: kleiner nach links, größer nach rechts. Das ergibt ${way.join(', ')}.`, `At each node: smaller to the left, larger to the right. That gives ${way.join(', ')}.`),
   };
 };
