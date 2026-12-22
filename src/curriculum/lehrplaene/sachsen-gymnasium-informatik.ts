@@ -146,7 +146,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "rekursion"],
         },
         {
           code: "GK3",
@@ -193,7 +193,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK2",
           title: L("Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)", "Advanced course LA 2: data structures and algorithms (32 lessons)"),
           summary: L("Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.", "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "rekursion"],
         },
         {
           code: "LK3",

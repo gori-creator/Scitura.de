@@ -16,6 +16,7 @@
  * - `sql`: kleine lesende SQL-Teilmenge mit Zwischenschritten und Relationenalgebra
  * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
  * - `learn`: Entscheidungsbaum, künstliches Neuron und neuronales Netz lernen, Beispiele auszählen, Vertauschungstafel
+ * - `calls`: Aufrufe eines Programms der Lehrsprache als Stapel und als Baum (Schritte, Anordnung, Zeichnung)
  */
 export * from './steps';
 export * from './bits';
@@ -31,3 +32,4 @@ export * from './net';
 export * from './sql';
 export * from './machine';
 export * from './learn';
+export * from './calls';

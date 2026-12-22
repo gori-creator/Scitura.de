@@ -351,6 +351,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H2",
           title: L("Rekursion (10 %)", "Recursion (10 %)"),
           summary: L("Rekursive Methoden, lineare und baumförmige Aufrufschemata, Fakultät und Fibonacci; im LK endständige Rekursion und Potenz (square-and-multiply).", "Recursive methods, linear and tree-shaped call patterns, factorial and Fibonacci; in the advanced course tail recursion and powers (square-and-multiply)."),
+          simulations: ["rekursion"],
         },
         {
           code: "H3",

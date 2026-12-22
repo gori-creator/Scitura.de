@@ -4718,6 +4718,27 @@ Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`. Ablage `src/as
 | `stempel` | `src/assets/sims/automat-mit-ausgabe/stempel.webp` | 512 × 384 | Entwerfen: richtig | Stempel mit Haken |
 | `lupe` | `src/assets/sims/automat-mit-ausgabe/lupe.webp` | 512 × 384 | Entwerfen: Gegenbeispiel | gezeichnete Lupe |
 | `karten` | `src/assets/sims/automat-mit-ausgabe/karteikarten.webp` | 512 × 384 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel |
+### Rekursion (rekursion)
+
+Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/rekursion/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 38 Nr. 1–12); Titelbild Runde 38 Nr. 13, bis dahin `thumb.svg`. Stapel, Bäume, Türme und Grafiken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 38.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/rekursion/matroschka.webp` (aus `pseudocode-werkstatt/matroschka.webp`) | 384 × 384 | Aufrufstapel (Fakultät), Aufrufbaum (Kette), Üben (Funktion reparieren) | gezeichnetes Motiv |
+| `teller` | `src/assets/sims/rekursion/tellerstapel.webp` (aus `pseudocode-werkstatt/tellerstapel.webp`) | 384 × 384 | Aufrufstapel (Zweierpotenz), Üben (Stapel) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/rekursion/treppe.webp` (aus `roboter-programmieren/treppe.webp`) | 384 × 384 | Aufrufstapel (Summe) | gezeichnetes Motiv |
+| `spiegel` | `src/assets/sims/rekursion/spiegel-im-spiegel.webp` | 384 × 384 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | gezeichnete ineinander liegende Rahmen |
+| `domino` | `src/assets/sims/rekursion/dominosteine.webp` | 384 × 384 | Aufrufstapel (Quersumme) | gezeichnete kippende Steine |
+| `bumerang` | `src/assets/sims/rekursion/bumerang.webp` | 384 × 384 | Aufrufstapel (Ausgabe davor und danach) | gezeichneter Bumerang |
+| `notizen` | `src/assets/sims/rekursion/notizzettel.webp` | 384 × 384 | Aufrufbaum (mit Merken) | drei gezeichnete Zettel |
+| `kaninchen` | `src/assets/sims/rekursion/kaninchen.webp` | 384 × 384 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | zwei gezeichnete Kaninchen |
+| `gitter` | `src/assets/sims/rekursion/gehwegplatten.webp` | 384 × 384 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | gezeichnetes Plattengitter mit Weg |
+| `hanoi` | `src/assets/sims/rekursion/hanoi-holzspiel.webp` | 384 × 384 | Tower of Hanoi (selbst spielen); Üben | gezeichnetes Brett mit drei Stäben |
+| `farn` | `src/assets/sims/rekursion/farnwedel.webp` | 384 × 384 | Grafik (Koch-Kurve) | gezeichneter Farn |
+| `romanesco` | `src/assets/sims/rekursion/romanesco.webp` | 384 × 384 | Grafik (Sierpinski-Dreieck) | gezeichnete Röschen in Spiralen |
+| `eiskristall` | `src/assets/sims/rekursion/eiskristall.webp` | 384 × 384 | Grafik (Koch-Schneeflocke) | gezeichneter sechsstrahliger Stern |
+| `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
+| `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
 
 ## Vorschaubilder beim Teilen (og:image)
 
