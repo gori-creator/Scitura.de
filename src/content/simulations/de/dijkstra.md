@@ -251,6 +251,8 @@ Ein kleines Beispiel: A–B 3, B–C 3, A–C 4. Der Spannbaum nimmt A–B und B
 
 In Netz Nr. 1 kosten die Kanten von Dijkstras Vorgängern zusammen 34. Ein minimaler Spannbaum kostet nur 25. In ihm ist der Weg von A nach G aber länger: mindestens 17 statt 16.
 
+Müssen alle Orte in **einer Rundreise** vorkommen, ist es das Problem des Handlungsreisenden. Darum geht es in [Optimieren](../handlungsreisender/).
+
 ## So benutzt du die Simulation
 
 Wähle oben bei **Ansicht** eines von sechs Themen.
