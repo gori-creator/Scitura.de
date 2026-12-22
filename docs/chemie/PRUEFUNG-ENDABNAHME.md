@@ -57,7 +57,7 @@ PR: –
 | `konzentration` | fertig | Alltagswerte nachgerechnet (z. B. 9 g/L NaCl = 0,154 mol/L, 106 g/L Zucker = 0,31 mol/L), Ansetzen (12,5 g CuSO₄·5H₂O in 250 mL = 0,2 mol/L) und Verdünnen stimmen. Am Handy verdeckt die Lupe die Beschriftung „lösen, auffüllen“ nicht mehr. | – |
 | `massenerhaltung` | fertig | Teilchenbild (176,04 u), Massenverhältnis Fe : S ≈ 7 : 4 und Rest 4,26 g Schwefel nachgerechnet. Keine MUSS. | – |
 | `molares-volumen` | fertig | Vₘ = R · T / p = 24,06 L/mol (20 °C), Gasdichten und Teilchenzahl nachgerechnet. „V_m“ und „N_A“ erscheinen jetzt mit echtem Index (Rechenkarte, Aufgaben, Lernmaterial DE/EN) statt als Rohtext. | – |
-| `nachweise` | fertig | Nachweisreaktionen (Kalkwasser, Knallgas, Glimmspan) fachlich richtig. Keine MUSS. | KANN: große leere Fläche über dem Reagenzglas bei 1280 px. |
+| `nachweise` | fertig | Nachweisreaktionen (Kalkwasser, Knallgas, Glimmspan) fachlich richtig. Keine MUSS. | KANN: ~~große leere Fläche über dem Reagenzglas bei 1280 px.~~ behoben (#778) |
 | `reaktionsgleichung` | fertig | Ausgleichen, Index-Falle (H₂O₂) und Atombilanz geprüft. Keine MUSS. | – |
 
 PR: –
@@ -70,8 +70,8 @@ PR: –
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
 | `stoffmenge` | fertig | Keine Mängel. Nachgerechnet: 10 g Fe = 0,179 mol, N = 1,08·10²³; Masse je Teilchen 9,27·10⁻²³ g; Molvolumen Fe 7,1 / Au 10 / Zucker 215 cm³. | – |
-| `stoffumwandlung` | fertig | Ergebnistext am Handy still gekürzt (6 Beispiele) und bei „Zucker erhitzen“ auch bei 1280 px: Schrift geht jetzt bis 11 px herunter, bevor Sätze entfallen; am Handy bekommt die Ergebniskarte nach dem Versuch mehr Höhe (Kacheln und Versuchskarte schmaler, Tabelle enger, Bild entfällt nur, wenn kein Platz bleibt). Kennzeichen-Kachel „Glühlampe leuchtet“: Beschriftung lag über dem Bild, Bild bei zweizeiliger Beschriftung kleiner. | Am Handy ist die Schrift der Ergebnistabelle 11 px. |
-| `technische-verfahren` | fertig | Nachgerechnet: Kalkbrennen 560 kg CaO / 85,7 %; 3,2 MJ/kg = 178 kJ/mol; 227 kg Kohle; Gegenstrom-Wirksamkeit 75 %. | KANN: Legende „heiß: heißes Wasser“ ist doppelt gemoppelt. |
+| `stoffumwandlung` | fertig | Ergebnistext am Handy still gekürzt (6 Beispiele) und bei „Zucker erhitzen“ auch bei 1280 px: Schrift geht jetzt bis 11 px herunter, bevor Sätze entfallen; am Handy bekommt die Ergebniskarte nach dem Versuch mehr Höhe (Kacheln und Versuchskarte schmaler, Tabelle enger, Bild entfällt nur, wenn kein Platz bleibt). Kennzeichen-Kachel „Glühlampe leuchtet“: Beschriftung lag über dem Bild, Bild bei zweizeiliger Beschriftung kleiner. | ~~Am Handy ist die Schrift der Ergebnistabelle 11 px.~~ behoben (#778) |
+| `technische-verfahren` | fertig | Nachgerechnet: Kalkbrennen 560 kg CaO / 85,7 %; 3,2 MJ/kg = 178 kJ/mol; 227 kg Kohle; Gegenstrom-Wirksamkeit 75 %. | KANN: ~~Legende „heiß: heißes Wasser“ ist doppelt gemoppelt.~~ behoben (#778) |
 | `verbrennung` | fertig | Am Handy fehlten Tabelle und Regeltext (Zerteilung, Oxide), Erklärtexte bei Luft, Feuer und Zerteilung fielen still weg, bei „Fettbrand“ auch bei 1280 px. Behoben: Kartenhöhen richten sich nach dem Bedarf (Tabelle, Text in 11 px), Schrift sinkt bis 11 px vor dem Weglassen; Beschriftung „nur die Oberfläche reagiert“ bleibt im Rand. Nachgerechnet: C₂₅H₅₂ + 38 O₂ Bilanz; 1 g Mg = 41,1 mmol, 1,66 g MgO, 495 mL O₂; 10×10×10 → 48,8 % Oberfläche; Kolbenprober 100 → 79 mL. | Am Handy entfällt in „Luft“ und „Feuer“ wie bisher das Diagramm, weil Tabelle und Text den Platz brauchen; die Brennerkarte (Zerteilung) ist dort klein. |
 | `zellatmung-fotosynthese` | fertig | Merk-Karte am Handy: Sätze verkleinern sich bis 11 px statt zu entfallen, Karten-Aufteilung folgt dem Bedarf. | Handy (aspectPhone 0,42): Fläche nur etwa 250 px breit, Karte „Wohin geht die Energie?“ hat unten noch etwas Leerraum. |
 
@@ -103,10 +103,10 @@ PR: #733
 |---|---|---|---|
 | `boden` | fertig | **Bekannter Fehler:** eigenes Sulfat-Ion (Kern-`drawIon`): saurer Regen bringt je Klick 6 H₃O⁺, 2 NO₃⁻ und 2 SO₄²⁻ (Modell, Zähler, Tests, Lernmaterial DE/EN). „Erst vermuten“ bei der Düngung: Ertragskurve und N-Überschuss erst nach der Vermutung. „24 negative Ladungen“ im Dunkelmodus lesbar. Absätze ohne Kürzung. | Länder prüfen: keine Änderung (unsicher). |
 | `farbstoffe` | fertig | „Licht der Farbe Orange“ statt „orangees Licht“; typografisches Minus in Lösungen; absorbierte/gesehene Farbe je Farbstoff fest hinterlegt; Erklärung zu Methylorange und Phenolphthalein präzisiert. | – |
-| `fotometrie` | fertig | Lambert-Beer-Warnung nur noch bei E > 1,5. λmax-Beschriftung und Farbvergleich am Handy vollständig, nichts überlappt. | KANN: „10^(−E)“ als Text statt Hochzahl. |
+| `fotometrie` | fertig | Lambert-Beer-Warnung nur noch bei E > 1,5. λmax-Beschriftung und Farbvergleich am Handy vollständig, nichts überlappt. | KANN: ~~„10^(−E)“ als Text statt Hochzahl.~~ behoben (#778) |
 | `halbleiter-solarzelle` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (Absätze schrumpfen bis 11 px, kein „…“, kein stilles Weglassen; Test `chemie-absatz`). Lernmaterial DE/EN: Grenze für Silicium etwa 29–33 %, Laborrekord über 26 %. Kennlinie bei „Licht aus“: „größte Leistung“ liegt nicht mehr unter dem Hinweis. | – |
 | `kohlenstoffkreislauf` | fertig | Rückfluss Tiefsee → Oberfläche ergänzt (37 Gt C/a, Netto-Aufnahme 3), Kreislauf damit fast ausgeglichen. pH-Text aus dem Modell (8,02; × 1,46). CO₂-Moleküle im Kern-Stil (`drawAtom`). Gleichungen mit H₃O⁺. Tests und Lernmaterial DE/EN angepasst. | SOLLTE: Pfeile und Zahlen zwischen Pflanzen, Böden und Atmosphäre eng, Pfeil Böden → Atmosphäre kreuzt Kästen. |
-| `leuchtmittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (gleiche Absatzregel wie halbleiter-solarzelle). | KANN: Achsenzahlen „800 1000“ eng. |
+| `leuchtmittel` | fertig | **Bekannter Fehler:** gekürzte Texte am Handy behoben (gleiche Absatzregel wie halbleiter-solarzelle). | KANN: ~~Achsenzahlen „800 1000“ eng.~~ behoben (#778) |
 | `nachhaltigkeit` | fertig | Atomökonomie und E-Faktor am Handy ohne Überlappung, Formel und Rechnung Alu-Recycling vollständig. | – |
 
 PR: –
@@ -173,7 +173,7 @@ PR: #739
 |---|---|---|---|
 | `batterien-akkus` | fertig | Nachgerechnet: 1 g Zn → 0,820 Ah (820 mAh/g). Keine Mängel. | – |
 | `brennstoffzelle` | fertig | Nachgerechnet: 330 Zellen × 300 A → 3723 g H₂/h; Kennlinie η = 53 %. Keine Mängel. | – |
-| `elektrolyse` | fertig | Ansicht Abscheidung, 390 px: Zeilen der Anodenleiter ragten in den Spaltenkopf „Anode (+): Oxidation“. Behoben: Beschriftungen beginnen unterhalb des Kopfes (`ladder.ts`). | Gleichung „Cu²⁺ + 2 e⁻ → Cu“ wird am Handy von der gestrichelten U_Z-Linie berührt (KANN). |
+| `elektrolyse` | fertig | Ansicht Abscheidung, 390 px: Zeilen der Anodenleiter ragten in den Spaltenkopf „Anode (+): Oxidation“. Behoben: Beschriftungen beginnen unterhalb des Kopfes (`ladder.ts`). | ~~Gleichung „Cu²⁺ + 2 e⁻ → Cu“ wird am Handy von der gestrichelten U_Z-Linie berührt (KANN).~~ behoben (#778) |
 | `faraday` | fertig | Konsole: negativer Radius in `arc()` bei Größenänderung. Behoben: Radien mit `Math.max(0, …)` abgesichert (Rohrkuppe, Abscheidung, Diagrammpunkte); Größenänderung 200–1280 px in allen Ansichten ohne Konsolenfehler. | – |
 | `galvanische-zelle` | fertig | Nachgerechnet: ΔG = −212,3 kJ/mol, K ≈ 1,5·10³⁷. Keine Mängel. | – |
 | `korrosion` | fertig | Ansicht Kontakt, 390 px: Ionen-Kugel „Fe²⁺“ lag auf dem Metallsymbol „Fe“. Behoben: Ionen steigen über dem Symbol auf (`contact.ts`). | – |
@@ -238,7 +238,7 @@ PR: #737
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
 | `aggregatzustaende` | fertig | Keine Mängel gefunden; nichts geändert. | – |
-| `chromatografie` | fertig | Handy: Link „Schwarzer Filzstift mit Vergleichsstoffen“ umbricht jetzt (`global.css`, Seite 390 px breit statt 404 px). Ansicht Teilchenmodell: Farbstoff-Teilchen als `drawSphere` (Stofffarben bleiben). `blob()` mit Mindestradius, damit `createRadialGradient` nie einen negativen Radius bekommt. Der „still weggefallen“-Fund kam von `gefahrstoffe` (gleiche Texte). | KANN: Legendenpunkte und Gaschromatograf-Punkte sind noch einfache Kreise. |
+| `chromatografie` | fertig | Handy: Link „Schwarzer Filzstift mit Vergleichsstoffen“ umbricht jetzt (`global.css`, Seite 390 px breit statt 404 px). Ansicht Teilchenmodell: Farbstoff-Teilchen als `drawSphere` (Stofffarben bleiben). `blob()` mit Mindestradius, damit `createRadialGradient` nie einen negativen Radius bekommt. Der „still weggefallen“-Fund kam von `gefahrstoffe` (gleiche Texte). | KANN: ~~Legendenpunkte und Gaschromatograf-Punkte sind noch einfache Kreise.~~ behoben (#778) |
 | `gefahrstoffe` | fertig | `paragraph()` lässt keine Sätze mehr weg: erst enger, dann Schrift bis 11 px, nie „…“. Kennzeichnung: Etikett nimmt nur den Rest der Karte (Text unter dem Etikett wird vorab gemessen), linke Karte breiter; „Wähle Piktogramme …“, H-Sätze und Piktogrammliste stehen jetzt vollständig (Benzin, Brennspiritus, H₂O₂ 30 %). Handy Explosion/Staub: obere Karte niedriger, Zeilen enger, Staub-Text vollständig. Nachgerechnet: NaN₃ 65 g → 37,2 L N₂ (Faktor 1060); Koffein 192 mg/kg · 70 kg = 13,4 g. | KANN: ~~Am Handy sind nur die Kurztexte der H-Sätze zu sehen~~ behoben (#783). Die Bühne zeigt Kurztexte. Die vollständigen H-Sätze stehen in der Lösung unter „Ergebnisse“. |
 | `kristalle` | fertig | `paragraph()` ohne Weglassen (Lösen, Teilchenbild, Kochsalz abkühlen am Handy vollständig, Schrift ab 11 px). Teilchenbild: Kugeln im Kern-Stil; Kochsalz (vertieft) mit `drawIon` Na⁺ (klein) und Cl⁻ (groß), Legende Na⁺/Cl⁻ statt „Teilchen A/B“. | KANN: Alaun und Zucker sind einheitliche `drawSphere`-Kugeln (kein Molekülbild von KAl(SO₄)₂ bzw. Saccharose). |
 | `loesen-diffusion` | fertig | Brom-, Zucker- und Farbstoffteilchen werden bereits mit `drawSphere` im Kern-Stil gezeichnet; keine Änderung nötig. | – |
@@ -252,7 +252,7 @@ PR: #730
 
 | Simulation | Stand | Befund / behoben | Offen |
 |---|---|---|---|
-| `luft` | fertig | `paragraph()` lässt keine Sätze mehr weg (erst enger, dann Schrift bis 11 px, nie „…“): Ergebnis-Texte von Kalkwasser (Ausatem-/Zimmerluft) und Kerze (16 % Sauerstoff, kleines/großes Glas) am Handy jetzt vollständig. | KANN: In der Sauerstoff-Anzeige der Kerze liegt die kleine Marke „16 %“ dicht über dem Bogen. |
+| `luft` | fertig | `paragraph()` lässt keine Sätze mehr weg (erst enger, dann Schrift bis 11 px, nie „…“): Ergebnis-Texte von Kalkwasser (Ausatem-/Zimmerluft) und Kerze (16 % Sauerstoff, kleines/großes Glas) am Handy jetzt vollständig. | KANN: ~~In der Sauerstoff-Anzeige der Kerze liegt die kleine Marke „16 %“ dicht über dem Bogen.~~ behoben (#778) |
 | `naehrstoffe` | fertig | Handy Traubenzucker-Test: Lupenkreis wird nur so groß, wie neben der Farbskala Platz bleibt (keine Überlappung mehr mit „wenig“/„mittel“); „noch nicht eingetaucht“ steht zweizeilig im Kreis statt abgeschnitten. `paragraph()` ohne Weglassen. Brennwerte nach EU 1169/2011 stimmen (Schokolade 2198 kJ, Apfel 206 kJ). | – |
 | `stoffeigenschaften` | fertig | Keine Mängel gefunden; nichts geändert. | – |
 | `trennverfahren` | fertig | Keine Mängel gefunden; nichts geändert. | – |

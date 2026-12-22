@@ -246,9 +246,9 @@ function drawChart(v: View, r: Rect, s: SpektrumState): void {
       g.lineTo(x, baseY + 3);
       g.stroke();
       g.restore();
-      if (narrow && (t === 500 || t === 700 || t === 1500 || t === 2000)) continue;
+      if (narrow && (t === 500 || t === 700 || t === 1000 || t === 1500 || t === 2000)) continue;
       const tx = Math.min(P.x + P.w - 10, Math.max(P.x + 8, x));
-      label(v, v.fmt.num(t, 0), t === 800 ? x - 3 : tx, baseY + 21, { size: 11, align: t === 800 ? 'right' : 'center', color: th.muted });
+      label(v, v.fmt.num(t, 0), t === 800 ? x - 4 : t === 1000 ? x + 3 : tx, baseY + 21, { size: 11, align: t === 800 ? 'right' : t === 1000 ? 'left' : 'center', color: th.muted });
     }
     label(v, T(v, 'Wellenlänge in nm (ab 800 nm gestaucht)', 'wavelength in nm (compressed beyond 800 nm)'), P.x + P.w / 2, baseY + 37, { size: 11.5, align: 'center', color: th.muted });
     label(v, T(v, 'sichtbar', 'visible'), (x380 + x780) / 2, P.y + 8, { size: 11, align: 'center', color: th.muted });

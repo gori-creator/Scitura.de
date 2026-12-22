@@ -132,16 +132,16 @@ export function drawPropTable(v: View, r: Rect, t: { head: [string, string, stri
   const g = v.g;
   // eng gesetzt nur, wenn wenig Höhe bleibt (Handy); sonst wie bisher
   const compact = r.w < 400 && r.h < 140;
-  const size = compact ? 11 : r.w < 400 ? 12 : 12.5;
+  const size = r.w < 400 ? 12 : 12.5;
   // erste Spalte so breit, dass das längste Wort eines Eigenschaftsnamens ungetrennt passt
   let longest = 0;
   for (const row of t.rows) for (const word of row[0].split(/\s+/)) longest = Math.max(longest, measure(v, word, size, 600));
   const c0 = Math.min(r.w * 0.4, Math.max(r.w * (compact ? 0.24 : 0.3), longest + (compact ? 10 : 12)));
   const c1 = (r.w - c0) / 2;
   const lineH = Math.round(size * 1.2);
-  label(v, t.head[0], r.x, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
-  label(v, t.head[1], r.x + c0, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
-  label(v, t.head[2], r.x + c0 + c1, r.y + 8, { size: 11.5, color: v.th.muted, weight: 600 });
+  label(v, t.head[0], r.x, r.y + 8, { size: 12, color: v.th.muted, weight: 600 });
+  label(v, t.head[1], r.x + c0, r.y + 8, { size: 12, color: v.th.muted, weight: 600 });
+  label(v, t.head[2], r.x + c0 + c1, r.y + 8, { size: 12, color: v.th.muted, weight: 600 });
   let y = r.y + 17;
   for (const [name, a, b, changed] of t.rows) {
     const la = wrap(v, a, c1 - 8, size).slice(0, 2);
