@@ -167,7 +167,7 @@ export default defineSimulation({
         { value: '7', label: L('7', '7') },
         { value: '127', label: L('127', '127') },
         { value: '1023', label: L('1023', '1023') },
-        { value: '1048575', label: L('1 048 575', '1,048,575') },
+        { value: '1048575', label: L('1\u202f048\u202f575', '1\u202f048\u202f575') },
       ],
       default: '1023',
       visibleIf: is('vergleich'),
@@ -372,12 +372,14 @@ export default defineSimulation({
         case 'einfuegen': {
           const s = insertView();
           const place = nextPlace(s);
-          if (!veil || place === null) return null;
+          if (!veil) return null;
+          if (place === null) return tr('rAllIn', { h: height(s.tree) });
           return tr('rEinfuegen', { x: s.values[s.k]!, p: place ? slotName(tv, s.tree, place) : tr('rRoot') });
         }
         case 'loeschen': {
           const s = deleteView();
-          if (!veil || s.pick === null) return null;
+          if (!veil) return null;
+          if (s.pick === null) return tr('rNoPick');
           const node = at(s.tree, find(s.tree, s.pick)!)!;
           const [a, b] = substitutes(node);
           return a === undefined ? tr('rCase', { x: s.pick, c: tr(`case_${caseOf(node)}`) }) : tr('rLoeschen', { a, b: b! });
@@ -388,7 +390,8 @@ export default defineSimulation({
         }
         case 'hoehe': {
           const s = heightView();
-          if (veil && s.goal !== 'frei') return tr('rHoeheEx', { a: s.goal === 'flach' ? '4, 2, 6, 1, 3, 5, 7' : '1, 2, 3, 4, 5, 6, 7' });
+          if (veil && s.goal === 'frei') return tr('rFree');
+          if (veil) return tr('rHoeheEx', { a: s.goal === 'flach' ? '4, 2, 6, 1, 3, 5, 7' : '1, 2, 3, 4, 5, 6, 7' });
           return s.order.length === KEYS ? tr('rHoehe', { a: s.order.join(', '), h: height(build(s.order)) }) : null;
         }
         case 'vergleich': {
