@@ -169,7 +169,7 @@ function drawClockedRs(v: View, r: Rect, now: { s: 0 | 1; r: 0 | 1; c: 0 | 1; q:
   lab('R', 20, 92, 'right');
   lab('S', 198, 28, 'left');
   lab('R', 198, 82, 'left');
-  lab(v.hidden ? 'Q' : `Q = ${levelText(now.q)}`, 278, 28, 'left');
+  lab(v.hidden ? 'Q' : `Q = ${levelText(now.q)}`, 246, 14, 'left');
 }
 
 export function drawClockView(v: View, r: Rect, s: ClockState): void {
