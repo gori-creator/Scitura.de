@@ -98,7 +98,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ISN.2",
               title: L("Rechnen und Speichern mit Logikgattern", "Computing and storing with logic gates"),
               summary: L("Grundverständnis der technischen Funktionsweise: Logikgatter (NOT, AND, OR, XOR), einfache Rechen- und Speicherschaltungen.", "Basic understanding of the technology: logic gates (NOT, AND, OR, XOR), simple arithmetic and memory circuits."),
-              simulations: ["logikgatter", "addierer"],
+              simulations: ["logikgatter", "addierer", "flipflop"],
             },
             {
               code: "ISN.3",
@@ -150,7 +150,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF2",
           title: L("Grundfach: Aufbau und Funktionsweise eines Rechners", "Basic course: structure and operation of a computer"),
           summary: L("Assembler und Maschinensprache (Registermaschine als Modellrechner), Übersetzung und Interpretation, Komponenten eines Rechners (Von-Neumann-Architektur, Buskonzept), logische Grundlagen, Schaltnetze und Schaltwerke.", "Assembler and machine language (register machine as a model computer), translation and interpretation, components of a computer (von Neumann architecture, bus concept), logic basics, combinational and sequential circuits."),
-          simulations: ["logikgatter", "addierer", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "GF3",
@@ -168,7 +168,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF5",
           title: L("Grundfach: Informatische Modellierung", "Basic course: computing modelling"),
           summary: L("Zustandsbasierte Modelle (Basiskonzepte, Darstellung, Systembeschreibung, Simulation), objektorientierte Modellierung (Basiskonzepte, Beziehungen, Vererbung, Prinzipien) und Implementierung zu einfachen Problembereichen.", "State-based models (basic concepts, representation, system description, simulation), object-oriented modelling (basic concepts, relations, inheritance, principles) and implementation for simple problem domains."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "GF6",
@@ -180,7 +180,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "turingmaschine"],
+          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
         },
         {
           code: "LF2",

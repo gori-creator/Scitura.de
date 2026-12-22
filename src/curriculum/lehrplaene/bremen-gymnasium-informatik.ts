@@ -155,13 +155,13 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q6",
           title: L("Sprachen und Automaten (für den Grundkurs verzichtbar)", "Languages and automata (can be omitted in the basic course)"),
           summary: L("Syntax und Semantik natürlicher und formaler Sprachen, Sprachen und Grammatiken, Chomsky-Hierarchie, Automatenmodelle und zustandsorientierte Modellierung, Grenzen der Berechenbarkeit.", "Syntax and semantics of natural and formal languages, languages and grammars, Chomsky hierarchy, automaton models and state-based modelling, limits of computability."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "Q7",
           title: L("Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)", "Technical computer science and distributed systems (can be omitted in the basic course)"),
           summary: L("Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.", "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."),
-          simulations: ["binaerzahlen", "logikgatter", "addierer", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "Q8",

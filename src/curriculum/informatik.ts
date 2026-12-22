@@ -384,7 +384,21 @@ export const informatik: Subject = {
         ]),
         topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
           // Nr. 31 in docs/INFORMATIK-PLAN.md
-          planned('automat-mit-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [9, 13]),
+          {
+            id: 'automat-mit-ausgabe',
+            status: 'ready',
+            slug: L('automaten-mit-ausgabe', 'automata-with-output'),
+            title: L('Automaten mit Ausgabe', 'Automata with output'),
+            summary: L(
+              'Am Getränkeautomaten und an der Fußgängerampel sehen, wie ein Mealy-Automat an jedem Übergang etwas ausgibt, Automatentafel und Zustandsdiagramm vergleichen und eigene Automaten entwerfen. Mit Aufgaben.',
+              'See on a drinks machine and pedestrian lights how a Mealy machine outputs something on every transition, compare transition table and state diagram and design your own machines. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Automat mit Ausgabe', 'Mealy-Automat', 'Moore-Automat', 'Transduktor', 'Ausgabefunktion', 'Überführungsfunktion', 'Automatentafel', 'Zustandsdiagramm', 'Ausgabewort', 'Getränkeautomat', 'Ampel', 'Paritätsbit', 'Serienaddierer'],
+              ['automaton with output', 'Mealy machine', 'Moore machine', 'transducer', 'output function', 'transition function', 'transition table', 'state diagram', 'output word', 'drinks machine', 'traffic lights', 'parity bit', 'serial adder'],
+            ),
+          },
         ]),
         topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
           // Nr. 85 in docs/INFORMATIK-PLAN.md
@@ -392,7 +406,21 @@ export const informatik: Subject = {
         ]),
         topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
           // Nr. 33 in docs/INFORMATIK-PLAN.md
-          planned('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [10, 13]),
+          {
+            id: 'grammatiken',
+            status: 'ready',
+            slug: L('formale-sprachen-grammatiken', 'formal-languages-grammars'),
+            title: L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'),
+            summary: L(
+              'Wörter Schritt für Schritt ableiten, den Ableitungsbaum wachsen sehen, Syntaxdiagramme ablaufen, reguläre Ausdrücke testen, Grammatik und Automat vergleichen und Sprachen in die Chomsky-Hierarchie einordnen. Mit Aufgaben.',
+              'Derive words step by step, watch the parse tree grow, walk through syntax diagrams, test regular expressions, compare grammar and automaton and place languages in the Chomsky hierarchy. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['formale Sprache', 'Grammatik', 'Ableitung', 'Ableitungsbaum', 'Terminal', 'Nichtterminal', 'Syntaxdiagramm', 'EBNF', 'BNF', 'regulärer Ausdruck', 'reguläre Grammatik', 'kontextfreie Grammatik', 'Chomsky-Hierarchie', 'Mehrdeutigkeit', 'Syntax', 'Kellerautomat'],
+              ['formal language', 'grammar', 'derivation', 'parse tree', 'terminal', 'nonterminal', 'syntax diagram', 'railroad diagram', 'EBNF', 'BNF', 'regular expression', 'regex', 'regular grammar', 'context-free grammar', 'Chomsky hierarchy', 'ambiguity', 'pushdown automaton'],
+            ),
+          },
         ]),
         topic('turingmaschine', L('Turingmaschine', 'Turing machine'), [
           // Nr. 35 in docs/INFORMATIK-PLAN.md
@@ -508,7 +536,21 @@ export const informatik: Subject = {
         ]),
         topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
           // Nr. 39 in docs/INFORMATIK-PLAN.md
-          planned('flipflop', L('Speichern mit Flipflops', 'Storing with flip-flops'), [9, 13]),
+          {
+            id: 'flipflop',
+            status: 'ready',
+            slug: L('speichern-mit-flipflops', 'storing-with-flip-flops'),
+            title: L('Speichern mit Flipflops', 'Storing with flip-flops'),
+            summary: L(
+              'RS-Flipflop aus zwei NOR- oder NAND-Gattern mit sichtbarer Rückkopplung, verbotener Zustand, D-Latch gegen flankengesteuertes D-Flipflop im Zeitdiagramm, Register, Schieberegister und Zähler. Mit Aufgaben.',
+              'SR flip-flop made of two NOR or NAND gates with visible feedback, the forbidden state, D latch versus edge-triggered D flip-flop in a timing diagram, registers, shift registers and counters. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Flipflop', 'RS-Flipflop', 'D-Flipflop', 'Latch', 'Speicher', 'Rückkopplung', 'NOR', 'NAND', 'Takt', 'Taktflanke', 'Register', 'Schieberegister', 'Zähler', 'Frequenzteiler', 'Schaltwerk', 'bistabil'],
+              ['flip-flop', 'SR flip-flop', 'D flip-flop', 'latch', 'memory', 'feedback', 'NOR', 'NAND', 'clock', 'edge triggered', 'register', 'shift register', 'counter', 'frequency divider', 'sequential circuit', 'bistable'],
+            ),
+          },
         ]),
         topic('betriebssystem', L('Betriebssystem und Prozesse', 'Operating system and processes'), [
           // Nr. 73 in docs/INFORMATIK-PLAN.md

@@ -121,7 +121,16 @@ const UP = -Math.PI / 2;
 const Q = Math.PI / 4;
 
 /** Alle Wege und Beschriftungen berechnen. `measure` liefert die Textbreite. */
-export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, name: (sym: number) => string, box?: Rect, names?: readonly string[]): DfaLayout {
+export function layoutDfa(
+  d: Dfa,
+  gm: DfaGeom,
+  measure: (s: string) => number,
+  name: (sym: number) => string,
+  box?: Rect,
+  names?: readonly string[],
+  /** Eigene Beschriftung je Pfeil (z. B. „Eingabe / Ausgabe“), Zeilen mit `\n` getrennt; leer = keine. */
+  edgeText?: (from: number, syms: readonly number[]) => string,
+): DfaLayout {
   const c = d.states.map((s) => statePx(gm, s));
   const groups = edgeGroups(d);
   const R = gm.r;
@@ -167,6 +176,9 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     busy[d.start]!.push(a);
   }
 
+  const textOf = (e: { from: number; syms: number[] }) => (edgeText ? edgeText(e.from, e.syms) : e.syms.map(name).join(', '));
+  const widthOf = (s: string) => Math.max(...s.split('\n').map(measure));
+
   // Schleifen, am liebsten oben
   for (const e of groups) {
     if (e.from !== e.to) continue;
@@ -174,7 +186,7 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
       const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
       // Auch die Beschriftung muss noch in den Rahmen passen
-      const half = (measure(e.syms.map(name).join(', ')) + 8) / 2;
+      const half = (widthOf(textOf(e)) + 8) / 2;
       const lx = tip.x + Math.cos(x) * half * 0.6;
       return outside(tip, 6) || near(tip, [e.from], R + 8) || (!!box && (lx - half < box.x || lx + half > box.x + box.w));
     });
@@ -235,15 +247,25 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
       })
     : [];
 
+  if (edgeText) {
+    const spots = groups.map((e) => {
+      const text = textOf(e);
+      return { ...e, pts: paths.get(e)!, text, label: { x: 0, y: 0, w: text ? widthOf(text) + 8 : 0, h: text ? 19 + 16 * (text.split('\n').length - 1) : 0 } };
+    });
+    placeFree(spots, c, R, start, nameRects, box);
+    return { gm, centers: c, edges: spots, start, names: nameRects };
+  }
+
   // Beschriftungen neben die Kurve, möglichst frei
   // Schleifen zuerst: Sie haben die wenigsten Möglichkeiten
   const labelled: EdgePath[] = [...groups]
     .sort((a, b) => Number(b.from === b.to) - Number(a.from === a.to))
     .map((e) => {
       const pts = paths.get(e)!;
-      const text = e.syms.map(name).join(', ');
-      const w = measure(text) + 8;
-      const h = 19;
+      const text = textOf(e);
+      if (!text) return { ...e, pts, text, label: { x: 0, y: 0, w: 0, h: 0 } };
+      const w = widthOf(text) + 8;
+      const h = 19 + 16 * (text.split('\n').length - 1);
       let label: Rect = { x: 0, y: 0, w, h };
       let bad = Infinity;
       const self = e.from === e.to;
@@ -283,6 +305,71 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
   return { gm, centers: c, edges, start, names: nameRects };
 }
 
+/** Fläche, mit der ein Rechteck einen Kreis berührt (grob: Tiefe des Eindringens). */
+export function circleDepth(q: Rect, p: Pt, r: number): number {
+  const dx = Math.max(q.x - p.x, 0, p.x - q.x - q.w);
+  const dy = Math.max(q.y - p.y, 0, p.y - q.y - q.h);
+  return Math.max(0, r - Math.hypot(dx, dy));
+}
+
+const DIRS = Array.from({ length: 8 }, (_, i) => ({ x: Math.cos((i * Math.PI) / 4), y: Math.sin((i * Math.PI) / 4), diagonal: i % 2 }));
+
+/**
+ * Freie Lage für eigene (breite, mehrzeilige) Beschriftungen suchen: entlang des
+ * eigenen Pfeils in acht Richtungen und mit wachsendem Abstand. Kreise, andere
+ * Beschriftungen und der Rahmen wiegen schwer, gekreuzte Pfeile weniger. Ein
+ * zweiter Durchgang rückt jede Beschriftung noch einmal, wenn alle liegen.
+ */
+function placeFree(edges: EdgePath[], c: readonly Pt[], R: number, start: DfaLayout['start'], names: readonly Rect[], box: Rect | undefined): void {
+  const startPts = start ? Array.from({ length: 9 }, (_, k) => ({ x: start.from.x + ((start.to.x - start.from.x) * k) / 8, y: start.from.y + ((start.to.y - start.from.y) * k) / 8 })) : [];
+  const order = edges.filter((e) => e.text).sort((a, b) => Number(b.from === b.to) - Number(a.from === a.to) || b.label.w - a.label.w);
+  const done = new Set<EdgePath>();
+  for (let pass = 0; pass < 2; pass++) {
+    for (const e of order) {
+      const { w, h } = e.label;
+      const candidates: { q: Rect; cost: number }[] = [];
+      for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88]) {
+        const p = e.pts[Math.round(t * (e.pts.length - 1))]!;
+        for (const d of DIRS) {
+          for (const gap of [3, 9, 17, 28]) {
+            const off = gap + Math.abs(d.x) * (w / 2) + Math.abs(d.y) * (h / 2);
+            const q: Rect = { x: p.x + d.x * off - w / 2, y: p.y + d.y * off - h / 2, w, h };
+            candidates.push({ q, cost: Math.abs(t - 0.5) * 8 + gap * 0.3 + d.diagonal });
+          }
+        }
+      }
+      candidates.sort((a, b) => a.cost - b.cost);
+      let bad = Infinity;
+      for (const { q, cost } of candidates) {
+        if (cost >= bad) break;
+        let n = cost;
+        if (box) {
+          const over = Math.max(0, box.x + 2 - q.x) + Math.max(0, q.x + w - box.x - box.w + 2) + Math.max(0, box.y + 2 - q.y) + Math.max(0, q.y + h - box.y - box.h + 2);
+          if (over) n += 200 + over * 4;
+        }
+        for (const p of c) {
+          const depth = circleDepth(q, p, R + 1);
+          if (depth) n += 60 + depth * 2;
+        }
+        for (const o of names) if (overlap(o, q)) n += 80;
+        for (const o of edges) if (o !== e && done.has(o) && overlap(o.label, q)) n += 90;
+        if (startPts.some((z) => inRect(q, z.x, z.y))) n += 20;
+        if (n >= bad) continue;
+        // Pfeile: der eigene darf nicht durchgestrichen werden, fremde möglichst auch nicht
+        for (const o of edges) {
+          if (o.pts.some((z) => inRect(q, z.x, z.y))) n += o === e ? 30 : 18;
+          if (n >= bad) break;
+        }
+        if (n < bad) {
+          bad = n;
+          e.label = q;
+        }
+      }
+      done.add(e);
+    }
+  }
+}
+
 export interface DfaDrawOptions {
   /** Zustand, in dem der Automat gerade ist. */
   current?: number | null;
@@ -297,6 +384,8 @@ export interface DfaDrawOptions {
   names?: readonly string[];
   /** Schrift der Beschriftungen. */
   mono?: string;
+  /** Eigene Namen in den Kreisen (sonst q0, q1, …). */
+  stateLabels?: readonly string[];
 }
 
 function arrow(g: CanvasRenderingContext2D, pts: readonly Pt[], size: number): void {
@@ -382,14 +471,16 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.font = `${on || sel ? 700 : 600} ${Math.max(13, Math.min(16, R * 0.66))}px ${th.font}`;
-    g.fillText(stateName(i), p.x, p.y + 1);
+    g.fillText(o.stateLabels?.[i] ?? stateName(i), p.x, p.y + 1);
   });
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   for (const e of lay.edges) {
     const on = hot(e);
     g.font = `${on ? 700 : 600} 14px ${o.mono ?? th.font}`;
-    halo(g, th, e.text, e.label.x + e.label.w / 2, e.label.y + e.label.h / 2 + 1, on ? cur : th.text);
+    if (!e.text) continue;
+    const lines = e.text.split('\n');
+    lines.forEach((line, k) => halo(g, th, line, e.label.x + e.label.w / 2, e.label.y + e.label.h / 2 + 1 + (k - (lines.length - 1) / 2) * 16, on ? cur : th.text));
   }
   if (o.names) {
     g.font = `500 12.5px ${th.font}`;
