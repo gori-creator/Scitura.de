@@ -219,7 +219,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "Q3.3",
@@ -242,7 +242,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
           summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
-          simulations: ["logikgatter", "addierer"],
+          simulations: ["logikgatter", "addierer", "flipflop"],
         },
         {
           code: "Q4.2",

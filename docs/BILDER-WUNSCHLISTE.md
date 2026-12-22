@@ -1,5 +1,161 @@
 # Bilder-Wunschliste
 
+## Runde 104 · Informatik: Bilder für `flipflop` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r104-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gatter, Leitungen, Wahrheitstafeln, Zeitdiagramme, Register und Zähler zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/flipflop.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `wippschalter.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 2 | `ruftaster.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 3 | `klingeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 4 | `wippe.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 5 | `steckbrett.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 6 | `quarz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 7 | `drehkreuz.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 8 | `ampeltaster.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 9 | `speicherriegel.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 10 | `schalterreihe.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 11 | `laufschrift.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 12 | `netzstecker.webp` | 384 × 384 | transparent | flipflop | hoch | offen |
+| 13 | `usbstick.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 14 | `armbanduhr.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+| 15 | `druckkugelschreiber.webp` | 384 × 384 | transparent | flipflop | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter | Der Schalter bleibt, wie man ihn drückt: Er speichert. |
+| 2 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe | Einmal drücken, der Ruf bleibt gespeichert. |
+| 3 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster | Gegenbeispiel: Die Klingel speichert nichts. |
+| 4 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe | Ausbalanciert entscheidet eine Kleinigkeit. |
+| 5 | Verboten | gezeichnetes Steckbrett | Die Schaltung zum Nachbauen. |
+| 6 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz | Der Quarz gibt den Takt vor. |
+| 7 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz | Ein Stoß, ein Schritt: wie eine Flanke. |
+| 8 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster | Die Anforderung bleibt gespeichert. |
+| 9 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel | Speicher aus vielen Milliarden Bits. |
+| 10 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe | Viele Bits nebeneinander einstellen. |
+| 11 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige | Muster wandern Stelle für Stelle. |
+| 12 | Register | gezeichnete Steckdose mit Stecker | Ohne Strom ist der Inhalt weg. |
+| 13 | Register | gezeichneter USB-Stick | Gegenstück: Flash-Speicher behält Daten. |
+| 14 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr | Die Quarzuhr teilt ihren Takt bis auf eine Sekunde. |
+| 15 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber | Jeder Druck kippt den Zustand: halbe Frequenz. |
+
+### Prompts
+
+1. > A white wall rocker light switch with a single wide rocker pressed to one side, front view at a slight angle
+2. > A stainless steel elevator call button panel with one large round button lit by a warm ring and one smaller round button below, completely blank, front view
+3. > A small brass doorbell push button on a plain rectangular metal plate without any nameplate, front view
+4. > A simple wooden playground seesaw perfectly level on a triangular pivot, one red ball on each end, side view
+5. > A small solderless electronics breadboard with one black chip, two tiny push switches and two small round LEDs, joined by a few short coloured jumper wires that cross in the middle, seen from above at a slight angle
+6. > A small silver metal can quartz crystal with two thin wire legs, rounded oblong shape, completely blank surface, front view
+7. > A waist-high stainless steel tripod turnstile at an entrance, three arms, seen at a slight angle
+8. > A yellow pedestrian crossing push button box mounted on a short grey pole, one round button and one small unlit lamp, no symbols, front view
+9. > A computer memory module with a row of black chips on a green circuit board and gold edge contacts, completely blank chips, front view
+10. > A blue electronic DIP switch block with eight tiny white sliders, some up and some down, completely blank, seen from above at a slight angle
+11. > A small black LED dot matrix display panel showing only a soft abstract diagonal stripe pattern of red dots, no letters, front view
+12. > A European Schuko wall socket with a black mains plug just pulled out and lying beside it with a short cable, front view
+13. > A plain dark blue USB flash drive with a metal connector, completely blank, seen from above at a slight angle
+14. > A simple analogue wristwatch with a white dial with tick marks only and a plain dark strap, front view
+15. > A retractable click ballpoint pen with a silver push button on top and a blue body, lying diagonally, completely blank
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 16 | `flipflop` | two rounded translucent glass blocks one above the other, connected crosswise by two glowing cables that loop back from each block into the other, a small lit marble at the upper output and an unlit one at the lower output | offen |
+
+## Runde 103 · Informatik: Bilder für `automat-mit-ausgabe` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r103-<lauf>`.
+
+Automat, Ampellampen, Münzwerte, Diagramme und Tafeln zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Gegenstände aus dem Alltag, auch eines je Beispielautomat. Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `getraenkeautomat.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 2 | `muenzen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 3 | `flasche.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 4 | `rueckgabeschale.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 5 | `ampeltaster.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 6 | `fussgaengerampel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 7 | `zebrastreifen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 8 | `datenkabel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 9 | `negativ.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 10 | `reissverschluss.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 11 | `foerderband.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 12 | `kippschalter.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 13 | `wuerfelpaar.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 14 | `drei-kegel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 15 | `rechenrahmen.webp` | 512 × 384 | transparent | automat-mit-ausgabe | hoch | offen |
+| 16 | `baukasten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 17 | `stempel.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 18 | `lupe.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+| 19 | `karteikarten.webp` | 512 × 384 | transparent | automat-mit-ausgabe | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Ersatzgrafik | Grund |
+|---|---|---|---|
+| 1 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten | trägt die Ansicht bzw. das Beispiel |
+| 2 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen | Alltagsbezug auf freier Fläche |
+| 3 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche | trägt die Ansicht bzw. das Beispiel |
+| 4 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen | Alltagsbezug auf freier Fläche |
+| 5 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste | trägt die Ansicht bzw. das Beispiel |
+| 6 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel | Alltagsbezug auf freier Fläche |
+| 7 | Ampel: Straßenszene | gezeichnete Streifen | Alltagsbezug auf freier Fläche |
+| 8 | Tafel: Paritätsbit | zwei Stecker mit Kabel | trägt die Ansicht bzw. das Beispiel |
+| 9 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern | trägt die Ansicht bzw. das Beispiel |
+| 10 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss | Alltagsbezug auf freier Fläche |
+| 11 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten | trägt die Ansicht bzw. das Beispiel |
+| 12 | Tafel: Wechsel melden | gezeichneter Kippschalter | Alltagsbezug auf freier Fläche |
+| 13 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl | trägt die Ansicht bzw. das Beispiel |
+| 14 | Tafel: 111 erkennen | drei Kegel | Alltagsbezug auf freier Fläche |
+| 15 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln | trägt die Ansicht bzw. das Beispiel |
+| 16 | Entwerfen; Aufgaben | drei verbundene Kugeln | Alltagsbezug auf freier Fläche |
+| 17 | Entwerfen: richtig | Stempel mit Haken | Alltagsbezug auf freier Fläche |
+| 18 | Entwerfen: Gegenbeispiel | gezeichnete Lupe | Alltagsbezug auf freier Fläche |
+| 19 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel | Alltagsbezug auf freier Fläche |
+
+### Prompts
+
+1. `getraenkeautomat.webp`: „a modern drinks vending machine seen straight from the front, rows of plain unlabelled bottles behind glass, neutral colours“
+2. `muenzen.webp`: „a small pile of plain gold and silver coloured coins without any stamp, lettering or portrait“
+3. `flasche.webp`: „a single small bottle of apple spritzer without label, standing upright“
+4. `rueckgabeschale.webp`: „the metal coin return tray of a vending machine with two plain coins in it“
+5. `ampeltaster.webp`: „a yellow pedestrian crossing push button box mounted on a short pole, without lettering“
+6. `fussgaengerampel.webp`: „a pedestrian traffic light on a pole with the red lamp lit, plain round lamps without figures“
+7. `zebrastreifen.webp`: „a short section of road with a zebra crossing, seen at a slight angle from above, isolated as a slab“
+8. `datenkabel.webp`: „a data cable with two plugs, coiled loosely“
+9. `negativ.webp`: „a short strip of photographic negative film showing inverted colours of a simple landscape“
+10. `reissverschluss.webp`: „a half open zipper with large alternating teeth, close up“
+11. `foerderband.webp`: „a short conveyor belt carrying three small parcels in a row“
+12. `kippschalter.webp`: „a metal toggle switch on a small plate“
+13. `wuerfelpaar.webp`: „two identical white dice showing the same number of pips“
+14. `drei-kegel.webp`: „three identical wooden skittles standing in a row“
+15. `rechenrahmen.webp`: „a wooden counting frame with coloured beads“
+16. `baukasten.webp`: „three wooden balls connected by wooden rods forming a triangle, construction toy“
+17. `stempel.webp`: „a wooden rubber stamp next to a green check mark it has printed“
+18. `lupe.webp`: „a magnifying glass with a dark handle“
+19. `karteikarten.webp`: „a small stack of blank index cards, slightly fanned out“
+
 ## Runde 101 · Informatik: Bilder für `turingmaschine` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r101-<lauf>`.
