@@ -313,24 +313,6 @@ export const informatik: Subject = {
             ),
           },
         ]),
-        topic('komplexitaet', L('Laufzeit und Komplexität', 'Running time and complexity'), [
-          // Nr. 20 in docs/INFORMATIK-PLAN.md
-          {
-            id: 'laufzeit',
-            status: 'ready',
-            slug: L('laufzeit', 'running-time'),
-            title: L('Laufzeit und O-Notation', 'Running time and big-O notation'),
-            summary: L(
-              'Schritte kleiner Programme zählen und auf dem eigenen Gerät stoppen, Wachstum von log n bis 2ⁿ vergleichen, besten und schlechtesten Fall finden und eine obere Schranke begründen. Zum Schluss: Lösungen finden oder nur prüfen, P und NP. Mit Aufgaben.',
-              'Count the steps of small programs and time them on your own device, compare growth from log n to 2ⁿ, find the best and worst case and justify an upper bound. Finally: finding solutions or just checking them, P and NP. With tasks.',
-            ),
-            grades: [10, 13],
-            keywords: L(
-              ['Laufzeit', 'O-Notation', 'Landau-Notation', 'Komplexität', 'Aufwand', 'Schritte zählen', 'Wachstum', 'logarithmisch', 'linear', 'quadratisch', 'exponentiell', 'bester Fall', 'schlechtester Fall', 'obere Schranke', 'P und NP', 'Brute Force'],
-              ['running time', 'big-O notation', 'complexity', 'cost', 'counting steps', 'growth', 'logarithmic', 'linear', 'quadratic', 'exponential', 'best case', 'worst case', 'upper bound', 'P and NP', 'brute force'],
-            ),
-          },
-        ]),
         topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
           // Nr. 25 in docs/INFORMATIK-PLAN.md
           // Nr. 25 in docs/INFORMATIK-PLAN.md
@@ -347,6 +329,24 @@ export const informatik: Subject = {
             keywords: L(
               ['Dijkstra', 'kürzester Weg', 'kürzeste Wege', 'gewichteter Graph', 'Abstand', 'Vorgänger', 'Prioritätsliste', 'Prioritätswarteschlange', 'Greedy', 'Navigation', 'Navi', 'Routenplaner', 'A*', 'A-Stern', 'Heuristik', 'negative Kante', 'Breitensuche'],
               ['Dijkstra', 'shortest path', 'shortest paths', 'weighted graph', 'distance', 'predecessor', 'priority queue', 'greedy', 'navigation', 'route planner', 'A*', 'A star', 'heuristic', 'negative edge', 'breadth-first search'],
+            ),
+          },
+        ]),
+        topic('komplexitaet', L('Laufzeit und Komplexität', 'Running time and complexity'), [
+          // Nr. 20 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'laufzeit',
+            status: 'ready',
+            slug: L('laufzeit', 'running-time'),
+            title: L('Laufzeit und O-Notation', 'Running time and big-O notation'),
+            summary: L(
+              'Schritte kleiner Programme zählen und auf dem eigenen Gerät stoppen, Wachstum von log n bis 2ⁿ vergleichen, besten und schlechtesten Fall finden und eine obere Schranke begründen. Zum Schluss: Lösungen finden oder nur prüfen, P und NP. Mit Aufgaben.',
+              'Count the steps of small programs and time them on your own device, compare growth from log n to 2ⁿ, find the best and worst case and justify an upper bound. Finally: finding solutions or just checking them, P and NP. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Laufzeit', 'O-Notation', 'Landau-Notation', 'Komplexität', 'Aufwand', 'Schritte zählen', 'Wachstum', 'logarithmisch', 'linear', 'quadratisch', 'exponentiell', 'bester Fall', 'schlechtester Fall', 'obere Schranke', 'P und NP', 'Brute Force'],
+              ['running time', 'big-O notation', 'complexity', 'cost', 'counting steps', 'growth', 'logarithmic', 'linear', 'quadratic', 'exponential', 'best case', 'worst case', 'upper bound', 'P and NP', 'brute force'],
             ),
           },
         ]),
