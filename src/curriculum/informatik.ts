@@ -288,7 +288,7 @@ export const informatik: Subject = {
               'Ein Feld mit dem Index durchlaufen, beim Einfügen Werte verschieben, in der verketteten Liste Zeiger umhängen. Der Blick in den Speicher erklärt, warum beide ihre Stärken haben. Mit Aufgaben.',
               'Walk through an array with an index, shift values when inserting, rehook pointers in a linked list. A look into memory explains why both have their strengths. With tasks.',
             ),
-            grades: [9, 13],
+            grades: [8, 13],
             keywords: L(
               ['Feld', 'Array', 'Reihung', 'Index', 'verkettete Liste', 'Knoten', 'Zeiger', 'Referenz', 'dynamische Datenstruktur', 'Einfügen', 'Löschen', 'Minimum', 'Linear Search', 'Speicher', 'Adresse'],
               ['array', 'index', 'linked list', 'node', 'pointer', 'reference', 'dynamic data structure', 'insert', 'delete', 'minimum', 'Linear Search', 'memory', 'address'],

@@ -4984,6 +4984,10 @@ Steckbrief: `docs/informatik/steckbriefe/listen.md`. Ablage `src/assets/sims/lis
 | `kettenglieder` | `src/assets/sims/listen/kettenglieder.webp` | 384 × 384 | Zeiger umhängen (Knoten löschen); Üben | vier gezeichnete Kettenglieder |
 | `schnitzeljagd` | `src/assets/sims/listen/schnitzeljagd.webp` | 384 × 384 | Im Speicher (verkettete Liste); Üben | gezeichneter Zettel mit Pfeil und eine Spur |
 | `playlist` | `src/assets/sims/listen/playlist.webp` | 384 × 384 | Vergleich (Wert mit Index lesen); Üben | gezeichnetes Handy mit fünf Listenzeilen |
+| `schliessfaecher` | `src/assets/sims/listen/schliessfaecher.webp` (Kopie aus `von-neumann-rechner`, sobald geliefert) | 384 × 384 | Feld durchlaufen (Lesen); Üben | acht gezeichnete Schließfächer |
+| `briefkaesten` | `src/assets/sims/listen/briefkaesten.webp` (Kopie aus `internet-weg`, sobald geliefert) | 384 × 384 | Feld durchlaufen (Lesen, Schreiben); Üben | sechs gezeichnete Briefkästen |
+| `wegweiser` | `src/assets/sims/listen/wegweiser.webp` (Kopie aus `routing`, sobald geliefert) | 384 × 384 | Vergleich (Stelle erst suchen); Üben | gezeichneter Wegweiser |
+| `domino` | `src/assets/sims/listen/dominosteine.webp` (Kopie aus `rekursion`, sobald geliefert) | 384 × 384 | Vergleich (vorn einfügen); Üben | sechs gezeichnete Dominosteine |
 
 ## Vorschaubilder beim Teilen (og:image)
 

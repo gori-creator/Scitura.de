@@ -1,6 +1,6 @@
 # Feld und verkettete Liste (listen) – Normal
 
-Klassenstufen: 9–13 · Länder: BY Inf10 2, Inf11 1s, Inf12 2; BW 8.2, 9.2, BF2, LF2; HB Q2, Q8; HH M3, S3.1; HE Q1.4; MV 9.1, Q2.1, Q3.3; NI 12–13 LF1.3; NW Q1, Q2; RP LF4; SL 10.1.2, E3, H4; SH A3, AD3; SN LK2; ST K1.2; TH Q4.3 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `listen-felder`
+Klassenstufen: 8–13 · Länder: BY Inf10 2, Inf11 1s, Inf12 2; BW 8.2, 9.2, BF2, LF2; HB Q2, Q8; HH M3, S3.1; HE Q1.4; MV 9.1, Q2.1, Q3.3; NI 12–13 LF1.3; NW Q1, Q2; RP LF4; SL 10.1.2, E3, H4; SH A3, AD3; SN LK2; ST K1.2; TH Q4.3 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `listen-felder`
 
 ## Lernziele
 
@@ -60,4 +60,4 @@ Lehrsprache (Programme laufen im Interpreter, jeder Schritt stammt daraus), Code
 
 ## Bilder
 
-6 Fotos aus anderen Simulationen übernommen, 8 neue und das Titelbild bestellt: Runde 46 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+6 Fotos aus anderen Simulationen übernommen, 4 kommen als Kopie, sobald sie für andere Simulationen geliefert sind, 8 neue und das Titelbild bestellt: Runde 46 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
