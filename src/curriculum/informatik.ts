@@ -948,6 +948,24 @@ export const informatik: Subject = {
           // Nr. 60 in docs/INFORMATIK-PLAN.md
           planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
         ]),
+        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
+          // Nr. 61 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'one-time-pad',
+            status: 'ready',
+            slug: L('xor-one-time-pad', 'xor-one-time-pad'),
+            title: L('XOR und One-Time-Pad', 'XOR and the one-time pad'),
+            summary: L(
+              'Bits mit XOR verknüpfen, Nachrichten mit Zufallsschlüssel verschlüsseln, prüfen, warum das sicher ist, und sehen, was ein doppelt benutzter Schlüssel verrät. Mit Bildern und Aufgaben.',
+              'Combine bits with XOR, encrypt messages with a random key, check why this is secure and see what a key used twice gives away. With pictures and tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['XOR', 'exklusives Oder', 'Antivalenz', 'One-Time-Pad', 'Einmalschlüssel', 'Zufallsschlüssel', 'Verschlüsselung', 'perfekte Sicherheit', 'Schlüssel wiederverwenden', 'Crib', 'Bitmaske', 'Kryptologie', 'ASCII', 'Geheimtext'],
+              ['XOR', 'exclusive or', 'one-time pad', 'random key', 'encryption', 'perfect secrecy', 'key reuse', 'crib dragging', 'bit mask', 'cryptology', 'ASCII', 'ciphertext'],
+            ),
+          },
+        ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
           {
@@ -969,10 +987,6 @@ export const informatik: Subject = {
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md
           planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
-        ]),
-        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
-          // Nr. 61 in docs/INFORMATIK-PLAN.md
-          planned('one-time-pad', L('XOR und One-Time-Pad', 'XOR and the one-time pad'), [10, 13]),
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md

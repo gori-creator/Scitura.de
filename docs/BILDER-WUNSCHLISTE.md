@@ -1,5 +1,46 @@
 # Bilder-Wunschliste
 
+## Runde 116 · Informatik: Bilder für `one-time-pad` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r116-<lauf>`.
+
+Bits, Pixelbilder, Lampe und Texte zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Sieben weitere Fotos sind schon da und aus anderen Simulationen übernommen (Lichtschalter, Würfel, Münze, Notizblock, Briefumschlag, Brief mit Siegel, Schlüsselbund). Steckbrief: `docs/informatik/steckbriefe/one-time-pad.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kurierkoffer.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 2 | `folien.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 3 | `abreissblock.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 4 | `wuerfelbecher.webp` | 512 × 384 | transparent | one-time-pad | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Warum sicher?, Bedingung „Verteilen“; Üben (Art 12) | ca. 330 × 360 / 340 × 170 | gezeichneter Koffer mit zwei Schnallen |
+| 2 | Bild verschlüsseln (Folien ergeben ODER, nicht XOR) | ca. 330 × 190 / 340 × 110 | zwei gezeichnete halbdurchsichtige Folien mit Punkten |
+| 3 | Bedingung „lang genug“; Schlüssel wiederverwendet; Üben (Art 10) | ca. 390 × 190 / 340 × 150 | gezeichneter Block mit losem Blatt |
+| 4 | Bedingung „zufällig“; Üben (Art 11) | ca. 330 × 360 / 340 × 200 | gezeichneter Becher mit zwei Würfeln |
+
+### Prompts
+
+1. > A closed black metal attaché case with two brass combination latches and a sturdy handle, standing upright, front view at a slight angle
+2. > Two square transparent plastic overhead-projector sheets lying partly on top of each other, each with a scattered pattern of small black squares, slight reflections, seen from above at an angle
+3. > A small tear-off notepad with a glued top edge, the top sheet half torn off and lifted, blank sheets with faint ruled lines, no writing, seen at a slight angle
+4. > A brown leather dice cup lying tilted with three plain white dice with black dots rolling out of it, seen at an angle from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `one-time-pad` | a small tear-off notepad on a wooden table next to two white dice and a sealed cream envelope with a red wax seal, one sheet torn off and lying beside it, no writing, seen from above at an angle | offen |
+
 ## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r55-<lauf>`.

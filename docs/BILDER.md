@@ -4622,6 +4622,24 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
 
+### XOR und One-Time-Pad (one-time-pad)
+
+Steckbrief: `docs/informatik/steckbriefe/one-time-pad.md`. Ablage `src/assets/sims/one-time-pad/`. Sieben Fotos sind aus anderen Simulationen übernommen (Kopien). Vier neue (Runde 116 Nr. 1–4) sind offen; dort steht die Ersatzgrafik. Bits, Pixelbilder, Lampe, Schalter und Texte sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 116.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `schalter` | `src/assets/sims/one-time-pad/lichtschalter.webp` | 384 × 384 | XOR (Wechselschaltung); Schlüssel wiederverwendet; Üben | Lichtschalter (aus `binaerzahlen`) |
+| `wuerfel` | `src/assets/sims/one-time-pad/spielwuerfel.webp` | 435 × 483 | One-Time-Pad (Zufall); Üben | zwei Würfel (aus `halteproblem`) |
+| `muenze` | `src/assets/sims/one-time-pad/muenze-kopf.webp` | 480 × 480 | Caesar-Vergleich; Bild verschlüsseln; Üben | Münze (aus `gesetz-grosse-zahlen`) |
+| `block` | `src/assets/sims/one-time-pad/notizblock.webp` | 512 × 384 | One-Time-Pad (Sender); Bedingung „nur einmal“; Üben | Block mit Stift (aus `objekte-klassen`) |
+| `umschlag` | `src/assets/sims/one-time-pad/briefumschlag.webp` | 512 × 384 | One-Time-Pad (Empfänger); Üben | Umschlag (aus `internet-weg`) |
+| `brief` | `src/assets/sims/one-time-pad/brief-siegel.webp` | 512 × 384 | Bedingung „geheim“; Üben | Umschlag mit Siegel (aus `caesar`) |
+| `bund` | `src/assets/sims/one-time-pad/schluesselbund.webp` | 512 × 384 | Jede Nachricht passt; Üben | Ring mit Schlüsseln (aus `caesar`) |
+| `koffer` | `src/assets/sims/one-time-pad/kurierkoffer.webp` | 512 × 384 | Bedingung „Verteilen“; Üben | Koffer mit zwei Schnallen |
+| `folien` | `src/assets/sims/one-time-pad/folien.webp` | 512 × 384 | Bild verschlüsseln | zwei Folien mit Punkten |
+| `abreissblock` | `src/assets/sims/one-time-pad/abreissblock.webp` | 512 × 384 | Bedingung „lang genug“; Schlüssel wiederverwendet; Üben | Block mit losem Blatt |
+| `becher` | `src/assets/sims/one-time-pad/wuerfelbecher.webp` | 512 × 384 | Bedingung „zufällig“; Üben | Würfelbecher mit zwei Würfeln |
+
 ### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
 
 Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos (Runde 30 Nr. 1–11): 9 eingebaut 22.12.2026, 2 noch offen (`klingelschild.webp`, `wanduhr.webp`), dort steht die Ersatzgrafik; Titelbild Runde 30 Nr. 12, eingebaut. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.

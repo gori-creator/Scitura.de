@@ -330,7 +330,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E4",
           title: L("Klassische kryptographische Verfahren (5 Std.)", "Classical cryptographic methods (5 h)"),
           summary: L("Grundbegriffe der Chiffrierung, historische Transpositions- und Substitutionsverfahren, Kerckhoffs, One-Time-Pad und Angriffsarten.", "Basic concepts of encryption, historical transposition and substitution ciphers, Kerckhoffs, one-time pad and types of attack."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "one-time-pad"],
         },
         {
           code: "E5",
