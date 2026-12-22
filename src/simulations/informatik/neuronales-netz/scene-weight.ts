@@ -156,6 +156,8 @@ function drawSum(v: View, r: Rect, s: WeightState): void {
   });
   const y = r.y + 34 + rows.length * lh;
   const sl = Number(slope.toFixed(3)) < 0 ? `(${f.num(slope, 3)})` : f.num(slope, 3);
-  const next = Math.max(-SLICE_RANGE, Math.min(SLICE_RANGE, w - s.rate * slope));
-  paragraph(v, `${v.tr('wNew')} ≈ ${f.num(w, 2)} − ${f.num(s.rate)} · ${sl} ≈ ${s.hidden ? '?' : f.num(next, 2)}`, x, y, r.w - 20, { size: 13, weight: 700, color: mainColor(v), maxLines: 2 });
+  const next = w - s.rate * slope;
+  // Das Diagramm endet bei ±6: Größere Sprünge bleiben am Rand stehen, die Rechnung zeigt trotzdem den echten Wert
+  const edge = Math.abs(next) > SLICE_RANGE && !s.hidden ? ` ${v.tr('wEdge', { n: f.num(Math.sign(next) * SLICE_RANGE) })}` : '';
+  paragraph(v, `${v.tr('wNew')} ≈ ${f.num(w, 2)} − ${f.num(s.rate)} · ${sl} ≈ ${s.hidden ? '?' : f.num(next, 2)}${edge}`, x, y, r.w - 20, { size: 13, weight: 700, color: mainColor(v), maxLines: 3 });
 }

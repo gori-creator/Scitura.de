@@ -32,7 +32,7 @@ export function neuronWork(v: Tv, s: ForwardState): { inputs: number[]; products
   const w = s.net.w[k]![j]!;
   return {
     inputs: [...inputs],
-    products: w.map((q, i) => `${v.fmt.num(q, 2)} · ${paren(v, inputs[i]!)} = ${v.fmt.num(q * inputs[i]!, 2)}`),
+    products: w.map((q, i) => `${v.fmt.num(q, 2)} · ${paren(v, inputs[i]!)} ${v.fmt.approx(q * inputs[i]!, 2)}`),
     sum: f.sums[k]![j]!,
     bias: s.net.b[k]![j]!,
     out: f.outs[k]![j]!,
@@ -84,7 +84,7 @@ function drawWork(v: View, r: Rect, s: ForwardState): void {
     // Schmal und zweispaltig ist kein Platz für die Namen der Gewichte
     const names = !v.compact || cols === 1;
     if (names) text(v, `w${sub(i + 1)}·${from}${sub(i + 1)}`, cx, cy, { size: 11.5 + big, color: v.th.muted });
-    text(v, s.hidden ? `${p.split(' = ')[0]} = ?` : p, cx + (names ? 40 + 3 * big : 0), cy, { size: 12 + big, weight: 600, color: s.hidden ? v.th.text : p.includes('= −') ? badColor(v) : okColor(v) });
+    text(v, s.hidden ? `${p.split(/ [=≈] /)[0]} = ?` : p, cx + (names ? 40 + 3 * big : 0), cy, { size: 12 + big, weight: 600, color: s.hidden ? v.th.text : /[=≈] −/.test(p) ? badColor(v) : okColor(v) });
   });
   let y = r.y + (roomy ? 42 : 36) + per * lh;
   const hide = s.hidden;

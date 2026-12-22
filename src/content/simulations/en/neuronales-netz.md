@@ -57,7 +57,7 @@ The output is always a **sigmoid**: y = 1 / (1 + e^(−z)) ≈ 0.97. From 0.5 on
 
 ## Training: better step by step
 
-At the beginning weights and bias are **random**. They come from a **start number** from 1 to 6. The same settings always give the same result.
+At the beginning weights and bias are **random**. They come from a **start number** from 1 to 6. In the same browser the same settings always give the same result.
 
 During **training** this happens again and again:
 
@@ -88,12 +88,12 @@ In the view “Trials” only one setting is different at a time. Each network i
 
 | Rate | 0.01 | 0.1 | 1 | 3 | 10 | 30 |
 |---|---|---|---|---|---|---|
-| Training correct | 25 | 39 | 40 | 40 | 40 | 33 |
-| Test correct | 28 | 34 | 34 | 35 | 35 | 33 |
+| Training correct | 25 | 39 | 40 | 40 | 40 | jumps |
+| Test correct | 28 | 34 | 34 | 35 | about 35 | jumps |
 
 [Trial with neurons](?mode=versuch&ds=kekse&hy=n1&hs=2) · [Trial with the learning rate](?mode=versuch&ds=kekse&hy=rate&hs=5)
 
-Steps that are too small hardly get anywhere. Steps that are too large jump over good values. With 4 neurons and rate 30 only 20 of 40 training points are correct after 100 epochs: [training jumps around](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
+Steps that are too small hardly get anywhere. Steps that are too large jump over good values. With rate 30 the network does not settle: clearly fewer points are correct, and even tiny rounding differences between two browsers give other numbers. Example with 4 neurons after 100 epochs: [training jumps around](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
 
 ## Overfitting
 

@@ -57,7 +57,7 @@ Die Ausgabe ist immer ein **Sigmoid**: y = 1 / (1 + e^(−z)) ≈ 0,97. Ab 0,5 z
 
 ## Training: Schritt für Schritt besser
 
-Am Anfang sind Gewichte und Bias **zufällig**. Sie kommen aus einer **Startnummer** von 1 bis 6. Gleiche Einstellungen ergeben immer dasselbe Ergebnis.
+Am Anfang sind Gewichte und Bias **zufällig**. Sie kommen aus einer **Startnummer** von 1 bis 6. Gleiche Einstellungen ergeben im selben Browser immer dasselbe Ergebnis.
 
 Beim **Training** passiert immer wieder dies:
 
@@ -88,12 +88,12 @@ In der Ansicht „Versuche“ ist immer nur eine Einstellung verschieden. Jedes 
 
 | Lernrate | 0,01 | 0,1 | 1 | 3 | 10 | 30 |
 |---|---|---|---|---|---|---|
-| Training richtig | 25 | 39 | 40 | 40 | 40 | 33 |
-| Test richtig | 28 | 34 | 34 | 35 | 35 | 33 |
+| Training richtig | 25 | 39 | 40 | 40 | 40 | springt |
+| Test richtig | 28 | 34 | 34 | 35 | etwa 35 | springt |
 
 [Versuch mit Neuronen](?mode=versuch&ds=kekse&hy=n1&hs=2) · [Versuch mit der Lernrate](?mode=versuch&ds=kekse&hy=rate&hs=5)
 
-Zu kleine Schritte kommen kaum voran. Zu große Schritte springen über gute Werte hinweg. Bei 4 Neuronen und Lernrate 30 sind nach 100 Epochen nur noch 20 von 40 Trainingspunkten richtig: [Das Training springt](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
+Zu kleine Schritte kommen kaum voran. Zu große Schritte springen über gute Werte hinweg. Bei Lernrate 30 kommt das Netz nicht zur Ruhe: Es sind deutlich weniger Punkte richtig, und schon winzige Rundungsunterschiede zwischen zwei Browsern ergeben andere Zahlen. Beispiel mit 4 Neuronen nach 100 Epochen: [Das Training springt](?mode=training&ds=kekse&n1=4&lr=30&ep=100).
 
 ## Überanpassung
 

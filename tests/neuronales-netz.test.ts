@@ -8,6 +8,7 @@ import {
   bestEpoch,
   courseStore,
   descend,
+  pickNeuron,
   hits,
   MAX_EPOCH,
   NETS_OVER,
@@ -59,6 +60,14 @@ const after = (c: Config, epoch: number) => {
   const course = startCourse(c);
   return { course, net: trainTo(course, epoch) };
 };
+
+describe('Gewähltes Neuron aus dem Link', () => {
+  it('bleibt auch bei kaputten Angaben im Netz', () => {
+    const net = { w: [[[1], [1], [1]], [[1]]] };
+    expect(pickNeuron('0.2', net)).toEqual([0, 2]);
+    for (const [sel, want] of [['-1', [0, 0]], ['-1.', [0, 0]], ['0.-3', [0, 0]], ['9.9', [1, 0]], ['0.9', [0, 2]], ['x.y', [0, 0]], ['', [0, 0]]] as const) expect(pickNeuron(sel, net)).toEqual(want);
+  });
+});
 
 describe('Daten', () => {
   it('je 40 Trainings- und Testpunkte, zur Hälfte aus beiden Gruppen, ohne Überschneidung', () => {
