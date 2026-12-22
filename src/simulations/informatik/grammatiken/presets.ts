@@ -19,6 +19,6 @@ export const PRESETS = [
   { id: 'regex-anbn', label: L('Reicht a*b* für aⁿbⁿ?', 'Is a*b* enough for aⁿbⁿ?'), values: val({ mode: 'regex', rx: 'a*b*', w: 'aab', k: 3, zl: 'anbn' }) },
   { id: 'chomsky', label: L('Chomsky: Grammatik Typ 2, Sprache Typ 3', 'Chomsky: grammar type 2, language type 3'), values: val({ mode: 'chomsky', cl: 'astarbstar', gv: 2, w: 'aabbb' }) },
   { id: 'hierarchy', label: L('Chomsky: aⁿbⁿcⁿ', 'Chomsky: aⁿbⁿcⁿ'), values: val({ mode: 'chomsky', cl: 'anbncn', gv: 1, w: 'aabbcc' }) },
-  { id: 'own', label: L('Eigene Grammatik: Wörter mit mehr a als b', 'Own grammar: more a than b'), values: val({ mode: 'ableiten', gr: 'eigen', eg: 'S>aS|aSb|a', z: 'aaab', d: '' }) },
+  { id: 'own', label: L('Eigene Grammatik: aⁿbᵐ mit n > m', 'Own grammar: aⁿbᵐ with n > m'), values: val({ mode: 'ableiten', gr: 'eigen', eg: 'S>aS|aSb|a', z: 'aaab', d: '' }) },
   { id: 'quiz', label: L('Üben: 15 Aufgabenarten', 'Practice: 15 kinds of tasks'), values: val({ mode: 'ueben', qn: 1, qa: '' }) },
 ];

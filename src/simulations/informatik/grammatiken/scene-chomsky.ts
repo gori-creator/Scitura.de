@@ -35,7 +35,7 @@ function rings(v: View, r: Rect, s: ChomskyState): void {
   const g = v.g;
   const th = v.th;
   const series = [th.series[5]!, th.series[4]!, th.series[3]!, th.series[2]!];
-  const each = r.h / 4;
+  const each = (r.h - 14) / 4;
   for (let type = 0; type <= 3; type++) {
     const inset = type * 10;
     const box: Rect = { x: r.x + inset, y: r.y + type * each, w: r.w - 2 * inset, h: r.h - type * each - type * 4 };
