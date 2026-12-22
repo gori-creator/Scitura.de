@@ -1,5 +1,59 @@
 # Bilder-Wunschliste
 
+## Runde 106 · Informatik: Bilder für `nea-dea` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r106-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zustandsdiagramme, Bäume, Tabellen, Eingabebänder und Zahlen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/nea-dea.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 70 px Breite erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, landscape format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `heckenlabyrinth.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 2 | `weggabelung.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 3 | `wuerfel.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 4 | `wollknaeuel.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 5 | `astgabel.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 6 | `zahlenschloss.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 7 | `lupe.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 8 | `suchhunde.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 9 | `sockenpaar.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 10 | `handzaehler.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 11 | `perlenkette.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 12 | `fernglas.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 13 | `schluesselbund.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 14 | `karteikasten.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+| 15 | `baukasten.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 16 | `stempel.webp` | 512 × 384 | transparent | nea-dea | mittel | offen |
+| 17 | `wegweiser.webp` | 512 × 384 | transparent | nea-dea | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Ersatzgrafik | Prompt |
+|---|---|---|---|
+| 1 | Üben (welches Wort wird akzeptiert) | gezeichnetes Heckenlabyrinth mit Figur am Eingang | „a small square garden hedge maze seen from diagonally above, green trimmed hedges, one entrance gap“ |
+| 2 | Durchlaufen (selbst raten); Üben (Folgemenge) | gezeichnete Weggabelung mit Schild | „a forest path that splits into two paths, seen from a standing viewpoint, with one plain wooden post at the fork, as a small isolated diorama with a soft irregular edge“ |
+| 3 | Durchlaufen (Weg würfeln); Üben (Aussagen über NEAs) | zwei gezeichnete Würfel | „two white dice with black dots, one slightly in front of the other“ |
+| 4 | Üben (aktive Zustände) | gezeichnetes Wollknäuel mit losem Faden | „a ball of red wool with one loose thread curling away from it“ |
+| 5 | Üben (Zahl der Wege) | gezeichneter verzweigter Ast mit Blättern | „a small young tree without background, the trunk forking several times into clearly visible branches with a few green leaves“ |
+| 6 | Endet auf ab; Üben (kürzestes Wort) | gezeichnetes Zahlenschloss mit drei Rädchen | „a brass combination padlock with three blank dials and a closed steel shackle“ |
+| 7 | Enthält aba; Üben (Sprache erkennen) | gezeichnete Lupe über einem Blatt mit Zeilen | „a magnifying glass with a black handle resting tilted on a sheet of paper with blurred unreadable lines“ |
+| 8 | Anfang und Ende a | zwei gezeichnete Hunde | „two search dogs (one Labrador, one German shepherd) sniffing the ground, walking in two different directions, no people, no leash writing“ |
+| 9 | Zwei gleiche nacheinander | gezeichnetes Paar Socken | „a pair of identical striped blue socks lying side by side“ |
+| 10 | Gerade viele a oder b (ε) | gezeichneter Handzähler mit Knopf | „a chrome mechanical hand tally counter with a thumb button and a blank number window“ |
+| 11 | Erst a, dann b (a*b*) | gezeichnete Kette mit zwei Farben | „a string of beads lying in a gentle curve, first several red beads and then several blue beads“ |
+| 12 | n-tes Zeichen von hinten; Üben (2ⁿ) | gezeichnetes Fernglas | „black binoculars standing upright, seen slightly from the side“ |
+| 13 | Teilmengen selbst machen; Üben (Höchstzahl) | gezeichneter Schlüsselbund | „a key ring with four different metal keys fanned out“ |
+| 14 | Teilmengenkonstruktion; Üben (Tabellenzeile) | gezeichneter Karteikasten | „a small wooden index card box with several blank cards and tab dividers“ |
+| 15 | Eigener NEA | drei gezeichnete verbundene Kugeln | „a wooden construction toy: three coloured balls connected by wooden rods to a triangle“ |
+| 16 | Teilmengen fertig; Üben (Endzustände) | gezeichneter Stempel mit Haken | „a wooden rubber stamp standing next to its green ink pad“ |
+| 17 | Üben (ε-Hülle) | gezeichneter Wegweiser mit zwei Armen | „a wooden signpost with two blank arrow boards pointing in different directions“ |
+
 ## Runde 104 · Informatik: Bilder für `flipflop` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r104-<lauf>`.

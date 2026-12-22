@@ -348,7 +348,21 @@ export const informatik: Subject = {
         ]),
         topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
           // Nr. 32 in docs/INFORMATIK-PLAN.md
-          planned('nea-dea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [12, 13]),
+          {
+            id: 'nea-dea',
+            status: 'ready',
+            slug: L('nichtdeterministische-automaten', 'nondeterministic-automata'),
+            title: L('Nichtdeterministische Automaten', 'Nondeterministic automata'),
+            summary: L(
+              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Teilmengenkonstruktion Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
+              'See how an NFA follows all paths at once, build the DFA step by step with the powerset construction and compare the numbers of states. With your own automata and tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['NEA', 'nichtdeterministischer Automat', 'DEA', 'Nichtdeterminismus', 'Teilmengenkonstruktion', 'Potenzmengenkonstruktion', 'Powerset Construction', 'ε-Übergang', 'ε-Hülle', 'reguläre Sprache', 'endlicher Automat'],
+              ['NFA', 'nondeterministic automaton', 'DFA', 'nondeterminism', 'powerset construction', 'subset construction', 'ε-transition', 'ε-closure', 'regular language', 'finite automaton'],
+            ),
+          },
         ]),
         topic('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [
           // Nr. 34 in docs/INFORMATIK-PLAN.md

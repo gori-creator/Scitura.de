@@ -4802,6 +4802,30 @@ Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/f
 | `uhr` | `src/assets/sims/flipflop/armbanduhr.webp` | 384 × 384 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr |
 | `stift` | `src/assets/sims/flipflop/druckkugelschreiber.webp` | 384 × 384 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber |
 
+### Nichtdeterministische Automaten (nea-dea)
+
+Steckbrief: `docs/informatik/steckbriefe/nea-dea.md`. Ablage `src/assets/sims/nea-dea/`. 17 Fotos, noch nicht geliefert (Runde 106 Nr. 1–17). Diagramme, Bäume, Tabellen, Bänder und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 106.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `labyrinth` | `src/assets/sims/nea-dea/heckenlabyrinth.webp` | 512 × 384 | Üben (welches Wort wird akzeptiert) | gezeichnetes Heckenlabyrinth mit Figur am Eingang |
+| `gabelung` | `src/assets/sims/nea-dea/weggabelung.webp` | 512 × 384 | Durchlaufen (selbst raten); Üben (Folgemenge) | gezeichnete Weggabelung mit Schild |
+| `wuerfel` | `src/assets/sims/nea-dea/wuerfel.webp` | 512 × 384 | Durchlaufen (Weg würfeln); Üben (Aussagen über NEAs) | zwei gezeichnete Würfel |
+| `faden` | `src/assets/sims/nea-dea/wollknaeuel.webp` | 512 × 384 | Üben (aktive Zustände) | gezeichnetes Wollknäuel mit losem Faden |
+| `baum` | `src/assets/sims/nea-dea/astgabel.webp` | 512 × 384 | Üben (Zahl der Wege) | gezeichneter verzweigter Ast mit Blättern |
+| `zahlenschloss` | `src/assets/sims/nea-dea/zahlenschloss.webp` | 512 × 384 | Endet auf ab; Üben (kürzestes Wort) | gezeichnetes Zahlenschloss mit drei Rädchen |
+| `lupe` | `src/assets/sims/nea-dea/lupe.webp` | 512 × 384 | Enthält aba; Üben (Sprache erkennen) | gezeichnete Lupe über einem Blatt mit Zeilen |
+| `hunde` | `src/assets/sims/nea-dea/suchhunde.webp` | 512 × 384 | Anfang und Ende a | zwei gezeichnete Hunde |
+| `socken` | `src/assets/sims/nea-dea/sockenpaar.webp` | 512 × 384 | Zwei gleiche nacheinander | gezeichnetes Paar Socken |
+| `zaehler` | `src/assets/sims/nea-dea/handzaehler.webp` | 512 × 384 | Gerade viele a oder b (ε) | gezeichneter Handzähler mit Knopf |
+| `perlen` | `src/assets/sims/nea-dea/perlenkette.webp` | 512 × 384 | Erst a, dann b (a*b*) | gezeichnete Kette mit zwei Farben |
+| `fernglas` | `src/assets/sims/nea-dea/fernglas.webp` | 512 × 384 | n-tes Zeichen von hinten; Üben (2ⁿ) | gezeichnetes Fernglas |
+| `schluessel` | `src/assets/sims/nea-dea/schluesselbund.webp` | 512 × 384 | Teilmengen selbst machen; Üben (Höchstzahl) | gezeichneter Schlüsselbund |
+| `karten` | `src/assets/sims/nea-dea/karteikasten.webp` | 512 × 384 | Teilmengenkonstruktion; Üben (Tabellenzeile) | gezeichneter Karteikasten |
+| `baukasten` | `src/assets/sims/nea-dea/baukasten.webp` | 512 × 384 | Eigener NEA | drei gezeichnete verbundene Kugeln |
+| `stempel` | `src/assets/sims/nea-dea/stempel.webp` | 512 × 384 | Teilmengen fertig; Üben (Endzustände) | gezeichneter Stempel mit Haken |
+| `wegweiser` | `src/assets/sims/nea-dea/wegweiser.webp` | 512 × 384 | Üben (ε-Hülle) | gezeichneter Wegweiser mit zwei Armen |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
