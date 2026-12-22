@@ -39,7 +39,7 @@ def bubble_sort(f):
         f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
-More about single algorithms, with their own views and typical programming faults: [Bubble Sort](../bubble-sort/) and [Selection Sort](../selection-sort/).
+More about single algorithms, with their own views and typical programming faults: [Bubble Sort](../bubble-sort/), [Selection Sort](../selection-sort/) and [Insertion Sort](../insertion-sort/).
 
 ### How many comparisons?
 
@@ -67,7 +67,7 @@ A method is **stable** if equal values keep their original order. This matters w
 
 ### Limits of the simulation
 
-- Only **numbers** are sorted, at most 32. Real programs sort millions of entries; these simple methods are not suited for that (see merge sort and quicksort).
+- Only **numbers** are sorted, at most 32. Real programs sort millions of entries; these simple methods are not suited for that (see [Merge Sort](../merge-sort/) and Quicksort).
 - The value "random" in the cost chart is the mean over 20 fixed random arrays, not a mathematical expectation.
 - One comparison counts as one step, however large the numbers are.
 - The code is written in a Python-like teaching language; it is not executed – the simulation runs the method itself.
@@ -208,7 +208,7 @@ Any array whose smallest element is at the very end, for example 2, 3, 4, 5, 6, 
 - **Movement game:** the class lines up as the array. Bubble Sort: compare neighbours and swap. Insertion Sort: one person after the other steps into the already sorted group.
 - **Predictions:** guess first, then run it – for example the number of comparisons for 32 elements in the worst case. The result (496) surprises many.
 - **Homework:** count how many comparisons you need to sort a deck of cards by hand.
-- **Going further:** Merge Sort and Quicksort (divide and conquer), running time and big-O notation, Linear Search and Binary Search (which needs sorted data).
+- **Going further:** [Merge Sort](../merge-sort/) and Quicksort (divide and conquer), running time and big-O notation, Linear Search and Binary Search (which needs sorted data).
 
 ### For teachers: typical misconceptions
 

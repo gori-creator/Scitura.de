@@ -4,7 +4,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawCodePanel, MERGE_CODE, MERGE_SORT_CODE, type DivideStep, type DivideTrace, type PartNode } from '../../../sim-core/info';
-import { bracket, drawCell, hasTwins, itemLabel, type CellLook } from './cells';
+import { bracket, drawCell, twinsOf, itemLabel, type CellLook } from './cells';
 import { heading, paragraph, text, type View } from './common';
 import { badColor, deepColor, footer, mainColor, okColor, panel, stats, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -23,7 +23,7 @@ export function stepsMessage(v: Tv, s: StepsState): Message {
   const info = (key: string, vars: Record<string, string | number> = {}): Message => ({ text: v.tr(key, vars), tone: 'info' });
   if (s.hidden) return info('hiddenMsg');
   const st = shownStep(s);
-  const twins = hasTwins(s.trace.input);
+  const twins = twinsOf(s.trace.input);
   const seg = st.nodes.find((n) => n.id === st.seg);
   const size = seg ? seg.hi - seg.lo + 1 : 0;
   const name = (i: number, list = st.f) => itemLabel(list[i]!, twins);
@@ -53,7 +53,7 @@ function drawTree(v: View, r: Rect, s: StepsState, st: DivideStep): void {
   const g = v.g;
   const n = s.trace.input.length;
   if (!n) return;
-  const twins = hasTwins(s.trace.input);
+  const twins = twinsOf(s.trace.input);
   const cw = Math.min(56, r.w / n);
   const x0 = r.x + (r.w - cw * n) / 2;
   const row = Math.min(44, r.h / Math.max(1, s.trace.depth));
@@ -102,7 +102,7 @@ function drawZoom(v: View, r: Rect, s: StepsState, st: DivideStep): void {
     return;
   }
   const seg = st.nodes.find((x) => x.id === st.seg)!;
-  const twins = hasTwins(s.trace.input);
+  const twins = twinsOf(s.trace.input);
   const n = seg.hi - seg.lo + 1;
   panel(v, r);
   // Zwei kurze Teile weiter auseinander, damit die Beschriftungen Platz haben

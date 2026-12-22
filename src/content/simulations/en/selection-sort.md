@@ -191,10 +191,10 @@ Selection Sort is mainly a **learning algorithm**. It shows well how to search f
 It is not suitable:
 
 - for **large amounts of data**: even 1000 values need 499,500 comparisons.
-- for **almost sorted lists**: it does not save a single comparison there. **Insertion Sort** is then much better.
+- for **almost sorted lists**: it does not save a single comparison there. [Insertion Sort](../insertion-sort/) is then much better.
 - if the **order of equal values** has to be kept.
 
-Built-in sort functions of programming languages use faster methods. Ideas for them come from **Merge Sort** and **Quicksort**, for example. You can compare several algorithms in the simulation [Comparing sorting algorithms](../sorting/).
+Built-in sort functions of programming languages use faster methods. Ideas for them come from [Merge Sort](../merge-sort/) and **Quicksort**, for example. You can compare several algorithms in the simulation [Comparing sorting algorithms](../sorting/).
 
 ## How to use the simulation
 
