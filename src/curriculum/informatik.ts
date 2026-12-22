@@ -565,11 +565,39 @@ export const informatik: Subject = {
         ]),
         topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
           // Nr. 32 in docs/INFORMATIK-PLAN.md
-          planned('nea-dea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [12, 13]),
+          {
+            id: 'nea-dea',
+            status: 'ready',
+            slug: L('nichtdeterministische-automaten', 'nondeterministic-automata'),
+            title: L('Nichtdeterministische Automaten', 'Nondeterministic automata'),
+            summary: L(
+              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Teilmengenkonstruktion Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
+              'See how an NFA follows all paths at once, build the DFA step by step with the powerset construction and compare the numbers of states. With your own automata and tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['NEA', 'nichtdeterministischer Automat', 'DEA', 'Nichtdeterminismus', 'Teilmengenkonstruktion', 'Potenzmengenkonstruktion', 'Powerset Construction', 'ε-Übergang', 'ε-Hülle', 'reguläre Sprache', 'endlicher Automat'],
+              ['NFA', 'nondeterministic automaton', 'DFA', 'nondeterminism', 'powerset construction', 'subset construction', 'ε-transition', 'ε-closure', 'regular language', 'finite automaton'],
+            ),
+          },
         ]),
         topic('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [
           // Nr. 34 in docs/INFORMATIK-PLAN.md
-          planned('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [12, 13]),
+          {
+            id: 'kellerautomat',
+            status: 'ready',
+            slug: L('kellerautomat', 'pushdown-automaton'),
+            title: L('Kellerautomat', 'Pushdown automaton'),
+            summary: L(
+              'Zusehen, wie ein Kellerautomat Zeichen auf den Stapel legt und wieder wegnimmt, Klammern und aⁿbⁿ erkennen, verstehen, warum ein endlicher Automat das nicht kann, und eigene Regeln bauen. Mit Aufgaben.',
+              'Watch a pushdown automaton put symbols on its stack and take them away, recognise brackets and aⁿbⁿ, understand why a finite automaton cannot, and build your own rules. With tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['Kellerautomat', 'Stapel', 'Keller', 'LIFO', 'Klammerausdruck', 'aⁿbⁿ', 'kontextfreie Sprache', 'Überführungsfunktion', '7-Tupel', 'Schubfachprinzip', 'endlicher Automat', 'Palindrom'],
+              ['pushdown automaton', 'stack', 'LIFO', 'bracket expression', 'aⁿbⁿ', 'context-free language', 'transition function', 'seven-tuple', 'pigeonhole principle', 'finite automaton', 'palindrome'],
+            ),
+          },
         ]),
       ],
     }),

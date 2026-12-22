@@ -223,13 +223,13 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
-          simulations: ["endliche-automaten", "grammatiken", "automat-mit-ausgabe"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea", "grammatiken"],
         },
         {
           code: "Q3.3",
           title: L("Q3 Kellerautomat", "Q3 Pushdown automaton"),
           summary: L("Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem.", "Structure and function of the deterministic pushdown automaton, state diagram, transition function, bracket expressions, limits; advanced level: nondeterministic pushdown automaton, context-free languages, computability, decidability, halting problem."),
-          simulations: ["halteproblem"],
+          simulations: ["halteproblem", "kellerautomat"],
         },
         {
           code: "Q3.4",
