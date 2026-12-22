@@ -29,7 +29,7 @@ Cities and roads form a [graph](../graphs/). Three questions look alike but are 
 |---|---|
 | What is the shortest way from A to B? | [Dijkstra](../dijkstra/) |
 | Which edges connect all places most cheaply (**minimum spanning tree**)? | for example Prim |
-| Which round trip through all places is the shortest? | travelling salesman |
+| Which round trip through all places is the shortest? | for example Brute Force |
 
 Dijkstra does not have to visit all places. A spanning tree may branch and is not a loop. That is why neither method solves this problem.
 

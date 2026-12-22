@@ -479,3 +479,20 @@ describe('Texte und Bilder', () => {
     }
   });
 });
+
+describe('Prüfpunkte: Schreibweise der Antwort', () => {
+  const task = { ...makeTask(1), options: null, answer: 10000 };
+  it('liest keine Kommazahl als ganze Zahl', () => {
+    for (const bad of ['1.5', '1,5', '1 5', '10.00', '10,00']) {
+      expect(checkTask({ ...task, answer: 15 }, bad, 'de'), bad).toBe('invalid');
+      expect(checkTask({ ...task, answer: 15 }, bad, 'en'), bad).toBe('invalid');
+    }
+  });
+  it('nimmt Tausendertrennung je Sprache an', () => {
+    for (const ok of ['10000', '10 000', '10\u202f000']) expect(checkTask(task, ok, 'de')).toBe('ok');
+    expect(checkTask(task, '10.000', 'de')).toBe('ok');
+    expect(checkTask(task, '10,000', 'en')).toBe('ok');
+    expect(checkTask(task, '10,000', 'de')).toBe('invalid');
+    expect(checkTask(task, '10.000', 'en')).toBe('invalid');
+  });
+});

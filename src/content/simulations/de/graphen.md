@@ -1,5 +1,5 @@
 ---
-description: "Graphen verstehen: Knoten und Kanten, Adjazenzmatrix und Adjazenzliste, Breitensuche, Tiefensuche, minimaler Spannbaum, Euler- und Hamiltonwege, mit Aufgaben."
+description: "Graphen verstehen: Knoten und Kanten, Adjazenzmatrix und Adjazenzliste, Breadth-First Search (BFS), Depth-First Search (DFS), minimaler Spannbaum, Euler- und Hamiltonwege, mit Aufgaben."
 ---
 
 ## Wer kennt wen?
@@ -129,9 +129,9 @@ Ausgabe: **[3, 3, 3, 6, 3, 3, 4, 1]**, dann **26** und **13**. Die Zahl 26 ist d
 
 Eine **Suche** besucht alle Knoten, die man vom Start aus erreichen kann. Jeder Knoten wird genau einmal **entdeckt**. Kommen mehrere Nachbarn infrage, geht es hier **alphabetisch**. So ist jede Lösung eindeutig.
 
-## Breitensuche
+## Breadth-First Search (BFS)
 
-Die **Breitensuche** (englisch **Breadth-First Search**, BFS) arbeitet mit einer **Schlange**: Wer zuerst hineinkommt, kommt zuerst heraus. Mehr dazu in [Stapel und Schlange](../stapel-schlange/).
+Die **Breadth-First Search** (**BFS**), auf Deutsch Breitensuche, arbeitet mit einer **Schlange**: Wer zuerst hineinkommt, kommt zuerst heraus. Mehr dazu in [Stapel und Schlange](../stapel-schlange/).
 
 1. Stelle den Start in die Schlange.
 2. Sieh den **vordersten** Knoten an. Hat er einen noch unentdeckten Nachbarn, entdecke ihn und stelle ihn **hinten** an.
@@ -140,15 +140,15 @@ Die **Breitensuche** (englisch **Breadth-First Search**, BFS) arbeitet mit einer
 
 Ab A kommen erst B, C und D, also alle mit Abstand 1. Dann folgen E, F und G mit Abstand 2. Zuletzt kommt H mit Abstand 3. Die Reihenfolge ist **A, B, C, D, E, F, G, H**.
 
-**Warum findet die Breitensuche Wege mit den wenigsten Kanten?** In der Schlange stehen die Knoten nach dem Abstand geordnet. Erst wenn alle mit Abstand 1 bearbeitet sind, kommen die mit Abstand 2 an die Reihe. Ein Knoten mit Abstand k kann darum nicht übersehen und erst später über einen längeren Weg entdeckt werden. Merkt man sich, von wo jeder Knoten entdeckt wurde, erhält man den Weg: **A–D–G–H** mit 3 Kanten.
+**Warum findet die BFS Wege mit den wenigsten Kanten?** In der Schlange stehen die Knoten nach dem Abstand geordnet. Erst wenn alle mit Abstand 1 bearbeitet sind, kommen die mit Abstand 2 an die Reihe. Ein Knoten mit Abstand k kann darum nicht übersehen und erst später über einen längeren Weg entdeckt werden. Merkt man sich, von wo jeder Knoten entdeckt wurde, erhält man den Weg: **A–D–G–H** mit 3 Kanten.
 
 [Start](?mode=suche&sa=breite&sg=netz) · [Nachbarn von A entdeckt](?mode=suche&sa=breite&sg=netz&ss=3) · [H wird entdeckt](?mode=suche&sa=breite&sg=netz&ss=13) · [Fertig](?mode=suche&sa=breite&sg=netz&ss=15) · [Ab H starten](?mode=suche&sa=breite&sg=netz&sv=H) · [Zwei getrennte Teile](?mode=suche&sa=breite&sg=teile&ss=9)
 
 Im letzten Beispiel zerfällt der Graph in zwei Teile. Von A aus erreichst du nur A, B, C, D und E. F, G und H bleiben unentdeckt. So prüft man mit einer Suche, ob ein Graph zusammenhängt.
 
-## Tiefensuche
+## Depth-First Search (DFS)
 
-Die **Tiefensuche** (englisch **Depth-First Search**, DFS) arbeitet mit einem **Stapel**: Was zuletzt hineinkommt, kommt zuerst heraus.
+Die **Depth-First Search** (**DFS**), auf Deutsch Tiefensuche, arbeitet mit einem **Stapel**: Was zuletzt hineinkommt, kommt zuerst heraus.
 
 1. Lege den Start auf den Stapel.
 2. Sieh den **obersten** Knoten an. Hat er einen noch unentdeckten Nachbarn, entdecke ihn und lege ihn **oben** drauf.
@@ -159,34 +159,34 @@ Der oberste Knoten bleibt also liegen, bis er keinen freien Nachbarn mehr hat. D
 
 Ab A geht die Suche A, B, D, C, F, G, E. E ist eine **Sackgasse**: Alle Nachbarn sind schon entdeckt. Die Suche geht zurück zu G und entdeckt H. Die Reihenfolge ist **A, B, D, C, F, G, E, H**.
 
-[In der Sackgasse E](?mode=suche&sa=tiefe&sg=netz&ss=6) · [E entfernt](?mode=suche&sa=tiefe&sg=netz&ss=7) · [Weg zu H](?mode=suche&sa=tiefe&sg=netz&ss=8) · [Tiefensuche fertig](?mode=suche&sa=tiefe&sg=netz&ss=15)
+[In der Sackgasse E](?mode=suche&sa=tiefe&sg=netz&ss=6) · [E entfernt](?mode=suche&sa=tiefe&sg=netz&ss=7) · [Weg zu H](?mode=suche&sa=tiefe&sg=netz&ss=8) · [DFS fertig](?mode=suche&sa=tiefe&sg=netz&ss=15)
 
 ### Vergleich im Netz
 
-| | Breitensuche | Tiefensuche |
+| | BFS | DFS |
 |---|---|---|
 | Speicher | Schlange | Stapel |
 | Reihenfolge ab A | A B C D E F G H | A B D C F G E H |
 | Weg nach H | 3 Kanten: A–D–G–H | 6 Kanten: A–B–D–C–F–G–H |
 
-Die Tiefensuche geht immer weiter, solange es geht. Sie prüft nicht, ob ein kürzerer Weg existiert. Manchmal findet sie trotzdem einen kurzen Weg, aber **eine Garantie gibt es nicht**. Wer den Weg mit den wenigsten Kanten braucht, nimmt die Breitensuche.
+Die DFS geht immer weiter, solange es geht. Sie prüft nicht, ob ein kürzerer Weg existiert. Manchmal findet sie trotzdem einen kurzen Weg, aber **eine Garantie gibt es nicht**. Wer den Weg mit den wenigsten Kanten braucht, nimmt die BFS.
 
-Ein **Labyrinth** zeigt die Stärke der Tiefensuche. Sie läuft in einen Gang hinein und kehrt um, wenn er endet, so wie du mit einem Faden in der Hand.
+Ein **Labyrinth** zeigt die Stärke der DFS. Sie läuft in einen Gang hinein und kehrt um, wenn er endet, so wie du mit einem Faden in der Hand.
 
-[Labyrinth, Tiefensuche](?mode=suche&sa=tiefe&sg=labyrinth) · [Erste Sackgasse](?mode=suche&sa=tiefe&sg=labyrinth&ss=4) · [Labyrinth, Breitensuche](?mode=suche&sa=breite&sg=labyrinth)
+[Labyrinth, DFS](?mode=suche&sa=tiefe&sg=labyrinth) · [Erste Sackgasse](?mode=suche&sa=tiefe&sg=labyrinth&ss=4) · [Labyrinth, BFS](?mode=suche&sa=breite&sg=labyrinth)
 
 ### Die zwei Zeilen
 
 Beide Suchen laufen mit **demselben Programm**. Nur zwei Zeilen unterscheiden sich:
 
-| | Breitensuche | Tiefensuche |
+| | BFS | DFS |
 |---|---|---|
 | Knoten ansehen | `k = offen[0]` | `k = offen[-1]` |
 | Knoten entfernen | `offen.pop(0)` | `offen.pop()` |
 
 `offen[0]` ist das vorderste Element, `offen[-1]` das letzte. `pop(0)` entfernt vorn, `pop()` hinten.
 
-So sieht die Breitensuche aus. Die Liste `nachbarn` enthält zu jedem Knoten die Nummern seiner Nachbarn (A = 0, …, H = 7). `kanten` merkt sich den Abstand zum Start.
+So sieht die BFS aus. Die Liste `nachbarn` enthält zu jedem Knoten die Nummern seiner Nachbarn (A = 0, …, H = 7). `kanten` merkt sich den Abstand zum Start.
 
 ```
 nachbarn = [[1, 2, 3], [0, 3, 4], [0, 3, 5], [0, 1, 2, 4, 5, 6], [1, 3, 6], [2, 3, 6], [3, 4, 5, 7], [6]]
@@ -217,7 +217,7 @@ print(kanten[7])
 
 Ausgabe: **[0, 1, 2, 3, 4, 5, 6, 7]** und **3**. Ersetze die beiden Zeilen durch `k = offen[-1]` und `offen.pop()`. Dann lautet die Ausgabe **[0, 1, 3, 2, 5, 6, 4, 7]** und **6**.
 
-Bei der Tiefensuche entsteht derselbe Ablauf oft auch durch eine Funktion, die sich selbst aufruft. Dann übernimmt der Aufrufstapel die Arbeit des Stapels. Mehr dazu in [Rekursion](../../algorithmen-programmierung/rekursion/).
+Bei der DFS entsteht derselbe Ablauf oft auch durch eine Funktion, die sich selbst aufruft. Dann übernimmt der Aufrufstapel die Arbeit des Stapels. Mehr dazu in [Rekursion](../../algorithmen-programmierung/rekursion/).
 
 ### Wie lange dauert die Suche?
 
@@ -284,7 +284,7 @@ Die beiden Fragen klingen ähnlich, sind aber sehr verschieden. Für Eulerwege g
 
 ## Ausblick: kürzeste Wege mit Gewichten
 
-Die Breitensuche zählt Kanten. Haben die Kanten Gewichte, etwa Kilometer, braucht man ein anderes Verfahren, zum Beispiel den [**Algorithmus von Dijkstra**](../dijkstra/). Er wählt immer den Knoten mit der bisher kürzesten Strecke. Er setzt voraus, dass kein Gewicht negativ ist.
+Die BFS zählt Kanten. Haben die Kanten Gewichte, etwa Kilometer, braucht man ein anderes Verfahren, zum Beispiel den [**Algorithmus von Dijkstra**](../dijkstra/). Er wählt immer den Knoten mit der bisher kürzesten Strecke. Er setzt voraus, dass kein Gewicht negativ ist.
 
 ## So benutzt du die Simulation
 
@@ -305,7 +305,7 @@ Wähle oben bei **Ansicht** eines von sechs Themen.
 |---|---|---|
 | „Die Zeichnung ist der Graph.“ | Wichtig ist nur, was verbunden ist. Matrix und Liste beschreiben denselben Graphen. | [Aus der Matrix](?mode=matrix&mr=graph&mz=2) |
 | „Jede Beziehung gilt in beide Richtungen.“ | Ein Pfeil gibt nur einen Eintrag, eine Freundschaft zwei. | [„folgt“](?mode=modell&mk=folgen) |
-| „Die Tiefensuche findet auch den Weg mit den wenigsten Kanten.“ | Das garantiert sie nicht. Nach H sind es 6 statt 3 Kanten. | [Tiefensuche](?mode=suche&sa=tiefe&sg=netz&ss=15) |
+| „Die DFS findet auch den Weg mit den wenigsten Kanten.“ | Das garantiert sie nicht. Nach H sind es 6 statt 3 Kanten. | [DFS](?mode=suche&sa=tiefe&sg=netz&ss=15) |
 | „Für den Spannbaum nimmt man einfach die billigsten Kanten.“ | Kanten, die einen Kreis schließen, werden übersprungen. | [Kruskal](?mode=spannbaum&pa=kruskal&pz=1&ps=5) |
 | „Prim und Kruskal liefern verschiedene Netze.“ | Bei verschiedenen Gewichten derselbe Baum, andere Reihenfolge. | [Prim](?mode=spannbaum&pa=prim&pz=1&ps=7) |
 | „Wenn ich keinen Weg finde, gibt es bestimmt doch einen.“ | Vier ungerade Grade beweisen, dass es nicht geht. | [Brücken](?mode=wege&wa=euler&wg=bruecken&wp=x) |
@@ -316,7 +316,7 @@ Wähle oben bei **Ansicht** eines von sechs Themen.
 
 **Grundniveau**
 
-**1. Erst vorhersagen.** Breitensuche ab A im Netz, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt? Wie viele Kanten hat der gefundene Weg nach H? [Zum Netz](?mode=suche&sa=breite&sg=netz&_hide=1)
+**1. Erst vorhersagen.** BFS ab A im Netz, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt? Wie viele Kanten hat der gefundene Weg nach H? [Zum Netz](?mode=suche&sa=breite&sg=netz&_hide=1)
 
 <details><summary>Lösung</summary>
 
@@ -376,7 +376,7 @@ Die Grade sind **5, 3, 3, 3**, also vier ungerade. Erlaubt sind höchstens zwei.
 
 **Erhöhtes Niveau**
 
-**8. Tiefensuche.** Führe im Netz die Tiefensuche ab A aus. Gib die Reihenfolge an, den Stapel beim Entdecken von E und den Weg nach H. Wann geht die Suche zum ersten Mal zurück? [Zum Netz](?mode=suche&sa=tiefe&sg=netz&_hide=1)
+**8. DFS.** Führe im Netz die DFS ab A aus. Gib die Reihenfolge an, den Stapel beim Entdecken von E und den Weg nach H. Wann geht die Suche zum ersten Mal zurück? [Zum Netz](?mode=suche&sa=tiefe&sg=netz&_hide=1)
 
 <details><summary>Lösung</summary>
 
@@ -384,11 +384,11 @@ Reihenfolge **A, B, D, C, F, G, E, H**. Stapel bei E: **A, B, D, C, F, G, E**. Z
 
 </details>
 
-**9. Labyrinth.** Suche ab A mit der Tiefensuche. In welcher Reihenfolge werden die Knoten entdeckt? Wie lang ist der Weg zu E? Vergleiche mit der Breitensuche. [Zum Labyrinth](?mode=suche&sa=tiefe&sg=labyrinth&_hide=1)
+**9. Labyrinth.** Suche ab A mit der DFS. In welcher Reihenfolge werden die Knoten entdeckt? Wie lang ist der Weg zu E? Vergleiche mit der BFS. [Zum Labyrinth](?mode=suche&sa=tiefe&sg=labyrinth&_hide=1)
 
 <details><summary>Lösung</summary>
 
-Reihenfolge **A, B, C, D, G, H, F, E**. Der Tiefensuche-Weg nach E ist A–B–F–E mit **3 Kanten**. Die Breitensuche nimmt direkt **A–E** mit 1 Kante.
+Reihenfolge **A, B, C, D, G, H, F, E**. Der DFS-Weg nach E ist A–B–F–E mit **3 Kanten**. Die BFS nimmt direkt **A–E** mit 1 Kante.
 
 </details>
 
@@ -459,9 +459,9 @@ Ausgabe: **2 Eulerweg** und **4 kein Eulerweg**.
 
 **Netz spannen:** Acht Kinder sind die Knoten A bis H. Wollfäden sind die Kanten. Jedes Kind nennt seinen Grad. Vergleicht die Summe mit der Zahl der Fäden.
 
-**Breitensuche:** Das Kind A gibt eine Karte an alle Nachbarn. Danach geben die Nachbarn weiter, Runde für Runde. Die Runde zeigt den Abstand.
+**BFS:** Das Kind A gibt eine Karte an alle Nachbarn. Danach geben die Nachbarn weiter, Runde für Runde. Die Runde zeigt den Abstand.
 
-**Tiefensuche:** Ein Kind läuft an den Fäden entlang und rollt eine zweite Schnur ab. In einer Sackgasse rollt es zurück.
+**DFS:** Ein Kind läuft an den Fäden entlang und rollt eine zweite Schnur ab. In einer Sackgasse rollt es zurück.
 
 **Spannbaum:** Auf Karten stehen Kosten. Legt die billigsten Karten hin, bis alle Orte verbunden sind. Nehmt eine Karte wieder weg, wenn sie einen Kreis schließt.
 
@@ -475,6 +475,6 @@ Die Graphen sind klein. Echte soziale Netze oder Straßennetze haben Millionen K
 
 **Differenzierung:** Lernende mit wenig Vorwissen spannen Netze mit Wolle und nutzen die Ansicht „Modellieren“. Schnelle Gruppen begründen, warum in einem Baum n − 1 Kanten liegen, oder programmieren die Prüfung, ob ein Graph zusammenhängt.
 
-**Hinweise:** Lassen Sie vor jedem Tippen voraussagen. Die Tabelle der Denkfehler eignet sich für ein kurzes Gespräch. Trennen Sie „wenigste Kanten“ (Breitensuche) und „kürzeste Strecke“ (Gewichte). Sagen Sie klar, dass die Gradregel für Eulerwege auch den Zusammenhang verlangt.
+**Hinweise:** Lassen Sie vor jedem Tippen voraussagen. Die Tabelle der Denkfehler eignet sich für ein kurzes Gespräch. Trennen Sie „wenigste Kanten“ (BFS) und „kürzeste Strecke“ (Gewichte). Sagen Sie klar, dass die Gradregel für Eulerwege auch den Zusammenhang verlangt.
 
 **Merksatz:** Schlange sucht in die Breite, Stapel in die Tiefe. Ein Eulerweg braucht höchstens zwei ungerade Grade.

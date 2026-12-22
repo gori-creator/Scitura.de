@@ -2,7 +2,7 @@
  * Übungsaufgaben: 12 Arten, die ersten sechs auf dem Grundniveau, die anderen
  * auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer (reproduzierbar).
  */
-import { seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from '../../../sim-core/info';
 import { byWeight, costGraph, degree, edgeName, farthest, fullSearch, letter, listEntries, matrixGraph, neighbours, oddNodes, pathTo, SEARCH_MAPS, spanningTree, total, type Graph, type Point } from './graph';
 import { codeIn, MATRIX_CODE, type MatrixCode } from './programs';
@@ -121,7 +121,7 @@ const kindCount: Maker = (_rand, _round, seed) => {
     answer: g.edges.length,
     solution: txt(
       `In der Matrix stehen ${listEntries(g)} Einsen. Jede Kante steht zweimal da: ${listEntries(g)} : 2 = ${g.edges.length}.`,
-      `The matrix holds ${listEntries(g)} ones. Each edge appears twice: ${listEntries(g)} : 2 = ${g.edges.length}.`,
+      `The matrix holds ${listEntries(g)} ones. Each edge appears twice: ${listEntries(g)} ÷ 2 = ${g.edges.length}.`,
     ),
   };
 };
@@ -133,7 +133,7 @@ const kindBfs: Maker = (rand, _round, seed) => {
   for (let i = 1; order(g, 'breite') === plain; i++) g = smallMap(seed + 40 + i * 11);
   const right = order(g, 'breite');
   return {
-    question: txt('Breitensuche ab A, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt?', 'Breadth-first search from A, neighbours in alphabetical order. In which order are the nodes discovered?'),
+    question: txt('Breadth-First Search (BFS) ab A, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt?', 'Breadth-first search from A, neighbours in alphabetical order. In which order are the nodes discovered?'),
     graph: g,
     ...choice(unique([right, order(g, 'tiefe'), reversed(g, 'breite'), reversed(g, 'tiefe'), plain]), rand),
     solution: txt(`Erst alle Nachbarn von A, dann deren Nachbarn: ${right}.`, `First all neighbours of A, then their neighbours: ${right}.`),
@@ -192,7 +192,7 @@ const kindDfs: Maker = (rand, _round, seed) => {
   const g = smallMap(seed + 120);
   const right = order(g, 'tiefe');
   return {
-    question: txt('Tiefensuche ab A, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt?', 'Depth-first search from A, neighbours in alphabetical order. In which order are the nodes discovered?'),
+    question: txt('Depth-First Search (DFS) ab A, Nachbarn alphabetisch. In welcher Reihenfolge werden die Knoten entdeckt?', 'Depth-first search from A, neighbours in alphabetical order. In which order are the nodes discovered?'),
     graph: g,
     ...choice(unique([right, order(g, 'breite'), reversed(g, 'tiefe'), reversed(g, 'breite'), row([0, 1, 2, 3, 4, 5, 6])]), rand),
     solution: txt(`Immer zum ersten freien Nachbarn weiter, erst bei einer Sackgasse zurück: ${right}.`, `Always on to the first free neighbour, back only at a dead end: ${right}.`),
@@ -263,12 +263,12 @@ const kindMemory: Maker = (rand, round) => {
   const list = round % 2 === 0;
   return {
     question: list
-      ? txt(`Ein ungerichteter Graph hat ${n} Knoten und ${m} Kanten. Wie viele Einträge hat die Adjazenzliste?`, `An undirected graph has ${n} nodes and ${m} edges. How many entries does the adjacency list have?`)
-      : txt(`Ein ungerichteter Graph hat ${n} Knoten und ${m} Kanten. Wie viele Zellen hat die Adjazenzmatrix?`, `An undirected graph has ${n} nodes and ${m} edges. How many cells does the adjacency matrix have?`),
+      ? txt(`Ein ungerichteter Graph hat ${formatNumber(n, 'de')} Knoten und ${formatNumber(m, 'de')} Kanten. Wie viele Einträge hat die Adjazenzliste?`, `An undirected graph has ${formatNumber(n, 'en')} nodes and ${formatNumber(m, 'en')} edges. How many entries does the adjacency list have?`)
+      : txt(`Ein ungerichteter Graph hat ${formatNumber(n, 'de')} Knoten und ${formatNumber(m, 'de')} Kanten. Wie viele Zellen hat die Adjazenzmatrix?`, `An undirected graph has ${formatNumber(n, 'en')} nodes and ${formatNumber(m, 'en')} edges. How many cells does the adjacency matrix have?`),
     answer: list ? 2 * m : n * n,
     solution: list
-      ? txt(`Jede Kante steht bei beiden Enden: 2 · ${m} = ${2 * m}. Die Matrix hätte ${n * n} Zellen.`, `Each edge is listed at both ends: 2 · ${m} = ${2 * m}. The matrix would have ${n * n} cells.`)
-      : txt(`Für jedes Paar eine Zelle: ${n} · ${n} = ${n * n}. Die Liste hätte nur ${2 * m} Einträge.`, `One cell per pair: ${n} · ${n} = ${n * n}. The list would have only ${2 * m} entries.`),
+      ? txt(`Jede Kante steht bei beiden Enden: 2 · ${formatNumber(m, 'de')} = ${formatNumber(2 * m, 'de')}. Die Matrix hätte ${formatNumber(n * n, 'de')} Zellen.`, `Each edge is listed at both ends: 2 · ${formatNumber(m, 'en')} = ${formatNumber(2 * m, 'en')}. The matrix would have ${formatNumber(n * n, 'en')} cells.`)
+      : txt(`Für jedes Paar eine Zelle: ${formatNumber(n, 'de')} · ${formatNumber(n, 'de')} = ${formatNumber(n * n, 'de')}. Die Liste hätte nur ${formatNumber(2 * m, 'de')} Einträge.`, `One cell per pair: ${formatNumber(n, 'en')} · ${formatNumber(n, 'en')} = ${formatNumber(n * n, 'en')}. The list would have only ${formatNumber(2 * m, 'en')} entries.`),
   };
 };
 const CODES = ['summe', 'kanten', 'grad'] as const satisfies readonly MatrixCode[];
@@ -303,9 +303,12 @@ export function makeTask(n: number): Task {
   return { n, kind, level: kind <= BASIC ? 'basic' : 'advanced', code: null, options: null, graph: null, asMatrix: false, ...MAKERS[kind - 1]!(rand, round, n) };
 }
 export type Verdict = 'ok' | 'wrong' | 'invalid';
+/** Ganze Zahl; Tausender nur in Dreiergruppen (Leerzeichen, DE Punkt, EN Komma). */
+const WHOLE = { de: /^(\d+|[1-9]\d{0,2}([.\s]\d{3})+)$/, en: /^(\d+|[1-9]\d{0,2}([,\s]\d{3})+)$/ };
 /** Prüft die Eingabe: Nummer der Antwort oder eine ganze Zahl. */
-export function checkTask(task: Task, raw: string): Verdict {
-  const s = raw.trim().replace(/[\s.\u202f\u00a0]/g, '');
+export function checkTask(task: Task, raw: string, lang: 'de' | 'en' = 'de'): Verdict {
+  const t = raw.trim();
+  const s = WHOLE[lang].test(t) ? t.replace(/\D/g, '') : '';
   if (!/^\d{1,8}$/.test(s)) return 'invalid';
   const k = Number(s);
   if (!task.options) return k === task.answer ? 'ok' : 'wrong';

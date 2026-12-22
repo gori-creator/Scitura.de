@@ -25,7 +25,7 @@ Ein **Graph** besteht aus **Knoten** (Punkten) und **Kanten** (Verbindungen). Me
 
 Das sind zwei verschiedene Fragen. Im Straßennetz der Ansicht „Navigation“ hat der Weg A–D–G–H nur **3 Kanten**, aber **32 km**. Der Weg A–B–D–G–H hat **4 Kanten** und nur **29 km**.
 
-Wenn nur die Zahl der Kanten zählt, genügt die **Breitensuche** (englisch **Breadth-First Search**, BFS). Zählen die Gewichte, braucht man ein anderes Verfahren.
+Wenn nur die Zahl der Kanten zählt, genügt die **Breadth-First Search** (**BFS**), auf Deutsch Breitensuche. Zählen die Gewichte, braucht man ein anderes Verfahren.
 
 [Wenigste Straßen](?mode=navi&ng=kanten&nt=H&nw=ADGH) · [Weniger Kilometer](?mode=navi&ng=km&nt=H&nw=ABDGH) · [Drei Kanten in Kilometern](?mode=navi&ng=km&nt=H&nw=ADGH)
 
@@ -186,7 +186,7 @@ Dasselbe Netz gibt je nach Gewicht verschiedene Antworten. Die Orte und Straßen
 
 Der schnellste Weg ist **47 km** lang, viel länger als der kürzeste mit 29 km. Die 29 km dauern 32 Minuten. Die Autobahn ist also schneller, obwohl sie weiter ist.
 
-Ein **Stau** vervierfacht in diesem Modell die Fahrzeit einer Straße. Dann rechnet Dijkstra neu, und der beste Weg kann sich ändern. Mit „immer 1“ zählt nur die Zahl der Straßen. Dafür reicht schon die Breitensuche.
+Ein **Stau** vervierfacht in diesem Modell die Fahrzeit einer Straße. Dann rechnet Dijkstra neu, und der beste Weg kann sich ändern. Mit „immer 1“ zählt nur die Zahl der Straßen. Dafür reicht schon die BFS.
 
 [Kilometer](?mode=navi&ng=km&nt=H) · [29 km](?mode=navi&ng=km&nt=H&nw=ABDGH) · [28 Minuten](?mode=navi&ng=min&nt=H&nw=ACFGH) · [Stau auf C–F](?mode=navi&ng=min&nt=H&nj=CF&nw=ABDGH) · [Stau auf C–F und A–B](?mode=navi&ng=min&nt=H&nj=CF+AB) · [Nur Straßen zählen](?mode=navi&ng=kanten&nt=H&nw=ADGH) · [Ziel E](?mode=navi&ng=km&nt=E)
 
@@ -196,21 +196,21 @@ In der Ansicht „Gelände“ ist jedes Feld ein Knoten. Nachbarfelder (oben, un
 
 Drei Verfahren suchen auf demselben Gelände:
 
-- **Breitensuche** zählt nur Schritte. Sumpf und Weg sind für sie gleich.
+- **BFS** zählt nur Schritte. Sumpf und Weg sind für sie gleich.
 - **Dijkstra** sucht nach den Kosten vom Start aus.
 - **A*** (gesprochen „A-Stern“) rechnet zu den Kosten bisher noch eine **Schätzung** für den Rest dazu. Hier ist das die Zahl der Schritte bis zum Ziel, ohne Hindernisse gezählt.
 
-| Gelände | Breitensuche | Dijkstra | A* |
+| Gelände | BFS | Dijkstra | A* |
 |---|---|---|---|
 | Sumpf: untersuchte Felder / Kosten | 36 / 26 | 35 / 11 | 20 / 11 |
 | Mauer: untersuchte Felder / Kosten | 38 / 11 | 38 / 11 | 19 / 11 |
 | Ebene: untersuchte Felder / Kosten | 36 / 7 | 36 / 7 | 8 / 7 |
 
-Die Breitensuche läuft im Sumpfbeispiel mitten hindurch. Ihr Weg hat die wenigsten Schritte, ist aber teuer.
+Die BFS läuft im Sumpfbeispiel mitten hindurch. Ihr Weg hat die wenigsten Schritte, ist aber teuer.
 
 **Warum findet A* trotzdem das Beste?** Weil die Schätzung **nie zu groß** ist. Jeder Schritt kostet mindestens 1, also kostet der Rest mindestens so viel wie die Zahl der Schritte. Eine zu große Schätzung könnte den besten Weg übersehen lassen. A* untersucht **nicht immer** viel weniger Felder. Der Gewinn hängt vom Gelände und von der Güte der Schätzung ab.
 
-[Sumpf, Breitensuche fertig](?mode=gelaende&fo=sumpf&fa=breite&fs=99) · [Sumpf, Dijkstra fertig](?mode=gelaende&fo=sumpf&fa=dijkstra&fs=99) · [Sumpf, A* fertig](?mode=gelaende&fo=sumpf&fa=astern&fs=99) · [Mauer, A*](?mode=gelaende&fo=mauer&fa=astern&fs=99) · [Ebene, Dijkstra](?mode=gelaende&fo=ebene&fa=dijkstra&fs=99) · [Ebene, A*](?mode=gelaende&fo=ebene&fa=astern&fs=99) · [Alles Wiese](?mode=gelaende&fo=ebene&ff=gggggggggggggggggggggggggggggggggggggggggg&fa=dijkstra&fs=99)
+[Sumpf, BFS fertig](?mode=gelaende&fo=sumpf&fa=breite&fs=99) · [Sumpf, Dijkstra fertig](?mode=gelaende&fo=sumpf&fa=dijkstra&fs=99) · [Sumpf, A* fertig](?mode=gelaende&fo=sumpf&fa=astern&fs=99) · [Mauer, A*](?mode=gelaende&fo=mauer&fa=astern&fs=99) · [Ebene, Dijkstra](?mode=gelaende&fo=ebene&fa=dijkstra&fs=99) · [Ebene, A*](?mode=gelaende&fo=ebene&fa=astern&fs=99) · [Alles Wiese](?mode=gelaende&fo=ebene&ff=gggggggggggggggggggggggggggggggggggggggggg&fa=dijkstra&fs=99)
 
 ## Grenzen: negative Gewichte
 
@@ -332,11 +332,11 @@ Reihenfolge P, R, Q, S, T. Abstände: P 0, R 2, Q 3, S 8, T 11. Weg: **P–R–Q
 
 </details>
 
-**7. Sumpf.** Schätze zuerst: Was kostet der Weg, den die Breitensuche findet, und was der von Dijkstra? [Breitensuche](?mode=gelaende&fo=sumpf&fa=breite&_hide=1) · [Dijkstra](?mode=gelaende&fo=sumpf&fa=dijkstra&_hide=1)
+**7. Sumpf.** Schätze zuerst: Was kostet der Weg, den die BFS findet, und was der von Dijkstra? [BFS](?mode=gelaende&fo=sumpf&fa=breite&_hide=1) · [Dijkstra](?mode=gelaende&fo=sumpf&fa=dijkstra&_hide=1)
 
 <details><summary>Lösung</summary>
 
-Breitensuche: Kosten **26**, sie läuft mit 7 Schritten durch den Sumpf. Dijkstra: Kosten **11**, er macht einen Bogen mit 11 Schritten.
+BFS: Kosten **26**, sie läuft mit 7 Schritten durch den Sumpf. Dijkstra: Kosten **11**, er macht einen Bogen mit 11 Schritten.
 
 </details>
 
