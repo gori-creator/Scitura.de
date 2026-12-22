@@ -48,12 +48,17 @@ const isHome = (v: Values) => v.mode === 'heim';
 /** Ansichten mit Schritten (vor, zurück, abspielen). */
 const hasSteps = (v: Values) => v.mode === 'mac' || v.mode === 'ping' || (v.mode === 'nat' && v.na === 'nat');
 const selected = (n: number) => (v: Values) => isHome(v) && String(v.ge) === String(n);
-const manualOf = (n: number) => (v: Values) => selected(n)(v) && v[`q${n}`] === 'manual';
+
+const shown = (n: number, key: string, def: string | number) => (v: Values) => isHome(v) && (selected(n)(v) || (v[key] !== undefined && v[key] !== def));
+const manualShown = (n: number, key: string, def: string | number) => (v: Values) => v[`q${n}`] === 'manual' && shown(n, key, def)(v);
 
 const DEFAULT_IP = ['192.168.1.20', '192.168.1.21', '192.168.1.30', '192.168.1.40'];
 const DEFAULT_LINK: Link[] = ['wlan', 'wlan', 'cable', 'cable'];
 
-/** Regler je Gerät (nur für das gewählte Gerät sichtbar). */
+/**
+ * Regler je Gerät: sichtbar beim gewählten Gerät und bei jedem abweichenden Wert.
+ * Der zweite Teil ist nötig, weil nur sichtbare Regler in geteilten Links stehen.
+ */
 function deviceParams(): ParamDef[] {
   return DEVICES.flatMap((id, i): ParamDef[] => {
     const n = i + 1;
@@ -69,7 +74,7 @@ function deviceParams(): ParamDef[] {
           { value: 'wlan', label: L('WLAN', 'Wi-Fi') },
         ],
         default: DEFAULT_LINK[i]!,
-        visibleIf: selected(n),
+        visibleIf: shown(n, `v${n}`, DEFAULT_LINK[i]!),
       },
       {
         key: `q${n}`,
@@ -80,11 +85,11 @@ function deviceParams(): ParamDef[] {
           { value: 'manual', label: L('von Hand', 'by hand') },
         ],
         default: 'auto',
-        visibleIf: selected(n),
+        visibleIf: shown(n, `q${n}`, 'auto'),
       },
-      { key: `a${n}`, type: 'text', label: L('IP-Adresse', 'IP address'), default: DEFAULT_IP[i]!, maxLength: 15, visibleIf: manualOf(n) },
-      { key: `n${n}`, type: 'number', label: L('Präfix der Maske', 'Mask prefix'), min: 8, max: 30, step: 1, default: 24, visibleIf: manualOf(n) },
-      { key: `g${n}`, type: 'text', label: L('Standardgateway', 'Default gateway'), default: '192.168.1.1', maxLength: 15, visibleIf: manualOf(n) },
+      { key: `a${n}`, type: 'text', label: L('IP-Adresse', 'IP address'), default: DEFAULT_IP[i]!, maxLength: 15, visibleIf: manualShown(n, `a${n}`, DEFAULT_IP[i]!) },
+      { key: `n${n}`, type: 'number', label: L('Präfix der Maske', 'Mask prefix'), min: 8, max: 30, step: 1, default: 24, visibleIf: manualShown(n, `n${n}`, 24) },
+      { key: `g${n}`, type: 'text', label: L('Standardgateway', 'Default gateway'), default: '192.168.1.1', maxLength: 15, visibleIf: manualShown(n, `g${n}`, '192.168.1.1') },
     ];
   });
 }
@@ -158,6 +163,8 @@ export default defineSimulation({
     {
       key: 'pz',
       type: 'choice',
+      // Der Name des Falls verrät die Ursache: in Aufgabenlinks ausblenden
+      spoiler: true,
       label: L('Fall', 'Case'),
       options: [
         { value: 'ok', label: L('Drucker im eigenen Netz', 'printer in own network') },
@@ -401,7 +408,7 @@ export default defineSimulation({
             const next = [...list, [p.vo as HostKey, p.an as HostKey] as [HostKey, HostKey]].slice(-MAX_FRAMES);
             ctx.set({ fr: framesCode(next), st: String(1 + 2 * next.length - 1) });
             ctx.announce(message());
-          } else ctx.announce(tr('swNone'));
+          } else ctx.announce(tr('swSame'));
         } else if (id === 'clear') {
           ctx.set({ fr: '', st: '1' });
           ctx.announce(message());

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { seededRandom } from '../src/sim-core';
+import { defaultValues } from '../src/sim-core/params';
+import { decodeState, encodeState } from '../src/sim-core/url-state';
+import simulation from '../src/simulations/informatik/netzwerk-adressen';
 import {
   addrKind,
   arpSteps,
@@ -405,5 +408,22 @@ describe('Texte und Beispiele', () => {
     const sub = (id: string) => sameNet(String(by(id).ip), String(by(id).ib), Number(by(id).pf));
     expect([sub('sub-24'), sub('sub-26'), sub('sub-16')]).toEqual([true, false, true]);
     expect(sub('sub-20')).toBe(false);
+  });
+});
+
+describe('Beispiele und geteilte Links', () => {
+  const defs = simulation.params;
+  it('jeder Beispielwert kommt über den Link wieder an', () => {
+    for (const preset of PRESETS) {
+      const values = { ...defaultValues(defs), ...(preset.values as Record<string, unknown>) } as ReturnType<typeof defaultValues>;
+      const back = decodeState(defs, encodeState(defs, values)).values;
+      // Werte anderer Ansichten dürfen auf den Standard zurückfallen, die gesetzten nicht
+      for (const key of Object.keys(preset.values as object)) expect(back[key], `${preset.id}: ${key}`).toEqual(values[key]);
+    }
+  });
+  it('Einstellungen nicht gewählter Geräte bleiben im Link', () => {
+    const values = { ...defaultValues(defs), ge: '1', v3: 'none', q4: 'manual', a4: '192.168.2.40', n4: 16, g4: '' };
+    const back = decodeState(defs, encodeState(defs, values)).values;
+    for (const key of ['v3', 'q4', 'a4', 'n4', 'g4']) expect(back[key], key).toEqual(values[key as keyof typeof values]);
   });
 });

@@ -43,6 +43,9 @@ function nodeAt(v: View, p: Pos, id: Station, size: number, lines: string[], sid
   const g = v.g;
   g.save();
   roundRect(g, p.x - size / 2, p.y - size / 2, size, size, 12);
+  // deckend, damit keine Leitung durch das Bild läuft
+  g.fillStyle = v.th.bg;
+  g.fill();
   g.fillStyle = withAlpha(active ? v.th.series[0]! : v.th.text, active ? 0.2 : v.th.dark ? 0.08 : 0.05);
   g.fill();
   g.strokeStyle = active ? v.th.series[0]! : withAlpha(v.th.text, 0.22);
@@ -84,7 +87,7 @@ function cloud(v: View, x: number, y: number, s: number): void {
   g.restore();
 }
 
-function labelsOf(v: View, id: Station, kind: PingCase): string[] {
+function labelsOf(v: View, id: Station, kind: PingCase, hidden: boolean): string[] {
   const setup = pingSetup(kind);
   const name = v.tr(STATION_NAME[id]);
   switch (id) {
@@ -93,7 +96,7 @@ function labelsOf(v: View, id: Station, kind: PingCase): string[] {
     case 'router':
       return [name, ROUTER_LAN];
     case 'printer':
-      return [name, PRINTER_IP, ...(setup.printer.on ? [] : [v.tr('off')])];
+      return [name, PRINTER_IP, ...(setup.printer.on || hidden ? [] : [v.tr('off')])];
     case 'server':
       return [name, SERVER_IP];
     default:
@@ -141,7 +144,7 @@ export function drawPing(v: View, r: Rect, s: PingState): void {
   }
   for (const id of ['pc', 'switch', 'router', 'net', 'server', 'printer'] as const) {
     const side = wide ? (id === 'printer' ? 'right' : 'below') : id === 'printer' ? 'below' : 'left';
-    nodeAt(v, pos[id], id, size, labelsOf(v, id, s.kind), side, id === 'printer' && !setup.printer.on, !s.hidden && st.dir !== 'done' && st.at === id);
+    nodeAt(v, pos[id], id, size, labelsOf(v, id, s.kind, s.hidden), side, id === 'printer' && !setup.printer.on && !s.hidden, !s.hidden && st.dir !== 'done' && st.at === id);
   }
   const res = ping(setup, setup.target);
   if (!s.hidden) {

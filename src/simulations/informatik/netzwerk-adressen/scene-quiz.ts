@@ -35,9 +35,10 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   y += 24;
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
-  const tw = wide ? 240 : 0;
+  const tw = wide ? Math.min(300, full * 0.4) : 0;
   const w = wide ? full - tw - 16 : full;
-  if (wide) drawTile(v, { x: x + full - tw, y, w: tw, h: 180 }, task.image);
+  // Breit: Das Bild steht rechts und nutzt die ganze Höhe
+  if (wide) drawTile(v, { x: x + full - tw, y, w: tw, h: c.y + c.h - 10 - y }, task.image);
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 15 : 13.5, weight: 500, maxLines: 8 }) + 4;
   if (task.table) {
     const rows = task.table.rows.map((row) => row.map((cell) => cell[v.lang]));
@@ -47,7 +48,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (task.options) {
     text(v, v.tr('qHow'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 17;
-    const rowH = v.compact ? 44 : 38;
+    const rowH = v.compact ? 44 : 50;
     // Schmal: mit Lösungsweg nur die gewählte und die richtige Antwort zeigen, sonst fehlt der Platz
     const short = !wide && solution;
     task.options.forEach((o, i) => {
@@ -75,8 +76,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       y += rowH + 5;
     });
   } else {
-    text(v, v.tr('qHowNum'), x, y + 11, { size: 12.5, color: v.th.muted });
-    y += 22;
+    y += paragraph(v, v.tr('qHowNum'), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 6;
     if (s.answer.trim()) {
       text(v, v.tr('qYour', { a: s.answer.trim() }), x, y + 12, { size: 16, weight: 700, mono: true });
       y += 26;
@@ -84,7 +84,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
 
   if (!s.verdict) {
-    if (!wide && bottom - y > 100) drawTile(v, { x, y: y + 4, w: full, h: Math.min(180, bottom - y - 6) }, task.image);
+    if (!wide && bottom - y > 100) drawTile(v, { x, y: y + 4, w: full, h: Math.min(task.options ? 200 : 300, bottom - y - 6) }, task.image);
     return;
   }
   const col = s.verdict === 'ok' ? okColor(v) : s.verdict === 'wrong' ? badColor(v) : v.th.muted;

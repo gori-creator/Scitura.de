@@ -3,9 +3,9 @@
  * WLAN zum Router. Keine Leitung kreuzt eine Beschriftung.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { badColor, card, heading, mark, measure, okColor, paragraph, text, wire, type View } from './common';
+import { badColor, card, heading, mark, measure, okColor, paragraph, text, wire, wrap, type View } from './common';
 import { DEVICE_MAC, DEVICE_NAME, DEVICES, diagnose, ROUTER_LAN, type Cause, type DeviceState, type DevId, type HomeConfig } from './model';
-import { drawStrip, drawThing, drawTile, type ImageKey } from './tiles';
+import { drawThing, drawTile, type ImageKey } from './tiles';
 
 export interface HomeState {
   cfg: HomeConfig;
@@ -47,20 +47,6 @@ export function homeMessage(v: Tv, s: HomeState): string {
 
 function effectLine(v: Tv, d: DeviceState): string {
   return v.tr('hEffect', { l: v.tr(d.local ? 'yes' : 'no'), i: v.tr(d.internet ? 'yes' : 'no') });
-}
-
-/** Funkwellen neben dem Ende eines WLAN-Stücks. */
-function waves(v: View, x: number, y: number): void {
-  const g = v.g;
-  g.save();
-  g.strokeStyle = v.th.series[4]!;
-  g.lineWidth = 1.6;
-  for (const rad of [4, 8]) {
-    g.beginPath();
-    g.arc(x, y, rad, -0.75 * Math.PI, -0.25 * Math.PI);
-    g.stroke();
-  }
-  g.restore();
 }
 
 function deviceCard(v: View, r: Rect, d: DeviceState, selected: boolean, hidden: boolean): void {
@@ -109,7 +95,7 @@ function deviceCard(v: View, r: Rect, d: DeviceState, selected: boolean, hidden:
 /** Netzbild: Geräte als Karten, dazu Switch (links) und Router (rechts). */
 function diagram(v: View, r: Rect, s: HomeState, list: DeviceState[]): void {
   const top = r.y;
-  const head = Math.min(60, Math.max(44, r.h * 0.11));
+  const head = Math.min(60, Math.max(54, r.h * 0.11));
   const iw = head * 1.45;
   drawThing(v, { x: r.x, y: top, w: iw, h: head - 4 }, 'switch');
   drawThing(v, { x: r.x + r.w - iw, y: top, w: iw, h: head - 4 }, 'router');
@@ -119,13 +105,13 @@ function diagram(v: View, r: Rect, s: HomeState, list: DeviceState[]): void {
   text(v, swText, r.x + iw + 6, top + 16, { size: 13, weight: 700 });
   text(v, v.tr('routerName'), r.x + r.w - iw - 6, top + 16, { size: 13, weight: 700, align: 'right' });
   text(v, ROUTER_LAN, r.x + r.w - iw - 6, top + 33, { size: 12.5, mono: true, align: 'right', color: v.th.muted });
-  const linkY = top + head - 10;
+  const linkY = top + head - 8;
   wire(v, [
     [r.x + iw + 2, linkY],
     [r.x + r.w - iw - 2, linkY],
   ]);
   text(v, v.tr('uplink'), r.x + r.w / 2, linkY + 14, { size: 12, color: v.th.muted, align: 'center' });
-  const cardsTop = top + head + 18;
+  const cardsTop = top + head + 16;
   const gap = 6;
   const h = Math.min(92, (r.y + r.h - cardsTop - gap * 3) / 4);
   const cx = r.x + 26;
@@ -140,7 +126,6 @@ function diagram(v: View, r: Rect, s: HomeState, list: DeviceState[]): void {
     if (d.link === 'cable') wire(v, [[lx, rowY(i)], [cx, rowY(i)]]);
     else if (d.link === 'wlan') {
       wire(v, [[cx + cw, rowY(i)], [rx, rowY(i)]], { dashed: true, color: v.th.series[4]! });
-      waves(v, rx - 6, rowY(i) - 5);
     }
     deviceCard(v, card, d, i === s.selected, s.hidden);
     v.hit(`dev-${i}`, card, `${DEVICE_NAME[d.id][v.lang]}: ${v.tr('hSelect')}`);
@@ -158,11 +143,17 @@ function diagnosisPanel(v: View, r: Rect, s: HomeState, list: DeviceState[]): nu
   if (s.hidden) return y + paragraph(v, v.tr('guess'), x, y, w, { size: 13, maxLines: 5 }) - r.y;
   const sel = list[s.selected]!;
   const order = [sel, ...list.filter((d) => d !== sel)].filter((d, i) => i === 0 || d.cause !== 'ok');
-  for (const d of order) {
-    const room = Math.floor((limit - y - 16) / 18);
-    if (room < 1) break;
-    const h = paragraph(v, causeText(v, d), x, y, w, { size: 12.5, color: d.cause === 'ok' ? v.th.text : v.th.text, weight: d === sel ? 700 : 400, maxLines: Math.min(5, room) });
-    y += h;
+  for (let i = 0; i < order.length; i++) {
+    const d = order[i]!;
+    const weight = d === sel ? 700 : 400;
+    // Nur ganze Sätze: Was nicht mehr passt, wird gezählt statt abgeschnitten
+    const need = wrap(v, causeText(v, d), w, 12.5, weight).length * 18;
+    const rest = order.length - i - 1;
+    if (i > 0 && y + need + (rest ? 18 : 0) > limit) {
+      y += paragraph(v, v.tr('hMore', { n: order.length - i }), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 2 });
+      break;
+    }
+    y += paragraph(v, causeText(v, d), x, y, w, { size: 12.5, weight });
     if (d === sel && limit - y >= 16) y += paragraph(v, effectLine(v, d), x, y, w, { size: 12, color: v.th.muted, maxLines: 2 });
     y += 4;
   }
@@ -183,13 +174,14 @@ export function drawHome(v: View, r: Rect, s: HomeState): void {
     const rest = r.h - 2 * pad - panelH - 10;
     if (rest > 80) drawTile(v, { x: px, y: r.y + pad + panelH + 10, w: pw, h: rest }, 'klingelschild', v.tr('tDoorbell'));
   } else {
-    const diagH = Math.min(r.h - 190, Math.max(330, r.h * 0.66));
+    const diagH = Math.min(r.h - 130, Math.max(330, r.h * 0.66));
     diagram(v, { x: r.x + pad, y: r.y + 4, w: r.w - 2 * pad, h: diagH }, s, list);
     const y = r.y + 4 + diagH + 6;
     const h = r.y + r.h - y - 6;
-    const stripH = h > 230 ? 70 : 0;
-    diagnosisPanel(v, { x: r.x + pad, y, w: r.w - 2 * pad, h: h - (stripH ? stripH + 8 : 0) }, s, list);
-    if (stripH) drawStrip(v, { x: r.x + pad, y: r.y + r.h - stripH - 4, w: r.w - 2 * pad, h: stripH }, 'klingelschild', v.tr('tDoorbell'));
+    const used = diagnosisPanel(v, { x: r.x + pad, y, w: r.w - 2 * pad, h }, s, list);
+    // Freien Platz im Feld mit dem Alltagsbild füllen
+    const rest = h - used - 10;
+    if (rest > 54) drawTile(v, { x: r.x + pad + 8, y: y + used + 2, w: r.w - 2 * pad - 16, h: rest }, 'klingelschild', rest > 100 ? v.tr('tDoorbell') : undefined);
   }
 }
 

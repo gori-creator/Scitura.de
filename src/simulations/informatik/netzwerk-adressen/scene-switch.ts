@@ -111,7 +111,7 @@ function hostCard(v: View, r: Rect, h: HostKey, role: 'source' | 'dest' | 'ignor
   g.setLineDash(role === 'ignored' ? [5, 4] : []);
   g.stroke();
   g.restore();
-  const ph = Math.max(24, Math.min(r.h - 82, 56));
+  const ph = Math.max(24, Math.min(r.h - 100, 90));
   drawThing(v, { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: ph }, 'laptop');
   const cx = r.x + r.w / 2;
   let y = r.y + ph + 20;
@@ -160,9 +160,9 @@ export function drawSwitch(v: View, r: Rect, s: SwitchState): void {
   });
 
   const wireTop = boxY + boxH;
-  const wireLen = wide ? 74 : 50;
+  const wireLen = wide ? 120 : 50;
   const hostY = wireTop + wireLen;
-  const hostH = wide ? 172 : 150;
+  const hostH = wide ? Math.min(230, r.y + r.h - pad - hostY) : 150;
   const t = s.move === null ? 1 : s.move;
   const st = s.mode === 'switch' && s.step >= 2 ? s.frames[phase(s.step).k] : undefined;
   const arp = s.mode === 'arp' ? arpSteps(s.target)[s.step - 1]! : null;
@@ -198,7 +198,7 @@ export function drawSwitch(v: View, r: Rect, s: SwitchState): void {
   const w = panel.w - 16;
   const bottom = panel.y + panel.h - 6;
   if (s.hidden) {
-    paragraph(v, v.tr('guess'), x + 4, y, w - 8, { size: 13.5, maxLines: 5 });
+    y += paragraph(v, v.tr('guess'), x + 4, y, w - 8, { size: 13.5, maxLines: 5 });
   } else {
     if (scene.cache) {
       heading(v, v.tr('arpTable'), x + 4, y + 13);
@@ -215,8 +215,9 @@ export function drawSwitch(v: View, r: Rect, s: SwitchState): void {
     });
     if (s.mode === 'switch' && s.step >= 2 && phase(s.step).forward && s.frames.length && bottom - y > 40) {
       const run = runSwitch(framesOf(s.frames), 4)[phase(s.step).k]!;
-      mark(v, x + 9, y + 12, run.action === 'unicast', 8);
-      y += paragraph(v, v.tr(run.action === 'unicast' ? 'swOne' : run.action === 'flood' ? 'swAll' : 'swNoOut'), x + 24, y + 2, w - 24, { size: 12.5, maxLines: 3 }) + 6;
+      if (run.action === 'unicast') mark(v, x + 9, y + 12, true, 8);
+      const indent = run.action === 'unicast' ? 24 : 4;
+      y += paragraph(v, v.tr(run.action === 'unicast' ? 'swOne' : run.action === 'flood' ? 'swAll' : 'swNoOut'), x + indent, y + 2, w - indent, { size: 12.5, maxLines: 3 }) + 6;
     }
   }
   if (bottom - y > 92) {

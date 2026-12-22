@@ -106,8 +106,10 @@ function drawNatFlow(v: View, r: Rect, s: NatState): void {
   if (s.hidden) {
     paragraph(v, v.tr('guess'), r.x + pad + 4, y, pw - 8, { size: 13.5, maxLines: 4 });
   } else {
-    const homeLines: [string, boolean][] = st.kind === 'blocked' ? [[v.tr('natNoEntry'), false]] : [[v.tr('natHome'), false], ...(reply ? line(server, inside) : line(inside, server))];
-    const netLines: [string, boolean][] = st.kind === 'blocked' ? [[v.tr('natIncoming'), false], [`${v.tr('to')} ${WAN_IP}:44000`, true]] : [[v.tr('natNet'), false], ...(reply ? line(server, outside) : line(outside, server))];
+    // Jede Seite zeigt nur, was dort schon angekommen oder unterwegs ist
+    const notYet: [string, boolean][] = [[v.tr('natNotYet'), false]];
+    const homeLines: [string, boolean][] = st.kind === 'blocked' ? [[v.tr('natNoEntry'), false]] : [[v.tr('natHome'), false], ...(st.kind === 'reply' ? notYet : reply ? line(server, inside) : line(inside, server))];
+    const netLines: [string, boolean][] = st.kind === 'blocked' ? [[v.tr('natIncoming'), false], [`${v.tr('to')} ${WAN_IP}:44000`, true]] : [[v.tr('natNet'), false], ...(st.kind === 'start' || st.kind === 'send' ? notYet : reply ? line(server, outside) : line(outside, server))];
     const h = (n: number) => 8 + n * 17;
     box(v, { x: r.x + pad, y, w: half, h: Math.max(bh, h(homeLines.length)) }, homeLines, st.kind === 'blocked' ? badColor(v) : v.th.series[0]!);
     if (wide) box(v, { x: r.x + pad + half + 12, y, w: half, h: Math.max(bh, h(netLines.length)) }, netLines, v.th.series[3]!);
@@ -118,7 +120,11 @@ function drawNatFlow(v: View, r: Rect, s: NatState): void {
   }
   y += bh + 10;
   const bottom = r.y + r.h - pad;
-  if (s.hidden || bottom - y < 70) return;
+  if (s.hidden) {
+    if (bottom - y > 100) drawTile(v, { x: r.x + pad, y, w: Math.min(360, pw), h: Math.min(200, bottom - y) }, 'telefonbuch', v.tr('tBook'));
+    return;
+  }
+  if (bottom - y < 70) return;
   const msgH = paragraph(v, natMessage(v, s), r.x + pad + 4, y, pw - 8, { size: 13.5, weight: 700, maxLines: 4 });
   y += msgH + 8;
   if (bottom - y > 66) {
@@ -186,7 +192,8 @@ function drawV6(v: View, r: Rect, s: NatState): void {
   text(v, v.tr('v6Title'), x, y + 14, { size: 15, weight: 700 });
   y += 26;
   if (!g) {
-    paragraph(v, v.tr('v6Bad'), x, y, w, { size: 13.5, color: badColor(v), maxLines: 5 });
+    y += paragraph(v, v.tr('v6Bad'), x, y, w, { size: 13.5, color: badColor(v), maxLines: 5 }) + 10;
+    drawTile(v, { x, y, w: Math.min(360, w), h: 200 }, 'typenschild', v.tr('tMany'));
     return;
   }
   for (const [label, value] of rows) {

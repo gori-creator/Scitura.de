@@ -10,6 +10,7 @@ import {
   DEVICE_NAME,
   diagnose,
   hostCount,
+  hostMac,
   intToIp,
   ipToInt,
   longestCommonPrefix,
@@ -24,6 +25,7 @@ import {
   txt,
   type Cause,
   type DevId,
+  type HostKey,
   type PingCase,
   type HomeConfig,
   type Txt,
@@ -220,9 +222,9 @@ export function makeTask(n: number): NetTask {
         ...base,
         ...choice(options, rand),
         table: {
-          head: [txt('MAC-Adresse', 'MAC address'), txt('Anschluss', 'Port')],
-          rows: [...map].map(([h, p]) => [same(h), same(String(p))]),
-          widths: [1.4, 1],
+          head: [txt('Gerät', 'Device'), txt('MAC-Adresse', 'MAC address'), txt('Anschluss', 'Port')],
+          rows: [...map].map(([h, p]) => [same(h), same(hostMac(h as HostKey)), same(String(p))]),
+          widths: [0.6, 1.5, 0.8],
         },
         question: txt(
           `Ein Switch hat die Anschlüsse 1 bis 4 (Geräte A bis D in dieser Reihenfolge). Er kennt nur die Einträge der Tabelle. ${hosts[src]} sendet an ${hosts[dst]}. Wohin leitet der Switch den Rahmen?`,

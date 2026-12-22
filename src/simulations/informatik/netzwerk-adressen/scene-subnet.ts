@@ -88,6 +88,7 @@ export function drawSubnet(v: View, r: Rect, s: SubnetState): void {
   if (!valid) {
     card(v, { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: 90 }, badColor(v));
     paragraph(v, subnetMessage(v, s), r.x + pad + 14, r.y + pad + 14, r.w - 2 * pad - 28, { size: 14, maxLines: 4 });
+    drawTile(v, { x: r.x + pad, y: r.y + pad + 102, w: Math.min(360, r.w - 2 * pad), h: 220 }, 'hausnummern', v.tr('tStreet'));
     return;
   }
   const c: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h - 2 * pad };
@@ -132,7 +133,8 @@ export function drawSubnet(v: View, r: Rect, s: SubnetState): void {
 
   const bottom = c.y + c.h - 6;
   if (s.hidden) {
-    paragraph(v, v.tr('guess'), x, y, w, { size: 13.5, maxLines: 4 });
+    y += paragraph(v, v.tr('guess'), x, y, w, { size: 13.5, maxLines: 4 }) + 8;
+    if (bottom - y > 90) drawTile(v, { x, y, w: Math.min(360, w), h: Math.min(180, bottom - y) }, 'hausnummern');
     return;
   }
   const sub = subnetOf(s.a, s.prefix)!;
