@@ -261,7 +261,21 @@ export const informatik: Subject = {
               ['Selection Sort', 'sorting', 'find the minimum', 'comparisons', 'swaps', 'stable', 'stability', 'quadratic', 'pass', 'debugging', 'algorithm'],
             ),
           },
-          planned('insertion-sort', L('Insertion Sort', 'Insertion Sort'), [8, 13]),
+          {
+            id: 'insertion-sort',
+            status: 'ready',
+            slug: L('insertion-sort', 'insertion-sort'),
+            title: L('Insertion Sort', 'Insertion Sort'),
+            summary: L(
+              'Karten selbst in eine sortierte Hand einsortieren, das Programm Zeile für Zeile verfolgen, sehen, warum fast sortierte Daten kaum Arbeit machen, günstigsten und ungünstigsten Fall vergleichen und typische Programmfehler finden. Mit Aufgaben.',
+              'Sort cards into a sorted hand yourself, follow the program line by line, see why almost sorted data is hardly any work, compare the best and the worst case and find typical programming faults. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Insertion Sort', 'Sortieren', 'Sortieren durch Einfügen', 'Einsortieren', 'Verschieben', 'Vergleiche', 'fast sortiert', 'Fehlstand', 'günstigster Fall', 'stabil', 'Programmfehler', 'Algorithmus'],
+              ['Insertion Sort', 'sorting', 'insert', 'shift', 'comparisons', 'almost sorted', 'inversion', 'best case', 'worst case', 'stable', 'debugging', 'algorithm'],
+            ),
+          },
         ]),
         topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
           // Nr. 21 in docs/INFORMATIK-PLAN.md

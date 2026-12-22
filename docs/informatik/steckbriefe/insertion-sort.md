@@ -25,7 +25,7 @@ Teil der fünf Einzel-Simulationen zum Sortieren (Plan, „Sortieren neu aufgete
 | „Der sortierte Teil links steht schon endgültig.“ | „Selbst einsortieren“ und „Schritt für Schritt“: Auch der letzte Wert kann noch ganz nach vorn kommen. |
 | „Der neue Wert wird mit der Lücke getauscht.“ | „Schritt für Schritt“: `x` liegt daneben, die anderen rücken einzeln weiter, abgelegt wird einmal. |
 | „Sortieren kostet immer gleich viel.“ | „Fast sortierte Daten“: Mit wenig Unordnung sinken Vergleiche und Verschiebungen stark. |
-| „Die Prüfung `j >= 0` ist überflüssig.“ | „Fehler finden“: Ohne sie bricht das Programm ab, sobald ein Wert ganz nach vorn gehört. |
+| „Die Prüfung `j >= 0` ist überflüssig.“ | „Fehler finden“: Gehört ein Wert ganz nach vorn, läuft `j` ohne sie ins Negative (−1 ist wie in Python der letzte Platz). Die Liste wird durcheinandergebracht, meist folgt eine Fehlermeldung. |
 | „`>` oder `>=` ist egal.“ | „Fehler finden“: Mit `>=` überholt ein Wert seinen Zwilling. |
 
 ## Ansichten (`mode`)
@@ -54,4 +54,4 @@ Teil der fünf Einzel-Simulationen zum Sortieren (Plan, „Sortieren neu aufgete
 
 ## Bilder
 
-Runde 41 in `docs/BILDER-WUNSCHLISTE.md`.
+5 Fotos aus anderen Simulationen übernommen, 7 neue und das Titelbild bestellt: Runde 41 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

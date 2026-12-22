@@ -132,7 +132,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Algorithmen und Datenstrukturen", "Algorithms and data structures"),
           summary: L("Algorithmusbegriff und Darstellungsformen, Standarddatentypen, einfache und höhere Datenstrukturen, Iteration und Rekursion, Sortier- und Suchverfahren, Bewertung von Algorithmen nach Zeit- und Speicheraufwand.", "Concept of an algorithm and ways to represent it, standard data types, simple and higher data structures, iteration and recursion, sorting and search methods, evaluating algorithms by time and memory cost."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion"],
         },
         {
           code: "Q3",

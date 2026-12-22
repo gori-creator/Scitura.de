@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 41 · Informatik: Bilder für `insertion-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–40 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r41-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Balken, Treppe und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen (Spielkarten, Karteikasten, Bücherregal, Sanduhr, Lupe). Steckbrief: `docs/informatik/steckbriefe/insertion-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `karten-luecke.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 2 | `waggons.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 3 | `puzzle-fast-fertig.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 4 | `orgelpfeifen.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 5 | `hamsterrad.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 6 | `kugel-tischkante.webp` | 384 × 384 | transparent | insertion-sort | hoch | offen |
+| 7 | `kinositze.webp` | 384 × 384 | transparent | insertion-sort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schritt für Schritt; Üben | ca. 372 × 158 / – | vier gezeichnete Karten mit Lücke, darüber eine fünfte | Erst entsteht die Lücke, dann wird die Karte abgelegt. |
+| 2 | Schritt für Schritt (beim Verschieben); Üben | ca. 372 × 158 / – | drei gezeichnete Waggons auf einem Gleis | Ein Wert nach dem anderen rückt einen Platz weiter. |
+| 3 | Fast sortierte Daten; Üben | ca. 173 × 112 / – | gezeichnetes Puzzle, ein Teil fehlt und liegt daneben | Fast fertig: Es ist nur noch wenig zu tun. |
+| 4 | Fast sortierte Daten; Üben | ca. 173 × 112 / – | sieben gezeichnete Pfeifen, eine steht falsch | So sieht eine fast sortierte Reihe aus. |
+| 5 | Fehler finden (Schleife ohne Ende) | ca. 396 × 163 / ca. 300 × 90 | gezeichnetes Laufrad mit Hamster | Es läuft und läuft und kommt nicht voran: eine Endlosschleife. |
+| 6 | Fehler finden (über den Rand) | ca. 396 × 163 / ca. 300 × 90 | gezeichnete Kugel an der Tischkante | Ohne Prüfung geht es über den Rand hinaus. |
+| 7 | Üben (Verschieben) | ca. 330 × 206 / ca. 300 × 170 | vier gezeichnete Sitze, einer frei hochgeklappt | Rückt jeder einen Platz weiter, wird vorn einer frei. |
+
+### Prompts
+
+1. > Four blank cream-coloured playing-card sized cards standing side by side in a row with one clear gap in the middle, a fifth orange card of the same size hovering directly above the gap, seen exactly from the front
+2. > Three small wooden toy freight wagons on a short piece of wooden toy track, two blue and coupled together, the third orange one a little apart on the right, no locomotive, seen exactly from the side
+3. > An almost finished small jigsaw puzzle in plain blue and green areas without any picture motif, exactly one piece missing in the middle, the missing piece lying right next to it, seen from directly above
+4. > Seven silver metal organ pipes standing upright in a row, their heights decreasing evenly from left to right except the fourth pipe, which is clearly too short for its place, seen exactly from the front
+5. > A golden hamster running inside a simple light blue hamster wheel on a stand, seen exactly from the side
+6. > A large blue glass marble lying at the very left edge of a small wooden table, just about to roll off, the table cropped with one leg visible, seen exactly from the side
+7. > A row of four red folding cinema seats, three folded down and one folded up, no people, seen from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `insertion-sort` | a hand-sized fan of five face-down blue-backed cards on a wooden table with a clear gap in the middle and a single orange-backed card just above the gap, next to it a row of coloured wooden bars almost sorted by height | offen |
+
 ## Runde 40 · Informatik: Bilder für `selection-sort` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–39 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r40-<lauf>`.

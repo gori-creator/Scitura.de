@@ -4753,6 +4753,25 @@ Steckbrief: `docs/informatik/steckbriefe/selection-sort.md`. Ablage `src/assets/
 | `strichliste` | `src/assets/sims/selection-sort/strichliste.webp` | 384 × 384 | Vergleiche und Tausche; Üben | gezeichnetes Blatt mit Fünferbündeln |
 | `kisten` | `src/assets/sims/selection-sort/umzugskisten.webp` | 384 × 384 | Stabilität (mit Einschieben) | drei gezeichnete Kartons |
 
+### Insertion Sort (insertion-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/insertion-sort.md`. Ablage `src/assets/sims/insertion-sort/`. 5 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 41 Nr. 1–7); Titelbild Runde 41 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 41.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `faecher` | `src/assets/sims/insertion-sort/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Karten selbst einsortieren; Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/insertion-sort/karteikasten.webp` (aus `sortieren/karteikasten.webp`) | 384 × 384 | Karten selbst einsortieren; Üben | gezeichnetes Motiv |
+| `buecher` | `src/assets/sims/insertion-sort/buecherregal.webp` (aus `sortieren/buecherregal.webp`) | 384 × 384 | Aufwand; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/insertion-sort/sanduhr.webp` (aus `sortieren/sanduhr.webp`) | 384 × 384 | Aufwand; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/insertion-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `luecke` | `src/assets/sims/insertion-sort/karten-luecke.webp` | 384 × 384 | Schritt für Schritt; Üben | vier gezeichnete Karten mit Lücke, darüber eine fünfte |
+| `waggons` | `src/assets/sims/insertion-sort/waggons.webp` | 384 × 384 | Schritt für Schritt (beim Verschieben); Üben | drei gezeichnete Waggons auf einem Gleis |
+| `puzzle` | `src/assets/sims/insertion-sort/puzzle-fast-fertig.webp` | 384 × 384 | Fast sortierte Daten; Üben | gezeichnetes Puzzle, ein Teil fehlt und liegt daneben |
+| `pfeifen` | `src/assets/sims/insertion-sort/orgelpfeifen.webp` | 384 × 384 | Fast sortierte Daten; Üben | sieben gezeichnete Pfeifen, eine steht falsch |
+| `hamsterrad` | `src/assets/sims/insertion-sort/hamsterrad.webp` | 384 × 384 | Fehler finden (Schleife ohne Ende) | gezeichnetes Laufrad mit Hamster |
+| `kugel` | `src/assets/sims/insertion-sort/kugel-tischkante.webp` | 384 × 384 | Fehler finden (über den Rand) | gezeichnete Kugel an der Tischkante |
+| `kino` | `src/assets/sims/insertion-sort/kinositze.webp` | 384 × 384 | Üben (Verschieben) | vier gezeichnete Sitze, einer frei hochgeklappt |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
