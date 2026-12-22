@@ -165,6 +165,66 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproble
 |---|---|---|---|
 | 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
 
+## Runde 107 · Informatik: Bilder für `kellerautomat` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r107-<lauf>`.
+
+Der Keller ist ein Stapel: Die Fotos zeigen Stapel aus dem Alltag, auch bei den Übungsaufgaben. Keller, Regeln und Diagramme zeichnet die Simulation selbst. Fünfzehn weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/kellerautomat.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Dazu ein Titelbild `incoming/vorschau/kellerautomat.webp` (1280 × 720).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `buecherstapel.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 2 | `stapelbecher.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 3 | `umzugskartons.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 4 | `tennisball-roehre.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 5 | `pfannkuchenstapel.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 6 | `zettelspiess.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 7 | `geschirrkorb.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 8 | `reifenstapel.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 9 | `stapelstuehle.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 10 | `ringpyramide.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 11 | `handspiegel.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 12 | `balkenwaage.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 13 | `kellerautomat.webp` | 1280 × 720 | Szene | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Lauf, Selbst bedienen, Üben | ca. 180 × 140 / ca. 150 × 110 | Fünf gezeichnete Bücher übereinander |
+| 2 | Lauf, Üben | ca. 180 × 140 / ca. 150 × 110 | Vier ineinander gesteckte Becher |
+| 3 | Lauf, Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Drei gestapelte Kartons |
+| 4 | Lauf (aⁿbⁿ), Üben | ca. 180 × 140 / ca. 150 × 110 | Röhre mit drei Bällen |
+| 5 | Lauf (Spiegelwort), Üben | ca. 180 × 140 / ca. 150 × 110 | Pfannkuchenstapel mit Butter |
+| 6 | Lauf (gleich viele), Üben | ca. 180 × 140 / ca. 150 × 110 | Zettelspieß mit Blättern |
+| 7 | Selbst bedienen, Üben | ca. 180 × 140 / ca. 150 × 110 | Korb mit stehenden Tellern |
+| 8 | Üben (Grenzen), Aufbau | ca. 180 × 140 / ca. 150 × 110 | Vier gestapelte Reifen |
+| 9 | Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Gestapelte Stühle |
+| 10 | Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Ringpyramide auf einem Stab |
+| 11 | Lauf (Spiegelwort) | ca. 180 × 140 / ca. 150 × 110 | Handspiegel |
+| 12 | Lauf (gleich viele a und b) | ca. 180 × 140 / ca. 150 × 110 | Balkenwaage im Gleichgewicht |
+| 13 | Titelbild in Übersicht und Teilen | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. > A neat stack of five hardcover books in different colours lying on top of each other, blank spines, seen from the front at a slightly raised angle
+2. > Four colourful plastic stacking cups nested into each other forming a small tower, seen from the front at a slightly raised angle
+3. > Three plain brown cardboard moving boxes stacked, two below and one on top, no print, seen from the front at a slightly raised angle
+4. > A clear upright tube holding three yellow tennis balls on top of each other, open at the top, no label, seen from the front
+5. > A stack of six golden pancakes on a plain white plate with a small cube of butter on top, seen from the front at a raised angle
+6. > A desk paper spike on a wooden base holding several blank paper notes, seen from a raised angle
+7. > A wire dish rack basket holding a row of white plates standing upright, seen from the front at a raised angle
+8. > A stack of four black car tyres lying on top of each other, no lettering, seen from the front at a slightly raised angle
+9. > Four identical red stacking chairs stacked into each other, seen from the side at a slight angle
+10. > A wooden ring stacking toy with five coloured rings of decreasing size on a peg, seen from the front at a slightly raised angle
+11. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection
+12. > A classic brass balance scale with two empty pans exactly level, seen from the front
+13. > A tall glass tube holding a stack of round wooden discs on a light desk, one disc being lowered onto the top from above, soft daylight, calm school atmosphere, format 16 : 9, photorealistic, no text, no numbers, no logos, no people
+
 ## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.
@@ -1335,7 +1395,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 11 | `sql-abfragen` | a school library card index and a bookshelf in the background, in front a glowing grid of blank table rows floating above a dark desk, three of the rows highlighted in blue and flowing into a second smaller table | offen |
 
-## Runde 32 · Informatik: Bilder für `routing` · 7 von 11 eingebaut 22.12.2026, 4 offen
+## Runde 32 · Informatik: Bilder für `routing` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–31 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r32-<lauf>`.
 
@@ -1349,16 +1409,16 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `paket.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
-| 2 | `puzzle.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
+| 1 | `paket.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 2 | `puzzle.webp` | 512 × 384 | transparent | routing | hoch | offen |
 | 3 | `wegweiser.webp` | 512 × 384 | transparent | routing | hoch | offen |
-| 4 | `strassensperre.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
+| 4 | `strassensperre.webp` | 512 × 384 | transparent | routing | hoch | offen |
 | 5 | `kabelschnitt.webp` | 512 × 384 | transparent | routing | mittel | offen |
-| 6 | `sortierfaecher.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
-| 7 | `dosentelefon.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
+| 6 | `sortierfaecher.webp` | 512 × 384 | transparent | routing | hoch | offen |
+| 7 | `dosentelefon.webp` | 512 × 384 | transparent | routing | hoch | offen |
 | 8 | `kreisverkehr.webp` | 512 × 384 | transparent | routing | hoch | offen |
 | 9 | `navi.webp` | 512 × 384 | transparent | routing | mittel | offen |
-| 10 | `hausnummern.webp` | 512 × 384 | transparent | routing | hoch | eingebaut 22.12.2026 |
+| 10 | `hausnummern.webp` | 512 × 384 | transparent | routing | hoch | offen |
 
 ### Wo und warum
 
@@ -1394,9 +1454,9 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 11 | `routing` | a web of six small router boxes connected by cables on a dark table, several tiny glowing parcels travelling along different cables, one cable visibly unplugged and the parcels taking a detour around it | eingebaut 22.12.2026 |
+| 11 | `routing` | a web of six small router boxes connected by cables on a dark table, several tiny glowing parcels travelling along different cables, one cable visibly unplugged and the parcels taking a detour around it | offen |
 
-## Runde 31 · Informatik: Bilder für `internet-weg` · 9 von 12 eingebaut 22.12.2026, 3 offen
+## Runde 31 · Informatik: Bilder für `internet-weg` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–30 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r31-<lauf>`.
 
@@ -1410,15 +1470,15 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `laptop.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 2 | `heimrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 3 | `netzrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 4 | `server.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 5 | `telefonbuch.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 6 | `briefumschlag.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
-| 7 | `briefkaesten.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
+| 1 | `laptop.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 2 | `heimrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 3 | `netzrouter.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 4 | `server.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 5 | `telefonbuch.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 6 | `briefumschlag.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
+| 7 | `briefkaesten.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
 | 8 | `umleitungsschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
-| 9 | `stoppuhr.webp` | 512 × 384 | transparent | internet-weg | hoch | eingebaut 22.12.2026 |
+| 9 | `stoppuhr.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
 | 10 | `seekabel.webp` | 512 × 384 | transparent | internet-weg | mittel | offen |
 | 11 | `strassenschild.webp` | 512 × 384 | transparent | internet-weg | hoch | offen |
 
@@ -1458,9 +1518,9 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 12 | `internet-weg` | a laptop with a plain softly glowing screen on the left and a server cabinet on the right on a dark table, connected by a web of several router boxes with cables, one continuous path of cables glowing brightly through the web | eingebaut 22.12.2026 |
+| 12 | `internet-weg` | a laptop with a plain softly glowing screen on the left and a server cabinet on the right on a dark table, connected by a web of several router boxes with cables, one continuous path of cables glowing brightly through the web | offen |
 
-## Runde 30 · Informatik: Bilder für `asymmetrische-verschluesselung` · 10 von 12 eingebaut 22.12.2026, 2 offen
+## Runde 30 · Informatik: Bilder für `asymmetrische-verschluesselung` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–29 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r30-<lauf>`.
 
@@ -1474,17 +1534,17 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `netzwerkkabel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 2 | `treffen-schluessel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 3 | `offene-schloesser.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 4 | `kiste-mit-schloss.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 5 | `briefkasten.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 6 | `schluesselbund-gross.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
-| 7 | `siegelstempel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
+| 1 | `netzwerkkabel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 2 | `treffen-schluessel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 3 | `offene-schloesser.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 4 | `kiste-mit-schloss.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 5 | `briefkasten.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 6 | `schluesselbund-gross.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 7 | `siegelstempel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
 | 8 | `klingelschild.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | mittel | offen |
-| 9 | `ausweiskarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
+| 9 | `ausweiskarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
 | 10 | `wanduhr.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | mittel | offen |
-| 11 | `chipkarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | eingebaut 22.12.2026 |
+| 11 | `chipkarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
 
 ### Wo und warum
 
@@ -1522,9 +1582,9 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 12 | `asymmetrische-verschluesselung` | an open brass padlock and one single glowing key side by side on a dark table, a small locked wooden chest behind them, several more identical open padlocks in the blurred background | eingebaut 22.12.2026 |
+| 12 | `asymmetrische-verschluesselung` | an open brass padlock and one single glowing key side by side on a dark table, a small locked wooden chest behind them, several more identical open padlocks in the blurred background | offen |
 
-## Runde 29 · Informatik: Bilder für `caesar` · 9 von 11 eingebaut 22.12.2026, 2 offen
+## Runde 29 · Informatik: Bilder für `caesar` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–28 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r29-<lauf>`.
 
@@ -1538,16 +1598,16 @@ Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Co
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `chiffrierscheibe.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
-| 2 | `brief-siegel.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
-| 3 | `wachstafel.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
-| 4 | `zettel.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
-| 5 | `zahlenschloss.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
-| 6 | `schluesselbund.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
+| 1 | `chiffrierscheibe.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 2 | `brief-siegel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 3 | `wachstafel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 4 | `zettel.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 5 | `zahlenschloss.webp` | 512 × 384 | transparent | caesar | hoch | offen |
+| 6 | `schluesselbund.webp` | 512 × 384 | transparent | caesar | hoch | offen |
 | 7 | `lupe-geheimtext.webp` | 512 × 384 | transparent | caesar | mittel | offen |
-| 8 | `buchstabensteine.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
+| 8 | `buchstabensteine.webp` | 512 × 384 | transparent | caesar | hoch | offen |
 | 9 | `rechenzentrum.webp` | 512 × 384 | transparent | caesar | mittel | offen |
-| 10 | `schloss-bauplan.webp` | 512 × 384 | transparent | caesar | hoch | eingebaut 22.12.2026 |
+| 10 | `schloss-bauplan.webp` | 512 × 384 | transparent | caesar | hoch | offen |
 
 ### Wo und warum
 
@@ -1583,7 +1643,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
-| 11 | `caesar` | two large concentric metal cipher discs with evenly spaced blank segments on a dark table, the inner disc turned, one segment pair across both rings glowing brightly, a red wax seal in the blurred background | eingebaut 22.12.2026 |
+| 11 | `caesar` | two large concentric metal cipher discs with evenly spaced blank segments on a dark table, the inner disc turned, one segment pair across both rings glowing brightly, a red wax seal in the blurred background | offen |
 
 ## Runde 28 · Informatik: Bilder für `endliche-automaten` · eingebaut 22.12.2026
 

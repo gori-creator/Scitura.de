@@ -4554,6 +4554,40 @@ Steckbrief: `docs/informatik/steckbriefe/turingmaschine.md`. Ablage `src/assets/
 | `uhr` | `src/assets/sims/turingmaschine/stoppuhr.webp` | 512 × 384 | Üben (Schrittgrenze deuten) | Stoppuhr | A silver analogue stopwatch with blank dial without numbers, seen from the front (transparent, no text) |
 | `lupe` | `src/assets/sims/turingmaschine/lupe.webp` | 512 × 384 | Üben (Zustände und Schritte) | Lupe | A magnifying glass with black handle lying at an angle, seen from above (transparent, no text) |
 
+### Kellerautomat (kellerautomat)
+
+Steckbrief: `docs/informatik/steckbriefe/kellerautomat.md`. Ablage `src/assets/sims/kellerautomat/`. Fünfzehn Fotos sind aus anderen Simulationen übernommen, zwölf sind noch offen (Runde 107 in `docs/BILDER-WUNSCHLISTE.md`); bis dahin steht in der Kachel die gezeichnete Ersatzgrafik. Keller, Regeln und Diagramme bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|---|
+| `teller` | `src/assets/sims/kellerautomat/tellerstapel.webp` | 512 × 384 | Lauf (Klammern), Selbst bedienen, Üben | Gestapelte Teller | Kopie aus `grammatiken`, Prompt siehe dort |
+| `untersetzer` | `src/assets/sims/kellerautomat/untersetzer-stapel.webp` | 512 × 384 | Üben, Aufbau | Stapel Untersetzer | Kopie aus `cavalieri`, Prompt siehe dort |
+| `puppen` | `src/assets/sims/kellerautomat/matroschka.webp` | 512 × 384 | Lauf (Klammern), Üben | Ineinander passende Puppen | Kopie aus `rekursion`, Prompt siehe dort |
+| `muenzen` | `src/assets/sims/kellerautomat/muenzen.webp` | 512 × 384 | Lauf (aⁿbⁿ), Üben | Münzstapel | Kopie aus `roboter-programmieren`, Prompt siehe dort |
+| `treppe` | `src/assets/sims/kellerautomat/treppe.webp` | 512 × 384 | Selbst bedienen, Üben | Treppe | Kopie aus `rekursion`, Prompt siehe dort |
+| `klotz` | `src/assets/sims/kellerautomat/bausteine.webp` | 512 × 384 | Eigene Regeln, Aufbau, Üben | Bauklötze | Kopie aus `roboter-programmieren`, Prompt siehe dort |
+| `karten` | `src/assets/sims/kellerautomat/spielkarten.webp` | 512 × 384 | Üben | Spielkartenstapel | Kopie aus `suchen`, Prompt siehe dort |
+| `faecher` | `src/assets/sims/kellerautomat/spielkarten-faecher.webp` | 512 × 384 | Üben | Kartenfächer | Kopie aus `sortieren`, Prompt siehe dort |
+| `regal` | `src/assets/sims/kellerautomat/buecherregal.webp` | 512 × 384 | Üben | Regal | Kopie aus `suchen`, Prompt siehe dort |
+| `buch` | `src/assets/sims/kellerautomat/woerterbuch.webp` | 512 × 384 | Üben (erkannte Sprache) | Aufgeschlagenes Buch | Kopie aus `suchen`, Prompt siehe dort |
+| `schubfach` | `src/assets/sims/kellerautomat/schubladen.webp` | 512 × 384 | Grenzen (endlicher Automat), Üben | Schubladenschrank | Kopie aus `pseudocode-werkstatt`, Prompt siehe dort |
+| `kartei` | `src/assets/sims/kellerautomat/karteikasten.webp` | 512 × 384 | Grenzen (aⁿbⁿcⁿ), Üben | Karteikasten | Kopie aus `suchen`, Prompt siehe dort |
+| `lupe` | `src/assets/sims/kellerautomat/lupe.webp` | 512 × 384 | Üben (Fehler finden) | Lupe | Kopie aus `pseudocode-werkstatt`, Prompt siehe dort |
+| `baukasten` | `src/assets/sims/kellerautomat/baukasten.webp` | 512 × 384 | Lauf (eigene Regeln), Eigene Regeln | Kugeln und Stäbe | Kopie aus `endliche-automaten`, Prompt siehe dort |
+| `kreuz` | `src/assets/sims/kellerautomat/drehkreuz.webp` | 512 × 384 | Üben (abgelehntes Wort) | Drehkreuz | Kopie aus `endliche-automaten`, Prompt siehe dort |
+| `buecher` | `src/assets/sims/kellerautomat/buecherstapel.webp` | 512 × 384 | Lauf, Selbst bedienen, Üben | Fünf gezeichnete Bücher übereinander | A neat stack of five hardcover books in different colours lying on top of each other, blank spines, seen from the front at a slightly raised angle (transparent, no text) |
+| `stapelbecher` | `src/assets/sims/kellerautomat/stapelbecher.webp` | 512 × 384 | Lauf, Üben | Vier ineinander gesteckte Becher | Four colourful plastic stacking cups nested into each other forming a small tower, seen from the front at a slightly raised angle (transparent, no text) |
+| `kartons` | `src/assets/sims/kellerautomat/umzugskartons.webp` | 512 × 384 | Lauf, Eigene Regeln, Üben | Drei gestapelte Kartons | Three plain brown cardboard moving boxes stacked, two below and one on top, no print, seen from the front at a slightly raised angle (transparent, no text) |
+| `roehre` | `src/assets/sims/kellerautomat/tennisball-roehre.webp` | 512 × 384 | Lauf (aⁿbⁿ), Üben | Röhre mit drei Bällen | A clear upright tube holding three yellow tennis balls on top of each other, open at the top, no label, seen from the front (transparent, no text) |
+| `pfannkuchen` | `src/assets/sims/kellerautomat/pfannkuchenstapel.webp` | 512 × 384 | Lauf (Spiegelwort), Üben | Pfannkuchenstapel mit Butter | A stack of six golden pancakes on a plain white plate with a small cube of butter on top, seen from the front at a raised angle (transparent, no text) |
+| `spiess` | `src/assets/sims/kellerautomat/zettelspiess.webp` | 512 × 384 | Lauf (gleich viele), Üben | Zettelspieß mit Blättern | A desk paper spike on a wooden base holding several blank paper notes, seen from a raised angle (transparent, no text) |
+| `korb` | `src/assets/sims/kellerautomat/geschirrkorb.webp` | 512 × 384 | Selbst bedienen, Üben | Korb mit stehenden Tellern | A wire dish rack basket holding a row of white plates standing upright, seen from the front at a raised angle (transparent, no text) |
+| `reifen` | `src/assets/sims/kellerautomat/reifenstapel.webp` | 512 × 384 | Üben (Grenzen), Aufbau | Vier gestapelte Reifen | A stack of four black car tyres lying on top of each other, no lettering, seen from the front at a slightly raised angle (transparent, no text) |
+| `stuehle` | `src/assets/sims/kellerautomat/stapelstuehle.webp` | 512 × 384 | Eigene Regeln, Üben | Gestapelte Stühle | Four identical red stacking chairs stacked into each other, seen from the side at a slight angle (transparent, no text) |
+| `ringe` | `src/assets/sims/kellerautomat/ringpyramide.webp` | 512 × 384 | Eigene Regeln, Üben | Ringpyramide auf einem Stab | A wooden ring stacking toy with five coloured rings of decreasing size on a peg, seen from the front at a slightly raised angle (transparent, no text) |
+| `spiegel` | `src/assets/sims/kellerautomat/handspiegel.webp` | 512 × 384 | Lauf (Spiegelwort) | Handspiegel | A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection (transparent, no text) |
+| `waage` | `src/assets/sims/kellerautomat/balkenwaage.webp` | 512 × 384 | Lauf (gleich viele a und b) | Balkenwaage im Gleichgewicht | A classic brass balance scale with two empty pans exactly level, seen from the front (transparent, no text) |
+
 ### Endliche Automaten (endliche-automaten)
 
 Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos (Runde 28 Nr. 1–10), eingebaut 22.12.2026; Titelbild Runde 28 Nr. 11, eingebaut. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.

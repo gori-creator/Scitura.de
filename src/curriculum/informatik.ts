@@ -492,7 +492,21 @@ export const informatik: Subject = {
         ]),
         topic('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [
           // Nr. 34 in docs/INFORMATIK-PLAN.md
-          planned('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [12, 13]),
+          {
+            id: 'kellerautomat',
+            status: 'ready',
+            slug: L('kellerautomat', 'pushdown-automaton'),
+            title: L('Kellerautomat', 'Pushdown automaton'),
+            summary: L(
+              'Zusehen, wie ein Kellerautomat Zeichen auf den Stapel legt und wieder wegnimmt, Klammern und aⁿbⁿ erkennen, verstehen, warum ein endlicher Automat das nicht kann, und eigene Regeln bauen. Mit Aufgaben.',
+              'Watch a pushdown automaton put symbols on its stack and take them away, recognise brackets and aⁿbⁿ, understand why a finite automaton cannot, and build your own rules. With tasks.',
+            ),
+            grades: [12, 13],
+            keywords: L(
+              ['Kellerautomat', 'Stapel', 'Keller', 'LIFO', 'Klammerausdruck', 'aⁿbⁿ', 'kontextfreie Sprache', 'Überführungsfunktion', '7-Tupel', 'Schubfachprinzip', 'endlicher Automat', 'Palindrom'],
+              ['pushdown automaton', 'stack', 'LIFO', 'bracket expression', 'aⁿbⁿ', 'context-free language', 'transition function', 'seven-tuple', 'pigeonhole principle', 'finite automaton', 'palindrome'],
+            ),
+          },
         ]),
       ],
     }),
