@@ -12,7 +12,6 @@ export const IMAGES = {
   schloss: 'zahlenschloss.webp',
   lupe: 'lupe.webp',
   notiz: 'notizblock.webp',
-  lineal: 'lineal.webp',
   massband: 'massband.webp',
   tapete: 'tapete.webp',
   steine: 'buchstabensteine.webp',
