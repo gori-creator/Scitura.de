@@ -17,6 +17,7 @@
  * - `machine`: Modellrechner (Befehlssatz, Übersetzer, Befehlszyklus in Teilschritten, Zeitleiste)
  * - `learn`: Entscheidungsbaum, künstliches Neuron und neuronales Netz lernen, Beispiele auszählen, Vertauschungstafel
  * - `calls`: Aufrufe eines Programms der Lehrsprache als Stapel und als Baum (Schritte, Anordnung, Zeichnung)
+ * - `sort`: Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort mit Schritten, Zählern und Programm
  */
 export * from './steps';
 export * from './bits';
@@ -33,3 +34,4 @@ export * from './sql';
 export * from './machine';
 export * from './learn';
 export * from './calls';
+export * from './sort';
