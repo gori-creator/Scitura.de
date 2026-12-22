@@ -5,7 +5,7 @@
  */
 import { seededRandom } from '../../../sim-core';
 import { EXAMPLES, type Example, type Txt } from './machines';
-import { accepts, actionOf, allWords, eps, maxHeight, run, ruleText, stateName, type Pda, type Rule } from './model';
+import { accepts, actionOf, allWords, eps, findRule, maxHeight, run, ruleText, stateName, type Pda, type Rule } from './model';
 import type { ImageKey } from './tiles';
 
 export const TASK_COUNT = 12;
@@ -103,9 +103,10 @@ export function makeTask(n: number): PdaTask {
       const all = allWords(m.inputs, m.inputs.length > 3 ? 4 : 6).filter((w) => w.length >= 2);
       const w = all[Math.floor(rand() * all.length)]!;
       const steps = run(m, w).steps;
-      const stops = steps.filter((c) => c.pos < w.length);
+      // Nur Lagen, in denen wirklich das nächste Zeichen dran ist (kein ε-Übergang)
+      const stops = steps.filter((c) => c.pos < w.length && findRule(m, c.q, w[c.pos]!, c.stack[0]!)?.a !== '');
       const c = stops[Math.floor(rand() * stops.length)]!;
-      const rule = m.rules.find((r) => r.q === c.q && r.X === c.stack[0] && r.a === w[c.pos]) ?? m.rules.find((r) => r.q === c.q && r.X === c.stack[0] && r.a === '') ?? null;
+      const rule = findRule(m, c.q, w[c.pos]!, c.stack[0]!);
       const right = rule ? actionOf(rule) : 'none';
       return {
         ...base,

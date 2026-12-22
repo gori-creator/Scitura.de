@@ -1,5 +1,65 @@
 # Bilder-Wunschliste
 
+## Runde 107 · Informatik: Bilder für `kellerautomat` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r107-<lauf>`.
+
+Der Keller ist ein Stapel: Die Fotos zeigen Stapel aus dem Alltag, auch bei den Übungsaufgaben. Keller, Regeln und Diagramme zeichnet die Simulation selbst. Fünfzehn weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/kellerautomat.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Dazu ein Titelbild `incoming/vorschau/kellerautomat.webp` (1280 × 720).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `buecherstapel.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 2 | `stapelbecher.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 3 | `umzugskartons.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 4 | `tennisball-roehre.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 5 | `pfannkuchenstapel.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 6 | `zettelspiess.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 7 | `geschirrkorb.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 8 | `reifenstapel.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 9 | `stapelstuehle.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 10 | `ringpyramide.webp` | 512 × 384 | transparent | kellerautomat | mittel | offen |
+| 11 | `handspiegel.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 12 | `balkenwaage.webp` | 512 × 384 | transparent | kellerautomat | hoch | offen |
+| 13 | `kellerautomat.webp` | 1280 × 720 | Szene | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Lauf, Selbst bedienen, Üben | ca. 180 × 140 / ca. 150 × 110 | Fünf gezeichnete Bücher übereinander |
+| 2 | Lauf, Üben | ca. 180 × 140 / ca. 150 × 110 | Vier ineinander gesteckte Becher |
+| 3 | Lauf, Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Drei gestapelte Kartons |
+| 4 | Lauf (aⁿbⁿ), Üben | ca. 180 × 140 / ca. 150 × 110 | Röhre mit drei Bällen |
+| 5 | Lauf (Spiegelwort), Üben | ca. 180 × 140 / ca. 150 × 110 | Pfannkuchenstapel mit Butter |
+| 6 | Lauf (gleich viele), Üben | ca. 180 × 140 / ca. 150 × 110 | Zettelspieß mit Blättern |
+| 7 | Selbst bedienen, Üben | ca. 180 × 140 / ca. 150 × 110 | Korb mit stehenden Tellern |
+| 8 | Üben (Grenzen), Aufbau | ca. 180 × 140 / ca. 150 × 110 | Vier gestapelte Reifen |
+| 9 | Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Gestapelte Stühle |
+| 10 | Eigene Regeln, Üben | ca. 180 × 140 / ca. 150 × 110 | Ringpyramide auf einem Stab |
+| 11 | Lauf (Spiegelwort) | ca. 180 × 140 / ca. 150 × 110 | Handspiegel |
+| 12 | Lauf (gleich viele a und b) | ca. 180 × 140 / ca. 150 × 110 | Balkenwaage im Gleichgewicht |
+| 13 | Titelbild in Übersicht und Teilen | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. > A neat stack of five hardcover books in different colours lying on top of each other, blank spines, seen from the front at a slightly raised angle
+2. > Four colourful plastic stacking cups nested into each other forming a small tower, seen from the front at a slightly raised angle
+3. > Three plain brown cardboard moving boxes stacked, two below and one on top, no print, seen from the front at a slightly raised angle
+4. > A clear upright tube holding three yellow tennis balls on top of each other, open at the top, no label, seen from the front
+5. > A stack of six golden pancakes on a plain white plate with a small cube of butter on top, seen from the front at a raised angle
+6. > A desk paper spike on a wooden base holding several blank paper notes, seen from a raised angle
+7. > A wire dish rack basket holding a row of white plates standing upright, seen from the front at a raised angle
+8. > A stack of four black car tyres lying on top of each other, no lettering, seen from the front at a slightly raised angle
+9. > Four identical red stacking chairs stacked into each other, seen from the side at a slight angle
+10. > A wooden ring stacking toy with five coloured rings of decreasing size on a peg, seen from the front at a slightly raised angle
+11. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection
+12. > A classic brass balance scale with two empty pans exactly level, seen from the front
+13. > A tall glass tube holding a stack of round wooden discs on a light desk, one disc being lowered onto the top from above, soft daylight, calm school atmosphere, format 16 : 9, photorealistic, no text, no numbers, no logos, no people
+
 ## Runde 105 · Informatik: Bilder für `grammatiken` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r105-<lauf>`.

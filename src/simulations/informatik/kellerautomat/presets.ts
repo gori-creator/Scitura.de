@@ -14,8 +14,8 @@ export const PRESETS = [
   { id: 'dea', label: L('Endlicher Automat mit 4 Zuständen', 'Finite automaton with 4 states'), values: val({ mode: 'grenze', gz: 'dea', zk: 4, ds: 'genau' }) },
   { id: 'dea-ring', label: L('Im Kreis zählen mit 3 Zuständen', 'Counting in a circle with 3 states'), values: val({ mode: 'grenze', gz: 'dea', zk: 3, ds: 'kreis' }) },
   { id: 'abc', label: L('aⁿbⁿcⁿ: der Keller scheitert', 'aⁿbⁿcⁿ: the stack fails'), values: val({ mode: 'grenze', gz: 'keller', tv: 'ceg', w: 'aabbc', k: 0 }) },
-  { id: 'build', label: L('Eigene Regeln: aⁿb²ⁿ', 'Own rules: aⁿb²ⁿ'), values: val({ mode: 'eigen', zl: 'anb2n', tm: '' }) },
-  { id: 'bug', label: L('Fehler suchen in den Regeln', 'Find the bug in the rules'), values: val({ mode: 'eigen', zl: 'anbn', tm: '03~0a#1A#.1aA1AA.1bA2.2bA2A.2_#3#' }) },
+  { id: 'build', label: L('Eigene Regeln: aⁿb²ⁿ', 'Own rules: aⁿb²ⁿ'), values: val({ mode: 'eigen', zl: 'anb2n', cb: '' }) },
+  { id: 'bug', label: L('Fehler suchen in den Regeln', 'Find the bug in the rules'), values: val({ mode: 'eigen', zl: 'anbn', cb: '03~0a#1A#.1aA1AA.1bA2.2bA2A.2_#3#' }) },
   { id: 'define', label: L('Aufbau als Sieben-Tupel', 'Structure as a seven-tuple'), values: val({ mode: 'aufbau', m: 'anbn' }) },
   { id: 'quiz', label: L('Üben: 12 Aufgabenarten', 'Practice: 12 kinds of tasks'), values: val({ mode: 'ueben', qn: 1, qa: '' }) },
 ];

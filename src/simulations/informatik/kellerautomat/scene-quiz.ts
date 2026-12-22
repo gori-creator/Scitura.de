@@ -154,8 +154,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (left >= (wide ? 90 : 70)) {
     const tw = (w - 8) / 2;
     const h = Math.min(left, wide ? 160 : 140);
-    const [a, b] = BELOW[task.kind - 1]!;
-    drawTile(v, { x: qx, y: y + 8, w: tw, h }, a);
-    drawTile(v, { x: qx + tw + 8, y: y + 8, w: tw, h }, b);
+    // Kein Motiv doppelt: links belegte Kacheln auslassen
+    const [a, b] = [...BELOW[task.kind - 1]!, 'teller', 'muenzen', 'klotz', 'kartons'].filter((key): key is ImageKey => key !== task.picture && key !== extra);
+    drawTile(v, { x: qx, y: y + 8, w: tw, h }, a!);
+    drawTile(v, { x: qx + tw + 8, y: y + 8, w: tw, h }, b!);
   }
 }

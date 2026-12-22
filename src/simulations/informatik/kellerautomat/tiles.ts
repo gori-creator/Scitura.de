@@ -21,7 +21,6 @@ export const IMAGES = {
   schubfach: 'schubladen.webp',
   kartei: 'karteikasten.webp',
   lupe: 'lupe.webp',
-  becher: 'styroporbecher.webp',
   baukasten: 'baukasten.webp',
   kreuz: 'drehkreuz.webp',
   buecher: 'buecherstapel.webp',
