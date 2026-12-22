@@ -24,7 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "objekte-klassen"],
         },
         {
           code: "NT6 2.2",
@@ -89,7 +89,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 3",
           title: L("Grundlagen der objektorientierten Modellierung und Programmierung (ca. 26 Std.)", "Fundamentals of object-oriented modelling and programming (approx. 26 h)"),
           summary: L("Klassen, Attribute, Methoden, Zustandsänderung durch Wertzuweisung, Kontrollstrukturen und Algorithmen, Klassendiagramm, Vererbung.", "Classes, attributes, methods, state change by assignment, control structures and algorithms, class diagram, inheritance."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "objekte-klassen"],
         },
         {
           code: "Inf9 4",
@@ -113,7 +113,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 2",
           title: L("Objektorientierte Modellierung und Programmierung (ca. 27 Std.)", "Object-oriented modelling and programming (approx. 27 h)"),
           summary: L("Eindimensionale Datenstruktur (Array), Objektbeziehungen und Kommunikation, Referenzen, Verwaltung von Objekten, Polymorphismus.", "One-dimensional data structure (array), object relations and communication, references, managing objects, polymorphism."),
-          simulations: ["listen"],
+          simulations: ["listen", "objekte-klassen"],
         },
         {
           code: "Inf10 3",

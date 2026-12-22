@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 53 · Informatik: Bilder für `objekte-klassen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–52 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r53-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Klassendiagramme, Linien und Pfeile zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen, wofür eine Klasse steht, und Vergleiche aus dem Alltag. Elf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `vorhaengeschloss.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 2 | `legeformen.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 3 | `ausstechform.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 4 | `karteikarten.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 5 | `puppenhaus.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 6 | `trikots.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 7 | `schulhefte.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+| 8 | `welpe.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 9 | `elektroauto.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+| 10 | `fernbedienung.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Referenzen; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Schloss mit zwei Schlüsseln | Zwei Schlüssel öffnen dasselbe Schloss: Zwei Variablen zeigen auf dasselbe Objekt. |
+| 2 | Vererbung (Figuren); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus, Baum und Sonne aus Formen | Ein Bild aus Rechteck, Dreieck und Kreisen, jede Form ein eigenes Objekt. |
+| 3 | Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Ausstechform mit drei Plätzchen | Eine Form, viele Plätzchen: eine Klasse, viele Objekte. |
+| 4 | Referenzen; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter Kartenstapel | Auf jeder Karte stehen dieselben Felder, aber andere Werte. |
+| 5 | Beziehungen (Haus und Zimmer); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus mit vier Zimmern | Zimmer gehören fest zu ihrem Haus: Komposition. |
+| 6 | Beziehungen (Mannschaft und Spieler) | ca. 304 × 230 / ca. 330 × 180 | drei gezeichnete Trikots an einer Leine | Eine Mannschaft hat Spieler, die Spieler gibt es auch ohne sie: Aggregation. |
+| 7 | Beziehungen (Kurs und Kind) | ca. 304 × 230 / ca. 330 × 180 | zwei gezeichnete Hefte mit Stift | Ein Kind besucht mehrere Kurse, ein Kurs hat mehrere Kinder. |
+| 8 | Vererbung (Tiere); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter kleiner Hund | Ein Welpe ist ein Hund: Er erbt und macht manches anders. |
+| 9 | Vererbung (Fahrzeuge); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Auto an der Ladesäule | Ein Elektroauto ist ein Auto mit eigenem Antrieb: überschriebene Methode. |
+| 10 | Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Fernbedienung | Ein Knopfdruck ruft eine Methode auf, ohne dass man ihr Inneres kennt. |
+
+### Prompts
+
+1. > One brass padlock standing upright and two identical brass keys lying beside it, plain metal without lettering, seen from above at an angle
+2. > Flat wooden shapes laid out as a small picture: a red square with a purple triangle on top as a house, a brown narrow rectangle with a green circle as a tree, an orange circle as a sun, seen from above
+3. > A star-shaped metal cookie cutter next to three baked star cookies with different icing colours: white, red and green, seen from above at an angle
+4. > A small stack of blank ruled index cards in white, light blue and light orange, slightly fanned out, no writing, seen from above at an angle
+5. > An open wooden dollhouse seen from the front with a red roof and four furnished rooms, no figures inside, front view at a slight angle
+6. > Three plain blue sports jerseys hanging side by side on a clothes line with wooden pegs, no numbers, no lettering, no logos, front view
+7. > Two school exercise books, one blue and one green, with blank white label fields, slightly overlapping, and a pencil beside them, seen from above at an angle
+8. > A small light brown puppy with floppy ears sitting upright and looking to the camera, short fur, front view at a slight angle
+9. > A small green electric car connected by a cable to a white charging post, no lettering, no logos, blank number plate, side view at a slight angle
+10. > A simple grey remote control with coloured round buttons without any symbols or numbers, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `objekte-klassen` | a wooden table with one large blue architectural drawing of a small house without lettering, and on top of it three small wooden toy houses built after this plan, each painted in a different colour: red, green and yellow, seen from above at an angle | offen |
+
 ## Runde 52 · Informatik: Bilder für `struktogramm` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–51 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r52-<lauf>`.

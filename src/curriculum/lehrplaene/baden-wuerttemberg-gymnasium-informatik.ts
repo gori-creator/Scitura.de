@@ -220,7 +220,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF4",
           title: L("Basisfach: Strukturierte und objektorientierte Programmierung", "Basic course: structured and object-oriented programming"),
           summary: L("Variablen, Datentypen und Typumwandlung, Zeichenketten, Klassen mit Attributen und Methoden, Referenzen, Zugriffsmodifikatoren und Kapselung, Konstruktoren, Vererbung, Struktogramm und Pseudocode, UML-Klassendiagramme, Kommentieren und Dokumentation.", "Variables, data types and type casts, strings, classes with attributes and methods, references, access modifiers and encapsulation, constructors, inheritance, Nassi-Shneiderman diagrams and pseudocode, UML class diagrams, commenting and documentation."),
-          simulations: ["pseudocode-werkstatt", "struktogramm"],
+          simulations: ["pseudocode-werkstatt", "struktogramm", "objekte-klassen"],
         },
         {
           code: "BF5",
@@ -279,7 +279,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Strukturierte und objektorientierte Programmierung", "Advanced course: structured and object-oriented programming"),
           summary: L("Wie im Basisfach, zusätzlich Nullpointerfehler, Klassen- und Objektmitglieder, Lebenszyklus von Objekten, generische Typen, Collections und Iteration, Polymorphie, abstrakte Klassen.", "As in the basic course, in addition null pointer errors, class and object members, object life cycle, generic types, collections and iteration, polymorphism, abstract classes."),
-          simulations: ["pseudocode-werkstatt", "struktogramm"],
+          simulations: ["pseudocode-werkstatt", "struktogramm", "objekte-klassen"],
         },
         {
           code: "LF5",

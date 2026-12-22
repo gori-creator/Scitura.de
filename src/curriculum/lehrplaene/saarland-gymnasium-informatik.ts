@@ -347,6 +347,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H1",
           title: L("Objektorientierte Modellierung/Programmierung (GK 25 %, LK 15 %)", "Object-oriented modelling/programming (GK 25 %, LK 15 %)"),
           summary: L("Message-Passing-Modell, Klassen, Objekte, Konstruktoren, Methoden, UML; im Leistungskurs zusätzlich Vererbung und Polymorphie.", "Message-passing model, classes, objects, constructors, methods, UML; in the advanced course additionally inheritance and polymorphism."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "H2",

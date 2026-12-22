@@ -73,6 +73,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.1.1",
               title: L("Klassen, Objekte und Datentypen", "Classes, objects and data types"),
               summary: L("Klasse, Objekt, Attribut, Methode, UML-Klassen- und Objektdiagramm; einfache und strukturierte Datentypen, Variablen und Konstanten, Operatoren.", "Class, object, attribute, method, UML class and object diagram; simple and structured data types, variables and constants, operators."),
+              simulations: ["objekte-klassen"],
             },
             {
               code: "10.1.2",
@@ -118,13 +119,13 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K1.1",
               title: L("Objektorientierte Analyse und Entwurf", "Object-oriented analysis and design"),
               summary: L("Anwendungsfalldiagramme, Klassen und Beziehungen, Aktivitäts- und Zustandsdiagramme, Entwurf in UML.", "Use case diagrams, classes and relations, activity and state diagrams, design in UML."),
-              simulations: ["automat-mit-ausgabe"],
+              simulations: ["automat-mit-ausgabe", "objekte-klassen"],
             },
             {
               code: "K1.2",
               title: L("Implementierung", "Implementation"),
               summary: L("Klassen und Methoden implementieren, Objekte in dynamischen Datenstrukturen verwalten, speichern und laden, Konstruktoren, Überladen, Vererbung, Module und Bibliotheken, grafische Oberflächen, Tests.", "Implementing classes and methods, managing objects in dynamic data structures, saving and loading, constructors, overloading, inheritance, modules and libraries, graphical interfaces, testing."),
-              simulations: ["listen"],
+              simulations: ["listen", "objekte-klassen"],
             },
           ],
         },

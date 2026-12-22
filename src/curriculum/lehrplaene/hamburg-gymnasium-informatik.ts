@@ -118,7 +118,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S1",
           title: L("Objektorientierte Modellierung und Implementierung (Themenfeld 1)", "Object-oriented modelling and implementation (topic field 1)"),
           summary: L("Klassendiagramme (Klassen, Attribute, Methoden, Sichtbarkeit; Assoziation, Vererbung), Datentypen und Operationen (Zahlen, Wahrheitswerte, Text, Listen), Kontrollstrukturen, Gültigkeitsbereich, Verfahren wie Rekursion sowie Sortieren und Suchen, Kriterien guten Klassenentwurfs (Kopplung, Kohäsion), Tests und Fehlermeldungen, Bibliotheken; erhöhtes Niveau: Klassenhierarchie, Polymorphie, abstrakte Klassen, grafische Oberflächen mit Ereignissen, Aggregation, Komposition.", "Class diagrams (classes, attributes, methods, visibility; association, inheritance), data types and operations (numbers, Booleans, text, lists), control structures, scope, techniques such as recursion as well as sorting and searching, criteria for good class design (coupling, cohesion), tests and error messages, libraries; higher level: class hierarchy, polymorphism, abstract classes, graphical interfaces with events, aggregation, composition."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "objekte-klassen"],
         },
         {
           code: "S2.1",

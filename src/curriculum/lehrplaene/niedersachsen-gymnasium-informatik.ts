@@ -73,7 +73,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S3.2",
           title: L("Algorithmisieren und Implementieren", "Algorithmising and implementing"),
           summary: L("Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.", "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "laufzeit", "struktogramm"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "laufzeit", "struktogramm", "objekte-klassen"],
         },
         {
           code: "S4.1",
@@ -166,6 +166,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.2",
               title: L("Klassen und Objekte", "Classes and objects"),
               summary: L("Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen.", "Algorithms using given and own classes and objects. Advanced level only: designing classes and relations (association, inheritance) and showing them in class diagrams."),
+              simulations: ["objekte-klassen"],
             },
             {
               code: "LF1.3",

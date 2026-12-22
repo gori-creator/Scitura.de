@@ -152,6 +152,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.1",
           title: L("Q1 Klassen und Objekte", "Q1 Classes and objects"),
           summary: L("Objekt als Instanz einer Klasse, Attribute, Methoden, Konstruktor, Felder und Listen von Objekten, Geheimnisprinzip, Sichtbarkeit, get-/set-Methoden, UML-Klassendiagramm mit Assoziation und Aggregation; erhöhtes Niveau: Vererbung, abstrakte Klassen, Polymorphie.", "Object as instance of a class, attributes, methods, constructor, arrays and lists of objects, information hiding, visibility, getters/setters, UML class diagram with association and aggregation; advanced level: inheritance, abstract classes, polymorphism."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "Q1.2",

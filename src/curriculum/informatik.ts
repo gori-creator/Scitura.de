@@ -155,7 +155,21 @@ export const informatik: Subject = {
         ]),
         topic('objektorientierung', L('Objektorientierung', 'Object orientation'), [
           // Nr. 28 in docs/INFORMATIK-PLAN.md
-          planned('objekte-klassen', L('Objekte und Klassen', 'Objects and classes'), [6, 13]),
+          {
+            id: 'objekte-klassen',
+            status: 'ready',
+            slug: L('objekte-klassen', 'objects-classes'),
+            title: L('Objekte und Klassen', 'Objects and classes'),
+            summary: L(
+              'Ein Bild aus Figuren zeigt Objekte mit Attributen; Methodenaufrufe ändern ihre Werte. Aus einer Klasse als Bauplan mehrere Objekte erzeugen, Objekte nach dem Klassendiagramm verbinden, Verweise im Speicher verfolgen und sehen, woher eine geerbte Methode stammt. Mit Aufgaben auf zwei Niveaus.',
+              'A picture made of shapes shows objects with attributes; method calls change their values. Create several objects from a class as a blueprint, link objects according to the class diagram, follow references in memory and see where an inherited method comes from. With tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Objekt', 'Klasse', 'Attribut', 'Attributwert', 'Methode', 'Objektkarte', 'Klassendiagramm', 'UML', 'Konstruktor', 'Objektorientierung', 'OOP', 'Assoziation', 'Aggregation', 'Komposition', 'Multiplizität', 'Referenz', 'Verweis', 'Vererbung', 'Oberklasse', 'Unterklasse', 'Polymorphie', 'Instanz'],
+              ['object', 'class', 'attribute', 'attribute value', 'method', 'object card', 'class diagram', 'UML', 'constructor', 'object orientation', 'OOP', 'association', 'aggregation', 'composition', 'multiplicity', 'reference', 'inheritance', 'superclass', 'subclass', 'polymorphism', 'instance'],
+            ),
+          },
         ]),
         topic('textprogrammierung', L('Textbasierte Programmierung', 'Text-based programming'), [
           // Nr. 3 in docs/INFORMATIK-PLAN.md

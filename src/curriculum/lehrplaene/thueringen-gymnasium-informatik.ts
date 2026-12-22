@@ -25,6 +25,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.1",
           title: L("Informatiksysteme kompetent nutzen", "Using computer systems competently"),
           summary: L("Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.", "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "2.1.2",
@@ -74,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen"],
         },
         {
           code: "W7.2",
@@ -188,7 +189,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.3",
           title: L("Praktische Informatik", "Practical computer science"),
           summary: L("Algorithmusbegriff, Grundstrukturen, iterative und rekursive Algorithmen, Such- und Sortieralgorithmen, Programmierparadigmen, Datentypen, Objekt, Klasse, Vererbung, Klassendiagramme, Backtracking und Teile und Herrsche; erhöhtes Niveau: dynamische Datenstrukturen (verkettete Liste, Stapel, Schlange, binärer Baum, Graph, Wegsuche), Polymorphie, Entwerfen und Implementieren rekursiver Algorithmen, Testen und Dokumentieren.", "Concept of an algorithm, basic structures, iterative and recursive algorithms, search and sort algorithms, programming paradigms, data types, object, class, inheritance, class diagrams, backtracking and divide and conquer; higher level: dynamic data structures (linked list, stack, queue, binary tree, graph, path search), polymorphism, designing and implementing recursive algorithms, testing and documenting."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "pseudocode-werkstatt", "suchen", "rekursion", "listen", "stapel-schlange", "binaerbaum", "graphen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "pseudocode-werkstatt", "suchen", "rekursion", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen"],
         },
         {
           code: "Q4.4",

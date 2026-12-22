@@ -5167,6 +5167,34 @@ Steckbrief: `docs/informatik/steckbriefe/struktogramm.md`. Ablage `src/assets/si
 | `waschmaschine` | `src/assets/sims/struktogramm/waschmaschine.webp` | 384 × 384 | Üben | gezeichnete Waschmaschine |
 | `weiche` | `src/assets/sims/struktogramm/weiche.webp` | 384 × 384 | Üben | gezeichnete Gleise mit Abzweig |
 
+### Objekte und Klassen (objekte-klassen)
+
+Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`. Ablage `src/assets/sims/objekte-klassen/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 53 Nr. 1–10); Titelbild Runde 53 Nr. 11, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 53.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sparschwein` | `src/assets/sims/objekte-klassen/sparschwein.webp` (aus `e-funktion/sparschwein.webp`) | 384 × 384 | Klasse Konto; Üben | gezeichnetes Motiv |
+| `lampe` | `src/assets/sims/objekte-klassen/lampe-an.webp` (aus `kuenstliches-neuron/lampe-an.webp`) | 384 × 384 | Klasse Lampe; Üben | gezeichnetes Motiv |
+| `hund` | `src/assets/sims/objekte-klassen/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Klasse Hund; Vererbung; Üben | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/objekte-klassen/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 384 × 384 | Vererbung (Katze) | gezeichnetes Motiv |
+| `fahrrad` | `src/assets/sims/objekte-klassen/fahrrad.webp` (aus `entscheidungsbaum/fahrrad.webp`) | 384 × 384 | Klasse Fahrrad; Beziehungen; Vererbung | gezeichnetes Motiv |
+| `auto` | `src/assets/sims/objekte-klassen/auto.webp` (aus `aenderungsrate/auto.webp`) | 384 × 384 | Vererbung (Fahrzeuge); Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/objekte-klassen/buecherregal.webp` (aus `listen/buecherregal.webp`) | 384 × 384 | Beziehungen (Leser und Buch); Üben | gezeichnetes Motiv |
+| `bausteine` | `src/assets/sims/objekte-klassen/bausteine.webp` (aus `roboter-programmieren/bausteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/objekte-klassen/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/objekte-klassen/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/objekte-klassen/notizblock.webp` (aus `pseudocode-werkstatt/notizblock.webp`) | 384 × 384 | Referenzen (Zahlen); Üben | gezeichnetes Motiv |
+| `vorhaengeschloss` | `src/assets/sims/objekte-klassen/vorhaengeschloss.webp` | 384 × 384 | Referenzen; Üben | gezeichnetes Schloss mit zwei Schlüsseln |
+| `legeformen` | `src/assets/sims/objekte-klassen/legeformen.webp` | 384 × 384 | Vererbung (Figuren); Üben | gezeichnetes Haus, Baum und Sonne aus Formen |
+| `ausstechform` | `src/assets/sims/objekte-klassen/ausstechform.webp` | 384 × 384 | Üben | gezeichnete Ausstechform mit drei Plätzchen |
+| `karteikarten` | `src/assets/sims/objekte-klassen/karteikarten.webp` | 384 × 384 | Referenzen; Üben | gezeichneter Kartenstapel |
+| `puppenhaus` | `src/assets/sims/objekte-klassen/puppenhaus.webp` | 384 × 384 | Beziehungen (Haus und Zimmer); Üben | gezeichnetes Haus mit vier Zimmern |
+| `trikots` | `src/assets/sims/objekte-klassen/trikots.webp` | 384 × 384 | Beziehungen (Mannschaft und Spieler) | drei gezeichnete Trikots an einer Leine |
+| `schulhefte` | `src/assets/sims/objekte-klassen/schulhefte.webp` | 384 × 384 | Beziehungen (Kurs und Kind) | zwei gezeichnete Hefte mit Stift |
+| `welpe` | `src/assets/sims/objekte-klassen/welpe.webp` | 384 × 384 | Vererbung (Tiere); Üben | gezeichneter kleiner Hund |
+| `elektroauto` | `src/assets/sims/objekte-klassen/elektroauto.webp` | 384 × 384 | Vererbung (Fahrzeuge); Üben | gezeichnetes Auto an der Ladesäule |
+| `fernbedienung` | `src/assets/sims/objekte-klassen/fernbedienung.webp` | 384 × 384 | Üben | gezeichnete Fernbedienung |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

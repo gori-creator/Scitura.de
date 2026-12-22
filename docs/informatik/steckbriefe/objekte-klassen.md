@@ -53,7 +53,7 @@ Code-Feld, `fill`, Tippflächen. Die Einfärbung im Code-Feld kennt jetzt auch `
 
 ## Bilder
 
-21 Fotos: elf schon vorhanden und übernommen (sparschwein, lampe, hund, katze, fahrrad, auto, buecherregal, bausteine, lupe, puzzle, notizblock), zehn neue und das Titelbild bestellt: Runde 53 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken. Karten, Linien und Pfeile zeichnet die Simulation selbst.
+21 Fotos: elf schon vorhanden und übernommen (sparschwein, lampe, hund, katze, fahrrad, auto, buecherregal, bausteine, lupe, puzzle, notizblock), zehn neue und das Titelbild bestellt: 11 Fotos aus anderen Simulationen übernommen, 10 neue und das Titelbild bestellt: Runde 53 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken. Bis dahin gezeichnete Ersatzgrafiken. Karten, Linien und Pfeile zeichnet die Simulation selbst.
 
 ## Modellgrenzen, die genannt werden
 

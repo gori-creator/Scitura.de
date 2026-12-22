@@ -24,7 +24,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Lernbereich 1: Informationen und Daten (13 Ustd.)", "Learning area 1: information and data (13 lessons)"),
           summary: L("Unterschied von Information und Daten, Darstellungsformen, Binärzahlen, Datenmengen und Einheiten, Objektorientierung am Klasse-Objekt-Attribut-Modell, Trennung von Inhalt und Design.", "Difference between information and data, forms of representation, binary numbers, data quantities and units, objects through the class-object-attribute model, separating content and design."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "objekte-klassen"],
         },
         {
           code: "7.2",
@@ -148,7 +148,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
-          simulations: ["pseudocode-werkstatt", "rekursion", "laufzeit", "listen", "halteproblem"],
+          simulations: ["pseudocode-werkstatt", "rekursion", "laufzeit", "listen", "halteproblem", "objekte-klassen"],
         },
         {
           code: "GK3",
@@ -207,6 +207,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK4",
           title: L("Leistungskurs LB 4: Programmierparadigmen (25 Ustd.)", "Advanced course LA 4: programming paradigms (25 lessons)"),
           summary: L("Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung.", "Programming paradigms and classification of programming languages, object-oriented concepts and problem solving."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "LK5",

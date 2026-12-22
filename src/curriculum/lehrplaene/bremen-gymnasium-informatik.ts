@@ -144,6 +144,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Objektorientierte Modellierung und Programmierung", "Object-oriented modelling and programming"),
           summary: L("Klassen, Objekte, Attribute, Methoden, Phasen OOA, OOD und OOP, Klassendiagramme (UML), Beziehungen zwischen Klassen, Datenkapselung, Vererbung, Polymorphie, Phasen des Softwareentwicklungsprozesses, Gestaltung von Benutzungsschnittstellen und Gebrauchstauglichkeit.", "Classes, objects, attributes, methods, phases OOA, OOD and OOP, class diagrams (UML), relations between classes, encapsulation, inheritance, polymorphism, phases of the software development process, designing user interfaces and usability."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "Q5",
