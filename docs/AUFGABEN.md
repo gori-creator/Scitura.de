@@ -6,9 +6,9 @@ Für jede Aufgabe gilt: `CLAUDE.md` lesen, eigener Zweig von `main`, `npm run ve
 
 ## Reihenfolge (Projektleitung, 22.12.2026)
 
-1. **Informatik fertig bauen** (`docs/INFORMATIK-PLAN.md`). Welle 1 (Nr. 1–17) ist in `main`. Offen sind 68, Aufteilung, damit nichts doppelt entsteht (jede Sitzung baut nur ihre Nummern, der Reihe nach):
-   - **Sitzung I (34):** Welle 2 (Nr. 18–30, zurzeit `rekursion`), Welle 4 (Nr. 41–55), aus Welle 6 Nr. 80–85.
-   - **Leitung, Sitzung A (34):** Welle 3 (Nr. 31–40, zuerst `turingmaschine` und `addierer`), Welle 5 (Nr. 56–72), aus Welle 6 Nr. 73–79.
+1. **Informatik fertig bauen** (`docs/INFORMATIK-PLAN.md`). Welle 1 (Nr. 1–17) ist in `main`. Offen waren 68, mit dem neu aufgeteilten Sortieren sind es 72. Aufteilung, damit nichts doppelt entsteht (jede Sitzung baut nur ihre Nummern, der Reihe nach):
+   - **Sitzung I:** Welle 2 (Nr. 18–30; nach `rekursion` zuerst das neu aufgeteilte Sortieren: fünf einzelne Simulationen und eine allgemeine, siehe Plan), Welle 4 (Nr. 41–55), aus Welle 6 Nr. 80–85.
+   - **Leitung, Sitzung A:** Welle 3 (Nr. 31–40, zuerst `turingmaschine` und `addierer`), Welle 5 (Nr. 56–72), aus Welle 6 Nr. 73–79.
    - Rundennummern in `docs/BILDER-WUNSCHLISTE.md`: Sitzung I ab 38, Leitung ab 101. Die Leitung prüft und mergt alle PRs.
 2. **Mathe und Physik: die kleinen Simulationen ausbauen.** Von den 49 kleinen aus dem November sind **15 ausgebaut und in `main`** (alle „Erste Wahl“). **34 fehlen noch** (19 Physik, 15 Mathe): 11 „Zweite Wahl“ (`treibhauseffekt`, `waermekraftmaschine`, `potentialtopf`, `wechselstrom` …) und 23 „Kann warten“. Die kleinen Fassungen (200–770 Zeilen) liegen auf `physik/<id>` und `mathe/<id>`, Reihenfolge in `docs/AUSBAU-PRIORITAETEN.md`. Vorher Überschneidungen mit Informatik klären (`aussagenlogik`, `zahlensysteme`, `strategiespiele`). **Auch die 15 schon ausgebauten noch einmal verbessern** (Wunsch der Projektleitung, 22.12.2026), nach denselben Maßstäben wie die neuen. Danach die restlichen Lücken aus `docs/LEHRPLAN-LUECKEN.md` und die kleinsten vorhandenen (22 in Mathe und 6 in Physik unter 1500 Zeilen).
 3. **Mathe, Chemie und Physik streng überarbeiten:** jede Ansicht ansehen und nach festen Kriterien bewerten (richtig, verständlich erklärt, gut anzusehen, am Handy bedienbar); was nicht gut genug ist, verbessern. Kriterien vorher schriftlich festlegen.
