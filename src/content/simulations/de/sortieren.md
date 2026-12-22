@@ -39,6 +39,8 @@ def bubble_sort(f):
         f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
+Mehr zu diesem Verfahren, mit Durchläufen und typischen Programmfehlern: [Bubble Sort](../bubble-sort/).
+
 ### Wie viele Vergleiche?
 
 Im ersten Durchlauf sind es n − 1 Vergleiche, im zweiten n − 2 und so weiter, im letzten 1. Das ergibt
