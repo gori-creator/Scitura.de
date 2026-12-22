@@ -18,6 +18,11 @@ describe('versteckte Fächer', () => {
     expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik', 'chemie']);
   });
 
+  it('Informatik ist (noch) versteckt, öffentlich bleiben Mathematik, Physik und Chemie', () => {
+    expect(isHiddenSubject('informatik')).toBe(true);
+    expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik', 'chemie']);
+  });
+
   it('keine Simulation eines versteckten Fachs in Zahlen, Suche und Startseite', () => {
     for (const sim of readySimulations()) expect(isHiddenSubject(sim.subject)).toBe(false);
   });
