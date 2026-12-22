@@ -1,7 +1,7 @@
 /** Zellen mit Werten: die gemeinsame Darstellung für Teile, Zeiger und Stapel. */
 import { roundRect, withAlpha } from '../../../sim-core';
 import { text, type View } from './common';
-import type { SortItem } from '../../../sim-core/info';
+import { tagLetter, type SortItem } from '../../../sim-core/info';
 
 export interface CellLook {
   /** Farbe von Rahmen und Tönung; ohne Angabe grau. */
@@ -11,12 +11,16 @@ export interface CellLook {
   /** Schon benutzt: blass. */
   faded?: boolean;
 }
-/** Kommt ein Wert mehrfach vor? Dann bekommen die Werte Buchstaben. */
-export const hasTwins = (items: readonly SortItem[]): boolean => new Set(items.map((x) => x.v)).size < items.length;
-export const itemLabel = (x: SortItem, twins: boolean): string => (twins ? `${x.v}${String.fromCharCode(97 + (x.id % 26))}` : String(x.v));
+/** Buchstaben für mehrfache Werte in der Reihenfolge der Eingabe (`id`); einmalige Werte kommen nicht vor. */
+export type Twins = ReadonlyMap<number, string>;
+export function twinsOf(items: readonly SortItem[]): Twins {
+  const same = (x: SortItem) => items.filter((y) => y.v === x.v);
+  return new Map(items.filter((x) => same(x).length > 1).map((x) => [x.id, tagLetter(same(x).filter((y) => y.id < x.id).length)]));
+}
+export const itemLabel = (x: SortItem, twins: Twins): string => `${x.v}${twins.get(x.id) ?? ''}`;
 
 /** Eine Zelle; `null` ist ein freier Platz. */
-export function drawCell(v: View, x: number, y: number, w: number, h: number, item: SortItem | null, twins: boolean, look: CellLook = {}): void {
+export function drawCell(v: View, x: number, y: number, w: number, h: number, item: SortItem | null, twins: Twins, look: CellLook = {}): void {
   const g = v.g;
   const col = look.color ?? withAlpha(v.th.text, 0.45);
   g.save();

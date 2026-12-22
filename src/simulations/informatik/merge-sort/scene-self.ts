@@ -1,5 +1,5 @@
 /** Ansicht „Selbst mischen“: zwei sortierte Teile Karte für Karte zusammenfügen, auf Wunsch die ganze Liste. */
-import { withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { cardRects, drawCard1 } from './cards';
 import { heading, paragraph, text, type View } from './common';
 import { cardLabel, type PlayState, type Side, type Task } from './model';
@@ -37,8 +37,7 @@ function pile(v: View, r: Rect, s: SelfState, ids: readonly number[], label: str
   g.strokeStyle = wrong ? badColor(v) : color;
   g.lineWidth = wrong ? 3 : 2;
   if (wrong) g.setLineDash([5, 4]);
-  g.beginPath();
-  g.roundRect(r.x, r.y, r.w, r.h, 10);
+  roundRect(g, r.x, r.y, r.w, r.h, 10);
   g.stroke();
   g.restore();
   text(v, wrong ? `✗ ${label}` : label, r.x + 10, r.y + 18, { size: 13, weight: 700, color: wrong ? badColor(v) : color });
