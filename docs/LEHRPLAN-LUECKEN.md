@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **230 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **229 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (144)
+## Informatik (143)
 
 ### Baden-Württemberg · Gymnasium (13)
 
@@ -326,7 +326,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LF1 | Leistungsfach: Bitebene | Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung). |
 | 11/12 | LF2 | Leistungsfach: Datenstrukturen | Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek. |
 
-### Bayern · Gymnasium (11)
+### Bayern · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -339,7 +339,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Inf12 2 | Listen (ca. 21 Std.) | Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste. |
 | 12 | Inf12 5 | Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.) | Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.). |
 | 12 | Inf12 6 | Informationssicherheit (ca. 6 Std.) | Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen. |
-| 13 | Inf13 3 | Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.) | Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
 ### Berlin · Gymnasium (4)

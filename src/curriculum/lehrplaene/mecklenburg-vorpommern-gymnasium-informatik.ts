@@ -196,7 +196,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q2.2",
               title: L("Sortieralgorithmen analysieren (nur Leistungskurs)", "Analysing sorting algorithms (advanced course only)"),
               summary: L("Laufzeitverhalten best, worst und average case, Zeitkomplexität in O-Notation, Rekursion, Mergesort.", "Runtime behaviour best, worst and average case, time complexity in O-notation, recursion, merge sort."),
-              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "rekursion"],
+              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "rekursion"],
             },
           ],
         },

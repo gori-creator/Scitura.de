@@ -55,4 +55,4 @@ Teil der fünf Einzel-Simulationen zum Sortieren (Plan, „Sortieren neu aufgete
 
 ## Bilder
 
-Runde 42 in `docs/BILDER-WUNSCHLISTE.md`.
+3 Fotos aus anderen Simulationen übernommen, 8 neue und das Titelbild bestellt: Runde 42 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

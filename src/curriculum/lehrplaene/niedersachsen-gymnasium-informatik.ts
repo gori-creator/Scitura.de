@@ -160,7 +160,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Funktionsweise gegebener Algorithmen analysieren, in Worten darstellen; Variablentypen, lokale und globale Variablen, Übergabeparameter und Rückgabewerte. Nur eA: Effizienz mit Abschätzung von Speicherbedarf und Operationenzahl, Rekursion, Teile-und-herrsche.", "Analysing given algorithms and describing them verbally; variable types, local and global variables, parameters and return values. Advanced level only: efficiency with estimates of memory and number of operations, recursion, divide and conquer."),
-              simulations: ["pseudocode-werkstatt", "rekursion"],
+              simulations: ["pseudocode-werkstatt", "rekursion", "merge-sort"],
             },
             {
               code: "LF1.2",

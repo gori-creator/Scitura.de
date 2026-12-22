@@ -5,6 +5,7 @@ import { cardRects, drawCard1 } from './cards';
 import { chip, heading, paragraph, text, type View } from './common';
 import { BUGS, bugLine, bugPair, bugView, cardLabel, goodLines, inMerge, missing, type Bug, type BugRun } from './model';
 import { badColor, codeBox, footer, mainColor, okColor, titleRow, type Message, type Tv } from './parts';
+import { codeWindow } from './scene-steps';
 import { drawTile, type ImageKey } from './tiles';
 
 /** Antwort, die stimmt (Nummer ab 1), je Fehler. */
@@ -47,7 +48,9 @@ export function drawBugs(v: View, r: Rect, s: BugState): void {
   const bottom = footer(v, r, bugMessage(v, s));
   const cw = wide ? 396 : r.w - 16;
   let y = 34;
-  const ch = codeBox(v, { x: 8, y, w: cw, maxH: wide ? 340 : 226 }, bugView(s.bug).join('\n'), run ? bugLine(s.bug) : 0, v.tr(inMerge(s.bug) ? 'bPartMerge' : 'bPartSort'), false);
+  // Handy: nach dem Tipp nur noch die Stelle mit dem Fehler, damit das Ergebnis Platz hat
+  const shown = codeWindow(bugView(s.bug), run ? bugLine(s.bug) : 0, run && !wide ? 8 : 99);
+  const ch = codeBox(v, { x: 8, y, w: cw, maxH: wide ? 340 : 226 }, shown.lines.join('\n'), shown.active, v.tr(inMerge(s.bug) ? 'bPartMerge' : 'bPartSort'), false);
   y += ch + 8;
   if (run) {
     // Die richtige Zeile erscheint erst nach der Vorhersage

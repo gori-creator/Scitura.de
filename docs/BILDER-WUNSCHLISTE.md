@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 42 · Informatik: Bilder für `merge-sort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–41 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r42-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Bäume, Felder und Kurven zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Drei Fotos sind schon da und übernommen (Matroschka, Balkenwaage, Lupe). Steckbrief: `docs/informatik/steckbriefe/merge-sort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kartenstapel.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 2 | `reissverschluss.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 3 | `pizza-viertel.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 4 | `gleisweiche.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 5 | `baum-aeste.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 6 | `telefonbuch.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 7 | `leere-kiste.webp` | 384 × 384 | transparent | merge-sort | hoch | offen |
+| 8 | `spiegel-endlos.webp` | 384 × 384 | transparent | merge-sort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst mischen; Üben | ca. 200 × 158 / ca. 300 × 200 | zwei gezeichnete Kartenstapel nebeneinander | Zwei sortierte Stapel liegen bereit, verglichen werden nur die obersten Karten. |
+| 2 | Selbst mischen; Üben | ca. 200 × 158 / ca. 300 × 200 | gezeichneter Reißverschluss, halb geschlossen | Zwei Reihen greifen ineinander und werden eine. |
+| 3 | Schritt für Schritt (beim Teilen); Üben | ca. 292 × 213 / – | gezeichnete Pizza mit zwei Schnitten | Halbieren und noch einmal halbieren: vier gleiche Teile. |
+| 4 | Schritt für Schritt (beim Mischen); Üben | ca. 292 × 213 / – | zwei gezeichnete Gleise, die zu einem werden | Aus zwei Gleisen wird eins, so wie aus zwei Teilen eine Liste wird. |
+| 5 | Baum der Aufrufe; Üben | ca. 178 × 64 / ca. 300 × 100 | gezeichneter Stamm, der sich dreimal gabelt | Ein Stamm teilt sich in zwei Äste, jeder Ast wieder in zwei. |
+| 6 | Aufwand; Üben | ca. 173 × 112 / – | gezeichnetes dickes Buch | So viele Einträge: Hier lohnt sich ein schnelles Verfahren. |
+| 7 | Aufwand (zusätzlicher Speicher); Üben | ca. 173 × 112 / – | gezeichnete leere Holzkiste | Merge Sort braucht freien Platz neben der Liste. |
+| 8 | Fehler finden (Teile ohne Ende) | ca. 396 × 133 / ca. 300 × 76 | ineinander gezeichnete Rahmen, immer kleiner | Immer wieder dasselbe: Die Aufrufe hören nie auf. |
+
+### Prompts
+
+1. > Two small neat stacks of blank playing-card sized cards lying side by side with a clear gap between them, the left stack blue, the right stack purple, no numbers or symbols, seen slightly from above
+2. > A half-closed zipper with large silver metal teeth on dark blue fabric tape, open at the top and closed at the bottom, the slider exactly in the middle, seen exactly from the front
+3. > A whole round pizza margherita cut into exactly four equal quarters by two straight perpendicular cuts, the quarters pulled apart very slightly so the cuts are clearly visible, seen from directly above
+4. > A railway switch where two parallel tracks merge into one single track, wooden toy rails, the two tracks coming from the top and the single track leaving at the bottom, no train, seen from directly above
+5. > A leafless young tree whose trunk forks into two branches, each of them forking into two again and once more, symmetrical and very clear, seen exactly from the side
+6. > A very thick old-fashioned telephone directory with a plain yellow cover without any text, lying on its back, hundreds of thin pages visible at the edge, seen slightly from above
+7. > An empty open wooden crate made of light slats, nothing inside, seen from the front and slightly from above
+8. > Two plain framed mirrors facing each other so that an endless row of smaller and smaller frames appears in the front mirror, nobody and no camera visible, seen from the front
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `merge-sort` | two short sorted rows of coloured wooden bars, left blue and right purple, each rising in height from left to right, and in front of them one long row in which blue and purple bars are merged in rising height, on a wooden table | offen |
+
 ## Runde 41 · Informatik: Bilder für `insertion-sort` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–40 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r41-<lauf>`.

@@ -105,7 +105,8 @@ function drawZoom(v: View, r: Rect, s: StepsState, st: DivideStep): void {
   const twins = hasTwins(s.trace.input);
   const n = seg.hi - seg.lo + 1;
   panel(v, r);
-  const gap = 18;
+  // Zwei kurze Teile weiter auseinander, damit die Beschriftungen Platz haben
+  const gap = n < 4 ? 52 : 18;
   const cw = Math.min(v.compact ? 40 : 46, (r.w - 24 - gap) / n);
   const h = v.compact ? 28 : 32;
   const wide = cw * n + gap;

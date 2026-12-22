@@ -4772,6 +4772,24 @@ Steckbrief: `docs/informatik/steckbriefe/insertion-sort.md`. Ablage `src/assets/
 | `kugel` | `src/assets/sims/insertion-sort/kugel-tischkante.webp` | 384 × 384 | Fehler finden (über den Rand) | gezeichnete Kugel an der Tischkante |
 | `kino` | `src/assets/sims/insertion-sort/kinositze.webp` | 384 × 384 | Üben (Verschieben) | vier gezeichnete Sitze, einer frei hochgeklappt |
 
+### Merge Sort (merge-sort)
+
+Steckbrief: `docs/informatik/steckbriefe/merge-sort.md`. Ablage `src/assets/sims/merge-sort/`. 3 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 42 Nr. 1–8); Titelbild Runde 42 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 42.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/merge-sort/matroschka.webp` (aus `rekursion/matroschka.webp`) | 384 × 384 | Schritt für Schritt (Start); Üben | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/merge-sort/balkenwaage.webp` (aus `sortieren/balkenwaage.webp`) | 384 × 384 | Schritt für Schritt (Ende); Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/merge-sort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden | gezeichnetes Motiv |
+| `stapel` | `src/assets/sims/merge-sort/kartenstapel.webp` | 384 × 384 | Selbst mischen; Üben | zwei gezeichnete Kartenstapel nebeneinander |
+| `reissverschluss` | `src/assets/sims/merge-sort/reissverschluss.webp` | 384 × 384 | Selbst mischen; Üben | gezeichneter Reißverschluss, halb geschlossen |
+| `pizza` | `src/assets/sims/merge-sort/pizza-viertel.webp` | 384 × 384 | Schritt für Schritt (beim Teilen); Üben | gezeichnete Pizza mit zwei Schnitten |
+| `weiche` | `src/assets/sims/merge-sort/gleisweiche.webp` | 384 × 384 | Schritt für Schritt (beim Mischen); Üben | zwei gezeichnete Gleise, die zu einem werden |
+| `baum` | `src/assets/sims/merge-sort/baum-aeste.webp` | 384 × 384 | Baum der Aufrufe; Üben | gezeichneter Stamm, der sich dreimal gabelt |
+| `telefonbuch` | `src/assets/sims/merge-sort/telefonbuch.webp` | 384 × 384 | Aufwand; Üben | gezeichnetes dickes Buch |
+| `kiste` | `src/assets/sims/merge-sort/leere-kiste.webp` | 384 × 384 | Aufwand (zusätzlicher Speicher); Üben | gezeichnete leere Holzkiste |
+| `spiegel` | `src/assets/sims/merge-sort/spiegel-endlos.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | ineinander gezeichnete Rahmen, immer kleiner |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
