@@ -66,10 +66,10 @@ const TERMS: Fact[] = [
     txt('Eine Zeile ist ein Datensatz, zum Beispiel ein Buch. Die Spalten heißen Attribute.', 'A row is a record, for example one book. The columns are called attributes.'),
   ),
   fact(
-    txt('Welche Spalte eignet sich als Primärschlüssel?', 'Which column is suitable as a primary key?'),
-    txt('id', 'id'),
-    [txt('art', 'genre'), txt('jahr', 'year')],
-    txt('Ein Primärschlüssel ist in jeder Zeile anders. „art“ und „jahr“ kommen mehrfach vor.', 'A primary key is different in every row. “genre” and “year” repeat.'),
+    txt('Warum ist „id“ der Primärschlüssel und nicht „art“?', 'Why is “id” the primary key and not “genre”?'),
+    txt('Der Wert ist in jeder Zeile anders.', 'Its value is different in every row.'),
+    [txt('Die Spalte steht ganz links.', 'The column is on the far left.'), txt('In der Spalte stehen Zahlen.', 'The column contains numbers.')],
+    txt('Ein Primärschlüssel ist in jeder Zeile anders. Werte von „art“ und „jahr“ kommen mehrfach vor.', 'A primary key is different in every row. Values of “genre” and “year” repeat.'),
   ),
   fact(
     txt('Was ist „gehege_id“ in der Tabelle „tier“?', 'What is “enclosure_id” in the table “animal”?'),

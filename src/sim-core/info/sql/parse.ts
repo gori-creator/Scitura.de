@@ -41,6 +41,8 @@ export const SQL_KEYWORDS = [
 const KEYWORDS = new Set<string>(SQL_KEYWORDS);
 const AGGREGATES = new Set<string>(['COUNT', 'SUM', 'AVG', 'MIN', 'MAX']);
 /** Schreibende Befehle bekommen eine eigene Meldung. */
+/** SQL-Wörter, die es hier nicht gibt; ohne eigene Meldung gälten sie als Kurzname einer Tabelle (`tier LEFT JOIN …`). */
+const UNSUPPORTED = new Set(['LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS', 'NATURAL', 'USING', 'UNION', 'INTERSECT', 'EXCEPT', 'OFFSET', 'BETWEEN', 'IN', 'EXISTS', 'CASE']);
 const WRITING = new Set(['INSERT', 'UPDATE', 'DELETE', 'DROP', 'CREATE', 'ALTER', 'TRUNCATE']);
 
 /** Zerlegt den Text; unbekannte Zeichen und offene Anführungszeichen sind Fehler. */
@@ -177,6 +179,7 @@ function parse(sql: string): Query {
     const not = accept('NOT');
     if (not && !is('LIKE')) fail('expect', peek().pos, shown(peek()), 'LIKE');
     const op = peek();
+    rejectUnsupported();
     if (!(op.kind === 'symbol' && ['=', '<>', '<', '<=', '>', '>='].includes(op.value)) && !is('LIKE')) fail('expect', op.pos, shown(op), '#compare');
     k++;
     const cmp: Condition = { kind: 'compare', op: op.value as Compare, left, right: operand(), pos: op.pos };
@@ -198,9 +201,15 @@ function parse(sql: string): Query {
     if (accept('AS')) return { expr, alias: name('#name').value };
     return { expr, alias: null };
   }
+  /** Nach Tabelle oder Bedingung: Wörter, die es in SQL gibt, hier aber nicht. */
+  function rejectUnsupported(): void {
+    const t = peek();
+    if (t.kind === 'name' && UNSUPPORTED.has(t.value.toUpperCase())) fail('unsupported', t.pos, t.value.toUpperCase());
+  }
   function tableRef(on: Condition | null): TableRef {
     const t = name('#table');
     if (accept('AS')) return { name: t.value, alias: name('#name').value, pos: t.pos, on };
+    rejectUnsupported();
     if (peek().kind === 'name') return { name: t.value, alias: name('#name').value, pos: t.pos, on };
     return { name: t.value, alias: t.value, pos: t.pos, on };
   }
@@ -248,6 +257,7 @@ function parse(sql: string): Query {
     k++;
     limit = Number(t.value);
   }
+  rejectUnsupported();
   accept(';');
   if (peek().kind !== 'end') fail('extra', peek().pos, shown(peek()));
   return { distinct, items, from, where, groupBy, having, orderBy, limit };

@@ -198,7 +198,15 @@ function execute(query: Query, db: Database): SqlRun {
   }
 
   const base = now;
-  const outputs = [...query.items.flatMap((x) => (x.expr ? [x.expr] : [])), ...query.orderBy.map((x) => x.expr), ...operands(query.having)];
+  // ORDER BY 2 meint wie in SQL die zweite Ausgabespalte
+  const orderBy = query.orderBy.map((x) => {
+    if (x.expr.kind !== 'value') return x;
+    const n = x.expr.value;
+    const item = typeof n === 'number' && Number.isInteger(n) ? query.items[n - 1] : undefined;
+    if (!item?.expr || query.items.some((y) => !y.expr)) return fail('column', x.expr.pos, String(n));
+    return { ...x, expr: item.expr };
+  });
+  const outputs = [...query.items.flatMap((x) => (x.expr ? [x.expr] : [])), ...orderBy.map((x) => x.expr), ...operands(query.having)];
   const grouped = query.groupBy.length > 0 || outputs.some((o) => o.kind === 'agg') || query.having !== null;
   let read: (o: Operand, row: ResultRow, i: number) => SqlValue = (o, row) => rowReader(base.columns, row)(o);
   let groups: number[][] = [];
@@ -211,7 +219,9 @@ function execute(query: Query, db: Database): SqlRun {
         const i = columnIndex(base.columns, o.arg);
         if ((o.fn === 'SUM' || o.fn === 'AVG') && types[i] !== 'number') fail('type', o.pos, o.fn);
       }
-      if (o.kind === 'column' && !query.items.some((x) => x.alias && !o.table && same(x.alias, o.name)) && !keys.includes(columnIndex(base.columns, o))) fail('group', o.pos, o.name);
+      // Neue Namen aus SELECT gelten nur beim Sortieren
+      const renamed = o.kind === 'column' && !o.table && orderBy.some((x) => x.expr === o) && !query.items.some((x) => x.expr === o) && query.items.some((x) => x.alias && same(x.alias, o.name));
+      if (o.kind === 'column' && !renamed && !keys.includes(columnIndex(base.columns, o))) fail('group', o.pos, o.name);
     }
     if (query.items.some((x) => !x.expr)) fail('group', 0, '*');
     const found = new Map<string, number[]>();
@@ -250,7 +260,7 @@ function execute(query: Query, db: Database): SqlRun {
     if (x.expr.kind === 'column' && !grouped) columnIndex(input.columns, x.expr);
     return [{ table: x.expr.kind === 'column' && !x.alias ? x.expr.table : null, name: x.alias ?? operandName(x.expr) }];
   });
-  const sortBy = query.orderBy.map(({ expr }) => {
+  const sortBy = orderBy.map(({ expr }) => {
     const alias = expr.kind === 'column' && !expr.table ? query.items.findIndex((x) => x.alias && same(x.alias, (expr as ColumnRef).name)) : -1;
     const target = alias >= 0 ? query.items[alias]!.expr! : expr;
     if (target.kind === 'column' && !grouped) columnIndex(input.columns, target);
