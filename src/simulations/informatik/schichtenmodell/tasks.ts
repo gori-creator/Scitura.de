@@ -151,7 +151,7 @@ function choiceTask(rand: Rand): Body {
     { q: txt('Du verschickst eine E-Mail mit Anhang.', 'You send an email with an attachment.'), right: TCP, why: txt('Die Mail muss vollständig sein.', 'The mail must be complete.') },
     { q: txt('Du überweist Geld in einem Onlinedienst.', 'You transfer money in an online service.'), right: TCP, why: txt('Hier darf nichts fehlen oder vertauscht sein.', 'Nothing may be missing or swapped here.') },
     { q: txt('Du telefonierst mit Bild über das Netz.', 'You make a video call over the network.'), right: UDP, why: txt('Eine kurze Lücke ist besser als eine lange Pause.', 'A short gap is better than a long pause.') },
-    { q: txt('Ein Fußballspiel wird live übertragen.', 'A football match is streamed live.'), right: UDP, why: txt('Live heißt: Alte Bilder nachzuliefern bringt nichts.', 'Live means: delivering old pictures late is pointless.') },
+    { q: txt('Ein Actionspiel im Netz schickt ständig die Positionen der Figuren.', 'An online action game keeps sending the positions of the characters.'), right: UDP, why: txt('Eine alte Position ist wertlos, die nächste Meldung ersetzt sie.', 'An old position is worthless; the next message replaces it.') },
     { q: txt('Dein Rechner fragt nach der IP-Adresse zu www.example.', 'Your computer asks for the IP address of www.example.'), right: UDPQ, why: txt('DNS nutzt meist UDP; bleibt die Antwort aus, fragt man erneut.', 'DNS mostly uses UDP; if no answer comes, ask again.') },
   ];
   const c = pick(cases, rand);

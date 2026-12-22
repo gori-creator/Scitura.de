@@ -81,12 +81,13 @@ function drawFrame(v: View, r: Rect, s: WrapState): void {
 }
 
 /** Geräte mit ihren Schichten; gibt die Unterkante zurück. */
-function drawColumns(v: View, r: Rect, s: WrapState): number {
+/** `tight`: wenig Höhe, deshalb flachere Schichten und einzeilige Abschnitte. */
+function drawColumns(v: View, r: Rect, s: WrapState, tight: boolean): number {
   const way = path(s.routers);
   const step = current(s);
   const gap = v.compact ? 10 : 26;
   const colW = (r.w - gap * (way.length - 1)) / way.length;
-  const rowH = v.compact ? 32 : 31;
+  const rowH = tight ? 25 : v.compact ? 32 : 31;
   const top = r.y + 18;
   const sending = step.kind === 'send';
   way.forEach((d, i) => {
@@ -99,13 +100,13 @@ function drawColumns(v: View, r: Rect, s: WrapState): number {
       const active = !sending && i === step.at && k === step.layer;
       const col = layerColor(v, k);
       box(v, rr, { fill: col, alpha: active ? 0.45 : 0.08, stroke: active ? col : withAlpha(col, 0.55), width: active ? 3 : 1 });
-      const name = measure(v, layer.name[v.lang], 12, 600) <= colW - 4 ? layer.name[v.lang] : layer.short[v.lang];
+      const name = measure(v, layer.name[v.lang], 12, 700) <= rr.w - 10 ? layer.name[v.lang] : layer.short[v.lang];
       text(v, name, rr.x + rr.w / 2, rr.y + rr.h / 2 + 0.5, { size: 12, weight: active ? 700 : 500, align: 'center', base: 'middle' });
     });
     if (router) {
       const note = v.tr('routerNote');
       const lines = wrap(v, note, colW - 4, 12);
-      lines.slice(0, 3).forEach((ln, k) => text(v, ln, x + colW / 2, top + 16 + k * 15, { size: 12, align: 'center', color: v.th.muted }));
+      lines.slice(0, 4).forEach((ln, k) => text(v, ln, x + colW / 2, top + 16 + k * 15, { size: 12, align: 'center', color: v.th.muted }));
     }
   });
   const bottom = top + 4 * (rowH + 4) - 4;
@@ -144,22 +145,29 @@ function drawDetails(v: View, x: number, y: number, w: number, s: WrapState): nu
   return y - y0;
 }
 
-function sectionRows(v: View, x: number, y: number, w: number, s: WrapState): number {
+function sectionRows(v: View, x: number, y: number, w: number, s: WrapState, tight: boolean): number {
   const y0 = y;
   const way = path(s.routers);
   const now = current(s).section;
   y += paragraph(v, v.tr('addrTitle'), x, y, w, { size: 13.5, weight: 700 }) + 4;
+  const first = sections(s.routers)[0]!;
+  text(v, `IP ${first.srcIp} → ${first.dstIp}`, x, y + 12, { size: 12, mono: true, weight: 700 });
+  y += 19;
+  const q = (m: string) => (s.hidden ? '?' : m.slice(-8));
   for (const sec of sections(s.routers)) {
-    const h = 56;
+    const h = tight ? 22 : 40;
     const active = sec.section === now;
     box(v, { x, y, w, h }, { fill: active ? infoColor(v) : undefined, alpha: 0.12, stroke: active ? infoColor(v) : undefined, width: active ? 2 : 1 });
-    const q = (m: string) => (s.hidden ? '?' : m);
-    text(v, v.tr('sectionFrom', { k: sec.section, a: way[sec.section - 1]!.name[v.lang], b: way[sec.section]!.name[v.lang] }), x + 8, y + 16, { size: 12.5, weight: 700 });
-    text(v, `MAC ${q(sec.srcMac.slice(-8))} → ${q(sec.dstMac.slice(-8))}`, x + 8, y + 33, { size: 12, mono: true });
-    text(v, `IP ${sec.srcIp} → ${sec.dstIp}`, x + 8, y + 49, { size: 12, mono: true });
-    y += h + 5;
+    const mac = `MAC ${q(sec.srcMac)} → ${q(sec.dstMac)}`;
+    if (tight) {
+      text(v, v.tr('section', { k: sec.section }), x + 6, y + 15.5, { size: 12, weight: 700 });
+      text(v, mac, x + w - 5, y + 15.5, { size: 12, mono: true, align: 'right' });
+    } else {
+      text(v, v.tr('sectionFrom', { k: sec.section, a: way[sec.section - 1]!.name[v.lang], b: way[sec.section]!.name[v.lang] }), x + 8, y + 16, { size: 12.5, weight: 700 });
+      text(v, mac, x + 8, y + 33, { size: 12, mono: true });
+    }
+    y += h + (tight ? 3 : 5);
   }
-  y += paragraph(v, v.tr('macShort'), x, y, w, { size: 12, color: v.th.muted });
   return y - y0;
 }
 
@@ -174,22 +182,26 @@ export function drawWrapView(v: View, r: Rect, s: WrapState): void {
   text(v, v.tr('stepShort', { i: s.step, n: s.steps.length }), r.w - pad, 22, { size: 12.5, color: v.th.muted, align: 'right' });
   const tileW = v.compact ? 0 : Math.min(200, w * 0.24);
   const colW = w - (tileW ? tileW + 16 : 0);
-  let y = drawColumns(v, { x, y: 34, w: colW, h: 0 }, s);
+  const tight = r.h < (v.compact ? 660 : 500);
+  let y = drawColumns(v, { x, y: 34, w: colW, h: 0 }, s, tight);
   const key = TILE_FOR[path(s.routers)[step.at]!.id]!;
   if (tileW) maybeTile(v, { x: x + colW + 16, y: 46, w: tileW, h: y - 62 }, key, v.tr(`cap_${key}`));
   y += 2;
-  drawFrame(v, { x, y, w, h: 46 }, s);
-  y += 54;
-  y += banner(v, x, y, w, wrapMessage(v, s), step.kind === 'done' ? 'ok' : 'info') + 10;
+  drawFrame(v, { x, y, w, h: tight ? 40 : 46 }, s);
+  y += tight ? 45 : 54;
+  y += banner(v, x, y, w, wrapMessage(v, s), step.kind === 'done' ? 'ok' : 'info') + (tight ? 6 : 10);
   if (v.compact) {
     y += drawDetails(v, x, y, w, s) + 10;
-    y += sectionRows(v, x, y, w, s) + 8;
+    y += sectionRows(v, x, y, w, s, tight) + 2;
+    if (r.h - y > 60) y += paragraph(v, v.tr('macShort'), x, y, w, { size: 12, color: v.th.muted }) + 8;
     maybeTile(v, { x, y, w, h: Math.min(130, r.h - y - 8) }, key, '', 70);
   } else {
     const half = (w - 18) / 2;
     const hd = drawDetails(v, x, y, half, s);
-    sectionRows(v, x + half + 18, y, half, s);
-    maybeTile(v, { x, y: y + hd + 10, w: half, h: Math.min(130, r.h - y - hd - 18) }, step.packet.parts.has('l') ? 'matroschka' : 'umschlag', '', 70);
+    sectionRows(v, x + half + 18, y, half, s, tight);
+    if (tight) return;
+    const note = paragraph(v, v.tr('macShort'), x, y + hd + 6, half, { size: 12, color: v.th.muted }) + 8;
+    maybeTile(v, { x, y: y + hd + 6 + note, w: half, h: Math.min(130, r.h - y - hd - note - 14) }, step.packet.parts.has('l') ? 'matroschka' : 'umschlag', '', 70);
   }
 }
 

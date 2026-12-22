@@ -41,7 +41,7 @@ export function tcpMessage(v: Pick<View, 'tr'>, s: TcpState): { text: string; to
   }
   const losses = s.run.events.filter((e) => e.type === 'msg' && e.msg.lost).length;
   if (s.hidden) return { text: v.tr('tHidden'), tone: 'info' };
-  return { text: v.tr(losses ? 'tDoneLost' : 'tDone', { n: s.count, t: s.run.end, l: losses, r: s.run.retransmits }), tone: s.run.complete ? 'ok' : 'no' };
+  return { text: v.tr(!losses ? 'tDone' : s.run.retransmits ? 'tDoneLost' : 'tDoneCovered', { n: s.count, t: s.run.end, l: losses, r: s.run.retransmits }), tone: s.run.complete ? 'ok' : 'no' };
 }
 
 /** Puffer beim Empfänger: übergeben, wartet oder fehlt. */
@@ -55,8 +55,9 @@ function buffer(v: View, x: number, y: number, w: number, s: TcpState, now: numb
     const done = s.run.delivered.some((d) => d.n === n && d.t <= now);
     const got = (s.run.arrivedAt.get(n) ?? Infinity) <= now;
     const rr: Rect = { x: x + (n - 1) * (cw + gap), y, w: cw, h: 36 };
-    const col = done ? okColor(v) : got ? v.th.series[3]! : v.th.text;
-    box(v, rr, { fill: done || got ? col : undefined, alpha: 0.18, stroke: done || got ? col : withAlpha(v.th.text, 0.3), dash: done ? [] : [4, 4] });
+    const col = s.hidden ? v.th.text : done ? okColor(v) : got ? v.th.series[3]! : v.th.text;
+    const known = !s.hidden && (done || got);
+    box(v, rr, { fill: known ? col : undefined, alpha: 0.18, stroke: known ? col : withAlpha(v.th.text, 0.3), dash: done || s.hidden ? [] : [4, 4] });
     const state = s.hidden ? '?' : v.tr(done ? 'bufDone' : got ? 'bufWait' : 'bufNo');
     text(v, `${n} ${done && !s.hidden ? '✓' : ''}`, rr.x + rr.w / 2, rr.y + 11, { size: 13, weight: 700, align: 'center', base: 'middle' });
     text(v, state, rr.x + rr.w / 2, rr.y + 27, { size: 12, align: 'center', base: 'middle', color: v.th.muted });
@@ -84,7 +85,7 @@ export function drawTcp(v: View, r: Rect, s: TcpState): void {
   y += 20;
 
   const msg = tcpMessage(v, s);
-  const bannerH = textHeight(v, msg.text, w - 22, v.compact ? 13 : 14, 600) + 14;
+  const bannerH = textHeight(v, `✓ ${msg.text}`, (sideW ? dw : w) - 22, v.compact ? 13 : 14, 600) + 14;
   const below = bannerH + 68;
   const room = r.h - y - below;
   const rowH = Math.max(25, Math.min(34, room / Math.max(1, all.length)));
@@ -95,7 +96,9 @@ export function drawTcp(v: View, r: Rect, s: TcpState): void {
     text(v, v.tr('earlier', { n: skipped }), x + dw / 2, y + rowH / 2 + 4, { size: 12, color: v.th.muted, align: 'center' });
     y += rowH;
   }
-  const top = y;
+  // Lebenslinien, hinter den Zeilen
+  line(v, xa, y, xa, y + list.length * rowH, withAlpha(v.th.text, 0.35), 1.5);
+  line(v, xb, y, xb, y + list.length * rowH, withAlpha(v.th.text, 0.35), 1.5);
   list.forEach((e, i) => {
     const cy = y + rowH / 2;
     const isCurrent = s.step > 0 && skipped + i === s.step - 1;
@@ -109,7 +112,7 @@ export function drawTcp(v: View, r: Rect, s: TcpState): void {
       const m = e.msg;
       const right = m.from === 'client';
       const col = m.lost ? badColor(v) : m.kind === 'data' ? infoColor(v) : m.kind === 'ack' ? okColor(v) : v.th.series[4]!;
-      const label = msgLabel(v, m, s.hidden) + (m.lost ? ` ✗` : '');
+      const label = msgLabel(v, m, s.hidden);
       const lw = measure(v, label, 12.5, 700) + 12;
       const mid = (xa + xb) / 2;
       const from = right ? xa : xb;
@@ -129,9 +132,6 @@ export function drawTcp(v: View, r: Rect, s: TcpState): void {
     }
     y += rowH;
   });
-  // Lebenslinien
-  line(v, xa, top, xa, y, withAlpha(v.th.text, 0.35), 1.5);
-  line(v, xb, top, xb, y, withAlpha(v.th.text, 0.35), 1.5);
   y += 6;
   const last = s.step > 0 ? all[all.length - 1] : undefined;
   const now = !last ? Infinity : last.type === 'msg' ? last.msg.arrival : last.t;

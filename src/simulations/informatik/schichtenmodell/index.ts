@@ -58,7 +58,7 @@ export default defineSimulation({
   id: 'schichtenmodell',
   animated: true,
   animatedIf: (v) => hasSteps(v),
-  layout: { aspect: 1.45, aspectNarrow: 0.58, aspectPhone: 0.47 },
+  layout: { aspect: 1.45, aspectNarrow: 0.62, aspectPhone: 0.54 },
   images: { ...IMAGES },
   params: [
     {

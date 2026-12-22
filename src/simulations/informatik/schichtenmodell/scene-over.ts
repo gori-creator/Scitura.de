@@ -135,7 +135,7 @@ export function drawOver(v: View, r: Rect, s: OverState): void {
   const m = overMessage(v, s);
   y += banner(v, x, y, w, m.text, m.tone) + 10;
   const chartH = v.compact ? Math.min(180, r.h - y - 8) : Math.min(210, r.h - y - 8);
-  if (chartH >= 110) {
+  if (chartH >= 110 && !s.hidden) {
     const tileW = v.compact ? 0 : Math.min(200, w * 0.26);
     chart(v, { x, y, w: w - (tileW ? tileW + 14 : 0), h: chartH }, s);
     if (tileW) maybeTile(v, { x: x + w - tileW, y, w: tileW, h: chartH - 4 }, 'briefwaage', v.tr('cap_scale'));

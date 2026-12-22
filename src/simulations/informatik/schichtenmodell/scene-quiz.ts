@@ -33,6 +33,9 @@ export interface QuizState {
   hidden: boolean;
 }
 
+/** Zahl und Einheit bleiben in einer Zeile. */
+const glue = (s: string): string => s.replace(/(\d) (B|ms|%)(?![\wäöü])/g, '$1\u00a0$2');
+
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const pad = 8;
   const { task } = s;
@@ -61,7 +64,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     w = full - tw - 18;
   }
 
-  y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 15 : 13.5, weight: 500 }) + 8;
+  y += paragraph(v, glue(task.question[v.lang]), x, y, w, { size: wide ? 15 : 13.5, weight: 500 }) + 8;
   if (task.options) {
     text(v, v.tr('qHow'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 19;
@@ -102,7 +105,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const col = s.hidden || s.verdict === 'invalid' ? v.th.muted : s.verdict === 'ok' ? okColor(v) : badColor(v);
     const mark = s.hidden ? '' : s.verdict === 'ok' ? '✓ ' : s.verdict === 'wrong' ? '✗ ' : '';
     y += paragraph(v, mark + v.tr(key), x, y, w, { size: 14, weight: 700, color: col }) + 4;
-    if (solution) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13.5 }) + 6;
+    if (solution) y += paragraph(v, glue(task.solution[v.lang]), x, y, w, { size: 13.5 }) + 6;
     else if (s.verdict === 'wrong' && !s.hidden) y += paragraph(v, v.tr('qAgain'), x, y, w, { size: 13, color: v.th.muted }) + 6;
   }
   // Schmal: Das Bild füllt den freien Platz unter der Aufgabe

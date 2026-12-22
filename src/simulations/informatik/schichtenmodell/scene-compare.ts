@@ -34,7 +34,7 @@ export function compareMessage(v: Pick<View, 'tr' | 'lang'>, s: CompareState): {
 export function summary(v: Pick<View, 'tr'>, run: Run, late: readonly number[], count: number, deadline: boolean): string {
   const parts = [v.tr('cArrived', { k: run.delivered.length, n: count })];
   if (deadline) parts.push(v.tr('cLate', { k: late.length }));
-  parts.push(v.tr('cTime', { t: run.end }), v.tr('cAgain', { k: run.retransmits }));
+  parts.push(run.delivered.length ? v.tr('cTime', { t: run.end }) : v.tr('cNothing'), v.tr('cAgain', { k: run.retransmits }));
   return parts.join(' · ');
 }
 
