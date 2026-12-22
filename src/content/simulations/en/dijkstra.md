@@ -251,6 +251,8 @@ A small example: A–B 3, B–C 3, A–C 4. The spanning tree takes A–B and B�
 
 In network no. 1 the edges of Dijkstra's predecessors cost 34 in total. A minimum spanning tree costs only 25. In it, however, the path from A to G is longer: at least 17 instead of 16.
 
+If all places have to appear in **one round trip**, it is the travelling salesman problem. That is the topic of [Optimising](../travelling-salesman/).
+
 ## How to use the simulation
 
 Choose one of six topics at the top under **View**.
