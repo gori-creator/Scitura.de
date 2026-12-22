@@ -148,11 +148,15 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
 /** Drei Klammern unter dem Namen: Endung, eingetragener Bereich, ganzer Name. */
 function drawStairs(v: View, x: number, y: number, w: number, host: string, domain: string, tld: string): number {
   let size = v.compact ? 16 : 22;
-  while (size > 11 && measure(v, host, size, 700, true) > w * (v.compact ? 0.98 : 0.6)) size -= 0.5;
-  const full = measure(v, host, size, 700, true);
+  const room = w * (v.compact ? 0.98 : 0.6);
+  while (size > 11 && measure(v, host, size, 700, true) > room) size -= 0.5;
+  // Sehr lange Namen vorne kürzen: Entscheidend ist das Ende
+  let shown = host;
+  while (shown.length > domain.length + 1 && measure(v, shown, size, 700, true) > room) shown = `…${shown.replace(/^…/, '').slice(1)}`;
+  const full = measure(v, shown, size, 700, true);
   const right = x + full;
   const g = v.g;
-  text(v, host, x, y + size, { size, weight: 700, mono: true });
+  text(v, shown, x, y + size, { size, weight: 700, mono: true });
   const col = v.th.series[0]!;
   const rows: [string, string][] = [
     [tld, v.tr('uTld')],

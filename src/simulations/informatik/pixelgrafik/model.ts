@@ -319,11 +319,29 @@ export function colorDistance(a: RGB, b: RGB): number {
   return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
 }
 
-/** Nächstliegende Grundfarbe (nur als Hilfe). */
+/** Buntheit (Abstand zwischen stärkstem und schwächstem Kanal) und Farbton in Grad. */
+function chromaHue(c: RGB): { chroma: number; hue: number } {
+  const max = Math.max(c.r, c.g, c.b);
+  const chroma = max - Math.min(c.r, c.g, c.b);
+  if (!chroma) return { chroma, hue: 0 };
+  const h = max === c.r ? (c.g - c.b) / chroma : max === c.g ? 2 + (c.b - c.r) / chroma : 4 + (c.r - c.g) / chroma;
+  return { chroma, hue: (h * 60 + 360) % 360 };
+}
+
+/**
+ * Nächstliegende Grundfarbe (nur als Hilfe). Der reine RGB-Abstand nennt ein
+ * gedecktes Blau wie #336699 „Grau“. Deshalb kommen Schwarz, Weiß und Grau nur
+ * bei fast gleichen Kanälen infrage, sonst Farben mit ähnlichem Farbton.
+ */
 export function nearestColor(c: RGB): NamedColor {
+  const own = chromaHue(c);
   let best = NAMED_COLORS[0]!;
   let d = Infinity;
   for (const n of NAMED_COLORS) {
+    const other = chromaHue(n.c);
+    if (own.chroma < 40 !== (other.chroma === 0)) continue;
+    const turn = Math.abs(own.hue - other.hue);
+    if (own.chroma >= 40 && Math.min(turn, 360 - turn) > 31) continue;
     const e = colorDistance(c, n.c);
     if (e < d) {
       d = e;

@@ -135,14 +135,35 @@ export function str(v: Value): string {
   return repr(v);
 }
 
-/** Schreibweise in Listen und Variablentabellen (Texte mit Anführungszeichen). */
+/** Höchste Verschachtelungstiefe und Gesamtzahl der Elemente einer Liste samt ihrer inneren Listen. */
+export const MAX_NEST = 20;
+export const MAX_NESTED_ITEMS = 5000;
+
+/**
+ * Passt eine Liste samt inneren Listen in die Grenzen? Eine Liste, die sich
+ * selbst enthält, ist unendlich tief und fällt damit ebenfalls heraus.
+ */
+export function nestingOk(list: PyList): boolean {
+  let left = MAX_NESTED_ITEMS;
+  const visit = (l: PyList, depth: number): boolean => {
+    if (depth > MAX_NEST || (left -= l.items.length) < 0) return false;
+    return l.items.every((x) => !(x instanceof PyList) || visit(x, depth + 1));
+  };
+  return visit(list, 1);
+}
+
+/** Schreibweise in Listen und Variablentabellen (Texte mit Anführungszeichen); zu große Listen erscheinen als `[...]`. */
 export function repr(v: Value): string {
+  return v instanceof PyList && !nestingOk(v) ? '[...]' : reprInner(v);
+}
+
+function reprInner(v: Value): string {
   if (v === null) return 'None';
   if (typeof v === 'boolean') return v ? 'True' : 'False';
   if (typeof v === 'number') return String(v);
   if (typeof v === 'string') return quote(v);
   if (v instanceof PyFloat) return formatFloat(v.v);
-  if (v instanceof PyList) return `[${v.items.map(repr).join(', ')}]`;
+  if (v instanceof PyList) return `[${v.items.map(reprInner).join(', ')}]`;
   if (v instanceof PyRange) return v.step === 1 ? (v.start === 0 ? `range(${v.stop})` : `range(${v.start}, ${v.stop})`) : `range(${v.start}, ${v.stop}, ${v.step})`;
   if (v instanceof UserFunc) return `<def ${v.name}>`;
   if (v instanceof BoundMethod) return `<${v.name}>`;
@@ -162,6 +183,7 @@ export function equals(a: Value, b: Value): boolean {
   if (typeof a === 'string' || typeof b === 'string') return a === b;
   if (a === null || b === null) return a === b;
   if (a instanceof PyList && b instanceof PyList) {
+    if (a === b) return true;
     if (a.items.length !== b.items.length) return false;
     return a.items.every((x, i) => equals(x, b.items[i]!));
   }
@@ -171,12 +193,4 @@ export function equals(a: Value, b: Value): boolean {
     return n === 0 || (a.start === b.start && (n === 1 || a.step === b.step));
   }
   return a === b;
-}
-
-/** Tiefe Kopie für Schnappschüsse (Variablentabelle je Schritt). */
-export function snapshotValue(v: Value): Value {
-  if (v instanceof PyList) {
-    return new PyList(v.items.map(snapshotValue));
-  }
-  return v;
 }

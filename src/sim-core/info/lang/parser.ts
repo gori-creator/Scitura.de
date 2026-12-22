@@ -27,6 +27,9 @@ function tokText(t: Token): string {
   }
 }
 
+/** Höchste Verschachtelung in einem Ausdruck (Klammerebenen und Vorzeichen). */
+const MAX_EXPR_NEST = 60;
+
 class Parser {
   private pos = 0;
   /** Verschachtelung von Schleifen (für `break`/`continue`). */
@@ -35,6 +38,8 @@ class Parser {
   private inDef = false;
   /** Tiefe der Blöcke (0 = ganz links). */
   private depth = 0;
+  /** Verschachtelung von Klammern und Vorzeichen im Ausdruck. */
+  private nesting = 0;
 
   constructor(private readonly toks: Token[]) {}
 
@@ -326,10 +331,19 @@ class Parser {
     return a;
   }
 
+  /** Zu tiefe Verschachtelung würde den Aufrufstapel des Browsers sprengen (z. B. 2000 Klammern in einem Link). */
+  private nested(read: () => Expr): Expr {
+    if (this.nesting >= MAX_EXPR_NEST) throw new LangError('tooDeep', 'syntax', this.tok.line);
+    this.nesting++;
+    const e = read();
+    this.nesting--;
+    return e;
+  }
+
   private notExpr(): Expr {
     if (this.isKw('not')) {
       const line = this.next().line;
-      return { k: 'unary', op: 'not', a: this.notExpr(), line };
+      return { k: 'unary', op: 'not', a: this.nested(() => this.notExpr()), line };
     }
     return this.comparison();
   }
@@ -378,9 +392,9 @@ class Parser {
   private unary(): Expr {
     if (this.isOp('-') || this.isOp('+')) {
       const t = this.next();
-      return { k: 'unary', op: t.value as '-' | '+', a: this.unary(), line: t.line };
+      return { k: 'unary', op: t.value as '-' | '+', a: this.nested(() => this.unary()), line: t.line };
     }
-    return this.power();
+    return this.nested(() => this.power());
   }
 
   private power(): Expr {

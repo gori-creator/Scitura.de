@@ -44,7 +44,7 @@ export function buildMessage(v: Tv, s: BuildState): { text: string; tone: Tone }
     if (last) return { text: v.tr('zEnd', { m: INFINITE }), tone: 'ok' };
     const st = BUILD.zaehlen[s.step - 1]!;
     const c = (r: string) => st.get(r)?.get('r1')?.cost ?? '–';
-    return { text: v.tr(s.step === 2 ? 'zFirst' : 'zRound', { r: s.step - 1, a: c('r2'), b: c('r3') }), tone: 'no' };
+    return { text: v.tr(s.step === 2 ? 'zFirst' : c('r3') === '–' ? 'zGone' : 'zRound', { r: s.step - 1, a: c('r2'), b: c('r3') }), tone: 'no' };
   }
   if (s.step === 1) return { text: v.tr(s.kind === 'start' ? 'bStart' : 'bCut'), tone: 'info' };
   return { text: v.tr(last ? 'bEnd' : n === 1 ? 'bRoundOne' : 'bRound', { r: s.step - 1, n }), tone: last ? 'ok' : 'info' };

@@ -192,7 +192,7 @@ export const STRINGS = {
     iPriv: '{p}: private',
     iBox: 'box, {p}’s lock',
     iBoxSym: 'locked box',
-    iCert: '{p}: public + certificate',
+    iCert: '{p}: public + cert.',
     iFake: '“{p}”? (from Eve)',
     kPub2: '{p}: public|open padlock',
     kPriv2: '{p}: private|key',

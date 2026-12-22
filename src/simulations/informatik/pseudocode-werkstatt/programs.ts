@@ -336,7 +336,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'index_of',
-    title: L('Lineare Suche', 'Linear search'),
+    title: L('Linear Search', 'Linear Search'),
     task: L('index_of(numbers, x) soll den Index des ersten Vorkommens von x zurückgeben, sonst −1 (Index ab 0).', 'index_of(numbers, x) should return the index of the first occurrence of x, otherwise −1 (index from 0).'),
     hint: L('return -1 gehört hinter die Schleife: Erst wenn alle Elemente geprüft sind, steht fest, dass x fehlt.', 'return -1 belongs after the loop: only when all elements are checked is it certain that x is missing.'),
     fn: 'index_of',

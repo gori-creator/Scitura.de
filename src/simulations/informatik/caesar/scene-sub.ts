@@ -33,7 +33,7 @@ export function subMessage(v: Tr, s: SubState): { text: string; tone: Tone } {
 export function frequentText(v: Tr, s: SubState): string {
   const f = mostFrequent(s.msg.text);
   if (!f || f.count < 2) return v.tr('sFewLetters');
-  return v.tr('sFrequent', { p: f.letter, n: f.count, c: substitute(f.letter, s.alphabet) });
+  return v.tr(f.tie ? 'sFrequentTie' : 'sFrequent', { p: f.letter, n: f.count, c: substitute(f.letter, s.alphabet) });
 }
 
 export function drawSub(v: View, r: Rect, s: SubState): void {

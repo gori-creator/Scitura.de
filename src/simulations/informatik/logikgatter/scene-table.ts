@@ -176,7 +176,8 @@ export function drawTableView(v: View, r: Rect, s: TableState): void {
       paragraph(v, v.tr(s.terms.length ? 'always1' : 'always0'), rr.x, y, rr.w, { size: 14, weight: 700, maxLines: 2 });
       return;
     }
-    const whyH = why ? 70 : 0;
+    // Am Handy reichen zwei Zeilen Erklärung, sonst bleibt für die Terme kein Platz
+    const whyH = why ? (v.compact ? 36 : 70) : 0;
     y += drawTerms(v, { x: rr.x, y, w: rr.w, h: Math.max(24, rr.h - 18 - whyH) }, s, cur) + 6;
     if (why && rr.y + rr.h - y > 30) paragraph(v, v.tr(s.form === 'dnf' ? 'dnfWhy' : 'minWhy'), rr.x, y, rr.w, { size: 12.5, color: v.th.muted, maxLines: Math.floor((rr.y + rr.h - y) / 16) });
   };

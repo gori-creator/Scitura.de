@@ -114,7 +114,7 @@ Es gibt **keine Zentrale**, die die Tabellen verteilt. Die Router tauschen sich 
 3. Der Nachbar rechnet **Leitung + Meldung**. Er merkt sich den kleinsten Wert und die Station dazu.
 4. Ändert sich nichts mehr, ist der Austausch fertig.
 
-Dieses Verfahren heißt **Distanzvektor-Verfahren** (distance vector). Alle Router rechnen dabei gleichzeitig.
+Dieses Verfahren heißt **Distance Vector Routing** (auf Deutsch Distanzvektor-Verfahren). Alle Router rechnen dabei gleichzeitig.
 
 In der Simulation ändern sich in den Runden **16, 6 und 2** Einträge. Danach bleibt alles gleich. Beim Ziel R6 sieht R1 zuerst 10 ms, dann 8 ms, am Ende **7 ms**.
 

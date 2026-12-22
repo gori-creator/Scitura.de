@@ -1,5 +1,5 @@
 /**
- * Tests der Simulation „Lineare und binäre Suche“ (src/simulations/informatik/suchen):
+ * Tests der Simulation „Linear Search und Binary Search“ (src/simulations/informatik/suchen):
  * Prüfwerte aus dem Steckbrief, Eigenschaften (gefunden genau dann, wenn
  * enthalten), Randfälle, Kosten gegen direkte Zählung, Zahlenraten, Karten,
  * Aufgaben, fehlerhafte Programme, Beispiele und Texte.

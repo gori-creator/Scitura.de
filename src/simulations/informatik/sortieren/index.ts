@@ -46,8 +46,8 @@ const INPUT_OPTIONS = [
 ] as const;
 
 /**
- * Sortierverfahren im Vergleich: selbst sortieren, Bubble Sort, Sortieren durch
- * Auswahl und durch Einfügen Schritt für Schritt mit Code-Zeile, Wettlauf mit
+ * Sortierverfahren im Vergleich: selbst sortieren, Bubble Sort, Selection Sort
+ * und Insertion Sort Schritt für Schritt mit Code-Zeile, Wettlauf mit
  * gemeinsamem Takt, Aufwand über n und Übungsaufgaben.
  */
 export default defineSimulation({
