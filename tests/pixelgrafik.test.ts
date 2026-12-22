@@ -256,6 +256,9 @@ describe('RGB und Hexcode', () => {
     expect(nearestColor(rgb(255, 0, 255)).de).toBe('Magenta');
     expect(nearestColor(rgb(255, 255, 255)).de).toBe('Weiß');
     expect(nearestColor(rgb(0, 0, 0)).de).toBe('Schwarz');
+    // Gedeckte Farben heißen nach ihrem Farbton, nicht „Grau“
+    expect(nearestColor(rgb(51, 102, 153)).de).toBe('Dunkelblau');
+    expect(nearestColor(rgb(120, 130, 125)).de).toBe('Grau');
   });
   it('jede benannte Farbe findet sich selbst', () => {
     for (const c of NAMED_COLORS) expect(nearestColor(c.c)).toBe(c);

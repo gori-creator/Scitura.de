@@ -190,3 +190,7 @@ Das Foto von Kerze und Untertasse wurde mit ChatGPT (OpenAI) nach dem Prompt in 
 ### Newtonsche Gesetze
 
 Holzkiste, Lastwagen und Lagerhalle wurden mit ChatGPT (OpenAI) erzeugt und auf sichtbare Schrift, Personen, Marken und Wasserzeichen geprüft. Die Landschaft stammt aus dem Bildbestand der Simulation Leistung. Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md).
+
+### Informatik (Runden 22 bis 28)
+
+Die 75 Fotos und acht Titelbilder wurden mit KI erzeugt (Bildgenerierung in OpenAI Codex) und auf sichtbare Schrift, Marken, Personen und Wasserzeichen geprüft. Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), die Zuordnung in [BILDER.md](BILDER.md).

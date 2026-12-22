@@ -147,11 +147,22 @@ describe('Fehlermeldungen mit Stelle', () => {
     ['SELECT SUM(t) FROM p', 'type', 7],
     ['SELECT t FROM p WHERE COUNT(*) > 1 GROUP BY t', 'aggregate', 22],
     ['DELETE FROM p', 'readonly', 0],
+    ['SELECT * FROM p LEFT JOIN q ON a = b', 'unsupported', 16],
+    ['SELECT * FROM p x RIGHT JOIN q ON a = b', 'unsupported', 18],
+    ['SELECT id FROM p UNION SELECT id FROM p', 'unsupported', 17],
+    ['SELECT id FROM p WHERE id BETWEEN 1 AND 2', 'unsupported', 26],
+    ['SELECT id, t AS t FROM p GROUP BY id', 'group', 11],
+    ['SELECT id FROM p ORDER BY 2', 'column', 26],
     ['SELECT id FROM p LIMIT 2 WHERE a = 1', 'extra', 25],
     ['SELECT id FROM p LIMIT x', 'expect', 23],
     ['SELECT id FROM p WHERE a = 1.2.3', 'char', 27],
   ])('%s → %s', (sql, code, pos) => {
     expect(error(sql)).toMatchObject({ code, pos });
+  });
+  it('sortiert mit ORDER BY 2 nach der zweiten Ausgabespalte', () => {
+    const { db } = CASES.find((c) => c.p.length > 2)!;
+    expect(rows('SELECT t, id FROM p ORDER BY 2 DESC', db)).toEqual(rows('SELECT t, id FROM p ORDER BY id DESC', db));
+    expect(rows('SELECT t, id FROM p ORDER BY 2 DESC', db)).not.toEqual(rows('SELECT t, id FROM p ORDER BY id', db));
   });
   it('findet falsche Namen auch, wenn keine Zeile übrig ist', () => {
     expect(error('SELECT id FROM p WHERE id < 0 AND nix = 1')?.code).toBe('column');

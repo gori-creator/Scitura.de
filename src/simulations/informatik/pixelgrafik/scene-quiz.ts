@@ -181,7 +181,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     t.options.forEach((o, i) => {
       const rr: Rect = { x: qx + (i % cols) * (bw + gap), y: qy + Math.floor(i / cols) * (bh + gap), w: bw, h: bh };
       const selected = s.answer.trim() === String(i + 1);
-      const correct = s.verdict === 'ok' && i === t.answer;
+      const correct = (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2)) && i === t.answer;
       const wrong = s.verdict === 'wrong' && selected;
       const g = v.g;
       g.save();
@@ -205,7 +205,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const rowH = v.compact ? 48 : 44;
     t.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
-      const correct = s.verdict === 'ok' && i === t.answer;
+      const correct = (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2)) && i === t.answer;
       const wrong = s.verdict === 'wrong' && selected;
       const rr: Rect = { x: qx, y: qy, w: qw, h: rowH };
       const g = v.g;

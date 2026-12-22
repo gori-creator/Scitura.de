@@ -8,6 +8,7 @@ import {
   bestEpoch,
   courseStore,
   descend,
+  pickNeuron,
   hits,
   MAX_EPOCH,
   NETS_OVER,
@@ -33,7 +34,7 @@ import { forwardMessage, neuronWork } from '../src/simulations/informatik/neuron
 import { overMessage } from '../src/simulations/informatik/neuronales-netz/scene-over';
 import { buildOf, judgeText } from '../src/simulations/informatik/neuronales-netz/scene-quiz';
 import { axisEnd, trainMessage } from '../src/simulations/informatik/neuronales-netz/scene-train';
-import { trialMessage, trialName } from '../src/simulations/informatik/neuronales-netz/scene-trial';
+import { errorText, trialMessage, trialName } from '../src/simulations/informatik/neuronales-netz/scene-trial';
 import { placeOf, weightMessage } from '../src/simulations/informatik/neuronales-netz/scene-weight';
 import { STRINGS } from '../src/simulations/informatik/neuronales-netz/strings';
 import { checkTask, judgeBuild, makeTask, num, parseBuild, rateCurves, TASK_COUNT, taskFacts } from '../src/simulations/informatik/neuronales-netz/tasks';
@@ -59,6 +60,22 @@ const after = (c: Config, epoch: number) => {
   const course = startCourse(c);
   return { course, net: trainTo(course, epoch) };
 };
+
+describe('Fehler im Versuch', () => {
+  it('nennt sehr kleine Fehler nicht null', () => {
+    expect(errorText(view('de'), 0.0002)).toBe('unter 0,001');
+    expect(errorText(view('en'), 0.0002)).toBe('below 0.001');
+    expect(errorText(view('de'), 0.247)).toBe('0,247');
+  });
+});
+
+describe('Gewähltes Neuron aus dem Link', () => {
+  it('bleibt auch bei kaputten Angaben im Netz', () => {
+    const net = { w: [[[1], [1], [1]], [[1]]] };
+    expect(pickNeuron('0.2', net)).toEqual([0, 2]);
+    for (const [sel, want] of [['-1', [0, 0]], ['-1.', [0, 0]], ['0.-3', [0, 0]], ['9.9', [1, 0]], ['0.9', [0, 2]], ['x.y', [0, 0]], ['', [0, 0]]] as const) expect(pickNeuron(sel, net)).toEqual(want);
+  });
+});
 
 describe('Daten', () => {
   it('je 40 Trainings- und Testpunkte, zur Hälfte aus beiden Gruppen, ohne Überschneidung', () => {

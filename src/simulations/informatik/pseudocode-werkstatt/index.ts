@@ -393,7 +393,7 @@ export default defineSimulation({
       if (!r) return { text: '', kind: 'info' };
       if (!trimSource(source())) return { text: tr('statusEmpty'), kind: 'info' };
       if (r.errorText) return { text: r.errorText[ctx.lang], kind: 'error' };
-      const done = tr('statusDone', { n: r.counts.steps });
+      const done = tr(r.counts.steps === 1 ? 'statusDone1' : 'statusDone', { n: r.counts.steps });
       return { text: r.result !== null ? `${done} ${String(p.cl).trim()} → ${r.result}` : done, kind: 'ok' };
     }
 

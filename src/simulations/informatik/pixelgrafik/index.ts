@@ -366,8 +366,11 @@ export default defineSimulation({
         if (!stroke) return;
         const c = cellAt(geom, e.px, e.py);
         if (!c || stroke.last === `${c.x},${c.y}`) return;
+        // Bei schnellem Ziehen die übersprungenen Zellen dazwischen mitmalen
+        const [x0, y0] = stroke.last.split(',').map(Number) as [number, number];
+        const steps = Math.max(Math.abs(c.x - x0), Math.abs(c.y - y0));
+        for (let i = 1; i <= steps; i++) paint({ x: Math.round(x0 + ((c.x - x0) * i) / steps), y: Math.round(y0 + ((c.y - y0) * i) / steps) }, stroke.value);
         stroke.last = `${c.x},${c.y}`;
-        paint(c, stroke.value);
       },
       pointerUp: () => {
         stroke = null;
@@ -496,10 +499,16 @@ export default defineSimulation({
       const id = source().photo ? String(p.im) : 'szene';
       return PHOTOS.find((x) => x.value === id)!.label[ctx.lang];
     };
+    /** Eigene Größe statt der Größe des Musters: Dann passen Titel und Erklärung des Musters nicht mehr. */
+    const resized = (pat = bitPattern(String(p.mu))) => grid.w !== pat.rows[0]!.length || grid.h !== pat.rows.length;
+    function bitIdea(): string {
+      if (!resized()) return bitPattern(String(p.mu)).idea[ctx.lang];
+      const n = ctx.fmt.num(grid.w * grid.h, 0);
+      return ctx.lang === 'de' ? `${n} Pixel, je Pixel ein Bit: ${n} Bit.` : `${n} pixels, one bit per pixel: ${n} bits.`;
+    }
     function bitTitle(): string {
       const pat = bitPattern(String(p.mu));
-      const resized = grid.w !== pat.rows[0]!.length || grid.h !== pat.rows.length;
-      if (resized) return `${tr('freeTitle')} ${grid.w} × ${grid.h}`;
+      if (resized(pat)) return `${tr('freeTitle')} ${grid.w} × ${grid.h}`;
       return p.px && p.px !== encodeGrid(patternGrid(pat.id)) ? `${pat.title[ctx.lang]} ${tr('changed')}` : pat.title[ctx.lang];
     }
     function grayTitle(): string {
@@ -645,7 +654,7 @@ export default defineSimulation({
         const r: Rect = { x: 0, y: 0, w: surface.width, h: surface.height };
         const m = mode();
         if (m === 'bits') {
-          geom = drawBits(v, r, { grid, oneBlack: !p.inv, title: bitTitle(), idea: bitPattern(String(p.mu)).idea[ctx.lang], reveal, digits: !!p.zi, mark: null });
+          geom = drawBits(v, r, { grid, oneBlack: !p.inv, title: bitTitle(), idea: bitIdea(), reveal, digits: !!p.zi, mark: null });
         } else if (m === 'grau') {
           geom = drawGrau(v, r, { grid: grayGrid, bits: grayBits(), brush: Number(p.br), title: grayTitle(), idea: grayPattern(String(p.gm)).idea[ctx.lang], digits: !!p.zi, mark: null });
         } else if (m === 'rgb') {

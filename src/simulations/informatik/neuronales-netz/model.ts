@@ -20,6 +20,13 @@ export interface Config {
   seed: number;
 }
 export const sizesOf = (n1: number, n2: number): number[] => [2, ...[n1, n1 ? n2 : 0].filter((n) => n > 0), 1];
+/** Gewähltes Neuron „Schicht.Nummer“ aus dem Link; alles außerhalb des Netzes rückt auf das nächste gültige. */
+export function pickNeuron(sel: string, net: Pick<Network, 'w'>): readonly [number, number] {
+  const [k = 0, j = 0] = sel.split('.').map(Number);
+  const inside = (x: number, n: number) => Math.max(0, Math.min(n - 1, Number.isInteger(x) ? x : 0));
+  const layer = inside(k, net.w.length);
+  return [layer, inside(j, net.w[layer]!.length)];
+}
 export const startNetwork = (c: Pick<Config, 'n1' | 'n2' | 'kind' | 'seed'>): Network => createNetwork(sizesOf(c.n1, c.n2), c.kind, seededRandom(c.seed * 101 + 7));
 
 /** Trainingsverlauf; rechnet nur so weit wie nötig und behält jede Epoche. */

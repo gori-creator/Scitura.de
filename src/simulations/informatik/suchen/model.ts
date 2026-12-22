@@ -1,5 +1,5 @@
 /**
- * Rechenlogik „Lineare und binäre Suche“ (Steckbrief: docs/informatik/steckbriefe/suchen.md).
+ * Rechenlogik „Linear Search und Binary Search“ (Steckbrief: docs/informatik/steckbriefe/suchen.md).
  *
  * Gezählt wird ein Vergleich je angesehenem Element: x gegen f[i] bzw. f[m]
  * mit dem Ergebnis gleich, kleiner oder größer. Die Verfahren stehen genau

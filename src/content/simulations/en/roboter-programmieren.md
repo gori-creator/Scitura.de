@@ -140,7 +140,7 @@ Errors are **hints, not punishments**. The message names the **line** and the **
 | “In line 1 the name “mvoe” is unknown … Did you mean “move”?” | Typo in the command. |
 | “Stopped after 2000 steps (step limit).” | A loop does not end, for example `while True:`. Check whether the condition ever changes. |
 
-The step limit is a **safety limit**: it does not prove that a program runs forever, it only stops after 2000 steps. Further limits: at most 50 nested calls and a program text in the link of up to 2000 characters.
+The step limit is a **safety limit**: it does not prove that a program runs forever, it only stops after 2000 steps. Further limits: at most 50 nested calls and a program text in the link of up to 4000 characters.
 
 ## Blocks and text: the same program
 

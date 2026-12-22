@@ -1,6 +1,6 @@
-# Bilder Informatik, Teil 2: 152 Fotos und 12 Titelbilder (Stand 22.12.2026)
+# Bilder Informatik, Teil 2: 165 Fotos und 13 Titelbilder (Stand 22.12.2026)
 
-Alle noch fehlenden Bilder der Informatik-Simulationen (Runden 22–36 ohne die 28 schon gelieferten aus gori-creator/Scitura.de#787). Auszug aus `docs/BILDER-WUNSCHLISTE.md`; dort stehen auch Stelle und Grund je Bild.
+Alle noch fehlenden Bilder der Informatik-Simulationen (Runden 22–37 ohne die 28 schon gelieferten aus gori-creator/Scitura.de#787). Auszug aus `docs/BILDER-WUNSCHLISTE.md`; dort stehen auch Stelle und Grund je Bild.
 
 ## Regeln
 
@@ -9,7 +9,7 @@ Alle noch fehlenden Bilder der Informatik-Simulationen (Runden 22–36 ohne die 
 - **Transparent** heißt echter Alpha-Kanal: Alle vier Ecken müssen durchsichtig sein, kein weißer oder karierter Hintergrund.
 - **Prompt:** den englischen Text wörtlich verwenden und den Anhang der Runde anhängen (steht unter der Rundenüberschrift).
 - Keine Schrift, Zahlen, Logos, Marken, Menschen oder Hände. Anzeigen und Leuchtdioden aus, wenn der Prompt nichts anderes sagt.
-- **Passend zu vorhandenen Bildern:** Die Runden 35 und 36 verweisen auf Fotos wie `lampe-an.webp`. Sie liegen in `src/assets/sims/<ordner>/` auf dem Zweig `informatik/kuenstliches-neuron`.
+- **Passend zu vorhandenen Bildern:** Die Runden 35 und 36 verweisen auf Fotos wie `lampe-an.webp`. Sie liegen in `src/assets/sims/<ordner>/` auf `main`.
 - **Serien:** Bilder einer Simulation nacheinander erzeugen, gleiches Licht und ähnlicher Blickwinkel.
 - Jedes Bild vor dem Ablegen ansehen und bei Fehlern neu erzeugen (Beinzahl bei Tieren, erfundene Schrift, abgeschnittene Ränder).
 
@@ -19,7 +19,7 @@ Drei Pakete, je Paket ein Zweig von `main` und ein PR nach `main`, nicht selbst 
 
 1. `bilder/informatik-r22-28`: Reste aus 22–24, dazu Runden 25–28
 2. `bilder/informatik-r29-32`: Runden 29–32
-3. `bilder/informatik-r33-36`: Runden 33–36
+3. `bilder/informatik-r33-36`: Runden 33–37
 
 Innerhalb eines Pakets zuerst alle Bilder mit Priorität „hoch“ und die Titelbilder, dann „mittel“, dann „niedrig“.
 
@@ -555,6 +555,50 @@ Innerhalb eines Pakets zuerst alle Bilder mit Priorität „hoch“ und die Tite
 > Two separate white wall rocker light switches side by side, the left one pressed at the top, the right one pressed at the bottom, connected by a thin grey cable, seen from the front, no symbols on them
 
 
+## Runde 37 · neuronales-netz
+
+**Regeln der Runde:** Ablage siehe oben, Größe genau 384 × 384, noch bei 60 px Kantenlänge erkennbar. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Paare direkt nacheinander erzeugen: 3 und 4 (Kekse), 5 und 6 (Socken), 7 und 8 (Wiese und Wasser). Nr. 1 und 2 nicht neu erzeugen, sondern die fertigen Tomaten aus Runde 36 (Nr. 7 und 8) ein zweites Mal ablegen.
+
+### 37-1 · `neuronales-netz/tomate-reif.webp` · 384 × 384 · transparent · Priorität hoch
+> Use the finished picture from round 36 no. 7 (ripe red tomato); do not generate a new one
+
+### 37-2 · `neuronales-netz/tomate-gruen.webp` · 384 × 384 · transparent · Priorität hoch
+> Use the finished picture from round 36 no. 8 (unripe green tomato); do not generate a new one
+
+### 37-3 · `neuronales-netz/keks.webp` · 384 × 384 · transparent · Priorität hoch
+> A single perfectly baked round golden-brown chocolate chip cookie, seen from the front at a slightly raised angle
+
+### 37-4 · `neuronales-netz/keks-verbrannt.webp` · 384 × 384 · transparent · Priorität hoch
+> A single badly burnt round chocolate chip cookie, almost black with cracked surface, same shape, same size and same camera angle as a normal cookie
+
+### 37-5 · `neuronales-netz/socken-gleich.webp` · 384 × 384 · transparent · Priorität hoch
+> Two identical dark blue knitted socks lying side by side, both toes pointing to the right, seen from above
+
+### 37-6 · `neuronales-netz/socken-verschieden.webp` · 384 × 384 · transparent · Priorität hoch
+> One dark blue knitted sock and one cream-white knitted sock lying side by side, both toes pointing to the right, seen from above
+
+### 37-7 · `neuronales-netz/wiese.webp` · 384 × 384 · transparent · Priorität mittel
+> A square cut-out block of lush green meadow with grass and a few small white daisies, thin layer of soil visible at the front edge, seen at a slightly raised angle
+
+### 37-8 · `neuronales-netz/wasser.webp` · 384 × 384 · transparent · Priorität mittel
+> A square cut-out block of clear blue river water with gentle ripples on the surface, same block shape and same camera angle as a square block of meadow
+
+### 37-9 · `neuronales-netz/mischpult.webp` · 384 × 384 · transparent · Priorität hoch
+> A small black audio mixing desk with several rows of round knobs and sliding faders in different positions, seen from the front at a raised angle, no symbols or scales on it
+
+### 37-10 · `neuronales-netz/tal-mit-kugel.webp` · 384 × 384 · transparent · Priorität hoch
+> A smooth wooden toy track seen exactly from the side with two valleys, the right valley clearly deeper than the left one, one orange marble resting high on the left slope
+
+### 37-11 · `neuronales-netz/vokabelheft.webp` · 384 × 384 · transparent · Priorität hoch
+> An open school exercise book lying flat with a vertical line in the middle of each page and neat unreadable wavy pencil scribbles in two columns, a yellow pencil beside it, seen from a raised angle
+
+### 37-12 · `neuronales-netz/zahnraeder.webp` · 384 × 384 · transparent · Priorität mittel
+> Three interlocking metal gears of different sizes, one brass, one steel, one copper, seen from the front
+
+### 37-13 · `neuronales-netz/wanderstiefel.webp` · 384 × 384 · transparent · Priorität mittel
+> A pair of sturdy brown leather hiking boots with red laces standing side by side, seen from the front at a slight angle, no logo
+
+
 ## Titelbilder (1280 × 720, deckend)
 
 Für jedes Bild diesen Stil verwenden und nur `<MOTIV>` ersetzen:
@@ -575,3 +619,4 @@ Für jedes Bild diesen Stil verwenden und nur `<MOTIV>` ersetzen:
 | 34 | `incoming/vorschau/von-neumann-rechner.webp` | an open computer case in soft focus in the background, in front a large green circuit board with one square processor chip in the centre, glowing blue and orange copper lines run from it to a row of blank memory modules, small light dots travel along the lines |
 | 35 | `incoming/vorschau/entscheidungsbaum.webp` | a light wooden board seen from the front with a branching tree of thin glowing blue lines that splits twice, blank rounded wooden tiles sit at the forks, a small photorealistic dog, a sparrow and a goldfish stand at the three ends of the branches |
 | 36 | `incoming/vorschau/kuenstliches-neuron.webp` | three small light switches on the left, each connected by a glowing cable of different thickness to one large translucent glass sphere in the middle, a single bright cable leads from the sphere to a shining light bulb on the right |
+| 37 | `incoming/vorschau/neuronales-netz.webp` | two small glass spheres on the left, four larger translucent glass spheres in a column in the middle and one shining glass sphere on the right, all neighbouring columns connected by glowing cables of different thickness |

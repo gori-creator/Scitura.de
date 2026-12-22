@@ -10,6 +10,7 @@ import {
   netName,
   NETS_OVER,
   nextStop,
+  pickNeuron,
   RATES,
   showcase,
   sizesOf,
@@ -215,11 +216,7 @@ export default defineSimulation({
       const n1 = Number(p.n1);
       return { set: setOf(String(p.ds)), n1, n2: n1 ? Number(p.n2) : 0, kind: String(p.ak) as HiddenKind, rate, seed: Number(p.sd) };
     };
-    const chosen = (net: Network): readonly [number, number] => {
-      const [k = 0, j = 0] = String(p.sel).split('.').map(Number);
-      const layer = Math.min(net.w.length - 1, Number.isInteger(k) ? k : 0);
-      return [layer, Math.min(net.w[layer]!.length - 1, Number.isInteger(j) ? j : 0)];
-    };
+    const chosen = (net: Network) => pickNeuron(String(p.sel), net);
     const forwardState = (): ForwardState => {
       const trained = p.vt === 'fertig';
       const net = trainTo(courseOf(config(1)), trained ? READY : 0);

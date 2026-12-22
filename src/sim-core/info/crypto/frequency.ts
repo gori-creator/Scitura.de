@@ -30,10 +30,10 @@ export function letterCounts(text: string): number[] {
 }
 
 /** Häufigster Buchstabe (bei Gleichstand der erste im Alphabet) oder `null`. */
-export function mostFrequent(text: string): { letter: string; count: number } | null {
+export function mostFrequent(text: string): { letter: string; count: number; tie: boolean } | null {
   const n = letterCounts(text);
   const count = Math.max(...n);
-  return count ? { letter: ALPHABET[n.indexOf(count)]!, count } : null;
+  return count ? { letter: ALPHABET[n.indexOf(count)]!, count, tie: n.indexOf(count) !== n.lastIndexOf(count) } : null;
 }
 
 /**

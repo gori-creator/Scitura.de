@@ -18,10 +18,14 @@ import {
   equals,
   isBuiltin,
   isNumeric,
+  MAX_NEST,
+  MAX_NESTED_ITEMS,
+  nestingOk,
   numOf,
   PyFloat,
   PyList,
   PyRange,
+  repr,
   str,
   truthy,
   typeKey,
@@ -343,6 +347,7 @@ export class Interpreter {
     const i = this.indexOf(obj.items.length, idx, line, '@theList');
     const old = obj.items[i]!;
     obj.items[i] = value;
+    if (value instanceof PyList) this.checkNesting(obj, line);
     this.emit({ k: 'setitem', line, list: obj, index: i, old, value });
   }
 
@@ -371,7 +376,7 @@ export class Interpreter {
         return this.lookup(e.id, e.line);
       case 'list': {
         if (e.items.length > this.maxList) throw err('listTooLong', e.line, { max: this.maxList }, 'limit');
-        return new PyList(e.items.map((x) => this.eval(x)));
+        return this.checkNesting(new PyList(e.items.map((x) => this.eval(x))), e.line);
       }
       case 'unary': {
         const a = this.eval(e.a);
@@ -525,6 +530,7 @@ export class Interpreter {
           arity(1, 1);
           if (list.items.length >= this.maxList) throw err('listTooLong', line, { max: this.maxList }, 'limit');
           list.items.push(args[0]!);
+          if (args[0] instanceof PyList) this.checkNesting(list, line);
           return null;
         case 'pop': {
           arity(0, 1);
@@ -541,17 +547,18 @@ export class Interpreter {
           let i = numOf(idx);
           if (i < 0) i = Math.max(0, i + n);
           list.items.splice(Math.min(i, n), 0, args[1]!);
+          if (args[1] instanceof PyList) this.checkNesting(list, line);
           return null;
         }
         case 'index': {
           arity(1, 1);
-          const i = list.items.findIndex((x) => equals(x, args[0]!));
-          if (i < 0) throw err('badConvert', line, { a: '@value', b: '@int' });
+          const i = list.items.findIndex((x) => this.same(x, args[0]!, line));
+          if (i < 0) throw err('notInList', line, { a: repr(args[0]!) });
           return i;
         }
         case 'count':
           arity(1, 1);
-          return list.items.filter((x) => equals(x, args[0]!)).length;
+          return list.items.filter((x) => this.same(x, args[0]!, line)).length;
       }
     }
     if (typeof m.obj === 'string') {
@@ -580,7 +587,7 @@ export class Interpreter {
           if (x.items.length * k > this.maxList) throw err('listTooLong', line, { max: this.maxList }, 'limit');
           const items: Value[] = [];
           for (let i = 0; i < k; i++) items.push(...x.items);
-          return new PyList(items);
+          return this.checkNesting(new PyList(items), line);
         }
         return undefined;
       };
@@ -638,13 +645,13 @@ export class Interpreter {
   compare(op: string, a: Value, b: Value, line: number): boolean {
     switch (op) {
       case '==':
-        return equals(a, b);
+        return this.same(a, b, line);
       case '!=':
-        return !equals(a, b);
+        return !this.same(a, b, line);
       case 'in':
       case 'not in': {
         let found: boolean;
-        if (b instanceof PyList) found = b.items.some((x) => equals(x, a));
+        if (b instanceof PyList) found = b.items.some((x) => this.same(x, a, line));
         else if (b instanceof PyRange) {
           const x = isNumeric(a) ? numOf(a) : NaN;
           const k = (x - b.start) / b.step;
@@ -678,7 +685,7 @@ export class Interpreter {
       for (let i = 0; i < Math.min(a.items.length, b.items.length); i++) {
         const x = a.items[i]!;
         const y = b.items[i]!;
-        if (!equals(x, y)) return this.order(x, y, line);
+        if (!this.same(x, y, line)) return this.order(x, y, line);
       }
       return Math.sign(a.items.length - b.items.length);
     }
@@ -692,12 +699,25 @@ export class Interpreter {
 
   checkList(l: PyList, line: number): PyList {
     if (l.items.length > this.maxList) throw err('listTooLong', line, { max: this.maxList }, 'limit');
+    return this.checkNesting(l, line);
+  }
+
+  /** Listen in Listen begrenzen: Tiefe und Gesamtzahl, sonst wächst eine Liste in wenigen Schritten ins Unermessliche. */
+  checkNesting(l: PyList, line: number): PyList {
+    if (!nestingOk(l)) throw err('nestLimit', line, { max: MAX_NEST, n: MAX_NESTED_ITEMS }, 'limit');
     return l;
+  }
+
+  /** Gleichheit; auch hier gelten die Grenzen (innere Listen können nachträglich gewachsen sein). */
+  private same(a: Value, b: Value, line: number): boolean {
+    if (a instanceof PyList) this.checkNesting(a, line);
+    if (b instanceof PyList) this.checkNesting(b, line);
+    return equals(a, b);
   }
 
   /** Ausgabe einer Zeile (für `print`). */
   print(text: string, line: number): void {
-    if (this.output.length >= this.maxOutput) throw err('listTooLong', line, { max: this.maxOutput }, 'limit');
+    if (this.output.length >= this.maxOutput) throw err('outputLimit', line, { max: this.maxOutput }, 'limit');
     this.output.push(text);
     this.emit({ k: 'print', line, text });
   }

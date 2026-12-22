@@ -201,7 +201,7 @@ export const informatik: Subject = {
             id: 'suchen',
             status: 'ready',
             slug: L('lineare-binaere-suche', 'linear-binary-search'),
-            title: L('Lineare und binäre Suche', 'Linear and binary search'),
+            title: L('Linear Search und Binary Search', 'Linear Search and Binary Search'),
             summary: L(
               'Zahlen raten und Karten aufdecken, Linear Search und Binary Search Schritt für Schritt mit Programm verfolgen, Vergleiche bis zu einer Million Elementen messen und herausfinden, ab wann sich Sortieren lohnt. Mit Aufgaben.',
               'Guess numbers and turn over cards, follow Linear Search and Binary Search step by step with the program, measure comparisons for up to a million elements and find out when sorting pays off. With tasks.',

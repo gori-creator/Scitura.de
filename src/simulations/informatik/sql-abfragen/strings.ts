@@ -82,6 +82,7 @@ export const STRINGS = {
     e_type: 'Bei „{f}“ passen Zahl und Text nicht zusammen.',
     e_group: '„{f}“ ist je Gruppe nicht eindeutig. Nimm es in GROUP BY auf oder benutze COUNT, SUM, AVG, MIN oder MAX.',
     e_aggregate: '{f} geht hier nicht: Die Gruppen gibt es noch nicht. Benutze HAVING.',
+    e_unsupported: '{f} gibt es in SQL, aber nicht in dieser Simulation. Tabellen verbindest du hier mit JOIN … ON, Bereiche prüfst du mit >= und <=.',
     e_readonly: '{f} würde die Daten ändern. Hier wird nur gelesen, mit SELECT.',
 
     jTitle: 'Verbund: Was passt zusammen?',
@@ -230,6 +231,7 @@ export const STRINGS = {
     e_type: 'At “{f}” a number and a text do not go together.',
     e_group: '“{f}” is not unique within a group. Add it to GROUP BY or use COUNT, SUM, AVG, MIN or MAX.',
     e_aggregate: '{f} does not work here: the groups do not exist yet. Use HAVING.',
+    e_unsupported: '{f} exists in SQL but not in this simulation. Join tables here with JOIN … ON, check ranges with >= and <=.',
     e_readonly: '{f} would change the data. Here you only read, with SELECT.',
 
     jTitle: 'Join: what belongs together?',

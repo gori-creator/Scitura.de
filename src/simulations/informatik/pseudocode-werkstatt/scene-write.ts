@@ -122,7 +122,10 @@ export function drawOutput(v: View, r: Rect, output: readonly string[], call: st
   const lh = 19;
   const resultH = call ? lh + 4 : 0;
   const room = Math.max(1, Math.floor((r.h - 26 - resultH - 4) / lh));
-  const lines = output.length ? output.slice(-room) : [];
+  // Lange Zeilen umbrechen, damit nichts abgeschnitten ist
+  const perLine = Math.max(8, Math.floor((r.w - 20) / measure(v, '0', 14, 400, true)));
+  const wrapped = output.slice(-room).flatMap((ln) => Array.from({ length: Math.max(1, Math.ceil(ln.length / perLine)) }, (_, i) => ln.slice(i * perLine, (i + 1) * perLine)));
+  const lines = wrapped.slice(-room);
   let y = r.y + 26;
   if (output.length > room) text(v, v.tr('outMore', { n: output.length - room }), r.x + r.w - 10, r.y + 17, { size: 12, color: v.th.muted, align: 'right' });
   if (!lines.length) text(v, v.tr('outNone'), r.x + 10, y + 13, { size: 12.5, color: v.th.muted });

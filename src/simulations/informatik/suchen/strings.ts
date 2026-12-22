@@ -1,5 +1,5 @@
 /**
- * Texte der Simulation „Lineare und binäre Suche“ (Deutsch ist Referenz,
+ * Texte der Simulation „Linear Search und Binary Search“ (Deutsch ist Referenz,
  * Englisch hat dieselben Schlüssel und Platzhalter).
  */
 export const STRINGS = {

@@ -72,7 +72,7 @@ function drawPicture(env: Env, key: ImageKey, x: number, y: number, w: number, h
     const iw = img.naturalWidth * s;
     const ih = img.naturalHeight * s;
     g.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
-  } else if (key !== 'lochstreifen') {
+  } else {
     const s = Math.min(w / 160, h / 120);
     g.translate(x + (w - 160 * s) / 2, y + (h - 120 * s) / 2);
     g.scale(s, s);
@@ -145,7 +145,21 @@ function line(env: Env, x1: number, y1: number, x2: number, y2: number): void {
 const soft = (env: Env, i: number, a = 0.4): string => withAlpha(env.theme.series[i]!, a);
 const grey = (env: Env): string => withAlpha(env.theme.text, 0.14);
 
-const DRAWINGS: Record<Exclude<ImageKey, 'lochstreifen'>, (env: Env) => void> = {
+const DRAWINGS: Record<ImageKey, (env: Env) => void> = {
+  // Papierstreifen: fünf Lochspuren und die kleine Führungsspur
+  lochstreifen: ({ g, theme }) => {
+    g.fillStyle = withAlpha(theme.series[1]!, 0.2);
+    g.fillRect(-40, 34, 240, 52);
+    g.strokeRect(-40, 34, 240, 52);
+    g.fillStyle = withAlpha(theme.text, 0.65);
+    for (let c = 0; c < 22; c++)
+      for (let k = 0; k < 6; k++) {
+        if (k !== 3 && (c * 7 + k * 5) % 3 === 0) continue;
+        g.beginPath();
+        g.arc(-29 + c * 10.4, 41 + k * 7.6, k === 3 ? 1.2 : 2.4, 0, Math.PI * 2);
+        g.fill();
+      }
+  },
   // Kippschalter: Rahmen und Wippe
   schalter: (env) => {
     box(env, 35, 10, 90, 100, 10, grey(env));

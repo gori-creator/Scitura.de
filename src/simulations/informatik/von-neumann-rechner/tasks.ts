@@ -286,7 +286,7 @@ export function makeTask(n: number): AsmTask {
           model: 'IN / STORE 20 / ADD 20 / ADD 20 / OUT / HALT',
           f: (x) => [3 * x],
           inputs: [4, 0, 15],
-          why: txt('Mal nehmen kann der Rechner nicht, aber mehrmals addieren.', 'The computer cannot multiply, but it can add several times.'),
+          why: txt('Malnehmen kann der Rechner nicht, aber mehrmals addieren.', 'The computer cannot multiply, but it can add several times.'),
         },
       ];
       const g = pick(goals);

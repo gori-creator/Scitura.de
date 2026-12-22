@@ -73,7 +73,7 @@ export interface Query {
   limit: number | null;
 }
 
-export type SqlErrorCode = 'empty' | 'char' | 'quote' | 'expect' | 'extra' | 'table' | 'column' | 'ambiguous' | 'duplicate' | 'type' | 'group' | 'aggregate' | 'readonly';
+export type SqlErrorCode = 'empty' | 'char' | 'quote' | 'expect' | 'extra' | 'table' | 'column' | 'ambiguous' | 'duplicate' | 'type' | 'group' | 'aggregate' | 'readonly' | 'unsupported';
 
 export interface SqlError {
   code: SqlErrorCode;

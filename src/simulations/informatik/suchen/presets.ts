@@ -1,4 +1,4 @@
-/** Beispiele der Simulation „Lineare und binäre Suche“. */
+/** Beispiele der Simulation „Linear Search und Binary Search“. */
 const L = (de: string, en: string) => ({ de, en });
 /** Werte eines Beispiels mit genauen Typen (Auswahlwerte bleiben Literale). */
 const val = <const T>(values: T): T => values;
