@@ -4844,6 +4844,27 @@ Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`. Ablage `src/assets/sims/l
 | `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
 | `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
 
+### Feld und verkettete Liste (listen)
+
+Steckbrief: `docs/informatik/steckbriefe/listen.md`. Ablage `src/assets/sims/listen/`. 6 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 46 Nr. 1–8); Titelbild Runde 46 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 46.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `buecherregal` | `src/assets/sims/listen/buecherregal.webp` (aus `insertion-sort/buecherregal.webp`) | 384 × 384 | Einfügen im Feld; Üben | gezeichnetes Motiv |
+| `perlenkette` | `src/assets/sims/listen/perlenkette.webp` (aus `pseudocode-werkstatt/perlenkette.webp`) | 384 × 384 | Zeiger umhängen (ersten Knoten löschen); Üben | gezeichnetes Motiv |
+| `schatztruhe` | `src/assets/sims/listen/schatztruhe.webp` (aus `suchen/schatztruhe.webp`) | 384 × 384 | Vergleich (Wert suchen); Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/listen/karteikasten.webp` (aus `suchen/karteikasten.webp`) | 384 × 384 | Vergleich (ersten Wert löschen); Üben | gezeichnetes Motiv |
+| `lagerregal` | `src/assets/sims/listen/paketlager.webp` (aus `suchen/paketlager.webp`) | 384 × 384 | Vergleich (hinten anfügen); Üben | gezeichnetes Motiv |
+| `speicherriegel` | `src/assets/sims/listen/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 384 × 384 | Im Speicher (Feld); Üben | gezeichnetes Motiv |
+| `tablettenbox` | `src/assets/sims/listen/tablettenbox.webp` | 384 × 384 | Feld durchlaufen (Summe); Üben | sieben gezeichnete Fächer mit Tabletten |
+| `kinoreihe` | `src/assets/sims/listen/kinoreihe.webp` | 384 × 384 | Feld durchlaufen (Minimum); Üben | fünf gezeichnete Kinosessel nebeneinander |
+| `parkplaetze` | `src/assets/sims/listen/parkplaetze.webp` | 384 × 384 | Feld durchlaufen (Linear Search); Üben | gezeichnete Parkplätze mit drei Autos und einer Lücke |
+| `karabiner` | `src/assets/sims/listen/karabiner.webp` | 384 × 384 | Zeiger umhängen (Knoten einfügen); Üben | gezeichneter Karabinerhaken |
+| `gueterzug` | `src/assets/sims/listen/gueterzug.webp` | 384 × 384 | Zeiger umhängen (Knoten vorn einfügen); Üben | drei gezeichnete Wagen auf Schienen |
+| `kettenglieder` | `src/assets/sims/listen/kettenglieder.webp` | 384 × 384 | Zeiger umhängen (Knoten löschen); Üben | vier gezeichnete Kettenglieder |
+| `schnitzeljagd` | `src/assets/sims/listen/schnitzeljagd.webp` | 384 × 384 | Im Speicher (verkettete Liste); Üben | gezeichneter Zettel mit Pfeil und eine Spur |
+| `playlist` | `src/assets/sims/listen/playlist.webp` | 384 × 384 | Vergleich (Wert mit Index lesen); Üben | gezeichnetes Handy mit fünf Listenzeilen |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

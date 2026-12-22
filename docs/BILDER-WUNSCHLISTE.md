@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 46 · Informatik: Bilder für `listen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–45 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r46-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Felder, Knoten, Zeiger, Speicherbild und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Sechs Fotos sind schon da und übernommen. Schließfächer, Briefkästen, Wegweiser und Dominosteine sind schon für andere Simulationen bestellt (`schliessfaecher.webp` für `von-neumann-rechner`, `briefkaesten.webp` für `internet-weg`, `wegweiser.webp` für `routing`, `dominosteine.webp` für `rekursion`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/listen/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/listen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tablettenbox.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 2 | `kinoreihe.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 3 | `parkplaetze.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 4 | `karabiner.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 5 | `gueterzug.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 6 | `kettenglieder.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 7 | `schnitzeljagd.webp` | 384 × 384 | transparent | listen | hoch | offen |
+| 8 | `playlist.webp` | 384 × 384 | transparent | listen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Feld durchlaufen (Summe); Üben | ca. 350 × 172 / ca. 290 × 175 | sieben gezeichnete Fächer mit Tabletten | Ein Fach je Tag: Plätze in fester Reihenfolge. |
+| 2 | Feld durchlaufen (Minimum); Üben | ca. 350 × 172 / ca. 290 × 175 | fünf gezeichnete Kinosessel nebeneinander | Eine Reihe gleicher Plätze, die man abgeht. |
+| 3 | Feld durchlaufen (Linear Search); Üben | ca. 350 × 172 / ca. 290 × 175 | gezeichnete Parkplätze mit drei Autos und einer Lücke | Ohne Ordnung hilft nur: der Reihe nach ansehen. |
+| 4 | Zeiger umhängen (Knoten einfügen); Üben | ca. 248 × 150 / ca. 290 × 50 | gezeichneter Karabinerhaken | Einhängen, ohne den Rest loszulassen: So wirkt ein neuer Zeiger. |
+| 5 | Zeiger umhängen (Knoten vorn einfügen); Üben | ca. 248 × 150 / ca. 290 × 50 | drei gezeichnete Wagen auf Schienen | Ein neuer Wagen wird vorn angekuppelt, die anderen bleiben stehen. |
+| 6 | Zeiger umhängen (Knoten löschen); Üben | ca. 248 × 150 / ca. 290 × 50 | vier gezeichnete Kettenglieder | Jedes Glied hält nur das nächste: verkettete Liste. |
+| 7 | Im Speicher (verkettete Liste); Üben | ca. 296 × 185 / ca. 290 × 50 | gezeichneter Zettel mit Pfeil und eine Spur | Jeder Hinweis nennt nur den nächsten Ort: So arbeiten Zeiger. |
+| 8 | Vergleich (Wert mit Index lesen); Üben | ca. 130 × 208 / – | gezeichnetes Handy mit fünf Listenzeilen | Direkt zu einem Titel springen oder alle davor durchgehen. |
+
+### Prompts
+
+1. > A long weekly pill organizer box with seven compartments side by side in one row, transparent lids closed, a few small coloured pills in each compartment, blank lids without any letters, seen from slightly above
+2. > A row of five empty red velvet cinema seats side by side, folded up, front view
+3. > Four parking spaces side by side with white lines on a piece of grey asphalt, a small blue, a red and a yellow model car parked in three of them, one space empty, seen from above at an angle
+4. > One orange aluminium climbing carabiner with its gate slightly open, hooked into a steel chain link on each side
+5. > A wooden toy freight train of four coupled open wagons in blue, red, green and yellow on a short piece of wooden track, side view
+6. > Five large shiny steel chain links joined in a straight horizontal row, seen from slightly above
+7. > A treasure hunt trail: a rolled-out piece of old paper with one drawn arrow pointing to the right, beside it a line of small red and blue wooden markers leading to a small wooden box
+8. > A modern smartphone standing upright, screen showing a simple music playlist of six rows, each row with one coloured square and a plain grey bar, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `listen` | a blue wooden shelf with six equal compartments in one row holding one coloured ball each, in front of it on a light table five coloured wooden blocks scattered apart and connected one after the other by a red string | offen |
+
 ## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.
