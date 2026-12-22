@@ -11,7 +11,7 @@
  * - `blocks`: Block-Editor (Palette, Ziehen, Einfügemarke, Felder, Tastatur)
  * - `circuit`: Schaltnetze (Auswertung, Wahrheitstafel, KV-Diagramm, Symbole, Schaltungs-Editor)
  * - `automaton`: endliche Automaten (Ausführen, Vergleich, kleinste Zustandszahl, Zustandsdiagramm, Editor)
- * - `crypto`: klassische Verschlüsselung (Text vorbereiten, Caesar, Substitution, Häufigkeiten, Chiffrierscheibe)
+ * - `crypto`: klassische Verschlüsselung (Text vorbereiten, Caesar, Substitution, Häufigkeiten, Chiffrierscheibe), Rechnen mit Resten und kleine Schlüsselpaare
  */
 export * from './steps';
 export * from './bits';
