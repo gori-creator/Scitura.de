@@ -1,5 +1,6 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import type { Lang, View } from './common';
+import { fill } from '../../../sim-core/info';
 import { CAPACITY, MIN_N, parseOwn, playShift, PROGRAMS, runField, shiftsNeeded, values, type FieldRun, type ProgramId, type ProgramInput, type ShiftOp, type ShiftTask } from './field';
 import { addressOf, addsNode, codeIn, costOf, JOBS, lastV, LINK_OPS, MAX_MOVES, memoryOf, MOVES, playLink, SOLUTION, type JobId, type LinkOp, type LinkTask, type Winner } from './linked';
 import { PRESETS } from './presets';
@@ -173,7 +174,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -190,14 +191,15 @@ export default defineSimulation({
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
     const fieldState = (): FieldState => {
-      const list = parseOwn(String(p.fe)) ?? values(Number(p.fn), whole(p.fz, 1));
+      const own = parseOwn(String(p.fe));
+      const list = own ?? values(Number(p.fn), whole(p.fz, 1));
       const input: ProgramInput = { id: p.fp as ProgramId, list, i: Number(p.fi), w: Number(p.fw) };
       const key = JSON.stringify(input);
       if (key !== runKey) {
         runKey = key;
         run = runField(input);
       }
-      return { input, run, step: Math.min(whole(p.fs, 0), run.steps.length - 1), hidden: veiled() };
+      return { input, run, step: Math.min(whole(p.fs, 0), run.steps.length - 1), hidden: veiled(), badOwn: !own && String(p.fe).trim() !== '' };
     };
     const shiftTask = (): ShiftTask => {
       const seed = whole(p.sz, 1);

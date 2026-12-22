@@ -6,12 +6,7 @@ description: "Feld (Array) und verkettete Liste verstehen: Index ab 0, Schleifen
 
 In einer Schule stehen Schließfächer in einer langen Reihe. Jedes hat eine Nummer. Du kennst die Nummer 17? Dann gehst du direkt hin. Bei einer Schnitzeljagd ist es anders. Jeder Zettel sagt nur, wo der nächste liegt. Den fünften Zettel findest du erst nach den ersten vier.
 
-So unterscheiden sich zwei Arten, viele Werte zu speichern:
-
-- das **Feld** (auch **Reihung** oder **Array**), wie die Schließfächer,
-- die **verkettete Liste**, wie die Schnitzeljagd.
-
-Die Programme in der Simulation sind in einer Sprache geschrieben, die Python ähnelt.
+So unterscheiden sich zwei Arten, viele Werte zu speichern: das **Feld** (auch **Reihung** oder **Array**) wie die Schließfächer und die **verkettete Liste** wie die Schnitzeljagd. Die Programme in der Simulation sind in einer Sprache geschrieben, die Python ähnelt.
 
 ## Das Feld und sein Index
 
@@ -25,15 +20,7 @@ Dieses Feld heißt `f` und hat n = 6 Werte. `f[0]` ist 31. `f[2]` ist 42. Der le
 
 ### Lesen und Schreiben
 
-**Lesen** holt einen Wert, das Feld bleibt gleich. **Schreiben** ersetzt einen Wert, der alte ist weg.
-
-```
-f = [31, 18, 42, 9, 27, 14]
-x = f[2]      # lesen: x wird 42
-f[2] = 50     # schreiben: an Index 2 steht jetzt 50
-```
-
-Beides geht in einem Schritt, egal wie lang das Feld ist. Gib dem Rechner den Index, er findet den Platz sofort.
+**Lesen** holt einen Wert, das Feld bleibt gleich: Nach `x = f[2]` ist x = 42. **Schreiben** ersetzt einen Wert, der alte ist weg: Nach `f[2] = 50` steht an Index 2 die 50. Beides geht in einem Schritt, egal wie lang das Feld ist. Gib dem Rechner den Index, er findet den Platz sofort.
 
 `f[6]` gibt es hier nicht. Das Programm bricht mit einer Fehlermeldung ab.
 
@@ -170,10 +157,7 @@ Der erste Wert hinter der Lücke rückt zuerst. Aus 88, 94, 24, 51, 60, 66 wird 
 
 ## Die verkettete Liste
 
-Eine verkettete Liste besteht aus **Knoten**. Jeder Knoten hat zwei Teile:
-
-- einen **Wert**,
-- einen **Zeiger** auf den nächsten Knoten.
+Eine verkettete Liste besteht aus **Knoten**. Jeder Knoten hat zwei Teile: einen **Wert** und einen **Zeiger** auf den nächsten Knoten.
 
 Der Zeiger `start` führt zum ersten Knoten. Der letzte Knoten zeigt auf `None`. Das heißt: Hier ist Schluss.
 
@@ -352,11 +336,7 @@ Feld: 500 Verschiebungen und 1 Schreiben, also **501**. Liste: `start` lesen, 49
 
 ## Grenzen des Modells
 
-- Echte Speicheradressen sind größer. Zeiger sind meist 8 Byte groß.
-- Die Größen 4 Byte und 8 Byte sind Annahmen, die Adressen sind erfunden.
-- Doppelt verkettete Listen und ein Zeiger auf das letzte Element werden nur erwähnt.
-- Echte Rechner haben einen schnellen Zwischenspeicher. Er bevorzugt Felder zusätzlich.
-- Die Schrittzahl im Vergleich zählt Grundschritte, keine Zeit.
+Echte Speicheradressen sind größer, und Zeiger sind meist 8 Byte groß. Die Größen 4 und 8 Byte sind hier Annahmen, die Adressen sind erfunden. Doppelt verkettete Listen und ein Zeiger auf das letzte Element werden nur erwähnt. Echte Rechner haben einen schnellen Zwischenspeicher, der Felder zusätzlich bevorzugt. Der Vergleich zählt Grundschritte, keine Zeit.
 
 ## Für Lehrkräfte
 
@@ -364,10 +344,6 @@ Feld: 500 Verschiebungen und 1 Schreiben, also **501**. Liste: `start` lesen, 49
 
 **Differenzierung:** Lernende mit wenig Vorwissen arbeiten mit Lesen, Summe und Minimum. Sie legen Karten in eine Reihe. Schnelle Gruppen begründen die Formeln n − p und n − 1 − p oder schreiben eigene Programme, etwa den Index des Minimums.
 
-**Hinweise:**
-
-- Lassen Sie vor jedem Schritt voraussagen, etwa die Zahl der Verschiebungen oder die Ausgabe.
-- Die Fehlvorstellungen aus der Tabelle oben lohnen ein kurzes Gespräch. Provozieren Sie die Fehler bewusst, zum Beispiel die falsche Zeigerreihenfolge.
-- Trennen Sie die abstrakte Liste von der Listenart in Python oder Java. Sonst wird „Liste“ mit „verkettet“ gleichgesetzt.
+**Hinweise:** Lassen Sie vor jedem Schritt voraussagen, etwa die Zahl der Verschiebungen oder die Ausgabe. Die Fehlvorstellungen aus der Tabelle lohnen ein kurzes Gespräch. Provozieren Sie die Fehler bewusst, zum Beispiel die falsche Zeigerreihenfolge. Trennen Sie die allgemeine Liste von der Listenart in Python oder Java. Sonst wird „Liste“ mit „verkettet“ gleichgesetzt.
 
 **Merksatz:** Im Feld rechnest du die Adresse aus. In der Liste folgst du Zeigern.

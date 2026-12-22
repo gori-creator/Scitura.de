@@ -12,12 +12,16 @@ export interface FieldState {
   /** Gezeigter Schritt. */
   step: number;
   hidden: boolean;
+  /** Eigene Zahlen eingegeben, aber nicht lesbar. */
+  badOwn?: boolean;
 }
 const TILE: Record<ProgramId, ImageKey> = { lesen: 'schliessfaecher', schreiben: 'briefkaesten', summe: 'tablettenbox', minimum: 'kinoreihe', suche: 'parkplaetze' };
 
 /** Satz zum Schritt. */
+/** Hinweis zum Schritt; unbrauchbare eigene Zahlen werden zuerst gemeldet. */
 export function fieldMessage(v: Tv, s: FieldState): Message {
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
+  if (s.badOwn) return { text: v.tr('ownBad'), tone: 'no' };
   const { id, i: want, w } = s.input;
   const st = s.run.steps[s.step]!;
   const vars = Object.fromEntries(st.vars);

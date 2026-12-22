@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runSource } from '../src/sim-core/info';
+import { fill, runSource } from '../src/sim-core/info';
 import def from '../src/simulations/informatik/listen';
 import { canShift, CAPACITY, parseOwn, playShift, PROGRAMS, runField, shiftsNeeded, shiftSource, solveShift, sourceOf, values, type ShiftOp, type ShiftTask } from '../src/simulations/informatik/listen/field';
 import { addressOf, costOf, goalOf, GROWS, JOBS, lastV, LINK_OPS, listOf, MEM_COLS, MEM_ROWS, memoryOf, MOVES, NONE, playLink, SOLUTION, walk, winnerOf, type LinkTask } from '../src/simulations/informatik/listen/linked';
@@ -19,7 +19,7 @@ const view = (lang: 'de' | 'en') =>
     tr: (key: string, vars: Record<string, string | number> = {}) => {
       const s = (STRINGS[lang] as Record<string, string>)[key];
       if (s === undefined) throw new Error(`Text fehlt: ${key}`);
-      return s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+      return fill(s, vars);
     },
     fmt: { num: (x: number, d = 0) => formatNumber(x, lang, { maximumFractionDigits: d } as never) },
   }) as never;
@@ -366,5 +366,21 @@ describe('Einbindung', () => {
     expect(def.presets!.length).toBeGreaterThanOrEqual(6);
     expect(Object.keys(STRINGS.en)).toEqual(Object.keys(STRINGS.de));
     for (const key of Object.keys(STRINGS.de) as (keyof typeof STRINGS.de)[]) expect((STRINGS.en[key].match(/\{\w+\}/g) ?? []).sort()).toEqual((STRINGS.de[key].match(/\{\w+\}/g) ?? []).sort());
+  });
+});
+
+describe('Lernmaterial und eigene Zahlen', () => {
+  it('Aufgabe zur Adresse: Anfang 1148, f[6] bei 1172', () => {
+    const m = memoryOf(values(8, 1), 1);
+    expect([addressOf(m.field), addressOf(m.field + 6)]).toEqual([1148, 1172]);
+  });
+  it('meldet unbrauchbare eigene Zahlen', () => {
+    for (const raw of ['7', '3.5 4', '-1 2', '100 2', '1 2 3 4 5 6 7 8 9 10 11']) expect(parseOwn(raw)).toBeNull();
+    const input = { id: 'summe' as const, list: [4, 7], i: 0, w: 0 };
+    for (const lang of LANGS) {
+      const m = fieldMessage(view(lang), { input, run: runField(input), step: 0, hidden: false, badOwn: true });
+      expect(m.tone).toBe('no');
+      expect(clean(m.text)).toMatch(/99/);
+    }
   });
 });

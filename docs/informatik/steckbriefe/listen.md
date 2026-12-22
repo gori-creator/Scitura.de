@@ -37,8 +37,8 @@ Klassenstufen: 9–13 · Länder: BY Inf10 2, Inf11 1s, Inf12 2; BW 8.2, 9.2, BF
 - `schieben` – **Einfügen im Feld:** einfügen oder löschen; selbst den nächsten Wert zum Verschieben antippen.
 - `zeiger` – **Zeiger umhängen:** Knoten einfügen oder löschen; die Schritte selbst in die richtige Reihenfolge bringen, falsche Reihenfolge verliert den Rest.
 - `speicher` – **Im Speicher:** Feld am Stück, Knoten verstreut; das i-te Element finden.
-- `vergleich` – **Vergleich:** Aufwand von fünf Aufgaben für Feld und Liste, n bis 1000; erst vorhersagen.
-- `ueben` – **Üben:** 10 Aufgabenarten auf zwei Niveaus.
+- `vergleich` – **Vergleich:** Aufwand von sieben Aufgaben für Feld und Liste, n bis 1000; erst vorhersagen.
+- `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus.
 
 ## Prüfwerte
 
