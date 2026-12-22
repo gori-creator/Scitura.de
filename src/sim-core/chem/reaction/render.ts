@@ -287,18 +287,19 @@ export function drawReaction(env: Paint, box: Rect, spec: ReactionSpec, state: R
     dots(g, px(e.position), e.kind === 'pair' ? 2 : 1, dot * 1.25, t, startAlpha * endAlpha);
   }
   if (state.transition !== undefined) {
-    const ps = atoms.map((a) => px(a));
+    const { charge, ids } = state.transition;
+    const ps = atoms.filter((a) => ids.includes(a.id)).map((a) => px(a));
     const l = Math.min(...ps.map((p) => p.x)) - 0.72 * u,
       h = Math.min(...ps.map((p) => p.y)) - 0.54 * u;
     // Das Doppelkreuz allein braucht weniger Platz als mit Ladungszeichen.
     // Auf schmalen Bühnen bleibt so auch das abgelöste Bromid in der Klammer.
-    const margin = state.transition ? 24 : 6;
+    const margin = charge ? 24 : 6;
     const end = Math.min(box.x + box.w - margin, Math.max(...ps.map((p) => p.x)) + 1.04 * u);
     g.globalAlpha *= state.bracketAlpha;
     drawTransitionBrackets(
       g,
       { x: l, y: h, w: end - l, h: Math.max(...ps.map((p) => p.y)) + 0.54 * u - h },
-      { theme: t, charge: state.transition },
+      { theme: t, charge },
     );
   }
   g.restore();

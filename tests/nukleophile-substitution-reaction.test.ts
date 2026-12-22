@@ -72,6 +72,22 @@ describe.each(REACTIONS)('Reaktionskern · %s', (r) => {
     expect(distance).toBeGreaterThan(0.6);
     expect(clearance).toBeGreaterThan(0);
   });
+  it('fasst in der Klammer nur die beteiligten Teilchen und nennt deren Ladung', () => {
+    for (const f of spec.frames) {
+      if (!f.transition) continue;
+      const { ids, charge } = f.transition;
+      const sum = ids.reduce((s, id) => s + (f.atoms[id]!.charge ?? 0), 0);
+      expect(charge).toBe(sum > 0 ? '+' : sum < 0 ? '−' : '');
+      // Keine Bindung führt aus der Klammer heraus.
+      for (const b of f.bonds) expect(ids.includes(b.a)).toBe(ids.includes(b.b));
+    }
+  });
+  if (r !== 'sn1')
+    it('lässt alle drei Gruppen sichtbar auf die andere Seite klappen', () => {
+      const x = (t: number) => ['R0', 'R1', 'R2'].map((id) => timeline.sample(t, { rotation: 0 }).atoms[id]!.x - timeline.sample(t, { rotation: 0 }).atoms.C!.x);
+      expect(Math.max(...x(0))).toBeLessThan(0);
+      expect(Math.min(...x(timeline.duration))).toBeGreaterThan(0);
+    });
   it('zeigt auch bei reduzierter Bewegung alle Untertitel ohne Verschiebung', () => {
     for (const c of spec.captions) {
       expect(timeline.subtitleAt(c.at + 0.8, true)).toEqual({ text: c.text, alpha: 1, shift: 0 });

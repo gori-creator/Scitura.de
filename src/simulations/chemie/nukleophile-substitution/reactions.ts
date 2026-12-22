@@ -116,9 +116,11 @@ export function substitution(r: Reaction): ReactionSpec {
       const p: Pose = { x: len * d.x, y: len * d.y, z: len * d.z };
       // Das Schrägbild fächert die vorderen und hinteren Gruppen auf.
       const side = i === 1 ? 1 : i === 2 ? -1 : 0;
-      const dx = u * (methyl ? 1.32 : 1.15) + side * (methyl ? 1.02 : 0.73);
-      const dy = i === 0 ? (methyl ? -1.35 : -1.18) : methyl ? 1.16 : 0.92;
-      const depth = side * 0.24;
+      // Bei H bleibt die Auffächerung kleiner als der Schirmversatz: So stehen im Tetraeder
+      // alle drei Gruppen auf einer Seite, und das Umklappen ist als solches zu sehen.
+      const dx = u * (methyl ? 1.32 : 1.15) + side * (methyl ? 1.02 : 0.36);
+      const dy = i === 0 ? (methyl ? -1.35 : -1.18) : methyl ? 1.16 : 0.95 + side * 0.28;
+      const depth = side * (methyl ? 0.24 : 0.05);
       p.diagram = { x: dx, y: dy, z: depth };
       if (methyl) {
         const [, x, y] = zig[[4, 2, 0][i]!]!;
@@ -142,7 +144,11 @@ export function substitution(r: Reaction): ReactionSpec {
       bond('C', id);
     }
     const f: Keyframe = { at, atoms: state, bonds, energy: energy === undefined ? undefined : energies[energy]!.energy };
-    if (energy !== undefined && energies[energy]!.kind === 'ts') f.transition = sn1 ? '' : '−';
+    if (energy !== undefined && energies[energy]!.kind === 'ts') {
+      // In die Klammer gehört nur, was am Übergangszustand beteiligt ist.
+      const outside = new Set([...(sn1 && lost === 1 ? ['Br'] : []), ...(sn1 && gained === 0 ? ['O', 'H', 'P'] : []), ...(sn1 && proton === 0 ? ['W', 'A', 'B'] : [])]);
+      f.transition = { charge: !sn1 ? '−' : lost === 1 ? '+' : '', ids: Object.keys(state).filter((id) => !outside.has(id)) };
+    }
     frames.push(f);
     return f;
   };

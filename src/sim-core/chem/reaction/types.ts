@@ -39,8 +39,8 @@ export interface Keyframe {
   bonds: ReactionBond[];
   /** Nur die Stützstellen des Profils brauchen eine Höhe. */
   energy?: number;
-  /** Gesamtladung in den Klammern des Übergangszustands. */
-  transition?: string;
+  /** Übergangszustand in Klammern: Gesamtladung und die beteiligten Atome (ohne Zuschauer). */
+  transition?: { charge: string; ids: string[] };
   /** Flüge aus dem vorigen Bild, ein Weg für die ganze Gruppe. */
   flights?: { ids: string[]; window: Interval; bend: number }[];
   /** Zeitfenster des Umbaus, darf über einen Übergangszustand hinausreichen. */
