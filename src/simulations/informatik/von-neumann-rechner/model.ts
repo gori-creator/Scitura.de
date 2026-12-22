@@ -10,6 +10,8 @@ import {
   decodeWord,
   disassemble,
   isJump,
+  MAX_NUMBER,
+  MIN_NUMBER,
   OP_NAMES,
   runMachine,
   splitAsm,
@@ -78,9 +80,9 @@ export const SAMPLES: readonly Sample[] = [
 ];
 export const sampleOf = (id: string): Sample => SAMPLES.find((s) => s.id === id) ?? SAMPLES[0]!;
 
-/** Eingabefeld „23, 17“ → Zahlen; Unlesbares wird übergangen. */
+/** Eingabefeld „23, 17“ → Zahlen; Unlesbares wird übergangen, zu Großes auf den Zahlenbereich begrenzt. */
 export function parseInputs(s: string): number[] {
-  return (s.replace(/−/g, '-').match(/-?\d{1,4}/g) ?? []).slice(0, 8).map(Number);
+  return (s.replace(/−/g, '-').match(/-?\d+/g) ?? []).slice(0, 8).map((x) => Math.max(MIN_NUMBER, Math.min(MAX_NUMBER, Number(x))));
 }
 
 /* ------------------------------------------------------------------ */
@@ -171,6 +173,8 @@ export function setLineOp(source: string, line: number, op: OpName | 'DAT'): str
   if (bare(op)) operand = '';
   else if (op === 'DAT') operand = /^[-−]?\d+$/.test(operand) ? operand : '0';
   else if (!canHash(op) && operand.startsWith('#')) operand = '0';
+  // Aus einer Zahl (DAT 1281) wird eine Adresse: höchstens die letzte Zelle
+  else if (/^[-−]?\d+$/.test(operand)) operand = String(Math.max(0, Math.min(CELLS - 1, Number(operand.replace('−', '-')))));
   lines[line] = textOf({ ...p, op, operand });
   return joinSource(lines);
 }

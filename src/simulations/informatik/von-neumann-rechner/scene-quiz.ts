@@ -60,7 +60,7 @@ export function judgeText(v: Pick<View, 'tr' | 'lang' | 'fmt'>, j: Judgement): s
   if (j.why === 'error') return errorText(v, j.error);
   const i = j.input.map(num).join(', ');
   if (j.why === 'endless') return v.tr('f_endless', { i });
-  if (j.why === 'stop') return v.tr(`stop_${j.reason}`, { a: '?' });
+  if (j.why === 'stop') return v.tr(j.reason === 'input' ? 'f_input' : 'f_data', { i });
   return v.tr('f_output', { i, g: j.got.map(num).join(', ') || v.tr('f_nothing'), w: j.want.map(num).join(', ') });
 }
 

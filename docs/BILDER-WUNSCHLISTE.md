@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 34 · Informatik: Bilder für `von-neumann-rechner` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–33 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r34-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bauplan, Bus, Programme, Speicherzellen und Zeitleisten zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/von-neumann-rechner.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände. Bildschirm nur bei Nr. 4 (ausgeschaltet).
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `taktstock.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 2 | `taschenrechner.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 3 | `schliessfaecher.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 4 | `tastatur-bildschirm.webp` | 512 × 384 | transparent | von-neumann-rechner | mittel | offen |
+| 5 | `foerderband.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 6 | `notizzettel.webp` | 512 × 384 | transparent | von-neumann-rechner | mittel | offen |
+| 7 | `lesezeichen.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 8 | `rezeptkarte.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 9 | `flaschenhals.webp` | 512 × 384 | transparent | von-neumann-rechner | hoch | offen |
+| 10 | `zwei-foerderbaender.webp` | 512 × 384 | transparent | von-neumann-rechner | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Aufbau (Steuerwerk); Befehlszyklus (Dekodieren); Üben (Art 1) | ca. 220 × 190 / ca. 330 × 80 | Notenpult mit Taktstock | Das Steuerwerk rechnet nicht selbst, es gibt die Einsätze. |
+| 2 | Aufbau (Rechenwerk, Rechenschaltung); Üben (Art 2) | ca. 220 × 190 / ca. 330 × 80 | Taschenrechner mit leeren Tasten | Das Rechenwerk rechnet nur auf Anweisung. |
+| 3 | Aufbau (Speicherwerk); Befehl oder Zahl?; Üben (Arten 3, 8) | ca. 280 × 140 bis 190 / ca. 330 × 80 | Wand aus zwölf Fächern, eines offen gefärbt | Jede Speicherzelle hat eine Adresse und einen Inhalt. |
+| 4 | Aufbau (Ein- und Ausgabe); Üben (Art 12) | ca. 220 × 190 / ca. 330 × 85 | Bildschirm und Tastatur | Typische Geräte für Ein- und Ausgabe. |
+| 5 | Aufbau (Bus); Befehlszyklus; Üben (Art 10) | ca. 220 × 150 bis 190 / ca. 330 × 80 | Förderband mit zwei Kisten und Pfeil | Der Bus bringt immer nur eine Sache zugleich. |
+| 6 | Aufbau (Akkumulator); Üben (Art 9) | ca. 220 × 190 / ca. 330 × 95 | Zettel mit umgeknickter Ecke | Der Akkumulator merkt sich genau eine Zahl. |
+| 7 | Aufbau (Befehlszähler); Üben (Arten 4, 6) | ca. 220 × 190 / ca. 330 × 80 | aufgeschlagenes Buch mit rotem Band | Der Befehlszähler merkt sich, wo es weitergeht. |
+| 8 | Aufbau (Befehlsregister); Assembler; Üben (Arten 5, 7) | ca. 340 × 90 bis 190 / ca. 330 × 80 bis 150 | Karte mit vier Punkten und Linien | Ein Programm wird Schritt für Schritt abgearbeitet wie ein Rezept. |
+| 9 | Flaschenhals; Üben (Art 11) | ca. 220 × 150 / ca. 330 × 115 | liegende Flasche mit Kugeln | Durch den engen Hals passt immer nur eins nach dem anderen. |
+| 10 | Flaschenhals (breit) | ca. 220 × 150 / entfällt | zwei Förderbänder übereinander | Harvard: getrennte Wege für Befehle und Daten. |
+
+### Prompts
+
+1. > A black music stand with a blank sheet of paper on it and a white conductor's baton with a cork handle resting on the stand, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+2. > A simple pocket calculator with blank coloured keys without any symbols and an empty grey display, seen from above at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+3. > A block of twelve small metal lockers in three rows of four, light blue doors without any numbers, one door open showing an orange parcel inside, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A plain computer monitor with a switched-off dark screen and a keyboard with completely blank keys in front of it, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+5. > A short industrial conveyor belt with grey rollers carrying one orange box and one green box one behind the other, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > A single yellow sticky note with one curled corner and nothing written on it, a short pencil lying next to it, seen from above, centred and filling about 85 % of the image height, landscape format 4 : 3
+7. > An open book with blank ruled lines instead of text and a red ribbon bookmark lying across the page, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A cream-coloured recipe card with four green dots and blank lines standing in a small wooden card holder, a wooden spoon beside it, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3
+9. > A transparent glass bottle lying on its side, filled with blue marbles that leave through the narrow neck one after another in a single line, seen from the side, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > Two short parallel conveyor belts with grey rollers, the rear one carrying three orange boxes, the front one carrying three green boxes, seen from the side at a slightly raised angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `von-neumann-rechner` | an open computer case in soft focus in the background, in front a large green circuit board with one square processor chip in the centre, glowing blue and orange copper lines run from it to a row of blank memory modules, small light dots travel along the lines | offen |
+
 ## Runde 33 · Informatik: Bilder für `sql-abfragen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–32 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r33-<lauf>`.

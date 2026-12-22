@@ -54,7 +54,7 @@ interface Fact {
 
 const PARTS: Fact[] = [
   {
-    q: txt('Welcher Teil rechnet und vergleicht?', 'Which part calculates and compares?'),
+    q: txt('Welcher Teil addiert und subtrahiert?', 'Which part adds and subtracts?'),
     items: [txt('das Rechenwerk', 'the arithmetic unit'), txt('das Steuerwerk', 'the control unit'), txt('das Speicherwerk', 'the memory')],
     why: txt('Das Rechenwerk addiert und subtrahiert. Das Steuerwerk sagt ihm nur, wann es was tun soll.', 'The arithmetic unit adds and subtracts. The control unit only tells it what to do and when.'),
   },
@@ -217,7 +217,10 @@ export function makeTask(n: number): AsmTask {
         ...base,
         question: txt(`In einer Zelle steht hexadezimal ${hex}. Welcher Befehl ist das? (Codes: ${table})`, `A cell holds hexadecimal ${hex}. Which instruction is it? (codes: ${table})`),
         ...choice([same(w), same(x), same(y)], rand),
-        solution: txt(`Die erste Ziffer ${hex[0]} ist der Befehl. ${hex.slice(1)} ist hexadezimal ${addr}, also Zelle ${addr}.`, `The first digit ${hex[0]} is the instruction. ${hex.slice(1)} is hexadecimal for ${addr}, so cell ${addr}.`),
+        solution: txt(
+          `Die erste Ziffer ${hex[0]} ist der Befehl. ${hex.slice(1)} ist als Dezimalzahl ${addr}, also Zelle ${addr}.`,
+          `The first digit ${hex[0]} is the instruction. ${hex.slice(1)} is ${addr} as a decimal number, so cell ${addr}.`,
+        ),
       };
     }
     case 9: {

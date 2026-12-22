@@ -4591,6 +4591,23 @@ Steckbrief: `docs/informatik/steckbriefe/sql-abfragen.md`. Ablage `src/assets/si
 | `zoo` | `src/assets/sims/sql-abfragen/zoo.webp` | 512 × 384 | Filtern per Klick (Zoo); Üben (Art 6) | Tierfigur hinter Gitterstäben |
 | `rechenschieber` | `src/assets/sims/sql-abfragen/abakus.webp` | 512 × 384 | Üben (Art 8) | Rechenrahmen mit vier Reihen Kugeln |
 
+### Von-Neumann-Rechner und Assembler (von-neumann-rechner)
+
+Steckbrief: `docs/informatik/steckbriefe/von-neumann-rechner.md`. Ablage `src/assets/sims/von-neumann-rechner/`. Zehn Fotos, noch nicht geliefert (Runde 34 Nr. 1–10); Titelbild Runde 34 Nr. 11, bis dahin `thumb.svg`. Bauplan, Bus, Programme, Speicherzellen und Zeitleisten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 34.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `taktstock` | `src/assets/sims/von-neumann-rechner/taktstock.webp` | 512 × 384 | Aufbau (Steuerwerk); Befehlszyklus (Dekodieren); Üben (Art 1) | Notenpult mit Taktstock |
+| `taschenrechner` | `src/assets/sims/von-neumann-rechner/taschenrechner.webp` | 512 × 384 | Aufbau (Rechenwerk, Rechenschaltung); Üben (Art 2) | Taschenrechner mit leeren Tasten |
+| `schliessfach` | `src/assets/sims/von-neumann-rechner/schliessfaecher.webp` | 512 × 384 | Aufbau (Speicherwerk); Befehl oder Zahl?; Üben (Arten 3, 8) | Wand aus zwölf Fächern, eines offen gefärbt |
+| `tastatur` | `src/assets/sims/von-neumann-rechner/tastatur-bildschirm.webp` | 512 × 384 | Aufbau (Ein- und Ausgabe); Üben (Art 12) | Bildschirm und Tastatur |
+| `foerderband` | `src/assets/sims/von-neumann-rechner/foerderband.webp` | 512 × 384 | Aufbau (Bus); Befehlszyklus; Üben (Art 10) | Förderband mit zwei Kisten und Pfeil |
+| `notizzettel` | `src/assets/sims/von-neumann-rechner/notizzettel.webp` | 512 × 384 | Aufbau (Akkumulator); Üben (Art 9) | Zettel mit umgeknickter Ecke |
+| `lesezeichen` | `src/assets/sims/von-neumann-rechner/lesezeichen.webp` | 512 × 384 | Aufbau (Befehlszähler); Üben (Arten 4, 6) | aufgeschlagenes Buch mit rotem Band |
+| `rezept` | `src/assets/sims/von-neumann-rechner/rezeptkarte.webp` | 512 × 384 | Aufbau (Befehlsregister); Assembler; Üben (Arten 5, 7) | Karte mit vier Punkten und Linien |
+| `flasche` | `src/assets/sims/von-neumann-rechner/flaschenhals.webp` | 512 × 384 | Flaschenhals; Üben (Art 11) | liegende Flasche mit Kugeln |
+| `zweispurig` | `src/assets/sims/von-neumann-rechner/zwei-foerderbaender.webp` | 512 × 384 | Flaschenhals (breit) | zwei Förderbänder übereinander |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

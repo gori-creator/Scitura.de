@@ -70,7 +70,8 @@ function integer(s: string): number | null {
 
 export function assemble(source: string): Program | { error: AsmError } {
   const lines: AsmLine[] = [];
-  const labels: Record<string, number> = {};
+  // Ohne Prototyp: Sonst gälte eine Marke „constructor“ schon als vergeben
+  const labels: Record<string, number> = Object.create(null) as Record<string, number>;
   let size = 0;
   for (const [i, s] of splitSource(source).entries()) {
     const l = parseLine(s, i);

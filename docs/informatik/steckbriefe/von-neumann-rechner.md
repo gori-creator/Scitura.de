@@ -27,7 +27,7 @@ Klassenstufen: 9–13 · Länder: BY Inf12 4, Inf13 2; BW BF7, LF7; BE/BB in-Z1,
 | „LOAD nimmt den Wert aus der Zelle heraus.“ | Der Wert bleibt in der Zelle stehen, es entsteht eine Kopie. |
 | „Der Prozessor sieht das ganze Programm auf einmal.“ | Er holt je Zyklus genau eine Zelle; mehr als den Befehlszähler kennt er nicht. |
 | „Ein Sprung überspringt nur Zeilen, er rechnet nichts.“ | JMP schreibt eine neue Zahl in den Befehlszähler. |
-| „Ein schnellerer Prozessor macht den Rechner immer genauso viel schneller.“ | „Flaschenhals“: Bei doppeltem Takt wartet das Rechenwerk auf den Bus. |
+| „Ein schnellerer Prozessor macht den Rechner immer genauso viel schneller.“ | „Flaschenhals“: Auch ein doppelt so schnelles Rechenwerk wartet auf den Bus. |
 
 ## Ansichten (`mode`)
 

@@ -214,7 +214,7 @@ export function machineLayout(v: View, r: Rect): MachineLayout {
       rw: { x: r.x + half + 8, y: r.y, w: half, h: cpuH },
       alu: { x: r.x + half + 12, y: top, w: reg, h: 48 },
       ak: { x: r.x + half + 16 + reg, y: top, w: reg, h: 48 },
-      bus: { x: r.x, y: busY - 12, w: r.w, h: 45 },
+      bus: { x: r.x, y: busY - 12, w: r.w, h: 46 },
       ea: { x: r.x, y: eaY, w: r.w - 52, h: eaH },
       sp: { x: r.x, y: spY, w: r.w, h: Math.min(r.y + r.h - spY, 24 + (CELLS / 4) * 23) },
     },
