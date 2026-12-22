@@ -1,0 +1,100 @@
+/**
+ * Ansicht „Üben“: Aufgabe, Antwortzeile, Rückmeldung mit Rechenweg.
+ *
+ * Die Antwort tippt man in das Eingabefeld unter der Bühne (`qa`), „Prüfen“
+ * wertet sie aus. Die Rückmeldung nennt bei falschen Ziffern den Grund; nach
+ * der richtigen Antwort oder dem zweiten Versuch erscheint der Rechenweg.
+ */
+import { drawBitLamps } from '../../../sim-core/info';
+import { drawBanner, drawPanel, drawWrapped, isNarrow, label, mono, padOf, wrapLines, type Env } from './common';
+import { lampGrid } from './scene-lamps';
+import { placeValues, type Task, type Verdict } from './model';
+
+export interface PracticeState {
+  task: Task;
+  qn: number;
+  answer: string;
+  verdict: Verdict | null;
+  tries: number;
+  /** Ergebnis der letzten Aufgaben (erster Versuch): true = richtig. */
+  history: boolean[];
+}
+
+/** Rückmeldung in Worten (auch für Bildschirmleser). */
+export function verdictSentence(v: Verdict, lang: 'de' | 'en'): string {
+  if (v.status === 'correct') return lang === 'de' ? 'Richtig!' : 'Correct!';
+  if (v.status === 'invalid') return v.reason[lang];
+  const base = lang === 'de' ? 'Noch nicht richtig. Versuche es noch einmal.' : 'Not correct yet. Try again.';
+  return v.hint ? `${base} ${v.hint[lang]}` : base;
+}
+
+export function drawPractice(env: Env, s: PracticeState): void {
+  const { g, W, H, theme } = env;
+  const narrow = isNarrow(env);
+  const pad = padOf(env);
+  const maxW = Math.min(W - 2 * pad, 820);
+  let y = pad;
+  const lv = s.task.level === 1 ? env.tx('Grundniveau', 'Basic level') : env.tx('erhöhtes Niveau', 'Advanced level');
+  label(env, `${env.tx('Aufgabe', 'Task')} ${s.qn} · ${lv}`, pad, y, { size: narrow ? 13 : 15, weight: 700, color: theme.series[0]! });
+  y += narrow ? 24 : 30;
+
+  const fs = narrow ? 15 : 18;
+  g.font = `600 ${fs}px ${theme.font}`;
+  g.fillStyle = theme.text;
+  y = drawWrapped(env, s.task.text[env.lang], pad, y, maxW, fs * 1.35) + 8;
+
+  if (s.task.lamps) {
+    const grid = lampGrid(8, maxW, narrow ? 190 : 150, !narrow);
+    const labels = placeValues(8).map(String);
+    for (let row = 0; row < grid.rows; row++) {
+      const from = row * grid.cols;
+      drawBitLamps(g, theme, { x: pad, y: y + row * grid.pitch, w: maxW, h: grid.h, bits: s.task.lamps.slice(from, from + grid.cols), labels: labels.slice(from, from + grid.cols) });
+    }
+    y += grid.rows * grid.pitch + 4;
+  }
+
+  g.font = `500 ${narrow ? 13 : 14}px ${theme.font}`;
+  g.fillStyle = theme.muted;
+  y = drawWrapped(env, s.task.format[env.lang], pad, y, maxW, narrow ? 18 : 20) + 2;
+
+  const ans = s.answer.trim();
+  if (ans) {
+    mono(env, `${env.tx('Deine Antwort', 'Your answer')}: ${ans}`, pad, y, { size: narrow ? 14 : 16, weight: 600 });
+    y += narrow ? 24 : 28;
+  } else {
+    label(env, env.tx('Tippe deine Antwort unten ein und wähle „Prüfen“.', 'Type your answer below and choose “Check”.'), pad, y, { size: narrow ? 13 : 14 });
+    y += narrow ? 24 : 28;
+  }
+
+  const bsize = narrow ? 13 : 15;
+  if (s.verdict) {
+    const v = s.verdict;
+    const role = v.status === 'correct' ? 'done' : v.status === 'wrong' ? 'error' : 'compare';
+    const text = verdictSentence(v, env.lang);
+    y += drawBanner(env, role, text, pad, y, maxW, bsize) + 8;
+    if (v.status === 'correct' || s.tries >= 2) {
+      const solText = `${env.tx('Richtige Antwort', 'Correct answer')}: ${s.task.shown}. ${env.tx('Rechenweg', 'Working')}: ${s.task.solution[env.lang]}`;
+      g.font = `500 ${narrow ? 13 : 14}px ${theme.font}`;
+      const lines = wrapLines(g, solText, maxW - 24);
+      const lh = (narrow ? 13 : 14) * 1.4;
+      const h = lines.length * lh + 18;
+      const room = H - y - 40;
+      if (h <= room + 40) {
+        drawPanel(env, pad, y, maxW, h);
+        g.fillStyle = theme.text;
+        g.textAlign = 'left';
+        g.textBaseline = 'top';
+        lines.forEach((l, i) => g.fillText(l, pad + 12, y + 9 + i * lh));
+      }
+    }
+  }
+
+  // Verlauf der letzten Aufgaben: ✓ richtig im ersten Versuch, ✗ nicht
+  const last = s.history.slice(-10);
+  const cw = 22;
+  const x0 = W / 2 - (last.length * cw) / 2 + cw / 2;
+  last.forEach((ok, i) => {
+    mono(env, ok ? '✓' : '✗', x0 + i * cw, H - 16, { size: 15, weight: 700, color: ok ? theme.series[2]! : theme.series[1]!, align: 'center', base: 'middle' });
+  });
+  if (last.length) label(env, env.tx('Letzte Aufgaben', 'Recent tasks'), W / 2, H - 42, { size: 11, align: 'center' });
+}
