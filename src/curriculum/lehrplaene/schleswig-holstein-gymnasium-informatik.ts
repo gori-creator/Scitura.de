@@ -30,7 +30,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen", "binaer-rechnen"],
+          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen"],
         },
         {
           code: "D3",
@@ -76,7 +76,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N1",
           title: L("Netzwerke und Internet: Kommunikation und Protokolle", "Networks and the internet: communication and protocols"),
           summary: L("Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen.", "Communication model (sender, receiver, message, medium), protocols with sequence numbers and handshakes, own protocols with sequence diagrams, HTTP and HTTPS, networks in daily life, transmission media, packet switching, topologies, path finding with routing tables."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "schichtenmodell"],
         },
         {
           code: "N2",
@@ -112,7 +112,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK3",
           title: L("Betriebs- und Kommunikationssysteme: Kommunikationssysteme", "Operating and communication systems: communication systems"),
           summary: L("Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation.", "Layer model, addressing, packet switching, connectionless and connection-oriented, internet protocols (IP, DNS, HTTP(S), IMAP/SMTP, SSH), security risks (man-in-the-middle, phishing, malware) and defence, path finding in a decentralised network, sequence diagrams and own protocols, web applications and consequences of network-based communication."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "schichtenmodell"],
         },
         {
           code: "AD1",
@@ -144,7 +144,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "DB1",
           title: L("Datenbanken: relationale Datenbanken", "Databases: relational databases"),
           summary: L("Tabellenstruktur aus einer Problemstellung, Kalkulationstabellen, SQL-Abfragen (select, from, where, Joins, Unterabfragen), Ändern von Datenbankinhalten (insert, delete, update), UML-Klassendiagramm und Datenbankschema ineinander überführen, Primär- und Fremdschlüssel, referenzielle Integrität, Redundanz und Anomalien, Datenbank und Views mit SQL erzeugen.", "Table structure from a problem, spreadsheets, SQL queries (select, from, where, joins, subqueries), changing database contents (insert, delete, update), converting between UML class diagram and database schema, primary and foreign keys, referential integrity, redundancy and anomalies, creating a database and views with SQL."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "DB2",

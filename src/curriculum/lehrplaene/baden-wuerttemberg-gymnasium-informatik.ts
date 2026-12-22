@@ -217,7 +217,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF3",
           title: L("Basisfach: Relationale Datenbanksysteme", "Basic course: relational database systems"),
           summary: L("Komponenten eines Datenbanksystems, relationales Modell, Schlüssel, ER- oder Klassendiagramm modellieren, dritte Normalform, SQL-Abfragen mit Projektion, Selektion und Verbund, Einfügen, Ändern, Löschen.", "Components of a database system, relational model, keys, modelling with ER or class diagrams, third normal form, SQL queries with projection, selection and join, inserting, updating, deleting."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "BF4",
@@ -277,7 +277,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Relationale Datenbanksysteme", "Advanced course: relational database systems"),
           summary: L("Wie im Basisfach, zusätzlich Aggregatfunktionen und Gruppierung in SQL-Abfragen sowie ER-Diagramm und UML-Klassendiagramm zur Modellierung.", "As in the basic course, in addition aggregate functions and grouping in SQL queries as well as ER and UML class diagrams for modelling."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "LF4",
@@ -301,7 +301,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner", "aussagenlogik"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner", "schichtenmodell", "aussagenlogik"],
         },
         {
           code: "LF8",

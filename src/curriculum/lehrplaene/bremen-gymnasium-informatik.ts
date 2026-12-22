@@ -150,7 +150,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q5",
           title: L("Dateien und Datenbanken", "Files and databases"),
           summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "Q6",
@@ -162,7 +162,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q7",
           title: L("Technische Informatik und Verteilte Systeme (für den Grundkurs verzichtbar)", "Technical computer science and distributed systems (can be omitted in the basic course)"),
           summary: L("Repräsentation von Information, Zahlensysteme, Rechenschaltungen und weitere Schaltnetze, Schaltwerke und endliche Automaten, Mikrocomputersysteme, Prinzip des von-Neumann-Rechners, Netzwerktypen, Adressierung, Protokolle, Schichtenmodell, einfache Client-Server-Lösungen.", "Representation of information, number systems, arithmetic circuits and other combinational circuits, sequential circuits and finite automata, microcomputer systems, von Neumann principle, network types, addressing, protocols, layer model, simple client-server solutions."),
-          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner", "schichtenmodell", "binaer-rechnen"],
         },
         {
           code: "Q8",
