@@ -6,7 +6,7 @@
  * im gewählten Glas.
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { atomColor, drawSphere, mixColor, substanceColor } from '../../../sim-core/chem';
 import { card, cardTitle, equationText, label, loc, paragraph, wrap, type View } from './common';
 import {
   bromineAtoms,
@@ -33,10 +33,10 @@ export interface ExperimentState {
   time: number;
 }
 
-/** Farbe von Brom in Toluol (orangerot) bzw. in Wasser (gelborange), feste Stofffarben. */
+/** Farbe von Brom in Toluol (orangerot) bzw. in Wasser (gelborange), Stofffarben aus der Kern-Palette. */
 export function bromineColor(v: View, strength: number, water: boolean): string {
-  const clear = v.th.dark ? '#9fb0c0' : '#e8eef3';
-  return mixColor(clear, water ? '#d9902f' : '#c2521f', Math.max(0, Math.min(1, strength)));
+  const clear = mixColor(v.th.text, v.th.bg, v.th.dark ? 0.32 : 0.88);
+  return mixColor(clear, water ? substanceColor('bromineWater', v.th) : mixColor(substanceColor('bromineWater', v.th), atomColor(v.colors, 'Br'), 0.55), Math.max(0, Math.min(1, strength)));
 }
 
 function drawBackground(v: View, r: Rect): void {
@@ -47,15 +47,15 @@ function drawBackground(v: View, r: Rect): void {
   g.clip();
   if (img) {
     drawImageFit(g, img, r, 'cover');
-    g.fillStyle = withAlpha(v.th.bg, v.th.dark ? 0.35 : 0.15);
+    g.fillStyle = withAlpha(v.th.bg, v.th.dark ? 0.58 : 0.15);
     g.fillRect(r.x, r.y, r.w, r.h);
   } else {
     const wall = g.createLinearGradient(0, r.y, 0, r.y + r.h);
-    wall.addColorStop(0, v.th.dark ? '#1b2330' : '#eef2f6');
-    wall.addColorStop(1, v.th.dark ? '#141a24' : '#dfe5ec');
+    wall.addColorStop(0, mixColor(v.th.bg, v.th.grid, 0.35));
+    wall.addColorStop(1, mixColor(v.th.bg, v.th.grid, 0.7));
     g.fillStyle = wall;
     g.fillRect(r.x, r.y, r.w, r.h);
-    g.fillStyle = v.th.dark ? '#2a313c' : '#c9cfd6';
+    g.fillStyle = mixColor(v.th.bg, v.th.axis, 0.25);
     g.fillRect(r.x, r.y + r.h * 0.84, r.w, r.h * 0.16);
   }
   g.restore();
@@ -168,7 +168,7 @@ function drawTube(v: View, b: Bench, t: Tube, cx: number, top: number, h: number
   path();
   g.closePath();
   g.clip();
-  g.fillStyle = withAlpha(t.added > 0 ? bromineColor(v, strength, water) : v.th.dark ? '#a7b1bd' : '#f2f4f6', t.added > 0 ? 0.88 : 0.6);
+  g.fillStyle = withAlpha(bromineColor(v, t.added > 0 ? strength : 0, water), t.added > 0 ? 0.88 : 0.6);
   g.fillRect(x, liquidTop, w, bottom - liquidTop);
   // Niederschlag (Tribromphenol): weiße Trübung und Bodensatz
   if (water && t.product > 0.01) {
@@ -265,6 +265,7 @@ function drawTube(v: View, b: Bench, t: Tube, cx: number, top: number, h: number
 }
 
 export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
+  if (r.w <= 24 || r.h <= 36) return;
   const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
@@ -394,12 +395,7 @@ function drawParticles(v: View, r: Rect, b: Bench, t: Tube): void {
   const rows = Math.max(1, Math.ceil(mixed.length / cols));
   const cw = box.w / cols;
   const rh = box.h / rows;
-  const brDot = (x: number, y: number, rr: number) => {
-    g.fillStyle = '#a3381e';
-    g.beginPath();
-    g.arc(x, y, rr, 0, Math.PI * 2);
-    g.fill();
-  };
+  const brDot = (x: number, y: number, rr: number) => drawSphere(g, x, y, rr, atomColor(v.colors, 'Br'), { dark: v.th.dark });
   mixed.forEach((it, i) => {
     const x = box.x + cw * ((i % cols) + 0.5);
     const y = box.y + rh * (Math.floor(i / cols) + 0.5);

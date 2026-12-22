@@ -29,4 +29,12 @@ describe('Kontrast (WCAG)', () => {
     expect(textOn('#1c2434', dark)).toBe('#ffffff');
     expect(textOn('unbekannt', dark)).toBe('#ffffff');
   });
+
+  it('Fachfarbe Informatik: Text auf der weichen Fläche (Badge) und auf dem Seitengrund lesbar', () => {
+    // Werte wie in src/styles/global.css (hell und dunkel)
+    expect(contrastRatio('#0b7285', '#e3f4f7')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#0b7285', '#ffffff')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#5fd0e0', '#10303a')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#5fd0e0', '#0d1218')!).toBeGreaterThanOrEqual(4.5);
+  });
 });

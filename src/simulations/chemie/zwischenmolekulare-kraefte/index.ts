@@ -669,7 +669,7 @@ export default defineSimulation({
           const dense = plot.w / ln.items.length < 44 && k % 2 === 1 && !sel;
           if (!sameF && !dense && (ser.lines.length === 1 || k === 0 || sel)) {
             const right = x > plot.x + plot.w - 56;
-            formula(s.f, right ? x - 8 : x + 8, right ? y + 16 : y - 8, { size: 11.5, color: sel ? t.text : col, weight: sel ? 800 : 600, align: right ? 'right' : 'left' });
+            formula(s.f, right ? x - 10 : x + 12, right ? y + 19 : y - 13, { size: 11.5, color: sel ? t.text : col, weight: sel ? 800 : 600, align: right ? 'right' : 'left' });
           }
           hits.push({ id: `pkt:${id}`, rect: { x: x - 12, y: y - 12, w: 24, h: 24 }, label: `${s.name[lang()]}: ${degC(s.bp)}` });
         });

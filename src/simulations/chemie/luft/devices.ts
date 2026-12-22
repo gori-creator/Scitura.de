@@ -449,7 +449,19 @@ export function oxygenGauge(v: View, cx: number, cy: number, rad: number, o2: nu
     label(v, `${x} %`, cx + Math.cos(angx) * rad * 1.35, cy + Math.sin(angx) * rad * 1.35 + 8, { size: 11, align: 'center', color: v.th.muted });
   }
   const lAng = a(limit);
-  label(v, `${v.fmt.num(limit, 0)} %`, cx + Math.cos(lAng) * rad * 1.32, cy + Math.sin(lAng) * rad * 1.32, { size: 11, align: 'center', color: v.th.series[1], weight: 700 });
+  const markX = cx + Math.cos(lAng) * (rad + 4);
+  const markY = cy + Math.sin(lAng) * (rad + 4);
+  const limitX = markX + 16;
+  const limitY = markY - 5;
+  g.save();
+  g.strokeStyle = withAlpha(v.th.series[1]!, 0.75);
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(markX, markY);
+  g.lineTo(limitX - 4, limitY);
+  g.stroke();
+  g.restore();
+  label(v, `${v.fmt.num(limit, 0)} %`, limitX, limitY, { size: 11, color: v.th.series[1], weight: 700 });
   const val = simple ? v.fmt.num(Math.round(o2), 0) : v.fmt.num(o2, 1);
   label(v, `${val} %`, cx, cy + 16, { size: 16, align: 'center', weight: 700 });
   label(v, T(v, 'Sauerstoff', 'oxygen'), cx, cy + 33, { size: 11.5, align: 'center', color: v.th.muted });

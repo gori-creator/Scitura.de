@@ -222,7 +222,7 @@ Wie bei Chemie entsteht **vor** der ersten Simulation ein Kern unter `src/sim-co
 3. **Gattersymbole:** deutsche Norm (IEC-Rechtecke) als Standard, amerikanische Formen umschaltbar.
 4. **Byte-Einheiten:** kB = 1000 B und KiB = 1024 B getrennt, mit Hinweis auf die Schreibweise mancher Schulbücher.
 5. **Welle 6:** wird gebaut, zuletzt und mit fachlicher Zweitprüfung (Quantenbits, CO₂-Werte).
-6. **Zuschnitt wie bei Chemie:** im Zweifel lieber mehr, dafür schlankere Simulationen als wenige zu umfangreiche. Wird eine Simulation beim Bau zu groß, wird sie geteilt.
+6. **Zuschnitt wie bei Chemie:** Eine Simulation darf in sich ruhig komplex und reichhaltig sein (viele Ansichten, Vertiefungen, Aufgaben). Verschiedene Themen kommen aber in getrennte Simulationen, nicht als Ansichten in eine. Maßstab ist ein Thema, das im Unterricht eine eigene Stunde oder Einheit bekommt.
 
 Noch offen: nur noch die Rheinland-Pfalz-Entwürfe für Stufe 5 und 6. Niedersachsen Sek. I, NRW (Wahlpflicht und Oberstufe) und Thüringen 7/8 und 9 sind geliefert und im Anhang zugeordnet. Die Pläne von HB, TH und RP (Oberstufe), TH (7–9) und SH sind Archivfassungen. Kern und Welle 1 hängen von den offenen Quellen nicht ab. Mindestmaße (Frage 6), Anwendungszeilen (8) und Saarland-Mathe-Lücken (9) entscheidet die Leitung beim Bau.
 

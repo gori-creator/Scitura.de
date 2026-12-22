@@ -30,7 +30,7 @@ export function curriculumGaps(curricula: StateCurriculum[] = STATE_CURRICULA): 
   return gaps;
 }
 
-const SUBJECT_TITLE: Record<string, string> = { mathematik: 'Mathematik', physik: 'Physik', chemie: 'Chemie' };
+const SUBJECT_TITLE: Record<string, string> = { mathematik: 'Mathematik', physik: 'Physik', chemie: 'Chemie', informatik: 'Informatik' };
 
 /** Markdown-Liste der Lücken, nach Fach, Land und Stufe gegliedert. */
 export function curriculumGapsMarkdown(curricula: StateCurriculum[] = STATE_CURRICULA): string {

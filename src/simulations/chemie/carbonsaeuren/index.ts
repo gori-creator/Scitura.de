@@ -437,16 +437,16 @@ export default defineSimulation({
       const pH = acidPH(s.pKa, c);
       const alpha = protolysis(s.pKa, pH);
       // Gleichung mit Strukturformeln
-      const eqH = narrow ? H * 0.43 : H * 0.4;
+      const eqH = narrow ? H * 0.47 : H * 0.4;
       text(tx('Protolyse in Wasser', 'Protolysis in water'), pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
       const fsE = narrow ? 13 : 15;
       if (narrow) {
         const h2 = (eqH - 36) / 2;
-        drawFrame(s.frame(), 'voll', { x: pad, y: pad + 18, w: W * 0.62, h: h2 }, { max: 42 });
-        text('+ H₂O', W * 0.62 + 30, pad + 18 + h2 / 2 + 5, { size: fsE, weight: 700, align: 'center' });
+        drawFrame(s.frame(), 'voll', { x: pad, y: pad + 18, w: W * 0.69, h: h2 }, { max: 52 });
+        text('+ H₂O', W - pad - 40, pad + 18 + h2 / 2 + 5, { size: fsE, weight: 700, align: 'center' });
         text('⇌', W / 2, pad + 18 + h2 + 14, { size: fsE + 4, weight: 700, align: 'center' });
-        drawFrame(s.anion(), 'voll', { x: pad, y: pad + 22 + h2 + 14, w: W * 0.62, h: h2 }, { max: 42 });
-        text('+ H₃O⁺', W * 0.62 + 30, pad + 36 + h2 * 1.5 + 5, { size: fsE, weight: 700, align: 'center' });
+        drawFrame(s.anion(), 'voll', { x: pad, y: pad + 22 + h2 + 14, w: W * 0.69, h: h2 }, { max: 52 });
+        text('+ H₃O⁺', W - pad - 40, pad + 36 + h2 * 1.5 + 5, { size: fsE, weight: 700, align: 'center' });
       } else {
         const bw = (W - 2 * pad - 210) / 2;
         const y0 = pad + 22;

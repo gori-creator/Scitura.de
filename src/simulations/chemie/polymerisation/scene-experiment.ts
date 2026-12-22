@@ -89,7 +89,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   const th = bh * 1.02;
   const tx = bx - bh * 0.1;
   const ty = plateY - bh * 0.08;
-  const sampleColor = mixColor('#f4ecd0', v.th.dark ? '#c8b98a' : '#d9c58c', Math.min(1, p.x * 1.1));
+  const sampleColor = mixColor(mixColor(v.th.bg, v.th.series[3]!, 0.18), mixColor(v.th.bg, v.th.series[3]!, 0.52), Math.min(1, p.x * 1.1));
   const geo = drawTestTube(g, { x: tx, y: ty, h: th, theme: v.th, level: 0.42, liquid: sampleColor });
   drawBall(v, tx, geo, ty, p.eta, p.state);
   // Thermometer im Bad
@@ -143,13 +143,13 @@ function timer(v: View, x: number, y: number, w: number, hours: number): void {
   g.fillStyle = mixColor(v.th.text, v.th.bg, v.th.dark ? 0.75 : 0.12);
   roundRect(g, x, y, w, h, 8);
   g.fill();
-  g.fillStyle = v.th.dark ? '#1d2a22' : '#cfe3cf';
+  g.fillStyle = mixColor(v.th.bg, v.th.series[2]!, 0.18);
   roundRect(g, x + 5, y + 5, w - 10, h - 10, 5);
   g.fill();
   g.restore();
   const min = Math.round(hours * 60);
   const text = `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
-  label(v, text, x + w / 2, y + h / 2, { size: 15, weight: 700, align: 'center', color: v.th.dark ? '#bfe8c4' : '#1e3a24' });
+  label(v, text, x + w / 2, y + h / 2, { size: 15, weight: 700, align: 'center', color: v.th.text });
 }
 
 /** Teilchen-Zoom in die Probe: freie Styrol-Moleküle werden zu verknäuelten Ketten */
@@ -219,7 +219,7 @@ function drawBall(v: View, x: number, geo: { halfWidth: number; surface: number 
   else ph = (v.time / (fall + 0.6)) % 1;
   const f = state === 'fest' ? ph : Math.min(1, (ph * (fall + 0.6)) / fall);
   const y = top + (low - top) * f;
-  drawSphere(v.g, x, y, rB, '#9aa3ad', { dark: v.th.dark });
+  drawSphere(v.g, x, y, rB, v.th.muted, { dark: v.th.dark });
 }
 
 /* ---------------- Kurve und Kennzahlen ---------------- */
@@ -244,7 +244,7 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   const nLines = (txt: string, max: number) => Math.min(max, wrap(v, txt, xw, 11.5).length);
   const lh = 11.5 * 1.38;
   const needH = s.simple ? 0 : 36 + (s.numbers ? (nLines(l1, 3) + nLines(l2, 3)) * lh + 4 : 0) + nLines(rule, 4) * lh;
-  const infoH = s.simple ? 66 : Math.max(s.numbers ? (narrow ? 132 : 116) : 84, needH);
+  const infoH = (s.simple ? 66 : Math.max(s.numbers ? (narrow ? 132 : 116) : 84, needH)) + (s.numbers && deadEndConversion(TK, s.w) < 0.985 ? 16 : 0);
   const ax = axes(v, { x: r.x + 6, y, w: r.w - 18, h: r.y + r.h - y - infoH }, {
     x1: EXP_HOURS,
     y1: 100,
@@ -277,7 +277,6 @@ function drawData(v: View, r: Rect, s: ExpView): void {
     g.lineTo(ax.right, ax.Y(dead * 100));
     g.stroke();
     g.restore();
-    if (s.numbers) label(v, v.tr('deadLine', { x: v.fmt.num(dead * 100, 0) }), ax.left + 6, ax.Y(dead * 100) + 12, { size: 11, color: v.th.muted, halo: true });
   }
   if (s.cmp > 0) polyline(v, ax, curve(s.cmp, s.t), v.th.series[1]!, { width: 2.2, dash: [7, 5] });
   polyline(v, ax, curve(s.w, s.t), v.th.series[0]!, { width: 2.6 });
@@ -295,6 +294,10 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   const x0 = r.x + 16;
   const w = r.w - 32;
   let ty = r.y + r.h - infoH + 10;
+  if (s.numbers && dead < 0.985) {
+    label(v, v.tr('deadLine', { x: v.fmt.num(dead * 100, 0) }), x0, ty + 2, { size: 11, color: v.th.muted });
+    ty += 16;
+  }
   const p = probeAt(s.T, s.w, s.t);
   label(v, v.tr('nowExp', { t: v.fmt.num(s.t, 1), x: v.fmt.num(xNow * 100, 0), s: v.tr(`state_${p.state}`) }), x0, ty + 4, { size: 13, weight: 650 });
   ty += 22;

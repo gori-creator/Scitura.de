@@ -5,7 +5,7 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawSphere } from '../../../sim-core/chem';
+import { drawSphere, labelColorOn } from '../../../sim-core/chem';
 import { chargeSup, lewisDots, SHELL_NAMES } from './model';
 import { roleColors, type Box, type Theme } from './util';
 
@@ -128,7 +128,7 @@ export function drawShellAtom(g: CanvasRenderingContext2D, o: ShellAtomOptions):
   drawSphere(g, o.cx, o.cy, nucleus, rc.proton, { dark: t.dark });
   const label = `${o.symbol}${o.charge ? chargeSup(o.charge) : ''}`;
   const fs = Math.max(9, Math.min(nucleus * 0.9, 20)) * (label.length > 3 ? 0.8 : 1);
-  subText(g, label, o.cx, o.cy + fs * 0.04, { size: fs, family: t.font, weight: 800, color: '#fff' });
+  subText(g, label, o.cx, o.cy + fs * 0.04, { size: fs, family: t.font, weight: 800, color: labelColorOn(rc.proton, t) });
 
   // Elektronen
   const er = Math.max(4, Math.min(8, o.R * 0.045));

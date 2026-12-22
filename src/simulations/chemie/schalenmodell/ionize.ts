@@ -256,7 +256,7 @@ function drawInfo(g: CanvasRenderingContext2D, b: Box, o: IonizeSceneOptions): v
       const fb = fitBottom(o.lamp as { width: number; height: number }, ib);
       g.drawImage(o.lamp, fb.x, fb.y, fb.w, fb.h);
     } else drawLampFallback(g, t, ib);
-    solidPill(g, t, de ? 'Natriumdampflampe' : 'sodium vapour lamp', ib.x + ib.w / 2, ib.y + ib.h - 10, rc.accent, 9.5);
+    solidPill(g, t, de ? 'Natriumdampflampe' : 'sodium vapour lamp', ib.x + ib.w / 2, ib.y + ib.h - 4, rc.accent, 11.5);
   }
 }
 

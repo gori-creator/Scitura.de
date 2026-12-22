@@ -150,7 +150,7 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     const pr = (p.q > 0 ? ir * 0.75 : ir) * 0.85;
     drawSphereShadow(g, p.x, p.y, pr, t.dark);
     drawSphere(g, p.x, p.y, pr, p.q > 0 ? ic.cation : ic.anion, { dark: t.dark });
-    if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + 1, { size: ir * 1.25, family: t.font, weight: 800, color: '#fff' });
+    if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + 1, { size: ir * 1.25, family: t.font, weight: 800, color: labelColorOn(p.q > 0 ? ic.cation : ic.anion, t) });
   }
 
   // Elektroden

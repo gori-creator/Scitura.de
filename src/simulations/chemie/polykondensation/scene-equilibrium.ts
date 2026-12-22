@@ -5,7 +5,7 @@
  * Ketten: X̄ₙ = 1 + √(K / w).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { mixColor } from '../../../sim-core/chem';
+import { drawWaterMolecule, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, table, type View } from './common';
 import { sciText } from './format';
 import { equilibriumConversion, equilibriumDegree, hash, repeatMass, SYSTEMS, type SystemId } from './model';
@@ -53,7 +53,7 @@ function drawFlask(v: View, r: Rect, s: EqView): void {
   g.restore();
   // Schmelze: je länger die Ketten, desto zäher (dunkler, glatter)
   const visc = Math.min(1, Math.log10(xn) / 2.5);
-  const melt = mixColor('#f3e6b5', '#c89a44', visc);
+  const melt = mixColor(mixColor(v.th.bg, v.th.series[3]!, 0.2), v.th.series[3]!, visc * 0.75);
   g.save();
   g.beginPath();
   g.arc(fx, fy, R, 0, Math.PI * 2);
@@ -64,7 +64,7 @@ function drawFlask(v: View, r: Rect, s: EqView): void {
   g.fillRect(fx - R, fy - R * 0.1, 2 * R, 2 * R);
   // Blasen (Wasserdampf), weniger je zäher
   if (!v.still) {
-    g.fillStyle = withAlpha('#ffffff', 0.6);
+    g.fillStyle = withAlpha(v.th.dark ? v.th.text : v.th.bg, 0.6);
     const n = Math.round(10 * (1 - visc) + 2);
     for (let i = 0; i < n; i++) {
       const ph = (v.time * (0.4 + hash(i) * 0.4) + hash(i + 5)) % 1;
@@ -166,11 +166,10 @@ function drawZoom(v: View, x: number, y: number, R: number, p: number, w: number
   }
   // Wasser: Anteil, der im Kolben bleibt
   const water = Math.round(12 * p * w + (w < 1 ? 0 : 2));
-  g.fillStyle = v.th.series[5] ?? v.th.muted;
   for (let i = 0; i < water; i++) {
-    g.beginPath();
-    g.arc(x + (hash(i * 13) - 0.5) * R * 1.5, y + R * 0.75 - hash(i * 7) * R * 0.3, 2.2, 0, Math.PI * 2);
-    g.fill();
+    const px = x + (hash(i * 13) - 0.5) * R * 1.5;
+    const py = y + R * 0.75 - hash(i * 7) * R * 0.3;
+    drawWaterMolecule(g, { x: px, y: py, radius: 2.5, angle: i * 0.6, colors: v.colors, theme: v.th });
   }
   g.restore();
   g.save();

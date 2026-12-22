@@ -830,7 +830,7 @@ export default defineSimulation({
       y = para(`ε(${l} nm) = ${epsText(eps)}`, bx, y, bw, fs2, { weight: 600 });
       y = para(`c = ${cText(p.c)}`, bx, y, bw, fs2, { weight: 600 });
       y = para(`E = ε · c · d = ${num(Et, 3)}`, bx, y + 4, bw, fs2 + 1, { weight: 700, color: t.series[0] });
-      y = para(`T = I/I₀ = 10^(−E) = ${num(transmission(Et) * 100, 1)} %`, bx, y, bw, fs2, { weight: 600 });
+      y = para(`T = I/I₀ = 10${tx('⁻ᴱ', '⁻ᴬ')} = ${num(transmission(Et) * 100, 1)} %`, bx, y, bw, fs2, { weight: 600 });
       y += 4;
       if (Et > 1.5) y = para(tx(`Gemessen: E = ${num(Em, 2)}. Bei so wenig Licht verfälscht Streulicht den Messwert – verdünnen!`, `Measured: A = ${num(Em, 2)}. With so little light, stray light distorts the reading – dilute!`), bx, y, bw, fs, { color: t.series[3], weight: 600 });
       else if (eps < 0.1 * D.eps) y = para(tx('Die Wellenlänge liegt weit neben dem Maximum: Die Lösung schluckt hier kaum Licht.', 'The wavelength is far from the maximum: the solution hardly absorbs light here.'), bx, y, bw, fs, { color: t.muted });

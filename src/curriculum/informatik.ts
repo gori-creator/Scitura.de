@@ -1,0 +1,503 @@
+import { L, area, planned, topic } from './helpers';
+import type { Subject } from './types';
+
+/**
+ * Informatik: im Aufbau, nur per Link erreichbar (hidden), mit noindex.
+ * Plan: docs/INFORMATIK-PLAN.md (85 Simulationen in sechs Wellen).
+ * Rahmen mit allen geplanten Simulationen (Stand 20.12.2026). Wer eine Simulation fertig baut,
+ * ersetzt nur ihren `planned(...)`-Eintrag durch den vollständigen Eintrag (status 'ready', slug,
+ * summary, keywords); Bereiche und Themen bleiben, damit parallel nichts kollidiert.
+ */
+export const informatik: Subject = {
+  id: 'informatik',
+  slug: L('informatik', 'computer-science'),
+  title: L('Informatik', 'Computer science'),
+  description: L(
+    'Daten, Algorithmen, Rechner und Netze: Informatik zum Ausprobieren, Schritt für Schritt.',
+    'Data, algorithms, computers and networks: computer science to try out, step by step.',
+  ),
+  status: 'active',
+  hidden: true,
+  areas: [
+    area({
+      id: 'daten-und-codierung',
+      slug: L('daten-und-codierung', 'data-and-encoding'),
+      title: L('Daten und Codierung', 'Data and encoding'),
+      description: L(
+        'Information, Zahlensysteme, Zeichen, Bilder, Kompression und Fehlererkennung.',
+        'Information, number systems, characters, images, compression and error detection.',
+      ),
+      kmk: [],
+      topics: [
+        topic('binaerzahlen', L('Binärzahlen und Stellenwertsysteme', 'Binary numbers and place-value systems'), [
+          // Nr. 1 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'binaerzahlen',
+            status: 'ready',
+            slug: L('binaerzahlen', 'binary-numbers'),
+            title: L('Binärzahlen und Stellenwertsysteme', 'Binary numbers and place-value systems'),
+            summary: L(
+              'Acht Bit-Lampen mit Stellenwerten an- und ausschalten, Dezimal-, Binär- und Hexadezimalzahlen Schritt für Schritt umrechnen (Restverfahren, Horner-Schema), Nibbles und Basen von 2 bis 16 vergleichen. Mit Aufgaben.',
+              'Switch eight bit lamps with their place values on and off, convert decimal, binary and hexadecimal numbers step by step (repeated division, Horner’s method), compare nibbles and bases from 2 to 16. With tasks.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Binärzahl', 'Dualzahl', 'Dualsystem', 'Bit', 'Byte', 'Stellenwertsystem', 'Hexadezimalzahl', 'Hexadezimalsystem', 'Oktalzahl', 'Restverfahren', 'Horner-Schema', 'Nibble', 'Zahlensystem umrechnen', 'Basis'],
+              ['binary number', 'binary system', 'bit', 'byte', 'place-value system', 'positional notation', 'hexadecimal', 'octal', 'repeated division', 'Horner’s method', 'nibble', 'base conversion', 'radix'],
+            ),
+          },
+        ]),
+        topic('rastergrafik', L('Bilder und Farben', 'Images and colours'), [
+          // Nr. 4 in docs/INFORMATIK-PLAN.md
+          planned('pixelgrafik', L('Pixel, Auflösung und Farben', 'Pixels, resolution and colours'), [5, 11]),
+          // Nr. 47 in docs/INFORMATIK-PLAN.md
+          planned('vektorgrafik', L('Vektor- und Rastergrafik', 'Vector and raster graphics'), [5, 10]),
+        ]),
+        topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
+          // Nr. 41 in docs/INFORMATIK-PLAN.md
+          planned('zeichencodierung', L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'), [5, 11]),
+        ]),
+        topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
+          // Nr. 42 in docs/INFORMATIK-PLAN.md
+          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+        ]),
+        topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
+          // Nr. 43 in docs/INFORMATIK-PLAN.md
+          planned('pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [5, 11]),
+        ]),
+        topic('kompression', L('Kompression', 'Compression'), [
+          // Nr. 45 in docs/INFORMATIK-PLAN.md
+          planned('lauflaengencodierung', L('Kompression mit Lauflängen', 'Compression with run-length encoding'), [5, 10]),
+          // Nr. 46 in docs/INFORMATIK-PLAN.md
+          planned('huffman', L('Huffman-Codierung', 'Huffman coding'), [9, 13]),
+        ]),
+        topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
+          // Nr. 49 in docs/INFORMATIK-PLAN.md
+          planned('dateisystem', L('Ordner, Pfade und Bäume', 'Folders, paths and trees'), [5, 8]),
+        ]),
+        topic('hypertext-html', L('Hypertext und HTML', 'Hypertext and HTML'), [
+          // Nr. 53 in docs/INFORMATIK-PLAN.md
+          planned('html-css', L('Webseiten: Inhalt, Struktur und Gestaltung', 'Web pages: content, structure and design'), [6, 10]),
+        ]),
+        topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
+          // Nr. 40 in docs/INFORMATIK-PLAN.md
+          planned('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'), [7, 12]),
+        ]),
+        topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
+          // Nr. 44 in docs/INFORMATIK-PLAN.md
+          planned('paritaet-hamming', L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'), [7, 13]),
+        ]),
+        topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
+          // Nr. 48 in docs/INFORMATIK-PLAN.md
+          planned('abtasten', L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'), [7, 10]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'algorithmen-programmierung',
+      slug: L('algorithmen-programmierung', 'algorithms-programming'),
+      title: L('Algorithmen und Programmierung', 'Algorithms and programming'),
+      description: L(
+        'Algorithmen entwerfen, darstellen und in Programme umsetzen.',
+        'Designing and representing algorithms and turning them into programs.',
+      ),
+      kmk: [],
+      topics: [
+        topic('kontrollstrukturen', L('Algorithmen und Kontrollstrukturen', 'Algorithms and control structures'), [
+          // Nr. 2 in docs/INFORMATIK-PLAN.md
+          planned('roboter-programmieren', L('Programmieren mit Blöcken: Roboter in der Miniwelt', 'Programming with blocks: robot in a mini world'), [5, 10]),
+        ]),
+        topic('darstellung-algorithmen', L('Darstellung von Algorithmen', 'Representing algorithms'), [
+          // Nr. 27 in docs/INFORMATIK-PLAN.md
+          planned('struktogramm', L('Struktogramm, Programmablaufplan und Pseudocode', 'Structure diagram, flowchart and pseudocode'), [6, 13]),
+        ]),
+        topic('objektorientierung', L('Objektorientierung', 'Object orientation'), [
+          // Nr. 28 in docs/INFORMATIK-PLAN.md
+          planned('objekte-klassen', L('Objekte und Klassen', 'Objects and classes'), [6, 13]),
+        ]),
+        topic('textprogrammierung', L('Textbasierte Programmierung', 'Text-based programming'), [
+          // Nr. 3 in docs/INFORMATIK-PLAN.md
+          planned('pseudocode-werkstatt', L('Programmieren Schritt für Schritt (Python-nah)', 'Programming step by step (Python-like)'), [8, 13]),
+        ]),
+        topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
+          // Nr. 84 in docs/INFORMATIK-PLAN.md
+          planned('systemdynamik', L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'), [9, 13]),
+        ]),
+        topic('rekursion', L('Rekursion', 'Recursion'), [
+          // Nr. 18 in docs/INFORMATIK-PLAN.md
+          planned('rekursion', L('Rekursion', 'Recursion'), [10, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'datenstrukturen-algorithmen',
+      slug: L('datenstrukturen-algorithmen', 'data-structures-algorithms'),
+      title: L('Datenstrukturen und klassische Algorithmen', 'Data structures and classic algorithms'),
+      description: L(
+        'Suchen, Sortieren, Listen, Bäume, Graphen und ihre Laufzeit.',
+        'Searching, sorting, lists, trees, graphs and their running time.',
+      ),
+      kmk: [],
+      topics: [
+        topic('suchen', L('Suchen', 'Searching'), [
+          // Nr. 7 in docs/INFORMATIK-PLAN.md
+          planned('suchen', L('Lineare und binäre Suche', 'Linear and binary search'), [7, 13]),
+        ]),
+        topic('sortieren', L('Einfache Sortierverfahren', 'Simple sorting algorithms'), [
+          // Nr. 6 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'sortieren',
+            status: 'ready',
+            slug: L('sortieren', 'sorting'),
+            title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
+            summary: L(
+              'Balken oder Karten selbst sortieren, dann Bubblesort, Selectionsort und Insertionsort Schritt für Schritt mit Code-Zeile verfolgen: Vergleiche und Vertauschungen zählen, günstige und ungünstige Eingaben, Wettlauf und Aufwand über n. Mit Aufgaben.',
+              'Sort bars or cards yourself, then follow bubble sort, selection sort and insertion sort step by step with the code line: count comparisons and swaps, best and worst inputs, a race and the cost over n. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Sortieren', 'Sortierverfahren', 'Sortieralgorithmus', 'Bubblesort', 'Selectionsort', 'Insertionsort', 'Sortieren durch Auswahl', 'Sortieren durch Einfügen', 'Vergleiche', 'Vertauschungen', 'Laufzeit', 'Aufwand', 'quadratisch', 'Algorithmus'],
+              ['sorting', 'sorting algorithm', 'bubble sort', 'selection sort', 'insertion sort', 'comparisons', 'swaps', 'running time', 'complexity', 'quadratic', 'algorithm'],
+            ),
+          },
+        ]),
+        topic('listen-felder', L('Felder und Listen', 'Arrays and lists'), [
+          // Nr. 21 in docs/INFORMATIK-PLAN.md
+          planned('listen', L('Feld und verkettete Liste', 'Array and linked list'), [9, 13]),
+        ]),
+        topic('graphen', L('Graphen', 'Graphs'), [
+          // Nr. 24 in docs/INFORMATIK-PLAN.md
+          planned('graphen', L('Graphen: modellieren und durchsuchen', 'Graphs: modelling and searching'), [9, 13]),
+        ]),
+        topic('komplexitaet', L('Laufzeit und Komplexität', 'Running time and complexity'), [
+          // Nr. 20 in docs/INFORMATIK-PLAN.md
+          planned('laufzeit', L('Laufzeit und O-Notation', 'Running time and big-O notation'), [10, 13]),
+        ]),
+        topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
+          // Nr. 25 in docs/INFORMATIK-PLAN.md
+          planned('dijkstra', L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'), [10, 13]),
+        ]),
+        topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
+          // Nr. 26 in docs/INFORMATIK-PLAN.md
+          planned('handlungsreisender', L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'), [10, 13]),
+        ]),
+        topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
+          // Nr. 19 in docs/INFORMATIK-PLAN.md
+          planned('mergesort-quicksort', L('Teile und herrsche: Mergesort und Quicksort', 'Divide and conquer: mergesort and quicksort'), [11, 13]),
+        ]),
+        topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
+          // Nr. 22 in docs/INFORMATIK-PLAN.md
+          planned('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [11, 13]),
+        ]),
+        topic('baeume', L('Bäume', 'Trees'), [
+          // Nr. 23 in docs/INFORMATIK-PLAN.md
+          planned('binaerbaum', L('Binäre Suchbäume', 'Binary search trees'), [11, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'theoretische-informatik',
+      slug: L('theoretische-informatik', 'theoretical-computer-science'),
+      title: L('Theoretische Informatik', 'Theoretical computer science'),
+      description: L(
+        'Automaten, formale Sprachen, Turingmaschine und Grenzen der Berechenbarkeit.',
+        'Automata, formal languages, the Turing machine and the limits of computability.',
+      ),
+      kmk: [],
+      topics: [
+        topic('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [
+          // Nr. 8 in docs/INFORMATIK-PLAN.md
+          planned('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [5, 13]),
+        ]),
+        topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
+          // Nr. 31 in docs/INFORMATIK-PLAN.md
+          planned('automat-mit-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [9, 13]),
+        ]),
+        topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
+          // Nr. 85 in docs/INFORMATIK-PLAN.md
+          planned('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [9, 13]),
+        ]),
+        topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
+          // Nr. 33 in docs/INFORMATIK-PLAN.md
+          planned('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [10, 13]),
+        ]),
+        topic('turingmaschine', L('Turingmaschine', 'Turing machine'), [
+          // Nr. 35 in docs/INFORMATIK-PLAN.md
+          planned('turingmaschine', L('Turingmaschine', 'Turing machine'), [11, 13]),
+        ]),
+        topic('berechenbarkeit', L('Berechenbarkeit und Halteproblem', 'Computability and the halting problem'), [
+          // Nr. 36 in docs/INFORMATIK-PLAN.md
+          planned('halteproblem', L('Grenzen der Berechenbarkeit', 'Limits of computability'), [11, 13]),
+        ]),
+        topic('nea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [
+          // Nr. 32 in docs/INFORMATIK-PLAN.md
+          planned('nea-dea', L('Nichtdeterministische Automaten', 'Nondeterministic automata'), [12, 13]),
+        ]),
+        topic('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [
+          // Nr. 34 in docs/INFORMATIK-PLAN.md
+          planned('kellerautomat', L('Kellerautomat', 'Pushdown automaton'), [12, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'technische-informatik',
+      slug: L('technische-informatik', 'computer-engineering'),
+      title: L('Technische Informatik', 'Computer engineering'),
+      description: L(
+        'Logik, Schaltungen, Rechneraufbau, Betriebssystem und Physical Computing.',
+        'Logic, circuits, computer architecture, operating systems and physical computing.',
+      ),
+      kmk: [],
+      topics: [
+        topic('computer-aufbau', L('Aufbau des Computers', 'Structure of a computer'), [
+          // Nr. 50 in docs/INFORMATIK-PLAN.md
+          planned('computer-aufbau', L('Was steckt im Computer? Das EVA-Prinzip', 'What is inside a computer? The IPO principle'), [5, 9]),
+        ]),
+        topic('geschichte', L('Geschichte der Informatik', 'History of computing'), [
+          // Nr. 82 in docs/INFORMATIK-PLAN.md
+          planned('rechenmaschinen', L('Rechenmaschinen der Geschichte', 'Calculating machines through history'), [5, 10]),
+        ]),
+        topic('aussagenlogik', L('Aussagenlogik', 'Propositional logic'), [
+          // Nr. 37 in docs/INFORMATIK-PLAN.md
+          planned('aussagenlogik', L('Aussagenlogik und Wahrheitstafeln', 'Propositional logic and truth tables'), [6, 13]),
+        ]),
+        topic('physical-computing', L('Physical Computing', 'Physical computing'), [
+          // Nr. 55 in docs/INFORMATIK-PLAN.md
+          planned('mikrocontroller', L('Mikrocontroller mit Sensoren und Aktoren', 'Microcontrollers with sensors and actuators'), [7, 13]),
+        ]),
+        topic('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [
+          // Nr. 5 in docs/INFORMATIK-PLAN.md
+          planned('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [8, 13]),
+        ]),
+        topic('von-neumann', L('Von-Neumann-Rechner', 'Von Neumann computer'), [
+          // Nr. 14 in docs/INFORMATIK-PLAN.md
+          planned('von-neumann-rechner', L('Von-Neumann-Rechner und Assembler', 'Von Neumann computer and assembly language'), [9, 13]),
+        ]),
+        topic('addierer', L('Addierer', 'Adders'), [
+          // Nr. 38 in docs/INFORMATIK-PLAN.md
+          planned('addierer', L('Halb- und Volladdierer', 'Half and full adders'), [9, 13]),
+        ]),
+        topic('flipflop', L('Speicherschaltung', 'Memory circuits'), [
+          // Nr. 39 in docs/INFORMATIK-PLAN.md
+          planned('flipflop', L('Speichern mit Flipflops', 'Storing with flip-flops'), [9, 13]),
+        ]),
+        topic('betriebssystem', L('Betriebssystem und Prozesse', 'Operating system and processes'), [
+          // Nr. 73 in docs/INFORMATIK-PLAN.md
+          planned('scheduling', L('Prozesse und Scheduling', 'Processes and scheduling'), [9, 13]),
+          // Nr. 74 in docs/INFORMATIK-PLAN.md
+          planned('synchronisation', L('Nebenläufigkeit und Synchronisation', 'Concurrency and synchronisation'), [12, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'netze-und-internet',
+      slug: L('netze-und-internet', 'networks-and-internet'),
+      title: L('Netze und Internet', 'Networks and the internet'),
+      description: L(
+        'Aufbau des Internets, Adressen, Pakete, Protokolle und Suchmaschinen.',
+        'Structure of the internet, addresses, packets, protocols and search engines.',
+      ),
+      kmk: [],
+      topics: [
+        topic('internet-aufbau', L('Aufbau des Internets', 'Structure of the internet'), [
+          // Nr. 11 in docs/INFORMATIK-PLAN.md
+          planned('internet-weg', L('Wie eine Webseite zu dir kommt', 'How a web page reaches you'), [5, 13]),
+        ]),
+        topic('routing-pakete', L('Pakete und Routing', 'Packets and routing'), [
+          // Nr. 12 in docs/INFORMATIK-PLAN.md
+          planned('routing', L('Datenpakete und Routing', 'Data packets and routing'), [7, 13]),
+        ]),
+        topic('suchmaschinen', L('Suchmaschinen', 'Search engines'), [
+          // Nr. 54 in docs/INFORMATIK-PLAN.md
+          planned('suchmaschine', L('Wie eine Suchmaschine arbeitet', 'How a search engine works'), [7, 10]),
+        ]),
+        topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
+          // Nr. 57 in docs/INFORMATIK-PLAN.md
+          planned('netzwerk-adressen', L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'), [8, 13]),
+        ]),
+        topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
+          // Nr. 56 in docs/INFORMATIK-PLAN.md
+          planned('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [9, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'datenbanken',
+      slug: L('datenbanken', 'databases'),
+      title: L('Datenbanken und Datenverarbeitung', 'Databases and data processing'),
+      description: L(
+        'Tabellenkalkulation, Datenbanken, Abfragen und Datenmodelle.',
+        'Spreadsheets, databases, queries and data models.',
+      ),
+      kmk: [],
+      topics: [
+        topic('tabellenkalkulation', L('Tabellenkalkulation', 'Spreadsheets'), [
+          // Nr. 51 in docs/INFORMATIK-PLAN.md
+          planned('tabellenkalkulation', L('Tabellenkalkulation: Formeln und Zellbezüge', 'Spreadsheets: formulas and cell references'), [7, 9]),
+        ]),
+        topic('datenbank-grundlagen', L('Datenbank-Grundlagen', 'Database basics'), [
+          // Nr. 52 in docs/INFORMATIK-PLAN.md
+          planned('datenbank-tabellen', L('Tabellen, Datensätze und Schlüssel', 'Tables, records and keys'), [7, 10]),
+        ]),
+        topic('sql', L('SQL-Abfragen', 'SQL queries'), [
+          // Nr. 13 in docs/INFORMATIK-PLAN.md
+          planned('sql-abfragen', L('Datenbanken abfragen mit SQL', 'Querying databases with SQL'), [8, 13]),
+        ]),
+        topic('er-modell', L('ER-Modell', 'ER model'), [
+          // Nr. 29 in docs/INFORMATIK-PLAN.md
+          planned('er-modell', L('ER-Modell und relationales Schema', 'ER model and relational schema'), [9, 13]),
+        ]),
+        topic('normalisierung', L('Normalisierung', 'Normalisation'), [
+          // Nr. 30 in docs/INFORMATIK-PLAN.md
+          planned('normalisierung', L('Redundanz, Anomalien und Normalformen', 'Redundancy, anomalies and normal forms'), [9, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'kryptologie-und-sicherheit',
+      slug: L('kryptologie-und-sicherheit', 'cryptology-and-security'),
+      title: L('Kryptologie und Sicherheit', 'Cryptology and security'),
+      description: L(
+        'Verschlüsseln, Entschlüsseln, Signaturen und sicherer Umgang mit Daten.',
+        'Encrypting, decrypting, signatures and handling data securely.',
+      ),
+      kmk: [],
+      topics: [
+        topic('klassische-verschluesselung', L('Klassische Verschlüsselung', 'Classical encryption'), [
+          // Nr. 9 in docs/INFORMATIK-PLAN.md
+          planned('caesar', L('Caesar-Verschlüsselung', 'Caesar encryption'), [5, 11]),
+        ]),
+        topic('transposition', L('Transposition', 'Transposition'), [
+          // Nr. 58 in docs/INFORMATIK-PLAN.md
+          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+        ]),
+        topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
+          // Nr. 65 in docs/INFORMATIK-PLAN.md
+          planned('passwoerter', L('Sichere Passwörter', 'Secure passwords'), [5, 13]),
+        ]),
+        topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
+          // Nr. 59 in docs/INFORMATIK-PLAN.md
+          planned('haeufigkeitsanalyse', L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'), [7, 13]),
+        ]),
+        topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
+          // Nr. 66 in docs/INFORMATIK-PLAN.md
+          planned('phishing', L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'), [7, 13]),
+        ]),
+        topic('steganografie', L('Steganografie', 'Steganography'), [
+          // Nr. 83 in docs/INFORMATIK-PLAN.md
+          planned('steganografie', L('Steganografie: versteckte Botschaften', 'Steganography: hidden messages'), [7, 10]),
+        ]),
+        topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
+          // Nr. 60 in docs/INFORMATIK-PLAN.md
+          planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
+        ]),
+        topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
+          // Nr. 10 in docs/INFORMATIK-PLAN.md
+          planned('asymmetrische-verschluesselung', L('Asymmetrische Verschlüsselung: das Schlüsselpaar', 'Asymmetric encryption: the key pair'), [9, 13]),
+        ]),
+        topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
+          // Nr. 64 in docs/INFORMATIK-PLAN.md
+          planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
+        ]),
+        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
+          // Nr. 61 in docs/INFORMATIK-PLAN.md
+          planned('one-time-pad', L('XOR und One-Time-Pad', 'XOR and the one-time pad'), [10, 13]),
+        ]),
+        topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
+          // Nr. 75 in docs/INFORMATIK-PLAN.md
+          planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
+        ]),
+        topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
+          // Nr. 62 in docs/INFORMATIK-PLAN.md
+          planned('diffie-hellman', L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'), [11, 13]),
+          // Nr. 63 in docs/INFORMATIK-PLAN.md
+          planned('rsa', L('RSA am kleinen Beispiel', 'RSA with a small example'), [11, 13]),
+        ]),
+        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
+          // Nr. 76 in docs/INFORMATIK-PLAN.md
+          planned('blockchiffre', L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'), [12, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'kuenstliche-intelligenz',
+      slug: L('kuenstliche-intelligenz', 'artificial-intelligence'),
+      title: L('Künstliche Intelligenz und maschinelles Lernen', 'Artificial intelligence and machine learning'),
+      description: L(
+        'Wie Maschinen aus Daten lernen: Bäume, Neuronen, Cluster und Sprachmodelle.',
+        'How machines learn from data: trees, neurons, clusters and language models.',
+      ),
+      kmk: [],
+      topics: [
+        topic('entscheidungsbaum', L('Entscheidungsbaum', 'Decision tree'), [
+          // Nr. 15 in docs/INFORMATIK-PLAN.md
+          planned('entscheidungsbaum', L('Entscheidungsbaum lernen', 'Learning a decision tree'), [5, 11]),
+        ]),
+        topic('neuron-perzeptron', L('Neuron und Perzeptron', 'Neuron and perceptron'), [
+          // Nr. 16 in docs/INFORMATIK-PLAN.md
+          planned('kuenstliches-neuron', L('Künstliches Neuron und Perzeptron', 'Artificial neuron and perceptron'), [5, 13]),
+        ]),
+        topic('neuronale-netze', L('Neuronale Netze', 'Neural networks'), [
+          // Nr. 17 in docs/INFORMATIK-PLAN.md
+          planned('neuronales-netz', L('Neuronales Netz trainieren', 'Training a neural network'), [7, 13]),
+        ]),
+        topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
+          // Nr. 68 in docs/INFORMATIK-PLAN.md
+          planned('klassifikation', L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'), [7, 13]),
+        ]),
+        topic('spielbaum', L('Spielbäume', 'Game trees'), [
+          // Nr. 72 in docs/INFORMATIK-PLAN.md
+          planned('spielbaum', L('Spielbäume: NIM und Tic-Tac-Toe', 'Game trees: Nim and tic-tac-toe'), [7, 11]),
+        ]),
+        topic('sprachmodelle', L('Sprachmodelle', 'Language models'), [
+          // Nr. 71 in docs/INFORMATIK-PLAN.md
+          planned('sprachmodell', L('Sprachmodell: das nächste Wort', 'Language model: the next word'), [8, 13]),
+        ]),
+        topic('knn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [
+          // Nr. 69 in docs/INFORMATIK-PLAN.md
+          planned('naechste-nachbarn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [9, 13]),
+        ]),
+        topic('unueberwachtes-lernen', L('Unüberwachtes Lernen', 'Unsupervised learning'), [
+          // Nr. 70 in docs/INFORMATIK-PLAN.md
+          planned('k-means', L('Gruppen finden mit k-Means', 'Finding groups with k-means'), [9, 13]),
+        ]),
+        topic('regression', L('Lineare Regression', 'Linear regression'), [
+          // Nr. 77 in docs/INFORMATIK-PLAN.md
+          planned('lineare-regression', L('Lernen als Kurvenanpassung: lineare Regression', 'Learning as curve fitting: linear regression'), [10, 13]),
+        ]),
+        topic('wissensbasen', L('Wissensbasen', 'Knowledge bases'), [
+          // Nr. 78 in docs/INFORMATIK-PLAN.md
+          planned('wissensbasis', L('Wissensbasis und Schlussfolgern', 'Knowledge base and reasoning'), [10, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'informatik-und-gesellschaft',
+      slug: L('informatik-und-gesellschaft', 'computing-and-society'),
+      title: L('Informatik und Gesellschaft', 'Computing and society'),
+      description: L(
+        'Datenschutz, Nachhaltigkeit, Fertigung und neue Technologien.',
+        'Data protection, sustainability, fabrication and new technologies.',
+      ),
+      kmk: [],
+      topics: [
+        topic('datenschutz', L('Datenschutz', 'Data protection'), [
+          // Nr. 67 in docs/INFORMATIK-PLAN.md
+          planned('datenspuren', L('Datenspuren und Datenschutz', 'Data traces and data protection'), [6, 13]),
+        ]),
+        topic('modellierung-3d', L('3D-Modellierung', '3D modelling'), [
+          // Nr. 80 in docs/INFORMATIK-PLAN.md
+          planned('3d-modellierung', L('3D-Modellierung aus Grundkörpern', '3D modelling from basic solids'), [7, 10]),
+        ]),
+        topic('nachhaltigkeit', L('Nachhaltigkeit', 'Sustainability'), [
+          // Nr. 81 in docs/INFORMATIK-PLAN.md
+          planned('digitaler-fussabdruck', L('Energie und CO₂ digitaler Systeme', 'Energy and CO₂ of digital systems'), [7, 13]),
+        ]),
+        topic('quanteninformatik', L('Quanteninformatik', 'Quantum computing'), [
+          // Nr. 79 in docs/INFORMATIK-PLAN.md
+          planned('quantenbit', L('Quantenbits (Einführung)', 'Qubits (introduction)'), [11, 13]),
+        ]),
+      ],
+    }),
+  ],
+};

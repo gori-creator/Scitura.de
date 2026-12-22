@@ -5,7 +5,7 @@
  */
 
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { drawSphere } from '../../../sim-core/chem';
+import { drawSphere, labelColorOn } from '../../../sim-core/chem';
 import { drawButton } from './atom';
 import { checkFormula, COUNT_MAX, crossUnreduced, ionText, signed, subscript, type IonOption } from './model';
 import { saltFormula } from '../../../sim-core/chem';
@@ -128,7 +128,7 @@ function drawParticles(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptio
       g.restore();
       const label = ionText(s.ion.formula, s.ion.charge);
       if (s.ion.poly) solidPill(g, t, label, p.x, py + r + 12, s.col, Math.max(10, Math.min(13, r * 0.55)));
-      else subText(g, label, p.x, py + 1, { size: Math.max(9, Math.min(15, r * 0.62)), family: t.font, weight: 800, color: '#fff' });
+      else subText(g, label, p.x, py + 1, { size: Math.max(9, Math.min(15, r * 0.62)), family: t.font, weight: 800, color: labelColorOn(s.col, t) });
     });
     // Knöpfe
     const by = b.y + b.h - btn - 10;
