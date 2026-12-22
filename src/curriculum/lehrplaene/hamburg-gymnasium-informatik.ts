@@ -136,7 +136,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.1",
           title: L("Intelligente Suchverfahren (Themenfeld 3, Wahlmodul)", "Intelligent search methods (topic field 3, elective module)"),
           summary: L("Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität.", "Divide and conquer, iteration, search space as a graph, depth-first and breadth-first search, backtracking, heuristics, greedy algorithms (Dijkstra, Prim, Kruskal), data structures list and tree, recursion and tail recursion, big-O notation; higher level: A* algorithm, limits of computability, time complexity."),
-          simulations: ["rekursion"],
+          simulations: ["rekursion", "laufzeit"],
         },
         {
           code: "S3.2",

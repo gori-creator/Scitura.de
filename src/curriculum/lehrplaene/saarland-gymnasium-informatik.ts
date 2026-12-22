@@ -270,6 +270,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.2.1",
               title: L("Problemverständnis, Lösungsentwicklung, Aufwand und Bewertung", "Understanding problems, developing solutions, effort and assessment"),
               summary: L("Abstrakte Darstellung von Probleminstanzen, optimale Lösung, Brute-Force-Ansatz, Heuristik (z. B. Greedy), Aufwandsvergleich; Beispiele wie Handlungsreisender, kürzeste Wege, Rucksack, Behälter- und Aufgabenplanung.", "Abstract representation of problem instances, optimal solution, brute-force approach, heuristics (for example greedy), comparing effort; examples such as travelling salesman, shortest paths, knapsack, bin packing and scheduling."),
+              simulations: ["laufzeit"],
             },
           ],
         },
@@ -368,6 +369,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H5",
           title: L("Komplexitätstheorie (nur LK, 5 %)", "Complexity theory (advanced course only, 5 %)"),
           summary: L("Problemgröße und Laufzeit, best-, average- und worst-case, O-Notation, Klassen P und NP, P-NP-Problem.", "Problem size and running time, best, average and worst case, big-O notation, classes P and NP, the P vs NP problem."),
+          simulations: ["laufzeit"],
         },
         {
           code: "H6",

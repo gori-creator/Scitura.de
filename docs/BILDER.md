@@ -4817,6 +4817,33 @@ Steckbrief: `docs/informatik/steckbriefe/quicksort.md`. Ablage `src/assets/sims/
 | `nadel` | `src/assets/sims/quicksort/pinnnadel.webp` | 384 × 384 | Selbst aufteilen (Pivot liegt fest); Schritt für Schritt (Ende); Üben | gezeichnete Pinnnadel in einer Korkplatte |
 | `hund` | `src/assets/sims/quicksort/hund-kreis.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | gezeichneter Hund, der im Kreis läuft |
 
+### Laufzeit und O-Notation (laufzeit)
+
+Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`. Ablage `src/assets/sims/laufzeit/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 45 Nr. 1–7); Titelbild Runde 45 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 45.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `zaehler` | `src/assets/sims/laufzeit/handzaehler.webp` (aus `roboter-programmieren/handzaehler.webp`) | 384 × 384 | Schritte zählen (eine Schleife, zwei Schleifen); Üben | gezeichnetes Motiv |
+| `eier` | `src/assets/sims/laufzeit/eierkarton.webp` (aus `pseudocode-werkstatt/eierkarton.webp`) | 384 × 384 | Schritte zählen (Schleife in der Schleife) | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/laufzeit/stoppuhr.webp` (aus `sortieren/stoppuhr.webp`) | 384 × 384 | Zeit messen; In einer Sekunde; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/laufzeit/sanduhr.webp` (aus `insertion-sort/sanduhr.webp`) | 384 × 384 | In einer Sekunde (Wie lange dauert es?) | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/laufzeit/handy.webp` (aus `lgs-grafisch/handy.webp`) | 384 × 384 | In einer Sekunde (1 Million Schritte) | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/laufzeit/laptop.webp` (aus `leistung/laptop.webp`) | 384 × 384 | In einer Sekunde (1 Milliarde Schritte) | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/laufzeit/lupe.webp` (aus `quicksort/lupe.webp`) | 384 × 384 | Drei Fälle (Linear Search); Üben | gezeichnetes Motiv |
+| `buch` | `src/assets/sims/laufzeit/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | 384 × 384 | Drei Fälle (Binary Search) | gezeichnetes Motiv |
+| `karten` | `src/assets/sims/laufzeit/spielkarten-faecher.webp` (aus `sortieren/spielkarten-faecher.webp`) | 384 × 384 | Drei Fälle (Insertion Sort) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/laufzeit/treppe.webp` (aus `quicksort/treppe.webp`) | 384 × 384 | Drei Fälle (Quicksort) | gezeichnetes Motiv |
+| `schloss` | `src/assets/sims/laufzeit/zahlenschloss.webp` (aus `zaehlprinzip/zahlenschloss.webp`) | 384 × 384 | Üben (alle Möglichkeiten probieren) | gezeichnetes Motiv |
+| `rechner` | `src/assets/sims/laufzeit/taschenrechner.webp` | 384 × 384 | Schritte zählen (Summe mit Formel) | gezeichneter Taschenrechner |
+| `glaeser` | `src/assets/sims/laufzeit/glaeser-anstossen.webp` | 384 × 384 | Schritte zählen (jeder mit jedem) | zwei gezeichnete Gläser, die sich berühren |
+| `papier` | `src/assets/sims/laufzeit/papier-gefaltet.webp` | 384 × 384 | Schritte zählen (immer wieder halbieren); Üben | gezeichnetes Blatt mit Kästchen und umgeklappter Ecke |
+| `reis` | `src/assets/sims/laufzeit/schachbrett-reis.webp` | 384 × 384 | Schritte zählen (alle Auswahlen); Wachstum (2ⁿ) | gezeichnetes Schachbrett mit Körnern, je Feld doppelt so viele |
+| `server` | `src/assets/sims/laufzeit/serverschrank.webp` | 384 × 384 | In einer Sekunde (1 Billion Schritte); Üben | gezeichneter Schrank mit Einschüben und Lämpchen |
+| `schranke` | `src/assets/sims/laufzeit/hoehenbegrenzung.webp` | 384 × 384 | O-Notation (Schranke); Üben | gezeichneter Balken über einem Wagen |
+| `puzzle` | `src/assets/sims/laufzeit/puzzle.webp` | 384 × 384 | Finden und prüfen; Üben | drei gezeichnete Puzzleteile |
+| `hase` | `src/assets/sims/laufzeit/hase.webp` (Kopie aus `quicksort/hase.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+| `schnecke` | `src/assets/sims/laufzeit/schnecke.webp` (Kopie aus `quicksort/schnecke.webp`, dort bestellt: Runde 43) | 384 × 384 | Wachstum vergleichen; Üben | gezeichnetes Motiv |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

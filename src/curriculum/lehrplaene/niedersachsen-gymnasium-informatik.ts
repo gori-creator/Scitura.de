@@ -73,7 +73,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S3.2",
           title: L("Algorithmisieren und Implementieren", "Algorithmising and implementing"),
           summary: L("Grafische Programmierung und textbasierte Sprache, Struktogramm und Tracetabelle, Variablen, Bedingungen und Schleifen, Objekte und Attribute, Testen, Effizienzvergleich.", "Graphical programming and a text-based language, structure diagram and trace table, variables, conditions and loops, objects and attributes, testing, efficiency comparison."),
-          simulations: ["roboter-programmieren", "pseudocode-werkstatt"],
+          simulations: ["roboter-programmieren", "pseudocode-werkstatt", "laufzeit"],
         },
         {
           code: "S4.1",
@@ -160,7 +160,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Funktionsweise gegebener Algorithmen analysieren, in Worten darstellen; Variablentypen, lokale und globale Variablen, Übergabeparameter und Rückgabewerte. Nur eA: Effizienz mit Abschätzung von Speicherbedarf und Operationenzahl, Rekursion, Teile-und-herrsche.", "Analysing given algorithms and describing them verbally; variable types, local and global variables, parameters and return values. Advanced level only: efficiency with estimates of memory and number of operations, recursion, divide and conquer."),
-              simulations: ["pseudocode-werkstatt", "rekursion", "merge-sort", "quicksort"],
+              simulations: ["pseudocode-werkstatt", "rekursion", "merge-sort", "quicksort", "laufzeit"],
             },
             {
               code: "LF1.2",

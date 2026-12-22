@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 45 · Informatik: Bilder für `laufzeit` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–44 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r45-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Programme, Punktbilder, Kurven und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Elf Fotos sind schon da und übernommen. Hase und Schnecke sind schon für `quicksort` bestellt (Runde 43 Nr. 3 und 4): Nach der Lieferung genügt eine Kopie, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/laufzeit.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `taschenrechner.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 2 | `glaeser-anstossen.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 3 | `papier-gefaltet.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 4 | `schachbrett-reis.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 5 | `serverschrank.webp` | 384 × 384 | transparent | laufzeit | mittel | offen |
+| 6 | `hoehenbegrenzung.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+| 7 | `puzzle.webp` | 384 × 384 | transparent | laufzeit | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schritte zählen (Summe mit Formel) | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichneter Taschenrechner | Eine Rechnung, egal wie groß n ist. |
+| 2 | Schritte zählen (jeder mit jedem) | ca. 150 × 146 / – (Üben ca. 286 × 150) | zwei gezeichnete Gläser, die sich berühren | Jeder stößt mit jedem an: Zahl der Paare. |
+| 3 | Schritte zählen (immer wieder halbieren); Üben | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichnetes Blatt mit Kästchen und umgeklappter Ecke | Bei jedem Falten halbiert sich die Fläche. |
+| 4 | Schritte zählen (alle Auswahlen); Wachstum (2ⁿ) | ca. 150 × 146 / – (Üben ca. 286 × 150) | gezeichnetes Schachbrett mit Körnern, je Feld doppelt so viele | Mit jedem Feld doppelt so viele Körner. |
+| 5 | In einer Sekunde (1 Billion Schritte); Üben | ca. 176 × 152 / ca. 92 × 92 | gezeichneter Schrank mit Einschüben und Lämpchen | Großrechner: viele Schritte je Sekunde. |
+| 6 | O-Notation (Schranke); Üben | ca. 262 × 95 / ca. 286 × 160 (Üben) | gezeichneter Balken über einem Wagen | Was darunter bleibt, passt: So wirkt eine obere Schranke. |
+| 7 | Finden und prüfen; Üben | ca. 110 × 170 / – | drei gezeichnete Puzzleteile | Legen dauert lange, prüfen geht mit einem Blick. |
+
+### Prompts
+
+1. > A simple grey pocket calculator with blank unlabelled keys and an empty display, seen from the front and slightly from above
+2. > Two drinking glasses filled with orange juice clinking together at the rims, tilted towards each other, no hands
+3. > One sheet of white squared paper folded in half several times and partly unfolded again, showing clear crease lines that divide it into eight equal fields, seen from slightly above
+4. > Corner section of a wooden chessboard with grains of rice on the squares of the front row: one grain on the first square, two grains on the second, four on the third, eight on the fourth and sixteen on the fifth, all other squares empty, seen from slightly above
+5. > A black server rack cabinet filled with rows of servers with small green status lights, front view slightly from the side
+6. > A free-standing red and white striped height limit barrier over a driveway, two posts and one horizontal bar, a small blue delivery van standing below the bar with a little space above its roof, seen from the front and slightly from the side
+7. > A small jigsaw puzzle in plain blue, green and orange pieces, most pieces joined, three loose pieces lying next to it, seen from slightly above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `laufzeit` | three wooden toy cars on three ramps on a light table: the first ramp almost flat, the second rising evenly, the third curving upwards steeper and steeper, a silver stopwatch lying in front | offen |
+
 ## Runde 44 · Informatik: Bilder für `sortieren` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–43 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r44-<lauf>`.

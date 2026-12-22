@@ -61,4 +61,4 @@ Lehrsprache (Interpreter als Gegenprobe jeder Schrittzahl), Code-Feld, `sort` (Q
 
 ## Bilder
 
-Runde 45 in `docs/BILDER-WUNSCHLISTE.md`.
+11 Fotos aus anderen Simulationen übernommen, 7 neue und das Titelbild bestellt: Runde 45 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
