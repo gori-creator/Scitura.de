@@ -89,17 +89,21 @@ export function drawRun(v: View, r: Rect, s: RunView): void {
     banner(v, cx, cy, cw, message, s.tone, y + top - cy);
     y += top + 4;
     if (warn) y += paragraph(v, warn, x, y, w, { size: 12.5, weight: 700, color: v.th.series[3], maxLines: 2 }) + 2;
-    if (!empty) drawDiagram(v, { x, y, w, h: 186 }, s.m, s.at, { current: s.config.q, used: s.config.used });
-    y += empty ? 0 : 190;
     // Handy: nur die Regeln, die zum Zustand und zum obersten Zeichen passen
     const top1 = s.config.stack[0] ?? '';
     const here = s.m.rules.filter((q) => q.q === s.config.q && q.X === top1);
+    const buttons = wordButtons(v, s.m.inputs, s.word);
+    // Regeln und Knöpfe darunter müssen ganz auf die Fläche passen, das Diagramm gibt dafür Höhe ab
+    const below = (here.length ? 22 + tableHeight(here.length, 1, 18) : 0) + rowHeight(v, w, buttons.length, 52) + 8;
+    const diagramH = Math.max(130, Math.min(186, r.y + r.h - y - 4 - below));
+    if (!empty) drawDiagram(v, { x, y, w, h: diagramH }, s.m, s.at, { current: s.config.q, used: s.config.used });
+    y += empty ? 0 : diagramH + 4;
     if (here.length) {
       heading(v, v.tr('rulesHere', { q: stateName(s.config.q), x: top1 }), x, y + 11);
       y += 16;
       y += drawRules(v, x, y, w, tableHeight(here.length, 2, 18), here, { next, used: s.config.used }) + 6;
     }
-    y += buttonRow(v, x, y, w, wordButtons(v, s.m.inputs, s.word), 52) + 6;
+    y += buttonRow(v, x, y, w, buttons, 52) + 6;
     if (s.example && r.y + r.h - y >= rowHeight(v, w, s.example.samples.length, 46)) y += buttonRow(v, x, y, w, sampleButtons(v, s.example.samples, s.word), 46) + 6;
     const rest = r.y + r.h - 4 - y;
     if (rest >= 74) {
