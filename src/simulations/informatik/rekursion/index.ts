@@ -8,9 +8,9 @@ import { compareLength, compareMessage, drawCompare, type CompareState } from '.
 import { drawFigureScene, figureMessage, type FigureState } from './scene-figure';
 import { drawHanoi, hanoiMessage, moveAt, type HanoiState } from './scene-hanoi';
 import { drawQuiz, judgeText, partsOf } from './scene-quiz';
-import { drawStack, stackMessage, type StackState } from './scene-stack';
+import { ideaText, drawStack, stackMessage, type StackState } from './scene-stack';
 import { drawTree, treeMessage, type TreeState } from './scene-tree';
-import { STRINGS } from './strings';
+import { fill, STRINGS } from './strings';
 import { checkTask, fixCode, makeTask, SLOTS, type RecTask, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
 
@@ -183,7 +183,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -372,9 +372,9 @@ export default defineSimulation({
       const m = mode();
       const f = ctx.fmt;
       if (m === 'stapel') {
-        const { program, trace } = stackState();
+        const { program, trace, fault } = stackState();
         const o = trace.output.join(', ');
-        return { key: program.idea[lang], res: trace.outcome === 'ok' ? tr('rStack', { o, k: trace.nodes.length, m: trace.maxStack }) : tr('rLimit') };
+        return { key: ideaText({ tr, lang }, program, fault), res: trace.outcome === 'ok' ? tr('rStack', { o, k: trace.nodes.length, m: trace.maxStack }) : tr('rLimit') };
       }
       if (m === 'baum') {
         const { program, trace } = treeState();

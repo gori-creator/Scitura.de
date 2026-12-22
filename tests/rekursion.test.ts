@@ -33,9 +33,9 @@ import { compareLength, compareMessage } from '../src/simulations/informatik/rek
 import { figureMessage } from '../src/simulations/informatik/rekursion/scene-figure';
 import { hanoiMessage, moveAt, phaseOf, sup } from '../src/simulations/informatik/rekursion/scene-hanoi';
 import { judgeText, partsOf } from '../src/simulations/informatik/rekursion/scene-quiz';
-import { stackMessage, stackRows, workOf } from '../src/simulations/informatik/rekursion/scene-stack';
+import { ideaText, stackMessage, stackRows, workOf } from '../src/simulations/informatik/rekursion/scene-stack';
 import { repeated, seenNodes, treeMessage } from '../src/simulations/informatik/rekursion/scene-tree';
-import { STRINGS } from '../src/simulations/informatik/rekursion/strings';
+import { fill, STRINGS } from '../src/simulations/informatik/rekursion/strings';
 import { checkTask, DEEP, fixCode, fixSource, GOALS, judgeFix, makeTask, parseFix, SLOTS, TASK_COUNT, WORDS } from '../src/simulations/informatik/rekursion/tasks';
 
 type Lang = 'de' | 'en';
@@ -47,7 +47,7 @@ const view = (lang: Lang) => ({
   tr: (key: string, vars: Record<string, string | number> = {}) => {
     const s = (STRINGS[lang] as Record<string, string>)[key];
     if (s === undefined) throw new Error(`Text „${key}“ fehlt (${lang})`);
-    return s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+    return fill(s, vars);
   },
 });
 const clean = (s: string) => {
@@ -123,6 +123,21 @@ describe('Programme am Aufrufstapel', () => {
               rows.forEach((r) => expect(`${r.label} ${r.note}`).not.toMatch(/undefined|NaN|\{/));
             });
           }
+  });
+  it('nennt beim Fehler „wird nicht kleiner“ keine kleinere Aufgabe', () => {
+    for (const lang of LANGS) {
+      const trace = stackTrace('fakt', input(), 'gleich');
+      const texts = trace.steps.map((_, at) => stackMessage(view(lang), { program: programOf('fakt'), input: input(), fault: 'gleich', trace, at, hidden: false }).text);
+      expect(texts.join(' ')).not.toMatch(/kleineren Aufgabe|smaller task/);
+      expect(texts.join(' ')).toMatch(/derselben Aufgabe|same task/);
+      expect(ideaText(view(lang), programOf('fakt'), 'gleich')).not.toBe(programOf('fakt').idea[lang]);
+      expect(ideaText(view(lang), programOf('fakt'), 'ok')).toBe(programOf('fakt').idea[lang]);
+    }
+  });
+  it('unterscheidet Einzahl und Mehrzahl', () => {
+    expect(view('de').tr('hEnd', { n: 1, k: 1 })).toContain('1 Scheibe mit 1 Zug.');
+    expect(view('de').tr('hEnd', { n: 3, k: 7 })).toContain('3 Scheiben mit 7 Zügen.');
+    expect(view('en').tr('hPart1', { m: 1 })).toContain('1 disc must');
   });
   it('verdeckt Rückgabewerte in Aufgabenlinks', () => {
     const trace = stackTrace('fakt', input(), 'ok');
