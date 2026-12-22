@@ -24,7 +24,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Lernbereich 1: Informationen und Daten (13 Ustd.)", "Learning area 1: information and data (13 lessons)"),
           summary: L("Unterschied von Information und Daten, Darstellungsformen, Binärzahlen, Datenmengen und Einheiten, Objektorientierung am Klasse-Objekt-Attribut-Modell, Trennung von Inhalt und Design.", "Difference between information and data, forms of representation, binary numbers, data quantities and units, objects through the class-object-attribute model, separating content and design."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "objekte-klassen"],
         },
         {
           code: "7.2",
@@ -41,7 +41,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.W",
           title: L("Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik", "Elective areas: binary arithmetic, computer graphics, history of computing"),
           summary: L("Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik.", "Addition, multiplication and shift operations with binary numbers; image size and colour channels; milestones of computing."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "binaer-rechnen"],
         },
       ],
     },
@@ -53,7 +53,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Lernbereich 1: Algorithmen (9 Ustd.)", "Learning area 1: algorithms (9 lessons)"),
           summary: L("Algorithmusbegriff und Eigenschaften, Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuert) in Blocksprachen, Bedeutung von Algorithmen im Alltag.", "Concept and properties of algorithms, sequence, branch and repetition (counting, pre-test and post-test loops) in block languages, importance of algorithms in daily life."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "struktogramm"],
         },
         {
           code: "8.2",
@@ -99,6 +99,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.W",
           title: L("Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen", "Elective areas: content management, digitisation of data, graphs"),
           summary: L("Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme.", "Content management systems, digitising images, text and audio, graphs for visualising computing problems."),
+          simulations: ["graphen"],
         },
       ],
     },
@@ -147,7 +148,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
-          simulations: ["pseudocode-werkstatt", "rekursion", "laufzeit", "listen", "halteproblem"],
+          simulations: ["pseudocode-werkstatt", "rekursion", "laufzeit", "listen", "halteproblem", "objekte-klassen"],
         },
         {
           code: "GK3",
@@ -194,7 +195,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK2",
           title: L("Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)", "Advanced course LA 2: data structures and algorithms (32 lessons)"),
           summary: L("Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.", "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "rekursion", "listen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "rekursion", "listen", "stapel-schlange", "binaerbaum", "dijkstra"],
         },
         {
           code: "LK3",
@@ -206,6 +207,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK4",
           title: L("Leistungskurs LB 4: Programmierparadigmen (25 Ustd.)", "Advanced course LA 4: programming paradigms (25 lessons)"),
           summary: L("Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung.", "Programming paradigms and classification of programming languages, object-oriented concepts and problem solving."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "LK5",

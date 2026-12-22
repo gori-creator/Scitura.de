@@ -1,5 +1,460 @@
 # Bilder-Wunschliste
 
+## Runde 53 · Informatik: Bilder für `objekte-klassen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–52 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r53-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Klassendiagramme, Linien und Pfeile zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen, wofür eine Klasse steht, und Vergleiche aus dem Alltag. Elf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `vorhaengeschloss.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 2 | `legeformen.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 3 | `ausstechform.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 4 | `karteikarten.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 5 | `puppenhaus.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 6 | `trikots.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 7 | `schulhefte.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+| 8 | `welpe.webp` | 384 × 384 | transparent | objekte-klassen | hoch | offen |
+| 9 | `elektroauto.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+| 10 | `fernbedienung.webp` | 384 × 384 | transparent | objekte-klassen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Referenzen; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Schloss mit zwei Schlüsseln | Zwei Schlüssel öffnen dasselbe Schloss: Zwei Variablen zeigen auf dasselbe Objekt. |
+| 2 | Vererbung (Figuren); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus, Baum und Sonne aus Formen | Ein Bild aus Rechteck, Dreieck und Kreisen, jede Form ein eigenes Objekt. |
+| 3 | Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Ausstechform mit drei Plätzchen | Eine Form, viele Plätzchen: eine Klasse, viele Objekte. |
+| 4 | Referenzen; Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter Kartenstapel | Auf jeder Karte stehen dieselben Felder, aber andere Werte. |
+| 5 | Beziehungen (Haus und Zimmer); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Haus mit vier Zimmern | Zimmer gehören fest zu ihrem Haus: Komposition. |
+| 6 | Beziehungen (Mannschaft und Spieler) | ca. 304 × 230 / ca. 330 × 180 | drei gezeichnete Trikots an einer Leine | Eine Mannschaft hat Spieler, die Spieler gibt es auch ohne sie: Aggregation. |
+| 7 | Beziehungen (Kurs und Kind) | ca. 304 × 230 / ca. 330 × 180 | zwei gezeichnete Hefte mit Stift | Ein Kind besucht mehrere Kurse, ein Kurs hat mehrere Kinder. |
+| 8 | Vererbung (Tiere); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichneter kleiner Hund | Ein Welpe ist ein Hund: Er erbt und macht manches anders. |
+| 9 | Vererbung (Fahrzeuge); Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnetes Auto an der Ladesäule | Ein Elektroauto ist ein Auto mit eigenem Antrieb: überschriebene Methode. |
+| 10 | Üben | ca. 304 × 230 / ca. 330 × 180 | gezeichnete Fernbedienung | Ein Knopfdruck ruft eine Methode auf, ohne dass man ihr Inneres kennt. |
+
+### Prompts
+
+1. > One brass padlock standing upright and two identical brass keys lying beside it, plain metal without lettering, seen from above at an angle
+2. > Flat wooden shapes laid out as a small picture: a red square with a purple triangle on top as a house, a brown narrow rectangle with a green circle as a tree, an orange circle as a sun, seen from above
+3. > A star-shaped metal cookie cutter next to three baked star cookies with different icing colours: white, red and green, seen from above at an angle
+4. > A small stack of blank ruled index cards in white, light blue and light orange, slightly fanned out, no writing, seen from above at an angle
+5. > An open wooden dollhouse seen from the front with a red roof and four furnished rooms, no figures inside, front view at a slight angle
+6. > Three plain blue sports jerseys hanging side by side on a clothes line with wooden pegs, no numbers, no lettering, no logos, front view
+7. > Two school exercise books, one blue and one green, with blank white label fields, slightly overlapping, and a pencil beside them, seen from above at an angle
+8. > A small light brown puppy with floppy ears sitting upright and looking to the camera, short fur, front view at a slight angle
+9. > A small green electric car connected by a cable to a white charging post, no lettering, no logos, blank number plate, side view at a slight angle
+10. > A simple grey remote control with coloured round buttons without any symbols or numbers, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `objekte-klassen` | a wooden table with one large blue architectural drawing of a small house without lettering, and on top of it three small wooden toy houses built after this plan, each painted in a different colour: red, green and yellow, seen from above at an angle | offen |
+
+## Runde 52 · Informatik: Bilder für `struktogramm` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–51 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r52-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Struktogramm, Programmablaufplan und Belegungstabelle zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen, worum es im jeweiligen Algorithmus geht, und Beispiele aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/struktogramm.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zollstock.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 2 | `fahrkarten.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 3 | `heizung.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 4 | `rakete.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 5 | `bauplan.webp` | 384 × 384 | transparent | struktogramm | hoch | offen |
+| 6 | `kochbuch.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+| 7 | `waschmaschine.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+| 8 | `weiche.webp` | 384 × 384 | transparent | struktogramm | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Drei Darstellungen und Ausführen (Rechteck); Üben | ca. 218 × 170 und 350 × 170 / – | gezeichneter Zollstock im Zickzack | Umfang und Fläche beginnen mit dem Messen. |
+| 2 | Drei Darstellungen und Ausführen (Fahrkarte); Üben | ca. 218 × 170 und 350 × 170 / – | zwei gezeichnete Fahrkarten | Der Preis hängt vom Alter ab: eine Verzweigung. |
+| 3 | Drei Darstellungen und Ausführen (Heizung); Üben | ca. 218 × 170 und 350 × 170 / – | gezeichneter Heizkörper mit Drehknopf | Drei Fälle, eine Stufe: Verzweigung in der Verzweigung. |
+| 4 | Drei Darstellungen und Ausführen (Countdown) | ca. 218 × 170 und 350 × 170 / – | gezeichnete Rakete | Vor dem Start wird rückwärts gezählt: eine Schleife. |
+| 5 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichneter Grundriss | Ein Struktogramm ist ein Bauplan für ein Programm. |
+| 6 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnetes offenes Buch mit Teller | Ein Rezept ist auch eine Folge von Anweisungen. |
+| 7 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnete Waschmaschine | Trommel drehen, bis die Zeit um ist: Schleifen im Alltag. |
+| 8 | Üben | ca. 330 × 200 / ca. 286 × 150 | gezeichnete Gleise mit Abzweig | An der Weiche geht es nur auf einem Gleis weiter, wie bei der Verzweigung. |
+
+### Prompts
+
+1. > A yellow wooden folding ruler half unfolded in a zigzag, only tick marks without any numbers or lettering, seen from above at an angle
+2. > Two blank paper train tickets, one orange and one light blue, slightly overlapping, with a punched hole and plain coloured stripes instead of text, seen from above at an angle
+3. > A white ribbed radiator with a round white thermostat knob on its right side, plain marks without numbers, front view at a slight angle
+4. > A small red and white toy rocket model standing upright on three fins, without any lettering or flags, front view at a slight angle
+5. > A blue architectural blueprint sheet with a simple white floor plan, no lettering or numbers, slightly curled at one edge, seen from above at an angle
+6. > An open cookbook with one photo of a bowl of soup and grey lines instead of readable text, a wooden spoon lying beside it, seen from above at an angle
+7. > A white front-loading washing machine with a closed round glass door and blue laundry inside, no lettering or logo, front view at a slight angle
+8. > A railway switch where one track splits into two, gravel bed, no trains, no signs, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `struktogramm` | a wooden table with coloured building blocks arranged like a flow diagram: one diamond-shaped block in the middle, two paths of rectangular blocks leaving it to the left and right and joining again below, connected by wooden arrows, no lettering, seen from above at an angle | offen |
+
+## Runde 51 · Informatik: Bilder für `handlungsreisender` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–50 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r51-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karte, Balken und Rucksackleiste zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Gegenstände im Rucksack und Beispiele aus dem Alltag. Sieben Fotos sind schon da und übernommen; `landkarte` (Runde 49) und `lieferwagen` (Runde 50) kommen nach Lieferung als Kopie dazu. Steckbrief: `docs/informatik/steckbriefe/handlungsreisender.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rucksack.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 2 | `kanister.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 3 | `schlafsack.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 4 | `gaskocher.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 5 | `reisekoffer.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 6 | `nadelkarte.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 7 | `leiterplatte.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 8 | `globus.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 9 | `umzugskartons.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 10 | `muellauto.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Rucksack; Üben | ca. 266 × 130 / ca. 117 × 140 | gezeichneter Wanderrucksack | Alles muss hier hinein, aber nur bis zum Höchstgewicht. |
+| 2 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichneter Kanister | Wasser ist schwer und wichtig. |
+| 3 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichnete Rolle mit zwei Bändern | Leichter als das Zelt, aber nicht das Leichteste. |
+| 4 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichnete Kartusche mit Brenner | Klein, aber drei Kilogramm in dieser Aufgabe. |
+| 5 | Nearest Neighbour; Üben | ca. 266 × 94 / ca. 328 × 100 | gezeichneter Koffer mit zwei Gurten | Wer viele Orte besucht, reist mit Koffer. |
+| 6 | Rundreise; Üben | ca. 266 × 140 / ca. 328 × 140 | gezeichnete Karte mit Nadeln und Faden | So plant man eine Rundreise von Hand. |
+| 7 | Üben | ca. 330 × 200 / – | gezeichnete Platine mit Bohrlöchern | Auch ein Bohrer fährt alle Löcher möglichst kurz ab. |
+| 8 | Üben | ca. 330 × 200 / – | gezeichneter Globus auf Ständer | Rundreise um die Welt. |
+| 9 | Üben | ca. 330 × 200 / – | gezeichneter Stapel aus drei Kartons | Packen ist auch ein Optimierungsproblem. |
+| 10 | Üben | ca. 330 × 200 / – | gezeichnetes Müllauto | Die Müllabfuhr plant jeden Tag eine Rundreise. |
+
+### Prompts
+
+1. > A blue hiking backpack standing upright, closed, with side pockets and straps, front view at a slight angle
+2. > A translucent light blue plastic water jerrycan with a handle and a screw cap, full of water, front view at a slight angle
+3. > A rolled-up green sleeping bag held together by two black straps, lying on its side, view at a slight angle
+4. > A small camping gas stove screwed onto a plain blue gas cartridge without lettering, small blue flame, front view
+5. > An old brown leather suitcase with two straps and brass corners standing upright, closed, front view at a slight angle
+6. > A paper map without any lettering pinned flat, seven coloured round-headed pins connected by one red thread forming a closed loop, seen from above at an angle
+7. > A green printed circuit board with many small drilled holes and copper traces, one black chip in the middle without lettering, seen from above at an angle
+8. > A small desk globe on a wooden stand, countries only as coloured areas without any lettering, front view
+9. > Three closed plain brown cardboard moving boxes stacked as a pyramid, brown tape, no lettering, front view at a slight angle
+10. > An orange garbage truck without any lettering, no driver visible, side view facing right
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `handlungsreisender` | a wooden table with a miniature landscape: seven tiny house models connected by one glowing orange thread that forms a closed loop, a small toy delivery van on the loop, next to it a blue hiking backpack, seen from above at an angle | offen |
+
+## Runde 50 · Informatik: Bilder für `dijkstra` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–49 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r50-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Straßennetz, Tabelle, Gelände und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen, die `landkarte` kommt nach Lieferung von Runde 49 als Kopie dazu. Steckbrief: `docs/informatik/steckbriefe/dijkstra.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `navigationsgeraet.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 2 | `tacho.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 3 | `wegweiser.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 4 | `brotkrumen.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 5 | `gummistiefel.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 6 | `gutschein.webp` | 384 × 384 | transparent | dijkstra | hoch | offen |
+| 7 | `autobahnkreuz.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 8 | `stau.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 9 | `lieferwagen.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+| 10 | `ubahnplan.webp` | 384 × 384 | transparent | dijkstra | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Navigation (Kilometer); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichnetes Navi mit Route | Ein Navi sucht den kürzesten Weg. |
+| 2 | Navigation (Minuten); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichnetes Rundinstrument mit Zeiger | Schnell ist nicht dasselbe wie kurz. |
+| 3 | Navigation (wenigste Straßen); Üben | ca. 266 × 150 / ca. 356 × 108 | gezeichneter Pfosten mit zwei Schildern | An jeder Kreuzung muss man sich entscheiden. |
+| 4 | Weg ablesen; Üben | ca. 130 × 66 / – | gezeichnete Krumenspur | Die Vorgänger sind eine Spur zurück zum Start. |
+| 5 | Gelände; Üben | ca. 280 × 104 / ca. 356 × 106 | gezeichnetes Paar Gummistiefel | Durch den Sumpf geht es, aber es kostet viel. |
+| 6 | Grenzen (negative Kante); Üben | ca. 266 × 118 / ca. 356 × 48 | gezeichneter Abschnitt mit Perforation | Ein Gutschein ist wie eine Kante mit negativem Gewicht. |
+| 7 | Üben | ca. 330 × 200 / – | gezeichnete Kreuzung mit vier Schleifen | Ein großes Straßennetz hat viele Kreuzungen. |
+| 8 | Üben | ca. 330 × 200 / – | gezeichnete Autoschlange auf zwei Spuren | Ein Stau ändert die Gewichte. |
+| 9 | Üben | ca. 330 × 200 / – | gezeichneter Lieferwagen | Lieferdienste brauchen kurze Wege. |
+| 10 | Üben | ca. 330 × 200 / – | gezeichnete farbige Linien mit Haltepunkten | Ein Liniennetz ist ein Graph. |
+
+### Prompts
+
+1. > A car navigation device on a small windscreen mount, its screen showing a simple coloured map with one thick blue route line, no letters and no digits, front view at a slight angle
+2. > A round car speedometer gauge with a black face, plain white tick marks without any digits and a red needle pointing to the upper right, front view
+3. > A wooden signpost with two blank arrow boards pointing in opposite directions, no letters, front view
+4. > A curved trail of large bread crumbs leading from the lower left to a torn piece of bread roll at the upper right, seen from above at an angle
+5. > A pair of dark green rubber boots with some mud on the soles, standing next to each other, side view
+6. > A single red and white paper coupon with a perforated tear-off edge and a blank golden seal, no letters, no digits, lying flat, seen from above at a slight angle
+7. > A small scale model of a cloverleaf motorway interchange with four round loops and an overpass, grey roads with white lines on green ground, seen from above at an angle
+8. > A short section of a two-lane road model densely filled with small toy cars standing bumper to bumper, no lettering, seen from above at an angle
+9. > A plain white delivery van without any lettering, no driver visible, side view facing right
+10. > A folded pocket metro map lying open, showing only thick coloured lines with white round station dots, no letters and no digits, seen from above at an angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `dijkstra` | a miniature landscape with small roads connecting eight tiny village models, one winding route through the villages glowing bright orange from the left village to a red flag at the right village, the other roads grey, seen from above at an angle | offen |
+
+## Runde 49 · Informatik: Bilder für `graphen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–48 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r49-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Graphen, Matrizen, Listen und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Sechs Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/graphen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `freundschaftsbaender.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 2 | `einbahnstrasse.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 3 | `landkarte.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 4 | `adressbuch.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 5 | `schachbrett.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 6 | `wasserringe.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 7 | `wollknaeuel.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 8 | `kabeltrommel.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 9 | `schneepflug.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 10 | `koffer.webp` | 384 × 384 | transparent | graphen | hoch | offen |
+| 11 | `steinbruecke.webp` | 384 × 384 | transparent | graphen | mittel | offen |
+| 12 | `spinnennetz.webp` | 384 × 384 | transparent | graphen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Modellieren (Freundschaft); Üben | ca. 138 × 100 / ca. 356 × 60 | zwei gezeichnete, verschlungene Bänder | Eine Freundschaft gilt in beide Richtungen. |
+| 2 | Modellieren („folgt“); Üben | ca. 138 × 100 / ca. 356 × 60 | gezeichnetes blaues Schild mit Pfeil | Ein Pfeil gilt nur in eine Richtung. |
+| 3 | Modellieren (Straßen); Üben | ca. 138 × 100 / ca. 356 × 60 | gezeichnete Faltkarte mit Weg | Auf der Karte zählt auch die Länge der Straße. |
+| 4 | Matrix und Liste; Üben | ca. 110 × 90 / ca. 200 × 100 | gezeichnetes Buch mit Registerlaschen | Die Liste nennt nur echte Nachbarn, wie ein Adressbuch. |
+| 5 | Matrix und Liste; Üben | ca. 110 × 90 / ca. 200 × 100 | gezeichnetes Schachbrett | Die Matrix hat für jedes Paar ein Feld. |
+| 6 | Durchsuchen (Breitensuche); Üben | ca. 112 × 100 / – | gezeichnete Ringe im Wasser | Die Breitensuche breitet sich aus wie Ringe im Wasser. |
+| 7 | Durchsuchen (Tiefensuche); Üben | ca. 112 × 100 / – | gezeichnetes Knäuel mit losem Faden | Am Faden findet man aus dem Labyrinth zurück. |
+| 8 | Spannbaum; Üben | ca. 160 × 130 / ca. 180 × 140 | gezeichnete Trommel mit blauem Kabel | Kabel verlegen kostet: Gesucht ist das billigste Netz. |
+| 9 | Wege (Eulerweg); Üben | ca. 258 × 150 / ca. 356 × 108 | gezeichnetes Räumfahrzeug mit Schild | Jede Straße soll genau einmal geräumt werden. |
+| 10 | Wege (Hamiltonweg) | ca. 258 × 150 / ca. 356 × 108 | gezeichneter Koffer mit Riemen | Eine Rundreise besucht jeden Ort einmal. |
+| 11 | Üben (Gibt es einen Eulerweg?) | ca. 330 × 206 / – | gezeichnete Bogenbrücke | Sieben Brücken waren der Anfang der Graphentheorie. |
+| 12 | Üben (Grad, Breitensuche) | ca. 330 × 206 / – | gezeichnetes Netz | Viele Fäden treffen sich in Knoten. |
+
+### Prompts
+
+1. > Two colourful woven friendship bracelets, one blue and one orange, looped through each other like two chain links, seen from above
+2. > A rectangular blue one-way street sign with a single plain white arrow pointing right, mounted on a grey metal post, no letters, front view
+3. > An unfolded paper road map lying flat with visible folds, simple coloured roads, green areas and a blue river, three red map pins stuck in, no letters and no digits, seen from above at an angle
+4. > A closed address book with a plain dark red cover and coloured blank index tabs along the right edge, seen from above at a slight angle
+5. > An empty wooden chessboard with light and dark squares, no pieces, seen from above at an angle
+6. > A round shallow glass bowl of clear blue water with several clean circular ripples spreading from one falling drop in the centre, seen from above at an angle
+7. > A ball of thick red wool yarn with a long loose thread curling away from it to the right, side view
+8. > A large wooden cable drum with thick blue cable wound around it, standing upright, slight three-quarter view
+9. > An orange snow plough truck with a large angled plough blade at the front, no driver visible, no lettering, side view facing left
+10. > A vintage brown leather suitcase with two straps and brass locks, standing upright, front view at a slight angle
+11. > A small old stone arch bridge model with two round arches, isolated like a cut-out, side view
+12. > A complete regular spider web made of thick clearly visible white-grey threads with small dew drops, front view, no spider
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `graphen` | a wooden board with eight coloured pins connected by tight strings that form a network, one path of strings from the left pin to the right pin in bright orange, the other strings blue, seen from above at an angle | offen |
+
+## Runde 48 · Informatik: Bilder für `binaerbaum` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–47 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r48-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bäume, Zahlen, Wege und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Acht Fotos sind schon da und übernommen. Weggabelung, Umzugskisten, Kettenglieder und Pokal sind schon für andere Simulationen bestellt (`weggabelung.webp` für `entscheidungsbaum`, `umzugskisten.webp` für `selection-sort`, `kettenglieder.webp` für `listen`, `pokal.webp` für `sortieren`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/binaerbaum/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/binaerbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `setzling.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 2 | `gartenschere.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 3 | `wurzelwerk.webp` | 384 × 384 | transparent | binaerbaum | mittel | offen |
+| 4 | `inhaltsverzeichnis.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 5 | `taschenrechner.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 6 | `mobile.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Einfügen; Üben | ca. 118 × 146 / ca. 356 × 100 | gezeichneter Topf mit zwei Blättern | Ein neuer Wert wächst immer ganz außen an. |
+| 2 | Löschen; Üben | ca. 118 × 128 / – | gezeichnete Schere | Wer einen Ast abschneidet, muss sich um die Zweige daran kümmern. |
+| 3 | Üben (Ist das ein Suchbaum? Wurzel ersetzen) | ca. 330 × 206 / – | gezeichneter Baum mit Wurzeln | Die Wurzel trägt alles, was an ihr hängt. |
+| 4 | Durchlaufen (Preorder); Üben | ca. 248 × 130 / – | gezeichnetes offenes Heft mit eingerückten Zeilen | Erst das Kapitel, dann seine Abschnitte. |
+| 5 | Durchlaufen (Rechnung als Baum); Üben | ca. 248 × 130 / – | gezeichneter Taschenrechner | Erst werden beide Teile ausgerechnet, dann verknüpft. |
+| 6 | Höhe; Üben | ca. 258 × 120 / ca. 356 × 105 | gezeichnetes Mobile mit vier Kugeln | Ausgeglichen heißt: auf beide Seiten verteilt. |
+
+### Prompts
+
+1. > A small seedling with a short stem and two fresh green leaves growing out of dark soil in a plain terracotta pot, side view
+2. > Garden pruning shears with red handles, slightly opened, next to them one short cut twig with two green leaves, seen from above
+3. > A small tree with a round green crown, a short trunk and its complete branching root system visible below, like a plant lifted out of the ground, side view
+4. > An open notebook lying flat, on the right page a list made only of plain grey bars instead of text, some bars indented to the right under longer bars, no letters and no digits, seen from above at an angle
+5. > A simple desktop calculator with a small empty display and blank coloured keys without any symbols, seen from above at a slight angle
+6. > A hanging baby mobile with one main wooden bar, two smaller bars below it and four differently coloured wooden balls hanging from the ends, perfectly balanced, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `binaerbaum` | a small tree model made of seven coloured wooden balls connected by thin wooden sticks, one ball at the top, two in the middle row, four in the bottom row, standing upright on a light table, one path from the top ball to a bottom ball made of orange balls, the others blue | offen |
+
+## Runde 47 · Informatik: Bilder für `stapel-schlange` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–46 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r47-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Werte, Wagen, Klammern, Zeitachse, Felder und Listen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Vier Fotos sind schon da und übernommen. Güterzug, Kettenglieder und Umzugskisten sind schon für andere Simulationen bestellt (`gueterzug.webp` und `kettenglieder.webp` für `listen`, `umzugskisten.webp` für `selection-sort`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/stapel-schlange/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/stapel-schlange.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `notizblock.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 2 | `tennisballroehre.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 3 | `kassenband.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 4 | `autoschlange.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 5 | `nummernspender.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 6 | `rangiergleis.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 7 | `holzklammern.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 8 | `zauberwuerfel.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 9 | `drucker.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 10 | `karussell.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Üben (Stapel aus Zetteln) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Zettelblock | Der oberste Zettel wird zuerst abgenommen. |
+| 2 | Umsetzung (Stapel im Feld); Üben | ca. 160 × 180 / ca. 374 × 110 | gezeichnete Röhre mit drei Bällen | Nur der oberste Ball ist erreichbar. |
+| 3 | Stapel und Schlange; Umsetzung (alle rücken nach); Üben | ca. 170 × 130 / – | gezeichnetes Band mit vier Waren | Was zuerst auf dem Band liegt, kommt zuerst dran. |
+| 4 | Üben (Schlange) | ca. 270 × 205 / ca. 330 × 190 | drei gezeichnete Autos hintereinander | Vorn fährt weg, hinten stellt sich an. |
+| 5 | Üben (Reihenfolge der Ankunft) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Spender mit Zettel | Wer zuerst zieht, ist zuerst dran. |
+| 6 | Rangieren; Üben | ca. 228 × 150 / ca. 374 × 100 | gezeichnete Weiche mit zwei Wagen im Stumpfgleis | Ein Gleis mit nur einem offenen Ende ist ein Stapel. |
+| 7 | Klammern prüfen (Fehler); Üben | ca. 242 × 130 / ca. 250 × 330 | gezeichnete ineinander liegende Klammern | Was zuletzt geöffnet wurde, wird zuerst geschlossen. |
+| 8 | Üben (Schritte zurücknehmen) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Würfel mit bunten Feldern | Drehungen nimmt man in umgekehrter Reihenfolge zurück. |
+| 9 | Drucker; Üben | ca. 228 × 170 / ca. 374 × 105 | gezeichneter Drucker mit Papier | Aufträge warten, bis der Drucker frei ist. |
+| 10 | Umsetzung (Feld als Ring); Üben | ca. 160 × 180 / ca. 374 × 110 | gezeichneter Kreis mit sechs farbigen Plätzen | Nach dem letzten Platz kommt wieder der erste. |
+
+### Prompts
+
+1. > A small square block of blank sticky notes in yellow, the top sheet slightly curled up, seen from slightly above
+2. > A clear plastic tube standing upright with three yellow tennis balls stacked inside, open at the top, no label
+3. > A short piece of a black supermarket checkout conveyor belt with an apple, a milk carton without label, a loaf of bread and a yellow cheese lying one behind the other in a row, side view
+4. > Four small toy cars in red, blue, yellow and green standing in line one behind the other in front of a small striped toy barrier, side view
+5. > A red ticket dispenser for waiting numbers as found at a counter, a blank white paper ticket sticking out at the bottom, no text and no digits
+6. > A wooden toy railway track with one switch leading to a short dead-end siding with a buffer stop, two coloured wooden wagons standing in the siding, one wagon on the main track, seen from above at an angle
+7. > Three pairs of wooden bracket-shaped pieces of different sizes, square and round, nested inside each other and standing upright on a table, front view
+8. > A colourful 3 by 3 twisty puzzle cube, partly scrambled, one layer turned by about 30 degrees, plain colours without any logo
+9. > A compact white office laser printer without any logo, blank white paper in the tray on top and one blank sheet coming out at the front
+10. > A small toy carousel with exactly six seats in six different colours arranged in a circle, seen from above at an angle, no people
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `stapel-schlange` | on the left a stack of six coloured wooden blocks on top of each other in a clear narrow box open at the top, on the right the same six coloured blocks standing one behind the other in a straight line on a light table | offen |
+
+## Runde 109 · Informatik: Bilder für `binaer-rechnen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r109-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bits, Zahlenkreis, Tafeln und Rechnungen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Sieben Fotos sind schon da und aus anderen Simulationen übernommen. `taschenrechner`, `rechenheft`, `prozessor` und `papier-gefaltet` sind schon bestellt (Runden 45 und 102): Nach der Lieferung genügt eine Kopie, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/binaer-rechnen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kilometerzaehler.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | offen |
+| 2 | `kontoauszug.webp` | 512 × 384 | transparent | binaer-rechnen | hoch | offen |
+| 3 | `punktezaehler.webp` | 512 × 384 | transparent | binaer-rechnen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Überlauf (ohne Vorzeichen), Üben (Wert im Speicher) | ca. 280 × 190 / ca. 200 × 130 | Gezeichnetes Zählwerk mit sechs Walzen |
+| 2 | Subtrahieren, Üben (Subtraktion) | ca. 260 × 180 / ca. 200 × 120 | Gezeichnetes Blatt mit Zeilen und Beträgen |
+| 3 | Üben (arithmetischer Shift) | ca. 220 × 170 / ca. 180 × 130 | Gezeichneter Punktezähler mit Leuchtfeld |
+
+### Prompts
+
+| Nr. | Datei | Prompt | Stand |
+|---|---|---|---|
+| 1 | `kilometerzaehler.webp` | a close view of a mechanical odometer with six rolling number drums in a dark frame, the drums showing only blank coloured faces and tick marks instead of digits, the rightmost drum in a different colour, slightly turned between two positions | offen |
+| 2 | `kontoauszug.webp` | a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner | offen |
+| 3 | `punktezaehler.webp` | a retro tabletop score counter with a dark display window showing glowing blank segments, two round coloured buttons below, generic design without any brand | offen |
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | MOTIV | Stand |
+|---|---|---|---|
+| 4 | `binaer-rechnen` | a wooden abacus beside a mechanical rolling-drum counter and a row of eight round lamp switches on a calm table, some lamps lit and some dark | offen |
+
 ## Runde 106 · Informatik: Bilder für `nea-dea` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r106-<lauf>`.

@@ -95,7 +95,21 @@ export const informatik: Subject = {
         ]),
         topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
           // Nr. 40 in docs/INFORMATIK-PLAN.md
-          planned('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'), [7, 12]),
+          {
+            id: 'binaer-rechnen',
+            status: 'ready',
+            slug: L('binaerzahlen-rechnen', 'binary-arithmetic'),
+            title: L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'),
+            summary: L(
+              'Schriftlich addieren mit Übertrag, Überlauf bei fester Bitbreite am Zahlenkreis, negative Zahlen im Zweierkomplement, Schieben als Verdoppeln und Halbieren und schriftlich multiplizieren. Mit Aufgaben.',
+              'Add on paper with carries, see overflow with a fixed bit width on the number circle, negative numbers in two’s complement, shifting as doubling and halving, and written multiplication. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Binäraddition', 'schriftliches Addieren', 'Übertrag', 'Überlauf', 'Carry', 'Overflow', 'Zweierkomplement', 'negative Binärzahlen', 'Subtraktion', 'Shift', 'Schiebeoperation', 'Verdoppeln', 'Halbieren', 'Binärmultiplikation', 'Bitbreite', 'Hexadezimal'],
+              ['binary addition', 'written addition', 'carry', 'overflow', 'two’s complement', 'negative binary numbers', 'subtraction', 'shift', 'doubling', 'halving', 'binary multiplication', 'bit width', 'hexadecimal'],
+            ),
+          },
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
@@ -137,11 +151,39 @@ export const informatik: Subject = {
         ]),
         topic('darstellung-algorithmen', L('Darstellung von Algorithmen', 'Representing algorithms'), [
           // Nr. 27 in docs/INFORMATIK-PLAN.md
-          planned('struktogramm', L('Struktogramm, Programmablaufplan und Pseudocode', 'Structure diagram, flowchart and pseudocode'), [6, 13]),
+          {
+            id: 'struktogramm',
+            status: 'ready',
+            slug: L('struktogramm', 'structure-diagram'),
+            title: L('Struktogramm, Programmablaufplan und Pseudocode', 'Structure diagram, flowchart and pseudocode'),
+            summary: L(
+              'Denselben Algorithmus als Pseudocode, Struktogramm und Programmablaufplan vergleichen: Ein Tipp hebt die Stelle überall hervor. Acht Algorithmen mit eigenen Eingaben Schritt für Schritt ausführen und die Belegungstabelle verfolgen. Struktogramme aus Bausteinen bauen und testen. Mit Aufgaben auf zwei Niveaus.',
+              'Compare the same algorithm as pseudocode, structure diagram and flowchart: one tap highlights the place everywhere. Run eight algorithms step by step with your own inputs and follow the trace table. Build structure diagrams from blocks and test them. With tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Struktogramm', 'Nassi-Shneiderman-Diagramm', 'Programmablaufplan', 'PAP', 'Flussdiagramm', 'Pseudocode', 'Algorithmus', 'Sequenz', 'Verzweigung', 'Schleife', 'Kontrollstrukturen', 'Belegungstabelle', 'Tracetabelle', 'Schreibtischtest', 'Euclidean Algorithm', 'euklidischer Algorithmus', 'Collatz'],
+              ['structure diagram', 'structogram', 'Nassi-Shneiderman diagram', 'flowchart', 'flow chart', 'pseudocode', 'algorithm', 'sequence', 'branch', 'selection', 'loop', 'control structures', 'trace table', 'desk check', 'Euclidean algorithm', 'Collatz'],
+            ),
+          },
         ]),
         topic('objektorientierung', L('Objektorientierung', 'Object orientation'), [
           // Nr. 28 in docs/INFORMATIK-PLAN.md
-          planned('objekte-klassen', L('Objekte und Klassen', 'Objects and classes'), [6, 13]),
+          {
+            id: 'objekte-klassen',
+            status: 'ready',
+            slug: L('objekte-klassen', 'objects-classes'),
+            title: L('Objekte und Klassen', 'Objects and classes'),
+            summary: L(
+              'Ein Bild aus Figuren zeigt Objekte mit Attributen; Methodenaufrufe ändern ihre Werte. Aus einer Klasse als Bauplan mehrere Objekte erzeugen, Objekte nach dem Klassendiagramm verbinden, Verweise im Speicher verfolgen und sehen, woher eine geerbte Methode stammt. Mit Aufgaben auf zwei Niveaus.',
+              'A picture made of shapes shows objects with attributes; method calls change their values. Create several objects from a class as a blueprint, link objects according to the class diagram, follow references in memory and see where an inherited method comes from. With tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Objekt', 'Klasse', 'Attribut', 'Attributwert', 'Methode', 'Objektkarte', 'Klassendiagramm', 'UML', 'Konstruktor', 'Objektorientierung', 'OOP', 'Assoziation', 'Aggregation', 'Komposition', 'Multiplizität', 'Referenz', 'Verweis', 'Vererbung', 'Oberklasse', 'Unterklasse', 'Polymorphie', 'Instanz'],
+              ['object', 'class', 'attribute', 'attribute value', 'method', 'object card', 'class diagram', 'UML', 'constructor', 'object orientation', 'OOP', 'association', 'aggregation', 'composition', 'multiplicity', 'reference', 'inheritance', 'superclass', 'subclass', 'polymorphism', 'instance'],
+            ),
+          },
         ]),
         topic('textprogrammierung', L('Textbasierte Programmierung', 'Text-based programming'), [
           // Nr. 3 in docs/INFORMATIK-PLAN.md
@@ -295,9 +337,59 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
+          // Nr. 26 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'handlungsreisender',
+            status: 'ready',
+            slug: L('handlungsreisender', 'travelling-salesman'),
+            title: L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'),
+            summary: L(
+              'Eine Rundreise durch alle Städte antippen, Städte verschieben und mit der kürzesten vergleichen. Brute Force alle Rundreisen prüfen lassen, das Wachstum einschätzen, Nearest Neighbour ausführen und verbessern. Im Rucksack Greedy-Regeln gegen die beste Auswahl testen. Mit Aufgaben auf zwei Niveaus.',
+              'Tap a round trip through all cities, move cities and compare with the shortest. Let brute force check all round trips, judge the growth, carry out nearest neighbour and improve it. In the backpack test greedy rules against the best selection. With tasks on two levels.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Handlungsreisender', 'Problem des Handlungsreisenden', 'TSP', 'Rundreise', 'Optimierung', 'Optimierungsproblem', 'Brute Force', 'Heuristik', 'Greedy', 'Nearest Neighbour', 'Nächster Nachbar', '2-opt', 'Rucksackproblem', 'Rucksack', 'Fakultät', 'Kombinatorik'],
+              ['travelling salesman', 'traveling salesman', 'TSP', 'round trip', 'tour', 'optimisation', 'optimization', 'brute force', 'heuristic', 'greedy', 'nearest neighbour', 'nearest neighbor', '2-opt', 'knapsack problem', 'backpack', 'factorial'],
+            ),
+          },
+        ]),
         topic('graphen', L('Graphen', 'Graphs'), [
           // Nr. 24 in docs/INFORMATIK-PLAN.md
-          planned('graphen', L('Graphen: modellieren und durchsuchen', 'Graphs: modelling and searching'), [9, 13]),
+          {
+            id: 'graphen',
+            status: 'ready',
+            slug: L('graphen', 'graphs'),
+            title: L('Graphen: modellieren und durchsuchen', 'Graphs: modelling and searching'),
+            summary: L(
+              'Freundschaften, „folgt“ und Straßen als Graph zeichnen und als Matrix und Liste speichern. Breadth-First Search (BFS) mit Schlange und Depth-First Search (DFS) mit Stapel selbst ausführen, minimale Spannbäume mit Kruskal und Prim finden, Eulerwege beurteilen. Mit Aufgaben auf zwei Niveaus.',
+              'Draw friendships, “follows” and roads as a graph and store it as a matrix and a list. Carry out breadth-first search with a queue and depth-first search with a stack, find minimum spanning trees with Kruskal and Prim, judge Euler paths. With tasks on two levels.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Graph', 'Knoten', 'Kante', 'Adjazenzmatrix', 'Adjazenzliste', 'gerichtet', 'gewichtet', 'Breitensuche', 'Tiefensuche', 'Breadth-First Search', 'Depth-First Search', 'BFS', 'DFS', 'Backtracking', 'Spannbaum', 'Kruskal', 'Prim', 'Greedy', 'Eulerweg', 'Hamiltonweg', 'Haus vom Nikolaus', 'Königsberger Brückenproblem'],
+              ['graph', 'node', 'vertex', 'edge', 'adjacency matrix', 'adjacency list', 'directed', 'weighted', 'breadth-first search', 'depth-first search', 'BFS', 'DFS', 'backtracking', 'spanning tree', 'Kruskal', 'Prim', 'greedy', 'Euler path', 'Hamiltonian path', 'bridges of Königsberg'],
+            ),
+          },
+        ]),
+        topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
+          // Nr. 25 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'dijkstra',
+            status: 'ready',
+            slug: L('dijkstra', 'dijkstra'),
+            title: L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'),
+            summary: L(
+              'Den Dijkstra-Algorithmus mit Tabelle und Prioritätsliste selbst ausführen und den Weg über die Vorgänger ablesen. Als Navi Kilometer, Minuten und Staus vergleichen, im Gelände Breadth-First Search (BFS) und A* daneben laufen lassen und mit negativen Kanten eine Grenze finden. Mit Aufgaben auf zwei Niveaus.',
+              'Carry out Dijkstra’s algorithm yourself with a table and a priority queue and read the path from the predecessors. As a navigation device compare kilometres, minutes and traffic jams, run breadth-first search and A* next to it in a terrain and find a limit with negative edges. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Dijkstra', 'kürzester Weg', 'kürzeste Wege', 'gewichteter Graph', 'Abstand', 'Vorgänger', 'Prioritätsliste', 'Prioritätswarteschlange', 'Greedy', 'Navigation', 'Navi', 'Routenplaner', 'A*', 'A-Stern', 'Heuristik', 'negative Kante', 'Breitensuche', 'Breadth-First Search', 'BFS'],
+              ['Dijkstra', 'shortest path', 'shortest paths', 'weighted graph', 'distance', 'predecessor', 'priority queue', 'greedy', 'navigation', 'route planner', 'A*', 'A star', 'heuristic', 'negative edge', 'breadth-first search', 'BFS'],
+            ),
+          },
         ]),
         topic('komplexitaet', L('Laufzeit und Komplexität', 'Running time and complexity'), [
           // Nr. 20 in docs/INFORMATIK-PLAN.md
@@ -316,14 +408,6 @@ export const informatik: Subject = {
               ['running time', 'big-O notation', 'complexity', 'cost', 'counting steps', 'growth', 'logarithmic', 'linear', 'quadratic', 'exponential', 'best case', 'worst case', 'upper bound', 'P and NP', 'brute force'],
             ),
           },
-        ]),
-        topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
-          // Nr. 25 in docs/INFORMATIK-PLAN.md
-          planned('dijkstra', L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'), [10, 13]),
-        ]),
-        topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
-          // Nr. 26 in docs/INFORMATIK-PLAN.md
-          planned('handlungsreisender', L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'), [10, 13]),
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
           // Nr. 19 und 19a in docs/INFORMATIK-PLAN.md
@@ -359,12 +443,32 @@ export const informatik: Subject = {
           },
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
-          // Nr. 22 in docs/INFORMATIK-PLAN.md
-          planned('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [11, 13]),
+          {
+            id: 'stapel-schlange',
+            slug: { de: 'stapel-schlange', en: 'stack-queue' },
+            title: L('Stapel und Schlange', 'Stack and queue'),
+            summary: L(
+              'Zuletzt hinein, zuerst heraus oder immer der Reihe nach? Werte aus Stapel und Schlange nehmen, Wagen rangieren, Klammern prüfen, Rückgängig verstehen, Druckaufträge ordnen und beide Strukturen in Feld und Liste umsetzen, mit Aufgaben auf zwei Niveaus.',
+              'Last in, first out, or strictly in order? Take values from a stack and a queue, shunt wagons, check brackets, understand undo, order print jobs and implement both structures in an array and a list, with tasks on two levels.',
+            ),
+            grades: [11, 13],
+            status: 'ready',
+            keywords: { de: ['Stapel', 'Schlange', 'Stack', 'Queue', 'LIFO', 'FIFO', 'push', 'pop', 'enqueue', 'dequeue', 'Ringpuffer', 'Klammerprüfung', 'Warteschlange', 'abstrakter Datentyp'], en: ['stack', 'queue', 'LIFO', 'FIFO', 'push', 'pop', 'enqueue', 'dequeue', 'ring buffer', 'bracket matching', 'abstract data type'] },
+          },
         ]),
         topic('baeume', L('Bäume', 'Trees'), [
-          // Nr. 23 in docs/INFORMATIK-PLAN.md
-          planned('binaerbaum', L('Binäre Suchbäume', 'Binary search trees'), [11, 13]),
+          {
+            id: 'binaerbaum',
+            slug: { de: 'binaere-suchbaeume', en: 'binary-search-trees' },
+            title: L('Binäre Suchbäume', 'Binary search trees'),
+            summary: L(
+              'Im Suchbaum suchen, Werte einfügen und löschen, den Baum in Preorder, Inorder und Postorder durchlaufen. Dieselben Werte ergeben einen flachen Baum oder eine Kette; der Vergleich mit Feld und Liste zeigt, warum das zählt. Mit Aufgaben auf zwei Niveaus.',
+              'Search in a search tree, insert and delete values, traverse the tree in preorder, inorder and postorder. The same values give a flat tree or a chain; the comparison with array and list shows why that matters. With tasks on two levels.',
+            ),
+            grades: [11, 13],
+            status: 'ready',
+            keywords: { de: ['Suchbaum', 'Binärbaum', 'Baum', 'Knoten', 'Wurzel', 'Blatt', 'Teilbaum', 'Höhe', 'Preorder', 'Inorder', 'Postorder', 'Traversierung', 'Rekursion', 'entartet', 'ausgeglichen', 'AVL-Baum'], en: ['search tree', 'binary tree', 'BST', 'node', 'root', 'leaf', 'subtree', 'height', 'preorder', 'inorder', 'postorder', 'traversal', 'recursion', 'degenerate', 'balanced', 'AVL tree'] },
+          },
         ]),
       ],
     }),

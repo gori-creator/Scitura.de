@@ -83,7 +83,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T3.2",
               title: L("Algorithmen beschreiben und umsetzen", "Describing and implementing algorithms"),
               summary: L("Eigenschaften von Algorithmen, grafische Darstellungen und Pseudocode, Quellcode, Compiler und Interpreter, Fehleranalyse und Testen.", "Properties of algorithms, graphical representations and pseudocode, source code, compilers and interpreters, error analysis and testing."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "struktogramm"],
             },
             {
               code: "T3.3",
@@ -127,7 +127,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.3",
           title: L("Grundlagen der Programmierung", "Fundamentals of programming"),
           summary: L("Einfache und strukturierte Datentypen, Variablen, Operationen, logische Ausdrücke, Typkonvertierung, Algorithmen mit Kontrollstrukturen und Struktogramm, Methoden mit Parametern und Rückgabewert, einfache grafische Oberflächen mit Ereignissteuerung (objektorientierte Sprache, Modellierung noch nicht im Mittelpunkt). Der Plan nennt etwa 16 von 24 Wochen für dieses Feld.", "Simple and structured data types, variables, operations, logical expressions, type conversion, algorithms with control structures and structure charts, methods with parameters and return values, simple graphical interfaces with event handling (object-oriented language, modelling not yet the focus). The plan allots about 16 of 24 weeks to this field."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "struktogramm"],
         },
         {
           code: "E.4",
@@ -152,6 +152,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.1",
           title: L("Q1 Klassen und Objekte", "Q1 Classes and objects"),
           summary: L("Objekt als Instanz einer Klasse, Attribute, Methoden, Konstruktor, Felder und Listen von Objekten, Geheimnisprinzip, Sichtbarkeit, get-/set-Methoden, UML-Klassendiagramm mit Assoziation und Aggregation; erhöhtes Niveau: Vererbung, abstrakte Klassen, Polymorphie.", "Object as instance of a class, attributes, methods, constructor, arrays and lists of objects, information hiding, visibility, getters/setters, UML class diagram with association and aggregation; advanced level: inheritance, abstract classes, polymorphism."),
+          simulations: ["objekte-klassen"],
         },
         {
           code: "Q1.2",
@@ -169,12 +170,13 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.4",
           title: L("Q1 Höhere Datenstrukturen und ihre objektorientierte Modellierung", "Q1 Higher data structures and their object-oriented modelling"),
           summary: L("Lineare Listen (Durchlaufen, Einfügen, Löschen), Stapel und Warteschlange; erhöhtes Niveau: binäre Bäume mit Durchlaufen, Einfügen, Löschen.", "Linear lists (traversing, inserting, deleting), stack and queue; advanced level: binary trees with traversing, inserting, deleting."),
-          simulations: ["listen"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum"],
         },
         {
           code: "Q1.5",
           title: L("Q1 Graphen (nur Leistungskurs)", "Q1 Graphs (advanced course only)"),
           summary: L("Knoten, Kanten, Grad, Pfade, gerichtete und ungerichtete Graphen mit und ohne Gewichte, Adjazenzlisten, Tiefensuche, Breitensuche, kürzeste Wege mit Breitensuche.", "Nodes, edges, degree, paths, directed and undirected graphs with and without weights, adjacency lists, depth-first search, breadth-first search, shortest paths with breadth-first search."),
+          simulations: ["graphen"],
         },
         {
           code: "Q2.1",
@@ -244,7 +246,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.1",
           title: L("Q4 Grundlagen der technischen Informatik", "Q4 Fundamentals of technical computer science"),
           summary: L("Binär- und Hexadezimalzahlen, Rechnen mit Binärzahlen, Zweierkomplement, logische Gatter (IEC-Schreibweise), Schaltnetzanalyse mit Wahrheitstabelle, disjunktive Normalform, Vereinfachung mit KV-Diagrammen, Volladdierer; erhöhtes Niveau: RS- und D-Flip-Flop mit Anwendungen.", "Binary and hexadecimal numbers, binary arithmetic, two’s complement, logic gates (IEC notation), analysing combinational circuits with truth tables, disjunctive normal form, simplification with Karnaugh maps, full adder; advanced level: RS and D flip-flop with applications."),
-          simulations: ["logikgatter", "addierer", "flipflop"],
+          simulations: ["logikgatter", "addierer", "flipflop", "binaer-rechnen"],
         },
         {
           code: "Q4.2",
