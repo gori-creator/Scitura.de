@@ -151,7 +151,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q5",
           title: L("Dateien und Datenbanken", "Files and databases"),
           summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "Q6",

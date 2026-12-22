@@ -138,6 +138,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K2.1",
               title: L("Datenmodellierung und relationale Datenbanken", "Data modelling and relational databases"),
               summary: L("Entitäten, Attribute, Relationen, Kardinalitäten, ER-Diagramm, Primär- und Sekundärschlüssel, Normalisierung bis zur 3. Normalform, Frontend und Backend.", "Entities, attributes, relations, cardinalities, ER diagram, primary and secondary keys, normalisation up to third normal form, frontend and backend."),
+              simulations: ["er-modell"],
             },
             {
               code: "K2.2",

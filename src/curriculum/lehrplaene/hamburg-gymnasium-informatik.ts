@@ -25,7 +25,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M1",
           title: L("Blockbasierte Programmierung", "Block-based programming"),
           summary: L("Pflichtmodul (Softwareentwicklung): elementare algorithmische Strukturen, Variablen und Datentypen, Schleifen, Verzweigungen sowie Wahrheitswerte und logische Operatoren in einer blockbasierten Umgebung; optional Funktionen und Projekte mit Mikrocontrollern.", "Compulsory module (software development): elementary algorithmic structures, variables and data types, loops, branches, truth values and logical operators in a block-based environment; optionally functions and microcontroller projects."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "aussagenlogik"],
         },
         {
           code: "M2",
@@ -55,7 +55,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "MVS",
           title: L("Datenbanken und Datenschutz, Teil 2 (Jahrgangsstufe 10)", "Databases and data protection, part 2 (grade 10)"),
           summary: L("Vertiefungsmodul für Jahrgang 10, nötig als Voraussetzung für Informatik als Abiturfach: SQL-Abfragen (SELECT, WHERE, AND/OR, Join, Funktionen), Datenbanken modellieren (ER-Modell, Schlüssel, Kardinalitäten) und implementieren, Qualitätskriterien (Redundanz, Anomalien), Schutzziele des Datenschutzes.", "Deepening module for grade 10, a prerequisite for choosing computer science as an Abitur subject: SQL queries (SELECT, WHERE, AND/OR, join, functions), modelling databases (ER model, keys, cardinalities) and implementing them, quality criteria (redundancy, anomalies), protection goals of data protection."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "W1",

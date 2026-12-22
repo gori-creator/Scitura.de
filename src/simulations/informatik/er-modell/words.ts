@@ -1,0 +1,102 @@
+/** Namen im Modell: Sie stehen auf Deutsch da und werden Wort für Wort übersetzt. */
+import type { Lang } from './common';
+
+const EN: Record<string, string> = {
+  // Entitätstypen und Tabellen
+  Klasse: 'Class',
+  Kind: 'Pupil',
+  Kurs: 'Course',
+  Verlag: 'Publisher',
+  Buch: 'Book',
+  Leser: 'Reader',
+  Trainer: 'Coach',
+  Mannschaft: 'Team',
+  Mitglied: 'Member',
+  Gehege: 'Enclosure',
+  Tier: 'Animal',
+  Pflegekraft: 'Keeper',
+  Zuordnung: 'Assignment',
+  Belegung: 'Enrolment',
+  Ausgabe: 'Edition',
+  Bewertung: 'Rating',
+  Training: 'Training',
+  Aufstellung: 'LineUp',
+  Haltung: 'Housing',
+  Pflege: 'Care',
+  Person: 'Person',
+  Ausweis: 'Passport',
+  Film: 'Film',
+  Haus: 'House',
+  Wohnung: 'Flat',
+  // Schlüssel
+  klasse_id: 'class_id',
+  kind_id: 'pupil_id',
+  kurs_id: 'course_id',
+  verlag_id: 'publisher_id',
+  buch_id: 'book_id',
+  leser_id: 'reader_id',
+  trainer_id: 'coach_id',
+  team_id: 'team_id',
+  mitglied_id: 'member_id',
+  gehege_id: 'enclosure_id',
+  tier_id: 'animal_id',
+  pflege_id: 'keeper_id',
+  // Attribute
+  name: 'name',
+  raum: 'room',
+  alter: 'age',
+  titel: 'title',
+  tag: 'day',
+  note: 'mark',
+  ort: 'town',
+  jahr: 'year',
+  sterne: 'stars',
+  seit: 'since',
+  liga: 'league',
+  jahrgang: 'birth_year',
+  nummer: 'number',
+  fläche: 'area',
+  art: 'species',
+  schicht: 'shift',
+  kurse: 'courses',
+  // Beziehungen
+  hat: 'has',
+  belegt: 'takes',
+  veröffentlicht: 'publishes',
+  bewertet: 'rates',
+  trainiert: 'coaches',
+  beherbergt: 'houses',
+  versorgt: 'looks after',
+  besitzt: 'owns',
+  // Werte
+  Robotik: 'Robotics',
+  Chor: 'Choir',
+  Schach: 'Chess',
+  Mo: 'Mon',
+  Di: 'Tue',
+  Do: 'Thu',
+  Blauwal: 'BlueWhale',
+  Morgenrot: 'Daybreak',
+  Lupe: 'Lens',
+  Nachtzug: 'NightTrain',
+  Kompass: 'Compass',
+  Inselweg: 'IslandPath',
+  Falken: 'Falcons',
+  Otter: 'Otter',
+  Luchse: 'Lynxes',
+  Teich: 'Pond',
+  Felsen: 'Rocks',
+  Wiese: 'Meadow',
+  Steinbock: 'Ibex',
+  früh: 'early',
+  spät: 'late',
+};
+/** Verben aus zwei Wörtern. */
+const PHRASES: Record<string, string> = { 'spielt in': 'plays in', 'wohnt in': 'lives in' };
+
+export function say(s: string, lang: Lang): string {
+  if (lang === 'de') return s;
+  return PHRASES[s] ?? s.replace(/[\p{L}_]+/gu, (w) => EN[w] ?? w);
+}
+/** Für den Test: Gibt es zu diesem Wort eine Übersetzung? */
+export const known = (word: string): boolean => word in EN || word in PHRASES;

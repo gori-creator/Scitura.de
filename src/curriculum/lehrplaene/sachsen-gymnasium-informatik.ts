@@ -83,7 +83,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Lernbereich 1: Informationen und Daten (12 Ustd.)", "Learning area 1: information and data (12 lessons)"),
           summary: L("Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data.", "Database system of data store and management system, data model, implementation and operations on databases (queries, aggregate functions, joins), big data."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "9.2",
@@ -112,7 +112,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Lernbereich 1: Algorithmen (11 Ustd.)", "Learning area 1: algorithms (11 lessons)"),
           summary: L("Grundlegende Algorithmen implementieren mit Datentypen, Variablen und verknüpften Bedingungen, Modularisierung mit Unterprogrammen und Bibliotheken, Anwendungen wie autonomes Fahren.", "Implementing basic algorithms with data types, variables and combined conditions, modularisation with subprograms and libraries, applications such as autonomous driving."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "aussagenlogik"],
         },
         {
           code: "10.2",
@@ -167,7 +167,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK5",
           title: L("Grundkurs LB 5: Datenmanagement (18 Ustd.)", "Basic course LA 5: data management (18 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, relationales Datenmodell (ER-Modell, Relationenmodell), SQL-Abfragen und Datenvisualisierung, maschinelles Lernen auf Daten.", "Open data and big data, data life cycle, relational data model (ER model, relation model), SQL queries and data visualisation, machine learning on data."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "GK6",
@@ -236,7 +236,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK9",
           title: L("Leistungskurs LB 9: Datenmanagement (35 Ustd.)", "Advanced course LA 9: data management (35 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).", "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "LK10",

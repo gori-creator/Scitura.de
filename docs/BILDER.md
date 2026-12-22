@@ -5294,6 +5294,28 @@ Steckbrief: `docs/informatik/steckbriefe/objekte-klassen.md`. Ablage `src/assets
 | `elektroauto` | `src/assets/sims/objekte-klassen/elektroauto.webp` | 384 × 384 | Vererbung (Fahrzeuge); Üben | gezeichnetes Auto an der Ladesäule |
 | `fernbedienung` | `src/assets/sims/objekte-klassen/fernbedienung.webp` | 384 × 384 | Üben | gezeichnete Fernbedienung |
 
+### ER-Modell und relationales Schema (er-modell)
+
+Steckbrief: `docs/informatik/steckbriefe/er-modell.md`. Ablage `src/assets/sims/er-modell/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 54 Nr. 1–5); Titelbild Runde 54 Nr. 6, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 54.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `klassenzimmer` | `src/assets/sims/er-modell/klassenzimmer.webp` (aus `luft/luft-klassenzimmer.webp`) | 384 × 384 | Beispiel Schule; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `fussball` | `src/assets/sims/er-modell/fussball.webp` (aus `diagramme/fussball.webp`) | 384 × 384 | Beispiel Sportverein; Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/er-modell/buecherregal.webp` (aus `listen/buecherregal.webp`) | 384 × 384 | Beispiel Bibliothek; Kardinalitäten; Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/er-modell/karteikasten.webp` (aus `listen/karteikasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/er-modell/ausweis.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 384 × 384 | Kardinalitäten (Person und Ausweis); Üben | gezeichnetes Motiv |
+| `schluesselbund` | `src/assets/sims/er-modell/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | 384 × 384 | Üben (Primär- und Fremdschlüssel) | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/er-modell/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/er-modell/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/er-modell/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/er-modell/schubladen.webp` (aus `pseudocode-werkstatt/schubladen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `otter` | `src/assets/sims/er-modell/otter.webp` | 384 × 384 | Beispiel Zoo; Kardinalitäten; Üben | gezeichneter Otter am Wasser |
+| `wohnhaus` | `src/assets/sims/er-modell/wohnhaus.webp` | 384 × 384 | Kardinalitäten (Haus und Wohnung) | gezeichnetes Haus mit sechs Fenstern |
+| `aktenordner` | `src/assets/sims/er-modell/aktenordner.webp` | 384 × 384 | Üben (Zahl der Tabellen) | vier gezeichnete Ordner |
+| `formen` | `src/assets/sims/er-modell/formen.webp` | 384 × 384 | Üben (Zeichen im Diagramm) | gezeichnete Rechtecke, Raute und Ellipsen mit Linien |
+| `faden` | `src/assets/sims/er-modell/faden.webp` | 384 × 384 | Üben (Verbindungen) | gezeichnete Pinnwand mit Fäden |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
@@ -5315,6 +5337,31 @@ Datei `src/assets/og/mathematik.jpg`, 1200 × 630, deckend.
 Datei `src/assets/og/physik.jpg`, 1200 × 630, deckend.
 
 > Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm horizontal arrangement of four physics objects on one shared baseline: a pendulum on a small stand, a glass prism splitting a white light ray into a small rainbow fan, a bar magnet with neat curved field lines and a small compass, and a simple circuit with a battery and a light bulb, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic or gentle isometric view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the group fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### Aussagenlogik und Wahrheitstafeln (aussagenlogik)
+
+Steckbrief: `docs/informatik/steckbriefe/aussagenlogik.md`. Ablage `src/assets/sims/aussagenlogik/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 110 Nr. 1–6); Titelbild Runde 110 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 110.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `schluessel` | `src/assets/sims/aussagenlogik/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie dort | Tür mit zwei Schlössern | gezeichnete Schlüssel |
+| `alarm` | `src/assets/sims/aussagenlogik/alarmanlage.webp` (aus `logikgatter/alarmanlage.webp`) | wie dort | Alarmanlage | gezeichnete Sirene |
+| `thermometer` | `src/assets/sims/aussagenlogik/thermometer.webp` (aus `gasgesetze/thermometer.webp`) | wie dort | Bedingung „Heizung“ | gezeichnetes Thermometer |
+| `lupe` | `src/assets/sims/aussagenlogik/lupe.webp` (aus `farben/lupe.webp`) | wie dort | Bedingung „x > 3 or 5“, Üben | gezeichnete Lupe |
+| `waage` | `src/assets/sims/aussagenlogik/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | wie dort | Kurzschluss, Vereinfachen | gezeichnete Waage |
+| `kartei` | `src/assets/sims/aussagenlogik/karteikasten.webp` (aus `halteproblem/karteikasten.webp`) | wie dort | Schleife, Üben | gezeichneter Karteikasten |
+| `aufzug` | `src/assets/sims/aussagenlogik/aufzugtasten.webp` (aus `endliche-automaten/aufzugtasten.webp`) | wie dort | Szene „Aufzug“ | gezeichnete Tastenleiste |
+| `drehkreuz` | `src/assets/sims/aussagenlogik/drehkreuz.webp` (aus `endliche-automaten/drehkreuz.webp`) | wie dort | Umformen, Üben | gezeichnetes Drehkreuz |
+| `klemmbrett` | `src/assets/sims/aussagenlogik/klemmbrett.webp` (aus `grammatiken/klemmbrett.webp`) | wie dort | Tafel (Fehlermeldung), Üben | gezeichnetes Klemmbrett |
+| `steckbrett` | `src/assets/sims/aussagenlogik/steckbrett.webp` (aus `logikgatter/steckbrett.webp`) | wie dort | Wahrheitstafel, Üben | gezeichnetes Steckbrett |
+| `klingel` | `src/assets/sims/aussagenlogik/klingel.webp` (aus `einfacher-stromkreis/klingel.webp`) | wie dort | Üben | gezeichnete Klingel |
+| `presse` | `src/assets/sims/aussagenlogik/zweihandpresse.webp` (aus `logikgatter/zweihandpresse.webp`) | wie dort | KV-Diagramm, Üben | gezeichnete Presse |
+| `schirm` | `src/assets/sims/aussagenlogik/regenschirm.webp` | 512 × 384 | Szene „Regenschirm“ | gezeichneter Schirm |
+| `latte` | `src/assets/sims/aussagenlogik/messlatte.webp` | 512 × 384 | Szene und Bedingung „Achterbahn“ | gezeichnete Messlatte mit Zeiger |
+| `ampel` | `src/assets/sims/aussagenlogik/ampel.webp` | 512 × 384 | Szene „Fußgängerampel“, Rangfolge, Üben | gezeichnete Fußgängerampel |
+| `suppe` | `src/assets/sims/aussagenlogik/eis-und-kuchen.webp` | 512 × 384 | Szene „Nachtisch“, Üben | gezeichnetes Eis und Kuchenstück |
+| `fahrrad` | `src/assets/sims/aussagenlogik/fahrradlicht.webp` | 512 × 384 | Szene „Fahrradlicht“ | gezeichnetes Fahrrad mit Lampe |
+| `spuelmaschine` | `src/assets/sims/aussagenlogik/spuelmaschine.webp` | 512 × 384 | Szene „Spülmaschine“, Üben | gezeichnete Spülmaschine |
 
 ### `lehrkraefte.jpg` – Infoseite „Für Lehrkräfte“
 
