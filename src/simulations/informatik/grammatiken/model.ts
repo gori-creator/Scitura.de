@@ -58,7 +58,9 @@ export function makeGrammar(rules: readonly Rule[], start = 'S', extra: readonly
   const add = (list: string[], s: string) => {
     if (!list.includes(s)) list.push(s);
   };
-  for (const r of rules) for (const s of [...r.l, ...r.r]) if (/^[A-Z][A-Za-z]*$/.test(s)) add(n, s);
+  // Nichtterminale: Großbuchstaben, dazu benannte linke Seiten (z. B. „Satz“)
+  for (const r of rules) for (const s of r.l) if (/^[A-Z][A-Za-z]*$/.test(s)) add(n, s);
+  for (const r of rules) for (const s of r.r) if (/^[A-Z]$/.test(s)) add(n, s);
   for (const s of extra) add(n, s);
   const t: string[] = [];
   for (const r of rules) for (const s of [...r.l, ...r.r]) if (!n.includes(s)) add(t, s);
@@ -249,6 +251,8 @@ export interface Deriver {
 }
 
 const BFS_CAP = 40000;
+/** So viele Wörter je Nichtterminal werden höchstens gesammelt (eigene Grammatiken). */
+const WORD_CAP = 12000;
 
 export function makeDeriver(g: Grammar, word: readonly string[]): Deriver {
   if (isContextFree(g)) {
@@ -324,17 +328,19 @@ export function wordsUpTo(g: Grammar, max: number): string[] {
         for (const s of rule.r) {
           const options = isNonterminal(g, s) ? [...sets.get(s)!] : [s];
           const next = new Set<string>();
-          for (const a of acc)
+          for (const a of acc) {
             for (const b of options) {
               const w = a && b ? a + sep + b : a || b;
               if (len(w) <= max) next.add(w);
             }
+            if (next.size >= WORD_CAP) break;
+          }
           acc = [...next];
           if (!acc.length) break;
         }
         const set = sets.get(rule.l[0]!)!;
         for (const w of acc)
-          if (!set.has(w)) {
+          if (!set.has(w) && set.size < WORD_CAP) {
             set.add(w);
             changed = true;
           }

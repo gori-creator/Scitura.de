@@ -63,7 +63,7 @@ export function parseRegex(pattern: string): ParsedRegex {
     const items: Ast[] = [];
     while (i < pattern.length && peek() !== '|' && peek() !== ')') items.push(repeated());
     if (!items.length) {
-      if (i > 0 && (pattern[i - 1] === '|' || pattern[i] === '|')) fail(txt(`Neben dem Zeichen | fehlt eine Alternative (Stelle ${i + 1}).`, `An alternative is missing next to | (position ${i + 1}).`));
+      if (pattern[i - 1] === '|' || pattern[i] === '|') fail(txt(`Neben dem Zeichen | fehlt eine Alternative (Stelle ${i + 1}).`, `An alternative is missing next to | (position ${i + 1}).`));
       return { k: 'empty' };
     }
     return items.length === 1 ? items[0]! : { k: 'seq', items };
