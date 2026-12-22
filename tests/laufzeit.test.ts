@@ -203,6 +203,18 @@ describe('In einer Sekunde', () => {
         expect(grow(c, n + 1)).toBeGreaterThan(steps);
       }
   });
+  it('Alle einstellbaren Kombinationen enden und liefern sinnvolle Werte, auch über 2⁵³', () => {
+    for (const speed of [6, 9, 12])
+      for (const factor of [1, 2, 10, 1000])
+        for (const span of Object.keys(SPANS) as (keyof typeof SPANS)[]) {
+          const steps = 10 ** speed * SPANS[span] * factor;
+          for (const c of ['nlog', 'n2', '2n'] as const) {
+            const n = largestN(c, steps);
+            expect(grow(c, n)).toBeLessThanOrEqual(steps);
+            expect(grow(c, n * 1.0001 + 1)).toBeGreaterThan(steps);
+          }
+        }
+  });
   it('1000-mal so schnell: bei 2ⁿ nur etwa 10 mehr, bei n genau 1000-mal so viele', () => {
     for (const speed of [6, 9, 12])
       for (const span of Object.keys(SPANS) as (keyof typeof SPANS)[]) {

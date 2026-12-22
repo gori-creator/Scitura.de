@@ -71,8 +71,13 @@ export function drawBound(v: View, r: Rect, s: BoundState): void {
     }
     g.restore();
   }
-  curve(v, f, f1, { color: mainColor(v), width: 3.5, mark: 'f(n)' });
+  curve(v, f, f1, { color: mainColor(v), width: 3.5 });
   curve(v, f, f2, { color, dash: [9, 5], width: 3.5, mark: STYLE[s.g].mark });
+  // Der Name steht auf der Seite der Kurve, auf der die Schranke nicht liegt
+  let at = span * 0.82;
+  while (at > 1 && f1(at) > f.yMax * 0.9) at -= span / 100;
+  const under = f1(at) < f2(at);
+  text(v, 'f(n)', f.X(at) + (under ? 8 : -8), Math.min(f.plot.y + f.plot.h - 10, f.Y(f1(at)) + (under ? 14 : -12)), { size: 14, weight: 700, align: under ? 'left' : 'right', base: 'middle', color: mainColor(v) });
   marker(v, f, Math.min(s.m, span), `n₀ = ${s.m}`);
   // Angaben
   const x = wide ? r.w - lw - 8 : 8;

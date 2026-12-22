@@ -101,9 +101,7 @@ export function curve(v: View, f: Frame, fn: (n: number) => number, o: { color: 
     let n = f.xMax * 0.97;
     while (n > 1 && fn(n) > f.yMax * (f.log ? 0.6 : 0.95)) n -= f.xMax / 200;
     n = Math.max(1, n);
-    // Ein Zeichen sitzt auf der Kurve, ein Name steht links darüber
-    const name = o.mark.length > 1;
-    text(v, o.mark, f.X(n) - (name ? 8 : 0), Math.max(f.plot.y + 8, f.Y(fn(n)) - (name ? 12 : 0)), { size: 14, weight: 700, align: name ? 'right' : 'center', base: 'middle', color: o.color });
+    text(v, o.mark, f.X(n), f.Y(fn(n)), { size: 14, weight: 700, align: 'center', base: 'middle', color: o.color });
   }
 }
 

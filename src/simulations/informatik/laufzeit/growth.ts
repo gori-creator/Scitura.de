@@ -48,7 +48,10 @@ export function largestN(c: Growth, steps: number): number {
   let hi = Math.floor(steps) + 1;
   while (lo < hi) {
     const m = Math.floor((lo + hi + 1) / 2);
-    if (grow(c, m) <= steps) lo = m;
+    const fits = grow(c, m) <= steps;
+    // Über 2⁵³ liegen Kommazahlen weiter als 1 auseinander: Dann ist hier Schluss
+    if (fits ? m === lo : m - 1 === hi) break;
+    if (fits) lo = m;
     else hi = m - 1;
   }
   return lo;
