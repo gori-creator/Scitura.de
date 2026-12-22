@@ -340,7 +340,7 @@ Echte Speicheradressen sind größer, und Zeiger sind meist 8 Byte groß. Die Gr
 
 ## Für Lehrkräfte
 
-**Einsatz:** Gedacht für Klasse 9 bis 13. „Feld durchlaufen“ und „Einfügen im Feld“ passen zum Einstieg, „Zeiger umhängen“ und „Vergleich“ zur Vertiefung. **Verlauf:** Einstieg mit Schließfächern und Schnitzeljagd. Dann Index und Schleifen mit Belegungstabelle (Aufgaben 1, 2). Danach Verschieben (3, 4) und Zeiger (7, 8). Zum Schluss Speicher und Aufwand (5, 9).
+**Einsatz:** Gedacht für Klasse 8 bis 13. „Feld durchlaufen“ und „Einfügen im Feld“ passen zum Einstieg, „Zeiger umhängen“ und „Vergleich“ zur Vertiefung. **Verlauf:** Einstieg mit Schließfächern und Schnitzeljagd. Dann Index und Schleifen mit Belegungstabelle (Aufgaben 1, 2). Danach Verschieben (3, 4) und Zeiger (7, 8). Zum Schluss Speicher und Aufwand (5, 9).
 
 **Differenzierung:** Lernende mit wenig Vorwissen arbeiten mit Lesen, Summe und Minimum. Sie legen Karten in eine Reihe. Schnelle Gruppen begründen die Formeln n − p und n − 1 − p oder schreiben eigene Programme, etwa den Index des Minimums.
 

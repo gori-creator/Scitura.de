@@ -340,7 +340,7 @@ Real memory addresses are larger, and pointers usually take 8 bytes. The sizes o
 
 ## For teachers
 
-**Use:** intended for grades 9 to 13. “Walk through an array” and “Insert into an array” suit an introduction, “Rehook pointers” and “Comparison” suit going deeper. **Sequence:** start with lockers and treasure hunt. Then index and loops with tables of variables (tasks 1, 2). After that shifting (3, 4) and pointers (7, 8). Finally memory and effort (5, 9).
+**Use:** intended for grades 8 to 13. “Walk through an array” and “Insert into an array” suit an introduction, “Rehook pointers” and “Comparison” suit going deeper. **Sequence:** start with lockers and treasure hunt. Then index and loops with tables of variables (tasks 1, 2). After that shifting (3, 4) and pointers (7, 8). Finally memory and effort (5, 9).
 
 **Differentiation:** learners with little prior knowledge work with reading, sum and minimum. They lay out cards in a row. Fast groups justify the formulas n − p and n − 1 − p or write their own programs, for example the index of the minimum.
 
