@@ -194,7 +194,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK2",
           title: L("Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)", "Advanced course LA 2: data structures and algorithms (32 lessons)"),
           summary: L("Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.", "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "rekursion", "listen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "rekursion", "listen", "stapel-schlange"],
         },
         {
           code: "LK3",

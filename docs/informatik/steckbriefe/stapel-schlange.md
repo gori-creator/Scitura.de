@@ -62,4 +62,4 @@ Lehrsprache (Programme laufen im Test im Interpreter), Code-Feld.
 
 ## Bilder
 
-Runde 47 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+4 Fotos aus anderen Simulationen übernommen, 10 neue und das Titelbild bestellt: Runde 47 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken. Bis dahin gezeichnete Ersatzgrafiken.

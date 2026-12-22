@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 47 · Informatik: Bilder für `stapel-schlange` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–46 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r47-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Werte, Wagen, Klammern, Zeitachse, Felder und Listen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Beispiele aus dem Alltag. Vier Fotos sind schon da und übernommen. Güterzug, Kettenglieder und Umzugskisten sind schon für andere Simulationen bestellt (`gueterzug.webp` und `kettenglieder.webp` für `listen`, `umzugskisten.webp` für `selection-sort`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/stapel-schlange/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/stapel-schlange.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `notizblock.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 2 | `tennisballroehre.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 3 | `kassenband.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 4 | `autoschlange.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 5 | `nummernspender.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 6 | `rangiergleis.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 7 | `holzklammern.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 8 | `zauberwuerfel.webp` | 384 × 384 | transparent | stapel-schlange | mittel | offen |
+| 9 | `drucker.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+| 10 | `karussell.webp` | 384 × 384 | transparent | stapel-schlange | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Üben (Stapel aus Zetteln) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Zettelblock | Der oberste Zettel wird zuerst abgenommen. |
+| 2 | Umsetzung (Stapel im Feld); Üben | ca. 160 × 180 / ca. 374 × 110 | gezeichnete Röhre mit drei Bällen | Nur der oberste Ball ist erreichbar. |
+| 3 | Stapel und Schlange; Umsetzung (alle rücken nach); Üben | ca. 170 × 130 / – | gezeichnetes Band mit vier Waren | Was zuerst auf dem Band liegt, kommt zuerst dran. |
+| 4 | Üben (Schlange) | ca. 270 × 205 / ca. 330 × 190 | drei gezeichnete Autos hintereinander | Vorn fährt weg, hinten stellt sich an. |
+| 5 | Üben (Reihenfolge der Ankunft) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Spender mit Zettel | Wer zuerst zieht, ist zuerst dran. |
+| 6 | Rangieren; Üben | ca. 228 × 150 / ca. 374 × 100 | gezeichnete Weiche mit zwei Wagen im Stumpfgleis | Ein Gleis mit nur einem offenen Ende ist ein Stapel. |
+| 7 | Klammern prüfen (Fehler); Üben | ca. 242 × 130 / ca. 250 × 330 | gezeichnete ineinander liegende Klammern | Was zuletzt geöffnet wurde, wird zuerst geschlossen. |
+| 8 | Üben (Schritte zurücknehmen) | ca. 270 × 205 / ca. 330 × 190 | gezeichneter Würfel mit bunten Feldern | Drehungen nimmt man in umgekehrter Reihenfolge zurück. |
+| 9 | Drucker; Üben | ca. 228 × 170 / ca. 374 × 105 | gezeichneter Drucker mit Papier | Aufträge warten, bis der Drucker frei ist. |
+| 10 | Umsetzung (Feld als Ring); Üben | ca. 160 × 180 / ca. 374 × 110 | gezeichneter Kreis mit sechs farbigen Plätzen | Nach dem letzten Platz kommt wieder der erste. |
+
+### Prompts
+
+1. > A small square block of blank sticky notes in yellow, the top sheet slightly curled up, seen from slightly above
+2. > A clear plastic tube standing upright with three yellow tennis balls stacked inside, open at the top, no label
+3. > A short piece of a black supermarket checkout conveyor belt with an apple, a milk carton without label, a loaf of bread and a yellow cheese lying one behind the other in a row, side view
+4. > Four small toy cars in red, blue, yellow and green standing in line one behind the other in front of a small striped toy barrier, side view
+5. > A red ticket dispenser for waiting numbers as found at a counter, a blank white paper ticket sticking out at the bottom, no text and no digits
+6. > A wooden toy railway track with one switch leading to a short dead-end siding with a buffer stop, two coloured wooden wagons standing in the siding, one wagon on the main track, seen from above at an angle
+7. > Three pairs of wooden bracket-shaped pieces of different sizes, square and round, nested inside each other and standing upright on a table, front view
+8. > A colourful 3 by 3 twisty puzzle cube, partly scrambled, one layer turned by about 30 degrees, plain colours without any logo
+9. > A compact white office laser printer without any logo, blank white paper in the tray on top and one blank sheet coming out at the front
+10. > A small toy carousel with exactly six seats in six different colours arranged in a circle, seen from above at an angle, no people
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `stapel-schlange` | on the left a stack of six coloured wooden blocks on top of each other in a clear narrow box open at the top, on the right the same six coloured blocks standing one behind the other in a straight line on a light table | offen |
+
 ## Runde 46 · Informatik: Bilder für `listen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–45 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r46-<lauf>`.

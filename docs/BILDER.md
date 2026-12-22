@@ -4989,6 +4989,30 @@ Steckbrief: `docs/informatik/steckbriefe/listen.md`. Ablage `src/assets/sims/lis
 | `wegweiser` | `src/assets/sims/listen/wegweiser.webp` (Kopie aus `routing`, sobald geliefert) | 384 × 384 | Vergleich (Stelle erst suchen); Üben | gezeichneter Wegweiser |
 | `domino` | `src/assets/sims/listen/dominosteine.webp` (Kopie aus `rekursion`, sobald geliefert) | 384 × 384 | Vergleich (vorn einfügen); Üben | sechs gezeichnete Dominosteine |
 
+### Stapel und Schlange (stapel-schlange)
+
+Steckbrief: `docs/informatik/steckbriefe/stapel-schlange.md`. Ablage `src/assets/sims/stapel-schlange/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 47 Nr. 1–10); Titelbild Runde 47 Nr. 11, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 47.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `tellerstapel` | `src/assets/sims/stapel-schlange/tellerstapel.webp` (aus `rekursion/tellerstapel.webp`) | 384 × 384 | Stapel und Schlange; Üben | gezeichnetes Motiv |
+| `matroschka` | `src/assets/sims/stapel-schlange/matroschka.webp` (aus `rekursion/matroschka.webp`) | 384 × 384 | Klammern prüfen; Üben | gezeichnetes Motiv |
+| `untersetzer` | `src/assets/sims/stapel-schlange/untersetzer-stapel.webp` (aus `cavalieri/untersetzer-stapel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `radiergummi` | `src/assets/sims/stapel-schlange/radiergummi.webp` (aus `magnete/radiergummi.webp`) | 384 × 384 | Rückgängig; Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/stapel-schlange/notizblock.webp` | 384 × 384 | Üben (Stapel aus Zetteln) | gezeichneter Zettelblock |
+| `tennisballroehre` | `src/assets/sims/stapel-schlange/tennisballroehre.webp` | 384 × 384 | Umsetzung (Stapel im Feld); Üben | gezeichnete Röhre mit drei Bällen |
+| `kassenband` | `src/assets/sims/stapel-schlange/kassenband.webp` | 384 × 384 | Stapel und Schlange; Umsetzung (alle rücken nach); Üben | gezeichnetes Band mit vier Waren |
+| `autoschlange` | `src/assets/sims/stapel-schlange/autoschlange.webp` | 384 × 384 | Üben (Schlange) | drei gezeichnete Autos hintereinander |
+| `nummernspender` | `src/assets/sims/stapel-schlange/nummernspender.webp` | 384 × 384 | Üben (Reihenfolge der Ankunft) | gezeichneter Spender mit Zettel |
+| `rangiergleis` | `src/assets/sims/stapel-schlange/rangiergleis.webp` | 384 × 384 | Rangieren; Üben | gezeichnete Weiche mit zwei Wagen im Stumpfgleis |
+| `holzklammern` | `src/assets/sims/stapel-schlange/holzklammern.webp` | 384 × 384 | Klammern prüfen (Fehler); Üben | gezeichnete ineinander liegende Klammern |
+| `zauberwuerfel` | `src/assets/sims/stapel-schlange/zauberwuerfel.webp` | 384 × 384 | Üben (Schritte zurücknehmen) | gezeichneter Würfel mit bunten Feldern |
+| `drucker` | `src/assets/sims/stapel-schlange/drucker.webp` | 384 × 384 | Drucker; Üben | gezeichneter Drucker mit Papier |
+| `karussell` | `src/assets/sims/stapel-schlange/karussell.webp` | 384 × 384 | Umsetzung (Feld als Ring); Üben | gezeichneter Kreis mit sechs farbigen Plätzen |
+| `gueterzug` | `src/assets/sims/stapel-schlange/gueterzug.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Umsetzung (Schlange in der Liste); Üben | drei gezeichnete Wagen auf Schienen |
+| `kettenglieder` | `src/assets/sims/stapel-schlange/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Umsetzung (Stapel in der Liste); Üben | vier gezeichnete Kettenglieder |
+| `umzugskisten` | `src/assets/sims/stapel-schlange/umzugskisten.webp` (Kopie aus `selection-sort`, sobald geliefert) | 384 × 384 | Üben | gezeichnete gestapelte Kisten |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
