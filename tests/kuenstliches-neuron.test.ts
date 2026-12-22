@@ -227,7 +227,7 @@ describe('Meldungen', () => {
 describe('Voreinstellungen und Bühne', () => {
   it('es gibt mindestens acht mit gültigen Werten', () => {
     expect(PRESETS.length).toBeGreaterThanOrEqual(8);
-    const params = new Map(sim.params.map((p) => [p.key, p]));
+    const params = new Map(sim.params.map((p) => [p.key as string, p] as const));
     for (const { values } of PRESETS)
       for (const [k, v] of Object.entries(values)) {
         const p = params.get(k);
