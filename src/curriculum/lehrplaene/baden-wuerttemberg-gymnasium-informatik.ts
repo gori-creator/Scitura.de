@@ -78,7 +78,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie", "IMP mathematics: mathematical foundations of cryptology"),
           summary: L("Dezimal-, Binär- und Hexadezimalsystem, Umwandeln, Addition und eine weitere Rechenart im Binärsystem, Teilbarkeitsregeln, Primfaktorzerlegung, Teilermenge.", "Decimal, binary and hexadecimal systems, converting, addition and a further operation in binary, divisibility rules, prime factorisation, set of divisors."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "binaer-rechnen"],
         },
         {
           code: "8.M2",
@@ -203,6 +203,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF1",
           title: L("Basisfach: Bitebene", "Basic course: bit level"),
           summary: L("Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand.", "Negative numbers in ones and twos complement, addition and subtraction by hand, overflow and precision, features of codes (prefix-free, fixed or variable length), Huffman coding with a tree by hand."),
+          simulations: ["binaer-rechnen"],
         },
         {
           code: "BF2",
@@ -262,6 +263,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Bitebene", "Advanced course: bit level"),
           summary: L("Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung).", "Twos complement and overflow, fixed-point representation, extending text encodings (code pages, escapes), Huffman and LZW by hand, hash functions (non-invertibility, collisions, integrity checks)."),
+          simulations: ["binaer-rechnen"],
         },
         {
           code: "LF2",

@@ -253,7 +253,7 @@ const kindRing: Maker = (rand, round) => {
   return {
     question: txt(`${start.de} An welchem Index steht der hinterste Wert?`, `${start.en} At which index is the last value?`),
     answer: last,
-    solution: txt(`Vom Anfang geht es n − 1 = ${n - 1} Plätze weiter: (${a} + ${n - 1}) % ${SLOTS} = ${last}.`, `From the start it is n − 1 = ${n - 1} places further: (${a} + ${n - 1}) % ${SLOTS} = ${last}.`),
+    solution: txt(`Vom Anfang geht es n − 1 = ${n - 1} ${n === 2 ? 'Platz' : 'Plätze'} weiter: (${a} + ${n - 1}) % ${SLOTS} = ${last}.`, `From the start it is n − 1 = ${n - 1} ${n === 2 ? 'place' : 'places'} further: (${a} + ${n - 1}) % ${SLOTS} = ${last}.`),
   };
 };
 
@@ -274,8 +274,8 @@ const kindPrinter: Maker = (rand, round) => {
             `The printer works as a queue, one page takes one minute. How many minutes does job ${j.name} wait until it starts?`,
           )
         : txt(
-            `Der Drucker nimmt immer den neuesten Auftrag (Stapel), eine Seite dauert eine Minute. Begonnenes wird zu Ende gedruckt. Wie viele Minuten wartet Auftrag ${j.name}?`,
-            `The printer always takes the newest job (stack), one page takes one minute. What has started is finished first. How many minutes does job ${j.name} wait?`,
+            `Der Drucker nimmt immer den neuesten Auftrag (Stapel), eine Seite dauert eine Minute. Begonnenes wird zu Ende gedruckt. Ein Auftrag, der genau beim Freiwerden des Druckers eintrifft, zählt schon mit. Wie viele Minuten wartet Auftrag ${j.name}?`,
+            `The printer always takes the newest job (stack), one page takes one minute. What has started is finished first. A job arriving just as the printer becomes free already counts. How many minutes does job ${j.name} wait?`,
           ),
     code: txt(code(true), code(false)),
     answer: who.wait,

@@ -70,7 +70,7 @@ export function drawBack(v: View, r: Rect, s: BackView): void {
   heading(v, v.tr('bPath'), 8, y + 4);
   // Der Weg wächst von rechts nach links: Das Ziel steht ganz rechts
   const shown = [...trail].reverse().map((k) => ({ label: letter(k), color: k === last && live ? warmColor(v) : okColor(v) }));
-  boxes(v, 8, y + 10, gw, shown, live ? shown.length : s.way.length);
+  boxes(v, 8, y + 10, gw, shown, live || s.hidden ? shown.length : s.way.length);
   const look = { active: live ? last : null, mark: live ? last : null };
   const code = codeIn(BACK, v.lang);
   const line = s.hidden ? 0 : last === 0 ? 6 : trail.length === 1 ? 4 : 5;

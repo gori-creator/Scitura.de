@@ -2,7 +2,7 @@
  * Übungsaufgaben: 12 Arten, die ersten sechs auf dem Grundniveau, die anderen
  * auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer (reproduzierbar).
  */
-import { seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from '../../../sim-core/info';
 import { dijkstra, dijkstraSteps, edgeBetween, letter, names, negativeGraph, negativeResult, netGraph, pathSum, pathTo, queueOf, tableAt, weight, type Graph, type Table } from './graph';
 import { BACK, codeIn } from './programs';
@@ -172,7 +172,7 @@ const WISHES: readonly { q: Txt; right: Txt; why: Txt }[] = [
   {
     q: txt('Mit dem Bus möchte jemand möglichst selten umsteigen; jede Kante ist die Fahrt mit einer Linie.', 'Someone wants to change buses as rarely as possible; every edge is a ride on one line.'),
     right: txt('immer 1 je Kante', 'always 1 per edge'),
-    why: txt('Gezählt werden nur die Fahrten. Dafür reicht auch die Breitensuche.', 'Only the rides are counted. Breadth-first search is enough for that, too.'),
+    why: txt('Gezählt werden nur die Fahrten. Dafür reicht auch die BFS.', 'Only the rides are counted. Breadth-first search is enough for that, too.'),
   },
   {
     q: txt('Eine Spedition will für eine Fahrt möglichst wenig Maut und Kraftstoff bezahlen.', 'A haulage firm wants to pay as little toll and fuel as possible for a trip.'),
@@ -294,17 +294,17 @@ const kindEffort: Maker = (rand, round) => {
   return {
     question: ask
       ? txt(
-          `Das Programm wählt ${n} Mal einen Knoten aus und schaut dafür jedes Mal alle ${n} Abstände an. Wie viele Abstände schaut es dabei insgesamt an?`,
-          `The program selects a node ${n} times and looks at all ${n} distances each time. How many distances does it look at in total?`,
+          `Das Programm wählt ${formatNumber(n, 'de')} Mal einen Knoten aus und schaut dafür jedes Mal alle ${formatNumber(n, 'de')} Abstände an. Wie viele Abstände schaut es dabei insgesamt an?`,
+          `The program selects a node ${formatNumber(n, 'en')} times and looks at all ${formatNumber(n, 'en')} distances each time. How many distances does it look at in total?`,
         )
       : txt(
-          `Das Programm schaut bei jeder Auswahl alle n Abstände an, und es wählt n Mal aus. Der Graph bekommt ${f}-mal so viele Knoten. Auf das Wievielfache wächst dieser Aufwand?`,
-          `The program looks at all n distances for each selection, and it selects n times. The graph gets ${f} times as many nodes. By which factor does this effort grow?`,
+          `Das Programm schaut bei jeder Auswahl alle n Abstände an, und es wählt n Mal aus. Der Graph bekommt ${formatNumber(f, 'de')}-mal so viele Knoten. Auf das Wievielfache wächst dieser Aufwand?`,
+          `The program looks at all n distances for each selection, and it selects n times. The graph gets ${formatNumber(f, 'en')} times as many nodes. By which factor does this effort grow?`,
         ),
     answer: ask ? n * n : f * f,
     solution: ask
-      ? txt(`${n} · ${n} = ${n * n}. Eine geschickte Prioritätsliste findet den kleinsten Wert viel schneller.`, `${n} · ${n} = ${n * n}. A clever priority queue finds the smallest value much faster.`)
-      : txt(`Der Aufwand ist n · n. Aus n wird ${f} · n, also ${f} · ${f} = ${f * f}-mal so viel.`, `The effort is n · n. n becomes ${f} · n, so ${f} · ${f} = ${f * f} times as much.`),
+      ? txt(`${formatNumber(n, 'de')} · ${formatNumber(n, 'de')} = ${formatNumber(n * n, 'de')}. Eine geschickte Prioritätsliste findet den kleinsten Wert viel schneller.`, `${formatNumber(n, 'en')} · ${formatNumber(n, 'en')} = ${formatNumber(n * n, 'en')}. A clever priority queue finds the smallest value much faster.`)
+      : txt(`Der Aufwand ist n · n. Aus n wird ${formatNumber(f, 'de')} · n, also ${formatNumber(f, 'de')} · ${formatNumber(f, 'de')} = ${formatNumber(f * f, 'de')}-mal so viel.`, `The effort is n · n. n becomes ${formatNumber(f, 'en')} · n, so ${formatNumber(f, 'en')} · ${formatNumber(f, 'en')} = ${formatNumber(f * f, 'en')} times as much.`),
   };
 };
 /** 12: Ausgabe des Programms zum Zurückverfolgen. */
@@ -337,9 +337,12 @@ export function makeTask(n: number): Task {
   return { n, kind, level: kind <= BASIC ? 'basic' : 'advanced', code: null, options: null, graph: null, table: null, ...MAKERS[kind - 1]!(rand, round, n) };
 }
 export type Verdict = 'ok' | 'wrong' | 'invalid';
+/** Ganze Zahl; Tausender nur in Dreiergruppen (Leerzeichen, DE Punkt, EN Komma). */
+const WHOLE = { de: /^(\d+|[1-9]\d{0,2}([.\s]\d{3})+)$/, en: /^(\d+|[1-9]\d{0,2}([,\s]\d{3})+)$/ };
 /** Prüft die Eingabe: Nummer der Antwort oder eine ganze Zahl. */
-export function checkTask(task: Task, raw: string): Verdict {
-  const s = raw.trim().replace(/[\s.\u202f\u00a0]/g, '');
+export function checkTask(task: Task, raw: string, lang: 'de' | 'en' = 'de'): Verdict {
+  const t = raw.trim();
+  const s = WHOLE[lang].test(t) ? t.replace(/\D/g, '') : '';
   if (!/^\d{1,8}$/.test(s)) return 'invalid';
   const k = Number(s);
   if (!task.options) return k === task.answer ? 'ok' : 'wrong';

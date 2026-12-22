@@ -95,7 +95,21 @@ export const informatik: Subject = {
         ]),
         topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
           // Nr. 40 in docs/INFORMATIK-PLAN.md
-          planned('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'), [7, 12]),
+          {
+            id: 'binaer-rechnen',
+            status: 'ready',
+            slug: L('binaerzahlen-rechnen', 'binary-arithmetic'),
+            title: L('Rechnen mit Binärzahlen', 'Calculating with binary numbers'),
+            summary: L(
+              'Schriftlich addieren mit Übertrag, Überlauf bei fester Bitbreite am Zahlenkreis, negative Zahlen im Zweierkomplement, Schieben als Verdoppeln und Halbieren und schriftlich multiplizieren. Mit Aufgaben.',
+              'Add on paper with carries, see overflow with a fixed bit width on the number circle, negative numbers in two’s complement, shifting as doubling and halving, and written multiplication. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Binäraddition', 'schriftliches Addieren', 'Übertrag', 'Überlauf', 'Carry', 'Overflow', 'Zweierkomplement', 'negative Binärzahlen', 'Subtraktion', 'Shift', 'Schiebeoperation', 'Verdoppeln', 'Halbieren', 'Binärmultiplikation', 'Bitbreite', 'Hexadezimal'],
+              ['binary addition', 'written addition', 'carry', 'overflow', 'two’s complement', 'negative binary numbers', 'subtraction', 'shift', 'doubling', 'halving', 'binary multiplication', 'bit width', 'hexadecimal'],
+            ),
+          },
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
@@ -349,18 +363,17 @@ export const informatik: Subject = {
             slug: L('graphen', 'graphs'),
             title: L('Graphen: modellieren und durchsuchen', 'Graphs: modelling and searching'),
             summary: L(
-              'Freundschaften, „folgt“ und Straßen als Graph zeichnen und als Matrix und Liste speichern. Breitensuche mit Schlange und Tiefensuche mit Stapel selbst ausführen, minimale Spannbäume mit Kruskal und Prim finden, Eulerwege beurteilen. Mit Aufgaben auf zwei Niveaus.',
+              'Freundschaften, „folgt“ und Straßen als Graph zeichnen und als Matrix und Liste speichern. Breadth-First Search (BFS) mit Schlange und Depth-First Search (DFS) mit Stapel selbst ausführen, minimale Spannbäume mit Kruskal und Prim finden, Eulerwege beurteilen. Mit Aufgaben auf zwei Niveaus.',
               'Draw friendships, “follows” and roads as a graph and store it as a matrix and a list. Carry out breadth-first search with a queue and depth-first search with a stack, find minimum spanning trees with Kruskal and Prim, judge Euler paths. With tasks on two levels.',
             ),
             grades: [8, 13],
             keywords: L(
-              ['Graph', 'Knoten', 'Kante', 'Adjazenzmatrix', 'Adjazenzliste', 'gerichtet', 'gewichtet', 'Breitensuche', 'Tiefensuche', 'BFS', 'DFS', 'Backtracking', 'Spannbaum', 'Kruskal', 'Prim', 'Greedy', 'Eulerweg', 'Hamiltonweg', 'Haus vom Nikolaus', 'Königsberger Brückenproblem'],
+              ['Graph', 'Knoten', 'Kante', 'Adjazenzmatrix', 'Adjazenzliste', 'gerichtet', 'gewichtet', 'Breitensuche', 'Tiefensuche', 'Breadth-First Search', 'Depth-First Search', 'BFS', 'DFS', 'Backtracking', 'Spannbaum', 'Kruskal', 'Prim', 'Greedy', 'Eulerweg', 'Hamiltonweg', 'Haus vom Nikolaus', 'Königsberger Brückenproblem'],
               ['graph', 'node', 'vertex', 'edge', 'adjacency matrix', 'adjacency list', 'directed', 'weighted', 'breadth-first search', 'depth-first search', 'BFS', 'DFS', 'backtracking', 'spanning tree', 'Kruskal', 'Prim', 'greedy', 'Euler path', 'Hamiltonian path', 'bridges of Königsberg'],
             ),
           },
         ]),
         topic('kuerzeste-wege', L('Kürzeste Wege', 'Shortest paths'), [
-          // Nr. 25 in docs/INFORMATIK-PLAN.md
           // Nr. 25 in docs/INFORMATIK-PLAN.md
           {
             id: 'dijkstra',
@@ -368,13 +381,13 @@ export const informatik: Subject = {
             slug: L('dijkstra', 'dijkstra'),
             title: L('Kürzeste Wege mit Dijkstra', 'Shortest paths with Dijkstra'),
             summary: L(
-              'Den Dijkstra-Algorithmus mit Tabelle und Prioritätsliste selbst ausführen und den Weg über die Vorgänger ablesen. Als Navi Kilometer, Minuten und Staus vergleichen, im Gelände Breitensuche und A* daneben laufen lassen und mit negativen Kanten eine Grenze finden. Mit Aufgaben auf zwei Niveaus.',
+              'Den Dijkstra-Algorithmus mit Tabelle und Prioritätsliste selbst ausführen und den Weg über die Vorgänger ablesen. Als Navi Kilometer, Minuten und Staus vergleichen, im Gelände Breadth-First Search (BFS) und A* daneben laufen lassen und mit negativen Kanten eine Grenze finden. Mit Aufgaben auf zwei Niveaus.',
               'Carry out Dijkstra’s algorithm yourself with a table and a priority queue and read the path from the predecessors. As a navigation device compare kilometres, minutes and traffic jams, run breadth-first search and A* next to it in a terrain and find a limit with negative edges. With tasks on two levels.',
             ),
             grades: [9, 13],
             keywords: L(
-              ['Dijkstra', 'kürzester Weg', 'kürzeste Wege', 'gewichteter Graph', 'Abstand', 'Vorgänger', 'Prioritätsliste', 'Prioritätswarteschlange', 'Greedy', 'Navigation', 'Navi', 'Routenplaner', 'A*', 'A-Stern', 'Heuristik', 'negative Kante', 'Breitensuche'],
-              ['Dijkstra', 'shortest path', 'shortest paths', 'weighted graph', 'distance', 'predecessor', 'priority queue', 'greedy', 'navigation', 'route planner', 'A*', 'A star', 'heuristic', 'negative edge', 'breadth-first search'],
+              ['Dijkstra', 'kürzester Weg', 'kürzeste Wege', 'gewichteter Graph', 'Abstand', 'Vorgänger', 'Prioritätsliste', 'Prioritätswarteschlange', 'Greedy', 'Navigation', 'Navi', 'Routenplaner', 'A*', 'A-Stern', 'Heuristik', 'negative Kante', 'Breitensuche', 'Breadth-First Search', 'BFS'],
+              ['Dijkstra', 'shortest path', 'shortest paths', 'weighted graph', 'distance', 'predecessor', 'priority queue', 'greedy', 'navigation', 'route planner', 'A*', 'A star', 'heuristic', 'negative edge', 'breadth-first search', 'BFS'],
             ),
           },
         ]),
