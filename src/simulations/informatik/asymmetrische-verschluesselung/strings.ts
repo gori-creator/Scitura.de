@@ -112,7 +112,8 @@ export const STRINGS = {
     mSign: 'Unterschreiben (privater Schlüssel)',
     mVerify: 'Prüfen (öffentlicher Schlüssel)',
     mSteps: 'Multiplikationen (nur der Rest zählt)',
-    mWhat: 'Eine Zahl wird mehrmals mit sich selbst malgenommen. Nach jedem Schritt bleibt nur der Rest beim Teilen durch n, wie auf einer Uhr mit n Stunden. Vorwärts ist das leicht. Rückwärts hilft nur der andere Schlüssel. So kleine Zahlen sind nicht sicher.',
+    mWhat:
+      'Eine Zahl wird mehrmals mit sich selbst malgenommen. Nach jedem Schritt bleibt nur der Rest beim Teilen durch n, wie auf einer Uhr mit n Stunden. Vorwärts ist das leicht. Rückwärts hilft nur der andere Schlüssel. So kleine Zahlen sind nicht sicher.',
     mStartVer: 'Die Nachricht ist die Zahl {m}. Mit dem öffentlichen Schlüssel ergibt das {m} hoch {e} mod {n}. Rechne Schritt für Schritt.',
     mStartSig: 'Bob unterschreibt die Zahl {m} mit dem privaten Schlüssel: {m} hoch {e} mod {n}. Rechne Schritt für Schritt.',
     mCalc: '{b} · {m} = {p}. Das sind {t} volle Runden zu {n}, Rest {r}.',
@@ -270,7 +271,8 @@ export const STRINGS = {
     mSign: 'Sign (private key)',
     mVerify: 'Check (public key)',
     mSteps: 'Multiplications (only the remainder counts)',
-    mWhat: 'A number is multiplied by itself several times. After each step only the remainder after dividing by n is kept, as on a clock with n hours. Forwards this is easy. Backwards only the other key helps. Numbers this small are not secure.',
+    mWhat:
+      'A number is multiplied by itself several times. After each step only the remainder after dividing by n is kept, as on a clock with n hours. Forwards this is easy. Backwards only the other key helps. Numbers this small are not secure.',
     mStartVer: 'The message is the number {m}. With the public key this gives {m} to the power of {e} mod {n}. Calculate step by step.',
     mStartSig: 'Bob signs the number {m} with the private key: {m} to the power of {e} mod {n}. Calculate step by step.',
     mCalc: '{b} · {m} = {p}. That is {t} full rounds of {n}, remainder {r}.',
