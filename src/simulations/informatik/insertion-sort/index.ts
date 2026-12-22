@@ -71,7 +71,7 @@ export default defineSimulation({
       ],
       default: 'selbst',
     },
-    { key: 'hn', type: 'number', label: L('Zahl der Werte', 'Number of values'), min: 3, max: 8, step: 1, default: 5, visibleIf: is('selbst') },
+    { key: 'hn', type: 'number', label: L('Zahl der Werte', 'Number of values'), min: 3, max: 7, step: 1, default: 5, visibleIf: is('selbst') },
     { key: 'hs', type: 'number', label: L('Liste Nr.', 'List no.'), min: 1, max: 99, step: 1, default: 1, visibleIf: is('selbst') },
     { key: 'hz', type: 'text', label: L('Eigene Züge', 'Own moves'), default: '', maxLength: 8, control: false },
     { key: 'inp', type: 'choice', label: L('Eingabe', 'Input'), options: [...kinds, { value: 'eigene', label: L('eigene Zahlen', 'own numbers') }], default: 'random', visibleIf: steps },

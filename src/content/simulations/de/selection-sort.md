@@ -191,7 +191,7 @@ Selection Sort ist vor allem ein **Lernverfahren**. Es zeigt gut, wie man ein Mi
 Nicht geeignet ist es:
 
 - für **große Datenmengen**: Schon 1000 Werte brauchen 499 500 Vergleiche.
-- für **fast sortierte Listen**: Es spart dort keinen einzigen Vergleich. **Insertion Sort** ist dann viel besser.
+- für **fast sortierte Listen**: Es spart dort keinen einzigen Vergleich. [Insertion Sort](../insertion-sort/) ist dann viel besser.
 - wenn die **Reihenfolge gleicher Werte** erhalten bleiben muss.
 
 Fertige Sortierfunktionen in Programmiersprachen benutzen schnellere Verfahren. Ideen dafür liefern zum Beispiel [Merge Sort](../merge-sort/) und **Quicksort**. Mehrere Verfahren vergleichst du in der Simulation [Sortierverfahren im Vergleich](../sortieren/).
