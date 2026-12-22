@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **327 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **314 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,9 +306,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (241)
+## Informatik (228)
 
-### Baden-Württemberg · Gymnasium (25)
+### Baden-Württemberg · Gymnasium (21)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -322,21 +322,17 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | 9.M1 | IMP Mathematik: Mathematische Grundlagen der Kryptologie (Modulo) | Modulo-Operation und Kongruenz, Prüfziffern bei ISBN, EAN und IBAN bestimmen und prüfen, Grenzen der Fehlererkennung. |
 | 9 | 9.M2 | IMP Mathematik: Aussagenlogik und Graphen (Wahrheitstafeln) | Wahrheitstafeln für UND, ODER, NICHT, Subjunktion und Äquivalenz, zusammengesetzte Aussagen, Logikrätsel mit bis zu vier Aussagenvariablen. |
 | 9 | 9.P2 | IMP Physik: Computergestützte Physik | Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen. |
-| 10 | 10.3 | IMP Informatik: Asymmetrische Verschlüsselung | Schlüsselaustausch mit öffentlichem und privatem Schlüssel, Signieren, Vergleich mit symmetrischen Verfahren, Zertifizierung gegen Man-in-the-Middle, Arbeiten mit einem didaktischen Werkzeug. |
 | 10 | 10.M2 | IMP Mathematik: Aussagenlogik und Graphen (Beweisen) | Umkehrung und Kontraposition, De Morgansche Regeln mit Wahrheitstafeln, zusammengesetzte Aussagen, Beweis durch Kontraposition. |
 | 10 | B10.1 | Brückenkurs: Rechner und Netze (Klasse 10) | Lokales Netz mit Komponenten, Adressierung, Namensauflösung per DNS, Netz mit Webserver in einer Simulationsumgebung, lokale und globale Adressen (Subnetzmaske), Routingszenario. |
-| 10 | B10.2 | Brückenkurs: Informationsgesellschaft und Datensicherheit (Klasse 10) | Vigenère-Verfahren und Angriff, Vergleich von Transposition und Substitution, One-Time-Pad, Kerckhoffs-Prinzip, Anwendungen der Verschlüsselung, Datensammlung und Schutz, Konzept der asymmetrischen Verschlüsselung. |
 | 11/12 | BF1 | Basisfach: Bitebene | Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand. |
 | 11/12 | BF2 | Basisfach: Datenstrukturen | Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO). |
 | 11/12 | BF3 | Basisfach: Relationale Datenbanksysteme | Komponenten eines Datenbanksystems, relationales Modell, Schlüssel, ER- oder Klassendiagramm modellieren, dritte Normalform, SQL-Abfragen mit Projektion, Selektion und Verbund, Einfügen, Ändern, Löschen. |
 | 11/12 | BF6 | Basisfach: Rekursion | Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke). |
 | 11/12 | BF7 | Basisfach: Rechner und Netze | Aufbau und Befehlszyklus einer Von-Neumann-Modellmaschine (Busse, Rechenwerk, Register, Steuerwerk, Speicher), Mikroprogramme für Assemblerbefehle in einer Simulationsumgebung. |
-| 11/12 | BF8 | Basisfach: Informationsgesellschaft und Datensicherheit | Symmetrische und asymmetrische Verschlüsselung im Vergleich, Signatur, Einwegfunktionen, kryptographische Ziele, Public-Key-Infrastrukturen, Datenschutz und Datensicherheit, massenhafte Datenerhebung bewerten. |
 | 11/12 | LF1 | Leistungsfach: Bitebene | Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung). |
 | 11/12 | LF2 | Leistungsfach: Datenstrukturen | Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek. |
 | 11/12 | LF3 | Leistungsfach: Relationale Datenbanksysteme | Wie im Basisfach, zusätzlich Aggregatfunktionen und Gruppierung in SQL-Abfragen sowie ER-Diagramm und UML-Klassendiagramm zur Modellierung. |
 | 11/12 | LF6 | Leistungsfach: Rekursion | Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem). |
-| 11/12 | LF8 | Leistungsfach: Informationsgesellschaft und Datensicherheit | Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen. |
 
 ### Bayern · Gymnasium (19)
 
@@ -452,7 +448,7 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.5 | Q3 Registermaschine | Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (19)
+### Mecklenburg-Vorpommern · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -464,7 +460,6 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.3 | Suchmaschinen verstehen (ca. 8 Std.) | Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen. |
 | 9 | 9.1 | Sensorwerte erfassen und auswerten (ca. 10 Std.) | Mikrocontroller blockbasiert programmieren, Messwerte, Datentyp Liste, Funktionen, EVAS-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung). |
 | 9 | 9.2 | Publikationen und Präsentationen gestalten (ca. 10 Std.) | Formatvorlagen, Verzeichnisse, Quellen, Trennung von Inhalt und Design; vorwiegend Anwendungskompetenz. |
-| 9 | 9.3 | Prinzipien der Datenübertragung verstehen (ca. 10 Std.) | Adressierung, Namensauflösung, Datenpakete, Protokolle, Routing, asymmetrische Verschlüsselung; Codierung (ASCII, Unicode), einfache Prüfsummen, Übertragungsgeschwindigkeit in Bit und Byte, Metadaten. |
 | 10 | 10.1 | Sprachen und Sprachkonzepte (ca. 8 Std.) | Natürliche und künstliche Sprachen vergleichen (Alphabet, Grammatik, Syntax, Semantik), Hilfssysteme zur Darstellung von Sprache, Sachverhalte in einer logischen Programmiersprache darstellen. |
 | 11/12 | Q1.1 | Relationale Datenbanksysteme (ca. 30/50 Std.) › Datenbanken abfragen | Aufbau von Datenbanksystemen, relationales Modell, Selektion, Projektion, Verbund, SQL-Abfragen. |
 | 11/12 | Q1.2 | Relationale Datenbanksysteme (ca. 30/50 Std.) › Datenbanken entwickeln | Anforderungen an Datenbanken, ER-Modell, Überführung ins relationale Modell, Schlüssel, Datentypen; im Leistungskurs Normalisierung. |
@@ -473,10 +468,9 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | Q3.3 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Programmierung | Klassen implementieren, Objekte erzeugen und verwalten (Listen), grafische Oberflächen anbinden; im Leistungskurs Polymorphie. |
 | 11/12 | Q4 | Rechnerarchitektur (ca. 6/10 Std.) | Von-Neumann-Rechner als Struktur- und Arbeitsmodell mit Befehlszyklus und von-Neumann-Flaschenhals, maschinennahe Programme in einer Simulation; im Leistungskurs Harvard-Architektur sowie Halbaddierer und Flip-Flop aus Logik-Gattern. |
 | 11/12 | Q5.1 | Kommunikation in vernetzten Systemen (ca. 30/43 Std.) › Vernetzte Systeme | Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing. |
-| 11/12 | Q5.2 | Kommunikation in vernetzten Systemen (ca. 30/43 Std.) › Sichere Kommunikation | Sicherheitsziele, Prinzip von Kerckhoffs, asymmetrische Verschlüsselung, Einwegfunktionen, Zertifikate und Signaturen. |
 | 11/12 | Q6.2 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Formale Sprachen und Grammatiken (nur Leistungskurs) | Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat. |
 
-### Niedersachsen · Gymnasium (10)
+### Niedersachsen · Gymnasium (9)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -485,13 +479,12 @@ Alle Lernbereiche haben eine Simulation.
 | 5–10 | S2.1 | Aufbau von Computersystemen | Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle. |
 | 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
 | 12/13 | LF1.2 | Algorithmen und Datenstrukturen › Klassen und Objekte | Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen. |
-| 12/13 | LF2.1 | Informationen und Daten › Kryptologie | Polyalphabetische Substitution (Vigenère), Sicherheit symmetrischer Verfahren, symmetrische und asymmetrische Verschlüsselung, digitale Signaturen und Zertifikate. Nur eA: ein symmetrisches Verfahren entwerfen, moderne Blockchiffren. |
 | 12/13 | LF2.2 | Informationen und Daten › Datenschutz | Chancen und Risiken der automatisierten Datenanalyse. |
 | 12/13 | LF2.3 | Informationen und Daten › Codierung und Übertragung von Daten | Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code). |
 | 12/13 | LF2.4 | Informationen und Daten › Datenbanken | Aufbau relationaler Datenbanken (Datensatz, Schlüssel, Tabelle), Anomalien, einfache und Verbundabfragen, Aggregatfunktionen. Nur eA: ER-Modelle lesen und entwerfen, in relationales Schema umsetzen. |
 | 12/13 | LF3.2 | Automaten und Sprachen › Formale Sprachen | Nur eA: Eigenschaften formaler Sprachen, Grammatiken (regulär, kontextfrei) entwerfen, von Grammatiken erzeugte Sprachen, Zusammenhang regulärer Grammatiken und endlicher Automaten. |
 
-### Nordrhein-Westfalen · Gymnasium (13)
+### Nordrhein-Westfalen · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -505,11 +498,10 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | EF1 | Einführungsphase: Daten und ihre Strukturierung | Objektorientierte Klassenmodellierung (Attribute, Methoden mit Parametern und Rückgaben, Sichtbarkeit), Assoziation und Vererbung, Klassendiagramme, Datentypen, eindimensionale Felder, Klassen implementieren. |
 | 11 | EF3 | Einführungsphase: Künstliche Intelligenz und maschinelles Lernen | Arten maschinellen Lernens (überwacht, unüberwacht, bestärkend), diskriminative und generative KI-Systeme, Trainings- und Testdaten. |
 | 11 | EF4 | Einführungsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten und Grenzen von KI-Systemen, Datensicherheit (Vertraulichkeit, Integrität, Verfügbarkeit) an Fallbeispielen. |
-| 12/13 | Q1 | Qualifikationsphase: Daten und ihre Strukturierung | Objektorientierte Entwürfe (Vererbung, Polymorphie, abstrakte Klassen; im Leistungskurs auch Schnittstellen), ein- und mehrdimensionale Felder, Stapel, Schlange, Liste, Baum (Leistungskurs auch Graphen), symmetrische und asymmetrische Verschlüsselung, relationale Datenbanken (ER-Modell, Schema, Schlüssel, 1. bis 3. Normalform). |
 | 12/13 | Q4 | Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen | Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software. |
 | 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (14)
+### Rheinland-Pfalz · Gymnasium (12)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -521,9 +513,7 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | ISN.3 | Informatiksysteme und Netze › Schutz von Informatiksystemen und künstliche Neuronen | Authentifizierungsmethoden und Sicherheitsfunktionen; Schwellenwerte und Kantengewichte eines künstlichen Neurons nach einer vereinfachten Lernregel anpassen. |
 | 9/10 | ID.1 | Information und Daten › Modellierung und Datenbanken (Kontext Die Welt im Modell) | Daten und Beziehungen in mehreren Tabellen ablegen, Primär- und Fremdschlüssel, neue Informationen aus vernetzten Daten gewinnen, Grenzen der Modellierung. |
 | 9/10 | ID.3 | Information und Daten › Daten, Codierung und maschinelles Lernen | Codierungen beschreiben und verwenden, Daten interpretieren, Einfluss der Daten auf Verfahren des maschinellen Lernens. |
-| 11–13 | GF3 | Grundfach: Kommunikation in Rechnernetzen | Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur. |
 | 11–13 | LF2 | Leistungsfach: Aufbau und Funktionsweise eines Rechners | Assembler und Maschinensprache, Übersetzung und Interpretation, Komponenten eines Rechners, Befehlszyklus, Steuerwerk, Bewertung des Rechnerkonzepts, grundlegende Funktionen eines Betriebssystems. |
-| 11–13 | LF3 | Leistungsfach: Kommunikation in Rechnernetzen | Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur. |
 | 11–13 | LF5 | Leistungsfach: Grenzen algorithmisch arbeitender Systeme | Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen. |
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
@@ -563,7 +553,7 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | H9 | Berechenbarkeit und ihre Grenzen (nur LK, 10 %) | Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine. |
 | 13 | H10 | Graphentheorie (nur LK, 10 %) | Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem. |
 
-### Sachsen · Gymnasium (19)
+### Sachsen · Gymnasium (17)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -571,12 +561,10 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.2 | Lernbereich 2: Vernetzte Systeme (10 Ustd.) | Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen. |
 | 9 | 9.1 | Lernbereich 1: Informationen und Daten (12 Ustd.) | Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data. |
 | 9 | 9.2 | Lernbereich 2: Künstliche Intelligenz (5 Ustd.) | Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren. |
-| 9 | 9.3 | Lernbereich 3: Netzwerke (8 Ustd.) | PAN, LAN, WAN, Netzwerkkomponenten, Peer-to-Peer und Client-Server, Datenpakete, TCP/IP, Adressierung mit DNS und Routing, symmetrische und asymmetrische Verschlüsselung, Zwei-Faktor-Authentifizierung. |
 | 9 | 9.W | Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen | Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme. |
 | 10 | 10.2 | Lernbereich 2: Sprachen (8 Ustd.) | Reguläre Sprachen, Syntax und Semantik, reguläre Ausdrücke; Strukturierung von Text- und Hypertextsystemen. |
 | 10 | 10.W | Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik | Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren. |
 | 11/12 | GK3 | Grundkurs LB 3: Rechnernetze (10 Ustd.) | Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN). |
-| 11/12 | GK4 | Grundkurs LB 4: Informationssicherheit (10 Ustd.) | Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen. |
 | 11/12 | GK5 | Grundkurs LB 5: Datenmanagement (18 Ustd.) | Open Data und Big Data, Data Life Cycle, relationales Datenmodell (ER-Modell, Relationenmodell), SQL-Abfragen und Datenvisualisierung, maschinelles Lernen auf Daten. |
 | 11/12 | GK8 | Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.) | KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung. |
 | 11/12 | LK4 | Leistungskurs LB 4: Programmierparadigmen (25 Ustd.) | Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung. |
@@ -600,7 +588,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | K2.2 | Kurs 2: Daten erfassen, strukturieren und verarbeiten › Abfragesprache | Daten mit einer Abfragesprache anzeigen und manipulieren. |
 | 11/12 | K4 | Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext | Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten. |
 
-### Schleswig-Holstein · Gymnasium (12)
+### Schleswig-Holstein · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -608,7 +596,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | I1 | Informatiksysteme: Geräte und Systeme | Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte. |
 | 7–10 | I3 | Informatiksysteme: Fehler | Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup). |
 | 7–10 | N1 | Netzwerke und Internet: Kommunikation und Protokolle | Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen. |
-| 7–10 | N2 | Netzwerke und Internet: Sicherheit in Netzwerken | Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor. |
 | 7–10 | N3 | Netzwerke und Internet: Internet und Gesellschaft | Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung. |
 | 11 | BK2 | Betriebs- und Kommunikationssysteme: Betriebssysteme | Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked). |
 | 11 | BK3 | Betriebs- und Kommunikationssysteme: Kommunikationssysteme | Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation. |

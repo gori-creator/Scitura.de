@@ -161,6 +161,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.3",
           title: L("IMP Informatik: Asymmetrische Verschlüsselung", "IMP computer science: asymmetric encryption"),
           summary: L("Schlüsselaustausch mit öffentlichem und privatem Schlüssel, Signieren, Vergleich mit symmetrischen Verfahren, Zertifizierung gegen Man-in-the-Middle, Arbeiten mit einem didaktischen Werkzeug.", "Key exchange with public and private keys, signing, comparison with symmetric methods, certification against man-in-the-middle attacks, working with a didactic tool."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "10.M1",
@@ -182,6 +183,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B10.2",
           title: L("Brückenkurs: Informationsgesellschaft und Datensicherheit (Klasse 10)", "Bridge course: information society and data security (grade 10)"),
           summary: L("Vigenère-Verfahren und Angriff, Vergleich von Transposition und Substitution, One-Time-Pad, Kerckhoffs-Prinzip, Anwendungen der Verschlüsselung, Datensammlung und Schutz, Konzept der asymmetrischen Verschlüsselung.", "Vigenère cipher and attack, comparing transposition and substitution, one-time pad, Kerckhoffs principle, uses of encryption, data collection and protection, concept of asymmetric encryption."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
       ],
     },
@@ -232,6 +234,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF8",
           title: L("Basisfach: Informationsgesellschaft und Datensicherheit", "Basic course: information society and data security"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung im Vergleich, Signatur, Einwegfunktionen, kryptographische Ziele, Public-Key-Infrastrukturen, Datenschutz und Datensicherheit, massenhafte Datenerhebung bewerten.", "Comparing symmetric and asymmetric encryption, signatures, one-way functions, cryptographic goals, public-key infrastructures, data protection and security, assessing mass data collection."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "BF9",
@@ -287,6 +290,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF8",
           title: L("Leistungsfach: Informationsgesellschaft und Datensicherheit", "Advanced course: information society and data security"),
           summary: L("Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen.", "As in the basic course, in addition cryptographic hash functions, digital certificates and trust models, attacks such as SQL injection, DDoS and phishing, protective measures."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "LF9",

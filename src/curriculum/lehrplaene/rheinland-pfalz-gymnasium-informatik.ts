@@ -118,7 +118,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ID.2",
               title: L("Daten schützen: Verschlüsselung (Kontext Meine Daten aber sicher)", "Protecting data: encryption (context But my data is safe)"),
               summary: L("Historische symmetrische Verschlüsselung, Grenzen davon und Idee der asymmetrischen Verschlüsselung, digitale Signaturen.", "Historical symmetric encryption, their limits and the idea of asymmetric encryption, digital signatures."),
-              simulations: ["caesar"],
+              simulations: ["caesar", "asymmetrische-verschluesselung"],
             },
             {
               code: "ID.3",
@@ -151,6 +151,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "GF4",
@@ -185,6 +186,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Kommunikation in Rechnernetzen", "Advanced course: communication in computer networks"),
           summary: L("Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur.", "Structures of communication systems, basic problems and approaches, layered architecture, services and protocols of the internet, security goals, modern encryption and signing (including the basic principle of RSA), security infrastructure."),
+          simulations: ["asymmetrische-verschluesselung"],
         },
         {
           code: "LF4",
