@@ -4470,6 +4470,23 @@ Steckbrief: `docs/informatik/steckbriefe/logikgatter.md`. Ablage `src/assets/sim
 | `chip` | `src/assets/sims/logikgatter/nand-chip.webp` | 512 × 384 | Nur NAND: Kachel „Vier NAND in einem Baustein“ | Baustein mit 14 Beinchen |
 | `wafer` | `src/assets/sims/logikgatter/wafer.webp` | 384 × 384 | Nur NAND: Kachel „Milliarden Gatter“ | Scheibe mit Raster |
 
+### Lineare und binäre Suche (suchen)
+
+Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suchen/`. Zehn Fotos, noch nicht geliefert (Runde 27 Nr. 1–10); Titelbild Runde 27 Nr. 11, bis dahin `thumb.svg`. Listen, Zeiger, Zahlenstrahl und Diagramme bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `truhe` | `src/assets/sims/suchen/schatztruhe.webp` | 512 × 384 | Zahlen raten: Du rätst | geschlossene Truhe mit Schloss |
+| `nuesse` | `src/assets/sims/suchen/huetchen.webp` | 512 × 384 | Zahlen raten: Computer rät | drei umgedrehte Becher |
+| `karten` | `src/assets/sims/suchen/spielkarten.webp` | 512 × 384 | Karten aufdecken: gemischt; Üben | verdeckte Karten, durcheinander |
+| `regal` | `src/assets/sims/suchen/buecherregal.webp` | 512 × 384 | Karten aufdecken: sortiert | Regalbrett mit Büchern |
+| `lexikon` | `src/assets/sims/suchen/woerterbuch.webp` | 512 × 384 | Schritt für Schritt: Binary Search | aufgeschlagenes Buch mit Griffregister |
+| `schluessel` | `src/assets/sims/suchen/schluesselbund.webp` | 512 × 384 | Schritt für Schritt: Linear Search | Ring mit fünf Schlüsseln |
+| `heuhaufen` | `src/assets/sims/suchen/heuhaufen.webp` | 512 × 384 | Vergleiche messen: Kachel „kleine Datenmengen“ | Heuhaufen mit Nadel |
+| `kasse` | `src/assets/sims/suchen/kassenscanner.webp` | 512 × 384 | Vergleiche messen: Kachel „große Datenmengen“ | Handscanner mit Lichtstrahl und Streifen |
+| `kartei` | `src/assets/sims/suchen/karteikasten.webp` | 512 × 384 | Lohnt sich Sortieren?: Merge Sort | Schubladenschrank mit Griffen |
+| `lager` | `src/assets/sims/suchen/paketlager.webp` | 512 × 384 | Lohnt sich Sortieren?: Selection Sort | Regal mit Paketen |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

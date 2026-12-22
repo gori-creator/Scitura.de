@@ -1,5 +1,67 @@
 # Bilder-Wunschliste
 
+## Runde 27 · Informatik: Bilder für `suchen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–26 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r27-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Listen, Zeiger, Zahlenstrahl und Diagramme zeichnet die Simulation selbst; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/suchen.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schatztruhe.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 2 | `huetchen.webp` | 512 × 384 | transparent | suchen | mittel | offen |
+| 3 | `spielkarten.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 4 | `buecherregal.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 5 | `woerterbuch.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 6 | `schluesselbund.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 7 | `heuhaufen.webp` | 512 × 384 | transparent | suchen | mittel | offen |
+| 8 | `kassenscanner.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 9 | `karteikasten.webp` | 512 × 384 | transparent | suchen | hoch | offen |
+| 10 | `paketlager.webp` | 512 × 384 | transparent | suchen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Zahlen raten: Du rätst | ca. 150 × 110 / ca. 100 × 75 | geschlossene Truhe mit Schloss | Die geheime Zahl steckt in der Truhe; sie gibt dem Spiel ein Gesicht. |
+| 2 | Zahlen raten: Computer rät | ca. 150 × 110 / ca. 100 × 75 | drei umgedrehte Becher | Verdeckt und nur mit Fragen zu finden: Rollen getauscht. |
+| 3 | Karten aufdecken: gemischt; Üben | ca. 150 × 110 / entfällt | verdeckte Karten, durcheinander | Gemischte Karten: Hier hilft nur Aufdecken der Reihe nach. |
+| 4 | Karten aufdecken: sortiert | ca. 150 × 110 / entfällt | Regalbrett mit Büchern | Geordnet wie in der Bibliothek: Ein Blick sagt, ob man weiter links oder rechts suchen muss. |
+| 5 | Schritt für Schritt: Binary Search | ca. 110 × 80 / entfällt | aufgeschlagenes Buch mit Griffregister | Im Wörterbuch schlägt man in der Mitte auf: Binary Search im Alltag. |
+| 6 | Schritt für Schritt: Linear Search | ca. 110 × 80 / entfällt | Ring mit fünf Schlüsseln | Einen Schlüssel nach dem anderen probieren: Linear Search im Alltag. |
+| 7 | Vergleiche messen: Kachel „kleine Datenmengen“ | ca. 130 × 95 / entfällt | Heuhaufen mit Nadel | Die Nadel im Heuhaufen: Suche ohne Ordnung. |
+| 8 | Vergleiche messen: Kachel „große Datenmengen“ | ca. 130 × 95 / entfällt | Handscanner mit Lichtstrahl und Streifen | An der Kasse wird ein Artikel unter Zehntausenden in einem Augenblick gefunden. |
+| 9 | Lohnt sich Sortieren?: Merge Sort | ca. 130 × 95 / entfällt | Schubladenschrank mit Griffen | Der alte Bibliothekskatalog: einmal mühsam sortiert, danach tausendfach schnell durchsucht. |
+| 10 | Lohnt sich Sortieren?: Selection Sort | ca. 130 × 95 / entfällt | Regal mit Paketen | Im Paketlager entscheidet Ordnung über die Suchzeit. |
+
+### Prompts
+
+1. > A small closed wooden treasure chest with brass fittings and a brass padlock, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+2. > Three identical upside-down red metal cups standing in a row, one of them slightly tilted with a small wooden ball visible underneath, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > A loose messy heap of face-down playing cards with a plain blue diamond pattern on the back, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A wooden shelf board with a neat row of about twelve books in different colours arranged by height from small to large, blank spines, seen from the front, centred and filling about 90 % of the image width, landscape format 4 : 3
+5. > A thick old dictionary lying open in the middle, thumb index notches cut into the page edge, the print far too small and blurred to read, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+6. > A large metal key ring with about eight similar looking old keys fanned out, seen from above, centred and filling about 80 % of the image width, landscape format 4 : 3
+7. > A small round haystack of golden hay with one shiny steel sewing needle sticking out at the side, seen from the front, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A handheld barcode scanner casting a thin red light line on a plain cardboard box with a generic pattern of black vertical bars without any digits, seen from the side at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > An antique wooden library card catalogue cabinet with many small drawers with brass handles, one drawer pulled open showing neatly sorted blank index cards, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+10. > A tall metal warehouse shelf rack filled with many brown cardboard parcels of different sizes without any labels, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `suchen` | a long row of closed identical boxes with one box in the middle lifted open and glowing from inside, a big magnifying glass hovering above it | offen |
+
+
 ## Runde 26 · Informatik: Bilder für `logikgatter` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–25 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r26-<lauf>`.
