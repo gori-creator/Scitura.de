@@ -45,10 +45,13 @@ export function witnessText(v: Pick<View, 'tr'>, n: number): string {
   return v.tr(z ? 'cWitness' : 'cWitness1', { u, v: w, z, x: u + z, y: w + z, i: place, a: v.tr(yes ? 'cHas' : 'cHasNot'), p: 2 ** n });
 }
 
+/** Zweierpotenz mit Hochzahl, z. B. 2³. */
+export const power = (n: number): string => `2${[...String(n)].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]!).join('')}`;
+
 /** Waagrechte Balken mit Zahl; `mark` hebt eine Zeile hervor. */
 function bars(v: View, r: Rect, rows: { label: string; value: number; series: number; mark?: boolean }[], max: number): void {
   const g = v.g;
-  const rowH = Math.min(24, r.h / rows.length);
+  const rowH = Math.min(30, r.h / rows.length);
   const labelW = Math.min(r.w * 0.45, 130);
   rows.forEach((row, i) => {
     const y = r.y + i * rowH;
@@ -109,10 +112,10 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
         { label: v.tr('nea'), value: count, series: 0 },
         { label: v.tr('cBarBuilt'), value: data.sets.length, series: 4 },
         { label: v.tr('cBarMin'), value: min, series: 2 },
-        { label: v.tr('cBarMax', { n: count }), value: 2 ** count, series: 3 },
+        { label: v.tr('cBarMax', { p: power(count) }), value: 2 ** count, series: 3 },
       ];
   const max = hinten ? 16 : 2 ** count;
-  const note = hidden ? v.tr('cHiddenNote') : hinten ? witnessText(v, s.n) : v.tr(min < data.sets.length ? 'cNotMin' : data.sets.length < 2 ** count ? 'cFewer' : 'cAll', { d: data.sets.length, m: min, p: 2 ** count, n: count });
+  const note = hidden ? v.tr('cHiddenNote') : hinten ? witnessText(v, s.n) : v.tr(min < data.sets.length ? 'cNotMin' : data.sets.length < 2 ** count ? 'cFewer' : 'cAll', { d: data.sets.length, m: min, p: 2 ** count, e: power(count) });
 
   const pad = 8;
   const x = r.x + pad;
@@ -125,11 +128,12 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     y += 21;
     text(v, nfaHead, x, y + 12, { size: 12.5, weight: 700 });
     y += 17;
-    drawNfa(v, { x, y, w, h: 140 }, ex.nfa, nfaState);
-    y += 145;
+    const nh = big ? 170 : 175;
+    drawNfa(v, { x, y, w, h: nh }, ex.nfa, nfaState);
+    y += nh + 5;
     text(v, deaHead, x, y + 12, { size: 12.5, weight: 700 });
     y += 17;
-    const dh = big ? 232 : 165;
+    const dh = big ? (data.sets.length > 8 ? 200 : 130) : 175;
     dea({ x, y, w, h: dh });
     y += dh + 6;
     y += drawTape(v, x, y, w, word, pos) + 5;
@@ -157,7 +161,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
   text(v, nfaHead, x, y + 12, { size: 13.5, weight: 700 });
   text(v, deaHead, sx, y + 12, { size: 13.5, weight: 700 });
   y += 18;
-  const gh = big ? 240 : 222;
+  const gh = big ? 240 : 236;
   drawNfa(v, { x, y, w: left, h: gh }, ex.nfa, nfaState);
   dea({ x: sx, y, w: rw, h: gh });
   y += gh + 8;

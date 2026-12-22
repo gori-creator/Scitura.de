@@ -102,7 +102,7 @@ export function drawRun(v: View, r: Rect, s: RunState): void {
     y += drawTape(v, x, y, w, word, read) + 6;
     wordKeys(v, x, y, word, MAX_WORD);
     y += 50;
-    const gh = Math.min(200, Math.max(160, (bottom - y) * 0.36));
+    const gh = Math.min(210, Math.max(175, (bottom - y) * 0.36));
     drawNfa(v, { x, y, w, h: gh }, ex.nfa, graphState(s));
     y += gh + 6;
     if (guess) y += buttonRow(v, x, y, w, optionButtons(v, guess), 110) + 6;

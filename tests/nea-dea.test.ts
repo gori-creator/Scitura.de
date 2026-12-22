@@ -512,25 +512,38 @@ describe('Beispiele, Texte, Bilder, Diagramme', () => {
     const measure = (s: string) => s.length * 7.8;
     const boxes = [
       { x: 0, y: 0, w: 440, h: 270 },
-      { x: 0, y: 0, w: 336, h: 195 },
-      { x: 0, y: 0, w: 340, h: 165 },
+      { x: 0, y: 0, w: 336, h: 192 },
+      { x: 0, y: 0, w: 336, h: 240 },
+      { x: 0, y: 0, w: 316, h: 236 },
+      { x: 0, y: 0, w: 340, h: 175 },
     ];
     for (const c of CASES) {
       const x = asDiagram(example(c.id, c.k).nfa);
-      for (const box of boxes) {
+      // Schmaler Vergleich mit Mengenraster: der NEA bekommt dort weniger Höhe
+      const low = subsets(example(c.id, c.k).nfa).sets.length > DRAW_LIMIT ? [{ x: 0, y: 0, w: 340, h: 170 }] : [];
+      for (const box of [...boxes, ...low]) {
         const lay = layoutDfa(x.d, dfaFit(box, x.d), measure, x.name, box);
-        for (const e of lay.edges) for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `${c.id}${c.k} ${box.w} ${e.text}`).toBeLessThan(6);
+        for (const e of lay.edges) {
+          for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeLessThan(6);
+          expect(e.label.x, `${c.id}${c.k} ${box.w} ${e.text}`).toBeGreaterThan(-3);
+          expect(e.label.y + e.label.h, `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeLessThan(box.h + 3);
+        }
       }
     }
   });
 
   it('zeichnen den DEA nur bis zur Grenze als Diagramm', () => {
-    expect(DRAW_LIMIT).toBe(8);
+    expect(DRAW_LIMIT).toBe(6);
     for (const c of CASES) {
       const nfa = example(c.id, c.k).nfa;
       const at = example(c.id, c.k).dfaAt;
       const d = toDfa(nfa, at);
       if (d.states.length > DRAW_LIMIT) continue;
+      const names = subsets(nfa).sets.map(setText);
+      for (const box of [{ x: 0, y: 0, w: 440, h: 420 }, { x: 0, y: 0, w: 264, h: 220 }]) {
+        const lay = layoutDfa(d, dfaFit(box, d), (s) => s.length * 7.8, (s) => d.alphabet[s]!, box, names);
+        for (const e of lay.edges) for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `DEA ${c.id}${c.k} ${box.w} ${e.text}`).toBeLessThan(6);
+      }
       for (let i = 0; i < d.states.length; i++)
         for (let j = i + 1; j < d.states.length; j++) expect(Math.hypot(d.states[i]!.x - d.states[j]!.x, d.states[i]!.y - d.states[j]!.y), `${c.id}${c.k}`).toBeGreaterThanOrEqual(4);
       if (at) expect(at.length, `${c.id}${c.k}`).toBe(d.states.length);

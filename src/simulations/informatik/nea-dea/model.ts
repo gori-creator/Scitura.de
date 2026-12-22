@@ -338,7 +338,7 @@ const DFA_SPOTS: readonly Pos[] = [
 ];
 
 /** Bis zu dieser Zahl wird der DEA als Diagramm gezeichnet. */
-export const DRAW_LIMIT = 8;
+export const DRAW_LIMIT = 6;
 
 /** DEA der Powerset Construction (vollständig; ∅ ist der Fangzustand). */
 export function toDfa(n: Nfa, at?: Pos): Dfa {
@@ -456,16 +456,21 @@ export interface Example {
   word: string;
 }
 
-const row = (count: number): Pos => Array.from({ length: count }, (_, i) => [count === 1 ? 12 : 3 + (18 * i) / (count - 1), 8] as const);
+/** Kette im Zickzack: nutzt die Höhe, die Pfeile bleiben lang genug für ihre Zeichen. */
+const ZIGZAG: readonly Pos[] = [
+  [[3, 11], [21, 5]],
+  [[3, 11], [12, 4], [21, 11]],
+  [[3, 11], [9, 4], [15, 11], [21, 4]],
+  [[2, 11], [7, 4], [12, 11], [17, 4], [22, 11]],
+];
 
 /** NEA „Das n-te Zeichen von hinten ist a“: n + 1 Zustände. */
 export function fromEnd(k: number): Nfa {
   const n = Math.max(1, Math.min(4, Math.round(k)));
-  const at: Pos = [[2, 8], [7, 8], [12, 8], [17, 8], [22, 8]];
   return makeNfa(
     [n],
     Array.from({ length: n + 1 }, (_, q) => (q === 0 ? (['01', '0'] as const) : q < n ? ([String(q + 1), String(q + 1)] as const) : (['', ''] as const))),
-    n === 4 ? at : row(n + 1),
+    ZIGZAG[n - 1]!,
   );
 }
 
@@ -480,7 +485,8 @@ export function example(id: string, k = 3): Example {
         title: txt('Enthält aba', 'Contains aba'),
         rule: txt('Im Wort kommt irgendwo aba vor.', 'The word contains aba somewhere.'),
         story: txt('Wie die Textsuche: Jedes a könnte der Anfang des Treffers sein.', 'Like a text search: every a might be the start of a match.'),
-        nfa: makeNfa([3], [['01', '0'], ['', '2'], ['3', ''], ['3', '3']], row(4)),
+        nfa: makeNfa([3], [['01', '0'], ['', '2'], ['3', ''], ['3', '3']], ZIGZAG[2]!),
+        dfaAt: [[4, 4], [12, 4], [20, 4], [16, 12], [9, 12], [2, 12]],
         word: 'babab',
       };
     case 'rand':
@@ -500,6 +506,7 @@ export function example(id: string, k = 3): Example {
         rule: txt('Irgendwo steht aa oder bb.', 'Somewhere there is aa or bb.'),
         story: txt('Wie zwei Suchhunde an einer Gabelung: Einer sucht aa, der andere bb.', 'Like two search dogs at a fork: one looks for aa, the other for bb.'),
         nfa: makeNfa([3], [['01', '02'], ['3', ''], ['', '3'], ['3', '3']], [[3, 8], [12, 3], [12, 13], [21, 8]]),
+        dfaAt: [[2, 8], [9, 3], [9, 13], [17, 3], [17, 13]],
         word: 'abba',
       };
     case 'oder':
@@ -517,7 +524,7 @@ export function example(id: string, k = 3): Example {
         title: txt('Erst a, dann b (a*b*)', 'First a, then b (a*b*)'),
         rule: txt('Zuerst beliebig viele a, danach beliebig viele b.', 'First any number of a, then any number of b.'),
         story: txt('Wie eine Warteschlange mit zwei Gruppen: Der ε-Pfeil wechselt, ohne etwas zu lesen.', 'Like a queue with two groups: the ε-arrow switches without reading anything.'),
-        nfa: makeNfa([1], [['0', '', '1'], ['', '1']], [[5, 8], [19, 8]]),
+        nfa: makeNfa([1], [['0', '', '1'], ['', '1']], ZIGZAG[0]!),
         word: 'aabb',
       };
     case 'hinten': {
@@ -529,10 +536,6 @@ export function example(id: string, k = 3): Example {
         rule: txt(`Das ${o.de} Zeichen des Wortes ist ein a.`, `The ${o.en} symbol of the word is an a.`),
         story: txt('Beim Lesen weiß niemand, wann Schluss ist. Der NEA rät bei jedem a: Vielleicht ist es das gesuchte.', 'While reading, nobody knows when the word ends. At every a the NFA guesses: this might be the one.'),
         nfa: fromEnd(n),
-        dfaAt:
-          n === 2 ? [[4, 4], [13, 4], [20, 12], [4, 12]]
-          : n === 3 ? [[3, 4], [9, 4], [15, 4], [15, 12], [21, 4], [9, 12], [21, 12], [3, 12]]
-          : undefined,
         word: 'abbaab'.slice(0, Math.max(4, n + 2)),
       };
     }
@@ -542,7 +545,7 @@ export function example(id: string, k = 3): Example {
         title: txt('Endet auf ab', 'Ends with ab'),
         rule: txt('Die letzten beiden Zeichen sind ab.', 'The last two symbols are ab.'),
         story: txt('Wie am Zahlenschloss: Jedes a könnte schon der Anfang der richtigen Endung sein.', 'Like a combination lock: every a might already be the start of the right ending.'),
-        nfa: makeNfa([2], [['01', '0'], ['', '2'], ['', '']], row(3)),
+        nfa: makeNfa([2], [['01', '0'], ['', '2'], ['', '']], ZIGZAG[1]!),
         word: 'aab',
       };
   }

@@ -26,6 +26,7 @@ import {
   type Nfa,
   type Txt,
 } from './model';
+import { power } from './scene-compare';
 import type { ImageKey } from './tiles';
 
 export const TASK_COUNT = 12;
@@ -102,6 +103,9 @@ function interesting(n: Nfa): boolean {
   const s = subsets(n);
   if (s.sets.reduce((a, m) => a | m, 0) !== (1 << n.states.length) - 1) return false;
   if (!n.delta.some((row) => row.some((m) => size(m) > 1))) return false;
+  // Höchstens fünf Verbindungen zwischen verschiedenen Zuständen, damit das Diagramm lesbar bleibt
+  const pairs = n.states.reduce((sum, _, q) => sum + size((n.delta[q]![0]! | n.delta[q]![1]! | n.eps[q]!) & ~bit(q)), 0);
+  if (pairs > 5) return false;
   const all = words(n.alphabet, 4);
   const good = all.filter((w) => acceptsNfa(n, w)).length;
   return good >= 3 && good <= all.length - 6;
@@ -294,8 +298,8 @@ export function makeTask(n: number): NeaTask {
         ? txt(`Ein NEA mit ${k + 1} Zuständen prüft: Das ${k}. Zeichen von hinten ist a. Wie viele Zustände braucht der kleinste DEA?`, `An NFA with ${k + 1} states checks: symbol number ${k} from the end is a. How many states does the smallest DFA need?`)
         : txt(`Ein NEA hat ${k} Zustände. Wie viele Zustände kann der DEA der Powerset Construction höchstens haben?`, `An NFA has ${k} states. How many states can the DFA of the powerset construction have at most?`),
       solution: tail
-        ? txt(`Der DEA muss sich die letzten ${k} Zeichen merken. Dafür gibt es 2^${k} = ${answer} Möglichkeiten.`, `The DFA has to remember the last ${k} symbols. There are 2^${k} = ${answer} possibilities.`)
-        : txt(`Jeder DEA-Zustand ist eine Teilmenge. Eine Menge mit ${k} Elementen hat 2^${k} = ${answer} Teilmengen.`, `Every DFA state is a subset. A set with ${k} elements has 2^${k} = ${answer} subsets.`),
+        ? txt(`Der DEA muss sich die letzten ${k} Zeichen merken. Dafür gibt es ${power(k)} = ${answer} Möglichkeiten.`, `The DFA has to remember the last ${k} symbols. There are ${power(k)} = ${answer} possibilities.`)
+        : txt(`Jeder DEA-Zustand ist eine Teilmenge. Eine Menge mit ${k} Elementen hat ${power(k)} = ${answer} Teilmengen.`, `Every DFA state is a subset. A set with ${k} elements has ${power(k)} = ${answer} subsets.`),
     };
   }
 

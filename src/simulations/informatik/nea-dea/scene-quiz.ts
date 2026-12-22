@@ -39,9 +39,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (task.show) {
     if (wide) {
       const gw = Math.round(full * 0.5);
-      const gh = Math.min(330, bottom - y - 118);
-      drawNfa(v, { x, y, w: gw, h: gh }, task.show);
-      drawTile(v, { x, y: y + gh + 8, w: gw, h: bottom - y - gh - 8 }, task.picture);
+      drawNfa(v, { x, y, w: gw, h: Math.min(430, bottom - y) }, task.show);
       qx = x + gw + 14;
       w = full - gw - 14;
     } else {
@@ -86,13 +84,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (s.answer.trim()) y += paragraph(v, v.tr('qYour', { a: s.answer.trim() }), qx, y, w, { size: 16, weight: 700 }) + 6;
   }
 
-  /** Ohne Diagramm oder schmal: Das Bild füllt den Platz unter Antworten und Lösung. */
+  /** Das Bild füllt den Platz unter Antworten und Lösung (breit mit Diagramm: rechte Spalte). */
   const picture = (top: number) => {
     const h = bottom - top;
-    if ((task.show && wide) || h < 60) return;
+    if (h < 60) return;
     const ph = Math.min(h, 240);
-    const pw = Math.min(full, ph * 1.5);
-    drawTile(v, { x: c.x + (c.w - pw) / 2, y: top, w: pw, h: ph }, task.picture);
+    const column = task.show && wide;
+    const pw = Math.min(column ? w : full, ph * 1.5);
+    drawTile(v, { x: column ? qx + (w - pw) / 2 : c.x + (c.w - pw) / 2, y: top, w: pw, h: ph }, task.picture);
   };
   if (!s.verdict) return picture(y + 4);
   const col = s.verdict === 'ok' ? v.th.series[2]! : s.verdict === 'wrong' ? v.th.series[1]! : v.th.muted;

@@ -123,8 +123,8 @@ export function drawOwn(v: View, r: Rect, s: OwnState): void {
     let y = r.y + 6;
     text(v, v.tr('oTitle'), x, y + 14, { size: 15, weight: 700 });
     y += 21;
-    drawNfa(v, { x, y, w, h: 140 }, n, nfaState);
-    y += 145;
+    drawNfa(v, { x, y, w, h: 175 }, n, nfaState);
+    y += 180;
     y += editor(v, x, y, w, s, 44) + 5;
     y += tools(v, x, y, w, s) + 6;
     y += drawTape(v, x, y, w, word, pos) + 5;

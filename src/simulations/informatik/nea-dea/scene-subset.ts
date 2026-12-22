@@ -213,10 +213,10 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
 
   if (v.compact) {
     let y = r.y + 6;
-    text(v, ex.title[v.lang], x, y + 14, { size: 15, weight: 700, maxWidth: w - 80 });
+    text(v, ex.title[v.lang], x, y + 14, { size: 15, weight: 700, maxWidth: w - 112 });
     text(v, progress, x + w, y + 14, { size: 12, color: v.th.muted, align: 'right' });
     y += 20;
-    const gh = 165;
+    const gh = 175;
     drawNfa(v, { x, y, w, h: gh }, ex.nfa, { ...nfa, pick: asking ? (1 << ex.nfa.states.length) - 1 : undefined });
     y += gh + 5;
     y += banner(v, x, y, w, msg.text, msg.tone, 40) + 5;
@@ -245,7 +245,7 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
   text(v, head, sx, sy + 14, { size: 14, weight: 700 });
   text(v, progress, sx + rw, sy + 14, { size: 12.5, color: v.th.muted, align: 'right' });
   sy += 22;
-  const msgH = 78;
+  const msgH = 92;
   const pickH = asking ? 76 : 0;
   const dh = bottom - sy - msgH - pickH - 8;
   dea({ x: sx, y: sy, w: rw, h: dh });

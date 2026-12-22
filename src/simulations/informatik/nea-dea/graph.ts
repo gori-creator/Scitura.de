@@ -123,7 +123,7 @@ export function drawSetGrid(v: View, r: Rect, sets: readonly Mask[], accept: rea
   const cols = Math.max(2, Math.min(4, Math.floor(r.w / 112)));
   const rows = Math.ceil(sets.length / cols);
   const gap = 4;
-  const h = Math.min(38, (r.h - (rows - 1) * gap) / rows);
+  const h = Math.min(sets.length > 8 ? 38 : 54, (r.h - (rows - 1) * gap) / rows);
   const w = (r.w - (cols - 1) * gap) / cols;
   sets.slice(0, known).forEach((m, i) => {
     const b: Rect = { x: r.x + (i % cols) * (w + gap), y: r.y + Math.floor(i / cols) * (h + gap), w, h };
