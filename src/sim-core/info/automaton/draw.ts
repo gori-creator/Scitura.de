@@ -1,0 +1,362 @@
+/**
+ * Zustandsdiagramm zeichnen: Zustände als Kreise (Endzustand doppelt),
+ * Startpfeil, gebogene Pfeile mit gesammelten Beschriftungen, Schleifen dort,
+ * wo am meisten Platz ist. Der aktuelle Zustand ist an Farbe, dickem Rand und
+ * dem gefüllten Punkt zu erkennen, nicht nur an der Farbe.
+ */
+import { roundRect, withAlpha } from '../../draw';
+import type { Rect } from '../../surface';
+import type { Theme } from '../../theme';
+import { DFA_H, DFA_W, stateName, type Dfa } from './dfa';
+
+export interface Pt {
+  x: number;
+  y: number;
+}
+
+export interface DfaGeom {
+  x: number;
+  y: number;
+  /** Pixel je Rastereinheit. */
+  u: number;
+  /** Radius eines Zustands. */
+  r: number;
+}
+
+/** Ganzes Raster in das Rechteck einpassen (Editor). */
+export function dfaGeom(r: Rect): DfaGeom {
+  const u = Math.min(r.w / DFA_W, r.h / DFA_H);
+  return { x: r.x + (r.w - DFA_W * u) / 2, y: r.y + (r.h - DFA_H * u) / 2, u, r: Math.min(26, Math.max(19, u * 1.35)) };
+}
+
+/** Nur die vorhandenen Zustände einpassen (Anzeige ohne Bearbeiten). */
+export function dfaFit(r: Rect, d: Dfa): DfaGeom {
+  if (!d.states.length) return dfaGeom(r);
+  const xs = d.states.map((s) => s.x);
+  const ys = d.states.map((s) => s.y);
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  const w = Math.max(...xs) - x0;
+  const h = Math.max(...ys) - y0;
+  // Rand für Schleifen, Startpfeil und Namen
+  const mx = Math.min(74, r.w * 0.17);
+  const my = 74;
+  const u = Math.max(6, Math.min(30, w ? (r.w - 2 * mx) / w : 30, h ? (r.h - 2 * my) / h : 30));
+  return { x: r.x + r.w / 2 - (x0 + w / 2) * u, y: r.y + r.h / 2 - (y0 + h / 2) * u, u, r: Math.min(27, Math.max(19, u * 1.35)) };
+}
+
+export const statePx = (gm: DfaGeom, p: Pt): Pt => ({ x: gm.x + p.x * gm.u, y: gm.y + p.y * gm.u });
+
+export interface EdgePath {
+  from: number;
+  to: number;
+  /** Zeichen auf diesem Pfeil (Nummern im Alphabet). */
+  syms: number[];
+  pts: Pt[];
+  text: string;
+  label: Rect;
+}
+
+export interface DfaLayout {
+  gm: DfaGeom;
+  centers: Pt[];
+  edges: EdgePath[];
+  start: { from: Pt; to: Pt } | null;
+}
+
+/** Pfeile gleicher Richtung zusammenfassen. */
+export function edgeGroups(d: Dfa): { from: number; to: number; syms: number[] }[] {
+  const out: { from: number; to: number; syms: number[] }[] = [];
+  d.delta.forEach((row, from) =>
+    row.forEach((to, sym) => {
+      if (to === null) return;
+      const e = out.find((q) => q.from === from && q.to === to);
+      if (e) e.syms.push(sym);
+      else out.push({ from, to, syms: [sym] });
+    }),
+  );
+  return out;
+}
+
+const curve = (a: Pt, b: Pt, bend: number): Pt[] => {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  // Links von der Fahrtrichtung ausbiegen: Hin- und Rückpfeil liegen getrennt
+  const c = { x: (a.x + b.x) / 2 + (dy / len) * 2 * bend, y: (a.y + b.y) / 2 - (dx / len) * 2 * bend };
+  return Array.from({ length: 49 }, (_, i) => {
+    const t = i / 48;
+    const s = 1 - t;
+    return { x: s * s * a.x + 2 * s * t * c.x + t * t * b.x, y: s * s * a.y + 2 * s * t * c.y + t * t * b.y };
+  });
+};
+
+const angDist = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+const overlap = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** Richtung mit dem meisten Platz; bei Gleichstand die zuerst genannte. */
+function freeAngle(prefer: readonly number[], busy: readonly number[], blocked: (a: number) => boolean): number {
+  let best = prefer[0]!;
+  let score = -Infinity;
+  for (const a of prefer) {
+    const s = Math.min(1.35, ...busy.map((b) => angDist(a, b))) - (blocked(a) ? 3 : 0);
+    if (s > score + 0.05) {
+      score = s;
+      best = a;
+    }
+  }
+  return best;
+}
+
+const UP = -Math.PI / 2;
+const Q = Math.PI / 4;
+
+/** Alle Wege und Beschriftungen berechnen. `measure` liefert die Textbreite. */
+export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, name: (sym: number) => string, box?: Rect): DfaLayout {
+  const c = d.states.map((s) => statePx(gm, s));
+  const groups = edgeGroups(d);
+  const R = gm.r;
+  const outside = (p: Pt, m: number) => !!box && (p.x < box.x + m || p.x > box.x + box.w - m || p.y < box.y + m || p.y > box.y + box.h - m);
+  const near = (p: Pt, except: readonly number[], dist: number) => c.some((q, i) => !except.includes(i) && Math.hypot(p.x - q.x, p.y - q.y) < dist);
+
+  const paths = new Map<(typeof groups)[number], Pt[]>();
+  const busy: number[][] = d.states.map(() => []);
+  for (const e of groups) {
+    if (e.from === e.to) continue;
+    const a = c[e.from]!;
+    const b = c[e.to]!;
+    const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    const back = groups.some((q) => q.from === e.to && q.to === e.from);
+    const bends = back ? [Math.max(12, dist * 0.13), dist * 0.26, dist * 0.4] : [0, dist * 0.2, -dist * 0.2, dist * 0.34, -dist * 0.34, dist * 0.48, -dist * 0.48];
+    let best: Pt[] = [];
+    let bad = Infinity;
+    for (const bend of bends) {
+      const pts = curve(a, b, bend);
+      const n = pts.filter((p) => near(p, [e.from, e.to], R + 9)).length * 3 + pts.filter((p) => outside(p, 4)).length;
+      if (n < bad) {
+        bad = n;
+        best = pts;
+      }
+      if (!n) break;
+    }
+    const cut = best.filter((p) => Math.hypot(p.x - a.x, p.y - a.y) > R + 1 && Math.hypot(p.x - b.x, p.y - b.y) > R + 2);
+    paths.set(e, cut.length > 1 ? cut : best);
+    const p1 = cut[0] ?? b;
+    const p2 = cut[cut.length - 1] ?? a;
+    busy[e.from]!.push(Math.atan2(p1.y - a.y, p1.x - a.x));
+    busy[e.to]!.push(Math.atan2(p2.y - b.y, p2.x - b.x));
+  }
+
+  // Startpfeil, am liebsten von links
+  let start: DfaLayout['start'] = null;
+  if (d.start !== null && c[d.start]) {
+    const p = c[d.start]!;
+    const len = R + 26;
+    const at = (a: number, l: number): Pt => ({ x: p.x + Math.cos(a) * l, y: p.y + Math.sin(a) * l });
+    const a = freeAngle([Math.PI, Math.PI + Q, Math.PI - Q, UP, -UP, 0, UP + Q, -UP - Q], busy[d.start]!, (x) => outside(at(x, len), 2) || near(at(x, len), [d.start!], R + 4));
+    start = { from: at(a, len), to: at(a, R + 2) };
+    busy[d.start]!.push(a);
+  }
+
+  // Schleifen, am liebsten oben
+  for (const e of groups) {
+    if (e.from !== e.to) continue;
+    const p = c[e.from]!;
+    const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
+      const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
+      return outside(tip, 6) || near(tip, [e.from], R + 8);
+    });
+    busy[e.from]!.push(a);
+    const w = 0.42;
+    const at = (t: number, l: number): Pt => ({ x: p.x + Math.cos(t) * l, y: p.y + Math.sin(t) * l });
+    const [p0, p1, p2, p3] = [at(a - w, R + 1), at(a - 0.62, R * 2.75), at(a + 0.62, R * 2.75), at(a + w, R + 2)];
+    paths.set(
+      e,
+      Array.from({ length: 33 }, (_, i) => {
+        const t = i / 32;
+        const s = 1 - t;
+        const k = [s * s * s, 3 * s * s * t, 3 * s * t * t, t * t * t];
+        return { x: k[0]! * p0!.x + k[1]! * p1!.x + k[2]! * p2!.x + k[3]! * p3!.x, y: k[0]! * p0!.y + k[1]! * p1!.y + k[2]! * p2!.y + k[3]! * p3!.y };
+      }),
+    );
+  }
+
+  // Beschriftungen neben die Kurve, möglichst frei
+  const placed: Rect[] = [];
+  const edges: EdgePath[] = groups.map((e) => {
+    const pts = paths.get(e)!;
+    const text = e.syms.map(name).join(', ');
+    const w = measure(text) + 8;
+    const h = 19;
+    let label: Rect = { x: 0, y: 0, w, h };
+    let bad = Infinity;
+    const self = e.from === e.to;
+    for (const t of self ? [0.5] : [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73]) {
+      const i = Math.min(pts.length - 2, Math.max(1, Math.round(t * (pts.length - 1))));
+      const p = pts[i]!;
+      const tx = pts[i + 1]!.x - pts[i - 1]!.x;
+      const ty = pts[i + 1]!.y - pts[i - 1]!.y;
+      const l = Math.hypot(tx, ty) || 1;
+      for (const side of [1, -1]) {
+        const nx = (ty / l) * side;
+        const ny = (-tx / l) * side;
+        const off = 3 + (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2;
+        const q: Rect = { x: p.x + nx * off - w / 2, y: p.y + ny * off - h / 2, w, h };
+        const mid = { x: q.x + w / 2, y: q.y + h / 2 };
+        let n = side === 1 ? 0 : 0.5;
+        if (self && Math.hypot(mid.x - c[e.from]!.x, mid.y - c[e.from]!.y) < Math.hypot(p.x - c[e.from]!.x, p.y - c[e.from]!.y)) n += 20;
+        if (c.some((s) => Math.abs(s.x - mid.x) < R + w / 2 && Math.abs(s.y - mid.y) < R + h / 2)) n += 6;
+        n += placed.filter((o) => overlap(o, q)).length * 8;
+        for (const [o, op] of paths) if (o !== e && op.some((z) => z.x > q.x && z.x < q.x + w && z.y > q.y && z.y < q.y + h)) n += 3;
+        if (outside({ x: q.x, y: q.y }, 0) || outside({ x: q.x + w, y: q.y + h }, 0)) n += 5;
+        if (n < bad) {
+          bad = n;
+          label = q;
+        }
+      }
+    }
+    placed.push(label);
+    return { ...e, pts, text, label };
+  });
+  return { gm, centers: c, edges, start };
+}
+
+export interface DfaDrawOptions {
+  /** Zustand, in dem der Automat gerade ist. */
+  current?: number | null;
+  /** Farbe des aktuellen Zustands (Reihe des Farbschemas). */
+  currentSeries?: number;
+  /** Zuletzt benutzter Pfeil. */
+  active?: { from: number; sym: number } | null;
+  selected?: number | null;
+  /** Mögliche Ziele hervorheben. */
+  targets?: boolean;
+  /** Beschreibung unter dem Zustand. */
+  names?: readonly string[];
+  /** Schrift der Beschriftungen. */
+  mono?: string;
+}
+
+function arrow(g: CanvasRenderingContext2D, pts: readonly Pt[], size: number): void {
+  const e = pts[pts.length - 1]!;
+  const b = pts[Math.max(0, pts.length - 4)]!;
+  const a = Math.atan2(e.y - b.y, e.x - b.x);
+  g.beginPath();
+  g.moveTo(e.x, e.y);
+  g.lineTo(e.x - size * Math.cos(a - 0.42), e.y - size * Math.sin(a - 0.42));
+  g.lineTo(e.x - size * Math.cos(a + 0.42), e.y - size * Math.sin(a + 0.42));
+  g.closePath();
+  g.fill();
+}
+
+function halo(g: CanvasRenderingContext2D, th: Theme, s: string, x: number, y: number, color: string): void {
+  g.lineJoin = 'round';
+  g.lineWidth = 4;
+  g.strokeStyle = th.bg;
+  g.strokeText(s, x, y);
+  g.fillStyle = color;
+  g.fillText(s, x, y);
+}
+
+export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: DfaLayout, o: DfaDrawOptions = {}): void {
+  const { gm, centers } = lay;
+  const R = gm.r;
+  const cur = th.series[o.currentSeries ?? 0]!;
+  const hot = (e: EdgePath) => !!o.active && e.from === o.active.from && e.syms.includes(o.active.sym);
+  g.save();
+  g.lineCap = 'round';
+  for (const e of [...lay.edges].sort((a, b) => Number(hot(a)) - Number(hot(b)))) {
+    const on = hot(e);
+    const color = on ? cur : withAlpha(th.text, 0.72);
+    g.strokeStyle = color;
+    g.fillStyle = color;
+    g.lineWidth = on ? 3.5 : 1.7;
+    g.beginPath();
+    e.pts.slice(0, -2).forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+    g.stroke();
+    arrow(g, e.pts, on ? 13 : 10);
+  }
+  if (lay.start) {
+    const s = lay.start;
+    g.strokeStyle = th.text;
+    g.fillStyle = th.text;
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.moveTo(s.from.x, s.from.y);
+    g.lineTo(s.to.x + (s.from.x - s.to.x) * 0.25, s.to.y + (s.from.y - s.to.y) * 0.25);
+    g.stroke();
+    arrow(g, [s.from, s.to], 11);
+  }
+  centers.forEach((p, i) => {
+    const on = o.current === i;
+    const sel = o.selected === i;
+    const edge = on ? cur : sel ? th.series[4]! : th.text;
+    g.beginPath();
+    g.arc(p.x, p.y, R, 0, Math.PI * 2);
+    g.fillStyle = th.bg;
+    g.fill();
+    g.fillStyle = on ? withAlpha(cur, th.dark ? 0.5 : 0.3) : sel ? withAlpha(th.series[4]!, th.dark ? 0.35 : 0.16) : withAlpha(th.series[0]!, th.dark ? 0.14 : 0.06);
+    g.fill();
+    g.strokeStyle = edge;
+    g.lineWidth = on ? 3.5 : sel ? 3 : 1.8;
+    g.stroke();
+    if (d.states[i]!.accept) {
+      g.beginPath();
+      g.arc(p.x, p.y, R - 5, 0, Math.PI * 2);
+      g.lineWidth = 1.6;
+      g.stroke();
+    }
+    if (o.targets) {
+      g.save();
+      g.setLineDash([4, 4]);
+      g.strokeStyle = th.series[4]!;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(p.x, p.y, R + 5, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
+    }
+    g.fillStyle = th.text;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = `${on || sel ? 700 : 600} ${Math.max(13, Math.min(16, R * 0.66))}px ${th.font}`;
+    g.fillText(stateName(i), p.x, p.y + 1);
+  });
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  for (const e of lay.edges) {
+    const on = hot(e);
+    g.font = `${on ? 700 : 600} 14px ${o.mono ?? th.font}`;
+    halo(g, th, e.text, e.label.x + e.label.w / 2, e.label.y + e.label.h / 2 + 1, on ? cur : th.text);
+  }
+  if (o.names) {
+    g.font = `500 12.5px ${th.font}`;
+    centers.forEach((p, i) => {
+      const s = o.names![i];
+      if (!s) return;
+      const w = g.measureText(s).width + 10;
+      const on = o.current === i;
+      roundRect(g, p.x - w / 2, p.y + R + 4, w, 18, 6);
+      g.fillStyle = th.bg;
+      g.fill();
+      g.fillStyle = on ? withAlpha(cur, th.dark ? 0.4 : 0.22) : withAlpha(th.text, 0.07);
+      g.fill();
+      g.fillStyle = th.text;
+      g.fillText(s, p.x, p.y + R + 13.5);
+    });
+  }
+  if (o.current !== null && o.current !== undefined && centers[o.current]) {
+    // Zeichen am Kreis: aktueller Zustand auch ohne Farbe zu erkennen
+    const p = centers[o.current]!;
+    const x = p.x + R * 0.72;
+    const y = p.y - R * 0.72;
+    g.beginPath();
+    g.arc(x, y, 7, 0, Math.PI * 2);
+    g.fillStyle = cur;
+    g.fill();
+    g.strokeStyle = th.bg;
+    g.lineWidth = 1.5;
+    g.stroke();
+  }
+  g.restore();
+}

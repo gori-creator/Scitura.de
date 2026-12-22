@@ -19,3 +19,4 @@ export * from './style';
 export * from './lang';
 export * from './blocks';
 export * from './circuit';
+export * from './automaton';
