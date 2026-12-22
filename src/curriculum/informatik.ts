@@ -634,7 +634,21 @@ export const informatik: Subject = {
         ]),
         topic('aussagenlogik', L('Aussagenlogik', 'Propositional logic'), [
           // Nr. 37 in docs/INFORMATIK-PLAN.md
-          planned('aussagenlogik', L('Aussagenlogik und Wahrheitstafeln', 'Propositional logic and truth tables'), [6, 13]),
+          {
+            id: 'aussagenlogik',
+            status: 'ready',
+            slug: L('aussagenlogik-wahrheitstafeln', 'propositional-logic-truth-tables'),
+            title: L('Aussagenlogik und Wahrheitstafeln', 'Propositional logic and truth tables'),
+            summary: L(
+              'Und, oder, nicht: Aussagen aus dem Alltag verknüpfen, Wahrheitstafeln ausfüllen, Bedingungen in Programmen auswerten, Ausdrücke umformen und mit dem KV-Diagramm vereinfachen. Mit Aufgaben.',
+              'And, or, not: combine everyday statements, fill in truth tables, evaluate conditions in programs, rewrite expressions and simplify them with a Karnaugh map. With tasks.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Aussagenlogik', 'Wahrheitstafel', 'Wahrheitstabelle', 'UND', 'ODER', 'NICHT', 'XOR', 'entweder-oder', 'wenn-dann', 'Implikation', 'Bedingung', 'and or not', 'Kurzschlussauswertung', 'De Morgan', 'boolesche Algebra', 'disjunktive Normalform', 'DNF', 'KV-Diagramm', 'Karnaugh-Veitch'],
+              ['propositional logic', 'truth table', 'AND', 'OR', 'NOT', 'XOR', 'either-or', 'if-then', 'implication', 'condition', 'short-circuit evaluation', 'De Morgan', 'Boolean algebra', 'disjunctive normal form', 'DNF', 'Karnaugh map'],
+            ),
+          },
         ]),
         topic('physical-computing', L('Physical Computing', 'Physical computing'), [
           // Nr. 55 in docs/INFORMATIK-PLAN.md

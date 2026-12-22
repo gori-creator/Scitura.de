@@ -84,7 +84,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen", "IMP mathematics: propositional logic and graphs"),
           summary: L("Graphbegriffe (Knoten, Kanten, Euler- und Hamilton-Wege), Königsberger Brücken, einfache Handlungsreisenden-Probleme, bewertete Graphen, systematisches Lösen von Logikrätseln.", "Graph terms (nodes, edges, Euler and Hamilton paths), Königsberg bridges, simple travelling-salesman problems, weighted graphs, solving logic puzzles systematically."),
-          simulations: ["graphen", "handlungsreisender"],
+          simulations: ["aussagenlogik", "graphen", "handlungsreisender"],
         },
       ],
     },
@@ -119,6 +119,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen (Wahrheitstafeln)", "IMP mathematics: propositional logic and graphs (truth tables)"),
           summary: L("Wahrheitstafeln für UND, ODER, NICHT, Subjunktion und Äquivalenz, zusammengesetzte Aussagen, Logikrätsel mit bis zu vier Aussagenvariablen.", "Truth tables for AND, OR, NOT, implication and equivalence, compound statements, logic puzzles with up to four variables."),
+          simulations: ["aussagenlogik"],
         },
         {
           code: "9.P1",
@@ -178,6 +179,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen (Beweisen)", "IMP mathematics: propositional logic and graphs (proving)"),
           summary: L("Umkehrung und Kontraposition, De Morgansche Regeln mit Wahrheitstafeln, zusammengesetzte Aussagen, Beweis durch Kontraposition.", "Converse and contrapositive, De Morgan rules with truth tables, compound statements, proof by contraposition."),
+          simulations: ["aussagenlogik"],
         },
         {
           code: "B10.1",
@@ -299,7 +301,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner", "aussagenlogik"],
         },
         {
           code: "LF8",

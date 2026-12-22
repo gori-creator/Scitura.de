@@ -1,5 +1,52 @@
 # Bilder-Wunschliste
 
+## Runde 110 · Informatik: Bilder für `aussagenlogik` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r110-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tafeln, Programme und KV-Diagramme zeichnet die Simulation selbst; die Fotos zeigen die Alltagsszenen. Zwölf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/aussagenlogik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `regenschirm.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 2 | `messlatte.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 3 | `ampel.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 4 | `eis-und-kuchen.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 5 | `fahrradlicht.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 6 | `spuelmaschine.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Szene „Regenschirm“ | ca. 300 × 200 / ca. 340 × 140 | gezeichneter Schirm |
+| 2 | Szene und Bedingung „Achterbahn“ | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Messlatte mit Zeiger |
+| 3 | Szene „Fußgängerampel“, Rangfolge, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Fußgängerampel |
+| 4 | Szene „Nachtisch“, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnetes Eis und Kuchenstück |
+| 5 | Szene „Fahrradlicht“ | ca. 300 × 200 / ca. 340 × 140 | gezeichnetes Fahrrad mit Lampe |
+| 6 | Szene „Spülmaschine“, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Spülmaschine |
+
+### Prompts
+
+1. > An open dark blue umbrella with a wooden hooked handle, some raindrops on the fabric, standing slightly tilted, seen from the side at a slightly raised angle
+2. > A freestanding wooden height gauge post as used at the entrance of an amusement ride, with a red horizontal marker bar and plain tick marks without any numbers, a small section of roller coaster track behind it
+3. > A pedestrian traffic light on a short pole with two round lamps, the upper one glowing red, the lower one dark green, no figures or symbols in the lamps, seen from the front at a slight angle
+4. > One scoop of vanilla ice cream in a small glass bowl next to one slice of strawberry cake on a small white plate, seen from the front at a slightly raised angle
+5. > A city bicycle front wheel and handlebar with a glowing white headlamp casting a soft cone of light, seen from the side, no brand marks
+6. > A small freestanding white dishwasher with its door half open showing clean plates and glasses in the lower rack, seen from the front at a slight angle, completely blank control panel
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/aussagenlogik.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `aussagenlogik` | two large brass keys in two separate locks of one small wooden door, a small green lamp glowing above, two light switches beside it | offen |
+
 ## Runde 54 · Informatik: Bilder für `er-modell` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–53 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r54-<lauf>`.
