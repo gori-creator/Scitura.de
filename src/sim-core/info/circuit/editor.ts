@@ -447,15 +447,17 @@ export class CircuitEditor {
 
   private collectHits(c: Circuit): void {
     c.nodes.forEach((n, i) => this.hits.push({ k: 'node', rect: nodeRect(this.gm, n), i }));
-    const rad = Math.max(12, this.gm.u * 0.75);
+    const rad = Math.max(17, this.gm.u * 0.75);
+    // Eingänge eines Gatters liegen zwei Rasterschritte auseinander: Höhe begrenzen
+    const half = Math.min(rad, this.gm.u);
     c.nodes.forEach((n, i) => {
       n.src.forEach((_, pin) => {
         const p = toPx(this.gm, inPin(n, pin));
-        this.hits.push({ k: 'inPin', rect: { x: p.x - rad * 1.3, y: p.y - rad * 0.7, w: rad * 1.7, h: rad * 1.4 }, i, pin });
+        this.hits.push({ k: 'inPin', rect: { x: p.x - rad * 1.35, y: p.y - half, w: rad * 1.7, h: 2 * half }, i, pin });
       });
       if (n.type !== 'out') {
         const p = toPx(this.gm, outPin(n));
-        this.hits.push({ k: 'outPin', rect: { x: p.x - rad * 0.4, y: p.y - rad, w: rad * 1.8, h: rad * 2 }, i });
+        this.hits.push({ k: 'outPin', rect: { x: p.x - rad * 0.3, y: p.y - rad, w: rad * 1.7, h: rad * 2 }, i });
       }
     });
   }

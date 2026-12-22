@@ -136,9 +136,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (t.options) {
     text(v, v.tr('qHow'), qx, qy + 11, { size: 12.5, color: v.th.muted });
     qy += 20;
+    const short = !wide && (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2));
     const rowH = v.compact ? 48 : 44;
     t.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
+      // Schmal: mit Lösungsweg nur die gewählte und die richtige Antwort zeigen, sonst fehlt der Platz
+      if (short && !selected && i !== t.answer) return;
       const correct = s.verdict === 'ok' && i === t.answer;
       const wrong = s.verdict === 'wrong' && selected;
       const rr: Rect = { x: qx, y: qy, w: qw, h: rowH };
