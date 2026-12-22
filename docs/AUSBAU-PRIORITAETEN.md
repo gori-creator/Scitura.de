@@ -35,6 +35,8 @@ Sortiert nach Zahl der Länder und Lernbereiche, in denen das Thema vorkommt; be
 
 ### Erste Wahl (15)
 
+**Alle 15 ausgebaut und in `main`** (geprüft 22.12.2026).
+
 | # | ID | Simulation | Klassen | Länder | Lernbereiche |
 |--:|---|---|---|--:|--:|
 | 1 | `newtonsche-gesetze` | Newton’sche Gesetze | 7–12 | 13 | 24 |
@@ -55,6 +57,8 @@ Sortiert nach Zahl der Länder und Lernbereiche, in denen das Thema vorkommt; be
 
 ### Zweite Wahl (11)
 
+Noch keine ausgebaut (Stand 22.12.2026).
+
 | ID | Simulation | Klassen | Länder | Lernbereiche |
 |---|---|---|--:|--:|
 | `treibhauseffekt` | Treibhauseffekt | 8–13 | 13 | 17 |
@@ -70,6 +74,8 @@ Sortiert nach Zahl der Länder und Lernbereiche, in denen das Thema vorkommt; be
 | `minkowski` | Minkowski-Diagramm | 11–13 | 9 | 13 |
 
 ### Kann warten (23)
+
+Noch keine ausgebaut (Stand 22.12.2026).
 
 Meist Wahlthemen, die nur in 1–7 Ländern vorkommen.
 
