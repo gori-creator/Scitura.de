@@ -878,7 +878,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | 11 | `pixelgrafik` | a large magnifying glass over a simple picture of a house and a tree, inside the lens the picture breaks up into clearly visible square pixels, beside it three small overlapping light circles in red, green and blue | offen |
 
 
-## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · offen (21.12.2026)
+## Runde 24 · Informatik: Bilder für `pseudocode-werkstatt` · zum größten Teil eingebaut (21.12.2026)
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -892,14 +892,14 @@ Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gez
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `schubladen.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
-| 2 | `eierkarton.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
-| 3 | `perlenkette.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
-| 4 | `matroschka.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 1 | `schubladen.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
+| 2 | `eierkarton.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut |
+| 3 | `perlenkette.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | eingebaut |
+| 4 | `matroschka.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
 | 5 | `lupe.webp` | 384 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
 | 6 | `notizblock.webp` | 512 × 384 | transparent | pseudocode-werkstatt | mittel | offen |
-| 7 | `tellerstapel.webp` | 384 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
-| 8 | `klemmbrett.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | offen |
+| 7 | `tellerstapel.webp` | 384 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
+| 8 | `klemmbrett.webp` | 512 × 384 | transparent | pseudocode-werkstatt | hoch | eingebaut |
 | 9 | `zahnraeder.webp` | 512 × 384 | transparent | pseudocode-werkstatt | niedrig | offen |
 
 ### Wo und warum
@@ -937,7 +937,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | 10 | `pseudocode-werkstatt` | a spiral notepad with a hand-drawn empty table grid and a pencil, beside it a small stack of plates and a chest of drawers with one drawer open, all on a light desk | offen |
 
 
-## Runde 23 · Informatik: Bilder für `roboter-programmieren` · offen (21.12.2026)
+## Runde 23 · Informatik: Bilder für `roboter-programmieren` · zum größten Teil eingebaut (21.12.2026)
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -951,16 +951,16 @@ Alle Stellen sind neu und brauchen Code (Bildschlüssel in `images`, Kachel, gez
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `lernroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | offen |
-| 2 | `saugroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | offen |
-| 3 | `treppe.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 4 | `muenzen.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 5 | `heckenlabyrinth.webp` | 768 × 384 | deckend | roboter-programmieren | hoch | offen |
+| 1 | `lernroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | eingebaut |
+| 2 | `saugroboter.webp` | 512 × 384 | transparent | roboter-programmieren | hoch | eingebaut |
+| 3 | `treppe.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
+| 4 | `muenzen.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
+| 5 | `heckenlabyrinth.webp` | 768 × 384 | deckend | roboter-programmieren | hoch | eingebaut |
 | 6 | `fliesen.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
 | 7 | `handzaehler.webp` | 384 × 384 | transparent | roboter-programmieren | mittel | offen |
 | 8 | `bausteine.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 9 | `pfeilkarten.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | offen |
-| 10 | `spielmatte.webp` | 512 × 384 | transparent | roboter-programmieren | niedrig | offen |
+| 9 | `pfeilkarten.webp` | 512 × 384 | transparent | roboter-programmieren | mittel | eingebaut |
+| 10 | `spielmatte.webp` | 512 × 384 | transparent | roboter-programmieren | niedrig | eingebaut |
 
 ### Wo und warum
 
@@ -999,7 +999,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | 11 | `roboter-programmieren` | a small round white educational floor robot without a face standing on a large grid play mat, a few gold coins lying on some squares of the grid, next to the mat three white cards with arrows | offen |
 
 
-## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · offen (21.12.2026)
+## Runde 22 · Informatik: Bilder der Piloten `binaerzahlen` und `sortieren` · zum größten Teil eingebaut (21.12.2026)
 
 **Auftrag:** `docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` (Codex, im Repo) oder `docs/agenten/PROMPT-BILDER-INFORMATIK.md` (ChatGPT-Chat).
 
@@ -1013,19 +1013,19 @@ Nr. 1–7: `binaerzahlen`; Nr. 8–14: `sortieren`. Alle Stellen sind neu und br
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `lichtschalter.webp` | 384 × 384 | transparent | binaerzahlen | hoch | offen |
-| 2 | `binaeruhr.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
-| 3 | `speicherriegel.webp` | 768 × 256 | transparent | binaerzahlen | mittel | offen |
-| 4 | `kaffeetasse.webp` | 384 × 384 | transparent | binaerzahlen | mittel | offen |
-| 5 | `farbfaecher.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
+| 1 | `lichtschalter.webp` | 384 × 384 | transparent | binaerzahlen | hoch | eingebaut |
+| 2 | `binaeruhr.webp` | 512 × 384 | transparent | binaerzahlen | mittel | eingebaut |
+| 3 | `speicherriegel.webp` | 768 × 256 | transparent | binaerzahlen | mittel | eingebaut |
+| 4 | `kaffeetasse.webp` | 384 × 384 | transparent | binaerzahlen | mittel | eingebaut |
+| 5 | `farbfaecher.webp` | 512 × 384 | transparent | binaerzahlen | mittel | eingebaut |
 | 6 | `abakus.webp` | 512 × 384 | transparent | binaerzahlen | mittel | offen |
 | 7 | `lochstreifen.webp` | 768 × 256 | transparent | binaerzahlen | niedrig | offen |
-| 8 | `spielkarten-faecher.webp` | 512 × 384 | transparent | sortieren | hoch | offen |
-| 9 | `buecherregal.webp` | 768 × 384 | transparent | sortieren | hoch | offen |
-| 10 | `balkenwaage.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
-| 11 | `seifenblasen.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
-| 12 | `holzkloetze.webp` | 512 × 384 | transparent | sortieren | mittel | offen |
-| 13 | `stoppuhr.webp` | 384 × 384 | transparent | sortieren | mittel | offen |
+| 8 | `spielkarten-faecher.webp` | 512 × 384 | transparent | sortieren | hoch | eingebaut |
+| 9 | `buecherregal.webp` | 768 × 384 | transparent | sortieren | hoch | eingebaut |
+| 10 | `balkenwaage.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
+| 11 | `seifenblasen.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
+| 12 | `holzkloetze.webp` | 512 × 384 | transparent | sortieren | mittel | eingebaut |
+| 13 | `stoppuhr.webp` | 384 × 384 | transparent | sortieren | mittel | eingebaut |
 | 14 | `zielflagge.webp` | 384 × 256 | transparent | sortieren | niedrig | offen |
 
 ### Wo und warum
