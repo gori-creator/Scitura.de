@@ -10,9 +10,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { defaultValues, sanitize, seededRandom } from '../src/sim-core';
 import { accepts, isComplete, layoutDfa, words } from '../src/sim-core/info';
-import { circleDepth, dfaFit } from '../src/sim-core/info/automaton/draw';
+import { circleDepth } from '../src/sim-core/info/automaton/draw';
 import sim, { START_CODE } from '../src/simulations/informatik/nea-dea';
-import { asDiagram } from '../src/simulations/informatik/nea-dea/graph';
+import { asDiagram, deaFit, nfaHeight, nfaLayout } from '../src/simulations/informatik/nea-dea/graph';
 import {
   acceptingPath,
   acceptsNfa,
@@ -30,7 +30,9 @@ import {
   isDeterministic,
   MAX_NFA,
   members,
+  hasEps,
   minimalDfaStates,
+  nfaTable,
   nondeterminism,
   pathTree,
   randomPath,
@@ -38,6 +40,7 @@ import {
   resize,
   runNfa,
   setOf,
+  setShort,
   setText,
   subsets,
   subsetState,
@@ -53,7 +56,7 @@ import { ownText } from '../src/simulations/informatik/nea-dea/scene-own';
 import { guessText, runText } from '../src/simulations/informatik/nea-dea/scene-run';
 import { askText, feedbackText, stepText } from '../src/simulations/informatik/nea-dea/scene-subset';
 import { STRINGS } from '../src/simulations/informatik/nea-dea/strings';
-import { checkTask, makeTask, randomNfa, TASK_COUNT, type NeaTask } from '../src/simulations/informatik/nea-dea/tasks';
+import { checkTask, crossings, makeTask, randomNfa, TASK_COUNT, type NeaTask } from '../src/simulations/informatik/nea-dea/tasks';
 import { IMAGES } from '../src/simulations/informatik/nea-dea/tiles';
 
 const view = (lang: 'de' | 'en') => ({
@@ -513,22 +516,60 @@ describe('Beispiele, Texte, Bilder, Diagramme', () => {
     const boxes = [
       { x: 0, y: 0, w: 440, h: 270 },
       { x: 0, y: 0, w: 336, h: 192 },
-      { x: 0, y: 0, w: 336, h: 240 },
+      { x: 0, y: 0, w: 336, h: 330 },
       { x: 0, y: 0, w: 316, h: 236 },
-      { x: 0, y: 0, w: 340, h: 175 },
+      { x: 0, y: 0, w: 270, h: 180 },
     ];
     for (const c of CASES) {
-      const x = asDiagram(example(c.id, c.k).nfa);
-      // Schmaler Vergleich mit Mengenraster: der NEA bekommt dort weniger Höhe
-      const low = subsets(example(c.id, c.k).nfa).sets.length > DRAW_LIMIT ? [{ x: 0, y: 0, w: 340, h: 170 }] : [];
-      for (const box of [...boxes, ...low]) {
-        const lay = layoutDfa(x.d, dfaFit(box, x.d), measure, x.name, box);
+      const nfa = example(c.id, c.k).nfa;
+      for (const box of boxes) {
+        const lay = nfaLayout({ ...box, h: nfaHeight(nfa, box.h) }, nfa, measure);
         for (const e of lay.edges) {
           for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeLessThan(6);
           expect(e.label.x, `${c.id}${c.k} ${box.w} ${e.text}`).toBeGreaterThan(-3);
-          expect(e.label.y + e.label.h, `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeLessThan(box.h + 3);
+          expect(e.label.y, `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeGreaterThan(-3);
+          expect(e.label.y + e.label.h, `${c.id}${c.k} ${box.w}×${box.h} ${e.text}`).toBeLessThan(nfaHeight(nfa, box.h) + 3);
         }
       }
+    }
+  });
+
+  it('legen Schleifen nach außen: oben über, unten unter den Zustand', () => {
+    for (const [id, box] of [['rand', { x: 0, y: 0, w: 270, h: 180 }], ['oder', { x: 0, y: 0, w: 270, h: 210 }], ['oder', { x: 0, y: 0, w: 336, h: 330 }]] as const) {
+      const nfa = example(id).nfa;
+      const lay = nfaLayout(box, nfa, (s) => s.length * 7.8);
+      const ys = nfa.states.map((s) => s.y);
+      const mid = (Math.min(...ys) + Math.max(...ys)) / 2;
+      for (const e of lay.edges.filter((x) => x.from === x.to)) {
+        const below = e.label.y + e.label.h / 2 > lay.centers[e.from]!.y;
+        expect(below, `${id} q${e.from}`).toBe(nfa.states[e.from]!.y > mid);
+      }
+    }
+  });
+
+  it('zeigen in der Tabelle genau die Pfeile des Diagramms', () => {
+    const shown = [...CASES.map((c) => example(c.id, c.k).nfa), ...Array.from({ length: 999 }, (_, i) => makeTask(i + 1).show).filter((n): n is Nfa => !!n)];
+    for (const nfa of shown) {
+      const table = nfaTable(nfa);
+      const { d, name } = asDiagram(nfa);
+      expect(table.rows.length).toBe(d.states.length);
+      table.rows.forEach((row, q) => {
+        expect(row.accept).toBe(d.states[q]!.accept);
+        expect(row.start).toBe(q === d.start);
+        table.symbols.forEach((sym, k) => {
+          const targets = d.delta[q]!.filter((t, col): t is number => t !== null && name(col) === sym);
+          expect(row.cells[k]).toBe(setShort(setOf(targets)));
+        });
+      });
+      // Kein ε-Pfeil ohne ε-Spalte
+      expect(table.symbols.includes('ε')).toBe(hasEps(nfa));
+    }
+  });
+
+  it('ordnen die Zufallsautomaten ohne gekreuzte Verbindungen an', () => {
+    for (let n = 1; n <= 999; n++) {
+      const show = makeTask(n).show;
+      if (show && makeTask(n).kind !== 11) expect(crossings(show), String(n)).toBe(0);
     }
   });
 
@@ -541,8 +582,11 @@ describe('Beispiele, Texte, Bilder, Diagramme', () => {
       if (d.states.length > DRAW_LIMIT) continue;
       const names = subsets(nfa).sets.map(setText);
       for (const box of [{ x: 0, y: 0, w: 440, h: 420 }, { x: 0, y: 0, w: 264, h: 220 }]) {
-        const lay = layoutDfa(d, dfaFit(box, d), (s) => s.length * 7.8, (s) => d.alphabet[s]!, box, names);
-        for (const e of lay.edges) for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `DEA ${c.id}${c.k} ${box.w} ${e.text}`).toBeLessThan(6);
+        const lay = layoutDfa(d, deaFit(box, d), (s) => s.length * 7.8, (s) => d.alphabet[s]!, box, names);
+        for (const e of lay.edges) {
+          for (const p of lay.centers) expect(circleDepth(e.label, p, lay.gm.r), `DEA ${c.id}${c.k} ${box.w} ${e.text}`).toBeLessThan(6);
+          expect(e.label.y + e.label.h, `DEA ${c.id}${c.k} ${box.w} ${e.text}`).toBeLessThan(box.h + 3);
+        }
       }
       for (let i = 0; i < d.states.length; i++)
         for (let j = i + 1; j < d.states.length; j++) expect(Math.hypot(d.states[i]!.x - d.states[j]!.x, d.states[i]!.y - d.states[j]!.y), `${c.id}${c.k}`).toBeGreaterThanOrEqual(4);

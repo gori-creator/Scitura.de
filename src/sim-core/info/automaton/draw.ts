@@ -130,6 +130,8 @@ export function layoutDfa(
   names?: readonly string[],
   /** Eigene Beschriftung je Pfeil (z. B. „Eingabe / Ausgabe“), Zeilen mit `\n` getrennt; leer = keine. */
   edgeText?: (from: number, syms: readonly number[]) => string,
+  /** Zustände, deren Schleife am liebsten unten liegt (ohne Angabe überall oben). */
+  loopDown?: (state: number) => boolean,
 ): DfaLayout {
   const c = d.states.map((s) => statePx(gm, s));
   const groups = edgeGroups(d);
@@ -183,7 +185,8 @@ export function layoutDfa(
   for (const e of groups) {
     if (e.from !== e.to) continue;
     const p = c[e.from]!;
-    const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
+    const prefer = loopDown?.(e.from) ? [-UP, UP, -UP - Q, -UP + Q, UP + Q, UP - Q, 0, Math.PI] : [UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI];
+    const a = freeAngle(prefer, busy[e.from]!, (x) => {
       const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
       // Auch die Beschriftung muss noch in den Rahmen passen
       const half = (widthOf(textOf(e)) + 8) / 2;

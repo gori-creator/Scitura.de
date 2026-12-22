@@ -4,9 +4,9 @@
  * Informatik-Kern. Dazu Eingabeband, Zustandsknöpfe und Mengen-Kärtchen.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { dfaFit, drawDfa, layoutDfa, monoFont, type Dfa } from '../../../sim-core/info';
+import { dfaFit, drawDfa, layoutDfa, monoFont, type Dfa, type DfaGeom, type DfaLayout } from '../../../sim-core/info';
 import { chip, measure, panel, text, type View } from './common';
-import { dfaName, EPS, has, members, setShort, type Mask, type Nfa } from './model';
+import { dfaName, EPS, has, members, nfaTable, setShort, type Mask, type Nfa } from './model';
 
 export interface Arrow {
   from: number;
@@ -50,15 +50,95 @@ export interface NfaOptions {
   series?: number;
 }
 
+/** Liegt der Zustand unter der Mitte? Dann zeigt seine Schleife nach außen, also nach unten. */
+function lower(n: Nfa, q: number): boolean {
+  const ys = n.states.map((s) => s.y);
+  return n.states[q]!.y > (Math.min(...ys) + Math.max(...ys)) / 2;
+}
+
+const hasLoop = (n: Nfa, q: number): boolean => has(n.delta[q]!.reduce((m, x) => m | x, n.eps[q]!), q);
+
+/** Platz für eine Schleife samt Beschriftung, als Vielfaches des Radius. */
+const LOOP = 2.7;
+
+/** Braucht der NEA oben und unten Platz für Schleifen, bekommt sein Bild mehr Höhe. */
+export function nfaHeight(n: Nfa, base: number): number {
+  const loops = n.states.map((_, q) => (hasLoop(n, q) ? (lower(n, q) ? 2 : 1) : 0));
+  return loops.includes(1) && loops.includes(2) ? base + 30 : base;
+}
+
+/** Einpassen mit Rändern, die nur dort groß sind, wo eine Schleife nach außen zeigt. */
+export function nfaFit(r: Rect, n: Nfa): DfaGeom {
+  const xs = n.states.map((s) => s.x);
+  const ys = n.states.map((s) => s.y);
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  const spanX = Math.max(...xs) - x0;
+  const spanY = Math.max(...ys) - y0;
+  const R = Math.max(19, Math.min(24, Math.min(r.w / 16, r.h / 9)));
+  const outer = (edge: number, down: boolean) => n.states.some((s, q) => s.y === edge && hasLoop(n, q) && lower(n, q) === down);
+  const top = outer(y0, false) ? R * LOOP + 12 : R + 14;
+  const bottom = outer(y0 + spanY, true) ? R * LOOP + 12 : R + 14;
+  const left = R + 34;
+  const right = R + 20;
+  const u = spanX ? Math.max(6, Math.min(40, (r.w - left - right) / spanX)) : 0;
+  const uy = spanY ? Math.max(4, Math.min(34, (r.h - top - bottom) / spanY)) : 0;
+  return {
+    x: r.x + left + (r.w - left - right - spanX * u) / 2 - x0 * u,
+    y: r.y + top + (r.h - top - bottom - spanY * uy) / 2 - y0 * uy,
+    u: u || 1,
+    uy: uy || 1,
+    r: R,
+  };
+}
+
+export function nfaLayout(r: Rect, n: Nfa, measureText: (s: string) => number): DfaLayout {
+  const x = asDiagram(n);
+  return layoutDfa(x.d, nfaFit(r, n), measureText, x.name, r, undefined, undefined, (q) => lower(n, q));
+}
+
+/** Höhe der Übergangstabelle. */
+export const tableHeight = (n: Nfa, rowH: number): number => (n.states.length + 1) * rowH;
+
+/** Übergangstabelle des NEA: Zustand, Zielmengen je Zeichen und für ε; → Start, ◎ Endzustand. */
+export function drawNfaTable(v: View, x: number, y: number, w: number, n: Nfa, rowH: number): number {
+  const g = v.g;
+  const t = nfaTable(n);
+  const nameW = 62;
+  const colW = (w - nameW) / t.symbols.length;
+  const mid = (c: number) => x + nameW + (c + 0.5) * colW;
+  const size = colW < 80 ? 11 : 12.5;
+  g.save();
+  g.fillStyle = withAlpha(v.th.text, v.th.dark ? 0.09 : 0.05);
+  g.fillRect(x, y, w, rowH);
+  g.restore();
+  text(v, 'δ', x + 8, y + rowH / 2 + 1, { size: 12.5, weight: 700, base: 'middle', color: v.th.muted });
+  t.symbols.forEach((s, c) => text(v, s, mid(c), y + rowH / 2 + 1, { size: 13, weight: 700, mono: true, base: 'middle', align: 'center' }));
+  t.rows.forEach((row, i) => {
+    const ry = y + (i + 1) * rowH;
+    const mark = `${row.start ? '→' : ' '}${row.accept ? '◎' : ' '}${row.name}`;
+    text(v, mark, x + 8, ry + rowH / 2 + 1, { size: 12.5, weight: 700, mono: true, base: 'middle', maxWidth: nameW - 8 });
+    row.cells.forEach((cell, c) => text(v, cell, mid(c), ry + rowH / 2 + 1, { size, mono: true, base: 'middle', align: 'center', maxWidth: colW - 4 }));
+    g.save();
+    g.strokeStyle = v.th.grid;
+    g.beginPath();
+    g.moveTo(x, ry + rowH);
+    g.lineTo(x + w, ry + rowH);
+    g.stroke();
+    g.restore();
+  });
+  return tableHeight(n, rowH);
+}
+
 export function drawNfa(v: View, r: Rect, n: Nfa, o: NfaOptions = {}): void {
   const g = v.g;
   panel(v, r);
   const x = asDiagram(n);
   g.save();
-  const gm = dfaFit(r, x.d);
   const font = monoFont(13, 600);
   g.font = font;
-  const lay = layoutDfa(x.d, gm, (s) => g.measureText(s).width, x.name, r);
+  const lay = nfaLayout(r, n, (s) => g.measureText(s).width);
+  const gm = lay.gm;
   drawDfa(g, v.th, x.d, lay, {
     currents: members(o.active ?? 0),
     currentSeries: o.series ?? 0,
@@ -85,6 +165,9 @@ export interface DeaOptions {
   series?: number;
 }
 
+/** Einpassen mit etwas Luft unten: Dort landen Schleifen, wenn oben ein Pfeil ankommt. */
+export const deaFit = (r: Rect, d: Dfa): DfaGeom => dfaFit({ ...r, h: r.h - 18 }, d);
+
 /** DEA als Diagramm; nur entdeckte Zustände und schon gefüllte Pfeile. */
 export function drawDea(v: View, r: Rect, full: Dfa, o: DeaOptions): void {
   const g = v.g;
@@ -99,7 +182,7 @@ export function drawDea(v: View, r: Rect, full: Dfa, o: DeaOptions): void {
   };
   g.save();
   // Die Anordnung bleibt beim Wachsen stehen: eingepasst wird immer der fertige DEA
-  const gm = dfaFit(r, full);
+  const gm = deaFit(r, full);
   const font = monoFont(13, 600);
   g.font = font;
   const names = o.sets.slice(0, known).map(setShort);

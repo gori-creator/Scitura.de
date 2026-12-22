@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { banner, buttonRow, chip, measure, paragraph, text, type Button, type Tone, type View } from './common';
-import { drawDea, drawNfa, drawSetGrid } from './graph';
+import { drawDea, drawNfa, drawSetGrid, nfaHeight } from './graph';
 import { acceptMask, dfaName, DRAW_LIMIT, has, hasEps, members, setShort, setText, subsets, subsetState, subsetSteps, toDfa, usedArrows, type Example, type Mask, type SubsetStep } from './model';
 import { drawTile } from './tiles';
 
@@ -71,7 +71,7 @@ function drawTable(v: View, r: Rect, s: Pick<SubsetViewState, 'ex' | 'hidden'>, 
   const g = v.g;
   const data = subsets(s.ex.nfa);
   const k = s.ex.nfa.alphabet.length;
-  const rowH = v.compact ? Math.max(17, Math.min(24, (r.h - 20) / info.known)) : Math.max(19, Math.min(26, (r.h - 24) / info.known));
+  const rowH = v.compact ? Math.max(17, Math.min(24, (r.h - 20) / info.known)) : Math.max(17, Math.min(26, (r.h - 24) / info.known));
   const head = v.compact ? 20 : 24;
   const fit = Math.max(2, Math.floor((r.h - head) / rowH));
   const at = cell?.i ?? info.known - 1;
@@ -216,7 +216,7 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
     text(v, ex.title[v.lang], x, y + 14, { size: 15, weight: 700, maxWidth: w - 112 });
     text(v, progress, x + w, y + 14, { size: 12, color: v.th.muted, align: 'right' });
     y += 20;
-    const gh = 175;
+    const gh = nfaHeight(ex.nfa, 180);
     drawNfa(v, { x, y, w, h: gh }, ex.nfa, { ...nfa, pick: asking ? (1 << ex.nfa.states.length) - 1 : undefined });
     y += gh + 5;
     y += banner(v, x, y, w, msg.text, msg.tone, 40) + 5;
@@ -234,7 +234,9 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
   let y = r.y + pad;
   text(v, ex.title[v.lang], x, y + 14, { size: 16, weight: 700, maxWidth: side });
   y += 22;
-  const gh = 192;
+  // Das NEA-Bild bekommt alles, was die fertige Tabelle nicht braucht
+  const need = 24 + data.sets.length * (data.sets.length > 8 ? 17 : 27);
+  const gh = Math.max(data.sets.length > 8 ? 160 : 192, Math.min(340, bottom - y - 26 - need));
   drawNfa(v, { x, y, w: side, h: gh }, ex.nfa, { ...nfa, pick: asking ? (1 << ex.nfa.states.length) - 1 : undefined });
   y += gh + 8;
   const used = drawTable(v, { x, y, w: side, h: bottom - y - 18 }, s, info, cell);

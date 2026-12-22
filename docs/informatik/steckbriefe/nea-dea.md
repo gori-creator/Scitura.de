@@ -34,7 +34,7 @@ Klassenstufen: 12–13 · Länder: BY Inf13 1; HE Q3.2; NW Q3; SL H8; SN LK6 (au
 - `menge` – **Teilmengenkonstruktion:** Tabelle und wachsender DEA Schritt für Schritt; der NEA hebt die betroffene Menge hervor; „Selbst machen“ mit Rückmeldung.
 - `vergleich` – **NEA und DEA:** dasselbe Wort in beiden, Zustandszahlen; beim n-ten Zeichen von hinten (n = 1 bis 4) Balken und ein Unterscheidungsbeispiel.
 - `eigen` – **Eigener NEA:** Übergänge in der Tabelle antippen, Umwandlung in den DEA, Link.
-- `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus.
+- `ueben` – **Üben:** 12 Aufgabenarten auf zwei Niveaus; zu jedem gezeichneten NEA steht die Übergangstabelle.
 
 ## Interaktion
 

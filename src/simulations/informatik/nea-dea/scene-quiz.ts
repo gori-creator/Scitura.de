@@ -1,7 +1,7 @@
 /** Ansicht „Üben“: Aufgabe mit Diagramm, Auswahlantworten oder Zahl, Lösungsweg. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { panel, paragraph, text, wrap, type View } from './common';
-import { drawNfa } from './graph';
+import { drawNfa, drawNfaTable, nfaHeight, tableHeight } from './graph';
 import type { NeaTask } from './tasks';
 import { drawTile } from './tiles';
 
@@ -36,22 +36,33 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
 
   let w = full;
   let qx = x;
+  const rowH = v.compact ? 40 : 38;
+  const qSize = wide ? 14.5 : 13.5;
+  const linesOf = (o: string, width: number) => Math.min(4, wrap(v, o, width - 56, 13).length);
   if (task.show) {
+    const nfa = task.show;
     if (wide) {
       const gw = Math.round(full * 0.5);
-      drawNfa(v, { x, y, w: gw, h: Math.min(430, bottom - y) }, task.show);
+      const th = tableHeight(nfa, 23);
+      const gh = Math.min(400, bottom - y - th - 8);
+      drawNfa(v, { x, y, w: gw, h: gh }, nfa);
+      drawNfaTable(v, x, y + gh + 8, gw, nfa, 23);
       qx = x + gw + 14;
       w = full - gw - 14;
     } else {
-      const gh = 200;
-      drawNfa(v, { x: x - 4, y, w: full + 8, h: gh }, task.show);
-      y += gh + 8;
+      // Schmal: Diagramm so hoch, wie Frage, Antworten und Tabelle es zulassen
+      const question = wrap(v, task.question[v.lang], full, qSize).length * 18 + 6;
+      const answers = task.options ? (solution ? 2 * (rowH + 5) + 120 : task.options.reduce((s, o) => s + Math.max(rowH, linesOf(o[v.lang], full) * 16 + 10) + 5, 0)) : solution ? 150 : 70;
+      const th = tableHeight(nfa, 20);
+      const gh = Math.max(150, Math.min(nfaHeight(nfa, 190), bottom - y - th - question - answers - 14));
+      drawNfa(v, { x: x - 4, y, w: full + 8, h: gh }, nfa);
+      y += gh + 4;
+      y += drawNfaTable(v, x, y, full, nfa, 20) + 8;
     }
   }
 
-  y += paragraph(v, task.question[v.lang], qx, y, w, { size: wide ? 14.5 : 13.5, maxLines: 8 }) + 6;
+  y += paragraph(v, task.question[v.lang], qx, y, w, { size: qSize, maxLines: 8 }) + 6;
   if (task.options) {
-    const rowH = v.compact ? 46 : 38;
     // Schmal: mit Lösungsweg nur die gewählte und die richtige Antwort, sonst fehlt der Platz
     const short = !wide && solution;
     task.options.forEach((o, i) => {
@@ -87,7 +98,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   /** Das Bild füllt den Platz unter Antworten und Lösung (breit mit Diagramm: rechte Spalte). */
   const picture = (top: number) => {
     const h = bottom - top;
-    if (h < 60) return;
+    if (h < (wide ? 60 : 90)) return;
     const ph = Math.min(h, 240);
     const column = task.show && wide;
     const pw = Math.min(column ? w : full, ph * 1.5);

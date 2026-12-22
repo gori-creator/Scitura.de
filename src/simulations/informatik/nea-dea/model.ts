@@ -362,6 +362,15 @@ export function minimalDfaStates(n: Nfa): number {
 /* Beschreiben und Link-Code                                           */
 /* ------------------------------------------------------------------ */
 
+/** Übergangstabelle zum Anzeigen; die Spalte ε nur, wenn es ε-Pfeile gibt. */
+export function nfaTable(n: Nfa): { symbols: string[]; rows: { name: string; start: boolean; accept: boolean; cells: string[] }[] } {
+  const eps = hasEps(n);
+  return {
+    symbols: eps ? [...n.alphabet, EPS] : [...n.alphabet],
+    rows: n.states.map((s, q) => ({ name: `q${q}`, start: q === n.start, accept: s.accept, cells: [...n.delta[q]!, ...(eps ? [n.eps[q]!] : [])].map(setShort) })),
+  };
+}
+
 /** Kurze Beschreibung: je Zustand die Ziele für jedes Zeichen und für ε als Ziffernfolge. */
 export function makeNfa(accept: readonly number[], rows: readonly (readonly [string, string] | readonly [string, string, string])[], at: Pos): Nfa {
   const read = (s: string) => setOf([...s].map(Number));
@@ -470,7 +479,8 @@ export function fromEnd(k: number): Nfa {
   return makeNfa(
     [n],
     Array.from({ length: n + 1 }, (_, q) => (q === 0 ? (['01', '0'] as const) : q < n ? ([String(q + 1), String(q + 1)] as const) : (['', ''] as const))),
-    ZIGZAG[n - 1]!,
+    // Bei n = 3 die Mitte waagrecht, sonst stoßen die Beschriftungen aneinander
+    n === 3 ? [[3, 11], [8, 4], [16, 4], [21, 11]] : ZIGZAG[n - 1]!,
   );
 }
 
@@ -515,7 +525,9 @@ export function example(id: string, k = 3): Example {
         title: txt('Gerade viele a oder gerade viele b', 'Even number of a or even number of b'),
         rule: txt('Die Zahl der a ist gerade oder die Zahl der b ist gerade.', 'The number of a is even or the number of b is even.'),
         story: txt('Zwei Kontrolleure zählen gleichzeitig. Die ε-Pfeile schicken beide los, ohne ein Zeichen zu lesen.', 'Two inspectors count at once. The ε-arrows send both off without reading a symbol.'),
-        nfa: makeNfa([1, 3], [['', '', '13'], ['2', '1'], ['1', '2'], ['3', '4'], ['4', '3']], [[2, 8], [8, 3], [15, 3], [13, 13], [21, 13]]),
+        nfa: makeNfa([1, 3], [['', '', '13'], ['2', '1'], ['1', '2'], ['3', '4'], ['4', '3']], [[2, 8], [9, 3], [20, 3], [9, 13], [20, 13]]),
+        // Die vier Zählzustände als Viereck: nur eine Kreuzung
+        dfaAt: [[2, 8], [9, 3], [19, 13], [19, 3], [9, 13]],
         word: 'aab',
       };
     case 'folge':

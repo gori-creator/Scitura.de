@@ -13,6 +13,7 @@ import {
   countPaths,
   decodeNfa,
   example,
+  has,
   hasEps,
   members,
   runNfa,
@@ -89,11 +90,57 @@ export function randomNfa(rand: () => number, count: number, eps = false): Nfa {
   return decodeNfa(`${count}${B32[accept]}${rows.join('')}`)!;
 }
 
+type Spot = { x: number; y: number };
+
+/** Kreuzen sich die Strecken a–b und c–d (ohne gemeinsame Enden)? */
+function cross(a: Spot, b: Spot, c: Spot, d: Spot): boolean {
+  const side = (p: Spot, q: Spot, r: Spot) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+/** Zahl der Kreuzungen zwischen den Verbindungen verschiedener Zustände (als gerade Strecken). */
+export function crossings(n: Nfa): number {
+  const pairs: [number, number][] = [];
+  n.states.forEach((_, p) =>
+    n.states.forEach((__, q) => {
+      const linked = (a: number, b: number) => has(n.delta[a]!.reduce((m, x) => m | x, n.eps[a]!), b);
+      if (p < q && (linked(p, q) || linked(q, p))) pairs.push([p, q]);
+    }),
+  );
+  let count = 0;
+  pairs.forEach(([a, b], i) =>
+    pairs.slice(i + 1).forEach(([c, d]) => {
+      if (a !== c && a !== d && b !== c && b !== d && cross(n.states[a]!, n.states[b]!, n.states[c]!, n.states[d]!)) count++;
+    }),
+  );
+  return count;
+}
+
+const permutations = <T>(items: readonly T[]): T[][] => (items.length < 2 ? [[...items]] : items.flatMap((x, i) => permutations(items.filter((_, j) => j !== i)).map((rest) => [x, ...rest])));
+
+/** Verteilt die Zustände so auf die festen Plätze, dass möglichst wenige Pfeile kreuzen; q0 bleibt möglichst links. */
+export function tidy(n: Nfa): Nfa {
+  const spots = n.states.map(({ x, y }) => ({ x, y }));
+  let best = n;
+  let score = Infinity;
+  for (const order of permutations(spots)) {
+    const next = { ...n, states: n.states.map((s, q) => ({ ...s, ...order[q]! })) };
+    const value = crossings(next) * 1000 + order[n.start]!.x;
+    if (value < score) {
+      score = value;
+      best = next;
+    }
+  }
+  return best;
+}
+
 /** Würfelt, bis die Bedingung erfüllt ist (mit sicherem Ausweg). */
 function find(rand: () => number, count: number, ok: (n: Nfa) => boolean, eps = false): Nfa {
   for (let i = 0; i < 4000; i++) {
     const n = randomNfa(rand, count, eps);
-    if (ok(n)) return n;
+    if (!ok(n)) continue;
+    const drawn = tidy(n);
+    if (!crossings(drawn)) return drawn;
   }
   return example('ab').nfa;
 }

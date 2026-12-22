@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { banner, paragraph, text, type Tone, type View } from './common';
-import { drawDea, drawNfa, drawSetGrid, drawTape, keysWidth, wordKeys } from './graph';
+import { nfaHeight, drawDea, drawNfa, drawSetGrid, drawTape, keysWidth, wordKeys } from './graph';
 import { DRAW_LIMIT, fromEnd, minimalDfaStates, runNfa, setText, subsets, toDfa, usedArrows, dfaName, wordText, acceptsNfa, type Example } from './model';
 import { MAX_WORD } from './scene-run';
 import { drawTile, exampleImage } from './tiles';
@@ -90,7 +90,8 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
       drawTile(v, box, 'karten');
       return;
     }
-    if (big) drawSetGrid(v, box, data.sets, data.accept, { current: q });
+    // Schmal ist im Vergleich für mehr als drei Zustände kein lesbares Diagramm möglich
+    if (big || (v.compact && data.sets.length > 3)) drawSetGrid(v, box, data.sets, data.accept, { current: q });
     else
       drawDea(v, box, toDfa(ex.nfa, ex.dfaAt), {
         sets: data.sets,
@@ -128,12 +129,12 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     y += 21;
     text(v, nfaHead, x, y + 12, { size: 12.5, weight: 700 });
     y += 17;
-    const nh = big ? 170 : 175;
+    const nh = nfaHeight(ex.nfa, big ? 170 : 175);
     drawNfa(v, { x, y, w, h: nh }, ex.nfa, nfaState);
     y += nh + 5;
     text(v, deaHead, x, y + 12, { size: 12.5, weight: 700 });
     y += 17;
-    const dh = big ? (data.sets.length > 8 ? 200 : 130) : 175;
+    const dh = data.sets.length > 8 ? 200 : data.sets.length > 3 ? 126 : 175;
     dea({ x, y, w, h: dh });
     y += dh + 6;
     y += drawTape(v, x, y, w, word, pos) + 5;
