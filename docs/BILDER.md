@@ -5392,6 +5392,27 @@ Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/
 | `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
 | `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
 
+### Schlüsseltausch nach Diffie-Hellman (diffie-hellman)
+
+Steckbrief: `docs/informatik/steckbriefe/diffie-hellman.md`. Ablage `src/assets/sims/diffie-hellman/`. Zehn Fotos sind aus anderen Simulationen übernommen, vier neue stehen in Runde 117 (`docs/BILDER-WUNSCHLISTE.md`); bis dahin zeigt die Kachel die Ersatzgrafik. Farbdosen mit Rezept, Zahlen, Tabellen, Zahlenkreis und Namensschilder sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `eimer` | `src/assets/sims/diffie-hellman/farbeimer.webp` (aus `vergroessern/farbeimer.webp`) | 1055 × 1226 | Farben mischen; Üben | gezeichneter Eimer mit Farbe |
+| `dosen` | `src/assets/sims/diffie-hellman/farbdosen.webp` | 512 × 384 | Farben mischen; Üben | drei gezeichnete Farbdosen |
+| `pinsel` | `src/assets/sims/diffie-hellman/pinsel.webp` | 512 × 384 | Farben mischen; Üben | gezeichneter Pinsel mit Farbklecks |
+| `postkarte` | `src/assets/sims/diffie-hellman/postkarte.webp` | 512 × 384 | Rechnung modulo; Üben | gezeichnete Postkarte |
+| `umschlag` | `src/assets/sims/diffie-hellman/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 512 × 384 | Rechnung modulo; Üben | gezeichneter Umschlag mit Siegel |
+| `uhr` | `src/assets/sims/diffie-hellman/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Uhr; Üben | gezeichnete Uhr |
+| `lupe` | `src/assets/sims/diffie-hellman/lupe.webp` (aus `farben/lupe.webp`) | 512 × 512 | Uhr; Angriff; Üben | gezeichnete Lupe |
+| `zahlen` | `src/assets/sims/diffie-hellman/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | 512 × 384 | Angriff; Üben | gezeichnetes Zahlenschloss |
+| `stoppuhr` | `src/assets/sims/diffie-hellman/stoppuhr.webp` (aus `transposition/stoppuhr.webp`) | 384 × 384 | Angriff; Üben | gezeichnete Stoppuhr |
+| `telefon` | `src/assets/sims/diffie-hellman/telefon.webp` | 512 × 384 | Mann in der Mitte mit Prüfung; Üben | gezeichnetes Telefon mit Hörer |
+| `siegel` | `src/assets/sims/diffie-hellman/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | 512 × 384 | Mann in der Mitte mit Prüfung; Üben | Siegel und Stempel |
+| `schloesser` | `src/assets/sims/diffie-hellman/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | 512 × 384 | Rechnung modulo; Üben | drei offene Vorhängeschlösser |
+| `laptop` | `src/assets/sims/diffie-hellman/laptop.webp` (aus `internet-weg/laptop.webp`) | 512 × 384 | Mann in der Mitte; Üben | gezeichneter Laptop |
+| `handy` | `src/assets/sims/diffie-hellman/handy.webp` (aus `netzwerk-adressen/handy.webp`) | 265 × 565 | Mann in der Mitte; Üben | gezeichnetes Handy |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
