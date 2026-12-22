@@ -59,6 +59,8 @@ Themen, die in den meisten Ländern vorkommen und sich besonders gut simulieren 
 
 ## Welle 2 – Algorithmen, Datenstrukturen und Modellierung (13)
 
+**In Arbeit: Sitzung I** (seit 22.12.2026).
+
 Kern der Oberstufe in BY, MV, NI, SL, SN und ST; dazu Struktogramm (nutzt die Lehrsprache aus Nr. 3), Objektorientierung und Datenbankentwurf.
 
 | Nr. | ID | Titel | Prio | Klasse | Kurzbeschreibung | Ansichten | Themen | Länder-Lernbereiche (Länder) |
@@ -78,6 +80,8 @@ Kern der Oberstufe in BY, MV, NI, SL, SN und ST; dazu Struktogramm (nutzt die Le
 | 30 | `normalisierung` | Redundanz, Anomalien und Normalformen | N | 9–13 | Eine „Alles-in-einer-Tabelle“ zeigt Einfüge-, Änderungs- und Löschanomalien; schrittweise in 1., 2. und 3. Normalform zerlegen; Verbund liefert die Ausgangstabelle zurück. | Anomalien; Normalformen; Zurück per Verbund | `normalisierung` | BY Inf10 1; BW BF3, LF3; BE/BB in-1; HB Q5; HH MVS; HE T4, Q2.1; MV Q1.2; NI 12–13 LF2.4; NW Q1; SL 9.1.3; SH D2, DB1; ST K2.1 (13) |
 
 ## Welle 3 – Theoretische und Technische Informatik (10)
+
+**In Arbeit: Leitung, Sitzung A** (seit 22.12.2026).
 
 Automaten, Sprachen, Berechenbarkeit; Logik, Addierer, Speicher. Nr. 37–40 werden auch in der Sek. I gebraucht (ST 9, RP 9/10, HH, MV 10).
 
