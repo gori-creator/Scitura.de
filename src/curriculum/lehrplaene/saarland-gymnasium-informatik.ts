@@ -364,7 +364,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H4",
           title: L("Dynamische Datenstrukturen: lineare Listen und binäre Bäume (GK 15 %, LK 10 %)", "Dynamic data structures: linear lists and binary trees (GK 15 %, LK 10 %)"),
           summary: L("Binäre Bäume und Suchbäume mit Suchen, Einfügen, Löschen und Baumdurchläufen; im LK zusätzlich lineare Listen, Stack, Queue und strukturelle Induktion.", "Binary trees and search trees with searching, inserting, deleting and traversals; in the advanced course additionally linear lists, stack, queue and structural induction."),
-          simulations: ["listen", "stapel-schlange"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum"],
         },
         {
           code: "H5",

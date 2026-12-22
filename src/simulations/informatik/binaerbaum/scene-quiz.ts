@@ -59,12 +59,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
 
 type Drawer = { h: number; draw: (r: Rect) => void };
 /** Zeichnung zur Aufgabe mit ihrer Höhe. */
-function figureFor(v: View, task: Task): Drawer | null {
+function figureFor(v: View, task: Task, room: number): Drawer | null {
   if (!task.tree && !task.code) return null;
   const levels = height(task.tree);
-  const row = v.compact ? (task.code ? 38 : 44) : 50;
-  const th = levels * row;
   const ch = task.code ? task.code[v.lang].split('\n').length * (v.compact ? 12.5 : 14) * 1.45 + 18 : 0;
+  const row = v.compact ? (task.code ? 38 : 44) : 50;
+  const th = Math.min(levels * row, room - (ch ? ch + 8 : 0));
   return {
     h: th + (ch ? ch + 8 : 0),
     draw: (r) => {
@@ -81,7 +81,13 @@ function drawPlain(v: View, r: Rect, s: QuizState, solution: boolean, accent: st
   let { y } = r;
   let w = r.w;
   const tile = tileOf(task);
-  const figure = figureFor(v, task);
+  const rowH = v.compact ? 48 : 46;
+  // Kurze Antworten stehen auf dem Handy zu zweit nebeneinander
+  const cols = !wide && task.options?.every((o) => wrap(v, o[v.lang], r.w / 2 - 66, 13.5, 400).length === 1) ? 2 : 1;
+  const optH = task.options ? 19 + Math.ceil(task.options.length / cols) * (rowH + 6) : 110;
+  const asked = wide ? 0 : wrap(v, task.question[v.lang], w, 13.5, 500).length * 19 + 16;
+  // Unter den Antworten bleibt Platz für Rückmeldung und Lösung
+  const figure = figureFor(v, task, wide ? r.h : r.h - asked - optH - 82);
   if (wide) {
     const tw = figure ? 330 : 270;
     if (figure) figure.draw({ x: x + r.w - tw, y, w: tw, h: figure.h });
@@ -99,11 +105,9 @@ function drawPlain(v: View, r: Rect, s: QuizState, solution: boolean, accent: st
   if (task.options) {
     text(v, v.tr('qHow'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 19;
-    const rowH = v.compact ? 48 : 46;
-    task.options.forEach((o, i) => {
-      drawOption(v, { x, y, w, h: rowH }, o[v.lang], i, s, solution, accent);
-      y += rowH + 6;
-    });
+    const ow = (w - 6 * (cols - 1)) / cols;
+    task.options.forEach((o, i) => drawOption(v, { x: x + (i % cols) * (ow + 6), y: y + Math.floor(i / cols) * (rowH + 6), w: ow, h: rowH }, o[v.lang], i, s, solution, accent));
+    y += optH - 19;
   } else {
     y += paragraph(v, v.tr('qHowNum'), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 6;
     const mine = s.answer.trim();

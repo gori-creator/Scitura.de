@@ -42,7 +42,7 @@ export function drawInsert(v: View, r: Rect, s: InsertView): void {
   const right = nextPlace(s);
   titleRow(v, v.tr('eTitle'), r.w, v.tr('eCount', { k: s.k, n: s.values.length }));
   const bottom = footer(v, r, insertMessage(v, s));
-  const lw = wide ? 480 : r.w - 16;
+  const lw = wide ? 424 : r.w - 16;
   valueRow(
     v,
     { x: 8, y: 32, w: lw },

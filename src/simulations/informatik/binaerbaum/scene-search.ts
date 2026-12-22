@@ -49,7 +49,9 @@ export function searchMessage(v: Tv, s: SearchView): Message {
   const k = at(s.tree, st.path);
   if (!k) return { text: v.tr('sEmpty', { x: s.x }), tone: 'info' };
   if (!step) return { text: v.tr('sStart', { x: s.x, k: k.value }), tone: 'info' };
-  return { text: v.tr('sNext', { x: s.x, k: k.value, r: remaining(s.tree, run, step), a: remaining(s.tree, run, step - 1) - 1 - remaining(s.tree, run, step) }), tone: 'info' };
+  const r = remaining(s.tree, run, step);
+  const a = remaining(s.tree, run, step - 1) - 1 - r;
+  return { text: v.tr(a ? 'sNext' : 'sNextNone', { x: s.x, k: k.value, r, a }), tone: 'info' };
 }
 
 export function drawSearch(v: View, r: Rect, s: SearchView): void {

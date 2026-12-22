@@ -205,7 +205,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF2",
           title: L("Basisfach: Datenstrukturen", "Basic course: data structures"),
           summary: L("Einfach verkettete Listen und Binärbäume implementieren, Graphen als Adjazenzmatrix und Adjazenzliste, Graphbegriffe, abstrakte Datentypen Stack (LIFO) und Queue (FIFO).", "Implementing singly linked lists and binary trees, graphs as adjacency matrix and list, graph terms, abstract data types stack (LIFO) and queue (FIFO)."),
-          simulations: ["listen", "stapel-schlange"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum"],
         },
         {
           code: "BF3",
@@ -264,7 +264,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF2",
           title: L("Leistungsfach: Datenstrukturen", "Advanced course: data structures"),
           summary: L("Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek.", "Two-dimensional arrays, implementing linked lists and binary trees, graphs with trees as a special case, ADT set, implementing stack and queue with operations, data structures for use cases (road network, bracket expressions), a graph algorithm with a library."),
-          simulations: ["listen", "stapel-schlange"],
+          simulations: ["listen", "stapel-schlange", "binaerbaum"],
         },
         {
           code: "LF3",
@@ -282,7 +282,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit", "binaerbaum"],
         },
         {
           code: "LF6",

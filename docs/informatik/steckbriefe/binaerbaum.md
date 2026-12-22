@@ -64,4 +64,4 @@ Lehrsprache (Programme laufen im Test im Interpreter), Code-Feld, `fill`.
 
 ## Bilder
 
-Runde 48 in `docs/BILDER-WUNSCHLISTE.md`.
+8 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 48 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

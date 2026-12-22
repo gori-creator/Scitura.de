@@ -44,7 +44,7 @@ export function drawCompare(v: View, r: Rect, s: CompareView): void {
   const g = s.guesses[s.work];
   const open = !!g && !s.hidden;
   let y = 32;
-  y += paragraph(v, v.tr('vJob', { w: v.tr(`w_${s.work}`), n: v.fmt.num(s.n) }), 8, y, lw, { size: 14, weight: 600, maxLines: 2 }) + 6;
+  y += paragraph(v, v.tr('vJob', { w: v.tr(`w_${s.work}`), n: v.fmt.num(s.n) }), 8, y, lw, { size: 14, weight: 600, maxLines: 3 }) + 6;
   const rows = STRUCTURES.length;
   const tileH = wide ? 0 : Math.min(130, bottom - y - rows * 74);
   const rh = Math.min(84, (bottom - y - Math.max(0, tileH)) / rows);
@@ -81,7 +81,7 @@ function drawRow(v: View, b: Rect, id: Structure, o: { steps: number | null; sha
   g.restore();
   const icon: Rect = { x: b.x + 8, y: b.y + b.h / 2 - 18, w: 46, h: 36 };
   drawIcon(v, icon, id);
-  const lines = wrap(v, v.tr(`s_${id}`), b.w - 150, 13.5, 600).slice(0, 2);
+  const lines = wrap(v, v.tr(`s_${id}`), b.w - 172, 13.5, 600).slice(0, 2);
   const barY = b.y + b.h - 14;
   const mid = o.steps === null ? b.y + b.h / 2 : b.y + (b.h - 14) / 2;
   lines.forEach((ln, i) => text(v, ln, b.x + 64, mid + (i - (lines.length - 1) / 2) * 17, { size: 13.5, weight: 600, base: 'middle' }));

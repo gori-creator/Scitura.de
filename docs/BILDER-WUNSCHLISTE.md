@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 48 · Informatik: Bilder für `binaerbaum` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–47 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r48-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bäume, Zahlen, Wege und Programme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Acht Fotos sind schon da und übernommen. Weggabelung, Umzugskisten, Kettenglieder und Pokal sind schon für andere Simulationen bestellt (`weggabelung.webp` für `entscheidungsbaum`, `umzugskisten.webp` für `selection-sort`, `kettenglieder.webp` für `listen`, `pokal.webp` für `sortieren`): Nach der Lieferung genügt je eine Kopie nach `src/assets/sims/binaerbaum/`, bitte nicht neu erzeugen. Steckbrief: `docs/informatik/steckbriefe/binaerbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `setzling.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 2 | `gartenschere.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 3 | `wurzelwerk.webp` | 384 × 384 | transparent | binaerbaum | mittel | offen |
+| 4 | `inhaltsverzeichnis.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 5 | `taschenrechner.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+| 6 | `mobile.webp` | 384 × 384 | transparent | binaerbaum | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Einfügen; Üben | ca. 118 × 146 / ca. 356 × 100 | gezeichneter Topf mit zwei Blättern | Ein neuer Wert wächst immer ganz außen an. |
+| 2 | Löschen; Üben | ca. 118 × 128 / – | gezeichnete Schere | Wer einen Ast abschneidet, muss sich um die Zweige daran kümmern. |
+| 3 | Üben (Ist das ein Suchbaum? Wurzel ersetzen) | ca. 330 × 206 / – | gezeichneter Baum mit Wurzeln | Die Wurzel trägt alles, was an ihr hängt. |
+| 4 | Durchlaufen (Preorder); Üben | ca. 248 × 130 / – | gezeichnetes offenes Heft mit eingerückten Zeilen | Erst das Kapitel, dann seine Abschnitte. |
+| 5 | Durchlaufen (Rechnung als Baum); Üben | ca. 248 × 130 / – | gezeichneter Taschenrechner | Erst werden beide Teile ausgerechnet, dann verknüpft. |
+| 6 | Höhe; Üben | ca. 258 × 120 / ca. 356 × 105 | gezeichnetes Mobile mit vier Kugeln | Ausgeglichen heißt: auf beide Seiten verteilt. |
+
+### Prompts
+
+1. > A small seedling with a short stem and two fresh green leaves growing out of dark soil in a plain terracotta pot, side view
+2. > Garden pruning shears with red handles, slightly opened, next to them one short cut twig with two green leaves, seen from above
+3. > A small tree with a round green crown, a short trunk and its complete branching root system visible below, like a plant lifted out of the ground, side view
+4. > An open notebook lying flat, on the right page a list made only of plain grey bars instead of text, some bars indented to the right under longer bars, no letters and no digits, seen from above at an angle
+5. > A simple desktop calculator with a small empty display and blank coloured keys without any symbols, seen from above at a slight angle
+6. > A hanging baby mobile with one main wooden bar, two smaller bars below it and four differently coloured wooden balls hanging from the ends, perfectly balanced, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `binaerbaum` | a small tree model made of seven coloured wooden balls connected by thin wooden sticks, one ball at the top, two in the middle row, four in the bottom row, standing upright on a light table, one path from the top ball to a bottom ball made of orange balls, the others blue | offen |
+
 ## Runde 47 · Informatik: Bilder für `stapel-schlange` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–46 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r47-<lauf>`.

@@ -35,7 +35,7 @@ export function drawHeight(v: View, r: Rect, s: HeightView): void {
     const b: Rect = { x: 8 + i * (bw + 6), y: 50, w: bw, h: 50 };
     const used = order.includes(x);
     chip(v, b, String(x), { size: 16, disabled: used || s.hidden, active: !used && !s.hidden });
-    if (!used && !s.hidden) v.hit(`h-${x}`, b, v.tr('hTap', { x }));
+    if (!used && !s.hidden) v.hit(`h-${x}`, { x: b.x - 3, y: b.y, w: bw + 6, h: b.h }, v.tr('hTap', { x }));
   }
   const top = 108;
   const extra = wide ? 0 : 56 + 34;
@@ -45,6 +45,9 @@ export function drawHeight(v: View, r: Rect, s: HeightView): void {
     ruler: (i) => String(i),
     look: (p) => ({ color: p.length + 1 === height(tree) && order.length > 1 ? okColor(v) : mainColor(v) }),
   });
+  // Handy: Unter einem flachen Baum ist Platz für das Bild
+  const free = bottom - extra - (top + Math.max(3, height(tree)) * 70);
+  if (!wide && free > 70) drawTile(v, { x: 8, y: bottom - extra - free + 4, w: lw, h: free - 8 }, 'mobile');
   const nums = [
     { label: v.tr('hHeight'), value: String(height(tree)), color: okColor(v) },
     { label: v.tr('hBest', { n: order.length }), value: String(bestHeight(order.length)) },

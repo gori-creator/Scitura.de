@@ -83,7 +83,7 @@ export function drawTree(v: View, r: Rect, t: Tree, o: TreeOptions = {}): void {
     const s = Math.max(50, 2 * rad + 6);
     v.hit(tap.id, { x: c.x - s / 2, y: c.y - s / 2, w: s, h: s }, tap.label);
   };
-  const disc = (p: Path, radius: number, color: string, thick: boolean, dash: number[], alpha: number) => {
+  const disc = (p: Path, radius: number, color: string, thick: boolean, dash: number[], fill: string) => {
     const c = pos(p);
     g.save();
     g.beginPath();
@@ -91,7 +91,7 @@ export function drawTree(v: View, r: Rect, t: Tree, o: TreeOptions = {}): void {
     // Erst deckend, damit die Kanten nicht durchscheinen
     g.fillStyle = v.th.bg;
     g.fill();
-    g.fillStyle = withAlpha(color, alpha);
+    g.fillStyle = fill;
     g.fill();
     g.strokeStyle = color;
     g.lineWidth = thick ? 3 : 1.6;
@@ -101,7 +101,7 @@ export function drawTree(v: View, r: Rect, t: Tree, o: TreeOptions = {}): void {
     return c;
   };
   for (const { p, s } of slots) {
-    const c = disc(p, Math.max(9, rad * 0.72), s.color ?? withAlpha(v.th.text, 0.4), s.thick ?? false, s.thick ? [] : [4, 3], s.color ? 0.2 : 0.03);
+    const c = disc(p, Math.max(9, rad * 0.72), s.color ?? withAlpha(v.th.text, 0.4), s.thick ?? false, s.thick ? [] : [4, 3], withAlpha(s.color ?? v.th.text, s.color ? 0.2 : 0.03));
     text(v, s.label ?? '+', c.x, c.y + 1, { size: 14, weight: 700, align: 'center', base: 'middle', color: s.color ?? v.th.muted });
     touch(p, s.tap);
   }
@@ -109,7 +109,7 @@ export function drawTree(v: View, r: Rect, t: Tree, o: TreeOptions = {}): void {
     const look = o.look?.(p) ?? {};
     const faded = look.faded ?? false;
     const color = faded ? withAlpha(v.th.text, 0.3) : (look.color ?? mainColor(v));
-    const c = disc(p, rad, color, look.thick ?? false, faded ? [4, 3] : [], v.th.dark ? 0.32 : 0.16);
+    const c = disc(p, rad, color, look.thick ?? false, faded ? [4, 3] : [], faded ? withAlpha(v.th.text, 0.04) : withAlpha(color, v.th.dark ? 0.32 : 0.16));
     text(v, at(t, p)!.label, c.x, c.y + 1, { size: rad < 15 ? 12.5 : 16, weight: 700, align: 'center', base: 'middle', mono: true, color: faded ? v.th.muted : undefined });
     if (look.badge) {
       const b = { x: c.x + rad * 0.85, y: c.y - rad * 0.85 };

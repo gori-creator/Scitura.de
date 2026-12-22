@@ -130,7 +130,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD3",
           title: L("Algorithmen und Datenstrukturen: Datenstrukturen", "Algorithms and data structures: data structures"),
           summary: L("Klassen und Objekte verwenden, Wörterbuch als abstrakter Datentyp, Operationen auf Listen und (balancierten) Bäumen, Listen und Bäume als Klassen implementieren, Effizienz von Listen und Bäumen vergleichen.", "Using classes and objects, dictionary as an abstract data type, operations on lists and (balanced) trees, implementing lists and trees as classes, comparing the efficiency of lists and trees."),
-          simulations: ["listen"],
+          simulations: ["listen", "binaerbaum"],
         },
       ],
     },

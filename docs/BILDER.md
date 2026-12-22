@@ -5044,6 +5044,31 @@ Steckbrief: `docs/informatik/steckbriefe/stapel-schlange.md`. Ablage `src/assets
 | `kettenglieder` | `src/assets/sims/stapel-schlange/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Umsetzung (Stapel in der Liste); Üben | vier gezeichnete Kettenglieder |
 | `umzugskisten` | `src/assets/sims/stapel-schlange/umzugskisten.webp` (Kopie aus `selection-sort`, sobald geliefert) | 384 × 384 | Üben | gezeichnete gestapelte Kisten |
 
+### Binäre Suchbäume (binaerbaum)
+
+Steckbrief: `docs/informatik/steckbriefe/binaerbaum.md`. Ablage `src/assets/sims/binaerbaum/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 48 Nr. 1–6); Titelbild Runde 48 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 48.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `schatztruhe` | `src/assets/sims/binaerbaum/schatztruhe.webp` (aus `listen/schatztruhe.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/binaerbaum/buecherregal.webp` (aus `insertion-sort/buecherregal.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `blatt` | `src/assets/sims/binaerbaum/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `woerterbuch` | `src/assets/sims/binaerbaum/woerterbuch.webp` (aus `halteproblem/woerterbuch.webp`) | 384 × 384 | Durchlaufen (Inorder); Üben | gezeichnetes Motiv |
+| `spielkarten` | `src/assets/sims/binaerbaum/spielkarten-faecher.webp` (aus `bubble-sort/spielkarten-faecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/binaerbaum/karteikasten.webp` (aus `halteproblem/karteikasten.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `matroschka` | `src/assets/sims/binaerbaum/matroschka.webp` (aus `merge-sort/matroschka.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `apfel` | `src/assets/sims/binaerbaum/apfel.webp` (aus `entscheidungsbaum/apfel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `setzling` | `src/assets/sims/binaerbaum/setzling.webp` | 384 × 384 | Einfügen; Üben | gezeichneter Topf mit zwei Blättern |
+| `gartenschere` | `src/assets/sims/binaerbaum/gartenschere.webp` | 384 × 384 | Löschen; Üben | gezeichnete Schere |
+| `wurzelwerk` | `src/assets/sims/binaerbaum/wurzelwerk.webp` | 384 × 384 | Üben (Ist das ein Suchbaum? Wurzel ersetzen) | gezeichneter Baum mit Wurzeln |
+| `inhaltsverzeichnis` | `src/assets/sims/binaerbaum/inhaltsverzeichnis.webp` | 384 × 384 | Durchlaufen (Preorder); Üben | gezeichnetes offenes Heft mit eingerückten Zeilen |
+| `taschenrechner` | `src/assets/sims/binaerbaum/taschenrechner.webp` | 384 × 384 | Durchlaufen (Rechnung als Baum); Üben | gezeichneter Taschenrechner |
+| `mobile` | `src/assets/sims/binaerbaum/mobile.webp` | 384 × 384 | Höhe; Üben | gezeichnetes Mobile mit vier Kugeln |
+| `weggabelung` | `src/assets/sims/binaerbaum/weggabelung.webp` (Kopie aus `entscheidungsbaum`, sobald geliefert) | 384 × 384 | Suchen; Üben | gezeichnete Gabelung |
+| `umzugskisten` | `src/assets/sims/binaerbaum/umzugskisten.webp` (Kopie aus `selection-sort`, sobald geliefert) | 384 × 384 | Üben (Postorder) | gezeichnete Kartons |
+| `kettenglieder` | `src/assets/sims/binaerbaum/kettenglieder.webp` (Kopie aus `listen`, sobald geliefert) | 384 × 384 | Höhe (Kette); Üben | gezeichnete Kettenglieder |
+| `pokal` | `src/assets/sims/binaerbaum/pokal.webp` (Kopie aus `sortieren`, sobald geliefert) | 384 × 384 | Üben | gezeichneter Pokal |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
