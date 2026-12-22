@@ -6,7 +6,10 @@ Für jede Aufgabe gilt: `CLAUDE.md` lesen, eigener Zweig von `main`, `npm run ve
 
 ## Reihenfolge (Projektleitung, 22.12.2026)
 
-1. **Informatik fertig bauen** (`docs/INFORMATIK-PLAN.md`). Welle 1 (Nr. 1–17) ist in `main`. Aufteilung, damit nichts doppelt entsteht: **Sitzung I baut Welle 2** (Nr. 18–30, zurzeit `rekursion`), **die Leitung (Sitzung A) baut Welle 3** (Nr. 31–40, zuerst `turingmaschine` und `addierer`). Welle 4 und 5 werden danach verteilt. Runden in `docs/BILDER-WUNSCHLISTE.md`: Sitzung I ab 38, Leitung ab 51.
+1. **Informatik fertig bauen** (`docs/INFORMATIK-PLAN.md`). Welle 1 (Nr. 1–17) ist in `main`. Offen sind 68, Aufteilung, damit nichts doppelt entsteht (jede Sitzung baut nur ihre Nummern, der Reihe nach):
+   - **Sitzung I (34):** Welle 2 (Nr. 18–30, zurzeit `rekursion`), Welle 4 (Nr. 41–55), aus Welle 6 Nr. 80–85.
+   - **Leitung, Sitzung A (34):** Welle 3 (Nr. 31–40, zuerst `turingmaschine` und `addierer`), Welle 5 (Nr. 56–72), aus Welle 6 Nr. 73–79.
+   - Rundennummern in `docs/BILDER-WUNSCHLISTE.md`: Sitzung I ab 38, Leitung ab 101. Die Leitung prüft und mergt alle PRs.
 2. **Mathe und Physik: fehlende und noch zu kleine Simulationen.** Die 49 kleinen Simulationen aus dem November sind alle ausgebaut und in `main`. Offen: Lücken aus `docs/LEHRPLAN-LUECKEN.md` (Mathe 26, Physik 60 Lernbereiche) und die kleinsten vorhandenen (22 in Mathe und 6 in Physik unter 1500 Zeilen, z. B. Sinusfunktion, Einheitskreis, Galtonbrett, Ober-/Untersummen, Monte-Carlo-π, Kondensator, Lorentzkraft).
 3. **Mathe, Chemie und Physik streng überarbeiten:** jede Ansicht ansehen und nach festen Kriterien bewerten (richtig, verständlich erklärt, gut anzusehen, am Handy bedienbar); was nicht gut genug ist, verbessern. Kriterien vorher schriftlich festlegen.
 4. **Neues Fach Biologie:** erst Lehrpläne und Plan, dann Kern und Simulationen (Ablauf wie bei Chemie und Informatik).
