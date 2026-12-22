@@ -67,12 +67,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.3",
           title: L("IMP Informatik: Rechner und Netze", "IMP computer science: computers and networks"),
           summary: L("Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links.", "Structure of a local network, unique addressing, packet-oriented transmission, protocols, name resolution (DNS), a local network with DNS and web server in a simulation environment, own web pages with links."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "netzwerk-adressen"],
         },
         {
           code: "8.4",
           title: L("IMP Informatik: Informationsgesellschaft und Datensicherheit", "IMP computer science: information society and data security"),
           summary: L("Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz.", "Vigenère cipher and an attack on it, transposition (scytale), the one-time pad as absolutely secure, Kerckhoffs principle, modern symmetric methods, encrypting own data, data collection (tracking, cookies) and protection."),
+          simulations: ["transposition"],
         },
         {
           code: "8.M1",
@@ -161,7 +162,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("IMP Informatik: Schaltnetze, Speicher und Netzwerke", "IMP computer science: circuits, memory and networks"),
           summary: L("Gatter AND, OR, NOT, NAND, NOR, XOR, Schaltnetze und Wahrheitstafeln, Halb- und Volladdierer bis Mehrbitaddierer, bistabile Bauteile (Latch, Flipflop), Subnetze, Routing und Namensauflösung in Simulationsumgebungen.", "Gates AND, OR, NOT, NAND, NOR, XOR, circuits and truth tables, half and full adders up to multi-bit adders, bistable components (latch, flip-flop), subnets, routing and name resolution in simulation environments."),
-          simulations: ["logikgatter", "addierer", "flipflop", "routing"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "netzwerk-adressen"],
         },
         {
           code: "10.3",
@@ -185,13 +186,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B10.1",
           title: L("Brückenkurs: Rechner und Netze (Klasse 10)", "Bridge course: computers and networks (grade 10)"),
           summary: L("Lokales Netz mit Komponenten, Adressierung, Namensauflösung per DNS, Netz mit Webserver in einer Simulationsumgebung, lokale und globale Adressen (Subnetzmaske), Routingszenario.", "Local network with components, addressing, name resolution via DNS, a network with web server in a simulation environment, local and global addresses (subnet mask), a routing scenario."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen"],
         },
         {
           code: "B10.2",
           title: L("Brückenkurs: Informationsgesellschaft und Datensicherheit (Klasse 10)", "Bridge course: information society and data security (grade 10)"),
           summary: L("Vigenère-Verfahren und Angriff, Vergleich von Transposition und Substitution, One-Time-Pad, Kerckhoffs-Prinzip, Anwendungen der Verschlüsselung, Datensammlung und Schutz, Konzept der asymmetrischen Verschlüsselung.", "Vigenère cipher and attack, comparing transposition and substitution, one-time pad, Kerckhoffs principle, uses of encryption, data collection and protection, concept of asymmetric encryption."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["transposition", "asymmetrische-verschluesselung"],
         },
       ],
     },
@@ -217,7 +218,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF3",
           title: L("Basisfach: Relationale Datenbanksysteme", "Basic course: relational database systems"),
           summary: L("Komponenten eines Datenbanksystems, relationales Modell, Schlüssel, ER- oder Klassendiagramm modellieren, dritte Normalform, SQL-Abfragen mit Projektion, Selektion und Verbund, Einfügen, Ändern, Löschen.", "Components of a database system, relational model, keys, modelling with ER or class diagrams, third normal form, SQL queries with projection, selection and join, inserting, updating, deleting."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "BF4",
@@ -277,7 +278,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Relationale Datenbanksysteme", "Advanced course: relational database systems"),
           summary: L("Wie im Basisfach, zusätzlich Aggregatfunktionen und Gruppierung in SQL-Abfragen sowie ER-Diagramm und UML-Klassendiagramm zur Modellierung.", "As in the basic course, in addition aggregate functions and grouping in SQL queries as well as ER and UML class diagrams for modelling."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "LF4",

@@ -786,7 +786,21 @@ export const informatik: Subject = {
         ]),
         topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
           // Nr. 57 in docs/INFORMATIK-PLAN.md
-          planned('netzwerk-adressen', L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'), [8, 13]),
+          {
+            id: 'netzwerk-adressen',
+            status: 'ready',
+            slug: L('adressen-im-netz', 'addresses-in-the-network'),
+            title: L('Adressen im Netz: IP, MAC und Subnetz', 'Addresses in the network: IP, MAC and subnet'),
+            summary: L(
+              'Baue ein Heimnetz, finde Adressfehler, rechne mit Subnetzmasken und sieh zu, wie ein Switch lernt, wie Ping und NAT funktionieren. Mit Aufgaben.',
+              'Build a home network, find address errors, work with subnet masks and watch a switch learn, see how ping and NAT work. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['IP-Adresse', 'IPv4', 'IPv6', 'MAC-Adresse', 'Subnetz', 'Subnetzmaske', 'Netzadresse', 'Broadcast', 'Switch', 'Router', 'WLAN', 'DHCP', 'Gateway', 'ARP', 'Ping', 'NAT', 'Heimnetz', 'Fehlersuche'],
+              ['IP address', 'IPv4', 'IPv6', 'MAC address', 'subnet', 'subnet mask', 'network address', 'broadcast', 'switch', 'router', 'Wi-Fi', 'DHCP', 'gateway', 'ARP', 'ping', 'NAT', 'home network', 'troubleshooting'],
+            ),
+          },
         ]),
         topic('schichtenmodell', L('Protokolle und Schichtenmodell', 'Protocols and the layer model'), [
           // Nr. 56 in docs/INFORMATIK-PLAN.md
@@ -846,11 +860,39 @@ export const informatik: Subject = {
         ]),
         topic('er-modell', L('ER-Modell', 'ER model'), [
           // Nr. 29 in docs/INFORMATIK-PLAN.md
-          planned('er-modell', L('ER-Modell und relationales Schema', 'ER model and relational schema'), [9, 13]),
+          {
+            id: 'er-modell',
+            status: 'ready',
+            slug: L('er-modell', 'er-model'),
+            title: L('ER-Modell und relationales Schema', 'ER model and relational schema'),
+            summary: L(
+              'In einem kurzen Text Entitätstypen, Attribute und Beziehungen finden, während das ER-Diagramm mitwächst. Kardinalitäten an verbundenen Datensätzen ausprobieren und das Diagramm Schritt für Schritt in Tabellen mit Primär- und Fremdschlüsseln überführen. Mit Aufgaben auf zwei Niveaus.',
+              'Find entity types, attributes and relationships in a short text while the ER diagram grows. Try out cardinalities with linked records and turn the diagram step by step into tables with primary and foreign keys. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['ER-Modell', 'ER-Diagramm', 'Entity-Relationship', 'Entität', 'Entitätstyp', 'Attribut', 'Beziehung', 'Kardinalität', '1:n', 'n:m', 'Primärschlüssel', 'Fremdschlüssel', 'relationales Schema', 'Datenbankentwurf', 'Zwischentabelle', 'Chen-Notation'],
+              ['ER model', 'ER diagram', 'entity relationship', 'entity', 'entity type', 'attribute', 'relationship', 'cardinality', '1:n', 'n:m', 'primary key', 'foreign key', 'relational schema', 'database design', 'junction table', 'Chen notation'],
+            ),
+          },
         ]),
         topic('normalisierung', L('Normalisierung', 'Normalisation'), [
           // Nr. 30 in docs/INFORMATIK-PLAN.md
-          planned('normalisierung', L('Redundanz, Anomalien und Normalformen', 'Redundancy, anomalies and normal forms'), [9, 13]),
+          {
+            id: 'normalisierung',
+            status: 'ready',
+            slug: L('normalisierung', 'normalisation'),
+            title: L('Redundanz, Anomalien und Normalformen', 'Redundancy, anomalies and normal forms'),
+            summary: L(
+              'In einer großen Tabelle ändern, einfügen und löschen und erleben, was dabei schiefgeht. Abhängigkeiten bestimmen, die Tabelle Schritt für Schritt bis zur 3. Normalform zerlegen und mit dem Verbund prüfen, ob nichts verloren ging. Mit Aufgaben auf zwei Niveaus.',
+              'Change, insert and delete in one big table and see what goes wrong. Find dependencies, decompose the table step by step up to third normal form and use the join to check that nothing was lost. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Normalisierung', 'Normalform', '1. Normalform', '2. Normalform', '3. Normalform', 'Redundanz', 'Anomalie', 'Änderungsanomalie', 'Einfügeanomalie', 'Löschanomalie', 'funktionale Abhängigkeit', 'Verbund', 'Join', 'Datenbankentwurf', 'Datenbank'],
+              ['normalisation', 'normalization', 'normal form', '1NF', '2NF', '3NF', 'redundancy', 'anomaly', 'update anomaly', 'insertion anomaly', 'deletion anomaly', 'functional dependency', 'join', 'database design', 'database'],
+            ),
+          },
         ]),
       ],
     }),
@@ -884,7 +926,22 @@ export const informatik: Subject = {
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
-          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+          {
+            id: 'transposition',
+            status: 'ready',
+            slug: L('transposition-skytale', 'transposition-scytale'),
+            title: L('Transposition: die Skytale', 'Transposition: the scytale'),
+            summary: L(
+              'Text um einen Stab wickeln, Spalten nach einem Schlüsselwort vertauschen, mit dem Gartenzaun schreiben, Geheimtexte knacken und sehen, warum die Buchstabenhäufigkeit gleich bleibt. Mit Aufgaben.',
+              'Wrap text around a stick, rearrange columns by a keyword, write a rail fence, break ciphertexts and see why the letter frequencies stay the same. With tasks.',
+            ),
+            grades: [5, 11],
+            kmk: [],
+            keywords: L(
+              ['Transposition', 'Skytale', 'Spaltentransposition', 'Gartenzaun', 'Rail Fence', 'Verschlüsselung', 'Schlüsselwort', 'Klartext', 'Geheimtext', 'Buchstabenhäufigkeit', 'Substitution', 'Kryptologie', 'Geheimschrift', 'Anagramm'],
+              ['transposition', 'scytale', 'columnar transposition', 'rail fence', 'cipher', 'encryption', 'keyword', 'plaintext', 'ciphertext', 'letter frequency', 'substitution', 'cryptology', 'secret writing', 'anagram'],
+            ),
+          },
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md

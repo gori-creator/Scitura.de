@@ -83,7 +83,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 2",
           title: L("Grundlagen der Datenmodellierung und relationaler Datenbanksysteme (ca. 10 Std.)", "Fundamentals of data modelling and relational database systems (approx. 10 h)"),
           summary: L("Datenbestände objektorientiert modellieren, in Tabellenschemata überführen, einfache SQL-Abfragen.", "Modelling data collections in an object-oriented way, converting them to table schemas, simple SQL queries."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell"],
         },
         {
           code: "Inf9 3",
@@ -107,7 +107,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
         },
         {
           code: "Inf10 2",
@@ -150,7 +150,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 3",
           title: L("Kommunikation in Netzwerken, Internet (ca. 10 Std.)", "Communication in networks, the internet (approx. 10 h)"),
           summary: L("Aufbau des Internets (Client, Server, Router; MAC- und IP-Adresse, DNS, Port), Schichtenmodell, Client-Server-Zusammenspiel, Chancen und Risiken; bei spät beginnender Informatik ca. 9 Std., ohne eigenen Client.", "Structure of the internet (client, server, router; MAC and IP address, DNS, port), layer model, client-server interplay, opportunities and risks; for late-starting computer science about 9 h, without implementing a client."),
-          simulations: ["internet-weg", "routing", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "Inf11 4",

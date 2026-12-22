@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT3",
           title: L("Daten überall", "Data everywhere"),
           summary: L("Codierungen im Alltag (KFZ-Kennzeichen, Eiercode), Bit und Byte, Zahlen als Bitfolge, Daten und Information, Pixelbilder und RGB, Auflösung, schützenswerte Daten, einfache Verschlüsselung (Skytale, Caesar) und Brute-Force-Angriff, Schutz eigener Daten. Ansatz im Entwurf: 14 Stunden.", "Codes in daily life (number plates, egg codes), bit and byte, numbers as bit strings, data and information, pixel images and RGB, resolution, data worth protecting, simple encryption (scytale, Caesar) and brute-force attack, protecting own data. Approach in the draft: 14 hours."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition"],
         },
         {
           code: "LT4",
@@ -117,7 +117,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ID.1",
               title: L("Modellierung und Datenbanken (Kontext Die Welt im Modell)", "Modelling and databases (context The world in a model)"),
               summary: L("Daten und Beziehungen in mehreren Tabellen ablegen, Primär- und Fremdschlüssel, neue Informationen aus vernetzten Daten gewinnen, Grenzen der Modellierung.", "Storing data and relations in several tables, primary and foreign keys, gaining new information from linked data, limits of modelling."),
-              simulations: ["sql-abfragen"],
+              simulations: ["sql-abfragen", "er-modell"],
             },
             {
               code: "ID.2",
@@ -156,7 +156,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "schichtenmodell"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "GF4",

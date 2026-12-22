@@ -121,7 +121,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.2",
               title: L("Grundlagen der klassischen Kryptologie", "Foundations of classical cryptology"),
               summary: L("Klartext, Geheimtext, Schlüssel; Transposition (z. B. Skytale) und Substitution (Cäsar, Vigenère); Prinzip von Kerckhoffs.", "Plaintext, ciphertext, key; transposition (for example scytale) and substitution (Caesar, Vigenère); Kerckhoffs’s principle."),
-              simulations: ["caesar"],
+              simulations: ["transposition", "caesar"],
             },
             {
               code: "8.1.3",
@@ -204,11 +204,13 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.2",
               title: L("Datenbankentwurf (Datenmodellierung)", "Database design (data modelling)"),
               summary: L("Objekte, Klassen und Attribute, binäre Beziehungen mit Kardinalitäten, ER- oder UML-Diagramm.", "Objects, classes and attributes, binary relations with cardinalities, ER or UML diagram."),
+              simulations: ["er-modell"],
             },
             {
               code: "9.1.3",
               title: L("Relationales Schema", "Relational schema"),
               summary: L("Konzeptuelles in relationales Schema überführen, Primär- und Fremdschlüssel, Redundanz und Aufspaltung in Tabellen.", "Converting a conceptual schema to a relational schema, primary and foreign keys, redundancy and splitting into tables."),
+              simulations: ["er-modell", "normalisierung"],
             },
             {
               code: "9.1.4",
@@ -328,7 +330,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E4",
           title: L("Klassische kryptographische Verfahren (5 Std.)", "Classical cryptographic methods (5 h)"),
           summary: L("Grundbegriffe der Chiffrierung, historische Transpositions- und Substitutionsverfahren, Kerckhoffs, One-Time-Pad und Angriffsarten.", "Basic concepts of encryption, historical transposition and substitution ciphers, Kerckhoffs, one-time pad and types of attack."),
-          simulations: ["caesar"],
+          simulations: ["transposition", "caesar"],
         },
         {
           code: "E5",
