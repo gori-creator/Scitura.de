@@ -491,7 +491,21 @@ export const informatik: Subject = {
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
-          planned('asymmetrische-verschluesselung', L('Asymmetrische Verschlüsselung: das Schlüsselpaar', 'Asymmetric encryption: the key pair'), [9, 13]),
+          {
+            id: 'asymmetrische-verschluesselung',
+            status: 'ready',
+            slug: L('asymmetrische-verschluesselung', 'asymmetric-encryption'),
+            title: L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'),
+            summary: L(
+              'Alice, Bob und Eve: den Schlüsselaustausch verfolgen, mit offenen Schlössern verschlüsseln, digital unterschreiben, gefälschte Schlüssel erkennen und mit kleinen Zahlen selbst rechnen. Mit Aufgaben.',
+              'Alice, Bob and Eve: follow the key exchange, encrypt with open padlocks, sign digitally, detect fake keys and calculate with small numbers yourself. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['asymmetrisch', 'symmetrisch', 'Verschlüsselung', 'Schlüsselpaar', 'öffentlicher Schlüssel', 'privater Schlüssel', 'Schlüsselaustausch', 'digitale Signatur', 'Zertifikat', 'Man-in-the-Middle', 'RSA', 'Alice und Bob', 'Kryptologie', 'modulo', 'Primzahlen'],
+              ['asymmetric', 'symmetric', 'encryption', 'key pair', 'public key', 'private key', 'key exchange', 'digital signature', 'certificate', 'man in the middle', 'RSA', 'Alice and Bob', 'cryptology', 'modulo', 'prime numbers'],
+            ),
+          },
         ]),
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md

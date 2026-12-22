@@ -1,5 +1,69 @@
 # Bilder-Wunschliste
 
+## Runde 30 · Informatik: Bilder für `asymmetrische-verschluesselung` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–29 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r30-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `netzwerkkabel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 2 | `treffen-schluessel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 3 | `offene-schloesser.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 4 | `kiste-mit-schloss.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 5 | `briefkasten.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 6 | `schluesselbund-gross.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 7 | `siegelstempel.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 8 | `klingelschild.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | mittel | offen |
+| 9 | `ausweiskarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+| 10 | `wanduhr.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | mittel | offen |
+| 11 | `chipkarte.webp` | 512 × 384 | transparent | asymmetrische-verschluesselung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schlüsselaustausch über die Leitung | ca. 230 × 140 / ca. 330 × 80 | Netzwerkkabel mit Stecker | Die „Leitung“ ist etwas Echtes: Daten laufen durch fremde Geräte. |
+| 2 | Schlüsselaustausch beim Treffen | ca. 230 × 140 / ca. 330 × 80 | Tisch mit zwei Tassen und einem Schlüssel | Ein Treffen löst das Problem, ist aber im Internet nicht möglich. |
+| 3 | Schloss-Prinzip, Ablauf; Üben | ca. 230 × 140 / ca. 330 × 50 bis 140 | drei offene Vorhängeschlösser | Trägt den Grundgedanken: Offene Schlösser darf jeder haben. |
+| 4 | Üben (Aufgabe 2) | ca. 200 × 156 / ca. 280 × 140 | Kiste mit Vorhängeschloss | Der Geheimtext als verschlossene Kiste. |
+| 5 | Schloss-Prinzip, Ausprobieren; Üben | ca. 210 × 160 / ca. 330 × 70 | Briefkasten mit Schlitz und Schloss | Zweites Alltagsbild: Alle dürfen einwerfen, eine Person leert. |
+| 6 | Schlüssel zählen; Üben | ca. 190 × 110 / ca. 330 × 170 | Ring mit vielen gleichen Schlüsseln | 190 Schlüssel werden vorstellbar. |
+| 7 | Digitale Signatur; Üben | ca. 230 × 190 / nur Üben | Siegelstempel und Siegel auf Papier | Das Schloss passt nicht zur Unterschrift, das Siegel schon. |
+| 8 | Wem gehört der Schlüssel? ohne Prüfung | ca. 230 × 140 / ca. 330 × 80 | Klingeltafel mit Namensschildern | Ein Schild kann jeder beschriften: Der Name beweist nichts. |
+| 9 | Wem gehört der Schlüssel? mit Zertifikat; Üben | ca. 230 × 140 / ca. 330 × 80 | Ausweiskarte mit Prüfzeichen | Ein Zertifikat ist wie ein Ausweis für Schlüssel. |
+| 10 | Kleine Zahlen, Rechnen; Üben | ca. 210 × 100 / nur Üben | runde Uhr mit zwei Zeigern | Rechnen mit Resten kennt jeder von der Uhr. |
+| 11 | Kleine Zahlen, Angriff auf n; Üben | ca. 200 × 120 / nur Üben | Karte mit goldenem Chip | Private Schlüssel stecken in Karten, die man täglich benutzt. |
+
+### Prompts
+
+1. > A single blue network cable with a transparent plug, loosely curved, the plug in front, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+2. > A small round wooden café table top with two coffee cups facing each other and one old metal key lying exactly between them, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+3. > Three identical brass padlocks with open shackles standing side by side, no key visible, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+4. > A small sturdy wooden chest with metal corners, closed with one brass padlock in front, no key visible, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+5. > A plain blue metal wall letterbox with a slot at the top, a half inserted cream envelope and a small round cylinder lock in the door, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+6. > A very large steel key ring crowded with about forty small similar modern keys spread like a fan, lying flat, seen from above, centred and filling about 90 % of the image height, landscape format 4 : 3
+7. > A brass seal stamp with a turned wooden handle standing next to a folded cream letter with a round red wax seal showing a plain star pattern, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A brushed metal doorbell panel with four round push buttons and four blank white name plates, one name plate slightly crooked and stuck over another one, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+9. > A generic plastic identity card with a simple grey head-and-shoulders silhouette icon instead of a photo, blank grey lines instead of text and a shiny violet hologram check mark, not resembling any real document, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > A round wall clock with a white face, twelve plain dark hour marks without numerals, hands showing three o’clock, seen from the front, centred and filling about 90 % of the image height, landscape format 4 : 3
+11. > A blank light blue plastic smart card with a golden contact chip and no writing at all, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `asymmetrische-verschluesselung` | an open brass padlock and one single glowing key side by side on a dark table, a small locked wooden chest behind them, several more identical open padlocks in the blurred background | offen |
+
 ## Runde 29 · Informatik: Bilder für `caesar` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–28 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r29-<lauf>`.

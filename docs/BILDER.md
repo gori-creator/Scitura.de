@@ -4521,6 +4521,24 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
 
+### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
+
+Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Ablage `src/assets/sims/asymmetrische-verschluesselung/`. Elf Fotos, noch nicht geliefert (Runde 30 Nr. 1–11); Titelbild Runde 30 Nr. 12, bis dahin `thumb.svg`. Personen, Schlüssel, Schlösser, Kisten, Uhr und Rechnungen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 30.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `kabel` | `src/assets/sims/asymmetrische-verschluesselung/netzwerkkabel.webp` | 512 × 384 | Schlüsselaustausch über die Leitung | Netzwerkkabel mit Stecker |
+| `treffen` | `src/assets/sims/asymmetrische-verschluesselung/treffen-schluessel.webp` | 512 × 384 | Schlüsselaustausch beim Treffen | Tisch mit zwei Tassen und einem Schlüssel |
+| `schloesser` | `src/assets/sims/asymmetrische-verschluesselung/offene-schloesser.webp` | 512 × 384 | Schloss-Prinzip, Ablauf; Üben | drei offene Vorhängeschlösser |
+| `paket` | `src/assets/sims/asymmetrische-verschluesselung/kiste-mit-schloss.webp` | 512 × 384 | Üben (Aufgabe 2) | Kiste mit Vorhängeschloss |
+| `briefkasten` | `src/assets/sims/asymmetrische-verschluesselung/briefkasten.webp` | 512 × 384 | Schloss-Prinzip, Ausprobieren; Üben | Briefkasten mit Schlitz und Schloss |
+| `bund` | `src/assets/sims/asymmetrische-verschluesselung/schluesselbund-gross.webp` | 512 × 384 | Schlüssel zählen; Üben | Ring mit vielen gleichen Schlüsseln |
+| `siegel` | `src/assets/sims/asymmetrische-verschluesselung/siegelstempel.webp` | 512 × 384 | Digitale Signatur; Üben | Siegelstempel und Siegel auf Papier |
+| `klingel` | `src/assets/sims/asymmetrische-verschluesselung/klingelschild.webp` | 512 × 384 | Wem gehört der Schlüssel? ohne Prüfung | Klingeltafel mit Namensschildern |
+| `ausweis` | `src/assets/sims/asymmetrische-verschluesselung/ausweiskarte.webp` | 512 × 384 | Wem gehört der Schlüssel? mit Zertifikat; Üben | Ausweiskarte mit Prüfzeichen |
+| `uhr` | `src/assets/sims/asymmetrische-verschluesselung/wanduhr.webp` | 512 × 384 | Kleine Zahlen, Rechnen; Üben | runde Uhr mit zwei Zeigern |
+| `chip` | `src/assets/sims/asymmetrische-verschluesselung/chipkarte.webp` | 512 × 384 | Kleine Zahlen, Angriff auf n; Üben | Karte mit goldenem Chip |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
