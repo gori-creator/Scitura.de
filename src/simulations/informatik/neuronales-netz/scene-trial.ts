@@ -19,6 +19,10 @@ export function trialName(v: Tv, vary: Vary, i: number): string {
   if (vary === 'kind') return q === 'relu' ? 'ReLU' : q === 'tanh' ? 'tanh' : 'Sigmoid';
   return v.tr(vary === 'n1' ? (q === 1 ? 'vOne' : 'vNeurons') : vary === 'rate' ? 'vRate' : 'vSeed', { n: v.fmt.num(q as number, 2) });
 }
+
+/** Fehler auf drei Stellen; ein sehr kleiner Fehler ist nicht null, sondern „unter 0,001“. */
+export const errorText = (v: Tv, e: number): string => (e > 0 && e < 0.001 ? v.tr('vTiny', { n: v.fmt.num(0.001, 3) }) : v.fmt.num(e, 3));
+
 export function trialMessage(v: Tv, s: TrialState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const c = s.courses[s.selected];
@@ -26,7 +30,7 @@ export function trialMessage(v: Tv, s: TrialState): Message {
   const net = trainTo(c, TRIAL_EPOCHS);
   const n = s.set.train.length;
   const k = hits(net, s.set.train);
-  return { text: v.tr('vNow', { s: trialName(v, s.vary, s.selected), k, n, m: hits(net, s.set.test), t: s.set.test.length, e: v.fmt.num(c.train[TRIAL_EPOCHS]!, 3) }), tone: k >= n * 0.95 ? 'ok' : 'no' };
+  return { text: v.tr('vNow', { s: trialName(v, s.vary, s.selected), k, n, m: hits(net, s.set.test), t: s.set.test.length, e: errorText(v, c.train[TRIAL_EPOCHS]!) }), tone: k >= n * 0.95 ? 'ok' : 'no' };
 }
 
 export function drawTrial(v: View, r: Rect, s: TrialState): void {
