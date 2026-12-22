@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **237 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **233 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (151)
+## Informatik (147)
 
 ### Baden-Württemberg · Gymnasium (15)
 
@@ -328,7 +328,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | LF2 | Leistungsfach: Datenstrukturen | Zweidimensionale Arrays, verkettete Listen und Binärbäume implementieren, Graphen und Bäume als Spezialfall, ADT Set, Stack und Queue mit Operationen implementieren, Datenstrukturen für Anwendungsfälle (Straßennetz, Klammerausdrücke), Graphalgorithmus mit Bibliothek. |
 | 11/12 | LF6 | Leistungsfach: Rekursion | Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem). |
 
-### Bayern · Gymnasium (12)
+### Bayern · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -342,7 +342,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Inf12 2 | Listen (ca. 21 Std.) | Einfach verkettete Listen modellieren und implementieren (Einfügen, Löschen), Sequenzdiagramme, flexible Verwendung der Liste. |
 | 12 | Inf12 5 | Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.) | Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.). |
 | 12 | Inf12 6 | Informationssicherheit (ca. 6 Std.) | Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen. |
-| 13 | Inf13 3 | Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.) | Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
 ### Berlin · Gymnasium (4)
@@ -389,7 +388,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11/12 | S3.1 | Intelligente Suchverfahren (Themenfeld 3, Wahlmodul) | Teile und herrsche, Iteration, Suchraum als Graph, Tiefen- und Breitensuche, Backtracking, Heuristiken, Greedy-Algorithmen (Dijkstra, Prim, Kruskal), Datenstrukturen Liste und Baum, Rekursion und Endrekursion, O-Notation; erhöhtes Niveau: A*-Algorithmus, Grenzen der Berechenbarkeit, Zeitkomplexität. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
-### Hessen · Gymnasium (14)
+### Hessen · Gymnasium (13)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -405,7 +404,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | Q2.4 | Q2 Datenschutz und Datensicherheit | Recht auf informationelle Selbstbestimmung, Datenschutzprinzipien und -gesetze, Vertraulichkeit, Integrität und Verfügbarkeit, Zutritts-, Zugangs- und Zugriffskontrolle, Sicherheit bei der Internetnutzung. |
 | 13 | Q3.1 | Q3 Formale Sprachen und Grammatiken | Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie. |
 | 13 | Q3.3 | Q3 Kellerautomat | Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem. |
-| 13 | Q3.4 | Q3 Turingmaschine | Aufbau, Zustandsdiagramm, Überführungsfunktion, Simulation von Turingmaschinen; erhöhtes Niveau: Turing-Berechenbarkeit, Churchsche These, Entscheidbarkeit, Halteproblem. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
 ### Mecklenburg-Vorpommern · Gymnasium (13)
@@ -448,18 +446,17 @@ Alle Lernbereiche haben eine Simulation.
 | 11 | EF4 | Einführungsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten und Grenzen von KI-Systemen, Datensicherheit (Vertraulichkeit, Integrität, Verfügbarkeit) an Fallbeispielen. |
 | 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (6)
+### Rheinland-Pfalz · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 9/10 | IMG.1 | Informatik, Mensch und Gesellschaft › Verantwortungsvoller Umgang mit Informatiksystemen | Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck. |
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
 | 9/10 | ID.3 | Information und Daten › Daten, Codierung und maschinelles Lernen | Codierungen beschreiben und verwenden, Daten interpretieren, Einfluss der Daten auf Verfahren des maschinellen Lernens. |
-| 11–13 | LF5 | Leistungsfach: Grenzen algorithmisch arbeitender Systeme | Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen. |
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (26)
+### Saarland · Gymnasium (25)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -487,7 +484,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12 | H5 | Komplexitätstheorie (nur LK, 5 %) | Problemgröße und Laufzeit, best-, average- und worst-case, O-Notation, Klassen P und NP, P-NP-Problem. |
 | 12 | H6 | Kryptologie im 2. Halbjahr (LK 15 %) | Klassische Verfahren, Diffie-Hellman mit Man-in-the-middle, RSA mit euklidischem Algorithmus, digitale Signatur und hybride Verfahren. |
 | 13 | H7 | Kryptologie (GK 20 %, im LK in Halbjahr 2) | Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels). |
-| 13 | H9 | Berechenbarkeit und ihre Grenzen (nur LK, 10 %) | Turingmaschine, Turingmaschinenprogramme, busy-beaver-Funktion, Halteproblem, universelle Maschine. |
 | 13 | H10 | Graphentheorie (nur LK, 10 %) | Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem. |
 
 ### Sachsen · Gymnasium (11)

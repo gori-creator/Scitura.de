@@ -1,5 +1,77 @@
 # Bilder-Wunschliste
 
+## Runde 101 · Informatik: Bilder für `turingmaschine` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r101-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Band, Kopf, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen zu jeder Beispielmaschine einen Gegenstand. Steckbrief: `docs/informatik/steckbriefe/turingmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zaehlwerk.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 2 | `kippschalter.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 3 | `sockenpaare.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 4 | `murmeln.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 5 | `dominosteine.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 6 | `durchschlagblock.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 7 | `muenzstapel.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 8 | `bausteintuerme.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 9 | `handspiegel.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 10 | `metronom.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 11 | `papierstreifen.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 12 | `bleistift-radierer.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 13 | `biber.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 14 | `biberdamm.webp` | 512 × 384 | transparent | turingmaschine | hoch | offen |
+| 15 | `werkzeugkasten.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 16 | `stoppuhr.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+| 17 | `lupe.webp` | 512 × 384 | transparent | turingmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Maschine laufen lassen und Beispiele verstehen (Beispiel „inc“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zählwerk mit Ziffernrädern | Binär plus 1: weiterzählen |
+| 2 | Maschine laufen lassen und Beispiele verstehen (Beispiel „flip“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Drei Kippschalter, unterschiedlich gestellt | Bits umdrehen |
+| 3 | Maschine laufen lassen und Beispiele verstehen (Beispiel „even“), Vergleichen | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Socken zu Paaren sortiert, eine übrig | gerade oder ungerade |
+| 4 | Maschine laufen lassen und Beispiele verstehen (Beispiel „add“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei Häufchen Murmeln | unär addieren |
+| 5 | Maschine laufen lassen und Beispiele verstehen (Beispiel „double“), Vergleichen | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei gleiche Dominosteine | verdoppeln |
+| 6 | Maschine laufen lassen und Beispiele verstehen (Beispiel „copy“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Durchschreibblock mit Durchschlag und Stift | Wort kopieren |
+| 7 | Maschine laufen lassen und Beispiele verstehen (Beispiel „anbn“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Zwei gleich hohe Münzstapel | aⁿbⁿ: gleich viele |
+| 8 | Maschine laufen lassen und Beispiele verstehen (Beispiel „abc“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Drei gleich hohe Türme aus Holzwürfeln | aⁿbⁿcⁿ: dreimal gleich viele |
+| 9 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pal“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Handspiegel | Palindrom: vorwärts wie rückwärts |
+| 10 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pendel“) | ca. 215 × 150 / ca. 130 × 110 | gezeichnet: Metronom mit ausgeschwenktem Pendel | hin und her ohne Ende |
+| 11 | Laufen lassen bei eigener Maschine | ca. 215 × 150 / – | gezeichnet: Rolle Papierstreifen, in Felder geteilt | das Band als Gegenstand |
+| 12 | Beispiele verstehen, neben dem Band-Zeit-Bild | ca. 120 × 95 / – | gezeichnet: Bleistift und Radiergummi | lesen, löschen, schreiben |
+| 13 | Busy Beaver mit 2 und 3 Zuständen | ca. 85 × 140 / – | gezeichnet: Biber, ganze Figur | Busy Beaver |
+| 14 | Busy Beaver mit 4 Zuständen | ca. 85 × 140 / – | gezeichnet: Biberdamm aus Ästen mit etwas Wasser | Busy Beaver mit 4 Zuständen |
+| 15 | Eigene Maschine; Üben (Größe der Tabelle) | ca. 320 × 170 / – | gezeichnet: Offener Werkzeugkasten | eigene Maschine bauen |
+| 16 | Üben (Schrittgrenze deuten) | ca. 200 × 160 / – | gezeichnet: Stoppuhr | Schrittgrenze |
+| 17 | Üben (Zustände und Schritte) | ca. 200 × 160 / – | gezeichnet: Lupe | genau hinsehen, Üben |
+
+### Prompts
+
+1. > A small mechanical tally counter with rotating number wheels, chrome and black, seen from the front at a slightly raised angle, the wheels blurred so no digit is readable
+2. > Three metal toggle switches side by side on a small grey panel, the outer two up and the middle one down, seen from the front at a raised angle
+3. > Three neatly matched pairs of colourful knitted socks and one single sock lying beside them, seen from above
+4. > Two small separate groups of glass marbles, three blue ones on the left and two orange ones on the right, seen from a raised angle
+5. > Two identical ivory domino tiles standing side by side with black dots, seen from the front at a slightly raised angle
+6. > A carbon copy pad with the top sheet lifted to show the copy underneath, unreadable wavy pencil scribbles, a pencil beside it, seen from a raised angle
+7. > Two stacks of coins of exactly equal height standing side by side, one silver coloured and one copper coloured, blank coin faces without any symbols, seen from the front
+8. > Three towers of exactly three wooden cubes each, one blue, one purple and one green tower, plain cubes without letters, seen from the front at a slightly raised angle
+9. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky
+10. > A classic wooden pyramid metronome with its pendulum swung to one side, seen from the front, no scale numbers
+11. > A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle
+12. > A yellow sharpened pencil and a pink eraser lying next to each other, seen from above at a slight angle
+13. > A real European beaver sitting upright on its hind legs holding a small twig, full body, natural wildlife photograph
+14. > A small beaver dam made of gnawed branches and mud with a little water behind it, cut out as a compact block, seen from a slightly raised angle
+15. > An open red metal toolbox with a few tidy hand tools, seen from the front at a raised angle
+16. > A silver analogue stopwatch with blank dial without numbers, seen from the front
+17. > A magnifying glass with black handle lying at an angle, seen from above
+
 ## Runde 37 · Informatik: Bilder für `neuronales-netz` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–36 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r37-<lauf>`.
