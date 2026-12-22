@@ -69,3 +69,10 @@ Alles mitgeliefert; nichts wird gespeichert oder gesendet.
 ## Bilder
 
 Runde 110 in `docs/BILDER-WUNSCHLISTE.md`; vorhandene Fotos aus anderen Simulationen übernommen.
+
+## Stand der Umsetzung (22.12.2026)
+
+- Neun Alltagsszenen (Regenschirm, Tür, Alarmanlage, Achterbahn, Fußgängerampel, Nachtisch, Fahrradlicht, Aufzug, Spülmaschine).
+- Schrittweises Vereinfachen ersetzt `xor` nur zwischen einfachen Teilen (Variable oder verneinte Variable); verschachtelt würde der Ausdruck unlesbar lang. Die Wahrheitstafel bleibt bei jedem Schritt gleich (Test).
+- Mit ausgeblendetem Ergebnis (`_hide=1`) entfallen auch die Begründung zur Szene und der Hinweis zur Bedingung, weil beide die Lösung verraten.
+- Fachlicher Entwurf: die Zuordnung zu den Länder-Lehrplänen folgt dem Anhang des Informatik-Plans.
