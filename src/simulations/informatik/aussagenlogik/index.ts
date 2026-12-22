@@ -1,7 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import { fill, StepPlayer, STEP_SPEEDS, termText } from '../../../sim-core/info';
 import type { View } from './common';
-import { checkBlocks, clampVars, decodeBlocks, decodeSelection, decodeTableBits, encodeBlocks, encodeSelection, judgeSelection, MAX_BLOCKS, minimize } from './kv';
+import { checkBlocks, clampVars, decodeBlocks, decodeSelection, decodeTableBits, encodeBlocks, encodeSelection, judgeSelection, MAX_BLOCKS } from './kv';
 import { checkFill, cycle, decodeFill, encodeFill, MAX_EXPR, type Bit } from './model';
 import { MAX_COND, showValue, truthy } from './cond';
 import { PRESETS } from './presets';
@@ -341,9 +341,10 @@ export default defineSimulation({
       }
       if (m === 'kv') {
         const s = kvView();
-        const best = minimize(s.table);
         const own = checkBlocks(s.blocks, s.table);
-        return set(s.blocks.length || s.solution ? `${blocksFormula(s)}. ${kvMessage(tv, s).text}` : kvMessage(tv, s).text, own.minimal ? blocksFormula({ ...s, solution: false }) : blocksFormula({ ...s, solution: false, blocks: best }));
+        // Die kürzeste Formel steht erst da, wenn sie gefunden oder gezeigt ist
+        const formula = s.solution ? blocksFormula(s) : own.minimal ? blocksFormula({ ...s, solution: false }) : null;
+        return set(s.blocks.length || (s.solution && !s.hidden) ? `${blocksFormula(s)}. ${kvMessage(tv, s).text}` : kvMessage(tv, s).text, s.hidden && s.solution ? blocksFormula({ ...s, hidden: false }) : formula);
       }
       set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null);
     }

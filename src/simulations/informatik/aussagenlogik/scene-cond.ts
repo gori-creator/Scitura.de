@@ -90,7 +90,7 @@ function steppers(v: View, x: number, y: number, w: number, s: CondView): number
 }
 
 function stepList(v: View, r: Rect, s: CondView, run: CondRun): void {
-  const rowH = 36;
+  const rowH = Math.max(36, Math.min(46, r.h / Math.max(1, run.steps.length)));
   const k = Math.min(s.k, run.steps.length);
   const room = Math.max(1, Math.floor(r.h / rowH));
   const from = Math.max(0, Math.min(k - room, run.steps.length - room));
@@ -153,7 +153,8 @@ export function drawCond(v: View, r: Rect, s: CondView): void {
   let ry = y;
   if (wide) {
     // links unten Hinweis und Bild, rechts die Auswertung
-    y += paragraph(v, s.scene.note[v.lang], x, y, lw, { size: 13, color: v.th.muted, maxLines: 5 }) + 8;
+    // Der Hinweis zur Szene nennt oft die Auflösung; verdeckt entfällt er
+    if (!s.hidden) y += paragraph(v, s.scene.note[v.lang], x, y, lw, { size: 13, color: v.th.muted, maxLines: 5 }) + 8;
     tileIfRoom(v, { x, y, w: lw, h: bottom - y }, s.scene.image, '', 190);
     rx = x + lw + 14;
     rw = full - lw - 14;
@@ -170,11 +171,11 @@ export function drawCond(v: View, r: Rect, s: CondView): void {
   const result = done ? resultSentence(v, s, data.run) : '';
   const resH = result ? (wide ? 64 : 74) : 0;
   const noteH = wide ? 0 : 56;
-  const listH = Math.max(36, Math.min(data.run.steps.length * 36, bottom - ry - resH - noteH));
+  const listH = Math.max(36, Math.min(data.run.steps.length * (wide ? 46 : 36), bottom - ry - resH - noteH));
   stepList(v, { x: rx, y: ry, w: rw, h: listH }, s, data.run);
   ry += listH + 6;
   if (result) ry += banner(v, rx, ry, rw, result, data.run.result === null ? 'warn' : truthy(data.run.result) ? 'ok' : 'no', 90) + 8;
   if (wide) return;
-  if (bottom - ry > 30) ry += paragraph(v, s.scene.note[v.lang], rx, ry, rw, { size: 12.5, color: v.th.muted, maxLines: Math.min(4, Math.floor((bottom - ry) / 17)) }) + 6;
+  if (!s.hidden && bottom - ry > 30) ry += paragraph(v, s.scene.note[v.lang], rx, ry, rw, { size: 12.5, color: v.th.muted, maxLines: Math.min(4, Math.floor((bottom - ry) / 17)) }) + 6;
   tileIfRoom(v, { x, y: ry, w: full, h: bottom - ry }, s.scene.image, '', 150);
 }

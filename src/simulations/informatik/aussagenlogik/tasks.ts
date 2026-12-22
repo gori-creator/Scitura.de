@@ -106,16 +106,51 @@ const assignText = (scene: CondScene, values: readonly number[]): string[] => sc
 
 const BASIC_CONDS = COND_SCENES.filter((s) => s.id === 'bahn' || s.id === 'heizung' || s.id === 'schleife');
 
+/**
+ * Satzteil in zwei Stellungen: nach „Wenn“ (Verb am Ende) und nach „dann“
+ * (Verb vorn). Im Englischen ist beides gleich.
+ */
+export interface Clause {
+  sub: Txt;
+  main: Txt;
+}
+const clause = (subDe: string, mainDe: string, en: string): Clause => ({ sub: txt(subDe, en), main: txt(mainDe, en) });
+
 /** Sätze „wenn p, dann q“ mit Verneinungen für die Aufgaben zur Umkehrung. */
-export const IMPLICATIONS: readonly { p: Txt; q: Txt; np: Txt; nq: Txt }[] = [
-  { p: txt('es regnet', 'it rains'), q: txt('die Straße ist nass', 'the street is wet'), np: txt('es regnet nicht', 'it does not rain'), nq: txt('die Straße ist nicht nass', 'the street is not wet') },
-  { p: txt('eine Zahl durch 4 teilbar ist', 'a number is divisible by 4'), q: txt('sie gerade ist', 'it is even'), np: txt('eine Zahl nicht durch 4 teilbar ist', 'a number is not divisible by 4'), nq: txt('sie nicht gerade ist', 'it is not even') },
-  { p: txt('ein Tier ein Hund ist', 'an animal is a dog'), q: txt('es ein Säugetier ist', 'it is a mammal'), np: txt('ein Tier kein Hund ist', 'an animal is not a dog'), nq: txt('es kein Säugetier ist', 'it is not a mammal') },
-  { p: txt('der Strom ausfällt', 'the power fails'), q: txt('die Lampe dunkel ist', 'the lamp is dark'), np: txt('der Strom nicht ausfällt', 'the power does not fail'), nq: txt('die Lampe nicht dunkel ist', 'the lamp is not dark') },
-  { p: txt('ein Viereck ein Quadrat ist', 'a quadrilateral is a square'), q: txt('es vier gleich lange Seiten hat', 'it has four equal sides'), np: txt('ein Viereck kein Quadrat ist', 'a quadrilateral is not a square'), nq: txt('es nicht vier gleich lange Seiten hat', 'it does not have four equal sides') },
+export const IMPLICATIONS: readonly { p: Clause; q: Clause; np: Clause; nq: Clause }[] = [
+  {
+    p: clause('es regnet', 'regnet es', 'it rains'),
+    q: clause('die Straße nass ist', 'ist die Straße nass', 'the street is wet'),
+    np: clause('es nicht regnet', 'regnet es nicht', 'it does not rain'),
+    nq: clause('die Straße nicht nass ist', 'ist die Straße nicht nass', 'the street is not wet'),
+  },
+  {
+    p: clause('die Zahl durch 4 teilbar ist', 'ist die Zahl durch 4 teilbar', 'the number is divisible by 4'),
+    q: clause('die Zahl gerade ist', 'ist die Zahl gerade', 'the number is even'),
+    np: clause('die Zahl nicht durch 4 teilbar ist', 'ist die Zahl nicht durch 4 teilbar', 'the number is not divisible by 4'),
+    nq: clause('die Zahl nicht gerade ist', 'ist die Zahl nicht gerade', 'the number is not even'),
+  },
+  {
+    p: clause('das Tier ein Hund ist', 'ist das Tier ein Hund', 'the animal is a dog'),
+    q: clause('das Tier ein Säugetier ist', 'ist das Tier ein Säugetier', 'the animal is a mammal'),
+    np: clause('das Tier kein Hund ist', 'ist das Tier kein Hund', 'the animal is not a dog'),
+    nq: clause('das Tier kein Säugetier ist', 'ist das Tier kein Säugetier', 'the animal is not a mammal'),
+  },
+  {
+    p: clause('der Strom ausfällt', 'fällt der Strom aus', 'the power fails'),
+    q: clause('die Lampe dunkel ist', 'ist die Lampe dunkel', 'the lamp is dark'),
+    np: clause('der Strom nicht ausfällt', 'fällt der Strom nicht aus', 'the power does not fail'),
+    nq: clause('die Lampe nicht dunkel ist', 'ist die Lampe nicht dunkel', 'the lamp is not dark'),
+  },
+  {
+    p: clause('das Viereck ein Quadrat ist', 'ist das Viereck ein Quadrat', 'the quadrilateral is a square'),
+    q: clause('das Viereck vier gleich lange Seiten hat', 'hat das Viereck vier gleich lange Seiten', 'the quadrilateral has four equal sides'),
+    np: clause('das Viereck kein Quadrat ist', 'ist das Viereck kein Quadrat', 'the quadrilateral is not a square'),
+    nq: clause('das Viereck nicht vier gleich lange Seiten hat', 'hat das Viereck nicht vier gleich lange Seiten', 'the quadrilateral does not have four equal sides'),
+  },
 ];
 
-const whenThen = (p: Txt, q: Txt): Txt => txt(`Wenn ${p.de}, dann gilt: ${q.de}.`, `If ${p.en}, then ${q.en}.`);
+const whenThen = (p: Clause, q: Clause): Txt => txt(`Wenn ${p.sub.de}, dann ${q.main.de}.`, `If ${p.sub.en}, then ${q.main.en}.`);
 
 /** Kleinste Lösung als Text, z. B. „(¬A ∧ B) ∨ C“. */
 export const minimalText = (table: readonly Bit[]): string => termsText(minimize(table));
@@ -294,7 +329,7 @@ const MAKERS: ((rand: Rand) => Body)[] = [
         rows: table.map((v, r) => [...Object.values(assignment(['A', 'B', 'C'], r)).map(zeroOne), zeroOne(v)]),
       },
       ...choice([sym(node), ...wrong.map(sym)], rand),
-      solution: txt(`X ist ${format(node)}. Prüfe die Zeilen mit 1: disjunktive Normalform ${termsText(minimize(table))} in kurzer Form.`, `X is ${format(node)}. Check the rows with 1: in short form ${termsText(minimize(table))}.`),
+      solution: txt(`Richtig ist ${format(node)}: Dieser Ausdruck ist genau in den Zeilen wahr, in denen in der Spalte X eine 1 steht.`, `The answer is ${format(node)}: this expression is true exactly in the rows where column X holds a 1.`),
       image: 'steckbrett',
     };
   },

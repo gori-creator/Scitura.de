@@ -4,7 +4,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { dnf, kvBlocks, kvLayout, minimize, termsText, termText } from '../../../sim-core/info';
-import { banner, card, fitSize, heading, paragraph, table, text, wrap, type Cell, type View } from './common';
+import { banner, card, fitSize, heading, keepTerms, paragraph, table, text, wrap, type Cell, type View } from './common';
 import { checkBlocks, judgeSelection, type BlockCheck, type Term } from './kv';
 import { assignment, VAR_NAMES, type Bit } from './model';
 import { tileIfRoom } from './tiles';
@@ -163,7 +163,7 @@ export function drawKvView(v: View, r: Rect, s: KvView): void {
     else {
       // Lange Normalformen: so viele Terme wie passen, der Rest wird gezählt
       let shown = full_dnf.length;
-      const make = (k: number) => (k === full_dnf.length ? dnfText : `X = ${termsText(full_dnf.slice(0, k))} ∨ … ${v.tr('moreTerms', { k: full_dnf.length - k })}`);
+      const make = (k: number) => keepTerms(k === full_dnf.length ? dnfText : `X = ${termsText(full_dnf.slice(0, k))} ∨ … ${v.tr('moreTerms', { k: full_dnf.length - k })}`);
       while (shown > 1 && wrap(v, make(shown), tw, 13, 700, true).length > dnfLines) shown--;
       y += paragraph(v, make(shown), tx, y, tw, { size: 13, weight: 700, mono: true, maxLines: dnfLines + 1 }) + 6;
     }
@@ -171,9 +171,9 @@ export function drawKvView(v: View, r: Rect, s: KvView): void {
     y += 19;
     if (blocks.length) {
       y += blockList(v, tx, y, tw, s, Math.max(30, end - y - 90)) + 4;
-      y += paragraph(v, blocksFormula(s), tx, y, tw, { size: 13.5, weight: 700, mono: true, maxLines: 3 }) + 6;
+      y += paragraph(v, keepTerms(blocksFormula(s)), tx, y, tw, { size: 13.5, weight: 700, mono: true, maxLines: 3 }) + 6;
     } else y += paragraph(v, v.tr('noBlocks'), tx, y, tw, { size: 13, color: v.th.muted, maxLines: 2 }) + 6;
-    y += banner(v, tx, y, tw, msg.text, msg.tone, Math.max(40, end - y)) + 6;
+    if (!s.hidden) y += banner(v, tx, y, tw, msg.text, msg.tone, Math.max(40, end - y)) + 6;
     return y;
   };
 
@@ -181,7 +181,7 @@ export function drawKvView(v: View, r: Rect, s: KvView): void {
     let y = c.y + 8;
     const ttw = s.n === 4 ? 186 : 160;
     heading(v, v.tr('tableHead'), x, y);
-    const th = truthTable(v, { x, y: y + 20, w: ttw, h: bottom - y - 58 }, s, 0, rows, 30);
+    const th = truthTable(v, { x, y: y + 20, w: ttw, h: bottom - y - 58 }, s, 0, rows, 40);
     paragraph(v, v.tr('tapX'), x, y + 24 + th, ttw, { size: 12, color: v.th.muted, maxLines: 2 });
     const mx = x + ttw + 16;
     const mapW = Math.min(340, (full - ttw - 16) * 0.56);
@@ -200,11 +200,11 @@ export function drawKvView(v: View, r: Rect, s: KvView): void {
   y += m.h + 8;
   // Tafel unten: bei 16 Zeilen in zwei Hälften
   const half = s.n === 4 ? 8 : s.n === 3 ? 4 : 2;
-  const th = (half + 1) * (s.n === 4 ? 21 : 26);
-  const end = bottom - th - 8;
-  texts(x, y, full, end, s.n === 4 ? 2 : 3);
-  const ty = bottom - th;
+  const least = (half + 1) * (s.n === 4 ? 21 : 26);
+  const ty = texts(x, y, full, bottom - least - 8, s.n === 4 ? 2 : 3) + 2;
   const tw = (full - 8) / 2;
-  truthTable(v, { x, y: ty, w: tw, h: th }, s, 0, half, 26);
-  truthTable(v, { x: x + tw + 8, y: ty, w: tw, h: th }, s, half, half, 26);
+  const h = Math.max(least, Math.min(bottom - ty, (half + 1) * 32));
+  const th = truthTable(v, { x, y: ty, w: tw, h }, s, 0, half, 32);
+  truthTable(v, { x: x + tw + 8, y: ty, w: tw, h }, s, half, half, 32);
+  tileIfRoom(v, { x, y: ty + th + 8, w: full, h: bottom - ty - th - 8 }, 'presse', '', 130);
 }

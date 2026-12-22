@@ -117,7 +117,7 @@ export function drawExpr(v: View, r: Rect, s: ExprView): void {
   const wide = c.w >= 600 && !v.compact;
   if (wide) {
     const tw = Math.min(Math.round(full * 0.68), spec.head.length * 72);
-    table(v, { x, y, w: tw, h: bottom - y }, spec, 30, 72);
+    table(v, { x, y, w: tw, h: bottom - y }, spec, 44, 72);
     const lx = x + tw + 18;
     const lw = full - tw - 18;
     let ly = y;

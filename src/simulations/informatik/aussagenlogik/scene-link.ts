@@ -109,7 +109,8 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
   const ops = OP_IDS.map((op) => ({ id: `op-${op}`, label: OP_WORD[op][v.lang], active: s.op === op }));
   const unary = s.op === 'nicht';
   const rule = ruleText(s.scene, s.op)[v.lang];
-  const fit = s.op === s.scene.op ? v.tr('fits', { why: s.scene.why[v.lang] }) : v.tr('fitsNot', { op: OP_WORD[s.scene.op][v.lang], why: s.scene.why[v.lang] });
+  // Die Begründung zur Szene verrät das Ergebnis und entfällt, solange es verdeckt ist
+  const fit = s.hidden ? '' : s.op === s.scene.op ? v.tr('fits', { why: s.scene.why[v.lang] }) : v.tr('fitsNot', { op: OP_WORD[s.scene.op][v.lang], why: s.scene.why[v.lang] });
   const bottom = c.y + c.h - 8;
   if (wide) {
     let y = c.y + 8;
@@ -126,7 +127,7 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
     ly += banner(v, x, ly, lw, resultText(v, s), s.hidden ? 'plain' : linkValue(s) ? 'ok' : 'no', 80) + 8;
     tileIfRoom(v, { x, y: ly, w: lw, h: bottom - ly }, s.scene.image, s.scene.title[v.lang], 240);
     let ry = y;
-    ry += truthRows(v, { x: rx, y: ry, w: rw, h: 190 }, s, 36) + 10;
+    ry += truthRows(v, { x: rx, y: ry, w: rw, h: 240 }, s, 46) + 14;
     if (!s.hidden) ry += paragraph(v, linkNote(v, s), rx, ry, rw, { size: 13.5, weight: 600, maxLines: 5 }) + 8;
     paragraph(v, fit, rx, ry, rw, { size: 13, color: v.th.muted, maxLines: Math.floor((bottom - ry) / 18) });
     return;

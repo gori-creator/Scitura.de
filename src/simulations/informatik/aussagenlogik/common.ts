@@ -59,6 +59,9 @@ export function fitSize(v: View, s: string, width: number, size: number, weight 
   return size;
 }
 
+/** Klammerausdrücke zusammenhalten: Umbruch dann nur zwischen den Klammern. */
+export const keepTerms = (s: string): string => s.replace(/\(([^()]*)\)/g, (m) => m.replace(/ /g, '\u00a0'));
+
 /** Text an Wortgrenzen umbrechen. */
 export function wrap(v: View, s: string, width: number, size = 13, weight = 400, mono = false): string[] {
   const lines: string[] = [];
@@ -130,7 +133,7 @@ export interface Button {
 export function chip(v: View, r: Rect, b: Button, size = 13): void {
   const accent = v.th.series[0]!;
   box(v, r, b.active ? { color: accent, fill: v.th.dark ? 0.28 : 0.14, line: 2 } : {});
-  const s = fitSize(v, b.label, r.w - 8, size, 600);
+  const s = fitSize(v, b.label, r.w - 14, size, 600);
   text(v, b.label, r.x + r.w / 2, r.y + r.h / 2, { size: s, weight: 600, align: 'center', base: 'middle', color: b.disabled ? v.th.muted : v.th.text });
   if (!b.disabled) v.hit(b.id, r, b.aria ?? (b.active ? `${b.label} ✓` : b.label));
 }
@@ -216,6 +219,8 @@ export function table(v: View, r: Rect, t: TableSpec, maxRow = 36, maxCol = 110)
     const s = fitSize(v, h, cw - 4, size, 700, true);
     text(v, h, xs[i]! + cw / 2, r.y + rh / 2, { size: s, weight: 700, mono: true, align: 'center', base: 'middle' });
   });
+  // Eine gemeinsame Schriftgröße, damit „wahr“ und „falsch“ gleich groß stehen
+  const body = Math.min(size, ...t.rows.flatMap((row) => row.map((c, i) => fitSize(v, c.text, weights[i]! * unit - 7, size, 700, true))));
   t.rows.forEach((row, j) => {
     const y = r.y + rh * (j + 1);
     if (t.current === j) {
@@ -234,7 +239,7 @@ export function table(v: View, r: Rect, t: TableSpec, maxRow = 36, maxCol = 110)
       }
       const mark = c.mark === 'ok' ? ' ✓' : c.mark === 'no' ? ' ✗' : '';
       const full = mark && cw > 40 ? c.text + mark : c.text;
-      const s = fitSize(v, full, cw - 4, size, i >= t.split ? 700 : 400, true);
+      const s = full === c.text ? body : fitSize(v, full, cw - 4, body, 700, true);
       text(v, full, rr.x + rr.w / 2, y + rh / 2 + 0.5, { size: s, weight: i >= t.split ? 700 : 400, mono: true, align: 'center', base: 'middle', color: c.text === '?' ? v.th.muted : v.th.text });
       if (c.hit) v.hit(c.hit, rr, c.aria ?? c.text);
     });

@@ -3,7 +3,7 @@
  * auf Gleichheit prüfen oder einen Ausdruck schrittweise vereinfachen.
  */
 import { type Rect } from '../../../sim-core';
-import { banner, box, buttonRow, card, fitSize, heading, paragraph, table, text, wrap, type Cell, type View } from './common';
+import { banner, box, buttonRow, card, fitSize, heading, measure, paragraph, table, text, wrap, type Cell, type View } from './common';
 import { assignment, differences, format, parse, tableOf, variables, type Node, type ParseError } from './model';
 import { COMPARISONS, derive, RULE_IDS, type Derivation, type RuleId } from './rules';
 import { parseMessage } from './scene-table';
@@ -67,7 +67,7 @@ export function drawCompare(v: View, r: Rect, s: CompareView): void {
     const s2 = `${name} = ${format(node)}`;
     const size = fitSize(v, s2, tw - 70, 17, 700, true);
     text(v, s2, x, y + 17, { size, weight: 700, mono: true });
-    if (wide) text(v, label, x + tw - 4, y + 17, { size: 12, color: v.th.muted, align: 'right' });
+    if (wide) text(v, label, x + measure(v, s2, size, 700, true) + 12, y + 17, { size: 12, color: v.th.muted });
     y += 24;
   }
   y += 4;
@@ -81,7 +81,7 @@ export function drawCompare(v: View, r: Rect, s: CompareView): void {
   const verdict = verdictText(v, sides);
   const why = s.kind === 'regel' ? v.tr(`why_${s.rule}`) : v.tr('whyOwn');
   if (wide) {
-    table(v, { x, y, w: tw, h: bottom - y }, spec, 34, 70);
+    table(v, { x, y, w: tw, h: bottom - y }, spec, 50, 70);
     const lx = x + tw + 16;
     const lw = full - tw - 16;
     let ly = y - 52;
@@ -173,7 +173,7 @@ export function drawSteps(v: View, r: Rect, s: StepsView): void {
     let ty = c.y + 8;
     heading(v, v.tr('sameTable'), tx, ty);
     ty += 22;
-    ty += table(v, { x: tx, y: ty, w: tw, h: bottom - ty }, spec, 28, 60) + 10;
+    ty += table(v, { x: tx, y: ty, w: tw, h: bottom - ty }, spec, 42, 60) + 10;
     tileIfRoom(v, { x: tx, y: ty, w: tw, h: bottom - ty }, 'waage', '', 190);
     return;
   }
