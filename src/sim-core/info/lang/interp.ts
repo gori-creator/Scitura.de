@@ -54,7 +54,7 @@ export type TraceEvent =
   /** Eigener Befehl wird aufgerufen (vor dem Körper). */
   | { k: 'call'; line: number; name: string; args: Value[]; depth: number }
   /** Rückkehr aus einem eigenen Befehl. */
-  | { k: 'return'; line: number; name: string; value: Value; depth: number; callLine: number }
+  | { k: 'return'; line: number; name: string; value: Value; depth: number; callLine: number; /** Zeile, in der der Befehl endete. */ from: number }
   /** Eingebauter Befehl ausgeführt. */
   | { k: 'builtin'; line: number; name: string; args: Value[]; result: Value }
   | { k: 'print'; line: number; text: string }
@@ -482,8 +482,9 @@ export class Interpreter {
       }
       const depth = this.depth;
       this.frames.pop();
+      const from = this.line;
       this.line = line;
-      this.emit({ k: 'return', line: this.lastLine(d), name: d.name, value: result, depth, callLine: line });
+      this.emit({ k: 'return', line: this.lastLine(d), name: d.name, value: result, depth, callLine: line, from });
       return result;
     }
     if (isBuiltin(fn)) {
