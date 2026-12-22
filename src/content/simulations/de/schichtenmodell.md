@@ -52,7 +52,7 @@ Bevor TCP Daten schickt, baut es eine Verbindung auf: **SYN**, **SYN-ACK**, **AC
 
 Kommt die Bestätigung nicht, wiederholt der Sender nach einer Wartezeit das älteste unbestätigte Paket. [Daten 2 geht verloren](?mode=tcp&np=4&vl=d2.1)
 
-Im Beispiel kommt Paket 3 und 4 vor Paket 2 an. Sie warten beim Empfänger im **Puffer**, denn die Anwendung bekommt die Daten **in Reihenfolge**. Der Server antwortet dreimal mit ACK 2.
+Im Beispiel kommen Paket 3 und 4 vor Paket 2 an. Sie warten beim Empfänger im **Puffer**, denn die Anwendung bekommt die Daten **in Reihenfolge**. Der Server antwortet dreimal mit ACK 2.
 
 **TCP verhindert keinen Verlust.** Es bemerkt ihn und gleicht ihn durch Wiederholen aus. Auch eine Bestätigung kann verloren gehen. Weil jede Bestätigung alles davor mit bestätigt, reicht oft die nächste. [Bestätigung geht verloren](?mode=tcp&np=3&vl=a2.1)
 
