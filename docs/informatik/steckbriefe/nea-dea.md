@@ -62,7 +62,7 @@ Grundniveau: aktive Zustände nach einem Wort; welches Wort wird akzeptiert; Zah
 
 - „Gleichzeitig“ ist eine Sprechweise: Ein NEA ist ein mathematisches Modell, keine Maschine, die sich vervielfältigt.
 - Der DEA der Powerset Construction ist nicht immer der kleinste.
-- Höchstens 5 NEA-Zustände und Wörter bis 8 Zeichen, damit alles sichtbar bleibt.
+- Höchstens 5 NEA-Zustände und Wörter bis 8 Zeichen, damit alles sichtbar bleibt. Ein DEA mit mehr als 6 Zuständen wird als Raster von Mengen gezeigt statt als Diagramm.
 
 ## Datenschutz und Daten
 
@@ -70,4 +70,4 @@ Alle Automaten sind erfunden; der eigene NEA steht nur im Link.
 
 ## Bilder
 
-Runde 106 in `docs/BILDER-WUNSCHLISTE.md`. Zustandsdiagramme, Bäume, Tabellen, Bänder und Zahlen bleiben gezeichnet; Fotos sind Kacheln mit Alltagsbezug (Labyrinth, Weggabelung, Suchhunde, Schlüsselbund, Zahlenschloss, Tastatur …).
+Runde 106 in `docs/BILDER-WUNSCHLISTE.md`. Zustandsdiagramme, Bäume, Tabellen, Bänder und Zahlen bleiben gezeichnet; Fotos sind Kacheln mit Alltagsbezug (Labyrinth, Weggabelung, Suchhunde, Schlüsselbund, Zahlenschloss …).
