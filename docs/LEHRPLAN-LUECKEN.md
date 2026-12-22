@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **224 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **218 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (138)
+## Informatik (132)
 
 ### Baden-Württemberg · Gymnasium (13)
 
@@ -400,7 +400,7 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.3 | Q3 Kellerautomat | Aufbau und Funktion des deterministischen Kellerautomaten, Zustandsdiagramm, Überführungsfunktion, Klammerausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Kellerautomat, kontextfreie Sprachen, Berechenbarkeit, Entscheidbarkeit, Halteproblem. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (13)
+### Mecklenburg-Vorpommern · Gymnasium (11)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -411,14 +411,12 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.3 | Suchmaschinen verstehen (ca. 8 Std.) | Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen. |
 | 9 | 9.1 | Sensorwerte erfassen und auswerten (ca. 10 Std.) | Mikrocontroller blockbasiert programmieren, Messwerte, Datentyp Liste, Funktionen, EVAS-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung). |
 | 9 | 9.2 | Publikationen und Präsentationen gestalten (ca. 10 Std.) | Formatvorlagen, Verzeichnisse, Quellen, Trennung von Inhalt und Design; vorwiegend Anwendungskompetenz. |
-| 10 | 10.1 | Sprachen und Sprachkonzepte (ca. 8 Std.) | Natürliche und künstliche Sprachen vergleichen (Alphabet, Grammatik, Syntax, Semantik), Hilfssysteme zur Darstellung von Sprache, Sachverhalte in einer logischen Programmiersprache darstellen. |
 | 11/12 | Q1.2 | Relationale Datenbanksysteme (ca. 30/50 Std.) › Datenbanken entwickeln | Anforderungen an Datenbanken, ER-Modell, Überführung ins relationale Modell, Schlüssel, Datentypen; im Leistungskurs Normalisierung. |
 | 11/12 | Q3.1 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Entwicklung von Software | Konzepte der Objektorientierung, Vorgehensmodell, Qualitätskriterien (Robustheit, Wiederverwendbarkeit, Korrektheit, Effizienz). |
 | 11/12 | Q3.2 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Modellierung | Klassen, Attribute, Methoden, Konstruktoren, Datenkapselung, Klassen- und Sequenzdiagramme. |
 | 11/12 | Q3.3 | Objektorientierte Softwareentwicklung (ca. 32/54 Std.) › Objektorientierte Programmierung | Klassen implementieren, Objekte erzeugen und verwalten (Listen), grafische Oberflächen anbinden; im Leistungskurs Polymorphie. |
-| 11/12 | Q6.2 | Konzepte der theoretischen Informatik (ca. 14/30 Std.) › Formale Sprachen und Grammatiken (nur Leistungskurs) | Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat. |
 
-### Niedersachsen · Gymnasium (5)
+### Niedersachsen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -426,7 +424,6 @@ Alle Lernbereiche haben eine Simulation.
 | 12/13 | LF1.2 | Algorithmen und Datenstrukturen › Klassen und Objekte | Algorithmen mit gegebenen und eigenen Klassen und Objekten. Nur eA: Klassen und Beziehungen (Assoziation, Vererbung) entwerfen und als Klassendiagramm darstellen. |
 | 12/13 | LF2.2 | Informationen und Daten › Datenschutz | Chancen und Risiken der automatisierten Datenanalyse. |
 | 12/13 | LF2.3 | Informationen und Daten › Codierung und Übertragung von Daten | Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code). |
-| 12/13 | LF3.2 | Automaten und Sprachen › Formale Sprachen | Nur eA: Eigenschaften formaler Sprachen, Grammatiken (regulär, kontextfrei) entwerfen, von Grammatiken erzeugte Sprachen, Zusammenhang regulärer Grammatiken und endlicher Automaten. |
 
 ### Nordrhein-Westfalen · Gymnasium (7)
 
@@ -450,7 +447,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (24)
+### Saarland · Gymnasium (22)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -470,16 +467,14 @@ Alle Lernbereiche haben eine Simulation.
 | 9 | 9.1.2 | Information und Daten: Datenbankentwurf und -abfragen (ca. 55 %) › Datenbankentwurf (Datenmodellierung) | Objekte, Klassen und Attribute, binäre Beziehungen mit Kardinalitäten, ER- oder UML-Diagramm. |
 | 9 | 9.1.3 | Information und Daten: Datenbankentwurf und -abfragen (ca. 55 %) › Relationales Schema | Konzeptuelles in relationales Schema überführen, Primär- und Fremdschlüssel, Redundanz und Aufspaltung in Tabellen. |
 | 9 | 9.2.2 | Künstliche Intelligenz: Maschinelles Lernen am Beispiel von Entscheidungsbäumen (ca. 45 %) › Chancen und Risiken | Beispiele aus dem Alltag (z. B. Empfehlungsdienste, autonomes Fahren) und ethische Leitlinien für maschinelles Lernen. |
-| 10 | 10.2.1 | Algorithmen und Programmierung: Informatisches Problemlösen (ca. 25 %) › Problemverständnis, Lösungsentwicklung, Aufwand und Bewertung | Abstrakte Darstellung von Probleminstanzen, optimale Lösung, Brute-Force-Ansatz, Heuristik (z. B. Greedy), Aufwandsvergleich; Beispiele wie Handlungsreisender, kürzeste Wege, Rucksack, Behälter- und Aufgabenplanung. |
 | 10 | 10.3.1 | Künstliche Intelligenz: Sprachmodelle (ca. 25 %) › Sprachmodelle: n-Gramm-Analyse und Textgenerierung | Regelbasierte Systeme und n-Gramm-Modelle, n-Gramm-Wahrscheinlichkeiten aus Textkörpern, Auswahl des Folgewortes mit Sampling-Strategien, Halluzination, Vergleich mit modernen LLMs. |
 | 12 | H1 | Objektorientierte Modellierung/Programmierung (GK 25 %, LK 15 %) | Message-Passing-Modell, Klassen, Objekte, Konstruktoren, Methoden, UML; im Leistungskurs zusätzlich Vererbung und Polymorphie. |
 | 12 | H4 | Dynamische Datenstrukturen: lineare Listen und binäre Bäume (GK 15 %, LK 10 %) | Binäre Bäume und Suchbäume mit Suchen, Einfügen, Löschen und Baumdurchläufen; im LK zusätzlich lineare Listen, Stack, Queue und strukturelle Induktion. |
-| 12 | H5 | Komplexitätstheorie (nur LK, 5 %) | Problemgröße und Laufzeit, best-, average- und worst-case, O-Notation, Klassen P und NP, P-NP-Problem. |
 | 12 | H6 | Kryptologie im 2. Halbjahr (LK 15 %) | Klassische Verfahren, Diffie-Hellman mit Man-in-the-middle, RSA mit euklidischem Algorithmus, digitale Signatur und hybride Verfahren. |
 | 13 | H7 | Kryptologie (GK 20 %, im LK in Halbjahr 2) | Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels). |
 | 13 | H10 | Graphentheorie (nur LK, 10 %) | Graphen und ihre Darstellung (Mengen, Adjazenzliste und -matrix), Breiten- und Tiefensuche, Spannbäume, Dijkstra, Hamilton-Kreis und Traveling-Salesman-Problem. |
 
-### Sachsen · Gymnasium (11)
+### Sachsen · Gymnasium (10)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -487,7 +482,6 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.2 | Lernbereich 2: Vernetzte Systeme (10 Ustd.) | Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen. |
 | 9 | 9.2 | Lernbereich 2: Künstliche Intelligenz (5 Ustd.) | Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren. |
 | 9 | 9.W | Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen | Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme. |
-| 10 | 10.2 | Lernbereich 2: Sprachen (8 Ustd.) | Reguläre Sprachen, Syntax und Semantik, reguläre Ausdrücke; Strukturierung von Text- und Hypertextsystemen. |
 | 10 | 10.W | Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik | Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren. |
 | 11/12 | GK8 | Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.) | KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung. |
 | 11/12 | LK4 | Leistungskurs LB 4: Programmierparadigmen (25 Ustd.) | Programmierparadigmen und Klassifizierung von Programmiersprachen, objektorientierte Begriffe und Problemlösung. |

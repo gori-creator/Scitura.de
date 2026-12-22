@@ -118,13 +118,13 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD1",
           title: L("Algorithmen und Datenstrukturen: Algorithmen beschreiben und beurteilen", "Algorithms and data structures: describing and judging algorithms"),
           summary: L("Algorithmusbegriff, Kontrollstrukturen und Variablen interpretieren, Standardalgorithmen (Suchen und Sortieren mit Laufzeitklassen O(n), O(log n), O(n²), O(n·log n), Backtracking, TSP, minimaler Spannbaum, Dijkstra), Korrektheit, Effizienz, Grenzen der Algorithmisierung, Laufzeitklassen und O-Notation, Einfluss von Algorithmen auf Entscheidungen.", "Concept of algorithm, interpreting control structures and variables, standard algorithms (searching and sorting with running-time classes O(n), O(log n), O(n²), O(n·log n), backtracking, TSP, minimum spanning tree, Dijkstra), correctness, efficiency, limits of algorithmisation, running-time classes and big-O, influence of algorithms on decisions."),
-          simulations: ["sortieren", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit"],
         },
         {
           code: "AD2",
           title: L("Algorithmen und Datenstrukturen: Algorithmen entwerfen und implementieren", "Algorithms and data structures: designing and implementing algorithms"),
           summary: L("Pseudocode, Kontrollstrukturen, Felder, Modularisierung, Rekursion und Überführen iterativer in rekursive Algorithmen, zufallsgesteuerte Lösungen, Strategien Greedy und Teile-und-herrsche, Nebenläufigkeit und Semaphoren, einfache künstliche neuronale Netze (Multi-Layer-Perzeptron, Training und Validierung), überwachtes, unüberwachtes und verstärkendes Lernen.", "Pseudocode, control structures, arrays, modularisation, recursion and converting iterative to recursive algorithms, randomised solutions, strategies greedy and divide and conquer, concurrency and semaphores, simple artificial neural networks (multi-layer perceptron, training and validation), supervised, unsupervised and reinforcement learning."),
-          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion"],
+          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion", "merge-sort", "quicksort"],
         },
         {
           code: "AD3",

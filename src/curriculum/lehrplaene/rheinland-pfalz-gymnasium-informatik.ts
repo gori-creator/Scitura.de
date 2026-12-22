@@ -162,7 +162,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren", "pseudocode-werkstatt", "suchen", "turingmaschine"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "laufzeit", "turingmaschine"],
         },
         {
           code: "GF5",
@@ -180,7 +180,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "turingmaschine"],
+          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
         },
         {
           code: "LF2",
@@ -198,13 +198,13 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Algorithmen und Datenstrukturen", "Advanced course: algorithms and data structures"),
           summary: L("Algorithmusbegriff, Basiskonzepte und Kontrollstrukturen (auch Rekursion), Datenstrukturen, Entwurfsstrategien, Standardalgorithmen, Korrektheit und Effizienz.", "Concept of algorithm, basic concepts and control structures (also recursion), data structures, design strategies, standard algorithms, correctness and efficiency."),
-          simulations: ["sortieren", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit"],
         },
         {
           code: "LF5",
           title: L("Leistungsfach: Grenzen algorithmisch arbeitender Systeme", "Advanced course: limits of algorithmic systems"),
           summary: L("Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen.", "Making the concept of algorithm precise (Turing machine, register machine, WHILE language, Church–Turing thesis), computability and decidability, non-computable functions, the halting problem, exponential effort (travelling salesman, knapsack), approximations."),
-          simulations: ["turingmaschine"],
+          simulations: ["laufzeit", "turingmaschine"],
         },
         {
           code: "LF6",

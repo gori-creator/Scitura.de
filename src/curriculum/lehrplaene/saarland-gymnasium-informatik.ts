@@ -270,6 +270,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.2.1",
               title: L("Problemverständnis, Lösungsentwicklung, Aufwand und Bewertung", "Understanding problems, developing solutions, effort and assessment"),
               summary: L("Abstrakte Darstellung von Probleminstanzen, optimale Lösung, Brute-Force-Ansatz, Heuristik (z. B. Greedy), Aufwandsvergleich; Beispiele wie Handlungsreisender, kürzeste Wege, Rucksack, Behälter- und Aufgabenplanung.", "Abstract representation of problem instances, optimal solution, brute-force approach, heuristics (for example greedy), comparing effort; examples such as travelling salesman, shortest paths, knapsack, bin packing and scheduling."),
+              simulations: ["laufzeit"],
             },
           ],
         },
@@ -357,7 +358,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H3",
           title: L("Suchen und Sortieren (GK 15 %, LK 10 %)", "Searching and sorting (GK 15 %, LK 10 %)"),
           summary: L("Sequenzielle und binäre Suche, Bubblesort, Selectionsort, Insertionsort und Laufzeit; im LK zusätzlich Mergesort und Quicksort.", "Sequential and binary search, bubble sort, selection sort, insertion sort and running time; in the advanced course additionally merge sort and quicksort."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen"],
         },
         {
           code: "H4",
@@ -368,6 +369,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H5",
           title: L("Komplexitätstheorie (nur LK, 5 %)", "Complexity theory (advanced course only, 5 %)"),
           summary: L("Problemgröße und Laufzeit, best-, average- und worst-case, O-Notation, Klassen P und NP, P-NP-Problem.", "Problem size and running time, best, average and worst case, big-O notation, classes P and NP, the P vs NP problem."),
+          simulations: ["laufzeit"],
         },
         {
           code: "H6",
@@ -390,7 +392,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H8",
           title: L("Formale Sprachen (15 %)", "Formal languages (15 %)"),
           summary: L("Endliche Automaten (deterministisch und nichtdeterministisch), Teilmengenkonstruktion, Grammatiken und Umwandlung; im LK auch Automaten mit Ausgabe und Chomsky-Hierarchie.", "Finite automata (deterministic and nondeterministic), subset construction, grammars and conversion; in the advanced course also automata with output and the Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea", "grammatiken"],
         },
         {
           code: "H9",

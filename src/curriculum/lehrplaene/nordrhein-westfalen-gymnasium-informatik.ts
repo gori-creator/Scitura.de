@@ -178,7 +178,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF2",
           title: L("Einführungsphase: Algorithmen", "Introductory phase: algorithms"),
           summary: L("Iterative Algorithmen mit Variablen, Kontrollstrukturen und Struktogrammen, Modularisierung durch Unterprogramme, Suchen und Sortieren, Testen mit Fehlermeldungen.", "Iterative algorithms with variables, control structures and structure diagrams, modularisation with subroutines, searching and sorting, testing with error messages."),
-          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen"],
         },
         {
           code: "EF3",
@@ -209,13 +209,13 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q2",
           title: L("Qualifikationsphase: Algorithmen", "Qualification phase: algorithms"),
           summary: L("Iterative und rekursive Algorithmen, Teilen und Herrschen (Leistungskurs auch Backtracking), Suchen und Sortieren iterativ und rekursiv, dynamische Datenstrukturen, Beurteilung nach Speicherbedarf und Zahl der Operationen.", "Iterative and recursive algorithms, divide and conquer (advanced course also backtracking), searching and sorting iteratively and recursively, dynamic data structures, assessment by memory use and number of operations."),
-          simulations: ["sortieren", "suchen", "rekursion"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "rekursion", "laufzeit"],
         },
         {
           code: "Q3",
           title: L("Qualifikationsphase: Formale Sprachen und Automaten", "Qualification phase: formal languages and automata"),
           summary: L("Deterministische und nichtdeterministische endliche Automaten, reguläre Grammatiken, Grenzen regulärer Sprachen, Syntax und Semantik, Datenbanksprache (Abfragen); im Leistungskurs zusätzlich Kellerautomaten, kontextfreie Grammatiken, reguläre Ausdrücke und Netzprotokolle nach dem Client-Server-Modell.", "Deterministic and nondeterministic finite automata, regular grammars, limits of regular languages, syntax and semantics, database language (queries); in the advanced course additionally pushdown automata, context-free grammars, regular expressions and network protocols in the client-server model."),
-          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea"],
+          simulations: ["endliche-automaten", "sql-abfragen", "nea-dea", "grammatiken"],
         },
         {
           code: "Q4",

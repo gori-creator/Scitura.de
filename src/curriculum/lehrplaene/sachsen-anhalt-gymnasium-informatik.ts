@@ -78,7 +78,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.1.2",
               title: L("Algorithmen in einer textbasierten Sprache, Sortieren und Verschlüsseln", "Algorithms in a text-based language, sorting and encrypting"),
               summary: L("Algorithmische Grundbausteine textbasiert umsetzen und grafisch darstellen; ein elementares Sortierverfahren und ein elementares Verschlüsselungsverfahren implementieren und testen; mögliche Vertiefung mit weiterem Sortier-, Verschlüsselungs- oder Suchverfahren.", "Implementing basic algorithmic building blocks in text and showing them graphically; implementing and testing an elementary sorting method and an elementary encryption method; possible extension with another sorting, encryption or search method."),
-              simulations: ["sortieren", "pseudocode-werkstatt", "suchen", "caesar"],
+              simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt", "suchen", "caesar"],
             },
           ],
         },
@@ -91,7 +91,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.2.1",
               title: L("Endliche Automaten und formale Sprachen", "Finite automata and formal languages"),
               summary: L("Automaten ohne Ausgabe entwerfen, akzeptierte Sprache darstellen, Grammatik, Syntaxdiagramme, Akzeptor implementieren, Grenzen automatisierter Systeme (z. B. Turing-Test).", "Designing automata without output, representing the accepted language, grammar, syntax diagrams, implementing an acceptor, limits of automated systems (for example the Turing test)."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "grammatiken"],
             },
             {
               code: "10.2.2",

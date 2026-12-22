@@ -100,7 +100,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("IMP Informatik: Algorithmen (textuelle Programmiersprache)", "IMP computer science: algorithms (text-based language)"),
           summary: L("Umstieg auf eine textuelle Programmiersprache: Datentypen, Zufallszahlen, Arrays mit Maximumsuche, Summe und Bubblesort, Unterprogramme mit Parametern, Testroutinen, syntaktische und semantische Fehler, Debugging, Dateien lesen und schreiben.", "Switching to a text-based language: data types, random numbers, arrays with maximum search, sum and bubble sort, subprograms with parameters, test routines, syntactic and semantic errors, debugging, reading and writing files."),
-          simulations: ["sortieren", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
         },
         {
           code: "9.3",
@@ -138,7 +138,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B9.2",
           title: L("Brückenkurs: Algorithmen (Klasse 9/10)", "Bridge course: algorithms (grades 9/10)"),
           summary: L("Textuelle Programmierung mit Variablen, Datentypen, Wahrheitstafeln für Bedingungen, Zufallszahlen, Unterprogrammen, Arrays und Bubblesort, Fehlerarten, Debugger, Dateien, Benutzereingaben und einfache grafische Oberfläche.", "Text-based programming with variables, data types, truth tables for conditions, random numbers, subprograms, arrays and bubble sort, kinds of errors, debugger, files, user input and a simple graphical interface."),
-          simulations: ["sortieren", "pseudocode-werkstatt"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "pseudocode-werkstatt"],
         },
       ],
     },
@@ -222,13 +222,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF5",
           title: L("Basisfach: Algorithmen auf Datenstrukturen", "Basic course: algorithms on data structures"),
           summary: L("Lineare und binäre Suche, Breiten- und Tiefensuche auf Bäumen, Bubblesort, Selectionsort und Insertionsort, ein rekursives Sortierverfahren (Mergesort oder Quicksort), Laufzeit in O-Notation und Stabilität, kürzeste Wege mit Dijkstra von Hand.", "Linear and binary search, breadth-first and depth-first search on trees, bubble, selection and insertion sort, a recursive sorting method (merge sort or quicksort), running time in big-O and stability, shortest paths with Dijkstra by hand."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "BF6",
           title: L("Basisfach: Rekursion", "Basic course: recursion"),
           summary: L("Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke).", "Recursive algorithms with base case and recursive step (towers of Hanoi, tree traversal), divide and conquer, implementation (factorial, Fibonacci, Koch snowflake)."),
-          simulations: ["rekursion"],
+          simulations: ["rekursion", "merge-sort", "quicksort"],
         },
         {
           code: "BF7",
@@ -280,7 +280,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "LF6",
@@ -304,7 +304,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Automaten und formale Sprachen", "Advanced course: automata and formal languages"),
           summary: L("Formale Sprachen, Syntax und Semantik, Syntaxdiagramme, Grammatiken (auch EBNF), Wortproblem und Ableitung, deterministische endliche Automaten, reguläre Grammatiken und Ausdrücke, Grenzen regulärer Sprachen, Kellerautomaten und kontextfreie Grammatiken, Chomsky-Hierarchie.", "Formal languages, syntax and semantics, syntax diagrams, grammars (also EBNF), word problem and derivation, deterministic finite automata, regular grammars and expressions, limits of regular languages, pushdown automata and context-free grammars, Chomsky hierarchy."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "LF10",

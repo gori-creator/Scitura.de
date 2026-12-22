@@ -157,7 +157,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q1.2",
           title: L("Q1 Such- und Sortieralgorithmen", "Q1 Search and sort algorithms"),
           summary: L("Lineare und binäre Suche, einfache Sortierverfahren mit quadratischer Laufzeit, Analyse und Bewertung der Laufzeit; erhöhtes Niveau: ein effizienter Sortieralgorithmus.", "Linear and binary search, simple sorting methods with quadratic running time, analysing and evaluating running time; advanced level: one efficient sorting algorithm."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit"],
         },
         {
           code: "Q1.3",
@@ -219,7 +219,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.2",
           title: L("Q3 Endliche Automaten", "Q3 Finite automata"),
           summary: L("Deterministischer endlicher Automat, Akzeptor, Transduktor (Mealy-Automat), Zustandsdiagramm, Übergangstabelle, reguläre Ausdrücke, Grenzen; erhöhtes Niveau: nichtdeterministischer Automat und Potenzmengenkonstruktion.", "Deterministic finite automaton, acceptor, transducer (Mealy machine), state diagram, transition table, regular expressions, limits; advanced level: nondeterministic automaton and powerset construction."),
-          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe", "nea-dea", "grammatiken"],
         },
         {
           code: "Q3.3",
@@ -236,7 +236,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q3.5",
           title: L("Q3 Registermaschine", "Q3 Register machine"),
           summary: L("Aufbau und Funktion, Befehlssatz mit Syntax und Semantik, einfache Registermaschinenprogramme (nah an Assembler), Klassifizierung von Problemen (polynomiale Laufzeit, asymptotische Laufzeit); erhöhtes Niveau: Registermaschinen-Berechenbarkeit.", "Structure and function, instruction set with syntax and semantics, simple register machine programs (close to assembler), classifying problems (polynomial running time, asymptotic running time); advanced level: register machine computability."),
-          simulations: ["von-neumann-rechner"],
+          simulations: ["von-neumann-rechner", "laufzeit"],
         },
         {
           code: "Q4.1",

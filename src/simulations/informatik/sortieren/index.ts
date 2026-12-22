@@ -1,9 +1,14 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, Tween, type Rect } from '../../../sim-core';
-import { StepPlayer, STEP_SPEEDS, type ArrayStyle } from '../../../sim-core/info';
+import { fill, StepPlayer, STEP_SPEEDS, type ArrayStyle } from '../../../sim-core/info';
 import { hasDuplicates, type View } from './common';
-import { drawCost, type CostState, type Curve } from './scene-cost';
+import { caseMessage, drawCases } from './scene-cases';
+import { CASES } from './cases';
+import { drawCost, kindKey, type CostState, type Curve } from './scene-cost';
+import { BIG_N, drawCurves, type CurvesState } from './scene-curves';
+import { drawProps, PROP_N, propsMessage, type PropsState } from './scene-props';
+import { CHOICES, isFive, isProp, measured, solveCell, solvedCells, TABLE, type Prop } from './props';
 import { drawQuiz } from './scene-quiz';
-import { drawRace, makeRacer, raceLength, seekRace, type RaceState, type Racer } from './scene-race';
+import { drawRace, makeRacer, raceLength, raceMoves, seekRace, type RaceState, type Racer } from './scene-race';
 import { drawSelf, selfMessage, selfState, type SelfState } from './scene-self';
 import { drawSteps, type StepsState } from './scene-steps';
 import { STRINGS } from './strings';
@@ -11,16 +16,23 @@ import { checkTask, makeTask, type SortTask } from './tasks';
 import { IMAGES } from './tiles';
 import {
   ALGO_NAME,
+  ANY_SHORT,
+  anyCost,
   costCurve,
   COST_KINDS,
   counterNames,
+  FIVE,
   isAlgo,
   isInputKind,
   isSorted,
   makeInput,
   minSwaps,
+  runAny,
   runSort,
   type Algo,
+  type AnyAlgo,
+  type FiveAlgo,
+  type PivotRule,
   type CostKind,
   type InputKind,
   type Metric,
@@ -30,12 +42,29 @@ import {
 
 const L = (de: string, en: string) => ({ de, en });
 
-type Mode = 'selbst' | 'schritt' | 'rennen' | 'aufwand' | 'ueben';
+type Mode = 'selbst' | 'schritt' | 'rennen' | 'kurven' | 'eigen' | 'fall' | 'aufwand' | 'ueben';
+
+/** Schalter im Wettlauf: Parameter-Schlüssel und Verfahren. */
+const RACERS = [
+  ['rb', 'bubble'],
+  ['rs', 'selection'],
+  ['ri', 'insertion'],
+  ['rm', 'merge'],
+  ['rq', 'quick'],
+] as const;
 
 /** Takte je Sekunde im Wettlauf = Tempo-Stufe mal dieser Faktor (ein Takt ist feiner als ein Schritt). */
 const RACE_RATE = 3;
 /** Dauer des gleitenden Tauschens in Millisekunden. */
 const SLIDE_MS = 320;
+
+const FIVE_OPTIONS = [
+  { value: 'bubblestop', label: L('Bubble Sort (mit Abbruch)', 'Bubble Sort (with early exit)') },
+  { value: 'selection', label: L('Selection Sort', 'Selection Sort') },
+  { value: 'insertion', label: L('Insertion Sort', 'Insertion Sort') },
+  { value: 'merge', label: L('Merge Sort', 'Merge Sort') },
+  { value: 'quick', label: L('Quicksort', 'Quicksort') },
+] as const;
 
 const INPUT_OPTIONS = [
   { value: 'random', label: L('Zufällig', 'Random') },
@@ -46,9 +75,10 @@ const INPUT_OPTIONS = [
 ] as const;
 
 /**
- * Sortierverfahren im Vergleich: selbst sortieren, Bubble Sort, Selection Sort
- * und Insertion Sort Schritt für Schritt mit Code-Zeile, Wettlauf mit
- * gemeinsamem Takt, Aufwand über n und Übungsaufgaben.
+ * Sortierverfahren im Vergleich: selbst sortieren, Wettlauf und Aufwand von
+ * Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort,
+ * Eigenschaften, passende Verfahren für Alltagsfälle und Übungsaufgaben. Die
+ * Einzelheiten jedes Verfahrens haben eigene Simulationen.
  */
 export default defineSimulation({
   id: 'sortieren',
@@ -65,7 +95,10 @@ export default defineSimulation({
         { value: 'selbst', label: L('Selbst sortieren', 'Sort it yourself') },
         { value: 'schritt', label: L('Verfahren Schritt für Schritt', 'Step by step') },
         { value: 'rennen', label: L('Wettlauf', 'Race') },
-        { value: 'aufwand', label: L('Aufwand messen', 'Measure the cost') },
+        { value: 'kurven', label: L('Aufwand: alle fünf', 'Cost: all five') },
+        { value: 'eigen', label: L('Eigenschaften im Vergleich', 'Properties compared') },
+        { value: 'fall', label: L('Welches Verfahren passt?', 'Which algorithm fits?') },
+        { value: 'aufwand', label: L('Aufwand: ein Verfahren', 'Cost: one algorithm') },
         { value: 'ueben', label: L('Üben', 'Practice') },
       ],
       default: 'schritt',
@@ -101,7 +134,7 @@ export default defineSimulation({
       max: 32,
       step: 1,
       default: 8,
-      visibleIf: (v) => v.mode === 'schritt' || v.mode === 'rennen' || v.mode === 'aufwand',
+      visibleIf: (v) => v.mode === 'schritt' || v.mode === 'rennen' || v.mode === 'kurven' || v.mode === 'aufwand',
     },
     {
       key: 'ns',
@@ -144,12 +177,75 @@ export default defineSimulation({
       help: L('Bei gleichen Werten: so sieht man, ob ihre Reihenfolge erhalten bleibt (stabil).', 'With equal values: shows whether their order is kept (stable).'),
       visibleIf: (v) => v.inp === 'duplicates' && (v.mode === 'selbst' || v.mode === 'schritt' || v.mode === 'rennen'),
     },
+    { key: 'rb', type: 'boolean', label: L('Bubble Sort', 'Bubble Sort'), default: true, visibleIf: (v) => v.mode === 'rennen' },
+    { key: 'rs', type: 'boolean', label: L('Selection Sort', 'Selection Sort'), default: true, visibleIf: (v) => v.mode === 'rennen' },
+    { key: 'ri', type: 'boolean', label: L('Insertion Sort', 'Insertion Sort'), default: true, visibleIf: (v) => v.mode === 'rennen' },
+    { key: 'rm', type: 'boolean', label: L('Merge Sort', 'Merge Sort'), default: true, visibleIf: (v) => v.mode === 'rennen' },
+    { key: 'rq', type: 'boolean', label: L('Quicksort', 'Quicksort'), default: true, visibleIf: (v) => v.mode === 'rennen' },
     {
       key: 'stop',
       type: 'boolean',
       label: L('Bubble Sort mit vorzeitigem Abbruch', 'Bubble Sort with early exit'),
       default: false,
-      visibleIf: (v) => v.mode === 'rennen',
+      visibleIf: (v) => v.mode === 'rennen' && v.rb === true,
+    },
+    {
+      key: 'av',
+      type: 'choice',
+      label: L('Hervorgehoben', 'Highlighted'),
+      options: FIVE_OPTIONS,
+      default: 'merge',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'kurven',
+    },
+    {
+      key: 'pv',
+      type: 'choice',
+      label: L('Pivot bei Quicksort', 'Pivot in Quicksort'),
+      options: [
+        { value: 'letztes', label: L('letztes Element', 'last element') },
+        { value: 'mitte', label: L('mittleres Element', 'middle element') },
+        { value: 'zufall', label: L('zufälliges Element', 'random element') },
+      ],
+      default: 'letztes',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'kurven' || (v.mode === 'rennen' && v.rq === true),
+    },
+    {
+      key: 'pa',
+      type: 'choice',
+      label: L('Verfahren', 'Algorithm'),
+      options: FIVE_OPTIONS,
+      default: 'merge',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'eigen',
+    },
+    {
+      key: 'pk',
+      type: 'choice',
+      label: L('Eigenschaft', 'Property'),
+      options: [
+        { value: 'best', label: L('günstigster Fall', 'best case') },
+        { value: 'avg', label: L('im Mittel', 'on average') },
+        { value: 'worst', label: L('ungünstigster Fall', 'worst case') },
+        { value: 'stable', label: L('stabil?', 'stable?') },
+        { value: 'memory', label: L('zusätzlicher Speicher', 'extra memory') },
+      ],
+      default: 'worst',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'eigen',
+    },
+    { key: 'eg', type: 'boolean', label: L('Erst selbst ausfüllen', 'Fill it in yourself first'), default: false, visibleIf: (v) => v.mode === 'eigen' },
+    { key: 'er', type: 'text', label: L('Stand der Tabelle', 'State of the table'), default: '', maxLength: 25, visibleIf: () => false },
+    { key: 'fn', type: 'number', label: L('Fall Nr.', 'Case no.'), min: 1, max: CASES.length, step: 1, default: 1, visibleIf: (v) => v.mode === 'fall' },
+    {
+      key: 'fw',
+      type: 'choice',
+      label: L('Dein Verfahren', 'Your algorithm'),
+      options: [{ value: 'keins', label: L('noch keins', 'none yet') }, ...FIVE_OPTIONS],
+      default: 'keins',
+      display: 'menu',
+      visibleIf: (v) => v.mode === 'fall',
     },
     {
       key: 'sp',
@@ -171,29 +267,29 @@ export default defineSimulation({
       label: L('Gezählt wird', 'What is counted'),
       options: [
         { value: 'comparisons', label: L('Vergleiche', 'Comparisons') },
-        { value: 'moves', label: L('Vertauschungen bzw. Verschiebungen', 'Swaps or shifts') },
+        { value: 'moves', label: L('Bewegungen', 'Moves') },
       ],
       default: 'comparisons',
-      visibleIf: (v) => v.mode === 'aufwand',
+      visibleIf: (v) => v.mode === 'aufwand' || v.mode === 'kurven',
     },
     {
       key: 'ca',
       type: 'choice',
-      label: L('Eingabe für die Vorhersage', 'Input for the prediction'),
+      label: L('Eingabe', 'Input'),
       options: [
-        { value: 'sorted', label: L('günstig: schon sortiert', 'best case: sorted') },
+        { value: 'sorted', label: L('schon sortiert', 'already sorted') },
         { value: 'random', label: L('zufällig (Mittel)', 'random (mean)') },
-        { value: 'reversed', label: L('ungünstig: umgekehrt', 'worst case: reversed') },
+        { value: 'reversed', label: L('umgekehrt sortiert', 'sorted in reverse') },
       ],
       default: 'reversed',
-      visibleIf: (v) => v.mode === 'aufwand',
+      visibleIf: (v) => v.mode === 'aufwand' || v.mode === 'kurven',
     },
     {
       key: 'vp',
       type: 'boolean',
       label: L('Erst schätzen, dann aufdecken', 'Guess first, then reveal'),
       default: false,
-      visibleIf: (v) => v.mode === 'aufwand',
+      visibleIf: (v) => v.mode === 'aufwand' || v.mode === 'kurven',
     },
     {
       key: 'pg',
@@ -202,7 +298,7 @@ export default defineSimulation({
       default: '',
       maxLength: 8,
       placeholder: L('eine Zahl', 'a number'),
-      visibleIf: (v) => v.mode === 'aufwand' && v.vp === true,
+      visibleIf: (v) => (v.mode === 'aufwand' || v.mode === 'kurven') && v.vp === true,
     },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
     { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 12, placeholder: L('Nummer oder Zahl', 'number'), visibleIf: (v) => v.mode === 'ueben' },
@@ -215,7 +311,9 @@ export default defineSimulation({
     { id: 'swap', label: L('Tauschen', 'Swap'), primary: true, visibleIf: (v) => v.mode === 'selbst' },
     { id: 'reset', label: L('Von vorn', 'Start over'), visibleIf: (v) => v.mode === 'selbst' },
     { id: 'shuffle', label: L('Neu mischen', 'Shuffle'), visibleIf: (v) => v.mode === 'selbst' },
-    { id: 'guess', label: L('Prüfen und aufdecken', 'Check and reveal'), primary: true, visibleIf: (v) => v.mode === 'aufwand' && v.vp === true },
+    { id: 'guess', label: L('Prüfen und aufdecken', 'Check and reveal'), primary: true, visibleIf: (v) => (v.mode === 'aufwand' || v.mode === 'kurven') && v.vp === true },
+    { id: 'again', label: L('Tabelle leeren', 'Clear the table'), visibleIf: (v) => v.mode === 'eigen' && v.eg === true },
+    { id: 'fnext', label: L('Nächster Fall', 'Next case'), primary: true, visibleIf: (v) => v.mode === 'fall' },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'qnext', label: L('Nächste Aufgabe', 'Next task'), visibleIf: (v) => v.mode === 'ueben' },
   ],
@@ -232,9 +330,15 @@ export default defineSimulation({
           )
         : v.mode === 'rennen'
           ? L(
-              'Alle drei bekommen dieselbe Eingabe. Ein Takt ist ein Vergleich oder eine Bewegung; wer zuerst fertig ist, hat die wenigsten Takte gebraucht.',
-              'All three get the same input. One tick is a comparison or a move; whoever finishes first needed the fewest ticks.',
+              'Alle bekommen dieselbe Eingabe. Ein Takt ist ein Vergleich oder eine Bewegung; wer zuerst fertig ist, hat die wenigsten Takte gebraucht. Wähle aus, wer mitläuft.',
+              'All get the same input. One tick is a comparison or a move; whoever finishes first needed the fewest ticks. Choose who takes part.',
             )
+          : v.mode === 'kurven'
+            ? L('Tippe ein Verfahren an, um seine Kurve hervorzuheben. Ändere die Eingabe: Wer liegt jetzt vorn?', 'Tap an algorithm to highlight its curve. Change the input: who is ahead now?')
+          : v.mode === 'eigen'
+            ? L('Tippe eine Zelle an: Darunter steht, warum das so ist. Mit „Erst selbst ausfüllen“ wird die Tabelle zum Rätsel.', 'Tap a cell: below it you see why. With "Fill it in yourself first" the table becomes a puzzle.')
+          : v.mode === 'fall'
+            ? L('Lies den Fall und tippe ein Verfahren an. Danach siehst du die gezählten Schritte aller fünf.', 'Read the case and tap an algorithm. Then you see the counted steps of all five.')
           : v.mode === 'aufwand'
             ? L(
                 'Gezählt werden Schritte, keine Zeit. Wähle n und beobachte, wie die Zahl der Vergleiche wächst – bei Verdopplung von n nicht auf das Doppelte.',
@@ -244,7 +348,7 @@ export default defineSimulation({
   readouts: [
     { key: 'info', label: L('Gerade', 'Now') },
     { key: 'cmp', label: L('Vergleiche', 'Comparisons') },
-    { key: 'mov', label: L('Vertauschungen bzw. Verschiebungen', 'Swaps or shifts') },
+    { key: 'mov', label: L('Bewegungen', 'Moves') },
     { key: 'key', label: L('Aufwand bei diesem n', 'Cost at this n'), spoiler: true },
   ],
   presets: [
@@ -254,13 +358,21 @@ export default defineSimulation({
     { id: 'sorted-b1', label: L('Bubble Sort mit Abbruch auf sortierter Reihung', 'Bubble Sort with early exit on a sorted array'), values: { mode: 'schritt', alg: 'bubblestop', inp: 'sorted', n: 8 } },
     { id: 'sorted-sel', label: L('Selection Sort auf sortierter Reihung', 'Selection Sort on a sorted array'), values: { mode: 'schritt', alg: 'selection', inp: 'sorted', n: 8 } },
     { id: 'dups', label: L('Gleiche Werte: Selection Sort ist nicht stabil', 'Equal values: Selection Sort is not stable'), values: { mode: 'schritt', alg: 'selection', inp: 'duplicates', n: 7, sd: 7, tg: true } },
-    { id: 'race-rnd', label: L('Wettlauf: 16 zufällige Elemente', 'Race: 16 random elements'), values: { mode: 'rennen', inp: 'random', n: 16, sd: 1, stop: false, sp: '3' } },
+    { id: 'race-rnd', label: L('Wettlauf: alle fünf, 16 zufällige Elemente', 'Race: all five, 16 random elements'), values: { mode: 'rennen', inp: 'random', n: 16, sd: 1, stop: false, sp: '3' } },
     { id: 'race-rev', label: L('Wettlauf: 16 Elemente umgekehrt', 'Race: 16 elements in reverse'), values: { mode: 'rennen', inp: 'reversed', n: 16, stop: true, sp: '3' } },
     { id: 'race-sorted', label: L('Wettlauf: schon sortiert', 'Race: already sorted'), values: { mode: 'rennen', inp: 'sorted', n: 16, stop: true, sp: '3' } },
+    { id: 'race-pivot', label: L('Wettlauf: Quicksort auf sortierter Liste', 'Race: Quicksort on a sorted list'), values: { mode: 'rennen', inp: 'sorted', n: 24, rb: false, rs: true, ri: true, rm: true, rq: true, pv: 'letztes', sp: '3' } },
+    { id: 'curves', label: L('Aufwand: alle fünf, zufällige Eingabe', 'Cost: all five, random input'), values: { mode: 'kurven', ca: 'random', mt: 'comparisons', n: 16, av: 'merge', vp: false } },
+    { id: 'curves-sorted', label: L('Aufwand: alle fünf, schon sortiert', 'Cost: all five, already sorted'), values: { mode: 'kurven', ca: 'sorted', mt: 'comparisons', n: 16, av: 'quick', pv: 'letztes', vp: false } },
+    { id: 'props', label: L('Eigenschaften der fünf Verfahren', 'Properties of the five algorithms'), values: { mode: 'eigen', pa: 'merge', pk: 'memory', eg: false } },
+    { id: 'props-quiz', label: L('Eigenschaften selbst ausfüllen', 'Fill in the properties yourself'), values: { mode: 'eigen', pa: 'insertion', pk: 'best', eg: true, er: '' } },
+    { id: 'case-crates', label: L('Welches Verfahren passt? Schwere Kisten', 'Which algorithm fits? Heavy crates'), values: { mode: 'fall', fn: 5, fw: 'keins' } },
+    { id: 'case-shop', label: L('Welches Verfahren passt? Preis und Sterne', 'Which algorithm fits? Price and stars'), values: { mode: 'fall', fn: 4, fw: 'keins' } },
     { id: 'cost-sel', label: L('Aufwand: Selection Sort (drei Kurven fallen zusammen)', 'Cost: Selection Sort (the three curves coincide)'), values: { mode: 'aufwand', alg: 'selection', mt: 'comparisons', n: 16, vp: false } },
     { id: 'cost-ins', label: L('Aufwand: Insertion Sort, erst schätzen', 'Cost: Insertion Sort, guess first'), values: { mode: 'aufwand', alg: 'insertion', mt: 'comparisons', n: 16, ca: 'reversed', vp: true, pg: '' } },
     { id: 'self', label: L('Selbst sortieren (6 Elemente)', 'Sort it yourself (6 elements)'), values: { mode: 'selbst', inp: 'random', ns: 6, sd: 4 } },
-    { id: 'quiz', label: L('Üben: 12 Aufgabenarten', 'Practice: 12 kinds of tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
+    { id: 'quiz', label: L('Üben: 18 Aufgabenarten', 'Practice: 18 kinds of tasks'), values: { mode: 'ueben', qn: 1, qa: '' } },
+    { id: 'quiz-compare', label: L('Üben: Verfahren vergleichen', 'Practice: comparing algorithms'), values: { mode: 'ueben', qn: 13, qa: '' } },
   ],
   strings: STRINGS,
 
@@ -270,7 +382,7 @@ export default defineSimulation({
     const p = ctx.params;
     const mode = () => p.mode as Mode;
     const still = () => prefersReducedMotion();
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
 
     /* ---------------- Zustand ---------------- */
     const tween = new Tween(SLIDE_MS);
@@ -318,8 +430,10 @@ export default defineSimulation({
 
     function rebuildRace(): void {
       const input = makeInput(kind(), p.n, p.sd);
-      const first: Algo = p.stop ? 'bubblestop' : 'bubble';
-      racers = ([first, 'selection', 'insertion'] as const).map((a) => makeRacer(a, runSort(a, input)));
+      racers = RACERS.filter(([key]) => p[key]).map(([, a]) => {
+        const algo: AnyAlgo = a === 'bubble' && p.stop ? 'bubblestop' : a;
+        return makeRacer(algo, runAny(algo, input, p.pv as PivotRule, p.sd));
+      });
       raceT = 0;
       seekRace(racers, 0);
       ctx.clock.pause();
@@ -327,7 +441,7 @@ export default defineSimulation({
 
     function newSelf(): SelfState {
       const values = makeInput(kind(), p.ns, p.sd);
-      const ref = (a: Algo) => runSort(a, values, { lite: true }).counters;
+      const ref = (a: AnyAlgo) => runAny(a, values).counters;
       return {
         values,
         ids: values.map((_, i) => i),
@@ -340,7 +454,7 @@ export default defineSimulation({
         anim: 1,
         style: style(values.length),
         tags: tags(),
-        ref: { bubble: ref('bubble'), selection: ref('selection'), insertion: ref('insertion'), minSwaps: minSwaps(values), distinct: !hasDuplicates(values) },
+        ref: { bubble: ref('bubble'), selection: ref('selection'), insertion: ref('insertion'), merge: ref('merge'), quick: ref('quick'), minSwaps: minSwaps(values), distinct: !hasDuplicates(values) },
       };
     }
 
@@ -351,9 +465,39 @@ export default defineSimulation({
       return c;
     }
 
+    /** Kurven und Werte bei 1000 für alle fünf; „zufällig“ und die Pivot-Regel ändern die Zahlen. */
+    const anyCache = new Map<string, { curve: Curve; big: number }>();
+    function anyCurve(a: FiveAlgo): { curve: Curve; big: number } {
+      const rule = p.pv as PivotRule;
+      const key = `${a}|${costKind()}|${metric()}|${a === 'quick' ? rule : ''}`;
+      let c = anyCache.get(key);
+      if (!c) {
+        const of = (n: number) => anyCost(a, costKind(), n, metric(), rule);
+        c = { curve: Array.from({ length: 31 }, (_, i) => ({ n: i + 2, v: of(i + 2) })), big: of(BIG_N) };
+        anyCache.set(key, c);
+      }
+      return c;
+    }
+    const forAll = <T,>(f: (a: FiveAlgo) => T) => Object.fromEntries(FIVE.map((a) => [a, f(a)])) as Record<FiveAlgo, T>;
+
+    // Eigenschaften und Alltagsfälle
+    let propWrong: number | null = null;
+    const propAlgo = (): FiveAlgo => (isFive(p.pa) ? p.pa : 'merge');
+    const propKey = (): Prop => (isProp(p.pk) ? p.pk : 'worst');
+    const propState = (): PropsState => ({ algo: propAlgo(), prop: propKey(), quiz: p.eg || ctx.isHidden('key'), solved: solvedCells(p.er), wrong: propWrong });
+    const caseState = () => ({ no: p.fn, data: CASES[Math.max(1, Math.min(CASES.length, p.fn)) - 1]!, choice: isFive(p.fw) ? p.fw : null, hidden: ctx.isHidden('key') });
+
+    function pickProp(i: number): void {
+      if (i === TABLE[propAlgo()][propKey()]) {
+        propWrong = null;
+        ctx.set({ er: solveCell(p.er, propAlgo(), propKey()) });
+      } else propWrong = i;
+      ctx.announce(propsMessage(viewFor(), propState()));
+    }
+
     const metric = (): Metric => (p.mt === 'moves' ? 'moves' : 'comparisons');
     const costKind = (): CostKind => (COST_KINDS as readonly string[]).includes(p.ca) ? (p.ca as CostKind) : 'reversed';
-    const exactCost = (): number => curve(algo(), costKind(), metric()).find((q) => q.n === p.n)?.v ?? 0;
+    const exactCost = (): number => (mode() === 'kurven' ? anyCurve(isFive(p.av) ? p.av : 'merge').curve : curve(algo(), costKind(), metric())).find((q) => q.n === p.n)?.v ?? 0;
 
     /* ---------------- Aktionen ---------------- */
     function noteStep(before: SortState, moved: number): void {
@@ -413,7 +557,20 @@ export default defineSimulation({
     function tap(id: string): void {
       if (id.startsWith('opt')) ctx.set({ qa: id.slice(3) });
       else if (id === 'swap') selfSwap();
-      else if (id.startsWith('e')) selfTap(Number(id.slice(1)));
+      else if (id.startsWith('main-')) {
+        const a = id.slice(5);
+        if (isFive(a)) ctx.set({ av: a });
+      } else if (id.startsWith('cell-')) {
+        const [, pa, pk] = id.split('-') as [string, string, string];
+        propWrong = null;
+        if (isFive(pa) && isProp(pk)) ctx.set({ pa, pk });
+        ctx.announce(propsMessage(viewFor(), propState()));
+      } else if (id.startsWith('pick-')) pickProp(Number(id.slice(5)));
+      else if (id.startsWith('case-')) {
+        const a = id.slice(5);
+        if (isFive(a)) ctx.set({ fw: a });
+        ctx.announce(caseMessage(viewFor(), caseState()));
+      } else if (id.startsWith('e')) selfTap(Number(id.slice(1)));
       refresh();
     }
 
@@ -460,17 +617,37 @@ export default defineSimulation({
       } else if (m === 'rennen') {
         ctx.readout('info', tr('rdRace', { t: Math.floor(raceT + 1e-9), n: raceLength(racers) }));
         ctx.readout('cmp', racers.map((r) => `${r.player.step.counters.comparisons ?? 0}`).join(' / '));
-        ctx.readout('mov', racers.map((r) => `${(r.player.step.counters.swaps ?? 0) + (r.player.step.counters.shifts ?? 0)}`).join(' / '));
+        ctx.readout('mov', raceMoves(racers));
       } else if (m === 'selbst') {
         ctx.readout('info', tr('rdSelf', { c: self.compares, s: self.swaps }));
         ctx.readout('cmp', String(self.compares));
         ctx.readout('mov', String(self.swaps));
         ctx.setAction('swap', { enabled: self.sel.length === 2 && self.last === 'compare' });
+      } else if (m === 'kurven') {
+        const a = isFive(p.av) ? p.av : 'merge';
+        ctx.readout('info', tr('rdCurves', { n: p.n, alg: ANY_SHORT[a][ctx.lang] }));
+        ctx.readout('cmp', null);
+        ctx.readout('mov', null);
+        if (!(p.vp && !revealed)) key = `${ANY_SHORT[a][ctx.lang]}: ${fmtNum(exactCost())}`;
+      } else if (m === 'eigen') {
+        const s = propState();
+        ctx.readout('info', tr('rdProps', { alg: ANY_SHORT[s.algo][ctx.lang], prop: tr(`p_${s.prop}`) }));
+        const known = !p.eg || s.solved[FIVE.indexOf(s.algo) * 5 + ['best', 'avg', 'worst', 'stable', 'memory'].indexOf(s.prop)];
+        const k = measured(s.algo, s.prop, PROP_N);
+        ctx.readout('cmp', known && !ctx.isHidden('key') && k !== null ? ctx.fmt.num(k, 0) : null);
+        ctx.readout('mov', null);
+        if (known) key = CHOICES[s.prop][TABLE[s.algo][s.prop]]![ctx.lang];
+      } else if (m === 'fall') {
+        const s = caseState();
+        ctx.readout('info', tr('rdCase', { k: s.no, t: s.data.title[ctx.lang] }));
+        ctx.readout('cmp', null);
+        ctx.readout('mov', null);
+        if (s.choice) key = `${ANY_SHORT[s.choice][ctx.lang]}: ${tr(`caseV${s.data.verdict[s.choice][0]}`)}`;
       } else if (m === 'aufwand') {
         ctx.readout('info', tr('rdCost', { n: p.n, alg: ALGO_NAME[algo()][ctx.lang] }));
         ctx.readout('cmp', null);
         ctx.readout('mov', null);
-        if (!(p.vp && !revealed)) key = tr('rdKey', { kind: tr({ sorted: 'kindSorted', random: 'kindRandom', reversed: 'kindReversed' }[costKind()]), v: fmtNum(exactCost()) });
+        if (!(p.vp && !revealed)) key = tr('rdKey', { kind: tr(kindKey(costKind(), metric())), v: fmtNum(exactCost()) });
       } else {
         ctx.readout('info', tr('rdScore', { k: score.right, n: score.total, s: score.streak }));
         ctx.readout('cmp', null);
@@ -480,7 +657,7 @@ export default defineSimulation({
     }
 
     function canvasLabel(): void {
-      const k = { selbst: 'canvasSelf', schritt: 'canvasSteps', rennen: 'canvasRace', aufwand: 'canvasCost', ueben: 'canvasQuiz' }[mode()];
+      const k = { selbst: 'canvasSelf', schritt: 'canvasSteps', rennen: 'canvasRace', kurven: 'canvasCurves', eigen: 'canvasProps', fall: 'canvasCases', aufwand: 'canvasCost', ueben: 'canvasQuiz' }[mode()];
       surface.canvas.setAttribute('aria-label', ctx.t(k));
     }
 
@@ -523,10 +700,13 @@ export default defineSimulation({
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (fresh || any('alg', 'inp', 'n', 'sd')) rebuildSteps();
-        if (fresh || any('stop', 'inp', 'n', 'sd')) rebuildRace();
+        if (fresh || any('stop', 'inp', 'n', 'sd', 'pv', 'rb', 'rs', 'ri', 'rm', 'rq')) rebuildRace();
+        if (fresh || any('pa', 'pk', 'eg')) propWrong = null;
+        // Neuer Fall: Die Wahl gilt nur für den alten (geteilte Links behalten ihre Wahl)
+        if (source === 'input' && any('fn') && !any('fw')) ctx.set({ fw: 'keins' });
         if (fresh || any('inp', 'ns', 'sd', 'sty', 'tg')) self = newSelf();
         if (any('mode')) ctx.clock.pause();
-        if (fresh || any('alg', 'ca', 'n', 'mt', 'vp')) {
+        if (fresh || any('alg', 'ca', 'n', 'mt', 'vp', 'av', 'pv', 'mode')) {
           revealed = false;
           verdict = null;
         }
@@ -569,7 +749,12 @@ export default defineSimulation({
           ctx.set({ sd: (p.sd % 99) + 1 });
           return;
         } else if (id === 'guess') runGuess();
-        else if (id === 'check') runCheck();
+        else if (id === 'again') {
+          propWrong = null;
+          ctx.set({ er: '' });
+        } else if (id === 'fnext') {
+          ctx.set({ fn: p.fn >= CASES.length ? 1 : p.fn + 1, fw: 'keins' });
+        } else if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: p.qn >= 999 ? 1 : p.qn + 1, qa: '' });
           return;
@@ -634,6 +819,29 @@ export default defineSimulation({
             drawRace(v, r, s);
             break;
           }
+          case 'kurven': {
+            const s: CurvesState = {
+              curves: forAll((a) => anyCurve(a).curve),
+              big: forAll((a) => anyCurve(a).big),
+              metric: metric(),
+              n: p.n,
+              main: isFive(p.av) ? p.av : 'merge',
+              input: tr({ sorted: 'allSorted', random: 'kindRandom', reversed: 'allReversed' }[costKind()]),
+              predict: p.vp,
+              revealed,
+              guess: p.pg,
+              verdict,
+              hidden: ctx.isHidden('key'),
+            };
+            drawCurves(v, r, s);
+            break;
+          }
+          case 'eigen':
+            drawProps(v, r, propState());
+            break;
+          case 'fall':
+            drawCases(v, r, caseState());
+            break;
           case 'aufwand': {
             const a = algo();
             const m = metric();
