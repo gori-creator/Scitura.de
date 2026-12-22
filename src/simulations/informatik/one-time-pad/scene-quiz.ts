@@ -37,9 +37,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   y += 30;
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
-  const tileW = wide ? 210 : 0;
+  const tileW = wide ? 250 : 0;
   const w = full - tileW - (wide ? 18 : 0);
-  if (wide) drawTile(v, { x: x + full - tileW, y, w: tileW, h: Math.min(240, c.y + c.h - 12 - y) }, TASK_TILE[task.kind]!);
+  if (wide) drawTile(v, { x: x + full - tileW, y, w: tileW, h: c.y + c.h - 12 - y }, TASK_TILE[task.kind]!);
 
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 16 : 14, weight: 500, maxLines: 8 }) + 10;
   if (task.options) {
