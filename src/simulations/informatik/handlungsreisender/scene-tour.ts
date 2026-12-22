@@ -53,7 +53,7 @@ export function tourMessage(v: Tv, s: TourView): Message {
 }
 export function drawTour(v: View, r: Rect, s: TourView): void {
   const wide = !v.compact;
-  titleRow(v, v.tr('oTitle'), r.w, v.tr('scale'));
+  titleRow(v, v.tr('oTitle'), r.w, wide ? v.tr('scale') : '');
   const bottom = footer(v, r, tourMessage(v, s));
   const n = s.cities.length;
   const path = s.hidden ? [0] : s.path;

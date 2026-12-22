@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 51 · Informatik: Bilder für `handlungsreisender` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–50 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r51-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karte, Balken und Rucksackleiste zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen die Gegenstände im Rucksack und Beispiele aus dem Alltag. Sieben Fotos sind schon da und übernommen; `landkarte` (Runde 49) und `lieferwagen` (Runde 50) kommen nach Lieferung als Kopie dazu. Steckbrief: `docs/informatik/steckbriefe/handlungsreisender.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rucksack.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 2 | `kanister.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 3 | `schlafsack.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 4 | `gaskocher.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 5 | `reisekoffer.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 6 | `nadelkarte.webp` | 384 × 384 | transparent | handlungsreisender | hoch | offen |
+| 7 | `leiterplatte.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 8 | `globus.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 9 | `umzugskartons.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+| 10 | `muellauto.webp` | 384 × 384 | transparent | handlungsreisender | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Rucksack; Üben | ca. 266 × 130 / ca. 117 × 140 | gezeichneter Wanderrucksack | Alles muss hier hinein, aber nur bis zum Höchstgewicht. |
+| 2 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichneter Kanister | Wasser ist schwer und wichtig. |
+| 3 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichnete Rolle mit zwei Bändern | Leichter als das Zelt, aber nicht das Leichteste. |
+| 4 | Rucksack (Gegenstand) | ca. 54 × 39 / ca. 42 × 38 | gezeichnete Kartusche mit Brenner | Klein, aber drei Kilogramm in dieser Aufgabe. |
+| 5 | Nearest Neighbour; Üben | ca. 266 × 94 / ca. 328 × 100 | gezeichneter Koffer mit zwei Gurten | Wer viele Orte besucht, reist mit Koffer. |
+| 6 | Rundreise; Üben | ca. 266 × 140 / ca. 328 × 140 | gezeichnete Karte mit Nadeln und Faden | So plant man eine Rundreise von Hand. |
+| 7 | Üben | ca. 330 × 200 / – | gezeichnete Platine mit Bohrlöchern | Auch ein Bohrer fährt alle Löcher möglichst kurz ab. |
+| 8 | Üben | ca. 330 × 200 / – | gezeichneter Globus auf Ständer | Rundreise um die Welt. |
+| 9 | Üben | ca. 330 × 200 / – | gezeichneter Stapel aus drei Kartons | Packen ist auch ein Optimierungsproblem. |
+| 10 | Üben | ca. 330 × 200 / – | gezeichnetes Müllauto | Die Müllabfuhr plant jeden Tag eine Rundreise. |
+
+### Prompts
+
+1. > A blue hiking backpack standing upright, closed, with side pockets and straps, front view at a slight angle
+2. > A translucent light blue plastic water jerrycan with a handle and a screw cap, full of water, front view at a slight angle
+3. > A rolled-up green sleeping bag held together by two black straps, lying on its side, view at a slight angle
+4. > A small camping gas stove screwed onto a plain blue gas cartridge without lettering, small blue flame, front view
+5. > An old brown leather suitcase with two straps and brass corners standing upright, closed, front view at a slight angle
+6. > A paper map without any lettering pinned flat, seven coloured round-headed pins connected by one red thread forming a closed loop, seen from above at an angle
+7. > A green printed circuit board with many small drilled holes and copper traces, one black chip in the middle without lettering, seen from above at an angle
+8. > A small desk globe on a wooden stand, countries only as coloured areas without any lettering, front view
+9. > Three closed plain brown cardboard moving boxes stacked as a pyramid, brown tape, no lettering, front view at a slight angle
+10. > An orange garbage truck without any lettering, no driver visible, side view facing right
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `handlungsreisender` | a wooden table with a miniature landscape: seven tiny house models connected by one glowing orange thread that forms a closed loop, a small toy delivery van on the loop, next to it a blue hiking backpack, seen from above at an angle | offen |
+
 ## Runde 50 · Informatik: Bilder für `dijkstra` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–49 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r50-<lauf>`.

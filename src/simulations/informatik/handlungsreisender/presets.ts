@@ -10,7 +10,7 @@ export const PRESETS = [
   { id: 'many', label: L('2520 Rundreisen', '2520 round trips'), values: val({ mode: 'alle', kn: 8, kk: 1, kc: '', as: '0' }) },
   { id: 'nearest', label: L('Immer zur nächsten', 'Always to the nearest'), values: val({ mode: 'nachbar', kn: 7, kk: 1, kc: '', ns: 'A', nw: '', nv: '0' }) },
   { id: 'detour', label: L('Der lange Rückweg', 'The long way back'), values: val({ mode: 'nachbar', kn: 7, kk: 1, kc: '', ns: 'A', nw: 'BDGCEF', nv: '0' }) },
-  { id: 'stuck', label: L('Verbessern steckt fest', 'Improving gets stuck'), values: val({ mode: 'nachbar', kn: 9, kk: 1, kc: '', ns: 'B', nw: 'ACGDHFIE', nv: '0' }) },
+  { id: 'stuck', label: L('Verbessern steckt fest', 'Improving gets stuck'), values: val({ mode: 'nachbar', kn: 9, kk: 1, kc: '', ns: 'H', nw: 'DBACGIEF', nv: '0' }) },
   { id: 'pack', label: L('Selbst packen', 'Pack it yourself'), values: val({ mode: 'rucksack', gn: 1, gk: 10, gr: 'nutzen', gp: '', gz: false }) },
   { id: 'greedy', label: L('Drei Regeln im Vergleich', 'Comparing three rules'), values: val({ mode: 'rucksack', gn: 1, gk: 10, gr: 'nutzen', gp: '02', gz: true }) },
   { id: 'practice', label: L('Üben: Aufgabe 1', 'Practice: task 1'), values: val({ mode: 'ueben', qn: 1, qa: '' }) },

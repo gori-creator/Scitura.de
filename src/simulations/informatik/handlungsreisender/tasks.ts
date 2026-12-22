@@ -144,7 +144,7 @@ const kindGreedy: Maker = (rand, round, seed) => {
   }
 };
 /** 5: Begriffe und Aussagen. */
-const FACTS: readonly { q: Txt; a: readonly Txt[]; s: Txt }[] = [
+export const FACTS: readonly { q: Txt; a: readonly Txt[]; s: Txt }[] = [
   {
     q: txt('Was ist eine Heuristik?', 'What is a heuristic?'),
     a: [

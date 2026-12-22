@@ -5117,6 +5117,32 @@ Steckbrief: `docs/informatik/steckbriefe/dijkstra.md`. Ablage `src/assets/sims/d
 | `lieferwagen` | `src/assets/sims/dijkstra/lieferwagen.webp` | 384 × 384 | Üben | gezeichneter Lieferwagen |
 | `ubahnplan` | `src/assets/sims/dijkstra/ubahnplan.webp` | 384 × 384 | Üben | gezeichnete farbige Linien mit Haltepunkten |
 
+### Handlungsreisender (handlungsreisender)
+
+Steckbrief: `docs/informatik/steckbriefe/handlungsreisender.md`. Ablage `src/assets/sims/handlungsreisender/`. 7 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 51 Nr. 1–10); Titelbild Runde 51 Nr. 11, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 51.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `zelt` | `src/assets/sims/handlungsreisender/zelt.webp` (aus `prisma-zylinder/zelt.webp`) | 384 × 384 | Rucksack | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/handlungsreisender/kamera.webp` (aus `pixelgrafik/kamera.webp`) | 384 × 384 | Rucksack | gezeichnetes Motiv |
+| `buch` | `src/assets/sims/handlungsreisender/woerterbuch.webp` (aus `laufzeit/woerterbuch.webp`) | 384 × 384 | Rucksack | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/handlungsreisender/stoppuhr.webp` (aus `laufzeit/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/handlungsreisender/sanduhr.webp` (aus `insertion-sort/sanduhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `muenzen` | `src/assets/sims/handlungsreisender/muenzen.webp` (aus `quicksort/muenzen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `landkarte` | `src/assets/sims/handlungsreisender/landkarte.webp` (folgt als Kopie aus `graphen/landkarte.webp`, Runde 49) | 384 × 384 | Üben | gezeichnete Faltkarte mit Weg |
+| `lieferwagen` | `src/assets/sims/handlungsreisender/lieferwagen.webp` (folgt als Kopie aus `dijkstra/lieferwagen.webp`, Runde 50) | 384 × 384 | Üben | gezeichneter Lieferwagen |
+| `laptop` | `src/assets/sims/handlungsreisender/laptop.webp` (aus `laufzeit/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `rucksack` | `src/assets/sims/handlungsreisender/rucksack.webp` | 384 × 384 | Rucksack; Üben | gezeichneter Wanderrucksack |
+| `kanister` | `src/assets/sims/handlungsreisender/kanister.webp` | 384 × 384 | Rucksack (Gegenstand) | gezeichneter Kanister |
+| `schlafsack` | `src/assets/sims/handlungsreisender/schlafsack.webp` | 384 × 384 | Rucksack (Gegenstand) | gezeichnete Rolle mit zwei Bändern |
+| `gaskocher` | `src/assets/sims/handlungsreisender/gaskocher.webp` | 384 × 384 | Rucksack (Gegenstand) | gezeichnete Kartusche mit Brenner |
+| `reisekoffer` | `src/assets/sims/handlungsreisender/reisekoffer.webp` | 384 × 384 | Nearest Neighbour; Üben | gezeichneter Koffer mit zwei Gurten |
+| `nadelkarte` | `src/assets/sims/handlungsreisender/nadelkarte.webp` | 384 × 384 | Rundreise; Üben | gezeichnete Karte mit Nadeln und Faden |
+| `leiterplatte` | `src/assets/sims/handlungsreisender/leiterplatte.webp` | 384 × 384 | Üben | gezeichnete Platine mit Bohrlöchern |
+| `globus` | `src/assets/sims/handlungsreisender/globus.webp` | 384 × 384 | Üben | gezeichneter Globus auf Ständer |
+| `umzugskartons` | `src/assets/sims/handlungsreisender/umzugskartons.webp` | 384 × 384 | Üben | gezeichneter Stapel aus drei Kartons |
+| `muellauto` | `src/assets/sims/handlungsreisender/muellauto.webp` | 384 × 384 | Üben | gezeichnetes Müllauto |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

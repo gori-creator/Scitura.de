@@ -36,7 +36,7 @@ const FIRST: readonly City[] = [
   { x: 16, y: 9 },
   { x: 7, y: 1 },
   { x: 16, y: 1 },
-  { x: 8, y: 11 },
+  { x: 4, y: 11 },
 ];
 export const far = (a: City, b: City): boolean => Math.hypot(a.x - b.x, a.y - b.y) >= GAP;
 /** Karte Nr. `no`; Nr. 1 ist fest, die anderen sind gewürfelt und wiederholbar. Je Stadt sind alle Entfernungen verschieden. */

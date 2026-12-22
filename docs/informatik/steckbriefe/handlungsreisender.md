@@ -42,7 +42,7 @@ Klassenstufen: 8–13 (Plan 10–13; BW 8.M2 und 9.1 behandeln das Problem früh
 ## Prüfwerte
 
 - Karte 1, 7 Städte: kürzeste A–B–F–D–G–C–E–A 416 km, längste 696 km, 360 Rundreisen; Nearest Neighbour ab A: A–B–D–G–C–E–F–A 511 km (23 % mehr), nach dreimal Verbessern 416 km.
-- Karte 1, 9 Städte: kürzeste 532 km; Nearest Neighbour ab B 562 km, Verbessern bleibt bei 557 km hängen.
+- Karte 1, 9 Städte: kürzeste 504 km; Nearest Neighbour ab H 594 km, Verbessern bleibt nach zwei Schritten bei 525 km hängen.
 - Rucksack Nr. 1 mit 10 kg: bestes Ergebnis Kanister, Gaskocher, Kamera (29 Punkte); nach Nutzen 26, nach Gewicht 25, nach Punkten je Kilogramm 25.
 - Zeit bei 1 Million je Sekunde: 10 Städte 0,18 s, 15 Städte etwa 12 Stunden, 20 Städte etwa 1900 Jahre.
 
@@ -58,4 +58,4 @@ Lehrsprache (Programme laufen im Test im Interpreter), Code-Feld, `fill`.
 
 ## Bilder
 
-Runde 51 in `docs/BILDER-WUNSCHLISTE.md`.
+7 Fotos aus anderen Simulationen übernommen, 10 neue und das Titelbild bestellt: Runde 51 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

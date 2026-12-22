@@ -3,13 +3,14 @@ import type { Lang } from './common';
 import type { Item } from './pack';
 import type { Matrix } from './tour';
 
-/** Nearest Neighbour: `ort` ist die aktuelle Stadt, `D` die Tabelle der Entfernungen. */
+/** Nearest Neighbour: `D` ist die Tabelle der Entfernungen, `d` die Zeile der aktuellen Stadt. */
 export const NEAREST = `weg = [start]
 while len(weg) < n:
+    d = D[weg[-1]]
     beste = -1
     for k in range(n):
         if k not in weg:
-            if beste == -1 or D[weg[-1]][k] < D[weg[-1]][beste]:
+            if beste == -1 or d[k] < d[beste]:
                 beste = k
     weg.append(beste)
 print(weg)`;

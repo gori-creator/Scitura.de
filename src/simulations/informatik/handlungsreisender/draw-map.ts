@@ -30,8 +30,6 @@ export interface Road {
 export interface MapStyle {
   roads: Road[];
   node: (k: number) => { color?: string; full?: boolean; tap?: string };
-  /** Verschiebbar: kleine Pfeile am Rand der Karte. */
-  tapId?: (k: number) => string;
 }
 /** Strecken einer Rundreise oder eines Wegs. */
 export const roadsOf = (tour: readonly number[], closed: boolean, style: Omit<Road, 'a' | 'b'>, m?: Matrix): Road[] =>
@@ -69,19 +67,23 @@ export function drawMap(v: View, r: Rect, cities: readonly City[], s: MapStyle):
     g.stroke();
     g.restore();
   });
-  // Entfernungen erst nach allen Strecken, damit keine Linie durch eine Zahl geht
+  // Entfernungen erst nach allen Strecken, damit keine Linie durch eine Zahl geht. Ist die Mitte belegt, rückt die Zahl auf der Strecke weiter.
+  const used: Rect[] = at.map((p) => ({ x: p.x - rad, y: p.y - rad, w: 2 * rad, h: 2 * rad }));
   s.roads.forEach((e) => {
     const [p, q] = [at[e.a]!, at[e.b]!];
     if (!e.label || Math.hypot(p.x - q.x, p.y - q.y) < 2 * rad + 34) return;
     const w = measure(v, e.label, 12, 700, true) + 8;
-    const mx = (p.x + q.x) / 2;
-    const my = (p.y + q.y) / 2;
+    const spot = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74]
+      .map((t) => ({ x: p.x + t * (q.x - p.x) - w / 2, y: p.y + t * (q.y - p.y) - 9, w, h: 18 }))
+      .find((b) => !used.some((u) => b.x < u.x + u.w && u.x < b.x + b.w && b.y < u.y + u.h && u.y < b.y + b.h));
+    if (!spot) return;
+    used.push(spot);
     g.save();
-    roundRect(g, mx - w / 2, my - 9, w, 18, 4);
+    roundRect(g, spot.x, spot.y, w, 18, 4);
     g.fillStyle = v.th.bg;
     g.fill();
     g.restore();
-    text(v, e.label, mx, my + 0.5, { size: 12, weight: 700, mono: true, align: 'center', base: 'middle' });
+    text(v, e.label, spot.x + w / 2, spot.y + 9.5, { size: 12, weight: 700, mono: true, align: 'center', base: 'middle' });
   });
   at.forEach((p, k) => {
     const st = s.node(k);

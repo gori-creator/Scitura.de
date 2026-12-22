@@ -1,6 +1,6 @@
 /** Ansicht „Rucksack“: selbst packen, Greedy-Regeln und bestes Ergebnis. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { heading, text, type View } from './common';
+import { paragraph, text, type View } from './common';
 import { bars } from './draw-map';
 import { bestPack, greedy, orderBy, ratio, RULES, sumV, sumW, type Item, type Rule } from './pack';
 import { badColor, codeBox, footer, mainColor, okColor, stats, titleRow, warmColor, type Message, type Tv } from './parts';
@@ -124,6 +124,7 @@ export function drawPack(v: View, r: Rect, s: PackView): void {
     else {
       stats(v, { x: 8, y: y + 32, w: w * 0.62, h: 50 }, nums);
       drawTile(v, { x: 8 + w * 0.62 + 8, y: y + 32, w: w * 0.38 - 8, h: bottom - y - 32 }, 'rucksack');
+      paragraph(v, v.tr('gOrder', { r: v.tr(`r_${s.rule}`) }), 8, y + 92, w * 0.62, { size: 12, color: v.th.muted, maxLines: 3 });
     }
     return;
   }

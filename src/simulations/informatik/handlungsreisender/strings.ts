@@ -67,7 +67,7 @@ export const STRINGS = {
     gValue: 'Punkte',
     gPts: 'P.',
     gRatio: 'P. je kg',
-    gRank: 'Platz',
+    gRank: 'Rang',
     gPacked: 'eingepackt',
     gPoints: 'Punkte',
     gTop: 'möglich',
