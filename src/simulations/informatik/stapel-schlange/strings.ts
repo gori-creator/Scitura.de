@@ -25,7 +25,7 @@ export const STRINGS = {
     gPut: '{x} liegt im Stapel oben und steht in der Schlange hinten. Welcher Wert kommt jeweils zuerst heraus? Tippe ihn an.',
     gFull: 'Kein Platz mehr: Einer der beiden ist voll. Nimm Werte heraus.',
     gPop: 'pop: {x} lag oben und kommt heraus. Er wurde zuletzt hineingelegt.',
-    gDequeue: 'dequeue: {x} stand vorn und kommt heraus. Er wartet am längsten.',
+    gDequeue: 'dequeue: {x} stand vorn und kommt heraus. Er hat am längsten gewartet.',
     gNotTop: 'An {x} kommst du nicht heran: Darüber {k|liegt noch|liegen noch} {k} {k|Wert|Werte}. Beim Stapel geht nur der oberste.',
     gNotFront: '{x} ist noch nicht dran: Davor {k|steht noch|stehen noch} {k} {k|Wert|Werte}. Bei der Schlange geht nur der vorderste.',
     gStory: 'Beim Tellerstapel nimmst du den obersten Teller: zuletzt hinein, zuerst heraus (LIFO). An der Kasse kommt zuerst dran, was zuerst auf dem Band lag: zuerst hinein, zuerst heraus (FIFO).',
