@@ -295,6 +295,24 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
+          // Nr. 26 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'handlungsreisender',
+            status: 'ready',
+            slug: L('handlungsreisender', 'travelling-salesman'),
+            title: L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'),
+            summary: L(
+              'Eine Rundreise durch alle Städte antippen, Städte verschieben und mit der kürzesten vergleichen. Brute Force alle Rundreisen prüfen lassen, das Wachstum einschätzen, Nearest Neighbour ausführen und verbessern. Im Rucksack Greedy-Regeln gegen die beste Auswahl testen. Mit Aufgaben auf zwei Niveaus.',
+              'Tap a round trip through all cities, move cities and compare with the shortest. Let brute force check all round trips, judge the growth, carry out nearest neighbour and improve it. In the backpack test greedy rules against the best selection. With tasks on two levels.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Handlungsreisender', 'Problem des Handlungsreisenden', 'TSP', 'Rundreise', 'Optimierung', 'Optimierungsproblem', 'Brute Force', 'Heuristik', 'Greedy', 'Nearest Neighbour', 'Nächster Nachbar', '2-opt', 'Rucksackproblem', 'Rucksack', 'Fakultät', 'Kombinatorik'],
+              ['travelling salesman', 'traveling salesman', 'TSP', 'round trip', 'tour', 'optimisation', 'optimization', 'brute force', 'heuristic', 'greedy', 'nearest neighbour', 'nearest neighbor', '2-opt', 'knapsack problem', 'backpack', 'factorial'],
+            ),
+          },
+        ]),
         topic('graphen', L('Graphen', 'Graphs'), [
           // Nr. 24 in docs/INFORMATIK-PLAN.md
           {
@@ -349,10 +367,6 @@ export const informatik: Subject = {
               ['running time', 'big-O notation', 'complexity', 'cost', 'counting steps', 'growth', 'logarithmic', 'linear', 'quadratic', 'exponential', 'best case', 'worst case', 'upper bound', 'P and NP', 'brute force'],
             ),
           },
-        ]),
-        topic('optimierung', L('Optimierungsprobleme', 'Optimisation problems'), [
-          // Nr. 26 in docs/INFORMATIK-PLAN.md
-          planned('handlungsreisender', L('Optimieren: Brute Force und Heuristik', 'Optimising: brute force and heuristics'), [10, 13]),
         ]),
         topic('sortieren-effizient', L('Effiziente Sortierverfahren', 'Efficient sorting algorithms'), [
           // Nr. 19 und 19a in docs/INFORMATIK-PLAN.md
