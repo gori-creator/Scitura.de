@@ -48,13 +48,6 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       drawGraph(v, { x: x - 4, y, w: full + 8, h }, show.m, labels);
       y += h + 8;
     }
-  } else if (wide) {
-    const tw = Math.round(full * 0.4);
-    drawTile(v, { x: x + full - tw, y, w: tw, h: Math.min(250, c.y + c.h - 12 - y) }, task.picture);
-    w = full - tw - 16;
-  } else {
-    drawTile(v, { x: x + full / 2 - 100, y, w: 200, h: 140 }, task.picture);
-    y += 150;
   }
 
   y += paragraph(v, task.question[v.lang], qx, y, w, { size: wide ? 14.5 : 13.5, maxLines: 8 }) + 6;
@@ -92,10 +85,16 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (s.answer.trim()) y += paragraph(v, v.tr('qYour', { a: s.answer.trim() }), qx, y, w, { size: 16, weight: 700 }) + 6;
   }
 
-  if (!s.verdict) return;
+  /** Aufgaben ohne Diagramm: Das Bild füllt den Platz unter Antworten und Lösung. */
+  const picture = (top: number) => {
+    const h = c.y + c.h - 10 - top;
+    if (!show && h >= 60) drawTile(v, { x, y: top, w: full, h }, task.picture);
+  };
+  if (!s.verdict) return picture(y + 4);
   const col = s.verdict === 'ok' ? v.th.series[2]! : s.verdict === 'wrong' ? v.th.series[1]! : v.th.muted;
   const mark = s.verdict === 'ok' ? '✓ ' : s.verdict === 'wrong' ? '✗ ' : '';
   y += paragraph(v, mark + v.tr(s.verdict === 'ok' ? 'qOk' : s.verdict === 'wrong' ? 'qNo' : 'qInvalid'), qx, y, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 2;
-  if (solution) paragraph(v, task.solution[v.lang], qx, y, w, { size: 13, maxLines: Math.max(2, Math.floor((c.y + c.h - 6 - y) / 18)) });
-  else if (s.verdict === 'wrong') paragraph(v, v.tr('qAgain'), qx, y, w, { size: 13, color: v.th.muted, maxLines: 2 });
+  if (solution) y += paragraph(v, task.solution[v.lang], qx, y, w, { size: 13, maxLines: Math.max(2, Math.floor((c.y + c.h - 6 - y) / 18)) });
+  else if (s.verdict === 'wrong') y += paragraph(v, v.tr('qAgain'), qx, y, w, { size: 13, color: v.th.muted, maxLines: 2 });
+  picture(y + 8);
 }

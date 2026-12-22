@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { defaultValues, Formatter, sanitize } from '../src/sim-core';
 import { layoutDfa, words } from '../src/sim-core/info';
+import { circleDepth, dfaFit } from '../src/sim-core/info/automaton/draw';
 import sim from '../src/simulations/informatik/automat-mit-ausgabe';
 import {
   cleanWord,
@@ -475,4 +476,32 @@ describe('Beispiele, Parameter und Texte', () => {
     expect(outputWord([], ['0'])).toBe('ε');
     expect(outputWord([null, 0, null], ['b'])).toBe('b');
   });
+});
+
+describe('Beschriftungen suchen freie Lage', () => {
+  const cases = [
+    { name: 'Ampel, Desktop', m: LIGHT, labels: lightLabels('de'), box: { x: 0, y: 0, w: 494, h: 540 } },
+    { name: 'Getränk 2 €, Desktop', m: drinks(200).m, labels: drinkLabels(drinks(200), 'de', new Formatter('de')), box: { x: 0, y: 0, w: 544, h: 312 } },
+    { name: 'Serienaddierer, Handy', m: MACHINES.find((x) => x.id === 'addierer')!.m, labels: null, box: { x: 0, y: 0, w: 315, h: 190 } },
+  ];
+  for (const { name, m, labels, box } of cases) {
+    it(`${name}: im Rahmen, neben den Kreisen und ohne einander zu verdecken`, () => {
+      const gm = dfaFit(box, m.d);
+      const sym = (k: number) => labels?.inputs[k] ?? m.d.alphabet[k]!;
+      const lay = layoutDfa(m.d, gm, (s) => s.length * 7.8, sym, box, undefined, (from, syms) =>
+        syms.map((k) => `${sym(k)} / ${labels ? (m.lambda[from]![k] === null ? 'ε' : labels.outputs[m.lambda[from]![k]!]) : '1'}`).join('\n'),
+      );
+      lay.edges.forEach((e, i) => {
+        const q = e.label;
+        expect(q.x >= 0 && q.y >= 0 && q.x + q.w <= box.w && q.y + q.h <= box.h, `${e.text} im Rahmen`).toBe(true);
+        for (const p of lay.centers) expect(circleDepth(q, p, gm.r), `${e.text} neben den Kreisen`).toBe(0);
+        // Beim Getränk mit allen 16 Pfeilen ist es eng; die Ansicht beschriftet dort nur einen
+        if (name.startsWith('Getränk')) return;
+        for (const o of lay.edges.slice(i + 1)) {
+          const r = o.label;
+          expect(q.x < r.x + r.w && r.x < q.x + q.w && q.y < r.y + r.h && r.y < q.y + q.h, `${e.text} und ${o.text}`).toBe(false);
+        }
+      });
+    });
+  }
 });
