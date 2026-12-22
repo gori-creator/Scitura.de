@@ -197,7 +197,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q2.2",
               title: L("Sortieralgorithmen analysieren (nur Leistungskurs)", "Analysing sorting algorithms (advanced course only)"),
               summary: L("Laufzeitverhalten best, worst und average case, Zeitkomplexität in O-Notation, Rekursion, Mergesort.", "Runtime behaviour best, worst and average case, time complexity in O-notation, recursion, merge sort."),
-              simulations: ["sortieren"],
+              simulations: ["sortieren", "rekursion"],
             },
           ],
         },
@@ -227,7 +227,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Rechnerarchitektur (ca. 6/10 Std.)", "Computer architecture (approx. 6/10 h)"),
           summary: L("Von-Neumann-Rechner als Struktur- und Arbeitsmodell mit Befehlszyklus und von-Neumann-Flaschenhals, maschinennahe Programme in einer Simulation; im Leistungskurs Harvard-Architektur sowie Halbaddierer und Flip-Flop aus Logik-Gattern.", "Von Neumann computer as a structural and working model with instruction cycle and von Neumann bottleneck, low-level programs in a simulation; in the advanced course Harvard architecture as well as half adder and flip-flop built from logic gates."),
-          simulations: ["von-neumann-rechner"],
+          simulations: ["addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "Q5",
@@ -257,7 +257,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.1",
               title: L("Endliche Automaten", "Finite automata"),
               summary: L("Mealy-Automat und Akzeptor modellieren, Grenzen von Akzeptoren, Turingmaschine; im Leistungskurs Kellerautomat.", "Modelling Mealy machines and acceptors, limits of acceptors, Turing machine; in the advanced course pushdown automaton."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe", "turingmaschine"],
             },
             {
               code: "Q6.2",

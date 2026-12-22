@@ -4521,6 +4521,29 @@ Steckbrief: `docs/informatik/steckbriefe/grammatiken.md`. Ablage `src/assets/sim
 | `formular` | `src/assets/sims/grammatiken/formular.webp` | 512 × 384 | Ausdrücke mit Zeichenklassen | Gezeichnetes Formular | A blank paper form on a desk with empty input boxes and short unreadable grey lines, a pen beside it, seen from a raised angle (transparent, no text) |
 | `massband` | `src/assets/sims/grammatiken/massband.webp` | 512 × 384 | Chomsky (linear beschränkte Turingmaschine) | Gezeichnetes Maßband | A yellow sewing measuring tape partly unrolled from a round case, no numbers, seen from a raised angle (transparent, no text) |
 | `papierband` | `src/assets/sims/grammatiken/papierstreifen.webp` | 512 × 384 | Chomsky (Turingmaschine) | Gezeichnete Rolle Papierstreifen | A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle (transparent, no text) |
+### Turingmaschine (turingmaschine)
+
+Steckbrief: `docs/informatik/steckbriefe/turingmaschine.md`. Ablage `src/assets/sims/turingmaschine/`. Siebzehn Fotos (Runde 101 in `docs/BILDER-WUNSCHLISTE.md`), noch offen; bis dahin steht in jeder Kachel die gezeichnete Ersatzgrafik. Band, Kopf, Regeltabelle und Diagramme bleiben gezeichnet.
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|---|
+| `inc` | `src/assets/sims/turingmaschine/zaehlwerk.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „inc“) | Zählwerk mit Ziffernrädern | A small mechanical tally counter with rotating number wheels, chrome and black, seen from the front at a slightly raised angle, the wheels blurred so no digit is readable (transparent, no text) |
+| `flip` | `src/assets/sims/turingmaschine/kippschalter.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „flip“) | Drei Kippschalter, unterschiedlich gestellt | Three metal toggle switches side by side on a small grey panel, the outer two up and the middle one down, seen from the front at a raised angle (transparent, no text) |
+| `even` | `src/assets/sims/turingmaschine/sockenpaare.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „even“), Vergleichen | Socken zu Paaren sortiert, eine übrig | Three neatly matched pairs of colourful knitted socks and one single sock lying beside them, seen from above (transparent, no text) |
+| `add` | `src/assets/sims/turingmaschine/murmeln.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „add“) | Zwei Häufchen Murmeln | Two small separate groups of glass marbles, three blue ones on the left and two orange ones on the right, seen from a raised angle (transparent, no text) |
+| `double` | `src/assets/sims/turingmaschine/dominosteine.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „double“), Vergleichen | Zwei gleiche Dominosteine | Two identical ivory domino tiles standing side by side with black dots, seen from the front at a slightly raised angle (transparent, no text) |
+| `copy` | `src/assets/sims/turingmaschine/durchschlagblock.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „copy“) | Durchschreibblock mit Durchschlag und Stift | A carbon copy pad with the top sheet lifted to show the copy underneath, unreadable wavy pencil scribbles, a pencil beside it, seen from a raised angle (transparent, no text) |
+| `anbn` | `src/assets/sims/turingmaschine/muenzstapel.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „anbn“) | Zwei gleich hohe Münzstapel | Two stacks of coins of exactly equal height standing side by side, one silver coloured and one copper coloured, blank coin faces without any symbols, seen from the front (transparent, no text) |
+| `abc` | `src/assets/sims/turingmaschine/bausteintuerme.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „abc“) | Drei gleich hohe Türme aus Holzwürfeln | Three towers of exactly three wooden cubes each, one blue, one purple and one green tower, plain cubes without letters, seen from the front at a slightly raised angle (transparent, no text) |
+| `pal` | `src/assets/sims/turingmaschine/handspiegel.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pal“) | Handspiegel | A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky (transparent, no text) |
+| `pendel` | `src/assets/sims/turingmaschine/metronom.webp` | 512 × 384 | Maschine laufen lassen und Beispiele verstehen (Beispiel „pendel“) | Metronom mit ausgeschwenktem Pendel | A classic wooden pyramid metronome with its pendulum swung to one side, seen from the front, no scale numbers (transparent, no text) |
+| `rolle` | `src/assets/sims/turingmaschine/papierstreifen.webp` | 512 × 384 | Laufen lassen bei eigener Maschine | Rolle Papierstreifen, in Felder geteilt | A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle (transparent, no text) |
+| `stift` | `src/assets/sims/turingmaschine/bleistift-radierer.webp` | 512 × 384 | Beispiele verstehen, neben dem Band-Zeit-Bild | Bleistift und Radiergummi | A yellow sharpened pencil and a pink eraser lying next to each other, seen from above at a slight angle (transparent, no text) |
+| `biber` | `src/assets/sims/turingmaschine/biber.webp` | 512 × 384 | Busy Beaver mit 2 und 3 Zuständen | Biber, ganze Figur | A real European beaver sitting upright on its hind legs holding a small twig, full body, natural wildlife photograph (transparent, no text) |
+| `damm` | `src/assets/sims/turingmaschine/biberdamm.webp` | 512 × 384 | Busy Beaver mit 4 Zuständen | Biberdamm aus Ästen mit etwas Wasser | A small beaver dam made of gnawed branches and mud with a little water behind it, cut out as a compact block, seen from a slightly raised angle (transparent, no text) |
+| `werkbank` | `src/assets/sims/turingmaschine/werkzeugkasten.webp` | 512 × 384 | Eigene Maschine; Üben (Größe der Tabelle) | Offener Werkzeugkasten | An open red metal toolbox with a few tidy hand tools, seen from the front at a raised angle (transparent, no text) |
+| `uhr` | `src/assets/sims/turingmaschine/stoppuhr.webp` | 512 × 384 | Üben (Schrittgrenze deuten) | Stoppuhr | A silver analogue stopwatch with blank dial without numbers, seen from the front (transparent, no text) |
+| `lupe` | `src/assets/sims/turingmaschine/lupe.webp` | 512 × 384 | Üben (Zustände und Schritte) | Lupe | A magnifying glass with black handle lying at an angle, seen from above (transparent, no text) |
 
 ### Endliche Automaten (endliche-automaten)
 
@@ -4727,6 +4750,91 @@ Steckbrief: `docs/informatik/steckbriefe/neuronales-netz.md`. Ablage `src/assets
 | `heft` | `src/assets/sims/neuronales-netz/vokabelheft.webp` | 384 × 384 | Überanpassung (großes Netz); Üben (Testdaten, Überanpassung) | gezeichnetes aufgeschlagenes Heft |
 | `zahnraeder` | `src/assets/sims/neuronales-netz/zahnraeder.webp` | 384 × 384 | Üben (Startgewichte, Backpropagation) | zwei gezeichnete Zahnräder |
 | `wanderer` | `src/assets/sims/neuronales-netz/wanderstiefel.webp` | 384 × 384 | Üben (Gradient Descent) | gezeichneter Wanderstiefel |
+
+### Automaten mit Ausgabe (automat-mit-ausgabe)
+
+Steckbrief: `docs/informatik/steckbriefe/automat-mit-ausgabe.md`. Ablage `src/assets/sims/automat-mit-ausgabe/`. 19 Fotos, noch nicht geliefert (Runde 103 Nr. 1–19). Diagramme, Tafeln, Bänder, Münzwerte, Lampen und Zustände sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 103.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `automat` | `src/assets/sims/automat-mit-ausgabe/getraenkeautomat.webp` | 512 × 384 | Getränkeautomat: Fenster im Automaten | gezeichneter Automat mit Flaschen und Tasten |
+| `muenzen` | `src/assets/sims/automat-mit-ausgabe/muenzen.webp` | 512 × 384 | Getränkeautomat: Kachel neben der Karte | drei gezeichnete Münzen |
+| `flasche` | `src/assets/sims/automat-mit-ausgabe/flasche.webp` | 512 × 384 | Getränkeautomat: Ausgabefach; Aufgaben | gezeichnete Flasche |
+| `rueckgabe` | `src/assets/sims/automat-mit-ausgabe/rueckgabeschale.webp` | 512 × 384 | Getränkeautomat: Kachel; Aufgaben zum Rückgeld | gezeichnete Schale mit Münzen |
+| `taster` | `src/assets/sims/automat-mit-ausgabe/ampeltaster.webp` | 512 × 384 | Ampel: Straßenszene | gezeichneter gelber Kasten mit Taste |
+| `ampel` | `src/assets/sims/automat-mit-ausgabe/fussgaengerampel.webp` | 512 × 384 | Ampel: Straßenszene; Aufgaben | gezeichnete Ampel |
+| `zebra` | `src/assets/sims/automat-mit-ausgabe/zebrastreifen.webp` | 512 × 384 | Ampel: Straßenszene | gezeichnete Streifen |
+| `paritaet` | `src/assets/sims/automat-mit-ausgabe/datenkabel.webp` | 512 × 384 | Tafel: Paritätsbit | zwei Stecker mit Kabel |
+| `invert` | `src/assets/sims/automat-mit-ausgabe/negativ.webp` | 512 × 384 | Tafel: Bit-Invertierer | Filmstreifen mit zwei Bildern |
+| `zweite` | `src/assets/sims/automat-mit-ausgabe/reissverschluss.webp` | 512 × 384 | Tafel: jedes zweite Zeichen | gezeichneter Reißverschluss |
+| `schieben` | `src/assets/sims/automat-mit-ausgabe/foerderband.webp` | 512 × 384 | Tafel: Verzögerung um einen Takt | Band mit drei Kisten |
+| `wechsel` | `src/assets/sims/automat-mit-ausgabe/kippschalter.webp` | 512 × 384 | Tafel: Wechsel melden | gezeichneter Kippschalter |
+| `doppelt` | `src/assets/sims/automat-mit-ausgabe/wuerfelpaar.webp` | 512 × 384 | Tafel: zwei gleiche melden | zwei Würfel mit gleicher Zahl |
+| `drei` | `src/assets/sims/automat-mit-ausgabe/drei-kegel.webp` | 512 × 384 | Tafel: 111 erkennen | drei Kegel |
+| `addierer` | `src/assets/sims/automat-mit-ausgabe/rechenrahmen.webp` | 512 × 384 | Tafel: Serienaddierer | Rechenrahmen mit Kugeln |
+| `baukasten` | `src/assets/sims/automat-mit-ausgabe/baukasten.webp` | 512 × 384 | Entwerfen; Aufgaben | drei verbundene Kugeln |
+| `stempel` | `src/assets/sims/automat-mit-ausgabe/stempel.webp` | 512 × 384 | Entwerfen: richtig | Stempel mit Haken |
+| `lupe` | `src/assets/sims/automat-mit-ausgabe/lupe.webp` | 512 × 384 | Entwerfen: Gegenbeispiel | gezeichnete Lupe |
+| `karten` | `src/assets/sims/automat-mit-ausgabe/karteikarten.webp` | 512 × 384 | Aufgaben ohne Diagramm | gezeichneter Kartenstapel |
+### Halb- und Volladdierer (addierer)
+
+Steckbrief: `docs/informatik/steckbriefe/addierer.md`. Ablage `src/assets/sims/addierer/`. Zehn Fotos, noch nicht geliefert (Runde 102 Nr. 1–10); Titelbild Runde 102 Nr. 11, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Kette und Zeitdiagramm sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 102.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `brett` | `src/assets/sims/addierer/steckbrett.webp` | 384 × 384 | Halbaddierer; Üben (Halbaddierer) | gezeichnetes Steckbrett mit Baustein und Lämpchen |
+| `abakus` | `src/assets/sims/addierer/rechenrahmen.webp` | 384 × 384 | Halbaddierer; Üben (Wert) | gezeichneter Rechenrahmen |
+| `baustein` | `src/assets/sims/addierer/addiererbaustein.webp` | 384 × 384 | Volladdierer; Üben (Volladdierer, Gatterzahl) | gezeichneter Baustein mit 16 Beinchen |
+| `zaehlwerk` | `src/assets/sims/addierer/zaehlwerk.webp` | 384 × 384 | Addierwerk (4 Bit) | gezeichnetes Zählwerk mit vier Walzen |
+| `heft` | `src/assets/sims/addierer/rechenheft.webp` | 384 × 384 | Üben (schriftlich addieren) | gezeichnete Heftseite mit Kästchen |
+| `prozessor` | `src/assets/sims/addierer/prozessor.webp` | 384 × 384 | Addierwerk (8 Bit) | gezeichneter Prozessor mit Anschlüssen |
+| `domino` | `src/assets/sims/addierer/dominosteine.webp` | 384 × 384 | Laufzeit; Üben (Zeiten) | gezeichnete kippende Dominosteine |
+| `uhr` | `src/assets/sims/addierer/stoppuhr.webp` | 384 × 384 | Laufzeit; Üben (längster Weg) | gezeichnete Stoppuhr |
+| `rechner` | `src/assets/sims/addierer/taschenrechner.webp` | 384 × 384 | Üben (Summe) | gezeichneter Taschenrechner |
+| `maschine` | `src/assets/sims/addierer/rechenmaschine.webp` | 384 × 384 | Üben (Übertrag, Formeln) | gezeichnete Zahnräder mit Kurbel |
+### Rekursion (rekursion)
+
+Steckbrief: `docs/informatik/steckbriefe/rekursion.md`. Ablage `src/assets/sims/rekursion/`. Drei Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 38 Nr. 1–12); Titelbild Runde 38 Nr. 13, bis dahin `thumb.svg`. Stapel, Bäume, Türme und Grafiken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 38.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `matroschka` | `src/assets/sims/rekursion/matroschka.webp` (aus `pseudocode-werkstatt/matroschka.webp`) | 384 × 384 | Aufrufstapel (Fakultät), Aufrufbaum (Kette), Üben (Funktion reparieren) | gezeichnetes Motiv |
+| `teller` | `src/assets/sims/rekursion/tellerstapel.webp` (aus `pseudocode-werkstatt/tellerstapel.webp`) | 384 × 384 | Aufrufstapel (Zweierpotenz), Üben (Stapel) | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/rekursion/treppe.webp` (aus `roboter-programmieren/treppe.webp`) | 384 × 384 | Aufrufstapel (Summe) | gezeichnetes Motiv |
+| `spiegel` | `src/assets/sims/rekursion/spiegel-im-spiegel.webp` | 384 × 384 | Aufrufstapel (Wort umdrehen); Üben (Was heißt rekursiv?) | gezeichnete ineinander liegende Rahmen |
+| `domino` | `src/assets/sims/rekursion/dominosteine.webp` | 384 × 384 | Aufrufstapel (Quersumme) | gezeichnete kippende Steine |
+| `bumerang` | `src/assets/sims/rekursion/bumerang.webp` | 384 × 384 | Aufrufstapel (Ausgabe davor und danach) | gezeichneter Bumerang |
+| `notizen` | `src/assets/sims/rekursion/notizzettel.webp` | 384 × 384 | Aufrufbaum (mit Merken) | drei gezeichnete Zettel |
+| `kaninchen` | `src/assets/sims/rekursion/kaninchen.webp` | 384 × 384 | Aufrufbaum (Fibonacci ohne Merken); Üben (Warum so langsam?) | zwei gezeichnete Kaninchen |
+| `gitter` | `src/assets/sims/rekursion/gehwegplatten.webp` | 384 × 384 | Aufrufbaum (Wege im Gitter); Aufrufstapel (Euclidean Algorithm) | gezeichnetes Plattengitter mit Weg |
+| `hanoi` | `src/assets/sims/rekursion/hanoi-holzspiel.webp` | 384 × 384 | Tower of Hanoi (selbst spielen); Üben | gezeichnetes Brett mit drei Stäben |
+| `farn` | `src/assets/sims/rekursion/farnwedel.webp` | 384 × 384 | Grafik (Koch-Kurve) | gezeichneter Farn |
+| `romanesco` | `src/assets/sims/rekursion/romanesco.webp` | 384 × 384 | Grafik (Sierpinski-Dreieck) | gezeichnete Röschen in Spiralen |
+| `eiskristall` | `src/assets/sims/rekursion/eiskristall.webp` | 384 × 384 | Grafik (Koch-Schneeflocke) | gezeichneter sechsstrahliger Stern |
+| `winterbaum` | `src/assets/sims/rekursion/winterbaum.webp` | 384 × 384 | Grafik (Baum) | gezeichneter verzweigter Baum |
+| `spieluhr` | `src/assets/sims/rekursion/spieluhr.webp` | 384 × 384 | Rekursion und Schleife; Üben (Rekursion und Schleifen) | gezeichnete Spieluhr mit Kurbel |
+
+### Speichern mit Flipflops (flipflop)
+
+Steckbrief: `docs/informatik/steckbriefe/flipflop.md`. Ablage `src/assets/sims/flipflop/`. Fünfzehn Fotos, noch nicht geliefert (Runde 104 Nr. 1–15); Titelbild Runde 104 Nr. 16, bis dahin `thumb.svg`. Gatter, Leitungen, Tafeln, Diagramme, Register und Zähler sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 104.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `wippschalter` | `src/assets/sims/flipflop/wippschalter.webp` | 384 × 384 | RS-Flipflop; Üben (NOR) | gezeichneter Wippschalter |
+| `ruftaster` | `src/assets/sims/flipflop/ruftaster.webp` | 384 × 384 | RS-Flipflop; Üben (speichernde Eingänge) | gezeichneter Ruftaster mit Lampe |
+| `klingel` | `src/assets/sims/flipflop/klingeltaster.webp` | 384 × 384 | RS-Flipflop (Gegenbeispiel); Üben (NAND) | gezeichneter Klingeltaster |
+| `wippe` | `src/assets/sims/flipflop/wippe.webp` | 384 × 384 | Verboten; Üben (schnelleres Gatter) | gezeichnete Wippe |
+| `brett` | `src/assets/sims/flipflop/steckbrett.webp` | 384 × 384 | Verboten | gezeichnetes Steckbrett |
+| `quarz` | `src/assets/sims/flipflop/quarz.webp` | 384 × 384 | Takt; Zähler; Üben (Latch) | gezeichneter Quarz |
+| `drehkreuz` | `src/assets/sims/flipflop/drehkreuz.webp` | 384 × 384 | Takt; Üben (Flipflop) | gezeichnetes Drehkreuz |
+| `ampel` | `src/assets/sims/flipflop/ampeltaster.webp` | 384 × 384 | Takt; Üben (Impulsfolge) | gezeichneter Ampeltaster |
+| `riegel` | `src/assets/sims/flipflop/speicherriegel.webp` | 384 × 384 | Register; Üben (Zahl der Werte) | gezeichneter Speicherriegel |
+| `dip` | `src/assets/sims/flipflop/schalterreihe.webp` | 384 × 384 | Register (laden); Üben (Zahl der Flipflops) | gezeichnete Schalterreihe |
+| `laufschrift` | `src/assets/sims/flipflop/laufschrift.webp` | 384 × 384 | Register (schieben); Üben (Schieberegister) | gezeichnete Leuchtanzeige |
+| `stecker` | `src/assets/sims/flipflop/netzstecker.webp` | 384 × 384 | Register | gezeichnete Steckdose mit Stecker |
+| `stick` | `src/assets/sims/flipflop/usbstick.webp` | 384 × 384 | Register | gezeichneter USB-Stick |
+| `uhr` | `src/assets/sims/flipflop/armbanduhr.webp` | 384 × 384 | Zähler; Üben (Zählerstand) | gezeichnete Armbanduhr |
+| `stift` | `src/assets/sims/flipflop/druckkugelschreiber.webp` | 384 × 384 | Zähler; Üben (Teiler) | gezeichneter Kugelschreiber |
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -157,7 +157,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("IMP Informatik: Schaltnetze, Speicher und Netzwerke", "IMP computer science: circuits, memory and networks"),
           summary: L("Gatter AND, OR, NOT, NAND, NOR, XOR, Schaltnetze und Wahrheitstafeln, Halb- und Volladdierer bis Mehrbitaddierer, bistabile Bauteile (Latch, Flipflop), Subnetze, Routing und Namensauflösung in Simulationsumgebungen.", "Gates AND, OR, NOT, NAND, NOR, XOR, circuits and truth tables, half and full adders up to multi-bit adders, bistable components (latch, flip-flop), subnets, routing and name resolution in simulation environments."),
-          simulations: ["logikgatter", "routing"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing"],
         },
         {
           code: "10.3",
@@ -228,6 +228,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF6",
           title: L("Basisfach: Rekursion", "Basic course: recursion"),
           summary: L("Rekursive Algorithmen mit Basis und Rekursionsschritt (Türme von Hanoi, Baumtraversierung), Teile-und-herrsche, Implementierung (Fakultät, Fibonacci, Kochsche Schneeflocke).", "Recursive algorithms with base case and recursive step (towers of Hanoi, tree traversal), divide and conquer, implementation (factorial, Fibonacci, Koch snowflake)."),
+          simulations: ["rekursion"],
         },
         {
           code: "BF7",
@@ -245,7 +246,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF9",
           title: L("Basisfach: Automaten und formale Sprachen", "Basic course: automata and formal languages"),
           summary: L("Anwendungen von Automaten, endliche Automaten mit und ohne Ausgabe (Mealy), Zustandsdiagramm und Übergangstabelle ineinander überführen, Einsatz in GUI und Protokollen.", "Applications of automata, finite automata with and without output (Mealy), converting between state diagram and transition table, use in GUIs and protocols."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "BF10",
@@ -285,12 +286,13 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF6",
           title: L("Leistungsfach: Rekursion", "Advanced course: recursion"),
           summary: L("Wie im Basisfach, zusätzlich Rekursionsabläufe am Aufrufstapel und Baum darstellen, iterativ und rekursiv vergleichen, Backtracking (Acht-Damen-Problem).", "As in the basic course, in addition showing recursion on the call stack and as a tree, comparing iterative and recursive solutions, backtracking (eight queens)."),
+          simulations: ["rekursion"],
         },
         {
           code: "LF7",
           title: L("Leistungsfach: Rechner und Netze", "Advanced course: computers and networks"),
           summary: L("Schaltnetze aus Gattern, Halb- und Volladdierer, Mehrbitaddierer, SR- und D-Latch, boolesche Algebra, Normalformen, Vereinfachen mit KV-Diagrammen, Von-Neumann-Modellmaschine, Mikroprogramme und Assemblerprogramme, Paketvermittlung, Schichtenmodell (TCP/IP), Sequenzdiagramme.", "Circuits from gates, half and full adders, multi-bit adders, SR and D latches, Boolean algebra, normal forms, simplifying with Karnaugh maps, von Neumann model machine, micro-programs and assembler programs, packet switching, layer model (TCP/IP), sequence diagrams."),
-          simulations: ["logikgatter", "routing", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "routing", "von-neumann-rechner"],
         },
         {
           code: "LF8",

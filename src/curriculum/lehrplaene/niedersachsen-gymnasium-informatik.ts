@@ -79,13 +79,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S4.1",
           title: L("Automatisierte Prozesse im Alltag", "Automated processes in everyday life"),
           summary: L("Beispiele automatisierter Abläufe erkennen und beschreiben, Auswirkungen auf Alltag und Beruf.", "Recognising and describing examples of automated processes, effects on everyday life and work."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "automat-mit-ausgabe"],
         },
         {
           code: "S4.2",
           title: L("Modellierung von Automaten", "Modelling automata"),
           summary: L("Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.", "Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "S4.3",
@@ -160,7 +160,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF1.1",
               title: L("Grundlagen der Algorithmik", "Foundations of algorithmics"),
               summary: L("Funktionsweise gegebener Algorithmen analysieren, in Worten darstellen; Variablentypen, lokale und globale Variablen, Übergabeparameter und Rückgabewerte. Nur eA: Effizienz mit Abschätzung von Speicherbedarf und Operationenzahl, Rekursion, Teile-und-herrsche.", "Analysing given algorithms and describing them verbally; variable types, local and global variables, parameters and return values. Advanced level only: efficiency with estimates of memory and number of operations, recursion, divide and conquer."),
-              simulations: ["pseudocode-werkstatt"],
+              simulations: ["pseudocode-werkstatt", "rekursion"],
             },
             {
               code: "LF1.2",
@@ -213,7 +213,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF3.1",
               title: L("Automatenmodelle", "Automaton models"),
               summary: L("Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat.", "Deterministic finite automaton and Mealy machine, developing and analysing state graphs, limits of finite automata. Advanced level only: pushdown automaton."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "automat-mit-ausgabe"],
             },
             {
               code: "LF3.2",

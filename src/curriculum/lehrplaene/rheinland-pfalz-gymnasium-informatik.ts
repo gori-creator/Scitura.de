@@ -98,7 +98,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ISN.2",
               title: L("Rechnen und Speichern mit Logikgattern", "Computing and storing with logic gates"),
               summary: L("Grundverständnis der technischen Funktionsweise: Logikgatter (NOT, AND, OR, XOR), einfache Rechen- und Speicherschaltungen.", "Basic understanding of the technology: logic gates (NOT, AND, OR, XOR), simple arithmetic and memory circuits."),
-              simulations: ["logikgatter"],
+              simulations: ["logikgatter", "addierer", "flipflop"],
             },
             {
               code: "ISN.3",
@@ -150,7 +150,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF2",
           title: L("Grundfach: Aufbau und Funktionsweise eines Rechners", "Basic course: structure and operation of a computer"),
           summary: L("Assembler und Maschinensprache (Registermaschine als Modellrechner), Übersetzung und Interpretation, Komponenten eines Rechners (Von-Neumann-Architektur, Buskonzept), logische Grundlagen, Schaltnetze und Schaltwerke.", "Assembler and machine language (register machine as a model computer), translation and interpretation, components of a computer (von Neumann architecture, bus concept), logic basics, combinational and sequential circuits."),
-          simulations: ["logikgatter", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "GF3",
@@ -162,13 +162,13 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF4",
           title: L("Grundfach: Algorithmisches Problemlösen", "Basic course: algorithmic problem solving"),
           summary: L("Algorithmusbegriff, historische Bedeutung, Kontrollstrukturen, Datenstrukturen, Darstellungsformen, Problemanalyse und Entwurfsstrategien, Korrektheit und Effizienz, Implementierung, praktische Grenzen (exponentieller Aufwand), prinzipielle Grenzen (Berechnungsmodell, Church-Turing-These).", "Concept of algorithm, historical importance, control structures, data structures, forms of representation, problem analysis and design strategies, correctness and efficiency, implementation, practical limits (exponential effort), fundamental limits (model of computation, Church–Turing thesis)."),
-          simulations: ["sortieren", "pseudocode-werkstatt", "suchen"],
+          simulations: ["sortieren", "pseudocode-werkstatt", "suchen", "turingmaschine"],
         },
         {
           code: "GF5",
           title: L("Grundfach: Informatische Modellierung", "Basic course: computing modelling"),
           summary: L("Zustandsbasierte Modelle (Basiskonzepte, Darstellung, Systembeschreibung, Simulation), objektorientierte Modellierung (Basiskonzepte, Beziehungen, Vererbung, Prinzipien) und Implementierung zu einfachen Problembereichen.", "State-based models (basic concepts, representation, system description, simulation), object-oriented modelling (basic concepts, relations, inheritance, principles) and implementation for simple problem domains."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
         },
         {
           code: "GF6",
@@ -180,7 +180,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "grammatiken"],
+          simulations: ["endliche-automaten", "grammatiken", "turingmaschine"],
         },
         {
           code: "LF2",
@@ -198,12 +198,13 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF4",
           title: L("Leistungsfach: Algorithmen und Datenstrukturen", "Advanced course: algorithms and data structures"),
           summary: L("Algorithmusbegriff, Basiskonzepte und Kontrollstrukturen (auch Rekursion), Datenstrukturen, Entwurfsstrategien, Standardalgorithmen, Korrektheit und Effizienz.", "Concept of algorithm, basic concepts and control structures (also recursion), data structures, design strategies, standard algorithms, correctness and efficiency."),
-          simulations: ["sortieren", "suchen"],
+          simulations: ["sortieren", "suchen", "rekursion"],
         },
         {
           code: "LF5",
           title: L("Leistungsfach: Grenzen algorithmisch arbeitender Systeme", "Advanced course: limits of algorithmic systems"),
           summary: L("Präzisierung des Algorithmusbegriffs (Turingmaschine, Registermaschine, WHILE-Sprache, Church-Turing-These), Berechenbarkeit und Entscheidbarkeit, nicht berechenbare Funktionen, Halteproblem, exponentieller Aufwand (Handlungsreisender, Rucksack), Näherungslösungen.", "Making the concept of algorithm precise (Turing machine, register machine, WHILE language, Church–Turing thesis), computability and decidability, non-computable functions, the halting problem, exponential effort (travelling salesman, knapsack), approximations."),
+          simulations: ["turingmaschine"],
         },
         {
           code: "LF6",

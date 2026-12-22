@@ -141,13 +141,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK1",
           title: L("Grundkurs LB 1: Technische Informatik (10 Ustd.)", "Basic course LA 1: technical computer science (10 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.", "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."),
-          simulations: ["logikgatter", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "von-neumann-rechner"],
         },
         {
           code: "GK2",
           title: L("Grundkurs LB 2: Algorithmierung und Programmierung (20 Ustd.)", "Basic course LA 2: algorithms and programming (20 lessons)"),
           summary: L("Erweiterter Algorithmusbegriff, strukturierte Datentypen (Zeichenkette, Feld), Unterprogramme, Objektorientierung (Vererbung, Kapselung, Polymorphie), Rekursion und Iteration, Effizienz und Komplexität, Grenzen der Berechenbarkeit.", "Extended concept of algorithm, structured data types (string, array), subprograms, object orientation (inheritance, encapsulation, polymorphism), recursion and iteration, efficiency and complexity, limits of computability."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "rekursion"],
         },
         {
           code: "GK3",
@@ -188,13 +188,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK1",
           title: L("Leistungskurs LB 1: Technische Informatik (18 Ustd.)", "Advanced course LA 1: technical computer science (18 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen, Simulation, Von-Neumann-Rechner, Entwicklungen der Rechnerarchitektur.", "Theoretical foundations of digital circuits, simulation, von Neumann computer, developments in computer architecture."),
-          simulations: ["logikgatter", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
         },
         {
           code: "LK2",
           title: L("Leistungskurs LB 2: Datenstrukturen und Algorithmen (32 Ustd.)", "Advanced course LA 2: data structures and algorithms (32 lessons)"),
           summary: L("Strukturierte und dynamische Datenstrukturen, Unterprogramme, algorithmische Problemlösestrategien, Anwendungen wie Fraktale, Dijkstra und Sortieralgorithmen.", "Structured and dynamic data structures, subprograms, algorithmic problem-solving strategies, applications such as fractals, Dijkstra and sorting algorithms."),
-          simulations: ["sortieren"],
+          simulations: ["sortieren", "rekursion"],
         },
         {
           code: "LK3",
