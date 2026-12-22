@@ -143,10 +143,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[94, 76], [132, 110], [142, 100], [104, 68]], p.fill(3, 0.6), true);
     p.label('?', 68, 54, 28);
   },
-  becher: (p) => {
-    for (const x of [30, 72, 114]) p.path([[x - 16, 30], [x + 20, 30], [x + 12, 104], [x - 8, 104]], p.grey, true);
-    for (const x of [30, 72, 114]) p.path([[x - 18, 30], [x + 22, 30]]);
-  },
   baukasten: (p) => {
     p.path([[36, 84], [80, 30], [126, 84], [36, 84]]);
     for (const [x, y, c] of [[36, 84, 0], [80, 30, 3], [126, 84, 2]] as const) p.disc(x, y, 18, p.fill(c, 0.65));
