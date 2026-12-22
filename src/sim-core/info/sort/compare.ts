@@ -5,7 +5,7 @@
  */
 import { txt, type Counters, type Step, type Txt } from '../steps';
 import type { Role } from '../style';
-import { mergeCount, mergeMoves, mergeTrace, quickCount, quickTrace, type DivideStep, type DivideTrace, type PivotRule, type SortItem } from './divide';
+import { mergeCount, mergeMoves, mergeTrace, quickWork, quickTrace, type DivideStep, type DivideTrace, type PivotRule, type SortItem } from './divide';
 import { ALGO_SHORT, counterNames, makeInput, RANDOM_RUNS, runSort, STABLE, type Algo, type CostKind, type Metric, type SortRun, type SortState } from './simple';
 
 export type AnyAlgo = Algo | 'merge' | 'quick';
@@ -137,7 +137,7 @@ function countSimple(algo: Algo, input: readonly number[]): Work {
 export function workOf(algo: AnyAlgo, input: readonly number[], rule: PivotRule = 'letztes', seed = 1): Work {
   if (algo === 'merge') return { cmp: mergeCount(input), mov: mergeMoves(input.length) };
   if (algo === 'quick') {
-    const q = quickCount(input, rule, seed);
+    const q = quickWork(input, rule, seed);
     return { cmp: q.cmp, mov: q.swaps };
   }
   return countSimple(algo, input);

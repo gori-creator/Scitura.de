@@ -360,8 +360,14 @@ export function quickLines(rule: PivotRule): { base: number; pivot: number; look
 export function mergeCount(values: readonly number[]): number {
   return mergeCore(toItems(values));
 }
-export function quickCount(values: readonly number[], rule: PivotRule, seed = 1): { cmp: number; depth: number; swaps: number } {
-  return quickCore(toItems(values), rule, seededRandom(seed * 31 + 5));
+export function quickCount(values: readonly number[], rule: PivotRule, seed = 1): { cmp: number; depth: number } {
+  const { cmp, depth } = quickCore(toItems(values), rule, seededRandom(seed * 31 + 5));
+  return { cmp, depth };
+}
+/** Vergleiche und Vertauschungen von Quicksort (derselbe Lauf wie `quickCount`). */
+export function quickWork(values: readonly number[], rule: PivotRule, seed = 1): { cmp: number; swaps: number } {
+  const { cmp, swaps } = quickCore(toItems(values), rule, seededRandom(seed * 31 + 5));
+  return { cmp, swaps };
 }
 /** Merge Sort: So oft wird ein Wert in eine neue Liste gelegt (Summe aller Teillängen ab zwei Werten). */
 export function mergeMoves(n: number): number {

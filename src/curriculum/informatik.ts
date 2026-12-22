@@ -221,7 +221,7 @@ export const informatik: Subject = {
             slug: L('sortieren', 'sorting'),
             title: L('Sortierverfahren im Vergleich', 'Comparing sorting algorithms'),
             summary: L(
-              'Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort auf denselben Daten um die Wette laufen lassen: Vergleiche und Bewegungen zählen, Aufwand über n, günstigster und ungünstigster Fall, Stabilität und Speicher. Dazu passende Verfahren für Alltagsfälle wählen. Mit Aufgaben.',
+              'Bubble Sort, Selection Sort, Insertion Sort, Merge Sort und Quicksort auf denselben Daten um die Wette laufen lassen: Vergleiche und Bewegungen zählen, Aufwand über n, günstigster und ungünstigster Fall, Stabilität und Speicher. Für Alltagsfälle das passende Verfahren wählen. Mit Aufgaben.',
               'Let Bubble Sort, Selection Sort, Insertion Sort, Merge Sort and Quicksort race on the same data: count comparisons and moves, cost over n, best and worst case, stability and memory. Then choose fitting algorithms for everyday cases. With tasks.',
             ),
             grades: [8, 13],
