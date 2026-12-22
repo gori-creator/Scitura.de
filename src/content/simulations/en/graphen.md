@@ -284,7 +284,7 @@ The two questions sound alike but are very different. For Euler paths a look at 
 
 ## Outlook: shortest paths with weights
 
-Breadth-first search counts edges. If the edges have weights, such as kilometres, you need another method, for example **Dijkstra's algorithm**. It always picks the node with the shortest distance so far. It requires that no weight is negative.
+Breadth-first search counts edges. If the edges have weights, such as kilometres, you need another method, for example [**Dijkstra's algorithm**](../dijkstra/). It always picks the node with the shortest distance so far. It requires that no weight is negative.
 
 ## How to use the simulation
 

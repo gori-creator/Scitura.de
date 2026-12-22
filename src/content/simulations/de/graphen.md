@@ -284,7 +284,7 @@ Die beiden Fragen klingen ähnlich, sind aber sehr verschieden. Für Eulerwege g
 
 ## Ausblick: kürzeste Wege mit Gewichten
 
-Die Breitensuche zählt Kanten. Haben die Kanten Gewichte, etwa Kilometer, braucht man ein anderes Verfahren, zum Beispiel den **Algorithmus von Dijkstra**. Er wählt immer den Knoten mit der bisher kürzesten Strecke. Er setzt voraus, dass kein Gewicht negativ ist.
+Die Breitensuche zählt Kanten. Haben die Kanten Gewichte, etwa Kilometer, braucht man ein anderes Verfahren, zum Beispiel den [**Algorithmus von Dijkstra**](../dijkstra/). Er wählt immer den Knoten mit der bisher kürzesten Strecke. Er setzt voraus, dass kein Gewicht negativ ist.
 
 ## So benutzt du die Simulation
 
