@@ -48,7 +48,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.1",
           title: L("Entscheidungen treffen und Spiele gestalten (ca. 10 Std.)", "Making decisions and designing games (approx. 10 h)"),
           summary: L("Variablen, EVAS-nahes Prinzip, Bedingungen mit Vergleichs- und logischen Operatoren, Verzweigungen, kopfgesteuerte Schleifen, Programme testen und Fehler suchen.", "Variables, the input-processing-output principle, conditions with comparison and logical operators, branches, pre-test loops, testing programs and finding errors."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "aussagenlogik"],
         },
         {
           code: "6.2",
@@ -155,7 +155,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.3",
           title: L("Grundlagen der Digitalisierung (ca. 8 Std.)", "Fundamentals of digitalisation (approx. 8 h)"),
           summary: L("Von-Neumann-Modell mit Simulation maschinennaher Programmierung, binäre Signale (logische Verknüpfung von Bits, binäre Addition), Grenzen der Zahlendarstellung, Chancen und Risiken der Digitalisierung.", "Von Neumann model with a simulation of low-level programming, binary signals (logical operations on bits, binary addition), limits of number representation, opportunities and risks of digitalisation."),
-          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "logikgatter", "von-neumann-rechner", "aussagenlogik", "binaer-rechnen"],
         },
       ],
     },
@@ -243,7 +243,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.1",
               title: L("Vernetzte Systeme", "Networked systems"),
               summary: L("Schichtenmodell, Protokolle, Adressierung, Netzkoppelelemente, Transportprotokolle, Client-Server und DNS; im Leistungskurs Routing.", "Layer model, protocols, addressing, network devices, transport protocols, client-server and DNS; in the advanced course routing."),
-              simulations: ["routing"],
+              simulations: ["routing", "schichtenmodell"],
             },
             {
               code: "Q5.2",

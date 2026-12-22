@@ -76,7 +76,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N1",
           title: L("Netzwerke und Internet: Kommunikation und Protokolle", "Networks and the internet: communication and protocols"),
           summary: L("Kommunikationsmodell (Sender, Empfänger, Nachricht, Medium), Protokolle mit Sequenznummern und Handshake, eigene Protokolle mit Sequenzdiagramm, HTTP und HTTPS, Netzwerke im Alltag, Übertragungsmedien, Paketvermittlung, Topologien, Wegefindung mit Routingtabellen.", "Communication model (sender, receiver, message, medium), protocols with sequence numbers and handshakes, own protocols with sequence diagrams, HTTP and HTTPS, networks in daily life, transmission media, packet switching, topologies, path finding with routing tables."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "schichtenmodell"],
         },
         {
           code: "N2",
@@ -112,7 +112,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK3",
           title: L("Betriebs- und Kommunikationssysteme: Kommunikationssysteme", "Operating and communication systems: communication systems"),
           summary: L("Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation.", "Layer model, addressing, packet switching, connectionless and connection-oriented, internet protocols (IP, DNS, HTTP(S), IMAP/SMTP, SSH), security risks (man-in-the-middle, phishing, malware) and defence, path finding in a decentralised network, sequence diagrams and own protocols, web applications and consequences of network-based communication."),
-          simulations: ["internet-weg", "routing"],
+          simulations: ["internet-weg", "routing", "schichtenmodell"],
         },
         {
           code: "AD1",

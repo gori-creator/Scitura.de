@@ -150,7 +150,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.2.1",
               title: L("Algorithmen entwerfen, implementieren und beurteilen", "Designing, implementing and assessing algorithms"),
               summary: L("Variablen, arithmetische, Vergleichs- und Boolesche Operatoren, Variablenbelegungstabellen, Funktionen als Unterprogramme und Modularisierung.", "Variables, arithmetic, comparison and Boolean operators, variable assignment tables, functions as subprograms and modularisation."),
-              simulations: ["pseudocode-werkstatt", "struktogramm"],
+              simulations: ["pseudocode-werkstatt", "aussagenlogik", "struktogramm"],
             },
             {
               code: "8.2.2",

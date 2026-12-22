@@ -98,6 +98,100 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 6 | `er-modell` | a wooden table with three small open wooden boxes in a row filled with blank cards, one box blue, one green, one orange, and thin red threads running from single cards in one box to cards in the next box, no writing, seen from above at an angle | offen |
 
+## Runde 111 · Informatik: Bilder für `schichtenmodell` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r111-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Schichten, Köpfe, Zeitdiagramm und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Dreizehn weitere Fotos sind schon da und aus `internet-weg`, `routing` und `kellerautomat` übernommen. Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lieferwagen.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 2 | `einschreiben.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 3 | `postkarte.webp` | 512 × 384 | transparent | schichtenmodell | mittel | offen |
+| 4 | `megafon.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+| 5 | `headset.webp` | 512 × 384 | transparent | schichtenmodell | mittel | offen |
+| 6 | `briefwaage.webp` | 512 × 384 | transparent | schichtenmodell | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Overhead; Üben (Art 11) | ca. 200 × 140 / ca. 260 × 150 | Kastenwagen mit Paket |
+| 2 | TCP, Bestätigung; Üben (Art 5) | ca. 200 × 140 / ca. 260 × 150 | Umschlag mit Rückschein |
+| 3 | Üben (Art 6, UDP) | ca. 200 × 140 / ca. 260 × 150 | Postkarte |
+| 4 | TCP gegen UDP (Spiel) | ca. 200 × 140 / ca. 260 × 150 | Megafon mit Schallbögen |
+| 5 | Aufgaben der Schichten (Dolmetschen) | ca. 200 × 140 / ca. 260 × 150 | Kopfhörer mit Mikrofon |
+| 6 | Overhead; Üben (Arten 9, 10) | ca. 200 × 140 / ca. 260 × 150 | Briefwaage mit Umschlag |
+
+### Prompts
+
+1. > A small plain delivery van seen from the side at a slight angle, rear door open with two cardboard parcels visible inside
+2. > A sealed white envelope with a blank red registered-mail sticker lying next to a small blank return receipt card with a pen scribble
+3. > A single blank picture postcard lying at a slight angle, the address side up with empty ruled lines and a plain coloured stamp
+4. > A white and orange handheld megaphone seen from the side, slightly tilted
+5. > A black over-ear headset with a flexible microphone arm, as used by interpreters, lying at an angle
+6. > A small metal postal letter scale with a single white envelope on its plate, blank display
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schichtenmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `schichtenmodell` | a set of four nested open boxes in different pale blue shades, the smallest one in the middle holding a small white letter, standing on a light table with a thin arrow drawn towards them | offen |
+
+## Runde 110 · Informatik: Bilder für `aussagenlogik` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r110-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tafeln, Programme und KV-Diagramme zeichnet die Simulation selbst; die Fotos zeigen die Alltagsszenen. Zwölf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/aussagenlogik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `regenschirm.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 2 | `messlatte.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 3 | `ampel.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 4 | `eis-und-kuchen.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 5 | `fahrradlicht.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+| 6 | `spuelmaschine.webp` | 512 × 384 | transparent | aussagenlogik | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Szene „Regenschirm“ | ca. 300 × 200 / ca. 340 × 140 | gezeichneter Schirm |
+| 2 | Szene und Bedingung „Achterbahn“ | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Messlatte mit Zeiger |
+| 3 | Szene „Fußgängerampel“, Rangfolge, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Fußgängerampel |
+| 4 | Szene „Nachtisch“, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnetes Eis und Kuchenstück |
+| 5 | Szene „Fahrradlicht“ | ca. 300 × 200 / ca. 340 × 140 | gezeichnetes Fahrrad mit Lampe |
+| 6 | Szene „Spülmaschine“, Üben | ca. 300 × 200 / ca. 340 × 140 | gezeichnete Spülmaschine |
+
+### Prompts
+
+1. > An open dark blue umbrella with a wooden hooked handle, some raindrops on the fabric, standing slightly tilted, seen from the side at a slightly raised angle
+2. > A freestanding wooden height gauge post as used at the entrance of an amusement ride, with a red horizontal marker bar and plain tick marks without any numbers, a small section of roller coaster track behind it
+3. > A pedestrian traffic light on a short pole with two round lamps, the upper one glowing red, the lower one dark green, no figures or symbols in the lamps, seen from the front at a slight angle
+4. > One scoop of vanilla ice cream in a small glass bowl next to one slice of strawberry cake on a small white plate, seen from the front at a slightly raised angle
+5. > A city bicycle front wheel and handlebar with a glowing white headlamp casting a soft cone of light, seen from the side, no brand marks
+6. > A small freestanding white dishwasher with its door half open showing clean plates and glasses in the lower rack, seen from the front at a slight angle, completely blank control panel
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/aussagenlogik.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `aussagenlogik` | two large brass keys in two separate locks of one small wooden door, a small green lamp glowing above, two light switches beside it | offen |
+
 ## Runde 53 · Informatik: Bilder für `objekte-klassen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–52 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r53-<lauf>`.
