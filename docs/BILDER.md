@@ -4790,6 +4790,24 @@ Steckbrief: `docs/informatik/steckbriefe/merge-sort.md`. Ablage `src/assets/sims
 | `kiste` | `src/assets/sims/merge-sort/leere-kiste.webp` | 384 × 384 | Aufwand (zusätzlicher Speicher); Üben | gezeichnete leere Holzkiste |
 | `spiegel` | `src/assets/sims/merge-sort/spiegel-endlos.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | ineinander gezeichnete Rahmen, immer kleiner |
 
+### Quicksort (quicksort)
+
+Steckbrief: `docs/informatik/steckbriefe/quicksort.md`. Ablage `src/assets/sims/quicksort/`. 5 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 43 Nr. 1–6); Titelbild Runde 43 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 43.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sieb` | `src/assets/sims/quicksort/sieb-kies.webp` (aus `trennverfahren/sieb-kies.webp`) | 384 × 384 | Selbst aufteilen; Schritt für Schritt; Üben | gezeichnetes Motiv |
+| `wuerfel` | `src/assets/sims/quicksort/spielwuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | 384 × 384 | Pivot-Wahl (zufälliges Element); Üben | gezeichnetes Motiv |
+| `muenzen` | `src/assets/sims/quicksort/muenzen.webp` (aus `roboter-programmieren/muenzen.webp`) | 384 × 384 | Pivot-Wahl (viele gleiche Werte); Üben | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/quicksort/treppe.webp` (aus `rekursion/treppe.webp`) | 384 × 384 | Pivot-Wahl (sortierte Liste, schlechtester Fall); Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/quicksort/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Fehler finden; Üben | gezeichnetes Motiv |
+| `aepfel` | `src/assets/sims/quicksort/aepfel-sortiert.webp` | 384 × 384 | Selbst aufteilen; Schritt für Schritt (Start); Üben | zwei gezeichnete Kisten mit kleinen und großen Äpfeln |
+| `wippe` | `src/assets/sims/quicksort/wippe.webp` | 384 × 384 | Baum der Aufrufe; Pivot-Wahl; Üben | gezeichnete Wippe im Gleichgewicht mit zwei gleich großen Klötzen |
+| `hase` | `src/assets/sims/quicksort/hase.webp` | 384 × 384 | Pivot-Wahl (wenige Vergleiche); Üben | gezeichneter Hase in Bewegung |
+| `schnecke` | `src/assets/sims/quicksort/schnecke.webp` | 384 × 384 | Pivot-Wahl (viele Vergleiche); Üben | gezeichnete Schnecke mit Haus |
+| `nadel` | `src/assets/sims/quicksort/pinnnadel.webp` | 384 × 384 | Selbst aufteilen (Pivot liegt fest); Schritt für Schritt (Ende); Üben | gezeichnete Pinnnadel in einer Korkplatte |
+| `hund` | `src/assets/sims/quicksort/hund-kreis.webp` | 384 × 384 | Fehler finden (Teile ohne Ende) | gezeichneter Hund, der im Kreis läuft |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

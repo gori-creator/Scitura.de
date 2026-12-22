@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 43 · Informatik: Bilder für `quicksort` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–42 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r43-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Bäume und Balken zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Vergleiche aus dem Alltag. Fünf Fotos sind schon da und übernommen (Sieb, Spielwürfel, Münzen, Treppe, Lupe). Steckbrief: `docs/informatik/steckbriefe/quicksort.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `aepfel-sortiert.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 2 | `wippe.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 3 | `hase.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 4 | `schnecke.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 5 | `pinnnadel.webp` | 384 × 384 | transparent | quicksort | hoch | offen |
+| 6 | `hund-kreis.webp` | 384 × 384 | transparent | quicksort | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Selbst aufteilen; Schritt für Schritt (Start); Üben | ca. 200 × 160 / ca. 370 × 120 | zwei gezeichnete Kisten mit kleinen und großen Äpfeln | Klein in die eine Kiste, groß in die andere: So teilt Quicksort auf. |
+| 2 | Baum der Aufrufe; Pivot-Wahl; Üben | ca. 178 × 64 / ca. 300 × 80 | gezeichnete Wippe im Gleichgewicht mit zwei gleich großen Klötzen | Teilt der Pivot in der Mitte, sind beide Seiten gleich groß. |
+| 3 | Pivot-Wahl (wenige Vergleiche); Üben | ca. 270 × 80 / – | gezeichneter Hase in Bewegung | Wenige Vergleiche: schnell am Ziel. |
+| 4 | Pivot-Wahl (viele Vergleiche); Üben | ca. 270 × 80 / – | gezeichnete Schnecke mit Haus | Viele Vergleiche: lange unterwegs. |
+| 5 | Selbst aufteilen (Pivot liegt fest); Schritt für Schritt (Ende); Üben | ca. 200 × 160 / ca. 370 × 120 | gezeichnete Pinnnadel in einer Korkplatte | Festgepinnt: Der Pivot bleibt auf seinem Platz. |
+| 6 | Fehler finden (Teile ohne Ende) | ca. 396 × 80 / ca. 300 × 76 | gezeichneter Hund, der im Kreis läuft | Immer im Kreis: Die Aufrufe hören nie auf. |
+
+### Prompts
+
+1. > Two identical open wooden crates side by side with a clear gap between them, the left crate filled with clearly small red apples, the right crate filled with clearly large green apples, seen from the front and slightly from above
+2. > A small wooden toy seesaw perfectly level and in balance, a plank on a triangular support exactly in the middle, one blue cube on the left end and one equally large purple cube on the right end, nobody on it, seen exactly from the side
+3. > A brown hare running fast to the right, full body, side view, all four legs clearly visible
+4. > A garden snail with a brown spiral shell crawling to the right, full body, side view, feelers stretched out
+5. > One red push pin stuck upright in a small rectangular piece of cork board, seen from the side and slightly from above
+6. > A small brown and white dog chasing its own tail in a tight circle, full body, playful, seen slightly from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `quicksort` | a row of coloured wooden bars of different heights: one red bar standing in the middle, only shorter blue bars in mixed order to its left and only taller purple bars in mixed order to its right, on a wooden table | offen |
+
 ## Runde 42 · Informatik: Bilder für `merge-sort` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–41 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r42-<lauf>`.

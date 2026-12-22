@@ -357,7 +357,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H3",
           title: L("Suchen und Sortieren (GK 15 %, LK 10 %)", "Searching and sorting (GK 15 %, LK 10 %)"),
           summary: L("Sequenzielle und binäre Suche, Bubblesort, Selectionsort, Insertionsort und Laufzeit; im LK zusätzlich Mergesort und Quicksort.", "Sequential and binary search, bubble sort, selection sort, insertion sort and running time; in the advanced course additionally merge sort and quicksort."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "suchen"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen"],
         },
         {
           code: "H4",

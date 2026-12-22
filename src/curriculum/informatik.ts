@@ -314,7 +314,21 @@ export const informatik: Subject = {
               ['Merge Sort', 'sorting', 'merge', 'divide and conquer', 'recursion', 'call tree', 'n log n', 'comparisons', 'stable', 'extra memory', 'debugging'],
             ),
           },
-          planned('quicksort', L('Quicksort', 'Quicksort'), [11, 13]),
+          {
+            id: 'quicksort',
+            status: 'ready',
+            slug: L('quicksort', 'quicksort'),
+            title: L('Quicksort', 'Quicksort'),
+            summary: L(
+              'Eine Liste selbst um den Pivot aufteilen, das Programm mit dem Baum der Teile Schritt für Schritt verfolgen, die Reihenfolge der Aufrufe erkunden, fünf Regeln für die Pivot-Wahl vergleichen, den schlechtesten Fall entdecken und typische Programmfehler finden. Mit Aufgaben.',
+              'Split a list around the pivot yourself, follow the program with the tree of parts step by step, explore the order of the calls, compare five rules for choosing the pivot, discover the worst case and find typical programming faults. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Quicksort', 'Sortieren', 'Pivot', 'Partition', 'Aufteilen', 'Teile und herrsche', 'Rekursion', 'Aufrufbaum', 'Median aus drei', 'schlechtester Fall', 'nicht stabil', 'in place', 'Programmfehler'],
+              ['Quicksort', 'sorting', 'pivot', 'partition', 'divide and conquer', 'recursion', 'call tree', 'median of three', 'worst case', 'not stable', 'in place', 'debugging'],
+            ),
+          },
         ]),
         topic('stapel-schlange', L('Stapel und Schlange', 'Stack and queue'), [
           // Nr. 22 in docs/INFORMATIK-PLAN.md

@@ -162,8 +162,8 @@ export function moves(c: Counters): number {
 /* Eingaben                                                            */
 /* ------------------------------------------------------------------ */
 
-export function clampN(n: number): number {
-  return Math.max(0, Math.min(MAX_N, Math.round(Number.isFinite(n) ? n : 0)));
+export function clampN(n: number, max = MAX_N): number {
+  return Math.max(0, Math.min(max, Math.round(Number.isFinite(n) ? n : 0)));
 }
 
 function shuffleInPlace(a: number[], rand: () => number): void {
@@ -175,10 +175,11 @@ function shuffleInPlace(a: number[], rand: () => number): void {
 
 /**
  * Eingabe der gewünschten Art. Alle Arten außer „viele gleiche“ sind
- * Umordnungen von 1 … n. Gleicher `seed` ergibt gleiche Eingabe.
+ * Umordnungen von 1 … n. Gleicher `seed` ergibt gleiche Eingabe. `max` hebt
+ * die übliche Obergrenze an, wenn nichts Schritt für Schritt gezeigt wird.
  */
-export function makeInput(kind: InputKind, n: number, seed = 1): number[] {
-  const size = clampN(n);
+export function makeInput(kind: InputKind, n: number, seed = 1, max = MAX_N): number[] {
+  const size = clampN(n, max);
   const base = Array.from({ length: size }, (_, i) => i + 1);
   const rand = seededRandom(Math.imul(Math.round(seed) || 1, 7919) + size * 104729 + 17);
   switch (kind) {

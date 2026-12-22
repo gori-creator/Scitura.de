@@ -375,3 +375,18 @@ export function mergeBounds(n: number): { min: number; max: number } {
   const [x, y] = [mergeBounds(a), mergeBounds(b)];
   return { min: x.min + y.min + Math.min(a, b), max: x.max + y.max + n - 1 };
 }
+
+/** Form des Baums bei Quicksort ohne einzelne Schritte, auch für große Eingaben. */
+export interface QuickShape {
+  parts: (SortPart & { pivot: number })[];
+  depth: number;
+  cmp: number;
+}
+export function quickShape(values: readonly number[], rule: PivotRule, seed = 1): QuickShape {
+  const parts: QuickShape['parts'] = [];
+  const { cmp, depth } = quickCore(toItems(values), rule, seededRandom(seed * 31 + 5), {
+    onSingle: (s) => parts.push({ ...s, pivot: s.lo }),
+    onPlace: (s, p) => parts.push({ ...s, pivot: p }),
+  });
+  return { parts, depth, cmp };
+}
