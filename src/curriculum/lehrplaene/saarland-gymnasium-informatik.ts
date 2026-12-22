@@ -214,6 +214,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.4",
               title: L("Datenbankabfragen mit SQL", "Database queries with SQL"),
               summary: L("Grundmuster select-from-where, Sortieren, Join über mehrere Tabellen, logische und arithmetische Operatoren.", "Basic select-from-where pattern, sorting, joins over several tables, logical and arithmetic operators."),
+              simulations: ["sql-abfragen"],
             },
           ],
         },

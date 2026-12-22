@@ -139,6 +139,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "K2.2",
               title: L("Abfragesprache", "Query language"),
               summary: L("Daten mit einer Abfragesprache anzeigen und manipulieren.", "Displaying and manipulating data with a query language."),
+              simulations: ["sql-abfragen"],
             },
           ],
         },

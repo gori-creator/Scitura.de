@@ -114,6 +114,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ID.1",
               title: L("Modellierung und Datenbanken (Kontext Die Welt im Modell)", "Modelling and databases (context The world in a model)"),
               summary: L("Daten und Beziehungen in mehreren Tabellen ablegen, Primär- und Fremdschlüssel, neue Informationen aus vernetzten Daten gewinnen, Grenzen der Modellierung.", "Storing data and relations in several tables, primary and foreign keys, gaining new information from linked data, limits of modelling."),
+              simulations: ["sql-abfragen"],
             },
             {
               code: "ID.2",

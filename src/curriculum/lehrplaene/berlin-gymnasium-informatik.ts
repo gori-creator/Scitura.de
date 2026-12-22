@@ -58,6 +58,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.7",
           title: L("Datenbanken (Wahlthemenfeld)", "Databases (elective topic field)"),
           summary: L("Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen.", "Data collections, attributes with name, type and value, finding, inserting, deleting and changing records, planning databases as tables and designing linked tables."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "3.8",
@@ -87,7 +88,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "in-Z1",
           title: L("Einführung in die Informatik (neu beginnend, Kurshalbjahr 1)", "Introduction to computer science (new start, half-year 1)"),
           summary: L("Zusatzkurs für den Neubeginn des Fachs: Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle, Einblicke in die Geschichte der Informatik; Überblick über Datenbanksysteme, Benutzung eines relationalen Systems, Datenschutz und Datensicherheit.", "Additional course for starting the subject: layered architecture, von Neumann architecture, client-server structure and protocols, insights into the history of computer science; overview of database systems, using a relational system, data protection and security."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "sql-abfragen"],
         },
         {
           code: "in-Z2",
@@ -99,11 +100,13 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "in-1",
           title: L("Datenbanken und Softwareentwicklung I (Kurshalbjahr 1)", "Databases and software development I (half-year 1)"),
           summary: L("Datenmodellierung, relationales Datenbankschema, Umsetzung in einem Datenbankmanagementsystem, Abfragen (Projektion, Selektion, Join), Datenschutz; Algorithmen und Datenstrukturen, objektorientierte Modellierung (UML-Klassendiagramme) und Programmierung, Syntax und Semantik (Syntaxdiagramme). Nur Leistungskurs: Normalisierung und ein weiteres Sprachparadigma (applikative Programmierung).", "Data modelling, relational database schema, implementation in a database management system, queries (projection, selection, join), data protection; algorithms and data structures, object-oriented modelling (UML class diagrams) and programming, syntax and semantics (syntax diagrams). Advanced course only: normalisation and a further language paradigm (applicative programming)."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "in-2",
           title: L("Datenbanken und Softwareentwicklung II (Kurshalbjahr 2)", "Databases and software development II (half-year 2)"),
           summary: L("Fortsetzung und Abschluss der Softwareentwicklung aus dem ersten Kurshalbjahr; je nach Vorhaben ist ein Tausch mit dem Themenbereich Datenbanken möglich.", "Continuation and completion of the software development from the first half-year; depending on the projects it can be swapped with the databases topic."),
+          simulations: ["sql-abfragen"],
         },
       ],
     },

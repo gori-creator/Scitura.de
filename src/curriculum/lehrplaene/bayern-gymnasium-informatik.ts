@@ -83,6 +83,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 2",
           title: L("Grundlagen der Datenmodellierung und relationaler Datenbanksysteme (ca. 10 Std.)", "Fundamentals of data modelling and relational database systems (approx. 10 h)"),
           summary: L("Datenbestände objektorientiert modellieren, in Tabellenschemata überführen, einfache SQL-Abfragen.", "Modelling data collections in an object-oriented way, converting them to table schemas, simple SQL queries."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Inf9 3",
@@ -106,6 +107,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Inf10 2",

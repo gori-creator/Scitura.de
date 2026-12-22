@@ -96,6 +96,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T4",
           title: L("Grundlagen Datenbanken", "Database fundamentals"),
           summary: L("Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten.", "Databases in everyday life, table versus database, redundancy and inconsistency, entity-relationship diagram, table structure, database with several tables, editing records, simple queries (selection, projection), personal data."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "T5",
@@ -181,6 +182,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.2",
           title: L("Q2 SQL", "Q2 SQL"),
           summary: L("Select-Abfragen mit Projektion, Selektion, Aggregatfunktionen, Join, Sortierung und Gruppierung; erhöhtes Niveau: Unterabfragen, rekursive Beziehungen, DML, DDL und DCL.", "Select queries with projection, selection, aggregate functions, join, sorting and grouping; advanced level: subqueries, recursive relationships, DML, DDL and DCL."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "Q2.3",
@@ -197,6 +199,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.5",
           title: L("Q2 Relationenalgebra", "Q2 Relational algebra"),
           summary: L("Kartesisches Produkt, Selektion, Projektion, Join, Abfrageterme und ihre Abbildung in SQL; erhöhtes Niveau: Vereinigung, Schnitt, Differenz, Umbenennung.", "Cartesian product, selection, projection, join, query terms and their mapping to SQL; advanced level: union, intersection, difference, renaming."),
+          simulations: ["sql-abfragen"],
         },
       ],
     },

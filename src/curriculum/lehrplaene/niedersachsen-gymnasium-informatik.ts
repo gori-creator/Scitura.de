@@ -43,6 +43,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.4",
           title: L("Verwaltung von Daten", "Managing data"),
           summary: L("Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.", "Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "S2.1",
@@ -198,6 +199,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.4",
               title: L("Datenbanken", "Databases"),
               summary: L("Aufbau relationaler Datenbanken (Datensatz, Schlüssel, Tabelle), Anomalien, einfache und Verbundabfragen, Aggregatfunktionen. Nur eA: ER-Modelle lesen und entwerfen, in relationales Schema umsetzen.", "Structure of relational databases (record, key, table), anomalies, simple and join queries, aggregate functions. Advanced level only: reading and designing ER models and converting them to a relational schema."),
+              simulations: ["sql-abfragen"],
             },
           ],
         },

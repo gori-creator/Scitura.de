@@ -43,6 +43,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M4",
           title: L("Datenbanken und Datenschutz, Teil 1", "Databases and data protection, part 1"),
           summary: L("Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen.", "Compulsory module (data literacy): data protection as protection of freedom with its basic principles, rights of data subjects; simple queries and changes on a given database and reflection on the social consequences."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "M5",
@@ -53,6 +54,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "MVS",
           title: L("Datenbanken und Datenschutz, Teil 2 (Jahrgangsstufe 10)", "Databases and data protection, part 2 (grade 10)"),
           summary: L("Vertiefungsmodul für Jahrgang 10, nötig als Voraussetzung für Informatik als Abiturfach: SQL-Abfragen (SELECT, WHERE, AND/OR, Join, Funktionen), Datenbanken modellieren (ER-Modell, Schlüssel, Kardinalitäten) und implementieren, Qualitätskriterien (Redundanz, Anomalien), Schutzziele des Datenschutzes.", "Deepening module for grade 10, a prerequisite for choosing computer science as an Abitur subject: SQL queries (SELECT, WHERE, AND/OR, join, functions), modelling databases (ER model, keys, cardinalities) and implementing them, quality criteria (redundancy, anomalies), protection goals of data protection."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "W1",

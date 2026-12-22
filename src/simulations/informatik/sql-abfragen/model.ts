@@ -26,39 +26,31 @@ export const clickTable = (id: string, lang: Lang): Table => {
 /** Vergleichszeichen im Link: e = gleich, n = ungleich, k = kleiner, g = größer. */
 export const OPS = { e: '=', n: '<>', k: '<', g: '>' } as const;
 export type OpCode = keyof typeof OPS;
-export interface ClickCondition {
+export interface Cell {
   /** Zeile und Spalte der angetippten Zelle (0-basiert). */
   row: number;
   col: number;
-  op: OpCode;
 }
 
-/** Bedingungen aus dem Link: je drei Zeichen „Zeile Spalte Zeichen“, höchstens zwei („13e25g“). */
-export function parseConditions(s: string, t: Table): ClickCondition[] {
-  const list: ClickCondition[] = [];
-  for (const m of s.matchAll(/(\d)(\d)([enkg])/g)) {
-    const c = { row: Number(m[1]) - 1, col: Number(m[2]) - 1, op: m[3] as OpCode };
+/** Angetippte Zellen aus dem Link: je zwei Ziffern „Zeile Spalte“, höchstens zwei Zellen („1325“). */
+export function parseCells(s: string, t: Table): Cell[] {
+  const list: Cell[] = [];
+  for (const m of s.matchAll(/(\d)(\d)/g)) {
+    const c = { row: Number(m[1]) - 1, col: Number(m[2]) - 1 };
     const v = t.rows[c.row]?.[c.col];
-    if (v !== undefined && v !== null && list.length < 2) list.push(allowed(c, t) ? c : { ...c, op: 'e' });
+    if (v !== undefined && v !== null && list.length < 2) list.push(c);
   }
   return list;
 }
-export const conditionsCode = (list: readonly ClickCondition[]): string => list.map((c) => `${c.row + 1}${c.col + 1}${c.op}`).join('');
-/** Kleiner und größer nur bei Zahlen. */
-const allowed = (c: ClickCondition, t: Table) => t.columns[c.col]?.type === 'number' || c.op === 'e' || c.op === 'n';
+export const cellsCode = (list: readonly Cell[]): string => list.map((c) => `${c.row + 1}${c.col + 1}`).join('');
 
-/** Zelle antippen: neue Bedingung; dieselbe Zelle noch einmal: Bedingung weg. */
-export function toggleCell(list: readonly ClickCondition[], row: number, col: number, t: Table): ClickCondition[] {
+/** Zelle antippen: neue Bedingung (höchstens zwei, die zweite wird ersetzt); dieselbe Zelle noch einmal: Bedingung weg. */
+export function toggleCell(list: readonly Cell[], row: number, col: number, t: Table): Cell[] {
   const v = t.rows[row]?.[col];
   if (v === null || v === undefined) return [...list];
   const same = list.findIndex((c) => c.col === col && t.rows[c.row]![c.col] === v);
   if (same >= 0) return list.filter((_, i) => i !== same);
-  const next = { row, col, op: 'e' as OpCode };
-  return list.length < 2 ? [...list, next] : [list[0]!, next];
-}
-export function nextOp(c: ClickCondition, t: Table): ClickCondition {
-  const ops = (Object.keys(OPS) as OpCode[]).filter((op) => allowed({ ...c, op }, t));
-  return { ...c, op: ops[(ops.indexOf(c.op) + 1) % ops.length]! };
+  return list.length < 2 ? [...list, { row, col }] : [list[0]!, { row, col }];
 }
 
 /** Sichtbare Spalten aus dem Link: Ziffern der ausgeblendeten Spalten; mindestens eine bleibt. */
@@ -76,23 +68,25 @@ export function toggleColumn(hidden: string, col: number, t: Table): string {
 
 export interface ClickState {
   table: string;
-  conditions: string;
+  cells: string;
+  /** Vergleichszeichen der ersten und zweiten Bedingung. */
+  ops: readonly [OpCode, OpCode];
   hidden: string;
   link: 'und' | 'oder';
   /** Spalte zum Sortieren, 1-basiert; 0 = nicht sortieren. */
   sort: number;
   desc: boolean;
 }
-export function clickConditionText(c: ClickCondition, t: Table): string {
-  return `${t.columns[c.col]!.name} ${OPS[c.op]} ${sqlLiteral(t.rows[c.row]![c.col]!)}`;
+export function cellCondition(c: Cell, op: OpCode, t: Table): string {
+  return `${t.columns[c.col]!.name} ${OPS[op]} ${sqlLiteral(t.rows[c.row]![c.col]!)}`;
 }
 /** Abfrage zu den angetippten Zellen und Spalten, je Klausel eine Zeile. */
 export function clickSql(s: ClickState, lang: Lang): string[] {
   const t = clickTable(s.table, lang);
   const cols = shownColumns(s.hidden, t);
   const lines = [`SELECT ${cols.length === t.columns.length ? '*' : cols.map((i) => t.columns[i]!.name).join(', ')}`, `FROM ${t.name}`];
-  const conds = parseConditions(s.conditions, t);
-  if (conds.length) lines.push(`WHERE ${conds.map((c) => clickConditionText(c, t)).join(s.link === 'und' ? ' AND ' : ' OR ')}`);
+  const conds = parseCells(s.cells, t);
+  if (conds.length) lines.push(`WHERE ${conds.map((c, i) => cellCondition(c, s.ops[i]!, t)).join(s.link === 'und' ? ' AND ' : ' OR ')}`);
   const by = t.columns[s.sort - 1];
   if (by) lines.push(`ORDER BY ${by.name}${s.desc ? ' DESC' : ''}`);
   return lines;
@@ -183,7 +177,7 @@ export function joinData(id: string, cross: boolean, lang: Lang): JoinData {
 export const GROUPINGS = [
   { id: 'art', table: 'buch', by: 2, value: 3 },
   { id: 'jahr', table: 'buch', by: 4, value: 3 },
-  { id: 'klasse', table: 'leser', by: 2, value: 0 },
+  { id: 'leser', table: 'leihe', by: 1, value: 2 },
   { id: 'tierart', table: 'tier', by: 2, value: 3 },
   { id: 'gehege', table: 'tier', by: 4, value: 3 },
 ] as const;
@@ -298,3 +292,29 @@ export function pairCount(n: AlgebraNode, db: Database): number {
 
 /** Wert zum Anzeigen; Durchschnitte höchstens mit einer Nachkommastelle. */
 export const showValue = (v: SqlValue, num: (x: number) => string): string => (v === null ? 'NULL' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : num(v)) : v);
+
+/* ------------------------------------------------------------------ */
+/* Eigene Abfragen                                                     */
+/* ------------------------------------------------------------------ */
+
+/** Datenbank zu einer Abfrage: Der erste bekannte Tabellenname entscheidet. */
+export function databaseOf(sql: string, fallback: DbId): DbId {
+  const words = sql.toLowerCase().match(/[\p{L}_]+/gu) ?? [];
+  for (const w of words) for (const which of ['bib', 'zoo'] as const) for (const lang of ['de', 'en'] as const) if (DATABASES[which][lang].some((t) => t.name === w)) return which;
+  return fallback;
+}
+
+/** Zeile von `queryLines`, die zu Schritt `i` der Auswertung gehört. */
+export function lineOfStage(run: SqlRun, i: number, lines: readonly string[]): number {
+  const kind = run.stages[i]!.kind;
+  const at = (word: string) => lines.findIndex((l) => l.startsWith(word));
+  if (kind === 'join') {
+    // k-te Tabelle: JOIN hat eine eigene Zeile, das Komma steht in der Zeile davor
+    const k = run.stages.slice(0, i).filter((s) => s.kind === 'join').length + 1;
+    const own = run.query.from.slice(1, k + 1).filter((t) => t.on).length;
+    return at('FROM') + own;
+  }
+  const word = { from: 'FROM', where: 'WHERE', group: 'GROUP', having: 'HAVING', select: 'SELECT', distinct: 'SELECT', order: 'ORDER', limit: 'LIMIT' }[kind];
+  const line = at(word);
+  return line < 0 ? at('SELECT') : line;
+}

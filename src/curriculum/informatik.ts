@@ -453,7 +453,21 @@ export const informatik: Subject = {
         ]),
         topic('sql', L('SQL-Abfragen', 'SQL queries'), [
           // Nr. 13 in docs/INFORMATIK-PLAN.md
-          planned('sql-abfragen', L('Datenbanken abfragen mit SQL', 'Querying databases with SQL'), [8, 13]),
+          {
+            id: 'sql-abfragen',
+            status: 'ready',
+            slug: L('datenbanken-abfragen-mit-sql', 'querying-databases-with-sql'),
+            title: L('Datenbanken abfragen mit SQL', 'Querying databases with SQL'),
+            summary: L(
+              'Zeilen und Spalten antippen und dabei SQL entstehen sehen, eigene Abfragen Schritt für Schritt auswerten, Tabellen verbinden, Gruppen zählen und Relationenalgebra als Baum lesen. Mit Aufgaben, auch mit selbst geschriebenem SQL.',
+              'Tap rows and columns and watch the SQL appear, evaluate your own queries step by step, join tables, count groups and read relational algebra as a tree. With tasks, including SQL you write yourself.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['SQL', 'Datenbank', 'Abfrage', 'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'JOIN', 'Verbund', 'Kreuzprodukt', 'GROUP BY', 'HAVING', 'COUNT', 'SUM', 'AVG', 'Aggregat', 'Tabelle', 'Datensatz', 'Attribut', 'Primärschlüssel', 'Fremdschlüssel', 'NULL', 'Relationenalgebra', 'Selektion', 'Projektion'],
+              ['SQL', 'database', 'query', 'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'JOIN', 'join', 'cross product', 'GROUP BY', 'HAVING', 'COUNT', 'SUM', 'AVG', 'aggregate', 'table', 'record', 'attribute', 'primary key', 'foreign key', 'NULL', 'relational algebra', 'selection', 'projection'],
+            ),
+          },
         ]),
         topic('er-modell', L('ER-Modell', 'ER model'), [
           // Nr. 29 in docs/INFORMATIK-PLAN.md

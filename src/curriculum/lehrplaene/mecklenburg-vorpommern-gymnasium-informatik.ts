@@ -172,6 +172,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q1.1",
               title: L("Datenbanken abfragen", "Querying databases"),
               summary: L("Aufbau von Datenbanksystemen, relationales Modell, Selektion, Projektion, Verbund, SQL-Abfragen.", "Structure of database systems, relational model, selection, projection, join, SQL queries."),
+              simulations: ["sql-abfragen"],
             },
             {
               code: "Q1.2",

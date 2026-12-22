@@ -115,6 +115,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.2",
           title: L("Datenmodellierung und Datenbanksysteme", "Data modelling and database systems"),
           summary: L("Relationales Datenmodell entwerfen, Tabellen und Datensätze in einem Datenbanksystem anlegen und ändern, Beziehungen zwischen Tabellen, Abfragen als Sicht auf die Daten, Datenschutz und Datensicherheit.", "Designing a relational data model, creating and changing tables and records in a database system, relations between tables, queries as a view of the data, data protection and security."),
+          simulations: ["sql-abfragen"],
         },
         {
           code: "W2.3",
