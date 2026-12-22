@@ -43,7 +43,7 @@ export const STRINGS = {
     navUp: '↑ hoch',
     navYes: '↙ ja',
     navNo: 'nein ↘',
-    navMixed: 'offener',
+    navMixed: 'offen →',
 
     lTitle: 'Der Rechner lernt',
     lStep: 'Schritt {k} von {n}',
@@ -168,7 +168,7 @@ export const STRINGS = {
     navUp: '↑ up',
     navYes: '↙ yes',
     navNo: 'no ↘',
-    navMixed: 'open one',
+    navMixed: 'open →',
 
     lTitle: 'The computer learns',
     lStep: 'Step {k} of {n}',

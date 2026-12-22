@@ -5,8 +5,8 @@ const val = <const T>(values: T): T => values;
 const auto = { mx: 'gini', mt: 3, oh: '-', fr: '' } as const;
 
 export const PRESETS = [
-  { id: 'data', label: L('Daten: 12 Tiere zum Lernen', 'Data: 12 animals to learn from'), values: val({ mode: 'daten', ds: 'tiere', dt: 'train', ex: '1' }) },
-  { id: 'data-test', label: L('Daten: Testtiere mit Überraschungen', 'Data: test animals with surprises'), values: val({ mode: 'daten', ds: 'tiere', dt: 'test', ex: '3' }) },
+  { id: 'data', label: L('Daten: 12 Tiere zum Lernen', 'Data: 12 animals to learn from'), values: val({ mode: 'daten', ds: 'tiere', da: 'train', ex: '1' }) },
+  { id: 'data-test', label: L('Daten: Testtiere mit Überraschungen', 'Data: test animals with surprises'), values: val({ mode: 'daten', ds: 'tiere', da: 'test', ex: '3' }) },
   { id: 'build', label: L('Tiere selbst einteilen', 'Sort the animals yourself'), values: val({ mode: 'hand', ds: 'tiere', bt: '', kn: '', gw: '', vs: true }) },
   { id: 'build-ready', label: L('Fertiger Baum mit zwei Fragen', 'Finished tree with two questions'), values: val({ mode: 'hand', ds: 'tiere', bt: 'a-b', kn: '', gw: '', vs: true }) },
   { id: 'build-limit', label: L('Messwerte: die richtige Grenze finden', 'Measurements: find the right limit'), values: val({ mode: 'hand', ds: 'wetter', bt: '', kn: '', gw: '', vs: true }) },

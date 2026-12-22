@@ -58,15 +58,26 @@ export default defineSimulation({
       visibleIf: (v) => v.mode !== 'tiefe' && v.mode !== 'ueben',
     },
     {
-      key: 'dt',
+      key: 'da',
       type: 'choice',
       label: L('Datenteil', 'Part of the data'),
+      options: [
+        { value: 'train', label: L('Trainingsdaten', 'training data') },
+        { value: 'test', label: L('Testdaten', 'test data') },
+      ],
+      default: 'train',
+      visibleIf: (v) => v.mode === 'daten',
+    },
+    {
+      key: 'dt',
+      type: 'choice',
+      label: L('Geprüft wird mit', 'Check with'),
       options: [
         { value: 'test', label: L('Testdaten', 'test data') },
         { value: 'train', label: L('Trainingsdaten', 'training data') },
       ],
       default: 'test',
-      visibleIf: (v) => v.mode === 'daten' || v.mode === 'testen',
+      visibleIf: (v) => v.mode === 'testen',
     },
     { key: 'ex', type: 'text', label: L('Gewähltes Beispiel', 'Selected example'), default: '1', maxLength: 2, control: false },
     { key: 'bt', type: 'text', label: L('Eigener Baum', 'Your own tree'), default: '', maxLength: 120, control: false },
@@ -210,8 +221,9 @@ export default defineSimulation({
     /** Baum, an dem gerade gebaut wird: eigene Ansicht oder Aufgabe. */
     const site = () => (isBuild() ? { set: task.build!.ds, tree: decodeTree(String(p.qa), task.build!.ds) } : { set: ds(), tree: ownTree() });
 
-    const rows = () => (p.dt === 'test' ? ds().test : ds().train);
-    const dataState = (): DataState => ({ rows: rows(), test: p.dt === 'test', at: intOf(p.ex, 1, rows().length) - 1, hidden: veiled() });
+    const isTest = () => (p.mode === 'daten' ? p.da : p.dt) === 'test';
+    const rows = () => (isTest() ? ds().test : ds().train);
+    const dataState = (): DataState => ({ rows: rows(), test: isTest(), at: intOf(p.ex, 1, rows().length) - 1, hidden: veiled() });
     const handState = (): HandState => {
       const tree = ownTree();
       return { tree, path: cleanPath(tree, String(p.kn)), wishes: decodeWishes(String(p.gw), ds()), preview: Boolean(p.vs) && !veiled() };
@@ -225,7 +237,7 @@ export default defineSimulation({
       const own = p.bq === 'eigen';
       const tree = own ? ownTree() : learning().tree;
       const stops = testRun(tree, rows());
-      return { tree, rows: rows(), stops, at: intOf(p.st, 0, stops.length), test: p.dt === 'test', own, without: own ? null : without(), hidden: veiled() };
+      return { tree, rows: rows(), stops, at: intOf(p.st, 0, stops.length), test: isTest(), own, without: own ? null : without(), hidden: veiled() };
     };
     const depthState = (): DepthState => ({ rows: depthTable(dataSet('obst')), depth: Number(p.td), show: p.pk as Shown, hidden: veiled() });
 
@@ -370,11 +382,11 @@ export default defineSimulation({
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
-        const flow = ['mode', 'ds', 'dt', 'bq', 'mx', 'mt', 'oh'];
+        const flow = ['mode', 'ds', 'da', 'dt', 'bq', 'mx', 'mt', 'oh'];
         // Andere Daten oder anderer Baum: Der Ablauf beginnt von vorn
         if (source === 'input') {
           if (changed.has('ds')) ctx.set({ bt: '', kn: '', gw: '', ex: '1' });
-          else if (any('dt')) ctx.set({ ex: '1' });
+          else if (any('da', 'dt')) ctx.set({ ex: '1' });
           if (changed.has('mode')) ctx.set({ kn: '', gw: '' });
           if (any(...flow)) ctx.set({ st: '0', fr: '' });
         }

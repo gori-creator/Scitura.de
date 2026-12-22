@@ -123,6 +123,9 @@ function drawPanel(v: View, r: Rect, ds: DataSet, node: DecisionNode, s: HandSta
   const rowH = Math.min(56, (r.y + r.h - y - 22) / ds.features.length);
   heading(v, v.tr('hAskWhich'), x, y + 11);
   drawOffers(v, { x, y: y + 17, w, h: 0 }, rowH, ds, node, s);
+  y += 17 + ds.features.length * rowH + 10;
+  // Am Anfang stehen die Bilder schon über dem Baum
+  if (node.path && r.y + r.h - y > 110) drawPictures(v, { x, y, w, h: r.y + r.h - y - 10 }, imagesOf(node.rows), 2);
 }
 
 /** Beispiele als Zeichen mit Namen, fließend umbrochen; gibt die Höhe zurück. */

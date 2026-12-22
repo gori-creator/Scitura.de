@@ -44,7 +44,7 @@ export function drawDepth(v: View, r: Rect, ds: DataSet, s: DepthState): void {
   const bh = banner(v, 8, r.h - 74, r.w - 16, m, 66);
   const y0 = r.h - bh - 14;
   const chartH = 196;
-  drawErrors(v, { x: 8, y: y0 - chartH, w: r.w - 16, h: chartH }, s);
+  drawErrors(v, { x: 4, y: y0 - chartH, w: r.w - 6, h: chartH }, s);
   drawKey(v, 8, y0 - chartH - 10);
   drawScatter(v, { x: 6, y: 48, w: r.w - 12, h: y0 - chartH - 26 - 48 }, ds, s);
 }
@@ -142,7 +142,7 @@ function drawErrors(v: View, r: Rect, s: DepthState): void {
   for (let e = 0; e <= top; e += 5) text(v, String(e), p.x - 5, y(e) + 0.5, { size: 11.5, align: 'right', base: 'middle', color: th.muted });
   for (let d = 0; d <= DEEPEST; d++) {
     text(v, String(d), x(d), p.y + p.h + 19, { size: 12.5, weight: d === s.depth ? 700 : 400, align: 'center' });
-    v.hit(`depth-${d}`, { x: p.x + d * cw, y: p.y - 6, w: cw, h: p.h + 28 }, v.tr('oDepth', { d }));
+    v.hit(`depth-${d}`, { x: p.x + d * cw - 1, y: p.y - 6, w: cw + 2, h: p.h + 28 }, v.tr('oDepth', { d }));
   }
   text(v, v.tr('oAxis'), p.x + p.w, p.y + p.h + 36, { size: 12, weight: 600, align: 'right', color: th.muted });
   if (s.hidden) {

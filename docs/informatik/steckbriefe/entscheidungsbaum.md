@@ -1,6 +1,6 @@
 # Entscheidungsbaum lernen (entscheidungsbaum) – Schwerpunkt
 
-Klassenstufen: 5–11 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP LT4; SL 9.2.1 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `entscheidungsbaum`, `klassifikation-daten`
+Klassenstufen: 5–12 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP LT4; SL 9.2.1 (aus `docs/INFORMATIK-PLAN.md`) · Themen: `entscheidungsbaum`, `klassifikation-daten`
 
 ## Lernziele
 
@@ -29,7 +29,7 @@ Klassenstufen: 5–11 · Länder: BY Inf11 4; HB 3.3; NW IF3.2, WP4, EF3, Q4; RP
 | „Mehr Fragen machen den Baum immer besser.“ | Dieselbe Ansicht: Tiefe 2 schlägt Tiefe 6 bei den Testdaten. |
 | „Der Baum versteht, was ein Fisch ist.“ | „Testen“: Schnabeltier und Guppy werden falsch zugeordnet, weil nur Merkmale zählen. |
 | „Der Baum kann jede Klasse erkennen.“ | „Testen“, Klasse weglassen: Was in den Trainingsdaten fehlt, sagt er nie voraus. |
-| „Der Rechner findet immer den kleinsten Baum.“ | „Lernen lassen“ mit dem Maß „Anteil der Fehler“ (E-Mails): Das Verfahren schaut nur auf die nächste Frage und bleibt zu früh stehen. |
+| „Der Rechner findet immer den besten Baum.“ | „Lernen lassen“ mit dem Maß „Anteil der Fehler“ (E-Mails): Das Verfahren schaut nur auf die nächste Frage und bleibt zu früh stehen. |
 
 ## Ansichten (`mode`)
 

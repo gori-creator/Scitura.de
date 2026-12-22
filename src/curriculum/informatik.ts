@@ -608,7 +608,7 @@ export const informatik: Subject = {
               'Tiere, Schulweg, E-Mails und Obst mit Ja-Nein-Fragen einteilen: den Baum selbst bauen, den Rechner die besten Fragen suchen lassen, mit neuen Beispielen testen und sehen, warum ein zu tiefer Baum nur auswendig lernt. Mit Aufgaben.',
               'Sort animals, ways to school, e-mails and fruit with yes/no questions: build the tree yourself, let the computer find the best questions, test it with new examples and see why a tree that is too deep only memorises. With tasks.',
             ),
-            grades: [5, 11],
+            grades: [5, 12],
             keywords: L(
               ['Entscheidungsbaum', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifizieren', 'Merkmal', 'Label', 'Trainingsdaten', 'Testdaten', 'überwachtes Lernen', 'Überanpassung', 'Overfitting', 'Gini', 'Entropie', 'Informationsgewinn', 'Genauigkeit', 'Konfusionsmatrix', 'Spamfilter'],
               ['decision tree', 'machine learning', 'artificial intelligence', 'AI', 'classification', 'feature', 'label', 'training data', 'test data', 'supervised learning', 'overfitting', 'Gini', 'entropy', 'information gain', 'accuracy', 'confusion matrix', 'spam filter'],
