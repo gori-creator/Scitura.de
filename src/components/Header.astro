@@ -21,7 +21,7 @@ interface Props {
 
 const { lang, alternates, section, motionToggle = false } = Astro.props;
 // Fächer stehen gesammelt in einem Ausklappmenü, damit die Kopfleiste kurz bleibt
-const SUBJECT_ICONS: Record<string, 'function' | 'atom' | 'flask'> = { mathematik: 'function', physik: 'atom', chemie: 'flask' };
+const SUBJECT_ICONS: Record<string, 'function' | 'atom' | 'flask' | 'code'> = { mathematik: 'function', physik: 'atom', chemie: 'flask', informatik: 'code' };
 const ready = readySimulations();
 const subjectActive = PUBLIC_SUBJECTS.some((s) => s.id === section) || section === 'spiel';
 ---

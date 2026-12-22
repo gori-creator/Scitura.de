@@ -42,9 +42,9 @@ Eine gemeinsame, **Python-nahe Schreibweise mit englischen Begriffen** für alle
 | Vergleich | `==`, `!=`, `<`, `<=`, `>`, `>=` |
 | Logik | `and`, `or`, `not`, `True`, `False` |
 | Verzweigung | `if …:` / `elif …:` / `else:` mit Einrückung |
-| Schleifen | `while …:`, `for i in range(n):`, `for x in liste:` |
+| Schleifen | `while …:`, `for i in range(n):`, `for i in range(a, b):`, `for x in liste:` |
 | Funktion | `def name(a, b):` … `return …` |
-| Listen | `f[0]` bis `f[len(f) - 1]`, `f.append(x)`, `len(f)` |
+| Listen | `f[0]` bis `f[len(f) - 1]`, `f.append(x)`, `len(f)`; Tausch als `f[i], f[j] = f[j], f[i]` |
 | Ganzzahlrechnung | `//`, `%` |
 | Ausgabe | `print(…)` |
 
@@ -69,6 +69,7 @@ Eine gemeinsame, **Python-nahe Schreibweise mit englischen Begriffen** für alle
 - Zeichen: ASCII-Werte und Unicode-Codepunkte (`U+00E4`) korrekt; UTF-8-Bytes werden im Test gegen `TextEncoder` geprüft.
 
 ### 2.5 Fachbegriffe
+- **Namen von Algorithmen und Verfahren immer englisch**, auch in der deutschen Oberfläche (Wunsch des Projektinhabers, 21.12.2026): Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quicksort, Binary Search, Linear Search, Dijkstra, Breadth-First Search (BFS), Depth-First Search (DFS), Huffman Coding, Run-Length Encoding usw. Die deutsche Bezeichnung steht nur einmal erklärend im Lernmaterial („Insertion Sort, auf Deutsch Sortieren durch Einfügen“). Allgemeine Begriffe (Sortieren, Suchen, Vergleich, Vertauschung) bleiben deutsch.
 - Begriffe wie in den Lehrplänen; wo Länder verschieden benennen, beide im Lernmaterial: Binärzahl/Dualzahl, Feld/Reihung/Array, Akzeptor/erkennender Automat, Endzustand/akzeptierender Zustand, Wiederholung/Schleife (zählergesteuert, kopf-, fußgesteuert).
 - Strenge Trennungen, die die Simulation nie verwischt: **codieren** ≠ **verschlüsseln**; **Hashwert** ≠ Verschlüsselung; **Internet** ≠ **WWW**; **Information** ≠ **Daten**; Klasse ≠ Objekt; Primärschlüssel ≠ Fremdschlüssel; Router ≠ Switch.
 - KI-Sprache ohne Vermenschlichung: „das Modell ordnet ein“, nicht „die KI denkt“ oder „versteht“. Begriffe: Merkmal, Beschriftung (Label), Trainings- und Testdaten, Gewicht, Schwellenwert, Genauigkeit.
@@ -109,7 +110,7 @@ Wo es passt: erst schätzen („Was gibt das Programm aus?“, „Wie viele Verg
 Informatik beginnt je nach Land in Klasse 5 bis 9. Jede Sek.-I-Simulation hat eine Ansicht ohne Vorwissen (kurze Sätze, große Bedienelemente, keine Formeln); jede Oberstufen-Simulation eine vertiefte Ansicht für den Leistungskurs. Aufgaben auf beiden Niveaus.
 
 ### 3.5 Für die Lehrkraft
-Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet. Das Lernmaterial nennt den Lehrplanbezug je Land aus `docs/lehrplaene/INFORMATIK-UEBERSICHT.md` und, wo sinnvoll, eine Unplugged-Variante für den Unterricht.
+Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel, auch ein Programm, ein Graph oder ein Automat, ist per Link teilbar: kompakt kodiert, mit Längengrenze, beim Öffnen nur **gelesen**, nie ausgeführt, bevor die Person startet. Das Lernmaterial nennt **keine Ländernamen** (Regel des Projekts, `tests/lernmaterial-neutral.test.ts`); der Lehrplanbezug je Land steht in den Länder-Lehrplänen (`src/curriculum/lehrplaene/`) und im Steckbrief. Wo sinnvoll, nennt das Lernmaterial eine Unplugged-Variante für den Unterricht.
 
 ## 4. Einheitliches Aussehen
 
@@ -117,7 +118,9 @@ Startzustand zeigt sofort das Wesentliche (Beamer, 30 Sekunden). Jedes Beispiel,
 - Code, Bits und Tabellenwerte in der **Systemschrift für Festbreite** (keine Webfonts).
 - Gleiche Zeichenbausteine aus dem Kern für Felder, Graphen, Bäume, Automaten, Gatter, Netzgeräte und Tabellen (Plan, Abschnitt „Informatik-Kern“).
 - Animationen zeigen Ursache und Wirkung (Paket wandert, Wert fliegt in die Variable) und sind abschaltbar; ohne Animation springt die Ansicht Schritt für Schritt.
-- Bilder wie in den anderen Fächern optional (Geräte, Router, Mikrocontroller-Platine, Serverraum); veränderliche Teile bleiben gezeichnet, immer mit gezeichneter Ersatzgrafik.
+- **Bilder von Anfang an und so viel wie möglich** (Wunsch des Projektinhabers, 21.12.2026; Bilder heben die Qualität deutlich). Schon beim Planen jeder Simulation entsteht eine **Bilderliste** im Steckbrief und als neue Runde in `docs/BILDER-WUNSCHLISTE.md` (Format wie dort: Datei, Größe, Hintergrund, Ordner, Priorität, Prompt). Fotos/Bilder für alles Gegenständliche: Geräte (Rechner, Router, Switch, Server, Mikrocontroller, Sensoren, Roboter), Alltagsgegenstände und Situationen (Strichcode an der Kasse, Ampel, Getränkeautomat, Bücherregal, Briefumschlag, Schlüssel und Schloss, Spielkarten zum Sortieren), historische Maschinen, Personen nur als echte Fotos (keine Strichmännchen).
+- **Beispiele mit Bildern:** Wo es sinnvoll ist, bekommt jedes Beispiel ein eigenes Bild (z. B. Sortieren mit Spielkarten oder Bücherregal, Automat am Getränkeautomaten, Routing mit Stadtplan, Verschlüsselung mit Brief und Schloss, Pixelgrafik mit echtem Foto). Bilder werden bei Codex in Auftrag gegeben; bis sie da sind, steht die gezeichnete Ersatzgrafik.
+- Veränderliche Teile (Bits, Balken, Zeiger, Code, Zustände) bleiben gezeichnet; jedes Bild hat eine gezeichnete Ersatzgrafik und steht mit Prompt in `docs/BILDER.md`.
 
 ## 5. Barrierefreiheit
 

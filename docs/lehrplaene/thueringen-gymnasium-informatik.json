@@ -283,10 +283,11 @@
     },
     {
       "grade": 11,
+      "toGrade": 12,
       "sourceUrl": "https://www.schulportal-thueringen.de/",
       "note": {
-        "de": "ARCHIVFASSUNG (2012). Einführungsphase der Oberstufe (Klasse 11 mit Wahlpflichtfach Informatik) für Schüler mit Realschulabschluss; die Beschreibungen sind laut Plan dieselben wie in den Lernbereichen 2.1, 2.3 und 2.4 der Klassenstufen 9/10. Hier nur als kurze Verweise aufgenommen, damit sie in der Übersicht nicht doppelt zählen.",
-        "en": "ARCHIVE VERSION (2012). Introductory phase of the upper secondary level (grade 11 with elective computer science) for students with a lower-secondary leaving certificate; according to the plan the descriptions are the same as in learning areas 2.1, 2.3 and 2.4 of grades 9/10. Included only as short references so that they are not counted twice in the overview."
+        "de": "ARCHIVFASSUNG (2012). Qualifikationsphase (Klassenstufen 11/12, wie bei Chemie in Thüringen) als neu einsetzendes Fach; vier Lernbereiche, die Kompetenzen sind für das grundlegende und das erhöhte Anforderungsniveau getrennt angegeben (erhöhtes Niveau in den Kurzbeschreibungen so genannt). Der Plan verlangt eine schulinterne Präzisierung.",
+        "en": "ARCHIVE VERSION (2012). Qualification phase (grades 11/12, as for chemistry in Thuringia) as a newly starting subject; four learning areas, the competences are given separately for the basic and the higher level (called “higher level” in the short descriptions). The plan requires school-internal specification."
       },
       "units": [
         {
@@ -325,18 +326,7 @@
           },
           "simulations": [],
           "method": true
-        }
-      ]
-    },
-    {
-      "grade": 11,
-      "toGrade": 12,
-      "sourceUrl": "https://www.schulportal-thueringen.de/",
-      "note": {
-        "de": "ARCHIVFASSUNG (2012). Qualifikationsphase (Klassenstufen 11/12, wie bei Chemie in Thüringen) als neu einsetzendes Fach; vier Lernbereiche, die Kompetenzen sind für das grundlegende und das erhöhte Anforderungsniveau getrennt angegeben (erhöhtes Niveau in den Kurzbeschreibungen so genannt). Der Plan verlangt eine schulinterne Präzisierung.",
-        "en": "ARCHIVE VERSION (2012). Qualification phase (grades 11/12, as for chemistry in Thuringia) as a newly starting subject; four learning areas, the competences are given separately for the basic and the higher level (called “higher level” in the short descriptions). The plan requires school-internal specification."
-      },
-      "units": [
+        },
         {
           "code": "Q4.1",
           "title": {

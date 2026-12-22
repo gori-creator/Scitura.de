@@ -1,0 +1,15 @@
+/**
+ * Informatik-Kern: einziger Einstieg für Informatik-Simulationen
+ * (`import { … } from '../../../sim-core/info'`).
+ *
+ * - `steps`: Schritt-Recorder und Schritt-Player (vor, zurück, abspielen, Zähler)
+ * - `bits`: Stellenwertsysteme mit Rechenweg, Schreibweise, Zweierkomplement, Bit-Lampen
+ * - `array-view`: Feld- und Balkenansicht mit Index, Zeigern und Rollen
+ * - `code-panel`: Code mit hervorgehobener Zeile, Zählerfeld
+ * - `style`: Rollen (Farbe + Form) und Monospace-Schrift
+ */
+export * from './steps';
+export * from './bits';
+export * from './array-view';
+export * from './code-panel';
+export * from './style';
