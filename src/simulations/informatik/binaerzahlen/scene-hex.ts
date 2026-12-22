@@ -10,6 +10,7 @@
 import { roundRect, withAlpha } from '../../../sim-core';
 import { drawCodePanel, formatBits, formatHex, withBase } from '../../../sim-core/info';
 import { bannerHeight, drawArrow, drawBanner, drawBitCell, drawInfoItems, drawPanel, isNarrow, label, maybeHidden, mono, padOf, type Env } from './common';
+import { drawSideTile, drawStackTile, sideWidth } from './tiles';
 import { codeSnippet, hexDigitNote, hexTable, nibbleInfos, type NibbleInfo, type Width } from './model';
 
 export interface HexState {
@@ -93,14 +94,17 @@ export function drawHex(env: Env, s: HexState): void {
   const bannerH = bannerHeight(env, bannerText, usableW, narrow ? 12 : 13);
 
   const rows = useRows(env, infos.length);
+  const cafe = s.width === 16 && s.n === 0xcafe;
   if (rows) {
-    const cell = narrow ? 44 : 50;
+    // Bei vier Gruppen etwas kleiner, damit die Merktabelle ganz auf die Bühne passt
+    const cell = narrow || infos.length > 3 ? 44 : 50;
+    const labelW = narrow ? 0 : 68;
     const gap = 6;
     const rowH = cell + 20;
     const cellsW = 4 * cell + 3 * gap;
     infos.forEach((nib, k) => {
       const ry = y + k * (rowH + 4);
-      const cx0 = pad + (narrow ? 0 : 56);
+      const cx0 = pad + labelW;
       if (!narrow) label(env, env.tx(`Gruppe ${k + 1}`, `Group ${k + 1}`), pad, ry + cell / 2 - 8, { size: 13 });
       nib.bits.forEach((bit, i) => {
         const x = cx0 + i * (cell + gap);
@@ -118,6 +122,15 @@ export function drawHex(env: Env, s: HexState): void {
       drawHexBox(env, boxX, ry, boxW, cell, nib, focus.kind === 'nib' && focus.index === k);
       env.hits.push({ id: `nib:${k}`, x: boxX - 2, y: ry - 2, w: boxW + 4, h: cell + 4 });
     });
+    // Breite Bühne: rechts neben den Gruppenzeilen ist Platz für ein Foto
+    const rowsRight = pad + labelW + cellsW + 10 + 230 + 60;
+    const colW = W - pad - rowsRight - 14;
+    if (!narrow && colW >= 80) {
+      const key = cafe ? 'tasse' : 'farben';
+      const tw = Math.min(cafe ? 90 : 112, colW);
+      const th = cafe ? tw : tw * 0.75;
+      drawStackTile(env, key, rowsRight + 14 + colW / 2, y + Math.max(0, (infos.length * (rowH + 4) - th - 36) / 2), tw, colW);
+    }
     y += infos.length * (rowH + 4) + 6;
   } else {
     // Karten nebeneinander
@@ -193,7 +206,13 @@ export function drawHex(env: Env, s: HexState): void {
   if (!narrow && left - extra >= 96) {
     const lines = codeSnippet(s.n, s.width, env.lang);
     drawCodePanel(g, theme, { x: pad, y: y + extra, w: usableW, h: Math.min(104, left - extra), lines, active: 0, title: env.tx('Im Programm (Python-nahe Schreibweise)', 'In a program (Python-like notation)'), size: 14, numbers: false });
+    extra += Math.min(104, left - extra) + 6;
   }
+
+  // Fotokachel unter Merktabelle und Hinweis, nur wenn dort noch Platz ist
+  const key = cafe && narrow ? 'tasse' : !rows && !narrow ? 'farben' : null;
+  const h = Math.min(key === 'tasse' ? 60 : 80, H - (y + extra) - 4);
+  if (key && h >= 36) drawSideTile(env, key, (W - sideWidth(env, key, h, 180)) / 2, y + extra, h, 180);
 }
 
 /** Kurztext für Bildschirmleser zu einer Vierergruppe. */

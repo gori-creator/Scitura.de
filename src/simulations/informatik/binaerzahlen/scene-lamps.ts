@@ -7,6 +7,7 @@
  */
 import { drawBitLamps, formatBits, formatHex, withBase, type Txt } from '../../../sim-core/info';
 import { bannerHeight, drawBanner, drawInfoItems, drawLines, isNarrow, maybeHidden, padOf, wrapLines, type Env } from './common';
+import { drawSideTile, drawSplitTile, RATIO, sideWidth } from './tiles';
 import { bitAt, placeValues, sumTerms, sup, type Width } from './model';
 
 export interface LampsState {
@@ -141,7 +142,25 @@ export function drawLamps(env: Env, s: LampsState): void {
   // Rechnung
   g.font = `600 ${narrow ? 15 : 17}px ${theme.font}`;
   g.fillStyle = theme.series[0]!;
+  const sumTop = y;
+  const sumW = Math.max(...sumLines.map((l) => g.measureText(l).width));
   y = drawLines(g, sumLines, W / 2, y, lineH, 'center') + 6;
 
   if (s.note) drawBanner(env, s.noteRole ?? 'error', s.note[env.lang], pad, y + 2, usableW, narrow ? 13 : 14);
+
+  // Fotokacheln nur in den freien Streifen unter der Rechnung
+  const room = H - (y + noteH) - 6;
+  if (s.width === 16) {
+    // Speicherriegel links neben der Rechnung, Unterschrift rechts davon (darunter ist kein Platz)
+    const side = (W - sumW) / 2 - pad - 12;
+    const h = Math.min(48, H - sumTop - noteH - 6, side / RATIO.ram);
+    if (h >= 30) drawSplitTile(env, 'ram', pad, W - pad, sumTop, h, side);
+  } else if (!narrow) {
+    const h = Math.min(80, room);
+    if (h >= 50) {
+      const top = H - h - Math.max(6, (room - h) / 2);
+      drawSideTile(env, 'uhr', pad, top, h, 100);
+      drawSideTile(env, 'schalter', W - pad - sideWidth(env, 'schalter', h, 100), top, h, 100);
+    }
+  }
 }
