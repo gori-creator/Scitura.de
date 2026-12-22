@@ -114,8 +114,8 @@ export default defineSimulation({
       type: 'choice',
       label: L('Verfahren', 'Method'),
       options: [
-        { value: 'breite', label: L('Breitensuche', 'breadth-first') },
-        { value: 'tiefe', label: L('Tiefensuche', 'depth-first') },
+        { value: 'breite', label: L('BFS', 'BFS') },
+        { value: 'tiefe', label: L('DFS', 'DFS') },
       ],
       default: 'breite',
       visibleIf: is('suche'),
@@ -353,7 +353,7 @@ export default defineSimulation({
 
     /* ---------------- Üben ---------------- */
     function runCheck(): void {
-      const res = checkTask(task, String(p.qa));
+      const res = checkTask(task, String(p.qa), lang);
       const done = qVerdict === 'ok';
       qVerdict = res;
       if (res === 'invalid' || done) return;

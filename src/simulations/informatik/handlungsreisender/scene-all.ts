@@ -57,7 +57,7 @@ export function duration(v: Tv, tours: number): string {
   return v.tr(key, { x: v.fmt.num(Math.round(x / p) * p, x < 1 ? 2 : x < 10 ? 1 : 0) });
 }
 export const GROWTH = [5, 10, 15, 20, 25] as const;
-function drawGrowth(v: View, r: Rect, rows: readonly number[]): void {
+function drawGrowth(v: View, r: Rect, rows: readonly number[], hidden: boolean): void {
   heading(v, v.tr('aGrowth'), r.x, r.y + 10);
   const rh = Math.min(20, (r.h - 34) / rows.length);
   const cx = [r.x + 30, r.x + r.w * 0.58, r.x + r.w];
@@ -69,8 +69,8 @@ function drawGrowth(v: View, r: Rect, rows: readonly number[]): void {
     const y = r.y + 34 + (i + 0.5) * rh;
     const o = { size: 12.5, align: 'right' as const, base: 'middle' as const };
     text(v, String(n), cx[0]!, y, { ...o, weight: 700 });
-    text(v, big(v, tourCount(n)), cx[1]!, y, o);
-    text(v, duration(v, tourCount(n)), cx[2]!, y, o);
+    text(v, hidden ? '?' : big(v, tourCount(n)), cx[1]!, y, o);
+    text(v, hidden ? '?' : duration(v, tourCount(n)), cx[2]!, y, o);
   });
 }
 /** Bis zu 12 Rundreisen als Liste mit Längen. */
@@ -139,14 +139,14 @@ export function drawAll(v: View, r: Rect, s: AllView): void {
   const y = mr.y + mr.h + 8;
   if (!wide) {
     stats(v, { x: 8, y, w: mr.w, h: 46 }, nums);
-    (few ? drawList : drawHistogram)(v, { x: 8, y: y + 54, w: mr.w, h: 104 }, s);
-    if (bottom - y - 166 > 60) drawGrowth(v, { x: 8, y: y + 166, w: mr.w, h: bottom - y - 166 }, [10, 15, 20]);
+    (few && live ? drawList : drawHistogram)(v, { x: 8, y: y + 54, w: mr.w, h: 104 }, s);
+    if (bottom - y - 166 > 60) drawGrowth(v, { x: 8, y: y + 166, w: mr.w, h: bottom - y - 166 }, [10, 15, 20], s.hidden);
     return;
   }
   stats(v, { x: 8, y, w: mr.w, h: 54 }, nums);
   const x = mr.w + 24;
   const w = r.w - x - 8;
-  (few ? drawList : drawHistogram)(v, { x, y: 34, w, h: 176 }, s);
-  drawGrowth(v, { x, y: 226, w, h: 140 }, GROWTH);
+  (few && live ? drawList : drawHistogram)(v, { x, y: 34, w, h: 176 }, s);
+  drawGrowth(v, { x, y: 226, w, h: 140 }, GROWTH, s.hidden);
   text(v, v.tr('aRate'), x, 384, { size: 12, color: v.th.muted });
 }

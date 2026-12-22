@@ -178,7 +178,7 @@ export default defineSimulation({
 
     /* ---------------- Üben ---------------- */
     function runCheck(): void {
-      const res = checkTask(task, String(p.qa));
+      const res = checkTask(task, String(p.qa), lang);
       const done = qVerdict === 'ok';
       qVerdict = res;
       if (res === 'invalid' || done) return;

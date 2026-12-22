@@ -58,6 +58,9 @@ export const ITEM_NAMES: Record<ItemKey, Txt> = {
 };
 const listOf = (items: readonly Item[], set: readonly number[]): Txt => txt(set.map((i) => ITEM_NAMES[items[i]!.key].de).join(', '), set.map((i) => ITEM_NAMES[items[i]!.key].en).join(', '));
 
+/** Satzanfang groß. */
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
 /* ---------------- Grundniveau ---------------- */
 
 /** 1: Länge einer vorgegebenen Rundreise samt Rückweg. */
@@ -275,7 +278,7 @@ const kindPack: Maker = (_rand, round, seed) => {
       answer: top,
       solution: txt(
         `${listOf(items, best).de}: ${sumW(items, best)} kg und ${top} Punkte. Wer immer zuerst den größten Nutzen nimmt, kommt nur auf ${g}.`,
-        `${listOf(items, best).en}: ${sumW(items, best)} kg and ${top} points. Always taking the largest value first gives only ${g}.`,
+        `${capital(listOf(items, best).en)}: ${sumW(items, best)} kg and ${top} points. Always taking the largest value first gives only ${g}.`,
       ),
     };
   }
@@ -355,9 +358,12 @@ export function makeTask(n: number): Task {
   return { n, kind, level: kind <= BASIC ? 'basic' : 'advanced', code: null, options: null, matrix: null, items: null, ...MAKERS[kind - 1]!(rand, round, n) };
 }
 export type Verdict = 'ok' | 'wrong' | 'invalid';
+/** Ganze Zahl; Tausender nur in Dreiergruppen (Leerzeichen, DE Punkt, EN Komma). */
+const WHOLE = { de: /^(\d+|[1-9]\d{0,2}([.\s]\d{3})+)$/, en: /^(\d+|[1-9]\d{0,2}([,\s]\d{3})+)$/ };
 /** Prüft die Eingabe: Nummer der Antwort oder eine ganze Zahl. */
-export function checkTask(task: Task, raw: string): Verdict {
-  const s = raw.trim().replace(/[\s.\u202f\u00a0]/g, '');
+export function checkTask(task: Task, raw: string, lang: 'de' | 'en' = 'de'): Verdict {
+  const t = raw.trim();
+  const s = WHOLE[lang].test(t) ? t.replace(/\D/g, '') : '';
   if (!/^\d{1,8}$/.test(s)) return 'invalid';
   const k = Number(s);
   if (!task.options) return k === task.answer ? 'ok' : 'wrong';

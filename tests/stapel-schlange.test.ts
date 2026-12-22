@@ -373,3 +373,20 @@ describe('Beschreibung der Simulation', () => {
     expect(def.presets!.length).toBeGreaterThanOrEqual(6);
   });
 });
+
+describe('Prüfpunkte: Einzahl und Nachrücken', () => {
+  const msg = (lang: 'de' | 'en', moves: string) => buildMessage(view(lang), { state: playBuild('ruecken', moves, 1), op: 'take', wrong: null, hidden: false }).text;
+  it('nennt ein nachgerücktes Element in der Einzahl und bei keinem gar keines', () => {
+    expect(msg('de', 'hht')).toContain('musste 1 Wert einzeln');
+    expect(msg('de', 'hhht')).toContain('mussten 2 Werte einzeln');
+    expect(msg('de', 'ht')).not.toContain('Dafür');
+    expect(msg('en', 'ht')).not.toContain('For this');
+  });
+  it('schreibt in der Ring-Aufgabe nie „1 Plätze“', () => {
+    for (let n = 0; n < 40; n++) {
+      const t = makeTask(8 + n * TASK_COUNT);
+      expect(t.solution.de).not.toMatch(/(?<!\d)1 Plätze/);
+      expect(t.solution.en).not.toMatch(/(?<!\d)1 places/);
+    }
+  });
+});

@@ -54,7 +54,7 @@ import { codeIn, MATRIX_CODE, SEARCH_LINE, searchCode, searchProgram } from '../
 import { matrixMessage, missing, type MatrixView } from '../src/simulations/informatik/graphen/scene-matrix';
 import { modelMessage, type ModelView } from '../src/simulations/informatik/graphen/scene-model';
 import { routes, searchMessage, searchView } from '../src/simulations/informatik/graphen/scene-search';
-import { tourMessage, tourView } from '../src/simulations/informatik/graphen/scene-tour';
+import { drawTour, tourMessage, tourView } from '../src/simulations/informatik/graphen/scene-tour';
 import { skipped, treeMessage, treeView } from '../src/simulations/informatik/graphen/scene-tree';
 import { STRINGS } from '../src/simulations/informatik/graphen/strings';
 import { BASIC, checkTask, makeTask, SITUATIONS, smallMap, TASK_COUNT } from '../src/simulations/informatik/graphen/tasks';
@@ -464,5 +464,55 @@ describe('Beschreibung der Simulation', () => {
       }
     }
     expect(modes.size).toBe(6);
+  });
+});
+
+describe('Prüfpunkte: Schreibweise der Antwort', () => {
+  const task = { ...makeTask(1), options: null, answer: 10000 };
+  it('liest keine Kommazahl als ganze Zahl', () => {
+    for (const bad of ['1.5', '1,5', '1 5', '10.00', '10,00']) {
+      expect(checkTask({ ...task, answer: 15 }, bad, 'de'), bad).toBe('invalid');
+      expect(checkTask({ ...task, answer: 15 }, bad, 'en'), bad).toBe('invalid');
+    }
+  });
+  it('nimmt Tausendertrennung je Sprache an', () => {
+    for (const ok of ['10000', '10 000', '10\u202f000']) expect(checkTask(task, ok, 'de')).toBe('ok');
+    expect(checkTask(task, '10.000', 'de')).toBe('ok');
+    expect(checkTask(task, '10,000', 'en')).toBe('ok');
+    expect(checkTask(task, '10,000', 'de')).toBe('invalid');
+    expect(checkTask(task, '10.000', 'en')).toBe('invalid');
+  });
+});
+
+/** Zeichnet in eine Attrappe und merkt sich Rechtecke und Texte samt Farbe. */
+function fakeCanvas(lang: 'de' | 'en' = 'de') {
+  const texts: { s: string; color: string }[] = [];
+  const rects: number[][] = [];
+  const state: Record<string, unknown> = {};
+  const g = new Proxy(state, {
+    get: (o, k: string) => {
+      if (k in o) return o[k];
+      if (k === 'measureText') return (s: string) => ({ width: s.length * 7 });
+      if (k === 'fillText') return (s: string) => texts.push({ s, color: String(o.fillStyle) });
+      if (k === 'rect') return (...a: number[]) => rects.push(a);
+      if (k.startsWith('create')) return () => ({ addColorStop: () => {} });
+      return () => {};
+    },
+  }) as unknown as CanvasRenderingContext2D;
+  const th = { bg: '#ffffff', text: '#111111', muted: '#666666', grid: '#dddddd', axis: '#333333', font: 'sans-serif', dark: false, series: ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2'] };
+  return { texts, rects, v: { ...view(lang), g, th, compact: false, hit: () => {}, image: () => null } as never };
+}
+
+describe('Prüfpunkt: „ungerade Grade“ verdeckt', () => {
+  const color = (hidden: boolean) => {
+    const f = fakeCanvas();
+    drawTour(f.v, { x: 0, y: 0, w: 760, h: 420 }, { ...tourView('bruecken', 'euler', ''), claim: false, wrong: null, hidden });
+    return f.texts.filter((t) => t.s === (hidden ? '?' : '4')).map((t) => t.color);
+  };
+  it('färbt das „?“ nicht rot', () => {
+    // Gegenprobe: offen ist die Zahl rot
+    expect(color(false)).toContain('#d62728');
+    expect(color(true)).toHaveLength(2);
+    expect(color(true)).not.toContain('#d62728');
   });
 });

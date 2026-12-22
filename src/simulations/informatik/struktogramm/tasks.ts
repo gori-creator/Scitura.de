@@ -167,7 +167,7 @@ function kindGap(rand: Rand, round: number): Draft {
       inputs: ['n'],
       code: 's = 0\nfor i in range(1, n + 1):\n    s = s + i\nprint(s)',
       line: 4,
-      goal: txt('Das Struktogramm soll alle Zahlen von 1 bis n addieren.', 'It should add all numbers from 1 to n.'),
+      goal: txt('Das Struktogramm soll alle Zahlen von 1 bis n addieren.', 'The structure diagram should add all numbers from 1 to n.'),
       o: ['s = s + i', 's = i', 's = s + 1', 'i = i + s'],
       s: txt('In s sammelt sich die Summe: alter Wert plus nächste Zahl.', 'The sum collects in s: old value plus the next number.'),
     },
@@ -175,7 +175,7 @@ function kindGap(rand: Rand, round: number): Draft {
       inputs: ['a', 'b'],
       code: 'h = a\na = b\nb = h\nprint(a)\nprint(b)',
       line: 2,
-      goal: txt('Es soll a und b tauschen.', 'It should swap a and b.'),
+      goal: txt('Das Struktogramm soll a und b tauschen.', 'The structure diagram should swap a and b.'),
       o: ['h = a', 'a = h', 'h = 0', 'b = a'],
       s: txt('Der alte Wert von a muss gerettet werden, bevor a = b ihn überschreibt.', 'The old value of a must be saved before a = b overwrites it.'),
     },
@@ -183,7 +183,7 @@ function kindGap(rand: Rand, round: number): Draft {
       inputs: ['n'],
       code: 'while n > 0:\n    print(n)\n    n = n - 1\nprint(0)',
       line: 4,
-      goal: txt('Es soll von n bis 0 rückwärts zählen.', 'It should count down from n to 0.'),
+      goal: txt('Das Struktogramm soll von n bis 0 rückwärts zählen.', 'The structure diagram should count down from n to 0.'),
       o: ['n = n - 1', 'n = n + 1', 'n = 1', 'print(n - 1)'],
       s: txt('Nur wenn n kleiner wird, endet die Schleife.', 'The loop only ends if n gets smaller.'),
     },
@@ -191,13 +191,13 @@ function kindGap(rand: Rand, round: number): Draft {
       inputs: ['a', 'b'],
       code: 'm = a\nif b > m:\n    m = b\nprint(m)',
       line: 4,
-      goal: txt('Es soll die größere der beiden Zahlen ausgeben.', 'It should print the larger of the two numbers.'),
+      goal: txt('Das Struktogramm soll die größere der beiden Zahlen ausgeben.', 'The structure diagram should print the larger of the two numbers.'),
       o: ['m = b', 'b = m', 'm = a', 'm = m + b'],
       s: txt('Ist b größer als der bisher beste Wert m, dann wird b zum neuen m.', 'If b is larger than the best value m so far, b becomes the new m.'),
     },
   ];
   const j = jobs[round % jobs.length]!;
-  return { source: program(j.inputs, j.code), masked: j.line, question: txt(`${j.goal.de} Was gehört an die Stelle ???`, `${j.goal.en} What belongs at ???`), ...choice(j.o.map(same), rand), solution: j.s };
+  return { source: program(j.inputs, j.code), masked: j.line, question: txt(`${j.goal.de} Was gehört an die Stelle ???`, `${j.goal.en} What belongs in the place of ???`), ...choice(j.o.map(same), rand), solution: j.s };
 }
 function kindFlow(rand: Rand, round: number): Draft {
   const n = int(rand, 3, 5);
@@ -272,7 +272,7 @@ function kindFault(rand: Rand, round: number): Draft {
   const jobs = [
     {
       code: 's = 0\nfor i in range(1, n + 1):\n    s = s + i\n    print(s)',
-      goal: txt('Es soll nur die fertige Summe ausgegeben werden.', 'Only the final sum should be printed.'),
+      goal: txt('Das Struktogramm soll nur die fertige Summe ausgeben.', 'The structure diagram should print only the final sum.'),
       o: [
         txt('print(s) gehört unter die Schleife.', 'print(s) belongs below the loop.'),
         txt('s = 0 gehört in die Schleife.', 's = 0 belongs in the loop.'),
@@ -305,7 +305,7 @@ function kindFault(rand: Rand, round: number): Draft {
     },
     {
       code: 'm = 1\nfor i in range(1, n + 1):\n    m = 1\n    m = m * 2\nprint(m)',
-      goal: txt('Es soll n-mal verdoppelt werden, für n ≥ 1 kommt aber immer 2 heraus.', 'It should double n times, but for n ≥ 1 the result is always 2.'),
+      goal: txt('Das Struktogramm soll n-mal verdoppeln, für n ≥ 1 kommt aber immer 2 heraus.', 'The structure diagram should double n times, but for n ≥ 1 the result is always 2.'),
       o: [
         txt('m = 1 im Körper setzt m jedes Mal zurück.', 'm = 1 in the body resets m every time.'),
         txt('Die Schleife läuft nur einmal.', 'The loop runs only once.'),
@@ -373,9 +373,12 @@ export function makeTask(n: number): Task {
   return { n, kind, level: kind <= BASIC ? 'basic' : 'advanced', source: null, diagram: 'struktogramm', masked: 0, options: null, ...MAKERS[kind - 1]!(rand, round) };
 }
 export type Verdict = 'ok' | 'wrong' | 'invalid';
+/** Ganze Zahl; Tausender nur in Dreiergruppen (Leerzeichen, DE Punkt, EN Komma). */
+const WHOLE = { de: /^(\d+|[1-9]\d{0,2}([.\s]\d{3})+)$/, en: /^(\d+|[1-9]\d{0,2}([,\s]\d{3})+)$/ };
 /** Prüft die Eingabe: Nummer der Antwort oder eine ganze Zahl. */
-export function checkTask(task: Task, raw: string): Verdict {
-  const s = raw.trim().replace(/[\s.\u202f\u00a0]/g, '');
+export function checkTask(task: Task, raw: string, lang: 'de' | 'en' = 'de'): Verdict {
+  const t = raw.trim();
+  const s = WHOLE[lang].test(t) ? t.replace(/\D/g, '') : '';
   if (!/^\d{1,8}$/.test(s)) return 'invalid';
   const k = Number(s);
   if (!task.options) return k === task.answer ? 'ok' : 'wrong';

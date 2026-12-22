@@ -96,7 +96,7 @@ export function drawTour(v: View, r: Rect, s: TourView): void {
   if (live) v.hit('x-never', btn, v.tr('wNever'));
   const nums = [
     { label: v.tr(euler ? 'wLeftEdges' : 'wLeftNodes'), value: s.hidden ? '?' : String(euler ? graph.edges.length - tour.edges.length : graph.n - tour.nodes.length) },
-    { label: v.tr('wOdd'), value: s.hidden ? '?' : String(oddNodes(graph).length), color: oddNodes(graph).length > 2 ? badColor(v) : undefined },
+    { label: v.tr('wOdd'), value: s.hidden ? '?' : String(oddNodes(graph).length), color: !s.hidden && oddNodes(graph).length > 2 ? badColor(v) : undefined },
   ];
   if (!wide) {
     const ty = 30 + gh + 8;

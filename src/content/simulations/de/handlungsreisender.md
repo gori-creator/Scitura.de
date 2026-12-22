@@ -29,7 +29,7 @@ Städte und Strecken bilden einen [Graphen](../graphen/). Drei Fragen sehen ähn
 |---|---|
 | Wie komme ich am kürzesten von A nach B? | [Dijkstra](../dijkstra/) |
 | Welche Kanten verbinden alle Orte am billigsten (**minimaler Spannbaum**)? | zum Beispiel Prim |
-| Welche Rundreise durch alle Orte ist die kürzeste? | Handlungsreisende |
+| Welche Rundreise durch alle Orte ist die kürzeste? | zum Beispiel Brute Force |
 
 Dijkstra muss nicht alle Orte besuchen. Ein Spannbaum darf sich verzweigen und ist kein Rundweg. Deshalb lösen beide Verfahren diese Aufgabe nicht.
 
