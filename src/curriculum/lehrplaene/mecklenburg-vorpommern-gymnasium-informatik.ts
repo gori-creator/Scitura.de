@@ -142,12 +142,13 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Sprachen und Sprachkonzepte (ca. 8 Std.)", "Languages and language concepts (approx. 8 h)"),
           summary: L("Natürliche und künstliche Sprachen vergleichen (Alphabet, Grammatik, Syntax, Semantik), Hilfssysteme zur Darstellung von Sprache, Sachverhalte in einer logischen Programmiersprache darstellen.", "Comparing natural and artificial languages (alphabet, grammar, syntax, semantics), aids for representing language, expressing facts in a logic programming language."),
+          simulations: ["grammatiken"],
         },
         {
           code: "10.2",
           title: L("Problemlösen durch Programmieren (ca. 14 Std.)", "Problem solving by programming (approx. 14 h)"),
           summary: L("Probleme spezifizieren, Lösungsideen als Struktogramm oder Pseudocode, in einer imperativen textuellen Sprache umsetzen mit Schleifen, Verzweigungen, Datentypen und Funktionen, Testen und Fehlerbeseitigung.", "Specifying problems, solution ideas as structure diagram or pseudocode, implementing in an imperative text-based language with loops, branches, data types and functions, testing and debugging."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "grammatiken"],
         },
         {
           code: "10.3",
@@ -262,6 +263,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q6.2",
               title: L("Formale Sprachen und Grammatiken (nur Leistungskurs)", "Formal languages and grammars (advanced course only)"),
               summary: L("Grammatik ableiten, erzeugte Sprache bestimmen, Chomsky-Hierarchie, Zusammenhang Grammatik–Sprache–Automat.", "Deriving with a grammar, determining the generated language, Chomsky hierarchy, relation between grammar, language and automaton."),
+              simulations: ["grammatiken"],
             },
           ],
         },

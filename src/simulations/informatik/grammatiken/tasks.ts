@@ -253,7 +253,10 @@ export function makeTask(n: number): GrTask {
       test: (w) => w.length === c.len && asHas(c.id)(w),
       example,
       show: { rules: rulesText(g) },
-      solution: txt(`Zum Beispiel ${example}. Es gibt ${list.length} richtige Wörter mit ${c.len} Zeichen.`, `For example ${example}. There are ${list.length} correct words with ${c.len} symbols.`),
+      solution:
+        list.length === 1
+          ? txt(`${example} ist das einzige Wort mit ${c.len} Zeichen, das diese Grammatik erzeugt.`, `${example} is the only word with ${c.len} symbols that this grammar generates.`)
+          : txt(`Zum Beispiel ${example}. Es gibt ${list.length} richtige Wörter mit ${c.len} Zeichen.`, `For example ${example}. There are ${list.length} correct words with ${c.len} symbols.`),
       picture: 'nudeln',
     });
   }

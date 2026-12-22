@@ -180,7 +180,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "LF2",

@@ -116,6 +116,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.2",
           title: L("Lernbereich 2: Sprachen (8 Ustd.)", "Learning area 2: languages (8 lessons)"),
           summary: L("Reguläre Sprachen, Syntax und Semantik, reguläre Ausdrücke; Strukturierung von Text- und Hypertextsystemen.", "Regular languages, syntax and semantics, regular expressions; structuring text and hypertext systems."),
+          simulations: ["grammatiken"],
         },
         {
           code: "10.3",
@@ -170,7 +171,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK6",
           title: L("Grundkurs LB 6: Sprachen und Automaten (10 Ustd.)", "Basic course LA 6: languages and automata (10 lessons)"),
           summary: L("Natürliche und formale Sprachen, Grammatiken (Terminale, Produktionsregeln, Ableiten von Wörtern), endliche Automaten mit Übergangsgraph, Grenzen endlicher Automaten, Überführung von Grammatik und Automat.", "Natural and formal languages, grammars (terminals, production rules, deriving words), finite automata with transition graph, limits of finite automata, converting between grammar and automaton."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "GK7",
@@ -215,7 +216,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK6",
           title: L("Leistungskurs LB 6: Sprachen und Automaten (18 Ustd.)", "Advanced course LA 6: languages and automata (18 lessons)"),
           summary: L("Formale Sprachen, Grammatiken, Klassifizierung von Automaten, Übertragung auf Syntax und Compiler.", "Formal languages, grammars, classification of automata, application to syntax and compilers."),
-          simulations: ["endliche-automaten"],
+          simulations: ["endliche-automaten", "grammatiken"],
         },
         {
           code: "LK7",
