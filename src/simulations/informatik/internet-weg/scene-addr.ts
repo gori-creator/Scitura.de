@@ -69,7 +69,13 @@ export function drawAddr(v: View, r: Rect, s: AddrState): void {
     text(v, v.tr('aInside'), (L.dev[0]!.x + L.home.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
     text(v, v.tr('aOutside'), (L.home.x + L.web.x) / 2, 50, { size: 12, color: v.th.muted, align: 'center' });
   }
-  const under = (p: Pt, a: string, b: string, bold = false) => {
+  const under = (p: Pt, a: string, b: string, bold = false, side = false) => {
+    if (side) {
+      // Am Handy läuft die Leitung nach unten: Beschriftung daneben
+      text(v, a, p.x + L.size / 2 + 9, p.y - 4, { size: 11.5, weight: 700 });
+      text(v, b, p.x + L.size / 2 + 9, p.y + 12, { size: 11.5, weight: bold ? 700 : 400, mono: true });
+      return;
+    }
     for (const [t, dy, mono] of [
       [a, 13, false],
       [b, 27, true],
@@ -89,15 +95,15 @@ export function drawAddr(v: View, r: Rect, s: AddrState): void {
     v.hit(`dev-${i}`, { x: p.x - 46, y: p.y - L.size / 2, w: 92, h: L.size + 28 }, `${d.name[v.lang]}, ${d.ip}`);
   });
   device(v, 'home', L.home.x, L.home.y, L.size, { active: s.step === 3 || s.step === 5, color: v.th.series[4] });
-  under(L.home, v.tr('aHome'), PUBLIC_IP, true);
+  under(L.home, v.tr('aHome'), PUBLIC_IP, true, v.compact);
   device(v, 'server', L.web.x, L.web.y, L.size, { active: s.step === 4, color: answerColor(v) });
-  under(L.web, v.tr('aServer'), SERVER_IP);
+  under(L.web, v.tr('aServer'), SERVER_IP, false, v.compact);
   const me = L.dev[s.device]!;
   const way: [Pt, Pt] | null = s.step === 2 ? [me, L.home] : s.step === 3 ? [L.home, L.web] : s.step === 4 ? [L.web, L.home] : s.step === 5 ? [L.home, me] : null;
   if (way) {
     const d = Math.hypot(way[1].x - way[0].x, way[1].y - way[0].y);
     arrowHead(v, way[0], along(way, 1 - (L.size / 2 + 5) / d), col, 13);
-    const p = along(way, s.move ?? 0.5);
+    const p = along(way, s.move ?? (!v.compact ? 0.5 : s.step === 2 ? 0.64 : s.step === 5 ? 0.36 : 0.5));
     letter(v, p.x, p.y, col, 28);
   } else letter(v, me.x + L.size / 2, me.y - L.size / 2 + 8, col, 24);
 

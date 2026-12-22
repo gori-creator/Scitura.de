@@ -281,10 +281,15 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(70, 16, 22, 14, 2, p.grey);
   },
   strassenschild: (p) => {
-    p.path([
-      [80, 14],
-      [80, 116],
-    ]);
+    for (const [a, b] of [
+      [14, 24],
+      [54, 62],
+      [86, 116],
+    ] as const)
+      p.path([
+        [80, a],
+        [80, b],
+      ]);
     p.box(20, 24, 120, 30, 3, p.fill(0, 0.6));
     p.label('Schulweg 7', 80, 39.5, 15);
     p.box(34, 62, 92, 24, 3, p.grey);

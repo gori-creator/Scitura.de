@@ -33,7 +33,7 @@ export const dnsLost = (s: NetState): boolean => routeTo('dns', s.off) === null 
 
 export function drawNet(v: View, r: Rect, s: NetState): void {
   titleRow(v, v.tr('nTitle', { n: nodeOf(s.target).name[v.lang] }), r.w);
-  const map: Rect = { x: 4, y: 32, w: r.w - 8, h: v.compact ? 340 : 250 };
+  const map: Rect = { x: 4, y: 32, w: r.w - 8, h: v.compact ? 306 : 250 };
   const route = s.hidden ? null : routeTo(s.target, s.off);
   drawMap(v, map, { off: s.off, path: route?.path ?? null, active: s.picked, times: true, tap: true });
   const msg = netMessage(v, s);

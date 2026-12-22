@@ -1,6 +1,6 @@
 /**
  * Netzplan: gemeinsame Zeichnung für „Die ganze Reise“ und „Netz und Umwege“.
- * Breit liegt der Weg waagrecht, am Handy senkrecht.
+ * Breit liegt der Weg waagrecht, am Handy von oben nach unten.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { measure, text, type View } from './common';
@@ -13,6 +13,21 @@ export interface MapLayout {
   size: number;
 }
 
+/** Am Handy: Weg nach draußen oben, Router in der Mitte, Server unten. */
+const NARROW: Record<NodeId, Pt> = {
+  pc: { x: 0, y: 0 },
+  heim: { x: 0.36, y: 0 },
+  prov: { x: 0.72, y: 0 },
+  dns: { x: 1, y: 0 },
+  r1: { x: 0.18, y: 1 / 3 },
+  r2: { x: 0.88, y: 1 / 3 },
+  r3: { x: 0.52, y: 0.62 },
+  a: { x: 0, y: 1 },
+  r4: { x: 0.33, y: 1 },
+  r5: { x: 0.67, y: 1 },
+  b: { x: 1, y: 1 },
+};
+
 export function mapLayout(r: Rect, compact: boolean): MapLayout {
   const size = compact ? 34 : 46;
   const pos = {} as Record<NodeId, Pt>;
@@ -21,9 +36,8 @@ export function mapLayout(r: Rect, compact: boolean): MapLayout {
   const top = size / 2 + 2;
   const bottom = size / 2 + 16;
   for (const n of NODES) {
-    const along1 = compact ? n.v : n.u;
-    const across = compact ? n.u : n.v;
-    pos[n.id] = { x: r.x + mx + along1 * (r.w - 2 * mx), y: r.y + top + across * (r.h - top - bottom) };
+    const f = compact ? NARROW[n.id] : { x: n.u, y: n.v };
+    pos[n.id] = { x: r.x + mx + f.x * (r.w - 2 * mx), y: r.y + top + f.y * (r.h - top - bottom) };
   }
   return { pos, size };
 }
@@ -104,7 +118,14 @@ export function drawTravel(v: View, r: Rect, L: MapLayout, path: readonly string
   const d = Math.hypot(last.x - before.x, last.y - before.y);
   const f = Math.max(0, 1 - (L.size / 2 + 3) / d);
   arrowHead(v, before, { x: before.x + (last.x - before.x) * f, y: before.y + (last.y - before.y) * f }, color, 13);
-  const p = along(pts, move ?? 0.5);
+  // Angehalten: mitten auf der längsten Leitung, damit kein Gerät verdeckt ist
+  let rest = 0;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const len = (k: number) => Math.hypot(pts[k + 1]!.x - pts[k]!.x, pts[k + 1]!.y - pts[k]!.y);
+    if (len(i) > len(rest) + 1) rest = i;
+  }
+  const p = move === null ? along([pts[rest]!, pts[rest + 1]!], 0.5) : along(pts, move);
   letter(v, p.x, p.y, color);
-  tag(v, label, p.x, p.y - 24, color, r.x + 2, r.x + r.w - 2);
+  // Der Inhalt steht an einer freien Stelle: breit oben links, am Handy unter dem Plan
+  tag(v, label, v.compact ? r.x + r.w / 2 : r.x + 100, v.compact ? r.y + r.h + 13 : r.y + 24, color, r.x + 2, r.x + r.w - 2, 13);
 }

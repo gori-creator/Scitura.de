@@ -444,7 +444,7 @@ export const HTTP: Record<PageCase, readonly HttpMessage[]> = {
       200,
       'OK',
       both('Content-Type: text/html', 'Content-Length: 20000', '', '<html> … </html>'),
-      txt('200 heißt: alles in Ordnung. Nach der Leerzeile folgt der Inhalt, hier HTML mit 20 000 Byte.', '200 means: everything is fine. After the empty line comes the content, here HTML with 20,000 bytes.'),
+      txt('200 heißt: alles in Ordnung. Nach der Leerzeile folgt der Inhalt, hier HTML mit 20\u00a0000 Byte.', '200 means: everything is fine. After the empty line comes the content, here HTML with 20,000 bytes.'),
     ),
     ask(txt('/stil.css', '/style.css'), txt('Im HTML steht ein Verweis auf eine Gestaltungsdatei. Der Browser schickt dafür eine eigene Anfrage.', 'The HTML refers to a style file. The browser sends a separate request for it.')),
     answer(200, 'OK', both('Content-Type: text/css', 'Content-Length: 10000', '', 'h1 { color: … }'), txt('Die Gestaltung ist da: Farben, Schriften und Abstände.', 'The style is here: colours, fonts and spacing.')),
@@ -453,7 +453,10 @@ export const HTTP: Record<PageCase, readonly HttpMessage[]> = {
       200,
       'OK',
       both('Content-Type: image/webp', 'Content-Length: 300000', '', '(…)'),
-      txt('Das Bild ist mit 300 000 Byte viel größer als der Text. Drei Anfragen, drei Antworten: Die Seite ist fertig.', 'At 300,000 bytes the image is much larger than the text. Three requests, three responses: the page is complete.'),
+      txt(
+        'Das Bild ist mit 300\u00a0000 Byte viel größer als der Text. Drei Anfragen, drei Antworten: Die Seite ist fertig.',
+        'At 300,000 bytes the image is much larger than the text. Three requests, three responses: the page is complete.',
+      ),
     ),
   ],
   fehlt: [

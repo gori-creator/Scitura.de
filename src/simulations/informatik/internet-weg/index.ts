@@ -195,7 +195,11 @@ export default defineSimulation({
     surface.autoZoom(760, 490);
     const p = ctx.params;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) =>
+      ctx
+        .t(key)
+        .replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m))
+        .replace(/(\d) (ms|kB|s|Mbit\/s)(?![\wäöü])/g, '$1\u00a0$2');
     const tv = { tr, lang: ctx.lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */

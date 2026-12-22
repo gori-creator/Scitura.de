@@ -63,7 +63,7 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
   const u = splitUrl(s.url);
   const msg = urlMessage(v, s);
   if ('error' in u) {
-    y += paragraph(v, s.url || '…', x, y, w, { size: 16, mono: true, weight: 700, maxLines: 3 }) + 10;
+    y += paragraph(v, s.url || '…', x, y, w, { size: 16, mono: true, weight: 700, maxLines: 3 }) + 12;
     y += banner(v, x, y, w, msg.text, msg.tone) + 12;
     drawTile(v, { x, y, w: Math.min(w, 300), h: Math.min(200, r.h - y - 6) }, 'strassenschild', v.tr('tileSign'));
     return;
@@ -106,7 +106,7 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
   // Liste der Teile
   const tw = v.compact ? 0 : 210;
   const lw = w - (tw ? tw + 14 : 0);
-  const rowH = v.compact ? 44 : 36;
+  const rowH = v.compact ? 44 : 54;
   const cols = v.compact ? 1 : 2;
   const cwid = (lw - (cols - 1) * 8) / cols;
   const listTop = y;
@@ -127,12 +127,12 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
     g.fillRect(row.x + 8, row.y + 9, 5, row.h - 18);
     g.restore();
     const name = v.tr(s.hidden ? 'uHidden' : `uName_${id}`);
-    text(v, name, row.x + 21, row.y + rowH / 2, { size: 12.5, weight: 700, base: 'middle' });
-    const nameW = Math.max(v.compact ? 112 : 104, measure(v, name, 12.5, 700) + 12);
+    text(v, name, row.x + 21, row.y + (v.compact ? rowH / 2 : 18), { size: 12.5, weight: 700, base: 'middle' });
+    const nameW = v.compact ? Math.max(112, measure(v, name, 12.5, 700) + 12) : 0;
     let shown = t || '–';
     const room = row.w - 26 - nameW;
     while (shown.length > 2 && measure(v, shown, 12.5, 400, true) > room) shown = `${shown.slice(0, -2)}…`;
-    text(v, shown, row.x + 21 + nameW, row.y + rowH / 2, { size: 12.5, mono: true, base: 'middle', color: t ? v.th.text : v.th.muted });
+    text(v, shown, row.x + 21 + nameW, row.y + (v.compact ? rowH / 2 : 38), { size: 12.5, mono: true, base: 'middle', color: t ? v.th.text : v.th.muted });
     v.hit(`part-${id}`, row, `${name}: ${t || v.tr('uMissing')}`);
   });
   y += Math.ceil(PARTS.length / cols) * (rowH + 5) + 6;
@@ -147,7 +147,7 @@ export function drawUrl(v: View, r: Rect, s: UrlState): void {
 
 /** Drei Klammern unter dem Namen: Endung, eingetragener Bereich, ganzer Name. */
 function drawStairs(v: View, x: number, y: number, w: number, host: string, domain: string, tld: string): number {
-  let size = 16;
+  let size = v.compact ? 16 : 22;
   while (size > 11 && measure(v, host, size, 700, true) > w * (v.compact ? 0.98 : 0.6)) size -= 0.5;
   const full = measure(v, host, size, 700, true);
   const right = x + full;
@@ -160,7 +160,7 @@ function drawStairs(v: View, x: number, y: number, w: number, host: string, doma
   ];
   rows.forEach(([part, label], i) => {
     const pw = measure(v, part, size, 700, true);
-    const ly = y + size + 8 + i * 17;
+    const ly = y + size + 9 + i * 19;
     g.save();
     g.strokeStyle = withAlpha(col, i ? 1 : 0.6);
     g.lineWidth = i ? 3 : 2;
@@ -171,8 +171,9 @@ function drawStairs(v: View, x: number, y: number, w: number, host: string, doma
     g.restore();
     // Beschriftung rechts daneben, wenn Platz ist, sonst links neben dem Strich
     const lw = measure(v, label, 12, 600);
-    if (right + 8 + lw <= x + w) text(v, label, right + 8, ly + 4, { size: 12, weight: 600, color: v.th.muted });
+    if (right + 8 + lw <= x + w) text(v, label, right + 8, ly + 4, { size: v.compact ? 12 : 13, weight: 600, color: v.th.muted });
     else if (right - pw - 8 - lw >= x) text(v, label, right - pw - 8, ly + 4, { size: 12, weight: 600, align: 'right', color: v.th.muted });
+    else text(v, label, right - pw, ly + 16, { size: 12, weight: 600, color: v.th.muted });
   });
-  return size + 8 + rows.length * 17;
+  return size + 9 + rows.length * 19;
 }

@@ -34,11 +34,11 @@ export function drawHttp(v: View, r: Rect, s: HttpState): void {
   titleRow(v, v.tr('hTitle', { h: SITES.schule.host[v.lang] }), r.w, { i: s.step, n: list.length });
   const lw = v.compact ? r.w - 16 : 400;
   const size = v.compact ? 38 : 48;
-  const ax = 8 + size / 2 + (v.compact ? 14 : 20);
-  const bx = 8 + lw - size / 2 - (v.compact ? 14 : 20);
+  const ax = 8 + size / 2 + (v.compact ? 22 : 20);
+  const bx = 8 + lw - size / 2 - (v.compact ? 22 : 20);
   const top = 34 + size / 2;
   const g = v.g;
-  const rowH = v.compact ? 38 : 50;
+  const rowH = v.compact ? 44 : 50;
   const y0 = top + size / 2 + 32;
   const yEnd = y0 + (list.length - 1) * rowH + 18;
   g.save();
@@ -84,7 +84,7 @@ export function drawHttp(v: View, r: Rect, s: HttpState): void {
     if (shown) {
       arrowHead(v, { x: a, y: y + 9 }, { x: b, y: y + 9 }, col, 11);
       text(v, secret ? '???' : m.label[v.lang], (ax + bx) / 2, y + 2, { size: 12.5, weight: 700, mono: true, align: 'center', color: secret ? v.th.muted : v.th.text });
-      v.hit(`msg-${i + 1}`, { x: ax - 4, y: y - rowH / 2 + 2, w: bx - ax + 8, h: Math.max(rowH - 2, 0) }, secret ? v.tr('hSecret', { i: i + 1 }) : `${i + 1}: ${m.label[v.lang]}`);
+      v.hit(`msg-${i + 1}`, { x: ax - 4, y: y - rowH / 2 + 2, w: bx - ax + 8, h: rowH }, secret ? v.tr('hSecret', { i: i + 1 }) : `${i + 1}: ${m.label[v.lang]}`);
       if (now && s.move !== null) letter(v, a + (b - a) * s.move, y + 9, col, 22);
     }
   });
@@ -96,7 +96,8 @@ export function drawHttp(v: View, r: Rect, s: HttpState): void {
   let y = v.compact ? yEnd + 10 : 38;
   y += drawRaw(v, px, y, pw, c.raw[v.lang], c.dir, s.hidden && c.status !== undefined) + 10;
   y += banner(v, px, y, pw, msg.text, msg.tone) + 10;
-  if (r.h - y > 84) drawTile(v, { x: px, y, w: pw, h: r.h - y - 6 }, s.page === 'umzug' ? 'strassenschild' : 'umschlag', v.tr(s.page === 'umzug' ? 'tileMoved' : 'tileLetter'));
+  const moved = s.page === 'umzug' && !s.hidden;
+  if (r.h - y > 84) drawTile(v, { x: px, y, w: pw, h: r.h - y - 6 }, moved ? 'strassenschild' : 'umschlag', v.tr(moved ? 'tileMoved' : 'tileLetter'));
 }
 
 /** Text der Nachricht als Karte mit fester Schrift. */

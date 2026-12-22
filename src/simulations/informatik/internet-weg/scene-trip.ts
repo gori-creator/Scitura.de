@@ -22,7 +22,7 @@ const TILE: readonly [ImageKey, string][] = [
   ['netzrouter', 'tileRouter'],
   ['umschlag', 'tileLetter'],
   ['seekabel', 'tileSea'],
-  ['laptop', 'tileLaptop'],
+  ['laptop', 'tileDone'],
 ];
 
 export function tripMessage(v: Pick<View, 'lang'>, s: TripState): { text: string; tone: Tone } {
@@ -33,7 +33,7 @@ export function tripMessage(v: Pick<View, 'lang'>, s: TripState): { text: string
 export function drawTrip(v: View, r: Rect, s: TripState): void {
   const c = TRIP[s.step - 1]!;
   titleRow(v, v.tr('rTitle'), r.w, { i: s.step, n: TRIP.length });
-  const map: Rect = { x: 4, y: 32, w: r.w - 8, h: v.compact ? 330 : 236 };
+  const map: Rect = { x: 4, y: 32, w: r.w - 8, h: v.compact ? 300 : 236 };
   const route = c.with ? routeTo(c.with)! : null;
   const path = route ? (c.dir === 'her' ? [...route.path].reverse() : route.path) : null;
   const color = c.dir === 'her' ? answerColor(v) : askColor(v);
@@ -41,7 +41,7 @@ export function drawTrip(v: View, r: Rect, s: TripState): void {
   if (path) drawTravel(v, map, L, path, c.label[v.lang], color, s.move);
   const msg = tripMessage(v, s);
   const host = SITES.schule.host[v.lang];
-  let y = map.y + map.h + 6;
+  let y = map.y + map.h + (v.compact ? 30 : 6);
   if (v.compact) {
     y += banner(v, 8, y, r.w - 16, msg.text, msg.tone) + 8;
     if (r.h - y > 70) browserWindow(v, { x: 8, y, w: r.w - 16, h: r.h - y - 6 }, c.screen, host);
