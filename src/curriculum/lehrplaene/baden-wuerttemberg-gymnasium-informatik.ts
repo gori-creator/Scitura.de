@@ -235,6 +235,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF9",
           title: L("Basisfach: Automaten und formale Sprachen", "Basic course: automata and formal languages"),
           summary: L("Anwendungen von Automaten, endliche Automaten mit und ohne Ausgabe (Mealy), Zustandsdiagramm und Übergangstabelle ineinander überführen, Einsatz in GUI und Protokollen.", "Applications of automata, finite automata with and without output (Mealy), converting between state diagram and transition table, use in GUIs and protocols."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "BF10",
@@ -289,6 +290,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Automaten und formale Sprachen", "Advanced course: automata and formal languages"),
           summary: L("Formale Sprachen, Syntax und Semantik, Syntaxdiagramme, Grammatiken (auch EBNF), Wortproblem und Ableitung, deterministische endliche Automaten, reguläre Grammatiken und Ausdrücke, Grenzen regulärer Sprachen, Kellerautomaten und kontextfreie Grammatiken, Chomsky-Hierarchie.", "Formal languages, syntax and semantics, syntax diagrams, grammars (also EBNF), word problem and derivation, deterministic finite automata, regular grammars and expressions, limits of regular languages, pushdown automata and context-free grammars, Chomsky hierarchy."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "LF10",

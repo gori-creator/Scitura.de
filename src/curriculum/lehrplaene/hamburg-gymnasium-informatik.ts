@@ -94,6 +94,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W8",
           title: L("Zustandsorientierte Modellierung/Programmierung (Wahlpflicht)", "State-oriented modelling/programming (elective)"),
           summary: L("Endliche Automaten mit Zuständen, Zustandsübergängen, Ein- und Ausgabe; Alltagsautomaten modellieren und mit Automaten programmieren.", "Finite automata with states, transitions, input and output; modelling everyday machines and programming with automata."),
+          simulations: ["endliche-automaten"],
         },
       ],
     },
@@ -134,6 +135,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.2",
           title: L("Mensch-Maschine-Kommunikation (Themenfeld 3, Wahlmodul)", "Human–machine communication (topic field 3, elective module)"),
           summary: L("Deterministischer endlicher Automat und seine Implementierung, Syntaxdiagramme und Produktionen, Grammatiken, reguläre, kontextfreie und kontextsensitive Sprachen, Vergleich natürlicher und formaler Sprachen, Mehrdeutigkeiten, Grenzen maschineller Sprachverarbeitung; erhöhtes Niveau: funktionale Modellierung, Akzeptor für eine Grammatik.", "Deterministic finite automaton and its implementation, syntax diagrams and productions, grammars, regular, context-free and context-sensitive languages, comparing natural and formal languages, ambiguities, limits of machine language processing; higher level: functional modelling, acceptor for a grammar."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "S3.3",

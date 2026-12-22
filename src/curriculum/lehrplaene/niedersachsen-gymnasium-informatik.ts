@@ -81,6 +81,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S4.2",
           title: L("Modellierung von Automaten", "Modelling automata"),
           summary: L("Zustandsgraph eines Automaten zeichnen, Eingaben und Übergänge, Simulation des Verhaltens.", "Drawing the state graph of an automaton, inputs and transitions, simulating the behaviour."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "S4.3",
@@ -205,6 +206,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF3.1",
               title: L("Automatenmodelle", "Automaton models"),
               summary: L("Deterministischer endlicher Automat und Mealy-Automat, Zustandsgraphen entwickeln und analysieren, Grenzen endlicher Automaten. Nur eA: Kellerautomat.", "Deterministic finite automaton and Mealy machine, developing and analysing state graphs, limits of finite automata. Advanced level only: pushdown automaton."),
+              simulations: ["endliche-automaten"],
             },
             {
               code: "LF3.2",

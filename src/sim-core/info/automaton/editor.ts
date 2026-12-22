@@ -22,7 +22,7 @@ import type { KeyTarget } from '../../key-targets';
 import type { PointerTarget, Rect, SurfacePointer } from '../../surface';
 import type { Theme } from '../../theme';
 import { monoFont } from '../style';
-import { addState, emptyDfa, MAX_STATES, moveState, removeState, setStart, setTarget, stateName, toggleAccept, type Dfa } from './dfa';
+import { addState, symbolName, emptyDfa, MAX_STATES, moveState, removeState, setStart, setTarget, stateName, toggleAccept, type Dfa } from './dfa';
 import { dfaGeom, drawDfa, layoutDfa, statePx, type DfaDrawOptions, type DfaGeom, type DfaLayout } from './draw';
 
 export interface DfaEditorOptions {
@@ -33,13 +33,20 @@ export interface DfaEditorOptions {
 }
 
 type Tool = 'add' | 'start' | 'accept' | 'delete' | 'cut' | 'done';
-type Hit = { k: 'state'; i: number; rect: Rect } | { k: 'tool'; tool: Tool; rect: Rect; label: string } | { k: 'sym'; s: number; rect: Rect; label: string } | { k: 'edge'; from: number; sym: number; rect: Rect };
+type Hit =
+  | { k: 'state'; i: number; rect: Rect }
+  | { k: 'tool'; tool: Tool; rect: Rect; label: string }
+  | { k: 'sym'; s: number; rect: Rect; label: string }
+  | { k: 'pick'; i: number; rect: Rect }
+  | { k: 'edge'; from: number; sym: number; rect: Rect };
 
 const inside = (r: Rect, x: number, y: number) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 
 export class DfaEditor {
   /** Nur Pfeile bearbeiten (Zustände, Start und Ende sind vorgegeben). */
   arrowsOnly = false;
+  /** Nur zeigen (während eines Tests): keine Werkzeuge. */
+  locked = false;
   /** Zusätzliche Hervorhebung beim Testen eines Wortes. */
   mark: Pick<DfaDrawOptions, 'current' | 'active' | 'currentSeries'> = {};
   selected: number | null = null;
@@ -58,6 +65,10 @@ export class DfaEditor {
 
   private t(de: string, en: string): string {
     return this.opts.lang === 'de' ? de : en;
+  }
+
+  private sym(k: number): string {
+    return symbolName(this.d.alphabet[k] ?? '', this.opts.lang);
   }
 
   setDfa(d: Dfa): void {
@@ -82,8 +93,8 @@ export class DfaEditor {
   }
 
   /** Höhe der Knopfleiste mit Hinweiszeile. */
-  static barHeight(compact: boolean): number {
-    return compact ? 46 * 2 + 22 : 38 * 2 + 24;
+  static barHeight(compact: boolean, rows = 2): number {
+    return (compact ? 46 : 37) * rows + 24;
   }
 
   private change(d: Dfa): void {
@@ -98,12 +109,13 @@ export class DfaEditor {
       return;
     }
     if (h.k === 'state') this.tapState(h.i);
+    else if (h.k === 'pick') this.tapState(h.i);
     else if (h.k === 'sym') this.armed = this.armed === h.s ? null : h.s;
     else if (h.k === 'edge') {
       this.selected = h.from;
       this.armed = h.sym;
     } else this.useTool(h.tool);
-    if (h.k !== 'state' && this.armed !== null) this.opts.announce(this.hint());
+    if (h.k !== 'state' && h.k !== 'pick' && this.armed !== null) this.opts.announce(this.hint());
   }
 
   private tapState(i: number): void {
@@ -119,7 +131,7 @@ export class DfaEditor {
     const next = setTarget(this.d, from, sym, i);
     const open = next.delta[from]!.indexOf(null);
     this.armed = open >= 0 ? open : null;
-    this.opts.announce(this.t(`Pfeil ${this.d.alphabet[sym]} von ${stateName(from)} nach ${stateName(i)}`, `Arrow ${this.d.alphabet[sym]} from ${stateName(from)} to ${stateName(i)}`));
+    this.opts.announce(this.t(`Pfeil ${this.sym(sym)} von ${stateName(from)} nach ${stateName(i)}`, `Arrow ${this.sym(sym)} from ${stateName(from)} to ${stateName(i)}`));
     this.change(next);
   }
 
@@ -152,7 +164,7 @@ export class DfaEditor {
   hint(): string {
     const i = this.selected;
     if (i !== null && this.armed !== null) {
-      const c = this.d.alphabet[this.armed]!;
+      const c = this.sym(this.armed);
       return this.t(`${stateName(i)}, Zeichen ${c}: Zielzustand antippen (auch ${stateName(i)} selbst).`, `${stateName(i)}, symbol ${c}: tap the target state (even ${stateName(i)} itself).`);
     }
     if (i !== null) return this.t(`${stateName(i)} gewählt: unten ein Zeichen antippen, dann das Ziel.`, `${stateName(i)} selected: tap a symbol below, then the target.`);
@@ -165,7 +177,7 @@ export class DfaEditor {
   draw(g: CanvasRenderingContext2D, r: Rect, th: Theme, compact: boolean): void {
     this.area = r;
     this.hits = [];
-    const barH = DfaEditor.barHeight(compact);
+    const barH = this.locked ? 0 : DfaEditor.barHeight(compact, this.arrowsOnly ? 1 : 2);
     const board: Rect = { x: r.x, y: r.y, w: r.w, h: r.h - barH };
     g.save();
     roundRect(g, board.x, board.y, board.w, board.h, 10);
@@ -181,7 +193,13 @@ export class DfaEditor {
     if (this.drag) shown = moveState(this.d, this.drag.i, (this.drag.x - this.drag.dx - this.gm.x) / this.gm.u, (this.drag.y - this.drag.dy - this.gm.y) / this.gm.u);
     g.save();
     g.font = monoFont(14, 600);
-    this.lay = layoutDfa(shown, this.gm, (s) => g.measureText(s).width, (k) => shown.alphabet[k]!, board);
+    this.lay = layoutDfa(
+      shown,
+      this.gm,
+      (s) => g.measureText(s).width,
+      (k) => this.sym(k),
+      board,
+    );
     g.restore();
     for (const e of this.lay.edges) {
       const l = e.label;
@@ -191,7 +209,7 @@ export class DfaEditor {
     this.lay.centers.forEach((p, i) => this.hits.push({ k: 'state', i, rect: { x: p.x - this.gm.r - pad, y: p.y - this.gm.r - pad, w: 2 * (this.gm.r + pad), h: 2 * (this.gm.r + pad) } }));
     const act = this.selected !== null && this.armed !== null && this.d.delta[this.selected]?.[this.armed] !== null ? { from: this.selected, sym: this.armed } : null;
     drawDfa(g, th, shown, this.lay, { mono: monoFont(14, 600).replace(/^.*?px /, ''), selected: this.selected, targets: this.armed !== null, active: act, currentSeries: act ? 4 : 0, ...this.mark });
-    this.drawBar(g, { x: r.x, y: board.y + board.h, w: r.w, h: barH }, th, compact);
+    if (!this.locked) this.drawBar(g, { x: r.x, y: board.y + board.h, w: r.w, h: barH }, th, compact);
   }
 
   private drawBar(g: CanvasRenderingContext2D, r: Rect, th: Theme, compact: boolean): void {
@@ -224,7 +242,7 @@ export class DfaEditor {
     const row = (y: number, items: { w: number; draw: (rect: Rect) => void }[]) => {
       const gap = 5;
       const sum = items.reduce((s, q) => s + q.w, 0);
-      const k = Math.min(compact ? Infinity : 118, (r.w - gap * (items.length - 1)) / sum);
+      const k = Math.min(compact ? 170 : 118, (r.w - gap * (items.length - 1)) / sum);
       let x = r.x;
       for (const q of items) {
         q.draw({ x, y, w: q.w * k, h });
@@ -249,13 +267,18 @@ export class DfaEditor {
         tools.push(tool('accept', this.t('Endzustand', 'Accepting'), this.t(`${n}: Endzustand an oder aus`, `${n}: accepting on or off`), 1.1, { on: s.accept }));
         tools.push(tool('delete', this.t('Löschen', 'Delete'), this.t(`${n} löschen`, `Delete ${n}`), 0.9, { warn: true, accent: 1 }));
       }
-    } else if (i !== null) tools.push(tool('done', this.t('Fertig', 'Done'), this.t('Auswahl aufheben', 'Clear selection'), 1));
+    }
     if (tools.length) row(y1, tools);
+    const y2 = this.arrowsOnly ? y1 : y1 + h + 3;
     if (i !== null && s) {
-      const syms = this.d.alphabet.map((c, k) => {
+      const syms = this.d.alphabet.map((_, k) => {
+        const c = this.sym(k);
         const to = this.d.delta[i]![k] ?? null;
         const text = `${c} → ${to === null ? '?' : stateName(to)}`;
-        const label = to === null ? this.t(`Pfeil ${c} von ${stateName(i)}: noch keiner`, `Arrow ${c} from ${stateName(i)}: none yet`) : this.t(`Pfeil ${c} von ${stateName(i)} nach ${stateName(to)}`, `Arrow ${c} from ${stateName(i)} to ${stateName(to)}`);
+        const label =
+          to === null
+            ? this.t(`Pfeil ${c} von ${stateName(i)}: noch keiner`, `Arrow ${c} from ${stateName(i)}: none yet`)
+            : this.t(`Pfeil ${c} von ${stateName(i)} nach ${stateName(to)}`, `Arrow ${c} from ${stateName(i)} to ${stateName(to)}`);
         return {
           w: 1,
           draw: (rect: Rect) => {
@@ -265,7 +288,20 @@ export class DfaEditor {
         };
       });
       if (this.armed !== null && this.d.delta[i]![this.armed] !== null) syms.push(tool('cut', this.t('Pfeil weg', 'Remove'), this.t('Diesen Pfeil löschen', 'Delete this arrow'), 1, { warn: true, accent: 1 }));
-      row(y1 + h + 3, syms);
+      if (this.arrowsOnly) syms.push(tool('done', this.t('Fertig', 'Done'), this.t('Auswahl aufheben', 'Clear selection'), 0.8));
+      row(y2, syms);
+    } else if (this.d.states.length) {
+      // Ohne Auswahl: Zustände auch als Knöpfe wählbar
+      row(
+        y2,
+        this.d.states.map((_, k) => ({
+          w: 0.6,
+          draw: (rect: Rect) => {
+            button(rect, stateName(k), {});
+            this.hits.push({ k: 'pick', i: k, rect });
+          },
+        })),
+      );
     }
     g.restore();
   }
@@ -304,7 +340,7 @@ export class DfaEditor {
         if (!d) return;
         if (!d.moved && Math.hypot(p.px - d.x, p.py - d.y) > 7) {
           d.moved = true;
-          const c = d.hit?.k === 'state' ? this.lay?.centers[d.hit.i] : null;
+          const c = d.hit?.k === 'state' && !this.arrowsOnly ? this.lay?.centers[d.hit.i] : null;
           if (d.hit?.k === 'state' && c) this.drag = { i: d.hit.i, dx: d.x - c.x, dy: d.y - c.y, x: p.px, y: p.py };
         }
         if (this.drag) {
@@ -337,7 +373,7 @@ export class DfaEditor {
     const bits = [this.t(`Zustand ${stateName(i)}`, `State ${stateName(i)}`)];
     if (this.d.start === i) bits.push('Start');
     if (s.accept) bits.push(this.t('Endzustand', 'accepting'));
-    this.d.delta[i]!.forEach((t, k) => t !== null && bits.push(this.t(`${this.d.alphabet[k]} nach ${stateName(t)}`, `${this.d.alphabet[k]} to ${stateName(t)}`)));
+    this.d.delta[i]!.forEach((t, k) => t !== null && bits.push(this.t(`${this.sym(k)} nach ${stateName(t)}`, `${this.sym(k)} to ${stateName(t)}`)));
     return bits.join(', ');
   }
 
@@ -354,7 +390,7 @@ export class DfaEditor {
     }
     const i = this.selected;
     const s = i === null ? null : this.d.states[i];
-    if (i !== null && s) {
+    if (i !== null && s && !this.arrowsOnly) {
       const c = this.lay ? statePx(this.gm, s) : { x: 0, y: 0 };
       const rect: Rect = { x: c.x - this.gm.r - 3, y: c.y - this.gm.r - 3, w: 2 * this.gm.r + 6, h: 2 * this.gm.r + 6 };
       for (const [id, de, en, dx, dy] of [

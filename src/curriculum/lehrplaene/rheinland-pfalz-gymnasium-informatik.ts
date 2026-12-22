@@ -161,6 +161,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF5",
           title: L("Grundfach: Informatische Modellierung", "Basic course: computing modelling"),
           summary: L("Zustandsbasierte Modelle (Basiskonzepte, Darstellung, Systembeschreibung, Simulation), objektorientierte Modellierung (Basiskonzepte, Beziehungen, Vererbung, Prinzipien) und Implementierung zu einfachen Problembereichen.", "State-based models (basic concepts, representation, system description, simulation), object-oriented modelling (basic concepts, relations, inheritance, principles) and implementation for simple problem domains."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "GF6",
@@ -172,6 +173,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Sprachen und Automaten", "Advanced course: languages and automata"),
           summary: L("Künstliche Sprachen, Syntax (Syntaxdiagramme, Grammatiken, reguläre Ausdrücke) und Semantik, Spracherkennung mit endlichen Automaten, Kellerautomaten und Turingmaschinen, Sprachklassen und Chomsky-Hierarchie.", "Artificial languages, syntax (syntax diagrams, grammars, regular expressions) and semantics, language recognition with finite automata, pushdown automata and Turing machines, language classes and Chomsky hierarchy."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "LF2",
@@ -198,6 +200,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF6",
           title: L("Leistungsfach: Informatische Modellierung", "Advanced course: computing modelling"),
           summary: L("Zustandsbasierte Modelle zu komplexeren Problembereichen, objektorientierte Modellierung mit Entwurfsmustern und Darstellung, Implementierung.", "State-based models for more complex problem domains, object-oriented modelling with design patterns and representation, implementation."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "LF7",

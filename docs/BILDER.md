@@ -4487,6 +4487,23 @@ Steckbrief: `docs/informatik/steckbriefe/suchen.md`. Ablage `src/assets/sims/suc
 | `kartei` | `src/assets/sims/suchen/karteikasten.webp` | 512 × 384 | Lohnt sich Sortieren?: Merge Sort | Schubladenschrank mit Griffen |
 | `lager` | `src/assets/sims/suchen/paketlager.webp` | 512 × 384 | Lohnt sich Sortieren?: Selection Sort | Regal mit Paketen |
 
+### Endliche Automaten (endliche-automaten)
+
+Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/assets/sims/endliche-automaten/`. Zehn Fotos, noch nicht geliefert (Runde 28 Nr. 1–10); Titelbild Runde 28 Nr. 11, bis dahin `thumb.svg`. Die Geräte mit wechselndem Zustand bleiben gezeichnet; das Foto kommt als Kachel dazu. Ohne Foto steht dort die gezeichnete Ersatzgrafik oder (bei den Alltagsgeräten) das größer gezeichnete Gerät.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `kreuz` | `src/assets/sims/endliche-automaten/drehkreuz.webp` | 512 × 384 | Alltagsautomat: Drehkreuz | Drehkreuz mit Säule, Lampe und drei Armen |
+| `licht` | `src/assets/sims/endliche-automaten/stehlampe.webp` | 512 × 384 | Alltagsautomat: Lampe mit einem Taster | Stehlampe mit Schirm, je nach Zustand hell |
+| `ampel` | `src/assets/sims/endliche-automaten/fussgaengertaste.webp` | 512 × 384 | Alltagsautomat: Fußgängerampel | Autoampel und Fußgängerampel |
+| `tuer` | `src/assets/sims/endliche-automaten/tastenschloss.webp` | 512 × 384 | Alltagsautomat: Türcode 1 3 2 | Tür mit drei Tasten und drei Lampen |
+| `trank` | `src/assets/sims/endliche-automaten/getraenkeautomat.webp` | 512 × 384 | Alltagsautomat: Getränkeautomat | Automat mit Flaschen, Anzeige und Fach |
+| `lift` | `src/assets/sims/endliche-automaten/aufzugtasten.webp` | 512 × 384 | Alltagsautomat: Aufzug | Schacht mit Kabine und zwei Pfeiltasten |
+| `streifen` | `src/assets/sims/endliche-automaten/lochstreifen.webp` | 512 × 384 | Wort prüfen: vor und während des Lesens | Lochstreifen mit Löchern |
+| `stempel` | `src/assets/sims/endliche-automaten/stempel.webp` | 512 × 384 | Wort akzeptiert; eigener Automat richtig | Stempel mit grünem Haken |
+| `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
+| `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

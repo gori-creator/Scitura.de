@@ -263,7 +263,21 @@ export const informatik: Subject = {
       topics: [
         topic('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [
           // Nr. 8 in docs/INFORMATIK-PLAN.md
-          planned('endliche-automaten', L('Endliche Automaten', 'Finite automata'), [5, 13]),
+          {
+            id: 'endliche-automaten',
+            status: 'ready',
+            slug: L('endliche-automaten', 'finite-automata'),
+            title: L('Endliche Automaten', 'Finite automata'),
+            summary: L(
+              'Drehkreuz, Ampel und Getränkeautomat als Zustandsdiagramm erleben, Wörter Zeichen für Zeichen prüfen, zwischen Übergangstabelle und Diagramm wechseln und eigene Automaten bauen, die für alle Wörter geprüft werden. Mit Aufgaben.',
+              'Experience a turnstile, traffic lights and a drinks machine as state diagrams, check words symbol by symbol, switch between transition table and diagram and build your own automata, which are checked for all words. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Automat', 'endlicher Automat', 'DEA', 'Akzeptor', 'erkennender Automat', 'Zustand', 'Zustandsdiagramm', 'Übergang', 'Übergangstabelle', 'Endzustand', 'Fehlerzustand', 'Alphabet', 'Wort', 'formale Sprache', 'Getränkeautomat', 'Ampel'],
+              ['automaton', 'finite automaton', 'DFA', 'finite-state machine', 'acceptor', 'state', 'state diagram', 'transition', 'transition table', 'accepting state', 'error state', 'alphabet', 'word', 'formal language', 'drinks machine', 'traffic lights'],
+            ),
+          },
         ]),
         topic('automaten-ausgabe', L('Automaten mit Ausgabe', 'Automata with output'), [
           // Nr. 31 in docs/INFORMATIK-PLAN.md

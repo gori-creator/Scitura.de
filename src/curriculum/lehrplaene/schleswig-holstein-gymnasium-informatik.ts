@@ -47,6 +47,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
+          simulations: ["endliche-automaten"],
         },
         {
           code: "I3",

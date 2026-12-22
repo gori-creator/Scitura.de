@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 28 · Informatik: Bilder für `endliche-automaten` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–27 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r28-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zustandsdiagramme, Eingabeband, Tabellen und die Geräte, die ihren Zustand zeigen, zeichnet die Simulation selbst; die Fotos sind Kacheln mit Alltagsbezug. Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md` (Abschnitt „Bilder“), Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe in Vielfachen von 64, Seitenverhältnis genau einhalten. **An jeden Prompt anhängen:** „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Bildschirme.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code; bei 390 px Breite entfallen Kacheln, wo kein Platz ist.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drehkreuz.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 2 | `stehlampe.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
+| 3 | `fussgaengertaste.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 4 | `tastenschloss.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 5 | `getraenkeautomat.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 6 | `aufzugtasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
+| 7 | `lochstreifen.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 8 | `stempel.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
+| 9 | `baukasten.webp` | 512 × 384 | transparent | endliche-automaten | hoch | offen |
+| 10 | `setzkasten.webp` | 512 × 384 | transparent | endliche-automaten | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Alltagsautomat: Drehkreuz | ca. 200 × 148 / entfällt | Drehkreuz mit Säule, Lampe und drei Armen | Das bekannteste Beispiel für zwei Zustände: gesperrt und frei. |
+| 2 | Alltagsautomat: Lampe mit einem Taster | ca. 200 × 148 / entfällt | Stehlampe mit Schirm, je nach Zustand hell | Ein Taster, drei Helligkeiten: Dieselbe Taste wirkt je nach Zustand anders. |
+| 3 | Alltagsautomat: Fußgängerampel | ca. 200 × 148 / entfällt | Autoampel und Fußgängerampel | Die Taste an der Ampel ist das Eingabezeichen, das alle kennen. |
+| 4 | Alltagsautomat: Türcode 1 3 2 | ca. 200 × 148 / entfällt | Tür mit drei Tasten und drei Lampen | Das Schloss merkt sich nur, wie viel vom Code schon stimmt. |
+| 5 | Alltagsautomat: Getränkeautomat | ca. 200 × 148 / entfällt | Automat mit Flaschen, Anzeige und Fach | Der Zustand ist der bezahlte Betrag. |
+| 6 | Alltagsautomat: Aufzug | ca. 200 × 148 / entfällt | Schacht mit Kabine und zwei Pfeiltasten | Hoch und Runter: zwei Eingabezeichen, drei Zustände. |
+| 7 | Wort prüfen: vor und während des Lesens | ca. 180 × 125 / entfällt | Lochstreifen mit Löchern | Ein Lochstreifen wird Zeichen für Zeichen gelesen, wie das Wort auf dem Eingabeband. |
+| 8 | Wort akzeptiert; eigener Automat richtig | ca. 180 × 125 / entfällt | Stempel mit grünem Haken | Der Automat gibt nur ein Urteil: akzeptiert oder nicht. |
+| 9 | Entwerfen und prüfen | ca. 200 × 140 / entfällt | drei Holzkugeln, mit Stäben verbunden | Zustände und Pfeile: ein Bausatz aus Kugeln und Stäben. |
+| 10 | Tabelle und Diagramm | ca. 200 × 140 / entfällt | Holzkasten mit Buchstaben in Fächern | Eine Tabelle ist ein Setzkasten: Jedes Fach bekommt genau einen Eintrag. |
+
+### Prompts
+
+1. > A waist-high stainless steel tripod turnstile with three arms and a coin slot on the housing, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+2. > A small modern table lamp with a fabric shade and a single round push button on its wooden base, softly switched on, seen from the front, centred and filling about 85 % of the image height, landscape format 4 : 3
+3. > A yellow pedestrian crossing push button box mounted on a short piece of grey metal pole, a large round metal button in the middle, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+4. > A mechanical push button door lock with a vertical row of blank round metal buttons and a brushed steel door handle, mounted on a piece of wooden door, seen from the front at a slight angle, centred and filling about 85 % of the image height, landscape format 4 : 3
+5. > A compact drinks vending machine with a glass front showing rows of plain coloured bottles without labels, a coin slot and a pick-up flap, seen from the front at a slight angle, centred and filling about 90 % of the image height, landscape format 4 : 3
+6. > A brushed steel elevator call panel with two round buttons showing a simple up triangle and a simple down triangle, the upper one glowing softly, seen from the front at a slight angle, centred and filling about 80 % of the image height, landscape format 4 : 3
+7. > A partly unrolled roll of beige punched paper tape with rows of small round holes, lying on its side with the free end curling to the front, seen from above at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+8. > A classic wooden hand stamp with a turned handle standing next to an open green ink pad, one single green check mark stamped on a small blank white card in front of it, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+9. > A wooden construction toy with four coloured round wooden balls connected by thin wooden rods to a small network, two loose rods lying next to it, seen from the front at a slight angle, centred and filling about 85 % of the image width, landscape format 4 : 3
+10. > A flat wooden type case tray with a regular grid of small compartments, each holding one small blank wooden cube in blue, orange or green, seen from above at a slight angle, centred and filling about 90 % of the image width, landscape format 4 : 3
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `endliche-automaten` | three large glossy spheres on a dark table connected by curved glowing arrows, one sphere with a double ring lit up brightly, a small light point travelling along one of the arrows | offen |
+
 ## Runde 27 · Informatik: Bilder für `suchen` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–26 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r27-<lauf>`.

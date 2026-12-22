@@ -50,6 +50,9 @@ export function emptyDfa(alphabet: string): Dfa {
 /** Name eines Zustands: q0, q1, … */
 export const stateName = (i: number | null): string => (i === null ? '–' : `q${i}`);
 
+/** Beschriftung eines Zeichens: Ein einzelnes Komma wäre am Pfeil kaum zu sehen. */
+export const symbolName = (c: string, lang: 'de' | 'en'): string => (c === ',' ? (lang === 'de' ? 'Komma' : 'comma') : c);
+
 /* ------------------------------------------------------------------ */
 /* Ausführen                                                           */
 /* ------------------------------------------------------------------ */
@@ -92,9 +95,9 @@ export function words(alphabet: readonly string[], max: number): string[] {
 
 /** Zahl der akzeptierten Wörter mit genau `n` Zeichen. */
 export function countWords(d: Dfa, n: number): number {
-  let at = d.states.map((_, i) => (i === d.start ? 1 : 0));
+  let at: number[] = d.states.map((_, i) => (i === d.start ? 1 : 0));
   for (let k = 0; k < n; k++) {
-    const next = d.states.map(() => 0);
+    const next: number[] = d.states.map(() => 0);
     at.forEach((c, i) => d.delta[i]!.forEach((t) => t !== null && (next[t] = next[t]! + c)));
     at = next;
   }
@@ -156,6 +159,11 @@ export function shortestAccepted(d: Dfa): string | null {
   return difference(d, emptyDfa(d.alphabet.join('')));
 }
 
+/** Kürzestes Wort, das vom Start zum Zustand `q` führt, oder `null`. */
+export function wordTo(d: Dfa, q: number | null): string | null {
+  return q === null ? null : shortestAccepted({ ...d, states: d.states.map((s, i) => ({ ...s, accept: i === q })) });
+}
+
 /**
  * Kleinste Zahl von Zuständen für dieselbe Sprache: Zustände, die sich durch
  * kein Wort unterscheiden lassen, zählen einmal. Mit `trap` zählt der
@@ -166,7 +174,7 @@ export function minimalStates(d: Dfa, trap = false): number {
   states.push(null);
   const ok = (q: number | null) => q !== null && d.states[q]!.accept;
   let cls = new Map<number | null, number>(states.map((q) => [q, ok(q) ? 1 : 0]));
-  for (let size = 0; ; ) {
+  for (let size = 0; ;) {
     const ids = new Map<string, number>();
     const next = new Map<number | null, number>();
     for (const q of states) {

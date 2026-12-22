@@ -124,6 +124,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
               code: "in-3.2",
               title: L("Sprachen und Automaten", "Languages and automata"),
               summary: L("Zustandsorientierte Modellierung, endliche Automaten, Vergleich natürlicher und formaler Sprachen; nur Leistungskurs: Grammatiken, Turingmaschine oder Registermaschine.", "State-oriented modelling, finite automata, comparing natural and formal languages; advanced course only: grammars, Turing machine or register machine."),
+              simulations: ["endliche-automaten"],
             },
             {
               code: "in-3.3",

@@ -10,6 +10,7 @@
  * - `lang`: Lehrsprache (Lexer, Parser, Interpreter, Fehlermeldungen, Textausgabe)
  * - `blocks`: Block-Editor (Palette, Ziehen, Einfügemarke, Felder, Tastatur)
  * - `circuit`: Schaltnetze (Auswertung, Wahrheitstafel, KV-Diagramm, Symbole, Schaltungs-Editor)
+ * - `automaton`: endliche Automaten (Ausführen, Vergleich, kleinste Zustandszahl, Zustandsdiagramm, Editor)
  */
 export * from './steps';
 export * from './bits';

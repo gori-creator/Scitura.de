@@ -19,6 +19,8 @@ export interface DfaGeom {
   y: number;
   /** Pixel je Rastereinheit. */
   u: number;
+  /** Pixel je Einheit senkrecht, wenn abweichend (nur bei der Anzeige). */
+  uy?: number;
   /** Radius eines Zustands. */
   r: number;
 }
@@ -40,12 +42,16 @@ export function dfaFit(r: Rect, d: Dfa): DfaGeom {
   const h = Math.max(...ys) - y0;
   // Rand für Schleifen, Startpfeil und Namen
   const mx = Math.min(74, r.w * 0.17);
-  const my = 74;
-  const u = Math.max(6, Math.min(30, w ? (r.w - 2 * mx) / w : 30, h ? (r.h - 2 * my) / h : 30));
-  return { x: r.x + r.w / 2 - (x0 + w / 2) * u, y: r.y + r.h / 2 - (y0 + h / 2) * u, u, r: Math.min(27, Math.max(19, u * 1.35)) };
+  const my = Math.min(74, r.h * 0.29);
+  // Breite und Höhe dürfen etwas verschieden gestreckt sein: So bleibt auch auf dem Handy Platz für Pfeile
+  const fx = Math.max(6, Math.min(30, w ? (r.w - 2 * mx) / w : 30));
+  const fy = Math.max(6, Math.min(30, h ? (r.h - 2 * my) / h : 30));
+  const u = Math.min(fx, fy * 1.9);
+  const uy = Math.min(fy, fx * 1.5);
+  return { x: r.x + r.w / 2 - (x0 + w / 2) * u, y: r.y + r.h / 2 - (y0 + h / 2) * uy, u, uy, r: Math.min(27, Math.max(19, Math.min(u, h ? uy : u) * 1.35)) };
 }
 
-export const statePx = (gm: DfaGeom, p: Pt): Pt => ({ x: gm.x + p.x * gm.u, y: gm.y + p.y * gm.u });
+export const statePx = (gm: DfaGeom, p: Pt): Pt => ({ x: gm.x + p.x * gm.u, y: gm.y + p.y * (gm.uy ?? gm.u) });
 
 export interface EdgePath {
   from: number;
@@ -62,6 +68,8 @@ export interface DfaLayout {
   centers: Pt[];
   edges: EdgePath[];
   start: { from: Pt; to: Pt } | null;
+  /** Platz der Namen neben den Zuständen (leer ohne Namen). */
+  names: Rect[];
 }
 
 /** Pfeile gleicher Richtung zusammenfassen. */
@@ -92,6 +100,7 @@ const curve = (a: Pt, b: Pt, bend: number): Pt[] => {
 };
 
 const angDist = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+const inRect = (r: Rect, x: number, y: number) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
 const overlap = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /** Richtung mit dem meisten Platz; bei Gleichstand die zuerst genannte. */
@@ -99,7 +108,7 @@ function freeAngle(prefer: readonly number[], busy: readonly number[], blocked: 
   let best = prefer[0]!;
   let score = -Infinity;
   for (const a of prefer) {
-    const s = Math.min(1.35, ...busy.map((b) => angDist(a, b))) - (blocked(a) ? 3 : 0);
+    const s = Math.min(1, ...busy.map((b) => angDist(a, b))) - (blocked(a) ? 3 : 0);
     if (s > score + 0.05) {
       score = s;
       best = a;
@@ -112,7 +121,7 @@ const UP = -Math.PI / 2;
 const Q = Math.PI / 4;
 
 /** Alle Wege und Beschriftungen berechnen. `measure` liefert die Textbreite. */
-export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, name: (sym: number) => string, box?: Rect): DfaLayout {
+export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, name: (sym: number) => string, box?: Rect, names?: readonly string[]): DfaLayout {
   const c = d.states.map((s) => statePx(gm, s));
   const groups = edgeGroups(d);
   const R = gm.r;
@@ -164,7 +173,10 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     const p = c[e.from]!;
     const a = freeAngle([UP, -UP, UP + Q, UP - Q, -UP - Q, -UP + Q, 0, Math.PI], busy[e.from]!, (x) => {
       const tip = { x: p.x + Math.cos(x) * R * 2.7, y: p.y + Math.sin(x) * R * 2.7 };
-      return outside(tip, 6) || near(tip, [e.from], R + 8);
+      // Auch die Beschriftung muss noch in den Rahmen passen
+      const half = (measure(e.syms.map(name).join(', ')) + 8) / 2;
+      const lx = tip.x + Math.cos(x) * half * 0.6;
+      return outside(tip, 6) || near(tip, [e.from], R + 8) || (!!box && (lx - half < box.x || lx + half > box.x + box.w));
     });
     busy[e.from]!.push(a);
     const w = 0.42;
@@ -181,44 +193,94 @@ export function layoutDfa(d: Dfa, gm: DfaGeom, measure: (s: string) => number, n
     );
   }
 
-  // Beschriftungen neben die Kurve, möglichst frei
+  // Namen der Zustände: am liebsten darunter, sonst dort, wo kein Pfeil liegt
   const placed: Rect[] = [];
-  const edges: EdgePath[] = groups.map((e) => {
-    const pts = paths.get(e)!;
-    const text = e.syms.map(name).join(', ');
-    const w = measure(text) + 8;
-    const h = 19;
-    let label: Rect = { x: 0, y: 0, w, h };
-    let bad = Infinity;
-    const self = e.from === e.to;
-    for (const t of self ? [0.5] : [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73]) {
-      const i = Math.min(pts.length - 2, Math.max(1, Math.round(t * (pts.length - 1))));
-      const p = pts[i]!;
-      const tx = pts[i + 1]!.x - pts[i - 1]!.x;
-      const ty = pts[i + 1]!.y - pts[i - 1]!.y;
-      const l = Math.hypot(tx, ty) || 1;
-      for (const side of [1, -1]) {
-        const nx = (ty / l) * side;
-        const ny = (-tx / l) * side;
-        const off = 3 + (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2;
-        const q: Rect = { x: p.x + nx * off - w / 2, y: p.y + ny * off - h / 2, w, h };
-        const mid = { x: q.x + w / 2, y: q.y + h / 2 };
-        let n = side === 1 ? 0 : 0.5;
-        if (self && Math.hypot(mid.x - c[e.from]!.x, mid.y - c[e.from]!.y) < Math.hypot(p.x - c[e.from]!.x, p.y - c[e.from]!.y)) n += 20;
-        if (c.some((s) => Math.abs(s.x - mid.x) < R + w / 2 && Math.abs(s.y - mid.y) < R + h / 2)) n += 6;
-        n += placed.filter((o) => overlap(o, q)).length * 8;
-        for (const [o, op] of paths) if (o !== e && op.some((z) => z.x > q.x && z.x < q.x + w && z.y > q.y && z.y < q.y + h)) n += 3;
-        if (outside({ x: q.x, y: q.y }, 0) || outside({ x: q.x + w, y: q.y + h }, 0)) n += 5;
-        if (n < bad) {
-          bad = n;
-          label = q;
+  const nameRects: Rect[] = names
+    ? c.map((p, i) => {
+        const w = measure(names[i] ?? '') + 6;
+        const h = 18;
+        const side = w / 2 + 7;
+        let best: Rect = { x: p.x - w / 2, y: p.y + R + 4, w, h };
+        let bad = Infinity;
+        for (const [dx, dy, cost] of [
+          [0, R + 13, 0],
+          [side, R + 9, 0.6],
+          [-side, R + 9, 0.6],
+          [0, -R - 13, 0.8],
+          [side, -R - 9, 1],
+          [-side, -R - 9, 1],
+          [w / 2 + R + 6, 0, 1.2],
+          [-w / 2 - R - 6, 0, 1.2],
+          [w / 2 + R * 1.2, -R * 1.25, 1.3],
+          [-w / 2 - R * 1.2, -R * 1.25, 1.3],
+          [w / 2 + R * 1.2, R * 1.25, 1.3],
+          [-w / 2 - R * 1.2, R * 1.25, 1.3],
+          [0, R + 28, 1.6],
+        ] as const) {
+          const q: Rect = { x: p.x + dx - w / 2, y: p.y + dy - h / 2, w, h };
+          const grow: Rect = { x: q.x - 2, y: q.y - 2, w: w + 4, h: h + 4 };
+          let n: number = cost;
+          for (const pts of paths.values()) n += pts.filter((z) => z.x > grow.x && z.x < grow.x + grow.w && z.y > grow.y && z.y < grow.y + grow.h).length ? 3 : 0;
+          if (start && i === d.start && Array.from({ length: 6 }, (_, k) => k / 5).some((t) => inRect(grow, start!.from.x + (start!.to.x - start!.from.x) * t, start!.from.y + (start!.to.y - start!.from.y) * t))) n += 3;
+          n += placed.filter((o) => overlap(o, q)).length * 6;
+          if (c.some((s, k) => k !== i && Math.abs(s.x - (q.x + w / 2)) < R + w / 2 && Math.abs(s.y - (q.y + h / 2)) < R + h / 2)) n += 6;
+          if (outside({ x: q.x, y: q.y }, 1) || outside({ x: q.x + w, y: q.y + h }, 1)) n += 8;
+          if (n < bad) {
+            bad = n;
+            best = q;
+          }
+        }
+        placed.push(best);
+        return best;
+      })
+    : [];
+
+  // Beschriftungen neben die Kurve, möglichst frei
+  // Schleifen zuerst: Sie haben die wenigsten Möglichkeiten
+  const labelled: EdgePath[] = [...groups]
+    .sort((a, b) => Number(b.from === b.to) - Number(a.from === a.to))
+    .map((e) => {
+      const pts = paths.get(e)!;
+      const text = e.syms.map(name).join(', ');
+      const w = measure(text) + 8;
+      const h = 19;
+      let label: Rect = { x: 0, y: 0, w, h };
+      let bad = Infinity;
+      const self = e.from === e.to;
+      for (const t of self ? [0.5] : [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73]) {
+        const i = Math.min(pts.length - 2, Math.max(1, Math.round(t * (pts.length - 1))));
+        const p = pts[i]!;
+        const tx = pts[i + 1]!.x - pts[i - 1]!.x;
+        const ty = pts[i + 1]!.y - pts[i - 1]!.y;
+        const l = Math.hypot(tx, ty) || 1;
+        for (const [side, more] of [
+          [1, 0],
+          [-1, 0],
+          [1, 18],
+          [-1, 18],
+        ] as const) {
+          const nx = (ty / l) * side;
+          const ny = (-tx / l) * side;
+          const off = 3 + more + (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2;
+          const q: Rect = { x: p.x + nx * off - w / 2, y: p.y + ny * off - h / 2, w, h };
+          const mid = { x: q.x + w / 2, y: q.y + h / 2 };
+          let n = (side === 1 ? 0 : 0.5) + (more ? 2 : 0);
+          if (self && Math.hypot(mid.x - c[e.from]!.x, mid.y - c[e.from]!.y) < Math.hypot(p.x - c[e.from]!.x, p.y - c[e.from]!.y)) n += 20;
+          if (c.some((s) => Math.abs(s.x - mid.x) < R + w / 2 && Math.abs(s.y - mid.y) < R + h / 2)) n += 6;
+          n += placed.filter((o) => overlap(o, q)).length * 8;
+          for (const [o, op] of paths) if (o !== e && op.some((z) => z.x > q.x && z.x < q.x + w && z.y > q.y && z.y < q.y + h)) n += 3;
+          if (outside({ x: q.x, y: q.y }, 0) || outside({ x: q.x + w, y: q.y + h }, 0)) n += 5;
+          if (n < bad) {
+            bad = n;
+            label = q;
+          }
         }
       }
-    }
-    placed.push(label);
-    return { ...e, pts, text, label };
-  });
-  return { gm, centers: c, edges, start };
+      placed.push(label);
+      return { ...e, pts, text, label };
+    });
+  const edges = groups.map((e) => labelled.find((q) => q.from === e.from && q.to === e.to)!);
+  return { gm, centers: c, edges, start, names: nameRects };
 }
 
 export interface DfaDrawOptions {
@@ -334,15 +396,15 @@ export function drawDfa(g: CanvasRenderingContext2D, th: Theme, d: Dfa, lay: Dfa
     centers.forEach((p, i) => {
       const s = o.names![i];
       if (!s) return;
-      const w = g.measureText(s).width + 10;
+      const q = lay.names[i] ?? { x: p.x - 30, y: p.y + R + 4, w: 60, h: 18 };
       const on = o.current === i;
-      roundRect(g, p.x - w / 2, p.y + R + 4, w, 18, 6);
+      roundRect(g, q.x, q.y, q.w, q.h, 6);
       g.fillStyle = th.bg;
       g.fill();
       g.fillStyle = on ? withAlpha(cur, th.dark ? 0.4 : 0.22) : withAlpha(th.text, 0.07);
       g.fill();
       g.fillStyle = th.text;
-      g.fillText(s, p.x, p.y + R + 13.5);
+      g.fillText(s, q.x + q.w / 2, q.y + q.h / 2 + 1, q.w - 4);
     });
   }
   if (o.current !== null && o.current !== undefined && centers[o.current]) {
