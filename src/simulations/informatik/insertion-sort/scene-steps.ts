@@ -12,14 +12,21 @@ export interface StepsState {
   t: number;
   style: 'bars' | 'cards';
   hidden: boolean;
+  /** Eigene Zahlen wurden nicht wörtlich übernommen. */
+  dropped?: boolean;
 }
 const shown = (s: StepsState): Step<SortState> => s.run.steps[s.hidden ? 0 : s.at]!;
 
-export function stepsMessage(v: Tv, s: StepsState): Message {
+function stepsMessageText(v: Tv, s: StepsState): Message {
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   if (!s.run.input.length) return { text: v.tr('noInput'), tone: 'no' };
   const last = s.at === s.run.steps.length - 1;
   return { text: shown(s).text[v.lang], tone: last ? 'ok' : 'info' };
+}
+/** Wurde von den eigenen Zahlen etwas weggelassen, steht das in der Meldung. */
+export function stepsMessage(v: Tv, s: StepsState): Message {
+  const m = stepsMessageText(v, s);
+  return s.dropped && !s.hidden ? { ...m, text: `${m.text} ${v.tr('ownDropped')}` } : m;
 }
 
 /** So viele Werte vorn sind schon untereinander sortiert. */

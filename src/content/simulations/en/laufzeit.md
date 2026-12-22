@@ -308,7 +308,7 @@ Best case **1**, worst case **16**, on average (1 + 16) / 2 = **8.5**.
 
 </details>
 
-**5. A tie.** Algorithm A needs 100 · n steps, algorithm B needs n². For which n > 0 do both need the same number? Which needs fewer for n = 50? [To the chart](?mode=wachstum&wa=n&wf=100&wb=n2&wg=1&ws=20&wn=10&wl=0&_hide=1)
+**5. A tie.** Algorithm A needs 100 · n steps, algorithm B needs n². For which n > 0 do both need the same number? Which needs fewer for n = 50? [To the chart](?mode=wachstum&wa=n&wf=100&wb=n2&wg=1&ws=200&wn=50&wl=0&_hide=1)
 
 <details>
 <summary>Solution</summary>

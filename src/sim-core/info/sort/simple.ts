@@ -18,6 +18,7 @@
  * Gezählt werden Schlüsselvergleiche (`comparisons`), Vertauschungen (`swaps`)
  * und Verschiebungen (`shifts`); Schleifenbedingungen wie `j >= 0` zählen nicht.
  */
+import { count } from '../fill';
 import { seededRandom } from '../../anim';
 import type { ArrayPointer } from '../array-view';
 import { StepRecorder, txt, type Counters, type Step, type Txt } from '../steps';
@@ -336,8 +337,8 @@ class Trace {
     const c = this.rec.snapshot();
     const cmp = c.comparisons ?? 0;
     const mv = moves(c);
-    const word = algo === 'insertion' ? ['Verschiebungen', 'shifts'] : ['Vertauschungen', 'swaps'];
-    this.emit(line, () => txt(`Fertig: Die Reihung ist sortiert. ${cmp} Vergleiche, ${mv} ${word[0]}.`, `Done: the array is sorted. ${cmp} comparisons, ${mv} ${word[1]}.`), {
+    const word = algo === 'insertion' ? (['Verschiebung', 'Verschiebungen', 'shift', 'shifts'] as const) : (['Vertauschung', 'Vertauschungen', 'swap', 'swaps'] as const);
+    this.emit(line, () => txt(`Fertig: Die Reihung ist sortiert. ${count(cmp, 'Vergleich', 'Vergleiche')}, ${count(mv, word[0], word[1])}.`, `Done: the array is sorted. ${count(cmp, 'comparison', 'comparisons')}, ${count(mv, word[2], word[3])}.`), {
       done: () => true,
     });
   }

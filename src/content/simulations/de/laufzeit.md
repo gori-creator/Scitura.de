@@ -308,7 +308,7 @@ Bester Fall **1**, schlechtester Fall **16**, im Mittel (1 + 16) / 2 = **8,5**.
 
 </details>
 
-**5. Gleichstand.** Verfahren A braucht 100 · n Schritte, Verfahren B n². Bei welchem n > 0 brauchen beide gleich viele? Wer braucht bei n = 50 weniger? [Zum Diagramm](?mode=wachstum&wa=n&wf=100&wb=n2&wg=1&ws=20&wn=10&wl=0&_hide=1)
+**5. Gleichstand.** Verfahren A braucht 100 · n Schritte, Verfahren B n². Bei welchem n > 0 brauchen beide gleich viele? Wer braucht bei n = 50 weniger? [Zum Diagramm](?mode=wachstum&wa=n&wf=100&wb=n2&wg=1&ws=200&wn=50&wl=0&_hide=1)
 
 <details>
 <summary>Lösung</summary>

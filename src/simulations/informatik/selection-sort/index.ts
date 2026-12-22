@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { INPUT_KINDS, makeInput, runSort, type InputKind, type SortRun } from '../../../sim-core/info';
+import { fill, ownChanged, INPUT_KINDS, makeInput, runSort, type InputKind, type SortRun } from '../../../sim-core/info';
 import type { Lang, View } from './common';
 import { BUGS, bugPair, field, makeCards, MAX_OWN, nextMove, parseOwn, play, stabTable, twinLetter, type Bug, type Move } from './model';
 import { PRESETS } from './presets';
@@ -166,7 +166,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -205,7 +205,7 @@ export default defineSimulation({
       const list = input();
       const key = list.join();
       if (key !== runKey || !run) [runKey, run] = [key, runSort('selection', list)];
-      return { run, at: intOf(p.st, run.steps.length - 1), t: 1, style: p.vs as 'bars' | 'cards', hidden: veiled() };
+      return { run, at: intOf(p.st, run.steps.length - 1), t: 1, style: p.vs as 'bars' | 'cards', hidden: veiled(), dropped: p.inp === 'eigene' && ownChanged(String(p.ew), input()) };
     };
     const costState = (): CostState => {
       const n = Number(p.an);
@@ -213,7 +213,8 @@ export default defineSimulation({
     };
     const stableState = (): StableState => {
       const list = STABLE_LISTS[String(p.sb)] ?? parseOwn(String(p.sw), MAX_STABLE);
-      return { table: stabTable(list, !!p.sh), shift: !!p.sh, guess: p.sv === 'j' || p.sv === 'n' ? p.sv : '', hidden: veiled() };
+      const dropped = p.sb === 'eigene' && ownChanged(String(p.sw), list);
+      return { table: stabTable(list, !!p.sh), shift: !!p.sh, guess: p.sv === 'j' || p.sv === 'n' ? p.sv : '', hidden: veiled(), dropped };
     };
     const selfState = (): SelfState => {
       const cards = makeCards(Number(p.hn), Number(p.hs));

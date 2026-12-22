@@ -12,6 +12,8 @@ export interface PassesState {
   follow: number;
   stop: boolean;
   hidden: boolean;
+  /** Eigene Zahlen wurden nicht wörtlich übernommen. */
+  dropped?: boolean;
 }
 
 /** Weg des verfolgten Werts: Start, Ziel, weitester Sprung in einem Durchlauf. */
@@ -21,7 +23,7 @@ export function pathInfo(s: PassesState): { value: number; from: number; to: num
   const steps = p.slice(1).map((x, i) => Math.abs(x - p[i]!));
   return { value: first.f[s.follow]!, from: p[0]!, to: p[p.length - 1]!, leap: Math.max(0, ...steps) };
 }
-export function passesMessage(v: Tv, s: PassesState): Message {
+function passesMessageText(v: Tv, s: PassesState): Message {
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   if (!s.table.rows[0]!.f.length) return { text: v.tr('noInput'), tone: 'no' };
   const { value, from, to, leap } = pathInfo(s);
@@ -29,6 +31,11 @@ export function passesMessage(v: Tv, s: PassesState): Message {
   if (from === to) return { text: v.tr(leap ? 'pBack' : 'pStay', { a: value, i: from }), tone: 'info' };
   const right = to > from;
   return { text: v.tr(right ? (leap === 1 ? 'pRight1' : 'pRight') : 'pLeft', { a: value, d, l: leap }), tone: 'info' };
+}
+/** Wurde von den eigenen Zahlen etwas weggelassen, steht das in der Meldung. */
+export function passesMessage(v: Tv, s: PassesState): Message {
+  const m = passesMessageText(v, s);
+  return s.dropped && !s.hidden ? { ...m, text: `${m.text} ${v.tr('ownDropped')}` } : m;
 }
 
 export function drawPasses(v: View, r: Rect, s: PassesState): void {
@@ -76,7 +83,8 @@ export function drawPasses(v: View, r: Rect, s: PassesState): void {
     text(v, i === 0 ? v.tr(wide ? 'pStart' : 'pStart0') : wide ? v.tr('pRow', { i }) : String(i), 8, mid, { size: 12.5, weight: 600, base: 'middle', color: off ? withAlpha(v.th.muted, 0.6) : v.th.muted });
     row.f.forEach((x, k) => {
       const me = row.ids[k] === s.follow;
-      const fixed = i > 0 && k >= n - i;
+      // Ist alles sortiert (letzter Durchlauf oder Abbruch), steht auch der vorderste Wert fest
+      const fixed = i > 0 && (k >= n - i || i === n - 1 || (s.stop && i === needed && row.swaps === 0));
       drawCard1(v, cells[k]!, String(x), { color: me ? mainColor(v) : fixed ? okColor(v) : undefined, strong: me, faded: off });
     });
     if (i) text(v, `⇄${row.swaps}`, cells[n - 1]!.x + cells[n - 1]!.w + (wide ? 42 : 32), mid, { size: 12.5, weight: 700, mono: true, align: 'right', base: 'middle', color: off ? withAlpha(v.th.muted, 0.6) : warmColor(v) });

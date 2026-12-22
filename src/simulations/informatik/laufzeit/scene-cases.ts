@@ -1,7 +1,7 @@
 /** Ansicht „Drei Fälle“: Verteilung der Vergleiche über alle Eingaben, dazu ein Beispiel je Balken. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { cardLine } from './cards';
-import { chip, heading, paragraph, text, type View } from './common';
+import { chip, heading, measure, paragraph, text, type View } from './common';
 import { binaryPath, casesOf, isSearch, searchList, type CaseAlgo, type Cases } from './model';
 import { badColor, footer, mainColor, okColor, panel, stats, titleRow, warmColor, type Message, type Tv } from './parts';
 import { drawTile, type ImageKey } from './tiles';
@@ -31,6 +31,17 @@ export function caseMessage(v: Tv, s: CaseState): Message {
   return { text: `${v.tr(`f_${g}`, { c: cmpText(v, b.cmp) })} ${what} ${v.tr(`fNote_${s.algo}`)}`, tone: g === 'best' ? 'ok' : g === 'worst' ? 'no' : 'info' };
 }
 
+/**
+ * Zahl über einem Balken nur zeigen, wenn sie in die Spalte passt. Die Zahl des
+ * gewählten Balkens steht immer da; ragt sie heraus, weichen die Nachbarn.
+ */
+export function barLabelFits(v: View, c: Cases, i: number, at: number, sw: number): boolean {
+  if (i === at) return true;
+  const width = (k: number) => measure(v, v.fmt.num(c.bars[k]!.inputs), 12, k === at ? 700 : 400);
+  const gap = Math.abs(c.bars[i]!.cmp - c.bars[at]!.cmp);
+  return width(i) <= sw - 3 && (gap !== 1 || (width(i) + width(at)) / 2 + 3 <= sw);
+}
+
 function histogram(v: View, r: Rect, s: CaseState, c: Cases): void {
   const g = v.g;
   panel(v, r);
@@ -53,7 +64,7 @@ function histogram(v: View, r: Rect, s: CaseState, c: Cases): void {
     g.lineWidth = on ? 2.5 : 1;
     g.stroke();
     g.restore();
-    if (sw > 22) text(v, v.fmt.num(b.inputs), x + sw / 2, plot.y + plot.h - h - 5, { size: 12, align: 'center', weight: on ? 700 : 400 });
+    if (barLabelFits(v, c, i, s.at, sw)) text(v, v.fmt.num(b.inputs), x + sw / 2, plot.y + plot.h - h - 5, { size: 12, align: 'center', weight: on ? 700 : 400 });
     text(v, String(b.cmp), x + sw / 2, plot.y + plot.h + 16, { size: 12.5, weight: on ? 700 : 400, align: 'center' });
     // Mindestens 44 px hoch, die ganze Spalte ist antippbar
     v.hit(`bar-${i}`, { x, y: plot.y - 10, w: sw, h: plot.h + 34 }, v.tr('fPick', { c: cmpText(v, b.cmp), k: v.fmt.num(b.inputs) }));

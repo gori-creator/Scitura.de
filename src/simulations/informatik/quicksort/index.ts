@@ -1,5 +1,5 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { bestQuick, INPUT_KINDS, makeInput, pairs, PIVOT_RULES, quickTrace, valuesOf, type DivideTrace, type InputKind, type PivotRule } from '../../../sim-core/info';
+import { fill, ownChanged, bestQuick, INPUT_KINDS, makeInput, pairs, PIVOT_RULES, quickTrace, valuesOf, type DivideTrace, type InputKind, type PivotRule } from '../../../sim-core/info';
 import type { Lang, View } from './common';
 import { BUGS, bugPair, callTree, levelsOf, makeCards, MAX_OWN, parseOwn, play, rightSide, SHAPE_SIZES, shapeInput, type Bug, type Side, type Task } from './model';
 import { PRESETS } from './presets';
@@ -175,7 +175,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -204,7 +204,7 @@ export default defineSimulation({
       const rule = p.rl as PivotRule;
       const key = `${rule}:${list.join()}`;
       if (key !== runKey || !trace) [runKey, trace] = [key, quickTrace(list, rule)];
-      return { rule, trace, at: intOf(p.st, trace.steps.length - 1), hidden: veiled() };
+      return { rule, trace, at: intOf(p.st, trace.steps.length - 1), hidden: veiled(), dropped: p.inp === 'eigene' && ownChanged(String(p.ew), input()) };
     };
     const treeState = (): TreeState => {
       const calls = callTree(makeInput(p.ti as InputKind, Number(p.tn), Number(p.ts)), p.tp as PivotRule);

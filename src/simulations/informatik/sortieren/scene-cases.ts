@@ -3,6 +3,7 @@
  * zur Wahl. Nach der Wahl stehen Urteil, Begründung und gezählte Schritte da.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { fill } from '../../../sim-core/info';
 import { card, paragraph, text, type View } from './common';
 import { algoMark, ALGO_SERIES, starName } from './scene-curves';
 import { ANY_SHORT, FIVE, type FiveAlgo } from './model';
@@ -13,6 +14,8 @@ export interface CasesState {
   no: number;
   data: SortCase;
   choice: FiveAlgo | null;
+  /** Geteilter Aufgabenlink: Urteil und Zahlen erst nach „Aufdecken“. */
+  hidden?: boolean;
 }
 
 const MARK: Record<Verdict, string> = { 2: '✓', 1: '○', 0: '×' };
@@ -20,11 +23,12 @@ const TONE: Record<Verdict, number> = { 2: 2, 1: 3, 0: 1 };
 
 export function caseReason(v: View, c: SortCase, algo: FiveAlgo): string {
   const w = caseWork(c, algo);
-  return c.verdict[algo][1][v.lang].replace('{c}', v.fmt.num(w.cmp)).replace('{m}', v.fmt.num(w.mov));
+  return fill(c.verdict[algo][1][v.lang], { c: v.fmt.num(w.cmp), m: v.fmt.num(w.mov) });
 }
 
 export function caseMessage(v: View, s: CasesState): string {
   if (!s.choice) return v.tr('caseAsk');
+  if (s.hidden) return v.tr('caseHidden');
   const verdict = s.data.verdict[s.choice][0];
   return `${v.tr(`case${verdict}`, { alg: ANY_SHORT[s.choice][v.lang] })} ${caseReason(v, s.data, s.choice)}`;
 }
@@ -61,7 +65,7 @@ export function drawCases(v: View, r: Rect, s: CasesState): void {
   let ry = wide ? top : y;
   const colM = rx + rw - 40;
   const colC = colM - (wide ? 92 : 74);
-  const shown = s.choice !== null;
+  const shown = s.choice !== null && !s.hidden;
   if (shown) {
     if (wide) text(v, v.tr('star'), rx, ry + 11, { size: 11.5, color: v.th.muted });
     text(v, v.tr('mCmp'), colC, ry + 11, { size: 11.5, color: v.th.muted, align: 'right' });
@@ -96,6 +100,6 @@ export function drawCases(v: View, r: Rect, s: CasesState): void {
     ry += rowH;
   }
   const box: Rect = { x: rx, y: wide ? bottom - msgH : Math.min(ry + 6, bottom - msgH), w: rw, h: msgH };
-  card(v, box, s.choice ? v.th.series[TONE[data.verdict[s.choice][0]]]! : v.th.series[ALGO_SERIES.merge]!);
+  card(v, box, s.choice && !s.hidden ? v.th.series[TONE[data.verdict[s.choice][0]]]! : v.th.series[ALGO_SERIES.merge]!);
   paragraph(v, caseMessage(v, s), box.x + 12, box.y + 9, box.w - 24, { size: wide ? 14 : 13.5, weight: 500, maxLines: 5 });
 }

@@ -10,6 +10,9 @@ import { isSorted, type SortState } from './model';
 import { drawPicture, drawSideTile, drawStackTile } from './tiles';
 import type { Counters } from '../../../sim-core/info';
 
+/** Wort zur Zahl der Bewegungen: [Einzahl, Mehrzahl]. */
+const MOVE_WORD = { swaps: ['wSwap1', 'wSwaps'], shifts: ['wShift1', 'wShifts'], placed: ['wPlaced1', 'wPlaced'] } as const;
+
 export interface SelfReference {
   bubble: Counters;
   selection: Counters;
@@ -127,7 +130,7 @@ export function drawSelf(v: View, r: Rect, s: SelfState): void {
   let h = paragraph(v, msg, box.x + 12, box.y + 9, box.w - 24, { size: wide ? 14.5 : 13.5, maxLines: solved ? 3 : 2, weight: 500 });
   if (solved) {
     const ref = s.ref;
-    const row = (k: string, c: Counters, move: 'swaps' | 'shifts' | 'placed') => v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(move === 'swaps' ? 'wSwaps' : move === 'shifts' ? 'wShifts' : 'wPlaced') });
+    const row = (k: string, c: Counters, move: 'swaps' | 'shifts' | 'placed') => v.tr('selfRef', { name: v.tr(k), c: c.comparisons ?? 0, m: c[move] ?? 0, mw: v.tr(MOVE_WORD[move][(c[move] ?? 0) === 1 ? 0 : 1]) });
     const lines = [v.tr('selfRefHead'), row('nBubble', ref.bubble, 'swaps'), row('nSelection', ref.selection, 'swaps'), row('nInsertion', ref.insertion, 'shifts'), row('nMerge', ref.merge, 'placed'), row('nQuick', ref.quick, 'swaps')];
     h += 4;
     const size = wide ? 13 : 12;
