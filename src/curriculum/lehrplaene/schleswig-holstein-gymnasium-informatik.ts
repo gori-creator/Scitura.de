@@ -64,7 +64,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A2",
           title: L("Algorithmen und Programmierung: Entwerfen und Testen", "Algorithms and programming: designing and testing"),
           summary: L("Algorithmen zu Problemen aus Sachkontexten entwerfen, Teilprobleme finden, algorithmische Strategien (Iteration über ein Feld, erschöpfende Suche, Aufzählen und Testen), Rollen von Variablen (Zähler, Akkumulator, Index), Debugging, Testfälle und Grenzfälle.", "Designing algorithms for problems in real contexts, finding sub-problems, algorithmic strategies (iterating over an array, exhaustive search, enumerate and test), roles of variables (counter, accumulator, index), debugging, test cases and edge cases."),
-          simulations: ["pseudocode-werkstatt"],
+          simulations: ["pseudocode-werkstatt", "handlungsreisender"],
         },
         {
           code: "A3",
@@ -118,7 +118,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD1",
           title: L("Algorithmen und Datenstrukturen: Algorithmen beschreiben und beurteilen", "Algorithms and data structures: describing and judging algorithms"),
           summary: L("Algorithmusbegriff, Kontrollstrukturen und Variablen interpretieren, Standardalgorithmen (Suchen und Sortieren mit Laufzeitklassen O(n), O(log n), O(n²), O(n·log n), Backtracking, TSP, minimaler Spannbaum, Dijkstra), Korrektheit, Effizienz, Grenzen der Algorithmisierung, Laufzeitklassen und O-Notation, Einfluss von Algorithmen auf Entscheidungen.", "Concept of algorithm, interpreting control structures and variables, standard algorithms (searching and sorting with running-time classes O(n), O(log n), O(n²), O(n·log n), backtracking, TSP, minimum spanning tree, Dijkstra), correctness, efficiency, limits of algorithmisation, running-time classes and big-O, influence of algorithms on decisions."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit", "dijkstra"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "suchen", "rekursion", "laufzeit", "dijkstra", "handlungsreisender"],
         },
         {
           code: "AD2",

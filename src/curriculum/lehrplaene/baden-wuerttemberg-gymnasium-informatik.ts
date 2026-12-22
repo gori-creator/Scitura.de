@@ -84,7 +84,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.M2",
           title: L("IMP Mathematik: Aussagenlogik und Graphen", "IMP mathematics: propositional logic and graphs"),
           summary: L("Graphbegriffe (Knoten, Kanten, Euler- und Hamilton-Wege), Königsberger Brücken, einfache Handlungsreisenden-Probleme, bewertete Graphen, systematisches Lösen von Logikrätseln.", "Graph terms (nodes, edges, Euler and Hamilton paths), Königsberg bridges, simple travelling-salesman problems, weighted graphs, solving logic puzzles systematically."),
-          simulations: ["graphen"],
+          simulations: ["graphen", "handlungsreisender"],
         },
       ],
     },
@@ -97,7 +97,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet.", "Digitising analogue signals (sampling rate, sampling depth, data quantity), lossless and lossy compression, run-length encoding by hand, shortest paths and Dijkstra algorithm, brute force as unsuitable."),
-          simulations: ["dijkstra"],
+          simulations: ["dijkstra", "handlungsreisender"],
         },
         {
           code: "9.2",
@@ -285,7 +285,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF5",
           title: L("Leistungsfach: Algorithmen auf Datenstrukturen", "Advanced course: algorithms on data structures"),
           summary: L("Traversierung von Binärbäumen (Inorder, Preorder, Postorder), Suchen und Sortieren mit Implementierung, nicht vergleichsbasierte Sortierverfahren, Breiten- und Tiefensuche auf Graphen, minimaler Spannbaum (Prim, Kruskal) und kürzeste Wege (Dijkstra, Bellman-Ford), Problemklassen und Näherungsverfahren (Greedy).", "Traversal of binary trees (in-, pre-, post-order), searching and sorting with implementation, non-comparison sorting, breadth-first and depth-first search on graphs, minimum spanning tree (Prim, Kruskal) and shortest paths (Dijkstra, Bellman-Ford), problem classes and approximations (greedy)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit", "binaerbaum", "graphen", "dijkstra"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "merge-sort", "quicksort", "suchen", "laufzeit", "binaerbaum", "graphen", "dijkstra", "handlungsreisender"],
         },
         {
           code: "LF6",
