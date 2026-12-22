@@ -156,7 +156,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "schichtenmodell"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell"],
         },
         {
           code: "GF4",

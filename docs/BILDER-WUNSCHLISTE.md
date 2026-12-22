@@ -812,6 +812,42 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/halteproble
 |---|---|---|---|
 | 10 | `halteproblem` | an endless square staircase loop of pale stone on a light table, a silver stopwatch lying next to it and a small hourglass behind | offen |
 
+## Runde 112 · Informatik: Bilder für `netzwerk-adressen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r112-<lauf>`.
+
+Gegenstände aus Netz und Alltag. Leitungen, Bits, Tabellen und Nachrichten zeichnet die Simulation selbst. Elf weitere Fotos (Laptop, Handy, Heimrouter, Switch, Server, Fernseher, Briefkästen, Hausnummern, Steckdosenleiste, Umschlag, Telefonbuch) sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/netzwerk-adressen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Dazu ein Titelbild `incoming/vorschau/netzwerk-adressen.webp` (1280 × 720).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 2 | `klingelschild.webp` | 512 × 384 | transparent | netzwerk-adressen | hoch | offen |
+| 3 | `typenschild.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 4 | `telefon.webp` | 512 × 384 | transparent | netzwerk-adressen | mittel | offen |
+| 5 | `netzwerk-adressen.webp` | 1280 × 720 | Szene | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Heimnetz, Ping, Üben | ca. 70 × 60 / ca. 50 × 40 | Drucker mit Papier |
+| 2 | Heimnetz, zwei Wohnungen, Üben | ca. 220 × 150 / ca. 110 × 70 | Tafel mit drei Klingeln |
+| 3 | ARP, IPv6, Üben | ca. 220 × 150 / ca. 300 × 100 | Schild mit Strichcode |
+| 4 | IP und Subnetz, Üben | ca. 200 × 120 / ca. 110 × 80 | Tischtelefon |
+| 5 | Titelbild in Übersicht und Teilen | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. > A compact white home office printer seen from the front at a slightly raised angle, one blank sheet of paper coming out of the tray
+2. > A modern apartment building doorbell panel made of brushed steel with three round buttons and three blank name windows, seen from the front
+3. > A small silver rating plate sticker on the back of an electronic device with a plain barcode pattern of vertical stripes and blank fields, seen straight from above
+4. > A plain classic desk telephone with handset and keypad without any digits or letters, seen from the front at a slightly raised angle
+5. > A cosy home network still life on a light desk: a white router with two antennas, a small switch with blue cables, a laptop and a phone, soft daylight, calm school atmosphere, format 16 : 9, photorealistic, no text, no numbers, no logos, no people
+
 ## Runde 107 · Informatik: Bilder für `kellerautomat` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r107-<lauf>`.
