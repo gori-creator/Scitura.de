@@ -2,6 +2,8 @@
 
 Von der Leitung (Stand 21.12.2026). Zum Einfügen in einen ChatGPT-Chat. Liste, Stellen und Gründe: `docs/BILDER-WUNSCHLISTE.md`, Runden 22–24.
 
+**Runden 25–30** (`pixelgrafik`, `logikgatter`, `suchen`, `endliche-automaten`, `caesar`, `asymmetrische-verschluesselung`) sind hier nicht abgedruckt: Die fertigen Prompts samt Anhang für jeden Prompt stehen in `docs/BILDER-WUNSCHLISTE.md` unter der jeweiligen Runde.
+
 Du erzeugst Bilder für eine kostenlose Lernplattform mit Simulationen für den Informatikunterricht. Die Fotos sind kleine Kacheln mit Gegenständen aus dem Alltag; alles, was sich bewegt oder zählt, zeichnet die Simulation selbst. Achte **genau** auf Format, Blickrichtung und Durchsichtigkeit.
 
 **So arbeitest du**
