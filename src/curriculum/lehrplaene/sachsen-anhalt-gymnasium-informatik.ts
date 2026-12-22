@@ -91,7 +91,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "10.2.1",
               title: L("Endliche Automaten und formale Sprachen", "Finite automata and formal languages"),
               summary: L("Automaten ohne Ausgabe entwerfen, akzeptierte Sprache darstellen, Grammatik, Syntaxdiagramme, Akzeptor implementieren, Grenzen automatisierter Systeme (z. B. Turing-Test).", "Designing automata without output, representing the accepted language, grammar, syntax diagrams, implementing an acceptor, limits of automated systems (for example the Turing test)."),
-              simulations: ["endliche-automaten"],
+              simulations: ["endliche-automaten", "grammatiken"],
             },
             {
               code: "10.2.2",

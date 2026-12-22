@@ -322,7 +322,21 @@ export const informatik: Subject = {
         ]),
         topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
           // Nr. 33 in docs/INFORMATIK-PLAN.md
-          planned('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [10, 13]),
+          {
+            id: 'grammatiken',
+            status: 'ready',
+            slug: L('formale-sprachen-grammatiken', 'formal-languages-grammars'),
+            title: L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'),
+            summary: L(
+              'Wörter Schritt für Schritt ableiten, den Ableitungsbaum wachsen sehen, Syntaxdiagramme ablaufen, reguläre Ausdrücke testen, Grammatik und Automat vergleichen und Sprachen in die Chomsky-Hierarchie einordnen. Mit Aufgaben.',
+              'Derive words step by step, watch the parse tree grow, walk through syntax diagrams, test regular expressions, compare grammar and automaton and place languages in the Chomsky hierarchy. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['formale Sprache', 'Grammatik', 'Ableitung', 'Ableitungsbaum', 'Terminal', 'Nichtterminal', 'Syntaxdiagramm', 'EBNF', 'BNF', 'regulärer Ausdruck', 'reguläre Grammatik', 'kontextfreie Grammatik', 'Chomsky-Hierarchie', 'Mehrdeutigkeit', 'Syntax', 'Kellerautomat'],
+              ['formal language', 'grammar', 'derivation', 'parse tree', 'terminal', 'nonterminal', 'syntax diagram', 'railroad diagram', 'EBNF', 'BNF', 'regular expression', 'regex', 'regular grammar', 'context-free grammar', 'Chomsky hierarchy', 'ambiguity', 'pushdown automaton'],
+            ),
+          },
         ]),
         topic('turingmaschine', L('Turingmaschine', 'Turing machine'), [
           // Nr. 35 in docs/INFORMATIK-PLAN.md

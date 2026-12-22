@@ -390,7 +390,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H8",
           title: L("Formale Sprachen (15 %)", "Formal languages (15 %)"),
           summary: L("Endliche Automaten (deterministisch und nichtdeterministisch), Teilmengenkonstruktion, Grammatiken und Umwandlung; im LK auch Automaten mit Ausgabe und Chomsky-Hierarchie.", "Finite automata (deterministic and nondeterministic), subset construction, grammars and conversion; in the advanced course also automata with output and the Chomsky hierarchy."),
-          simulations: ["endliche-automaten", "automat-mit-ausgabe"],
+          simulations: ["endliche-automaten", "grammatiken", "automat-mit-ausgabe"],
         },
         {
           code: "H9",

@@ -1,5 +1,88 @@
 # Bilder-Wunschliste
 
+## Runde 105 · Informatik: Bilder für `grammatiken` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r105-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Regeln, Bäume, Diagramme und Automaten zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zu jeder Grammatik, Ansicht und Aufgabenart. Zehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/grammatiken.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `satzbau-karten.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 2 | `dominosteine.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 3 | `baukloetze.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 4 | `nudelalphabet.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 5 | `modellbahn-weiche.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 6 | `etiketten.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 7 | `kennzeichen-leer.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 8 | `wecker.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 9 | `matrjoschka.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 10 | `handspiegel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 11 | `taschenrechner.webp` | 512 × 384 | transparent | grammatiken | hoch | offen |
+| 12 | `zwei-schluessel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 13 | `holzwuerfel.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 14 | `puzzleteile.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 15 | `ordnerregal.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 16 | `formular.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 17 | `massband.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+| 18 | `papierstreifen.webp` | 512 × 384 | transparent | grammatiken | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Ableiten und Baum (Satzbau) | ca. 200 × 140 / ca. 150 × 110 | Vier gezeichnete Wortkarten |
+| 2 | Ableiten, Automat (a*b*), Chomsky | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Dominosteine |
+| 3 | Ableiten (aⁿbⁿ), Vergleich im Ausdruck | ca. 200 × 140 / ca. 150 × 110 | Zwei gleich hohe Türme aus Klötzen |
+| 4 | Üben (Wort mit fester Länge eingeben) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Schüssel mit Buchstaben |
+| 5 | Grammatik und Automat (endet auf ab), Üben | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Weiche mit Stellhebel |
+| 6 | Bezeichner (Ableiten, Diagramm, Automat) | ca. 200 × 140 / ca. 150 × 110 | Zwei gezeichnete Namensschilder |
+| 7 | Syntaxdiagramm (Kennzeichen) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Schild |
+| 8 | Syntaxdiagramm (Uhrzeit) | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Wecker |
+| 9 | Klammern (Ableiten), Chomsky | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Puppen |
+| 10 | Palindrome (Ableiten, Chomsky) | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Handspiegel |
+| 11 | Rechenterme, Mehrdeutigkeit, Üben | ca. 200 × 140 / ca. 150 × 110 | Gezeichneter Taschenrechner |
+| 12 | Chomsky (ww: zweimal dasselbe Wort) | ca. 200 × 140 / ca. 150 × 110 | Zwei gleiche gezeichnete Schlüssel |
+| 13 | Üben (Ableitungsschritte zählen) | ca. 200 × 140 / ca. 150 × 110 | Drei gezeichnete Würfel mit Ziffern |
+| 14 | Üben (eine Regel anwenden) | ca. 200 × 140 / ca. 150 × 110 | Zwei gezeichnete Puzzleteile |
+| 15 | Üben (Typ einer Grammatik) | ca. 200 × 140 / ca. 150 × 110 | Vier gezeichnete Ordner |
+| 16 | Ausdrücke mit Zeichenklassen | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Formular |
+| 17 | Chomsky (linear beschränkte Turingmaschine) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnetes Maßband |
+| 18 | Chomsky (Turingmaschine) | ca. 200 × 140 / ca. 150 × 110 | Gezeichnete Rolle Papierstreifen |
+
+### Prompts
+
+1. > Four small blank rectangular wooden word cards in a row, each in a different soft colour, slightly tilted, seen from above at a raised angle
+2. > Three ivory domino tiles standing in a row, each with a few black dots, seen from the front at a slightly raised angle
+3. > Two towers of exactly three plain wooden building blocks each, one blue tower and one orange tower, seen from the front at a slightly raised angle
+4. > A small white bowl filled with uncooked alphabet pasta, seen from a raised angle, pasta pieces too small and jumbled to read
+5. > A model railway track switch with two diverging rails and a small red lever, seen from above at a raised angle
+6. > Two blank kraft-paper luggage tags with string, lying at slight angles, seen from above
+7. > A blank white vehicle licence plate with a narrow blue strip on the left side, no letters, no numbers, seen from the front at a slight angle
+8. > A classic red twin-bell alarm clock with a blank white dial and two black hands, no numbers, seen from the front
+9. > A set of three painted wooden nesting dolls of decreasing size standing side by side, seen from the front
+10. > A vintage hand mirror with a wooden handle lying at an angle, the glass showing a soft plain reflection of the sky
+11. > A simple pocket calculator with a blank display and plain coloured keys without any symbols, seen from the front at a raised angle
+12. > Two identical brass keys lying side by side in the same orientation, seen from above
+13. > Three plain wooden cubes stacked as a small staircase, seen from the front at a raised angle
+14. > Two interlocking jigsaw puzzle pieces, one blue and one yellow, one piece about to snap into the other, seen from above
+15. > Four office ring binders in four different colours standing side by side on a wooden shelf, blank spines, seen from the front
+16. > A blank paper form on a desk with empty input boxes and short unreadable grey lines, a pen beside it, seen from a raised angle
+17. > A yellow sewing measuring tape partly unrolled from a round case, no numbers, seen from a raised angle
+18. > A roll of narrow paper tape partly unrolled, the unrolled part divided into empty square fields by thin printed lines, seen from a raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/grammatiken.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 19 | `grammatiken` | a small glass derivation tree on a table: one round glass node at the top branching down to smaller glass spheres, a model railway switch beside it | offen |
+
 ## Runde 104 · Informatik: Bilder für `flipflop` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r104-<lauf>`.
