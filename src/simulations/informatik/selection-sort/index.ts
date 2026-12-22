@@ -113,7 +113,7 @@ export default defineSimulation({
       visibleIf: steps,
     },
     { key: 'st', type: 'text', label: L('Schritt', 'Step'), default: '3', maxLength: 4, control: false },
-    { key: 'fb', type: 'choice', label: L('Fehler', 'Fault'), options: BUGS.map((b) => ({ value: b, label: BUG_LABEL[b] })), default: 'tausch', visibleIf: is('fehler') },
+    { key: 'fb', type: 'choice', label: L('Fehler', 'Fault'), options: BUGS.map((b) => ({ value: b, label: BUG_LABEL[b] })), default: 'null', visibleIf: is('fehler') },
     { key: 'fv', type: 'text', label: L('Vorhersage', 'Prediction'), default: '', maxLength: 1, control: false },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: is('ueben') },
     {
@@ -320,7 +320,8 @@ export default defineSimulation({
       surface.canvas.setAttribute('aria-label', ctx.t(names[mode()]));
       const d = details();
       ctx.readout('info', message());
-      ctx.readout('key', d.key);
+      // Die Idee würde bei verdeckten Aufgaben oft schon die Antwort verraten
+      ctx.readout('key', veiled() ? null : d.key);
       ctx.readout('res', d.res);
       ctx.requestRender();
     }

@@ -186,7 +186,7 @@ Bubble Sort ist vor allem ein **Lernverfahren**. Es ist kurz, leicht zu verstehe
 
 Für große Datenmengen ist es zu langsam. Für 1000 Werte braucht es rund eine halbe Million Vergleiche. Fertige Sortierfunktionen in Programmiersprachen benutzen viel schnellere Verfahren. Bei einer sehr kleinen oder fast sortierten Liste stört das kaum. Aber auch dort ist **Insertion Sort** meist die bessere Wahl.
 
-Andere Verfahren heißen **Selection Sort**, **Insertion Sort**, **Merge Sort** und **Quicksort**. Bubble Sort, Selection Sort und Insertion Sort vergleichst du in der Simulation [Sortierverfahren im Vergleich](../sortieren/).
+Andere Verfahren heißen [Selection Sort](../selection-sort/), **Insertion Sort**, **Merge Sort** und **Quicksort**. Bubble Sort, Selection Sort und Insertion Sort vergleichst du in der Simulation [Sortierverfahren im Vergleich](../sortieren/).
 
 ## So benutzt du die Simulation
 

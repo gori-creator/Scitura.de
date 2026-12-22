@@ -39,7 +39,7 @@ def bubble_sort(f):
         f[j], f[j + 1] = f[j + 1], f[j]
 ```
 
-More about this algorithm, with passes and typical programming faults: [Bubble Sort](../bubble-sort/).
+More about single algorithms, with their own views and typical programming faults: [Bubble Sort](../bubble-sort/) and [Selection Sort](../selection-sort/).
 
 ### How many comparisons?
 
