@@ -69,12 +69,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   y += 24;
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
-  const sideW = wide ? 200 : 0;
+  // Auf breiten Flächen bekommt das Foto eine große eigene Spalte
+  const sideW = wide ? Math.round(full * (task.show.diagram || task.show.automaton ? 0.27 : 0.4)) : 0;
   const w = full - (wide ? sideW + 16 : 0);
   const key = imageKey(task.picture);
-  if (wide) drawTile(v, { x: x + full - sideW, y, w: sideW, h: 170 }, key);
+  if (wide) drawTile(v, { x: x + full - sideW, y, w: sideW, h: Math.min(sideW * 0.9, c.y + c.h - y - 12) }, key);
 
-  y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 14.5 : 13.5, weight: 500, maxLines: 6 }) + 6;
+  y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 16 : 13.5, weight: 500, maxLines: 6 }) + 6;
   const mh = materialHeight(task, wide);
   if (mh) {
     const h = solution && !wide ? Math.min(mh, 130) : mh;
@@ -84,7 +85,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   if (task.options) {
     text(v, v.tr('qHow'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 18;
-    const rowH = v.compact ? 44 : 38;
+    const rowH = v.compact ? 44 : 46;
     const short = !wide && solution;
     task.options.forEach((o, i) => {
       const selected = s.answer.trim() === String(i + 1);
@@ -103,8 +104,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       g.stroke();
       g.restore();
       text(v, String(i + 1), rr.x + 18, rr.y + rr.h / 2, { size: 14, weight: 700, align: 'center', base: 'middle', color: accent });
-      const lines = wrap(v, o[v.lang], rr.w - 60, 13, 400, task.mono).slice(0, 2);
-      lines.forEach((ln, k) => text(v, ln, rr.x + 36, rr.y + rr.h / 2 + (k - (lines.length - 1) / 2) * 17, { size: 13, base: 'middle', mono: task.mono }));
+      const lines = wrap(v, o[v.lang], rr.w - 60, wide ? 15 : 13, 400, task.mono).slice(0, 2);
+      lines.forEach((ln, k) => text(v, ln, rr.x + 36, rr.y + rr.h / 2 + (k - (lines.length - 1) / 2) * 17, { size: wide ? 15 : 13, base: 'middle', mono: task.mono }));
       if (correct) text(v, '✓', rr.x + rr.w - 14, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[2]!, align: 'center', base: 'middle' });
       if (wrong) text(v, '✗', rr.x + rr.w - 14, rr.y + rr.h / 2, { size: 16, weight: 700, color: v.th.series[1]!, align: 'center', base: 'middle' });
       v.hit(`opt${i + 1}`, rr, `${i + 1}: ${o[v.lang]}`);

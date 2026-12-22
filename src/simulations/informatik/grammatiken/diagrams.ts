@@ -114,7 +114,9 @@ function ebnfOf(a: Ast, lang: Lang, inSeq = false): string {
     case 'any':
       return lang === 'de' ? 'Zeichen' : 'Character';
     case 'class':
-      return a.label ? a.label[lang].replace(/\s+/g, '_') : a.src;
+      if (!a.label) return a.src;
+      // Ziffernbereiche wie „0 bis 3“ stehen direkt in der Regel
+      return /^\d/.test(a.label[lang]) ? `(${rangeList(a)})` : a.label[lang].replace(/\s+/g, '_');
     case 'empty':
       return '""';
     case 'seq':
@@ -134,8 +136,11 @@ function ebnfOf(a: Ast, lang: Lang, inSeq = false): string {
 
 function classDefinition(a: Ast & { k: 'class' }, lang: Lang): string {
   const name = a.label![lang].replace(/\s+/g, '_');
-  const parts = a.ranges.map(([x, y]) => (x === y ? quote(x) : `${quote(x)} | … | ${quote(y)}`));
-  return `${name} = ${parts.join(' | ')} .`;
+  return `${name} = ${rangeList(a)} .`;
+}
+
+function rangeList(a: Ast & { k: 'class' }): string {
+  return a.ranges.map(([x, y]) => (x === y ? quote(x) : `${quote(x)} | … | ${quote(y)}`)).join(' | ');
 }
 
 /** EBNF zum Diagramm: erst die Hauptregel, dann die Zeichenklassen. */

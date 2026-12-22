@@ -5,7 +5,8 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, chipRow, heading, paragraph, symbolRow, t, text, wrap, type View } from './common';
-import { isNonterminal, joinSymbols, matches, rulesAt, type Derivation, type Grammar, type Reach, type Step } from './model';
+import { isContextFree, isNonterminal, joinSymbols, matches, rulesAt, treeOf, type Derivation, type Grammar, type Reach, type Step } from './model';
+import { drawTree } from './scene-tree';
 import { drawTile, imageKey } from './tiles';
 
 export interface DeriveState {
@@ -172,6 +173,14 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
   lines.slice(0, maxLines).forEach((ln, i) => text(v, ln, x, y + 13 + i * 18, { size: 13, mono: true }));
   y += Math.min(lines.length, maxLines) * 18 + 10;
 
+  // Unter der Ableitung wächst auf breiten Flächen der Baum mit
+  const treeRoom = main.y + main.h - y - 30;
+  if (wide && treeRoom >= 80 && isContextFree(s.g)) {
+    heading(v, t(v, 'Ableitungsbaum dazu', 'The parse tree'), x, y + 12);
+    if (!s.d.steps.length) text(v, t(v, 'Er wächst mit jedem Schritt.', 'It grows with every step.'), x + w, y + 12, { size: 12.5, color: v.th.muted, align: 'right' });
+    drawTree(v, { x, y: y + 20, w, h: treeRoom }, s.g, treeOf(s.g, s.d.steps), { current: s.d.steps.length });
+  }
+
   const about = s.about;
   const list = s.words;
   if (wide) {
@@ -190,7 +199,8 @@ export function drawDerive(v: View, r: Rect, s: DeriveState): void {
     chipRow(
       v,
       { x: sx, y: sy, w: sw },
-      list.filter((word) => sy < side.y + side.h - 40 && word !== null).slice(0, 8).map((word) => ({ id: `word${word}`, label: word || 'ε', aria: t(v, `${word || 'ε'} als Zielwort`, `${word || 'ε'} as target`), mono: true })),
+      // lange Sätze stehen einzeln untereinander: nur so viele, wie Platz haben
+      list.slice(0, list.some((word) => word.length > 8) ? Math.max(0, Math.floor((side.y + side.h - sy - 6) / 36)) : 8).map((word) => ({ id: `word${word}`, label: word || 'ε', aria: t(v, `${word || 'ε'} als Zielwort`, `${word || 'ε'} as target`), mono: true })),
       30,
       12.5,
     );

@@ -153,36 +153,28 @@ function layout(v: View, a: Ast, o: RailOptions): Node {
         },
       };
     }
-    case 'plus':
-    case 'star': {
+    case 'star':
+      // beliebig oft = wahlweise (mindestens einmal): Umgehung plus Rückweg
+      return layout(v, { k: 'opt', item: { k: 'plus', item: a.item } }, o);
+    case 'plus': {
+      // Inhalt auf der Linie, Rückweg darunter
       const kid = layout(v, a.item, o);
-      const plus = a.k === 'plus';
-      // plus: Inhalt auf der Linie, Rückweg darunter. star: Linie oben, Inhalt darunter (rückwärts).
-      const off = plus ? 0 : VGAP + kid.up + 8;
       const back = kid.down + VGAP + 6;
       return {
         w: kid.w + 2 * ARM,
-        up: plus ? kid.up : 6,
-        down: plus ? back + 4 : off + kid.down,
+        up: kid.up,
+        down: back + 4,
         draw: (x, y) => {
           const xr = x + ARM + kid.w;
-          if (plus) {
-            stroke([[x, y], [x + ARM, y]]);
-            kid.draw(x + ARM, y);
-            stroke([[xr, y], [xr + ARM, y]]);
-            stroke([[xr + ARM / 2, y], [xr + ARM / 2, y + back], [x + ARM / 2, y + back], [x + ARM / 2, y]]);
-            g.save();
-            g.translate(x + ARM + kid.w / 2, y + back);
-            g.rotate(Math.PI);
-            arrowRight(0, 0);
-            g.restore();
-          } else {
-            stroke([[x, y], [xr + ARM, y]]);
-            arrowRight(x + ARM + kid.w / 2, y);
-            branch(x + ARM / 2, y, x + ARM, y + off);
-            kid.draw(x + ARM, y + off);
-            branch(xr, y + off, xr + ARM / 2, y);
-          }
+          stroke([[x, y], [x + ARM, y]]);
+          kid.draw(x + ARM, y);
+          stroke([[xr, y], [xr + ARM, y]]);
+          stroke([[xr + ARM / 2, y], [xr + ARM / 2, y + back], [x + ARM / 2, y + back], [x + ARM / 2, y]]);
+          g.save();
+          g.translate(x + ARM + kid.w / 2, y + back);
+          g.rotate(Math.PI);
+          arrowRight(0, 0);
+          g.restore();
         },
       };
     }
