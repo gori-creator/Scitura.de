@@ -82,7 +82,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   let qy = wide ? inner.y + 40 : y + matH + 10;
   if (t.options) {
     const bh = v.compact ? 44 : 46;
-    const two = v.compact && t.options.length === 4;
+    const two = v.compact && t.options.length === 4 && t.options.every((o) => o[v.lang].length <= 16);
     const bw = two ? (qw - 8) / 2 : qw;
     t.options.forEach((o, i) => {
       const br: Rect = { x: qx + (two ? (i % 2) * (bw + 8) : 0), y: qy + (two ? Math.floor(i / 2) : i) * (bh + 7), w: bw, h: bh };

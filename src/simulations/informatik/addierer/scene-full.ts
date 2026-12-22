@@ -154,8 +154,8 @@ function drawBlocks(v: View, r: Rect, s: FullState, res: FullResult): void {
   disc(19, 150, carrySym(v.lang, 'in'), s.cin, 'sw2');
   disc(393, 40, sumSym(v.lang), S);
   disc(393, 152, carrySym(v.lang, 'out'), out);
-  tag(162, 31, 's₁', s1);
-  tag(180, 112, v.lang === 'de' ? 'ü₁' : 'c₁', c1);
+  tag(183, 16, 's₁', s1, 'center');
+  tag(168, 116, v.lang === 'de' ? 'ü₁' : 'c₁', c1, 'right');
   tag(316, 92, v.lang === 'de' ? 'ü₂' : 'c₂', c2);
 }
 
