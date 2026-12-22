@@ -67,7 +67,7 @@ Ein Verfahren ist **stabil**, wenn gleiche Werte ihre ursprüngliche Reihenfolge
 
 ### Grenzen der Simulation
 
-- Es werden nur **Zahlen** sortiert, höchstens 32. Echte Programme sortieren Millionen Einträge; dafür taugen diese einfachen Verfahren nicht (siehe Mergesort und Quicksort).
+- Es werden nur **Zahlen** sortiert, höchstens 32. Echte Programme sortieren Millionen Einträge; dafür taugen diese einfachen Verfahren nicht (siehe [Merge Sort](../merge-sort/) und Quicksort).
 - Der Wert „zufällig“ im Aufwandsdiagramm ist der Mittelwert über 20 feste Zufallsreihen, keine mathematische Erwartung.
 - Ein Vergleich gilt als ein Schritt, egal wie groß die Zahlen sind.
 - Der Code steht in einer an Python angelehnten Lehrsprache; er ist nicht ausführbar, die Simulation führt das Verfahren selbst aus.
@@ -208,7 +208,7 @@ Jede Reihung, bei der das kleinste Element ganz hinten steht, zum Beispiel 2, 3,
 - **Bewegungsspiel:** Die Klasse stellt sich als Reihung auf. Bubble Sort: Nachbarn vergleichen und tauschen. Insertion Sort: Eine Person nach der anderen tritt in die schon sortierte Gruppe ein.
 - **Vorhersagen:** Erst schätzen, dann laufen lassen – etwa die Vergleichszahl für 32 Elemente im ungünstigen Fall. Das Ergebnis (496) überrascht viele.
 - **Hausaufgabe:** Zählen, wie viele Vergleiche man beim Sortieren eines Kartenspiels von Hand braucht.
-- **Weiter:** Merge Sort und Quicksort (Divide and Conquer), Laufzeit und O-Notation, Linear Search und Binary Search (setzt sortierte Daten voraus).
+- **Weiter:** [Merge Sort](../merge-sort/) und Quicksort (Divide and Conquer), Laufzeit und O-Notation, Linear Search und Binary Search (setzt sortierte Daten voraus).
 
 ### Für Lehrkräfte: typische Fehlvorstellungen
 
