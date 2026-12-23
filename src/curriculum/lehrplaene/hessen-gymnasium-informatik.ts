@@ -60,7 +60,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.2",
               title: L("Hypertext, HTML und CSS", "Hypertext, HTML and CSS"),
               summary: L("Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien.", "Structure of hypertext and tree-like structures (also file systems, DNS), syntax and semantics of HTML elements, formatting with CSS files."),
-              simulations: ["dateisystem"],
+              simulations: ["dateisystem", "html-css"],
             },
             {
               code: "T2.3",
@@ -124,7 +124,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.2",
           title: L("HTML-Dokumente", "HTML documents"),
           summary: L("HTML5-Grundgerüst, Elemente, Tags, Attribute und Hyperlinks, Dokumentbaum und Schachtelung, CSS3 (Selektoren, Grid-Layout), Formulare und Versand der Eingabedaten.", "HTML5 skeleton, elements, tags, attributes and hyperlinks, document tree and nesting, CSS3 (selectors, grid layout), forms and sending input data."),
-          simulations: ["dateisystem"],
+          simulations: ["dateisystem", "html-css"],
         },
         {
           code: "E.3",

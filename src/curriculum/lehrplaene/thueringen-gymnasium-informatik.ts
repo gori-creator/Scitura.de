@@ -75,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg", "objekte-klassen", "haeufigkeitsanalyse", "lauflaengencodierung", "vektorgrafik", "abtasten"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen", "haeufigkeitsanalyse", "lauflaengencodierung", "vektorgrafik", "abtasten", "html-css"],
         },
         {
           code: "W7.2",
@@ -113,7 +113,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.1",
           title: L("Information und Informatiksysteme", "Information and computer systems"),
           summary: L("Nachrichtenmodell (Sender, Codierung, Medium, Decodierung, Empfänger), Digitalisierung analoger Größen, E-Mail und WWW als Modell (Client und Server), Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Algorithmus und Verschlüsselungsverfahren (Schlüssel, Klartext, Geheimtext), historische Kryptologie.", "Message model (sender, coding, medium, decoding, receiver), digitising analogue quantities, e-mail and WWW as a model (client and server), search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, algorithm and encryption method (key, plaintext, ciphertext), historical cryptology."),
-          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik", "abtasten"],
+          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik", "abtasten", "html-css"],
         },
         {
           code: "W2.2",
@@ -162,7 +162,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.1",
           title: L("Einführungsphase: Information und Informatiksysteme", "Introductory phase: information and computer systems"),
           summary: L("Wiederholung und Systematisierung des Lernbereichs aus Klassenstufe 9/10 (Nachrichtenmodell, Digitalisierung, E-Mail und WWW, Suchmaschinen, Kompression, Kryptologie) für Schüler mit Realschulabschluss.", "Revision and systematisation of the learning area from grades 9/10 (message model, digitisation, e-mail and WWW, search engines, compression, cryptology) for students with a lower-secondary leaving certificate."),
-          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik", "abtasten"],
+          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik", "abtasten", "html-css"],
         },
         {
           code: "E3.2",

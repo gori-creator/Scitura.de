@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 68 · Informatik: Bilder für `html-css` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–67 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r68-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Quelltext, Baum und Browserfenster zeichnet die Simulation selbst, weil jeder Buchstabe stimmen muss; die Fotos erscheinen als Bilder auf den Beispielseiten und beim Üben. Sechzehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/html-css.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `pfannkuchen.webp` | 384 × 384 | transparent | html-css | hoch | offen |
+| 2 | `etiketten.webp` | 384 × 384 | transparent | html-css | hoch | offen |
+| 3 | `wegweiser.webp` | 384 × 384 | transparent | html-css | hoch | offen |
+| 4 | `kleiderpuppe.webp` | 384 × 384 | transparent | html-css | hoch | offen |
+| 5 | `rohbau.webp` | 384 × 384 | transparent | html-css | mittel | offen |
+| 6 | `kartons.webp` | 384 × 384 | transparent | html-css | mittel | offen |
+| 7 | `einkaufszettel.webp` | 384 × 384 | transparent | html-css | mittel | offen |
+| 8 | `spinnennetz.webp` | 384 × 384 | transparent | html-css | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Struktur; Gestaltung | 116 × 84 / 99 × 71 | gezeichneter Pfannkuchenstapel | Bild auf der Beispielseite „Rezept“. |
+| 2 | Üben | 270 × 200 / 300 × 170 | gezeichnete Anhänger | „Tag“ heißt Etikett: Tags beschriften Inhalte. |
+| 3 | Üben | 270 × 200 / 300 × 170 | gezeichneter Wegweiser | Links und Pfade. |
+| 4 | Üben | 270 × 200 / 300 × 170 | gezeichnete Schneiderpuppe | Gleicher Inhalt, andere Gestaltung. |
+| 5 | Üben | 270 × 200 / 300 × 170 | gezeichneter Rohbau | Struktur vor Gestaltung. |
+| 6 | Üben | 270 × 200 / 300 × 170 | gezeichnete ineinander gesteckte Kartons | Verschachtelte Elemente. |
+| 7 | Üben | 270 × 200 / 300 × 170 | gezeichneter Einkaufszettel | Liste mit Punkten. |
+| 8 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Spinnennetz | „Web“ heißt Netz. |
+
+### Prompts
+
+1. > A stack of four golden pancakes on a plain white plate with a few raspberries on top
+2. > Three blank paper gift tags with strings in yellow, blue and green, lying side by side, nothing written on them
+3. > A wooden signpost with two blank arrow boards pointing in different directions, nothing written on them
+4. > A tailor’s dress form (headless torso on a wooden stand) wearing a simple blue shirt
+5. > The shell of a small brick house without windows and with an open wooden roof frame
+6. > Three open plain cardboard boxes nested inside one another, seen from above at an angle, no writing
+7. > A narrow blank paper list with five empty tick boxes and a small pencil next to it, no writing
+8. > A spider web with small dew drops against a dark green blurred background, no spider
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `html-css` | a wooden toy house built from plain coloured blocks next to the same house painted in bright colours, a small paint bucket, a brush and a laptop showing an empty page layout of grey boxes without any writing, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 67 · Informatik: Bilder für `datenbank-tabellen` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–66 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r67-<lauf>`.

@@ -72,6 +72,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W3",
           title: L("Darstellung von Daten und Informationen im Internet (Wahlpflicht)", "Presenting data and information on the internet (elective)"),
           summary: L("Trennung von Inhalt und Formatierung, HTML-Grundlagen und CSS, Hyperlinks und Pfade, Webdesign, Barrierefreiheit und Urheberrecht.", "Separating content and formatting, HTML basics and CSS, hyperlinks and paths, web design, accessibility and copyright."),
+          simulations: ["html-css"],
         },
         {
           code: "W4",

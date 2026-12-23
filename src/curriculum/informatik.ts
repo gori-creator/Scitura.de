@@ -188,7 +188,21 @@ export const informatik: Subject = {
         ]),
         topic('hypertext-html', L('Hypertext und HTML', 'Hypertext and HTML'), [
           // Nr. 53 in docs/INFORMATIK-PLAN.md
-          planned('html-css', L('Webseiten: Inhalt, Struktur und Gestaltung', 'Web pages: content, structure and design'), [6, 10]),
+          {
+            id: 'html-css',
+            status: 'ready',
+            slug: L('webseiten-html-css', 'web-pages-html-css'),
+            title: L('Webseiten: Inhalt, Struktur und Gestaltung', 'Web pages: content, structure and design'),
+            summary: L(
+              'Tippe HTML-Tags an und beobachte, was der Browser daraus macht. Untersuche den Elementbaum, tausche die Gestaltung mit CSS aus, folge Links von Ordner zu Ordner und schreibe eigene kleine Seiten. Mit eingebauten Fehlern und Aufgaben auf zwei Niveaus.',
+              'Tap HTML tags and see what the browser makes of them. Explore the element tree, swap the design with CSS, follow links from folder to folder and write small pages of your own. With built-in mistakes and tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['HTML', 'CSS', 'Webseite', 'Website', 'Tag', 'Element', 'Attribut', 'Elementbaum', 'Hypertext', 'Link', 'relativer Pfad', 'Klasse', 'Vererbung', 'Browser', 'Struktur', 'Gestaltung'],
+              ['HTML', 'CSS', 'web page', 'website', 'tag', 'element', 'attribute', 'element tree', 'hypertext', 'link', 'relative path', 'class', 'inheritance', 'browser', 'structure', 'design'],
+            ),
+          },
         ]),
         topic('binaer-rechnen', L('Rechnen mit Binärzahlen', 'Arithmetic with binary numbers'), [
           // Nr. 40 in docs/INFORMATIK-PLAN.md

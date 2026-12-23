@@ -67,7 +67,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.3",
           title: L("IMP Informatik: Rechner und Netze", "IMP computer science: computers and networks"),
           summary: L("Aufbau eines lokalen Netzes, eindeutige Adressierung, paketorientierte Übertragung, Protokolle, Namensauflösung (DNS), lokales Netz mit DNS und Webserver in einer Simulationsumgebung, eigene Webseiten mit Links.", "Structure of a local network, unique addressing, packet-oriented transmission, protocols, name resolution (DNS), a local network with DNS and web server in a simulation environment, own web pages with links."),
-          simulations: ["internet-weg", "netzwerk-adressen"],
+          simulations: ["internet-weg", "netzwerk-adressen", "html-css"],
         },
         {
           code: "8.4",
