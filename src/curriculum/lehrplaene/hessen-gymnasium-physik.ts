@@ -2414,6 +2414,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Grenzen klassischer Begriffe in der Quantenphysik diskutieren.',
                 'Discussing the limits of classical concepts in quantum physics.',
               ),
+              simulations: ['mach-zehnder'],
             },
             {
               code: 'Q4.1.4',
@@ -2437,7 +2438,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Betragsquadrat als Wahrscheinlichkeitsmaß; Delayed-choice-Experiment.',
                 'Squared magnitude as probability measure; delayed-choice experiment.',
               ),
-              simulations: ['potentialtopf'],
+              simulations: ['potentialtopf', 'mach-zehnder'],
             },
             {
               code: 'Q4.1.6',
@@ -2455,6 +2456,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Unteilbarkeit von Photonen, z. B. am Mach-Zehnder-Interferometer.',
                 'Indivisibility of photons, e.g. with a Mach–Zehnder interferometer.',
               ),
+              simulations: ['mach-zehnder'],
             },
           ],
         },

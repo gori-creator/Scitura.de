@@ -569,6 +569,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Fotoeffekt und Photonen, Compton-Effekt, Materiewellen nach de Broglie und Elektronenbeugung, Wesenszüge der Quantenphysik an Einzelquanten. Auf eA zusätzlich Wellenfunktion, Quantenradierer und Verschränkung.',
                 'The photoelectric effect and photons, the Compton effect, de Broglie matter waves and electron diffraction, key features of quantum physics with single quanta. At the higher level also the wave function, the quantum eraser and entanglement.',
               ),
+              simulations: ['mach-zehnder'],
             },
             {
               code: '2.2.4 (2)',
@@ -786,7 +787,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Fotoeffekt und Photonen, Compton-Effekt, Materiewellen nach de Broglie und Elektronenbeugung, Wesenszüge der Quantenphysik an Einzelquanten. Auf eA zusätzlich Wellenfunktion, Quantenradierer und Verschränkung.',
                 'The photoelectric effect and photons, the Compton effect, de Broglie matter waves and electron diffraction, key features of quantum physics with single quanta. At the higher level also the wave function, the quantum eraser and entanglement.',
               ),
-              simulations: ['photoeffekt', 'elektronenbeugung'],
+              simulations: ['photoeffekt', 'elektronenbeugung', 'mach-zehnder'],
             },
             {
               code: '2.2.4 (2)',

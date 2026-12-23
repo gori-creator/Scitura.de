@@ -6548,3 +6548,42 @@ Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treib
 | `wetterballon` | `src/assets/sims/treibhauseffekt/wetterballon.webp` | 576 × 768 | Rückkopplungen, Üben | Ballon mit Messkästchen |
 | `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
 | `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+## Mach-Zehnder-Interferometer (mach-zehnder)
+
+Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zehnder/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 142 Nr. 1–12); Titelbild Runde 142 Nr. 13, bis dahin `thumb.svg`. Strahlen, Bauteile im Interferometer, Kurven und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 142.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laser` | `src/assets/sims/mach-zehnder/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Aufbau, Wellen, Schwacher Laser, Gaszelle, Üben | Laser auf Stativ |
+| `leuchte` | `src/assets/sims/mach-zehnder/experimentierleuchte.webp` (aus `polarisation/experimentierleuchte.webp`) | wie dort | Aufbau, Üben | Kasten mit Austrittsfenster |
+| `brille` | `src/assets/sims/mach-zehnder/sonnenbrille.webp` (aus `polarisation/sonnenbrille.webp`) | wie dort | Welcher Weg?, Üben | Brille mit dunklen Gläsern |
+| `kino` | `src/assets/sims/mach-zehnder/3d-brille.webp` (aus `polarisation/3d-brille.webp`) | wie dort | Welcher Weg?, Üben | Brille mit runden Gläsern |
+| `lcd` | `src/assets/sims/mach-zehnder/lcd-anzeige.webp` (aus `polarisation/lcd-anzeige.webp`) | wie dort | Welcher Weg?, Üben | Anzeigemodul |
+| `seife` | `src/assets/sims/mach-zehnder/seifenblasen.webp` (aus `bubble-sort/seifenblasen.webp`) | wie dort | Wellen, Zeiger, Üben | drei Blasen |
+| `cd` | `src/assets/sims/mach-zehnder/cd.webp` (aus `abtasten/cd.webp`) | wie dort | Wellen, Zeiger | Scheibe mit Loch |
+| `router` | `src/assets/sims/mach-zehnder/netzrouter.webp` (aus `internet-weg/netzrouter.webp`) | wie dort | Modulator, Üben | Gerät mit Anschlüssen |
+| `kabel` | `src/assets/sims/mach-zehnder/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | wie dort | Modulator | Kabel mit Stecker |
+| `server` | `src/assets/sims/mach-zehnder/server.webp` (aus `internet-weg/server.webp`) | wie dort | Modulator, Matrizen | Schrank mit Einschüben |
+| `mano` | `src/assets/sims/mach-zehnder/manometer.webp` (aus `gasgesetze/manometer.webp`) | wie dort | Gaszelle, Üben | Zeigerinstrument |
+| `pumpe` | `src/assets/sims/mach-zehnder/luftpumpe.webp` (aus `kalk/luftpumpe.webp`) | wie dort | Gaszelle, Üben | Standpumpe |
+| `glasrohr` | `src/assets/sims/mach-zehnder/quarzglas.webp` (aus `halbleiter-solarzelle/quarzglas.webp`) | wie dort | Aufbau (Phase), Wellen, Gaszelle, Üben | Glasrohr |
+| `zaehler` | `src/assets/sims/mach-zehnder/handzaehler.webp` (aus `synchronisation/handzaehler.webp`) | wie dort | Einzelne Photonen, Üben | Handzähler |
+| `uhr` | `src/assets/sims/mach-zehnder/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | wie dort | Zeiger, Verzögerte Wahl, Üben | Stoppuhr |
+| `wuerfel` | `src/assets/sims/mach-zehnder/spielwuerfel.webp` (aus `quantenbit/spielwuerfel.webp`) | wie dort | Einzelne Photonen, Üben | Würfel |
+| `muenze` | `src/assets/sims/mach-zehnder/muenze-kopf.webp` (aus `quantenbit/muenze-kopf.webp`) | wie dort | Einzelne Photonen, Verzögerte Wahl, Üben | Münze |
+| `labyrinth` | `src/assets/sims/mach-zehnder/heckenlabyrinth.webp` (aus `quantenbit/heckenlabyrinth.webp`) | wie dort | Welcher Weg?, Verzögerte Wahl, Üben | Irrgarten |
+| `kamera` | `src/assets/sims/mach-zehnder/kamera.webp` (aus `computer-aufbau/kamera.webp`) | wie dort | Aufbau (D1), Hindernis, Üben | Fotoapparat |
+| `auge` | `src/assets/sims/mach-zehnder/auge.webp` (aus `reflexion/auge.webp`) | wie dort | Aufbau (D2), Welcher Weg?, Hindernis, Üben | Auge |
+| `teiler` | `src/assets/sims/mach-zehnder/strahlteiler-wuerfel.webp` | 512 × 384 | Aufbau, Zeiger, Matrizen, Verzögerte Wahl, Üben | Glaswürfel mit Diagonale und Strahlen |
+| `spiegel` | `src/assets/sims/mach-zehnder/laborspiegel.webp` | 512 × 384 | Aufbau, Matrizen | runder Spiegel auf Stiel |
+| `detektor` | `src/assets/sims/mach-zehnder/photodetektor.webp` | 512 × 384 | Aufbau, Einzelne Photonen, Hindernis, Üben | Sensorgehäuse auf Stativ |
+| `quelle` | `src/assets/sims/mach-zehnder/einzelphotonenquelle.webp` | 512 × 384 | Einzelne Photonen, Hindernis, Üben | Kasten mit Lichtaustritt |
+| `plaettchen` | `src/assets/sims/mach-zehnder/glasplaettchen.webp` | 512 × 384 | Aufbau (Phase), Wellen, Matrizen, Üben | schräge Glasplatte auf Stiel |
+| `polhalter` | `src/assets/sims/mach-zehnder/polfilter-im-halter.webp` | 512 × 384 | Welcher Weg?, Üben | runde Folie mit Strichen auf Stiel |
+| `zelle` | `src/assets/sims/mach-zehnder/gaszelle.webp` | 512 × 384 | Gaszelle, Aufbau (Phase), Üben | Rohr mit Fenstern und Stutzen |
+| `faser` | `src/assets/sims/mach-zehnder/glasfaserspule.webp` | 512 × 384 | Modulator, Üben | Spule mit Leitung |
+| `modulator` | `src/assets/sims/mach-zehnder/lichtmodulator.webp` | 512 × 384 | Modulator, Üben | Chip mit verzweigtem Leiter |
+| `schutz` | `src/assets/sims/mach-zehnder/laserschutzbrille.webp` | 512 × 384 | Aufbau (Laser), Schwacher Laser, Hindernis | Schutzbrille |
+| `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
+| `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
