@@ -105,8 +105,10 @@ export function drawGates(v: View, r: Rect, s: GateState): void {
   } else {
     if (tableFits) y += tableH + 8;
     if (bottom - y > 50) {
-      y += paragraph(v, v.tr('gCoin'), 10, y, bw - 4, { size: 13, weight: 700 });
-      if (!s.hidden) y += paragraph(v, coinLine(v, s), 10, y, bw - 4, { size: 13 }) + 6;
+      if (!s.hidden) {
+        y += paragraph(v, v.tr('gCoin'), 10, y, bw - 4, { size: 13, weight: 700 });
+        y += paragraph(v, coinLine(v, s), 10, y, bw - 4, { size: 13 }) + 6;
+      }
     }
     if (bottom - y > 34) y += paragraph(v, v.tr('gReverse'), 10, y, bw - 4, { size: 12.5, color: v.th.muted }) + 8;
   }

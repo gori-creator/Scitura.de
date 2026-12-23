@@ -521,3 +521,10 @@ describe.each(SIZES)('Zeichnen %s', (_name, w, h) => {
       }
   });
 });
+
+describe('Lehrplan', () => {
+  it('nur Sachsen LK 12 ordnet die Simulation zu', () => {
+    const text = readFileSync('src/curriculum/lehrplaene/sachsen-gymnasium-informatik.ts', 'utf8');
+    expect(text.match(/"quantenbit"/g)).toHaveLength(1);
+  });
+});

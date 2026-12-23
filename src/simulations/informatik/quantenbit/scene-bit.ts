@@ -114,5 +114,6 @@ export function drawBit(v: View, r: Rect, s: BitState): void {
     const h = paragraph(v, v.tr('bitLimit'), 10, y, bw - 4, { size: 12.5, color: v.th.muted });
     y += h + 8;
   }
-  photos(v, 8, y, bw, bottom, [{ key: 'schalter' as const, caption: 'pSwitch' }].filter(() => v.compact).concat([{ key: 'muenze', caption: 'pCoin' }, { key: 'kompass', caption: 'pCompass' }, { key: 'uhr', caption: 'pClock' }]), 150);
+  const list: Parameters<typeof photos>[5] = [{ key: 'muenze', caption: 'pCoin' }, { key: 'kompass', caption: 'pCompass' }, { key: 'uhr', caption: 'pClock' }];
+  photos(v, 8, y, bw, bottom, v.compact ? [{ key: 'schalter', caption: 'pSwitch' }, ...list] : list, 150);
 }

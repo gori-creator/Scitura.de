@@ -1,6 +1,6 @@
 /** Fotokacheln mit gezeichneter Ersatzgrafik: Solange ein Foto fehlt, steht die Zeichnung an seiner Stelle. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { measure, text, wrap, type View } from './common';
+import { text, wrap, type View } from './common';
 
 export const IMAGES = {
   muenze: 'muenze-kopf.webp',
@@ -76,17 +76,6 @@ export function photos(v: View, x: number, y: number, w: number, bottom: number,
   const start = x + (w - n * tw - (n - 1) * 8) / 2;
   items.forEach((p, i) => drawTile(v, { x: start + i * (tw + 8), y, w: tw, h }, p.key, p.caption && withCaption ? v.tr(p.caption) : ''));
   return h;
-}
-
-/** Foto mit Text daneben, wenn für eine Reihe kein Platz ist. */
-export function photoBeside(v: View, r: Rect, key: ImageKey, caption: string): void {
-  const pw = Math.min(r.w * 0.38, r.h * 1.3);
-  drawTile(v, { x: r.x, y: r.y, w: pw, h: r.h }, key);
-  const lines = wrap(v, v.tr(caption), r.w - pw - 8, 12);
-  const y = r.y + r.h / 2 - ((lines.length - 1) * 15) / 2 + 4;
-  lines.forEach((ln, k) => {
-    if (y + k * 15 < r.y + r.h && measure(v, ln, 12) <= r.w) text(v, ln, r.x + pw + 8, y + k * 15, { size: 12, color: v.th.muted });
-  });
 }
 
 /* ---------------- Ersatzgrafiken auf 160 × 120 ---------------- */

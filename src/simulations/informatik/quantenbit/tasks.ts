@@ -311,11 +311,11 @@ const BOB_STATES: { name: string; state: Pair }[] = [
   { name: PRODUCTS[2]!.name, state: PRODUCTS[2]!.state },
 ];
 const ACTION_TEXT: Record<AliceAction, Txt> = {
-  nothing: txt('nichts tut', 'does nothing'),
-  X: txt('ihr Qubit mit X bearbeitet', 'applies X to her qubit'),
-  Z: txt('ihr Qubit mit Z bearbeitet', 'applies Z to her qubit'),
-  H: txt('ihr Qubit mit H bearbeitet', 'applies H to her qubit'),
-  measure: txt('ihr Qubit misst (Ergebnis für Bob unbekannt)', 'measures her qubit (Bob does not know the result)'),
+  nothing: txt('tut nichts', 'does nothing'),
+  X: txt('wendet X auf ihr Qubit an', 'applies X to her qubit'),
+  Z: txt('wendet Z auf ihr Qubit an', 'applies Z to her qubit'),
+  H: txt('wendet H auf ihr Qubit an', 'applies H to her qubit'),
+  measure: txt('misst ihr Qubit (Bob kennt das Ergebnis nicht)', 'measures her qubit (Bob does not know the result)'),
 };
 
 function bobTask(rand: Rand, round: number): Body {

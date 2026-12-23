@@ -4,7 +4,7 @@ import { badColor, box, card, line, mainColor, okColor, paragraph, text, wrap, t
 import { circle, signedBars, wire } from './parts';
 import { BASIS } from './model';
 import type { Task, Verdict } from './tasks';
-import { drawTile } from './tiles';
+import { drawTile, photos, type ImageKey } from './tiles';
 
 export interface QuizState {
   n: number;
@@ -53,13 +53,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const fh = figureHeight(task, v.compact);
 
   if (wide) {
-    const sx = c.x + c.w - 12 - sideW;
-    let top = c.y + 40;
-    if (fh) {
-      figure(v, { x: sx, y: top, w: sideW, h: fh }, task);
-      top += fh + 12;
-    }
-    if (bottom - top > 90) drawTile(v, { x: sx, y: top, w: sideW, h: Math.min(230, bottom - top) }, task.photo);
+    if (fh) figure(v, { x: c.x + c.w - 12 - sideW, y: c.y + 40, w: sideW, h: fh }, task);
   } else if (fh) {
     figure(v, { x, y, w: full, h: fh }, task);
     y += fh + 8;
@@ -89,12 +83,31 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (showSolution(s)) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted }) + 4;
     else if (bad) y += paragraph(v, v.tr('qAgain'), x, y, w, { size: 13, color: v.th.muted }) + 4;
   }
-  // Schmal: Das Foto steht unten, wenn noch Platz ist
-  if (!wide && bottom - y > 80) {
+  // Fotos zum Thema: am Schreibtisch als Reihe unten (auch unter dem Bild rechts), am Handy eines
+  if (wide) {
+    const from = Math.max(y + 6, c.y + 40 + (fh ? fh + 12 : 0));
+    photos(v, x, from, full, bottom, [{ key: task.photo }, ...EXTRA[task.kind]!.map((key) => ({ key }))], 190);
+  } else if (bottom - y > 80) {
     const h = Math.min(180, bottom - y - 4);
     drawTile(v, { x, y: bottom - h, w: full, h }, task.photo);
   }
 }
+
+/** Weitere passende Fotos je Aufgabenart. */
+const EXTRA: ImageKey[][] = [
+  ['uhr', 'filter'],
+  ['zahl', 'brille'],
+  ['filter', 'wellen'],
+  ['brille', 'muenze'],
+  ['muenze', 'thermometer'],
+  ['laptop', 'quantenchip'],
+  ['wellen', 'chip'],
+  ['thermometer', 'muenze'],
+  ['schloss', 'brief'],
+  ['chip', 'quantenchip'],
+  ['laptop', 'kryostat'],
+  ['schloss', 'lupe'],
+];
 
 function drawOption(v: View, rr: Rect, lines: string[], label: string, i: number, s: QuizState, accent: string): void {
   const selected = s.answer.trim() === String(i + 1);

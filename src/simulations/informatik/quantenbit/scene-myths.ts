@@ -1,7 +1,7 @@
 /** Ansicht „Irrtümer“: sechs Behauptungen, jede mit einem gerechneten Gegenbeispiel. */
 import { type Rect } from '../../../sim-core';
 import { banner, chips, line, paragraph, pct, table, title, type Chip, type Tv, type View } from './common';
-import { ALICE, bobAfter, finalPair, finalState, fromAngle, probabilities, randomFor, repeatMeasure, sampleBits, coinProbability } from './model';
+import { ALICE, bobAfter, finalPair, finalState, fromAngle, probabilities, randomFor, sampleBits, coinProbability } from './model';
 import { bitBox, probabilityBar, signedBars } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -34,8 +34,6 @@ export function measureInBetween(): { without: number; with: number } {
   return { without, with: p0 * after(0) + p1 * after(1) };
 }
 
-/** Beispiel aus Behauptung 6 nachgestellt: wiederholte Messung desselben Qubits. */
-export const repeated = (): (0 | 1)[] => repeatMeasure(PLUS, SHOT_SEED, 4);
 
 export function mythMessage(v: Tv, s: MythState): string {
   const claim = v.tr(`claim${s.which}`);
