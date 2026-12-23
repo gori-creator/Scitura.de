@@ -45,7 +45,7 @@ export function shareView(net: string, rounds: number, jump: boolean, from: numb
     inflow: linkingTo(lists, s).map((k) => ({ from: k, part: (keep * shares[k - 1]!) / lists[k - 1]!.length })),
   };
 }
-export const percent = (v: Tv, x: number): string => `${v.fmt.num(x * 100, 1)} %`;
+export const percent = (v: Tv, x: number): string => `${v.fmt.num(x * 100, 1)}${v.lang === 'en' ? '' : ' '}%`;
 export function shareMessage(v: Tv, s: ShareState): Message {
   if (s.hidden) return { text: v.tr('lAsk'), tone: 'info' };
   if (!s.rounds) return { text: v.tr('lStart', { p: percent(v, 1 / PAGE_COUNT) }), tone: 'info' };
