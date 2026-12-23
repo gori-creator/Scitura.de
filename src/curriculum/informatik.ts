@@ -1541,7 +1541,21 @@ export const informatik: Subject = {
         ]),
         topic('quanteninformatik', L('Quanteninformatik', 'Quantum computing'), [
           // Nr. 79 in docs/INFORMATIK-PLAN.md
-          planned('quantenbit', L('Quantenbits (Einführung)', 'Qubits (introduction)'), [11, 13]),
+          {
+            id: 'quantenbit',
+            status: 'ready',
+            slug: L('quantenbits', 'qubits'),
+            title: L('Quantenbits (Einführung)', 'Qubits (introduction)'),
+            summary: L(
+              'Ein Qubit als Pfeil auf dem Kreis messen und mit den Gattern X, Z und H drehen, zwei Qubits verschränken und sehen, was Quantencomputer können und was nicht. Lernmodell mit reellen Zahlen (Entwurf). Mit Aufgaben.',
+              'Measure a qubit drawn as an arrow on a circle and turn it with the gates X, Z and H, entangle two qubits and see what quantum computers can and cannot do. Teaching model with real numbers (draft). With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Quantenbit', 'Qubit', 'Quantencomputer', 'Quanteninformatik', 'Superposition', 'Messung', 'Wahrscheinlichkeit', 'Amplitude', 'Hadamard', 'CNOT', 'Verschränkung', 'Interferenz', 'Grover'],
+              ['quantum bit', 'qubit', 'quantum computer', 'quantum computing', 'superposition', 'measurement', 'probability', 'amplitude', 'Hadamard', 'CNOT', 'entanglement', 'interference', 'Grover'],
+            ),
+          },
         ]),
       ],
     }),
