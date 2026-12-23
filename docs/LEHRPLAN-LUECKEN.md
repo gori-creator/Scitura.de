@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **108 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **102 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,31 +306,27 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (22)
+## Informatik (16)
 
 ### Baden-Württemberg · Gymnasium (0)
 
 Alle Lernbereiche haben eine Simulation.
 
-### Bayern · Gymnasium (1)
+### Bayern · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
+Alle Lernbereiche haben eine Simulation.
 
-### Berlin · Gymnasium (2)
-
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
-| 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
-
-### Brandenburg · Gymnasium (2)
+### Berlin · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
-| 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
+
+### Brandenburg · Gymnasium (1)
+
+| Stufe | Nr. | Lernbereich | Kurz |
+| --- | --- | --- | --- |
+| 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 
 ### Bremen · Gymnasium (3)
 
@@ -340,13 +336,11 @@ Alle Lernbereiche haben eine Simulation.
 | 7–9 | 4.1 | Informatik, Mensch und Gesellschaft › Anwendungsbereiche der Informatik | Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking. |
 | 7–9 | 4.3 | Informatik, Mensch und Gesellschaft › Wechselwirkung der Informationsverarbeitung mit der Gesellschaft | Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen. |
 
-### Hamburg · Gymnasium (4)
+### Hamburg · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | W1 | Hardwareprogrammierung / Mikrocontroller (Wahlpflicht) | Aufbau von Mikroprozessorboards, analoges und digitales Ein-/Ausgeben, Sensoren und Aktoren steuern; einfache bis komplexere Hardwareprojekte mit blockbasierter oder textueller Programmierung. |
 | 7–10 | W5 | Digitale Fertigung (Wahlpflicht) | Digitale Modelle erstellen und in Dateiformate überführen; optional 3D-Druck mit Slicing, Plotten und Lasern. |
-| 7–10 | W6 | Robotik (Wahlpflicht) | Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
 ### Hessen · Gymnasium (2)
@@ -374,11 +368,9 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 5/6 | IF5.1 | Informatik, Mensch und Gesellschaft › Informatiksysteme in der Lebens- und Arbeitswelt | Bedeutung und Auswirkungen des Einsatzes von Informatiksystemen an Beispielen. |
 
-### Rheinland-Pfalz · Gymnasium (1)
+### Rheinland-Pfalz · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
+Alle Lernbereiche haben eine Simulation.
 
 ### Saarland · Gymnasium (1)
 

@@ -57,3 +57,7 @@ Klassenstufen: 7–13 · Länder: BY Inf13 5; BW 9.P1; BE/BB 3.2, 3.9; HB 3.1, 3
 ## Grenzen
 
 Kein echtes Board und keine echte Bauanleitung: Vorwiderstände, Motortreiber, Entprellen, Messrauschen, Unterbrechungen (Interrupts) und die Trägheit des Heizkörpers fehlen. Der Vergleich ist eine Näherung mit erfundenen Daten.
+
+## Bilder
+
+16 Fotos aus anderen Simulationen übernommen, 12 neue und das Titelbild bestellt: Runde 70 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

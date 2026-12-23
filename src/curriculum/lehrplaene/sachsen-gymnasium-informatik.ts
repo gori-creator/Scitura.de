@@ -132,7 +132,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.W",
           title: L("Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik", "Elective areas: 3D computer graphics, time-based media, robotics"),
           summary: L("Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren.", "Spatial objects and 3D printing, audio and video with compression, robot systems with sensors and actuators."),
-          simulations: ["lauflaengencodierung", "abtasten"],
+          simulations: ["lauflaengencodierung", "abtasten", "mikrocontroller"],
         },
       ],
     },
@@ -188,7 +188,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK8",
           title: L("Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.)", "Basic course LA 8A/8B/8C (one to choose): artificial intelligence, software development, process automation (8 lessons each)"),
           summary: L("KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung.", "Basics of AI with machine learning (including linear regression) and social effects, approaches to software development (model-view-controller), process automation."),
-          simulations: ["lineare-regression"],
+          simulations: ["lineare-regression", "mikrocontroller"],
         },
         {
           code: "LK1",
@@ -229,7 +229,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK7",
           title: L("Leistungskurs LB 7: Rechnernetze (20 Ustd.)", "Advanced course LA 7: computer networks (20 lessons)"),
           summary: L("Aufbau von Rechnernetzen, Simulation, Sicherheit, vernetzte Einplatinenrechner.", "Structure of computer networks, simulation, security, networked single-board computers."),
-          simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["routing", "netzwerk-adressen", "schichtenmodell", "mikrocontroller"],
         },
         {
           code: "LK8",
