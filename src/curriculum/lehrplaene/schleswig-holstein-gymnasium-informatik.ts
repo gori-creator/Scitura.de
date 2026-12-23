@@ -37,7 +37,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
-          simulations: ["pixelgrafik", "objekte-klassen"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik"],
         },
         {
           code: "I1",
@@ -110,7 +110,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK2",
           title: L("Betriebs- und Kommunikationssysteme: Betriebssysteme", "Operating and communication systems: operating systems"),
           summary: L("Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked).", "Tasks of an operating system (file, memory, process, user and rights management), authentication, file system (FAT, hierarchy, links), access rights, processes and their states (ready, running, blocked)."),
-          simulations: ["scheduling"],
+          simulations: ["synchronisation", "scheduling"],
         },
         {
           code: "BK3",
@@ -128,7 +128,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD2",
           title: L("Algorithmen und Datenstrukturen: Algorithmen entwerfen und implementieren", "Algorithms and data structures: designing and implementing algorithms"),
           summary: L("Pseudocode, Kontrollstrukturen, Felder, Modularisierung, Rekursion und Überführen iterativer in rekursive Algorithmen, zufallsgesteuerte Lösungen, Strategien Greedy und Teile-und-herrsche, Nebenläufigkeit und Semaphoren, einfache künstliche neuronale Netze (Multi-Layer-Perzeptron, Training und Validierung), überwachtes, unüberwachtes und verstärkendes Lernen.", "Pseudocode, control structures, arrays, modularisation, recursion and converting iterative to recursive algorithms, randomised solutions, strategies greedy and divide and conquer, concurrency and semaphores, simple artificial neural networks (multi-layer perceptron, training and validation), supervised, unsupervised and reinforcement learning."),
-          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion", "merge-sort", "quicksort", "k-means", "klassifikation"],
+          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion", "merge-sort", "quicksort", "k-means", "klassifikation", "synchronisation"],
         },
         {
           code: "AD3",

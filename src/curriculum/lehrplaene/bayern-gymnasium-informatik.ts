@@ -24,7 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
-          simulations: ["pixelgrafik", "objekte-klassen"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik"],
         },
         {
           code: "NT6 2.2",
@@ -201,7 +201,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 5",
           title: L("Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.)", "Operating systems, processes and concurrency (basic level: concurrent processes) (approx. 23 h)"),
           summary: L("Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.).", "Tasks and structure of operating systems, scheduling strategies (advanced only), resource allocation graph, threads, synchronisation with monitor (advanced also semaphore); basic level only concurrent processes (about 9 h)."),
-          simulations: ["scheduling"],
+          simulations: ["synchronisation", "scheduling"],
         },
         {
           code: "Inf12 6",
