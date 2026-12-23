@@ -39,7 +39,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `strahlenschutz` | Strahlenschutz | Physik | 8–13 | läuft (Sitzung A) | `ausbau/strahlenschutz` |
 | `drehimpuls` | Drehimpuls und Trägheitsmoment | Physik | 10–13 | läuft (Sitzung A) | `ausbau/drehimpuls` |
 | `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | offen |  |
-| `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | offen |  |
+| `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/doppelpendel` |
 | `roentgen` | Röntgenstrahlung | Physik | 11–13 | offen |  |
 | `minkowski` | Minkowski-Diagramm | Physik | 11–13 | offen |  |
 
