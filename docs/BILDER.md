@@ -5935,3 +5935,29 @@ Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neu
 | Sprachmodell | `magnete` | `src/assets/sims/sprachmodell/magnetbuchstaben.webp` | 512 × 384 | transparent | Magnetbuchstaben; neu, Runde 126 |
 | Sprachmodell | `tastatur` | `src/assets/sims/sprachmodell/handytastatur.webp` | 512 × 384 | transparent | Handy mit Wortvorschlägen; neu, Runde 126 |
 | Sprachmodell | `wortkarten` | `src/assets/sims/sprachmodell/wortkarten.webp` | 512 × 384 | transparent | Wortkarten; neu, Runde 126 |
+
+### Moderne Blockchiffren (blockchiffre)
+
+Steckbrief: `docs/informatik/steckbriefe/blockchiffre.md`. Ablage `src/assets/sims/blockchiffre/`. 14 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 131 Nr. 1–5); Titelbild Runde 131 Nr. 6, bis dahin `thumb.svg`. Bitfelder, Tabellen, Diagramme und Pixelbilder sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 131.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `karten` | `src/assets/sims/blockchiffre/kartenfaecher.webp` (aus `kellerautomat/spielkarten-faecher.webp`) | wie dort | Eine Runde, Verwirrung, Üben | vier gezeichnete Karten |
+| `stempel` | `src/assets/sims/blockchiffre/stempel.webp` (aus `hashwert-signatur/stempel.webp`) | wie dort | Eine Runde, Verwirrung, Üben | gezeichneter Stempel |
+| `zahlenschloss` | `src/assets/sims/blockchiffre/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Schlüssellänge, Irrtum 3, Üben | gezeichnetes Zahlenschloss |
+| `laptop` | `src/assets/sims/blockchiffre/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Schlüssellänge | gezeichneter Laptop |
+| `puzzle` | `src/assets/sims/blockchiffre/puzzle.webp` (aus `datenspuren/puzzle.webp`) | wie dort | Betriebsart, Irrtum 4, Üben | vier gezeichnete Puzzleteile |
+| `schluessel` | `src/assets/sims/blockchiffre/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie dort | Eine Runde, Irrtum 1, Üben | zwei gezeichnete Schlüssel |
+| `siegel` | `src/assets/sims/blockchiffre/siegel.webp` (aus `hashwert-signatur/siegelstempel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichnetes Siegel mit Haken |
+| `brief` | `src/assets/sims/blockchiffre/brief-siegel.webp` (aus `rsa/brief-siegel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichneter Brief mit Siegel |
+| `lupe` | `src/assets/sims/blockchiffre/lupe.webp` (aus `rsa/lupe.webp`) | wie dort | Irrtum 4 und 5, Üben | gezeichnete Lupe |
+| `uhr` | `src/assets/sims/blockchiffre/stoppuhr.webp` (aus `passwoerter/stoppuhr.webp`) | wie dort | Schlüssellänge, Üben | gezeichnete Stoppuhr |
+| `wuerfel` | `src/assets/sims/blockchiffre/spielwuerfel.webp` (aus `one-time-pad/spielwuerfel.webp`) | wie dort | Irrtum 5 | zwei gezeichnete Würfel |
+| `bausteine` | `src/assets/sims/blockchiffre/bausteine.webp` (aus `kellerautomat/bausteine.webp`) | wie dort | Verwirrung, Üben | drei gezeichnete Bausteine |
+| `chip` | `src/assets/sims/blockchiffre/chipkarte.webp` (aus `passwoerter/chipkarte.webp`) | wie dort | Üben | gezeichnete Chipkarte |
+| `kiste` | `src/assets/sims/blockchiffre/kiste-mit-schloss.webp` (aus `rsa/kiste-mit-schloss.webp`) | wie dort | Irrtum 1, Üben | gezeichnete Kiste |
+| `mixer` | `src/assets/sims/blockchiffre/mixer.webp` | 512 × 384 | Eine Runde, Lawineneffekt, Irrtum 2 | gezeichneter Mixer |
+| `teig` | `src/assets/sims/blockchiffre/teig-kneten.webp` | 512 × 384 | Lawineneffekt, Irrtum 2 | gezeichneter Teigklumpen auf einem Brett |
+| `tresor` | `src/assets/sims/blockchiffre/tresor.webp` | 512 × 384 | Schlüssellänge, Irrtum 3, Üben | gezeichneter Tresor |
+| `stick` | `src/assets/sims/blockchiffre/usb-stick.webp` | 512 × 384 | Schlüssellänge | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/blockchiffre/festplatte.webp` | 512 × 384 | Schlüssellänge | gezeichnete Festplatte |

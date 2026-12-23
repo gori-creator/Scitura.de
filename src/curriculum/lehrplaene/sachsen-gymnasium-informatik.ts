@@ -233,7 +233,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK8",
           title: L("Leistungskurs LB 8: Informationssicherheit (20 Ustd.)", "Advanced course LA 8: information security (20 lessons)"),
           summary: L("Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.", "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."),
-          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad"],
+          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad", "blockchiffre"],
         },
         {
           code: "LK9",

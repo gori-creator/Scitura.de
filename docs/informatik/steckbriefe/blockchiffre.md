@@ -48,10 +48,10 @@ Grundniveau (Arten 1–6): XOR, Ersetzen, Vertauschen, unterschiedliche Bits zä
 
 ## Prüfwerte
 
-- XOR: 4869 ⊕ 3A94 = 72FD.
-- Ersetzen: 72FD → S(7) S(2) S(F) S(D) = AE1B.
-- Vertauschen: AE1B = 1010 1110 0001 1011 → Spalten: 1101 0100 1110 0101 = D4E5.
-- K = 3A94, 4 Runden: „Hi“ (4869) → 24D3.
+- XOR: 4869 ⊕ CDD6 = 85BF.
+- Ersetzen: 85BF → S(8) S(5) S(B) S(F) = 5071.
+- Vertauschen: 5071 = 0101 0000 0111 0001 → Spalten: 0000 1010 0010 1011 = 0A2B.
+- K = CDD6, 4 Runden: „Hi“ (4869) → 30B9.
 - Schlüssel bei 16 Bit: 65 536; bei 10⁹ Versuchen je Sekunde im Mittel etwa 33 µs.
 
 ## Modellgrenzen

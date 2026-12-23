@@ -1,5 +1,47 @@
 # Bilder-Wunschliste
 
+## Runde 131 · Informatik: Bilder für `blockchiffre` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r131-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bitfelder, Tabellen, Diagramme und Pixelbilder zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Mischen, Ersetzen und Aufbewahren. Vierzehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/blockchiffre.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mixer.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 2 | `teig-kneten.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 3 | `tresor.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 4 | `usb-stick.webp` | 512 × 384 | transparent | blockchiffre | mittel | offen |
+| 5 | `festplatte.webp` | 512 × 384 | transparent | blockchiffre | mittel | offen |
+
+**1. `mixer.webp`** – Eine Runde, Lawineneffekt, Irrtum 2.
+
+> A kitchen stand blender with a glass jug holding colourful fruit pieces, lid closed, not running
+
+**2. `teig-kneten.webp`** – Lawineneffekt, Irrtum 2.
+
+> A ball of bread dough half folded over on a floured wooden board, a plain wooden rolling pin beside it
+
+**3. `tresor.webp`** – Schlüssellänge, Irrtum 3, Üben.
+
+> A small grey steel home safe with a round dial and handle, door closed, seen at a slight angle
+
+**4. `usb-stick.webp`** – Schlüssellänge.
+
+> A plain metal USB flash drive without any marking, cap removed, lying flat
+
+**5. `festplatte.webp`** – Schlüssellänge.
+
+> An opened computer hard disk drive showing the shiny platter and the read arm, no labels
+
+**6. Titelbild `blockchiffre`** (Regeln `docs/VORSCHAUBILDER.md`, Ablage `incoming/vorschau/`), Motiv:
+
+> a small square grid of dark and light wooden tiles next to a brass padlock, a few tiles slightly lifted as if being shuffled
+
 ## Runde 128 · Informatik: Bilder für `scheduling` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r128-<lauf>`.
