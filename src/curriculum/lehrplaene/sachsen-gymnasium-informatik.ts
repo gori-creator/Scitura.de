@@ -84,7 +84,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Lernbereich 1: Informationen und Daten (12 Ustd.)", "Learning area 1: information and data (12 lessons)"),
           summary: L("Datenbanksystem aus Datenbasis und Verwaltungssystem, Datenmodell, Realisierung und Operationen auf Datenbanken (Abfragen, Aggregatfunktionen, Verbünde), Big Data.", "Database system of data store and management system, data model, implementation and operations on databases (queries, aggregate functions, joins), big data."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "datenbank-tabellen"],
         },
         {
           code: "9.2",

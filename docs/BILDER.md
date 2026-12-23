@@ -5858,6 +5858,36 @@ Steckbrief: `docs/informatik/steckbriefe/tabellenkalkulation.md`. Ablage `src/as
 | `messbecher` | `src/assets/sims/tabellenkalkulation/messbecher.webp` | 384 × 384 | Datenfluss; Üben | gezeichneter Messbecher |
 | `einkaufswagen` | `src/assets/sims/tabellenkalkulation/einkaufswagen.webp` | 384 × 384 | Datenfluss; Üben | gezeichneter Einkaufswagen |
 
+### Tabellen, Datensätze und Schlüssel (datenbank-tabellen)
+
+Steckbrief: `docs/informatik/steckbriefe/datenbank-tabellen.md`. Ablage `src/assets/sims/datenbank-tabellen/`. 13 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 67 Nr. 1–10); Titelbild Runde 67 Nr. 11, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 67.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `karteikasten` | `src/assets/sims/datenbank-tabellen/karteikasten.webp` (aus `er-modell/karteikasten.webp`) | 384 × 384 | Karte und Tabelle; Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/datenbank-tabellen/buecherregal.webp` (aus `er-modell/buecherregal.webp`) | 384 × 384 | Suchen; Sortieren; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/datenbank-tabellen/lupe.webp` (aus `er-modell/lupe.webp`) | 384 × 384 | Suchen; Üben | gezeichnetes Motiv |
+| `sieb` | `src/assets/sims/datenbank-tabellen/sieb-kies.webp` (aus `quicksort/sieb-kies.webp`) | 384 × 384 | Suchen; Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/datenbank-tabellen/schubladen.webp` (aus `er-modell/schubladen.webp`) | 384 × 384 | Doppelte Daten; Üben | gezeichnetes Motiv |
+| `schluesselbund` | `src/assets/sims/datenbank-tabellen/schluesselbund.webp` (aus `er-modell/schluesselbund.webp`) | 384 × 384 | Schlüssel; Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/datenbank-tabellen/ausweis.webp` (aus `er-modell/ausweis.webp`) | 384 × 384 | Schlüssel; Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/datenbank-tabellen/klemmbrett.webp` (aus `er-modell/klemmbrett.webp`) | 384 × 384 | Karte und Tabelle; Doppelte Daten; Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/datenbank-tabellen/notizblock.webp` (aus `normalisierung/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `hund` | `src/assets/sims/datenbank-tabellen/hund.webp` (aus `objekte-klassen/hund.webp`) | 384 × 384 | Karte und Tabelle; Sortieren | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/datenbank-tabellen/katze.webp` (aus `objekte-klassen/katze.webp`) | 384 × 384 | Suchen; Sortieren | gezeichnetes Motiv |
+| `fahrrad` | `src/assets/sims/datenbank-tabellen/fahrrad.webp` (aus `objekte-klassen/fahrrad.webp`) | 384 × 384 | Karte und Tabelle; Sortieren; Üben | gezeichnetes Motiv |
+| `briefkasten` | `src/assets/sims/datenbank-tabellen/briefkasten.webp` (aus `rsa/briefkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `bibliotheksbuch` | `src/assets/sims/datenbank-tabellen/bibliotheksbuecher.webp` | 384 × 384 | Karte und Tabelle; Doppelte Daten; Üben | gezeichneter Bücherstapel |
+| `fahrradstaender` | `src/assets/sims/datenbank-tabellen/fahrradstaender.webp` | 384 × 384 | Suchen; Üben | gezeichneter Fahrradständer |
+| `buntstifte` | `src/assets/sims/datenbank-tabellen/buntstifte.webp` | 384 × 384 | Sortieren; Üben | gezeichnete Buntstifte |
+| `namensschild` | `src/assets/sims/datenbank-tabellen/namensschild.webp` | 384 × 384 | Schlüssel; Doppelte Daten; Üben | gezeichnetes Namensschild |
+| `umzugswagen` | `src/assets/sims/datenbank-tabellen/umzugswagen.webp` | 384 × 384 | Doppelte Daten; Üben | gezeichneter Umzugswagen |
+| `kaninchen` | `src/assets/sims/datenbank-tabellen/kaninchen.webp` | 384 × 384 | Üben | gezeichnetes Kaninchen |
+| `hamster` | `src/assets/sims/datenbank-tabellen/hamster.webp` | 384 × 384 | Üben | gezeichneter Hamster |
+| `tierkorb` | `src/assets/sims/datenbank-tabellen/tierkorb.webp` | 384 × 384 | Üben | gezeichneter Tierkorb |
+| `stempel` | `src/assets/sims/datenbank-tabellen/stempel.webp` | 384 × 384 | Üben | gezeichneter Stempel |
+| `kleiderhaken` | `src/assets/sims/datenbank-tabellen/kleiderhaken.webp` | 384 × 384 | Üben | gezeichnete Garderobe |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

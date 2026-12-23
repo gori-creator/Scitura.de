@@ -43,7 +43,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M4",
           title: L("Datenbanken und Datenschutz, Teil 1", "Databases and data protection, part 1"),
           summary: L("Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen.", "Compulsory module (data literacy): data protection as protection of freedom with its basic principles, rights of data subjects; simple queries and changes on a given database and reflection on the social consequences."),
-          simulations: ["sql-abfragen", "datenspuren"],
+          simulations: ["sql-abfragen", "datenspuren", "datenbank-tabellen"],
         },
         {
           code: "M5",

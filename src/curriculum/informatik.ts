@@ -1019,7 +1019,21 @@ export const informatik: Subject = {
         ]),
         topic('datenbank-grundlagen', L('Datenbank-Grundlagen', 'Database basics'), [
           // Nr. 52 in docs/INFORMATIK-PLAN.md
-          planned('datenbank-tabellen', L('Tabellen, Datensätze und Schlüssel', 'Tables, records and keys'), [7, 10]),
+          {
+            id: 'datenbank-tabellen',
+            status: 'ready',
+            slug: L('tabellen-datensaetze-schluessel', 'tables-records-keys'),
+            title: L('Tabellen, Datensätze und Schlüssel', 'Tables, records and keys'),
+            summary: L(
+              'Finde eine Karteikarte in der Tabelle wieder und lerne Attribut, Datensatz und Attributwert kennen. Suche mit UND und ODER, sortiere nach Zahlen und Texten, wähle einen Primärschlüssel und sieh, wie doppelte Daten zu Widersprüchen führen. Mit Aufgaben auf zwei Niveaus.',
+              'Find an index card again in the table and get to know attribute, record and attribute value. Search with AND and OR, sort by numbers and texts, choose a primary key and see how double data leads to contradictions. With tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Datenbank', 'Tabelle', 'Datensatz', 'Attribut', 'Attributwert', 'Datentyp', 'Karteikarte', 'suchen', 'filtern', 'sortieren', 'UND', 'ODER', 'Primärschlüssel', 'Fremdschlüssel', 'Redundanz', 'Widerspruch'],
+              ['database', 'table', 'record', 'attribute', 'attribute value', 'data type', 'index card', 'search', 'filter', 'sort', 'AND', 'OR', 'primary key', 'foreign key', 'redundancy', 'contradiction'],
+            ),
+          },
         ]),
         topic('sql', L('SQL-Abfragen', 'SQL queries'), [
           // Nr. 13 in docs/INFORMATIK-PLAN.md
