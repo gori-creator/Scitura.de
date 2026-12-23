@@ -110,6 +110,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK2",
           title: L("Betriebs- und Kommunikationssysteme: Betriebssysteme", "Operating and communication systems: operating systems"),
           summary: L("Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked).", "Tasks of an operating system (file, memory, process, user and rights management), authentication, file system (FAT, hierarchy, links), access rights, processes and their states (ready, running, blocked)."),
+          simulations: ["scheduling"],
         },
         {
           code: "BK3",
