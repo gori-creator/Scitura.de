@@ -5466,3 +5466,24 @@ Steckbrief: `docs/informatik/steckbriefe/aussagenlogik.md`. Ablage `src/assets/s
 Datei `src/assets/og/lehrkraefte.jpg`, 1200 × 630, deckend.
 
 > Clean schematic illustration for a school science website in the style of a high-quality modern textbook figure, a calm classroom front seen straight on: a large projection screen on the wall showing a simple swinging pendulum and a smooth curve, a teacher's desk with a closed laptop below it, and beside it a tablet on a small stand showing the same pendulum, no people, drawn as a crisp flat vector illustration with a few meaningful details (not a bare diagram), clear navy outlines (#1e3a6e) of even, medium line weight that stay readable when the image is shown as a small thumbnail, flat fills in pale blue tints (#e5edff and #cfdcf7) and white, one or two accent colours used sparingly (cobalt blue #2c5fd6 plus at most one of raspberry #cc3f76, emerald #0f6544 or amber #b8600c), soft flat shadows only, very pale blue background (#f2f6fd) with a faint fine engineering grid, generous calm margin on all sides, orthographic view, accurate geometry and physically correct proportions, calm, precise and understated, wide 1.91:1 landscape banner, the scene fills about 70 % of the image height, no text, no letters, no numbers, no labels, no logos, no watermark, no glow, no lens flare, no sparkles, no neon, no bokeh, no dark background, no 3D render look, no photorealism
+
+### RSA am kleinen Beispiel (rsa)
+
+Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 118 Nr. 1–5); Titelbild Runde 118 Nr. 6, bis dahin `thumb.svg`. Zahlen, Tabellen, Schlüssel, Schlösser und Namensschilder sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 118.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `schloesser` | `src/assets/sims/rsa/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | wie dort | Ver- und Entschlüsseln, Irrtum 1, Üben | drei offene Vorhängeschlösser |
+| `paket` | `src/assets/sims/rsa/kiste-mit-schloss.webp` (aus `asymmetrische-verschluesselung/kiste-mit-schloss.webp`) | wie dort | Ver- und Entschlüsseln, Text, Irrtum 6, Üben | Kiste mit Schloss |
+| `briefkasten` | `src/assets/sims/rsa/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Ver- und Entschlüsseln, Irrtum 1 und 3 | Briefkasten mit Brief |
+| `bund` | `src/assets/sims/rsa/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Schlüssel erzeugen, Üben | Schlüsselbund |
+| `siegel` | `src/assets/sims/rsa/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Signieren, Üben | Siegel und Stempel |
+| `zahnraeder` | `src/assets/sims/rsa/zahnraeder.webp` (aus `pseudocode-werkstatt/zahnraeder.webp`) | wie dort | Schlüssel erzeugen, Potenzieren, Irrtum 2, Üben | zwei Zahnräder |
+| `zahlenschloss` | `src/assets/sims/rsa/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Potenzieren, Irrtum 4, Üben | Zahlenschloss |
+| `brief` | `src/assets/sims/rsa/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie dort | Text, Signieren, Üben | Brief mit Siegel |
+| `lupe` | `src/assets/sims/rsa/lupe.webp` (aus `haeufigkeitsanalyse/lupe.webp`) | wie dort | Eve in der Leitung, Üben | Lupe über „p · q“ |
+| `rechner` | `src/assets/sims/rsa/taschenrechner.webp` | 512 × 384 | Potenzieren, Irrtum 4, Üben | Taschenrechner |
+| `tresor` | `src/assets/sims/rsa/tresor.webp` | 512 × 384 | Angriff, Irrtum 3 | kleiner Tresor |
+| `fueller` | `src/assets/sims/rsa/fueller-urkunde.webp` | 512 × 384 | Signieren | Füller auf Schriftstück |
+| `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
+| `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |

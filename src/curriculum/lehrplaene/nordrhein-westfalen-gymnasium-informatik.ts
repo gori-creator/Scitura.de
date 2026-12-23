@@ -204,7 +204,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Qualifikationsphase: Daten und ihre Strukturierung", "Qualification phase: data and their structuring"),
           summary: L("Objektorientierte Entwürfe (Vererbung, Polymorphie, abstrakte Klassen; im Leistungskurs auch Schnittstellen), ein- und mehrdimensionale Felder, Stapel, Schlange, Liste, Baum (Leistungskurs auch Graphen), symmetrische und asymmetrische Verschlüsselung, relationale Datenbanken (ER-Modell, Schema, Schlüssel, 1. bis 3. Normalform).", "Object-oriented designs (inheritance, polymorphism, abstract classes; in the advanced course also interfaces), one- and multi-dimensional arrays, stack, queue, list, tree (advanced course also graphs), symmetric and asymmetric encryption, relational databases (ER model, schema, keys, first to third normal form)."),
-          simulations: ["asymmetrische-verschluesselung", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen", "er-modell", "normalisierung"],
+          simulations: ["asymmetrische-verschluesselung", "listen", "stapel-schlange", "binaerbaum", "graphen", "objekte-klassen", "er-modell", "normalisierung", "rsa"],
         },
         {
           code: "Q2",

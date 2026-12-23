@@ -1,6 +1,6 @@
 # RSA am kleinen Beispiel (rsa) – Standard
 
-Klassenstufen: 11–13 (BW Klasse 10 als Ausblick) · Länder: BW 10.M1; HH S2.2; HE E.5; NW Q1; RP LF3; SL H6, H7; SN LK8 (aus `docs/INFORMATIK-PLAN.md` Nr. 63) · Niveau: GK / LK
+Klassenstufen: 11–13 · Länder: HH S2.2; HE E.5; NW Q1; RP LF3; SL H6, H7; SN LK8 (aus `docs/INFORMATIK-PLAN.md` Nr. 63; dort auch BW 10.M1, wegen Klassenstufe 10 nicht zugeordnet) · Niveau: GK / LK
 
 ## Lernziele
 

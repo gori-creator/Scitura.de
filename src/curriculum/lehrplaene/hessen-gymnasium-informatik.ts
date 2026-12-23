@@ -139,7 +139,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische Verfahren (Substitution, Transposition), Bewertung der Sicherheit, Modellierung und Implementierung eines Verfahrens, Schlüsseltausch nach Diffie-Hellman, Grundlagen von RSA und digitaler Signatur (nicht verbindlich).", "Symmetric methods (substitution, transposition), assessing security, modelling and implementing a method, Diffie-Hellman key exchange, basics of RSA and digital signatures (not mandatory)."),
-          simulations: ["caesar", "haeufigkeitsanalyse", "transposition"],
+          simulations: ["caesar", "haeufigkeitsanalyse", "transposition", "rsa"],
         },
       ],
     },

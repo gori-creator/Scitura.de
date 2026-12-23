@@ -1,5 +1,49 @@
 # Bilder-Wunschliste
 
+## Runde 118 · Informatik: Bilder für `rsa` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r118-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zahlen, Tabellen, Schlösser und Namensschilder zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Neun weitere Fotos sind schon da und aus `asymmetrische-verschluesselung`, `pseudocode-werkstatt`, `caesar` und `haeufigkeitsanalyse` übernommen. Steckbrief: `docs/informatik/steckbriefe/rsa.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `taschenrechner.webp` | 512 × 384 | transparent | rsa | hoch | offen |
+| 2 | `tresor.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+| 3 | `fueller-urkunde.webp` | 512 × 384 | transparent | rsa | hoch | offen |
+| 4 | `serverschrank.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+| 5 | `kryostat.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Potenzieren; Üben (Art 2, 7) | ca. 220 × 170 / ca. 170 × 140 | Taschenrechner |
+| 2 | Angriff; Irrtum 3 | ca. 220 × 170 / ca. 170 × 140 | Tresor |
+| 3 | Signieren | ca. 220 × 170 / ca. 170 × 140 | Füller und Schriftstück |
+| 4 | Angriff; Irrtum 5; Üben (Art 10) | ca. 220 × 170 / ca. 170 × 140 | Serverschrank |
+| 5 | Angriff (Einordnung) | ca. 220 × 170 / ca. 170 × 140 | Kryostat-Kaskade |
+
+### Prompts
+
+1. > A simple scientific pocket calculator with a blank display and blank keys, lying flat, seen from above at a slight angle
+2. > A small grey steel safe with a round combination dial and a lever handle, door closed, seen from the front at a slight angle
+3. > A dark blue fountain pen lying on a cream sheet of paper with one blue ink flourish, seen from above at a slight angle
+4. > A compact black server rack with several server units and small green status lights, seen at a slight angle
+5. > A quantum computer cryostat: stacked golden metal discs connected by many thin gold wires, hanging structure, no people
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/rsa.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `rsa` | an open blue padlock and a golden key lying next to two interlocking gear wheels on a table, a few small blank number tiles around them | offen |
+
 ## Runde 114 · Informatik: Bilder für `haeufigkeitsanalyse` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r114-<lauf>`.
