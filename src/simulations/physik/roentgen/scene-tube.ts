@@ -42,8 +42,8 @@ export function tubeRows(t: Pick<Tv, 'lang' | 'fmt'>, s: TubeState): string[][] 
     [say(t, 'klassisch gerechnet', 'classical result'), hide(`${t.fmt.fixed(betaClassic(s.U), 3)} c`)],
     [say(t, 'Elektronen je Sekunde', 'Electrons per second'), power10(t, b.electrons)],
     [say(t, 'Leistung P = U·I', 'Power P = U·I'), `${t.fmt.num(b.input, 0)} W`],
-    [say(t, 'Röntgenstrahlung ≈', 'X-radiation ≈'), hide(`${t.fmt.fixed(b.xray, 2)} W`)],
-    [say(t, 'Wärme in der Anode ≈', 'Heat in the anode ≈'), hide(`${t.fmt.fixed(b.heat, 2)} W`)],
+    [say(t, 'Röntgenstrahlung ≈', 'X-radiation ≈'), hide(`${t.fmt.fixed(b.xray, 1)} W`)],
+    [say(t, 'Wärme in der Anode ≈', 'Heat in the anode ≈'), hide(`${t.fmt.fixed(b.heat, 1)} W`)],
   ];
 }
 

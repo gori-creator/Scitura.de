@@ -40,7 +40,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `drehimpuls` | Drehimpuls und Trägheitsmoment | Physik | 10–13 | läuft (Sitzung A) | `ausbau/drehimpuls` |
 | `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | läuft (Sitzung A) | `ausbau/mach-zehnder` |
 | `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | läuft (Sitzung A) | `ausbau/doppelpendel` |
-| `roentgen` | Röntgenstrahlung | Physik | 11–13 | offen |  |
+| `roentgen` | Röntgenstrahlung | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/roentgen` |
 | `minkowski` | Minkowski-Diagramm | Physik | 11–13 | offen |  |
 
 ## Kann warten

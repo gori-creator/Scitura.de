@@ -149,7 +149,7 @@ export default defineSimulation({
       if (m === 'roehre') {
         const s = tube();
         const b = powerBalance(s.U, s.I, s.anode.Z);
-        return `P = ${fmt.num(b.input, 0)} W; ${lang === 'de' ? 'Wärme' : 'heat'} ≈ ${fmt.fixed(b.heat, 2)} W; η ≈ ${fmt.num(b.eta * 100, 2)} %`;
+        return `P = ${fmt.num(b.input, 0)} W; ${lang === 'de' ? 'Wärme' : 'heat'} ≈ ${fmt.fixed(b.heat, 1)} W; η ≈ ${fmt.num(b.eta * 100, 2)} %`;
       }
       if (m === 'spektrum') return `λ_min = ${fmt.num(lambdaMin(spectrum().U), 2)} pm`;
       if (m === 'moseley') {
