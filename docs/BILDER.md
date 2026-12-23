@@ -6223,7 +6223,7 @@ Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`. Ablage `src/a
 | `karopapier` | `src/assets/sims/zellulaere-automaten/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
 | `mosaik` | `src/assets/sims/zellulaere-automaten/mosaik.webp` (aus `vektorgrafik/mosaik.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `puzzle` | `src/assets/sims/zellulaere-automaten/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
-| `auto` | `src/assets/sims/zellulaere-automaten/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `auto` | `src/assets/sims/zellulaere-automaten/auto.webp` (aus `kreisbewegung/auto-oben.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `kegelschnecke` | `src/assets/sims/zellulaere-automaten/kegelschnecke.webp` | 384 × 384 | Eine Reihe; Üben | gezeichnetes Schneckenhaus mit Dreiecken |
 | `gobrett` | `src/assets/sims/zellulaere-automaten/gobrett.webp` | 384 × 384 | Lebensspiel; Üben | gezeichnetes Brett mit fünf Steinen |
 | `stau` | `src/assets/sims/zellulaere-automaten/stau.webp` | 384 × 384 | Stau; Üben | gezeichnete Autoreihen |
