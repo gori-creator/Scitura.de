@@ -138,7 +138,7 @@ export const STRINGS = {
     color1: 'Green',
     color2: 'Blue',
     colorS0: 'Red',
-    colorS1: 'Grn',
+    colorS1: 'Green',
     colorS2: 'Blue',
     tTitle: 'Message in a letter',
     tAsk: 'There is a word in this letter. Find the rule, then reveal.',

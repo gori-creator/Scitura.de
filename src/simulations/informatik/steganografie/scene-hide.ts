@@ -85,7 +85,7 @@ function drawPixel(v: View, r: Rect, s: HideState): number {
   for (let c = 0; c < 3; c++) {
     const [p, q] = [s.before[at + c]!, s.after[at + c]!];
     const y = top + c * rowH;
-    text(v, v.tr(`${wide ? 'color' : 'colorS'}${c}`), r.x, y + size / 2 + 1, { size: 13, weight: 700, base: 'middle' });
+    text(v, v.tr(`${wide ? 'color' : 'colorS'}${c}`), r.x, y + size / 2 + 1, { size: wide ? 13 : 12, weight: 700, base: 'middle' });
     const bw = drawByte(v, x1, y, size, p, s.k);
     text(v, String(p), x1 + bw + 6, y + size / 2 + 1, { size: 14, base: 'middle' });
     const y2 = wide ? y : y + size + 4;
