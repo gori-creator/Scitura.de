@@ -4673,6 +4673,23 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
 
+### XOR und One-Time-Pad (one-time-pad)
+
+Steckbrief: `docs/informatik/steckbriefe/one-time-pad.md`. Ablage `src/assets/sims/one-time-pad/`. Sieben Fotos sind aus anderen Simulationen übernommen (Kopien). Vier neue (Runde 116 Nr. 1–4) sind offen; dort steht die Ersatzgrafik. Bits, Pixelbilder, Lampe, Schalter und Texte sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 116.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `schalter` | `src/assets/sims/one-time-pad/lichtschalter.webp` | 384 × 384 | XOR (Wechselschaltung); Schlüssel wiederverwendet; Üben | Lichtschalter (aus `binaerzahlen`) |
+| `wuerfel` | `src/assets/sims/one-time-pad/spielwuerfel.webp` | 435 × 483 | One-Time-Pad (Zufall); Üben | zwei Würfel (aus `halteproblem`) |
+| `muenze` | `src/assets/sims/one-time-pad/muenze-kopf.webp` | 480 × 480 | Caesar-Vergleich; Bild verschlüsseln; Üben | Münze (aus `gesetz-grosse-zahlen`) |
+| `block` | `src/assets/sims/one-time-pad/notizblock.webp` | 512 × 384 | One-Time-Pad (Sender); Bedingung „nur einmal“; Üben | Block mit Stift (aus `objekte-klassen`) |
+| `umschlag` | `src/assets/sims/one-time-pad/briefumschlag.webp` | 512 × 384 | One-Time-Pad (Empfänger); Üben | Umschlag (aus `internet-weg`) |
+| `brief` | `src/assets/sims/one-time-pad/brief-siegel.webp` | 512 × 384 | Bedingung „geheim“; Üben | Umschlag mit Siegel (aus `caesar`) |
+| `bund` | `src/assets/sims/one-time-pad/schluesselbund.webp` | 512 × 384 | Jede Nachricht passt; Üben | Ring mit Schlüsseln (aus `caesar`) |
+| `koffer` | `src/assets/sims/one-time-pad/kurierkoffer.webp` | 512 × 384 | Bedingung „Verteilen“; Üben | Koffer mit zwei Schnallen |
+| `folien` | `src/assets/sims/one-time-pad/folien.webp` | 512 × 384 | Bild verschlüsseln | zwei Folien mit Punkten |
+| `abreissblock` | `src/assets/sims/one-time-pad/abreissblock.webp` | 512 × 384 | Bedingung „lang genug“; Schlüssel wiederverwendet; Üben | Block mit losem Blatt |
+| `becher` | `src/assets/sims/one-time-pad/wuerfelbecher.webp` | 512 × 384 | Bedingung „zufällig“; Üben | Würfelbecher mit zwei Würfeln |
 ### Codes knacken: Häufigkeitsanalyse (haeufigkeitsanalyse)
 
 Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`. Ablage `src/assets/sims/haeufigkeitsanalyse/`. Acht vorhandene Fotos wiederverwendet (Quelle und Rechte wie beim Original), fünf neue Fotos in Runde 114 noch offen; dort steht die Ersatzgrafik. Diagramme, Texte und Zahlen sind immer gezeichnet.
@@ -5484,6 +5501,97 @@ Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`. Ablage `src/assets/sim
 | `festplatte` | `src/assets/sims/datenmengen/festplatte.webp` | 384 × 384 | Speicher füllen; Üben | gezeichnete offene Festplatte mit Scheibe und Arm |
 | `schallplatte` | `src/assets/sims/datenmengen/schallplatte.webp` | 384 × 384 | Üben | gezeichnete Schallplatte |
 | `kartons` | `src/assets/sims/datenmengen/kartons.webp` | 384 × 384 | Üben | drei gezeichnete Kartons, groß, mittel und klein |
+
+### Strichcode, QR-Code und Prüfziffern (pruefziffern)
+
+Steckbrief: `docs/informatik/steckbriefe/pruefziffern.md`. Ablage `src/assets/sims/pruefziffern/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 58 Nr. 1–8); Titelbild Runde 58 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 58.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `scanner` | `src/assets/sims/pruefziffern/kassenscanner.webp` (aus `suchen/kassenscanner.webp`) | 384 × 384 | Prüfziffer; Üben | gezeichnetes Motiv |
+| `bon` | `src/assets/sims/pruefziffern/kassenbon.webp` (aus `normalisierung/kassenbon.webp`) | 384 × 384 | Tippfehler; Üben | gezeichnetes Motiv |
+| `regal` | `src/assets/sims/pruefziffern/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 384 × 384 | Tippfehler (Buch); Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/pruefziffern/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | QR-Code; Üben | gezeichnetes Motiv |
+| `milch` | `src/assets/sims/pruefziffern/milch.webp` (aus `chemische-reaktion/milch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `dose` | `src/assets/sims/pruefziffern/konservendose.webp` (aus `korrosion/konservendose.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/pruefziffern/lupe.webp` (aus `zeichencodierung/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `paket` | `src/assets/sims/pruefziffern/paket.webp` (aus `routing/paket.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ausweis` | `src/assets/sims/pruefziffern/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `buch` | `src/assets/sims/pruefziffern/buch.webp` | 384 × 384 | Prüfziffer (Buch); Üben | gezeichnetes Buch mit Strichcode |
+| `schachtel` | `src/assets/sims/pruefziffern/medikamentenschachtel.webp` | 384 × 384 | Üben | gezeichnete flache Schachtel mit Strichcode |
+| `korb` | `src/assets/sims/pruefziffern/einkaufskorb.webp` | 384 × 384 | Üben | gezeichneter Einkaufskorb |
+| `band` | `src/assets/sims/pruefziffern/kassenband.webp` | 384 × 384 | Üben | gezeichnetes Kassenband mit Waren |
+| `rolle` | `src/assets/sims/pruefziffern/etikettenrolle.webp` | 384 × 384 | Üben | gezeichnete Rolle mit Etiketten |
+| `lager` | `src/assets/sims/pruefziffern/lagerregal.webp` | 384 × 384 | Üben | gezeichnetes Lagerregal mit Kartons |
+| `rechner` | `src/assets/sims/pruefziffern/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
+| `karte` | `src/assets/sims/pruefziffern/eintrittskarten.webp` | 384 × 384 | Üben | zwei gezeichnete Eintrittskarten |
+
+### Fehler erkennen und korrigieren (paritaet-hamming)
+
+Steckbrief: `docs/informatik/steckbriefe/paritaet-hamming.md`. Ablage `src/assets/sims/paritaet-hamming/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 59 Nr. 1–6); Titelbild Runde 59 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 59.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `kabel` | `src/assets/sims/paritaet-hamming/netzwerkkabel.webp` (aus `datenmengen/netzwerkkabel.webp`) | 384 × 384 | Paritätsbit; Üben | gezeichnetes Motiv |
+| `chip` | `src/assets/sims/paritaet-hamming/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Kreuzparität; Üben | gezeichnetes Motiv |
+| `speicher` | `src/assets/sims/paritaet-hamming/speicherriegel.webp` (aus `datenmengen/speicherriegel.webp`) | 384 × 384 | Hamming-Code; Üben | gezeichnetes Motiv |
+| `antenne` | `src/assets/sims/paritaet-hamming/satellitenschuessel.webp` (aus `kegelschnitte/satellitenschuessel.webp`) | 384 × 384 | Kanal; Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/paritaet-hamming/cd.webp` (aus `datenmengen/cd.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `satellit` | `src/assets/sims/paritaet-hamming/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `router` | `src/assets/sims/paritaet-hamming/heimrouter.webp` (aus `internet-weg/heimrouter.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/paritaet-hamming/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `server` | `src/assets/sims/paritaet-hamming/server.webp` (aus `internet-weg/server.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lochstreifen` | `src/assets/sims/paritaet-hamming/lochstreifen.webp` (aus `endliche-automaten/lochstreifen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/paritaet-hamming/lupe.webp` (aus `zeichencodierung/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `gewitter` | `src/assets/sims/paritaet-hamming/blitz.webp` | 384 × 384 | Paritätsbit; Üben | gezeichnete Wolke mit Blitz |
+| `sonde` | `src/assets/sims/paritaet-hamming/raumsonde.webp` | 384 × 384 | Üben | gezeichnete Raumsonde |
+| `usb` | `src/assets/sims/paritaet-hamming/usb-stick.webp` | 384 × 384 | Üben | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/paritaet-hamming/festplatte.webp` | 384 × 384 | Üben | gezeichnete Festplatte |
+| `seekabel` | `src/assets/sims/paritaet-hamming/seekabel.webp` | 384 × 384 | Üben | gezeichneter Kabelquerschnitt |
+| `mast` | `src/assets/sims/paritaet-hamming/funkmast.webp` | 384 × 384 | Üben | gezeichneter Funkmast |
+
+### Kompression mit Lauflängen (lauflaengencodierung)
+
+Steckbrief: `docs/informatik/steckbriefe/lauflaengencodierung.md`. Ablage `src/assets/sims/lauflaengencodierung/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 60 Nr. 1–6); Titelbild Runde 60 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 60.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `perlen` | `src/assets/sims/lauflaengencodierung/perlen.webp` (aus `zeichencodierung/perlen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kreuzstich` | `src/assets/sims/lauflaengencodierung/kreuzstich.webp` (aus `pixelgrafik/kreuzstich.webp`) | 384 × 384 | Bild packen; Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/lauflaengencodierung/kamera.webp` (aus `pixelgrafik/kamera.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `leuchtturm` | `src/assets/sims/lauflaengencodierung/leuchtturm.webp` (aus `pixelgrafik/leuchtturm.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `papagei` | `src/assets/sims/lauflaengencodierung/papagei.webp` (aus `pixelgrafik/papagei.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `zielflagge` | `src/assets/sims/lauflaengencodierung/zielflagge.webp` (aus `sortieren/zielflagge.webp`) | 384 × 384 | Bilder vergleichen; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/lauflaengencodierung/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/lauflaengencodierung/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/lauflaengencodierung/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `fax` | `src/assets/sims/lauflaengencodierung/faxgeraet.webp` | 384 × 384 | Text packen; Üben | gezeichnetes Faxgerät |
+| `strick` | `src/assets/sims/lauflaengencodierung/strickzeug.webp` | 384 × 384 | Text packen; Üben | gezeichnete Wolle mit Nadeln |
+| `zebra` | `src/assets/sims/lauflaengencodierung/zebra.webp` | 384 × 384 | Bilder vergleichen; Üben | gezeichnete Streifen |
+| `schachbrett` | `src/assets/sims/lauflaengencodierung/schachbrett.webp` | 384 × 384 | Bilder vergleichen; Üben | gezeichnetes Schachbrett |
+| `koffer` | `src/assets/sims/lauflaengencodierung/koffer.webp` | 384 × 384 | Üben | gezeichneter Koffer |
+| `socken` | `src/assets/sims/lauflaengencodierung/ringelsocken.webp` | 384 × 384 | Üben | gezeichnete Ringelsocke |
+
+### Huffman-Codierung (huffman)
+
+Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/huffman/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 61 Nr. 1–6); Titelbild Runde 61 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 61.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `buch` | `src/assets/sims/huffman/woerterbuch.webp` (aus `binaerbaum/woerterbuch.webp`) | 384 × 384 | LZW; Üben | gezeichnetes Motiv |
+| `steine` | `src/assets/sims/huffman/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `setzkasten` | `src/assets/sims/huffman/setzkasten.webp` (aus `zeichencodierung/setzkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `streifen` | `src/assets/sims/huffman/lochstreifen.webp` (aus `paritaet-hamming/lochstreifen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kartei` | `src/assets/sims/huffman/karteikasten.webp` (aus `suchen/karteikasten.webp`) | 384 × 384 | LZW; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/huffman/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/huffman/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/huffman/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `morse` | `src/assets/sims/huffman/morsetaste.webp` | 384 × 384 | Baum bauen; Üben | gezeichnete Morsetaste |
+| `gabel` | `src/assets/sims/huffman/weggabelung.webp` | 384 × 384 | Codieren und decodieren; Üben | gezeichnete Weggabelung |
+| `zwinge` | `src/assets/sims/huffman/schraubzwinge.webp` | 384 × 384 | Vergleich; Üben | gezeichnete Schraubzwinge |
+| `zipper` | `src/assets/sims/huffman/reissverschluss.webp` | 384 × 384 | LZW; Üben | gezeichneter Reißverschluss |
+| `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
+| `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT3",
           title: L("Daten überall", "Data everywhere"),
           summary: L("Codierungen im Alltag (KFZ-Kennzeichen, Eiercode), Bit und Byte, Zahlen als Bitfolge, Daten und Information, Pixelbilder und RGB, Auflösung, schützenswerte Daten, einfache Verschlüsselung (Skytale, Caesar) und Brute-Force-Angriff, Schutz eigener Daten. Ansatz im Entwurf: 14 Stunden.", "Codes in daily life (number plates, egg codes), bit and byte, numbers as bit strings, data and information, pixel images and RGB, resolution, data worth protecting, simple encryption (scytale, Caesar) and brute-force attack, protecting own data. Approach in the draft: 14 hours."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen", "pruefziffern"],
         },
         {
           code: "LT4",
