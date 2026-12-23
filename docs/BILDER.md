@@ -5924,6 +5924,34 @@ Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/
 | `xobrett` | `src/assets/sims/spielbaum/tictactoe-brett.webp` | 512 × 384 | Tic-Tac-Toe, Zählen, Üben | Brett mit Gitter |
 | `scheiben` | `src/assets/sims/spielbaum/scheibenspiel.webp` | 512 × 384 | Große Spiele | Raster mit Scheiben |
 | `schilder` | `src/assets/sims/spielbaum/namensschilder.webp` | 512 × 384 | Turing-Test | zwei Schilder |
+### Hybride Verschlüsselung und HTTPS (https-hybrid)
+
+Steckbrief: `docs/informatik/steckbriefe/https-hybrid.md`. Ablage `src/assets/sims/https-hybrid/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 130 Nr. 1–5); Titelbild Runde 130 Nr. 6, bis dahin `thumb.svg`. Schlüssel, Bytes, Tabellen, Diagramme und Zertifikate sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 130.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laptop` | `src/assets/sims/https-hybrid/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Hybrides Prinzip (Alice), Ablauf, Zertifikat, Üben | Laptop |
+| `handy` | `src/assets/sims/https-hybrid/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Hybrides Prinzip (Bob), Transport oder Ende-zu-Ende, Üben | Smartphone |
+| `server` | `src/assets/sims/https-hybrid/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Gesicherte Verbindung, Wer sieht was? | Serverturm |
+| `router` | `src/assets/sims/https-hybrid/heimrouter.webp` (aus `netzwerk-adressen/heimrouter.webp`) | wie dort | Wer sieht was? (WLAN), Üben | Router mit Funkwellen |
+| `netz` | `src/assets/sims/https-hybrid/netzrouter.webp` (aus `netzwerk-adressen/netzrouter.webp`) | wie dort | Wer sieht was? (Anbieter), Irrtum 3 | Netzgerät mit Leitungen |
+| `kiste` | `src/assets/sims/https-hybrid/kiste-mit-schloss.webp` (aus `asymmetrische-verschluesselung/kiste-mit-schloss.webp`) | wie dort | Hybrides Prinzip, Üben | Kiste mit Schloss |
+| `schloesser` | `src/assets/sims/https-hybrid/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | wie dort | Schlüsselzahl, Transport oder Ende-zu-Ende, Üben | drei offene Vorhängeschlösser |
+| `ausweis` | `src/assets/sims/https-hybrid/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Ausweiskarte ohne echte Daten |
+| `umschlag` | `src/assets/sims/https-hybrid/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | https, Irrtum 3, Üben | Briefumschlag |
+| `bund` | `src/assets/sims/https-hybrid/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Schlüsselzahl, Irrtum 5, Üben | Schlüsselbund |
+| `siegel` | `src/assets/sims/https-hybrid/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/https-hybrid/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Üben | Lupe |
+| `zahlen` | `src/assets/sims/https-hybrid/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Irrtum 5, Üben | Zahlenschloss |
+| `stoppuhr` | `src/assets/sims/https-hybrid/stoppuhr.webp` (aus `bubble-sort/stoppuhr.webp`) | wie dort | Warum hybrid?, Üben | Stoppuhr |
+| `kabel` | `src/assets/sims/https-hybrid/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | wie dort | Hybrides Prinzip (Weg), Transport oder Ende-zu-Ende | Netzwerkkabel |
+| `briefkasten` | `src/assets/sims/https-hybrid/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Wer sieht was? | Briefkasten |
+| `tresor` | `src/assets/sims/https-hybrid/tresor.webp` | 512 × 384 | Hybrides Prinzip, Warum hybrid?, Irrtum 2, Üben | kleiner Tresor |
+| `schachtel` | `src/assets/sims/https-hybrid/schluessel-schachtel.webp` | 512 × 384 | Hybrides Prinzip, Irrtum 2, Üben | Schlüssel und verschlossene Schachtel |
+| `schloss` | `src/assets/sims/https-hybrid/vorhaengeschloss.webp` | 512 × 384 | Zertifikat, Wer sieht was?, Irrtum 1, Üben | Vorhängeschloss |
+| `postkarte` | `src/assets/sims/https-hybrid/postkarte.webp` | 512 × 384 | Wer sieht was? (http), Üben | Postkarte mit Linien |
+| `schrank` | `src/assets/sims/https-hybrid/serverschrank.webp` | 512 × 384 | Transport oder Ende-zu-Ende, Irrtum 4, Üben | Serverschrank mit Einschüben |
+
 ## sprachmodell: Sprachmodell: das nächste Wort
 
 Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neue Fotos stehen in Runde 126 (`docs/BILDER-WUNSCHLISTE.md`). Bis dahin zeichnet die Simulation eine Ersatzgrafik. Alle Einträge haben eine Ersatzgrafik.
