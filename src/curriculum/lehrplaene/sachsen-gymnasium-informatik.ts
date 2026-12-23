@@ -89,6 +89,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("Lernbereich 2: Künstliche Intelligenz (5 Ustd.)", "Learning area 2: artificial intelligence (5 lessons)"),
           summary: L("Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren.", "Subfields of AI, supervised and unsupervised machine learning, data and model, assessing the methods."),
+          simulations: ["k-means"],
         },
         {
           code: "9.3",
@@ -244,7 +245,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK10",
           title: L("Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.)", "Advanced course LA 10: artificial intelligence (18 lessons)"),
           summary: L("Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen.", "Basics of AI, applying machine learning methods, social effects."),
-          simulations: ["neuronales-netz"],
+          simulations: ["neuronales-netz", "k-means"],
         },
         {
           code: "LK11",

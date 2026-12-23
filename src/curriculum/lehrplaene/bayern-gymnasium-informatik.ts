@@ -243,7 +243,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 4",
           title: L("Künstliche Intelligenz (ca. 18 Std.)", "Artificial intelligence (approx. 18 h)"),
           summary: L("Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens.", "Artificial neural networks (forward propagation, influence of training data and hyperparameters), k-means as unsupervised learning, types of learning, evaluating fields of use; advanced level (about 34 h) additionally knowledge bases and inference and applying a learning method."),
-          simulations: ["neuronales-netz"],
+          simulations: ["neuronales-netz", "k-means"],
         },
         {
           code: "Inf13 5",

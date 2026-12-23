@@ -49,7 +49,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M5",
           title: L("Künstliche Intelligenz und Maschinelles Lernen", "Artificial intelligence and machine learning"),
           summary: L("Pflichtmodul (Datenkompetenz): Neuronen und neuronale Netze, überwachtes und unüberwachtes Lernen, Modelle trainieren und trainierte Modelle anwenden; Möglichkeiten, Grenzen, ethische Fragen, Bias und Missbrauch von KI.", "Compulsory module (data literacy): neurons and neural networks, supervised and unsupervised learning, training models and applying trained models; possibilities, limits, ethical questions, bias and misuse of AI."),
-          simulations: ["kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["kuenstliches-neuron", "neuronales-netz", "k-means"],
         },
         {
           code: "MVS",

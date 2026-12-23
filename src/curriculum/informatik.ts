@@ -1279,7 +1279,21 @@ export const informatik: Subject = {
         ]),
         topic('unueberwachtes-lernen', L('Unüberwachtes Lernen', 'Unsupervised learning'), [
           // Nr. 70 in docs/INFORMATIK-PLAN.md
-          planned('k-means', L('Gruppen finden mit k-Means', 'Finding groups with k-means'), [9, 13]),
+          {
+            id: 'k-means',
+            status: 'ready',
+            slug: L('k-means', 'k-means'),
+            title: L('Gruppen finden mit k-Means', 'Finding groups with k-means'),
+            summary: L(
+              'Zentren setzen, Punkte zuordnen und Zentren verschieben, bis sich nichts mehr ändert. Startwerte und die Zahl der Gruppen vergleichen, Grenzen erkunden und die Farben eines Bildes verringern. Mit Aufgaben.',
+              'Place centres, assign points and move the centres until nothing changes. Compare start values and the number of groups, explore the limits and reduce the colours of a picture. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['k-Means', 'Clustering', 'Clusteranalyse', 'unüberwachtes Lernen', 'maschinelles Lernen', 'künstliche Intelligenz', 'Zentrum', 'Mittelwert', 'Abstand', 'Ellenbogen', 'örtliches Minimum', 'Farbreduktion', 'Gruppen'],
+              ['k-means', 'clustering', 'cluster analysis', 'unsupervised learning', 'machine learning', 'artificial intelligence', 'centroid', 'mean', 'distance', 'elbow', 'local minimum', 'colour quantisation', 'groups'],
+            ),
+          },
         ]),
         topic('regression', L('Lineare Regression', 'Linear regression'), [
           // Nr. 77 in docs/INFORMATIK-PLAN.md
