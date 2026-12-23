@@ -206,6 +206,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 6",
           title: L("Informationssicherheit (ca. 6 Std.)", "Information security (approx. 6 h)"),
           summary: L("Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen.", "Analysing computer systems, threats and attack scenarios, protective measures, different perspectives on security questions."),
+          simulations: ["passwoerter"],
         },
         {
           code: "Inf12 7",
@@ -236,7 +237,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
-          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
+          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender", "passwoerter"],
         },
         {
           code: "Inf13 4",

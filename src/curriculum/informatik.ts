@@ -1028,7 +1028,21 @@ export const informatik: Subject = {
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md
-          planned('passwoerter', L('Sichere Passwörter', 'Secure passwords'), [5, 13]),
+          {
+            id: 'passwoerter',
+            status: 'ready',
+            slug: L('sichere-passwoerter', 'secure-passwords'),
+            title: L('Sichere Passwörter', 'Secure passwords'),
+            summary: L(
+              'Wie viele Möglichkeiten hat ein Passwort, wie lange dauert das Ausprobieren, warum fällt P@ssw0rt so früh? Mit Passwortsätzen, Manager, Wiederverwenden und Zwei-Faktor-Anmeldung. Ohne Eingabe eigener Passwörter, mit Aufgaben.',
+              'How many possibilities does a password have, how long does trying out take, why does P@ssw0rt fall so early? With passphrases, a manager, password reuse and two-factor login. No typing of your own passwords, with tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Passwort', 'Kennwort', 'Brute Force', 'Wörterbuchangriff', 'Passwortsatz', 'Merksatz', 'Passwortmanager', 'Zwei-Faktor-Authentifizierung', '2FA', 'Phishing', 'Authentifizierung', 'Passkey', 'Informationssicherheit', 'PIN'],
+              ['password', 'passphrase', 'brute force', 'dictionary attack', 'password manager', 'two-factor authentication', '2FA', 'phishing', 'authentication', 'passkey', 'information security', 'PIN', 'mnemonic'],
+            ),
+          },
         ]),
         topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
           // Nr. 59 in docs/INFORMATIK-PLAN.md

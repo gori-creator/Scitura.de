@@ -5497,6 +5497,30 @@ Steckbrief: `docs/informatik/steckbriefe/diffie-hellman.md`. Ablage `src/assets/
 | `schloesser` | `src/assets/sims/diffie-hellman/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | 512 × 384 | Rechnung modulo; Üben | drei offene Vorhängeschlösser |
 | `laptop` | `src/assets/sims/diffie-hellman/laptop.webp` (aus `internet-weg/laptop.webp`) | 512 × 384 | Mann in der Mitte; Üben | gezeichneter Laptop |
 | `handy` | `src/assets/sims/diffie-hellman/handy.webp` (aus `netzwerk-adressen/handy.webp`) | 265 × 565 | Mann in der Mitte; Üben | gezeichnetes Handy |
+
+### Sichere Passwörter (passwoerter)
+
+Steckbrief: `docs/informatik/steckbriefe/passwoerter.md`. Ablage `src/assets/sims/passwoerter/`. Zwölf Fotos sind aus anderen Simulationen übernommen, vier neue stehen in Runde 120 (`docs/BILDER-WUNSCHLISTE.md`); bis dahin zeigt die Kachel die Ersatzgrafik. Zahlen, Zahlenräder, Zeitstrahl, Tabellen und Abläufe sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `zahlen` | `src/assets/sims/passwoerter/zahlenschloss.webp` (aus `transposition/zahlenschloss.webp`) | 512 × 384 | Möglichkeiten; Üben | gezeichnetes Zahlenschloss |
+| `rad` | `src/assets/sims/passwoerter/fahrradschloss.webp` | 512 × 384 | Möglichkeiten; Üben | gezeichnetes Spiralschloss |
+| `tresor` | `src/assets/sims/passwoerter/tresor.webp` | 512 × 384 | Möglichkeiten; Passwortsätze; Manager; Üben | gezeichneter Tresor |
+| `uhr` | `src/assets/sims/passwoerter/stoppuhr.webp` (aus `transposition/stoppuhr.webp`) | 384 × 384 | Angriffsdauer; Üben | gezeichnete Stoppuhr |
+| `server` | `src/assets/sims/passwoerter/server.webp` (aus `internet-weg/server.webp`) | 512 × 384 | Angriffsdauer; Üben | gezeichneter Server |
+| `laptop` | `src/assets/sims/passwoerter/laptop.webp` (aus `datenmengen/laptop.webp`) | 512 × 384 | Angriffsdauer; Manager; Üben | gezeichneter Laptop |
+| `zettel` | `src/assets/sims/passwoerter/monitor-zettel.webp` | 512 × 384 | Wörterbuch; Merksatz; Üben | Bildschirm mit gelbem Notizzettel |
+| `notiz` | `src/assets/sims/passwoerter/zettel.webp` (aus `haeufigkeitsanalyse/zettel.webp`) | 512 × 384 | Wörterbuch; Merksatz; Würfeln; Üben | gezeichneter Zettel |
+| `buch` | `src/assets/sims/passwoerter/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | 512 × 384 | Wörterbuch; Merksatz; Üben | gezeichnetes aufgeschlagenes Buch |
+| `wuerfel` | `src/assets/sims/passwoerter/spielwuerfel.webp` (aus `one-time-pad/spielwuerfel.webp`) | 435 × 483 | Würfeln; Üben | gezeichneter Würfel |
+| `bund` | `src/assets/sims/passwoerter/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | 512 × 384 | Manager; Wiederverwenden; Üben | gezeichneter Schlüsselbund |
+| `hausschluessel` | `src/assets/sims/passwoerter/hausschluessel.webp` | 512 × 384 | Wiederverwenden; Üben | gezeichneter Hausschlüssel |
+| `tuer` | `src/assets/sims/passwoerter/haustuer.webp` (aus `kuenstliches-neuron/haustuer.webp`) | 600 × 1050 | Wiederverwenden; Üben | gezeichnete Haustür |
+| `handy` | `src/assets/sims/passwoerter/handy.webp` (aus `datenmengen/handy.webp`) | 265 × 565 | Zwei-Faktor; Manager; Üben | gezeichnetes Smartphone |
+| `tasten` | `src/assets/sims/passwoerter/tastenschloss.webp` (aus `endliche-automaten/tastenschloss.webp`) | 512 × 384 | Zwei-Faktor; Möglichkeiten; Üben | gezeichnetes Tastenschloss |
+| `karte` | `src/assets/sims/passwoerter/chipkarte.webp` (aus `asymmetrische-verschluesselung/chipkarte.webp`) | 512 × 384 | Zwei-Faktor; Üben | gezeichnete Chipkarte |
+
 ### Texte als Bits: ASCII und Unicode (zeichencodierung)
 
 Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/assets/sims/zeichencodierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 56 Nr. 1–6); Titelbild Runde 56 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 56.
