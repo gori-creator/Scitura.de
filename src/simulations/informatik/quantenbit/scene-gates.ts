@@ -98,8 +98,10 @@ export function drawGates(v: View, r: Rect, s: GateState): void {
     const rr: Rect = { x: cx, y, w: r.w - 8 - cx, h: Math.max(tableH, 130) };
     card(v, rr, mainColor(v));
     let cy = rr.y + 8;
-    cy += paragraph(v, v.tr('gCoin'), rr.x + 10, cy, rr.w - 20, { size: 13, weight: 700 }) + 4;
-    if (!s.hidden) cy += paragraph(v, coinLine(v, s), rr.x + 10, cy, rr.w - 20, { size: 13 }) + 6;
+    if (!s.hidden) {
+      cy += paragraph(v, v.tr('gCoin'), rr.x + 10, cy, rr.w - 20, { size: 13, weight: 700 }) + 4;
+      cy += paragraph(v, coinLine(v, s), rr.x + 10, cy, rr.w - 20, { size: 13 }) + 6;
+    }
     paragraph(v, v.tr('gReverse'), rr.x + 10, cy, rr.w - 20, { size: 12.5, color: v.th.muted });
     y += Math.max(tableH, 130) + 8;
   } else {
