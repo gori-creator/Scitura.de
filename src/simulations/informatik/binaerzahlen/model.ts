@@ -485,7 +485,7 @@ export function codeFor(plan: Plan, lang: Lang): string[] {
       ];
     case 'nibbles':
       if (plan.dir === 'toHex') {
-        return ['def nibble_to_hex(b3, b2, b1, b0):', '    value = b3 * 8 + b2 * 4 + b1 * 2 + b0', `    return HEX[value]   # ${c('„0123456789ABCDEF“', '“0123456789ABCDEF”')}`];
+        return ['def nibble_to_hex(b3, b2, b1, b0):', '    v = 8*b3 + 4*b2 + 2*b1 + b0', '    return HEX[v]  # 0 … 9, A … F'];
       }
       return ['def hex_to_nibble(v):', '    b3 = v // 8 % 2', '    b2 = v // 4 % 2', '    b1 = v // 2 % 2', '    return [b3, b2, b1, v % 2]'];
     case 'same':

@@ -344,7 +344,21 @@ export const informatik: Subject = {
         ]),
         topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
           // Nr. 84 in docs/INFORMATIK-PLAN.md
-          planned('systemdynamik', L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'), [9, 13]),
+          {
+            id: 'systemdynamik',
+            status: 'ready',
+            slug: L('systemdynamik-bestaende-fluesse-rueckkopplung', 'system-dynamics-stocks-flows-feedback'),
+            title: L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'),
+            summary: L(
+              'Ein Wasserbecken Minute für Minute füllen und leeren, Rückkopplung bei Kaninchen, Tee und Gerüchten verfolgen, mit verschieden großen Zeitschritten rechnen (Euler-Verfahren), vier Arten von Wachstum vergleichen und eigene Modelle zu Messwerten bauen. Mit Aufgaben auf zwei Niveaus.',
+              'Fill and empty a water tank minute by minute, follow feedback with rabbits, tea and rumours, calculate with time steps of different size (Euler method), compare four kinds of growth and build your own models for measured data. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Systemdynamik', 'Modellbildung', 'Simulation', 'Bestand', 'Fluss', 'Zufluss', 'Abfluss', 'Rückkopplung', 'Gleichgewicht', 'Zeitschritt', 'Euler-Verfahren', 'lineares Wachstum', 'exponentielles Wachstum', 'beschränktes Wachstum', 'logistisches Wachstum'],
+              ['system dynamics', 'modelling', 'simulation', 'stock', 'flow', 'inflow', 'outflow', 'feedback', 'balance', 'time step', 'Euler method', 'linear growth', 'exponential growth', 'limited growth', 'logistic growth'],
+            ),
+          },
         ]),
         topic('rekursion', L('Rekursion', 'Recursion'), [
           // Nr. 18 in docs/INFORMATIK-PLAN.md
@@ -659,7 +673,21 @@ export const informatik: Subject = {
         ]),
         topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
           // Nr. 85 in docs/INFORMATIK-PLAN.md
-          planned('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [9, 13]),
+          {
+            id: 'zellulaere-automaten',
+            status: 'ready',
+            slug: L('zellulaere-automaten-lebensspiel-regeln', 'cellular-automata-game-of-life-rules'),
+            title: L('Zelluläre Automaten: Lebensspiel und einfache Regeln', 'Cellular automata: Game of Life and simple rules'),
+            summary: L(
+              'Im Lebensspiel Gleiter, Blinker und Kanonen verfolgen, die Regel für Geburt und Überleben selbst einstellen, eigene Muster zeichnen und einordnen, die 256 Regeln für eine Reihe als Tabelle und Nummer lesen und an einer Ringstraße sehen, wie ein Stau aus dem Nichts entsteht. Mit Aufgaben auf zwei Niveaus.',
+              'Follow gliders, blinkers and guns in the Game of Life, set the rule for birth and survival yourself, draw and classify your own patterns, read the 256 rules for one row as a table and a number, and see on a ring road how a traffic jam arises out of nowhere. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['zellulärer Automat', 'Lebensspiel', 'Game of Life', 'Conway', 'Gleiter', 'Blinker', 'Oszillator', 'Stillleben', 'Nachbarschaft', 'Regelnummer', 'Regel 30', 'Regel 90', 'Regel 110', 'Regel 184', 'Verkehrsmodell', 'Stau', 'Simulation'],
+              ['cellular automaton', 'Game of Life', 'Conway', 'glider', 'blinker', 'oscillator', 'still life', 'neighbourhood', 'rule number', 'rule 30', 'rule 90', 'rule 110', 'rule 184', 'traffic model', 'traffic jam', 'simulation'],
+            ),
+          },
         ]),
         topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
           // Nr. 33 in docs/INFORMATIK-PLAN.md
@@ -783,7 +811,21 @@ export const informatik: Subject = {
         ]),
         topic('geschichte', L('Geschichte der Informatik', 'History of computing'), [
           // Nr. 82 in docs/INFORMATIK-PLAN.md
-          planned('rechenmaschinen', L('Rechenmaschinen der Geschichte', 'Calculating machines through history'), [5, 10]),
+          {
+            id: 'rechenmaschinen',
+            status: 'ready',
+            slug: L('rechenmaschinen-der-geschichte', 'calculating-machines-through-history'),
+            title: L('Rechenmaschinen der Geschichte', 'Calculating machines through history'),
+            summary: L(
+              'Bediene Abakus, Rechenstäbchen, Staffelwalze und einen Addierer aus Relais. Sieh, wie der Übertrag wandert, und ordne zwölf Meilensteine auf einer Zeitleiste. Mit Aufgaben auf zwei Niveaus.',
+              'Operate an abacus, Napier’s bones, a stepped drum and an adder made of relays. See how the carry travels and order twelve milestones on a timeline. With tasks on two levels.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Abakus', 'Soroban', 'Rechenstäbchen', 'Napier', 'Staffelwalze', 'Leibniz', 'Pascaline', 'Schickard', 'Relais', 'Zuse', 'Z3', 'ENIAC', 'Lochkarte', 'Zeitleiste', 'Geschichte', 'Übertrag'],
+              ['abacus', 'soroban', 'Napier’s bones', 'Napier', 'stepped drum', 'Leibniz', 'Pascaline', 'Schickard', 'relay', 'Zuse', 'Z3', 'ENIAC', 'punched card', 'timeline', 'history', 'carry'],
+            ),
+          },
         ]),
         topic('aussagenlogik', L('Aussagenlogik', 'Propositional logic'), [
           // Nr. 37 in docs/INFORMATIK-PLAN.md
@@ -1237,7 +1279,21 @@ export const informatik: Subject = {
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md
-          planned('steganografie', L('Steganografie: versteckte Botschaften', 'Steganography: hidden messages'), [7, 10]),
+          {
+            id: 'steganografie',
+            status: 'ready',
+            slug: L('steganografie-versteckte-botschaften', 'steganography-hidden-messages'),
+            title: L('Steganografie: versteckte Botschaften', 'Steganography: hidden messages'),
+            summary: L(
+              'Verstecke eine Nachricht in den letzten Bits eines Pixelbilds und lies sie wieder aus. Finde Botschaften in Briefen, decke verdächtige Bitebenen auf und vergleiche Verstecken mit Verschlüsseln. Mit Aufgaben auf zwei Niveaus.',
+              'Hide a message in the last bits of a pixel image and read it out again. Find messages in letters, uncover suspicious bit planes and compare hiding with encrypting. With tasks on two levels.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Steganografie', 'versteckte Nachricht', 'niederwertigstes Bit', 'LSB', 'Pixel', 'Farbwert', 'Bitebene', 'Geheimschrift', 'Verschlüsselung', 'Akrostichon'],
+              ['steganography', 'hidden message', 'least significant bit', 'LSB', 'pixel', 'colour value', 'bit plane', 'secret writing', 'encryption', 'acrostic'],
+            ),
+          },
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
@@ -1621,7 +1677,21 @@ export const informatik: Subject = {
         ]),
         topic('nachhaltigkeit', L('Nachhaltigkeit', 'Sustainability'), [
           // Nr. 81 in docs/INFORMATIK-PLAN.md
-          planned('digitaler-fussabdruck', L('Energie und CO₂ digitaler Systeme', 'Energy and CO₂ of digital systems'), [7, 13]),
+          {
+            id: 'digitaler-fussabdruck',
+            status: 'ready',
+            slug: L('energie-und-co2-digitaler-systeme', 'energy-and-co2-of-digital-systems'),
+            title: L('Energie und CO₂ digitaler Systeme', 'Energy and CO₂ of digital systems'),
+            summary: L(
+              'Schätze ab, wie viel Strom und CO₂ Streaming, Smartphone und Router verursachen: Herstellung gegen Nutzung, Strommix von 1990 bis 2025 und dein eigenes digitales Jahr. Alle Werte mit Quelle, alle Annahmen einstellbar (Entwurf). Mit Aufgaben auf zwei Niveaus.',
+              'Estimate how much electricity and CO₂ streaming, smartphone and router cause: production versus use, the electricity mix from 1990 to 2025 and your own digital year. All values with a source, all assumptions adjustable (draft). With tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['CO₂', 'Fußabdruck', 'Energie', 'Strom', 'Kilowattstunde', 'Streaming', 'Rechenzentrum', 'Datennetz', 'Router', 'Smartphone', 'Herstellung', 'Nutzungsdauer', 'Strommix', 'Standby', 'Green IT', 'Nachhaltigkeit', 'Elektroschrott'],
+              ['CO₂', 'footprint', 'energy', 'electricity', 'kilowatt-hour', 'streaming', 'data centre', 'data network', 'router', 'smartphone', 'production', 'service life', 'electricity mix', 'standby', 'green IT', 'sustainability', 'e-waste'],
+            ),
+          },
         ]),
         topic('quanteninformatik', L('Quanteninformatik', 'Quantum computing'), [
           // Nr. 79 in docs/INFORMATIK-PLAN.md

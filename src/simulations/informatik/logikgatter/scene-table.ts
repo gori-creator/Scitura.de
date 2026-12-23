@@ -79,6 +79,8 @@ function circuitOf(s: TableState): Circuit {
 function drawRails(v: View, r: Rect, s: TableState, current: number): void {
   const g = v.g;
   const th = v.th;
+  // Beim Umschalten der Größe kann kurz kein Platz bleiben
+  if (r.h < 60 || r.w < 180) return;
   const n = s.n;
   const k = s.terms.length;
   const used = Array.from({ length: n }, (_, i) => i).flatMap((i) => [{ i, v: 1 as 0 | 1 }, ...(s.terms.some((t) => t[i] === 0) ? [{ i, v: 0 as 0 | 1 }] : [])]);

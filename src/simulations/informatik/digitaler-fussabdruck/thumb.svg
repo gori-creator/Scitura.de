@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" color="currentColor">
+  <rect x="24" y="30" width="112" height="70" rx="5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.500" />
+  <path d="M70 50 94 65 70 80Z" fill="currentColor" opacity="0.7" />
+  <path d="M60 100 52 112M100 100 108 112" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" />
+  <path d="M142 65H168" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+  <g stroke="currentColor" stroke-width="2">
+    <rect x="174" y="30" width="26" height="70" rx="3" fill="currentColor" fill-opacity="0.18" />
+    <rect x="204" y="30" width="26" height="70" rx="3" fill="currentColor" fill-opacity="0.18" />
+  </g>
+  <path d="M179 42H190M179 54H190M179 66H190M179 78H190M209 42H220M209 54H220M209 66H220M209 78H220" fill="none" stroke="currentColor" stroke-width="2" />
+  <g fill="currentColor">
+    <circle cx="195" cy="42" r="1.800" />
+    <circle cx="195" cy="54" r="1.800" />
+    <circle cx="195" cy="66" r="1.800" />
+    <circle cx="225" cy="42" r="1.800" />
+    <circle cx="225" cy="54" r="1.800" />
+    <circle cx="225" cy="66" r="1.800" />
+  </g>
+  <path d="M254 76C240 76 240 56 255 56 257 42 279 42 281 55 297 53 299 76 284 76Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" />
+  <g fill="currentColor">
+    <rect x="24" y="124" width="150" height="13" rx="2" opacity="0.6" />
+    <rect x="174" y="124" width="70" height="13" rx="2" opacity="0.28" />
+    <rect x="24" y="144" width="74" height="13" rx="2" opacity="0.6" />
+    <rect x="98" y="144" width="24" height="13" rx="2" opacity="0.28" />
+    <rect x="24" y="164" width="30" height="8" rx="2" opacity="0.6" />
+  </g>
+</svg>

@@ -81,7 +81,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "IMG.1",
               title: L("Verantwortungsvoller Umgang mit Informatiksystemen", "Responsible use of computer systems"),
               summary: L("Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck.", "Goals and interests behind computer systems, influence of human behaviour on IT security, opportunities and risks of IoT and AI, digital CO2 footprint."),
-              simulations: ["datenspuren", "passwoerter"],
+              simulations: ["datenspuren", "passwoerter", "digitaler-fussabdruck"],
             },
           ],
         },

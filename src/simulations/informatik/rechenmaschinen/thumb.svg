@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" color="currentColor">
+  <rect x="26" y="24" width="176" height="132" rx="10" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="5" />
+  <path d="M50 26V154M76 26V154M102 26V154M128 26V154M154 26V154M180 26V154" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5" />
+  <rect x="28" y="64" width="172" height="7" fill="currentColor" opacity="0.7" />
+  <g fill="currentColor" opacity="0.85">
+    <ellipse cx="50" cy="38" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="76" cy="55" rx="11" ry="7" />
+    <ellipse cx="102" cy="38" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="128" cy="55" rx="11" ry="7" />
+    <ellipse cx="154" cy="55" rx="11" ry="7" />
+    <ellipse cx="180" cy="38" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="50" cy="80" rx="11" ry="7" />
+    <ellipse cx="50" cy="95" rx="11" ry="7" />
+    <ellipse cx="50" cy="128" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="50" cy="143" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="76" cy="80" rx="11" ry="7" />
+    <ellipse cx="76" cy="113" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="76" cy="128" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="76" cy="143" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="102" cy="80" rx="11" ry="7" />
+    <ellipse cx="102" cy="95" rx="11" ry="7" />
+    <ellipse cx="102" cy="110" rx="11" ry="7" />
+    <ellipse cx="102" cy="143" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="128" cy="98" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="128" cy="113" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="128" cy="128" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="128" cy="143" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="154" cy="80" rx="11" ry="7" />
+    <ellipse cx="154" cy="95" rx="11" ry="7" />
+    <ellipse cx="154" cy="128" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="154" cy="143" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="180" cy="80" rx="11" ry="7" />
+    <ellipse cx="180" cy="113" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="180" cy="128" rx="11" ry="7" opacity="0.35" />
+    <ellipse cx="180" cy="143" rx="11" ry="7" opacity="0.35" />
+  </g>
+  <g stroke="currentColor" fill="currentColor">
+    <circle cx="258" cy="62" r="24" fill-opacity="0.14" stroke-width="10" stroke-dasharray="7 5.560" />
+    <circle cx="258" cy="62" r="7" fill-opacity="0.5" stroke-width="2" />
+    <circle cx="278" cy="122" r="17" fill-opacity="0.14" stroke-width="9" stroke-dasharray="6 4.680" />
+    <circle cx="278" cy="122" r="5" fill-opacity="0.5" stroke-width="2" />
+  </g>
+</svg>
