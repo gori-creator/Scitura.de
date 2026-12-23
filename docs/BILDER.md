@@ -4605,6 +4605,57 @@ Steckbrief: `docs/informatik/steckbriefe/endliche-automaten.md`. Ablage `src/ass
 | `baukasten` | `src/assets/sims/endliche-automaten/baukasten.webp` | 512 × 384 | Entwerfen und prüfen | drei Holzkugeln, mit Stäben verbunden |
 | `setzkasten` | `src/assets/sims/endliche-automaten/setzkasten.webp` | 512 × 384 | Tabelle und Diagramm | Holzkasten mit Buchstaben in Fächern |
 
+### Vigenère und Kasiski-Test (vigenere)
+
+Steckbrief: `docs/informatik/steckbriefe/vigenere.md`. Ablage `src/assets/sims/vigenere/`. 14 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 4 neue stehen noch aus (Runde 115), dort steht die Ersatzgrafik; Titelbild Runde 115 Nr. 5, bis dahin `thumb.svg`. Scheibe, Vigenère-Quadrat, Texte und Diagramme sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 115.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `scheibe` | `src/assets/sims/vigenere/chiffrierscheibe.webp` (aus `caesar/chiffrierscheibe.webp`) | wie dort | Üben | zwei Scheiben mit Buchstaben |
+| `schloss` | `src/assets/sims/vigenere/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Verschlüsseln, Knacken (Schritt 5), Üben | Zahlenschloss mit Buchstabenrädern |
+| `lupe` | `src/assets/sims/vigenere/lupe.webp` (aus `farben/lupe.webp`) | wie dort | Quadrat, Häufigkeiten, Suchen, Üben | Lupe über drei Buchstaben |
+| `notiz` | `src/assets/sims/vigenere/notizblock.webp` (aus `objekte-klassen/notizblock.webp`) | wie dort | Verschlüsseln, Teiler, Üben | Ringblock mit Zeilen |
+| `lineal` | `src/assets/sims/vigenere/lineal.webp` | 512 × 384 | Abstände, Üben | Lineal mit Teilstrichen |
+| `massband` | `src/assets/sims/vigenere/massband.webp` | 512 × 384 | Abstände, Üben | aufgerolltes Maßband |
+| `tapete` | `src/assets/sims/vigenere/tapete.webp` | 512 × 384 | Wiederholungen suchen | Muster aus gleichen Blüten |
+| `steine` | `src/assets/sims/vigenere/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie dort | Verschlüsseln, Üben | sechs Holzsteine mit Buchstaben |
+| `zettel` | `src/assets/sims/vigenere/zettel.webp` (aus `caesar/zettel.webp`) | wie dort | Üben | gefalteter Zettel |
+| `brief` | `src/assets/sims/vigenere/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie dort | Verschlüsseln | Umschlag mit Siegel |
+| `bund` | `src/assets/sims/vigenere/schluesselbund.webp` (aus `suchen/schluesselbund.webp`) | wie dort | Knacken, Üben | Schlüsselring |
+| `buch` | `src/assets/sims/vigenere/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | wie dort | Häufigkeiten | dickes Wörterbuch |
+| `puzzle` | `src/assets/sims/vigenere/puzzle.webp` (aus `objekte-klassen/puzzle.webp`) | wie dort | Teiler, Üben | vier Puzzleteile |
+| `perlen` | `src/assets/sims/vigenere/perlenkette.webp` (aus `listen/perlenkette.webp`) | wie dort | Häufigkeiten, Suchen, Üben | Perlen mit wiederholtem Muster |
+| `uhr` | `src/assets/sims/vigenere/stoppuhr.webp` (aus `handlungsreisender/stoppuhr.webp`) | wie dort | Abstände, Üben | Stoppuhr |
+| `stift` | `src/assets/sims/vigenere/bleistift.webp` (aus `dreieckskonstruktion/bleistift.webp`) | wie dort | Reserve für Notizen | Bleistift |
+| `schreibmaschine` | `src/assets/sims/vigenere/schreibmaschine.webp` | 512 × 384 | Häufigkeiten | Schreibmaschine |
+| `karte` | `src/assets/sims/vigenere/faltkarte.webp` | 512 × 384 | Knacken (Schritt 5) | gefaltete Karte mit Weg |
+### Transposition: die Skytale (transposition)
+
+Steckbrief: `docs/informatik/steckbriefe/transposition.md`. Ablage `src/assets/sims/transposition/`. Sechs neue Fotos (Runde 113 Nr. 1–6) stehen noch aus, dort steht die Ersatzgrafik; 14 Fotos sind aus anderen Simulationen übernommen. Stab, Band, Tabellen und Säulen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 113, bzw. beim Ursprungsbild.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `lederband` | `src/assets/sims/transposition/skytale-lederband.webp` | 512 × 384 | Skytale (Holz); Beispiele zur Skytale | Holzstab mit schräg gewickeltem Band |
+| `riemen` | `src/assets/sims/transposition/lederriemen.webp` | 512 × 384 | Skytale (Verschlüsseln); Üben | aufgerollter Riemen |
+| `geschenk` | `src/assets/sims/transposition/geschenkband.webp` | 512 × 384 | Zweimal verschlüsseln; Üben | Geschenk mit Schleife |
+| `stift` | `src/assets/sims/transposition/band-bleistift.webp` | 512 × 384 | Skytale mit Bleistift | Bleistift mit gewickeltem Band |
+| `rohr` | `src/assets/sims/transposition/messingrohr.webp` | 512 × 384 | Skytale aus Messing | Messingrohr mit Glanz |
+| `stuehle` | `src/assets/sims/transposition/stuhlreihen.webp` | 512 × 384 | Zeilen und Spalten; Üben | Stuhlreihen von oben |
+| `holz` | `src/assets/sims/transposition/holzstab.webp` (aus `einfacher-stromkreis/holzstab.webp`) | wie Original | Üben (Zeilenlänge) | Stab |
+| `karo` | `src/assets/sims/transposition/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | wie Original | Spalten (aufgefüllt); Üben | Karopapier |
+| `zaun` | `src/assets/sims/transposition/zaun-verzinkt.webp` (aus `korrosion/zaun-verzinkt.webp`) | wie Original | Gartenzaun; Knacken; Üben | Zaunlatten |
+| `puzzle` | `src/assets/sims/transposition/puzzle.webp` (aus `routing/puzzle.webp`) | wie Original | Knacken (Spalten) | vier Puzzleteile |
+| `karten` | `src/assets/sims/transposition/spielkarten.webp` (aus `suchen/spielkarten.webp`) | wie Original | Vergleich; Üben | vier Spielkarten |
+| `brief` | `src/assets/sims/transposition/brief-siegel.webp` (aus `caesar/brief-siegel.webp`) | wie Original | Zweimal verschlüsseln | Umschlag mit Siegel |
+| `umschlag` | `src/assets/sims/transposition/briefumschlag.webp` (aus `internet-weg/briefumschlag.webp`) | wie Original | Üben (Entschlüsseln) | Umschlag mit Marke |
+| `tafel` | `src/assets/sims/transposition/wachstafel.webp` (aus `caesar/wachstafel.webp`) | wie Original | Reserve: Üben | zwei Wachstafeln |
+| `schloss` | `src/assets/sims/transposition/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie Original | Üben (Zahl der Reihenfolgen) | Zahlenschloss |
+| `bund` | `src/assets/sims/transposition/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie Original | Knacken (Stabdicken) | Schlüsselring |
+| `lupe` | `src/assets/sims/transposition/lupe.webp` (aus `grammatiken/lupe.webp`) | wie Original | Vergleich; Üben (Knacken) | Lupe |
+| `perlen` | `src/assets/sims/transposition/perlenkette.webp` (aus `listen/perlenkette.webp`) | wie Original | Gartenzaun; Üben | Perlen an einer Schnur |
+| `steine` | `src/assets/sims/transposition/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie Original | Vergleich | vier Buchstabensteine |
+| `uhr` | `src/assets/sims/transposition/stoppuhr.webp` (aus `handlungsreisender/stoppuhr.webp`) | wie Original | Üben | Stoppuhr |
+
 ### Caesar-Verschlüsselung (caesar)
 
 Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/caesar/`. Zehn Fotos (Runde 29 Nr. 1–10): 8 eingebaut 22.12.2026, 2 noch offen (`lupe-geheimtext.webp`, `rechenzentrum.webp`), dort steht die Ersatzgrafik; Titelbild Runde 29 Nr. 11, eingebaut. Scheibe, Alphabete, Texte und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 29.
@@ -4621,6 +4672,28 @@ Steckbrief: `docs/informatik/steckbriefe/caesar.md`. Ablage `src/assets/sims/cae
 | `buchstaben` | `src/assets/sims/caesar/buchstabensteine.webp` | 512 × 384 | Beliebige Substitution; Üben | sechs Holzsteine mit Buchstaben |
 | `rechner` | `src/assets/sims/caesar/rechenzentrum.webp` | 512 × 384 | Wie viele Schlüssel?; Üben | drei Serverschränke |
 | `plan` | `src/assets/sims/caesar/schloss-bauplan.webp` | 512 × 384 | Was weiß Eve? (Prinzip von Kerckhoffs) | Bauplan eines Schlosses, Schlüssel gestrichelt |
+
+### Codes knacken: Häufigkeitsanalyse (haeufigkeitsanalyse)
+
+Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`. Ablage `src/assets/sims/haeufigkeitsanalyse/`. Acht vorhandene Fotos wiederverwendet (Quelle und Rechte wie beim Original), fünf neue Fotos in Runde 114 noch offen; dort steht die Ersatzgrafik. Diagramme, Texte und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik | Herkunft / Prompt |
+|---|---|---|---|---|---|
+| `lupe` | `src/assets/sims/haeufigkeitsanalyse/lupe.webp` | 512 × 384 | Üben (Art 9) | Lupe über Geheimtext | aus `aussagenlogik/lupe.webp` |
+| `brief` | `src/assets/sims/haeufigkeitsanalyse/brief-siegel.webp` | 512 × 384 | Üben (Art 5) | Umschlag mit Siegel | aus `caesar/brief-siegel.webp` |
+| `steine` | `src/assets/sims/haeufigkeitsanalyse/buchstabensteine.webp` | 512 × 384 | Paare (Handy), Grenzen, Üben | sechs Buchstabensteine | aus `caesar/buchstabensteine.webp` |
+| `zettel` | `src/assets/sims/haeufigkeitsanalyse/zettel.webp` | 512 × 384 | Gegenmittel „keins“ | gefalteter Zettel | aus `caesar/zettel.webp` |
+| `bund` | `src/assets/sims/haeufigkeitsanalyse/schluesselbund.webp` | 512 × 384 | Caesar knacken; Üben (Art 10) | Ring mit sieben Schlüsseln | aus `caesar/schluesselbund.webp` |
+| `buch` | `src/assets/sims/haeufigkeitsanalyse/woerterbuch.webp` | 512 × 384 | Zählen; Üben (Art 3) | aufgeschlagenes Buch | aus `suchen/woerterbuch.webp` |
+| `notiz` | `src/assets/sims/haeufigkeitsanalyse/notizblock.webp` | 512 × 384 | Üben (Art 2) | Notizblock mit Linien | aus `objekte-klassen/notizblock.webp` |
+| `umschlag` | `src/assets/sims/haeufigkeitsanalyse/briefumschlag.webp` | 512 × 384 | Gegenmittel ohne Leerzeichen; Üben (Art 6) | Briefumschlag mit Marke | aus `internet-weg/briefumschlag.webp` |
+| `zeitung` | `src/assets/sims/haeufigkeitsanalyse/zeitung.webp` | 512 × 384 | Zählen; Üben (Art 4) | Zeitung mit Überschrift und Spalten | neu, Runde 114 Nr. 1 |
+| `striche` | `src/assets/sims/haeufigkeitsanalyse/strichliste.webp` | 512 × 384 | Zählen (Handy); Üben (Art 1) | Strichliste für E, N, A | neu, Runde 114 Nr. 2 |
+| `tastatur` | `src/assets/sims/haeufigkeitsanalyse/tastatur.webp` | 512 × 384 | Üben (Art 11) | Tastatur, E hervorgehoben | neu, Runde 114 Nr. 3 |
+| `detektiv` | `src/assets/sims/haeufigkeitsanalyse/detektiv-notizbuch.webp` | 512 × 384 | Substitution; Üben (Art 8) | Notizbuch mit Lupe | neu, Runde 114 Nr. 4 |
+| `setzkasten` | `src/assets/sims/haeufigkeitsanalyse/setzkasten-lettern.webp` | 512 × 384 | Gegenmittel Homophone; Üben (Art 7) | Setzkasten mit Lettern | neu, Runde 114 Nr. 5 |
+
+Prompts der neuen Fotos: `docs/BILDER-WUNSCHLISTE.md`, Runde 114.
 
 ### Asymmetrische Verschlüsselung (asymmetrische-verschluesselung)
 
@@ -5364,6 +5437,53 @@ Steckbrief: `docs/informatik/steckbriefe/normalisierung.md`. Ablage `src/assets/
 | `aktenvernichter` | `src/assets/sims/normalisierung/aktenvernichter.webp` | 384 × 384 | Üben (Löschanomalie) | gezeichnetes Gerät mit Papierstreifen |
 | `kopien` | `src/assets/sims/normalisierung/kopien.webp` | 384 × 384 | Üben (Redundanz, Normalformen) | vier versetzt gezeichnete gleiche Blätter |
 | `papierstuecke` | `src/assets/sims/normalisierung/papierstuecke.webp` | 384 × 384 | Verbund (schlechte Zerlegung); Üben | vier gezeichnete gerissene Papierstücke |
+
+### Texte als Bits: ASCII und Unicode (zeichencodierung)
+
+Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/assets/sims/zeichencodierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 56 Nr. 1–6); Titelbild Runde 56 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 56.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `steine` | `src/assets/sims/zeichencodierung/steine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `setzkasten` | `src/assets/sims/zeichencodierung/setzkasten.webp` (aus `endliche-automaten/setzkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schalter` | `src/assets/sims/zeichencodierung/schalter.webp` (aus `binaerzahlen/lichtschalter.webp`) | 384 × 384 | Selbst codieren; Üben | gezeichnetes Motiv |
+| `perlen` | `src/assets/sims/zeichencodierung/perlen.webp` (aus `listen/perlenkette.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `wuerfel` | `src/assets/sims/zeichencodierung/wuerfel.webp` (aus `halteproblem/spielwuerfel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `klemmbrett` | `src/assets/sims/zeichencodierung/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `umschlag` | `src/assets/sims/zeichencodierung/umschlag.webp` (aus `internet-weg/briefumschlag.webp`) | 384 × 384 | Falsch gelesen; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/zeichencodierung/lupe.webp` (aus `pseudocode-werkstatt/lupe.webp`) | 384 × 384 | Selbst codieren; Üben | gezeichnetes Motiv |
+| `woerterbuch` | `src/assets/sims/zeichencodierung/woerterbuch.webp` (aus `suchen/woerterbuch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/zeichencodierung/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `tastatur` | `src/assets/sims/zeichencodierung/tastatur.webp` | 384 × 384 | ASCII; Üben | gezeichnete Tastatur mit bunten Tasten |
+| `schreibmaschine` | `src/assets/sims/zeichencodierung/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
+| `globus` | `src/assets/sims/zeichencodierung/globus.webp` | 384 × 384 | Üben (Unicode) | gezeichneter Globus auf einem Fuß |
+| `lochstreifen` | `src/assets/sims/zeichencodierung/lochstreifen.webp` | 384 × 384 | Bitstrom; Üben | gezeichneter Papierstreifen mit Löchern in acht Reihen |
+| `morsetaste` | `src/assets/sims/zeichencodierung/morsetaste.webp` | 384 × 384 | Üben | gezeichnete Morsetaste |
+| `smiley` | `src/assets/sims/zeichencodierung/smiley.webp` | 384 × 384 | Unicode (leeres Textfeld); Üben | gezeichnetes lachendes Gesicht |
+
+### Bit, Byte und Datenmengen (datenmengen)
+
+Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`. Ablage `src/assets/sims/datenmengen/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 57 Nr. 1–6); Titelbild Runde 57 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 57.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `buecherregal` | `src/assets/sims/datenmengen/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 384 × 384 | Speicherbedarf (Text); Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/datenmengen/kamera.webp` (aus `handlungsreisender/kamera.webp`) | 384 × 384 | Speicherbedarf (Bild); Üben | gezeichnetes Motiv |
+| `speicherkarte` | `src/assets/sims/datenmengen/speicherkarte.webp` (aus `pixelgrafik/speicherkarte.webp`) | 384 × 384 | Speicher füllen; Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/datenmengen/handy.webp` (aus `laufzeit/handy.webp`) | 384 × 384 | Speicher füllen; Üben | gezeichnetes Motiv |
+| `router` | `src/assets/sims/datenmengen/router.webp` (aus `internet-weg/heimrouter.webp`) | 384 × 384 | Übertragung; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/datenmengen/stoppuhr.webp` (aus `bubble-sort/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/datenmengen/cd.webp` (aus `kreiszahl-pi/cd.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `netzwerkkabel` | `src/assets/sims/datenmengen/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/datenmengen/laptop.webp` (aus `halteproblem/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `speicherriegel` | `src/assets/sims/datenmengen/speicherriegel.webp` (aus `binaer-rechnen/speicherriegel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `messbecher` | `src/assets/sims/datenmengen/messbecher.webp` (aus `brueche-rechnen/messbecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kopfhoerer` | `src/assets/sims/datenmengen/kopfhoerer.webp` | 384 × 384 | Speicherbedarf (Ton); Üben | gezeichneter Kopfhörer |
+| `filmklappe` | `src/assets/sims/datenmengen/filmklappe.webp` | 384 × 384 | Speicherbedarf (Video); Üben | gezeichnete Filmklappe |
+| `usbstick` | `src/assets/sims/datenmengen/usbstick.webp` | 384 × 384 | Einheiten; Speicher füllen; Üben | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/datenmengen/festplatte.webp` | 384 × 384 | Speicher füllen; Üben | gezeichnete offene Festplatte mit Scheibe und Arm |
+| `schallplatte` | `src/assets/sims/datenmengen/schallplatte.webp` | 384 × 384 | Üben | gezeichnete Schallplatte |
+| `kartons` | `src/assets/sims/datenmengen/kartons.webp` | 384 × 384 | Üben | drei gezeichnete Kartons, groß, mittel und klein |
 
 ## Vorschaubilder beim Teilen (og:image)
 

@@ -24,7 +24,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Lernbereich 1: Informationen und Daten (13 Ustd.)", "Learning area 1: information and data (13 lessons)"),
           summary: L("Unterschied von Information und Daten, Darstellungsformen, Binärzahlen, Datenmengen und Einheiten, Objektorientierung am Klasse-Objekt-Attribut-Modell, Trennung von Inhalt und Design.", "Difference between information and data, forms of representation, binary numbers, data quantities and units, objects through the class-object-attribute model, separating content and design."),
-          simulations: ["binaerzahlen", "objekte-klassen"],
+          simulations: ["binaerzahlen", "objekte-klassen", "datenmengen"],
         },
         {
           code: "7.2",
@@ -71,7 +71,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.W",
           title: L("Wahlbereiche: Verschlüsselung von Informationen, Computer im Alltag, Computerspiele", "Elective areas: encryption of information, computers in daily life, computer games"),
           summary: L("Historische Verfahren (Substitution wie Cäsar oder Vigenère), Implementierung eines Spiels.", "Historical ciphers (substitution such as Caesar or Vigenère), implementing a game."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "vigenere"],
         },
       ],
     },
@@ -231,6 +231,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK8",
           title: L("Leistungskurs LB 8: Informationssicherheit (20 Ustd.)", "Advanced course LA 8: information security (20 lessons)"),
           summary: L("Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.", "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."),
+          simulations: ["haeufigkeitsanalyse"],
         },
         {
           code: "LK9",

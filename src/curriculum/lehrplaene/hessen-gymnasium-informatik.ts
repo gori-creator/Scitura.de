@@ -36,7 +36,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.2",
               title: L("Darstellung von Information", "Representing information"),
               summary: L("Analog und digital, Stellenwertsystem, Umrechnung zwischen Dezimal- und Binärzahlen mit dem Horner-Schema, Zeichencodes ASCII und Ausblick auf Unicode.", "Analogue and digital, place-value system, conversion between decimal and binary numbers with the Horner scheme, character codes ASCII and an outlook on Unicode."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "zeichencodierung"],
             },
             {
               code: "T1.3",
@@ -139,7 +139,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische Verfahren (Substitution, Transposition), Bewertung der Sicherheit, Modellierung und Implementierung eines Verfahrens, Schlüsseltausch nach Diffie-Hellman, Grundlagen von RSA und digitaler Signatur (nicht verbindlich).", "Symmetric methods (substitution, transposition), assessing security, modelling and implementing a method, Diffie-Hellman key exchange, basics of RSA and digital signatures (not mandatory)."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "haeufigkeitsanalyse", "transposition"],
         },
       ],
     },

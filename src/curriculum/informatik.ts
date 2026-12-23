@@ -69,11 +69,39 @@ export const informatik: Subject = {
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md
-          planned('zeichencodierung', L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'), [5, 11]),
+          {
+            id: 'zeichencodierung',
+            status: 'ready',
+            slug: L('zeichencodierung', 'character-encoding'),
+            title: L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'),
+            summary: L(
+              'Tippe einen Text, sieh seine Codes und Bits und schalte sie um. Finde heraus, wie viele Byte ein Umlaut oder ein Emoji braucht und wie Zeichensalat entsteht. Übersetze Wörter selbst in Bits und zurück.',
+              'Type a text, see its codes and bits and toggle them. Find out how many bytes an umlaut or an emoji needs and how text gets garbled. Translate words into bits and back yourself.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Zeichencodierung', 'Zeichenkodierung', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'Codepunkt', 'Bit', 'Byte', 'Binärcode', 'Umlaut', 'Emoji', 'Zeichensalat', 'Codieren', 'Decodieren', 'ASCII-Tabelle'],
+              ['character encoding', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'code point', 'bit', 'byte', 'binary code', 'umlaut', 'emoji', 'mojibake', 'garbled text', 'encoding', 'decoding', 'ASCII table'],
+            ),
+          },
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md
-          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+          {
+            id: 'datenmengen',
+            status: 'ready',
+            slug: L('datenmengen', 'amounts-of-data'),
+            title: L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'),
+            summary: L(
+              'Berechne, wie viel Speicher Text, Bild, Ton und Video brauchen. Rechne zwischen kB, MB und GB um, ordne Dateien nach ihrer Größe und schätze, wie lange eine Übertragung dauert. Fülle einen Speicher, bis nichts mehr passt.',
+              'Work out how much storage text, pictures, sound and video need. Convert between kB, MB and GB, put files in order of size and estimate how long a transfer takes. Fill a storage device until nothing more fits.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Datenmenge', 'Speicherbedarf', 'Bit', 'Byte', 'Kilobyte', 'Megabyte', 'Gigabyte', 'Terabyte', 'KiB', 'MiB', 'GiB', 'Kibibyte', 'Bitrate', 'Mbit/s', 'Übertragungsdauer', 'Download', 'Speicherplatz', 'Dateigröße', 'Komprimierung', 'Einheiten umrechnen'],
+              ['amount of data', 'storage', 'bit', 'byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'KiB', 'MiB', 'GiB', 'kibibyte', 'bit rate', 'Mbit/s', 'transfer time', 'download', 'file size', 'compression', 'converting units'],
+            ),
+          },
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md
@@ -926,7 +954,22 @@ export const informatik: Subject = {
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
-          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+          {
+            id: 'transposition',
+            status: 'ready',
+            slug: L('transposition-skytale', 'transposition-scytale'),
+            title: L('Transposition: die Skytale', 'Transposition: the scytale'),
+            summary: L(
+              'Text um einen Stab wickeln, Spalten nach einem Schlüsselwort vertauschen, mit dem Gartenzaun schreiben, Geheimtexte knacken und sehen, warum die Buchstabenhäufigkeit gleich bleibt. Mit Aufgaben.',
+              'Wrap text around a stick, rearrange columns by a keyword, write a rail fence, break ciphertexts and see why the letter frequencies stay the same. With tasks.',
+            ),
+            grades: [5, 11],
+            kmk: [],
+            keywords: L(
+              ['Transposition', 'Skytale', 'Spaltentransposition', 'Gartenzaun', 'Rail Fence', 'Verschlüsselung', 'Schlüsselwort', 'Klartext', 'Geheimtext', 'Buchstabenhäufigkeit', 'Substitution', 'Kryptologie', 'Geheimschrift', 'Anagramm'],
+              ['transposition', 'scytale', 'columnar transposition', 'rail fence', 'cipher', 'encryption', 'keyword', 'plaintext', 'ciphertext', 'letter frequency', 'substitution', 'cryptology', 'secret writing', 'anagram'],
+            ),
+          },
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md
@@ -934,7 +977,21 @@ export const informatik: Subject = {
         ]),
         topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
           // Nr. 59 in docs/INFORMATIK-PLAN.md
-          planned('haeufigkeitsanalyse', L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'), [7, 13]),
+          {
+            id: 'haeufigkeitsanalyse',
+            status: 'ready',
+            slug: L('haeufigkeitsanalyse', 'frequency-analysis'),
+            title: L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'),
+            summary: L(
+              'Buchstaben, Paare und Wörter zählen, Caesar und Substitution knacken, prüfen, wann die Methode versagt, und Gegenmittel wie Homophone ausprobieren. Mit Aufgaben.',
+              'Count letters, pairs and words, break Caesar and substitution ciphers, check when the method fails and try countermeasures such as homophones. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Häufigkeitsanalyse', 'Kryptoanalyse', 'Buchstabenhäufigkeit', 'Geheimtext', 'Caesar', 'Substitution', 'monoalphabetisch', 'Bigramme', 'Chi-Quadrat', 'Homophone', 'Codes knacken', 'Geheimschrift'],
+              ['frequency analysis', 'cryptanalysis', 'letter frequency', 'ciphertext', 'Caesar', 'substitution', 'monoalphabetic', 'bigrams', 'chi-square', 'homophones', 'code breaking', 'secret writing'],
+            ),
+          },
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md
@@ -946,7 +1003,21 @@ export const informatik: Subject = {
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
-          planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
+          {
+            id: 'vigenere',
+            status: 'ready',
+            slug: L('vigenere-verschluesselung', 'vigenere-cipher'),
+            title: L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'),
+            summary: L(
+              'Mit Schlüsselwort und Vigenère-Quadrat verschlüsseln, die Häufigkeiten mit Caesar vergleichen und den Schlüssel mit Kasiski-Test und Spaltenanalyse finden. Mit Aufgaben.',
+              'Encrypt with a keyword and the Vigenère square, compare letter frequencies with Caesar and find the key with the Kasiski test and column analysis. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Vigenère', 'Vigenere', 'Schlüsselwort', 'polyalphabetisch', 'Kasiski', 'Kryptoanalyse', 'Friedman', 'Koinzidenzindex', 'Alberti', 'Verschlüsselung', 'Kryptologie'],
+              ['Vigenère', 'Vigenere', 'keyword', 'polyalphabetic', 'Kasiski', 'cryptanalysis', 'Friedman', 'index of coincidence', 'Alberti', 'encryption', 'cryptology'],
+            ),
+          },
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
