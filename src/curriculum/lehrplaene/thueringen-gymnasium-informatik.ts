@@ -75,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg", "objekte-klassen", "lauflaengencodierung", "huffman"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen", "lauflaengencodierung"],
         },
         {
           code: "W7.2",
