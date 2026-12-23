@@ -201,6 +201,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 5",
           title: L("Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.)", "Operating systems, processes and concurrency (basic level: concurrent processes) (approx. 23 h)"),
           summary: L("Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.).", "Tasks and structure of operating systems, scheduling strategies (advanced only), resource allocation graph, threads, synchronisation with monitor (advanced also semaphore); basic level only concurrent processes (about 9 h)."),
+          simulations: ["synchronisation", "scheduling"],
         },
         {
           code: "Inf12 6",
