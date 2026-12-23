@@ -54,7 +54,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.2.2",
               title: L("Rechneraufbau, Grundschaltungen und Netze", "Computer structure, basic circuits and networks"),
               summary: L("Logische Funktionen und Grundbausteine, Grundschaltungen (Flipflop, Halb- und Volladdierer), EVA-Prinzip und von-Neumann-Rechner, Dateiverwaltung, Prozesse, Intranet und Internet.", "Logic functions and basic building blocks, basic circuits (flip-flop, half and full adder), IPO principle and von Neumann computer, file management, processes, intranet and internet."),
-              simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner", "scheduling"],
+              simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner", "scheduling", "dateisystem"],
             },
           ],
         },

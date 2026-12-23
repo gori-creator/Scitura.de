@@ -25,7 +25,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Das Projekt ist so groß, dass Typprüfung und Build mehr als die üblichen 4 GB Speicher brauchen.
     env:
+      NODE_OPTIONS: --max-old-space-size=8192
       STRATO_HOST: ${{ secrets.STRATO_HOST }}
       STRATO_USER: ${{ secrets.STRATO_USER }}
       LFTP_PASSWORD: ${{ secrets.STRATO_PASSWORD }}

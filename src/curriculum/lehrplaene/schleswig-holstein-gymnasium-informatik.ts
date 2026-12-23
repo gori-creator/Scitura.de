@@ -25,19 +25,19 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D1",
           title: L("Daten und Informationen: Datenerfassung", "Data and information: data collection"),
           summary: L("Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten.", "Collecting data and representing it digitally, distinguishing information and data, reducing to what is relevant (abstraction, redundancy), judging credibility of information (metadata, mail headers), assessing analysis of large data sets and personalisation."),
-          simulations: ["datenspuren"],
+          simulations: ["datenspuren", "abtasten"],
         },
         {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung", "huffman"],
+          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung", "huffman", "dateisystem"],
         },
         {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
-          simulations: ["pixelgrafik", "objekte-klassen"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik"],
         },
         {
           code: "I1",
@@ -49,7 +49,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
-          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen"],
+          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen", "abtasten"],
         },
         {
           code: "I3",
@@ -85,7 +85,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
-          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur", "https-hybrid"],
         },
         {
           code: "N3",
@@ -110,7 +110,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK2",
           title: L("Betriebs- und Kommunikationssysteme: Betriebssysteme", "Operating and communication systems: operating systems"),
           summary: L("Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked).", "Tasks of an operating system (file, memory, process, user and rights management), authentication, file system (FAT, hierarchy, links), access rights, processes and their states (ready, running, blocked)."),
-          simulations: ["synchronisation", "scheduling"],
+          simulations: ["synchronisation", "scheduling", "dateisystem"],
         },
         {
           code: "BK3",

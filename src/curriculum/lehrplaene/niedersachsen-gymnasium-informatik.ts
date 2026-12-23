@@ -55,7 +55,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Speichern von Daten", "Storing data"),
           summary: L("Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).", "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."),
-          simulations: ["pixelgrafik", "datenmengen", "lauflaengencodierung"],
+          simulations: ["pixelgrafik", "datenmengen", "lauflaengencodierung", "vektorgrafik", "dateisystem"],
         },
         {
           code: "S2.3",
@@ -186,7 +186,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.1",
               title: L("Kryptologie", "Cryptology"),
               summary: L("Polyalphabetische Substitution (Vigenère), Sicherheit symmetrischer Verfahren, symmetrische und asymmetrische Verschlüsselung, digitale Signaturen und Zertifikate. Nur eA: ein symmetrisches Verfahren entwerfen, moderne Blockchiffren.", "Polyalphabetic substitution (Vigenère), security of symmetric ciphers, symmetric and asymmetric encryption, digital signatures and certificates. Advanced level only: designing a symmetric cipher, modern block ciphers."),
-              simulations: ["asymmetrische-verschluesselung", "vigenere", "hashwert-signatur"],
+              simulations: ["asymmetrische-verschluesselung", "vigenere", "hashwert-signatur", "blockchiffre"],
             },
             {
               code: "LF2.2",

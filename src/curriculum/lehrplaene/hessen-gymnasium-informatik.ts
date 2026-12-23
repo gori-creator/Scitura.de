@@ -36,7 +36,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.2",
               title: L("Darstellung von Information", "Representing information"),
               summary: L("Analog und digital, Stellenwertsystem, Umrechnung zwischen Dezimal- und Binärzahlen mit dem Horner-Schema, Zeichencodes ASCII und Ausblick auf Unicode.", "Analogue and digital, place-value system, conversion between decimal and binary numbers with the Horner scheme, character codes ASCII and an outlook on Unicode."),
-              simulations: ["binaerzahlen", "zeichencodierung"],
+              simulations: ["binaerzahlen", "zeichencodierung", "abtasten"],
             },
             {
               code: "T1.3",
@@ -60,6 +60,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.2",
               title: L("Hypertext, HTML und CSS", "Hypertext, HTML and CSS"),
               summary: L("Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien.", "Structure of hypertext and tree-like structures (also file systems, DNS), syntax and semantics of HTML elements, formatting with CSS files."),
+              simulations: ["dateisystem"],
             },
             {
               code: "T2.3",
@@ -104,7 +105,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische und asymmetrische Verfahren, Caesar-Chiffre und Chiffrierscheibe, Hashfunktionen, Transport- und Ende-zu-Ende-Verschlüsselung, HTTPS, Datenschutz und Datensicherheit.", "Symmetric and asymmetric methods, Caesar cipher and cipher disc, hash functions, transport and end-to-end encryption, HTTPS, data protection and security."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur", "https-hybrid"],
         },
       ],
     },
@@ -123,6 +124,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "E.2",
           title: L("HTML-Dokumente", "HTML documents"),
           summary: L("HTML5-Grundgerüst, Elemente, Tags, Attribute und Hyperlinks, Dokumentbaum und Schachtelung, CSS3 (Selektoren, Grid-Layout), Formulare und Versand der Eingabedaten.", "HTML5 skeleton, elements, tags, attributes and hyperlinks, document tree and nesting, CSS3 (selectors, grid layout), forms and sending input data."),
+          simulations: ["dateisystem"],
         },
         {
           code: "E.3",
@@ -255,6 +257,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.2",
           title: L("Q4 Prolog als logische Programmiersprache", "Q4 Prolog as a logic programming language"),
           summary: L("Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen.", "Facts, rules, predicates (also simple recursive ones), queries, applications such as kinship relations, transport connections and logic puzzles; advanced level: lists and list operations."),
+          simulations: ["wissensbasis"],
         },
       ],
     },

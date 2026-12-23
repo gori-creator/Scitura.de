@@ -65,7 +65,21 @@ export const informatik: Subject = {
             ),
           },
           // Nr. 47 in docs/INFORMATIK-PLAN.md
-          planned('vektorgrafik', L('Vektor- und Rastergrafik', 'Vector and raster graphics'), [5, 10]),
+          {
+            id: 'vektorgrafik',
+            status: 'ready',
+            slug: L('vektorgrafik-und-rastergrafik', 'vector-and-raster-graphics'),
+            title: L('Vektor- und Rastergrafik', 'Vector and raster graphics'),
+            summary: L(
+              'Zeichne mit Kreisen, Rechtecken, Dreiecken und Linien und ändere ihre Attributwerte. Vergrößere dieselbe Zeichnung als Vektor- und als Pixelbild, beobachte, wie aus einer Figur Pixel werden und was Kantenglättung bewirkt, und vergleiche die Dateigrößen. Mit Aufgaben auf zwei Niveaus.',
+              'Draw with circles, rectangles, triangles and lines and change their attribute values. Magnify the same drawing as a vector and as a pixel picture, watch how a figure turns into pixels and what anti-aliasing does, and compare the file sizes. With tasks on two levels.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Vektorgrafik', 'Rastergrafik', 'Pixelgrafik', 'Objekt', 'Attribut', 'Attributwert', 'Klasse', 'SVG', 'Kreis', 'Rechteck', 'Zoom', 'Vergrößern', 'Rasterisierung', 'Kantenglättung', 'Antialiasing', 'Speicherbedarf', 'Dateigröße', 'Logo', 'Zeichenprogramm'],
+              ['vector graphics', 'raster graphics', 'bitmap', 'object', 'attribute', 'attribute value', 'class', 'SVG', 'circle', 'rectangle', 'zoom', 'magnify', 'rasterisation', 'anti-aliasing', 'storage size', 'file size', 'logo', 'drawing program'],
+            ),
+          },
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md
@@ -156,7 +170,21 @@ export const informatik: Subject = {
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
-          planned('dateisystem', L('Ordner, Pfade und Bäume', 'Folders, paths and trees'), [5, 8]),
+          {
+            id: 'dateisystem',
+            status: 'ready',
+            slug: L('ordner-pfade-baeume', 'folders-paths-trees'),
+            title: L('Ordner, Pfade und Bäume', 'Folders, paths and trees'),
+            summary: L(
+              'Öffne Ordner und finde Dateien im Ordnerbaum. Lies absolute und relative Pfade ab, gehe einen Weg mit .. selbst, verschiebe oder kopiere Ordner und prüfe, ob ein Verweis danach noch stimmt. Erkenne Dateitypen an der Endung und übe mit Aufgaben auf zwei Niveaus.',
+              'Open folders and find files in the folder tree. Read absolute and relative paths, walk a path with .. yourself, move or copy folders and check whether a link still works afterwards. Recognise file types by their ending and practise with tasks on two levels.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Ordner', 'Datei', 'Verzeichnis', 'Dateisystem', 'Ordnerbaum', 'Pfad', 'absoluter Pfad', 'relativer Pfad', 'Wurzel', 'Dateiendung', 'Dateityp', 'verschieben', 'kopieren', 'Verweis', 'Baum', 'Hierarchie', 'Dateiverwaltung'],
+              ['folder', 'file', 'directory', 'file system', 'folder tree', 'path', 'absolute path', 'relative path', 'root', 'file extension', 'file type', 'move', 'copy', 'link', 'tree', 'hierarchy', 'file management'],
+            ),
+          },
         ]),
         topic('hypertext-html', L('Hypertext und HTML', 'Hypertext and HTML'), [
           // Nr. 53 in docs/INFORMATIK-PLAN.md
@@ -200,7 +228,21 @@ export const informatik: Subject = {
         ]),
         topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md
-          planned('abtasten', L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'), [7, 10]),
+          {
+            id: 'abtasten',
+            status: 'ready',
+            slug: L('analog-und-digital', 'analog-and-digital'),
+            title: L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'),
+            summary: L(
+              'Ordne Dinge aus dem Alltag nach analog und digital. Taste einen Ton, einen Klang, eine Temperaturkurve oder einen Herzschlag ab, wähle Abtastrate und Bittiefe und beobachte Treppenkurve, Rundungsfehler und falsche Töne. Berechne die Größe einer Aufnahme und übe mit Aufgaben auf zwei Niveaus.',
+              'Sort everyday things into analog and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['analog', 'digital', 'Digitalisierung', 'Abtasten', 'Abtastrate', 'Sampling', 'Quantisieren', 'Bittiefe', 'Messwert', 'Stufe', 'Rundungsfehler', 'Aliasing', 'Abtasttheorem', 'Audio', 'Ton', 'CD', 'Sensor', 'Analog-Digital-Wandler', 'Dateigröße'],
+              ['analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analog-to-digital converter', 'file size'],
+            ),
+          },
         ]),
       ],
     }),
@@ -1149,6 +1191,25 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
+          // Nr. 76 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'blockchiffre',
+            status: 'ready',
+            slug: L('moderne-blockchiffren', 'modern-block-ciphers'),
+            title: L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'),
+            summary: L(
+              'Eine kleine 16-Bit-Blockchiffre als Lernmodell: Runden aus XOR, Ersetzen und Vertauschen, Lawineneffekt, Betriebsarten am Pixelbild und Schlüssellänge. Mit Aufgaben.',
+              'A small 16-bit block cipher as a learning model: rounds of XOR, substitution and permutation, avalanche effect, modes of operation on a pixel picture and key length. With tasks.',
+            ),
+            grades: [8, 13],
+            kmk: [],
+            keywords: L(
+              ['Blockchiffre', 'symmetrische Verschlüsselung', 'Substitution', 'Permutation', 'XOR', 'Rundenschlüssel', 'Lawineneffekt', 'Verwirrung', 'Streuung', 'ECB', 'CBC', 'Betriebsart', 'Schlüssellänge', 'AES', 'DES', 'Kerckhoffs'],
+              ['block cipher', 'symmetric encryption', 'substitution', 'permutation', 'XOR', 'round key', 'avalanche effect', 'confusion', 'diffusion', 'ECB', 'CBC', 'mode of operation', 'key length', 'AES', 'DES', 'Kerckhoffs'],
+            ),
+          },
+        ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
           {
@@ -1188,7 +1249,22 @@ export const informatik: Subject = {
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
-          planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
+          {
+            id: 'https-hybrid',
+            status: 'ready',
+            slug: L('hybride-verschluesselung-https', 'hybrid-encryption-https'),
+            title: L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'),
+            summary: L(
+              'Sitzungsschlüssel verpacken, Zeiten vergleichen, eine gesicherte Verbindung mit Zertifikat durchgehen und prüfen, wer was sieht: Transport oder Ende-zu-Ende. Mit Aufgaben.',
+              'Wrap a session key, compare times, walk through a secured connection with a certificate and check who sees what: transport or end-to-end. With tasks.',
+            ),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(
+              ['hybride Verschlüsselung', 'HTTPS', 'TLS', 'Sitzungsschlüssel', 'Zertifikat', 'Transportverschlüsselung', 'Ende-zu-Ende', 'Metadaten', 'öffentlicher Schlüssel', 'symmetrisch', 'asymmetrisch', 'Browserwarnung', 'Kryptologie'],
+              ['hybrid encryption', 'HTTPS', 'TLS', 'session key', 'certificate', 'transport encryption', 'end-to-end', 'metadata', 'public key', 'symmetric', 'asymmetric', 'browser warning', 'cryptology'],
+            ),
+          },
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
           // Nr. 63 in docs/INFORMATIK-PLAN.md
@@ -1218,10 +1294,6 @@ export const informatik: Subject = {
               ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
             ),
           },
-        ]),
-        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
-          // Nr. 76 in docs/INFORMATIK-PLAN.md
-          planned('blockchiffre', L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'), [12, 13]),
         ]),
       ],
     }),
@@ -1399,7 +1471,21 @@ export const informatik: Subject = {
         ]),
         topic('wissensbasen', L('Wissensbasen', 'Knowledge bases'), [
           // Nr. 78 in docs/INFORMATIK-PLAN.md
-          planned('wissensbasis', L('Wissensbasis und Schlussfolgern', 'Knowledge base and reasoning'), [10, 13]),
+          {
+            id: 'wissensbasis',
+            status: 'ready',
+            slug: L('wissensbasis-und-schlussfolgern', 'knowledge-base-and-reasoning'),
+            title: L('Wissensbasis und Schlussfolgern', 'Knowledge base and reasoning'),
+            summary: L(
+              'Aus Fakten und Regeln neue Aussagen ableiten: Anfragen mit Suchbaum und Rückverfolgung, Tiere durch Vorwärtsverkettung bestimmen, beide Richtungen vergleichen und die Grenzen erkunden (geschlossene Welt, Ausnahmen, Endlosschleife). Mit Aufgaben auf zwei Niveaus.',
+              'Derive new statements from facts and rules: queries with a search tree and backtracking, identify animals by forward chaining, compare both directions and explore the limits (closed world, exceptions, endless loop). With tasks on two levels.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Wissensbasis', 'Fakten', 'Regeln', 'Anfrage', 'Inferenz', 'Schlussfolgern', 'Vorwärtsverkettung', 'Rückwärtsverkettung', 'logische Programmierung', 'Prolog', 'Suchbaum', 'Backtracking', 'Rückverfolgung', 'geschlossene Welt', 'Expertensystem', 'Prädikat', 'Rekursion', 'künstliche Intelligenz', 'KI'],
+              ['knowledge base', 'facts', 'rules', 'query', 'inference', 'reasoning', 'forward chaining', 'backward chaining', 'logic programming', 'Prolog', 'search tree', 'backtracking', 'closed-world assumption', 'expert system', 'predicate', 'recursion', 'artificial intelligence', 'AI'],
+            ),
+          },
         ]),
       ],
     }),

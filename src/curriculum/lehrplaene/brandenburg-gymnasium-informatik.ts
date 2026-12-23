@@ -30,7 +30,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.2",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt.", "Structure and properties of computer systems, operating hardware and software, structured file storage, data security, the IPO principle, network communication; optionally a physical computing project."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "dateisystem"],
         },
         {
           code: "3.3",
@@ -76,7 +76,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.10",
           title: L("Digitale Bilder und Visualisierung (Wahlthemenfeld)", "Digital images and visualisation (elective topic field)"),
           summary: L("Digitalisierung von Bildern, Raster- und Vektorgrafik, Farbmodelle, Bildbearbeitung und -manipulation, softwaregenerierte Grafiken (z. B. Turtle-Grafik, rekursive Algorithmen).", "Digitising images, raster and vector graphics, colour models, image editing and manipulation, software-generated graphics (e.g. turtle graphics, recursive algorithms)."),
-          simulations: ["pixelgrafik", "rekursion"],
+          simulations: ["pixelgrafik", "rekursion", "vektorgrafik"],
         },
       ],
     },

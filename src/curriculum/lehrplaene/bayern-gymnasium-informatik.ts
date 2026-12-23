@@ -24,7 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
-          simulations: ["pixelgrafik", "objekte-klassen"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik"],
         },
         {
           code: "NT6 2.2",
@@ -36,6 +36,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.3",
           title: L("Hierarchische Informationsstrukturen – Dateisystem (ca. 5 Std.)", "Hierarchical information structures – file system (approx. 5 h)"),
           summary: L("Informationen hierarchisch ordnen (Baumdiagramme), Dateisystem mit Ordnern und Pfaden analysieren und nutzen.", "Arranging information hierarchically (tree diagrams), analysing and using a file system with folders and paths."),
+          simulations: ["dateisystem"],
         },
       ],
     },
@@ -244,7 +245,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 4",
           title: L("Künstliche Intelligenz (ca. 18 Std.)", "Artificial intelligence (approx. 18 h)"),
           summary: L("Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens.", "Artificial neural networks (forward propagation, influence of training data and hyperparameters), k-means as unsupervised learning, types of learning, evaluating fields of use; advanced level (about 34 h) additionally knowledge bases and inference and applying a learning method."),
-          simulations: ["neuronales-netz", "k-means"],
+          simulations: ["neuronales-netz", "k-means", "wissensbasis"],
         },
         {
           code: "Inf13 5",

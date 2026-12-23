@@ -42,6 +42,81 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/quantenbit.
 |---|---|---|---|
 | 6 | `quantenbit` | a coin spinning on a table next to a brass compass with a single needle and two polarising filter discs | offen |
 
+## Runde 133 · Informatik: Bilder für `wissensbasis` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r133-<lauf>`.
+
+Stammbaum, Suchbaum und Regeln zeichnet die Simulation selbst. Elf Fotos (Karteikasten, Lupe, Puzzle, Bücherregal, Laptop und sechs Tiere) sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/wissensbasis.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `arztkoffer.webp` | 512 × 384 | transparent | wissensbasis | mittel | offen |
+
+**1. `arztkoffer.webp`** – Regel oder gelernt (nur Sinnbild für Expertensysteme).
+
+> A closed classic leather doctor's bag with a metal clasp, standing on a table, no symbols
+
+**2. Titelbild `wissensbasis`** (Regeln `docs/VORSCHAUBILDER.md`, Ablage `incoming/vorschau/`), Motiv:
+
+> a wooden card index drawer with plain cards next to small blank wooden name badges connected by thin cords in the shape of a family tree
+
+## Runde 64 · Informatik: Bilder für `dateisystem` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–63 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r64-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Ordnerbäume, Pfade und Dateisymbole zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/dateisystem.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `aktenschrank.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 2 | `sammelmappe.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 3 | `wegweiser.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 4 | `wanderkarte.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 5 | `umzugskartons.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 6 | `filmklappe.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 7 | `koffer.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 8 | `festplatte.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Ordnerbaum; Üben | 290 × 170 / – | gezeichneter Aktenschrank | Schrank, Schublade, Mappe: das Vorbild für ineinander liegende Ordner. |
+| 2 | Ordnerbaum; Üben | 290 × 170 / – | gezeichnete Mappe mit Blättern | Eine Mappe hält Blätter zusammen, ein Ordner Dateien. |
+| 3 | Pfade; Üben | 290 × 170 / – | gezeichneter Wegweiser | Gilt nur an seinem Standort: Bild für den relativen Pfad. |
+| 4 | Selbst gehen; Üben | 290 × 170 / – | gezeichnete Wanderkarte | Der Weg hängt vom Startpunkt ab. |
+| 5 | Verschieben; Üben | 180 × 138 / – | gezeichnete Kartons | Was zusammen in einem Karton umzieht, bleibt zusammen. |
+| 6 | Dateitypen | 330 × 210 / 160 × 240 | gezeichnete Filmklappe | Steht für Videodateien. |
+| 7 | Dateitypen; Üben | 330 × 210 / 160 × 240 | gezeichneter Koffer | Vieles in einem gepackt: Bild für ein Archiv. |
+| 8 | Üben | 270 × 206 / 330 × 170 | gezeichnete Festplatte | Darauf liegen die Dateien. |
+
+### Prompts
+
+1. > A light grey metal filing cabinet with four drawers, the second drawer pulled open so that coloured hanging folders are visible, seen at a slight angle from the front
+2. > A yellow cardboard document folder, half open, with a few blank white sheets of paper sticking out at the top
+3. > A wooden signpost with three blank wooden arrow boards pointing left and right, no writing on the boards
+4. > An unfolded paper hiking map with green areas, a blue river and one red dashed trail, lying slightly angled, no letters or numbers
+5. > A small stack of three brown cardboard moving boxes, the top one open, no printing
+6. > A black and white film clapperboard with an empty black slate, slightly opened, no writing
+7. > A small brown vintage suitcase, closed, with two leather straps, seen from the front
+8. > An opened 3.5 inch hard disk drive seen from above, shiny platter and read arm visible, no label
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `dateisystem` | a light wooden desk with an open filing drawer full of coloured hanging folders on the left and small paper folders laid out on the desk as a branching tree connected by white string on the right, soft light from the left, no people, no writing | offen |
+
 ## Runde 132 · Informatik: Bilder für `lineare-regression` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r132-<lauf>`.
@@ -80,6 +155,176 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-reg
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 5 | `lineare-regression` | a glass ice cream dish and a thermometer next to a pin board with coloured pins and a straight string stretched through them | offen |
+
+## Runde 131 · Informatik: Bilder für `blockchiffre` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r131-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bitfelder, Tabellen, Diagramme und Pixelbilder zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Mischen, Ersetzen und Aufbewahren. Vierzehn weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/blockchiffre.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mixer.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 2 | `teig-kneten.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 3 | `tresor.webp` | 512 × 384 | transparent | blockchiffre | hoch | offen |
+| 4 | `usb-stick.webp` | 512 × 384 | transparent | blockchiffre | mittel | offen |
+| 5 | `festplatte.webp` | 512 × 384 | transparent | blockchiffre | mittel | offen |
+
+**1. `mixer.webp`** – Eine Runde, Lawineneffekt, Irrtum 2.
+
+> A kitchen stand blender with a glass jug holding colourful fruit pieces, lid closed, not running
+
+**2. `teig-kneten.webp`** – Lawineneffekt, Irrtum 2.
+
+> A ball of bread dough half folded over on a floured wooden board, a plain wooden rolling pin beside it
+
+**3. `tresor.webp`** – Schlüssellänge, Irrtum 3, Üben.
+
+> A small grey steel home safe with a round dial and handle, door closed, seen at a slight angle
+
+**4. `usb-stick.webp`** – Schlüssellänge.
+
+> A plain metal USB flash drive without any marking, cap removed, lying flat
+
+**5. `festplatte.webp`** – Schlüssellänge.
+
+> An opened computer hard disk drive showing the shiny platter and the read arm, no labels
+
+**6. Titelbild `blockchiffre`** (Regeln `docs/VORSCHAUBILDER.md`, Ablage `incoming/vorschau/`), Motiv:
+
+> a small square grid of dark and light wooden tiles next to a brass padlock, a few tiles slightly lifted as if being shuffled
+
+## Runde 130 · Informatik: Bilder für `https-hybrid` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r130-<lauf>`.
+
+Schlüssel, Bytes, Tabellen, Diagramme, Zertifikate und Namensschilder zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbilder dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/https-hybrid.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tresor.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 2 | `schluessel-schachtel.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 3 | `vorhaengeschloss.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 4 | `postkarte.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 5 | `serverschrank.webp` | 512 × 384 | transparent | https-hybrid | mittel | offen |
+| 6 | `https-hybrid.webp` (Titelbild) | wie `docs/VORSCHAUBILDER.md` | voll | vorschau | mittel | offen |
+
+### Prompts und Stellen
+
+| Nr. | Stelle | Prompt |
+|---|---|---|
+| 1 | Hybrides Prinzip, Warum hybrid?, Irrtum 2, Üben | A small sturdy steel safe with a closed door and a round dial without any marks |
+| 2 | Hybrides Prinzip, Irrtum 2, Üben | A small old brass key lying next to a little wooden box with a closed metal hasp |
+| 3 | Zertifikat prüfen, Wer sieht was?, Irrtum 1, Üben | A single closed brass padlock standing upright |
+| 4 | Wer sieht was? (http), Üben | A blank postcard lying at a slight angle, a simple painted landscape edge, empty writing lines |
+| 5 | Transport oder Ende-zu-Ende, Irrtum 4, Üben | A generic open server rack with several plain server units and small status lights, no brand design |
+| 6 | Titelkarte | A small brass key in a wooden box with a padlock in front, a laptop and a smartphone on either side connected by a sealed envelope (Stil wie `docs/VORSCHAUBILDER.md`) |
+
+## Runde 63 · Informatik: Bilder für `abtasten` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–62 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r63-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Kurven, Messpunkte, Stufen und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/abtasten.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mikrofon.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 2 | `schallplatte.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 3 | `treppe.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 4 | `digitalthermometer.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 5 | `digitalwecker.webp` | 384 × 384 | transparent | abtasten | mittel | offen |
+| 6 | `kopfhoerer.webp` | 384 × 384 | transparent | abtasten | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Analog oder digital?; Abtasten; Dateigröße; Üben | 400 × 380 / 328 × 260 | gezeichnetes Mikrofon | Es macht aus Schall eine stufenlose Spannung. |
+| 2 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichnete Schallplatte | Die Rille ist eine analoge Aufnahme. |
+| 3 | Analog oder digital?; Quantisieren; Üben | 400 × 380 / 328 × 260 | gezeichnete Treppe | Nur einzelne Höhen: Vorbild für die Stufen beim Runden. |
+| 4 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichnetes Digitalthermometer | Es zeigt nur Werte in Zehntelschritten. |
+| 5 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichneter Digitalwecker | Von Minute zu Minute springt die Anzeige. |
+| 6 | Zu selten gemessen; Üben | 220 × 100 / – | gezeichneter Kopfhörer | Hier wird aus Zahlen wieder Schall. |
+
+### Prompts
+
+1. > A silver studio microphone on a small black table stand, seen from the front, no brand, no writing
+2. > A black vinyl record on a simple turntable with the tone arm resting on the groove, plain red label without any writing, seen at an angle from above
+3. > A short straight wooden staircase with five steps, seen exactly from the side so that the step profile is clearly visible
+4. > A white digital clinical thermometer lying diagonally, the display is switched on but shows an empty pale green screen, no digits, no brand
+5. > A small black digital alarm clock with a switched-off dark display, seen from the front, no digits, no brand
+6. > A pair of dark blue over-ear headphones standing upright, seen at a slight angle, no brand
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `abtasten` | a silver studio microphone on the left, a smooth white wave made of string laid out in the middle and next to it the same wave built from small wooden blocks as a staircase, on a light wooden desk, soft light from the left, no people, no writing | offen |
+
+## Runde 62 · Informatik: Bilder für `vektorgrafik` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–61 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r62-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Objekte, Raster, Pixel, Balken und Tabellen zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vektorgrafik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `papierformen.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 2 | `verkehrsschild.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 3 | `landkarte.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 4 | `plakatwand.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+| 5 | `schneideplotter.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+| 6 | `zirkel.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Objekte und Attribute; Üben | 304 × 80 / – | gezeichnete Papierformen | Objekte liegen übereinander: Das zuletzt gelegte verdeckt die anderen. |
+| 2 | Speicherbedarf (Motiv Schild); Üben | 250 × 170 / 328 × 90 | gezeichnetes Dreiecksschild | Wenige klare Formen: das Musterbeispiel für eine Vektorgrafik. |
+| 3 | Speicherbedarf (Motiv Stadtplan); Üben | 250 × 170 / 328 × 90 | gezeichnete Faltkarte | Straßen und Häuser bestehen aus Linien und Flächen. |
+| 4 | Speicherbedarf; Üben | 250 × 170 / – | gezeichnete Plakatwand | Eine Vektordatei reicht für den Aufkleber und für das Riesenplakat. |
+| 5 | Speicherbedarf; Üben | 250 × 170 / – | gezeichneter Schneideplotter | Er fährt Umrisse ab und braucht darum Vektordaten. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Zirkel | Mittelpunkt und Radius reichen, um einen Kreis festzulegen. |
+
+### Prompts
+
+1. > Three flat cut-out paper shapes lying on top of each other and partly overlapping, a blue rectangle at the bottom, a red circle in the middle and a green triangle on top, seen from directly above
+2. > A triangular warning road sign with a red border and an empty white centre on a short grey metal post, seen from the front, no symbol on it
+3. > A partly unfolded paper town map with coloured roads, green parks and a blue river, seen at a slight angle from above, no labels, no writing
+4. > A large free-standing billboard on two wooden posts showing a simple picture of an orange circle over a blue triangle, seen from the front, no writing
+5. > A small white desktop cutting plotter with a red vinyl sheet coming out at the front, a star shape cut into the sheet, seen at a slight angle, no writing, display switched off
+6. > A metal drawing compass standing upright on a white sheet of paper with a freshly drawn pencil circle, seen at a slight angle from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `vektorgrafik` | a drawing tablet-sized sheet of paper with a bright red circle and a blue triangle cut from paper on the left, and the same circle and triangle built from small square coloured tiles on the right, on a light wooden desk, soft light from the left, no people, no writing | offen |
 
 ## Runde 129 · Informatik: Bilder für `synchronisation` · offen (23.12.2026)
 
