@@ -394,9 +394,8 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
         {
           code: "H7",
           title: L("Kryptologie (GK 20 %, im LK in Halbjahr 2)", "Cryptology (GK 20 %, advanced course in half-year 2)"),
-          simulations: ["vigenere"],
+          simulations: ["vigenere", "diffie-hellman"],
           summary: L("Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels).", "Scytale, Caesar, Vigenère and attacks, Diffie-Hellman and RSA with small numbers (GK without computing the private key)."),
-          simulations: ["diffie-hellman"],
         },
         {
           code: "H8",
