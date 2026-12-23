@@ -28,7 +28,7 @@ Klassenstufen: 9–13 · Länder: HH S3.4 (1) (aus `docs/INFORMATIK-PLAN.md`) ·
 | Beim Lebensspiel muss man mitspielen oder es gibt Zufall. | Dasselbe Startmuster führt immer zum selben Ergebnis. |
 | Der Gleiter ist ein Ding, das sich bewegt. | Keine Zelle bewegt sich; nur das Muster wandert. |
 | Einfache Regeln ergeben einfache Muster. | Regel 30 sieht zufällig aus, Regel 110 mischt Ordnung und Unruhe. |
-| Für einen Stau braucht es eine Baustelle oder einen Unfall. | Ab der halben Dichte entsteht er von selbst. |
+| Für einen Stau braucht es eine Baustelle oder einen Unfall. | Über der halben Dichte entsteht er von selbst. |
 
 ## Ansichten
 
