@@ -6845,3 +6845,43 @@ Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls
 | `rolle` | `src/assets/sims/drehimpuls/papprolle.webp` | 512 × 384 | Wettrollen; Körper; Üben | gezeichneter Hohlzylinder von vorn; Prompt: A thick plain brown cardboard tube (hollow cylinder) lying on its side, the circular opening facing slightly towards the viewer, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `komet` | `src/assets/sims/drehimpuls/komet.webp` | 512 × 384 | Komet; Üben | gezeichneter Kern mit Schweif; Prompt: A comet with a small irregular icy nucleus, a bright coma and a long soft bluish tail pointing to the lower left, no stars, no background, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `schluessel` | `src/assets/sims/drehimpuls/drehmomentschluessel.webp` | 512 × 384 | Drehmoment; Üben | gezeichneter Griff mit Ratschenkopf; Prompt: A torque wrench with a ratchet head and a black rubber grip lying horizontally, no scale numbers, no brand, seen from above, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+## Physik: Röntgenstrahlung (`roentgen`)
+
+Steckbrief: `docs/steckbriefe/roentgen.md`. Ablage `src/assets/sims/roentgen/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 144 Nr. 1–13); Titelbild Runde 144 Nr. 14, bis dahin `thumb.svg`. Strahlen, Spektren, Kristallebenen, Körpermodell, Diagramme und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `geraet` | `src/assets/sims/roentgen/roentgengeraet.webp` (aus `em-spektrum/roentgengeraet.webp`) | wie dort | Röntgenröhre, Spektrum, Üben | Kasten mit Röhre |
+| `bleiblock` | `src/assets/sims/roentgen/bleiblock.webp` (aus `strahlenschutz/bleiblock.webp`) | wie dort | Durchleuchten, Üben | grauer Block |
+| `zaehlrohr` | `src/assets/sims/roentgen/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Spektrum, Bragg, Compton, Üben | Zylinder mit Kabel |
+| `zaehlgeraet` | `src/assets/sims/roentgen/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Spektrum, Compton, Üben | Kasten mit Anzeige |
+| `wasser` | `src/assets/sims/roentgen/wasser.webp` (aus `strahlenschutz/wasser.webp`) | wie dort | Durchleuchten, Üben | Wasserbehälter |
+| `kupferdraht` | `src/assets/sims/roentgen/kupferdraht.webp` (aus `atombau/kupferdraht.webp`) | wie dort | Röntgenröhre, Moseley, Üben | Drahtspule |
+| `nagel` | `src/assets/sims/roentgen/eisennagel.webp` (aus `atombau/eisennagel.webp`) | wie dort | Moseley | Nagel |
+| `goldfolie` | `src/assets/sims/roentgen/goldfolie.webp` (aus `atombau/goldfolie.webp`) | wie dort | Moseley | dünnes Blatt |
+| `knochen` | `src/assets/sims/roentgen/knochenfund.webp` (aus `atombau/knochenfund.webp`) | wie dort | Durchleuchten, Üben | Knochen |
+| `alu` | `src/assets/sims/roentgen/probe-aluminium.webp` (aus `metallbindung/probe-aluminium.webp`) | wie dort | Durchleuchten, Üben | Metallstück |
+| `kupfer` | `src/assets/sims/roentgen/probe-kupfer.webp` (aus `metallbindung/probe-kupfer.webp`) | wie dort | Röntgenröhre, Moseley, Üben | Metallstück |
+| `eisen` | `src/assets/sims/roentgen/probe-eisen.webp` (aus `metallbindung/probe-eisen.webp`) | wie dort | Moseley, Üben | Metallstück |
+| `silber` | `src/assets/sims/roentgen/blech-silber.webp` (aus `metallbindung/blech-silber.webp`) | wie dort | Röntgenröhre, Moseley | Blech |
+| `blei` | `src/assets/sims/roentgen/blech-blei.webp` (aus `metallbindung/blech-blei.webp`) | wie dort | Moseley, Durchleuchten | Blech |
+| `salz` | `src/assets/sims/roentgen/salzkristall.webp` (aus `kristalle/salzkristall.webp`) | wie dort | Bragg, Üben | Kristallwürfel |
+| `steinsalz` | `src/assets/sims/roentgen/steinsalz.webp` (aus `ionenbindung/steinsalz.webp`) | wie dort | Bragg | Kristallbrocken |
+| `lupe` | `src/assets/sims/roentgen/lupe.webp` (aus `potentialtopf/lupe.webp`) | wie dort | Moseley, Üben | Lupe |
+| `diamant` | `src/assets/sims/roentgen/diamant.webp` (aus `nanomaterialien/diamant.webp`) | wie dort | Bragg | geschliffener Stein |
+| `gluehlampe` | `src/assets/sims/roentgen/gluehlampe.webp` (aus `leuchtmittel/gluehlampe.webp`) | wie dort | Röntgenröhre, Üben | Glühlampe |
+| `silicium` | `src/assets/sims/roentgen/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | Bragg | Scheibe |
+| `graphit` | `src/assets/sims/roentgen/graphit.webp` (aus `batterien-akkus/graphit.webp`) | wie dort | Compton, Üben | Stab |
+| `roehre` | `src/assets/sims/roentgen/roentgenroehre.webp` | 512 × 384 | Röntgenröhre, Üben | Glasröhre mit Kathode und schräger Anode |
+| `drehanode` | `src/assets/sims/roentgen/drehanode.webp` | 512 × 384 | Röntgenröhre, Üben | Teller auf Welle |
+| `schulgeraet` | `src/assets/sims/roentgen/schulroentgengeraet.webp` | 512 × 384 | Spektrum, Bragg | Kasten mit Sichtfenster |
+| `handbild` | `src/assets/sims/roentgen/roentgenbild-hand.webp` | 512 × 384 | Durchleuchten | Handknochen auf dunklem Grund |
+| `scanner` | `src/assets/sims/roentgen/gepaeckscanner.webp` | 512 × 384 | Durchleuchten | Tunnel mit Band |
+| `kofferbild` | `src/assets/sims/roentgen/roentgenbild-koffer.webp` | 512 × 384 | Durchleuchten | Koffer-Umriss mit Gegenständen |
+| `schuerze` | `src/assets/sims/roentgen/bleischuerze.webp` | 512 × 384 | Durchleuchten | Schürze |
+| `lif` | `src/assets/sims/roentgen/lif-kristall.webp` | 512 × 384 | Spektrum, Bragg, Compton, Üben | klarer Würfel |
+| `schirm` | `src/assets/sims/roentgen/leuchtschirm.webp` | 512 × 384 | Durchleuchten | leuchtende Fläche |
+| `kassette` | `src/assets/sims/roentgen/detektorkassette.webp` | 512 × 384 | Durchleuchten, Üben | flache Platte |
+| `wolfram` | `src/assets/sims/roentgen/wolframstab.webp` | 512 × 384 | Röntgenröhre, Moseley, Üben | Metallstab |
+| `molybdaen` | `src/assets/sims/roentgen/molybdaenblech.webp` | 512 × 384 | Röntgenröhre, Moseley | Blech |
+| `rfa` | `src/assets/sims/roentgen/rfa-handgeraet.webp` | 512 × 384 | Moseley, Üben | Handgerät mit Griff |

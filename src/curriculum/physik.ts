@@ -1002,6 +1002,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'roentgen',
+              status: 'ready',
+              slug: L('roentgenstrahlung-spektrum-compton', 'x-rays-spectrum-compton'),
+              title: L('Röntgenstrahlung: Spektrum, Bragg und Compton', 'X-rays: spectrum, Bragg and Compton'),
+              summary: L(
+                'Vom Glühdraht zur Röntgenstrahlung: Bremsspektrum mit scharfer Grenze, helle Linien nach Moseley, Bragg-Reflexion am Kristall, Durchleuchten von Gewebe und Compton-Streuung.',
+                'From the glowing wire to X-rays: bremsstrahlung spectrum with a sharp limit, bright lines after Moseley, Bragg reflection, radiography of tissue and Compton scattering.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Röntgenstrahlung', 'Röntgenröhre', 'Bremsstrahlung', 'Bremsspektrum', 'Duane-Hunt', 'Grenzwellenlänge', 'charakteristische Strahlung', 'K-alpha', 'Moseley-Gesetz', 'Wirkungsgrad', 'Anode', 'Kathode', 'Duane-Hunt-Gesetz', 'Schwächungsgesetz', 'Halbwertsdicke', 'Durchleuchten', 'Röntgenbild', 'Bragg-Reflexion', 'Bragg-Bedingung', 'Drehkristall', 'Glanzwinkel', 'Zählrohr', 'Compton-Effekt', 'Compton-Wellenlänge', 'Photonenimpuls', 'Streuung'],
+                ['X-rays', 'X-ray tube', 'bremsstrahlung', 'continuous spectrum', 'Duane–Hunt law', 'cut-off wavelength', 'characteristic radiation', 'K-alpha', 'Moseley’s law', 'efficiency', 'anode', 'cathode', 'attenuation law', 'half-value layer', 'radiography', 'X-ray image', 'Bragg reflection', 'Bragg condition', 'rotating crystal', 'glancing angle', 'Geiger counter', 'Compton effect', 'Compton wavelength', 'photon momentum', 'scattering'],
+              ),
+            },
+            {
               id: 'photoeffekt',
               status: 'ready',
               slug: L('photoeffekt-gegenfeldmethode', 'photoelectric-effect-retarding-field'),

@@ -509,7 +509,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Wellen eines Dipols, Polarisation, Interferenz am Doppelspalt und Gitter, stehende Wellen, Wellenlängen von LED-Licht, Röntgenbremsstrahlung und das elektromagnetische Spektrum.",
             "Waves from a dipole, polarisation, interference at double slits and gratings, standing waves, wavelengths of LED light, X-ray bremsstrahlung and the electromagnetic spectrum.",
           ),
-          simulations: ["doppelspalt", "interferenz", "stehende-wellen", "feldlinien", "lorentzkraft", "em-spektrum", "polarisation"],
+          simulations: ["doppelspalt", "interferenz", "stehende-wellen", "feldlinien", "lorentzkraft", "em-spektrum", "polarisation", 'roentgen'],
         },
         {
           code: "B1",
@@ -539,7 +539,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Elektrische Felder und Potential am Beispiel des EKG, Lorentzkraft, Fadenstrahlrohr und Zyklotron für die Strahlentherapie sowie Röntgenstrahlung.",
             "Electric fields and potential using the ECG as an example, the Lorentz force, the fine-beam tube and the cyclotron for radiotherapy, and X-rays.",
           ),
-          simulations: ["feldlinien", "lorentzkraft"],
+          simulations: ["feldlinien", "lorentzkraft", 'roentgen'],
         },
         {
           code: "B4",
@@ -587,7 +587,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Dipol und Maxwellgleichungen, Polarisation, Interferenz an Doppelspalt, Mehrfachspalt, Gitter und Einfachspalt, Bragg-Reflexion sowie Röntgenstrahlung.",
             "Dipoles and Maxwell’s equations, polarisation, interference at double slits, multiple slits, gratings and single slits, Bragg reflection and X-rays.",
           ),
-          simulations: ["doppelspalt", "interferenz", "stehende-wellen", "em-spektrum", "polarisation"],
+          simulations: ["doppelspalt", "interferenz", "stehende-wellen", "em-spektrum", "polarisation", 'roentgen'],
         },
         {
           code: "E4",
@@ -803,7 +803,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Schrödinger-Gleichung im Potentialtopf, Orbitale und Energiewerte von Wasserstoff und wasserstoffähnlichen Systemen, Pauli-Prinzip, Röntgenspektren und Franck-Hertz-Versuch.",
             "The Schrödinger equation in a potential well, orbitals and energy values of hydrogen and hydrogen-like systems, the Pauli principle, X-ray spectra and the Franck–Hertz experiment.",
           ),
-          simulations: ["linienspektren", "potentialtopf"],
+          simulations: ["linienspektren", "potentialtopf", 'roentgen'],
         },
         {
           code: "E3",
@@ -815,6 +815,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Methoden der Strukturuntersuchung und Standardmodell, zusätzlich Röntgen-Strukturanalyse und Synchrotronstrahlung.",
             "Methods of structural investigation and the Standard Model, plus X-ray structure analysis and synchrotron radiation.",
           ),
+          simulations: ['roentgen'],
         },
         {
           code: "E4",

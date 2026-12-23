@@ -491,6 +491,72 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kleine-schr
 |---|---|---|---|
 | 13 | `kleine-schritte` | a skydiver shown as a series of small equally timed ghost positions falling through the sky above a few clouds, the gaps between the positions growing and then staying equal | offen |
 
+## Runde 144 · Physik: Bilder für `roentgen` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r144-<lauf>`.
+
+Strahlen, Spektren, Kristallebenen, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Stoffe dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/roentgen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen (Ausnahme Nr. 4: nur das Röntgenbild einer Hand, keine echte Hand, keine Patientendaten).
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `roentgenroehre.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 2 | `drehanode.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 3 | `schulroentgengeraet.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 4 | `roentgenbild-hand.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 5 | `gepaeckscanner.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 6 | `roentgenbild-koffer.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 7 | `bleischuerze.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 8 | `lif-kristall.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+| 9 | `leuchtschirm.webp` | 512 × 384 | transparent | roentgen | mittel | offen |
+| 10 | `detektorkassette.webp` | 512 × 384 | transparent | roentgen | mittel | offen |
+| 11 | `wolframstab.webp` | 512 × 384 | transparent | roentgen | mittel | offen |
+| 12 | `molybdaenblech.webp` | 512 × 384 | transparent | roentgen | mittel | offen |
+| 13 | `rfa-handgeraet.webp` | 512 × 384 | transparent | roentgen | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Röntgenröhre, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Glasröhre mit Kathode und schräger Anode |
+| 2 | Röntgenröhre, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Teller auf Welle |
+| 3 | Spektrum, Bragg | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Kasten mit Sichtfenster |
+| 4 | Durchleuchten | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Handknochen auf dunklem Grund |
+| 5 | Durchleuchten | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Tunnel mit Band |
+| 6 | Durchleuchten | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Koffer-Umriss mit Gegenständen |
+| 7 | Durchleuchten | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Schürze |
+| 8 | Spektrum, Bragg, Compton, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: klarer Würfel |
+| 9 | Durchleuchten | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: leuchtende Fläche |
+| 10 | Durchleuchten, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: flache Platte |
+| 11 | Röntgenröhre, Moseley, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Metallstab |
+| 12 | Röntgenröhre, Moseley | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Blech |
+| 13 | Moseley, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Handgerät mit Griff |
+
+### Prompts
+
+1. > A vintage demonstration X-ray tube made of clear glass on a simple wooden stand, a metal cathode on one side and a slanted metal anode on the other, not connected to anything
+2. > A rotating anode disc from a medical X-ray tube, dark metal plate with a polished ring-shaped focal track, mounted on a short shaft
+3. > A compact closed school X-ray demonstration apparatus with a lead glass viewing window and simple unlabelled knobs, no company name
+4. > A radiograph film of a single adult hand showing all bones clearly, white bones on a dark blue-black film sheet
+5. > A generic airport baggage X-ray scanner with a conveyor belt and tunnel with strip curtains, no company name, no screen text
+6. > A flat screen showing a false colour X-ray image of a suitcase with simple everyday objects such as a bottle, keys and shoes, no text
+7. > A blue lead protective apron for X-ray rooms hanging on a simple hanger
+8. > A small clear colourless cubic lithium fluoride single crystal on a metal crystal holder
+9. > A square fluorescent screen in a thin metal frame glowing faint yellow-green
+10. > A flat digital X-ray detector panel with a dark front and a metal frame, no labels
+11. > Three short sintered tungsten metal rods with a dull silver-grey surface lying side by side
+12. > A small thin sheet of molybdenum metal, silver-grey with a soft sheen, one corner slightly bent
+13. > A handheld X-ray fluorescence analyzer shaped like a pistol grip device with a blank dark screen, no company name
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/roentgen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `roentgen` | a glass X-ray tube glowing softly in a dark studio, beside it an X-ray image of a hand lit from behind | offen |
+
 ## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
