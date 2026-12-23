@@ -54,6 +54,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.2",
           title: L("Chancen und Risiken digitaler Kommunikation (ca. 5 Std.)", "Opportunities and risks of digital communication (approx. 5 h)"),
           summary: L("Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen.", "Evaluating digital communication, protecting personality rights."),
+          simulations: ["datenspuren"],
         },
         {
           code: "NT7 2.3",
@@ -95,6 +96,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 4",
           title: L("Datenschutz (ca. 6 Std.)", "Data protection (approx. 6 h)"),
           summary: L("Datenschutzgesetze (Verbotsprinzip mit Erlaubnisvorbehalt, Rechte von Betroffenen), verantwortungsvolle Internetnutzung, Chancen und Risiken von Data-Mining.", "Data protection laws (prohibition with permit reservation, rights of data subjects), responsible internet use, opportunities and risks of data mining."),
+          simulations: ["datenspuren"],
         },
       ],
     },
@@ -107,7 +109,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "datenspuren"],
         },
         {
           code: "Inf10 2",

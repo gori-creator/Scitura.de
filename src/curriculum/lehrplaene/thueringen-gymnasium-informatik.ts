@@ -117,7 +117,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.2",
           title: L("Datenmodellierung und Datenbanksysteme", "Data modelling and database systems"),
           summary: L("Relationales Datenmodell entwerfen, Tabellen und Datensätze in einem Datenbanksystem anlegen und ändern, Beziehungen zwischen Tabellen, Abfragen als Sicht auf die Daten, Datenschutz und Datensicherheit.", "Designing a relational data model, creating and changing tables and records in a database system, relations between tables, queries as a view of the data, data protection and security."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "datenspuren"],
         },
         {
           code: "W2.3",
@@ -196,7 +196,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.4",
           title: L("Angewandte Informatik", "Applied computer science"),
           summary: L("Projektarbeit, Client-Server-Modell, Schichtenmodell, IP-Adresse, Namensauflösung mit DNS, Routing von Datenpaketen, Datenkompression, symmetrische Verschlüsselung (erhöhtes Niveau: auch asymmetrisch), Sicherheit von Verfahren und Angriffe, Datenschutz, Datensicherheit und Urheberrecht, soziale Netzwerke.", "Project work, client-server model, layer model, IP address, name resolution with DNS, routing of data packets, data compression, symmetric encryption (higher level: also asymmetric), security of methods and attacks, data protection, data security and copyright, social networks."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "lauflaengencodierung", "huffman"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "lauflaengencodierung", "huffman", "datenspuren"],
         },
       ],
     },

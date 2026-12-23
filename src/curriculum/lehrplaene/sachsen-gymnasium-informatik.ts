@@ -59,7 +59,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("Lernbereich 2: Vernetzte Systeme (10 Ustd.)", "Learning area 2: networked systems (10 lessons)"),
           summary: L("Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen.", "Search strategies, communication and collaboration services, data protection, password security, addresses in networks, assessing information."),
-          simulations: ["netzwerk-adressen", "passwoerter"],
+          simulations: ["netzwerk-adressen", "datenspuren", "passwoerter"],
         },
         {
           code: "8.3",
@@ -238,7 +238,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK9",
           title: L("Leistungskurs LB 9: Datenmanagement (35 Ustd.)", "Advanced course LA 9: data management (35 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).", "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "datenspuren"],
         },
         {
           code: "LK10",

@@ -25,6 +25,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D1",
           title: L("Daten und Informationen: Datenerfassung", "Data and information: data collection"),
           summary: L("Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten.", "Collecting data and representing it digitally, distinguishing information and data, reducing to what is relevant (abstraction, redundancy), judging credibility of information (metadata, mail headers), assessing analysis of large data sets and personalisation."),
+          simulations: ["datenspuren"],
         },
         {
           code: "D2",
@@ -89,7 +90,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N3",
           title: L("Netzwerke und Internet: Internet und Gesellschaft", "Networks and the internet: the internet and society"),
           summary: L("Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung.", "The internet as a network of local and global networks, IP address, URL, DNS, client-server and peer-to-peer, internet services (WWW, e-mail), web server, copyright, free licences, data protection and informational self-determination."),
-          simulations: ["internet-weg", "netzwerk-adressen"],
+          simulations: ["internet-weg", "netzwerk-adressen", "datenspuren"],
         },
       ],
     },
@@ -151,6 +152,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "DB2",
           title: L("Datenbanken: Big Data", "Databases: big data"),
           summary: L("Grenzen relationaler Datenbanken (Performanz, Struktur), NoSQL und Wide-Column, Informationsgewinnung aus großen Datenmengen (Metadaten, Sensordaten), Map-Reduce, wirtschaftlicher Wert von Daten, Filterblasen und Meinungsbildung.", "Limits of relational databases (performance, structure), NoSQL and wide-column, extracting information from large data sets (metadata, sensor data), map-reduce, economic value of data, filter bubbles and opinion formation."),
+          simulations: ["datenspuren"],
         },
         {
           code: "SE1",

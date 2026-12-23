@@ -1288,7 +1288,21 @@ export const informatik: Subject = {
       topics: [
         topic('datenschutz', L('Datenschutz', 'Data protection'), [
           // Nr. 67 in docs/INFORMATIK-PLAN.md
-          planned('datenspuren', L('Datenspuren und Datenschutz', 'Data traces and data protection'), [6, 13]),
+          {
+            id: 'datenspuren',
+            status: 'ready',
+            slug: L('datenspuren', 'data-traces'),
+            title: L('Datenspuren und Datenschutz', 'Data traces and data protection'),
+            summary: L(
+              'Mit erfundenen Personen: zwei Tabellen verknüpfen und vergröbern (k-Anonymität), verfolgen, was ein eingebetteter Werbedienst über Cookies erfährt, Spuren eines Tages zu einem Profil fügen, bei Apps nur das Nötige angeben und Fälle den Grundsätzen des Datenschutzes zuordnen. Mit Aufgaben.',
+              'With invented people: link two tables and coarsen them (k-anonymity), see what an embedded ad service learns via cookies, put the traces of a day into a profile, give apps only what is needed and match cases to data protection principles. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Datenschutz', 'Datenspuren', 'Anonymität', 'Anonymisierung', 'k-Anonymität', 'Verknüpfung', 'personenbezogene Daten', 'Cookies', 'Tracking', 'Datensparsamkeit', 'Datenminimierung', 'DSGVO', 'Einwilligung', 'informationelle Selbstbestimmung', 'Recht am eigenen Bild', 'privates Fenster'],
+              ['data protection', 'data traces', 'anonymity', 'anonymisation', 'k-anonymity', 'linking', 'personal data', 'cookies', 'tracking', 'data minimisation', 'GDPR', 'consent', 'privacy', 'right to one’s own picture', 'private browsing'],
+            ),
+          },
         ]),
         topic('modellierung-3d', L('3D-Modellierung', '3D modelling'), [
           // Nr. 80 in docs/INFORMATIK-PLAN.md
