@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { heading, paragraph, type View } from './common';
 import { absolutePath, folderOf, nodeOr, relativePath, route, type Node, type Tree } from './fs';
 import { badColor, footer, mainColor, okColor, titleRow, warmColor, type Message, type Tv } from './parts';
-import { pathBox } from './scene-tree';
+import { pathBox, pathLine } from './scene-tree';
 import { drawTile } from './tiles';
 import { drawTree, type Mark } from './tree-view';
 
@@ -37,7 +37,7 @@ export function drawPath(v: View, r: Rect, s: PathView): void {
   const wide = !v.compact;
   titleRow(v, tr('pTitle'), r.w, s.hidden ? '' : wayText(v, s));
   const bottom = footer(v, r, pathMessage(v, s));
-  const infoH = wide ? 0 : 116;
+  const infoH = wide ? 0 : 50;
   const area: Rect = { x: 12, y: 36, w: wide ? 450 : r.w - 20, h: Math.max(60, bottom - 36 - infoH) };
   const { up, down } = route(tree, from.id, to.id);
   const marks = new Map<string, Mark>([
@@ -54,15 +54,21 @@ export function drawPath(v: View, r: Rect, s: PathView): void {
   drawTree(v, tree, area, { marks, edges, hit: 'n' });
   const x = wide ? area.x + area.w + 18 : 8;
   const w = r.w - 8 - x;
-  let y = wide ? 40 : bottom - infoH + 4;
   const show = (p: string) => (s.hidden ? '?' : p);
+  const abs = show(absolutePath(tree, to.id, lang));
+  const rel = show(relativePath(tree, from.id, to.id, lang));
+  if (!wide) {
+    pathLine(v, x, bottom - infoH + 16, w, tr('tShort'), abs);
+    pathLine(v, x, bottom - infoH + 38, w, tr('pShort'), rel);
+    return;
+  }
+  let y = 40;
   heading(v, tr('pAbs'), x, y + 11);
   y += 17;
-  y += pathBox(v, x, y, w, show(absolutePath(tree, to.id, lang)), wide ? 14 : 13) + (wide ? 12 : 4);
+  y += pathBox(v, x, y, w, abs) + 12;
   heading(v, tr('pRel', { a: from.name[lang] }), x, y + 11);
   y += 17;
-  y += pathBox(v, x, y, w, show(relativePath(tree, from.id, to.id, lang)), wide ? 14 : 13) + 12;
-  if (!wide) return;
+  y += pathBox(v, x, y, w, rel) + 12;
   y += paragraph(v, tr('pRule'), x, y, w, { size: 13, color: v.th.muted, maxLines: 7 }) + 12;
   if (bottom - y > 70) drawTile(v, { x, y, w, h: bottom - y }, 'wegweiser', tr('picWegweiser'));
 }

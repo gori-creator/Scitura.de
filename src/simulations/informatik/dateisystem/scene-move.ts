@@ -3,7 +3,7 @@ import type { Rect } from '../../../sim-core';
 import { heading, measure, text, type View } from './common';
 import { absolutePath, below, byId, copyId, nodeOr, relativePath, resolve, transfer, TREES, type Lang, type Tree } from './fs';
 import { badColor, footer, okColor, titleRow, warmColor, type Message, type Tv } from './parts';
-import { pathBox } from './scene-tree';
+import { pathBox, pathLine } from './scene-tree';
 import { drawTile } from './tiles';
 import { drawTree, type Mark } from './tree-view';
 
@@ -72,7 +72,7 @@ export function drawMove(v: View, r: Rect, s: MoveView): void {
   const name = nodeOr(s.before, s.id).name[lang];
   titleRow(v, tr('mTitle'), r.w, tr(s.copy ? 'mCopied' : 'mMoved', { n: name }));
   const bottom = footer(v, r, moveMessage(v, s));
-  const infoH = wide ? 148 : 176;
+  const infoH = wide ? 148 : 74;
   const areaH = Math.max(60, bottom - 34 - infoH);
   const half = wide ? { w: (r.w - 34) / 2, h: areaH } : { w: r.w - 16, h: areaH / 2 };
   const all = [s.id, ...below(s.before, s.id).map((n) => n.id)];
@@ -88,19 +88,28 @@ export function drawMove(v: View, r: Rect, s: MoveView): void {
   if (s.hidden) text(v, '?', area2.x + area2.w / 2, area2.y + area2.h / 2, { size: 40, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
   else drawTree(v, s.after, area2, { marks: fresh, edges: edge(okColor(v), s.copy) });
 
-  const w = wide ? r.w - 16 - 190 : r.w - 16;
-  let y = bottom - infoH + 4;
   const show = (x: string) => (s.hidden ? '?' : x);
+  const moved = show(absolutePath(s.after, s.newId, lang));
+  const broken = !s.hidden && s.hit === null;
+  if (!wide) {
+    const y = bottom - infoH + 16;
+    pathLine(v, 8, y, r.w - 16, tr('mShortPath'), moved);
+    pathLine(v, 8, y + 22, r.w - 16, tr('mShortLink'), s.link);
+    pathLine(v, 8, y + 44, r.w - 16, tr(broken ? 'mShortNew' : 'mShortOk'), s.hidden ? '?' : broken ? s.repaired : tr('mShortYes'), s.hidden ? v.th.muted : broken ? badColor(v) : okColor(v));
+    return;
+  }
+  const w = r.w - 16 - 190;
+  let y = bottom - infoH + 4;
   heading(v, tr('mPath', { n: name }), 8, y + 11);
   y += 17;
-  y += pathBox(v, 8, y, w, show(absolutePath(s.after, s.newId, lang)), 13) + 6;
+  y += pathBox(v, 8, y, w, moved, 13) + 6;
   heading(v, tr('mLink', { d: nodeOr(s.before, DOC).name[lang] }), 8, y + 11);
   y += 17;
   y += pathBox(v, 8, y, w, s.link, 13) + 6;
   heading(v, tr('mCheck'), 8, y + 11);
-  const label = s.hidden ? '?' : s.hit === null ? tr('mNo', { p: s.repaired }) : tr('mYes');
+  const label = s.hidden ? '?' : broken ? tr('mNo', { p: s.repaired }) : tr('mYes');
   let size = 13.5;
   while (size > 11 && measure(v, label, size, 700) > w) size -= 0.5;
-  text(v, label, 8, y + 30, { size, weight: 700, color: s.hidden ? v.th.muted : s.hit === null ? badColor(v) : okColor(v) });
-  if (wide) drawTile(v, { x: r.w - 188, y: bottom - infoH + 8, w: 180, h: infoH - 10 }, 'umzug');
+  text(v, label, 8, y + 30, { size, weight: 700, color: s.hidden ? v.th.muted : broken ? badColor(v) : okColor(v) });
+  drawTile(v, { x: r.w - 188, y: bottom - infoH + 8, w: 180, h: infoH - 10 }, 'umzug');
 }

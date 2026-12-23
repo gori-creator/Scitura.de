@@ -82,13 +82,14 @@ export interface Button {
   off?: boolean;
 }
 /** Knöpfe zum Zusammensetzen: nach oben, Einträge im aktuellen Ordner, zurück. */
-export function walkButtons(tv: Tv, s: Omit<WalkView, 'hidden'>): Button[] {
+export function walkButtons(tv: Tv, s: Omit<WalkView, 'hidden'> & { hidden?: boolean }): Button[] {
   const here = nodeOr(s.tree, s.at);
-  const stuck = s.state === 'missing' || s.state === 'file';
+  // Verdeckt bleiben die Knöpfe an, sonst verrieten sie den Fehler
+  const stuck = !s.hidden && (s.state === 'missing' || s.state === 'file');
   const list: Button[] = [
     { id: 'back', label: tv.tr('gBack'), off: s.path === '' },
     { id: 'root', label: '/', off: s.path !== '' },
-    { id: 'add:..', label: '..', off: stuck || !here.folder },
+    { id: 'add:..', label: '..', off: stuck || (!here.folder && !s.hidden) },
   ];
   if (here.folder && !stuck) for (const n of childrenOf(s.tree, here.id)) list.push({ id: `add:${n.name[tv.lang]}`, label: n.name[tv.lang] });
   return list;
@@ -103,7 +104,7 @@ export function drawWalk(v: View, r: Rect, s: WalkView): void {
   const w = r.w - 8 - x;
   let y = 34;
   y += paragraph(v, goal, x, y, w, { size: wide ? 15 : 13.5, weight: 600, maxLines: 5 }) + 8;
-  const btn = 44;
+  const btn = 46;
   const rows = 2;
   const area: Rect = wide ? { x: 12, y: 36, w: 450, h: bottom - 36 } : { x: 12, y, w: r.w - 20, h: Math.max(40, bottom - y - 42 - rows * (btn + 6) - 6) };
   const marks = new Map<string, Mark>([

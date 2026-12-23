@@ -5788,7 +5788,7 @@ Steckbrief: `docs/informatik/steckbriefe/dateisystem.md`. Ablage `src/assets/sim
 | `matroschka` | `src/assets/sims/dateisystem/matroschka.webp` (aus `stapel-schlange/matroschka.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `regal` | `src/assets/sims/dateisystem/buecherregal.webp` (aus `datenmengen/buecherregal.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `speicherkarte` | `src/assets/sims/dateisystem/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
-| `hund` | `src/assets/sims/dateisystem/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Verschieben | gezeichnetes Motiv |
+| `hund` | `src/assets/sims/dateisystem/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Ordnerbaum | gezeichnetes Motiv |
 | `schrank` | `src/assets/sims/dateisystem/aktenschrank.webp` | 384 × 384 | Ordnerbaum; Üben | gezeichneter Aktenschrank |
 | `mappe` | `src/assets/sims/dateisystem/sammelmappe.webp` | 384 × 384 | Ordnerbaum; Üben | gezeichnete Mappe mit Blättern |
 | `wegweiser` | `src/assets/sims/dateisystem/wegweiser.webp` | 384 × 384 | Pfade; Üben | gezeichneter Wegweiser |

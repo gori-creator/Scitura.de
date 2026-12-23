@@ -29,7 +29,7 @@ const is =
  */
 export default defineSimulation({
   id: 'dateisystem',
-  layout: { aspect: 1.55, aspectNarrow: 0.55, aspectPhone: 0.5 },
+  layout: { aspect: 1.55, aspectNarrow: 0.62, aspectPhone: 0.56 },
   images: { ...IMAGES },
   params: [
     {

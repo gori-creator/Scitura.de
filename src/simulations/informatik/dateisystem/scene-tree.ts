@@ -1,6 +1,6 @@
 /** Ansicht „Ordnerbaum“: Ordner öffnen, Eintrag wählen; Pfad, Tiefe und Inhalt ablesen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { heading, paragraph, text, wrap, type View } from './common';
+import { heading, measure, paragraph, text, wrap, type View } from './common';
 import { absolutePath, below, chain, childrenOf, count, depthOf, endingOf, folderOf, nodeOr, ROOT, type Node, type Tree, type TreeId } from './fs';
 import { footer, mainColor, panel, titleRow, valueRows, type Message, type Tv } from './parts';
 import { drawTile } from './tiles';
@@ -60,12 +60,24 @@ function drawList(v: View, r: Rect, s: TreeView, rowH: number): void {
   });
 }
 /** Pfad in fester Schriftbreite auf hellem Grund; gibt die Höhe zurück. */
-export function pathBox(v: View, x: number, y: number, w: number, s: string, size = 14): number {
+export function pathBox(v: View, x: number, y: number, w: number, s: string, big = 14): number {
+  let size = big;
+  // Lange Pfade erst kleiner schreiben, dann umbrechen
+  while (size > 11 && measure(v, s, size, 700, true) > w - 20) size -= 0.5;
   const lines = wrap(v, s, w - 20, size, 700, true).length;
   const h = Math.round(size * 1.4) * lines + 12;
   panel(v, { x, y, w, h });
   paragraph(v, s, x + 10, y + 5, w - 20, { size, weight: 700, mono: true });
   return h;
+}
+
+/** Knappe Zeile: links die Bezeichnung, rechts der Wert in fester Schriftbreite. */
+export function pathLine(v: View, x: number, y: number, w: number, label: string, value: string, color = v.th.text): void {
+  text(v, label, x, y, { size: 12.5, color: v.th.muted, base: 'middle' });
+  const room = w - measure(v, label, 12.5) - 10;
+  let size = 13;
+  while (size > 11 && measure(v, value, size, 700, true) > room) size -= 0.5;
+  text(v, value, x + w, y, { size, weight: 700, mono: true, align: 'right', base: 'middle', color });
 }
 
 export function drawFolders(v: View, r: Rect, s: TreeView): void {
@@ -75,7 +87,7 @@ export function drawFolders(v: View, r: Rect, s: TreeView): void {
   titleRow(v, tr('tTitle'), r.w, contentText(v, below(tree, ROOT)));
   const bottom = footer(v, r, treeMessage(v, s));
   const top = 36;
-  const infoH = wide ? 0 : 112;
+  const infoH = wide ? 0 : 50;
   const left: Rect = { x: 8, y: top, w: wide ? 440 : r.w - 16, h: Math.max(60, bottom - top - infoH) };
   if (s.shape === 'baum') {
     const marks = new Map<string, Mark>([[node.id, { color: mainColor(v) }]]);
@@ -89,14 +101,23 @@ export function drawFolders(v: View, r: Rect, s: TreeView): void {
   const path = show(absolutePath(tree, node.id, lang));
   const x = wide ? left.x + left.w + 20 : 8;
   const w = r.w - 8 - x;
-  let y = wide ? 40 : bottom - infoH + 4;
+  if (!wide) {
+    // Auf dem Handy zwei knappe Zeilen, damit die Zeilen im Baum groß genug zum Tippen bleiben
+    pathLine(v, x, bottom - infoH + 16, w, tr('tShort'), path);
+    pathLine(v, x, bottom - infoH + 38, w, tr('tDepth'), show(String(depthOf(tree, node.id))));
+    return;
+  }
+  let y = 40;
   heading(v, tr('tPath'), x, y + 11);
   y += 18;
-  y += pathBox(v, x, y, w, path, wide ? 14 : 13) + 6;
+  y += pathBox(v, x, y, w, path) + 6;
   const rows: [string, string][] = [[tr('tDepth'), show(String(depthOf(tree, node.id)))], node.folder ? [tr('tInside'), show(contentText(v, childrenOf(tree, node.id)))] : [tr('tEnding'), show(`.${endingOf(node.name[lang])}`)]];
-  if (wide && node.folder) rows.push([tr('tAll'), show(contentText(v, below(tree, node.id)))]);
-  y += valueRows(v, { x, y, w, h: 0 }, rows, wide ? 24 : 20) + 12;
-  if (!wide) return;
+  if (node.folder) rows.push([tr('tAll'), show(contentText(v, below(tree, node.id)))]);
+  y += valueRows(v, { x, y, w, h: 0 }, rows, 24) + 12;
   y += paragraph(v, tr('tRule'), x, y, w, { size: 13, color: v.th.muted, maxLines: 5 }) + 10;
-  if (bottom - y > 70) drawTile(v, { x, y, w, h: bottom - y }, node.folder ? 'schrank' : 'mappe', tr(node.folder ? 'picSchrank' : 'picMappe'));
+  if (bottom - y < 70) return;
+  const area: Rect = { x, y, w, h: bottom - y };
+  // Von einer Datei zeigt die Kachel den Inhalt
+  if (s.id === 'schule' && node.id === 'h') drawTile(v, area, 'hund', tr('picInhalt', { n: node.name[lang] }));
+  else drawTile(v, area, node.folder ? 'schrank' : 'mappe', tr(node.folder ? 'picSchrank' : 'picMappe'));
 }

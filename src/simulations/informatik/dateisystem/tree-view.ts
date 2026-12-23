@@ -111,7 +111,7 @@ export function drawTree(v: View, t: Tree, r: Rect, style: TreeStyle = {}): void
   const leaves = t.filter((n) => childrenOf(t, n.id).length === 0).length;
   const rowH = r.h / Math.max(1, leaves);
   // Auf dem Handy stehen Zusätze wie „Start:“ über dem Kasten, damit die Breite reicht
-  const above = v.compact && rowH >= 32;
+  const above = v.compact && rowH >= 25;
   const tagOf = (n: Node) => style.marks?.get(n.id)?.tag ?? '';
   const label = (n: Node) => (above ? '' : tagOf(n)) + n.name[v.lang];
   let size = Math.min(13, Math.max(11, rowH * 0.62));
@@ -152,7 +152,7 @@ export function drawTree(v: View, t: Tree, r: Rect, style: TreeStyle = {}): void
   for (const { n, x, y, w } of boxes) {
     const mark = style.marks?.get(n.id);
     if (mark) {
-      const h = Math.max(size + 5, Math.min(rowH - 2, 26));
+      const h = Math.max(size + 5, Math.min(rowH - (above ? 10 : 2), 26));
       g.save();
       roundRect(g, x - 4, y - h / 2, w + 8, h, 6);
       g.fillStyle = v.th.bg;
@@ -171,7 +171,7 @@ export function drawTree(v: View, t: Tree, r: Rect, style: TreeStyle = {}): void
   if (!style.hit) return;
   // Größere Flächen zuerst anmelden: die Spalte bis zum nächsten Eintrag, eine volle Zeile hoch
   for (const { n, x, y, w } of boxes) {
-    const h = Math.max(rowH, v.compact ? 44 : 30);
+    const h = Math.max(rowH, v.compact ? 46 : 30);
     v.hit(`${style.hit}${n.id}`, { x: x - 6, y: y - h / 2, w: Math.max(w + 10, 44), h }, v.tr(n.folder ? 'labFolder' : 'labFile', { n: n.name[v.lang] }));
   }
 }
