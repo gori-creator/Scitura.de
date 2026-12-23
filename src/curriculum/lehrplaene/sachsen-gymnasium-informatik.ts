@@ -259,6 +259,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK12",
           title: L("Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.)", "Advanced course LA 12A–12D (choice): quantum computing, 3D modelling, process automation, web technologies (10 lessons each)"),
           summary: L("Wahlbereiche zur Vertiefung.", "Optional areas for deepening."),
+          simulations: ["quantenbit"],
         },
       ],
     },
