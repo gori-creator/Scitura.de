@@ -37,7 +37,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
-          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik", "tabellenkalkulation"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik", "tabellenkalkulation", "html-css"],
         },
         {
           code: "I1",
@@ -91,7 +91,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N3",
           title: L("Netzwerke und Internet: Internet und Gesellschaft", "Networks and the internet: the internet and society"),
           summary: L("Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung.", "The internet as a network of local and global networks, IP address, URL, DNS, client-server and peer-to-peer, internet services (WWW, e-mail), web server, copyright, free licences, data protection and informational self-determination."),
-          simulations: ["internet-weg", "netzwerk-adressen", "datenspuren"],
+          simulations: ["internet-weg", "netzwerk-adressen", "datenspuren", "html-css"],
         },
       ],
     },

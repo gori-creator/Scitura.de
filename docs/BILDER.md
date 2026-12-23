@@ -5551,7 +5551,7 @@ Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/asset
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
-| `steine` | `src/assets/sims/zeichencodierung/steine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `steine` | `src/assets/sims/zeichencodierung/steine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Selbst schreiben; Üben | gezeichnetes Motiv |
 | `setzkasten` | `src/assets/sims/zeichencodierung/setzkasten.webp` (aus `endliche-automaten/setzkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `schalter` | `src/assets/sims/zeichencodierung/schalter.webp` (aus `binaerzahlen/lichtschalter.webp`) | 384 × 384 | Selbst codieren; Üben | gezeichnetes Motiv |
 | `perlen` | `src/assets/sims/zeichencodierung/perlen.webp` (aus `listen/perlenkette.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
@@ -5887,6 +5887,37 @@ Steckbrief: `docs/informatik/steckbriefe/datenbank-tabellen.md`. Ablage `src/ass
 | `tierkorb` | `src/assets/sims/datenbank-tabellen/tierkorb.webp` | 384 × 384 | Üben | gezeichneter Tierkorb |
 | `stempel` | `src/assets/sims/datenbank-tabellen/stempel.webp` | 384 × 384 | Üben | gezeichneter Stempel |
 | `kleiderhaken` | `src/assets/sims/datenbank-tabellen/kleiderhaken.webp` | 384 × 384 | Üben | gezeichnete Garderobe |
+
+### Webseiten: Inhalt, Struktur und Gestaltung (html-css)
+
+Steckbrief: `docs/informatik/steckbriefe/html-css.md`. Ablage `src/assets/sims/html-css/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 68 Nr. 1–8); Titelbild Runde 68 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 68.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `hund` | `src/assets/sims/html-css/hund.webp` (aus `datenbank-tabellen/hund.webp`) | 384 × 384 | Struktur; Gestaltung; Links; Üben | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/html-css/katze.webp` (aus `datenbank-tabellen/katze.webp`) | 384 × 384 | Links; Selbst schreiben; Üben | gezeichnetes Motiv |
+| `buchstabensteine` | `src/assets/sims/html-css/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Selbst schreiben; Üben | gezeichnetes Motiv |
+| `matroschka` | `src/assets/sims/html-css/matroschka.webp` (aus `binaerbaum/matroschka.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `bausteine` | `src/assets/sims/html-css/bausteine.webp` (aus `blockchiffre/bausteine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `baum` | `src/assets/sims/html-css/baum.webp` (aus `grammatiken/baum.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `monitor` | `src/assets/sims/html-css/monitor.webp` (aus `computer-aufbau/monitor.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `notizblock` | `src/assets/sims/html-css/notizblock.webp` (aus `datenbank-tabellen/notizblock.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `farbeimer` | `src/assets/sims/html-css/farbeimer.webp` (aus `diffie-hellman/farbeimer.webp`) | 384 × 384 | Gestaltung; Üben | gezeichnetes Motiv |
+| `farbfaecher` | `src/assets/sims/html-css/farbfaecher.webp` (aus `binaerzahlen/farbfaecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `tuschkasten` | `src/assets/sims/html-css/tuschkasten.webp` (aus `pixelgrafik/tuschkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `treppe` | `src/assets/sims/html-css/treppe.webp` (aus `halteproblem/treppe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/html-css/schubladen.webp` (aus `datenbank-tabellen/schubladen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/html-css/lupe.webp` (aus `datenbank-tabellen/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `zielscheibe` | `src/assets/sims/html-css/zielscheibe.webp` (aus `schiefer-wurf/zielscheibe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/html-css/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `pfannkuchen` | `src/assets/sims/html-css/pfannkuchen.webp` | 384 × 384 | Struktur; Gestaltung | gezeichneter Pfannkuchenstapel |
+| `etiketten` | `src/assets/sims/html-css/etiketten.webp` | 384 × 384 | Üben | gezeichnete Anhänger |
+| `wegweiser` | `src/assets/sims/html-css/wegweiser.webp` | 384 × 384 | Üben | gezeichneter Wegweiser |
+| `kleiderpuppe` | `src/assets/sims/html-css/kleiderpuppe.webp` | 384 × 384 | Üben | gezeichnete Schneiderpuppe |
+| `rohbau` | `src/assets/sims/html-css/rohbau.webp` | 384 × 384 | Üben | gezeichneter Rohbau |
+| `kartons` | `src/assets/sims/html-css/kartons.webp` | 384 × 384 | Üben | gezeichnete ineinander gesteckte Kartons |
+| `einkaufszettel` | `src/assets/sims/html-css/einkaufszettel.webp` | 384 × 384 | Üben | gezeichneter Einkaufszettel |
+| `spinnennetz` | `src/assets/sims/html-css/spinnennetz.webp` | 384 × 384 | Üben | gezeichnetes Spinnennetz |
 
 ## Vorschaubilder beim Teilen (og:image)
 
