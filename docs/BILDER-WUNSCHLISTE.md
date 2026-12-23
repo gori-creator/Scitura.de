@@ -39,6 +39,128 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 5 | `diffie-hellman` | two open paint tins on a wooden table, one with pink and one with blue paint, between them a third tin with a mixed brown-violet colour, a thin cable running between a laptop and a smartphone behind them, no writing, seen from above at an angle | offen |
 
+## Runde 116 · Informatik: Bilder für `one-time-pad` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r116-<lauf>`.
+
+Bits, Pixelbilder, Lampe und Texte zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Sieben weitere Fotos sind schon da und aus anderen Simulationen übernommen (Lichtschalter, Würfel, Münze, Notizblock, Briefumschlag, Brief mit Siegel, Schlüsselbund). Steckbrief: `docs/informatik/steckbriefe/one-time-pad.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kurierkoffer.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 2 | `folien.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 3 | `abreissblock.webp` | 512 × 384 | transparent | one-time-pad | hoch | offen |
+| 4 | `wuerfelbecher.webp` | 512 × 384 | transparent | one-time-pad | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht) | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Warum sicher?, Bedingung „Verteilen“; Üben (Art 12) | ca. 330 × 360 / 340 × 170 | gezeichneter Koffer mit zwei Schnallen |
+| 2 | Bild verschlüsseln (Folien ergeben ODER, nicht XOR) | ca. 330 × 190 / 340 × 110 | zwei gezeichnete halbdurchsichtige Folien mit Punkten |
+| 3 | Bedingung „lang genug“; Schlüssel wiederverwendet; Üben (Art 10) | ca. 390 × 190 / 340 × 150 | gezeichneter Block mit losem Blatt |
+| 4 | Bedingung „zufällig“; Üben (Art 11) | ca. 330 × 360 / 340 × 200 | gezeichneter Becher mit zwei Würfeln |
+
+### Prompts
+
+1. > A closed black metal attaché case with two brass combination latches and a sturdy handle, standing upright, front view at a slight angle
+2. > Two square transparent plastic overhead-projector sheets lying partly on top of each other, each with a scattered pattern of small black squares, slight reflections, seen from above at an angle
+3. > A small tear-off notepad with a glued top edge, the top sheet half torn off and lifted, blank sheets with faint ruled lines, no writing, seen at a slight angle
+4. > A brown leather dice cup lying tilted with three plain white dice with black dots rolling out of it, seen at an angle from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `one-time-pad` | a small tear-off notepad on a wooden table next to two white dice and a sealed cream envelope with a red wax seal, one sheet torn off and lying beside it, no writing, seen from above at an angle | offen |
+
+## Runde 115 · Informatik: Bilder für `vigenere` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r115-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Scheibe, Vigenère-Quadrat, Texte und Diagramme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Alltagsbezüge. 13 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vigenere.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `massband.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
+| 2 | `tapete.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
+| 3 | `schreibmaschine.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
+| 4 | `faltkarte.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
+| 5 | `lineal.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Kasiski: Abstände; Üben | ca. 220 × 130 / ca. 170 × 110 | aufgerolltes Maßband |
+| 2 | Kasiski: Wiederholungen suchen (Muster) | ca. 220 × 150 / ca. 170 × 110 | Muster aus gleichen Blüten |
+| 3 | Häufigkeiten | ca. 180 × 120 / ca. 170 × 110 | gezeichnete Schreibmaschine |
+| 4 | Kasiski: Schritt Knacken | ca. 220 × 130 / ca. 170 × 110 | gefaltete Karte mit Weg |
+| 5 | Kasiski: Abstände; Üben | ca. 220 × 130 / ca. 170 × 110 | Lineal mit Teilstrichen |
+
+### Prompts
+
+1. `massband.webp`: „A rolled soft measuring tape in yellow, partly unrolled in a gentle curve, seen slightly from above, plain tick marks without any numbers“
+2. `tapete.webp`: „A short piece of wallpaper roll, partly unrolled, with a clearly repeating simple flower pattern in two muted colours“
+3. `schreibmaschine.webp`: „A vintage mechanical typewriter in dark green seen from the front at a slight angle, blank keys without letters“
+4. `faltkarte.webp`: „A folded paper map, opened in three panels, with a simple winding path drawn on it, no place names“
+5. `lineal.webp`: „A wooden school ruler lying diagonally, seen slightly from above, clear dark tick marks along one edge, longer marks at regular intervals, no numbers“
+6. Titelbild (`vigenere.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a square grid of letter tiles with one row and one column highlighted, next to a key“
+
+## Runde 114 · Informatik: Bilder für `haeufigkeitsanalyse` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r114-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Säulendiagramme, Texte, Buchstabenfeld und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Acht weitere Fotos sind schon da und aus `aussagenlogik`, `caesar`, `suchen`, `objekte-klassen` und `internet-weg` übernommen. Steckbrief: `docs/informatik/steckbriefe/haeufigkeitsanalyse.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zeitung.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 2 | `strichliste.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 3 | `tastatur.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+| 4 | `detektiv-notizbuch.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | hoch | offen |
+| 5 | `setzkasten-lettern.webp` | 512 × 384 | transparent | haeufigkeitsanalyse | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Häufigkeiten zählen; Üben (Art 4) | ca. 190 × 150 / ca. 170 × 150 | Zeitung mit Überschrift und Spalten |
+| 2 | Häufigkeiten zählen (Handy); Üben (Art 1) | ca. 210 × 170 / ca. 170 × 150 | Strichliste für E, N, A |
+| 3 | Üben (Art 11, Homophone) | ca. 210 × 170 / ca. 330 × 220 | Tastatur mit hervorgehobenem E |
+| 4 | Substitution knacken; Üben (Art 8) | ca. 250 × 110 / ca. 330 × 130 | Notizbuch mit Lupe |
+| 5 | Gegenmittel Homophone; Üben (Art 7) | ca. 230 × 130 / ca. 330 × 130 | Setzkasten mit Lettern |
+
+### Prompts
+
+1. > A folded daily newspaper lying flat with columns of blurred unreadable text blocks and one blank grey photo area, seen from above at a slight angle
+2. > A sheet of paper on a wooden clipboard with several groups of hand-drawn pencil tally marks in rows, a yellow pencil lying next to it, seen from above at a slight angle
+3. > A modern compact computer keyboard with plain blank keys, one single key highlighted in warm orange, seen from above at a slight angle
+4. > A closed brown leather detective notebook with an elastic band, a small magnifying glass and a short pencil lying on top, seen from above at a slight angle
+5. > A wooden letterpress type case seen from above with many compartments filled with small dark metal type blocks, the letters on them not readable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/haeufigkeitsanalyse.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `haeufigkeitsanalyse` | a row of light blue bars of very different heights standing on a table, one bar much taller than the others, a magnifying glass held over it, small blank letter tiles lying in front | offen |
+
 ## Runde 113 · Informatik: Bilder für `transposition` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r113-<lauf>`.
@@ -83,6 +205,306 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 7 | `transposition` | a round wooden stick with a narrow leather strip wound around it in a spiral, the strip carrying a few small blank coloured squares along the stick, part of the strip unrolled onto the table | offen |
+
+## Runde 61 · Informatik: Bilder für `huffman` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–60 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r61-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bäume, Bits, Tabellen und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Acht Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/huffman.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `morsetaste.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 2 | `weggabelung.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 3 | `schraubzwinge.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 4 | `reissverschluss.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+| 5 | `baum.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+| 6 | `schreibmaschine.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Baum bauen; Üben | 194 × 130 / – | gezeichnete Morsetaste | Das Morsealphabet gibt häufigen Buchstaben kurze Zeichen, die Grundidee von Huffman. |
+| 2 | Codieren und decodieren; Üben | 194 × 130 / – | gezeichnete Weggabelung | An jedem Knoten des Baumes entscheidet ein Bit: links oder rechts. |
+| 3 | Vergleich; Üben | 290 × 120 / – | gezeichnete Schraubzwinge | Zusammendrücken, ohne dass etwas fehlt: verlustfreie Kompression. |
+| 4 | LZW; Üben | 240 × 110 / – | gezeichneter Reißverschluss | Das übliche Sinnbild für ZIP-Dateien. |
+| 5 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Baum | Wurzel, Äste und Blätter: Informatik-Bäume stehen nur auf dem Kopf. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Schreibmaschine | Texte aus einzelnen Zeichen, jedes mit gleich viel Platz: Sinnbild für die feste Länge. |
+
+### Prompts
+
+1. > An old brass telegraph morse key on a dark wooden base, seen at a slight angle, no writing
+2. > A small cut-out piece of landscape with a sandy path that forks into exactly two paths, one to the left and one to the right, green grass around, a blank wooden signpost without writing at the fork
+3. > A red screw clamp with a wooden handle pressing a stack of three wooden boards together, seen from the side
+4. > A half open brass zipper on blue denim fabric, the slider in the middle, seen from above, no writing on the slider
+5. > A single leafy deciduous tree with a clearly visible trunk that forks into two main branches, whole tree in view
+6. > An old light blue mechanical typewriter with blank round keys and an empty white sheet of paper, seen at a slight angle, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `huffman` | a brass telegraph morse key next to small blank wooden cubes arranged like an upside-down tree with branching wooden sticks between them, on a dark wooden desk, soft light from the left, no people, no writing | offen |
+
+## Runde 60 · Informatik: Bilder für `lauflaengencodierung` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–59 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r60-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Pixelbilder, Läufe und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen, wo gleiche Nachbarn im Alltag vorkommen und wo gepackt wird. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/lauflaengencodierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `faxgeraet.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 2 | `strickzeug.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 3 | `zebra.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 4 | `schachbrett.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+| 5 | `koffer.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+| 6 | `ringelsocken.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Text packen; Üben | 230 × 120 / ca. 330 × 120 | gezeichnetes Faxgerät | Faxgeräte senden Zeilen aus Schwarz und Weiß als Lauflängen, das bekannteste Beispiel. |
+| 2 | Text packen; Üben | 230 × 120 / ca. 330 × 120 | gezeichnete Wolle mit Nadeln | Strickanleitungen zählen gleiche Maschen: 5 rechts, 3 links. Das sind Lauflängen. |
+| 3 | Bilder vergleichen; Üben | 300 × 90 / – | gezeichnete Streifen | Senkrechte Streifen wechseln in jeder Zeile oft die Farbe: ungünstig für Lauflängen. |
+| 4 | Bilder vergleichen; Üben | 300 × 90 / – | gezeichnetes Schachbrett | Der ungünstigste Fall: Kein Nachbar ist gleich. |
+| 5 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Koffer | Packen und wieder auspacken, ohne dass etwas verloren geht. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Ringelsocke | Ringel sind waagerechte Streifen: wenige lange Läufe. |
+
+### Prompts
+
+1. > A plain light grey office fax machine with a telephone handset on its left side and a blank white sheet coming out of the top, no logo, no writing, seen at a slight angle
+2. > A half finished knitted piece with broad horizontal purple and orange stripes on two wooden knitting needles, with one ball of purple wool beside it
+3. > A whole standing zebra in side view, crisp black and white stripes, calm pose
+4. > An empty wooden chess board with clearly contrasting light and dark squares, no pieces, seen from above at a slight angle
+5. > An open brown leather suitcase packed neatly with folded colourful clothes, seen at a slight angle from above
+6. > A pair of knitted socks with broad horizontal purple and orange rings, lying side by side, seen from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `lauflaengencodierung` | a neatly folded stack of striped towels and blankets in purple, orange and white next to a half packed open suitcase on a wooden table, soft light from the left, no people, no writing | offen |
+
+## Runde 59 · Informatik: Bilder für `paritaet-hamming` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–58 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r59-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bits, Prüfzeilen und Kreise zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen, wo Bits im Alltag kippen und wo man Fehler korrigieren muss. Elf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/paritaet-hamming.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `blitz.webp` | 384 × 384 | transparent | paritaet-hamming | hoch | offen |
+| 2 | `raumsonde.webp` | 384 × 384 | transparent | paritaet-hamming | hoch | offen |
+| 3 | `usb-stick.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | offen |
+| 4 | `festplatte.webp` | 384 × 384 | transparent | paritaet-hamming | hoch | offen |
+| 5 | `seekabel.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | offen |
+| 6 | `funkmast.webp` | 384 × 384 | transparent | paritaet-hamming | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Paritätsbit; Üben | 200 × 178 / – | gezeichnete Wolke mit Blitz | Ein Blitz in der Nähe ist die anschaulichste Störung einer Leitung. |
+| 2 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Raumsonde | Von einer Raumsonde kann man Daten nicht schnell neu anfordern, deshalb muss die Korrektur gleich mitkommen. |
+| 3 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter USB-Stick | Auch in einem Speicherstick kippen mit der Zeit Bits. |
+| 4 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Festplatte | Festplatten speichern zu jedem Block zusätzliche Prüfbits. |
+| 5 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Kabelquerschnitt | Über Kabel im Meer laufen die meisten Daten zwischen den Kontinenten. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Funkmast | Funk ist störanfälliger als Kabel, deshalb braucht er mehr Schutz. |
+
+### Prompts
+
+1. > A single dark grey thundercloud with one bright branching lightning bolt coming out of its underside, nothing else around it, front view
+2. > An unmanned space probe with a large white dish antenna, a gold foil covered body and two long thin instrument booms, no flags, no writing, seen at a slight angle
+3. > A plain red USB flash drive with a silver metal connector, cap removed, no logo, no writing, seen at a slight angle from above
+4. > An opened computer hard disk drive showing the shiny round platter and the read arm, no label, no writing, seen from above at a slight angle
+5. > A short cut piece of a thick black submarine cable with its layers stepped back, showing steel wires, a copper tube and a few thin glass fibres at the end, no writing, lying at a slight angle
+6. > A tall red and white lattice mobile radio mast with several white panel antennas at the top, no writing, seen from slightly below
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `paritaet-hamming` | a large white dish antenna on a grassy hill under a dark evening sky with one distant lightning bolt, warm light from the left, no people, no writing | offen |
+
+## Runde 58 · Informatik: Bilder für `pruefziffern` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–57 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r58-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Ziffern, Striche und den QR-Code zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Dinge aus dem Alltag, die einen Code tragen oder lesen. **Auf keinem Foto dürfen erfundene Strichcodes oder QR-Codes zu sehen sein.** Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/pruefziffern.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `buch.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 2 | `medikamentenschachtel.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 3 | `einkaufskorb.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 4 | `kassenband.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 5 | `etikettenrolle.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+| 6 | `lagerregal.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 7 | `taschenrechner.webp` | 384 × 384 | transparent | pruefziffern | mittel | offen |
+| 8 | `eintrittskarten.webp` | 384 × 384 | transparent | pruefziffern | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Prüfziffer (Buch); Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Buch mit Strichcode | Auch Bücher tragen eine Nummer mit Prüfziffer, die ISBN. |
+| 2 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnete flache Schachtel mit Strichcode | Bei Medikamenten darf man sich beim Eintippen der Nummer nicht irren. |
+| 3 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichneter Einkaufskorb | Alles im Korb hat eine Nummer; den Preis dazu kennt nur die Kasse. |
+| 4 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Kassenband mit Waren | An der Kasse wird jede Nummer in Bruchteilen einer Sekunde geprüft. |
+| 5 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnete Rolle mit Etiketten | Etiketten werden vom Drucker abgerollt. Ein Druckfehler kann einen Streifen verändern. |
+| 6 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichnetes Lagerregal mit Kartons | Im Lager findet man Kartons über ihre Nummer. |
+| 7 | Üben | ca. 740 × 150 / ca. 330 × 150 | gezeichneter Taschenrechner | Die Prüfziffer kann man auch von Hand ausrechnen. |
+| 8 | Üben | ca. 740 × 150 / ca. 330 × 150 | zwei gezeichnete Eintrittskarten | Auf vielen Karten steht ein QR-Code. Ein Knick darf ihn nicht gleich unbrauchbar machen. |
+
+### Prompts
+
+1. > A single closed hardcover book with a plain blue cover, standing upright and slightly turned, no title, no letters, no barcode, no writing
+2. > A flat plain white and green medicine box lying beside a silver blister pack with white tablets, no letters, no barcode, no writing, seen at an angle from above
+3. > A red plastic shopping basket with a folded handle, filled with an apple, a loaf of bread and a bunch of carrots, no packaging with print, no logo, no writing, front view slightly from above
+4. > A short piece of black supermarket conveyor belt with a few plain unprinted grocery packages, a bottle and a box on it, no logo, no barcode, no writing, side view at a slight angle
+5. > A roll of blank white adhesive labels, partly unrolled so that several empty labels are visible, no print, no barcode, no writing, seen at a slight angle
+6. > A tall warehouse shelf with blue metal posts and orange beams, filled with plain brown cardboard boxes, no labels, no writing, front view at a slight angle
+7. > A simple dark blue pocket calculator with blank grey and orange keys without any symbols and an empty display, no digits, no logo, no writing, seen from above at a slight angle
+8. > Two blank paper admission tickets, one red and one yellow, with perforated edges, slightly overlapping, one corner bent, no letters, no numbers, no QR code, no writing, seen from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `pruefziffern` | a handheld black barcode scanner lying on a light wooden counter beside a plain blue book, a plain white carton and a smartphone with a dark empty screen, no barcode, no QR code, no labels, no writing, seen at a slight angle from above | offen |
+
+## Runde 57 · Informatik: Bilder für `datenmengen` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–56 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r57-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zahlen, Balken und Leitern zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Speicher, Geräte und Vergleiche aus dem Alltag. Elf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/datenmengen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kopfhoerer.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 2 | `filmklappe.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 3 | `usbstick.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 4 | `festplatte.webp` | 384 × 384 | transparent | datenmengen | hoch | offen |
+| 5 | `schallplatte.webp` | 384 × 384 | transparent | datenmengen | mittel | offen |
+| 6 | `kartons.webp` | 384 × 384 | transparent | datenmengen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Speicherbedarf (Ton); Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichneter Kopfhörer | Auch Musik ist eine Datenmenge: tausende Messwerte in jeder Sekunde. |
+| 2 | Speicherbedarf (Video); Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete Filmklappe | Ein Video besteht aus vielen Bildern hintereinander und braucht deshalb am meisten Speicher. |
+| 3 | Einheiten; Speicher füllen; Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichneter USB-Stick | Auf einem Stick mit 64 GB zeigt der Computer etwa 59,6 GiB an. |
+| 4 | Speicher füllen; Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete offene Festplatte mit Scheibe und Arm | Auf eine Festplatte mit 2 TB passen Millionen Bücher. |
+| 5 | Üben | ca. 740 × 190 / ca. 330 × 190 | gezeichnete Schallplatte | Vor den digitalen Daten steckte Musik als Rille in der Schallplatte. |
+| 6 | Üben | ca. 740 × 190 / ca. 330 × 190 | drei gezeichnete Kartons, groß, mittel und klein | Kartons in drei Größen stehen für Einheiten, die immer größer werden. |
+
+### Prompts
+
+1. > A pair of blue over-ear headphones with soft cushions, standing upright, no logo, no writing, front view at a slight angle
+2. > A film clapperboard slightly open with black and white diagonal stripes on the stick and an empty dark slate, no letters, no numbers, no writing, front view at a slight angle
+3. > A blue USB flash drive with a shiny metal connector, cap removed and lying beside it, no logo, no writing, seen from above at an angle
+4. > An opened computer hard disk drive showing the mirror-like round platter and the read arm, silver metal case, no labels, no writing, seen from above at a slight angle
+5. > A black vinyl record with visible grooves and a plain red blank centre label, no writing, seen from above at a slight angle
+6. > Three closed plain brown cardboard boxes side by side in clearly different sizes, large, medium and very small, no tape print, no labels, no writing, front view at a slight angle
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `datenmengen` | a blue USB flash drive, a black memory card and an opened silver hard disk drive lying side by side on a wooden desk in front of a stack of three plain cardboard boxes of increasing size, no labels, no writing, seen at a slight angle from above | offen |
+
+## Runde 56 · Informatik: Bilder für `zeichencodierung` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–55 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r56-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zeichen, Bits und Tabellen zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Geräte, die Zeichen schreiben oder senden, und Vergleiche aus dem Alltag. Zehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tastatur.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 2 | `schreibmaschine.webp` | 384 × 384 | transparent | zeichencodierung | mittel | offen |
+| 3 | `globus.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 4 | `lochstreifen.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+| 5 | `morsetaste.webp` | 384 × 384 | transparent | zeichencodierung | mittel | offen |
+| 6 | `smiley.webp` | 384 × 384 | transparent | zeichencodierung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | ASCII; Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Tastatur mit bunten Tasten | Auf der Tastatur beginnt jedes Zeichen; gespeichert wird aber eine Zahl. |
+| 2 | Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Schreibmaschine | Die Schreibmaschine druckt Buchstaben, der Computer speichert Zahlen. |
+| 3 | Üben (Unicode) | ca. 370 × 200 / ca. 330 × 170 | gezeichneter Globus auf einem Fuß | Unicode sammelt die Schriften der ganzen Welt. |
+| 4 | Bitstrom; Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichneter Papierstreifen mit Löchern in acht Reihen | Auf dem Lochstreifen sieht man Bits: Loch oder kein Loch, acht nebeneinander. |
+| 5 | Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnete Morsetaste | Schon das Morsen übersetzte Buchstaben mit einer vereinbarten Tabelle. |
+| 6 | Unicode (leeres Textfeld); Üben | ca. 370 × 200 / ca. 330 × 170 | gezeichnetes lachendes Gesicht | Ein Emoji ist wie ein Buchstabe nur eine Nummer. |
+
+### Prompts
+
+1. > A compact computer keyboard with blank keycaps in soft blue, pink, green and orange, light grey case, no letters on the keys, no writing, seen from above at a slight angle
+2. > A vintage blue mechanical typewriter with round blank keys and a blank white sheet of paper in the roller, no letters, no writing, front view at a slight angle
+3. > A classic desk globe with blue oceans and green and beige continents on a wooden stand, no labels, no borders, no writing, front view
+4. > A short piece of beige paper punched tape with eight parallel rows of round holes and one row of small sprocket holes, partly unrolled from a small roll, no writing, seen from above at an angle
+5. > An old brass Morse telegraph key with a black round knob on a dark wooden base, no writing, seen from the side at a slight angle
+6. > A round glossy yellow smiley face ball with two simple black eyes and a wide smile, no writing, front view
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `zeichencodierung` | a white computer keyboard with blank keycaps on a wooden desk, beside it a strip of beige paper punched tape with rows of round holes curling across the table and six small wooden cubes each with one round hole or none, no letters, no writing, seen from above at an angle | offen |
 
 ## Runde 55 · Informatik: Bilder für `normalisierung` · offen (22.12.2026)
 

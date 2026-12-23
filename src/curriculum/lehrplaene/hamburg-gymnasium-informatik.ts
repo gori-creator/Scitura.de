@@ -66,7 +66,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W2",
           title: L("Codierung und Kryptologie (Wahlpflicht)", "Coding and cryptology (elective)"),
           summary: L("Codierungen wie Morsecode, ASCII, QR-Code und Barcode, Binärsystem und Umrechnung Dezimal–Binär, Steganografie, klassische mono- und polyalphabetische Verschlüsselung, Häufigkeitsanalyse und Kasiski-Test.", "Codings such as Morse code, ASCII, QR code and barcodes, binary system and decimal–binary conversion, steganography, classical mono- and polyalphabetic encryption, frequency analysis and the Kasiski test."),
-          simulations: ["binaerzahlen", "caesar"],
+          simulations: ["binaerzahlen", "caesar", "vigenere", "haeufigkeitsanalyse", "zeichencodierung", "pruefziffern"],
         },
         {
           code: "W3",
@@ -92,7 +92,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W7",
           title: L("Codierung, Bearbeitung und Kompression von Bildern und Grafiken (Wahlpflicht)", "Coding, editing and compression of images and graphics (elective)"),
           summary: L("Pixelgrafiken (z. B. PBM/PPM), Auflösung, additive Farbmischung, Rasterisierung und Antialiasing, Vektorgrafiken (SVG); verlustfreie Kompression wie Lauflängencodierung und verlustbehaftete Verfahren.", "Pixel graphics (e.g. PBM/PPM), resolution, additive colour mixing, rasterisation and antialiasing, vector graphics (SVG); lossless compression such as run-length coding and lossy methods."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "lauflaengencodierung"],
         },
         {
           code: "W8",
@@ -130,7 +130,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Sichere Kommunikation (Themenfeld 2)", "Secure communication (topic field 2)"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung, Kryptoanalyse (mono-/polyalphabetisch, Brute Force), Zertifikate und digitale Signatur (https), RSA mit kleinen Zahlen und Einwegfunktion, Kerckhoffs-Prinzip, Vertraulichkeit, Integrität, Authentizität, Implementierung eines Verfahrens; erhöhtes Niveau: Diffie-Hellman, funktionale Implementierung, Primzahlerzeugung, Zeitkomplexität der Faktorisierung.", "Symmetric and asymmetric encryption, cryptanalysis (mono-/polyalphabetic, brute force), certificates and digital signatures (https), RSA with small numbers and one-way functions, Kerckhoffs’s principle, confidentiality, integrity, authenticity, implementing a method; higher level: Diffie-Hellman, functional implementation, prime generation, time complexity of factoring."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "diffie-hellman"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "diffie-hellman", "vigenere", "haeufigkeitsanalyse"],
         },
         {
           code: "S3.1",

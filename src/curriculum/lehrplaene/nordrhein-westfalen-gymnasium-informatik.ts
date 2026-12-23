@@ -30,7 +30,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF1.1",
               title: L("Daten und ihre Codierung", "Data and their coding"),
               summary: L("Datenbegriff, Zusammenhang von Information und Daten, Codieren und Decodieren im Binärsystem, Einheiten und Vergleich von Datenmengen.", "Concept of data, relation between information and data, encoding and decoding in the binary system, units and comparison of data quantities."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "datenmengen"],
             },
             {
               code: "IF1.2",
@@ -131,7 +131,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP1",
           title: L("Information und Daten", "Information and data"),
           summary: L("Daten verarbeiten mit einer Programmiersprache (logische und arithmetische Operationen, Datentypen), Codierung von Pixel- und Vektorgrafiken, Substitutionsverfahren zum Verschlüsseln und Beurteilen von Verschlüsselungsverfahren.", "Processing data with a programming language (logical and arithmetic operations, data types), coding of raster and vector graphics, substitution ciphers for encrypting and assessing encryption methods."),
-          simulations: ["pseudocode-werkstatt", "pixelgrafik", "caesar"],
+          simulations: ["pseudocode-werkstatt", "pixelgrafik", "caesar", "haeufigkeitsanalyse"],
         },
         {
           code: "WP2",

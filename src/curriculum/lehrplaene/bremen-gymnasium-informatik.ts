@@ -54,12 +54,13 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "2.1",
               title: L("Darstellen von Daten", "Representing data"),
               summary: L("Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren.", "Digital and analogue, encoding and decoding with a given method; at the 4-hour level lossless and lossy compression and designing your own coding methods."),
+              simulations: ["lauflaengencodierung", "huffman"],
             },
             {
               code: "2.2",
               title: L("Darstellungsformen von Daten", "Forms of representing data"),
               summary: L("Binärsystem, Umwandlung von Dezimalzahlen und Buchstaben in Bitmuster, 1D- und 2D-Codes mit Fehlertoleranz, Signal–Nachricht–Information, Pixelgrafiken; im 4-stündigen Niveau Mobilfunknetz, Steganografie, Caesar-Verschlüsselung und Alberti-Scheibe.", "Binary system, converting decimal numbers and letters into bit patterns, 1D and 2D codes with error tolerance, signal–message–information, pixel graphics; at the 4-hour level mobile networks, steganography, Caesar encryption and the Alberti disc."),
-              simulations: ["binaerzahlen", "pixelgrafik", "caesar"],
+              simulations: ["binaerzahlen", "pixelgrafik", "caesar", "vigenere", "zeichencodierung", "pruefziffern", "paritaet-hamming"],
             },
             {
               code: "2.3",

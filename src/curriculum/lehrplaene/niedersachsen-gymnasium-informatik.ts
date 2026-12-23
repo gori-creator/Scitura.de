@@ -31,13 +31,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.2",
           title: L("Datenaustausch in Netzwerken", "Data exchange in networks"),
           summary: L("Codierung von Nachrichten, Protokolle als vereinbarte Regeln der Kommunikation, Ablauf einer Übertragung.", "Coding of messages, protocols as agreed communication rules, course of a transmission."),
-          simulations: ["binaerzahlen", "internet-weg", "schichtenmodell"],
+          simulations: ["binaerzahlen", "internet-weg", "schichtenmodell", "zeichencodierung"],
         },
         {
           code: "S1.3",
           title: L("Datenschutz und Datensicherheit", "Data protection and data security"),
           summary: L("Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.", "Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination."),
-          simulations: ["transposition", "caesar", "asymmetrische-verschluesselung"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "transposition"],
         },
         {
           code: "S1.4",
@@ -55,7 +55,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Speichern von Daten", "Storing data"),
           summary: L("Speichermedien, Dateiverwaltung, Datensicherung, Dateiformate, Kompression (Lauflängencodierung), Bilddaten (Pixel, Farbmodelle).", "Storage media, file management, backups, file formats, compression (run-length coding), image data (pixels, colour models)."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "datenmengen", "lauflaengencodierung"],
         },
         {
           code: "S2.3",
@@ -128,7 +128,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.1",
               title: L("Kryptologie", "Cryptology"),
               summary: L("Transposition und Substitution, monoalphabetische Verfahren wie Caesar, Häufigkeitsanalyse und Sicherheit einfacher Verfahren.", "Transposition and substitution, monoalphabetic ciphers such as Caesar, frequency analysis and the security of simple ciphers."),
-              simulations: ["transposition", "caesar"],
+              simulations: ["caesar", "haeufigkeitsanalyse", "transposition"],
             },
             {
               code: "LF2.2",
@@ -139,7 +139,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Grundlegende Codierungen wie Dualzahlen, ASCII und RGB; zentrale Komponenten eines Informatiksystems und dezentraler Aufbau des Internets mit Client, Server, Router und DNS, Kommunikationswege und Sicherheit.", "Basic codings such as binary numbers, ASCII and RGB; central components of a computer system and the decentralised structure of the internet with client, server, router and DNS, communication paths and security."),
-              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg", "netzwerk-adressen"],
+              simulations: ["binaerzahlen", "pixelgrafik", "internet-weg", "netzwerk-adressen", "zeichencodierung"],
             },
           ],
         },
@@ -185,7 +185,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.1",
               title: L("Kryptologie", "Cryptology"),
               summary: L("Polyalphabetische Substitution (Vigenère), Sicherheit symmetrischer Verfahren, symmetrische und asymmetrische Verschlüsselung, digitale Signaturen und Zertifikate. Nur eA: ein symmetrisches Verfahren entwerfen, moderne Blockchiffren.", "Polyalphabetic substitution (Vigenère), security of symmetric ciphers, symmetric and asymmetric encryption, digital signatures and certificates. Advanced level only: designing a symmetric cipher, modern block ciphers."),
-              simulations: ["asymmetrische-verschluesselung"],
+              simulations: ["asymmetrische-verschluesselung", "vigenere"],
             },
             {
               code: "LF2.2",
@@ -196,7 +196,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code).", "Data compression (run-length coding, Huffman coding) and a protocol for data transmission. Advanced level only: designing a compression method, lossless and lossy compression, error detection and correction (parity bit, (7,4) Hamming code)."),
-              simulations: ["schichtenmodell"],
+              simulations: ["schichtenmodell", "paritaet-hamming", "lauflaengencodierung", "huffman"],
             },
             {
               code: "LF2.4",

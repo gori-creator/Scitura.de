@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT3",
           title: L("Daten überall", "Data everywhere"),
           summary: L("Codierungen im Alltag (KFZ-Kennzeichen, Eiercode), Bit und Byte, Zahlen als Bitfolge, Daten und Information, Pixelbilder und RGB, Auflösung, schützenswerte Daten, einfache Verschlüsselung (Skytale, Caesar) und Brute-Force-Angriff, Schutz eigener Daten. Ansatz im Entwurf: 14 Stunden.", "Codes in daily life (number plates, egg codes), bit and byte, numbers as bit strings, data and information, pixel images and RGB, resolution, data worth protecting, simple encryption (scytale, Caesar) and brute-force attack, protecting own data. Approach in the draft: 14 hours."),
-          simulations: ["transposition", "binaerzahlen", "pixelgrafik", "caesar"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen", "pruefziffern"],
         },
         {
           code: "LT4",
@@ -129,6 +129,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ID.3",
               title: L("Daten, Codierung und maschinelles Lernen", "Data, coding and machine learning"),
               summary: L("Codierungen beschreiben und verwenden, Daten interpretieren, Einfluss der Daten auf Verfahren des maschinellen Lernens.", "Describing and using codings, interpreting data, influence of data on machine learning methods."),
+              simulations: ["zeichencodierung"],
             },
           ],
         },
@@ -144,7 +145,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF1",
           title: L("Grundfach: Information und ihre Darstellung", "Basic course: information and its representation"),
           summary: L("Information und Daten, strukturierte Darstellung (Inhalt, Struktur, Formatierung; XHTML und CSS), binäre Darstellung (Bit, Byte, Dualzahlen, Hexadezimal, ASCII, Unicode, Bilder im Format PBM, Pixel- und Vektorgrafik), Persönlichkeitsrechte und Urheberrecht, Datenbanken mit verknüpften Tabellen, Abfragen (QbE, SQL: Selektion, Projektion, Produkt), Datenschutz, formale Sprachen und Automaten als Additum (Zusatz).", "Information and data, structured representation (content, structure, formatting; XHTML and CSS), binary representation (bit, byte, binary numbers, hexadecimal, ASCII, Unicode, images in PBM format, raster and vector graphics), personality rights and copyright, databases with linked tables, queries (QbE, SQL: selection, projection, product), data protection, formal languages and automata as an optional addition."),
-          simulations: ["binaerzahlen", "pixelgrafik"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung"],
         },
         {
           code: "GF2",
