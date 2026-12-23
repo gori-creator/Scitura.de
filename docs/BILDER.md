@@ -5503,6 +5503,28 @@ Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/hu
 | `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
 | `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
 
+### Vektor- und Rastergrafik (vektorgrafik)
+
+Steckbrief: `docs/informatik/steckbriefe/vektorgrafik.md`. Ablage `src/assets/sims/vektorgrafik/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 62 Nr. 1–6); Titelbild Runde 62 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 62.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/vektorgrafik/lupe.webp` (aus `aussagenlogik/lupe.webp`) | 384 × 384 | Vergrößern; Üben | gezeichnetes Motiv |
+| `mosaik` | `src/assets/sims/vektorgrafik/mosaik.webp` (aus `pixelgrafik/mosaik.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `stich` | `src/assets/sims/vektorgrafik/kreuzstich.webp` (aus `pixelgrafik/kreuzstich.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `perlen` | `src/assets/sims/vektorgrafik/buegelperlen.webp` (aus `pixelgrafik/buegelperlen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `papagei` | `src/assets/sims/vektorgrafik/papagei.webp` (aus `pixelgrafik/papagei.webp`) | 384 × 384 | Speicherbedarf (Motiv Foto); Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/vektorgrafik/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/vektorgrafik/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `dreieck` | `src/assets/sims/vektorgrafik/geodreieck.webp` (aus `thales/geodreieck.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/vektorgrafik/farbfaecher.webp` (aus `binaerzahlen/farbfaecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `formen` | `src/assets/sims/vektorgrafik/papierformen.webp` | 384 × 384 | Objekte und Attribute; Üben | gezeichnete Papierformen |
+| `schild` | `src/assets/sims/vektorgrafik/verkehrsschild.webp` | 384 × 384 | Speicherbedarf (Motiv Schild); Üben | gezeichnetes Dreiecksschild |
+| `karte` | `src/assets/sims/vektorgrafik/landkarte.webp` | 384 × 384 | Speicherbedarf (Motiv Stadtplan); Üben | gezeichnete Faltkarte |
+| `plakat` | `src/assets/sims/vektorgrafik/plakatwand.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichnete Plakatwand |
+| `plotter` | `src/assets/sims/vektorgrafik/schneideplotter.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichneter Schneideplotter |
+| `zirkel` | `src/assets/sims/vektorgrafik/zirkel.webp` | 384 × 384 | Üben | gezeichneter Zirkel |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

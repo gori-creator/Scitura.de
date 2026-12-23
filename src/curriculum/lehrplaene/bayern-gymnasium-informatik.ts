@@ -24,7 +24,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.1",
           title: L("Informationsdarstellung mit Grafik-, Text- und Multimediadokumenten (ca. 18 Std.)", "Representing information with graphics, text and multimedia documents (approx. 18 h)"),
           summary: L("Dokumente objektorientiert betrachten (Objekte, Attribute, Klassen, Objekt- und Klassendiagramme), Vektor- und Pixelgrafik vergleichen.", "Looking at documents in an object-oriented way (objects, attributes, classes, object and class diagrams), comparing vector and pixel graphics."),
-          simulations: ["pixelgrafik", "objekte-klassen"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik"],
         },
         {
           code: "NT6 2.2",

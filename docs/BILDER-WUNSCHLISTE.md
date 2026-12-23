@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 62 · Informatik: Bilder für `vektorgrafik` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–61 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r62-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Objekte, Raster, Pixel, Balken und Tabellen zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vektorgrafik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `papierformen.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 2 | `verkehrsschild.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 3 | `landkarte.webp` | 384 × 384 | transparent | vektorgrafik | hoch | offen |
+| 4 | `plakatwand.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+| 5 | `schneideplotter.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+| 6 | `zirkel.webp` | 384 × 384 | transparent | vektorgrafik | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Objekte und Attribute; Üben | 304 × 80 / – | gezeichnete Papierformen | Objekte liegen übereinander: Das zuletzt gelegte verdeckt die anderen. |
+| 2 | Speicherbedarf (Motiv Schild); Üben | 250 × 170 / 328 × 90 | gezeichnetes Dreiecksschild | Wenige klare Formen: das Musterbeispiel für eine Vektorgrafik. |
+| 3 | Speicherbedarf (Motiv Stadtplan); Üben | 250 × 170 / 328 × 90 | gezeichnete Faltkarte | Straßen und Häuser bestehen aus Linien und Flächen. |
+| 4 | Speicherbedarf; Üben | 250 × 170 / – | gezeichnete Plakatwand | Eine Vektordatei reicht für den Aufkleber und für das Riesenplakat. |
+| 5 | Speicherbedarf; Üben | 250 × 170 / – | gezeichneter Schneideplotter | Er fährt Umrisse ab und braucht darum Vektordaten. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Zirkel | Mittelpunkt und Radius reichen, um einen Kreis festzulegen. |
+
+### Prompts
+
+1. > Three flat cut-out paper shapes lying on top of each other and partly overlapping, a blue rectangle at the bottom, a red circle in the middle and a green triangle on top, seen from directly above
+2. > A triangular warning road sign with a red border and an empty white centre on a short grey metal post, seen from the front, no symbol on it
+3. > A partly unfolded paper town map with coloured roads, green parks and a blue river, seen at a slight angle from above, no labels, no writing
+4. > A large free-standing billboard on two wooden posts showing a simple picture of an orange circle over a blue triangle, seen from the front, no writing
+5. > A small white desktop cutting plotter with a red vinyl sheet coming out at the front, a star shape cut into the sheet, seen at a slight angle, no writing, display switched off
+6. > A metal drawing compass standing upright on a white sheet of paper with a freshly drawn pencil circle, seen at a slight angle from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `vektorgrafik` | a drawing tablet-sized sheet of paper with a bright red circle and a blue triangle cut from paper on the left, and the same circle and triangle built from small square coloured tiles on the right, on a light wooden desk, soft light from the left, no people, no writing | offen |
+
 ## Runde 61 · Informatik: Bilder für `huffman` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–60 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r61-<lauf>`.

@@ -145,7 +145,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF1",
           title: L("Grundfach: Information und ihre Darstellung", "Basic course: information and its representation"),
           summary: L("Information und Daten, strukturierte Darstellung (Inhalt, Struktur, Formatierung; XHTML und CSS), binäre Darstellung (Bit, Byte, Dualzahlen, Hexadezimal, ASCII, Unicode, Bilder im Format PBM, Pixel- und Vektorgrafik), Persönlichkeitsrechte und Urheberrecht, Datenbanken mit verknüpften Tabellen, Abfragen (QbE, SQL: Selektion, Projektion, Produkt), Datenschutz, formale Sprachen und Automaten als Additum (Zusatz).", "Information and data, structured representation (content, structure, formatting; XHTML and CSS), binary representation (bit, byte, binary numbers, hexadecimal, ASCII, Unicode, images in PBM format, raster and vector graphics), personality rights and copyright, databases with linked tables, queries (QbE, SQL: selection, projection, product), data protection, formal languages and automata as an optional addition."),
-          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "vektorgrafik"],
         },
         {
           code: "GF2",

@@ -50,7 +50,7 @@ Klassenstufen: 5–10 · Länder: BY NT6 2.1; BE/BB 3.10; HH W4, W7; MV 5.2; NI 
 
 ## Bilder
 
-Runde 62 in `docs/BILDER-WUNSCHLISTE.md`.
+9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 62 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
