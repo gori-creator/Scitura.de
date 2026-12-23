@@ -267,7 +267,7 @@ function kindScale(rand: Rand, round: number): Draft {
     solution: txt(`Nur eine Richtung ändert sich: ${v * 5} · ${k} = ${v * 5 * k} cm³`, `Only one direction changes: ${v * 5} · ${k} = ${v * 5 * k} cm³`),
   };
 }
-const vec = (p: Vec): string => `(${p.map((x) => String(x).replace('-', '−')).join(' | ')})`;
+const vec = (p: Vec): string => `(${p.map((x) => String(x).replace('-', '−')).join('\u00a0|\u00a0')})`;
 /** Welcher Punkt liegt im Material? Quader mit Loch, dazu ein Block daneben. */
 function kindPoint(rand: Rand): Draft {
   const a = 2 * between(rand, 10, 20);

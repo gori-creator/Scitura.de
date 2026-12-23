@@ -72,6 +72,11 @@ export function rgb(g: CanvasRenderingContext2D, color: string): Rgb {
   const n = s.match(/[\d.]+/g)?.map(Number) ?? [128, 128, 128];
   return [n[0]!, n[1]!, n[2]!];
 }
+/** Deckende Mischfarbe: `share` Anteil Farbe auf dem Hintergrund (Streifen überlappen ohne Muster). */
+export function mixed(v: View, color: string, share: number): string {
+  const [a, b] = [rgb(v.g, color), rgb(v.g, v.th.bg)];
+  return `rgb(${a.map((x, i) => Math.round(x * share + b[i]! * (1 - share))).join(' ')})`;
+}
 /** Ebene für das gerechnete Bild; rechnet nur neu, wenn sich etwas geändert hat. */
 export interface Layer {
   draw(v: View, r: Rect, list: readonly Body[], cam: Camera, colors: readonly Rgb[]): void;

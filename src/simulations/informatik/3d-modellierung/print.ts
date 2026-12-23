@@ -68,6 +68,11 @@ export function sliceAt(list: readonly Body[], m: Measured, z: number, lines = 1
   }
   return out;
 }
+/** Stützen im selben Schnitt: je Säule des Rasters [x von, x bis, z von, z bis]. */
+export function profileSupports(list: readonly Body[], m: Measured): [number, number, number, number][] {
+  const near = m.columns.reduce((a, c) => (Math.abs(c.y) < Math.abs(a) ? c.y : a), Infinity);
+  return m.columns.filter((c) => c.y === near).flatMap((c) => supports(list, c).map(([a, b]): [number, number, number, number] => [c.x - m.cell[0] / 2, c.x + m.cell[0] / 2, a, b]));
+}
 /** Senkrechter Schnitt durch die Mitte (y = 0), Schicht für Schicht mit ihrer Treppe. */
 export function profile(list: readonly Body[], height: number, layers: number): { n: number; spans: [number, number][] }[] {
   return Array.from({ length: layers }, (_, i) => ({ n: i + 1, spans: castRay(list, [0, 0.01, layerZ(i + 1, height)], [1, 0, 0]).map((s): [number, number] => [s.t0, s.t1]) }));

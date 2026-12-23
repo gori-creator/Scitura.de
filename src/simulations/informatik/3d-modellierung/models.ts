@@ -21,7 +21,7 @@ export const MODELS: Record<ModelId, Model> = {
   tasse: {
     name: txt('Tasse', 'Mug'),
     idea: txt('Erst Henkel anbauen, dann aushöhlen: Die Reihenfolge zählt.', 'First add the handle, then hollow out: the order matters.'),
-    code: 'z+0,0,0,44,44,50;q+26,0,10,24,8,30;q-24,0,17,16,12,16;z-0,0,4,36,36,48',
+    code: 'z+0,0,0,44,44,50;q+26,0,10,24,8,30;q-27,0,17,10,12,16;z-0,0,4,36,36,48',
     image: 'tasse',
   },
   anhaenger: {

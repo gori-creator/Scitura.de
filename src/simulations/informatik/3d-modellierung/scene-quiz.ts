@@ -16,7 +16,7 @@ const TILES: Record<number, readonly ImageKey[]> = {
   7: ['dose', 'fussball'],
   8: ['speicherkarte', 'laptop'],
   9: ['zahnrad', 'spielfigur'],
-  10: ['tasse', 'lochwuerfel'],
+  10: ['lochwuerfel', 'tasse'],
   11: ['drucker', 'filament'],
   12: ['fussball', 'laptop', 'spielwuerfel'],
 };

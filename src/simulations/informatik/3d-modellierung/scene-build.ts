@@ -47,7 +47,7 @@ export function buildMessage(v: Tv, s: BuildState): Message {
   const q = s.bodies[s.sel]!;
   if (s.idle) return { text: v.tr('bIdle', { n: s.sel + 1 }), tone: 'no' };
   const op = s.sel === 0 ? 'first' : q.op === '+' ? 'plus' : q.op === '-' ? 'minus' : 'cut';
-  return { text: v.tr(`b_${op}`, { n: s.sel + 1, k: kindName(v, q), v: v.fmt.num(s.volume, 1) }), tone: 'info' };
+  return { text: v.tr(`b_${op}`, { n: s.sel + 1, k: kindName(v, q), v: v.tr(s.until ? 'bTill' : 'bTotal', { v: v.fmt.num(s.volume, 1) }) }), tone: 'info' };
 }
 /** Farben der Körper; der erste behält die Hauptfarbe. */
 export const bodyColors = (v: View, n: number): Rgb[] => Array.from({ length: n }, (_, i) => rgb(v.g, v.th.series[i % 5]!));
@@ -62,17 +62,34 @@ export function drawModel(v: View, r: Rect, list: readonly Body[], frame: Box, t
   g.clip();
   drawLines(v, r, cam, bed(50), withAlpha(v.th.text, 0.12), 1);
   layer.draw(v, r, list, cam, colors);
-  const axes: [string, Vec][] = [
-    ['x', [58, -50, 0]],
-    ['y', [-50, 58, 0]],
-  ];
-  for (const [name, end] of axes) {
-    drawLines(v, r, cam, [[[-50, -50, 0], end]], withAlpha(v.th.text, 0.55), 1.5);
-    const [x, y] = toScreen(cam, r, end);
-    text(v, name, Math.min(r.x + r.w - 10, Math.max(r.x + 10, x)), Math.min(r.y + r.h - 4, Math.max(r.y + 12, y)), { size: 13, weight: 700, align: 'center', color: v.th.muted });
-  }
+  drawAxes(v, r, cam);
   g.restore();
   return cam;
+}
+/** Kleines Achsenkreuz unten rechts: x rechts, y nach hinten, z nach oben. */
+function drawAxes(v: View, r: Rect, cam: Camera): void {
+  const o: [number, number] = [r.x + r.w - 40, r.y + r.h - 32];
+  const c = { ...cam, scale: 1, target: [0, 0, 0] as Vec };
+  const ends: [string, Vec][] = [
+    ['x', [24, 0, 0]],
+    ['y', [0, 24, 0]],
+    ['z', [0, 0, 24]],
+  ];
+  for (const [name, end] of ends) {
+    const [x, y] = toScreen(c, { x: o[0], y: o[1], w: 0, h: 0 }, end);
+    const g = v.g;
+    g.save();
+    g.strokeStyle = v.th.muted;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(o[0], o[1]);
+    g.lineTo(x, y);
+    g.stroke();
+    g.restore();
+    const l = Math.hypot(x - o[0], y - o[1]);
+    // Zeigt eine Achse auf den Betrachter zu, bleibt ihr Name weg
+    if (l > 5) text(v, name, x + ((x - o[0]) / l) * 8, y + ((y - o[1]) / l) * 8, { size: 13, weight: 700, align: 'center', base: 'middle' });
+  }
 }
 /** Kasten für die Kamera: alle Körper und ein Stück Bett. */
 export function frameOf(list: readonly Body[]): Box {
@@ -96,8 +113,8 @@ export function drawBuild(v: View, r: Rect, s: BuildState, layer: Layer): Rect {
   const q = (x: string) => (s.hidden ? '?' : x);
   text(v, `${v.tr('bVolume')}: ${q(`${v.fmt.num(s.volume, 1)} cm³`)}`, box.x + 6, box.y + box.h - 24, { size: 13, weight: 700 });
   text(v, q(v.tr('bSize', { x: v.fmt.num(s.size[0], 0), y: v.fmt.num(s.size[1], 0), z: v.fmt.num(s.size[2], 0) })), box.x + 6, box.y + box.h - 7, { size: 12, color: v.th.muted });
-  const tw = wide ? 104 : 76;
-  drawTile(v, { x: box.x + box.w - tw - 2, y: box.y + 4, w: tw, h: tw * 0.75 }, MODELS[s.model].image as ImageKey);
+  const picture = MODELS[s.model].image as ImageKey;
+  if (!wide) drawTile(v, { x: box.x + box.w - 78, y: box.y + 4, w: 76, h: 57 }, picture);
 
   const p: Rect = wide ? { x: r.w - pw - 4, y: top + 2, w: pw, h: end - top } : { x: 8, y: box.y + box.h + 4, w: r.w - 16, h: panelH };
   heading(v, v.tr('bSteps'), p.x, p.y + 10);
@@ -107,10 +124,17 @@ export function drawBuild(v: View, r: Rect, s: BuildState, layer: Layer): Rect {
     const c: Rect = { x: p.x + (i % 2) * (cw + 6), y: y + Math.floor(i / 2) * rowH, w: cw, h: rowH - 4 };
     const label = `${i + 1}  ${opSign(b, i)} ${kindName(v, b)}`;
     chip(v, c, label, { active: i === s.sel, accent: v.th.series[i % 5]!, size: 13, disabled: s.until && i > s.sel });
+    // Farbfeld: dieselbe Farbe hat der Körper im Modell
+    v.g.save();
+    v.g.fillStyle = v.th.series[i % 5]!;
+    v.g.fillRect(c.x + 9, c.y + c.h / 2 - 6, 12, 12);
+    v.g.restore();
     v.hit(`b${i + 1}`, { x: c.x, y: c.y - 2, w: c.w, h: rowH }, label);
   });
   y += listRows * rowH + 6;
   drawCells(v, { x: p.x, y, w: p.w, h: 0 }, s);
+  const ty = y + 4 * 40 + 6;
+  if (wide && end - ty > 60) drawTile(v, { x: p.x, y: ty, w: p.w, h: end - ty - 4 }, picture);
   return box;
 }
 /** Tabelle mit Form, Verknüpfung, Lage und Maßen; − und + ändern um die Schrittweite. */

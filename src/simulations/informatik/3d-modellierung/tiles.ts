@@ -19,7 +19,7 @@ export const IMAGES = {
   stuetzen: 'stuetzen.webp',
   schichtbild: 'schichtbild.webp',
   bausteine: 'bausteine.webp',
-  dose: 'dose.webp',
+  dose: 'konservendose.webp',
   fussball: 'fussball.webp',
   laptop: 'laptop.webp',
   speicherkarte: 'speicherkarte.webp',

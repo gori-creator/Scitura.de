@@ -3,8 +3,8 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { heading, paragraph, text, type View } from './common';
 import { MODELS, type ModelId } from './models';
 import { badColor, box as frame, footer, mainColor, titleRow, valueRows, warmColor, type Message, type Tv } from './parts';
-import { layerZ, printJob, profile, sliceAt, type PrintJob, type Slice } from './print';
-import { rgb, type Layer } from './render';
+import { layerZ, printJob, profile, profileSupports, sliceAt, type PrintJob, type Slice } from './print';
+import { mixed, rgb, type Layer } from './render';
 import { bodyColors, drawModel, frameOf } from './scene-build';
 import { bounds, type Body } from './solids';
 import { drawTile } from './tiles';
@@ -88,10 +88,10 @@ function drawSlice(v: View, r: Rect, s: PrintState): void {
   const step = s.slice.rows.length > 1 ? s.slice.rows[1]!.y - s.slice.rows[0]!.y : 1;
   for (const row of s.slice.rows) {
     const y = -(row.y - cy) * k - (step * k) / 2;
-    g.fillStyle = withAlpha(warmColor(v), 0.4);
-    for (const [p, q] of row.support) if (Math.round(row.y / 1.5) % 2 === 0) g.fillRect((p - cx) * k, y, (q - p) * k, step * k + 0.3);
+    g.fillStyle = mixed(v, warmColor(v), 0.6);
+    for (const [p, q] of row.support) if (Math.round(row.y / 1.5) % 2 === 0) g.fillRect((p - cx) * k, y, (q - p) * k, step * k + 0.8);
     g.fillStyle = mainColor(v);
-    for (const [p, q] of row.solid) g.fillRect((p - cx) * k, y, (q - p) * k, step * k + 0.3);
+    for (const [p, q] of row.solid) g.fillRect((p - cx) * k, y, (q - p) * k, step * k + 0.8);
   }
   g.restore();
 }
@@ -107,10 +107,16 @@ function drawProfile(v: View, r: Rect, s: PrintState): void {
   const base = a.y + a.h - 8;
   const g = v.g;
   g.save();
+  // Stützen als senkrechte Streifen, bis zur gedruckten Höhe
+  const top = s.layer * s.height;
+  g.fillStyle = mixed(v, warmColor(v), 0.6);
+  profileSupports(s.bodies, s.model).forEach(([x0, x1, z0, z1], i) => {
+    if (i % 3 === 0 && z0 < top) g.fillRect(a.x + a.w / 2 + (x0 - cx) * k, base - Math.min(z1, top) * k, Math.max(1, (x1 - x0) * k), (Math.min(z1, top) - z0) * k);
+  });
   const layers = profile(s.bodies, s.height, s.layers);
   for (const { n, spans } of layers) {
-    g.fillStyle = n === s.layer ? warmColor(v) : withAlpha(mainColor(v), n < s.layer ? 0.75 : 0.18);
-    for (const [p, q] of spans) g.fillRect(a.x + a.w / 2 + (p - cx) * k, base - n * s.height * k, (q - p) * k, Math.max(0.5, s.height * k - (s.height * k > 3 ? 0.8 : 0)));
+    g.fillStyle = n === s.layer ? warmColor(v) : mixed(v, mainColor(v), n < s.layer ? 0.75 : 0.18);
+    for (const [p, q] of spans) g.fillRect(a.x + a.w / 2 + (p - cx) * k, base - n * s.height * k, (q - p) * k, s.height * k > 3 ? s.height * k - 0.8 : s.height * k + 0.6);
   }
   g.strokeStyle = withAlpha(v.th.text, 0.5);
   g.beginPath();

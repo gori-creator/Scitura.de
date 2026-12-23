@@ -5989,6 +5989,31 @@ Steckbrief: `docs/informatik/steckbriefe/mikrocontroller.md`. Ablage `src/assets
 | `wetterstation` | `src/assets/sims/mikrocontroller/wetterstation.webp` | 384 × 384 | Üben | gezeichnete Wetterstation |
 | `servo` | `src/assets/sims/mikrocontroller/servo.webp` | 384 × 384 | Üben | gezeichneter Servomotor |
 
+### 3D-Modellierung aus Grundkörpern (3d-modellierung)
+
+Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`. Ablage `src/assets/sims/3d-modellierung/`. 7 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 71 Nr. 1–11); Titelbild Runde 71 Nr. 12, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 71.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `bruecke` | `src/assets/sims/3d-modellierung/bruecke.webp` (aus `waermeausdehnung/bruecke.webp`) | 384 × 384 | Bauen; Üben | gezeichnetes Motiv |
+| `spielwuerfel` | `src/assets/sims/3d-modellierung/spielwuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | 384 × 384 | Bauen; Üben | gezeichnetes Motiv |
+| `fussball` | `src/assets/sims/3d-modellierung/fussball.webp` (aus `diagramme/fussball.webp`) | 384 × 384 | Dreiecksnetz; Üben | gezeichnetes Motiv |
+| `dose` | `src/assets/sims/3d-modellierung/konservendose.webp` (aus `korrosion/konservendose.webp`) | 384 × 384 | Dreiecksnetz; Üben | gezeichnetes Motiv |
+| `bausteine` | `src/assets/sims/3d-modellierung/bausteine.webp` (aus `html-css/bausteine.webp`) | 384 × 384 | Dreiecksnetz; Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/3d-modellierung/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `speicherkarte` | `src/assets/sims/3d-modellierung/speicherkarte.webp` (aus `computer-aufbau/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `drucker` | `src/assets/sims/3d-modellierung/drucker.webp` | 384 × 384 | Schichten; Üben | gezeichneter 3D-Drucker |
+| `lochwuerfel` | `src/assets/sims/3d-modellierung/lochwuerfel.webp` | 384 × 384 | Bauen; Üben | gezeichneter Würfel mit Loch |
+| `tasse` | `src/assets/sims/3d-modellierung/tasse.webp` | 384 × 384 | Bauen; Üben | gezeichnete Tasse |
+| `anhaenger` | `src/assets/sims/3d-modellierung/anhaenger.webp` | 384 × 384 | Bauen; Üben | gezeichneter Schlüsselanhänger |
+| `spielfigur` | `src/assets/sims/3d-modellierung/spielfigur.webp` | 384 × 384 | Bauen; Üben | gezeichnete Spielfigur |
+| `stuetzen` | `src/assets/sims/3d-modellierung/stuetzen.webp` | 384 × 384 | Üben | gezeichneter Überhang mit Stützen |
+| `druckkopf` | `src/assets/sims/3d-modellierung/druckkopf.webp` | 384 × 384 | Üben | gezeichnete Düse über Bahnen |
+| `schichtbild` | `src/assets/sims/3d-modellierung/schichtbild.webp` | 384 × 384 | Üben | gezeichnete Schichten einer Kuppel |
+| `filament` | `src/assets/sims/3d-modellierung/filament.webp` | 384 × 384 | Üben | gezeichnete Spule |
+| `zahnrad` | `src/assets/sims/3d-modellierung/zahnrad.webp` | 384 × 384 | Üben | gezeichnetes Zahnrad |
+| `messschieber` | `src/assets/sims/3d-modellierung/messschieber.webp` | 384 × 384 | Üben | gezeichneter Messschieber |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

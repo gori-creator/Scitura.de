@@ -49,4 +49,4 @@ Kein Ersatz für ein CAD-Programm: keine gedrehten Körper, Abrundungen oder Ski
 
 ## Bilder
 
-Runde 71 in `docs/BILDER-WUNSCHLISTE.md`.
+7 Fotos aus anderen Simulationen übernommen, 11 neue und das Titelbild bestellt: Runde 71 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

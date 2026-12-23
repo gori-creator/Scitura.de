@@ -71,7 +71,15 @@ export default defineSimulation({
     { key: 'nn', type: 'choice', label: L('Teile rundherum', 'Parts around'), options: plain(PARTS), default: '12', visibleIf: (v) => v.mode === 'netz' && v.nk !== 'quader' },
     { key: 'nl', type: 'boolean', label: L('Ein Dreieck weglassen', 'Leave out one triangle'), default: false, visibleIf: is('netz') },
     // Schichten
-    { key: 'sh', type: 'choice', label: L('Schichthöhe in mm', 'Layer height in mm'), options: plain(HEIGHTS), default: '0.2', visibleIf: is('schichten') },
+    {
+      key: 'sh',
+      type: 'choice',
+      label: L('Schichthöhe in mm', 'Layer height in mm'),
+      options: plain(HEIGHTS),
+      default: '0.2',
+      help: L('Üblich sind 0,1 bis 0,3 mm. Dicke Schichten ab 1 mm zeigen nur, wie Stufen entstehen.', 'Usual are 0.1 to 0.3 mm. Thick layers from 1 mm only show how steps arise.'),
+      visibleIf: is('schichten'),
+    },
     num('sn', L('Gedruckt', 'Printed'), 0, 100, 60, is('schichten'), { unit: '%' }),
     { key: 'sf', type: 'choice', label: L('Füllung in %', 'Infill in %'), options: plain(FILLS), default: '20', visibleIf: is('schichten') },
     // Blick
@@ -182,13 +190,16 @@ export default defineSimulation({
     surface.addTarget({
       contains: (x, y) => mode() !== 'ueben' && !!stage && inside(stage, x, y) && !hitAt(x, y),
       pointerDown: (e) => {
-        from = { x: e.x, y: e.y, turn: Number(p.va), tilt: Number(p.vh) };
+        from = { x: e.px, y: e.py, turn: Number(p.va), tilt: Number(p.vh) };
+        return true;
       },
       pointerMove: (e) => {
         if (!from) return;
-        const to = dragged(from.turn, from.tilt, e.x - from.x, e.y - from.y);
+        const to = dragged(from.turn, from.tilt, e.px - from.x, e.py - from.y);
         ctx.set({ va: to.turn, vh: to.tilt });
       },
+      hover: () => undefined,
+      wheel: () => false,
       pointerUp: () => {
         from = null;
       },
@@ -302,17 +313,14 @@ export default defineSimulation({
         else if (m === 'netz') stage = drawMesh(v, r, meshing());
         else if (m === 'schichten') stage = drawPrint(v, r, printing(), layer);
         else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score });
+        const all: KeyTarget[] = hits.filter((h) => h.label).map((h) => ({ id: h.id, label: h.label!, rect: h.r, activate: () => tap(h.id) }));
         const sig = all.map((k) => `${k.id}:${k.label}:${k.rect ? `${Math.round(k.rect.x)},${Math.round(k.rect.y)}` : ''}`).join('|');
         if (sig !== keySig) {
           keySig = sig;
           ctx.setKeyTargets(all);
         }
       },
-      destroy: () => {
-        editor.destroy();
-        area?.remove();
-        surface.destroy();
-      },
+      destroy: () => surface.destroy(),
     };
   },
 });
