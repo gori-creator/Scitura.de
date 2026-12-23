@@ -805,7 +805,21 @@ export const informatik: Subject = {
         ]),
         topic('physical-computing', L('Physical Computing', 'Physical computing'), [
           // Nr. 55 in docs/INFORMATIK-PLAN.md
-          planned('mikrocontroller', L('Mikrocontroller mit Sensoren und Aktoren', 'Microcontrollers with sensors and actuators'), [7, 13]),
+          {
+            id: 'mikrocontroller',
+            status: 'ready',
+            slug: L('mikrocontroller-sensoren-aktoren', 'microcontrollers-sensors-actuators'),
+            title: L('Mikrocontroller mit Sensoren und Aktoren', 'Microcontrollers with sensors and actuators'),
+            summary: L(
+              'Programmiere ein virtuelles Board mit LED-Feld, Tastern, Sensoren und Lüfter. Dimme eine LED mit Pulsen, nimm Messreihen auf, vergleiche Steuern und Regeln und entdecke, was vernetzte Dinge verraten. Mit Aufgaben auf zwei Niveaus.',
+              'Program a virtual board with an LED field, buttons, sensors and a fan. Dim an LED with pulses, take series of readings, compare open and closed loops and discover what connected things give away. With tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Mikrocontroller', 'Physical Computing', 'Sensor', 'Aktor', 'LED', 'Taster', 'Motor', 'Schwellwert', 'Regelkreis', 'Steuern', 'Regeln', 'PWM', 'Analog-Digital-Wandler', 'Messreihe', 'Internet der Dinge', 'IoT', 'Blöcke', 'Python'],
+              ['microcontroller', 'physical computing', 'sensor', 'actuator', 'LED', 'button', 'motor', 'threshold', 'closed loop', 'open loop', 'feedback', 'PWM', 'analogue-to-digital converter', 'data logging', 'Internet of Things', 'IoT', 'blocks', 'Python'],
+            ),
+          },
         ]),
         topic('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [
           // Nr. 5 in docs/INFORMATIK-PLAN.md

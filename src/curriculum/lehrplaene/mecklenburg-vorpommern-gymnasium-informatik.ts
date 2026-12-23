@@ -97,7 +97,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Sensorgesteuerte Anwendungen entwickeln (ca. 12 Std.)", "Developing sensor-controlled applications (approx. 12 h)"),
           summary: L("Sensorwerte abfragen, Analog-Digital-Wandlung, Spezifikation prüfen, Anwendung realisieren, dokumentieren und systematisch testen.", "Reading sensor values, analogue-to-digital conversion, checking a specification, implementing, documenting and systematically testing an application."),
-          simulations: ["abtasten"],
+          simulations: ["abtasten", "mikrocontroller"],
         },
         {
           code: "8.2",
@@ -122,7 +122,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Sensorwerte erfassen und auswerten (ca. 10 Std.)", "Recording and evaluating sensor values (approx. 10 h)"),
           summary: L("Mikrocontroller blockbasiert programmieren, Messwerte, Datentyp Liste, Funktionen, EVAS-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung).", "Programming a microcontroller block-based, measured values, the list data type, functions, the IPOS principle (input, processing, output, storage)."),
-          simulations: ["listen", "computer-aufbau"],
+          simulations: ["listen", "computer-aufbau", "mikrocontroller"],
         },
         {
           code: "9.2",
