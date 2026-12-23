@@ -21,7 +21,7 @@ export const materialName = (t: Pick<Tv, 'lang'>, m: Material): string =>
 /** Bildhelligkeit 0…1: proportional zur Schwächung Σμ·d (feste „Fensterung“, hell = dicht). */
 export const WINDOW = 6;
 export function brightness(p: Phantom, x: number): number {
-  return Math.min(1, -Math.log(Math.max(1e-30, imageAt(p, x))) / WINDOW);
+  return Math.min(1, Math.max(0, -Math.log(Math.max(1e-30, imageAt(p, x))) / WINDOW));
 }
 
 /** Prozentwert mit passender Stellenzahl (kleine Anteile nicht als 0 ausgeben). */
