@@ -130,6 +130,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.W",
           title: L("Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik", "Elective areas: 3D computer graphics, time-based media, robotics"),
           summary: L("Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren.", "Spatial objects and 3D printing, audio and video with compression, robot systems with sensors and actuators."),
+          simulations: ["lauflaengencodierung"],
         },
       ],
     },

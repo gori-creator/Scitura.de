@@ -29,7 +29,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.1.1",
               title: L("Grundbegriffe und Alltagsbezug", "Basic concepts and everyday use"),
               summary: L("Codierungen im Alltag (z. B. QR-Code, EAN), Codieren und Decodieren, gleiche Information in verschiedenen Codierungen.", "Codings in everyday life (for example QR code, EAN), encoding and decoding, the same information in different codings."),
-              simulations: ["zeichencodierung"],
+              simulations: ["zeichencodierung", "pruefziffern"],
             },
             {
               code: "7.1.2",
@@ -135,6 +135,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.4",
               title: L("Datenintegrität: fehlererkennende Codierungen", "Data integrity: error-detecting codes"),
               summary: L("Paritätsbit, Prüfsummen und Prüfziffern (z. B. IBAN, EAN, ISBN) und ihre Grenzen.", "Parity bit, checksums and check digits (for example IBAN, EAN, ISBN) and their limits."),
+              simulations: ["pruefziffern", "paritaet-hamming"],
             },
             {
               code: "8.1.5",

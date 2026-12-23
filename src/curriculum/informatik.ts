@@ -105,13 +105,54 @@ export const informatik: Subject = {
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md
-          planned('pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [5, 11]),
+          {
+            id: 'pruefziffern',
+            status: 'ready',
+            slug: L('pruefziffern', 'check-digits'),
+            title: L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'),
+            summary: L(
+              'Berechne die letzte Ziffer unter einem Strichcode und finde heraus, welche Tippfehler sie bemerkt und welche nicht. Lies Ziffern aus den Strichen und setze Flecken auf einen QR-Code, bis er nicht mehr lesbar ist.',
+              'Work out the last digit under a barcode and find out which typing errors it notices and which it does not. Read digits from the bars and put stains on a QR code until it can no longer be read.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Prüfziffer', 'Strichcode', 'Barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR-Code', 'Zahlendreher', 'Tippfehler', 'Fehlererkennung', 'Fehlerkorrektur', 'Prüfsumme', 'Modulo', 'Kasse', 'Scanner'],
+              ['check digit', 'barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR code', 'transposition', 'typing error', 'error detection', 'error correction', 'checksum', 'modulo', 'till', 'scanner'],
+            ),
+          },
         ]),
         topic('kompression', L('Kompression', 'Compression'), [
-          // Nr. 45 in docs/INFORMATIK-PLAN.md
-          planned('lauflaengencodierung', L('Kompression mit Lauflängen', 'Compression with run-length encoding'), [5, 10]),
+          {
+            id: 'lauflaengencodierung',
+            status: 'ready',
+            slug: L('kompression-mit-lauflaengen', 'run-length-encoding'),
+            title: L('Kompression mit Lauflängen', 'Compression with run-length encoding'),
+            summary: L(
+              'Male ein kleines Bild und packe es Lauf für Lauf. Finde heraus, welche Bilder dabei schrumpfen und welche sogar wachsen, und verringere die Farben eines Fotos, bis sich das Packen lohnt.',
+              'Paint a small picture and pack it run by run. Find out which pictures shrink and which even grow, and reduce the colours of a photo until packing pays off.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Lauflängencodierung', 'Lauflängenkodierung', 'Kompression', 'Komprimierung', 'Datenkompression', 'Kompressionsrate', 'verlustfrei', 'verlustbehaftet', 'packen', 'entpacken', 'Farbtiefe', 'Pixel', 'Fax', 'RLE'],
+              ['run-length encoding', 'compression', 'data compression', 'compression ratio', 'lossless', 'lossy', 'pack', 'unpack', 'colour depth', 'pixel', 'fax', 'RLE'],
+            ),
+          },
           // Nr. 46 in docs/INFORMATIK-PLAN.md
-          planned('huffman', L('Huffman-Codierung', 'Huffman coding'), [9, 13]),
+          {
+            id: 'huffman',
+            status: 'ready',
+            slug: L('huffman-codierung', 'huffman-coding'),
+            title: L('Huffman-Codierung', 'Huffman coding'),
+            summary: L(
+              'Zähle die Zeichen eines Textes und baue daraus Schritt für Schritt einen Codebaum. Lies die Bits ohne Trennzeichen zurück, vergleiche mit einer festen Codelänge und sieh bei LZW zu, wie ein Wörterbuch mitwächst.',
+              'Count the characters of a text and build a code tree from them step by step. Read the bits back without separators, compare with a fixed code length and watch a dictionary grow with LZW.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Huffman', 'Huffman-Baum', 'Codebaum', 'präfixfrei', 'Präfixcode', 'Fano-Bedingung', 'variable Codelänge', 'mittlere Codelänge', 'Entropie', 'Kompression', 'verlustfrei', 'LZW', 'Wörterbuch', 'Greedy'],
+              ['Huffman', 'Huffman tree', 'code tree', 'prefix-free', 'prefix code', 'variable-length code', 'average code length', 'entropy', 'compression', 'lossless', 'LZW', 'dictionary', 'greedy'],
+            ),
+          },
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
@@ -141,7 +182,21 @@ export const informatik: Subject = {
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
-          planned('paritaet-hamming', L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'), [7, 13]),
+          {
+            id: 'paritaet-hamming',
+            status: 'ready',
+            slug: L('fehler-erkennen-und-korrigieren', 'detecting-and-correcting-errors'),
+            title: L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'),
+            summary: L(
+              'Kippe Bits auf dem Weg zum Empfänger und finde heraus, ob er es bemerkt. Suche mit Prüfzeilen und Prüfspalten das falsche Bit in einem Bild und lass den Hamming-Code die Fehlerstelle ausrechnen.',
+              'Flip bits on their way to the receiver and find out whether it notices. Use check rows and check columns to find the wrong bit in a picture and let the Hamming code work out where the error is.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Paritätsbit', 'Parität', 'Kreuzparität', 'Blockparität', 'Prüfbit', 'Prüfsumme', 'Hamming-Code', 'Hamming-Abstand', 'Fehlererkennung', 'Fehlerkorrektur', 'Übertragungsfehler', 'Redundanz', 'Bitfehler', 'Kanal', 'Rauschen'],
+              ['parity bit', 'parity', 'two-dimensional parity', 'check bit', 'checksum', 'Hamming code', 'Hamming distance', 'error detection', 'error correction', 'transmission error', 'redundancy', 'bit error', 'channel', 'noise'],
+            ),
+          },
         ]),
         topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md

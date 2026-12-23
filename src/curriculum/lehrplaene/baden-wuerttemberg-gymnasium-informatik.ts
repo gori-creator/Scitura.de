@@ -24,7 +24,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Daten und Codierung", "Data and coding"),
           summary: L("Alltagscodierungen (KFZ-Kennzeichen, Barcode, Morsecode), Binärsystem im Bereich 0–255, Bitfolgen als Zahlen, Texte und Bilder als Bitfolgen, Datenmengen in Bit und Byte, Zusammenhang von Zeichenvorrat, Codelänge und Zahl der Codewörter.", "Everyday codes (number plates, barcodes, Morse), the binary system in the range 0–255, bit strings as numbers, text and images as bit strings, data quantities in bits and bytes, relation of alphabet size, code length and number of code words."),
-          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "datenmengen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "datenmengen", "pruefziffern"],
         },
         {
           code: "7.2",
@@ -55,7 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
-          simulations: ["graphen"],
+          simulations: ["graphen", "pruefziffern", "paritaet-hamming"],
         },
         {
           code: "8.2",
@@ -98,7 +98,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet.", "Digitising analogue signals (sampling rate, sampling depth, data quantity), lossless and lossy compression, run-length encoding by hand, shortest paths and Dijkstra algorithm, brute force as unsuitable."),
-          simulations: ["dijkstra", "handlungsreisender"],
+          simulations: ["dijkstra", "handlungsreisender", "lauflaengencodierung", "huffman"],
         },
         {
           code: "9.2",
@@ -115,6 +115,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie (Modulo)", "IMP mathematics: mathematical foundations of cryptology (modulo)"),
           summary: L("Modulo-Operation und Kongruenz, Prüfziffern bei ISBN, EAN und IBAN bestimmen und prüfen, Grenzen der Fehlererkennung.", "Modulo operation and congruence, determining and checking check digits for ISBN, EAN and IBAN, limits of error detection."),
+          simulations: ["pruefziffern"],
         },
         {
           code: "9.M2",
@@ -137,7 +138,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "B9.1",
           title: L("Brückenkurs: Daten und Codierung (Klasse 9, falls einstündig)", "Bridge course: data and coding (grade 9, if taught one hour)"),
           summary: L("Hexadezimalsystem, Umrechnung zwischen Hexadezimal, Binär und Dezimal, Datenreduktion, Lauflängencodierung, Einsatzbereiche von Kompression.", "Hexadecimal system, converting between hexadecimal, binary and decimal, data reduction, run-length encoding, areas of use for compression."),
-          simulations: ["binaerzahlen"],
+          simulations: ["binaerzahlen", "lauflaengencodierung"],
         },
         {
           code: "B9.2",
@@ -206,7 +207,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF1",
           title: L("Basisfach: Bitebene", "Basic course: bit level"),
           summary: L("Negative Zahlen im Einer- und Zweierkomplement, Addition und Subtraktion von Hand, Überlauf und Genauigkeit, Merkmale von Codes (Präfixfreiheit, feste oder variable Länge), Huffman-Verfahren mit Baum von Hand.", "Negative numbers in ones and twos complement, addition and subtraction by hand, overflow and precision, features of codes (prefix-free, fixed or variable length), Huffman coding with a tree by hand."),
-          simulations: ["binaer-rechnen"],
+          simulations: ["binaer-rechnen", "huffman"],
         },
         {
           code: "BF2",
@@ -266,7 +267,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Bitebene", "Advanced course: bit level"),
           summary: L("Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung).", "Twos complement and overflow, fixed-point representation, extending text encodings (code pages, escapes), Huffman and LZW by hand, hash functions (non-invertibility, collisions, integrity checks)."),
-          simulations: ["binaer-rechnen", "zeichencodierung"],
+          simulations: ["binaer-rechnen", "zeichencodierung", "huffman"],
         },
         {
           code: "LF2",
