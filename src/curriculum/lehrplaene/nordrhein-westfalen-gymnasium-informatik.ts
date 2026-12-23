@@ -150,7 +150,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP4",
           title: L("Künstliche Intelligenz und maschinelles Lernen", "Artificial intelligence and machine learning"),
           summary: L("Überwachtes, unüberwachtes und bestärkendes Lernen an Beispielen, Einfluss der Trainingsdaten auf die Ergebnisse, gesellschaftliche Bedeutung.", "Supervised, unsupervised and reinforcement learning with examples, influence of training data on the results, societal significance."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz", "klassifikation"],
         },
         {
           code: "WP5",
@@ -187,7 +187,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "EF3",
           title: L("Einführungsphase: Künstliche Intelligenz und maschinelles Lernen", "Introductory phase: artificial intelligence and machine learning"),
           summary: L("Arten maschinellen Lernens (überwacht, unüberwacht, bestärkend), diskriminative und generative KI-Systeme, Trainings- und Testdaten.", "Types of machine learning (supervised, unsupervised, reinforcement), discriminative and generative AI systems, training and test data."),
-          simulations: ["entscheidungsbaum"],
+          simulations: ["entscheidungsbaum", "klassifikation"],
         },
         {
           code: "EF4",
@@ -225,7 +225,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "Q4",
           title: L("Qualifikationsphase: Künstliche Intelligenz und maschinelles Lernen", "Qualification phase: artificial intelligence and machine learning"),
           summary: L("Arten maschinellen Lernens, ein Klassifikations- und ein Clusterverfahren, künstliche neuronale Netze (Schichten, Gewichte, Forward Propagation, Grundidee der Backpropagation), Bewertung von KI-Modellen (Bias, Über- und Unteranpassung, Spezifität, Präzision); im Leistungskurs auch Training und Test mit Software.", "Types of machine learning, one classification and one clustering method, artificial neural networks (layers, weights, forward propagation, basic idea of backpropagation), evaluating AI models (bias, over- and underfitting, specificity, precision); in the advanced course also training and testing with software."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz", "klassifikation"],
         },
         {
           code: "Q5",
