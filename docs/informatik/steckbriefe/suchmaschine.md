@@ -1,6 +1,6 @@
 # Wie eine Suchmaschine arbeitet (suchmaschine) – normal
 
-Klassenstufen: 7–10 (im Lehrplan-Eintrag 7–13, weil ein Land das Thema auch in der Oberstufe nennt) · Länder: BY NT7 2.1; BE/BB 3.3; HB 4.2; MV 8.3; SN 8.2; TH 2.1.6, W7.1, W2.1, E3.1 (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: Seiten verlinken aufeinander (`html-css`).
+Klassenstufen: 7–10 (im Lehrplan-Eintrag 6–13, weil ein Land das Thema schon in 5/6 und auch in der Oberstufe nennt) · Länder: BY NT7 2.1; BE/BB 3.3; HB 4.2; MV 8.3; SN 8.2; TH 2.1.6, W7.1, W2.1, E3.1 (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: Seiten verlinken aufeinander (`html-css`).
 
 ## Lernziele
 

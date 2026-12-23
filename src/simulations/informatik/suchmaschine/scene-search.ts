@@ -81,7 +81,7 @@ export function drawSearch(v: View, r: Rect, s: SearchState): void {
     const b: Rect = wide ? { x: 8, y: y + i * h, w: cw, h: h - 4 } : { x: 8 + (i % 2) * (cw + 6), y: y + Math.floor(i / 2) * h, w: cw, h: h - 4 };
     box(v, b, n === s.page ? warmColor(v) : okColor(v), { active: n === s.page });
     text(v, `${n} ${pageOf(s.net, n).title[v.lang]}`, b.x + 10, b.y + b.h / 2, { size: 13.5, weight: 600, base: 'middle' });
-    v.hit(`p${n}`, b, v.tr('labRead', { n, t: pageOf(s.net, n).title[v.lang] }));
+    v.hit(`p${n}`, { ...b, y: b.y - 2, h: b.h + 4 }, v.tr('labRead', { n, t: pageOf(s.net, n).title[v.lang] }));
   });
   const p = pageOf(s.net, s.page);
   const c: Rect = wide ? { x: 8 + listW + 14, y, w: w - listW - 14, h: cardH } : { x: 8, y: end - cardH, w, h: cardH };

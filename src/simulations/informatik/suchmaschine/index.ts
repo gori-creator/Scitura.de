@@ -224,7 +224,7 @@ export default defineSimulation({
       switch (mode()) {
         case 'crawler': {
           const s = crawler();
-          return tr('resCrawler', { k: s.read.length, m: s.lost.length });
+          return tr(s.done ? 'resCrawler' : 'resCrawling', { k: s.read.length, m: s.done ? s.lost.length : s.waiting.length });
         }
         case 'index': {
           const s = index();

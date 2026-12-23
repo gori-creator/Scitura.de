@@ -96,6 +96,6 @@ export function drawIndex(v: View, r: Rect, s: IndexState): void {
     text(v, e.word, b.x + 10, cy, { size: 14, weight: 600, base: 'middle' });
     if (fresh) text(v, v.tr('iNew'), b.x + 14 + measure(v, e.word, 14, 600), cy, { size: 11, base: 'middle', color: okColor(v), weight: 700 });
     text(v, s.hidden ? '?' : e.pages.join(', '), b.x + b.w - 10, cy, { size: 14, weight: 700, mono: true, align: 'right', base: 'middle' });
-    v.hit(`w${k + 1}`, b, v.tr('labWord', { w: e.word }));
+    v.hit(`w${k + 1}`, { ...b, y: b.y - 2, h: b.h + 4 }, v.tr('labWord', { w: e.word }));
   });
 }
