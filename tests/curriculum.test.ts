@@ -355,6 +355,7 @@ describe('Länder-Lehrpläne', () => {
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
     },
     'rheinland-pfalz-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
       magnete: 'In den erfassten Lernbereichen kommen Dauermagnete nicht vor (bitte am Lehrplan prüfen).',
@@ -392,6 +393,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'berlin-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       roentgen: 'Röntgenstrahlung wird in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -416,6 +418,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'brandenburg-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       roentgen: 'Röntgenstrahlung wird in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -442,6 +445,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'bremen-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       roentgen: 'Röntgenstrahlung wird in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
@@ -498,6 +502,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'Fourierreihen kommen in den Rahmenplänen nicht vor.',
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       zeitdilatation: 'Spezielle Relativitätstheorie kommt in den Rahmenplänen nicht vor.',
       'hr-diagramm': 'Astronomie ist in M-V nicht Teil des Physik-Rahmenplans (nur Querverweise „[Astronomie]“); Sterne und HR-Diagramm kommen nicht vor.',
@@ -516,6 +521,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Kerncurriculum (Hochschule)',
     },
     'niedersachsen-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
       'hr-diagramm': 'Astrophysik und Sterne kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
@@ -632,9 +638,11 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nur im Wahlbereich 2.4.7.3 (Gleichungssysteme, Determinanten), keine Abbildungsmatrizen.',
     },
     'baden-wuerttemberg-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
     'thueringen-gymnasium-physik': {
+      schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
   };

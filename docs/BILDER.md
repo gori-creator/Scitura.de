@@ -6885,6 +6885,42 @@ Steckbrief: `docs/steckbriefe/roentgen.md`. Ablage `src/assets/sims/roentgen/`. 
 | `wolfram` | `src/assets/sims/roentgen/wolframstab.webp` | 512 × 384 | Röntgenröhre, Moseley, Üben | Metallstab |
 | `molybdaen` | `src/assets/sims/roentgen/molybdaenblech.webp` | 512 × 384 | Röntgenröhre, Moseley | Blech |
 | `rfa` | `src/assets/sims/roentgen/rfa-handgeraet.webp` | 512 × 384 | Moseley, Üben | Handgerät mit Griff |
+## Schleifenbahnen der Planeten (schleifenbahn)
+
+Steckbrief: `docs/steckbriefe/schleifenbahn.md`. Ablage `src/assets/sims/schleifenbahn/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 146 Nr. 1–13); Titelbild Runde 146 Nr. 14, bis dahin `thumb.svg`. Bahnen, Kurven, Venusscheibe und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 146.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sonne` | `src/assets/sims/schleifenbahn/sonne.webp` (aus `planetenbahnen/sonne.webp`) | wie dort | Von oben, Zwei Weltbilder | gelbe Scheibe |
+| `erde` | `src/assets/sims/schleifenbahn/erde.webp` (aus `planetenbahnen/erde.webp`) | wie dort | Von oben | Kugel mit Landflächen |
+| `mond` | `src/assets/sims/schleifenbahn/mond.webp` (aus `licht-schatten/mond.webp`) | wie dort | Venusphasen | Scheibe mit Kratern |
+| `sterne` | `src/assets/sims/schleifenbahn/sternenhimmel.webp` (aus `planetenbahnen/sternenhimmel.webp`) | wie dort | Weg am Himmel, Üben | dunkles Feld mit Punkten |
+| `marsboden` | `src/assets/sims/schleifenbahn/hintergrund-mars.webp` (aus `schiefer-wurf/hintergrund-mars.webp`) | wie dort | Üben | Hügel unter Himmel |
+| `satellit` | `src/assets/sims/schleifenbahn/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | wie dort | Üben | Körper mit Solarflügeln |
+| `auto` | `src/assets/sims/schleifenbahn/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | wie dort | Von oben, Stellungen, Üben | Auto von oben |
+| `stadion` | `src/assets/sims/schleifenbahn/stadion.webp` (aus `atombau/stadion.webp`) | wie dort | Stellungen, Üben | Ovalbahn |
+| `kompass` | `src/assets/sims/schleifenbahn/kompass.webp` (aus `suchmaschine/kompass.webp`) | wie dort | Weg am Himmel, Üben | Kreis mit Nadel |
+| `lineal` | `src/assets/sims/schleifenbahn/lineal.webp` (aus `lineare-regression/lineal.webp`) | wie dort | Weg am Himmel, Länge über der Zeit, Üben | Stab mit Strichen |
+| `stativ` | `src/assets/sims/schleifenbahn/stativ.webp` (aus `doppelpendel/stativ.webp`) | wie dort | Weg am Himmel | Dreibein |
+| `kamera` | `src/assets/sims/schleifenbahn/kamera.webp` (aus `datenmengen/kamera.webp`) | wie dort | Weg am Himmel, Venusphasen, Üben | Fotoapparat |
+| `laptop` | `src/assets/sims/schleifenbahn/laptop.webp` (aus `doppelpendel/laptop.webp`) | wie dort | Länge über der Zeit | Klapprechner |
+| `stoppuhr` | `src/assets/sims/schleifenbahn/stoppuhr.webp` (aus `doppelpendel/stoppuhr.webp`) | wie dort | Länge über der Zeit, Stellungen, Üben | Stoppuhr |
+| `wanduhr` | `src/assets/sims/schleifenbahn/wanduhr.webp` (aus `doppelpendel/wanduhr.webp`) | wie dort | Länge über der Zeit, Üben | Uhr mit Zeigern |
+| `sanduhr` | `src/assets/sims/schleifenbahn/sanduhr.webp` (aus `doppelpendel/sanduhr.webp`) | wie dort | Länge über der Zeit, Üben | Sanduhr |
+| `teleskop` | `src/assets/sims/schleifenbahn/teleskop.webp` | 512 × 384 | Von oben, Venusphasen, Üben | Rohr auf Dreibein |
+| `fernglas` | `src/assets/sims/schleifenbahn/fernglas.webp` | 512 × 384 | Stellungen, Venusphasen, Üben | zwei Rohre |
+| `sternwarte` | `src/assets/sims/schleifenbahn/sternwarte.webp` | 512 × 384 | Üben | Kuppelbau |
+| `orrery` | `src/assets/sims/schleifenbahn/orrery.webp` | 512 × 384 | Von oben, Zwei Weltbilder, Üben | Kugeln an Armen auf Sockel |
+| `armillar` | `src/assets/sims/schleifenbahn/armillarsphaere.webp` | 512 × 384 | Zwei Weltbilder, Üben | Ringe um eine Kugel |
+| `globus` | `src/assets/sims/schleifenbahn/himmelsglobus.webp` | 512 × 384 | Weg am Himmel, Zwei Weltbilder, Üben | Kugel mit Sternpunkten im Bügel |
+| `altfernrohr` | `src/assets/sims/schleifenbahn/fernrohr-historisch.webp` | 512 × 384 | Venusphasen, Üben | langes Rohr mit Ringen auf Stiel |
+| `merkur` | `src/assets/sims/schleifenbahn/merkur.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | graue Kugel mit Kratern |
+| `venus` | `src/assets/sims/schleifenbahn/venus.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Venusphasen, Üben | Kugel mit Wolkenstreifen |
+| `mars` | `src/assets/sims/schleifenbahn/mars.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | rote Kugel mit Flecken |
+| `jupiter` | `src/assets/sims/schleifenbahn/jupiter.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | Kugel mit Bändern |
+| `saturn` | `src/assets/sims/schleifenbahn/saturn.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | Kugel mit Ring |
+| `karussell` | `src/assets/sims/schleifenbahn/karussell.webp` | 512 × 384 | Zwei Weltbilder, Stellungen, Üben | Dach mit Sitzen |
+
 ## Mach-Zehnder-Interferometer (mach-zehnder)
 
 Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zehnder/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 142 Nr. 1–12); Titelbild Runde 142 Nr. 13, bis dahin `thumb.svg`. Strahlen, Bauteile im Interferometer, Kurven und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 142.

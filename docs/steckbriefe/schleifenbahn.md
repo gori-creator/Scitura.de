@@ -43,7 +43,7 @@ sonne, himmel, zeit, welt, stell, venus, ueben.
 Am wirklichen Himmel ändern sich Dauer und Bogen von Mal zu Mal (Ellipsenbahnen), besonders bei Mars und Merkur.
 
 ## Bilder
-16 vorhandene Fotos aus anderen Simulationen, 12 neue Fotos und das Titelbild in Runde 146. Alle mit gezeichneter Ersatzgrafik.
+16 vorhandene Fotos aus anderen Simulationen, 13 neue Fotos und das Titelbild in Runde 146. Alle mit gezeichneter Ersatzgrafik.
 
 ## Datenschutz und Daten
 Keine personenbezogenen Daten.

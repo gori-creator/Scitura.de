@@ -1,5 +1,71 @@
 # Bilder-Wunschliste
 
+## Runde 146 · Physik: Bilder für `schleifenbahn` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r146-<lauf>`.
+
+Bahnen, Kurven, die Venusscheibe im Fernrohr und alle Zahlen zeichnet die Simulation selbst; die Fotos zeigen Himmelskörper und Geräte dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/schleifenbahn.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `teleskop.webp` | 512 × 384 | transparent | schleifenbahn | hoch | offen |
+| 2 | `fernglas.webp` | 512 × 384 | transparent | schleifenbahn | mittel | offen |
+| 3 | `sternwarte.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+| 4 | `orrery.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 5 | `armillarsphaere.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 6 | `himmelsglobus.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+| 7 | `fernrohr-historisch.webp` | 512 × 384 | transparent | schleifenbahn | hoch | offen |
+| 8 | `merkur.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 9 | `venus.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 10 | `mars.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 11 | `jupiter.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 12 | `saturn.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 13 | `karussell.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Von oben, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Rohr auf Dreibein |
+| 2 | Stellungen, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: zwei Rohre |
+| 3 | Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kuppelbau |
+| 4 | Von oben, Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugeln an Armen auf Sockel |
+| 5 | Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Ringe um eine Kugel |
+| 6 | Weg am Himmel, Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Sternpunkten im Bügel |
+| 7 | Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: langes Rohr mit Ringen auf Stiel |
+| 8 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: graue Kugel mit Kratern |
+| 9 | Planetenwahl, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Wolkenstreifen |
+| 10 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: rote Kugel mit Flecken |
+| 11 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Bändern |
+| 12 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Ring |
+| 13 | Zwei Weltbilder, Stellungen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Dach mit Sitzen |
+
+### Prompts
+
+1. > A modern amateur telescope with a white tube on a black tripod mount, side view, tube pointing upwards
+2. > A pair of black astronomy binoculars lying at an angle, large front lenses visible
+3. > A small observatory building with a white rotating dome, the slit of the dome open with a telescope inside
+4. > A brass mechanical orrery with a golden sun sphere in the centre and small planet spheres on thin arms above a wooden base, no engravings
+5. > An antique brass armillary sphere with several nested rings around a small central globe, on a turned wooden stand, no scale markings
+6. > A dark blue celestial globe showing star dots and thin constellation lines, in a brass meridian ring on a wooden stand
+7. > A replica of an early seventeenth century refracting telescope, a long slender leather-covered tube with brass rings on a simple wooden stand
+8. > The planet Mercury as a full disc, grey cratered surface, true colour
+9. > The planet Venus as a full disc, pale yellowish white cloud cover with faint bands
+10. > The planet Mars as a full disc, reddish surface with dark markings and a small polar cap
+11. > The planet Jupiter as a full disc with brown and cream cloud bands and the great red spot
+12. > The planet Saturn with its ring system, slightly tilted, the whole rings visible
+13. > A small children’s merry-go-round with a striped roof and simple wooden horses, side view, empty
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schleifenbahn.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | schleifenbahn | the planet Mars in the foreground above a star field with its path traced as a single thin glowing loop, a small Earth on a circular orbit around a bright Sun in the lower corner | offen |
+
 ## Runde 143 · Physik: Bilder für `doppelpendel` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r143-<lauf>`.
