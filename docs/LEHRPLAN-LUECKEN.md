@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **168 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **130 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,54 +306,45 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (82)
+## Informatik (44)
 
-### Baden-Württemberg · Gymnasium (3)
+### Baden-Württemberg · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 8 | 8.4 | IMP Informatik: Informationsgesellschaft und Datensicherheit | Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz. |
-| 9 | 9.3 | IMP Informatik: Informationsgesellschaft und Datensicherheit | Ursachen von Datenverlust, Datensicherung mit Vollbackup, inkrementellem und differentiellem Backup, eigene Backupstrategie entwerfen. |
 | 9 | 9.P2 | IMP Physik: Computergestützte Physik | Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen. |
 
-### Bayern · Gymnasium (7)
+### Bayern · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 6 | NT6 2.3 | Hierarchische Informationsstrukturen – Dateisystem (ca. 5 Std.) | Informationen hierarchisch ordnen (Baumdiagramme), Dateisystem mit Ordnern und Pfaden analysieren und nutzen. |
-| 7 | NT7 2.2 | Chancen und Risiken digitaler Kommunikation (ca. 5 Std.) | Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen. |
 | 9 | Inf9 1 | Funktionen und Datenflüsse, Tabellenkalkulationsprogramm (ca. 14 Std.) | Prozesse als Funktionen und Datenflussdiagramme modellieren, Verkettung von Funktionen, Umsetzung in einer Tabellenkalkulation (Formeln, relative und absolute Zellbezüge). |
-| 9 | Inf9 4 | Datenschutz (ca. 6 Std.) | Datenschutzgesetze (Verbotsprinzip mit Erlaubnisvorbehalt, Rechte von Betroffenen), verantwortungsvolle Internetnutzung, Chancen und Risiken von Data-Mining. |
-| 12 | Inf12 5 | Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.) | Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.). |
-| 12 | Inf12 6 | Informationssicherheit (ca. 6 Std.) | Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen. |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
-### Berlin · Gymnasium (4)
+### Berlin · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
-| 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
 
-### Brandenburg · Gymnasium (4)
+### Brandenburg · Gymnasium (3)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
-| 7–10 | 3.3 | Leben in und mit vernetzten Systemen | Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
 
-### Bremen · Gymnasium (5)
+### Bremen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–9 | 1.1 | Informatiksysteme › Digitalrechner | EVA-S-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung) und verschiedene Arten von Digitalrechnern. |
 | 7–9 | 2.3 | Daten und Information › Weichenstellungen der Informationsverarbeitung | Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality. |
 | 7–9 | 4.1 | Informatik, Mensch und Gesellschaft › Anwendungsbereiche der Informatik | Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking. |
-| 7–9 | 4.2 | Informatik, Mensch und Gesellschaft › Grundlagen des Datenschutzes | Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen. |
 | 7–9 | 4.3 | Informatik, Mensch und Gesellschaft › Wechselwirkung der Informationsverarbeitung mit der Gesellschaft | Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen. |
 
 ### Hamburg · Gymnasium (5)
@@ -366,15 +357,13 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | W6 | Robotik (Wahlpflicht) | Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern. |
 | 11/12 | S3.4 | Simulation (Themenfeld 3, Wahlmodul) | Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation. |
 
-### Hessen · Gymnasium (7)
+### Hessen · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7–10 | T1.3 | Hardware und Rechnerarchitektur › Umweltbilanz analoger und digitaler Medien | Umweltwirkungen von Herstellung, Nutzung und Entsorgung, z. B. Papier im Vergleich zum Computer. |
 | 7–10 | T2.2 | Internet und HTML › Hypertext, HTML und CSS | Struktur von Hypertexten und baumartige Strukturen (auch Dateisysteme, DNS), Syntax und Semantik von HTML-Elementen, Formatierung mit CSS-Dateien. |
-| 7–10 | T2.3 | Internet und HTML › Recht, Sicherheit und Gesellschaft | Datenschutz und Datensicherheit, Urheber- und Persönlichkeitsrecht, Chancen und Risiken der Internetnutzung und von Big Data, barrierefreie Internetseiten. |
 | 11 | E.2 | HTML-Dokumente | HTML5-Grundgerüst, Elemente, Tags, Attribute und Hyperlinks, Dokumentbaum und Schachtelung, CSS3 (Selektoren, Grid-Layout), Formulare und Versand der Eingabedaten. |
-| 12 | Q2.4 | Q2 Datenschutz und Datensicherheit | Recht auf informationelle Selbstbestimmung, Datenschutzprinzipien und -gesetze, Vertraulichkeit, Integrität und Verfügbarkeit, Zutritts-, Zugangs- und Zugriffskontrolle, Sicherheit bei der Internetnutzung. |
 | 13 | Q3.1 | Q3 Formale Sprachen und Grammatiken | Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
@@ -389,84 +378,54 @@ Alle Lernbereiche haben eine Simulation.
 | 8 | 8.3 | Suchmaschinen verstehen (ca. 8 Std.) | Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen. |
 | 9 | 9.2 | Publikationen und Präsentationen gestalten (ca. 10 Std.) | Formatvorlagen, Verzeichnisse, Quellen, Trennung von Inhalt und Design; vorwiegend Anwendungskompetenz. |
 
-### Niedersachsen · Gymnasium (2)
+### Niedersachsen · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 11 | LF2.2 | Informationen und Daten › Datenschutz | Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung. |
-| 12/13 | LF2.2 | Informationen und Daten › Datenschutz | Chancen und Risiken der automatisierten Datenanalyse. |
+Alle Lernbereiche haben eine Simulation.
 
-### Nordrhein-Westfalen · Gymnasium (6)
+### Nordrhein-Westfalen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5/6 | IF4.1 | Informatiksysteme › Aufbau und Funktionsweise von Informatiksystemen | Beispiele und Grundkomponenten (vernetzter) Informatiksysteme, EVA-Prinzip, Möglichkeiten der Datenverwaltung, strukturierte Dateiverwaltung. |
 | 5/6 | IF5.1 | Informatik, Mensch und Gesellschaft › Informatiksysteme in der Lebens- und Arbeitswelt | Bedeutung und Auswirkungen des Einsatzes von Informatiksystemen an Beispielen. |
-| 5/6 | IF5.2 | Informatik, Mensch und Gesellschaft › Datenbewusstsein, Datensicherheit und Sicherheitsregeln | Verarbeitung personenbezogener Daten, Nutzen und Risiken im Umgang mit Daten, Sicherheitsregeln. |
-| 7–10 | WP6 | Informatik, Mensch und Gesellschaft | Lizenzmodelle, Datensicherheit (Vertraulichkeit, Integrität, Verfügbarkeit), Handlungsoptionen für den Umgang mit Daten, Auswirkungen von Informatiksystemen in der Berufswelt. |
-| 11 | EF4 | Einführungsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten und Grenzen von KI-Systemen, Datensicherheit (Vertraulichkeit, Integrität, Verfügbarkeit) an Fallbeispielen. |
-| 12/13 | Q5 | Qualifikationsphase: Informatik, Mensch und Gesellschaft | Möglichkeiten, Grenzen und Auswirkungen des Einsatzes von Informatiksystemen (auch KI), Datensicherheit und Datenschutz (Verbot mit Erlaubnisvorbehalt, Datenminimierung, Zweckbindung, Transparenz) an Fallbeispielen. |
 
-### Rheinland-Pfalz · Gymnasium (4)
+### Rheinland-Pfalz · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 9/10 | IMG.1 | Informatik, Mensch und Gesellschaft › Verantwortungsvoller Umgang mit Informatiksystemen | Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck. |
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
-| 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (14)
+### Saarland · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | 7.1.4 | Information und Daten: Grundlagen der Codierung (ca. 25 %) › Datenschutz und Datensicherheit | Konflikte mit Urheber- und Persönlichkeitsrecht durch Vervielfältigung, leichte Manipulierbarkeit digitaler Werke (z. B. Deep Fakes). |
 | 7 | 7.2.1 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Computer in der Lebenswelt | Hardware und Software, Betriebssystem und Apps, EVA(S)-Prinzip, klassische und besondere Erscheinungsformen. |
 | 7 | 7.2.2 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Datenspeicherung | Dateimanager, Ordnerstrukturen als Baum mit Pfaden, Speichermedien, Datenverlust und Backup. |
-| 7 | 7.2.4 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Das Internet: Nutzungsaspekte | Internetdienste, sichere Passwörter, Gefahren wie Phishing und Schadprogramme, Schutzmaßnahmen, Energiebedarf. |
-| 7 | 7.4.1 | Künstliche Intelligenz: Spiele und Künstliche Intelligenz (ca. 15 %) › Zwei-Spieler-Spiele, Spielbäume und Turing-Test | Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner. |
-| 8 | 8.1.1 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Schutzziele der Datensicherheit | Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung. |
-| 8 | 8.1.5 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Authentifizierung | Passwörter und Zwei-Faktor-Authentifizierung. |
 | 8 | 8.3.1 | Information und Daten: Daten darstellen und verarbeiten (Tabellenkalkulation) (ca. 20 %) › Grundlagen der Tabellenkalkulation, Daten darstellen und verarbeiten | Mappe, Arbeitsblatt, Zelle; Attributname und -wert, Datensatz, Datentypen; Sortieren und Filtern; Formeln, relative und absolute Adressierung, EVA-Prinzip; Diagramme. |
-| 8 | 8.4.1 | Künstliche Intelligenz: Einführung in das Maschinelle Lernen (ca. 15 %) › ML im Kontext von KI und am Beispiel von Klassifikationsaufgaben | KI-Anwendungen im Alltag, Meilensteine; Klassifikator mit Trainingsdaten erstellen, mit Testdaten bewerten, Chancen und Risiken. |
-| 9 | 9.1.1 | Information und Daten: Datenbankentwurf und -abfragen (ca. 55 %) › Datenbanksysteme | Datenbasis und Datenbankmanagementsystem, Beispiele aus dem Alltag, Risiken beim Umgang mit personenbezogenen Daten. |
-| 9 | 9.2.2 | Künstliche Intelligenz: Maschinelles Lernen am Beispiel von Entscheidungsbäumen (ca. 45 %) › Chancen und Risiken | Beispiele aus dem Alltag (z. B. Empfehlungsdienste, autonomes Fahren) und ethische Leitlinien für maschinelles Lernen. |
-| 10 | 10.3.1 | Künstliche Intelligenz: Sprachmodelle (ca. 25 %) › Sprachmodelle: n-Gramm-Analyse und Textgenerierung | Regelbasierte Systeme und n-Gramm-Modelle, n-Gramm-Wahrscheinlichkeiten aus Textkörpern, Auswahl des Folgewortes mit Sampling-Strategien, Halluzination, Vergleich mit modernen LLMs. |
-| 12 | H6 | Kryptologie im 2. Halbjahr (LK 15 %) | Klassische Verfahren, Diffie-Hellman mit Man-in-the-middle, RSA mit euklidischem Algorithmus, digitale Signatur und hybride Verfahren. |
-| 13 | H7 | Kryptologie (GK 20 %, im LK in Halbjahr 2) | Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels). |
 
-### Sachsen · Gymnasium (6)
+### Sachsen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | 7.2 | Lernbereich 2: Informatiksysteme (6 Ustd.) | Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen. |
-| 9 | 9.2 | Lernbereich 2: Künstliche Intelligenz (5 Ustd.) | Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren. |
 | 11/12 | GK8 | Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.) | KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung. |
 | 11/12 | LK5 | Leistungskurs LB 5: Softwareentwicklung (15 Ustd.) | Model-View-Controller, Ansätze der Softwareentwicklung, Versionsverwaltung, agile Methoden. |
-| 11/12 | LK8 | Leistungskurs LB 8: Informationssicherheit (20 Ustd.) | Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung. |
 | 11/12 | LK12 | Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.) | Wahlbereiche zur Vertiefung. |
 
-### Sachsen-Anhalt · Gymnasium (1)
+### Sachsen-Anhalt · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 11/12 | K4 | Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext | Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten. |
+Alle Lernbereiche haben eine Simulation.
 
-### Schleswig-Holstein · Gymnasium (5)
+### Schleswig-Holstein · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 7–10 | D1 | Daten und Informationen: Datenerfassung | Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten. |
-| 7–10 | I1 | Informatiksysteme: Geräte und Systeme | Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte. |
-| 7–10 | I3 | Informatiksysteme: Fehler | Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup). |
-| 11 | BK2 | Betriebs- und Kommunikationssysteme: Betriebssysteme | Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked). |
-| 12/13 | DB2 | Datenbanken: Big Data | Grenzen relationaler Datenbanken (Performanz, Struktur), NoSQL und Wide-Column, Informationsgewinnung aus großen Datenmengen (Metadaten, Sensordaten), Map-Reduce, wirtschaftlicher Wert von Daten, Filterblasen und Meinungsbildung. |
+Alle Lernbereiche haben eine Simulation.
 
-### Thüringen · Gymnasium (3)
+### Thüringen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7/8 | W7.3.1 | Wahlpflichtthema Datenmodellierung (7/8) | Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren. |
-| 7/8 | W7.3.3 | Wahlpflichtthema Computerspiele (7/8) | Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität. |
 | 9/10 | W2.5.3 | Wahlpflichtthema Informatik, Mensch und Gesellschaft | Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, verantwortungsvoller Umgang, historische Entwicklung von Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken der Automatisierung. |
 

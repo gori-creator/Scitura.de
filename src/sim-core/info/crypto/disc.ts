@@ -56,6 +56,10 @@ export interface DiscOptions extends DiscGeometry {
   centerSub?: string;
   /** Schriftgröße der Buchstaben. */
   size?: number;
+  /** Schriftgröße der Ringbeschriftung (Vorgabe: passend zum Radius, mindestens 11). */
+  legendSize?: number;
+  /** Ringbeschriftung in der Mitte zeigen (Vorgabe: ja). */
+  legend?: boolean;
 }
 
 export function drawDisc(g: CanvasRenderingContext2D, th: Theme, o: DiscOptions): void {
@@ -140,7 +144,7 @@ export function drawDisc(g: CanvasRenderingContext2D, th: Theme, o: DiscOptions)
   }
   // Legende der Ringe: über und unter der Mitte, mit Farbfeld
   const legend = (label: string, color: string, y: number) => {
-    g.font = `600 ${Math.max(11, r * 0.06)}px ${th.font}`;
+    g.font = `600 ${o.legendSize ?? Math.max(11, r * 0.06)}px ${th.font}`;
     const w = g.measureText(label).width;
     roundRect(g, cx - w / 2 - 18, y - 6, 12, 12, 3);
     g.fillStyle = withAlpha(color, 0.35);
@@ -151,7 +155,9 @@ export function drawDisc(g: CanvasRenderingContext2D, th: Theme, o: DiscOptions)
     g.fillStyle = th.muted;
     g.fillText(label, cx + 3, y + 1);
   };
-  legend(o.outerLabel, plain, cy - r * 0.36);
-  legend(o.innerLabel, cipher, cy + r * 0.32);
+  if (o.legend !== false) {
+    legend(o.outerLabel, plain, cy - r * 0.36);
+    legend(o.innerLabel, cipher, cy + r * 0.32);
+  }
   g.restore();
 }

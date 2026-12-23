@@ -25,7 +25,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.1",
           title: L("Informatiksysteme kompetent nutzen", "Using computer systems competently"),
           summary: L("Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.", "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."),
-          simulations: ["objekte-klassen"],
+          simulations: ["objekte-klassen", "passwoerter"],
         },
         {
           code: "2.1.2",
@@ -75,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg", "objekte-klassen", "lauflaengencodierung", "vektorgrafik"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen", "haeufigkeitsanalyse", "lauflaengencodierung", "vektorgrafik"],
         },
         {
           code: "W7.2",
@@ -98,6 +98,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.3.3",
           title: L("Wahlpflichtthema Computerspiele (7/8)", "Elective topic computer games (7/8)"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität.", "Genres and features of computer and conventional games, user interfaces and underlying modelling, strategies, effects on users, real and virtual identity."),
+          simulations: ["spielbaum"],
         },
       ],
     },
@@ -111,13 +112,13 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.1",
           title: L("Information und Informatiksysteme", "Information and computer systems"),
           summary: L("Nachrichtenmodell (Sender, Codierung, Medium, Decodierung, Empfänger), Digitalisierung analoger Größen, E-Mail und WWW als Modell (Client und Server), Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Algorithmus und Verschlüsselungsverfahren (Schlüssel, Klartext, Geheimtext), historische Kryptologie.", "Message model (sender, coding, medium, decoding, receiver), digitising analogue quantities, e-mail and WWW as a model (client and server), search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, algorithm and encryption method (key, plaintext, ciphertext), historical cryptology."),
-          simulations: ["caesar", "internet-weg", "lauflaengencodierung", "huffman", "vektorgrafik"],
+          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik"],
         },
         {
           code: "W2.2",
           title: L("Datenmodellierung und Datenbanksysteme", "Data modelling and database systems"),
           summary: L("Relationales Datenmodell entwerfen, Tabellen und Datensätze in einem Datenbanksystem anlegen und ändern, Beziehungen zwischen Tabellen, Abfragen als Sicht auf die Daten, Datenschutz und Datensicherheit.", "Designing a relational data model, creating and changing tables and records in a database system, relations between tables, queries as a view of the data, data protection and security."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "datenspuren"],
         },
         {
           code: "W2.3",
@@ -141,7 +142,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.2",
           title: L("Wahlpflichtthema Computerspiele", "Elective topic computer games"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Auswirkungen auf Nutzer, Spielregeln und Handlungsstrategien, Spielvariante entwerfen und implementieren, reale und virtuelle Identität.", "Genres and features of computer and conventional games, effects on users, game rules and strategies, designing and implementing a game variant, real and virtual identity."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "spielbaum"],
         },
         {
           code: "W2.5.3",
@@ -160,7 +161,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.1",
           title: L("Einführungsphase: Information und Informatiksysteme", "Introductory phase: information and computer systems"),
           summary: L("Wiederholung und Systematisierung des Lernbereichs aus Klassenstufe 9/10 (Nachrichtenmodell, Digitalisierung, E-Mail und WWW, Suchmaschinen, Kompression, Kryptologie) für Schüler mit Realschulabschluss.", "Revision and systematisation of the learning area from grades 9/10 (message model, digitisation, e-mail and WWW, search engines, compression, cryptology) for students with a lower-secondary leaving certificate."),
-          simulations: ["caesar", "internet-weg", "lauflaengencodierung", "huffman", "vektorgrafik"],
+          simulations: ["caesar", "internet-weg", "haeufigkeitsanalyse", "lauflaengencodierung", "huffman", "vektorgrafik"],
         },
         {
           code: "E3.2",
@@ -196,7 +197,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.4",
           title: L("Angewandte Informatik", "Applied computer science"),
           summary: L("Projektarbeit, Client-Server-Modell, Schichtenmodell, IP-Adresse, Namensauflösung mit DNS, Routing von Datenpaketen, Datenkompression, symmetrische Verschlüsselung (erhöhtes Niveau: auch asymmetrisch), Sicherheit von Verfahren und Angriffe, Datenschutz, Datensicherheit und Urheberrecht, soziale Netzwerke.", "Project work, client-server model, layer model, IP address, name resolution with DNS, routing of data packets, data compression, symmetric encryption (higher level: also asymmetric), security of methods and attacks, data protection, data security and copyright, social networks."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "lauflaengencodierung", "huffman"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "lauflaengencodierung", "huffman", "phishing", "datenspuren"],
         },
       ],
     },

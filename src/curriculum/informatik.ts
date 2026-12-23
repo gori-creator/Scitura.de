@@ -825,7 +825,21 @@ export const informatik: Subject = {
         ]),
         topic('betriebssystem', L('Betriebssystem und Prozesse', 'Operating system and processes'), [
           // Nr. 73 in docs/INFORMATIK-PLAN.md
-          planned('scheduling', L('Prozesse und Scheduling', 'Processes and scheduling'), [9, 13]),
+          {
+            id: 'scheduling',
+            status: 'ready',
+            slug: L('prozesse-und-scheduling', 'processes-and-scheduling'),
+            title: L('Prozesse und Scheduling', 'Processes and scheduling'),
+            summary: L(
+              'Ein Prozessorkern, viele Programme: Zeitstrahl und Zustände verfolgen, Strategien wie Round Robin und Shortest Job First vergleichen, Wartezeiten berechnen, Zeitscheibe und Verhungern untersuchen. Mit Aufgaben.',
+              'One processor core, many programs: follow timeline and states, compare strategies such as Round Robin and Shortest Job First, calculate waiting times, explore time slice and starvation. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Scheduling', 'Prozesse', 'Betriebssystem', 'Round Robin', 'FCFS', 'Shortest Job First', 'Prioritäten', 'Zeitscheibe', 'Wartezeit', 'Durchlaufzeit', 'Antwortzeit', 'Verhungern', 'Gantt-Diagramm', 'Prozesszustände'],
+              ['scheduling', 'processes', 'operating system', 'Round Robin', 'FCFS', 'Shortest Job First', 'priorities', 'time slice', 'waiting time', 'turnaround time', 'response time', 'starvation', 'Gantt chart', 'process states'],
+            ),
+          },
           // Nr. 74 in docs/INFORMATIK-PLAN.md
           planned('synchronisation', L('Nebenläufigkeit und Synchronisation', 'Concurrency and synchronisation'), [12, 13]),
         ]),
@@ -1023,19 +1037,77 @@ export const informatik: Subject = {
         ]),
         topic('transposition', L('Transposition', 'Transposition'), [
           // Nr. 58 in docs/INFORMATIK-PLAN.md
-          planned('transposition', L('Transposition: die Skytale', 'Transposition: the scytale'), [5, 11]),
+          {
+            id: 'transposition',
+            status: 'ready',
+            slug: L('transposition-skytale', 'transposition-scytale'),
+            title: L('Transposition: die Skytale', 'Transposition: the scytale'),
+            summary: L(
+              'Text um einen Stab wickeln, Spalten nach einem Schlüsselwort vertauschen, mit dem Gartenzaun schreiben, Geheimtexte knacken und sehen, warum die Buchstabenhäufigkeit gleich bleibt. Mit Aufgaben.',
+              'Wrap text around a stick, rearrange columns by a keyword, write a rail fence, break ciphertexts and see why the letter frequencies stay the same. With tasks.',
+            ),
+            grades: [5, 11],
+            kmk: [],
+            keywords: L(
+              ['Transposition', 'Skytale', 'Spaltentransposition', 'Gartenzaun', 'Rail Fence', 'Verschlüsselung', 'Schlüsselwort', 'Klartext', 'Geheimtext', 'Buchstabenhäufigkeit', 'Substitution', 'Kryptologie', 'Geheimschrift', 'Anagramm'],
+              ['transposition', 'scytale', 'columnar transposition', 'rail fence', 'cipher', 'encryption', 'keyword', 'plaintext', 'ciphertext', 'letter frequency', 'substitution', 'cryptology', 'secret writing', 'anagram'],
+            ),
+          },
         ]),
         topic('passwoerter', L('Passwörter und Authentifizierung', 'Passwords and authentication'), [
           // Nr. 65 in docs/INFORMATIK-PLAN.md
-          planned('passwoerter', L('Sichere Passwörter', 'Secure passwords'), [5, 13]),
+          {
+            id: 'passwoerter',
+            status: 'ready',
+            slug: L('sichere-passwoerter', 'secure-passwords'),
+            title: L('Sichere Passwörter', 'Secure passwords'),
+            summary: L(
+              'Wie viele Möglichkeiten hat ein Passwort, wie lange dauert das Ausprobieren, warum fällt P@ssw0rt so früh? Mit Passwortsätzen, Manager, Wiederverwenden und Zwei-Faktor-Anmeldung. Ohne Eingabe eigener Passwörter, mit Aufgaben.',
+              'How many possibilities does a password have, how long does trying out take, why does P@ssw0rt fall so early? With passphrases, a manager, password reuse and two-factor login. No typing of your own passwords, with tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Passwort', 'Kennwort', 'Brute Force', 'Wörterbuchangriff', 'Passwortsatz', 'Merksatz', 'Passwortmanager', 'Zwei-Faktor-Authentifizierung', '2FA', 'Phishing', 'Authentifizierung', 'Passkey', 'Informationssicherheit', 'PIN'],
+              ['password', 'passphrase', 'brute force', 'dictionary attack', 'password manager', 'two-factor authentication', '2FA', 'phishing', 'authentication', 'passkey', 'information security', 'PIN', 'mnemonic'],
+            ),
+          },
         ]),
         topic('kryptoanalyse', L('Kryptoanalyse', 'Cryptanalysis'), [
           // Nr. 59 in docs/INFORMATIK-PLAN.md
-          planned('haeufigkeitsanalyse', L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'), [7, 13]),
+          {
+            id: 'haeufigkeitsanalyse',
+            status: 'ready',
+            slug: L('haeufigkeitsanalyse', 'frequency-analysis'),
+            title: L('Codes knacken: Häufigkeitsanalyse', 'Breaking codes: frequency analysis'),
+            summary: L(
+              'Buchstaben, Paare und Wörter zählen, Caesar und Substitution knacken, prüfen, wann die Methode versagt, und Gegenmittel wie Homophone ausprobieren. Mit Aufgaben.',
+              'Count letters, pairs and words, break Caesar and substitution ciphers, check when the method fails and try countermeasures such as homophones. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Häufigkeitsanalyse', 'Kryptoanalyse', 'Buchstabenhäufigkeit', 'Geheimtext', 'Caesar', 'Substitution', 'monoalphabetisch', 'Bigramme', 'Chi-Quadrat', 'Homophone', 'Codes knacken', 'Geheimschrift'],
+              ['frequency analysis', 'cryptanalysis', 'letter frequency', 'ciphertext', 'Caesar', 'substitution', 'monoalphabetic', 'bigrams', 'chi-square', 'homophones', 'code breaking', 'secret writing'],
+            ),
+          },
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md
-          planned('phishing', L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'), [7, 13]),
+          {
+            id: 'phishing',
+            status: 'ready',
+            slug: L('phishing-und-schutzziele', 'phishing-and-security-goals'),
+            title: L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'),
+            summary: L(
+              'Erfundene Adressen und Nachrichten untersuchen, Warnzeichen finden, richtig handeln, Vorfälle den Schutzzielen zuordnen und sehen, welches Backup rettet. Mit Aufgaben.',
+              'Inspect invented addresses and messages, find warning signs, act correctly, assign incidents to security goals and see which backup saves your files. With tasks.',
+            ),
+            grades: [7, 13],
+            kmk: [],
+            keywords: L(
+              ['Phishing', 'IT-Sicherheit', 'Schutzziele', 'Vertraulichkeit', 'Integrität', 'Verfügbarkeit', 'Authentizität', 'Domain', 'URL', 'Schadsoftware', 'Virus', 'Trojaner', 'Backup', '3-2-1-Regel', 'Datensicherung'],
+              ['phishing', 'IT security', 'security goals', 'confidentiality', 'integrity', 'availability', 'authenticity', 'domain', 'URL', 'malware', 'virus', 'trojan', 'backup', '3-2-1 rule'],
+            ),
+          },
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md
@@ -1043,7 +1115,39 @@ export const informatik: Subject = {
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
-          planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
+          {
+            id: 'vigenere',
+            status: 'ready',
+            slug: L('vigenere-verschluesselung', 'vigenere-cipher'),
+            title: L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'),
+            summary: L(
+              'Mit Schlüsselwort und Vigenère-Quadrat verschlüsseln, die Häufigkeiten mit Caesar vergleichen und den Schlüssel mit Kasiski-Test und Spaltenanalyse finden. Mit Aufgaben.',
+              'Encrypt with a keyword and the Vigenère square, compare letter frequencies with Caesar and find the key with the Kasiski test and column analysis. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Vigenère', 'Vigenere', 'Schlüsselwort', 'polyalphabetisch', 'Kasiski', 'Kryptoanalyse', 'Friedman', 'Koinzidenzindex', 'Alberti', 'Verschlüsselung', 'Kryptologie'],
+              ['Vigenère', 'Vigenere', 'keyword', 'polyalphabetic', 'Kasiski', 'cryptanalysis', 'Friedman', 'index of coincidence', 'Alberti', 'encryption', 'cryptology'],
+            ),
+          },
+        ]),
+        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
+          // Nr. 61 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'one-time-pad',
+            status: 'ready',
+            slug: L('xor-one-time-pad', 'xor-one-time-pad'),
+            title: L('XOR und One-Time-Pad', 'XOR and the one-time pad'),
+            summary: L(
+              'Bits mit XOR verknüpfen, Nachrichten mit Zufallsschlüssel verschlüsseln, prüfen, warum das sicher ist, und sehen, was ein doppelt benutzter Schlüssel verrät. Mit Bildern und Aufgaben.',
+              'Combine bits with XOR, encrypt messages with a random key, check why this is secure and see what a key used twice gives away. With pictures and tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['XOR', 'exklusives Oder', 'Antivalenz', 'One-Time-Pad', 'Einmalschlüssel', 'Zufallsschlüssel', 'Verschlüsselung', 'perfekte Sicherheit', 'Schlüssel wiederverwenden', 'Crib', 'Bitmaske', 'Kryptologie', 'ASCII', 'Geheimtext'],
+              ['XOR', 'exclusive or', 'one-time pad', 'random key', 'encryption', 'perfect secrecy', 'key reuse', 'crib dragging', 'bit mask', 'cryptology', 'ASCII', 'ciphertext'],
+            ),
+          },
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
@@ -1065,21 +1169,55 @@ export const informatik: Subject = {
         ]),
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md
-          planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
-        ]),
-        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
-          // Nr. 61 in docs/INFORMATIK-PLAN.md
-          planned('one-time-pad', L('XOR und One-Time-Pad', 'XOR and the one-time pad'), [10, 13]),
+          {
+            id: 'hashwert-signatur',
+            status: 'ready',
+            slug: L('hashwert-digitale-signatur', 'hash-values-digital-signatures'),
+            title: L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'),
+            summary: L(
+              'Hashwerte vergleichen, Kollisionen suchen, eine Datei prüfen, unterschreiben, eine Zertifikatskette durchgehen und Passwörter mit Salt speichern. Mit Aufgaben.',
+              'Compare hash values, search for collisions, check a file, sign, walk through a certificate chain and store passwords with salt. With tasks.',
+            ),
+            grades: [9, 13],
+            kmk: [],
+            keywords: L(
+              ['Hashwert', 'Hashfunktion', 'Kollision', 'digitale Signatur', 'Zertifikat', 'Zertifikatskette', 'Integrität', 'Prüfsumme', 'Salt', 'Passwort', 'Einbahnfunktion', 'Geburtstagsproblem', 'HTTPS'],
+              ['hash value', 'hash function', 'collision', 'digital signature', 'certificate', 'certificate chain', 'integrity', 'checksum', 'salt', 'password', 'one-way function', 'birthday problem', 'HTTPS'],
+            ),
+          },
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
           planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
-          // Nr. 62 in docs/INFORMATIK-PLAN.md
-          planned('diffie-hellman', L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'), [11, 13]),
           // Nr. 63 in docs/INFORMATIK-PLAN.md
-          planned('rsa', L('RSA am kleinen Beispiel', 'RSA with a small example'), [11, 13]),
+          {
+            id: 'rsa',
+            status: 'ready',
+            slug: L('rsa-kleines-beispiel', 'rsa-small-example'),
+            title: L('RSA am kleinen Beispiel', 'RSA with a small example'),
+            summary: L('Aus zwei Primzahlen ein Schlüsselpaar bauen, verschlüsseln, signieren und als Angreifer n zerlegen.', 'Build a key pair from two primes, encrypt, sign and, as an attacker, factorise n.'),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(['RSA', 'Primzahlen', 'euklidischer Algorithmus', 'modulo', 'digitale Signatur', 'Faktorisieren'], ['RSA', 'primes', 'Euclidean algorithm', 'modular arithmetic', 'digital signature', 'factorisation']),
+          },
+          // Nr. 62 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'diffie-hellman',
+            status: 'ready',
+            slug: L('diffie-hellman', 'diffie-hellman'),
+            title: L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'),
+            summary: L(
+              'Alice und Bob vereinbaren über eine abgehörte Leitung einen Schlüssel: erst mit Farben, dann mit Resten. Außerdem zeigt die Simulation den Angriff durch Ausprobieren und den Mann in der Mitte. Mit Aufgaben.',
+              'Alice and Bob agree on a key over a bugged line: first with paint, then with remainders. The simulation also shows the attack by trying out and the man in the middle. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Diffie-Hellman', 'Schlüsseltausch', 'Schlüsselaustausch', 'diskreter Logarithmus', 'Erzeuger', 'Primzahl', 'modulo', 'Mann in der Mitte', 'Man-in-the-Middle', 'Kryptologie', 'Alice und Bob', 'schnelles Potenzieren'],
+              ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
+            ),
+          },
         ]),
         topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
           // Nr. 76 in docs/INFORMATIK-PLAN.md
@@ -1153,23 +1291,93 @@ export const informatik: Subject = {
         ]),
         topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
           // Nr. 68 in docs/INFORMATIK-PLAN.md
-          planned('klassifikation', L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'), [7, 13]),
+          {
+            id: 'klassifikation',
+            status: 'ready',
+            slug: L('trainieren-und-testen', 'training-and-testing'),
+            title: L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'),
+            summary: L(
+              'Daten in Training und Test teilen, Fehlerarten zählen und sehen, warum 95 % Genauigkeit nichts wert sein können. Verzerrung durch lückenhafte Daten, Lernkurven und falsche Beschriftungen. Mit Aufgaben.',
+              'Split data into training and test sets, count kinds of errors and see why 95 % accuracy can be worthless. Bias from gaps in the data, learning curves and wrong labels. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifikator', 'Trainingsdaten', 'Testdaten', 'Beschriftung', 'Label', 'Konfusionsmatrix', 'Genauigkeit', 'Trefferquote', 'Recall', 'Präzision', 'falsch positiv', 'falsch negativ', 'Verzerrung', 'Bias', 'Überanpassung', 'Lernkurve', 'Spamfilter', 'Rauchmelder'],
+              ['machine learning', 'artificial intelligence', 'AI', 'classification', 'classifier', 'training data', 'test data', 'label', 'confusion matrix', 'accuracy', 'recall', 'precision', 'false positive', 'false negative', 'bias', 'overfitting', 'learning curve', 'spam filter', 'smoke detector'],
+            ),
+          },
         ]),
         topic('spielbaum', L('Spielbäume', 'Game trees'), [
           // Nr. 72 in docs/INFORMATIK-PLAN.md
-          planned('spielbaum', L('Spielbäume: NIM und Tic-Tac-Toe', 'Game trees: Nim and tic-tac-toe'), [7, 11]),
+          {
+            id: 'spielbaum',
+            status: 'ready',
+            slug: L('spielbaum', 'game-trees'),
+            title: L('Spielbäume: NIM und Tic-Tac-Toe', 'Game trees: Nim and tic-tac-toe'),
+            summary: L(
+              'Spiele NIM und Tic-Tac-Toe gegen den Rechner, finde Gewinnstellungen, klappe Spielbäume auf und werte sie mit Minimax aus. Mit Turing-Test und Aufgaben.',
+              'Play Nim and tic-tac-toe against the computer, find winning positions, open game trees and evaluate them with minimax. With the Turing test and tasks.',
+            ),
+            grades: [7, 11],
+            keywords: L(
+              ['Spielbaum', 'NIM', 'Tic-Tac-Toe', 'Gewinnstellung', 'Verluststellung', 'Gewinnstrategie', 'Minimax', 'Alpha-Beta', 'Turing-Test', 'künstliche Intelligenz', 'KI', 'Wurzel', 'Knoten', 'Blatt', 'Zwei-Spieler-Spiel'],
+              ['game tree', 'Nim', 'tic-tac-toe', 'winning position', 'losing position', 'winning strategy', 'minimax', 'alpha-beta pruning', 'Turing test', 'artificial intelligence', 'AI', 'root', 'node', 'leaf', 'two-player game'],
+            ),
+          },
         ]),
         topic('sprachmodelle', L('Sprachmodelle', 'Language models'), [
           // Nr. 71 in docs/INFORMATIK-PLAN.md
-          planned('sprachmodell', L('Sprachmodell: das nächste Wort', 'Language model: the next word'), [8, 13]),
+          {
+            id: 'sprachmodell',
+            status: 'ready',
+            slug: L('sprachmodell-naechstes-wort', 'language-model-next-word'),
+            title: L('Sprachmodell: das nächste Wort', 'Language model: the next word'),
+            summary: L(
+              'Folgewörter in kleinen Texten zählen, Satz für Satz würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
+              'Count next words in small texts, roll sentences word by word and try the temperature. See why true sentences can turn into false ones. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Sprachmodell', 'n-Gramm', 'Markov-Kette', 'Wahrscheinlichkeit', 'Textgenerierung', 'Temperatur', 'Halluzination', 'künstliche Intelligenz', 'KI', 'Chatbot', 'Token', 'Trainingstext', 'Kontext', 'Verzerrung'],
+              ['language model', 'n-gram', 'Markov chain', 'probability', 'text generation', 'temperature', 'hallucination', 'artificial intelligence', 'AI', 'chatbot', 'token', 'training text', 'context', 'bias'],
+            ),
+          },
         ]),
         topic('knn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [
           // Nr. 69 in docs/INFORMATIK-PLAN.md
-          planned('naechste-nachbarn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [9, 13]),
+          {
+            id: 'naechste-nachbarn',
+            status: 'ready',
+            slug: L('k-naechste-nachbarn', 'k-nearest-neighbours'),
+            title: L('k-nächste Nachbarn', 'k-nearest neighbours'),
+            summary: L(
+              'Obst und Bücher als Punkte: Abstände berechnen, die k nächsten abstimmen lassen, k und das Abstandsmaß wählen, die Entscheidungsgrenze selbst verändern und sehen, warum Gramm statt Kilogramm die Nachbarn ändert. Mit Empfehlungen, Irrtümern und Aufgaben.',
+              'Fruit and books as points: calculate distances, let the k nearest vote, choose k and the distance measure, change the decision boundary and see why grams instead of kilograms change the neighbours. With recommendations, misconceptions and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['k-nächste Nachbarn', 'kNN', 'k-Nearest Neighbors', 'Klassifikation', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'euklidischer Abstand', 'Manhattan-Abstand', 'Entscheidungsgrenze', 'Merkmal', 'Normierung', 'Trainingsdaten', 'Testdaten', 'Empfehlungssystem', 'überwachtes Lernen', 'Überanpassung'],
+              ['k-nearest neighbours', 'kNN', 'classification', 'machine learning', 'artificial intelligence', 'AI', 'Euclidean distance', 'Manhattan distance', 'decision boundary', 'feature', 'normalisation', 'training data', 'test data', 'recommender system', 'supervised learning', 'overfitting'],
+            ),
+          },
         ]),
         topic('unueberwachtes-lernen', L('Unüberwachtes Lernen', 'Unsupervised learning'), [
           // Nr. 70 in docs/INFORMATIK-PLAN.md
-          planned('k-means', L('Gruppen finden mit k-Means', 'Finding groups with k-means'), [9, 13]),
+          {
+            id: 'k-means',
+            status: 'ready',
+            slug: L('k-means', 'k-means'),
+            title: L('Gruppen finden mit k-Means', 'Finding groups with k-means'),
+            summary: L(
+              'Zentren setzen, Punkte zuordnen und Zentren verschieben, bis sich nichts mehr ändert. Startwerte und die Zahl der Gruppen vergleichen, Grenzen erkunden und die Farben eines Bildes verringern. Mit Aufgaben.',
+              'Place centres, assign points and move the centres until nothing changes. Compare start values and the number of groups, explore the limits and reduce the colours of a picture. With tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['k-Means', 'Clustering', 'Clusteranalyse', 'unüberwachtes Lernen', 'maschinelles Lernen', 'künstliche Intelligenz', 'Zentrum', 'Mittelwert', 'Abstand', 'Ellenbogen', 'örtliches Minimum', 'Farbreduktion', 'Gruppen'],
+              ['k-means', 'clustering', 'cluster analysis', 'unsupervised learning', 'machine learning', 'artificial intelligence', 'centroid', 'mean', 'distance', 'elbow', 'local minimum', 'colour quantisation', 'groups'],
+            ),
+          },
         ]),
         topic('regression', L('Lineare Regression', 'Linear regression'), [
           // Nr. 77 in docs/INFORMATIK-PLAN.md
@@ -1193,7 +1401,21 @@ export const informatik: Subject = {
       topics: [
         topic('datenschutz', L('Datenschutz', 'Data protection'), [
           // Nr. 67 in docs/INFORMATIK-PLAN.md
-          planned('datenspuren', L('Datenspuren und Datenschutz', 'Data traces and data protection'), [6, 13]),
+          {
+            id: 'datenspuren',
+            status: 'ready',
+            slug: L('datenspuren', 'data-traces'),
+            title: L('Datenspuren und Datenschutz', 'Data traces and data protection'),
+            summary: L(
+              'Mit erfundenen Personen: zwei Tabellen verknüpfen und vergröbern (k-Anonymität), verfolgen, was ein eingebetteter Werbedienst über Cookies erfährt, Spuren eines Tages zu einem Profil fügen, bei Apps nur das Nötige angeben und Fälle den Grundsätzen des Datenschutzes zuordnen. Mit Aufgaben.',
+              'With invented people: link two tables and coarsen them (k-anonymity), see what an embedded ad service learns via cookies, put the traces of a day into a profile, give apps only what is needed and match cases to data protection principles. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Datenschutz', 'Datenspuren', 'Anonymität', 'Anonymisierung', 'k-Anonymität', 'Verknüpfung', 'personenbezogene Daten', 'Cookies', 'Tracking', 'Datensparsamkeit', 'Datenminimierung', 'DSGVO', 'Einwilligung', 'informationelle Selbstbestimmung', 'Recht am eigenen Bild', 'privates Fenster'],
+              ['data protection', 'data traces', 'anonymity', 'anonymisation', 'k-anonymity', 'linking', 'personal data', 'cookies', 'tracking', 'data minimisation', 'GDPR', 'consent', 'privacy', 'right to one’s own picture', 'private browsing'],
+            ),
+          },
         ]),
         topic('modellierung-3d', L('3D-Modellierung', '3D modelling'), [
           // Nr. 80 in docs/INFORMATIK-PLAN.md

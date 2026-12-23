@@ -54,6 +54,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.2",
           title: L("Chancen und Risiken digitaler Kommunikation (ca. 5 Std.)", "Opportunities and risks of digital communication (approx. 5 h)"),
           summary: L("Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen.", "Evaluating digital communication, protecting personality rights."),
+          simulations: ["phishing", "datenspuren"],
         },
         {
           code: "NT7 2.3",
@@ -95,6 +96,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 4",
           title: L("Datenschutz (ca. 6 Std.)", "Data protection (approx. 6 h)"),
           summary: L("Datenschutzgesetze (Verbotsprinzip mit Erlaubnisvorbehalt, Rechte von Betroffenen), verantwortungsvolle Internetnutzung, Chancen und Risiken von Data-Mining.", "Data protection laws (prohibition with permit reservation, rights of data subjects), responsible internet use, opportunities and risks of data mining."),
+          simulations: ["datenspuren"],
         },
       ],
     },
@@ -107,7 +109,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "datenspuren"],
         },
         {
           code: "Inf10 2",
@@ -144,7 +146,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 2",
           title: L("Codierung und Verschlüsselung (ca. 11 Std.)", "Coding and encryption (approx. 11 h)"),
           summary: L("Codierung von Information (Strichcode, QR-Code, RGB), Binär- und Hexadezimalsystem, symmetrische (Caesar, Vigenère) und asymmetrische Verschlüsselung, Brute-Force-Angriffe, digitale Signatur und Zertifikate.", "Coding of information (barcode, QR code, RGB), binary and hexadecimal systems, symmetric (Caesar, Vigenère) and asymmetric encryption, brute-force attacks, digital signature and certificates."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "pruefziffern"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "hashwert-signatur", "pruefziffern"],
         },
         {
           code: "Inf11 3",
@@ -156,7 +158,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 4",
           title: L("Künstliche Intelligenz (ca. 16 Std.)", "Artificial intelligence (approx. 16 h)"),
           summary: L("Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std.", "The notion of AI, machine learning with k-nearest neighbours or a decision tree, training and test data, perceptron and artificial neural network, social evaluation; late-starting course about 12 h."),
-          simulations: ["entscheidungsbaum", "kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["entscheidungsbaum", "naechste-nachbarn", "kuenstliches-neuron", "neuronales-netz", "klassifikation"],
         },
         {
           code: "Inf11 5",
@@ -199,11 +201,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 5",
           title: L("Betriebssysteme, Prozesse und Nebenläufigkeit (grundlegend: Nebenläufige Prozesse) (ca. 23 Std.)", "Operating systems, processes and concurrency (basic level: concurrent processes) (approx. 23 h)"),
           summary: L("Aufgaben und Aufbau von Betriebssystemen, Scheduling-Strategien (nur erhöht), Betriebsmittelzuteilungsgraph, Threads, Synchronisation mit Monitor (erhöht auch Semaphor); grundlegend nur nebenläufige Prozesse (ca. 9 Std.).", "Tasks and structure of operating systems, scheduling strategies (advanced only), resource allocation graph, threads, synchronisation with monitor (advanced also semaphore); basic level only concurrent processes (about 9 h)."),
+          simulations: ["scheduling"],
         },
         {
           code: "Inf12 6",
           title: L("Informationssicherheit (ca. 6 Std.)", "Information security (approx. 6 h)"),
           summary: L("Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen.", "Analysing computer systems, threats and attack scenarios, protective measures, different perspectives on security questions."),
+          simulations: ["phishing", "passwoerter"],
         },
         {
           code: "Inf12 7",
@@ -234,13 +238,13 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
-          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
+          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender", "passwoerter"],
         },
         {
           code: "Inf13 4",
           title: L("Künstliche Intelligenz (ca. 18 Std.)", "Artificial intelligence (approx. 18 h)"),
           summary: L("Künstliche neuronale Netze (Forward Propagation, Einfluss von Trainingsdaten und Hyperparametern), k-Means als unüberwachtes Lernen, Lernarten, Bewertung von Einsatzfeldern; erhöht (ca. 34 Std.) zusätzlich Wissensbasen und Inferenz sowie Anwendung eines Lernverfahrens.", "Artificial neural networks (forward propagation, influence of training data and hyperparameters), k-means as unsupervised learning, types of learning, evaluating fields of use; advanced level (about 34 h) additionally knowledge bases and inference and applying a learning method."),
-          simulations: ["neuronales-netz"],
+          simulations: ["neuronales-netz", "k-means"],
         },
         {
           code: "Inf13 5",
