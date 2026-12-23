@@ -1,7 +1,7 @@
 /** Ansicht „Verzögerte Wahl“: Strahlteiler drin oder draußen, Zeitpunkt der Entscheidung. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawApparatus, type Photon } from './apparatus';
-import { chips, d1Color, dot, frame, line, measure, mainColor, paragraph, percent, segment, table, text, type Message, type Tv, type View } from './common';
+import { chips, d1Color, dot, frame, measure, mainColor, paragraph, percent, segment, table, text, type Message, type Tv, type View } from './common';
 import { choiceRun, choiceTally, outputs, percentParts, rad } from './model';
 import { photos } from './tiles';
 

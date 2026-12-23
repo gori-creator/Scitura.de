@@ -39,7 +39,7 @@ $$
 
 und dem Endzustand $B\,P\,B\,(1,0)^{\mathsf T}$.
 
-## Einzelne Photonen
+### Einzelne Photonen
 
 Schickt man die Photonen **einzeln** hinein, löst jedes Photon **genau an einem** Detektor einen Klick aus. Es wird nie ein halbes Photon nachgewiesen, und beide Detektoren klicken nie zugleich. Welcher klickt, ist zufällig. Nach vielen Photonen stimmen die Häufigkeiten mit den Anteilen $\cos^2$ und $\sin^2$ überein, die man auch mit viel Licht misst. Bei $\Delta\varphi = 0$ klickt nur D1.
 
@@ -47,7 +47,7 @@ Die typische Schwankung des Anteils bei $N$ Photonen ist etwa $\sqrt{p(1-p)/N}$.
 
 **Antikoinzidenz:** Die Größe $\alpha = P_{\text{beide}} / (P_1\cdot P_2)$ ist bei einer idealen Einzelphotonenquelle null. Bei einem stark abgeschwächten Laser ist sie dagegen 1: Seine Photonenzahl schwankt, und deshalb gibt es gelegentlich zwei Klicks. Schwaches Laserlicht ist **keine** Einzelphotonenquelle. Grangier, Roger und Aspect haben 1986 mit angekündigten Einzelphotonen $\alpha = 0{,}18 \pm 0{,}06$ gemessen.
 
-## Welcher Weg?
+### Welcher Weg?
 
 Im oberen Weg dreht ein Polarisationsdreher (Halbwellenplättchen) die Polarisation um den Winkel $\theta$. Damit trägt das Licht eine Markierung. Der Kontrast der Streifen und die Unterscheidbarkeit der Wege sind
 
@@ -57,7 +57,7 @@ $$
 
 Bei $\theta = 90^\circ$ verschwindet die Interferenz vollständig, **obwohl niemand die Polarisation misst**. Es genügt, dass die Information grundsätzlich vorhanden ist. Die Schulversion mit zwei gekreuzten Polarisationsfiltern wirkt genauso, lässt aber zusätzlich nur die Hälfte durch.
 
-### Der Quantenradierer
+#### Der Quantenradierer
 
 Ein Polarisationsfilter unter $45^\circ$ hinter dem zweiten Strahlteiler lässt nur Photonen durch, bei denen die Markierung nicht mehr ausgelesen werden kann. Unter diesen erscheinen die Streifen wieder. Drei Dinge sind wichtig:
 
@@ -65,19 +65,19 @@ Ein Polarisationsfilter unter $45^\circ$ hinter dem zweiten Strahlteiler lässt 
 2. Ein Filter unter $135^\circ$ zeigt das umgekehrte Muster.
 3. Beide Teilmengen zusammen ergeben wieder eine flache Verteilung. Nichts wird nachträglich verändert.
 
-## Verzögerte Wahl
+### Verzögerte Wahl
 
 Man kann den zweiten Strahlteiler einsetzen oder weglassen, erst **nachdem** das Photon den ersten passiert hat. Die Ergebnisse folgen immer der Anordnung, die bei der Messung steht. Für den Zeitpunkt der Wahl gibt die Quantentheorie keine andere Vorhersage.
 
 Gesichert sind diese Vorhersagen und die Messungen dazu. Wie man sie deutet („hatte das Photon vorher schon einen Weg?“), ist offen und wird je nach Deutung verschieden beantwortet. Eine Wirkung in die Vergangenheit folgt daraus nicht.
 
-## Anwendungen
+### Anwendungen
 
 - **Gaszelle:** Strömt Gas in eine von zwei Zellen, wächst der optische Weg um $(n-1)\,\ell$. Zählt man $N$ volle Perioden, ist $n - 1 = N\lambda/\ell$. Für Luft bei $20\,^\circ\mathrm{C}$ und $1013\,\mathrm{hPa}$ ist $n - 1 \approx 2{,}7 \cdot 10^{-4}$.
 - **Lichtmodulator:** In Glasfasernetzen verschiebt eine Spannung die Phase in einem Arm. Bei der Halbwellenspannung $U_\pi$ wird der Ausgang dunkel. So werden Bits auf einen Lichtstrahl geschrieben. Die Simulation verwendet als Beispiel $U_\pi = 4\,\mathrm{V}$.
 - **Hindernis ohne Berührung finden:** Steht ein Hindernis in einem Arm, wird in 50 % der Fälle das Photon dort aufgenommen, in je 25 % klickt D1 oder D2. Ein Klick an D2 zeigt: Dort steht etwas, und dieses Photon hat es nicht getroffen. Die Idee stammt von Elitzur und Vaidman (1993).
 
-## Modell und Grenzen
+### Modell und Grenzen
 
 Die Simulation nimmt ideale, verlustfreie Bauteile, streng einfarbiges Licht, perfekt justierte Spiegel und Detektoren an, die jedes Photon nachweisen. In echten Versuchen ist der Kontrast kleiner als 1, weil Strahlen nicht genau übereinanderliegen oder die Wege länger sind als die Kohärenzlänge. Modulator und Gaszelle sind vereinfacht.
 
@@ -96,7 +96,9 @@ Die Simulation nimmt ideale, verlustfreie Bauteile, streng einfarbiges Licht, pe
 
 ## Aufgaben
 
-**1. Anteile.** Die Phasenverschiebung ist $90^\circ$. Welche Anteile erwartest du an D1 und D2? Kann man für ein einzelnes Photon vorhersagen, wo es landet? [Aufgabe laden](?mode=aufbau&ph=90&bt=d1&_hide=1)
+### 1. Anteile
+
+Die Phasenverschiebung ist $90^\circ$. Welche Anteile erwartest du an D1 und D2? Kann man für ein einzelnes Photon vorhersagen, wo es landet? [Aufgabe laden](?mode=aufbau&ph=90&bt=d1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -104,7 +106,9 @@ $I_1 = I_0\cos^2 45^\circ = 0{,}5\,I_0$ und $I_2 = 0{,}5\,I_0$. Für ein einzeln
 
 </details>
 
-**2. Aus Wegunterschied.** Bei $\lambda = 633\,\mathrm{nm}$ ist der obere Weg um $\Delta s = 158{,}25\,\mathrm{nm}$ länger. Berechne $\Delta\varphi$ und die Anteile. [Aufgabe laden](?mode=wellen&dar=welle&ds=158.25&gd=0&lam=633&_hide=1)
+### 2. Aus Wegunterschied
+
+Bei $\lambda = 633\,\mathrm{nm}$ ist der obere Weg um $\Delta s = 158{,}25\,\mathrm{nm}$ länger. Berechne $\Delta\varphi$ und die Anteile. [Aufgabe laden](?mode=wellen&dar=welle&ds=158.25&gd=0&lam=633&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -112,7 +116,9 @@ $\Delta\varphi = 360^\circ\cdot 158{,}25/633 = 90^\circ$, also je 50 %.
 
 </details>
 
-**3. Glasplättchen.** Ein Plättchen mit $n = 1{,}5$ soll D1 und D2 gerade vertauschen ($\lambda = 633\,\mathrm{nm}$). Wie dick muss es mindestens sein?
+### 3. Glasplättchen
+
+Ein Plättchen mit $n = 1{,}5$ soll D1 und D2 gerade vertauschen ($\lambda = 633\,\mathrm{nm}$). Wie dick muss es mindestens sein?
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -120,7 +126,9 @@ $(n-1)\,d = \lambda/2 \Rightarrow d = 633\,\mathrm{nm}$.
 
 </details>
 
-**4. Teilt sich das Photon?** Bei gleichen Wegen klickt nur D1. Warum passt das nicht zu der Vorstellung, jedes Photon nehme vorab einen der beiden Wege? [Aufgabe laden](?mode=photonen&src=one&ph=0&np=1000&sn=1&_hide=1)
+### 4. Teilt sich das Photon?
+
+Bei gleichen Wegen klickt nur D1. Warum passt das nicht zu der Vorstellung, jedes Photon nehme vorab einen der beiden Wege? [Aufgabe laden](?mode=photonen&src=one&ph=0&np=1000&sn=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -128,7 +136,9 @@ Liefe jedes Photon nur einen Weg, träfe es allein am zweiten Strahlteiler ein u
 
 </details>
 
-**5. Teilweise markiert.** $\theta = 60^\circ$. Wie groß sind $V$ und $D$? [Aufgabe laden](?mode=weg&th=60&flt=0&ph=0&_hide=1)
+### 5. Teilweise markiert
+
+$\theta = 60^\circ$. Wie groß sind $V$ und $D$? [Aufgabe laden](?mode=weg&th=60&flt=0&ph=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -136,7 +146,9 @@ $V = \cos 60^\circ = 0{,}5$, $D = \sin 60^\circ \approx 0{,}866$. Probe: $0{,}25
 
 </details>
 
-**6. Radierer.** $\theta = 90^\circ$, Filter unter $45^\circ$, $\Delta\varphi = 0$. Welcher Anteil aller Photonen klickt an D1, an D2, und welcher wird aufgehalten? [Aufgabe laden](?mode=weg&th=90&flt=1&be=45&ph=0&_hide=1)
+### 6. Radierer
+
+$\theta = 90^\circ$, Filter unter $45^\circ$, $\Delta\varphi = 0$. Welcher Anteil aller Photonen klickt an D1, an D2, und welcher wird aufgehalten? [Aufgabe laden](?mode=weg&th=90&flt=1&be=45&ph=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -144,7 +156,9 @@ D1: 50 %, D2: 0 %, aufgehalten: 50 %. Unter den durchgelassenen Photonen ist der
 
 </details>
 
-**7. Brechzahl.** In einer $10\,\mathrm{cm}$ langen Gaszelle zählt man 43 Perioden bei $\lambda = 633\,\mathrm{nm}$. Wie groß ist $n - 1$? [Gaszelle öffnen](?mode=anwendung&app=gas&pr=1013&cl=10)
+### 7. Brechzahl
+
+In einer $10\,\mathrm{cm}$ langen Gaszelle zählt man 43 Perioden bei $\lambda = 633\,\mathrm{nm}$. Wie groß ist $n - 1$? [Gaszelle öffnen](?mode=anwendung&app=gas&pr=1013&cl=10)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -152,17 +166,15 @@ $n - 1 = 43 \cdot 633\,\mathrm{nm} / 0{,}1\,\mathrm{m} \approx 2{,}72 \cdot 10^{
 
 </details>
 
-**8. Hindernis.** Mit Hindernis wird nach jedem Klick an D1 ein weiteres Photon gesendet. Mit welcher Wahrscheinlichkeit endet der Versuch mit D2 und nicht mit der Aufnahme im Hindernis? [Versuch öffnen](?mode=anwendung&app=obst&ob=1&np=1000&sn=1&_hide=1)
+### 8. Hindernis
+
+Mit Hindernis wird nach jedem Klick an D1 ein weiteres Photon gesendet. Mit welcher Wahrscheinlichkeit endet der Versuch mit D2 und nicht mit der Aufnahme im Hindernis? [Versuch öffnen](?mode=anwendung&app=obst&ob=1&np=1000&sn=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
 $P = \dfrac{0{,}25}{0{,}25 + 0{,}5} = \dfrac13$.
 
 </details>
-
-## Mehr zum Thema
-
-Verwandte Simulationen: [Doppelspalt und Gitter](../../optik/doppelspalt-gitter/), [Interferenz zweier Kreiswellen](../../schwingungen-und-wellen/interferenz-kreiswellen/), [Polarisation](../../optik/polarisation-huygens-brechung/) und [Photoeffekt](../photoeffekt-gegenfeldmethode/).
 
 ## Ideen für den Unterricht
 
@@ -171,3 +183,7 @@ Verwandte Simulationen: [Doppelspalt und Gitter](../../optik/doppelspalt-gitter/
 - **Weltbild:** Was bedeuten Realität und Kausalität, wenn das Ergebnis erst mit der Anordnung feststeht? Gesicherte Vorhersagen und Deutungen sauber trennen.
 - **Vergleich:** Doppelspalt mit einzelnen Elektronen, dieselbe Logik aus Wahrscheinlichkeit und Weginformation.
 - **Technik:** Interferometer messen winzige Längenänderungen, bis hin zu Gravitationswellen (dort als Michelson-Interferometer).
+
+### Mehr zum Thema
+
+Verwandte Simulationen: [Doppelspalt und Gitter](../../optik/doppelspalt-gitter/), [Interferenz zweier Kreiswellen](../../schwingungen-und-wellen/interferenz-kreiswellen/), [Polarisation](../../optik/polarisation-huygens-brechung/) und [Photoeffekt](../photoeffekt-gegenfeldmethode/).
