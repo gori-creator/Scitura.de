@@ -1145,6 +1145,22 @@ export const physik: Subject = {
                 ['particle model', 'temperature', 'state of matter', 'solid', 'liquid', 'gas', 'melting', 'boiling', 'freezing', 'condensing', 'melting point', 'boiling point', 'latent heat', 'kelvin', 'absolute zero', 'kinetic energy', 'diffusion'],
               ),
             },
+            {
+              id: 'treibhauseffekt',
+              status: 'ready',
+              slug: L('treibhauseffekt-strahlungshaushalt', 'greenhouse-effect-radiation-budget'),
+              title: L('Treibhauseffekt und Strahlungshaushalt der Erde', 'Greenhouse effect and the Earth’s radiation budget'),
+              summary: L(
+                'Ohne Lufthülle wäre die Erde im Mittel rund −19 °C kalt. Treibhausgase nehmen Wärmestrahlung auf und strahlen sie teils zurück. Mit Modellen zu Bilanz, Gasen, CO₂ und Rückkopplungen.',
+                'Without its atmosphere the Earth would average about −19 °C. Greenhouse gases absorb heat radiation and send part of it back down. With models of the budget, gases, CO₂ and feedbacks.',
+              ),
+              grades: [8, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Treibhauseffekt', 'Strahlungshaushalt', 'Strahlungsgleichgewicht', 'Klima', 'Klimawandel', 'Albedo', 'Treibhausgase', 'Kohlenstoffdioxid', 'CO2', 'Methan', 'Wasserdampf', 'Gegenstrahlung', 'Infrarot', 'Stefan-Boltzmann-Gesetz', 'Solarkonstante', 'Eis-Albedo-Rückkopplung'],
+                ['greenhouse effect', 'radiation budget', 'radiative equilibrium', 'climate', 'climate change', 'albedo', 'greenhouse gases', 'carbon dioxide', 'CO2', 'methane', 'water vapour', 'back radiation', 'infrared', 'Stefan–Boltzmann law', 'solar constant', 'ice–albedo feedback'],
+              ),
+            },
           ],
         },
         {

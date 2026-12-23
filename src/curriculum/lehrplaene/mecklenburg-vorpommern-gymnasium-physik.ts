@@ -212,7 +212,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Absolute Temperatur, Ausdehnung fester Körper, Flüssigkeiten und Gase, Anomalie des Wassers; Grundgleichung der Wärmelehre, Wärmeübertragung, Aggregatzustandsänderungen, Wärmepumpe und Verbrennungsmotor.',
             'Absolute temperature, expansion of solids, liquids and gases, the anomaly of water; the basic equation of heat, heat transfer, changes of state, heat pump and combustion engine.',
           ),
-          simulations: ['waermeausdehnung', 'waermetransport', 'teilchenmodell', 'gasgesetze'],
+          simulations: ['waermeausdehnung', 'waermetransport', 'teilchenmodell', 'gasgesetze', 'treibhauseffekt'],
         },
       ],
     },
