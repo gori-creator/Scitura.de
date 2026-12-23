@@ -124,7 +124,7 @@ export function drawCopy(v: View, r: Rect, s: CopyView): void {
   text(v, '→', 8 + half + 12, 51, { size: 16, weight: 700, align: 'center', base: 'middle' });
   box(8 + half + 24, 34, half, s.to, s.hidden ? '=?' : formulaText(s.target, v.lang), warmColor(v));
   const top = 78;
-  const rowH = Math.min(wide ? 60 : 44, (bottom - top - 24 - 22) / s.table.rows);
+  const rowH = Math.min(wide ? 60 : 46, (bottom - top - 24 - 22) / s.table.rows);
   const h = 24 + rowH * s.table.rows;
   const free = freeCells(s.id);
   const at = drawGrid(
@@ -166,9 +166,9 @@ export function drawCopy(v: View, r: Rect, s: CopyView): void {
     text(v, s.hidden ? `${refText(rr)} → ?` : note.change, x, y + 14, { size: 14.5, weight: 700, mono: true });
     if (wide) {
       y += 20;
-      y += paragraph(v, note.why, x, y, pw, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
+      y += paragraph(v, s.hidden ? '' : note.why, x, y, pw, { size: 12.5, color: v.th.muted, maxLines: 3 }) + 8;
     } else {
-      paragraph(v, note.why, x + 124, y, pw - 124, { size: 12, color: v.th.muted, maxLines: 2 });
+      paragraph(v, s.hidden ? '' : note.why, x + 124, y, pw - 124, { size: 12, color: v.th.muted, maxLines: 2 });
       y += 34;
     }
   }

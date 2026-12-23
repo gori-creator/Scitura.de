@@ -38,7 +38,7 @@ export const TABLES = {
     'BD',
   ),
   sport: table([
-    [txt('Name', 'Name'), txt('1. Sprung', 'Jump 1'), txt('2. Sprung', 'Jump 2'), txt('3. Sprung', 'Jump 3'), txt('Bester', 'Best'), txt('Mittel', 'Mean')],
+    [txt('Name', 'Name'), '1.', '2.', '3.', txt('Bester', 'Best'), txt('Mittel', 'Mean')],
     ['Mira', 3.2, 3.5, 3.05, '=MAX(B2:D2)', '=AVERAGE(B2:D2)'],
     ['Jonas', 2.9, 3.1, 3.3, '=MAX(B3:D3)', '=AVERAGE(B3:D3)'],
     ['Lea', 3.6, null, 3.4, '=MAX(B4:D4)', '=AVERAGE(B4:D4)'],
@@ -84,8 +84,8 @@ export const COPY_TABLES = {
 export const WRITE_TABLE = table([
   [txt('Ware', 'Item'), txt('Preis', 'Price'), txt('Anzahl', 'Number'), txt('bezahlt', 'paid'), 50],
   [txt('Heft', 'Notebook'), 3, 4],
-  [txt('Mappe', 'Folder'), 5, 1, txt('Auftrag', 'Task')],
-  [txt('Stift', 'Pen'), 2, 6],
+  [txt('Mappe', 'Folder'), 5, 1],
+  [txt('Stift', 'Pen'), 2, 6, txt('Auftrag', 'Task')],
 ]);
 export const FLOW_TABLE = table([
   [txt('Ware', 'Item'), txt('Preis', 'Price'), txt('Anzahl', 'Number')],

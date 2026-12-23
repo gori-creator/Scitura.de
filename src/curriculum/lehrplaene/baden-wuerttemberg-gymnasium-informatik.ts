@@ -134,6 +134,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.P2",
           title: L("IMP Physik: Computergestützte Physik", "IMP physics: computer-aided physics"),
           summary: L("Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen.", "Modelling physical dependencies and time processes (cooling, outflow) iteratively with spreadsheets or visual programming and comparing with measurements."),
+          simulations: ["tabellenkalkulation"],
         },
         {
           code: "B9.1",

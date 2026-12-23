@@ -55,7 +55,7 @@ Klassenstufen: 7–9 · Länder: BY Inf9 1; BW 9.P2; BE/BB 3.1; MV 7.3, 8.2; NI 
 
 ## Bilder
 
-Runde 66 in `docs/BILDER-WUNSCHLISTE.md`.
+9 Fotos aus anderen Simulationen übernommen, 11 neue und das Titelbild bestellt: Runde 66 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

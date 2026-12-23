@@ -87,6 +87,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.3.1",
           title: L("Wahlpflichtthema Datenmodellierung (7/8)", "Elective topic data modelling (7/8)"),
           summary: L("Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren.", "Combining data into records of a data base, understanding a data model, mail merge from text and records, operations on data, developing, assessing and restructuring a data base."),
+          simulations: ["tabellenkalkulation"],
         },
         {
           code: "W7.3.2",

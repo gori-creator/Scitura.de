@@ -19,7 +19,7 @@ export interface DataSet {
   photo: ImageKey;
 }
 export const DATA = {
-  geld: { names: [txt('Essen', 'Food'), txt('Kino', 'Cinema'), txt('Bücher', 'Books'), txt('Sparen', 'Savings')], values: [8, 12, 5, 15], format: 'eur', fit: { saeulen: 'fair', linie: 'poor', kreis: 'good' }, photo: 'sparschwein' },
+  geld: { names: [txt('Essen', 'Food'), txt('Kino', 'Cinema'), txt('Bücher', 'Books'), txt('Sparen', 'Savings')], values: [8, 12, 4, 16], format: 'eur', fit: { saeulen: 'fair', linie: 'poor', kreis: 'good' }, photo: 'sparschwein' },
   wetter: { names: [txt('Mo', 'Mon'), txt('Di', 'Tue'), txt('Mi', 'Wed'), txt('Do', 'Thu'), txt('Fr', 'Fri')], values: [14, 17, 21, 19, 12], format: 'plain', fit: { saeulen: 'fair', linie: 'good', kreis: 'poor' }, photo: 'thermometer' },
   buecher: { names: ['7a', '7b', '7c', '7d'].map((s) => txt(s, s)), values: [24, 27, 21, 26], format: 'plain', fit: { saeulen: 'good', linie: 'poor', kreis: 'fair' }, photo: 'regal' },
 } as const satisfies Record<string, DataSet>;
@@ -37,7 +37,7 @@ export interface ChartView {
   row: number;
   hidden: boolean;
 }
-/** Werte aus der Adresse („8-12-5-15“); Fehlendes kommt aus den Vorgaben. */
+/** Werte aus der Adresse („8-12-4-16“); Fehlendes kommt aus den Vorgaben. */
 export function readValues(code: string, id: DataId): number[] {
   const list = code.split('-');
   return DATA[id].values.map((x, i) => {
@@ -83,7 +83,7 @@ export function drawChart(v: View, r: Rect, s: ChartView): void {
   const wide = !v.compact;
   const n = s.values.length;
   const gw = wide ? 250 : r.w - 16;
-  const rowH = 41;
+  const rowH = 46;
   const gh = 24 + rowH * (n + 1);
   const area: Rect = wide ? { x: gw + 24, y: 34, w: r.w - gw - 32, h: bottom - 34 } : { x: 8, y: 34 + gh + 10, w: r.w - 16, h: bottom - 44 - gh };
   drawGrid(

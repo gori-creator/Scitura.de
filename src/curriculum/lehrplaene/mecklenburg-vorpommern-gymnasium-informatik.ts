@@ -84,6 +84,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Daten erfassen und darstellen (ca. 12 Std.)", "Collecting and presenting data (approx. 12 h)"),
           summary: L("Tabellenkalkulation: Zellen und Adressen, Datentypen, Diagramme, Referenzprinzip, Formeln mit relativen Zellbezügen.", "Spreadsheets: cells and addresses, data types, charts, reference principle, formulas with relative cell references."),
+          simulations: ["tabellenkalkulation"],
         },
       ],
     },
@@ -102,7 +103,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("Daten automatisiert auswerten (ca. 10 Std.)", "Evaluating data automatically (approx. 10 h)"),
           summary: L("Tabellenkalkulation mit mehreren Datenreihen, Sortieren und Filtern, absolute und relative Bezüge, Funktionen und WENN, Prinzip des Sortierens (haptisch erkunden).", "Spreadsheets with several data series, sorting and filtering, absolute and relative references, functions and IF, the principle of sorting (explored hands-on)."),
-          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort"],
+          simulations: ["sortieren", "bubble-sort", "selection-sort", "insertion-sort", "tabellenkalkulation"],
         },
         {
           code: "8.3",

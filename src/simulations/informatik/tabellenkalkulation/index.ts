@@ -178,6 +178,7 @@ export default defineSimulation({
   actions: [
     { id: 'step', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: is('fluss') },
     { id: 'order', label: L('Nächster Auftrag', 'Next task'), primary: true, visibleIf: is('schreiben') },
+    { id: 'solve', label: L('Lösung einsetzen', 'Fill in a solution'), visibleIf: (v) => v.mode === 'schreiben' && v.wt !== '' },
     { id: 'reset', label: L('Änderungen zurücknehmen', 'Undo changes'), visibleIf: (v) => (v.mode === 'tabelle' && v.ta !== '') || (v.mode === 'diagramm' && v.dc !== '') },
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: is('ueben') },
     { id: 'qnext', label: L('Nächste Aufgabe', 'Next task'), visibleIf: is('ueben') },
@@ -306,8 +307,11 @@ export default defineSimulation({
           const s = copied();
           return tr('resKopieren', { a: s.setup.from, f: formulaText(s.source, lang), z: s.to, g: formulaText(s.target, lang) });
         }
-        case 'schreiben':
-          return tr('resSchreiben', { s: ORDERS[written().k]!.solution[lang] });
+        case 'schreiben': {
+          const s = written();
+          // Ohne Aufgabenlink soll die Lösung nicht schon vor dem ersten Versuch dastehen
+          return s.hidden || s.state === 'ok' ? tr('resSchreiben', { s: ORDERS[s.k]!.solution[lang] }) : tr('resWait');
+        }
         case 'wenn': {
           const s = decided();
           return tr('resWenn', { k: s.count, n: s.c.values.length });
@@ -368,6 +372,7 @@ export default defineSimulation({
           return;
         } else if (id === 'step') ctx.set({ fs: flow().step >= flow().steps ? 0 : flow().step + 1 });
         else if (id === 'order') ctx.set({ wn: Number(p.wn) >= ORDERS.length ? 1 : Number(p.wn) + 1, wt: '' });
+        else if (id === 'solve') ctx.set({ wt: ORDERS[written().k]!.solution[lang] });
         else if (id === 'reset' && mode() === 'tabelle') {
           ctx.set({ ta: '' });
           choose(String(p.tz));

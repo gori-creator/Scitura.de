@@ -76,7 +76,7 @@ export function drawSheet(v: View, r: Rect, s: SheetView): void {
   panel(v, bar);
   text(v, s.key, bar.x + 10, bar.y + 16, { size: 15, weight: 700, base: 'middle' });
   text(v, contentText(content, v.lang) || tr('tNothing'), bar.x + 48, bar.y + 16, { size: 14.5, weight: 700, mono: content !== undefined, base: 'middle', color: content === undefined ? v.th.muted : v.th.text });
-  const rowH = Math.min(wide ? 56 : 43, (bottom - top - 24 - (wide ? 24 : 0)) / s.table.rows);
+  const rowH = Math.min(wide ? 56 : 46, (bottom - top - 24 - (wide ? 24 : 0)) / s.table.rows);
   const h = 24 + rowH * s.table.rows;
   drawGrid(
     v,
@@ -114,7 +114,7 @@ export function drawSheet(v: View, r: Rect, s: SheetView): void {
   if (wide) {
     const each = (room - 8) / 2;
     photos.forEach((k, i) => drawTile(v, { x, y: y + i * (each + 8), w: pw, h: each }, k, tr(`cap_${k}`)));
-  } else if (room > 70) photos.forEach((k, i) => drawTile(v, { x: x + (i * (pw + 8)) / 2, y, w: (pw - 8) / 2, h: room }, k));
+  } else if (room > 48) photos.forEach((k, i) => drawTile(v, { x: x + (i * (pw + 8)) / 2, y, w: (pw - 8) / 2, h: room }, k));
 }
 function cellShown(v: Tv, s: SheetView, key: string): string {
   if (s.hidden && isFormula(s.sheet.get(key))) return '?';

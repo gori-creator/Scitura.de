@@ -106,7 +106,7 @@ export function drawIf(v: View, r: Rect, s: IfView): void {
   text(v, formulaText(s.formula(s.row), v.lang), bar.x + 40, bar.y + 17, { size: wide ? 16 : 13, weight: 700, mono: true, base: 'middle' });
   const top = 78;
   const rows = s.c.values.length + 1;
-  const rowH = Math.min(wide ? 52 : 40, (bottom - top - 24 - (wide ? 20 : 0)) / rows);
+  const rowH = Math.min(wide ? 52 : 46, (bottom - top - 24 - (wide ? 20 : 0)) / rows);
   const h = 24 + rowH * rows;
   drawGrid(
     v,
@@ -130,7 +130,7 @@ export function drawIf(v: View, r: Rect, s: IfView): void {
     },
   );
   if (wide) text(v, tr('iTap'), 10, top + h + 16, { size: 12, color: v.th.muted });
-  const area: Rect = wide ? { x: w + 28, y: top, w: r.w - w - 36, h: 210 } : { x: 8, y: top + h + 10, w: r.w - 16, h: Math.min(180, bottom - top - h - 14) };
+  const area: Rect = wide ? { x: w + 28, y: top, w: r.w - w - 36, h: 210 } : { x: 8, y: top + h + 10, w: r.w - 16, h: Math.min(170, bottom - top - h - 14) };
   drawDecision(v, area, s);
   const y = area.y + area.h + 14;
   if (bottom - y > 64) drawTile(v, { x: area.x, y, w: area.w, h: bottom - y }, s.c.photo, wide ? tr(`cap_${s.c.photo}`) : '');

@@ -80,6 +80,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 1",
           title: L("Funktionen und Datenflüsse, Tabellenkalkulationsprogramm (ca. 14 Std.)", "Functions and data flows, spreadsheets (approx. 14 h)"),
           summary: L("Prozesse als Funktionen und Datenflussdiagramme modellieren, Verkettung von Funktionen, Umsetzung in einer Tabellenkalkulation (Formeln, relative und absolute Zellbezüge).", "Modelling processes as functions and data flow diagrams, chaining functions, implementing in a spreadsheet (formulas, relative and absolute cell references)."),
+          simulations: ["tabellenkalkulation"],
         },
         {
           code: "Inf9 2",

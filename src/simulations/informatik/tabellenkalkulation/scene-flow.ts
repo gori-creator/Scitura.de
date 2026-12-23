@@ -79,10 +79,12 @@ export function flowMessage(v: Tv, s: FlowView): Message {
   if (!s.step) return { text: tr('dStart', { n: s.steps }), tone: 'info' };
   const n = s.nodes.find((k) => k.order === s.step)!;
   if (failed(n.value)) return { text: tr(`e_${n.value.error}`, { e: errorText(n.value.error, v.lang), z: '' }), tone: 'no' };
-  return {
-    text: tr(s.step === s.steps ? 'dLast' : 'dStep', { f: nodeName(n, v.lang), i: n.children.map((c) => (c.list ? c.list.map((x) => valueText(x, v.fmt, v.lang)).join(', ') : nodeValue(v, c))).join(tr('dAnd')), x: nodeValue(v, n) }),
-    tone: s.step === s.steps ? 'ok' : 'info',
-  };
+  const inputs = n.children.flatMap((c) => (c.list ? c.list.map((x) => valueText(x, v.fmt, v.lang) || '0') : [nodeValue(v, c)]));
+  const i = inputs.length > 1 ? `${inputs.slice(0, -1).join(', ')}${tr('dAnd')}${inputs.at(-1)!}` : inputs[0]!;
+  // Rechenzeichen stehen in Anführungszeichen, sonst sind sie im Satz kaum zu sehen
+  const name = nodeName(n, v.lang);
+  const f = n.expr.kind === 'call' ? name : v.lang === 'de' ? `„${name}“` : `“${name}”`;
+  return { text: tr(s.step === s.steps ? 'dLast' : 'dStep', { f, i, x: nodeValue(v, n) }), tone: s.step === s.steps ? 'ok' : 'info' };
 }
 const PHOTOS: Record<FlowId, ImageKey> = { rabatt: 'preisschild', versand: 'paket', mittel: 'messbecher', einkauf: 'einkaufswagen', eigen: 'laptop' };
 export function drawFlow(v: View, r: Rect, s: FlowView): void {

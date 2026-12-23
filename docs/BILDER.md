@@ -5831,6 +5831,33 @@ Steckbrief: `docs/informatik/steckbriefe/computer-aufbau.md`. Ablage `src/assets
 | `controller` | `src/assets/sims/computer-aufbau/controller.webp` | 384 × 384 | EVA; Üben | gezeichneter Controller |
 | `schreibtisch` | `src/assets/sims/computer-aufbau/schreibtisch.webp` | 384 × 384 | Speichern; Üben | gezeichneter Schreibtisch |
 
+### Tabellenkalkulation: Formeln und Zellbezüge (tabellenkalkulation)
+
+Steckbrief: `docs/informatik/steckbriefe/tabellenkalkulation.md`. Ablage `src/assets/sims/tabellenkalkulation/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 66 Nr. 1–11); Titelbild Runde 66 Nr. 12, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 66.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `saft` | `src/assets/sims/tabellenkalkulation/orangensaft.webp` (aus `redoxtitration/orangensaft.webp`) | 384 × 384 | Tabelle; Üben | gezeichnetes Motiv |
+| `apfel` | `src/assets/sims/tabellenkalkulation/apfel.webp` (aus `binaerbaum/apfel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `muenzen` | `src/assets/sims/tabellenkalkulation/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/tabellenkalkulation/thermometer.webp` (aus `abtasten/thermometer.webp`) | 384 × 384 | Tabelle; Diagramm; Üben | gezeichnetes Motiv |
+| `bon` | `src/assets/sims/tabellenkalkulation/kassenbon.webp` (aus `pruefziffern/kassenbon.webp`) | 384 × 384 | Kopieren; Üben | gezeichnetes Motiv |
+| `paket` | `src/assets/sims/tabellenkalkulation/paket.webp` (aus `pruefziffern/paket.webp`) | 384 × 384 | WENN; Datenfluss; Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/tabellenkalkulation/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Datenfluss; Üben | gezeichnetes Motiv |
+| `sparschwein` | `src/assets/sims/tabellenkalkulation/sparschwein.webp` (aus `objekte-klassen/sparschwein.webp`) | 384 × 384 | Diagramm; Üben | gezeichnetes Motiv |
+| `regal` | `src/assets/sims/tabellenkalkulation/buecherregal.webp` (aus `datenmengen/buecherregal.webp`) | 384 × 384 | Diagramm; Üben | gezeichnetes Motiv |
+| `brezel` | `src/assets/sims/tabellenkalkulation/brezel.webp` | 384 × 384 | Tabelle; Üben | gezeichnete Brezel |
+| `sandgrube` | `src/assets/sims/tabellenkalkulation/sandgrube.webp` | 384 × 384 | Tabelle; Üben | gezeichnete Sandgrube |
+| `massband` | `src/assets/sims/tabellenkalkulation/massband.webp` | 384 × 384 | Tabelle; Üben | gezeichnetes Maßband |
+| `wetterstation` | `src/assets/sims/tabellenkalkulation/wetterstation.webp` | 384 × 384 | Tabelle; Üben | gezeichnete Wetterstation |
+| `preisschild` | `src/assets/sims/tabellenkalkulation/preisschild.webp` | 384 × 384 | Kopieren; Datenfluss; Üben | gezeichnetes Preisschild |
+| `zaehlrahmen` | `src/assets/sims/tabellenkalkulation/zaehlrahmen.webp` | 384 × 384 | Kopieren; Üben | gezeichneter Zählrahmen |
+| `papier` | `src/assets/sims/tabellenkalkulation/karopapier.webp` | 384 × 384 | Selbst schreiben; Üben | gezeichnetes Karopapier |
+| `rotstift` | `src/assets/sims/tabellenkalkulation/rotstift.webp` | 384 × 384 | WENN; Üben | gezeichneter Rotstift |
+| `regenschirm` | `src/assets/sims/tabellenkalkulation/regenschirm.webp` | 384 × 384 | WENN; Üben | gezeichneter Regenschirm |
+| `messbecher` | `src/assets/sims/tabellenkalkulation/messbecher.webp` | 384 × 384 | Datenfluss; Üben | gezeichneter Messbecher |
+| `einkaufswagen` | `src/assets/sims/tabellenkalkulation/einkaufswagen.webp` | 384 × 384 | Datenfluss; Üben | gezeichneter Einkaufswagen |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

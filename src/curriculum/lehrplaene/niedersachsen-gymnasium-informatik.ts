@@ -43,7 +43,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.4",
           title: L("Verwaltung von Daten", "Managing data"),
           summary: L("Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.", "Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis."),
-          simulations: ["sql-abfragen", "datenspuren"],
+          simulations: ["sql-abfragen", "datenspuren", "tabellenkalkulation"],
         },
         {
           code: "S2.1",
