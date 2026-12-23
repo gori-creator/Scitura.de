@@ -1299,7 +1299,21 @@ export const informatik: Subject = {
         ]),
         topic('sprachmodelle', L('Sprachmodelle', 'Language models'), [
           // Nr. 71 in docs/INFORMATIK-PLAN.md
-          planned('sprachmodell', L('Sprachmodell: das nächste Wort', 'Language model: the next word'), [8, 13]),
+          {
+            id: 'sprachmodell',
+            status: 'ready',
+            slug: L('sprachmodell-naechstes-wort', 'language-model-next-word'),
+            title: L('Sprachmodell: das nächste Wort', 'Language model: the next word'),
+            summary: L(
+              'Folgewörter in kleinen Texten zählen, Satz für Satz würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
+              'Count next words in small texts, roll sentences word by word and try the temperature. See why true sentences can turn into false ones. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Sprachmodell', 'n-Gramm', 'Markov-Kette', 'Wahrscheinlichkeit', 'Textgenerierung', 'Temperatur', 'Halluzination', 'künstliche Intelligenz', 'KI', 'Chatbot', 'Token', 'Trainingstext', 'Kontext', 'Verzerrung'],
+              ['language model', 'n-gram', 'Markov chain', 'probability', 'text generation', 'temperature', 'hallucination', 'artificial intelligence', 'AI', 'chatbot', 'token', 'training text', 'context', 'bias'],
+            ),
+          },
         ]),
         topic('knn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [
           // Nr. 69 in docs/INFORMATIK-PLAN.md

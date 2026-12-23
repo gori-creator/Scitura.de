@@ -6,6 +6,12 @@
 
 Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zeitstrahlen, Zustände und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Anstehen und Abwechseln. Elf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/scheduling.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
+## Runde 126 · Informatik: Bilder für `sprachmodell` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r126-<lauf>`.
+
+Wortkarten, Tabellen, Balken und das Glücksrad mit den echten Anteilen zeichnet die Simulation selbst; die Fotos zeigen die Dinge dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/sprachmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
 **Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
@@ -62,6 +68,44 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 **10. Titelbild `scheduling.webp`** – gemeinsamer Stil aus `docs/VORSCHAUBILDER.md`, Motiv:
 
 > A single glowing processor chip with a short queue of differently coloured blank blocks waiting in front of it on a track
+
+| 1 | `gluecksrad.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
+| 2 | `kochbuch.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
+| 3 | `maerchenbuch.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
+| 4 | `wetterkarte.webp` | 512 × 384 | transparent | sprachmodell | mittel | offen |
+| 5 | `magnetbuchstaben.webp` | 512 × 384 | transparent | sprachmodell | mittel | offen |
+| 6 | `handytastatur.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
+| 7 | `wortkarten.webp` | 512 × 384 | transparent | sprachmodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Text erzeugen, Auswahlstrategie, Üben (Zufall) | ca. 150 × 130 / ca. 100 × 90 | Glücksrad mit farbigen Feldern (gezeichnet) |
+| 2 | Zählen (Kochrezept), Üben | ca. 150 × 130 / ca. 100 × 90 | Aufgeschlagenes Kochbuch (gezeichnet) |
+| 3 | Zählen (Märchen), Üben | ca. 150 × 130 / ca. 100 × 90 | Aufgeschlagenes Märchenbuch (gezeichnet) |
+| 4 | Zählen (Wetterbericht), Üben | ca. 150 × 130 / ca. 100 × 90 | Wetterkarte mit Symbolen (gezeichnet) |
+| 5 | Gedächtnis, Üben | ca. 150 × 130 / ca. 100 × 90 | Bunte Magnetbuchstaben auf weißer Kühlschranktür (gezeichnet) |
+| 6 | Auswahlstrategie, Üben | ca. 150 × 130 / ca. 100 × 90 | Smartphone mit Tastatur und drei leeren Vorschlagsfeldern (gezeichnet) |
+| 7 | Zählen, Üben | ca. 150 × 130 / ca. 100 × 90 | Leere Wortkarten in Reihe (gezeichnet) |
+
+### Prompts
+
+1. > A wooden tabletop wheel of fortune with six equal coloured segments and a fixed pointer at the top, plain segments without any marks, seen from the front
+2. > An open cookbook lying flat with blurred unreadable text lines and a small photo of a soup on one page, a wooden spoon beside it, seen from above at a raised angle
+3. > An open old fairy-tale book with a painted picture of a little green dragon on one page and blurred unreadable text on the other, seen from above at a raised angle
+4. > A printed weather map of an invented island with sun and cloud symbols, no place names, no letters, lying at a slight angle
+5. > Colourful plastic letter magnets scattered in no meaningful order on a small white magnetic board, seen from the front
+6. > A generic smartphone showing a keyboard with blank keys and three blank suggestion chips above it, no letters and no logo, seen from the front at a slight angle
+7. > Six blank white index cards with coloured top edges arranged loosely in a row on a table, seen from above at a raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sprachmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `sprachmodell` | a row of blank word cards on a wooden table leading to a small wheel of fortune, a colourful parrot sitting beside them | offen |
 
 ## Runde 125 · Informatik: Bilder für `k-means` · offen (23.12.2026)
 
