@@ -114,6 +114,8 @@ export function inCircle(c: Check, x: number, y: number): boolean {
 function drawCircles(v: View, r: Rect, s: HammingView): void {
   const g = v.g;
   const R = Math.min(r.w / 3.1, (r.h - 12) / 2.95);
+  // Beim ersten Zeichnen kann die Bühne noch zu flach sein
+  if (R < 20) return;
   const cx = r.x + r.w / 2;
   const cy = r.y + Math.max(0, r.h - 12 - 2.9 * R) / 2 + 1.6 * R;
   for (const c of CHECKS) {
