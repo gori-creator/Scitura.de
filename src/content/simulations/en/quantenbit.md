@@ -84,7 +84,7 @@ $0.6^2 = 0.36$ and $(-0.8)^2 = 0.64$, so 36 % for 0 and 64 % for 1. The minus si
 
 </details>
 
-**2.** What do the gates H, Z, H in a row do to $|0\rangle$?
+**2.** What do the gates H, Z, H in a row do to $|0\rangle$? [Load](?mode=gatter&gw=0&gc=HZH&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -108,7 +108,7 @@ No. $ad - bc = 0.707 \cdot 0 - 0.707 \cdot 0 = 0$. Alice’s qubit is certainly 
 
 </details>
 
-**5.** How many amplitudes describe 20 qubits, and how many bits does a measurement give?
+**5.** How many amplitudes describe 20 qubits, and how many bits does a measurement give? [Load](?mode=kann&kt=amp&nq=20&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -116,7 +116,7 @@ $2^{20} = 1{,}048{,}576$ amplitudes, but only 20 bits.
 
 </details>
 
-**6.** Alice and Bob share the entangled state $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$. Alice applies H to her qubit. With which probability does Bob then measure 1?
+**6.** Alice and Bob share the entangled state $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$. Alice applies H to her qubit. With which probability does Bob then measure 1? [Load](?mode=zwei&zs=HCH&zc=1&_hide=1)
 
 <details><summary>Show solution</summary>
 

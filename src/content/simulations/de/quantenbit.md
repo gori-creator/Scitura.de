@@ -84,7 +84,7 @@ $0{,}6^2 = 0{,}36$ und $(-0{,}8)^2 = 0{,}64$, also 36 % für 0 und 64 % für 1. 
 
 </details>
 
-**2.** Was liefern die Gatter H, Z, H nacheinander auf $|0\rangle$?
+**2.** Was liefern die Gatter H, Z, H nacheinander auf $|0\rangle$? [Zum Laden](?mode=gatter&gw=0&gc=HZH&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -108,7 +108,7 @@ Nein. $ad - bc = 0{,}707 \cdot 0 - 0{,}707 \cdot 0 = 0$. Alices Qubit ist sicher
 
 </details>
 
-**5.** Wie viele Amplituden beschreiben 20 Qubits, und wie viele Bits liefert eine Messung?
+**5.** Wie viele Amplituden beschreiben 20 Qubits, und wie viele Bits liefert eine Messung? [Zum Laden](?mode=kann&kt=amp&nq=20&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -116,7 +116,7 @@ $2^{20} = 1\,048\,576$ Amplituden, aber nur 20 Bits.
 
 </details>
 
-**6.** Alice und Bob teilen den verschränkten Zustand $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$. Alice wendet H auf ihr Qubit an. Mit welcher Wahrscheinlichkeit misst Bob danach die 1?
+**6.** Alice und Bob teilen den verschränkten Zustand $\tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)$. Alice wendet H auf ihr Qubit an. Mit welcher Wahrscheinlichkeit misst Bob danach die 1? [Zum Laden](?mode=zwei&zs=HCH&zc=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
