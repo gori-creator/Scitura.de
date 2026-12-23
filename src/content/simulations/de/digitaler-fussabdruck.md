@@ -141,9 +141,9 @@ Frage bei jeder Zahl:
 
 **Quellen:**
 
-- J. Gröger, Öko-Institut (2020): Digitaler CO₂-Fußabdruck, Datensammlung. <https://www.oeko.de/fileadmin/oekodoc/Digitaler-CO2-Fussabdruck.pdf>
-- Umweltbundesamt (2020): Klimawirkung von Videostreaming & Co. <https://www.umweltbundesamt.de/system/files/medien/2546/dokumente/factsheet_klimawirkung_video-streaming.pdf>
-- Umweltbundesamt (2026): Climate Change 16/2026, Strommix 1990–2025. <https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/16_2026_CC.pdf>
+- J. Gröger, Öko-Institut (2020): Digitaler CO₂-Fußabdruck, Datensammlung. [PDF beim Öko-Institut](https://www.oeko.de/fileadmin/oekodoc/Digitaler-CO2-Fussabdruck.pdf)
+- Umweltbundesamt (2020): Klimawirkung von Videostreaming & Co. [PDF beim Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/2546/dokumente/factsheet_klimawirkung_video-streaming.pdf)
+- Umweltbundesamt (2026): Climate Change 16/2026, Strommix 1990–2025. [PDF beim Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/16_2026_CC.pdf)
 
 ### Für Ältere: In Python nachbauen
 

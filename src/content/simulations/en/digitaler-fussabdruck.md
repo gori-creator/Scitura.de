@@ -141,9 +141,9 @@ Ask about every number:
 
 **Sources:**
 
-- J. Gröger, Öko-Institut (2020): Digitaler CO₂-Fußabdruck, Datensammlung (in German). <https://www.oeko.de/fileadmin/oekodoc/Digitaler-CO2-Fussabdruck.pdf>
-- Umweltbundesamt (2020): Klimawirkung von Videostreaming & Co. (in German). <https://www.umweltbundesamt.de/system/files/medien/2546/dokumente/factsheet_klimawirkung_video-streaming.pdf>
-- Umweltbundesamt (2026): Climate Change 16/2026, electricity mix 1990–2025 (in German). <https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/16_2026_CC.pdf>
+- J. Gröger, Öko-Institut (2020): Digitaler CO₂-Fußabdruck, Datensammlung (in German). [PDF at Öko-Institut](https://www.oeko.de/fileadmin/oekodoc/Digitaler-CO2-Fussabdruck.pdf)
+- Umweltbundesamt (2020): Klimawirkung von Videostreaming & Co. (in German). [PDF at Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/2546/dokumente/factsheet_klimawirkung_video-streaming.pdf)
+- Umweltbundesamt (2026): Climate Change 16/2026, electricity mix 1990–2025 (in German). [PDF at Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-03/16_2026_CC.pdf)
 
 ### For older students: build it in Python
 
