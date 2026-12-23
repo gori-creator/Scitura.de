@@ -112,4 +112,3 @@ Smaller steps are not free and not always better; heavy bodies fall faster only 
 - [Free fall](../free-fall/)
 - [Projectile motion](../projectile-motion/)
 - [Direction fields](../../../mathematics/calculus/direction-field-differential-equations/)
-- [Spreadsheets](../../../computer-science/databases/spreadsheets-formulas-cell-references/)

@@ -65,7 +65,7 @@ export function drawChart(v: View, r: Rect, c: ChartSpec): Scale {
   const label = (t: number, log: boolean) => (log ? pow10(Math.round(Math.log10(t))) : v.fmt.num(t, 4));
   const yt = ticks(c.y[0], c.y[1], ly, Math.max(2, Math.round(r.h / 45)));
   const left = Math.max(30, ...yt.map((t) => measure(v, label(t, ly), 11.5) + 10));
-  const plot: Rect = { x: r.x + left, y: r.y + 18, w: r.w - left - 10, h: r.h - 18 - 34 };
+  const plot: Rect = { x: r.x + left, y: r.y + 23, w: r.w - left - 10, h: r.h - 23 - 34 };
   let [x0, x1] = c.x;
   let [y0, y1] = c.y;
   if (c.equal) {
@@ -101,7 +101,7 @@ export function drawChart(v: View, r: Rect, c: ChartSpec): Scale {
   g.lineTo(plot.x + plot.w, plot.y + plot.h);
   g.stroke();
   g.restore();
-  text(v, c.yLabel, r.x + 2, r.y + 11, { size: 12, weight: 600 });
+  text(v, c.yLabel, r.x + 2, r.y + 10, { size: 12, weight: 600 });
   text(v, c.xLabel, plot.x + plot.w, plot.y + plot.h + 31, { size: 12, weight: 600, align: 'right' });
 
   g.save();

@@ -128,4 +128,3 @@ $r = -0{,}2 \cdot 70 = -14$ (in °C je Minute), also $T = 90 - 14 \cdot 5 = 20\,
 - [Schiefer Wurf](../schiefer-wurf/) ohne Luftwiderstand mit Zielübungen
 - [Federpendel](../../schwingungen-und-wellen/federpendel/) mit Periodendauer und Energie
 - [Richtungsfeld](../../../mathematik/analysis/richtungsfeld-differenzialgleichungen/): dieselbe Schrittidee bei Differenzialgleichungen
-- [Tabellenkalkulation](../../../informatik/datenbanken/tabellenkalkulation-formeln-zellbezuege/): Formeln und Zellbezüge
