@@ -64,6 +64,9 @@ describe('html-css: HTML lesen', () => {
     expect(kinds('<titel>A</titel>')).toEqual(['unknown titel']);
     expect(kinds('<em><strong>A</em></strong>')).toEqual(['crossed strong']);
     expect(parse('<h1').problems[0]!.kind).toBe('broken');
+    // Vergessene Blöcke werden dort gemeldet, wo sie beginnen
+    expect(parse('<body>\n<h1>A\n<p>B</p>\n</body>').problems).toEqual([{ kind: 'unclosed', tag: 'h1', line: 1 }]);
+    expect(textOf(parse('<!DOCTYPE html><!-- <p>x</p> --><h1>A</h1>').root)).toBe('A');
   });
   it('kommt mit leerem und sinnlosem Text zurecht', () => {
     for (const s of ['', ' ', '<', '<>', '</>', '</body>', '<<<p>>>', '<p class=>x', '<a href="x', '&<b>', '<html>', '<!-- x -->a', '\n\n<p>', '<img>'.repeat(20)]) {
@@ -107,6 +110,9 @@ describe('html-css: Beispielseiten', () => {
           clean(structMessage(tv(l), { ...d, hidden: false }).text);
         }
     expect(structMessage(de, { ...docView('tier', 'fett', 1, 'de'), hidden: false }).tone).toBe('no');
+    const fault = (id: string) => structMessage(de, { ...docView(id, 'titel', 1, 'de'), hidden: false }).text;
+    expect(fault('tier')).toContain('nächsten Überschrift');
+    expect(fault('rezept')).not.toContain('nächsten Überschrift');
     // Verdeckt darf die Meldung den Fehler nicht nennen
     expect(structMessage(de, { ...docView('tier', 'fett', 1, 'de'), hidden: true })).toEqual({ text: STRINGS.de.sAskFault, tone: 'info' });
   });

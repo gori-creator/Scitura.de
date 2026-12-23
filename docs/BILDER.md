@@ -6028,6 +6028,34 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
 
+### Quantenbits (quantenbit)
+
+Steckbrief: `docs/informatik/steckbriefe/quantenbit.md`. Ablage `src/assets/sims/quantenbit/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 134 Nr. 1–5); Titelbild Runde 134 Nr. 6, bis dahin `thumb.svg`. Pfeile, Balken, Schaltungen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 134.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `muenze` | `src/assets/sims/quantenbit/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Bit und Quantenbit, Irrtümer, Üben | gezeichnete Münze |
+| `zahl` | `src/assets/sims/quantenbit/muenze-zahl.webp` (aus `gesetz-grosse-zahlen/muenze-zahl.webp`) | wie dort | Reserve für Münzvergleiche | Münze mit „1“-Zeichen |
+| `wuerfel` | `src/assets/sims/quantenbit/spielwuerfel.webp` (aus `halteproblem/spielwuerfel.webp`) | wie dort | Messen, Irrtümer, Üben | gezeichneter Würfel |
+| `kompass` | `src/assets/sims/quantenbit/kompass.webp` (aus `magnete/kompass-gehaeuse.webp`) | wie dort | Bit und Quantenbit, Üben | gezeichneter Kompass |
+| `uhr` | `src/assets/sims/quantenbit/wanduhr.webp` (aus `synchronisation/wanduhr.webp`) | wie dort | Bit und Quantenbit (Zeiger) | gezeichnete Uhr |
+| `brille` | `src/assets/sims/quantenbit/sonnenbrille.webp` (aus `polarisation/sonnenbrille.webp`) | wie dort | Messen | gezeichnete Sonnenbrille |
+| `schalter` | `src/assets/sims/quantenbit/lichtschalter.webp` (aus `binaerzahlen/lichtschalter.webp`) | wie dort | Bit und Quantenbit, Üben | gezeichneter Schalter |
+| `kuehlschrank` | `src/assets/sims/quantenbit/kuehlschrank.webp` (aus `logikgatter/kuehlschrank.webp`) | wie dort | Störungen | gezeichneter Kühlschrank |
+| `thermometer` | `src/assets/sims/quantenbit/thermometer.webp` (aus `vorzeichenregeln/thermometer.webp`) | wie dort | Messen, Irrtümer, Üben | gezeichnetes Thermometer |
+| `laptop` | `src/assets/sims/quantenbit/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Was Quantencomputer können, Irrtümer | gezeichneter Laptop |
+| `server` | `src/assets/sims/quantenbit/server.webp` (aus `passwoerter/server.webp`) | wie dort | Was Quantencomputer können, Irrtümer, Üben | zwei gezeichnete Schränke |
+| `lupe` | `src/assets/sims/quantenbit/lupe.webp` (aus `aussagenlogik/lupe.webp`) | wie dort | Suchen, Üben | gezeichnete Lupe |
+| `schloss` | `src/assets/sims/quantenbit/zahlenschloss.webp` (aus `passwoerter/zahlenschloss.webp`) | wie dort | Zwei Qubits, Suchen, Irrtümer | gezeichnetes Zahlenschloss |
+| `brief` | `src/assets/sims/quantenbit/briefumschlag.webp` (aus `phishing/briefumschlag.webp`) | wie dort | Zwei Qubits, Irrtümer, Üben | gezeichneter Umschlag |
+| `labyrinth` | `src/assets/sims/quantenbit/heckenlabyrinth.webp` (aus `halteproblem/heckenlabyrinth.webp`) | wie dort | Suchen, Irrtümer | gezeichnetes Labyrinth |
+| `chip` | `src/assets/sims/quantenbit/chip.webp` (aus `logikgatter/nand-chip.webp`) | wie dort | Was Quantencomputer können, Üben | gezeichneter Baustein |
+| `luft` | `src/assets/sims/quantenbit/muenze-im-flug.webp` | 512 × 384 | Gatter, Irrtümer, Üben | gezeichnete Münze in der Luft |
+| `filter` | `src/assets/sims/quantenbit/polfilter.webp` | 512 × 384 | Gatter, Irrtümer, Üben | zwei gezeichnete Filterscheiben |
+| `kryostat` | `src/assets/sims/quantenbit/kryostat.webp` | 512 × 384 | Störungen, Wofür?, Irrtümer | gezeichnete Kühlstufen |
+| `quantenchip` | `src/assets/sims/quantenbit/quantenchip.webp` | 512 × 384 | Zwei Qubits, Störungen, Üben | gezeichnetes Punktgitter |
+| `wellen` | `src/assets/sims/quantenbit/wasserwellen.webp` | 512 × 384 | Gatter, Irrtümer, Üben | zwei Ringwellen |
+
 ### Lernen als Kurvenanpassung: lineare Regression (lineare-regression)
 
 Steckbrief: `docs/informatik/steckbriefe/lineare-regression.md`. Ablage `src/assets/sims/lineare-regression/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 4 noch nicht geliefert (Runde 132 Nr. 1–4); Titelbild Runde 132 Nr. 5, bis dahin `thumb.svg`. Diagramme, Karten, Tabellen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 132.

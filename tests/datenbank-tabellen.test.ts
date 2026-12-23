@@ -82,6 +82,7 @@ describe('datenbank-tabellen: Suchen', () => {
   it('kennt alle Vergleiche', () => {
     expect(OPS.map((op) => books(c(4, op, '212')).count)).toEqual([2, 6, 4, 2, 2]);
     expect(names(books(c(2, 'eq', 'nachtzug')))).toEqual(['Nachtzug']);
+    expect(names(books(c(2, 'eq', 'Ratselhaus')))).toEqual([]);
     // Bei Texten heißt kleiner: im Alphabet weiter vorn
     expect(names(books(c(2, 'lt', 'Inselwinter')))).toEqual(['Eisvogel', 'Das rote Boot']);
     expect(names(books(c(2, 'has', 'NACHT')))).toEqual(['Nachtzug']);

@@ -377,7 +377,7 @@ export default defineSimulation({
             if (changed.has('fa')) fitValue('fa', 'fw', 'fo');
             if (changed.has('fb')) fitValue('fb', 'fx', 'fp');
           }
-          if (changed.has('sd')) ctx.set({ sa: TABLES[tableId(String(p.sd))].cols.findLastIndex((c) => c.type === 'number') + 1, sb: 0, sz: 1 });
+          if (changed.has('sd')) ctx.set({ sa: TABLES[tableId(String(p.sd))].cols.map((c) => c.type).lastIndexOf('number') + 1, sb: 0, sz: 1 });
           if (changed.has('rb') || changed.has('rt')) ctx.set({ rc: '' });
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
         }

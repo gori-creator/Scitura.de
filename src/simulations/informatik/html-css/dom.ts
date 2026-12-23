@@ -60,6 +60,15 @@ export function tokenize(source: string): Token[] {
     line += s.split('\n').length - 1;
   };
   while (i < source.length) {
+    // Kommentare und <!DOCTYPE …> erscheinen nicht auf der Seite
+    if (source.startsWith('<!', i)) {
+      const mark = source.startsWith('<!--', i) ? '-->' : '>';
+      const at = source.indexOf(mark, i + 2);
+      const stop = at < 0 ? source.length : at + mark.length;
+      count(source.slice(i, stop));
+      i = stop;
+      continue;
+    }
     if (source[i] === '<' && /[a-z/]/i.test(source[i + 1] ?? '')) {
       const end = source.indexOf('>', i);
       const next = source.indexOf('<', i + 1);
@@ -80,7 +89,7 @@ export function tokenize(source: string): Token[] {
       continue;
     }
     let end = i + 1;
-    while (end < source.length && !(source[end] === '<' && /[a-z/]/i.test(source[end + 1] ?? ''))) end++;
+    while (end < source.length && !(source[end] === '<' && /[a-z/!]/i.test(source[end + 1] ?? ''))) end++;
     const raw = source.slice(i, end);
     // Mehrere Leerzeichen und Zeilenumbrüche zählen wie ein Leerzeichen
     const lead = raw.length - raw.trimStart().length;
@@ -197,7 +206,7 @@ export function parse(source: string): Dom {
     if (stack[at]!.tag !== t.tag) report('crossed', stack[at]!.tag, t.line);
     const gone = closeTo(at, t.line);
     // Was dazwischen noch offen war, ist falsch verschachtelt oder vergessen
-    for (const e of gone.slice(1)) if (!e.added && e.tag !== 'p' && e.tag !== 'li') report('crossed', e.tag, t.line);
+    for (const e of gone.slice(1)) if (!e.added && e.tag !== 'p' && e.tag !== 'li') report(isInline(e.tag) ? 'crossed' : 'unclosed', e.tag, isInline(e.tag) ? t.line : e.line);
   }
   root.endLine = Math.max(root.endLine, last);
   for (const e of stack.slice(1)) {
