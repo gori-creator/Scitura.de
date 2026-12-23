@@ -181,9 +181,6 @@ describe('Länder-Lehrpläne', () => {
    * sie nach Wahl des Bundeslands bei keinem Jahrgang.
    */
   const NOT_IN_CURRICULUM: Record<string, Record<string, string>> = {
-    'hamburg-gymnasium-physik': {
-      waermekraftmaschine: 'Wärmekraftmaschinen, Wärmepumpen und Entropie werden in den erfassten Lernbereichen nicht genannt.',
-    },
     'thueringen-gymnasium-chemie': {
       radioaktivitaet: 'Radioaktivität kommt in den erfassten Lernbereichen nicht vor.',
       arzneimittel: 'Arzneimittel kommen in den erfassten Lernbereichen nicht vor.',
@@ -457,6 +454,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'hamburg-gymnasium-physik': {
+      waermekraftmaschine: 'Wärmekraftmaschinen, Wärmepumpen und Entropie werden in den erfassten Lernbereichen nicht genannt.',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
       magnete: 'Dauermagnete erst im Zusammenhang mit Elektromagnetismus (Jahrgang 9/10); die Simulation ist für Klasse 5–7 gedacht.',
