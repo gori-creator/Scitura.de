@@ -68,7 +68,7 @@ export function drawWelle(v: View, r: Rect, s: WelleState): void {
       !fits(k) ? v.tr('wNo') : s.hidden ? '?' : energyText(v, scaled(row.energy, scale), scale),
     ];
   });
-  table(v, a.x, y, a.w, [v.tr(v.compact ? 'wColKShort' : 'wColK'), 'λ = 2L/k', `p / 10${sup(exp)}`, v.tr('wColE')], rows.slice(0, 5), {
+  table(v, a.x, y, a.w, [v.tr(v.compact ? 'wColKShort' : 'wColK'), 'λ = 2L/k', `p in 10${sup(exp)} ${v.compact ? 'N·s' : 'kg·m/s'}`, v.tr('wColE')], rows.slice(0, 5), {
     widths: [0.8, 1.1, 0.9, 1.2],
     mark: ks.indexOf(s.k),
   });
