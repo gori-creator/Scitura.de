@@ -1051,6 +1051,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'mach-zehnder',
+              status: 'ready',
+              slug: L('mach-zehnder-interferometer', 'mach-zehnder-interferometer'),
+              title: L('Mach-Zehnder-Interferometer mit einzelnen Photonen', 'Mach-Zehnder interferometer with single photons'),
+              summary: L(
+                'Ein Strahlteiler eröffnet zwei Wege, ein zweiter führt sie zusammen. Auch einzelne Photonen ergeben dann Interferenz – bis man den Weg herausfinden könnte. Mit Radierer, verzögerter Wahl und Anwendungen.',
+                'A beam splitter opens two paths, a second one recombines them. Even single photons then show interference – until the path could be found out. With eraser, delayed choice and applications.',
+              ),
+              grades: [12, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Mach-Zehnder-Interferometer', 'Interferometer', 'Strahlteiler', 'einzelne Photonen', 'Einzelphotonen', 'Antikoinzidenz', 'Interferenz', 'Phasenverschiebung', 'Gangunterschied', 'Welcher-Weg-Information', 'Komplementarität', 'Superposition', 'Quantenradierer', 'verzögerte Wahl', 'Delayed Choice', 'Polarisation', 'Quantenobjekt', 'Wahrscheinlichkeit', 'wechselwirkungsfreie Messung', 'Zeiger', 'Gaszelle', 'Brechzahl', 'Lichtmodulator'],
+                ['Mach-Zehnder interferometer', 'interferometer', 'beam splitter', 'single photons', 'anticoincidence', 'interference', 'phase shift', 'path difference', 'which-path information', 'complementarity', 'superposition', 'quantum eraser', 'delayed choice', 'polarisation', 'quantum object', 'probability', 'interaction-free measurement', 'phasor', 'gas cell', 'refractive index', 'light modulator'],
+              ),
+            },
+            {
               id: 'potentialtopf',
               status: 'ready',
               slug: L('potentialtopf', 'particle-in-a-box'),

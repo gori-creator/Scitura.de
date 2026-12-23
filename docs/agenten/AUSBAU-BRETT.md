@@ -38,7 +38,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `kleine-schritte` | Methode der kleinen Schritte | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/kleine-schritte` |
 | `strahlenschutz` | Strahlenschutz | Physik | 8–13 | fertig (Informatik-Niveau) | `ausbau/strahlenschutz` |
 | `drehimpuls` | Drehimpuls und Trägheitsmoment | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/drehimpuls` |
-| `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | läuft (Sitzung A) | `ausbau/mach-zehnder` |
+| `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | fertig (Informatik-Niveau) | `ausbau/mach-zehnder` |
 | `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/doppelpendel` |
 | `roentgen` | Röntgenstrahlung | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/roentgen` |
 | `minkowski` | Minkowski-Diagramm | Physik | 11–13 | offen |  |

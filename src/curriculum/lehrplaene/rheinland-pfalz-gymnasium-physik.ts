@@ -677,7 +677,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.9',
         title: L('Quantenobjekte II', 'Quantum objects II'),
         summary: L('Deutungen der Quantentheorie und experimentelle Belege wie Elektronenbeugung und Hallwachs-Effekt.', 'Interpretations of quantum theory and experimental evidence such as electron diffraction and the Hallwachs effect.'),
-        simulations: ['elektronenbeugung', 'photoeffekt'],
+        simulations: ['elektronenbeugung', 'photoeffekt', 'mach-zehnder'],
       },
       {
         code: 'LF-W.10',

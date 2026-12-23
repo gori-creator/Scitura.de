@@ -414,6 +414,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.',
                 'Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube.',
               ),
+              simulations: ['mach-zehnder'],
             },
             {
               code: '4.2',
@@ -548,7 +549,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.',
                 'Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube.',
               ),
-              simulations: ['photoeffekt', 'elektronenbeugung'],
+              simulations: ['photoeffekt', 'elektronenbeugung', 'mach-zehnder'],
             },
             {
               code: '4.2',
