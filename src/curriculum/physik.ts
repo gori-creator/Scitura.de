@@ -559,6 +559,22 @@ export const physik: Subject = {
                 ['capacitor', 'capacitance', 'charging', 'discharging', 'RC circuit', 'time constant', 'half-life', 'exponential function', 'tangent', 'charging current', 'energy in a capacitor', 'resistor'],
               ),
             },
+            {
+              id: 'wechselstrom',
+              status: 'ready',
+              slug: L('wechselstromkreise-zeigerdiagramm', 'ac-circuits-phasors'),
+              title: L('Wechselstrom und Zeigerdiagramm', 'Alternating current and phasors'),
+              summary: L(
+                'Eine Schleife dreht sich im Magnetfeld, die Steckdose erreicht 325 V und eine Spule bremst den Strom: Zeiger, Leistung, Trafo und Stromnetz zum Ausprobieren.',
+                'A loop turns in a magnetic field, a socket peaks at 325 V and a coil holds back the current: explore phasors, power, transformers and the grid.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Wechselstrom', 'Wechselspannung', 'Generator', 'Effektivwert', 'Scheitelwert', 'Zeigerdiagramm', 'induktiver Widerstand', 'kapazitiver Widerstand', 'Blindwiderstand', 'Scheinwiderstand', 'Impedanz', 'Phasenverschiebung', 'Wirkleistung', 'Blindleistung', 'Scheinleistung', 'cos phi', 'Leistungsfaktor', 'Blindstromkompensation', 'Reihenschwingkreis', 'Parallelschwingkreis', 'Resonanzfrequenz', 'RLC', 'Transformator', 'Hochspannung', 'Leitungsverluste', 'Stromnetz'],
+                ['alternating current', 'AC voltage', 'generator', 'rms value', 'peak value', 'phasor diagram', 'inductive reactance', 'capacitive reactance', 'reactance', 'impedance', 'phase shift', 'real power', 'reactive power', 'apparent power', 'power factor', 'power factor correction', 'series RLC circuit', 'parallel RLC circuit', 'resonance frequency', 'RLC', 'transformer', 'high voltage', 'line losses', 'power grid'],
+              ),
+            },
           ],
         },
         {

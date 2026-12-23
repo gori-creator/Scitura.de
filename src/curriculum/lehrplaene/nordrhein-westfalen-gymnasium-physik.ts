@@ -555,7 +555,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Magnetischer Fluss, elektromagnetische Induktion und Induktionsgesetz, Wechselspannung, Auf- und Entladung des Kondensators.',
           'Magnetic flux, electromagnetic induction and the law of induction, alternating voltage, charging and discharging a capacitor.',
         ),
-        simulations: ['induktion', 'kondensator'],
+        simulations: ['induktion', 'kondensator', 'wechselstrom'],
       },
       {
         code: 'GK-3.2',
@@ -638,7 +638,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Magnetischer Fluss, Induktionsgesetz, Lenz’sche Regel, Selbstinduktion und Induktivität.',
           'Magnetic flux, the law of induction, Lenz’s law, self-induction and inductance.',
         ),
-        simulations: ['induktion'],
+        simulations: ['induktion', 'wechselstrom'],
       },
     ],
   },

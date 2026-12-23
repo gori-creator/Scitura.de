@@ -5954,6 +5954,65 @@ Steckbrief: `docs/informatik/steckbriefe/suchmaschine.md`. Ablage `src/assets/si
 | `megafon` | `src/assets/sims/suchmaschine/megafon.webp` | 384 × 384 | Üben | gezeichnetes Megafon |
 | `spinnennetz` | `src/assets/sims/suchmaschine/spinnennetz.webp` | 384 × 384 | Üben | gezeichnetes Spinnennetz |
 
+### Wechselstrom und Zeigerdiagramm (wechselstrom)
+
+Dreiundzwanzig Fotos sind aus anderen Simulationen übernommen, zwölf sind offen (Runde 137 in `docs/BILDER-WUNSCHLISTE.md`). Jedes Bild hat eine gezeichnete Ersatzgrafik in `tiles.ts`.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `fahrrad` | `src/assets/sims/wechselstrom/fahrrad.webp` (aus `leistung/fahrrad.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `generator` | `src/assets/sims/wechselstrom/generator.webp` (aus `kernspaltung/generator.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `turbine` | `src/assets/sims/wechselstrom/dampfturbine.webp` (aus `kernspaltung/dampfturbine.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `windrad` | `src/assets/sims/wechselstrom/windrad.webp` (aus `energieversorgung/windrad.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `wasserkocher` | `src/assets/sims/wechselstrom/wasserkocher.webp` (aus `leistung/wasserkocher.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `foehn` | `src/assets/sims/wechselstrom/foehn.webp` (aus `stromwirkungen/foehn.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `toaster` | `src/assets/sims/wechselstrom/toaster.webp` (aus `stromwirkungen/toaster.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `gluehlampe` | `src/assets/sims/wechselstrom/gluehlampe.webp` (aus `leistung/gluehlampe.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `heizluefter` | `src/assets/sims/wechselstrom/heizluefter.webp` (aus `stromwirkungen/heizluefter.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `ladegeraet` | `src/assets/sims/wechselstrom/ladegeraet.webp` (aus `stromwirkungen/ladegeraet.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `steckdose` | `src/assets/sims/wechselstrom/steckdosenleiste.webp` (aus `stromwirkungen/steckdosenleiste.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `waschmaschine` | `src/assets/sims/wechselstrom/waschmaschine.webp` (aus `stromwirkungen/waschmaschine.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `mast` | `src/assets/sims/wechselstrom/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `kraftwerk` | `src/assets/sims/wechselstrom/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `spule` | `src/assets/sims/wechselstrom/spule.webp` (aus `induktion/spule.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `kondensator` | `src/assets/sims/wechselstrom/kondensator.webp` (aus `kondensator/kondensator.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `widerstand` | `src/assets/sims/wechselstrom/widerstand.webp` (aus `kondensator/widerstand.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `oszi` | `src/assets/sims/wechselstrom/oszilloskop.webp` (aus `teilchen-felder/oszilloskop.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `radio` | `src/assets/sims/wechselstrom/radio.webp` (aus `schwingkreis/radio.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `motor` | `src/assets/sims/wechselstrom/elektromotor.webp` (aus `magnetfeld-spule/elektromotor.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/wechselstrom/lautsprecher.webp` (aus `computer-aufbau/lautsprecher.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `kuehlschrank` | `src/assets/sims/wechselstrom/kuehlschrank.webp` (aus `sprachmodell/kuehlschrank.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/wechselstrom/laptop.webp` (aus `computer-aufbau/laptop.webp`, Prompt dort) | wie Vorlage | Kacheln | gezeichnetes Motiv |
+| `dynamo` | `src/assets/sims/wechselstrom/fahrraddynamo.webp` | 512 × 384 | Spannung erzeugen; Üben | gezeichneter Dynamo am Rad |
+| `kurbel` | `src/assets/sims/wechselstrom/kurbelgenerator.webp` | 512 × 384 | Spannung erzeugen | gezeichnetes Gehäuse mit Kurbel |
+| `umspannwerk` | `src/assets/sims/wechselstrom/umspannwerk.webp` | 512 × 384 | Trafo; Leitung; Üben | zwei gezeichnete Trafoblöcke mit Isolatoren |
+| `trafo` | `src/assets/sims/wechselstrom/netztrafo.webp` | 512 × 384 | Trafo; Üben | gezeichneter Eisenkern mit zwei Wicklungen |
+| `ortsnetz` | `src/assets/sims/wechselstrom/trafostation.webp` | 512 × 384 | Trafo; Leitung; Üben | gezeichnetes Häuschen mit zwei Türen |
+| `induktionsherd` | `src/assets/sims/wechselstrom/induktionsherd.webp` | 512 × 384 | Spule | gezeichnetes Kochfeld mit zwei Zonen |
+| `zaehler` | `src/assets/sims/wechselstrom/stromzaehler.webp` | 512 × 384 | Effektivwert; Üben | gezeichneter Zähler |
+| `messstecker` | `src/assets/sims/wechselstrom/energiemessgeraet.webp` | 512 × 384 | Effektivwert; Üben | gezeichnetes Steckermessgerät |
+| `anlaufkondensator` | `src/assets/sims/wechselstrom/motorkondensator.webp` | 512 × 384 | Kondensator; Leistung | gezeichneter Zylinder mit zwei Anschlüssen |
+| `weiche` | `src/assets/sims/wechselstrom/frequenzweiche.webp` | 512 × 384 | R, C, L; Zeigerdiagramm; Üben | gezeichnete Platine |
+| `wasserturbine` | `src/assets/sims/wechselstrom/wasserturbine.webp` | 512 × 384 | Spannung erzeugen | gezeichnetes Schaufelrad |
+| `zange` | `src/assets/sims/wechselstrom/stromzange.webp` | 512 × 384 | Elektronen | gezeichnete Stromzange |
+
+#### Prompts der offenen Bilder
+
+An jeden Prompt anhängen: „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“.
+
+- `fahrraddynamo.webp`: A classic bottle bicycle dynamo mounted on a bicycle fork, its small roller touching the side of the tyre, seen at a slight angle
+- `kurbelgenerator.webp`: A hand-crank generator for school physics with a crank handle, a gear housing and two connected banana leads ending in a small lamp
+- `umspannwerk.webp`: An electrical substation with two large grey power transformers with cooling fins and tall ceramic insulators, seen at a slight angle
+- `netztrafo.webp`: A small mains transformer with a laminated iron core and two copper coil windings on a plain mounting bracket
+- `trafostation.webp`: A small compact neighbourhood transformer substation building with two metal doors and a ventilation grille, no signs
+- `induktionsherd.webp`: A black glass induction cooktop with two round cooking zones marked by thin circles, seen at a slight angle from above
+- `stromzaehler.webp`: A modern electronic household electricity meter with a small blank display and a sealed grey casing
+- `energiemessgeraet.webp`: A plug-in energy meter socket adapter with a blank grey display and two buttons
+- `motorkondensator.webp`: A cylindrical grey metal motor run capacitor with two copper spade terminals on top
+- `frequenzweiche.webp`: A loudspeaker crossover circuit board with a large copper coil, a blue capacitor and a resistor on a green board
+- `wasserturbine.webp`: A stainless steel Francis water turbine runner with curved blades, standing on a plain base
+- `stromzange.webp`: A digital clamp meter with a blank display, its jaws closed around a single insulated cable
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

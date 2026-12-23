@@ -1,5 +1,68 @@
 # Bilder-Wunschliste
 
+## Runde 137 · Physik: Bilder für `wechselstrom` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r137-<lauf>`.
+
+Zeiger, Kurven, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/wechselstrom.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fahrraddynamo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 2 | `kurbelgenerator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 3 | `umspannwerk.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 4 | `netztrafo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 5 | `trafostation.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 6 | `induktionsherd.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 7 | `stromzaehler.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 8 | `energiemessgeraet.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 9 | `motorkondensator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 10 | `frequenzweiche.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 11 | `wasserturbine.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 12 | `stromzange.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Spannung erzeugen; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Dynamo am Rad |
+| 2 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Gehäuse mit Kurbel |
+| 3 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | zwei gezeichnete Trafoblöcke mit Isolatoren |
+| 4 | Trafo; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Eisenkern mit zwei Wicklungen |
+| 5 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Häuschen mit zwei Türen |
+| 6 | Spule | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Kochfeld mit zwei Zonen |
+| 7 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zähler |
+| 8 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Steckermessgerät |
+| 9 | Kondensator; Leistung | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zylinder mit zwei Anschlüssen |
+| 10 | R, C, L; Zeigerdiagramm; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Platine |
+| 11 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Schaufelrad |
+| 12 | Elektronen | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Stromzange |
+
+### Prompts
+
+1. > A classic bottle bicycle dynamo mounted on a bicycle fork, its small roller touching the side of the tyre, seen at a slight angle
+2. > A hand-crank generator for school physics with a crank handle, a gear housing and two connected banana leads ending in a small lamp
+3. > An electrical substation with two large grey power transformers with cooling fins and tall ceramic insulators, seen at a slight angle
+4. > A small mains transformer with a laminated iron core and two copper coil windings on a plain mounting bracket
+5. > A small compact neighbourhood transformer substation building with two metal doors and a ventilation grille, no signs
+6. > A black glass induction cooktop with two round cooking zones marked by thin circles, seen at a slight angle from above
+7. > A modern electronic household electricity meter with a small blank display and a sealed grey casing
+8. > A plug-in energy meter socket adapter with a blank grey display and two buttons
+9. > A cylindrical grey metal motor run capacitor with two copper spade terminals on top
+10. > A loudspeaker crossover circuit board with a large copper coil, a blue capacitor and a resistor on a green board
+11. > A stainless steel Francis water turbine runner with curved blades, standing on a plain base
+12. > A digital clamp meter with a blank display, its jaws closed around a single insulated cable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstrom.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `wechselstrom` | a simple wire loop rotating between two magnet poles, connected to a glowing lamp, with a smooth sine-shaped curve of light blue rising beside it | offen |
+
 ## Runde 69 · Informatik: Bilder für `suchmaschine` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–68 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r69-<lauf>`.
