@@ -45,6 +45,116 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/phishing.we
 |---|---|---|---|
 | 7 | `phishing` | a metal fishing hook hanging over a sealed blank envelope on a wooden desk, a small shield and a closed padlock beside it, no writing, seen from above at an angle | offen |
 
+## Runde 122 · Informatik: Bilder für `datenspuren` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r122-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tabellen, Namen, Zahlen und Kennnummern zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbezüge. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `garderobenmarke.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 2 | `fahrkarte.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 3 | `fitnessuhr.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 4 | `aktenschrank.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+| 5 | `aktenvernichter.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+| 6 | `fussspuren.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 7 | `kinokarten.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+
+### Prompts
+
+1. `garderobenmarke.webp`: a round brass cloakroom token with a small hole and a short loop of red string, plain surface
+2. `fahrkarte.webp`: a blank contactless travel card in blue with a simple chip symbol, slightly tilted
+3. `fitnessuhr.webp`: a fitness wristband watch with a dark screen showing a simple green pulse line
+4. `aktenschrank.webp`: a small grey metal filing cabinet with three drawers, one drawer slightly open with folders
+5. `aktenvernichter.webp`: a paper shredder with a sheet of paper going in and paper strips below
+6. `fussspuren.webp`: four bare footprints in light sand leading diagonally, soft shadows
+7. `kinokarten.webp`: two blank red cinema tickets with perforated stubs
+8. Titelbild (`datenspuren.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a smartphone, a fitness wristband, a shopping receipt and a magnifying glass lying together, footprints in a soft trail behind them“
+
+## Runde 120 · Informatik: Bilder für `passwoerter` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–117 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r120-<lauf>`.
+
+Zahlen, Zahlenräder, Zeitstrahl, Tabellen und Abläufe zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Zwölf weitere Fotos sind schon da und aus anderen Simulationen übernommen (Zahlenschloss, Stoppuhr, Server, Laptop, Zettel, Wörterbuch, Würfel, Schlüsselbund, Haustür, Smartphone, Tastenschloss, Chipkarte). Steckbrief: `docs/informatik/steckbriefe/passwoerter.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fahrradschloss.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 2 | `tresor.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 3 | `monitor-zettel.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 4 | `hausschluessel.webp` | 512 × 384 | transparent | passwoerter | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Anzahl Möglichkeiten (Kachel unten); Üben | ca. 150 × 110 / ca. 110 × 90 | Spiralschloss mit Zahlenringen |
+| 2 | Anzahl Möglichkeiten; Passwortmanager; Üben | ca. 110 × 75 / ca. 110 × 90 | Tresor mit Drehrad |
+| 3 | Wörterbuchangriff; Merksatz; Üben („Notizzettel am Bildschirm“) | ca. 150 × 110 / ca. 110 × 90 | Bildschirm mit gelbem Zettel |
+| 4 | Wiederverwenden („Hausschlüssel für alle Türen“); Üben | ca. 150 × 110 / ca. 110 × 90 | einzelner Schlüssel |
+
+### Prompts
+
+1. > A coiled steel cable bicycle lock with a black combination cylinder with four number rings without any digits, lying flat, seen from slightly above
+2. > A small closed grey steel safe with a round dial without digits and a handle, front view at a slight angle
+3. > A plain modern computer monitor with a dark blank screen and one blank yellow sticky note stuck to the lower corner of its frame, front view
+4. > A single ordinary brass house key lying flat on its own, no key ring
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `passwoerter` | a brass combination padlock with four blank number wheels closing a small wooden chest on a desk, next to it a smartphone with a dark screen and a key ring, no writing, seen from above at an angle | offen |
+
+## Runde 119 · Informatik: Bilder für `hashwert-signatur` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r119-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Texte, Hashwerte, Bit, Zertifikate und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. 9 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/hashwert-signatur.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mixer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 2 | `fleischwolf.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 3 | `fingerabdruck.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 4 | `fuellfederhalter.webp` | 512 × 384 | transparent | hashwert-signatur | mittel | offen |
+| 5 | `urkunde.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 6 | `salzstreuer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Hashwert: Vergleich und Rückwärts; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Standmixer |
+| 2 | Hashwert: Rechenweg; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Fleischwolf |
+| 3 | Hashwert: Vergleich; Üben | ca. 230 × 220 / ca. 170 × 150 | Ringe eines Fingerabdrucks |
+| 4 | Üben | ca. 230 × 220 / ca. 170 × 150 | Füller mit Schriftzug |
+| 5 | Zertifikat; Üben | ca. 230 × 220 / ca. 170 × 150 | Blatt mit Zeilen und Siegel |
+| 6 | Passwörter mit Salt; Üben | ca. 230 × 220 / ca. 170 × 150 | Salzstreuer mit Körnern |
+
+### Prompts
+
+1. `mixer.webp`: „A kitchen stand blender with a clear glass jug containing a swirl of mixed fruit puree, seen from the front at a slight angle“
+2. `fleischwolf.webp`: „A traditional hand crank meat grinder made of cast metal, clamped base, seen from the side at a slight angle, a few thin strands coming out of the front“
+3. `fingerabdruck.webp`: „A single large blue ink fingerprint on a small white card, seen from above, clearly visible ridges“
+4. `fuellfederhalter.webp`: „A dark blue fountain pen with a golden nib lying diagonally next to a short flowing ink stroke“
+5. `urkunde.webp`: „A cream coloured certificate sheet with a red wax seal and a ribbon, blank decorative lines instead of writing, seen from above at a slight angle“
+6. `salzstreuer.webp`: „A glass salt shaker with a metal lid, a few salt grains scattered beside it, seen from the front“
+7. Titelbild (`hashwert-signatur.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a large fingerprint next to a sealed envelope with a red wax seal and a small brass padlock“
+
 ## Runde 118 · Informatik: Bilder für `rsa` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r118-<lauf>`.
@@ -651,7 +761,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r111-<lauf>`.
 
-Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Schichten, Köpfe, Zeitdiagramm und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Zwölf weitere Fotos sind schon da und aus `internet-weg`, `routing` und `kellerautomat` übernommen. Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Schichten, Köpfe, Zeitdiagramm und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Dreizehn weitere Fotos sind schon da und aus `internet-weg`, `routing` und `kellerautomat` übernommen. Steckbrief: `docs/informatik/steckbriefe/schichtenmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 

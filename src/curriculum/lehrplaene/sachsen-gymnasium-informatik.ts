@@ -59,7 +59,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("Lernbereich 2: Vernetzte Systeme (10 Ustd.)", "Learning area 2: networked systems (10 lessons)"),
           summary: L("Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen.", "Search strategies, communication and collaboration services, data protection, password security, addresses in networks, assessing information."),
-          simulations: ["netzwerk-adressen"],
+          simulations: ["netzwerk-adressen", "datenspuren", "passwoerter"],
         },
         {
           code: "8.3",
@@ -94,7 +94,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("Lernbereich 3: Netzwerke (8 Ustd.)", "Learning area 3: networks (8 lessons)"),
           summary: L("PAN, LAN, WAN, Netzwerkkomponenten, Peer-to-Peer und Client-Server, Datenpakete, TCP/IP, Adressierung mit DNS und Routing, symmetrische und asymmetrische Verschlüsselung, Zwei-Faktor-Authentifizierung.", "PAN, LAN, WAN, network components, peer-to-peer and client-server, data packets, TCP/IP, addressing with DNS and routing, symmetric and asymmetric encryption, two-factor authentication."),
-          simulations: ["asymmetrische-verschluesselung", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["asymmetrische-verschluesselung", "routing", "netzwerk-adressen", "schichtenmodell", "passwoerter"],
         },
         {
           code: "9.W",
@@ -162,7 +162,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK4",
           title: L("Grundkurs LB 4: Informationssicherheit (10 Ustd.)", "Basic course LA 4: information security (10 lessons)"),
           summary: L("Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen.", "Data security, backup and data protection, basic principles of cryptographic methods, key pairs, one-way and trapdoor functions, digital signatures."),
-          simulations: ["asymmetrische-verschluesselung", "phishing"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur"],
         },
         {
           code: "GK5",
@@ -238,7 +238,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK9",
           title: L("Leistungskurs LB 9: Datenmanagement (35 Ustd.)", "Advanced course LA 9: data management (35 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).", "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "datenspuren"],
         },
         {
           code: "LK10",

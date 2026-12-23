@@ -54,7 +54,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.2",
           title: L("Chancen und Risiken digitaler Kommunikation (ca. 5 Std.)", "Opportunities and risks of digital communication (approx. 5 h)"),
           summary: L("Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen.", "Evaluating digital communication, protecting personality rights."),
-          simulations: ["phishing"],
+          simulations: ["phishing", "datenspuren"],
         },
         {
           code: "NT7 2.3",
@@ -96,6 +96,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf9 4",
           title: L("Datenschutz (ca. 6 Std.)", "Data protection (approx. 6 h)"),
           summary: L("Datenschutzgesetze (Verbotsprinzip mit Erlaubnisvorbehalt, Rechte von Betroffenen), verantwortungsvolle Internetnutzung, Chancen und Risiken von Data-Mining.", "Data protection laws (prohibition with permit reservation, rights of data subjects), responsible internet use, opportunities and risks of data mining."),
+          simulations: ["datenspuren"],
         },
       ],
     },
@@ -108,7 +109,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf10 1",
           title: L("Datenmodellierung und relationale Datenbanksysteme (ca. 17 Std.)", "Data modelling and relational database systems (approx. 17 h)"),
           summary: L("Datenbestände mit Klassen, Beziehungen und Kardinalitäten modellieren, relationales Modell, SQL-Abfragen, Redundanz und Anomalien, Chancen und Risiken verknüpfter Datenbestände.", "Modelling data collections with classes, relations and cardinalities, relational model, SQL queries, redundancy and anomalies, opportunities and risks of linked data collections."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "datenspuren"],
         },
         {
           code: "Inf10 2",
@@ -145,7 +146,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 2",
           title: L("Codierung und Verschlüsselung (ca. 11 Std.)", "Coding and encryption (approx. 11 h)"),
           summary: L("Codierung von Information (Strichcode, QR-Code, RGB), Binär- und Hexadezimalsystem, symmetrische (Caesar, Vigenère) und asymmetrische Verschlüsselung, Brute-Force-Angriffe, digitale Signatur und Zertifikate.", "Coding of information (barcode, QR code, RGB), binary and hexadecimal systems, symmetric (Caesar, Vigenère) and asymmetric encryption, brute-force attacks, digital signature and certificates."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "pruefziffern"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "hashwert-signatur", "pruefziffern"],
         },
         {
           code: "Inf11 3",
@@ -205,7 +206,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 6",
           title: L("Informationssicherheit (ca. 6 Std.)", "Information security (approx. 6 h)"),
           summary: L("Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen.", "Analysing computer systems, threats and attack scenarios, protective measures, different perspectives on security questions."),
-          simulations: ["phishing"],
+          simulations: ["phishing", "passwoerter"],
         },
         {
           code: "Inf12 7",
@@ -236,7 +237,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 3",
           title: L("Grenzen der Berechenbarkeit (grundlegend) bzw. Algorithmen, Komplexität und Berechenbarkeit (erhöht) (ca. 13 Std.)", "Limits of computability (basic) and algorithms, complexity and computability (advanced) (approx. 13 h)"),
           summary: L("Laufzeitaufwand durch Messen und Zählen, Sicherheitsrelevanz (Passwort-Brute-Force), Halteproblem; erhöht (ca. 32 Std.) zusätzlich Turing-Berechenbarkeit, Landau-Notation, Entwurfsstrategien, Komplexitätsklassen P und NP.", "Runtime cost by measuring and counting, security relevance (password brute force), halting problem; advanced level (about 32 h) additionally Turing computability, Landau notation, design strategies, complexity classes P and NP."),
-          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender"],
+          simulations: ["merge-sort", "quicksort", "laufzeit", "turingmaschine", "halteproblem", "handlungsreisender", "passwoerter"],
         },
         {
           code: "Inf13 4",

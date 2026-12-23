@@ -158,6 +158,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
           code: "K4",
           title: L("Kurs 4: Aktuelle Entwicklungen der Informatik im gesellschaftlichen Kontext", "Course 4: current developments in computing in a social context"),
           summary: L("Chancen, Risiken und Grenzen von Informatiksystemen an aktuellen Beispielen wie Smart Home, Big Data, virtuelle Welten.", "Opportunities, risks and limits of computer systems with current examples such as smart home, big data, virtual worlds."),
+          simulations: ["datenspuren"],
         },
       ],
     },

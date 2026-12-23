@@ -54,7 +54,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.2",
           title: L("In der vernetzten Welt kommunizieren (ca. 8 Std.)", "Communicating in the networked world (approx. 8 h)"),
           summary: L("E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten.", "E-mail, authenticity of messages, two-layer model of the internet, client-server structure and protocols, handling personal data."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "datenspuren"],
         },
         {
           code: "6.3",
@@ -78,7 +78,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Sicher kommunizieren (ca. 8 Std.)", "Communicating securely (approx. 8 h)"),
           summary: L("Klassische symmetrische Verschlüsselung (Klartext, Geheimtext, Schlüssel), verschlüsselte Kommunikation, sichere Kennwörter.", "Classical symmetric encryption (plaintext, ciphertext, key), encrypted communication, secure passwords."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "passwoerter"],
         },
         {
           code: "7.3",
@@ -249,7 +249,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.2",
               title: L("Sichere Kommunikation", "Secure communication"),
               summary: L("Sicherheitsziele, Prinzip von Kerckhoffs, asymmetrische Verschlüsselung, Einwegfunktionen, Zertifikate und Signaturen.", "Security goals, Kerckhoffs’s principle, asymmetric encryption, one-way functions, certificates and signatures."),
-              simulations: ["asymmetrische-verschluesselung", "one-time-pad"],
+              simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "one-time-pad"],
             },
           ],
         },
