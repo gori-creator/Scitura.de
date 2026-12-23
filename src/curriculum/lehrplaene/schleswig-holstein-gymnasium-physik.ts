@@ -53,7 +53,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Potenzielle, kinetische, elektrische und thermische Energie berechnen, Energieerhaltung, Wirkungsgrad und Leistung.',
           'Calculating potential, kinetic, electrical and thermal energy, conservation of energy, efficiency and power.',
         ),
-        simulations: ['energieerhaltung', 'energieversorgung'],
+        simulations: ['energieerhaltung', 'energieversorgung', 'waermekraftmaschine'],
       },
       {
         code: '1.3',
@@ -148,6 +148,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
         code: '3.5',
         title: L('Klimaphysik (Block II)', 'Climate physics (block II)'),
         summary: L('Strahlungshaushalt der Erde, Albedo, natürlicher und anthropogener Treibhauseffekt und Rückkopplungen.', 'The Earth’s radiation budget, albedo, the natural and anthropogenic greenhouse effect and feedbacks.'),
+        simulations: ['treibhauseffekt'],
       },
     ],
   },
@@ -243,7 +244,7 @@ const FELDER: CurriculumUnit = {
         'Magnetischer Fluss und Induktionsgesetz, Induktivität und Selbstinduktion, Ein- und Ausschaltvorgänge, technische Anwendungen und Schwingkreise.',
         'Magnetic flux and the law of induction, inductance and self-induction, switching on and off, technical applications and LC circuits.',
       ),
-      simulations: ['induktion'],
+      simulations: ['induktion', 'wechselstrom'],
     },
   ],
 };
@@ -301,7 +302,7 @@ const QUANTEN: CurriculumUnit = {
       code: 'Q.2',
       title: L('Atomvorstellungen', 'Models of the atom'),
       summary: L('Quantenmechanisches Atommodell, Orbitale und Energieniveaus des Wasserstoffatoms, Linienspektren, Potenzialtopf, charakteristische Röntgenstrahlung und Pauli-Prinzip.', 'The quantum model of the atom, orbitals and energy levels of hydrogen, line spectra, the potential well, characteristic X-rays and the Pauli principle.'),
-      simulations: ['linienspektren'],
+      simulations: ['linienspektren', 'potentialtopf'],
     },
   ],
 };

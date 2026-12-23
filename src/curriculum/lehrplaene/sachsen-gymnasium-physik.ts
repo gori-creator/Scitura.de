@@ -143,7 +143,7 @@ const K8: CurriculumUnit[] = [
       'Thermische Energie im Teilchenbild, Wärme und Aggregatzustandsänderungen, Wärmeübertragung sowie Strahlungshaushalt der Erde und Treibhauseffekt.',
       'Thermal energy in the particle model, heat and changes of state, heat transfer, and the Earth’s radiation budget and the greenhouse effect.',
     ),
-    simulations: ['teilchenmodell', 'waermetransport'],
+    simulations: ['teilchenmodell', 'waermetransport', 'treibhauseffekt'],
   },
   {
     code: '3',
@@ -173,6 +173,7 @@ const K8: CurriculumUnit[] = [
     code: 'W2',
     title: L('Kühlschrank und Wärmepumpe (Wahlbereich)', 'Refrigerator and heat pump (optional)'),
     summary: L('Wärmeübertragung gegen das Temperaturgefälle mit Energieaufwand.', 'Transferring heat against the temperature gradient using energy.'),
+    simulations: ['waermekraftmaschine'],
   },
   {
     code: 'W3',
@@ -406,7 +407,7 @@ const J11: CurriculumUnit[] = [
     code: 'LK-8',
     title: L('Elektromagnetische Felder (Leistungskurs)', 'Electromagnetic fields (advanced course)'),
     summary: L('Induktionsgesetz, Transformator, Lenz’sches Gesetz, Selbstinduktion und Energie des Magnetfelds.', 'The law of induction, transformers, Lenz’s law, self-induction and magnetic field energy.'),
-    simulations: ['induktion'],
+    simulations: ['induktion', 'wechselstrom'],
   },
   {
     code: 'LK-W1',
@@ -506,7 +507,7 @@ const J12: CurriculumUnit[] = [
       'Atommodelle, Energieniveaus und Spektren, Potentialtopf, Lumineszenz, Laser und Röntgenspektrum.',
       'Atomic models, energy levels and spectra, the potential well, luminescence, lasers and the X-ray spectrum.',
     ),
-    simulations: ['linienspektren'],
+    simulations: ['linienspektren', 'potentialtopf'],
   },
   {
     code: 'LK-6',
@@ -515,7 +516,7 @@ const J12: CurriculumUnit[] = [
       'Allgemeine Gasgleichung, isochore, isobare und isotherme Zustandsänderungen, Hauptsätze, Carnot- und Stirling-Prozess und Wirkungsgrad.',
       'The ideal gas law, isochoric, isobaric and isothermal changes, the laws of thermodynamics, Carnot and Stirling cycles and efficiency.',
     ),
-    simulations: ['gasgesetze'],
+    simulations: ['gasgesetze', 'waermekraftmaschine'],
   },
   {
     code: 'LK-W1',

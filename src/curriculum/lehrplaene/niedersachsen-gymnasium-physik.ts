@@ -126,7 +126,7 @@ const DJ_9_10: CurriculumUnit[] = [
       'Gasdruck im Teilchenmodell, Gesetze von Boyle-Mariotte und Gay-Lussac, Kelvin-Skala, Stirlingmotor und der höchstmögliche Wirkungsgrad.',
       'Gas pressure in the particle model, the laws of Boyle–Mariotte and Gay-Lussac, the Kelvin scale, the Stirling engine and the maximum possible efficiency.',
     ),
-    simulations: ['gasgesetze', 'druck'],
+    simulations: ['gasgesetze', 'druck', 'waermekraftmaschine'],
   },
 ];
 
@@ -217,6 +217,7 @@ const EF_UNITS: CurriculumUnit[] = [
           'Strahlungsgesetze, Strahlungsgleichgewicht, selektive Absorption und der Treibhauseffekt.',
           'Radiation laws, radiative equilibrium, selective absorption and the greenhouse effect.',
         ),
+        simulations: ['treibhauseffekt'],
       },
     ],
   },
@@ -266,7 +267,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Flussdichte mit der Hallsonde messen, Feld einer Spule, Induktionsspannung und Induktionsgesetz, Wechselspannung; nur eA: Selbstinduktion und Energie des Magnetfelds.',
           'Measuring flux density with a Hall probe, the field of a coil, induced voltage and the law of induction, alternating voltage; higher level only: self-induction and magnetic field energy.',
         ),
-        simulations: ['induktion'],
+        simulations: ['induktion', 'wechselstrom'],
       },
     ],
   },
@@ -358,7 +359,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Eindimensionaler Potenzialtopf, quantenhafte Emission in Linienspektren, Resonanzabsorption und Franck-Hertz-Versuch.',
           'The one-dimensional potential well, quantised emission in line spectra, resonance absorption and the Franck–Hertz experiment.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'Q-4.2',
@@ -395,6 +396,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Halbleiterdetektor, Alpha-Spektrum einer Zerfallsreihe, Bragg-Kurve; nur eA: Nukleonen im Potenzialtopf.',
           'Semiconductor detectors, the alpha spectrum of a decay series, the Bragg curve; higher level only: nucleons in a potential well.',
         ),
+        simulations: ['potentialtopf'],
       },
     ],
   },
