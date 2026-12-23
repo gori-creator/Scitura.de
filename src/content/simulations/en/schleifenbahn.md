@@ -85,7 +85,7 @@ $\dfrac{1}{S} = \dfrac{1}{365.256\,\mathrm{d}} - \dfrac{1}{686.98\,\mathrm{d}}$,
 
 </details>
 
-**3. Backwards past Earth.** Venus takes 224.701 d for one orbit. What is its synodic period? [Load task](?mode=stell&pl=venus&t=0&_hide=1)
+**3. An inner planet.** Venus takes 224.701 d for one orbit. What is its synodic period? [Load task](?mode=stell&pl=venus&t=0&_hide=1)
 
 <details><summary>Show solution</summary>
 
@@ -97,7 +97,7 @@ As an inner planet: $\dfrac{1}{S} = \dfrac{1}{224.701\,\mathrm{d}} - \dfrac{1}{3
 
 <details><summary>Show solution</summary>
 
-At midnight you look away from the Sun. An outer planet can be there, an inner one cannot: Venus never gets more than about $47^\circ$ from the Sun.
+At midnight you look away from the Sun. An outer planet can be there, an inner one cannot: in this model Venus never gets more than about $46^\circ$ from the Sun.
 
 </details>
 

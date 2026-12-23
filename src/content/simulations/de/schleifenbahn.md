@@ -85,7 +85,7 @@ $\dfrac{1}{S} = \dfrac{1}{365{,}256\,\mathrm{d}} - \dfrac{1}{686{,}98\,\mathrm{d
 
 </details>
 
-**3. Rückwärts durch die Erde.** Venus braucht 224,701 d für einen Umlauf. Wie lang ist ihre synodische Umlaufzeit? [Aufgabe laden](?mode=stell&pl=venus&t=0&_hide=1)
+**3. Ein innerer Planet.** Venus braucht 224,701 d für einen Umlauf. Wie lang ist ihre synodische Umlaufzeit? [Aufgabe laden](?mode=stell&pl=venus&t=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
@@ -97,7 +97,7 @@ Als innerer Planet: $\dfrac{1}{S} = \dfrac{1}{224{,}701\,\mathrm{d}} - \dfrac{1}
 
 <details><summary>Lösung anzeigen</summary>
 
-Um Mitternacht blickt man von der Sonne weg. Dort kann ein äußerer Planet stehen, ein innerer nicht: Venus entfernt sich höchstens rund $47^\circ$ von der Sonne.
+Um Mitternacht blickt man von der Sonne weg. Dort kann ein äußerer Planet stehen, ein innerer nicht: Venus entfernt sich im Modell höchstens rund $46^\circ$ von der Sonne.
 
 </details>
 
