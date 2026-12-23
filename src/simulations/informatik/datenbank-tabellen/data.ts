@@ -106,7 +106,7 @@ export function compare(a: Value, b: Value, lang: Lang): number {
   if (isTxt(a) && isTxt(b)) return compareText(a[lang], b[lang], lang);
   return Number(a) - Number(b);
 }
-export const compareText = (a: string, b: string, lang: Lang): number => a.localeCompare(b, lang, { sensitivity: 'base' });
+export const compareText = (a: string, b: string, lang: Lang): number => a.localeCompare(b, lang, { sensitivity: 'accent' });
 /** Zeichen für Zeichen, so wie ein Computer Zahlen vergleicht, die als Text gespeichert sind. */
 export const compareAsText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
