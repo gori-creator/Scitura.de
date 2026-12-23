@@ -6210,6 +6210,28 @@ Steckbrief: `docs/informatik/steckbriefe/systemdynamik.md`. Ablage `src/assets/s
 | `schneeball` | `src/assets/sims/systemdynamik/schneeball.webp` | 384 × 384 | Üben | gezeichnete Schneebälle, die größer werden |
 | `hefeteig` | `src/assets/sims/systemdynamik/hefeteig.webp` | 384 × 384 | Üben | gezeichnete Schüssel mit Teig |
 
+### Zelluläre Automaten: Lebensspiel und einfache Regeln (zellulaere-automaten)
+
+Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`. Ablage `src/assets/sims/zellulaere-automaten/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 76 Nr. 1–7); Titelbild Runde 76 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 76.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `petrischale` | `src/assets/sims/zellulaere-automaten/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `schneeflocke` | `src/assets/sims/zellulaere-automaten/schneeflocke.webp` (aus `kristalle/schneeflocke.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `muschelschale` | `src/assets/sims/zellulaere-automaten/muschelschale.webp` (aus `kohlenstoffkreislauf/muschelschale.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `fliesen` | `src/assets/sims/zellulaere-automaten/fliesen.webp` (aus `struktogramm/fliesen.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `karopapier` | `src/assets/sims/zellulaere-automaten/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `mosaik` | `src/assets/sims/zellulaere-automaten/mosaik.webp` (aus `vektorgrafik/mosaik.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/zellulaere-automaten/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `auto` | `src/assets/sims/zellulaere-automaten/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kegelschnecke` | `src/assets/sims/zellulaere-automaten/kegelschnecke.webp` | 384 × 384 | Eine Reihe; Üben | gezeichnetes Schneckenhaus mit Dreiecken |
+| `gobrett` | `src/assets/sims/zellulaere-automaten/gobrett.webp` | 384 × 384 | Lebensspiel; Üben | gezeichnetes Brett mit fünf Steinen |
+| `stau` | `src/assets/sims/zellulaere-automaten/stau.webp` | 384 × 384 | Stau; Üben | gezeichnete Autoreihen |
+| `waldbrand` | `src/assets/sims/zellulaere-automaten/waldbrand.webp` | 384 × 384 | Üben | gezeichnete Bäume mit Flammen |
+| `domino` | `src/assets/sims/zellulaere-automaten/domino.webp` | 384 × 384 | Lebensspiel; Üben | gezeichnete kippende Steine |
+| `schachbrett` | `src/assets/sims/zellulaere-automaten/schachbrett.webp` | 384 × 384 | Üben | gezeichnetes Brett |
+| `webstoff` | `src/assets/sims/zellulaere-automaten/webstoff.webp` | 384 × 384 | Üben | gezeichnetes Webmuster |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

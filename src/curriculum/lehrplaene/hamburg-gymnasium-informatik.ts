@@ -159,7 +159,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.4",
           title: L("Simulation (Themenfeld 3, Wahlmodul)", "Simulation (topic field 3, elective module)"),
           summary: L("Modellierung dynamischer Systeme mit Wirkungs- und Flussdiagrammen, kontinuierliche und diskrete Vorgänge, quantitative Zusammenhänge, Implementierung mit System-Dynamics-Software, Modellierungszyklus, Rückkopplung, lineares, beschränktes und logistisches Wachstum, Aussagekraft von Simulationen, numerische Verfahren (Euler-Cauchy, Runge-Kutta); erhöhtes Niveau: zelluläre Automaten, prozessorientierte und ereignisorientierte Simulation.", "Modelling dynamic systems with influence and flow diagrams, continuous and discrete processes, quantitative relations, implementation with system-dynamics software, modelling cycle, feedback, linear, limited and logistic growth, validity of simulations, numerical methods (Euler–Cauchy, Runge–Kutta); higher level: cellular automata, process- and event-oriented simulation."),
-          simulations: ["systemdynamik"],
+          simulations: ["systemdynamik", "zellulaere-automaten"],
         },
       ],
     },

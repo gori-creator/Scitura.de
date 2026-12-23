@@ -43,8 +43,9 @@ Klassenstufen: 9–13 · Länder: HH S3.4 (1) (aus `docs/INFORMATIK-PLAN.md`) ·
 
 - Blinker: Periode 2, immer 3 Zellen. Pulsar: Periode 3, 48 Zellen am Start. Gleiter: nach 4 Generationen 1 Zelle schräg weiter, immer 5 Zellen. Segler: nach 4 Generationen 2 Zellen waagerecht.
 - Gleiterkanone: 36 Zellen, alle 30 Generationen ein neuer Gleiter (5 Zellen mehr).
-- Regel 90 = 01011010; Reihe n hat bei einer Startzelle 2^(Zahl der Einsen in n) Zellen. Regel 30: Reihe 1 bis 4 mit 3, 3, 6, 4 Zellen.
+- Regel 90 = 01011010; Reihe n hat bei einer Startzelle 2^(Zahl der Einsen in n) Zellen. Regel 30: Reihe 1 bis 4 mit 3, 3, 6 und 4 Zellen.
 - Stau: 40 % Dichte (12 Autos): am Ende fahren alle 12. 70 % (21 Autos): am Ende fahren 9.
 
 ## Bilder
 
+8 Fotos aus anderen Simulationen übernommen, 7 neue und das Titelbild bestellt: Runde 76 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

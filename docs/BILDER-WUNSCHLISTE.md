@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 76 · Informatik: Bilder für `zellulaere-automaten` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–75 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r76-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gitter, Muster und Kurven zeichnet und rechnet die Simulation selbst; die Fotos zeigen Dinge, die an Zellen, Raster und Regeln erinnern. Acht Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kegelschnecke.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 2 | `gobrett.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 3 | `stau.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 4 | `waldbrand.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+| 5 | `domino.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 6 | `schachbrett.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+| 7 | `webstoff.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Eine Reihe; Üben | 104 × 60 / 314 × 180 | gezeichnetes Schneckenhaus mit Dreiecken | Das Muster auf dem Gehäuse ähnelt dem von Regel 30. |
+| 2 | Lebensspiel; Üben | 200 × 150 / 314 × 90 | gezeichnetes Brett mit fünf Steinen | Spielbrett mit Steinen auf einem Gitter, wie Zellen. |
+| 3 | Stau; Üben | 410 × 84 / 60 × 250 | gezeichnete Autoreihen | Alltagsbild zum Staumodell. |
+| 4 | Üben | 320 × 206 / 310 × 150 | gezeichnete Bäume mit Flammen | Beispiel für einen anderen zellulären Automaten. |
+| 5 | Lebensspiel; Üben | 200 × 150 / 314 × 90 | gezeichnete kippende Steine | Jeder Stein wirkt nur auf seinen Nachbarn. |
+| 6 | Üben | 320 × 206 / 310 × 150 | gezeichnetes Brett | Regelmäßiges Gitter mit zwei Zuständen. |
+| 7 | Üben | 320 × 206 / 310 × 150 | gezeichnetes Webmuster | Reihe für Reihe entsteht ein Muster. |
+
+### Prompts
+
+1. > A single textile cone snail shell (Conus textile) standing upright, brown and white pattern of many small irregular triangles clearly visible
+2. > A square section of a wooden Go board seen from directly above, a few black and white round stones on the crossings of the grid lines
+3. > Aerial view from above of a dense traffic jam on a two-lane motorway, cars bumper to bumper, no readable number plates, no people
+4. > A small controlled forest floor fire between pine trees seen from a safe distance, low flames and light smoke, no people, no animals
+5. > A curved row of plain blue wooden domino bricks without pips, the first ones just falling over and pushing the next
+6. > An empty wooden chessboard with light and dark squares seen from directly above, no letters and no digits on the border
+7. > Close-up of a woven fabric with a regular blue and cream zigzag pattern, single threads visible, seen from directly above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `zellulaere-automaten` | a wooden table seen from above with a large grid of small square tiles, most of them white, some blue ones forming a few small patterns, next to it a textile cone snail shell with a brown and white triangle pattern, soft daylight, no people, no digits, no writing | offen |
+
 ## Runde 75 · Informatik: Bilder für `systemdynamik` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–74 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r75-<lauf>`.

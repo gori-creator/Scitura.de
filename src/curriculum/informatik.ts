@@ -673,7 +673,21 @@ export const informatik: Subject = {
         ]),
         topic('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [
           // Nr. 85 in docs/INFORMATIK-PLAN.md
-          planned('zellulaere-automaten', L('Zelluläre Automaten', 'Cellular automata'), [9, 13]),
+          {
+            id: 'zellulaere-automaten',
+            status: 'ready',
+            slug: L('zellulaere-automaten-lebensspiel-regeln', 'cellular-automata-game-of-life-rules'),
+            title: L('Zelluläre Automaten: Lebensspiel und einfache Regeln', 'Cellular automata: Game of Life and simple rules'),
+            summary: L(
+              'Im Lebensspiel Gleiter, Blinker und Kanonen verfolgen, die Regel für Geburt und Überleben selbst einstellen, eigene Muster zeichnen und einordnen, die 256 Regeln für eine Reihe als Tabelle und Nummer lesen und an einer Ringstraße sehen, wie ein Stau aus dem Nichts entsteht. Mit Aufgaben auf zwei Niveaus.',
+              'Follow gliders, blinkers and guns in the Game of Life, set the rule for birth and survival yourself, draw and classify your own patterns, read the 256 rules for one row as a table and a number, and see on a ring road how a traffic jam arises out of nowhere. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['zellulärer Automat', 'Lebensspiel', 'Game of Life', 'Conway', 'Gleiter', 'Blinker', 'Oszillator', 'Stillleben', 'Nachbarschaft', 'Regelnummer', 'Regel 30', 'Regel 90', 'Regel 110', 'Regel 184', 'Verkehrsmodell', 'Stau', 'Simulation'],
+              ['cellular automaton', 'Game of Life', 'Conway', 'glider', 'blinker', 'oscillator', 'still life', 'neighbourhood', 'rule number', 'rule 30', 'rule 90', 'rule 110', 'rule 184', 'traffic model', 'traffic jam', 'simulation'],
+            ),
+          },
         ]),
         topic('grammatiken', L('Formale Sprachen und Grammatiken', 'Formal languages and grammars'), [
           // Nr. 33 in docs/INFORMATIK-PLAN.md
