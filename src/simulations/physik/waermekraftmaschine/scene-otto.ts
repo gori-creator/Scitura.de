@@ -2,7 +2,7 @@
 import type { Rect } from '../../../sim-core';
 import { banner, bannerHeight, chips, heading, heatColor, mainColor, table, unit, workColor, type Message, type Tv, type View } from './common';
 import { drawEngine } from './engine';
-import { carnotEfficiency, ottoCurve, ottoCycle, ottoState, REAL_OTTO_PERCENT, type OttoCycle, type OttoState } from './model';
+import { carnotEfficiency, ottoCurve, ottoCycle, ottoState, REAL_OTTO_PERCENT, type OttoCycle, type OttoState, roundTo } from './model';
 import { area, axes, dot, mark, polyline, type Axes } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -18,7 +18,14 @@ export const ottoFrom = (i: OttoInput): { c: OttoCycle; st: OttoState } => {
   return { c, st: ottoState(c, i.s) };
 };
 
-const PHOTOS: Photo[] = [{ key: 'zuendkerze', caption: 'ph_zuendkerze' }, { key: 'motorblock', caption: 'ph_motorblock' }, { key: 'auto', caption: 'ph_auto' }, { key: 'oeltank', caption: 'ph_oel' }];
+const PHOTOS: Photo[] = [{ key: 'auto', caption: 'ph_auto' }, { key: 'motorblock', caption: 'ph_motorblock' }, { key: 'zuendkerze', caption: 'ph_zuendkerze' }, { key: 'oeltank', caption: 'ph_oel' }];
+
+/** Wärmen und Arbeit mit einer Nachkommastelle; die Arbeit ist die Differenz der angezeigten Werte. */
+export function ottoShown(c: OttoCycle): { qIn: number; qOut: number; work: number } {
+  const qIn = roundTo(c.qIn, 1);
+  const qOut = roundTo(c.qOut, 1);
+  return { qIn, qOut, work: roundTo(qIn - qOut, 1) };
+}
 
 export function ottoMessage(t: Tv, i: OttoInput): Message {
   const { c, st } = ottoFrom(i);
@@ -52,27 +59,29 @@ export function ottoDiagram(v: View, r: Rect, c: OttoCycle, st: OttoState, marks
   return a;
 }
 
-function values(v: View, x: number, y: number, w: number, i: OttoInput, c: OttoCycle, st: OttoState): number {
+function values(v: View, x: number, y: number, w: number, i: OttoInput, c: OttoCycle, st: OttoState, split = false): number {
   const q = (s: string) => (i.hidden ? '?' : s);
   let h = table(v, x, y, w, [v.tr('oState'), 'V', 'p', 'T'], [[v.tr('oNow'), unit(v, st.V, 'L', 3), unit(v, st.p, 'bar', 1), unit(v, st.T, 'K', 0)]], { widths: [0.9, 1, 1, 1] });
   h += 6;
-  h += table(
+  const half = split ? (w - 6) / 2 : w;
+  const cycle = table(
     v,
     x,
     y + h,
-    w,
+    half,
     [v.tr('oPerCycle'), 'J'],
     [
-      [v.tr('oQin'), q(v.fmt.num(c.qIn, 0))],
-      [v.tr('oQout'), q(v.fmt.num(c.qOut, 0))],
-      [v.tr('oWork'), q(v.fmt.num(c.work, 0))],
+      [v.tr('oQin'), q(v.fmt.num(ottoShown(c).qIn, 1))],
+      [v.tr('oQout'), q(v.fmt.num(ottoShown(c).qOut, 1))],
+      [v.tr('oWork'), q(v.fmt.num(ottoShown(c).work, 1))],
     ],
     { widths: [2.4, 1] },
   );
-  return h;
+  // am Handy steht der Wirkungsgrad rechts daneben
+  return h + (split ? Math.max(cycle, efficiencies(v, x + half + 6, y + h, half, i, c, true)) : cycle);
 }
 
-function efficiencies(v: View, x: number, y: number, w: number, i: OttoInput, c: OttoCycle): number {
+function efficiencies(v: View, x: number, y: number, w: number, i: OttoInput, c: OttoCycle, short = false): number {
   const q = (s: string) => (i.hidden ? '?' : s);
   return table(
     v,
@@ -82,10 +91,10 @@ function efficiencies(v: View, x: number, y: number, w: number, i: OttoInput, c:
     [v.tr('oCompare'), 'η'],
     [
       [v.tr('oIdeal', { r: v.fmt.num(c.r, 1) }), q(`${v.fmt.num(c.eta * 100, 1)}\u00a0%`)],
-      [v.tr('oCarnot'), q(`${v.fmt.num(carnotEfficiency(c.t[2], c.t[0]) * 100, 1)}\u00a0%`)],
-      [v.tr('oReal'), v.tr('about', { x: `${REAL_OTTO_PERCENT}\u00a0%` })],
+      [v.tr(short ? 'oCarnotShort' : 'oCarnot'), q(`${v.fmt.num(carnotEfficiency(c.t[2], c.t[0]) * 100, 1)}\u00a0%`)],
+      [v.tr(short ? 'oRealShort' : 'oReal'), short ? `≈\u00a0${REAL_OTTO_PERCENT}\u00a0%` : v.tr('about', { x: `${REAL_OTTO_PERCENT}\u00a0%` })],
     ],
-    { widths: [2.6, 1] },
+    { widths: short ? [1.8, 1] : [2.6, 1] },
   );
 }
 
@@ -114,14 +123,14 @@ export function drawOtto(v: View, r: Rect, i: OttoInput): void {
     photos(v, rx, ty + Math.max(th1, th2) + 8, rw, y + h, PHOTOS);
     banner(v, x, bottom - bh, W, msg);
   } else {
-    y += chips(v, x, y, W, buttons, 2, 32) + 8;
-    const sh = 178;
-    const ew = Math.round(W * 0.36);
+    // vier schmale Knöpfe in einer Reihe und zwei Tabellen nebeneinander lassen Platz für die Fotos
+    y += chips(v, x, y, W, buttons.map((q) => ({ ...q, label: v.tr(`stroke${q.id.slice(-1)}`), aria: q.label })), 4, 32) + 8;
+    const sh = 172;
+    const ew = Math.round(W * 0.34);
     drawEngine(v, { x, y, w: ew, h: sh }, c, st, false);
     ottoDiagram(v, { x: x + ew + 4, y, w: W - ew - 4, h: sh }, c, st);
     y += sh + 6;
-    y += values(v, x, y, W, i, c, st) + 6;
-    y += efficiencies(v, x, y, W, i, c) + 8;
+    y += values(v, x, y, W, i, c, st, true) + 6;
     y += banner(v, x, y, W, msg) + 8;
     photos(v, x, y, W, bottom, PHOTOS);
   }

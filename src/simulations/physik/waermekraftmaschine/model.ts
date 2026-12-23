@@ -16,6 +16,9 @@ export const CV = R / (KAPPA - 1);
 /** Spezifische Wärmekapazität von Wasser in kJ/(kg·K) (Richtwert bei 15 °C). */
 export const C_WATER = 4.19;
 
+/** Auf `digits` Nachkommastellen runden (wie die Anzeige). */
+export const roundTo = (x: number, digits: number): number => Math.round(x * 10 ** digits + Math.sign(x) * 1e-7) / 10 ** digits;
+
 export const toKelvin = (c: number): number => c + ZERO_C;
 
 /* ------------------------------------------------------------------ */

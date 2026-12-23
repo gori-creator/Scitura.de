@@ -7,13 +7,13 @@ import def, { advanceOtto, OTTO_SECONDS, STROKE_POSITION, strokeStep } from '../
 import type { View } from '../src/simulations/physik/waermekraftmaschine/common';
 import * as m from '../src/simulations/physik/waermekraftmaschine/model';
 import { PRESETS } from '../src/simulations/physik/waermekraftmaschine/presets';
-import { drawEntropy } from '../src/simulations/physik/waermekraftmaschine/scene-entropy';
-import { drawFlow } from '../src/simulations/physik/waermekraftmaschine/scene-flow';
-import { drawHome } from '../src/simulations/physik/waermekraftmaschine/scene-home';
-import { drawOtto } from '../src/simulations/physik/waermekraftmaschine/scene-otto';
-import { drawPump } from '../src/simulations/physik/waermekraftmaschine/scene-pump';
+import { balanceFrom, drawEntropy } from '../src/simulations/physik/waermekraftmaschine/scene-entropy';
+import { drawFlow, flowValues } from '../src/simulations/physik/waermekraftmaschine/scene-flow';
+import { drawHome, heatingShown } from '../src/simulations/physik/waermekraftmaschine/scene-home';
+import { drawOtto, ottoShown } from '../src/simulations/physik/waermekraftmaschine/scene-otto';
+import { drawPump, pumpFrom } from '../src/simulations/physik/waermekraftmaschine/scene-pump';
 import { drawQuiz } from '../src/simulations/physik/waermekraftmaschine/scene-quiz';
-import { drawStirling } from '../src/simulations/physik/waermekraftmaschine/scene-stirling';
+import { drawStirling, stirlingShown } from '../src/simulations/physik/waermekraftmaschine/scene-stirling';
 import { STRINGS } from '../src/simulations/physik/waermekraftmaschine/strings';
 import { checkTask, makeTask, parseAnswer, TASK_COUNT } from '../src/simulations/physik/waermekraftmaschine/tasks';
 import { IMAGES } from '../src/simulations/physik/waermekraftmaschine/tiles';
@@ -350,5 +350,93 @@ describe.each(SIZES)('Zeichnen %s', (_name, w, h) => {
           expect(d.s).not.toMatch(/undefined|NaN|\{\w+\}/);
         }
       }
+  });
+});
+
+/* ---------------- Angezeigte Zahlen gehen auf ---------------- */
+/** Wie in der Anzeige: auf d Stellen formatieren und wieder als Zahl lesen. */
+const shown = (x: number, d: number): number => Number(formatNumber(x, 'en', { decimals: d }).replace(/[^\d.\u2212-]/g, '').replace('\u2212', '-'));
+const same = (a: number, b: number, note: string) => expect(Math.abs(a - b), note).toBeLessThan(1e-6);
+
+describe('Gerundete Bilanzen gehen über viele Einstellungen auf', () => {
+  it('Energiefluss und Fernwärme', () => {
+    for (let qh = 1; qh <= 5000; qh += 37)
+      for (let eta = 1; eta <= 100; eta += 3) {
+        const v = flowValues({ kind: 'fernwaerme', hot: 540, cold: 100, eta: eta / 100, qh, unit: 'MW', use: 0.7, river: 100, hidden: false });
+        same(shown(v.qh, 0), shown(v.work, 0) + shown(v.qc, 0), `${qh}/${eta}`);
+        same(shown(v.qc, 0), shown(v.co!.heat, 0) + shown(v.co!.lost, 0), `KWK ${qh}/${eta}`);
+      }
+  });
+  it('Otto', () => {
+    for (let r = 5; r <= 14; r++)
+      for (let heat = 500; heat <= 2500; heat += 50) {
+        const o = ottoShown(m.ottoCycle(r, heat));
+        same(shown(o.qIn, 1) - shown(o.qOut, 1), shown(o.work, 1), `${r}/${heat}`);
+      }
+  });
+  it('Stirling', () => {
+    for (let th = 50; th <= 900; th += 23)
+      for (const ratio of [1.5, 2, 2.5, 3, 4])
+        for (let rg = 0; rg <= 1; rg += 0.25) {
+          const c = m.stirling(m.toKelvin(th), 300, ratio, rg);
+          const s = stirlingShown(c);
+          same(shown(s.iso, 1) - shown(s.cold, 1), shown(s.work, 1), `${th}/${ratio}/${rg}`);
+          if (rg === 0) expect(Math.abs(shown(s.iso, 1) + shown(s.change, 1) - shown(s.qIn, 1))).toBeLessThan(1e-6);
+          if (rg === 1) same(shown(s.qIn, 1), shown(s.iso, 1), 'Regenerator');
+        }
+  });
+  it('Wärmepumpe und Kühlschrank', () => {
+    const base = { source: 5, flow: 35, grade: 0.45, heat: 8, inside: 5, room: 22, fgrade: 0.3, cooling: 60, open: false, hidden: false };
+    for (let t = -20; t <= 20; t++)
+      for (let g = 20; g <= 60; g += 3) {
+        const wp = pumpFrom({ ...base, device: 'wp', source: t, grade: g / 100, heat: 3 + (g % 7) });
+        same(shown(wp.qh, 2), shown(wp.qc, 2) + shown(wp.work, 2), `WP ${t}/${g}`);
+        const ks = pumpFrom({ ...base, device: 'ks', room: 15 + (t + 20) / 2, fgrade: g / 100, cooling: 20 + g });
+        same(shown(ks.qh, 1), shown(ks.qc, 1) + shown(ks.work, 1), `KS ${t}/${g}`);
+      }
+  });
+  it('Entropiebilanz', () => {
+    for (const process of m.PROCESSES)
+      for (let hot = 20; hot <= 900; hot += 31)
+        for (let q = 100; q <= 5000; q += 700)
+          for (const reversed of [false, true]) {
+            const b = balanceFrom({ process, hot, cold: -23, q, reversed, hidden: false });
+            same(shown(b.qHot, 0), shown(b.work, 0) + shown(b.qCold, 0), `${process} ${hot}/${q}`);
+            same(shown(b.dsHot, 2) + shown(b.dsCold, 2), shown(b.ds, 2), `ΔS ${process} ${hot}/${q}`);
+          }
+  });
+  it('Heizen', () => {
+    for (let demand = 2000; demand <= 40000; demand += 1500)
+      for (let jaz = 1.5; jaz <= 6; jaz += 0.3) {
+        const h = heatingShown({ demand, jaz, boiler: 0.93, pfPower: 1.8, pfGas: 1.1, hidden: false });
+        for (const k of m.HEATERS) same(shown(h[k].end, 0) + shown(h[k].env, 0), shown(h[k].useful, 0) + shown(h[k].loss, 0), `${k} ${demand}/${jaz}`);
+      }
+  });
+});
+
+/* ---------------- Handy: Jede Ansicht hat eine Fotoreihe mit Unterschriften ---------------- */
+describe('Handy zeigt mindestens zwei Fotokacheln mit Unterschrift', () => {
+  const captions = new Set((['de', 'en'] as const).flatMap((l) => Object.entries(STRINGS[l]).filter(([k]) => k.startsWith('ph_')).map(([, v]) => v as string)));
+  const r = { x: 0, y: 0, w: 340, h: 607 };
+  const count = (draw: (v: View) => void, lang: 'de' | 'en') => {
+    const out: Drawn[] = [];
+    draw(fakeView(340, lang, out));
+    // umbrochene Unterschriften zählen mit ihrer ersten Zeile
+    return out.filter((d) => [...captions].some((c) => c === d.s || (d.s.length > 5 && c.startsWith(`${d.s} `)))).length;
+  };
+  const scenes: [string, (v: View) => void][] = [
+    ...[0.5, 1.5, 2.5, 3.5, 4.5, 5.5].map((s): [string, (v: View) => void] => [`otto ${s}`, (v) => drawOtto(v, r, { r: 10, heat: 1800, s, hidden: false })]),
+    ...[0.5, 1.5, 2.5, 3.5].flatMap((s) => [false, true].map((carnot): [string, (v: View) => void] => [`stirling ${s} ${carnot}`, (v) => drawStirling(v, r, { hot: 327, cold: 27, ratio: 2, regen: 0.5, s, carnot, hidden: false })])),
+    ...(['wp', 'ks'] as const).flatMap((device) =>
+      [false, true].map((open): [string, (v: View) => void] => [`${device} ${open}`, (v) => drawPump(v, r, { device, source: -15, flow: 55, grade: 0.4, heat: 8, inside: 5, room: 22, fgrade: 0.3, cooling: 60, open, hidden: false })]),
+    ),
+    ...m.PROCESSES.flatMap((process) => [false, true].map((reversed): [string, (v: View) => void] => [`satz ${process} ${reversed}`, (v) => drawEntropy(v, r, { process, hot: 227, cold: -23, q: 1000, reversed, hidden: false })])),
+    ...m.ENGINE_KINDS.map((kind): [string, (v: View) => void] => {
+      const e = m.ENGINE_EXAMPLES[kind];
+      return [`fluss ${kind}`, (v) => drawFlow(v, r, { kind, hot: e.hot, cold: e.cold, eta: e.eta / 100, qh: e.qh, unit: e.unit, use: 0.7, river: 200, hidden: false })];
+    }),
+  ];
+  it.each(scenes)('%s', (_n, draw) => {
+    for (const lang of ['de', 'en'] as const) expect(count(draw, lang)).toBeGreaterThanOrEqual(2);
   });
 });

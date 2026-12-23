@@ -1,14 +1,14 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import type { Lang, View } from './common';
-import { ENGINE_EXAMPLES, heating, OTTO_PHASES, PROCESSES, type Device, type EngineKind, type Process } from './model';
+import { ENGINE_EXAMPLES, OTTO_PHASES, PROCESSES, type Device, type EngineKind, type Process } from './model';
 import { PRESETS } from './presets';
 import { balanceFrom, drawEntropy, entropyMessage, type EntropyInput } from './scene-entropy';
 import { drawFlow, flowMessage, flowValues, type FlowState } from './scene-flow';
-import { drawHome, homeMessage, type HomeInput } from './scene-home';
-import { drawOtto, ottoFrom, ottoMessage, type OttoInput } from './scene-otto';
+import { drawHome, heatingShown, homeMessage, type HomeInput } from './scene-home';
+import { drawOtto, ottoFrom, ottoMessage, ottoShown, type OttoInput } from './scene-otto';
 import { drawPump, pumpFrom, pumpMessage, type PumpInput } from './scene-pump';
 import { drawQuiz, showSolution } from './scene-quiz';
-import { drawStirling, stirlingFrom, stirlingMessage, type StirlingInput } from './scene-stirling';
+import { drawStirling, stirlingFrom, stirlingMessage, stirlingShown, type StirlingInput } from './scene-stirling';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
@@ -260,11 +260,11 @@ export default defineSimulation({
         }
         case 'otto': {
           const { c } = ottoFrom(ottoInput());
-          return `η = ${pc(c.eta)}, W = ${f.num(c.work, 0)} J`;
+          return `η = ${pc(c.eta)}, W = ${f.num(ottoShown(c).work, 1)} J`;
         }
         case 'stirling': {
           const { c } = stirlingFrom(stirlingInput());
-          return `W = ${f.num(c.work, 1)} J, η = ${pc(c.eta)}, η_C = ${pc(c.carnot)}`;
+          return `W = ${f.num(stirlingShown(c).work, 1)} J, η = ${pc(c.eta)}, η_C = ${pc(c.carnot)}`;
         }
         case 'pumpe': {
           const i = pumpInput();
@@ -276,7 +276,7 @@ export default defineSimulation({
           return `ΔS = ${f.num(b.ds, 2)} J/K`;
         }
         case 'heizen': {
-          const h = heating(homeInput());
+          const h = heatingShown(homeInput());
           return `${tr('hPrimary')}: ${f.num(h.gas.primary, 0)} / ${f.num(h.strom.primary, 0)} / ${f.num(h.pumpe.primary, 0)} kWh`;
         }
         default:

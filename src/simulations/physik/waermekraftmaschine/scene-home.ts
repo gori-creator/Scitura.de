@@ -1,7 +1,7 @@
 /** Ansicht „Heizen im Vergleich“: Gaskessel, Elektroheizung und Wärmepumpe bei gleicher Nutzwärme. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { banner, bannerHeight, box, card, coldColor, heading, line, paragraph, text, unit, warnColor, workColor, type Message, type Tv, type View, measure } from './common';
-import { breakEvenJaz, HEATERS, heating, type Heater, type Heating, type HeatingInput } from './model';
+import { breakEvenJaz, HEATERS, heating, type Heater, type Heating, type HeatingInput, roundTo } from './model';
 import { drawTile, type ImageKey } from './tiles';
 
 export interface HomeInput extends HeatingInput {
@@ -10,8 +10,20 @@ export interface HomeInput extends HeatingInput {
 
 const ICONS: Record<Heater, ImageKey> = { gas: 'heizkessel', strom: 'heizluefter', pumpe: 'aussengeraet' };
 
-export function homeMessage(t: Tv, i: HomeInput): Message {
+/** Werte für die Anzeige in ganzen kWh: Endenergie + Umweltwärme = Nutzwärme + Verlust. */
+export function heatingShown(i: HomeInput): Record<Heater, Heating> {
   const h = heating(i);
+  const fix = (d: Heating): Heating => {
+    const useful = roundTo(d.useful, 0);
+    const end = roundTo(d.end, 0);
+    const env = d.env > 0 ? useful - end : 0;
+    return { ...d, useful, end, env, loss: Math.max(0, end + env - useful), primary: roundTo(d.primary, 0) };
+  };
+  return { gas: fix(h.gas), strom: fix(h.strom), pumpe: fix(h.pumpe) };
+}
+
+export function homeMessage(t: Tv, i: HomeInput): Message {
+  const h = heatingShown(i);
   const be = t.fmt.num(breakEvenJaz(i), 2);
   if (i.hidden) return { tone: 'info', text: t.tr('hHidden') };
   const kwh = (x: number) => unit(t, x, 'kWh', 0);
@@ -54,7 +66,7 @@ function rowsFor(v: View, x: number, y: number, w: number, rh: number, i: HomeIn
 }
 
 export function drawHome(v: View, r: Rect, i: HomeInput): void {
-  const h = heating(i);
+  const h = heatingShown(i);
   const x = r.x + 8;
   const W = r.w - 16;
   let y = r.y + heading(v, v.tr('hTitle', { d: unit(v, i.demand, 'kWh', 0) }), r.w);

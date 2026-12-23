@@ -1,7 +1,7 @@
 /** Ansicht „Stirling-Prozess“: heißer und kalter Kolben, Regenerator dazwischen, p-V-Diagramm. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { banner, bannerHeight, chips, coldColor, heading, heatColor, legend, mainColor, paragraph, table, text, unit, warnColor, workColor, type Message, type Tv, type View } from './common';
-import { carnotCurve, carnotCycle, stirling, stirlingCurve, stirlingState, toKelvin, type Stirling, type StirlingState } from './model';
+import { carnotCurve, carnotCycle, stirling, stirlingCurve, stirlingState, toKelvin, type Stirling, type StirlingState, roundTo } from './model';
 import { area, arrow, axes, dot, mark, polyline } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -23,6 +23,14 @@ export const stirlingFrom = (i: StirlingInput): { c: Stirling; st: StirlingState
 
 const PHOTOS: Photo[] = [{ key: 'stirlingmotor', caption: 'ph_stirling' }, { key: 'flamme', caption: 'ph_flamme' }, { key: 'gaskolben', caption: 'ph_kolben' }, { key: 'thermometer', caption: 'ph_thermometer' }];
 
+/** Angezeigte Werte (eine Nachkommastelle), aus denen sich Summen und Differenzen nachrechnen lassen. */
+export function stirlingShown(c: Stirling): { iso: number; cold: number; change: number; work: number; qIn: number } {
+  const iso = roundTo(c.qIso, 1);
+  const cold = roundTo(c.qIsoCold, 1);
+  const extra = roundTo(c.qExtra, 1);
+  return { iso, cold, change: roundTo(c.qChange, 1), work: roundTo(iso - cold, 1), qIn: roundTo(iso + extra, 1) };
+}
+
 export function stirlingMessage(t: Tv, i: StirlingInput): Message {
   if (i.hot <= i.cold) return { tone: 'no', text: t.tr('sNoGradient') };
   const { c, st } = stirlingFrom(i);
@@ -42,6 +50,9 @@ function machine(v: View, r: Rect, c: Stirling, st: StirlingState): void {
   const travel = Math.max(50, r.h - 120);
   const bottom = top + travel + 16;
   const gap = Math.min(r.w - 2 * cw - 20, 90);
+  const narrow = r.w < 180;
+  // schmal: weniger Rand für die Wärmepfeile und kurze Beschriftungen
+  const side = narrow ? 8 : 12;
   const hx = r.x + r.w / 2 - gap / 2 - cw;
   const cx = r.x + r.w / 2 + gap / 2;
   const gasHeight = (vol: number) => (vol / c.v2) * travel;
@@ -126,13 +137,13 @@ function machine(v: View, r: Rect, c: Stirling, st: StirlingState): void {
     g.stroke();
   }
   g.restore();
-  text(v, v.tr('sHot'), hx + cw / 2, r.y + 12, { size: 12, weight: 700, align: 'center', color: heatColor(v) });
-  text(v, v.tr('sCold'), cx + cw / 2, r.y + 12, { size: 12, weight: 700, align: 'center', color: coldColor(v) });
+  text(v, v.tr(narrow ? 'sHotShort' : 'sHot'), hx + cw / 2, r.y + 12, { size: 12, weight: 700, align: 'center', color: heatColor(v) });
+  text(v, v.tr(narrow ? 'sColdShort' : 'sCold'), cx + cw / 2, r.y + 12, { size: 12, weight: 700, align: 'center', color: coldColor(v) });
   text(v, v.tr('sReg'), r.x + r.w / 2, fy + 34, { size: 12, align: 'center', color: th.muted });
-  if (st.phase === 0) arrow(v, { x: hx - 12, y: bottom + 14 }, { x: hx - 12, y: bottom - 30 }, heatColor(v), 4, 11);
-  if (st.phase === 2) arrow(v, { x: cx + cw + 12, y: bottom - 30 }, { x: cx + cw + 12, y: bottom + 14 }, coldColor(v), 4, 11);
-  if (st.phase === 0) text(v, 'Q', hx - 12, bottom - 36, { size: 13, weight: 700, align: 'center', color: heatColor(v) });
-  if (st.phase === 2) text(v, 'Q', cx + cw + 12, bottom - 36, { size: 13, weight: 700, align: 'center', color: coldColor(v) });
+  if (st.phase === 0) arrow(v, { x: hx - side, y: bottom + 14 }, { x: hx - side, y: bottom - 30 }, heatColor(v), 4, 11);
+  if (st.phase === 2) arrow(v, { x: cx + cw + side, y: bottom - 30 }, { x: cx + cw + side, y: bottom + 14 }, coldColor(v), 4, 11);
+  if (st.phase === 0) text(v, 'Q', hx - side, bottom - 36, { size: 13, weight: 700, align: 'center', color: heatColor(v) });
+  if (st.phase === 2) text(v, 'Q', cx + cw + side, bottom - 36, { size: 13, weight: 700, align: 'center', color: coldColor(v) });
 }
 
 function diagram(v: View, r: Rect, i: StirlingInput, c: Stirling, st: StirlingState): void {
@@ -154,20 +165,22 @@ function diagram(v: View, r: Rect, i: StirlingInput, c: Stirling, st: StirlingSt
   dot(v, a.X(st.V), a.Y(st.p), heatColor(v), 6);
   let lx = a.plot.x + a.plot.w - 8;
   if (carnot) {
-    lx -= 150;
+    // schmal: rechts der kleinen Schleife, mit dem kurzen Namen
+    lx = v.compact ? a.plot.x + a.plot.w - 78 : lx - 150;
     legend(v, lx, a.plot.y + 12, mainColor(v), v.tr('sLegStirling'));
-    legend(v, lx, a.plot.y + 30, warnColor(v), v.tr('sLegCarnot'), [6, 4]);
+    legend(v, lx, a.plot.y + 30, warnColor(v), v.tr(v.compact ? 'sLegCarnotShort' : 'sLegCarnot'), [6, 4]);
   }
 }
 
 function phaseTable(v: View, x: number, y: number, w: number, i: StirlingInput, c: Stirling, st: StirlingState): number {
   const q = (s: string) => (i.hidden ? '?' : s);
   const j = (x0: number) => v.fmt.num(x0, 1);
+  const s = stirlingShown(c);
   const rows = [
-      [`1→2 ${v.tr('isoHot')}`, q(`+${j(c.qIso)}`), q(`+${j(c.qIso)}`)],
-      [`2→3 ${v.tr('isoVol')}`, q(`−${j(c.qChange)}`), '0'],
-      [`3→4 ${v.tr('isoCold')}`, q(`−${j(c.qIsoCold)}`), q(`−${j(c.qIsoCold)}`)],
-      [`4→1 ${v.tr('isoVol')}`, q(`+${j(c.qChange)}`), '0'],
+      [`1→2 ${v.tr('isoHot')}`, q(`+${j(s.iso)}`), q(`+${j(s.iso)}`)],
+      [`2→3 ${v.tr('isoVol')}`, q(`−${j(s.change)}`), '0'],
+      [`3→4 ${v.tr('isoCold')}`, q(`−${j(s.cold)}`), q(`−${j(s.cold)}`)],
+      [`4→1 ${v.tr('isoVol')}`, q(`+${j(s.change)}`), '0'],
   ];
   return table(v, x, y, w, [v.tr('sStep'), 'Q in J', 'W in J'], v.compact ? [rows[st.phase]!] : rows, { widths: [2.1, 1, 1], mark: v.compact ? 0 : st.phase });
 }
@@ -183,8 +196,8 @@ function summary(v: View, x: number, y: number, w: number, i: StirlingInput, c: 
     w,
     [v.tr('sKind'), 'W in J', 'Q_zu in J', 'η'],
     [
-      ['Stirling', q(v.fmt.num(c.work, 1)), q(v.fmt.num(c.qIn, 1)), q(pc(c.eta))],
-      ['Carnot', q(v.fmt.num(cc.work, 1)), q(v.fmt.num(cc.qIn, 1)), q(pc(cc.eta))],
+      ['Stirling', q(v.fmt.num(stirlingShown(c).work, 1)), q(v.fmt.num(stirlingShown(c).qIn, 1)), q(pc(c.eta))],
+      ['Carnot', q(v.fmt.num(stirlingShown(c).work, 1)), q(v.fmt.num(stirlingShown(c).iso, 1)), q(pc(cc.eta))],
     ],
     { widths: [1.3, 1, 1.2, 1] },
   );
@@ -218,14 +231,11 @@ export function drawStirling(v: View, r: Rect, i: StirlingInput): void {
     banner(v, x, bottom - bh, W, msg);
   } else {
     y += chips(v, x, y, W, buttons, 4, 32) + 8;
-    // Maschine und Diagramm teilen sich, was Tabellen und Meldung übrig lassen
-    const free = bottom - y - 24 - 4 - 6 - 6 - 8 - 118 - bannerHeight(v, msg, W);
-    const mh = Math.max(128, Math.min(170, Math.floor(free / 2)));
-    machine(v, { x, y, w: W, h: mh }, c, st);
-    y += mh + 24;
-    const dh = Math.max(128, Math.min(180, free - mh));
-    diagram(v, { x, y, w: W, h: dh }, i, c, st);
-    y += dh + 4;
+    // Maschine und Diagramm nebeneinander, damit darunter Platz für die Fotos bleibt
+    const mw = 136;
+    machine(v, { x, y, w: mw, h: 176 }, c, st);
+    diagram(v, { x: x + mw, y, w: W - mw, h: 180 }, i, c, st);
+    y += 186;
     y += phaseTable(v, x, y, W, i, c, st) + 6;
     y += summary(v, x, y, W, i, c) + 6;
     y += banner(v, x, y, W, msg) + 8;

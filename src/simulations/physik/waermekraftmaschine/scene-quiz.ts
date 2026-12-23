@@ -5,7 +5,7 @@ import { drawEngine } from './engine';
 import { ottoCycle, ottoState } from './model';
 import { band, straight } from './parts';
 import type { Figure, Task, Verdict } from './tasks';
-import { drawTile, photos, type ImageKey } from './tiles';
+import { photos, type ImageKey } from './tiles';
 
 export interface QuizState {
   n: number;
@@ -57,13 +57,13 @@ function figure(v: View, r: Rect, task: Task): void {
 const EXTRA: ImageKey[][] = [
   ['kuehlturm', 'auto'],
   ['kohlekraftwerk', 'turbine'],
-  ['zuendkerze', 'auto'],
-  ['klima', 'heizkoerper'],
-  ['fussboden', 'hausheizung'],
+  ['auto', 'zuendkerze'],
+  ['haus', 'klima'],
+  ['hausheizung', 'fussboden'],
   ['haus', 'wasserkocher'],
   ['dampfmaschine', 'flamme'],
-  ['motorblock', 'auto'],
-  ['heizkoerper', 'aussengeraet'],
+  ['auto', 'motorblock'],
+  ['haus', 'aussengeraet'],
   ['thermoskanne', 'thermometer'],
   ['stausee', 'haus'],
   ['luftpumpe', 'pumpe'],
@@ -135,13 +135,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (showSolution(s)) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted }) + 4;
     else if (bad) y += paragraph(v, v.tr('qAgain'), x, y, w, { size: 13, color: v.th.muted }) + 4;
   }
-  // Fotos zum Thema: am Schreibtisch als Reihe, am Handy eines
+  // Fotos zum Thema: am Schreibtisch als Reihe, am Handy zu zweit
   if (wide) {
     const from = Math.max(y + 8, c.y + 46 + (fh ? fh + 10 : 0));
     photos(v, x, from, full, bottom, [{ key: task.photo }, ...EXTRA[task.kind]!.map((key) => ({ key }))], 300);
-  } else if (bottom - y > 76) {
-    const h = Math.min(150, bottom - y - 4);
-    drawTile(v, { x, y: bottom - h, w: full, h }, task.photo);
+  } else {
+    // am Handy zwei Kacheln nebeneinander, unten bündig
+    const from = Math.max(y + 6, bottom - 150);
+    photos(v, x, from, full, bottom, [{ key: task.photo }, ...EXTRA[task.kind]!.map((key) => ({ key }))], 150);
   }
 }
 

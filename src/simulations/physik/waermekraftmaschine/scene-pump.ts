@@ -1,7 +1,7 @@
 /** Ansicht „Wärmepumpe und Kühlschrank“: Kältekreislauf mit vier Bauteilen, Energiebilanz und Leistungszahl. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { banner, bannerHeight, box, coldColor, heading, heatColor, line, paragraph, table, text, unit, warnColor, workColor, type Message, type Tv, type View } from './common';
-import { copCurve, fridge, heatPump, type Device, type PumpResult } from './model';
+import { copCurve, fridge, heatPump, type Device, type PumpResult, roundTo } from './model';
 import { arrow, axes, dot, polyline } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -30,13 +30,21 @@ export interface PumpView extends PumpResult {
 }
 
 export function pumpFrom(i: PumpInput): PumpView {
-  if (i.device === 'wp') return { ...heatPump(i.source, i.flow, i.grade, i.heat), u: 'kW', cold: i.source, warm: i.flow, digits: 2 };
-  return { ...fridge(i.inside, i.room, i.fgrade, i.cooling), u: 'W', cold: i.inside, warm: i.room, digits: 1 };
+  const wp = i.device === 'wp';
+  const res = wp ? heatPump(i.source, i.flow, i.grade, i.heat) : fridge(i.inside, i.room, i.fgrade, i.cooling);
+  const digits = wp ? 2 : 1;
+  // Q_h = Q_k + W muss auch mit den angezeigten (gerundeten) Zahlen aufgehen
+  const work = roundTo(res.work, digits);
+  const qh = wp ? roundTo(res.qh, digits) : roundTo(roundTo(res.qc, digits) + work, digits);
+  const qc = wp ? roundTo(qh - work, digits) : roundTo(res.qc, digits);
+  const shown = res.valid ? { qh, work, qc } : {};
+  if (wp) return { ...res, ...shown, u: 'kW', cold: i.source, warm: i.flow, digits };
+  return { ...res, ...shown, u: 'W', cold: i.inside, warm: i.room, digits };
 }
 
 const PHOTOS: Record<Device, Photo[]> = {
-  wp: [{ key: 'aussengeraet', caption: 'ph_aussen' }, { key: 'fussboden', caption: 'ph_fussboden' }, { key: 'heizkoerper', caption: 'ph_heizkoerper' }, { key: 'klima', caption: 'ph_klima' }],
-  ks: [{ key: 'kuehlschrank', caption: 'ph_kuehlschrank' }, { key: 'rueckseite', caption: 'ph_rueckseite' }, { key: 'kompressor', caption: 'ph_kompressor' }, { key: 'thermometer', caption: 'ph_thermometer' }],
+  wp: [{ key: 'aussengeraet', caption: 'ph_aussen' }, { key: 'haus', caption: 'ph_haus' }, { key: 'fussboden', caption: 'ph_fussboden' }, { key: 'heizkoerper', caption: 'ph_heizkoerper' }, { key: 'klima', caption: 'ph_klima' }],
+  ks: [{ key: 'kuehlschrank', caption: 'ph_kuehlschrank' }, { key: 'thermometer', caption: 'ph_thermometer' }, { key: 'rueckseite', caption: 'ph_rueckseite' }, { key: 'kompressor', caption: 'ph_kompressor' }],
 };
 
 export function pumpMessage(t: Tv, i: PumpInput): Message {
@@ -190,14 +198,15 @@ export function drawPump(v: View, r: Rect, i: PumpInput): void {
     curve(v, { x: rx, y: ry, w: rw, h: Math.min(260, y + h - ry) }, i, p);
     banner(v, x, bottom - bh, W, msg);
   } else {
-    const ch = 230;
+    const ch = 190;
     circuit(v, { x, y, w: W, h: ch }, i, p);
-    y += ch + 8;
+    y += ch + 6;
     y += copTable(v, x, y, W, i, p) + 6;
-    curve(v, { x, y, w: W, h: 138 }, i, p);
-    y += 144;
+    curve(v, { x, y, w: W, h: 108 }, i, p);
+    y += 112;
     y += banner(v, x, y, W, msg) + 8;
-    if (bottom - y > 120) y += paragraph(v, note, x, y, W, { size: 12, color: v.th.muted }) + 6;
+    // der Modellhinweis nur, wenn darüber hinaus noch eine Fotoreihe passt
+    if (bottom - y > 140) y += paragraph(v, note, x, y, W, { size: 12, color: v.th.muted }) + 6;
     photos(v, x, y, W, bottom, PHOTOS[i.device]);
   }
 }

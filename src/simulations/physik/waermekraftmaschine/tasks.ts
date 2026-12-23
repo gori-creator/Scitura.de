@@ -309,11 +309,11 @@ function ottoTask(rand: Rand): Body {
   return {
     question: both((l) =>
       l === 'de'
-        ? `Ein idealer Ottomotor verdichtet auf das Verhältnis r = ${nf(r, l)} (Luft, κ = 1,4). Wie groß ist sein Wirkungsgrad η = 1 − 1 : (r hoch κ − 1) in Prozent?${hint(l, 1)}`
-        : `An ideal Otto engine has the compression ratio r = ${nf(r, l)} (air, κ = 1.4). What is its efficiency η = 1 − 1 ÷ (r to the power κ − 1) in percent?${hint(l, 1)}`,
+        ? `Ein idealer Ottomotor verdichtet auf das Verhältnis r = ${nf(r, l)} (Luft, κ = 1,4). Wie groß ist sein Wirkungsgrad η = 1 − 1 : r\u00a0hoch\u00a0(κ\u00a0−\u00a01) in Prozent?${hint(l, 1)}`
+        : `An ideal Otto engine has the compression ratio r = ${nf(r, l)} (air, κ = 1.4). What is its efficiency η = 1 − 1 ÷ r to the power of (κ\u00a0−\u00a01) in percent?${hint(l, 1)}`,
     ),
     ...number(e, 1, '%'),
-    solution: both((l) => `η = 1 − 1 : ${nf(r, l)} ${l === 'de' ? 'hoch' : 'to the power'} ${nf(0.4, l, 1)} = ${nf(e, l, 1)} %. ${l === 'de' ? 'Wirkliche Motoren liegen deutlich darunter.' : 'Real engines are well below this.'}`),
+    solution: both((l) => `η = 1 − 1 ${l === 'de' ? ':' : '÷'} ${nf(r, l)} ${l === 'de' ? 'hoch' : 'to the power of'} (${nf(1.4, l, 1)} − 1) = ${nf(e, l, 1)} %. ${l === 'de' ? 'Wirkliche Motoren liegen deutlich darunter.' : 'Real engines are well below this.'}`),
     photo: 'zuendkerze',
     figure: null,
   };

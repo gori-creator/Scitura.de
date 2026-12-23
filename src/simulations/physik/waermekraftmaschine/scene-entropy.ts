@@ -1,7 +1,7 @@
 /** Ansicht „Zweiter Hauptsatz“: Energieströme zwischen zwei Reservoiren und die Entropiebilanz. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { banner, bannerHeight, box, chips, coldColor, degrees, heading, heatColor, line, paragraph, text, unit, warnColor, workColor, type Message, type Tv, type View, lineHeight, wrap } from './common';
-import { entropyBalance, PROCESSES, type Balance, type Process } from './model';
+import { entropyBalance, PROCESSES, type Balance, type Process, roundTo } from './model';
 import { band, particles, straight, type Curve } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -14,7 +14,15 @@ export interface EntropyInput {
   hidden: boolean;
 }
 
-export const balanceFrom = (i: EntropyInput): Balance => entropyBalance(i.process, i.q, i.hot, i.cold, i.reversed);
+/** Bilanz mit angezeigten Werten, die aufgehen: |Q_h| = |W| + |Q_k| (ganze J) und ΔS als Summe der gerundeten Teile. */
+export function balanceFrom(i: EntropyInput): Balance {
+  const b = entropyBalance(i.process, i.q, i.hot, i.cold, i.reversed);
+  const qHot = roundTo(b.qHot, 0);
+  const work = roundTo(b.work, 0);
+  const dsHot = roundTo(b.dsHot, 2);
+  const dsCold = roundTo(b.dsCold, 2);
+  return { ...b, qHot, work, qCold: roundTo(qHot - work, 0), dsHot, dsCold, ds: roundTo(dsHot + dsCold, 2) };
+}
 
 const PHOTOS: Record<Process, Photo[]> = {
   leitung: [{ key: 'kochtopf', caption: 'ph_kochtopf' }, { key: 'thermoskanne', caption: 'ph_thermos' }, { key: 'thermometer', caption: 'ph_thermometer' }],
@@ -93,7 +101,7 @@ function diagram(v: View, r: Rect, i: EntropyInput, b: Balance): void {
   }
   if (forbidden) {
     const sx = r.x + r.w - 8;
-    text(v, `✗ ${v.tr('forbidden')}`, sx, r.y + r.h - 16, { size: 14, weight: 700, align: 'right', color: heatColor(v) });
+    text(v, `✗ ${v.tr('forbidden')}`, sx, r.y + r.h - (v.compact ? 50 : 16), { size: 14, weight: 700, align: 'right', color: heatColor(v) });
   }
 }
 
@@ -161,14 +169,16 @@ export function drawEntropy(v: View, r: Rect, i: EntropyInput): void {
     photos(v, rx, ry, rw, y + h, PHOTOS[i.process]);
     banner(v, x, bottom - bh, W, msg);
   } else {
-    y += chips(v, x, y, W, buttons, 2, 32) + 8;
-    const texts = [v.tr('eFormula'), ...(!i.hidden && b.lost > 0 ? [v.tr('eLost', { w: unit(v, b.lost, 'J', 0) })] : [])];
+    // eine Knopfreihe mit Kurznamen und knappe Texte lassen unten Platz für die Fotos
+    y += chips(v, x, y, W, buttons.map((q) => ({ ...q, label: v.tr(`s_${q.id.slice(3)}`), aria: q.label })), 4, 32) + 8;
+    const texts = [v.tr('eFormulaShort'), ...(!i.hidden && b.lost > 0 ? [v.tr('eLostShort', { w: unit(v, b.lost, 'J', 0) })] : [])];
     const th = texts.reduce((sum, t) => sum + wrap(v, t, W, 12.5).length * lineHeight(12.5), 0);
-    const dh = Math.max(180, Math.min(250, bottom - y - 10 - 92 - th - 16 - bannerHeight(v, msg, W) - 8));
+    const dh = Math.max(156, Math.min(230, bottom - y - 10 - 92 - th - 4 - bannerHeight(v, msg, W) - 8 - 86));
     diagram(v, { x, y, w: W, h: dh }, i, b);
     y += dh + 10;
-    y += entropyBars(v, x, y, W, i, b) + 6;
-    y += extra(x, y, W) + 6;
+    y += entropyBars(v, x, y, W, i, b) + 2;
+    for (const t of texts) y += paragraph(v, t, x, y, W, { size: 12.5, color: v.th.muted });
+    y += 4;
     y += banner(v, x, y, W, msg) + 8;
     photos(v, x, y, W, bottom, PHOTOS[i.process]);
   }

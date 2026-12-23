@@ -1,7 +1,7 @@
 /** Ansicht „Energiefluss“: heißes Reservoir → Maschine → Arbeit und Abwärme, maßstäblich. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { banner, bannerHeight, box, coldColor, degrees, facts, heading, heatColor, line, paragraph, text, unit, warnColor, workColor, type Message, type Tv, type View } from './common';
-import { carnotEfficiency, cogeneration, riverWarming, toKelvin, wrongCelsiusEfficiency, engineFlow, type EngineKind } from './model';
+import { carnotEfficiency, cogeneration, riverWarming, roundTo, toKelvin, wrongCelsiusEfficiency, engineFlow, type EngineKind } from './model';
 import { band, particles, straight, type Curve } from './parts';
 import { photos, type Photo } from './tiles';
 
@@ -24,7 +24,12 @@ export const flowValues = (s: FlowState) => {
   const f = engineFlow(s.qh, s.eta, s.hot, s.cold);
   const co = s.kind === 'fernwaerme' ? cogeneration(s.qh, s.eta, s.use) : null;
   const warming = s.kind === 'fluss' ? riverWarming(f.qc, s.river) : null;
-  return { ...f, co, warming };
+  // Angezeigte Werte: erst runden, dann den Rest als Differenz bilden, damit Q_h = W + Q_k aufgeht
+  const qh = roundTo(f.qh, 0);
+  const work = roundTo(f.work, 0);
+  const qc = qh - work;
+  const heat = co ? roundTo(co.heat, 0) : 0;
+  return { ...f, qh, work, qc, co: co && { ...co, power: work, heat, lost: qc - heat }, warming };
 };
 
 const PHOTOS: Record<EngineKind, Photo[]> = {
@@ -187,7 +192,8 @@ export function drawFlow(v: View, r: Rect, s: FlowState): void {
     photos(v, rx, ry, rw, y + h, PHOTOS[s.kind]);
     banner(v, x, bottom - bh, W, msg);
   } else {
-    const h = Math.min(300, Math.max(250, (bottom - y) * 0.46));
+    // mit Zusatzzeile (Fluss, Fernwärme) flacher, damit die Fotoreihe bleibt
+    const h = f.warming !== null || f.co ? 222 : Math.min(300, Math.max(250, (bottom - y) * 0.46));
     sankey(v, { x, y: y + 2, w: W, h }, s);
     y += h + 10;
     y += efficiencyBars(v, x, y, W, s) + 2;
