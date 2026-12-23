@@ -92,7 +92,7 @@ function drawPixel(v: View, r: Rect, s: HideState): number {
     if (wide) text(v, '→', x2 - 16, y + size / 2 + 1, { size: 16, align: 'center', base: 'middle', color: v.th.muted });
     drawByte(v, x2, y2, size, q, s.k, { hidden: secret, flips: p ^ q });
     const d = q - p;
-    const label = secret ? '?' : `${q}${d ? ` (${d > 0 ? '+' : '−'}${Math.abs(d)})` : ` (${v.tr('hSame')})`}`;
+    const label = secret ? '?' : `${q}${d ? ` (${d > 0 ? '+' : '−'}${Math.abs(d)})` : ` (${wide ? v.tr('hSame') : '='})`}`;
     text(v, label, x2 + bw + 6, y2 + size / 2 + 1, { size: 14, weight: d && !secret ? 700 : 400, base: 'middle', color: d && !secret ? badColor(v) : v.th.text });
   }
   const sw: Rect = wide ? { x: x1, y: top + rowH * 3 + 2, w: 160, h: 26 } : { x: right - 84, y: top, w: 84, h: 62 };

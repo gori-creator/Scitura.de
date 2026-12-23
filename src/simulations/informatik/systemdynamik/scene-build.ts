@@ -34,7 +34,7 @@ export function formula(v: Tv, d: DataSet, f: Flow): string {
 const PICTURE: Record<string, ImageKey> = { wanne: 'badewanne', tee: 'thermometer', bakterien: 'petrischale', fische: 'fisch', stausee: 'stausee' };
 export function drawBuild(v: View, r: Rect, s: BuildState): void {
   const wide = !v.compact;
-  titleRow(v, v.tr('bTitle'), r.w, s.hidden ? '' : v.tr('bDev', { p: s.off > 999 ? '> 999' : v.fmt.num(s.off, 1) }));
+  titleRow(v, v.tr(v.compact ? 'bTitleS' : 'bTitle'), r.w, s.hidden ? '' : v.tr('bDev', { p: s.off > 999 ? '> 999' : v.fmt.num(s.off, 1) }));
   const end = footer(v, r, buildMessage(v, s));
   let y = 30;
   y +=
