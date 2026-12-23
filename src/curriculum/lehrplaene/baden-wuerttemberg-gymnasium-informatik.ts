@@ -250,7 +250,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF8",
           title: L("Basisfach: Informationsgesellschaft und Datensicherheit", "Basic course: information society and data security"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung im Vergleich, Signatur, Einwegfunktionen, kryptographische Ziele, Public-Key-Infrastrukturen, Datenschutz und Datensicherheit, massenhafte Datenerhebung bewerten.", "Comparing symmetric and asymmetric encryption, signatures, one-way functions, cryptographic goals, public-key infrastructures, data protection and security, assessing mass data collection."),
-          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren", "https-hybrid"],
         },
         {
           code: "BF9",
@@ -310,7 +310,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF8",
           title: L("Leistungsfach: Informationsgesellschaft und Datensicherheit", "Advanced course: information society and data security"),
           summary: L("Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen.", "As in the basic course, in addition cryptographic hash functions, digital certificates and trust models, attacks such as SQL injection, DDoS and phishing, protective measures."),
-          simulations: ["asymmetrische-verschluesselung", "phishing", "hashwert-signatur", "datenspuren"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "hashwert-signatur", "datenspuren", "https-hybrid"],
         },
         {
           code: "LF9",

@@ -250,7 +250,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
               code: "Q5.2",
               title: L("Sichere Kommunikation", "Secure communication"),
               summary: L("Sicherheitsziele, Prinzip von Kerckhoffs, asymmetrische Verschlüsselung, Einwegfunktionen, Zertifikate und Signaturen.", "Security goals, Kerckhoffs’s principle, asymmetric encryption, one-way functions, certificates and signatures."),
-              simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "one-time-pad"],
+              simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "one-time-pad", "https-hybrid"],
             },
           ],
         },
