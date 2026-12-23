@@ -60,6 +60,262 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialto
 |---|---|---|---|
 | 12 | `potentialtopf` | a square well with two tall walls holding three horizontal energy levels, each with a standing wave of one, two and three half waves | offen |
 
+## Runde 137 · Physik: Bilder für `wechselstrom` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r137-<lauf>`.
+
+Zeiger, Kurven, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/wechselstrom.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fahrraddynamo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 2 | `kurbelgenerator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 3 | `umspannwerk.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 4 | `netztrafo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 5 | `trafostation.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 6 | `induktionsherd.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 7 | `stromzaehler.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 8 | `energiemessgeraet.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 9 | `motorkondensator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 10 | `frequenzweiche.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 11 | `wasserturbine.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 12 | `stromzange.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Spannung erzeugen; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Dynamo am Rad |
+| 2 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Gehäuse mit Kurbel |
+| 3 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | zwei gezeichnete Trafoblöcke mit Isolatoren |
+| 4 | Trafo; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Eisenkern mit zwei Wicklungen |
+| 5 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Häuschen mit zwei Türen |
+| 6 | Spule | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Kochfeld mit zwei Zonen |
+| 7 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zähler |
+| 8 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Steckermessgerät |
+| 9 | Kondensator; Leistung | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zylinder mit zwei Anschlüssen |
+| 10 | R, C, L; Zeigerdiagramm; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Platine |
+| 11 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Schaufelrad |
+| 12 | Elektronen | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Stromzange |
+
+### Prompts
+
+1. > A classic bottle bicycle dynamo mounted on a bicycle fork, its small roller touching the side of the tyre, seen at a slight angle
+2. > A hand-crank generator for school physics with a crank handle, a gear housing and two connected banana leads ending in a small lamp
+3. > An electrical substation with two large grey power transformers with cooling fins and tall ceramic insulators, seen at a slight angle
+4. > A small mains transformer with a laminated iron core and two copper coil windings on a plain mounting bracket
+5. > A small compact neighbourhood transformer substation building with two metal doors and a ventilation grille, no signs
+6. > A black glass induction cooktop with two round cooking zones marked by thin circles, seen at a slight angle from above
+7. > A modern electronic household electricity meter with a small blank display and a sealed grey casing
+8. > A plug-in energy meter socket adapter with a blank grey display and two buttons
+9. > A cylindrical grey metal motor run capacitor with two copper spade terminals on top
+10. > A loudspeaker crossover circuit board with a large copper coil, a blue capacitor and a resistor on a green board
+11. > A stainless steel Francis water turbine runner with curved blades, standing on a plain base
+12. > A digital clamp meter with a blank display, its jaws closed around a single insulated cable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstrom.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `wechselstrom` | a simple wire loop rotating between two magnet poles, connected to a glowing lamp, with a smooth sine-shaped curve of light blue rising beside it | offen |
+
+## Runde 136 · Physik: Bilder für `waermekraftmaschine` · offen (23.12.2026)
+
+**Auftrag:** wie Runde 134, Zweig `bilder/r136-<lauf>`.
+
+Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Maschinen und Geräte dazu. 20 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dampfmaschine.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 2 | `stirlingmotor.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 3 | `motorblock.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 4 | `waermepumpe-aussen.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 5 | `heizkessel-gas.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 6 | `fussbodenheizung.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 7 | `heizkoerper.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 8 | `fernwaermerohre.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 9 | `kraftwerk-am-fluss.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 10 | `zuendkerze.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 11 | `kuehlschrank-kompressor.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 12 | `kuehlschrank-rueckseite.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 13 | `klimageraet.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Energiefluss (Dampfmaschine); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Kessel mit Schwungrad |
+| 2 | Stirling-Prozess; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Modellmotor mit zwei Zylindern |
+| 3 | Viertaktmotor; Energiefluss (Automotor); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Vierzylinderblock |
+| 4 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gehäuse mit Ventilator |
+| 5 | Heizen im Vergleich (Gaskessel) | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Wandkessel mit Flamme |
+| 6 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Boden mit Wärmelinien |
+| 7 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Rippenheizkörper |
+| 8 | Energiefluss (Heizkraftwerk); Üben | ca. 160 × 160 / ca. 110 × 80 | zwei gezeichnete Rohre |
+| 9 | Energiefluss (Kraftwerk am Fluss); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Werk an einer Wasserlinie |
+| 10 | Viertaktmotor; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnete Zündkerze |
+| 11 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter runder Verdichter mit zwei Rohren |
+| 12 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gitter |
+| 13 | Wärmepumpe; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Wandgerät mit Luftströmung |
+
+### Prompts
+
+1. > A small historic stationary steam engine with a horizontal boiler, one cylinder, a connecting rod and a large spoked flywheel, on a plain wooden base, no plaque
+2. > A small tabletop model Stirling engine with a glass displacer cylinder, a brass flywheel and a small flame burner underneath, no brand plate
+3. > A four-cylinder car engine block with a cut-away showing one piston in its cylinder, clean grey metal, no logo
+4. > A generic air-source heat pump outdoor unit with one large round fan behind a grille, standing on small feet, no brand
+5. > A generic white wall-mounted gas condensing boiler with pipes at the bottom, closed front panel, no logo, no display text
+6. > A cut-away floor section showing underfloor heating pipes laid in loops in screed under wooden flooring, seen at a slight angle
+7. > A white panel radiator with a thermostatic valve without any digits, seen slightly from the side
+8. > Two thick insulated district heating pipes running side by side on supports, one with a red ring and one with a blue ring, no lettering
+9. > A generic power station building with one chimney and a cooling water intake next to a calm river, small isolated scene on a narrow strip of bank and water, no signs
+10. > A single new spark plug standing upright, ceramic insulator and metal thread, no printing
+11. > A black dome-shaped refrigerator compressor with short copper pipe stubs on a small mounting plate, no label
+12. > The back of a household refrigerator showing the black condenser grille with its thin pipes and the compressor at the bottom, no stickers
+13. > A generic white split air conditioner indoor unit with an open air flap, no logo, no display digits
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `waermekraftmaschine` | a single engine cylinder with a piston and crankshaft, a warm raspberry block above it and a cool blue block below, one green arrow leaving to the side | offen |
+
+## Runde 135 · Physik: Bilder für `treibhauseffekt` · offen (23.12.2026)
+
+**Auftrag:** wie die Physik-Runden davor, Zweig `bilder/r135-<lauf>`.
+
+Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/treibhauseffekt/<datei>`, Größe wie in der Tabelle. **An jeden Prompt anhängen:** bei „transparent“ „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“; bei „deckend“ „photorealistic, natural light, full-bleed landscape, main motif in the centre, no people, no text, no numbers, no logos“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gewaechshaus.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 2 | `venus.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 3 | `mars.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 4 | `wueste.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 5 | `gletscher.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 6 | `schneefeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 7 | `kuh.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 8 | `reisfeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 9 | `messstation.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 10 | `wetterballon.webp` | 576 × 768 | transparent | treibhauseffekt | mittel | offen |
+| 11 | `satellit.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 12 | `sprudelflasche.webp` | 512 × 768 | transparent | treibhauseffekt | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| 2 | Planeten, Üben | Kugel mit Streifen |
+| 3 | Planeten, Üben | Kugel mit Streifen |
+| 4 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| 5 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| 6 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| 7 | Gase (Methan), Üben | gezeichnete Kuh |
+| 8 | Gase (Methan), Üben | Feld mit Halmen |
+| 9 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| 10 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| 11 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| 12 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+### Prompts
+
+1. > A small glass greenhouse with a sloped glass roof and one open roof window, rows of green plants inside, standing on a lawn in soft sunlight, seen from the front at a slight angle
+2. > The planet Venus as a full globe covered in pale yellow-cream cloud bands, seen from space
+3. > The planet Mars as a full globe with reddish-brown surface features and a small white polar cap, seen from space
+4. > A wide sandy desert with gentle dunes under a clear blue sky at midday
+5. > A mountain glacier with a blue-white ice tongue flowing down between grey rocky slopes under a partly cloudy sky
+6. > A bright field of fresh untouched snow with snowy mountains behind it in full sunlight
+7. > A brown and white cow standing, full body seen from the side
+8. > Flooded rice paddies with rows of young green rice plants, seen at a slight angle, hills in the background
+9. > A small remote atmospheric measurement station with a slender mast and air inlet tubes on a barren volcanic mountain slope, clear sky
+10. > A large white weather balloon with a small instrument box hanging on a thin line below it
+11. > A generic Earth observation satellite with two blue solar panel wings and a few instruments, no flags
+12. > A clear glass bottle of sparkling water with many rising bubbles, without any label
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
+
+## Runde 71 · Informatik: Bilder für `3d-modellierung` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–70 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r71-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Die Modelle, das Dreiecksnetz und die Schichten rechnet und zeichnet die Simulation selbst, weil jede Fläche stimmen muss; die Fotos zeigen echte Gegenstände, Drucker und Drucke. Sieben Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 2 | `lochwuerfel.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 3 | `tasse.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 4 | `anhaenger.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 5 | `spielfigur.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 6 | `stuetzen.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 7 | `druckkopf.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 10 | `zahnrad.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schichten; Üben | 262 × 160 / 306 × 70 | gezeichneter 3D-Drucker | Zeigt das Gerät, um das es geht. |
+| 2 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Würfel mit Loch | Vorlage „Würfel mit Loch“. |
+| 3 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Tasse | Vorlage „Tasse“. |
+| 4 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Schlüsselanhänger | Vorlage „Schlüsselanhänger“. |
+| 5 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Spielfigur | Vorlage „Spielfigur“. |
+| 6 | Üben | 270 × 206 / 287 × 165 | gezeichneter Überhang mit Stützen | Zeigt Stützen am echten Druck. |
+| 7 | Üben | 270 × 206 / 287 × 165 | gezeichnete Düse über Bahnen | Zeigt, wie Schichten entstehen. |
+| 8 | Üben | 270 × 206 / 287 × 165 | gezeichnete Schichten einer Kuppel | Stufen auf runden Flächen. |
+| 9 | Üben | 270 × 206 / 287 × 165 | gezeichnete Spule | Material für den Druck. |
+| 10 | Üben | 270 × 206 / 287 × 165 | gezeichnetes Zahnrad | Teil aus Zylinder und Quadern. |
+| 11 | Üben | 270 × 206 / 287 × 165 | gezeichneter Messschieber | Maße nehmen, bevor man modelliert. |
+
+### Prompts
+
+1. > A small desktop 3D printer with an open frame, one print head and a half-finished orange plastic vase on the print bed, screen switched off, no writing, no logos
+2. > A blue 3D-printed plastic cube with a square hole going straight through from top to bottom, seen from slightly above so that the hole is clearly visible, fine horizontal print layers
+3. > A plain empty blue ceramic mug with straight sides and an angular handle on the right, seen slightly from above so that the empty inside is visible
+4. > A flat orange 3D-printed plastic key ring tag, rounded at one end with a hole and a steel key ring through it, blank surface without any writing
+5. > A single red pawn-like board game piece with a round ball head, a slim neck and a wide round foot, plain plastic
+6. > A 3D-printed plastic part shaped like an upside-down letter L with a long overhang, thin vertical support pillars standing under the overhang, clearly visible, grey plastic
+7. > Close-up of a 3D printer brass nozzle laying down a line of melted orange plastic on top of several visible plastic layers
+8. > A 3D-printed white plastic dome with coarse, clearly visible horizontal layer steps like a staircase, seen from the side
+9. > A round spool of bright orange 3D printing filament, the loose end sticking out, no label, no writing
+10. > A single green plastic gear wheel with twelve teeth and a round hole in the centre, seen from the front at a slight angle
+11. > A steel vernier caliper lying diagonally with slightly opened jaws, blank scale without any digits, only fine lines
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `3d-modellierung` | a wooden desk with a small open-frame 3D printer that has just printed a blue cube with a square hole, in front of it a red ball-headed game piece, an orange key ring tag and a spool of orange filament, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.

@@ -148,7 +148,7 @@ const KS_10_UNITS: CurriculumUnit[] = [
     code: '3',
     title: L('Thermodynamik und Klimaphysik', 'Thermodynamics and climate physics'),
     summary: L('Zustandsänderungen von Gasen, Kreisprozesse, Klimaphysik.', 'Changes of state of gases, thermodynamic cycles, climate physics.'),
-    simulations: ['gasgesetze'],
+    simulations: ['gasgesetze', 'waermekraftmaschine', 'treibhauseffekt'],
   },
   {
     code: '4',
@@ -213,7 +213,7 @@ const HP_12_UNITS: CurriculumUnit[] = [
     code: '2',
     title: L('Elektromagnetische Induktion', 'Electromagnetic induction'),
     summary: L('Induktionsgesetz; LK: Selbstinduktion und Energie des magnetischen Feldes.', 'The law of induction; LK: self-induction and the energy of the magnetic field.'),
-    simulations: ['induktion'],
+    simulations: ['induktion', 'wechselstrom'],
   },
   {
     code: '3.1',

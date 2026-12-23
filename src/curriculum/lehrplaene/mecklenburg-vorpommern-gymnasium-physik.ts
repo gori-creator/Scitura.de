@@ -212,7 +212,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Absolute Temperatur, Ausdehnung fester Körper, Flüssigkeiten und Gase, Anomalie des Wassers; Grundgleichung der Wärmelehre, Wärmeübertragung, Aggregatzustandsänderungen, Wärmepumpe und Verbrennungsmotor.',
             'Absolute temperature, expansion of solids, liquids and gases, the anomaly of water; the basic equation of heat, heat transfer, changes of state, heat pump and combustion engine.',
           ),
-          simulations: ['waermeausdehnung', 'waermetransport', 'teilchenmodell', 'gasgesetze'],
+          simulations: ['waermeausdehnung', 'waermetransport', 'teilchenmodell', 'gasgesetze', 'waermekraftmaschine', 'treibhauseffekt'],
         },
       ],
     },
@@ -349,7 +349,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Lorentzkraft, magnetische Flussdichte, Feld einer Spule, Induktionsgesetz und Lenzsche Regel; im Leistungskurs zusätzlich Selbstinduktion.',
                 'Lorentz force, magnetic flux density, field of a coil, law of induction and Lenz’s law; self-induction in the advanced course.',
               ),
-              simulations: ['lorentzkraft', 'magnetfeld-spule', 'induktion'],
+              simulations: ['lorentzkraft', 'magnetfeld-spule', 'induktion', 'wechselstrom'],
             },
             {
               code: '2.4',
@@ -483,7 +483,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Lorentzkraft, magnetische Flussdichte, Feld einer Spule, Induktionsgesetz und Lenzsche Regel; im Leistungskurs zusätzlich Selbstinduktion.',
                 'Lorentz force, magnetic flux density, field of a coil, law of induction and Lenz’s law; self-induction in the advanced course.',
               ),
-              simulations: ['lorentzkraft', 'magnetfeld-spule', 'induktion'],
+              simulations: ['lorentzkraft', 'magnetfeld-spule', 'induktion', 'wechselstrom'],
             },
             {
               code: '2.4',

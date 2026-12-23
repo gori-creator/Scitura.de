@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" color="currentColor">
+  <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.25">
+    <path d="M30 128 160 170 290 128 160 86Z" fill="none" />
+    <path d="M62.500 117.500 192.500 159.500M95 107 225 149M127.500 96.500 257.500 138.500M62.500 138.500 192.500 96.500M95 149 225 107M127.500 159.500 257.500 117.500" fill="none" />
+  </g>
+  <path d="M100 56 160 76 160 148 100 128Z" fill="currentColor" opacity="0.5" />
+  <path d="M160 76 220 56 220 128 160 148Z" fill="currentColor" opacity="0.32" />
+  <path d="M100 56 160 36 220 56 160 76Z" fill="currentColor" opacity="0.16" />
+  <ellipse cx="160" cy="56" rx="28" ry="9.500" fill="currentColor" opacity="0.6" />
+  <path d="M100 56 160 76 220 56 160 36ZM160 76V148M100 56V128L160 148 220 128V56" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" />
+  <path d="M132 56V14M188 56V14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+  <ellipse cx="160" cy="14" rx="28" ry="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M254 34 278 20 302 34 302 62 278 76 254 62ZM254 34 278 48 302 34M278 48V76M254 62 278 48 302 62" fill="currentColor" fill-opacity="0.12" />
+  </g>
+  <g fill="currentColor">
+    <rect x="22" y="70" width="44" height="6" rx="3" opacity="0.7" />
+    <rect x="18" y="60" width="52" height="6" rx="3" opacity="0.55" />
+    <rect x="20" y="50" width="48" height="6" rx="3" opacity="0.4" />
+    <rect x="28" y="40" width="32" height="6" rx="3" opacity="0.25" />
+  </g>
+</svg>

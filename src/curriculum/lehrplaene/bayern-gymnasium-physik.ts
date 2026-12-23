@@ -224,7 +224,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Spezifische Wärmekapazität, Wärme als Prozessgröße, Wärmeleitung, Konvektion und Wärmestrahlung sowie Treibhauseffekt und Strahlungsgleichgewicht der Erde.",
                 "Specific heat capacity, heat as a process quantity, conduction, convection and thermal radiation, and the greenhouse effect and the Earth’s radiation balance.",
               ),
-              simulations: ['waermetransport'],
+              simulations: ['waermetransport', 'treibhauseffekt'],
             },
           ],
         },
@@ -242,6 +242,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Weitere Aspekte des Klimasystems wie Meeresspiegelanstieg, Rückkopplungen und Kippelemente; alternative Erklärungen für die Erderwärmung physikalisch prüfen.",
                 "Further aspects of the climate system such as sea-level rise, feedbacks and tipping points; checking alternative explanations of global warming with physics.",
               ),
+              simulations: ['treibhauseffekt'],
             },
             {
               code: "4.2",
@@ -406,7 +407,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Umkehrbare und nicht umkehrbare Vorgänge, Energieentwertung und Wirkungsgrad sowie Fragen der heutigen und künftigen Energieversorgung.",
                 "Reversible and irreversible processes, energy degradation and efficiency, and questions about today’s and future energy supply.",
               ),
-              simulations: ["energieversorgung"],
+              simulations: ["energieversorgung", 'waermekraftmaschine'],
             },
           ],
         },
@@ -498,7 +499,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Induktionsgesetz und Wechselspannung, Selbstinduktion, technische Anwendungen sowie der elektromagnetische Schwingkreis im Vergleich zum Federpendel.",
             "Law of induction and alternating voltage, self-induction, technical applications, and the electromagnetic LC circuit compared with the spring pendulum.",
           ),
-          simulations: ["induktion", "interferenz", "resonanz", "federpendel", "schwingkreis"],
+          simulations: ["induktion", "interferenz", "resonanz", "federpendel", "schwingkreis", "wechselstrom"],
         },
         {
           code: "3",
@@ -573,7 +574,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Induktion, Schaltvorgänge an Spulen, Schwingkreis mit Differentialgleichung, gedämpfte und erzwungene Schwingungen mit Resonanz sowie Wechselstromkreise mit Zeigern.",
             "Induction, switching processes with coils, the LC circuit with its differential equation, damped and forced oscillations with resonance, and AC circuits with phasors.",
           ),
-          simulations: ["induktion", "resonanz", "federpendel"],
+          simulations: ["induktion", "resonanz", "federpendel", "wechselstrom"],
         },
         {
           code: "E3",

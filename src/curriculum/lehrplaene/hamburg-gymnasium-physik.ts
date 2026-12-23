@@ -84,7 +84,7 @@ const T_3_2: CurriculumUnit = {
     'Temperatur als Maß für die Bewegungsenergie der Teilchen, Wärmetransport, elektromagnetisches Spektrum, Strahlungsgleichgewicht der Erde, Atmosphäre und Treibhauseffekt.',
     'Temperature as a measure of the kinetic energy of particles, heat transfer, the electromagnetic spectrum, the Earth’s radiation balance, the atmosphere and the greenhouse effect.',
   ),
-  simulations: ["teilchenmodell", "waermeausdehnung", "waermetransport", "em-spektrum"],
+  simulations: ["teilchenmodell", "waermeausdehnung", "waermetransport", "em-spektrum", 'treibhauseffekt'],
 };
 
 const T_2_2: CurriculumUnit = {
@@ -155,7 +155,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Magnetischer Fluss und Induktionsgesetz, Lenzsche Regel, technische Anwendungen; eA: differenzielle Form, Induktivität und Selbstinduktion.',
       'Magnetic flux and the law of induction, Lenz’s law, technical applications; eA: differential form, inductance and self-induction.',
     ),
-    simulations: ['induktion'],
+    simulations: ['induktion', 'wechselstrom'],
   },
   {
     code: '2.1',
