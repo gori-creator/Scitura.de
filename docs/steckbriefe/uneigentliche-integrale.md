@@ -43,3 +43,7 @@ Grundniveau: Wert im Unendlichen, Wert am Pol, konvergent oder divergent, Expone
 ## Modellgrenzen
 
 Fluchtenergie ohne Luft, Drehung und andere Himmelskörper. Das Konzentrationsmodell lässt Aufnahme und Verteilung weg. Das Horn ist ein mathematischer Körper: Materie besteht aus Atomen, „unendlich dünn“ gibt es nicht.
+
+## Aufgabenlinks
+
+Bei `_hide=1` bleiben nur die Graphen der Integranden sichtbar. Wertetabellen, Integralwert-Kurven, Summen und Grenzwerte sind ausgeblendet, damit die Lösung nirgends ablesbar ist.
