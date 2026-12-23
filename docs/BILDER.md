@@ -5854,6 +5854,25 @@ Steckbrief: `docs/informatik/steckbriefe/k-means.md`. Ablage `src/assets/sims/k-
 | `waesche` | `src/assets/sims/k-means/waeschestapel.webp` | 512 × 384 | Grenzen (Zufall), Irrtum 6, Üben | gezeichneter Stapel Wäsche |
 | `stuecke` | `src/assets/sims/k-means/pizzastuecke.webp` | 512 × 384 | Irrtum 3, Grenzen (Größen), Üben | vier gezeichnete Stücke |
 
+### Wissensbasis und Schlussfolgern (wissensbasis)
+
+Steckbrief: `docs/informatik/steckbriefe/wissensbasis.md`. Ablage `src/assets/sims/wissensbasis/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 1 noch nicht geliefert (Runde 133 Nr. 1); Titelbild Runde 133 Nr. 2, bis dahin `thumb.svg`. Stammbaum, Suchbaum, Regeln und Balken sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 133.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `karteikasten` | `src/assets/sims/wissensbasis/karteikasten.webp` (aus `klassifikation/karteikasten.webp`) | wie dort | Fakten, Vorwärtsverkettung, Aufgaben, Grenzen | gezeichneter Kasten mit Karten |
+| `lupe` | `src/assets/sims/wissensbasis/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Anfrage, Vorwärtsverkettung, Aufgaben | gezeichnete Lupe |
+| `puzzle` | `src/assets/sims/wissensbasis/puzzle.webp` (aus `er-modell/puzzle.webp`) | wie dort | Beide Wege, Aufgaben, Schleife | vier gezeichnete Puzzleteile |
+| `regal` | `src/assets/sims/wissensbasis/buecherregal.webp` (aus `er-modell/buecherregal.webp`) | wie dort | Fakten, Geschlossene Welt, Aufgaben | gezeichnetes Regal |
+| `laptop` | `src/assets/sims/wissensbasis/laptop.webp` (aus `naechste-nachbarn/laptop.webp`) | wie dort | Regel oder gelernt | gezeichneter Laptop |
+| `pinguin` | `src/assets/sims/wissensbasis/pinguin.webp` (aus `entscheidungsbaum/pinguin.webp`) | wie dort | Tierauswahl, Ausnahme, Aufgaben | gezeichneter Pinguin |
+| `papagei` | `src/assets/sims/wissensbasis/papagei.webp` (aus `sprachmodell/papagei.webp`) | wie dort | Tierauswahl, Ausnahme | gezeichneter Papagei |
+| `frosch` | `src/assets/sims/wissensbasis/frosch.webp` (aus `sprachmodell/frosch.webp`) | wie dort | Tierauswahl, Falsche Regel | gezeichneter Frosch |
+| `delfin` | `src/assets/sims/wissensbasis/delfin.webp` (aus `entscheidungsbaum/delfin.webp`) | wie dort | Tierauswahl | gezeichneter Delfin |
+| `hund` | `src/assets/sims/wissensbasis/hund.webp` (aus `entscheidungsbaum/hund.webp`) | wie dort | Tierauswahl, Geschlossene Welt | gezeichneter Hund |
+| `fledermaus` | `src/assets/sims/wissensbasis/fledermaus.webp` (aus `entscheidungsbaum/fledermaus.webp`) | wie dort | Tierauswahl, Geschlossene Welt, Aufgaben | gezeichnete Fledermaus |
+| `arztkoffer` | `src/assets/sims/wissensbasis/arztkoffer.webp` | 512 × 384 | Regel oder gelernt (Expertensystem) | gezeichneter Koffer mit Kreuz |
+
 ### Gefahren erkennen: Phishing und Schutzziele (phishing)
 
 Steckbrief: `docs/informatik/steckbriefe/phishing.md`. Ablage `src/assets/sims/phishing/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 121 Nr. 1–6); Titelbild Runde 121 Nr. 7, bis dahin `thumb.svg`. Nachrichten, Adressen und Kalender sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 121.

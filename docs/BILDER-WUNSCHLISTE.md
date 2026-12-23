@@ -1,5 +1,25 @@
 # Bilder-Wunschliste
 
+## Runde 133 · Informatik: Bilder für `wissensbasis` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r133-<lauf>`.
+
+Stammbaum, Suchbaum und Regeln zeichnet die Simulation selbst. Elf Fotos (Karteikasten, Lupe, Puzzle, Bücherregal, Laptop und sechs Tiere) sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/wissensbasis.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `arztkoffer.webp` | 512 × 384 | transparent | wissensbasis | mittel | offen |
+
+**1. `arztkoffer.webp`** – Regel oder gelernt (nur Sinnbild für Expertensysteme).
+
+> A closed classic leather doctor's bag with a metal clasp, standing on a table, no symbols
+
+**2. Titelbild `wissensbasis`** (Regeln `docs/VORSCHAUBILDER.md`, Ablage `incoming/vorschau/`), Motiv:
+
+> a wooden card index drawer with plain cards next to small blank wooden name badges connected by thin cords in the shape of a family tree
+
 ## Runde 130 · Informatik: Bilder für `https-hybrid` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r130-<lauf>`.
