@@ -1,5 +1,63 @@
 # Bilder-Wunschliste
 
+## Runde 74 · Informatik: Bilder für `steganografie` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–73 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r74-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Pixelbilder, Bits, Briefe und Vergleich zeichnet und rechnet die Simulation selbst; die Fotos zeigen echte Verstecke und Alltagsgegenstände. Acht Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder lesbare Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/steganografie.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `papierkorb.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 2 | `geheimtinte.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 3 | `blattinsekt.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 4 | `heuhaufen.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 5 | `buchversteck.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 6 | `bilderrahmen.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 7 | `wasserzeichen.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 8 | `mikropunkt.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 9 | `geheimfach.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Vergleich; Üben | 218 × 120 / 140 × 90 | gezeichneter Papierkorb | Zeigt, dass die Nachricht verloren ist. |
+| 2 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Blatt mit Flamme | Unsichtbare Tinte als klassisches Versteck. |
+| 3 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Insekt zwischen Blättern | Tarnung in der Natur als Vergleich. |
+| 4 | Üben | 270 × 206 / 310 × 150 | gezeichneter Heuhaufen | Suche nach etwas Verstecktem. |
+| 5 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Buch mit Fach | Gegenstand als Versteck. |
+| 6 | Üben | 270 × 206 / 310 × 150 | gezeichneter Rahmen mit Landschaft | Bild als Träger der Nachricht. |
+| 7 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Papier mit Oval | Verstecktes Merkmal im Papier. |
+| 8 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Blatt mit Punkt | Sehr kleine Nachricht. |
+| 9 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schublade mit Fach | Doppelter Boden als Versteck. |
+
+### Prompts
+
+1. > A plain wire-mesh waste paper basket with a few crumpled sheets of blank white paper, one crumpled sheet lying next to it, no writing
+2. > A sheet of slightly wavy cream paper with pale brown wavy lines appearing in the middle as if invisible ink had been warmed, half a lemon and a thin brush lying next to it, abstract lines only, no letters, no writing
+3. > A green leaf insect sitting perfectly camouflaged on a twig among similar green leaves, close-up
+4. > A small pile of golden hay with one shiny steel sewing needle just visible on top
+5. > An old thick opened book with a rectangular compartment cut into its pages, a small brass key lying inside, the surrounding page blurred and blank, no readable text
+6. > A simple wooden picture frame containing a small painted landscape with green hills, a lake and blue sky, seen straight from the front, no signature, no writing
+7. > A blank sheet of thick handmade paper held against bright light by a wooden clip so that a faint watermark of a tree becomes visible inside the paper, no letters, no digits
+8. > A tiny round black dot of film held by fine steel tweezers in front of a plain light background, macro photograph, no writing
+9. > An antique wooden desk drawer pulled open with a small secret compartment under a lifted false bottom, empty, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `steganografie` | a desk with a printed landscape photo of a beach made of clearly visible square pixels, a magnifying glass lying on one corner of it, next to it a sealed envelope, soft daylight, no people, no digits, no writing | offen |
+
 ## Runde 73 · Informatik: Bilder für `rechenmaschinen` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–72 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r73-<lauf>`.

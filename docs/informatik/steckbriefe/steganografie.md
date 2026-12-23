@@ -46,4 +46,4 @@ Klassenstufen: 7–10 · Länder: HB 2.2; HH W2 (2) (aus `docs/INFORMATIK-PLAN.m
 
 ## Bilder
 
-Runde 74 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+8 Fotos aus anderen Simulationen übernommen, 9 neue und das Titelbild bestellt: Runde 74 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

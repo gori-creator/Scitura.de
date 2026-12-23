@@ -6163,6 +6163,30 @@ Steckbrief: `docs/informatik/steckbriefe/rechenmaschinen.md`. Ablage `src/assets
 | `rechenschieber` | `src/assets/sims/rechenmaschinen/rechenschieber.webp` | 384 × 384 | Üben | gezeichneter Rechenschieber |
 | `taschenrechner` | `src/assets/sims/rechenmaschinen/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
 
+### Steganografie: versteckte Botschaften (steganografie)
+
+Steckbrief: `docs/informatik/steckbriefe/steganografie.md`. Ablage `src/assets/sims/steganografie/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 noch nicht geliefert (Runde 74 Nr. 1–9); Titelbild Runde 74 Nr. 10, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 74.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `brief` | `src/assets/sims/steganografie/brief-siegel.webp` (aus `haeufigkeitsanalyse/brief-siegel.webp`) | 384 × 384 | Im Text | gezeichnetes Motiv |
+| `umschlag` | `src/assets/sims/steganografie/briefumschlag.webp` (aus `haeufigkeitsanalyse/briefumschlag.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/steganografie/lupe.webp` (aus `vigenere/lupe.webp`) | 384 × 384 | Auslesen; Vergleich; Üben | gezeichnetes Motiv |
+| `scheibe` | `src/assets/sims/steganografie/chiffrierscheibe.webp` (aus `vigenere/chiffrierscheibe.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `zettel` | `src/assets/sims/steganografie/zettel.webp` (aus `vigenere/zettel.webp`) | 384 × 384 | Vergleich | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/steganografie/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Verstecken; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/steganografie/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `wachstafel` | `src/assets/sims/steganografie/wachstafel.webp` (aus `transposition/wachstafel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `papierkorb` | `src/assets/sims/steganografie/papierkorb.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Papierkorb |
+| `geheimtinte` | `src/assets/sims/steganografie/geheimtinte.webp` | 384 × 384 | Üben | gezeichnetes Blatt mit Flamme |
+| `tarnung` | `src/assets/sims/steganografie/blattinsekt.webp` | 384 × 384 | Üben | gezeichnetes Insekt zwischen Blättern |
+| `heuhaufen` | `src/assets/sims/steganografie/heuhaufen.webp` | 384 × 384 | Üben | gezeichneter Heuhaufen |
+| `buchversteck` | `src/assets/sims/steganografie/buchversteck.webp` | 384 × 384 | Üben | gezeichnetes Buch mit Fach |
+| `bilderrahmen` | `src/assets/sims/steganografie/bilderrahmen.webp` | 384 × 384 | Üben | gezeichneter Rahmen mit Landschaft |
+| `wasserzeichen` | `src/assets/sims/steganografie/wasserzeichen.webp` | 384 × 384 | Üben | gezeichnetes Papier mit Oval |
+| `mikropunkt` | `src/assets/sims/steganografie/mikropunkt.webp` | 384 × 384 | Üben | gezeichnetes Blatt mit Punkt |
+| `schubfach` | `src/assets/sims/steganografie/geheimfach.webp` | 384 × 384 | Üben | gezeichnete Schublade mit Fach |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

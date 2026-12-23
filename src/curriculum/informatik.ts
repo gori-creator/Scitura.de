@@ -1251,7 +1251,21 @@ export const informatik: Subject = {
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md
-          planned('steganografie', L('Steganografie: versteckte Botschaften', 'Steganography: hidden messages'), [7, 10]),
+          {
+            id: 'steganografie',
+            status: 'ready',
+            slug: L('steganografie-versteckte-botschaften', 'steganography-hidden-messages'),
+            title: L('Steganografie: versteckte Botschaften', 'Steganography: hidden messages'),
+            summary: L(
+              'Verstecke eine Nachricht in den letzten Bits eines Pixelbilds und lies sie wieder aus. Finde Botschaften in Briefen, decke verdächtige Bitebenen auf und vergleiche Verstecken mit Verschlüsseln. Mit Aufgaben auf zwei Niveaus.',
+              'Hide a message in the last bits of a pixel image and read it out again. Find messages in letters, uncover suspicious bit planes and compare hiding with encrypting. With tasks on two levels.',
+            ),
+            grades: [7, 10],
+            keywords: L(
+              ['Steganografie', 'versteckte Nachricht', 'niederwertigstes Bit', 'LSB', 'Pixel', 'Farbwert', 'Bitebene', 'Geheimschrift', 'Verschlüsselung', 'Akrostichon'],
+              ['steganography', 'hidden message', 'least significant bit', 'LSB', 'pixel', 'colour value', 'bit plane', 'secret writing', 'encryption', 'acrostic'],
+            ),
+          },
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
