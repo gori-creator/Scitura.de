@@ -115,7 +115,7 @@ function convergence(v: View, r: Rect, s: PhotonState, list: Uint8Array, p: numb
   });
   if (s.hidden) return;
   curve(v, ax, 0, lg(n), () => p, { color: v.th.text, width: 1.3, dash: [6, 4] });
-  for (const sign of [-1, 1]) curve(v, ax, 0, lg(n), (u) => p + sign * spread(p, 10 ** u), { color: withAlpha(v.th.text, 0.35), width: 1, dash: [2, 3] });
+  for (const sign of [-1, 1]) curve(v, ax, 0, lg(n), (u) => Math.max(0, Math.min(1, p + sign * spread(p, 10 ** u))), { color: withAlpha(v.th.text, 0.35), width: 1, dash: [2, 3] });
   const pts = runningShare(list, logPoints(Math.min(s.count, s.shown)));
   for (let i = 1; i < pts.length; i++) segment(v, ax.x(lg(pts[i - 1]!.n)), ax.y(pts[i - 1]!.share), ax.x(lg(pts[i]!.n)), ax.y(pts[i]!.share), d1Color(v), 2.4);
   if (legH)

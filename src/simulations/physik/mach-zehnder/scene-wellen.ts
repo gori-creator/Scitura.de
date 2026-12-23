@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { arrow, chips, d1Color, d2Color, degrees, dot, frame, line, lowerColor, nm, paragraph, percent, segment, table, text, upperColor, type Message, type Tv, type View } from './common';
 import { abs2, amplitudeSteps, extraPath, GLASS_N, outputs, percentParts, phaseDegrees, rad, waves, type C } from './model';
-import { axes, curve, legend } from './parts';
+import { axes, bar, curve, legend } from './parts';
 import { photos } from './tiles';
 
 export type Darst = 'welle' | 'zeiger' | 'matrix';
@@ -17,6 +17,18 @@ export interface WellenState {
   /** Wellenlänge in nm. */
   lam: number;
   hidden: boolean;
+}
+
+/** Anteile an den Ausgängen als Balken (nur, wenn darunter Platz bleibt). */
+function shareBars(v: View, x: number, y: number, w: number, bottom: number, s: WellenState): void {
+  if (bottom - y < 48) return;
+  const t = wellenValues(s);
+  ([
+    ['D1', t.d1, t.p1, d1Color(v)],
+    ['D2', t.d2, t.p2, d2Color(v)],
+  ] as const).forEach(([name, share, p, color], i) => {
+    bar(v, { x, y: y + i * 24, w, h: 20 }, name, s.hidden ? 0 : share, s.hidden ? '?' : percent(v, p), color, 34, 62);
+  });
 }
 
 /** Zahlen der Ansicht; alle Anzeigen bauen auf denselben Werten auf. */
@@ -137,7 +149,7 @@ function drawPhasors(v: View, r: Rect, s: WellenState): void {
   const t = wellenValues(s);
   const wide = !v.compact;
   const pw = wide ? r.w * 0.64 : r.w;
-  const ph = wide ? r.h - 24 : Math.max(130, r.h - 104);
+  const ph = wide ? r.h - 76 : Math.max(130, r.h - 156);
   phasor(v, { x: r.x, y: r.y, w: pw / 2, h: ph }, v.tr('axD1'), t.phi, 1, d1Color(v), s.hidden);
   phasor(v, { x: r.x + pw / 2, y: r.y, w: pw / 2, h: ph }, v.tr('axD2'), t.phi, -1, d2Color(v), s.hidden);
   legend(v, r.x, r.y + ph + 2, pw, [
@@ -145,10 +157,14 @@ function drawPhasors(v: View, r: Rect, s: WellenState): void {
     { label: v.tr('lgUpper'), color: upperColor(v) },
   ]);
   if (wide) {
+    shareBars(v, r.x, r.y + ph + 26, pw, r.y + r.h, s);
     const x = r.x + pw + 10;
     const h = valueTable(v, x, r.y, r.w - pw - 10, s, true);
     if (r.h - h > 50) paragraph(v, v.tr('phNote'), x, r.y + h + 6, r.w - pw - 10, { size: 12, color: v.th.muted });
-  } else valueTable(v, r.x, r.y + ph + 22, r.w, s, false);
+  } else {
+    const h = valueTable(v, r.x, r.y + ph + 22, r.w, s, false);
+    shareBars(v, r.x, r.y + ph + 28 + h, r.w, r.y + r.h, s);
+  }
 }
 
 /** Komplexe Zahl mit zwei Nachkommastellen, z. B. „0,50 − 0,50 i“. */
@@ -179,5 +195,6 @@ function drawMatrices(v: View, r: Rect, s: WellenState): void {
     ['D2', q(complexText(v, steps.end[0])), q(v.fmt.fixed(abs2(steps.end[0]), 3))],
   ];
   y += table(v, r.x, y, r.w, [v.tr('mOut'), v.tr('mAmp'), v.tr('mProb')], end, { widths: [1.1, 1.2, 1], rowH: 21 }) + 6;
-  if (r.y + r.h - y > 34) paragraph(v, v.tr('mNote'), r.x, y, r.w, { size: 12, color: v.th.muted });
+  if (r.y + r.h - y > 34) y += paragraph(v, v.tr('mNote'), r.x, y, r.w, { size: 12, color: v.th.muted });
+  shareBars(v, r.x, y + 8, r.w, r.y + r.h, s);
 }

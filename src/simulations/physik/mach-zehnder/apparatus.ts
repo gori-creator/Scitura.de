@@ -59,8 +59,8 @@ export function geometry(r: Rect, bare = false): Geometry {
   const x1 = x0 + Math.max(laserW + 42, r.w * 0.25);
   const xd = r.x + r.w - 26;
   const x2 = Math.min(r.x + r.w * 0.7, xd - 66);
-  const yt = r.y + (bare ? 34 : 60);
-  const yb = r.y + r.h - (bare ? 14 : 36);
+  const yt = r.y + (bare ? 44 : 60);
+  const yb = r.y + r.h - (bare ? 12 : 42);
   return { x0, x1, x2, xd, yt, yb, yd2: r.y + (bare ? 10 : 18), laserW };
 }
 
@@ -246,7 +246,7 @@ export function drawApparatus(v: View, r: Rect, o: Apparatus): Geometry {
     g.strokeStyle = mainColor(v);
     g.lineWidth = 2.5;
     g.beginPath();
-    g.arc(hx, hy, 22, 0, Math.PI * 2);
+    g.arc(hx, hy, o.highlight === 'd1' || o.highlight === 'd2' ? 19 : 22, 0, Math.PI * 2);
     g.stroke();
     g.restore();
   }
@@ -285,7 +285,7 @@ export function partPosition(G: Geometry, part: Part): Point {
 function labels(v: View, r: Rect, G: Geometry, o: Apparatus): void {
   const { x0, x1, x2, xd, yt, yb, yd2, laserW } = G;
   const muted = v.th.muted;
-  const under = yb + 30;
+  const under = yb + 36;
   const small = { size: 12, color: muted } as const;
   const xm = (x1 + x2) / 2;
   const ym = (yt + yb) / 2;
@@ -293,9 +293,9 @@ function labels(v: View, r: Rect, G: Geometry, o: Apparatus): void {
   text(v, v.tr('lBs1'), x1, under, { ...small, align: 'center' });
   text(v, v.tr('lMirror'), x2, under, { ...small, align: 'center' });
   text(v, v.tr('lMirror'), x1 - 20, yt + 4, { ...small, align: 'right' });
-  text(v, v.tr(o.bs2 ? 'lBs2' : 'lGone'), x2 + 12, yt + 48, small);
+  text(v, v.tr(o.bs2 ? 'lBs2' : 'lGone'), x2 + 14, yt + Math.min(48, yb - yt - 16), small);
   // Detektoren
-  text(v, 'D1', xd, yt - 20, { size: 13, weight: 700, color: d1Color(v), align: 'center' });
+  text(v, 'D1', xd, yt - 23, { size: 13, weight: 700, color: d1Color(v), align: 'center' });
   if (o.d1Text) text(v, o.d1Text, Math.min(xd, r.x + r.w - measure(v, o.d1Text, 12.5, 700) / 2), yt + 31, { size: 12.5, weight: 700, align: 'center' });
   const d2 = o.d2Text ? `D2: ${o.d2Text}` : 'D2';
   line(v, d2, x2 + 20, yd2 + 5, r.x + r.w - x2 - 22, { size: 13, weight: 700, color: d2Color(v) });
@@ -306,7 +306,7 @@ function labels(v: View, r: Rect, G: Geometry, o: Apparatus): void {
   if (o.phaseText !== undefined && o.phaseText) line(v, o.phaseText, xm - (x2 - x1) / 2 + 14, yt - 22, x2 - x1 - 28, { size: 12.5, weight: 700, color: upperColor(v) });
   const side = o.rotator ?? o.obstacle;
   if (side) line(v, side, x1 + 20, ym + 4, x2 - x1 - 28, { size: 12.5, weight: 700, color: o.rotator ? upperColor(v) : v.th.text });
-  if (o.filter) text(v, o.filter, x2 - 16, yt + 50, { size: 12.5, weight: 700, align: 'right' });
+  if (o.filter) line(v, o.filter, x2 + 12, yt + 66, r.x + r.w - x2 - 14, { size: 12.5, weight: 700 });
 }
 
 export function ball(v: View, [x, y]: Point, radius: number, color: string): void {

@@ -413,7 +413,7 @@ export const STRINGS = {
     c_pumpe: 'Pump changes the pressure',
     c_glasrohr: 'Glass lengthens the light path',
     c_zaehler: 'Counting clicks',
-    c_uhr: 'Time: phase as a pointer',
+    c_uhr: 'Time: phase as a phasor',
     c_wuerfel: 'Chance in each event',
     c_muenze: 'Random choice',
     c_labyrinth: 'Which way?',

@@ -1,7 +1,7 @@
 /** Ansicht „Verzögerte Wahl“: Strahlteiler drin oder draußen, Zeitpunkt der Entscheidung. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawApparatus, type Photon } from './apparatus';
-import { chips, d1Color, dot, frame, line, mainColor, paragraph, percent, segment, table, text, type Message, type Tv, type View } from './common';
+import { chips, d1Color, dot, frame, line, measure, mainColor, paragraph, percent, segment, table, text, type Message, type Tv, type View } from './common';
 import { choiceRun, choiceTally, outputs, percentParts, rad } from './model';
 import { photos } from './tiles';
 
@@ -96,5 +96,9 @@ function timeline(v: View, r: Rect, s: WahlState, t: number | null): void {
   if (t !== null) dot(v, x0 + (x1 - x0) * t, y, 4.5, d1Color(v));
   text(v, v.tr('tlStart'), x0, y + 19, { size: 12, color: v.th.muted });
   text(v, v.tr('tlEnd'), x1, y + 19, { size: 12, color: v.th.muted, align: 'right' });
-  line(v, v.tr('tlChoose'), Math.max(x0 + 80, Math.min(x1 - 80, at)), y + 19, 80, { size: 12, color: mainColor(v), align: 'center', weight: 700 });
+  // Die Wahl-Beschriftung weicht Start und Messung aus
+  const half = measure(v, v.tr('tlChoose'), 12, 700) / 2 + 8;
+  const lo = x0 + measure(v, v.tr('tlStart'), 12) + half;
+  const hi = x1 - measure(v, v.tr('tlEnd'), 12) - half;
+  text(v, v.tr('tlChoose'), Math.max(lo, Math.min(hi, at)), y + 19, { size: 12, color: mainColor(v), align: 'center', weight: 700 });
 }

@@ -21,7 +21,7 @@ export const showSolution = (s: Pick<QuizState, 'verdict' | 'tries'>): boolean =
 function figure(v: View, r: Rect, task: Task): void {
   const f = task.figure!;
   if (f.type === 'setup') {
-    drawApparatus(v, r, { bs2: f.bs2, shares: null, bare: true, rotator: f.rotator ? ' ' : undefined, obstacle: f.obstacle ? ' ' : undefined, phaseText: f.plate ? '' : undefined, cells: f.cells });
+    drawApparatus(v, r, { bs2: f.bs2, shares: null, bare: true, rotator: f.rotator ? ' ' : undefined, obstacle: f.obstacle ? ' ' : undefined, phaseText: f.plate ? '' : undefined, cells: f.cells, filter: f.filter ? ' ' : undefined });
     return;
   }
   const ax = axes(v, r, [0, 360], [0, 1.08], { xTicks: [0, 90, 180, 270, 360], yTicks: [0, 1], fx: (u) => `${u}°`, head: v.tr('axFringe') });
@@ -53,7 +53,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     else {
       // Am Handy nur, wenn darunter Platz für Antworten und Rückmeldung bleibt
       const need = task.options ? 250 : 110;
-      const fh = Math.min(100, bottom - y - need);
+      const fh = Math.min(120, bottom - y - need);
       if (fh >= 70) {
         figure(v, { x, y, w: full, h: fh }, task);
         y += fh + 4;
@@ -74,7 +74,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, task.unit ? v.tr('qHowUnit', { u: task.unit }) : v.tr('qHowNum'), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
     const mine = s.answer.trim();
     if (mine) {
-      text(v, v.tr('qYour', { a: `${mine}${task.unit ? ` ${task.unit}` : ''}` }), x, y + 14, { size: 14, weight: 700 });
+      text(v, v.tr('qYour', { a: `${mine}${task.unit ? (task.unit === '°' ? '°' : ` ${task.unit}`) : ''}` }), x, y + 14, { size: 14, weight: 700 });
       y += 22;
     }
   }

@@ -11,7 +11,7 @@ export interface Txt {
 }
 
 export type Figure =
-  | { type: 'setup'; bs2: boolean; rotator?: boolean; obstacle?: boolean; plate?: boolean; cells?: boolean }
+  | { type: 'setup'; bs2: boolean; rotator?: boolean; obstacle?: boolean; plate?: boolean; cells?: boolean; filter?: boolean }
   | { type: 'fringe'; v: number };
 
 export interface Task {
@@ -303,7 +303,7 @@ function eraserTask(rand: Rand, round: number): Body {
           ],
           why: tx('Der Radierer sortiert aus: Die Filter unter 45° und 135° ergeben entgegengesetzte Streifen, zusammen wieder flach.', 'The eraser sorts: the 45° and 135° filters give opposite fringes that add up to a flat line.'),
           photos: ['polhalter', 'kino', 'lcd'],
-          figure: { type: 'setup', bs2: true, rotator: true },
+          figure: { type: 'setup', bs2: true, rotator: true, filter: true },
         },
       ],
       rand,
@@ -322,7 +322,7 @@ function eraserTask(rand: Rand, round: number): Body {
     unit: '%',
     solution: both((l) => `P(D1) = (1 + cos ${deg}°)/4 = ${nf(value, l, 1)} %. ${l === 'de' ? 'Die Hälfte aller Photonen hält das Filter auf.' : 'The filter stops half of all photons.'}`),
     photos: ['polhalter', 'brille', 'detektor'],
-    figure: { type: 'setup', bs2: true, rotator: true },
+    figure: { type: 'setup', bs2: true, rotator: true, filter: true },
   };
 }
 
