@@ -54,8 +54,8 @@ export function drawMotifs(v: View, r: Rect, s: MotifView): void {
     const end = drawAll(v, { x, y: top, w, h: 0 }, 25, s) + 12;
     const tw = (w - 12) / 2;
     if (bottom - end > 60) {
-      drawTile(v, { x, y: end, w: tw, h: bottom - end }, 'zebra', tr('picZebra'));
-      drawTile(v, { x: x + tw + 12, y: end, w: tw, h: bottom - end }, 'schach', tr('picChess'));
+      drawTile(v, { x, y: end, w: tw, h: bottom - end }, 'zebra', s.hidden ? '' : tr('picZebra'));
+      drawTile(v, { x: x + tw + 12, y: end, w: tw, h: bottom - end }, 'schach', s.hidden ? '' : tr('picChess'));
     }
     return;
   }
@@ -64,7 +64,7 @@ export function drawMotifs(v: View, r: Rect, s: MotifView): void {
   const used = paragraph(v, tr(readingKey(s)), x, top, w, { size: 12, color: v.th.muted, maxLines: 4 });
   drawLengths(v, { x, y: top + used + 4, w, h: side - used - 4 }, s);
   const y = drawAll(v, { x: 8, y: top + side + 10, w: r.w - 16, h: 0 }, 24, s) + 10;
-  if (bottom - y > 80) drawTile(v, { x: 8, y, w: r.w - 16, h: bottom - y }, 'zebra', tr('picZebra'));
+  if (bottom - y > 80) drawTile(v, { x: 8, y, w: r.w - 16, h: bottom - y }, 'zebra', s.hidden ? '' : tr('picZebra'));
 }
 const readingKey = (s: MotifView): string => `${s.hidden ? 'mRead' : 'mMarks'}${s.dir === 'zeilen' ? 'Row' : 'Col'}`;
 /** Kurzer Strich am Anfang jedes Laufs, quer zur Leserichtung. */

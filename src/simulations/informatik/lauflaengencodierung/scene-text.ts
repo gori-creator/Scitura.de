@@ -60,7 +60,7 @@ export function drawText(v: View, r: Rect, s: TextView): void {
     } else y += (part === 'word' ? drawLetters(v, 8, y, w, s) : drawCodes(v, 8, y, w, s)) + 10;
   });
   if (s.error) return;
-  sizeBars(v, { x: 8, y, w, h: 48 }, s.word.length, s.hidden ? null : s.packed.length, (n) => tr('chars', { n }));
+  sizeBars(v, { x: 8, y, w, h: 48 }, s.hidden && !known ? null : s.word.length, s.hidden && known ? null : s.packed.length, (n) => tr('chars', { n }));
   y += 58;
   const free = bottom - y;
   if (wide) {
