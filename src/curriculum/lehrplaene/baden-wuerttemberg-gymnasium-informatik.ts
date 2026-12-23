@@ -174,7 +174,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.M1",
           title: L("IMP Mathematik: Mathematische Grundlagen der Kryptologie (RSA)", "IMP mathematics: mathematical foundations of cryptology (RSA)"),
           summary: L("Modulare Arithmetik, Kongruenzgleichungen mit dem euklidischen Algorithmus, Cäsar als modulare Addition, modulare Multiplikation und Inverse, Einwegfunktion Primfaktorprodukt, modulares Potenzieren, RSA an kleinen Beispielen.", "Modular arithmetic, congruence equations with the Euclidean algorithm, Caesar as modular addition, modular multiplication and inverses, one-way function product of primes, modular exponentiation, RSA with small examples."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "rsa"],
         },
         {
           code: "10.M2",
