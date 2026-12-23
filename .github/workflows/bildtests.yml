@@ -31,7 +31,9 @@ jobs:
     # Bei einem Wechsel der Version die Referenzbilder erneuern.
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
+    # Das Projekt ist so groß, dass Typprüfung und Build mehr als die üblichen 4 GB Speicher brauchen.
     env:
+      NODE_OPTIONS: --max-old-space-size=8192
       ERNEUERN: ${{ (github.event_name == 'workflow_dispatch' && inputs.erneuern) || contains(github.event.head_commit.message, '[bilder erneuern]') }}
     steps:
       - uses: actions/checkout@v7
