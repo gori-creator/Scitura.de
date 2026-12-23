@@ -29,7 +29,9 @@ export function drawNet(v: View, r: Rect, c: Circuit, o: CircuitViewOptions): vo
   const outs = c.nodes.flatMap((n, i) => (n.type === 'out' ? [i] : []));
   const names = (i: number) => (c.nodes[i]!.type === 'in' ? (o.inNames[ins.indexOf(i)] ?? '') : c.nodes[i]!.type === 'out' ? (o.outNames[outs.indexOf(i)] ?? '') : '');
   const gm = fitGeom(r, c, o.maxU ?? 24);
-  drawCircuit(v.g, v.th, gm, c, { style: v.style, values, names, digits: gm.u >= 10 && !o.veil });
+  // In kleinen Lampen ist neben „?“ kein Platz für den Tiefzeiger
+  const short = (i: number) => (gm.u < 13 && c.nodes[i]!.type === 'out' ? names(i).slice(0, 1) : names(i));
+  drawCircuit(v.g, v.th, gm, c, { style: v.style, values, names: short, digits: gm.u >= 10 && !o.veil });
   if (!o.taps) return;
   ins.forEach((i, k) => {
     const q = nodeRect(gm, c.nodes[i]!);

@@ -213,7 +213,7 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
 
   if (v.compact) {
     let y = r.y + 6;
-    text(v, ex.title[v.lang], x, y + 14, { size: 15, weight: 700, maxWidth: w - 112 });
+    text(v, ex.title[v.lang], x, y + 14, { size: 15, weight: 700, maxWidth: w - 14 - measure(v, progress, 12) });
     text(v, progress, x + w, y + 14, { size: 12, color: v.th.muted, align: 'right' });
     y += 20;
     const gh = nfaHeight(ex.nfa, 180);

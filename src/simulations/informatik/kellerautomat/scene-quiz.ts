@@ -104,8 +104,10 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
 
   y += paragraph(v, task.question[v.lang], qx, y, w, { size: wide ? 15 : 13.5, weight: 500, maxLines: 7 }) + 6;
   if (task.options) {
-    y += paragraph(v, v.tr('qHow'), qx, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 3;
-    const rowH = v.compact ? 44 : 42;
+    // Am Handy braucht die Rückmeldung den Platz des Bedienhinweises
+    const tight = v.compact && s.verdict !== null;
+    if (!tight) y += paragraph(v, v.tr('qHow'), qx, y, w, { size: 11.5, color: v.th.muted, maxLines: 2 }) + 3;
+    const rowH = tight ? 40 : v.compact ? 44 : 42;
     // Schmal: mit Lösungsweg nur die gewählte und die richtige Antwort zeigen, sonst fehlt der Platz
     const short = !wide && solution;
     task.options.forEach((o, i) => {
