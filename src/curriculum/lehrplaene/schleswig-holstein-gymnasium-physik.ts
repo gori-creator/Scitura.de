@@ -192,7 +192,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
         code: '5.1',
         title: L('Ionisierende Strahlung (Block II)', 'Ionising radiation (block II)'),
         summary: L('α-, β- und γ-Strahlung, Nachweis, Abschirmung, Nutzung und biologische Wirkung.', 'Alpha, beta and gamma radiation, detection, shielding, uses and biological effects.'),
-        simulations: ['radioaktiver-zerfall'],
+        simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
       },
       {
         code: '5.2',
@@ -302,7 +302,7 @@ const QUANTEN: CurriculumUnit = {
       code: 'Q.2',
       title: L('Atomvorstellungen', 'Models of the atom'),
       summary: L('Quantenmechanisches Atommodell, Orbitale und Energieniveaus des Wasserstoffatoms, Linienspektren, Potenzialtopf, charakteristische Röntgenstrahlung und Pauli-Prinzip.', 'The quantum model of the atom, orbitals and energy levels of hydrogen, line spectra, the potential well, characteristic X-rays and the Pauli principle.'),
-      simulations: ['linienspektren'],
+      simulations: ['linienspektren', 'potentialtopf'],
     },
   ],
 };
@@ -327,7 +327,7 @@ const EP_UNITS: CurriculumUnit[] = [
         code: 'M.2',
         title: L('Dynamik', 'Dynamics'),
         summary: L('Masse, Kraft und Beschleunigung, Trägheitsprinzip, Reibungskraft, Energieerhaltung und iterative Vorhersage realer Bewegungen; Kreisbewegungen können hier beginnen.', 'Mass, force and acceleration, the principle of inertia, friction, conservation of energy and iterative prediction of real motion; circular motion can start here.'),
-        simulations: ['kraefteaddition', 'schiefe-ebene', 'energieerhaltung', 'kreisbewegung', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'schiefe-ebene', 'energieerhaltung', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'M.3',

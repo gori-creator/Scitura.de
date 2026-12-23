@@ -343,7 +343,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Aufbau des Atoms und Isotope, Arten ionisierender Strahlung, Zerfallsgleichungen, Halbwertszeit und Aktivität, Strahlenschutz; Kernspaltung und Kernfusion qualitativ.',
             'Structure of the atom and isotopes, kinds of ionising radiation, decay equations, half-life and activity, radiation protection; nuclear fission and fusion qualitatively.',
           ),
-          simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+          simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
         },
         {
           code: '2.3.2',
@@ -389,7 +389,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Schwingungen mit ihren Kenngrößen und Energieumwandlungen, gedämpft und ungedämpft; Wellen als Ausbreitung von Schwingungen, Schall und Töne.',
             'Oscillations with their characteristic quantities and energy conversions, damped and undamped; waves as spreading oscillations, sound and tones.',
           ),
-          simulations: ['fadenpendel', 'federpendel', 'wellen-ausbreitung', 'schall'],
+          simulations: ['fadenpendel', 'federpendel', 'wellen-ausbreitung', 'schall', 'kleine-schritte'],
         },
         {
           code: '2.3.5',
@@ -486,7 +486,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.',
                 'Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance.',
               ),
-              simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+              simulations: ['fadenpendel', 'federpendel', 'resonanz', 'kleine-schritte'],
             },
             {
               code: '2.2.2 (2)',
@@ -577,7 +577,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.',
                 'Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well.',
               ),
-              simulations: ['linienspektren'],
+              simulations: ['linienspektren', 'potentialtopf'],
             },
             {
               code: '2.2.4 (3)',
@@ -703,7 +703,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.',
                 'Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance.',
               ),
-              simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+              simulations: ['fadenpendel', 'federpendel', 'resonanz', 'kleine-schritte'],
             },
             {
               code: '2.2.2 (2)',
@@ -795,7 +795,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.',
                 'Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well.',
               ),
-              simulations: ['linienspektren'],
+              simulations: ['linienspektren', 'potentialtopf'],
             },
             {
               code: '2.2.4 (3)',

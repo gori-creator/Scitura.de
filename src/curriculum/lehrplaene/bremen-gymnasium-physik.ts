@@ -72,7 +72,7 @@ const KS_7_9_UNITS: CurriculumUnit[] = [
       'Elektromagnetisches Spektrum, Atomkern, radioaktiver Zerfall und Strahlungsarten, Nachweis, Halbwertszeit und Aktivität, Kernspaltung und Kernfusion, Strahlenschutz und Kernenergie.',
       'The electromagnetic spectrum, the nucleus, radioactive decay and types of radiation, detection, half-life and activity, fission and fusion, radiation protection and nuclear energy.',
     ),
-    simulations: ['radioaktiver-zerfall', 'em-spektrum', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'em-spektrum', 'kernspaltung', 'strahlenschutz'],
   },
 ];
 
@@ -85,7 +85,7 @@ const EP_UNITS: CurriculumUnit[] = [
       'Gleichförmige und gleichmäßig beschleunigte Bewegung, freier Fall, Wurfbewegungen, Addition und Zerlegung von Kräften an der schiefen Ebene, Impuls und Impulserhaltung, Kreisbewegung und Zentripetalkraft, Messunsicherheiten.',
       'Uniform and uniformly accelerated motion, free fall, projectile motion, adding and resolving forces on an inclined plane, momentum and its conservation, circular motion and centripetal force, measurement uncertainty.',
     ),
-    simulations: ['bewegungsdiagramme', 'freier-fall', 'kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'stoesse', 'schiefer-wurf', 'messunsicherheit'],
+    simulations: ['bewegungsdiagramme', 'freier-fall', 'kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'stoesse', 'schiefer-wurf', 'messunsicherheit', 'kleine-schritte'],
   },
   {
     code: 'E2',
@@ -143,7 +143,7 @@ const QP_UNITS: CurriculumUnit[] = [
     code: '6',
     title: L('Quantenobjekte', 'Quantum objects'),
     summary: L('Fotoeffekt, Photonen und Elektronen als Quantenobjekte, Elektronenbeugung, Doppelspalt mit Elektronen.', 'The photoelectric effect, photons and electrons as quantum objects, electron diffraction, the double slit with electrons.'),
-    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung'],
+    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'potentialtopf'],
   },
   {
     code: '7',

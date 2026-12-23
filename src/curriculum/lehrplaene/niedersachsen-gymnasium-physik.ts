@@ -117,7 +117,7 @@ const DJ_9_10: CurriculumUnit[] = [
       'Kern-Hülle-Modell und Isotope, Kernstrahlung und ihre Wirkung, Zählrohr, Alpha-, Beta- und Gammastrahlung, Strahlenschutz, Halbwertszeit sowie Kernspaltung und Kettenreaktion.',
       'The nuclear model of the atom and isotopes, nuclear radiation and its effects, the Geiger counter, alpha, beta and gamma radiation, radiation protection, half-life, and nuclear fission and chain reactions.',
     ),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: '10',
@@ -153,7 +153,7 @@ const EF_UNITS: CurriculumUnit[] = [
         code: 'EF-1.2',
         title: L('Grundgleichung der Mechanik und newtonsche Axiome', 'Fundamental equation of mechanics and Newton’s laws'),
         summary: L('F = m · a, Krafteinheit und die drei Axiome.', 'F = m · a, the unit of force and the three laws.'),
-        simulations: ['newtonsche-gesetze'],
+        simulations: ['newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'EF-1.3',
@@ -359,7 +359,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Eindimensionaler Potenzialtopf, quantenhafte Emission in Linienspektren, Resonanzabsorption und Franck-Hertz-Versuch.',
           'The one-dimensional potential well, quantised emission in line spectra, resonance absorption and the Franck–Hertz experiment.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'Q-4.2',
@@ -396,6 +396,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Halbleiterdetektor, Alpha-Spektrum einer Zerfallsreihe, Bragg-Kurve; nur eA: Nukleonen im Potenzialtopf.',
           'Semiconductor detectors, the alpha spectrum of a decay series, the Bragg curve; higher level only: nucleons in a potential well.',
         ),
+        simulations: ['potentialtopf'],
       },
     ],
   },

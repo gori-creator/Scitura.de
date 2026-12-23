@@ -1234,7 +1234,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
-              simulations: ['radioaktiver-zerfall'],
+              simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
             },
             {
               code: '9.3',
@@ -1553,6 +1553,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
+              simulations: ['strahlenschutz'],
             },
             {
               code: '9.3',
@@ -1731,6 +1732,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Bewegungen schrittweise mit Differenzenquotienten (z. B. Tabellenkalkulation) berechnen.',
                 'Calculating motion step by step with difference quotients (e.g. spreadsheet).',
               ),
+              simulations: ['kleine-schritte'],
             },
           ],
         },
@@ -2390,6 +2392,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Orbitale als Aufenthaltswahrscheinlichkeit; Elektron als stehende Welle im Potenzialtopf.',
                 'Orbitals as probability of presence; electron as standing wave in a potential well.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.2',
@@ -2424,6 +2427,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Energiewerte und Wellenfunktionen im unendlich tiefen Potenzialtopf.',
                 'Energy values and wave functions in the infinitely deep potential well.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.5',
@@ -2435,6 +2439,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Betragsquadrat als Wahrscheinlichkeitsmaß; Delayed-choice-Experiment.',
                 'Squared magnitude as probability measure; delayed-choice experiment.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.6',
@@ -2523,6 +2528,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Getrennte Töpfe für Protonen und Neutronen; Alpha-Zerfall durch Tunneln.',
                 'Separate wells for protons and neutrons; alpha decay by tunnelling.',
               ),
+              simulations: ['potentialtopf'],
             },
           ],
         },

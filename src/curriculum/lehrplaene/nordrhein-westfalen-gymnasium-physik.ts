@@ -365,6 +365,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Nachweis und Absorption von Strahlung, biologische Wirkung, Medizin und Strahlenschutz.',
           'Detection and absorption of radiation, biological effects, medicine and radiation protection.',
         ),
+        simulations: ['strahlenschutz'],
       },
       {
         code: '10.3',
@@ -430,7 +431,7 @@ const EF_UNITS: CurriculumUnit[] = [
           'Newton’sche Gesetze, beschleunigende Kräfte, Kräftegleichgewicht mit Komponentenzerlegung und Reibung.',
           'Newton’s laws, accelerating forces, equilibrium of forces using components, and friction.',
         ),
-        simulations: ['kraefteaddition', 'schiefe-ebene', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'schiefe-ebene', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'EF-1.3',
@@ -583,7 +584,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Spektrum elektromagnetischer Strahlung, ionisierende Strahlung, Geiger-Müller-Zählrohr und biologische Wirkungen.',
           'Spectrum of electromagnetic radiation, ionising radiation, the Geiger–Müller counter and biological effects.',
         ),
-        simulations: ['radioaktiver-zerfall', 'em-spektrum'],
+        simulations: ['radioaktiver-zerfall', 'em-spektrum', 'strahlenschutz'],
       },
       {
         code: 'GK-4.2',
@@ -710,7 +711,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Atommodelle, eindimensionaler Potentialtopf, Energieniveauschema, Linienspektren, Franck-Hertz-Versuch und Röntgenstrahlung.',
           'Atomic models, the one-dimensional potential well, energy level diagrams, line spectra, the Franck–Hertz experiment and X-rays.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'LK-4.2',

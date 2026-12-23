@@ -74,7 +74,7 @@ const T_3_1: CurriculumUnit = {
     'Aufbau des Atomkerns, Isotope und Kernkräfte, Strahlungsarten, Spontanzerfall, Aktivität und Halbwertszeit, Absorption, biologische Wirkung und Strahlenschutz, Nutzen und Gefahren.',
     'Structure of the nucleus, isotopes and nuclear forces, types of radiation, spontaneous decay, activity and half-life, absorption, biological effects and radiation protection, benefits and dangers.',
   ),
-  simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+  simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
 };
 
 const T_3_2: CurriculumUnit = {
@@ -124,7 +124,7 @@ const KS_10_UNITS: CurriculumUnit[] = [
       'Waagerechter und senkrechter Wurf mit Superpositionsprinzip, Impuls und Impulserhaltung mit Stößen, Kreisbewegung und Zentripetalkraft, Bezugssysteme, harmonische Schwingungen; optional Satellitenbahnen.',
       'Horizontal and vertical projection with the superposition principle, momentum and its conservation with collisions, circular motion and centripetal force, frames of reference, harmonic oscillation; optionally satellite orbits.',
     ),
-    simulations: ['kreisbewegung', 'schiefer-wurf', 'stoesse', 'planetenbahnen', 'fadenpendel', 'federpendel'],
+    simulations: ['kreisbewegung', 'schiefer-wurf', 'stoesse', 'planetenbahnen', 'fadenpendel', 'federpendel', 'kleine-schritte'],
   },
 ];
 
@@ -200,7 +200,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Energiestufenmodell, Emission und Absorption von Photonen, Linienspektren, Röntgenspektrum, Orbitale und Nachweiswahrscheinlichkeiten.',
       'The energy level model, emission and absorption of photons, line spectra, the X-ray spectrum, orbitals and detection probabilities.',
     ),
-    simulations: ['linienspektren'],
+    simulations: ['linienspektren', 'potentialtopf'],
   },
   {
     code: '4.1',

@@ -305,7 +305,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Alpha-, Beta- und Gammastrahlung, Aufbau des Kerns bis zu den Quarks, Masse-Energie-Äquivalenz, Halbwertszeit sowie Strahlenwirkung und Strahlenschutz.",
             "Alpha, beta and gamma radiation, the structure of the nucleus down to quarks, mass–energy equivalence, half-life, and biological effects of radiation and protection.",
           ),
-          simulations: ["radioaktiver-zerfall"],
+          simulations: ["radioaktiver-zerfall", 'strahlenschutz'],
         },
         {
           code: "5",
@@ -428,6 +428,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Bewegungen mit veränderlicher Kraft schrittweise am Computer berechnen, z. B. Fall mit Luftwiderstand und harmonische Schwingung, und mit Experimenten vergleichen.",
                 "Calculating motion under changing forces step by step on a computer, e.g. falling with air resistance and harmonic oscillation, and comparing with experiments.",
               ),
+              simulations: ['kleine-schritte'],
             },
             {
               code: "4.2",
@@ -660,7 +661,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Potentialtopf mit diskreten Energieniveaus, Orbitale und Energiewerte des Wasserstoffatoms, Emission und Absorption von Licht sowie der Franck-Hertz-Versuch.",
             "The potential well with discrete energy levels, orbitals and energy values of the hydrogen atom, emission and absorption of light, and the Franck–Hertz experiment.",
           ),
-          simulations: ["linienspektren", "planetenbahnen"],
+          simulations: ["linienspektren", "planetenbahnen", "potentialtopf"],
         },
         {
           code: "3",
@@ -688,7 +689,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Bindungsenergie je Nukleon, Potentialtopfmodell des Kerns, Entstehung der Strahlungsarten und Energiebilanzen bei Zerfällen und Kernreaktionen.",
                 "Binding energy per nucleon, the potential-well model of the nucleus, the origin of the types of radiation, and energy balances in decays and nuclear reactions.",
               ),
-              simulations: ['kernspaltung'],
+              simulations: ['kernspaltung', 'potentialtopf'],
             },
             {
               code: "4.2",
@@ -700,7 +701,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Geiger-Müller-Zähler, Zerfallsgesetz und Halbwertszeit, C14-Datierung, Strahlenschutz sowie Kernspaltung und Reaktor.",
                 "Geiger–Müller counter, decay law and half-life, carbon-14 dating, radiation protection, and nuclear fission and reactors.",
               ),
-              simulations: ["radioaktiver-zerfall", "kernspaltung"],
+              simulations: ["radioaktiver-zerfall", "kernspaltung", 'strahlenschutz'],
             },
           ],
         },
@@ -802,7 +803,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Schrödinger-Gleichung im Potentialtopf, Orbitale und Energiewerte von Wasserstoff und wasserstoffähnlichen Systemen, Pauli-Prinzip, Röntgenspektren und Franck-Hertz-Versuch.",
             "The Schrödinger equation in a potential well, orbitals and energy values of hydrogen and hydrogen-like systems, the Pauli principle, X-ray spectra and the Franck–Hertz experiment.",
           ),
-          simulations: ["linienspektren"],
+          simulations: ["linienspektren", "potentialtopf"],
         },
         {
           code: "E3",
@@ -829,6 +830,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Bindungsenergie, Potentialtopfmodell, Entstehung der Strahlungsarten, Energie- und Impulsbilanzen, Zerfallsreihen und Nuklidkarte.",
                 "Binding energy, potential-well model, origin of the types of radiation, energy and momentum balances, decay chains and the chart of nuclides.",
               ),
+              simulations: ["potentialtopf"],
             },
             {
               code: "E4.2",
@@ -840,7 +842,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Zerfallsgesetz aus einer Differentialgleichung, Halbwertszeit und mittlere Lebensdauer, Altersbestimmung, Strahlenschutz und Kernreaktor.",
                 "Decay law from a differential equation, half-life and mean lifetime, dating, radiation protection and nuclear reactors.",
               ),
-              simulations: ["radioaktiver-zerfall"],
+              simulations: ["radioaktiver-zerfall", 'strahlenschutz'],
             },
           ],
         },

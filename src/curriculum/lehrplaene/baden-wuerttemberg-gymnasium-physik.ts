@@ -285,7 +285,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Aufbau des Atoms und Isotope, Radioaktivität mit α-, β- und γ-Strahlung und Halbwertszeit, Kernspaltung und Kernfusion sowie Nutzen, Risiken und Strahlenschutz.",
             "Structure of the atom and isotopes, radioactivity with alpha, beta and gamma radiation and half-life, nuclear fission and fusion, and benefits, risks and radiation protection.",
           ),
-          simulations: ["radioaktiver-zerfall", "kernspaltung"],
+          simulations: ["radioaktiver-zerfall", "kernspaltung", 'strahlenschutz'],
         },
       ],
     },
@@ -367,7 +367,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Aufbau des Atoms und Isotope, Radioaktivität mit α-, β- und γ-Strahlung und Halbwertszeit, Kernspaltung und Kernfusion sowie Nutzen, Risiken und Strahlenschutz.",
             "Structure of the atom and isotopes, radioactivity with alpha, beta and gamma radiation and half-life, nuclear fission and fusion, and benefits, risks and radiation protection.",
           ),
-          simulations: ["radioaktiver-zerfall"],
+          simulations: ["radioaktiver-zerfall", 'strahlenschutz'],
         },
       ],
     },
@@ -416,6 +416,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
                 "freier-fall",
                 "planetenbahnen",
                 'newtonsche-gesetze',
+                'kleine-schritte',
               ],
             },
             {
@@ -744,7 +745,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf"],
         },
         {
           code: "3.6.7",
@@ -1063,7 +1064,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf"],
         },
         {
           code: "3.6.7",

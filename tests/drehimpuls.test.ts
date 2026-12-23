@@ -386,7 +386,7 @@ describe('angezeigte Zahlen gehen auf', () => {
           expect(Math.abs(L.b - i.L2)).toBeLessThanOrEqual(half);
           expect(Math.abs(L.a + L.b - L.total)).toBeLessThanOrEqual(2 * half);
         }
-    const twins = hitMomentum({ ...hit, m1: 4, d1: 0.3, m2: 4, d2: 0.3, s1: 3, s2: 0, progress: 1 });
+    const twins = hitMomentum({ ...hit, m1: 4, r1: 0.3, m2: 4, r2: 0.3, n1: 3, n2: 0, progress: 1 });
     expect(twins.a).toBe(twins.b);
     for (const beta of [0, 30, 90])
       for (const nk of [-1, 0, 0.5]) {

@@ -66,6 +66,129 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.
 |---|---|---|---|
 | 14 | `drehimpuls` | a person-free swivel chair seen from above with two dumbbells held out on thin arms to the left and right, and two curved arrows around it showing the rotation | offen |
 
+## Runde 139 · Physik: Bilder für `kleine-schritte` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r139-<lauf>`.
+
+Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 1 und 2 (erfunden, von der Seite oder von hinten, kein Gesicht erkennbar), sonst keine Menschen und Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fallschirmspringer.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 2 | `fallschirm-offen.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 3 | `regentropfen.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 4 | `golfball.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 5 | `kaffeefilter.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 6 | `taschenrechner.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 7 | `notizblock.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 8 | `windkanal.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 9 | `bremsscheibe.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 10 | `modellrakete.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 11 | `fussballtor.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 12 | `wetterballon.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Idee, Fall, Programm, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Anzug in Bauchlage |
+| 2 | Fall, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Schirm mit Leinen |
+| 3 | Fall (Körper), Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Tropfen |
+| 4 | Wurf | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Ball mit Dellen |
+| 5 | Fall, Üben | ca. 200 × 140 / ca. 170 × 90 | drei gezeichnete Filtertüten |
+| 6 | Schrittweite, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Rechner |
+| 7 | Schrittweite, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Block mit Stift |
+| 8 | Fall, Wurf, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Kanal mit Stromlinien |
+| 9 | Idee (Bremsen) | ca. 200 × 140 / ca. 170 × 90 | gezeichnete Scheibe mit Bremssattel |
+| 10 | Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichnete Rakete |
+| 11 | Wurf, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichnetes Tor mit Netz |
+| 12 | Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Ballon mit Kasten |
+
+### Prompts
+
+1. > A fictional skydiver in a plain dark jumpsuit and helmet falling in a belly-down arch position, seen from the side and slightly below, face not visible
+2. > An open rectangular ram-air parachute canopy with lines and a small fictional person hanging below, seen from behind
+3. > A single large water drop in free fall, slightly flattened at the bottom, clear and glossy
+4. > A white golf ball with dimples standing on a small wooden tee, no printing
+5. > A small stack of three nested white paper coffee filters seen from the side
+6. > A simple scientific pocket calculator with a blank display and unlabelled keys, seen from above at a slight angle
+7. > An open squared-paper notebook with empty hand-drawn table lines and a yellow pencil lying on it, no writing
+8. > A small educational wind tunnel with a transparent test section, visible smoke streamlines flowing around a ball
+9. > A car brake disc with a red brake caliper, seen from the front at a slight angle
+10. > A small hobby model rocket with three fins lifting off with a short flame
+11. > An empty football goal with white posts and a net, seen from the front at a slight angle
+12. > A white weather balloon rising with a small white instrument box hanging on a thin line
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kleine-schritte.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `kleine-schritte` | a skydiver shown as a series of small equally timed ghost positions falling through the sky above a few clouds, the gaps between the positions growing and then staying equal | offen |
+
+## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
+
+Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/potentialtopf.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gitarre.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 2 | `springseil.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 3 | `kugel-in-schachtel.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 4 | `murmel-in-schale.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 5 | `spektrometer.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 6 | `knicklicht.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 7 | `textmarker.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 8 | `kuevetten.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 9 | `quantenpunkte.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 10 | `uv-lampe.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 11 | `rastertunnelmikroskop.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Stehende Welle, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Gitarre |
+| 2 | Stehende Welle, Wo ist das Teilchen?, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Seil mit zwei Griffen |
+| 3 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Kugel in offener Schachtel |
+| 4 | Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Murmel in Schale |
+| 5 | Übergänge und Licht, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messkasten mit Farbstreifen |
+| 6 | Übergänge und Licht | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Leuchtstäbe |
+| 7 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: drei Leuchtstifte |
+| 8 | Farbstoffe und Quantenpunkte | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Küvetten |
+| 9 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Fläschchen |
+| 10 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Lampe mit Strahlen |
+| 11 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messspitze über Atomreihe |
+
+### Prompts
+
+1. > An acoustic guitar standing slightly angled, six strings clearly visible, plain wood body
+2. > A skipping rope with two wooden handles held taut horizontally, forming one gentle single arc, no people
+3. > A single small blue ball lying inside an open square cardboard box, seen from above at an angle
+4. > A glass marble resting at the bottom of a smooth round white ceramic bowl, seen from the side at a slight angle
+5. > A small generic benchtop spectrometer with a sample slot and an open lid, no screen text, no company name
+6. > Three glowing chemical light sticks in blue, green and orange lying crosswise
+7. > Three fluorescent highlighter pens in yellow, green and pink with their caps off, lying side by side
+8. > Four square laboratory cuvettes in a small rack filled with clear solutions in blue, green, orange and magenta
+9. > Five small glass vials in a row filled with liquids glowing blue, green, yellow, orange and red under ultraviolet light
+10. > A handheld ultraviolet laboratory lamp with a violet glowing tube, no company name
+11. > A compact scanning tunneling microscope head on a vibration damping stage, a fine metal tip above a small sample, no company name
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialtopf.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `potentialtopf` | a square well with two tall walls holding three horizontal energy levels, each with a standing wave of one, two and three half waves | offen |
+
 ## Runde 137 · Physik: Bilder für `wechselstrom` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r137-<lauf>`.
@@ -632,6 +755,69 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 12 | `tabellenkalkulation` | a school desk with an open laptop showing an empty dark screen, next to it a squared sheet of paper with an empty hand-ruled table, a pencil, a few coins and an apple, soft light from the left, no people, no writing, no digits | offen |
+
+## Runde 140 · Physik: Bilder für `strahlenschutz` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r140-<lauf>`.
+
+Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Materialien und Orte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/strahlenschutz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dosimeter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 2 | `radonmessgeraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 3 | `betonstein.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 4 | `plexiglasscheibe.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 5 | `bleibehaelter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 6 | `ct-geraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 7 | `zahnroentgen.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 8 | `fenster-gekippt.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 9 | `granit.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 10 | `pilze.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 11 | `strahlenwarnzeichen.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 12 | `schutzhandschuhe.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Dosisgrößen, Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dosimeter |
+| 2 | Dosisgrößen, Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Kasten mit Schlitzen |
+| 3 | Abschirmung Gamma, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Block |
+| 4 | Abschirmung Beta | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Platte |
+| 5 | Regeln, Abstand, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Behälter |
+| 6 | Alltag (mit CT), Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Ring mit Liege |
+| 7 | Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Zähne auf Leuchtfläche |
+| 8 | Alltag (Radon) | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes gekipptes Fenster |
+| 9 | Alltag (Boden und Gestein) | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Stein |
+| 10 | Alltag (Nahrung) | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Pilze |
+| 11 | Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dreieck mit Symbol |
+| 12 | Regeln, Abschirmung Alpha, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Handschuh |
+
+### Prompts
+
+1. > A small generic electronic personal dosimeter with a blank dark display and a clip, no brand
+2. > A small generic radon measuring device, a flat grey box with air slits and a blank display, no brand
+3. > A rough grey concrete block with visible small stones, seen at a slight angle
+4. > A thick clear acrylic glass plate standing upright in two small holders, edges slightly greenish-blue, seen at a slight angle
+5. > A small closed grey lead storage container with a thick lid, plain without any labels
+6. > A generic white computed tomography scanner with a patient table, empty, no brand
+7. > A generic dental X-ray image of a few teeth on a light box, no writing, no names
+8. > A white wooden window tilted open for ventilation, seen from inside, plain wall around cut away
+9. > A rough granite rock with pink, grey and black crystals
+10. > Two porcini mushrooms with brown caps and thick stems, freshly picked
+11. > A yellow triangular metal warning sign with the black radiation trefoil symbol, no text, seen from the front
+12. > A pair of blue disposable laboratory protective gloves lying flat
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/strahlenschutz.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `strahlenschutz` | a generic radiation counter with a probe on a light wooden table, next to it a small closed lead container, a thick lead brick and a sheet of paper, no people, no writing | offen |
 
 ## Runde 134 · Informatik: Bilder für `quantenbit` · offen (23.12.2026)
 

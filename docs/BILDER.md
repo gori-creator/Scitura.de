@@ -6111,6 +6111,62 @@ Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`. Ablage `src/assets
 | `zahnrad` | `src/assets/sims/3d-modellierung/zahnrad.webp` | 384 × 384 | Üben | gezeichnetes Zahnrad |
 | `messschieber` | `src/assets/sims/3d-modellierung/messschieber.webp` | 384 × 384 | Üben | gezeichneter Messschieber |
 
+## Methode der kleinen Schritte (`kleine-schritte`)
+
+Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `fallschirmspringer` | `src/assets/sims/kleine-schritte/fallschirmspringer.webp` | 512 × 384 | Springer in Bauchlage | gezeichneter Anzug in Bauchlage |
+| `fallschirm` | `src/assets/sims/kleine-schritte/fallschirm-offen.webp` | 512 × 384 | Geöffneter Schirm | gezeichneter Schirm mit Leinen |
+| `regentropfen` | `src/assets/sims/kleine-schritte/regentropfen.webp` | 512 × 384 | Regentropfen | gezeichneter Tropfen |
+| `golfball` | `src/assets/sims/kleine-schritte/golfball.webp` | 512 × 384 | Golfball | gezeichneter Ball mit Dellen |
+| `kaffeefilter` | `src/assets/sims/kleine-schritte/kaffeefilter.webp` | 512 × 384 | Kaffeefilter fallen langsam | drei gezeichnete Filtertüten |
+| `taschenrechner` | `src/assets/sims/kleine-schritte/taschenrechner.webp` | 512 × 384 | Schritt für Schritt rechnen | gezeichneter Rechner |
+| `notizblock` | `src/assets/sims/kleine-schritte/notizblock.webp` | 512 × 384 | Tabelle von Hand | gezeichneter Block mit Stift |
+| `windkanal` | `src/assets/sims/kleine-schritte/windkanal.webp` | 512 × 384 | Windkanal misst c_w | gezeichneter Kanal mit Stromlinien |
+| `bremsscheibe` | `src/assets/sims/kleine-schritte/bremsscheibe.webp` | 512 × 384 | Bremskraft am Rad | gezeichnete Scheibe mit Bremssattel |
+| `rakete` | `src/assets/sims/kleine-schritte/modellrakete.webp` | 512 × 384 | Modellrakete | gezeichnete Rakete |
+| `fussballtor` | `src/assets/sims/kleine-schritte/fussballtor.webp` | 512 × 384 | Flugbahn zum Tor | gezeichnetes Tor mit Netz |
+| `wetterballon` | `src/assets/sims/kleine-schritte/wetterballon.webp` | 512 × 384 | Wettermessung | gezeichneter Ballon mit Kasten |
+| `fussball` | `src/assets/sims/kleine-schritte/fussball.webp` (aus `schiefer-wurf/ball.webp`) | wie dort | Fußball | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stosskugel` | `src/assets/sims/kleine-schritte/stosskugel.webp` (aus `schiefer-wurf/stosskugel.webp`) | wie dort | Stoßkugel, 7,26 kg | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `tischtennisball` | `src/assets/sims/kleine-schritte/tischtennisball.webp` (aus `schiefer-wurf/tischtennisball.webp`) | wie dort | Tischtennisball | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zielscheibe` | `src/assets/sims/kleine-schritte/zielscheibe.webp` (aus `schiefer-wurf/zielscheibe.webp`) | wie dort | Ziel treffen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stahlkugel` | `src/assets/sims/kleine-schritte/stahlkugel.webp` (aus `freier-fall/kugel.webp`) | wie dort | Stahlkugel | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `vogelfeder` | `src/assets/sims/kleine-schritte/vogelfeder.webp` (aus `freier-fall/feder.webp`) | wie dort | Feder: viel Luftwiderstand | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fallroehre` | `src/assets/sims/kleine-schritte/fallroehre.webp` (aus `freier-fall/fallroehre.webp`) | wie dort | Fallröhre ohne Luft | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `gewicht` | `src/assets/sims/kleine-schritte/gewicht.webp` (aus `federpendel/gewicht.webp`) | wie dort | Masse an der Feder | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stativ` | `src/assets/sims/kleine-schritte/stativ.webp` (aus `federpendel/stativ.webp`) | wie dort | Stativ | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kondensator` | `src/assets/sims/kleine-schritte/kondensator.webp` (aus `kondensator/kondensator.webp`) | wie dort | Kondensator | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `widerstand` | `src/assets/sims/kleine-schritte/widerstand.webp` (aus `kondensator/widerstand.webp`) | wie dort | Widerstand | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `teebecher` | `src/assets/sims/kleine-schritte/teebecher.webp` (aus `waermetransport/teebecher.webp`) | wie dort | Heißer Tee kühlt ab | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `thermoskanne` | `src/assets/sims/kleine-schritte/thermoskanne.webp` (aus `waermetransport/thermoskanne.webp`) | wie dort | Thermoskanne: kleines k | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/kleine-schritte/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | wie dort | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `thermometer` | `src/assets/sims/kleine-schritte/thermometer.webp` (aus `tabellenkalkulation/thermometer.webp`) | wie dort | Messwerte | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/kleine-schritte/stoppuhr.webp` (aus `mikrocontroller/stoppuhr.webp`) | wie dort | Zeitschritt Δt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `regenwolke` | `src/assets/sims/kleine-schritte/regenwolke.webp` (aus `sprachmodell/regenwolke.webp`) | wie dort | Wettermodelle rechnen so | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `heissluftballon` | `src/assets/sims/kleine-schritte/heissluftballon.webp` (aus `waermeausdehnung/heissluftballon.webp`) | wie dort | Luft und Kräfte | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `auto` | `src/assets/sims/kleine-schritte/auto.webp` (aus `aenderungsrate/auto.webp`) | wie dort | Bremsweg | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fahrrad` | `src/assets/sims/kleine-schritte/fahrrad.webp` (aus `leistung/fahrrad.webp`) | wie dort | Rollen mit Widerstand | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/kleine-schritte/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Zeit in Stücke teilen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wanduhr` | `src/assets/sims/kleine-schritte/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Uhr tickt in Schritten | gezeichnete Ersatzgrafik; Prompt wie dort |
+
+### Prompts (neue Fotos)
+
+- `fallschirmspringer.webp`: A fictional skydiver in a plain dark jumpsuit and helmet falling in a belly-down arch position, seen from the side and slightly below, face not visible; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `fallschirm-offen.webp`: An open rectangular ram-air parachute canopy with lines and a small fictional person hanging below, seen from behind; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `regentropfen.webp`: A single large water drop in free fall, slightly flattened at the bottom, clear and glossy; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `golfball.webp`: A white golf ball with dimples standing on a small wooden tee, no printing; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `kaffeefilter.webp`: A small stack of three nested white paper coffee filters seen from the side; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `taschenrechner.webp`: A simple scientific pocket calculator with a blank display and unlabelled keys, seen from above at a slight angle; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `notizblock.webp`: An open squared-paper notebook with empty hand-drawn table lines and a yellow pencil lying on it, no writing; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `windkanal.webp`: A small educational wind tunnel with a transparent test section, visible smoke streamlines flowing around a ball; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `bremsscheibe.webp`: A car brake disc with a red brake caliper, seen from the front at a slight angle; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `modellrakete.webp`: A small hobby model rocket with three fins lifting off with a short flame; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `fussballtor.webp`: An empty football goal with white posts and a net, seen from the front at a slight angle; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+- `wetterballon.webp`: A white weather balloon rising with a small white instrument box hanging on a thin line; centred, filling about 90 % of the image, isolated on a fully transparent background, soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
@@ -6469,6 +6525,85 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 | `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 
+## Physik: Strahlenschutz (`strahlenschutz`)
+
+Steckbrief: `docs/steckbriefe/strahlenschutz.md`. 22 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 140 in `docs/BILDER-WUNSCHLISTE.md`. Teilchen, Kurven, Tabellen und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `zaehlrohr` | `src/assets/sims/strahlenschutz/zaehlrohr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/zaehlrohr.webp` (Prompt dort) |
+| `zaehlgeraet` | `src/assets/sims/strahlenschutz/zaehlgeraet.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktiver-zerfall/zaehlgeraet.webp` (Prompt dort) |
+| `papier` | `src/assets/sims/strahlenschutz/papier.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/papier.webp` (Prompt dort) |
+| `aluplatte` | `src/assets/sims/strahlenschutz/aluplatte.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/aluplatte.webp` (Prompt dort) |
+| `bleiblock` | `src/assets/sims/strahlenschutz/bleiblock.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/bleiblock.webp` (Prompt dort) |
+| `roentgen` | `src/assets/sims/strahlenschutz/roentgengeraet.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/roentgengeraet.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/strahlenschutz/sonne.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/sonne.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/strahlenschutz/erde.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/erde.webp` (Prompt dort) |
+| `flugzeug` | `src/assets/sims/strahlenschutz/flugzeug.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/erdoel/flugzeug.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/strahlenschutz/haus.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/zehnerpotenzen/haus.webp` (Prompt dort) |
+| `berg` | `src/assets/sims/strahlenschutz/berg.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/zehnerpotenzen/berg.webp` (Prompt dort) |
+| `banane` | `src/assets/sims/strahlenschutz/banane.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/banane.webp` (Prompt dort) |
+| `brot` | `src/assets/sims/strahlenschutz/brot.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/brot.webp` (Prompt dort) |
+| `kartoffel` | `src/assets/sims/strahlenschutz/kartoffel.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/kartoffel.webp` (Prompt dort) |
+| `milch` | `src/assets/sims/strahlenschutz/milch.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/milch.webp` (Prompt dort) |
+| `wasser` | `src/assets/sims/strahlenschutz/wasser.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/wasser.webp` (Prompt dort) |
+| `apfel` | `src/assets/sims/strahlenschutz/apfel.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/apfel.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/strahlenschutz/lineal.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/einheiten/lineal.webp` (Prompt dort) |
+| `uhr` | `src/assets/sims/strahlenschutz/wanduhr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/quantenbit/wanduhr.webp` (Prompt dort) |
+| `stoppuhr` | `src/assets/sims/strahlenschutz/stoppuhr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/scheduling/stoppuhr.webp` (Prompt dort) |
+| `boden` | `src/assets/sims/strahlenschutz/profil.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/boden/profil.webp` (Prompt dort) |
+| `krankenwagen` | `src/assets/sims/strahlenschutz/krankenwagen.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/scheduling/krankenwagen.webp` (Prompt dort) |
+| `dosimeter` | `src/assets/sims/strahlenschutz/dosimeter.webp` | 512 × 384 | Dosisgrößen, Wirkung, Üben | gezeichnetes Dosimeter; Prompt: A small generic electronic personal dosimeter with a blank dark display and a clip, no brand (Runde 140) |
+| `radonmesser` | `src/assets/sims/strahlenschutz/radonmessgeraet.webp` | 512 × 384 | Dosisgrößen, Alltag, Üben | gezeichneter Kasten mit Schlitzen; Prompt: A small generic radon measuring device, a flat grey box with air slits and a blank display, no brand (Runde 140) |
+| `beton` | `src/assets/sims/strahlenschutz/betonstein.webp` | 512 × 384 | Abschirmung Gamma, Üben | gezeichneter Block; Prompt: A rough grey concrete block with visible small stones, seen at a slight angle (Runde 140) |
+| `plexi` | `src/assets/sims/strahlenschutz/plexiglasscheibe.webp` | 512 × 384 | Abschirmung Beta | gezeichnete Platte; Prompt: A thick clear acrylic glass plate standing upright in two small holders, edges slightly greenish-blue, seen at a slight angle (Runde 140) |
+| `behaelter` | `src/assets/sims/strahlenschutz/bleibehaelter.webp` | 512 × 384 | Regeln, Abstand, Üben | gezeichneter Behälter; Prompt: A small closed grey lead storage container with a thick lid, plain without any labels (Runde 140) |
+| `ct` | `src/assets/sims/strahlenschutz/ct-geraet.webp` | 512 × 384 | Alltag (mit CT), Üben | gezeichneter Ring mit Liege; Prompt: A generic white computed tomography scanner with a patient table, empty, no brand (Runde 140) |
+| `zahn` | `src/assets/sims/strahlenschutz/zahnroentgen.webp` | 512 × 384 | Alltag, Üben | gezeichnete Zähne auf Leuchtfläche; Prompt: A generic dental X-ray image of a few teeth on a light box, no writing, no names (Runde 140) |
+| `fenster` | `src/assets/sims/strahlenschutz/fenster-gekippt.webp` | 512 × 384 | Alltag (Radon) | gezeichnetes gekipptes Fenster; Prompt: A white wooden window tilted open for ventilation, seen from inside, plain wall around cut away (Runde 140) |
+| `granit` | `src/assets/sims/strahlenschutz/granit.webp` | 512 × 384 | Alltag (Boden und Gestein) | gezeichneter Stein; Prompt: A rough granite rock with pink, grey and black crystals (Runde 140) |
+| `pilze` | `src/assets/sims/strahlenschutz/pilze.webp` | 512 × 384 | Alltag (Nahrung) | gezeichnete Pilze; Prompt: Two porcini mushrooms with brown caps and thick stems, freshly picked (Runde 140) |
+| `zeichen` | `src/assets/sims/strahlenschutz/strahlenwarnzeichen.webp` | 512 × 384 | Wirkung, Üben | gezeichnetes Dreieck mit Symbol; Prompt: A yellow triangular metal warning sign with the black radiation trefoil symbol, no text, seen from the front (Runde 140) |
+| `handschuhe` | `src/assets/sims/strahlenschutz/schutzhandschuhe.webp` | 512 × 384 | Regeln, Abschirmung Alpha, Üben | gezeichneter Handschuh; Prompt: A pair of blue disposable laboratory protective gloves lying flat (Runde 140) |
+### Potentialtopf (potentialtopf)
+
+Steckbrief: `docs/steckbriefe/potentialtopf.md`. Ablage `src/assets/sims/potentialtopf/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 138 Nr. 1–11); Titelbild Runde 138 Nr. 12, bis dahin `thumb.svg`. Wellen, Kurven, Stufen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 138.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `monochord` | `src/assets/sims/potentialtopf/monochord.webp` (aus `schall/monochord.webp`) | wie dort | Stehende Welle, Üben | Holzkasten mit Saite |
+| `erreger` | `src/assets/sims/potentialtopf/erreger.webp` (aus `stehende-wellen/erreger.webp`) | wie dort | Stehende Welle, Üben | Saitenerreger |
+| `rolle` | `src/assets/sims/potentialtopf/umlenkrolle.webp` (aus `stehende-wellen/umlenkrolle.webp`) | wie dort | Stehende Welle | Spannrolle |
+| `gabel` | `src/assets/sims/potentialtopf/stimmgabel.webp` (aus `abtasten/stimmgabel.webp`) | wie dort | Stehende Welle, Üben | Stimmgabel |
+| `oszi` | `src/assets/sims/potentialtopf/oszilloskop.webp` (aus `abtasten/oszilloskop.webp`) | wie dort | Üben | Bildschirm mit Welle |
+| `roehre` | `src/assets/sims/potentialtopf/beugungsroehre.webp` (aus `elektronenbeugung/beugungsroehre.webp`) | wie dort | Stehende Welle, Energiestufen, Üben | Glaskolben mit Ringen |
+| `laser` | `src/assets/sims/potentialtopf/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Übergänge und Licht | Laser mit Strahl |
+| `prisma` | `src/assets/sims/potentialtopf/prisma.webp` (aus `linienspektren/prisma.webp`) | wie dort | Übergänge und Licht, Üben | Prisma mit Farbfächer |
+| `led` | `src/assets/sims/potentialtopf/led.webp` (aus `leuchtmittel/led.webp`) | wie dort | Energiestufen, Übergänge und Licht | Leuchtdiode |
+| `brenner` | `src/assets/sims/potentialtopf/brenner.webp` (aus `aktivierungsenergie/brenner.webp`) | wie dort | Übergänge und Licht, Üben | Brenner mit Flamme |
+| `neon` | `src/assets/sims/potentialtopf/neonroehre.webp` (aus `atombau/neonroehre.webp`) | wie dort | Energiestufen, Übergänge und Licht, Üben | Leuchtröhre |
+| `karotten` | `src/assets/sims/potentialtopf/karotten.webp` (aus `farbstoffe/karotten.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | drei Karotten |
+| `bete` | `src/assets/sims/potentialtopf/rote-bete.webp` (aus `farbstoffe/rote-bete.webp`) | wie dort | Farbstoffe und Quantenpunkte | Rübe |
+| `jeans` | `src/assets/sims/potentialtopf/jeansstoff.webp` (aus `farbstoffe/jeansstoff.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Stoffstück |
+| `bonbons` | `src/assets/sims/potentialtopf/gelbe-bonbons.webp` (aus `farbstoffe/gelbe-bonbons.webp`) | wie dort | Farbstoffe und Quantenpunkte | Bonbons |
+| `methylen` | `src/assets/sims/potentialtopf/methylenblau.webp` (aus `fotometrie/methylenblau.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Schale mit blauem Pulver |
+| `permanganat` | `src/assets/sims/potentialtopf/kaliumpermanganat.webp` (aus `fotometrie/kaliumpermanganat.webp`) | wie dort | Üben | Schale mit dunklem Pulver |
+| `creme` | `src/assets/sims/potentialtopf/sonnencreme.webp` (aus `nanomaterialien/sonnencreme.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Tube |
+| `chip` | `src/assets/sims/potentialtopf/chip.webp` (aus `quantenbit/chip.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Baustein mit Beinen |
+| `wafer` | `src/assets/sims/potentialtopf/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Farbstoffe und Quantenpunkte, Endlich tiefer Topf, Üben | runde Scheibe |
+| `lupe` | `src/assets/sims/potentialtopf/lupe.webp` (aus `aussagenlogik/lupe.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Lupe |
+| `monitor` | `src/assets/sims/potentialtopf/monitor.webp` (aus `computer-aufbau/monitor.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Farbstoffe und Quantenpunkte, Üben | Bildschirm |
+| `gitarre` | `src/assets/sims/potentialtopf/gitarre.webp` | 512 × 384 | Stehende Welle, Üben | Gitarre |
+| `seil` | `src/assets/sims/potentialtopf/springseil.webp` | 512 × 384 | Stehende Welle, Wo ist das Teilchen?, Üben | Seil mit zwei Griffen |
+| `schachtel` | `src/assets/sims/potentialtopf/kugel-in-schachtel.webp` | 512 × 384 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Kugel in offener Schachtel |
+| `schale` | `src/assets/sims/potentialtopf/murmel-in-schale.webp` | 512 × 384 | Endlich tiefer Topf, Üben | Murmel in Schale |
+| `spektro` | `src/assets/sims/potentialtopf/spektrometer.webp` | 512 × 384 | Übergänge und Licht, Üben | Messkasten mit Farbstreifen |
+| `knicklicht` | `src/assets/sims/potentialtopf/knicklicht.webp` | 512 × 384 | Übergänge und Licht | Leuchtstäbe |
+| `marker` | `src/assets/sims/potentialtopf/textmarker.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | drei Leuchtstifte |
+| `kuevetten` | `src/assets/sims/potentialtopf/kuevetten.webp` | 512 × 384 | Farbstoffe und Quantenpunkte | vier Küvetten |
+| `punkte` | `src/assets/sims/potentialtopf/quantenpunkte.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | vier Fläschchen |
+| `uvlampe` | `src/assets/sims/potentialtopf/uv-lampe.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | Lampe mit Strahlen |
+| `tunnel` | `src/assets/sims/potentialtopf/rastertunnelmikroskop.webp` | 512 × 384 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Messspitze über Atomreihe |
 ## Treibhauseffekt und Strahlungshaushalt (treibhauseffekt)
 
 Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treibhauseffekt/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 135 Nr. 1–12); Titelbild Runde 135 Nr. 13, bis dahin `thumb.svg`. Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen sind immer gezeichnet.
