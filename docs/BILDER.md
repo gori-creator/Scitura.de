@@ -6923,3 +6923,44 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `schutz` | `src/assets/sims/mach-zehnder/laserschutzbrille.webp` | 512 × 384 | Aufbau (Laser), Schwacher Laser, Hindernis | Schutzbrille |
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
+
+## Uneigentliche Integrale (`uneigentliche-integrale`)
+
+Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 147 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 147 Nr. 13, bis dahin `thumb.svg`. Graphen, Flächen, Tabellen und das Horn sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `strasse` | `src/assets/sims/uneigentliche-integrale/landstrasse.webp` (aus `leistung/landstrasse.webp`) | 1600 × 900 | Straße bis zum Horizont | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `gleise` | `src/assets/sims/uneigentliche-integrale/bahngleise.webp` | 512 × 384 | Gleise ohne sichtbares Ende | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 1 |
+| `sanduhr` | `src/assets/sims/uneigentliche-integrale/sanduhr.webp` (aus `kleine-schritte/sanduhr.webp`) | 512 × 768 | Immer weniger bleibt oben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `matroschka` | `src/assets/sims/uneigentliche-integrale/matroschka.webp` (aus `html-css/matroschka.webp`) | 512 × 384 | Jede Puppe kleiner als die vorige | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `buecher` | `src/assets/sims/uneigentliche-integrale/buecherstapel.webp` | 512 × 384 | Überhang aus Büchern | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 2 |
+| `schnecke` | `src/assets/sims/uneigentliche-integrale/schnecke.webp` | 512 × 384 | Langsam, aber ohne Halt | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 3 |
+| `stecknadel` | `src/assets/sims/uneigentliche-integrale/stecknadel.webp` (aus `k-means/stecknadel.webp`) | 400 × 400 | Schmal und spitz | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sendemast` | `src/assets/sims/uneigentliche-integrale/sendemast.webp` | 384 × 512 | Hoch und schlank | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 4 |
+| `lupe` | `src/assets/sims/uneigentliche-integrale/lupe.webp` (aus `massstab/lupe.webp`) | 1000 × 994 | Ganz nah an den Pol | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sandkorn` | `src/assets/sims/uneigentliche-integrale/sandkorn.webp` (aus `zehnerpotenzen/sandkorn.webp`) | 1280 × 973 | Winziges ε | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `waage` | `src/assets/sims/uneigentliche-integrale/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | 768 × 640 | Beide Seiten einzeln | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wippe` | `src/assets/sims/uneigentliche-integrale/wippe.webp` | 512 × 384 | Gleichgewicht ist kein Beweis | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 5 |
+| `glocke` | `src/assets/sims/uneigentliche-integrale/kirchenglocke.webp` | 512 × 512 | Glockenförmige Kurven | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 6 |
+| `trompete` | `src/assets/sims/uneigentliche-integrale/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 713 × 248 | Trichter einer Trompete | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `waldhorn` | `src/assets/sims/uneigentliche-integrale/waldhorn.webp` | 512 × 384 | Waldhorn mit weitem Trichter | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 7 |
+| `farbeimer` | `src/assets/sims/uneigentliche-integrale/farbeimer.webp` (aus `vergroessern/farbeimer.webp`) | 1055 × 1226 | Farbe zum Füllen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `pinsel` | `src/assets/sims/uneigentliche-integrale/farbpinsel.webp` | 384 × 512 | Farbe zum Streichen | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 8 |
+| `wassertank` | `src/assets/sims/uneigentliche-integrale/wassertank.webp` (aus `aenderungsrate/wassertank.webp`) | 640 × 512 | Endlich viel Inhalt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zaehlgeraet` | `src/assets/sims/uneigentliche-integrale/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | 1277 × 886 | Zählgerät für Impulse | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zaehlrohr` | `src/assets/sims/uneigentliche-integrale/zaehlrohr.webp` (aus `radioaktiver-zerfall/zaehlrohr.webp`) | 1600 × 181 | Zählrohr | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/uneigentliche-integrale/stoppuhr.webp` (aus `kleine-schritte/stoppuhr.webp`) | 384 × 384 | Wartezeit messen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `telefon` | `src/assets/sims/uneigentliche-integrale/telefon.webp` | 512 × 384 | Warten auf den Anruf | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 9 |
+| `erde` | `src/assets/sims/uneigentliche-integrale/erde.webp` (aus `planetenbahnen/erde.webp`) | 256 × 256 | Erde | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `mond` | `src/assets/sims/uneigentliche-integrale/mond.webp` (aus `em-spektrum/mond.webp`) | 512 × 512 | Mond | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `mars` | `src/assets/sims/uneigentliche-integrale/mars.webp` | 512 × 512 | Mars | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 10 |
+| `rakete` | `src/assets/sims/uneigentliche-integrale/traegerrakete.webp` | 384 × 512 | Rakete beim Start | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 11 |
+| `satellit` | `src/assets/sims/uneigentliche-integrale/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 640 × 512 | Satellit weit draußen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `station` | `src/assets/sims/uneigentliche-integrale/raumstation.webp` (aus `zehnerpotenzen/raumstation.webp`) | 1280 × 606 | Station in der Umlaufbahn | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `tablette` | `src/assets/sims/uneigentliche-integrale/tablette.webp` (aus `arzneimittel/tablette.webp`) | 384 × 256 | Eine Tablette | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `tabletten` | `src/assets/sims/uneigentliche-integrale/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297 | Tablettenstreifen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `infusion` | `src/assets/sims/uneigentliche-integrale/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Infusionsbeutel | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `blutprobe` | `src/assets/sims/uneigentliche-integrale/blutroehrchen.webp` | 512 × 384 | Blutproben messen die Konzentration | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 12 |
+| `notizblock` | `src/assets/sims/uneigentliche-integrale/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Stammfunktion zuerst | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/uneigentliche-integrale/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | 512 × 384 | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
