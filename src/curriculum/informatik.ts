@@ -65,7 +65,21 @@ export const informatik: Subject = {
             ),
           },
           // Nr. 47 in docs/INFORMATIK-PLAN.md
-          planned('vektorgrafik', L('Vektor- und Rastergrafik', 'Vector and raster graphics'), [5, 10]),
+          {
+            id: 'vektorgrafik',
+            status: 'ready',
+            slug: L('vektorgrafik-und-rastergrafik', 'vector-and-raster-graphics'),
+            title: L('Vektor- und Rastergrafik', 'Vector and raster graphics'),
+            summary: L(
+              'Zeichne mit Kreisen, Rechtecken, Dreiecken und Linien und ändere ihre Attributwerte. Vergrößere dieselbe Zeichnung als Vektor- und als Pixelbild, beobachte, wie aus einer Figur Pixel werden und was Kantenglättung bewirkt, und vergleiche die Dateigrößen. Mit Aufgaben auf zwei Niveaus.',
+              'Draw with circles, rectangles, triangles and lines and change their attribute values. Magnify the same drawing as a vector and as a pixel picture, watch how a figure turns into pixels and what anti-aliasing does, and compare the file sizes. With tasks on two levels.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Vektorgrafik', 'Rastergrafik', 'Pixelgrafik', 'Objekt', 'Attribut', 'Attributwert', 'Klasse', 'SVG', 'Kreis', 'Rechteck', 'Zoom', 'Vergrößern', 'Rasterisierung', 'Kantenglättung', 'Antialiasing', 'Speicherbedarf', 'Dateigröße', 'Logo', 'Zeichenprogramm'],
+              ['vector graphics', 'raster graphics', 'bitmap', 'object', 'attribute', 'attribute value', 'class', 'SVG', 'circle', 'rectangle', 'zoom', 'magnify', 'rasterisation', 'anti-aliasing', 'storage size', 'file size', 'logo', 'drawing program'],
+            ),
+          },
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md

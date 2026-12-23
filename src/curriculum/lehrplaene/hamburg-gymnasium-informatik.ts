@@ -77,6 +77,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W4",
           title: L("3D-Modellierung (Wahlpflicht)", "3D modelling (elective)"),
           summary: L("Maßstab und Perspektive in 2D und 3D, einfache Formen erzeugen, kombinieren und manipulieren; Pixel und Polygon als Darstellungsmittel.", "Scale and perspective in 2D and 3D, creating, combining and manipulating simple shapes; pixels and polygons as means of representation."),
+          simulations: ["vektorgrafik"],
         },
         {
           code: "W5",
@@ -92,7 +93,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W7",
           title: L("Codierung, Bearbeitung und Kompression von Bildern und Grafiken (Wahlpflicht)", "Coding, editing and compression of images and graphics (elective)"),
           summary: L("Pixelgrafiken (z. B. PBM/PPM), Auflösung, additive Farbmischung, Rasterisierung und Antialiasing, Vektorgrafiken (SVG); verlustfreie Kompression wie Lauflängencodierung und verlustbehaftete Verfahren.", "Pixel graphics (e.g. PBM/PPM), resolution, additive colour mixing, rasterisation and antialiasing, vector graphics (SVG); lossless compression such as run-length coding and lossy methods."),
-          simulations: ["pixelgrafik", "lauflaengencodierung"],
+          simulations: ["pixelgrafik", "lauflaengencodierung", "vektorgrafik"],
         },
         {
           code: "W8",
