@@ -17,7 +17,7 @@ const de = {
   tDoneDec: 'Fertig. Klartext: {r}',
   tKeep: 'Zeichen ohne Buchstabe bleiben stehen und verbrauchen keinen Schlüsselbuchstaben.',
   tStep: '{a} mit Schlüsselbuchstabe {k} (Verschiebung {n}) wird {b}.',
-  tHowSum: 'Rechnung: Nummer des Buchstabens plus Nummer des Schlüsselbuchstabens (A = 0), ab 26 minus 26.',
+  tHowSum: 'Rechnung: Nummer im Text plus Nummer im Schlüssel (A = 0), ab 26 minus 26.',
   tReplaced: 'Vorher ersetzt: {list}',
   tDigits: 'Ziffern werden nicht verschlüsselt und verbrauchen keinen Schlüsselbuchstaben.',
   tCut: 'Text gekürzt: Hier passen höchstens 60 Zeichen.',

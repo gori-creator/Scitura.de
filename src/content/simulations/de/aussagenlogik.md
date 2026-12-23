@@ -115,7 +115,7 @@ Nein. `11 >= 12` ist `False`, damit steht das Ergebnis fest. Der zweite Vergleic
 
 </details>
 
-**5.** Verneine ohne Klammer: „Ich bin nicht (hungrig und müde).“
+**5.** Schreibe ohne Klammer: „Ich bin nicht (hungrig und müde).“
 
 <details><summary>Lösung anzeigen</summary>
 

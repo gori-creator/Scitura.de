@@ -3,7 +3,7 @@
  * trainieren und mit ungesehenen Daten prüfen, Schritt für Schritt.
  */
 import type { Rect } from '../../../sim-core';
-import { bottomBanner, card, heading, paragraph, paragraphHeight, table, text, type Message, type View, type Words } from './common';
+import { bottomBanner, card, heading, measure, paragraph, paragraphHeight, table, text, type Message, type View, type Words } from './common';
 import { boundary, classify, DATASETS, distance, itemsOf, knows, percentText, score, split, train, type Dataset, type Item, type Learner, type Model, type SetId, type Split } from './model';
 import { axes, diamond, frameOf, legend, line, mark, shapeOf, type LegendItem, type Scale } from './plot';
 import { drawTile, type ImageKey } from './tiles';
@@ -167,8 +167,9 @@ function drawSeen(v: View, r: Rect, s: SplitState, run: SplitRun, draw: boolean)
 export function drawSplit(v: View, r: Rect, s: SplitState): void {
   const run = runSplit(s);
   const title = v.tr('splitTitle', { s: run.data.label[v.lang], n: run.items.length });
-  text(v, title, 8, 19, { size: v.compact ? 14 : 16, weight: 700, max: r.w - 90 });
-  text(v, v.tr('stepOf', { i: s.step, n: SPLIT_STEPS }), r.w - 8, 19, { size: 12.5, color: v.th.muted, align: 'right' });
+  const step = v.tr('stepOf', { i: s.step, n: SPLIT_STEPS });
+  text(v, title, 8, 19, { size: v.compact ? 14 : 16, weight: 700, max: r.w - 30 - measure(v, step, 12.5) });
+  text(v, step, r.w - 8, 19, { size: 12.5, color: v.th.muted, align: 'right' });
   const m = splitMessage(v, s);
   const bottom = bottomBanner(v, r, m) - 6;
   const items = legendItems(v, s, run.data);

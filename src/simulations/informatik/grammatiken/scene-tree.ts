@@ -93,8 +93,12 @@ export function drawGrowing(v: View, r: Rect, s: DeriveState, tree: Node): void 
   card(v, main, v.th.series[0]);
   const x = main.x + 12;
   const w = main.w - 24;
-  text(v, s.title, x, main.y + 20, { size: wide ? 15 : 13.5, weight: 700, color: v.th.series[0] });
-  text(v, t(v, `Ziel: ${joinSymbols(s.g, s.target)}`, `Target: ${joinSymbols(s.g, s.target)}`), main.x + main.w - 12, main.y + 20, { size: 12.5, color: v.th.muted, align: 'right' });
+  const goal = t(v, `Ziel: ${joinSymbols(s.g, s.target)}`, `Target: ${joinSymbols(s.g, s.target)}`);
+  const goalW = measure(v, goal, 12.5);
+  let ts = wide ? 15 : 13.5;
+  while (ts > 11 && measure(v, s.title, ts, 700) > w - goalW - 12) ts -= 0.5;
+  text(v, s.title, x, main.y + 20, { size: ts, weight: 700, color: v.th.series[0] });
+  text(v, goal, main.x + main.w - 12, main.y + 20, { size: 12.5, color: v.th.muted, align: 'right' });
   const m = message(v, s);
   const msgColor = m.tone === 'ok' ? v.th.series[2]! : m.tone === 'no' ? v.th.series[1]! : v.th.muted;
   const form = s.d.forms[s.d.forms.length - 1]!;

@@ -141,7 +141,8 @@ export function drawCollision(v: View, r: Rect, s: CollisionState): void {
     const rx = x + size + 30;
     const rw = r.w - 8 - rx;
     let ry = y;
-    ry += recent(v, rx, ry, 250, s, done, 5) + 8;
+    // Am Anfang stehen erst wenige Texte da; Bild und Unterschrift brauchen trotzdem ihren Platz
+    ry += Math.max(142, recent(v, rx, ry, 250, s, done, 5)) + 8;
     const tileW = rw - 264;
     if (tileW > 90) drawTile(v, { x: rx + 264, y, w: tileW, h: ry - y - 8 }, 'torte', v.tr('tileCake'));
     ry += banner(v, rx, ry, rw, m.text, m.tone, 92) + 10;
