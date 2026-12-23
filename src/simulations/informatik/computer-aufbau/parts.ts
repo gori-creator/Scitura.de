@@ -110,7 +110,8 @@ export function box(v: View, r: Rect, color: string, o: { active?: boolean; fill
 export function centered(v: View, s: string, r: Rect, o: { size?: number; weight?: number; mono?: boolean; color?: string } = {}): void {
   let size = o.size ?? 13;
   let lines = wrap(v, s, r.w - 6, size, o.weight, o.mono);
-  while (size > 11 && lines.length * size * 1.25 > r.h) {
+  const tooWide = () => s.split(' ').some((word) => measure(v, word, size, o.weight, o.mono) > r.w - 6);
+  while (size > 11 && (lines.length * size * 1.25 > r.h || tooWide())) {
     size -= 0.5;
     lines = wrap(v, s, r.w - 6, size, o.weight, o.mono);
   }

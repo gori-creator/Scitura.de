@@ -8,7 +8,7 @@ export type PartRole = Role | 'rest';
 
 /** Buchstabe der Rolle, wie er in den Zeichnungen steht. */
 export const roleSign = (r: PartRole, lang: 'de' | 'en'): string =>
-  ({ ein: lang === 'de' ? 'E' : 'I', verarbeiten: lang === 'de' ? 'V' : 'P', speicher: 'S', aus: lang === 'de' ? 'A' : 'O', beides: lang === 'de' ? 'E+A' : 'I+O', rest: '–' })[r];
+  ({ ein: lang === 'de' ? 'E' : 'I', verarbeiten: lang === 'de' ? 'V' : 'P', speicher: lang === 'de' ? 'S' : 'M', aus: lang === 'de' ? 'A' : 'O', beides: lang === 'de' ? 'E+A' : 'I+O', rest: '–' })[r];
 
 export interface Part {
   /** Ein Buchstabe: steht im geteilten Link und in den Texten `job_…`, `like_…`. */

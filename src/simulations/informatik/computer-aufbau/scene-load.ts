@@ -1,8 +1,9 @@
 /** Ansicht „Reicht der Platz?“: offene Programme im Arbeitsspeicher, Auslagern, Ladezeit vom Massenspeicher. */
-import { withAlpha, type Rect } from '../../../sim-core';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { chip, heading, measure, text, type View } from './common';
 import { DRIVES, loadOf, NEED, PROGRAMS, seconds, SYSTEM, type Load } from './memory';
 import { badColor, bars, deepColor, footer, mainColor, okColor, panel, titleRow, valueRows, warmColor, type Bar, type Message, type Tv } from './parts';
+import { drawTile } from './tiles';
 
 export interface LoadView extends Load {
   hidden: boolean;
@@ -35,8 +36,8 @@ export function drawLoad(v: View, r: Rect, s: LoadView): void {
     const on = s.open.includes(p);
     chip(v, q, '', { active: on, accent: mainColor(v) });
     const mid = q.x + q.w / 2;
-    text(v, `${on ? '✓ ' : ''}${tr(`prog_${p}`)}`, mid, q.y + 18, { size: wide ? 13.5 : 12.5, weight: 600, align: 'center', base: 'middle' });
-    text(v, `${NEED[p]} GB`, mid, q.y + 35, { size: 12, align: 'center', base: 'middle', color: v.th.muted });
+    text(v, tr(`prog_${p}`), mid, q.y + 18, { size: wide ? 13.5 : 12.5, weight: 600, align: 'center', base: 'middle' });
+    text(v, `${on ? '✓ ' : ''}${NEED[p]} GB`, mid, q.y + 35, { size: 12, align: 'center', base: 'middle', color: v.th.muted });
     v.hit(`o${p}`, q, tr('labProgram', { n: tr(`prog_${p}`), g: NEED[p] }));
   });
   y += Math.ceil(PROGRAMS.length / cols) * 54 + (wide ? 14 : 4);
@@ -62,7 +63,14 @@ export function drawLoad(v: View, r: Rect, s: LoadView): void {
     const t = seconds(gb, d);
     return { name: `${d === s.drive ? '▸ ' : ''}${tr(`drive_${d}`)}`, value: s.hidden ? null : t, label: secText(v, t), color: d === s.drive ? deepColor(v) : v.th.muted };
   });
-  bars(v, { x: bx, y: by + 18, w: r.w - 8 - bx, h: Math.max(30, Math.min(wide ? 90 : 72, bottom - by - 20)) }, list);
+  const barsH = Math.max(30, Math.min(wide ? 84 : 72, bottom - by - 20));
+  bars(v, { x: bx, y: by + 18, w: r.w - 8 - bx, h: barsH }, list);
+  // Unten ist Platz für die beiden Bauteile, um die es geht
+  const ty = by + 18 + barsH + 10;
+  if (bottom - ty < 60) return;
+  const tw = wide ? half : (w - 8) / 2;
+  drawTile(v, { x: 8, y: ty, w: tw, h: bottom - ty }, 'riegel', tr('pRam'));
+  drawTile(v, { x: wide ? bx : 16 + tw, y: ty, w: wide ? r.w - 8 - bx : tw, h: bottom - ty }, 'ssd', tr('pDisk'));
 }
 /** Balken: ein Stück je Programm; die Grenze zeigt die Größe des Arbeitsspeichers. */
 function drawStack(v: View, r: Rect, s: LoadView): void {
@@ -71,8 +79,9 @@ function drawStack(v: View, r: Rect, s: LoadView): void {
   const total = Math.max(s.ram, s.need);
   const unit = r.w / total;
   const edge = r.x + s.ram * unit;
-  const colors = [v.th.muted, mainColor(v), warmColor(v), deepColor(v), okColor(v), mainColor(v)];
+  const colors = [v.th.muted, mainColor(v), warmColor(v), deepColor(v), okColor(v), badColor(v)];
   let x = r.x;
+  const labels: [string, number, number][] = [];
   const piece = (label: string, gb: number, color: string) => {
     const w = gb * unit;
     g.save();
@@ -82,15 +91,13 @@ function drawStack(v: View, r: Rect, s: LoadView): void {
     g.lineWidth = 2;
     g.strokeRect(x, r.y, w, r.h);
     g.restore();
-    const size = 12;
-    if (measure(v, label, size, 600) < w - 6) text(v, label, x + w / 2, r.y + r.h / 2, { size, weight: 600, align: 'center', base: 'middle' });
-    else if (w > 14) text(v, label[0]!, x + w / 2, r.y + r.h / 2, { size, weight: 700, align: 'center', base: 'middle' });
+    labels.push([label, x, w]);
     x += w;
   };
   // Verdeckt nur die Größe des Arbeitsspeichers zeigen: Die Summe soll man selbst bilden
   if (s.hidden) {
     text(v, '?', r.x + r.w / 2, r.y + r.h / 2, { size: 26, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
-    text(v, tr0(v, s.ram), r.x + r.w, r.y + r.h + 15, { size: 12, weight: 700, align: 'right' });
+    text(v, limitText(v, s.ram), r.x + r.w, r.y + r.h + 15, { size: 12, weight: 700, align: 'right' });
     return;
   }
   piece(v.tr('pSystem'), SYSTEM, colors[0]!);
@@ -113,6 +120,20 @@ function drawStack(v: View, r: Rect, s: LoadView): void {
   }
   g.fillStyle = s.swap > 0 ? badColor(v) : v.th.text;
   g.fillRect(Math.min(edge, r.x + r.w - 1) - 1.5, r.y - 5, 3, r.h + 10);
-  text(v, tr0(v, s.ram), Math.min(edge, r.x + r.w), r.y + r.h + 15, { size: 12, weight: 700, align: 'right' });
+  // Namen zuletzt und auf hellem Grund, damit sie auf der Schraffur lesbar bleiben
+  for (const [label, lx, w] of labels) {
+    const full = measure(v, label, 12, 600);
+    const s1 = full < w - 10 ? label : w > 16 ? label[0]! : '';
+    if (!s1) continue;
+    const tw = measure(v, s1, 12, 600) + 8;
+    g.save();
+    roundRect(g, lx + (w - tw) / 2, r.y + r.h / 2 - 9, tw, 18, 4);
+    g.fillStyle = withAlpha(v.th.bg, 0.8);
+    g.fill();
+    g.restore();
+    text(v, s1, lx + w / 2, r.y + r.h / 2, { size: 12, weight: 600, align: 'center', base: 'middle' });
+  }
+  const left = edge < r.x + 90;
+  text(v, limitText(v, s.ram), left ? edge : Math.min(edge, r.x + r.w), r.y + r.h + 15, { size: 12, weight: 700, align: left ? 'left' : 'right' });
 }
-const tr0 = (v: View, ram: number): string => v.tr('pLimit', { n: ram });
+const limitText = (v: View, ram: number): string => v.tr('pLimit', { n: ram });

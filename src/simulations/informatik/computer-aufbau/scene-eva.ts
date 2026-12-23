@@ -44,7 +44,7 @@ export function drawEva(v: View, r: Rect, s: EvaView): void {
   const order = STEPS[s.gadget];
   titleRow(v, tr('eTitle'), r.w, tr('eStep', { k: s.step, n: order.length }));
   const bottom = footer(v, r, evaMessage(v, s));
-  const area: Rect = wide ? { x: 8, y: 40, w: 500, h: bottom - 40 } : { x: 8, y: 36, w: r.w - 16, h: Math.max(80, Math.min(300, bottom - 36 - 60)) };
+  const area: Rect = wide ? { x: 8, y: 40, w: 500, h: bottom - 40 } : { x: 8, y: 36, w: r.w - 16, h: Math.max(80, Math.min(420, bottom - 36 - 50)) };
   const gap = wide ? 34 : 20;
   const bw = (area.w - 2 * gap) / 3;
   const bh = Math.max(20, (area.h - (wide ? 46 : 36)) / 2);

@@ -5804,7 +5804,7 @@ Steckbrief: `docs/informatik/steckbriefe/computer-aufbau.md`. Ablage `src/assets
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
-| `riegel` | `src/assets/sims/computer-aufbau/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 384 × 384 | Bauteile; Zuordnen; Üben | gezeichnetes Motiv |
+| `riegel` | `src/assets/sims/computer-aufbau/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 384 × 384 | Bauteile; Zuordnen; Reicht der Platz?; Üben | gezeichnetes Motiv |
 | `akku` | `src/assets/sims/computer-aufbau/smartphone-akku.webp` (aus `batterien-akkus/smartphone-akku.webp`) | 384 × 384 | Bauteile (Handy) | gezeichnetes Motiv |
 | `handy` | `src/assets/sims/computer-aufbau/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Bauteile; EVA; Zuordnen; Üben | gezeichnetes Motiv |
 | `kamera` | `src/assets/sims/computer-aufbau/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Bauteile (Handy) | gezeichnetes Motiv |
@@ -5821,7 +5821,7 @@ Steckbrief: `docs/informatik/steckbriefe/computer-aufbau.md`. Ablage `src/assets
 | `grafikkarte` | `src/assets/sims/computer-aufbau/grafikkarte.webp` | 384 × 384 | Bauteile; Üben | gezeichnete Grafikkarte |
 | `netzteil` | `src/assets/sims/computer-aufbau/netzteil.webp` | 384 × 384 | Bauteile; Üben | gezeichnetes Netzteil |
 | `luefter` | `src/assets/sims/computer-aufbau/gehaeuseluefter.webp` | 384 × 384 | Bauteile; Üben | gezeichneter Lüfter |
-| `ssd` | `src/assets/sims/computer-aufbau/ssd.webp` | 384 × 384 | Bauteile; Üben | gezeichnete SSD |
+| `ssd` | `src/assets/sims/computer-aufbau/ssd.webp` | 384 × 384 | Bauteile; Reicht der Platz?; Üben | gezeichnete SSD |
 | `tastatur` | `src/assets/sims/computer-aufbau/tastatur.webp` | 384 × 384 | Zuordnen; Bauteile; Üben | gezeichnete Tastatur |
 | `mikrofon` | `src/assets/sims/computer-aufbau/mikrofon.webp` | 384 × 384 | Zuordnen; Bauteile (Handy) | gezeichnetes Mikrofon |
 | `drucker` | `src/assets/sims/computer-aufbau/drucker.webp` | 384 × 384 | Zuordnen; Üben | gezeichneter Drucker |

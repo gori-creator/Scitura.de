@@ -64,7 +64,7 @@ const ROLE_NAME: Record<Role, Txt> = {
   aus: txt('Ausgabe', 'Output'),
   beides: txt('Eingabe und Ausgabe', 'Input and output'),
   verarbeiten: txt('Verarbeitung', 'Processing'),
-  speicher: txt('Speicher', 'Storage'),
+  speicher: txt('Speicher', 'Memory'),
 };
 const PROGRAM_NAME: Record<Program, Txt> = {
   b: txt('Browser', 'Browser'),
