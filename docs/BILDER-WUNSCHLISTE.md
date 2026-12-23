@@ -1,5 +1,44 @@
 # Bilder-Wunschliste
 
+## Runde 117 · Informatik: Bilder für `diffie-hellman` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–116 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r117-<lauf>`.
+
+Farbdosen mit Rezept, Zahlen, Tabellen und der Zahlenkreis sind gezeichnet; die Fotos zeigen Alltagsdinge dazu. Zehn weitere Fotos sind schon da und aus anderen Simulationen übernommen (Farbeimer, Wanduhr, Briefumschlag, Laptop, Handy, Zahlenschloss, offene Schlösser, Siegelstempel, Lupe, Stoppuhr). Steckbrief: `docs/informatik/steckbriefe/diffie-hellman.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `farbdosen.webp` | 512 × 384 | transparent | diffie-hellman | hoch | offen |
+| 2 | `pinsel.webp` | 512 × 384 | transparent | diffie-hellman | mittel | offen |
+| 3 | `postkarte.webp` | 512 × 384 | transparent | diffie-hellman | mittel | offen |
+| 4 | `telefon.webp` | 512 × 384 | transparent | diffie-hellman | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Farben mischen (Kachel unten); Üben | ca. 130 × 90 / ca. 110 × 90 | drei Farbdosen |
+| 2 | Farben mischen; Üben | ca. 130 × 90 / ca. 110 × 90 | Pinsel mit Farbe |
+| 3 | Rechnung modulo (Öffentliches ist wie eine Postkarte); Üben | ca. 150 × 180 / ca. 170 × 110 | Postkarte mit Marke |
+| 4 | Mann in der Mitte mit Vergleich am Telefon; Üben | ca. 130 × 110 / ca. 150 × 130 | Telefon mit Hörer |
+
+### Prompts
+
+1. > Three open metal paint tins side by side filled with orange, pink and blue paint, seen from slightly above, no labels
+2. > A flat wooden paint brush with bristles dipped in pink paint, lying at a slight diagonal
+3. > A blank old-fashioned postcard lying flat, plain cream paper with faint ruled lines and a small plain blue stamp, no writing
+4. > A vintage red rotary telephone with its handset resting on the cradle, front view at a slight angle, no digits on the dial
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `diffie-hellman` | two open paint tins on a wooden table, one with pink and one with blue paint, between them a third tin with a mixed brown-violet colour, a thin cable running between a laptop and a smartphone behind them, no writing, seen from above at an angle | offen |
+
 ## Runde 116 · Informatik: Bilder für `one-time-pad` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r116-<lauf>`.

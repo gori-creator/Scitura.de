@@ -1120,7 +1120,21 @@ export const informatik: Subject = {
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
           // Nr. 62 in docs/INFORMATIK-PLAN.md
-          planned('diffie-hellman', L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'), [11, 13]),
+          {
+            id: 'diffie-hellman',
+            status: 'ready',
+            slug: L('diffie-hellman', 'diffie-hellman'),
+            title: L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'),
+            summary: L(
+              'Alice und Bob vereinbaren über eine abgehörte Leitung einen Schlüssel: erst mit Farben, dann mit Resten. Außerdem zeigt die Simulation den Angriff durch Ausprobieren und den Mann in der Mitte. Mit Aufgaben.',
+              'Alice and Bob agree on a key over a bugged line: first with paint, then with remainders. The simulation also shows the attack by trying out and the man in the middle. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Diffie-Hellman', 'Schlüsseltausch', 'Schlüsselaustausch', 'diskreter Logarithmus', 'Erzeuger', 'Primzahl', 'modulo', 'Mann in der Mitte', 'Man-in-the-Middle', 'Kryptologie', 'Alice und Bob', 'schnelles Potenzieren'],
+              ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
+            ),
+          },
           // Nr. 63 in docs/INFORMATIK-PLAN.md
           planned('rsa', L('RSA am kleinen Beispiel', 'RSA with a small example'), [11, 13]),
         ]),
