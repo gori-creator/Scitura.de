@@ -1485,7 +1485,21 @@ export const informatik: Subject = {
         ]),
         topic('wissensbasen', L('Wissensbasen', 'Knowledge bases'), [
           // Nr. 78 in docs/INFORMATIK-PLAN.md
-          planned('wissensbasis', L('Wissensbasis und Schlussfolgern', 'Knowledge base and reasoning'), [10, 13]),
+          {
+            id: 'wissensbasis',
+            status: 'ready',
+            slug: L('wissensbasis-und-schlussfolgern', 'knowledge-base-and-reasoning'),
+            title: L('Wissensbasis und Schlussfolgern', 'Knowledge base and reasoning'),
+            summary: L(
+              'Aus Fakten und Regeln neue Aussagen ableiten: Anfragen mit Suchbaum und Rückverfolgung, Tiere durch Vorwärtsverkettung bestimmen, beide Richtungen vergleichen und die Grenzen erkunden (geschlossene Welt, Ausnahmen, Endlosschleife). Mit Aufgaben auf zwei Niveaus.',
+              'Derive new statements from facts and rules: queries with a search tree and backtracking, identify animals by forward chaining, compare both directions and explore the limits (closed world, exceptions, endless loop). With tasks on two levels.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['Wissensbasis', 'Fakten', 'Regeln', 'Anfrage', 'Inferenz', 'Schlussfolgern', 'Vorwärtsverkettung', 'Rückwärtsverkettung', 'logische Programmierung', 'Prolog', 'Suchbaum', 'Backtracking', 'Rückverfolgung', 'geschlossene Welt', 'Expertensystem', 'Prädikat', 'Rekursion', 'künstliche Intelligenz', 'KI'],
+              ['knowledge base', 'facts', 'rules', 'query', 'inference', 'reasoning', 'forward chaining', 'backward chaining', 'logic programming', 'Prolog', 'search tree', 'backtracking', 'closed-world assumption', 'expert system', 'predicate', 'recursion', 'artificial intelligence', 'AI'],
+            ),
+          },
         ]),
       ],
     }),

@@ -144,7 +144,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "10.1",
           title: L("Sprachen und Sprachkonzepte (ca. 8 Std.)", "Languages and language concepts (approx. 8 h)"),
           summary: L("Natürliche und künstliche Sprachen vergleichen (Alphabet, Grammatik, Syntax, Semantik), Hilfssysteme zur Darstellung von Sprache, Sachverhalte in einer logischen Programmiersprache darstellen.", "Comparing natural and artificial languages (alphabet, grammar, syntax, semantics), aids for representing language, expressing facts in a logic programming language."),
-          simulations: ["grammatiken"],
+          simulations: ["grammatiken", "wissensbasis"],
         },
         {
           code: "10.2",
