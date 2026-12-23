@@ -1,5 +1,56 @@
 # Bilder-Wunschliste
 
+## Runde 129 · Informatik: Bilder für `synchronisation` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r129-<lauf>`.
+
+Programmzeilen, Konto, Graphen, Parkplätze, Puffer und Zeitleisten zeichnet die Simulation selbst; die Fotos zeigen die Alltagsdinge dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/synchronisation.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kontoauszug.webp` | 512 × 384 | transparent | synchronisation | hoch | offen |
+| 2 | `badezimmertuer.webp` | 512 × 384 | transparent | synchronisation | hoch | offen |
+| 3 | `parkschranke.webp` | 512 × 384 | transparent | synchronisation | hoch | offen |
+| 4 | `foerderband.webp` | 512 × 384 | transparent | synchronisation | hoch | offen |
+| 5 | `gabel.webp` | 512 × 384 | transparent | synchronisation | hoch | offen |
+| 6 | `engebruecke.webp` | 512 × 384 | transparent | synchronisation | mittel | offen |
+| 7 | `ampel.webp` | 512 × 384 | transparent | synchronisation | mittel | offen |
+| 8 | `schaltuhr.webp` | 512 × 384 | transparent | synchronisation | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Wettlauf; Irrtümer; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnetes Blatt mit Zeilen |
+| 2 | Sperre; Irrtümer; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnete Tür mit Riegel und rotem Feld |
+| 3 | Parkhaus; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnete Schranke mit Streifen |
+| 4 | Erzeuger und Verbraucher; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnetes Band mit zwei Kisten |
+| 5 | Philosophen; Üben | ca. 250 × 140 / ca. 170 × 120 | zwei gezeichnete Gabeln |
+| 6 | Betriebsmittelgraph; Irrtümer; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnete Fahrbahn mit zwei Autos |
+| 7 | Betriebsmittelgraph; Irrtümer; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnete Ampel |
+| 8 | Vergleich; Üben | ca. 250 × 140 / ca. 170 × 120 | gezeichnete Schaltuhr mit Zifferblatt |
+
+### Prompts
+
+1. > A printed bank statement sheet with several rows of blurred unreadable lines and coloured amount fields, lying at a slight angle, no bank name
+2. > A close view of a white bathroom door handle with a simple turn lock showing a red indicator disc for occupied, seen from the front
+3. > A car park barrier with a red and white striped arm on a yellow post, arm horizontal, seen from the front
+4. > A short table-top conveyor belt carrying three small brown parcels, seen from the side at a slight angle
+5. > Two identical stainless steel table forks lying parallel, seen from above
+6. > A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle
+7. > A single modern traffic light on a short pole with only the red lamp lit, seen from the front
+8. > A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/synchronisation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `synchronisation` | two generic cars waiting face to face at a very narrow bridge, a red traffic light beside them | offen |
+
 ## Runde 128 · Informatik: Bilder für `scheduling` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r128-<lauf>`.

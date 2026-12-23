@@ -5935,3 +5935,34 @@ Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neu
 | Sprachmodell | `magnete` | `src/assets/sims/sprachmodell/magnetbuchstaben.webp` | 512 × 384 | transparent | Magnetbuchstaben; neu, Runde 126 |
 | Sprachmodell | `tastatur` | `src/assets/sims/sprachmodell/handytastatur.webp` | 512 × 384 | transparent | Handy mit Wortvorschlägen; neu, Runde 126 |
 | Sprachmodell | `wortkarten` | `src/assets/sims/sprachmodell/wortkarten.webp` | 512 × 384 | transparent | Wortkarten; neu, Runde 126 |
+
+## Nebenläufigkeit und Synchronisation (`synchronisation`)
+
+Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine gezeichnete Ersatzgrafik; Konto, Sperren, Graphen, Parkplätze, Puffer, Gabeln am Tisch und Zeitleisten sind immer gezeichnet. Die neuen Fotos stehen als Runde 129 in `docs/BILDER-WUNSCHLISTE.md`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Herkunft |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/synchronisation/sparschwein.webp` | wie Vorlage | Wettlauf (Konto); Irrtümer; Üben | gezeichnet; Sparschwein; aus objekte-klassen |
+| `tuer` | `src/assets/sims/synchronisation/haustuer.webp` | wie Vorlage | Irrtümer (Semaphor); Üben | gezeichnet; Haustür; aus passwoerter |
+| `schluessel` | `src/assets/sims/synchronisation/schluessel.webp` | wie Vorlage | Sperre; Irrtümer; Üben | gezeichnet; einzelner Schlüssel; aus stromwirkungen |
+| `bund` | `src/assets/sims/synchronisation/schluesselbund.webp` | wie Vorlage | Wettlauf; Üben | gezeichnet; Schlüsselbund; aus passwoerter |
+| `kiste` | `src/assets/sims/synchronisation/kiste-mit-schloss.webp` | wie Vorlage | Sperre; Üben | gezeichnet; Truhe mit Vorhängeschloss; aus asymmetrische-verschluesselung |
+| `drehkreuz` | `src/assets/sims/synchronisation/drehkreuz.webp` | wie Vorlage | Parkhaus; Üben | gezeichnet; Drehkreuz; aus endliche-automaten |
+| `parkhaus` | `src/assets/sims/synchronisation/parkhaus.webp` | wie Vorlage | Parkhaus; Irrtümer; Üben | gezeichnet; Stellplätze mit Lampe; aus logikgatter |
+| `paket` | `src/assets/sims/synchronisation/holzkiste.webp` | wie Vorlage | Erzeuger und Verbraucher; Üben | gezeichnet; Holzkiste; aus sortieren |
+| `eier` | `src/assets/sims/synchronisation/eierkarton.webp` | wie Vorlage | Erzeuger und Verbraucher; Üben | gezeichnet; Eierkarton; aus laufzeit |
+| `teller` | `src/assets/sims/synchronisation/teller.webp` | wie Vorlage | Philosophen; Üben | gezeichnet; Teller; aus kreiszahl-pi |
+| `stapel` | `src/assets/sims/synchronisation/tellerstapel.webp` | wie Vorlage | Philosophen; Üben | gezeichnet; Tellerstapel; aus rekursion |
+| `bruecke` | `src/assets/sims/synchronisation/bruecke.webp` | wie Vorlage | Betriebsmittelgraph; Üben | gezeichnet; Brücke; aus korrosion |
+| `uhr` | `src/assets/sims/synchronisation/wanduhr.webp` | wie Vorlage | Vergleich; Irrtümer; Üben | gezeichnet; Wanduhr; aus kreiszahl-pi |
+| `zaehler` | `src/assets/sims/synchronisation/handzaehler.webp` | wie Vorlage | Irrtümer; Üben | gezeichnet; Handzähler; aus laufzeit |
+| `server` | `src/assets/sims/synchronisation/server.webp` | wie Vorlage | Vergleich; Irrtümer; Üben | gezeichnet; Serverschrank; aus sprachmodell |
+| `laptop` | `src/assets/sims/synchronisation/laptop.webp` | wie Vorlage | Vergleich; Irrtümer; Üben | gezeichnet; Laptop; aus internet-weg |
+| `kontoauszug` | `src/assets/sims/synchronisation/kontoauszug.webp` | 512 × 384 | Wettlauf; Irrtümer; Üben | gezeichnetes Blatt mit Zeilen; Prompt: A printed bank statement sheet with several rows of blurred unreadable lines and coloured amount fields, lying at a slight angle, no bank name, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `badtuer` | `src/assets/sims/synchronisation/badezimmertuer.webp` | 512 × 384 | Sperre; Irrtümer; Üben | gezeichnete Tür mit Riegel und rotem Feld; Prompt: A close view of a white bathroom door handle with a simple turn lock showing a red indicator disc for occupied, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `schranke` | `src/assets/sims/synchronisation/parkschranke.webp` | 512 × 384 | Parkhaus; Üben | gezeichnete Schranke mit Streifen; Prompt: A car park barrier with a red and white striped arm on a yellow post, arm horizontal, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `foerderband` | `src/assets/sims/synchronisation/foerderband.webp` | 512 × 384 | Erzeuger und Verbraucher; Üben | gezeichnetes Band mit zwei Kisten; Prompt: A short table-top conveyor belt carrying three small brown parcels, seen from the side at a slight angle, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `gabeln` | `src/assets/sims/synchronisation/gabel.webp` | 512 × 384 | Philosophen; Üben | zwei gezeichnete Gabeln; Prompt: Two identical stainless steel table forks lying parallel, seen from above, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `enge` | `src/assets/sims/synchronisation/engebruecke.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Fahrbahn mit zwei Autos; Prompt: A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+| `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
