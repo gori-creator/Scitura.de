@@ -166,10 +166,10 @@ function house(v: View, r: Rect, open: boolean): void {
   }
 }
 
-const houseRows = (v: View): string[][] => [
+const houseRows = (v: View, open: boolean): string[][] => [
   [v.tr('hLight'), v.tr('hThrough'), v.tr('hThrough')],
-  [v.tr('hHeld'), v.tr('hGlass'), v.tr('hGas')],
-  [v.tr('hUp'), v.tr('hBlocked'), v.tr('hFree')],
+  [v.tr('hHeld'), v.tr(open ? 'hNothing' : 'hGlass'), v.tr('hGas')],
+  [v.tr('hUp'), v.tr(open ? 'hEscapes' : 'hBlocked'), v.tr('hFree')],
 ];
 
 export function drawCompare(v: View, r: Rect, s: CompareState): void {
@@ -224,14 +224,14 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     chips(v, rx, y + 158, rw, roofChips, 1, 32);
     y += 238;
     y += legend(v, x, y, w, [{ label: v.tr('lSun'), color: sunColor(v) }, { label: v.tr('hWarmAir'), color: heatColor(v) }]) + 6;
-    y += table(v, x, y, w, head, houseRows(v), { widths: [1, 1.4, 1.4], rowH: 24 }) + 8;
+    y += table(v, x, y, w, head, houseRows(v, s.open), { widths: [1, 1.4, 1.4], rowH: 24 }) + 8;
     y += myth(v, x, y, w, v.tr('mHaus')) + 8;
     photos(v, x, y, w, bottom, [{ key: 'auto', caption: 'cCar' }, { key: 'topf', caption: 'cPot' }, { key: 'thermoskanne', caption: 'cFlask' }, { key: 'fenster', caption: 'cWindow' }], 110);
   } else {
     house(v, { x, y, w, h: 180 }, s.open);
     y += 186;
     y += chips(v, x, y, w, roofChips, 2, 32) + 6;
-    y += table(v, x, y, w, head, houseRows(v), { widths: [1, 1.2, 1.2], rowH: 21 }) + 6;
+    y += table(v, x, y, w, head, houseRows(v, s.open), { widths: [1, 1.2, 1.2], rowH: 21 }) + 6;
     y += myth(v, x, y, w, v.tr('mHaus')) + 6;
     if (bottom - y > 60) {
       drawTile(v, { x, y, w: w / 2 - 4, h: bottom - y }, 'gewaechshaus');

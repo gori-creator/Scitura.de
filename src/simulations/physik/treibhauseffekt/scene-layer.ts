@@ -174,7 +174,7 @@ function temperatureCard(v: View, r: Rect, s: LayerState): void {
 
 const extra = (v: Pick<View, 'th'>): string => v.th.series[4]!;
 
-/** Kleine Kurve: Bodentemperatur über ε, mit Punkt für die aktuelle Einstellung. */
+/** Kleine Kurve: Bodentemperatur über ε (Schicht oder Spiegel-Idee), mit Punkt für die aktuelle Einstellung. */
 function curve(v: View, r: Rect, s: LayerState): void {
   const g = v.g;
   box(v, r);
@@ -183,8 +183,10 @@ function curve(v: View, r: Rect, s: LayerState): void {
   const top = r.y + 26;
   const bottom = r.y + r.h - 30;
   // Bereich aus den Daten, damit auch sehr helle oder dunkle Planeten ins Bild passen
+  // Bei der Spiegel-Idee steigt die Temperatur ohne Grenze: Die Achse endet bei 120 °C
+  const at = (e: number) => celsius(shownTemperature({ ...s, eps: e }) ?? Infinity);
   const lo = Math.floor(celsius(layerBudget(s.albedo, 0).surfaceK) / 20 - 0.25) * 20;
-  const hi = Math.ceil(celsius(layerBudget(s.albedo, 1).surfaceK) / 20 + 0.25) * 20;
+  const hi = s.mirror ? 120 : Math.ceil(celsius(layerBudget(s.albedo, 1).surfaceK) / 20 + 0.25) * 20;
   const stepT = hi - lo > 100 ? 40 : 20;
   const px = (e: number) => left + (right - left) * e;
   const py = (t: number) => bottom - ((bottom - top) * (Math.min(hi, Math.max(lo, t)) - lo)) / (hi - lo);
@@ -198,20 +200,21 @@ function curve(v: View, r: Rect, s: LayerState): void {
     g.lineTo(right, py(t));
     g.stroke();
   }
-  g.strokeStyle = heatColor(v);
+  g.strokeStyle = s.mirror ? extra(v) : heatColor(v);
   g.lineWidth = 2.6;
   g.beginPath();
   // Verdeckte Aufgabe: Die Kurve würde die Lösung zeigen
   for (let i = 0; i <= (s.hidden ? -1 : 50); i++) {
-    const t = celsius(layerBudget(s.albedo, i / 50).surfaceK);
+    const t = at(i / 50);
+    if (t > hi) break;
     if (i) g.lineTo(px(i / 50), py(t));
     else g.moveTo(px(0), py(t));
   }
   g.stroke();
-  if (!s.hidden) {
+  if (!s.hidden && at(s.eps) <= hi) {
     g.beginPath();
-    g.arc(px(s.eps), py(celsius(layerBudget(s.albedo, s.eps).surfaceK)), 5.5, 0, Math.PI * 2);
-    g.fillStyle = heatColor(v);
+    g.arc(px(s.eps), py(at(s.eps)), 5.5, 0, Math.PI * 2);
+    g.fillStyle = s.mirror ? extra(v) : heatColor(v);
     g.fill();
   }
   g.restore();
