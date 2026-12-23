@@ -79,12 +79,13 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W4",
           title: L("3D-Modellierung (Wahlpflicht)", "3D modelling (elective)"),
           summary: L("Maßstab und Perspektive in 2D und 3D, einfache Formen erzeugen, kombinieren und manipulieren; Pixel und Polygon als Darstellungsmittel.", "Scale and perspective in 2D and 3D, creating, combining and manipulating simple shapes; pixels and polygons as means of representation."),
-          simulations: ["vektorgrafik"],
+          simulations: ["vektorgrafik", "3d-modellierung"],
         },
         {
           code: "W5",
           title: L("Digitale Fertigung (Wahlpflicht)", "Digital fabrication (elective)"),
           summary: L("Digitale Modelle erstellen und in Dateiformate überführen; optional 3D-Druck mit Slicing, Plotten und Lasern.", "Creating digital models and converting them to file formats; optionally 3D printing with slicing, plotting and laser cutting."),
+          simulations: ["3d-modellierung"],
         },
         {
           code: "W6",
