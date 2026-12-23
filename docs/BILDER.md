@@ -5683,6 +5683,32 @@ Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/hu
 | `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
 | `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
 
+### Datenspuren und Datenschutz (datenspuren)
+
+Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sims/datenspuren/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 122 Nr. 1–7); Titelbild Runde 122 Nr. 8, bis dahin `thumb.svg`. Tabellen, Zahlen, Namen und Kennnummern sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 122.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/datenspuren/lupe.webp` (aus `haeufigkeitsanalyse/lupe.webp`) | wie dort | Verknüpfen, Irrtum 1 und 4, Üben | Lupe |
+| `karteikasten` | `src/assets/sims/datenspuren/karteikasten.webp` (aus `er-modell/karteikasten.webp`) | wie dort | Rechte, Irrtum 1, Üben | Karteikasten |
+| `handy` | `src/assets/sims/datenspuren/handy.webp` (aus `datenmengen/handy.webp`) | wie dort | Spuren, Irrtum 6, Üben | Smartphone |
+| `laptop` | `src/assets/sims/datenspuren/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Verfolgen, Spuren, Irrtum 3 | Laptop |
+| `kamera` | `src/assets/sims/datenspuren/kamera.webp` (aus `datenmengen/kamera.webp`) | wie dort | Spuren, Irrtum 5 | Kamera |
+| `kassenbon` | `src/assets/sims/datenspuren/kassenbon.webp` (aus `normalisierung/kassenbon.webp`) | wie dort | Spuren, Üben | Kassenbon |
+| `router` | `src/assets/sims/datenspuren/router.webp` (aus `datenmengen/router.webp`) | wie dort | Verfolgen, Irrtum 3, Üben | Router mit Antennen |
+| `puzzle` | `src/assets/sims/datenspuren/puzzle.webp` (aus `er-modell/puzzle.webp`) | wie dort | Verknüpfen, Irrtum 4, Üben | vier Puzzleteile |
+| `klasse` | `src/assets/sims/datenspuren/klassenzimmer.webp` (aus `er-modell/klassenzimmer.webp`) | wie dort | Datensparsamkeit, Üben | Klassenzimmer |
+| `briefkasten` | `src/assets/sims/datenspuren/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Datensparsamkeit (Newsletter), Irrtum 6 | Briefkasten |
+| `lampe` | `src/assets/sims/datenspuren/taschenlampe.webp` (aus `batterien-akkus/taschenlampe.webp`) | wie dort | Datensparsamkeit (Taschenlampe) | Taschenlampe |
+| `fahrrad` | `src/assets/sims/datenspuren/fahrrad.webp` (aus `entscheidungsbaum/fahrrad.webp`) | wie dort | Datensparsamkeit (Leihrad) | Fahrrad |
+| `marke` | `src/assets/sims/datenspuren/garderobenmarke.webp` | 512 × 384 | Verfolgen, Üben | runde Marke mit Nummer |
+| `fahrkarte` | `src/assets/sims/datenspuren/fahrkarte.webp` | 512 × 384 | Spuren, Irrtum 2 | Fahrkarte |
+| `uhr` | `src/assets/sims/datenspuren/fitnessuhr.webp` | 512 × 384 | Spuren | Fitnessuhr mit Puls |
+| `schrank` | `src/assets/sims/datenspuren/aktenschrank.webp` | 512 × 384 | Rechte, Üben | Aktenschrank |
+| `vernichter` | `src/assets/sims/datenspuren/aktenvernichter.webp` | 512 × 384 | Rechte, Irrtum 5, Üben | Aktenvernichter |
+| `spuren` | `src/assets/sims/datenspuren/fussspuren.webp` | 512 × 384 | Spuren, Irrtum 2, Üben | vier Fußabdrücke |
+| `kino` | `src/assets/sims/datenspuren/kinokarten.webp` | 512 × 384 | Datensparsamkeit (Kino) | Kinokarte |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
@@ -5756,3 +5782,28 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `fueller` | `src/assets/sims/rsa/fueller-urkunde.webp` | 512 × 384 | Signieren | Füller auf Schriftstück |
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
+
+### Gefahren erkennen: Phishing und Schutzziele (phishing)
+
+Steckbrief: `docs/informatik/steckbriefe/phishing.md`. Ablage `src/assets/sims/phishing/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 121 Nr. 1–6); Titelbild Runde 121 Nr. 7, bis dahin `thumb.svg`. Nachrichten, Adressen und Kalender sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 121.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `briefkasten` | `src/assets/sims/phishing/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Irrtum 1, Was tun, Schutzziele | Briefkasten |
+| `umschlag` | `src/assets/sims/phishing/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | Adressen (Absender), Nachricht, Schutzziele, Üben | Briefumschlag |
+| `paket` | `src/assets/sims/phishing/paket.webp` (aus `schichtenmodell/paket.webp`) | wie dort | Irrtum 4, Schadprogramme | Paket |
+| `handy` | `src/assets/sims/phishing/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Nachricht (SMS, Messenger), Irrtum 4, Üben | Smartphone |
+| `laptop` | `src/assets/sims/phishing/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Nachricht (E-Mail), Backup, Was tun | Laptop |
+| `server` | `src/assets/sims/phishing/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Backup (Online-Kopie), Schadprogramme, Üben | Serverturm |
+| `siegel` | `src/assets/sims/phishing/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Schutzziel Integrität, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/phishing/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Adressen, Irrtum 1, Üben | Lupe über „a.b“ |
+| `ausweis` | `src/assets/sims/phishing/ausweis.webp` (aus `er-modell/ausweis.webp`) | wie dort | Absender, Schutzziel Authentizität, Irrtum 3 | Ausweiskarte |
+| `bund` | `src/assets/sims/phishing/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Was tun (Passwort) | Schlüsselbund |
+| `haustuer` | `src/assets/sims/phishing/haustuer.webp` (aus `kuenstliches-neuron/haustuer.webp`) | wie dort | Was tun, Schadprogramme, Irrtum 2 | Haustür |
+| `zahlenschloss` | `src/assets/sims/phishing/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Adressen, Schadprogramme, Irrtum 2 | Zahlenschloss |
+| `angelhaken` | `src/assets/sims/phishing/angelhaken.webp` | 512 × 384 | Adressen, Nachricht, Üben | Angelhaken mit Köder |
+| `platte` | `src/assets/sims/phishing/externe-festplatte.webp` | 512 × 384 | Backup, Irrtum 5, Üben | externes Laufwerk mit Kabel |
+| `tresor` | `src/assets/sims/phishing/tresor.webp` | 512 × 384 | Schutzziele, Was tun, Backup, Üben | kleiner Tresor |
+| `rauchmelder` | `src/assets/sims/phishing/rauchmelder.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6, Üben | Rauchmelder |
+| `koffer` | `src/assets/sims/phishing/notfallkoffer.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6 | Notfallkoffer |
+| `pinnwand` | `src/assets/sims/phishing/pinnwand.webp` | 512 × 384 | Nachricht (QR-Aushang), Üben | Pinnwand mit Zettel |

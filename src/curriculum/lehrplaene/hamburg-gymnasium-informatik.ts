@@ -43,7 +43,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M4",
           title: L("Datenbanken und Datenschutz, Teil 1", "Databases and data protection, part 1"),
           summary: L("Pflichtmodul (Datenkompetenz): Datenschutz als Freiheitsschutz mit den elementaren Prinzipien, Rechte von Betroffenen; einfache Abfragen und Änderungen an einer vorgegebenen Datenbank und Reflexion der gesellschaftlichen Folgen.", "Compulsory module (data literacy): data protection as protection of freedom with its basic principles, rights of data subjects; simple queries and changes on a given database and reflection on the social consequences."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "datenspuren"],
         },
         {
           code: "M5",
@@ -55,7 +55,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "MVS",
           title: L("Datenbanken und Datenschutz, Teil 2 (Jahrgangsstufe 10)", "Databases and data protection, part 2 (grade 10)"),
           summary: L("Vertiefungsmodul für Jahrgang 10, nötig als Voraussetzung für Informatik als Abiturfach: SQL-Abfragen (SELECT, WHERE, AND/OR, Join, Funktionen), Datenbanken modellieren (ER-Modell, Schlüssel, Kardinalitäten) und implementieren, Qualitätskriterien (Redundanz, Anomalien), Schutzziele des Datenschutzes.", "Deepening module for grade 10, a prerequisite for choosing computer science as an Abitur subject: SQL queries (SELECT, WHERE, AND/OR, join, functions), modelling databases (ER model, keys, cardinalities) and implementing them, quality criteria (redundancy, anomalies), protection goals of data protection."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "datenspuren"],
         },
         {
           code: "W1",
@@ -124,7 +124,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S2.1",
           title: L("Verteilte Systeme (Themenfeld 2)", "Distributed systems (topic field 2)"),
           summary: L("Schichtenmodell (TCP/IP), Datenfluss, Protokolle, Sequenzdiagramme, Netztopologien, Client-Server- und Peer-to-Peer-Prinzip, Aufbau von Internet, LAN und WLAN, Router und Switch, Fehlersuche, Sicherheit im Netz (Man-in-the-Middle, Phishing, Firewall, VPN), Datenschutzgesetz; erhöhtes Niveau: Routing mit Routing-Tabellen, Protokolle mit RFC-Auszügen.", "Layer model (TCP/IP), data flow, protocols, sequence diagrams, network topologies, client-server and peer-to-peer principle, structure of internet, LAN and WLAN, router and switch, troubleshooting, network security (man-in-the-middle, phishing, firewall, VPN), data protection law; higher level: routing with routing tables, protocols with RFC excerpts."),
-          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "phishing"],
         },
         {
           code: "S2.2",

@@ -65,6 +65,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T2.3",
               title: L("Recht, Sicherheit und Gesellschaft", "Law, security and society"),
               summary: L("Datenschutz und Datensicherheit, Urheber- und Persönlichkeitsrecht, Chancen und Risiken der Internetnutzung und von Big Data, barrierefreie Internetseiten.", "Data protection and security, copyright and personality rights, opportunities and risks of internet use and big data, accessible websites."),
+              simulations: ["datenspuren"],
             },
           ],
         },
@@ -200,6 +201,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.4",
           title: L("Q2 Datenschutz und Datensicherheit", "Q2 Data protection and data security"),
           summary: L("Recht auf informationelle Selbstbestimmung, Datenschutzprinzipien und -gesetze, Vertraulichkeit, Integrität und Verfügbarkeit, Zutritts-, Zugangs- und Zugriffskontrolle, Sicherheit bei der Internetnutzung.", "Right to informational self-determination, data protection principles and laws, confidentiality, integrity and availability, physical, system and data access control, security when using the internet."),
+          simulations: ["phishing", "datenspuren"],
         },
         {
           code: "Q2.5",

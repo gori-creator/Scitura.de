@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT3",
           title: L("Daten überall", "Data everywhere"),
           summary: L("Codierungen im Alltag (KFZ-Kennzeichen, Eiercode), Bit und Byte, Zahlen als Bitfolge, Daten und Information, Pixelbilder und RGB, Auflösung, schützenswerte Daten, einfache Verschlüsselung (Skytale, Caesar) und Brute-Force-Angriff, Schutz eigener Daten. Ansatz im Entwurf: 14 Stunden.", "Codes in daily life (number plates, egg codes), bit and byte, numbers as bit strings, data and information, pixel images and RGB, resolution, data worth protecting, simple encryption (scytale, Caesar) and brute-force attack, protecting own data. Approach in the draft: 14 hours."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen", "pruefziffern"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen", "pruefziffern", "datenspuren"],
         },
         {
           code: "LT4",
@@ -81,7 +81,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "IMG.1",
               title: L("Verantwortungsvoller Umgang mit Informatiksystemen", "Responsible use of computer systems"),
               summary: L("Ziele und Interessen hinter Informatiksystemen, Einfluss menschlichen Verhaltens auf die IT-Sicherheit, Chancen und Risiken von IoT und KI, digitaler CO2-Fußabdruck.", "Goals and interests behind computer systems, influence of human behaviour on IT security, opportunities and risks of IoT and AI, digital CO2 footprint."),
-              simulations: ["passwoerter"],
+              simulations: ["datenspuren", "passwoerter"],
             },
           ],
         },
@@ -146,7 +146,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF1",
           title: L("Grundfach: Information und ihre Darstellung", "Basic course: information and its representation"),
           summary: L("Information und Daten, strukturierte Darstellung (Inhalt, Struktur, Formatierung; XHTML und CSS), binäre Darstellung (Bit, Byte, Dualzahlen, Hexadezimal, ASCII, Unicode, Bilder im Format PBM, Pixel- und Vektorgrafik), Persönlichkeitsrechte und Urheberrecht, Datenbanken mit verknüpften Tabellen, Abfragen (QbE, SQL: Selektion, Projektion, Produkt), Datenschutz, formale Sprachen und Automaten als Additum (Zusatz).", "Information and data, structured representation (content, structure, formatting; XHTML and CSS), binary representation (bit, byte, binary numbers, hexadecimal, ASCII, Unicode, images in PBM format, raster and vector graphics), personality rights and copyright, databases with linked tables, queries (QbE, SQL: selection, projection, product), data protection, formal languages and automata as an optional addition."),
-          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung"],
+          simulations: ["binaerzahlen", "pixelgrafik", "zeichencodierung", "datenspuren"],
         },
         {
           code: "GF2",
@@ -158,7 +158,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell", "phishing", "hashwert-signatur"],
         },
         {
           code: "GF4",
@@ -229,6 +229,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft", "Advanced course: interactions between computer systems, individual and society"),
           summary: L("Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen.", "Chances and risks of information technology, ethical aspects, data protection and security, basic legal principles."),
+          simulations: ["phishing", "datenspuren"],
         },
       ],
     },

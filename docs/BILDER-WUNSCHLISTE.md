@@ -53,6 +53,82 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/klassifikat
 |---|---|---|---|
 | 9 | `klassifikation` | a wooden sorting table with two shallow trays, green and red apples in one and pears in the other, a small kitchen scale beside them and a stack of blank index cards | offen |
 
+## Runde 121 · Informatik: Bilder für `phishing` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–118 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r121-<lauf>`.
+
+Nachrichten, Adressen, Kalender und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Zwölf weitere Fotos sind schon da und aus anderen Simulationen übernommen (Briefkasten, Briefumschlag, Paket, Handy, Laptop, Server, Siegelstempel, Lupe, Ausweis, Schlüsselbund, Haustür, Zahlenschloss). Steckbrief: `docs/informatik/steckbriefe/phishing.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `angelhaken.webp` | 512 × 384 | transparent | phishing | hoch | offen |
+| 2 | `externe-festplatte.webp` | 512 × 384 | transparent | phishing | hoch | offen |
+| 3 | `tresor.webp` | 512 × 384 | transparent | phishing | mittel | offen |
+| 4 | `rauchmelder.webp` | 512 × 384 | transparent | phishing | mittel | offen |
+| 5 | `notfallkoffer.webp` | 512 × 384 | transparent | phishing | mittel | offen |
+| 6 | `pinnwand.webp` | 512 × 384 | transparent | phishing | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Adressen; Nachricht; Üben | ca. 220 × 170 / ca. 170 × 140 | Angelhaken mit Köder |
+| 2 | Backup (Kopie und Kacheln) | ca. 130 × 90 / ca. 100 × 70 | Gehäuse mit Kabel |
+| 3 | Was tun; Schutzziele; Backup; Üben | ca. 220 × 170 / ca. 170 × 140 | Tresor |
+| 4 | Was tun; Schutzziel Verfügbarkeit; Üben | ca. 220 × 170 / ca. 170 × 140 | Rauchmelder |
+| 5 | Was tun; Schutzziele | ca. 220 × 170 / ca. 170 × 140 | Koffer mit Kreuz |
+| 6 | Nachricht (QR-Aushang); Üben | ca. 220 × 170 / ca. 170 × 140 | Pinnwand mit Zettel und Muster |
+
+### Prompts
+
+1. > A single metal fishing hook with a small red and white float and a short line, lying flat, seen from above at a slight angle
+2. > A small black portable external hard drive with a short USB cable and a little green light, seen from above at a slight angle
+3. > A small grey steel safe with a round combination dial and a lever handle, door closed, seen from the front at a slight angle, no digits
+4. > A round white ceiling smoke detector with a small red light, seen at a slight angle
+5. > A red first aid case with a plain white cross, closed, seen from the front at a slight angle
+6. > A cork noticeboard with a wooden frame and one blank white sheet held by a red pin, front view, no writing, no QR code
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/phishing.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `phishing` | a metal fishing hook hanging over a sealed blank envelope on a wooden desk, a small shield and a closed padlock beside it, no writing, seen from above at an angle | offen |
+
+## Runde 122 · Informatik: Bilder für `datenspuren` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r122-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tabellen, Namen, Zahlen und Kennnummern zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbezüge. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `garderobenmarke.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 2 | `fahrkarte.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 3 | `fitnessuhr.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 4 | `aktenschrank.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+| 5 | `aktenvernichter.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+| 6 | `fussspuren.webp` | 512 × 384 | transparent | datenspuren | hoch | offen |
+| 7 | `kinokarten.webp` | 512 × 384 | transparent | datenspuren | mittel | offen |
+
+### Prompts
+
+1. `garderobenmarke.webp`: a round brass cloakroom token with a small hole and a short loop of red string, plain surface
+2. `fahrkarte.webp`: a blank contactless travel card in blue with a simple chip symbol, slightly tilted
+3. `fitnessuhr.webp`: a fitness wristband watch with a dark screen showing a simple green pulse line
+4. `aktenschrank.webp`: a small grey metal filing cabinet with three drawers, one drawer slightly open with folders
+5. `aktenvernichter.webp`: a paper shredder with a sheet of paper going in and paper strips below
+6. `fussspuren.webp`: four bare footprints in light sand leading diagonally, soft shadows
+7. `kinokarten.webp`: two blank red cinema tickets with perforated stubs
+8. Titelbild (`datenspuren.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a smartphone, a fitness wristband, a shopping receipt and a magnifying glass lying together, footprints in a soft trail behind them“
+
 ## Runde 120 · Informatik: Bilder für `passwoerter` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–117 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r120-<lauf>`.

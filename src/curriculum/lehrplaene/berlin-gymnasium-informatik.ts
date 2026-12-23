@@ -36,7 +36,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.3",
           title: L("Leben in und mit vernetzten Systemen", "Living in and with networked systems"),
           summary: L("Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung.", "Finding and evaluating information, search engines, exchanging data in a network, data protection, netiquette, legal basics and risks such as phishing and surveillance."),
-          simulations: ["passwoerter"],
+          simulations: ["phishing", "datenspuren", "passwoerter"],
         },
         {
           code: "3.4",
@@ -89,7 +89,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "in-Z1",
           title: L("Einführung in die Informatik (neu beginnend, Kurshalbjahr 1)", "Introduction to computer science (new start, half-year 1)"),
           summary: L("Zusatzkurs für den Neubeginn des Fachs: Schichtenarchitektur, von-Neumann-Architektur, Client-Server-Struktur und Protokolle, Einblicke in die Geschichte der Informatik; Überblick über Datenbanksysteme, Benutzung eines relationalen Systems, Datenschutz und Datensicherheit.", "Additional course for starting the subject: layered architecture, von Neumann architecture, client-server structure and protocols, insights into the history of computer science; overview of database systems, using a relational system, data protection and security."),
-          simulations: ["internet-weg", "sql-abfragen", "von-neumann-rechner", "schichtenmodell"],
+          simulations: ["internet-weg", "sql-abfragen", "von-neumann-rechner", "schichtenmodell", "datenspuren"],
         },
         {
           code: "in-Z2",

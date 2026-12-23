@@ -1064,7 +1064,22 @@ export const informatik: Subject = {
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md
-          planned('phishing', L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'), [7, 13]),
+          {
+            id: 'phishing',
+            status: 'ready',
+            slug: L('phishing-und-schutzziele', 'phishing-and-security-goals'),
+            title: L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'),
+            summary: L(
+              'Erfundene Adressen und Nachrichten untersuchen, Warnzeichen finden, richtig handeln, Vorfälle den Schutzzielen zuordnen und sehen, welches Backup rettet. Mit Aufgaben.',
+              'Inspect invented addresses and messages, find warning signs, act correctly, assign incidents to security goals and see which backup saves your files. With tasks.',
+            ),
+            grades: [7, 13],
+            kmk: [],
+            keywords: L(
+              ['Phishing', 'IT-Sicherheit', 'Schutzziele', 'Vertraulichkeit', 'Integrität', 'Verfügbarkeit', 'Authentizität', 'Domain', 'URL', 'Schadsoftware', 'Virus', 'Trojaner', 'Backup', '3-2-1-Regel', 'Datensicherung'],
+              ['phishing', 'IT security', 'security goals', 'confidentiality', 'integrity', 'availability', 'authenticity', 'domain', 'URL', 'malware', 'virus', 'trojan', 'backup', '3-2-1 rule'],
+            ),
+          },
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md
@@ -1302,7 +1317,21 @@ export const informatik: Subject = {
       topics: [
         topic('datenschutz', L('Datenschutz', 'Data protection'), [
           // Nr. 67 in docs/INFORMATIK-PLAN.md
-          planned('datenspuren', L('Datenspuren und Datenschutz', 'Data traces and data protection'), [6, 13]),
+          {
+            id: 'datenspuren',
+            status: 'ready',
+            slug: L('datenspuren', 'data-traces'),
+            title: L('Datenspuren und Datenschutz', 'Data traces and data protection'),
+            summary: L(
+              'Mit erfundenen Personen: zwei Tabellen verknüpfen und vergröbern (k-Anonymität), verfolgen, was ein eingebetteter Werbedienst über Cookies erfährt, Spuren eines Tages zu einem Profil fügen, bei Apps nur das Nötige angeben und Fälle den Grundsätzen des Datenschutzes zuordnen. Mit Aufgaben.',
+              'With invented people: link two tables and coarsen them (k-anonymity), see what an embedded ad service learns via cookies, put the traces of a day into a profile, give apps only what is needed and match cases to data protection principles. With tasks.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Datenschutz', 'Datenspuren', 'Anonymität', 'Anonymisierung', 'k-Anonymität', 'Verknüpfung', 'personenbezogene Daten', 'Cookies', 'Tracking', 'Datensparsamkeit', 'Datenminimierung', 'DSGVO', 'Einwilligung', 'informationelle Selbstbestimmung', 'Recht am eigenen Bild', 'privates Fenster'],
+              ['data protection', 'data traces', 'anonymity', 'anonymisation', 'k-anonymity', 'linking', 'personal data', 'cookies', 'tracking', 'data minimisation', 'GDPR', 'consent', 'privacy', 'right to one’s own picture', 'private browsing'],
+            ),
+          },
         ]),
         topic('modellierung-3d', L('3D-Modellierung', '3D modelling'), [
           // Nr. 80 in docs/INFORMATIK-PLAN.md

@@ -75,7 +75,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.4",
               title: L("Das Internet: Nutzungsaspekte", "The internet: aspects of use"),
               summary: L("Internetdienste, sichere Passwörter, Gefahren wie Phishing und Schadprogramme, Schutzmaßnahmen, Energiebedarf.", "Internet services, secure passwords, dangers such as phishing and malware, protection measures, energy demand."),
-              simulations: ["passwoerter"],
+              simulations: ["phishing", "passwoerter"],
             },
           ],
         },
@@ -119,6 +119,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.1",
               title: L("Schutzziele der Datensicherheit", "Protection goals of data security"),
               summary: L("Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung.", "Confidentiality, integrity and authenticity and measures to achieve them."),
+              simulations: ["phishing"],
             },
             {
               code: "8.1.2",
@@ -205,6 +206,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.1",
               title: L("Datenbanksysteme", "Database systems"),
               summary: L("Datenbasis und Datenbankmanagementsystem, Beispiele aus dem Alltag, Risiken beim Umgang mit personenbezogenen Daten.", "Database and database management system, everyday examples, risks of handling personal data."),
+              simulations: ["datenspuren"],
             },
             {
               code: "9.1.2",
