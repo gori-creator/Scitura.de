@@ -36,7 +36,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Rechner und Netze", "Computers and networks"),
           summary: L("Aufbau lokaler Netze und des Internets (Knoten, Verbindungen, Weiterleitung), Ablauf Anfrage Client und Antwort Server, Datenspeicherung lokal, im Schulnetz und in der Cloud im Vergleich.", "Structure of local networks and the internet (nodes, links, forwarding), request by client and response by server, comparing storage locally, in the school network and in the cloud."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "dateisystem"],
         },
         {
           code: "7.4",
@@ -55,7 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
-          simulations: ["graphen", "pruefziffern", "paritaet-hamming"],
+          simulations: ["graphen", "pruefziffern", "paritaet-hamming", "dateisystem"],
         },
         {
           code: "8.2",

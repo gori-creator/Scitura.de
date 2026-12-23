@@ -31,7 +31,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung", "huffman"],
+          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung", "huffman", "dateisystem"],
         },
         {
           code: "D3",
@@ -110,7 +110,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK2",
           title: L("Betriebs- und Kommunikationssysteme: Betriebssysteme", "Operating and communication systems: operating systems"),
           summary: L("Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked).", "Tasks of an operating system (file, memory, process, user and rights management), authentication, file system (FAT, hierarchy, links), access rights, processes and their states (ready, running, blocked)."),
-          simulations: ["synchronisation", "scheduling"],
+          simulations: ["synchronisation", "scheduling", "dateisystem"],
         },
         {
           code: "BK3",
