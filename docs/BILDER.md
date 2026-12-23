@@ -5968,6 +5968,34 @@ Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/
 | `xobrett` | `src/assets/sims/spielbaum/tictactoe-brett.webp` | 512 × 384 | Tic-Tac-Toe, Zählen, Üben | Brett mit Gitter |
 | `scheiben` | `src/assets/sims/spielbaum/scheibenspiel.webp` | 512 × 384 | Große Spiele | Raster mit Scheiben |
 | `schilder` | `src/assets/sims/spielbaum/namensschilder.webp` | 512 × 384 | Turing-Test | zwei Schilder |
+### Hybride Verschlüsselung und HTTPS (https-hybrid)
+
+Steckbrief: `docs/informatik/steckbriefe/https-hybrid.md`. Ablage `src/assets/sims/https-hybrid/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 130 Nr. 1–5); Titelbild Runde 130 Nr. 6, bis dahin `thumb.svg`. Schlüssel, Bytes, Tabellen, Diagramme und Zertifikate sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 130.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laptop` | `src/assets/sims/https-hybrid/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Hybrides Prinzip (Alice), Ablauf, Zertifikat, Üben | Laptop |
+| `handy` | `src/assets/sims/https-hybrid/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Hybrides Prinzip (Bob), Transport oder Ende-zu-Ende, Üben | Smartphone |
+| `server` | `src/assets/sims/https-hybrid/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Gesicherte Verbindung, Wer sieht was? | Serverturm |
+| `router` | `src/assets/sims/https-hybrid/heimrouter.webp` (aus `netzwerk-adressen/heimrouter.webp`) | wie dort | Wer sieht was? (WLAN), Üben | Router mit Funkwellen |
+| `netz` | `src/assets/sims/https-hybrid/netzrouter.webp` (aus `netzwerk-adressen/netzrouter.webp`) | wie dort | Wer sieht was? (Anbieter), Irrtum 3 | Netzgerät mit Leitungen |
+| `kiste` | `src/assets/sims/https-hybrid/kiste-mit-schloss.webp` (aus `asymmetrische-verschluesselung/kiste-mit-schloss.webp`) | wie dort | Hybrides Prinzip, Üben | Kiste mit Schloss |
+| `schloesser` | `src/assets/sims/https-hybrid/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | wie dort | Schlüsselzahl, Transport oder Ende-zu-Ende, Üben | drei offene Vorhängeschlösser |
+| `ausweis` | `src/assets/sims/https-hybrid/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Ausweiskarte ohne echte Daten |
+| `umschlag` | `src/assets/sims/https-hybrid/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | https, Irrtum 3, Üben | Briefumschlag |
+| `bund` | `src/assets/sims/https-hybrid/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Schlüsselzahl, Irrtum 5, Üben | Schlüsselbund |
+| `siegel` | `src/assets/sims/https-hybrid/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/https-hybrid/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Üben | Lupe |
+| `zahlen` | `src/assets/sims/https-hybrid/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Irrtum 5, Üben | Zahlenschloss |
+| `stoppuhr` | `src/assets/sims/https-hybrid/stoppuhr.webp` (aus `bubble-sort/stoppuhr.webp`) | wie dort | Warum hybrid?, Üben | Stoppuhr |
+| `kabel` | `src/assets/sims/https-hybrid/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | wie dort | Hybrides Prinzip (Weg), Transport oder Ende-zu-Ende | Netzwerkkabel |
+| `briefkasten` | `src/assets/sims/https-hybrid/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Wer sieht was? | Briefkasten |
+| `tresor` | `src/assets/sims/https-hybrid/tresor.webp` | 512 × 384 | Hybrides Prinzip, Warum hybrid?, Irrtum 2, Üben | kleiner Tresor |
+| `schachtel` | `src/assets/sims/https-hybrid/schluessel-schachtel.webp` | 512 × 384 | Hybrides Prinzip, Irrtum 2, Üben | Schlüssel und verschlossene Schachtel |
+| `schloss` | `src/assets/sims/https-hybrid/vorhaengeschloss.webp` | 512 × 384 | Zertifikat, Wer sieht was?, Irrtum 1, Üben | Vorhängeschloss |
+| `postkarte` | `src/assets/sims/https-hybrid/postkarte.webp` | 512 × 384 | Wer sieht was? (http), Üben | Postkarte mit Linien |
+| `schrank` | `src/assets/sims/https-hybrid/serverschrank.webp` | 512 × 384 | Transport oder Ende-zu-Ende, Irrtum 4, Üben | Serverschrank mit Einschüben |
+
 ## sprachmodell: Sprachmodell: das nächste Wort
 
 Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neue Fotos stehen in Runde 126 (`docs/BILDER-WUNSCHLISTE.md`). Bis dahin zeichnet die Simulation eine Ersatzgrafik. Alle Einträge haben eine Ersatzgrafik.
@@ -6001,6 +6029,31 @@ Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neu
 | Sprachmodell | `tastatur` | `src/assets/sims/sprachmodell/handytastatur.webp` | 512 × 384 | transparent | Handy mit Wortvorschlägen; neu, Runde 126 |
 | Sprachmodell | `wortkarten` | `src/assets/sims/sprachmodell/wortkarten.webp` | 512 × 384 | transparent | Wortkarten; neu, Runde 126 |
 
+### Moderne Blockchiffren (blockchiffre)
+
+Steckbrief: `docs/informatik/steckbriefe/blockchiffre.md`. Ablage `src/assets/sims/blockchiffre/`. 14 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 131 Nr. 1–5); Titelbild Runde 131 Nr. 6, bis dahin `thumb.svg`. Bitfelder, Tabellen, Diagramme und Pixelbilder sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 131.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `karten` | `src/assets/sims/blockchiffre/kartenfaecher.webp` (aus `kellerautomat/spielkarten-faecher.webp`) | wie dort | Eine Runde, Verwirrung, Üben | vier gezeichnete Karten |
+| `stempel` | `src/assets/sims/blockchiffre/stempel.webp` (aus `hashwert-signatur/stempel.webp`) | wie dort | Eine Runde, Verwirrung, Üben | gezeichneter Stempel |
+| `zahlenschloss` | `src/assets/sims/blockchiffre/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Schlüssellänge, Irrtum 3, Üben | gezeichnetes Zahlenschloss |
+| `laptop` | `src/assets/sims/blockchiffre/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Schlüssellänge | gezeichneter Laptop |
+| `puzzle` | `src/assets/sims/blockchiffre/puzzle.webp` (aus `datenspuren/puzzle.webp`) | wie dort | Betriebsart, Irrtum 4, Üben | vier gezeichnete Puzzleteile |
+| `schluessel` | `src/assets/sims/blockchiffre/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie dort | Eine Runde, Irrtum 1, Üben | zwei gezeichnete Schlüssel |
+| `siegel` | `src/assets/sims/blockchiffre/siegel.webp` (aus `hashwert-signatur/siegelstempel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichnetes Siegel mit Haken |
+| `brief` | `src/assets/sims/blockchiffre/brief-siegel.webp` (aus `rsa/brief-siegel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichneter Brief mit Siegel |
+| `lupe` | `src/assets/sims/blockchiffre/lupe.webp` (aus `rsa/lupe.webp`) | wie dort | Irrtum 4 und 5, Üben | gezeichnete Lupe |
+| `uhr` | `src/assets/sims/blockchiffre/stoppuhr.webp` (aus `passwoerter/stoppuhr.webp`) | wie dort | Schlüssellänge, Üben | gezeichnete Stoppuhr |
+| `wuerfel` | `src/assets/sims/blockchiffre/spielwuerfel.webp` (aus `one-time-pad/spielwuerfel.webp`) | wie dort | Irrtum 5 | zwei gezeichnete Würfel |
+| `bausteine` | `src/assets/sims/blockchiffre/bausteine.webp` (aus `kellerautomat/bausteine.webp`) | wie dort | Verwirrung, Üben | drei gezeichnete Bausteine |
+| `chip` | `src/assets/sims/blockchiffre/chipkarte.webp` (aus `passwoerter/chipkarte.webp`) | wie dort | Üben | gezeichnete Chipkarte |
+| `kiste` | `src/assets/sims/blockchiffre/kiste-mit-schloss.webp` (aus `rsa/kiste-mit-schloss.webp`) | wie dort | Irrtum 1, Üben | gezeichnete Kiste |
+| `mixer` | `src/assets/sims/blockchiffre/mixer.webp` | 512 × 384 | Eine Runde, Lawineneffekt, Irrtum 2 | gezeichneter Mixer |
+| `teig` | `src/assets/sims/blockchiffre/teig-kneten.webp` | 512 × 384 | Lawineneffekt, Irrtum 2 | gezeichneter Teigklumpen auf einem Brett |
+| `tresor` | `src/assets/sims/blockchiffre/tresor.webp` | 512 × 384 | Schlüssellänge, Irrtum 3, Üben | gezeichneter Tresor |
+| `stick` | `src/assets/sims/blockchiffre/usb-stick.webp` | 512 × 384 | Schlüssellänge | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/blockchiffre/festplatte.webp` | 512 × 384 | Schlüssellänge | gezeichnete Festplatte |
 ## Nebenläufigkeit und Synchronisation (`synchronisation`)
 
 Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine gezeichnete Ersatzgrafik; Konto, Sperren, Graphen, Parkplätze, Puffer, Gabeln am Tisch und Zeitleisten sind immer gezeichnet. Die neuen Fotos stehen als Runde 129 in `docs/BILDER-WUNSCHLISTE.md`.

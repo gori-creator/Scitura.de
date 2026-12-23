@@ -73,7 +73,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.4",
           title: L("IMP Informatik: Informationsgesellschaft und Datensicherheit", "IMP computer science: information society and data security"),
           summary: L("Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz.", "Vigenère cipher and an attack on it, transposition (scytale), the one-time pad as absolutely secure, Kerckhoffs principle, modern symmetric methods, encrypting own data, data collection (tracking, cookies) and protection."),
-          simulations: ["one-time-pad", "transposition", "vigenere", "datenspuren"],
+          simulations: ["one-time-pad", "transposition", "vigenere", "datenspuren", "blockchiffre"],
         },
         {
           code: "8.M1",
@@ -250,7 +250,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF8",
           title: L("Basisfach: Informationsgesellschaft und Datensicherheit", "Basic course: information society and data security"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung im Vergleich, Signatur, Einwegfunktionen, kryptographische Ziele, Public-Key-Infrastrukturen, Datenschutz und Datensicherheit, massenhafte Datenerhebung bewerten.", "Comparing symmetric and asymmetric encryption, signatures, one-way functions, cryptographic goals, public-key infrastructures, data protection and security, assessing mass data collection."),
-          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren", "https-hybrid"],
         },
         {
           code: "BF9",
@@ -310,7 +310,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF8",
           title: L("Leistungsfach: Informationsgesellschaft und Datensicherheit", "Advanced course: information society and data security"),
           summary: L("Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen.", "As in the basic course, in addition cryptographic hash functions, digital certificates and trust models, attacks such as SQL injection, DDoS and phishing, protective measures."),
-          simulations: ["asymmetrische-verschluesselung", "phishing", "hashwert-signatur", "datenspuren"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "hashwert-signatur", "datenspuren", "https-hybrid"],
         },
         {
           code: "LF9",

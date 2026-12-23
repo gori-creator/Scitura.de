@@ -157,7 +157,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK3",
           title: L("Grundkurs LB 3: Rechnernetze (10 Ustd.)", "Basic course LA 3: computer networks (10 lessons)"),
           summary: L("Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN).", "Transmission media, topologies, packet switching and TCP/IP, network services, IP addressing, routing, DNS, authentication and transport encryption (TLS, VPN)."),
-          simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["routing", "netzwerk-adressen", "schichtenmodell", "https-hybrid"],
         },
         {
           code: "GK4",
@@ -234,7 +234,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK8",
           title: L("Leistungskurs LB 8: Informationssicherheit (20 Ustd.)", "Advanced course LA 8: information security (20 lessons)"),
           summary: L("Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.", "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."),
-          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad"],
+          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad", "blockchiffre"],
         },
         {
           code: "LK9",

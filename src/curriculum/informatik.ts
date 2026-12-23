@@ -1177,6 +1177,25 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
+          // Nr. 76 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'blockchiffre',
+            status: 'ready',
+            slug: L('moderne-blockchiffren', 'modern-block-ciphers'),
+            title: L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'),
+            summary: L(
+              'Eine kleine 16-Bit-Blockchiffre als Lernmodell: Runden aus XOR, Ersetzen und Vertauschen, Lawineneffekt, Betriebsarten am Pixelbild und Schlüssellänge. Mit Aufgaben.',
+              'A small 16-bit block cipher as a learning model: rounds of XOR, substitution and permutation, avalanche effect, modes of operation on a pixel picture and key length. With tasks.',
+            ),
+            grades: [8, 13],
+            kmk: [],
+            keywords: L(
+              ['Blockchiffre', 'symmetrische Verschlüsselung', 'Substitution', 'Permutation', 'XOR', 'Rundenschlüssel', 'Lawineneffekt', 'Verwirrung', 'Streuung', 'ECB', 'CBC', 'Betriebsart', 'Schlüssellänge', 'AES', 'DES', 'Kerckhoffs'],
+              ['block cipher', 'symmetric encryption', 'substitution', 'permutation', 'XOR', 'round key', 'avalanche effect', 'confusion', 'diffusion', 'ECB', 'CBC', 'mode of operation', 'key length', 'AES', 'DES', 'Kerckhoffs'],
+            ),
+          },
+        ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
           {
@@ -1216,7 +1235,22 @@ export const informatik: Subject = {
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
-          planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
+          {
+            id: 'https-hybrid',
+            status: 'ready',
+            slug: L('hybride-verschluesselung-https', 'hybrid-encryption-https'),
+            title: L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'),
+            summary: L(
+              'Sitzungsschlüssel verpacken, Zeiten vergleichen, eine gesicherte Verbindung mit Zertifikat durchgehen und prüfen, wer was sieht: Transport oder Ende-zu-Ende. Mit Aufgaben.',
+              'Wrap a session key, compare times, walk through a secured connection with a certificate and check who sees what: transport or end-to-end. With tasks.',
+            ),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(
+              ['hybride Verschlüsselung', 'HTTPS', 'TLS', 'Sitzungsschlüssel', 'Zertifikat', 'Transportverschlüsselung', 'Ende-zu-Ende', 'Metadaten', 'öffentlicher Schlüssel', 'symmetrisch', 'asymmetrisch', 'Browserwarnung', 'Kryptologie'],
+              ['hybrid encryption', 'HTTPS', 'TLS', 'session key', 'certificate', 'transport encryption', 'end-to-end', 'metadata', 'public key', 'symmetric', 'asymmetric', 'browser warning', 'cryptology'],
+            ),
+          },
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
           // Nr. 63 in docs/INFORMATIK-PLAN.md
@@ -1246,10 +1280,6 @@ export const informatik: Subject = {
               ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
             ),
           },
-        ]),
-        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
-          // Nr. 76 in docs/INFORMATIK-PLAN.md
-          planned('blockchiffre', L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'), [12, 13]),
         ]),
       ],
     }),
