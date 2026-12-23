@@ -55,9 +55,8 @@ export function mark(v: View, x: number, y: number, o: MarkOptions): void {
 }
 
 /** Mittelpunkt einer Klasse: große Raute in der Klassenfarbe mit Rand. */
-export function diamond(v: View, x: number, y: number, color: string, shape: Shape): void {
+export function diamond(v: View, x: number, y: number, color: string, shape: Shape, s = 10): void {
   const g = v.g;
-  const s = 10;
   g.save();
   g.beginPath();
   g.moveTo(x, y - s);
@@ -67,11 +66,11 @@ export function diamond(v: View, x: number, y: number, color: string, shape: Sha
   g.closePath();
   g.fillStyle = color;
   g.fill();
-  g.lineWidth = 2.5;
+  g.lineWidth = s / 4;
   g.strokeStyle = v.th.text;
   g.stroke();
   g.restore();
-  mark(v, x, y, { shape, color: v.th.bg, size: 3 });
+  mark(v, x, y, { shape, color: v.th.bg, size: s * 0.3 });
 }
 
 export interface LegendItem {

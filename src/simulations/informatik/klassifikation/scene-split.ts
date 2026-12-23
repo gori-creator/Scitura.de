@@ -100,7 +100,7 @@ function legendItems(v: View, s: SplitState, d: Dataset): LegendItem[] {
   const col = (cls: number) => v.th.series[cls === 0 ? 0 : 3]!;
   const items: LegendItem[] = [0, 1].map((cls) => ({ label: d.plural[cls as 0 | 1][v.lang], draw: (w, x, y) => mark(w, x, y, { shape: shapeOf(cls), color: col(cls) }) }));
   if (s.step >= 2) items.push({ label: v.tr('legendTest'), draw: (w, x, y) => mark(w, x, y, { shape: 'circle', color: w.th.muted, hollow: true }) });
-  if (s.step >= 3 && s.learner === 'mittel') items.push({ label: v.tr('legendCentroid'), draw: (w, x, y) => diamond(w, x, y, w.th.muted, 'circle') });
+  if (s.step >= 3 && s.learner === 'mittel') items.push({ label: v.tr('legendCentroid'), draw: (w, x, y) => diamond(w, x, y, w.th.muted, 'circle', 6) });
   if (s.step >= 4 && !s.hidden) items.push({ label: v.tr('legendWrong'), draw: (w, x, y) => mark(w, x, y, { shape: 'circle', color: w.th.muted, hollow: true, wrong: true }) });
   return items;
 }

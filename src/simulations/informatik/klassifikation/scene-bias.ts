@@ -81,7 +81,7 @@ function legendItems(v: View, s: BiasState): LegendItem[] {
   const c = BIAS[s.id];
   const items: LegendItem[] = c.groups.map((g, i) => ({ label: g.label[v.lang], draw: (w, x, y) => mark(w, x, y, { shape: shapeOf(g.cls), color: w.th.series[COLORS[s.id][i]!]! }) }));
   items.push({ label: v.tr('legendTest'), draw: (w, x, y) => mark(w, x, y, { shape: 'circle', color: w.th.muted, hollow: true }) });
-  items.push({ label: v.tr('legendCentroid'), draw: (w, x, y) => diamond(w, x, y, w.th.muted, 'circle') });
+  items.push({ label: v.tr('legendCentroid'), draw: (w, x, y) => diamond(w, x, y, w.th.muted, 'circle', 6) });
   if (!s.hidden) items.push({ label: v.tr('legendWrong'), draw: (w, x, y) => mark(w, x, y, { shape: 'circle', color: w.th.muted, hollow: true, wrong: true }) });
   return items;
 }
