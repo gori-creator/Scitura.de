@@ -172,6 +172,6 @@ Zuerst das Passwort über den echten Weg ändern (überall, wo dasselbe benutzt 
 - **Unplugged:** Aus Papierstreifen eine Adresse legen (Protokoll, Unterdomain, Domain, Pfad) und Teile vertauschen. Dabei nur erfundene Namen benutzen.
 - **Gespräch:** Warum fällt man leicht auf Nachrichten herein, die zur Erwartung passen? Was hilft, dass man davon erzählt?
 - **Rollen:** Wen informiert man an der eigenen Schule? Sammelt Ansprechpersonen.
-- **Verknüpfen:** Mehr zu Passwörtern und zweiter Bestätigung in der Simulation „Passwörter“, zu Echtheit und Signaturen in „Hashwerte und digitale Signatur“.
+- **Verknüpfen:** Mehr zu Passwörtern und zweiter Bestätigung in der Simulation „Sichere Passwörter“, zu Echtheit und Signaturen in „Hashwerte und digitale Signatur“.
 
 **Für Lehrkräfte – typische Fehlvorstellungen:** „Betrug erkennt man an Rechtschreibfehlern.“ „Ein Schloss im Browser heißt sichere Seite.“ „Der Absendername beweist, wer schreibt.“ „Mir passiert das nicht.“ „Ein Backup auf der angeschlossenen Festplatte reicht.“ „Antivirus hält alles auf.“ Die Ansicht **Irrtümer** zeigt zu jeder ein Gegenbeispiel. Bitte Fälle von Lernenden nie vorführen oder bewerten.

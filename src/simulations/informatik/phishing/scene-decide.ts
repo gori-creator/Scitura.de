@@ -53,7 +53,7 @@ export function drawDecide(v: View, r: Rect, s: DecideState): void {
   let y = title(v, v.t(L('Was tun?', 'What to do?')), x, w, v.t(L('Schritt {i} von {n}', 'Step {i} of {n}'), { i: s.step, n: sit.steps.length }));
   const cols = v.compact ? 3 : 6;
   const cw = (w - (cols - 1) * 6) / cols;
-  const ch = 44;
+  const ch = v.compact ? 40 : 44;
   SITUATIONS.forEach((c, i) => {
     const cell: Rect = { x: x + (i % cols) * (cw + 6), y: y + Math.floor(i / cols) * (ch + 6), w: cw, h: ch };
     chip(v, cell, v.t(c.short), { active: i + 1 === s.index, size: 13 });
@@ -84,7 +84,7 @@ export function drawDecide(v: View, r: Rect, s: DecideState): void {
     v.hit(`st${i + 1}`, { x, y, w: lw, h }, `${i + 1}: ${v.t(a.do)}`);
     y += h + 5;
   });
-  const note = v.t(L('Jede Person kann hereinfallen. Schnell handeln und darüber reden hilft, Schweigen nicht.', 'Anyone can be tricked. Acting fast and talking about it helps; silence does not.'));
+  const note = v.compact ? v.t(L('Das kann jeder Person passieren. Schnell handeln und reden hilft.', 'It can happen to anyone. Acting fast and talking helps.')) : v.t(L('Jede Person kann hereinfallen. Schnell handeln und darüber reden hilft, Schweigen nicht.', 'Anyone can be tricked. Acting fast and talking about it helps; silence does not.'));
   y += 3;
   y += banner(v, x, y, lw, note, 'ok') + 8;
   const list = SIT_PHOTOS[s.index - 1]!;

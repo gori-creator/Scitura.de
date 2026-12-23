@@ -172,6 +172,6 @@ First change the password via the real route (wherever the same one is used), th
 - **Unplugged:** lay out an address with paper strips (protocol, subdomain, domain, path) and swap parts, using invented names only.
 - **Discussion:** why is it easy to fall for messages that fit your expectations? What helps people talk about it?
 - **Roles:** who do you tell at your own school? Collect contacts.
-- **Link up:** more on passwords and second factors in the simulation “Passwords”, on authenticity in “Hash values and digital signatures”.
+- **Link up:** more on passwords and second factors in the simulation “Secure passwords”, on authenticity in “Hash values and digital signatures”.
 
 **For teachers – typical misconceptions:** “Fraud is spotted by spelling mistakes.” “A padlock means a safe page.” “The sender name proves who is writing.” “It will not happen to me.” “A backup on a connected disk is enough.” “Antivirus stops everything.” The **Misconceptions** view shows a counterexample for each. Never present or judge real cases of learners.
