@@ -157,7 +157,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK3",
           title: L("Grundkurs LB 3: Rechnernetze (10 Ustd.)", "Basic course LA 3: computer networks (10 lessons)"),
           summary: L("Übertragungsmedien, Topologien, Paketvermittlung und TCP/IP, Netzwerkdienste, IP-Adressierung, Routing, DNS, Authentifizierung und Transportverschlüsselung (TLS, VPN).", "Transmission media, topologies, packet switching and TCP/IP, network services, IP addressing, routing, DNS, authentication and transport encryption (TLS, VPN)."),
-          simulations: ["routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["routing", "netzwerk-adressen", "schichtenmodell", "https-hybrid"],
         },
         {
           code: "GK4",

@@ -1160,7 +1160,22 @@ export const informatik: Subject = {
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
-          planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
+          {
+            id: 'https-hybrid',
+            status: 'ready',
+            slug: L('hybride-verschluesselung-https', 'hybrid-encryption-https'),
+            title: L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'),
+            summary: L(
+              'Sitzungsschlüssel verpacken, Zeiten vergleichen, eine gesicherte Verbindung mit Zertifikat durchgehen und prüfen, wer was sieht: Transport oder Ende-zu-Ende. Mit Aufgaben.',
+              'Wrap a session key, compare times, walk through a secured connection with a certificate and check who sees what: transport or end-to-end. With tasks.',
+            ),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(
+              ['hybride Verschlüsselung', 'HTTPS', 'TLS', 'Sitzungsschlüssel', 'Zertifikat', 'Transportverschlüsselung', 'Ende-zu-Ende', 'Metadaten', 'öffentlicher Schlüssel', 'symmetrisch', 'asymmetrisch', 'Browserwarnung', 'Kryptologie'],
+              ['hybrid encryption', 'HTTPS', 'TLS', 'session key', 'certificate', 'transport encryption', 'end-to-end', 'metadata', 'public key', 'symmetric', 'asymmetric', 'browser warning', 'cryptology'],
+            ),
+          },
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
           // Nr. 63 in docs/INFORMATIK-PLAN.md

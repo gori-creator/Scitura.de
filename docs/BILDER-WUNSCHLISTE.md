@@ -1,5 +1,35 @@
 # Bilder-Wunschliste
 
+## Runde 130 · Informatik: Bilder für `https-hybrid` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r130-<lauf>`.
+
+Schlüssel, Bytes, Tabellen, Diagramme, Zertifikate und Namensschilder zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbilder dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/https-hybrid.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tresor.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 2 | `schluessel-schachtel.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 3 | `vorhaengeschloss.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 4 | `postkarte.webp` | 512 × 384 | transparent | https-hybrid | hoch | offen |
+| 5 | `serverschrank.webp` | 512 × 384 | transparent | https-hybrid | mittel | offen |
+| 6 | `https-hybrid.webp` (Titelbild) | wie `docs/VORSCHAUBILDER.md` | voll | vorschau | mittel | offen |
+
+### Prompts und Stellen
+
+| Nr. | Stelle | Prompt |
+|---|---|---|
+| 1 | Hybrides Prinzip, Warum hybrid?, Irrtum 2, Üben | A small sturdy steel safe with a closed door and a round dial without any marks |
+| 2 | Hybrides Prinzip, Irrtum 2, Üben | A small old brass key lying next to a little wooden box with a closed metal hasp |
+| 3 | Zertifikat prüfen, Wer sieht was?, Irrtum 1, Üben | A single closed brass padlock standing upright |
+| 4 | Wer sieht was? (http), Üben | A blank postcard lying at a slight angle, a simple painted landscape edge, empty writing lines |
+| 5 | Transport oder Ende-zu-Ende, Irrtum 4, Üben | A generic open server rack with several plain server units and small status lights, no brand design |
+| 6 | Titelkarte | A small brass key in a wooden box with a padlock in front, a laptop and a smartphone on either side connected by a sealed envelope (Stil wie `docs/VORSCHAUBILDER.md`) |
+
 ## Runde 127 · Informatik: Bilder für `spielbaum` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r127-<lauf>`.
