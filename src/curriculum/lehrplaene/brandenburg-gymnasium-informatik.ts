@@ -37,7 +37,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.3",
           title: L("Leben in und mit vernetzten Systemen", "Living in and with networked systems"),
           summary: L("Informationen gezielt beschaffen und bewerten, Suchmaschinen, Datenaustausch im Netzwerk, Datenschutz, Netiquette, rechtliche Grundlagen sowie Risiken wie Phishing und Überwachung.", "Finding and evaluating information, search engines, exchanging data in a network, data protection, netiquette, legal basics and risks such as phishing and surveillance."),
-          simulations: ["phishing", "datenspuren", "passwoerter"],
+          simulations: ["phishing", "datenspuren", "passwoerter", "suchmaschine"],
         },
         {
           code: "3.4",

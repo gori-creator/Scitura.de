@@ -60,7 +60,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "8.2",
           title: L("Lernbereich 2: Vernetzte Systeme (10 Ustd.)", "Learning area 2: networked systems (10 lessons)"),
           summary: L("Suchstrategien, Kommunikations- und Kollaborationsdienste, Datenschutz, Passwortsicherheit, Adressen in Netzwerken, Beurteilen von Informationen.", "Search strategies, communication and collaboration services, data protection, password security, addresses in networks, assessing information."),
-          simulations: ["netzwerk-adressen", "datenspuren", "passwoerter"],
+          simulations: ["netzwerk-adressen", "datenspuren", "passwoerter", "suchmaschine"],
         },
         {
           code: "8.3",

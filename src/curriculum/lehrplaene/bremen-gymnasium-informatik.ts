@@ -109,7 +109,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "4.2",
               title: L("Grundlagen des Datenschutzes", "Fundamentals of data protection"),
               summary: L("Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen.", "Legal framework (informational self-determination, GDPR, data minimisation, terms and conditions), encryption; at the 4-hour level data from mobile networks, messengers, search engines and chatbots and filtering and sorting data collections."),
-              simulations: ["datenspuren", "datenbank-tabellen"],
+              simulations: ["datenspuren", "datenbank-tabellen", "suchmaschine"],
             },
             {
               code: "4.3",

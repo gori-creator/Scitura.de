@@ -5919,6 +5919,41 @@ Steckbrief: `docs/informatik/steckbriefe/html-css.md`. Ablage `src/assets/sims/h
 | `einkaufszettel` | `src/assets/sims/html-css/einkaufszettel.webp` | 384 × 384 | Üben | gezeichneter Einkaufszettel |
 | `spinnennetz` | `src/assets/sims/html-css/spinnennetz.webp` | 384 × 384 | Üben | gezeichnetes Spinnennetz |
 
+### Wie eine Suchmaschine arbeitet (suchmaschine)
+
+Steckbrief: `docs/informatik/steckbriefe/suchmaschine.md`. Ablage `src/assets/sims/suchmaschine/`. 17 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 69 Nr. 1–11); Titelbild Runde 69 Nr. 12, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 69.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `wiese` | `src/assets/sims/suchmaschine/wiese.webp` (aus `extremwert-parabel/wiese.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `hund` | `src/assets/sims/suchmaschine/hund.webp` (aus `datenbank-tabellen/hund.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `katze` | `src/assets/sims/suchmaschine/katze.webp` (aus `datenbank-tabellen/katze.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/suchmaschine/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `fahrrad` | `src/assets/sims/suchmaschine/fahrrad.webp` (aus `datenbank-tabellen/fahrrad.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `schluesselbund` | `src/assets/sims/suchmaschine/schluesselbund.webp` (aus `datenbank-tabellen/schluesselbund.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `kompass` | `src/assets/sims/suchmaschine/kompass.webp` (aus `lineare-regression/kompass.webp`) | 384 × 384 | Rangfolge; Üben | gezeichnetes Motiv |
+| `wolke` | `src/assets/sims/suchmaschine/wolke.webp` (aus `bewegungsdiagramme/wolke.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `preisschild` | `src/assets/sims/suchmaschine/preisschild.webp` (aus `grammatiken/preisschild.webp`) | 384 × 384 | Rangfolge | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/suchmaschine/lupe.webp` (aus `datenbank-tabellen/lupe.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `telefonbuch` | `src/assets/sims/suchmaschine/telefonbuch.webp` (aus `internet-weg/telefonbuch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `buecherregal` | `src/assets/sims/suchmaschine/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `karteikasten` | `src/assets/sims/suchmaschine/karteikasten.webp` (aus `binaerbaum/karteikasten.webp`) | 384 × 384 | Suche; Üben | gezeichnetes Motiv |
+| `woerterbuch` | `src/assets/sims/suchmaschine/woerterbuch.webp` (aus `binaerbaum/woerterbuch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `server` | `src/assets/sims/suchmaschine/server.webp` (aus `computer-aufbau/server.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `strassensperre` | `src/assets/sims/suchmaschine/strassensperre.webp` (aus `dijkstra/strassensperre.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/suchmaschine/waage.webp` (aus `aussagenlogik/balkenwaage.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `igel` | `src/assets/sims/suchmaschine/igel.webp` | 384 × 384 | Rangfolge | gezeichneter Igel |
+| `futternapf` | `src/assets/sims/suchmaschine/futternapf.webp` | 384 × 384 | Rangfolge | gezeichneter Futternapf |
+| `garten` | `src/assets/sims/suchmaschine/garten.webp` | 384 × 384 | Rangfolge | gezeichnetes Beet mit Zaun |
+| `arztkoffer` | `src/assets/sims/suchmaschine/arztkoffer.webp` | 384 × 384 | Rangfolge | gezeichneter Arztkoffer |
+| `radhelm` | `src/assets/sims/suchmaschine/radhelm.webp` | 384 × 384 | Rangfolge | gezeichneter Fahrradhelm |
+| `werkzeug` | `src/assets/sims/suchmaschine/werkzeug.webp` | 384 × 384 | Rangfolge | gezeichneter Werkzeugkasten |
+| `landkarte` | `src/assets/sims/suchmaschine/landkarte.webp` | 384 × 384 | Rangfolge; Üben | gezeichnete Landkarte |
+| `griffregister` | `src/assets/sims/suchmaschine/griffregister.webp` | 384 × 384 | Üben | gezeichnetes Buch mit Griffregister |
+| `siegertreppchen` | `src/assets/sims/suchmaschine/siegertreppchen.webp` | 384 × 384 | Üben | gezeichnetes Treppchen |
+| `megafon` | `src/assets/sims/suchmaschine/megafon.webp` | 384 × 384 | Üben | gezeichnetes Megafon |
+| `spinnennetz` | `src/assets/sims/suchmaschine/spinnennetz.webp` | 384 × 384 | Üben | gezeichnetes Spinnennetz |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

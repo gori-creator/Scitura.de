@@ -943,6 +943,24 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('suchmaschinen', L('Suchmaschinen', 'Search engines'), [
+          // Nr. 54 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'suchmaschine',
+            status: 'ready',
+            slug: L('wie-eine-suchmaschine-arbeitet', 'how-a-search-engine-works'),
+            title: L('Wie eine Suchmaschine arbeitet', 'How a search engine works'),
+            summary: L(
+              'Schicke einen Crawler durch ein kleines Web, baue aus den Seiten einen Index und suche darin. Verändere die Regeln der Rangfolge, entlarve Tricks und beobachte, wie Links einer Seite Gewicht geben. Mit Aufgaben auf zwei Niveaus.',
+              'Send a crawler through a small web, build an index from its pages and search it. Change the rules of the ranking, expose tricks and watch how links give a page weight. With tasks on two levels.',
+            ),
+            grades: [6, 13],
+            keywords: L(
+              ['Suchmaschine', 'Crawler', 'Index', 'Ranking', 'Rangfolge', 'Links', 'PageRank', 'Suchwörter', 'UND', 'ODER', 'Warteschlange', 'Anzeige', 'Werbung', 'Internetrecherche', 'Graph'],
+              ['search engine', 'crawler', 'index', 'ranking', 'links', 'PageRank', 'search words', 'AND', 'OR', 'queue', 'ad', 'advertising', 'web research', 'graph'],
+            ),
+          },
+        ]),
         topic('routing-pakete', L('Pakete und Routing', 'Packets and routing'), [
           // Nr. 12 in docs/INFORMATIK-PLAN.md
           {
@@ -960,10 +978,6 @@ export const informatik: Subject = {
               ['data packet', 'packet', 'packet switching', 'router', 'routing', 'routing table', 'route', 'detour', 'failure', 'travel time', 'network', 'graph', 'loop', 'TTL', 'distance vector', 'counting to infinity', 'prefix', 'IP address', 'TCP/IP'],
             ),
           },
-        ]),
-        topic('suchmaschinen', L('Suchmaschinen', 'Search engines'), [
-          // Nr. 54 in docs/INFORMATIK-PLAN.md
-          planned('suchmaschine', L('Wie eine Suchmaschine arbeitet', 'How a search engine works'), [7, 10]),
         ]),
         topic('adressen-dns', L('Adressen und DNS', 'Addresses and DNS'), [
           // Nr. 57 in docs/INFORMATIK-PLAN.md
