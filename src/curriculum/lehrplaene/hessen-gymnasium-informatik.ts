@@ -30,7 +30,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.1",
               title: L("Aufbau eines Computers", "Structure of a computer"),
               summary: L("Historische Entwicklung, Bestandteile (Prozessor, Register, Arbeitsspeicher, Ein-/Ausgabe), EVA-Prinzip und von-Neumann-Architektur.", "Historical development, components (processor, registers, main memory, input/output), the IPO principle and von Neumann architecture."),
-              simulations: ["von-neumann-rechner"],
+              simulations: ["von-neumann-rechner", "computer-aufbau"],
             },
             {
               code: "T1.2",

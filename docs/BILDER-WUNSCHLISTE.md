@@ -1,5 +1,78 @@
 # Bilder-Wunschliste
 
+## Runde 65 · Informatik: Bilder für `computer-aufbau` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–64 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r65-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Die geöffneten Geräte und den Datenweg zeichnet die Simulation selbst, weil die Beschriftung stimmen muss; die Fotos zeigen, wie die Bauteile und Geräte wirklich aussehen. Zwölf Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/computer-aufbau.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `prozessor.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 2 | `hauptplatine.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 3 | `grafikkarte.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 4 | `netzteil.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 5 | `gehaeuseluefter.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 6 | `ssd.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 7 | `tastatur.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 8 | `mikrofon.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 9 | `drucker.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 10 | `headset.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 11 | `temperaturfuehler.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+| 12 | `taschenrechner.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 13 | `controller.webp` | 384 × 384 | transparent | computer-aufbau | hoch | offen |
+| 14 | `schreibtisch.webp` | 384 × 384 | transparent | computer-aufbau | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Bauteile; Zuordnen; Üben | 290 × 200 / 330 × 90 | gezeichneter Chip | Das wichtigste Bauteil sieht man sonst nie: Größe und Kontakte. |
+| 2 | Bauteile; Üben | 290 × 200 / 330 × 90 | gezeichnete Platine | Verbindet alle Teile: Steckplätze und Leitungen. |
+| 3 | Bauteile; Üben | 290 × 200 / 330 × 90 | gezeichnete Grafikkarte | Eigenes Bauteil nur für Bilder. |
+| 4 | Bauteile; Üben | 290 × 200 / 330 × 90 | gezeichnetes Netzteil | Versorgt den PC mit Strom. |
+| 5 | Bauteile; Üben | 290 × 200 / 330 × 90 | gezeichneter Lüfter | Kühlt; rechnet nicht mit. |
+| 6 | Bauteile; Üben | 290 × 200 / 330 × 90 | gezeichnete SSD | Massenspeicher ohne bewegliche Teile. |
+| 7 | Zuordnen; Bauteile; Üben | 330 × 360 / 330 × 220 | gezeichnete Tastatur | Das bekannteste Eingabegerät. |
+| 8 | Zuordnen; Bauteile (Handy) | 330 × 360 / 330 × 220 | gezeichnetes Mikrofon | Eingabe von Schall. |
+| 9 | Zuordnen; Üben | 330 × 360 / 330 × 220 | gezeichneter Drucker | Ausgabe auf Papier. |
+| 10 | Zuordnen; Üben | 330 × 360 / 330 × 220 | gezeichnetes Headset | Eingabe und Ausgabe in einem Gerät. |
+| 11 | Zuordnen; Üben | 330 × 360 / 330 × 220 | gezeichneter Fühler | Auch Messfühler sind Eingabegeräte. |
+| 12 | EVA; Üben | 230 × 340 / 95 × 125 | gezeichneter Taschenrechner | Kleinster Computer im Alltag: Tasten, Chip, Anzeige. |
+| 13 | EVA; Üben | 230 × 340 / 95 × 125 | gezeichneter Controller | Meldet nur Tasten, rechnet nicht. |
+| 14 | Speichern; Üben | 220 × 190 / – | gezeichneter Schreibtisch | Vergleich für den Arbeitsspeicher: Hier liegt, was man gerade braucht. |
+
+### Prompts
+
+1. > A square computer processor (CPU) with a plain metal lid, lying slightly tilted so that the green edge and some golden contacts are visible, no engraving
+2. > A desktop computer motherboard seen from above at a slight angle, empty processor socket, memory slots and expansion slots visible, no printed text
+3. > A graphics card for a desktop computer with two black fans, lying slightly angled, no logo
+4. > A grey PC power supply unit with a round fan grille and a short bundle of cables, no label
+5. > A single black square computer case fan seen from the front, seven blades, short cable
+6. > A slim M.2 SSD circuit board with three black memory chips and golden contacts at one end, lying slightly angled, no label
+7. > A compact dark grey computer keyboard with blank keys, seen from above at a slight angle, no letters on the keys
+8. > A silver studio microphone on a small table stand, seen from the front
+9. > A white home inkjet printer with one blank sheet of paper coming out of the front, no logo
+10. > A black headset with two ear cups and a microphone arm, standing upright
+11. > A small waterproof temperature sensor: a shiny metal probe tip at the end of a loosely coiled black cable
+12. > A simple light grey pocket calculator with an empty display and blank keys, seen from the front at a slight angle, no digits or symbols
+13. > A white wireless game controller with two sticks and four plain coloured buttons without symbols, seen from the front
+14. > A small wooden desk with an open blank notebook, a pencil and a small lamp on it, seen slightly from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 15 | `computer-aufbau` | an opened desktop computer case on a light workbench, side panel removed, motherboard, memory modules, fan and graphics card clearly visible, a keyboard lying in front of it and a dark screen behind it, soft light from the left, no people, no writing | offen |
+
 ## Runde 133 · Informatik: Bilder für `wissensbasis` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r133-<lauf>`.

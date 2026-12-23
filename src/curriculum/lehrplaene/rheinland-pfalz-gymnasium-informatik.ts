@@ -25,7 +25,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT1",
           title: L("Von der Idee zum Code(n)", "From idea to code"),
           summary: L("Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden.", "Carrying out everyday procedures step by step, splitting them into single steps and representing them formally (pseudocode, flow chart), simple programs with loops, branches and variables in a block-based environment, also with microcontroller and sensor; IPO principle in computer systems. Approach in the draft: 20 hours."),
-          simulations: ["roboter-programmieren", "struktogramm"],
+          simulations: ["roboter-programmieren", "struktogramm", "computer-aufbau"],
         },
         {
           code: "LT2",
@@ -152,7 +152,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF2",
           title: L("Grundfach: Aufbau und Funktionsweise eines Rechners", "Basic course: structure and operation of a computer"),
           summary: L("Assembler und Maschinensprache (Registermaschine als Modellrechner), Übersetzung und Interpretation, Komponenten eines Rechners (Von-Neumann-Architektur, Buskonzept), logische Grundlagen, Schaltnetze und Schaltwerke.", "Assembler and machine language (register machine as a model computer), translation and interpretation, components of a computer (von Neumann architecture, bus concept), logic basics, combinational and sequential circuits."),
-          simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "flipflop", "von-neumann-rechner", "computer-aufbau"],
         },
         {
           code: "GF3",
