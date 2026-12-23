@@ -37,7 +37,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.3",
           title: L("Bilder und Grafiken gestalten", "Creating images and graphics"),
           summary: L("Rastergrafik aus Pixeln, Graustufen und RGB, Binärsystem, Größeneinheiten, verlustfreie und verlustbehaftete Kompression, Bild in Bitfolge überführen.", "Raster graphics made of pixels, grey scale and RGB, binary system, size units, lossless and lossy compression, turning an image into a bit sequence."),
-          simulations: ["binaerzahlen", "pixelgrafik"],
+          simulations: ["binaerzahlen", "pixelgrafik", "datenmengen"],
         },
         {
           code: "2.1.4",
@@ -184,7 +184,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.2",
           title: L("Technische Informatik", "Technical computer science"),
           summary: L("Von-Neumann-Architektur, Byte und Binärpräfixe, binäre Codierung, Digitalisierung, Ganzzahlen mit Vorzeichen, Dualzahlen addieren und subtrahieren, Multiplikation, Logikgatter (NOT, AND, OR, NAND, NOR), disjunktive Normalform, Flipflops als Speicher, Halb- und Volladdierer; erhöhtes Niveau: gebrochene Dezimalzahlen im Bitmuster, Addierwerk, Analog-Digital- und Digital-Analog-Wandler.", "Von Neumann architecture, byte and binary prefixes, binary coding, digitisation, signed integers, adding and subtracting binary numbers, multiplication, logic gates (NOT, AND, OR, NAND, NOR), disjunctive normal form, flip-flops as memory, half and full adders; higher level: fractional decimals in a bit pattern, adder circuit, analogue-to-digital and digital-to-analogue converters."),
-          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "logikgatter", "addierer", "flipflop", "von-neumann-rechner", "datenmengen"],
         },
         {
           code: "Q4.3",

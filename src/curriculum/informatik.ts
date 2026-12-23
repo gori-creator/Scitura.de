@@ -69,11 +69,39 @@ export const informatik: Subject = {
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md
-          planned('zeichencodierung', L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'), [5, 11]),
+          {
+            id: 'zeichencodierung',
+            status: 'ready',
+            slug: L('zeichencodierung', 'character-encoding'),
+            title: L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'),
+            summary: L(
+              'Tippe einen Text, sieh seine Codes und Bits und schalte sie um. Finde heraus, wie viele Byte ein Umlaut oder ein Emoji braucht und wie Zeichensalat entsteht. Übersetze Wörter selbst in Bits und zurück.',
+              'Type a text, see its codes and bits and toggle them. Find out how many bytes an umlaut or an emoji needs and how text gets garbled. Translate words into bits and back yourself.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Zeichencodierung', 'Zeichenkodierung', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'Codepunkt', 'Bit', 'Byte', 'Binärcode', 'Umlaut', 'Emoji', 'Zeichensalat', 'Codieren', 'Decodieren', 'ASCII-Tabelle'],
+              ['character encoding', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'code point', 'bit', 'byte', 'binary code', 'umlaut', 'emoji', 'mojibake', 'garbled text', 'encoding', 'decoding', 'ASCII table'],
+            ),
+          },
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md
-          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+          {
+            id: 'datenmengen',
+            status: 'ready',
+            slug: L('datenmengen', 'amounts-of-data'),
+            title: L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'),
+            summary: L(
+              'Berechne, wie viel Speicher Text, Bild, Ton und Video brauchen. Rechne zwischen kB, MB und GB um, ordne Dateien nach ihrer Größe und schätze, wie lange eine Übertragung dauert. Fülle einen Speicher, bis nichts mehr passt.',
+              'Work out how much storage text, pictures, sound and video need. Convert between kB, MB and GB, put files in order of size and estimate how long a transfer takes. Fill a storage device until nothing more fits.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Datenmenge', 'Speicherbedarf', 'Bit', 'Byte', 'Kilobyte', 'Megabyte', 'Gigabyte', 'Terabyte', 'KiB', 'MiB', 'GiB', 'Kibibyte', 'Bitrate', 'Mbit/s', 'Übertragungsdauer', 'Download', 'Speicherplatz', 'Dateigröße', 'Komprimierung', 'Einheiten umrechnen'],
+              ['amount of data', 'storage', 'bit', 'byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'KiB', 'MiB', 'GiB', 'kibibyte', 'bit rate', 'Mbit/s', 'transfer time', 'download', 'file size', 'compression', 'converting units'],
+            ),
+          },
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md

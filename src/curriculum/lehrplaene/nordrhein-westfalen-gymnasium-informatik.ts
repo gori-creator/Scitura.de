@@ -30,7 +30,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF1.1",
               title: L("Daten und ihre Codierung", "Data and their coding"),
               summary: L("Datenbegriff, Zusammenhang von Information und Daten, Codieren und Decodieren im Binärsystem, Einheiten und Vergleich von Datenmengen.", "Concept of data, relation between information and data, encoding and decoding in the binary system, units and comparison of data quantities."),
-              simulations: ["binaerzahlen"],
+              simulations: ["binaerzahlen", "datenmengen"],
             },
             {
               code: "IF1.2",
