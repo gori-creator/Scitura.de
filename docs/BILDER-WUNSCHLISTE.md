@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 63 · Informatik: Bilder für `abtasten` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–62 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r63-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Kurven, Messpunkte, Stufen und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/abtasten.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mikrofon.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 2 | `schallplatte.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 3 | `treppe.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 4 | `digitalthermometer.webp` | 384 × 384 | transparent | abtasten | hoch | offen |
+| 5 | `digitalwecker.webp` | 384 × 384 | transparent | abtasten | mittel | offen |
+| 6 | `kopfhoerer.webp` | 384 × 384 | transparent | abtasten | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Analog oder digital?; Abtasten; Dateigröße; Üben | 400 × 380 / 328 × 260 | gezeichnetes Mikrofon | Es macht aus Schall eine stufenlose Spannung. |
+| 2 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichnete Schallplatte | Die Rille ist eine analoge Aufnahme. |
+| 3 | Analog oder digital?; Quantisieren; Üben | 400 × 380 / 328 × 260 | gezeichnete Treppe | Nur einzelne Höhen: Vorbild für die Stufen beim Runden. |
+| 4 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichnetes Digitalthermometer | Es zeigt nur Werte in Zehntelschritten. |
+| 5 | Analog oder digital?; Üben | 400 × 380 / 328 × 260 | gezeichneter Digitalwecker | Von Minute zu Minute springt die Anzeige. |
+| 6 | Zu selten gemessen; Üben | 220 × 100 / – | gezeichneter Kopfhörer | Hier wird aus Zahlen wieder Schall. |
+
+### Prompts
+
+1. > A silver studio microphone on a small black table stand, seen from the front, no brand, no writing
+2. > A black vinyl record on a simple turntable with the tone arm resting on the groove, plain red label without any writing, seen at an angle from above
+3. > A short straight wooden staircase with five steps, seen exactly from the side so that the step profile is clearly visible
+4. > A white digital clinical thermometer lying diagonally, the display is switched on but shows an empty pale green screen, no digits, no brand
+5. > A small black digital alarm clock with a switched-off dark display, seen from the front, no digits, no brand
+6. > A pair of dark blue over-ear headphones standing upright, seen at a slight angle, no brand
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `abtasten` | a silver studio microphone on the left, a smooth white wave made of string laid out in the middle and next to it the same wave built from small wooden blocks as a staircase, on a light wooden desk, soft light from the left, no people, no writing | offen |
+
 ## Runde 62 · Informatik: Bilder für `vektorgrafik` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–61 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r62-<lauf>`.
