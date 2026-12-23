@@ -11,7 +11,7 @@
  * - Inhaltsverzeichnis rechts: markiert den Abschnitt, der gerade zu sehen ist.
  * - Abschnitte gleiten beim Scrollen herein (nicht bei reduzierter Bewegung).
  */
-import { SECTION_KEYS, type SectionKey } from './page-art';
+import { sectionKeyOf, type SectionKey } from './page-art';
 
 /** Gezeichnete Symbole (24 × 24, Linien), falls keine Illustration vorliegt. */
 const ICONS: Record<SectionKey, string> = {
@@ -57,8 +57,8 @@ export function initMaterial(): void {
   /* ---------- Abschnitte bilden ---------- */
   const sections: HTMLElement[] = [];
   const headings = [...article.querySelectorAll<HTMLHeadingElement>(':scope > h2')];
-  headings.forEach((h2, index) => {
-    const key: SectionKey = SECTION_KEYS[index] ?? 'worum-geht-es';
+  headings.forEach((h2) => {
+    const key = sectionKeyOf(h2.textContent ?? '');
     const section = document.createElement('section');
     section.className = `mat-section mat-section--${key}`;
     section.dataset.key = key;
