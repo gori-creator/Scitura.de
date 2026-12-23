@@ -55,6 +55,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I3",
           title: L("Informatiksysteme: Fehler", "Computer systems: errors"),
           summary: L("Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup).", "Error messages and malware, assigning errors to hardware or software, diagnosis, investigating causes; avoiding data loss (backup)."),
+          simulations: ["phishing"],
         },
         {
           code: "A1",
@@ -84,7 +85,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
-          simulations: ["asymmetrische-verschluesselung", "passwoerter", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur"],
         },
         {
           code: "N3",
@@ -114,7 +115,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK3",
           title: L("Betriebs- und Kommunikationssysteme: Kommunikationssysteme", "Operating and communication systems: communication systems"),
           summary: L("Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation.", "Layer model, addressing, packet switching, connectionless and connection-oriented, internet protocols (IP, DNS, HTTP(S), IMAP/SMTP, SSH), security risks (man-in-the-middle, phishing, malware) and defence, path finding in a decentralised network, sequence diagrams and own protocols, web applications and consequences of network-based communication."),
-          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "phishing"],
         },
         {
           code: "AD1",

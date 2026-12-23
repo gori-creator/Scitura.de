@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **142 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **139 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,13 +306,12 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (56)
+## Informatik (53)
 
-### Baden-Württemberg · Gymnasium (2)
+### Baden-Württemberg · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 9 | 9.3 | IMP Informatik: Informationsgesellschaft und Datensicherheit | Ursachen von Datenverlust, Datensicherung mit Vollbackup, inkrementellem und differentiellem Backup, eigene Backupstrategie entwerfen. |
 | 9 | 9.P2 | IMP Physik: Computergestützte Physik | Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen. |
 
 ### Bayern · Gymnasium (4)
@@ -399,7 +398,7 @@ Alle Lernbereiche haben eine Simulation.
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 
-### Saarland · Gymnasium (9)
+### Saarland · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -407,7 +406,6 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | 7.2.1 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Computer in der Lebenswelt | Hardware und Software, Betriebssystem und Apps, EVA(S)-Prinzip, klassische und besondere Erscheinungsformen. |
 | 7 | 7.2.2 | Informatiksysteme: Computer und das Internet (ca. 25 %) › Datenspeicherung | Dateimanager, Ordnerstrukturen als Baum mit Pfaden, Speichermedien, Datenverlust und Backup. |
 | 7 | 7.4.1 | Künstliche Intelligenz: Spiele und Künstliche Intelligenz (ca. 15 %) › Zwei-Spieler-Spiele, Spielbäume und Turing-Test | Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner. |
-| 8 | 8.1.1 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Schutzziele der Datensicherheit | Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung. |
 | 8 | 8.3.1 | Information und Daten: Daten darstellen und verarbeiten (Tabellenkalkulation) (ca. 20 %) › Grundlagen der Tabellenkalkulation, Daten darstellen und verarbeiten | Mappe, Arbeitsblatt, Zelle; Attributname und -wert, Datensatz, Datentypen; Sortieren und Filtern; Formeln, relative und absolute Adressierung, EVA-Prinzip; Diagramme. |
 | 8 | 8.4.1 | Künstliche Intelligenz: Einführung in das Maschinelle Lernen (ca. 15 %) › ML im Kontext von KI und am Beispiel von Klassifikationsaufgaben | KI-Anwendungen im Alltag, Meilensteine; Klassifikator mit Trainingsdaten erstellen, mit Testdaten bewerten, Chancen und Risiken. |
 | 9 | 9.2.2 | Künstliche Intelligenz: Maschinelles Lernen am Beispiel von Entscheidungsbäumen (ca. 45 %) › Chancen und Risiken | Beispiele aus dem Alltag (z. B. Empfehlungsdienste, autonomes Fahren) und ethische Leitlinien für maschinelles Lernen. |
@@ -427,11 +425,10 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Schleswig-Holstein · Gymnasium (2)
+### Schleswig-Holstein · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | I3 | Informatiksysteme: Fehler | Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup). |
 | 11 | BK2 | Betriebs- und Kommunikationssysteme: Betriebssysteme | Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked). |
 
 ### Thüringen · Gymnasium (3)

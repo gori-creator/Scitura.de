@@ -158,7 +158,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "GF3",
           title: L("Grundfach: Kommunikation in Rechnernetzen", "Basic course: communication in computer networks"),
           summary: L("Elemente und Eigenschaften von Kommunikationssystemen, Grundprobleme (Adressierung, Fehler) und Lösungen, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verfahren der Verschlüsselung und Signierung, Sicherheitsinfrastruktur.", "Elements and properties of communication systems, basic problems (addressing, errors) and solutions, services and protocols of the internet, security goals, modern methods of encryption and signing, security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "netzwerk-adressen", "schichtenmodell", "phishing", "hashwert-signatur"],
         },
         {
           code: "GF4",
@@ -229,7 +229,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF9",
           title: L("Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft", "Advanced course: interactions between computer systems, individual and society"),
           summary: L("Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen.", "Chances and risks of information technology, ethical aspects, data protection and security, basic legal principles."),
-          simulations: ["datenspuren"],
+          simulations: ["phishing", "datenspuren"],
         },
       ],
     },

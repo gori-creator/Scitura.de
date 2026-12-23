@@ -5758,3 +5758,28 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `fueller` | `src/assets/sims/rsa/fueller-urkunde.webp` | 512 × 384 | Signieren | Füller auf Schriftstück |
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
+
+### Gefahren erkennen: Phishing und Schutzziele (phishing)
+
+Steckbrief: `docs/informatik/steckbriefe/phishing.md`. Ablage `src/assets/sims/phishing/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 121 Nr. 1–6); Titelbild Runde 121 Nr. 7, bis dahin `thumb.svg`. Nachrichten, Adressen und Kalender sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 121.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `briefkasten` | `src/assets/sims/phishing/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Irrtum 1, Was tun, Schutzziele | Briefkasten |
+| `umschlag` | `src/assets/sims/phishing/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | Adressen (Absender), Nachricht, Schutzziele, Üben | Briefumschlag |
+| `paket` | `src/assets/sims/phishing/paket.webp` (aus `schichtenmodell/paket.webp`) | wie dort | Irrtum 4, Schadprogramme | Paket |
+| `handy` | `src/assets/sims/phishing/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Nachricht (SMS, Messenger), Irrtum 4, Üben | Smartphone |
+| `laptop` | `src/assets/sims/phishing/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Nachricht (E-Mail), Backup, Was tun | Laptop |
+| `server` | `src/assets/sims/phishing/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Backup (Online-Kopie), Schadprogramme, Üben | Serverturm |
+| `siegel` | `src/assets/sims/phishing/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Schutzziel Integrität, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/phishing/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Adressen, Irrtum 1, Üben | Lupe über „a.b“ |
+| `ausweis` | `src/assets/sims/phishing/ausweis.webp` (aus `er-modell/ausweis.webp`) | wie dort | Absender, Schutzziel Authentizität, Irrtum 3 | Ausweiskarte |
+| `bund` | `src/assets/sims/phishing/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Was tun (Passwort) | Schlüsselbund |
+| `haustuer` | `src/assets/sims/phishing/haustuer.webp` (aus `kuenstliches-neuron/haustuer.webp`) | wie dort | Was tun, Schadprogramme, Irrtum 2 | Haustür |
+| `zahlenschloss` | `src/assets/sims/phishing/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Adressen, Schadprogramme, Irrtum 2 | Zahlenschloss |
+| `angelhaken` | `src/assets/sims/phishing/angelhaken.webp` | 512 × 384 | Adressen, Nachricht, Üben | Angelhaken mit Köder |
+| `platte` | `src/assets/sims/phishing/externe-festplatte.webp` | 512 × 384 | Backup, Irrtum 5, Üben | externes Laufwerk mit Kabel |
+| `tresor` | `src/assets/sims/phishing/tresor.webp` | 512 × 384 | Schutzziele, Was tun, Backup, Üben | kleiner Tresor |
+| `rauchmelder` | `src/assets/sims/phishing/rauchmelder.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6, Üben | Rauchmelder |
+| `koffer` | `src/assets/sims/phishing/notfallkoffer.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6 | Notfallkoffer |
+| `pinnwand` | `src/assets/sims/phishing/pinnwand.webp` | 512 × 384 | Nachricht (QR-Aushang), Üben | Pinnwand mit Zettel |

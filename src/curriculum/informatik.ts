@@ -1064,7 +1064,22 @@ export const informatik: Subject = {
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md
-          planned('phishing', L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'), [7, 13]),
+          {
+            id: 'phishing',
+            status: 'ready',
+            slug: L('phishing-und-schutzziele', 'phishing-and-security-goals'),
+            title: L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'),
+            summary: L(
+              'Erfundene Adressen und Nachrichten untersuchen, Warnzeichen finden, richtig handeln, Vorfälle den Schutzzielen zuordnen und sehen, welches Backup rettet. Mit Aufgaben.',
+              'Inspect invented addresses and messages, find warning signs, act correctly, assign incidents to security goals and see which backup saves your files. With tasks.',
+            ),
+            grades: [7, 13],
+            kmk: [],
+            keywords: L(
+              ['Phishing', 'IT-Sicherheit', 'Schutzziele', 'Vertraulichkeit', 'Integrität', 'Verfügbarkeit', 'Authentizität', 'Domain', 'URL', 'Schadsoftware', 'Virus', 'Trojaner', 'Backup', '3-2-1-Regel', 'Datensicherung'],
+              ['phishing', 'IT security', 'security goals', 'confidentiality', 'integrity', 'availability', 'authenticity', 'domain', 'URL', 'malware', 'virus', 'trojan', 'backup', '3-2-1 rule'],
+            ),
+          },
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md

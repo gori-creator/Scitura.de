@@ -54,7 +54,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.2",
           title: L("Chancen und Risiken digitaler Kommunikation (ca. 5 Std.)", "Opportunities and risks of digital communication (approx. 5 h)"),
           summary: L("Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen.", "Evaluating digital communication, protecting personality rights."),
-          simulations: ["datenspuren"],
+          simulations: ["phishing", "datenspuren"],
         },
         {
           code: "NT7 2.3",
@@ -206,7 +206,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 6",
           title: L("Informationssicherheit (ca. 6 Std.)", "Information security (approx. 6 h)"),
           summary: L("Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen.", "Analysing computer systems, threats and attack scenarios, protective measures, different perspectives on security questions."),
-          simulations: ["passwoerter"],
+          simulations: ["phishing", "passwoerter"],
         },
         {
           code: "Inf12 7",

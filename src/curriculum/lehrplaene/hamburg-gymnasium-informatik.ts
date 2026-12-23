@@ -124,7 +124,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S2.1",
           title: L("Verteilte Systeme (Themenfeld 2)", "Distributed systems (topic field 2)"),
           summary: L("Schichtenmodell (TCP/IP), Datenfluss, Protokolle, Sequenzdiagramme, Netztopologien, Client-Server- und Peer-to-Peer-Prinzip, Aufbau von Internet, LAN und WLAN, Router und Switch, Fehlersuche, Sicherheit im Netz (Man-in-the-Middle, Phishing, Firewall, VPN), Datenschutzgesetz; erhöhtes Niveau: Routing mit Routing-Tabellen, Protokolle mit RFC-Auszügen.", "Layer model (TCP/IP), data flow, protocols, sequence diagrams, network topologies, client-server and peer-to-peer principle, structure of internet, LAN and WLAN, router and switch, troubleshooting, network security (man-in-the-middle, phishing, firewall, VPN), data protection law; higher level: routing with routing tables, protocols with RFC excerpts."),
-          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "phishing"],
         },
         {
           code: "S2.2",
