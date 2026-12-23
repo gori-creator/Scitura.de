@@ -4,7 +4,7 @@ Stand der Arbeit an den 50 kleinen Simulationen. **Nur die Leitung bearbeitet di
 
 Status: **offen** · **läuft (wer)** · **PR #…** · **fertig**
 
-Stand: 26.11.2026 · 49 Aufgaben
+Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 
 
 ## Erste Wahl
@@ -31,8 +31,8 @@ Stand: 26.11.2026 · 49 Aufgaben
 
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
-| `treibhauseffekt` | Treibhauseffekt | Physik | 8–13 | offen |  |
-| `waermekraftmaschine` | Wärmekraftmaschine und Wärmepumpe | Physik | 8–13 | offen |  |
+| `treibhauseffekt` | Treibhauseffekt | Physik | 8–13 | läuft (Sitzung A) | `ausbau/treibhauseffekt` |
+| `waermekraftmaschine` | Wärmekraftmaschine und Wärmepumpe | Physik | 8–13 | läuft (Sitzung A) | `ausbau/waermekraftmaschine` |
 | `potentialtopf` | Potentialtopf | Physik | 12–13 | offen |  |
 | `wechselstrom` | Wechselstrom und Zeigerdiagramm | Physik | 11–13 | offen |  |
 | `kleine-schritte` | Methode der kleinen Schritte | Physik | 10–13 | offen |  |

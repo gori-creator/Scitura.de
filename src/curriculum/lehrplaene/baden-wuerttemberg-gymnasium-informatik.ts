@@ -128,7 +128,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.P1",
           title: L("IMP Physik: Elektrodynamik und Informationsverarbeitung", "IMP physics: electrodynamics and information processing"),
           summary: L("Logische Schaltungen mit UND und ODER (zum Beispiel mit Relais), Leitungsvorgänge in Halbleitern, Diode, Transistor als Schalter und Verstärker, Sensoren aus Alltagsgeräten.", "Logic circuits with AND and OR (for example with relays), conduction in semiconductors, diode, transistor as switch and amplifier, sensors in everyday devices."),
-          simulations: ["logikgatter"],
+          simulations: ["logikgatter", "mikrocontroller"],
         },
         {
           code: "9.P2",

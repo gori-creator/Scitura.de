@@ -61,6 +61,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W1",
           title: L("Hardwareprogrammierung / Mikrocontroller (Wahlpflicht)", "Hardware programming / microcontrollers (elective)"),
           summary: L("Aufbau von Mikroprozessorboards, analoges und digitales Ein-/Ausgeben, Sensoren und Aktoren steuern; einfache bis komplexere Hardwareprojekte mit blockbasierter oder textueller Programmierung.", "Structure of microprocessor boards, analogue and digital input/output, controlling sensors and actuators; simple to more complex hardware projects with block-based or text-based programming."),
+          simulations: ["mikrocontroller"],
         },
         {
           code: "W2",
@@ -89,6 +90,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W6",
           title: L("Robotik (Wahlpflicht)", "Robotics (elective)"),
           summary: L("Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern.", "Robots in everyday life, sensors and actuators, building and programming your own robot, testing and optimising programs; possibilities and limits of robots."),
+          simulations: ["mikrocontroller"],
         },
         {
           code: "W7",

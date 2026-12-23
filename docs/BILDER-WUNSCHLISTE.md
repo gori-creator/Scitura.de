@@ -63,6 +63,73 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhausef
 |---|---|---|---|
 | 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
 
+## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Board, LED-Feld, Kurven und Regelkreis zeichnet die Simulation selbst, weil jeder Punkt und jede Zahl stimmen muss; die Fotos zeigen echte Bauteile und Geräte. Sechzehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/mikrocontroller.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `ventilator.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 2 | `platine.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 3 | `herz.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 4 | `lichterkette.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 5 | `taster.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 6 | `nachtlicht.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 7 | `drehregler.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 8 | `bewegungsmelder.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 9 | `fenster.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 10 | `bodenfeuchte.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+| 11 | `wetterstation.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+| 12 | `servo.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichneter Tischventilator | Auftrag „Lüfter nach Temperatur“. |
+| 2 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichnete Platine mit LED-Feld | Freies Projekt; Mikrocontroller. |
+| 3 | Programmieren | 120 × 96 / – | gezeichnete Herzlampe | Auftrag „Herzschlag“. |
+| 4 | Programmieren | 120 × 96 / – | gezeichnete Lichterkette | Auftrag „Lauflicht“. |
+| 5 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichneter Taster | Auftrag „Klickzähler“. |
+| 6 | Programmieren; Messwert als Zahl | 238 × 170 / 300 × 130 | gezeichnetes Nachtlicht | Auftrag „Nachtlicht“; Lichtsensor. |
+| 7 | Messwert als Zahl; Üben | 238 × 170 / 300 × 130 | gezeichneter Drehknopf | Drehregler als Sensor. |
+| 8 | Internet der Dinge; Üben | 86 × 60 / 70 × 50 | gezeichneter Bewegungsmelder | Sensor der Lampe. |
+| 9 | Messreihe | 238 × 170 / 300 × 130 | gezeichnetes Fenster mit offenem Flügel | Messreihe „Kurz gelüftet“. |
+| 10 | Üben | 238 × 170 / 300 × 130 | gezeichneter Blumentopf mit Fühler | Sensor im Alltag. |
+| 11 | Üben | 238 × 170 / 300 × 130 | gezeichnete Wetterstation | Messreihen im Freien. |
+| 12 | Üben | 238 × 170 / 300 × 130 | gezeichneter Servomotor | Aktor, der mit Pulsen gesteuert wird. |
+
+### Prompts
+
+1. > A small white desk fan with a round wire guard and blue blades on a round base, no writing, no logos
+2. > A small blue microcontroller board seen from above, a 5 by 5 grid of red LEDs in the middle, one round push button on each side, gold edge contacts at the bottom, no writing, no logos
+3. > A small heart-shaped red night lamp glowing softly on a white base
+4. > A string of small coloured fairy lights, lit, hanging in two curves in front of a plain light wall
+5. > A big round red push button on a grey housing, seen slightly from above, no writing
+6. > A small round warm white night light glowing on a dark wooden bedside table
+7. > A round silver volume knob with a single white marker line on a black front panel, no writing, no digits
+8. > A white motion detector with a round segmented lens mounted on a plain house wall, no logos
+9. > A white window with one casement wide open, seen from inside a bright room, blue sky outside, no people
+10. > A green potted plant in a clay pot with a thin moisture sensor probe stuck in the soil and a cable, no writing
+11. > A small white home weather station with an anemometer with three cups and a louvred sensor housing on a pole in a garden, no logos
+12. > A small blue servo motor with a white plastic arm and three coloured wires, on a light surface, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `mikrocontroller` | a wooden desk with a small blue microcontroller board with a glowing heart-shaped pattern of red LEDs, connected with coloured wires to a small fan, a round push button and a tiny potted plant with a moisture probe, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 69 · Informatik: Bilder für `suchmaschine` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–68 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r69-<lauf>`.
