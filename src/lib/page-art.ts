@@ -38,9 +38,37 @@ export async function bannerStyle(area: string): Promise<string | null> {
   return `--hero-banner:url(${lightUrl});--hero-banner-dark:url(${dark ? await load(dark) : lightUrl})`;
 }
 
-/** Abschnitte des Lernmaterials in ihrer festen Reihenfolge (alle Texte haben diese vier Überschriften). */
+/** Die vier wiederkehrenden Abschnitte des Lernmaterials (dazwischen dürfen weitere stehen). */
 export const SECTION_KEYS = ['worum-geht-es', 'ausprobieren', 'aufgaben', 'unterricht'] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number] | 'weiter-lernen';
+
+/**
+ * Welcher Abschnitt ist das? Entscheidet nach dem Text der Überschrift, nicht nach der
+ * Reihenfolge: Viele Texte haben eigene Abschnitte dazwischen. Alles Übrige ist Erklärung.
+ */
+export function sectionKeyOf(title: string): SectionKey {
+  const s = title.trim();
+  if (/^(Aufgaben|Tasks|Exercises)$/i.test(s)) return 'aufgaben';
+  if (/^(Ausprobieren|Try it|Explore)\b/i.test(s)) return 'ausprobieren';
+  if (/^(Ideen für den Unterricht|Für Lehrkräfte|Ideas for (the classroom|teaching|lessons)|For teachers)/i.test(s)) return 'unterricht';
+  return 'worum-geht-es';
+}
+
+/**
+ * Zahl der Aufgaben in einem Lernmaterial (Markdown). Aufgaben stehen je nach Text als
+ * Unterüberschrift oder als Absatz mit aufklappbarer Lösung; gezählt wird das Häufigere.
+ */
+export function taskCountOf(markdown: string): number {
+  let inTasks = false;
+  let titles = 0;
+  let solutions = 0;
+  for (const line of markdown.split('\n')) {
+    if (line.startsWith('## ')) inTasks = sectionKeyOf(line.slice(3)) === 'aufgaben';
+    else if (inTasks && line.startsWith('### ')) titles++;
+    if (inTasks) solutions += line.split('<details').length - 1;
+  }
+  return Math.max(titles, solutions);
+}
 
 /** Illustration eines Abschnitts oder `null`. */
 export function sectionFile(key: SectionKey): Loader | null {
