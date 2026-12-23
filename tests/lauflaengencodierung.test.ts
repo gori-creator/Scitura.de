@@ -201,7 +201,7 @@ describe('lauflaengencodierung: Farben verringern', () => {
   });
   it('warnt beim Foto mit 16 Stufen und nennt sonst den Verlust', () => {
     const say = (shade: 'foto' | 'abend', n: 16 | 4) => lossMessage(de, { ...lossView(shade, n), hidden: false });
-    expect(say('foto', 16)).toEqual({ text: 'Verlustfrei gepackt wird es größer: 122 %. Fast jedes Pixel ist anders als sein Nachbar.', tone: 'no' });
+    expect(say('foto', 16)).toEqual({ text: 'Verlustfrei gepackt wird es größer: 122 %. Zu viele Nachbarn sind verschieden.', tone: 'no' });
     expect(say('abend', 16).tone).toBe('ok');
     expect(say('foto', 4)).toEqual({ text: 'Mit 4 Stufen bleiben 41 %. Dafür weicht die Farbe um bis zu 1,5 Stufen ab, für immer.', tone: 'info' });
   });

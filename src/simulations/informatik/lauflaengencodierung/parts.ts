@@ -122,18 +122,18 @@ export function drawPixels(v: View, r: Rect, w: number, colors: readonly string[
 }
 
 /** Zwei Balken übereinander: Größe ohne und mit Packen. */
-export function sizeBars(v: View, r: Rect, plain: number, packed: number | null, label: (n: number) => string): void {
+export function sizeBars(v: View, r: Rect, plain: number | null, packed: number | null, label: (n: number) => string): void {
   const g = v.g;
   const names = [v.tr('plain'), v.tr('packed')];
   const left = Math.max(...names.map((n) => measure(v, n, 13, 600))) + 10;
-  const right = Math.max(measure(v, label(plain), 13, 700), measure(v, label(packed ?? 0), 13, 700), 40) + 10;
-  const unit = (r.w - left - right) / Math.max(plain, packed ?? 0, 1);
+  const right = Math.max(measure(v, label(plain ?? 0), 13, 700), measure(v, label(packed ?? 0), 13, 700), 40) + 10;
+  const unit = (r.w - left - right) / Math.max(plain ?? 0, packed ?? 0, 1);
   const h = r.h / 2;
   [plain, packed].forEach((n, i) => {
     const y = r.y + i * h;
     text(v, names[i]!, r.x, y + h / 2, { size: 13, weight: 600, base: 'middle' });
     if (n !== null) {
-      const col = i === 0 ? v.th.muted : n > plain ? badColor(v) : n < plain ? okColor(v) : mainColor(v);
+      const col = i === 0 || plain === null ? v.th.muted : n > plain ? badColor(v) : n < plain ? okColor(v) : mainColor(v);
       g.fillStyle = withAlpha(col, 0.75);
       g.fillRect(r.x + left, y + 3, Math.max(1, n * unit), h - 7);
     }

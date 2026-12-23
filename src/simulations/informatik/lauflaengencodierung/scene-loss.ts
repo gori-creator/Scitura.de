@@ -81,7 +81,7 @@ export function drawLoss(v: View, r: Rect, s: LossView): void {
     const x3 = x2 + side + gap;
     heading(v, tr('vScale'), x3, top + 11);
     drawScale(v, { x: x3, y: top + 18, w: r.w - 8 - x3, h: 34 }, s);
-    drawTile(v, { x: x3, y: top + 62, w: r.w - 8 - x3, h: side - 44 }, PHOTO[s.shade], tr('picPhoto'));
+    drawTile(v, { x: x3, y: top + 62, w: r.w - 8 - x3, h: side - 44 }, PHOTO[s.shade], s.hidden ? '' : tr('picPhoto'));
     drawTable(v, { x: 8, y, w: r.w - 16, h: bottom - y }, s);
     return;
   }
@@ -89,7 +89,7 @@ export function drawLoss(v: View, r: Rect, s: LossView): void {
   y += 34;
   y = drawTable(v, { x: 8, y, w: r.w - 16, h: 142 }, s) + 6;
   y += paragraph(v, tr('vNoteS'), 8, y, r.w - 16, { size: 12, color: v.th.muted, maxLines: 2 }) + 4;
-  if (bottom - y > 80) drawTile(v, { x: 8, y, w: r.w - 16, h: bottom - y }, PHOTO[s.shade], tr('picPhoto'));
+  if (bottom - y > 80) drawTile(v, { x: 8, y, w: r.w - 16, h: bottom - y }, PHOTO[s.shade], s.hidden ? '' : tr('picPhoto'));
 }
 /** Alle 16 Stufen und darunter, was aus ihnen wird. */
 function drawScale(v: View, r: Rect, s: LossView): void {
