@@ -4,7 +4,7 @@ import { badColor, box, card, line, mainColor, okColor, paragraph, text, wrap, t
 import type { Task, Verdict } from './tasks';
 import { drawTile, photos, type ImageKey } from './tiles';
 
-/** Weitere Fotos unter der Aufgabe, wenn auf breiten Bühnen Platz bleibt (je Aufgabenart). */
+/** Weitere Fotos unter der Aufgabe, wenn Platz bleibt (je Aufgabenart). */
 const MORE: readonly (readonly ImageKey[])[] = [
   ['kontoauszug', 'bund', 'laptop'],
   ['sparschwein', 'bund', 'server'],
@@ -112,10 +112,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const h = Math.min(190, bottom - y - 8);
     photos(v, x, bottom - h, full, bottom, MORE[task.kind]!.map((key) => ({ key })), h);
   }
-  // Schmal: Das Foto steht unten, wenn noch Platz ist
+  // Schmal: Die Fotos füllen den Platz darunter, bei viel Platz in zwei Reihen
   if (!wide && bottom - y > 90) {
-    const h = Math.min(200, bottom - y - 4);
-    drawTile(v, { x, y: bottom - h, w: full, h }, task.photo);
+    const free = bottom - y - 4;
+    const second = free > 230 ? Math.min(170, Math.round(free * 0.4)) : 0;
+    const h = Math.min(260, free - (second ? second + 8 : 0));
+    drawTile(v, { x, y: bottom - h - (second ? second + 8 : 0), w: full, h }, task.photo);
+    if (second) photos(v, x, bottom - second, full, bottom, MORE[task.kind]!.filter((key) => key !== task.photo).slice(0, 2).map((key) => ({ key })), second);
   }
 }
 

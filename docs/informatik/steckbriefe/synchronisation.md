@@ -1,6 +1,6 @@
 # Nebenläufigkeit und Synchronisation (synchronisation) – Standard
 
-Klassenstufen: 12–13 · Länder: BY Inf12 5; SH BK2, AD2 (aus `docs/INFORMATIK-PLAN.md`, Nr. 74) · Thema: `betriebssystem` · Niveau: Oberstufe (Grundniveau und erhöhtes Niveau)
+Klassenstufen: 11–13 (der Plan nennt 12–13; erweitert, weil SH BK2 und AD2 in Jahrgang 11 liegen) · Länder: BY Inf12 5; SH BK2, AD2 (aus `docs/INFORMATIK-PLAN.md`, Nr. 74) · Thema: `betriebssystem` · Niveau: Oberstufe (Grundniveau und erhöhtes Niveau)
 
 Prozesse, Zeitscheiben und Scheduling-Strategien stehen in der Simulation „Prozesse und Scheduling“ und werden hier nicht wiederholt.
 

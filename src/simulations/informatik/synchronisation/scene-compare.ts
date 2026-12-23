@@ -28,6 +28,7 @@ export function compareMessage(v: Tv, s: CompareState): Message {
   const best = bestThreads(list);
   if (!s.unsafe && s.locked === 100) return { text: v.tr('cmpAll', { t, one: list[0]! }), tone: 'no' };
   if (s.threads > best) return { text: v.tr('cmpMany', { n: s.threads, t, b: best, u: list[best - 1]! }), tone: 'no' };
+  if (s.threads === 1) return { text: v.tr('cmpOne', { t }), tone: 'info' };
   return { text: v.tr('cmpOk', { n: s.threads, t, one: list[0]! }), tone: 'ok' };
 }
 

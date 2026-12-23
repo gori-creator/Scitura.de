@@ -822,7 +822,7 @@ export const informatik: Subject = {
               'Zwei Threads buchen auf ein Konto und verlieren Geld. Schütze den kritischen Abschnitt mit Sperre, Monitor und Semaphor und finde Verklemmungen. Mit Aufgaben.',
               'Two threads book onto one account and lose money. Protect the critical section with a lock, monitor and semaphore and find deadlocks. With tasks.',
             ),
-            grades: [12, 13],
+            grades: [11, 13],
             keywords: L(
               ['Nebenläufigkeit', 'Threads', 'Synchronisation', 'Wettlauf', 'kritischer Abschnitt', 'Sperre', 'Monitor', 'Semaphor', 'Verklemmung', 'Deadlock', 'Betriebsmittelgraph', 'speisende Philosophen', 'Erzeuger und Verbraucher', 'parallel'],
               ['concurrency', 'threads', 'synchronisation', 'race condition', 'critical section', 'lock', 'monitor', 'semaphore', 'deadlock', 'resource allocation graph', 'dining philosophers', 'producer consumer', 'parallel'],
