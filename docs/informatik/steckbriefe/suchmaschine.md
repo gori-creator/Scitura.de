@@ -41,7 +41,7 @@ Klassenstufen: 7–10 (im Lehrplan-Eintrag 6–13, weil ein Land das Thema schon
 
 ## Prüfwerte
 
-- Tiere ab Seite 1: Reihenfolge 1 bis 7, Seite 8 nie. Mit Sperre auf Seite 5 fehlen auch 7 und 8.
+- Tiere ab Seite 1: Reihenfolge 1 bis 7, Seite 8 nie. Mit Sperre auf Seite 5 fehlen auch 7 und 8. Im Web Fahrrad sind 5 und 8 unerreichbar (auf 5 verlinkt nur 8).
 - „hund“ steht auf 1, 2, 3, 5 und 7; „igel“ auf 1, 4, 5 und 6. Zusammen (UND): 1 und 5.
 - Rangfolge „hund“, nur Wörter: Seite 2 mit 2 Punkten; mit Trickseite Seite 8 mit 4 Punkten.
 - Gewicht der Links am Anfang: 12,5 % je Seite; alle Anteile zusammen sind immer 100 %.

@@ -5941,7 +5941,7 @@ Steckbrief: `docs/informatik/steckbriefe/suchmaschine.md`. Ablage `src/assets/si
 | `woerterbuch` | `src/assets/sims/suchmaschine/woerterbuch.webp` (aus `binaerbaum/woerterbuch.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `server` | `src/assets/sims/suchmaschine/server.webp` (aus `computer-aufbau/server.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `strassensperre` | `src/assets/sims/suchmaschine/strassensperre.webp` (aus `dijkstra/strassensperre.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
-| `waage` | `src/assets/sims/suchmaschine/balkenwaage.webp` (aus `aussagenlogik/balkenwaage.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `waage` | `src/assets/sims/suchmaschine/waage.webp` (aus `aussagenlogik/balkenwaage.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
 | `igel` | `src/assets/sims/suchmaschine/igel.webp` | 384 × 384 | Rangfolge | gezeichneter Igel |
 | `futternapf` | `src/assets/sims/suchmaschine/futternapf.webp` | 384 × 384 | Rangfolge | gezeichneter Futternapf |
 | `garten` | `src/assets/sims/suchmaschine/garten.webp` | 384 × 384 | Rangfolge | gezeichnetes Beet mit Zaun |
