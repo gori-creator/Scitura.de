@@ -54,7 +54,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "2.1",
               title: L("Darstellen von Daten", "Representing data"),
               summary: L("Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren.", "Digital and analogue, encoding and decoding with a given method; at the 4-hour level lossless and lossy compression and designing your own coding methods."),
-              simulations: ["lauflaengencodierung", "huffman"],
+              simulations: ["lauflaengencodierung", "huffman", "abtasten"],
             },
             {
               code: "2.2",

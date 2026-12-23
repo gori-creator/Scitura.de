@@ -25,7 +25,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D1",
           title: L("Daten und Informationen: Datenerfassung", "Data and information: data collection"),
           summary: L("Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten.", "Collecting data and representing it digitally, distinguishing information and data, reducing to what is relevant (abstraction, redundancy), judging credibility of information (metadata, mail headers), assessing analysis of large data sets and personalisation."),
-          simulations: ["datenspuren"],
+          simulations: ["datenspuren", "abtasten"],
         },
         {
           code: "D2",
@@ -49,7 +49,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
-          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen"],
+          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen", "abtasten"],
         },
         {
           code: "I3",
