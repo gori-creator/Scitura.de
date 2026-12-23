@@ -60,7 +60,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.7",
           title: L("Datenbanken (Wahlthemenfeld)", "Databases (elective topic field)"),
           summary: L("Datensammlungen, Attribute mit Name, Typ und Wert, Datensätze suchen, einfügen, löschen und ändern, Datenbanken als Tabellen planen und verknüpfte Tabellen entwerfen.", "Data collections, attributes with name, type and value, finding, inserting, deleting and changing records, planning databases as tables and designing linked tables."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "datenbank-tabellen"],
         },
         {
           code: "3.8",

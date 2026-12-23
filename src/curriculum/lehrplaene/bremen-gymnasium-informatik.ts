@@ -109,7 +109,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "4.2",
               title: L("Grundlagen des Datenschutzes", "Fundamentals of data protection"),
               summary: L("Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen.", "Legal framework (informational self-determination, GDPR, data minimisation, terms and conditions), encryption; at the 4-hour level data from mobile networks, messengers, search engines and chatbots and filtering and sorting data collections."),
-              simulations: ["datenspuren"],
+              simulations: ["datenspuren", "datenbank-tabellen"],
             },
             {
               code: "4.3",
@@ -154,7 +154,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q5",
           title: L("Dateien und Datenbanken", "Files and databases"),
           summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung", "dateisystem"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "dateisystem", "datenbank-tabellen"],
         },
         {
           code: "Q6",

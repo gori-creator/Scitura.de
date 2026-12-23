@@ -99,7 +99,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T4",
           title: L("Grundlagen Datenbanken", "Database fundamentals"),
           summary: L("Datenbanken im Alltag, Tabelle versus Datenbank, Redundanz und Inkonsistenz, Entity-Relationship-Diagramm, Tabellenstruktur, Datenbank mit mehreren Tabellen, Datensätze bearbeiten, einfache Abfragen (Selektion, Projektion), personenbezogene Daten.", "Databases in everyday life, table versus database, redundancy and inconsistency, entity-relationship diagram, table structure, database with several tables, editing records, simple queries (selection, projection), personal data."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "datenbank-tabellen"],
         },
         {
           code: "T5",
@@ -185,7 +185,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q2.1",
           title: L("Q2 ER- und Relationenmodell", "Q2 ER and relational model"),
           summary: L("ER-Modell (Entität, Attribut, Beziehungstyp, Kardinalität, Optionalität, schwacher Entitätstyp), Relationenmodell (Schlüssel, Schema, Tabellen); erhöhtes Niveau: rekursive und ternäre Beziehungen, Anomalien und Normalformen 1 bis 3.", "ER model (entity, attribute, relationship type, cardinality, optionality, weak entity type), relational model (keys, schema, tables); advanced level: recursive and ternary relationships, anomalies and normal forms 1 to 3."),
-          simulations: ["er-modell", "normalisierung"],
+          simulations: ["er-modell", "normalisierung", "datenbank-tabellen"],
         },
         {
           code: "Q2.2",

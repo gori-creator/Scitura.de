@@ -1,5 +1,66 @@
 # Bilder-Wunschliste
 
+## Runde 67 · Informatik: Bilder für `datenbank-tabellen` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–66 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r67-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tabellen, Karteikarten und Markierungen zeichnet die Simulation selbst, weil jeder Eintrag stimmen muss; die Fotos zeigen, wovon die Daten handeln. Dreizehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/datenbank-tabellen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bibliotheksbuecher.webp` | 384 × 384 | transparent | datenbank-tabellen | hoch | offen |
+| 2 | `fahrradstaender.webp` | 384 × 384 | transparent | datenbank-tabellen | hoch | offen |
+| 3 | `buntstifte.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+| 4 | `namensschild.webp` | 384 × 384 | transparent | datenbank-tabellen | hoch | offen |
+| 5 | `umzugswagen.webp` | 384 × 384 | transparent | datenbank-tabellen | hoch | offen |
+| 6 | `kaninchen.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+| 7 | `hamster.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+| 8 | `tierkorb.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+| 9 | `stempel.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+| 10 | `kleiderhaken.webp` | 384 × 384 | transparent | datenbank-tabellen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Karte und Tabelle; Doppelte Daten; Üben | 222 × 200 / 110 × 140 | gezeichneter Bücherstapel | Erstes Beispiel: Bücher einer Bücherei. |
+| 2 | Suchen; Üben | 226 × 170 / 330 × 120 | gezeichneter Fahrradständer | Woher die Tabelle „Leihräder“ kommt. |
+| 3 | Sortieren; Üben | 226 × 170 / 330 × 120 | gezeichnete Buntstifte | Sortieren nach Länge oder Farbe. |
+| 4 | Schlüssel; Doppelte Daten; Üben | 226 × 170 / 330 × 120 | gezeichnetes Namensschild | Namen können doppelt vorkommen. |
+| 5 | Doppelte Daten; Üben | 226 × 170 / 330 × 120 | gezeichneter Umzugswagen | Anlass für die geänderte Adresse. |
+| 6 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Kaninchen | Tier aus der Tabelle „Tiere“. |
+| 7 | Üben | 270 × 200 / 300 × 170 | gezeichneter Hamster | Tier aus der Tabelle „Tiere“. |
+| 8 | Üben | 270 × 200 / 300 × 170 | gezeichneter Tierkorb | Tierheim als Beispiel für Schlüssel. |
+| 9 | Üben | 270 × 200 / 300 × 170 | gezeichneter Stempel | Ausleihe in der Bücherei früher. |
+| 10 | Üben | 270 × 200 / 300 × 170 | gezeichnete Garderobe | Schulklasse als Beispiel. |
+
+### Prompts
+
+1. > A stack of four hardcover library books in different colours, each spine with a small blank white sticker, nothing written
+2. > A metal bicycle rack with four parked bikes in red, blue, green and yellow, seen from the side
+3. > A neat row of coloured pencils arranged from short to long
+4. > A blank white name badge in a clear plastic sleeve on a blue lanyard, nothing written on it
+5. > A small white moving van with open rear doors showing cardboard boxes, no writing, blank licence plate
+6. > A small brown and white pet rabbit sitting, facing the camera
+7. > A small golden hamster sitting upright, facing the camera
+8. > An empty round wicker pet basket with a soft red cushion
+9. > A wooden-handled date stamp next to a blue ink pad, no readable digits
+10. > A school coat rack with four hooks holding colourful gym bags, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 11 | `datenbank-tabellen` | a wooden index card drawer with blank cards, one card pulled out, next to a tablet showing an empty table grid without any writing, a magnifying glass and a small key on the desk, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 66 · Informatik: Bilder für `tabellenkalkulation` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–65 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r66-<lauf>`.
