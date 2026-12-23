@@ -5954,6 +5954,46 @@ Steckbrief: `docs/informatik/steckbriefe/suchmaschine.md`. Ablage `src/assets/si
 | `megafon` | `src/assets/sims/suchmaschine/megafon.webp` | 384 × 384 | Üben | gezeichnetes Megafon |
 | `spinnennetz` | `src/assets/sims/suchmaschine/spinnennetz.webp` | 384 × 384 | Üben | gezeichnetes Spinnennetz |
 
+### Wärmekraftmaschine, Wärmepumpe und Entropie (waermekraftmaschine)
+
+Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`. Ablage `src/assets/sims/waermekraftmaschine/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 136 Nr. 1–13); Titelbild Runde 136 Nr. 14, bis dahin `thumb.svg`. Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen sind immer gezeichnet. Prompts der neuen Bilder: `docs/BILDER-WUNSCHLISTE.md`, Runde 136.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `gaskraftwerk` | `src/assets/sims/waermekraftmaschine/gaskraftwerk.webp` (aus `energieversorgung/gaskraftwerk.webp`) | wie dort | Fotokacheln (Gas-Kraftwerk) | gezeichnete Ersatzgrafik |
+| `kohlekraftwerk` | `src/assets/sims/waermekraftmaschine/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | wie dort | Fotokacheln (Kohlekraftwerk) | gezeichnete Ersatzgrafik |
+| `kuehlturm` | `src/assets/sims/waermekraftmaschine/kuehlturm.webp` (aus `energieversorgung/kuehlturm.webp`) | wie dort | Fotokacheln (Kühlturm) | gezeichnete Ersatzgrafik |
+| `turbine` | `src/assets/sims/waermekraftmaschine/dampfturbine.webp` (aus `kernspaltung/dampfturbine.webp`) | wie dort | Fotokacheln (Dampfturbine) | gezeichnete Ersatzgrafik |
+| `auto` | `src/assets/sims/waermekraftmaschine/auto.webp` (aus `druck/auto.webp`) | wie dort | Fotokacheln (Pkw) | gezeichnete Ersatzgrafik |
+| `kuehlschrank` | `src/assets/sims/waermekraftmaschine/kuehlschrank.webp` (aus `quantenbit/kuehlschrank.webp`) | wie dort | Fotokacheln (Kühlschrank) | gezeichnete Ersatzgrafik |
+| `hausheizung` | `src/assets/sims/waermekraftmaschine/hausheizung.webp` (aus `brennstoffzelle/hausheizung.webp`) | wie dort | Fotokacheln (Hausheizung) | gezeichnete Ersatzgrafik |
+| `haus` | `src/assets/sims/waermekraftmaschine/haus.webp` (aus `mittelsenkrechte/haus.webp`) | wie dort | Fotokacheln (Haus) | gezeichnete Ersatzgrafik |
+| `heizluefter` | `src/assets/sims/waermekraftmaschine/heizluefter.webp` (aus `stromwirkungen/heizluefter.webp`) | wie dort | Fotokacheln (Elektroheizung) | gezeichnete Ersatzgrafik |
+| `wasserkocher` | `src/assets/sims/waermekraftmaschine/wasserkocher.webp` (aus `leistung/wasserkocher.webp`) | wie dort | Fotokacheln (Wasserkocher) | gezeichnete Ersatzgrafik |
+| `thermometer` | `src/assets/sims/waermekraftmaschine/thermometer.webp` (aus `kalorimetrie/thermometer.webp`) | wie dort | Fotokacheln (Thermometer) | gezeichnete Ersatzgrafik |
+| `elektromotor` | `src/assets/sims/waermekraftmaschine/elektromotor.webp` (aus `magnetfeld-spule/elektromotor.webp`) | wie dort | Fotokacheln (Elektromotor) | gezeichnete Ersatzgrafik |
+| `pumpe` | `src/assets/sims/waermekraftmaschine/pumpe.webp` (aus `proportional/pumpe.webp`) | wie dort | Fotokacheln (Pumpe) | gezeichnete Ersatzgrafik |
+| `gaskolben` | `src/assets/sims/waermekraftmaschine/gaskolben.webp` (aus `waermeausdehnung/gaskolben.webp`) | wie dort | Fotokacheln (Gaskolben) | gezeichnete Ersatzgrafik |
+| `kochtopf` | `src/assets/sims/waermekraftmaschine/kochtopf.webp` (aus `aggregatzustaende/kochtopf.webp`) | wie dort | Fotokacheln (kochendes Wasser) | gezeichnete Ersatzgrafik |
+| `stausee` | `src/assets/sims/waermekraftmaschine/stausee.webp` (aus `leistung/stausee.webp`) | wie dort | Fotokacheln (Gewässer) | gezeichnete Ersatzgrafik |
+| `thermoskanne` | `src/assets/sims/waermekraftmaschine/thermoskanne.webp` (aus `waermetransport/thermoskanne.webp`) | wie dort | Fotokacheln (Thermoskanne) | gezeichnete Ersatzgrafik |
+| `luftpumpe` | `src/assets/sims/waermekraftmaschine/luftpumpe.webp` (aus `kalk/luftpumpe.webp`) | wie dort | Fotokacheln (Luftpumpe) | gezeichnete Ersatzgrafik |
+| `flamme` | `src/assets/sims/waermekraftmaschine/erdgas.webp` (aus `nachhaltigkeit/erdgas.webp`) | wie dort | Fotokacheln (Gasflamme) | gezeichnete Ersatzgrafik |
+| `oeltank` | `src/assets/sims/waermekraftmaschine/heizoeltank.webp` (aus `erdoel/heizoeltank.webp`) | wie dort | Fotokacheln (Heizöltank) | gezeichnete Ersatzgrafik |
+| `dampfmaschine` | `src/assets/sims/waermekraftmaschine/dampfmaschine.webp` | 512 × 384 | Energiefluss (Dampfmaschine); Üben | gezeichneter Kessel mit Schwungrad |
+| `stirlingmotor` | `src/assets/sims/waermekraftmaschine/stirlingmotor.webp` | 512 × 384 | Stirling-Prozess; Üben | gezeichneter Modellmotor mit zwei Zylindern |
+| `motorblock` | `src/assets/sims/waermekraftmaschine/motorblock.webp` | 512 × 384 | Viertaktmotor; Energiefluss (Automotor); Üben | gezeichneter Vierzylinderblock |
+| `aussengeraet` | `src/assets/sims/waermekraftmaschine/waermepumpe-aussen.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichnetes Gehäuse mit Ventilator |
+| `heizkessel` | `src/assets/sims/waermekraftmaschine/heizkessel-gas.webp` | 512 × 384 | Heizen im Vergleich (Gaskessel) | gezeichneter Wandkessel mit Flamme |
+| `fussboden` | `src/assets/sims/waermekraftmaschine/fussbodenheizung.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichneter Boden mit Wärmelinien |
+| `heizkoerper` | `src/assets/sims/waermekraftmaschine/heizkoerper.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichneter Rippenheizkörper |
+| `fernwaerme` | `src/assets/sims/waermekraftmaschine/fernwaermerohre.webp` | 512 × 384 | Energiefluss (Heizkraftwerk); Üben | zwei gezeichnete Rohre |
+| `flusswerk` | `src/assets/sims/waermekraftmaschine/kraftwerk-am-fluss.webp` | 512 × 384 | Energiefluss (Kraftwerk am Fluss); Üben | gezeichnetes Werk an einer Wasserlinie |
+| `zuendkerze` | `src/assets/sims/waermekraftmaschine/zuendkerze.webp` | 512 × 384 | Viertaktmotor; Üben | gezeichnete Zündkerze |
+| `kompressor` | `src/assets/sims/waermekraftmaschine/kuehlschrank-kompressor.webp` | 512 × 384 | Kühlschrank; Üben | gezeichneter runder Verdichter mit zwei Rohren |
+| `rueckseite` | `src/assets/sims/waermekraftmaschine/kuehlschrank-rueckseite.webp` | 512 × 384 | Kühlschrank; Üben | gezeichnetes Gitter |
+| `klima` | `src/assets/sims/waermekraftmaschine/klimageraet.webp` | 512 × 384 | Wärmepumpe; Üben | gezeichnetes Wandgerät mit Luftströmung |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

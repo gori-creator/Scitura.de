@@ -126,7 +126,7 @@ const DJ_9_10: CurriculumUnit[] = [
       'Gasdruck im Teilchenmodell, Gesetze von Boyle-Mariotte und Gay-Lussac, Kelvin-Skala, Stirlingmotor und der höchstmögliche Wirkungsgrad.',
       'Gas pressure in the particle model, the laws of Boyle–Mariotte and Gay-Lussac, the Kelvin scale, the Stirling engine and the maximum possible efficiency.',
     ),
-    simulations: ['gasgesetze', 'druck'],
+    simulations: ['gasgesetze', 'druck', 'waermekraftmaschine'],
   },
 ];
 

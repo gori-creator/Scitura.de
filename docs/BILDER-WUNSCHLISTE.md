@@ -1,5 +1,71 @@
 # Bilder-Wunschliste
 
+## Runde 136 · Physik: Bilder für `waermekraftmaschine` · offen (23.12.2026)
+
+**Auftrag:** wie Runde 134, Zweig `bilder/r136-<lauf>`.
+
+Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Maschinen und Geräte dazu. 20 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dampfmaschine.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 2 | `stirlingmotor.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 3 | `motorblock.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 4 | `waermepumpe-aussen.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 5 | `heizkessel-gas.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 6 | `fussbodenheizung.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 7 | `heizkoerper.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 8 | `fernwaermerohre.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 9 | `kraftwerk-am-fluss.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 10 | `zuendkerze.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 11 | `kuehlschrank-kompressor.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 12 | `kuehlschrank-rueckseite.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 13 | `klimageraet.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Energiefluss (Dampfmaschine); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Kessel mit Schwungrad |
+| 2 | Stirling-Prozess; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Modellmotor mit zwei Zylindern |
+| 3 | Viertaktmotor; Energiefluss (Automotor); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Vierzylinderblock |
+| 4 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gehäuse mit Ventilator |
+| 5 | Heizen im Vergleich (Gaskessel) | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Wandkessel mit Flamme |
+| 6 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Boden mit Wärmelinien |
+| 7 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Rippenheizkörper |
+| 8 | Energiefluss (Heizkraftwerk); Üben | ca. 160 × 160 / ca. 110 × 80 | zwei gezeichnete Rohre |
+| 9 | Energiefluss (Kraftwerk am Fluss); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Werk an einer Wasserlinie |
+| 10 | Viertaktmotor; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnete Zündkerze |
+| 11 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter runder Verdichter mit zwei Rohren |
+| 12 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gitter |
+| 13 | Wärmepumpe; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Wandgerät mit Luftströmung |
+
+### Prompts
+
+1. > A small historic stationary steam engine with a horizontal boiler, one cylinder, a connecting rod and a large spoked flywheel, on a plain wooden base, no plaque
+2. > A small tabletop model Stirling engine with a glass displacer cylinder, a brass flywheel and a small flame burner underneath, no brand plate
+3. > A four-cylinder car engine block with a cut-away showing one piston in its cylinder, clean grey metal, no logo
+4. > A generic air-source heat pump outdoor unit with one large round fan behind a grille, standing on small feet, no brand
+5. > A generic white wall-mounted gas condensing boiler with pipes at the bottom, closed front panel, no logo, no display text
+6. > A cut-away floor section showing underfloor heating pipes laid in loops in screed under wooden flooring, seen at a slight angle
+7. > A white panel radiator with a thermostatic valve without any digits, seen slightly from the side
+8. > Two thick insulated district heating pipes running side by side on supports, one with a red ring and one with a blue ring, no lettering
+9. > A generic power station building with one chimney and a cooling water intake next to a calm river, small isolated scene on a narrow strip of bank and water, no signs
+10. > A single new spark plug standing upright, ceramic insulator and metal thread, no printing
+11. > A black dome-shaped refrigerator compressor with short copper pipe stubs on a small mounting plate, no label
+12. > The back of a household refrigerator showing the black condenser grille with its thin pipes and the compressor at the bottom, no stickers
+13. > A generic white split air conditioner indoor unit with an open air flap, no logo, no display digits
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `waermekraftmaschine` | a single engine cylinder with a piston and crankshaft, a warm raspberry block above it and a cool blue block below, one green arrow leaving to the side | offen |
+
 ## Runde 69 · Informatik: Bilder für `suchmaschine` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–68 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r69-<lauf>`.

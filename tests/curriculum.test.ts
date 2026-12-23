@@ -181,6 +181,9 @@ describe('Länder-Lehrpläne', () => {
    * sie nach Wahl des Bundeslands bei keinem Jahrgang.
    */
   const NOT_IN_CURRICULUM: Record<string, Record<string, string>> = {
+    'hamburg-gymnasium-physik': {
+      waermekraftmaschine: 'Wärmekraftmaschinen, Wärmepumpen und Entropie werden in den erfassten Lernbereichen nicht genannt.',
+    },
     'thueringen-gymnasium-chemie': {
       radioaktivitaet: 'Radioaktivität kommt in den erfassten Lernbereichen nicht vor.',
       arzneimittel: 'Arzneimittel kommen in den erfassten Lernbereichen nicht vor.',
