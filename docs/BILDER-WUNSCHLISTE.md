@@ -1,5 +1,65 @@
 # Bilder-Wunschliste
 
+## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
+
+Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/potentialtopf.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gitarre.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 2 | `springseil.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 3 | `kugel-in-schachtel.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 4 | `murmel-in-schale.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 5 | `spektrometer.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 6 | `knicklicht.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 7 | `textmarker.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 8 | `kuevetten.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 9 | `quantenpunkte.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 10 | `uv-lampe.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 11 | `rastertunnelmikroskop.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Stehende Welle, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Gitarre |
+| 2 | Stehende Welle, Wo ist das Teilchen?, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Seil mit zwei Griffen |
+| 3 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Kugel in offener Schachtel |
+| 4 | Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Murmel in Schale |
+| 5 | Übergänge und Licht, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messkasten mit Farbstreifen |
+| 6 | Übergänge und Licht | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Leuchtstäbe |
+| 7 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: drei Leuchtstifte |
+| 8 | Farbstoffe und Quantenpunkte | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Küvetten |
+| 9 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Fläschchen |
+| 10 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Lampe mit Strahlen |
+| 11 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messspitze über Atomreihe |
+
+### Prompts
+
+1. > An acoustic guitar standing slightly angled, six strings clearly visible, plain wood body
+2. > A skipping rope with two wooden handles held taut horizontally, forming one gentle single arc, no people
+3. > A single small blue ball lying inside an open square cardboard box, seen from above at an angle
+4. > A glass marble resting at the bottom of a smooth round white ceramic bowl, seen from the side at a slight angle
+5. > A small generic benchtop spectrometer with a sample slot and an open lid, no screen text, no company name
+6. > Three glowing chemical light sticks in blue, green and orange lying crosswise
+7. > Three fluorescent highlighter pens in yellow, green and pink with their caps off, lying side by side
+8. > Four square laboratory cuvettes in a small rack filled with clear solutions in blue, green, orange and magenta
+9. > Five small glass vials in a row filled with liquids glowing blue, green, yellow, orange and red under ultraviolet light
+10. > A handheld ultraviolet laboratory lamp with a violet glowing tube, no company name
+11. > A compact scanning tunneling microscope head on a vibration damping stage, a fine metal tip above a small sample, no company name
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialtopf.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `potentialtopf` | a square well with two tall walls holding three horizontal energy levels, each with a standing wave of one, two and three half waves | offen |
+
 ## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.

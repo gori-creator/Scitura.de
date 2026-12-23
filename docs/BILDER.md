@@ -6346,3 +6346,43 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 | `enge` | `src/assets/sims/synchronisation/engebruecke.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Fahrbahn mit zwei Autos; Prompt: A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+
+### Potentialtopf (potentialtopf)
+
+Steckbrief: `docs/steckbriefe/potentialtopf.md`. Ablage `src/assets/sims/potentialtopf/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 138 Nr. 1–11); Titelbild Runde 138 Nr. 12, bis dahin `thumb.svg`. Wellen, Kurven, Stufen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 138.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `monochord` | `src/assets/sims/potentialtopf/monochord.webp` (aus `schall/monochord.webp`) | wie dort | Stehende Welle, Üben | Holzkasten mit Saite |
+| `erreger` | `src/assets/sims/potentialtopf/erreger.webp` (aus `stehende-wellen/erreger.webp`) | wie dort | Stehende Welle, Üben | Saitenerreger |
+| `rolle` | `src/assets/sims/potentialtopf/umlenkrolle.webp` (aus `stehende-wellen/umlenkrolle.webp`) | wie dort | Stehende Welle | Spannrolle |
+| `gabel` | `src/assets/sims/potentialtopf/stimmgabel.webp` (aus `abtasten/stimmgabel.webp`) | wie dort | Stehende Welle, Üben | Stimmgabel |
+| `oszi` | `src/assets/sims/potentialtopf/oszilloskop.webp` (aus `abtasten/oszilloskop.webp`) | wie dort | Üben | Bildschirm mit Welle |
+| `roehre` | `src/assets/sims/potentialtopf/beugungsroehre.webp` (aus `elektronenbeugung/beugungsroehre.webp`) | wie dort | Stehende Welle, Energiestufen, Üben | Glaskolben mit Ringen |
+| `laser` | `src/assets/sims/potentialtopf/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Übergänge und Licht | Laser mit Strahl |
+| `prisma` | `src/assets/sims/potentialtopf/prisma.webp` (aus `linienspektren/prisma.webp`) | wie dort | Übergänge und Licht, Üben | Prisma mit Farbfächer |
+| `led` | `src/assets/sims/potentialtopf/led.webp` (aus `leuchtmittel/led.webp`) | wie dort | Energiestufen, Übergänge und Licht | Leuchtdiode |
+| `brenner` | `src/assets/sims/potentialtopf/brenner.webp` (aus `aktivierungsenergie/brenner.webp`) | wie dort | Übergänge und Licht, Üben | Brenner mit Flamme |
+| `neon` | `src/assets/sims/potentialtopf/neonroehre.webp` (aus `atombau/neonroehre.webp`) | wie dort | Energiestufen, Übergänge und Licht, Üben | Leuchtröhre |
+| `karotten` | `src/assets/sims/potentialtopf/karotten.webp` (aus `farbstoffe/karotten.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | drei Karotten |
+| `bete` | `src/assets/sims/potentialtopf/rote-bete.webp` (aus `farbstoffe/rote-bete.webp`) | wie dort | Farbstoffe und Quantenpunkte | Rübe |
+| `jeans` | `src/assets/sims/potentialtopf/jeansstoff.webp` (aus `farbstoffe/jeansstoff.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Stoffstück |
+| `bonbons` | `src/assets/sims/potentialtopf/gelbe-bonbons.webp` (aus `farbstoffe/gelbe-bonbons.webp`) | wie dort | Farbstoffe und Quantenpunkte | Bonbons |
+| `methylen` | `src/assets/sims/potentialtopf/methylenblau.webp` (aus `fotometrie/methylenblau.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Schale mit blauem Pulver |
+| `permanganat` | `src/assets/sims/potentialtopf/kaliumpermanganat.webp` (aus `fotometrie/kaliumpermanganat.webp`) | wie dort | Üben | Schale mit dunklem Pulver |
+| `creme` | `src/assets/sims/potentialtopf/sonnencreme.webp` (aus `nanomaterialien/sonnencreme.webp`) | wie dort | Farbstoffe und Quantenpunkte, Üben | Tube |
+| `chip` | `src/assets/sims/potentialtopf/chip.webp` (aus `quantenbit/chip.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Baustein mit Beinen |
+| `wafer` | `src/assets/sims/potentialtopf/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Farbstoffe und Quantenpunkte, Endlich tiefer Topf, Üben | runde Scheibe |
+| `lupe` | `src/assets/sims/potentialtopf/lupe.webp` (aus `aussagenlogik/lupe.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Lupe |
+| `monitor` | `src/assets/sims/potentialtopf/monitor.webp` (aus `computer-aufbau/monitor.webp`) | wie dort | Energiestufen, Wo ist das Teilchen?, Farbstoffe und Quantenpunkte, Üben | Bildschirm |
+| `gitarre` | `src/assets/sims/potentialtopf/gitarre.webp` | 512 × 384 | Stehende Welle, Üben | Gitarre |
+| `seil` | `src/assets/sims/potentialtopf/springseil.webp` | 512 × 384 | Stehende Welle, Wo ist das Teilchen?, Üben | Seil mit zwei Griffen |
+| `schachtel` | `src/assets/sims/potentialtopf/kugel-in-schachtel.webp` | 512 × 384 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Kugel in offener Schachtel |
+| `schale` | `src/assets/sims/potentialtopf/murmel-in-schale.webp` | 512 × 384 | Endlich tiefer Topf, Üben | Murmel in Schale |
+| `spektro` | `src/assets/sims/potentialtopf/spektrometer.webp` | 512 × 384 | Übergänge und Licht, Üben | Messkasten mit Farbstreifen |
+| `knicklicht` | `src/assets/sims/potentialtopf/knicklicht.webp` | 512 × 384 | Übergänge und Licht | Leuchtstäbe |
+| `marker` | `src/assets/sims/potentialtopf/textmarker.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | drei Leuchtstifte |
+| `kuevetten` | `src/assets/sims/potentialtopf/kuevetten.webp` | 512 × 384 | Farbstoffe und Quantenpunkte | vier Küvetten |
+| `punkte` | `src/assets/sims/potentialtopf/quantenpunkte.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | vier Fläschchen |
+| `uvlampe` | `src/assets/sims/potentialtopf/uv-lampe.webp` | 512 × 384 | Farbstoffe und Quantenpunkte, Üben | Lampe mit Strahlen |
+| `tunnel` | `src/assets/sims/potentialtopf/rastertunnelmikroskop.webp` | 512 × 384 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Messspitze über Atomreihe |
