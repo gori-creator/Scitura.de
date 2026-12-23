@@ -53,7 +53,7 @@ Klassenstufen: 7–10 · Länder: BW 9.1; HB 2.1; HE T1.2; MV 8.1; SH D1, I2; SN
 
 ## Bilder
 
-9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: 9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 63 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken. Bis dahin gezeichnete Ersatzgrafiken.
+9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 63 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

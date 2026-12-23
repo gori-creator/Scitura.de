@@ -51,7 +51,11 @@ const fact =
     return { question: f.q, ...choice(f.o, rand), solution: f.s };
   };
 
-const num = (n: number): Txt => txt(n.toLocaleString('de-DE', { maximumFractionDigits: 4 }), n.toLocaleString('en-US', { maximumFractionDigits: 4 }));
+/** Zahl wie in den Ansichten: erst ab fünf Stellen gruppiert. */
+const num = (n: number): Txt => {
+  const o = { maximumFractionDigits: 4, useGrouping: Math.abs(n) >= 10_000 };
+  return txt(n.toLocaleString('de-DE', o).replace(/\./g, '\u202f'), n.toLocaleString('en-US', o));
+};
 
 /* ---------------- Grundniveau ---------------- */
 /** Messwerte zählen: Abtastrate mal Dauer. */

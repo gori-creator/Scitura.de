@@ -42,6 +42,8 @@ export const missesPeak = (s: Pick<SampleView, 'peak' | 'seen'>): boolean => s.p
 export function sampleMessage(tv: Tv, s: SampleView): Message {
   const { tr } = tv;
   if (s.hidden) return { text: tr('sHidden', { n: s.samples.length }), tone: 'info' };
+  // Alle Messwerte gleich: Von der Schwingung ist nichts übrig
+  if (s.samples.every((u) => Math.abs(u - s.samples[0]!) < 1e-9)) return { text: tr('sFlat', { a: withUnit(tv, s.curve, s.samples[0]!) }), tone: 'no' };
   if (missesPeak(s)) return { text: tr('sMissed', { a: withUnit(tv, s.curve, s.peak), b: withUnit(tv, s.curve, s.seen) }), tone: 'no' };
   if (s.gap > 0.04) return { text: tr(s.fill === 'linie' ? 'sCoarseLine' : 'sCoarse', { n: s.samples.length }), tone: 'info' };
   return { text: tr(s.fill === 'linie' ? 'sFineLine' : 'sFine', { n: s.samples.length }), tone: 'ok' };
