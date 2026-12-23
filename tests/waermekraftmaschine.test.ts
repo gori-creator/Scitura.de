@@ -186,7 +186,7 @@ describe('Entropie und Heizen', () => {
     expect(h.strom.primary).toBeCloseTo(27000, 6);
     expect(h.pumpe.primary).toBeCloseTo(7714, 0);
     expect(h.pumpe.end + h.pumpe.env).toBeCloseTo(15000, 6);
-    expect(m.breakEvenJaz({ demand: 1, boiler: 0.9, jaz: 3, pfPower: 1.8, pfGas: 1.1 })).toBeCloseTo(1.473, 3);
+    expect(m.breakEvenJaz({ boiler: 0.9, pfPower: 1.8, pfGas: 1.1 })).toBeCloseTo(1.473, 3);
   });
 });
 

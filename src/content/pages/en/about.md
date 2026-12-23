@@ -18,7 +18,7 @@ Mathematics, physics and chemistry are best understood by trying things out: cha
 
 ## Who is behind it
 
-Scitura is a project by me, Louis Bugert. I am a first-semester university student, and not long ago I was a school student myself. So I still remember well what lessons look like from the other side of the desk. I have worked on the collection for a long time, and it keeps growing – by now 263 simulations along the curricula of all 16 German states, for mathematics, physics and chemistry.
+Scitura is a project by me, Louis Bugert. I am a first-semester university student, and not long ago I was a school student myself. So I still remember well what lessons look like from the other side of the desk. I have worked on the collection for a long time, and it keeps growing – by now 264 simulations along the curricula of all 16 German states, for mathematics, physics and chemistry.
 
 ## Technology
 
