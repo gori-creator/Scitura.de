@@ -44,15 +44,6 @@ export function keyPair(id: PairId): SmallKeyPair {
 export const KEY_MIN = 2;
 export const KEY_MAX = 255;
 
-/** Zufälliger Sitzungsschlüssel zur Sitzungsnummer (reproduzierbar). */
-export function sessionKey(seed: number): number {
-  const n = Number.isFinite(seed) ? Math.max(1, Math.min(9999, Math.round(seed))) : 1;
-  const rand = seededRandom(n * 911 + 17);
-  rand();
-  rand();
-  return KEY_MIN + Math.floor(rand() * (KEY_MAX - KEY_MIN + 1));
-}
-
 export const STREAM_A = 77;
 export const STREAM_C = 41;
 
@@ -78,6 +69,24 @@ export function xorBytes(data: readonly number[], key: number): number[] {
 export const wrapKey = (k: number, pair: SmallKeyPair): number => applyKey(k, pair.e, pair.n);
 /** Auspacken mit dem privaten Schlüssel (n, d). */
 export const unwrapKey = (c: number, pair: SmallKeyPair, d: number = pair.d): number => applyKey(c, d, pair.n);
+
+/**
+ * Bei kleinen RSA-Zahlen bleiben einige Werte beim Verpacken unverändert
+ * (K hoch e = K). Solche Sitzungsschlüssel sähen unverschlüsselt aus.
+ */
+export const isFixed = (k: number): boolean => PAIR_IDS.some((id) => wrapKey(k, keyPair(id)) === k);
+
+/** Zufälliger Sitzungsschlüssel zur Sitzungsnummer (reproduzierbar), nie ein unveränderter Wert. */
+export function sessionKey(seed: number): number {
+  const n = Number.isFinite(seed) ? Math.max(1, Math.min(9999, Math.round(seed))) : 1;
+  const rand = seededRandom(n * 911 + 17);
+  rand();
+  rand();
+  let k = KEY_MIN;
+  do k = KEY_MIN + Math.floor(rand() * (KEY_MAX - KEY_MIN + 1));
+  while (isFixed(k));
+  return k;
+}
 
 /* ------------------------------------------------------------------ */
 /* Nachricht                                                          */

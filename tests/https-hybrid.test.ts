@@ -124,9 +124,12 @@ describe('Sitzungsschlüssel und Schlüsselstrom', () => {
       expect(k).toBeGreaterThanOrEqual(KEY_MIN);
       expect(k).toBeLessThanOrEqual(KEY_MAX);
       expect(sessionKey(s)).toBe(k);
+      // Verpackt darf der Schlüssel nie aussehen wie unverpackt (z. B. 152 bei n = 323, e = 5)
+      for (const id of PAIR_IDS) expect(wrapKey(k, keyPair(id)), `${id} ${k}`).not.toBe(k);
       all.add(k);
     }
-    expect(all.size).toBeGreaterThan(200);
+    expect(all.size).toBeGreaterThan(180);
+    expect(wrapKey(152, keyPair('a'))).toBe(152);
   });
 
   it('der Generator hat die volle Periode 256', () => {
