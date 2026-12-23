@@ -64,4 +64,10 @@ Keine Daten von Personen. Spielstände stehen nur im Link.
 
 ## Bilder
 
-Runde 127 in `docs/BILDER-WUNSCHLISTE.md`: Streichhölzer, Spielsteine, Schachbrett, Weggabelung, Pokal, Tic-Tac-Toe-Brett, Scheibenspiel, Namensschilder, Titelbild. Übernommen: Münzen, Spielwürfel, Notizblock, Laptop, Lupe, Sanduhr. Hölzer, Bretter, Bäume und Tabellen sind immer gezeichnet.
+Runde 127 in `docs/BILDER-WUNSCHLISTE.md`: Streichhölzer, Spielsteine, Schachbrett, Weggabelung, Pokal, Tic-Tac-Toe-Brett, Scheibenspiel, Namensschilder, Titelbild. Übernommen: Münzen, Spielwürfel, Notizblock, Lupe, Sanduhr. Hölzer, Bretter, Bäume und Tabellen sind immer gezeichnet.
+
+## Offen
+
+- Thüringen W2.5.2 und W7.3.3 stammen aus Archivfassungen; die Zuordnung ist ein Entwurf.
+- TH H9.2.1 steht in Zeile 72 des Plans, gehört laut Anhang aber zu `roboter-programmieren` und ist hier nicht zugeordnet.
+- Zahlen zu großen Spielen: Tic-Tac-Toe gerechnet und getestet; Vier in einer Reihe (4,5 · 10¹²), Dame (5 · 10²⁰, gelöst 2007) und Schach (Schätzung 10⁴⁴) aus Fachwissen, bitte fachlich gegenlesen.

@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r127-<lauf>`.
 
-Bäume, Hölzer, Bretter und Zahlen zeichnet die Simulation selbst; die Fotos zeigen den Alltagsbezug. Sechs weitere Fotos (Münzen, Würfel, Notizblock, Lupe, Laptop, Sanduhr) sind übernommen. Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Bäume, Hölzer, Bretter und Zahlen zeichnet die Simulation selbst; die Fotos zeigen den Alltagsbezug. Fünf weitere Fotos (Münzen, Würfel, Notizblock, Lupe, Sanduhr) sind übernommen. Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 

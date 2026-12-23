@@ -5868,7 +5868,6 @@ Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/
 | `wuerfel` | `src/assets/sims/spielbaum/spielwuerfel.webp` (aus `passwoerter/spielwuerfel.webp`) | wie dort | Zählen, Üben | Würfel |
 | `notizblock` | `src/assets/sims/spielbaum/notizblock.webp` (aus `objekte-klassen/notizblock.webp`) | wie dort | Gewinnstellungen, Üben | Notizblock |
 | `lupe` | `src/assets/sims/spielbaum/lupe.webp` (aus `merge-sort/lupe.webp`) | wie dort | Spielbaum (zusammengefasst) | Lupe |
-| `laptop` | `src/assets/sims/spielbaum/laptop.webp` (aus `handlungsreisender/laptop.webp`) | wie dort | Reserve, Üben | Laptop |
 | `sanduhr` | `src/assets/sims/spielbaum/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Üben | Sanduhr |
 | `streichhoelzer` | `src/assets/sims/spielbaum/streichhoelzer.webp` | 512 × 384 | NIM spielen, Üben | gezeichnete Streichhölzer |
 | `spielsteine` | `src/assets/sims/spielbaum/spielsteine.webp` | 512 × 384 | Gewinnstellungen, Große Spiele, Üben | Spielsteine |

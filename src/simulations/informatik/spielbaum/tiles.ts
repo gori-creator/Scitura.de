@@ -17,7 +17,6 @@ export const IMAGES = {
   xobrett: 'tictactoe-brett.webp',
   scheiben: 'scheibenspiel.webp',
   schilder: 'namensschilder.webp',
-  laptop: 'laptop.webp',
   lupe: 'lupe.webp',
   sanduhr: 'sanduhr.webp',
 } as const;
@@ -196,18 +195,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
       p.path([[x + 12, 62], [x + 42, 62]], undefined, false);
       p.path([[x + 10, 78], [x + 4, 94], [x + 50, 94], [x + 44, 78]], p.grey);
     });
-  },
-  laptop: (p) => {
-    p.box(36, 24, 88, 58, p.fill(0, 0.2));
-    p.path(
-      [
-        [22, 96],
-        [36, 82],
-        [124, 82],
-        [138, 96],
-      ],
-      p.grey,
-    );
   },
   lupe: (p) => {
     p.disc(70, 52, 32, p.fill(0, 0.15));
