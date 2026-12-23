@@ -35,7 +35,8 @@ export type ImageKey = keyof typeof IMAGES;
 export function drawPicture(v: View, r: Rect, key: ImageKey): void {
   const img = v.image(key);
   if (img && img.naturalWidth > 0) {
-    const s = Math.min(r.w / img.naturalWidth, r.h / img.naturalHeight);
+    // etwas Rand, damit hohe Fotos den Rahmen nicht berühren
+    const s = Math.min((r.w - 8) / img.naturalWidth, (r.h - 8) / img.naturalHeight);
     const w = img.naturalWidth * s;
     const h = img.naturalHeight * s;
     v.g.drawImage(img, r.x + (r.w - w) / 2, r.y + (r.h - h) / 2, w, h);
