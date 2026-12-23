@@ -26,6 +26,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Das Projekt ist so groß, dass Typprüfung und Build mehr als die üblichen 4 GB Speicher brauchen.
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
