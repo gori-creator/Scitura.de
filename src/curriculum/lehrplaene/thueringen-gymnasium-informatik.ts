@@ -149,6 +149,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.3",
           title: L("Wahlpflichtthema Informatik, Mensch und Gesellschaft", "Elective topic computer science, people and society"),
           summary: L("Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, verantwortungsvoller Umgang, historische Entwicklung von Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken der Automatisierung.", "Influence of computer systems on everyday life and work, responsible use, historical development of information and communication technology, important figures, opportunities and risks of automation."),
+          simulations: ["rechenmaschinen"],
         },
       ],
     },

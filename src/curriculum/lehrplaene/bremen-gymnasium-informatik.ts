@@ -67,6 +67,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "2.3",
               title: L("Weichenstellungen der Informationsverarbeitung", "Milestones of information processing"),
               summary: L("Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality.", "Milestones of human-machine interaction (graphical user interface, gesture control, speech and image recognition), influence of the internet, (ethical) hacking; at the 4-hour level augmented, mixed and virtual reality."),
+              simulations: ["rechenmaschinen"],
             },
           ],
         },

@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **82 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **78 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -286,7 +286,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (14)
+## Informatik (10)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -296,23 +296,18 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Berlin · Gymnasium (1)
+### Berlin · Gymnasium (0)
+
+Alle Lernbereiche haben eine Simulation.
+
+### Brandenburg · Gymnasium (0)
+
+Alle Lernbereiche haben eine Simulation.
+
+### Bremen · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
-
-### Brandenburg · Gymnasium (1)
-
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
-
-### Bremen · Gymnasium (3)
-
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 7–9 | 2.3 | Daten und Information › Weichenstellungen der Informationsverarbeitung | Stationen der Mensch-Maschine-Interaktion (grafische Benutzeroberfläche, Gestensteuerung, Sprach- und Bilderkennung), Einfluss des Internets, (ethical) Hacking; im 4-stündigen Niveau Augmented, Mixed und Virtual Reality. |
 | 7–9 | 4.1 | Informatik, Mensch und Gesellschaft › Anwendungsbereiche der Informatik | Informatiksysteme und KI im Alltag entdecken und ihren Einfluss beschreiben; im 4-stündigen Niveau Einfluss auf die Arbeitswelt und Design Thinking. |
 | 7–9 | 4.3 | Informatik, Mensch und Gesellschaft › Wechselwirkung der Informationsverarbeitung mit der Gesellschaft | Vorstellungen und Ängste zu KI, Einfluss der Digitalisierung auf Arbeitswelt und Verwaltung (Digital First), Interessen bei der Gestaltung von Informatiksystemen. |
 
@@ -370,9 +365,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Thüringen · Gymnasium (1)
+### Thüringen · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 9/10 | W2.5.3 | Wahlpflichtthema Informatik, Mensch und Gesellschaft | Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, verantwortungsvoller Umgang, historische Entwicklung von Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken der Automatisierung. |
+Alle Lernbereiche haben eine Simulation.
 

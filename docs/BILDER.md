@@ -6140,6 +6140,29 @@ Steckbrief: `docs/informatik/steckbriefe/digitaler-fussabdruck.md`. Ablage `src/
 | `reparatur` | `src/assets/sims/digitaler-fussabdruck/reparatur.webp` | 384 × 384 | Üben | gezeichnetes offenes Handy mit Schraubendreher |
 | `messgeraet` | `src/assets/sims/digitaler-fussabdruck/messgeraet.webp` | 384 × 384 | Üben | gezeichnetes Messgerät für die Steckdose |
 
+### Rechenmaschinen der Geschichte (rechenmaschinen)
+
+Steckbrief: `docs/informatik/steckbriefe/rechenmaschinen.md`. Ablage `src/assets/sims/rechenmaschinen/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 73 Nr. 1–12); Titelbild Runde 73 Nr. 13, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 73.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `abakus` | `src/assets/sims/rechenmaschinen/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `relais` | `src/assets/sims/rechenmaschinen/relais.webp` (aus `logikgatter/relais.webp`) | 384 × 384 | Relais-Addierer; Zeitleiste; Üben | gezeichnetes Motiv |
+| `zahnraeder` | `src/assets/sims/rechenmaschinen/zahnraeder.webp` (aus `rsa/zahnraeder.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `prozessor` | `src/assets/sims/rechenmaschinen/chip.webp` (aus `quantenbit/chip.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `soroban` | `src/assets/sims/rechenmaschinen/soroban.webp` | 384 × 384 | Abakus; Üben | gezeichneter Abakus mit Steg |
+| `staebchen` | `src/assets/sims/rechenmaschinen/staebchen.webp` | 384 × 384 | Rechenstäbchen; Zeitleiste; Üben | gezeichnete Stäbchen mit Diagonalen |
+| `rechenuhr` | `src/assets/sims/rechenmaschinen/rechenuhr.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Scheiben |
+| `pascaline` | `src/assets/sims/rechenmaschinen/pascaline.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Rädern |
+| `staffelwalze` | `src/assets/sims/rechenmaschinen/staffelwalze.webp` | 384 × 384 | Staffelwalze; Zeitleiste; Üben | gezeichnete Walze mit Zahnrad |
+| `arithmometer` | `src/assets/sims/rechenmaschinen/arithmometer.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Schiebern |
+| `lochkarte` | `src/assets/sims/rechenmaschinen/lochkarte.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnete Karte mit Löchern |
+| `roehre` | `src/assets/sims/rechenmaschinen/roehre.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnete Röhre |
+| `transistor` | `src/assets/sims/rechenmaschinen/transistor.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnetes Bauteil mit drei Beinen |
+| `kurbelmaschine` | `src/assets/sims/rechenmaschinen/kurbelmaschine.webp` | 384 × 384 | Üben | gezeichnete Maschine mit Kurbel |
+| `rechenschieber` | `src/assets/sims/rechenmaschinen/rechenschieber.webp` | 384 × 384 | Üben | gezeichneter Rechenschieber |
+| `taschenrechner` | `src/assets/sims/rechenmaschinen/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

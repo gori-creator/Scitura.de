@@ -1,6 +1,6 @@
 # Rechenmaschinen der Geschichte (rechenmaschinen) – normal
 
-Klassenstufen: 5–10 · Länder: BE/BB 3.6; HE T1.1; SN 7.W (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: schriftliches Addieren und Multiplizieren; Dualzahlen werden nur im vierten Abschnitt gebraucht und kurz erklärt.
+Klassenstufen: 5–10 · Länder: BE/BB 3.6; HB 2.3; HE T1.1; SN 7.W; TH W2.5.3 (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: schriftliches Addieren und Multiplizieren; Dualzahlen werden nur im vierten Abschnitt gebraucht und kurz erklärt.
 
 ## Lernziele
 
@@ -50,4 +50,4 @@ Abgeglichen am 23. Dezember 2026 über Suchergebnisse mit Angaben des Whipple Mu
 
 ## Bilder
 
-4 Fotos aus anderen Simulationen übernommen, 11 neue und das Titelbild bestellt: Runde 73 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+4 Fotos aus anderen Simulationen übernommen, 12 neue und das Titelbild bestellt: Runde 73 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

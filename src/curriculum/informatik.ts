@@ -783,7 +783,21 @@ export const informatik: Subject = {
         ]),
         topic('geschichte', L('Geschichte der Informatik', 'History of computing'), [
           // Nr. 82 in docs/INFORMATIK-PLAN.md
-          planned('rechenmaschinen', L('Rechenmaschinen der Geschichte', 'Calculating machines through history'), [5, 10]),
+          {
+            id: 'rechenmaschinen',
+            status: 'ready',
+            slug: L('rechenmaschinen-der-geschichte', 'calculating-machines-through-history'),
+            title: L('Rechenmaschinen der Geschichte', 'Calculating machines through history'),
+            summary: L(
+              'Bediene Abakus, Rechenstäbchen, Staffelwalze und einen Addierer aus Relais. Sieh, wie der Übertrag wandert, und ordne zwölf Meilensteine auf einer Zeitleiste. Mit Aufgaben auf zwei Niveaus.',
+              'Operate an abacus, Napier’s bones, a stepped drum and an adder made of relays. See how the carry travels and order twelve milestones on a timeline. With tasks on two levels.',
+            ),
+            grades: [5, 10],
+            keywords: L(
+              ['Abakus', 'Soroban', 'Rechenstäbchen', 'Napier', 'Staffelwalze', 'Leibniz', 'Pascaline', 'Schickard', 'Relais', 'Zuse', 'Z3', 'ENIAC', 'Lochkarte', 'Zeitleiste', 'Geschichte', 'Übertrag'],
+              ['abacus', 'soroban', 'Napier’s bones', 'Napier', 'stepped drum', 'Leibniz', 'Pascaline', 'Schickard', 'relay', 'Zuse', 'Z3', 'ENIAC', 'punched card', 'timeline', 'history', 'carry'],
+            ),
+          },
         ]),
         topic('aussagenlogik', L('Aussagenlogik', 'Propositional logic'), [
           // Nr. 37 in docs/INFORMATIK-PLAN.md

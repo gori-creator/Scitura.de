@@ -1,5 +1,72 @@
 # Bilder-Wunschliste
 
+## Runde 73 · Informatik: Bilder für `rechenmaschinen` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–72 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r73-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Perlen, Stäbchen, Walzen, Relais-Schaltung und Zeitleiste zeichnet und rechnet die Simulation selbst; die Fotos zeigen die echten Gegenstände. Vier Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein, weil sie meist falsch gezeichnet werden. Steckbrief: `docs/informatik/steckbriefe/rechenmaschinen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `soroban.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 2 | `staebchen.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 3 | `rechenuhr.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 4 | `pascaline.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 5 | `staffelwalze.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 6 | `arithmometer.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 7 | `lochkarte.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 8 | `roehre.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 9 | `transistor.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 10 | `kurbelmaschine.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 11 | `rechenschieber.webp` | 384 × 384 | transparent | rechenmaschinen | mittel | offen |
+| 12 | `taschenrechner.webp` | 384 × 384 | transparent | rechenmaschinen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Abakus; Üben | 200 × 176 / 287 × 165 | gezeichneter Abakus mit Steg | Zeigt die Bauart, die man in der Ansicht bedient. |
+| 2 | Rechenstäbchen; Zeitleiste; Üben | 300 × 170 / 287 × 165 | gezeichnete Stäbchen mit Diagonalen | Zeigt die echten Stäbchen neben der Rechnung. |
+| 3 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Scheiben | Meilenstein 1623. |
+| 4 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Rädern | Meilenstein 1642. |
+| 5 | Staffelwalze; Zeitleiste; Üben | 258 × 200 / 287 × 165 | gezeichnete Walze mit Zahnrad | Zeigt das Bauteil, das die Ansicht abgerollt darstellt. |
+| 6 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Schiebern | Meilenstein 1820. |
+| 7 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnete Karte mit Löchern | Meilenstein 1890. |
+| 8 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnete Röhre | Meilenstein 1946. |
+| 9 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnetes Bauteil mit drei Beinen | Meilenstein 1947. |
+| 10 | Üben | 190 × 170 / 310 × 150 | gezeichnete Maschine mit Kurbel | Aufgaben zu Umdrehungen. |
+| 11 | Üben | 190 × 170 / 310 × 150 | gezeichneter Rechenschieber | Aufgaben zum Rechnen von Hand. |
+| 12 | Üben | 190 × 170 / 310 × 150 | gezeichneter Taschenrechner | Vergleich mit heute. |
+
+### Prompts
+
+1. > A Japanese soroban abacus lying flat, dark wooden frame, a horizontal bar, one bead above and four beads below on each of thirteen rods, seen straight from above, no writing
+2. > A small open wooden box with ten square rods made of bone lying side by side, thin engraved diagonal lines dividing small squares on their faces, the squares are empty, no digits, no writing
+3. > A replica of a seventeenth-century wooden calculating clock: an upright wooden cabinet with six vertical cylinders at the top, a row of six round dials in the middle and small windows below, blank, no digits, no writing
+4. > A replica of a seventeenth-century brass adding machine: a long flat brass box with a row of eight round spoked input wheels and small windows above them, blank, no digits, no writing
+5. > Close-up of a brass stepped drum: a horizontal cylinder with nine raised teeth of steadily increasing length along its surface, next to it a small gear wheel on a parallel square axle, no writing
+6. > A nineteenth-century brass calculating machine in a long wooden case with the lid open, a row of sliders in slots, a small hand crank on the right and round windows along the top plate, blank, no digits, no writing
+7. > A single cream-coloured punched card with one cut corner and many small rectangular holes, lying on a dark surface, no digits, no writing
+8. > A single glass vacuum tube standing upright, silver electrodes visible inside, warm orange glow of the filament, metal pins at the base, no writing
+9. > A single small transistor with a round metal can housing and three thin wire legs, close-up, no writing
+10. > A mid-twentieth-century mechanical desktop calculator made of dark painted metal with a row of small setting levers, a movable carriage and a hand crank on the right side, blank windows, no digits, no logos
+11. > A wooden slide rule with a movable centre slide and a transparent cursor, fine tick marks only, no digits, no letters
+12. > A plain grey pocket calculator from the nineteen-seventies with a dark blank display and rows of blank keys, no digits, no symbols, no logos
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `rechenmaschinen` | an old wooden desk with a wooden abacus in front, behind it a brass mechanical calculating machine with a hand crank and a few loose gear wheels, soft daylight from a window on the left, no people, no digits, no writing | offen |
+
 ## Runde 72 · Informatik: Bilder für `digitaler-fussabdruck` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–71 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r72-<lauf>`.
