@@ -48,7 +48,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
 | `schleifenbahn` | Schleifenbahnen der Planeten | Physik | 9–13 | offen |  |
-| `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | offen |  |
+| `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | läuft (Sitzung A) | `ausbau/uneigentliche-integrale` |
 | `standardmodell` | Standardmodell | Physik | 11–13 | offen |  |
 | `laser` | Laser | Physik | 11–13 | offen |  |
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
