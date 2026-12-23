@@ -294,6 +294,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "10.3.1",
               title: L("Sprachmodelle: n-Gramm-Analyse und Textgenerierung", "Language models: n-gram analysis and text generation"),
               summary: L("Regelbasierte Systeme und n-Gramm-Modelle, n-Gramm-Wahrscheinlichkeiten aus Textkörpern, Auswahl des Folgewortes mit Sampling-Strategien, Halluzination, Vergleich mit modernen LLMs.", "Rule-based systems and n-gram models, n-gram probabilities from text corpora, choosing the next word with sampling strategies, hallucination, comparison with modern LLMs."),
+              simulations: ["sprachmodell"],
             },
           ],
         },
