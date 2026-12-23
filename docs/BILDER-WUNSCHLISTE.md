@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r139-<lauf>`.
 
-Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 1 und 2 (erfunden, von der Seite oder von hinten, kein Gesicht erkennbar), sonst keine Menschen und Hände.
 

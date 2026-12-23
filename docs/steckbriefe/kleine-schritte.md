@@ -54,4 +54,4 @@ c_w und A als feste Richtwerte; kein Auftrieb, kein Drall, kein Wind; Luftdichte
 
 ## Bilder
 
-23 vorhandene Fotos übernommen, 12 neue und das Titelbild in Runde 139; jedes mit gezeichneter Ersatzgrafik.
+22 vorhandene Fotos übernommen, 12 neue und das Titelbild in Runde 139; jedes mit gezeichneter Ersatzgrafik.

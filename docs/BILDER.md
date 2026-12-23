@@ -6016,7 +6016,7 @@ Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`. Ablage `src/assets
 
 ## Methode der kleinen Schritte (`kleine-schritte`)
 
-Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 23 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -6052,7 +6052,6 @@ Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 23 Fotos sind aus anderen Sim
 | `heissluftballon` | `src/assets/sims/kleine-schritte/heissluftballon.webp` (aus `waermeausdehnung/heissluftballon.webp`) | wie dort | Luft und Kräfte | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `auto` | `src/assets/sims/kleine-schritte/auto.webp` (aus `aenderungsrate/auto.webp`) | wie dort | Bremsweg | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `fahrrad` | `src/assets/sims/kleine-schritte/fahrrad.webp` (aus `leistung/fahrrad.webp`) | wie dort | Rollen mit Widerstand | gezeichnete Ersatzgrafik; Prompt wie dort |
-| `flugzeug` | `src/assets/sims/kleine-schritte/flugzeug.webp` (aus `erdoel/flugzeug.webp`) | wie dort | Flugbahnen berechnen | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `sanduhr` | `src/assets/sims/kleine-schritte/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Zeit in Stücke teilen | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `wanduhr` | `src/assets/sims/kleine-schritte/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Uhr tickt in Schritten | gezeichnete Ersatzgrafik; Prompt wie dort |
 

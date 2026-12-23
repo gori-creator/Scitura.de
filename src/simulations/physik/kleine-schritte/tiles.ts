@@ -38,7 +38,6 @@ export const IMAGES = {
   heissluftballon: 'heissluftballon.webp',
   auto: 'auto.webp',
   fahrrad: 'fahrrad.webp',
-  flugzeug: 'flugzeug.webp',
   sanduhr: 'sanduhr.webp',
   wanduhr: 'wanduhr.webp',
 } as const;
@@ -77,7 +76,6 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   heissluftballon: L('Luft und Kräfte', 'Air and forces'),
   auto: L('Bremsweg', 'Braking distance'),
   fahrrad: L('Rollen mit Widerstand', 'Rolling with drag'),
-  flugzeug: L('Flugbahnen berechnen', 'Computing flight paths'),
   sanduhr: L('Zeit in Stücke teilen', 'Cutting time into pieces'),
   wanduhr: L('Uhr tickt in Schritten', 'A clock ticks in steps'),
 };
@@ -345,11 +343,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[44, 80], [64, 42], [102, 42], [80, 80], [44, 80]]);
     p.line([80, 80], [60, 32]);
     p.line([116, 80], [100, 28], [114, 28]);
-  },
-  flugzeug: (p) => {
-    p.path([[10, 68], [30, 56], [132, 56], [150, 64], [132, 74], [30, 74]], p.grey, true);
-    p.path([[66, 56], [52, 24], [66, 24], [96, 56]], p.fill(0, 0.5), true);
-    p.path([[30, 56], [18, 34], [32, 34], [48, 56]], p.fill(0, 0.5), true);
   },
   sanduhr: (p) => {
     p.box(44, 8, 72, 10, 3, p.fill(3));
