@@ -389,7 +389,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Schwingungen mit ihren Kenngrößen und Energieumwandlungen, gedämpft und ungedämpft; Wellen als Ausbreitung von Schwingungen, Schall und Töne.',
             'Oscillations with their characteristic quantities and energy conversions, damped and undamped; waves as spreading oscillations, sound and tones.',
           ),
-          simulations: ['fadenpendel', 'federpendel', 'wellen-ausbreitung', 'schall'],
+          simulations: ['fadenpendel', 'federpendel', 'wellen-ausbreitung', 'schall', 'kleine-schritte'],
         },
         {
           code: '2.3.5',
@@ -486,7 +486,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.',
                 'Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance.',
               ),
-              simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+              simulations: ['fadenpendel', 'federpendel', 'resonanz', 'kleine-schritte'],
             },
             {
               code: '2.2.2 (2)',
@@ -703,7 +703,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.',
                 'Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance.',
               ),
-              simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+              simulations: ['fadenpendel', 'federpendel', 'resonanz', 'kleine-schritte'],
             },
             {
               code: '2.2.2 (2)',

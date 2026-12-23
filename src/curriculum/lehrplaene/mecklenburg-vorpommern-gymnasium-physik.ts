@@ -280,7 +280,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Newtonsche Gesetze, Addition und Zerlegung von Kräften, Reibung und geneigte Ebene.',
             'Newton’s laws, adding and resolving forces, friction and the inclined plane.',
           ),
-          simulations: ['newtonsche-gesetze', 'kraefteaddition', 'schiefe-ebene'],
+          simulations: ['newtonsche-gesetze', 'kraefteaddition', 'schiefe-ebene', 'kleine-schritte'],
         },
         {
           code: '3',
