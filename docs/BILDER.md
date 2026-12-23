@@ -5805,6 +5805,28 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
 
+### Lernen als Kurvenanpassung: lineare Regression (lineare-regression)
+
+Steckbrief: `docs/informatik/steckbriefe/lineare-regression.md`. Ablage `src/assets/sims/lineare-regression/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 4 noch nicht geliefert (Runde 132 Nr. 1–4); Titelbild Runde 132 Nr. 5, bis dahin `thumb.svg`. Diagramme, Karten, Tabellen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 132.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `eisbecher` | `src/assets/sims/lineare-regression/eisbecher.webp` | 512 × 384 | Eisdaten in allen Ansichten, Üben | gezeichneter Becher mit drei Kugeln |
+| `eistuete` | `src/assets/sims/lineare-regression/eistuete.webp` (aus `rotationskoerper/eistuete.webp`) | wie dort | Ursache (Diagramm) | gezeichnete Eistüte |
+| `thermometer` | `src/assets/sims/lineare-regression/thermometer.webp` (aus `wachstumsmodelle/thermometer.webp`) | wie dort | Stromverbrauch, Üben | gezeichnetes Thermometer |
+| `sonnenblume` | `src/assets/sims/lineare-regression/sonnenblume.webp` (aus `wachstumsmodelle/sonnenblume.webp`) | wie dort | Sonnenblume, Üben | gezeichnete Sonnenblume |
+| `lineal` | `src/assets/sims/lineare-regression/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Üben | gezeichnetes Lineal |
+| `fahrrad` | `src/assets/sims/lineare-regression/fahrrad.webp` (aus `objekte-klassen/fahrrad.webp`) | wie dort | Fahrzeit, Bremsweg, Üben | gezeichnetes Fahrrad |
+| `sonnenbrille` | `src/assets/sims/lineare-regression/sonnenbrille.webp` (aus `polarisation/sonnenbrille.webp`) | wie dort | Ursache, Üben | gezeichnete Sonnenbrille |
+| `sonne` | `src/assets/sims/lineare-regression/sonne.webp` (aus `leuchtmittel/sonne.webp`) | wie dort | Ursache (Diagramm) | gezeichnete Sonne |
+| `berg` | `src/assets/sims/lineare-regression/berg.webp` (aus `hess/berg.webp`) | wie dort | Üben (bergab) | gezeichneter Berg mit Weg |
+| `kompass` | `src/assets/sims/lineare-regression/kompass.webp` (aus `magnete/kompass-gehaeuse.webp`) | wie dort | Lernrate, Üben | gezeichneter Kompass |
+| `laptop` | `src/assets/sims/lineare-regression/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Krumme Daten, Üben | gezeichneter Laptop |
+| `turnschuh` | `src/assets/sims/lineare-regression/turnschuh.webp` (aus `druck/turnschuh.webp`) | wie dort | Üben | gezeichneter Turnschuh |
+| `heizkoerper` | `src/assets/sims/lineare-regression/heizkoerper.webp` | 512 × 384 | Heizdaten, Üben | gezeichneter Heizkörper |
+| `giesskanne` | `src/assets/sims/lineare-regression/giesskanne.webp` | 512 × 384 | Gießen und Wachstum, Üben | gezeichnete Gießkanne |
+| `taschenrechner` | `src/assets/sims/lineare-regression/taschenrechner.webp` | 512 × 384 | Fehler sehen, Vorhersage, Krumme Daten, Üben | gezeichneter Taschenrechner |
+
 ### Gruppen finden mit k-Means (k-means)
 
 Steckbrief: `docs/informatik/steckbriefe/k-means.md`. Ablage `src/assets/sims/k-means/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 125 Nr. 1–10); Titelbild Runde 125 Nr. 11, bis dahin `thumb.svg`. Karten, Zentren, Kurven, Pixelbilder und Paletten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 125.

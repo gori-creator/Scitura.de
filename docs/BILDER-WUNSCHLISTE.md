@@ -1,5 +1,44 @@
 # Bilder-Wunschliste
 
+## Runde 132 · Informatik: Bilder für `lineare-regression` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r132-<lauf>`.
+
+Diagramme, Geraden, Höhenlinienkarten und Tabellen zeichnet die Simulation selbst; die Fotos zeigen die Alltagsdinge zu den Datensätzen. 11 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/lineare-regression.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `eisbecher.webp` | 512 × 384 | transparent | lineare-regression | hoch | offen |
+| 2 | `taschenrechner.webp` | 512 × 384 | transparent | lineare-regression | hoch | offen |
+| 3 | `giesskanne.webp` | 512 × 384 | transparent | lineare-regression | mittel | offen |
+| 4 | `heizkoerper.webp` | 512 × 384 | transparent | lineare-regression | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Fehler sehen, Vorhersage, Üben | ca. 260 × 270 / ca. 150 × 70 | gezeichneter Becher mit drei Kugeln |
+| 2 | Fehler sehen, Vorhersage, Üben | ca. 260 × 270 / ca. 150 × 70 | gezeichneter Taschenrechner |
+| 3 | Krumme Daten, Üben | ca. 250 × 130 / Kopfzeile | gezeichnete Gießkanne |
+| 4 | Heizdaten, Üben | ca. 250 × 270 / ca. 320 × 160 | gezeichneter Heizkörper |
+
+### Prompts
+
+1. > A glass ice cream sundae dish with three scoops of ice cream in different colours and a small wafer, seen from the front at a slight angle
+2. > A simple grey pocket calculator with blank keys and an empty display, seen from above at a slight angle
+3. > A small green metal watering can with a long spout, side view
+4. > A white panel radiator with a thermostat valve on one side, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-regression.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `lineare-regression` | a glass ice cream dish and a thermometer next to a pin board with coloured pins and a straight string stretched through them | offen |
+
 ## Runde 129 · Informatik: Bilder für `synchronisation` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r129-<lauf>`.

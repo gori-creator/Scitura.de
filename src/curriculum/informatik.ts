@@ -1381,7 +1381,21 @@ export const informatik: Subject = {
         ]),
         topic('regression', L('Lineare Regression', 'Linear regression'), [
           // Nr. 77 in docs/INFORMATIK-PLAN.md
-          planned('lineare-regression', L('Lernen als Kurvenanpassung: lineare Regression', 'Learning as curve fitting: linear regression'), [10, 13]),
+          {
+            id: 'lineare-regression',
+            status: 'ready',
+            slug: L('lineare-regression', 'linear-regression'),
+            title: L('Lernen als Kurvenanpassung: lineare Regression', 'Learning as curve fitting: linear regression'),
+            summary: L(
+              'Eine Gerade an Punkte anpassen, Fehlerquadrate sehen und den Gradientenabstieg Schritt für Schritt verfolgen. Lernrate, Vorhersagen, Ausreißer und Überanpassung erkunden. Mit Aufgaben.',
+              'Fit a line to points, see the squared errors and follow gradient descent step by step. Explore the learning rate, predictions, outliers and overfitting. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['lineare Regression', 'Regression', 'Gradientenabstieg', 'Lernrate', 'Fehlerquadrate', 'Ausgleichsgerade', 'mittlerer quadratischer Fehler', 'maschinelles Lernen', 'künstliche Intelligenz', 'Überanpassung', 'Ausreißer', 'Vorhersage', 'Kausalität'],
+              ['linear regression', 'regression', 'gradient descent', 'learning rate', 'squared errors', 'best-fit line', 'mean squared error', 'machine learning', 'artificial intelligence', 'overfitting', 'outlier', 'prediction', 'causation'],
+            ),
+          },
         ]),
         topic('wissensbasen', L('Wissensbasen', 'Knowledge bases'), [
           // Nr. 78 in docs/INFORMATIK-PLAN.md
