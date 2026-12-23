@@ -36,6 +36,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT6 2.3",
           title: L("Hierarchische Informationsstrukturen – Dateisystem (ca. 5 Std.)", "Hierarchical information structures – file system (approx. 5 h)"),
           summary: L("Informationen hierarchisch ordnen (Baumdiagramme), Dateisystem mit Ordnern und Pfaden analysieren und nutzen.", "Arranging information hierarchically (tree diagrams), analysing and using a file system with folders and paths."),
+          simulations: ["dateisystem"],
         },
       ],
     },

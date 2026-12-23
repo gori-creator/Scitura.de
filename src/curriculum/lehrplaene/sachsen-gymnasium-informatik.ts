@@ -30,6 +30,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Lernbereich 2: Informatiksysteme (6 Ustd.)", "Learning area 2: computer systems (6 lessons)"),
           summary: L("Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen.", "Hardware components, IPO model with storage, graphs for input and output, operating systems, file types."),
+          simulations: ["dateisystem"],
         },
         {
           code: "7.3",
@@ -101,7 +102,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.W",
           title: L("Wahlbereiche: Inhaltsverwaltung, Digitalisierung von Daten, Graphen", "Elective areas: content management, digitisation of data, graphs"),
           summary: L("Content-Management-Systeme, Digitalisierung von Bild, Text und Audio, Graphen zur Visualisierung informatischer Probleme.", "Content management systems, digitising images, text and audio, graphs for visualising computing problems."),
-          simulations: ["graphen"],
+          simulations: ["graphen", "abtasten"],
         },
       ],
     },
@@ -131,7 +132,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.W",
           title: L("Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik", "Elective areas: 3D computer graphics, time-based media, robotics"),
           summary: L("Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren.", "Spatial objects and 3D printing, audio and video with compression, robot systems with sensors and actuators."),
-          simulations: ["lauflaengencodierung"],
+          simulations: ["lauflaengencodierung", "abtasten"],
         },
       ],
     },
@@ -187,6 +188,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK8",
           title: L("Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.)", "Basic course LA 8A/8B/8C (one to choose): artificial intelligence, software development, process automation (8 lessons each)"),
           summary: L("KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung.", "Basics of AI with machine learning (including linear regression) and social effects, approaches to software development (model-view-controller), process automation."),
+          simulations: ["lineare-regression"],
         },
         {
           code: "LK1",
@@ -233,7 +235,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK8",
           title: L("Leistungskurs LB 8: Informationssicherheit (20 Ustd.)", "Advanced course LA 8: information security (20 lessons)"),
           summary: L("Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.", "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."),
-          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad"],
+          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad", "blockchiffre"],
         },
         {
           code: "LK9",
@@ -245,7 +247,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK10",
           title: L("Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.)", "Advanced course LA 10: artificial intelligence (18 lessons)"),
           summary: L("Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen.", "Basics of AI, applying machine learning methods, social effects."),
-          simulations: ["neuronales-netz", "k-means", "naechste-nachbarn", "klassifikation"],
+          simulations: ["neuronales-netz", "k-means", "naechste-nachbarn", "klassifikation", "lineare-regression"],
         },
         {
           code: "LK11",

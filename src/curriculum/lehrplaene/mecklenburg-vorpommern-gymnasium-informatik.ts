@@ -96,6 +96,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("Sensorgesteuerte Anwendungen entwickeln (ca. 12 Std.)", "Developing sensor-controlled applications (approx. 12 h)"),
           summary: L("Sensorwerte abfragen, Analog-Digital-Wandlung, Spezifikation prüfen, Anwendung realisieren, dokumentieren und systematisch testen.", "Reading sensor values, analogue-to-digital conversion, checking a specification, implementing, documenting and systematically testing an application."),
+          simulations: ["abtasten"],
         },
         {
           code: "8.2",

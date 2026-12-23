@@ -170,7 +170,21 @@ export const informatik: Subject = {
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
-          planned('dateisystem', L('Ordner, Pfade und Bäume', 'Folders, paths and trees'), [5, 8]),
+          {
+            id: 'dateisystem',
+            status: 'ready',
+            slug: L('ordner-pfade-baeume', 'folders-paths-trees'),
+            title: L('Ordner, Pfade und Bäume', 'Folders, paths and trees'),
+            summary: L(
+              'Öffne Ordner und finde Dateien im Ordnerbaum. Lies absolute und relative Pfade ab, gehe einen Weg mit .. selbst, verschiebe oder kopiere Ordner und prüfe, ob ein Verweis danach noch stimmt. Erkenne Dateitypen an der Endung und übe mit Aufgaben auf zwei Niveaus.',
+              'Open folders and find files in the folder tree. Read absolute and relative paths, walk a path with .. yourself, move or copy folders and check whether a link still works afterwards. Recognise file types by their ending and practise with tasks on two levels.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Ordner', 'Datei', 'Verzeichnis', 'Dateisystem', 'Ordnerbaum', 'Pfad', 'absoluter Pfad', 'relativer Pfad', 'Wurzel', 'Dateiendung', 'Dateityp', 'verschieben', 'kopieren', 'Verweis', 'Baum', 'Hierarchie', 'Dateiverwaltung'],
+              ['folder', 'file', 'directory', 'file system', 'folder tree', 'path', 'absolute path', 'relative path', 'root', 'file extension', 'file type', 'move', 'copy', 'link', 'tree', 'hierarchy', 'file management'],
+            ),
+          },
         ]),
         topic('hypertext-html', L('Hypertext und HTML', 'Hypertext and HTML'), [
           // Nr. 53 in docs/INFORMATIK-PLAN.md
@@ -214,7 +228,21 @@ export const informatik: Subject = {
         ]),
         topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md
-          planned('abtasten', L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'), [7, 10]),
+          {
+            id: 'abtasten',
+            status: 'ready',
+            slug: L('analog-und-digital', 'analog-and-digital'),
+            title: L('Analog und digital: Abtasten und Quantisieren', 'Analog and digital: sampling and quantising'),
+            summary: L(
+              'Ordne Dinge aus dem Alltag nach analog und digital. Taste einen Ton, einen Klang, eine Temperaturkurve oder einen Herzschlag ab, wähle Abtastrate und Bittiefe und beobachte Treppenkurve, Rundungsfehler und falsche Töne. Berechne die Größe einer Aufnahme und übe mit Aufgaben auf zwei Niveaus.',
+              'Sort everyday things into analog and digital. Sample a tone, a sound, a temperature curve or a heartbeat, choose sampling rate and bit depth and watch the staircase, rounding errors and wrong tones. Calculate the size of a recording and practise with tasks on two levels.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['analog', 'digital', 'Digitalisierung', 'Abtasten', 'Abtastrate', 'Sampling', 'Quantisieren', 'Bittiefe', 'Messwert', 'Stufe', 'Rundungsfehler', 'Aliasing', 'Abtasttheorem', 'Audio', 'Ton', 'CD', 'Sensor', 'Analog-Digital-Wandler', 'Dateigröße'],
+              ['analog', 'digital', 'digitisation', 'sampling', 'sampling rate', 'quantising', 'bit depth', 'sample', 'level', 'rounding error', 'aliasing', 'sampling theorem', 'audio', 'tone', 'CD', 'sensor', 'analog-to-digital converter', 'file size'],
+            ),
+          },
         ]),
       ],
     }),
@@ -1163,6 +1191,25 @@ export const informatik: Subject = {
             ),
           },
         ]),
+        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
+          // Nr. 76 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'blockchiffre',
+            status: 'ready',
+            slug: L('moderne-blockchiffren', 'modern-block-ciphers'),
+            title: L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'),
+            summary: L(
+              'Eine kleine 16-Bit-Blockchiffre als Lernmodell: Runden aus XOR, Ersetzen und Vertauschen, Lawineneffekt, Betriebsarten am Pixelbild und Schlüssellänge. Mit Aufgaben.',
+              'A small 16-bit block cipher as a learning model: rounds of XOR, substitution and permutation, avalanche effect, modes of operation on a pixel picture and key length. With tasks.',
+            ),
+            grades: [8, 13],
+            kmk: [],
+            keywords: L(
+              ['Blockchiffre', 'symmetrische Verschlüsselung', 'Substitution', 'Permutation', 'XOR', 'Rundenschlüssel', 'Lawineneffekt', 'Verwirrung', 'Streuung', 'ECB', 'CBC', 'Betriebsart', 'Schlüssellänge', 'AES', 'DES', 'Kerckhoffs'],
+              ['block cipher', 'symmetric encryption', 'substitution', 'permutation', 'XOR', 'round key', 'avalanche effect', 'confusion', 'diffusion', 'ECB', 'CBC', 'mode of operation', 'key length', 'AES', 'DES', 'Kerckhoffs'],
+            ),
+          },
+        ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
           {
@@ -1247,10 +1294,6 @@ export const informatik: Subject = {
               ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
             ),
           },
-        ]),
-        topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
-          // Nr. 76 in docs/INFORMATIK-PLAN.md
-          planned('blockchiffre', L('Moderne Blockchiffren (vereinfacht)', 'Modern block ciphers (simplified)'), [12, 13]),
         ]),
       ],
     }),
@@ -1410,7 +1453,21 @@ export const informatik: Subject = {
         ]),
         topic('regression', L('Lineare Regression', 'Linear regression'), [
           // Nr. 77 in docs/INFORMATIK-PLAN.md
-          planned('lineare-regression', L('Lernen als Kurvenanpassung: lineare Regression', 'Learning as curve fitting: linear regression'), [10, 13]),
+          {
+            id: 'lineare-regression',
+            status: 'ready',
+            slug: L('lineare-regression', 'linear-regression'),
+            title: L('Lernen als Kurvenanpassung: lineare Regression', 'Learning as curve fitting: linear regression'),
+            summary: L(
+              'Eine Gerade an Punkte anpassen, Fehlerquadrate sehen und den Gradientenabstieg Schritt für Schritt verfolgen. Lernrate, Vorhersagen, Ausreißer und Überanpassung erkunden. Mit Aufgaben.',
+              'Fit a line to points, see the squared errors and follow gradient descent step by step. Explore the learning rate, predictions, outliers and overfitting. With tasks.',
+            ),
+            grades: [10, 13],
+            keywords: L(
+              ['lineare Regression', 'Regression', 'Gradientenabstieg', 'Lernrate', 'Fehlerquadrate', 'Ausgleichsgerade', 'mittlerer quadratischer Fehler', 'maschinelles Lernen', 'künstliche Intelligenz', 'Überanpassung', 'Ausreißer', 'Vorhersage', 'Kausalität'],
+              ['linear regression', 'regression', 'gradient descent', 'learning rate', 'squared errors', 'best-fit line', 'mean squared error', 'machine learning', 'artificial intelligence', 'overfitting', 'outlier', 'prediction', 'causation'],
+            ),
+          },
         ]),
         topic('wissensbasen', L('Wissensbasen', 'Knowledge bases'), [
           // Nr. 78 in docs/INFORMATIK-PLAN.md

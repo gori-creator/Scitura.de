@@ -54,7 +54,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "2.1",
               title: L("Darstellen von Daten", "Representing data"),
               summary: L("Digital und analog, Codieren und Decodieren nach vorgegebenem Verfahren; im 4-stündigen Niveau verlustfreie und verlustbehaftete Kompression und eigene Codierungsverfahren.", "Digital and analogue, encoding and decoding with a given method; at the 4-hour level lossless and lossy compression and designing your own coding methods."),
-              simulations: ["lauflaengencodierung", "huffman"],
+              simulations: ["lauflaengencodierung", "huffman", "abtasten"],
             },
             {
               code: "2.2",
@@ -153,7 +153,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q5",
           title: L("Dateien und Datenbanken", "Files and databases"),
           summary: L("Standardoperationen auf Dateien, Datenbankmodelle, Datenbankentwurf mit ER- und Relationenmodell, Anomalien und Normalisierung, SQL-Abfragen in Verbindung mit Relationenalgebra.", "Standard operations on files, database models, database design with ER and relational model, anomalies and normalisation, SQL queries together with relational algebra."),
-          simulations: ["sql-abfragen", "er-modell", "normalisierung"],
+          simulations: ["sql-abfragen", "er-modell", "normalisierung", "dateisystem"],
         },
         {
           code: "Q6",

@@ -36,7 +36,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.3",
           title: L("Rechner und Netze", "Computers and networks"),
           summary: L("Aufbau lokaler Netze und des Internets (Knoten, Verbindungen, Weiterleitung), Ablauf Anfrage Client und Antwort Server, Datenspeicherung lokal, im Schulnetz und in der Cloud im Vergleich.", "Structure of local networks and the internet (nodes, links, forwarding), request by client and response by server, comparing storage locally, in the school network and in the cloud."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "dateisystem"],
         },
         {
           code: "7.4",
@@ -55,7 +55,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Fehlererkennung und Fehlerkorrektur (Redundanz, Prüfsumme, EAN), Güte von Verfahren bei Einbit-, Zweibit- und Zahlendreherfehlern, Strukturen Liste, Baum und Graph im Alltag.", "Error detection and correction (redundancy, checksum, EAN), quality of methods for single-bit, two-bit and transposition errors, list, tree and graph structures in daily life."),
-          simulations: ["graphen", "pruefziffern", "paritaet-hamming"],
+          simulations: ["graphen", "pruefziffern", "paritaet-hamming", "dateisystem"],
         },
         {
           code: "8.2",
@@ -73,7 +73,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "8.4",
           title: L("IMP Informatik: Informationsgesellschaft und Datensicherheit", "IMP computer science: information society and data security"),
           summary: L("Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz.", "Vigenère cipher and an attack on it, transposition (scytale), the one-time pad as absolutely secure, Kerckhoffs principle, modern symmetric methods, encrypting own data, data collection (tracking, cookies) and protection."),
-          simulations: ["one-time-pad", "transposition", "vigenere", "datenspuren"],
+          simulations: ["one-time-pad", "transposition", "vigenere", "datenspuren", "blockchiffre"],
         },
         {
           code: "8.M1",
@@ -98,7 +98,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet.", "Digitising analogue signals (sampling rate, sampling depth, data quantity), lossless and lossy compression, run-length encoding by hand, shortest paths and Dijkstra algorithm, brute force as unsuitable."),
-          simulations: ["dijkstra", "handlungsreisender", "lauflaengencodierung", "huffman"],
+          simulations: ["dijkstra", "handlungsreisender", "lauflaengencodierung", "huffman", "abtasten"],
         },
         {
           code: "9.2",
