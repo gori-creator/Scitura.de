@@ -113,7 +113,7 @@ const KS_9_10_UNITS: CurriculumUnit[] = [
       'Trägheits-, Wechselwirkungs- und Grundgesetz der Dynamik, Zerlegen und Addieren von Kräften, Reibung und Radialkraft (qualitativ).',
       'The laws of inertia, interaction and the fundamental law of dynamics, resolving and adding forces, friction and centripetal force (qualitative).',
     ),
-    simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze'],
+    simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
   },
   {
     code: '3.9',
@@ -131,7 +131,7 @@ const KS_9_10_UNITS: CurriculumUnit[] = [
       'Arten radioaktiver Strahlung, Nachweis und Absorption, Aktivität und Halbwertszeit, Strahlung in der Umwelt, biologische Wirkung und Kernspaltung.',
       'Types of radiation, detection and absorption, activity and half-life, radiation in the environment, biological effects and nuclear fission.',
     ),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: '3.11',

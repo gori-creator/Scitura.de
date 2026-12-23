@@ -154,7 +154,7 @@ const KS_10_UNITS: CurriculumUnit[] = [
     code: '4',
     title: L('Ionisierende Strahlung', 'Ionising radiation'),
     summary: L('Strahlungsarten, Nachweis, Halbwertszeit und Wirkung ionisierender Strahlung.', 'Types of radiation, detection, half-life and effects of ionising radiation.'),
-    simulations: ['radioaktiver-zerfall'],
+    simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
   },
   {
     code: '5',
@@ -173,7 +173,7 @@ const EP_UNITS: CurriculumUnit[] = [
       'Trägheitssatz und gleichförmige Bewegung, gleichmäßig beschleunigte Bewegung, Grundgesetz der Mechanik, freier Fall und senkrechter Wurf, Wechselwirkungsprinzip und Stöße, gleichförmige Kreisbewegung.',
       'The law of inertia and uniform motion, uniformly accelerated motion, Newton’s second law, free fall and vertical projection, action and reaction and collisions, uniform circular motion.',
     ),
-    simulations: ['bewegungsdiagramme', 'freier-fall', 'kraefteaddition', 'schiefe-ebene', 'energieerhaltung', 'stoesse', 'kreisbewegung', 'newtonsche-gesetze'],
+    simulations: ['bewegungsdiagramme', 'freier-fall', 'kraefteaddition', 'schiefe-ebene', 'energieerhaltung', 'stoesse', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
   },
   {
     code: '2',

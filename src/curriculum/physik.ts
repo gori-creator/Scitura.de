@@ -66,6 +66,22 @@ export const physik: Subject = {
                 ['free fall', 'gravitational acceleration', 'feather', 'vacuum', 'air resistance', 'stroboscope', 'law of falling bodies', 'reaction time', 'ruler', 'uniformly accelerated motion'],
               ),
             },
+            {
+              id: 'kleine-schritte',
+              status: 'ready',
+              slug: L('methode-der-kleinen-schritte', 'method-of-small-steps'),
+              title: L('Methode der kleinen Schritte', 'Method of small steps'),
+              summary: L(
+                'Wenn sich die Kraft dauernd ändert, hilft keine Formel aus dem Buch. Man rechnet in kleinen Zeitschritten, von Hand, in der Tabelle oder mit einem Programm, und prüft, wie gut das klappt.',
+                'When the force keeps changing, no textbook formula helps. You compute in small time steps, by hand, in a spreadsheet or with a program, and check how well it works.',
+              ),
+              grades: [10, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Methode der kleinen Schritte', 'numerische Simulation', 'Modellbildung', 'Tabellenkalkulation', 'Euler-Verfahren', 'Differenzenquotient', 'Zeitschritt', 'Luftwiderstand', 'Fallschirmspringer', 'Endgeschwindigkeit', 'Federpendel', 'Iteration', 'Computer', 'Euler-Cromer', 'Heun', 'Runge-Kutta', 'schiefer Wurf', 'Python', 'Abkühlung', 'Kondensatorentladung'],
+                ['method of small steps', 'numerical simulation', 'modelling', 'spreadsheet', 'Euler method', 'difference quotient', 'time step', 'air resistance', 'skydiver', 'terminal velocity', 'spring pendulum', 'iteration', 'computer', 'Euler-Cromer', 'Heun', 'Runge-Kutta', 'projectile motion', 'Python', 'cooling', 'capacitor discharge'],
+              ),
+            },
           ],
         },
         {
@@ -866,6 +882,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Radioaktivität', 'radioaktiver Zerfall', 'Halbwertszeit', 'Zerfallsgesetz', 'Zerfallskonstante', 'Aktivität', 'Becquerel', 'Zählrohr', 'Geiger-Müller-Zählrohr', 'Zählrate', 'Alphazerfall', 'Betazerfall', 'Gammastrahlung', 'Mutterkern', 'Tochterkern', 'Zerfallsgleichung', 'Nuklid', 'C-14-Methode', 'Altersbestimmung', 'Zufall', 'Exponentialfunktion'],
                 ['radioactivity', 'radioactive decay', 'half-life', 'decay law', 'decay constant', 'activity', 'becquerel', 'Geiger counter', 'count rate', 'alpha decay', 'beta decay', 'gamma radiation', 'parent nucleus', 'daughter nucleus', 'decay equation', 'nuclide', 'radiocarbon dating', 'chance', 'exponential function'],
+              ),
+            },
+            {
+              id: 'strahlenschutz',
+              status: 'ready',
+              slug: L('ionisierende-strahlung-strahlenschutz', 'ionising-radiation-protection'),
+              title: L('Ionisierende Strahlung und Strahlenschutz', 'Ionising radiation and radiation protection'),
+              summary: L(
+                'Abstand, Abschirmung und Zeit am Zählrohr erproben, Gray und Sievert unterscheiden, die eigene Jahresdosis zusammenstellen und Wirkungen sachlich einordnen. Mit Aufgaben.',
+                'Try out distance, shielding and time with a Geiger counter, tell gray from sievert, add up your own annual dose and put effects into perspective. With tasks.',
+              ),
+              grades: [8, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Strahlenschutz', 'ionisierende Strahlung', 'Abstandsgesetz', 'Abschirmung', 'Halbwertsdicke', 'Reichweite', 'Zählrohr', 'Nullrate', 'Kontamination', 'Bestrahlung', 'Dosis', 'Gray', 'Sievert', 'Energiedosis', 'Äquivalentdosis', 'effektive Dosis', 'Radon', 'Strahlenbelastung', 'Grenzwert', 'Alphastrahlung', 'Betastrahlung', 'Gammastrahlung', 'Bremsstrahlung'],
+                ['radiation protection', 'ionising radiation', 'inverse-square law', 'shielding', 'half-value layer', 'range', 'Geiger counter', 'background', 'contamination', 'irradiation', 'dose', 'gray', 'sievert', 'absorbed dose', 'equivalent dose', 'effective dose', 'radon', 'radiation exposure', 'dose limit', 'alpha radiation', 'beta radiation', 'gamma radiation', 'bremsstrahlung'],
               ),
             },
             {

@@ -72,7 +72,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
       'Radioaktivität im Basiskonzept Materie: Kern-Hülle-Modell, elektrische Ladung, radioaktiver Zerfall und Halbwertszeit, Kernspaltung, Nutzen, Gefahren und Strahlenschutz.',
       'Radioactivity and matter: the nucleus–shell model, electric charge, radioactive decay and half-life, nuclear fission, benefits, risks and radiation protection.',
     ),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: '6',
@@ -162,7 +162,7 @@ const EP_UNITS: CurriculumUnit[] = [
           'Ursachen für Bewegungsänderungen, Wechselwirkungsprinzip und Trägheit, mit Impuls- oder Kraftbegriff.',
           'Causes of changes in motion, the interaction principle and inertia, using momentum or force.',
         ),
-        simulations: ['kraefteaddition', 'kreisbewegung', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'GF-P.3',
@@ -218,7 +218,7 @@ const EP_UNITS: CurriculumUnit[] = [
           'Ursachen für Bewegungsänderungen, Wechselwirkungsprinzip und Trägheit, ausgebaut zum Wechselwirkungskonzept.',
           'Causes of changes in motion, the interaction principle and inertia, built up into the concept of interaction.',
         ),
-        simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'LF-P.3',
@@ -437,6 +437,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.12',
         title: L('Strahlenbiophysik', 'Radiation biophysics'),
         summary: L('Dosis, biologische Wirkung, Strahlenschutz und medizinische Anwendungen.', 'Dose, biological effects, radiation protection and medical uses.'),
+        simulations: ['strahlenschutz'],
       },
       {
         code: 'GF-W.13',
@@ -694,7 +695,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.12',
         title: L('Strahlenbiophysik', 'Radiation biophysics'),
         summary: L('Dosis, biologische Wirkung, Strahlenschutz, Dosis-Effekt-Kurven und medizinische Anwendungen.', 'Dose, biological effects, radiation protection, dose–effect curves and medical uses.'),
-        simulations: ['radioaktiver-zerfall'],
+        simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
       },
       {
         code: 'LF-W.13',

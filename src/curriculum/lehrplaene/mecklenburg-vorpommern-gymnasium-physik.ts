@@ -280,7 +280,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Newtonsche Gesetze, Addition und Zerlegung von Kräften, Reibung und geneigte Ebene.',
             'Newton’s laws, adding and resolving forces, friction and the inclined plane.',
           ),
-          simulations: ['newtonsche-gesetze', 'kraefteaddition', 'schiefe-ebene'],
+          simulations: ['newtonsche-gesetze', 'kraefteaddition', 'schiefe-ebene', 'kleine-schritte'],
         },
         {
           code: '3',
@@ -298,7 +298,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Atomkern und Isotope, Strahlungsarten, radioaktiver Zerfall mit Zerfallsgesetz und Halbwertszeit, Kernspaltung und Kernfusion, Strahlenschutz.',
             'Nucleus and isotopes, types of radiation, radioactive decay with the decay law and half-life, nuclear fission and fusion, radiation protection.',
           ),
-          simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+          simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
         },
       ],
     },

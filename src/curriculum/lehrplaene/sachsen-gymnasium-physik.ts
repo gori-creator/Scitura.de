@@ -221,7 +221,7 @@ const K9: CurriculumUnit[] = [
     code: 'W1',
     title: L('Natürliche Radioaktivität (Wahlbereich)', 'Natural radioactivity (optional)'),
     summary: L('Zählrohr, Durchdringungsvermögen und Reichweite der Strahlung, Nulleffekt und Anwendungen.', 'Geiger counter, penetration and range of radiation, background radiation and applications.'),
-    simulations: ['radioaktiver-zerfall'],
+    simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
   },
   {
     code: 'W2',
@@ -349,6 +349,7 @@ const J11: CurriculumUnit[] = [
     code: 'GK-W2',
     title: L('Messen und Modellieren (Wahlbereich Grundkurs)', 'Measuring and modelling (optional, basic course)'),
     summary: L('Messreihen mit Videoanalyse und Messschnittstellen erfassen und mit Modellen vergleichen.', 'Recording measurements with video analysis and data loggers and comparing them with models.'),
+    simulations: ['kleine-schritte'],
   },
   {
     code: 'GK-W3',
@@ -378,6 +379,7 @@ const J11: CurriculumUnit[] = [
     code: 'LK-4',
     title: L('Modellbildung und Simulation (Leistungskurs)', 'Modelling and simulation (advanced course)'),
     summary: L('Bewegungen numerisch modellieren, Parameter variieren und mit dem Experiment vergleichen.', 'Modelling motion numerically, varying parameters and comparing with experiment.'),
+    simulations: ['kleine-schritte'],
   },
   {
     code: 'LK-5',
@@ -522,7 +524,7 @@ const J12: CurriculumUnit[] = [
     code: 'LK-W1',
     title: L('Eigenschaften der Atomkerne (Wahlbereich Leistungskurs)', 'Properties of atomic nuclei (optional, advanced course)'),
     summary: L('Strahlungsarten, Kernumwandlungen, Zerfallsgesetz und Wechselwirkung mit Materie.', 'Types of radiation, nuclear transformations, the decay law and interaction with matter.'),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: 'LK-W2',
