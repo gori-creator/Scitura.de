@@ -5858,6 +5858,32 @@ Steckbrief: `docs/informatik/steckbriefe/phishing.md`. Ablage `src/assets/sims/p
 | `koffer` | `src/assets/sims/phishing/notfallkoffer.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6 | Notfallkoffer |
 | `pinnwand` | `src/assets/sims/phishing/pinnwand.webp` | 512 × 384 | Nachricht (QR-Aushang), Üben | Pinnwand mit Zettel |
 
+### Prozesse und Scheduling (scheduling)
+
+Steckbrief: `docs/informatik/steckbriefe/scheduling.md`. Ablage `src/assets/sims/scheduling/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 noch nicht geliefert (Runde 128 Nr. 1–9); Titelbild Runde 128 Nr. 10, bis dahin `thumb.svg`. Zeitstrahlen, Zustände, Diagramme und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 128.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laptop` | `src/assets/sims/scheduling/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Zeitstrahl, scheinbar gleichzeitig, Üben | gezeichnet: Laptop |
+| `sanduhr` | `src/assets/sims/scheduling/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Strategien, Zeitscheibe, Irrtum 3, Üben | gezeichnet: Sanduhr |
+| `kochtopf` | `src/assets/sims/scheduling/kochtopf.webp` (aus `aggregatzustaende/kochtopf.webp`) | wie dort | scheinbar gleichzeitig, Irrtum 1 | gezeichnet: Topf mit Dampf |
+| `scanner` | `src/assets/sims/scheduling/kassenscanner.webp` (aus `suchen/kassenscanner.webp`) | wie dort | mehrere Kerne, Irrtum 6 | gezeichnet: Scanner vor einem Karton |
+| `krankenwagen` | `src/assets/sims/scheduling/krankenwagen.webp` (aus `sortieren/krankenwagen.webp`) | wie dort | Strategien, Verhungern, Irrtum 5, Üben | gezeichnet: Krankenwagen |
+| `schaukel` | `src/assets/sims/scheduling/schaukel.webp` (aus `mittelsenkrechte/schaukel.webp`) | wie dort | Zeitscheibe, Irrtum 3, Üben | gezeichnet: Schaukelgerüst |
+| `stoppuhr` | `src/assets/sims/scheduling/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | wie dort | Kennzahlen, Üben | gezeichnet: Stoppuhr |
+| `klemmbrett` | `src/assets/sims/scheduling/klemmbrett.webp` (aus `sortieren/klemmbrett.webp`) | wie dort | Kennzahlen, Irrtum 5 | gezeichnet: Klemmbrett mit Liste |
+| `bon` | `src/assets/sims/scheduling/kassenbon.webp` (aus `pruefziffern/kassenbon.webp`) | wie dort | Kennzahlen, Irrtum 2 | gezeichnet: Kassenbon |
+| `wanduhr` | `src/assets/sims/scheduling/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | wie dort | Irrtum 4 | gezeichnet: Wanduhr |
+| `toaster` | `src/assets/sims/scheduling/toaster.webp` (aus `chemische-reaktion/toaster.webp`) | wie dort | scheinbar gleichzeitig | gezeichnet: Toaster |
+| `kasse` | `src/assets/sims/scheduling/supermarktkasse.webp` | 512 × 384 | Zeitstrahl, Strategien, mehrere Kerne, Irrtum 2, Üben | Kassentisch mit Band und Waren |
+| `einkaufswagen` | `src/assets/sims/scheduling/einkaufswagen.webp` | 512 × 384 | Strategien, Verhungern, Irrtum 2, Üben | gezeichneter voller Einkaufswagen |
+| `herd` | `src/assets/sims/scheduling/herd-toepfe.webp` | 512 × 384 | Zeitscheibe, scheinbar gleichzeitig, Irrtum 1, Üben | Herd mit drei Töpfen |
+| `nummer` | `src/assets/sims/scheduling/wartenummer.webp` | 512 × 384 | Zeitstrahl, Kennzahlen, Irrtum 4, Üben | gezeichneter Nummernspender |
+| `drucker` | `src/assets/sims/scheduling/drucker.webp` | 512 × 384 | mehrere Kerne, Irrtum 6, Üben | Drucker mit Blatt |
+| `eieruhr` | `src/assets/sims/scheduling/eieruhr.webp` | 512 × 384 | Zeitscheibe, Irrtum 3, Üben | gezeichnete Küchenuhr |
+| `wartezimmer` | `src/assets/sims/scheduling/wartezimmer.webp` | 512 × 384 | Verhungern, Irrtum 4 und 5, Üben | drei Stühle |
+| `prozessor` | `src/assets/sims/scheduling/prozessor.webp` | 512 × 384 | Zeitstrahl, mehrere Kerne, Irrtum 1 | Chip mit Anschlüssen |
+| `tabletts` | `src/assets/sims/scheduling/tablettstapel.webp` | 512 × 384 | Irrtum 6 | Stapel Tabletts |
 ### Spielbäume: NIM und Tic-Tac-Toe (spielbaum)
 
 Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/spielbaum/`. Übernommene Fotos haben ihre Prompts beim Ursprung; die übrigen sind noch nicht geliefert (Runde 127 Nr. 1–8), Titelbild Runde 127 Nr. 9, bis dahin `thumb.svg`. Hölzer, Bretter, Bäume und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 127.

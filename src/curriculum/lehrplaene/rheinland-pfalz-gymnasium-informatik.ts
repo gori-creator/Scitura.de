@@ -188,7 +188,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF2",
           title: L("Leistungsfach: Aufbau und Funktionsweise eines Rechners", "Advanced course: structure and operation of a computer"),
           summary: L("Assembler und Maschinensprache, Übersetzung und Interpretation, Komponenten eines Rechners, Befehlszyklus, Steuerwerk, Bewertung des Rechnerkonzepts, grundlegende Funktionen eines Betriebssystems.", "Assembler and machine language, translation and interpretation, components of a computer, instruction cycle, control unit, assessing the computer concept, basic operating system functions."),
-          simulations: ["von-neumann-rechner"],
+          simulations: ["von-neumann-rechner", "scheduling"],
         },
         {
           code: "LF3",
