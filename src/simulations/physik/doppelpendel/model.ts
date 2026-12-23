@@ -91,6 +91,25 @@ export function step(s: State, P: Pendulum, h: number, gamma = 0, method: Method
   ];
 }
 
+/**
+ * Unterteilung eines Schritts: Bei sehr ungleichen Massen oder Längen und schneller Bewegung ist
+ * der feste Schritt zu grob (Energiefehler bis über 50 %). Die Zahl der Teilschritte hängt nur
+ * vom Zustand ab, die Rechnung bleibt also wiederholbar. Bei gleichen Massen und Längen bleibt
+ * es im üblichen Bereich bei einem Schritt.
+ */
+export function substeps(s: State, P: Pendulum, h: number, limit: number): number {
+  const uneven = Math.sqrt((P.m1 + P.m2) / P.m1) * Math.sqrt(Math.max(P.l1 / P.l2, P.l2 / P.l1));
+  return Math.min(64, Math.max(1, Math.ceil((h * (Math.abs(s[2]) + Math.abs(s[3])) * uneven) / limit)));
+}
+
+/** RK4-Schritt der Länge h, bei Bedarf in gleiche Teile zerlegt. */
+export function fineStep(s: State, P: Pendulum, h: number, gamma = 0, limit = 0.1): State {
+  const k = substeps(s, P, h, limit);
+  let out = s;
+  for (let i = 0; i < k; i++) out = step(out, P, h / k, gamma);
+  return out;
+}
+
 /* ---------------- Energie und Lage ---------------- */
 
 export function kineticEnergy(s: State, P: Pendulum): number {
@@ -181,7 +200,8 @@ export class Orbit {
     while (this.data.length < need && used < budget) {
       let [low, up] = this.flips[this.flips.length - 1]!;
       for (let i = 0; i < this.every; i++) {
-        const next = step(this.head, this.pendulum, this.h, this.gamma, this.method);
+        // Die absichtlich groben Verfahren (Euler, großer Schritt) werden nicht verfeinert
+        const next = this.method === 'rk4' && this.h <= H ? fineStep(this.head, this.pendulum, this.h, this.gamma) : step(this.head, this.pendulum, this.h, this.gamma, this.method);
         low += Math.abs(turns(next[1]) - turns(this.head[1]));
         up += Math.abs(turns(next[0]) - turns(this.head[0]));
         this.head = next;
@@ -445,7 +465,7 @@ export function flipTime(P: Pendulum, a1Deg: number, a2Deg: number, tMax = MAP_T
   if (energy(s, P) < Math.min(flipEnergyLower(P), flipEnergyUpper(P)) - 1e-9) return null;
   const n = Math.round(tMax / h);
   for (let i = 1; i <= n; i++) {
-    s = step(s, P, h);
+    s = fineStep(s, P, h, 0, 0.5);
     if (Math.abs(s[0]) > Math.PI || Math.abs(s[1]) > Math.PI) return i * h;
   }
   return null;

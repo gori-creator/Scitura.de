@@ -16,7 +16,7 @@ $$
 l_1\cos\Delta\,\ddot\theta_1 + l_2\,\ddot\theta_2 = l_1\sin\Delta\,\dot\theta_1^2 - g\sin\theta_2, \qquad \Delta = \theta_1-\theta_2
 $$
 
-Eine Formel für die Lösung gibt es im Allgemeinen nicht. Der Rechner löst die Gleichungen deshalb Schritt für Schritt (Runge-Kutta-Verfahren 4. Ordnung, Schrittweite $0{,}002\ \text{s}$). Die Schrittweite ist fest, damit ein geteilter Link dasselbe Bild liefert. [Weit ausgelenkt](?mode=pendel&a1=120&a2=120&t=8)
+Eine Formel für die Lösung gibt es im Allgemeinen nicht. Der Rechner löst die Gleichungen deshalb Schritt für Schritt (Runge-Kutta-Verfahren 4. Ordnung, Schrittweite $0{,}002\ \text{s}$). Die Schrittweite ist fest, damit ein geteilter Link dasselbe Bild liefert. Nur bei sehr ungleichen Massen oder Längen und schneller Bewegung wird ein Schritt nach einer festen Regel unterteilt, sonst ginge dort Energie verloren oder entstünde neu. [Weit ausgelenkt](?mode=pendel&a1=120&a2=120&t=8)
 
 ## Kleine Ausschläge: zwei Eigenschwingungen
 
