@@ -101,7 +101,7 @@ export function drawBoard(v: View, r: Rect, f: Frame | null, e: Env, t: number, 
     y += 17;
   };
   row(v.tr('bLight'), String(e.light[t]!));
-  row(v.tr('bTemp'), `${e.temp[t]!} °C`);
+  row(v.tr('bTempShort'), `${e.temp[t]!} °C`);
   row(v.tr('bMotor'), hidden ? '?' : v.tr('pct', { n: f?.motor ?? 0 }));
   const free = r.y + r.h - 10 - y;
   const vars = hidden ? [] : (f?.vars ?? []);
