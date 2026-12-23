@@ -69,21 +69,90 @@ export const informatik: Subject = {
         ]),
         topic('zeichencodierung', L('Zeichencodierung', 'Character encoding'), [
           // Nr. 41 in docs/INFORMATIK-PLAN.md
-          planned('zeichencodierung', L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'), [5, 11]),
+          {
+            id: 'zeichencodierung',
+            status: 'ready',
+            slug: L('zeichencodierung', 'character-encoding'),
+            title: L('Texte als Bits: ASCII und Unicode', 'Text as bits: ASCII and Unicode'),
+            summary: L(
+              'Tippe einen Text, sieh seine Codes und Bits und schalte sie um. Finde heraus, wie viele Byte ein Umlaut oder ein Emoji braucht und wie Zeichensalat entsteht. Übersetze Wörter selbst in Bits und zurück.',
+              'Type a text, see its codes and bits and toggle them. Find out how many bytes an umlaut or an emoji needs and how text gets garbled. Translate words into bits and back yourself.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Zeichencodierung', 'Zeichenkodierung', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'Codepunkt', 'Bit', 'Byte', 'Binärcode', 'Umlaut', 'Emoji', 'Zeichensalat', 'Codieren', 'Decodieren', 'ASCII-Tabelle'],
+              ['character encoding', 'ASCII', 'Unicode', 'UTF-8', 'UTF-16', 'Latin-1', 'code point', 'bit', 'byte', 'binary code', 'umlaut', 'emoji', 'mojibake', 'garbled text', 'encoding', 'decoding', 'ASCII table'],
+            ),
+          },
         ]),
         topic('datenmengen', L('Datenmengen', 'Amounts of data'), [
           // Nr. 42 in docs/INFORMATIK-PLAN.md
-          planned('datenmengen', L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'), [5, 9]),
+          {
+            id: 'datenmengen',
+            status: 'ready',
+            slug: L('datenmengen', 'amounts-of-data'),
+            title: L('Bit, Byte und Datenmengen', 'Bits, bytes and amounts of data'),
+            summary: L(
+              'Berechne, wie viel Speicher Text, Bild, Ton und Video brauchen. Rechne zwischen kB, MB und GB um, ordne Dateien nach ihrer Größe und schätze, wie lange eine Übertragung dauert. Fülle einen Speicher, bis nichts mehr passt.',
+              'Work out how much storage text, pictures, sound and video need. Convert between kB, MB and GB, put files in order of size and estimate how long a transfer takes. Fill a storage device until nothing more fits.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Datenmenge', 'Speicherbedarf', 'Bit', 'Byte', 'Kilobyte', 'Megabyte', 'Gigabyte', 'Terabyte', 'KiB', 'MiB', 'GiB', 'Kibibyte', 'Bitrate', 'Mbit/s', 'Übertragungsdauer', 'Download', 'Speicherplatz', 'Dateigröße', 'Komprimierung', 'Einheiten umrechnen'],
+              ['amount of data', 'storage', 'bit', 'byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'KiB', 'MiB', 'GiB', 'kibibyte', 'bit rate', 'Mbit/s', 'transfer time', 'download', 'file size', 'compression', 'converting units'],
+            ),
+          },
         ]),
         topic('codes-pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [
           // Nr. 43 in docs/INFORMATIK-PLAN.md
-          planned('pruefziffern', L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'), [5, 11]),
+          {
+            id: 'pruefziffern',
+            status: 'ready',
+            slug: L('pruefziffern', 'check-digits'),
+            title: L('Strichcode, QR-Code und Prüfziffern', 'Barcodes, QR codes and check digits'),
+            summary: L(
+              'Berechne die letzte Ziffer unter einem Strichcode und finde heraus, welche Tippfehler sie bemerkt und welche nicht. Lies Ziffern aus den Strichen und setze Flecken auf einen QR-Code, bis er nicht mehr lesbar ist.',
+              'Work out the last digit under a barcode and find out which typing errors it notices and which it does not. Read digits from the bars and put stains on a QR code until it can no longer be read.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Prüfziffer', 'Strichcode', 'Barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR-Code', 'Zahlendreher', 'Tippfehler', 'Fehlererkennung', 'Fehlerkorrektur', 'Prüfsumme', 'Modulo', 'Kasse', 'Scanner'],
+              ['check digit', 'barcode', 'EAN', 'EAN-13', 'GTIN', 'ISBN', 'ISBN-10', 'ISBN-13', 'QR code', 'transposition', 'typing error', 'error detection', 'error correction', 'checksum', 'modulo', 'till', 'scanner'],
+            ),
+          },
         ]),
         topic('kompression', L('Kompression', 'Compression'), [
-          // Nr. 45 in docs/INFORMATIK-PLAN.md
-          planned('lauflaengencodierung', L('Kompression mit Lauflängen', 'Compression with run-length encoding'), [5, 10]),
+          {
+            id: 'lauflaengencodierung',
+            status: 'ready',
+            slug: L('kompression-mit-lauflaengen', 'run-length-encoding'),
+            title: L('Kompression mit Lauflängen', 'Compression with run-length encoding'),
+            summary: L(
+              'Male ein kleines Bild und packe es Lauf für Lauf. Finde heraus, welche Bilder dabei schrumpfen und welche sogar wachsen, und verringere die Farben eines Fotos, bis sich das Packen lohnt.',
+              'Paint a small picture and pack it run by run. Find out which pictures shrink and which even grow, and reduce the colours of a photo until packing pays off.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Lauflängencodierung', 'Lauflängenkodierung', 'Kompression', 'Komprimierung', 'Datenkompression', 'Kompressionsrate', 'verlustfrei', 'verlustbehaftet', 'packen', 'entpacken', 'Farbtiefe', 'Pixel', 'Fax', 'RLE'],
+              ['run-length encoding', 'compression', 'data compression', 'compression ratio', 'lossless', 'lossy', 'pack', 'unpack', 'colour depth', 'pixel', 'fax', 'RLE'],
+            ),
+          },
           // Nr. 46 in docs/INFORMATIK-PLAN.md
-          planned('huffman', L('Huffman-Codierung', 'Huffman coding'), [9, 13]),
+          {
+            id: 'huffman',
+            status: 'ready',
+            slug: L('huffman-codierung', 'huffman-coding'),
+            title: L('Huffman-Codierung', 'Huffman coding'),
+            summary: L(
+              'Zähle die Zeichen eines Textes und baue daraus Schritt für Schritt einen Codebaum. Lies die Bits ohne Trennzeichen zurück, vergleiche mit einer festen Codelänge und sieh bei LZW zu, wie ein Wörterbuch mitwächst.',
+              'Count the characters of a text and build a code tree from them step by step. Read the bits back without separators, compare with a fixed code length and watch a dictionary grow with LZW.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Huffman', 'Huffman-Baum', 'Codebaum', 'präfixfrei', 'Präfixcode', 'Fano-Bedingung', 'variable Codelänge', 'mittlere Codelänge', 'Entropie', 'Kompression', 'verlustfrei', 'LZW', 'Wörterbuch', 'Greedy'],
+              ['Huffman', 'Huffman tree', 'code tree', 'prefix-free', 'prefix code', 'variable-length code', 'average code length', 'entropy', 'compression', 'lossless', 'LZW', 'dictionary', 'greedy'],
+            ),
+          },
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
@@ -113,7 +182,21 @@ export const informatik: Subject = {
         ]),
         topic('fehlererkennung', L('Fehlererkennung', 'Error detection'), [
           // Nr. 44 in docs/INFORMATIK-PLAN.md
-          planned('paritaet-hamming', L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'), [7, 13]),
+          {
+            id: 'paritaet-hamming',
+            status: 'ready',
+            slug: L('fehler-erkennen-und-korrigieren', 'detecting-and-correcting-errors'),
+            title: L('Fehler erkennen und korrigieren', 'Detecting and correcting errors'),
+            summary: L(
+              'Kippe Bits auf dem Weg zum Empfänger und finde heraus, ob er es bemerkt. Suche mit Prüfzeilen und Prüfspalten das falsche Bit in einem Bild und lass den Hamming-Code die Fehlerstelle ausrechnen.',
+              'Flip bits on their way to the receiver and find out whether it notices. Use check rows and check columns to find the wrong bit in a picture and let the Hamming code work out where the error is.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Paritätsbit', 'Parität', 'Kreuzparität', 'Blockparität', 'Prüfbit', 'Prüfsumme', 'Hamming-Code', 'Hamming-Abstand', 'Fehlererkennung', 'Fehlerkorrektur', 'Übertragungsfehler', 'Redundanz', 'Bitfehler', 'Kanal', 'Rauschen'],
+              ['parity bit', 'parity', 'two-dimensional parity', 'check bit', 'checksum', 'Hamming code', 'Hamming distance', 'error detection', 'error correction', 'transmission error', 'redundancy', 'bit error', 'channel', 'noise'],
+            ),
+          },
         ]),
         topic('digitalisierung', L('Analog und digital', 'Analog and digital'), [
           // Nr. 48 in docs/INFORMATIK-PLAN.md
@@ -975,7 +1058,39 @@ export const informatik: Subject = {
         ]),
         topic('vigenere', L('Polyalphabetische Verfahren', 'Polyalphabetic ciphers'), [
           // Nr. 60 in docs/INFORMATIK-PLAN.md
-          planned('vigenere', L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'), [8, 13]),
+          {
+            id: 'vigenere',
+            status: 'ready',
+            slug: L('vigenere-verschluesselung', 'vigenere-cipher'),
+            title: L('Vigenère und Kasiski-Test', 'Vigenère and the Kasiski test'),
+            summary: L(
+              'Mit Schlüsselwort und Vigenère-Quadrat verschlüsseln, die Häufigkeiten mit Caesar vergleichen und den Schlüssel mit Kasiski-Test und Spaltenanalyse finden. Mit Aufgaben.',
+              'Encrypt with a keyword and the Vigenère square, compare letter frequencies with Caesar and find the key with the Kasiski test and column analysis. With tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['Vigenère', 'Vigenere', 'Schlüsselwort', 'polyalphabetisch', 'Kasiski', 'Kryptoanalyse', 'Friedman', 'Koinzidenzindex', 'Alberti', 'Verschlüsselung', 'Kryptologie'],
+              ['Vigenère', 'Vigenere', 'keyword', 'polyalphabetic', 'Kasiski', 'cryptanalysis', 'Friedman', 'index of coincidence', 'Alberti', 'encryption', 'cryptology'],
+            ),
+          },
+        ]),
+        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
+          // Nr. 61 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'one-time-pad',
+            status: 'ready',
+            slug: L('xor-one-time-pad', 'xor-one-time-pad'),
+            title: L('XOR und One-Time-Pad', 'XOR and the one-time pad'),
+            summary: L(
+              'Bits mit XOR verknüpfen, Nachrichten mit Zufallsschlüssel verschlüsseln, prüfen, warum das sicher ist, und sehen, was ein doppelt benutzter Schlüssel verrät. Mit Bildern und Aufgaben.',
+              'Combine bits with XOR, encrypt messages with a random key, check why this is secure and see what a key used twice gives away. With pictures and tasks.',
+            ),
+            grades: [8, 13],
+            keywords: L(
+              ['XOR', 'exklusives Oder', 'Antivalenz', 'One-Time-Pad', 'Einmalschlüssel', 'Zufallsschlüssel', 'Verschlüsselung', 'perfekte Sicherheit', 'Schlüssel wiederverwenden', 'Crib', 'Bitmaske', 'Kryptologie', 'ASCII', 'Geheimtext'],
+              ['XOR', 'exclusive or', 'one-time pad', 'random key', 'encryption', 'perfect secrecy', 'key reuse', 'crib dragging', 'bit mask', 'cryptology', 'ASCII', 'ciphertext'],
+            ),
+          },
         ]),
         topic('asymmetrisch', L('Asymmetrische Verschlüsselung', 'Asymmetric encryption'), [
           // Nr. 10 in docs/INFORMATIK-PLAN.md
@@ -999,17 +1114,27 @@ export const informatik: Subject = {
           // Nr. 64 in docs/INFORMATIK-PLAN.md
           planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
         ]),
-        topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
-          // Nr. 61 in docs/INFORMATIK-PLAN.md
-          planned('one-time-pad', L('XOR und One-Time-Pad', 'XOR and the one-time pad'), [10, 13]),
-        ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
           planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
           // Nr. 62 in docs/INFORMATIK-PLAN.md
-          planned('diffie-hellman', L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'), [11, 13]),
+          {
+            id: 'diffie-hellman',
+            status: 'ready',
+            slug: L('diffie-hellman', 'diffie-hellman'),
+            title: L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'),
+            summary: L(
+              'Alice und Bob vereinbaren über eine abgehörte Leitung einen Schlüssel: erst mit Farben, dann mit Resten. Außerdem zeigt die Simulation den Angriff durch Ausprobieren und den Mann in der Mitte. Mit Aufgaben.',
+              'Alice and Bob agree on a key over a bugged line: first with paint, then with remainders. The simulation also shows the attack by trying out and the man in the middle. With tasks.',
+            ),
+            grades: [11, 13],
+            keywords: L(
+              ['Diffie-Hellman', 'Schlüsseltausch', 'Schlüsselaustausch', 'diskreter Logarithmus', 'Erzeuger', 'Primzahl', 'modulo', 'Mann in der Mitte', 'Man-in-the-Middle', 'Kryptologie', 'Alice und Bob', 'schnelles Potenzieren'],
+              ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
+            ),
+          },
           // Nr. 63 in docs/INFORMATIK-PLAN.md
           {
             id: 'rsa',

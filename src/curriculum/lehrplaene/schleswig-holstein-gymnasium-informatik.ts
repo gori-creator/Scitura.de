@@ -30,7 +30,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen"],
+          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung", "huffman"],
         },
         {
           code: "D3",
@@ -101,7 +101,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK1",
           title: L("Betriebs- und Kommunikationssysteme: Speicher und Rechner", "Operating and communication systems: memory and computers"),
           summary: L("Binäre Repräsentation von Wahrheitswerten, Zahlen, Zeichen und Farbwerten, Ganz- und Fließkommazahlen, Hardwarekomponenten, Von-Neumann-Modell mit Steuer-, Rechen- und Speicherwerk und Fetch-Zyklus, Assemblerprogramme, Schaltnetze aus Gattern, Halb- und Volladdierer.", "Binary representation of truth values, numbers, characters and colour values, integers and floating-point numbers, hardware components, von Neumann model with control unit, ALU and memory and fetch cycle, assembler programs, circuits from gates, half and full adders."),
-          simulations: ["binaerzahlen", "binaer-rechnen", "pixelgrafik", "logikgatter", "addierer", "von-neumann-rechner"],
+          simulations: ["binaerzahlen", "binaer-rechnen", "pixelgrafik", "logikgatter", "addierer", "von-neumann-rechner", "zeichencodierung"],
         },
         {
           code: "BK2",
