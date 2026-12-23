@@ -30,7 +30,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D2",
           title: L("Daten und Informationen: Speicherung und Repräsentation", "Data and information: storage and representation"),
           summary: L("Dateien und Verzeichnisse, Sicherheitskopien und Versionierung, Änderungs- und Löschanomalien, Bit und Byte, Binärsystem, Rechnen mit Binärzahlen, Festkommazahlen, Kompression (verlustfrei, verlustbehaftet) und Archivierungsformate.", "Files and directories, backups and versioning, update and deletion anomalies, bit and byte, binary system, binary arithmetic, fixed-point numbers, compression (lossless, lossy) and archive formats."),
-          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen"],
+          simulations: ["binaerzahlen", "normalisierung", "binaer-rechnen", "datenmengen", "lauflaengencodierung"],
         },
         {
           code: "D3",

@@ -72,7 +72,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.1",
           title: L("Spiele entwickeln und multimedial dokumentieren (ca. 10 Std.)", "Developing games and documenting them with multimedia (approx. 10 h)"),
           summary: L("Interaktives Spiel in einer blockbasierten Umgebung, geschachtelte Strukturen und zusammengesetzte Bedingungen, Datentypen, Grafiken, Dokumentation, Prinzip der Komprimierung (z. B. Lauflängencodierung).", "Interactive game in a block-based environment, nested structures and compound conditions, data types, graphics, documentation, principle of compression (e.g. run-length coding)."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "lauflaengencodierung"],
         },
         {
           code: "7.2",

@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 60 · Informatik: Bilder für `lauflaengencodierung` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–59 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r60-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Pixelbilder, Läufe und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen, wo gleiche Nachbarn im Alltag vorkommen und wo gepackt wird. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/lauflaengencodierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `faxgeraet.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 2 | `strickzeug.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 3 | `zebra.webp` | 384 × 384 | transparent | lauflaengencodierung | hoch | offen |
+| 4 | `schachbrett.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+| 5 | `koffer.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+| 6 | `ringelsocken.webp` | 384 × 384 | transparent | lauflaengencodierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Text packen; Üben | 230 × 120 / ca. 330 × 120 | gezeichnetes Faxgerät | Faxgeräte senden Zeilen aus Schwarz und Weiß als Lauflängen, das bekannteste Beispiel. |
+| 2 | Text packen; Üben | 230 × 120 / ca. 330 × 120 | gezeichnete Wolle mit Nadeln | Strickanleitungen zählen gleiche Maschen: 5 rechts, 3 links. Das sind Lauflängen. |
+| 3 | Bilder vergleichen; Üben | 300 × 90 / – | gezeichnete Streifen | Senkrechte Streifen wechseln in jeder Zeile oft die Farbe: ungünstig für Lauflängen. |
+| 4 | Bilder vergleichen; Üben | 300 × 90 / – | gezeichnetes Schachbrett | Der ungünstigste Fall: Kein Nachbar ist gleich. |
+| 5 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Koffer | Packen und wieder auspacken, ohne dass etwas verloren geht. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Ringelsocke | Ringel sind waagerechte Streifen: wenige lange Läufe. |
+
+### Prompts
+
+1. > A plain light grey office fax machine with a telephone handset on its left side and a blank white sheet coming out of the top, no logo, no writing, seen at a slight angle
+2. > A half finished knitted piece with broad horizontal purple and orange stripes on two wooden knitting needles, with one ball of purple wool beside it
+3. > A whole standing zebra in side view, crisp black and white stripes, calm pose
+4. > An empty wooden chess board with clearly contrasting light and dark squares, no pieces, seen from above at a slight angle
+5. > An open brown leather suitcase packed neatly with folded colourful clothes, seen at a slight angle from above
+6. > A pair of knitted socks with broad horizontal purple and orange rings, lying side by side, seen from above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `lauflaengencodierung` | a neatly folded stack of striped towels and blankets in purple, orange and white next to a half packed open suitcase on a wooden table, soft light from the left, no people, no writing | offen |
+
 ## Runde 59 · Informatik: Bilder für `paritaet-hamming` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–58 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r59-<lauf>`.

@@ -122,8 +122,21 @@ export const informatik: Subject = {
           },
         ]),
         topic('kompression', L('Kompression', 'Compression'), [
-          // Nr. 45 in docs/INFORMATIK-PLAN.md
-          planned('lauflaengencodierung', L('Kompression mit Lauflängen', 'Compression with run-length encoding'), [5, 10]),
+          {
+            id: 'lauflaengencodierung',
+            status: 'ready',
+            slug: L('kompression-mit-lauflaengen', 'run-length-encoding'),
+            title: L('Kompression mit Lauflängen', 'Compression with run-length encoding'),
+            summary: L(
+              'Male ein kleines Bild und packe es Lauf für Lauf. Finde heraus, welche Bilder dabei schrumpfen und welche sogar wachsen, und verringere die Farben eines Fotos, bis sich das Packen lohnt.',
+              'Paint a small picture and pack it run by run. Find out which pictures shrink and which even grow, and reduce the colours of a photo until packing pays off.',
+            ),
+            grades: [5, 13],
+            keywords: L(
+              ['Lauflängencodierung', 'Lauflängenkodierung', 'Kompression', 'Komprimierung', 'Datenkompression', 'Kompressionsrate', 'verlustfrei', 'verlustbehaftet', 'packen', 'entpacken', 'Farbtiefe', 'Pixel', 'Fax', 'RLE'],
+              ['run-length encoding', 'compression', 'data compression', 'compression ratio', 'lossless', 'lossy', 'pack', 'unpack', 'colour depth', 'pixel', 'fax', 'RLE'],
+            ),
+          },
           // Nr. 46 in docs/INFORMATIK-PLAN.md
           planned('huffman', L('Huffman-Codierung', 'Huffman coding'), [9, 13]),
         ]),

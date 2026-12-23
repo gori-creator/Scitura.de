@@ -37,7 +37,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.3",
           title: L("Bilder und Grafiken gestalten", "Creating images and graphics"),
           summary: L("Rastergrafik aus Pixeln, Graustufen und RGB, Binärsystem, Größeneinheiten, verlustfreie und verlustbehaftete Kompression, Bild in Bitfolge überführen.", "Raster graphics made of pixels, grey scale and RGB, binary system, size units, lossless and lossy compression, turning an image into a bit sequence."),
-          simulations: ["binaerzahlen", "pixelgrafik", "datenmengen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "datenmengen", "lauflaengencodierung"],
         },
         {
           code: "2.1.4",
@@ -75,7 +75,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.1",
           title: L("Information und Informatiksysteme (7/8)", "Information and computer systems (7/8)"),
           summary: L("Nachrichten interpretieren, Digitalisierung analoger Größen, Modell der Nachrichtenübertragung (Sender, Codierung, Medium, Decodierung, Empfänger), E-Mail und WWW als Client-Server-Modell, Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Eigenschaften von Algorithmen, Verschlüsselung (Schlüssel, Klartext, Geheimtext) und historische Kryptologie.", "Interpreting messages, digitising analogue quantities, message transmission model (sender, coding, medium, decoding, receiver), e-mail and WWW as a client-server model, search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, properties of algorithms, encryption (key, plaintext, ciphertext) and historical cryptology."),
-          simulations: ["caesar", "internet-weg", "objekte-klassen"],
+          simulations: ["caesar", "internet-weg", "objekte-klassen", "lauflaengencodierung"],
         },
         {
           code: "W7.2",
@@ -111,7 +111,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.1",
           title: L("Information und Informatiksysteme", "Information and computer systems"),
           summary: L("Nachrichtenmodell (Sender, Codierung, Medium, Decodierung, Empfänger), Digitalisierung analoger Größen, E-Mail und WWW als Modell (Client und Server), Suchmaschinen, verlustfreie und verlustbehaftete Kompression, Grafiken objektorientiert (Klasse, Objekt, Attribut), Webdokumente, Algorithmus und Verschlüsselungsverfahren (Schlüssel, Klartext, Geheimtext), historische Kryptologie.", "Message model (sender, coding, medium, decoding, receiver), digitising analogue quantities, e-mail and WWW as a model (client and server), search engines, lossless and lossy compression, graphics in an object-oriented way (class, object, attribute), web documents, algorithm and encryption method (key, plaintext, ciphertext), historical cryptology."),
-          simulations: ["caesar", "internet-weg"],
+          simulations: ["caesar", "internet-weg", "lauflaengencodierung"],
         },
         {
           code: "W2.2",
@@ -160,7 +160,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "E3.1",
           title: L("Einführungsphase: Information und Informatiksysteme", "Introductory phase: information and computer systems"),
           summary: L("Wiederholung und Systematisierung des Lernbereichs aus Klassenstufe 9/10 (Nachrichtenmodell, Digitalisierung, E-Mail und WWW, Suchmaschinen, Kompression, Kryptologie) für Schüler mit Realschulabschluss.", "Revision and systematisation of the learning area from grades 9/10 (message model, digitisation, e-mail and WWW, search engines, compression, cryptology) for students with a lower-secondary leaving certificate."),
-          simulations: ["caesar", "internet-weg"],
+          simulations: ["caesar", "internet-weg", "lauflaengencodierung"],
         },
         {
           code: "E3.2",
@@ -196,7 +196,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.4",
           title: L("Angewandte Informatik", "Applied computer science"),
           summary: L("Projektarbeit, Client-Server-Modell, Schichtenmodell, IP-Adresse, Namensauflösung mit DNS, Routing von Datenpaketen, Datenkompression, symmetrische Verschlüsselung (erhöhtes Niveau: auch asymmetrisch), Sicherheit von Verfahren und Angriffe, Datenschutz, Datensicherheit und Urheberrecht, soziale Netzwerke.", "Project work, client-server model, layer model, IP address, name resolution with DNS, routing of data packets, data compression, symmetric encryption (higher level: also asymmetric), security of methods and attacks, data protection, data security and copyright, social networks."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "lauflaengencodierung"],
         },
       ],
     },

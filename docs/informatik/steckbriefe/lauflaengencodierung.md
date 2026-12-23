@@ -1,6 +1,6 @@
 # Kompression mit Lauflängen (lauflaengencodierung) – normal
 
-Klassenstufen: 5–10 · Länder: BW 9.1, B9.1; HB 2.1; HH W7; MV 7.1; NI S2.2, 12–13 LF2.3; SH D2; SN 10.W; TH 2.1.3, W7.1, W2.1, E3.1, Q4.4 (aus `docs/INFORMATIK-PLAN.md`) · Baut auf `pixelgrafik` und `datenmengen` auf.
+Klassenstufen: 5–13 (im Plan 5–10; Niedersachsen und Thüringen nennen Kompression auch in der Oberstufe) · Länder: BW 9.1, B9.1; HB 2.1; HH W7; MV 7.1; NI S2.2, 12–13 LF2.3; SH D2; SN 10.W; TH 2.1.3, W7.1, W2.1, E3.1, Q4.4 (aus `docs/INFORMATIK-PLAN.md`) · Baut auf `pixelgrafik` und `datenmengen` auf.
 
 ## Lernziele
 
@@ -49,7 +49,7 @@ Klassenstufen: 5–10 · Länder: BW 9.1, B9.1; HB 2.1; HH W7; MV 7.1; NI S2.2, 
 
 ## Bilder
 
-Runde 60 in `docs/BILDER-WUNSCHLISTE.md`.
+9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 60 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

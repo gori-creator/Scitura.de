@@ -5460,6 +5460,28 @@ Steckbrief: `docs/informatik/steckbriefe/paritaet-hamming.md`. Ablage `src/asset
 | `seekabel` | `src/assets/sims/paritaet-hamming/seekabel.webp` | 384 × 384 | Üben | gezeichneter Kabelquerschnitt |
 | `mast` | `src/assets/sims/paritaet-hamming/funkmast.webp` | 384 × 384 | Üben | gezeichneter Funkmast |
 
+### Kompression mit Lauflängen (lauflaengencodierung)
+
+Steckbrief: `docs/informatik/steckbriefe/lauflaengencodierung.md`. Ablage `src/assets/sims/lauflaengencodierung/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 60 Nr. 1–6); Titelbild Runde 60 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 60.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `perlen` | `src/assets/sims/lauflaengencodierung/perlen.webp` (aus `zeichencodierung/perlen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kreuzstich` | `src/assets/sims/lauflaengencodierung/kreuzstich.webp` (aus `pixelgrafik/kreuzstich.webp`) | 384 × 384 | Bild packen; Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/lauflaengencodierung/kamera.webp` (aus `pixelgrafik/kamera.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `leuchtturm` | `src/assets/sims/lauflaengencodierung/leuchtturm.webp` (aus `pixelgrafik/leuchtturm.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `papagei` | `src/assets/sims/lauflaengencodierung/papagei.webp` (aus `pixelgrafik/papagei.webp`) | 384 × 384 | Farben verringern; Üben | gezeichnetes Motiv |
+| `zielflagge` | `src/assets/sims/lauflaengencodierung/zielflagge.webp` (aus `sortieren/zielflagge.webp`) | 384 × 384 | Bilder vergleichen; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/lauflaengencodierung/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/lauflaengencodierung/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/lauflaengencodierung/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `fax` | `src/assets/sims/lauflaengencodierung/faxgeraet.webp` | 384 × 384 | Text packen; Üben | gezeichnetes Faxgerät |
+| `strick` | `src/assets/sims/lauflaengencodierung/strickzeug.webp` | 384 × 384 | Text packen; Üben | gezeichnete Wolle mit Nadeln |
+| `zebra` | `src/assets/sims/lauflaengencodierung/zebra.webp` | 384 × 384 | Bilder vergleichen; Üben | gezeichnete Streifen |
+| `schachbrett` | `src/assets/sims/lauflaengencodierung/schachbrett.webp` | 384 × 384 | Bilder vergleichen; Üben | gezeichnetes Schachbrett |
+| `koffer` | `src/assets/sims/lauflaengencodierung/koffer.webp` | 384 × 384 | Üben | gezeichneter Koffer |
+| `socken` | `src/assets/sims/lauflaengencodierung/ringelsocken.webp` | 384 × 384 | Üben | gezeichnete Ringelsocke |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
