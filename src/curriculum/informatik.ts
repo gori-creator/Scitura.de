@@ -1119,6 +1119,17 @@ export const informatik: Subject = {
           planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
+          // Nr. 63 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'rsa',
+            status: 'ready',
+            slug: L('rsa-kleines-beispiel', 'rsa-small-example'),
+            title: L('RSA am kleinen Beispiel', 'RSA with a small example'),
+            summary: L('Aus zwei Primzahlen ein Schlüsselpaar bauen, verschlüsseln, signieren und als Angreifer n zerlegen.', 'Build a key pair from two primes, encrypt, sign and, as an attacker, factorise n.'),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(['RSA', 'Primzahlen', 'euklidischer Algorithmus', 'modulo', 'digitale Signatur', 'Faktorisieren'], ['RSA', 'primes', 'Euclidean algorithm', 'modular arithmetic', 'digital signature', 'factorisation']),
+          },
           // Nr. 62 in docs/INFORMATIK-PLAN.md
           {
             id: 'diffie-hellman',
@@ -1134,17 +1145,6 @@ export const informatik: Subject = {
               ['Diffie-Hellman', 'Schlüsseltausch', 'Schlüsselaustausch', 'diskreter Logarithmus', 'Erzeuger', 'Primzahl', 'modulo', 'Mann in der Mitte', 'Man-in-the-Middle', 'Kryptologie', 'Alice und Bob', 'schnelles Potenzieren'],
               ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
             ),
-          },
-          // Nr. 63 in docs/INFORMATIK-PLAN.md
-          {
-            id: 'rsa',
-            status: 'ready',
-            slug: L('rsa-kleines-beispiel', 'rsa-small-example'),
-            title: L('RSA am kleinen Beispiel', 'RSA with a small example'),
-            summary: L('Aus zwei Primzahlen ein Schlüsselpaar bauen, verschlüsseln, signieren und als Angreifer n zerlegen.', 'Build a key pair from two primes, encrypt, sign and, as an attacker, factorise n.'),
-            grades: [10, 13],
-            kmk: [],
-            keywords: L(['RSA', 'Primzahlen', 'euklidischer Algorithmus', 'modulo', 'digitale Signatur', 'Faktorisieren'], ['RSA', 'primes', 'Euclidean algorithm', 'modular arithmetic', 'digital signature', 'factorisation']),
           },
         ]),
         topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
