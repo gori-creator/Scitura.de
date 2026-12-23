@@ -59,4 +59,4 @@ Keine Eingabefelder für Daten, keine klickbaren Links, keine echten Marken, Ban
 
 ## Bilder
 
-Runde 121 in `docs/BILDER-WUNSCHLISTE.md`. Vorhandene Fotos (Briefkasten, Briefumschlag, Paket, Handy, Laptop, Server, Siegelstempel, Brief mit Siegel, Schlüsselbund, Lupe, Ausweis, Haustür, Warnlampe, Zahlenschloss) werden wiederverwendet; neu: Angelhaken, externe Festplatte, Tresor, Rauchmelder, Notfallkoffer, Pinnwand mit Zettel.
+Runde 121 in `docs/BILDER-WUNSCHLISTE.md`. Vorhandene Fotos (Briefkasten, Briefumschlag, Paket, Handy, Laptop, Server, Siegelstempel, Schlüsselbund, Lupe, Ausweis, Haustür, Zahlenschloss) werden wiederverwendet; neu: Angelhaken, externe Festplatte, Tresor, Rauchmelder, Notfallkoffer, Pinnwand mit Zettel.

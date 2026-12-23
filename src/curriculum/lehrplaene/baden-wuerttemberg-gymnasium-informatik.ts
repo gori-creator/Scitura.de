@@ -42,7 +42,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "7.4",
           title: L("Informationsgesellschaft und Datensicherheit", "Information society and data security"),
           summary: L("Schutzziele Verfügbarkeit, Vertraulichkeit und Integrität, Cäsar- und monoalphabetische Verschlüsselung samt Angriffen (Brute Force, Häufigkeitsanalyse), Datenschutz, Recht am Bild, Urheberrecht, personenbezogene Daten bei Diensten.", "Protection goals availability, confidentiality and integrity, Caesar and monoalphabetic encryption with attacks (brute force, frequency analysis), data protection, image rights, copyright, personal data in services."),
-          simulations: ["caesar", "haeufigkeitsanalyse"],
+          simulations: ["caesar", "haeufigkeitsanalyse", "phishing"],
         },
       ],
     },
@@ -110,6 +110,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.3",
           title: L("IMP Informatik: Informationsgesellschaft und Datensicherheit", "IMP computer science: information society and data security"),
           summary: L("Ursachen von Datenverlust, Datensicherung mit Vollbackup, inkrementellem und differentiellem Backup, eigene Backupstrategie entwerfen.", "Causes of data loss, backup methods (full, incremental, differential), designing a backup strategy."),
+          simulations: ["phishing"],
         },
         {
           code: "9.M1",
@@ -309,7 +310,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF8",
           title: L("Leistungsfach: Informationsgesellschaft und Datensicherheit", "Advanced course: information society and data security"),
           summary: L("Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen.", "As in the basic course, in addition cryptographic hash functions, digital certificates and trust models, attacks such as SQL injection, DDoS and phishing, protective measures."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "phishing"],
         },
         {
           code: "LF9",

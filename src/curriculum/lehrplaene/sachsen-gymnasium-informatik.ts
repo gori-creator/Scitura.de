@@ -162,7 +162,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK4",
           title: L("Grundkurs LB 4: Informationssicherheit (10 Ustd.)", "Basic course LA 4: information security (10 lessons)"),
           summary: L("Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen.", "Data security, backup and data protection, basic principles of cryptographic methods, key pairs, one-way and trapdoor functions, digital signatures."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "phishing"],
         },
         {
           code: "GK5",
