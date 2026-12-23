@@ -209,7 +209,6 @@ function angleTask(rand: Rand, round: number): Body {
 }
 
 const MOSELEY_Z = [24, 26, 28, 30, 32, 34, 38, 40];
-const PHOTO_EL: Record<number, ImageKey> = { 26: 'eisen', 30: 'lupe', 38: 'lupe' };
 
 function moseleyTask(rand: Rand, round: number): Body {
   const Z = MOSELEY_Z[(round + Math.floor(rand() * 2) * 3) % MOSELEY_Z.length]!;
@@ -227,7 +226,8 @@ function moseleyTask(rand: Rand, round: number): Body {
         ? `(Z − 1)² = E/(13,6 eV·3/4) → Z ≈ ${fx(z, 1, l)}, also Z = ${Z} (${e.de}).`
         : `(Z − 1)² = E/(13.6 eV·3/4) → Z ≈ ${fx(z, 1, l)}, so Z = ${Z} (${e.en}).`,
     ),
-    photos: [photo(PHOTO_EL[Z] ?? 'rfa', 'Probe untersuchen', 'examine the sample'), photo('kupferdraht', 'Metallprobe', 'metal sample'), photo('zaehlgeraet', 'messen', 'measure')],
+    // Keine Fotos von Elementproben: sie würden die Lösung verraten oder in die Irre führen.
+    photos: [photo('rfa', 'Probe untersuchen', 'examine the sample'), photo('lupe', 'genau hinsehen', 'look closely'), photo('zaehlgeraet', 'messen', 'measure')],
   };
 }
 

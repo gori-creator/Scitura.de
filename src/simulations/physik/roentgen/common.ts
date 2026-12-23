@@ -2,7 +2,7 @@
  * Gemeinsame Zeichenhilfen der Ansichten: Text, Absätze, Meldung, Knöpfe und Tabellen.
  * Farben kommen nur aus dem Farbschema (`th`).
  */
-import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext, subText } from '../../../sim-core';
 
 export type Lang = 'de' | 'en';
 export type Theme = SimContext<unknown>['theme'];
@@ -41,6 +41,11 @@ export function text(
   o: { size?: number; color?: string; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {},
 ): void {
   const g = v.g;
+  // Tiefgestelltes („λ_min“) setzt der Kern.
+  if (s.includes('_')) {
+    subText(g, s, x, y, { size: Math.max(12, o.size ?? 13), family: v.th.font, weight: o.weight ?? 400, color: o.color ?? v.th.text, align: o.align ?? 'left', baseline: o.base ?? 'alphabetic' });
+    return;
+  }
   g.save();
   g.font = `${o.weight ?? 400} ${Math.max(12, o.size ?? 13)}px ${v.th.font}`;
   g.fillStyle = o.color ?? v.th.text;
