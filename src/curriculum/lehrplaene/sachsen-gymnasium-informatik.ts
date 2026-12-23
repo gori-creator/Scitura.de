@@ -30,6 +30,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Lernbereich 2: Informatiksysteme (6 Ustd.)", "Learning area 2: computer systems (6 lessons)"),
           summary: L("Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen.", "Hardware components, IPO model with storage, graphs for input and output, operating systems, file types."),
+          simulations: ["dateisystem"],
         },
         {
           code: "7.3",

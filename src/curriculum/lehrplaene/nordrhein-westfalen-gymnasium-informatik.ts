@@ -93,6 +93,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
               code: "IF4.1",
               title: L("Aufbau und Funktionsweise von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Beispiele und Grundkomponenten (vernetzter) Informatiksysteme, EVA-Prinzip, Möglichkeiten der Datenverwaltung, strukturierte Dateiverwaltung.", "Examples and basic components of (networked) computer systems, the IPO principle, options for data management, structured file management."),
+              simulations: ["dateisystem"],
             },
             {
               code: "IF4.2",
@@ -156,7 +157,7 @@ export const nordrheinWestfalenGymnasiumInformatik: StateCurriculum = {
           code: "WP5",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Anwendungsbereiche vernetzter Informatiksysteme, logische Schaltungen mit digitalen Werkzeugen erstellen, simulieren und bewerten, strukturierte Dateiverwaltung.", "Fields of application of networked computer systems, creating, simulating and assessing logic circuits with digital tools, structured file management."),
-          simulations: ["logikgatter", "addierer"],
+          simulations: ["logikgatter", "addierer", "dateisystem"],
         },
         {
           code: "WP6",

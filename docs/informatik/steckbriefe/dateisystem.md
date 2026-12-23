@@ -53,7 +53,7 @@ Klassenstufen: 5–8 · Länder: BY NT6 2.3; BW 7.3, 8.1; BE/BB 3.2; HB Q5; HE T
 
 ## Bilder
 
-Runde 64 in `docs/BILDER-WUNSCHLISTE.md`.
+9 Fotos aus anderen Simulationen übernommen, 8 neue und das Titelbild bestellt: Runde 64 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

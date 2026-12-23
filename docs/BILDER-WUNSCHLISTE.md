@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 64 · Informatik: Bilder für `dateisystem` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–63 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r64-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Ordnerbäume, Pfade und Dateisymbole zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/dateisystem.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `aktenschrank.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 2 | `sammelmappe.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 3 | `wegweiser.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 4 | `wanderkarte.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 5 | `umzugskartons.webp` | 384 × 384 | transparent | dateisystem | hoch | offen |
+| 6 | `filmklappe.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 7 | `koffer.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+| 8 | `festplatte.webp` | 384 × 384 | transparent | dateisystem | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Ordnerbaum; Üben | 290 × 170 / – | gezeichneter Aktenschrank | Schrank, Schublade, Mappe: das Vorbild für ineinander liegende Ordner. |
+| 2 | Ordnerbaum; Üben | 290 × 170 / – | gezeichnete Mappe mit Blättern | Eine Mappe hält Blätter zusammen, ein Ordner Dateien. |
+| 3 | Pfade; Üben | 290 × 170 / – | gezeichneter Wegweiser | Gilt nur an seinem Standort: Bild für den relativen Pfad. |
+| 4 | Selbst gehen; Üben | 290 × 170 / – | gezeichnete Wanderkarte | Der Weg hängt vom Startpunkt ab. |
+| 5 | Verschieben; Üben | 180 × 138 / – | gezeichnete Kartons | Was zusammen in einem Karton umzieht, bleibt zusammen. |
+| 6 | Dateitypen | 330 × 210 / 160 × 240 | gezeichnete Filmklappe | Steht für Videodateien. |
+| 7 | Dateitypen; Üben | 330 × 210 / 160 × 240 | gezeichneter Koffer | Vieles in einem gepackt: Bild für ein Archiv. |
+| 8 | Üben | 270 × 206 / 330 × 170 | gezeichnete Festplatte | Darauf liegen die Dateien. |
+
+### Prompts
+
+1. > A light grey metal filing cabinet with four drawers, the second drawer pulled open so that coloured hanging folders are visible, seen at a slight angle from the front
+2. > A yellow cardboard document folder, half open, with a few blank white sheets of paper sticking out at the top
+3. > A wooden signpost with three blank wooden arrow boards pointing left and right, no writing on the boards
+4. > An unfolded paper hiking map with green areas, a blue river and one red dashed trail, lying slightly angled, no letters or numbers
+5. > A small stack of three brown cardboard moving boxes, the top one open, no printing
+6. > A black and white film clapperboard with an empty black slate, slightly opened, no writing
+7. > A small brown vintage suitcase, closed, with two leather straps, seen from the front
+8. > An opened 3.5 inch hard disk drive seen from above, shiny platter and read arm visible, no label
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `dateisystem` | a light wooden desk with an open filing drawer full of coloured hanging folders on the left and small paper folders laid out on the desk as a branching tree connected by white string on the right, soft light from the left, no people, no writing | offen |
+
 ## Runde 63 · Informatik: Bilder für `abtasten` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–62 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r63-<lauf>`.

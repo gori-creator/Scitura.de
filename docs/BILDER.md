@@ -5774,6 +5774,30 @@ Steckbrief: `docs/informatik/steckbriefe/abtasten.md`. Ablage `src/assets/sims/a
 | `wecker` | `src/assets/sims/abtasten/digitalwecker.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichneter Digitalwecker |
 | `kopfhoerer` | `src/assets/sims/abtasten/kopfhoerer.webp` | 384 × 384 | Zu selten gemessen; Üben | gezeichneter Kopfhörer |
 
+### Ordner, Pfade und Bäume (dateisystem)
+
+Steckbrief: `docs/informatik/steckbriefe/dateisystem.md`. Ablage `src/assets/sims/dateisystem/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 8 noch nicht geliefert (Runde 64 Nr. 1–8); Titelbild Runde 64 Nr. 9, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 64.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `zettel` | `src/assets/sims/dateisystem/zettel.webp` (aus `passwoerter/zettel.webp`) | 384 × 384 | Dateitypen | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/dateisystem/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Dateitypen | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/dateisystem/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 384 × 384 | Dateitypen | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/dateisystem/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Dateitypen; Üben | gezeichnetes Motiv |
+| `schubladen` | `src/assets/sims/dateisystem/schubladen.webp` (aus `er-modell/schubladen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `matroschka` | `src/assets/sims/dateisystem/matroschka.webp` (aus `stapel-schlange/matroschka.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `regal` | `src/assets/sims/dateisystem/buecherregal.webp` (aus `datenmengen/buecherregal.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `speicherkarte` | `src/assets/sims/dateisystem/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `hund` | `src/assets/sims/dateisystem/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 384 × 384 | Verschieben | gezeichnetes Motiv |
+| `schrank` | `src/assets/sims/dateisystem/aktenschrank.webp` | 384 × 384 | Ordnerbaum; Üben | gezeichneter Aktenschrank |
+| `mappe` | `src/assets/sims/dateisystem/sammelmappe.webp` | 384 × 384 | Ordnerbaum; Üben | gezeichnete Mappe mit Blättern |
+| `wegweiser` | `src/assets/sims/dateisystem/wegweiser.webp` | 384 × 384 | Pfade; Üben | gezeichneter Wegweiser |
+| `karte` | `src/assets/sims/dateisystem/wanderkarte.webp` | 384 × 384 | Selbst gehen; Üben | gezeichnete Wanderkarte |
+| `umzug` | `src/assets/sims/dateisystem/umzugskartons.webp` | 384 × 384 | Verschieben; Üben | gezeichnete Kartons |
+| `filmklappe` | `src/assets/sims/dateisystem/filmklappe.webp` | 384 × 384 | Dateitypen | gezeichnete Filmklappe |
+| `koffer` | `src/assets/sims/dateisystem/koffer.webp` | 384 × 384 | Dateitypen; Üben | gezeichneter Koffer |
+| `festplatte` | `src/assets/sims/dateisystem/festplatte.webp` | 384 × 384 | Üben | gezeichnete Festplatte |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

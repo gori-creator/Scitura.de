@@ -170,7 +170,21 @@ export const informatik: Subject = {
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
-          planned('dateisystem', L('Ordner, Pfade und Bäume', 'Folders, paths and trees'), [5, 8]),
+          {
+            id: 'dateisystem',
+            status: 'ready',
+            slug: L('ordner-pfade-baeume', 'folders-paths-trees'),
+            title: L('Ordner, Pfade und Bäume', 'Folders, paths and trees'),
+            summary: L(
+              'Öffne Ordner und finde Dateien im Ordnerbaum. Lies absolute und relative Pfade ab, gehe einen Weg mit .. selbst, verschiebe oder kopiere Ordner und prüfe, ob ein Verweis danach noch stimmt. Erkenne Dateitypen an der Endung und übe mit Aufgaben auf zwei Niveaus.',
+              'Open folders and find files in the folder tree. Read absolute and relative paths, walk a path with .. yourself, move or copy folders and check whether a link still works afterwards. Recognise file types by their ending and practise with tasks on two levels.',
+            ),
+            grades: [5, 11],
+            keywords: L(
+              ['Ordner', 'Datei', 'Verzeichnis', 'Dateisystem', 'Ordnerbaum', 'Pfad', 'absoluter Pfad', 'relativer Pfad', 'Wurzel', 'Dateiendung', 'Dateityp', 'verschieben', 'kopieren', 'Verweis', 'Baum', 'Hierarchie', 'Dateiverwaltung'],
+              ['folder', 'file', 'directory', 'file system', 'folder tree', 'path', 'absolute path', 'relative path', 'root', 'file extension', 'file type', 'move', 'copy', 'link', 'tree', 'hierarchy', 'file management'],
+            ),
+          },
         ]),
         topic('hypertext-html', L('Hypertext und HTML', 'Hypertext and HTML'), [
           // Nr. 53 in docs/INFORMATIK-PLAN.md

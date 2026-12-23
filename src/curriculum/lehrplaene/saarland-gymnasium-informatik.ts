@@ -64,6 +64,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.2",
               title: L("Datenspeicherung", "Data storage"),
               summary: L("Dateimanager, Ordnerstrukturen als Baum mit Pfaden, Speichermedien, Datenverlust und Backup.", "File manager, folder structures as a tree with paths, storage media, data loss and backups."),
+              simulations: ["dateisystem"],
             },
             {
               code: "7.2.3",
