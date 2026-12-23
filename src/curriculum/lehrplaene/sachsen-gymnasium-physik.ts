@@ -461,7 +461,7 @@ const J12: CurriculumUnit[] = [
     code: 'GK-W1',
     title: L('Anwendungen der Physik (Wahlbereich Grundkurs)', 'Applications of physics (optional, basic course)'),
     summary: L('Doppler-Effekt beim Schall, Ultraschall in der Medizin und Röntgenstrahlung.', 'The Doppler effect for sound, ultrasound in medicine and X-rays.'),
-    simulations: ['doppler-effekt'],
+    simulations: ['doppler-effekt', 'roentgen'],
   },
   {
     code: 'GK-W2',
@@ -500,7 +500,7 @@ const J12: CurriculumUnit[] = [
       'Photoeffekt, Photonenimpuls, Elektronenbeugung, Wellenfunktion, Unschärferelation und Delayed-Choice-Experiment.',
       'The photoelectric effect, photon momentum, electron diffraction, the wave function, the uncertainty principle and the delayed-choice experiment.',
     ),
-    simulations: ['photoeffekt', 'elektronenbeugung'],
+    simulations: ['photoeffekt', 'elektronenbeugung', 'mach-zehnder'],
   },
   {
     code: 'LK-5',
@@ -509,7 +509,7 @@ const J12: CurriculumUnit[] = [
       'Atommodelle, Energieniveaus und Spektren, Potentialtopf, Lumineszenz, Laser und Röntgenspektrum.',
       'Atomic models, energy levels and spectra, the potential well, luminescence, lasers and the X-ray spectrum.',
     ),
-    simulations: ['linienspektren', 'potentialtopf'],
+    simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
   },
   {
     code: 'LK-6',
@@ -530,6 +530,7 @@ const J12: CurriculumUnit[] = [
     code: 'LK-W2',
     title: L('Deterministisches Chaos (Wahlbereich Leistungskurs)', 'Deterministic chaos (optional, advanced course)'),
     summary: L('Nichtlineare Systeme, Attraktoren und begrenzte Vorhersagbarkeit.', 'Non-linear systems, attractors and limited predictability.'),
+    simulations: ['doppelpendel'],
   },
 ];
 

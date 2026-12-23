@@ -164,7 +164,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Lineares Kraftgesetz und harmonische Schwingung, schwache Dämpfung, Resonanz bei erzwungenen Schwingungen, elektromagnetischer Schwingkreis im Vergleich.',
       'Linear force law and harmonic oscillation, weak damping, resonance in forced oscillation, the electromagnetic oscillating circuit by comparison.',
     ),
-    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'schwingkreis'],
+    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'schwingkreis', 'doppelpendel'],
   },
   {
     code: '2.2',
@@ -191,7 +191,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Elektron und Photon als Quantenobjekte, stochastische Vorhersagbarkeit, Fotoeffekt und h-Bestimmung, De-Broglie-Beziehung, Unbestimmtheit; eA: Verschränkung.',
       'Electron and photon as quantum objects, stochastic predictability, the photoelectric effect and measuring h, the de Broglie relation, uncertainty; eA: entanglement.',
     ),
-    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung'],
+    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'mach-zehnder'],
   },
   {
     code: '3.2',
@@ -200,7 +200,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Energiestufenmodell, Emission und Absorption von Photonen, Linienspektren, Röntgenspektrum, Orbitale und Nachweiswahrscheinlichkeiten.',
       'The energy level model, emission and absorption of photons, line spectra, the X-ray spectrum, orbitals and detection probabilities.',
     ),
-    simulations: ['linienspektren', 'potentialtopf'],
+    simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
   },
   {
     code: '4.1',

@@ -490,6 +490,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.21',
         title: L('Chaos und Fraktale – Nichtlineare dynamische Systeme', 'Chaos and fractals – non-linear dynamical systems'),
         summary: L('Chaosphänomene, Merkmale chaotischer Systeme und fraktale Strukturen.', 'Chaotic phenomena, features of chaotic systems and fractal structures.'),
+        simulations: ['doppelpendel'],
       },
       {
         code: 'GF-W.22',
@@ -597,7 +598,7 @@ const QP_UNITS: CurriculumUnit[] = [
           'Quantisierte Absorption und Emission, Röntgenspektrum, Energiestufenmodell, Potentialtopf, Orbitalmodell und Ausblick auf Mehrelektronensysteme.',
           'Quantised absorption and emission, the X-ray spectrum, the energy level model, the potential well, the orbital model and an outlook on many-electron systems.',
         ),
-        simulations: ['linienspektren', 'potentialtopf'],
+        simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
       },
       {
         code: 'LF-P.10',
@@ -677,13 +678,13 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.9',
         title: L('Quantenobjekte II', 'Quantum objects II'),
         summary: L('Deutungen der Quantentheorie und experimentelle Belege wie Elektronenbeugung und Hallwachs-Effekt.', 'Interpretations of quantum theory and experimental evidence such as electron diffraction and the Hallwachs effect.'),
-        simulations: ['elektronenbeugung', 'photoeffekt'],
+        simulations: ['elektronenbeugung', 'photoeffekt', 'mach-zehnder'],
       },
       {
         code: 'LF-W.10',
         title: L('Wechselwirkung von Quantenobjekten', 'Interaction of quantum objects'),
         summary: L('Compton- und Hallwachs-Effekt, Paarerzeugung, Elektronenbeugung, Bragg-Reflexion und Entstehung der Röntgenstrahlung.', 'Compton and Hallwachs effects, pair production, electron diffraction, Bragg reflection and how X-rays arise.'),
-        simulations: ['photoeffekt', 'elektronenbeugung'],
+        simulations: ['photoeffekt', 'elektronenbeugung', 'roentgen'],
       },
       {
         code: 'LF-W.11',
@@ -736,6 +737,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.19',
         title: L('Chaos und Fraktale – Nichtlineare dynamische Systeme', 'Chaos and fractals – non-linear dynamical systems'),
         summary: L('Chaosphänomene, Merkmale chaotischer Systeme und fraktale Strukturen.', 'Chaotic phenomena, features of chaotic systems and fractal structures.'),
+        simulations: ['doppelpendel'],
       },
       {
         code: 'LF-W.20',

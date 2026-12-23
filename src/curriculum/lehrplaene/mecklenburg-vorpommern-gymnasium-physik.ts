@@ -377,7 +377,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Federschwinger und elektromagnetischer Schwingkreis, Dämpfung und Resonanz bei erzwungenen Schwingungen; im Leistungskurs zusätzlich Fadenpendel und Thomsonsche Gleichung.',
                 'Spring oscillator and electromagnetic resonant circuit, damping and resonance in forced oscillations; simple pendulum and Thomson’s equation in the advanced course.',
               ),
-              simulations: ['federpendel', 'fadenpendel', 'schwingkreis', 'resonanz'],
+              simulations: ['federpendel', 'fadenpendel', 'schwingkreis', 'resonanz', 'doppelpendel'],
             },
             {
               code: '3.2',
@@ -414,6 +414,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.',
                 'Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube.',
               ),
+              simulations: ['mach-zehnder'],
             },
             {
               code: '4.2',
@@ -422,7 +423,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Energieniveaus und Linienspektren, Orbitale; im Leistungskurs zusätzlich Franck-Hertz-Versuch, Röntgenstrahlung, Potentialtopf und Laser.',
                 'Energy levels and line spectra, orbitals; Franck–Hertz experiment, X-rays, potential well and laser in the advanced course.',
               ),
-              simulations: ['linienspektren', 'potentialtopf'],
+              simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
             },
           ],
         },
@@ -548,7 +549,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Photoeffekt und Plancksches Wirkungsquantum, Welle-Teilchen-Verhalten, de-Broglie-Wellenlänge und Elektronenbeugungsröhre.',
                 'Photoelectric effect and Planck’s constant, wave–particle behaviour, de Broglie wavelength and the electron diffraction tube.',
               ),
-              simulations: ['photoeffekt', 'elektronenbeugung'],
+              simulations: ['photoeffekt', 'elektronenbeugung', 'mach-zehnder'],
             },
             {
               code: '4.2',
@@ -557,7 +558,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Energieniveaus und Linienspektren, Orbitale; im Leistungskurs zusätzlich Franck-Hertz-Versuch, Röntgenstrahlung, Potentialtopf und Laser.',
                 'Energy levels and line spectra, orbitals; Franck–Hertz experiment, X-rays, potential well and laser in the advanced course.',
               ),
-              simulations: ['linienspektren', 'potentialtopf'],
+              simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
             },
           ],
         },

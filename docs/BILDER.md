@@ -6765,6 +6765,45 @@ Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treib
 | `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
 | `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
 
+## Doppelpendel und deterministisches Chaos (doppelpendel)
+
+Steckbrief: `docs/steckbriefe/doppelpendel.md`. Ablage `src/assets/sims/doppelpendel/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 143 Nr. 1–12); Titelbild Runde 143 Nr. 13, bis dahin `thumb.svg`. Pendel, Spuren, Diagramme, Karten und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 143.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `kugel` | `src/assets/sims/doppelpendel/pendelkugel.webp` (aus `fadenpendel/pendelkugel.webp`) | wie dort | Doppelpendel, Karte, Logistisch, Üben | goldene Kugel an Faden |
+| `stativ` | `src/assets/sims/doppelpendel/stativ.webp` (aus `fadenpendel/stativ.webp`) | wie dort | Doppelpendel | Stativ mit Querarm |
+| `gewicht` | `src/assets/sims/doppelpendel/gewicht.webp` (aus `federpendel/gewicht.webp`) | wie dort | Kleine Schwingungen, Karte, Üben | Gewichtsstück mit Haken |
+| `schaukel` | `src/assets/sims/doppelpendel/schaukel.webp` (aus `mittelsenkrechte/schaukel.webp`) | wie dort | Doppelpendel, Kleine Schwingungen, Energie, Üben | Schaukelgestell |
+| `wanduhr` | `src/assets/sims/doppelpendel/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Kleine Schwingungen, Üben | Uhr mit Zeigern |
+| `stoppuhr` | `src/assets/sims/doppelpendel/stoppuhr.webp` (aus `messunsicherheit/stoppuhr.webp`) | wie dort | Üben | Stoppuhr |
+| `himmel` | `src/assets/sims/doppelpendel/wolkenhimmel.webp` (aus `treibhauseffekt/wolkenhimmel.webp`) | wie dort | Vorhersage, Üben | zwei Wolken |
+| `windrad` | `src/assets/sims/doppelpendel/windrad.webp` (aus `treibhauseffekt/windrad.webp`) | wie dort | Vorhersage | Windrad |
+| `regen` | `src/assets/sims/doppelpendel/regenwolke.webp` (aus `sprachmodell/regenwolke.webp`) | wie dort | Vorhersage, Üben | Wolke mit Tropfen |
+| `thermo` | `src/assets/sims/doppelpendel/thermometer.webp` (aus `sprachmodell/thermometer.webp`) | wie dort | Vorhersage | Thermometer |
+| `laptop` | `src/assets/sims/doppelpendel/laptop.webp` (aus `computer-aufbau/laptop.webp`) | wie dort | Vorhersage, Logistisch, Üben | Klapprechner |
+| `server` | `src/assets/sims/doppelpendel/server.webp` (aus `mikrocontroller/server.webp`) | wie dort | Vorhersage, Üben | Schrank mit Einschüben |
+| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
+| `muenze` | `src/assets/sims/doppelpendel/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Empfindlichkeit, Üben | Münze |
+| `stahl` | `src/assets/sims/doppelpendel/stahlkugel.webp` (aus `kreisbewegung/stahlkugel.webp`) | wie dort | Empfindlichkeit | Stahlkugel |
+| `fahrrad` | `src/assets/sims/doppelpendel/fahrrad.webp` (aus `wechselstrom/fahrrad.webp`) | wie dort | Energie, Üben | Fahrrad |
+| `waage` | `src/assets/sims/doppelpendel/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | wie dort | Energie, Üben | Waage |
+| `sanduhr` | `src/assets/sims/doppelpendel/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Energie, Üben | Sanduhr |
+| `rad` | `src/assets/sims/doppelpendel/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | wie dort | Energie, Üben | Rad mit Speichen |
+| `drehpendel` | `src/assets/sims/doppelpendel/drehpendel.webp` (aus `resonanz/rad.webp`) | wie dort | Kleine Schwingungen, Energie | Scheibe mit Spiralfeder |
+| `abakus` | `src/assets/sims/doppelpendel/abakus.webp` (aus `binaerzahlen/abakus.webp`) | wie dort | Karte, Logistisch, Üben | Rechenrahmen |
+| `doppel` | `src/assets/sims/doppelpendel/doppelpendel.webp` | 512 × 384 | Doppelpendel, Üben | Stativ mit zwei Gelenkstäben |
+| `metronom` | `src/assets/sims/doppelpendel/metronom.webp` | 384 × 512 | Doppelpendel, Kleine Schwingungen, Üben | Metronom |
+| `standuhr` | `src/assets/sims/doppelpendel/standuhr.webp` | 384 × 512 | Kleine Schwingungen, Üben | Standuhr mit Pendel |
+| `billard` | `src/assets/sims/doppelpendel/billardtisch.webp` | 512 × 384 | Empfindlichkeit, Karte, Üben | Tisch mit drei Kugeln |
+| `ballon` | `src/assets/sims/doppelpendel/wetterballon.webp` | 384 × 512 | Vorhersage, Üben | Ballon mit Messkästchen |
+| `station` | `src/assets/sims/doppelpendel/wetterstation.webp` | 512 × 512 | Vorhersage, Üben | Mast mit Schalenkreuz |
+| `rauch` | `src/assets/sims/doppelpendel/kerzenrauch.webp` | 384 × 512 | Empfindlichkeit, Üben | Kerze mit Rauchfahne |
+| `wirbel` | `src/assets/sims/doppelpendel/wasserwirbel.webp` | 512 × 384 | Empfindlichkeit, Karte, Üben | Spiralen im Wasser |
+| `lager` | `src/assets/sims/doppelpendel/kugellager.webp` | 512 × 384 | Doppelpendel, Energie, Üben | Ring mit Kugeln |
+| `winkel` | `src/assets/sims/doppelpendel/winkelmesser.webp` | 512 × 384 | Empfindlichkeit, Karte, Logistisch, Üben | Halbkreis mit Teilung |
+| `kaninchen` | `src/assets/sims/doppelpendel/kaninchen.webp` | 512 × 384 | Logistisch, Üben | gezeichnetes Kaninchen |
+| `leuchte` | `src/assets/sims/doppelpendel/gelenkleuchte.webp` | 512 × 512 | Doppelpendel, Üben | Tischleuchte mit Gelenken |
 ## Drehimpuls und Trägheitsmoment (`drehimpuls`)
 
 Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 141 Nr. 1–13); Titelbild Runde 141 Nr. 14, bis dahin `thumb.svg`. Achsen, Pfeile, Kurven, Balken und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
@@ -6847,3 +6886,81 @@ Steckbrief: `docs/steckbriefe/minkowski.md`. 22 Fotos sind aus anderen Simulatio
 | `torte` | `src/assets/sims/minkowski/geburtstagstorte.webp` | 512 × 384 | Zwillinge, Üben | gezeichnete Torte mit Kerzen; Prompt: A small round birthday cake with several lit candles, no writing and no number candles (Runde 145) |
 | `glasfaser` | `src/assets/sims/minkowski/glasfaser.webp` | 512 × 384 | Kausalität, Üben | gezeichnetes Faserbündel; Prompt: A bundle of thin optical fibres fanning out from a cable end, the fibre tips glowing, no connectors with labels (Runde 145) |
 | `sonde` | `src/assets/sims/minkowski/raumsonde.webp` | 512 × 384 | Zweites System, Zwillinge, Üben | gezeichnete Sonde; Prompt: A generic deep-space probe with a large white dish antenna, a boxy body with golden foil and two long booms, seen from the side, no flag (Runde 145) |
+## Physik: Röntgenstrahlung (`roentgen`)
+
+Steckbrief: `docs/steckbriefe/roentgen.md`. Ablage `src/assets/sims/roentgen/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 144 Nr. 1–13); Titelbild Runde 144 Nr. 14, bis dahin `thumb.svg`. Strahlen, Spektren, Kristallebenen, Körpermodell, Diagramme und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `geraet` | `src/assets/sims/roentgen/roentgengeraet.webp` (aus `em-spektrum/roentgengeraet.webp`) | wie dort | Röntgenröhre, Spektrum, Üben | Kasten mit Röhre |
+| `bleiblock` | `src/assets/sims/roentgen/bleiblock.webp` (aus `strahlenschutz/bleiblock.webp`) | wie dort | Durchleuchten, Üben | grauer Block |
+| `zaehlrohr` | `src/assets/sims/roentgen/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Spektrum, Bragg, Compton, Üben | Zylinder mit Kabel |
+| `zaehlgeraet` | `src/assets/sims/roentgen/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Spektrum, Compton, Üben | Kasten mit Anzeige |
+| `wasser` | `src/assets/sims/roentgen/wasser.webp` (aus `strahlenschutz/wasser.webp`) | wie dort | Durchleuchten, Üben | Wasserbehälter |
+| `kupferdraht` | `src/assets/sims/roentgen/kupferdraht.webp` (aus `atombau/kupferdraht.webp`) | wie dort | Röntgenröhre, Moseley, Üben | Drahtspule |
+| `nagel` | `src/assets/sims/roentgen/eisennagel.webp` (aus `atombau/eisennagel.webp`) | wie dort | Moseley | Nagel |
+| `goldfolie` | `src/assets/sims/roentgen/goldfolie.webp` (aus `atombau/goldfolie.webp`) | wie dort | Moseley | dünnes Blatt |
+| `knochen` | `src/assets/sims/roentgen/knochenfund.webp` (aus `atombau/knochenfund.webp`) | wie dort | Durchleuchten, Üben | Knochen |
+| `alu` | `src/assets/sims/roentgen/probe-aluminium.webp` (aus `metallbindung/probe-aluminium.webp`) | wie dort | Durchleuchten, Üben | Metallstück |
+| `kupfer` | `src/assets/sims/roentgen/probe-kupfer.webp` (aus `metallbindung/probe-kupfer.webp`) | wie dort | Röntgenröhre, Moseley, Üben | Metallstück |
+| `eisen` | `src/assets/sims/roentgen/probe-eisen.webp` (aus `metallbindung/probe-eisen.webp`) | wie dort | Moseley, Üben | Metallstück |
+| `silber` | `src/assets/sims/roentgen/blech-silber.webp` (aus `metallbindung/blech-silber.webp`) | wie dort | Röntgenröhre, Moseley | Blech |
+| `blei` | `src/assets/sims/roentgen/blech-blei.webp` (aus `metallbindung/blech-blei.webp`) | wie dort | Moseley, Durchleuchten | Blech |
+| `salz` | `src/assets/sims/roentgen/salzkristall.webp` (aus `kristalle/salzkristall.webp`) | wie dort | Bragg, Üben | Kristallwürfel |
+| `steinsalz` | `src/assets/sims/roentgen/steinsalz.webp` (aus `ionenbindung/steinsalz.webp`) | wie dort | Bragg | Kristallbrocken |
+| `lupe` | `src/assets/sims/roentgen/lupe.webp` (aus `potentialtopf/lupe.webp`) | wie dort | Moseley, Üben | Lupe |
+| `diamant` | `src/assets/sims/roentgen/diamant.webp` (aus `nanomaterialien/diamant.webp`) | wie dort | Bragg | geschliffener Stein |
+| `gluehlampe` | `src/assets/sims/roentgen/gluehlampe.webp` (aus `leuchtmittel/gluehlampe.webp`) | wie dort | Röntgenröhre, Üben | Glühlampe |
+| `silicium` | `src/assets/sims/roentgen/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | Bragg | Scheibe |
+| `graphit` | `src/assets/sims/roentgen/graphit.webp` (aus `batterien-akkus/graphit.webp`) | wie dort | Compton, Üben | Stab |
+| `roehre` | `src/assets/sims/roentgen/roentgenroehre.webp` | 512 × 384 | Röntgenröhre, Üben | Glasröhre mit Kathode und schräger Anode |
+| `drehanode` | `src/assets/sims/roentgen/drehanode.webp` | 512 × 384 | Röntgenröhre, Üben | Teller auf Welle |
+| `schulgeraet` | `src/assets/sims/roentgen/schulroentgengeraet.webp` | 512 × 384 | Spektrum, Bragg | Kasten mit Sichtfenster |
+| `handbild` | `src/assets/sims/roentgen/roentgenbild-hand.webp` | 512 × 384 | Durchleuchten | Handknochen auf dunklem Grund |
+| `scanner` | `src/assets/sims/roentgen/gepaeckscanner.webp` | 512 × 384 | Durchleuchten | Tunnel mit Band |
+| `kofferbild` | `src/assets/sims/roentgen/roentgenbild-koffer.webp` | 512 × 384 | Durchleuchten | Koffer-Umriss mit Gegenständen |
+| `schuerze` | `src/assets/sims/roentgen/bleischuerze.webp` | 512 × 384 | Durchleuchten | Schürze |
+| `lif` | `src/assets/sims/roentgen/lif-kristall.webp` | 512 × 384 | Spektrum, Bragg, Compton, Üben | klarer Würfel |
+| `schirm` | `src/assets/sims/roentgen/leuchtschirm.webp` | 512 × 384 | Durchleuchten | leuchtende Fläche |
+| `kassette` | `src/assets/sims/roentgen/detektorkassette.webp` | 512 × 384 | Durchleuchten, Üben | flache Platte |
+| `wolfram` | `src/assets/sims/roentgen/wolframstab.webp` | 512 × 384 | Röntgenröhre, Moseley, Üben | Metallstab |
+| `molybdaen` | `src/assets/sims/roentgen/molybdaenblech.webp` | 512 × 384 | Röntgenröhre, Moseley | Blech |
+| `rfa` | `src/assets/sims/roentgen/rfa-handgeraet.webp` | 512 × 384 | Moseley, Üben | Handgerät mit Griff |
+## Mach-Zehnder-Interferometer (mach-zehnder)
+
+Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zehnder/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 142 Nr. 1–12); Titelbild Runde 142 Nr. 13, bis dahin `thumb.svg`. Strahlen, Bauteile im Interferometer, Kurven und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 142.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laser` | `src/assets/sims/mach-zehnder/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Aufbau, Wellen, Schwacher Laser, Gaszelle, Üben | Laser auf Stativ |
+| `leuchte` | `src/assets/sims/mach-zehnder/experimentierleuchte.webp` (aus `polarisation/experimentierleuchte.webp`) | wie dort | Aufbau, Üben | Kasten mit Austrittsfenster |
+| `brille` | `src/assets/sims/mach-zehnder/sonnenbrille.webp` (aus `polarisation/sonnenbrille.webp`) | wie dort | Welcher Weg?, Üben | Brille mit dunklen Gläsern |
+| `kino` | `src/assets/sims/mach-zehnder/3d-brille.webp` (aus `polarisation/3d-brille.webp`) | wie dort | Welcher Weg?, Üben | Brille mit runden Gläsern |
+| `lcd` | `src/assets/sims/mach-zehnder/lcd-anzeige.webp` (aus `polarisation/lcd-anzeige.webp`) | wie dort | Welcher Weg?, Üben | Anzeigemodul |
+| `seife` | `src/assets/sims/mach-zehnder/seifenblasen.webp` (aus `bubble-sort/seifenblasen.webp`) | wie dort | Wellen, Zeiger, Üben | drei Blasen |
+| `cd` | `src/assets/sims/mach-zehnder/cd.webp` (aus `abtasten/cd.webp`) | wie dort | Wellen, Zeiger | Scheibe mit Loch |
+| `router` | `src/assets/sims/mach-zehnder/netzrouter.webp` (aus `internet-weg/netzrouter.webp`) | wie dort | Modulator, Üben | Gerät mit Anschlüssen |
+| `kabel` | `src/assets/sims/mach-zehnder/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | wie dort | Modulator | Kabel mit Stecker |
+| `server` | `src/assets/sims/mach-zehnder/server.webp` (aus `internet-weg/server.webp`) | wie dort | Modulator, Matrizen | Schrank mit Einschüben |
+| `mano` | `src/assets/sims/mach-zehnder/manometer.webp` (aus `gasgesetze/manometer.webp`) | wie dort | Gaszelle, Üben | Zeigerinstrument |
+| `pumpe` | `src/assets/sims/mach-zehnder/luftpumpe.webp` (aus `kalk/luftpumpe.webp`) | wie dort | Gaszelle, Üben | Standpumpe |
+| `glasrohr` | `src/assets/sims/mach-zehnder/quarzglas.webp` (aus `halbleiter-solarzelle/quarzglas.webp`) | wie dort | Aufbau (Phase), Wellen, Gaszelle, Üben | Glasrohr |
+| `zaehler` | `src/assets/sims/mach-zehnder/handzaehler.webp` (aus `synchronisation/handzaehler.webp`) | wie dort | Einzelne Photonen, Üben | Handzähler |
+| `uhr` | `src/assets/sims/mach-zehnder/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | wie dort | Zeiger, Verzögerte Wahl, Üben | Stoppuhr |
+| `wuerfel` | `src/assets/sims/mach-zehnder/spielwuerfel.webp` (aus `quantenbit/spielwuerfel.webp`) | wie dort | Einzelne Photonen, Üben | Würfel |
+| `muenze` | `src/assets/sims/mach-zehnder/muenze-kopf.webp` (aus `quantenbit/muenze-kopf.webp`) | wie dort | Einzelne Photonen, Verzögerte Wahl, Üben | Münze |
+| `labyrinth` | `src/assets/sims/mach-zehnder/heckenlabyrinth.webp` (aus `quantenbit/heckenlabyrinth.webp`) | wie dort | Welcher Weg?, Verzögerte Wahl, Üben | Irrgarten |
+| `kamera` | `src/assets/sims/mach-zehnder/kamera.webp` (aus `computer-aufbau/kamera.webp`) | wie dort | Aufbau (D1), Hindernis, Üben | Fotoapparat |
+| `auge` | `src/assets/sims/mach-zehnder/auge.webp` (aus `reflexion/auge.webp`) | wie dort | Aufbau (D2), Welcher Weg?, Hindernis, Üben | Auge |
+| `teiler` | `src/assets/sims/mach-zehnder/strahlteiler-wuerfel.webp` | 512 × 384 | Aufbau, Zeiger, Matrizen, Verzögerte Wahl, Üben | Glaswürfel mit Diagonale und Strahlen |
+| `spiegel` | `src/assets/sims/mach-zehnder/laborspiegel.webp` | 512 × 384 | Aufbau, Matrizen | runder Spiegel auf Stiel |
+| `detektor` | `src/assets/sims/mach-zehnder/photodetektor.webp` | 512 × 384 | Aufbau, Einzelne Photonen, Hindernis, Üben | Sensorgehäuse auf Stativ |
+| `quelle` | `src/assets/sims/mach-zehnder/einzelphotonenquelle.webp` | 512 × 384 | Einzelne Photonen, Hindernis, Üben | Kasten mit Lichtaustritt |
+| `plaettchen` | `src/assets/sims/mach-zehnder/glasplaettchen.webp` | 512 × 384 | Aufbau (Phase), Wellen, Matrizen, Üben | schräge Glasplatte auf Stiel |
+| `polhalter` | `src/assets/sims/mach-zehnder/polfilter-im-halter.webp` | 512 × 384 | Welcher Weg?, Üben | runde Folie mit Strichen auf Stiel |
+| `zelle` | `src/assets/sims/mach-zehnder/gaszelle.webp` | 512 × 384 | Gaszelle, Aufbau (Phase), Üben | Rohr mit Fenstern und Stutzen |
+| `faser` | `src/assets/sims/mach-zehnder/glasfaserspule.webp` | 512 × 384 | Modulator, Üben | Spule mit Leitung |
+| `modulator` | `src/assets/sims/mach-zehnder/lichtmodulator.webp` | 512 × 384 | Modulator, Üben | Chip mit verzweigtem Leiter |
+| `schutz` | `src/assets/sims/mach-zehnder/laserschutzbrille.webp` | 512 × 384 | Aufbau (Laser), Schwacher Laser, Hindernis | Schutzbrille |
+| `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
+| `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |

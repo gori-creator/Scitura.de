@@ -738,6 +738,22 @@ export const physik: Subject = {
                 ['LC circuit', 'Thomson formula', 'capacitor', 'coil', 'inductance', 'capacitance', 'electromagnetic oscillation', 'damped oscillation', 'critical damping', 'overdamping', 'self-induction', 'switching on', 'switching off', 'magnetic field energy', 'spring pendulum', 'analogy', 'resonance', 'variable capacitor', 'radio', 'feedback', 'Meissner circuit', 'selectivity'],
               ),
             },
+            {
+              id: 'doppelpendel',
+              status: 'ready',
+              slug: L('doppelpendel-chaos', 'double-pendulum-chaos'),
+              title: L('Doppelpendel und deterministisches Chaos', 'Double pendulum and deterministic chaos'),
+              summary: L(
+                'Zwei Doppelpendel starten fast genau gleich und schwingen nach wenigen Sekunden völlig verschieden. Alles folgt festen Gesetzen, und doch ist die Vorhersage nur kurz möglich.',
+                'Two double pendulums start almost exactly the same and after a few seconds swing completely differently. Everything follows fixed laws, yet forecasts only reach a short way.',
+              ),
+              grades: [11, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Mathematisieren', 'P-BK-Energie', 'P-B'],
+              keywords: L(
+                ['Doppelpendel', 'Chaos', 'deterministisches Chaos', 'Schmetterlingseffekt', 'Anfangsbedingungen', 'Vorhersagbarkeit', 'nichtlinear', 'Lyapunov-Exponent', 'Eigenschwingung', 'gekoppelte Pendel', 'Energieerhaltung', 'Runge-Kutta', 'logistische Abbildung', 'Bifurkation', 'Wettervorhersage'],
+                ['double pendulum', 'chaos', 'deterministic chaos', 'butterfly effect', 'initial conditions', 'predictability', 'nonlinear', 'Lyapunov exponent', 'normal mode', 'coupled pendulums', 'conservation of energy', 'Runge–Kutta', 'logistic map', 'bifurcation', 'weather forecast'],
+              ),
+            },
           ],
         },
         {
@@ -1002,6 +1018,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'roentgen',
+              status: 'ready',
+              slug: L('roentgenstrahlung-spektrum-compton', 'x-rays-spectrum-compton'),
+              title: L('Röntgenstrahlung: Spektrum, Bragg und Compton', 'X-rays: spectrum, Bragg and Compton'),
+              summary: L(
+                'Vom Glühdraht zur Röntgenstrahlung: Bremsspektrum mit scharfer Grenze, helle Linien nach Moseley, Bragg-Reflexion am Kristall, Durchleuchten von Gewebe und Compton-Streuung.',
+                'From the glowing wire to X-rays: bremsstrahlung spectrum with a sharp limit, bright lines after Moseley, Bragg reflection, radiography of tissue and Compton scattering.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Röntgenstrahlung', 'Röntgenröhre', 'Bremsstrahlung', 'Bremsspektrum', 'Duane-Hunt', 'Grenzwellenlänge', 'charakteristische Strahlung', 'K-alpha', 'Moseley-Gesetz', 'Wirkungsgrad', 'Anode', 'Kathode', 'Duane-Hunt-Gesetz', 'Schwächungsgesetz', 'Halbwertsdicke', 'Durchleuchten', 'Röntgenbild', 'Bragg-Reflexion', 'Bragg-Bedingung', 'Drehkristall', 'Glanzwinkel', 'Zählrohr', 'Compton-Effekt', 'Compton-Wellenlänge', 'Photonenimpuls', 'Streuung'],
+                ['X-rays', 'X-ray tube', 'bremsstrahlung', 'continuous spectrum', 'Duane–Hunt law', 'cut-off wavelength', 'characteristic radiation', 'K-alpha', 'Moseley’s law', 'efficiency', 'anode', 'cathode', 'attenuation law', 'half-value layer', 'radiography', 'X-ray image', 'Bragg reflection', 'Bragg condition', 'rotating crystal', 'glancing angle', 'Geiger counter', 'Compton effect', 'Compton wavelength', 'photon momentum', 'scattering'],
+              ),
+            },
+            {
               id: 'photoeffekt',
               status: 'ready',
               slug: L('photoeffekt-gegenfeldmethode', 'photoelectric-effect-retarding-field'),
@@ -1032,6 +1064,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Elektronenbeugung', 'Elektronenbeugungsröhre', 'de-Broglie-Wellenlänge', 'Materiewelle', 'Welle-Teilchen-Dualismus', 'Graphit', 'Bragg-Bedingung', 'Netzebenenabstand', 'Beugungsring', 'Beschleunigungsspannung', 'Impuls', 'Planck-Konstante', 'Leuchtschirm', 'Linearisierung', 'Quantenobjekt'],
                 ['electron diffraction', 'electron diffraction tube', 'de Broglie wavelength', 'matter wave', 'wave–particle duality', 'graphite', 'Bragg condition', 'lattice spacing', 'diffraction ring', 'accelerating voltage', 'momentum', 'Planck constant', 'fluorescent screen', 'linearisation', 'quantum object'],
+              ),
+            },
+            {
+              id: 'mach-zehnder',
+              status: 'ready',
+              slug: L('mach-zehnder-interferometer', 'mach-zehnder-interferometer'),
+              title: L('Mach-Zehnder-Interferometer mit einzelnen Photonen', 'Mach-Zehnder interferometer with single photons'),
+              summary: L(
+                'Ein Strahlteiler eröffnet zwei Wege, ein zweiter führt sie zusammen. Auch einzelne Photonen ergeben dann Interferenz – bis man den Weg herausfinden könnte. Mit Radierer, verzögerter Wahl und Anwendungen.',
+                'A beam splitter opens two paths, a second one recombines them. Even single photons then show interference – until the path could be found out. With eraser, delayed choice and applications.',
+              ),
+              grades: [12, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Mach-Zehnder-Interferometer', 'Interferometer', 'Strahlteiler', 'einzelne Photonen', 'Einzelphotonen', 'Antikoinzidenz', 'Interferenz', 'Phasenverschiebung', 'Gangunterschied', 'Welcher-Weg-Information', 'Komplementarität', 'Superposition', 'Quantenradierer', 'verzögerte Wahl', 'Delayed Choice', 'Polarisation', 'Quantenobjekt', 'Wahrscheinlichkeit', 'wechselwirkungsfreie Messung', 'Zeiger', 'Gaszelle', 'Brechzahl', 'Lichtmodulator'],
+                ['Mach-Zehnder interferometer', 'interferometer', 'beam splitter', 'single photons', 'anticoincidence', 'interference', 'phase shift', 'path difference', 'which-path information', 'complementarity', 'superposition', 'quantum eraser', 'delayed choice', 'polarisation', 'quantum object', 'probability', 'interaction-free measurement', 'phasor', 'gas cell', 'refractive index', 'light modulator'],
               ),
             },
             {

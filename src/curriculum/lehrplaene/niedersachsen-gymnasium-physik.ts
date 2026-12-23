@@ -286,7 +286,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Auslenkung, Amplitude, Periodendauer und Frequenz, Feder-Masse-Pendel und Fadenpendel; nur eA: lineares Kraftgesetz, Dämpfung und Resonanz.',
           'Displacement, amplitude, period and frequency, spring–mass and simple pendulum; higher level only: linear force law, damping and resonance.',
         ),
-        simulations: ['federpendel', 'fadenpendel', 'resonanz'],
+        simulations: ['federpendel', 'fadenpendel', 'resonanz', 'doppelpendel'],
       },
       {
         code: 'Q-2.2',
@@ -332,6 +332,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Nur eA: Mach-Zehnder-Interferometer, Delayed-Choice-Experiment, Zustand, Präparation, Superposition und Unbestimmtheit.',
           'Higher level only: the Mach–Zehnder interferometer, delayed-choice experiment, state, preparation, superposition and uncertainty.',
         ),
+        simulations: ['mach-zehnder'],
       },
       {
         code: 'Q-3.3',
@@ -340,7 +341,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'h mit Leuchtdioden bestimmen; nur eA: Photoeffekt mit der Vakuum-Fotozelle und Röntgenbremsspektrum.',
           'Determining h with LEDs; higher level only: photoelectric effect with a vacuum photocell and the X-ray bremsstrahlung spectrum.',
         ),
-        simulations: ['photoeffekt'],
+        simulations: ['photoeffekt', 'roentgen'],
       },
     ],
   },

@@ -17,7 +17,7 @@ import type { Lang } from '../i18n/config';
 import { formatGrades, t } from '../i18n/utils';
 import { SITE } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { bannerStyle, SECTION_KEYS, sectionFile, type SectionKey } from '../lib/page-art';
+import { bannerStyle, SECTION_KEYS, sectionFile, taskCountOf, type SectionKey } from '../lib/page-art';
 import { alternates, href } from '../lib/routes';
 import { previewFile } from '../lib/sim-shots';
 import { hasShot } from '../lib/sim-shots';
@@ -57,11 +57,7 @@ const ogFile = previewFile(simId);
 const ogImg = ogFile ? await getImage({ src: (await ogFile()).default, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 }) : null;
 const previewImg = preview ? await getImage({ src: (await preview()).default, width: 720, height: 405, fit: 'cover', format: 'webp', quality: 80 }) : null;
 
-// Anzahl der Aufgaben: Unterüberschriften im dritten Abschnitt („Aufgaben“)
-const headings = rendered?.headings ?? [];
-const tasksStart = headings.indexOf(toc[2]!);
-const tasksEnd = toc[3] ? headings.indexOf(toc[3]) : headings.length;
-const taskCount = tasksStart >= 0 ? headings.slice(tasksStart + 1, tasksEnd).filter((h) => h.depth === 3).length : 0;
+const taskCount = taskCountOf(entry?.body ?? '');
 
 // Abschnitts-Illustrationen (optional; ohne Bild zeichnet das Skript ein Symbol)
 const artKeys: SectionKey[] = [...SECTION_KEYS, 'weiter-lernen'];
