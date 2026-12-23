@@ -78,7 +78,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "3.1",
               title: L("Einstieg in die Programmierung", "Introduction to programming"),
               summary: L("Programme in einer visuellen Sprache entwickeln, testen und Fehler beheben, Sensoren und Aktoren am Einplatinenrechner steuern; im 4-stündigen Niveau Listen und maschinelles Lernen mit vortrainierten und selbst trainierten Modellen.", "Developing and testing programs in a visual language and fixing errors, controlling sensors and actuators with a single-board computer; at the 4-hour level lists and machine learning with pre-trained and self-trained models."),
-              simulations: ["roboter-programmieren"],
+              simulations: ["roboter-programmieren", "klassifikation"],
             },
             {
               code: "3.2",
@@ -90,7 +90,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "3.3",
               title: L("Automatisierung", "Automation"),
               summary: L("Kleine Szenen mit interagierenden Objekten in einer Miniwelt programmieren; im 4-stündigen Niveau Internet der Dinge, einfacher Klassifikator, Entscheidungsbaum, Overfitting und Einfluss der Trainingsdaten.", "Programming small scenes with interacting objects in a mini-world; at the 4-hour level internet of things, a simple classifier, decision tree, overfitting and the influence of training data."),
-              simulations: ["roboter-programmieren", "entscheidungsbaum"],
+              simulations: ["roboter-programmieren", "entscheidungsbaum", "klassifikation"],
             },
           ],
         },
@@ -129,7 +129,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Informatik und Gesellschaft, Datenschutz und Datensicherheit", "Computer science and society, data protection and security"),
           summary: L("Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.", "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren", "passwoerter"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "phishing", "hashwert-signatur", "datenspuren", "passwoerter"],
         },
         {
           code: "Q2",

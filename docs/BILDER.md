@@ -5521,6 +5521,30 @@ Steckbrief: `docs/informatik/steckbriefe/passwoerter.md`. Ablage `src/assets/sim
 | `tasten` | `src/assets/sims/passwoerter/tastenschloss.webp` (aus `endliche-automaten/tastenschloss.webp`) | 512 × 384 | Zwei-Faktor; Möglichkeiten; Üben | gezeichnetes Tastenschloss |
 | `karte` | `src/assets/sims/passwoerter/chipkarte.webp` (aus `asymmetrische-verschluesselung/chipkarte.webp`) | 512 × 384 | Zwei-Faktor; Üben | gezeichnete Chipkarte |
 
+### Trainieren und Testen: Daten machen die KI (klassifikation)
+
+Steckbrief: `docs/informatik/steckbriefe/klassifikation.md`. Ablage `src/assets/sims/klassifikation/`. 9 Fotos sind aus anderen Simulationen übernommen, 8 neue stehen in Runde 123 (`docs/BILDER-WUNSCHLISTE.md`); bis dahin zeigt die Kachel die Ersatzgrafik. Diagramme, Punkte, Tabellen und Matrizen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `apfel` | `src/assets/sims/klassifikation/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 512 × 384 | Training und Test (Äpfel); Datenmenge; Üben | gezeichneter Apfel |
+| `birne` | `src/assets/sims/klassifikation/birne.webp` | 512 × 384 | Training und Test; Verzerrung; Datenmenge; Üben | gezeichnete Birne |
+| `apfelRot` | `src/assets/sims/klassifikation/apfel-rot.webp` | 512 × 384 | Verzerrung (rote Äpfel); Üben | dunkler gezeichneter Apfel |
+| `apfelGruen` | `src/assets/sims/klassifikation/apfel-gruen.webp` | 512 × 384 | Verzerrung (grüne Äpfel); Üben | grüner gezeichneter Apfel |
+| `katze` | `src/assets/sims/klassifikation/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 512 × 384 | Training und Test; Verzerrung; Üben | gezeichnete Katze |
+| `hund` | `src/assets/sims/klassifikation/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 512 × 384 | Training und Test; Verzerrung; Üben | gezeichneter Hund |
+| `hundKlein` | `src/assets/sims/klassifikation/hund-klein.webp` | 512 × 384 | Verzerrung (kleine Hunde) | kleiner gezeichneter Hund |
+| `waage` | `src/assets/sims/klassifikation/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | 512 × 384 | Training und Test; Fehlerarten; Üben | gezeichnete Küchenwaage mit Apfel |
+| `brief` | `src/assets/sims/klassifikation/briefumschlag.webp` (aus `transposition/briefumschlag.webp`) | 512 × 384 | Fehlerarten (Spamfilter); Üben | gezeichneter Briefumschlag |
+| `briefkasten` | `src/assets/sims/klassifikation/briefkasten.webp` (aus `rsa/briefkasten.webp`) | 512 × 384 | Fehlerarten (Spamfilter); Üben | gezeichneter Briefkasten |
+| `rauchmelder` | `src/assets/sims/klassifikation/rauchmelder.webp` | 512 × 384 | Fehlerarten (Rauchmelder); Üben | gezeichneter Rauchmelder mit Rauch |
+| `schraube` | `src/assets/sims/klassifikation/schraube.webp` | 512 × 384 | Training und Test; Genauigkeit; Verzerrung; Üben | gezeichnete Schraube |
+| `mutter` | `src/assets/sims/klassifikation/mutter.webp` | 512 × 384 | Genauigkeit; Verzerrung; Üben | gezeichnete Sechskantmutter |
+| `karteikasten` | `src/assets/sims/klassifikation/karteikasten.webp` (aus `listen/karteikasten.webp`) | 512 × 384 | Training und Test; Üben | gezeichneter Karteikasten |
+| `kiste` | `src/assets/sims/klassifikation/holzkiste.webp` (aus `sortieren/holzkiste.webp`) | 512 × 384 | Datenmenge; Üben | gezeichnete Obstkiste |
+| `obstschale` | `src/assets/sims/klassifikation/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | 512 × 384 | Üben | gezeichnete Obstschale |
+| `sortierband` | `src/assets/sims/klassifikation/sortierband.webp` | 512 × 384 | Genauigkeit; Training und Test; Üben | gezeichnetes Förderband mit Schraube und Mutter |
+
 ### Texte als Bits: ASCII und Unicode (zeichencodierung)
 
 Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/assets/sims/zeichencodierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 56 Nr. 1–6); Titelbild Runde 56 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 56.
@@ -5780,3 +5804,28 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `fueller` | `src/assets/sims/rsa/fueller-urkunde.webp` | 512 × 384 | Signieren | Füller auf Schriftstück |
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
+
+### Gefahren erkennen: Phishing und Schutzziele (phishing)
+
+Steckbrief: `docs/informatik/steckbriefe/phishing.md`. Ablage `src/assets/sims/phishing/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 121 Nr. 1–6); Titelbild Runde 121 Nr. 7, bis dahin `thumb.svg`. Nachrichten, Adressen und Kalender sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 121.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `briefkasten` | `src/assets/sims/phishing/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Irrtum 1, Was tun, Schutzziele | Briefkasten |
+| `umschlag` | `src/assets/sims/phishing/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | Adressen (Absender), Nachricht, Schutzziele, Üben | Briefumschlag |
+| `paket` | `src/assets/sims/phishing/paket.webp` (aus `schichtenmodell/paket.webp`) | wie dort | Irrtum 4, Schadprogramme | Paket |
+| `handy` | `src/assets/sims/phishing/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Nachricht (SMS, Messenger), Irrtum 4, Üben | Smartphone |
+| `laptop` | `src/assets/sims/phishing/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Nachricht (E-Mail), Backup, Was tun | Laptop |
+| `server` | `src/assets/sims/phishing/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Backup (Online-Kopie), Schadprogramme, Üben | Serverturm |
+| `siegel` | `src/assets/sims/phishing/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Schutzziel Integrität, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/phishing/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Adressen, Irrtum 1, Üben | Lupe über „a.b“ |
+| `ausweis` | `src/assets/sims/phishing/ausweis.webp` (aus `er-modell/ausweis.webp`) | wie dort | Absender, Schutzziel Authentizität, Irrtum 3 | Ausweiskarte |
+| `bund` | `src/assets/sims/phishing/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Was tun (Passwort) | Schlüsselbund |
+| `haustuer` | `src/assets/sims/phishing/haustuer.webp` (aus `kuenstliches-neuron/haustuer.webp`) | wie dort | Was tun, Schadprogramme, Irrtum 2 | Haustür |
+| `zahlenschloss` | `src/assets/sims/phishing/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Adressen, Schadprogramme, Irrtum 2 | Zahlenschloss |
+| `angelhaken` | `src/assets/sims/phishing/angelhaken.webp` | 512 × 384 | Adressen, Nachricht, Üben | Angelhaken mit Köder |
+| `platte` | `src/assets/sims/phishing/externe-festplatte.webp` | 512 × 384 | Backup, Irrtum 5, Üben | externes Laufwerk mit Kabel |
+| `tresor` | `src/assets/sims/phishing/tresor.webp` | 512 × 384 | Schutzziele, Was tun, Backup, Üben | kleiner Tresor |
+| `rauchmelder` | `src/assets/sims/phishing/rauchmelder.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6, Üben | Rauchmelder |
+| `koffer` | `src/assets/sims/phishing/notfallkoffer.webp` | 512 × 384 | Schutzziele, Was tun, Irrtum 6 | Notfallkoffer |
+| `pinnwand` | `src/assets/sims/phishing/pinnwand.webp` | 512 × 384 | Nachricht (QR-Aushang), Üben | Pinnwand mit Zettel |

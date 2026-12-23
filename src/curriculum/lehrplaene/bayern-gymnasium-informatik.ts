@@ -54,7 +54,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.2",
           title: L("Chancen und Risiken digitaler Kommunikation (ca. 5 Std.)", "Opportunities and risks of digital communication (approx. 5 h)"),
           summary: L("Digitale Kommunikation bewerten, Persönlichkeitsrechte schützen.", "Evaluating digital communication, protecting personality rights."),
-          simulations: ["datenspuren"],
+          simulations: ["phishing", "datenspuren"],
         },
         {
           code: "NT7 2.3",
@@ -158,7 +158,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf11 4",
           title: L("Künstliche Intelligenz (ca. 16 Std.)", "Artificial intelligence (approx. 16 h)"),
           summary: L("Begriff KI, maschinelles Lernen mit k-nächste-Nachbarn oder Entscheidungsbaum, Trainings- und Testdaten, Perzeptron und künstliches neuronales Netz, gesellschaftliche Bewertung; spät beginnend ca. 12 Std.", "The notion of AI, machine learning with k-nearest neighbours or a decision tree, training and test data, perceptron and artificial neural network, social evaluation; late-starting course about 12 h."),
-          simulations: ["entscheidungsbaum", "naechste-nachbarn", "kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["entscheidungsbaum", "naechste-nachbarn", "kuenstliches-neuron", "neuronales-netz", "klassifikation"],
         },
         {
           code: "Inf11 5",
@@ -206,7 +206,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf12 6",
           title: L("Informationssicherheit (ca. 6 Std.)", "Information security (approx. 6 h)"),
           summary: L("Informatiksysteme analysieren, Gefährdungen und Angriffsszenarien, Schutzmaßnahmen, verschiedene Perspektiven auf Sicherheitsfragen.", "Analysing computer systems, threats and attack scenarios, protective measures, different perspectives on security questions."),
-          simulations: ["passwoerter"],
+          simulations: ["phishing", "passwoerter"],
         },
         {
           code: "Inf12 7",

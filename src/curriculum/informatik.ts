@@ -1064,7 +1064,22 @@ export const informatik: Subject = {
         ]),
         topic('it-sicherheit', L('IT-Sicherheit', 'IT security'), [
           // Nr. 66 in docs/INFORMATIK-PLAN.md
-          planned('phishing', L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'), [7, 13]),
+          {
+            id: 'phishing',
+            status: 'ready',
+            slug: L('phishing-und-schutzziele', 'phishing-and-security-goals'),
+            title: L('Gefahren erkennen: Phishing und Schutzziele', 'Spotting dangers: phishing and security goals'),
+            summary: L(
+              'Erfundene Adressen und Nachrichten untersuchen, Warnzeichen finden, richtig handeln, Vorfälle den Schutzzielen zuordnen und sehen, welches Backup rettet. Mit Aufgaben.',
+              'Inspect invented addresses and messages, find warning signs, act correctly, assign incidents to security goals and see which backup saves your files. With tasks.',
+            ),
+            grades: [7, 13],
+            kmk: [],
+            keywords: L(
+              ['Phishing', 'IT-Sicherheit', 'Schutzziele', 'Vertraulichkeit', 'Integrität', 'Verfügbarkeit', 'Authentizität', 'Domain', 'URL', 'Schadsoftware', 'Virus', 'Trojaner', 'Backup', '3-2-1-Regel', 'Datensicherung'],
+              ['phishing', 'IT security', 'security goals', 'confidentiality', 'integrity', 'availability', 'authenticity', 'domain', 'URL', 'malware', 'virus', 'trojan', 'backup', '3-2-1 rule'],
+            ),
+          },
         ]),
         topic('steganografie', L('Steganografie', 'Steganography'), [
           // Nr. 83 in docs/INFORMATIK-PLAN.md
@@ -1248,7 +1263,21 @@ export const informatik: Subject = {
         ]),
         topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
           // Nr. 68 in docs/INFORMATIK-PLAN.md
-          planned('klassifikation', L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'), [7, 13]),
+          {
+            id: 'klassifikation',
+            status: 'ready',
+            slug: L('trainieren-und-testen', 'training-and-testing'),
+            title: L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'),
+            summary: L(
+              'Daten in Training und Test teilen, Fehlerarten zählen und sehen, warum 95 % Genauigkeit nichts wert sein können. Verzerrung durch lückenhafte Daten, Lernkurven und falsche Beschriftungen. Mit Aufgaben.',
+              'Split data into training and test sets, count kinds of errors and see why 95 % accuracy can be worthless. Bias from gaps in the data, learning curves and wrong labels. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifikator', 'Trainingsdaten', 'Testdaten', 'Beschriftung', 'Label', 'Konfusionsmatrix', 'Genauigkeit', 'Trefferquote', 'Recall', 'Präzision', 'falsch positiv', 'falsch negativ', 'Verzerrung', 'Bias', 'Überanpassung', 'Lernkurve', 'Spamfilter', 'Rauchmelder'],
+              ['machine learning', 'artificial intelligence', 'AI', 'classification', 'classifier', 'training data', 'test data', 'label', 'confusion matrix', 'accuracy', 'recall', 'precision', 'false positive', 'false negative', 'bias', 'overfitting', 'learning curve', 'spam filter', 'smoke detector'],
+            ),
+          },
         ]),
         topic('spielbaum', L('Spielbäume', 'Game trees'), [
           // Nr. 72 in docs/INFORMATIK-PLAN.md

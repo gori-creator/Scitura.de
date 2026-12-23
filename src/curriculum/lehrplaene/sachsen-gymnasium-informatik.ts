@@ -89,6 +89,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "9.2",
           title: L("Lernbereich 2: Künstliche Intelligenz (5 Ustd.)", "Learning area 2: artificial intelligence (5 lessons)"),
           summary: L("Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren.", "Subfields of AI, supervised and unsupervised machine learning, data and model, assessing the methods."),
+          simulations: ["klassifikation"],
         },
         {
           code: "9.3",
@@ -162,13 +163,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK4",
           title: L("Grundkurs LB 4: Informationssicherheit (10 Ustd.)", "Basic course LA 4: information security (10 lessons)"),
           summary: L("Datensicherheit, Datensicherung und Datenschutz, Grundprinzipien kryptographischer Verfahren, Schlüsselpaare, Einweg- und Falltürfunktion, digitale Signaturen.", "Data security, backup and data protection, basic principles of cryptographic methods, key pairs, one-way and trapdoor functions, digital signatures."),
-          simulations: ["asymmetrische-verschluesselung", "passwoerter", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur"],
         },
         {
           code: "GK5",
           title: L("Grundkurs LB 5: Datenmanagement (18 Ustd.)", "Basic course LA 5: data management (18 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, relationales Datenmodell (ER-Modell, Relationenmodell), SQL-Abfragen und Datenvisualisierung, maschinelles Lernen auf Daten.", "Open data and big data, data life cycle, relational data model (ER model, relation model), SQL queries and data visualisation, machine learning on data."),
-          simulations: ["sql-abfragen", "er-modell"],
+          simulations: ["sql-abfragen", "er-modell", "klassifikation"],
         },
         {
           code: "GK6",
@@ -238,13 +239,13 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK9",
           title: L("Leistungskurs LB 9: Datenmanagement (35 Ustd.)", "Advanced course LA 9: data management (35 lessons)"),
           summary: L("Open Data und Big Data, Data Life Cycle, Datenquellen und Bias, Datenbankmodelle (relational, objektorientiert, hierarchisch), relationales Modell, Datenaustausch (XML, CSV, SQL-Dump).", "Open data and big data, data life cycle, data sources and bias, database models (relational, object-oriented, hierarchical), relational model, data exchange (XML, CSV, SQL dump)."),
-          simulations: ["sql-abfragen", "er-modell", "datenspuren"],
+          simulations: ["sql-abfragen", "er-modell", "klassifikation", "datenspuren"],
         },
         {
           code: "LK10",
           title: L("Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.)", "Advanced course LA 10: artificial intelligence (18 lessons)"),
           summary: L("Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen.", "Basics of AI, applying machine learning methods, social effects."),
-          simulations: ["neuronales-netz", "naechste-nachbarn"],
+          simulations: ["neuronales-netz", "naechste-nachbarn", "klassifikation"],
         },
         {
           code: "LK11",
