@@ -100,7 +100,7 @@ Der vordere, um $\Delta t' = \beta L_0 / c = 0{,}6 \cdot 1200\,\text{m} / (300\,
 
 </details>
 
-**5. Raumartig oder nicht?** Ereignis B liegt $\Delta x = 4$ Ls und $\Delta ct = 2$ Ls von A entfernt. Kann A B verursachen? Bei welchem $\beta$ sind beide gleichzeitig? [Aufgabe laden](?mode=kausal&kx=4&kt=2&kb=0&_hide=1)
+**5. Raumartig oder nicht?** Ereignis B liegt $\Delta x = 4$ Ls und $\Delta ct = 2$ Ls von A entfernt. Kann A die Ursache von B sein? Bei welchem $\beta$ sind beide gleichzeitig? [Aufgabe laden](?mode=kausal&kx=4&kt=2&kb=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
