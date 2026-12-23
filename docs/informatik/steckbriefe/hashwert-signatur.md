@@ -57,4 +57,4 @@ Alle Namen und Adressen sind erfunden (`.example`), nichts wird gespeichert oder
 
 ## Bilder
 
-Vorhandene Fotos wiederverwendet (Siegel, Ausweis, Briefumschlag, Kiste, Paket, Laptop, Server, Torte, Stempel); neu auf der Wunschliste (Runde 119): Mixer, Fleischwolf, Fingerabdruck, Paket mit Klebeband, Füller, Urkunde, Salzstreuer. Jedes hat eine gezeichnete Ersatzgrafik.
+Neun vorhandene Fotos wiederverwendet (Ausweiskarte, Briefsiegel, Karteikasten, Lupe, Paket, Siegelstempel, Stempel, Torte, Zahlenschloss); neu auf der Wunschliste (Runde 119): Mixer, Fleischwolf, Fingerabdruck, Füller, Urkunde, Salzstreuer. Jedes hat eine gezeichnete Ersatzgrafik.

@@ -168,7 +168,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "10.3",
           title: L("IMP Informatik: Asymmetrische Verschlüsselung", "IMP computer science: asymmetric encryption"),
           summary: L("Schlüsselaustausch mit öffentlichem und privatem Schlüssel, Signieren, Vergleich mit symmetrischen Verfahren, Zertifizierung gegen Man-in-the-Middle, Arbeiten mit einem didaktischen Werkzeug.", "Key exchange with public and private keys, signing, comparison with symmetric methods, certification against man-in-the-middle attacks, working with a didactic tool."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur"],
         },
         {
           code: "10.M1",
@@ -248,7 +248,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "BF8",
           title: L("Basisfach: Informationsgesellschaft und Datensicherheit", "Basic course: information society and data security"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung im Vergleich, Signatur, Einwegfunktionen, kryptographische Ziele, Public-Key-Infrastrukturen, Datenschutz und Datensicherheit, massenhafte Datenerhebung bewerten.", "Comparing symmetric and asymmetric encryption, signatures, one-way functions, cryptographic goals, public-key infrastructures, data protection and security, assessing mass data collection."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur"],
         },
         {
           code: "BF9",
@@ -266,7 +266,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF1",
           title: L("Leistungsfach: Bitebene", "Advanced course: bit level"),
           summary: L("Zweierkomplement und Rechnen mit Überlauf, Festkommadarstellung, Erweiterung von Textcodierungen (Codepages, Escape), Huffman und LZW von Hand, Hashfunktionen (Nichtumkehrbarkeit, Kollisionen, Integritätsprüfung).", "Twos complement and overflow, fixed-point representation, extending text encodings (code pages, escapes), Huffman and LZW by hand, hash functions (non-invertibility, collisions, integrity checks)."),
-          simulations: ["binaer-rechnen", "zeichencodierung"],
+          simulations: ["binaer-rechnen", "zeichencodierung", "hashwert-signatur"],
         },
         {
           code: "LF2",
@@ -308,7 +308,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "LF8",
           title: L("Leistungsfach: Informationsgesellschaft und Datensicherheit", "Advanced course: information society and data security"),
           summary: L("Wie im Basisfach, zusätzlich kryptologische Hashfunktionen, digitale Zertifikate und Vertrauensmodelle, Angriffe wie SQL-Injection, DDoS und Phishing, Schutzmaßnahmen.", "As in the basic course, in addition cryptographic hash functions, digital certificates and trust models, attacks such as SQL injection, DDoS and phishing, protective measures."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur"],
         },
         {
           code: "LF9",

@@ -48,7 +48,7 @@ export const sachsenAnhaltGymnasiumInformatik: StateCurriculum = {
               code: "9.2.1",
               title: L("Daten, Codierung und Zahlensysteme", "Data, coding and number systems"),
               summary: L("Information als kontextbezogene Interpretation von Daten, Maßeinheiten und Kodierung, Zahlensysteme der Informatik, Dateiformate, Datensicherheit.", "Information as context-dependent interpretation of data, units and coding, number systems of computing, file formats, data security."),
-              simulations: ["binaerzahlen", "zeichencodierung", "datenmengen"],
+              simulations: ["binaerzahlen", "zeichencodierung", "datenmengen", "hashwert-signatur"],
             },
             {
               code: "9.2.2",

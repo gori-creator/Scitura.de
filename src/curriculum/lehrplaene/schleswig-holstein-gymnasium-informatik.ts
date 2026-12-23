@@ -82,7 +82,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "hashwert-signatur"],
         },
         {
           code: "N3",

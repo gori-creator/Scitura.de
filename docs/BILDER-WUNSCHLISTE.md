@@ -1,5 +1,45 @@
 # Bilder-Wunschliste
 
+## Runde 119 · Informatik: Bilder für `hashwert-signatur` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r119-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Texte, Hashwerte, Bit, Zertifikate und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. 9 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/hashwert-signatur.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mixer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 2 | `fleischwolf.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 3 | `fingerabdruck.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 4 | `fuellfederhalter.webp` | 512 × 384 | transparent | hashwert-signatur | mittel | offen |
+| 5 | `urkunde.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 6 | `salzstreuer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Hashwert: Vergleich und Rückwärts; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Standmixer |
+| 2 | Hashwert: Rechenweg; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Fleischwolf |
+| 3 | Hashwert: Vergleich; Üben | ca. 230 × 220 / ca. 170 × 150 | Ringe eines Fingerabdrucks |
+| 4 | Üben | ca. 230 × 220 / ca. 170 × 150 | Füller mit Schriftzug |
+| 5 | Zertifikat; Üben | ca. 230 × 220 / ca. 170 × 150 | Blatt mit Zeilen und Siegel |
+| 6 | Passwörter mit Salt; Üben | ca. 230 × 220 / ca. 170 × 150 | Salzstreuer mit Körnern |
+
+### Prompts
+
+1. `mixer.webp`: „A kitchen stand blender with a clear glass jug containing a swirl of mixed fruit puree, seen from the front at a slight angle“
+2. `fleischwolf.webp`: „A traditional hand crank meat grinder made of cast metal, clamped base, seen from the side at a slight angle, a few thin strands coming out of the front“
+3. `fingerabdruck.webp`: „A single large blue ink fingerprint on a small white card, seen from above, clearly visible ridges“
+4. `fuellfederhalter.webp`: „A dark blue fountain pen with a golden nib lying diagonally next to a short flowing ink stroke“
+5. `urkunde.webp`: „A cream coloured certificate sheet with a red wax seal and a ribbon, blank decorative lines instead of writing, seen from above at a slight angle“
+6. `salzstreuer.webp`: „A glass salt shaker with a metal lid, a few salt grains scattered beside it, seen from the front“
+7. Titelbild (`hashwert-signatur.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a large fingerprint next to a sealed envelope with a red wax seal and a small brass padlock“
+
 ## Runde 115 · Informatik: Bilder für `vigenere` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r115-<lauf>`.

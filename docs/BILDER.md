@@ -4713,6 +4713,28 @@ Steckbrief: `docs/informatik/steckbriefe/asymmetrische-verschluesselung.md`. Abl
 | `uhr` | `src/assets/sims/asymmetrische-verschluesselung/wanduhr.webp` | 512 × 384 | Kleine Zahlen, Rechnen; Üben | runde Uhr mit zwei Zeigern |
 | `chip` | `src/assets/sims/asymmetrische-verschluesselung/chipkarte.webp` | 512 × 384 | Kleine Zahlen, Angriff auf n; Üben | Karte mit goldenem Chip |
 
+### Hashwerte und digitale Signatur (hashwert-signatur)
+
+Steckbrief: `docs/informatik/steckbriefe/hashwert-signatur.md`. Ablage `src/assets/sims/hashwert-signatur/`. Neun Fotos sind aus anderen Simulationen übernommen; sechs neue stehen als Runde 119 auf der Wunschliste, bis dahin zeigt die Simulation die Ersatzgrafik. Texte, Hashwerte, Bit, Zertifikate und Tabellen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `mixer` | `src/assets/sims/hashwert-signatur/mixer.webp` | 512 × 384 | Hashwert (Vergleich, Rückwärts); Üben | gezeichneter Standmixer |
+| `wolf` | `src/assets/sims/hashwert-signatur/fleischwolf.webp` | 512 × 384 | Hashwert (Rechenweg); Üben | gezeichneter Fleischwolf |
+| `finger` | `src/assets/sims/hashwert-signatur/fingerabdruck.webp` | 512 × 384 | Hashwert (Vergleich); Üben | Ringe eines Fingerabdrucks |
+| `fueller` | `src/assets/sims/hashwert-signatur/fuellfederhalter.webp` | 512 × 384 | Üben | Füller mit Schriftzug |
+| `urkunde` | `src/assets/sims/hashwert-signatur/urkunde.webp` | 512 × 384 | Zertifikat; Üben | Blatt mit Zeilen und Siegel |
+| `salz` | `src/assets/sims/hashwert-signatur/salzstreuer.webp` | 512 × 384 | Passwörter mit Salt; Üben | Salzstreuer mit Körnern |
+| `torte` | `src/assets/sims/hashwert-signatur/torte.webp` (aus `geburtstagsproblem/torte.webp`) | 535 × 485 | Kollisionen; Üben | Torte mit Kerzen |
+| `kartei` | `src/assets/sims/hashwert-signatur/karteikasten.webp` (aus `listen/karteikasten.webp`) | 512 × 384 | Passwörter; Üben | Kasten mit Karten |
+| `siegel` | `src/assets/sims/hashwert-signatur/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | 512 × 384 | Üben | Siegelstempel und Siegel |
+| `briefsiegel` | `src/assets/sims/hashwert-signatur/brief-siegel.webp` (aus `transposition/brief-siegel.webp`) | 512 × 384 | Signatur; Üben | Umschlag mit Siegel |
+| `stempel` | `src/assets/sims/hashwert-signatur/stempel.webp` (aus `halteproblem/stempel.webp`) | 512 × 384 | Signatur | Stempel mit Haken |
+| `ausweis` | `src/assets/sims/hashwert-signatur/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | 512 × 384 | Zertifikat | Ausweiskarte mit Siegel |
+| `paket` | `src/assets/sims/hashwert-signatur/paket.webp` (aus `routing/paket.webp`) | 512 × 384 | Integrität; Üben | Paket mit Etikett |
+| `zahlen` | `src/assets/sims/hashwert-signatur/zahlenschloss.webp` (aus `transposition/zahlenschloss.webp`) | 512 × 384 | Passwörter (Hashwert) | Zahlenschloss |
+| `lupe` | `src/assets/sims/hashwert-signatur/lupe.webp` (aus `zeichencodierung/lupe.webp`) | 384 × 384 | Integrität | Lupe |
+
 ### Wie eine Webseite zu dir kommt (internet-weg)
 
 Steckbrief: `docs/informatik/steckbriefe/internet-weg.md`. Ablage `src/assets/sims/internet-weg/`. Elf Fotos (Runde 31 Nr. 1–11): 8 eingebaut 22.12.2026, 3 noch offen (`umleitungsschild.webp`, `seekabel.webp`, `strassenschild.webp`), dort steht die Ersatzgrafik; Titelbild Runde 31 Nr. 12, eingebaut. Netz, Nachrichten, Browserfenster, Adressen und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 31.

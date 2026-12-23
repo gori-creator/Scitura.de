@@ -1039,7 +1039,22 @@ export const informatik: Subject = {
         ]),
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md
-          planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
+          {
+            id: 'hashwert-signatur',
+            status: 'ready',
+            slug: L('hashwert-digitale-signatur', 'hash-values-digital-signatures'),
+            title: L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'),
+            summary: L(
+              'Hashwerte vergleichen, Kollisionen suchen, eine Datei prüfen, unterschreiben, eine Zertifikatskette durchgehen und Passwörter mit Salt speichern. Mit Aufgaben.',
+              'Compare hash values, search for collisions, check a file, sign, walk through a certificate chain and store passwords with salt. With tasks.',
+            ),
+            grades: [9, 13],
+            kmk: [],
+            keywords: L(
+              ['Hashwert', 'Hashfunktion', 'Kollision', 'digitale Signatur', 'Zertifikat', 'Zertifikatskette', 'Integrität', 'Prüfsumme', 'Salt', 'Passwort', 'Einbahnfunktion', 'Geburtstagsproblem', 'HTTPS'],
+              ['hash value', 'hash function', 'collision', 'digital signature', 'certificate', 'certificate chain', 'integrity', 'checksum', 'salt', 'password', 'one-way function', 'birthday problem', 'HTTPS'],
+            ),
+          },
         ]),
         topic('one-time-pad', L('One-Time-Pad und XOR', 'One-time pad and XOR'), [
           // Nr. 61 in docs/INFORMATIK-PLAN.md
