@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **154 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **151 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (68)
+## Informatik (65)
 
 ### Baden-Württemberg · Gymnasium (2)
 
@@ -408,7 +408,7 @@ Alle Lernbereiche haben eine Simulation.
 | 11–13 | LF7 | Leistungsfach: Deklarative Programmierung | Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional). |
 | 11–13 | LF9 | Leistungsfach: Wechselwirkungen zwischen Informatiksystemen, Individuum und Gesellschaft | Chancen und Risiken der Informationstechnik, ethische Aspekte, Datenschutz und Datensicherheit, einfache Rechtsgrundlagen. |
 
-### Saarland · Gymnasium (10)
+### Saarland · Gymnasium (8)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
@@ -418,17 +418,14 @@ Alle Lernbereiche haben eine Simulation.
 | 7 | 7.4.1 | Künstliche Intelligenz: Spiele und Künstliche Intelligenz (ca. 15 %) › Zwei-Spieler-Spiele, Spielbäume und Turing-Test | Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner. |
 | 8 | 8.1.1 | IT-Sicherheit: Datensicherheit und klassische Kryptologie (ca. 30 %) › Schutzziele der Datensicherheit | Vertraulichkeit, Integrität und Authentizität sowie Maßnahmen zu ihrer Umsetzung. |
 | 8 | 8.3.1 | Information und Daten: Daten darstellen und verarbeiten (Tabellenkalkulation) (ca. 20 %) › Grundlagen der Tabellenkalkulation, Daten darstellen und verarbeiten | Mappe, Arbeitsblatt, Zelle; Attributname und -wert, Datensatz, Datentypen; Sortieren und Filtern; Formeln, relative und absolute Adressierung, EVA-Prinzip; Diagramme. |
-| 8 | 8.4.1 | Künstliche Intelligenz: Einführung in das Maschinelle Lernen (ca. 15 %) › ML im Kontext von KI und am Beispiel von Klassifikationsaufgaben | KI-Anwendungen im Alltag, Meilensteine; Klassifikator mit Trainingsdaten erstellen, mit Testdaten bewerten, Chancen und Risiken. |
 | 9 | 9.1.1 | Information und Daten: Datenbankentwurf und -abfragen (ca. 55 %) › Datenbanksysteme | Datenbasis und Datenbankmanagementsystem, Beispiele aus dem Alltag, Risiken beim Umgang mit personenbezogenen Daten. |
-| 9 | 9.2.2 | Künstliche Intelligenz: Maschinelles Lernen am Beispiel von Entscheidungsbäumen (ca. 45 %) › Chancen und Risiken | Beispiele aus dem Alltag (z. B. Empfehlungsdienste, autonomes Fahren) und ethische Leitlinien für maschinelles Lernen. |
 | 10 | 10.3.1 | Künstliche Intelligenz: Sprachmodelle (ca. 25 %) › Sprachmodelle: n-Gramm-Analyse und Textgenerierung | Regelbasierte Systeme und n-Gramm-Modelle, n-Gramm-Wahrscheinlichkeiten aus Textkörpern, Auswahl des Folgewortes mit Sampling-Strategien, Halluzination, Vergleich mit modernen LLMs. |
 
-### Sachsen · Gymnasium (5)
+### Sachsen · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | 7.2 | Lernbereich 2: Informatiksysteme (6 Ustd.) | Hardwarekomponenten, EVA-Modell mit Speichern, Graphen für Ein- und Ausgabe, Betriebssysteme, Dateitypen. |
-| 9 | 9.2 | Lernbereich 2: Künstliche Intelligenz (5 Ustd.) | Teilgebiete der KI, überwachtes und unüberwachtes maschinelles Lernen, Datenbasis und Modell, Beurteilung der Verfahren. |
 | 11/12 | GK8 | Grundkurs LB 8A/8B/8C (Wahl eines Lernbereichs): Künstliche Intelligenz, Softwareentwicklung, Prozessautomatisierung (je 8 Ustd.) | KI-Grundlagen mit maschinellem Lernen (u. a. lineare Regression) und gesellschaftlichen Auswirkungen, Ansätze der Softwareentwicklung (Model-View-Controller), Prozessautomatisierung. |
 | 11/12 | LK5 | Leistungskurs LB 5: Softwareentwicklung (15 Ustd.) | Model-View-Controller, Ansätze der Softwareentwicklung, Versionsverwaltung, agile Methoden. |
 | 11/12 | LK12 | Leistungskurs LB 12A–12D (Wahl): Quanteninformatik, 3D-Modellierung, Prozessautomatisierung, Webtechnologien (je 10 Ustd.) | Wahlbereiche zur Vertiefung. |

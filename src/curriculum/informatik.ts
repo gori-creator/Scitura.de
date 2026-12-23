@@ -1248,7 +1248,21 @@ export const informatik: Subject = {
         ]),
         topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
           // Nr. 68 in docs/INFORMATIK-PLAN.md
-          planned('klassifikation', L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'), [7, 13]),
+          {
+            id: 'klassifikation',
+            status: 'ready',
+            slug: L('trainieren-und-testen', 'training-and-testing'),
+            title: L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'),
+            summary: L(
+              'Daten in Training und Test teilen, Fehlerarten zählen und sehen, warum 95 % Genauigkeit nichts wert sein können. Verzerrung durch lückenhafte Daten, Lernkurven und falsche Beschriftungen. Mit Aufgaben.',
+              'Split data into training and test sets, count kinds of errors and see why 95 % accuracy can be worthless. Bias from gaps in the data, learning curves and wrong labels. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifikator', 'Trainingsdaten', 'Testdaten', 'Beschriftung', 'Label', 'Konfusionsmatrix', 'Genauigkeit', 'Trefferquote', 'Recall', 'Präzision', 'falsch positiv', 'falsch negativ', 'Verzerrung', 'Bias', 'Überanpassung', 'Lernkurve', 'Spamfilter', 'Rauchmelder'],
+              ['machine learning', 'artificial intelligence', 'AI', 'classification', 'classifier', 'training data', 'test data', 'label', 'confusion matrix', 'accuracy', 'recall', 'precision', 'false positive', 'false negative', 'bias', 'overfitting', 'learning curve', 'spam filter', 'smoke detector'],
+            ),
+          },
         ]),
         topic('spielbaum', L('Spielbäume', 'Game trees'), [
           // Nr. 72 in docs/INFORMATIK-PLAN.md

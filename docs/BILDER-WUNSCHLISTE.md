@@ -1,5 +1,58 @@
 # Bilder-Wunschliste
 
+## Runde 123 · Informatik: Bilder für `klassifikation` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r123-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Diagramme, Punkte, Tabellen und Matrizen zeichnet die Simulation selbst; die Fotos zeigen die Dinge, um die es geht. Neun weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/klassifikation.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `birne.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 2 | `apfel-rot.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 3 | `apfel-gruen.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 4 | `hund-klein.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 5 | `rauchmelder.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 6 | `schraube.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 7 | `mutter.webp` | 512 × 384 | transparent | klassifikation | hoch | offen |
+| 8 | `sortierband.webp` | 512 × 384 | transparent | klassifikation | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Training und Test, Verzerrung (Klasse Birne) | ca. 150 × 110 / ca. 100 × 80 | Gezeichnete Birne |
+| 2 | Verzerrung: fehlende Gruppe „rote Äpfel“ | ca. 150 × 110 / ca. 100 × 80 | Dunkler gezeichneter Apfel |
+| 3 | Verzerrung: Gruppe „grüne Äpfel“, gleiche Lage wie der rote Apfel | ca. 150 × 110 / ca. 100 × 80 | Grüner gezeichneter Apfel |
+| 4 | Verzerrung: fehlende Gruppe „kleine Hunde“ | ca. 150 × 110 / ca. 100 × 80 | Kleiner gezeichneter Hund |
+| 5 | Fehlerarten: Rauchmelder; Üben | ca. 150 × 110 / ca. 100 × 80 | Gezeichneter Rauchmelder mit Rauch |
+| 6 | Training, Genauigkeit, Verzerrung | ca. 150 × 110 / ca. 100 × 80 | Gezeichnete Schraube |
+| 7 | Genauigkeit, Verzerrung | ca. 150 × 110 / ca. 100 × 80 | Gezeichnete Sechskantmutter |
+| 8 | Genauigkeit und Training; Üben | ca. 150 × 110 / ca. 100 × 80 | Förderband mit Schraube und Mutter |
+
+### Prompts
+
+1. > A ripe yellow-green pear standing upright with stem and one small leaf, seen from the front at a slightly raised angle
+2. > A single deep red apple with stem, seen from the front at a slightly raised angle
+3. > A single bright green apple with stem, same view and light as the red apple, seen from the front at a slightly raised angle
+4. > A small friendly dog of terrier size sitting, full body, seen from the front at a slight angle
+5. > A white round smoke detector with a slim slotted rim and a tiny red indicator light, seen from below at a slight angle
+6. > A single steel hex-head bolt lying at a slight angle, clear thread, seen from above
+7. > A single steel hexagon nut lying flat and slightly tilted so the thread inside is visible, seen from above at a raised angle
+8. > A short toy-sized conveyor belt with a few steel bolts and nuts on it, a small camera on a stand above it, seen from a raised angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/klassifikation.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 9 | `klassifikation` | a wooden sorting table with two shallow trays, green and red apples in one and pears in the other, a small kitchen scale beside them and a stack of blank index cards | offen |
+
 ## Runde 120 · Informatik: Bilder für `passwoerter` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–117 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r120-<lauf>`.
