@@ -42,6 +42,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I1",
           title: L("Informatiksysteme: Geräte und Systeme", "Computer systems: devices and systems"),
           summary: L("Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte.", "Range of computer systems from single devices to cloud applications, personal devices, smart devices, protection mechanisms (authentication), influence of ubiquitous computer systems, chances and risks of artificial intelligence, ecological and economic effects."),
+          simulations: ["passwoerter"],
         },
         {
           code: "I2",
@@ -70,7 +71,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A3",
           title: L("Algorithmen und Programmierung: Standardalgorithmen", "Algorithms and programming: standard algorithms"),
           summary: L("Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit.", "Subprograms with parameters and return values, local variables, linear search, list as a dictionary (insert, delete, search, filter), dictionary attack on passwords and password security."),
-          simulations: ["pseudocode-werkstatt", "suchen", "listen"],
+          simulations: ["pseudocode-werkstatt", "suchen", "listen", "passwoerter"],
         },
         {
           code: "N1",
@@ -82,7 +83,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "passwoerter"],
         },
         {
           code: "N3",

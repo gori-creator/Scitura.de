@@ -37,7 +37,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.3",
           title: L("Datenschutz und Datensicherheit", "Data protection and data security"),
           summary: L("Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.", "Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "transposition"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "transposition", "passwoerter"],
         },
         {
           code: "S1.4",

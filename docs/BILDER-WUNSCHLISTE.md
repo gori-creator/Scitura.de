@@ -1,5 +1,44 @@
 # Bilder-Wunschliste
 
+## Runde 120 · Informatik: Bilder für `passwoerter` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–117 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r120-<lauf>`.
+
+Zahlen, Zahlenräder, Zeitstrahl, Tabellen und Abläufe zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Zwölf weitere Fotos sind schon da und aus anderen Simulationen übernommen (Zahlenschloss, Stoppuhr, Server, Laptop, Zettel, Wörterbuch, Würfel, Schlüsselbund, Haustür, Smartphone, Tastenschloss, Chipkarte). Steckbrief: `docs/informatik/steckbriefe/passwoerter.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fahrradschloss.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 2 | `tresor.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 3 | `monitor-zettel.webp` | 512 × 384 | transparent | passwoerter | hoch | offen |
+| 4 | `hausschluessel.webp` | 512 × 384 | transparent | passwoerter | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Anzahl Möglichkeiten (Kachel unten); Üben | ca. 150 × 110 / ca. 110 × 90 | Spiralschloss mit Zahlenringen |
+| 2 | Anzahl Möglichkeiten; Passwortmanager; Üben | ca. 110 × 75 / ca. 110 × 90 | Tresor mit Drehrad |
+| 3 | Wörterbuchangriff; Merksatz; Üben („Notizzettel am Bildschirm“) | ca. 150 × 110 / ca. 110 × 90 | Bildschirm mit gelbem Zettel |
+| 4 | Wiederverwenden („Hausschlüssel für alle Türen“); Üben | ca. 150 × 110 / ca. 110 × 90 | einzelner Schlüssel |
+
+### Prompts
+
+1. > A coiled steel cable bicycle lock with a black combination cylinder with four number rings without any digits, lying flat, seen from slightly above
+2. > A small closed grey steel safe with a round dial without digits and a handle, front view at a slight angle
+3. > A plain modern computer monitor with a dark blank screen and one blank yellow sticky note stuck to the lower corner of its frame, front view
+4. > A single ordinary brass house key lying flat on its own, no key ring
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 5 | `passwoerter` | a brass combination padlock with four blank number wheels closing a small wooden chest on a desk, next to it a smartphone with a dark screen and a key ring, no writing, seen from above at an angle | offen |
+
 ## Runde 117 · Informatik: Bilder für `diffie-hellman` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–116 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r117-<lauf>`.

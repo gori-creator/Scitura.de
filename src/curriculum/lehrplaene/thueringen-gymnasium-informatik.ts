@@ -25,7 +25,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.1",
           title: L("Informatiksysteme kompetent nutzen", "Using computer systems competently"),
           summary: L("Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.", "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."),
-          simulations: ["objekte-klassen"],
+          simulations: ["objekte-klassen", "passwoerter"],
         },
         {
           code: "2.1.2",
