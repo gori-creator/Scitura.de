@@ -162,7 +162,7 @@ const EP_UNITS: CurriculumUnit[] = [
           'Ursachen für Bewegungsänderungen, Wechselwirkungsprinzip und Trägheit, mit Impuls- oder Kraftbegriff.',
           'Causes of changes in motion, the interaction principle and inertia, using momentum or force.',
         ),
-        simulations: ['kraefteaddition', 'kreisbewegung', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'GF-P.3',
@@ -218,7 +218,7 @@ const EP_UNITS: CurriculumUnit[] = [
           'Ursachen für Bewegungsänderungen, Wechselwirkungsprinzip und Trägheit, ausgebaut zum Wechselwirkungskonzept.',
           'Causes of changes in motion, the interaction principle and inertia, built up into the concept of interaction.',
         ),
-        simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze'],
+        simulations: ['kraefteaddition', 'schiefe-ebene', 'kreisbewegung', 'newtonsche-gesetze', 'kleine-schritte'],
       },
       {
         code: 'LF-P.3',
