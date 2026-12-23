@@ -21,13 +21,18 @@ export interface BorderState {
   edited: boolean;
   hidden: boolean;
 }
+/** Zahl mit Einheit; ohne Einheit (Seiten) mit dem Namen des Merkmals. */
+function withUnit(n: string, unit: string, name: string): string {
+  return `${n}\u00a0${unit || name}`;
+}
+
 export function borderMessage(v: Tv, s: BorderState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const i = s.selected;
   const p = i === null ? null : s.points[i];
   if (p && i !== null) {
     const [fx, fy] = s.set.features;
-    return { text: v.tr('bSelected', { n: pointName(i), c: s.set.classes[p.c][v.lang], x: v.fmt.num(value(fx, p.x), fx.digits), y: v.fmt.num(value(fy, p.y), fy.digits) }), tone: 'info' };
+    return { text: v.tr('bSelected', { n: pointName(i), c: s.set.classes[p.c][v.lang], x: withUnit(v.fmt.num(value(fx, p.x), fx.digits), fx.unit[v.lang], fx.name[v.lang]), y: withUnit(v.fmt.num(value(fy, p.y), fy.digits), fy.unit[v.lang], fy.name[v.lang]) }), tone: 'info' };
   }
   return { text: v.tr(s.edited ? 'bEdited' : 'bStart', { k: Math.min(s.k, s.points.length) }), tone: 'info' };
 }

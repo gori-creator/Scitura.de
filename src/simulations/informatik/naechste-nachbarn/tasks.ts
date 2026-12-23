@@ -164,7 +164,7 @@ export function makeTask(n: number): Task {
         ...base,
         grid: { size: 14, points: [point(x + a, y + b, 'P')], query: { x, y } },
         question: both((l) =>
-          l === 'de' ? `Berechne den euklidischen Abstand zwischen dem neuen Punkt (${x} | ${y}) und P (${x + a} | ${y + b}).` : `Calculate the Euclidean distance between the new point (${x} | ${y}) and P (${x + a} | ${y + b}).`,
+          l === 'de' ? `Berechne den euklidischen Abstand zwischen dem neuen Punkt (${x}\u00a0|\u00a0${y}) und P\u00a0(${x + a}\u00a0|\u00a0${y + b}).` : `Calculate the Euclidean distance between the new point (${x}\u00a0|\u00a0${y}) and P\u00a0(${x + a}\u00a0|\u00a0${y + b}).`,
         ),
         answer: c,
         solution: both(() => `d = √(${a}² + ${b}²) = √${a * a + b * b} = ${c}`),
@@ -179,7 +179,7 @@ export function makeTask(n: number): Task {
         ...base,
         grid: { size: 12, points: [point(x + a, y + b, 'P')], query: { x, y } },
         question: both((l) =>
-          l === 'de' ? `Stadtplan mit Straßenraster: Berechne den Manhattan-Abstand zwischen (${x} | ${y}) und P (${x + a} | ${y + b}).` : `Street grid: calculate the Manhattan distance between (${x} | ${y}) and P (${x + a} | ${y + b}).`,
+          l === 'de' ? `Stadtplan mit Straßenraster: Berechne den Manhattan-Abstand zwischen (${x}\u00a0|\u00a0${y}) und P\u00a0(${x + a}\u00a0|\u00a0${y + b}).` : `Street grid: calculate the Manhattan distance between (${x}\u00a0|\u00a0${y}) and P\u00a0(${x + a}\u00a0|\u00a0${y + b}).`,
         ),
         answer: a + b,
         solution: both(() => `d = |${x + a} − ${x}| + |${y + b} − ${y}| = ${a} + ${b} = ${a + b}`),
@@ -278,8 +278,8 @@ export function makeTask(n: number): Task {
         ...base,
         question: both((l) =>
           l === 'de'
-            ? `Normieren auf 0 bis 10: Die Massen liegen zwischen ${lo} g und ${lo + span} g. Welchen Wert bekommt eine Frucht mit ${num(v).de} g?`
-            : `Normalise to 0–10: the masses range from ${lo} g to ${lo + span} g. Which value does a fruit of ${num(v).en} g get?`,
+            ? `Normieren auf 0 bis 10: Die Massen liegen zwischen ${lo}\u00a0g und ${lo + span}\u00a0g. Welchen Wert bekommt eine Frucht mit ${num(v).de}\u00a0g?`
+            : `Normalise to 0–10: the masses range from ${lo}\u00a0g to ${lo + span}\u00a0g. Which value does a fruit of ${num(v).en}\u00a0g get?`,
         ),
         answer: step,
         solution: both((l) => `(${num(v)[l]} − ${lo}) : ${span} · 10 = ${step}`),

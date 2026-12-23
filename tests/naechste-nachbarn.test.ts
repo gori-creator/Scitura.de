@@ -428,7 +428,7 @@ describe('Aufgaben 1–999', () => {
 });
 
 describe('Simulation', () => {
-  const byKey = new Map(sim.params.map((p) => [p.key, p]));
+  const byKey = new Map<string, (typeof sim.params)[number]>(sim.params.map((p) => [p.key, p]));
   it('jeder Wert jedes Beispiels kommt an', () => {
     expect(sim.presets!.length).toBeGreaterThanOrEqual(6);
     expect(new Set(sim.presets!.map((p) => p.id)).size).toBe(sim.presets!.length);

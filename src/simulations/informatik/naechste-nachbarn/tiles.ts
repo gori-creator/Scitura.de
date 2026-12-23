@@ -140,25 +140,14 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     leaf(p, 80, 14);
   },
   zitrone: (p) => {
-    p.path(
-      [
-        [28, 66],
-        [40, 62],
-        [42, 56],
-        [58, 38],
-        [88, 34],
-        [116, 50],
-        [120, 58],
-        [134, 62],
-        [120, 70],
-        [106, 90],
-        [76, 98],
-        [48, 84],
-        [42, 72],
-      ],
-      p.fill(2, 0.45),
-      true,
-    );
+    // Glattes Oval mit zwei kurzen Spitzen
+    const outline = Array.from({ length: 40 }, (_, i) => {
+      const t = (i / 40) * Math.PI * 2;
+      const tip = 1 + 0.16 * Math.abs(Math.cos(t)) ** 14;
+      return [80 + 46 * tip * Math.cos(t), 68 + 31 * Math.sin(t)] as const;
+    });
+    p.path(outline, p.fill(2, 0.45), true);
+    leaf(p, 92, 30);
   },
   waage: (p) => {
     p.box(30, 58, 100, 46, p.grey);
