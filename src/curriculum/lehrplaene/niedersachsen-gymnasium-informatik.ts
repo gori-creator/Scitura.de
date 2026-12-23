@@ -37,13 +37,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S1.3",
           title: L("Datenschutz und Datensicherheit", "Data protection and data security"),
           summary: L("Missbrauch von Daten, sichere Passwörter, Verschlüsselung durch Substitution und Transposition (Caesar, Vigenère), asymmetrische Verfahren und digitale Signatur, AGB und informationelle Selbstbestimmung.", "Misuse of data, secure passwords, encryption by substitution and transposition (Caesar, Vigenère), asymmetric methods and digital signature, terms of use and informational self-determination."),
-          simulations: ["caesar", "asymmetrische-verschluesselung"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "transposition", "hashwert-signatur", "datenspuren", "passwoerter"],
         },
         {
           code: "S1.4",
           title: L("Verwaltung von Daten", "Managing data"),
           summary: L("Daten in Tabellen, Schlüssel, Filtern und Sortieren, Suchanfragen und Aggregate, Chancen und Risiken der Datenanalyse.", "Data in tables, keys, filtering and sorting, queries and aggregates, opportunities and risks of data analysis."),
-          simulations: ["sql-abfragen"],
+          simulations: ["sql-abfragen", "datenspuren"],
         },
         {
           code: "S2.1",
@@ -128,12 +128,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.1",
               title: L("Kryptologie", "Cryptology"),
               summary: L("Transposition und Substitution, monoalphabetische Verfahren wie Caesar, Häufigkeitsanalyse und Sicherheit einfacher Verfahren.", "Transposition and substitution, monoalphabetic ciphers such as Caesar, frequency analysis and the security of simple ciphers."),
-              simulations: ["caesar"],
+              simulations: ["caesar", "haeufigkeitsanalyse", "transposition"],
             },
             {
               code: "LF2.2",
               title: L("Datenschutz", "Data protection"),
               summary: L("Rechtliche Rahmenbedingungen im Umgang mit persönlichen Daten, etwa informationelle Selbstbestimmung.", "Legal framework for handling personal data, such as informational self-determination."),
+              simulations: ["datenspuren"],
             },
             {
               code: "LF2.3",
@@ -185,12 +186,13 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.1",
               title: L("Kryptologie", "Cryptology"),
               summary: L("Polyalphabetische Substitution (Vigenère), Sicherheit symmetrischer Verfahren, symmetrische und asymmetrische Verschlüsselung, digitale Signaturen und Zertifikate. Nur eA: ein symmetrisches Verfahren entwerfen, moderne Blockchiffren.", "Polyalphabetic substitution (Vigenère), security of symmetric ciphers, symmetric and asymmetric encryption, digital signatures and certificates. Advanced level only: designing a symmetric cipher, modern block ciphers."),
-              simulations: ["asymmetrische-verschluesselung"],
+              simulations: ["asymmetrische-verschluesselung", "vigenere", "hashwert-signatur"],
             },
             {
               code: "LF2.2",
               title: L("Datenschutz", "Data protection"),
               summary: L("Chancen und Risiken der automatisierten Datenanalyse.", "Opportunities and risks of automated data analysis."),
+              simulations: ["datenspuren"],
             },
             {
               code: "LF2.3",

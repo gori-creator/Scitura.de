@@ -25,6 +25,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D1",
           title: L("Daten und Informationen: Datenerfassung", "Data and information: data collection"),
           summary: L("Daten erheben und digital darstellen, Information und Daten unterscheiden, auf das Relevante reduzieren (Abstraktion, Redundanz), Seriosität von Informationen beurteilen (Metadaten, Mailheader), Analyse großer Datenmengen und Personalisierung bewerten.", "Collecting data and representing it digitally, distinguishing information and data, reducing to what is relevant (abstraction, redundancy), judging credibility of information (metadata, mail headers), assessing analysis of large data sets and personalisation."),
+          simulations: ["datenspuren"],
         },
         {
           code: "D2",
@@ -42,6 +43,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I1",
           title: L("Informatiksysteme: Geräte und Systeme", "Computer systems: devices and systems"),
           summary: L("Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte.", "Range of computer systems from single devices to cloud applications, personal devices, smart devices, protection mechanisms (authentication), influence of ubiquitous computer systems, chances and risks of artificial intelligence, ecological and economic effects."),
+          simulations: ["passwoerter", "klassifikation"],
         },
         {
           code: "I2",
@@ -53,6 +55,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I3",
           title: L("Informatiksysteme: Fehler", "Computer systems: errors"),
           summary: L("Fehlermeldungen und Schadsoftware, Fehler Hard- oder Software zuordnen, Diagnose, Ursachen untersuchen; Datenverlust vermeiden (Backup).", "Error messages and malware, assigning errors to hardware or software, diagnosis, investigating causes; avoiding data loss (backup)."),
+          simulations: ["phishing"],
         },
         {
           code: "A1",
@@ -70,7 +73,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "A3",
           title: L("Algorithmen und Programmierung: Standardalgorithmen", "Algorithms and programming: standard algorithms"),
           summary: L("Unterprogramme mit Parametern und Rückgabewert, lokale Variablen, lineare Suche, Liste als Wörterbuch (Einfügen, Löschen, Suchen, Filtern), Wörterbuchangriff auf Passwörter und Passwortsicherheit.", "Subprograms with parameters and return values, local variables, linear search, list as a dictionary (insert, delete, search, filter), dictionary attack on passwords and password security."),
-          simulations: ["pseudocode-werkstatt", "suchen", "listen"],
+          simulations: ["pseudocode-werkstatt", "suchen", "listen", "passwoerter"],
         },
         {
           code: "N1",
@@ -82,13 +85,13 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "N2",
           title: L("Netzwerke und Internet: Sicherheit in Netzwerken", "Networks and the internet: network security"),
           summary: L("Sicherheitsziele (Geheimhaltung, Authentizität, Integrität), Firewall und HTTPS, symmetrische und asymmetrische Verschlüsselung, digitale Signatur, sicherer Kanal, Authentifizierung mit Passwort, Zertifikat und Zweifaktor.", "Security goals (confidentiality, authenticity, integrity), firewall and HTTPS, symmetric and asymmetric encryption, digital signature, secure channel, authentication with password, certificate and two-factor."),
-          simulations: ["asymmetrische-verschluesselung"],
+          simulations: ["asymmetrische-verschluesselung", "phishing", "passwoerter", "hashwert-signatur"],
         },
         {
           code: "N3",
           title: L("Netzwerke und Internet: Internet und Gesellschaft", "Networks and the internet: the internet and society"),
           summary: L("Internet als Verbund lokaler und globaler Netze, IP-Adresse, URL, DNS, Client-Server und Peer-to-Peer, Internetdienste (WWW, E-Mail), Webserver, Urheberrecht, freie Lizenzen, Datenschutz und informationelle Selbstbestimmung.", "The internet as a network of local and global networks, IP address, URL, DNS, client-server and peer-to-peer, internet services (WWW, e-mail), web server, copyright, free licences, data protection and informational self-determination."),
-          simulations: ["internet-weg", "netzwerk-adressen"],
+          simulations: ["internet-weg", "netzwerk-adressen", "datenspuren"],
         },
       ],
     },
@@ -107,12 +110,13 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "BK2",
           title: L("Betriebs- und Kommunikationssysteme: Betriebssysteme", "Operating and communication systems: operating systems"),
           summary: L("Aufgaben eines Betriebssystems (Datei-, Speicher-, Prozess-, Benutzer- und Rechteverwaltung), Authentifizierung, Dateisystem (FAT, Hierarchie, Verknüpfungen), Zugriffsrechte, Prozesse und ihre Zustände (Ready, Running, Blocked).", "Tasks of an operating system (file, memory, process, user and rights management), authentication, file system (FAT, hierarchy, links), access rights, processes and their states (ready, running, blocked)."),
+          simulations: ["scheduling"],
         },
         {
           code: "BK3",
           title: L("Betriebs- und Kommunikationssysteme: Kommunikationssysteme", "Operating and communication systems: communication systems"),
           summary: L("Schichtenmodell, Adressierung, Paketvermittlung, verbindungslos und verbindungsorientiert, Internet-Protokolle (IP, DNS, HTTP(S), IMAP/SMTP, SSH), Sicherheitsrisiken (Man-in-the-Middle, Phishing, Schadsoftware) und Abwehr, Wegefindung im dezentralen Netz, Sequenzdiagramme und eigene Protokolle, Webanwendungen und Folgen netzbasierter Kommunikation.", "Layer model, addressing, packet switching, connectionless and connection-oriented, internet protocols (IP, DNS, HTTP(S), IMAP/SMTP, SSH), security risks (man-in-the-middle, phishing, malware) and defence, path finding in a decentralised network, sequence diagrams and own protocols, web applications and consequences of network-based communication."),
-          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell"],
+          simulations: ["internet-weg", "routing", "netzwerk-adressen", "schichtenmodell", "phishing"],
         },
         {
           code: "AD1",
@@ -124,7 +128,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "AD2",
           title: L("Algorithmen und Datenstrukturen: Algorithmen entwerfen und implementieren", "Algorithms and data structures: designing and implementing algorithms"),
           summary: L("Pseudocode, Kontrollstrukturen, Felder, Modularisierung, Rekursion und Überführen iterativer in rekursive Algorithmen, zufallsgesteuerte Lösungen, Strategien Greedy und Teile-und-herrsche, Nebenläufigkeit und Semaphoren, einfache künstliche neuronale Netze (Multi-Layer-Perzeptron, Training und Validierung), überwachtes, unüberwachtes und verstärkendes Lernen.", "Pseudocode, control structures, arrays, modularisation, recursion and converting iterative to recursive algorithms, randomised solutions, strategies greedy and divide and conquer, concurrency and semaphores, simple artificial neural networks (multi-layer perceptron, training and validation), supervised, unsupervised and reinforcement learning."),
-          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion", "merge-sort", "quicksort"],
+          simulations: ["pseudocode-werkstatt", "neuronales-netz", "rekursion", "merge-sort", "quicksort", "k-means", "klassifikation"],
         },
         {
           code: "AD3",
@@ -150,6 +154,7 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "DB2",
           title: L("Datenbanken: Big Data", "Databases: big data"),
           summary: L("Grenzen relationaler Datenbanken (Performanz, Struktur), NoSQL und Wide-Column, Informationsgewinnung aus großen Datenmengen (Metadaten, Sensordaten), Map-Reduce, wirtschaftlicher Wert von Daten, Filterblasen und Meinungsbildung.", "Limits of relational databases (performance, structure), NoSQL and wide-column, extracting information from large data sets (metadata, sensor data), map-reduce, economic value of data, filter bubbles and opinion formation."),
+          simulations: ["datenspuren"],
         },
         {
           code: "SE1",
