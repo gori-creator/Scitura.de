@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { altColor, badColor, box, frame, fx, hotColor, mainColor, okColor, sci, table, text, type Message, type Tv, type View } from './common';
 import { energy, energyDrift, energyParts, flipEnergyLower, flipEnergyUpper, kineticEnergy, potentialEnergy, type Orbit, type Pendulum } from './model';
-import { axes, drawMount, drawSwinger, fitScene, legend, path, ticks } from './parts';
+import { axes, drawMount, drawSwinger, fitScene, legend, path, ticks, unknown } from './parts';
 import { photos } from './tiles';
 
 export const ENERGY_S = 30;
@@ -13,6 +13,8 @@ export interface EnergieState {
   t: number;
   gamma: number;
   method: 'fein' | 'grob' | 'euler';
+  /** Aufgabe verdeckt: keine Energiewerte zeigen. */
+  hidden: boolean;
 }
 
 /** Erster gespeicherter Zeitpunkt, ab dem die Energie unter der Schwelle bleibt (nur mit Reibung). */
@@ -25,6 +27,7 @@ export function belowTime(orbit: Orbit, threshold: number, tMax = ENERGY_S): num
 }
 
 export function energieMessage(t: Tv, s: EnergieState): Message {
+  if (s.hidden) return { tone: 'info', text: t.tr('nHidden') };
   const first = energy(s.orbit.sample(0), s.pendulum);
   const now = energy(s.orbit.at(s.t), s.pendulum);
   const drift = energyDrift(s.orbit, s.t);
@@ -66,12 +69,13 @@ export function energieRows(t: Tv, s: EnergieState): string[][] {
   const low = flipEnergyLower(s.pendulum);
   const up = flipEnergyUpper(s.pendulum);
   const flips = s.orbit.flipsUntil(s.t);
-  return [
+  const rows: string[][] = [
     [t.tr('nLow'), `${fx(t, low, 2)} J`],
     [t.tr('nUp'), `${fx(t, up, 2)} J`],
     [t.tr('nFlips'), `${flips.lower} / ${flips.upper}`],
     [t.tr('nDrift'), s.gamma > 0 ? '–' : sci(t, energyDrift(s.orbit, s.t))],
   ];
+  return s.hidden ? rows.map(([name]) => [name!, '?']) : rows;
 }
 
 /** Balken E_kin, E_pot und E mit Zahlen; die Zahlen addieren sich genau. */
@@ -89,13 +93,13 @@ function drawBars(v: View, r: Rect, s: EnergieState): void {
   const gap = Math.min(46, (r.h - 10) / 3);
   items.forEach(([key, value, color], i) => {
     const y = r.y + 6 + i * gap;
-    text(v, `${v.tr(key)}: ${fx(v, value, 2)} J`, r.x + 8, y + 13, { size: 12.5, weight: 700 });
+    text(v, `${v.tr(key)}: ${s.hidden ? '?' : `${fx(v, value, 2)} J`}`, r.x + 8, y + 13, { size: 12.5, weight: 700 });
     const g = v.g;
     g.save();
     g.fillStyle = withAlpha(v.th.text, 0.1);
     g.fillRect(r.x + 8, y + 19, r.w - 16, Math.max(5, gap - 26));
     g.fillStyle = color;
-    g.fillRect(r.x + 8, y + 19, Math.max(0, ((r.w - 16) * value) / max), Math.max(5, gap - 26));
+    if (!s.hidden) g.fillRect(r.x + 8, y + 19, Math.max(0, ((r.w - 16) * value) / max), Math.max(5, gap - 26));
     g.restore();
   });
 }
@@ -127,6 +131,10 @@ function drawCurves(v: View, r: Rect, s: EnergieState): void {
     head: v.tr('nHead'),
     xName: 't / s',
   });
+  if (s.hidden) {
+    unknown(v, ax);
+    return;
+  }
   path(v, ax, kin, { color: withAlpha(hotColor(v), 0.9), width: 1.4 });
   path(v, ax, pot, { color: withAlpha(altColor(v), 0.9), width: 1.4 });
   path(v, ax, sum, { color: okColor(v), width: 2.6 });

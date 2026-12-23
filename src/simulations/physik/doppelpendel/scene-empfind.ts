@@ -2,7 +2,7 @@
 import { mixColor, withAlpha, type Rect } from '../../../sim-core';
 import { badColor, chips, frame, fx, hotColor, mainColor, sci, table, type Message, type Tv, type View } from './common';
 import { SATURATED, T_END, type Growth, type Orbit, type Pendulum, type Point } from './model';
-import { axes, drawMount, drawSwinger, fitScene, legend, path, reachCircle, ticks } from './parts';
+import { axes, drawMount, drawSwinger, fitScene, legend, path, reachCircle, ticks, unknown } from './parts';
 import { photos } from './tiles';
 
 export interface EmpfindState {
@@ -30,7 +30,7 @@ export const shownDoubling = (fit: Growth): number | null => {
 /** Winkel als „0,001°“ oder „10⁻⁵°“. */
 export function deltaText(t: Pick<Tv, 'fmt'>, delta: number): string {
   if (delta === 0) return '0°';
-  return delta >= 0.001 ? `${t.fmt.num(delta, 3)}°` : `${sci(t, delta, 0)}\u2009°`;
+  return delta >= 0.001 ? `${t.fmt.num(delta, 3)}°` : `10${supInt(Math.round(Math.log10(delta)))}\u2009°`;
 }
 
 /** Sehr kleine Höchstwerte nicht als 0,00 anzeigen. */
@@ -111,8 +111,11 @@ function drawDifference(v: View, r: Rect, s: EmpfindState): void {
   const log = (d: number) => (d > 0 ? Math.max(lo, Math.log10(d)) : lo);
   const thin = (from: number, to: number) => s.diff.filter((p, i) => p.t >= from - 1e-9 && p.t <= to + 1e-9 && (i % 3 === 0 || p.t >= to - 0.02)).map((p) => [p.t, log(p.d)] as [number, number]);
   // Zuerst die ganze Kurve blass, dann der Teil bis zur eingestellten Zeit kräftig
-  path(v, ax, thin(0, T_END), { color: withAlpha(mainColor(v), 0.3), width: 1.4 });
-  path(v, ax, thin(0, s.t), { color: mainColor(v), width: 2 });
+  if (s.hidden) unknown(v, ax);
+  else {
+    path(v, ax, thin(0, T_END), { color: withAlpha(mainColor(v), 0.3), width: 1.4 });
+    path(v, ax, thin(0, s.t), { color: mainColor(v), width: 2 });
+  }
   path(v, ax, [[0, Math.log10(SATURATED)], [T_END, Math.log10(SATURATED)]], { color: withAlpha(v.th.text, 0.4), width: 1, dash: [2, 4] });
   if (!s.hidden && s.fit.lambda !== null) {
     const line = (t: number): [number, number] => [t, (s.fit.icpt + s.fit.lambda! * t) / Math.LN10];

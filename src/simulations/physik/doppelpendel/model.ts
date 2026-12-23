@@ -548,7 +548,7 @@ export function logisticLyapunov(r: number, x0 = 0.3, n = 100_000, skip = 200): 
 }
 
 /** Punkte des Bifurkationsdiagramms: für jede Spalte die Werte nach dem Einschwingen. */
-export function bifurcation(rMin: number, rMax: number, columns: number, keep = 150, skip = 400, x0 = 0.5): { r: number; xs: number[] }[] {
+export function bifurcation(rMin: number, rMax: number, columns: number, keep = 150, skip = 400, x0 = 0.3): { r: number; xs: number[] }[] {
   const out: { r: number; xs: number[] }[] = [];
   for (let c = 0; c < columns; c++) {
     const r = rMin + ((rMax - rMin) * c) / (columns - 1);

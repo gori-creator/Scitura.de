@@ -3,7 +3,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { altColor, badColor, box, chips, frame, fx, hotColor, mainColor, paragraph, table, text, wrap, type Message, type Tv, type View } from './common';
 import { deltaText } from './scene-empfind';
 import { predictTime, gainTime, T_END, type Point } from './model';
-import { axes, legend, path, ticks } from './parts';
+import { axes, legend, path, ticks, unknown } from './parts';
 import { photos } from './tiles';
 
 export const EXPONENTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
@@ -104,7 +104,8 @@ function drawCurve(v: View, r: Rect, s: VorherState): void {
     xName: 't / s',
   });
   const pts = s.diff.filter((_, i) => i % 3 === 0).map((p) => [p.t, p.d > 0 ? Math.max(lo, Math.log10(p.d)) : lo] as [number, number]);
-  path(v, ax, pts, { color: s.compare === 'rechnung' ? hotColor(v) : mainColor(v), width: 1.8 });
+  if (s.hidden) unknown(v, ax);
+  else path(v, ax, pts, { color: s.compare === 'rechnung' ? hotColor(v) : mainColor(v), width: 1.8 });
   path(v, ax, [[0, Math.log10(s.tol)], [tMax, Math.log10(s.tol)]], { color: badColor(v), width: 1.4, dash: [5, 4] });
   if (!s.hidden && s.own !== null) path(v, ax, [[s.own, lo], [s.own, 3]], { color: withAlpha(v.th.text, 0.6), width: 1.2, dash: [3, 3] });
   legend(v, r.x + 6, r.y + r.h - legendH + 2, r.w - 12, [

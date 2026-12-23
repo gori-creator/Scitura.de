@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { altColor, chips, frame, fx, hotColor, mainColor, table, text, type Message, type Tv, type View } from './common';
 import { DEG, linearSolution, wrap, type ModeChoice, type Orbit, type Pendulum, type State } from './model';
-import { axes, drawMount, drawSwinger, fitScene, legend, path, ticks } from './parts';
+import { axes, drawMount, drawSwinger, fitScene, legend, path, ticks, unknown } from './parts';
 import { photos } from './tiles';
 
 export const SHOW_S = 20;
@@ -110,12 +110,15 @@ function drawTimes(v: View, r: Rect, s: KleinState, angle: (t: number) => [numbe
     one.push([t, p]);
     two.push([t, q]);
   }
-  path(v, ax, one, { color: hotColor(v), width: 1.8 });
-  path(v, ax, two, { color: mainColor(v), width: 2.2 });
-  if (s.nonlinear) {
-    const full: [number, number][] = [];
-    for (let t = 0; t <= SHOW_S + 1e-9; t += 0.05) full.push([t, wrap(s.orbit.at(t)[1]) / DEG]);
-    path(v, ax, full, { color: altColor(v), width: 1.6, dash: [5, 4] });
+  if (s.hidden) unknown(v, ax);
+  else {
+    path(v, ax, one, { color: hotColor(v), width: 1.8 });
+    path(v, ax, two, { color: mainColor(v), width: 2.2 });
+    if (s.nonlinear) {
+      const full: [number, number][] = [];
+      for (let t = 0; t <= SHOW_S + 1e-9; t += 0.05) full.push([t, wrap(s.orbit.at(t)[1]) / DEG]);
+      path(v, ax, full, { color: altColor(v), width: 1.6, dash: [5, 4] });
+    }
   }
   const now = Math.min(SHOW_S, s.t);
   path(v, ax, [[now, -top], [now, top]], { color: withAlpha(v.th.text, 0.5), width: 1.2, dash: [3, 3] });

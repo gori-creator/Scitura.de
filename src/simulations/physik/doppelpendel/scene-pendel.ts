@@ -89,7 +89,7 @@ export function drawPendel(v: View, r: Rect, s: PendelState): void {
       [v.tr('pAngle'), s.hidden ? '?' : `${fx(v, wrap(state[0]) / DEG, 0)}°`, s.hidden ? '?' : `${fx(v, wrap(state[1]) / DEG, 0)}°`],
       [v.tr('pSpeed'), s.hidden ? '?' : `${fx(v, state[2], 2)} rad/s`, s.hidden ? '?' : `${fx(v, state[3], 2)} rad/s`],
       [v.tr('pFlipRow'), String(flips.upper), String(flips.lower)],
-      [v.tr('pEnergy'), `${fx(v, parts.total, 2)} J`, v.tr('pEnergyBoth')],
+      [v.tr('pEnergy'), s.hidden ? '?' : `${fx(v, parts.total, 2)} J`, v.tr('pEnergyBoth')],
     ],
     { widths: [1.4, 1, 1], rowH: 20 },
   );

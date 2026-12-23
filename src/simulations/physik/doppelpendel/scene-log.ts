@@ -2,7 +2,7 @@
 import { offscreenCanvas, withAlpha, type Rect } from '../../../sim-core';
 import { badColor, chips, frame, fx, hotColor, mainColor, table, text, type Message, type Tv, type View } from './common';
 import { bifurcation, logisticLyapunov, logisticPeriod, logisticSeries } from './model';
-import { axes, legend, path, ticks } from './parts';
+import { axes, legend, path, ticks, unknown } from './parts';
 import { mapChips } from './scene-karte';
 import { photos } from './tiles';
 
@@ -108,8 +108,11 @@ export function drawLog(v: View, r: Rect, s: LogState): void {
   });
   const one = logisticSeries(s.r, s.x0, STEPS).map((x, i) => [i, x] as [number, number]);
   const two = logisticSeries(s.r, s.x0 + X_DELTA, STEPS).map((x, i) => [i, x] as [number, number]);
-  path(v, ax, two, { color: hotColor(v), width: 2.6 });
-  path(v, ax, one, { color: mainColor(v), width: 1.4 });
+  if (s.hidden) unknown(v, ax);
+  else {
+    path(v, ax, two, { color: hotColor(v), width: 2.6 });
+    path(v, ax, one, { color: mainColor(v), width: 1.4 });
+  }
   legend(v, rx + 6, sy + seriesH - legendH + 2, rw - 12, [
     { label: v.tr('lStart1'), color: mainColor(v) },
     { label: v.tr('lStart2'), color: hotColor(v) },

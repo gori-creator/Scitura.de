@@ -211,7 +211,7 @@ export default defineSimulation({
     const energyState = (): EnergieState => {
       const method = p.vf as EnergieState['method'];
       const o = orbit(0, { gamma: Number(p.gam), h: method === 'grob' ? 0.05 : H, method: method === 'euler' ? 'euler' : 'rk4' });
-      return { orbit: o, pendulum: pendulum(), t: Number(p.t), gamma: Number(p.gam), method };
+      return { orbit: o, pendulum: pendulum(), t: Number(p.t), gamma: Number(p.gam), method, hidden: veiled() };
     };
 
     const flipMap = (): FlipMap => memo(`m|${P()}`, () => new FlipMap(pendulum()));

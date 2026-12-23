@@ -236,3 +236,8 @@ export function drawMount(v: View, map: SceneMap): void {
   g.restore();
   dot(v, map.cx, map.cy, 5, v.th.text);
 }
+
+/** Verdeckte Aufgabe: statt der Kurven steht ein Fragezeichen im Diagramm. */
+export function unknown(v: View, a: Axes): void {
+  text(v, '?', a.area.x + a.area.w / 2, a.area.y + a.area.h / 2, { size: 28, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
+}

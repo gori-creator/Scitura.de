@@ -86,7 +86,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, v.tr(task.unit ? 'qHowUnit' : 'qHowNum', { u: task.unit }), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
     const mine = s.answer.trim();
     if (mine) {
-      text(v, v.tr('qYour', { a: `${mine}${task.unit ? ` ${task.unit}` : ''}` }), x, y + 14, { size: 14, weight: 700 });
+      text(v, v.tr('qYour', { a: `${mine.replace(/^-/, '−')}${task.unit === '°' ? '°' : task.unit ? ` ${task.unit}` : ''}` }), x, y + 14, { size: 14, weight: 700 });
       y += 22;
     }
   }
