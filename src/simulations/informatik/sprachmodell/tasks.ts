@@ -397,8 +397,13 @@ function taskBackoff(lang: Lang, rand: Rand): Body {
   const order = lookup(m, start).order;
   const label = (n: number) =>
     n === 0 ? t('kein Kontext: alle Wörter des Textes', 'no context: all words of the text') : t(`${n} ${n === 1 ? 'Wort' : 'Wörter'}`, `${n} ${n === 1 ? 'word' : 'words'}`);
+  const missing = unknown.filter((u) => start.includes(u)).map(q);
+  const rest = start.filter((w) => !unknown.includes(w));
+  const list = (and: string) => (missing.length > 1 ? `${missing.slice(0, -1).join(', ')} ${and} ${missing[missing.length - 1]!}` : missing[0]!);
+  const restDe = rest.length === 0 ? '' : rest.length === 1 ? ` ${q(rest[0]!)} kommt im Text vor.` : ` ${q(rest.join(' '))} kommt genau so hintereinander im Text vor.`;
+  const restEn = rest.length === 0 ? '' : rest.length === 1 ? ` ${q(rest[0]!)} occurs in the text.` : ` ${q(rest.join(' '))} occurs in the text exactly in this order.`;
   return {
-    question: t(`Ein Modell mit 3 Wörtern Gedächtnis soll ${q(start.join(' '))} fortsetzen. ${unknown.filter((u) => start.includes(u)).map(q).join(' und ')} kommt im Text nicht vor. Die übrigen Wörter kommen genau so hintereinander vor. Wie viel Kontext benutzt es?`, `A model with 3 words of memory has to continue ${q(start.join(' '))}. ${unknown.filter((u) => start.includes(u)).map(q).join(' and ')} does not occur in the text. The other words occur exactly in this order. How much context does it use?`),
+    question: t(`Ein Modell mit 3 Wörtern Gedächtnis soll ${q(start.join(' '))} fortsetzen. ${list('und')} ${missing.length > 1 ? 'kommen' : 'kommt'} im Text nicht vor.${restDe} Wie viel Kontext benutzt es?`, `A model with 3 words of memory has to continue ${q(start.join(' '))}. ${list('and')} ${missing.length > 1 ? 'do' : 'does'} not occur in the text.${restEn} How much context does it use?`),
     lines: [],
     ...choice([label(order), ...[0, 1, 2, 3].filter((n) => n !== order).map(label)], rand),
     tol: 0,

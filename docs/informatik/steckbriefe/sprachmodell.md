@@ -61,7 +61,7 @@ Grundniveau: zählen; häufigstes Folgewort; Prozent; wahrscheinlichste Fortsetz
 
 ## Prüfwerte (von Hand gerechnet)
 
-- Wetterbericht, nach „Am“: Morgen 3 von 6, Mittag 2 (mit „Am Mittag“), Abend 2 … die genauen Zahlen prüft der Test gegen eine zweite Zählung.
+- Wetterbericht, nach „Am“ (8 Sätze): Morgen 3, Mittag 2, Abend 2, Nachmittag 1, also „Morgen“ 3 : 8 = 37,5 %. Der Test prüft alle Zählungen zusätzlich gegen eine zweite Umsetzung.
 - Anzahlen 3 und 1, T = 0,5: 9 : 1, also 90 %. T = 2: √3 : 1, also 63,4 %.
 - Anzahlen 9 und 1, T = 2: 3 : 1, also 75 %.
 

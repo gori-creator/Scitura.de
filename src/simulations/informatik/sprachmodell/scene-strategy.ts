@@ -152,6 +152,6 @@ export function drawStrategy(v: View, r: Rect, s: StratState): void {
   if (wide) {
     const free = bottom - (afterTable + noteH) - 8;
     drawTiles(v, { x, y: afterTable + noteH + 4, w: lw, h: free }, tiles.slice(0, 2));
-    if (bottom - sy > 80) drawTiles(v, { x: rx, y: sy + 4, w: rw, h: bottom - sy - 8 }, [{ key: 'handy', caption: v.tr('pKeyboard') }]);
+    if (bottom - sy > 80) drawTiles(v, { x: rx, y: sy + 4, w: rw, h: bottom - sy - 8 }, [{ key: 'handy', caption: v.tr('pPhone') }]);
   } else drawTiles(v, { x, y: sy + 4, w, h: bottom - sy - 8 }, tiles.slice(0, 2));
 }
