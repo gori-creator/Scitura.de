@@ -5685,6 +5685,28 @@ Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sim
 | `spuren` | `src/assets/sims/datenspuren/fussspuren.webp` | 512 × 384 | Spuren, Irrtum 2, Üben | vier Fußabdrücke |
 | `kino` | `src/assets/sims/datenspuren/kinokarten.webp` | 512 × 384 | Datensparsamkeit (Kino) | Kinokarte |
 
+### k-nächste Nachbarn (naechste-nachbarn)
+
+Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`. Ablage `src/assets/sims/naechste-nachbarn/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 124 Nr. 1–6); Titelbild Runde 124 Nr. 7, bis dahin `thumb.svg`. Punkte, Flächen, Diagramme und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 124.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `apfel` | `src/assets/sims/naechste-nachbarn/apfel.webp` (aus `entscheidungsbaum/apfel.webp`) | wie dort | Nachbarn finden, Irrtum 5 | gezeichneter Apfel |
+| `orange` | `src/assets/sims/naechste-nachbarn/orange.webp` (aus `rotationskoerper/orange.webp`) | wie dort | Nachbarn finden | gezeichnete Orange |
+| `waage` | `src/assets/sims/naechste-nachbarn/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | wie dort | Nachbarn finden, Abstand, Irrtum 2, Üben | Küchenwaage |
+| `lineal` | `src/assets/sims/naechste-nachbarn/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Nachbarn finden (Bücher), Üben | Lineal |
+| `taxi` | `src/assets/sims/naechste-nachbarn/taxi.webp` (aus `lineare-funktion/taxi.webp`) | wie dort | Abstand (Manhattan) | Taxi |
+| `regal` | `src/assets/sims/naechste-nachbarn/buecherregal.webp` (aus `listen/buecherregal.webp`) | wie dort | Nachbarn finden (Bücher), Irrtum 3, Üben | Bücherreihe |
+| `karteikasten` | `src/assets/sims/naechste-nachbarn/karteikasten.webp` (aus `er-modell/karteikasten.webp`) | wie dort | Aufwand, Irrtum 3, Üben | Karteikasten |
+| `obstschale` | `src/assets/sims/naechste-nachbarn/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | wie dort | Irrtum 4, Üben | Obstschale |
+| `laptop` | `src/assets/sims/naechste-nachbarn/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Aufwand, Üben | Laptop |
+| `zitrone` | `src/assets/sims/naechste-nachbarn/zitrone.webp` | 512 × 384 | Nachbarn finden | gezeichnete Zitrone |
+| `messschieber` | `src/assets/sims/naechste-nachbarn/messschieber.webp` | 512 × 384 | Nachbarn finden, Abstand, Üben | gezeichneter Messschieber |
+| `stadtraster` | `src/assets/sims/naechste-nachbarn/stadtraster.webp` | 512 × 384 | Abstand (Manhattan), Üben | Häuserblocks mit Weg |
+| `kartons` | `src/assets/sims/naechste-nachbarn/umzugskartons.webp` | 512 × 384 | Irrtum 1, Üben | drei Kartons |
+| `kinokarte` | `src/assets/sims/naechste-nachbarn/kinokarte.webp` | 512 × 384 | Empfehlung, Üben | Kinokarte |
+| `popcorn` | `src/assets/sims/naechste-nachbarn/popcorn.webp` | 512 × 384 | Empfehlung, Üben | Popcorntüte |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

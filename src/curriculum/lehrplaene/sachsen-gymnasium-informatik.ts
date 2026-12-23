@@ -244,7 +244,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK10",
           title: L("Leistungskurs LB 10: Künstliche Intelligenz (18 Ustd.)", "Advanced course LA 10: artificial intelligence (18 lessons)"),
           summary: L("Grundlagen der KI, Verfahren des maschinellen Lernens anwenden, gesellschaftliche Auswirkungen.", "Basics of AI, applying machine learning methods, social effects."),
-          simulations: ["neuronales-netz"],
+          simulations: ["neuronales-netz", "naechste-nachbarn"],
         },
         {
           code: "LK11",

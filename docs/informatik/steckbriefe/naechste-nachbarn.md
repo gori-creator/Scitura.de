@@ -48,9 +48,9 @@ Grundniveau: euklidischer Abstand, Manhattan-Abstand, Abstimmung mit k = 3, näc
 
 ## Prüfwerte (von Hand)
 
-- Obst, neuer Punkt 190 g / 8,0 cm: normiert (5,6 | 8,0). k = 3: zwei Orangen, ein Apfel; k = 5: drei Äpfel, zwei Orangen; k = 4: 2 : 2, nächster Nachbar entscheidet.
+- Obst, neuer Punkt 190 g / 8,0 cm: normiert (5,6 | 8,0). k = 1: Orange; k = 3: zwei Äpfel, eine Orange; k = 4: 2 : 2, der nächste Nachbar (Orange) entscheidet; k = 7: vier Orangen, drei Äpfel.
 - 195 g / 6,0 cm, k = 3: in Gramm Orange, in Kilogramm Zitrone, normiert Apfel.
-- Testfehler von 16 (Obst, euklidisch): k = 1: 3, k = 3: 1, k = 25: 9. Trainingsfehler bei k = 1: 0.
+- Testfehler von 15 (Obst, euklidisch): k = 1: 3, k = 3: 1, k = 25: 9. Trainingsfehler bei k = 1: 0.
 - 25 Beispiele, 4 neue Objekte: 100 Abstände.
 
 ## Modellgrenzen

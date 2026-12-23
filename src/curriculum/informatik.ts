@@ -1260,7 +1260,21 @@ export const informatik: Subject = {
         ]),
         topic('knn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [
           // Nr. 69 in docs/INFORMATIK-PLAN.md
-          planned('naechste-nachbarn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [9, 13]),
+          {
+            id: 'naechste-nachbarn',
+            status: 'ready',
+            slug: L('k-naechste-nachbarn', 'k-nearest-neighbours'),
+            title: L('k-nächste Nachbarn', 'k-nearest neighbours'),
+            summary: L(
+              'Obst und Bücher als Punkte: Abstände berechnen, die k nächsten abstimmen lassen, k und das Abstandsmaß wählen, die Entscheidungsgrenze selbst verändern und sehen, warum Gramm statt Kilogramm die Nachbarn ändert. Mit Empfehlungen, Irrtümern und Aufgaben.',
+              'Fruit and books as points: calculate distances, let the k nearest vote, choose k and the distance measure, change the decision boundary and see why grams instead of kilograms change the neighbours. With recommendations, misconceptions and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['k-nächste Nachbarn', 'kNN', 'k-Nearest Neighbors', 'Klassifikation', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'euklidischer Abstand', 'Manhattan-Abstand', 'Entscheidungsgrenze', 'Merkmal', 'Normierung', 'Trainingsdaten', 'Testdaten', 'Empfehlungssystem', 'überwachtes Lernen', 'Überanpassung'],
+              ['k-nearest neighbours', 'kNN', 'classification', 'machine learning', 'artificial intelligence', 'AI', 'Euclidean distance', 'Manhattan distance', 'decision boundary', 'feature', 'normalisation', 'training data', 'test data', 'recommender system', 'supervised learning', 'overfitting'],
+            ),
+          },
         ]),
         topic('unueberwachtes-lernen', L('Unüberwachtes Lernen', 'Unsupervised learning'), [
           // Nr. 70 in docs/INFORMATIK-PLAN.md

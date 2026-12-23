@@ -1,5 +1,34 @@
 # Bilder-Wunschliste
 
+## Runde 124 · Informatik: Bilder für `naechste-nachbarn` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r124-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Punkte, Flächen, Diagramme und Tabellen zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbezüge. 9 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zitrone.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 2 | `messschieber.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 3 | `stadtraster.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 4 | `umzugskartons.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+| 5 | `kinokarte.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+| 6 | `popcorn.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+
+### Prompts
+
+1. `zitrone.webp`: a single whole yellow lemon with one small green leaf
+2. `messschieber.webp`: a steel vernier caliper measuring the diameter of a small round red apple
+3. `stadtraster.webp`: a small model city block seen from above at an angle, buildings in a regular grid with straight streets between them
+4. `umzugskartons.webp`: three closed brown moving boxes of different sizes stacked together
+5. `kinokarte.webp`: two blank red cinema tickets with perforated stubs
+6. `popcorn.webp`: a red and white striped paper box full of popcorn
+7. Titelbild (`naechste-nachbarn.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a scatter of small coloured circles, triangles and squares on a simple coordinate plane, one crosshair marker in the middle with a dashed circle enclosing its three closest shapes“
+
 ## Runde 122 · Informatik: Bilder für `datenspuren` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r122-<lauf>`.
