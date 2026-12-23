@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Formatter } from '../src/sim-core';
 import { fill } from '../src/sim-core/info';
 import { axis, niceStep } from '../src/simulations/informatik/systemdynamik/chart';
-import { built, deviation, FITS, measured, SETS, setOf } from '../src/simulations/informatik/systemdynamik/data';
+import { built, course, deviation, FITS, measured, SETS, setOf } from '../src/simulations/informatik/systemdynamik/data';
 import {
   balance,
   basin,
@@ -230,6 +230,16 @@ describe('Modell bauen', () => {
     for (const d of SETS) {
       const fit = IN_KINDS.flatMap((a) => OUT_KINDS.filter((b) => deviation(d, a, b) <= FITS).map((b) => `${a}/${b}`));
       expect(fit, d.id).toEqual([`${d.is.in}/${d.is.out}`]);
+      for (const a of IN_KINDS)
+        for (const b of OUT_KINDS) {
+          // Deutlich daneben, damit „4 %“ nie „passt nicht“ heißt
+          if (a !== d.is.in || b !== d.is.out) expect(deviation(d, a, b), `${d.id} ${a}/${b}`).toBeGreaterThan(FITS + 0.5);
+          // Ein Abfluss bringt nie etwas herein, der Bestand wird nie negativ
+          for (const x of course(d, a, b)) {
+            expect(x).toBeGreaterThanOrEqual(0);
+            if (x >= d.low) expect(rate(built(d, a, b).outflow, x, d.k)).toBeGreaterThanOrEqual(0);
+          }
+        }
     }
   });
   it('hat glaubwürdige Messwerte', () => {
@@ -237,7 +247,7 @@ describe('Modell bauen', () => {
       const list = measured(d);
       expect(list.length).toBeGreaterThan(9);
       expect(list.at(-1)![0]).toBe(d.steps);
-      const model = run(built(d, d.is.in, d.is.out), 1, d.steps);
+      const model = course(d, d.is.in, d.is.out);
       for (const [t, y] of list) expect(Math.abs(y / model[t]! - 1)).toBeLessThan(0.02);
     }
     expect(setOf('gibt es nicht')).toBe(SETS[0]);
