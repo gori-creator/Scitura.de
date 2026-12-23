@@ -406,3 +406,21 @@ describe('Lernmaterial', () => {
     for (const heading of ['## Ausprobieren', '## Aufgaben', '## Ideen für den Unterricht']) expect(de.split(`\n${heading}\n`)).toHaveLength(2);
   });
 });
+
+describe('kaputte Links', () => {
+  it('unsinnige Werte werden zu gültigen, das Modell rechnet damit endlich', () => {
+    for (const def of sim.params as readonly ParamDef[]) {
+      for (const junk of [-1e9, 1e9, Number.NaN, 'xyz', '']) {
+        const value = sanitize(def, junk as never);
+        expect(valuesEqual(sanitize(def, value as never), value), `${def.key}: ${String(junk)}`).toBe(true);
+        if (def.type === 'number') expect(Number.isFinite(value as number)).toBe(true);
+      }
+    }
+    for (const p of all) {
+      for (const t of [-400, 400]) {
+        expect(Number.isFinite(lonRate(p, t, { u0: 355, nf: 4 }))).toBe(true);
+        expect(Number.isFinite(elongation(p, t, { u0: 355, nf: 4 }))).toBe(true);
+      }
+    }
+  });
+});

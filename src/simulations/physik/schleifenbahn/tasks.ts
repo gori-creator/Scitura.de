@@ -356,7 +356,7 @@ const SHAPES: readonly Concept[] = [
 
 const MAKERS: ((rand: Rand, round: number) => Body)[] = [
   angleTask,
-  concept(WHY, ['auto', 'karussell', 'stadion']),
+  concept(WHY, ['karussell', 'orrery', 'teleskop']),
   configTask,
   visibilityTask,
   distanceTask,

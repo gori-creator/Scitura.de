@@ -82,7 +82,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     });
   } else {
     y += paragraph(v, v.tr(task.unit ? 'qHowUnit' : 'qHowNum', { u: unitText(v, task.unit) }), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
-    const mine = s.answer.trim();
+    const raw = s.answer.trim();
+    const mine = v.lang === 'de' ? raw.replace('.', ',') : raw.replace(',', '.');
     if (mine) {
       text(v, v.tr('qYour', { a: `${mine.replace(/^-/, '−')}${['°', '″'].includes(task.unit) ? task.unit : ` ${unitText(v, task.unit)}`}` }), x, y + 14, { size: 14, weight: 700 });
       y += 22;
@@ -107,8 +108,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       photos(v, x, end - 112, full, end, list.slice(2));
     } else photos(v, x, Math.max(end - band, y + 4), full, end, list);
   } else {
-    const h = Math.min(220, Math.max(band, free));
-    photos(v, x, Math.max(y + 4, end - h), full, end, list.slice(0, 4), 240);
+    const h = Math.min(280, Math.max(band, free));
+    photos(v, x, Math.max(y + 4, end - h), full, end, list.slice(0, 4), 260);
   }
 }
 
