@@ -147,7 +147,7 @@ export const STRINGS = {
     b_later: 'Bei n = {n} liegt f(n) noch über {g}. Dieses C reicht, aber erst für ein größeres n₀.',
     b_factor: 'Bei n = {n} liegt f(n) über {g}. Dieses C ist zu klein, ein größeres C hilft.',
     b_never: 'Bei n = {n} liegt f(n) über {g}. Hier hilft kein C: f(n) ist nicht in O({t}).',
-    pTitle: 'Welche Kisten wiegen zusammen genau {t} kg?',
+    pTitle: 'Welche Kisten wiegen zusammen {t} kg?',
     pStart: 'Tippe Kisten an. Zusammen sollen sie genau {t} kg wiegen.',
     pLow: '{s} kg: Es fehlen noch {d} kg.',
     pHigh: '{s} kg: Das sind {d} kg zu viel.',
