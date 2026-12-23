@@ -156,13 +156,13 @@ D1: 50 %, D2: 0 %, aufgehalten: 50 %. Unter den durchgelassenen Photonen ist der
 
 </details>
 
-### 7. Brechzahl
+### 7. Streifen zählen
 
-In einer $10\,\mathrm{cm}$ langen Gaszelle zählt man 43 Perioden bei $\lambda = 633\,\mathrm{nm}$. Wie groß ist $n - 1$? [Gaszelle öffnen](?mode=anwendung&app=gas&pr=1013&cl=10)
+Für Luft ist $n - 1 = 2{,}72 \cdot 10^{-4}$. Wie viele Perioden zählt man, wenn eine $10\,\mathrm{cm}$ lange Gaszelle gefüllt wird ($\lambda = 633\,\mathrm{nm}$)? [Gaszelle öffnen](?mode=anwendung&app=gas&pr=1013&cl=10&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$n - 1 = 43 \cdot 633\,\mathrm{nm} / 0{,}1\,\mathrm{m} \approx 2{,}72 \cdot 10^{-4}$.
+$N = (n-1)\,\ell/\lambda = 2{,}72 \cdot 10^{-4} \cdot 0{,}1\,\mathrm{m} / 633\,\mathrm{nm} \approx 43$.
 
 </details>
 

@@ -114,7 +114,7 @@ function drawGas(v: View, r: Rect, s: AnwendungState): void {
   const q = (value: string) => (s.hidden ? '?' : value);
   const rows = [
     ['n − 1', v.fmt.num(g.nm1 * 1e4, 2) + ' · 10⁻⁴'],
-    ['Δ = (n − 1) · ℓ', nm(v, g.path)],
+    ['Δ = (n − 1) · ℓ', q(nm(v, g.path))],
     [v.tr('rFringes', { l: HENE }), q(v.fmt.fixed(g.fringes, 2))],
     ['D1 / D2', q(`${percent(v, g.p1)} / ${percent(v, g.p2)}`)],
   ];

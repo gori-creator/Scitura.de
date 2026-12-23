@@ -156,13 +156,13 @@ D1: 50 %, D2: 0 %, stopped: 50 %. Among the transmitted photons the visibility i
 
 </details>
 
-### 7. Refractive index
+### 7. Counting fringes
 
-In a $10\,\mathrm{cm}$ gas cell one counts 43 periods at $\lambda = 633\,\mathrm{nm}$. What is $n - 1$? [Open the gas cell](?mode=anwendung&app=gas&pr=1013&cl=10)
+For air $n - 1 = 2.72 \cdot 10^{-4}$. How many periods does one count while a $10\,\mathrm{cm}$ gas cell is filled ($\lambda = 633\,\mathrm{nm}$)? [Open the gas cell](?mode=anwendung&app=gas&pr=1013&cl=10&_hide=1)
 
 <details><summary>Show solution</summary>
 
-$n - 1 = 43 \cdot 633\,\mathrm{nm} / 0.1\,\mathrm{m} \approx 2.72 \cdot 10^{-4}$.
+$N = (n-1)\,\ell/\lambda = 2.72 \cdot 10^{-4} \cdot 0.1\,\mathrm{m} / 633\,\mathrm{nm} \approx 43$.
 
 </details>
 
