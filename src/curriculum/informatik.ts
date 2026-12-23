@@ -751,7 +751,21 @@ export const informatik: Subject = {
       topics: [
         topic('computer-aufbau', L('Aufbau des Computers', 'Structure of a computer'), [
           // Nr. 50 in docs/INFORMATIK-PLAN.md
-          planned('computer-aufbau', L('Was steckt im Computer? Das EVA-Prinzip', 'What is inside a computer? The IPO principle'), [5, 9]),
+          {
+            id: 'computer-aufbau',
+            status: 'ready',
+            slug: L('computer-aufbau-eva-prinzip', 'computer-parts-ipo-principle'),
+            title: L('Was steckt im Computer? Das EVA-Prinzip', 'What is inside a computer? The IPO principle'),
+            summary: L(
+              'Öffne einen PC und ein Handy und tippe die Bauteile an. Verfolge Daten von der Eingabe über die Verarbeitung zur Ausgabe, ordne Geräte zu und probiere aus, was ohne Speichern verloren geht. Prüfe, ob der Arbeitsspeicher reicht, und übe mit Aufgaben auf zwei Niveaus.',
+              'Open a PC and a phone and tap the parts. Follow data from input through processing to output, sort devices and try out what is lost without saving. Check whether main memory is big enough and practise with tasks on two levels.',
+            ),
+            grades: [5, 12],
+            keywords: L(
+              ['Computer', 'Hardware', 'EVA-Prinzip', 'Eingabe', 'Verarbeitung', 'Ausgabe', 'Prozessor', 'CPU', 'Arbeitsspeicher', 'RAM', 'Massenspeicher', 'SSD', 'Festplatte', 'Hauptplatine', 'Eingabegerät', 'Ausgabegerät', 'Handy', 'Speichern'],
+              ['computer', 'hardware', 'IPO model', 'input', 'processing', 'output', 'processor', 'CPU', 'main memory', 'RAM', 'storage', 'SSD', 'hard disk', 'motherboard', 'input device', 'output device', 'phone', 'saving'],
+            ),
+          },
         ]),
         topic('geschichte', L('Geschichte der Informatik', 'History of computing'), [
           // Nr. 82 in docs/INFORMATIK-PLAN.md

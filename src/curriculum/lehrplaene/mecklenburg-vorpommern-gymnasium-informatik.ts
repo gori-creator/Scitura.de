@@ -120,7 +120,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("Sensorwerte erfassen und auswerten (ca. 10 Std.)", "Recording and evaluating sensor values (approx. 10 h)"),
           summary: L("Mikrocontroller blockbasiert programmieren, Messwerte, Datentyp Liste, Funktionen, EVAS-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung).", "Programming a microcontroller block-based, measured values, the list data type, functions, the IPOS principle (input, processing, output, storage)."),
-          simulations: ["listen"],
+          simulations: ["listen", "computer-aufbau"],
         },
         {
           code: "9.2",

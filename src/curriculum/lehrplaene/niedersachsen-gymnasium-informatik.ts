@@ -49,7 +49,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
           code: "S2.1",
           title: L("Aufbau von Computersystemen", "Structure of computer systems"),
           summary: L("Hardwarekomponenten, EVA-Prinzip, Betriebssystem, Lizenzmodelle.", "Hardware components, input-processing-output principle, operating system, licence models."),
-          simulations: ["von-neumann-rechner"],
+          simulations: ["von-neumann-rechner", "computer-aufbau"],
         },
         {
           code: "S2.2",

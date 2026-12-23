@@ -52,7 +52,7 @@ Klassenstufen: 5–9 · Länder: BY Inf12 4; BE/BB 3.2; HB 1.1, 1.2; HE T1.1; MV
 
 ## Bilder
 
-Vorhandene Fotos übernommen, neue und das Titelbild bestellt: Runde 65 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+12 Fotos aus anderen Simulationen übernommen, 14 neue und das Titelbild bestellt: Runde 65 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

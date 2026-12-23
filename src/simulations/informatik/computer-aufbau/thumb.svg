@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="58" width="76" height="46" rx="6" fill="none"/>
+  <path d="M24 70H28M38 70H42M52 70H56M66 70H70M76 70H80M24 81H28M38 81H42M52 81H56M66 81H70M76 81H80M34 93H70" fill="none"/>
+  <rect x="128" y="50" width="64" height="62" rx="5" fill="currentColor" fill-opacity="0.2"/>
+  <rect x="143" y="65" width="34" height="32" rx="3" fill="currentColor" fill-opacity="0.35"/>
+  <path d="M140 42V50M153 42V50M167 42V50M180 42V50M120 62H128M120 75H128M120 88H128M120 101H128M192 62H200M192 75H200M192 88H200M192 101H200" fill="none" stroke-width="2.5"/>
+  <rect x="230" y="50" width="76" height="50" rx="5" fill="none"/>
+  <rect x="237" y="57" width="62" height="36" rx="2" fill="currentColor" fill-opacity="0.18" stroke-width="1.5"/>
+  <path d="M268 100V112M250 113H286" fill="none"/>
+  <path d="M95 81H114M107 74L114 81L107 88M205 81H224M217 74L224 81L217 88" fill="none"/>
+  <path d="M160 116V134M153 123L160 116L167 123M153 128L160 135L167 128" fill="none" stroke-width="2.5"/>
+  <rect x="118" y="141" width="84" height="26" rx="4" fill="currentColor" fill-opacity="0.12"/>
+  <path d="M132 149V159M146 149V159M160 149V159M174 149V159M188 149V159" fill="none" stroke-width="5"/>
+</svg>

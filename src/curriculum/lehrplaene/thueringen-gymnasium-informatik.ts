@@ -25,7 +25,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "2.1.1",
           title: L("Informatiksysteme kompetent nutzen", "Using computer systems competently"),
           summary: L("Bestandteile von Rechenanlagen, Zusammenspiel von Hardware, Software und Vernetzung, EVAS-Prinzip, Dateitypen, Daten und Informationen, sichere Passwörter, Begriffe Klasse, Objekt und Attribut.", "Components of computers, interplay of hardware, software and networking, IPOS principle, file types, data and information, secure passwords, the terms class, object and attribute."),
-          simulations: ["objekte-klassen", "passwoerter", "dateisystem"],
+          simulations: ["objekte-klassen", "passwoerter", "dateisystem", "computer-aufbau"],
         },
         {
           code: "2.1.2",
@@ -92,7 +92,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.3.2",
           title: L("Wahlpflichtthema Technische Informatik (7/8)", "Elective topic technical computer science (7/8)"),
           summary: L("Hardwarekomponenten mit technischen Parametern beschreiben, Hard- und Software einteilen, Softwarelizenzen, Zusammenwirken der Komponenten, Konfiguration eines Systems, Aufbau lokaler Netzwerke.", "Describing hardware components by technical parameters, classifying hardware and software, software licences, interplay of system components, configuring a system, structure of local networks."),
-          simulations: ["netzwerk-adressen", "dateisystem"],
+          simulations: ["netzwerk-adressen", "dateisystem", "computer-aufbau"],
         },
         {
           code: "W7.3.3",
