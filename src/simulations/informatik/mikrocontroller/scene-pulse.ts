@@ -89,8 +89,8 @@ export function drawPulse(v: View, r: Rect, s: PulseState): void {
     text(v, v.tr('aMean'), a.area.x + a.area.w - 4, a.py(s.mean) + (s.duty > 85 ? 15 : -6), { size: 12, weight: 700, align: 'right', color: mainColor(v) });
   }
   const rows: [string, string][] = [
-    [v.tr('aOn'), `${ms(s.on)} ms`],
-    [v.tr('aRest'), `${ms(s.off)} ms`],
+    [v.tr('aOn'), s.hidden ? '?' : `${ms(s.on)} ms`],
+    [v.tr('aRest'), s.hidden ? '?' : `${ms(s.off)} ms`],
     [v.tr('aMean'), s.hidden ? '?' : `${v.fmt.num(s.mean, 2)} V`],
     [v.tr('aValue'), s.hidden ? '?' : String(s.value)],
   ];
