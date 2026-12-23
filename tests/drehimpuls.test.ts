@@ -379,8 +379,15 @@ describe('angezeigte Zahlen gehen auf', () => {
           expect(e.now + e.heat).toBeCloseTo(e.before, 6);
           expect(e.heat).toBeGreaterThanOrEqual(-1e-9);
           const L = hitMomentum(s);
-          expect(L.a + L.b).toBeCloseTo(L.total, 6);
+          // Jeder Wert ist für sich gerundet, die Summe weicht höchstens in der letzten Stelle ab
+          const i = instant(s);
+          const half = 0.5 * 10 ** -L.decimals + 1e-9;
+          expect(Math.abs(L.a - i.L1)).toBeLessThanOrEqual(half);
+          expect(Math.abs(L.b - i.L2)).toBeLessThanOrEqual(half);
+          expect(Math.abs(L.a + L.b - L.total)).toBeLessThanOrEqual(2 * half);
         }
+    const twins = hitMomentum({ ...hit, m1: 4, d1: 0.3, m2: 4, d2: 0.3, s1: 3, s2: 0, progress: 1 });
+    expect(twins.a).toBe(twins.b);
     for (const beta of [0, 30, 90])
       for (const nk of [-1, 0, 0.5]) {
         const e = hitEnergy({ ...hit, topic: 'karussell', beta, nk });
@@ -420,6 +427,7 @@ describe('angezeigte Zahlen gehen auf', () => {
   it('balance() legt die Differenz in den mittleren Posten', () => {
     const b = balance(31.4159, 114.6);
     expect(b.start + b.change).toBeCloseTo(b.end, 9);
+    expect(balance(31.386, 114.72)).toMatchObject({ start: 31.4, change: 83.3, end: 114.7 });
     expect(balance(0, 0)).toMatchObject({ change: 0 });
   });
 });

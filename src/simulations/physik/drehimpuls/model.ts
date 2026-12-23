@@ -47,10 +47,11 @@ export const roundTo = (x: number, decimals: number): number => {
 
 /**
  * Posten einer Bilanz so runden, dass `Anfang + Zufuhr = Ende` mit den angezeigten
- * Zahlen aufgeht: Der mittlere Posten ist die Differenz der gerundeten Werte.
+ * Zahlen aufgeht: Der mittlere Posten ist die Differenz der gerundeten Werte. Eine
+ * Stelle mehr als sonst hält ihn nah am genauen Wert (83,3 J statt 84 J).
  */
 export function balance(start: number, end: number): { start: number; change: number; end: number; decimals: number } {
-  const decimals = balanceDecimals(start, end);
+  const decimals = Math.min(6, balanceDecimals(start, end) + 1);
   const s = roundTo(start, decimals);
   const e = roundTo(end, decimals);
   return { start: s, change: roundTo(e - s, decimals), end: e, decimals };

@@ -79,14 +79,13 @@ export function hitEnergy(s: HitState): { before: number; now: number; heat: num
   return { before, now, heat: roundTo(before - now, decimals), decimals };
 }
 
-/** Drehimpulse mit gemeinsamer Stellenzahl; die Summe ist die Summe der gerundeten Teile. */
+/** Drehimpulse mit gemeinsamer Stellenzahl, jeder für sich gerundet: Gleiche Scheiben zeigen gleiche Werte. */
 export function hitMomentum(s: HitState): { a: number; b: number; total: number; decimals: number } {
   const i = instant(s);
   const c = hitCollision(s);
   const decimals = balanceDecimals(c.L1, c.L2, c.L);
   const total = roundTo(c.L, decimals);
-  const a = roundTo(i.L1, decimals);
-  return { a, b: roundTo(total - a, decimals), total, decimals };
+  return { a: roundTo(i.L1, decimals), b: roundTo(i.L2, decimals), total, decimals };
 }
 
 export function hitMessage(t: Tv, s: HitState): Message {

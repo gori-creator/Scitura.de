@@ -37,7 +37,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `wechselstrom` | Wechselstrom und Zeigerdiagramm | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/wechselstrom` |
 | `kleine-schritte` | Methode der kleinen Schritte | Physik | 10–13 | offen |  |
 | `strahlenschutz` | Strahlenschutz | Physik | 8–13 | offen |  |
-| `drehimpuls` | Drehimpuls und Trägheitsmoment | Physik | 10–13 | offen |  |
+| `drehimpuls` | Drehimpuls und Trägheitsmoment | Physik | 10–13 | fertig, PR offen | `ausbau/drehimpuls` |
 | `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | offen |  |
 | `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | offen |  |
 | `roentgen` | Röntgenstrahlung | Physik | 11–13 | offen |  |

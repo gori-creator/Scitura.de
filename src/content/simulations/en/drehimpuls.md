@@ -154,7 +154,7 @@ $M = 0.8 \cdot 50 \cdot \sin 30° = 20\,\text{N·m}$. $J = \frac{1}{3} \cdot 20 
 
 <details><summary>Show solution</summary>
 
-$J_1 = 1.5 + 2 \cdot 3 \cdot 0.9^2 = 6.36\,\text{kg·m²}$, $J_2 = 1.74\,\text{kg·m²}$. $n_2 = 0.5 \cdot \frac{6.36}{1.74} \approx 1.83$ turns per second. $E_1 \approx 31\,\text{J}$, $E_2 \approx 115\,\text{J}$, the arms do about 84 J of work.
+$J_1 = 1.5 + 2 \cdot 3 \cdot 0.9^2 = 6.36\,\text{kg·m²}$, $J_2 = 1.74\,\text{kg·m²}$. $n_2 = 0.5 \cdot \frac{6.36}{1.74} \approx 1.83$ turns per second. $E_1 \approx 31.4\,\text{J}$, $E_2 \approx 114.7\,\text{J}$, the arms do about 83.3 J of work.
 
 </details>
 
