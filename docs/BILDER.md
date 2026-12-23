@@ -5709,6 +5709,28 @@ Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sim
 | `spuren` | `src/assets/sims/datenspuren/fussspuren.webp` | 512 × 384 | Spuren, Irrtum 2, Üben | vier Fußabdrücke |
 | `kino` | `src/assets/sims/datenspuren/kinokarten.webp` | 512 × 384 | Datensparsamkeit (Kino) | Kinokarte |
 
+### k-nächste Nachbarn (naechste-nachbarn)
+
+Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`. Ablage `src/assets/sims/naechste-nachbarn/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 124 Nr. 1–6); Titelbild Runde 124 Nr. 7, bis dahin `thumb.svg`. Punkte, Flächen, Diagramme und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 124.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `apfel` | `src/assets/sims/naechste-nachbarn/apfel.webp` (aus `entscheidungsbaum/apfel.webp`) | wie dort | Nachbarn finden, Irrtum 5 | gezeichneter Apfel |
+| `orange` | `src/assets/sims/naechste-nachbarn/orange.webp` (aus `rotationskoerper/orange.webp`) | wie dort | Nachbarn finden | gezeichnete Orange |
+| `waage` | `src/assets/sims/naechste-nachbarn/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | wie dort | Nachbarn finden, Abstand, Irrtum 2, Üben | Küchenwaage |
+| `lineal` | `src/assets/sims/naechste-nachbarn/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Nachbarn finden (Bücher), Üben | Lineal |
+| `taxi` | `src/assets/sims/naechste-nachbarn/taxi.webp` (aus `lineare-funktion/taxi.webp`) | wie dort | Abstand (Manhattan) | Taxi |
+| `regal` | `src/assets/sims/naechste-nachbarn/buecherregal.webp` (aus `listen/buecherregal.webp`) | wie dort | Nachbarn finden (Bücher), Irrtum 3, Üben | Bücherreihe |
+| `karteikasten` | `src/assets/sims/naechste-nachbarn/karteikasten.webp` (aus `er-modell/karteikasten.webp`) | wie dort | Aufwand, Irrtum 3, Üben | Karteikasten |
+| `obstschale` | `src/assets/sims/naechste-nachbarn/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | wie dort | Irrtum 4, Üben | Obstschale |
+| `laptop` | `src/assets/sims/naechste-nachbarn/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Aufwand, Üben | Laptop |
+| `zitrone` | `src/assets/sims/naechste-nachbarn/zitrone.webp` | 512 × 384 | Nachbarn finden | gezeichnete Zitrone |
+| `messschieber` | `src/assets/sims/naechste-nachbarn/messschieber.webp` | 512 × 384 | Nachbarn finden, Abstand, Üben | gezeichneter Messschieber |
+| `stadtraster` | `src/assets/sims/naechste-nachbarn/stadtraster.webp` | 512 × 384 | Abstand (Manhattan), Üben | Häuserblocks mit Weg |
+| `kartons` | `src/assets/sims/naechste-nachbarn/umzugskartons.webp` | 512 × 384 | Irrtum 1, Üben | drei Kartons |
+| `kinokarte` | `src/assets/sims/naechste-nachbarn/kinokarte.webp` | 512 × 384 | Empfehlung, Üben | Kinokarte |
+| `popcorn` | `src/assets/sims/naechste-nachbarn/popcorn.webp` | 512 × 384 | Empfehlung, Üben | Popcorntüte |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
@@ -5782,6 +5804,34 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `fueller` | `src/assets/sims/rsa/fueller-urkunde.webp` | 512 × 384 | Signieren | Füller auf Schriftstück |
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
+
+### Gruppen finden mit k-Means (k-means)
+
+Steckbrief: `docs/informatik/steckbriefe/k-means.md`. Ablage `src/assets/sims/k-means/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 125 Nr. 1–10); Titelbild Runde 125 Nr. 11, bis dahin `thumb.svg`. Karten, Zentren, Kurven, Pixelbilder und Paletten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 125.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `obstschale` | `src/assets/sims/k-means/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | wie dort | Obst, Aufgaben, Grenzen (Einheiten) | gezeichnete Schale mit Früchten |
+| `apfel` | `src/assets/sims/k-means/apfel.webp` (aus `binaerbaum/apfel.webp`) | wie dort | Grenzen (Einheiten), Irrtum 4, Üben | gezeichneter Apfel |
+| `knopf` | `src/assets/sims/k-means/knopf.webp` (aus `kreiszahl-pi/knopf.webp`) | wie dort | Knöpfe, Grenzen (Ringe), Üben | gezeichneter Knopf |
+| `murmel` | `src/assets/sims/k-means/glasmurmel.webp` (aus `grammatiken/glasmurmel.webp`) | wie dort | Zufallspunkte, Üben | gezeichnete Murmel |
+| `regal` | `src/assets/sims/k-means/buecherregal.webp` (aus `sortieren/buecherregal.webp`) | wie dort | Wahl von k, Grenzen (Streifen), Irrtum 3, Üben | gezeichnetes Regal |
+| `pizza` | `src/assets/sims/k-means/pizza.webp` (aus `kreiszahl-pi/pizza.webp`) | wie dort | Wahl von k (Handy) | gezeichnete Pizza |
+| `faecher` | `src/assets/sims/k-means/farbfaecher.webp` (aus `binaerzahlen/farbfaecher.webp`) | wie dort | Bildfarben, Üben | gezeichneter Farbfächer |
+| `stifte` | `src/assets/sims/k-means/filzstifte.webp` (aus `chromatografie/filzstifte.webp`) | wie dort | Bildfarben, Üben | vier gezeichnete Stifte |
+| `nadel` | `src/assets/sims/k-means/stecknadel.webp` (aus `atombau/stecknadel.webp`) | wie dort | Startwerte, Irrtum 5, Üben | gezeichnete Nadel |
+| `socken` | `src/assets/sims/k-means/sportsocken.webp` (aus `nanomaterialien/sportsocken.webp`) | wie dort | Grenzen (Zufall) | zwei gezeichnete Socken |
+| `bus` | `src/assets/sims/k-means/wasserstoff-bus.webp` (aus `brennstoffzelle/wasserstoff-bus.webp`) | wie dort | Stadtplan, Grenzen (Ausreißer), Üben | gezeichneter Bus |
+| `obstkorb` | `src/assets/sims/k-means/obstkorb-gemischt.webp` | 512 × 384 | Obst, Irrtum 1, Üben | gezeichneter Korb mit Früchten |
+| `knopfdose` | `src/assets/sims/k-means/knopfdose.webp` | 512 × 384 | Knöpfe, Grenzen (Ringe), Üben | gezeichnete Dose mit Knöpfen |
+| `murmeln` | `src/assets/sims/k-means/murmeln-bunt.webp` | 512 × 384 | Zufallspunkte, Grenzen (Größen), Irrtum 6, Üben | vier gezeichnete Murmeln |
+| `stapel` | `src/assets/sims/k-means/buecherstapel.webp` | 512 × 384 | Wahl von k, Grenzen (Streifen), Üben | drei gezeichnete Stapel |
+| `stadtplan` | `src/assets/sims/k-means/stadtplan-haeuser.webp` | 512 × 384 | Stadtplan, Irrtum 2, Üben | gezeichneter Plan mit Häusern |
+| `haltestelle` | `src/assets/sims/k-means/bushaltestelle.webp` | 512 × 384 | Stadtplan, Grenzen (Ausreißer), Irrtum 2, Üben | gezeichnetes Wartehäuschen mit Schild |
+| `farbkasten` | `src/assets/sims/k-means/farbkasten.webp` | 512 × 384 | Bildfarben, Üben | gezeichneter Kasten mit Farbnäpfen |
+| `pinnwand` | `src/assets/sims/k-means/pinnwand-nadeln.webp` | 512 × 384 | Startwerte, Irrtum 5, Üben | gezeichnete Korktafel mit Nadeln |
+| `waesche` | `src/assets/sims/k-means/waeschestapel.webp` | 512 × 384 | Grenzen (Zufall), Irrtum 6, Üben | gezeichneter Stapel Wäsche |
+| `stuecke` | `src/assets/sims/k-means/pizzastuecke.webp` | 512 × 384 | Irrtum 3, Grenzen (Größen), Üben | vier gezeichnete Stücke |
 
 ### Gefahren erkennen: Phishing und Schutzziele (phishing)
 

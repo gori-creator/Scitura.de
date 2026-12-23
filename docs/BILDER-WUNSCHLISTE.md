@@ -50,6 +50,102 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sprachmodel
 |---|---|---|---|
 | 8 | `sprachmodell` | a row of blank word cards on a wooden table leading to a small wheel of fortune, a colourful parrot sitting beside them | offen |
 
+## Runde 125 · Informatik: Bilder für `k-means` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r125-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Karten, Kurven und Pixelbilder zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Sortieren in Gruppen. Elf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/k-means.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `obstkorb-gemischt.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 2 | `knopfdose.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 3 | `murmeln-bunt.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 4 | `buecherstapel.webp` | 512 × 384 | transparent | k-means | mittel | offen |
+| 5 | `stadtplan-haeuser.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 6 | `bushaltestelle.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 7 | `farbkasten.webp` | 512 × 384 | transparent | k-means | hoch | offen |
+| 8 | `pinnwand-nadeln.webp` | 512 × 384 | transparent | k-means | mittel | offen |
+| 9 | `waeschestapel.webp` | 512 × 384 | transparent | k-means | mittel | offen |
+| 10 | `pizzastuecke.webp` | 512 × 384 | transparent | k-means | mittel | offen |
+
+**1. `obstkorb-gemischt.webp`** – Obst, Irrtum 1, Üben.
+
+> A round wicker basket filled with mixed fresh fruit of different sizes (apples, lemons, plums, small oranges), seen slightly from above
+
+**2. `knopfdose.webp`** – Knöpfe, Grenzen (Ringe), Üben.
+
+> An open round metal tin filled with many sewing buttons of clearly different sizes and colours, seen from above
+
+**3. `murmeln-bunt.webp`** – Zufallspunkte, Grenzen (Größen), Irrtum 6, Üben.
+
+> A loose handful of glass marbles of different colours and two sizes lying on a flat surface
+
+**4. `buecherstapel.webp`** – Wahl von k, Grenzen (Streifen), Üben.
+
+> Three separate stacks of plain hardcover books of different heights standing side by side, blank spines
+
+**5. `stadtplan-haeuser.webp`** – Stadtplan, Irrtum 2, Üben.
+
+> A tabletop architectural model of a small town seen from above: a few clusters of simple white houses, streets and small trees
+
+**6. `bushaltestelle.webp`** – Stadtplan, Grenzen (Ausreißer), Irrtum 2, Üben.
+
+> A small modern bus shelter with a bench and a blank round stop sign on a pole
+
+**7. `farbkasten.webp`** – Bildfarben, Üben.
+
+> An open school watercolour paint box with twelve round colour pans and one brush, seen from above
+
+**8. `pinnwand-nadeln.webp`** – Startwerte, Irrtum 5, Üben.
+
+> A small cork board with coloured push pins arranged in three loose groups, no paper notes
+
+**9. `waeschestapel.webp`** – Grenzen (Zufall), Irrtum 6, Üben.
+
+> A neat pile of folded laundry: towels and t-shirts in different colours, seen from the front
+
+**10. `pizzastuecke.webp`** – Irrtum 3, Grenzen (Größen), Üben.
+
+> A round pizza cut into slices, the slices pulled slightly apart, seen from above
+
+**11. Titelbild `k-means`** (Regeln `docs/VORSCHAUBILDER.md`, Ablage `incoming/vorschau/`), Motiv:
+
+> three loose clusters of small round, square and triangular tokens on a light table, each cluster with one larger ring marker in its middle
+
+## Runde 124 · Informatik: Bilder für `naechste-nachbarn` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r124-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Punkte, Flächen, Diagramme und Tabellen zeichnet die Simulation selbst; die Fotos zeigen die Alltagsbezüge. 9 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `zitrone.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 2 | `messschieber.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 3 | `stadtraster.webp` | 512 × 384 | transparent | naechste-nachbarn | hoch | offen |
+| 4 | `umzugskartons.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+| 5 | `kinokarte.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+| 6 | `popcorn.webp` | 512 × 384 | transparent | naechste-nachbarn | mittel | offen |
+
+### Prompts
+
+1. `zitrone.webp`: a single whole yellow lemon with one small green leaf
+2. `messschieber.webp`: a steel vernier caliper measuring the diameter of a small round red apple
+3. `stadtraster.webp`: a small model city block seen from above at an angle, buildings in a regular grid with straight streets between them
+4. `umzugskartons.webp`: three closed brown moving boxes of different sizes stacked together
+5. `kinokarte.webp`: two blank red cinema tickets with perforated stubs
+6. `popcorn.webp`: a red and white striped paper box full of popcorn
+7. Titelbild (`naechste-nachbarn.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a scatter of small coloured circles, triangles and squares on a simple coordinate plane, one crosshair marker in the middle with a dashed circle enclosing its three closest shapes“
+
 ## Runde 123 · Informatik: Bilder für `klassifikation` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r123-<lauf>`.
