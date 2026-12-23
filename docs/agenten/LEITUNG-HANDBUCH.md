@@ -248,3 +248,8 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - Kartenetikett „Land: Jgst. …“ ist ein einziges Element mit `data-rg(s)-<land>`; der Text kommt per CSS `::before` (BaseLayout, `regionBadgeTexts`). `data-search` tragen nur noch die Karten im Katalog (`searchable`).
 - Der Service Worker holt Anfragen mit `Accept: text/html` (Seiten und nachgeladene Teilseiten) zuerst aus dem Netz, sonst aus dem Speicher (Schlüssel ohne `?…`). Wer weitere Teile nachlädt: ebenfalls mit `Accept: text/html`, sonst kommen sie nach einer neuen Version veraltet aus dem Speicher.
 - Messen: Größe und Elementzahl aus `dist/` (z. B. Zahl der `<…>`-Tags, `data-sim-card`). Richtwert für eine Seite: unter 300 kB HTML, unter 3000 Elemente. Startseite: rund 185 kB, 1900 Elemente, davon gut 110 kB das Karussell mit allen Simulationen.
+
+## Speichergrenze in GitHub Actions (23.12.2026)
+
+- Mit rund 74 Informatik-Simulationen brauchte `astro check` in GitHub mehr als die üblichen 4 GB und brach ab („JavaScript heap out of memory“, Exit 134). Seitdem steht in allen Abläufen (`.github/workflows/`) `NODE_OPTIONS: --max-old-space-size=8192`.
+- Steht dieser Text im Protokoll einer roten Prüfung, liegt der Fehler nicht an der Simulation: `main` in den Zweig übernehmen, dann läuft die Prüfung mit mehr Speicher.

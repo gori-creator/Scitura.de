@@ -58,7 +58,7 @@ export function drawLoad(v: View, r: Rect, s: LoadView): void {
   const gb = openGb(s);
   const by = wide ? y : y + 18 + rows.length * rh + 6;
   const bx = wide ? half + 50 : 8;
-  heading(v, tr('pTime', { n: gb }), bx, by + 11);
+  heading(v, tr('pTime', { n: s.hidden ? '?' : gb }), bx, by + 11);
   const list: Bar[] = DRIVES.map((d) => {
     const t = seconds(gb, d);
     return { name: `${d === s.drive ? '▸ ' : ''}${tr(`drive_${d}`)}`, value: s.hidden ? null : t, label: secText(v, t), color: d === s.drive ? deepColor(v) : v.th.muted };

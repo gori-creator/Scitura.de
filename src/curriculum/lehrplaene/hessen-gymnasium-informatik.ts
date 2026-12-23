@@ -105,7 +105,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "T5",
           title: L("Kryptologie", "Cryptology"),
           summary: L("Symmetrische und asymmetrische Verfahren, Caesar-Chiffre und Chiffrierscheibe, Hashfunktionen, Transport- und Ende-zu-Ende-Verschlüsselung, HTTPS, Datenschutz und Datensicherheit.", "Symmetric and asymmetric methods, Caesar cipher and cipher disc, hash functions, transport and end-to-end encryption, HTTPS, data protection and security."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur", "https-hybrid"],
         },
       ],
     },

@@ -392,7 +392,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H6",
           title: L("Kryptologie im 2. Halbjahr (LK 15 %)", "Cryptology in the second half-year (advanced course 15 %)"),
           summary: L("Klassische Verfahren, Diffie-Hellman mit Man-in-the-middle, RSA mit euklidischem Algorithmus, digitale Signatur und hybride Verfahren.", "Classical ciphers, Diffie-Hellman with man-in-the-middle, RSA with the Euclidean algorithm, digital signature and hybrid methods."),
-          simulations: ["hashwert-signatur", "rsa", "diffie-hellman"],
+          simulations: ["hashwert-signatur", "rsa", "diffie-hellman", "https-hybrid"],
         },
       ],
     },

@@ -1,150 +1,160 @@
 ---
-description: "Find files in the folder tree, read and walk absolute and relative paths, move folders, check links and recognise file types by their ending."
+description: "Tap the parts of a PC and a phone, follow data with the IPO principle, sort devices and check what stays without power and whether main memory is big enough."
 ---
 
-## Where is my file?
+## What happens inside the box?
 
-You saved a photo and cannot find it. The computer knows exactly where it is. You can learn that too.
+You press a key and a letter appears. In between, several parts work together. You can look at them and tap them.
 
-A **file** is stored content with a name, for example a photo or a text. A **folder** holds files and other folders together. This makes a **tree**: from the top it branches further and further. At the very top is the **root**. It contains everything else and is written `/`. Every other entry lies in exactly one folder.
+A **computer** takes in data, processes it and gives out results. This is the **IPO principle**: **I**nput, **P**rocessing, **O**utput. **Memory** helps.
 
-A **path** is a set of directions. It names the folders in order, separated by `/`.
+- The **processor** calculates and compares.
+- The **main memory** keeps ready what is being worked with. Without power it is empty.
+- The **storage** keeps data for good, even without power. It is, for example, an SSD or a hard disk.
 
-- An **absolute** path starts at the root, so with `/`. Example: `/school/biology/pictures/dog.jpg`.
-- A **relative** path starts in the folder you are in right now. Example: `pictures/dog.jpg`. Two dots `..` mean: up one folder.
+A phone, a games console or a modern washing machine are computers like this too.
 
-[Open a folder](?mode=baum&bt=schule&bs=b&bg=liste) · [Compare two paths](?mode=pfad&bt=schule&ps=n&pz=h) · [Walk yourself](?mode=gehen&gq=1) · [Move a folder](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel) · [File types](?mode=typen&yi=1) · [Practice](?mode=ueben&qn=1)
+[Open a PC](?mode=teile&tg=pc&tb=p) · [Follow IPO](?mode=eva&eg=rechner&ez=5&es=1) · [Sort devices](?mode=zuordnen&yi=1) · [Saving](?mode=speichern) · [Enough room?](?mode=platz&pp=bg&pr=8&pm=ssd) · [Practice](?mode=ueben&qn=1)
 
 ## The six views
 
-- **Folder tree:** Choose the “Example” School or Game and the “Display” List or Tree. Tap a folder to open it. Path and content are shown next to or below the tree.
-- **Paths:** Tap a goal in the tree. With “Tapping sets” you choose the starting folder instead. “Start in the goal folder” moves the start.
-- **Walk yourself:** Eight missions. Build the path with the buttons or type it under “Your path”. “Back” removes a part, “Clear path” starts again, “Next mission” moves on.
-- **Moving:** Choose what moves under “What?” and “Where to?”. Under “Action” you choose move or copy, under “Link in the document” relative or absolute.
-- **File types:** Twelve file names. Tap the matching kind. “Next card” moves on, “Clear answers” starts again.
-- **Practice:** Twelve kinds of tasks on two levels. Tap an answer or enter it under “Your answer”, then “Check”. “Next task” moves on.
+- **Parts:** Choose PC or Phone under “Device”. Tap a part. Its role and job are shown next to or below it.
+- **IPO principle:** Choose an example under “Device” and set the “Input value”. “Next step” sends the data on. You can also tap a station.
+- **Sorting:** Twelve devices. Tap the matching role. “Next card” moves on, “Clear answers” starts again.
+- **Saving:** Tap “Open text”, “Type a word”, “Save”, “Power off” or “Power on”. “One step back” undoes a step, “Start again” begins anew.
+- **Enough room?:** Tap programs to open or close them. Choose “Main memory” and “Storage”.
+- **Practice:** Twelve kinds of task on two levels. Tap an answer or enter a number under “Your answer”, then “Check”. “Next task” moves on.
 
-## Folder tree
+## Parts
 
-In the example “School” the root holds the three folders `school`, `music` and `photos`. In `school` there are `maths` and `biology`. Altogether there are 8 folders and 10 files.
-
-The **depth** of an entry is the number of steps from the root. The root has depth 0. `/school/biology/pictures/dog.jpg` has depth 4, because the path has four names.
-
-Two files may have the same name if they lie in different folders. Their paths are then different. In the same folder this is not possible.
-
-[Folder biology](?mode=baum&bt=schule&bs=b&bg=liste) · [Everything as a tree](?mode=baum&bt=schule&bs=h&bg=baum) · [Folders of a game](?mode=baum&bt=spiel&bs=g&bg=baum)
-
-## Paths
-
-A relative path depends on where you start. The absolute path stays the same.
-
-| Starting folder | relative path to `dog.jpg` |
-|---|---|
-| `/school/biology` | `pictures/dog.jpg` |
-| `/school/biology/pictures` | `dog.jpg` |
-| `/music/band` | `../../school/biology/pictures/dog.jpg` |
-
-How to find a relative path: go up with `..` until you reach the folder that contains both the start and the goal. Then go down to the goal. If the goal lies below the start, you need no `..`.
-
-A single dot `.` means “here”. There is nothing above the root: there `..` leads to the root again.
-
-[Only downwards](?mode=pfad&bt=schule&ps=b&pz=h) · [Across the tree](?mode=pfad&bt=schule&ps=n&pz=h) · [Only upwards](?mode=pfad&bt=schule&ps=i&pz=s)
-
-## Walk yourself
-
-Every part of the path is one step in the tree. You see at once where you are. If a name does not exist, the simulation says so. You cannot go on inside a file.
-
-Watch whether the mission asks for a relative or an absolute path. There are also detours that arrive. Then you are told that there is a shorter way.
-
-[Try mission 2](?mode=gehen&gq=2&gt=pictures/dog.jpg) · [A mistake to look at](?mode=gehen&gq=2&gt=cat.jpg) · [Mission 7 in the game](?mode=gehen&gq=7)
-
-## Moving
-
-When you **move** an entry, it goes to a new place. Its path changes, its content does not. When you **copy**, the original stays and a second file is created.
-
-In the example there is the document `talk.html`. It contains a **link** to the picture `dog.jpg`. A link names the path to another file. A relative link is read from the folder in which the document lies.
-
-| What moves? | relative link | absolute link |
+| Part | Role | Job |
 |---|---|---|
-| the whole folder `biology` | works | broken |
-| only `talk.html` | broken | works |
-| only `dog.jpg` | broken | broken |
-| the folder `pictures` | broken | broken |
+| Processor, graphics card | processing | carry out instructions, compute pictures |
+| Main memory (RAM) | memory | keeps ready what is being worked with |
+| Storage (SSD) | memory | keeps programs, photos and texts |
+| Ports, touchscreen | input and output | data go in and out |
+| Camera, microphone | input | turn light or sound into data |
+| Speaker | output | turns data into sound |
+| Motherboard | helps the others | connects all the parts |
+| Fan, power supply, battery | helps the others | cool or supply power |
 
-[Folder biology](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel) · [Only the document](?mode=verschieben&vm=v&vt=m&va=verschieben&vl=rel) · [Absolute link](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=abs) · [Copy the picture](?mode=verschieben&vm=h&vt=o&va=kopieren&vl=rel)
+In a PC the parts sit inside a case. In a phone everything is much smaller and packed tightly. The most important jobs are the same.
 
-When you copy, the original stays unchanged. If you copy the whole folder `biology`, the relative link of the copy points to the copy of the picture. An absolute link in the copy still points to the old picture.
+[Main memory in a PC](?mode=teile&tg=pc&tb=r) · [Storage in a PC](?mode=teile&tg=pc&tb=s) · [Touchscreen of a phone](?mode=teile&tg=handy&tb=t) · [Camera of a phone](?mode=teile&tg=handy&tb=k)
 
-## File types
+## IPO principle
 
-The **ending** is the part after the last dot, for example `.jpg`. It says which program should open the file. Only the last ending counts.
+Each example has four steps. Data go from **input** to **processing** and then to **output**. **Memory** sits below.
 
-| Kind | Examples of endings |
-|---|---|
-| Document | `.txt`, `.pdf`, `.docx`, `.html` |
-| Picture | `.jpg`, `.png`, `.svg` |
-| Sound | `.mp3`, `.wav` |
-| Video | `.mp4`, `.webm` |
-| Program | `.exe`, `.py` |
-| Archive | `.zip` |
+| Device | Input | Memory | Processing | Output |
+|---|---|---|---|---|
+| Calculator | keys | numbers and sign | 7 + input value | display |
+| Washing machine | sensor in the water | program: target 40 °C | Is the water colder? | heater on or off |
+| Checkout | scanner | price list | number · €1.20 | display and receipt |
+| Phone photo | camera | saved photo | Is it too dark? | flash and screen |
+| Games console | controller | square of the figure | square + 5, at most 60 | screen |
 
-An **archive** packs many files into one. If you rename a file, only its name changes. Renaming `text.txt` to `text.jpg` does not make a picture.
+In the washing machine a measured value is the input. Nobody has to type anything. For the phone photo, saving comes after processing.
 
-Be careful with `invoice.pdf.exe`: it is a program. Some systems hide the last ending. Then you only see `invoice.pdf`. Fraudsters use this. Do not open such attachments. [Look at the card](?mode=typen&yi=6) · More in [Spotting dangers: phishing and security goals](../../cryptology-and-security/phishing-and-security-goals/).
+Change the input value: then the output can be different. The program stays the same.
+
+[Calculator](?mode=eva&eg=rechner&ez=5&es=1) · [Water too cold](?mode=eva&eg=wasch&ez=18&es=3) · [Three rolls](?mode=eva&eg=kasse&ez=3&es=4) · [Photo in the dark](?mode=eva&eg=foto&ez=12&es=2) · [Figure at the edge](?mode=eva&eg=spiel&ez=58&es=3)
+
+## Sorting
+
+| Role | Data ... | Examples |
+|---|---|---|
+| Input | enter the computer | keyboard, microphone, scanner, temperature sensor |
+| Output | come out | screen, speaker, printer |
+| Input and output | go both ways | touchscreen, headset |
+| Processing | are calculated | processor |
+| Memory | are kept | memory card, main memory |
+
+Ask yourself: do data go in, do they come out, or do they stay? The screen is not the computer. It only shows.
+
+[Card 1](?mode=zuordnen&yi=1) · [Card 3: touchscreen](?mode=zuordnen&yi=3) · [Card 11: headset](?mode=zuordnen&yi=11)
+
+## Saving
+
+A text with 3 words is in storage. When you open it, a **copy** is loaded into main memory. If you keep typing, only this copy changes. Only “Save” writes it to storage.
+
+| Steps | Storage | Lost |
+|---|---|---|
+| open, type 2 words, power off | 3 words | 2 |
+| open, type 2 words, save, power off | 5 words | 0 |
+| open, type 1 word, save, type 1 word, power off | 4 words | 1 |
+
+Words that are only in main memory are underlined. After “Power on” main memory is empty. You have to open the text again.
+
+Many programs save by themselves today. Then, too, they write to storage or to the cloud.
+
+[Without saving](?mode=speichern&sa=ottx) · [Save first](?mode=speichern&sa=ottsx) · [Typed on afterwards](?mode=speichern&sa=otstx) · More about files in [Folders, paths and trees](../../data-and-encoding/folders-paths-trees/).
+
+## Enough room?
+
+Open programs need room in main memory. The values are invented but of the usual size. The system always takes 3 GB. On top of that: browser 3 GB, word processor 1 GB, music 1 GB, video editing 6 GB, game 8 GB. If there is not enough room, the rest is **moved out** to storage. Storage is much slower. So the computer gets slower.
+
+With browser and game you need 14 GB. With 8 GB, 6 GB are moved out. With 16 GB, 2 GB stay free. More main memory only helps if it was too small before. The loading time counts the open programs without the system. The rule is: **loading time = amount of data ÷ data rate**. Here 1 GB = 1000 MB.
+
+| Drive | Data rate | Loading 6 GB |
+|---|---|---|
+| Hard disk | 150 MB/s | 40 s |
+| Basic SSD | 500 MB/s | 12 s |
+| Fast SSD | 3000 MB/s | 2 s |
+
+[8 GB: browser and game](?mode=platz&pp=bg&pr=8&pm=ssd) · [16 GB: browser and game](?mode=platz&pp=bg&pr=16&pm=ssd) · [Old hard disk](?mode=platz&pp=bwv&pr=8&pm=hdd) · Sizes such as GB are explained in [Bits, bytes and amounts of data](../../data-and-encoding/amounts-of-data/).
 
 ## Limits and going further
 
-**Other notations.** The simulation writes paths with `/`, as on Linux, macOS and the web. Windows separates with `\` and starts with a drive such as `C:`, for example `C:\school\biology\dog.jpg`. The idea is the same. On a web page a `/` at the front means the root of the website, not that of the whole computer.
-
-**Upper and lower case.** On some systems `Dog.jpg` and `dog.jpg` are two different files, on others they are not. So always write names the same way.
-
-**Shortcuts and links.** Some systems can show one file in two places. The simulation does not show this.
-
-**Fast moving.** If a file stays on the same drive, usually only its entry in the tree changes. The data stay where they are. When copying, they are normally written again. How much space they need is shown in [Bits, bytes and amounts of data](../amounts-of-data/).
-
-**Phones** often show albums and lists instead of folders. Behind them there is still a folder tree.
-
-**Other trees.** Programs use trees too, for example [binary search trees](../../data-structures-algorithms/binary-search-trees/).
+- **Simplified drawing.** Real devices look different. In a phone, processor and graphics usually sit together on one chip.
+- **What is missing.** The processor also has small, very fast memories (cache and registers). They do not appear here. How the processor works through one instruction after another is shown in [Von Neumann computer and assembly language](../von-neumann-computer-assembly/).
+- **Loading time.** Real times also depend on many small files and on unpacking. The numbers are rounded examples.
+- **Moving out.** Some phones rather close old apps than move much data out. How a device handles this depends on its operating system (draft).
+- **And the network?** Data also come from the internet. Their way is shown in [How a web page reaches you](../../networks-and-internet/how-a-web-page-reaches-you/). How a chip can calculate at all is shown in [Logic gates and switching circuits](../logic-gates-circuits/).
 
 ### For older students: check it in Python
 
-The module `posixpath` works with paths without the files having to exist. `join` appends parts, `normpath` tidies up `..`, `relpath` finds the relative path.
+The program works out the need, the amount moved out and the loading time. The values are the same as in the simulation.
 
 ```python
-import posixpath
+SYSTEM = 3
+NEED = {"browser": 3, "word processor": 1, "music": 1, "video editing": 6, "game": 8}
+RATE = {"hard disk": 150, "basic SSD": 500, "fast SSD": 3000}  # MB per second
+def room(programs, ram):
+    needed = SYSTEM + sum(NEED[p] for p in programs)
+    return needed, max(0, needed - ram)
+def loading_time(gb, drive):
+    return gb * 1000 / RATE[drive]
 
-def absolute(start, path):
-    return posixpath.normpath(posixpath.join(start, path))
+programs = ["browser", "game"]
+for ram in [8, 16]:
+    needed, moved = room(programs, ram)
+    print(f"{ram} GB: needed {needed} GB, moved out {moved} GB")
 
-def relative(start, goal):
-    return posixpath.relpath(goal, start)
-
-print(absolute("/school/biology", "pictures/dog.jpg"))
-print(absolute("/music/band", "../../school/maths/formulas.pdf"))
-print(absolute("/", ".."))
-print(relative("/school/biology", "/school/biology/pictures/dog.jpg"))
-print(relative("/music/band", "/school/maths/formulas.pdf"))
+gb = sum(NEED[p] for p in programs)
+for drive in RATE:
+    print(f"{drive}: {loading_time(gb, drive):.1f} s for {gb} GB")
 ```
 
 ```text
-/school/biology/pictures/dog.jpg
-/school/maths/formulas.pdf
-/
-pictures/dog.jpg
-../../school/maths/formulas.pdf
+8 GB: needed 14 GB, moved out 6 GB
+16 GB: needed 14 GB, moved out 0 GB
+hard disk: 73.3 s for 11 GB
+basic SSD: 22.0 s for 11 GB
+fast SSD: 3.7 s for 11 GB
 ```
 
 ## Common mistakes
 
 | Mistake | Correct is |
 |---|---|
-| “The file is just on the computer.” | It lies in exactly one place in the tree. |
-| “The path belongs to the file for good.” | After moving, the same content has a new path. |
-| “The relative path is the same everywhere.” | It depends on the starting folder. |
-| “`..` goes to the root.” | It goes up exactly one folder. |
-| “A folder moves, so all links are broken.” | Relative links within the folder still work. |
-| “Renaming a `.txt` makes it a picture.” | The content stays text. |
-| “`invoice.pdf.exe` is a document.” | It is a program, because only the last ending counts. |
+| “The screen is the computer.” | It only gives output. The processor does the calculating. |
+| “Only a PC is a computer.” | Phones and washing machines process data too. |
+| “What I typed is saved.” | Only “Save” writes to storage. |
+| “My photos stay in main memory for good.” | They are kept for good in storage. |
+| “More storage space makes the computer faster.” | A bigger storage does not calculate faster. |
+| “More main memory always helps.” | It only helps if it was too small before. |
+| “A device is always either input or output.” | Touchscreen and headset are both. |
 
 ## Tasks
 
@@ -152,138 +162,138 @@ Think first. Then open the link. If the results are covered, tap “Reveal” un
 
 **Basic level**
 
-**1. Cat.** What is the absolute path of `cat.jpg`? How many steps is it from the root? [Go to the task](?mode=baum&bt=schule&bs=k&bg=liste&_hide=1)
+**1. Predict first.** What is the role of the graphics card: input, processing, memory or output? [Go to the task](?mode=teile&tg=pc&tb=g&_hide=1)
 
 <details><summary>Solution</summary>
 
-`/school/biology/pictures/cat.jpg`, so **4 steps**.
+**Processing.** It computes the pictures. You see them only on the screen.
 
 </details>
 
-**2. Counting photos.** How many files are there in the folder `photos`, including deeper in the tree? [Go to the task](?mode=baum&bt=schule&bs=o&bg=baum&_hide=1)
+**2. Battery.** Is the battery of a phone input, output or something else? [Go to the task](?mode=teile&tg=handy&tb=n&_hide=1)
 
 <details><summary>Solution</summary>
 
-**3 files:** `beach.jpg` and `hills.jpg` in the subfolder `holiday`, and `class.jpg`. Directly in `photos` there is only one folder and one file.
+**Something else:** it helps the others. It supplies power, but it does not process data.
 
 </details>
 
-**3. Predict first.** You are in `/school/biology`. The goal is `dog.jpg`. Write down the absolute and the relative path. [Go to the task](?mode=pfad&bt=schule&ps=b&pz=h&_hide=1)
+**3. Two cards.** Sort the touchscreen. Then sort card 11. [Go to the task](?mode=zuordnen&yi=3&_hide=1)
 
 <details><summary>Solution</summary>
 
-Absolute: `/school/biology/pictures/dog.jpg`. Relative: `pictures/dog.jpg`. It only goes down, there is no `..`.
+Both are **input and output**. The touchscreen shows and senses your finger. The headset has earphones and a microphone.
 
 </details>
 
-**4. To the talk.** Walk mission 3 yourself. You are in the folder `pictures` and look for `talk.html`. [Go to the task](?mode=gehen&gq=3&_hide=1)
+**4. Predict first.** You type 7 + 8 into the calculator. What will the display show, and who worked it out? [Go to the task](?mode=eva&eg=rechner&ez=8&es=3&_hide=1)
 
 <details><summary>Solution</summary>
 
-`../talk.html`. First up one folder to `biology`, the file lies there.
+**15.** The calculator chip worked it out in the processing. The display only shows it.
 
 </details>
 
-**5. Two cards.** What kind is `holiday.png`, what kind is `photos.zip`? The second one is card 5. [Go to the task](?mode=typen&yi=2&_hide=1)
+**5. Predict first.** You open the text with 3 words, type 2 words, and then the power goes off. How many words are in storage? [Go to the task](?mode=speichern&sa=ottx&_hide=1)
 
 <details><summary>Solution</summary>
 
-`holiday.png` is a **picture**. `photos.zip` is an **archive**: it holds many files packed into one.
+**3 words.** The 2 new ones were only in main memory and are lost.
 
 </details>
 
-**6. Copy.** The picture `dog.jpg` is copied to `photos`. Does the relative link in `talk.html` still find its picture? [Go to the task](?mode=verschieben&vm=h&vt=o&va=kopieren&vl=rel&_hide=1)
+**6. Exactly 40 degrees.** The water is at 40 °C, the target is 40 °C. Does the heater go on? [Go to the task](?mode=eva&eg=wasch&ez=40&es=3&_hide=1)
 
 <details><summary>Solution</summary>
 
-**Yes.** When copying, the original stays in `pictures`. The link still points to it.
+**No.** It heats only if the water is colder than 40 °C. 40 is not less than 40.
 
 </details>
 
 **Advanced level**
 
-**7. Predict first.** The start is `/music/band`, the goal `dog.jpg`. How many times does `..` appear in the relative path? [Go to the task](?mode=pfad&bt=schule&ps=n&pz=h&_hide=1)
+**7. Predict first.** The figure is on square 58 and you press “right”. It is meant to move 5 squares. The edge is at square 60. Where does it stop? [Go to the task](?mode=eva&eg=spiel&ez=58&es=3&_hide=1)
 
 <details><summary>Solution</summary>
 
-**Twice:** `../../school/biology/pictures/dog.jpg`. The common folder is the root.
+**On square 60.** 58 + 5 = 63 is beyond the edge. The processing checks this and stops the figure.
 
 </details>
 
-**8. To the hills.** Work on mission 8: from `/music/band` to the picture `hills.jpg`, relative. [Go to the task](?mode=gehen&gq=8&_hide=1)
+**8. Saved, then typed on.** Open the text, type 1 word, save, type 1 word, power off. How many words stay, how many are lost? [Go to the task](?mode=speichern&sa=otstx&_hide=1)
 
 <details><summary>Solution</summary>
 
-`../../photos/holiday/hills.jpg`. Up twice, then into `photos` and `holiday`.
+**4 words stay, 1 is lost.** After saving, one more word was added, and it was only in main memory.
 
 </details>
 
-**9. Predict first.** The folder `biology` moves to `music`. Does a relative link still work afterwards? And an absolute one? Then switch “Link in the document” and check. [Go to the task](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel&_hide=1)
+**9. Moving out.** Browser and game are open, main memory has 8 GB. How many GB are moved out? Remember the system. [Go to the task](?mode=platz&pp=bg&pr=8&pm=ssd&_hide=1)
 
 <details><summary>Solution</summary>
 
-The **relative** link works: document and picture move together. The **absolute** link names the old place and is broken. Correct would be `/music/biology/pictures/dog.jpg`.
+3 + 3 + 8 = 14 GB. 14 − 8 = **6 GB** are moved out.
 
 </details>
 
-**10. Only the document.** `talk.html` alone moves to `maths`. Does the relative link still work? What should it say? [Go to the task](?mode=verschieben&vm=v&vt=m&va=verschieben&vl=rel&_hide=1)
+**10. Saving time.** Only video editing is open. How many seconds does the fast SSD save when loading, compared with the hard disk? [Go to the task](?mode=platz&pp=v&pr=16&pm=hdd&_hide=1)
 
 <details><summary>Solution</summary>
 
-**No.** There is no folder `pictures` in `maths`. Correct would be `../biology/pictures/dog.jpg`.
+6 GB = 6000 MB. Hard disk: 6000 ÷ 150 = 40 s. Fast SSD: 6000 ÷ 3000 = 2 s. Saved: **38 s**.
 
 </details>
 
-**11. Two traps.** Sort `invoice.pdf.exe`. Then sort `dog.jpg.txt` on card 7. [Go to the task](?mode=typen&yi=6&_hide=1)
+**11. Smallest size.** Browser, word processor, music and video editing are open. Which is the smallest main memory that is enough: 4, 8, 16 or 32 GB? [Go to the task](?mode=platz&pp=bwmv&pr=8&pm=ssd&_hide=1)
 
 <details><summary>Solution</summary>
 
-`invoice.pdf.exe` is a **program**: do not open it. `dog.jpg.txt` is a **document** (text). Only the last ending counts.
+3 + 3 + 1 + 1 + 6 = 14 GB. The smallest that fits is **16 GB**.
 
 </details>
 
-**12. Far up.** You are in `/school/biology/pictures`. Which relative path takes you to `song.mp3`? [Go to the task](?mode=pfad&bt=schule&ps=i&pz=a&_hide=1)
+**12. Predict first.** Open the text, type 1 word, save, power off, power on, open the text, type 1 word. How many words are in main memory and in storage now? [Go to the task](?mode=speichern&sa=otsxeot&_hide=1)
 
 <details><summary>Solution</summary>
 
-`../../../music/song.mp3`. Up three times to the root, then into `music`.
+Main memory: **5 words**. Storage: **4 words**. The last word is not saved yet.
 
 </details>
 
 More tasks: [Start basic level](?mode=ueben&qn=1) · [Start advanced level](?mode=ueben&qn=7)
 
-## What is this good for?
+## What is it good for?
 
-If you organise your folders, you find your things again. Web pages link to their pictures with paths. If you move a project, these links must still work. Programs in Python also read files by their paths. And if you know your endings, you are less likely to fall for dangerous attachments.
+You understand why you should save regularly. You know why a computer with many open programs can get slow. When buying or upgrading, you can read details such as main memory and storage correctly. And you see that many everyday devices contain a computer.
 
 ## Unplugged
 
-**Class tree:** Every person stands for a folder or a file and holds a name card. Whoever lies in a folder puts a hand on the shoulder of the person above. Another person walks through the tree and calls out the absolute path.
+**IPO chain:** Four people are input, memory, processing and output. The input writes a number on a slip. The memory holds the rule “add 7”. The processing calculates, the output shows the result. Then swap the rule.
 
-**Describing ways:** Draw your school bag as a tree. One person names start and goal, the other writes down the relative path with `..`. Check it together by tracing the way with your finger.
+**Desk and shelf:** A table is the main memory, a shelf is the storage. Take a sheet from the shelf, copy it and work on the copy at the table. At the call “power off” the table is cleared. Whatever was not put on the shelf is gone.
 
 ## For teachers
 
-**Use:** Intended for years 5 to 8. No previous knowledge is needed. The simulation prepares for trees and for links in web pages.
+**Use:** Intended for years 5 to 9. No previous knowledge is needed. The simulation prepares for the von Neumann computer and microcontrollers.
 
 **Learning goals:**
 
-1. Explain that folders and files form a tree with one root.
-2. State and read the absolute path of a file.
-3. Reach a file with a relative path, also using `..`.
-4. Predict whether a link still works after moving or copying.
-5. Recognise the file type by the ending and explain that renaming does not change the content.
+1. Name the most important parts and explain their job.
+2. Describe the path of data in everyday devices as input, processing and output with memory.
+3. Sort devices into input, output, both, processing or memory.
+4. Tell main memory and storage apart and explain what stays without power.
+5. Judge whether main memory is big enough and work out a loading time.
 
 **Lesson plan (draft, 90 minutes):**
 
-1. Start (15 min): class tree, then tasks 1 and 2.
-2. Paths (25 min): tasks 3, 4, 7, 8 and 12.
-3. Moving (25 min): guess first, then tasks 6, 9 and 10.
-4. File types (15 min): tasks 5 and 11.
+1. Start (15 min): look at the parts, tasks 1 and 2.
+2. IPO (25 min): IPO chain, then tasks 3, 4, 6 and 7.
+3. Saving (20 min): desk and shelf, then tasks 5, 8 and 12.
+4. Room and loading time (20 min): tasks 9 to 11.
 5. Wrap-up (10 min): practice.
 
-**Differentiation:** Students with little previous knowledge stay with tasks 1 to 6. Fast groups check their own paths with the Python program.
+**Differentiation:** Students with little previous knowledge stay with tasks 1 to 6. Fast groups change the values in the Python program.
 
-**Common difficulties:** The path is seen as a fixed property of the file. `..` is understood as a jump to the root. A relative link is read from the wrong folder. The ending is mistaken for the content.
+**Common difficulties:** Main memory and storage are confused. Saving is taken for granted. The screen is seen as the computer. The system is forgotten when adding up the need.
 
-**Note on the model:** Both folder trees are invented. All names are written in lower case and without spaces. The notation follows Linux, macOS and the web.
+**Note on the model (draft):** Position and size of the parts are simplified. Needs and data rates are rounded examples. Cache and registers are missing.

@@ -5905,6 +5905,28 @@ Steckbrief: `docs/informatik/steckbriefe/rsa.md`. Ablage `src/assets/sims/rsa/`.
 | `server` | `src/assets/sims/rsa/serverschrank.webp` | 512 × 384 | Angriff, Irrtum 5, Üben | Serverschrank |
 | `kryostat` | `src/assets/sims/rsa/kryostat.webp` | 512 × 384 | Angriff (Quantencomputer als Einordnung) | Kryostat-Kaskade |
 
+### Lernen als Kurvenanpassung: lineare Regression (lineare-regression)
+
+Steckbrief: `docs/informatik/steckbriefe/lineare-regression.md`. Ablage `src/assets/sims/lineare-regression/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 4 noch nicht geliefert (Runde 132 Nr. 1–4); Titelbild Runde 132 Nr. 5, bis dahin `thumb.svg`. Diagramme, Karten, Tabellen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 132.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `eisbecher` | `src/assets/sims/lineare-regression/eisbecher.webp` | 512 × 384 | Eisdaten in allen Ansichten, Üben | gezeichneter Becher mit drei Kugeln |
+| `eistuete` | `src/assets/sims/lineare-regression/eistuete.webp` (aus `rotationskoerper/eistuete.webp`) | wie dort | Ursache (Diagramm) | gezeichnete Eistüte |
+| `thermometer` | `src/assets/sims/lineare-regression/thermometer.webp` (aus `wachstumsmodelle/thermometer.webp`) | wie dort | Stromverbrauch, Üben | gezeichnetes Thermometer |
+| `sonnenblume` | `src/assets/sims/lineare-regression/sonnenblume.webp` (aus `wachstumsmodelle/sonnenblume.webp`) | wie dort | Sonnenblume, Üben | gezeichnete Sonnenblume |
+| `lineal` | `src/assets/sims/lineare-regression/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Üben | gezeichnetes Lineal |
+| `fahrrad` | `src/assets/sims/lineare-regression/fahrrad.webp` (aus `objekte-klassen/fahrrad.webp`) | wie dort | Fahrzeit, Bremsweg, Üben | gezeichnetes Fahrrad |
+| `sonnenbrille` | `src/assets/sims/lineare-regression/sonnenbrille.webp` (aus `polarisation/sonnenbrille.webp`) | wie dort | Ursache, Üben | gezeichnete Sonnenbrille |
+| `sonne` | `src/assets/sims/lineare-regression/sonne.webp` (aus `leuchtmittel/sonne.webp`) | wie dort | Ursache (Diagramm) | gezeichnete Sonne |
+| `berg` | `src/assets/sims/lineare-regression/berg.webp` (aus `hess/berg.webp`) | wie dort | Üben (bergab) | gezeichneter Berg mit Weg |
+| `kompass` | `src/assets/sims/lineare-regression/kompass.webp` (aus `magnete/kompass-gehaeuse.webp`) | wie dort | Lernrate, Üben | gezeichneter Kompass |
+| `laptop` | `src/assets/sims/lineare-regression/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Krumme Daten, Üben | gezeichneter Laptop |
+| `turnschuh` | `src/assets/sims/lineare-regression/turnschuh.webp` (aus `druck/turnschuh.webp`) | wie dort | Üben | gezeichneter Turnschuh |
+| `heizkoerper` | `src/assets/sims/lineare-regression/heizkoerper.webp` | 512 × 384 | Heizdaten, Üben | gezeichneter Heizkörper |
+| `giesskanne` | `src/assets/sims/lineare-regression/giesskanne.webp` | 512 × 384 | Gießen und Wachstum, Üben | gezeichnete Gießkanne |
+| `taschenrechner` | `src/assets/sims/lineare-regression/taschenrechner.webp` | 512 × 384 | Fehler sehen, Vorhersage, Krumme Daten, Üben | gezeichneter Taschenrechner |
+
 ### Gruppen finden mit k-Means (k-means)
 
 Steckbrief: `docs/informatik/steckbriefe/k-means.md`. Ablage `src/assets/sims/k-means/`. 11 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 10 noch nicht geliefert (Runde 125 Nr. 1–10); Titelbild Runde 125 Nr. 11, bis dahin `thumb.svg`. Karten, Zentren, Kurven, Pixelbilder und Paletten sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 125.
@@ -6003,6 +6025,34 @@ Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/
 | `xobrett` | `src/assets/sims/spielbaum/tictactoe-brett.webp` | 512 × 384 | Tic-Tac-Toe, Zählen, Üben | Brett mit Gitter |
 | `scheiben` | `src/assets/sims/spielbaum/scheibenspiel.webp` | 512 × 384 | Große Spiele | Raster mit Scheiben |
 | `schilder` | `src/assets/sims/spielbaum/namensschilder.webp` | 512 × 384 | Turing-Test | zwei Schilder |
+### Hybride Verschlüsselung und HTTPS (https-hybrid)
+
+Steckbrief: `docs/informatik/steckbriefe/https-hybrid.md`. Ablage `src/assets/sims/https-hybrid/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 130 Nr. 1–5); Titelbild Runde 130 Nr. 6, bis dahin `thumb.svg`. Schlüssel, Bytes, Tabellen, Diagramme und Zertifikate sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 130.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `laptop` | `src/assets/sims/https-hybrid/laptop.webp` (aus `netzwerk-adressen/laptop.webp`) | wie dort | Hybrides Prinzip (Alice), Ablauf, Zertifikat, Üben | Laptop |
+| `handy` | `src/assets/sims/https-hybrid/handy.webp` (aus `netzwerk-adressen/handy.webp`) | wie dort | Hybrides Prinzip (Bob), Transport oder Ende-zu-Ende, Üben | Smartphone |
+| `server` | `src/assets/sims/https-hybrid/server.webp` (aus `netzwerk-adressen/server.webp`) | wie dort | Gesicherte Verbindung, Wer sieht was? | Serverturm |
+| `router` | `src/assets/sims/https-hybrid/heimrouter.webp` (aus `netzwerk-adressen/heimrouter.webp`) | wie dort | Wer sieht was? (WLAN), Üben | Router mit Funkwellen |
+| `netz` | `src/assets/sims/https-hybrid/netzrouter.webp` (aus `netzwerk-adressen/netzrouter.webp`) | wie dort | Wer sieht was? (Anbieter), Irrtum 3 | Netzgerät mit Leitungen |
+| `kiste` | `src/assets/sims/https-hybrid/kiste-mit-schloss.webp` (aus `asymmetrische-verschluesselung/kiste-mit-schloss.webp`) | wie dort | Hybrides Prinzip, Üben | Kiste mit Schloss |
+| `schloesser` | `src/assets/sims/https-hybrid/offene-schloesser.webp` (aus `asymmetrische-verschluesselung/offene-schloesser.webp`) | wie dort | Schlüsselzahl, Transport oder Ende-zu-Ende, Üben | drei offene Vorhängeschlösser |
+| `ausweis` | `src/assets/sims/https-hybrid/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Ausweiskarte ohne echte Daten |
+| `umschlag` | `src/assets/sims/https-hybrid/briefumschlag.webp` (aus `schichtenmodell/briefumschlag.webp`) | wie dort | https, Irrtum 3, Üben | Briefumschlag |
+| `bund` | `src/assets/sims/https-hybrid/schluesselbund-gross.webp` (aus `asymmetrische-verschluesselung/schluesselbund-gross.webp`) | wie dort | Schlüsselzahl, Irrtum 5, Üben | Schlüsselbund |
+| `siegel` | `src/assets/sims/https-hybrid/siegelstempel.webp` (aus `asymmetrische-verschluesselung/siegelstempel.webp`) | wie dort | Zertifikat, Irrtum 6, Üben | Siegel und Stempel |
+| `lupe` | `src/assets/sims/https-hybrid/lupe.webp` (aus `er-modell/lupe.webp`) | wie dort | Üben | Lupe |
+| `zahlen` | `src/assets/sims/https-hybrid/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Irrtum 5, Üben | Zahlenschloss |
+| `stoppuhr` | `src/assets/sims/https-hybrid/stoppuhr.webp` (aus `bubble-sort/stoppuhr.webp`) | wie dort | Warum hybrid?, Üben | Stoppuhr |
+| `kabel` | `src/assets/sims/https-hybrid/netzwerkkabel.webp` (aus `asymmetrische-verschluesselung/netzwerkkabel.webp`) | wie dort | Hybrides Prinzip (Weg), Transport oder Ende-zu-Ende | Netzwerkkabel |
+| `briefkasten` | `src/assets/sims/https-hybrid/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Wer sieht was? | Briefkasten |
+| `tresor` | `src/assets/sims/https-hybrid/tresor.webp` | 512 × 384 | Hybrides Prinzip, Warum hybrid?, Irrtum 2, Üben | kleiner Tresor |
+| `schachtel` | `src/assets/sims/https-hybrid/schluessel-schachtel.webp` | 512 × 384 | Hybrides Prinzip, Irrtum 2, Üben | Schlüssel und verschlossene Schachtel |
+| `schloss` | `src/assets/sims/https-hybrid/vorhaengeschloss.webp` | 512 × 384 | Zertifikat, Wer sieht was?, Irrtum 1, Üben | Vorhängeschloss |
+| `postkarte` | `src/assets/sims/https-hybrid/postkarte.webp` | 512 × 384 | Wer sieht was? (http), Üben | Postkarte mit Linien |
+| `schrank` | `src/assets/sims/https-hybrid/serverschrank.webp` | 512 × 384 | Transport oder Ende-zu-Ende, Irrtum 4, Üben | Serverschrank mit Einschüben |
+
 ## sprachmodell: Sprachmodell: das nächste Wort
 
 Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neue Fotos stehen in Runde 126 (`docs/BILDER-WUNSCHLISTE.md`). Bis dahin zeichnet die Simulation eine Ersatzgrafik. Alle Einträge haben eine Ersatzgrafik.
@@ -6036,6 +6086,31 @@ Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neu
 | Sprachmodell | `tastatur` | `src/assets/sims/sprachmodell/handytastatur.webp` | 512 × 384 | transparent | Handy mit Wortvorschlägen; neu, Runde 126 |
 | Sprachmodell | `wortkarten` | `src/assets/sims/sprachmodell/wortkarten.webp` | 512 × 384 | transparent | Wortkarten; neu, Runde 126 |
 
+### Moderne Blockchiffren (blockchiffre)
+
+Steckbrief: `docs/informatik/steckbriefe/blockchiffre.md`. Ablage `src/assets/sims/blockchiffre/`. 14 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 5 noch nicht geliefert (Runde 131 Nr. 1–5); Titelbild Runde 131 Nr. 6, bis dahin `thumb.svg`. Bitfelder, Tabellen, Diagramme und Pixelbilder sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 131.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `karten` | `src/assets/sims/blockchiffre/kartenfaecher.webp` (aus `kellerautomat/spielkarten-faecher.webp`) | wie dort | Eine Runde, Verwirrung, Üben | vier gezeichnete Karten |
+| `stempel` | `src/assets/sims/blockchiffre/stempel.webp` (aus `hashwert-signatur/stempel.webp`) | wie dort | Eine Runde, Verwirrung, Üben | gezeichneter Stempel |
+| `zahlenschloss` | `src/assets/sims/blockchiffre/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Schlüssellänge, Irrtum 3, Üben | gezeichnetes Zahlenschloss |
+| `laptop` | `src/assets/sims/blockchiffre/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Schlüssellänge | gezeichneter Laptop |
+| `puzzle` | `src/assets/sims/blockchiffre/puzzle.webp` (aus `datenspuren/puzzle.webp`) | wie dort | Betriebsart, Irrtum 4, Üben | vier gezeichnete Puzzleteile |
+| `schluessel` | `src/assets/sims/blockchiffre/schluesselbund.webp` (aus `caesar/schluesselbund.webp`) | wie dort | Eine Runde, Irrtum 1, Üben | zwei gezeichnete Schlüssel |
+| `siegel` | `src/assets/sims/blockchiffre/siegel.webp` (aus `hashwert-signatur/siegelstempel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichnetes Siegel mit Haken |
+| `brief` | `src/assets/sims/blockchiffre/brief-siegel.webp` (aus `rsa/brief-siegel.webp`) | wie dort | Betriebsart, Irrtum 6, Üben | gezeichneter Brief mit Siegel |
+| `lupe` | `src/assets/sims/blockchiffre/lupe.webp` (aus `rsa/lupe.webp`) | wie dort | Irrtum 4 und 5, Üben | gezeichnete Lupe |
+| `uhr` | `src/assets/sims/blockchiffre/stoppuhr.webp` (aus `passwoerter/stoppuhr.webp`) | wie dort | Schlüssellänge, Üben | gezeichnete Stoppuhr |
+| `wuerfel` | `src/assets/sims/blockchiffre/spielwuerfel.webp` (aus `one-time-pad/spielwuerfel.webp`) | wie dort | Irrtum 5 | zwei gezeichnete Würfel |
+| `bausteine` | `src/assets/sims/blockchiffre/bausteine.webp` (aus `kellerautomat/bausteine.webp`) | wie dort | Verwirrung, Üben | drei gezeichnete Bausteine |
+| `chip` | `src/assets/sims/blockchiffre/chipkarte.webp` (aus `passwoerter/chipkarte.webp`) | wie dort | Üben | gezeichnete Chipkarte |
+| `kiste` | `src/assets/sims/blockchiffre/kiste-mit-schloss.webp` (aus `rsa/kiste-mit-schloss.webp`) | wie dort | Irrtum 1, Üben | gezeichnete Kiste |
+| `mixer` | `src/assets/sims/blockchiffre/mixer.webp` | 512 × 384 | Eine Runde, Lawineneffekt, Irrtum 2 | gezeichneter Mixer |
+| `teig` | `src/assets/sims/blockchiffre/teig-kneten.webp` | 512 × 384 | Lawineneffekt, Irrtum 2 | gezeichneter Teigklumpen auf einem Brett |
+| `tresor` | `src/assets/sims/blockchiffre/tresor.webp` | 512 × 384 | Schlüssellänge, Irrtum 3, Üben | gezeichneter Tresor |
+| `stick` | `src/assets/sims/blockchiffre/usb-stick.webp` | 512 × 384 | Schlüssellänge | gezeichneter USB-Stick |
+| `festplatte` | `src/assets/sims/blockchiffre/festplatte.webp` | 512 × 384 | Schlüssellänge | gezeichnete Festplatte |
 ## Nebenläufigkeit und Synchronisation (`synchronisation`)
 
 Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine gezeichnete Ersatzgrafik; Konto, Sperren, Graphen, Parkplätze, Puffer, Gabeln am Tisch und Zeitleisten sind immer gezeichnet. Die neuen Fotos stehen als Runde 129 in `docs/BILDER-WUNSCHLISTE.md`.
