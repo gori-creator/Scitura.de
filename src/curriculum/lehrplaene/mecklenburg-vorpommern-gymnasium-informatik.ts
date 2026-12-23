@@ -109,6 +109,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "8.3",
           title: L("Suchmaschinen verstehen (ca. 8 Std.)", "Understanding search engines (approx. 8 h)"),
           summary: L("Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen.", "Search engine as a database system with crawler, indexer and ranking algorithm, factors influencing search results, evaluating sources."),
+          simulations: ["suchmaschine"],
         },
       ],
     },

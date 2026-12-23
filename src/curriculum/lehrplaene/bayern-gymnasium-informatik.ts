@@ -49,7 +49,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "NT7 2.1",
           title: L("Vernetzte Informationsstrukturen (ca. 8 Std.)", "Networked information structures (approx. 8 h)"),
           summary: L("Hypertextstrukturen modellieren und mit einem WYSIWYG-Editor erstellen, Informationen im Internet beschaffen und bewerten, Übermittlung von Dokumenten im Internet.", "Modelling hypertext structures and creating them with a WYSIWYG editor, finding and evaluating information on the internet, transmitting documents on the internet."),
-          simulations: ["internet-weg", "html-css"],
+          simulations: ["internet-weg", "html-css", "suchmaschine"],
         },
         {
           code: "NT7 2.2",

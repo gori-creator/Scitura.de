@@ -1,5 +1,69 @@
 # Bilder-Wunschliste
 
+## Runde 69 · Informatik: Bilder für `suchmaschine` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–68 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r69-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Web, Index und Rangfolge zeichnet die Simulation selbst, weil Pfeile, Nummern und Punkte stimmen müssen; die Fotos zeigen, wovon die Seiten handeln. Siebzehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/suchmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `igel.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 2 | `futternapf.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 3 | `garten.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 4 | `arztkoffer.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 5 | `radhelm.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 6 | `werkzeug.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 7 | `landkarte.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 8 | `griffregister.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 9 | `siegertreppchen.webp` | 384 × 384 | transparent | suchmaschine | hoch | offen |
+| 10 | `megafon.webp` | 384 × 384 | transparent | suchmaschine | mittel | offen |
+| 11 | `spinnennetz.webp` | 384 × 384 | transparent | suchmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Rangfolge | 46 × 37 / 30 × 24 | gezeichneter Igel | Seite „Der Igel“. |
+| 2 | Rangfolge | 46 × 37 / 30 × 24 | gezeichneter Futternapf | Seite „Futter“. |
+| 3 | Rangfolge | 46 × 37 / 30 × 24 | gezeichnetes Beet mit Zaun | Seite „Garten“. |
+| 4 | Rangfolge | 46 × 37 / 30 × 24 | gezeichneter Arztkoffer | Seite „Tierarzt“. |
+| 5 | Rangfolge | 46 × 37 / 30 × 24 | gezeichneter Fahrradhelm | Seite „Helm“. |
+| 6 | Rangfolge | 46 × 37 / 30 × 24 | gezeichneter Werkzeugkasten | Seite „Werkstatt“. |
+| 7 | Rangfolge; Üben | 270 × 200 / 300 × 170 | gezeichnete Landkarte | Seite „Karte“; Wege durchs Web. |
+| 8 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Buch mit Griffregister | Ein Index ist ein Stichwortverzeichnis. |
+| 9 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Treppchen | Rangfolge. |
+| 10 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Megafon | Anzeigen und laute Tricks. |
+| 11 | Üben | 270 × 200 / 300 × 170 | gezeichnetes Spinnennetz | „Web“ heißt Netz. |
+
+### Prompts
+
+1. > A small brown hedgehog standing, seen from the side
+2. > A blue ceramic pet bowl filled with dry pet food, no writing
+3. > A small raised garden bed with colourful flowers in front of a short white wooden fence
+4. > A closed brown leather doctor’s bag with a stethoscope lying next to it, no symbols
+5. > A red bicycle helmet with black straps, seen from the side, no logos
+6. > A closed red metal toolbox with a handle and one wrench lying in front, no logos
+7. > A partly folded paper hiking map with green areas, blue river and thin roads, no readable writing
+8. > An open address book with blank coloured index tabs along the right edge, blank pages, no letters
+9. > An empty white three-step winners’ podium with a small golden cup on the highest step, no digits
+10. > A red and white megaphone lying on its side, no logos
+11. > A spider web with small dew drops against a dark green blurred background, no spider
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `suchmaschine` | a wooden table with small blank index cards connected by coloured threads into a web, a magnifying glass lying on one card, a small toy spider robot walking along a thread, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 68 · Informatik: Bilder für `html-css` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–67 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r68-<lauf>`.
