@@ -19,7 +19,10 @@ The simulation has six views:
 
 ## The SR flip-flop made of two NOR gates
 
-A **NOR** gate outputs 1 only if both inputs are 0. Two NOR gates are **cross-coupled**: the upper one gets R and the lower output, its output is **Q**; the lower one gets S and Q, its output is **Q̄**.
+A **NOR** gate outputs 1 only if both inputs are 0. Two NOR gates are **cross-coupled**:
+
+- The upper one gets **R** and the output of the lower one; its output is called **Q**.
+- The lower one gets **S** and Q; its output is called **Q̄** (say “Q bar”).
 
 | S | R | Q | Q̄ | Effect |
 |---|---|---|---|---|
@@ -28,11 +31,15 @@ A **NOR** gate outputs 1 only if both inputs are 0. Two NOR gates are **cross-co
 | 0 | 1 | 0 | 1 | **reset** |
 | 1 | 1 | 0 | 0 | **forbidden** |
 
-No input has to stay at 1 for storing: a short pulse on S sets the flip-flop, and Q stays 1. With S = R = 0 the output may be 0 or 1, so **equal inputs do not always give equal outputs**.
+Important: **no** input has to stay at 1 for storing. A short pulse on S sets the flip-flop, and Q stays 1 even when S has long been 0 again.
+
+With S = 0 and R = 0, Q can be 0 or 1. So **equal inputs do not always give equal outputs**. The output depends on what happened before.
 
 ## Gate by gate
 
-**Assumption of the simulation:** each gate takes **1 time unit (TU)**, wires take none. Setting from Q = 0:
+No gate switches at once. **Assumption of the simulation:** each gate takes **1 time unit (TU)**, wires take none.
+
+If you set S to 1 while Q = 0, this happens:
 
 | t | Q | Q̄ | What happens? |
 |---|---|---|---|
@@ -40,11 +47,11 @@ No input has to stay at 1 for storing: a short pulse on S sets the flip-flop, an
 | 1 | 0 | 0 | The lower gate switches Q̄ to 0. |
 | 2 | 1 | 0 | The upper gate sees two zeros and switches Q to 1. |
 
-Only then is the new state stable.
+Only then is the new state stable. For a short moment both outputs are equal.
 
 ## The NAND version
 
-With two **NAND** gates the inputs are **active at 0** (in short **active low**) and are called S̄ and R̄.
+It works just as well with two **NAND** gates, but here the inputs act at **0** (we say “active at 0”, in short **active low**). That is why they are called **S̄** and **R̄**.
 
 | S̄ | R̄ | Effect |
 |---|---|---|
@@ -57,28 +64,49 @@ Both versions do the same job with inverted logic.
 
 ## The forbidden state
 
-With S = R = 1 both outputs are 0, so Q̄ is no longer the opposite of Q. When the inputs are released one after another, the one that stays active longer wins. When they are released together, the **faster gate** wins. In the model with two exactly equal gates, Q and Q̄ keep switching together. In reality the circuit may hesitate (**metastability**) and then fall to 0 or 1. The result **cannot be predicted**.
+With S = R = 1 (NOR) both outputs are 0, so Q̄ is no longer the opposite of Q. What comes next is worse:
+
+- **Releasing one after the other:** the input that stays active longer wins.
+- **Releasing at the same time:** both gates want to switch to 1. The **faster** one wins. In the model with two exactly equal gates, Q and Q̄ keep switching together.
+- **In reality** two parts are never exactly equal. But you do not know which one is faster. The circuit may stay undecided for a short time (**metastable**) and then falls to 0 or 1.
+
+So you **cannot predict** what will be stored. That is why this combination is called forbidden.
 
 ## With a clock: D latch and D flip-flop
 
-A common **clock** C makes many memories update at the same moment. From the data input D one forms S = D ∧ C and R = ¬D ∧ C, so the forbidden state cannot occur.
+In a computer many memories should take new values **at the same moment**. For this there is a common **clock** signal C. The data input is called **D**. From D one forms S = D ∧ C and R = ¬D ∧ C, so the forbidden state cannot occur.
 
 - The **D latch** is **level-triggered**: while C = 1, Q follows D; while C = 0 it keeps the value.
-- The **D flip-flop** is **edge-triggered**: it takes D only at the moment C jumps from 0 to 1 (**rising edge**). The small triangle at the clock input marks this.
+- The **D flip-flop** is **edge-triggered**: it takes D only at the moment C jumps from 0 to 1 (**rising edge**). In the circuit symbol you can see the edge triggering by the small **triangle** at the clock input. You can build a flip-flop from two latches: the first is open while C = 0, the second while C = 1.
 
-So **D is not taken at just any time**. The **clocked SR flip-flop** lets S and R act only while C = 1; the forbidden state is still possible there.
+So **D is not taken at just any time**. The timing diagram shows when latch and flip-flop differ.
+
+There is also the **clocked SR flip-flop**: S and R act only while C = 1. Here the forbidden state can still occur.
 
 ## Registers and shift registers
 
-Several D flip-flops with a common clock form a **register**. With **parallel load** all take their own D at the clock edge. In a **shift register** each takes the output of its neighbour, so all bits move one place per pulse.
+Several D flip-flops with a common clock form a **register**.
+
+- **Parallel load:** at the clock edge all of them take their own D at the same time.
+- **Shift register:** each flip-flop gets the output of its neighbour. With every pulse all bits move one place. In this way bits that arrive one after another over one wire become a number, and the other way round.
 
 Example (start 0000, serial input 1, 0, 1, 1, shifting left): 0001, 0010, 0101, 1011.
 
-**n flip-flops store n bits**, that is **2ⁿ** different values: 4 flip-flops 16 values, 8 flip-flops 256 values. Registers in processors lose their content **without power**. Main memory is usually built differently (a capacitor per bit) but is volatile too. USB sticks use a technique that keeps data without power.
+**n flip-flops store n bits**, that is **2ⁿ** different values: 4 flip-flops 16 values (0 to 15), 8 flip-flops 256 values (0 to 255). Eight bits are a **byte**.
+
+Registers and counters in processors and the fast cache are made of circuits like these. The main memory of a computer is usually built differently (one capacitor per bit). Both lose their content **without power**: they are called **volatile**. USB sticks use a different technique that keeps data without power.
 
 ## Counters and frequency dividers
 
-Feeding Q̄ back to D makes Q **toggle** at each rising edge: the circuit **halves the frequency**. Several stages in a row count the pulses in binary; after 16 pulses a 4-bit counter starts at 0 again. A watch crystal oscillates at **32 768 Hz** = 2¹⁵ Hz; after 15 stages exactly **1 Hz** remains.
+If you feed the output Q̄ of a D flip-flop back to D, Q **toggles** at each rising edge. So Q changes half as often as the clock: the circuit **halves the frequency**.
+
+If you connect several stages in a row (each one clocked by Q̄ of the one before), Q₀, Q₁, Q₂ and Q₃ together show the number of clock pulses in binary. After 16 pulses the counter starts at 0 again.
+
+| Pulses | 0 | 1 | 2 | 3 | 4 | 13 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| Q₃Q₂Q₁Q₀ | 0000 | 0001 | 0010 | 0011 | 0100 | 1101 | 1111 | 0000 |
+
+A quartz watch contains a crystal that oscillates at **32,768 Hz** = 2¹⁵ Hz. After 15 divider stages exactly **1 Hz** remains: one pulse per second.
 
 ## Try it
 
@@ -165,7 +193,7 @@ A latch is open while C = 1. In a chain a bit could slip through several stages 
 
 ## Limits of the model
 
-Real gates differ in speed. A flip-flop needs D to be stable shortly before and after the edge (**setup and hold time**), which is not shown here. The counter shown is **asynchronous**; processors usually clock all stages together. If D changes exactly at the edge, it is not certain in reality which value counts.
+Real gates differ in speed and need nanoseconds or less. For a flip-flop to take a value safely, D must stay still shortly before and after the edge (**setup and hold time**); the simulation does not show this. If D changes exactly at the edge, it is not certain in reality which value counts. The counter shown is **asynchronous**; in processors all stages are usually switched by the same clock.
 
 ## Ideas for the classroom
 
