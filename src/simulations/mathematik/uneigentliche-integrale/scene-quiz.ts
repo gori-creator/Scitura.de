@@ -34,14 +34,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const full = c.w - 28;
   // Zwei Kacheln: breit untereinander rechts, schmal nebeneinander unten
   const side = wide ? 214 : 0;
-  const tileH = wide ? 0 : Math.min(116, Math.max(92, (bottom - y) * 0.17));
+  // Schmal: Platz freihalten, die Kacheln füllen danach den Rest
+  const tileH = wide ? 0 : 110;
   if (wide) {
     const th = (bottom - y - 8) / 2;
-    drawTile(v, { x: c.x + c.w - 14 - side, y, w: side, h: Math.min(170, th) }, task.tiles[0]);
-    drawTile(v, { x: c.x + c.w - 14 - side, y: y + Math.min(170, th) + 8, w: side, h: Math.min(170, th) }, task.tiles[1]);
-  } else {
-    const tw = (full - 8) / 2;
-    task.tiles.forEach((k, i) => drawTile(v, { x: x + i * (tw + 8), y: bottom - tileH, w: tw, h: tileH }, k));
+    const h = Math.min(task.options ? 170 : 225, th);
+    drawTile(v, { x: c.x + c.w - 14 - side, y, w: side, h }, task.tiles[0]);
+    drawTile(v, { x: c.x + c.w - 14 - side, y: y + h + 8, w: side, h }, task.tiles[1]);
   }
   const w = wide ? full - side - 16 : full;
   const end = wide ? bottom : bottom - tileH - 8;
@@ -85,7 +84,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
             : v.say('✗ Noch nicht richtig. Versuch es noch einmal.', '✗ Not yet. Try again.')
           : v.say('Bitte eine Zahl eintragen oder eine Antwort antippen.', 'Please enter a number or tap an answer.');
     y += paragraph(v, head, x, y + 2, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 4;
-    if (solution) paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted, maxLines: Math.max(3, Math.floor((end - y) / 18)) });
+    if (solution) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted, maxLines: Math.max(3, Math.floor((end - y) / 18)) });
+  }
+  if (!wide) {
+    const tw = (full - 8) / 2;
+    const h = Math.max(92, Math.min(320, bottom - y - 10));
+    task.tiles.forEach((k, i) => drawTile(v, { x: x + i * (tw + 8), y: bottom - h, w: tw, h }, k));
   }
 }
 

@@ -4,7 +4,7 @@
  * beide Stücke getrennt untersucht und mit der falschen Rechnung verglichen.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, or, paragraph, panel, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, nf, paragraph, panel, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sampleLog } from './chart';
 import { EPS_LIST, INNER, innerLimit, poleLimit, poleValue, round, roundedSum, type InnerId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -21,6 +21,17 @@ export interface PoleState {
 export const INNER_NAMES: Record<InnerId, string> = { quad: '1/x²', inv: '1/x', wurzel: '1/√|x|' };
 export const epsOf = (s: PoleState): number => EPS_LIST[Math.max(0, Math.min(EPS_LIST.length - 1, s.k))]!;
 export const epsText = (v: Pick<View, 'fmt'>, e: number): string => (e < 0.0005 ? (e < 2e-6 ? '10⁻⁶' : '10⁻⁴') : v.fmt.num(e, 3));
+
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Sehr große Werte als Zehnerpotenz, damit die Spalte schmal bleibt. */
+export function big(v: View, x: number, d: number): string {
+  if (x < 1e6) return nf(v, x, d);
+  let e = Math.floor(Math.log10(x));
+  let m = Math.round((x / 10 ** e) * 10) / 10;
+  if (m >= 10) (m = 1), (e += 1);
+  const pow = `10${String(e).replace(/\d/g, (c) => SUP[Number(c)]!)}`;
+  return m === 1 ? pow : `${v.fmt.num(m, 1)}·${pow}`;
+}
 
 export function poleMessage(v: Pick<View, 'fmt' | 'say' | 'veiled'>, s: PoleState): Message {
   if (v.veiled)
@@ -88,17 +99,19 @@ function drawEdge(v: View, main: Rect, s: PoleState): void {
 
   const restY = main.y + graphH + 8;
   const restH = main.h - graphH - 8;
+  if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(230, main.w * 0.44);
   const list = [0.1, 0.01, 0.001, 0.0001, 0.000001];
   const lim = poleLimit(s.p);
-  const rows: string[][] = list.map((x) => [epsText(v, x), nf(v, f(x), 1), nf(v, poleValue(s.p, x), 4)]);
-  rows.push(['ε → 0', '∞', or(v, lim === null ? '∞' : v.fmt.num(lim, 4))]);
+  const rows: string[][] = list.map((x) => [epsText(v, x), big(v, f(x), 1), big(v, poleValue(s.p, x), 4)]);
+  rows.push(['ε → 0', '∞', lim === null ? '∞' : v.fmt.num(lim, 4)]);
   const tableH = tableHeight(rows.length);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
-  const top = lim !== null ? lim * 1.25 : Math.min(poleValue(s.p, Math.max(e, 0.01)) * 1.4 + 2, 1000);
+  // Stark divergente Kurven laufen oben aus dem Bild, der gewählte Punkt bleibt sichtbar
+  const top = lim !== null ? lim * 1.25 : Math.min(poleValue(s.p, 0.000001) * 1.1, Math.max(15, poleValue(s.p, e) * 1.3));
   const lk: Key[] = [{ label: 'I(ε)', color: c2 }];
-  if (lim !== null && !v.veiled) lk.push({ label: v.say(`Grenzwert ${v.fmt.num(lim, 4)}`, `limit ${v.fmt.num(lim, 4)}`), color: c3, dash: true });
+  if (lim !== null) lk.push({ label: v.say(`Grenzwert ${v.fmt.num(lim, 4)}`, `limit ${v.fmt.num(lim, 4)}`), color: c3, dash: true });
   const lh2 = legend(v, chartBox.x, chartBox.y, chartBox.w, lk);
   drawChart(v, { x: chartBox.x, y: chartBox.y + lh2, w: chartBox.w, h: chartBox.h - lh2 }, {
     x: [0.000001, 1],
@@ -110,7 +123,7 @@ function drawEdge(v: View, main: Rect, s: PoleState): void {
       { pts: sampleLog((x) => poleValue(s.p, x), 0.000001, 1), color: c2, width: 2.6 },
       { pts: [[e, poleValue(s.p, e)]], color: c2, dots: 5, noLine: true },
     ],
-    hlines: lim !== null && !v.veiled ? [{ y: lim, color: c3 }] : [],
+    hlines: lim !== null ? [{ y: lim, color: c3 }] : [],
   });
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, { head: ['ε', 'f(ε)', 'I(ε)'], rows, widths: [1, 1, 1], active: list.indexOf(e) });
 }
@@ -120,7 +133,7 @@ function drawInside(v: View, main: Rect, s: PoleState): void {
   const c2 = v.th.series[4]!;
   const d = INNER[s.f];
   const e = epsOf(s);
-  const graphH = Math.round(main.h * (v.compact ? 0.4 : 0.55));
+  const graphH = Math.round(main.h * (v.compact ? 0.56 : 0.55));
   const yTop = s.f === 'wurzel' ? 6 : 8;
   const yLow = s.f === 'inv' ? -8 : 0;
   const keys: Key[] = [
@@ -155,12 +168,16 @@ function drawInside(v: View, main: Rect, s: PoleState): void {
   const lim = innerLimit(s.f);
   const restY = main.y + graphH + 10;
   const restH = main.h - graphH - 10;
+  if (v.veiled) {
+    veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
+    return;
+  }
   const rows: string[][] = [
-    [v.say('links: −1 … −ε', 'left: −1 … −ε'), v.fmt.num(sum.left, 4), or(v, d.limitLeft === null ? v.say('keiner', 'none') : v.fmt.num(d.limitLeft, 4))],
-    [v.say('rechts: ε … 1', 'right: ε … 1'), v.fmt.num(sum.right, 4), or(v, d.limitRight === null ? v.say('keiner', 'none') : v.fmt.num(d.limitRight, 4))],
-    [v.say('beide zusammen', 'both together'), v.fmt.num(sum.sum, 4), or(v, lim === null ? v.say('existiert nicht', 'does not exist') : v.fmt.num(lim, 4))],
+    [v.say('links: −1 … −ε', 'left: −1 … −ε'), v.fmt.num(sum.left, 4), d.limitLeft === null ? v.say('keiner', 'none') : v.fmt.num(d.limitLeft, 4)],
+    [v.say('rechts: ε … 1', 'right: ε … 1'), v.fmt.num(sum.right, 4), d.limitRight === null ? v.say('keiner', 'none') : v.fmt.num(d.limitRight, 4)],
+    [v.say('beide zusammen', 'both together'), v.fmt.num(sum.sum, 4), lim === null ? (v.compact ? v.say('keiner', 'none') : v.say('existiert nicht', 'does not exist')) : v.fmt.num(lim, 4)],
   ];
-  const h = drawTable(v, { x: main.x, y: restY, w: main.w, h: tableHeight(3) }, { head: [v.say('Stück', 'part'), v.say('Wert für dieses ε', 'value for this ε'), v.say('für ε → 0', 'for ε → 0')], rows, widths: [1.3, 1, 1] });
+  const h = drawTable(v, { x: main.x, y: restY, w: main.w, h: tableHeight(3) }, { head: v.compact ? [v.say('Stück', 'part'), v.say('jetzt', 'now'), 'ε → 0'] : [v.say('Stück', 'part'), v.say('Wert für dieses ε', 'value for this ε'), v.say('für ε → 0', 'for ε → 0')], rows, widths: [1.3, 1, 1] });
   const boxY = restY + h + 10;
   const boxH = Math.max(40, Math.min(restH - h - 10, v.compact ? 110 : 90));
   const box: Rect = { x: main.x, y: boxY, w: main.w, h: boxH };
@@ -175,6 +192,6 @@ function drawInside(v: View, main: Rect, s: PoleState): void {
     s.f === 'wurzel'
       ? v.say('Stimmt hier, weil die Stammfunktion 2·sgn(x)·√|x| bei 0 stetig ist. Verlassen darf man sich darauf nicht.', 'Correct here, because the antiderivative 2·sgn(x)·√|x| is continuous at 0. You must not rely on it.')
       : v.say('Falsch: Die Stammfunktion ist bei 0 nicht definiert, der Hauptsatz gilt dort nicht.', 'Wrong: the antiderivative is not defined at 0, so the fundamental theorem does not apply.');
-  const text0 = v.veiled ? v.say('Einfach F(1) − F(−1) einsetzen? Prüfe, ob der Hauptsatz hier gilt.', 'Simply inserting F(1) − F(−1)? Check whether the fundamental theorem applies.') : v.say(`Einfach einsetzen: F(1) − F(−1) = ${naive}. ${why}`, `Simply inserting: F(1) − F(−1) = ${naive}. ${why}`);
+  const text0 = v.say(`Einfach einsetzen: F(1) − F(−1) = ${naive}. ${why}`, `Simply inserting: F(1) − F(−1) = ${naive}. ${why}`);
   paragraph(v, text0, box.x + 12, box.y + 8, box.w - 20, { size: 13, maxLines: Math.max(2, Math.floor((box.h - 12) / 18)) });
 }

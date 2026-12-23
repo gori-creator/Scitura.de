@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest';
 import * as M from '../src/simulations/mathematik/uneigentliche-integrale/model';
 import { ADVANCED_FACTS, BASIC, BASIC_FACTS, CASES, checkTask, makeTask, MAX_TASK, parseNumber, TASK_COUNT } from '../src/simulations/mathematik/uneigentliche-integrale/tasks';
 import { PRESETS } from '../src/simulations/mathematik/uneigentliche-integrale/presets';
+import { drawApp } from '../src/simulations/mathematik/uneigentliche-integrale/scene-app';
+import { drawBoth } from '../src/simulations/mathematik/uneigentliche-integrale/scene-both';
+import { drawHorn } from '../src/simulations/mathematik/uneigentliche-integrale/scene-horn';
+import { drawLimit } from '../src/simulations/mathematik/uneigentliche-integrale/scene-limit';
+import { big, drawPole } from '../src/simulations/mathematik/uneigentliche-integrale/scene-pole';
+import { drawPower } from '../src/simulations/mathematik/uneigentliche-integrale/scene-power';
+import type { View } from '../src/simulations/mathematik/uneigentliche-integrale/common';
 import simulation from '../src/simulations/mathematik/uneigentliche-integrale/index';
 
 /** Unabhängige Referenz: Simpson-Regel. */
@@ -257,5 +264,72 @@ describe('Beispiele', () => {
           expect(Math.abs(k - Math.round(k)), `${preset.id}: ${key}`).toBeLessThan(1e-9);
         }
       }
+  });
+});
+
+/** Zeichenfläche, die nur die geschriebenen Texte mitschreibt. */
+function recorder(veiled: boolean, compact: boolean): { v: View; texts: string[] } {
+  const texts: string[] = [];
+  const noop = () => undefined;
+  const gradient = { addColorStop: noop };
+  const g = new Proxy({} as Record<string, unknown>, {
+    get: (t, k: string) => {
+      if (k in t) return t[k];
+      if (k === 'fillText') return (s: string) => texts.push(s);
+      if (k === 'measureText') return (s: string) => ({ width: s.length * 6 });
+      if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => gradient;
+      return noop;
+    },
+    set: (t, k: string, value) => ((t[k] = value), true),
+  });
+  const th = { series: ['#111111', '#222222', '#333333', '#444444', '#555555'], text: '#000000', muted: '#666666', bg: '#ffffff', surface: '#ffffff', axis: '#333333', grid: '#cccccc', font: 'sans-serif', dark: false };
+  const v = {
+    g,
+    th,
+    lang: 'de',
+    fmt: { num: (x: number, d = 2) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',') },
+    say: (de: string) => de,
+    hit: noop,
+    compact,
+    veiled,
+    image: () => null,
+  } as unknown as View;
+  return { v, texts };
+}
+
+describe('Aufgabenlinks verraten die Lösung nicht', () => {
+  const scenes: [string, (v: View, r: { x: number; y: number; w: number; h: number }) => void, string[]][] = [
+    ['Potenzen p = 3', (v, r) => drawPower(v, r, { p: 3, m: 4 }), ['0,5', '0,495']],
+    ['Pol am Rand p = 0,75', (v, r) => drawPole(v, r, { inside: false, p: 0.75, f: 'quad', k: 4 }), ['3,8735']],
+    ['Pol innen', (v, r) => drawPole(v, r, { inside: true, p: 0.5, f: 'quad', k: 2 }), ['existiert nicht', 'keiner']],
+    ['Beide Seiten', (v, r) => drawBoth(v, r, { id: 'bruch', a: 8, b: 16 }), ['0,6931', 'ln 2']],
+    ['Horn', (v, r) => drawHorn(v, r, { k: 5, paint: false }), ['3,141', 'π']],
+    ['Mond', (v, r) => drawApp(v, r, { app: 'flucht', k: 5, body: 'mond', half: 4 }), ['2,82']],
+    ['Wirkstoff', (v, r) => drawApp(v, r, { app: 'dosis', k: 4, body: 'erde', half: 8 }), ['144,25', '144,3']],
+    ['Offene Grenze', (v, r) => drawLimit(v, r, { id: 'wurzel', k: 6 }), ['1998']],
+  ];
+  it.each(scenes)('%s', (_, draw, secrets) => {
+    for (const compact of [false, true]) {
+      const { v, texts } = recorder(true, compact);
+      draw(v, { x: 0, y: 0, w: compact ? 380 : 780, h: compact ? 860 : 550 });
+      expect(texts.join(' '), 'Hinweis auf die ausgeblendeten Werte').toContain('ausgeblendet');
+      for (const s of secrets) expect(texts, s).not.toContain(s);
+    }
+  });
+  it('zeigt die Werte ohne Verdeckung', () => {
+    const { v, texts } = recorder(false, false);
+    drawBoth(v, { x: 0, y: 0, w: 780, h: 550 }, { id: 'bruch', a: 8, b: 16 });
+    expect(texts).toContain('ln 2');
+    expect(texts.join(' ')).not.toContain('ausgeblendet');
+  });
+});
+
+describe('Große Werte in der Poltabelle', () => {
+  it('werden ab einer Million als Zehnerpotenz geschrieben', () => {
+    const { v } = recorder(false, false);
+    expect(big(v, 1e12, 1)).toBe('10¹²');
+    expect(big(v, 1.8e6, 1)).toBe('1,8·10⁶');
+    expect(big(v, 9.99e6, 1)).toBe('10⁷');
+    expect(big(v, 999999, 1)).toBe('999999');
   });
 });

@@ -4,7 +4,7 @@
  * unabhängig voneinander schicken muss.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, or, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, nf, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sample } from './chart';
 import { BOTH, bothLeft, bothLimit, bothRight, doubledLimit, roundedSum, type BothId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -49,7 +49,7 @@ export function drawBoth(v: View, r: Rect, s: BothState): void {
   const W = Math.min(12, Math.max(4, s.a, s.b));
   const yTop = s.id === 'linear' ? W : s.id === 'glocke' ? 0.6 : s.id === 'bruch' ? 0.65 : 1.15;
   const yLow = d.odd ? -yTop : 0;
-  const graphH = Math.round(main.h * (v.compact ? 0.36 : 0.48));
+  const graphH = Math.round(main.h * (v.compact ? 0.47 : 0.48));
   const keys: Key[] = [
     { label: v.say(`linke Hälfte, a = ${v.fmt.num(s.a, 1)}`, `left half, a = ${v.fmt.num(s.a, 1)}`), color: c1, dot: true },
     { label: v.say(`rechte Hälfte, b = ${v.fmt.num(s.b, 1)}`, `right half, b = ${v.fmt.num(s.b, 1)}`), color: c2, dot: true },
@@ -74,13 +74,14 @@ export function drawBoth(v: View, r: Rect, s: BothState): void {
 
   const restY = main.y + graphH + 10;
   const restH = main.h - graphH - 10;
+  if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const h = roundedSum(bothLeft(s.id, s.a), bothRight(s.id, s.b), 4);
   const lim = bothLimit(s.id);
   const [ll, rl] = LIMITS[s.id];
   const now: string[][] = [
-    [v.say('links: −a … 0', 'left: −a … 0'), nf(v, h.left), or(v, sym(v, ll))],
-    [v.say('rechts: 0 … b', 'right: 0 … b'), nf(v, h.right), or(v, sym(v, rl))],
-    [v.say('Summe', 'sum'), nf(v, h.sum), or(v, lim === null ? v.say('keine', 'none') : s.id === 'lor' ? 'π' : v.fmt.num(lim, 4))],
+    [v.say('links: −a … 0', 'left: −a … 0'), nf(v, h.left), sym(v, ll)],
+    [v.say('rechts: 0 … b', 'right: 0 … b'), nf(v, h.right), sym(v, rl)],
+    [v.say('Summe', 'sum'), nf(v, h.sum), lim === null ? v.say('keine', 'none') : s.id === 'lor' ? 'π' : v.fmt.num(lim, 4)],
   ];
   const t1 = tableHeight(3);
   drawTable(v, { x: main.x, y: restY, w: main.w, h: t1 }, { head: [v.say('Teil', 'part'), v.say('jetzt', 'now'), v.say('a, b → ∞', 'a, b → ∞')], rows: now, widths: [1.3, 1, 1] });
@@ -92,7 +93,7 @@ export function drawBoth(v: View, r: Rect, s: BothState): void {
     return [v.fmt.num(a, 0), nf(v, eq), nf(v, dbl)];
   });
   const dl = doubledLimit(s.id);
-  rows.push(['a → ∞', or(v, d.odd ? '0' : s.id === 'lor' ? 'π' : v.fmt.num(lim!, 4)), or(v, dl === null ? '∞' : s.id === 'lor' ? 'π' : s.id === 'bruch' ? 'ln 2' : v.fmt.num(dl, 4))]);
+  rows.push(['a → ∞', d.odd ? '0' : s.id === 'lor' ? 'π' : v.fmt.num(lim!, 4), dl === null ? '∞' : s.id === 'lor' ? 'π' : s.id === 'bruch' ? 'ln 2' : v.fmt.num(dl, 4)]);
   const y2 = restY + t1 + 10;
   if (restH - t1 - 10 > 50) drawTable(v, { x: main.x, y: y2, w: main.w, h: restH - t1 - 10 }, { head: ['a', v.say('Summe für b = a', 'sum for b = a'), v.say('Summe für b = 2a', 'sum for b = 2a')], rows, widths: [1, 1.3, 1.3] });
 }

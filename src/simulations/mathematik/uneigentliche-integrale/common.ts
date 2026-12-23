@@ -258,5 +258,16 @@ export function areas(v: View, r: Rect, bottom: number): Areas {
 
 /** Zahl für die Anzeige: höchstens `d` Nachkommastellen, große Zahlen ohne Rest. */
 export const nf = (v: View, x: number, d = 4): string => v.fmt.num(x, Math.abs(x) >= 1000 ? Math.min(d, 1) : d);
-/** Wert oder „?“, solange Ergebnisse verdeckt sind. */
-export const or = (v: View, s: string): string => (v.veiled ? '?' : s);
+
+/**
+ * Ersatz für Tabelle und Wertekurve in Aufgabenlinks: Beides würde den
+ * gesuchten Wert verraten.
+ */
+export function veilCard(v: View, r: Rect): void {
+  const h = Math.min(r.h, 110);
+  const box: Rect = { x: r.x, y: r.y + (r.h - h) / 2, w: r.w, h };
+  panel(v, box, 0.04);
+  text(v, '?', box.x + box.w / 2, box.y + 30, { size: 24, weight: 700, align: 'center', color: v.th.series[0]! });
+  const s = v.say('Werte und Grenzwert sind ausgeblendet, damit du selbst rechnen kannst.', 'Values and limit are hidden so that you can do the calculation yourself.');
+  wrap(v, s, box.w - 24, 13).forEach((ln, i) => text(v, ln, box.x + box.w / 2, box.y + 56 + i * 18, { size: 13, align: 'center', color: v.th.muted }));
+}

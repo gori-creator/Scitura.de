@@ -250,6 +250,9 @@ const fact =
   };
 
 /* ---------------- Erhöhtes Niveau ---------------- */
+/** Nenner k·x^k ohne überflüssige Einsen. */
+const den = (k: number, x: number | string): string => (k === 1 ? `${x}` : `(${k}·${x}^${k})`);
+
 const shifted: Maker = (rand) => {
   const c = int(rand, 1, 12);
   const a = pick(rand, [2, 3, 4, 5, 10]);
@@ -260,7 +263,7 @@ const shifted: Maker = (rand) => {
     figure: [same(`f(x) = ${times(c)}x^(−${p})`)],
     answer: r,
     decimals: 4,
-    solution: t((n) => [`Bis b: ${c}/(${p - 1}·a^${p - 1}) − ${c}/(${p - 1}·b^${p - 1}); für b → ∞ bleibt ${c}/(${p - 1}·${a}^${p - 1}) ≈ ${n(r, 4)}.`, `Up to b: ${c}/(${p - 1}·a^${p - 1}) − ${c}/(${p - 1}·b^${p - 1}); for b → ∞ remains ${c}/(${p - 1}·${a}^${p - 1}) ≈ ${n(r, 4)}.`]),
+    solution: t((n) => [`Bis b: ${c}/${den(p - 1, 'a')} − ${c}/${den(p - 1, 'b')}; für b → ∞ bleibt ${c}/${den(p - 1, a)} ≈ ${n(r, 4)}.`, `Up to b: ${c}/${den(p - 1, 'a')} − ${c}/${den(p - 1, 'b')}; for b → ∞ remains ${c}/${den(p - 1, a)} ≈ ${n(r, 4)}.`]),
     tiles: ['strasse', 'satellit'],
   };
 };
@@ -300,7 +303,7 @@ const volume: Maker = (rand) => {
     figure: [same(`f(x) = ${times(c)}x^(−${q})`)],
     answer: r,
     decimals: 3,
-    solution: t((n) => [`V = π ∫ f(x)² dx = π·${c * c}∫x^(−${2 * q}) dx von ${a} bis ∞ = π·${c * c}/(${2 * q - 1}·${a}^${2 * q - 1}) ≈ ${n(r, 3)}.`, `V = π ∫ f(x)² dx = π·${c * c}∫x^(−${2 * q}) dx from ${a} to ∞ = π·${c * c}/(${2 * q - 1}·${a}^${2 * q - 1}) ≈ ${n(r, 3)}.`]),
+    solution: t((n) => [`V = π ∫ f(x)² dx = π·${c * c}∫x^(−${2 * q}) dx von ${a} bis ∞ = π·${c * c}/${den(2 * q - 1, a)} ≈ ${n(r, 3)}.`, `V = π ∫ f(x)² dx = π·${c * c}∫x^(−${2 * q}) dx from ${a} to ∞ = π·${c * c}/${den(2 * q - 1, a)} ≈ ${n(r, 3)}.`]),
     tiles: ['trompete', 'waldhorn'],
   };
 };

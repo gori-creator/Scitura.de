@@ -4,7 +4,7 @@
  * aus der Stammfunktion bestimmt, nie aus der Tabelle.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, or, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, nf, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sample, sampleLog, niceStep } from './chart';
 import { B_LIST, grenzeValue, GRENZEN, round, TABLE_B, type GrenzeId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -102,14 +102,15 @@ export function drawLimit(v: View, r: Rect, s: LimitState): void {
   // I(b) über b (logarithmisch) und Tabelle
   const restY = main.y + graphH + 8;
   const restH = main.h - graphH - 8;
+  if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(190, main.w * 0.36);
   const tableH = tableHeight(TABLE_B.length + 1);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
 
-  const top = g.limit !== null ? g.limit * 1.25 : Math.max(2, grenzeValue(s.id, Math.max(b, 100)) * 1.15);
+  const top = g.limit !== null ? g.limit * 1.25 : grenzeValue(s.id, 1e6) * 1.1;
   const lk: Key[] = [{ label: 'I(b)', color: c2 }];
-  if (g.limit !== null && !v.veiled) lk.push({ label: v.say(`Grenzwert ${v.fmt.num(g.limit, 4)}`, `limit ${v.fmt.num(g.limit, 4)}`), color: c3, dash: true });
+  if (g.limit !== null) lk.push({ label: v.say(`Grenzwert ${v.fmt.num(g.limit, 4)}`, `limit ${v.fmt.num(g.limit, 4)}`), color: c3, dash: true });
   const lh2 = legend(v, chartBox.x, chartBox.y, chartBox.w, lk);
   const step = niceStep(top / 4);
   drawChart(v, { x: chartBox.x, y: chartBox.y + lh2, w: chartBox.w, h: chartBox.h - lh2 }, {
@@ -122,11 +123,11 @@ export function drawLimit(v: View, r: Rect, s: LimitState): void {
       { pts: sampleLog((x) => grenzeValue(s.id, x), 1, 1e6), color: c2, width: 2.6 },
       { pts: [[b, grenzeValue(s.id, b)]], color: c2, dots: 5, noLine: true },
     ],
-    hlines: g.limit !== null && !v.veiled ? [{ y: g.limit, color: c3 }] : [],
+    hlines: g.limit !== null ? [{ y: g.limit, color: c3 }] : [],
   });
 
   const rows: [string, string][] = TABLE_B.map((x) => [bText(v, x), nf(v, round(grenzeValue(s.id, x), 4))]);
-  rows.push(['b → ∞', or(v, g.limit === null ? v.say('keiner', 'none') : s.id === 'lor' ? 'π/2' : v.fmt.num(g.limit, 4))]);
+  rows.push(['b → ∞', (g.limit === null ? v.say('keiner', 'none') : s.id === 'lor' ? 'π/2' : v.fmt.num(g.limit, 4))]);
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, {
     head: ['b', 'I(b) ≈'],
     rows,

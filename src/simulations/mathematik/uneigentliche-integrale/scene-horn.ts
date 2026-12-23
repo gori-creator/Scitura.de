@@ -4,7 +4,7 @@
  * Körper selbst, darunter beide Größen über b. Längeneinheit: 1 dm.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, or, panel, text, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, nf, panel, text, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sampleLog } from './chart';
 import { HORN_B, hornBound, hornSurface, hornVolume } from './model';
 import { drawTable, tableHeight } from './table';
@@ -38,7 +38,7 @@ function drawBody(v: View, r: Rect, b: number, paint: boolean): void {
   const x0 = r.x + pad + 18;
   const x1 = r.x + r.w - pad - 4;
   const cy = r.y + r.h / 2;
-  const R = Math.min(r.h / 2 - 22, r.w * 0.16);
+  const R = Math.max(4, Math.min(r.h / 2 - 22, r.w * 0.16));
   const X = (x: number) => x0 + ((x - 1) / (end - 1)) * (x1 - x0);
   const Y = (x: number) => R / x;
   const col = paint ? v.th.series[1]! : v.th.series[0]!;
@@ -111,10 +111,11 @@ export function drawHorn(v: View, r: Rect, s: HornState): void {
 
   const restY = main.y + bodyH + 8;
   const restH = main.h - bodyH - 8;
+  if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(236, main.w * 0.44);
   const list = [2, 10, 100, 10000];
   const rows: string[][] = list.map((x) => [v.fmt.num(x, 0), nf(v, hornVolume(x), 3), nf(v, hornSurface(x), 1)]);
-  rows.push(['b → ∞', or(v, 'π'), or(v, '∞')]);
+  rows.push(['b → ∞', 'π', '∞']);
   const tableH = tableHeight(rows.length);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
@@ -123,7 +124,7 @@ export function drawHorn(v: View, r: Rect, s: HornState): void {
     { label: v.say('Mantelfläche (dm²)', 'lateral surface (dm²)'), color: c2 },
     { label: '2π · ln b', color: c2, dash: true },
   ];
-  if (!v.veiled) keys.push({ label: v.say('Schranke π', 'bound π'), color: c3, dash: true });
+  keys.push({ label: v.say('Schranke π', 'bound π'), color: c3, dash: true });
   const lh = legend(v, chartBox.x, chartBox.y, chartBox.w, keys);
   drawChart(v, { x: chartBox.x, y: chartBox.y + lh, w: chartBox.w, h: chartBox.h - lh }, {
     x: [1, 10000],
@@ -138,7 +139,7 @@ export function drawHorn(v: View, r: Rect, s: HornState): void {
       { pts: [[b, hornVolume(b)]], color: c1, dots: 5, noLine: true },
       { pts: [[b, hornSurface(b)]], color: c2, dots: 5, noLine: true },
     ],
-    hlines: v.veiled ? [] : [{ y: Math.PI, color: c3 }],
+    hlines: [{ y: Math.PI, color: c3 }],
   });
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, {
     head: ['b', v.say('V in dm³', 'V in dm³'), v.say('Mantel in dm²', 'surface in dm²')],

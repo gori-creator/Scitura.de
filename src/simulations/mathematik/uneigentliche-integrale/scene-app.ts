@@ -4,7 +4,7 @@
  * unter einer Konzentrationskurve.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, or, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sample } from './chart';
 import { areaLimit, areaUnder, BODIES, C0, concentration, DOSE_MG, escapeSpeed, liftLimit, liftWork, R_LIST, T_LIST, TAU, VOLUME_L, waitDensity, waitMean, waitProbability, type AppId, type BodyId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -89,7 +89,7 @@ function plan(v: View, s: AppState): Plan {
     const g0 = BODIES[s.body].gm / (BODIES[s.body].r * BODIES[s.body].r);
     const list = [2, 5, 10, 100, 1000];
     return {
-      title: v.say(`Weg von ${s.body === 'erde' ? 'der Erde' : s.body === 'mond' ? 'dem Mond' : 'dem Mars'}`, `Leaving ${s.body === 'erde' ? 'the Earth' : s.body === 'mond' ? 'the Moon' : 'Mars'}`),
+      title: v.say(s.body === 'erde' ? 'Weg von der Erde' : s.body === 'mond' ? 'Weg vom Mond' : 'Weg vom Mars', `Leaving ${s.body === 'erde' ? 'the Earth' : s.body === 'mond' ? 'the Moon' : 'Mars'}`),
       right: `R = ${v.fmt.num(BODIES[s.body].r / 1000, 1)} km, g = ${v.fmt.num(g0, 2)} m/s²`,
       tiles: [s.body === 'erde' ? 'erde' : s.body === 'mond' ? 'mond' : 'mars', s.body === 'mond' ? 'rakete' : s.body === 'mars' ? 'satellit' : 'station'],
       x: [0, 10],
@@ -157,14 +157,15 @@ export function drawApp(v: View, r: Rect, s: AppState): void {
 
   const restY = main.y + graphH + 8;
   const restH = main.h - graphH - 8;
+  if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(s.app === 'warte' ? 230 : 190, main.w * 0.42);
   const rows = p.rows.slice();
-  rows.push(s.app === 'warte' ? ['∞', or(v, '100'), or(v, v.fmt.num(TAU, 3))] : ['∞', or(v, v.fmt.num(p.limit, 2))]);
+  rows.push(s.app === 'warte' ? ['∞', '100', v.fmt.num(TAU, 3)] : ['∞', v.fmt.num(p.limit, 2)]);
   const tableH = tableHeight(rows.length);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
   const lk: Key[] = [{ label: p.partialLabel, color: c2 }];
-  if (!v.veiled) lk.push({ label: v.say('Grenzwert', 'limit'), color: c3, dash: true });
+  lk.push({ label: v.say('Grenzwert', 'limit'), color: c3, dash: true });
   const lh2 = legend(v, chartBox.x, chartBox.y, chartBox.w, lk);
   const lo = s.app === 'flucht' ? 1 : 0;
   drawChart(v, { x: chartBox.x, y: chartBox.y + lh2, w: chartBox.w, h: chartBox.h - lh2 }, {
@@ -176,7 +177,7 @@ export function drawApp(v: View, r: Rect, s: AppState): void {
       { pts: sample(p.partial, lo, p.xMax, 240), color: c2, width: 2.6 },
       ...(p.to <= p.xMax ? [{ pts: [[p.to, p.partial(p.to)] as const], color: c2, dots: 5, noLine: true }] : []),
     ],
-    hlines: v.veiled ? [] : [{ y: p.limit, color: c3 }],
+    hlines: [{ y: p.limit, color: c3 }],
   });
   const head = s.app === 'warte' ? [p.head[0], p.head[1], v.say('∫ t·f / s', '∫ t·f / s')] : [...p.head];
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, { head, rows, active: p.active });

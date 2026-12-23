@@ -4,7 +4,7 @@
  * über p. So sieht man, warum p = 1 die Grenze ist.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, or, titleRow, type Key, type Message, type View } from './common';
+import { areas, footer, legend, nf, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, niceStep, pow10, sample, type Bar } from './chart';
 import { decadeTail, powerIntegral, tailLimit, tailRatio } from './model';
 import { drawTable, tableHeight } from './table';
@@ -49,6 +49,14 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   const c1 = v.th.series[0]!;
   const c2 = v.th.series[1]!;
   const c3 = v.th.series[2]!;
+  if (v.veiled) {
+    // Nur der Integrand: Säulen und Summen würden den Wert verraten
+    const h = Math.round(main.h * 0.6);
+    const f = (x: number) => Math.pow(x, -s.p);
+    const lh0 = legend(v, main.x, main.y, main.w, [{ label: 'f(x)', color: c1 }]);
+    drawChart(v, { x: main.x, y: main.y + lh0, w: main.w, h: h - lh0 }, { x: [0, 10], y: [0, 1.15], xLabel: 'x', yLabel: 'y', fills: [{ pts: sample(f, 1, 10, 200), color: c1 }], series: [{ pts: sample(f, 0.8, 10, 240), color: c1, width: 2.6 }] });
+    return veilCard(v, { x: main.x, y: main.y + h + 8, w: main.w, h: main.h - h - 8 });
+  }
   const values = Array.from({ length: s.m }, (_, k) => decadeTail(s.p, k));
   const top = Math.max(...values, isOne(s.p) ? 2.6 : 0) * 1.15;
   const bars: Bar[] = values.map((y, k) => ({ x0: k + 0.12, x1: k + 0.88, y, color: c1 }));
@@ -86,12 +94,10 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
     y: [0, 10],
     xLabel: 'p',
     yLabel: v.say('Wert bis ∞', 'value up to ∞'),
-    series: v.veiled
-      ? []
-      : [
-          { pts: sample((p) => 1 / (p - 1), 1.1, 3), color: c3, width: 2.6 },
-          ...(lim !== null && lim <= 10 ? [{ pts: [[s.p, lim] as const], color: c1, dots: 5, noLine: true }] : []),
-        ],
+    series: [
+      { pts: sample((p) => 1 / (p - 1), 1.1, 3), color: c3, width: 2.6 },
+      ...(lim !== null && lim <= 10 ? [{ pts: [[s.p, lim] as const], color: c1, dots: 5, noLine: true }] : []),
+    ],
     vlines: [
       { x: 1, color: c2 },
       { x: s.p, color: c1 },
@@ -99,8 +105,8 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   });
 
   const used = drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, { head: [v.say('Abschnitt', 'section'), v.say('Beitrag ≈', 'adds ≈')], rows, widths: [1.3, 1] });
-  const total = `∫ 1 … ${pow10(s.m)} ≈ ${v.fmt.num(powerIntegral(s.p, 1, 10 ** s.m), 2)}`;
-  const limText = or(v, lim === null ? '∞' : v.fmt.num(lim, 4));
+  const total = `∫ 1 … ${pow10(s.m)} ≈ ${v.fmt.num(powerIntegral(s.p, 1, 10 ** s.m), 4)}`;
+  const limText = lim === null ? '∞' : v.fmt.num(lim, 4);
   totals(v, tableBox.x + 4, tableBox.y + used + 16, tableBox.w - 8, `${total}; b → ∞: ${limText}`);
 }
 
