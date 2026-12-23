@@ -13,7 +13,7 @@ Klassenstufen: 7–10 · Länder: BW 9.1; HB 2.1; HE T1.2; MV 8.1; SH D1, I2; SN
 ## Vereinbarungen
 
 - Vier Kurven: reiner Ton (200 Hz, 10 ms), Klang aus zwei Tönen (200 Hz und 500 Hz, 10 ms), Temperatur an einem Tag (24 h), Herzschlag (EKG, vereinfacht, 2 s). Alle Werte sind erfunden.
-- N Messwerte im gezeigten Zeitraum, gleichmäßig verteilt, der erste am Anfang. Bis zum nächsten Messwert gilt der alte weiter (Treppe).
+- N Messwerte im gezeigten Zeitraum, gleichmäßig verteilt, der erste am Anfang. Die Lücken füllt entweder eine Treppe (der alte Wert gilt weiter) oder eine gerade Strecke zum nächsten Messwert.
 - Bittiefe b: 2^b Stufen, gleichmäßig vom kleinsten zum größten Wert der Skala, die erste Stufe ganz unten, die letzte ganz oben. Gerundet wird zur nächsten Stufe; genau in der Mitte zur oberen.
 - Stufe k wird als Binärzahl mit b Bits gespeichert.
 - „Zu selten gemessen“: Sinuston, der bei 0 beginnt. Hörbar wird der tiefste Ton, der zu den Messpunkten passt: |f − k · Abtastrate| mit der nächsten ganzen Zahl k.
@@ -53,7 +53,7 @@ Klassenstufen: 7–10 · Länder: BW 9.1; HB 2.1; HE T1.2; MV 8.1; SH D1, I2; SN
 
 ## Bilder
 
-9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 63 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: 9 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 63 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 

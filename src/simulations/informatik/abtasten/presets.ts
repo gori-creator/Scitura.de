@@ -8,6 +8,7 @@ export const PRESETS = [
   { id: 'dense', label: L('Klang mit 64 Messwerten', 'Sound with 64 samples'), values: val({ mode: 'abtasten', sc: 'klang', sn: 64, sk: 10 }) },
   { id: 'day', label: L('Temperatur: stündlich gemessen', 'Temperature: measured every hour'), values: val({ mode: 'abtasten', sc: 'temp', sn: 24, sk: 16 }) },
   { id: 'heart', label: L('Herzschlag: Die Spitze fehlt', 'Heartbeat: the peak is missing'), values: val({ mode: 'abtasten', sc: 'herz', sn: 10, sk: 2 }) },
+  { id: 'join', label: L('Messpunkte gerade verbinden', 'Join the samples with lines'), values: val({ mode: 'abtasten', sc: 'ton', sn: 16, sk: 3, sf: 'linie' }) },
   { id: 'two', label: L('2 Bit: nur vier Stufen', '2 bits: only four levels'), values: val({ mode: 'quant', sc: 'ton', sn: 16, sk: 3, sb: 2 }) },
   { id: 'four', label: L('Temperatur mit 4 Bit', 'Temperature with 4 bits'), values: val({ mode: 'quant', sc: 'temp', sn: 24, sk: 16, sb: 4 }) },
   { id: 'eight', label: L('8 Bit: Stufen kaum zu sehen', '8 bits: levels hardly visible'), values: val({ mode: 'quant', sc: 'klang', sn: 32, sk: 5, sb: 8 }) },

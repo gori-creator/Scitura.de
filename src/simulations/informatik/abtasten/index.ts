@@ -10,7 +10,7 @@ import { drawQuiz } from './scene-quiz';
 import { drawSample, rateText, sampleMessage, sampleView, withUnit } from './scene-sample';
 import { drawSize, duration, sizeMessage, sizeView } from './scene-size';
 import { drawSort, ITEMS, nextOpen, setAnswer, sortMessage, sortView } from './scene-sort';
-import { levels, MAX_BITS, MAX_SAMPLES, type Curve } from './signal';
+import { levels, MAX_BITS, MAX_SAMPLES, type Curve, type Fill } from './signal';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
@@ -65,6 +65,17 @@ export default defineSimulation({
       visibleIf: is('abtasten', 'quant'),
     },
     { key: 'sn', type: 'number', label: L('Zahl der Messwerte', 'Number of samples'), min: 4, max: MAX_SAMPLES, step: 1, default: 16, visibleIf: is('abtasten', 'quant') },
+    {
+      key: 'sf',
+      type: 'choice',
+      label: L('Lücken füllen', 'Fill the gaps'),
+      options: [
+        { value: 'treppe', label: L('Treppe', 'Staircase') },
+        { value: 'linie', label: L('gerade verbinden', 'join with lines') },
+      ],
+      default: 'treppe',
+      visibleIf: is('abtasten'),
+    },
     { key: 'sb', type: 'number', label: L('Bittiefe', 'Bit depth'), unit: 'Bit', min: 1, max: MAX_BITS, step: 1, default: 3, visibleIf: is('quant') },
     { key: 'sk', type: 'number', label: L('Messpunkt', 'Sample'), min: 1, max: MAX_SAMPLES, step: 1, default: 3, visibleIf: is('abtasten', 'quant') },
     // Zu selten gemessen
@@ -157,7 +168,7 @@ export default defineSimulation({
     const narrow = () => surface.width < 560;
     const count = () => Number(p.sn);
     const sorted = () => ({ ...sortView(String(p.da), Number(p.di)), hidden: veiled() });
-    const sampled = () => ({ ...sampleView(p.sc as Curve, count(), Number(p.sk)), hidden: veiled() });
+    const sampled = () => ({ ...sampleView(p.sc as Curve, count(), Number(p.sk), p.sf as Fill), hidden: veiled() });
     const quantised = () => ({ ...quantView(p.sc as Curve, count(), Number(p.sk), Number(p.sb)), hidden: veiled() });
     const folded = () => ({ ...aliasView(Number(p.af), Number(p.ar)), hidden: veiled() });
     const sized = () => ({ ...sizeView({ rate: Number(p.gr), bits: Number(p.gb), channels: Number(p.gc), seconds: Number(p.gs) }), hidden: veiled() });

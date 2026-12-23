@@ -9,7 +9,7 @@ import { drawTile, type ImageKey } from './tiles';
 const TILES: Record<number, readonly ImageKey[]> = {
   1: ['stoppuhr', 'mikrofon', 'oszilloskop'],
   2: ['treppe', 'laptop', 'kopfhoerer'],
-  3: ['wecker', 'thermometer', 'platte', 'digitalthermometer', 'uhr', 'treppe'],
+  3: ['wecker', 'thermometer', 'platte', 'digitalthermometer', 'uhr', 'handy', 'treppe', 'mikrofon'],
   4: ['treppe', 'digitalthermometer', 'laptop'],
   5: ['digitalthermometer', 'uhr', 'laptop'],
   6: ['mikrofon', 'platte', 'oszilloskop', 'treppe', 'kopfhoerer', 'cd'],
@@ -18,7 +18,7 @@ const TILES: Record<number, readonly ImageKey[]> = {
   9: ['stimmgabel', 'oszilloskop', 'lautsprecher'],
   10: ['treppe', 'laptop', 'digitalthermometer'],
   11: ['thermometer', 'digitalthermometer', 'treppe'],
-  12: ['stimmgabel', 'cd', 'laptop', 'lautsprecher', 'mikrofon', 'kopfhoerer'],
+  12: ['stimmgabel', 'cd', 'laptop', 'lautsprecher', 'mikrofon', 'kopfhoerer', 'oszilloskop'],
 };
 function tileOf(task: Task): ImageKey {
   const list = TILES[task.kind]!;

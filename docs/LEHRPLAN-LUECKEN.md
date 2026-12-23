@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **130 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **129 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,7 +306,7 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (44)
+## Informatik (43)
 
 ### Baden-Württemberg · Gymnasium (1)
 
@@ -367,14 +367,13 @@ Alle Lernbereiche haben eine Simulation.
 | 13 | Q3.1 | Q3 Formale Sprachen und Grammatiken | Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie. |
 | 13 | Q4.2 | Q4 Prolog als logische Programmiersprache | Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen. |
 
-### Mecklenburg-Vorpommern · Gymnasium (6)
+### Mecklenburg-Vorpommern · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | 5.3 | Präsentationen mit Bildern gestalten (ca. 12 Std.) | Bildrecherche mit Urheberrecht, Folien klar gestalten; vorwiegend Medienkompetenz. |
 | 6 | 6.3 | Texte strukturieren und gestalten (ca. 12 Std.) | Texte überarbeiten, formatieren, Formatvorlagen; vorwiegend Anwendungskompetenz. |
 | 7 | 7.3 | Daten erfassen und darstellen (ca. 12 Std.) | Tabellenkalkulation: Zellen und Adressen, Datentypen, Diagramme, Referenzprinzip, Formeln mit relativen Zellbezügen. |
-| 8 | 8.1 | Sensorgesteuerte Anwendungen entwickeln (ca. 12 Std.) | Sensorwerte abfragen, Analog-Digital-Wandlung, Spezifikation prüfen, Anwendung realisieren, dokumentieren und systematisch testen. |
 | 8 | 8.3 | Suchmaschinen verstehen (ca. 8 Std.) | Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen. |
 | 9 | 9.2 | Publikationen und Präsentationen gestalten (ca. 10 Std.) | Formatvorlagen, Verzeichnisse, Quellen, Trennung von Inhalt und Design; vorwiegend Anwendungskompetenz. |
 

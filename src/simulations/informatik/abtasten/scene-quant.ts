@@ -77,6 +77,8 @@ export function drawQuant(v: View, r: Rect, s: QuantView): void {
     if (bottom - y > 50) drawCodes(v, { x: 8, y, w: side.w, h: bottom - y }, s);
     return;
   }
+  drawErrors(v, { x: side.x, y, w: side.w, h: 84 }, s);
+  y += 94;
   drawTile(v, { x: side.x, y, w: side.w, h: bottom - y }, 'treppe', tr('picStairs'));
   const cy = p.y + p.h + 24;
   drawCodes(v, { x: 8, y: cy, w: p.x + p.w - 8, h: bottom - cy }, s);
@@ -93,6 +95,35 @@ function drawError(v: View, p: Rect, s: QuantView): void {
   g.lineTo(x, yAt(p, s.values[s.k]!));
   g.stroke();
   g.restore();
+}
+/** Rundungsfehler aller Messwerte: Kein Balken ragt über eine halbe Stufe hinaus. */
+function drawErrors(v: View, r: Rect, s: QuantView): void {
+  const g = v.g;
+  heading(v, v.tr('qErrors'), r.x, r.y + 11);
+  const top = r.y + 20;
+  const half = (r.h - 24) / 2;
+  const mid = top + half;
+  const w = r.w / s.samples.length;
+  const step = 1 / (levels(s.bits) - 1);
+  g.save();
+  g.strokeStyle = withAlpha(v.th.text, 0.35);
+  g.lineWidth = 1;
+  // Oben und unten je eine halbe Stufe, in der Mitte null
+  [top, mid, top + 2 * half].forEach((y, i) => {
+    g.setLineDash(i === 1 ? [] : [4, 4]);
+    g.beginPath();
+    g.moveTo(r.x, y);
+    g.lineTo(r.x + r.w, y);
+    g.stroke();
+  });
+  if (!s.hidden)
+    s.samples.forEach((u, i) => {
+      const e = ((s.values[i]! - u) / (step / 2)) * half;
+      g.fillStyle = withAlpha(badColor(v), i === s.k ? 1 : 0.5);
+      g.fillRect(r.x + i * w + 0.5, mid - Math.max(0, e), Math.max(1, w - 1), Math.abs(e));
+    });
+  g.restore();
+  if (s.hidden) text(v, '?', r.x + r.w / 2, mid, { size: 20, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
 }
 /** Die gespeicherte Bitfolge: ein Kästchen je Messwert. */
 function drawCodes(v: View, r: Rect, s: QuantView): void {

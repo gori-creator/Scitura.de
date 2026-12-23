@@ -15,12 +15,14 @@ export interface Scale {
   unit: '%' | '°C' | 'mV';
   /** Abstand der Beschriftung auf der Zeitachse. */
   step: number;
+  /** Zahl der Abschnitte auf der Werteachse. */
+  parts: number;
 }
 export const SCALES: Record<Curve, Scale> = {
-  ton: { span: 10, time: 'ms', lo: -100, hi: 100, unit: '%', step: 2 },
-  klang: { span: 10, time: 'ms', lo: -100, hi: 100, unit: '%', step: 2 },
-  temp: { span: 24, time: 'h', lo: 0, hi: 30, unit: '°C', step: 4 },
-  herz: { span: 2, time: 's', lo: -0.5, hi: 1.5, unit: 'mV', step: 0.5 },
+  ton: { span: 10, time: 'ms', lo: -100, hi: 100, unit: '%', step: 2, parts: 4 },
+  klang: { span: 10, time: 'ms', lo: -100, hi: 100, unit: '%', step: 2, parts: 4 },
+  temp: { span: 24, time: 'h', lo: 0, hi: 30, unit: '°C', step: 4, parts: 3 },
+  herz: { span: 2, time: 's', lo: -0.5, hi: 1.5, unit: 'mV', step: 0.5, parts: 4 },
 };
 /** Kürzester und längster Wert der Regler. */
 export const MAX_SAMPLES = 64;
@@ -61,14 +63,25 @@ export function heldAt(samples: readonly number[], t: number): number {
   const i = Math.min(samples.length - 1, Math.max(0, Math.floor(t * samples.length + 1e-9)));
   return samples[i] ?? 0;
 }
+/** Verbinden: gerade Strecke zum nächsten Messwert; nach dem letzten gilt er weiter. */
+export function joinedAt(samples: readonly number[], t: number): number {
+  const x = Math.min(samples.length - 1, Math.max(0, t * samples.length));
+  const i = Math.floor(x);
+  const a = samples[i] ?? 0;
+  return a + ((samples[i + 1] ?? a) - a) * (x - i);
+}
+/** Wie der Computer die Lücken zwischen den Messwerten füllt. */
+export const FILLS = ['treppe', 'linie'] as const;
+export type Fill = (typeof FILLS)[number];
+export const filledAt = (fill: Fill, samples: readonly number[], t: number): number => (fill === 'linie' ? joinedAt(samples, t) : heldAt(samples, t));
 /** Zahl der Stützstellen für Vergleiche mit der ganzen Kurve. */
 export const FINE = 960;
-/** Mittlere Abweichung der Treppe von der Kurve (Anteil der Skala). */
-export function meanGap(curve: Curve, samples: readonly number[]): number {
+/** Mittlere Abweichung der gefüllten Messwerte von der Kurve (Anteil der Skala). */
+export function meanGap(curve: Curve, samples: readonly number[], fill: Fill = 'treppe'): number {
   let sum = 0;
   for (let i = 0; i < FINE; i++) {
     const t = (i + 0.5) / FINE;
-    sum += Math.abs(curveAt(curve, t) - heldAt(samples, t));
+    sum += Math.abs(curveAt(curve, t) - filledAt(fill, samples, t));
   }
   return sum / FINE;
 }

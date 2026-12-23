@@ -130,6 +130,26 @@ const kindFacts = fact([
     ],
     s: txt('Er kann nur vermuten, zum Beispiel dass der letzte Wert weiter gilt.', 'It can only guess, for example that the last value still holds.'),
   },
+  {
+    q: txt('Was stimmt über analog und digital?', 'What is true about analog and digital?'),
+    o: [
+      txt('Digital geht auch ohne Strom, zum Beispiel beim Würfel.', 'Digital also works without electricity, for example with a die.'),
+      txt('Digital ist alles, was Strom braucht.', 'Digital is everything that needs electricity.'),
+      txt('Analog ist alles, was alt ist.', 'Analog is everything that is old.'),
+      txt('Analog heißt ungenau.', 'Analog means inaccurate.'),
+    ],
+    s: txt('Es kommt nur darauf an, ob es Zwischenwerte gibt. Ein Würfel zeigt nie 3,5.', 'All that matters is whether there are values in between. A die never shows 3.5.'),
+  },
+  {
+    q: txt('In welcher Reihenfolge wird aus Schall eine Datei?', 'In which order does sound become a file?'),
+    o: [
+      txt('Mikrofon, abtasten, quantisieren, speichern', 'Microphone, sample, quantise, store'),
+      txt('Quantisieren, speichern, Mikrofon, abtasten', 'Quantise, store, microphone, sample'),
+      txt('Lautsprecher, abtasten, speichern, Mikrofon', 'Loudspeaker, sample, store, microphone'),
+      txt('Speichern, Mikrofon, quantisieren, abtasten', 'Store, microphone, quantise, sample'),
+    ],
+    s: txt('Erst entsteht eine Spannung, dann einzelne Messwerte, dann gerundete Stufen und zuletzt Bits.', 'First there is a voltage, then separate samples, then rounded levels and finally bits.'),
+  },
 ]);
 /** Runden: Welche Stufe ist am nächsten, und wie heißt sie als Bitfolge? */
 function kindRound(rand: Rand): Draft {
@@ -340,6 +360,19 @@ const kindExpert = fact([
       txt('Die Aufnahme wird schneller abgespielt.', 'The recording is played faster.'),
     ],
     s: txt('Was nicht gemessen wurde, kann man später nur ausrechnen oder raten.', 'What was not measured can only be calculated or guessed later.'),
+  },
+  {
+    q: txt('Ein EKG wird mit 5 statt 500 Messwerten je Sekunde aufgenommen. Was ist das Problem?', 'An ECG is recorded with 5 instead of 500 samples per second. What is the problem?'),
+    o: [
+      txt('Schmale Spitzen können fehlen.', 'Narrow peaks can be missing.'),
+      txt('Die Datei wird zu groß.', 'The file gets too big.'),
+      txt('Die Werte werden stärker gerundet.', 'The values are rounded more strongly.'),
+      txt('Das Herz schlägt scheinbar lauter.', 'The heart seems to beat louder.'),
+    ],
+    s: txt(
+      'Bei 5 Messwerten je Sekunde liegen 0,2 s zwischen zwei Messungen. Die Spitze ist viel schmaler. Gerundet wird genauso wie vorher.',
+      'With 5 samples per second there are 0.2 s between two measurements. The peak is much narrower. Rounding stays the same as before.',
+    ),
   },
 ]);
 

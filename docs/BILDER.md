@@ -5752,6 +5752,28 @@ Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`. Ablage `src/asse
 | `kinokarte` | `src/assets/sims/naechste-nachbarn/kinokarte.webp` | 512 × 384 | Empfehlung, Üben | Kinokarte |
 | `popcorn` | `src/assets/sims/naechste-nachbarn/popcorn.webp` | 512 × 384 | Empfehlung, Üben | Popcorntüte |
 
+### Analog und digital (abtasten)
+
+Steckbrief: `docs/informatik/steckbriefe/abtasten.md`. Ablage `src/assets/sims/abtasten/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 63 Nr. 1–6); Titelbild Runde 63 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 63.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `stimmgabel` | `src/assets/sims/abtasten/stimmgabel.webp` (aus `schall/stimmgabel.webp`) | 384 × 384 | Analog oder digital?; Abtasten; Üben | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/abtasten/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 384 × 384 | Zu selten gemessen; Üben | gezeichnetes Motiv |
+| `oszilloskop` | `src/assets/sims/abtasten/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 384 × 384 | Abtasten; Üben | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/abtasten/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | 384 × 384 | Analog oder digital?; Abtasten; Üben | gezeichnetes Motiv |
+| `uhr` | `src/assets/sims/abtasten/uhr.webp` (aus `einheiten/uhr.webp`) | 384 × 384 | Analog oder digital?; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/abtasten/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | 384 × 384 | Abtasten; Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/abtasten/cd.webp` (aus `datenmengen/cd.webp`) | 384 × 384 | Analog oder digital?; Dateigröße; Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/abtasten/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/abtasten/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Analog oder digital? | gezeichnetes Motiv |
+| `mikrofon` | `src/assets/sims/abtasten/mikrofon.webp` | 384 × 384 | Analog oder digital?; Abtasten; Dateigröße; Üben | gezeichnetes Mikrofon |
+| `platte` | `src/assets/sims/abtasten/schallplatte.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichnete Schallplatte |
+| `treppe` | `src/assets/sims/abtasten/treppe.webp` | 384 × 384 | Analog oder digital?; Quantisieren; Üben | gezeichnete Treppe |
+| `digitalthermometer` | `src/assets/sims/abtasten/digitalthermometer.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichnetes Digitalthermometer |
+| `wecker` | `src/assets/sims/abtasten/digitalwecker.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichneter Digitalwecker |
+| `kopfhoerer` | `src/assets/sims/abtasten/kopfhoerer.webp` | 384 × 384 | Zu selten gemessen; Üben | gezeichneter Kopfhörer |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

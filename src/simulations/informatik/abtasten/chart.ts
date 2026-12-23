@@ -19,13 +19,17 @@ export function axes(v: View, p: Rect, curve: Curve): void {
   const { fmt, th } = v;
   const s = SCALES[curve];
   const small = { size: 11.5, color: th.muted } as const;
-  for (let i = 0; i <= 4; i++) {
-    const y = yAt(p, i / 4);
+  for (let i = 0; i <= s.parts; i++) {
+    const y = yAt(p, i / s.parts);
     guide(v, p, y, 0.1);
-    text(v, fmt.num(toScale(curve, i / 4), 1), p.x - 5, y, { ...small, align: 'right', base: 'middle' });
+    text(v, fmt.num(toScale(curve, i / s.parts), 1), p.x - 5, y, { ...small, align: 'right', base: 'middle' });
   }
   text(v, s.unit, p.x - 5, p.y - 6, { ...small, align: 'right' });
-  for (let t = 0; t <= s.span + 1e-9; t += s.step) text(v, `${fmt.num(t, 1)}${t + s.step > s.span + 1e-9 ? ` ${s.time}` : ''}`, xAt(p, t / s.span), p.y + p.h + 15, { ...small, align: 'center' });
+  for (let t = 0; t <= s.span + 1e-9; t += s.step) {
+    // Die letzte Beschriftung trägt die Einheit und bleibt innerhalb des Randes
+    const last = t + s.step > s.span + 1e-9;
+    text(v, last ? `${fmt.num(t, 1)} ${s.time}` : fmt.num(t, 1), xAt(p, t / s.span), p.y + p.h + 15, { ...small, align: last ? 'right' : 'center' });
+  }
   frame(v, p);
 }
 function guide(v: View, p: Rect, y: number, alpha: number): void {
