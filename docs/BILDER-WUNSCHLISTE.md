@@ -127,6 +127,135 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 12 | `3d-modellierung` | a wooden desk with a small open-frame 3D printer that has just printed a blue cube with a square hole, in front of it a red ball-headed game piece, an orange key ring tag and a spool of orange filament, soft light from the left, no people, no writing, no digits | offen |
 
+## Runde 136 · Physik: Bilder für `waermekraftmaschine` · offen (23.12.2026)
+
+**Auftrag:** wie Runde 134, Zweig `bilder/r136-<lauf>`.
+
+Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Maschinen und Geräte dazu. 20 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dampfmaschine.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 2 | `stirlingmotor.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 3 | `motorblock.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 4 | `waermepumpe-aussen.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 5 | `heizkessel-gas.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 6 | `fussbodenheizung.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 7 | `heizkoerper.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 8 | `fernwaermerohre.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 9 | `kraftwerk-am-fluss.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 10 | `zuendkerze.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 11 | `kuehlschrank-kompressor.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 12 | `kuehlschrank-rueckseite.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 13 | `klimageraet.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Energiefluss (Dampfmaschine); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Kessel mit Schwungrad |
+| 2 | Stirling-Prozess; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Modellmotor mit zwei Zylindern |
+| 3 | Viertaktmotor; Energiefluss (Automotor); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Vierzylinderblock |
+| 4 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gehäuse mit Ventilator |
+| 5 | Heizen im Vergleich (Gaskessel) | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Wandkessel mit Flamme |
+| 6 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Boden mit Wärmelinien |
+| 7 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Rippenheizkörper |
+| 8 | Energiefluss (Heizkraftwerk); Üben | ca. 160 × 160 / ca. 110 × 80 | zwei gezeichnete Rohre |
+| 9 | Energiefluss (Kraftwerk am Fluss); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Werk an einer Wasserlinie |
+| 10 | Viertaktmotor; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnete Zündkerze |
+| 11 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter runder Verdichter mit zwei Rohren |
+| 12 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gitter |
+| 13 | Wärmepumpe; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Wandgerät mit Luftströmung |
+
+### Prompts
+
+1. > A small historic stationary steam engine with a horizontal boiler, one cylinder, a connecting rod and a large spoked flywheel, on a plain wooden base, no plaque
+2. > A small tabletop model Stirling engine with a glass displacer cylinder, a brass flywheel and a small flame burner underneath, no brand plate
+3. > A four-cylinder car engine block with a cut-away showing one piston in its cylinder, clean grey metal, no logo
+4. > A generic air-source heat pump outdoor unit with one large round fan behind a grille, standing on small feet, no brand
+5. > A generic white wall-mounted gas condensing boiler with pipes at the bottom, closed front panel, no logo, no display text
+6. > A cut-away floor section showing underfloor heating pipes laid in loops in screed under wooden flooring, seen at a slight angle
+7. > A white panel radiator with a thermostatic valve without any digits, seen slightly from the side
+8. > Two thick insulated district heating pipes running side by side on supports, one with a red ring and one with a blue ring, no lettering
+9. > A generic power station building with one chimney and a cooling water intake next to a calm river, small isolated scene on a narrow strip of bank and water, no signs
+10. > A single new spark plug standing upright, ceramic insulator and metal thread, no printing
+11. > A black dome-shaped refrigerator compressor with short copper pipe stubs on a small mounting plate, no label
+12. > The back of a household refrigerator showing the black condenser grille with its thin pipes and the compressor at the bottom, no stickers
+13. > A generic white split air conditioner indoor unit with an open air flap, no logo, no display digits
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `waermekraftmaschine` | a single engine cylinder with a piston and crankshaft, a warm raspberry block above it and a cool blue block below, one green arrow leaving to the side | offen |
+
+## Runde 135 · Physik: Bilder für `treibhauseffekt` · offen (23.12.2026)
+
+**Auftrag:** wie die Physik-Runden davor, Zweig `bilder/r135-<lauf>`.
+
+Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/treibhauseffekt/<datei>`, Größe wie in der Tabelle. **An jeden Prompt anhängen:** bei „transparent“ „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“; bei „deckend“ „photorealistic, natural light, full-bleed landscape, main motif in the centre, no people, no text, no numbers, no logos“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gewaechshaus.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 2 | `venus.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 3 | `mars.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 4 | `wueste.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 5 | `gletscher.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 6 | `schneefeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 7 | `kuh.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 8 | `reisfeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 9 | `messstation.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 10 | `wetterballon.webp` | 576 × 768 | transparent | treibhauseffekt | mittel | offen |
+| 11 | `satellit.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 12 | `sprudelflasche.webp` | 512 × 768 | transparent | treibhauseffekt | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| 2 | Planeten, Üben | Kugel mit Streifen |
+| 3 | Planeten, Üben | Kugel mit Streifen |
+| 4 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| 5 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| 6 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| 7 | Gase (Methan), Üben | gezeichnete Kuh |
+| 8 | Gase (Methan), Üben | Feld mit Halmen |
+| 9 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| 10 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| 11 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| 12 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+### Prompts
+
+1. > A small glass greenhouse with a sloped glass roof and one open roof window, rows of green plants inside, standing on a lawn in soft sunlight, seen from the front at a slight angle
+2. > The planet Venus as a full globe covered in pale yellow-cream cloud bands, seen from space
+3. > The planet Mars as a full globe with reddish-brown surface features and a small white polar cap, seen from space
+4. > A wide sandy desert with gentle dunes under a clear blue sky at midday
+5. > A mountain glacier with a blue-white ice tongue flowing down between grey rocky slopes under a partly cloudy sky
+6. > A bright field of fresh untouched snow with snowy mountains behind it in full sunlight
+7. > A brown and white cow standing, full body seen from the side
+8. > Flooded rice paddies with rows of young green rice plants, seen at a slight angle, hills in the background
+9. > A small remote atmospheric measurement station with a slender mast and air inlet tubes on a barren volcanic mountain slope, clear sky
+10. > A large white weather balloon with a small instrument box hanging on a thin line below it
+11. > A generic Earth observation satellite with two blue solar panel wings and a few instruments, no flags
+12. > A clear glass bottle of sparkling water with many rising bubbles, without any label
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
+
 ## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.

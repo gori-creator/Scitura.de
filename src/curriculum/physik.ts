@@ -1161,6 +1161,22 @@ export const physik: Subject = {
                 ['particle model', 'temperature', 'state of matter', 'solid', 'liquid', 'gas', 'melting', 'boiling', 'freezing', 'condensing', 'melting point', 'boiling point', 'latent heat', 'kelvin', 'absolute zero', 'kinetic energy', 'diffusion'],
               ),
             },
+            {
+              id: 'treibhauseffekt',
+              status: 'ready',
+              slug: L('treibhauseffekt-strahlungshaushalt', 'greenhouse-effect-radiation-budget'),
+              title: L('Treibhauseffekt und Strahlungshaushalt der Erde', 'Greenhouse effect and the Earth’s radiation budget'),
+              summary: L(
+                'Ohne Lufthülle wäre die Erde im Mittel rund −19 °C kalt. Treibhausgase nehmen Wärmestrahlung auf und strahlen sie teils zurück. Mit Modellen zu Bilanz, Gasen, CO₂ und Rückkopplungen.',
+                'Without its atmosphere the Earth would average about −19 °C. Greenhouse gases absorb heat radiation and send part of it back down. With models of the budget, gases, CO₂ and feedbacks.',
+              ),
+              grades: [8, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Treibhauseffekt', 'Strahlungshaushalt', 'Strahlungsgleichgewicht', 'Klima', 'Klimawandel', 'Albedo', 'Treibhausgase', 'Kohlenstoffdioxid', 'CO2', 'Methan', 'Wasserdampf', 'Gegenstrahlung', 'Infrarot', 'Stefan-Boltzmann-Gesetz', 'Solarkonstante', 'Eis-Albedo-Rückkopplung'],
+                ['greenhouse effect', 'radiation budget', 'radiative equilibrium', 'climate', 'climate change', 'albedo', 'greenhouse gases', 'carbon dioxide', 'CO2', 'methane', 'water vapour', 'back radiation', 'infrared', 'Stefan–Boltzmann law', 'solar constant', 'ice–albedo feedback'],
+              ),
+            },
           ],
         },
         {
@@ -1199,6 +1215,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Gasgesetze', 'ideales Gas', 'allgemeine Gasgleichung', 'Boyle-Mariotte', 'Gay-Lussac', 'Amontons', 'isotherm', 'isobar', 'isochor', 'Druck', 'Volumen', 'Temperatur', 'Kelvin', 'absoluter Nullpunkt', 'Stoffmenge', 'Gaskonstante', 'Manometer', 'Teilchenmodell', 'Linearisierung', 'Zustandsänderung'],
                 ['gas laws', 'ideal gas', 'ideal gas law', 'Boyle’s law', 'Charles’s law', 'Gay-Lussac', 'Amontons', 'isothermal', 'isobaric', 'isochoric', 'pressure', 'volume', 'temperature', 'kelvin', 'absolute zero', 'amount of substance', 'gas constant', 'pressure gauge', 'particle model', 'linearisation'],
+              ),
+            },
+            {
+              id: 'waermekraftmaschine',
+              status: 'ready',
+              slug: L('waermekraftmaschine-waermepumpe', 'heat-engine-heat-pump'),
+              title: L('Wärmekraftmaschine, Wärmepumpe und Entropie', 'Heat engine, heat pump and entropy'),
+              summary: L(
+                'Ein Gas im Zylinder nimmt Wärme auf, schiebt den Kolben und gibt den Rest ans Kalte ab. Rückwärts betrieben pumpt dieselbe Maschine Wärme ins Haus. Warum nie die ganze Wärme zu Arbeit wird, zeigt die Entropie.',
+                'A gas in a cylinder takes in heat, pushes the piston and gives the rest to the cold side. Run backwards, the same machine pumps heat into the house. Entropy shows why heat never turns entirely into work.',
+              ),
+              grades: [8, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Wärmekraftmaschine', 'Carnot', 'Carnot-Prozess', 'Kreisprozess', 'p-V-Diagramm', 'Wirkungsgrad', 'Wärmepumpe', 'Kühlschrank', 'Leistungszahl', 'Entropie', 'Hauptsatz der Thermodynamik', 'reversibel', 'irreversibel', 'isotherm', 'adiabatisch', 'innere Energie', 'Kraftwerk', 'Motor'],
+                ['heat engine', 'Carnot', 'Carnot cycle', 'thermodynamic cycle', 'p-V diagram', 'efficiency', 'heat pump', 'refrigerator', 'coefficient of performance', 'entropy', 'law of thermodynamics', 'reversible', 'irreversible', 'isothermal', 'adiabatic', 'internal energy', 'power plant', 'engine'],
               ),
             },
           ],

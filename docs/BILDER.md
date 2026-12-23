@@ -6012,6 +6012,45 @@ An jeden Prompt anhängen: „centred, filling about 90 % of the image, format 4
 - `frequenzweiche.webp`: A loudspeaker crossover circuit board with a large copper coil, a blue capacitor and a resistor on a green board
 - `wasserturbine.webp`: A stainless steel Francis water turbine runner with curved blades, standing on a plain base
 - `stromzange.webp`: A digital clamp meter with a blank display, its jaws closed around a single insulated cable
+### Wärmekraftmaschine, Wärmepumpe und Entropie (waermekraftmaschine)
+
+Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`. Ablage `src/assets/sims/waermekraftmaschine/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 136 Nr. 1–13); Titelbild Runde 136 Nr. 14, bis dahin `thumb.svg`. Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen sind immer gezeichnet. Prompts der neuen Bilder: `docs/BILDER-WUNSCHLISTE.md`, Runde 136.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `gaskraftwerk` | `src/assets/sims/waermekraftmaschine/gaskraftwerk.webp` (aus `energieversorgung/gaskraftwerk.webp`) | wie dort | Fotokacheln (Gas-Kraftwerk) | gezeichnete Ersatzgrafik |
+| `kohlekraftwerk` | `src/assets/sims/waermekraftmaschine/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | wie dort | Fotokacheln (Kohlekraftwerk) | gezeichnete Ersatzgrafik |
+| `kuehlturm` | `src/assets/sims/waermekraftmaschine/kuehlturm.webp` (aus `energieversorgung/kuehlturm.webp`) | wie dort | Fotokacheln (Kühlturm) | gezeichnete Ersatzgrafik |
+| `turbine` | `src/assets/sims/waermekraftmaschine/dampfturbine.webp` (aus `kernspaltung/dampfturbine.webp`) | wie dort | Fotokacheln (Dampfturbine) | gezeichnete Ersatzgrafik |
+| `auto` | `src/assets/sims/waermekraftmaschine/auto.webp` (aus `druck/auto.webp`) | wie dort | Fotokacheln (Pkw) | gezeichnete Ersatzgrafik |
+| `kuehlschrank` | `src/assets/sims/waermekraftmaschine/kuehlschrank.webp` (aus `quantenbit/kuehlschrank.webp`) | wie dort | Fotokacheln (Kühlschrank) | gezeichnete Ersatzgrafik |
+| `hausheizung` | `src/assets/sims/waermekraftmaschine/hausheizung.webp` (aus `brennstoffzelle/hausheizung.webp`) | wie dort | Fotokacheln (Hausheizung) | gezeichnete Ersatzgrafik |
+| `haus` | `src/assets/sims/waermekraftmaschine/haus.webp` (aus `mittelsenkrechte/haus.webp`) | wie dort | Fotokacheln (Haus) | gezeichnete Ersatzgrafik |
+| `heizluefter` | `src/assets/sims/waermekraftmaschine/heizluefter.webp` (aus `stromwirkungen/heizluefter.webp`) | wie dort | Fotokacheln (Elektroheizung) | gezeichnete Ersatzgrafik |
+| `wasserkocher` | `src/assets/sims/waermekraftmaschine/wasserkocher.webp` (aus `leistung/wasserkocher.webp`) | wie dort | Fotokacheln (Wasserkocher) | gezeichnete Ersatzgrafik |
+| `thermometer` | `src/assets/sims/waermekraftmaschine/thermometer.webp` (aus `kalorimetrie/thermometer.webp`) | wie dort | Fotokacheln (Thermometer) | gezeichnete Ersatzgrafik |
+| `elektromotor` | `src/assets/sims/waermekraftmaschine/elektromotor.webp` (aus `magnetfeld-spule/elektromotor.webp`) | wie dort | Fotokacheln (Elektromotor) | gezeichnete Ersatzgrafik |
+| `pumpe` | `src/assets/sims/waermekraftmaschine/pumpe.webp` (aus `proportional/pumpe.webp`) | wie dort | Fotokacheln (Pumpe) | gezeichnete Ersatzgrafik |
+| `gaskolben` | `src/assets/sims/waermekraftmaschine/gaskolben.webp` (aus `waermeausdehnung/gaskolben.webp`) | wie dort | Fotokacheln (Gaskolben) | gezeichnete Ersatzgrafik |
+| `kochtopf` | `src/assets/sims/waermekraftmaschine/kochtopf.webp` (aus `aggregatzustaende/kochtopf.webp`) | wie dort | Fotokacheln (kochendes Wasser) | gezeichnete Ersatzgrafik |
+| `stausee` | `src/assets/sims/waermekraftmaschine/stausee.webp` (aus `leistung/stausee.webp`) | wie dort | Fotokacheln (Gewässer) | gezeichnete Ersatzgrafik |
+| `thermoskanne` | `src/assets/sims/waermekraftmaschine/thermoskanne.webp` (aus `waermetransport/thermoskanne.webp`) | wie dort | Fotokacheln (Thermoskanne) | gezeichnete Ersatzgrafik |
+| `luftpumpe` | `src/assets/sims/waermekraftmaschine/luftpumpe.webp` (aus `kalk/luftpumpe.webp`) | wie dort | Fotokacheln (Luftpumpe) | gezeichnete Ersatzgrafik |
+| `flamme` | `src/assets/sims/waermekraftmaschine/erdgas.webp` (aus `nachhaltigkeit/erdgas.webp`) | wie dort | Fotokacheln (Gasflamme) | gezeichnete Ersatzgrafik |
+| `oeltank` | `src/assets/sims/waermekraftmaschine/heizoeltank.webp` (aus `erdoel/heizoeltank.webp`) | wie dort | Fotokacheln (Heizöltank) | gezeichnete Ersatzgrafik |
+| `dampfmaschine` | `src/assets/sims/waermekraftmaschine/dampfmaschine.webp` | 512 × 384 | Energiefluss (Dampfmaschine); Üben | gezeichneter Kessel mit Schwungrad |
+| `stirlingmotor` | `src/assets/sims/waermekraftmaschine/stirlingmotor.webp` | 512 × 384 | Stirling-Prozess; Üben | gezeichneter Modellmotor mit zwei Zylindern |
+| `motorblock` | `src/assets/sims/waermekraftmaschine/motorblock.webp` | 512 × 384 | Viertaktmotor; Energiefluss (Automotor); Üben | gezeichneter Vierzylinderblock |
+| `aussengeraet` | `src/assets/sims/waermekraftmaschine/waermepumpe-aussen.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichnetes Gehäuse mit Ventilator |
+| `heizkessel` | `src/assets/sims/waermekraftmaschine/heizkessel-gas.webp` | 512 × 384 | Heizen im Vergleich (Gaskessel) | gezeichneter Wandkessel mit Flamme |
+| `fussboden` | `src/assets/sims/waermekraftmaschine/fussbodenheizung.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichneter Boden mit Wärmelinien |
+| `heizkoerper` | `src/assets/sims/waermekraftmaschine/heizkoerper.webp` | 512 × 384 | Wärmepumpe; Heizen im Vergleich; Üben | gezeichneter Rippenheizkörper |
+| `fernwaerme` | `src/assets/sims/waermekraftmaschine/fernwaermerohre.webp` | 512 × 384 | Energiefluss (Heizkraftwerk); Üben | zwei gezeichnete Rohre |
+| `flusswerk` | `src/assets/sims/waermekraftmaschine/kraftwerk-am-fluss.webp` | 512 × 384 | Energiefluss (Kraftwerk am Fluss); Üben | gezeichnetes Werk an einer Wasserlinie |
+| `zuendkerze` | `src/assets/sims/waermekraftmaschine/zuendkerze.webp` | 512 × 384 | Viertaktmotor; Üben | gezeichnete Zündkerze |
+| `kompressor` | `src/assets/sims/waermekraftmaschine/kuehlschrank-kompressor.webp` | 512 × 384 | Kühlschrank; Üben | gezeichneter runder Verdichter mit zwei Rohren |
+| `rueckseite` | `src/assets/sims/waermekraftmaschine/kuehlschrank-rueckseite.webp` | 512 × 384 | Kühlschrank; Üben | gezeichnetes Gitter |
+| `klima` | `src/assets/sims/waermekraftmaschine/klimageraet.webp` | 512 × 384 | Wärmepumpe; Üben | gezeichnetes Wandgerät mit Luftströmung |
 ### Mikrocontroller mit Sensoren und Aktoren (mikrocontroller)
 
 Steckbrief: `docs/informatik/steckbriefe/mikrocontroller.md`. Ablage `src/assets/sims/mikrocontroller/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 70 Nr. 1–12); Titelbild Runde 70 Nr. 13, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 70.
@@ -6429,3 +6468,44 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 | `enge` | `src/assets/sims/synchronisation/engebruecke.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Fahrbahn mit zwei Autos; Prompt: A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+
+## Treibhauseffekt und Strahlungshaushalt (treibhauseffekt)
+
+Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treibhauseffekt/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 135 Nr. 1–12); Titelbild Runde 135 Nr. 13, bis dahin `thumb.svg`. Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `erde` | `src/assets/sims/treibhauseffekt/erde.webp` (aus `em-spektrum/erde.webp`) | wie dort | Strahlungsbilanz, Planeten, Üben | Kugel mit Kontinentlinien |
+| `sonne` | `src/assets/sims/treibhauseffekt/sonne.webp` (aus `em-spektrum/sonne.webp`) | wie dort | Strahlungsbilanz, Planeten, Üben | gezeichnete Sonne |
+| `mond` | `src/assets/sims/treibhauseffekt/mond.webp` (aus `em-spektrum/mond.webp`) | wie dort | Planeten, Üben | Kugel mit Kratern |
+| `eisberg` | `src/assets/sims/treibhauseffekt/eisberg.webp` (aus `waermeausdehnung/eisberg.webp`) | wie dort | Strahlungsbilanz, Rückkopplungen, Üben | gezeichneter Eisberg |
+| `meer` | `src/assets/sims/treibhauseffekt/meer.webp` (aus `kohlenstoffkreislauf/kreislauf-meer.webp`) | wie dort | Strahlungsbilanz (Albedo), Üben | Wasser mit Wellen |
+| `wald` | `src/assets/sims/treibhauseffekt/wald.webp` (aus `kohlenstoffkreislauf/kreislauf-pflanzen.webp`) | wie dort | Strahlungsbilanz (Albedo), Üben | Baumreihe |
+| `wolken` | `src/assets/sims/treibhauseffekt/wolkenhimmel.webp` (aus `kohlenstoffkreislauf/kreislauf-atmosphaere.webp`) | wie dort | Schicht, Gase, Rückkopplungen, Üben | zwei Wolken |
+| `fossil` | `src/assets/sims/treibhauseffekt/kohle-oel-gas.webp` (aus `kohlenstoffkreislauf/kreislauf-fossil.webp`) | wie dort | CO₂, Üben | Kohle, Öltropfen, Rohr |
+| `winter` | `src/assets/sims/treibhauseffekt/winterlandschaft.webp` (aus `waermetransport/winter.webp`) | wie dort | Schicht, Üben | kahle Bäume im Schnee |
+| `polarmeer` | `src/assets/sims/treibhauseffekt/polarmeer.webp` (aus `waermeausdehnung/polarmeer.webp`) | wie dort | Rückkopplungen, Üben | Meer mit Eisschollen |
+| `thermometer` | `src/assets/sims/treibhauseffekt/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | wie dort | Schicht, Planeten, Üben | gezeichnetes Thermometer |
+| `waermebild` | `src/assets/sims/treibhauseffekt/waermebild-person.webp` (aus `waermetransport/waermebild-person.webp`) | wie dort | Schicht, Üben | farbige Silhouette |
+| `kraftwerk` | `src/assets/sims/treibhauseffekt/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | wie dort | CO₂, Üben | Halle mit Schornstein |
+| `solarpanel` | `src/assets/sims/treibhauseffekt/solarpanel.webp` (aus `energieversorgung/solarpanel.webp`) | wie dort | Üben | schräges Modul |
+| `windrad` | `src/assets/sims/treibhauseffekt/windrad.webp` (aus `energieversorgung/windrad.webp`) | wie dort | Reserve | gezeichnetes Windrad |
+| `trockeneis` | `src/assets/sims/treibhauseffekt/trockeneis.webp` (aus `aggregatzustaende/trockeneis.webp`) | wie dort | Gase, Üben | Stücke mit Nebel |
+| `fenster` | `src/assets/sims/treibhauseffekt/fenster-beschlagen.webp` (aus `aggregatzustaende/fenster-beschlagen.webp`) | wie dort | Gewächshaus, Üben | Fenster mit Tropfen |
+| `raureif` | `src/assets/sims/treibhauseffekt/raureif.webp` (aus `aggregatzustaende/raureif.webp`) | wie dort | Üben | Zweig mit Reif |
+| `see` | `src/assets/sims/treibhauseffekt/see-sommer.webp` (aus `wasser/see-sommer.webp`) | wie dort | Üben | See mit Sonne |
+| `thermoskanne` | `src/assets/sims/treibhauseffekt/thermoskanne.webp` (aus `waermetransport/thermoskanne.webp`) | wie dort | Gewächshaus, Üben | gezeichnete Kanne |
+| `auto` | `src/assets/sims/treibhauseffekt/auto-innen.webp` (aus `luft/luft-auto-innen.webp`) | wie dort | Gewächshaus, Üben | Auto in der Sonne |
+| `topf` | `src/assets/sims/treibhauseffekt/glastopf.webp` (aus `waermetransport/glastopf.webp`) | wie dort | Gewächshaus, Üben | Topf mit Glasdeckel |
+| `gewaechshaus` | `src/assets/sims/treibhauseffekt/gewaechshaus.webp` | 1024 × 768 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| `venus` | `src/assets/sims/treibhauseffekt/venus.webp` | 768 × 768 | Planeten, Üben | Kugel mit Streifen |
+| `mars` | `src/assets/sims/treibhauseffekt/mars.webp` | 768 × 768 | Planeten, Üben | Kugel mit Streifen |
+| `wueste` | `src/assets/sims/treibhauseffekt/wueste.webp` | 1024 × 768 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| `gletscher` | `src/assets/sims/treibhauseffekt/gletscher.webp` | 1024 × 768 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| `schneefeld` | `src/assets/sims/treibhauseffekt/schneefeld.webp` | 1024 × 768 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| `kuh` | `src/assets/sims/treibhauseffekt/kuh.webp` | 768 × 576 | Gase (Methan), Üben | gezeichnete Kuh |
+| `reisfeld` | `src/assets/sims/treibhauseffekt/reisfeld.webp` | 1024 × 768 | Gase (Methan), Üben | Feld mit Halmen |
+| `messstation` | `src/assets/sims/treibhauseffekt/messstation.webp` | 1024 × 768 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| `wetterballon` | `src/assets/sims/treibhauseffekt/wetterballon.webp` | 576 × 768 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
