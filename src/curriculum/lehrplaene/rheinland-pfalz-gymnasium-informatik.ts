@@ -37,7 +37,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT3",
           title: L("Daten überall", "Data everywhere"),
           summary: L("Codierungen im Alltag (KFZ-Kennzeichen, Eiercode), Bit und Byte, Zahlen als Bitfolge, Daten und Information, Pixelbilder und RGB, Auflösung, schützenswerte Daten, einfache Verschlüsselung (Skytale, Caesar) und Brute-Force-Angriff, Schutz eigener Daten. Ansatz im Entwurf: 14 Stunden.", "Codes in daily life (number plates, egg codes), bit and byte, numbers as bit strings, data and information, pixel images and RGB, resolution, data worth protecting, simple encryption (scytale, Caesar) and brute-force attack, protecting own data. Approach in the draft: 14 hours."),
-          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen"],
+          simulations: ["binaerzahlen", "pixelgrafik", "caesar", "haeufigkeitsanalyse", "transposition", "datenmengen", "pruefziffern"],
         },
         {
           code: "LT4",
@@ -193,7 +193,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF3",
           title: L("Leistungsfach: Kommunikation in Rechnernetzen", "Advanced course: communication in computer networks"),
           summary: L("Strukturen von Kommunikationssystemen, Grundprobleme und Lösungsansätze, Schichtenarchitektur, Dienste und Protokolle des Internets, Sicherheitsziele, moderne Verschlüsselung und Signierung (auch RSA-Grundprinzip), Sicherheitsinfrastruktur.", "Structures of communication systems, basic problems and approaches, layered architecture, services and protocols of the internet, security goals, modern encryption and signing (including the basic principle of RSA), security infrastructure."),
-          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing", "schichtenmodell", "hashwert-signatur"],
+          simulations: ["asymmetrische-verschluesselung", "internet-weg", "routing", "schichtenmodell", "hashwert-signatur", "rsa"],
         },
         {
           code: "LF4",

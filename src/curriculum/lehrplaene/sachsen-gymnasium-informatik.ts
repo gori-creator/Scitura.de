@@ -130,6 +130,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "10.W",
           title: L("Wahlbereiche: 3D-Computergrafik, Zeitabhängige Medien, Robotik", "Elective areas: 3D computer graphics, time-based media, robotics"),
           summary: L("Räumliche Objekte und 3D-Druck, Audio und Video mit Kompression, Robotersysteme mit Sensoren und Aktoren.", "Spatial objects and 3D printing, audio and video with compression, robot systems with sensors and actuators."),
+          simulations: ["lauflaengencodierung"],
         },
       ],
     },
@@ -231,7 +232,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "LK8",
           title: L("Leistungskurs LB 8: Informationssicherheit (20 Ustd.)", "Advanced course LA 8: information security (20 lessons)"),
           summary: L("Symmetrische und asymmetrische Verfahren (DES, AES, RSA, ElGamal, XOR), Kryptoanalyse, Datensicherung.", "Symmetric and asymmetric methods (DES, AES, RSA, ElGamal, XOR), cryptanalysis, backup."),
-          simulations: ["haeufigkeitsanalyse"],
+          simulations: ["haeufigkeitsanalyse", "rsa", "diffie-hellman", "one-time-pad"],
         },
         {
           code: "LK9",

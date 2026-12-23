@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="2">
+    <rect x="28" y="34" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="54" y="34" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="80" y="34" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="106" y="34" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="28" y="60" width="26" height="26" fill="currentColor" fill-opacity="0.06"/>
+    <rect x="54" y="60" width="26" height="26" fill="currentColor" fill-opacity="0.06"/>
+    <rect x="80" y="60" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="106" y="60" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="28" y="86" width="26" height="26" fill="currentColor" fill-opacity="0.25"/>
+    <rect x="54" y="86" width="26" height="26" fill="currentColor" fill-opacity="0.25"/>
+    <rect x="80" y="86" width="26" height="26" fill="currentColor" fill-opacity="0.25"/>
+    <rect x="106" y="86" width="26" height="26" fill="currentColor" fill-opacity="0.06"/>
+    <rect x="28" y="112" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="54" y="112" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="80" y="112" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+    <rect x="106" y="112" width="26" height="26" fill="currentColor" fill-opacity="0.65"/>
+  </g>
+  <path d="M152 86H188M176 74L188 86L176 98" fill="none" stroke-width="5"/>
+  <rect x="208" y="36" width="80" height="22" rx="6" fill="currentColor" fill-opacity="0.65"/>
+  <rect x="208" y="62" width="40" height="22" rx="6" fill="currentColor" fill-opacity="0.06"/>
+  <rect x="252" y="62" width="40" height="22" rx="6" fill="currentColor" fill-opacity="0.65"/>
+  <rect x="208" y="88" width="58" height="22" rx="6" fill="currentColor" fill-opacity="0.25"/>
+  <rect x="270" y="88" width="22" height="22" rx="6" fill="currentColor" fill-opacity="0.06"/>
+  <rect x="208" y="114" width="80" height="22" rx="6" fill="currentColor" fill-opacity="0.65"/>
+</svg>

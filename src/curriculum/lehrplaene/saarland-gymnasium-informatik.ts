@@ -29,7 +29,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.1.1",
               title: L("Grundbegriffe und Alltagsbezug", "Basic concepts and everyday use"),
               summary: L("Codierungen im Alltag (z. B. QR-Code, EAN), Codieren und Decodieren, gleiche Information in verschiedenen Codierungen.", "Codings in everyday life (for example QR code, EAN), encoding and decoding, the same information in different codings."),
-              simulations: ["zeichencodierung"],
+              simulations: ["zeichencodierung", "pruefziffern"],
             },
             {
               code: "7.1.2",
@@ -135,6 +135,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.1.4",
               title: L("Datenintegrität: fehlererkennende Codierungen", "Data integrity: error-detecting codes"),
               summary: L("Paritätsbit, Prüfsummen und Prüfziffern (z. B. IBAN, EAN, ISBN) und ihre Grenzen.", "Parity bit, checksums and check digits (for example IBAN, EAN, ISBN) and their limits."),
+              simulations: ["pruefziffern", "paritaet-hamming"],
             },
             {
               code: "8.1.5",
@@ -332,7 +333,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "E4",
           title: L("Klassische kryptographische Verfahren (5 Std.)", "Classical cryptographic methods (5 h)"),
           summary: L("Grundbegriffe der Chiffrierung, historische Transpositions- und Substitutionsverfahren, Kerckhoffs, One-Time-Pad und Angriffsarten.", "Basic concepts of encryption, historical transposition and substitution ciphers, Kerckhoffs, one-time pad and types of attack."),
-          simulations: ["transposition", "caesar"],
+          simulations: ["caesar", "one-time-pad", "transposition"],
         },
         {
           code: "E5",
@@ -381,7 +382,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
           code: "H6",
           title: L("Kryptologie im 2. Halbjahr (LK 15 %)", "Cryptology in the second half-year (advanced course 15 %)"),
           summary: L("Klassische Verfahren, Diffie-Hellman mit Man-in-the-middle, RSA mit euklidischem Algorithmus, digitale Signatur und hybride Verfahren.", "Classical ciphers, Diffie-Hellman with man-in-the-middle, RSA with the Euclidean algorithm, digital signature and hybrid methods."),
-          simulations: ["hashwert-signatur"],
+          simulations: ["hashwert-signatur", "rsa", "diffie-hellman"],
         },
       ],
     },
@@ -393,7 +394,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
         {
           code: "H7",
           title: L("Kryptologie (GK 20 %, im LK in Halbjahr 2)", "Cryptology (GK 20 %, advanced course in half-year 2)"),
-          simulations: ["vigenere"],
+          simulations: ["vigenere", "diffie-hellman", "rsa"],
           summary: L("Skytale, Cäsar, Vigenère und Angriffe, Diffie-Hellman und RSA am kleinen Beispiel (GK ohne Berechnung des privaten Schlüssels).", "Scytale, Caesar, Vigenère and attacks, Diffie-Hellman and RSA with small numbers (GK without computing the private key)."),
         },
         {
