@@ -1,5 +1,69 @@
 # Bilder-Wunschliste
 
+## Runde 66 · Informatik: Bilder für `tabellenkalkulation` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–65 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r66-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Tabellen, Formeln und Diagramme zeichnet die Simulation selbst, weil jede Zahl stimmen muss; die Fotos zeigen, woher die Zahlen kommen. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/tabellenkalkulation.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `brezel.webp` | 384 × 384 | transparent | tabellenkalkulation | hoch | offen |
+| 2 | `sandgrube.webp` | 384 × 384 | transparent | tabellenkalkulation | hoch | offen |
+| 3 | `massband.webp` | 384 × 384 | transparent | tabellenkalkulation | hoch | offen |
+| 4 | `wetterstation.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+| 5 | `preisschild.webp` | 384 × 384 | transparent | tabellenkalkulation | hoch | offen |
+| 6 | `zaehlrahmen.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+| 7 | `karopapier.webp` | 384 × 384 | transparent | tabellenkalkulation | hoch | offen |
+| 8 | `rotstift.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+| 9 | `regenschirm.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+| 10 | `messbecher.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+| 11 | `einkaufswagen.webp` | 384 × 384 | transparent | tabellenkalkulation | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Tabelle; Üben | 220 × 150 / 160 × 100 | gezeichnete Brezel | Erste Ware im Pausenkiosk. |
+| 2 | Tabelle; Üben | 220 × 150 / 160 × 100 | gezeichnete Sandgrube | Woher die Sprungweiten kommen. |
+| 3 | Tabelle; Üben | 220 × 150 / 160 × 100 | gezeichnetes Maßband | Messwerte werden in die Tabelle eingetragen. |
+| 4 | Tabelle; Üben | 220 × 150 / 160 × 100 | gezeichnete Wetterstation | Messgeräte liefern lange Tabellen. |
+| 5 | Kopieren; Datenfluss; Üben | 230 × 180 / 330 × 90 | gezeichnetes Preisschild | Rabatt: derselbe Faktor für alle Preise. |
+| 6 | Kopieren; Üben | 230 × 180 / 330 × 90 | gezeichneter Zählrahmen | Einmaleins ohne Computer. |
+| 7 | Selbst schreiben; Üben | 230 × 160 / – | gezeichnetes Karopapier | So rechnete man Tabellen vor dem Computer. |
+| 8 | WENN; Üben | 230 × 160 / – | gezeichneter Rotstift | Punkte in einem Test. |
+| 9 | WENN; Üben | 230 × 160 / – | gezeichneter Regenschirm | Entscheidung nach einem Messwert. |
+| 10 | Datenfluss; Üben | 230 × 160 / – | gezeichneter Messbecher | Messen und Runden. |
+| 11 | Datenfluss; Üben | 230 × 160 / – | gezeichneter Einkaufswagen | Aus Einzelbeträgen wird eine Summe. |
+
+### Prompts
+
+1. > One fresh soft pretzel with coarse salt, seen from slightly above
+2. > An empty long jump sand pit on a school sports ground with a take-off board and raked sand, no people
+3. > A long reel measuring tape as used in athletics, yellow case, tape pulled out a little, markings blurred and unreadable
+4. > A small garden weather station on a pole with wind cups, wind vane and white louvred housing, green meadow blurred behind
+5. > A blank cardboard price tag on a string attached to a folded blue pair of jeans, nothing written on the tag
+6. > A wooden abacus with rows of coloured beads, seen from the front
+7. > A blank sheet of squared paper with an empty hand-ruled table and a pencil lying on it, no writing or digits
+8. > A red pen lying on a stack of blank lined school paper, seen slightly from above, no writing
+9. > An open blue umbrella standing on wet paving stones, raindrops on the fabric, no people
+10. > A glass measuring jug half filled with water, plain lines without digits
+11. > A small metal shopping trolley with a few plain groceries without labels, light supermarket floor
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `tabellenkalkulation` | a school desk with an open laptop showing an empty dark screen, next to it a squared sheet of paper with an empty hand-ruled table, a pencil, a few coins and an apple, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 134 · Informatik: Bilder für `quantenbit` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r134-<lauf>`.

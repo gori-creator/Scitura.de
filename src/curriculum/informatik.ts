@@ -1001,7 +1001,21 @@ export const informatik: Subject = {
       topics: [
         topic('tabellenkalkulation', L('Tabellenkalkulation', 'Spreadsheets'), [
           // Nr. 51 in docs/INFORMATIK-PLAN.md
-          planned('tabellenkalkulation', L('Tabellenkalkulation: Formeln und Zellbezüge', 'Spreadsheets: formulas and cell references'), [7, 9]),
+          {
+            id: 'tabellenkalkulation',
+            status: 'ready',
+            slug: L('tabellenkalkulation-formeln-zellbezuege', 'spreadsheets-formulas-cell-references'),
+            title: L('Tabellenkalkulation: Formeln und Zellbezüge', 'Spreadsheets: formulas and cell references'),
+            summary: L(
+              'Ändere Zellen und sieh zu, wie Formeln neu rechnen. Kopiere Formeln mit und ohne $, schreibe eigene Formeln, entscheide mit WENN und verfolge die Daten im Datenflussdiagramm. Wähle ein passendes Diagramm und übe mit Aufgaben auf zwei Niveaus.',
+              'Change cells and watch formulas recalculate. Copy formulas with and without $, write your own formulas, decide with IF and follow the data in a data flow diagram. Choose a fitting chart and practise with tasks on two levels.',
+            ),
+            grades: [7, 9],
+            keywords: L(
+              ['Tabellenkalkulation', 'Tabelle', 'Zelle', 'Formel', 'Zellbezug', 'relativer Bezug', 'absoluter Bezug', 'SUMME', 'MITTELWERT', 'WENN', 'Datenflussdiagramm', 'Diagramm', 'Säulendiagramm', 'Kreisdiagramm', 'Liniendiagramm'],
+              ['spreadsheet', 'table', 'cell', 'formula', 'cell reference', 'relative reference', 'absolute reference', 'SUM', 'AVERAGE', 'IF', 'data flow diagram', 'chart', 'column chart', 'pie chart', 'line chart'],
+            ),
+          },
         ]),
         topic('datenbank-grundlagen', L('Datenbank-Grundlagen', 'Database basics'), [
           // Nr. 52 in docs/INFORMATIK-PLAN.md

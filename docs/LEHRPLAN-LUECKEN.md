@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **117 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **110 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -306,34 +306,29 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-## Informatik (31)
+## Informatik (24)
 
-### Baden-Württemberg · Gymnasium (1)
+### Baden-Württemberg · Gymnasium (0)
 
-| Stufe | Nr. | Lernbereich | Kurz |
-| --- | --- | --- | --- |
-| 9 | 9.P2 | IMP Physik: Computergestützte Physik | Physikalische Abhängigkeiten und zeitliche Abläufe (Abkühlen, Ausfließen) mit Tabellenkalkulation oder visueller Programmierung iterativ modellieren und mit Messwerten vergleichen. |
+Alle Lernbereiche haben eine Simulation.
 
-### Bayern · Gymnasium (2)
+### Bayern · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 9 | Inf9 1 | Funktionen und Datenflüsse, Tabellenkalkulationsprogramm (ca. 14 Std.) | Prozesse als Funktionen und Datenflussdiagramme modellieren, Verkettung von Funktionen, Umsetzung in einer Tabellenkalkulation (Formeln, relative und absolute Zellbezüge). |
 | 13 | Inf13 5 | Internet der Dinge (nur erhöht) (ca. 15 Std.) | IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken. |
 
-### Berlin · Gymnasium (3)
+### Berlin · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
 
-### Brandenburg · Gymnasium (3)
+### Brandenburg · Gymnasium (2)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7–10 | 3.1 | Standardsoftware | Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf. |
 | 7–10 | 3.6 | Geschichte der Informatik (Wahlthemenfeld) | Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern. |
 | 7–10 | 3.9 | Physical Computing (Wahlthemenfeld) | Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik. |
 
@@ -362,13 +357,12 @@ Alle Lernbereiche haben eine Simulation.
 | 7–10 | T1.3 | Hardware und Rechnerarchitektur › Umweltbilanz analoger und digitaler Medien | Umweltwirkungen von Herstellung, Nutzung und Entsorgung, z. B. Papier im Vergleich zum Computer. |
 | 13 | Q3.1 | Q3 Formale Sprachen und Grammatiken | Reguläre und kontextfreie Grammatiken, Ableitung und Ableitungsbaum, Syntaxdiagramm, Sprache L(G); erhöhtes Niveau: Chomsky-Hierarchie. |
 
-### Mecklenburg-Vorpommern · Gymnasium (5)
+### Mecklenburg-Vorpommern · Gymnasium (4)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | 5.3 | Präsentationen mit Bildern gestalten (ca. 12 Std.) | Bildrecherche mit Urheberrecht, Folien klar gestalten; vorwiegend Medienkompetenz. |
 | 6 | 6.3 | Texte strukturieren und gestalten (ca. 12 Std.) | Texte überarbeiten, formatieren, Formatvorlagen; vorwiegend Anwendungskompetenz. |
-| 7 | 7.3 | Daten erfassen und darstellen (ca. 12 Std.) | Tabellenkalkulation: Zellen und Adressen, Datentypen, Diagramme, Referenzprinzip, Formeln mit relativen Zellbezügen. |
 | 8 | 8.3 | Suchmaschinen verstehen (ca. 8 Std.) | Suchmaschine als Datenbanksystem mit Suchroboter, Indexer und Ranking-Algorithmus, Einflussfaktoren auf Suchergebnisse, Bewertung von Quellen. |
 | 9 | 9.2 | Publikationen und Präsentationen gestalten (ca. 10 Std.) | Formatvorlagen, Verzeichnisse, Quellen, Trennung von Inhalt und Design; vorwiegend Anwendungskompetenz. |
 
@@ -388,12 +382,11 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 9/10 | ISN.1 | Informatiksysteme und Netze › Internet der Dinge | Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren. |
 
-### Saarland · Gymnasium (2)
+### Saarland · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | 7.1.4 | Information und Daten: Grundlagen der Codierung (ca. 25 %) › Datenschutz und Datensicherheit | Konflikte mit Urheber- und Persönlichkeitsrecht durch Vervielfältigung, leichte Manipulierbarkeit digitaler Werke (z. B. Deep Fakes). |
-| 8 | 8.3.1 | Information und Daten: Daten darstellen und verarbeiten (Tabellenkalkulation) (ca. 20 %) › Grundlagen der Tabellenkalkulation, Daten darstellen und verarbeiten | Mappe, Arbeitsblatt, Zelle; Attributname und -wert, Datensatz, Datentypen; Sortieren und Filtern; Formeln, relative und absolute Adressierung, EVA-Prinzip; Diagramme. |
 
 ### Sachsen · Gymnasium (1)
 
@@ -409,10 +402,9 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Thüringen · Gymnasium (2)
+### Thüringen · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
-| 7/8 | W7.3.1 | Wahlpflichtthema Datenmodellierung (7/8) | Daten zu Datensätzen einer Datenbasis zusammenfassen, Datenmodell verstehen, Serienbrief aus Text und Datensätzen, Operationen auf Daten, Datenbasis entwickeln, bewerten und umstrukturieren. |
 | 9/10 | W2.5.3 | Wahlpflichtthema Informatik, Mensch und Gesellschaft | Einfluss von Informatiksystemen auf Alltag und Arbeitswelt, verantwortungsvoller Umgang, historische Entwicklung von Informations- und Kommunikationstechnologie, bedeutende Persönlichkeiten, Chancen und Risiken der Automatisierung. |
 

@@ -178,6 +178,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "8.3.1",
               title: L("Grundlagen der Tabellenkalkulation, Daten darstellen und verarbeiten", "Spreadsheet basics, representing and processing data"),
               summary: L("Mappe, Arbeitsblatt, Zelle; Attributname und -wert, Datensatz, Datentypen; Sortieren und Filtern; Formeln, relative und absolute Adressierung, EVA-Prinzip; Diagramme.", "Workbook, sheet, cell; attribute name and value, record, data types; sorting and filtering; formulas, relative and absolute addressing, IPO principle; charts."),
+              simulations: ["tabellenkalkulation"],
             },
           ],
         },

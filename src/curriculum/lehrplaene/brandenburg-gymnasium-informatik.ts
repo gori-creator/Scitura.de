@@ -25,6 +25,7 @@ export const brandenburgGymnasiumInformatik: StateCurriculum = {
           code: "3.1",
           title: L("Standardsoftware", "Standard software"),
           summary: L("Textverarbeitung, mindestens eine weitere Anwendung (Präsentation, Tabellenkalkulation oder Grafik), Browser und Hilfesysteme als Grundlage für Schule und Beruf.", "Word processing, at least one more application (presentation, spreadsheet or graphics), browser and help systems as a basis for school and work."),
+          simulations: ["tabellenkalkulation"],
         },
         {
           code: "3.2",
