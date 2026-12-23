@@ -463,7 +463,7 @@ describe('Beispiele und Links', () => {
   it('unsinnige Werte aus Links werden abgefangen', () => {
     for (const bad of ['-3', 'abc', '99999', '', '1.5']) expect(intOf(bad, 0, 20)).toBeGreaterThanOrEqual(0);
     expect(intOf('500', 0, 20)).toBe(20);
-    expect(procsFrom({ n: 99, ...rowValues(DEFAULT_ROWS), ...{ n: 99 } })).toHaveLength(6);
+    expect(procsFrom({ ...rowValues(DEFAULT_ROWS), n: 99 })).toHaveLength(6);
     expect(procsFrom({ ...rowValues(DEFAULT_ROWS), n: -4 })).toHaveLength(2);
     for (const def of sim.params) if (def.type === 'number') for (const v of [-1e9, 1e9, Number.NaN]) expect(Number.isFinite(Number(sanitize(def, v)))).toBe(true);
   });
