@@ -66,6 +66,69 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraft
 |---|---|---|---|
 | 14 | `waermekraftmaschine` | a single engine cylinder with a piston and crankshaft, a warm raspberry block above it and a cool blue block below, one green arrow leaving to the side | offen |
 
+## Runde 135 · Physik: Bilder für `treibhauseffekt` · offen (23.12.2026)
+
+**Auftrag:** wie die Physik-Runden davor, Zweig `bilder/r135-<lauf>`.
+
+Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/treibhauseffekt/<datei>`, Größe wie in der Tabelle. **An jeden Prompt anhängen:** bei „transparent“ „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“; bei „deckend“ „photorealistic, natural light, full-bleed landscape, main motif in the centre, no people, no text, no numbers, no logos“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gewaechshaus.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 2 | `venus.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 3 | `mars.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 4 | `wueste.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 5 | `gletscher.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 6 | `schneefeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 7 | `kuh.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 8 | `reisfeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 9 | `messstation.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 10 | `wetterballon.webp` | 576 × 768 | transparent | treibhauseffekt | mittel | offen |
+| 11 | `satellit.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 12 | `sprudelflasche.webp` | 512 × 768 | transparent | treibhauseffekt | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| 2 | Planeten, Üben | Kugel mit Streifen |
+| 3 | Planeten, Üben | Kugel mit Streifen |
+| 4 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| 5 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| 6 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| 7 | Gase (Methan), Üben | gezeichnete Kuh |
+| 8 | Gase (Methan), Üben | Feld mit Halmen |
+| 9 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| 10 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| 11 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| 12 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+### Prompts
+
+1. > A small glass greenhouse with a sloped glass roof and one open roof window, rows of green plants inside, standing on a lawn in soft sunlight, seen from the front at a slight angle
+2. > The planet Venus as a full globe covered in pale yellow-cream cloud bands, seen from space
+3. > The planet Mars as a full globe with reddish-brown surface features and a small white polar cap, seen from space
+4. > A wide sandy desert with gentle dunes under a clear blue sky at midday
+5. > A mountain glacier with a blue-white ice tongue flowing down between grey rocky slopes under a partly cloudy sky
+6. > A bright field of fresh untouched snow with snowy mountains behind it in full sunlight
+7. > A brown and white cow standing, full body seen from the side
+8. > Flooded rice paddies with rows of young green rice plants, seen at a slight angle, hills in the background
+9. > A small remote atmospheric measurement station with a slender mast and air inlet tubes on a barren volcanic mountain slope, clear sky
+10. > A large white weather balloon with a small instrument box hanging on a thin line below it
+11. > A generic Earth observation satellite with two blue solar panel wings and a few instruments, no flags
+12. > A clear glass bottle of sparkling water with many rising bubbles, without any label
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
+
 ## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.

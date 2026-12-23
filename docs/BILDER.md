@@ -6385,3 +6385,44 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 | `enge` | `src/assets/sims/synchronisation/engebruecke.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Fahrbahn mit zwei Autos; Prompt: A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+
+## Treibhauseffekt und Strahlungshaushalt (treibhauseffekt)
+
+Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treibhauseffekt/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 135 Nr. 1–12); Titelbild Runde 135 Nr. 13, bis dahin `thumb.svg`. Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `erde` | `src/assets/sims/treibhauseffekt/erde.webp` (aus `em-spektrum/erde.webp`) | wie dort | Strahlungsbilanz, Planeten, Üben | Kugel mit Kontinentlinien |
+| `sonne` | `src/assets/sims/treibhauseffekt/sonne.webp` (aus `em-spektrum/sonne.webp`) | wie dort | Strahlungsbilanz, Planeten, Üben | gezeichnete Sonne |
+| `mond` | `src/assets/sims/treibhauseffekt/mond.webp` (aus `em-spektrum/mond.webp`) | wie dort | Planeten, Üben | Kugel mit Kratern |
+| `eisberg` | `src/assets/sims/treibhauseffekt/eisberg.webp` (aus `waermeausdehnung/eisberg.webp`) | wie dort | Strahlungsbilanz, Rückkopplungen, Üben | gezeichneter Eisberg |
+| `meer` | `src/assets/sims/treibhauseffekt/meer.webp` (aus `kohlenstoffkreislauf/kreislauf-meer.webp`) | wie dort | Strahlungsbilanz (Albedo), Üben | Wasser mit Wellen |
+| `wald` | `src/assets/sims/treibhauseffekt/wald.webp` (aus `kohlenstoffkreislauf/kreislauf-pflanzen.webp`) | wie dort | Strahlungsbilanz (Albedo), Üben | Baumreihe |
+| `wolken` | `src/assets/sims/treibhauseffekt/wolkenhimmel.webp` (aus `kohlenstoffkreislauf/kreislauf-atmosphaere.webp`) | wie dort | Schicht, Gase, Rückkopplungen, Üben | zwei Wolken |
+| `fossil` | `src/assets/sims/treibhauseffekt/kohle-oel-gas.webp` (aus `kohlenstoffkreislauf/kreislauf-fossil.webp`) | wie dort | CO₂, Üben | Kohle, Öltropfen, Rohr |
+| `winter` | `src/assets/sims/treibhauseffekt/winterlandschaft.webp` (aus `waermetransport/winter.webp`) | wie dort | Schicht, Üben | kahle Bäume im Schnee |
+| `polarmeer` | `src/assets/sims/treibhauseffekt/polarmeer.webp` (aus `waermeausdehnung/polarmeer.webp`) | wie dort | Rückkopplungen, Üben | Meer mit Eisschollen |
+| `thermometer` | `src/assets/sims/treibhauseffekt/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | wie dort | Schicht, Planeten, Üben | gezeichnetes Thermometer |
+| `waermebild` | `src/assets/sims/treibhauseffekt/waermebild-person.webp` (aus `waermetransport/waermebild-person.webp`) | wie dort | Schicht, Üben | farbige Silhouette |
+| `kraftwerk` | `src/assets/sims/treibhauseffekt/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | wie dort | CO₂, Üben | Halle mit Schornstein |
+| `solarpanel` | `src/assets/sims/treibhauseffekt/solarpanel.webp` (aus `energieversorgung/solarpanel.webp`) | wie dort | Üben | schräges Modul |
+| `windrad` | `src/assets/sims/treibhauseffekt/windrad.webp` (aus `energieversorgung/windrad.webp`) | wie dort | Reserve | gezeichnetes Windrad |
+| `trockeneis` | `src/assets/sims/treibhauseffekt/trockeneis.webp` (aus `aggregatzustaende/trockeneis.webp`) | wie dort | Gase, Üben | Stücke mit Nebel |
+| `fenster` | `src/assets/sims/treibhauseffekt/fenster-beschlagen.webp` (aus `aggregatzustaende/fenster-beschlagen.webp`) | wie dort | Gewächshaus, Üben | Fenster mit Tropfen |
+| `raureif` | `src/assets/sims/treibhauseffekt/raureif.webp` (aus `aggregatzustaende/raureif.webp`) | wie dort | Üben | Zweig mit Reif |
+| `see` | `src/assets/sims/treibhauseffekt/see-sommer.webp` (aus `wasser/see-sommer.webp`) | wie dort | Üben | See mit Sonne |
+| `thermoskanne` | `src/assets/sims/treibhauseffekt/thermoskanne.webp` (aus `waermetransport/thermoskanne.webp`) | wie dort | Gewächshaus, Üben | gezeichnete Kanne |
+| `auto` | `src/assets/sims/treibhauseffekt/auto-innen.webp` (aus `luft/luft-auto-innen.webp`) | wie dort | Gewächshaus, Üben | Auto in der Sonne |
+| `topf` | `src/assets/sims/treibhauseffekt/glastopf.webp` (aus `waermetransport/glastopf.webp`) | wie dort | Gewächshaus, Üben | Topf mit Glasdeckel |
+| `gewaechshaus` | `src/assets/sims/treibhauseffekt/gewaechshaus.webp` | 1024 × 768 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| `venus` | `src/assets/sims/treibhauseffekt/venus.webp` | 768 × 768 | Planeten, Üben | Kugel mit Streifen |
+| `mars` | `src/assets/sims/treibhauseffekt/mars.webp` | 768 × 768 | Planeten, Üben | Kugel mit Streifen |
+| `wueste` | `src/assets/sims/treibhauseffekt/wueste.webp` | 1024 × 768 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| `gletscher` | `src/assets/sims/treibhauseffekt/gletscher.webp` | 1024 × 768 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| `schneefeld` | `src/assets/sims/treibhauseffekt/schneefeld.webp` | 1024 × 768 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| `kuh` | `src/assets/sims/treibhauseffekt/kuh.webp` | 768 × 576 | Gase (Methan), Üben | gezeichnete Kuh |
+| `reisfeld` | `src/assets/sims/treibhauseffekt/reisfeld.webp` | 1024 × 768 | Gase (Methan), Üben | Feld mit Halmen |
+| `messstation` | `src/assets/sims/treibhauseffekt/messstation.webp` | 1024 × 768 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| `wetterballon` | `src/assets/sims/treibhauseffekt/wetterballon.webp` | 576 × 768 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
