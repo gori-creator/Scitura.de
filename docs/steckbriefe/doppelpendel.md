@@ -20,7 +20,8 @@ Klassenstufen: 11–14 · Niveau: LK / Wahlthema, Studienbeginn
 ## Modelle
 - Punktmassen an masselosen starren Stangen, ebene Bewegung, g = 9,81 m/s².
 - Bewegungsgleichungen aus der Lagrange-Funktion; Reibung als Kraft −γ·m·v auf jede Masse (ergibt −γ·ω in den Winkelbeschleunigungen).
-- Runge-Kutta 4. Ordnung mit fester Schrittweite (0,002 s; Karte 0,01 s).
+- Runge-Kutta 4. Ordnung mit fester Schrittweite (0,002 s; Karte 0,01 s). Bei sehr ungleichen Massen oder Längen und schneller Bewegung wird ein Schritt nach fester Regel unterteilt (sonst Energiefehler bis über 50 %).
+- Die Näherung für kleine Winkel wird mit der vollen Rechnung verglichen; schon bei wenigen Grad läuft die schnelle Eigenschwingung sichtbar davon.
 - Kleine Winkel: linearisierte Gleichungen, Eigenwerte als Nullstellen eines quadratischen Polynoms in ω².
 - Lyapunov-Exponent: Ausgleichsgerade an ln d(t) im Wachstumsbereich (Messwert dieses Laufs, kein Naturwert).
 - Logistische Abbildung x → r·x·(1 − x), Exponent als Mittel von ln|r(1 − 2x)|.
