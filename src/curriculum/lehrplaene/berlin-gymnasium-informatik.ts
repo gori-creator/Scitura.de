@@ -31,7 +31,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.2",
           title: L("Informatiksysteme", "Computer systems"),
           summary: L("Aufbau und Eigenschaften von Informatiksystemen, Hard- und Software bedienen, strukturierte Dateispeicherung, Datensicherheit, EVA-Prinzip, Netzwerkkommunikation; optional ein Physical-Computing-Projekt.", "Structure and properties of computer systems, operating hardware and software, structured file storage, data security, the IPO principle, network communication; optionally a physical computing project."),
-          simulations: ["internet-weg", "dateisystem", "computer-aufbau"],
+          simulations: ["internet-weg", "dateisystem", "computer-aufbau", "mikrocontroller"],
         },
         {
           code: "3.3",
@@ -72,6 +72,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.9",
           title: L("Physical Computing (Wahlthemenfeld)", "Physical computing (elective topic field)"),
           summary: L("Eingebettete Systeme, Sensoren und Aktoren, Mikrocontroller als Informatiksystem, einfache elektronische Schaltungen, Robotik.", "Embedded systems, sensors and actuators, microcontrollers as computer systems, simple electronic circuits, robotics."),
+          simulations: ["mikrocontroller"],
         },
         {
           code: "3.10",

@@ -805,7 +805,21 @@ export const informatik: Subject = {
         ]),
         topic('physical-computing', L('Physical Computing', 'Physical computing'), [
           // Nr. 55 in docs/INFORMATIK-PLAN.md
-          planned('mikrocontroller', L('Mikrocontroller mit Sensoren und Aktoren', 'Microcontrollers with sensors and actuators'), [7, 13]),
+          {
+            id: 'mikrocontroller',
+            status: 'ready',
+            slug: L('mikrocontroller-sensoren-aktoren', 'microcontrollers-sensors-actuators'),
+            title: L('Mikrocontroller mit Sensoren und Aktoren', 'Microcontrollers with sensors and actuators'),
+            summary: L(
+              'Programmiere ein virtuelles Board mit LED-Feld, Tastern, Sensoren und Lüfter. Dimme eine LED mit Pulsen, nimm Messreihen auf, vergleiche Steuern und Regeln und entdecke, was vernetzte Dinge verraten. Mit Aufgaben auf zwei Niveaus.',
+              'Program a virtual board with an LED field, buttons, sensors and a fan. Dim an LED with pulses, take series of readings, compare open and closed loops and discover what connected things give away. With tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['Mikrocontroller', 'Physical Computing', 'Sensor', 'Aktor', 'LED', 'Taster', 'Motor', 'Schwellwert', 'Regelkreis', 'Steuern', 'Regeln', 'PWM', 'Analog-Digital-Wandler', 'Messreihe', 'Internet der Dinge', 'IoT', 'Blöcke', 'Python'],
+              ['microcontroller', 'physical computing', 'sensor', 'actuator', 'LED', 'button', 'motor', 'threshold', 'closed loop', 'open loop', 'feedback', 'PWM', 'analogue-to-digital converter', 'data logging', 'Internet of Things', 'IoT', 'blocks', 'Python'],
+            ),
+          },
         ]),
         topic('logikgatter', L('Logikgatter und Schaltnetze', 'Logic gates and switching circuits'), [
           // Nr. 5 in docs/INFORMATIK-PLAN.md
@@ -1589,7 +1603,21 @@ export const informatik: Subject = {
         ]),
         topic('modellierung-3d', L('3D-Modellierung', '3D modelling'), [
           // Nr. 80 in docs/INFORMATIK-PLAN.md
-          planned('3d-modellierung', L('3D-Modellierung aus Grundkörpern', '3D modelling from basic solids'), [7, 10]),
+          {
+            id: '3d-modellierung',
+            status: 'ready',
+            slug: L('3d-modellierung', '3d-modelling'),
+            title: L('3D-Modellierung aus Grundkörpern', '3D modelling from basic solids'),
+            summary: L(
+              'Baue Modelle aus Quader, Zylinder und Kugel: hinzufügen, abziehen, schneiden. Sieh dir das Netz aus Dreiecken an und zerlege das Modell in Schichten für den 3D-Druck. Mit Aufgaben auf zwei Niveaus.',
+              'Build models from box, cylinder and sphere: add, subtract, intersect. Look at the mesh of triangles and cut the model into layers for 3D printing. With tasks on two levels.',
+            ),
+            grades: [7, 12],
+            keywords: L(
+              ['3D-Modell', '3D-Druck', 'CAD', 'Grundkörper', 'Quader', 'Zylinder', 'Kugel', 'Vereinigung', 'Differenz', 'Schnitt', 'Dreiecksnetz', 'STL', 'Schichten', 'Stützen', 'Koordinaten', 'Volumen'],
+              ['3D model', '3D printing', 'CAD', 'basic solids', 'box', 'cylinder', 'sphere', 'union', 'difference', 'intersection', 'triangle mesh', 'STL', 'layers', 'supports', 'coordinates', 'volume'],
+            ),
+          },
         ]),
         topic('nachhaltigkeit', L('Nachhaltigkeit', 'Sustainability'), [
           // Nr. 81 in docs/INFORMATIK-PLAN.md

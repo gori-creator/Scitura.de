@@ -61,6 +61,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W1",
           title: L("Hardwareprogrammierung / Mikrocontroller (Wahlpflicht)", "Hardware programming / microcontrollers (elective)"),
           summary: L("Aufbau von Mikroprozessorboards, analoges und digitales Ein-/Ausgeben, Sensoren und Aktoren steuern; einfache bis komplexere Hardwareprojekte mit blockbasierter oder textueller Programmierung.", "Structure of microprocessor boards, analogue and digital input/output, controlling sensors and actuators; simple to more complex hardware projects with block-based or text-based programming."),
+          simulations: ["mikrocontroller"],
         },
         {
           code: "W2",
@@ -78,17 +79,19 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "W4",
           title: L("3D-Modellierung (Wahlpflicht)", "3D modelling (elective)"),
           summary: L("Maßstab und Perspektive in 2D und 3D, einfache Formen erzeugen, kombinieren und manipulieren; Pixel und Polygon als Darstellungsmittel.", "Scale and perspective in 2D and 3D, creating, combining and manipulating simple shapes; pixels and polygons as means of representation."),
-          simulations: ["vektorgrafik"],
+          simulations: ["vektorgrafik", "3d-modellierung"],
         },
         {
           code: "W5",
           title: L("Digitale Fertigung (Wahlpflicht)", "Digital fabrication (elective)"),
           summary: L("Digitale Modelle erstellen und in Dateiformate überführen; optional 3D-Druck mit Slicing, Plotten und Lasern.", "Creating digital models and converting them to file formats; optionally 3D printing with slicing, plotting and laser cutting."),
+          simulations: ["3d-modellierung"],
         },
         {
           code: "W6",
           title: L("Robotik (Wahlpflicht)", "Robotics (elective)"),
           summary: L("Roboter im Alltag, Sensoren und Aktoren, eigenen Roboter aufbauen und programmieren, Programme testen und optimieren; Möglichkeiten und Grenzen von Robotern.", "Robots in everyday life, sensors and actuators, building and programming your own robot, testing and optimising programs; possibilities and limits of robots."),
+          simulations: ["mikrocontroller"],
         },
         {
           code: "W7",

@@ -25,7 +25,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LT1",
           title: L("Von der Idee zum Code(n)", "From idea to code"),
           summary: L("Handlungsabläufe aus dem Alltag Schritt für Schritt ausführen, in Einzelschritte zerlegen und formal darstellen (Pseudocode, Flussdiagramm), einfache Programme mit Wiederholungen, Fallunterscheidungen und Variablen in einer blockbasierten Umgebung, auch mit Mikrocontroller und Sensor; EVA-Prinzip an Informatiksystemen. Ansatz im Entwurf: 20 Stunden.", "Carrying out everyday procedures step by step, splitting them into single steps and representing them formally (pseudocode, flow chart), simple programs with loops, branches and variables in a block-based environment, also with microcontroller and sensor; IPO principle in computer systems. Approach in the draft: 20 hours."),
-          simulations: ["roboter-programmieren", "struktogramm", "computer-aufbau"],
+          simulations: ["roboter-programmieren", "struktogramm", "computer-aufbau", "mikrocontroller"],
         },
         {
           code: "LT2",
@@ -94,6 +94,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
               code: "ISN.1",
               title: L("Internet der Dinge", "Internet of Things"),
               summary: L("Kleine Informatiksysteme (z. B. mit Calliope) entwerfen und programmieren, die Messwerte erfassen, verarbeiten und ins Internet senden; Sensoren und Aktoren.", "Designing and programming small computer systems (for example with Calliope) that record, process and send measurements to the internet; sensors and actuators."),
+              simulations: ["mikrocontroller"],
             },
             {
               code: "ISN.2",

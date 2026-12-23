@@ -285,6 +285,8 @@ export class BlockEditor {
   }
 
   private compactPaletteHeight(g: CanvasRenderingContext2D, w: number): number {
+    // Gruppen dürfen wechseln: Der gewählte Reiter muss noch da sein
+    if (!this.opts.categories.some((c) => c.id === this.tab)) this.tab = this.opts.categories[0]?.id ?? '';
     const tabs = this.opts.categories.length > 1 ? 44 + 6 : 0;
     const items = this.itemsOf(this.tab);
     g.font = monoFont(14, 600);

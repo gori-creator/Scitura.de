@@ -63,6 +63,137 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstro
 |---|---|---|---|
 | 13 | `wechselstrom` | a simple wire loop rotating between two magnet poles, connected to a glowing lamp, with a smooth sine-shaped curve of light blue rising beside it | offen |
 
+## Runde 71 · Informatik: Bilder für `3d-modellierung` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–70 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r71-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Die Modelle, das Dreiecksnetz und die Schichten rechnet und zeichnet die Simulation selbst, weil jede Fläche stimmen muss; die Fotos zeigen echte Gegenstände, Drucker und Drucke. Sieben Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 2 | `lochwuerfel.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 3 | `tasse.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 4 | `anhaenger.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 5 | `spielfigur.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 6 | `stuetzen.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 7 | `druckkopf.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 10 | `zahnrad.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schichten; Üben | 262 × 160 / 306 × 70 | gezeichneter 3D-Drucker | Zeigt das Gerät, um das es geht. |
+| 2 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Würfel mit Loch | Vorlage „Würfel mit Loch“. |
+| 3 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Tasse | Vorlage „Tasse“. |
+| 4 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Schlüsselanhänger | Vorlage „Schlüsselanhänger“. |
+| 5 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Spielfigur | Vorlage „Spielfigur“. |
+| 6 | Üben | 270 × 206 / 287 × 165 | gezeichneter Überhang mit Stützen | Zeigt Stützen am echten Druck. |
+| 7 | Üben | 270 × 206 / 287 × 165 | gezeichnete Düse über Bahnen | Zeigt, wie Schichten entstehen. |
+| 8 | Üben | 270 × 206 / 287 × 165 | gezeichnete Schichten einer Kuppel | Stufen auf runden Flächen. |
+| 9 | Üben | 270 × 206 / 287 × 165 | gezeichnete Spule | Material für den Druck. |
+| 10 | Üben | 270 × 206 / 287 × 165 | gezeichnetes Zahnrad | Teil aus Zylinder und Quadern. |
+| 11 | Üben | 270 × 206 / 287 × 165 | gezeichneter Messschieber | Maße nehmen, bevor man modelliert. |
+
+### Prompts
+
+1. > A small desktop 3D printer with an open frame, one print head and a half-finished orange plastic vase on the print bed, screen switched off, no writing, no logos
+2. > A blue 3D-printed plastic cube with a square hole going straight through from top to bottom, seen from slightly above so that the hole is clearly visible, fine horizontal print layers
+3. > A plain empty blue ceramic mug with straight sides and an angular handle on the right, seen slightly from above so that the empty inside is visible
+4. > A flat orange 3D-printed plastic key ring tag, rounded at one end with a hole and a steel key ring through it, blank surface without any writing
+5. > A single red pawn-like board game piece with a round ball head, a slim neck and a wide round foot, plain plastic
+6. > A 3D-printed plastic part shaped like an upside-down letter L with a long overhang, thin vertical support pillars standing under the overhang, clearly visible, grey plastic
+7. > Close-up of a 3D printer brass nozzle laying down a line of melted orange plastic on top of several visible plastic layers
+8. > A 3D-printed white plastic dome with coarse, clearly visible horizontal layer steps like a staircase, seen from the side
+9. > A round spool of bright orange 3D printing filament, the loose end sticking out, no label, no writing
+10. > A single green plastic gear wheel with twelve teeth and a round hole in the centre, seen from the front at a slight angle
+11. > A steel vernier caliper lying diagonally with slightly opened jaws, blank scale without any digits, only fine lines
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `3d-modellierung` | a wooden desk with a small open-frame 3D printer that has just printed a blue cube with a square hole, in front of it a red ball-headed game piece, an orange key ring tag and a spool of orange filament, soft light from the left, no people, no writing, no digits | offen |
+
+## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Board, LED-Feld, Kurven und Regelkreis zeichnet die Simulation selbst, weil jeder Punkt und jede Zahl stimmen muss; die Fotos zeigen echte Bauteile und Geräte. Sechzehn Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/mikrocontroller.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `ventilator.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 2 | `platine.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 3 | `herz.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 4 | `lichterkette.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 5 | `taster.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 6 | `nachtlicht.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 7 | `drehregler.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 8 | `bewegungsmelder.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 9 | `fenster.webp` | 384 × 384 | transparent | mikrocontroller | hoch | offen |
+| 10 | `bodenfeuchte.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+| 11 | `wetterstation.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+| 12 | `servo.webp` | 384 × 384 | transparent | mikrocontroller | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichneter Tischventilator | Auftrag „Lüfter nach Temperatur“. |
+| 2 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichnete Platine mit LED-Feld | Freies Projekt; Mikrocontroller. |
+| 3 | Programmieren | 120 × 96 / – | gezeichnete Herzlampe | Auftrag „Herzschlag“. |
+| 4 | Programmieren | 120 × 96 / – | gezeichnete Lichterkette | Auftrag „Lauflicht“. |
+| 5 | Programmieren; Üben | 238 × 170 / 300 × 130 | gezeichneter Taster | Auftrag „Klickzähler“. |
+| 6 | Programmieren; Messwert als Zahl | 238 × 170 / 300 × 130 | gezeichnetes Nachtlicht | Auftrag „Nachtlicht“; Lichtsensor. |
+| 7 | Messwert als Zahl; Üben | 238 × 170 / 300 × 130 | gezeichneter Drehknopf | Drehregler als Sensor. |
+| 8 | Internet der Dinge; Üben | 86 × 60 / 70 × 50 | gezeichneter Bewegungsmelder | Sensor der Lampe. |
+| 9 | Messreihe | 238 × 170 / 300 × 130 | gezeichnetes Fenster mit offenem Flügel | Messreihe „Kurz gelüftet“. |
+| 10 | Üben | 238 × 170 / 300 × 130 | gezeichneter Blumentopf mit Fühler | Sensor im Alltag. |
+| 11 | Üben | 238 × 170 / 300 × 130 | gezeichnete Wetterstation | Messreihen im Freien. |
+| 12 | Üben | 238 × 170 / 300 × 130 | gezeichneter Servomotor | Aktor, der mit Pulsen gesteuert wird. |
+
+### Prompts
+
+1. > A small white desk fan with a round wire guard and blue blades on a round base, no writing, no logos
+2. > A small blue microcontroller board seen from above, a 5 by 5 grid of red LEDs in the middle, one round push button on each side, gold edge contacts at the bottom, no writing, no logos
+3. > A small heart-shaped red night lamp glowing softly on a white base
+4. > A string of small coloured fairy lights, lit, hanging in two curves in front of a plain light wall
+5. > A big round red push button on a grey housing, seen slightly from above, no writing
+6. > A small round warm white night light glowing on a dark wooden bedside table
+7. > A round silver volume knob with a single white marker line on a black front panel, no writing, no digits
+8. > A white motion detector with a round segmented lens mounted on a plain house wall, no logos
+9. > A white window with one casement wide open, seen from inside a bright room, blue sky outside, no people
+10. > A green potted plant in a clay pot with a thin moisture sensor probe stuck in the soil and a cable, no writing
+11. > A small white home weather station with an anemometer with three cups and a louvred sensor housing on a pole in a garden, no logos
+12. > A small blue servo motor with a white plastic arm and three coloured wires, on a light surface, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `mikrocontroller` | a wooden desk with a small blue microcontroller board with a glowing heart-shaped pattern of red LEDs, connected with coloured wires to a small fan, a round push button and a tiny potted plant with a moisture probe, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 69 · Informatik: Bilder für `suchmaschine` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–68 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r69-<lauf>`.

@@ -137,7 +137,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.1",
           title: L("Wahlpflichtthema Technische Informatik", "Elective topic technical computer science"),
           summary: L("Software klassifizieren und Lizenzen unterscheiden, Roboter und Automaten, logische Grundbausteine (AND, OR, NOT, XOR, NAND, NOR), Sensoren und Aktoren, Schwellenwerte, Roboter bauen und programmieren (z. B. Linienfolger), Zustandsdiagramme, Kalibrierung.", "Classifying software and distinguishing licences, robots and automata, basic logic blocks (AND, OR, NOT, XOR, NAND, NOR), sensors and actuators, thresholds, building and programming robots (e.g. line follower), state diagrams, calibration."),
-          simulations: ["roboter-programmieren", "logikgatter"],
+          simulations: ["roboter-programmieren", "logikgatter", "mikrocontroller"],
         },
         {
           code: "W2.5.2",
