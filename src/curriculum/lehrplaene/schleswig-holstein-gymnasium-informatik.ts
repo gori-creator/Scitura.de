@@ -43,13 +43,13 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "I1",
           title: L("Informatiksysteme: Geräte und Systeme", "Computer systems: devices and systems"),
           summary: L("Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte.", "Range of computer systems from single devices to cloud applications, personal devices, smart devices, protection mechanisms (authentication), influence of ubiquitous computer systems, chances and risks of artificial intelligence, ecological and economic effects."),
-          simulations: ["passwoerter", "klassifikation"],
+          simulations: ["passwoerter", "klassifikation", "computer-aufbau"],
         },
         {
           code: "I2",
           title: L("Informatiksysteme: Hardware und Software", "Computer systems: hardware and software"),
           summary: L("Hardwarekomponenten und ihr Zusammenwirken, Sensoren, A/D- und D/A-Wandlung, Prozessor und Befehlszyklus, Speicherarten, Netzwerkkomponenten, Systeme mit Mikrocontrollern oder Robotern, Systeme als Automaten (Zustände, Ereignisse, Aktionen), Betriebssystem, Programmklassen.", "Hardware components and how they interact, sensors, A/D and D/A conversion, processor and instruction cycle, kinds of memory, network components, systems with microcontrollers or robots, systems as automata (states, events, actions), operating system, program classes."),
-          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen", "abtasten"],
+          simulations: ["endliche-automaten", "von-neumann-rechner", "netzwerk-adressen", "abtasten", "computer-aufbau"],
         },
         {
           code: "I3",

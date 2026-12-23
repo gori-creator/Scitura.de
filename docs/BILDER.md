@@ -5798,6 +5798,39 @@ Steckbrief: `docs/informatik/steckbriefe/dateisystem.md`. Ablage `src/assets/sim
 | `koffer` | `src/assets/sims/dateisystem/koffer.webp` | 384 × 384 | Dateitypen; Üben | gezeichneter Koffer |
 | `festplatte` | `src/assets/sims/dateisystem/festplatte.webp` | 384 × 384 | Üben | gezeichnete Festplatte |
 
+### Was steckt im Computer? Das EVA-Prinzip (computer-aufbau)
+
+Steckbrief: `docs/informatik/steckbriefe/computer-aufbau.md`. Ablage `src/assets/sims/computer-aufbau/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 14 noch nicht geliefert (Runde 65 Nr. 1–14); Titelbild Runde 65 Nr. 15, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 65.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `riegel` | `src/assets/sims/computer-aufbau/speicherriegel.webp` (aus `binaerzahlen/speicherriegel.webp`) | 384 × 384 | Bauteile; Zuordnen; Reicht der Platz?; Üben | gezeichnetes Motiv |
+| `akku` | `src/assets/sims/computer-aufbau/smartphone-akku.webp` (aus `batterien-akkus/smartphone-akku.webp`) | 384 × 384 | Bauteile (Handy) | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/computer-aufbau/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Bauteile; EVA; Zuordnen; Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/computer-aufbau/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Bauteile (Handy) | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/computer-aufbau/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 384 × 384 | Bauteile (Handy); Zuordnen | gezeichnetes Motiv |
+| `monitor` | `src/assets/sims/computer-aufbau/monitor.webp` (aus `farben/monitor.webp`) | 384 × 384 | Zuordnen; Üben | gezeichnetes Motiv |
+| `speicherkarte` | `src/assets/sims/computer-aufbau/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Zuordnen | gezeichnetes Motiv |
+| `scanner` | `src/assets/sims/computer-aufbau/kassenscanner.webp` (aus `pruefziffern/kassenscanner.webp`) | 384 × 384 | EVA; Zuordnen; Üben | gezeichnetes Motiv |
+| `wasch` | `src/assets/sims/computer-aufbau/waschmaschine.webp` (aus `stromwirkungen/waschmaschine.webp`) | 384 × 384 | EVA; Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/computer-aufbau/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `regal` | `src/assets/sims/computer-aufbau/buecherregal.webp` (aus `datenmengen/buecherregal.webp`) | 384 × 384 | Speichern; Üben | gezeichnetes Motiv |
+| `server` | `src/assets/sims/computer-aufbau/server.webp` (aus `internet-weg/server.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `prozessor` | `src/assets/sims/computer-aufbau/prozessor.webp` | 384 × 384 | Bauteile; Zuordnen; Üben | gezeichneter Chip |
+| `platine` | `src/assets/sims/computer-aufbau/hauptplatine.webp` | 384 × 384 | Bauteile; Üben | gezeichnete Platine |
+| `grafikkarte` | `src/assets/sims/computer-aufbau/grafikkarte.webp` | 384 × 384 | Bauteile; Üben | gezeichnete Grafikkarte |
+| `netzteil` | `src/assets/sims/computer-aufbau/netzteil.webp` | 384 × 384 | Bauteile; Üben | gezeichnetes Netzteil |
+| `luefter` | `src/assets/sims/computer-aufbau/gehaeuseluefter.webp` | 384 × 384 | Bauteile; Üben | gezeichneter Lüfter |
+| `ssd` | `src/assets/sims/computer-aufbau/ssd.webp` | 384 × 384 | Bauteile; Reicht der Platz?; Üben | gezeichnete SSD |
+| `tastatur` | `src/assets/sims/computer-aufbau/tastatur.webp` | 384 × 384 | Zuordnen; Bauteile; Üben | gezeichnete Tastatur |
+| `mikrofon` | `src/assets/sims/computer-aufbau/mikrofon.webp` | 384 × 384 | Zuordnen; Bauteile (Handy) | gezeichnetes Mikrofon |
+| `drucker` | `src/assets/sims/computer-aufbau/drucker.webp` | 384 × 384 | Zuordnen; Üben | gezeichneter Drucker |
+| `headset` | `src/assets/sims/computer-aufbau/headset.webp` | 384 × 384 | Zuordnen; Üben | gezeichnetes Headset |
+| `fuehler` | `src/assets/sims/computer-aufbau/temperaturfuehler.webp` | 384 × 384 | Zuordnen; Üben | gezeichneter Fühler |
+| `rechner` | `src/assets/sims/computer-aufbau/taschenrechner.webp` | 384 × 384 | EVA; Üben | gezeichneter Taschenrechner |
+| `controller` | `src/assets/sims/computer-aufbau/controller.webp` | 384 × 384 | EVA; Üben | gezeichneter Controller |
+| `schreibtisch` | `src/assets/sims/computer-aufbau/schreibtisch.webp` | 384 × 384 | Speichern; Üben | gezeichneter Schreibtisch |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

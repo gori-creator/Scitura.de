@@ -30,12 +30,13 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "1.1",
               title: L("Digitalrechner", "Digital computers"),
               summary: L("EVA-S-Prinzip (Eingabe, Verarbeitung, Ausgabe, Speicherung) und verschiedene Arten von Digitalrechnern.", "The IPO-S principle (input, processing, output, storage) and different kinds of digital computers."),
+              simulations: ["computer-aufbau"],
             },
             {
               code: "1.2",
               title: L("Aufbau und Funktion von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Hardwarekomponenten und ihre Funktionen, Speicherorte und -medien; für das 4-stündige Niveau auch die lokale Infrastruktur zur Datenübertragung.", "Hardware components and their functions, storage places and media; at the 4-hour level also the local infrastructure for data transmission."),
-              simulations: ["netzwerk-adressen"],
+              simulations: ["netzwerk-adressen", "computer-aufbau"],
             },
             {
               code: "1.3",

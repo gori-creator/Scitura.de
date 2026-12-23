@@ -59,6 +59,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.1",
               title: L("Computer in der Lebenswelt", "Computers in everyday life"),
               summary: L("Hardware und Software, Betriebssystem und Apps, EVA(S)-Prinzip, klassische und besondere Erscheinungsformen.", "Hardware and software, operating system and apps, IPO(S) principle, classic and special forms."),
+              simulations: ["computer-aufbau"],
             },
             {
               code: "7.2.2",
@@ -316,7 +317,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "E1.1",
               title: L("Aufbau und Funktionsweise von Informatiksystemen", "Structure and function of computer systems"),
               summary: L("Hardware (Zentraleinheit, Prozessor, Speicher, Ein- und Ausgabe), Software, Rechnerarchitektur und Von-Neumann-Prinzipien.", "Hardware (central unit, processor, memory, input and output), software, computer architecture and von Neumann principles."),
-              simulations: ["von-neumann-rechner"],
+              simulations: ["von-neumann-rechner", "computer-aufbau"],
             },
             {
               code: "E1.2",
