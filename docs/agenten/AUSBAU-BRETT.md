@@ -41,7 +41,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | läuft (Sitzung A) | `ausbau/mach-zehnder` |
 | `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | läuft (Sitzung A) | `ausbau/doppelpendel` |
 | `roentgen` | Röntgenstrahlung | Physik | 11–13 | offen |  |
-| `minkowski` | Minkowski-Diagramm | Physik | 11–13 | offen |  |
+| `minkowski` | Minkowski-Diagramm | Physik | 11–13 | läuft (Sitzung A) | `ausbau/minkowski` |
 
 ## Kann warten
 
