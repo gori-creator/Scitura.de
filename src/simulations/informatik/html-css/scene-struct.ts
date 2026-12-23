@@ -19,7 +19,7 @@ export function structMessage(v: Tv, s: StructState): Message {
   const e = s.els[s.sel]!;
   if (s.fault !== 'ohne') {
     const tag = s.fault === 'fett' ? s.dom.problems[0]!.tag : s.fault === 'titel' ? 'h1' : FAKE_TAG[v.lang];
-    return { text: v.tr(`sFault_${s.fault}`, { t: tag, x: v.tr(tag === 'em' ? 'sItalic' : 'sBold') }), tone: 'no' };
+    return { text: v.tr(s.fault === 'titel' && !s.els.some((q) => q.tag === 'h2') ? 'sFault_titelAll' : `sFault_${s.fault}`, { t: tag, x: v.tr(tag === 'em' ? 'sItalic' : 'sBold') }), tone: 'no' };
   }
   return { text: v.tr('sRole', { t: tagText(e), x: roleOf(v, e) }), tone: 'info' };
 }
@@ -39,7 +39,8 @@ export function drawStruct(v: View, r: Rect, s: StructState): void {
     lines: s.lines,
     kind: 'html',
     from: e.line,
-    to: e.parent ? e.endLine : s.id === 'geruest' ? e.endLine : e.line - 1,
+    // Verdeckt würde das Ende des Elements den Fehler verraten
+    to: s.hidden && s.fault !== 'ohne' ? e.line : e.parent ? e.endLine : s.id === 'geruest' ? e.endLine : e.line - 1,
     bad: s.hidden ? [] : badLines(s),
     tap: (i) => `e${elementAt(s.els, i) + 1}`,
   });
