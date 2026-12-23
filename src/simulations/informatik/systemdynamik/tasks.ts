@@ -58,7 +58,8 @@ function kindLedger(rand: Rand): Draft {
   const zu = between(rand, 2, 12);
   let ab = between(rand, 1, 10);
   if (ab === zu) ab++;
-  const n = between(rand, 3, 6);
+  // Das Becken darf unterwegs nicht leer werden
+  const n = Math.min(between(rand, 3, 6), ab > zu ? Math.floor(start / (ab - zu)) : 9);
   const end = basin(start, zu, 'fest', ab, n).at(-1)!.after;
   const d = zu - ab;
   const sign = d < 0 ? '−' : '+';

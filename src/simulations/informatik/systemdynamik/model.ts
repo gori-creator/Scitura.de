@@ -10,6 +10,8 @@ export interface Flow {
   kind: FlowKind;
   /** Bei `fest` Menge je Zeiteinheit, sonst Anteil (0,1 = 10 %). */
   c: number;
+  /** Eigener Bezugswert statt `k` des Systems. */
+  to?: number;
 }
 export interface System {
   start: number;
@@ -21,7 +23,8 @@ export interface System {
 export const NONE: Flow = { kind: 'kein', c: 0 };
 
 /** Fluss je Zeiteinheit beim Bestand `b`. */
-export function rate(f: Flow, b: number, k: number): number {
+export function rate(f: Flow, b: number, limit: number): number {
+  const k = f.to ?? limit;
   switch (f.kind) {
     case 'kein':
       return 0;

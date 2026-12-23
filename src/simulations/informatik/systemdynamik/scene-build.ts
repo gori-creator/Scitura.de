@@ -2,8 +2,8 @@
 import type { Rect } from '../../../sim-core';
 import { drawChart, type Series } from './chart';
 import { heading, paragraph, type View } from './common';
-import { built, deviation, FITS, inFlow, measured, outFlow, SETS, setOf, type DataSet, type InKind, type OutKind } from './data';
-import { IN_KINDS, loopOf, OUT_KINDS, run, type Flow } from './model';
+import { course, deviation, FITS, inFlow, measured, outFlow, SETS, setOf, type DataSet, type InKind, type OutKind } from './data';
+import { IN_KINDS, loopOf, OUT_KINDS, type Flow } from './model';
 import { badColor, chips, drawModel, footer, mainColor, okColor, titleRow, warmColor, type Message, type Pipe, type Tv } from './parts';
 import { drawTile, type ImageKey } from './tiles';
 
@@ -18,7 +18,7 @@ export interface BuildState {
 }
 export function buildState(id: unknown, inn: InKind, out: OutKind, hidden = false): BuildState {
   const set = setOf(id);
-  return { set, inn, out, list: run(built(set, inn, out), 1, set.steps), off: deviation(set, inn, out), hidden };
+  return { set, inn, out, list: course(set, inn, out), off: deviation(set, inn, out), hidden };
 }
 export function buildMessage(v: Tv, s: BuildState): Message {
   if (s.hidden) return { text: v.tr('bAsk'), tone: 'info' };
@@ -29,7 +29,7 @@ export function buildMessage(v: Tv, s: BuildState): Message {
 }
 /** Formel eines Flusses mit Zahlen und Einheit. */
 export function formula(v: Tv, d: DataSet, f: Flow): string {
-  return v.tr(`f_${f.kind}`, { c: `${v.fmt.num(f.c, 1)}`, p: v.fmt.num(f.c * 100, 0), k: v.fmt.num(d.k, 0) });
+  return v.tr(`f_${f.kind}`, { c: `${v.fmt.num(f.c, 1)}`, p: v.fmt.num(f.c * 100, 0), k: v.fmt.num(f.to ?? d.k, 0) });
 }
 const PICTURE: Record<string, ImageKey> = { wanne: 'badewanne', tee: 'thermometer', bakterien: 'petrischale', fische: 'fisch', stausee: 'stausee' };
 export function drawBuild(v: View, r: Rect, s: BuildState): void {
