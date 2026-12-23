@@ -54,7 +54,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "6.2",
           title: L("In der vernetzten Welt kommunizieren (ca. 8 Std.)", "Communicating in the networked world (approx. 8 h)"),
           summary: L("E-Mail, Authentizität von Nachrichten, Zwei-Schichten-Modell des Internets, Client-Server-Struktur und Protokolle, Umgang mit personenbezogenen Daten.", "E-mail, authenticity of messages, two-layer model of the internet, client-server structure and protocols, handling personal data."),
-          simulations: ["internet-weg"],
+          simulations: ["internet-weg", "datenspuren"],
         },
         {
           code: "6.3",

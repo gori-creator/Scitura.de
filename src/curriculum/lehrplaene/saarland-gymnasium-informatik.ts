@@ -202,6 +202,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "9.1.1",
               title: L("Datenbanksysteme", "Database systems"),
               summary: L("Datenbasis und Datenbankmanagementsystem, Beispiele aus dem Alltag, Risiken beim Umgang mit personenbezogenen Daten.", "Database and database management system, everyday examples, risks of handling personal data."),
+              simulations: ["datenspuren"],
             },
             {
               code: "9.1.2",

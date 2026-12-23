@@ -108,6 +108,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
               code: "4.2",
               title: L("Grundlagen des Datenschutzes", "Fundamentals of data protection"),
               summary: L("Rechtlicher Rahmen (informationelle Selbstbestimmung, DSGVO, Datensparsamkeit, AGB), Verschlüsselung; im 4-stündigen Niveau Daten bei Mobilfunk, Messengern, Suchmaschinen und Chatbots sowie Filtern und Sortieren von Datensammlungen.", "Legal framework (informational self-determination, GDPR, data minimisation, terms and conditions), encryption; at the 4-hour level data from mobile networks, messengers, search engines and chatbots and filtering and sorting data collections."),
+              simulations: ["datenspuren"],
             },
             {
               code: "4.3",
@@ -128,7 +129,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Informatik und Gesellschaft, Datenschutz und Datensicherheit", "Computer science and society, data protection and security"),
           summary: L("Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.", "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "hashwert-signatur", "datenspuren"],
         },
         {
           code: "Q2",
