@@ -6014,6 +6014,35 @@ Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`. Ablage `src/assets
 | `zahnrad` | `src/assets/sims/3d-modellierung/zahnrad.webp` | 384 × 384 | Üben | gezeichnetes Zahnrad |
 | `messschieber` | `src/assets/sims/3d-modellierung/messschieber.webp` | 384 × 384 | Üben | gezeichneter Messschieber |
 
+### Energie und CO₂ digitaler Systeme (digitaler-fussabdruck)
+
+Steckbrief: `docs/informatik/steckbriefe/digitaler-fussabdruck.md`. Ablage `src/assets/sims/digitaler-fussabdruck/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 72 Nr. 1–13); Titelbild Runde 72 Nr. 14, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 72.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `fernseher` | `src/assets/sims/digitaler-fussabdruck/fernseher.webp` (aus `leistung/fernseher.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/digitaler-fussabdruck/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/digitaler-fussabdruck/handy.webp` (aus `computer-aufbau/handy.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `router` | `src/assets/sims/digitaler-fussabdruck/router.webp` (aus `datenmengen/router.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `lampe` | `src/assets/sims/digitaler-fussabdruck/led-lampe.webp` (aus `stromwirkungen/led-lampe.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `monitor` | `src/assets/sims/digitaler-fussabdruck/monitor.webp` (aus `computer-aufbau/monitor.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/digitaler-fussabdruck/lautsprecher.webp` (aus `computer-aufbau/lautsprecher.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `kohlekraftwerk` | `src/assets/sims/digitaler-fussabdruck/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | 384 × 384 | Strommix; Üben | gezeichnetes Motiv |
+| `windrad` | `src/assets/sims/digitaler-fussabdruck/windrad.webp` (aus `energieversorgung/windrad.webp`) | 384 × 384 | Strommix; Üben | gezeichnetes Motiv |
+| `desktop` | `src/assets/sims/digitaler-fussabdruck/desktop.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter PC mit Monitor |
+| `tablet` | `src/assets/sims/digitaler-fussabdruck/tablet.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Tablet |
+| `konsole` | `src/assets/sims/digitaler-fussabdruck/konsole.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnete Spielekonsole |
+| `sprachassistent` | `src/assets/sims/digitaler-fussabdruck/sprachassistent.webp` | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichneter Lautsprecher mit Mikrofon |
+| `rechenzentrum` | `src/assets/sims/digitaler-fussabdruck/rechenzentrum.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnete Serverschränke |
+| `glasfaser` | `src/assets/sims/digitaler-fussabdruck/glasfaser.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Kabel mit Lichtpunkten |
+| `verteilerkasten` | `src/assets/sims/digitaler-fussabdruck/verteilerkasten.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter Kasten am Gehweg |
+| `funkmast` | `src/assets/sims/digitaler-fussabdruck/funkmast.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter Mast mit Antennen |
+| `armband` | `src/assets/sims/digitaler-fussabdruck/armband.webp` | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Armband |
+| `platine` | `src/assets/sims/digitaler-fussabdruck/platine.webp` | 384 × 384 | Üben | gezeichnete Platine mit Chip |
+| `elektroschrott` | `src/assets/sims/digitaler-fussabdruck/elektroschrott.webp` | 384 × 384 | Üben | gezeichneter Haufen alter Geräte |
+| `reparatur` | `src/assets/sims/digitaler-fussabdruck/reparatur.webp` | 384 × 384 | Üben | gezeichnetes offenes Handy mit Schraubendreher |
+| `messgeraet` | `src/assets/sims/digitaler-fussabdruck/messgeraet.webp` | 384 × 384 | Üben | gezeichnetes Messgerät für die Steckdose |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

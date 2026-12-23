@@ -146,7 +146,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK1",
           title: L("Grundkurs LB 1: Technische Informatik (10 Ustd.)", "Basic course LA 1: technical computer science (10 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.", "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."),
-          simulations: ["logikgatter", "addierer", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "von-neumann-rechner", "digitaler-fussabdruck"],
         },
         {
           code: "GK2",

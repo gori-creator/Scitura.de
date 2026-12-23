@@ -42,6 +42,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
               code: "T1.3",
               title: L("Umweltbilanz analoger und digitaler Medien", "Environmental balance of analogue and digital media"),
               summary: L("Umweltwirkungen von Herstellung, Nutzung und Entsorgung, z. B. Papier im Vergleich zum Computer.", "Environmental effects of production, use and disposal, e.g. paper compared with the computer."),
+              simulations: ["digitaler-fussabdruck"],
             },
           ],
         },

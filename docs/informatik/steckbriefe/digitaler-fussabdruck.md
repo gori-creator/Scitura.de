@@ -60,4 +60,4 @@ Entwurf: Die Quellen sind von 2020 und 2026, Geräte und Netze ändern sich. Her
 
 ## Bilder
 
-10 Fotos aus anderen Simulationen übernommen, 12 neue und das Titelbild bestellt: Runde 72 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+9 Fotos aus anderen Simulationen übernommen, 13 neue und das Titelbild bestellt: Runde 72 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

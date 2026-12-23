@@ -1,5 +1,75 @@
 # Bilder-Wunschliste
 
+## Runde 72 · Informatik: Bilder für `digitaler-fussabdruck` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–71 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r72-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Balken, Treppenkurven und alle Zahlen zeichnet und rechnet die Simulation selbst; die Fotos zeigen die Geräte und die Stationen im Datennetz. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/digitaler-fussabdruck.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `desktop.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 2 | `tablet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 3 | `konsole.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 4 | `sprachassistent.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | offen |
+| 5 | `rechenzentrum.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 6 | `glasfaser.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 7 | `verteilerkasten.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 8 | `funkmast.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 9 | `armband.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | offen |
+| 10 | `platine.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 11 | `elektroschrott.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 12 | `reparatur.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 13 | `messgeraet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter PC mit Monitor | Gerät zum Auswählen. |
+| 2 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnetes Tablet | Gerät zum Auswählen. |
+| 3 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnete Spielekonsole | Gerät zum Auswählen, viel Standby. |
+| 4 | Herstellung und Nutzung; Mein digitales Jahr | 284 × 170 / 310 × 60 | gezeichneter Lautsprecher mit Mikrofon | Gerät im eigenen Jahr. |
+| 5 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnete Serverschränke | Erste Station auf dem Weg der Daten. |
+| 6 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnetes Kabel mit Lichtpunkten | Netz im Vergleich. |
+| 7 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter Kasten am Gehweg | Zeigt, wo die Leitung im Viertel ankommt. |
+| 8 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter Mast mit Antennen | Netz für 3G, 4G und 5G. |
+| 9 | Herstellung und Nutzung; Mein digitales Jahr | 284 × 170 / 310 × 60 | gezeichnetes Armband | Beispiel für ein Kleingerät. |
+| 10 | Üben | 270 × 206 / 287 × 165 | gezeichnete Platine mit Chip | Zeigt, was bei der Herstellung aufwendig ist. |
+| 11 | Üben | 270 × 206 / 287 × 165 | gezeichneter Haufen alter Geräte | Folge kurzer Nutzung. |
+| 12 | Üben | 270 × 206 / 287 × 165 | gezeichnetes offenes Handy mit Schraubendreher | Länger nutzen statt neu kaufen. |
+| 13 | Üben | 270 × 206 / 287 × 165 | gezeichnetes Messgerät für die Steckdose | Damit misst man die Leistung selbst. |
+
+### Prompts
+
+1. > A plain black desktop computer tower next to a flat monitor with a switched-off dark screen, no keyboard, no logos, no writing
+2. > A plain tablet computer lying slightly tilted, dark switched-off screen, thin frame, no logos
+3. > A generic dark grey video game console with one matching wireless controller in front, invented design, no logos, no letters or symbols on the buttons
+4. > A small round smart speaker covered with light grey fabric, flat top with a thin blue light ring, no logos
+5. > A long clean aisle in a data centre with tall black server racks on both sides, many small green and blue lights, raised floor, no people, no writing
+6. > Close-up of an opened fibre optic cable, several thin glass fibres fanning out with small bright light points at the tips, dark background
+7. > A closed light grey telecommunications street cabinet standing on a pavement next to a hedge, ventilation slots, no writing, no stickers, no logos
+8. > A mobile phone mast made of steel lattice with several long white panel antennas and round dishes at the top, blue sky
+9. > A simple black fitness tracker band with a small dark blank display, lying flat, no logos, no digits
+10. > A green circuit board from a smartphone with several black chips and tiny components, seen from above, no readable writing
+11. > A pile of old discarded electronic devices: keyboards, old mobile phones, cables and circuit boards, no logos, no readable writing
+12. > An opened smartphone with the battery visible lying on a grey repair mat, next to it a small screwdriver and a few tiny screws, no hands, no logos
+13. > A white plug-in electricity meter in a wall socket with a blank grey display, a black plug connected to it, no digits, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `digitaler-fussabdruck` | a tidy desk by a window with a laptop, a smartphone being charged and a small white Wi-Fi router, all screens dark, outside the window in the distance a wind turbine and a mobile phone mast, soft daylight from the left, no people, no writing, no digits | offen |
+
 ## Runde 71 · Informatik: Bilder für `3d-modellierung` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–70 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r71-<lauf>`.

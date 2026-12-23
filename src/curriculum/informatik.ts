@@ -1621,7 +1621,21 @@ export const informatik: Subject = {
         ]),
         topic('nachhaltigkeit', L('Nachhaltigkeit', 'Sustainability'), [
           // Nr. 81 in docs/INFORMATIK-PLAN.md
-          planned('digitaler-fussabdruck', L('Energie und CO₂ digitaler Systeme', 'Energy and CO₂ of digital systems'), [7, 13]),
+          {
+            id: 'digitaler-fussabdruck',
+            status: 'ready',
+            slug: L('energie-und-co2-digitaler-systeme', 'energy-and-co2-of-digital-systems'),
+            title: L('Energie und CO₂ digitaler Systeme', 'Energy and CO₂ of digital systems'),
+            summary: L(
+              'Schätze ab, wie viel Strom und CO₂ Streaming, Smartphone und Router verursachen: Herstellung gegen Nutzung, Strommix von 1990 bis 2025 und dein eigenes digitales Jahr. Alle Werte mit Quelle, alle Annahmen einstellbar (Entwurf). Mit Aufgaben auf zwei Niveaus.',
+              'Estimate how much electricity and CO₂ streaming, smartphone and router cause: production versus use, the electricity mix from 1990 to 2025 and your own digital year. All values with a source, all assumptions adjustable (draft). With tasks on two levels.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['CO₂', 'Fußabdruck', 'Energie', 'Strom', 'Kilowattstunde', 'Streaming', 'Rechenzentrum', 'Datennetz', 'Router', 'Smartphone', 'Herstellung', 'Nutzungsdauer', 'Strommix', 'Standby', 'Green IT', 'Nachhaltigkeit', 'Elektroschrott'],
+              ['CO₂', 'footprint', 'energy', 'electricity', 'kilowatt-hour', 'streaming', 'data centre', 'data network', 'router', 'smartphone', 'production', 'service life', 'electricity mix', 'standby', 'green IT', 'sustainability', 'e-waste'],
+            ),
+          },
         ]),
         topic('quanteninformatik', L('Quanteninformatik', 'Quantum computing'), [
           // Nr. 79 in docs/INFORMATIK-PLAN.md
