@@ -1,6 +1,6 @@
 /** Ansicht „Ordnung und Chaos“: Karte der Zeit bis zum ersten Überschlag über alle Startwinkel. */
 import { mixColor, offscreenCanvas, withAlpha, type Rect } from '../../../sim-core';
-import { badColor, chips, frame, fx, mainColor, measure, segment, table, text, type Message, type Tv, type View } from './common';
+import { badColor, chips, frame, fx, mainColor, measure, paragraph, segment, table, text, type Message, type Tv, type View } from './common';
 import { flipEnergyLower, flipEnergyUpper, G, MAP_T, potentialEnergy, type FlipMap, type Pendulum } from './model';
 import { photos } from './tiles';
 
@@ -67,7 +67,7 @@ export function drawKarte(v: View, r: Rect, s: KarteState, mapId: string): void 
   const top = a.y + chipH + 6;
   const h = a.bottom - top;
   const legendW = v.compact ? a.w : Math.max(200, a.w * 0.36);
-  const size = Math.max(120, v.compact ? Math.min(a.w - 46, h - 150) : Math.min(h - 40, a.w - legendW - 56));
+  const size = Math.max(120, v.compact ? Math.min(a.w - 46, h - 222) : Math.min(h - 54, a.w - legendW - 56));
   const x0 = v.compact ? a.x + 40 + Math.max(0, (a.w - 46 - size) / 2) : a.x + 42;
   const y0 = top + 20;
   const g = v.g;
@@ -84,12 +84,12 @@ export function drawKarte(v: View, r: Rect, s: KarteState, mapId: string): void 
   segment(v, x0, y0, x0, y0 + size, v.th.text, 1.2);
   for (const t of [-180, -90, 0, 90, 180]) {
     segment(v, px(t), y0 + size, px(t), y0 + size + 4, v.th.text, 1);
-    text(v, `${v.fmt.num(t, 0)}°`, Math.min(x0 + size - 14, Math.max(x0 + 14, px(t))), y0 + size + 17, { size: 12, align: 'center', color: v.th.muted });
+    if (size >= 240 || t % 180 === 0) text(v, `${v.fmt.num(t, 0)}°`, Math.min(x0 + size - 14, Math.max(x0 + 14, px(t))), y0 + size + 17, { size: 12, align: 'center', color: v.th.muted });
     segment(v, x0 - 4, py(t), x0, py(t), v.th.text, 1);
     text(v, `${v.fmt.num(t, 0)}°`, x0 - 7, py(t) + 4, { size: 12, align: 'right', color: v.th.muted });
   }
   text(v, v.tr('mYName'), a.x, y0 - 8, { size: 12, weight: 700 });
-  text(v, v.tr('mXName'), x0 + size, y0 - 8, { size: 12, weight: 700, align: 'right' });
+  text(v, v.tr('mXName'), x0 + size / 2, y0 + size + 32, { size: 12, weight: 700, align: 'center' });
   // gewählter Punkt: Kreis mit dunklem und hellem Rand
   g.save();
   g.lineWidth = 4;
@@ -105,7 +105,7 @@ export function drawKarte(v: View, r: Rect, s: KarteState, mapId: string): void 
 
   const lx = v.compact ? a.x : x0 + size + 18;
   const lw = v.compact ? a.w : a.x + a.w - lx;
-  let ly = v.compact ? y0 + size + 24 : y0;
+  let ly = v.compact ? y0 + size + 38 : y0;
   // Farbskala
   const barW = lw - 4;
   const steps = 60;
@@ -132,7 +132,10 @@ export function drawKarte(v: View, r: Rect, s: KarteState, mapId: string): void 
     [v.tr('mEnergy'), `${fx(v, potentialEnergy([(s.a1 * Math.PI) / 180, (s.a2 * Math.PI) / 180, 0, 0], s.pendulum), 1)} J`],
     [v.tr('mThreshold'), `${fx(v, Math.min(2 * s.pendulum.m2 * G * s.pendulum.l2, flipEnergyUpper(s.pendulum)), 1)} J`],
   ];
-  if (ly + 21 * 5 <= a.bottom + 2) table(v, lx, ly, lw, [v.tr('colQty'), v.tr('colValue')], rows, { widths: [1.3, 1], rowH: 20 });
+  const rowH = v.compact ? 18 : 20;
+  if (ly + rowH * 5 <= a.bottom + 2) table(v, lx, ly, lw, [v.tr('colQty'), v.tr('colValue')], rows, { widths: [1.3, 1], rowH });
+  const noteY = ly + 21 * 5 + 8;
+  if (!v.compact && noteY + 70 <= a.bottom) paragraph(v, v.tr('mNote'), lx, noteY, lw, { size: 12.5, color: v.th.muted });
   photos(v, a.x, a.photoY, a.w, a.photoBottom, ['winkel', 'kugel', 'gewicht', 'billard', 'wirbel', 'abakus']);
 }
 

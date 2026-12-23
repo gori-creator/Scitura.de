@@ -241,7 +241,8 @@ export function energyDrift(o: Orbit, t: number): number {
 export function energyParts(s: State, P: Pendulum, digits = 2): { kin: number; pot: number; total: number } {
   const f = 10 ** digits;
   const r = (x: number) => Math.round(x * f) / f;
-  const total = r(energy(s, P));
+  // Kleiner Zuschlag: sonst kippt ein Wert genau auf der Rundungsgrenze durch Rechenrauschen
+  const total = r(energy(s, P) + 1e-5);
   const kin = Math.min(total, r(kineticEnergy(s, P)));
   return { kin, pot: Math.round((total - kin) * f) / f, total };
 }
@@ -564,7 +565,8 @@ export function bifurcation(rMin: number, rMax: number, columns: number, keep = 
 }
 
 /** Periode des Attraktors (1, 2, 4, 8 …) oder `null` bei mehr als `max` (auch Chaos). */
-export function logisticPeriod(r: number, max = 32, x0 = 0.5): number | null {
+// Startwert nicht 0,5: bei r = 4 führt er über 1 auf die 0 und täuscht Periode 1 vor
+export function logisticPeriod(r: number, max = 32, x0 = 0.3): number | null {
   let x = x0;
   for (let i = 0; i < 100_000; i++) x = logistic(r, x);
   const first = x;

@@ -37,7 +37,8 @@ export function kleinMessage(t: Tv, s: KleinState): Message {
   const { modes } = linearSolution(s.pendulum, s.amp, s.choice);
   const [slow, fast] = modes;
   const err = linearError(s);
-  const warn = err > Math.max(0.5, 0.2 * s.amp);
+  // Ohne gezeichnete volle Rechnung erst bei deutlicher Abweichung warnen
+  const warn = err > (s.nonlinear ? Math.max(0.5, 0.2 * s.amp) : Math.max(2, 0.3 * s.amp));
   if (s.hidden) return { tone: 'info', text: t.tr('kHidden') };
   if (warn) return { tone: 'no', text: t.tr('kWarn', { a: fx(t, s.amp, 0), e: fx(t, err, 1) }) };
   if (s.choice === 'gleich') return { tone: 'ok', text: t.tr('kSame', { f: fx(t, slow.f, 3), r: fx(t, slow.ratio, 2) }) };
@@ -76,7 +77,7 @@ export function drawKlein(v: View, r: Rect, s: KleinState): void {
     chipsX,
     tableY,
     chipsW,
-    [v.tr('colQty'), v.tr('k_gleich'), v.tr('k_gegen')],
+    v.compact ? [v.tr('colQty'), v.tr('kShortSame'), v.tr('kShortOpp')] : [v.tr('colQty'), v.tr('k_gleich'), v.tr('k_gegen')],
     [
       ['ω² / s⁻²', q(slow.omega2, 3), q(fast.omega2, 2)],
       ['ω / s⁻¹', q(slow.omega, 3), q(fast.omega, 3)],

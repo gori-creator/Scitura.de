@@ -40,7 +40,7 @@ $$
 d(t) \approx d_0 \cdot e^{\lambda t}, \qquad T_2 = \frac{\ln 2}{\lambda}
 $$
 
-$\lambda$ heißt **Lyapunov-Exponent**, $T_2$ ist die **Verdopplungszeit**. In der Ansicht wird $\lambda$ **gemessen**: als Steigung der Ausgleichsgeraden an $\ln d$, vom Beginn des Wachstums bis zum ersten Erreichen von $30^\circ$. Danach geht es nicht weiter: Ein Winkel kann höchstens um eine halbe Drehung verschieden sein. Der Unterschied **sättigt**.
+$\lambda$ heißt **Lyapunov-Exponent**, $T_2$ ist die **Verdopplungszeit**. In der Ansicht wird $\lambda$ **gemessen**: als Steigung der Ausgleichsgeraden an $\ln d$, vom Beginn des Wachstums bis zum ersten Erreichen von $30^\circ$. Als Unterschied $d$ zählt dabei ein gemeinsames Maß aus beiden Winkeldifferenzen und (umgerechnet) den Differenzen der Winkelgeschwindigkeiten. Danach geht es nicht weiter: Ein Winkel kann höchstens um eine halbe Drehung verschieden sein. Der Unterschied **sättigt**.
 
 Für den Start $120^\circ/120^\circ$ und den Unterschied $0{,}001^\circ$ misst die Simulation $\lambda \approx 1{,}18\ \text{s}^{-1}$, also eine Verdopplung etwa alle $0{,}59\ \text{s}$, und nach rund $9\ \text{s}$ sind $30^\circ$ erreicht. Diese Zahlen gelten nur für diesen Lauf. Andere Starts und kleinere Startunterschiede liefern andere Werte, weil das Wachstum von Ort zu Ort verschieden stark ist. [Messen](?mode=empfind&dk=3&t=20)
 

@@ -41,7 +41,7 @@ export function axes(v: View, r: Rect, xd: readonly [number, number], yd: readon
   for (const t of o.yTicks) {
     const yy = y(t);
     segment(v, area.x, yy, area.x + area.w, yy, t === 0 ? withAlpha(v.th.text, 0.45) : grid, 1);
-    if (lastY - yy < 14) continue;
+    if (lastY - yy < 16) continue;
     lastY = yy;
     text(v, fy(t), area.x - 5, yy + 4, { size: 12, align: 'right', color: v.th.muted });
   }
@@ -53,7 +53,7 @@ export function axes(v: View, r: Rect, xd: readonly [number, number], yd: readon
     const s = fx(t);
     const half = measure(v, s, 12) / 2;
     const cx = Math.max(x(t), area.x + half - 4);
-    if (cx + half > area.x + area.w + 8 - nameW || cx - half < lastX + 6) continue;
+    if (cx + half > area.x + area.w + (nameW ? 2 - nameW : 8) || cx - half < lastX + 6) continue;
     lastX = cx + half;
     text(v, s, cx, area.y + area.h + 16, { size: 12, align: 'center', color: v.th.muted });
   }

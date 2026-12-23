@@ -99,7 +99,7 @@ function drawCurve(v: View, r: Rect, s: VorherState): void {
   const ax = axes(v, { x: r.x, y: r.y, w: r.w, h: r.h - legendH }, [0, tMax], [lo, 3], {
     xTicks: ticks(0, tMax, 6),
     yTicks: ys,
-    fy: (e) => (e === 0 ? '1°' : `10${sup(e)}°`),
+    fy: (e) => (e >= -3 && e <= 3 ? `${v.fmt.num(10 ** e, Math.max(0, -e))}°` : `10${sup(e)}\u2009°`),
     head: v.tr('vCurveHead'),
     xName: 't / s',
   });

@@ -192,7 +192,9 @@ export function chips(v: View, x: number, y: number, w: number, list: readonly C
     const r: Rect = { x: x + (i % cols) * (cw + 6), y: y + Math.floor(i / cols) * (h + 6), w: cw, h };
     const col = mainColor(v);
     box(v, r, c.active ? { fill: withAlpha(col, v.th.dark ? 0.28 : 0.14), stroke: col, width: 2.2 } : {});
-    line(v, c.label, r.x + r.w / 2, r.y + r.h / 2 + 4.5, r.w - 8, { size: 13, weight: 600, align: 'center' });
+    // Zu lange Beschriftungen werden zweizeilig
+    const lines = measure(v, c.label, 12, 600) > r.w - 8 ? wrap(v, c.label, r.w - 8, 12) : [c.label];
+    lines.forEach((ln, k) => line(v, ln, r.x + r.w / 2, r.y + r.h / 2 + 4.5 + (k - (lines.length - 1) / 2) * 13, r.w - 8, { size: lines.length > 1 ? 12 : 13, weight: 600, align: 'center' }));
     v.hit(c.id, r, c.aria ?? c.label);
   });
   return Math.ceil(list.length / cols) * (h + 6) - 6;

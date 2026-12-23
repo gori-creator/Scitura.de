@@ -57,11 +57,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   text(v, `${v.tr('qTitle', { n: s.n })} · ${v.tr(task.level === 'basic' ? 'qBasic' : 'qAdvanced')}`, x, y + 16, { size: wide ? 16 : 14, weight: 700, color: accent });
   if (wide) text(v, score, c.x + c.w - 12, y + 16, { size: 12.5, color: v.th.muted, align: 'right' });
   y += 24;
-  const sideW = wide && task.figure ? Math.min(250, full * 0.36) : 0;
+  const sideW = wide && task.figure ? Math.min(310, full * 0.4) : 0;
   const w = sideW ? full - sideW - 14 : full;
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 14.5 : 13, weight: 500 }) + 6;
   if (task.figure) {
-    if (wide) figure(v, { x: c.x + c.w - 10 - sideW, y: c.y + 34, w: sideW, h: 150 }, task);
+    if (wide) figure(v, { x: c.x + c.w - 10 - sideW, y: c.y + 34, w: sideW, h: Math.max(150, Math.min(270, bottom - c.y - 40)) }, task);
     else {
       // Am Handy nur, wenn darunter Platz für Antworten und Rückmeldung bleibt
       const need = task.options ? 250 : 110;

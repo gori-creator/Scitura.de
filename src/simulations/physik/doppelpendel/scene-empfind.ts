@@ -30,8 +30,11 @@ export const shownDoubling = (fit: Growth): number | null => {
 /** Winkel als „0,001°“ oder „10⁻⁵°“. */
 export function deltaText(t: Pick<Tv, 'fmt'>, delta: number): string {
   if (delta === 0) return '0°';
-  return delta >= 0.001 ? `${t.fmt.num(delta, 3)}°` : `${sci(t, delta, 0)}°`;
+  return delta >= 0.001 ? `${t.fmt.num(delta, 3)}°` : `${sci(t, delta, 0)}\u2009°`;
 }
+
+/** Sehr kleine Höchstwerte nicht als 0,00 anzeigen. */
+const maxText = (t: Tv, max: number): string => fx(t, max, max < 0.1 ? 4 : 2);
 
 export function empfindMessage(t: Tv, s: EmpfindState): Message {
   if (s.delta === 0) return { tone: 'ok', text: t.tr('eSame') };
@@ -39,7 +42,7 @@ export function empfindMessage(t: Tv, s: EmpfindState): Message {
   if (s.hidden) return { tone: 'info', text: t.tr('eHidden', { d }) };
   const l = shownLambda(s.fit);
   if (l === null) {
-    return { tone: 'ok', text: t.tr(s.fit.saturatedAt === null ? 'eRegular' : 'eShort', { d, max: fx(t, Math.max(...s.diff.map((p) => p.d)), 2), t: fx(t, s.fit.saturatedAt ?? T_END, 1) }) };
+    return { tone: 'ok', text: t.tr(s.fit.saturatedAt === null ? 'eRegular' : 'eShort', { d, max: maxText(t, Math.max(...s.diff.map((p) => p.d))), t: fx(t, s.fit.saturatedAt ?? T_END, 1) }) };
   }
   return { tone: 'no', text: t.tr('eChaos', { d, T: fx(t, shownDoubling(s.fit)!, 2), s: fx(t, s.fit.saturatedAt!, 1) }) };
 }
@@ -60,7 +63,7 @@ export function drawEmpfind(v: View, r: Rect, s: EmpfindState): void {
 
   const list = DELTA_KEYS.map((k) => ({
     id: `dk-${k}`,
-    label: k === 'gleich' ? v.tr('eSameChip') : `10${k === '1' ? '⁻¹' : k === '3' ? '⁻³' : k === '5' ? '⁻⁵' : '⁻⁷'}°`,
+    label: k === 'gleich' ? v.tr('eSameChip') : k === '1' ? `${v.fmt.num(0.1, 1)}°` : k === '3' ? `${v.fmt.num(0.001, 3)}°` : `10${k === '5' ? '⁻⁵' : '⁻⁷'}\u2009°`,
     aria: k === 'gleich' ? v.tr('eSameChip') : v.tr('eChip', { k }),
     active: k === 'gleich' ? s.delta === 0 : Math.abs(s.delta - 10 ** -Number(k)) < s.delta * 0.01,
   }));
@@ -101,7 +104,7 @@ function drawDifference(v: View, r: Rect, s: EmpfindState): void {
   const ax = axes(v, { x: r.x, y: r.y, w: r.w, h: r.h - legendH }, [0, T_END], [lo, 3], {
     xTicks: ticks(0, T_END, 6),
     yTicks: ys,
-    fy: (e) => (e === 0 ? '1°' : e === 1 ? '10°' : `10${supInt(e)}°`),
+    fy: (e) => (e >= -3 && e <= 3 ? `${v.fmt.num(10 ** e, Math.max(0, -e))}°` : `10${supInt(e)}\u2009°`),
     head: v.tr('eHead'),
     xName: 't / s',
   });

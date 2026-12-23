@@ -40,7 +40,7 @@ $$
 d(t) \approx d_0 \cdot e^{\lambda t}, \qquad T_2 = \frac{\ln 2}{\lambda}
 $$
 
-$\lambda$ is called the **Lyapunov exponent**, $T_2$ is the **doubling time**. In the view $\lambda$ is **measured**: as the slope of the fitted line to $\ln d$, from the start of the growth until $30^\circ$ is first reached. After that it cannot go on: an angle can differ by at most half a turn. The difference **saturates**.
+$\lambda$ is called the **Lyapunov exponent**, $T_2$ is the **doubling time**. In the view $\lambda$ is **measured**: as the slope of the fitted line to $\ln d$, from the start of the growth until $30^\circ$ is first reached. The difference $d$ is a combined measure of both angle differences and (rescaled) angular velocity differences. After that it cannot go on: an angle can differ by at most half a turn. The difference **saturates**.
 
 For the start $120^\circ/120^\circ$ and a difference of $0.001^\circ$ the simulation measures $\lambda \approx 1.18\ \text{s}^{-1}$, so a doubling about every $0.59\ \text{s}$, and after roughly $9\ \text{s}$ $30^\circ$ is reached. These numbers hold for this run only. Other starts and smaller start differences give other values, because the growth is not equally strong everywhere. [Measure](?mode=empfind&dk=3&t=20)
 
