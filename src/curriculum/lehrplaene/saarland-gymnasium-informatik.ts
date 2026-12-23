@@ -101,6 +101,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.4.1",
               title: L("Zwei-Spieler-Spiele, Spielbäume und Turing-Test", "Two-player games, game trees and the Turing test"),
               summary: L("Spiele wie NIM, Tic-Tac-Toe oder 4 Gewinnt, Spielbaum mit Wurzel, Knoten und Blättern, Unterscheidung menschlicher und maschineller Gegner.", "Games such as Nim, tic-tac-toe or Connect Four, game tree with root, nodes and leaves, telling human and machine opponents apart."),
+              simulations: ["spielbaum"],
             },
           ],
         },
