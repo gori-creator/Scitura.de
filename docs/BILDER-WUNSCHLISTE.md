@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r115-<lauf>`.
 
-Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Scheibe, Vigenère-Quadrat, Texte und Diagramme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Alltagsbezüge. 14 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vigenere.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Scheibe, Vigenère-Quadrat, Texte und Diagramme zeichnet die Simulation selbst, weil sie sich ändern; die Fotos zeigen Alltagsbezüge. 13 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/vigenere.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -16,6 +16,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 | 2 | `tapete.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
 | 3 | `schreibmaschine.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
 | 4 | `faltkarte.webp` | 512 × 384 | transparent | vigenere | mittel | offen |
+| 5 | `lineal.webp` | 512 × 384 | transparent | vigenere | hoch | offen |
 
 ### Wo und warum
 
@@ -25,6 +26,7 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 | 2 | Kasiski: Wiederholungen suchen (Muster) | ca. 220 × 150 / ca. 170 × 110 | Muster aus gleichen Blüten |
 | 3 | Häufigkeiten | ca. 180 × 120 / ca. 170 × 110 | gezeichnete Schreibmaschine |
 | 4 | Kasiski: Schritt Knacken | ca. 220 × 130 / ca. 170 × 110 | gefaltete Karte mit Weg |
+| 5 | Kasiski: Abstände; Üben | ca. 220 × 130 / ca. 170 × 110 | Lineal mit Teilstrichen |
 
 ### Prompts
 
@@ -32,7 +34,8 @@ Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4).
 2. `tapete.webp`: „A short piece of wallpaper roll, partly unrolled, with a clearly repeating simple flower pattern in two muted colours“
 3. `schreibmaschine.webp`: „A vintage mechanical typewriter in dark green seen from the front at a slight angle, blank keys without letters“
 4. `faltkarte.webp`: „A folded paper map, opened in three panels, with a simple winding path drawn on it, no place names“
-5. Titelbild (`vigenere.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a square grid of letter tiles with one row and one column highlighted, next to a key“
+5. `lineal.webp`: „A wooden school ruler lying diagonally, seen slightly from above, clear dark tick marks along one edge, longer marks at regular intervals, no numbers“
+6. Titelbild (`vigenere.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a square grid of letter tiles with one row and one column highlighted, next to a key“
 
 ## Runde 114 · Informatik: Bilder für `haeufigkeitsanalyse` · offen (22.12.2026)
 

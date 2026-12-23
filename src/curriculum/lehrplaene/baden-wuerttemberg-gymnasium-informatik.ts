@@ -72,9 +72,8 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
         {
           code: "8.4",
           title: L("IMP Informatik: Informationsgesellschaft und Datensicherheit", "IMP computer science: information society and data security"),
-          simulations: ["vigenere"],
           summary: L("Vigenère-Verfahren und Angriff darauf, Transposition (Skytale), One-Time-Pad als absolut sicheres Verfahren, Kerckhoffs-Prinzip, moderne symmetrische Verfahren, Verschlüsseln eigener Daten, Datensammlung (Tracking, Cookies) und Schutz.", "Vigenère cipher and an attack on it, transposition (scytale), the one-time pad as absolutely secure, Kerckhoffs principle, modern symmetric methods, encrypting own data, data collection (tracking, cookies) and protection."),
-          simulations: ["transposition"],
+          simulations: ["transposition", "vigenere"],
         },
         {
           code: "8.M1",

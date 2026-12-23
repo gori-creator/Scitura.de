@@ -4615,6 +4615,7 @@ Steckbrief: `docs/informatik/steckbriefe/vigenere.md`. Ablage `src/assets/sims/v
 | `schloss` | `src/assets/sims/vigenere/zahlenschloss.webp` (aus `caesar/zahlenschloss.webp`) | wie dort | Verschlüsseln, Knacken (Schritt 5), Üben | Zahlenschloss mit Buchstabenrädern |
 | `lupe` | `src/assets/sims/vigenere/lupe.webp` (aus `farben/lupe.webp`) | wie dort | Quadrat, Häufigkeiten, Suchen, Üben | Lupe über drei Buchstaben |
 | `notiz` | `src/assets/sims/vigenere/notizblock.webp` (aus `objekte-klassen/notizblock.webp`) | wie dort | Verschlüsseln, Teiler, Üben | Ringblock mit Zeilen |
+| `lineal` | `src/assets/sims/vigenere/lineal.webp` | 512 × 384 | Abstände, Üben | Lineal mit Teilstrichen |
 | `massband` | `src/assets/sims/vigenere/massband.webp` | 512 × 384 | Abstände, Üben | aufgerolltes Maßband |
 | `tapete` | `src/assets/sims/vigenere/tapete.webp` | 512 × 384 | Wiederholungen suchen | Muster aus gleichen Blüten |
 | `steine` | `src/assets/sims/vigenere/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | wie dort | Verschlüsseln, Üben | sechs Holzsteine mit Buchstaben |
