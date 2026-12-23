@@ -63,6 +63,70 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhausef
 |---|---|---|---|
 | 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
 
+## Runde 71 · Informatik: Bilder für `3d-modellierung` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–70 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r71-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Die Modelle, das Dreiecksnetz und die Schichten rechnet und zeichnet die Simulation selbst, weil jede Fläche stimmen muss; die Fotos zeigen echte Gegenstände, Drucker und Drucke. Sieben Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drucker.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 2 | `lochwuerfel.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 3 | `tasse.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 4 | `anhaenger.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 5 | `spielfigur.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 6 | `stuetzen.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 7 | `druckkopf.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 8 | `schichtbild.webp` | 384 × 384 | transparent | 3d-modellierung | hoch | offen |
+| 9 | `filament.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 10 | `zahnrad.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+| 11 | `messschieber.webp` | 384 × 384 | transparent | 3d-modellierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Schichten; Üben | 262 × 160 / 306 × 70 | gezeichneter 3D-Drucker | Zeigt das Gerät, um das es geht. |
+| 2 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Würfel mit Loch | Vorlage „Würfel mit Loch“. |
+| 3 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Tasse | Vorlage „Tasse“. |
+| 4 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichneter Schlüsselanhänger | Vorlage „Schlüsselanhänger“. |
+| 5 | Bauen; Üben | 312 × 130 / 76 × 57 | gezeichnete Spielfigur | Vorlage „Spielfigur“. |
+| 6 | Üben | 270 × 206 / 287 × 165 | gezeichneter Überhang mit Stützen | Zeigt Stützen am echten Druck. |
+| 7 | Üben | 270 × 206 / 287 × 165 | gezeichnete Düse über Bahnen | Zeigt, wie Schichten entstehen. |
+| 8 | Üben | 270 × 206 / 287 × 165 | gezeichnete Schichten einer Kuppel | Stufen auf runden Flächen. |
+| 9 | Üben | 270 × 206 / 287 × 165 | gezeichnete Spule | Material für den Druck. |
+| 10 | Üben | 270 × 206 / 287 × 165 | gezeichnetes Zahnrad | Teil aus Zylinder und Quadern. |
+| 11 | Üben | 270 × 206 / 287 × 165 | gezeichneter Messschieber | Maße nehmen, bevor man modelliert. |
+
+### Prompts
+
+1. > A small desktop 3D printer with an open frame, one print head and a half-finished orange plastic vase on the print bed, screen switched off, no writing, no logos
+2. > A blue 3D-printed plastic cube with a square hole going straight through from top to bottom, seen from slightly above so that the hole is clearly visible, fine horizontal print layers
+3. > A plain empty blue ceramic mug with straight sides and an angular handle on the right, seen slightly from above so that the empty inside is visible
+4. > A flat orange 3D-printed plastic key ring tag, rounded at one end with a hole and a steel key ring through it, blank surface without any writing
+5. > A single red pawn-like board game piece with a round ball head, a slim neck and a wide round foot, plain plastic
+6. > A 3D-printed plastic part shaped like an upside-down letter L with a long overhang, thin vertical support pillars standing under the overhang, clearly visible, grey plastic
+7. > Close-up of a 3D printer brass nozzle laying down a line of melted orange plastic on top of several visible plastic layers
+8. > A 3D-printed white plastic dome with coarse, clearly visible horizontal layer steps like a staircase, seen from the side
+9. > A round spool of bright orange 3D printing filament, the loose end sticking out, no label, no writing
+10. > A single green plastic gear wheel with twelve teeth and a round hole in the centre, seen from the front at a slight angle
+11. > A steel vernier caliper lying diagonally with slightly opened jaws, blank scale without any digits, only fine lines
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `3d-modellierung` | a wooden desk with a small open-frame 3D printer that has just printed a blue cube with a square hole, in front of it a red ball-headed game piece, an orange key ring tag and a spool of orange filament, soft light from the left, no people, no writing, no digits | offen |
+
 ## Runde 70 · Informatik: Bilder für `mikrocontroller` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–69 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r70-<lauf>`.
