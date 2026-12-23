@@ -1,5 +1,41 @@
 # Bilder-Wunschliste
 
+## Runde 127 · Informatik: Bilder für `spielbaum` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r127-<lauf>`.
+
+Bäume, Hölzer, Bretter und Zahlen zeichnet die Simulation selbst; die Fotos zeigen den Alltagsbezug. Fünf weitere Fotos (Münzen, Würfel, Notizblock, Lupe, Sanduhr) sind übernommen. Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 2 | `spielsteine.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 3 | `schachbrett.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 4 | `weggabelung.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 5 | `pokal.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 6 | `tictactoe-brett.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 7 | `scheibenspiel.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 8 | `namensschilder.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 9 | `spielbaum.webp` (Titelbild) | wie `docs/VORSCHAUBILDER.md` | voll | vorschau | mittel | offen |
+
+### Prompts und Stellen
+
+| Nr. | Stelle | Prompt |
+|---|---|---|
+| 1 | NIM spielen, Üben | A small pile of wooden matches with red heads, several lying side by side |
+| 2 | Gewinnstellungen, Große Spiele, Üben | A handful of round flat wooden game pieces in two colours |
+| 3 | Große Spiele, Üben | A wooden chess board seen at a slight angle with a few plain chess pieces |
+| 4 | Spielbaum, Minimax, Üben | A small toy model of a forking path in a meadow, one path splitting into two, seen from above at an angle |
+| 5 | NIM (gewonnen), Üben | A simple golden trophy cup without engraving |
+| 6 | Tic-Tac-Toe, Zählen, Üben | A wooden tic-tac-toe board with wooden crosses and rings, a few pieces placed |
+| 7 | Große Spiele | A generic upright toy rack with a grid of round holes, partly filled with red and yellow discs, no brand design |
+| 8 | Turing-Test | Two blank folded paper name plates standing next to each other |
+| 9 | Titelkarte | A wooden tic-tac-toe board next to a few matches and a small branching tree made of wooden beads and sticks (Stil wie `docs/VORSCHAUBILDER.md`) |
+
 ## Runde 126 · Informatik: Bilder für `sprachmodell` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r126-<lauf>`.
