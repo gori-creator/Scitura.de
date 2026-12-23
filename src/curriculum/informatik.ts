@@ -1001,8 +1001,8 @@ export const informatik: Subject = {
             slug: L('diffie-hellman', 'diffie-hellman'),
             title: L('Schlüsseltausch nach Diffie-Hellman', 'Key exchange with Diffie-Hellman'),
             summary: L(
-              'Alice und Bob vereinbaren über eine abgehörte Leitung einen Schlüssel: erst mit Farben, dann mit Resten. Dazu der Angriff durch Ausprobieren und der Mann in der Mitte. Mit Aufgaben.',
-              'Alice and Bob agree on a key over a bugged line: first with paint, then with remainders. Plus the attack by trying out and the man in the middle. With tasks.',
+              'Alice und Bob vereinbaren über eine abgehörte Leitung einen Schlüssel: erst mit Farben, dann mit Resten. Außerdem zeigt die Simulation den Angriff durch Ausprobieren und den Mann in der Mitte. Mit Aufgaben.',
+              'Alice and Bob agree on a key over a bugged line: first with paint, then with remainders. The simulation also shows the attack by trying out and the man in the middle. With tasks.',
             ),
             grades: [11, 13],
             keywords: L(
