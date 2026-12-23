@@ -74,7 +74,9 @@ function scene(v: View, rr: Rect, s: ComptonState, phase: number): void {
   };
   polyline(v, [[cx, cy], [cx + len, cy]], withAlpha(v.th.muted, 0.7), 1, [4, 4]);
   wave(cx - len - 10, cy, 0, s.l0, len, mainColor(v));
-  wave(cx + 12 * Math.cos(phi), cy - 12 * Math.sin(phi), -phi, l2, len - 12, badColor(v));
+  // Nahe 180° läge die gestreute Welle auf der einlaufenden: dann etwas nach oben versetzen.
+  const lift = Math.max(0, s.phi - 150) * 0.5;
+  wave(cx + 12 * Math.cos(phi), cy - 12 * Math.sin(phi) - lift, -phi, l2, len - 12, badColor(v));
   dot(v, cx, cy, 8, v.th.series[2]!);
   if (s.phi > 0 && !s.hidden) {
     const ra = (recoilAngle(s.l0, s.phi) * Math.PI) / 180;

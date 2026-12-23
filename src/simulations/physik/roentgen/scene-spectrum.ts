@@ -105,7 +105,9 @@ function chart(v: View, rr: Rect, s: SpectrumState): void {
   if (hasLines(s.U, s.anode)) {
     const xa = a.x(byL ? lambdaOf(s.anode.Ka) : s.anode.Ka);
     const xb = a.x(byL ? lambdaOf(s.anode.Kb) : s.anode.Kb);
-    const peakY = (E: number) => a.y(byL ? spectrumLambda(lambdaOf(E), s.U, s.anode, s.I) : spectrumEnergy(E, s.U, s.anode, s.I));
+    // Beim Vergleich über die höhere der beiden Kurven schreiben, damit keine Linie durch die Schrift läuft.
+    const value = (E: number, U: number) => (byL ? spectrumLambda(lambdaOf(E), U, s.anode, s.I) : spectrumEnergy(E, U, s.anode, s.I));
+    const peakY = (E: number) => a.y(Math.max(value(E, s.U), s.U2 ? value(E, s.U2) : 0));
     // Kα liegt bei größerer Wellenlänge (kleinerer Energie) als Kβ: Beschriftung jeweils nach außen.
     const alphaRight = xa > xb;
     subText(g, 'K_α', xa + (alphaRight ? 4 : -4), Math.max(a.area.y + 26, peakY(s.anode.Ka) + 4), { size: 13, family: v.th.font, weight: 700, color: v.th.text, align: alphaRight ? 'left' : 'right', halo: v.th.bg });

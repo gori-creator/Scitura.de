@@ -76,8 +76,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const list = quizShots(v, task);
   if (wide) {
     photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 4), 170);
-    photoGrid(v, x, Math.max(y + 6, c.y + 300), w, bottom, list.slice(4, 8), 170);
-  } else photoGrid(v, x, y + 4, full, bottom, list.slice(0, 2), 150);
+    photoGrid(v, x, Math.max(y + 6, c.y + 250), w, bottom, list.slice(4, 8), 240);
+  } else photoGrid(v, x, y + 4, full, bottom, list.slice(0, 4), 150);
 }
 
 function drawOption(v: View, rr: Rect, lines: string[], label: string, i: number, s: QuizState, accent: string): void {

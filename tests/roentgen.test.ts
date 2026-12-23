@@ -288,7 +288,7 @@ describe('Eingaben und Beispiele', () => {
   });
   it('mindestens zwölf Beispiele, alle Werte stehen in den Parametern', () => {
     expect(PRESETS.length).toBeGreaterThanOrEqual(12);
-    const keys = new Map(sim.params.map((p) => [p.key, p]));
+    const keys = new Map<string, (typeof sim.params)[number]>(sim.params.map((p) => [p.key, p]));
     for (const preset of PRESETS)
       for (const [k, v] of Object.entries(preset.values)) {
         const p = keys.get(k)!;

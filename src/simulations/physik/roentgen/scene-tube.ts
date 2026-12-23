@@ -152,8 +152,13 @@ function tube(v: View, rr: Rect, s: TubeState, phase: number): void {
   text(v, `U = ${v.fmt.num(s.U, 0)} kV`, x0, by, { weight: 700 });
   text(v, `I = ${v.fmt.num(s.I, 0)} mA`, x0, by - 17, { weight: 700 });
   text(v, say(v, 'Röntgenstrahlung', 'X-rays'), x1, by, { align: 'right', color: v.th.series[1]! });
-  if (s.I > 0) arrow(v, kx + 20, cy - hh - 8, ax - 20, cy - hh - 8, mainColor(v), 1.6);
-  if (s.I > 0) text(v, say(v, 'Elektronen', 'electrons'), (kx + ax) / 2, cy - hh - 14, { align: 'center', color: mainColor(v) });
+  if (s.I <= 0) return;
+  // Schmal ist über der Röhre kein Platz: Die Richtung steht dann unter der Röhre.
+  if (v.compact) text(v, say(v, 'Elektronen →', 'electrons →'), (kx + ax) / 2 - 8, by - 17, { align: 'center', color: mainColor(v) });
+  else {
+    arrow(v, kx + 20, cy - hh - 8, ax - 20, cy - hh - 8, mainColor(v), 1.6);
+    text(v, say(v, 'Elektronen', 'electrons'), (kx + ax) / 2, cy - hh - 14, { align: 'center', color: mainColor(v) });
+  }
 }
 
 export function tubeShots(v: Pick<View, 'lang'>, s: TubeState): Shot[] {

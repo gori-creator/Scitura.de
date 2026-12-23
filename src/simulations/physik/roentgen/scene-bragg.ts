@@ -160,7 +160,7 @@ function scanChart(v: View, rr: Rect, s: BraggState): void {
     const th = TH_MIN + (i / n) * (TH_MAX - TH_MIN);
     return [th, counterRate(th, s.crystal.d, s.U, s.anode, s.I)] as const;
   });
-  const top = 1.25 * Math.max(1e-12, ...data.map((q) => q[1]));
+  const top = 1.45 * Math.max(1e-12, ...data.map((q) => q[1]));
   const a = axes(v, rr, { xMin: 0, xMax: TH_MAX, yMax: top, yNumbers: false, xTicks: [0, 10, 20, 30, 40], xLabel: say(v, 'Glanzwinkel θ in °', 'glancing angle θ in °'), yLabel: say(v, 'Zählrate (relativ)', 'count rate (relative)') });
   if (s.hidden) return;
   const limit = TH_MIN + s.scan * (TH_MAX - TH_MIN);
@@ -176,7 +176,7 @@ function scanChart(v: View, rr: Rect, s: BraggState): void {
       const x = a.x(th);
       if (x - lastX < 24) return;
       lastX = x;
-      subText(v.g, `n=${i + 1}`, x, a.area.y + 8, { size: 12, family: v.th.font, weight: 600, color: v.th.muted, halo: v.th.bg });
+      subText(v.g, `n=${i + 1}`, x + 15, a.area.y + 8, { size: 12, family: v.th.font, weight: 600, color: v.th.muted, halo: v.th.bg });
     });
   }
 }
@@ -203,7 +203,7 @@ export function drawBragg(v: View, r: Rect, s: BraggState, phase: number): void 
     const cH = Math.min(150, h * 0.37);
     lattice(v, { x: p.left.x, y, w: p.left.w, h: lH }, s, phase);
     scanChart(v, { x: p.left.x, y: y + lH + 8, w: p.left.w, h: cH }, s);
-    const th = table(v, p.left.x, y + lH + cH + 16, p.left.w, head, [rows[2]!, rows[5]!, rows[6]!], { widths: [1.4, 1], rowH: 19 });
+    const th = table(v, p.left.x, y + lH + cH + 16, p.left.w, head, [rows[1]!, rows[2]!, rows[5]!, rows[6]!], { widths: [1.4, 1], rowH: 19 });
     tail(v, p, y + lH + cH + th + 24, braggMessage(v, s), braggShots(v, s));
   }
 }

@@ -89,7 +89,7 @@ function section(v: View, rr: Rect, s: XrayState): void {
   const top = rr.y + 34;
   const h = rr.h - 42;
   const mid = top + h / 2;
-  const rad = Math.min(h / 2 - 2, (s.thickness / 30) * (h / 2) + h * 0.1);
+  const rad = Math.max(2, Math.min(h / 2 - 2, (s.thickness / 30) * (h / 2) + h * 0.1));
   for (let i = -6; i <= 6; i++) polyline(v, [[X(i / 7), rr.y + 22], [X(i / 7), mid - rad - 3]], withAlpha(v.th.series[1]!, 0.55), 1.4);
   g.save();
   g.fillStyle = withAlpha(v.th.series[3]!, 0.3);
