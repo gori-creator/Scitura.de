@@ -365,6 +365,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Nachweis und Absorption von Strahlung, biologische Wirkung, Medizin und Strahlenschutz.',
           'Detection and absorption of radiation, biological effects, medicine and radiation protection.',
         ),
+        simulations: ['strahlenschutz'],
       },
       {
         code: '10.3',
@@ -583,7 +584,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Spektrum elektromagnetischer Strahlung, ionisierende Strahlung, Geiger-Müller-Zählrohr und biologische Wirkungen.',
           'Spectrum of electromagnetic radiation, ionising radiation, the Geiger–Müller counter and biological effects.',
         ),
-        simulations: ['radioaktiver-zerfall', 'em-spektrum'],
+        simulations: ['radioaktiver-zerfall', 'em-spektrum', 'strahlenschutz'],
       },
       {
         code: 'GK-4.2',

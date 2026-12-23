@@ -627,6 +627,69 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 12 | `tabellenkalkulation` | a school desk with an open laptop showing an empty dark screen, next to it a squared sheet of paper with an empty hand-ruled table, a pencil, a few coins and an apple, soft light from the left, no people, no writing, no digits | offen |
 
+## Runde 140 · Physik: Bilder für `strahlenschutz` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r140-<lauf>`.
+
+Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Materialien und Orte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/strahlenschutz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dosimeter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 2 | `radonmessgeraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 3 | `betonstein.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 4 | `plexiglasscheibe.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 5 | `bleibehaelter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 6 | `ct-geraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 7 | `zahnroentgen.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 8 | `fenster-gekippt.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 9 | `granit.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 10 | `pilze.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 11 | `strahlenwarnzeichen.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 12 | `schutzhandschuhe.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Dosisgrößen, Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dosimeter |
+| 2 | Dosisgrößen, Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Kasten mit Schlitzen |
+| 3 | Abschirmung Gamma, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Block |
+| 4 | Abschirmung Beta | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Platte |
+| 5 | Regeln, Abstand, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Behälter |
+| 6 | Alltag (mit CT), Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Ring mit Liege |
+| 7 | Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Zähne auf Leuchtfläche |
+| 8 | Alltag (Radon) | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes gekipptes Fenster |
+| 9 | Alltag (Boden und Gestein) | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Stein |
+| 10 | Alltag (Nahrung) | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Pilze |
+| 11 | Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dreieck mit Symbol |
+| 12 | Regeln, Abschirmung Alpha, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Handschuh |
+
+### Prompts
+
+1. > A small generic electronic personal dosimeter with a blank dark display and a clip, no brand
+2. > A small generic radon measuring device, a flat grey box with air slits and a blank display, no brand
+3. > A rough grey concrete block with visible small stones, seen at a slight angle
+4. > A thick clear acrylic glass plate standing upright in two small holders, edges slightly greenish-blue, seen at a slight angle
+5. > A small closed grey lead storage container with a thick lid, plain without any labels
+6. > A generic white computed tomography scanner with a patient table, empty, no brand
+7. > A generic dental X-ray image of a few teeth on a light box, no writing, no names
+8. > A white wooden window tilted open for ventilation, seen from inside, plain wall around cut away
+9. > A rough granite rock with pink, grey and black crystals
+10. > Two porcini mushrooms with brown caps and thick stems, freshly picked
+11. > A yellow triangular metal warning sign with the black radiation trefoil symbol, no text, seen from the front
+12. > A pair of blue disposable laboratory protective gloves lying flat
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/strahlenschutz.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `strahlenschutz` | a generic radiation counter with a probe on a light wooden table, next to it a small closed lead container, a thick lead brick and a sheet of paper, no people, no writing | offen |
+
 ## Runde 134 · Informatik: Bilder für `quantenbit` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r134-<lauf>`.

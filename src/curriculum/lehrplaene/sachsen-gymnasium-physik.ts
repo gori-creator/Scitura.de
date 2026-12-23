@@ -221,7 +221,7 @@ const K9: CurriculumUnit[] = [
     code: 'W1',
     title: L('Natürliche Radioaktivität (Wahlbereich)', 'Natural radioactivity (optional)'),
     summary: L('Zählrohr, Durchdringungsvermögen und Reichweite der Strahlung, Nulleffekt und Anwendungen.', 'Geiger counter, penetration and range of radiation, background radiation and applications.'),
-    simulations: ['radioaktiver-zerfall'],
+    simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
   },
   {
     code: 'W2',
@@ -522,7 +522,7 @@ const J12: CurriculumUnit[] = [
     code: 'LK-W1',
     title: L('Eigenschaften der Atomkerne (Wahlbereich Leistungskurs)', 'Properties of atomic nuclei (optional, advanced course)'),
     summary: L('Strahlungsarten, Kernumwandlungen, Zerfallsgesetz und Wechselwirkung mit Materie.', 'Types of radiation, nuclear transformations, the decay law and interaction with matter.'),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: 'LK-W2',

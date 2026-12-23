@@ -343,7 +343,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Aufbau des Atoms und Isotope, Arten ionisierender Strahlung, Zerfallsgleichungen, Halbwertszeit und Aktivität, Strahlenschutz; Kernspaltung und Kernfusion qualitativ.',
             'Structure of the atom and isotopes, kinds of ionising radiation, decay equations, half-life and activity, radiation protection; nuclear fission and fusion qualitatively.',
           ),
-          simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+          simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
         },
         {
           code: '2.3.2',

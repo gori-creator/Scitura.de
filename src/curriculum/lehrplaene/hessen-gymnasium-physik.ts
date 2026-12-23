@@ -1234,7 +1234,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
-              simulations: ['radioaktiver-zerfall'],
+              simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
             },
             {
               code: '9.3',
@@ -1553,6 +1553,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
+              simulations: ['strahlenschutz'],
             },
             {
               code: '9.3',
