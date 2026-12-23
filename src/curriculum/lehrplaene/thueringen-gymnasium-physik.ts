@@ -141,7 +141,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Temperatur und Teilchenmodell, Wärme und spezifische Wärmekapazität, Wärmeausdehnung und Anomalie des Wassers, Arten der Wärmeübertragung, Aggregatzustände; Klimawandel und Wärmekraftmaschinen.',
             'Temperature and the particle model, heat and specific heat capacity, thermal expansion and the anomaly of water, kinds of heat transfer, states of matter; climate change and heat engines.',
           ),
-          simulations: [],
+          simulations: ['teilchenmodell', 'waermeausdehnung', 'waermetransport', 'waermekraftmaschine', 'treibhauseffekt'],
         },
         {
           code: '2.1.8',
@@ -237,7 +237,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
             'Temperatur und Teilchenmodell, Wärme und spezifische Wärmekapazität, Wärmeausdehnung und Anomalie des Wassers, Arten der Wärmeübertragung, Aggregatzustände; Klimawandel und Wärmekraftmaschinen.',
             'Temperature and the particle model, heat and specific heat capacity, thermal expansion and the anomaly of water, kinds of heat transfer, states of matter; climate change and heat engines.',
           ),
-          simulations: [],
+          simulations: ['teilchenmodell', 'waermeausdehnung', 'waermetransport', 'waermekraftmaschine', 'treibhauseffekt'],
         },
         {
           code: '2.1.8',

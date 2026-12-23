@@ -32,7 +32,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
 | `treibhauseffekt` | Treibhauseffekt | Physik | 8–13 | fertig (Informatik-Niveau) | `ausbau/treibhauseffekt` |
-| `waermekraftmaschine` | Wärmekraftmaschine und Wärmepumpe | Physik | 8–13 | läuft (Sitzung A) | `ausbau/waermekraftmaschine` |
+| `waermekraftmaschine` | Wärmekraftmaschine und Wärmepumpe | Physik | 8–13 | fertig (Informatik-Niveau) | `ausbau/waermekraftmaschine` |
 | `potentialtopf` | Potentialtopf | Physik | 12–13 | läuft (Sitzung A) | `ausbau/potentialtopf` |
 | `wechselstrom` | Wechselstrom und Zeigerdiagramm | Physik | 11–13 | läuft (Sitzung A) | `ausbau/wechselstrom` |
 | `kleine-schritte` | Methode der kleinen Schritte | Physik | 10–13 | offen |  |

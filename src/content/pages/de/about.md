@@ -18,7 +18,7 @@ Mathematik, Physik und Chemie versteht man am besten, wenn man selbst ausprobier
 
 ## Wer dahintersteht
 
-Scitura ist ein Projekt von mir, Louis Bugert. Ich bin Student im ersten Semester und war vor kurzer Zeit selbst noch Schüler. Ich weiß deshalb noch gut, wie Unterricht von der anderen Seite des Pults aussieht. An der Sammlung habe ich lange gearbeitet, und sie wächst weiter – inzwischen 264 Simulationen entlang der Lehrpläne aller 16 Bundesländer, für Mathematik, Physik und Chemie.
+Scitura ist ein Projekt von mir, Louis Bugert. Ich bin Student im ersten Semester und war vor kurzer Zeit selbst noch Schüler. Ich weiß deshalb noch gut, wie Unterricht von der anderen Seite des Pults aussieht. An der Sammlung habe ich lange gearbeitet, und sie wächst weiter – inzwischen 265 Simulationen entlang der Lehrpläne aller 16 Bundesländer, für Mathematik, Physik und Chemie.
 
 ## Technik
 

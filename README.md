@@ -15,7 +15,7 @@ Kostenlose, interaktive Simulationen für den **Mathematik-, Physik- und Chemieu
 
 ## Was die Seite kann
 
-- **264 fertige Simulationen** (105 Mathematik, 60 Physik, 99 Chemie) entlang der KMK-Bildungsstandards, Klassen 5–13 und teils Uni – von Bruchteilen und Satz des Pythagoras über Funktionen, Stochastik und Analysis bis zu Mechanik, Optik, Elektrizität, Schwingungen und Quantenphysik, und in Chemie vom Teilchenmodell über Redox und Säuren bis zu Organik und Gleichgewichten.
+- **265 fertige Simulationen** (105 Mathematik, 61 Physik, 99 Chemie) entlang der KMK-Bildungsstandards, Klassen 5–13 und teils Uni – von Bruchteilen und Satz des Pythagoras über Funktionen, Stochastik und Analysis bis zu Mechanik, Optik, Elektrizität, Schwingungen und Quantenphysik, und in Chemie vom Teilchenmodell über Redox und Säuren bis zu Organik und Gleichgewichten.
 - **Länder-Lehrpläne:** Gymnasium, Mathematik, Physik und Chemie, für alle 16 Bundesländer – mit Ansicht nach Jahrgangsstufe und Lernbereich.
 - **Lernspiel Zahlenfabrik:** Fabrik-Spiel zum Rechnen für Klasse 5–9 mit über 30 Kapiteln, Tagesrätsel, eigenem Level-Baukasten und offener Welt (`src/spiele/`).
 - **Optionale Bilder:** Simulationen können Fotos nutzen (Liste mit Bild-Prompts in [`docs/BILDER.md`](docs/BILDER.md)); fehlt ein Bild, wird eine gezeichnete Ersatzgrafik verwendet.
