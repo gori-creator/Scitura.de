@@ -18,7 +18,8 @@ export interface ClockState {
   hidden: boolean;
 }
 
-export const clockLength = (p: number, g: number): number => order(g, p);
+/** Verdeckt immer p − 1 Schritte, sonst würde die Länge die Ordnung verraten. */
+export const clockLength = (p: number, g: number, hidden = false): number => (hidden ? p - 1 : order(g, p));
 
 export function clockMessage(v: Pick<View, 'tr'>, s: ClockState): { text: string; tone: Tone } {
   if (s.hidden) return { text: v.tr('clockHidden'), tone: 'info' };
@@ -133,12 +134,13 @@ function table(v: View, r: Rect, s: ClockState): number {
   const cols = Math.max(4, Math.floor(r.w / 40));
   const cw = r.w / cols;
   const ch = 34;
-  const rows = Math.ceil(powers.length / cols);
+  const cells = clockLength(s.p, s.g, s.hidden);
+  const rows = Math.ceil(cells / cols);
   const fit = Math.max(1, Math.min(rows, Math.floor((r.h - 20) / ch)));
   const currentRow = Math.floor((s.step - 1) / cols);
   const from = Math.max(0, Math.min(rows - fit, currentRow - fit + 1));
   heading(v, v.tr('tableTitle'), r.x, r.y + 13);
-  for (let i = from * cols; i < Math.min(powers.length, (from + fit) * cols); i++) {
+  for (let i = from * cols; i < Math.min(cells, (from + fit) * cols); i++) {
     const x = r.x + (i % cols) * cw;
     const y = r.y + 20 + (Math.floor(i / cols) - from) * ch;
     const visible = !s.hidden && i < s.step;

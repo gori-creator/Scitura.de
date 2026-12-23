@@ -58,8 +58,8 @@ export function mitmRows(v: Pick<View, 'tr'>, s: MitmState, who: 'alice' | 'mall
     ];
   return [
     { s: v.tr('secretTwo', { c: m.c, d: m.d }) },
-    { s: step >= 4 ? `M1 = ${q(m.toAlice)}` : 'M1', strong: step === 4 },
-    { s: step >= 2 ? `M2 = ${q(m.toBob)}` : 'M2', strong: step === 2 },
+    { s: step >= 4 ? `M1 = ${q(m.toAlice)}` : `M1 = ${dash}`, strong: step === 4 },
+    { s: step >= 2 ? `M2 = ${q(m.toBob)}` : `M2 = ${dash}`, strong: step === 2 },
     { s: step >= 5 ? v.tr('kWith', { p: 'Alice', k: q(m.malloryAlice) }) : dash, strong: true },
     { s: step >= 5 ? v.tr('kWith', { p: 'Bob', k: q(m.malloryBob) }) : '', strong: true },
   ];

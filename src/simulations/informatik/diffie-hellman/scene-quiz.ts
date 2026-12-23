@@ -42,9 +42,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   y += 26;
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
   let w = full;
+  /** Unterkante der Kachel rechts (breit). */
+  let side = 0;
   if (wide) {
     const tw = task.options ? 210 : 260;
-    drawTile(v, { x: x + full - tw, y, w: tw, h: task.options ? 160 : 190 }, TASK_TILE[task.kind]!);
+    const th = task.options ? 160 : 190;
+    drawTile(v, { x: x + full - tw, y, w: tw, h: th }, TASK_TILE[task.kind]!);
+    side = y + th;
     w = full - tw - 18;
   }
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 15 : 13.5, weight: 500 }) + 8;
@@ -99,5 +103,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const h = Math.min(180, bottom - y - 12);
     drawTile(v, { x, y: y + 6, w: full, h }, TASK_TILE[task.kind]!);
     drawTiles(v, { x, y: y + h + 14, w: full, h: bottom - y - h - 20 }, TASK_EXTRA[task.kind]!);
-  } else if (wide) drawTiles(v, { x, y: y + 6, w: full, h: bottom - y - 12 }, TASK_EXTRA[task.kind]!);
+  } else if (wide) {
+    const top = Math.max(y, side) + 6;
+    drawTiles(v, { x, y: top, w: full, h: bottom - top - 6 }, TASK_EXTRA[task.kind]!);
+  }
 }

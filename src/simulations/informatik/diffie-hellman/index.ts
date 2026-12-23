@@ -5,7 +5,7 @@ import { ATTACK_SIZES, attack, exchange, middle, normalize, order, PAINTS, paint
 import { PRESETS } from './presets';
 import { attackLength, attackMessage, drawAttack, type AttackState } from './scene-attack';
 import { calcMessage, CALC_STEPS, drawCalc, SIDES, type CalcState, type Side } from './scene-calc';
-import { clockMessage, drawClock, type ClockState } from './scene-clock';
+import { clockMessage, drawClock, type ClockState, clockLength } from './scene-clock';
 import { drawMitm, mitmMessage, MITM_STEPS, type MitmState } from './scene-mitm';
 import { drawPaint, paintMessage, PAINT_STEPS, type PaintState } from './scene-paint';
 import { drawQuiz } from './scene-quiz';
@@ -156,8 +156,8 @@ export default defineSimulation({
       if (m === 'farben') return PAINT_STEPS;
       if (m === 'rechnen') return CALC_STEPS;
       if (m === 'mitm') return MITM_STEPS;
-      if (m === 'kreis') return order(setup().g, setup().p);
-      if (m === 'angriff') return attackLength(attack(size(), setup()));
+      if (m === 'kreis') return clockLength(setup().p, setup().g, veiled());
+      if (m === 'angriff') return attackLength(attack(size(), setup()), veiled());
       return 1;
     };
     /** Aktueller Schritt, auf die Länge der Ansicht begrenzt. */

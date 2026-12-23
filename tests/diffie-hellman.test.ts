@@ -330,6 +330,15 @@ describe('Meldungen der Rechnung und der Uhr', () => {
   });
 });
 
+describe('Aufgabenlinks verraten nichts', () => {
+  const own = { p: 23, g: 5, a: 6, b: 15 };
+  it('die Zahl der Schritte hängt verdeckt nicht von der Lösung ab', () => {
+    for (const a of [1, 2, 6, 17]) expect(attackLength(attack('eigen', { ...own, a }), true)).toBe(12);
+    for (const g of [2, 5, 22]) expect(clockLength(23, g, true)).toBe(22);
+    expect(clockLength(7, 2, true)).toBe(6);
+  });
+});
+
 describe('Aufgaben 1 bis 999', () => {
   const all = Array.from({ length: 999 }, (_, i) => makeTask(i + 1));
   it('12 Arten auf zwei Niveaus, reproduzierbar, Lösung wird angenommen, keine doppelten Antworten', () => {

@@ -17,7 +17,8 @@ export interface AttackState {
   hidden: boolean;
 }
 
-export const attackLength = (a: Attack): number => Math.min(a.x, ATTACK_STEPS);
+/** Verdeckt darf die Zahl der Schritte nichts über x verraten: immer gleich viele. */
+export const attackLength = (a: Attack, hidden = false): number => (hidden ? ATTACK_STEPS : Math.min(a.x, ATTACK_STEPS));
 
 /** Nummer des Versuchs im Schritt k (1 … attackLength). */
 export function triesAt(a: Attack, step: number): number {
@@ -44,8 +45,9 @@ export function growthRows(own: Setup): { size: AttackSize; p: number; x: number
 }
 
 function tries(v: View, r: Rect, a: Attack, s: AttackState): void {
-  const t = triesAt(a, s.step);
-  const done = s.step >= attackLength(a);
+  // Verdeckt zählt die Liste ab x = 1 mit, statt beim Treffer zu enden
+  const t = s.hidden ? s.step : triesAt(a, s.step);
+  const done = !s.hidden && s.step >= attackLength(a);
   const rowH = 20;
   const count = Math.max(1, Math.floor((r.h - 22) / rowH));
   const from = Math.max(1, t - count + 1);
@@ -55,7 +57,7 @@ function tries(v: View, r: Rect, a: Attack, s: AttackState): void {
     if (x > t) break;
     const y = r.y + 20 + i * rowH;
     const val = modPow(a.g, x, a.p);
-    const hit = done && !s.hidden && val === a.A && x === a.x;
+    const hit = done && val === a.A && x === a.x;
     if (hit || (x === t && !done)) {
       v.g.fillStyle = withAlpha(hit ? v.th.series[1]! : v.th.series[3]!, 0.2);
       v.g.fillRect(r.x - 4, y, r.w, rowH);
@@ -111,7 +113,7 @@ export function drawAttack(v: View, r: Rect, s: AttackState): void {
   card(v, { x, y, w: left, h: knownH }, whoColor(v, 'eve'));
   nameTag(v, { x: x + 8, y: y + 6, w: 90, h: 24 }, 'eve');
   text(v, v.tr('eveKnows'), x + 108, y + 23, { size: 13, color: v.th.muted, max: left - 116 });
-  text(v, `p = ${a.p}, g = ${a.g}, A = ${s.hidden ? '?' : a.A}, B = ${s.hidden ? '?' : a.B}`, x + 10, y + 47, { size: 13.5, weight: 700, max: left - 20 });
+  text(v, `p = ${a.p}, g = ${a.g}, A = ${a.A}, B = ${a.B}`, x + 10, y + 47, { size: 13.5, weight: 700, max: left - 20 });
   const top = y + knownH + 8;
   const listH = v.compact ? 20 + 6 * 20 : bottom - top - 4;
   tries(v, { x: x + 6, y: top, w: left - 12, h: listH }, a, s);
