@@ -426,8 +426,12 @@ describe('Beispiele, Links, Texte', () => {
   it('Domains nur unter .example und .test, Postleitzahlen erfunden', () => {
     expect(SITES.map((s) => s.domain)).toEqual(expect.arrayContaining(['wetter.example']));
     const sources = ['data', 'myths', 'strings', 'tasks', 'rights', 'model', 'scene-track', 'scene-day'].map((f) => readFileSync(`src/simulations/informatik/datenspuren/${f}.ts`, 'utf8'));
-    for (const file of ['de', 'en']) sources.push(readFileSync(`src/content/simulations/${file}/datenspuren.md`, 'utf8'));
-    const domains = sources.flatMap((s) => s.match(/\b[a-z0-9-]{4,}\.(?:de|com|org|net|io|info|example|test)\b/g) ?? []).filter((d) => !/\.(ts|md)$/.test(d));
+    const texts = ['de', 'en'].map((l) => readFileSync(`src/content/simulations/${l}/datenspuren.md`, 'utf8'));
+    // In Code ist „.de“ auch ein Eigenschaftszugriff; dort zählen nur die übrigen Endungen.
+    const domains = [
+      ...sources.flatMap((s) => s.match(/\b[a-z0-9-]{4,}\.(?:com|org|net|io|info|example|test)\b/g) ?? []),
+      ...texts.flatMap((s) => s.match(/\b[a-z0-9-]{3,}\.(?:de|com|org|net|io|info|example|test)\b/g) ?? []),
+    ];
     expect(domains.length).toBeGreaterThan(5);
     for (const d of domains) expect(d, d).toMatch(/\.(example|test)$/);
     expect(AD_DOMAIN).toMatch(/\.example$/);
