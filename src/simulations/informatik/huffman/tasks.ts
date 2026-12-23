@@ -60,7 +60,9 @@ const tableLine = (code: Code): Txt[] => [both([...code].map(([s, c]) => `${s}=$
 /** Präfixfreier Code mit vier Zeichen und zufällig vertauschten Ästen. */
 function fourCode(rand: Rand): Code {
   const [p, q, r] = [int(rand, 0, 1), int(rand, 0, 1), int(rand, 0, 1)];
-  const letters = shuffle([...'AEIRST'], rand).slice(0, 4).sort();
+  const letters = shuffle([...'AEIRST'], rand)
+    .slice(0, 4)
+    .sort();
   const codes = shuffle([`${p}`, `${1 - p}${q}`, `${1 - p}${1 - q}${r}`, `${1 - p}${1 - q}${1 - r}`], rand);
   return new Map(letters.map((s, i) => [s, codes[i]!]));
 }
@@ -125,22 +127,12 @@ const kindFacts = fact([
   },
   {
     q: txt('Woran erkennst du beim Decodieren, dass ein Zeichen fertig ist?', 'How can you tell when decoding that a character is complete?'),
-    o: [
-      txt('Du bist an einem Blatt des Baumes.', 'You have reached a leaf of the tree.'),
-      txt('Es kommt eine 0.', 'A 0 comes.'),
-      txt('Du hast 8 Bits gelesen.', 'You have read 8 bits.'),
-      txt('Es kommt ein Leerzeichen.', 'A space comes.'),
-    ],
+    o: [txt('Du bist an einem Blatt des Baumes.', 'You have reached a leaf of the tree.'), txt('Es kommt eine 0.', 'A 0 comes.'), txt('Du hast 8 Bits gelesen.', 'You have read 8 bits.'), txt('Es kommt ein Leerzeichen.', 'A space comes.')],
     s: txt('Am Blatt schreibst du das Zeichen auf und beginnst wieder an der Wurzel.', 'At the leaf you write down the character and start again at the root.'),
   },
   {
     q: txt('Wo stehen die Zeichen im Huffman-Baum?', 'Where are the characters in a Huffman tree?'),
-    o: [
-      txt('Nur an den Blättern.', 'Only at the leaves.'),
-      txt('Nur an der Wurzel.', 'Only at the root.'),
-      txt('An allen Knoten.', 'At all nodes.'),
-      txt('An den Kanten.', 'At the edges.'),
-    ],
+    o: [txt('Nur an den Blättern.', 'Only at the leaves.'), txt('Nur an der Wurzel.', 'Only at the root.'), txt('An allen Knoten.', 'At all nodes.'), txt('An den Kanten.', 'At the edges.')],
     s: txt('Stünde ein Zeichen weiter oben, wäre sein Code der Anfang von anderen Codes.', 'If a character were further up, its code would be the beginning of other codes.'),
   },
   {
@@ -157,8 +149,8 @@ const kindFacts = fact([
 /** Wort mit einer Codetabelle codieren. */
 function kindEncode(rand: Rand): Draft {
   const code = fourCode(rand);
-  const letters = [...code.keys()];
-  const word = Array.from({ length: 4 }, (_, i) => (i < 2 ? letters[int(rand, 0, 3)]! : pick(letters, rand))).join('');
+  // Jedes Zeichen einmal, sonst entstehen lange Ketten gleicher Bits
+  const word = shuffle([...code.keys()], rand).join('');
   const good = encode(word, code);
   const wrong = new Set<string>();
   const back = [...good].reverse().join('');
@@ -332,7 +324,7 @@ const kindExpert = fact([
     q: txt('Zwei Personen bauen zum selben Text verschiedene Huffman-Bäume. Beide haben richtig gearbeitet. Was gilt?', 'Two people build different Huffman trees for the same text. Both worked correctly. What is true?'),
     o: [
       txt('Beide brauchen gleich viele Bits.', 'Both need the same number of bits.'),
-      txt('Einer der Bäume ist länger.', 'One of the trees needs more bits.'),
+      txt('Einer der Bäume braucht mehr Bits.', 'One of the trees needs more bits.'),
       txt('Das kann nicht sein.', 'That cannot happen.'),
       txt('Beide haben dieselben Codes.', 'Both have the same codes.'),
     ],
@@ -340,12 +332,7 @@ const kindExpert = fact([
   },
   {
     q: txt('Was muss man außer den Bits noch mitschicken?', 'What has to be sent besides the bits?'),
-    o: [
-      txt('Den Baum oder die Codetabelle.', 'The tree or the code table.'),
-      txt('Den ganzen Text.', 'The whole text.'),
-      txt('Die Uhrzeit.', 'The time of day.'),
-      txt('Nichts, der Empfänger rät.', 'Nothing, the receiver guesses.'),
-    ],
+    o: [txt('Den Baum oder die Codetabelle.', 'The tree or the code table.'), txt('Den ganzen Text.', 'The whole text.'), txt('Die Uhrzeit.', 'The time of day.'), txt('Nichts, der Empfänger rät.', 'Nothing, the receiver guesses.')],
     s: txt('Ohne den Baum weiß niemand, was die Bits bedeuten. Bei kurzen Texten kostet das mehr, als gespart wird.', 'Without the tree nobody knows what the bits mean. For short texts that costs more than is saved.'),
   },
   {

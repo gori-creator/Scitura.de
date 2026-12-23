@@ -112,7 +112,7 @@ export function codeTable(v: View, r: Rect, rows: readonly Row[], cols: number, 
   const per = Math.ceil(rows.length / cols);
   const rowH = Math.min(24, Math.max(15, (r.h - 20) / Math.max(1, per)));
   const cw = r.w / cols;
-  const at = [14, 58, 84] as const;
+  const at = [20, 94, 106] as const;
   for (let c = 0; c < Math.min(cols, Math.ceil(rows.length / per)); c++) {
     const x = r.x + c * cw;
     text(v, v.tr('colSymbol'), x, r.y + 12, { size: 11.5, weight: 600, color: v.th.muted });

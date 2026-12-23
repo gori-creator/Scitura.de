@@ -69,23 +69,23 @@ export function drawCompare(v: View, r: Rect, s: CompareView): void {
   if (s.total && !s.hidden) {
     const tree = codeTree(s.code);
     drawTrees(v, area, [tree], { levels: height(tree), fromBelow: false });
-  } else if (area.h > 80) drawTile(v, area, 'steine');
+  } else if (area.h > 80) drawTile(v, area, 'baum');
   if (!wide) return;
   const free = barY - y0 - 200;
   const py = area.y + area.h + 12;
   drawTile(v, { x: area.x, y: py, w: area.w, h: bottom - py }, 'zwinge', tr('picClamp'));
-  if (free > 100) drawTile(v, { x: 8, y: y0 + 190, w: tw, h: free - 20 }, 'setzkasten', tr('picType'));
+  if (free > 100) drawTile(v, { x: 8, y: y0 + 190, w: tw, h: free - 20 }, 'steine', tr('picType'));
 }
 /** Tabelle: Zeichen, Anzahl mit Balken, Anteil, Code und Länge. */
 function drawTable(v: View, r: Rect, s: CompareView): void {
   const { tr, fmt } = v;
   const g = v.g;
   const wide = !v.compact;
-  const bx = r.x + 62;
-  const x = { share: r.x + r.w * (wide ? 0.6 : 0.58), code: r.x + r.w * (wide ? 0.65 : 0.63), len: r.x + r.w - 6 };
+  const bx = r.x + 100;
+  const x = { share: r.x + r.w * (wide ? 0.62 : 0.6), code: r.x + r.w * (wide ? 0.67 : 0.66), len: r.x + r.w - 6 };
   const head = { size: 11.5, weight: 600, color: v.th.muted } as const;
   text(v, tr('colSymbol'), r.x, r.y + 10, head);
-  text(v, tr('colCount'), r.x + 56, r.y + 10, { ...head, align: 'right' });
+  text(v, tr('colCount'), r.x + 92, r.y + 10, { ...head, align: 'right' });
   text(v, tr('colShare'), x.share, r.y + 10, { ...head, align: 'right' });
   text(v, tr('colCode'), x.code, r.y + 10, head);
   text(v, tr('colLength'), x.len, r.y + 10, { ...head, align: 'right' });
@@ -94,11 +94,11 @@ function drawTable(v: View, r: Rect, s: CompareView): void {
     const y = r.y + 18 + i * 26;
     const mid = y + 13;
     const col = c.n ? v.th.text : v.th.muted;
-    text(v, c.s, r.x + 14, mid, { size: 15, weight: 700, align: 'center', base: 'middle', color: col });
-    text(v, String(c.n), r.x + 56, mid, { size: 14, align: 'right', base: 'middle', color: col });
+    text(v, c.s, r.x + 20, mid, { size: 15, weight: 700, align: 'center', base: 'middle', color: col });
+    text(v, String(c.n), r.x + 92, mid, { size: 14, align: 'right', base: 'middle', color: col });
     if (c.n) {
       g.fillStyle = withAlpha(mainColor(v), 0.55);
-      g.fillRect(bx, y + 6, ((x.share - 46 - bx) * c.n) / most, 14);
+      g.fillRect(bx, y + 6, ((x.share - 40 - bx) * c.n) / most, 14);
     }
     text(v, tr('percent', { p: fmt.num(s.total ? (100 * c.n) / s.total : 0, 0) }), x.share, mid, { size: 13, align: 'right', base: 'middle', color: col });
     const code = s.code.get(c.s);

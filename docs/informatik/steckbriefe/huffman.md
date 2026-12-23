@@ -24,7 +24,7 @@ Klassenstufen: 9–13 · Länder: BY Inf11 1s; BW 9.1, BF1, LF1; HB 2.1; NI 12�
 | Fehlvorstellung | Widerlegung in der Simulation |
 | --- | --- |
 | „Jedes Zeichen braucht gleich viele Bits.“ | „Baum bauen“: Bei ABRAKADABRA hat A 1 Bit, die anderen haben 3. Zusammen sind es 23 statt 33 Bits. |
-| „Noch kürzere Codes wären noch besser.“ | „Codieren und decodieren“, Code „zu kurz“: Dieselbe Bitfolge kann Tausende Texte bedeuten. |
+| „Noch kürzere Codes wären noch besser.“ | „Codieren und decodieren“, Code „zu kurz“: Dieselbe Bitfolge kann viele Texte (bei ABRAKADABRA 987) bedeuten. |
 | „Man braucht Trennzeichen zwischen den Codes.“ | „Codieren und decodieren“: Am Blatt ist der Buchstabe fertig, ganz ohne Lücke. |
 | „Es gibt nur einen richtigen Huffman-Baum.“ | „Baum bauen“: Bei Gleichstand anders wählen gibt andere Codes, aber gleich viele Bits. |
 | „Huffman spart immer.“ | „Vergleich“: Bei vier gleich häufigen Zeichen ist die mittlere Codelänge genau die feste. |
@@ -43,7 +43,7 @@ Klassenstufen: 9–13 · Länder: BY Inf11 1s; BW 9.1, BF1, LF1; HB 2.1; NI 12�
 - MISSISSIPPI: 21 statt 22 Bits.
 - Anzahlen 8, 4, 2, 1, 1: Codelängen 1, 2, 3, 4, 4; Mittel 1,875 Bits; das ist zugleich die Entropie.
 - Vier gleich häufige Zeichen: Mittel 2 = feste Länge 2.
-- LZW für ABABABAB (A = 1, B = 2): Ausgabe 1, 2, 3, 5, 2.
+- LZW für ABABABAB (A = 1, B = 2): Ausgabe 1, 2, 3, 5, 2, zusammen 15 statt 8 Bits. BLABLABLABLABLA: 8 Nummern zu 3 Bits, 24 statt 30 Bits.
 
 ## Verwendete Kern-Bausteine
 
@@ -51,10 +51,11 @@ Klassenstufen: 9–13 · Länder: BY Inf11 1s; BW 9.1, BF1, LF1; HB 2.1; NI 12�
 
 ## Bilder
 
-Runde 61 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+8 Fotos aus anderen Simulationen übernommen, 6 neue und das Titelbild bestellt: Runde 61 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
 
 ## Modellgrenzen, die genannt werden
 
 - Der Baum muss mitgeschickt werden; das wird hier nicht mitgezählt. Bei kurzen Texten kostet er mehr, als gespart wird.
 - Huffman ist der beste Code, der jedes Zeichen einzeln codiert. Verfahren, die Gruppen von Zeichen zusammenfassen, können kürzer sein.
+- LZW lohnt sich erst bei längeren Texten mit Wiederholungen. Die Start-Einträge werden nicht mitgezählt.
 - ZIP und PNG benutzen Deflate: Wiederholungen suchen und danach Huffman. LZW steckt zum Beispiel in GIF.

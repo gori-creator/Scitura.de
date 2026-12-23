@@ -56,7 +56,7 @@ export function codeMessage(tv: Tv, s: CodeView): Message {
     return s.out.rest || !last ? { text: tr('cPath', { r: s.out.rest, i: s.read }), tone: 'info' } : { text: tr('cLeaf', { s: showSymbol(last), i: s.read }), tone: 'info' };
   }
   const wrong = damage(s);
-  if (!s.flipAt) return { text: tr('cDone', { b: s.sent.length, n: s.word.length }), tone: 'ok' };
+  if (!s.flipAt) return { text: tr(s.word.length === 1 ? 'cDoneOne' : 'cDone', { b: s.sent.length, n: s.word.length }), tone: 'ok' };
   return { text: tr(s.out.rest ? 'cFlipRest' : 'cFlip', { i: s.flipAt, d: wrong, r: s.out.rest }), tone: 'no' };
 }
 /** So viele Stellen des gelesenen Textes stimmen nicht mit dem gesendeten überein. */
@@ -125,8 +125,12 @@ function drawStrip(v: View, x0: number, y0: number, w: number, s: CodeView): num
   const covered = hideBits(s);
   const total = covered ? s.word.length * 2 : s.got.length;
   const rowH = 74;
-  const at = (i: number) => ({ x: x0 + left + (i % per) * cw, y: y0 + Math.floor(i / per) * rowH });
-  const rowsN = Math.max(1, Math.ceil(total / per));
+  // Lange Bitfolgen: auf dem Handy nur zwei Zeilen rund um die Lesestelle
+  const rowsAll = Math.max(1, Math.ceil(total / per));
+  const rowsN = v.compact ? Math.min(2, rowsAll) : rowsAll;
+  const top = Math.max(0, Math.min(rowsAll - rowsN, Math.floor((s.read - 1) / per)));
+  const seen = (i: number) => i >= top * per && i < (top + rowsN) * per;
+  const at = (i: number) => ({ x: x0 + left + (i % per) * cw, y: y0 + (Math.floor(i / per) - top) * rowH });
   if (!v.compact) {
     (['cSent', 'cBits', 'cGot'] as const).forEach((key, k) => {
       if (k < 2 || s.kind !== 'kurz') text(v, v.tr(key), x0, y0 + 17 + k * 23, { size: 12.5, weight: 600, color: v.th.muted });
@@ -134,9 +138,13 @@ function drawStrip(v: View, x0: number, y0: number, w: number, s: CodeView): num
   }
   /** Zeichen über oder unter den Bits von `a` bis `b`, notfalls über zwei Zeilen. */
   const span = (a: number, b: number, dy: number, label: string, color: string) => {
-    for (let i = a; i < b; ) {
+    for (let i = a; i < b;) {
       const end = Math.min(b, (Math.floor(i / per) + 1) * per);
       const p = at(i);
+      if (!seen(i)) {
+        i = end;
+        continue;
+      }
       const wide = (end - i) * cw;
       g.fillStyle = withAlpha(color, v.th.dark ? 0.32 : 0.16);
       g.fillRect(p.x + 1, p.y + dy, wide - 2, 21);
@@ -155,6 +163,7 @@ function drawStrip(v: View, x0: number, y0: number, w: number, s: CodeView): num
     return rowsN * rowH;
   }
   [...s.got].forEach((b, i) => {
+    if (!seen(i)) return;
     const p = at(i);
     const bad = i + 1 === s.flipAt;
     if (bad || i === s.read - 1) {
@@ -166,9 +175,12 @@ function drawStrip(v: View, x0: number, y0: number, w: number, s: CodeView): num
       g.lineWidth = 2;
       g.strokeRect(p.x + 0.5, p.y + 24, cw - 1, 20);
     }
-    const seen = s.kind === 'kurz' || s.read === 0 || i < s.read;
-    text(v, b, p.x + cw / 2, p.y + 34.5, { size: 14.5, weight: seen ? 700 : 400, mono: true, align: 'center', base: 'middle', color: seen ? v.th.text : v.th.muted });
+    const strong = s.kind === 'kurz' || s.read === 0 || i < s.read;
+    text(v, b, p.x + cw / 2, p.y + 34.5, { size: 14.5, weight: strong ? 700 : 400, mono: true, align: 'center', base: 'middle', color: strong ? v.th.text : v.th.muted });
   });
+  if (rowsN < rowsAll) {
+    text(v, v.tr('cRows', { a: top * per + 1, b: Math.min(total, (top + rowsN) * per), n: total }), x0 + w, y0 + rowsN * rowH + 8, { size: 12, color: v.th.muted, align: 'right' });
+  }
   if (s.kind === 'kurz') return rowsN * rowH - 24;
   if (s.hidden) {
     text(v, '?', at(0).x + 6, y0 + 63, { size: 17, weight: 700, color: v.th.muted });

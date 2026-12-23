@@ -26,7 +26,11 @@ export function codeTree(code: Code): Shape {
 }
 const kids = (x: Shape): Shape[] => [x.left, x.right].filter((k) => k !== undefined);
 export const height = (x: Shape): number => Math.max(0, ...kids(x).map((k) => height(k) + 1));
-const width = (x: Shape): number => Math.max(1, kids(x).reduce((sum, k) => sum + width(k), 0));
+const width = (x: Shape): number =>
+  Math.max(
+    1,
+    kids(x).reduce((sum, k) => sum + width(k), 0),
+  );
 
 export interface TreeOptions {
   /** Ebenen, für die Platz bleibt (damit nichts springt). */
@@ -55,6 +59,8 @@ export function drawTrees(v: View, r: Rect, trees: readonly Shape[], o: TreeOpti
   const base = r.y + r.h - bh / 2 - 1;
   const step = Math.min(64, (base - top) / Math.max(1, o.levels));
   let used = 0;
+  // Erst alle Kanten, dann die Knoten darüber
+  const nodes: (() => void)[] = [];
   /** Setzt erst die Kinder, dann den Knoten darüber. */
   const draw = (node: Shape, depth: number, way: string): Placed => {
     const from = used;
@@ -67,7 +73,7 @@ export function drawTrees(v: View, r: Rect, trees: readonly Shape[], o: TreeOpti
       const bit = p.node === node.left ? 0 : 1;
       drawEdge(v, { x, y }, p, bit, lit && o.path![way.length] === String(bit));
     }
-    drawNode(v, node, x, y, node.s !== undefined ? { w: bw, h: bh } : null, rad, lit && o.path!.length >= way.length, o.selected === node.id);
+    nodes.push(() => drawNode(v, node, x, y, node.s !== undefined ? { w: bw, h: bh } : null, rad, lit && o.path!.length >= way.length, o.selected === node.id));
     return { node, x, y };
   };
   for (const tree of trees) {
@@ -77,6 +83,7 @@ export function drawTrees(v: View, r: Rect, trees: readonly Shape[], o: TreeOpti
     // Die ganze Breite des Baumes gehört zur Tippfläche
     if (o.tappable) v.hit(`n${tree.id}`, { x: r.x + from * slot, y: at.y - 26, w, h: Math.max(52, base + bh / 2 - at.y + 26) }, v.tr('treeLabel', { s: symbolsOf(tree).map(showSymbol).join(' '), n: tree.n ?? 0 }));
   }
+  nodes.forEach((f) => f());
 }
 export const symbolsOf = (x: Shape | Node): string[] => [...(x.s === undefined ? [] : [x.s]), ...[x.left, x.right].flatMap((k) => (k ? symbolsOf(k) : []))];
 

@@ -5482,6 +5482,27 @@ Steckbrief: `docs/informatik/steckbriefe/lauflaengencodierung.md`. Ablage `src/a
 | `koffer` | `src/assets/sims/lauflaengencodierung/koffer.webp` | 384 × 384 | Üben | gezeichneter Koffer |
 | `socken` | `src/assets/sims/lauflaengencodierung/ringelsocken.webp` | 384 × 384 | Üben | gezeichnete Ringelsocke |
 
+### Huffman-Codierung (huffman)
+
+Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/huffman/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 61 Nr. 1–6); Titelbild Runde 61 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 61.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `buch` | `src/assets/sims/huffman/woerterbuch.webp` (aus `binaerbaum/woerterbuch.webp`) | 384 × 384 | LZW; Üben | gezeichnetes Motiv |
+| `steine` | `src/assets/sims/huffman/buchstabensteine.webp` (aus `caesar/buchstabensteine.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `setzkasten` | `src/assets/sims/huffman/setzkasten.webp` (aus `zeichencodierung/setzkasten.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `streifen` | `src/assets/sims/huffman/lochstreifen.webp` (aus `paritaet-hamming/lochstreifen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kartei` | `src/assets/sims/huffman/karteikasten.webp` (aus `suchen/karteikasten.webp`) | 384 × 384 | LZW; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/huffman/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/huffman/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/huffman/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `morse` | `src/assets/sims/huffman/morsetaste.webp` | 384 × 384 | Baum bauen; Üben | gezeichnete Morsetaste |
+| `gabel` | `src/assets/sims/huffman/weggabelung.webp` | 384 × 384 | Codieren und decodieren; Üben | gezeichnete Weggabelung |
+| `zwinge` | `src/assets/sims/huffman/schraubzwinge.webp` | 384 × 384 | Vergleich; Üben | gezeichnete Schraubzwinge |
+| `zipper` | `src/assets/sims/huffman/reissverschluss.webp` | 384 × 384 | LZW; Üben | gezeichneter Reißverschluss |
+| `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
+| `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.

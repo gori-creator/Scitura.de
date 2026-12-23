@@ -16,9 +16,9 @@ const TILES: Record<number, readonly ImageKey[]> = {
   7: ['baum', 'zwinge', 'kartei'],
   8: ['karte', 'zipper', 'laptop'],
   9: ['gabel', 'morse', 'streifen'],
-  10: ['zwinge', 'karte', 'koffer'],
+  10: ['zwinge', 'karte', 'zipper'],
   11: ['buch', 'kartei', 'zipper'],
-  12: ['zwinge', 'streifen', 'baum', 'koffer', 'buch', 'kartei'],
+  12: ['zwinge', 'streifen', 'baum', 'karte', 'buch', 'kartei'],
 };
 function tileOf(task: Task): ImageKey {
   const list = TILES[task.kind]!;

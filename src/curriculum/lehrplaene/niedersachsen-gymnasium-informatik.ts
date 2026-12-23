@@ -196,7 +196,7 @@ export const niedersachsenGymnasiumInformatik: StateCurriculum = {
               code: "LF2.3",
               title: L("Codierung und Übertragung von Daten", "Coding and transmission of data"),
               summary: L("Datenkompression (Lauflängencodierung, Huffman-Codierung) und ein Protokoll zur Datenübertragung. Nur eA: Kompressionsverfahren entwerfen, verlustfreie und verlustbehaftete Kompression, Fehlererkennung und -korrektur (Paritätsbit, (7,4)-Hamming-Code).", "Data compression (run-length coding, Huffman coding) and a protocol for data transmission. Advanced level only: designing a compression method, lossless and lossy compression, error detection and correction (parity bit, (7,4) Hamming code)."),
-              simulations: ["schichtenmodell", "paritaet-hamming", "lauflaengencodierung"],
+              simulations: ["schichtenmodell", "paritaet-hamming", "lauflaengencodierung", "huffman"],
             },
             {
               code: "LF2.4",

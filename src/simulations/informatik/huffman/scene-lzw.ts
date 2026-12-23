@@ -54,13 +54,7 @@ export function drawLzw(v: View, r: Rect, s: LzwView): void {
   y += letters(v, 8, y, w, s.word, (i) => (owner(i) >= done ? null : owner(i) === done - 1 ? warmColor(v) : owner(i) % 2 ? deepColor(v) : mainColor(v))) + 6;
   heading(v, tr('lOut'), 8, y + 11);
   y += 18;
-  y += chips(
-    v,
-    { x: 8, y, w, h: 27 },
-    s.hidden ? ['?'] : s.steps.slice(0, done).map((t) => String(t.out)),
-    wide ? 24 : 10,
-    (k) => (k === done - 1 ? warmColor(v) : k % 2 ? deepColor(v) : mainColor(v)),
-  );
+  y += chips(v, { x: 8, y, w, h: 27 }, s.hidden ? ['?'] : s.steps.slice(0, done).map((t) => String(t.out)), wide ? 24 : 10, (k) => (k === done - 1 ? warmColor(v) : k % 2 ? deepColor(v) : mainColor(v)));
   y += 6;
   heading(v, tr('lWords'), 8, y + 11);
   y += 18;
@@ -76,7 +70,7 @@ export function drawLzw(v: View, r: Rect, s: LzwView): void {
   if (free > 90) {
     if (wide) {
       const tw = (w - 24) / 3;
-      (['buch', 'zipper', 'koffer'] as const).forEach((key, k) => drawTile(v, { x: 8 + k * (tw + 12), y: y + 6, w: tw, h: free }, key, tr(['picBook', 'picZip', 'picCase'][k]!)));
+      (['buch', 'zipper', 'kartei'] as const).forEach((key, k) => drawTile(v, { x: 8 + k * (tw + 12), y: y + 6, w: tw, h: free }, key, tr(['picBook', 'picZip', 'picCase'][k]!)));
     } else drawTile(v, { x: 8, y: y + 6, w, h: free }, 'buch', tr('picBook'));
   }
   const b = s.steps.length * s.each;

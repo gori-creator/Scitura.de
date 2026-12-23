@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 61 · Informatik: Bilder für `huffman` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–60 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r61-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Bäume, Bits, Tabellen und Balken zeichnet die Simulation selbst, weil sie stimmen müssen; die Fotos zeigen Vorbilder aus dem Alltag. Acht Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/huffman.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `morsetaste.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 2 | `weggabelung.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 3 | `schraubzwinge.webp` | 384 × 384 | transparent | huffman | hoch | offen |
+| 4 | `reissverschluss.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+| 5 | `baum.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+| 6 | `schreibmaschine.webp` | 384 × 384 | transparent | huffman | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Baum bauen; Üben | 194 × 130 / – | gezeichnete Morsetaste | Das Morsealphabet gibt häufigen Buchstaben kurze Zeichen, die Grundidee von Huffman. |
+| 2 | Codieren und decodieren; Üben | 194 × 130 / – | gezeichnete Weggabelung | An jedem Knoten des Baumes entscheidet ein Bit: links oder rechts. |
+| 3 | Vergleich; Üben | 290 × 120 / – | gezeichnete Schraubzwinge | Zusammendrücken, ohne dass etwas fehlt: verlustfreie Kompression. |
+| 4 | LZW; Üben | 240 × 110 / – | gezeichneter Reißverschluss | Das übliche Sinnbild für ZIP-Dateien. |
+| 5 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichneter Baum | Wurzel, Äste und Blätter: Informatik-Bäume stehen nur auf dem Kopf. |
+| 6 | Üben | ca. 300 × 206 / ca. 330 × 170 | gezeichnete Schreibmaschine | Texte aus einzelnen Zeichen, jedes mit gleich viel Platz: Sinnbild für die feste Länge. |
+
+### Prompts
+
+1. > An old brass telegraph morse key on a dark wooden base, seen at a slight angle, no writing
+2. > A small cut-out piece of landscape with a sandy path that forks into exactly two paths, one to the left and one to the right, green grass around, a blank wooden signpost without writing at the fork
+3. > A red screw clamp with a wooden handle pressing a stack of three wooden boards together, seen from the side
+4. > A half open brass zipper on blue denim fabric, the slider in the middle, seen from above, no writing on the slider
+5. > A single leafy deciduous tree with a clearly visible trunk that forks into two main branches, whole tree in view
+6. > An old light blue mechanical typewriter with blank round keys and an empty white sheet of paper, seen at a slight angle, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 7 | `huffman` | a brass telegraph morse key next to small blank wooden cubes arranged like an upside-down tree with branching wooden sticks between them, on a dark wooden desk, soft light from the left, no people, no writing | offen |
+
 ## Runde 60 · Informatik: Bilder für `lauflaengencodierung` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–59 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r60-<lauf>`.

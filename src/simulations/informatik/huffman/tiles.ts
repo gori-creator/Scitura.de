@@ -12,7 +12,6 @@ export const IMAGES = {
   gabel: 'weggabelung.webp',
   baum: 'baum.webp',
   schreib: 'schreibmaschine.webp',
-  koffer: 'koffer.webp',
   buch: 'woerterbuch.webp',
   steine: 'buchstabensteine.webp',
   setzkasten: 'setzkasten.webp',
@@ -239,16 +238,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
       p.fill(3),
       true,
     );
-  },
-  koffer: (p) => {
-    p.box(18, 40, 124, 68, 8, p.fill(3));
-    p.path([
-      [62, 40],
-      [62, 24],
-      [98, 24],
-      [98, 40],
-    ]);
-    row(2, (i) => p.box(42 + i * 64, 40, 12, 68, 0, p.grey));
   },
   karte: (p) => {
     p.path(

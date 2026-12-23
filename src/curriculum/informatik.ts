@@ -138,7 +138,21 @@ export const informatik: Subject = {
             ),
           },
           // Nr. 46 in docs/INFORMATIK-PLAN.md
-          planned('huffman', L('Huffman-Codierung', 'Huffman coding'), [9, 13]),
+          {
+            id: 'huffman',
+            status: 'ready',
+            slug: L('huffman-codierung', 'huffman-coding'),
+            title: L('Huffman-Codierung', 'Huffman coding'),
+            summary: L(
+              'Zähle die Zeichen eines Textes und baue daraus Schritt für Schritt einen Codebaum. Lies die Bits ohne Trennzeichen zurück, vergleiche mit einer festen Codelänge und sieh bei LZW zu, wie ein Wörterbuch mitwächst.',
+              'Count the characters of a text and build a code tree from them step by step. Read the bits back without separators, compare with a fixed code length and watch a dictionary grow with LZW.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Huffman', 'Huffman-Baum', 'Codebaum', 'präfixfrei', 'Präfixcode', 'Fano-Bedingung', 'variable Codelänge', 'mittlere Codelänge', 'Entropie', 'Kompression', 'verlustfrei', 'LZW', 'Wörterbuch', 'Greedy'],
+              ['Huffman', 'Huffman tree', 'code tree', 'prefix-free', 'prefix code', 'variable-length code', 'average code length', 'entropy', 'compression', 'lossless', 'LZW', 'dictionary', 'greedy'],
+            ),
+          },
         ]),
         topic('dateisystem', L('Dateien und Ordner', 'Files and folders'), [
           // Nr. 49 in docs/INFORMATIK-PLAN.md
