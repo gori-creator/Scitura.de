@@ -78,7 +78,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "7.2",
           title: L("Sicher kommunizieren (ca. 8 Std.)", "Communicating securely (approx. 8 h)"),
           summary: L("Klassische symmetrische Verschlüsselung (Klartext, Geheimtext, Schlüssel), verschlüsselte Kommunikation, sichere Kennwörter.", "Classical symmetric encryption (plaintext, ciphertext, key), encrypted communication, secure passwords."),
-          simulations: ["caesar"],
+          simulations: ["caesar", "passwoerter"],
         },
         {
           code: "7.3",
