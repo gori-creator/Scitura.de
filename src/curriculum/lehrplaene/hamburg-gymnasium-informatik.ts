@@ -49,7 +49,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "M5",
           title: L("Künstliche Intelligenz und Maschinelles Lernen", "Artificial intelligence and machine learning"),
           summary: L("Pflichtmodul (Datenkompetenz): Neuronen und neuronale Netze, überwachtes und unüberwachtes Lernen, Modelle trainieren und trainierte Modelle anwenden; Möglichkeiten, Grenzen, ethische Fragen, Bias und Missbrauch von KI.", "Compulsory module (data literacy): neurons and neural networks, supervised and unsupervised learning, training models and applying trained models; possibilities, limits, ethical questions, bias and misuse of AI."),
-          simulations: ["kuenstliches-neuron", "neuronales-netz", "k-means"],
+          simulations: ["kuenstliches-neuron", "neuronales-netz", "k-means", "klassifikation"],
         },
         {
           code: "MVS",
@@ -148,7 +148,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S3.3",
           title: L("Künstliche Intelligenz und maschinelles Lernen (Themenfeld 3, Wahlmodul)", "Artificial intelligence and machine learning (topic field 3, elective module)"),
           summary: L("Überwachtes, unüberwachtes und Verstärkungslernen, Aktivierungsfunktionen, künstliche neuronale Netze (Trainieren, Testen, Gewichte variieren), Reflexion des Einsatzes, ethische Fragen (Diskriminierung durch Algorithmen); erhöhtes Niveau: Modellierung und Implementierung eines einschichtigen Netzes, Vergleich von Aktivierungsfunktionen.", "Supervised, unsupervised and reinforcement learning, activation functions, artificial neural networks (training, testing, varying weights), reflecting on use, ethical questions (discrimination by algorithms); higher level: modelling and implementing a single-layer network, comparing activation functions."),
-          simulations: ["kuenstliches-neuron", "neuronales-netz"],
+          simulations: ["kuenstliches-neuron", "neuronales-netz", "klassifikation"],
         },
         {
           code: "S3.4",

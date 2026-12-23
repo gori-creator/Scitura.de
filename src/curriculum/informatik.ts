@@ -1263,7 +1263,21 @@ export const informatik: Subject = {
         ]),
         topic('klassifikation-daten', L('Trainings- und Testdaten', 'Training and test data'), [
           // Nr. 68 in docs/INFORMATIK-PLAN.md
-          planned('klassifikation', L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'), [7, 13]),
+          {
+            id: 'klassifikation',
+            status: 'ready',
+            slug: L('trainieren-und-testen', 'training-and-testing'),
+            title: L('Trainieren und Testen: Daten machen die KI', 'Training and testing: data makes the AI'),
+            summary: L(
+              'Daten in Training und Test teilen, Fehlerarten zählen und sehen, warum 95 % Genauigkeit nichts wert sein können. Verzerrung durch lückenhafte Daten, Lernkurven und falsche Beschriftungen. Mit Aufgaben.',
+              'Split data into training and test sets, count kinds of errors and see why 95 % accuracy can be worthless. Bias from gaps in the data, learning curves and wrong labels. With tasks.',
+            ),
+            grades: [7, 13],
+            keywords: L(
+              ['maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'Klassifikation', 'Klassifikator', 'Trainingsdaten', 'Testdaten', 'Beschriftung', 'Label', 'Konfusionsmatrix', 'Genauigkeit', 'Trefferquote', 'Recall', 'Präzision', 'falsch positiv', 'falsch negativ', 'Verzerrung', 'Bias', 'Überanpassung', 'Lernkurve', 'Spamfilter', 'Rauchmelder'],
+              ['machine learning', 'artificial intelligence', 'AI', 'classification', 'classifier', 'training data', 'test data', 'label', 'confusion matrix', 'accuracy', 'recall', 'precision', 'false positive', 'false negative', 'bias', 'overfitting', 'learning curve', 'spam filter', 'smoke detector'],
+            ),
+          },
         ]),
         topic('spielbaum', L('Spielbäume', 'Game trees'), [
           // Nr. 72 in docs/INFORMATIK-PLAN.md
@@ -1275,7 +1289,21 @@ export const informatik: Subject = {
         ]),
         topic('knn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [
           // Nr. 69 in docs/INFORMATIK-PLAN.md
-          planned('naechste-nachbarn', L('k-nächste Nachbarn', 'k-nearest neighbours'), [9, 13]),
+          {
+            id: 'naechste-nachbarn',
+            status: 'ready',
+            slug: L('k-naechste-nachbarn', 'k-nearest-neighbours'),
+            title: L('k-nächste Nachbarn', 'k-nearest neighbours'),
+            summary: L(
+              'Obst und Bücher als Punkte: Abstände berechnen, die k nächsten abstimmen lassen, k und das Abstandsmaß wählen, die Entscheidungsgrenze selbst verändern und sehen, warum Gramm statt Kilogramm die Nachbarn ändert. Mit Empfehlungen, Irrtümern und Aufgaben.',
+              'Fruit and books as points: calculate distances, let the k nearest vote, choose k and the distance measure, change the decision boundary and see why grams instead of kilograms change the neighbours. With recommendations, misconceptions and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['k-nächste Nachbarn', 'kNN', 'k-Nearest Neighbors', 'Klassifikation', 'maschinelles Lernen', 'künstliche Intelligenz', 'KI', 'euklidischer Abstand', 'Manhattan-Abstand', 'Entscheidungsgrenze', 'Merkmal', 'Normierung', 'Trainingsdaten', 'Testdaten', 'Empfehlungssystem', 'überwachtes Lernen', 'Überanpassung'],
+              ['k-nearest neighbours', 'kNN', 'classification', 'machine learning', 'artificial intelligence', 'AI', 'Euclidean distance', 'Manhattan distance', 'decision boundary', 'feature', 'normalisation', 'training data', 'test data', 'recommender system', 'supervised learning', 'overfitting'],
+            ),
+          },
         ]),
         topic('unueberwachtes-lernen', L('Unüberwachtes Lernen', 'Unsupervised learning'), [
           // Nr. 70 in docs/INFORMATIK-PLAN.md

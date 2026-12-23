@@ -5521,6 +5521,30 @@ Steckbrief: `docs/informatik/steckbriefe/passwoerter.md`. Ablage `src/assets/sim
 | `tasten` | `src/assets/sims/passwoerter/tastenschloss.webp` (aus `endliche-automaten/tastenschloss.webp`) | 512 × 384 | Zwei-Faktor; Möglichkeiten; Üben | gezeichnetes Tastenschloss |
 | `karte` | `src/assets/sims/passwoerter/chipkarte.webp` (aus `asymmetrische-verschluesselung/chipkarte.webp`) | 512 × 384 | Zwei-Faktor; Üben | gezeichnete Chipkarte |
 
+### Trainieren und Testen: Daten machen die KI (klassifikation)
+
+Steckbrief: `docs/informatik/steckbriefe/klassifikation.md`. Ablage `src/assets/sims/klassifikation/`. 9 Fotos sind aus anderen Simulationen übernommen, 8 neue stehen in Runde 123 (`docs/BILDER-WUNSCHLISTE.md`); bis dahin zeigt die Kachel die Ersatzgrafik. Diagramme, Punkte, Tabellen und Matrizen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `apfel` | `src/assets/sims/klassifikation/apfel.webp` (aus `naehrstoffe/apfel.webp`) | 512 × 384 | Training und Test (Äpfel); Datenmenge; Üben | gezeichneter Apfel |
+| `birne` | `src/assets/sims/klassifikation/birne.webp` | 512 × 384 | Training und Test; Verzerrung; Datenmenge; Üben | gezeichnete Birne |
+| `apfelRot` | `src/assets/sims/klassifikation/apfel-rot.webp` | 512 × 384 | Verzerrung (rote Äpfel); Üben | dunkler gezeichneter Apfel |
+| `apfelGruen` | `src/assets/sims/klassifikation/apfel-gruen.webp` | 512 × 384 | Verzerrung (grüne Äpfel); Üben | grüner gezeichneter Apfel |
+| `katze` | `src/assets/sims/klassifikation/katze.webp` (aus `entscheidungsbaum/katze.webp`) | 512 × 384 | Training und Test; Verzerrung; Üben | gezeichnete Katze |
+| `hund` | `src/assets/sims/klassifikation/hund.webp` (aus `entscheidungsbaum/hund.webp`) | 512 × 384 | Training und Test; Verzerrung; Üben | gezeichneter Hund |
+| `hundKlein` | `src/assets/sims/klassifikation/hund-klein.webp` | 512 × 384 | Verzerrung (kleine Hunde) | kleiner gezeichneter Hund |
+| `waage` | `src/assets/sims/klassifikation/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | 512 × 384 | Training und Test; Fehlerarten; Üben | gezeichnete Küchenwaage mit Apfel |
+| `brief` | `src/assets/sims/klassifikation/briefumschlag.webp` (aus `transposition/briefumschlag.webp`) | 512 × 384 | Fehlerarten (Spamfilter); Üben | gezeichneter Briefumschlag |
+| `briefkasten` | `src/assets/sims/klassifikation/briefkasten.webp` (aus `rsa/briefkasten.webp`) | 512 × 384 | Fehlerarten (Spamfilter); Üben | gezeichneter Briefkasten |
+| `rauchmelder` | `src/assets/sims/klassifikation/rauchmelder.webp` | 512 × 384 | Fehlerarten (Rauchmelder); Üben | gezeichneter Rauchmelder mit Rauch |
+| `schraube` | `src/assets/sims/klassifikation/schraube.webp` | 512 × 384 | Training und Test; Genauigkeit; Verzerrung; Üben | gezeichnete Schraube |
+| `mutter` | `src/assets/sims/klassifikation/mutter.webp` | 512 × 384 | Genauigkeit; Verzerrung; Üben | gezeichnete Sechskantmutter |
+| `karteikasten` | `src/assets/sims/klassifikation/karteikasten.webp` (aus `listen/karteikasten.webp`) | 512 × 384 | Training und Test; Üben | gezeichneter Karteikasten |
+| `kiste` | `src/assets/sims/klassifikation/holzkiste.webp` (aus `sortieren/holzkiste.webp`) | 512 × 384 | Datenmenge; Üben | gezeichnete Obstkiste |
+| `obstschale` | `src/assets/sims/klassifikation/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | 512 × 384 | Üben | gezeichnete Obstschale |
+| `sortierband` | `src/assets/sims/klassifikation/sortierband.webp` | 512 × 384 | Genauigkeit; Training und Test; Üben | gezeichnetes Förderband mit Schraube und Mutter |
+
 ### Texte als Bits: ASCII und Unicode (zeichencodierung)
 
 Steckbrief: `docs/informatik/steckbriefe/zeichencodierung.md`. Ablage `src/assets/sims/zeichencodierung/`. 10 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 56 Nr. 1–6); Titelbild Runde 56 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 56.
@@ -5684,6 +5708,28 @@ Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sim
 | `vernichter` | `src/assets/sims/datenspuren/aktenvernichter.webp` | 512 × 384 | Rechte, Irrtum 5, Üben | Aktenvernichter |
 | `spuren` | `src/assets/sims/datenspuren/fussspuren.webp` | 512 × 384 | Spuren, Irrtum 2, Üben | vier Fußabdrücke |
 | `kino` | `src/assets/sims/datenspuren/kinokarten.webp` | 512 × 384 | Datensparsamkeit (Kino) | Kinokarte |
+
+### k-nächste Nachbarn (naechste-nachbarn)
+
+Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`. Ablage `src/assets/sims/naechste-nachbarn/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 124 Nr. 1–6); Titelbild Runde 124 Nr. 7, bis dahin `thumb.svg`. Punkte, Flächen, Diagramme und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 124.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `apfel` | `src/assets/sims/naechste-nachbarn/apfel.webp` (aus `entscheidungsbaum/apfel.webp`) | wie dort | Nachbarn finden, Irrtum 5 | gezeichneter Apfel |
+| `orange` | `src/assets/sims/naechste-nachbarn/orange.webp` (aus `rotationskoerper/orange.webp`) | wie dort | Nachbarn finden | gezeichnete Orange |
+| `waage` | `src/assets/sims/naechste-nachbarn/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | wie dort | Nachbarn finden, Abstand, Irrtum 2, Üben | Küchenwaage |
+| `lineal` | `src/assets/sims/naechste-nachbarn/lineal.webp` (aus `einheiten/lineal.webp`) | wie dort | Nachbarn finden (Bücher), Üben | Lineal |
+| `taxi` | `src/assets/sims/naechste-nachbarn/taxi.webp` (aus `lineare-funktion/taxi.webp`) | wie dort | Abstand (Manhattan) | Taxi |
+| `regal` | `src/assets/sims/naechste-nachbarn/buecherregal.webp` (aus `listen/buecherregal.webp`) | wie dort | Nachbarn finden (Bücher), Irrtum 3, Üben | Bücherreihe |
+| `karteikasten` | `src/assets/sims/naechste-nachbarn/karteikasten.webp` (aus `er-modell/karteikasten.webp`) | wie dort | Aufwand, Irrtum 3, Üben | Karteikasten |
+| `obstschale` | `src/assets/sims/naechste-nachbarn/obstschale.webp` (aus `pixelgrafik/obstschale.webp`) | wie dort | Irrtum 4, Üben | Obstschale |
+| `laptop` | `src/assets/sims/naechste-nachbarn/laptop.webp` (aus `datenmengen/laptop.webp`) | wie dort | Aufwand, Üben | Laptop |
+| `zitrone` | `src/assets/sims/naechste-nachbarn/zitrone.webp` | 512 × 384 | Nachbarn finden | gezeichnete Zitrone |
+| `messschieber` | `src/assets/sims/naechste-nachbarn/messschieber.webp` | 512 × 384 | Nachbarn finden, Abstand, Üben | gezeichneter Messschieber |
+| `stadtraster` | `src/assets/sims/naechste-nachbarn/stadtraster.webp` | 512 × 384 | Abstand (Manhattan), Üben | Häuserblocks mit Weg |
+| `kartons` | `src/assets/sims/naechste-nachbarn/umzugskartons.webp` | 512 × 384 | Irrtum 1, Üben | drei Kartons |
+| `kinokarte` | `src/assets/sims/naechste-nachbarn/kinokarte.webp` | 512 × 384 | Empfehlung, Üben | Kinokarte |
+| `popcorn` | `src/assets/sims/naechste-nachbarn/popcorn.webp` | 512 × 384 | Empfehlung, Üben | Popcorntüte |
 
 ## Vorschaubilder beim Teilen (og:image)
 
