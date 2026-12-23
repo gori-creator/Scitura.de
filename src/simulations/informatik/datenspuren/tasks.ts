@@ -5,7 +5,7 @@
  */
 import { seededRandom } from '../../../sim-core';
 import { count } from '../../../sim-core/info';
-import { APPS, type AppId } from './data';
+import { APPS, SITES, type AppId } from './data';
 import { CITY } from './model';
 import { txt, type Txt } from './model-text';
 import { MYTH_TEXTS } from './myths';
@@ -191,10 +191,10 @@ export function makeTask(n: number): TraceTask {
     const flags = Array.from({ length: 6 }, () => rand() < 0.65);
     if (flags.filter(Boolean).length < 2) flags[0] = flags[3] = true;
     const clearAfter = int(2, 4);
-    const sites = flags.map((f, i) => ['wetter', 'rezepte', 'post', 'sportblog', 'shop', 'nachrichten'][i]!);
+    const sites = SITES.map((s) => s.domain);
     const table: TaskTable = {
-      head: [txt('Besuch', 'visit'), txt('Seite', 'site'), txt('Werbedienst eingebaut?', 'ad service built in?')],
-      rows: flags.map((f, i) => [both(String(i + 1)), both(`${sites[i]}.example`), f ? txt('ja', 'yes') : txt('nein', 'no')]),
+      head: [txt('Besuch', 'visit'), txt('Seite', 'site'), txt('Dienst?', 'service?')],
+      rows: flags.map((f, i) => [both(String(i + 1)), both(sites[i]!), f ? txt('ja', 'yes') : txt('nein', 'no')]),
     };
     if (kind === 4) {
       const k = flags.filter(Boolean).length;
@@ -284,9 +284,9 @@ export function makeTask(n: number): TraceTask {
     const listEn = chosen.map(([name, p]) => `${name.en} (1 in ${p})`).join(', ');
     return {
       ...base,
-      question: txt(`In einer Stadt leben ${CITY} Menschen. Du kennst von jemandem: ${list}. Annahme: Die Merkmale sind gleich verteilt und unabhängig. Etwa wie viele Menschen passen?`, `${CITY} people live in a town. You know about someone: ${listEn}. Assume the details are spread evenly and independent. About how many people match?`),
+      question: txt(`In einer Stadt leben 10\u202f000 Menschen. Du kennst von jemandem: ${list}. Annahme: Die Merkmale sind gleich verteilt und unabhängig. Etwa wie viele Menschen passen?`, `10,000 people live in a town. You know about someone: ${listEn}. Assume the details are spread evenly and independent. About how many people match?`),
       answer: k,
-      solution: both(`${CITY} : ${chosen.map(([, p]) => p).join(' : ')} = ${k}`),
+      solution: txt(`10\u202f000 : ${chosen.map(([, p]) => p).join(' : ')} = ${k}`, `10,000 ÷ ${chosen.map(([, p]) => p).join(' ÷ ')} = ${k}`),
     };
   }
   if (kind === 12) {

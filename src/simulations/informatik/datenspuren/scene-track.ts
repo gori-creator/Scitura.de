@@ -64,14 +64,14 @@ function siteCard(v: View, x: number, y: number, w: number, s: TrackState): numb
   const visit = visitsUpTo(s)[s.step - 1]!;
   const h = 92;
   box(v, { x, y, w, h });
-  const tw = w - 96;
+  const tw = w - 116;
   fitted(v, visit.site.domain, x + 10, y + 20, tw, { size: 15, weight: 700 });
   fitted(v, `${visit.site.page[v.lang]} · ${visit.site.time}`, x + 10, y + 38, tw, { size: 12.5, color: v.th.muted });
   const ad = !visit.site.ad ? v.tr('vAdNo') : s.settings.blocker ? v.tr('vAdBlocked') : v.tr('vAdIn', { dom: AD_DOMAIN });
   paragraph(v, ad, x + 10, y + 44, tw, { size: 12.5 });
-  token(v, x + w - 46, y + 38, 30, visit.id, s.hidden);
+  token(v, x + w - 54, y + 38, 30, visit.id, s.hidden);
   const note = !visit.id ? v.tr('vNoMark') : visit.newId ? v.tr('vNewMark') : v.tr('vSame');
-  fitted(v, s.hidden ? '?' : note, x + w - 46, y + 84, 84, { size: 12, color: v.th.muted, align: 'center' });
+  fitted(v, s.hidden ? '?' : note, x + w - 54, y + 84, 104, { size: 12, color: v.th.muted, align: 'center' });
   return h;
 }
 
@@ -112,7 +112,7 @@ function whoTable(v: View, x: number, y: number, w: number, s: TrackState): numb
   const q = (n: number) => (s.hidden ? '?' : String(n));
   const login = SITES.filter((p) => p.login).length;
   text(v, v.tr('vWho'), x, y + 13, { size: 13, weight: 700 });
-  return 18 + grid(v, x, y + 18, w, ['', ''], [1, 2.1], [
+  return 18 + grid(v, x, y + 18, w, [v.tr('vColWho'), v.tr('vColSees')], [1, 2.1], [
     [{ text: v.tr('vWhoAd'), weight: 700 }, { text: v.tr('vWhoAdText', { s: q(sum.seen), k: q(sum.ids.length) }) }],
     [{ text: v.tr('vWhoSites'), weight: 700 }, { text: v.tr('vWhoSitesText', { login }) }],
     [{ text: v.tr('vWhoNet'), weight: 700 }, { text: v.tr('vWhoNetText') }],

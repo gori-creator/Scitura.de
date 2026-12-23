@@ -262,16 +262,21 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   },
   spuren: (p) => {
     for (const [x, y] of [
-      [40, 94],
-      [66, 70],
-      [92, 48],
-      [118, 24],
+      [38, 90],
+      [72, 80],
+      [82, 42],
+      [116, 32],
     ] as const) {
-      p.g.beginPath();
-      p.g.ellipse(x, y, 7, 13, 0.7, 0, Math.PI * 2);
-      p.g.fillStyle = p.fill(0, 0.45);
-      p.g.fill();
-      p.g.stroke();
+      for (const [dx, dy, rx, ry] of [
+        [0, -7, 10, 14],
+        [-6, 15, 7, 8],
+      ] as const) {
+        p.g.beginPath();
+        p.g.ellipse(x + dx, y + dy, rx, ry, 0.45, 0, Math.PI * 2);
+        p.g.fillStyle = p.fill(0, 0.45);
+        p.g.fill();
+        p.g.stroke();
+      }
     }
   },
   kino: (p) => {

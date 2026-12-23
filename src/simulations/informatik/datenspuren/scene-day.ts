@@ -61,7 +61,7 @@ function detail(v: View, x: number, y: number, w: number, s: DayState): number {
   if (skipped(e, s)) return banner(v, x, y, w, v.tr('dNoPlace'), 'ok');
   const lines = [v.tr('dStored', { x: e.data[v.lang] }), v.tr('dGuess', { x: e.guess[v.lang] }), judgement(v, e, s)];
   const inner = w - 20;
-  const h = lines.reduce((a, l) => a + paragraphHeight(v, l, inner, 13, 400) + 4, 12);
+  const h = lines.reduce((a, l, i) => a + paragraphHeight(v, l, inner, 13, i === 1 ? 700 : 400) + 4, 12);
   box(v, { x, y, w, h }, { stroke: v.th.series[0]!, width: 1.5 });
   let ry = y + 6;
   lines.forEach((l, i) => (ry += paragraph(v, l, x + 10, ry, inner, { size: 13, weight: i === 1 ? 700 : 400 }) + 4));

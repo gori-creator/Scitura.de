@@ -31,7 +31,7 @@ export function minSummary(v: Tr, s: MinState): { text: string; tone: 'ok' | 'ba
 export function minLines(v: Tr, s: MinState): string[] {
   const m = minimise(s.app, s.bits);
   const q = (x: number) => (s.hidden ? '?' : v.fmt.num(x, 0));
-  const people = v.tr('mPeople', { p: q(m.people), c: v.fmt.num(CITY, 0) });
+  const people = v.tr(m.people === 1 && !s.hidden ? 'mPeopleOne' : 'mPeople', { p: q(m.people), c: v.fmt.num(CITY, 0) });
   const direct = m.direct > 0 && !s.hidden ? ` ${v.tr('mDirect', { n: m.direct })}` : '';
   return [`${v.tr('mGiven', { g: m.given })}${s.explain && !s.hidden ? `, ${v.tr('mExtra', { x: m.extra })}` : ''}.`, `${people}${direct}`];
 }

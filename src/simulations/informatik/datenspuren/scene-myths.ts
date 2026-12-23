@@ -14,6 +14,7 @@ type Tr = Pick<View, 'tr' | 'lang'>;
 
 export function mythMessage(v: Tr, s: MythState): string {
   const m = MYTH_TEXTS[s.which - 1]!;
+  if (s.hidden) return m.claim[v.lang];
   return `${m.claim[v.lang]} ${v.tr('yWrong')} ${m.truth[v.lang]}`;
 }
 
@@ -55,8 +56,9 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
   y += 2;
   if (s.which === 5) {
     const rows = COPIES.map((c) => [{ text: c.where[v.lang] }, { text: s.hidden ? '?' : v.tr(c.own ? 'yes' : 'no') }]);
-    y += grid(v, x, y, w, [v.lang === 'de' ? 'Ort der Kopie' : 'place of the copy', v.lang === 'de' ? 'gelöscht' : 'deleted'], [3.4, 1], rows, { rowH: 20, size: 12 }) + 8;
+    y += grid(v, x, y, w, [v.lang === 'de' ? 'Ort der Kopie' : 'place of the copy', v.lang === 'de' ? 'gelöscht' : 'deleted'], [4.6, 1], rows, { rowH: 20, size: 12 }) + 8;
   }
-  y += banner(v, x, y, w, m.truth[v.lang], 'ok') + 8;
+  // In Aufgabenlinks (verdeckt) steht die Auflösung nirgends.
+  if (!s.hidden) y += banner(v, x, y, w, m.truth[v.lang], 'ok') + 8;
   photos(v, x, y, w, r.h - 4, PHOTOS[s.which]!);
 }

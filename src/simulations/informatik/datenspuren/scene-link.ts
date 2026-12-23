@@ -4,7 +4,7 @@
  * vergröbern, die Zahl der passenden Zeilen und k sofort sehen.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { banner, box, fitted, grid, paragraph, text, title, type Cell, type View } from './common';
+import { banner, box, fitted, grid, measure, paragraph, text, title, type Cell, type View } from './common';
 import { PEOPLE, ROWS, type Person, type Row } from './data';
 import { birthText, groupKey, kValue, matching, plzText, sameAnswerGroups, sexText, uniqueRows, type Levels } from './model';
 import { photos } from './tiles';
@@ -48,8 +48,8 @@ function cells(v: View, r: Row, l: Levels): Cell[] {
   return [{ text: plzText(r.plz, l.plz) }, { text: birthText(r.born, l.birth) }, { text: sexText(r.sex, l.sex) }, { text: v.tr('lHours', { h: r.screen }) }, { text: yn(v, r.appointment) }];
 }
 
-const head = (v: View) => [v.tr('lColPlz'), v.tr('lColBirth'), v.tr('lColSex'), v.tr('lColScreen'), v.tr('lColDoc')];
-const SHARES = [1.1, 1.8, 0.9, 1.2, 1.2];
+const head = (v: View) => [v.tr('lColPlz'), v.tr('lColBirth'), v.tr('lColSex'), v.tr('lColScreen'), v.tr(v.compact ? 'lColDocShort' : 'lColDoc')];
+const SHARES = [1.1, 1.8, 1.1, 1.4, 1.1];
 
 /** Drei antippbare Merkmale: Antippen schaltet weiter. */
 function chips(v: View, x: number, y: number, w: number, s: LinkState): number {
@@ -78,7 +78,7 @@ function counter(v: View, x: number, y: number, w: number, s: LinkState): number
   const key = groupKey(s.target, s.levels);
   const n = s.hidden ? '?' : String(rows.length);
   text(v, n, x, y + 27, { size: 30, weight: 700, color: s.hidden ? v.th.muted : rows.length === 1 ? v.th.series[1]! : v.th.text });
-  const nw = 16 * Math.max(2, n.length) + 14;
+  const nw = measure(v, n, 30, 700) + 10;
   fitted(v, v.tr('lWord', { k: n, n: ROWS.length }), x + nw, y + 22, w - nw, { size: 14, weight: 600 });
   const cols = w >= 440 ? 24 : 12;
   const d = Math.min(20, w / cols);
@@ -120,8 +120,7 @@ export function drawLink(v: View, r: Rect, s: LinkState): void {
   y += counter(v, x, y, lw, s) + 6;
   const verdict = linkVerdict(v, s);
   y += banner(v, x, y, lw, verdict.text, verdict.tone) + 6;
-  const kt = kLine(v, s);
-  y += paragraph(v, kt, x, y, lw, { size: 13, color: v.th.muted }) + 8;
+  if (!s.hidden) y += paragraph(v, kLine(v, s), x, y, lw, { size: 13, color: v.th.muted }) + 8;
 
   if (wide) {
     // Vereinsliste als Namensfeld, rechts die ganze Befragung.

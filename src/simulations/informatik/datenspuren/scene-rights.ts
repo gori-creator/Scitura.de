@@ -95,6 +95,7 @@ export function drawRights(v: View, r: Rect, s: RightsState): void {
     v.hit(`r${i + 1}`, rr, `${i + 1}: ${p.name[v.lang]}`);
     y += rh + 5;
   });
+  if (wide && r.h - y > 90) photos(v, x, y + 2, lw, r.h - 4, [{ key: 'schrank', caption: 'pFiles' }]);
   const rx = wide ? x + lw + 14 : x;
   const rw = wide ? w - lw - 14 : w;
   let ry = wide ? 34 : y + 2;

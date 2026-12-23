@@ -455,3 +455,15 @@ describe('Beispiele, Links, Texte', () => {
     }
   });
 });
+
+describe('datenspuren: verdeckte Irrtümer', () => {
+  it('nennt in Aufgabenlinks die Auflösung nicht', () => {
+    for (let which = 1; which <= MYTHS; which++) {
+      for (const lang of ['de', 'en'] as const) {
+        const text = mythMessage({ lang, tr: (key: string) => key } as Parameters<typeof mythMessage>[0], { which, hidden: true });
+        expect(text).toBe(MYTH_TEXTS[which - 1]!.claim[lang]);
+        expect(text).not.toContain(MYTH_TEXTS[which - 1]!.truth[lang]);
+      }
+    }
+  });
+});
