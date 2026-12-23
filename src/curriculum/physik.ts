@@ -247,6 +247,22 @@ export const physik: Subject = {
                 ['collision', 'elastic collision', 'inelastic collision', 'partially elastic collision', 'momentum', 'conservation of momentum', 'conservation of energy', 'kinetic energy', 'internal energy', 'coefficient of restitution', 'centre of mass', 'air track', 'glider', 'Velcro'],
               ),
             },
+            {
+              id: 'drehimpuls',
+              status: 'ready',
+              slug: L('drehimpuls-traegheitsmoment', 'angular-momentum-moment-of-inertia'),
+              title: L('Drehimpuls und Trägheitsmoment', 'Angular momentum and moment of inertia'),
+              summary: L(
+                'Zieh auf dem Drehstuhl die Hanteln heran, lass Kugel, Zylinder und Ring um die Wette rollen und entdecke, warum ein Kreisel am Seil nicht fällt.',
+                'Pull in the dumbbells on a swivel chair, race a ball, a cylinder and a hoop down a ramp, and find out why a spinning wheel on a rope does not fall.',
+              ),
+              grades: [10, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Erhaltung', 'P-BK-Energie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Drehimpuls', 'Drehimpulserhaltung', 'Trägheitsmoment', 'Drehmoment', 'Winkelgeschwindigkeit', 'Rotationsenergie', 'Pirouette', 'Drehstuhl', 'Drehstoß', 'Rollen', 'schiefe Ebene', 'Satz von Steiner', 'Kreisel', 'Präzession', 'Drehbewegung'],
+                ['angular momentum', 'conservation of angular momentum', 'moment of inertia', 'torque', 'angular velocity', 'rotational energy', 'pirouette', 'swivel chair', 'rotational collision', 'rolling', 'inclined plane', 'parallel axis theorem', 'gyroscope', 'precession', 'rotation'],
+              ),
+            },
           ],
         },
         {

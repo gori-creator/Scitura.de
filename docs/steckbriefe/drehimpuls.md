@@ -39,7 +39,7 @@ Erhöht: Rollzeit, Drehstoß, Wärme beim Drehstoß, Karussell, Präzession bzw.
 ## Prüfwerte (von Hand)
 - 2 kg und 2 kg bei 0,8 m, Stange 1 kg und 2 m: J = 2,893 kg·m².
 - Drehstuhl 1,5 kg·m², 3 kg bei 0,9 m und 0,2 m: J₁ = 6,36, J₂ = 1,74; aus 0,5 1/s werden 1,83 1/s.
-- Rampe 15°, 2 m: Vollkugel 1,48 s, Vollzylinder 1,53 s, Ring 1,77 s.
+- Rampe 15°, 2 m: Vollkugel 1,49 s, Vollzylinder 1,54 s, Ring 1,78 s.
 - Felge 2 kg, R = 0,3 m, Abstand 0,15 m, 5 1/s: Ω = 0,520 1/s.
 - Komet a = 2 AE, e = 0,6: v_P = 42,1 km/s, v_A = 10,5 km/s.
 

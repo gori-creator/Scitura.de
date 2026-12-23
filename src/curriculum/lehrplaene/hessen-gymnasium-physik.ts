@@ -1810,7 +1810,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
               code: 'E.7.1',
               title: L('Drehmoment', 'Torque'),
               summary: L('Wirkung von Kräften auf drehbare Körper.', 'Effect of forces on rotatable bodies.'),
-              simulations: ['hebelgesetz'],
+              simulations: ['hebelgesetz', 'drehimpuls'],
             },
             {
               code: 'E.7.2',
@@ -1846,7 +1846,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Feldlinienbilder (Plattenkondensator, Punktladung, Dipol), Ladungserhaltung und Influenz.',
                 'Field-line patterns (parallel plates, point charge, dipole), charge conservation and induction of charge.',
               ),
-              simulations: ['feldlinien'],
+              simulations: ['feldlinien', 'drehimpuls', 'drehimpuls'],
             },
             {
               code: 'Q1.1.2',

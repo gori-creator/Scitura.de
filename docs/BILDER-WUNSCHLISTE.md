@@ -1,5 +1,71 @@
 # Bilder-Wunschliste
 
+## Runde 141 · Physik: Bilder für `drehimpuls` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r141-<lauf>`.
+
+Achsen, Pfeile, Kurven, Balken und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, die sich drehen. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/drehimpuls.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 3 und 4 (eindeutig erfundene Erwachsene, Regeln in `docs/BILDER.md`), sonst keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drehstuhl.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 2 | `hanteln.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 3 | `eiskunstlaeuferin.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 4 | `turmspringer.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 5 | `spielplatzkarussell.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 6 | `spielzeugkreisel.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 7 | `gyroskop.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 8 | `plattenspieler.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 9 | `schwungrad.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 10 | `felge-am-seil.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 11 | `papprolle.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 12 | `komet.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 13 | `drehmomentschluessel.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Stuhl mit Fußkreuz |
+| 2 | Drehstuhl; Massen auf der Stange; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Kurzhantel |
+| 3 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete flächige Figur auf einem Bein |
+| 4 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Hocke über Wasserlinie |
+| 5 | Karussell; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Scheibe mit Haltebügeln |
+| 6 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Kegel mit Stiel |
+| 7 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Ringe mit Schwungscheibe |
+| 8 | Zwei Scheiben; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Plattenteller mit Tonarm |
+| 9 | Vergleich; Zwei Scheiben; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnetes Speichenrad |
+| 10 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnetes Rad mit Achse am Faden |
+| 11 | Wettrollen; Körper; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Hohlzylinder von vorn |
+| 12 | Komet; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Kern mit Schweif |
+| 13 | Drehmoment; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Griff mit Ratschenkopf |
+
+### Prompts
+
+1. > A simple swivel office stool chair with a round seat, a low backrest and a five-star base on casters, seen slightly from the side, no brand
+2. > A pair of identical compact black dumbbells with round weight discs lying side by side, no weight numbers, no printing
+3. > A fictional adult figure skater spinning on one skate with both arms stretched out, seen from the side, simple plain dark blue costume without any print, face not in detail, whole body visible with the skate blade, no ice surface, no background
+4. > A fictional adult high diver in mid-air in a tight tucked somersault position, seen from the side, plain dark swimwear without any print, face not visible in detail, no pool, no background
+5. > A small empty playground roundabout, a flat round platform with curved metal hand rails and a central post, seen from a raised angle, no people
+6. > A classic wooden spinning top with painted coloured rings, standing upright on its tip, seen from the side
+7. > A metal toy gyroscope with a heavy brass flywheel inside two thin steel rings, on a small stand, seen slightly from the side
+8. > A generic record player seen from above at a slight angle, a plain black vinyl record without a printed label on the platter, tonearm resting at the side, no brand
+9. > A heavy cast iron flywheel with six spokes and a thick rim, mounted on a short steel shaft on a simple stand, seen slightly from the side
+10. > A bicycle wheel with tyre and spokes held only by one rope tied to one end of its horizontal axle, the wheel standing vertically beside the rope, the rope hanging straight down from the top edge of the image, no hands, no people
+11. > A thick plain brown cardboard tube (hollow cylinder) lying on its side, the circular opening facing slightly towards the viewer
+12. > A comet with a small irregular icy nucleus, a bright coma and a long soft bluish tail pointing to the lower left, no stars, no background
+13. > A torque wrench with a ratchet head and a black rubber grip lying horizontally, no scale numbers, no brand, seen from above
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `drehimpuls` | a person-free swivel chair seen from above with two dumbbells held out on thin arms to the left and right, and two curved arrows around it showing the rotation | offen |
+
 ## Runde 137 · Physik: Bilder für `wechselstrom` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r137-<lauf>`.
