@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { fitCamera, toScreen, type Camera } from './camera';
 import { chip, heading, text, type View } from './common';
-import { MODELS, type ModelId } from './models';
+import { MODELS, modelTitle, type ModelId } from './models';
 import { badColor, footer, titleRow, type Message, type Tv } from './parts';
 import { bed, drawLines, outline, rgb, type Layer, type Rgb } from './render';
 import { bounds, FIELDS, LIMITS, measureModel, type Body, type Box, type Field, type Vec } from './solids';
@@ -99,7 +99,7 @@ export function frameOf(list: readonly Body[]): Box {
 
 export function drawBuild(v: View, r: Rect, s: BuildState, layer: Layer): Rect {
   const wide = !v.compact;
-  titleRow(v, `${v.tr('bTitle')}: ${MODELS[s.model].name[v.lang]}`, r.w);
+  titleRow(v, `${v.tr('bTitle')}: ${modelTitle(s.model, s.bodies)[v.lang]}`, r.w);
   const end = footer(v, r, buildMessage(v, s));
   const top = 32;
   const pw = 312;

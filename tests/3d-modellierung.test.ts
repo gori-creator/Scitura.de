@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { camera, dragged, fitCamera, toScreen } from '../src/simulations/informatik/3d-modellierung/camera';
 import { fileSize, MESH_KINDS, meshInfo, meshVolume, makeMesh, openEdges, PARTS, SIZE, triNormal, trueVolume, dot } from '../src/simulations/informatik/3d-modellierung/mesh';
-import { FRESH, MODEL_IDS, MODELS, modelBodies, modelId } from '../src/simulations/informatik/3d-modellierung/models';
+import { FRESH, MODEL_IDS, MODELS, modelBodies, modelId, modelTitle } from '../src/simulations/informatik/3d-modellierung/models';
 import { PRESETS } from '../src/simulations/informatik/3d-modellierung/presets';
 import { FILLS, HEIGHTS, layerCount, layerZ, printJob, printMinutes, profile, profileSupports, sliceAt } from '../src/simulations/informatik/3d-modellierung/print';
 import { renderModel, type Rgb } from '../src/simulations/informatik/3d-modellierung/render';
@@ -37,6 +37,10 @@ describe('Körper und Verknüpfungen', () => {
       expect(list.length).toBeLessThanOrEqual(MAX_BODIES);
     }
     expect(modelId('gibt-es-nicht')).toBe('wuerfel');
+  });
+  it('nennt umgebaute Vorlagen eigenes Modell', () => {
+    expect(modelTitle('tasse', modelBodies('tasse')).de).toBe('Tasse');
+    expect(modelTitle('tasse', [box()]).de).toBe('eigenes Modell');
   });
   it('lässt Unlesbares aus und hält die Grenzen ein', () => {
     expect(decodeBodies('')).toEqual([]);

@@ -1,7 +1,7 @@
 /** Ansicht „Schichten“: Modell bis zur gewählten Schicht, Schnitt von oben, Treppe von der Seite, Material und Zeit. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { heading, paragraph, text, type View } from './common';
-import { MODELS, type ModelId } from './models';
+import { modelTitle, type ModelId } from './models';
 import { badColor, box as frame, footer, mainColor, titleRow, valueRows, warmColor, type Message, type Tv } from './parts';
 import { layerZ, printJob, profile, profileSupports, sliceAt, type PrintJob, type Slice } from './print';
 import { mixed, rgb, type Layer } from './render';
@@ -37,7 +37,7 @@ export function printMessage(v: Tv, s: PrintState): Message {
 }
 export function drawPrint(v: View, r: Rect, s: PrintState, layer: Layer): Rect {
   const wide = !v.compact;
-  titleRow(v, `${v.tr('sTitle')}: ${MODELS[s.name].name[v.lang]}`, r.w);
+  titleRow(v, `${v.tr('sTitle')}: ${modelTitle(s.name, s.bodies)[v.lang]}`, r.w);
   const end = footer(v, r, printMessage(v, s));
   const top = 32;
   const small = wide ? 192 : (r.w - 24) / 2;

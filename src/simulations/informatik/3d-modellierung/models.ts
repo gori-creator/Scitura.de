@@ -1,6 +1,6 @@
 /** Vorlagen zum Umbauen (erfundene Maße). */
 import { txt, type Txt } from '../../../sim-core/info';
-import { decodeBodies, type Body } from './solids';
+import { decodeBodies, encodeBodies, type Body } from './solids';
 
 export interface Model {
   name: Txt;
@@ -51,5 +51,7 @@ export const MODELS: Record<ModelId, Model> = {
 };
 export const modelId = (s: string): ModelId => MODEL_IDS.find((x) => x === s) ?? 'wuerfel';
 export const modelBodies = (id: ModelId): Body[] => decodeBodies(MODELS[id].code);
+/** Name in der Kopfzeile: Wer die Vorlage umbaut, hat ein eigenes Modell. */
+export const modelTitle = (id: ModelId, list: readonly Body[]): Txt => (encodeBodies(list) === MODELS[id].code ? MODELS[id].name : txt('eigenes Modell', 'your own model'));
 /** Neuer Körper, der sichtbar neben der Mitte landet. */
 export const FRESH: Body = { k: 'q', op: '+', x: 20, y: 0, z: 0, a: 20, b: 20, c: 20 };
