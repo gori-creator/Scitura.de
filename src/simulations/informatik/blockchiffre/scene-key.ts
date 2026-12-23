@@ -1,7 +1,7 @@
 /** Ansicht „Schlüssellänge“: Zahl der Schlüssel und Dauer des Durchprobierens unter einer Annahme. */
-import type { Rect } from '../../../sim-core';
+import { groupThousands, type Rect } from '../../../sim-core';
 import { banner, box, line, paragraph, text, title, type Message, type Tv, type View } from './common';
-import { duration, group3, keyCount, KEY_LENGTHS, meanSeconds, type Duration } from './model';
+import { duration, keyCount, KEY_LENGTHS, meanSeconds, type Duration } from './model';
 import { table, tableHeight } from './parts';
 import { photos } from './tiles';
 
@@ -18,7 +18,7 @@ export const sup = (n: number): string => String(n).replace(/\d/g, (d) => SUP[Nu
 /** Schlüsselzahl: bis 32 Bit ausgeschrieben, darüber als Zehnerpotenz. */
 export function countText(v: Tv, bits: number): string {
   const n = keyCount(bits);
-  if (bits <= 32) return group3(n, v.lang === 'de' ? '.' : ',');
+  if (bits <= 32) return groupThousands(n.toString());
   const s = n.toString();
   let exp = s.length - 1;
   let m = Math.round(Number(s.slice(0, 3)) / 10) / 10;

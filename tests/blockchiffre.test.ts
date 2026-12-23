@@ -274,8 +274,7 @@ describe('Schlüssellänge', () => {
     expect(m.keyCount(56)).toBe(72057594037927936n);
     expect(m.keyCount(128)).toBe(340282366920938463463374607431768211456n);
     expect(m.keyCount(256).toString()).toHaveLength(78);
-    expect(m.group3(1234567n, '.')).toBe('1.234.567');
-    expect(countText(tv(), 32)).toBe('4.294.967.296');
+    expect(countText(tv(), 32)).toBe('4 294 967 296');
     expect(countText(tv(), 56)).toBe('≈ 7,2 · 10¹⁶');
     expect(countText(tv('en'), 128)).toBe('≈ 3.4 · 10³⁸');
     expect(sup(21)).toBe('²¹');

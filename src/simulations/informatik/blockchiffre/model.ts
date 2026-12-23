@@ -309,8 +309,6 @@ export const KEY_LENGTHS: readonly number[] = [16, 32, 56, 64, 128, 256];
 export const YEAR = 31_557_600;
 
 export const keyCount = (bits: number): bigint => 1n << BigInt(bits);
-/** Ganzzahl in Dreiergruppen. */
-export const group3 = (n: bigint, sep: string): string => n.toString().replace(/\B(?=(\d{3})+$)/g, sep);
 
 export type Unit = 'instant' | 'ms' | 's' | 'min' | 'h' | 'd' | 'y' | 'yexp';
 export interface Duration {
