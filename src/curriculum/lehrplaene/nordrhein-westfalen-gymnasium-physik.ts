@@ -710,7 +710,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Atommodelle, eindimensionaler Potentialtopf, Energieniveauschema, Linienspektren, Franck-Hertz-Versuch und Röntgenstrahlung.',
           'Atomic models, the one-dimensional potential well, energy level diagrams, line spectra, the Franck–Hertz experiment and X-rays.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'LK-4.2',

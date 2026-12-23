@@ -507,7 +507,7 @@ const J12: CurriculumUnit[] = [
       'Atommodelle, Energieniveaus und Spektren, Potentialtopf, Lumineszenz, Laser und Röntgenspektrum.',
       'Atomic models, energy levels and spectra, the potential well, luminescence, lasers and the X-ray spectrum.',
     ),
-    simulations: ['linienspektren'],
+    simulations: ['linienspektren', 'potentialtopf'],
   },
   {
     code: 'LK-6',

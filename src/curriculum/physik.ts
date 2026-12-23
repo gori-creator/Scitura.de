@@ -970,6 +970,23 @@ export const physik: Subject = {
                 ['electron diffraction', 'electron diffraction tube', 'de Broglie wavelength', 'matter wave', 'wave–particle duality', 'graphite', 'Bragg condition', 'lattice spacing', 'diffraction ring', 'accelerating voltage', 'momentum', 'Planck constant', 'fluorescent screen', 'linearisation', 'quantum object'],
               ),
             },
+            {
+              id: 'potentialtopf',
+              status: 'ready',
+              slug: L('potentialtopf', 'particle-in-a-box'),
+              title: L('Potentialtopf: Energiestufen und Aufenthaltswahrscheinlichkeit', 'Particle in a box: energy levels and probability'),
+              summary: L(
+                'Ein eingesperrtes Elektron darf nur bestimmte Energien haben, wie eine Saite nur bestimmte Töne. Das erklärt Aufenthaltswahrscheinlichkeiten und die Farben mancher Farbstoffe.',
+                'A confined electron may only have certain energies, just as a string has only certain notes. This explains probabilities of position and the colours of some dyes.',
+              ),
+              grades: [12, 14],
+              uni: true,
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Superposition', 'P-BK-Mathematisieren', 'P-BK-Zufall'],
+              keywords: L(
+                ['Potentialtopf', 'Potenzialtopf', 'unendlich hoher Potentialtopf', 'endlich tiefer Potentialtopf', 'Energiestufen', 'Energieniveaus', 'Quantenzahl', 'Wellenfunktion', 'Betragsquadrat', 'Aufenthaltswahrscheinlichkeit', 'stehende Welle', 'de-Broglie-Wellenlänge', 'Nullpunktsenergie', 'Farbstoffmolekül', 'Quantenpunkt', 'Kuhn-Modell'],
+                ['potential well', 'particle in a box', 'infinite square well', 'finite square well', 'energy levels', 'quantum number', 'wave function', 'squared magnitude', 'probability of presence', 'standing wave', 'de Broglie wavelength', 'zero-point energy', 'dye molecule', 'quantum dot', 'Kuhn model'],
+              ),
+            },
           ],
         },
       ],

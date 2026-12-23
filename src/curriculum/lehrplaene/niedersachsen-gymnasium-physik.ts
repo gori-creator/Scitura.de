@@ -359,7 +359,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Eindimensionaler Potenzialtopf, quantenhafte Emission in Linienspektren, Resonanzabsorption und Franck-Hertz-Versuch.',
           'The one-dimensional potential well, quantised emission in line spectra, resonance absorption and the Franck–Hertz experiment.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'Q-4.2',
@@ -396,6 +396,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Halbleiterdetektor, Alpha-Spektrum einer Zerfallsreihe, Bragg-Kurve; nur eA: Nukleonen im Potenzialtopf.',
           'Semiconductor detectors, the alpha spectrum of a decay series, the Bragg curve; higher level only: nucleons in a potential well.',
         ),
+        simulations: ['potentialtopf'],
       },
     ],
   },
