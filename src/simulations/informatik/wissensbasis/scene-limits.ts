@@ -89,6 +89,7 @@ function ruleBox(v: View, x: number, y: number, w: number, rule: Rule, mark: 'no
   const lines = ruleLines(rule, { lang: v.lang });
   const h = lines.length * 17 + 12;
   box(v, { x, y, w, h }, mark === 'none' ? {} : { stroke: mark === 'bad' ? badColor(v) : okColor(v), width: 2.2 });
+  if (rule.id <= 4) text(v, String(rule.id), x + w - 10, y + 19, { size: 13, weight: 700, color: v.th.muted, align: 'right' });
   lines.forEach((l, i) => fit(v, l.trim(), x + (l.startsWith('  ') ? 26 : 10), y + 19 + i * 17, w - 36, { size: 12.5, mono: true }));
   return h;
 }
@@ -137,7 +138,7 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     }
     const yes = provable(c, s.added);
     y += answerCards(v, 8, y, full, [
-      [v.tr('gAsk'), `?- ${formula(c.goal, { lang: v.lang })}.`, 'info'],
+      [v.tr('gAsk'), `?-\u00a0${formula(c.goal, { lang: v.lang })}.`, 'info'],
       [v.tr('gKb'), v.tr(yes ? 'gYesShort' : 'gNoShort'), yes ? 'ok' : 'no'],
       [v.tr('gReal'), v.tr(`real_${c.reality}`), c.reality === 'yes' ? 'ok' : c.reality === 'no' ? 'no' : 'info'],
     ]);
@@ -185,18 +186,20 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
     if (wide) photos(v, 16 + lw, top, full - lw - 8, bottom, [{ key: 'frosch' }], 260);
     else photos(v, 8, y, full, bottom, [{ key: 'frosch' }], 180);
   } else if (s.gr === 'schleife') {
-    y += chipGrid(v, 8, y, full, 3, 44, (['gut', 'rek', 'links'] as const).map((o) => ({ id: `ro-${o}`, label: v.tr(`ro_${o}`), active: s.order === o }))) + 8;
+    const low = wide && r.h < 560;
+    y += chipGrid(v, 8, y, full, 3, low ? 34 : 44, (['gut', 'rek', 'links'] as const).map((o) => ({ id: `ro-${o}`, label: v.tr(`ro_${o}`), active: s.order === o }))) + 8;
     const lw = wide ? Math.min(300, full * 0.4) : full;
     const top = y;
     const rules = orderedRules(s.order);
     for (const rule of rules) y += ruleBox(v, 8, y, lw, rule, s.order === 'links' && rule === rules[0] ? 'bad' : 'none') + 5;
-    y += paragraph(v, `?- ${formula(LOOP_GOAL, { lang: v.lang })}.`, 8, y, lw, { size: 13, mono: true, weight: 700 }) + 4;
+    // Die Anfrage steht auch als Wurzel im Suchbaum
+    if (!low) y += paragraph(v, `?-\u00a0${formula(LOOP_GOAL, { lang: v.lang })}.`, 8, y, lw, { size: 13, mono: true, weight: 700 }) + 4;
     const res = loopResult(s.order, s.depth);
     const bw = 48;
-    chip(v, { x: 8, y, w: bw, h: 44 }, '−', false, `tg-${Math.max(3, s.depth - 1)}`, { aria: v.tr('gLess') });
-    fit(v, v.tr('gDepth', { n: s.depth }), 8 + lw / 2, y + 27, lw - 2 * bw - 12, { size: 13, weight: 700, align: 'center' });
-    chip(v, { x: 8 + lw - bw, y, w: bw, h: 44 }, '+', false, `tg-${Math.min(12, s.depth + 1)}`, { aria: v.tr('gMore') });
-    y += 52;
+    chip(v, { x: 8, y, w: bw, h: low ? 36 : 44 }, '−', false, `tg-${Math.max(3, s.depth - 1)}`, { aria: v.tr('gLess') });
+    fit(v, v.tr('gDepth', { n: s.depth }), 8 + lw / 2, y + (low ? 23 : 27), lw - 2 * bw - 12, { size: 13, weight: 700, align: 'center' });
+    chip(v, { x: 8 + lw - bw, y, w: bw, h: low ? 36 : 44 }, '+', false, `tg-${Math.min(12, s.depth + 1)}`, { aria: v.tr('gMore') });
+    y += low ? 43 : 52;
     if (s.hidden) {
       banner(v, 8, y, lw, { text: v.tr('hiddenTask'), tone: 'info' });
       return;

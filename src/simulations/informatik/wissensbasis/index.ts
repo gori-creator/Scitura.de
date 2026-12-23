@@ -1,6 +1,6 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import type { Lang, View } from './common';
-import { ANIMALS, FEATURES, featuresOf, maskOf, QUERIES, type Order } from './kb';
+import { ANIMALS, FEATURES, featuresOf, formula, maskOf, QUERIES, type Order } from './kb';
 import { PRESETS } from './presets';
 import { derivedList, drawFacts, factMessage, type FactState } from './scene-facts';
 import { answerText, drawQuery, queryMessage, queryResult, type QueryState } from './scene-query';
@@ -36,7 +36,7 @@ export default defineSimulation({
   id: 'wissensbasis',
   animated: true,
   animatedIf: hasSteps,
-  layout: { aspect: 1.45, aspectNarrow: 0.55, aspectPhone: 0.45 },
+  layout: { aspect: 1.4, aspectNarrow: 0.55, aspectPhone: 0.45 },
   images: { ...IMAGES },
   params: [
     {
@@ -60,7 +60,7 @@ export default defineSimulation({
       key: 'q',
       type: 'choice',
       label: L('Anfrage', 'Query'),
-      options: QUERIES.map((g, i) => ({ value: String(i + 1), label: L(`?- ${g.p}(${g.a.join(', ')})`, `${i + 1}: ${g.a.join(', ')}`) })),
+      options: QUERIES.map((g, i) => ({ value: String(i + 1), label: L(`?- ${formula(g, { lang: 'de' })}`, `?- ${formula(g, { lang: 'en' })}`) })),
       default: '5',
       visibleIf: is('anfrage'),
     },

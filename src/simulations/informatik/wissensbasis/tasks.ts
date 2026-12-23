@@ -110,7 +110,7 @@ function derivable(rand: Rand): Body {
   const options = [txt('ja, beweisbar', 'yes, provable'), txt('nein, nicht beweisbar', 'no, not provable')];
   const rules = goal.p === 'grosselternteil' ? [1] : goal.p === 'geschwister' ? [2] : [3, 4];
   return {
-    question: both((l) => (l === 'de' ? `Ist ?- ${formula(goal, { lang: l })}. aus diesen Fakten beweisbar?` : `Can ?- ${formula(goal, { lang: l })}. be proved from these facts?`)),
+    question: both((l) => (l === 'de' ? `Ist ${formula(goal, { lang: l })} aus diesen Fakten beweisbar?` : `Can ${formula(goal, { lang: l })} be proved from these facts?`)),
     given: [...fam.kb.facts.map(factLine), ...ruleGiven(rules)],
     options,
     answer: want ? 0 : 1,
@@ -131,7 +131,7 @@ function countSolutions(rand: Rand): Body {
   const goal = lit(p, who, 'X');
   const rules = p === 'grosselternteil' ? [1] : p === 'geschwister' ? [2] : p === 'vorfahre' ? [3, 4] : [];
   return {
-    question: both((l) => (l === 'de' ? `Wie viele Lösungen hat die Anfrage ?- ${formula(goal, { lang: l })}.?` : `How many solutions does the query ?- ${formula(goal, { lang: l })}. have?`)),
+    question: both((l) => (l === 'de' ? `Anfrage: ?-\u00a0${formula(goal, { lang: l })}. Wie viele Lösungen hat sie?` : `Query: ?-\u00a0${formula(goal, { lang: l })}. How many solutions does it have?`)),
     given: [...fam.kb.facts.map(factLine), ...ruleGiven(rules)],
     options: null,
     answer: list.length,
@@ -152,7 +152,7 @@ function findValue(rand: Rand): Body {
     const value = pick(good, rand);
     const c = choice([value, ...shuffle(bad, rand).slice(0, 3)].map((n) => txt(`X = ${n}`, `X = ${n}`)), rand);
     return {
-      question: both((l) => (l === 'de' ? `Welcher Wert ist eine Lösung von ?- ${formula(goal, { lang: l })}.?` : `Which value solves ?- ${formula(goal, { lang: l })}.?`)),
+      question: both((l) => (l === 'de' ? `Anfrage: ?-\u00a0${formula(goal, { lang: l })}. Welcher Wert ist eine Lösung?` : `Query: ?-\u00a0${formula(goal, { lang: l })}. Which value is a solution?`)),
       given: [...fam.kb.facts.map(factLine), ...ruleGiven(p === 'grosselternteil' ? [1] : p === 'geschwister' ? [2] : [3, 4])],
       ...c,
       solution: both((l) => (l === 'de' ? `X = ${value}: ${sentence(lit(p, who, value), l)}.` : `X = ${value}: ${sentence(lit(p, who, value), l)}.`)),
@@ -233,7 +233,7 @@ function firstSolution(rand: Rand): Body {
     const c = choice([values[0]!, ...others].map((n) => txt(`X = ${n}`, `X = ${n}`)), rand);
     return {
       question: both((l) =>
-        l === 'de' ? `Fakten von oben nach unten, Regeln in dieser Reihenfolge: Welche Lösung findet ?- ${formula(goal, { lang: l })}. zuerst?` : `Facts from top to bottom, rules in this order: which solution does ?- ${formula(goal, { lang: l })}. find first?`,
+        l === 'de' ? `Fakten von oben nach unten, Regeln in dieser Reihenfolge: Welche Lösung von ${formula(goal, { lang: l })} findet die Suche zuerst?` : `Facts from top to bottom, rules in this order: which solution of ${formula(goal, { lang: l })} does the search find first?`,
       ),
       given: [...rules.map((r) => both((l) => ruleText(r, { lang: l }))), ...fam.kb.facts.map(factLine)],
       ...c,
@@ -255,8 +255,8 @@ function rulesChecked(rand: Rand): Body {
     return {
       question: both((l) =>
         l === 'de'
-          ? `Rückwärts, nur Regeln 3 und 4, Fakten von oben nach unten: Wie oft wird eine Regel versucht, bis ?- ${formula(goal, { lang: l })}. bewiesen ist?`
-          : `Backward, only rules 3 and 4, facts from top to bottom: how often is a rule tried until ?- ${formula(goal, { lang: l })}. is proved?`,
+          ? `Rückwärts, nur Regeln 3 und 4, Fakten von oben nach unten: Wie oft wird eine Regel versucht, bis ${formula(goal, { lang: l })} bewiesen ist?`
+          : `Backward, only rules 3 and 4, facts from top to bottom: how often is a rule tried until ${formula(goal, { lang: l })} is proved?`,
       ),
       given: [...ruleGiven([3, 4]), ...fam.kb.facts.map(factLine)],
       options: null,
@@ -281,7 +281,7 @@ function meaningOfNo(rand: Rand): Body {
     rand,
   );
   return {
-    question: both((l) => (l === 'de' ? `Die Anfrage ?- ${formula(goal, { lang: l })}. liefert „nein“. Was folgt daraus?` : `The query ?- ${formula(goal, { lang: l })}. answers “no”. What follows?`)),
+    question: both((l) => (l === 'de' ? `Die Anfrage ?-\u00a0${formula(goal, { lang: l })}. liefert „nein“. Was folgt daraus?` : `The query ?-\u00a0${formula(goal, { lang: l })}. answers “no”. What follows?`)),
     given: [],
     ...c,
     solution: txt('„Nein“ heißt nur: aus den Fakten und Regeln nicht beweisbar (Annahme einer geschlossenen Welt).', '“No” only means: not provable from the facts and rules (closed-world assumption).'),
@@ -307,7 +307,7 @@ function missingFact(rand: Rand): Body {
     if (holds(without, goal) || holds({ facts: [...facts, reverse], rules: FAMILY_RULES }, goal) || wrong.some((w) => keyOf(w) === keyOf(reverse))) continue;
     const ch = choice([link, reverse, ...wrong].map(F), rand);
     return {
-      question: both((l) => (l === 'de' ? `Welchen Fakt muss man ergänzen, damit ?- ${formula(goal, { lang: l })}. beweisbar wird?` : `Which fact has to be added so that ?- ${formula(goal, { lang: l })}. becomes provable?`)),
+      question: both((l) => (l === 'de' ? `Welchen Fakt muss man ergänzen, damit ${formula(goal, { lang: l })} beweisbar wird?` : `Which fact has to be added so that ${formula(goal, { lang: l })} becomes provable?`)),
       given: [...facts.map(factLine), ...ruleGiven([1])],
       ...ch,
       solution: both((l) => (l === 'de' ? `${formula(link, { lang: l })}: Dann ist ${a} über ${link.a[0]} Großelternteil von ${c}.` : `${formula(link, { lang: l })}: then ${a} is a grandparent of ${c} via ${link.a[0]}.`)),
@@ -325,8 +325,8 @@ function exceptions(rand: Rand): Body {
   return {
     question: both((l) =>
       l === 'de'
-        ? `In der Wissensbasis stehen Pinguine: ${pin}, Papageien: ${par}, Hunde: ${dog}. Regel für das Fliegen: siehe unten. Wie viele dieser Tiere fliegen laut Wissensbasis?`
-        : `The knowledge base contains penguins: ${pin}, parrots: ${par}, dogs: ${dog}. Rule for flying: see below. How many of these animals fly according to the knowledge base?`,
+        ? `In der Wissensbasis stehen Pinguine: ${pin}, Papageien: ${par}, Hunde: ${dog}. Die Regeln dazu sind angegeben. Wie viele dieser Tiere fliegen laut Wissensbasis?`
+        : `The knowledge base contains penguins: ${pin}, parrots: ${par}, dogs: ${dog}. The rules are given. How many of these animals fly according to the knowledge base?`,
     ),
     given: [
       both((l) => (l === 'de' ? (exception ? 'fliegt(X) :- vogel(X), \\+ flugunfaehig(X).' : 'fliegt(X) :- vogel(X).') : exception ? 'flies(X) :- bird(X), \\+ flightless(X).' : 'flies(X) :- bird(X).')),

@@ -61,7 +61,8 @@ export function drawForward(v: View, r: Rect, s: ForwardState): void {
   // Tiere als Fotokacheln
   const cols = wide ? 6 : 3;
   const cw = (full - (cols - 1) * 6) / cols;
-  const ch = wide ? 76 : 70;
+  const low = wide && r.h < 560;
+  const ch = wide ? (low ? 66 : 76) : 70;
   ANIMALS.forEach((a, i) => {
     const cell: Rect = { x: 8 + (i % cols) * (cw + 6), y: y + Math.floor(i / cols) * (ch + 6), w: cw, h: ch };
     const on = a.id === s.tier;
@@ -83,7 +84,7 @@ export function drawForward(v: View, r: Rect, s: ForwardState): void {
       ly,
       lw,
       wide ? 2 : 3,
-      44,
+      low ? 37 : 44,
       FEATURES.map((f) => {
         const on = s.features.includes(f);
         const label = s.blind ? formula({ p: f, a: [] }, show).replace('()', '') : FEATURE_TEXT[f][v.lang];
@@ -92,8 +93,8 @@ export function drawForward(v: View, r: Rect, s: ForwardState): void {
       5,
     ) + 8;
   const half = (lw - 6) / 2;
-  chip(v, { x: 8, y: ly, w: half, h: 44 }, v.tr('vBlind'), s.blind, 'blind-1', { mark: s.blind ? '✓' : '' });
-  chip(v, { x: 14 + half, y: ly, w: half, h: 44 }, v.tr('vReset'), false, 'mreset-1');
+  chip(v, { x: 8, y: ly, w: half, h: low ? 37 : 44 }, v.tr('vBlind'), s.blind, 'blind-1', { mark: s.blind ? '✓' : '' });
+  chip(v, { x: 14 + half, y: ly, w: half, h: low ? 37 : 44 }, v.tr('vReset'), false, 'mreset-1');
   ly += 52;
 
   const rx = wide ? 16 + lw : 8;
@@ -108,7 +109,14 @@ export function drawForward(v: View, r: Rect, s: ForwardState): void {
   // Runden mit den neuen Aussagen
   let n = 0;
   for (const round of res.rounds) {
-    if (round.n > at || !round.added.length) continue;
+    if (round.n > at) continue;
+    if (!round.added.length) {
+      const later = round.n < res.rounds.length;
+      text(v, v.tr('vRoundHead', { k: round.n }), rx, ry + 15, { size: 12.5, weight: 700 });
+      fit(v, v.tr(later ? 'vRoundNot' : 'vRoundNone'), rx + (wide ? 76 : 68), ry + 15, rw - (wide ? 76 : 68), { size: 12.5, color: v.th.muted });
+      ry += 22;
+      continue;
+    }
     n++;
     text(v, v.tr('vRoundHead', { k: round.n }), rx, ry + 17, { size: 12.5, weight: 700 });
     let x = rx + (wide ? 76 : 68);
@@ -129,7 +137,7 @@ export function drawForward(v: View, r: Rect, s: ForwardState): void {
     }
     ry += 29;
   }
-  if (!n) ry += paragraph(v, v.tr('vNoRound'), rx, ry, rw, { size: 12.5, color: v.th.muted }) + 4;
+  if (!n && at === 0) ry += paragraph(v, v.tr('vNoRound'), rx, ry, rw, { size: 12.5, color: v.th.muted }) + 4;
   if (at >= res.rounds.length) ry += banner(v, rx, ry, rw, { text: `${v.tr('vResult')} ${s.blind ? speciesFound(res).map((p) => formula({ p, a: ['tier'] }, show)).join(', ') || v.tr('vUnknown') : verdictText(v, res)}`, tone: speciesFound(res).length ? 'ok' : 'no' }) + 6;
 
   const target = chosen(res, s.why, at);

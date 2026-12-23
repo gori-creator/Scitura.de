@@ -56,7 +56,7 @@ export function drawQuery(v: View, r: Rect, s: QueryState): void {
     chip(v, { x: 8, y, w: 48, h: 44 }, '◀', false, `q-${((s.q + n - 2) % n) + 1}`, { aria: v.tr('prevQuery') });
     chip(v, { x: r.w - 56, y, w: 48, h: 44 }, '▶', false, `q-${(s.q % n) + 1}`, { aria: v.tr('nextQuery') });
     fit(v, v.tr('qrNo', { k: s.q, n }), r.w / 2, y + 18, full - 116, { size: 12, align: 'center', color: v.th.muted });
-    fit(v, `?- ${formula(goal, show)}.`, r.w / 2, y + 36, full - 112, { size: 13.5, weight: 700, mono: true, align: 'center' });
+    fit(v, `?-\u00a0${formula(goal, show)}.`, r.w / 2, y + 36, full - 112, { size: 13.5, weight: 700, mono: true, align: 'center' });
     y += 50;
   }
   const lw = wide ? Math.min(300, full * 0.38) : full;
@@ -65,7 +65,7 @@ export function drawQuery(v: View, r: Rect, s: QueryState): void {
   const bottom = r.h - 8;
   let ly = y;
   ly += paragraph(v, s.blind ? formula(goal, show) : question(goal, v.lang), 8, ly, lw, { size: wide ? 15 : 13.5, weight: 700 }) + 2;
-  if (wide) ly += paragraph(v, `?- ${formula(goal, show)}.`, 8, ly, lw, { size: 13, mono: true }) + 6;
+  if (wide) ly += paragraph(v, `?-\u00a0${formula(goal, show)}.`, 8, ly, lw, { size: 13, mono: true }) + 6;
   if (s.hidden) {
     banner(v, 8, ly, lw, { text: v.tr('hiddenTask'), tone: 'info' });
     photos(v, tx, y, tw, bottom, [{ key: 'lupe', caption: 'pLens' }], 220);
@@ -80,10 +80,15 @@ export function drawQuery(v: View, r: Rect, s: QueryState): void {
   const ans = `${v.tr('answer')} ${answerText(v, s.q, res, done ? res.solutions.length : found, s.blind)}`;
   ly += banner(v, 8, ly, lw, { text: ans, tone: done ? (res.solutions.length ? 'ok' : 'no') : 'info' }) + 6;
   if (wide) {
-    text(v, v.tr('rulesHead'), 8, ly + 12, { size: 12.5, weight: 700, color: v.th.muted });
-    ly += 18;
     const current = res.rows[res.steps[s.at]!.row]!;
-    for (const rule of FAMILY_RULES) {
+    // Auf flachen Bühnen nur die gerade benutzte Regel
+    const all = bottom - ly > 190;
+    const rules = all ? FAMILY_RULES : FAMILY_RULES.filter((x) => current.kind === 'rule' && current.rule === x.id);
+    if (rules.length) {
+      text(v, v.tr('rulesHead'), 8, ly + 12, { size: 12.5, weight: 700, color: v.th.muted });
+      ly += 18;
+    }
+    for (const rule of rules) {
       const on = current.kind === 'rule' && current.rule === rule.id;
       ly += paragraph(v, `${on ? '▶ ' : ''}${rule.id}: ${ruleText(rule, show)}`, 8, ly, lw, { size: 12, mono: true, weight: on ? 700 : 400 }) + 3;
     }

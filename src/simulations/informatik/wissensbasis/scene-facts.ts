@@ -1,7 +1,7 @@
 /** Ansicht „Fakten und Regeln“: Stammbaum als Namensschilder, Fakten schaltbar, Aussagen mit Begründung. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { banner, box, chip, chipGrid, fit, mainColor, okColor, paragraph, text, title, type View } from './common';
-import { blindName, familyKb, FAMILY_RULES, formula, PARENTS, PEOPLE, ruleLines, sentence } from './kb';
+import { blindName, familyKb, FAMILY_RULES, formula, nameOf, PARENTS, PEOPLE, ruleLines, sentence } from './kb';
 import { forward, keyOf, lit, type Derived, type Literal } from './model';
 import { photos } from './tiles';
 
@@ -48,7 +48,7 @@ function drawTreeOfTags(v: View, r: Rect, s: FactState, sel: Literal | null): vo
   const cw = r.w / 3;
   const rh = r.h / 4;
   const w = Math.min(86, cw - 14);
-  const h = Math.min(32, rh - 14);
+  const h = Math.min(32, rh - 8);
   const at = (p: string): [number, number] => [r.x + (POS[p]![0] + 0.5) * cw, r.y + (POS[p]![1] + 0.5) * rh];
   PARENTS.forEach(([a, b], i) => {
     const off = s.off.includes(String(i + 1));
@@ -99,7 +99,7 @@ function explanation(v: View, x: number, y: number, w: number, d: Derived, s: Fa
     [s.blind ? formula(d.lit, show) : sentence(d.lit, v.lang), { size: 13.5, weight: 700 }],
     [formula(d.lit, show), { size: 12.5, mono: true }],
     [v.tr('fWhy', { n: d.rule }), { size: 12.5, color: v.th.muted }],
-    ...ruleLines(rule, show).map((l): [string, { size: number; mono: boolean }] => [l, { size: 12, mono: true }]),
+    ...(v.compact ? [] : ruleLines(rule, show).map((l): [string, { size: number; mono: boolean }] => [l, { size: 12, mono: true }])),
     [v.tr('fBecause', { a: d.from.map((f) => formula(f, show)).join(', ') || v.tr('fNoFact') }), { size: 12.5 }],
   ];
   const start = y;
@@ -130,24 +130,28 @@ export function drawFacts(v: View, r: Rect, s: FactState): void {
   const sel = s.hidden ? null : (list[Math.min(list.length, s.sel) - 1] ?? null);
   title(v, v.tr('fTitle'), r.w);
   const wide = !v.compact;
-  const lw = wide ? Math.min(330, r.w * 0.42) : r.w - 16;
+  const lw = wide ? Math.min(290, r.w * 0.34) : r.w - 16;
   let y = 30;
-  const th = wide ? 210 : 150;
+  // Flache Bühnen (Tablet, kleiner Laptop) rücken enger zusammen
+  const low = wide && r.h < 560;
+  const th = wide ? (low ? 180 : 210) : 118;
   drawTreeOfTags(v, { x: 8, y, w: lw, h: th }, s, sel?.lit ?? null);
   y += th + 4;
-  text(v, v.tr('fFacts'), 8, y + 12, { size: 12.5, weight: 700, color: v.th.muted });
+  fit(v, v.tr('fFacts', { p: nameOf('elternteil', show) }), 8, y + 12, lw, { size: 12.5, weight: 700, color: v.th.muted });
   y += 18;
+  /** Auf den Knöpfen genügen die Namen; das Prädikat steht in der Überschrift. */
+  const short = (l: Literal) => l.a.map((a) => nameOf(a, show)).join(', ');
   y +=
     chipGrid(
       v,
       8,
       y,
       lw,
-      2,
-      wide ? 40 : 44,
+      wide ? 2 : 3,
+      wide ? (low ? 34 : 40) : 44,
       PARENTS.map(([a, b], i) => {
         const on = !s.off.includes(String(i + 1));
-        return { id: `off-${i + 1}`, label: formula(lit('elternteil', a, b), show), active: on, o: { mono: true, mark: on ? '✓' : '✗', dashed: !on, aria: v.tr(on ? 'fOn' : 'fOff', { a: sentence(lit('elternteil', a, b), v.lang) }) } };
+        return { id: `off-${i + 1}`, label: short(lit('elternteil', a, b)), active: on, o: { mono: true, mark: on ? '✓' : '✗', dashed: !on, aria: v.tr(on ? 'fOn' : 'fOff', { a: sentence(lit('elternteil', a, b), v.lang) }) } };
       }),
     ) + 8;
 
@@ -172,17 +176,36 @@ export function drawFacts(v: View, r: Rect, s: FactState): void {
     ry += banner(v, rx, ry, rw, { text: v.tr('hiddenTask'), tone: 'info' }) + 6;
   } else {
     if (!list.length) ry += banner(v, rx, ry, rw, { text: v.tr('fNone'), tone: 'no' }) + 6;
-    const cols = Math.max(1, Math.floor((rw + 4) / (wide ? 190 : 165)));
-    const cw = (rw - (cols - 1) * 4) / cols;
-    const ch = 24;
-    list.forEach((d, i) => {
-      const cell: Rect = { x: rx + (i % cols) * (cw + 4), y: ry + Math.floor(i / cols) * (ch + 3), w: cw, h: ch };
+    // Am Handy wird nur eine Art von Aussagen gezeigt, damit alles auf den Bildschirm passt
+    const cols = wide ? Math.max(1, Math.floor((rw + 4) / 232)) : 2;
+    const grouped = !wide || cols < 2;
+    const group = sel?.lit.p;
+    if (grouped && list.length) {
+      const present = ORDER.filter((p) => list.some((d) => d.lit.p === p));
+      ry +=
+        chipGrid(
+          v,
+          rx,
+          ry,
+          rw,
+          present.length,
+          44,
+          present.map((p) => ({ id: `sel-${list.findIndex((d) => d.lit.p === p) + 1}`, label: `${nameOf(p, show)} ${list.filter((d) => d.lit.p === p).length}`, active: p === group })),
+          4,
+        ) + 6;
+    }
+    const shown = grouped ? list.filter((d) => d.lit.p === group) : list;
+    const perRow = grouped ? 2 : cols;
+    const cw = (rw - (perRow - 1) * 4) / perRow;
+    const ch = wide ? 24 : 28;
+    shown.forEach((d, i) => {
+      const cell: Rect = { x: rx + (i % perRow) * (cw + 4), y: ry + Math.floor(i / perRow) * (ch + 3), w: cw, h: ch };
       const on = d === sel;
       box(v, cell, on ? { fill: withAlpha(okColor(v), 0.2), stroke: okColor(v), width: 2.2 } : {});
-      fit(v, formula(d.lit, show), cell.x + 5, cell.y + ch / 2 + 0.5, cw - 8, { size: 12, mono: true, base: 'middle' });
-      v.hit(`sel-${i + 1}`, cell, sentence(d.lit, v.lang));
+      fit(v, grouped ? short(d.lit) : formula(d.lit, show), cell.x + 5, cell.y + ch / 2 + 0.5, cw - 8, { size: 12, mono: true, base: 'middle' });
+      v.hit(`sel-${list.indexOf(d) + 1}`, cell, sentence(d.lit, v.lang));
     });
-    ry += Math.ceil(list.length / cols) * (ch + 3) + 6;
+    ry += Math.ceil(shown.length / perRow) * (ch + 3) + 6;
   }
   if (sel) {
     ry += explanation(v, rx, ry, rw, sel, s);
@@ -192,6 +215,7 @@ export function drawFacts(v: View, r: Rect, s: FactState): void {
       else y += banner(v, 8, y, lw, m) + 6;
     }
   }
+  if (wide && !list.length) photos(v, rx, ry, rw, r.h - 8, [{ key: 'lupe', caption: 'pLens' }, { key: 'puzzle', caption: 'pPuzzle' }], 230);
   const px = wide ? 8 : rx;
   const py = wide ? y : ry;
   photos(v, px, py, wide ? lw : rw, r.h - 8, [{ key: 'karteikasten', caption: 'pCards' }, { key: 'regal', caption: 'pShelf' }], 150);

@@ -362,13 +362,13 @@ describe('Aufgaben 1 bis 999', () => {
     for (let n = 2; n <= 999; n += TASK_COUNT) {
       const t = makeTask(n);
       const kb: Kb = { facts: factsOf(t.given.map((g) => g.de)), rules: FAMILY_RULES };
-      const goal = /\?- (\w+)\((\w+), (\w+)\)/.exec(t.question.de)!;
+      const goal = /(\w+)\((\w+), (\w+)\)/.exec(t.question.de)!;
       expect(t.answer === 0, `${n}`).toBe(reference(kb).has(`${goal[1]}(${goal[2]},${goal[3]})`));
     }
     for (let n = 3; n <= 999; n += TASK_COUNT) {
       const t = makeTask(n);
       const kb: Kb = { facts: factsOf(t.given.map((g) => g.de)), rules: FAMILY_RULES };
-      const goal = /\?- (\w+)\((\w+), X\)/.exec(t.question.de)!;
+      const goal = /\?-\s(\w+)\((\w+), X\)/.exec(t.question.de)!;
       expect(t.answer, `${n}`).toBe([...reference(kb)].filter((k) => k.startsWith(`${goal[1]}(${goal[2]},`)).length);
     }
   });

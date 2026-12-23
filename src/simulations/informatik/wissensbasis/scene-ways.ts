@@ -105,7 +105,7 @@ export function drawWays(v: View, r: Rect, s: WaysState): void {
     return h;
   };
   const fRows = c.forward.rounds.map((round) =>
-    v.tr('wRoundRow', { k: round.n, n: round.checked, a: round.added.length ? round.added.map((k) => formula(c.forward.known.get(k)!.lit, show)).join(', ') : v.tr('wNothing') }),
+    v.tr('wRoundRow', { k: round.n, n: round.checked, a: round.added.length > 4 ? v.tr('wMany', { n: round.added.length }) : round.added.length ? round.added.map((k) => formula(c.forward.known.get(k)!.lit, show)).join(', ') : v.tr('wNothing') }),
   );
   const bRows = c.tries.map((t) => v.tr('wTryRow', { a: formula(t.goal, show), n: t.checked, r: v.tr(t.ok ? 'wProved' : 'wFailed') }));
   const conclusion = c.answer ? sentence(c.answer, v.lang) : v.tr('wNo');
