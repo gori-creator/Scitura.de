@@ -130,7 +130,7 @@ export const hamburgGymnasiumInformatik: StateCurriculum = {
           code: "S2.2",
           title: L("Sichere Kommunikation (Themenfeld 2)", "Secure communication (topic field 2)"),
           summary: L("Symmetrische und asymmetrische Verschlüsselung, Kryptoanalyse (mono-/polyalphabetisch, Brute Force), Zertifikate und digitale Signatur (https), RSA mit kleinen Zahlen und Einwegfunktion, Kerckhoffs-Prinzip, Vertraulichkeit, Integrität, Authentizität, Implementierung eines Verfahrens; erhöhtes Niveau: Diffie-Hellman, funktionale Implementierung, Primzahlerzeugung, Zeitkomplexität der Faktorisierung.", "Symmetric and asymmetric encryption, cryptanalysis (mono-/polyalphabetic, brute force), certificates and digital signatures (https), RSA with small numbers and one-way functions, Kerckhoffs’s principle, confidentiality, integrity, authenticity, implementing a method; higher level: Diffie-Hellman, functional implementation, prime generation, time complexity of factoring."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "diffie-hellman", "vigenere", "haeufigkeitsanalyse"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "vigenere", "haeufigkeitsanalyse", "hashwert-signatur", "rsa", "diffie-hellman"],
         },
         {
           code: "S3.1",

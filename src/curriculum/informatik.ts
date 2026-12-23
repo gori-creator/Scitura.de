@@ -1126,13 +1126,39 @@ export const informatik: Subject = {
         ]),
         topic('signatur-hash', L('Hashfunktion und Signatur', 'Hash functions and signatures'), [
           // Nr. 64 in docs/INFORMATIK-PLAN.md
-          planned('hashwert-signatur', L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'), [9, 13]),
+          {
+            id: 'hashwert-signatur',
+            status: 'ready',
+            slug: L('hashwert-digitale-signatur', 'hash-values-digital-signatures'),
+            title: L('Hashwerte und digitale Signatur', 'Hash values and digital signatures'),
+            summary: L(
+              'Hashwerte vergleichen, Kollisionen suchen, eine Datei prüfen, unterschreiben, eine Zertifikatskette durchgehen und Passwörter mit Salt speichern. Mit Aufgaben.',
+              'Compare hash values, search for collisions, check a file, sign, walk through a certificate chain and store passwords with salt. With tasks.',
+            ),
+            grades: [9, 13],
+            kmk: [],
+            keywords: L(
+              ['Hashwert', 'Hashfunktion', 'Kollision', 'digitale Signatur', 'Zertifikat', 'Zertifikatskette', 'Integrität', 'Prüfsumme', 'Salt', 'Passwort', 'Einbahnfunktion', 'Geburtstagsproblem', 'HTTPS'],
+              ['hash value', 'hash function', 'collision', 'digital signature', 'certificate', 'certificate chain', 'integrity', 'checksum', 'salt', 'password', 'one-way function', 'birthday problem', 'HTTPS'],
+            ),
+          },
         ]),
         topic('hybrid-tls', L('Hybride Verfahren und HTTPS', 'Hybrid methods and HTTPS'), [
           // Nr. 75 in docs/INFORMATIK-PLAN.md
           planned('https-hybrid', L('Hybride Verschlüsselung und HTTPS', 'Hybrid encryption and HTTPS'), [10, 13]),
         ]),
         topic('rsa-dh', L('RSA und Diffie-Hellman', 'RSA and Diffie-Hellman'), [
+          // Nr. 63 in docs/INFORMATIK-PLAN.md
+          {
+            id: 'rsa',
+            status: 'ready',
+            slug: L('rsa-kleines-beispiel', 'rsa-small-example'),
+            title: L('RSA am kleinen Beispiel', 'RSA with a small example'),
+            summary: L('Aus zwei Primzahlen ein Schlüsselpaar bauen, verschlüsseln, signieren und als Angreifer n zerlegen.', 'Build a key pair from two primes, encrypt, sign and, as an attacker, factorise n.'),
+            grades: [10, 13],
+            kmk: [],
+            keywords: L(['RSA', 'Primzahlen', 'euklidischer Algorithmus', 'modulo', 'digitale Signatur', 'Faktorisieren'], ['RSA', 'primes', 'Euclidean algorithm', 'modular arithmetic', 'digital signature', 'factorisation']),
+          },
           // Nr. 62 in docs/INFORMATIK-PLAN.md
           {
             id: 'diffie-hellman',
@@ -1149,8 +1175,6 @@ export const informatik: Subject = {
               ['Diffie-Hellman', 'key exchange', 'discrete logarithm', 'generator', 'prime number', 'modulo', 'man in the middle', 'cryptology', 'Alice and Bob', 'fast exponentiation'],
             ),
           },
-          // Nr. 63 in docs/INFORMATIK-PLAN.md
-          planned('rsa', L('RSA am kleinen Beispiel', 'RSA with a small example'), [11, 13]),
         ]),
         topic('blockchiffren', L('Moderne Blockchiffren', 'Modern block ciphers'), [
           // Nr. 76 in docs/INFORMATIK-PLAN.md

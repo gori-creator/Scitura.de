@@ -128,7 +128,7 @@ export const bremenGymnasiumInformatik: StateCurriculum = {
           code: "Q1",
           title: L("Informatik und Gesellschaft, Datenschutz und Datensicherheit", "Computer science and society, data protection and security"),
           summary: L("Bedeutung der Informationstechnik für Gesellschaft und andere Fächer (Möglichkeiten, Grenzen, Risiken), Sicherheit im Netz und Schutz lokaler Netze, Vertraulichkeit, Integrität und Authentizität von Kommunikation, ethische und soziale Standards bei der Gestaltung (Barrierefreiheit, Softwareergonomie), Kryptologie mit symmetrischen und asymmetrischen Verfahren, Gesetzesgrundlagen.", "Importance of information technology for society and other subjects (possibilities, limits, risks), network security and protecting local networks, confidentiality, integrity and authenticity of communication, ethical and social standards in design (accessibility, software ergonomics), cryptology with symmetric and asymmetric methods, legal foundations."),
-          simulations: ["caesar", "asymmetrische-verschluesselung", "passwoerter"],
+          simulations: ["caesar", "asymmetrische-verschluesselung", "passwoerter", "hashwert-signatur"],
         },
         {
           code: "Q2",

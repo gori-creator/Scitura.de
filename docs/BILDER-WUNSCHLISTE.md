@@ -39,6 +39,90 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 5 | `passwoerter` | a brass combination padlock with four blank number wheels closing a small wooden chest on a desk, next to it a smartphone with a dark screen and a key ring, no writing, seen from above at an angle | offen |
 
+## Runde 119 · Informatik: Bilder für `hashwert-signatur` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–54 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r119-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Texte, Hashwerte, Bit, Zertifikate und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. 9 Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/hashwert-signatur.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mixer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 2 | `fleischwolf.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 3 | `fingerabdruck.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 4 | `fuellfederhalter.webp` | 512 × 384 | transparent | hashwert-signatur | mittel | offen |
+| 5 | `urkunde.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+| 6 | `salzstreuer.webp` | 512 × 384 | transparent | hashwert-signatur | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Hashwert: Vergleich und Rückwärts; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Standmixer |
+| 2 | Hashwert: Rechenweg; Üben | ca. 230 × 220 / ca. 170 × 150 | gezeichneter Fleischwolf |
+| 3 | Hashwert: Vergleich; Üben | ca. 230 × 220 / ca. 170 × 150 | Ringe eines Fingerabdrucks |
+| 4 | Üben | ca. 230 × 220 / ca. 170 × 150 | Füller mit Schriftzug |
+| 5 | Zertifikat; Üben | ca. 230 × 220 / ca. 170 × 150 | Blatt mit Zeilen und Siegel |
+| 6 | Passwörter mit Salt; Üben | ca. 230 × 220 / ca. 170 × 150 | Salzstreuer mit Körnern |
+
+### Prompts
+
+1. `mixer.webp`: „A kitchen stand blender with a clear glass jug containing a swirl of mixed fruit puree, seen from the front at a slight angle“
+2. `fleischwolf.webp`: „A traditional hand crank meat grinder made of cast metal, clamped base, seen from the side at a slight angle, a few thin strands coming out of the front“
+3. `fingerabdruck.webp`: „A single large blue ink fingerprint on a small white card, seen from above, clearly visible ridges“
+4. `fuellfederhalter.webp`: „A dark blue fountain pen with a golden nib lying diagonally next to a short flowing ink stroke“
+5. `urkunde.webp`: „A cream coloured certificate sheet with a red wax seal and a ribbon, blank decorative lines instead of writing, seen from above at a slight angle“
+6. `salzstreuer.webp`: „A glass salt shaker with a metal lid, a few salt grains scattered beside it, seen from the front“
+7. Titelbild (`hashwert-signatur.webp` nach `incoming/vorschau/`): Regeln aus `docs/VORSCHAUBILDER.md`, Motiv: „a large fingerprint next to a sealed envelope with a red wax seal and a small brass padlock“
+
+## Runde 118 · Informatik: Bilder für `rsa` · offen (22.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r118-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zahlen, Tabellen, Schlösser und Namensschilder zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge. Neun weitere Fotos sind schon da und aus `asymmetrische-verschluesselung`, `pseudocode-werkstatt`, `caesar` und `haeufigkeitsanalyse` übernommen. Steckbrief: `docs/informatik/steckbriefe/rsa.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `taschenrechner.webp` | 512 × 384 | transparent | rsa | hoch | offen |
+| 2 | `tresor.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+| 3 | `fueller-urkunde.webp` | 512 × 384 | transparent | rsa | hoch | offen |
+| 4 | `serverschrank.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+| 5 | `kryostat.webp` | 512 × 384 | transparent | rsa | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Potenzieren; Üben (Art 2, 7) | ca. 220 × 170 / ca. 170 × 140 | Taschenrechner |
+| 2 | Angriff; Irrtum 3 | ca. 220 × 170 / ca. 170 × 140 | Tresor |
+| 3 | Signieren | ca. 220 × 170 / ca. 170 × 140 | Füller und Schriftstück |
+| 4 | Angriff; Irrtum 5; Üben (Art 10) | ca. 220 × 170 / ca. 170 × 140 | Serverschrank |
+| 5 | Angriff (Einordnung) | ca. 220 × 170 / ca. 170 × 140 | Kryostat-Kaskade |
+
+### Prompts
+
+1. > A simple scientific pocket calculator with a blank display and blank keys, lying flat, seen from above at a slight angle
+2. > A small grey steel safe with a round combination dial and a lever handle, door closed, seen from the front at a slight angle
+3. > A dark blue fountain pen lying on a cream sheet of paper with one blue ink flourish, seen from above at a slight angle
+4. > A compact black server rack with several server units and small green status lights, seen at a slight angle
+5. > A quantum computer cryostat: stacked golden metal discs connected by many thin gold wires, hanging structure, no people
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/rsa.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `rsa` | an open blue padlock and a golden key lying next to two interlocking gear wheels on a table, a few small blank number tiles around them | offen |
+
 ## Runde 117 · Informatik: Bilder für `diffie-hellman` · offen (22.12.2026)
 
 **Auftrag:** wie Runden 22–116 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r117-<lauf>`.
