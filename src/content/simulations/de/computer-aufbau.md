@@ -1,150 +1,160 @@
 ---
-description: "Dateien im Ordnerbaum finden, absolute und relative Pfade lesen und gehen, Ordner verschieben, Verweise prüfen und Dateitypen an der Endung erkennen."
+description: "Bauteile von PC und Handy antippen, den Weg der Daten nach dem EVA-Prinzip verfolgen, Geräte zuordnen und prüfen, was ohne Strom bleibt und ob der Arbeitsspeicher reicht."
 ---
 
-## Wo liegt meine Datei?
+## Was passiert in der Kiste?
 
-Du hast ein Foto gespeichert und findest es nicht mehr. Der Computer weiß genau, wo es liegt. Du kannst das auch lernen.
+Du tippst eine Taste und ein Buchstabe erscheint. Dazwischen arbeiten mehrere Bauteile zusammen. Du kannst sie ansehen und antippen.
 
-Eine **Datei** ist ein gespeicherter Inhalt mit einem Namen, zum Beispiel ein Foto oder ein Text. Ein **Ordner** hält Dateien und andere Ordner zusammen. So entsteht ein **Baum**: Von oben verzweigt er sich immer weiter. Ganz oben steht die **Wurzel**. Sie enthält alles andere und wird `/` geschrieben. Jeder andere Eintrag liegt in genau einem Ordner.
+Ein **Computer** nimmt Daten an, verarbeitet sie und gibt Ergebnisse aus. Das heißt **EVA-Prinzip**: **E**ingabe, **V**erarbeitung, **A**usgabe. Ein **Speicher** hilft dabei.
 
-Ein **Pfad** ist eine Wegbeschreibung. Er nennt die Ordner der Reihe nach, getrennt durch `/`.
+- Der **Prozessor** rechnet und vergleicht.
+- Der **Arbeitsspeicher** hält bereit, womit gerade gearbeitet wird. Ohne Strom ist er leer.
+- Der **Massenspeicher** bewahrt Daten dauerhaft auf, auch ohne Strom. Das ist zum Beispiel eine SSD oder Festplatte.
 
-- Ein **absoluter** Pfad beginnt an der Wurzel, also mit `/`. Beispiel: `/schule/bio/bilder/hund.jpg`.
-- Ein **relativer** Pfad beginnt in dem Ordner, in dem du gerade bist. Beispiel: `bilder/hund.jpg`. Zwei Punkte `..` heißen: einen Ordner nach oben.
+Auch ein Handy, eine Spielkonsole oder eine moderne Waschmaschine sind solche Computer.
 
-[Ordner öffnen](?mode=baum&bt=schule&bs=b&bg=liste) · [Zwei Pfade vergleichen](?mode=pfad&bt=schule&ps=n&pz=h) · [Selbst gehen](?mode=gehen&gq=1) · [Ordner verschieben](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel) · [Dateitypen](?mode=typen&yi=1) · [Üben](?mode=ueben&qn=1)
+[PC öffnen](?mode=teile&tg=pc&tb=p) · [EVA verfolgen](?mode=eva&eg=rechner&ez=5&es=1) · [Geräte zuordnen](?mode=zuordnen&yi=1) · [Speichern](?mode=speichern) · [Reicht der Platz?](?mode=platz&pp=bg&pr=8&pm=ssd) · [Üben](?mode=ueben&qn=1)
 
 ## Die sechs Ansichten
 
-- **Ordnerbaum:** Wähle das „Beispiel“ Schule oder Spiel und die „Darstellung“ Liste oder Baum. Tippe einen Ordner an, um ihn zu öffnen. Daneben oder darunter stehen Pfad und Inhalt.
-- **Pfade:** Tippe im Baum ein Ziel an. Mit „Antippen setzt“ wählst du stattdessen den Startordner. „Start in den Zielordner legen“ verschiebt den Start.
-- **Selbst gehen:** Acht Aufträge. Setze den Pfad mit den Knöpfen zusammen oder schreibe ihn bei „Dein Pfad“. „Zurück“ nimmt einen Teil weg, „Pfad löschen“ beginnt neu, „Nächster Auftrag“ geht weiter.
-- **Verschieben:** Wähle bei „Was?“ und „Wohin?“, was umzieht. Bei „Aktion“ wählst du verschieben oder kopieren, bei „Verweis im Dokument“ relativ oder absolut.
-- **Dateitypen:** Zwölf Dateinamen. Tippe die passende Art an. „Nächste Karte“ geht weiter, „Antworten löschen“ beginnt neu.
-- **Üben:** Zwölf Arten von Aufgaben auf zwei Niveaus. Tippe eine Antwort an oder trage sie bei „Deine Antwort“ ein, dann „Prüfen“. „Nächste Aufgabe“ geht weiter.
+- **Bauteile:** Wähle bei „Gerät“ PC oder Handy. Tippe ein Bauteil an. Daneben oder darunter stehen Rolle und Aufgabe.
+- **EVA-Prinzip:** Wähle bei „Gerät“ ein Beispiel und stelle den „Eingabewert“ ein. „Nächster Schritt“ schickt die Daten weiter. Du kannst auch eine Station antippen.
+- **Zuordnen:** Zwölf Geräte. Tippe die passende Rolle an. „Nächste Karte“ geht weiter, „Antworten löschen“ beginnt neu.
+- **Speichern:** Tippe „Text öffnen“, „Wort tippen“, „Speichern“, „Strom aus“ oder „Strom an“. „Einen Schritt zurück“ nimmt einen Schritt weg, „Von vorn“ beginnt neu.
+- **Reicht der Platz?:** Tippe Programme an, um sie zu öffnen oder zu schließen. Wähle „Arbeitsspeicher“ und „Massenspeicher“.
+- **Üben:** Zwölf Arten von Aufgaben auf zwei Niveaus. Antippen oder bei „Deine Antwort“ eine Zahl eintragen, dann „Prüfen“. „Nächste Aufgabe“ geht weiter.
 
-## Ordnerbaum
+## Bauteile
 
-Im Beispiel „Schule“ liegen in der Wurzel die drei Ordner `schule`, `musik` und `fotos`. In `schule` liegen `mathe` und `bio`. Insgesamt sind es 8 Ordner und 10 Dateien.
-
-Die **Tiefe** eines Eintrags ist die Zahl der Schritte von der Wurzel. Die Wurzel hat die Tiefe 0. `/schule/bio/bilder/hund.jpg` hat die Tiefe 4, denn der Pfad hat vier Namen.
-
-Zwei Dateien dürfen gleich heißen, wenn sie in verschiedenen Ordnern liegen. Ihre Pfade sind dann verschieden. Im selben Ordner geht das nicht.
-
-[Ordner bio](?mode=baum&bt=schule&bs=b&bg=liste) · [Alles als Baum](?mode=baum&bt=schule&bs=h&bg=baum) · [Ordner eines Spiels](?mode=baum&bt=spiel&bs=g&bg=baum)
-
-## Pfade
-
-Ein relativer Pfad hängt davon ab, wo du startest. Der absolute Pfad bleibt gleich.
-
-| Startordner | relativer Pfad zu `hund.jpg` |
-|---|---|
-| `/schule/bio` | `bilder/hund.jpg` |
-| `/schule/bio/bilder` | `hund.jpg` |
-| `/musik/band` | `../../schule/bio/bilder/hund.jpg` |
-
-So findest du einen relativen Pfad: Gehe mit `..` nach oben, bis zu dem Ordner, der Start und Ziel gemeinsam enthält. Gehe dann nach unten bis zum Ziel. Liegt das Ziel unter dem Start, brauchst du kein `..`.
-
-Ein einzelner Punkt `.` heißt „hier“. In der Wurzel gibt es nichts darüber: Dort führt `..` wieder zur Wurzel.
-
-[Nur abwärts](?mode=pfad&bt=schule&ps=b&pz=h) · [Quer durch den Baum](?mode=pfad&bt=schule&ps=n&pz=h) · [Nur aufwärts](?mode=pfad&bt=schule&ps=i&pz=s)
-
-## Selbst gehen
-
-Jeder Teil des Pfads ist ein Schritt im Baum. Du siehst sofort, wo du stehst. Gibt es einen Namen nicht, sagt die Simulation das. In einer Datei kannst du nicht weitergehen.
-
-Achte darauf, ob der Auftrag einen relativen oder einen absoluten Pfad verlangt. Es gibt auch Umwege, die ankommen. Dann steht da, dass es noch kürzer geht.
-
-[Auftrag 2 ausprobieren](?mode=gehen&gq=2&gt=bilder/hund.jpg) · [Ein Fehler zum Ansehen](?mode=gehen&gq=2&gt=katze.jpg) · [Auftrag 7 im Spiel](?mode=gehen&gq=7)
-
-## Verschieben
-
-Beim **Verschieben** zieht ein Eintrag um. Sein Pfad ändert sich, sein Inhalt nicht. Beim **Kopieren** bleibt das Original und eine zweite Datei entsteht.
-
-Im Beispiel gibt es das Dokument `vortrag.html`. Darin steht ein **Verweis** auf das Bild `hund.jpg`. Ein Verweis nennt den Pfad zu einer anderen Datei. Ein relativer Verweis gilt ab dem Ordner, in dem das Dokument liegt.
-
-| Was zieht um? | relativer Verweis | absoluter Verweis |
+| Bauteil | Rolle | Aufgabe |
 |---|---|---|
-| der ganze Ordner `bio` | stimmt | kaputt |
-| nur `vortrag.html` | kaputt | stimmt |
-| nur `hund.jpg` | kaputt | kaputt |
-| der Ordner `bilder` | kaputt | kaputt |
+| Prozessor, Grafikkarte | Verarbeitung | führen Befehle aus, berechnen Bilder |
+| Arbeitsspeicher (RAM) | Speicher | hält bereit, womit gerade gearbeitet wird |
+| Massenspeicher (SSD) | Speicher | bewahrt Programme, Fotos und Texte auf |
+| Anschlüsse, Touchscreen | Eingabe und Ausgabe | Daten gehen hinein und hinaus |
+| Kamera, Mikrofon | Eingabe | machen aus Licht oder Schall Daten |
+| Lautsprecher | Ausgabe | macht aus Daten Schall |
+| Hauptplatine | hilft den anderen | verbindet alle Bauteile |
+| Lüfter, Netzteil, Akku | hilft den anderen | kühlen oder liefern Strom |
 
-[Ordner bio](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel) · [Nur das Dokument](?mode=verschieben&vm=v&vt=m&va=verschieben&vl=rel) · [Absoluter Verweis](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=abs) · [Bild kopieren](?mode=verschieben&vm=h&vt=o&va=kopieren&vl=rel)
+Im PC stecken die Bauteile in einem Gehäuse. Im Handy ist alles viel kleiner und dicht gepackt. Die wichtigsten Aufgaben sind dieselben.
 
-Beim Kopieren bleibt das Original unverändert. Kopierst du den ganzen Ordner `bio`, zeigt der relative Verweis der Kopie auf die Kopie des Bildes. Ein absoluter Verweis in der Kopie zeigt weiter auf das alte Bild.
+[Arbeitsspeicher im PC](?mode=teile&tg=pc&tb=r) · [Massenspeicher im PC](?mode=teile&tg=pc&tb=s) · [Touchscreen im Handy](?mode=teile&tg=handy&tb=t) · [Kamera im Handy](?mode=teile&tg=handy&tb=k)
 
-## Dateitypen
+## EVA-Prinzip
 
-Die **Endung** ist der Teil nach dem letzten Punkt, zum Beispiel `.jpg`. Sie sagt, welches Programm die Datei öffnen soll. Nur die letzte Endung zählt.
+Jedes Beispiel hat vier Schritte. Daten gehen von der **Eingabe** zur **Verarbeitung** und dann zur **Ausgabe**. Der **Speicher** steht darunter.
 
-| Art | Beispiele für Endungen |
-|---|---|
-| Dokument | `.txt`, `.pdf`, `.docx`, `.html` |
-| Bild | `.jpg`, `.png`, `.svg` |
-| Ton | `.mp3`, `.wav` |
-| Video | `.mp4`, `.webm` |
-| Programm | `.exe`, `.py` |
-| Archiv | `.zip` |
+| Gerät | Eingabe | Speicher | Verarbeitung | Ausgabe |
+|---|---|---|---|---|
+| Taschenrechner | Tasten | Zahlen und Zeichen | 7 + Eingabewert | Anzeige |
+| Waschmaschine | Fühler im Wasser | Programm: Ziel 40 °C | Ist das Wasser kälter? | Heizung an oder aus |
+| Kasse | Scanner | Preisliste | Anzahl · 1,20 € | Anzeige und Bon |
+| Handyfoto | Kamera | gespeichertes Foto | Ist es zu dunkel? | Blitz und Bildschirm |
+| Spielkonsole | Controller | Feld der Figur | Feld + 5, höchstens 60 | Bildschirm |
 
-Ein **Archiv** packt viele Dateien in eine. Benennst du eine Datei um, ändert sich nur ihr Name. Aus `text.txt` wird durch `text.jpg` kein Bild.
+Bei der Waschmaschine ist ein Messwert die Eingabe. Du musst nichts tippen. Beim Handyfoto kommt das Speichern erst nach der Verarbeitung.
 
-Vorsicht bei `rechnung.pdf.exe`: Das ist ein Programm. Manche Systeme blenden die letzte Endung aus. Dann sieht man nur `rechnung.pdf`. Betrüger nutzen das. Öffne solche Anhänge nicht. [Die Karte ansehen](?mode=typen&yi=6) · Mehr dazu bei [Gefahren erkennen: Phishing und Schutzziele](../../kryptologie-und-sicherheit/phishing-und-schutzziele/).
+Ändere den Eingabewert: Dann kann die Ausgabe anders sein. Das Programm bleibt dasselbe.
+
+[Taschenrechner](?mode=eva&eg=rechner&ez=5&es=1) · [Wasser zu kalt](?mode=eva&eg=wasch&ez=18&es=3) · [Drei Brötchen](?mode=eva&eg=kasse&ez=3&es=4) · [Foto im Dunkeln](?mode=eva&eg=foto&ez=12&es=2) · [Figur am Rand](?mode=eva&eg=spiel&ez=58&es=3)
+
+## Zuordnen
+
+| Rolle | Daten ... | Beispiele |
+|---|---|---|
+| Eingabe | kommen in den Computer | Tastatur, Mikrofon, Scanner, Temperaturfühler |
+| Ausgabe | kommen heraus | Bildschirm, Lautsprecher, Drucker |
+| Eingabe und Ausgabe | gehen in beide Richtungen | Touchscreen, Headset |
+| Verarbeitung | werden berechnet | Prozessor |
+| Speicher | werden aufbewahrt | Speicherkarte, Arbeitsspeicher |
+
+Frage dich: Kommen Daten hinein, kommen sie heraus, oder bleiben sie da? Der Bildschirm ist nicht der Computer. Er zeigt nur.
+
+[Karte 1](?mode=zuordnen&yi=1) · [Karte 3: Touchscreen](?mode=zuordnen&yi=3) · [Karte 11: Headset](?mode=zuordnen&yi=11)
+
+## Speichern
+
+Auf dem Massenspeicher liegt ein Text mit 3 Wörtern. Beim Öffnen wird eine **Kopie** in den Arbeitsspeicher geladen. Tippst du weiter, ändert sich nur diese Kopie. Erst „Speichern“ schreibt sie auf den Massenspeicher.
+
+| Ablauf | Massenspeicher | verloren |
+|---|---|---|
+| öffnen, 2 Wörter tippen, Strom aus | 3 Wörter | 2 |
+| öffnen, 2 Wörter tippen, speichern, Strom aus | 5 Wörter | 0 |
+| öffnen, 1 Wort tippen, speichern, 1 Wort tippen, Strom aus | 4 Wörter | 1 |
+
+Wörter, die nur im Arbeitsspeicher stehen, sind unterstrichen. Nach „Strom an“ ist der Arbeitsspeicher leer. Du musst den Text wieder öffnen.
+
+Viele Programme speichern heute von selbst. Auch dann schreiben sie auf den Massenspeicher oder in die Cloud.
+
+[Ohne Speichern](?mode=speichern&sa=ottx) · [Erst speichern](?mode=speichern&sa=ottsx) · [Danach weitergetippt](?mode=speichern&sa=otstx) · Mehr zu Dateien bei [Ordner, Pfade und Bäume](../../daten-und-codierung/ordner-pfade-baeume/).
+
+## Reicht der Platz?
+
+Offene Programme brauchen Platz im Arbeitsspeicher. Die Werte sind erfunden, aber in üblicher Größe. Das System belegt immer 3 GB. Hinzu kommen: Browser 3 GB, Textprogramm 1 GB, Musik 1 GB, Videoschnitt 6 GB, Spiel 8 GB. Reicht der Platz nicht, wird der Rest auf den Massenspeicher **ausgelagert**. Der Massenspeicher ist viel langsamer. Darum wird der Computer langsamer.
+
+Mit Browser und Spiel werden 14 GB gebraucht. Bei 8 GB werden 6 GB ausgelagert. Bei 16 GB bleiben 2 GB frei. Mehr Arbeitsspeicher hilft nur, wenn er vorher zu klein war. Die Ladezeit zählt die offenen Programme ohne das System. Es gilt: **Ladezeit = Datenmenge : Datenrate**. Dabei ist 1 GB = 1000 MB.
+
+| Massenspeicher | Datenrate | 6 GB laden |
+|---|---|---|
+| Festplatte | 150 MB/s | 40 s |
+| einfache SSD | 500 MB/s | 12 s |
+| schnelle SSD | 3000 MB/s | 2 s |
+
+[8 GB: Browser und Spiel](?mode=platz&pp=bg&pr=8&pm=ssd) · [16 GB: Browser und Spiel](?mode=platz&pp=bg&pr=16&pm=ssd) · [Alte Festplatte](?mode=platz&pp=bwv&pr=8&pm=hdd) · Größen wie GB erklärt [Bit, Byte und Datenmengen](../../daten-und-codierung/datenmengen/).
 
 ## Grenzen und Vertiefung
 
-**Andere Schreibweisen.** Die Simulation schreibt Pfade mit `/`, wie bei Linux, macOS und im Web. Windows trennt mit `\` und beginnt mit einem Laufwerk wie `C:`, zum Beispiel `C:\schule\bio\hund.jpg`. Die Idee ist dieselbe. Auf einer Webseite meint ein `/` am Anfang die Wurzel der Website, nicht die des ganzen Computers.
+- **Vereinfachte Zeichnung.** Echte Geräte sehen verschieden aus. Im Handy sitzen Prozessor und Grafik meist zusammen auf einem Chip.
+- **Was fehlt.** Der Prozessor hat noch kleine, sehr schnelle Speicher (Zwischenspeicher und Register). Sie kommen hier nicht vor. Wie der Prozessor einen Befehl nach dem anderen abarbeitet, zeigt [Von-Neumann-Rechner und Assembler](../von-neumann-rechner-assembler/).
+- **Ladezeit.** Echte Zeiten hängen auch von vielen kleinen Dateien und vom Entpacken ab. Die Zahlen sind gerundete Beispiele.
+- **Auslagern.** Manche Handys schließen eher alte Apps, als viel auszulagern. Wie ein Gerät das löst, hängt vom Betriebssystem ab (Entwurf).
+- **Und das Netz?** Daten kommen auch aus dem Internet. Den Weg zeigt [Wie eine Webseite zu dir kommt](../../netze-und-internet/wie-eine-webseite-zu-dir-kommt/). Wie ein Chip überhaupt rechnet, siehst du bei [Logikgatter und Schaltnetze](../logikgatter-schaltnetze/).
 
-**Groß und klein.** Bei manchen Systemen sind `Hund.jpg` und `hund.jpg` zwei verschiedene Dateien, bei anderen nicht. Schreibe Namen darum immer gleich.
+### Für Ältere: In Python nachrechnen
 
-**Verknüpfungen.** Manche Systeme können eine Datei an zwei Stellen zeigen. Das zeigt die Simulation nicht.
-
-**Schnelles Verschieben.** Bleibt eine Datei auf demselben Datenträger, ändert sich meist nur ihr Eintrag im Baum. Die Daten selbst bleiben liegen. Beim Kopieren werden sie normalerweise noch einmal geschrieben. Wie viel Platz sie brauchen, zeigt [Bit, Byte und Datenmengen](../datenmengen/).
-
-**Handys** zeigen oft Alben und Listen statt Ordner. Trotzdem liegt dahinter ein Ordnerbaum.
-
-**Andere Bäume.** Auch in Programmen gibt es Bäume, zum Beispiel [binäre Suchbäume](../../datenstrukturen-algorithmen/binaere-suchbaeume/).
-
-### Für Ältere: In Python nachprüfen
-
-Das Modul `posixpath` rechnet mit Pfaden, ohne dass es die Dateien geben muss. `join` hängt Teile an, `normpath` räumt `..` auf, `relpath` findet den relativen Pfad.
+Das Programm berechnet den Bedarf, das Ausgelagerte und die Ladezeit. Die Werte sind dieselben wie in der Simulation.
 
 ```python
-import posixpath
+SYSTEM = 3
+BEDARF = {"Browser": 3, "Textprogramm": 1, "Musik": 1, "Videoschnitt": 6, "Spiel": 8}
+TEMPO = {"Festplatte": 150, "einfache SSD": 500, "schnelle SSD": 3000}  # MB pro Sekunde
+def platz(offen, ram):
+    gebraucht = SYSTEM + sum(BEDARF[p] for p in offen)
+    return gebraucht, max(0, gebraucht - ram)
+def ladezeit(gb, laufwerk):
+    return gb * 1000 / TEMPO[laufwerk]
 
-def absolut(start, weg):
-    return posixpath.normpath(posixpath.join(start, weg))
+offen = ["Browser", "Spiel"]
+for ram in [8, 16]:
+    gebraucht, ausgelagert = platz(offen, ram)
+    print(f"{ram} GB: gebraucht {gebraucht} GB, ausgelagert {ausgelagert} GB")
 
-def relativ(start, ziel):
-    return posixpath.relpath(ziel, start)
-
-print(absolut("/schule/bio", "bilder/hund.jpg"))
-print(absolut("/musik/band", "../../schule/mathe/formeln.pdf"))
-print(absolut("/", ".."))
-print(relativ("/schule/bio", "/schule/bio/bilder/hund.jpg"))
-print(relativ("/musik/band", "/schule/mathe/formeln.pdf"))
+gb = sum(BEDARF[p] for p in offen)
+for laufwerk in TEMPO:
+    print(f"{laufwerk}: {ladezeit(gb, laufwerk):.1f} s für {gb} GB")
 ```
 
 ```text
-/schule/bio/bilder/hund.jpg
-/schule/mathe/formeln.pdf
-/
-bilder/hund.jpg
-../../schule/mathe/formeln.pdf
+8 GB: gebraucht 14 GB, ausgelagert 6 GB
+16 GB: gebraucht 14 GB, ausgelagert 0 GB
+Festplatte: 73.3 s für 11 GB
+einfache SSD: 22.0 s für 11 GB
+schnelle SSD: 3.7 s für 11 GB
 ```
 
 ## Typische Fehler
 
 | Fehler | Richtig ist |
 |---|---|
-| „Die Datei liegt einfach auf dem Computer.“ | Sie liegt an genau einem Platz im Baum. |
-| „Der Pfad gehört fest zur Datei.“ | Nach dem Verschieben hat derselbe Inhalt einen neuen Pfad. |
-| „Der relative Pfad ist überall gleich.“ | Er hängt vom Startordner ab. |
-| „`..` geht zur Wurzel.“ | Es geht genau einen Ordner nach oben. |
-| „Ein Ordner zieht um, also sind alle Verweise kaputt.“ | Relative Verweise innerhalb des Ordners stimmen weiter. |
-| „Aus `.txt` wird durch Umbenennen ein Bild.“ | Der Inhalt bleibt Text. |
-| „`rechnung.pdf.exe` ist ein Dokument.“ | Es ist ein Programm, denn nur die letzte Endung zählt. |
+| „Der Bildschirm ist der Computer.“ | Er gibt nur aus. Gerechnet wird im Prozessor. |
+| „Nur ein PC ist ein Computer.“ | Auch Handy und Waschmaschine verarbeiten Daten. |
+| „Was ich getippt habe, ist gespeichert.“ | Erst „Speichern“ schreibt auf den Massenspeicher. |
+| „Im Arbeitsspeicher liegen meine Fotos für immer.“ | Dauerhaft liegen sie auf dem Massenspeicher. |
+| „Mehr Speicherplatz macht den Computer schneller.“ | Ein größerer Massenspeicher rechnet nicht schneller. |
+| „Mehr Arbeitsspeicher hilft immer.“ | Er hilft nur, wenn er vorher zu klein war. |
+| „Ein Gerät ist immer nur Eingabe oder Ausgabe.“ | Touchscreen und Headset sind beides. |
 
 ## Aufgaben
 
@@ -152,101 +162,101 @@ bilder/hund.jpg
 
 **Grundniveau**
 
-**1. Katze.** Wie lautet der absolute Pfad von `katze.jpg`? Wie viele Schritte sind es von der Wurzel? [Zur Aufgabe](?mode=baum&bt=schule&bs=k&bg=liste&_hide=1)
+**1. Erst vorhersagen.** Welche Rolle hat die Grafikkarte: Eingabe, Verarbeitung, Speicher oder Ausgabe? [Zur Aufgabe](?mode=teile&tg=pc&tb=g&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`/schule/bio/bilder/katze.jpg`, also **4 Schritte**.
+**Verarbeitung.** Sie berechnet die Bilder. Zu sehen sind sie erst auf dem Bildschirm.
 
 </details>
 
-**2. Fotos zählen.** Wie viele Dateien liegen im Ordner `fotos`, auch tiefer im Baum? [Zur Aufgabe](?mode=baum&bt=schule&bs=o&bg=baum&_hide=1)
+**2. Akku.** Ist der Akku im Handy Eingabe, Ausgabe oder etwas anderes? [Zur Aufgabe](?mode=teile&tg=handy&tb=n&_hide=1)
 
 <details><summary>Lösung</summary>
 
-**3 Dateien:** `strand.jpg` und `berge.jpg` im Unterordner `ferien` und `klasse.jpg`. Direkt in `fotos` liegen nur ein Ordner und eine Datei.
+**Etwas anderes:** Er hilft den anderen. Er liefert Strom, aber er verarbeitet keine Daten.
 
 </details>
 
-**3. Erst vorhersagen.** Du bist in `/schule/bio`. Ziel ist `hund.jpg`. Schreibe den absoluten und den relativen Pfad auf. [Zur Aufgabe](?mode=pfad&bt=schule&ps=b&pz=h&_hide=1)
+**3. Zwei Karten.** Ordne den Touchscreen ein. Ordne danach die Karte 11 ein. [Zur Aufgabe](?mode=zuordnen&yi=3&_hide=1)
 
 <details><summary>Lösung</summary>
 
-Absolut: `/schule/bio/bilder/hund.jpg`. Relativ: `bilder/hund.jpg`. Es geht nur abwärts, `..` kommt nicht vor.
+Beide sind **Eingabe und Ausgabe**. Der Touchscreen zeigt und spürt den Finger. Das Headset hat Kopfhörer und Mikrofon.
 
 </details>
 
-**4. Zum Vortrag.** Gehe den Auftrag 3 selbst. Du bist im Ordner `bilder` und suchst `vortrag.html`. [Zur Aufgabe](?mode=gehen&gq=3&_hide=1)
+**4. Erst vorhersagen.** Du tippst 7 + 8 in den Taschenrechner. Was steht danach in der Anzeige, und wer hat es berechnet? [Zur Aufgabe](?mode=eva&eg=rechner&ez=8&es=3&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`../vortrag.html`. Erst einen Ordner nach oben zu `bio`, dort liegt die Datei.
+**15.** Berechnet hat es der Rechenchip in der Verarbeitung. Die Anzeige zeigt nur.
 
 </details>
 
-**5. Zwei Karten.** Welche Art ist `urlaub.png`, welche ist `fotos.zip`? Die zweite ist die Karte 5. [Zur Aufgabe](?mode=typen&yi=2&_hide=1)
+**5. Erst vorhersagen.** Du öffnest den Text mit 3 Wörtern, tippst 2 Wörter und dann geht der Strom aus. Wie viele Wörter stehen auf dem Massenspeicher? [Zur Aufgabe](?mode=speichern&sa=ottx&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`urlaub.png` ist ein **Bild**. `fotos.zip` ist ein **Archiv**: Darin stecken viele Dateien, zusammengepackt in einer.
+**3 Wörter.** Die 2 neuen standen nur im Arbeitsspeicher und sind verloren.
 
 </details>
 
-**6. Kopie.** Das Bild `hund.jpg` wird nach `fotos` kopiert. Findet der relative Verweis in `vortrag.html` sein Bild noch? [Zur Aufgabe](?mode=verschieben&vm=h&vt=o&va=kopieren&vl=rel&_hide=1)
+**6. Genau 40 Grad.** Das Wasser hat 40 °C, das Ziel ist 40 °C. Geht die Heizung an? [Zur Aufgabe](?mode=eva&eg=wasch&ez=40&es=3&_hide=1)
 
 <details><summary>Lösung</summary>
 
-**Ja.** Beim Kopieren bleibt das Original in `bilder`. Der Verweis zeigt weiter darauf.
+**Nein.** Geheizt wird nur, wenn das Wasser kälter als 40 °C ist. 40 ist nicht kleiner als 40.
 
 </details>
 
 **Erhöhtes Niveau**
 
-**7. Erst vorhersagen.** Start ist `/musik/band`, Ziel `hund.jpg`. Wie oft steht `..` im relativen Pfad? [Zur Aufgabe](?mode=pfad&bt=schule&ps=n&pz=h&_hide=1)
+**7. Erst vorhersagen.** Die Figur steht bei Feld 58 und du drückst „nach rechts“. Sie soll 5 Felder gehen. Der Rand ist bei Feld 60. Wo bleibt sie stehen? [Zur Aufgabe](?mode=eva&eg=spiel&ez=58&es=3&_hide=1)
 
 <details><summary>Lösung</summary>
 
-**Zweimal:** `../../schule/bio/bilder/hund.jpg`. Der gemeinsame Ordner ist die Wurzel.
+**Bei Feld 60.** 58 + 5 = 63 liegt hinter dem Rand. Die Verarbeitung prüft das und hält die Figur an.
 
 </details>
 
-**8. Zu den Bergen.** Bearbeite den Auftrag 8: Von `/musik/band` zum Bild `berge.jpg`, relativ. [Zur Aufgabe](?mode=gehen&gq=8&_hide=1)
+**8. Gespeichert, dann weitergetippt.** Text öffnen, 1 Wort tippen, speichern, 1 Wort tippen, Strom aus. Wie viele Wörter bleiben, wie viele sind verloren? [Zur Aufgabe](?mode=speichern&sa=otstx&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`../../fotos/ferien/berge.jpg`. Zweimal nach oben, dann in `fotos` und `ferien`.
+**4 Wörter bleiben, 1 ist verloren.** Nach dem Speichern kam noch ein Wort dazu, das nur im Arbeitsspeicher stand.
 
 </details>
 
-**9. Erst vorhersagen.** Der Ordner `bio` zieht nach `musik` um. Stimmt ein relativer Verweis danach? Und ein absoluter? Stelle danach „Verweis im Dokument“ um und prüfe. [Zur Aufgabe](?mode=verschieben&vm=b&vt=l&va=verschieben&vl=rel&_hide=1)
+**9. Auslagern.** Browser und Spiel sind offen, der Arbeitsspeicher hat 8 GB. Wie viele GB werden ausgelagert? Denke an das System. [Zur Aufgabe](?mode=platz&pp=bg&pr=8&pm=ssd&_hide=1)
 
 <details><summary>Lösung</summary>
 
-Der **relative** Verweis stimmt: Dokument und Bild ziehen zusammen um. Der **absolute** Verweis nennt den alten Ort und ist kaputt. Richtig wäre `/musik/bio/bilder/hund.jpg`.
+3 + 3 + 8 = 14 GB. 14 − 8 = **6 GB** werden ausgelagert.
 
 </details>
 
-**10. Nur das Dokument.** `vortrag.html` allein zieht nach `mathe` um. Stimmt der relative Verweis noch? Wie müsste er lauten? [Zur Aufgabe](?mode=verschieben&vm=v&vt=m&va=verschieben&vl=rel&_hide=1)
+**10. Zeit sparen.** Nur der Videoschnitt ist offen. Wie viele Sekunden spart die schnelle SSD beim Laden gegenüber der Festplatte? [Zur Aufgabe](?mode=platz&pp=v&pr=16&pm=hdd&_hide=1)
 
 <details><summary>Lösung</summary>
 
-**Nein.** In `mathe` gibt es keinen Ordner `bilder`. Richtig wäre `../bio/bilder/hund.jpg`.
+6 GB = 6000 MB. Festplatte: 6000 : 150 = 40 s. Schnelle SSD: 6000 : 3000 = 2 s. Ersparnis: **38 s**.
 
 </details>
 
-**11. Zwei Fallen.** Ordne `rechnung.pdf.exe` ein. Ordne danach `hund.jpg.txt` auf Karte 7 ein. [Zur Aufgabe](?mode=typen&yi=6&_hide=1)
+**11. Kleinste Größe.** Browser, Textprogramm, Musik und Videoschnitt sind offen. Welcher ist der kleinste Arbeitsspeicher, der reicht: 4, 8, 16 oder 32 GB? [Zur Aufgabe](?mode=platz&pp=bwmv&pr=8&pm=ssd&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`rechnung.pdf.exe` ist ein **Programm**: nicht öffnen. `hund.jpg.txt` ist ein **Dokument** (Text). Es zählt nur die letzte Endung.
+3 + 3 + 1 + 1 + 6 = 14 GB. Der kleinste passende ist **16 GB**.
 
 </details>
 
-**12. Weit nach oben.** Du bist in `/schule/bio/bilder`. Wie kommst du mit einem relativen Pfad zu `lied.mp3`? [Zur Aufgabe](?mode=pfad&bt=schule&ps=i&pz=a&_hide=1)
+**12. Erst vorhersagen.** Text öffnen, 1 Wort tippen, speichern, Strom aus, Strom an, Text öffnen, 1 Wort tippen. Wie viele Wörter stehen jetzt in jedem der beiden Speicher? [Zur Aufgabe](?mode=speichern&sa=otsxeot&_hide=1)
 
 <details><summary>Lösung</summary>
 
-`../../../musik/lied.mp3`. Dreimal nach oben bis zur Wurzel, dann in `musik`.
+Arbeitsspeicher: **5 Wörter**. Massenspeicher: **4 Wörter**. Das letzte Wort ist noch nicht gespeichert.
 
 </details>
 
@@ -254,36 +264,36 @@ Weitere Aufgaben: [Grundniveau starten](?mode=ueben&qn=1) · [Erhöhtes Niveau s
 
 ## Wozu braucht man das?
 
-Wer Ordner ordnet, findet seine Sachen wieder. Webseiten verweisen mit Pfaden auf ihre Bilder. Ziehst du ein Projekt um, müssen diese Verweise noch stimmen. Auch Programme in Python lesen Dateien über Pfade. Und wer Endungen kennt, fällt auf gefährliche Anhänge seltener herein.
+Du verstehst, warum du regelmäßig speichern solltest. Du weißt, warum ein Computer mit vielen offenen Programmen langsam werden kann. Beim Kauf oder Aufrüsten kannst du Angaben wie Arbeitsspeicher und Massenspeicher richtig lesen. Und du erkennst, dass in vielen Alltagsgeräten ein Computer steckt.
 
 ## Unplugged
 
-**Klassenbaum:** Jede Person steht für einen Ordner oder eine Datei und hält ein Namensschild. Wer in einem Ordner liegt, legt der Person darüber eine Hand auf die Schulter. Eine weitere Person geht den Baum ab und ruft den absoluten Pfad.
+**EVA-Kette:** Vier Personen sind Eingabe, Speicher, Verarbeitung und Ausgabe. Die Eingabe nennt eine Zahl auf einem Zettel. Der Speicher hält die Regel „plus 7“. Die Verarbeitung rechnet, die Ausgabe zeigt das Ergebnis. Tauscht danach die Regel aus.
 
-**Wege beschreiben:** Zeichnet euren Schulrucksack als Baum. Eine Person nennt Start und Ziel, die andere schreibt den relativen Pfad mit `..` auf. Prüft gemeinsam, indem ihr den Weg mit dem Finger nachfahrt.
+**Schreibtisch und Regal:** Ein Tisch ist der Arbeitsspeicher, ein Regal der Massenspeicher. Holt ein Blatt aus dem Regal, schreibt es ab und arbeitet an der Abschrift auf dem Tisch. Beim Ruf „Strom aus“ wird der Tisch leer geräumt. Was nicht ins Regal gelegt wurde, ist weg.
 
 ## Für Lehrkräfte
 
-**Einsatz:** Gedacht für die Klassen 5 bis 8. Vorwissen ist nicht nötig. Die Simulation bereitet Bäume und Verweise in Webseiten vor.
+**Einsatz:** Gedacht für die Klassen 5 bis 9. Vorwissen ist nicht nötig. Die Simulation bereitet den Von-Neumann-Rechner und Mikrocontroller vor.
 
 **Lernziele:**
 
-1. Erklären, dass Ordner und Dateien einen Baum mit einer Wurzel bilden.
-2. Den absoluten Pfad einer Datei angeben und lesen.
-3. Mit einem relativen Pfad, auch mit `..`, zu einer Datei gehen.
-4. Vorhersagen, ob ein Verweis nach dem Verschieben oder Kopieren noch stimmt.
-5. An der Endung den Dateityp erkennen und erklären, dass Umbenennen den Inhalt nicht ändert.
+1. Die wichtigsten Bauteile benennen und ihre Aufgabe erklären.
+2. Den Weg der Daten bei Alltagsgeräten als Eingabe, Verarbeitung und Ausgabe mit Speicher beschreiben.
+3. Geräte als Eingabe, Ausgabe, beides, Verarbeitung oder Speicher einordnen.
+4. Arbeitsspeicher und Massenspeicher unterscheiden und erklären, was ohne Strom bleibt.
+5. Beurteilen, ob der Arbeitsspeicher reicht, und eine Ladezeit berechnen.
 
 **Stundenverlauf (Entwurf, 90 Minuten):**
 
-1. Einstieg (15 min): Klassenbaum, dann Aufgaben 1 und 2.
-2. Pfade (25 min): Aufgaben 3, 4, 7, 8 und 12.
-3. Verschieben (25 min): erst vermuten, dann Aufgaben 6, 9 und 10.
-4. Dateitypen (15 min): Aufgaben 5 und 11.
+1. Einstieg (15 min): Bauteile ansehen, Aufgaben 1 und 2.
+2. EVA (25 min): EVA-Kette, dann Aufgaben 3, 4, 6 und 7.
+3. Speichern (20 min): Schreibtisch und Regal, dann Aufgaben 5, 8 und 12.
+4. Platz und Ladezeit (20 min): Aufgaben 9 bis 11.
 5. Abschluss (10 min): Üben.
 
-**Differenzierung:** Wer wenig Vorwissen hat, bleibt bei Aufgaben 1 bis 6. Schnelle Gruppen rechnen mit dem Python-Programm eigene Pfade nach.
+**Differenzierung:** Wer wenig Vorwissen hat, bleibt bei Aufgaben 1 bis 6. Schnelle Gruppen ändern die Werte im Python-Programm.
 
-**Typische Schwierigkeiten:** Der Pfad wird für eine feste Eigenschaft der Datei gehalten. `..` wird als Sprung zur Wurzel verstanden. Der relative Verweis wird vom falschen Ordner aus gelesen. Die Endung wird für den Inhalt gehalten.
+**Typische Schwierigkeiten:** Arbeitsspeicher und Massenspeicher werden verwechselt. Speichern wird als selbstverständlich angenommen. Der Bildschirm gilt als der Computer. Das System wird beim Bedarf vergessen.
 
-**Hinweis zum Modell:** Die beiden Ordnerbäume sind erfunden. Alle Namen sind klein und ohne Leerzeichen geschrieben. Die Schreibweise folgt Linux, macOS und dem Web.
+**Hinweis zum Modell (Entwurf):** Lage und Größe der Bauteile sind vereinfacht. Bedarfswerte und Datenraten sind gerundete Beispiele. Zwischenspeicher und Register fehlen.
