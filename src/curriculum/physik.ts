@@ -837,6 +837,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'strahlenschutz',
+              status: 'ready',
+              slug: L('ionisierende-strahlung-strahlenschutz', 'ionising-radiation-protection'),
+              title: L('Ionisierende Strahlung und Strahlenschutz', 'Ionising radiation and radiation protection'),
+              summary: L(
+                'Abstand, Abschirmung und Zeit am Zählrohr erproben, Gray und Sievert unterscheiden, die eigene Jahresdosis zusammenstellen und Wirkungen sachlich einordnen. Mit Aufgaben.',
+                'Try out distance, shielding and time with a Geiger counter, tell gray from sievert, add up your own annual dose and put effects into perspective. With tasks.',
+              ),
+              grades: [8, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren', 'P-B'],
+              keywords: L(
+                ['Strahlenschutz', 'ionisierende Strahlung', 'Abstandsgesetz', 'Abschirmung', 'Halbwertsdicke', 'Reichweite', 'Zählrohr', 'Nullrate', 'Kontamination', 'Bestrahlung', 'Dosis', 'Gray', 'Sievert', 'Energiedosis', 'Äquivalentdosis', 'effektive Dosis', 'Radon', 'Strahlenbelastung', 'Grenzwert', 'Alphastrahlung', 'Betastrahlung', 'Gammastrahlung', 'Bremsstrahlung'],
+                ['radiation protection', 'ionising radiation', 'inverse-square law', 'shielding', 'half-value layer', 'range', 'Geiger counter', 'background', 'contamination', 'irradiation', 'dose', 'gray', 'sievert', 'absorbed dose', 'equivalent dose', 'effective dose', 'radon', 'radiation exposure', 'dose limit', 'alpha radiation', 'beta radiation', 'gamma radiation', 'bremsstrahlung'],
+              ),
+            },
+            {
               id: 'kernspaltung',
               status: 'ready',
               slug: L('kernspaltung-kernfusion', 'nuclear-fission-fusion'),

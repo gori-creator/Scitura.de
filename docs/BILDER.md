@@ -6371,3 +6371,44 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 | `enge` | `src/assets/sims/synchronisation/engebruecke.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Fahrbahn mit zwei Autos; Prompt: A very narrow single-lane stone bridge over a small river with one generic car waiting at each end, seen from above at a raised angle, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `ampel` | `src/assets/sims/synchronisation/ampel.webp` | 512 × 384 | Betriebsmittelgraph; Irrtümer; Üben | gezeichnete Ampel; Prompt: A single modern traffic light on a short pole with only the red lamp lit, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
 | `schaltuhr` | `src/assets/sims/synchronisation/schaltuhr.webp` | 512 × 384 | Vergleich; Üben | gezeichnete Schaltuhr mit Zifferblatt; Prompt: A mechanical plug-in timer switch with a round dial and small tabs around it, without numbers, seen from the front, isolated on a fully transparent background, photorealistic, no text, no logos |
+
+## Physik: Strahlenschutz (`strahlenschutz`)
+
+Steckbrief: `docs/steckbriefe/strahlenschutz.md`. 22 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 140 in `docs/BILDER-WUNSCHLISTE.md`. Teilchen, Kurven, Tabellen und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `zaehlrohr` | `src/assets/sims/strahlenschutz/zaehlrohr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/zaehlrohr.webp` (Prompt dort) |
+| `zaehlgeraet` | `src/assets/sims/strahlenschutz/zaehlgeraet.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktiver-zerfall/zaehlgeraet.webp` (Prompt dort) |
+| `papier` | `src/assets/sims/strahlenschutz/papier.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/papier.webp` (Prompt dort) |
+| `aluplatte` | `src/assets/sims/strahlenschutz/aluplatte.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/aluplatte.webp` (Prompt dort) |
+| `bleiblock` | `src/assets/sims/strahlenschutz/bleiblock.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/bleiblock.webp` (Prompt dort) |
+| `roentgen` | `src/assets/sims/strahlenschutz/roentgengeraet.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/roentgengeraet.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/strahlenschutz/sonne.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/sonne.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/strahlenschutz/erde.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/em-spektrum/erde.webp` (Prompt dort) |
+| `flugzeug` | `src/assets/sims/strahlenschutz/flugzeug.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/erdoel/flugzeug.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/strahlenschutz/haus.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/zehnerpotenzen/haus.webp` (Prompt dort) |
+| `berg` | `src/assets/sims/strahlenschutz/berg.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/zehnerpotenzen/berg.webp` (Prompt dort) |
+| `banane` | `src/assets/sims/strahlenschutz/banane.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/banane.webp` (Prompt dort) |
+| `brot` | `src/assets/sims/strahlenschutz/brot.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/brot.webp` (Prompt dort) |
+| `kartoffel` | `src/assets/sims/strahlenschutz/kartoffel.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/kartoffel.webp` (Prompt dort) |
+| `milch` | `src/assets/sims/strahlenschutz/milch.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/milch.webp` (Prompt dort) |
+| `wasser` | `src/assets/sims/strahlenschutz/wasser.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/wasser.webp` (Prompt dort) |
+| `apfel` | `src/assets/sims/strahlenschutz/apfel.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/naehrstoffe/apfel.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/strahlenschutz/lineal.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/einheiten/lineal.webp` (Prompt dort) |
+| `uhr` | `src/assets/sims/strahlenschutz/wanduhr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/quantenbit/wanduhr.webp` (Prompt dort) |
+| `stoppuhr` | `src/assets/sims/strahlenschutz/stoppuhr.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/scheduling/stoppuhr.webp` (Prompt dort) |
+| `boden` | `src/assets/sims/strahlenschutz/profil.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/boden/profil.webp` (Prompt dort) |
+| `krankenwagen` | `src/assets/sims/strahlenschutz/krankenwagen.webp` | wie Vorlage | siehe Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/scheduling/krankenwagen.webp` (Prompt dort) |
+| `dosimeter` | `src/assets/sims/strahlenschutz/dosimeter.webp` | 512 × 384 | Dosisgrößen, Wirkung, Üben | gezeichnetes Dosimeter; Prompt: A small generic electronic personal dosimeter with a blank dark display and a clip, no brand (Runde 140) |
+| `radonmesser` | `src/assets/sims/strahlenschutz/radonmessgeraet.webp` | 512 × 384 | Dosisgrößen, Alltag, Üben | gezeichneter Kasten mit Schlitzen; Prompt: A small generic radon measuring device, a flat grey box with air slits and a blank display, no brand (Runde 140) |
+| `beton` | `src/assets/sims/strahlenschutz/betonstein.webp` | 512 × 384 | Abschirmung Gamma, Üben | gezeichneter Block; Prompt: A rough grey concrete block with visible small stones, seen at a slight angle (Runde 140) |
+| `plexi` | `src/assets/sims/strahlenschutz/plexiglasscheibe.webp` | 512 × 384 | Abschirmung Beta | gezeichnete Platte; Prompt: A thick clear acrylic glass plate standing upright in two small holders, edges slightly greenish-blue, seen at a slight angle (Runde 140) |
+| `behaelter` | `src/assets/sims/strahlenschutz/bleibehaelter.webp` | 512 × 384 | Regeln, Abstand, Üben | gezeichneter Behälter; Prompt: A small closed grey lead storage container with a thick lid, plain without any labels (Runde 140) |
+| `ct` | `src/assets/sims/strahlenschutz/ct-geraet.webp` | 512 × 384 | Alltag (mit CT), Üben | gezeichneter Ring mit Liege; Prompt: A generic white computed tomography scanner with a patient table, empty, no brand (Runde 140) |
+| `zahn` | `src/assets/sims/strahlenschutz/zahnroentgen.webp` | 512 × 384 | Alltag, Üben | gezeichnete Zähne auf Leuchtfläche; Prompt: A generic dental X-ray image of a few teeth on a light box, no writing, no names (Runde 140) |
+| `fenster` | `src/assets/sims/strahlenschutz/fenster-gekippt.webp` | 512 × 384 | Alltag (Radon) | gezeichnetes gekipptes Fenster; Prompt: A white wooden window tilted open for ventilation, seen from inside, plain wall around cut away (Runde 140) |
+| `granit` | `src/assets/sims/strahlenschutz/granit.webp` | 512 × 384 | Alltag (Boden und Gestein) | gezeichneter Stein; Prompt: A rough granite rock with pink, grey and black crystals (Runde 140) |
+| `pilze` | `src/assets/sims/strahlenschutz/pilze.webp` | 512 × 384 | Alltag (Nahrung) | gezeichnete Pilze; Prompt: Two porcini mushrooms with brown caps and thick stems, freshly picked (Runde 140) |
+| `zeichen` | `src/assets/sims/strahlenschutz/strahlenwarnzeichen.webp` | 512 × 384 | Wirkung, Üben | gezeichnetes Dreieck mit Symbol; Prompt: A yellow triangular metal warning sign with the black radiation trefoil symbol, no text, seen from the front (Runde 140) |
+| `handschuhe` | `src/assets/sims/strahlenschutz/schutzhandschuhe.webp` | 512 × 384 | Regeln, Abschirmung Alpha, Üben | gezeichneter Handschuh; Prompt: A pair of blue disposable laboratory protective gloves lying flat (Runde 140) |
