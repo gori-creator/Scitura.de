@@ -30,7 +30,7 @@ export const mecklenburgVorpommernGymnasiumInformatik: StateCurriculum = {
           code: "5.2",
           title: L("Bilder und Grafiken gestalten (ca. 10 Std.)", "Creating images and graphics (approx. 10 h)"),
           summary: L("Raster- und Vektorgrafiken, Pixelzahl und Detailtreue, RGB-Codierung eines Pixels, Vergleich beider Modelle.", "Raster and vector graphics, pixel count and detail, RGB coding of a pixel, comparing the two models."),
-          simulations: ["pixelgrafik"],
+          simulations: ["pixelgrafik", "vektorgrafik"],
         },
         {
           code: "5.3",

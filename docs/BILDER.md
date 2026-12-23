@@ -5683,6 +5683,27 @@ Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/hu
 | `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
 | `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
 
+### Vektor- und Rastergrafik (vektorgrafik)
+
+Steckbrief: `docs/informatik/steckbriefe/vektorgrafik.md`. Ablage `src/assets/sims/vektorgrafik/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 62 Nr. 1–6); Titelbild Runde 62 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 62.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/vektorgrafik/lupe.webp` (aus `aussagenlogik/lupe.webp`) | 384 × 384 | Vergrößern; Üben | gezeichnetes Motiv |
+| `mosaik` | `src/assets/sims/vektorgrafik/mosaik.webp` (aus `pixelgrafik/mosaik.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `stich` | `src/assets/sims/vektorgrafik/kreuzstich.webp` (aus `pixelgrafik/kreuzstich.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `perlen` | `src/assets/sims/vektorgrafik/buegelperlen.webp` (aus `pixelgrafik/buegelperlen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `papagei` | `src/assets/sims/vektorgrafik/papagei.webp` (aus `pixelgrafik/papagei.webp`) | 384 × 384 | Speicherbedarf (Motiv Foto); Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/vektorgrafik/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/vektorgrafik/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `dreieck` | `src/assets/sims/vektorgrafik/geodreieck.webp` (aus `thales/geodreieck.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/vektorgrafik/farbfaecher.webp` (aus `binaerzahlen/farbfaecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `formen` | `src/assets/sims/vektorgrafik/papierformen.webp` | 384 × 384 | Objekte und Attribute; Üben | gezeichnete Papierformen |
+| `schild` | `src/assets/sims/vektorgrafik/verkehrsschild.webp` | 384 × 384 | Speicherbedarf (Motiv Schild); Üben | gezeichnetes Dreiecksschild |
+| `karte` | `src/assets/sims/vektorgrafik/landkarte.webp` | 384 × 384 | Speicherbedarf (Motiv Stadtplan); Üben | gezeichnete Faltkarte |
+| `plakat` | `src/assets/sims/vektorgrafik/plakatwand.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichnete Plakatwand |
+| `plotter` | `src/assets/sims/vektorgrafik/schneideplotter.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichneter Schneideplotter |
+| `zirkel` | `src/assets/sims/vektorgrafik/zirkel.webp` | 384 × 384 | Üben | gezeichneter Zirkel |
 ### Datenspuren und Datenschutz (datenspuren)
 
 Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sims/datenspuren/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 122 Nr. 1–7); Titelbild Runde 122 Nr. 8, bis dahin `thumb.svg`. Tabellen, Zahlen, Namen und Kennnummern sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 122.
