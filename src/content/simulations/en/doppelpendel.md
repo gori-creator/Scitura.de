@@ -64,7 +64,7 @@ $$
 E = E_\text{kin} + E_\text{pot} = \text{const.}
 $$
 
-with the potential energy above the rest position $E_\text{pot} = (m_1+m_2)g\,l_1(1-\cos\theta_1) + m_2 g\,l_2(1-\cos\theta_2)$. Chaos does **not** violate energy conservation. Energy is even a test for the numerical method: the Euler method invents energy, and so does too large a step. A small energy error, however, does not prove that the path is accurate. [See Euler](?mode=energie&vf=euler&a1=90&a2=90&t=20)
+with the potential energy above the rest position $E_\text{pot} = (m_1+m_2)g\,l_1(1-\cos\theta_1) + m_2 g\,l_2(1-\cos\theta_2)$. Chaos does **not** violate energy conservation. Energy is even a test for the numerical method: the Euler method invents energy, and too large a step falsifies it as well. A small energy error, however, does not prove that the path is accurate. [See Euler](?mode=energie&vf=euler&a1=90&a2=90&t=20)
 
 A flip needs energy: at least $2m_2 g l_2$ for the lower rod and $2(m_1+m_2) g l_1$ for the upper one. With friction the energy drops until no flip is possible any more, and the motion becomes small and regular. [With friction](?mode=energie&gam=0.3&t=25)
 

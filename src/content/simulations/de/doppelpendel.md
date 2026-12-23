@@ -64,7 +64,7 @@ $$
 E = E_\text{kin} + E_\text{pot} = \text{const.}
 $$
 
-mit der Lageenergie über der Ruhelage $E_\text{pot} = (m_1+m_2)g\,l_1(1-\cos\theta_1) + m_2 g\,l_2(1-\cos\theta_2)$. Chaos verletzt die Energieerhaltung **nicht**. Die Energie ist sogar eine Prüfung für das Rechenverfahren: Das Euler-Verfahren erfindet Energie, ein zu großer Schritt ebenfalls. Ein kleiner Energiefehler beweist aber nicht, dass die Bahn genau ist. [Euler ansehen](?mode=energie&vf=euler&a1=90&a2=90&t=20)
+mit der Lageenergie über der Ruhelage $E_\text{pot} = (m_1+m_2)g\,l_1(1-\cos\theta_1) + m_2 g\,l_2(1-\cos\theta_2)$. Chaos verletzt die Energieerhaltung **nicht**. Die Energie ist sogar eine Prüfung für das Rechenverfahren: Das Euler-Verfahren erfindet Energie, und auch ein zu großer Schritt verfälscht sie. Ein kleiner Energiefehler beweist aber nicht, dass die Bahn genau ist. [Euler ansehen](?mode=energie&vf=euler&a1=90&a2=90&t=20)
 
 Ein Überschlag braucht Energie: unten mindestens $2m_2 g l_2$, oben mindestens $2(m_1+m_2) g l_1$. Mit Reibung sinkt die Energie, bis kein Überschlag mehr möglich ist, und die Bewegung wird klein und regelmäßig. [Mit Reibung](?mode=energie&gam=0.3&t=25)
 
