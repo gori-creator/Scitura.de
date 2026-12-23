@@ -125,6 +125,48 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 12 | `tabellenkalkulation` | a school desk with an open laptop showing an empty dark screen, next to it a squared sheet of paper with an empty hand-ruled table, a pencil, a few coins and an apple, soft light from the left, no people, no writing, no digits | offen |
 
+## Runde 134 · Informatik: Bilder für `quantenbit` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r134-<lauf>`.
+
+Pfeile, Balken, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/quantenbit.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `muenze-im-flug.webp` | 512 × 384 | transparent | quantenbit | hoch | offen |
+| 2 | `polfilter.webp` | 512 × 384 | transparent | quantenbit | hoch | offen |
+| 3 | `kryostat.webp` | 512 × 384 | transparent | quantenbit | hoch | offen |
+| 4 | `quantenchip.webp` | 512 × 384 | transparent | quantenbit | mittel | offen |
+| 5 | `wasserwellen.webp` | 512 × 384 | transparent | quantenbit | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Gatter, Irrtümer, Üben | ca. 200 × 130 / ca. 115 × 90 | gezeichnete Münze in der Luft |
+| 2 | Gatter, Irrtümer, Üben | ca. 200 × 130 / ca. 115 × 90 | zwei gezeichnete Filterscheiben |
+| 3 | Störungen, Wofür?, Irrtümer | ca. 200 × 130 / ca. 115 × 90 | gezeichnete Kühlstufen |
+| 4 | Zwei Qubits, Störungen, Üben | ca. 200 × 130 / ca. 115 × 90 | gezeichnetes Punktgitter |
+| 5 | Gatter, Irrtümer, Üben | ca. 200 × 130 / ca. 115 × 90 | zwei Ringwellen |
+
+### Prompts
+
+1. > A silver coin tumbling in mid-air above a wooden table, slightly motion-blurred edge, no readable stamp
+2. > Two round polarising filter discs in black rings, partly overlapping so that the overlap looks darker, seen from the front
+3. > A generic laboratory dilution cooling apparatus with several horizontal copper and gold plates connected by thin tubes and cables, hanging from the top, no company name
+4. > A small square chip on a gold-plated holder with a regular pattern of tiny circular structures, seen from above at a slight angle
+5. > Two circular water waves in a shallow tray overlapping and forming an interference pattern, seen from above at a slight angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/quantenbit.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 6 | `quantenbit` | a coin spinning on a table next to a brass compass with a single needle and two polarising filter discs | offen |
+
 ## Runde 65 · Informatik: Bilder für `computer-aufbau` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–64 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r65-<lauf>`.
