@@ -59,7 +59,7 @@ const T: Record<string, readonly [string, string]> = {
   aNone: ['keine Lösung', 'no solution'],
 
   vTitle: ['Vorwärtsverkettung: Welches Tier?', 'Forward chaining: which animal?'],
-  vBlindHint: ['Von den Fakten zur Folgerung', 'From facts to conclusions'],
+  vBlindHint: ['Vereinfachte Regeln, nur für diese Tiere', 'Simplified rules, only for these animals'],
   vFeatures: ['Beobachtete Merkmale (Fakten)', 'Observed features (facts)'],
   vBlind: ['Namen verfremden', 'Scramble names'],
   vReset: ['Merkmale zurück', 'Reset features'],
