@@ -182,7 +182,7 @@ export const STRINGS = {
     rText: 'Message so far',
     pTitle: 'Bit planes: one bit of every pixel',
     pPicture: 'Picture',
-    pPlane: 'Bit with the value {v} (green)',
+    pPlane: 'Bit worth {v} (green)',
     pPick: 'Which bit?',
     pAsk: 'Is there a message in this picture? Look at the last bit.',
     pHigh: 'The bit with the value {v} shows rough shapes. A change here is seen at once.',
