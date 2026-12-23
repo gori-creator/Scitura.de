@@ -212,7 +212,7 @@ function powerBar(v: View, r: Rect, s: TubeState): void {
   const g = v.g;
   g.save();
   g.fillStyle = withAlpha(badColor(v), 0.35);
-  g.fillRect(bx, r.y + 28, s.I ? bw : 0, 14);
+  g.fillRect(bx, r.y + 28, s.I && !s.hidden ? bw : 0, 14); // verdeckt: leerer Balken, sonst verrät er die Antwort
   g.fillStyle = mainColor(v);
   if (!s.hidden && s.I) g.fillRect(bx, r.y + 28, Math.max(1.5, bw * b.eta), 14);
   g.strokeStyle = v.th.text;
