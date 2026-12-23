@@ -5993,6 +5993,40 @@ Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`. Ablage `src/assets/sims/w
 | `kompressor` | `src/assets/sims/waermekraftmaschine/kuehlschrank-kompressor.webp` | 512 × 384 | Kühlschrank; Üben | gezeichneter runder Verdichter mit zwei Rohren |
 | `rueckseite` | `src/assets/sims/waermekraftmaschine/kuehlschrank-rueckseite.webp` | 512 × 384 | Kühlschrank; Üben | gezeichnetes Gitter |
 | `klima` | `src/assets/sims/waermekraftmaschine/klimageraet.webp` | 512 × 384 | Wärmepumpe; Üben | gezeichnetes Wandgerät mit Luftströmung |
+### Mikrocontroller mit Sensoren und Aktoren (mikrocontroller)
+
+Steckbrief: `docs/informatik/steckbriefe/mikrocontroller.md`. Ablage `src/assets/sims/mikrocontroller/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 70 Nr. 1–12); Titelbild Runde 70 Nr. 13, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 70.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `heizluefter` | `src/assets/sims/mikrocontroller/heizluefter.webp` (aus `stromwirkungen/heizluefter.webp`) | 384 × 384 | Programmieren; Üben | gezeichnetes Motiv |
+| `led` | `src/assets/sims/mikrocontroller/led.webp` (aus `diode-transistor/led.webp`) | 384 × 384 | LED dimmen; Üben | gezeichnetes Motiv |
+| `netzrouter` | `src/assets/sims/mikrocontroller/netzrouter.webp` (aus `https-hybrid/netzrouter.webp`) | 384 × 384 | Internet der Dinge; Üben | gezeichnetes Motiv |
+| `server` | `src/assets/sims/mikrocontroller/server.webp` (aus `computer-aufbau/server.webp`) | 384 × 384 | Internet der Dinge | gezeichnetes Motiv |
+| `kuehlschrank` | `src/assets/sims/mikrocontroller/kuehlschrank.webp` (aus `logikgatter/kuehlschrank.webp`) | 384 × 384 | Messreihe; Üben | gezeichnetes Motiv |
+| `schalter` | `src/assets/sims/mikrocontroller/schalter.webp` (aus `binaerzahlen/lichtschalter.webp`) | 384 × 384 | Programmieren | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/mikrocontroller/thermometer.webp` (aus `abtasten/thermometer.webp`) | 384 × 384 | Programmieren; Messwert als Zahl; Messreihe; Üben | gezeichnetes Motiv |
+| `batterie` | `src/assets/sims/mikrocontroller/batterie.webp` (aus `einfacher-stromkreis/batterie.webp`) | 384 × 384 | Internet der Dinge; Üben | gezeichnetes Motiv |
+| `gluehlampe` | `src/assets/sims/mikrocontroller/gluehlampe.webp` (aus `batterien-akkus/gluehlampe.webp`) | 384 × 384 | Internet der Dinge | gezeichnetes Motiv |
+| `hausheizung` | `src/assets/sims/mikrocontroller/hausheizung.webp` (aus `brennstoffzelle/hausheizung.webp`) | 384 × 384 | Steuern und Regeln; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/mikrocontroller/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/mikrocontroller/handy.webp` (aus `abtasten/handy.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `waschmaschine` | `src/assets/sims/mikrocontroller/waschmaschine.webp` (aus `computer-aufbau/waschmaschine.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `fernbedienung` | `src/assets/sims/mikrocontroller/fernbedienung.webp` (aus `batterien-akkus/fernbedienung.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `steckbrett` | `src/assets/sims/mikrocontroller/steckbrett.webp` (aus `aussagenlogik/steckbrett.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `roboter` | `src/assets/sims/mikrocontroller/roboter.webp` (aus `halteproblem/lernroboter.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `ventilator` | `src/assets/sims/mikrocontroller/ventilator.webp` | 384 × 384 | Programmieren; Üben | gezeichneter Tischventilator |
+| `platine` | `src/assets/sims/mikrocontroller/platine.webp` | 384 × 384 | Programmieren; Üben | gezeichnete Platine mit LED-Feld |
+| `herz` | `src/assets/sims/mikrocontroller/herz.webp` | 384 × 384 | Programmieren | gezeichnete Herzlampe |
+| `lichterkette` | `src/assets/sims/mikrocontroller/lichterkette.webp` | 384 × 384 | Programmieren | gezeichnete Lichterkette |
+| `taster` | `src/assets/sims/mikrocontroller/taster.webp` | 384 × 384 | Programmieren; Üben | gezeichneter Taster |
+| `nachtlicht` | `src/assets/sims/mikrocontroller/nachtlicht.webp` | 384 × 384 | Programmieren; Messwert als Zahl | gezeichnetes Nachtlicht |
+| `drehregler` | `src/assets/sims/mikrocontroller/drehregler.webp` | 384 × 384 | Messwert als Zahl; Üben | gezeichneter Drehknopf |
+| `bewegungsmelder` | `src/assets/sims/mikrocontroller/bewegungsmelder.webp` | 384 × 384 | Internet der Dinge; Üben | gezeichneter Bewegungsmelder |
+| `fenster` | `src/assets/sims/mikrocontroller/fenster.webp` | 384 × 384 | Messreihe | gezeichnetes Fenster mit offenem Flügel |
+| `bodenfeuchte` | `src/assets/sims/mikrocontroller/bodenfeuchte.webp` | 384 × 384 | Üben | gezeichneter Blumentopf mit Fühler |
+| `wetterstation` | `src/assets/sims/mikrocontroller/wetterstation.webp` | 384 × 384 | Üben | gezeichnete Wetterstation |
+| `servo` | `src/assets/sims/mikrocontroller/servo.webp` | 384 × 384 | Üben | gezeichneter Servomotor |
 
 ## Vorschaubilder beim Teilen (og:image)
 

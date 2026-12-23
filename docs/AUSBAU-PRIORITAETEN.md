@@ -15,6 +15,8 @@ Stand: 25. November 2026.
 - Tests für die Rechenlogik
 - Richtwert: 1500–2000 Zeilen Code
 
+**Seit 23.12.2026 gilt ein höherer Maßstab (Wunsch der Projektleitung): das Niveau der Informatik-Simulationen, inklusive der vielen Bilder.** Mindestmaße wie `docs/agenten/QUALITAET-INFORMATIK.md` Abschnitt 1 (ab 2550 Zeilen Code, 250 Zeilen Tests), 5–7 Ansichten, mindestens 12 Beispiele, Üben mit 12 Aufgabenarten auf zwei Niveaus, Fotos in jeder Ansicht und eine eigene Bilderrunde in `docs/BILDER-WUNSCHLISTE.md`. Die 15 schon ausgebauten werden danach ebenfalls auf dieses Niveau gebracht.
+
 ## Wo die kleinen Fassungen liegen
 
 Jede kleine Fassung liegt auf einem eigenen Zweig: `physik/<id>` bzw. `mathe/<id>`, zum Beispiel `physik/druck` oder `mathe/vorzeichenregeln`. Die Zweige sind gestapelt, enthalten also auch die vorherigen Simulationen. Zum Übernehmen nur die Dateien der einen Simulation holen:

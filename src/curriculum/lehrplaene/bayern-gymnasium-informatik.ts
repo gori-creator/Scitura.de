@@ -252,6 +252,7 @@ export const bayernGymnasiumInformatik: StateCurriculum = {
           code: "Inf13 5",
           title: L("Internet der Dinge (nur erhöht) (ca. 15 Std.)", "Internet of Things (advanced level only) (approx. 15 h)"),
           summary: L("IoT-Systeme, Anwendungen mit Physical-Computing-Plattform, Client-Server im lokalen Netz und einfaches IoT-System, Sicherheit sowie Chancen und Risiken.", "IoT systems, applications with a physical computing platform, client-server in a local network and a simple IoT system, security as well as opportunities and risks."),
+          simulations: ["mikrocontroller"],
         },
       ],
     },
