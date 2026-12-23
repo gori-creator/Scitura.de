@@ -90,7 +90,7 @@ Alice now has a key with Mallory, Bob another one with Mallory. Both think they 
 **Remedy: check authenticity.**
 
 - Alice and Bob **compare their numbers** over a way Mallory cannot fake, for example on the phone with a known voice. [Comparing on the phone](?mode=mitm&p=23&g=5&a=6&b=15&c=13&d=3&ck=mit&st=6)
-- On the internet the numbers are **digitally signed**. A **certificate** says whose signing key it is. How hash values and signatures work is shown by the simulation `hashwert-signatur` once it is available.
+- On the internet the numbers are **digitally signed**. A **certificate** says whose signing key it is. How hash values and signatures work is shown by the simulation “Hash values and digital signatures”.
 
 **Also important:** Diffie-Hellman does **not encrypt messages**. It only agrees on the key. Encrypting happens afterwards with a symmetric method.
 

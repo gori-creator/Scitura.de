@@ -90,7 +90,7 @@ Alice hat jetzt einen Schlüssel mit Mallory, Bob einen anderen mit Mallory. Bei
 **Gegenmittel: die Echtheit prüfen.**
 
 - Alice und Bob **vergleichen ihre Zahlen** über einen Weg, den Mallory nicht fälschen kann, zum Beispiel am Telefon mit bekannter Stimme. [Vergleich am Telefon](?mode=mitm&p=23&g=5&a=6&b=15&c=13&d=3&ck=mit&st=6)
-- Im Internet werden die Zahlen **digital unterschrieben**. Ein **Zertifikat** sagt, wem der Schlüssel zur Unterschrift gehört. Wie Hashwert und Signatur funktionieren, zeigt die Simulation `hashwert-signatur`, sobald sie verfügbar ist.
+- Im Internet werden die Zahlen **digital unterschrieben**. Ein **Zertifikat** sagt, wem der Schlüssel zur Unterschrift gehört. Wie Hashwert und Signatur funktionieren, zeigt die Simulation „Hashwerte und digitale Signatur“.
 
 **Auch wichtig:** Diffie-Hellman **verschlüsselt keine Nachrichten**. Es vereinbart nur den Schlüssel. Verschlüsselt wird danach mit einem symmetrischen Verfahren.
 
