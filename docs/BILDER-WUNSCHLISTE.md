@@ -1,5 +1,68 @@
 # Bilder-Wunschliste
 
+## Runde 139 · Physik: Bilder für `kleine-schritte` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r139-<lauf>`.
+
+Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 1 und 2 (erfunden, von der Seite oder von hinten, kein Gesicht erkennbar), sonst keine Menschen und Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fallschirmspringer.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 2 | `fallschirm-offen.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 3 | `regentropfen.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 4 | `golfball.webp` | 512 × 384 | transparent | kleine-schritte | hoch | offen |
+| 5 | `kaffeefilter.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 6 | `taschenrechner.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 7 | `notizblock.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 8 | `windkanal.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 9 | `bremsscheibe.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 10 | `modellrakete.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 11 | `fussballtor.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+| 12 | `wetterballon.webp` | 512 × 384 | transparent | kleine-schritte | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Idee, Fall, Programm, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Anzug in Bauchlage |
+| 2 | Fall, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Schirm mit Leinen |
+| 3 | Fall (Körper), Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Tropfen |
+| 4 | Wurf | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Ball mit Dellen |
+| 5 | Fall, Üben | ca. 200 × 140 / ca. 170 × 90 | drei gezeichnete Filtertüten |
+| 6 | Schrittweite, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Rechner |
+| 7 | Schrittweite, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Block mit Stift |
+| 8 | Fall, Wurf, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Kanal mit Stromlinien |
+| 9 | Idee (Bremsen) | ca. 200 × 140 / ca. 170 × 90 | gezeichnete Scheibe mit Bremssattel |
+| 10 | Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichnete Rakete |
+| 11 | Wurf, Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichnetes Tor mit Netz |
+| 12 | Üben | ca. 200 × 140 / ca. 170 × 90 | gezeichneter Ballon mit Kasten |
+
+### Prompts
+
+1. > A fictional skydiver in a plain dark jumpsuit and helmet falling in a belly-down arch position, seen from the side and slightly below, face not visible
+2. > An open rectangular ram-air parachute canopy with lines and a small fictional person hanging below, seen from behind
+3. > A single large water drop in free fall, slightly flattened at the bottom, clear and glossy
+4. > A white golf ball with dimples standing on a small wooden tee, no printing
+5. > A small stack of three nested white paper coffee filters seen from the side
+6. > A simple scientific pocket calculator with a blank display and unlabelled keys, seen from above at a slight angle
+7. > An open squared-paper notebook with empty hand-drawn table lines and a yellow pencil lying on it, no writing
+8. > A small educational wind tunnel with a transparent test section, visible smoke streamlines flowing around a ball
+9. > A car brake disc with a red brake caliper, seen from the front at a slight angle
+10. > A small hobby model rocket with three fins lifting off with a short flame
+11. > An empty football goal with white posts and a net, seen from the front at a slight angle
+12. > A white weather balloon rising with a small white instrument box hanging on a thin line
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kleine-schritte.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `kleine-schritte` | a skydiver shown as a series of small equally timed ghost positions falling through the sky above a few clouds, the gaps between the positions growing and then staying equal | offen |
+
 ## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
