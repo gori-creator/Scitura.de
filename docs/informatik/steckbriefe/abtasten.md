@@ -25,12 +25,14 @@ Klassenstufen: 7–10 · Länder: BW 9.1; HB 2.1; HE T1.2; MV 8.1; SH D1, I2; SN
 | --- | --- |
 | „Die Datei enthält die ganze Kurve.“ | „Abtasten“: Mit wenigen Messwerten fehlt die Spitze des Herzschlags ganz. |
 | „Digital ist immer genauer als analog.“ | „Quantisieren“: Bei 2 Bit gibt es nur 4 Stufen; der Fehler ist deutlich zu sehen. |
+| „Digital heißt elektrisch, analog heißt alt.“ | „Analog oder digital?“: Eine Treppe hat nur einzelne Höhen, ein Mikrofon liefert eine stufenlose Spannung. |
 | „Abtastrate und Bittiefe sind dasselbe.“ | Eine Größe teilt die Zeitachse, die andere die Werteachse; beide sind einzeln einstellbar. |
 | „Bei zu wenigen Messwerten fehlt nur etwas Klang.“ | „Zu selten gemessen“: Es entsteht ein falscher, tieferer Ton. |
 | „Ein Bit mehr macht die Datei doppelt so groß.“ | „Dateigröße“: Von 8 auf 16 Bit verdoppelt sie sich, die Zahl der Stufen wächst dabei von 256 auf 65 536. |
 
 ## Ansichten (`mode`)
 
+- `zuordnen` – **Analog oder digital?** Zehn Karten aus dem Alltag zuordnen, jede Antwort wird erklärt.
 - `abtasten` – **Abtasten:** Kurve und Zahl der Messwerte wählen, Messpunkt antippen.
 - `quant` – **Quantisieren:** Bittiefe 1 bis 8 wählen, Treppenkurve, Rundungsfehler und gespeicherte Bits sehen.
 - `alias` – **Zu selten gemessen:** Tonhöhe und Abtastrate wählen, echten und falschen Ton vergleichen.
