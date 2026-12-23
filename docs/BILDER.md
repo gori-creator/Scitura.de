@@ -5884,6 +5884,25 @@ Steckbrief: `docs/informatik/steckbriefe/scheduling.md`. Ablage `src/assets/sims
 | `wartezimmer` | `src/assets/sims/scheduling/wartezimmer.webp` | 512 × 384 | Verhungern, Irrtum 4 und 5, Üben | drei Stühle |
 | `prozessor` | `src/assets/sims/scheduling/prozessor.webp` | 512 × 384 | Zeitstrahl, mehrere Kerne, Irrtum 1 | Chip mit Anschlüssen |
 | `tabletts` | `src/assets/sims/scheduling/tablettstapel.webp` | 512 × 384 | Irrtum 6 | Stapel Tabletts |
+### Spielbäume: NIM und Tic-Tac-Toe (spielbaum)
+
+Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/spielbaum/`. Übernommene Fotos haben ihre Prompts beim Ursprung; die übrigen sind noch nicht geliefert (Runde 127 Nr. 1–8), Titelbild Runde 127 Nr. 9, bis dahin `thumb.svg`. Hölzer, Bretter, Bäume und Tabellen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 127.
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `muenzen` | `src/assets/sims/spielbaum/muenzen.webp` (aus `dijkstra/muenzen.webp`) | wie dort | Gewinnstellungen, Üben | Münzen |
+| `wuerfel` | `src/assets/sims/spielbaum/spielwuerfel.webp` (aus `passwoerter/spielwuerfel.webp`) | wie dort | Zählen, Üben | Würfel |
+| `notizblock` | `src/assets/sims/spielbaum/notizblock.webp` (aus `objekte-klassen/notizblock.webp`) | wie dort | Gewinnstellungen, Üben | Notizblock |
+| `lupe` | `src/assets/sims/spielbaum/lupe.webp` (aus `merge-sort/lupe.webp`) | wie dort | Spielbaum (zusammengefasst) | Lupe |
+| `sanduhr` | `src/assets/sims/spielbaum/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Üben | Sanduhr |
+| `streichhoelzer` | `src/assets/sims/spielbaum/streichhoelzer.webp` | 512 × 384 | NIM spielen, Üben | gezeichnete Streichhölzer |
+| `spielsteine` | `src/assets/sims/spielbaum/spielsteine.webp` | 512 × 384 | Gewinnstellungen, Große Spiele, Üben | Spielsteine |
+| `schachbrett` | `src/assets/sims/spielbaum/schachbrett.webp` | 512 × 384 | Große Spiele, Üben | Schachbrett |
+| `weggabelung` | `src/assets/sims/spielbaum/weggabelung.webp` | 512 × 384 | Spielbaum, Minimax, Üben | Weggabelung |
+| `pokal` | `src/assets/sims/spielbaum/pokal.webp` | 512 × 384 | NIM (gewonnen), Üben | Pokal |
+| `xobrett` | `src/assets/sims/spielbaum/tictactoe-brett.webp` | 512 × 384 | Tic-Tac-Toe, Zählen, Üben | Brett mit Gitter |
+| `scheiben` | `src/assets/sims/spielbaum/scheibenspiel.webp` | 512 × 384 | Große Spiele | Raster mit Scheiben |
+| `schilder` | `src/assets/sims/spielbaum/namensschilder.webp` | 512 × 384 | Turing-Test | zwei Schilder |
 ## sprachmodell: Sprachmodell: das nächste Wort
 
 Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neue Fotos stehen in Runde 126 (`docs/BILDER-WUNSCHLISTE.md`). Bis dahin zeichnet die Simulation eine Ersatzgrafik. Alle Einträge haben eine Ersatzgrafik.

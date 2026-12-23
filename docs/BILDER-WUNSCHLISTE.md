@@ -6,6 +6,42 @@
 
 Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zeitstrahlen, Zustände und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Anstehen und Abwechseln. Elf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/scheduling.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
+## Runde 127 · Informatik: Bilder für `spielbaum` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r127-<lauf>`.
+
+Bäume, Hölzer, Bretter und Zahlen zeichnet die Simulation selbst; die Fotos zeigen den Alltagsbezug. Fünf weitere Fotos (Münzen, Würfel, Notizblock, Lupe, Sanduhr) sind übernommen. Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 2 | `spielsteine.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 3 | `schachbrett.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 4 | `weggabelung.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 5 | `pokal.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 6 | `tictactoe-brett.webp` | 512 × 384 | transparent | spielbaum | hoch | offen |
+| 7 | `scheibenspiel.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 8 | `namensschilder.webp` | 512 × 384 | transparent | spielbaum | mittel | offen |
+| 9 | `spielbaum.webp` (Titelbild) | wie `docs/VORSCHAUBILDER.md` | voll | vorschau | mittel | offen |
+
+### Prompts und Stellen
+
+| Nr. | Stelle | Prompt |
+|---|---|---|
+| 1 | NIM spielen, Üben | A small pile of wooden matches with red heads, several lying side by side |
+| 2 | Gewinnstellungen, Große Spiele, Üben | A handful of round flat wooden game pieces in two colours |
+| 3 | Große Spiele, Üben | A wooden chess board seen at a slight angle with a few plain chess pieces |
+| 4 | Spielbaum, Minimax, Üben | A small toy model of a forking path in a meadow, one path splitting into two, seen from above at an angle |
+| 5 | NIM (gewonnen), Üben | A simple golden trophy cup without engraving |
+| 6 | Tic-Tac-Toe, Zählen, Üben | A wooden tic-tac-toe board with wooden crosses and rings, a few pieces placed |
+| 7 | Große Spiele | A generic upright toy rack with a grid of round holes, partly filled with red and yellow discs, no brand design |
+| 8 | Turing-Test | Two blank folded paper name plates standing next to each other |
+| 9 | Titelkarte | A wooden tic-tac-toe board next to a few matches and a small branching tree made of wooden beads and sticks (Stil wie `docs/VORSCHAUBILDER.md`) |
+
 ## Runde 126 · Informatik: Bilder für `sprachmodell` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r126-<lauf>`.
@@ -18,57 +54,6 @@ Wortkarten, Tabellen, Balken und das Glücksrad mit den echten Anteilen zeichnet
 
 | Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
 |---|---|---|---|---|---|---|
-| 1 | `supermarktkasse.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 2 | `einkaufswagen.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 3 | `herd-toepfe.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 4 | `wartenummer.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 5 | `drucker.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 6 | `eieruhr.webp` | 512 × 384 | transparent | scheduling | hoch | offen |
-| 7 | `wartezimmer.webp` | 512 × 384 | transparent | scheduling | mittel | offen |
-| 8 | `prozessor.webp` | 512 × 384 | transparent | scheduling | mittel | offen |
-| 9 | `tablettstapel.webp` | 512 × 384 | transparent | scheduling | mittel | offen |
-| 10 | `scheduling.webp` (Titelbild) | wie in `docs/VORSCHAUBILDER.md` | voll | vorschau | hoch | offen |
-
-**1. `supermarktkasse.webp`** – Zeitstrahl, Strategien, mehrere Kerne, Irrtum 2, Üben.
-
-> An empty supermarket checkout counter with a conveyor belt holding a few unlabelled grocery items and a small blank display, seen from the front at a slight angle
-
-**2. `einkaufswagen.webp`** – Strategien, Verhungern, Irrtum 2, Üben.
-
-> A metal shopping trolley filled to the top with unlabelled groceries, seen from the side
-
-**3. `herd-toepfe.webp`** – Zeitscheibe, scheinbar gleichzeitig, Irrtum 1, Üben.
-
-> A kitchen stove top with three cooking pots of different sizes on separate burners, a wooden spoon lying beside them, seen from the front slightly above
-
-**4. `wartenummer.webp`** – Zeitstrahl, Kennzahlen, Irrtum 4, Üben.
-
-> A red ticket dispenser for queue numbers on a small stand with a blank paper ticket hanging out
-
-**5. `drucker.webp`** – mehrere Kerne, Irrtum 6, Üben.
-
-> A plain office inkjet printer with a blank sheet in the output tray, seen from the front at a slight angle
-
-**6. `eieruhr.webp`** – Zeitscheibe, Irrtum 3, Üben.
-
-> A round mechanical kitchen timer with a blank dial without any numbers
-
-**7. `wartezimmer.webp`** – Verhungern, Irrtum 4 und 5, Üben.
-
-> A row of three empty connected waiting room chairs with a small side table and a potted plant
-
-**8. `prozessor.webp`** – Zeitstrahl, mehrere Kerne, Irrtum 1.
-
-> A generic computer processor chip with gold contacts lying at a slight angle, completely blank metal lid
-
-**9. `tablettstapel.webp`** – Irrtum 6.
-
-> A neat stack of five plain canteen serving trays
-
-**10. Titelbild `scheduling.webp`** – gemeinsamer Stil aus `docs/VORSCHAUBILDER.md`, Motiv:
-
-> A single glowing processor chip with a short queue of differently coloured blank blocks waiting in front of it on a track
-
 | 1 | `gluecksrad.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
 | 2 | `kochbuch.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
 | 3 | `maerchenbuch.webp` | 512 × 384 | transparent | sprachmodell | hoch | offen |
