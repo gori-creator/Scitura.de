@@ -148,13 +148,13 @@ const KS_10_UNITS: CurriculumUnit[] = [
     code: '3',
     title: L('Thermodynamik und Klimaphysik', 'Thermodynamics and climate physics'),
     summary: L('Zustandsänderungen von Gasen, Kreisprozesse, Klimaphysik.', 'Changes of state of gases, thermodynamic cycles, climate physics.'),
-    simulations: ['gasgesetze'],
+    simulations: ['gasgesetze', 'waermekraftmaschine', 'treibhauseffekt'],
   },
   {
     code: '4',
     title: L('Ionisierende Strahlung', 'Ionising radiation'),
     summary: L('Strahlungsarten, Nachweis, Halbwertszeit und Wirkung ionisierender Strahlung.', 'Types of radiation, detection, half-life and effects of ionising radiation.'),
-    simulations: ['radioaktiver-zerfall'],
+    simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
   },
   {
     code: '5',
@@ -213,7 +213,7 @@ const HP_12_UNITS: CurriculumUnit[] = [
     code: '2',
     title: L('Elektromagnetische Induktion', 'Electromagnetic induction'),
     summary: L('Induktionsgesetz; LK: Selbstinduktion und Energie des magnetischen Feldes.', 'The law of induction; LK: self-induction and the energy of the magnetic field.'),
-    simulations: ['induktion'],
+    simulations: ['induktion', 'wechselstrom'],
   },
   {
     code: '3.1',
@@ -256,7 +256,7 @@ const HP_13_UNITS: CurriculumUnit[] = [
       'Photoeffekt und Photonenmodell, Materiewellen, Wahrscheinlichkeitsverhalten von Quantenobjekten, Emission und Absorption, quantenmechanisches Atommodell; LK: Röntgenstrahlung, Unbestimmtheitsrelation, Potenzialtopf.',
       'The photoelectric effect and the photon model, matter waves, probabilistic behaviour of quantum objects, emission and absorption, the quantum model of the atom; LK: X-rays, the uncertainty relation, the potential well.',
     ),
-    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt', 'linienspektren'],
+    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt', 'linienspektren', 'potentialtopf'],
   },
 ];
 

@@ -72,7 +72,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
       'Radioaktivität im Basiskonzept Materie: Kern-Hülle-Modell, elektrische Ladung, radioaktiver Zerfall und Halbwertszeit, Kernspaltung, Nutzen, Gefahren und Strahlenschutz.',
       'Radioactivity and matter: the nucleus–shell model, electric charge, radioactive decay and half-life, nuclear fission, benefits, risks and radiation protection.',
     ),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: '6',
@@ -402,6 +402,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.6',
         title: L('Wechselstromkreise', 'AC circuits'),
         summary: L('Effektivwerte, Impedanz und Phasenverschiebung, Wirk- und Blindleistung.', 'RMS values, impedance and phase shift, real and reactive power.'),
+        simulations: ['wechselstrom'],
       },
       {
         code: 'GF-W.7',
@@ -436,6 +437,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.12',
         title: L('Strahlenbiophysik', 'Radiation biophysics'),
         summary: L('Dosis, biologische Wirkung, Strahlenschutz und medizinische Anwendungen.', 'Dose, biological effects, radiation protection and medical uses.'),
+        simulations: ['strahlenschutz'],
       },
       {
         code: 'GF-W.13',
@@ -446,12 +448,13 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.14',
         title: L('Entropie', 'Entropy'),
         summary: L('Entropie als Energieträger, Entropieerzeugung und Carnot-Wirkungsgrad.', 'Entropy as an energy carrier, entropy production and Carnot efficiency.'),
+        simulations: ['waermekraftmaschine'],
       },
       {
         code: 'GF-W.15',
         title: L('Thermodynamische Maschinen', 'Thermodynamic machines'),
         summary: L('Gesetze des idealen Gases, Wärmepumpe und Stirlingmotor, Carnot-Wirkungsgrad.', 'Ideal gas laws, heat pump and Stirling engine, Carnot efficiency.'),
-        simulations: ['gasgesetze'],
+        simulations: ['gasgesetze', 'waermekraftmaschine'],
       },
       {
         code: 'GF-W.16',
@@ -503,7 +506,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.24',
         title: L('Individuelles Thema', 'Individual topic'),
         summary: L('Frei gewählte Inhalte, vor allem zur Bewertungskompetenz, etwa Nachhaltigkeit oder Klimawandel.', 'Freely chosen content, mainly for evaluation skills, for example sustainability or climate change.'),
-        simulations: ['energieversorgung'],
+        simulations: ['energieversorgung', 'treibhauseffekt'],
       },
     ],
   },
@@ -594,7 +597,7 @@ const QP_UNITS: CurriculumUnit[] = [
           'Quantisierte Absorption und Emission, Röntgenspektrum, Energiestufenmodell, Potentialtopf, Orbitalmodell und Ausblick auf Mehrelektronensysteme.',
           'Quantised absorption and emission, the X-ray spectrum, the energy level model, the potential well, the orbital model and an outlook on many-electron systems.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'LF-P.10',
@@ -656,6 +659,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.6',
         title: L('Wechselstromkreise', 'AC circuits'),
         summary: L('Effektivwerte, Impedanz und Phasenverschiebung, Wirk- und Blindleistung.', 'RMS values, impedance and phase shift, real and reactive power.'),
+        simulations: ['wechselstrom'],
       },
       {
         code: 'LF-W.7',
@@ -690,7 +694,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.12',
         title: L('Strahlenbiophysik', 'Radiation biophysics'),
         summary: L('Dosis, biologische Wirkung, Strahlenschutz, Dosis-Effekt-Kurven und medizinische Anwendungen.', 'Dose, biological effects, radiation protection, dose–effect curves and medical uses.'),
-        simulations: ['radioaktiver-zerfall'],
+        simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
       },
       {
         code: 'LF-W.13',
@@ -741,7 +745,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.21',
         title: L('Individuelles Thema', 'Individual topic'),
         summary: L('Frei gewählte Inhalte, vor allem zur Bewertungskompetenz, etwa Nachhaltigkeit oder Klimawandel.', 'Freely chosen content, mainly for evaluation skills, for example sustainability or climate change.'),
-        simulations: ['energieversorgung'],
+        simulations: ['energieversorgung', 'treibhauseffekt'],
       },
     ],
   },

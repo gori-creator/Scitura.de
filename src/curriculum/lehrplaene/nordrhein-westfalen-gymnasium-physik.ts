@@ -365,6 +365,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Nachweis und Absorption von Strahlung, biologische Wirkung, Medizin und Strahlenschutz.',
           'Detection and absorption of radiation, biological effects, medicine and radiation protection.',
         ),
+        simulations: ['strahlenschutz'],
       },
       {
         code: '10.3',
@@ -398,7 +399,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Kraftwerke und regenerative Anlagen, Energieübertragung mit Hochspannung, Entwertung, Wirkungsgrad, Speicherung und Nachhaltigkeit.',
           'Power stations and renewable plants, high-voltage transmission, energy dissipation, efficiency, storage and sustainability.',
         ),
-        simulations: ['energieversorgung'],
+        simulations: ['energieversorgung', 'waermekraftmaschine', 'treibhauseffekt'],
       },
     ],
   },
@@ -555,7 +556,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Magnetischer Fluss, elektromagnetische Induktion und Induktionsgesetz, Wechselspannung, Auf- und Entladung des Kondensators.',
           'Magnetic flux, electromagnetic induction and the law of induction, alternating voltage, charging and discharging a capacitor.',
         ),
-        simulations: ['induktion', 'kondensator'],
+        simulations: ['induktion', 'kondensator', 'wechselstrom'],
       },
       {
         code: 'GK-3.2',
@@ -583,7 +584,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Spektrum elektromagnetischer Strahlung, ionisierende Strahlung, Geiger-Müller-Zählrohr und biologische Wirkungen.',
           'Spectrum of electromagnetic radiation, ionising radiation, the Geiger–Müller counter and biological effects.',
         ),
-        simulations: ['radioaktiver-zerfall', 'em-spektrum'],
+        simulations: ['radioaktiver-zerfall', 'em-spektrum', 'strahlenschutz'],
       },
       {
         code: 'GK-4.2',
@@ -638,7 +639,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Magnetischer Fluss, Induktionsgesetz, Lenz’sche Regel, Selbstinduktion und Induktivität.',
           'Magnetic flux, the law of induction, Lenz’s law, self-induction and inductance.',
         ),
-        simulations: ['induktion'],
+        simulations: ['induktion', 'wechselstrom'],
       },
     ],
   },
@@ -710,7 +711,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Atommodelle, eindimensionaler Potentialtopf, Energieniveauschema, Linienspektren, Franck-Hertz-Versuch und Röntgenstrahlung.',
           'Atomic models, the one-dimensional potential well, energy level diagrams, line spectra, the Franck–Hertz experiment and X-rays.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
       {
         code: 'LK-4.2',

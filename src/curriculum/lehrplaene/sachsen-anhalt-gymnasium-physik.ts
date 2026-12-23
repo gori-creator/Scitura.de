@@ -133,7 +133,7 @@ const SJ_7_8_UNITS: CurriculumUnit[] = [
       'Druck, Volumen und Temperatur eines Gases bei konstant gehaltener Größe, Volumenarbeit, erster Hauptsatz; Verbrennungsmotor, Kühlschrank oder Wärmepumpe.',
       'Pressure, volume and temperature of a gas with one quantity held constant, work done by a gas, the first law of thermodynamics; combustion engines, refrigerators or heat pumps.',
     ),
-    simulations: ['gasgesetze'],
+    simulations: ['gasgesetze', 'waermekraftmaschine'],
   },
   {
     code: '6',
@@ -186,7 +186,7 @@ const SJ_10_UNITS: CurriculumUnit[] = [
       'Aufbau des Atomkerns, Strahlungsarten, Aktivität, Halbwertszeit und Zerfallsgesetz, Zerfall als Zufallsprozess, Strahlenschutz, Kernspaltung oder Kernfusion.',
       'Structure of the nucleus, types of radiation, activity, half-life and the decay law, decay as a random process, radiation protection, nuclear fission or fusion.',
     ),
-    simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+    simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
   },
   {
     code: '3',
@@ -204,7 +204,7 @@ const SJ_10_UNITS: CurriculumUnit[] = [
       'Elektromagnetisches Spektrum, Strahlungshaushalt der Erde, Albedo, Stefan-Boltzmann-Gesetz, natürlicher und menschengemachter Treibhauseffekt.',
       'The electromagnetic spectrum, Earth’s radiation budget, albedo, the Stefan–Boltzmann law, the natural and the man-made greenhouse effect.',
     ),
-    simulations: ['em-spektrum'],
+    simulations: ['em-spektrum', 'treibhauseffekt'],
   },
   {
     code: '5',
@@ -437,7 +437,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Effektivwerte, induktiver und kapazitiver Widerstand mit Zeigerdiagramm, Schwingkreis und Thomson’sche Gleichung.',
           'RMS values, inductive and capacitive reactance with phasor diagrams, the LC circuit and Thomson’s equation.',
         ),
-        simulations: ['schwingkreis'],
+        simulations: ['schwingkreis', 'wechselstrom'],
       },
     ],
   },
@@ -465,7 +465,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Wie im grundlegenden Niveau, zusätzlich Photonenimpuls, Elektronenbeugungsröhre, Compton-Effekt, Unbestimmtheitsrelation und Wellenfunktion.',
           'As at the basic level, plus photon momentum, the electron diffraction tube, the Compton effect, the uncertainty principle and the wave function.',
         ),
-        simulations: ['photoeffekt', 'elektronenbeugung'],
+        simulations: ['photoeffekt', 'elektronenbeugung', 'potentialtopf'],
       },
       {
         code: 'eA-3.3',
@@ -474,7 +474,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Potenzialtopf, Energiestufen und Orbitale des Wasserstoffatoms, Franck-Hertz-Versuch, Linien- und Röntgenspektren.',
           'The potential well, energy levels and orbitals of the hydrogen atom, the Franck–Hertz experiment, line spectra and X-ray spectra.',
         ),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'potentialtopf'],
       },
     ],
   },
