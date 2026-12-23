@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" color="currentColor">
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 90H84" stroke-width="8" opacity="0.45" />
+    <path d="M154 90H172" stroke-width="8" opacity="0.45" />
+    <rect x="94" y="62" width="58" height="56" rx="6" fill="currentColor" fill-opacity="0.14" />
+    <path d="M108 58C104 26 60 22 54 66" stroke-dasharray="7 7" />
+    <path d="M196 34V146H300" stroke-width="3" />
+    <path d="M200 140C240 138 240 58 298 54" stroke-width="5" />
+    <path d="M200 50H298" stroke-width="2" stroke-dasharray="4 6" />
+  </g>
+  <g fill="currentColor">
+    <path d="M82 76L96 90L82 104Z" />
+    <path d="M44 78L64 102V78L44 102Z" opacity="0.8" />
+    <rect x="97" y="92" width="52" height="23" rx="3" opacity="0.35" />
+    <path d="M46 62L62 62L54 74Z" />
+    <circle cx="24" cy="90" r="10" opacity="0.3" />
+  </g>
+  <g fill="currentColor" opacity="0.4">
+    <rect x="206" y="152" width="8" height="6" />
+    <rect x="220" y="152" width="8" height="12" />
+    <rect x="234" y="152" width="8" height="20" />
+    <rect x="248" y="152" width="8" height="18" />
+    <rect x="262" y="152" width="8" height="10" />
+    <rect x="276" y="152" width="8" height="5" />
+  </g>
+</svg>

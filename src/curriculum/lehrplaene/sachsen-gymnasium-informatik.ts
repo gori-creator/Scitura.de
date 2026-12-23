@@ -42,7 +42,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "7.W",
           title: L("Wahlbereiche: Rechnen mit Binärzahlen, Computergrafik, Geschichte der Rechentechnik", "Elective areas: binary arithmetic, computer graphics, history of computing"),
           summary: L("Addition, Multiplikation und Schiebeoperationen mit Binärzahlen; Bildgröße und Farbkanäle; Meilensteine der Rechentechnik.", "Addition, multiplication and shift operations with binary numbers; image size and colour channels; milestones of computing."),
-          simulations: ["pixelgrafik", "binaer-rechnen"],
+          simulations: ["pixelgrafik", "binaer-rechnen", "rechenmaschinen"],
         },
       ],
     },
@@ -146,7 +146,7 @@ export const sachsenGymnasiumInformatik: StateCurriculum = {
           code: "GK1",
           title: L("Grundkurs LB 1: Technische Informatik (10 Ustd.)", "Basic course LA 1: technical computer science (10 lessons)"),
           summary: L("Theoretische Grundlagen digitaler Schaltungen mit Simulationssoftware, Von-Neumann-Rechner, nachhaltige Nutzung von Geräten.", "Theoretical foundations of digital circuits with simulation software, von Neumann computer, sustainable use of devices."),
-          simulations: ["logikgatter", "addierer", "von-neumann-rechner"],
+          simulations: ["logikgatter", "addierer", "von-neumann-rechner", "digitaler-fussabdruck"],
         },
         {
           code: "GK2",

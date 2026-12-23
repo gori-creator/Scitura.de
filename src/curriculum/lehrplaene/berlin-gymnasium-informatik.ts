@@ -55,6 +55,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.6",
           title: L("Geschichte der Informatik (Wahlthemenfeld)", "History of computer science (elective topic field)"),
           summary: L("Bedeutende Persönlichkeiten und Rechenhilfsmittel, technische Entwicklung der Informationsübertragung und Rechentechnik, Wandel von Berufsfeldern.", "Important people and calculating aids, technical development of information transfer and computing, changing occupations."),
+          simulations: ["rechenmaschinen"],
         },
         {
           code: "3.7",

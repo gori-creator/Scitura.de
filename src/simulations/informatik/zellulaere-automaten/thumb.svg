@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" color="currentColor">
+  <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+    <path d="M20 20H140V160H20Z" stroke-width="3" />
+    <path d="M40 20V160M60 20V160M80 20V160M100 20V160M120 20V160" />
+    <path d="M20 40H140M20 60H140M20 80H140M20 100H140M20 120H140M20 140H140" />
+  </g>
+  <g fill="currentColor">
+    <rect x="62" y="42" width="16" height="16" rx="2" />
+    <rect x="82" y="62" width="16" height="16" rx="2" />
+    <rect x="42" y="82" width="16" height="16" rx="2" />
+    <rect x="62" y="82" width="16" height="16" rx="2" />
+    <rect x="82" y="82" width="16" height="16" rx="2" />
+  </g>
+  <path d="M106 106L128 128M128 112V128H112" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M226.8 18.0h7.6v15.6h-7.6zM218.2 35.2h7.6v15.6h-7.6zM235.4 35.2h7.6v15.6h-7.6zM209.6 52.4h7.6v15.6h-7.6zM244.0 52.4h7.6v15.6h-7.6zM201.0 69.6h7.6v15.6h-7.6zM218.2 69.6h7.6v15.6h-7.6zM235.4 69.6h7.6v15.6h-7.6zM252.6 69.6h7.6v15.6h-7.6zM192.4 86.8h7.6v15.6h-7.6zM261.2 86.8h7.6v15.6h-7.6zM183.8 104.0h7.6v15.6h-7.6zM201.0 104.0h7.6v15.6h-7.6zM252.6 104.0h7.6v15.6h-7.6zM269.8 104.0h7.6v15.6h-7.6zM175.2 121.2h7.6v15.6h-7.6zM209.6 121.2h7.6v15.6h-7.6zM244.0 121.2h7.6v15.6h-7.6zM278.4 121.2h7.6v15.6h-7.6zM166.6 138.4h7.6v15.6h-7.6zM183.8 138.4h7.6v15.6h-7.6zM201.0 138.4h7.6v15.6h-7.6zM218.2 138.4h7.6v15.6h-7.6zM235.4 138.4h7.6v15.6h-7.6zM252.6 138.4h7.6v15.6h-7.6zM269.8 138.4h7.6v15.6h-7.6zM287.0 138.4h7.6v15.6h-7.6z" fill="currentColor" opacity="0.85" />
+</svg>

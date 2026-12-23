@@ -156,8 +156,8 @@ export function drawTable(v: View, x: number, y: number, w: number, m: Mealy, la
       }
       const size = colW < 62 ? 11.5 : 13;
       // Lange Einträge in zwei Zeilen
-      const lines = rowH >= 34 && to !== null && measure(v, s, size, 400, true) > colW - 4 ? [`${zName(to)} /`, out === null ? EPS : labels.outputs[out]!] : [s];
-      lines.forEach((line, n) => text(v, line, r.x + r.w / 2, ry + rowH / 2 + 1 + (n - (lines.length - 1) / 2) * 15, { size, weight: sel ? 700 : 400, mono: true, align: 'center', base: 'middle', maxWidth: colW - 4 }));
+      const lines = rowH >= 34 && to !== null && measure(v, s, size, 400, true) > colW - 10 ? [`${zName(to)} /`, out === null ? EPS : labels.outputs[out]!] : [s];
+      lines.forEach((line, n) => text(v, line, r.x + r.w / 2, ry + rowH / 2 + 1 + (n - (lines.length - 1) / 2) * 15, { size, weight: sel ? 700 : 400, mono: true, align: 'center', base: 'middle', maxWidth: colW - 8 }));
       if (o.hit) v.hit(`cell${i}-${k}`, r, v.tr('cellAria', { z: zName(i), c, t: s }));
     });
     g.save();

@@ -37,13 +37,13 @@ export const schleswigHolsteinGymnasiumInformatik: StateCurriculum = {
           code: "D3",
           title: L("Daten und Informationen: Strukturierung, Transformation und Visualisierung", "Data and information: structuring, transformation and visualisation"),
           summary: L("Strukturierte Textdokumente und Formatvorlagen (HTML, Markdown), Kalkulationstabellen mit Ausdrücken, Bezügen und Diagrammen, dynamische Systeme modellieren, Objekte mit Attributen, Vektor- und Rastergrafik (Palette, Graustufen, RGB, Auflösung, Farbtiefe, Dateigröße).", "Structured text documents and styles (HTML, Markdown), spreadsheets with expressions, references and charts, modelling dynamic systems, objects with attributes, vector and raster graphics (palette, grey scale, RGB, resolution, colour depth, file size)."),
-          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik", "tabellenkalkulation", "html-css"],
+          simulations: ["pixelgrafik", "objekte-klassen", "vektorgrafik", "tabellenkalkulation", "html-css", "systemdynamik"],
         },
         {
           code: "I1",
           title: L("Informatiksysteme: Geräte und Systeme", "Computer systems: devices and systems"),
           summary: L("Bandbreite der Informatiksysteme vom Gerät bis zur Cloudanwendung, persönliche Geräte, Smart Devices, Schutzmechanismen (Authentifizierung), Einfluss der Allgegenwart von Informatiksystemen, Chancen und Risiken künstlicher Intelligenz, ökologische und ökonomische Effekte.", "Range of computer systems from single devices to cloud applications, personal devices, smart devices, protection mechanisms (authentication), influence of ubiquitous computer systems, chances and risks of artificial intelligence, ecological and economic effects."),
-          simulations: ["passwoerter", "klassifikation", "computer-aufbau"],
+          simulations: ["passwoerter", "klassifikation", "computer-aufbau", "digitaler-fussabdruck"],
         },
         {
           code: "I2",

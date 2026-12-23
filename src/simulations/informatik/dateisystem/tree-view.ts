@@ -123,8 +123,8 @@ export function drawTree(v: View, t: Tree, r: Rect, style: TreeStyle = {}): void
   for (;;) {
     pos = treeLayout(t, r, (n) => widthOf(n) + gap);
     const right = Math.max(...t.map((n) => pos.get(n.id)!.x + widthOf(n)));
-    if (right <= r.x + r.w || (gap <= 10 && size <= 11)) break;
-    if (gap > 10) gap -= 2;
+    if (right <= r.x + r.w || (gap <= 6 && size <= 11)) break;
+    if (gap > 6) gap -= 2;
     else size -= 0.5;
   }
   for (const n of t) {

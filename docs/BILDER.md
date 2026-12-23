@@ -6111,6 +6111,126 @@ Steckbrief: `docs/informatik/steckbriefe/3d-modellierung.md`. Ablage `src/assets
 | `zahnrad` | `src/assets/sims/3d-modellierung/zahnrad.webp` | 384 × 384 | Üben | gezeichnetes Zahnrad |
 | `messschieber` | `src/assets/sims/3d-modellierung/messschieber.webp` | 384 × 384 | Üben | gezeichneter Messschieber |
 
+### Energie und CO₂ digitaler Systeme (digitaler-fussabdruck)
+
+Steckbrief: `docs/informatik/steckbriefe/digitaler-fussabdruck.md`. Ablage `src/assets/sims/digitaler-fussabdruck/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 72 Nr. 1–13); Titelbild Runde 72 Nr. 14, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 72.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `fernseher` | `src/assets/sims/digitaler-fussabdruck/fernseher.webp` (aus `leistung/fernseher.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/digitaler-fussabdruck/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/digitaler-fussabdruck/handy.webp` (aus `computer-aufbau/handy.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `router` | `src/assets/sims/digitaler-fussabdruck/router.webp` (aus `datenmengen/router.webp`) | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Motiv |
+| `lampe` | `src/assets/sims/digitaler-fussabdruck/led-lampe.webp` (aus `stromwirkungen/led-lampe.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `monitor` | `src/assets/sims/digitaler-fussabdruck/monitor.webp` (aus `computer-aufbau/monitor.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/digitaler-fussabdruck/lautsprecher.webp` (aus `computer-aufbau/lautsprecher.webp`) | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Motiv |
+| `kohlekraftwerk` | `src/assets/sims/digitaler-fussabdruck/kohlekraftwerk.webp` (aus `energieversorgung/kohlekraftwerk.webp`) | 384 × 384 | Strommix; Üben | gezeichnetes Motiv |
+| `windrad` | `src/assets/sims/digitaler-fussabdruck/windrad.webp` (aus `energieversorgung/windrad.webp`) | 384 × 384 | Strommix; Üben | gezeichnetes Motiv |
+| `desktop` | `src/assets/sims/digitaler-fussabdruck/desktop.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter PC mit Monitor |
+| `tablet` | `src/assets/sims/digitaler-fussabdruck/tablet.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Tablet |
+| `konsole` | `src/assets/sims/digitaler-fussabdruck/konsole.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnete Spielekonsole |
+| `sprachassistent` | `src/assets/sims/digitaler-fussabdruck/sprachassistent.webp` | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichneter Lautsprecher mit Mikrofon |
+| `rechenzentrum` | `src/assets/sims/digitaler-fussabdruck/rechenzentrum.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnete Serverschränke |
+| `glasfaser` | `src/assets/sims/digitaler-fussabdruck/glasfaser.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichnetes Kabel mit Lichtpunkten |
+| `verteilerkasten` | `src/assets/sims/digitaler-fussabdruck/verteilerkasten.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter Kasten am Gehweg |
+| `funkmast` | `src/assets/sims/digitaler-fussabdruck/funkmast.webp` | 384 × 384 | Eine Stunde Streaming; Mein digitales Jahr | gezeichneter Mast mit Antennen |
+| `armband` | `src/assets/sims/digitaler-fussabdruck/armband.webp` | 384 × 384 | Herstellung und Nutzung; Mein digitales Jahr | gezeichnetes Armband |
+| `platine` | `src/assets/sims/digitaler-fussabdruck/platine.webp` | 384 × 384 | Üben | gezeichnete Platine mit Chip |
+| `elektroschrott` | `src/assets/sims/digitaler-fussabdruck/elektroschrott.webp` | 384 × 384 | Üben | gezeichneter Haufen alter Geräte |
+| `reparatur` | `src/assets/sims/digitaler-fussabdruck/reparatur.webp` | 384 × 384 | Üben | gezeichnetes offenes Handy mit Schraubendreher |
+| `messgeraet` | `src/assets/sims/digitaler-fussabdruck/messgeraet.webp` | 384 × 384 | Üben | gezeichnetes Messgerät für die Steckdose |
+
+### Rechenmaschinen der Geschichte (rechenmaschinen)
+
+Steckbrief: `docs/informatik/steckbriefe/rechenmaschinen.md`. Ablage `src/assets/sims/rechenmaschinen/`. 4 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 73 Nr. 1–12); Titelbild Runde 73 Nr. 13, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 73.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `abakus` | `src/assets/sims/rechenmaschinen/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `relais` | `src/assets/sims/rechenmaschinen/relais.webp` (aus `logikgatter/relais.webp`) | 384 × 384 | Relais-Addierer; Zeitleiste; Üben | gezeichnetes Motiv |
+| `zahnraeder` | `src/assets/sims/rechenmaschinen/zahnraeder.webp` (aus `rsa/zahnraeder.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `prozessor` | `src/assets/sims/rechenmaschinen/chip.webp` (aus `quantenbit/chip.webp`) | 384 × 384 | Zeitleiste; Üben | gezeichnetes Motiv |
+| `soroban` | `src/assets/sims/rechenmaschinen/soroban.webp` | 384 × 384 | Abakus; Üben | gezeichneter Abakus mit Steg |
+| `staebchen` | `src/assets/sims/rechenmaschinen/staebchen.webp` | 384 × 384 | Rechenstäbchen; Zeitleiste; Üben | gezeichnete Stäbchen mit Diagonalen |
+| `rechenuhr` | `src/assets/sims/rechenmaschinen/rechenuhr.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Scheiben |
+| `pascaline` | `src/assets/sims/rechenmaschinen/pascaline.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Rädern |
+| `staffelwalze` | `src/assets/sims/rechenmaschinen/staffelwalze.webp` | 384 × 384 | Staffelwalze; Zeitleiste; Üben | gezeichnete Walze mit Zahnrad |
+| `arithmometer` | `src/assets/sims/rechenmaschinen/arithmometer.webp` | 384 × 384 | Zeitleiste; Üben | gezeichneter Kasten mit Schiebern |
+| `lochkarte` | `src/assets/sims/rechenmaschinen/lochkarte.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnete Karte mit Löchern |
+| `roehre` | `src/assets/sims/rechenmaschinen/roehre.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnete Röhre |
+| `transistor` | `src/assets/sims/rechenmaschinen/transistor.webp` | 384 × 384 | Zeitleiste; Üben | gezeichnetes Bauteil mit drei Beinen |
+| `kurbelmaschine` | `src/assets/sims/rechenmaschinen/kurbelmaschine.webp` | 384 × 384 | Üben | gezeichnete Maschine mit Kurbel |
+| `rechenschieber` | `src/assets/sims/rechenmaschinen/rechenschieber.webp` | 384 × 384 | Üben | gezeichneter Rechenschieber |
+| `taschenrechner` | `src/assets/sims/rechenmaschinen/taschenrechner.webp` | 384 × 384 | Üben | gezeichneter Taschenrechner |
+
+### Steganografie: versteckte Botschaften (steganografie)
+
+Steckbrief: `docs/informatik/steckbriefe/steganografie.md`. Ablage `src/assets/sims/steganografie/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 noch nicht geliefert (Runde 74 Nr. 1–9); Titelbild Runde 74 Nr. 10, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 74.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `brief` | `src/assets/sims/steganografie/brief-siegel.webp` (aus `haeufigkeitsanalyse/brief-siegel.webp`) | 384 × 384 | Im Text | gezeichnetes Motiv |
+| `umschlag` | `src/assets/sims/steganografie/briefumschlag.webp` (aus `haeufigkeitsanalyse/briefumschlag.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `lupe` | `src/assets/sims/steganografie/lupe.webp` (aus `vigenere/lupe.webp`) | 384 × 384 | Auslesen; Vergleich; Üben | gezeichnetes Motiv |
+| `scheibe` | `src/assets/sims/steganografie/chiffrierscheibe.webp` (aus `vigenere/chiffrierscheibe.webp`) | 384 × 384 | Vergleich; Üben | gezeichnetes Motiv |
+| `zettel` | `src/assets/sims/steganografie/zettel.webp` (aus `vigenere/zettel.webp`) | 384 × 384 | Vergleich | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/steganografie/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Verstecken; Üben | gezeichnetes Motiv |
+| `karte` | `src/assets/sims/steganografie/speicherkarte.webp` (aus `datenmengen/speicherkarte.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `wachstafel` | `src/assets/sims/steganografie/wachstafel.webp` (aus `transposition/wachstafel.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `papierkorb` | `src/assets/sims/steganografie/papierkorb.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Papierkorb |
+| `geheimtinte` | `src/assets/sims/steganografie/geheimtinte.webp` | 384 × 384 | Üben | gezeichnetes Blatt mit Flamme |
+| `tarnung` | `src/assets/sims/steganografie/blattinsekt.webp` | 384 × 384 | Üben | gezeichnetes Insekt zwischen Blättern |
+| `heuhaufen` | `src/assets/sims/steganografie/heuhaufen.webp` | 384 × 384 | Üben | gezeichneter Heuhaufen |
+| `buchversteck` | `src/assets/sims/steganografie/buchversteck.webp` | 384 × 384 | Üben | gezeichnetes Buch mit Fach |
+| `bilderrahmen` | `src/assets/sims/steganografie/bilderrahmen.webp` | 384 × 384 | Üben | gezeichneter Rahmen mit Landschaft |
+| `wasserzeichen` | `src/assets/sims/steganografie/wasserzeichen.webp` | 384 × 384 | Üben | gezeichnetes Papier mit Oval |
+| `mikropunkt` | `src/assets/sims/steganografie/mikropunkt.webp` | 384 × 384 | Üben | gezeichnetes Blatt mit Punkt |
+| `schubfach` | `src/assets/sims/steganografie/geheimfach.webp` | 384 × 384 | Üben | gezeichnete Schublade mit Fach |
+
+### Systemdynamik: Bestände, Flüsse und Rückkopplung (systemdynamik)
+
+Steckbrief: `docs/informatik/steckbriefe/systemdynamik.md`. Ablage `src/assets/sims/systemdynamik/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 75 Nr. 1–7); Titelbild Runde 75 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 75.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `teetasse` | `src/assets/sims/systemdynamik/teetasse.webp` (aus `exponentielles-wachstum/teetasse.webp`) | 384 × 384 | Rückkopplung; Üben | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/systemdynamik/thermometer.webp` (aus `abtasten/thermometer.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `petrischale` | `src/assets/sims/systemdynamik/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 384 × 384 | Zeitschritt; Modell bauen; Üben | gezeichnetes Motiv |
+| `fisch` | `src/assets/sims/systemdynamik/fisch.webp` (aus `brechung/fisch.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `seerose` | `src/assets/sims/systemdynamik/seerose.webp` (aus `exponentielles-wachstum/seerose.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `stausee` | `src/assets/sims/systemdynamik/stausee.webp` (aus `energieversorgung/stausee.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/systemdynamik/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | 384 × 384 | Zeitschritt; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/systemdynamik/sanduhr.webp` (aus `halteproblem/sanduhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `sparschwein` | `src/assets/sims/systemdynamik/sparschwein.webp` (aus `e-funktion/sparschwein.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `badewanne` | `src/assets/sims/systemdynamik/badewanne.webp` | 384 × 384 | Bestand und Fluss; Modell bauen; Üben | gezeichnete Wanne mit Hahn |
+| `kaninchen` | `src/assets/sims/systemdynamik/kaninchen.webp` | 384 × 384 | Rückkopplung; Üben | gezeichnetes Kaninchen |
+| `megafon` | `src/assets/sims/systemdynamik/megafon.webp` | 384 × 384 | Rückkopplung; Üben | gezeichnetes Megafon |
+| `wasserhahn` | `src/assets/sims/systemdynamik/wasserhahn.webp` | 384 × 384 | Üben | gezeichneter Hahn mit Tropfen |
+| `thermostat` | `src/assets/sims/systemdynamik/thermostat.webp` | 384 × 384 | Üben | gezeichneter Drehregler |
+| `schneeball` | `src/assets/sims/systemdynamik/schneeball.webp` | 384 × 384 | Üben | gezeichnete Schneebälle, die größer werden |
+| `hefeteig` | `src/assets/sims/systemdynamik/hefeteig.webp` | 384 × 384 | Üben | gezeichnete Schüssel mit Teig |
+
+### Zelluläre Automaten: Lebensspiel und einfache Regeln (zellulaere-automaten)
+
+Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`. Ablage `src/assets/sims/zellulaere-automaten/`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 76 Nr. 1–7); Titelbild Runde 76 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 76.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `petrischale` | `src/assets/sims/zellulaere-automaten/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `schneeflocke` | `src/assets/sims/zellulaere-automaten/schneeflocke.webp` (aus `kristalle/schneeflocke.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `muschelschale` | `src/assets/sims/zellulaere-automaten/muschelschale.webp` (aus `kohlenstoffkreislauf/muschelschale.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `fliesen` | `src/assets/sims/zellulaere-automaten/fliesen.webp` (aus `struktogramm/fliesen.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `karopapier` | `src/assets/sims/zellulaere-automaten/karopapier.webp` (aus `winkelsumme/karopapier.webp`) | 384 × 384 | Lebensspiel; Üben | gezeichnetes Motiv |
+| `mosaik` | `src/assets/sims/zellulaere-automaten/mosaik.webp` (aus `vektorgrafik/mosaik.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `puzzle` | `src/assets/sims/zellulaere-automaten/puzzle.webp` (aus `graphen/puzzle.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `auto` | `src/assets/sims/zellulaere-automaten/auto.webp` (aus `kreisbewegung/auto-oben.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `kegelschnecke` | `src/assets/sims/zellulaere-automaten/kegelschnecke.webp` | 384 × 384 | Eine Reihe; Üben | gezeichnetes Schneckenhaus mit Dreiecken |
+| `gobrett` | `src/assets/sims/zellulaere-automaten/gobrett.webp` | 384 × 384 | Lebensspiel; Üben | gezeichnetes Brett mit fünf Steinen |
+| `stau` | `src/assets/sims/zellulaere-automaten/stau.webp` | 384 × 384 | Stau; Üben | gezeichnete Autoreihen |
+| `waldbrand` | `src/assets/sims/zellulaere-automaten/waldbrand.webp` | 384 × 384 | Üben | gezeichnete Bäume mit Flammen |
+| `domino` | `src/assets/sims/zellulaere-automaten/domino.webp` | 384 × 384 | Lebensspiel; Üben | gezeichnete kippende Steine |
+| `schachbrett` | `src/assets/sims/zellulaere-automaten/schachbrett.webp` | 384 × 384 | Üben | gezeichnetes Brett |
+| `webstoff` | `src/assets/sims/zellulaere-automaten/webstoff.webp` | 384 × 384 | Üben | gezeichnetes Webmuster |
 ## Methode der kleinen Schritte (`kleine-schritte`)
 
 Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
@@ -6644,3 +6764,45 @@ Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treib
 | `wetterballon` | `src/assets/sims/treibhauseffekt/wetterballon.webp` | 576 × 768 | Rückkopplungen, Üben | Ballon mit Messkästchen |
 | `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
 | `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+## Drehimpuls und Trägheitsmoment (`drehimpuls`)
+
+Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 141 Nr. 1–13); Titelbild Runde 141 Nr. 14, bis dahin `thumb.svg`. Achsen, Pfeile, Kurven, Balken und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `rad` | `src/assets/sims/drehimpuls/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | wie dort | Fotoleiste, Üben | Speichenrad |
+| `dose` | `src/assets/sims/drehimpuls/dose-seitlich.webp` (aus `prisma-zylinder/dose-seitlich.webp`) | wie dort | Fotoleiste, Üben | Zylinder mit Rillen |
+| `cd` | `src/assets/sims/drehimpuls/cd.webp` (aus `kreiszahl-pi/cd.webp`) | wie dort | Fotoleiste, Üben | Scheibe mit Loch |
+| `fussball` | `src/assets/sims/drehimpuls/fussball.webp` (aus `3d-modellierung/fussball.webp`) | wie dort | Fotoleiste, Üben | Ball mit Flecken |
+| `stahlkugel` | `src/assets/sims/drehimpuls/stahlkugel.webp` (aus `galtonbrett/stahlkugel.webp`) | wie dort | Fotoleiste, Üben | glänzende Kugel |
+| `fahrrad` | `src/assets/sims/drehimpuls/fahrrad.webp` (aus `leistung/fahrrad.webp`) | wie dort | Fotoleiste, Üben | zwei Räder mit Rahmen |
+| `erde` | `src/assets/sims/drehimpuls/erde.webp` (aus `planetenbahnen/erde.webp`) | wie dort | Fotoleiste, Üben | Kugel mit Kontinenten |
+| `sonne` | `src/assets/sims/drehimpuls/sonne.webp` (aus `planetenbahnen/sonne.webp`) | wie dort | Fotoleiste, Üben | Sonne mit Strahlen |
+| `tuer` | `src/assets/sims/drehimpuls/haustuer.webp` (aus `phishing/haustuer.webp`) | wie dort | Fotoleiste, Üben | Tür mit Griff |
+| `wagenrad` | `src/assets/sims/drehimpuls/wagen-rad.webp` (aus `schiefe-ebene/wagen-rad.webp`) | wie dort | Fotoleiste, Üben | Rad mit Speichen |
+| `windrad` | `src/assets/sims/drehimpuls/windrad.webp` (aus `energieversorgung/windrad.webp`) | wie dort | Fotoleiste, Üben | Mast mit drei Flügeln |
+| `turbine` | `src/assets/sims/drehimpuls/turbinenrad.webp` (aus `leistung/turbinenrad.webp`) | wie dort | Fotoleiste, Üben | Schaufelrad |
+| `waschmaschine` | `src/assets/sims/drehimpuls/waschmaschine.webp` (aus `computer-aufbau/waschmaschine.webp`) | wie dort | Fotoleiste, Üben | Gerät mit Bullauge |
+| `satellit` | `src/assets/sims/drehimpuls/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | wie dort | Fotoleiste, Üben | Körper mit Sonnensegeln |
+| `stoppuhr` | `src/assets/sims/drehimpuls/stoppuhr.webp` (aus `messunsicherheit/stoppuhr.webp`) | wie dort | Fotoleiste, Üben | Uhr mit Knopf |
+| `pingpong` | `src/assets/sims/drehimpuls/tischtennisball.webp` (aus `schiefer-wurf/tischtennisball.webp`) | wie dort | Fotoleiste, Üben | kleine Kugel |
+| `stosskugel` | `src/assets/sims/drehimpuls/stosskugel.webp` (aus `schiefer-wurf/stosskugel.webp`) | wie dort | Fotoleiste, Üben | dunkle Kugel |
+| `stab` | `src/assets/sims/drehimpuls/holzstab.webp` (aus `transposition/holzstab.webp`) | wie dort | Fotoleiste, Üben | Holzstab |
+| `ring` | `src/assets/sims/drehimpuls/ring.webp` (aus `magnete/ring.webp`) | wie dort | Fotoleiste, Üben | Ring |
+| `rugby` | `src/assets/sims/drehimpuls/rugbyball.webp` (aus `rotationskoerper/rugbyball.webp`) | wie dort | Fotoleiste, Üben | ovaler Ball |
+| `schubkarre` | `src/assets/sims/drehimpuls/schubkarre.webp` (aus `hebelgesetz/schubkarre.webp`) | wie dort | Fotoleiste, Üben | Wanne mit Rad |
+| `orange` | `src/assets/sims/drehimpuls/orange.webp` (aus `pyramide-kegel-kugel/orange.webp`) | wie dort | Fotoleiste, Üben | orange Kugel |
+| `stuhl` | `src/assets/sims/drehimpuls/drehstuhl.webp` | 512 × 384 | Drehstuhl; Üben | gezeichneter Stuhl mit Fußkreuz; Prompt: A simple swivel office stool chair with a round seat, a low backrest and a five-star base on casters, seen slightly from the side, no brand, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `hantel` | `src/assets/sims/drehimpuls/hanteln.webp` | 512 × 384 | Drehstuhl; Massen auf der Stange; Üben | gezeichnete Kurzhantel; Prompt: A pair of identical compact black dumbbells with round weight discs lying side by side, no weight numbers, no printing, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `laeuferin` | `src/assets/sims/drehimpuls/eiskunstlaeuferin.webp` | 512 × 384 | Drehstuhl; Üben | gezeichnete flächige Figur auf einem Bein; Prompt: A fictional adult figure skater spinning on one skate with both arms stretched out, seen from the side, simple plain dark blue costume without any print, face not in detail, whole body visible with the skate blade, no ice surface, no background, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `springer` | `src/assets/sims/drehimpuls/turmspringer.webp` | 512 × 384 | Drehstuhl; Üben | gezeichnete Hocke über Wasserlinie; Prompt: A fictional adult high diver in mid-air in a tight tucked somersault position, seen from the side, plain dark swimwear without any print, face not visible in detail, no pool, no background, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `karussell` | `src/assets/sims/drehimpuls/spielplatzkarussell.webp` | 512 × 384 | Karussell; Üben | gezeichnete Scheibe mit Haltebügeln; Prompt: A small empty playground roundabout, a flat round platform with curved metal hand rails and a central post, seen from a raised angle, no people, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `kreisel` | `src/assets/sims/drehimpuls/spielzeugkreisel.webp` | 512 × 384 | Radfelge; Üben | gezeichneter Kegel mit Stiel; Prompt: A classic wooden spinning top with painted coloured rings, standing upright on its tip, seen from the side, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `gyroskop` | `src/assets/sims/drehimpuls/gyroskop.webp` | 512 × 384 | Radfelge; Üben | gezeichnete Ringe mit Schwungscheibe; Prompt: A metal toy gyroscope with a heavy brass flywheel inside two thin steel rings, on a small stand, seen slightly from the side, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `plattenspieler` | `src/assets/sims/drehimpuls/plattenspieler.webp` | 512 × 384 | Zwei Scheiben; Üben | gezeichneter Plattenteller mit Tonarm; Prompt: A generic record player seen from above at a slight angle, a plain black vinyl record without a printed label on the platter, tonearm resting at the side, no brand, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `schwungrad` | `src/assets/sims/drehimpuls/schwungrad.webp` | 512 × 384 | Vergleich; Zwei Scheiben; Üben | gezeichnetes Speichenrad; Prompt: A heavy cast iron flywheel with six spokes and a thick rim, mounted on a short steel shaft on a simple stand, seen slightly from the side, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `felge` | `src/assets/sims/drehimpuls/felge-am-seil.webp` | 512 × 384 | Radfelge; Üben | gezeichnetes Rad mit Achse am Faden; Prompt: A bicycle wheel with tyre and spokes held only by one rope tied to one end of its horizontal axle, the wheel standing vertically beside the rope, the rope hanging straight down from the top edge of the image, no hands, no people, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `rolle` | `src/assets/sims/drehimpuls/papprolle.webp` | 512 × 384 | Wettrollen; Körper; Üben | gezeichneter Hohlzylinder von vorn; Prompt: A thick plain brown cardboard tube (hollow cylinder) lying on its side, the circular opening facing slightly towards the viewer, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `komet` | `src/assets/sims/drehimpuls/komet.webp` | 512 × 384 | Komet; Üben | gezeichneter Kern mit Schweif; Prompt: A comet with a small irregular icy nucleus, a bright coma and a long soft bluish tail pointing to the lower left, no stars, no background, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `schluessel` | `src/assets/sims/drehimpuls/drehmomentschluessel.webp` | 512 × 384 | Drehmoment; Üben | gezeichneter Griff mit Ratschenkopf; Prompt: A torque wrench with a ratchet head and a black rubber grip lying horizontally, no scale numbers, no brand, seen from above, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |

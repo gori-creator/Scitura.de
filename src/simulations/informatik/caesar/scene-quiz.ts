@@ -49,7 +49,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   let qx = x;
   if (task.disc !== undefined) {
     const known = task.options !== null || solution;
-    const rad = wide ? Math.min((c.y + c.h - 12 - y) / 2, full * 0.27) : task.options ? 112 : 140;
+    const rad = wide ? Math.min((c.y + c.h - 12 - y) / 2, full * 0.27) : task.options ? 98 : 118;
     drawDisc(v.g, v.th, {
       cx: wide ? x + rad : c.x + c.w / 2,
       cy: y + rad,

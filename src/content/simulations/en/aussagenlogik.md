@@ -41,7 +41,7 @@ For the [door with two locks](?mode=verkn&sc=tuer&op=und&a=1&b=0) one open lock 
 
 ### Truth tables
 
-With $n$ variables the table has $2^n$ rows. Larger expressions are split into [helper columns](?mode=tafel&ex=A%20and%20%28B%20or%20not%20C%29): first $\lnot C$, then $B \lor \lnot C$, finally the whole. Try it with [empty cells](?mode=tafel&ex=not%20%28A%20and%20B%29%20or%20C&sm=1).
+With $n$ variables the table has $2^n$ rows: 2 variables give 4 rows, 4 variables give 16. Larger expressions are split into [helper columns](?mode=tafel&ex=A%20and%20%28B%20or%20not%20C%29): first $\lnot C$, then $B \lor \lnot C$, finally the whole. Try it with [empty cells](?mode=tafel&ex=not%20%28A%20and%20B%29%20or%20C&sm=1).
 
 You can type symbols (¬ ∧ ∨ ⊕ →) or words (`not`, `and`, `or`, `xor`). Without brackets: **not** before **and** before **either-or** before **or** before **if-then**.
 
@@ -62,16 +62,16 @@ First the [comparisons give truth values](?mode=bed&cs=bahn&vv=13%2C135), then t
 
 ### Rewriting
 
-Two expressions are **equivalent** if their tables agree.
+Two expressions are **equivalent** if their tables agree. The most important laws:
 
 - **De Morgan:** $\lnot(A \land B) = \lnot A \lor \lnot B$ and $\lnot(A \lor B) = \lnot A \land \lnot B$ ([see](?mode=umform&um=regel&rl=dmAnd))
 - **Double negation:** $\lnot\lnot A = A$
 - **Factoring:** $(A \land B) \lor (A \land C) = A \land (B \lor C)$ ([see](?mode=umform&um=regel&rl=factor))
 - **Contrapositive:** $A \to B = \lnot B \to \lnot A$ ([see](?mode=umform&um=regel&rl=contra))
 
-A common mistake: [$\lnot(A \land B)$ is **not** $\lnot A \land \lnot B$](?mode=umform&um=regel&rl=wrong). The [converse](?mode=umform&um=regel&rl=converse) is a different statement too.
+A common mistake is to simply write the negation in front of both parts: [$\lnot(A \land B)$ is **not** $\lnot A \land \lnot B$](?mode=umform&um=regel&rl=wrong). The [converse](?mode=umform&um=regel&rl=converse) is also a different statement from the original.
 
-[Simplify step by step](?mode=umform&um=schritte&us=not%20%28not%20A%20or%20B%29%20or%20%28A%20and%20B%29) names the law used in each step. Two [expressions of your own](?mode=umform&um=vergleich&l1=A%20or%20%28A%20and%20B%29&l2=A) can be compared directly.
+When you [simplify](?mode=umform&um=schritte&us=not%20%28not%20A%20or%20B%29%20or%20%28A%20and%20B%29), you see every step with the law that was used. Two [expressions of your own](?mode=umform&um=vergleich&l1=A%20or%20%28A%20and%20B%29&l2=A) can be compared directly.
 
 ### Normal form and Karnaugh map (extension)
 
@@ -95,7 +95,7 @@ Yes. For “or” one true statement is enough.
 
 <details><summary>Show solution</summary>
 
-In 3 of 8 rows: $(1,0,0)$, $(1,1,0)$ and $(1,1,1)$.
+In 3 of 8 rows: $(A,B,C) = (1,0,0)$, $(1,1,0)$ and $(1,1,1)$.
 
 </details>
 
@@ -103,29 +103,58 @@ In 3 of 8 rows: $(1,0,0)$, $(1,1,0)$ and $(1,1,1)$.
 
 <details><summary>Show solution</summary>
 
-No. `11 >= 12` is `False`, so the result is fixed and the second comparison is not evaluated.
+No. `11 >= 12` is `False`, so the result is already fixed. The second comparison is not evaluated any more.
 
 </details>
 
-**4.** Simplify $(A \land B) \lor (A \land \lnot B)$. [Check](?mode=umform&um=schritte&us=%28A%20and%20B%29%20or%20%28A%20and%20not%20B%29&_hide=1)
+**4.** What is the value of `temp < 19 and not window_open` for `temp = 17` and an open window? [Load](?mode=bed&cs=heizung&vv=17%2C1&_hide=1)
 
 <details><summary>Show solution</summary>
 
-Factoring: $A \land (B \lor \lnot B) = A$.
+`False`: `17 < 19` is `True`, `not True` is `False`, and `True and False` is `False`.
 
 </details>
 
-**5.** (Extension) Shortest form for the result column 01110111 (A, B, C)? [Karnaugh map](?mode=kv&nv=3&tt=01110111&_hide=1)
+**5.** Say it without brackets: “I am not (hungry and tired).”
 
 <details><summary>Show solution</summary>
 
-$B \lor C$.
+“I am not hungry **or** I am not tired.” (De Morgan)
+
+</details>
+
+**6.** Simplify $(A \land B) \lor (A \land \lnot B)$. [Check](?mode=umform&um=schritte&us=%28A%20and%20B%29%20or%20%28A%20and%20not%20B%29&_hide=1)
+
+<details><summary>Show solution</summary>
+
+Factoring: $A \land (B \lor \lnot B) = A \land 1 = A$.
+
+</details>
+
+**7.** (Extension) Give the shortest form of the function with the result column 01110111 (A, B, C). [Karnaugh map](?mode=kv&nv=3&tt=01110111&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$B \lor C$: one block of the four cells with $B = 1$ and one of the four cells with $C = 1$.
 
 </details>
 
 ## Ideas for lessons
 
-- Start without symbols: pupils judge sentences with “and” and “or” about themselves, then use the first view.
-- Collect everyday sentences where “or” means “either-or”.
-- Before each step in the conditions view, predict which part is evaluated next and which not at all.
-- Misconceptions to address: “or always means either-or”, “not (A and B) equals not A and not B”, “if A then B implies if B then A”, “`x > 3 or 5` works as spoken”.
+- **Start without symbols:** the class judges sentences like “Everyone with glasses **and** trainers stands up” and repeats this with “or”. Then look at the same cases in the “Connectives” view.
+- **Language versus logic:** collect examples where “or” means “either-or” in everyday speech.
+- **Predict:** before each step in “Conditions in programs”, guess which part is evaluated next and which not at all.
+- **Unplugged:** four learners hold the result cards of a truth table, the others name the values of the variables.
+- **Link to technology:** write the alarm system as an expression and build it in “Logic gates and switching circuits”.
+
+## For teachers
+
+Typical misconceptions that can be disproved here:
+
+- “Or always means either-or.”
+- “not (A and B) is the same as not A and not B.”
+- “From ‘if A, then B’ follows ‘if B, then A’.”
+- “`x > 3 or 5` works the way you say it.”
+- “A program always evaluates the whole condition.”
+
+Terms such as truth table, connective or operator, and implication or conditional are used differently in different books. The rank of `xor` between `and` and `or` is a choice made in this simulation; if in doubt, use brackets.

@@ -77,7 +77,7 @@ export const saarlandGymnasiumInformatik: StateCurriculum = {
               code: "7.2.4",
               title: L("Das Internet: Nutzungsaspekte", "The internet: aspects of use"),
               summary: L("Internetdienste, sichere Passwörter, Gefahren wie Phishing und Schadprogramme, Schutzmaßnahmen, Energiebedarf.", "Internet services, secure passwords, dangers such as phishing and malware, protection measures, energy demand."),
-              simulations: ["phishing", "passwoerter"],
+              simulations: ["phishing", "passwoerter", "digitaler-fussabdruck"],
             },
           ],
         },

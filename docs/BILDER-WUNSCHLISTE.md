@@ -1,5 +1,370 @@
 # Bilder-Wunschliste
 
+## Runde 76 · Informatik: Bilder für `zellulaere-automaten` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–75 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r76-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Gitter, Muster und Kurven zeichnet und rechnet die Simulation selbst; die Fotos zeigen Dinge, die an Zellen, Raster und Regeln erinnern. Acht Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kegelschnecke.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 2 | `gobrett.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 3 | `stau.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 4 | `waldbrand.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+| 5 | `domino.webp` | 384 × 384 | transparent | zellulaere-automaten | hoch | offen |
+| 6 | `schachbrett.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+| 7 | `webstoff.webp` | 384 × 384 | transparent | zellulaere-automaten | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Eine Reihe; Üben | 104 × 60 / 314 × 180 | gezeichnetes Schneckenhaus mit Dreiecken | Das Muster auf dem Gehäuse ähnelt dem von Regel 30. |
+| 2 | Lebensspiel; Üben | 200 × 150 / 314 × 90 | gezeichnetes Brett mit fünf Steinen | Spielbrett mit Steinen auf einem Gitter, wie Zellen. |
+| 3 | Stau; Üben | 410 × 84 / 60 × 250 | gezeichnete Autoreihen | Alltagsbild zum Staumodell. |
+| 4 | Üben | 320 × 206 / 310 × 150 | gezeichnete Bäume mit Flammen | Beispiel für einen anderen zellulären Automaten. |
+| 5 | Lebensspiel; Üben | 200 × 150 / 314 × 90 | gezeichnete kippende Steine | Jeder Stein wirkt nur auf seinen Nachbarn. |
+| 6 | Üben | 320 × 206 / 310 × 150 | gezeichnetes Brett | Regelmäßiges Gitter mit zwei Zuständen. |
+| 7 | Üben | 320 × 206 / 310 × 150 | gezeichnetes Webmuster | Reihe für Reihe entsteht ein Muster. |
+
+### Prompts
+
+1. > A single textile cone snail shell (Conus textile) standing upright, brown and white pattern of many small irregular triangles clearly visible
+2. > A square section of a wooden Go board seen from directly above, a few black and white round stones on the crossings of the grid lines
+3. > Aerial view from above of a dense traffic jam on a two-lane motorway, cars bumper to bumper, no readable number plates, no people
+4. > A small controlled forest floor fire between pine trees seen from a safe distance, low flames and light smoke, no people, no animals
+5. > A curved row of plain blue wooden domino bricks without pips, the first ones just falling over and pushing the next
+6. > An empty wooden chessboard with light and dark squares seen from directly above, no letters and no digits on the border
+7. > Close-up of a woven fabric with a regular blue and cream zigzag pattern, single threads visible, seen from directly above
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `zellulaere-automaten` | a wooden table seen from above with a large grid of small square tiles, most of them white, some blue ones forming a few small patterns, next to it a textile cone snail shell with a brown and white triangle pattern, soft daylight, no people, no digits, no writing | offen |
+
+## Runde 75 · Informatik: Bilder für `systemdynamik` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–74 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r75-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Becken, Flussdiagramme und Kurven zeichnet und rechnet die Simulation selbst; die Fotos zeigen die Dinge aus den Beispielen. Neun Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/systemdynamik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `badewanne.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 2 | `kaninchen.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 3 | `megafon.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 4 | `wasserhahn.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+| 5 | `thermostat.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 6 | `schneeball.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+| 7 | `hefeteig.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Bestand und Fluss; Modell bauen; Üben | 158 × 134 / 328 × 122 | gezeichnete Wanne mit Hahn | Alltagsbild für Bestand, Zufluss und Abfluss. |
+| 2 | Rückkopplung; Üben | 372 × 100 | gezeichnetes Kaninchen | Beispiel für verstärkende Rückkopplung. |
+| 3 | Rückkopplung; Üben | 372 × 100 | gezeichnetes Megafon | Beispiel Gerücht: weitersagen. |
+| 4 | Üben | 270 × 206 / 310 × 150 | gezeichneter Hahn mit Tropfen | Zufluss, den man einstellen kann. |
+| 5 | Üben | 270 × 206 / 310 × 150 | gezeichneter Drehregler | Ausgleichende Rückkopplung im Alltag. |
+| 6 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schneebälle, die größer werden | Verstärkende Rückkopplung zum Anfassen. |
+| 7 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schüssel mit Teig | Wachstum mit Grenze. |
+
+### Prompts
+
+1. > A white freestanding bathtub, half filled with clear water, water running from a simple chrome tap at one end, seen slightly from above so that the water level is visible
+2. > A brown wild rabbit sitting upright with two small young rabbits next to it on a little patch of short grass
+3. > A simple red and white hand-held megaphone lying at a slight angle, no logo
+4. > A chrome water tap with a round handle, a thin clear stream of water running from it
+5. > A white radiator thermostat valve mounted on a short piece of white radiator pipe, plain dial with simple marks, no digits, no letters
+6. > A large snowball on a gentle snowy slope with the track it left behind while rolling and growing, clear blue sky, no people
+7. > A glass bowl with risen yeast dough bulging slightly over the rim, light linen cloth next to it
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `systemdynamik` | a transparent water tank on a wooden table, a tap above it filling it with a clear stream of water and a small outlet at the bottom letting water run into a glass, next to it a steaming cup of tea and a small toy rabbit, soft daylight, no people, no digits, no writing | offen |
+
+## Runde 74 · Informatik: Bilder für `steganografie` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–73 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r74-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Pixelbilder, Bits, Briefe und Vergleich zeichnet und rechnet die Simulation selbst; die Fotos zeigen echte Verstecke und Alltagsgegenstände. Acht Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder lesbare Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/steganografie.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `papierkorb.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 2 | `geheimtinte.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 3 | `blattinsekt.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 4 | `heuhaufen.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 5 | `buchversteck.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 6 | `bilderrahmen.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 7 | `wasserzeichen.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+| 8 | `mikropunkt.webp` | 384 × 384 | transparent | steganografie | mittel | offen |
+| 9 | `geheimfach.webp` | 384 × 384 | transparent | steganografie | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Vergleich; Üben | 218 × 120 / 140 × 90 | gezeichneter Papierkorb | Zeigt, dass die Nachricht verloren ist. |
+| 2 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Blatt mit Flamme | Unsichtbare Tinte als klassisches Versteck. |
+| 3 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Insekt zwischen Blättern | Tarnung in der Natur als Vergleich. |
+| 4 | Üben | 270 × 206 / 310 × 150 | gezeichneter Heuhaufen | Suche nach etwas Verstecktem. |
+| 5 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Buch mit Fach | Gegenstand als Versteck. |
+| 6 | Üben | 270 × 206 / 310 × 150 | gezeichneter Rahmen mit Landschaft | Bild als Träger der Nachricht. |
+| 7 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Papier mit Oval | Verstecktes Merkmal im Papier. |
+| 8 | Üben | 270 × 206 / 310 × 150 | gezeichnetes Blatt mit Punkt | Sehr kleine Nachricht. |
+| 9 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schublade mit Fach | Doppelter Boden als Versteck. |
+
+### Prompts
+
+1. > A plain wire-mesh waste paper basket with a few crumpled sheets of blank white paper, one crumpled sheet lying next to it, no writing
+2. > A sheet of slightly wavy cream paper with pale brown wavy lines appearing in the middle as if invisible ink had been warmed, half a lemon and a thin brush lying next to it, abstract lines only, no letters, no writing
+3. > A green leaf insect sitting perfectly camouflaged on a twig among similar green leaves, close-up
+4. > A small pile of golden hay with one shiny steel sewing needle just visible on top
+5. > An old thick opened book with a rectangular compartment cut into its pages, a small brass key lying inside, the surrounding page blurred and blank, no readable text
+6. > A simple wooden picture frame containing a small painted landscape with green hills, a lake and blue sky, seen straight from the front, no signature, no writing
+7. > A blank sheet of thick handmade paper held against bright light by a wooden clip so that a faint watermark of a tree becomes visible inside the paper, no letters, no digits
+8. > A tiny round black dot of film held by fine steel tweezers in front of a plain light background, macro photograph, no writing
+9. > An antique wooden desk drawer pulled open with a small secret compartment under a lifted false bottom, empty, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `steganografie` | a desk with a printed landscape photo of a beach made of clearly visible square pixels, a magnifying glass lying on one corner of it, next to it a sealed envelope, soft daylight, no people, no digits, no writing | offen |
+
+## Runde 73 · Informatik: Bilder für `rechenmaschinen` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–72 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r73-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Perlen, Stäbchen, Walzen, Relais-Schaltung und Zeitleiste zeichnet und rechnet die Simulation selbst; die Fotos zeigen die echten Gegenstände. Vier Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein, weil sie meist falsch gezeichnet werden. Steckbrief: `docs/informatik/steckbriefe/rechenmaschinen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `soroban.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 2 | `staebchen.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 3 | `rechenuhr.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 4 | `pascaline.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 5 | `staffelwalze.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 6 | `arithmometer.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 7 | `lochkarte.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 8 | `roehre.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 9 | `transistor.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 10 | `kurbelmaschine.webp` | 384 × 384 | transparent | rechenmaschinen | hoch | offen |
+| 11 | `rechenschieber.webp` | 384 × 384 | transparent | rechenmaschinen | mittel | offen |
+| 12 | `taschenrechner.webp` | 384 × 384 | transparent | rechenmaschinen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Abakus; Üben | 200 × 176 / 287 × 165 | gezeichneter Abakus mit Steg | Zeigt die Bauart, die man in der Ansicht bedient. |
+| 2 | Rechenstäbchen; Zeitleiste; Üben | 300 × 170 / 287 × 165 | gezeichnete Stäbchen mit Diagonalen | Zeigt die echten Stäbchen neben der Rechnung. |
+| 3 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Scheiben | Meilenstein 1623. |
+| 4 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Rädern | Meilenstein 1642. |
+| 5 | Staffelwalze; Zeitleiste; Üben | 258 × 200 / 287 × 165 | gezeichnete Walze mit Zahnrad | Zeigt das Bauteil, das die Ansicht abgerollt darstellt. |
+| 6 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichneter Kasten mit Schiebern | Meilenstein 1820. |
+| 7 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnete Karte mit Löchern | Meilenstein 1890. |
+| 8 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnete Röhre | Meilenstein 1946. |
+| 9 | Zeitleiste; Üben | 190 × 170 / 310 × 150 | gezeichnetes Bauteil mit drei Beinen | Meilenstein 1947. |
+| 10 | Üben | 190 × 170 / 310 × 150 | gezeichnete Maschine mit Kurbel | Aufgaben zu Umdrehungen. |
+| 11 | Üben | 190 × 170 / 310 × 150 | gezeichneter Rechenschieber | Aufgaben zum Rechnen von Hand. |
+| 12 | Üben | 190 × 170 / 310 × 150 | gezeichneter Taschenrechner | Vergleich mit heute. |
+
+### Prompts
+
+1. > A Japanese soroban abacus lying flat, dark wooden frame, a horizontal bar, one bead above and four beads below on each of thirteen rods, seen straight from above, no writing
+2. > A small open wooden box with ten square rods made of bone lying side by side, thin engraved diagonal lines dividing small squares on their faces, the squares are empty, no digits, no writing
+3. > A replica of a seventeenth-century wooden calculating clock: an upright wooden cabinet with six vertical cylinders at the top, a row of six round dials in the middle and small windows below, blank, no digits, no writing
+4. > A replica of a seventeenth-century brass adding machine: a long flat brass box with a row of eight round spoked input wheels and small windows above them, blank, no digits, no writing
+5. > Close-up of a brass stepped drum: a horizontal cylinder with nine raised teeth of steadily increasing length along its surface, next to it a small gear wheel on a parallel square axle, no writing
+6. > A nineteenth-century brass calculating machine in a long wooden case with the lid open, a row of sliders in slots, a small hand crank on the right and round windows along the top plate, blank, no digits, no writing
+7. > A single cream-coloured punched card with one cut corner and many small rectangular holes, lying on a dark surface, no digits, no writing
+8. > A single glass vacuum tube standing upright, silver electrodes visible inside, warm orange glow of the filament, metal pins at the base, no writing
+9. > A single small transistor with a round metal can housing and three thin wire legs, close-up, no writing
+10. > A mid-twentieth-century mechanical desktop calculator made of dark painted metal with a row of small setting levers, a movable carriage and a hand crank on the right side, blank windows, no digits, no logos
+11. > A wooden slide rule with a movable centre slide and a transparent cursor, fine tick marks only, no digits, no letters
+12. > A plain grey pocket calculator from the nineteen-seventies with a dark blank display and rows of blank keys, no digits, no symbols, no logos
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `rechenmaschinen` | an old wooden desk with a wooden abacus in front, behind it a brass mechanical calculating machine with a hand crank and a few loose gear wheels, soft daylight from a window on the left, no people, no digits, no writing | offen |
+
+## Runde 72 · Informatik: Bilder für `digitaler-fussabdruck` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–71 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r72-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Balken, Treppenkurven und alle Zahlen zeichnet und rechnet die Simulation selbst; die Fotos zeigen die Geräte und die Stationen im Datennetz. Neun Fotos sind schon da und übernommen. Steckbrief: `docs/informatik/steckbriefe/digitaler-fussabdruck.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `desktop.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 2 | `tablet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 3 | `konsole.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 4 | `sprachassistent.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | offen |
+| 5 | `rechenzentrum.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 6 | `glasfaser.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 7 | `verteilerkasten.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 8 | `funkmast.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 9 | `armband.webp` | 384 × 384 | transparent | digitaler-fussabdruck | mittel | offen |
+| 10 | `platine.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 11 | `elektroschrott.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 12 | `reparatur.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+| 13 | `messgeraet.webp` | 384 × 384 | transparent | digitaler-fussabdruck | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter PC mit Monitor | Gerät zum Auswählen. |
+| 2 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnetes Tablet | Gerät zum Auswählen. |
+| 3 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnete Spielekonsole | Gerät zum Auswählen, viel Standby. |
+| 4 | Herstellung und Nutzung; Mein digitales Jahr | 284 × 170 / 310 × 60 | gezeichneter Lautsprecher mit Mikrofon | Gerät im eigenen Jahr. |
+| 5 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnete Serverschränke | Erste Station auf dem Weg der Daten. |
+| 6 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichnetes Kabel mit Lichtpunkten | Netz im Vergleich. |
+| 7 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter Kasten am Gehweg | Zeigt, wo die Leitung im Viertel ankommt. |
+| 8 | Eine Stunde Streaming; Mein digitales Jahr | 166 × 96 / 73 × 82 | gezeichneter Mast mit Antennen | Netz für 3G, 4G und 5G. |
+| 9 | Herstellung und Nutzung; Mein digitales Jahr | 284 × 170 / 310 × 60 | gezeichnetes Armband | Beispiel für ein Kleingerät. |
+| 10 | Üben | 270 × 206 / 287 × 165 | gezeichnete Platine mit Chip | Zeigt, was bei der Herstellung aufwendig ist. |
+| 11 | Üben | 270 × 206 / 287 × 165 | gezeichneter Haufen alter Geräte | Folge kurzer Nutzung. |
+| 12 | Üben | 270 × 206 / 287 × 165 | gezeichnetes offenes Handy mit Schraubendreher | Länger nutzen statt neu kaufen. |
+| 13 | Üben | 270 × 206 / 287 × 165 | gezeichnetes Messgerät für die Steckdose | Damit misst man die Leistung selbst. |
+
+### Prompts
+
+1. > A plain black desktop computer tower next to a flat monitor with a switched-off dark screen, no keyboard, no logos, no writing
+2. > A plain tablet computer lying slightly tilted, dark switched-off screen, thin frame, no logos
+3. > A generic dark grey video game console with one matching wireless controller in front, invented design, no logos, no letters or symbols on the buttons
+4. > A small round smart speaker covered with light grey fabric, flat top with a thin blue light ring, no logos
+5. > A long clean aisle in a data centre with tall black server racks on both sides, many small green and blue lights, raised floor, no people, no writing
+6. > Close-up of an opened fibre optic cable, several thin glass fibres fanning out with small bright light points at the tips, dark background
+7. > A closed light grey telecommunications street cabinet standing on a pavement next to a hedge, ventilation slots, no writing, no stickers, no logos
+8. > A mobile phone mast made of steel lattice with several long white panel antennas and round dishes at the top, blue sky
+9. > A simple black fitness tracker band with a small dark blank display, lying flat, no logos, no digits
+10. > A green circuit board from a smartphone with several black chips and tiny components, seen from above, no readable writing
+11. > A pile of old discarded electronic devices: keyboards, old mobile phones, cables and circuit boards, no logos, no readable writing
+12. > An opened smartphone with the battery visible lying on a grey repair mat, next to it a small screwdriver and a few tiny screws, no hands, no logos
+13. > A white plug-in electricity meter in a wall socket with a blank grey display, a black plug connected to it, no digits, no writing
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `digitaler-fussabdruck` | a tidy desk by a window with a laptop, a smartphone being charged and a small white Wi-Fi router, all screens dark, outside the window in the distance a wind turbine and a mobile phone mast, soft daylight from the left, no people, no writing, no digits | offen |
+
+## Runde 141 · Physik: Bilder für `drehimpuls` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r141-<lauf>`.
+
+Achsen, Pfeile, Kurven, Balken und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, die sich drehen. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/drehimpuls.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 3 und 4 (eindeutig erfundene Erwachsene, Regeln in `docs/BILDER.md`), sonst keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drehstuhl.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 2 | `hanteln.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 3 | `eiskunstlaeuferin.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 4 | `turmspringer.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 5 | `spielplatzkarussell.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 6 | `spielzeugkreisel.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 7 | `gyroskop.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 8 | `plattenspieler.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 9 | `schwungrad.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 10 | `felge-am-seil.webp` | 512 × 384 | transparent | drehimpuls | hoch | offen |
+| 11 | `papprolle.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 12 | `komet.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+| 13 | `drehmomentschluessel.webp` | 512 × 384 | transparent | drehimpuls | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Stuhl mit Fußkreuz |
+| 2 | Drehstuhl; Massen auf der Stange; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Kurzhantel |
+| 3 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete flächige Figur auf einem Bein |
+| 4 | Drehstuhl; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Hocke über Wasserlinie |
+| 5 | Karussell; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Scheibe mit Haltebügeln |
+| 6 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Kegel mit Stiel |
+| 7 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnete Ringe mit Schwungscheibe |
+| 8 | Zwei Scheiben; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Plattenteller mit Tonarm |
+| 9 | Vergleich; Zwei Scheiben; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnetes Speichenrad |
+| 10 | Radfelge; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichnetes Rad mit Achse am Faden |
+| 11 | Wettrollen; Körper; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Hohlzylinder von vorn |
+| 12 | Komet; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Kern mit Schweif |
+| 13 | Drehmoment; Üben | ca. 190 × 110 / ca. 140 × 60 | gezeichneter Griff mit Ratschenkopf |
+
+### Prompts
+
+1. > A simple swivel office stool chair with a round seat, a low backrest and a five-star base on casters, seen slightly from the side, no brand
+2. > A pair of identical compact black dumbbells with round weight discs lying side by side, no weight numbers, no printing
+3. > A fictional adult figure skater spinning on one skate with both arms stretched out, seen from the side, simple plain dark blue costume without any print, face not in detail, whole body visible with the skate blade, no ice surface, no background
+4. > A fictional adult high diver in mid-air in a tight tucked somersault position, seen from the side, plain dark swimwear without any print, face not visible in detail, no pool, no background
+5. > A small empty playground roundabout, a flat round platform with curved metal hand rails and a central post, seen from a raised angle, no people
+6. > A classic wooden spinning top with painted coloured rings, standing upright on its tip, seen from the side
+7. > A metal toy gyroscope with a heavy brass flywheel inside two thin steel rings, on a small stand, seen slightly from the side
+8. > A generic record player seen from above at a slight angle, a plain black vinyl record without a printed label on the platter, tonearm resting at the side, no brand
+9. > A heavy cast iron flywheel with six spokes and a thick rim, mounted on a short steel shaft on a simple stand, seen slightly from the side
+10. > A bicycle wheel with tyre and spokes held only by one rope tied to one end of its horizontal axle, the wheel standing vertically beside the rope, the rope hanging straight down from the top edge of the image, no hands, no people
+11. > A thick plain brown cardboard tube (hollow cylinder) lying on its side, the circular opening facing slightly towards the viewer
+12. > A comet with a small irregular icy nucleus, a bright coma and a long soft bluish tail pointing to the lower left, no stars, no background
+13. > A torque wrench with a ratchet head and a black rubber grip lying horizontally, no scale numbers, no brand, seen from above
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `drehimpuls` | a person-free swivel chair seen from above with two dumbbells held out on thin arms to the left and right, and two curved arrows around it showing the rotation | offen |
+
 ## Runde 139 · Physik: Bilder für `kleine-schritte` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r139-<lauf>`.

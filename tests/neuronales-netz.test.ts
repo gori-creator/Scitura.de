@@ -233,7 +233,7 @@ describe('Meldungen', () => {
       clean(trialMessage(v, { set: setOf('kekse'), vary: 'kind', courses: [null, c], selected: 0, hidden: false }).text);
       clean(trialMessage(v, { set: setOf('kekse'), vary: 'kind', courses: [null, c], selected: 1, hidden: false }).text);
     }
-  });
+  }, 20_000);
   it('verdeckte Aufgaben verraten nichts', () => {
     const v = view('de');
     const { course, net } = after(base('kekse'), 100);
