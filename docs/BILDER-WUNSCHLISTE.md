@@ -70,6 +70,258 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 |---|---|---|---|
 | 14 | `digitaler-fussabdruck` | a tidy desk by a window with a laptop, a smartphone being charged and a small white Wi-Fi router, all screens dark, outside the window in the distance a wind turbine and a mobile phone mast, soft daylight from the left, no people, no writing, no digits | offen |
 
+## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
+
+Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/potentialtopf.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gitarre.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 2 | `springseil.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 3 | `kugel-in-schachtel.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 4 | `murmel-in-schale.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 5 | `spektrometer.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 6 | `knicklicht.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 7 | `textmarker.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 8 | `kuevetten.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 9 | `quantenpunkte.webp` | 512 × 384 | transparent | potentialtopf | hoch | offen |
+| 10 | `uv-lampe.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+| 11 | `rastertunnelmikroskop.webp` | 512 × 384 | transparent | potentialtopf | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Stehende Welle, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Gitarre |
+| 2 | Stehende Welle, Wo ist das Teilchen?, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Seil mit zwei Griffen |
+| 3 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Kugel in offener Schachtel |
+| 4 | Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Murmel in Schale |
+| 5 | Übergänge und Licht, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messkasten mit Farbstreifen |
+| 6 | Übergänge und Licht | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Leuchtstäbe |
+| 7 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: drei Leuchtstifte |
+| 8 | Farbstoffe und Quantenpunkte | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Küvetten |
+| 9 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: vier Fläschchen |
+| 10 | Farbstoffe und Quantenpunkte, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Lampe mit Strahlen |
+| 11 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | ca. 190 × 120 / ca. 150 × 90 | gezeichnet: Messspitze über Atomreihe |
+
+### Prompts
+
+1. > An acoustic guitar standing slightly angled, six strings clearly visible, plain wood body
+2. > A skipping rope with two wooden handles held taut horizontally, forming one gentle single arc, no people
+3. > A single small blue ball lying inside an open square cardboard box, seen from above at an angle
+4. > A glass marble resting at the bottom of a smooth round white ceramic bowl, seen from the side at a slight angle
+5. > A small generic benchtop spectrometer with a sample slot and an open lid, no screen text, no company name
+6. > Three glowing chemical light sticks in blue, green and orange lying crosswise
+7. > Three fluorescent highlighter pens in yellow, green and pink with their caps off, lying side by side
+8. > Four square laboratory cuvettes in a small rack filled with clear solutions in blue, green, orange and magenta
+9. > Five small glass vials in a row filled with liquids glowing blue, green, yellow, orange and red under ultraviolet light
+10. > A handheld ultraviolet laboratory lamp with a violet glowing tube, no company name
+11. > A compact scanning tunneling microscope head on a vibration damping stage, a fine metal tip above a small sample, no company name
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/potentialtopf.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 12 | `potentialtopf` | a square well with two tall walls holding three horizontal energy levels, each with a standing wave of one, two and three half waves | offen |
+
+## Runde 137 · Physik: Bilder für `wechselstrom` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r137-<lauf>`.
+
+Zeiger, Kurven, Schaltungen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/wechselstrom.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `fahrraddynamo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 2 | `kurbelgenerator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 3 | `umspannwerk.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 4 | `netztrafo.webp` | 512 × 384 | transparent | wechselstrom | hoch | offen |
+| 5 | `trafostation.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 6 | `induktionsherd.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 7 | `stromzaehler.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 8 | `energiemessgeraet.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 9 | `motorkondensator.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 10 | `frequenzweiche.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 11 | `wasserturbine.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+| 12 | `stromzange.webp` | 512 × 384 | transparent | wechselstrom | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Spannung erzeugen; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Dynamo am Rad |
+| 2 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Gehäuse mit Kurbel |
+| 3 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | zwei gezeichnete Trafoblöcke mit Isolatoren |
+| 4 | Trafo; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Eisenkern mit zwei Wicklungen |
+| 5 | Trafo; Leitung; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Häuschen mit zwei Türen |
+| 6 | Spule | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Kochfeld mit zwei Zonen |
+| 7 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zähler |
+| 8 | Effektivwert; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Steckermessgerät |
+| 9 | Kondensator; Leistung | ca. 190 × 120 / ca. 150 × 55 | gezeichneter Zylinder mit zwei Anschlüssen |
+| 10 | R, C, L; Zeigerdiagramm; Üben | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Platine |
+| 11 | Spannung erzeugen | ca. 190 × 120 / ca. 150 × 55 | gezeichnetes Schaufelrad |
+| 12 | Elektronen | ca. 190 × 120 / ca. 150 × 55 | gezeichnete Stromzange |
+
+### Prompts
+
+1. > A classic bottle bicycle dynamo mounted on a bicycle fork, its small roller touching the side of the tyre, seen at a slight angle
+2. > A hand-crank generator for school physics with a crank handle, a gear housing and two connected banana leads ending in a small lamp
+3. > An electrical substation with two large grey power transformers with cooling fins and tall ceramic insulators, seen at a slight angle
+4. > A small mains transformer with a laminated iron core and two copper coil windings on a plain mounting bracket
+5. > A small compact neighbourhood transformer substation building with two metal doors and a ventilation grille, no signs
+6. > A black glass induction cooktop with two round cooking zones marked by thin circles, seen at a slight angle from above
+7. > A modern electronic household electricity meter with a small blank display and a sealed grey casing
+8. > A plug-in energy meter socket adapter with a blank grey display and two buttons
+9. > A cylindrical grey metal motor run capacitor with two copper spade terminals on top
+10. > A loudspeaker crossover circuit board with a large copper coil, a blue capacitor and a resistor on a green board
+11. > A stainless steel Francis water turbine runner with curved blades, standing on a plain base
+12. > A digital clamp meter with a blank display, its jaws closed around a single insulated cable
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/wechselstrom.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `wechselstrom` | a simple wire loop rotating between two magnet poles, connected to a glowing lamp, with a smooth sine-shaped curve of light blue rising beside it | offen |
+
+## Runde 136 · Physik: Bilder für `waermekraftmaschine` · offen (23.12.2026)
+
+**Auftrag:** wie Runde 134, Zweig `bilder/r136-<lauf>`.
+
+Energieflüsse, Kreisläufe, Kolben, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Maschinen und Geräte dazu. 20 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/waermekraftmaschine.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dampfmaschine.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 2 | `stirlingmotor.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 3 | `motorblock.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 4 | `waermepumpe-aussen.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 5 | `heizkessel-gas.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 6 | `fussbodenheizung.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 7 | `heizkoerper.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 8 | `fernwaermerohre.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 9 | `kraftwerk-am-fluss.webp` | 512 × 384 | transparent | waermekraftmaschine | hoch | offen |
+| 10 | `zuendkerze.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 11 | `kuehlschrank-kompressor.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 12 | `kuehlschrank-rueckseite.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+| 13 | `klimageraet.webp` | 512 × 384 | transparent | waermekraftmaschine | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Energiefluss (Dampfmaschine); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Kessel mit Schwungrad |
+| 2 | Stirling-Prozess; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Modellmotor mit zwei Zylindern |
+| 3 | Viertaktmotor; Energiefluss (Automotor); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Vierzylinderblock |
+| 4 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gehäuse mit Ventilator |
+| 5 | Heizen im Vergleich (Gaskessel) | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Wandkessel mit Flamme |
+| 6 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Boden mit Wärmelinien |
+| 7 | Wärmepumpe; Heizen im Vergleich; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter Rippenheizkörper |
+| 8 | Energiefluss (Heizkraftwerk); Üben | ca. 160 × 160 / ca. 110 × 80 | zwei gezeichnete Rohre |
+| 9 | Energiefluss (Kraftwerk am Fluss); Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Werk an einer Wasserlinie |
+| 10 | Viertaktmotor; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnete Zündkerze |
+| 11 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichneter runder Verdichter mit zwei Rohren |
+| 12 | Kühlschrank; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Gitter |
+| 13 | Wärmepumpe; Üben | ca. 160 × 160 / ca. 110 × 80 | gezeichnetes Wandgerät mit Luftströmung |
+
+### Prompts
+
+1. > A small historic stationary steam engine with a horizontal boiler, one cylinder, a connecting rod and a large spoked flywheel, on a plain wooden base, no plaque
+2. > A small tabletop model Stirling engine with a glass displacer cylinder, a brass flywheel and a small flame burner underneath, no brand plate
+3. > A four-cylinder car engine block with a cut-away showing one piston in its cylinder, clean grey metal, no logo
+4. > A generic air-source heat pump outdoor unit with one large round fan behind a grille, standing on small feet, no brand
+5. > A generic white wall-mounted gas condensing boiler with pipes at the bottom, closed front panel, no logo, no display text
+6. > A cut-away floor section showing underfloor heating pipes laid in loops in screed under wooden flooring, seen at a slight angle
+7. > A white panel radiator with a thermostatic valve without any digits, seen slightly from the side
+8. > Two thick insulated district heating pipes running side by side on supports, one with a red ring and one with a blue ring, no lettering
+9. > A generic power station building with one chimney and a cooling water intake next to a calm river, small isolated scene on a narrow strip of bank and water, no signs
+10. > A single new spark plug standing upright, ceramic insulator and metal thread, no printing
+11. > A black dome-shaped refrigerator compressor with short copper pipe stubs on a small mounting plate, no label
+12. > The back of a household refrigerator showing the black condenser grille with its thin pipes and the compressor at the bottom, no stickers
+13. > A generic white split air conditioner indoor unit with an open air flap, no logo, no display digits
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraftmaschine.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `waermekraftmaschine` | a single engine cylinder with a piston and crankshaft, a warm raspberry block above it and a cool blue block below, one green arrow leaving to the side | offen |
+
+## Runde 135 · Physik: Bilder für `treibhauseffekt` · offen (23.12.2026)
+
+**Auftrag:** wie die Physik-Runden davor, Zweig `bilder/r135-<lauf>`.
+
+Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/treibhauseffekt/<datei>`, Größe wie in der Tabelle. **An jeden Prompt anhängen:** bei „transparent“ „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“; bei „deckend“ „photorealistic, natural light, full-bleed landscape, main motif in the centre, no people, no text, no numbers, no logos“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gewaechshaus.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 2 | `venus.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 3 | `mars.webp` | 768 × 768 | transparent | treibhauseffekt | hoch | offen |
+| 4 | `wueste.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 5 | `gletscher.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 6 | `schneefeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 7 | `kuh.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 8 | `reisfeld.webp` | 1024 × 768 | deckend | treibhauseffekt | mittel | offen |
+| 9 | `messstation.webp` | 1024 × 768 | deckend | treibhauseffekt | hoch | offen |
+| 10 | `wetterballon.webp` | 576 × 768 | transparent | treibhauseffekt | mittel | offen |
+| 11 | `satellit.webp` | 768 × 576 | transparent | treibhauseffekt | mittel | offen |
+| 12 | `sprudelflasche.webp` | 512 × 768 | transparent | treibhauseffekt | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Gewächshaus, Üben | gezeichnetes Glashaus |
+| 2 | Planeten, Üben | Kugel mit Streifen |
+| 3 | Planeten, Üben | Kugel mit Streifen |
+| 4 | Strahlungsbilanz (Albedo), Üben | Sand mit Sonne |
+| 5 | Rückkopplungen, Üben | Berge mit Eiszunge |
+| 6 | Strahlungsbilanz (Albedo), Üben | verschneite Berge |
+| 7 | Gase (Methan), Üben | gezeichnete Kuh |
+| 8 | Gase (Methan), Üben | Feld mit Halmen |
+| 9 | CO₂, Üben | Haus mit Messmast vor Bergen |
+| 10 | Rückkopplungen, Üben | Ballon mit Messkästchen |
+| 11 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
+| 12 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+### Prompts
+
+1. > A small glass greenhouse with a sloped glass roof and one open roof window, rows of green plants inside, standing on a lawn in soft sunlight, seen from the front at a slight angle
+2. > The planet Venus as a full globe covered in pale yellow-cream cloud bands, seen from space
+3. > The planet Mars as a full globe with reddish-brown surface features and a small white polar cap, seen from space
+4. > A wide sandy desert with gentle dunes under a clear blue sky at midday
+5. > A mountain glacier with a blue-white ice tongue flowing down between grey rocky slopes under a partly cloudy sky
+6. > A bright field of fresh untouched snow with snowy mountains behind it in full sunlight
+7. > A brown and white cow standing, full body seen from the side
+8. > Flooded rice paddies with rows of young green rice plants, seen at a slight angle, hills in the background
+9. > A small remote atmospheric measurement station with a slender mast and air inlet tubes on a barren volcanic mountain slope, clear sky
+10. > A large white weather balloon with a small instrument box hanging on a thin line below it
+11. > A generic Earth observation satellite with two blue solar panel wings and a few instruments, no flags
+12. > A clear glass bottle of sparkling water with many rising bubbles, without any label
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/treibhauseffekt.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `treibhauseffekt` | a globe of the Earth with a thin pale atmosphere layer around it, a small sun in the upper left sending one straight arrow to the ground, and wavy arrows leaving the ground, one of them turned back down at the atmosphere layer | offen |
+
 ## Runde 71 · Informatik: Bilder für `3d-modellierung` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–70 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r71-<lauf>`.
@@ -444,6 +696,69 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 | Nr. | id | `<MOTIV>` | Stand |
 |---|---|---|---|
 | 12 | `tabellenkalkulation` | a school desk with an open laptop showing an empty dark screen, next to it a squared sheet of paper with an empty hand-ruled table, a pencil, a few coins and an apple, soft light from the left, no people, no writing, no digits | offen |
+
+## Runde 140 · Physik: Bilder für `strahlenschutz` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r140-<lauf>`.
+
+Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Materialien und Orte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/strahlenschutz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `dosimeter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 2 | `radonmessgeraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 3 | `betonstein.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 4 | `plexiglasscheibe.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 5 | `bleibehaelter.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 6 | `ct-geraet.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 7 | `zahnroentgen.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 8 | `fenster-gekippt.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 9 | `granit.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 10 | `pilze.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+| 11 | `strahlenwarnzeichen.webp` | 512 × 384 | transparent | strahlenschutz | hoch | offen |
+| 12 | `schutzhandschuhe.webp` | 512 × 384 | transparent | strahlenschutz | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Dosisgrößen, Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dosimeter |
+| 2 | Dosisgrößen, Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Kasten mit Schlitzen |
+| 3 | Abschirmung Gamma, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Block |
+| 4 | Abschirmung Beta | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Platte |
+| 5 | Regeln, Abstand, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Behälter |
+| 6 | Alltag (mit CT), Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Ring mit Liege |
+| 7 | Alltag, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Zähne auf Leuchtfläche |
+| 8 | Alltag (Radon) | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes gekipptes Fenster |
+| 9 | Alltag (Boden und Gestein) | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Stein |
+| 10 | Alltag (Nahrung) | ca. 200 × 140 / ca. 110 × 90 | gezeichnete Pilze |
+| 11 | Wirkung, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichnetes Dreieck mit Symbol |
+| 12 | Regeln, Abschirmung Alpha, Üben | ca. 200 × 140 / ca. 110 × 90 | gezeichneter Handschuh |
+
+### Prompts
+
+1. > A small generic electronic personal dosimeter with a blank dark display and a clip, no brand
+2. > A small generic radon measuring device, a flat grey box with air slits and a blank display, no brand
+3. > A rough grey concrete block with visible small stones, seen at a slight angle
+4. > A thick clear acrylic glass plate standing upright in two small holders, edges slightly greenish-blue, seen at a slight angle
+5. > A small closed grey lead storage container with a thick lid, plain without any labels
+6. > A generic white computed tomography scanner with a patient table, empty, no brand
+7. > A generic dental X-ray image of a few teeth on a light box, no writing, no names
+8. > A white wooden window tilted open for ventilation, seen from inside, plain wall around cut away
+9. > A rough granite rock with pink, grey and black crystals
+10. > Two porcini mushrooms with brown caps and thick stems, freshly picked
+11. > A yellow triangular metal warning sign with the black radiation trefoil symbol, no text, seen from the front
+12. > A pair of blue disposable laboratory protective gloves lying flat
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/strahlenschutz.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `strahlenschutz` | a generic radiation counter with a probe on a light wooden table, next to it a small closed lead container, a thick lead brick and a sheet of paper, no people, no writing | offen |
 
 ## Runde 134 · Informatik: Bilder für `quantenbit` · offen (23.12.2026)
 

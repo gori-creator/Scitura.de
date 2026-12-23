@@ -1075,7 +1075,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
               code: '5.1',
               title: L('Übertragung thermischer Energie', 'Transfer of thermal energy'),
               summary: L('Wärmeleitung, Wärmeströmung und Wärmestrahlung untersuchen.', 'Investigating conduction, convection and radiation.'),
-              simulations: ['waermetransport'],
+              simulations: ['waermetransport', 'treibhauseffekt'],
             },
             {
               code: '5.2',
@@ -1234,7 +1234,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
-              simulations: ['radioaktiver-zerfall'],
+              simulations: ['radioaktiver-zerfall', 'strahlenschutz'],
             },
             {
               code: '9.3',
@@ -1394,7 +1394,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
               code: '5.1',
               title: L('Übertragung thermischer Energie', 'Transfer of thermal energy'),
               summary: L('Wärmeleitung, Wärmeströmung und Wärmestrahlung untersuchen.', 'Investigating conduction, convection and radiation.'),
-              simulations: ['waermetransport'],
+              simulations: ['waermetransport', 'treibhauseffekt'],
             },
             {
               code: '5.2',
@@ -1553,6 +1553,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Alpha-, Beta- und Gammastrahlung, Gefährdungen und Schutzmaßnahmen.',
                 'Alpha, beta and gamma radiation, hazards and protective measures.',
               ),
+              simulations: ['strahlenschutz'],
             },
             {
               code: '9.3',
@@ -1779,11 +1780,13 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
               code: 'E.6.2',
               title: L('Reversible und irreversible Vorgänge', 'Reversible and irreversible processes'),
               summary: L('Umkehrbare und nicht umkehrbare Prozesse unterscheiden.', 'Distinguishing reversible and irreversible processes.'),
+              simulations: ['waermekraftmaschine'],
             },
             {
               code: 'E.6.3',
               title: L('Erster und zweiter Hauptsatz der Thermodynamik', 'First and second law of thermodynamics'),
               summary: L('Energieerhaltung und Richtung von Wärmeprozessen.', 'Conservation of energy and the direction of heat processes.'),
+              simulations: ['waermekraftmaschine'],
             },
             {
               code: 'E.6.4',
@@ -1792,6 +1795,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Entropie als Maß für die Richtung natürlicher Abläufe; Grenzen des Wirkungsgrads.',
                 'Entropy as a measure of the direction of natural processes; limits of efficiency.',
               ),
+              simulations: ['waermekraftmaschine'],
             },
           ],
         },
@@ -2089,7 +2093,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
               code: 'Q2.2.4',
               title: L('Beispiel für eine technische Anwendung der Induktion', 'Example of a technical application of induction'),
               summary: L('Z. B. Generator oder Transformator erklären.', 'Explaining e.g. a generator or transformer.'),
-              simulations: ['induktion'],
+              simulations: ['induktion', 'wechselstrom'],
             },
             {
               code: 'Q2.2.5',
@@ -2387,6 +2391,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Orbitale als Aufenthaltswahrscheinlichkeit; Elektron als stehende Welle im Potenzialtopf.',
                 'Orbitals as probability of presence; electron as standing wave in a potential well.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.2',
@@ -2421,6 +2426,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Energiewerte und Wellenfunktionen im unendlich tiefen Potenzialtopf.',
                 'Energy values and wave functions in the infinitely deep potential well.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.5',
@@ -2432,6 +2438,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Betragsquadrat als Wahrscheinlichkeitsmaß; Delayed-choice-Experiment.',
                 'Squared magnitude as probability measure; delayed-choice experiment.',
               ),
+              simulations: ['potentialtopf'],
             },
             {
               code: 'Q4.1.6',
@@ -2520,6 +2527,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Getrennte Töpfe für Protonen und Neutronen; Alpha-Zerfall durch Tunneln.',
                 'Separate wells for protons and neutrons; alpha decay by tunnelling.',
               ),
+              simulations: ['potentialtopf'],
             },
           ],
         },

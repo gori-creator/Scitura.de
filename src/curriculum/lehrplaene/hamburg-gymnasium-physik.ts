@@ -74,7 +74,7 @@ const T_3_1: CurriculumUnit = {
     'Aufbau des Atomkerns, Isotope und Kernkräfte, Strahlungsarten, Spontanzerfall, Aktivität und Halbwertszeit, Absorption, biologische Wirkung und Strahlenschutz, Nutzen und Gefahren.',
     'Structure of the nucleus, isotopes and nuclear forces, types of radiation, spontaneous decay, activity and half-life, absorption, biological effects and radiation protection, benefits and dangers.',
   ),
-  simulations: ['radioaktiver-zerfall', 'kernspaltung'],
+  simulations: ['radioaktiver-zerfall', 'kernspaltung', 'strahlenschutz'],
 };
 
 const T_3_2: CurriculumUnit = {
@@ -84,7 +84,7 @@ const T_3_2: CurriculumUnit = {
     'Temperatur als Maß für die Bewegungsenergie der Teilchen, Wärmetransport, elektromagnetisches Spektrum, Strahlungsgleichgewicht der Erde, Atmosphäre und Treibhauseffekt.',
     'Temperature as a measure of the kinetic energy of particles, heat transfer, the electromagnetic spectrum, the Earth’s radiation balance, the atmosphere and the greenhouse effect.',
   ),
-  simulations: ["teilchenmodell", "waermeausdehnung", "waermetransport", "em-spektrum"],
+  simulations: ["teilchenmodell", "waermeausdehnung", "waermetransport", "em-spektrum", 'treibhauseffekt'],
 };
 
 const T_2_2: CurriculumUnit = {
@@ -155,7 +155,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Magnetischer Fluss und Induktionsgesetz, Lenzsche Regel, technische Anwendungen; eA: differenzielle Form, Induktivität und Selbstinduktion.',
       'Magnetic flux and the law of induction, Lenz’s law, technical applications; eA: differential form, inductance and self-induction.',
     ),
-    simulations: ['induktion'],
+    simulations: ['induktion', 'wechselstrom'],
   },
   {
     code: '2.1',
@@ -200,7 +200,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Energiestufenmodell, Emission und Absorption von Photonen, Linienspektren, Röntgenspektrum, Orbitale und Nachweiswahrscheinlichkeiten.',
       'The energy level model, emission and absorption of photons, line spectra, the X-ray spectrum, orbitals and detection probabilities.',
     ),
-    simulations: ['linienspektren'],
+    simulations: ['linienspektren', 'potentialtopf'],
   },
   {
     code: '4.1',
