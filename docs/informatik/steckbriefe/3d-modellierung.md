@@ -1,6 +1,6 @@
 # 3D-Modellierung aus Grundkörpern (3d-modellierung) – normal
 
-Klassenstufen: 7–10 · Länder: HH W4, W5; SN 10.W, LK12 (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: Koordinaten mit positiven und negativen Zahlen.
+Klassenstufen: 7–10 (Eintrag 7–12, weil ein Land das Thema in Klasse 12 nennt) · Länder: HH W4, W5; SN 10.W, LK12 (aus `docs/INFORMATIK-PLAN.md`) · Voraussetzung: Koordinaten mit positiven und negativen Zahlen.
 
 ## Lernziele
 

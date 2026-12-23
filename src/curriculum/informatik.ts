@@ -1612,7 +1612,7 @@ export const informatik: Subject = {
               'Baue Modelle aus Quader, Zylinder und Kugel: hinzufügen, abziehen, schneiden. Sieh dir das Netz aus Dreiecken an und zerlege das Modell in Schichten für den 3D-Druck. Mit Aufgaben auf zwei Niveaus.',
               'Build models from box, cylinder and sphere: add, subtract, intersect. Look at the mesh of triangles and cut the model into layers for 3D printing. With tasks on two levels.',
             ),
-            grades: [7, 10],
+            grades: [7, 12],
             keywords: L(
               ['3D-Modell', '3D-Druck', 'CAD', 'Grundkörper', 'Quader', 'Zylinder', 'Kugel', 'Vereinigung', 'Differenz', 'Schnitt', 'Dreiecksnetz', 'STL', 'Schichten', 'Stützen', 'Koordinaten', 'Volumen'],
               ['3D model', '3D printing', 'CAD', 'basic solids', 'box', 'cylinder', 'sphere', 'union', 'difference', 'intersection', 'triangle mesh', 'STL', 'layers', 'supports', 'coordinates', 'volume'],
