@@ -51,6 +51,12 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/synchronisa
 |---|---|---|---|
 | 9 | `synchronisation` | two generic cars waiting face to face at a very narrow bridge, a red traffic light beside them | offen |
 
+## Runde 128 · Informatik: Bilder für `scheduling` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r128-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Zeitstrahlen, Zustände und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Alltagsbezüge zum Anstehen und Abwechseln. Elf weitere Fotos sind schon da und aus anderen Simulationen übernommen. Steckbrief: `docs/informatik/steckbriefe/scheduling.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
 ## Runde 127 · Informatik: Bilder für `spielbaum` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r127-<lauf>`.
