@@ -98,7 +98,7 @@ export const badenWuerttembergGymnasiumInformatik: StateCurriculum = {
           code: "9.1",
           title: L("IMP Informatik: Daten und Codierung", "IMP computer science: data and coding"),
           summary: L("Digitalisierung analoger Signale (Abtastrate, Samplingtiefe, Datenmenge), verlustfreie und verlustbehaftete Kompression, Lauflängencodierung von Hand, kürzeste Wege und Dijkstra-Algorithmus, Brute Force als ungeeignet.", "Digitising analogue signals (sampling rate, sampling depth, data quantity), lossless and lossy compression, run-length encoding by hand, shortest paths and Dijkstra algorithm, brute force as unsuitable."),
-          simulations: ["dijkstra", "handlungsreisender", "lauflaengencodierung", "huffman"],
+          simulations: ["dijkstra", "handlungsreisender", "lauflaengencodierung", "huffman", "abtasten"],
         },
         {
           code: "9.2",

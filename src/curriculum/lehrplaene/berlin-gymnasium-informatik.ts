@@ -76,7 +76,7 @@ export const berlinGymnasiumInformatik: StateCurriculum = {
           code: "3.10",
           title: L("Digitale Bilder und Visualisierung (Wahlthemenfeld)", "Digital images and visualisation (elective topic field)"),
           summary: L("Digitalisierung von Bildern, Raster- und Vektorgrafik, Farbmodelle, Bildbearbeitung und -manipulation, softwaregenerierte Grafiken (z. B. Turtle-Grafik, rekursive Algorithmen).", "Digitising images, raster and vector graphics, colour models, image editing and manipulation, software-generated graphics (e.g. turtle graphics, recursive algorithms)."),
-          simulations: ["pixelgrafik", "rekursion"],
+          simulations: ["pixelgrafik", "rekursion", "vektorgrafik"],
         },
       ],
     },

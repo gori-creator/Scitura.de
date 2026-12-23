@@ -5683,6 +5683,27 @@ Steckbrief: `docs/informatik/steckbriefe/huffman.md`. Ablage `src/assets/sims/hu
 | `baum` | `src/assets/sims/huffman/baum.webp` | 384 × 384 | Vergleich; Üben | gezeichneter Baum |
 | `schreib` | `src/assets/sims/huffman/schreibmaschine.webp` | 384 × 384 | Üben | gezeichnete Schreibmaschine |
 
+### Vektor- und Rastergrafik (vektorgrafik)
+
+Steckbrief: `docs/informatik/steckbriefe/vektorgrafik.md`. Ablage `src/assets/sims/vektorgrafik/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 62 Nr. 1–6); Titelbild Runde 62 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 62.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `lupe` | `src/assets/sims/vektorgrafik/lupe.webp` (aus `aussagenlogik/lupe.webp`) | 384 × 384 | Vergrößern; Üben | gezeichnetes Motiv |
+| `mosaik` | `src/assets/sims/vektorgrafik/mosaik.webp` (aus `pixelgrafik/mosaik.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `stich` | `src/assets/sims/vektorgrafik/kreuzstich.webp` (aus `pixelgrafik/kreuzstich.webp`) | 384 × 384 | Rasterisierung; Üben | gezeichnetes Motiv |
+| `perlen` | `src/assets/sims/vektorgrafik/buegelperlen.webp` (aus `pixelgrafik/buegelperlen.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `papagei` | `src/assets/sims/vektorgrafik/papagei.webp` (aus `pixelgrafik/papagei.webp`) | 384 × 384 | Speicherbedarf (Motiv Foto); Üben | gezeichnetes Motiv |
+| `kamera` | `src/assets/sims/vektorgrafik/kamera.webp` (aus `datenmengen/kamera.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/vektorgrafik/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `dreieck` | `src/assets/sims/vektorgrafik/geodreieck.webp` (aus `thales/geodreieck.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `faecher` | `src/assets/sims/vektorgrafik/farbfaecher.webp` (aus `binaerzahlen/farbfaecher.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `formen` | `src/assets/sims/vektorgrafik/papierformen.webp` | 384 × 384 | Objekte und Attribute; Üben | gezeichnete Papierformen |
+| `schild` | `src/assets/sims/vektorgrafik/verkehrsschild.webp` | 384 × 384 | Speicherbedarf (Motiv Schild); Üben | gezeichnetes Dreiecksschild |
+| `karte` | `src/assets/sims/vektorgrafik/landkarte.webp` | 384 × 384 | Speicherbedarf (Motiv Stadtplan); Üben | gezeichnete Faltkarte |
+| `plakat` | `src/assets/sims/vektorgrafik/plakatwand.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichnete Plakatwand |
+| `plotter` | `src/assets/sims/vektorgrafik/schneideplotter.webp` | 384 × 384 | Speicherbedarf; Üben | gezeichneter Schneideplotter |
+| `zirkel` | `src/assets/sims/vektorgrafik/zirkel.webp` | 384 × 384 | Üben | gezeichneter Zirkel |
 ### Datenspuren und Datenschutz (datenspuren)
 
 Steckbrief: `docs/informatik/steckbriefe/datenspuren.md`. Ablage `src/assets/sims/datenspuren/`. 12 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 122 Nr. 1–7); Titelbild Runde 122 Nr. 8, bis dahin `thumb.svg`. Tabellen, Zahlen, Namen und Kennnummern sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 122.
@@ -5730,6 +5751,28 @@ Steckbrief: `docs/informatik/steckbriefe/naechste-nachbarn.md`. Ablage `src/asse
 | `kartons` | `src/assets/sims/naechste-nachbarn/umzugskartons.webp` | 512 × 384 | Irrtum 1, Üben | drei Kartons |
 | `kinokarte` | `src/assets/sims/naechste-nachbarn/kinokarte.webp` | 512 × 384 | Empfehlung, Üben | Kinokarte |
 | `popcorn` | `src/assets/sims/naechste-nachbarn/popcorn.webp` | 512 × 384 | Empfehlung, Üben | Popcorntüte |
+
+### Analog und digital (abtasten)
+
+Steckbrief: `docs/informatik/steckbriefe/abtasten.md`. Ablage `src/assets/sims/abtasten/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 6 noch nicht geliefert (Runde 63 Nr. 1–6); Titelbild Runde 63 Nr. 7, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 63.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `stimmgabel` | `src/assets/sims/abtasten/stimmgabel.webp` (aus `schall/stimmgabel.webp`) | 384 × 384 | Analog oder digital?; Abtasten; Üben | gezeichnetes Motiv |
+| `lautsprecher` | `src/assets/sims/abtasten/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 384 × 384 | Zu selten gemessen; Üben | gezeichnetes Motiv |
+| `oszilloskop` | `src/assets/sims/abtasten/oszilloskop.webp` (aus `schall/oszilloskop.webp`) | 384 × 384 | Abtasten; Üben | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/abtasten/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | 384 × 384 | Analog oder digital?; Abtasten; Üben | gezeichnetes Motiv |
+| `uhr` | `src/assets/sims/abtasten/uhr.webp` (aus `einheiten/uhr.webp`) | 384 × 384 | Analog oder digital?; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/abtasten/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | 384 × 384 | Abtasten; Üben | gezeichnetes Motiv |
+| `cd` | `src/assets/sims/abtasten/cd.webp` (aus `datenmengen/cd.webp`) | 384 × 384 | Analog oder digital?; Dateigröße; Üben | gezeichnetes Motiv |
+| `laptop` | `src/assets/sims/abtasten/laptop.webp` (aus `datenmengen/laptop.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `handy` | `src/assets/sims/abtasten/handy.webp` (aus `datenmengen/handy.webp`) | 384 × 384 | Analog oder digital? | gezeichnetes Motiv |
+| `mikrofon` | `src/assets/sims/abtasten/mikrofon.webp` | 384 × 384 | Analog oder digital?; Abtasten; Dateigröße; Üben | gezeichnetes Mikrofon |
+| `platte` | `src/assets/sims/abtasten/schallplatte.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichnete Schallplatte |
+| `treppe` | `src/assets/sims/abtasten/treppe.webp` | 384 × 384 | Analog oder digital?; Quantisieren; Üben | gezeichnete Treppe |
+| `digitalthermometer` | `src/assets/sims/abtasten/digitalthermometer.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichnetes Digitalthermometer |
+| `wecker` | `src/assets/sims/abtasten/digitalwecker.webp` | 384 × 384 | Analog oder digital?; Üben | gezeichneter Digitalwecker |
+| `kopfhoerer` | `src/assets/sims/abtasten/kopfhoerer.webp` | 384 × 384 | Zu selten gemessen; Üben | gezeichneter Kopfhörer |
 
 ## Vorschaubilder beim Teilen (og:image)
 
