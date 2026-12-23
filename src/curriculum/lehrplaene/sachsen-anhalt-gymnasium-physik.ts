@@ -364,7 +364,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Harmonischer Oszillator mit linearem Kraftgesetz, Faden- und Federpendel, gedämpfte Schwingungen, Eigenfrequenz, erzwungene Schwingungen und Resonanzkurve.',
           'The harmonic oscillator with a linear restoring force, simple pendulum and spring oscillator, damped oscillations, natural frequency, forced oscillations and the resonance curve.',
         ),
-        simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+        simulations: ['fadenpendel', 'federpendel', 'resonanz', 'doppelpendel'],
       },
       {
         code: 'eA-1.2',
@@ -382,7 +382,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Wie im grundlegenden Niveau, zusätzlich Interferometer, Röntgenstrahlung und Spektralanalyse.',
           'As at the basic level, plus interferometers, X-rays and spectral analysis.',
         ),
-        simulations: ['doppelspalt'],
+        simulations: ['doppelspalt', 'roentgen'],
       },
       {
         code: 'eA-1.4',
@@ -465,7 +465,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Wie im grundlegenden Niveau, zusätzlich Photonenimpuls, Elektronenbeugungsröhre, Compton-Effekt, Unbestimmtheitsrelation und Wellenfunktion.',
           'As at the basic level, plus photon momentum, the electron diffraction tube, the Compton effect, the uncertainty principle and the wave function.',
         ),
-        simulations: ['photoeffekt', 'elektronenbeugung', 'potentialtopf'],
+        simulations: ['photoeffekt', 'elektronenbeugung', 'potentialtopf', 'roentgen', 'mach-zehnder'],
       },
       {
         code: 'eA-3.3',
@@ -474,7 +474,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Potenzialtopf, Energiestufen und Orbitale des Wasserstoffatoms, Franck-Hertz-Versuch, Linien- und Röntgenspektren.',
           'The potential well, energy levels and orbitals of the hydrogen atom, the Franck–Hertz experiment, line spectra and X-ray spectra.',
         ),
-        simulations: ['linienspektren', 'potentialtopf'],
+        simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
       },
     ],
   },

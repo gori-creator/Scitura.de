@@ -709,7 +709,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Harmonische und gedämpfte Schwingungen mathematisch beschreiben, Periodendauer von Feder- und Fadenpendel und Schwingkreis, Vergleich mechanisch–elektromagnetisch und Resonanz.",
             "Describing harmonic and damped oscillations mathematically, periods of spring and simple pendulum and LC circuit, comparing mechanical and electromagnetic oscillations, and resonance.",
           ),
-          simulations: ["federpendel", "fadenpendel", "resonanz", "schwingkreis"],
+          simulations: ["federpendel", "fadenpendel", "resonanz", "schwingkreis", "doppelpendel"],
         },
         {
           code: "3.6.4",
@@ -745,7 +745,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "roentgen", "mach-zehnder"],
         },
         {
           code: "3.6.7",
@@ -1064,7 +1064,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "roentgen", "mach-zehnder"],
         },
         {
           code: "3.6.7",

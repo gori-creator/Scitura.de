@@ -219,7 +219,7 @@ const HP_12_UNITS: CurriculumUnit[] = [
     code: '3.1',
     title: L('Mechanische Schwingungen', 'Mechanical oscillations'),
     summary: L('Harmonische Schwingungen von Feder- und Fadenpendel, gedämpfte Schwingungen; LK: erzwungene Schwingung und Resonanz.', 'Harmonic oscillation of spring and simple pendulums, damped oscillation; LK: forced oscillation and resonance.'),
-    simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'doppelpendel'],
   },
   {
     code: '3.2',
@@ -256,7 +256,7 @@ const HP_13_UNITS: CurriculumUnit[] = [
       'Photoeffekt und Photonenmodell, Materiewellen, Wahrscheinlichkeitsverhalten von Quantenobjekten, Emission und Absorption, quantenmechanisches Atommodell; LK: Röntgenstrahlung, Unbestimmtheitsrelation, Potenzialtopf.',
       'The photoelectric effect and the photon model, matter waves, probabilistic behaviour of quantum objects, emission and absorption, the quantum model of the atom; LK: X-rays, the uncertainty relation, the potential well.',
     ),
-    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt', 'linienspektren', 'potentialtopf'],
+    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt', 'linienspektren', 'potentialtopf', 'roentgen', 'mach-zehnder'],
   },
 ];
 

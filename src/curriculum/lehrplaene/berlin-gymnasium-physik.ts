@@ -198,7 +198,7 @@ const Q12_UNITS: CurriculumUnit[] = [
       'Harmonische Schwingungen von Feder- und Fadenpendel, Dämpfung, erzwungene Schwingung und Resonanz, elektromagnetischer Schwingkreis.',
       'Harmonic oscillation of spring and simple pendulums, damping, forced oscillation and resonance, the electromagnetic oscillating circuit.',
     ),
-    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'schwingkreis'],
+    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'schwingkreis', 'doppelpendel'],
   },
 ];
 
@@ -220,7 +220,7 @@ const Q34_UNITS: CurriculumUnit[] = [
       'Fotoeffekt mit Einfluss von Intensität und Frequenz, Photonen, Elektronenbeugung, stochastische Vorhersagbarkeit am Doppelspalt und Grundaspekte der Quantenphysik.',
       'The photoelectric effect with the influence of intensity and frequency, photons, electron diffraction, stochastic predictability at the double slit and basic aspects of quantum physics.',
     ),
-    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt'],
+    simulations: ['photoeffekt', 'elektronenbeugung', 'doppelspalt', 'mach-zehnder'],
   },
   {
     code: '3.2.7',

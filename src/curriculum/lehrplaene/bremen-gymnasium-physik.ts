@@ -125,7 +125,7 @@ const QP_UNITS: CurriculumUnit[] = [
       'Feder- und Fadenpendel, erzwungene Schwingung, Dämpfung und Resonanz, Wellenausbreitung, Überlagerung und stehende Wellen; Erweiterung: Akustik und Doppler-Effekt.',
       'Spring and simple pendulums, forced oscillation, damping and resonance, wave propagation, superposition and standing waves; extension: acoustics and the Doppler effect.',
     ),
-    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'wellen-ausbreitung', 'doppler-effekt', 'interferenz', 'stehende-wellen', 'schall'],
+    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'wellen-ausbreitung', 'doppler-effekt', 'interferenz', 'stehende-wellen', 'schall', 'doppelpendel'],
   },
   {
     code: '4',
@@ -137,13 +137,13 @@ const QP_UNITS: CurriculumUnit[] = [
     code: '5',
     title: L('Wellenoptik', 'Wave optics'),
     summary: L('Licht als Welle, Huygenssches Prinzip und Beugung, Interferenz an Doppelspalt und Gitter, Polarisation; LK: Einzelspalt und Interferometer.', 'Light as a wave, Huygens’ principle and diffraction, interference at a double slit and a grating, polarisation; LK: single slit and interferometer.'),
-    simulations: ['interferenz', 'doppelspalt', 'polarisation'],
+    simulations: ['interferenz', 'doppelspalt', 'polarisation', 'mach-zehnder'],
   },
   {
     code: '6',
     title: L('Quantenobjekte', 'Quantum objects'),
     summary: L('Fotoeffekt, Photonen und Elektronen als Quantenobjekte, Elektronenbeugung, Doppelspalt mit Elektronen.', 'The photoelectric effect, photons and electrons as quantum objects, electron diffraction, the double slit with electrons.'),
-    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'potentialtopf'],
+    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'potentialtopf', 'mach-zehnder'],
   },
   {
     code: '7',
