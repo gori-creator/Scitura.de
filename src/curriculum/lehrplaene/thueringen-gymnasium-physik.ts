@@ -486,7 +486,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Harmonische Schwingung mit y(t), v(t) und a(t), Schwingungsdauer von Federschwinger und Fadenpendel, Energie, Dämpfung und Resonanz.',
                 'Harmonic oscillation with y(t), v(t) and a(t), period of a spring oscillator and a pendulum, energy, damping and resonance.',
               ),
-              simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+              simulations: ['fadenpendel', 'federpendel', 'resonanz', 'doppelpendel'],
             },
             {
               code: '2.2.2 (2)',

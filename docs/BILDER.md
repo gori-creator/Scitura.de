@@ -6548,3 +6548,43 @@ Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treib
 | `wetterballon` | `src/assets/sims/treibhauseffekt/wetterballon.webp` | 576 × 768 | Rückkopplungen, Üben | Ballon mit Messkästchen |
 | `satellit` | `src/assets/sims/treibhauseffekt/satellit.webp` | 768 × 576 | Rückkopplungen, Planeten, Üben | Satellit mit Sonnensegeln |
 | `sprudel` | `src/assets/sims/treibhauseffekt/sprudelflasche.webp` | 512 × 768 | Gase (CO₂), Üben | Flasche mit Blasen |
+
+## Doppelpendel und deterministisches Chaos (doppelpendel)
+
+Steckbrief: `docs/steckbriefe/doppelpendel.md`. Ablage `src/assets/sims/doppelpendel/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 143 Nr. 1–12); Titelbild Runde 143 Nr. 13, bis dahin `thumb.svg`. Pendel, Spuren, Diagramme, Karten und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 143.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `kugel` | `src/assets/sims/doppelpendel/pendelkugel.webp` (aus `fadenpendel/pendelkugel.webp`) | wie dort | Doppelpendel, Karte, Logistisch, Üben | goldene Kugel an Faden |
+| `stativ` | `src/assets/sims/doppelpendel/stativ.webp` (aus `fadenpendel/stativ.webp`) | wie dort | Doppelpendel | Stativ mit Querarm |
+| `gewicht` | `src/assets/sims/doppelpendel/gewicht.webp` (aus `federpendel/gewicht.webp`) | wie dort | Kleine Schwingungen, Karte, Üben | Gewichtsstück mit Haken |
+| `schaukel` | `src/assets/sims/doppelpendel/schaukel.webp` (aus `mittelsenkrechte/schaukel.webp`) | wie dort | Doppelpendel, Kleine Schwingungen, Energie, Üben | Schaukelgestell |
+| `wanduhr` | `src/assets/sims/doppelpendel/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Kleine Schwingungen, Üben | Uhr mit Zeigern |
+| `stoppuhr` | `src/assets/sims/doppelpendel/stoppuhr.webp` (aus `messunsicherheit/stoppuhr.webp`) | wie dort | Üben | Stoppuhr |
+| `himmel` | `src/assets/sims/doppelpendel/wolkenhimmel.webp` (aus `treibhauseffekt/wolkenhimmel.webp`) | wie dort | Vorhersage, Üben | zwei Wolken |
+| `windrad` | `src/assets/sims/doppelpendel/windrad.webp` (aus `treibhauseffekt/windrad.webp`) | wie dort | Vorhersage | Windrad |
+| `regen` | `src/assets/sims/doppelpendel/regenwolke.webp` (aus `sprachmodell/regenwolke.webp`) | wie dort | Vorhersage, Üben | Wolke mit Tropfen |
+| `thermo` | `src/assets/sims/doppelpendel/thermometer.webp` (aus `sprachmodell/thermometer.webp`) | wie dort | Vorhersage | Thermometer |
+| `laptop` | `src/assets/sims/doppelpendel/laptop.webp` (aus `computer-aufbau/laptop.webp`) | wie dort | Vorhersage, Logistisch, Üben | Klapprechner |
+| `server` | `src/assets/sims/doppelpendel/server.webp` (aus `mikrocontroller/server.webp`) | wie dort | Vorhersage, Üben | Schrank mit Einschüben |
+| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
+| `muenze` | `src/assets/sims/doppelpendel/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Empfindlichkeit, Üben | Münze |
+| `stahl` | `src/assets/sims/doppelpendel/stahlkugel.webp` (aus `kreisbewegung/stahlkugel.webp`) | wie dort | Empfindlichkeit | Stahlkugel |
+| `fahrrad` | `src/assets/sims/doppelpendel/fahrrad.webp` (aus `wechselstrom/fahrrad.webp`) | wie dort | Energie, Üben | Fahrrad |
+| `waage` | `src/assets/sims/doppelpendel/digitalwaage.webp` (aus `katalyse/digitalwaage.webp`) | wie dort | Energie, Üben | Waage |
+| `sanduhr` | `src/assets/sims/doppelpendel/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Energie, Üben | Sanduhr |
+| `rad` | `src/assets/sims/doppelpendel/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | wie dort | Energie, Üben | Rad mit Speichen |
+| `drehpendel` | `src/assets/sims/doppelpendel/drehpendel.webp` (aus `resonanz/rad.webp`) | wie dort | Kleine Schwingungen, Energie | Scheibe mit Spiralfeder |
+| `abakus` | `src/assets/sims/doppelpendel/abakus.webp` (aus `binaerzahlen/abakus.webp`) | wie dort | Karte, Logistisch, Üben | Rechenrahmen |
+| `doppel` | `src/assets/sims/doppelpendel/doppelpendel.webp` | 512 × 384 | Doppelpendel, Üben | Stativ mit zwei Gelenkstäben |
+| `metronom` | `src/assets/sims/doppelpendel/metronom.webp` | 384 × 512 | Doppelpendel, Kleine Schwingungen, Üben | Metronom |
+| `standuhr` | `src/assets/sims/doppelpendel/standuhr.webp` | 384 × 512 | Kleine Schwingungen, Üben | Standuhr mit Pendel |
+| `billard` | `src/assets/sims/doppelpendel/billardtisch.webp` | 512 × 384 | Empfindlichkeit, Karte, Üben | Tisch mit drei Kugeln |
+| `ballon` | `src/assets/sims/doppelpendel/wetterballon.webp` | 384 × 512 | Vorhersage, Üben | Ballon mit Messkästchen |
+| `station` | `src/assets/sims/doppelpendel/wetterstation.webp` | 512 × 512 | Vorhersage, Üben | Mast mit Schalenkreuz |
+| `rauch` | `src/assets/sims/doppelpendel/kerzenrauch.webp` | 384 × 512 | Empfindlichkeit, Üben | Kerze mit Rauchfahne |
+| `wirbel` | `src/assets/sims/doppelpendel/wasserwirbel.webp` | 512 × 384 | Empfindlichkeit, Karte, Üben | Spiralen im Wasser |
+| `lager` | `src/assets/sims/doppelpendel/kugellager.webp` | 512 × 384 | Doppelpendel, Energie, Üben | Ring mit Kugeln |
+| `winkel` | `src/assets/sims/doppelpendel/winkelmesser.webp` | 512 × 384 | Empfindlichkeit, Karte, Logistisch, Üben | Halbkreis mit Teilung |
+| `kaninchen` | `src/assets/sims/doppelpendel/kaninchen.webp` | 512 × 384 | Logistisch, Üben | gezeichnetes Kaninchen |
+| `leuchte` | `src/assets/sims/doppelpendel/gelenkleuchte.webp` | 512 × 512 | Doppelpendel, Üben | Tischleuchte mit Gelenken |

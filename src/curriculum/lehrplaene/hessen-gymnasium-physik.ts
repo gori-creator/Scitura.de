@@ -2031,7 +2031,7 @@ export const hessenGymnasiumPhysik: StateCurriculum = {
                 'Differenzialgleichung der ungedämpften Schwingung mit Lösungsansatz.',
                 'Differential equation of undamped oscillation with trial solution.',
               ),
-              simulations: ['federpendel'],
+              simulations: ['federpendel', 'doppelpendel'],
             },
             {
               code: 'Q2.1.5',

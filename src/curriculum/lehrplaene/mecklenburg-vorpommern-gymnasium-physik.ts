@@ -377,7 +377,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
                 'Federschwinger und elektromagnetischer Schwingkreis, Dämpfung und Resonanz bei erzwungenen Schwingungen; im Leistungskurs zusätzlich Fadenpendel und Thomsonsche Gleichung.',
                 'Spring oscillator and electromagnetic resonant circuit, damping and resonance in forced oscillations; simple pendulum and Thomson’s equation in the advanced course.',
               ),
-              simulations: ['federpendel', 'fadenpendel', 'schwingkreis', 'resonanz'],
+              simulations: ['federpendel', 'fadenpendel', 'schwingkreis', 'resonanz', 'doppelpendel'],
             },
             {
               code: '3.2',

@@ -1,5 +1,68 @@
 # Bilder-Wunschliste
 
+## Runde 143 · Physik: Bilder für `doppelpendel` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r143-<lauf>`.
+
+Pendel, Spuren, Karten, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/doppelpendel.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `doppelpendel.webp` | 512 × 384 | transparent | doppelpendel | hoch | offen |
+| 2 | `metronom.webp` | 384 × 512 | transparent | doppelpendel | hoch | offen |
+| 3 | `standuhr.webp` | 384 × 512 | transparent | doppelpendel | mittel | offen |
+| 4 | `billardtisch.webp` | 512 × 384 | transparent | doppelpendel | hoch | offen |
+| 5 | `wetterballon.webp` | 384 × 512 | transparent | doppelpendel | hoch | offen |
+| 6 | `wetterstation.webp` | 512 × 512 | transparent | doppelpendel | hoch | offen |
+| 7 | `kerzenrauch.webp` | 384 × 512 | transparent | doppelpendel | hoch | offen |
+| 8 | `wasserwirbel.webp` | 512 × 384 | transparent | doppelpendel | mittel | offen |
+| 9 | `kugellager.webp` | 512 × 384 | transparent | doppelpendel | mittel | offen |
+| 10 | `winkelmesser.webp` | 512 × 384 | transparent | doppelpendel | mittel | offen |
+| 11 | `kaninchen.webp` | 512 × 384 | transparent | doppelpendel | mittel | offen |
+| 12 | `gelenkleuchte.webp` | 512 × 512 | transparent | doppelpendel | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Doppelpendel, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Stativ mit zwei Gelenkstäben |
+| 2 | Doppelpendel, Kleine Schwingungen, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Metronom |
+| 3 | Kleine Schwingungen, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Standuhr mit Pendel |
+| 4 | Empfindlichkeit, Karte, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Tisch mit drei Kugeln |
+| 5 | Vorhersage, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Ballon mit Messkästchen |
+| 6 | Vorhersage, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Mast mit Schalenkreuz |
+| 7 | Empfindlichkeit, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Kerze mit Rauchfahne |
+| 8 | Empfindlichkeit, Karte, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Spiralen im Wasser |
+| 9 | Doppelpendel, Energie, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Ring mit Kugeln |
+| 10 | Empfindlichkeit, Karte, Logistisch, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Halbkreis mit Teilung |
+| 11 | Logistisch, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: gezeichnetes Kaninchen |
+| 12 | Doppelpendel, Üben | ca. 190 × 120 / ca. 115 × 90 | gezeichnet: Tischleuchte mit Gelenken |
+
+### Prompts
+
+1. > A desktop double pendulum demonstration apparatus: a metal stand holding two hinged rigid bars with small brass weights at the joints, lower bar swung out to one side
+2. > A classic wooden mechanical metronome with its front open, the swinging rod tilted to one side, no numbers or scale markings
+3. > A tall wooden longcase clock with a glass door showing a brass pendulum, plain dial without numbers
+4. > A billiard table seen from above at an angle, green cloth, three coloured balls without numbers
+5. > A large white weather balloon rising with a small radiosonde box hanging on a string below it
+6. > A small automatic weather station on a pole with a cup anemometer, a wind vane and a white radiation shield
+7. > A just extinguished candle with a slender smoke trail curling into turbulent swirls
+8. > A top view of a whirlpool vortex in a glass bowl of clear blue water
+9. > A single polished steel ball bearing, the balls clearly visible
+10. > A clear plastic protractor lying flat with a brass angle arm, tick marks without numbers
+11. > A sitting brown and white rabbit, side view, calm, full body
+12. > A jointed metal desk lamp with two hinged arms bent at different angles, warm light off
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/doppelpendel.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | doppelpendel | a double pendulum hanging from a small fixed bar, two straight rods with round weights bent at different angles, the lower weight drawing one long tangled looping trail, a second faint double pendulum at slightly different angles behind it | offen |
+
 ## Runde 138 · Physik: Bilder für `potentialtopf` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.

@@ -706,6 +706,22 @@ export const physik: Subject = {
                 ['LC circuit', 'Thomson formula', 'capacitor', 'coil', 'inductance', 'capacitance', 'electromagnetic oscillation', 'damped oscillation', 'critical damping', 'overdamping', 'self-induction', 'switching on', 'switching off', 'magnetic field energy', 'spring pendulum', 'analogy', 'resonance', 'variable capacitor', 'radio', 'feedback', 'Meissner circuit', 'selectivity'],
               ),
             },
+            {
+              id: 'doppelpendel',
+              status: 'ready',
+              slug: L('doppelpendel-chaos', 'double-pendulum-chaos'),
+              title: L('Doppelpendel und deterministisches Chaos', 'Double pendulum and deterministic chaos'),
+              summary: L(
+                'Zwei Doppelpendel starten fast genau gleich und schwingen nach wenigen Sekunden völlig verschieden. Alles folgt festen Gesetzen, und doch ist die Vorhersage nur kurz möglich.',
+                'Two double pendulums start almost exactly the same and after a few seconds swing completely differently. Everything follows fixed laws, yet forecasts only reach a short way.',
+              ),
+              grades: [11, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Mathematisieren', 'P-BK-Energie', 'P-B'],
+              keywords: L(
+                ['Doppelpendel', 'Chaos', 'deterministisches Chaos', 'Schmetterlingseffekt', 'Anfangsbedingungen', 'Vorhersagbarkeit', 'nichtlinear', 'Lyapunov-Exponent', 'Eigenschwingung', 'gekoppelte Pendel', 'Energieerhaltung', 'Runge-Kutta', 'logistische Abbildung', 'Bifurkation', 'Wettervorhersage'],
+                ['double pendulum', 'chaos', 'deterministic chaos', 'butterfly effect', 'initial conditions', 'predictability', 'nonlinear', 'Lyapunov exponent', 'normal mode', 'coupled pendulums', 'conservation of energy', 'Runge–Kutta', 'logistic map', 'bifurcation', 'weather forecast'],
+              ),
+            },
           ],
         },
         {

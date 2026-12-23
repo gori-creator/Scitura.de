@@ -219,7 +219,7 @@ const HP_12_UNITS: CurriculumUnit[] = [
     code: '3.1',
     title: L('Mechanische Schwingungen', 'Mechanical oscillations'),
     summary: L('Harmonische Schwingungen von Feder- und Fadenpendel, gedämpfte Schwingungen; LK: erzwungene Schwingung und Resonanz.', 'Harmonic oscillation of spring and simple pendulums, damped oscillation; LK: forced oscillation and resonance.'),
-    simulations: ['fadenpendel', 'federpendel', 'resonanz'],
+    simulations: ['fadenpendel', 'federpendel', 'resonanz', 'doppelpendel'],
   },
   {
     code: '3.2',
