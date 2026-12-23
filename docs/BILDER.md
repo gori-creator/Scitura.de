@@ -5877,3 +5877,35 @@ Steckbrief: `docs/informatik/steckbriefe/spielbaum.md`. Ablage `src/assets/sims/
 | `xobrett` | `src/assets/sims/spielbaum/tictactoe-brett.webp` | 512 × 384 | Tic-Tac-Toe, Zählen, Üben | Brett mit Gitter |
 | `scheiben` | `src/assets/sims/spielbaum/scheibenspiel.webp` | 512 × 384 | Große Spiele | Raster mit Scheiben |
 | `schilder` | `src/assets/sims/spielbaum/namensschilder.webp` | 512 × 384 | Turing-Test | zwei Schilder |
+## sprachmodell: Sprachmodell: das nächste Wort
+
+Fotos aus anderen Simulationen sind als Kopie übernommen (Prompt wie dort); neue Fotos stehen in Runde 126 (`docs/BILDER-WUNSCHLISTE.md`). Bis dahin zeichnet die Simulation eine Ersatzgrafik. Alle Einträge haben eine Ersatzgrafik.
+
+| Simulation | Schlüssel | Datei | Größe | Hintergrund | Motiv und Herkunft |
+| --- | --- | --- | --- | --- | --- |
+| Sprachmodell | `papagei` | `src/assets/sims/sprachmodell/papagei.webp` | 512 × 384 | transparent | Papagei auf einem Ast; vorhanden aus lauflaengencodierung |
+| Sprachmodell | `wuerfel` | `src/assets/sims/sprachmodell/spielwuerfel.webp` | 512 × 384 | transparent | Spielwürfel; aus quicksort |
+| Sprachmodell | `steine` | `src/assets/sims/sprachmodell/buchstabensteine.webp` | 512 × 384 | transparent | Buchstabensteine; aus haeufigkeitsanalyse |
+| Sprachmodell | `kuehlschrank` | `src/assets/sims/sprachmodell/kuehlschrank.webp` | 512 × 384 | transparent | Kühlschrank; aus logikgatter |
+| Sprachmodell | `handy` | `src/assets/sims/sprachmodell/handy.webp` | 512 × 384 | transparent | Smartphone; aus datenspuren |
+| Sprachmodell | `laptop` | `src/assets/sims/sprachmodell/laptop.webp` | 512 × 384 | transparent | Laptop; aus datenspuren |
+| Sprachmodell | `server` | `src/assets/sims/sprachmodell/server.webp` | 512 × 384 | transparent | Serverschrank; aus netzwerk-adressen |
+| Sprachmodell | `buch` | `src/assets/sims/sprachmodell/buch.webp` | 512 × 384 | transparent | aufgeschlagenes dickes Buch; woerterbuch aus haeufigkeitsanalyse |
+| Sprachmodell | `zettel` | `src/assets/sims/sprachmodell/zettel.webp` | 512 × 384 | transparent | Zettel mit Bleistift; aus caesar |
+| Sprachmodell | `kartei` | `src/assets/sims/sprachmodell/karteikasten.webp` | 512 × 384 | transparent | Karteikasten; aus klassifikation |
+| Sprachmodell | `karten` | `src/assets/sims/sprachmodell/wortkarten-stapel.webp` | 512 × 384 | transparent | Stapel verdeckter Karten; spielkarten aus suchen |
+| Sprachmodell | `thermometer` | `src/assets/sims/sprachmodell/thermometer.webp` | 512 × 384 | transparent | Thermometer; aus aussagenlogik |
+| Sprachmodell | `sonne` | `src/assets/sims/sprachmodell/sonne.webp` | 512 × 384 | transparent | Sonne; aus uebergangsmatrizen |
+| Sprachmodell | `wolke` | `src/assets/sims/sprachmodell/regenwolke.webp` | 512 × 384 | transparent | Regenwolke; aus uebergangsmatrizen |
+| Sprachmodell | `messbecher` | `src/assets/sims/sprachmodell/messbecher.webp` | 512 × 384 | transparent | Messbecher; aus brueche-rechnen |
+| Sprachmodell | `topf` | `src/assets/sims/sprachmodell/kochtopf.webp` | 512 × 384 | transparent | Kochtopf; aus chemische-reaktion |
+| Sprachmodell | `delfin` | `src/assets/sims/sprachmodell/delfin.webp` | 512 × 384 | transparent | Delfin; aus schall |
+| Sprachmodell | `fisch` | `src/assets/sims/sprachmodell/fisch.webp` | 512 × 384 | transparent | Fisch; aus brechung |
+| Sprachmodell | `frosch` | `src/assets/sims/sprachmodell/frosch.webp` | 512 × 384 | transparent | Frosch; aus zahlengerade |
+| Sprachmodell | `rad` | `src/assets/sims/sprachmodell/gluecksrad.webp` | 512 × 384 | transparent | Glücksrad; neu, Runde 126 |
+| Sprachmodell | `kochbuch` | `src/assets/sims/sprachmodell/kochbuch.webp` | 512 × 384 | transparent | aufgeschlagenes Kochbuch; neu, Runde 126 |
+| Sprachmodell | `maerchenbuch` | `src/assets/sims/sprachmodell/maerchenbuch.webp` | 512 × 384 | transparent | Märchenbuch; neu, Runde 126 |
+| Sprachmodell | `wetterkarte` | `src/assets/sims/sprachmodell/wetterkarte.webp` | 512 × 384 | transparent | Wetterkarte; neu, Runde 126 |
+| Sprachmodell | `magnete` | `src/assets/sims/sprachmodell/magnetbuchstaben.webp` | 512 × 384 | transparent | Magnetbuchstaben; neu, Runde 126 |
+| Sprachmodell | `tastatur` | `src/assets/sims/sprachmodell/handytastatur.webp` | 512 × 384 | transparent | Handy mit Wortvorschlägen; neu, Runde 126 |
+| Sprachmodell | `wortkarten` | `src/assets/sims/sprachmodell/wortkarten.webp` | 512 × 384 | transparent | Wortkarten; neu, Runde 126 |
