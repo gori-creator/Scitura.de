@@ -270,6 +270,18 @@ export class Diagram {
     const b = found ?? fallback ?? { x: this.plot.x + 2, y: this.plot.y + 2, w, h };
     const g = this.v.g;
     g.save();
+    // Weit abgerückte Beschriftungen bekommen einen kurzen Zeigestrich zum Punkt.
+    const nx = Math.min(b.x + b.w, Math.max(b.x, ax));
+    const ny = Math.min(b.y + b.h, Math.max(b.y, ay));
+    const gap = Math.hypot(nx - ax, ny - ay);
+    if (gap > 22) {
+      g.strokeStyle = q.color;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(ax + ((nx - ax) / gap) * 7, ay + ((ny - ay) / gap) * 7);
+      g.lineTo(nx, ny);
+      g.stroke();
+    }
     roundRect(g, b.x, b.y, b.w, b.h, 4);
     g.fillStyle = this.v.th.dark ? 'rgba(20,27,38,0.88)' : 'rgba(255,255,255,0.88)';
     g.fill();

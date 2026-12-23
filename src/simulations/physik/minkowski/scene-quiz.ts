@@ -46,6 +46,12 @@ function drawFigure(v: View, rr: Rect, f: Figure): void {
     d.point(p.p, badColor(v), 6);
     d.label(p.p, p.label, badColor(v), 15);
   }
+  for (const l of f.lines) {
+    // Achsennamen auf halber Strecke, damit sie auch bei abgeschnittenen Linien im Ausschnitt liegen.
+    // Bei negativem β verläuft die x′-Achse rechts unten aus dem Bild: dann links beschriften.
+    const f2 = l.b.ct < 0 ? -0.3 : 0.6;
+    if (l.label) d.label({ x: l.b.x * f2, ct: l.b.ct * f2 }, l.label, mainColor(v), 13);
+  }
   d.done();
 }
 

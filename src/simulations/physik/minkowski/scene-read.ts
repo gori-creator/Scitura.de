@@ -94,7 +94,7 @@ export function drawRead(v: View, r: Rect, s: ReadState): Placed[] {
     photos: [
       { key: 'stoppuhr', caption: say(v, 'Zeit messen', 'measure time') },
       { key: 'lineal', caption: say(v, 'Ort messen', 'measure position') },
-      { key: 'fahrrad', caption: say(v, 'bewegtes Objekt', 'moving object') },
+      { key: PICTURE[s.obj], caption: motionName(v, s.obj) },
     ],
   });
   const stripH = v.compact ? 58 : 76;

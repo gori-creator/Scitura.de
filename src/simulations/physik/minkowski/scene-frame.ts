@@ -84,7 +84,7 @@ function topicChips(v: View, r: Rect, y: number, s: FrameState): number {
   const list = [
     { id: 'th-ereignis', label: say(v, 'Ereignis ablesen', 'Read an event'), active: s.topic === 'ereignis' },
     { id: 'th-einheiten', label: say(v, 'Einheiten', 'Units'), active: s.topic === 'einheiten' },
-    { id: 'th-addition', label: say(v, 'Geschwindigkeiten', 'Velocities'), active: s.topic === 'addition' },
+    { id: 'th-addition', label: v.compact ? say(v, 'Addition', 'Adding') : say(v, 'Geschwindigkeiten', 'Velocities'), active: s.topic === 'addition' },
   ];
   let h = chips(v, r.x + 8, y, r.w - 16, list, 3) + 6;
   const extra =
@@ -208,11 +208,14 @@ export function drawFrame(v: View, r: Rect, s: FrameState): Placed[] {
         { key: 'sonde', caption: say(v, 'Sonde mit u′', 'probe at u′') },
       ],
     });
-    const d = new Diagram(v, diag, { x0: -3.5, x1: 3.5, t0: 0, t1: 4 }, { x: 'x in Ls', t: 'ct in Ls' });
+    const left = s.beta < 0 || rel < 0 || classic < 0;
+    const right = s.beta > 0 || rel > 0 || classic > 0;
+    const d = new Diagram(v, diag, { x0: left ? -3.5 : -1, x1: right ? 3.5 : 1, t0: 0, t1: 4 }, { x: 'x in Ls', t: 'ct in Ls' });
     d.base();
     lightLines(d, altColor(v));
     primeAxes(d, s.beta, P);
-    const t = 2.5;
+    // So wählen, dass der Objektpunkt im Ausschnitt liegt.
+    const t = Math.min(2, 2.7 / Math.max(1, gamma(s.beta) * Math.abs(s.u + s.beta)));
     const obj = lorentz(s.u * t, t, -s.beta);
     d.line({ x: 0, ct: 0 }, { x: rel * (d.range.t1 + 1), ct: d.range.t1 + 1 }, { color: okColor(v), width: 3 });
     if (!s.hidden && Math.abs(classic) <= 2) d.line({ x: 0, ct: 0 }, { x: classic * (d.range.t1 + 1), ct: d.range.t1 + 1 }, { color: v.th.muted, width: 1.6, dash: [5, 4] });

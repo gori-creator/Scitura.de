@@ -20,7 +20,7 @@ export interface TaskPhoto {
 /** Kleines Diagramm zur Aufgabe; es zeigt nur die Angaben, nicht die Lösung. */
 export interface Figure {
   range: { x0: number; x1: number; t0: number; t1: number };
-  lines: { a: Vec; b: Vec; tone: 'main' | 'light' }[];
+  lines: { a: Vec; b: Vec; tone: 'main' | 'light'; label?: string }[];
   points: { p: Vec; label: string }[];
 }
 
@@ -160,7 +160,7 @@ function classifyTask(rand: Rand, round_: number): Body {
   const right = all[kind === 'zeit' ? 0 : kind === 'licht' ? 1 : 2]!;
   const s2 = dct * dct - dx * dx;
   return {
-    question: both((l) => (l === 'de' ? `Zwischen den Ereignissen A und B liegen Δx = ${dx} Ls und Δct = ${dct} Ls. Wie ist der Abstand?` : `Between events A and B lie Δx = ${dx} ls and Δct = ${dct} ls. What type is the separation?`)),
+    question: both((l) => (l === 'de' ? `Zwischen den Ereignissen A und B liegen Δx = ${dx} Ls und Δct = ${dct} Ls. Von welcher Art ist der Abstand der beiden Ereignisse?` : `Between events A and B lie Δx = ${dx} ls and Δct = ${dct} ls. What kind of separation is it?`)),
     ...choice(right, all.filter((a) => a !== right), rand),
     solution: both((l) =>
       l === 'de'
@@ -228,8 +228,8 @@ function transformTask(which: 'x' | 't') {
       figure: {
         range: { x0: -1, x1: 7, t0: -1, t1: 7 },
         lines: [
-          { a: { x: 0, ct: 0 }, b: { x: 7, ct: 7 * beta }, tone: 'main' },
-          { a: { x: 0, ct: 0 }, b: { x: 7 * beta, ct: 7 }, tone: 'main' },
+          { a: { x: -7, ct: -7 * beta }, b: { x: 7, ct: 7 * beta }, tone: 'main', label: 'x′' },
+          { a: { x: 0, ct: 0 }, b: { x: 7 * beta, ct: 7 }, tone: 'main', label: 'ct′' },
           { a: { x: 0, ct: 0 }, b: { x: 7, ct: 7 }, tone: 'light' },
         ],
         points: [{ p: { x, ct }, label: 'E' }],

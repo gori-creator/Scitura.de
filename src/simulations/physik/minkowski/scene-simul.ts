@@ -137,7 +137,7 @@ function drawTrain(v: View, d: Diagram, box: Rect, s: SimulState, list: readonly
   const [rear, front] = rearFront(s, s.now);
   g.save();
   g.beginPath();
-  g.rect(d.plot.x, box.y, d.plot.w, box.h);
+  g.rect(d.plot.x, box.y + 20, d.plot.w, box.h - 20);
   g.clip();
   g.strokeStyle = withAlpha(v.th.text, 0.4);
   g.lineWidth = 2;
@@ -169,7 +169,7 @@ function drawTrain(v: View, d: Diagram, box: Rect, s: SimulState, list: readonly
     if (age < 0.5) {
       g.fillStyle = warnColor(v);
       g.beginPath();
-      g.moveTo(d.X(e.s.x) + 4, box.y + 14);
+      g.moveTo(d.X(e.s.x) + 4, box.y + 22);
       g.lineTo(d.X(e.s.x) - 6, road - h / 2 - 4);
       g.lineTo(d.X(e.s.x) + 1, road - h / 2 - 4);
       g.lineTo(d.X(e.s.x) - 3, road - 2);
