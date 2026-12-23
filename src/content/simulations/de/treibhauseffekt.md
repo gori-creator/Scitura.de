@@ -21,7 +21,11 @@ Wolken, Eis, Schnee und helle Böden werfen einen Teil des Sonnenlichts sofort z
 Ein warmer Körper strahlt umso stärker, je heißer er ist. Für einen idealen Strahler gilt das **Stefan-Boltzmann-Gesetz** $P/A = \sigma T^4$ mit $\sigma \approx 5{,}67\cdot10^{-8}\,\tfrac{\text{W}}{\text{m}^2\,\text{K}^4}$. Im Gleichgewicht ist aufgenommen gleich abgestrahlt:
 
 $$
-(1-a)\cdot\frac{S}{4} = \sigma T^4 \quad\Rightarrow\quad T \approx 255\,\text{K} \approx -19\,°\text{C}
+(1-a)\cdot\frac{S}{4} = \sigma T^4
+$$
+
+$$
+T \approx 255\,\text{K} \approx -19\,°\text{C}
 $$
 
 Gemessen wird für die Erde aber eine Mitteltemperatur von rund 15 °C. Der Unterschied von gut 30 Grad ist der **natürliche Treibhauseffekt**.

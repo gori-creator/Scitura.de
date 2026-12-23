@@ -21,7 +21,11 @@ Clouds, ice, snow and bright ground send part of the sunlight straight back. Thi
 The hotter a body, the more it radiates. For an ideal radiator the **Stefan–Boltzmann law** says $P/A = \sigma T^4$ with $\sigma \approx 5.67\cdot10^{-8}\,\tfrac{\text{W}}{\text{m}^2\,\text{K}^4}$. In equilibrium absorbed equals emitted:
 
 $$
-(1-a)\cdot\frac{S}{4} = \sigma T^4 \quad\Rightarrow\quad T \approx 255\,\text{K} \approx -19\,°\text{C}
+(1-a)\cdot\frac{S}{4} = \sigma T^4
+$$
+
+$$
+T \approx 255\,\text{K} \approx -19\,°\text{C}
 $$
 
 The measured mean temperature of the Earth is about 15 °C. The difference of more than 30 degrees is the **natural greenhouse effect**.
