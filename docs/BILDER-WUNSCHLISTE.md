@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 75 · Informatik: Bilder für `systemdynamik` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–74 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r75-<lauf>`.
+
+Bilderliste von Anfang an (`docs/agenten/QUALITAET-INFORMATIK.md`, Abschnitt 4). Becken, Flussdiagramme und Kurven zeichnet und rechnet die Simulation selbst; die Fotos zeigen die Dinge aus den Beispielen. Neun Fotos sind schon da und übernommen. Auf keinem Bild dürfen Ziffern oder Schrift erkennbar sein. Steckbrief: `docs/informatik/steckbriefe/systemdynamik.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md` (Abschnitt „Informatik“).
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/informatik/<datei>`, Größe genau 384 × 384. Das Motiv muss noch bei 60 px Kantenlänge erkennbar sein und die ganze Breite oder Höhe nutzen. **An jeden Prompt anhängen:** „centred, filling about 92 % of the image width or height, square format 1 : 1, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+**Priorität:** hoch = trägt eine Ansicht oder ein Beispiel; mittel = klarer Gewinn, Platz vorhanden.
+
+Alle Bildschlüssel und Kacheln mit gezeichneter Ersatzgrafik stehen schon im Code.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `badewanne.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 2 | `kaninchen.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 3 | `megafon.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 4 | `wasserhahn.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+| 5 | `thermostat.webp` | 384 × 384 | transparent | systemdynamik | hoch | offen |
+| 6 | `schneeball.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+| 7 | `hefeteig.webp` | 384 × 384 | transparent | systemdynamik | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle (Ansicht, Beispiel) | Fläche (1280 / 390 px) | Ersatzgrafik | Grund |
+|---|---|---|---|---|
+| 1 | Bestand und Fluss; Modell bauen; Üben | 158 × 134 / 328 × 122 | gezeichnete Wanne mit Hahn | Alltagsbild für Bestand, Zufluss und Abfluss. |
+| 2 | Rückkopplung; Üben | 372 × 100 | gezeichnetes Kaninchen | Beispiel für verstärkende Rückkopplung. |
+| 3 | Rückkopplung; Üben | 372 × 100 | gezeichnetes Megafon | Beispiel Gerücht: weitersagen. |
+| 4 | Üben | 270 × 206 / 310 × 150 | gezeichneter Hahn mit Tropfen | Zufluss, den man einstellen kann. |
+| 5 | Üben | 270 × 206 / 310 × 150 | gezeichneter Drehregler | Ausgleichende Rückkopplung im Alltag. |
+| 6 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schneebälle, die größer werden | Verstärkende Rückkopplung zum Anfassen. |
+| 7 | Üben | 270 × 206 / 310 × 150 | gezeichnete Schüssel mit Teig | Wachstum mit Grenze. |
+
+### Prompts
+
+1. > A white freestanding bathtub, half filled with clear water, water running from a simple chrome tap at one end, seen slightly from above so that the water level is visible
+2. > A brown wild rabbit sitting upright with two small young rabbits next to it on a little patch of short grass
+3. > A simple red and white hand-held megaphone lying at a slight angle, no logo
+4. > A chrome water tap with a round handle, a thin clear stream of water running from it
+5. > A white radiator thermostat valve mounted on a short piece of white radiator pipe, plain dial with simple marks, no digits, no letters
+6. > A large snowball on a gentle snowy slope with the track it left behind while rolling and growing, clear blue sky, no people
+7. > A glass bowl with risen yeast dough bulging slightly over the rim, light linen cloth next to it
+
+### Titelbilder
+
+Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau/<id>.webp`, Stil nach `docs/VORSCHAUBILDER.md`, nur `<MOTIV>` ersetzen). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 8 | `systemdynamik` | a transparent water tank on a wooden table, a tap above it filling it with a clear stream of water and a small outlet at the bottom letting water run into a glass, next to it a steaming cup of tea and a small toy rabbit, soft daylight, no people, no digits, no writing | offen |
+
 ## Runde 74 · Informatik: Bilder für `steganografie` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–73 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r74-<lauf>`.

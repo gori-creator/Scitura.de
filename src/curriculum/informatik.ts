@@ -344,7 +344,21 @@ export const informatik: Subject = {
         ]),
         topic('systemdynamik', L('Modellbildung und Simulation', 'Modelling and simulation'), [
           // Nr. 84 in docs/INFORMATIK-PLAN.md
-          planned('systemdynamik', L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'), [9, 13]),
+          {
+            id: 'systemdynamik',
+            status: 'ready',
+            slug: L('systemdynamik-bestaende-fluesse-rueckkopplung', 'system-dynamics-stocks-flows-feedback'),
+            title: L('Systemdynamik: Bestände, Flüsse und Rückkopplung', 'System dynamics: stocks, flows and feedback'),
+            summary: L(
+              'Ein Wasserbecken Minute für Minute füllen und leeren, Rückkopplung bei Kaninchen, Tee und Gerüchten verfolgen, mit verschieden großen Zeitschritten rechnen (Euler-Verfahren), vier Arten von Wachstum vergleichen und eigene Modelle zu Messwerten bauen. Mit Aufgaben auf zwei Niveaus.',
+              'Fill and empty a water tank minute by minute, follow feedback with rabbits, tea and rumours, calculate with time steps of different size (Euler method), compare four kinds of growth and build your own models for measured data. With tasks on two levels.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Systemdynamik', 'Modellbildung', 'Simulation', 'Bestand', 'Fluss', 'Zufluss', 'Abfluss', 'Rückkopplung', 'Gleichgewicht', 'Zeitschritt', 'Euler-Verfahren', 'lineares Wachstum', 'exponentielles Wachstum', 'beschränktes Wachstum', 'logistisches Wachstum'],
+              ['system dynamics', 'modelling', 'simulation', 'stock', 'flow', 'inflow', 'outflow', 'feedback', 'balance', 'time step', 'Euler method', 'linear growth', 'exponential growth', 'limited growth', 'logistic growth'],
+            ),
+          },
         ]),
         topic('rekursion', L('Rekursion', 'Recursion'), [
           // Nr. 18 in docs/INFORMATIK-PLAN.md

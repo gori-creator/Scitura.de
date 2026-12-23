@@ -47,4 +47,4 @@ Klassenstufen: 9–13 · Länder: BW 9.P2; HH S3.4; SH D3 (3) (aus `docs/INFORMA
 
 ## Bilder
 
-Runde 75 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.
+9 Fotos aus anderen Simulationen übernommen, 7 neue und das Titelbild bestellt: Runde 75 in `docs/BILDER-WUNSCHLISTE.md`. Bis dahin gezeichnete Ersatzgrafiken.

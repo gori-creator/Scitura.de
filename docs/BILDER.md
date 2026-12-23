@@ -6187,6 +6187,29 @@ Steckbrief: `docs/informatik/steckbriefe/steganografie.md`. Ablage `src/assets/s
 | `mikropunkt` | `src/assets/sims/steganografie/mikropunkt.webp` | 384 × 384 | Üben | gezeichnetes Blatt mit Punkt |
 | `schubfach` | `src/assets/sims/steganografie/geheimfach.webp` | 384 × 384 | Üben | gezeichnete Schublade mit Fach |
 
+### Systemdynamik: Bestände, Flüsse und Rückkopplung (systemdynamik)
+
+Steckbrief: `docs/informatik/steckbriefe/systemdynamik.md`. Ablage `src/assets/sims/systemdynamik/`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 7 noch nicht geliefert (Runde 75 Nr. 1–7); Titelbild Runde 75 Nr. 8, bis dahin `thumb.svg`. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 75.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `teetasse` | `src/assets/sims/systemdynamik/teetasse.webp` (aus `exponentielles-wachstum/teetasse.webp`) | 384 × 384 | Rückkopplung; Üben | gezeichnetes Motiv |
+| `thermometer` | `src/assets/sims/systemdynamik/thermometer.webp` (aus `abtasten/thermometer.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `petrischale` | `src/assets/sims/systemdynamik/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 384 × 384 | Zeitschritt; Modell bauen; Üben | gezeichnetes Motiv |
+| `fisch` | `src/assets/sims/systemdynamik/fisch.webp` (aus `brechung/fisch.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `seerose` | `src/assets/sims/systemdynamik/seerose.webp` (aus `exponentielles-wachstum/seerose.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `stausee` | `src/assets/sims/systemdynamik/stausee.webp` (aus `energieversorgung/stausee.webp`) | 384 × 384 | Modell bauen; Üben | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/systemdynamik/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | 384 × 384 | Zeitschritt; Üben | gezeichnetes Motiv |
+| `sanduhr` | `src/assets/sims/systemdynamik/sanduhr.webp` (aus `halteproblem/sanduhr.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `sparschwein` | `src/assets/sims/systemdynamik/sparschwein.webp` (aus `e-funktion/sparschwein.webp`) | 384 × 384 | Üben | gezeichnetes Motiv |
+| `badewanne` | `src/assets/sims/systemdynamik/badewanne.webp` | 384 × 384 | Bestand und Fluss; Modell bauen; Üben | gezeichnete Wanne mit Hahn |
+| `kaninchen` | `src/assets/sims/systemdynamik/kaninchen.webp` | 384 × 384 | Rückkopplung; Üben | gezeichnetes Kaninchen |
+| `megafon` | `src/assets/sims/systemdynamik/megafon.webp` | 384 × 384 | Rückkopplung; Üben | gezeichnetes Megafon |
+| `wasserhahn` | `src/assets/sims/systemdynamik/wasserhahn.webp` | 384 × 384 | Üben | gezeichneter Hahn mit Tropfen |
+| `thermostat` | `src/assets/sims/systemdynamik/thermostat.webp` | 384 × 384 | Üben | gezeichneter Drehregler |
+| `schneeball` | `src/assets/sims/systemdynamik/schneeball.webp` | 384 × 384 | Üben | gezeichnete Schneebälle, die größer werden |
+| `hefeteig` | `src/assets/sims/systemdynamik/hefeteig.webp` | 384 × 384 | Üben | gezeichnete Schüssel mit Teig |
+
 ## Vorschaubilder beim Teilen (og:image)
 
 Eingebaut 04.12.2026. Erscheinen, wenn jemand eine Seite per Mail, Messenger oder Teams teilt (Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`). Codex lieferte 1719 × 900 px PNG nach `incoming/og/` (Rohbilder nach dem Einbau entfernt); verkleinert auf 1200 × 630 (1 px links/rechts beschnitten) und als JPEG (Qualität 86) unter `src/assets/og/` abgelegt. Eingebunden über `src/lib/og.ts` → `ogImage` in `BaseLayout`. Simulationen nutzen weiter ihr Titelbild, Spiele ihr Titelbild; Katalog, Kurse und 404-Seite haben kein eigenes Bild (App-Symbol; Katalog und Kurse bekommen mit `fix/og-katalog-kurse` das Startbild). Ersatz ohne Datei: das App-Symbol.
