@@ -98,6 +98,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W7.3.3",
           title: L("Wahlpflichtthema Computerspiele (7/8)", "Elective topic computer games (7/8)"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Benutzeroberflächen und zugrunde liegende Modellierung, Handlungsstrategien, Auswirkungen auf Nutzer, reale und virtuelle Identität.", "Genres and features of computer and conventional games, user interfaces and underlying modelling, strategies, effects on users, real and virtual identity."),
+          simulations: ["spielbaum"],
         },
       ],
     },
@@ -141,7 +142,7 @@ export const thueringenGymnasiumInformatik: StateCurriculum = {
           code: "W2.5.2",
           title: L("Wahlpflichtthema Computerspiele", "Elective topic computer games"),
           summary: L("Genres und Merkmale von Computer- und konventionellen Spielen, Auswirkungen auf Nutzer, Spielregeln und Handlungsstrategien, Spielvariante entwerfen und implementieren, reale und virtuelle Identität.", "Genres and features of computer and conventional games, effects on users, game rules and strategies, designing and implementing a game variant, real and virtual identity."),
-          simulations: ["roboter-programmieren"],
+          simulations: ["roboter-programmieren", "spielbaum"],
         },
         {
           code: "W2.5.3",

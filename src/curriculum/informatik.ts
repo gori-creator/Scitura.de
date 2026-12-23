@@ -1295,7 +1295,21 @@ export const informatik: Subject = {
         ]),
         topic('spielbaum', L('Spielbäume', 'Game trees'), [
           // Nr. 72 in docs/INFORMATIK-PLAN.md
-          planned('spielbaum', L('Spielbäume: NIM und Tic-Tac-Toe', 'Game trees: Nim and tic-tac-toe'), [7, 11]),
+          {
+            id: 'spielbaum',
+            status: 'ready',
+            slug: L('spielbaum', 'game-trees'),
+            title: L('Spielbäume: NIM und Tic-Tac-Toe', 'Game trees: Nim and tic-tac-toe'),
+            summary: L(
+              'Spiele NIM und Tic-Tac-Toe gegen den Rechner, finde Gewinnstellungen, klappe Spielbäume auf und werte sie mit Minimax aus. Mit Turing-Test und Aufgaben.',
+              'Play Nim and tic-tac-toe against the computer, find winning positions, open game trees and evaluate them with minimax. With the Turing test and tasks.',
+            ),
+            grades: [7, 11],
+            keywords: L(
+              ['Spielbaum', 'NIM', 'Tic-Tac-Toe', 'Gewinnstellung', 'Verluststellung', 'Gewinnstrategie', 'Minimax', 'Alpha-Beta', 'Turing-Test', 'künstliche Intelligenz', 'KI', 'Wurzel', 'Knoten', 'Blatt', 'Zwei-Spieler-Spiel'],
+              ['game tree', 'Nim', 'tic-tac-toe', 'winning position', 'losing position', 'winning strategy', 'minimax', 'alpha-beta pruning', 'Turing test', 'artificial intelligence', 'AI', 'root', 'node', 'leaf', 'two-player game'],
+            ),
+          },
         ]),
         topic('sprachmodelle', L('Sprachmodelle', 'Language models'), [
           // Nr. 71 in docs/INFORMATIK-PLAN.md
