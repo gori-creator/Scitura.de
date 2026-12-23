@@ -278,8 +278,8 @@ function markTask(rand: Rand, round: number): Body {
   return {
     question: both((l) =>
       l === 'de'
-        ? `Im oberen Weg wird die Polarisation um θ = ${theta}° gedreht. Wie groß ist ${askD ? 'die Unterscheidbarkeit D = sin θ' : 'der Kontrast V = |cos θ|'} der Wege bzw. Streifen?`
-        : `In the upper path the polarisation is rotated by θ = ${theta}°. What is ${askD ? 'the distinguishability D = sin θ of the paths' : 'the visibility V = |cos θ| of the fringes'}?`,
+        ? `Im oberen Weg wird die Polarisation um θ = ${theta}° gedreht. Wie groß ist ${askD ? 'die Unterscheidbarkeit D der Wege' : 'der Kontrast V der Streifen'}?`
+        : `In the upper path the polarisation is rotated by θ = ${theta}°. What is ${askD ? 'the distinguishability D of the paths' : 'the visibility V of the fringes'}?`,
     ),
     answer: value,
     tol: 0.006,
