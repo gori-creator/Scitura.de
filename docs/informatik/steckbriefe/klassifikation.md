@@ -75,3 +75,10 @@ Alle Beispiele sind erfunden und im Programm erzeugt (`seededRandom`); keine Dat
 ## Bilder
 
 Runde 123 in `docs/BILDER-WUNSCHLISTE.md` (Birne, rote und grüne Äpfel, kleiner Hund, Rauchmelder, Schraube, Mutter, Sortierband, Titelbild); Apfel, Katze, Hund, Waage, Briefkasten, Briefumschlag, Karteikasten, Kiste und Obstschale aus anderen Simulationen.
+
+## Stand nach dem Bau (Entwurf)
+
+- Die Länder-Zuordnung folgt Zeile 68 des Informatik-Plans; die Passung je Lernbereich ist noch fachlich zu prüfen (besonders SN LK9 „Datenquellen und Bias“, SN GK5 und SH I1).
+- Verzerrung „kleine Hunde“: Mit einem einzigen Mittelpunkt je Klasse bleiben auch mit allen Ergänzungen Fehler (6 von 10 richtig). Das ist gewollt und wird in der Simulation gesagt.
+- Die Datensätze und Kosten je Fehler sind erfundene Annahmen.
+- Fotos aus Runde 123 und das Titelbild fehlen noch; bis dahin Ersatzgrafiken und `thumb.svg`.
