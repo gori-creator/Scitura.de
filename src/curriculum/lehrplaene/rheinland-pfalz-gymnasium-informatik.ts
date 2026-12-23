@@ -218,6 +218,7 @@ export const rheinlandPfalzGymnasiumInformatik: StateCurriculum = {
           code: "LF7",
           title: L("Leistungsfach: Deklarative Programmierung", "Advanced course: declarative programming"),
           summary: L("Wahlpflichtthemen logische Programmierung (Prädikatenlogik, Abgleich imperativ und logisch) und funktionale Programmierung (Modellierung mit Funktionen, Berechnung durch Funktionsauswertung, imperativ gegen funktional).", "Elective topics logic programming (predicate logic, comparing imperative and logical) and functional programming (modelling with functions, computation by function evaluation, imperative versus functional)."),
+          simulations: ["wissensbasis"],
         },
         {
           code: "LF8",

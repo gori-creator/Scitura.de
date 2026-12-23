@@ -257,6 +257,7 @@ export const hessenGymnasiumInformatik: StateCurriculum = {
           code: "Q4.2",
           title: L("Q4 Prolog als logische Programmiersprache", "Q4 Prolog as a logic programming language"),
           summary: L("Fakten, Regeln, Prädikate (auch einfach rekursiv), Anfragen, Anwendungen wie Verwandtschaftsbeziehungen, Verkehrsverbindungen und Logikrätsel; erhöhtes Niveau: Listen und Listenoperationen.", "Facts, rules, predicates (also simple recursive ones), queries, applications such as kinship relations, transport connections and logic puzzles; advanced level: lists and list operations."),
+          simulations: ["wissensbasis"],
         },
       ],
     },
