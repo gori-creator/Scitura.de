@@ -156,7 +156,7 @@ export const STRINGS = {
     canvasCost: 'Chart: number of comparisons for Linear Search and Binary Search',
     canvasWorth: 'Chart: total comparisons against the number of searches, with and without sorting',
     canvasQuiz: 'Practice task on search algorithms',
-    codeTitle: 'Program (teaching language, positions from 0)',
+    codeTitle: 'Program (Python-like, index from 0)',
 
     gTitle: 'Guess my number from 1 to {max}',
     gTitleComp: 'Think of a number from 1 to {max}',

@@ -50,7 +50,8 @@ function drawLanes(v: View, x: number, y: number, w: number, title: string, lane
       g.lineWidth = 1.5;
       g.setLineDash(b.kind === 'data' ? [4, 2] : []);
       g.stroke();
-      if (bw > 11) text(v, String(b.index + 1), bx + bw / 2, at + rowH / 2 + 0.5, { size: 11.5, weight: 700, align: 'center', base: 'middle' });
+      // Abgeschnittene Kästen am rechten Rand bleiben ohne Zahl
+      if (bw > 11 && b.to <= ticks) text(v, String(b.index + 1), bx + bw / 2, at + rowH / 2 + 0.5, { size: 11.5, weight: 700, align: 'center', base: 'middle' });
     }
     g.restore();
     at += rowH;

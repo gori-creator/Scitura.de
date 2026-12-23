@@ -62,12 +62,13 @@ function figureFor(v: View, lines: Task['figure'], w: number): Drawer | null {
   const f = lines.map((s) => (typeof s === 'string' ? s : s[v.lang]));
   let size = 17;
   while (size > 11 && f.some((s) => measure(v, s, size, 700, true) > w - 24)) size -= 0.5;
-  const h = f.length * 25 + 14;
+  const lh = v.compact ? 20 : 25;
+  const h = f.length * lh + 14;
   return {
     h,
     draw: (r) => {
       panel(v, { ...r, h });
-      f.forEach((s, i) => text(v, s, r.x + 12, r.y + 25 + i * 25, { size, weight: 700, mono: true }));
+      f.forEach((s, i) => text(v, s, r.x + 12, r.y + lh + i * lh, { size, weight: 700, mono: true }));
     },
   };
 }
