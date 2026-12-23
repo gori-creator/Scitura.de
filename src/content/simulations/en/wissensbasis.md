@@ -184,6 +184,7 @@ Write each fact on a card and each rule on a sheet. One group plays “forward�
 
 ## Limits of the model
 
+* The animal rules only tell apart the six animals of this example. They are not enough in nature: whales also nurse their young and live only in water.
 * There are only positive facts. “Not” always means “not provable”.
 * No lists, no arithmetic, no probabilities.
 * Forward chaining evaluates rules with `\+` only when the other rules give nothing new.

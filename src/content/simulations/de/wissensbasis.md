@@ -184,6 +184,7 @@ Schreibt jeden Fakt auf eine Karte und jede Regel auf ein Blatt. Eine Gruppe spi
 
 ## Grenzen des Modells
 
+* Die Tierregeln unterscheiden nur die sechs Tiere dieses Beispiels. In der Natur reichen sie nicht aus: Auch Wale säugen ihre Jungen und leben nur im Wasser.
 * Es gibt nur positive Fakten. „Nicht“ bedeutet immer „nicht beweisbar“.
 * Keine Listen, keine Rechnungen, keine Wahrscheinlichkeiten.
 * Regeln mit `\+` werden vorwärts erst ausgewertet, wenn die übrigen Regeln nichts Neues mehr liefern.
