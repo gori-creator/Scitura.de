@@ -541,7 +541,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Michelson-Experiment und einsteinsche Postulate, Zeitdilatation und Längenkontraktion und Experimente, die sie belegen.',
                 'The Michelson experiment and Einstein’s postulates, time dilation and length contraction and experiments that confirm them.',
               ),
-              simulations: ['zeitdilatation'],
+              simulations: ['zeitdilatation', 'minkowski'],
             },
             {
               code: '2.2.3 (2)',
@@ -758,7 +758,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Michelson-Experiment und einsteinsche Postulate, Zeitdilatation und Längenkontraktion und Experimente, die sie belegen.',
                 'The Michelson experiment and Einstein’s postulates, time dilation and length contraction and experiments that confirm them.',
               ),
-              simulations: ['zeitdilatation'],
+              simulations: ['zeitdilatation', 'minkowski'],
             },
             {
               code: '2.2.3 (2)',

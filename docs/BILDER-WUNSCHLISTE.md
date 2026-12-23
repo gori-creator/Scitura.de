@@ -1,5 +1,68 @@
 # Bilder-Wunschliste
 
+## Runde 145 · Physik: Bilder für `minkowski` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.
+
+Diagramme, Linien, Achsen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Fahrzeuge, Uhren und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/minkowski.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rakete.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 2 | `blitz.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 3 | `bahnhofsuhr.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 4 | `signallampe.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 5 | `atomuhr.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 6 | `radioteleskop.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 7 | `teleskop.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 8 | `ringbeschleuniger.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 9 | `raumhelm.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 10 | `geburtstagstorte.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 11 | `glasfaser.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 12 | `raumsonde.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Diagramm lesen, Zweites System, Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Rakete |
+| 2 | Gleichzeitigkeit, Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Blitz |
+| 3 | Gleichzeitigkeit, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Uhr an Halterung |
+| 4 | Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Lampe |
+| 5 | Zeit und Länge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Gerät mit Anzeige |
+| 6 | Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Schüssel |
+| 7 | Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Fernrohr auf Stativ |
+| 8 | Zeit und Länge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Ring mit Magneten |
+| 9 | Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Helm |
+| 10 | Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Torte mit Kerzen |
+| 11 | Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Faserbündel |
+| 12 | Zweites System, Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Sonde |
+
+### Prompts
+
+1. > A generic small spacecraft flying to the right, a slim white rocket-shaped ship with small fins and a soft engine glow, seen exactly from the side, no flag
+2. > A single bright branched lightning bolt, running from top to bottom, no clouds, no ground
+3. > A round station platform clock with plain white face and black hand strokes but no digits, hanging on a short metal bracket, no brand
+4. > A handheld signal lamp with a round lens and a shutter, switched on with a warm yellow light, no lettering
+5. > A generic laboratory atomic clock, a flat metal instrument box with a blank dark display, a few connectors and knobs, no labels
+6. > A large white radio telescope dish on a sturdy mount, pointing upward to the left, no buildings around
+7. > A classic refracting telescope on a wooden tripod, pointing up to the right, no logo
+8. > A section of a particle accelerator ring seen at a slight angle: a curved metal beam pipe with several blue dipole magnets on supports, no signs
+9. > An empty white astronaut helmet with a golden reflective visor, seen slightly from the side, no patches, no flag
+10. > A small round birthday cake with several lit candles, no writing and no number candles
+11. > A bundle of thin optical fibres fanning out from a cable end, the fibre tips glowing, no connectors with labels
+12. > A generic deep-space probe with a large white dish antenna, a boxy body with golden foil and two long booms, seen from the side, no flag
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/minkowski.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `minkowski` | a simple spacetime diagram as two crossed axes, two straight lines tilted symmetrically towards a dashed diagonal line, and one dot joined to the tilted lines by two short dashed helper lines, a tiny rocket flying beside the upper tilted line | offen |
+
 ## Runde 76 · Informatik: Bilder für `zellulaere-automaten` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–75 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r76-<lauf>`.

@@ -939,6 +939,22 @@ export const physik: Subject = {
                 ['special relativity', 'theory of relativity', 'Einstein', 'postulates', 'principle of relativity', 'speed of light', 'constancy of the speed of light', 'light clock', 'time dilation', 'proper time', 'length contraction', 'rest length', 'Lorentz factor', 'relativity of simultaneity', 'simultaneity', 'inertial frame', 'frame of reference', 'muon', 'cosmic rays', 'GPS', 'relativistic mass', 'mass increase', 'rest energy', 'total energy', 'E = mc²', 'relativistic momentum', 'particle accelerator', 'world view'],
               ),
             },
+            {
+              id: 'minkowski',
+              status: 'ready',
+              slug: L('minkowski-diagramm-lorentz-transformation', 'minkowski-diagram-lorentz-transformation'),
+              title: L('Minkowski-Diagramm und Lorentz-Transformation', 'Minkowski diagram and Lorentz transformation'),
+              summary: L(
+                'Raum und Zeit in einem Bild: Weltlinien lesen, die gekippten Achsen eines bewegten Beobachters zeichnen und sehen, warum Gleichzeitigkeit relativ ist. Mit Kausalität und Zwillingen.',
+                'Space and time in one picture: read world lines, draw the tilted axes of a moving observer and see why simultaneity is relative. With causality and twins.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-K', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Minkowski-Diagramm', 'Raum-Zeit-Diagramm', 'Raumzeit', 'Weltlinie', 'Ereignis', 'Lichtkegel', 'Lorentz-Transformation', 'Lorentz-Faktor', 'Bezugssystem', 'Inertialsystem', 'Relativität der Gleichzeitigkeit', 'Zeitdilatation', 'Längenkontraktion', 'Kausalität', 'zeitartig', 'raumartig', 'lichtartig', 'Raumzeit-Intervall', 'Eigenzeit', 'Zwillingsparadoxon', 'Zwillingsparadox', 'Geschwindigkeitsaddition', 'Lichtgeschwindigkeit', 'spezielle Relativitätstheorie'],
+                ['Minkowski diagram', 'spacetime diagram', 'spacetime', 'world line', 'event', 'light cone', 'Lorentz transformation', 'Lorentz factor', 'frame of reference', 'inertial frame', 'relativity of simultaneity', 'time dilation', 'length contraction', 'causality', 'timelike', 'spacelike', 'lightlike', 'spacetime interval', 'proper time', 'twin paradox', 'velocity addition', 'speed of light', 'special relativity'],
+              ),
+            },
           ],
         },
         {
