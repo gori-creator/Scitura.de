@@ -5,7 +5,7 @@
  */
 import { drawLabStand, mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawSphere, drawTestTube } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, equationText, label, loc, paragraph, polyline, ticks, type View } from './common';
+import { axes, card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, polyline, ticks, wrap, type View } from './common';
 import { igniteState, IGNITE_T, K0, type IgniteSample, type Mixture } from './model';
 import { drawProfile } from './scene-energy';
 
@@ -22,7 +22,7 @@ export function drawIgnite(v: View, r: Rect, s: IgniteView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.44);
-  const labH = narrow ? Math.min(330, Math.round(r.h * 0.44)) : r.h - 2 * pad;
+  const labH = narrow ? Math.min(330, Math.round(r.h * 0.38)) : r.h - 2 * pad;
   const lab: Rect = { x: pad, y: pad, w: labW, h: labH };
   const rx = narrow ? pad : lab.x + lab.w + pad;
   const ry = narrow ? lab.y + lab.h + pad : pad;
@@ -329,7 +329,7 @@ function drawZoom(v: View, x: number, y: number, R: number, s: IgniteView): void
     }
   }
   g.restore();
-  label(v, v.tr(`zoom_${s.mix.id}`), x + R, y + R + 12, { size: 11, color: v.th.muted, align: 'right' });
+  wrap(v, v.tr(`zoom_${s.mix.id}`), R * 2 + 16, 11).forEach((ln, n) => label(v, ln, x + R, y + R + 12 + n * 14, { size: 11, color: v.th.muted, align: 'right' }));
 }
 
 /** Ein Baustein im Zoom: Edukte bzw. Produkt */
@@ -372,7 +372,10 @@ function drawCurves(v: View, r: Rect, s: IgniteView): void {
   const y = cardTitle(v, r, v.tr('curveTitle'), v.th.series[0]);
   const peak = Math.max(...s.run.map((p) => p.T)) - K0;
   const yMax = peak > 1500 ? Math.ceil(peak / 1000) * 1000 : peak > 600 ? Math.ceil(peak / 200) * 200 : Math.max(200, Math.ceil(peak / 50) * 50);
-  const ax = axes(v, { x: r.x + 6, y, w: r.w - 40, h: r.y + r.h - y - 4 }, {
+  // Legende neben dem Titel, wenn Platz ist; sonst in eigener Zeile darunter
+  const inTitle = measureW(v, v.tr('curveTitle')) * 1.25 + measureW(v, v.tr('legendX')) + measureW(v, v.tr('legendT')) + 70 < r.w;
+  const top = inTitle ? y : y + 16;
+  const ax = axes(v, { x: r.x + 6, y: top, w: r.w - 40, h: r.y + r.h - top - 4 }, {
     x1: IGNITE_T,
     y1: yMax,
     xTicks: ticks(IGNITE_T, 6),
@@ -403,13 +406,19 @@ function drawCurves(v: View, r: Rect, s: IgniteView): void {
   label(v, '100 %', ax.right + 4, ax.Y(yMax), { size: 10.5, color: v.th.series[0] });
   label(v, '0 %', ax.right + 4, ax.Y(0), { size: 10.5, color: v.th.series[0] });
   // Legende
-  // neben dem Titel, wenn Platz ist; sonst oben im Diagramm unter der 100-%-Linie
-  const inTitle = measureW(v, v.tr('curveTitle')) * 1.25 + measureW(v, v.tr('legendX')) + measureW(v, v.tr('legendT')) + 70 < r.w;
-  const ly = inTitle ? r.y + 22 : ax.top + 22;
-  const lx = inTitle ? r.x + r.w - 16 : ax.right - 4;
-  label(v, v.tr('legendX'), lx, ly, { size: 11, color: v.th.series[0], align: 'right', weight: 600, halo: !inTitle });
-  label(v, v.tr('legendT'), lx - 18 - measureW(v, v.tr('legendX')), ly, { size: 11, color: v.th.series[3], align: 'right', weight: 600, halo: !inTitle });
-  if (inTitle) label(v, v.tr('heaterBand'), ax.left + 6, ax.top + 8, { size: 10.5, color: v.th.series[3] });
+  const ly = inTitle ? r.y + 22 : y + 4;
+  const lx = inTitle ? r.x + r.w - 16 : r.x + r.w - 14;
+  label(v, v.tr('legendX'), lx, ly, { size: 11, color: v.th.series[0], align: 'right', weight: 600 });
+  label(v, v.tr('legendT'), lx - 18 - measureW(v, v.tr('legendX')), ly, { size: 11, color: v.th.series[3], align: 'right', weight: 600 });
+  // Erklärung des getönten Bands: oberhalb der Zeichenfläche, nicht auf der Kurve
+  const hb = v.tr('heaterBand');
+  if (ax.left + 66 + measureW(v, hb) < ax.right) {
+    g.save();
+    g.fillStyle = withAlpha(v.th.series[3]!, 0.3);
+    g.fillRect(ax.left + 52, ax.top - 12, 9, 9);
+    g.restore();
+    label(v, hb, ax.left + 65, ax.top - 8, { size: 11, color: v.th.series[3] });
+  }
 }
 
 function measureW(v: View, s: string): number {
@@ -427,28 +436,34 @@ function drawEnergy(v: View, r: Rect, s: IgniteView): void {
   let y = cardTitle(v, r, v.tr('energyTitle'), v.th.series[4]);
   const x0 = r.x + 16;
   const w = r.w - 32;
-  const narrow = r.w < 380;
+  // Text unter dem Diagramm, solange daneben zu wenig Breite für die Beschriftungen bliebe
+  const narrow = r.w < 600;
   const basis = s.mix.basis ? ` (${loc(v, s.mix.basis)})` : '';
   const eqText = `${equationText(s.mix.equation.replace(/\((s|g|l)\)/g, ''))}${basis}`;
-  label(v, eqText, x0, y + 6, { size: 13, weight: 600 });
+  // lange Gleichungen verkleinern, bis sie in die Karte passen
+  let eqSize = 13;
+  while (eqSize > 11 && measure(v, eqText, eqSize, 600) > w) eqSize -= 0.5;
+  label(v, eqText, x0, y + 6, { size: eqSize, weight: 600 });
   y += 20;
-  const st = igniteState(s.now, s.mix);
-  const stKey = st === 'running' && s.mix.dH > 0 ? 'st_running_endo' : `st_${st}`;
   const textW = narrow ? w : Math.min(240, w * 0.4);
   const diagW = narrow ? w : w - textW - 12;
-  // unter dem schmalen Diagramm Platz für Zustand (2 Zeilen) und Quellen (3 Zeilen)
-  // in einer niedrigen Karte nur der Zustand
-  const short = r.h < 280;
-  const textH = !s.simple && s.numbers && !short ? 100 : 40;
+  // unter dem Diagramm Platz für Zustand und (in hohen Karten) Quellen
+  const sources = !s.simple && s.numbers && (!narrow || r.h >= 236);
+  const st = igniteState(s.now, s.mix);
+  const stKey = st === 'running' && s.mix.dH > 0 ? 'st_running_endo' : `st_${st}`;
+  const srcText = `${v.tr('dHis', { h: v.fmt.num(s.mix.dH, 1) })} (${s.mix.dHSource === 'lit' ? v.tr('srcLit') : v.tr('srcTable')})`;
+  const eaModelText = v.tr(s.mix.dH > 0 ? 'eaModelEndo' : 'eaModel', { e: v.fmt.num(s.mix.ea, 0) });
+  // Höhe, die die Texte unter dem Diagramm wirklich brauchen
+  let textH = wrap(v, v.tr(stKey), w, 12.5, 650).length * 18 + 8;
+  if (sources) textH += (wrap(v, srcText, w, 11.5).length + wrap(v, eaModelText, w, 11.5).length) * 16 + 6;
   const diagH = narrow ? Math.max(70, r.y + r.h - y - textH) : r.y + r.h - y - 8;
   drawProfile(v, { x: x0 - 6, y, w: diagW, h: diagH }, { ea: s.mix.ea, dH: s.mix.dH, numbers: s.numbers });
   const tx = narrow ? x0 : x0 + diagW + 12;
   let ty = narrow ? y + diagH + 4 : y;
   const color = st === 'self' ? v.th.series[3] : st === 'stopped' ? v.th.series[4] : st === 'done' ? v.th.series[2] : v.th.text;
   ty += paragraph(v, v.tr(stKey), tx, ty, textW, { size: 12.5, weight: 650, color, maxLines: 4 }) + 4;
-  if (!s.simple && s.numbers && !(narrow && short)) {
-    const src = s.mix.dHSource === 'lit' ? v.tr('srcLit') : v.tr('srcTable');
-    ty += paragraph(v, `${v.tr('dHis', { h: v.fmt.num(s.mix.dH, 1) })} (${src})`, tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 2;
-    paragraph(v, v.tr(s.mix.dH > 0 ? 'eaModelEndo' : 'eaModel', { e: v.fmt.num(s.mix.ea, 0) }), tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 5, whole: true });
+  if (sources) {
+    ty += paragraph(v, srcText, tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 2;
+    paragraph(v, eaModelText, tx, ty, textW, { size: 11.5, color: v.th.muted, maxLines: 5, whole: true });
   }
 }

@@ -62,7 +62,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'zuendung' || v.mode === 'stoss',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.65, aspectNarrow: 0.43 },
   params: [
     {
       key: 'mode',
