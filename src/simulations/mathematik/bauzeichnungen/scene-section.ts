@@ -37,8 +37,8 @@ export function sectionMessage(v: Pick<View, 'say' | 'fmt' | 'veiled'>, s: Secti
   return verdict === 'good'
     ? v.say(`2s + a ${sign(st.stride)} ${x} cm passt zur Faustregel von 63 cm: So geht sich die Treppe bequem.`, `2s + a ${sign(st.stride)} ${x} cm fits the rule of thumb of 63 cm: the stairs are comfortable.`)
     : verdict === 'short'
-      ? v.say(`2s + a = ${x} cm ist deutlich unter 63 cm: Die Schritte sind kurz. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is well below 63 cm: the steps are short. Change the going or the number of steps.`)
-      : v.say(`2s + a = ${x} cm ist deutlich über 63 cm: Die Schritte sind lang. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is well above 63 cm: the steps are long. Change the going or the number of steps.`);
+      ? v.say(`2s + a = ${x} cm liegt unter der Faustregel von 63 cm: Die Schritte sind kurz. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is below the rule of thumb of 63 cm: the steps are short. Change the going or the number of steps.`)
+      : v.say(`2s + a = ${x} cm liegt über der Faustregel von 63 cm: Die Schritte sind lang. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is above the rule of thumb of 63 cm: the steps are long. Change the going or the number of steps.`);
 }
 
 export function sectionResult(v: Pick<View, 'say' | 'fmt'>, s: SectionState): string {
