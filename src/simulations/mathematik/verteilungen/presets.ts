@@ -14,7 +14,7 @@ export const PRESETS = [
   preset('lotto', 'Lotto 6 aus 49: 3 Richtige', 'Lottery 6 of 49: 3 correct', { mode: 'urne', un: 49, um: 6, uz: 6, uk: 3, uv: true, ud: 30, sd: 4 }),
   preset('kontrolle', 'Kontrolle: 4 defekt von 20', 'Check: 4 faulty of 20', { mode: 'urne', un: 20, um: 4, uz: 5, uk: 0, uv: true, ud: 30, sd: 1 }),
   preset('gross', 'Große Urne: fast binomial', 'Large urn: almost binomial', { mode: 'urne', un: 100, um: 30, uz: 5, uk: 2, uv: true, ud: 30, sd: 2 }),
-  preset('sechs', 'Warten auf die erste Sechs', 'Waiting for the first six', { mode: 'treffer', tp: 0.17, tk: 3, tm: 10, tz: 'versuch', tr: 200, sd: 6 }),
+  preset('sechs', 'Erste Sechs (p = 0,17)', 'First six (p = 0.17)', { mode: 'treffer', tp: 0.17, tk: 3, tm: 10, tz: 'versuch', tr: 200, sd: 6 }),
   preset('fehlversuche', 'Fehlversuche zählen', 'Counting misses', { mode: 'treffer', tp: 0.25, tk: 2, tm: 5, tz: 'fehl', tr: 200, sd: 9 }),
   preset('warten', 'Wartezeit: höchstens 2 h', 'Waiting at most 2 h', { mode: 'warte', wa: 'flaeche', rt: 0.5, wt: 2 }),
   preset('dichte', 'Dichte über 1 (λ = 2/h)', 'Density above 1 (λ = 2/h)', { mode: 'warte', wa: 'flaeche', rt: 2, wt: 0.5 }),

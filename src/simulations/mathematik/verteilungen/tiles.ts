@@ -9,7 +9,6 @@ export const IMAGES = {
   headset: 'headset.webp',
   handy: 'handy.webp',
   autoOben: 'auto-oben.webp',
-  auto: 'auto.webp',
   ampel: 'ampel.webp',
   buch: 'buch.webp',
   lupe: 'lupe.webp',
@@ -33,23 +32,14 @@ export const IMAGES = {
   karten: 'spielkarten-faecher.webp',
   holzkiste: 'holzkiste.webp',
   lostrommel: 'lostrommel.webp',
-  urne: 'urne.webp',
-  stahlkugel: 'stahlkugel.webp',
   messschieber: 'messschieber.webp',
   abfuellanlage: 'abfuellanlage.webp',
   chip: 'chip.webp',
   festplatte: 'festplatte.webp',
   rauchmelder: 'rauchmelder.webp',
   gluehlampe: 'gluehlampe.webp',
-  led: 'led-lampe.webp',
   ausweiskarte: 'ausweiskarte.webp',
   eierkarton: 'eierkarton.webp',
-  server: 'server.webp',
-  heimrouter: 'heimrouter.webp',
-  kassenscanner: 'kassenscanner.webp',
-  kassenbon: 'kassenbon.webp',
-  regenwolke: 'regenwolke.webp',
-  meteorit: 'meteorit.webp',
 } as const;
 export type ImageKey = keyof typeof IMAGES;
 
@@ -57,7 +47,6 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   headset: L('Headset der Hotline', 'Helpline headset'),
   handy: L('Anrufe am Handy', 'Calls on a phone'),
   autoOben: L('Auto von oben', 'Car from above'),
-  auto: L('Vorbeifahrendes Auto', 'Passing car'),
   ampel: L('Ampel an der Kreuzung', 'Lights at a crossing'),
   buch: L('Buchseiten', 'Pages of a book'),
   lupe: L('Lupe zum Prüfen', 'Magnifier for checking'),
@@ -81,23 +70,14 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   karten: L('Spielkarten', 'Playing cards'),
   holzkiste: L('Lieferkiste', 'Delivery crate'),
   lostrommel: L('Lostrommel beim Schulfest', 'Raffle drum at a school fete'),
-  urne: L('Urne (Glasgefäß)', 'Urn (glass jar)'),
-  stahlkugel: L('Stahlkugel', 'Steel ball'),
   messschieber: L('Messschieber', 'Calliper'),
   abfuellanlage: L('Abfüllanlage', 'Filling line'),
   chip: L('Elektronischer Baustein', 'Electronic chip'),
   festplatte: L('Festplatte', 'Hard disk'),
   rauchmelder: L('Rauchmelder', 'Smoke alarm'),
   gluehlampe: L('Glühlampe', 'Light bulb'),
-  led: L('LED-Lampe', 'LED lamp'),
   ausweiskarte: L('Ausweiskarte', 'ID card'),
   eierkarton: L('Eierkarton', 'Egg carton'),
-  server: L('Serverschrank', 'Server rack'),
-  heimrouter: L('Router', 'Router'),
-  kassenscanner: L('Kassenscanner', 'Checkout scanner'),
-  kassenbon: L('Kassenbon', 'Till receipt'),
-  regenwolke: L('Regentropfen', 'Raindrops'),
-  meteorit: L('Meteorit', 'Meteorite'),
 };
 
 function drawPicture(v: View, r: Rect, key: ImageKey): void {
@@ -207,18 +187,6 @@ const clockFace = (p: Pen, x: number, y: number, r: number): void => {
   p.line([x, y], [x, y - 0.62 * r]);
   p.line([x, y], [x + 0.45 * r, y + 0.2 * r]);
 };
-const car = (p: Pen): void => {
-  p.path([[20, 82], [26, 62], [52, 58], [70, 40], [112, 40], [132, 60], [146, 66], [146, 84], [20, 84]], p.fill(0, 0.5), true);
-  p.disc(48, 86, 13, p.grey);
-  p.disc(120, 86, 13, p.grey);
-  p.line([70, 60], [112, 60]);
-};
-const ledLamp = (p: Pen, i: number): void => {
-  p.oval(80, 46, 34, 36, p.fill(i, 0.3));
-  p.box(62, 78, 36, 24, 4, p.grey);
-  n(3, (k) => p.line([64, 84 + k * 6], [96, 84 + k * 6]));
-  p.box(70, 104, 20, 10, 3, p.grey);
-};
 
 const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   headset: (p) => {
@@ -238,7 +206,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(58, 42, 44, 38, 8, p.fill(0, 0.3));
     n(4, (i) => p.box(30 + (i % 2) * 82, i < 2 ? 28 : 84, 18, 8, 2, p.grey));
   },
-  auto: car,
   ampel: (p) => {
     p.box(62, 8, 36, 84, 10, p.grey);
     p.disc(80, 24, 10, p.fill(1, 0.85));
@@ -378,15 +345,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.line([140, 56], [126, 112]);
     p.line([14, 56], [14, 40]);
   },
-  urne: (p) => {
-    p.box(46, 8, 68, 12, 4, p.grey);
-    p.box(34, 20, 92, 92, 18, p.fill(0, 0.15));
-    n(8, (i) => p.disc(52 + (i % 4) * 19, 78 + Math.floor(i / 4) * 19, 9, p.fill(i % 3 === 0 ? 1 : 0, 0.8)));
-  },
-  stahlkugel: (p) => {
-    p.disc(80, 62, 42, p.grey);
-    p.disc(66, 46, 10, p.fill(0, 0.15));
-  },
   messschieber: (p) => {
     p.box(10, 46, 140, 14, 2, p.grey);
     n(14, (i) => p.line([18 + i * 9, 46], [18 + i * 9, i % 5 ? 52 : 56]));
@@ -430,7 +388,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(66, 76, 28, 26, 3, p.grey);
     n(3, (i) => p.line([66, 82 + i * 7], [94, 82 + i * 7]));
   },
-  led: (p) => ledLamp(p, 2),
   ausweiskarte: (p) => {
     p.box(18, 28, 124, 76, 8, p.fill(0, 0.2));
     p.disc(52, 58, 13, p.grey);
@@ -440,37 +397,5 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   eierkarton: (p) => {
     p.box(14, 46, 132, 56, 8, p.fill(3, 0.45));
     n(6, (i) => p.oval(36 + (i % 3) * 44, 62 + Math.floor(i / 3) * 24, 14, 11, p.grey));
-  },
-  server: (p) => {
-    p.box(46, 6, 68, 108, 4, p.grey);
-    n(8, (i) => {
-      p.box(52, 14 + i * 12, 56, 9, 1, p.fill(0, 0.3));
-      p.disc(100, 18.5 + i * 12, 2, p.fill(2, 0.9));
-    });
-  },
-  heimrouter: (p) => {
-    p.box(22, 68, 116, 30, 8, p.grey);
-    p.line([44, 68], [34, 18]);
-    p.line([116, 68], [126, 18]);
-    n(3, (i) => p.disc(66 + i * 14, 84, 3, p.fill(2, 0.9)));
-  },
-  kassenscanner: (p) => {
-    p.path([[40, 30], [104, 26], [116, 46], [96, 54], [96, 100], [74, 104], [66, 54], [42, 52]], p.grey, true);
-    p.line([118, 40], [154, 36]);
-    p.line([118, 46], [154, 54]);
-  },
-  kassenbon: (p) => {
-    p.path([[52, 8], [108, 8], [108, 110], [98, 104], [89, 110], [80, 104], [71, 110], [62, 104], [52, 110]], p.grey, true);
-    n(6, (i) => p.line([60, 24 + i * 12], [100, 24 + i * 12]));
-  },
-  regenwolke: (p) => {
-    p.path([[36, 58], [26, 46], [38, 32], [54, 34], [66, 16], [96, 18], [106, 34], [128, 34], [136, 50], [122, 60]], p.grey, true);
-    n(6, (i) => p.oval(40 + i * 17, 80 + (i % 2) * 18, 4, 7, p.fill(0, 0.8)));
-  },
-  meteorit: (p) => {
-    p.path([[46, 36], [84, 20], [122, 42], [130, 76], [100, 100], [54, 96], [30, 68]], p.fill(4, 0.45), true);
-    p.disc(70, 54, 9, p.grey);
-    p.disc(100, 72, 12, p.grey);
-    p.disc(62, 80, 5, p.grey);
   },
 };

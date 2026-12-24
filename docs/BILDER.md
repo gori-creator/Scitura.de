@@ -7000,3 +7000,58 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `schutz` | `src/assets/sims/mach-zehnder/laserschutzbrille.webp` | 512 × 384 | Aufbau (Laser), Schwacher Laser, Hindernis | Schutzbrille |
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
+
+## Weitere Verteilungen
+
+Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet die Simulation jedes Motiv selbst. Die übrigen Fotos sind aus anderen Simulationen übernommen (Herkunft und Prompt dort).
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik / Motiv |
+|---|---|---|---|---|
+| `headset` | `src/assets/sims/verteilungen/headset.webp` | 512 × 384 | Zählen, Welche passt?, Üben | Bügel mit zwei Muscheln und Mikrofonarm |
+| `handy` | `src/assets/sims/verteilungen/handy.webp` (aus `datenmengen/handy.webp`) | wie dort | Zählen, Welche passt?, Üben | Anrufe am Handy |
+| `autoOben` | `src/assets/sims/verteilungen/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | wie dort | Zählen, Üben | Auto von oben |
+| `ampel` | `src/assets/sims/verteilungen/ampel.webp` | 512 × 384 | Zählen, Üben | Signalmast mit drei Lampen |
+| `buch` | `src/assets/sims/verteilungen/buch.webp` (aus `sprachmodell/buch.webp`) | wie dort | Zählen, Üben | Buchseiten |
+| `lupe` | `src/assets/sims/verteilungen/lupe.webp` (aus `html-css/lupe.webp`) | wie dort | Zählen, Üben | Lupe zum Prüfen |
+| `zaehlrohr` | `src/assets/sims/verteilungen/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Zählen, Wartezeit, Üben | Zählrohr |
+| `zaehlgeraet` | `src/assets/sims/verteilungen/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Zählen, Üben | Zählgerät |
+| `rosinenkuchen` | `src/assets/sims/verteilungen/rosinenkuchen.webp` | 512 × 384 | Zählen, Welche passt?, Üben | Kuchenstück mit Punkten |
+| `brot` | `src/assets/sims/verteilungen/brot.webp` (aus `naehrstoffe/brot.webp`) | wie dort | Zählen, Welche passt?, Üben | Brotscheibe |
+| `muenze` | `src/assets/sims/verteilungen/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Münze |
+| `handzaehler` | `src/assets/sims/verteilungen/handzaehler.webp` (aus `synchronisation/handzaehler.webp`) | wie dort | Welche passt?, Üben | Handzähler |
+| `wuerfel` | `src/assets/sims/verteilungen/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Würfel |
+| `sanduhr` | `src/assets/sims/verteilungen/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Welche passt?, Üben | Sanduhr |
+| `briefumschlag` | `src/assets/sims/verteilungen/briefumschlag.webp` (aus `phishing/briefumschlag.webp`) | wie dort | Üben | Fragebogen im Umschlag |
+| `briefkasten` | `src/assets/sims/verteilungen/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Üben | Briefkasten |
+| `keimschale` | `src/assets/sims/verteilungen/keimschale.webp` | 512 × 384 | Welche passt?, Üben | Schale mit Keimlingen |
+| `leinsamen` | `src/assets/sims/verteilungen/leinsamen.webp` (aus `fette/leinsamen.webp`) | wie dort | Welche passt?, Üben | Saatkörner |
+| `stoppuhr` | `src/assets/sims/verteilungen/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Stoppuhr |
+| `wanduhr` | `src/assets/sims/verteilungen/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Wanduhr |
+| `bahnsteig` | `src/assets/sims/verteilungen/bahnsteig.webp` (aus `zeitdilatation/bahnsteig.webp`) | wie dort | Üben | Bahnsteig |
+| `bushaltestelle` | `src/assets/sims/verteilungen/bushaltestelle.webp` | 512 × 384 | Wartezeit | Wartehäuschen mit Bank |
+| `wartezimmer` | `src/assets/sims/verteilungen/wartezimmer.webp` | 512 × 384 | Wartezeit | drei Stühle |
+| `karten` | `src/assets/sims/verteilungen/spielkarten-faecher.webp` (aus `selection-sort/spielkarten-faecher.webp`) | wie dort | Welche passt?, Üben | Spielkarten |
+| `holzkiste` | `src/assets/sims/verteilungen/holzkiste.webp` (aus `synchronisation/holzkiste.webp`) | wie dort | Urne, Welche passt?, Üben | Lieferkiste |
+| `lostrommel` | `src/assets/sims/verteilungen/lostrommel.webp` | 512 × 384 | Urne | Trommel mit farbigen Kugeln auf Gestell |
+| `messschieber` | `src/assets/sims/verteilungen/messschieber.webp` | 512 × 384 | Welche passt?, Üben | Messschieber |
+| `abfuellanlage` | `src/assets/sims/verteilungen/abfuellanlage.webp` | 512 × 384 | Grenzfall, Welche passt?, Üben | Flaschen auf einem Band |
+| `chip` | `src/assets/sims/verteilungen/chip.webp` (aus `rechenmaschinen/chip.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Elektronischer Baustein |
+| `festplatte` | `src/assets/sims/verteilungen/festplatte.webp` | 512 × 384 | Wartezeit, Üben | offenes Laufwerk mit Scheibe |
+| `rauchmelder` | `src/assets/sims/verteilungen/rauchmelder.webp` | 512 × 384 | Wartezeit, Welche passt?, Üben | runder Melder mit Schlitzen |
+| `gluehlampe` | `src/assets/sims/verteilungen/gluehlampe.webp` (aus `leuchtmittel/gluehlampe.webp`) | wie dort | Grenzfall, Üben | Glühlampe |
+| `ausweiskarte` | `src/assets/sims/verteilungen/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | wie dort | Üben | Ausweiskarte |
+| `eierkarton` | `src/assets/sims/verteilungen/eierkarton.webp` (aus `synchronisation/eierkarton.webp`) | wie dort | Üben | Eierkarton |
+
+### Prompts der neuen Bilder
+
+- `src/assets/sims/verteilungen/headset.webp` (512 × 384, transparent): „A generic black call-centre headset with two ear cushions and a thin microphone boom, standing upright, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/ampel.webp` (512 × 384, transparent): „A generic European traffic light with three round lamps on a short grey pole, all lamps softly lit, no signs attached, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/rosinenkuchen.webp` (512 × 384, transparent): „A slice of simple raisin pound cake with clearly visible raisins on the cut face, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/keimschale.webp` (512 × 384, transparent): „A shallow tray with moist soil and a row of small green seedlings, some spots still empty, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/bushaltestelle.webp` (512 × 384, transparent): „A small modern bus shelter with a bench and a plain round stop pole, empty, no timetable text, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/wartezimmer.webp` (512 × 384, transparent): „A row of three plain waiting-room chairs side by side, empty, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/lostrommel.webp` (512 × 384, transparent): „A small wire raffle drum with a hand crank on a wooden stand, filled with plain coloured balls without any numbers, as used at a school fete, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/messschieber.webp` (512 × 384, transparent): „A stainless steel vernier calliper lying diagonally, plain surface without any scale digits, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/abfuellanlage.webp` (512 × 384, transparent): „A short section of a bottle filling line: four identical clear glass bottles on a steel conveyor under one filling nozzle, no labels, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/festplatte.webp` (512 × 384, transparent): „An opened 3.5 inch computer hard disk drive showing the shiny platter and actuator arm, no stickers, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/rauchmelder.webp` (512 × 384, transparent): „A white round ceiling smoke detector seen at an angle from below, one small red indicator, no printing, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
