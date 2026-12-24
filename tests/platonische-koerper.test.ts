@@ -259,3 +259,10 @@ describe('Aufgabenlinks verraten nichts', () => {
     expect(netNo({ id: 'ikosa', nr: 2.4 })).toBe(2);
   });
 });
+
+describe('Tabelle auf kleinem Platz', () => {
+  it('zeigt die gewählte Zeile immer', async () => {
+    const { visibleRows } = await import('../src/simulations/mathematik/platonische-koerper/table');
+    for (let active = 0; active < 10; active++) for (const h of [60, 90, 120, 150, 400]) expect(visibleRows(10, h, active)).toContain(active);
+  });
+});

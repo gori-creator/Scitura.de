@@ -245,6 +245,12 @@ export function dented(): Poly {
   });
 }
 
+/** Eingedrückte Ecke: die Ecke, die der Mitte am nächsten liegt. */
+export function pitOf(p: Poly): number {
+  const far = p.vertices.map(len);
+  return far.indexOf(Math.min(...far));
+}
+
 /** Dreht den Körper so, dass die Richtung `d` nach oben (+z) zeigt. */
 function rotateToUp(p: Poly, d: V3): Poly {
   const z = unit(d);

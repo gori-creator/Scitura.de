@@ -81,7 +81,7 @@ const count: Maker = (rand, r) => {
     answer: c[what],
     solution: t((_, l) => (l === 'de' ? `${NAMES[id].de}: ${c.f} Flächen, ${c.e} Ecken, ${c.k} Kanten. Probe: ${c.e} − ${c.k} + ${c.f} = 2.` : `${NAMES[id].en}: ${c.f} faces, ${c.e} vertices, ${c.k} edges. Check: ${c.e} − ${c.k} + ${c.f} = 2.`)),
     sketch: { type: 'solid', id },
-    tiles: ['holzkoerper', 'lupe'],
+    tiles: ['holzkoerper', 'papiermodell'],
   };
 };
 
@@ -110,7 +110,7 @@ const atVertex: Maker = (rand, r) => {
     ...choose(rand, vertexOption(p, q), others.map((x) => vertexOption(...SCHLAEFLI[x]))),
     solution: t((_, l) => (l === 'de' ? `${NAMES[id].de}: an jeder Ecke ${q} ${POLYGON[p]!.de}.` : `${NAMES[id].en}: ${q} ${POLYGON[p]!.en} at every vertex.`)),
     sketch: { type: 'solid', id },
-    tiles: ['holzkoerper', 'lupe'],
+    tiles: ['holzkoerper', 'papiermodell'],
   };
 };
 
@@ -294,7 +294,7 @@ export const STATEMENTS: readonly Statement[] = [
     wrong: [L('e − k + f = 2, wie bei jedem Körper.', 'v − e + f = 2, as for every solid.'), L('Er ist konvex.', 'It is convex.'), L('Der Satz gilt nicht, weil die Flächen keine Dreiecke sind.', 'The formula fails because the faces are not triangles.')],
     why: L('16 Ecken, 32 Kanten, 16 Flächen: 16 − 32 + 16 = 0.', '16 vertices, 32 edges, 16 faces: 16 − 32 + 16 = 0.'),
     sketch: { type: 'solid', id: 'rahmen' },
-    tiles: ['bausteine', 'lupe'],
+    tiles: ['bausteine', 'papiermodell'],
   },
   {
     q: L('Der Körper eines klassischen Fußballs: Welche Aussage stimmt?', 'The solid of a classic football: which statement is true?'),
@@ -302,7 +302,7 @@ export const STATEMENTS: readonly Statement[] = [
     wrong: [L('Er ist der sechste platonische Körper.', 'It is the sixth platonic solid.'), L('Er hat 32 Ecken.', 'It has 32 vertices.'), L('An jeder Ecke stoßen 5 Flächen zusammen.', 'Five faces meet at every vertex.')],
     why: L('12 Fünfecke und 20 Sechsecke; 60 Ecken mit je 3 Flächen.', '12 pentagons and 20 hexagons; 60 vertices with 3 faces each.'),
     sketch: { type: 'solid', id: 'fussball' },
-    tiles: ['fussball', 'lupe'],
+    tiles: ['fussball', 'holzkoerper'],
   },
   {
     q: L('Ein Ikosaeder, bei dem eine Spitze nach innen gedrückt ist: Welche Aussage stimmt?', 'An icosahedron with one tip pushed inwards: which statement is true?'),

@@ -1,7 +1,7 @@
 /** Ansicht „Eulerscher Polyedersatz“: e − k + f an vielen Körpern, auch mit Loch. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, box, footer, text, titleRow, type Message, type View } from './common';
-import { counts, edges, euler, solid, type SolidId } from './model';
+import { pitOf, counts, edges, euler, solid, type SolidId } from './model';
 import { ARCH_NAMES, COUNTER_NAMES, NAMES, POLYGON } from './names';
 import { drawSolid, radiusOf } from './render';
 import { drawTiles, type ImageKey } from './tiles';
@@ -71,6 +71,7 @@ export function drawEuler(v: View, r: Rect, s: EulerState): void {
       markVertices: s.show === 'e' ? all(p.vertices.length) : undefined,
       color: s.id === 'rahmen' ? v.th.series[3]! : v.th.series[0]!,
       dots: s.show !== 'e',
+      pit: s.id === 'delle' ? pitOf(p) : undefined,
     });
   });
   const items: [ShowId, string, number, string][] = [

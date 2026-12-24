@@ -1,7 +1,7 @@
 /** Ansicht „Die fünf Körper“: drehen, Flächen, Kanten, Ecken zählen, zwei Gegenbeispiele. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { areas, footer, stack, text, titleRow, veilCard, type Message, type View } from './common';
-import { centroid, counts, degrees, edges, facePoints, PLATONIC_IDS, platonic, SCHLAEFLI, solid, type CounterId, type PlatonicId, type Poly } from './model';
+import { pitOf, centroid, counts, degrees, edges, facePoints, PLATONIC_IDS, platonic, SCHLAEFLI, solid, type CounterId, type PlatonicId, type Poly } from './model';
 import { COUNTER_NAMES, NAMES } from './names';
 import { drawSolid, radiusOf } from './render';
 import { drawTable, tableHeight } from './table';
@@ -70,9 +70,8 @@ export function bodyResult(v: Pick<View, 'say'>, s: BodyState): string {
 /** Färbt die fünf Flächen der Delle, damit man sie als Vertiefung erkennt. */
 function dentColor(p: Poly, s: BodyState, v: View): ((f: number) => string | undefined) | undefined {
   if (s.id !== 'delle') return undefined;
-  const far = p.vertices.map((q) => Math.hypot(...q));
-  const apex = far.indexOf(Math.min(...far));
-  return (f) => (p.faces[f]!.includes(apex) ? v.th.series[1]! : undefined);
+  const pit = pitOf(p);
+  return (f) => (p.faces[f]!.includes(pit) ? v.th.series[1]! : undefined);
 }
 
 export function drawBodies(v: View, r: Rect, s: BodyState): void {
@@ -99,6 +98,7 @@ export function drawBodies(v: View, r: Rect, s: BodyState): void {
       markEdges: s.mark === 'k' ? set : undefined,
       markVertices: s.mark === 'e' ? set : undefined,
       dots: s.mark !== 'e',
+      pit: s.id === 'delle' ? pitOf(p) : undefined,
     });
     if (s.mark === 'f' && !v.veiled) {
       order.forEach((f, i) => {

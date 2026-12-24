@@ -52,6 +52,8 @@ export interface SolidStyle {
   markVertices?: ReadonlySet<number>;
   markColor?: string;
   dots?: boolean;
+  /** Tiefster Punkt einer Delle: Die Flächen werden zu ihm hin dunkler. */
+  pit?: number;
 }
 
 function path(g: CanvasRenderingContext2D, pts: readonly (readonly [number, number, number])[]): void {
@@ -143,6 +145,19 @@ export function drawSolid(g: CanvasRenderingContext2D, pr: Projector, p: Poly, t
     const order = p.faces.map((_, f) => f).filter((f) => front[f]).sort((a, b) => depth(b) - depth(a));
     for (const f of order) {
       fill(f, 1);
+      if (o.pit !== undefined && p.faces[f]!.includes(o.pit)) {
+        const [cx, cy] = pts[o.pit]!;
+        const far = Math.max(...faceOf(f).map(([x, y]) => Math.hypot(x - cx, y - cy)));
+        const shadow = g.createRadialGradient(cx, cy, 0, cx, cy, far);
+        const dark = th.dark ? th.bg : th.text;
+        shadow.addColorStop(0, withAlpha(dark, 0.6));
+        shadow.addColorStop(1, withAlpha(dark, 0.05));
+        g.save();
+        path(g, faceOf(f));
+        g.fillStyle = shadow;
+        g.fill();
+        g.restore();
+      }
       g.save();
       path(g, faceOf(f));
       g.strokeStyle = edgeColor;
