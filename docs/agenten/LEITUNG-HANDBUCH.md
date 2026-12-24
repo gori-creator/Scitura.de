@@ -189,7 +189,7 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 ## Versteckte Fächer (06.12.2026)
 
-- Chemie ist im Aufbau und versteckt: `hidden: true` in `src/curriculum/chemie.ts`. Seiten werden gebaut (`/de/chemie/`, `/en/chemistry/`), tragen `noindex` (fallen damit aus der Sitemap) und stehen nirgends: Kopfleiste, Startseite, Katalog, Suche, Fußzeile, Kontaktformular, Zahlen.
+- Informatik ist versteckt (Stand 24.12.2026; Chemie ist inzwischen öffentlich): `hidden: true` in `src/curriculum/informatik.ts`. Seiten werden gebaut, tragen `noindex` (fallen damit aus der Sitemap) und stehen nirgends: Kopfleiste, Startseite, Katalog, Suche, Fußzeile, Kontaktformular, Zahlen.
 - Dafür überall `PUBLIC_SUBJECTS` statt `SUBJECTS` verwenden; `readySimulations()` liefert nur Simulationen öffentlicher Fächer. Der Test `tests/versteckte-faecher.test.ts` prüft das (auch, dass Komponenten/Ansichten kein bloßes `SUBJECTS` benutzen).
 - Freischalten: `hidden` entfernen, `status: 'active'`. Farbe Chemie Lila (`--chemistry`), Biologie später Grün.
 - Ablauf: Erst erfasst ein Agent die Chemie-Lehrpläne aller 16 Länder (`docs/lehrplaene/<land>-gymnasium-chemie.*`, Übersicht `docs/lehrplaene/CHEMIE-UEBERSICHT.md`), dann Planung und Qualitätsmaßstab, erst danach Simulationen.

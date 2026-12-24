@@ -2,6 +2,48 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
+
+Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `kupfer` | `src/assets/sims/baendermodell/kupfer.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Besetzung, Widerstand, Üben | gezeichnet (Drahtrolle); Prompt dort |
+| `magnesium` | `src/assets/sims/baendermodell/magnesiumband.webp` | 512 × 384 | `baendermodell`: Leiter/Halbleiter/Isolator (Magnesium); Üben | gezeichnet (aufgerolltes Band); noch nicht geliefert (Runde 157); Prompt: A loosely coiled ribbon of silvery-grey magnesium metal, matte surface |
+| `germanium` | `src/assets/sims/baendermodell/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Brocken); Prompt dort |
+| `galliumarsenid` | `src/assets/sims/baendermodell/galliumarsenid.webp` (aus `halbleiter-solarzelle/galliumarsenid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht | gezeichnet (gespaltene Scheibe); Prompt dort |
+| `siliciumcarbid` | `src/assets/sims/baendermodell/siliciumcarbid.webp` (aus `halbleiter-solarzelle/siliciumcarbid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Kristallbrocken); Prompt dort |
+| `diamant` | `src/assets/sims/baendermodell/diamant.webp` (aus `halbleiter-solarzelle/diamant.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Licht, Üben | gezeichnet (geschliffener Stein); Prompt dort |
+| `quarz` | `src/assets/sims/baendermodell/quarzglas.webp` (aus `halbleiter-solarzelle/quarzglas.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Licht, Üben | gezeichnet (Glasrohr); Prompt dort |
+| `wafer` | `src/assets/sims/baendermodell/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben, alle Ansichten mit Silizium | gezeichnet (Scheibe mit Raster); Prompt dort |
+| `solarzelle` | `src/assets/sims/baendermodell/solarzelle.webp` (aus `halbleiter-solarzelle/solarzelle.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben | gezeichnet (Zelle mit Linien); Prompt dort |
+| `solarpanel` | `src/assets/sims/baendermodell/solarpanel.webp` (aus `energieversorgung/solarpanel.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Modul auf Stützen); Prompt dort |
+| `chip` | `src/assets/sims/baendermodell/chip.webp` (aus `potentialtopf/chip.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Gehäuse mit Beinen); Prompt dort |
+| `led` | `src/assets/sims/baendermodell/led.webp` (aus `diode-transistor/led.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben | gezeichnet (Diode mit Beinen); Prompt dort |
+| `ledlampe` | `src/assets/sims/baendermodell/led-lampe.webp` (aus `potentialtopf/led.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Lampe mit Sockel); Prompt dort |
+| `ledfarben` | `src/assets/sims/baendermodell/leuchtdioden-farben.webp` | 512 × 384 | `baendermodell`: Licht (Leuchtdiode); Üben | gezeichnet (drei LEDs in Rot, Grün, Blau); noch nicht geliefert (Runde 157); Prompt: Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible |
+| `monitor` | `src/assets/sims/baendermodell/monitor.webp` (aus `potentialtopf/monitor.webp`) | wie dort | `baendermodell`: Licht | gezeichnet (Bildschirm); Prompt dort |
+| `fernbedienung` | `src/assets/sims/baendermodell/fernbedienung.webp` (aus `batterien-akkus/fernbedienung.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Gerät mit Tasten); Prompt dort |
+| `prisma` | `src/assets/sims/baendermodell/prisma.webp` (aus `potentialtopf/prisma.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Prisma mit Farben); Prompt dort |
+| `sonnencreme` | `src/assets/sims/baendermodell/sonnencreme.webp` (aus `potentialtopf/sonnencreme.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Tube); Prompt dort |
+| `cdspigment` | `src/assets/sims/baendermodell/cadmiumgelb.webp` | 512 × 384 | `baendermodell`: Licht (Cadmiumsulfid) | gezeichnet (gelbes Pulver in Schale); noch nicht geliefert (Runde 157); Prompt: A small glass dish with a neat heap of bright yellow pigment powder |
+| `spule` | `src/assets/sims/baendermodell/kupferspule.webp` (aus `magnetfeld-spule/kupferspule.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Wicklung); Prompt dort |
+| `mast` | `src/assets/sims/baendermodell/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Widerstand, Üben | gezeichnet (Gittermast); Prompt dort |
+| `toaster` | `src/assets/sims/baendermodell/toaster.webp` (aus `stromwirkungen/toaster.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Toaster); Prompt dort |
+| `gluehlampe` | `src/assets/sims/baendermodell/gluehlampe.webp` (aus `einfacher-stromkreis/gluehlampe.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Lampe); Prompt dort |
+| `heizplatte` | `src/assets/sims/baendermodell/heizplatte.webp` (aus `teilchenmodell/heizplatte.webp`) | wie dort | `baendermodell`: Besetzung, Üben | gezeichnet (Platte); Prompt dort |
+| `thermometer` | `src/assets/sims/baendermodell/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | wie dort | `baendermodell`: Besetzung, Üben | gezeichnet (Thermometer); Prompt dort |
+| `netzgeraet` | `src/assets/sims/baendermodell/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | wie dort | `baendermodell`: Stoffe, Widerstand, Üben | gezeichnet (Gehäuse mit Buchsen); Prompt dort |
+| `messgeraet` | `src/assets/sims/baendermodell/messgeraet.webp` (aus `ohmsches-gesetz/messgeraet.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Handgerät); Prompt dort |
+| `pt100` | `src/assets/sims/baendermodell/pt100-fuehler.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Metallhülse mit Kabel); noch nicht geliefert (Runde 157); Prompt: A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable |
+| `fieberthermometer` | `src/assets/sims/baendermodell/fieberthermometer.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Thermometer mit leerer Anzeige); noch nicht geliefert (Runde 157); Prompt: A generic white digital clinical thermometer with a blank display and a metal tip |
+| `stabmagnet` | `src/assets/sims/baendermodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | `baendermodell`: Supraleitung, Üben | gezeichnet (Stabmagnet); Prompt dort |
+| `schwebeversuch` | `src/assets/sims/baendermodell/schwebeversuch.webp` | 512 × 384 | `baendermodell`: Supraleitung (Schweben); Üben | gezeichnet (Magnet über schwarzer Scheibe); noch nicht geliefert (Runde 157); Prompt: A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist |
+| `stickstoff` | `src/assets/sims/baendermodell/stickstoffgefaess.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Gefäß mit Nebel); noch nicht geliefert (Runde 157); Prompt: A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing |
+| `mrt` | `src/assets/sims/baendermodell/mrt-geraet.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Ring mit Liege); noch nicht geliefert (Runde 157); Prompt: A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table |
+| `maglev` | `src/assets/sims/baendermodell/magnetschwebebahn.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Zug über Fahrbahn); noch nicht geliefert (Runde 157); Prompt: A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering |
+| `supraleiterkabel` | `src/assets/sims/baendermodell/supraleiterkabel.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (Querschnitt mit Bändern); noch nicht geliefert (Runde 157); Prompt: A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation |
+| `beschleuniger` | `src/assets/sims/baendermodell/beschleunigermagnet.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (blaues Rohr auf Stützen); noch nicht geliefert (Runde 157); Prompt: A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering |
 ## Solarzelle (`solarzelle`)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
@@ -7473,3 +7515,80 @@ Steckbrief: `docs/steckbriefe/dynamische-systeme.md`. 21 Fotos sind aus anderen 
 | `marienkaefer` | `src/assets/sims/dynamische-systeme/marienkaefer.webp` | 512 × 384 | Räuber und Beute im Kleinen | Käfer und Blattläuse; Prompt Runde 160 Nr. 10 |
 | `hecht` | `src/assets/sims/dynamische-systeme/hecht.webp` | 512 × 384 | Raubfisch Hecht | schlanker Fisch; Prompt Runde 160 Nr. 11 |
 | `feldstation` | `src/assets/sims/dynamische-systeme/feldstation.webp` | 512 × 384 | Messen für die Wettervorhersage | Kasten mit Lamellen und Windmesser; Prompt Runde 160 Nr. 12 |
+## Zahlensysteme und alte Zahlschriften (`zahlensysteme`)
+
+Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 159 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 159 Nr. 13, bis dahin `thumb.svg`. Alle Zahlzeichen, Ziffern, Bündel und das Zifferblatt sind immer gezeichnet; die Fotos stehen als Kacheln daneben.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `abakus` | `src/assets/sims/zahlensysteme/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Vergleichen | gezeichnete Ersatzgrafik: Rahmen mit Perlen; Prompt wie dort |
+| `eierkarton` | `src/assets/sims/zahlensysteme/eierkarton.webp` (aus `synchronisation/eierkarton.webp`) | 512 × 384 | Bündeln zu je 10 | gezeichnete Ersatzgrafik: Karton mit zehn Mulden; Prompt wie dort |
+| `muenzen` | `src/assets/sims/zahlensysteme/muenzen.webp` (aus `handlungsreisender/muenzen.webp`) | 384 × 384 | Bündeln zu je 5 | gezeichnete Ersatzgrafik: Münzstapel; Prompt wie dort |
+| `paeckchen` | `src/assets/sims/zahlensysteme/paeckchen.webp` (aus `waagemodell/paeckchen.webp`) | 291 × 293 | Bündeln zu je 8, Üben | gezeichnete Ersatzgrafik: verschnürtes Päckchen; Prompt wie dort |
+| `holzkiste` | `src/assets/sims/zahlensysteme/holzkiste.webp` (aus `synchronisation/holzkiste.webp`) | 512 × 512 | Bündeln, Üben | gezeichnete Ersatzgrafik: Kiste mit Strebe; Prompt wie dort |
+| `schubladen` | `src/assets/sims/zahlensysteme/schubladen.webp` (aus `html-css/schubladen.webp`) | 512 × 384 | Stellenwerte: Fächer der Reihe nach | gezeichnete Ersatzgrafik: Kommode; Prompt wie dort |
+| `wachstafel` | `src/assets/sims/zahlensysteme/wachstafel.webp` (aus `transposition/wachstafel.webp`) | 512 × 384 | Römische Zahlen, Üben | gezeichnete Ersatzgrafik: Doppeltafel mit Griffel; Prompt wie dort |
+| `zaehlwerk` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` (aus `binaer-rechnen/zaehlwerk.webp`) | 384 × 384 | Stellenwerte: Weiterzählen | gezeichnete Ersatzgrafik: Zählwerk; Prompt wie dort |
+| `knochenfund` | `src/assets/sims/zahlensysteme/knochenfund.webp` (aus `atombau/knochenfund.webp`) | 800 × 600 | Babylon: Funde | gezeichnete Ersatzgrafik: Knochen im Boden; Prompt wie dort |
+| `kirchturm` | `src/assets/sims/zahlensysteme/kirchturm.webp` (aus `sin-cos-tan-dreieck/kirchturm.webp`) | 320 × 960 | Römische Uhr | gezeichnete Ersatzgrafik: Turm mit Uhr; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/zahlensysteme/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | 512 × 768 | Unsere Zeit, Üben | gezeichnete Ersatzgrafik: Sanduhr; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/zahlensysteme/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | 384 × 384 | Unsere Zeit | gezeichnete Ersatzgrafik: Stoppuhr; Prompt wie dort |
+| `notizblock` | `src/assets/sims/zahlensysteme/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Block mit Stift; Prompt wie dort |
+| `muschelschale` | `src/assets/sims/zahlensysteme/muschelschale.webp` (aus `zellulaere-automaten/muschelschale.webp`) | 384 × 384 | Maya: Zeichen für die leere Stelle | gezeichnete Ersatzgrafik: Muschel; Prompt wie dort |
+| `perlen` | `src/assets/sims/zahlensysteme/perlen.webp` (aus `zeichencodierung/perlen.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Perlenschnur; Prompt wie dort |
+| `bausteine` | `src/assets/sims/zahlensysteme/bausteine.webp` (aus `html-css/bausteine.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Klötze; Prompt wie dort |
+| `tontafel` | `src/assets/sims/zahlensysteme/tontafel.webp` | 512 × 384 | Babylon, Üben | gezeichnete Ersatzgrafik: weiche Tafel mit Griffel; Prompt Runde 159 Nr. 1 |
+| `papyrus` | `src/assets/sims/zahlensysteme/papyrus.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: Blatt mit Fasern und Schreibrohr; Prompt Runde 159 Nr. 2 |
+| `pyramiden` | `src/assets/sims/zahlensysteme/pyramiden.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: zwei Pyramiden mit Sonne; Prompt Runde 159 Nr. 3 |
+| `triumphbogen` | `src/assets/sims/zahlensysteme/triumphbogen.webp` | 512 × 384 | Jahreszahl am Haus, Üben | gezeichnete Ersatzgrafik: Bogen mit leerem Feld; Prompt Runde 159 Nr. 4 |
+| `meilenstein` | `src/assets/sims/zahlensysteme/meilenstein.webp` | 512 × 384 | Römische Zahlen aufbauen und lesen | gezeichnete Ersatzgrafik: runder Stein mit Linien; Prompt Runde 159 Nr. 5 |
+| `sonnenuhr` | `src/assets/sims/zahlensysteme/sonnenuhr.webp` | 512 × 384 | Römische Uhr, Üben | gezeichnete Ersatzgrafik: Scheibe mit Schattenwerfer; Prompt Runde 159 Nr. 6 |
+| `kerbholz` | `src/assets/sims/zahlensysteme/kerbholz.webp` | 512 × 384 | Bündeln zu je 5, Vergleichen | gezeichnete Ersatzgrafik: Stab mit Kerben; Prompt Runde 159 Nr. 7 |
+| `rechenbrett` | `src/assets/sims/zahlensysteme/rechenbrett.webp` | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Brett mit Linien und Steinen; Prompt Runde 159 Nr. 8 |
+| `eierpalette` | `src/assets/sims/zahlensysteme/eierpalette.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Paletten mit Mulden; Prompt Runde 159 Nr. 9 |
+| `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
+| `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
+| `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Tunneleffekt (`tunneleffekt`)
+
+Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|
+| `chip` | `src/assets/sims/tunneleffekt/chip.webp` (aus `potentialtopf/chip.webp`) | 512 × 384 | Welle, Technik | Mikrochip; Prompt wie dort |
+| `wafer` | `src/assets/sims/tunneleffekt/siliciumscheibe.webp` (aus `potentialtopf/siliciumscheibe.webp`) | 384 × 384 | Welle, Durchlass | Scheibe; Prompt wie dort |
+| `lupe` | `src/assets/sims/tunneleffekt/lupe.webp` (aus `potentialtopf/lupe.webp`) | 512 × 512 | Welle, Aufgaben | Lupe; Prompt wie dort |
+| `oszi` | `src/assets/sims/tunneleffekt/oszilloskop.webp` (aus `potentialtopf/oszilloskop.webp`) | 768 × 512 | Welle, Aufgaben | Messgerät; Prompt wie dort |
+| `sonne` | `src/assets/sims/tunneleffekt/sonne.webp` (aus `standardmodell/sonne.webp`) | 401 × 401 | Technik (Sonne) | Sonne; Prompt wie dort |
+| `uranerz` | `src/assets/sims/tunneleffekt/uranerz.webp` (aus `standardmodell/uranerz.webp`) | 800 × 600 | Alphazerfall | Gesteinsbrocken; Prompt wie dort |
+| `zaehlrohr` | `src/assets/sims/tunneleffekt/zaehlrohr.webp` (aus `standardmodell/zaehlrohr.webp`) | 640 × 384 | Vergleich, Alphazerfall | Zählrohr; Prompt wie dort |
+| `goldfolie` | `src/assets/sims/tunneleffekt/goldfolie.webp` (aus `standardmodell/goldfolie.webp`) | 800 × 600 | Alphazerfall | Folie; Prompt wie dort |
+| `berg` | `src/assets/sims/tunneleffekt/berg.webp` (aus `standardmodell/berg.webp`) | 1280 × 852 | Vergleich, Durchlass | Berg; Prompt wie dort |
+| `fussball` | `src/assets/sims/tunneleffekt/fussball.webp` (aus `kleine-schritte/fussball.webp`) | 256 × 256 | Vergleich, Aufgaben | Ball; Prompt wie dort |
+| `handy` | `src/assets/sims/tunneleffekt/handy.webp` (aus `mikrocontroller/handy.webp`) | 265 × 565 | Technik, Aufgaben | Handy; Prompt wie dort |
+| `steckbrett` | `src/assets/sims/tunneleffekt/steckbrett.webp` (aus `mikrocontroller/steckbrett.webp`) | 512 × 384 | Tunneldiode, Aufgaben | Steckbrett; Prompt wie dort |
+| `sdkarte` | `src/assets/sims/tunneleffekt/speicherkarte.webp` (aus `computer-aufbau/speicherkarte.webp`) | 384 × 384 | Flash-Speicher | Karte; Prompt wie dort |
+| `laptop` | `src/assets/sims/tunneleffekt/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 512 × 384 | Flash-Speicher | Laptop; Prompt wie dort |
+| `kamera` | `src/assets/sims/tunneleffekt/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | Flash-Speicher, Aufgaben | Kamera; Prompt wie dort |
+| `germanium` | `src/assets/sims/tunneleffekt/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | 384 × 384 | Welle, Aufgaben | Brocken; Prompt wie dort |
+| `graphit` | `src/assets/sims/tunneleffekt/graphit.webp` (aus `nanomaterialien/graphit.webp`) | 512 × 512 | Mikroskop | Schichtkristall; Prompt wie dort |
+| `gold` | `src/assets/sims/tunneleffekt/goldbarren.webp` (aus `nanomaterialien/goldbarren.webp`) | 640 × 256 | Durchlass | Barren; Prompt wie dort |
+| `kupfer` | `src/assets/sims/tunneleffekt/kupferdraht.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | 512 × 512 | Welle | Drahtrolle; Prompt wie dort |
+| `wolfram` | `src/assets/sims/tunneleffekt/wolfram.webp` (aus `metallbindung/wolfram.webp`) | 384 × 384 | Mikroskop | Metallstab; Prompt wie dort |
+| `papier` | `src/assets/sims/tunneleffekt/papier.webp` (aus `radioaktivitaet/papier.webp`) | 384 × 384 | Durchlass | Blatt; Prompt wie dort |
+| `blei` | `src/assets/sims/tunneleffekt/bleiblock.webp` (aus `radioaktivitaet/bleiblock.webp`) | 384 × 512 | Durchlass | Block; Prompt wie dort |
+| `tennis` | `src/assets/sims/tunneleffekt/tennis.webp` (aus `nanomaterialien/tennis.webp`) | 224 × 256 | Vergleich, Aufgaben | Schläger; Prompt wie dort |
+| `salz` | `src/assets/sims/tunneleffekt/salzkristall.webp` (aus `kristalle/salzkristall.webp`) | 512 × 512 | Aufgaben | Kristall; Prompt wie dort |
+| `batterie` | `src/assets/sims/tunneleffekt/batterie.webp` (aus `mikrocontroller/batterie.webp`) | 350 × 307 | Technik | Batterie; Prompt wie dort |
+| `rampe` | `src/assets/sims/tunneleffekt/skateboard-rampe.webp` | 512 × 384 | Vergleich, Aufgaben | Rampe mit Brett; Prompt Runde 158 Nr. 1 |
+| `murmelbahn` | `src/assets/sims/tunneleffekt/murmelbahn.webp` | 512 × 384 | Vergleich, Aufgaben | Bahn mit Kugel; Prompt Runde 158 Nr. 2 |
+| `rtm` | `src/assets/sims/tunneleffekt/rtm-geraet.webp` | 512 × 384 | Mikroskop, Aufgaben | Gerät mit Spitze; Prompt Runde 158 Nr. 3 |
+| `spitze` | `src/assets/sims/tunneleffekt/wolframspitze.webp` | 512 × 384 | Mikroskop, Aufgaben | Spitze; Prompt Runde 158 Nr. 4 |
+| `vakuum` | `src/assets/sims/tunneleffekt/vakuumkammer.webp` | 512 × 384 | Mikroskop | Kammer; Prompt Runde 158 Nr. 5 |
+| `piezo` | `src/assets/sims/tunneleffekt/piezoelement.webp` | 512 × 384 | Mikroskop, Aufgaben | Kristallscheibe; Prompt Runde 158 Nr. 6 |
+| `usbstick` | `src/assets/sims/tunneleffekt/usb-stick.webp` | 512 × 384 | Flash-Speicher, Aufgaben | Stick; Prompt Runde 158 Nr. 7 |
+| `ssd` | `src/assets/sims/tunneleffekt/ssd.webp` | 512 × 384 | Flash-Speicher | Gehäuse; Prompt Runde 158 Nr. 8 |
+| `diode` | `src/assets/sims/tunneleffekt/tunneldiode.webp` | 512 × 384 | Tunneldiode, Aufgaben | Bauteil; Prompt Runde 158 Nr. 9 |
+| `gluehstrumpf` | `src/assets/sims/tunneleffekt/gluehstrumpf.webp` | 512 × 384 | Alphazerfall | Netzstrumpf; Prompt Runde 158 Nr. 10 |
+| `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
+| `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
