@@ -227,7 +227,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       const top = y + 6 + Math.max(0, (free - 2 * h - 8) / 2);
       photos(v, x, top, full, top + h, list);
       photos(v, x, top + h + 8, full, top + 2 * h + 8, list.slice(2));
-    } else photos(v, x, Math.max(end - band, y + 4), full, end, list);
+    } else {
+      const h = Math.min(162, Math.max(band, free));
+      const top = Math.max(y + 4, end - h - Math.max(0, free - h) / 2);
+      photos(v, x, top, full, Math.min(end, top + h), list);
+    }
   } else {
     const h = Math.min(260, Math.max(band, free));
     const top = Math.max(y + 4, end - h - Math.max(0, free - h) / 2);
