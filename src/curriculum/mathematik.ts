@@ -611,6 +611,22 @@ export const mathematik: Subject = {
               ['scale factor', 'similar', 'similarity', 'enlargement', 'reduction', 'area', 'surface area', 'volume', 'unit cube', 'square', 'cube', 'cuboid', 'cube root', 'scale', 'pizza', 'surface to volume'],
             ),
           },
+          {
+            id: 'goldener-schnitt',
+            status: 'ready',
+            slug: L('goldener-schnitt', 'golden-ratio'),
+            title: L('Der goldene Schnitt', 'The golden ratio'),
+            summary: L(
+              'Eine Strecke so teilen, dass zwei Verhältnisse gleich sind: konstruieren, im Fünfeck und bei Fibonacci-Zahlen wiederfinden und nachmessen, was wirklich golden ist.',
+              'Divide a segment so that two ratios are equal: construct it, find it in the pentagon and in Fibonacci numbers, and measure what is really golden.',
+            ),
+            grades: [9, 10],
+            kmk: ['M-L4', 'M-L3', 'M-K2', 'M-K5'],
+            keywords: L(
+              ['goldener Schnitt', 'goldene Zahl', 'Phi', 'φ', 'Teilverhältnis', 'Konstruktion', 'Zirkel und Lineal', 'goldenes Rechteck', 'Spirale', 'Fünfeck', 'Pentagramm', 'goldenes Dreieck', 'Fibonacci', 'goldener Winkel', 'Blattstellung', 'DIN A4', 'Kettenbruch', 'quadratische Gleichung', 'Ähnlichkeit'],
+              ['golden ratio', 'golden section', 'phi', 'φ', 'division', 'construction', 'compass and ruler', 'golden rectangle', 'spiral', 'pentagon', 'pentagram', 'golden triangle', 'Fibonacci', 'golden angle', 'phyllotaxis', 'A4', 'continued fraction', 'quadratic equation', 'similarity'],
+            ),
+          },
         ]),
         topic('trigonometrie-dreieck', L('Trigonometrie im Dreieck', 'Trigonometry in triangles'), [
           {
