@@ -7,7 +7,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, type AtomColors } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, label, loc, measure, paragraph, pill, type View } from './common';
 import { stereoOutcome, SUBSTRATE_NAME, type AttackSide, type StereoSubstrate } from './model';
 
 export interface StereoView {
@@ -77,8 +77,8 @@ function sceneAtoms(s: StereoView): { atoms: Atom3[]; bonds: Bond3[]; partial: [
   } else {
     const zCis = s.substrate === 'zbuten';
     // C1: CH3 hinten links, H vorn; C2: CH3 hinten (Z) oder vorn (E)
-    atoms.push({ el: 'C', x: -1.35, d: 1.0, z: 0, text: 'CH₃', r: 0.42 }, { el: 'H', x: -1.15, d: -0.9, z: 0 });
-    atoms.push(zCis ? { el: 'C', x: 1.35, d: 1.0, z: 0, text: 'CH₃', r: 0.42 } : { el: 'C', x: 1.35, d: -1.0, z: 0, text: 'CH₃', r: 0.42 }, zCis ? { el: 'H', x: 1.15, d: -0.9, z: 0 } : { el: 'H', x: 1.15, d: 0.9, z: 0 });
+    atoms.push({ el: 'C', x: -1.6, d: 1.0, z: 0, text: 'CH₃', r: 0.42 }, { el: 'H', x: -1.15, d: -0.9, z: 0 });
+    atoms.push(zCis ? { el: 'C', x: 1.5, d: 1.0, z: 0, text: 'CH₃', r: 0.42 } : { el: 'C', x: 1.6, d: -1.0, z: 0, text: 'CH₃', r: 0.42 }, zCis ? { el: 'H', x: 1.15, d: -0.9, z: 0 } : { el: 'H', x: 1.15, d: 0.9, z: 0 });
     bonds.push([0, 2], [0, 3], [1, 4], [1, 5]);
     plane = [
       { x: -2.1, d: -1.6 },
@@ -135,12 +135,19 @@ export function drawStereo(v: View, r: Rect, s: StereoView): void {
   card(v, mainR);
   const y = cardTitle(v, mainR, `${loc(v, SUBSTRATE_NAME[s.substrate])} + Br_{2}`, v.th.series[0]);
   // Seitenwahl
-  const pw = Math.min(150, (mainR.w - 40) / 2);
-  pill(v, 'side-unten', { x: mainR.x + mainR.w - 14 - pw * 2 - 8, y: mainR.y + 8, w: pw, h: 26 }, v.tr('attackBelow'), { active: s.side === 'unten', size: 11.5 });
-  pill(v, 'side-oben', { x: mainR.x + mainR.w - 14 - pw, y: mainR.y + 8, w: pw, h: 26 }, v.tr('attackAbove'), { active: s.side === 'oben', size: 11.5 });
+  const pw = Math.min(150, (mainR.w - 36) / 2);
+  // Passen die Knöpfe nicht neben die Überschrift, kommen sie darunter
+  const title = `${loc(v, SUBSTRATE_NAME[s.substrate])} + Br_{2}`;
+  const below = measure(v, title, 14, 650) + 36 + pw * 2 + 8 + 14 > mainR.w;
+  const py = below ? y : mainR.y + 8;
+  pill(v, 'side-unten', { x: mainR.x + mainR.w - 14 - pw * 2 - 8, y: py, w: pw, h: 26 }, v.tr('attackBelow'), { active: s.side === 'unten', size: 11.5 });
+  pill(v, 'side-oben', { x: mainR.x + mainR.w - 14 - pw, y: py, w: pw, h: 26 }, v.tr('attackAbove'), { active: s.side === 'oben', size: 11.5 });
   const scene = sceneAtoms(s);
-  const area: Rect = { x: mainR.x + 10, y: y + 18, w: mainR.w - 20, h: mainR.y + mainR.h - y - 70 };
-  const u = Math.min(area.w / 6.8, area.h / 8.2);
+  const top = below ? y + 30 : y + 18;
+  const area: Rect = { x: mainR.x + 10, y: top, w: mainR.w - 20, h: mainR.y + mainR.h - top - 52 };
+  // Am Ende (Produkt) sind die Atome nah an der Ebene: dann größer zeichnen
+  const grow = scene.blocked ? 0 : smooth((s.progress - 0.82) / 0.18);
+  const u = lerp(Math.min(area.w / 6.8, area.h / 8.2), Math.min(area.w / 6.4, area.h / 5.8), grow);
   const cx = area.x + area.w / 2;
   const cy = area.y + area.h * 0.52;
   const P = (x: number, d: number, z: number) => ({ x: cx + (x + d * 0.3) * u, y: cy - z * u - d * 0.55 * u });
@@ -160,7 +167,17 @@ export function drawStereo(v: View, r: Rect, s: StereoView): void {
   g.lineWidth = 1;
   g.stroke();
   g.restore();
-  label(v, v.tr('planeLabel'), P(scene.plane[1]!.x, scene.plane[1]!.d, 0).x - 4, P(scene.plane[1]!.x, scene.plane[1]!.d, 0).y + 10, { size: 11, align: 'right', color: v.th.muted });
+  // Legende unten rechts (wie „unten“ links), dort liegen nie Kugeln
+  const planeText = v.tr('planeLabel');
+  const legendY = cy + 2.6 * u;
+  const legendX = mainR.x + mainR.w - 16 - measure(v, planeText, 11);
+  g.save();
+  g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.25 : 0.18);
+  g.strokeStyle = withAlpha(v.th.series[0]!, 0.6);
+  g.fillRect(legendX - 20, legendY - 5, 14, 10);
+  g.strokeRect(legendX - 20, legendY - 5, 14, 10);
+  g.restore();
+  label(v, planeText, legendX, legendY, { size: 11, color: v.th.muted });
   label(v, v.tr('above'), cx - 2.9 * u, cy - 2.6 * u, { size: 11.5, color: v.th.muted });
   label(v, v.tr('below'), cx - 2.9 * u, cy + 2.6 * u, { size: 11.5, color: v.th.muted });
 
@@ -216,7 +233,7 @@ export function drawStereo(v: View, r: Rect, s: StereoView): void {
     g.stroke();
     g.restore();
     const txt = a.text ?? (a.el === 'Br' ? 'Br' : '');
-    if (txt) label(v, txt, p.x, p.y, { size: Math.max(10, rad * 0.75), align: 'center', weight: 650, color: '#ffffff' });
+    if (txt) label(v, txt, p.x, p.y, { size: Math.max(11, rad * 0.75), align: 'center', weight: 650, color: '#ffffff' });
   }
 
   // Bromonium-Ladung und Sperre

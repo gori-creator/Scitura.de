@@ -372,8 +372,8 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
   let y = cardTitle(v, mainR, `${loc(v, step.title)}`, v.th.series[0]);
   const sc = sceneFor(s.reaction, s.step);
   const style = s.style;
-  const eqH = s.hetero && !s.simple ? 96 : 66;
-  const textH = narrow ? 64 : 58;
+  const eqH = s.hetero && !s.simple ? (narrow ? 128 : 112) : 66;
+  const textH = narrow ? 76 : 58;
   const progress = Math.max(0, Math.min(1, s.progress));
   const tm = mechTiming(progress);
   const time = s.time ?? 0;
@@ -467,7 +467,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
     if (narrow) paragraph(v, v.tr('noEquation'), mainR.x + 14, eqY + 6, mainR.w - 28, { size: 12.5, color: v.th.muted, maxLines: 2 });
     else paragraph(v, v.tr('noEquation'), mainR.x + 14, eqY + 8, mainR.w - 28, { size: 13, color: v.th.muted, maxLines: 2 });
   }
-  if (s.hetero && !s.simple) drawHeteroCompare(v, { x: mainR.x + 14, y: eqY + 48, w: mainR.w - 28, h: 44 });
+  if (s.hetero && !s.simple) drawHeteroCompare(v, { x: mainR.x + 14, y: eqY + 48, w: mainR.w - 28, h: 44 }, narrow);
   paragraph(v, loc(v, step.text), mainR.x + 14, mainR.y + mainR.h - textH + 4, mainR.w - 28, { size: 12.5, maxLines: narrow ? 4 : 3 });
 
   // Seitenkarte: Profil und Steckbrief der Reaktion
@@ -511,7 +511,7 @@ export function drawMechanism(v: View, r: Rect, s: MechView): void {
 }
 
 /** Kleiner Vergleich: Heterolyse (Vollpfeil, Ionen) gegen Homolyse (Halbpfeile, Radikale). */
-function drawHeteroCompare(v: View, r: Rect): void {
+function drawHeteroCompare(v: View, r: Rect, narrow: boolean): void {
   const g = v.g;
   const half = r.w / 2;
   const size = 13;
@@ -534,5 +534,6 @@ function drawHeteroCompare(v: View, r: Rect): void {
       drawElectronArrow(g, { from: { x: bx, y: r.y + 23 }, to: { x: bx + 14, y: r.y + 21 }, kind, bend: 0.9, color: v.th.muted, lineWidth: 1.4, head: 6 });
     }
   });
-  label(v, v.tr('heteroNote'), r.x + r.w, r.y + 8, { size: 11, align: 'right', color: v.th.muted });
+  // Erklärung der Pfeile unter den beiden Spalten, damit sie keine Überschrift überdeckt
+  paragraph(v, v.tr('heteroNote'), r.x + 4, r.y + 44, r.w - 8, { size: 11, color: v.th.muted, maxLines: narrow ? 2 : 1 });
 }

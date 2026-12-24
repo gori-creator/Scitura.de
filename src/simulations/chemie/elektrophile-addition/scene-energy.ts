@@ -119,7 +119,9 @@ export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
       g.fillStyle = a === s.addend ? v.th.series[1]! : withAlpha(v.th.series[1]!, 0.45);
       g.fillRect(zeroX - w, sy, w, 12);
       const h = hessEnthalpy(a);
+      let leftEdge = zeroX - w;
       if (!s.simple && h !== null) {
+        leftEdge = Math.min(leftEdge, zeroX - (Math.abs(h) / maxAbs) * barW);
         const hx = zeroX - (Math.abs(h) / maxAbs) * barW;
         g.strokeStyle = v.th.text;
         g.lineWidth = 2;
@@ -129,7 +131,7 @@ export function drawEnergy(v: View, r: Rect, s: EnergyView): void {
         g.stroke();
       }
       g.restore();
-      label(v, v.fmt.signed(d, 0), zeroX - w - 4, sy + 6, { size: 11, align: 'right', color: v.th.muted });
+      label(v, v.fmt.signed(d, 0), leftEdge - 5, sy + 6, { size: 11, align: 'right', color: v.th.muted });
       v.hit(`add-${a}`, { x: sideR.x + 10, y: sy - 2, w: sideR.w - 20, h: 16 });
       sy += 17;
     }
