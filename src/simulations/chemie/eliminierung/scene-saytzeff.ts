@@ -36,17 +36,23 @@ export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
   // linke Karte: Substrat und Base
   card(v, left);
   let y = cardTitle(v, left, v.tr('sayTitle', { s: loc(v, info.name) }), v.th.series[0]);
-  const pw = (left.w - 28 - 8) / 2;
-  // Schrift so wählen, dass der längste Text in die Pille passt
   const texts = [loc(v, SAY_SUBSTRATES.bb.name), loc(v, SAY_SUBSTRATES.bmb.name), v.tr('baseSmall'), v.tr('baseBulky')];
-  const fs = Math.max(9.5, Math.min(12, ...texts.map((t) => (12 * (pw - 16)) / Math.max(1, measure(v, t, 12, 650)))));
-  pill(v, 'sub-bb', { x: left.x + 14, y, w: pw, h: 28 }, texts[0]!, { active: s.substrate === 'bb', size: fs });
-  pill(v, 'sub-bmb', { x: left.x + 14 + pw + 8, y, w: pw, h: 28 }, texts[1]!, { active: s.substrate === 'bmb', size: fs });
+  // Breite je Zeile nach Textlänge teilen; Schrift so, dass der längste Text passt (mindestens 11 px)
+  const room = left.w - 28 - 8;
+  const need = texts.map((t) => measure(v, t, 12, 650) + 16);
+  const widths = [0, 2].flatMap((k) => {
+    const first = (room * need[k]!) / (need[k]! + need[k + 1]!);
+    return [first, room - first];
+  });
+  const fs = Math.max(11, Math.min(12, ...need.map((n, k) => (12 * (widths[k]! - 12)) / Math.max(1, n - 16))));
+  pill(v, 'sub-bb', { x: left.x + 14, y, w: widths[0]!, h: 28 }, texts[0]!, { active: s.substrate === 'bb', size: fs });
+  pill(v, 'sub-bmb', { x: left.x + 22 + widths[0]!, y, w: widths[1]!, h: 28 }, texts[1]!, { active: s.substrate === 'bmb', size: fs });
   y += 36;
-  pill(v, 'base-small', { x: left.x + 14, y, w: pw, h: 28 }, texts[2]!, { active: s.base === 'small', color: v.th.series[2], size: fs });
-  pill(v, 'base-bulky', { x: left.x + 14 + pw + 8, y, w: pw, h: 28 }, texts[3]!, { active: s.base === 'bulky', color: v.th.series[2], size: fs });
+  pill(v, 'base-small', { x: left.x + 14, y, w: widths[2]!, h: 28 }, texts[2]!, { active: s.base === 'small', color: v.th.series[2], size: fs });
+  pill(v, 'base-bulky', { x: left.x + 22 + widths[2]!, y, w: widths[3]!, h: 28 }, texts[3]!, { active: s.base === 'bulky', color: v.th.series[2], size: fs });
   y += 38;
-  // Skelettformel mit β-C-Atomen
+  // Skelettformel mit β-C-Atomen (Abstand für die Atomnummern)
+  y += 6;
   const selAlk = info.alkenes.find((a) => a.id === s.selected) ?? null;
   const rings: Record<number, string> = {};
   for (const b of info.beta) {
@@ -85,9 +91,10 @@ export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
   const say = saytzeffAlkene(s.substrate);
   const hof = hofmannAlkene(s.substrate);
   const n = info.alkenes.length;
-  const footer = narrow ? 64 : s.numbers ? 128 : 70;
-  const rowH = Math.max(narrow ? 66 : 74, Math.min(96, (right.h - (ry - right.y) - footer) / n));
+  const footer = narrow ? 96 : s.numbers ? 150 : 70;
+  const rowH = Math.max(narrow ? 60 : 74, Math.min(96, (right.h - (ry - right.y) - footer) / n));
   const skW = narrow ? 86 : Math.min(140, right.w * 0.24);
+  const ladderFits = s.numbers && !narrow && ry + n * rowH + 2 + (s.simple ? 0 : 18) + 70 < right.y + right.h;
   info.alkenes.forEach((a, i) => {
     const rr: Rect = { x: right.x + 10, y: ry + i * rowH, w: right.w - 20, h: rowH - 6 };
     const sel = s.selected === a.id;
@@ -107,7 +114,9 @@ export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
     const tw = rr.w - skW - 12;
     label(v, loc(v, a.name) + (a.id === main.id ? ` – ${v.tr('mainProduct')}` : ''), tx, rr.y + 14, { size: 13.5, weight: 650 });
     const tag = a.id === say.id && a.id !== hof.id ? v.tr('tagSaytzeff') : a.id === hof.id ? v.tr('tagHofmann') : '';
-    const facts = v.tr('alkylCount', { n: a.alkyl }) + (tag && !narrow ? ` · ${tag}` : '') + (s.numbers && !narrow ? ` · Δ_{H}H = ${v.fmt.num(a.dHhyd, 0)} kJ/mol` : '');
+    let facts = v.tr('alkylCount', { n: a.alkyl }) + (tag && !narrow ? ` · ${tag}` : '');
+    // ΔH nur in der Zeile, wenn darunter keine Stabilitätsleiter Platz hat (dort stehen die Werte)
+    if (s.numbers && !narrow && !ladderFits) facts += ` · Δ_{H}H = ${v.fmt.num(a.dHhyd, 0)}\u00a0kJ/mol`;
     label(v, facts, tx, rr.y + 32, { size: 11.5, color: v.th.muted });
     const share = sayShare(s.substrate, s.base, a.id);
     // statistischer Anteil: β-H dieses C-Atoms, bei E/Z auf beide verteilt
@@ -121,7 +130,7 @@ export function drawSaytzeff(v: View, r: Rect, s: SayState): void {
   }
   // Stabilitätsleiter (Hydrierenthalpie)
   if (s.numbers && !narrow && ry + 70 < right.y + right.h) {
-    const ladder: Rect = { x: right.x + 16, y: ry + 4, w: right.w - 32, h: Math.min(110, right.y + right.h - ry - 14) };
+    const ladder: Rect = { x: right.x + 16, y: ry + 4, w: right.w - 32, h: Math.min(130, right.y + right.h - ry - 14) };
     drawStabilityLadder(v, ladder, s.substrate);
   } else {
     paragraph(v, v.tr(s.base === 'small' ? 'sayVerdictSmall' : 'sayVerdictBulky', { a: loc(v, main.name) }), right.x + 16, ry + 2, right.w - 32, { size: 12.5, maxLines: 3 });
@@ -135,7 +144,7 @@ function drawStabilityLadder(v: View, r: Rect, sub: SaySubstrate): void {
   const eMin = Math.min(...alk.map((a) => -a.dHhyd));
   const eMax = Math.max(...alk.map((a) => -a.dHhyd));
   label(v, v.tr('ladderTitle'), r.x, r.y + 8, { size: 12, weight: 650 });
-  const top = r.y + 22;
+  const top = r.y + 32;
   const bottom = r.y + r.h - 8;
   const Y = (e: number) => (eMax === eMin ? (top + bottom) / 2 : bottom - ((e - eMin) / (eMax - eMin)) * (bottom - top));
   const x0 = r.x + 8;

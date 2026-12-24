@@ -283,7 +283,22 @@ export function drawSkeleton(v: View, m: Skeleton, cx: number, cy: number, unit:
   m.atoms.forEach((a, i) => {
     const p = P[i]!;
     if (a.text) label(v, a.text, p.x, p.y, { size: Math.max(12, unit * 0.36), align: 'center', weight: 650, color: v.th.series[1] });
-    if (o.numbers && a.n) label(v, String(a.n), p.x + 6, p.y - 10, { size: 10.5, color: v.th.muted });
+    if (o.numbers && a.n) {
+      // Nummer auf die freie Seite des Atoms (weg von den Bindungen), außerhalb des Markierungskreises
+      let dx = 0;
+      let dy = 0;
+      for (const [x, y] of m.bonds) {
+        const other = x === i ? P[y] : y === i ? P[x] : undefined;
+        if (!other) continue;
+        const len = Math.hypot(other.x - p.x, other.y - p.y) || 1;
+        dx -= (other.x - p.x) / len;
+        dy -= (other.y - p.y) / len;
+      }
+      const len = Math.hypot(dx, dy);
+      const [ux, uy] = len > 0.1 ? [dx / len, dy / len] : [0, -1];
+      const dist = (o.rings?.[i] ? Math.max(8, unit * 0.28) : 2) + 9;
+      label(v, String(a.n), p.x + ux * dist, p.y + uy * dist, { size: 11, align: 'center', color: v.th.muted });
+    }
   });
   return P;
 }

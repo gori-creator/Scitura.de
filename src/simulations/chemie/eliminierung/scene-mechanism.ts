@@ -7,11 +7,11 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawDelta, drawGlow, drawGrowingArrow, drawStepTimeline, drawTransitionBrackets, mechTiming, span01 } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, paragraph, pill, type Lang, type View } from './common';
+import { card, cardTitle, equationText, label, loc, measure, paragraph, pill, wrap, type Lang, type View } from './common';
 import { ease, mechFrame, type MechFrame } from './frames';
 import { ALKENE_NAME, BASE, ELIMINATED, LEAVING, mechanismProfile, mechanismSteps, profileIndexForStep, rateLaw, sideCharge, stepBalanced, SUBSTRATE_NAME, type Reaction, type StepKind } from './model';
 import { drawProfile, stageExplanation } from './profile';
-import { drawModel, drawPlaneY, v3, type Camera, type ModelStyle, type Projected } from './space';
+import { drawModel, drawPlaneY, modelBounds, v3, type Camera, type ModelStyle, type Projected } from './space';
 
 export interface MechState {
   reaction: Reaction;
@@ -86,6 +86,28 @@ function spot(byId: Record<string, Projected>, key: string): { x: number; y: num
   return p ? { x: p.x, y: p.y, r: p.r } : null;
 }
 
+/**
+ * Maßstab und Ursprung so, dass das Modell samt Pfeilen und Ladungen ganz in
+ * `area` bleibt. Je Schlüsselbild berechnet und dazwischen überblendet.
+ */
+function fitCamera(reaction: Reaction, phase: number, area: Rect, yaw: number, style?: ModelStyle): { cx: number; cy: number; unit: number } {
+  // Rand für Ladungen und Pfeile; auf kleiner Fläche knapper, damit die Atome groß bleiben
+  const low = area.h < 200;
+  const padX = 30;
+  const padTop = low ? 8 : 18;
+  const padBottom = low ? 14 : 30;
+  const at = (k: number) => {
+    const b = modelBounds(mechFrame(reaction, k).model, yaw, 12, style);
+    const unit = Math.max(12, Math.min((area.w - 2 * padX) / (b.maxX - b.minX), (area.h - padTop - padBottom) / (b.maxY - b.minY), 84));
+    return { unit, cx: area.x + area.w / 2 - ((b.minX + b.maxX) / 2) * unit, cy: area.y + padTop + (area.h - padTop - padBottom) / 2 - ((b.minY + b.maxY) / 2) * unit };
+  };
+  const k = Math.min(2, Math.floor(phase));
+  const a = at(k);
+  const b = at(k + 1);
+  const u = ease(clamp01(phase - k));
+  return { unit: a.unit + (b.unit - a.unit) * u, cx: a.cx + (b.cx - a.cx) * u, cy: a.cy + (b.cy - a.cy) * u };
+}
+
 export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const g = v.g;
   // Schmal nach Seitenverhältnis: Bei 700 px Fenster ist die Fläche breit (≈ 610 × 370), gestapelt würde alles flachgedrückt
@@ -109,15 +131,24 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
 
   const top = r.y + chipH + 16;
   const sideW = narrow ? r.w : Math.max(260, r.w * 0.33);
-  const mainR: Rect = narrow ? { x: r.x, y: top, w: r.w, h: (r.h - (top - r.y)) * 0.62 } : { x: r.x, y: top, w: r.w - sideW - 12, h: r.h - (top - r.y) };
+  const mainR: Rect = narrow ? { x: r.x, y: top, w: r.w, h: (r.h - (top - r.y)) * 0.67 } : { x: r.x, y: top, w: r.w - sideW - 12, h: r.h - (top - r.y) };
   const sideR: Rect = narrow ? { x: r.x, y: mainR.y + mainR.h + 10, w: r.w, h: r.y + r.h - (mainR.y + mainR.h + 10) } : { x: r.x + r.w - sideW, y: top, w: sideW, h: mainR.h };
 
   card(v, mainR);
-  const y = cardTitle(v, mainR, loc(v, step.title), step.slow ? v.th.series[1] : v.th.series[0]);
+  const accent = step.slow ? v.th.series[1]! : v.th.series[0]!;
+  const titleW = mainR.w - 34;
+  let y: number;
+  if (measure(v, loc(v, step.title), 14, 650) <= titleW) y = cardTitle(v, mainR, loc(v, step.title), accent);
+  else {
+    // lange Überschrift auf dem Handy umbrechen
+    cardTitle(v, mainR, '', accent);
+    y = mainR.y + 12 + paragraph(v, loc(v, step.title), mainR.x + 22, mainR.y + 12, titleW, { size: 14, weight: 650, maxLines: 2 }) + 8;
+  }
   if (step.slow && !narrow) label(v, v.tr('slowStep'), mainR.x + mainR.w - 14, mainR.y + 22, { size: 11.5, align: 'right', color: v.th.series[1] });
 
   const eqH = 56;
-  const textH = narrow ? 76 : 60;
+  const textLines = wrap(v, loc(v, step.text), mainR.w - 28, 12.5).length;
+  const textH = narrow ? Math.max(76, Math.min(7, textLines) * 17.25 + 8) : 60;
   const area: Rect = { x: mainR.x + 10, y: y + 2, w: mainR.w - 20, h: mainR.h - (y - mainR.y) - eqH - textH - 4 };
   // Durchgehender Ablauf: Pfeile wachsen, Elektronen fließen, während sich das Modell umordnet
   let phase: number;
@@ -154,9 +185,8 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   const live = s.played && s.step < 3 ? Math.sin(Math.PI * clamp01(s.progress)) : 0;
   const frame = live > 0 ? jiggle(rawFrame, s.time ?? 0, 0.06 * live) : rawFrame;
   const arrowFrame = arrowPhase === phase ? frame : mechFrame(s.reaction, arrowPhase);
-  // Modell reicht im Ruhebild in y von etwa −1,8 (Br) bis +2,4 (Base)
-  const unit = Math.max(20, Math.min(area.w / 5.4, area.h / 4.6, 84));
-  const cam: Camera = { cx: area.x + area.w / 2 + unit * 0.3, cy: area.y + area.h * 0.5 + unit * 0.3, unit, style: s.style, yaw: s.yaw + 14 * live, pitch: 12 };
+  const cam: Camera = { ...fitCamera(s.reaction, phase, area, s.yaw + 14 * live, s.style), style: s.style, yaw: s.yaw + 14 * live, pitch: 12 };
+  const unit = cam.unit;
   const time = s.time ?? 0;
 
   if (frame.plane) drawPlaneY(v, cam, v3(0.3, 0, 0), 1.5, v.th.series[0]!, 0.1);
@@ -218,7 +248,7 @@ export function drawMechanism(v: View, r: Rect, s: MechState): void {
   } else {
     paragraph(v, v.tr(step.kind === 'ts' ? 'noEquationTs' : 'noEquationApproach'), mainR.x + 14, eqY + 2, mainR.w - 28, { size: 12.5, color: v.th.muted, maxLines: 2 });
   }
-  paragraph(v, loc(v, step.text), mainR.x + 14, mainR.y + mainR.h - textH + 2, mainR.w - 28, { size: 12.5, maxLines: narrow ? 5 : 3 });
+  paragraph(v, loc(v, step.text), mainR.x + 14, mainR.y + mainR.h - textH + 2, mainR.w - 28, { size: 12.5, maxLines: narrow ? 7 : 3 });
 
   // Seitenkarte: Energieprofil und Steckbrief
   card(v, sideR);

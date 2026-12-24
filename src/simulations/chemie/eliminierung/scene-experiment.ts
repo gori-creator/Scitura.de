@@ -7,7 +7,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { checkBalance, drawAtom, mixColor, parseEquation } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, legend, miniPlot, paragraph, pill, type View } from './common';
+import { card, cardTitle, equationText, label, legend, measure, miniPlot, paragraph, pill, wrap, type View } from './common';
 import { decolorization, EXP_EQUATIONS, TUBE_COUNT, TUBE_VOL, tubeEtheneFraction, tubeFill, type ExpState } from './model';
 
 export interface ExperimentView {
@@ -34,6 +34,35 @@ export function bromineColor(v: View, decol: number): string {
 export function testProgress(testedAt: number | null, now: number, still: boolean): number {
   if (testedAt === null) return 0;
   return still ? 1 : Math.max(0, Math.min(1, (now - testedAt) / 2));
+}
+
+/** Deckende Plakette hinter Text auf dem Foto. */
+function plate(v: View, x: number, y: number, w: number, h: number): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  v.g.strokeStyle = withAlpha(v.th.text, 0.14);
+  v.g.lineWidth = 1;
+  roundRect(v.g, x, y, w, h, 6);
+  v.g.fill();
+  v.g.stroke();
+  v.g.restore();
+}
+
+/** Beschriftung eines Geräts auf einer Plakette, in der Fläche gehalten. */
+function tag(v: View, area: Rect, s: string, x: number, y: number, o: { size?: number; color?: string; weight?: number; align?: 'center' | 'left' } = {}): void {
+  const size = o.size ?? 11.5;
+  const w = measure(v, s, size, o.weight ?? 400) + 12;
+  const left = Math.max(area.x + 4, Math.min(area.x + area.w - w - 4, o.align === 'left' ? x - 6 : x - w / 2));
+  plate(v, left, y - size * 0.8, w, size * 1.6);
+  label(v, s, left + w / 2, y, { size, color: o.color, weight: o.weight, align: 'center' });
+}
+
+/** Mehrzeiliger Hinweis auf deckender Plakette am oberen Rand. */
+function notice(v: View, area: Rect, s: string, size: number, o: { color?: string; weight?: number; maxLines: number }): void {
+  const width = area.w - 32;
+  const lines = Math.min(o.maxLines, wrap(v, s, width, size, o.weight).length);
+  plate(v, area.x + 8, area.y + 8, area.w - 16, lines * size * 1.38 + 10);
+  paragraph(v, s, area.x + 16, area.y + 13, width, { size, color: o.color, weight: o.weight, maxLines: o.maxLines });
 }
 
 function drawBench(v: View, r: Rect): void {
@@ -265,10 +294,9 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   const tubeBottom = t0.y + tl * 0.47 * Math.sin(ang) + tw / 2;
   drawBurner(v, bx, bench, Math.max(40, bench - tubeBottom - H * 0.12), e.burner, v.time);
   const aboveTube = (f: number) => t0.y + tl * f * Math.sin(ang) - tw * 0.95;
-  if (s.numbers || e.T > 60) label(v, `ϑ ≈ ${v.fmt.num(Math.round(e.T / 10) * 10, 0)} °C`, bx + Math.max(22, tw * 1.2), (tubeBottom + bench) / 2 - 10, { size: 12.5, weight: 650, color: e.T > 250 ? v.th.series[1] : v.th.text, halo: true });
-  if (!narrow) label(v, v.tr('expWool'), t0.x + tl * 0.14, aboveTube(0.14) - 15, { size: 10.5, align: 'center', color: v.th.muted, halo: true });
-  label(v, 'Al_{2}O_{3}', t0.x + tl * 0.47 * Math.cos(ang), aboveTube(0.47) - (narrow ? 12 : 0), { size: 10.5, align: 'center', color: v.th.muted, halo: true });
-
+  if (s.numbers || e.T > 60) tag(v, A, `ϑ\u00a0≈ ${v.fmt.num(Math.round(e.T / 10) * 10, 0)}\u00a0°C`, bx + Math.max(22, tw * 1.2), (tubeBottom + bench) / 2 - 10, { size: 12.5, weight: 650, align: 'left', color: e.T > 250 ? v.th.series[1] : v.th.text });
+  if (!narrow) tag(v, A, v.tr('expWool'), t0.x + tl * 0.14, aboveTube(0.14) - 15);
+  tag(v, A, 'Al_{2}O_{3}', t0.x + tl * 0.47 * Math.cos(ang), aboveTube(0.47) - (narrow ? 12 : 0));
   // Wanne und Gläser
   const trough: Rect = { x: A.x + W * 0.55, y: bench - H * 0.3, w: W * 0.42, h: H * 0.3 };
   const water = drawTrough(v, trough);
@@ -331,15 +359,16 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   }
   // Warnungen
   if (e.suckBack) {
-    paragraph(v, v.tr('expSuckBack'), A.x + 14, A.y + 12, A.w - 28, { size: 13, weight: 700, color: v.th.series[1], maxLines: 3 });
+    notice(v, A, v.tr('expSuckBack'), narrow ? 12 : 13, { weight: 700, color: v.th.series[1], maxLines: 4 });
   } else if (!e.burner && e.T > 150 && !e.lifted) {
-    paragraph(v, v.tr('expLiftWarn'), A.x + 14, A.y + 12, A.w - 28, { size: 12.5, weight: 650, color: v.th.series[1], maxLines: 2 });
+    notice(v, A, v.tr('expLiftWarn'), narrow ? 12 : 12.5, { weight: 650, color: v.th.series[1], maxLines: 3 });
   } else if (!e.burner && e.t === 0) {
-    paragraph(v, v.tr('expStartHint'), A.x + 14, A.y + 10, A.w - 28, { size: narrow ? 11.5 : 12.5, color: v.th.text, maxLines: 2 });
+    notice(v, A, v.tr('expStartHint'), narrow ? 11.5 : 12.5, { maxLines: 3 });
   }
   // Knöpfe auf der Zeichenfläche (schmal: nur über die Aktionen)
   if (!narrow) {
     const bw = Math.min(150, (A.w - 40) / 2);
+    plate(v, A.x + 8, A.y + A.h - 46, bw * 2 + 20, 40);
     pill(v, 'burner', { x: A.x + 14, y: A.y + A.h - 40, w: bw, h: 28 }, v.tr(e.burner ? 'burnerOff' : 'burnerOn'), { active: e.burner, color: v.th.series[1], size: 12 });
     pill(v, 'lift', { x: A.x + 22 + bw, y: A.y + A.h - 40, w: bw, h: 28 }, v.tr(e.lifted ? 'tubeDown' : 'tubeUp'), { active: e.lifted, size: 12 });
   }
