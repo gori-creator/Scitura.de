@@ -2,11 +2,11 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **27 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **26 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
-## Mathematik (9)
+## Mathematik (8)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -58,13 +58,12 @@ Alle Lernbereiche haben eine Simulation.
 | --- | --- | --- | --- |
 | 8 | 7 | Aussagenlogik (nur Informatik-Zweig) | Aussagen und Wahrheitswerte, Verknüpfungen wie Konjunktion, Disjunktion, NAND und NOR, Wahrheitstafeln. |
 
-### Sachsen · Gymnasium (6)
+### Sachsen · Gymnasium (5)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 5 | W2 | Mathematische Puzzles und Spiele (Wahlbereich) | Lege-, Strategie- und Zufallsspiele untersuchen. |
 | 6 | W2 | Unterhaltsame Geometrie (Wahlbereich) | Optische Täuschungen, „unmögliche Figuren“ und Legespiele. |
-| 7 | W3 | Platonische Körper (Wahlbereich) | Reguläre Polyeder und der Euler’sche Polyedersatz. |
 | 8 | W2 | Lineare Optimierung (Wahlbereich) | Optimierungsprobleme grafisch mit einer Zielfunktion lösen. |
 | 9 | W1 | Der goldene Schnitt (Wahlbereich) | Definition, Konstruktion und Vorkommen in Kunst und Architektur. |
 | 11/12 | LK-W4 | Funktionen mit zwei Veränderlichen (Wahlbereich Leistungskurs) | Graphen im Raum, Schnittfiguren und partielle Ableitungen. |

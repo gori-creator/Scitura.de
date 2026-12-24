@@ -2,6 +2,44 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Platonische Körper (`platonische-koerper`)
+
+Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 162 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 162 Nr. 13, bis dahin `thumb.svg`. Alle Körper, Netze und Tabellen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/platonische-koerper/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `spielwuerfel` | `src/assets/sims/platonische-koerper/spielwuerfel.webp` | 435 × 483 | Würfel, Natur: Spielwürfel | gezeichnet (Holzwürfel mit Augen); übernommen aus `src/assets/sims/koerpernetze/spielwuerfel.webp` (Prompt dort) |
+| `faltschachtel` | `src/assets/sims/platonische-koerper/faltschachtel.webp` | 733 × 358 | Netze, Oberfläche | gezeichnet (Würfelnetz); übernommen aus `src/assets/sims/koerpernetze/faltschachtel.webp` (Prompt dort) |
+| `salzkristall` | `src/assets/sims/platonische-koerper/salzkristall.webp` | 512 × 512 | Natur: Kochsalz | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/kristalle/salzkristall.webp` (Prompt dort) |
+| `steinsalz` | `src/assets/sims/platonische-koerper/steinsalz.webp` | 800 × 600 | Vorrat | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/ionenbindung/steinsalz.webp` (Prompt dort) |
+| `alaun` | `src/assets/sims/platonische-koerper/alaunkristall.webp` | 512 × 512 | Körper: Oktaeder | gezeichnet (Oktaeder); übernommen aus `src/assets/sims/kristalle/alaunkristall.webp` (Prompt dort) |
+| `fluorit` | `src/assets/sims/platonische-koerper/fluorit.webp` | 512 × 384 | Natur: Fluorit | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/ionenbindung/fluorit.webp` (Prompt dort) |
+| `fussball` | `src/assets/sims/platonische-koerper/fussball.webp` | 256 × 256 | Euler, Natur, Üben | gezeichnet (abgestumpftes Ikosaeder); übernommen aus `src/assets/sims/3d-modellierung/fussball.webp` (Prompt dort) |
+| `zelt` | `src/assets/sims/platonische-koerper/zelt.webp` | 768 × 512 | Euler: Prisma, Üben | gezeichnet (Dreiecksprisma); übernommen aus `src/assets/sims/prisma-zylinder/zelt.webp` (Prompt dort) |
+| `dose` | `src/assets/sims/platonische-koerper/dose.webp` | 512 × 640 | Maße | gezeichnet (Zylinder); übernommen aus `src/assets/sims/prisma-zylinder/dose-seitlich.webp` (Prompt dort) |
+| `zucker` | `src/assets/sims/platonische-koerper/zuckerwuerfel.webp` | 400 × 400 | Vorrat | gezeichnet (Würfel); übernommen aus `src/assets/sims/kohlenhydrate/zuckerwuerfel.webp` (Prompt dort) |
+| `holzwuerfel` | `src/assets/sims/platonische-koerper/wuerfel-holz.webp` | 384 × 384 | Würfel, Üben | gezeichnet (Würfel); übernommen aus `src/assets/sims/dichte-auftrieb/wuerfel-holz.webp` (Prompt dort) |
+| `kupferwuerfel` | `src/assets/sims/platonische-koerper/wuerfel-kupfer.webp` | 384 × 384 | Maße, Üben | gezeichnet (Würfel); übernommen aus `src/assets/sims/dichte-auftrieb/wuerfel-kupfer.webp` (Prompt dort) |
+| `eiswuerfel` | `src/assets/sims/platonische-koerper/eiswuerfel.webp` | 512 × 512 | Euler: Würfel | gezeichnet (Würfel); übernommen aus `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (Prompt dort) |
+| `kochsalz` | `src/assets/sims/platonische-koerper/kochsalz.webp` | 512 × 512 | Natur: Kochsalz | gezeichnet (kleine Würfel); übernommen aus `src/assets/sims/chemische-reaktion/kochsalz.webp` (Prompt dort) |
+| `lupe` | `src/assets/sims/platonische-koerper/lupe.webp` | 384 × 384 | Natur, Üben | gezeichnet (gezeichnete Lupe); übernommen aus `src/assets/sims/verteilungen/lupe.webp` (Prompt dort) |
+| `fliesen` | `src/assets/sims/platonische-koerper/fliesen.webp` | 512 × 384 | Warum nur fünf, Üben | gezeichnet (Fliesenfeld); übernommen aus `src/assets/sims/folgen-reihen/fliesen.webp` (Prompt dort) |
+| `bausteine` | `src/assets/sims/platonische-koerper/bausteine.webp` | 512 × 384 | Euler, Üben | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/folgen-reihen/bausteine.webp` (Prompt dort) |
+| `orange` | `src/assets/sims/platonische-koerper/orange.webp` | 453 × 488 | Maße (Kugel) | gezeichnet (Kreis); übernommen aus `src/assets/sims/pyramide-kegel-kugel/orange.webp` (Prompt dort) |
+| `karopapier` | `src/assets/sims/platonische-koerper/karopapier.webp` | 504 × 504 | Üben | gezeichnet (Karo); übernommen aus `src/assets/sims/winkelsumme/karopapier.webp` (Prompt dort) |
+| `holzkoerper` | `src/assets/sims/platonische-koerper/holzkoerper.webp` | 512 × 384 | Körper, Netze, Dualität, Üben | gezeichnet (fünf Körper aus Koordinaten); Prompt in Runde 162 |
+| `wuerfelsatz` | `src/assets/sims/platonische-koerper/wuerfelsatz.webp` | 512 × 384 | Natur: Würfel, Ikosaeder | gezeichnet (fünf Körper); Prompt in Runde 162 |
+| `pyritwuerfel` | `src/assets/sims/platonische-koerper/pyritwuerfel.webp` | 512 × 384 | Natur: Pyrit | gezeichnet (zwei Würfel); Prompt in Runde 162 |
+| `pyritdodeka` | `src/assets/sims/platonische-koerper/pyritdodekaeder.webp` | 512 × 384 | Natur: Pyrit, Dodekaeder | gezeichnet (Dodekaeder); Prompt in Runde 162 |
+| `fluoritokta` | `src/assets/sims/platonische-koerper/fluorit-oktaeder.webp` | 512 × 384 | Natur: Fluorit, Oktaeder | gezeichnet (Oktaeder); Prompt in Runde 162 |
+| `teebeutel` | `src/assets/sims/platonische-koerper/teebeutel.webp` | 512 × 384 | Tetraeder | gezeichnet (Tetraeder); Prompt in Runde 162 |
+| `virus` | `src/assets/sims/platonische-koerper/virusmodell.webp` | 512 × 384 | Natur: Virushülle | gezeichnet (Ikosaeder mit Punkten); Prompt in Runde 162 |
+| `kuppel` | `src/assets/sims/platonische-koerper/kuppel.webp` | 512 × 384 | Ikosaeder | gezeichnet (Halbkuppel); Prompt in Runde 162 |
+| `kalender` | `src/assets/sims/platonische-koerper/kalender-dodekaeder.webp` | 512 × 384 | Dodekaeder | gezeichnet (Dodekaeder); Prompt in Runde 162 |
+| `papiermodell` | `src/assets/sims/platonische-koerper/papiermodell.webp` | 512 × 384 | Netze, Üben | gezeichnet (Netz aus Quadraten); Prompt in Runde 162 |
+| `methan` | `src/assets/sims/platonische-koerper/methanmodell.webp` | 512 × 384 | Natur: Methan | gezeichnet (Kugelmodell); Prompt in Runde 162 |
+| `verpackung` | `src/assets/sims/platonische-koerper/tetraederverpackung.webp` | 512 × 384 | Tetraeder | gezeichnet (Tetraeder); Prompt in Runde 162 |
+
 ## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
 
 Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.

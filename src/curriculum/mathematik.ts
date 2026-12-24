@@ -776,6 +776,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'platonische-koerper',
+            status: 'ready',
+            slug: L('platonische-koerper', 'platonic-solids'),
+            title: L('Platonische Körper und Eulerscher Polyedersatz', 'Platonic solids and Euler’s polyhedron formula'),
+            summary: L(
+              'Warum gibt es nur fünf regelmäßige Körper? Drehe sie, falte ihre Netze, zähle Ecken, Kanten und Flächen und stelle duale Körper ineinander.',
+              'Why are there only five regular solids? Turn them, fold their nets, count vertices, edges and faces and nest dual solids inside one another.',
+            ),
+            grades: [7, 10],
+            kmk: ['M-L3', 'M-K1', 'M-K4'],
+            keywords: L(
+              ['platonische Körper', 'reguläres Polyeder', 'Tetraeder', 'Würfel', 'Hexaeder', 'Oktaeder', 'Dodekaeder', 'Ikosaeder', 'Eulerscher Polyedersatz', 'Ecken', 'Kanten', 'Flächen', 'dualer Körper', 'Netz', 'Umkugel', 'Vielflächner', 'Fußball'],
+              ['Platonic solids', 'regular polyhedron', 'tetrahedron', 'cube', 'hexahedron', 'octahedron', 'dodecahedron', 'icosahedron', 'Euler’s polyhedron formula', 'vertices', 'edges', 'faces', 'dual solid', 'net', 'circumsphere', 'polyhedron', 'football'],
+            ),
+          },
+          {
             id: 'cavalieri',
             status: 'ready',
             slug: L('prinzip-von-cavalieri', 'cavalieris-principle'),
