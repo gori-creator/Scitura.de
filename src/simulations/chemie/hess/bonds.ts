@@ -22,7 +22,7 @@ import {
 } from '../../../sim-core/chem';
 import { bondPhase, bondResult, coefText, species, type BondReaction } from './model';
 import { bondLines } from './texts';
-import { drawPanel, splitX, splitY, type Box } from './util';
+import { drawLevelLabels, ownLevels, drawPanel, splitX, splitY, type Box } from './util';
 import { textContext, type View } from './view';
 
 export interface BondsState {
@@ -120,14 +120,20 @@ export function bondsDiagram(v: Pick<View, 'lang' | 'colors' | 'hide'>, s: Bonds
 /** Moleküle einer Seite nebeneinander (mit Koeffizient); gibt die rechte Kante zurück. */
 function drawMolecules(v: View, items: readonly (readonly [string, string, number])[], x: number, y: number, w: number, h: number, alpha: number): void {
   const { g, t } = v;
-  const slot = w / items.length;
+  // schmale Spalte: Moleküle untereinander, sonst würden die Formeln winzig
+  const stacked = items.length > 1 && w / items.length < 90;
+  const slot = stacked ? w : w / items.length;
+  const fullH = h;
+  if (stacked) h = fullH / items.length;
+  const y0 = y;
   items.forEach(([id, , n], i) => {
     const m = moleculeById(id);
     if (!m) return;
-    const cx = x + slot * i + slot / 2;
+    const cx = x + (stacked ? 0 : slot * i) + slot / 2;
+    y = stacked ? y0 + h * i : y0;
     const coef = coefText(n);
     const labelW = coef ? 22 : 0;
-    const bond = fitMolecule(m, 'lewis', slot - labelW - 10, h - 24, 30);
+    const bond = fitMolecule(m, 'lewis', slot - labelW - 10, h - 24, 46);
     g.save();
     g.globalAlpha *= alpha;
     drawMolecule(g, m, {
@@ -148,7 +154,7 @@ function drawMolecules(v: View, items: readonly (readonly [string, string, numbe
         align: 'left',
         baseline: 'middle',
       });
-    subText(g, species(items[i]![1]).text, cx, y + h - 8, {
+    subText(g, species(items[i]![1]).text, cx, y + h - (stacked ? 16 : 8), {
       size: 11,
       family: t.font,
       weight: 600,
@@ -203,7 +209,7 @@ export function renderBonds(v: View, area: Box, s: BondsState): void {
   const narrow = area.w / area.h < 1.2;
   const r = s.reaction;
   const res = bondResult(r);
-  const [band, rest] = splitY(area, narrow ? 0.26 : 0.34);
+  const [band, rest] = splitY(area, 0.34);
   // Reihe: Edukte → Atome → Produkte
   drawCard(g, band, t);
   subText(g, r.title[v.lang], band.x + 12, band.y + 17, {
@@ -244,7 +250,7 @@ export function renderBonds(v: View, area: Box, s: BondsState): void {
     drawArrowHead(g, x0 + arrowW - 6, yy, 0, 8, col);
   }
   // Niveauschema und Rechenkarte
-  const [diag, card] = narrow ? splitY(rest, 0.48) : splitX(rest, 0.5, 10);
+  const [diag, card] = narrow ? splitY(rest, 0.58) : splitX(rest, 0.5, 10);
   drawCard(g, diag, t);
   const inn: Box = {
     x: diag.x + 6,
@@ -256,12 +262,13 @@ export function renderBonds(v: View, area: Box, s: BondsState): void {
   const d = drawLevelDiagram(g, inn, {
     theme: t,
     lang: v.lang,
-    levels,
+    levels: ownLevels(levels),
     arrows,
     decimals: 0,
     minGap: 34,
     scaleNote: v.lang === 'de' ? 'nicht maßstäblich' : 'not to scale',
   });
+  drawLevelLabels(g, t, levels, d, arrows, inn);
   for (const a of d.arrows)
     v.hits.push({
       id: `arrow:${a.id}`,

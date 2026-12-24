@@ -10,7 +10,7 @@ import { drawLevelDiagram, type EnthalpyArrow, type EnthalpyLevel } from '../../
 import { coefText, cycleHasDiamond, cycleValues, sideText, walkPhase, type Cycle } from './model';
 import { drawSpeciesStrip } from './samples';
 import { walkSum, waysLines } from './texts';
-import { badge, drawPanel, inset, kj, splitX, splitY, type Box } from './util';
+import { badge, drawLevelLabels, ownLevels, drawPanel, inset, kj, splitX, splitY, type Box } from './util';
 import { textContext, type View } from './view';
 
 export interface WaysState {
@@ -110,6 +110,9 @@ export function waysDiagram(v: Pick<View, 'lang' | 'colors' | 'hide'>, s: WaysSt
       labelLeft: true,
     });
   }
+  // Langer erster Schritt: seine Beschriftung höher, damit sie nicht in „Weg A“ läuft
+  const b1 = arrows.find((a) => a.id === 'b1');
+  if (b1 && Math.abs(val.Hmid - val.Hstart) / span > 0.7) b1.labelAt = 0.28;
   return { levels, arrows };
 }
 
@@ -277,11 +280,12 @@ export function renderWays(v: View, area: Box, s: WaysState): void {
   const res = drawLevelDiagram(g, inner, {
     theme: t,
     lang: v.lang,
-    levels,
+    levels: ownLevels(levels),
     arrows,
     minGap: 40,
     scaleNote: v.lang === 'de' ? 'nicht maßstäblich' : 'not to scale',
   });
+  drawLevelLabels(g, t, levels, res, arrows, inner);
   for (const a of res.arrows) {
     const label = a.id === 'a' ? (v.lang === 'de' ? 'Weg A' : 'Route A') : a.id === 'b1' ? (v.lang === 'de' ? 'Schritt 1' : 'Step 1') : v.lang === 'de' ? 'Schritt 2' : 'Step 2';
     v.hits.push({
