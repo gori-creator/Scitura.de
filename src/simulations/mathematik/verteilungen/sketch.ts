@@ -5,8 +5,18 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { text, type View } from './common';
 import type { SketchKind } from './tasks';
 
+/** Skizze so groß wie der freie Platz erlaubt (höchstens 1,8-fach). */
 export function drawSketch(v: View, r: Rect, kind: SketchKind): void {
   if (r.h < 46) return;
+  const f = Math.max(1, Math.min(1.8, (r.h - 8) / 90, r.w / 220));
+  v.g.save();
+  v.g.translate(r.x, r.y);
+  v.g.scale(f, f);
+  sketch(v, { x: 0, y: 0, w: r.w / f, h: r.h / f }, kind);
+  v.g.restore();
+}
+
+function sketch(v: View, r: Rect, kind: SketchKind): void {
   const g = v.g;
   const c = v.th.series[0]!;
   const h = Math.min(r.h, 90);

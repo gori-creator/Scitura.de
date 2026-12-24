@@ -101,10 +101,10 @@ export function cdf(pmf: (i: number) => number, k: number): number {
 export const atLeast = (pmf: (i: number) => number, k: number): number => Math.max(0, 1 - cdf(pmf, k - 1));
 
 /**
- * Prozentwerte einer Tabelle so runden, dass sie zusammenpassen: Gerundet
- * werden die Summen F(k); jeder Einzelwert ist die Differenz zweier
- * gerundeter Summen. So ergibt die Spalte P(X = k) genau die Spalte P(X ≤ k).
- * Rückgabe in Prozent mit `digits` Nachkommastellen.
+ * Tabelle in Prozent: Einzelwert und Summe werden jeweils für sich gerundet,
+ * damit jeder Wert so dasteht, wie man ihn mit dem Taschenrechner erhält
+ * (Lotto, 3 Richtige: 1,77 %). Die Spalten können deshalb in der letzten
+ * Stelle voneinander abweichen; darauf weisen Text und Lernmaterial hin.
  */
 export interface Row {
   k: number;
@@ -117,13 +117,12 @@ export interface Row {
 export function roundedRows(pmf: (i: number) => number, kMax: number, digits = 2): Row[] {
   const f = 10 ** digits;
   const rows: Row[] = [];
+  const pc = (x: number): number => Math.round(Math.min(1, x) * 100 * f + 1e-9) / f;
   let sum = 0;
-  let prev = 0;
   for (let k = 0; k <= kMax; k++) {
-    sum += pmf(k);
-    const c = Math.round(Math.min(1, sum) * 100 * f + 1e-9);
-    rows.push({ k, p: (c - prev) / f, c: c / f });
-    prev = c;
+    const p = pmf(k);
+    sum += p;
+    rows.push({ k, p: pc(p), c: pc(sum) });
   }
   return rows;
 }

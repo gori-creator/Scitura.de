@@ -202,17 +202,19 @@ describe('gerundete Tabellen passen zusammen', () => {
     (k: number) => M.hyperPmf(49, 6, 6, k),
     (k: number) => M.geoPmf(0.17, k),
   ];
-  it('P(X = k) ergibt aufaddiert genau P(X ≤ k) und ergänzt sich mit P(X ≥ k)', () => {
+  it('rundet jeden Wert für sich; P(X ≤ k) ergänzt sich mit P(X ≥ k + 1) zu 100 %', () => {
     for (const f of pmfs) {
       const rows = M.roundedRows(f, 30);
-      let s = 0;
+      let sum = 0;
       for (const row of rows) {
-        s += Math.round(row.p * 100);
-        expect(s).toBe(Math.round(row.c * 100));
-        expect(Math.abs(row.p / 100 - f(row.k))).toBeLessThan(0.000101);
+        sum += f(row.k);
+        expect(Math.abs(row.p / 100 - f(row.k))).toBeLessThanOrEqual(0.00005 + 1e-9);
+        expect(Math.abs(row.c / 100 - sum)).toBeLessThanOrEqual(0.00005 + 1e-9);
         expect(Math.round(M.roundedAtLeast(f, row.k + 1) * 100) + Math.round(row.c * 100)).toBe(10000);
       }
     }
+    // Lotto 6 aus 49, genau 3 Richtige: 1,765 04 % → 1,77 %
+    expect(M.roundedAt((k) => M.hyperPmf(49, 6, 6, k), 3).p).toBe(1.77);
     expect(M.roundedAtLeast(pmfs[0]!, 0)).toBe(100);
   });
 });

@@ -121,7 +121,7 @@ $P(X = 0) = \dfrac{\binom{4}{0}\binom{16}{5}}{\binom{20}{5}} = \dfrac{4368}{1550
 
 <details><summary>Show solution</summary>
 
-$\dfrac{\binom{6}{3}\binom{43}{3}}{\binom{49}{6}} = \dfrac{20 \cdot 12341}{13983816} \approx 1.8\,\%$.
+$\dfrac{\binom{6}{3}\binom{43}{3}}{\binom{49}{6}} = \dfrac{20 \cdot 12341}{13983816} \approx 1.77\,\%$.
 
 </details>
 
@@ -157,4 +157,4 @@ By memorylessness: $P(T > 5 \mid T > 3) = P(T > 2) = e^{-1} \approx 36.8\,\%$.
 - **Criticise the model:** in "Which fits?" invent for each situation a variation where the model no longer fits.
 - **Going further:** justify the limit from binomial to Poisson step by step (advanced level).
 
-The random experiments shown are simulated and always identical for the same run number. Computed values and simulated frequencies are labelled separately. Table values are rounded so that they add up to the sums shown; a single value may therefore differ by 0.01 in the last digit.
+The random experiments shown are simulated and always identical for the same run number. Computed values and simulated frequencies are labelled separately. Every value is rounded on its own; adding rounded values may differ from the displayed sum in the last digit.

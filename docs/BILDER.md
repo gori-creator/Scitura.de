@@ -6783,7 +6783,7 @@ Steckbrief: `docs/steckbriefe/doppelpendel.md`. Ablage `src/assets/sims/doppelpe
 | `thermo` | `src/assets/sims/doppelpendel/thermometer.webp` (aus `sprachmodell/thermometer.webp`) | wie dort | Vorhersage | Thermometer |
 | `laptop` | `src/assets/sims/doppelpendel/laptop.webp` (aus `computer-aufbau/laptop.webp`) | wie dort | Vorhersage, Logistisch, Üben | Klapprechner |
 | `server` | `src/assets/sims/doppelpendel/server.webp` (aus `mikrocontroller/server.webp`) | wie dort | Vorhersage, Üben | Schrank mit Einschüben |
-| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
+| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
 | `muenze` | `src/assets/sims/doppelpendel/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Empfindlichkeit, Üben | Münze |
 | `stahl` | `src/assets/sims/doppelpendel/stahlkugel.webp` (aus `kreisbewegung/stahlkugel.webp`) | wie dort | Empfindlichkeit | Stahlkugel |
 | `fahrrad` | `src/assets/sims/doppelpendel/fahrrad.webp` (aus `wechselstrom/fahrrad.webp`) | wie dort | Energie, Üben | Fahrrad |
@@ -7019,7 +7019,7 @@ Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet
 | `brot` | `src/assets/sims/verteilungen/brot.webp` (aus `naehrstoffe/brot.webp`) | wie dort | Zählen, Welche passt?, Üben | Brotscheibe |
 | `muenze` | `src/assets/sims/verteilungen/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Münze |
 | `handzaehler` | `src/assets/sims/verteilungen/handzaehler.webp` (aus `synchronisation/handzaehler.webp`) | wie dort | Welche passt?, Üben | Handzähler |
-| `wuerfel` | `src/assets/sims/verteilungen/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Würfel |
+| `wuerfel` | `src/assets/sims/verteilungen/wuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Würfel |
 | `sanduhr` | `src/assets/sims/verteilungen/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Welche passt?, Üben | Sanduhr |
 | `briefumschlag` | `src/assets/sims/verteilungen/briefumschlag.webp` (aus `phishing/briefumschlag.webp`) | wie dort | Üben | Fragebogen im Umschlag |
 | `briefkasten` | `src/assets/sims/verteilungen/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Üben | Briefkasten |

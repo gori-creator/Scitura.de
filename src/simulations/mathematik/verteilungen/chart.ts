@@ -72,7 +72,7 @@ export function barChart(v: View, r: Rect, b: Bars): void {
   const top = Math.max(0.0001, ...b.values, ...(b.marks ?? [])) * 1.08;
   const step = niceStep(100 * top, r.h < 130 ? 3 : 4);
   const yMax = Math.max(step, Math.ceil((100 * top) / step) * step);
-  const plot = { x: r.x + 34, y: r.y + 18, w: r.w - 40, h: r.h - 18 - 32 };
+  const plot = { x: r.x + 34, y: r.y + 24, w: r.w - 40, h: r.h - 24 - 32 };
   if (plot.h < 24) return;
   const py = (p: number) => plot.y + plot.h - ((100 * p) / yMax) * plot.h;
   text(v, b.yLabel, r.x + 2, r.y + 10, { size: 12, color: v.th.muted });
@@ -130,7 +130,7 @@ export interface Curve {
 
 export function curveChart(v: View, r: Rect, c: Curve): void {
   const g = v.g;
-  const plot = { x: r.x + 36, y: r.y + 18, w: r.w - 46, h: r.h - 18 - 32 };
+  const plot = { x: r.x + 36, y: r.y + 24, w: r.w - 46, h: r.h - 24 - 32 };
   if (plot.h < 24) return;
   const [x0, x1] = c.x;
   const step = niceStep(c.yMax, r.h < 150 ? 3 : 4);

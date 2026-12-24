@@ -121,7 +121,7 @@ $P(X = 0) = \dfrac{\binom{4}{0}\binom{16}{5}}{\binom{20}{5}} = \dfrac{4368}{1550
 
 <details><summary>Lösung anzeigen</summary>
 
-$\dfrac{\binom{6}{3}\binom{43}{3}}{\binom{49}{6}} = \dfrac{20 \cdot 12341}{13983816} \approx 1{,}8\,\%$.
+$\dfrac{\binom{6}{3}\binom{43}{3}}{\binom{49}{6}} = \dfrac{20 \cdot 12341}{13983816} \approx 1{,}77\,\%$.
 
 </details>
 
@@ -157,4 +157,4 @@ Wegen der Gedächtnislosigkeit: $P(T > 5 \mid T > 3) = P(T > 2) = e^{-1} \approx
 - **Modellkritik:** In „Welche passt?“ zu jeder Situation eine Abwandlung formulieren, bei der das Modell nicht mehr passt.
 - **Zum Vertiefen:** Den Grenzübergang von der Binomial- zur Poisson-Verteilung Schritt für Schritt begründen (erhöhtes Niveau).
 
-Die angezeigten Zufallsversuche sind simuliert und bei gleicher Laufnummer immer gleich. Berechnete Werte und simulierte Häufigkeiten sind getrennt beschriftet. Tabellenwerte sind so gerundet, dass sie sich zu den angezeigten Summen ergänzen; ein Einzelwert kann dadurch in der letzten Stelle um 0,01 abweichen.
+Die angezeigten Zufallsversuche sind simuliert und bei gleicher Laufnummer immer gleich. Berechnete Werte und simulierte Häufigkeiten sind getrennt beschriftet. Alle Werte sind einzeln gerundet; addiert man gerundete Einzelwerte, kann die letzte Stelle von der angezeigten Summe abweichen.
