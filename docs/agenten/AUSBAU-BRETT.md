@@ -51,7 +51,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/uneigentliche-integrale` |
 | `standardmodell` | Standardmodell | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/standardmodell` |
 | `laser` | Laser | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/laser` |
-| `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
+| `solarzelle` | Solarzelle | Physik | 8–11 | fertig (Informatik-Niveau) | `ausbau/solarzelle` |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/kreisgleichung` |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
@@ -59,8 +59,8 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/verteilungen` |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
-| `sensoren` | Sensoren | Physik | 7–10 | offen |  |
-| `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | offen |  |
+| `sensoren` | Sensoren | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/sensoren` |
+| `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/parameterkurven` |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | läuft (Sitzung A) | `ausbau/tunneleffekt` |
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | offen |  |
 | `platonische-koerper` | Platonische Körper | Mathe | 7–10 | offen |  |

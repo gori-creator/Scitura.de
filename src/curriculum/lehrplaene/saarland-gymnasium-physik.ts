@@ -142,7 +142,7 @@ const KS_10_UNITS: CurriculumUnit[] = [
     code: '2',
     title: L('Nachhaltige Energieversorgung', 'Sustainable energy supply'),
     summary: L('Energieumwandlung und Energieerhaltung, Kraftwerke, Energiespeicherung und Energieentwertung.', 'Energy conversion and conservation, power stations, energy storage and dissipation.'),
-    simulations: ['energieerhaltung', 'energieversorgung'],
+    simulations: ['energieerhaltung', 'energieversorgung', 'solarzelle'],
   },
   {
     code: '3',

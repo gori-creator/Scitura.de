@@ -177,7 +177,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Spektrum, Farbwahrnehmung und Farbmischung, Brechung und Dispersion, Linsen und Auge; Lichterzeugung mit LED, Solarzelle und Laser.',
             'Spectrum, colour perception and colour mixing, refraction and dispersion, lenses and the eye; producing light with LEDs, solar cells and lasers.',
           ),
-          simulations: ['farben', 'brechung', 'linsen'],
+          simulations: ['farben', 'brechung', 'linsen', 'solarzelle'],
         },
         {
           code: '2',
@@ -203,7 +203,7 @@ export const mecklenburgVorpommernGymnasiumPhysik: StateCurriculum = {
             'Stromstärke und Spannung messen, Reihen- und Parallelschaltung, Ohmsches Gesetz, Widerstand und Kennlinien, elektrische Leistung und Energie.',
             'Measuring current and voltage, series and parallel circuits, Ohm’s law, resistance and characteristic curves, electric power and energy.',
           ),
-          simulations: ['einfacher-stromkreis', 'reihe-parallel', 'ohmsches-gesetz'],
+          simulations: ['einfacher-stromkreis', 'reihe-parallel', 'ohmsches-gesetz', 'solarzelle'],
         },
         {
           code: '5',
