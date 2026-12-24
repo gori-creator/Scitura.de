@@ -84,7 +84,7 @@ export function drawField(v: View, r: Rect, s: FieldState): void {
 
   const nk = s.null && show;
   const lh = legend(v, upper.x, upper.y, upper.w, [
-    { label: v.say('Bahn ab Start', 'orbit from start'), color: v.th.series[0]! },
+    { label: v.veiled && s.limited ? v.say('Start', 'start') : v.say('Bahn ab Start', 'orbit from start'), color: v.th.series[0]!, dot: v.veiled && s.limited },
     ...(show && eq ? [{ label: v.say('Gleichgewicht', 'equilibrium'), color: v.th.series[3]!, dot: true }] : []),
     ...(nk ? [{ label: 'x′ = 0', color: v.th.series[2]!, dash: true }, { label: 'y′ = 0', color: v.th.series[1]!, dash: true }] : []),
   ]);
@@ -92,6 +92,8 @@ export function drawField(v: View, r: Rect, s: FieldState): void {
   const path = (o: Orbit): Pt[] => thin(o.x.map((x, i) => [x, o.y[i]!]), 1500);
   const series: Series[] = others.map((o) => ({ pts: path(o), color: withAlpha(v.th.series[0]!, 0.35), width: 1.2 }));
   series.push({ pts: path(orbit), color: v.th.series[0]!, width: 2.4 });
+  // Ausgeblendet und begrenzt: Die Spirale würde das Gleichgewicht verraten
+  if (v.veiled && s.limited) series.length = 0;
   if (nk) {
     // x-Nullklinen: y = a/b bzw. a/b·(1 − x/K); y-Nullkline: x = c/d
     series.push({ pts: [[0, p.a / p.b], s.limited ? [s.K, 0] : [xm, p.a / p.b]], color: v.th.series[2]!, width: 1.8, dash: [6, 4] });

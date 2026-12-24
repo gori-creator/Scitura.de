@@ -99,7 +99,7 @@ $y = \tfrac{a}{b}\big(1 - \tfrac{x}{K}\big)$ mit $x = 20$: $10 \cdot (1 - \tfrac
 
 </details>
 
-**3. Fester Wert.** Gegen welchen Wert strebt die logistische Folge für $r = 2{,}5$? Ist er anziehend? [Aufgabe laden](?mode=logistisch&r=2.5&xs=0.2&ln=30&_hide=1)
+**3. Fester Wert.** Gegen welchen Wert strebt die logistische Folge für $r = 2{,}5$? Ist er anziehend? [Aufgabe laden](?mode=logistisch&r=2.5&xs=0.05&ln=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

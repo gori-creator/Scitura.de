@@ -99,7 +99,7 @@ $y = \tfrac{a}{b}\big(1 - \tfrac{x}{K}\big)$ with $x = 20$: $10 \cdot (1 - \tfra
 
 </details>
 
-**3. Fixed value.** Which value does the logistic sequence tend to for $r = 2.5$? Is it attracting? [Load task](?mode=logistisch&r=2.5&xs=0.2&ln=30&_hide=1)
+**3. Fixed value.** Which value does the logistic sequence tend to for $r = 2.5$? Is it attracting? [Load task](?mode=logistisch&r=2.5&xs=0.05&ln=1&_hide=1)
 
 <details><summary>Show solution</summary>
 

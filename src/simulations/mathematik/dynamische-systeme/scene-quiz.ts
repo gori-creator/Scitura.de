@@ -91,20 +91,20 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, head, x, y + 2, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 4;
     if (solution) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 14, maxLines: Math.max(3, Math.floor((end - y) / 18)) });
   }
-  drawBottom(v, task, { x, y: y + 6, w, h: bottom - y - 6 }, wide);
+  drawBottom(v, task, (solution && task.after) || task.sketch, { x, y: y + 6, w, h: bottom - y - 6 }, wide);
 }
 
 /** Skizze (und schmal die Fotos) füllen den Rest der Karte. */
-function drawBottom(v: View, task: Task, r: Rect, wide: boolean): void {
+function drawBottom(v: View, task: Task, sketch: Task['sketch'], r: Rect, wide: boolean): void {
   if (wide) {
-    if (r.h >= 90) drawSketch(v, { ...r, h: Math.min(360, r.h) }, task.sketch);
+    if (r.h >= 90) drawSketch(v, { ...r, h: Math.min(360, r.h) }, sketch);
     return;
   }
   let sketchH = Math.min(300, r.h - Math.max(96, Math.min(220, r.h * 0.4)) - 8);
   if (sketchH < 100) sketchH = 0;
   const h = Math.max(92, Math.min(300, r.h - (sketchH ? sketchH + 8 : 0)));
   const bottom = r.y + r.h;
-  if (sketchH) drawSketch(v, { x: r.x, y: bottom - h - 8 - sketchH, w: r.w, h: sketchH }, task.sketch);
+  if (sketchH) drawSketch(v, { x: r.x, y: bottom - h - 8 - sketchH, w: r.w, h: sketchH }, sketch);
   const tw = (r.w - 8) / 2;
   task.tiles.forEach((k, i) => drawTile(v, { x: r.x + i * (tw + 8), y: bottom - h, w: tw, h }, k));
 }

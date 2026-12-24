@@ -47,9 +47,11 @@ export function drawSens(v: View, r: Rect, s: SensState): void {
   const lh = legend(v, charts.x, charts.y, charts.w, [
     { label: `A: x₀ = ${v.fmt.num(s.x0, 2)}`, color: ca },
     { label: `B: x₀ + ${delta(v, s.k)}`, color: cb, dash: true },
+    ...(v.veiled ? [] : [{ label: v.say('Grenze 0,1', 'threshold 0.1'), color: v.th.series[3]!, dash: true }]),
   ]);
   const h = charts.h - lh;
-  const upper = Math.round(h * 0.52);
+  // Ausgeblendet: Der Abstand (Kurve und Werte von B) würde die Lösung verraten
+  const upper = v.veiled ? h : Math.round(h * 0.52);
   drawChart(v, { x: charts.x, y: charts.y + lh, w: charts.w, h: upper }, {
     x: [0, xMax],
     y: [0, 1],
@@ -60,7 +62,7 @@ export function drawSens(v: View, r: Rect, s: SensState): void {
       { pts: pts(b), color: cb, width: 1.4, dash: [5, 3], dots: 1.6 },
     ],
   });
-  drawChart(v, { x: charts.x, y: charts.y + lh + upper + 4, w: charts.w, h: h - upper - 4 }, {
+  if (!v.veiled) drawChart(v, { x: charts.x, y: charts.y + lh + upper + 4, w: charts.w, h: h - upper - 4 }, {
     x: [0, xMax],
     y: [1e-10, 1],
     logY: true,
@@ -73,7 +75,7 @@ export function drawSens(v: View, r: Rect, s: SensState): void {
   const from = Math.max(0, s.n - 3);
   const rows = Array.from({ length: s.n - from + 1 }, (_, j) => {
     const i = from + j;
-    return [String(i), v.fmt.fixed(a[i]!, 5), v.fmt.fixed(b[i]!, 5), v.veiled ? '?' : v.fmt.fixed(d[i]!, 5)];
+    return [String(i), v.fmt.fixed(a[i]!, 5), v.veiled ? '?' : v.fmt.fixed(b[i]!, 5), v.veiled ? '?' : v.fmt.fixed(d[i]!, 5)];
   });
   drawTable(v, table, { head: ['n', 'A', 'B', v.say('Abstand', 'distance')], rows, active: rows.length - 1, widths: [0.6, 1, 1, 1] });
 }

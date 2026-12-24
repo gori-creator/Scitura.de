@@ -65,11 +65,11 @@ function dot(v: View, x: number, y: number, r: number, color: string): void {
 
 /** Zwei Bestände mit ihren Änderungen als Kästen und Pfeile. */
 function food(v: View, b: Rect): void {
-  const w = Math.min(130, b.w * 0.32);
+  const w = Math.min(130, b.w * 0.3);
   const h = Math.min(56, b.h * 0.4);
   const cy = b.y + b.h / 2;
-  const x1 = b.x + b.w * 0.27 - w / 2;
-  const x2 = b.x + b.w * 0.73 - w / 2;
+  const x1 = b.x + b.w * 0.18 - w / 2;
+  const x2 = b.x + b.w * 0.82 - w / 2;
   const g = v.g;
   const boxes = [
     [x1, v.say('Beute x', 'prey x'), v.th.series[2]!],
@@ -90,7 +90,7 @@ function food(v: View, b: Rect): void {
     drawArrowHead(g, bx, by, Math.atan2(by - ay, bx - ax), 9, v.th.text);
   };
   arrow(x1 + w, cy, x2, cy);
-  text(v, v.say('frisst', 'eaten'), (x1 + w + x2) / 2, cy - 8, { size: 12, align: 'center', color: v.th.muted });
+  text(v, v.say('Nahrung', 'food'), (x1 + w + x2) / 2, cy - 8, { size: 12, align: 'center', color: v.th.muted });
   const room = (b.h - h) / 2;
   if (room < 30) return;
   const len = Math.min(34, room - 14);

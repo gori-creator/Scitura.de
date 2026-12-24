@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r160-<lauf>`.
 
-Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos zeigen Tiere und Naturformen dazu (Selbstähnlichkeit dort immer nur näherungsweise). 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/dynamische-systeme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos zeigen Tiere und Naturformen dazu (Selbstähnlichkeit dort immer nur näherungsweise). 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/dynamische-systeme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -110,7 +110,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/solarzelle.
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r155-<lauf>`.
 
-Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, bei denen solche Kurven vorkommen (in der Natur immer nur näherungsweise). 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/parameterkurven.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, bei denen solche Kurven vorkommen (in der Natur immer nur näherungsweise). 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/parameterkurven.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -258,7 +258,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sensoren.we
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r153-<lauf>`.
 
-Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation selbst; die Fotos zeigen Alltagsgegenstände dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/folgen-reihen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation selbst; die Fotos zeigen Alltagsgegenstände dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/folgen-reihen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen, kein echtes Geld mit Aufdruck.**
 
@@ -375,7 +375,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilunge
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r151-<lauf>`.
 
-Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/stroemung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/stroemung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken.
 
@@ -563,7 +563,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.
 
-Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -649,7 +649,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmod
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r147-<lauf>`.
 
-Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Simulation; die Fotos zeigen Alltagsdinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Simulation; die Fotos zeigen Alltagsdinge dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
 
@@ -712,7 +712,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentlic
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.
 
-Diagramme, Linien, Achsen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Fahrzeuge, Uhren und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/minkowski.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Diagramme, Linien, Achsen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Fahrzeuge, Uhren und Geräte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/minkowski.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -1203,7 +1203,7 @@ Regeln wie Runde 22 (Titelbilder 1280 × 720, deckend, Ablage `incoming/vorschau
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r141-<lauf>`.
 
-Achsen, Pfeile, Kurven, Balken und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, die sich drehen. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/drehimpuls.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Achsen, Pfeile, Kurven, Balken und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, die sich drehen. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/drehimpuls.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 3 und 4 (eindeutig erfundene Erwachsene, Regeln in `docs/BILDER.md`), sonst keine Menschen, keine Hände.
 
@@ -1269,7 +1269,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/drehimpuls.
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r139-<lauf>`.
 
-Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Diagramme, Tabellen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Körper und Geräte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kleine-schritte.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Menschen nur bei Nr. 1 und 2 (erfunden, von der Seite oder von hinten, kein Gesicht erkennbar), sonst keine Menschen und Hände.
 
@@ -1398,7 +1398,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/roentgen.we
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r140-<lauf>`.
 
-Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Materialien und Orte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/strahlenschutz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Teilchen, Kurven, Tabellen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Materialien und Orte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/strahlenschutz.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -1524,7 +1524,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/mach-zehnde
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r138-<lauf>`.
 
-Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/potentialtopf.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Wellenfunktionen, Energiestufen, Farben und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/potentialtopf.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -1713,7 +1713,7 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/waermekraft
 
 **Auftrag:** wie die Physik-Runden davor, Zweig `bilder/r135-<lauf>`.
 
-Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Orte, Himmelskörper und Dinge dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/treibhauseffekt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/treibhauseffekt/<datei>`, Größe wie in der Tabelle. **An jeden Prompt anhängen:** bei „transparent“ „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“; bei „deckend“ „photorealistic, natural light, full-bleed landscape, main motif in the centre, no people, no text, no numbers, no logos“.
 

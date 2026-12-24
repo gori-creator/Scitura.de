@@ -82,9 +82,6 @@ export const DRAWINGS = {
     p.path([[80, 104], [20, 66], [34, 34], [62, 18], [98, 18], [126, 34], [140, 66]], p.fill(3, 0.3), true);
     for (const x of [30, 50, 68, 92, 110, 130]) p.line([80, 104], [x, x === 30 || x === 130 ? 46 : 24]);
   },
-  baumkrone: (p: Pen) => {
-    for (const [x, y, r] of [[80, 50, 34], [52, 66, 24], [108, 66, 24], [80, 82, 24], [58, 40, 18], [104, 40, 18]] as const) p.disc(x, y, r, p.fill(2, 0.35));
-  },
   blatt: (p: Pen) => {
     p.path([[20, 90], [46, 44], [90, 22], [142, 26], [126, 66], [80, 94]], p.fill(2, 0.4), true);
     p.line([20, 90], [136, 30]);
@@ -94,9 +91,6 @@ export const DRAWINGS = {
       p.line([x, y], [x + 8, y - 22]);
       p.line([x, y], [x + 24, y + 2]);
     }
-  },
-  wolke: (p: Pen) => {
-    for (const [x, y, r] of [[50, 70, 22], [78, 54, 30], [108, 66, 26], [84, 76, 24]] as const) p.disc(x, y, r, p.grey);
   },
   strand: (p: Pen) => {
     p.box(8, 14, 144, 46, 6, p.fill(0, 0.15));
@@ -137,11 +131,6 @@ export const DRAWINGS = {
   himmel: (p: Pen) => {
     p.box(8, 12, 144, 96, 8, p.fill(0, 0.2));
     for (const [x, y, r] of [[44, 48, 14], [60, 42, 18], [76, 50, 13], [108, 78, 12], [122, 74, 15]] as const) p.disc(x, y, r, p.grey);
-  },
-  kompass: (p: Pen) => {
-    p.disc(80, 62, 46, p.grey);
-    p.path([[80, 24], [90, 62], [70, 62]], p.fill(1, 0.7), true);
-    p.path([[80, 100], [90, 62], [70, 62]], p.fill(0, 0.4), true);
   },
   thermometer: (p: Pen) => {
     p.box(72, 10, 16, 80, 8, p.grey);

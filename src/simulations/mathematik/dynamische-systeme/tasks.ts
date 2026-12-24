@@ -30,6 +30,7 @@ export interface Task {
   tiles: [ImageKey, ImageKey];
   /** Bild zur Aufgabe; verrät die Lösung nicht */
   sketch: Sketch;
+  after?: Sketch;
 }
 
 type Rand = () => number;
@@ -194,6 +195,8 @@ export interface Fact {
   s: Txt;
   tiles: [ImageKey, ImageKey];
   sketch: Sketch;
+  /** Skizze, die die Lösung zeigen würde: erst zusammen mit der Lösung. */
+  after?: Sketch;
 }
 
 export const BASIC_FACTS: readonly Fact[] = [
@@ -209,7 +212,8 @@ export const BASIC_FACTS: readonly Fact[] = [
     o: [L('… nachdem die Beute ihr Maximum hatte', '… after the prey had its maximum'), L('… genau gleichzeitig mit der Beute', '… at exactly the same time as the prey'), L('… lange bevor die Beute zunimmt', '… long before the prey increases')],
     s: L('Die Räuber wachsen, solange viel Beute da ist. Ihr Maximum kommt deshalb später als das der Beute.', 'The predators grow while there is plenty of prey, so their maximum comes later than that of the prey.'),
     tiles: ['luchs', 'schneeschuhhase'],
-    sketch: { type: 'waves' },
+    sketch: { type: 'food' },
+    after: { type: 'waves' },
   },
   {
     q: L('Was heißt „Chaos ist deterministisch“?', 'What does “chaos is deterministic” mean?'),
@@ -240,28 +244,32 @@ export const ADVANCED_FACTS: readonly Fact[] = [
     o: [L('Nein: Nachbarbahnen umkreisen es, ohne näher zu kommen', 'No: nearby orbits circle around it without getting closer'), L('Ja: Alle Bahnen laufen hinein', 'Yes: all orbits run into it'), L('Nein: Alle Bahnen entfernen sich ins Unendliche', 'No: all orbits run off to infinity')],
     s: L('Die Bahnen sind geschlossen; man nennt das neutral stabil.', 'The orbits are closed; this is called neutrally stable.'),
     tiles: ['hecht', 'fisch'],
-    sketch: { type: 'rings' },
+    sketch: { type: 'food' },
+    after: { type: 'rings' },
   },
   {
     q: L('Die Beute wächst nur begrenzt (bis zu einem Fassungsvermögen K). Was ändert sich?', 'The prey grows only up to a carrying capacity K. What changes?'),
     o: [L('Die Bahn läuft auf das Gleichgewicht zu', 'The orbit approaches the equilibrium'), L('Die Schwingungen werden immer größer', 'The oscillations grow ever larger'), L('Nichts, die Bahnen bleiben geschlossen', 'Nothing, the orbits stay closed')],
     s: L('Die Schranke dämpft die Schwingung. Gibt es das Gleichgewicht mit beiden Arten (K > c/d), läuft die Bahn dorthin.', 'The bound damps the oscillation. If the equilibrium with both species exists (K > c/d), the orbit runs to it.'),
     tiles: ['wiese', 'marienkaefer'],
-    sketch: { type: 'spiral' },
+    sketch: { type: 'food' },
+    after: { type: 'spiral' },
   },
   {
     q: L('Gilt für alle r oberhalb von etwa 3,57: „Die logistische Folge ist chaotisch“?', 'Is it true for all r above about 3.57 that the logistic sequence is chaotic?'),
     o: [L('Nein: Es gibt Fenster mit Perioden, etwa Periode 3', 'No: there are windows with periods, such as period 3'), L('Ja, ohne Ausnahme', 'Yes, without exception'), L('Nein: Ab 3,57 ist sie immer konstant', 'No: from 3.57 on it is always constant')],
     s: L('Ab r = 1 + √8 ≈ 3,8284 gibt es zum Beispiel ein Fenster mit Periode 3.', 'From r = 1 + √8 ≈ 3.8284 there is for example a window with period 3.'),
     tiles: ['regenwolke', 'himmel'],
-    sketch: { type: 'feigen' },
+    sketch: { type: 'parabola', r: 3.7 },
+    after: { type: 'feigen' },
   },
   {
     q: L('Wie groß ist im Lotka-Volterra-Modell der Mittelwert des Beutebestands über eine volle Periode?', 'In the Lotka-Volterra model, what is the mean prey population over one full period?'),
     o: [L('Genau der Gleichgewichtswert c/d', 'Exactly the equilibrium value c/d'), L('Genau der Startwert', 'Exactly the starting value'), L('Genau die Mitte zwischen Minimum und Maximum', 'Exactly halfway between minimum and maximum')],
     s: L('Aus y′/y = d·x − c folgt nach einer Periode: d·(Mittelwert von x) = c.', 'From y′/y = d·x − c it follows after one period that d·(mean of x) = c.'),
     tiles: ['feldstation', 'luchs'],
-    sketch: { type: 'waves' },
+    sketch: { type: 'food' },
+    after: { type: 'waves' },
   },
   {
     q: L('Warum lassen sich Küstenlängen nicht einfach angeben?', 'Why can the length of a coastline not simply be stated?'),
@@ -277,7 +285,7 @@ const fact =
   (rand, r) => {
     const f = list[r % list.length]!;
     const order = shuffle(rand, [0, 1, 2]);
-    return { question: f.q, options: order.map((i) => f.o[i]!), answer: order.indexOf(0), solution: f.s, tiles: f.tiles, sketch: f.sketch };
+    return { question: f.q, options: order.map((i) => f.o[i]!), answer: order.indexOf(0), solution: f.s, tiles: f.tiles, sketch: f.sketch, after: f.after };
   };
 
 /* ---------------- Erhöhtes Niveau ---------------- */
@@ -298,7 +306,7 @@ const stability: Maker = (rand, r) => {
       decimals: 2,
       solution: sol,
       sketch: { type: 'parabola', r: rr },
-      tiles: ['kompass', 'abakus'],
+      tiles: ['abakus', 'petrischale'],
     };
   const opts = [
     L('Anziehend: Die Folge nähert sich ihm', 'Attracting: the sequence approaches it'),
@@ -314,7 +322,7 @@ const stability: Maker = (rand, r) => {
     answer: order.indexOf(right),
     solution: sol,
     sketch: { type: 'parabola', r: rr },
-    tiles: ['kompass', 'abakus'],
+    tiles: ['abakus', 'petrischale'],
   };
 };
 

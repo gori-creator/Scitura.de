@@ -77,17 +77,18 @@ export function drawMandel(v: View, r: Rect, s: MandelState): void {
   const orbitH = Math.round(upper.h * 0.34);
   const lh = legend(v, upper.x, upper.y, upper.w, [
     { label: 'c', color: v.th.series[1]!, dot: true },
-    { label: v.say('Folge z', 'orbit z'), color: v.th.series[3]! },
+    ...(v.veiled ? [] : [{ label: v.say('Folge z', 'orbit z'), color: v.th.series[3]! }]),
   ]);
   const pic: Rect = { x: upper.x, y: upper.y + lh, w: upper.w, h: upper.h - lh - orbitH - 6 };
   panel(v, pic);
   const w = Math.round(pic.w);
   const h = Math.round(pic.h);
   const g = v.g;
-  g.drawImage(image(v, w, h, s.view), pic.x, pic.y, w, h);
+  if (!v.veiled) g.drawImage(image(v, w, h, s.view), pic.x, pic.y, w, h);
   const scale = w / view.w;
   const P = (re: number, im: number): Pt => [pic.x + w / 2 + (re - view.re) * scale, pic.y + h / 2 - (im - view.im) * scale];
-  const orbit = mandelOrbit(s.cr, s.ci, s.n);
+  // Ausgeblendet: nur die Zahlenebene mit c, ohne Menge und ohne Folge
+  const orbit = v.veiled ? [] : mandelOrbit(s.cr, s.ci, s.n);
   g.save();
   g.beginPath();
   g.rect(pic.x, pic.y, w, h);
@@ -101,6 +102,17 @@ export function drawMandel(v: View, r: Rect, s: MandelState): void {
     else g.moveTo(x, y);
   });
   g.stroke();
+  if (v.veiled) {
+    const [ox, oy] = P(0, 0);
+    g.strokeStyle = v.th.axis;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(pic.x, oy);
+    g.lineTo(pic.x + w, oy);
+    g.moveTo(ox, pic.y);
+    g.lineTo(ox, pic.y + h);
+    g.stroke();
+  }
   for (const z of orbit) dot(v, ...P(...z), v.th.series[3]!, 3);
   dot(v, ...P(s.cr, s.ci), v.th.series[1]!, 6);
   g.restore();

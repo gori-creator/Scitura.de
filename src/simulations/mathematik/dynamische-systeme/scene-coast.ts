@@ -50,7 +50,7 @@ export function drawCoast(v: View, r: Rect, s: CoastState): void {
   titleRow(v, v.say('Küstenlänge', 'Coastline length'), r.w, v.say(COAST_NAMES[s.id][0], COAST_NAMES[s.id][1]));
   const bottom = footer(v, r, coastMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
-  drawTiles(v, tiles, s.id === 'bogen' ? ['strand', 'kompass'] : ['felsenkueste', 'flussdelta']);
+  drawTiles(v, tiles, s.id === 'bogen' ? ['strand', 'abakus'] : ['felsenkueste', 'flussdelta']);
 
   const { line, rulers } = coastData(s.id);
   const m = rulers[s.k]!;
