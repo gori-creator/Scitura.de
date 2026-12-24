@@ -7703,3 +7703,16 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 | `gekocht` | `src/assets/sims/proteine/ei-gekocht.webp` | 384 × 384 | Denaturierung durch Hitze | Kopie aus `src/assets/sims/chemische-reaktion/ei-gekocht.webp`, Prompt dort |
 | `bench` | `src/assets/sims/tenside/labortisch.webp` | 1600 × 1000 | Seife und hartes Wasser | wie bei `fette` |
 | `rack` | `src/assets/sims/tenside/staender.webp` | 640 × 443 | Seife und hartes Wasser | wie bei `fette` |
+
+## Schönere Ansichten: Nachweise, Stoffeigenschaften, Trennverfahren
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation das Gerät selbst.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `bench` | `src/assets/sims/nachweise/labortisch.webp` | 1600 × 1000 | Hintergrund aller Nachweise (bei der Flammenfärbung abgedunkelt) | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/nachweise/staender.webp` | 640 × 443 | Glimmspan, Kalkwasser, Silbernitrat, Bariumchlorid | Kopie aus `src/assets/sims/alkene-alkine/staender.webp` |
+| `pipette` | `src/assets/sims/nachweise/pipette.webp` | 216 × 1423 | Silbernitrat, Bariumchlorid, Wassernachweis | Kopie aus `src/assets/sims/teilchenmodell/pipette.webp`, Prompt dort |
+| `flasche` | `src/assets/sims/nachweise/tropfflasche.webp` | 220 × 420 | Silbernitrat, Bariumchlorid (Reagenz) | Kopie aus `src/assets/sims/alkene-alkine/tropfflasche.webp`, Prompt dort |
+| `salz` | `src/assets/sims/nachweise/kupfersulfat.webp` | 384 × 384 | Wassernachweis; das weiße Kupfersulfat entsteht im Programm aus demselben Foto ohne Farbe | Kopie aus `src/assets/sims/elektrolyse/kupfersulfat.webp`, Prompt dort |
+| `gas` | `src/assets/sims/nachweise/gasflasche-klein.webp` | 256 × 640 | Kalkwasserprobe, Wassernachweis mit Gas | Kopie aus `src/assets/sims/aggregatzustaende/gasflasche-klein.webp`, Prompt dort |
