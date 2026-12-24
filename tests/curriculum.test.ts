@@ -366,6 +366,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'baden-wuerttemberg-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -380,6 +381,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'bayern-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -403,6 +405,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'berlin-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -441,6 +444,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'brandenburg-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -479,6 +483,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'bremen-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -516,6 +521,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'hamburg-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -554,6 +560,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'hessen-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -572,6 +579,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'mecklenburg-vorpommern-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -604,6 +612,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'niedersachsen-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -639,6 +648,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'nordrhein-westfalen-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      bauzeichnungen: 'Schrägbilder werden nur in den Klassen 5/6 genannt; Baupläne, Ansichten und wahre Größe kommen in den erfassten Lernbereichen der Klassen 8 bis 10 nicht vor.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -673,6 +684,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'rheinland-pfalz-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -685,6 +697,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'saarland-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      bauzeichnungen: 'Schrägbilder werden nur in Klasse 5 genannt; Baupläne, Ansichten und wahre Größe kommen in den erfassten Lernbereichen der Klassen 8 bis 10 nicht vor.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
@@ -723,6 +737,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'sachsen-anhalt-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -753,6 +768,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'schleswig-holstein-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
@@ -783,6 +799,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'thueringen-gymnasium-mathematik': {
       'funktionen-zwei-variablen': 'Funktionen mit zwei Veränderlichen werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
       'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',

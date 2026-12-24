@@ -2,6 +2,44 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Platonische Körper (`platonische-koerper`)
+
+Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 162 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 162 Nr. 13, bis dahin `thumb.svg`. Alle Körper, Netze und Tabellen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/platonische-koerper/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `spielwuerfel` | `src/assets/sims/platonische-koerper/spielwuerfel.webp` | 435 × 483 | Würfel, Natur: Spielwürfel | gezeichnet (Holzwürfel mit Augen); übernommen aus `src/assets/sims/koerpernetze/spielwuerfel.webp` (Prompt dort) |
+| `faltschachtel` | `src/assets/sims/platonische-koerper/faltschachtel.webp` | 733 × 358 | Netze, Oberfläche | gezeichnet (Würfelnetz); übernommen aus `src/assets/sims/koerpernetze/faltschachtel.webp` (Prompt dort) |
+| `salzkristall` | `src/assets/sims/platonische-koerper/salzkristall.webp` | 512 × 512 | Natur: Kochsalz | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/kristalle/salzkristall.webp` (Prompt dort) |
+| `steinsalz` | `src/assets/sims/platonische-koerper/steinsalz.webp` | 800 × 600 | Vorrat | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/ionenbindung/steinsalz.webp` (Prompt dort) |
+| `alaun` | `src/assets/sims/platonische-koerper/alaunkristall.webp` | 512 × 512 | Körper: Oktaeder | gezeichnet (Oktaeder); übernommen aus `src/assets/sims/kristalle/alaunkristall.webp` (Prompt dort) |
+| `fluorit` | `src/assets/sims/platonische-koerper/fluorit.webp` | 512 × 384 | Natur: Fluorit | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/ionenbindung/fluorit.webp` (Prompt dort) |
+| `fussball` | `src/assets/sims/platonische-koerper/fussball.webp` | 256 × 256 | Euler, Natur, Üben | gezeichnet (abgestumpftes Ikosaeder); übernommen aus `src/assets/sims/3d-modellierung/fussball.webp` (Prompt dort) |
+| `zelt` | `src/assets/sims/platonische-koerper/zelt.webp` | 768 × 512 | Euler: Prisma, Üben | gezeichnet (Dreiecksprisma); übernommen aus `src/assets/sims/prisma-zylinder/zelt.webp` (Prompt dort) |
+| `dose` | `src/assets/sims/platonische-koerper/dose.webp` | 512 × 640 | Maße | gezeichnet (Zylinder); übernommen aus `src/assets/sims/prisma-zylinder/dose-seitlich.webp` (Prompt dort) |
+| `zucker` | `src/assets/sims/platonische-koerper/zuckerwuerfel.webp` | 400 × 400 | Vorrat | gezeichnet (Würfel); übernommen aus `src/assets/sims/kohlenhydrate/zuckerwuerfel.webp` (Prompt dort) |
+| `holzwuerfel` | `src/assets/sims/platonische-koerper/wuerfel-holz.webp` | 384 × 384 | Würfel, Üben | gezeichnet (Würfel); übernommen aus `src/assets/sims/dichte-auftrieb/wuerfel-holz.webp` (Prompt dort) |
+| `kupferwuerfel` | `src/assets/sims/platonische-koerper/wuerfel-kupfer.webp` | 384 × 384 | Maße, Üben | gezeichnet (Würfel); übernommen aus `src/assets/sims/dichte-auftrieb/wuerfel-kupfer.webp` (Prompt dort) |
+| `eiswuerfel` | `src/assets/sims/platonische-koerper/eiswuerfel.webp` | 512 × 512 | Euler: Würfel | gezeichnet (Würfel); übernommen aus `src/assets/sims/stoffumwandlung/eiswuerfel.webp` (Prompt dort) |
+| `kochsalz` | `src/assets/sims/platonische-koerper/kochsalz.webp` | 512 × 512 | Natur: Kochsalz | gezeichnet (kleine Würfel); übernommen aus `src/assets/sims/chemische-reaktion/kochsalz.webp` (Prompt dort) |
+| `lupe` | `src/assets/sims/platonische-koerper/lupe.webp` | 384 × 384 | Natur, Üben | gezeichnet (gezeichnete Lupe); übernommen aus `src/assets/sims/verteilungen/lupe.webp` (Prompt dort) |
+| `fliesen` | `src/assets/sims/platonische-koerper/fliesen.webp` | 512 × 384 | Warum nur fünf, Üben | gezeichnet (Fliesenfeld); übernommen aus `src/assets/sims/folgen-reihen/fliesen.webp` (Prompt dort) |
+| `bausteine` | `src/assets/sims/platonische-koerper/bausteine.webp` | 512 × 384 | Euler, Üben | gezeichnet (zwei Würfel); übernommen aus `src/assets/sims/folgen-reihen/bausteine.webp` (Prompt dort) |
+| `orange` | `src/assets/sims/platonische-koerper/orange.webp` | 453 × 488 | Maße (Kugel) | gezeichnet (Kreis); übernommen aus `src/assets/sims/pyramide-kegel-kugel/orange.webp` (Prompt dort) |
+| `karopapier` | `src/assets/sims/platonische-koerper/karopapier.webp` | 504 × 504 | Üben | gezeichnet (Karo); übernommen aus `src/assets/sims/winkelsumme/karopapier.webp` (Prompt dort) |
+| `holzkoerper` | `src/assets/sims/platonische-koerper/holzkoerper.webp` | 512 × 384 | Körper, Netze, Dualität, Üben | gezeichnet (fünf Körper aus Koordinaten); Prompt in Runde 162 |
+| `wuerfelsatz` | `src/assets/sims/platonische-koerper/wuerfelsatz.webp` | 512 × 384 | Natur: Würfel, Ikosaeder | gezeichnet (fünf Körper); Prompt in Runde 162 |
+| `pyritwuerfel` | `src/assets/sims/platonische-koerper/pyritwuerfel.webp` | 512 × 384 | Natur: Pyrit | gezeichnet (zwei Würfel); Prompt in Runde 162 |
+| `pyritdodeka` | `src/assets/sims/platonische-koerper/pyritdodekaeder.webp` | 512 × 384 | Natur: Pyrit, Dodekaeder | gezeichnet (Dodekaeder); Prompt in Runde 162 |
+| `fluoritokta` | `src/assets/sims/platonische-koerper/fluorit-oktaeder.webp` | 512 × 384 | Natur: Fluorit, Oktaeder | gezeichnet (Oktaeder); Prompt in Runde 162 |
+| `teebeutel` | `src/assets/sims/platonische-koerper/teebeutel.webp` | 512 × 384 | Tetraeder | gezeichnet (Tetraeder); Prompt in Runde 162 |
+| `virus` | `src/assets/sims/platonische-koerper/virusmodell.webp` | 512 × 384 | Natur: Virushülle | gezeichnet (Ikosaeder mit Punkten); Prompt in Runde 162 |
+| `kuppel` | `src/assets/sims/platonische-koerper/kuppel.webp` | 512 × 384 | Ikosaeder | gezeichnet (Halbkuppel); Prompt in Runde 162 |
+| `kalender` | `src/assets/sims/platonische-koerper/kalender-dodekaeder.webp` | 512 × 384 | Dodekaeder | gezeichnet (Dodekaeder); Prompt in Runde 162 |
+| `papiermodell` | `src/assets/sims/platonische-koerper/papiermodell.webp` | 512 × 384 | Netze, Üben | gezeichnet (Netz aus Quadraten); Prompt in Runde 162 |
+| `methan` | `src/assets/sims/platonische-koerper/methanmodell.webp` | 512 × 384 | Natur: Methan | gezeichnet (Kugelmodell); Prompt in Runde 162 |
+| `verpackung` | `src/assets/sims/platonische-koerper/tetraederverpackung.webp` | 512 × 384 | Tetraeder | gezeichnet (Tetraeder); Prompt in Runde 162 |
+
 ## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
 
 Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
@@ -7476,6 +7514,43 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 21 Fotos sind aus anderen Simul
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
 
+## Bauzeichnungen (`bauzeichnungen`)
+
+Steckbrief: `docs/steckbriefe/bauzeichnungen.md`. 18 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 neue stehen als Runde 161 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 161 Nr. 14, bis dahin `thumb.svg`. Pläne, Ansichten, Körper, Maße und Dachflächen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `haus` | `src/assets/sims/bauzeichnungen/haus.webp` (aus `folgen-reihen/haus.webp`) | 600 × 531 | Haus mit Satteldach: die Giebelseite | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `giebelhaus` | `src/assets/sims/bauzeichnungen/giebelhaus.webp` (aus `potenzgesetze/haus.webp`) | 1288 × 1092 | Vorderansicht eines Hauses | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `seitenhaus` | `src/assets/sims/bauzeichnungen/seitenhaus.webp` (aus `ladungen-coulomb/haus-blitzableiter.webp`) | 768 × 640 | Ein Haus von der Seite | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zelt` | `src/assets/sims/bauzeichnungen/zelt.webp` (aus `prisma-zylinder/zelt.webp`) | 768 × 512 | Zelt: Prisma mit Dreiecken | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ziegelwand` | `src/assets/sims/bauzeichnungen/ziegelwand.webp` (aus `pythagoras/ziegelwand.webp`) | 1024 × 1024 | Mauerwerk | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ziegelpalette` | `src/assets/sims/bauzeichnungen/ziegelpalette.webp` (aus `leistung/ziegelpalette.webp`) | 512 × 384 | Baumaterial auf der Baustelle | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `treppe` | `src/assets/sims/bauzeichnungen/treppe.webp` (aus `quicksort/treppe.webp`) | 512 × 384 | Stufen: Steigung und Auftritt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `treppenhaus` | `src/assets/sims/bauzeichnungen/treppenhaus.webp` (aus `leistung/treppenhaus.webp`) | 1600 × 900 | Treppenhaus | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/bauzeichnungen/geodreieck.webp` (aus `koordinaten-lage/geodreieck.webp`) | 1482 × 750 | Winkel und Parallelen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lineal` | `src/assets/sims/bauzeichnungen/lineal.webp` (aus `einheiten/lineal.webp`) | 1024 × 160 | Längen im Plan messen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `bausteine` | `src/assets/sims/bauzeichnungen/bausteine.webp` (aus `folgen-reihen/bausteine.webp`) | 512 × 384 | Körper aus Bausteinen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `holzkiste` | `src/assets/sims/bauzeichnungen/holzkiste.webp` (aus `verteilungen/holzkiste.webp`) | 512 × 512 | Eine Kiste ist ein Quader | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `baukran` | `src/assets/sims/bauzeichnungen/baukran.webp` (aus `leistung/baukran.webp`) | 1024 × 1024 | Baustelle | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kuehlschrank` | `src/assets/sims/bauzeichnungen/kuehlschrank.webp` (aus `mikrocontroller/kuehlschrank.webp`) | 512 × 384 | Passt der Kühlschrank hin? | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/bauzeichnungen/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Pläne entstehen am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `faltschachtel` | `src/assets/sims/bauzeichnungen/faltschachtel.webp` (aus `koerpernetze/faltschachtel.webp`) | 733 × 358 | Schachtel flach ausgebreitet | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kirchturm` | `src/assets/sims/bauzeichnungen/kirchturm.webp` (aus `sin-cos-tan-dreieck/kirchturm.webp`) | 320 × 960 | Turm mit spitzem Dach | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `haustuer` | `src/assets/sims/bauzeichnungen/haustuer.webp` (aus `phishing/haustuer.webp`) | 600 × 1050 | Türbreite im Plan | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `bauplan` | `src/assets/sims/bauzeichnungen/bauplan.webp` | 512 × 384 | Plan und Zeichengerät | Planrolle mit Stift; Prompt Runde 161 Nr. 1 |
+| `satteldach` | `src/assets/sims/bauzeichnungen/satteldach.webp` | 512 × 384 | Satteldach | gezeichnetes Haus; Prompt Runde 161 Nr. 2 |
+| `walmdach` | `src/assets/sims/bauzeichnungen/walmdach.webp` | 512 × 384 | Walmdach | gezeichnetes Haus mit Walmdach; Prompt Runde 161 Nr. 3 |
+| `pultdach` | `src/assets/sims/bauzeichnungen/pultdach.webp` | 512 × 384 | Pultdach | gezeichnetes Haus mit Pultdach; Prompt Runde 161 Nr. 4 |
+| `dachziegel` | `src/assets/sims/bauzeichnungen/dachziegel.webp` | 512 × 384 | Dachziegel | Ziegelreihen; Prompt Runde 161 Nr. 5 |
+| `dachstuhl` | `src/assets/sims/bauzeichnungen/dachstuhl.webp` | 512 × 384 | Dachstuhl aus Holz | Sparren; Prompt Runde 161 Nr. 6 |
+| `wuerfelstapel` | `src/assets/sims/bauzeichnungen/wuerfelstapel.webp` | 512 × 384 | Körper aus Würfeln | gestapelte Würfel; Prompt Runde 161 Nr. 7 |
+| `modellhaus` | `src/assets/sims/bauzeichnungen/modellhaus.webp` | 512 × 384 | Architekturmodell | Modellhaus; Prompt Runde 161 Nr. 8 |
+| `zollstock` | `src/assets/sims/bauzeichnungen/zollstock.webp` | 512 × 384 | Maße aufnehmen | Zickzack aus Gliedern; Prompt Runde 161 Nr. 9 |
+| `bett` | `src/assets/sims/bauzeichnungen/bett-oben.webp` | 512 × 384 | Bett von oben | Bett von oben; Prompt Runde 161 Nr. 10 |
+| `sofa` | `src/assets/sims/bauzeichnungen/sofa-oben.webp` | 512 × 384 | Sofa von oben | Sofa von oben; Prompt Runde 161 Nr. 11 |
+| `tisch` | `src/assets/sims/bauzeichnungen/tisch-oben.webp` | 512 × 384 | Tisch von oben | Tischplatte; Prompt Runde 161 Nr. 12 |
+| `holztreppe` | `src/assets/sims/bauzeichnungen/holztreppe.webp` | 512 × 384 | Treppe im Haus | Stufen mit Handlauf; Prompt Runde 161 Nr. 13 |
 ## Dynamische Systeme und Fraktale (`dynamische-systeme`)
 
 Steckbrief: `docs/steckbriefe/dynamische-systeme.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 160 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 160 Nr. 13, bis dahin `thumb.svg`. Diagramme, Fraktale, Küstenlinien und die Mandelbrot-Menge sind immer gerechnet und gezeichnet.

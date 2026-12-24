@@ -34,6 +34,102 @@ Flächen, Höhenlinien und Schaubilder rechnet die Simulation selbst; die Fotos 
 9. > An empty round wooden bowl with smooth curved inside, seen obliquely from above
 10. Titelbild: Prompt in `docs/VORSCHAUBILDER.md`, Eintrag „Funktionen mit zwei Veränderlichen“, Ablage `incoming/vorschau/funktionen-zwei-variablen.png`.
 
+## Runde 162 · Mathematik: Bilder für `platonische-koerper` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r162-<lauf>`.
+
+Körper, Netze und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/platonische-koerper.md`, Einträge mit vollem Pfad in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. Die Geometrie muss stimmen (richtige Flächenzahl und -form). **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Figuren.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `holzkoerper.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 2 | `wuerfelsatz.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 3 | `pyritwuerfel.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 4 | `pyritdodekaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 5 | `fluorit-oktaeder.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 6 | `teebeutel.webp` | 512 × 384 | transparent | platonische-koerper | hoch | offen |
+| 7 | `virusmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 8 | `kuppel.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 9 | `kalender-dodekaeder.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 10 | `papiermodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 11 | `methanmodell.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 12 | `tetraederverpackung.webp` | 512 × 384 | transparent | platonische-koerper | mittel | offen |
+| 13 | Titelbild `platonische-koerper` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Körper, Netze, Dualität, Üben | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: fünf gezeichnete Körper |
+| 2 | Natur: Spielwürfel, Ikosaeder | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: fünf gezeichnete Körper |
+| 3 | Natur: Pyrit | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: zwei Würfel |
+| 4 | Natur: Pyrit, Dodekaeder | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Dodekaeder |
+| 5 | Natur: Fluorit, Oktaeder | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Oktaeder |
+| 6 | Tetraeder, Euler | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Tetraeder |
+| 7 | Natur: Virushüllen | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Ikosaeder mit Punkten |
+| 8 | Ikosaeder, Euler | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Halbkuppel |
+| 9 | Dodekaeder, Euler | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Dodekaeder |
+| 10 | Netze, Gegenbeispiele, Üben | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Netz aus Quadraten |
+| 11 | Natur: Methan | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Kugelmodell |
+| 12 | Tetraeder | ca. 200 × 220 / ca. 170 × 120 | gezeichnet: Tetraeder |
+| 13 | Übersicht und Startseite | Kachel | gezeichnetes `thumb.svg` |
+
+### Prompts
+
+**1. Holzkörper** (`holzkoerper.webp`)
+
+> five solid wooden geometry models standing in a row: a tetrahedron, a cube, a regular octahedron, a regular dodecahedron and a regular icosahedron, light beech wood, sharp straight edges, exact geometry
+
+**2. Würfelsatz** (`wuerfelsatz.webp`)
+
+> a set of five plain translucent blue gaming dice without any numbers or dots: one four-sided (tetrahedron), one cube, one eight-sided (octahedron), one twelve-sided (dodecahedron) and one twenty-sided (icosahedron)
+
+**3. Pyritwürfel** (`pyritwuerfel.webp`)
+
+> natural pyrite crystals shaped as shiny brass-yellow cubes sitting on a small piece of pale rock, mineral specimen photograph
+
+**4. Pyrit mit Fünfecken** (`pyritdodekaeder.webp`)
+
+> a single natural pyrite crystal in pyritohedron form with twelve irregular pentagonal faces, brass-yellow metallic, mineral specimen photograph
+
+**5. Fluorit-Oktaeder** (`fluorit-oktaeder.webp`)
+
+> a single octahedron-shaped cleavage piece of transparent green and violet fluorite, standing on one tip, mineral photograph
+
+**6. Pyramiden-Teebeutel** (`teebeutel.webp`)
+
+> a tetrahedron shaped mesh tea bag filled with dried tea leaves, with a string and a plain blank paper tag
+
+**7. Virusmodell** (`virusmodell.webp`)
+
+> a tabletop 3D printed model of an icosahedral virus shell made of many identical rounded protein knobs, matte teal and white plastic
+
+**8. Geodätische Kuppel** (`kuppel.webp`)
+
+> a geodesic dome made of steel struts forming triangles, small garden climbing frame size, three quarter view
+
+**9. Kalender-Dodekaeder** (`kalender-dodekaeder.webp`)
+
+> a folded cardboard dodecahedron desk calendar with blank white pentagon faces and thin grey borders, no text
+
+**10. Papiermodell** (`papiermodell.webp`)
+
+> coloured cardboard polyhedron net being folded into a solid, a half folded cube with flaps next to a finished paper octahedron, scissors and glue stick beside
+
+**11. Methanmodell** (`methanmodell.webp`)
+
+> a ball and stick molecular model of methane: one black central ball with four white balls on grey rods arranged tetrahedrally
+
+**12. Tetraeder-Verpackung** (`tetraederverpackung.webp`)
+
+> a plain blank tetrahedron shaped drink carton packaging without any print, white cardboard with folded seams
+
+**13. Titelbild `platonische-koerper`**
+
+> Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: the five platonic solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron) drawn as translucent polyhedra with dashed hidden edges in a row, exact geometry
+
 ## Runde 160 · Mathematik: Bilder für `dynamische-systeme` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r160-<lauf>`.
@@ -9984,3 +10080,65 @@ Hier sind die Graphen und Figuren selbst das Wichtige – Fotos würden eher abl
 - **Sofort wirksam:** 3 Bilder (Sonne, Erde, Mond) – fehlen nur noch als Datei.
 - **Neu vorgeschlagen:** rund 70 Bilder; durch gemeinsame Dateien (Stativ, Gewicht, Glühlampe, Karopapier …) müssen davon nur etwa 55 erzeugt werden.
 - **Größte Wirkung (★★★):** Stromkreise, Ohmsches Gesetz, Hebel, Federpendel/Hooke, Schiefe Ebene, Stöße, Pohlsches Rad, Bewegungsdiagramme, Sternenhimmel, Waagemodell, Zahlengerade, Extremwertaufgaben, Parabel-Anwendungen, Doppler-Effekt.
+
+## Runde 161 · Mathematik: Bilder für `bauzeichnungen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r161-<lauf>`.
+
+Pläne, Ansichten, Schrägbilder und Maße zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 18 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/bauzeichnungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–13) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen.**
+
+Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt diese Bilder auf die Stellfläche. Deshalb ohne Rand eng zuschneiden und statt 512 × 384 genau die Größe aus der Tabelle liefern.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bauplan.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 2 | `satteldach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 3 | `walmdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 4 | `pultdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 5 | `dachziegel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 6 | `dachstuhl.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 7 | `wuerfelstapel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 8 | `modellhaus.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 9 | `zollstock.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 10 | `bett-oben.webp` | 256 × 512 | transparent | bauzeichnungen | mittel | offen |
+| 11 | `sofa-oben.webp` | 512 × 232 | transparent | bauzeichnungen | mittel | offen |
+| 12 | `tisch-oben.webp` | 512 × 292 | transparent | bauzeichnungen | mittel | offen |
+| 13 | `holztreppe.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 14 | Titelbild `bauzeichnungen` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Prompts
+
+1. rolled and partly unrolled architectural blueprint with a simple floor plan of rectangles drawn in thin lines, a wooden pencil lying next to it, seen from above at a slight angle
+2. a small detached house with a simple gable roof with red tiles, white walls, one door and two windows, three-quarter view from the front left
+3. a small detached house with a hip roof (four sloping roof surfaces) with dark tiles, light walls, three-quarter view from the front left
+4. a small modern house with a single-pitch shed roof, light walls with large windows, three-quarter view
+5. a small section of a roof with several rows of overlapping red clay roof tiles, seen from the front at a slight angle
+6. a wooden roof truss frame of light timber beams with rafters and ridge beam, no roofing, three-quarter view
+7. a stack of identical wooden cubes forming a small stepped solid of about ten cubes, three-quarter view
+8. a small white architectural scale model of a house with a flat annex on a thin wooden base plate, three-quarter view
+9. a yellow folding rule partly unfolded in a zigzag, without any numbers or printing, seen from above
+10. a single bed seen exactly from above (orthographic top view), white pillow at the top, blue-grey duvet, the long side vertical
+11. a two-seat sofa seen exactly from above (orthographic top view), green fabric, backrest along the top edge, the long side horizontal
+12. a rectangular light wooden dining table seen exactly from above (orthographic top view), empty, the long side horizontal
+13. a straight flight of open wooden stairs with a simple handrail, seen from the side at a slight angle, no walls
+14. An architect's desk seen from above at a slight angle: an unrolled building plan with a simple floor plan, a small white model house with a gable roof, a set square, a ruler and a pencil, warm daylight, photorealistic, format 16 : 9, no text, no numbers, no logos, no people
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Drei Ansichten, Grundriss-Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Planrolle mit Stift |
+| 2 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus |
+| 3 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus mit Walmdach |
+| 4 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus mit Pultdach |
+| 5 | Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | Ziegelreihen |
+| 6 | Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | Sparren |
+| 7 | Würfel, Üben | ca. 190 × 220 / ca. 150 × 120 | gestapelte Würfel |
+| 8 | Drei Ansichten, Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Modellhaus |
+| 9 | Grundriss, Üben | ca. 190 × 220 / ca. 150 × 120 | Zickzack aus Gliedern |
+| 10 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Bett von oben |
+| 11 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Sofa von oben |
+| 12 | Grundriss (im Plan) | ca. 190 × 220 / ca. 150 × 120 | Tischplatte |
+| 13 | Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Stufen mit Handlauf |

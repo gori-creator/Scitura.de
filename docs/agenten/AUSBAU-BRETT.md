@@ -58,17 +58,17 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/zahlensysteme` |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/verteilungen` |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
-| `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
+| `bauzeichnungen` | Baupläne | Mathe | 8–10 | fertig (Informatik-Niveau) | `ausbau/bauzeichnungen` |
 | `sensoren` | Sensoren | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/sensoren` |
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/parameterkurven` |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | fertig (Informatik-Niveau) | `ausbau/tunneleffekt` |
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/dynamische-systeme` |
-| `platonische-koerper` | Platonische Körper | Mathe | 7–10 | offen |  |
+| `platonische-koerper` | Platonische Körper | Mathe | 7–10 | fertig (Informatik-Niveau) | `ausbau/platonische-koerper` |
 | `goldener-schnitt` | Der goldene Schnitt | Mathe | 9–10 | offen |  |
 | `lineare-optimierung` | Lineare Optimierung | Mathe | 8–10 | offen |  |
-| `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | offen |  |
+| `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | fertig (über Informatik `aussagenlogik`) | – |
 | `funktionen-zwei-variablen` | Funktionen mit zwei Veränderlichen | Mathe | 12–13 | läuft (Sitzung A) | `ausbau/funktionen-zwei-variablen` |
-| `strategiespiele` | Strategiespiele (Nim) | Mathe | 5–7 | offen |  |
+| `strategiespiele` | Strategiespiele (Nim) | Mathe | 5–7 | fertig (über Informatik `spielbaum`) | – |
 | `optische-taeuschungen` | Optische Täuschungen | Mathe | 5–7 | offen |  |
 
 ## Chemie
