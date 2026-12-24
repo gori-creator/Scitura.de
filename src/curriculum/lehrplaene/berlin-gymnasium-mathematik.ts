@@ -283,7 +283,7 @@ const F_PARTS: Record<string, PartSpec> = {
       'Teilkörper und Teilflächen beschreiben, Lage- und Größenbeziehungen für Berechnungen nutzen, Netze und Schrägbilder auch von Pyramiden.',
       'Describing parts of solids and figures, using position and size relations for calculations, nets and oblique drawings also of pyramids.',
     ),
-    simulations: ['koerpernetze', 'pyramide-kegel-kugel'],
+    simulations: ['koerpernetze', 'pyramide-kegel-kugel', 'bauzeichnungen'],
   },
   '3.2': {
     summary: L(

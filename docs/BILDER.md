@@ -7476,6 +7476,43 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 21 Fotos sind aus anderen Simul
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
 
+## Bauzeichnungen (`bauzeichnungen`)
+
+Steckbrief: `docs/steckbriefe/bauzeichnungen.md`. 18 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 neue stehen als Runde 161 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 161 Nr. 14, bis dahin `thumb.svg`. Pläne, Ansichten, Körper, Maße und Dachflächen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `haus` | `src/assets/sims/bauzeichnungen/haus.webp` (aus `folgen-reihen/haus.webp`) | 600 × 531 | Haus mit Satteldach: die Giebelseite | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `giebelhaus` | `src/assets/sims/bauzeichnungen/giebelhaus.webp` (aus `potenzgesetze/haus.webp`) | 1288 × 1092 | Vorderansicht eines Hauses | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `seitenhaus` | `src/assets/sims/bauzeichnungen/seitenhaus.webp` (aus `ladungen-coulomb/haus-blitzableiter.webp`) | 768 × 640 | Ein Haus von der Seite | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zelt` | `src/assets/sims/bauzeichnungen/zelt.webp` (aus `prisma-zylinder/zelt.webp`) | 768 × 512 | Zelt: Prisma mit Dreiecken | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ziegelwand` | `src/assets/sims/bauzeichnungen/ziegelwand.webp` (aus `pythagoras/ziegelwand.webp`) | 1024 × 1024 | Mauerwerk | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ziegelpalette` | `src/assets/sims/bauzeichnungen/ziegelpalette.webp` (aus `leistung/ziegelpalette.webp`) | 512 × 384 | Baumaterial auf der Baustelle | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `treppe` | `src/assets/sims/bauzeichnungen/treppe.webp` (aus `quicksort/treppe.webp`) | 512 × 384 | Stufen: Steigung und Auftritt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `treppenhaus` | `src/assets/sims/bauzeichnungen/treppenhaus.webp` (aus `leistung/treppenhaus.webp`) | 1600 × 900 | Treppenhaus | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/bauzeichnungen/geodreieck.webp` (aus `koordinaten-lage/geodreieck.webp`) | 1482 × 750 | Winkel und Parallelen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lineal` | `src/assets/sims/bauzeichnungen/lineal.webp` (aus `einheiten/lineal.webp`) | 1024 × 160 | Längen im Plan messen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `bausteine` | `src/assets/sims/bauzeichnungen/bausteine.webp` (aus `folgen-reihen/bausteine.webp`) | 512 × 384 | Körper aus Bausteinen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `holzkiste` | `src/assets/sims/bauzeichnungen/holzkiste.webp` (aus `verteilungen/holzkiste.webp`) | 512 × 512 | Eine Kiste ist ein Quader | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `baukran` | `src/assets/sims/bauzeichnungen/baukran.webp` (aus `leistung/baukran.webp`) | 1024 × 1024 | Baustelle | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kuehlschrank` | `src/assets/sims/bauzeichnungen/kuehlschrank.webp` (aus `mikrocontroller/kuehlschrank.webp`) | 512 × 384 | Passt der Kühlschrank hin? | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/bauzeichnungen/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Pläne entstehen am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `faltschachtel` | `src/assets/sims/bauzeichnungen/faltschachtel.webp` (aus `koerpernetze/faltschachtel.webp`) | 733 × 358 | Schachtel flach ausgebreitet | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kirchturm` | `src/assets/sims/bauzeichnungen/kirchturm.webp` (aus `sin-cos-tan-dreieck/kirchturm.webp`) | 320 × 960 | Turm mit spitzem Dach | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `haustuer` | `src/assets/sims/bauzeichnungen/haustuer.webp` (aus `phishing/haustuer.webp`) | 600 × 1050 | Türbreite im Plan | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `bauplan` | `src/assets/sims/bauzeichnungen/bauplan.webp` | 512 × 384 | Plan und Zeichengerät | Planrolle mit Stift; Prompt Runde 161 Nr. 1 |
+| `satteldach` | `src/assets/sims/bauzeichnungen/satteldach.webp` | 512 × 384 | Satteldach | gezeichnetes Haus; Prompt Runde 161 Nr. 2 |
+| `walmdach` | `src/assets/sims/bauzeichnungen/walmdach.webp` | 512 × 384 | Walmdach | gezeichnetes Haus mit Walmdach; Prompt Runde 161 Nr. 3 |
+| `pultdach` | `src/assets/sims/bauzeichnungen/pultdach.webp` | 512 × 384 | Pultdach | gezeichnetes Haus mit Pultdach; Prompt Runde 161 Nr. 4 |
+| `dachziegel` | `src/assets/sims/bauzeichnungen/dachziegel.webp` | 512 × 384 | Dachziegel | Ziegelreihen; Prompt Runde 161 Nr. 5 |
+| `dachstuhl` | `src/assets/sims/bauzeichnungen/dachstuhl.webp` | 512 × 384 | Dachstuhl aus Holz | Sparren; Prompt Runde 161 Nr. 6 |
+| `wuerfelstapel` | `src/assets/sims/bauzeichnungen/wuerfelstapel.webp` | 512 × 384 | Körper aus Würfeln | gestapelte Würfel; Prompt Runde 161 Nr. 7 |
+| `modellhaus` | `src/assets/sims/bauzeichnungen/modellhaus.webp` | 512 × 384 | Architekturmodell | Modellhaus; Prompt Runde 161 Nr. 8 |
+| `zollstock` | `src/assets/sims/bauzeichnungen/zollstock.webp` | 512 × 384 | Maße aufnehmen | Zickzack aus Gliedern; Prompt Runde 161 Nr. 9 |
+| `bett` | `src/assets/sims/bauzeichnungen/bett-oben.webp` | 512 × 384 | Bett von oben | Bett von oben; Prompt Runde 161 Nr. 10 |
+| `sofa` | `src/assets/sims/bauzeichnungen/sofa-oben.webp` | 512 × 384 | Sofa von oben | Sofa von oben; Prompt Runde 161 Nr. 11 |
+| `tisch` | `src/assets/sims/bauzeichnungen/tisch-oben.webp` | 512 × 384 | Tisch von oben | Tischplatte; Prompt Runde 161 Nr. 12 |
+| `holztreppe` | `src/assets/sims/bauzeichnungen/holztreppe.webp` | 512 × 384 | Treppe im Haus | Stufen mit Handlauf; Prompt Runde 161 Nr. 13 |
 ## Dynamische Systeme und Fraktale (`dynamische-systeme`)
 
 Steckbrief: `docs/steckbriefe/dynamische-systeme.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 160 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 160 Nr. 13, bis dahin `thumb.svg`. Diagramme, Fraktale, Küstenlinien und die Mandelbrot-Menge sind immer gerechnet und gezeichnet.

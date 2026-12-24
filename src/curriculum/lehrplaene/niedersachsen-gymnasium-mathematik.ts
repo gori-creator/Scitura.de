@@ -386,7 +386,7 @@ const DJ_7_8: CurriculumUnit[] = [
         code: '11.3',
         title: L('Mit Schrägbildern und Netzen umgehen', 'Working with oblique drawings and nets'),
         summary: L('Vergleichen und zwischen Darstellungen wechseln.', 'Comparing and switching between representations.'),
-        simulations: ['koerpernetze'],
+        simulations: ['koerpernetze', 'bauzeichnungen'],
       },
     ],
   },

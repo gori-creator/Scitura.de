@@ -9950,3 +9950,65 @@ Hier sind die Graphen und Figuren selbst das Wichtige – Fotos würden eher abl
 - **Sofort wirksam:** 3 Bilder (Sonne, Erde, Mond) – fehlen nur noch als Datei.
 - **Neu vorgeschlagen:** rund 70 Bilder; durch gemeinsame Dateien (Stativ, Gewicht, Glühlampe, Karopapier …) müssen davon nur etwa 55 erzeugt werden.
 - **Größte Wirkung (★★★):** Stromkreise, Ohmsches Gesetz, Hebel, Federpendel/Hooke, Schiefe Ebene, Stöße, Pohlsches Rad, Bewegungsdiagramme, Sternenhimmel, Waagemodell, Zahlengerade, Extremwertaufgaben, Parabel-Anwendungen, Doppler-Effekt.
+
+## Runde 161 · Mathematik: Bilder für `bauzeichnungen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r161-<lauf>`.
+
+Pläne, Ansichten, Schrägbilder und Maße zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 18 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/bauzeichnungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–13) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen.**
+
+Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt diese Bilder auf die Stellfläche. Deshalb ohne Rand eng zuschneiden und statt 512 × 384 genau die Größe aus der Tabelle liefern.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bauplan.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 2 | `satteldach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 3 | `walmdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 4 | `pultdach.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 5 | `dachziegel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 6 | `dachstuhl.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 7 | `wuerfelstapel.webp` | 512 × 384 | transparent | bauzeichnungen | hoch | offen |
+| 8 | `modellhaus.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 9 | `zollstock.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 10 | `bett-oben.webp` | 256 × 512 | transparent | bauzeichnungen | mittel | offen |
+| 11 | `sofa-oben.webp` | 512 × 232 | transparent | bauzeichnungen | mittel | offen |
+| 12 | `tisch-oben.webp` | 512 × 292 | transparent | bauzeichnungen | mittel | offen |
+| 13 | `holztreppe.webp` | 512 × 384 | transparent | bauzeichnungen | mittel | offen |
+| 14 | Titelbild `bauzeichnungen` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Prompts
+
+1. rolled and partly unrolled architectural blueprint with a simple floor plan of rectangles drawn in thin lines, a wooden pencil lying next to it, seen from above at a slight angle
+2. a small detached house with a simple gable roof with red tiles, white walls, one door and two windows, three-quarter view from the front left
+3. a small detached house with a hip roof (four sloping roof surfaces) with dark tiles, light walls, three-quarter view from the front left
+4. a small modern house with a single-pitch shed roof, light walls with large windows, three-quarter view
+5. a small section of a roof with several rows of overlapping red clay roof tiles, seen from the front at a slight angle
+6. a wooden roof truss frame of light timber beams with rafters and ridge beam, no roofing, three-quarter view
+7. a stack of identical wooden cubes forming a small stepped solid of about ten cubes, three-quarter view
+8. a small white architectural scale model of a house with a flat annex on a thin wooden base plate, three-quarter view
+9. a yellow folding rule partly unfolded in a zigzag, without any numbers or printing, seen from above
+10. a single bed seen exactly from above (orthographic top view), white pillow at the top, blue-grey duvet, the long side vertical
+11. a two-seat sofa seen exactly from above (orthographic top view), green fabric, backrest along the top edge, the long side horizontal
+12. a rectangular light wooden dining table seen exactly from above (orthographic top view), empty, the long side horizontal
+13. a straight flight of open wooden stairs with a simple handrail, seen from the side at a slight angle, no walls
+14. An architect's desk seen from above at a slight angle: an unrolled building plan with a simple floor plan, a small white model house with a gable roof, a set square, a ruler and a pencil, warm daylight, photorealistic, format 16 : 9, no text, no numbers, no logos, no people
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Drei Ansichten, Grundriss-Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Planrolle mit Stift |
+| 2 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus |
+| 3 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus mit Walmdach |
+| 4 | Drei Ansichten, Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | gezeichnetes Haus mit Pultdach |
+| 5 | Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | Ziegelreihen |
+| 6 | Dach, Üben | ca. 190 × 220 / ca. 150 × 120 | Sparren |
+| 7 | Würfel, Üben | ca. 190 × 220 / ca. 150 × 120 | gestapelte Würfel |
+| 8 | Drei Ansichten, Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Modellhaus |
+| 9 | Grundriss, Üben | ca. 190 × 220 / ca. 150 × 120 | Zickzack aus Gliedern |
+| 10 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Bett von oben |
+| 11 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Sofa von oben |
+| 12 | Grundriss (im Plan) | ca. 190 × 220 / ca. 150 × 120 | Tischplatte |
+| 13 | Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Stufen mit Handlauf |

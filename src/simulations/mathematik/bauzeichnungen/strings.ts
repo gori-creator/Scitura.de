@@ -1,0 +1,33 @@
+/** Beschriftungen der Zeichenfläche (für Screenreader) und Modellhinweise je Ansicht. */
+export const STRINGS = {
+  de: {
+    canvasTafeln: 'Drei Ansichten eines Körpers: Aufriss, Seitenriss und Grundriss mit Ordnungslinien, daneben ein drehbares Bild',
+    canvasSchraeg: 'Schrägbild eines Körpers auf Kästchenpapier mit einer Tabelle der wirklichen und der gezeichneten Längen',
+    canvasGrundriss: 'Grundriss einer Wohnung mit Maßlinien, Möbeln und einer Tabelle zum gewählten Raum',
+    canvasDach: 'Dach: Querschnitt mit Neigung, Grundriss und Dachflächen in wahrer Größe',
+    canvasSchnitt: 'Schnitt durch ein Haus',
+    canvasWuerfel: 'Körper aus Würfeln: Bauplan, räumliches Bild und drei Ansichten',
+    canvasUeben: 'Übungsaufgabe zu Bauzeichnungen',
+    iTafeln: 'Anordnung nach der in Deutschland üblichen Projektionsmethode 1: Aufriss oben links, Seitenansicht von links rechts daneben, Draufsicht darunter. Gestrichelt: verdeckte Kanten.',
+    iSchraeg: 'α = 45° und k = ½ ist eine Schulkonvention; die Namen Kavalier- und Kabinettprojektion werden in Schulbüchern nicht einheitlich verwendet.',
+    iGrundriss: 'Modell: Wände und Maße vereinfacht, gerechnet wird mit den Innenmaßen der Räume. Ein Grundriss ist ein waagerechter Schnitt.',
+    iDach: 'Modell: ohne Dachüberstand und Dachdicke, alle Flächen gleich geneigt. Die Zahl der Ziegel ist eine Annahme.',
+    iSchnitt: '2s + a ≈ 63 cm ist eine Faustregel für bequemes Gehen, keine Bauvorschrift. Ein gerader Lauf je Geschoss.',
+    iWuerfel: 'Würfel stehen nur aufeinander, höchstens drei hoch. Vorne ist im Bauplan unten.',
+  },
+  en: {
+    canvasTafeln: 'Three views of a solid: front view, side view and plan with projection lines, next to it a picture that can be turned',
+    canvasSchraeg: 'Oblique drawing of a solid on squared paper with a table of real and drawn lengths',
+    canvasGrundriss: 'Floor plan of a flat with dimension lines, furniture and a table for the chosen room',
+    canvasDach: 'Roof: cross-section with pitch, plan view and roof surfaces in true size',
+    canvasSchnitt: 'Section through a house',
+    canvasWuerfel: 'Solid made of cubes: building plan, picture and three views',
+    canvasUeben: 'Practice task on building drawings',
+    iTafeln: 'First-angle projection, the usual method in Germany: front view top left, side view from the left to its right, plan below. Dashed: hidden edges.',
+    iSchraeg: 'α = 45° and k = ½ is a school convention; textbooks do not use the names cavalier and cabinet projection consistently.',
+    iGrundriss: 'Model: walls and dimensions are simplified; rooms are measured inside. A floor plan is a horizontal section.',
+    iDach: 'Model: no overhang or thickness, all surfaces pitched equally. The number of tiles is an assumption.',
+    iSchnitt: '2s + a ≈ 63 cm is a rule of thumb for comfortable walking, not a building regulation. One straight flight per storey.',
+    iWuerfel: 'Cubes only stand on each other, at most three high. The front is at the bottom of the plan.',
+  },
+};
