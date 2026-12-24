@@ -195,7 +195,7 @@ const SJ_10_UNITS: CurriculumUnit[] = [
       'Gravitationsfeld und Gravitationsgesetz, Kepler’sche Gesetze, Bahnen von Satelliten und Planeten, erste kosmische Geschwindigkeit.',
       'Gravitational field and the law of gravitation, Kepler’s laws, orbits of satellites and planets, the first cosmic velocity.',
     ),
-    simulations: ['planetenbahnen'],
+    simulations: ['planetenbahnen', 'schleifenbahn'],
   },
   {
     code: '4',
@@ -456,7 +456,7 @@ const QPHASE_UNITS: CurriculumUnit[] = [
           'Einstein’sche Postulate, Relativität der Gleichzeitigkeit, Zeitdilatation und Längenkontraktion, relativistische Masse und Energie.',
           'Einstein’s postulates, relativity of simultaneity, time dilation and length contraction, relativistic mass and energy.',
         ),
-        simulations: ['zeitdilatation'],
+        simulations: ['zeitdilatation', 'minkowski'],
       },
       {
         code: 'eA-3.2',

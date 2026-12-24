@@ -264,7 +264,7 @@ const K10: CurriculumUnit[] = [
       'Sonne und Planeten, Orientierung am Himmel, vom geozentrischen zum heliozentrischen Weltbild mit den Kepler’schen Gesetzen und dem Gravitationsgesetz sowie Methoden der Astronomie.',
       'The Sun and planets, finding one’s way in the sky, from the geocentric to the heliocentric world view with Kepler’s laws and the law of gravitation, and methods of astronomy.',
     ),
-    simulations: ['planetenbahnen', 'hr-diagramm'],
+    simulations: ['planetenbahnen', 'hr-diagramm', 'schleifenbahn'],
   },
   {
     code: '4',
@@ -415,7 +415,7 @@ const J11: CurriculumUnit[] = [
     code: 'LK-W1',
     title: L('Einblick in die Relativitätstheorie (Wahlbereich Leistungskurs)', 'Introduction to relativity (optional, advanced course)'),
     summary: L('Postulate, Michelson-Experiment, Zeitdilatation und E = m · c².', 'Postulates, the Michelson experiment, time dilation and E = m · c².'),
-    simulations: ['zeitdilatation'],
+    simulations: ['zeitdilatation', 'minkowski'],
   },
   {
     code: 'LK-W2',
