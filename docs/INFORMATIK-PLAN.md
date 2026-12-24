@@ -212,6 +212,11 @@ Diese Simulationen und Kurs-Lektionen gibt es schon. Sie passen als Ergänzung z
 
 Mathematik bekommt umgekehrt zwei Lücken geschlossen: SL Klasse 8, Nr. 6 (Zahlensysteme, Informatik-Zweig) mit `binaerzahlen` und `binaer-rechnen`, Nr. 7 (Aussagenlogik) mit `aussagenlogik` (siehe `docs/LEHRPLAN-LUECKEN.md`).
 
+**Beim Freischalten der Informatik in den Mathematik-Lehrplänen eintragen** (vorher nicht, weil öffentliche Seiten nicht auf versteckte Simulationen verweisen dürfen; Entscheidung von Louis, 24.12.2026):
+
+- Saarland, Klasse 8, Nr. 7 (Aussagenlogik): `aussagenlogik`
+- Sachsen, Klasse 5, W2 (Mathematische Puzzles und Spiele): `spielbaum`. Dabei prüfen, ob der Einstieg (NIM spielen) für Klasse 5 verständlich ist und die Klassenangabe 7–11 nach unten erweitert werden kann.
+
 ## Vorschlag: gemeinsamer Informatik-Kern
 
 Wie bei Chemie entsteht **vor** der ersten Simulation ein Kern unter `src/sim-core/info/` (Simulationen dürfen nur aus `src/sim-core` importieren). **Noch nicht anlegen**; erst nach Freigabe dieses Plans, mit eigenem Auftrag.

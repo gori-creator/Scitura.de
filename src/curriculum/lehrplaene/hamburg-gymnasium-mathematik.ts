@@ -333,7 +333,7 @@ const KS_9_10_UNITS: CurriculumUnit[] = [
       'Netze und Schrägbilder, Oberflächeninhalt und Volumen von Pyramide, Kegel und Kugel, Satz von Cavalieri, Herleitung der Volumenformeln.',
       'Nets and oblique drawings, surface area and volume of pyramid, cone and sphere, Cavalieri’s principle, deriving the volume formulas.',
     ),
-    simulations: ['pyramide-kegel-kugel', 'cavalieri'],
+    simulations: ['pyramide-kegel-kugel', 'cavalieri', 'bauzeichnungen'],
   },
   {
     code: '3',

@@ -792,6 +792,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'platonische-koerper',
+            status: 'ready',
+            slug: L('platonische-koerper', 'platonic-solids'),
+            title: L('Platonische Körper und Eulerscher Polyedersatz', 'Platonic solids and Euler’s polyhedron formula'),
+            summary: L(
+              'Warum gibt es nur fünf regelmäßige Körper? Drehe sie, falte ihre Netze, zähle Ecken, Kanten und Flächen und stelle duale Körper ineinander.',
+              'Why are there only five regular solids? Turn them, fold their nets, count vertices, edges and faces and nest dual solids inside one another.',
+            ),
+            grades: [7, 10],
+            kmk: ['M-L3', 'M-K1', 'M-K4'],
+            keywords: L(
+              ['platonische Körper', 'reguläres Polyeder', 'Tetraeder', 'Würfel', 'Hexaeder', 'Oktaeder', 'Dodekaeder', 'Ikosaeder', 'Eulerscher Polyedersatz', 'Ecken', 'Kanten', 'Flächen', 'dualer Körper', 'Netz', 'Umkugel', 'Vielflächner', 'Fußball'],
+              ['Platonic solids', 'regular polyhedron', 'tetrahedron', 'cube', 'hexahedron', 'octahedron', 'dodecahedron', 'icosahedron', 'Euler’s polyhedron formula', 'vertices', 'edges', 'faces', 'dual solid', 'net', 'circumsphere', 'polyhedron', 'football'],
+            ),
+          },
+          {
             id: 'cavalieri',
             status: 'ready',
             slug: L('prinzip-von-cavalieri', 'cavalieris-principle'),
@@ -805,6 +821,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Cavalieri', 'Prinzip von Cavalieri', 'Querschnitt', 'Schnittfläche', 'Volumen', 'schiefer Zylinder', 'schiefes Prisma', 'schiefe Pyramide', 'schiefer Kegel', 'Kugelvolumen', 'Halbkugel', 'Münzstapel', 'Scheiben', 'Grenzwert'],
               ['Cavalieri', 'Cavalieri’s principle', 'cross-section', 'volume', 'oblique cylinder', 'oblique prism', 'oblique pyramid', 'oblique cone', 'volume of a sphere', 'hemisphere', 'stack of coins', 'slices', 'limit'],
+            ),
+          },
+          {
+            id: 'bauzeichnungen',
+            status: 'ready',
+            slug: L('bauzeichnungen-projektionen', 'building-drawings-projections'),
+            title: L('Baupläne: Ansichten, Schrägbild und wahre Größe', 'Building plans: views, oblique drawing and true size'),
+            summary: L(
+              'Drei Ansichten mit Ordnungslinien, Schrägbild, Wohnungsgrundriss im Maßstab, Dachflächen in wahrer Größe, Schnitt durch ein Haus mit Treppe und Körper aus Würfeln. Übungen mit zwölf Aufgabenarten.',
+              'Three views with projection lines, oblique drawing, a floor plan to scale, roof surfaces in true size, a section through a house with stairs and solids made of cubes. Practice with twelve kinds of tasks.',
+            ),
+            grades: [8, 10],
+            kmk: ['M-L3', 'M-L2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Bauzeichnung', 'Bauplan', 'Grundriss', 'Aufriss', 'Seitenriss', 'Dreitafelprojektion', 'Zweitafelbild', 'Ansichten', 'Schrägbild', 'Parallelprojektion', 'Kavalierprojektion', 'Isometrie', 'wahre Größe', 'Satteldach', 'Walmdach', 'Pultdach', 'Dachneigung', 'Maßstab', 'Treppe', 'Würfelbauten', 'Ordnungslinie'],
+              ['building drawing', 'building plan', 'plan view', 'front view', 'side view', 'three views', 'orthographic projection', 'oblique drawing', 'parallel projection', 'cavalier projection', 'isometric', 'true size', 'gable roof', 'hip roof', 'shed roof', 'roof pitch', 'scale', 'stairs', 'cube buildings', 'projection line'],
             ),
           },
         ]),
@@ -1812,6 +1844,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Differenzialgleichung', 'Differentialgleichung', 'DGL', 'Richtungsfeld', 'Steigungsfeld', 'Anfangswertproblem', 'Lösungskurve', 'Euler-Verfahren', 'Heun-Verfahren', 'Runge-Kutta', 'Schrittweite', 'exponentielles Wachstum', 'beschränktes Wachstum', 'logistisches Wachstum', 'Abkühlung', 'Schwingung', 'Dämpfung', 'Phasenebene', 'Isokline', 'Trennung der Variablen'],
               ['differential equation', 'ODE', 'direction field', 'slope field', 'initial value problem', 'solution curve', 'Euler method', 'Heun method', 'Runge–Kutta', 'step size', 'exponential growth', 'bounded growth', 'logistic growth', 'cooling', 'oscillation', 'damping', 'phase plane', 'isocline', 'separation of variables'],
+            ),
+          },
+          {
+            id: 'dynamische-systeme',
+            status: 'ready',
+            slug: L('dynamische-systeme-chaos-fraktale', 'dynamical-systems-chaos-fractals'),
+            title: L('Dynamische Systeme, Chaos und Fraktale', 'Dynamical systems, chaos and fractals'),
+            summary: L(
+              'Hasen und Füchse schwingen im Wechsel. Eine einfache Wachstumsformel wird ab einem bestimmten Faktor unvorhersagbar, und Fraktale wiederholen sich im Kleinen.',
+              'Hares and foxes oscillate in turn. A simple growth formula becomes unpredictable beyond a certain factor, and fractals repeat themselves on a small scale.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-K3', 'M-K5'],
+            keywords: L(
+              ['dynamisches System', 'Räuber-Beute-Modell', 'Lotka-Volterra', 'Phasendiagramm', 'Richtungsfeld', 'Gleichgewicht', 'logistische Folge', 'logistische Gleichung', 'Spinnwebdiagramm', 'Feigenbaum-Diagramm', 'Periodenverdopplung', 'Chaos', 'Empfindlichkeit', 'Fraktal', 'Koch-Schneeflocke', 'Sierpinski-Dreieck', 'Cantor-Menge', 'Selbstähnlichkeit', 'fraktale Dimension', 'Küstenlänge', 'Mandelbrot-Menge'],
+              ['dynamical system', 'predator-prey model', 'Lotka-Volterra', 'phase diagram', 'direction field', 'equilibrium', 'logistic map', 'logistic equation', 'cobweb diagram', 'Feigenbaum diagram', 'period doubling', 'chaos', 'sensitivity', 'fractal', 'Koch snowflake', 'Sierpinski triangle', 'Cantor set', 'self-similarity', 'fractal dimension', 'coastline length', 'Mandelbrot set'],
             ),
           },
         ]),

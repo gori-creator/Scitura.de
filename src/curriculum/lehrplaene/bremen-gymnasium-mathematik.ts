@@ -186,7 +186,7 @@ const KS_7_9_UNITS: CurriculumUnit[] = [
     code: 'G10',
     title: L('Formen in Ebene und Raum III', 'Shapes in the plane and in space III'),
     summary: L('Pyramiden, Zylinder, Kegel und Kugeln beschreiben, Schrägbilder und Netze.', 'Describing pyramids, cylinders, cones and spheres, oblique drawings and nets.'),
-    simulations: ['pyramide-kegel-kugel'],
+    simulations: ['pyramide-kegel-kugel', 'bauzeichnungen'],
   },
   {
     code: 'G11',
