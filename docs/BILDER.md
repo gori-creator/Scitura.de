@@ -2,6 +2,45 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Laser (Runde 149, 24.12.2026)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 149“. Ersatzgrafiken: `src/simulations/physik/laser/tiles.ts`.
+
+| Bild | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `optiklaser` | `src/assets/sims/laser/optiklaser.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelspalt/laser.webp` (Prompt dort) |
+| `gluehlampe` | `src/assets/sims/laser/gluehlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/gluehlampe.webp` (Prompt dort) |
+| `led` | `src/assets/sims/laser/led-lampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/stromwirkungen/led-lampe.webp` (Prompt dort) |
+| `halogen` | `src/assets/sims/laser/halogenlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/halogenlampe.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/laser/sonne.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/sonne.webp` (Prompt dort) |
+| `taschenlampe` | `src/assets/sims/laser/taschenlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/minkowski/taschenlampe.webp` (Prompt dort) |
+| `mond` | `src/assets/sims/laser/mond.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/minkowski/mond.webp` (Prompt dort) |
+| `cd` | `src/assets/sims/laser/cd.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/mach-zehnder/cd.webp` (Prompt dort) |
+| `auge` | `src/assets/sims/laser/auge.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reflexion/auge.webp` (Prompt dort) |
+| `scanner` | `src/assets/sims/laser/kassenscanner.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/suchen/kassenscanner.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/laser/lineal.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/lineal.webp` (Prompt dort) |
+| `natrium` | `src/assets/sims/laser/natriumdampflampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/schalenmodell/natriumdampflampe.webp` (Prompt dort) |
+| `neon` | `src/assets/sims/laser/neonroehre.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/atombau/neonroehre.webp` (Prompt dort) |
+| `prisma` | `src/assets/sims/laser/prisma.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/linienspektren/prisma.webp` (Prompt dort) |
+| `leuchte` | `src/assets/sims/laser/experimentierleuchte.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/polarisation/experimentierleuchte.webp` (Prompt dort) |
+| `oszilloskop` | `src/assets/sims/laser/oszilloskop.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/teilchen-felder/oszilloskop.webp` (Prompt dort) |
+| `wand` | `src/assets/sims/laser/ziegelwand.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/pythagoras/ziegelwand.webp` (Prompt dort) |
+| `lupe` | `src/assets/sims/laser/lupe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/lupe.webp` (Prompt dort) |
+| `blech` | `src/assets/sims/laser/stahlblech.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/korrosion/stahlblech.webp` (Prompt dort) |
+| `hene` | `src/assets/sims/laser/he-ne-roehre.webp` | 512 × 384 | `laser`: Resonator, Atom, Besetzung, Licht | gezeichnete Glasröhre mit Endfenstern; Prompt: A helium-neon laser tube lying horizontally, a thin clear glass tube with a narrower inner capillary and metal end caps, switched off, no beam, no light emerging (Runde 149) |
+| `pointer` | `src/assets/sims/laser/laserpointer.webp` | 512 × 384 | `laser`: Atom, Licht, Sicherheit, Üben | gezeichneter Stift; Prompt: A plain pen-shaped laser pointer in dark metal, switched off, lying diagonally, no beam, the aperture not facing the camera (Runde 149) |
+| `rubin` | `src/assets/sims/laser/rubinstab.webp` | 512 × 384 | `laser`: Atom, Besetzung, Üben | gezeichneter roter Stab; Prompt: A polished cylindrical ruby laser rod of deep red transparent crystal, lying diagonally (Runde 149) |
+| `blitz` | `src/assets/sims/laser/blitzlampe.webp` | 512 × 384 | `laser`: Besetzung, Üben | gezeichnete Wendel; Prompt: A spiral-shaped xenon flash lamp made of clear glass with metal terminals, not lit (Runde 149) |
+| `ndyag` | `src/assets/sims/laser/nd-yag-stab.webp` | 512 × 384 | `laser`: Besetzung, Üben | gezeichneter blasser Stab; Prompt: A polished cylindrical Nd:YAG laser rod, pale lilac transparent crystal, lying diagonally (Runde 149) |
+| `diode` | `src/assets/sims/laser/laserdiode.webp` | 512 × 384 | `laser`: Besetzung, Licht, Anwendungen, Üben | gezeichnetes Gehäuse mit drei Beinen; Prompt: A small metal can laser diode with three wire legs, switched off, macro view from a side angle (Runde 149) |
+| `spiegel` | `src/assets/sims/laser/laserspiegel.webp` | 512 × 384 | `laser`: Besetzung, Resonator, Anwendungen, Üben | gezeichneter Spiegel im Halter; Prompt: A round laser mirror in a black adjustable kinematic mount on a short post, the mirror surface showing a faint coloured coating, seen at an angle (Runde 149) |
+| `messer` | `src/assets/sims/laser/laser-entfernungsmesser.webp` | 512 × 384 | `laser`: Anwendungen, Üben | gezeichnetes Handgerät; Prompt: A generic handheld laser distance measuring device with a blank dark display, switched off, no beam, no company name (Runde 149) |
+| `drucker` | `src/assets/sims/laser/laserdrucker.webp` | 512 × 384 | `laser`: Anwendungen, Üben | gezeichneter Drucker; Prompt: A compact generic office laser printer in grey and white with a sheet of blank paper in the output tray, no company name (Runde 149) |
+| `schneider` | `src/assets/sims/laser/laserschneider.webp` | 512 × 384 | `laser`: Anwendungen | gezeichneter Kasten mit Fenster; Prompt: A generic enclosed laser cutting machine with a closed tinted safety window, a metal sheet visible inside, no beam, no company name (Runde 149) |
+| `brille` | `src/assets/sims/laser/laserschutzbrille.webp` | 512 × 384 | `laser`: Anwendungen, Sicherheit, Üben | gezeichnete Brille; Prompt: A pair of laser safety goggles with green tinted lenses and a black wraparound frame, no printing (Runde 149) |
+| `glasfaser` | `src/assets/sims/laser/glasfaserkabel.webp` | 512 × 384 | `laser`: Resonator, Licht, Üben | gezeichnetes Bündel; Prompt: A bundle of optical fibres with loose glowing tips in blue and white, with a yellow fibre patch cable beside it, no connector labels (Runde 149) |
+| `warnschild` | `src/assets/sims/laser/laserwarnzeichen.webp` | 512 × 384 | `laser`: Sicherheit, Üben | gezeichnetes gelbes Dreieck mit Strahlensymbol; Prompt: A yellow triangular metal warning sign with the black laser radiation symbol (a starburst with one long ray), no text, seen from the front (Runde 149) |
+
 ## So werden Bilder eingebunden
 
 1. Bild mit dem Prompt unten erzeugen (die Prompts sind auf Englisch, weil die meisten Bildgeneratoren damit am besten arbeiten).
