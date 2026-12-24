@@ -7040,6 +7040,43 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
 
+## Kreisgleichung (`kreisgleichung`)
+
+Steckbrief: `docs/steckbriefe/kreisgleichung.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 150 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 150 Nr. 13, bis dahin `thumb.svg`. Kreise, Geraden, Koordinatensysteme und Flächenbilder sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `cd` | `src/assets/sims/kreisgleichung/cd.webp` (aus `kreiszahl-pi/cd.webp`) | 482 × 482 | Allgemeine Form, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Scheibe mit Loch; Prompt wie dort |
+| `teller` | `src/assets/sims/kreisgleichung/teller.webp` (aus `kreiszahl-pi/teller.webp`) | 482 × 482 | Fehler-Ansicht, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Teller; Prompt wie dort |
+| `pizza` | `src/assets/sims/kreisgleichung/pizza.webp` (aus `kreiszahl-pi/pizza.webp`) | 481 × 481 | Allgemeine Form, Sekante, Üben | gezeichnete Ersatzgrafik: Pizza; Prompt wie dort |
+| `uhr` | `src/assets/sims/kreisgleichung/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Kreisgleichung, Üben | gezeichnete Ersatzgrafik: Zifferblatt; Prompt wie dort |
+| `rad` | `src/assets/sims/kreisgleichung/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | 640 × 640 | Allgemeine Form, Üben | gezeichnete Ersatzgrafik: Speichenrad; Prompt wie dort |
+| `schuessel` | `src/assets/sims/kreisgleichung/satellitenschuessel.webp` (aus `kegelschnitte/satellitenschuessel.webp`) | 605 × 601 | Reserve, Üben | gezeichnete Ersatzgrafik: Parabolschüssel; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/kreisgleichung/geodreieck.webp` (aus `thales/geodreieck.webp`) | 499 × 367 | Allgemeine Form, Tangenten, Üben | gezeichnete Ersatzgrafik: Geodreieck; Prompt wie dort |
+| `strommast` | `src/assets/sims/kreisgleichung/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`) | 384 × 768 | Reserve, Üben | gezeichnete Ersatzgrafik: Gittermast; Prompt wie dort |
+| `leuchtturm` | `src/assets/sims/kreisgleichung/leuchtturm.webp` (aus `lauflaengencodierung/leuchtturm.webp`) | 512 × 384 | Tangenten von außen, Üben | gezeichnete Ersatzgrafik: Turm mit Lichtstrahlen; Prompt wie dort |
+| `teich` | `src/assets/sims/kreisgleichung/teich-von-oben.webp` (aus `strahlensaetze/teich-von-oben.webp`) | 1200 × 900 | Sekante, Üben | gezeichnete Ersatzgrafik: Teich mit Seerosen; Prompt wie dort |
+| `kompass` | `src/assets/sims/kreisgleichung/kompass.webp` (aus `lineare-regression/kompass.webp`) | 512 × 512 | Passante | gezeichnete Ersatzgrafik: Kompassnadel; Prompt wie dort |
+| `ball` | `src/assets/sims/kreisgleichung/ball.webp` (aus `quadratische-funktion/ball.webp`) | 249 × 249 | Halbkreise, Üben | gezeichnete Ersatzgrafik: Ball mit Nähten; Prompt wie dort |
+| `ring` | `src/assets/sims/kreisgleichung/ring.webp` (aus `drehimpuls/ring.webp`) | 512 × 512 | Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Fingerring; Prompt wie dort |
+| `brunnen` | `src/assets/sims/kreisgleichung/brunnen.webp` (aus `mittelsenkrechte/brunnen.webp`) | 384 × 384 | Üben | gezeichnete Ersatzgrafik: Brunnen mit Dach; Prompt wie dort |
+| `erde` | `src/assets/sims/kreisgleichung/erde.webp` (aus `kegelschnitte/erde.webp`) | 256 × 256 | Reserve | gezeichnete Ersatzgrafik: Erdkugel; Prompt wie dort |
+| `satellit` | `src/assets/sims/kreisgleichung/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 640 × 512 | Ortung | gezeichnete Ersatzgrafik: Satellit mit Solarflächen; Prompt wie dort |
+| `handy` | `src/assets/sims/kreisgleichung/handy.webp` (aus `abtasten/handy.webp`) | 265 × 565 | Handymast, Üben | gezeichnete Ersatzgrafik: Handy mit Funkbögen; Prompt wie dort |
+| `windrad` | `src/assets/sims/kreisgleichung/windrad.webp` (aus `energieversorgung/windrad.webp`) | 512 × 768 | Halbkreise, Üben | gezeichnete Ersatzgrafik: Windrad; Prompt wie dort |
+| `wagenrad` | `src/assets/sims/kreisgleichung/wagen-rad.webp` (aus `drehimpuls/wagen-rad.webp`) | 1234 × 1242 | Tangente, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Rad auf der Straße; Prompt wie dort |
+| `funkmast` | `src/assets/sims/kreisgleichung/mobilfunkmast.webp` | 512 × 384 | Handymast, Üben | gezeichnete Ersatzgrafik: Mast mit Antennen und Funkbögen; Prompt Runde 150 Nr. 1 |
+| `steinbruecke` | `src/assets/sims/kreisgleichung/steinbogenbruecke.webp` | 512 × 384 | Brückenbogen, Üben | gezeichnete Ersatzgrafik: Fahrbahn über rundem Bogen; Prompt Runde 150 Nr. 2 |
+| `tunnel` | `src/assets/sims/kreisgleichung/tunnelportal.webp` | 512 × 384 | Brückenbogen, Üben | gezeichnete Ersatzgrafik: Hügel mit rundem Portal; Prompt Runde 150 Nr. 3 |
+| `riesenrad` | `src/assets/sims/kreisgleichung/riesenrad.webp` | 512 × 384 | Gerade und Kreis (Passante), Üben | gezeichnete Ersatzgrafik: Rad mit bunten Gondeln; Prompt Runde 150 Nr. 4 |
+| `dartscheibe` | `src/assets/sims/kreisgleichung/dartscheibe.webp` | 512 × 384 | Fehler-Ansicht, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Ringe und Sektoren; Prompt Runde 150 Nr. 5 |
+| `reifen` | `src/assets/sims/kreisgleichung/gymnastikreifen.webp` | 512 × 384 | Allgemeine Form, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: bunter Reifen; Prompt Runde 150 Nr. 6 |
+| `sprenger` | `src/assets/sims/kreisgleichung/rasensprenger.webp` | 512 × 384 | Lernmaterial-Reserve, Üben | gezeichnete Ersatzgrafik: Sprenger mit Wasserbögen; Prompt Runde 150 Nr. 7 |
+| `seismograph` | `src/assets/sims/kreisgleichung/seismograph.webp` | 512 × 384 | Ortung | gezeichnete Ersatzgrafik: Messgerät mit Kurve; Prompt Runde 150 Nr. 8 |
+| `wellen` | `src/assets/sims/kreisgleichung/wasserringe.webp` | 512 × 384 | Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Ringe um einen Tropfen; Prompt Runde 150 Nr. 9 |
+| `schleifer` | `src/assets/sims/kreisgleichung/winkelschleifer.webp` | 512 × 384 | Tangenten, Gerade und Kreis, Üben | gezeichnete Ersatzgrafik: Schleifer mit Funken; Prompt Runde 150 Nr. 10 |
+| `hammer` | `src/assets/sims/kreisgleichung/wurfhammer.webp` | 512 × 384 | Tangenten, Üben | gezeichnete Ersatzgrafik: Kugel an Seil und Flugrichtung; Prompt Runde 150 Nr. 11 |
+| `zirkel` | `src/assets/sims/kreisgleichung/zirkel.webp` | 512 × 384 | Kreisgleichung, Üben | gezeichnete Ersatzgrafik: Zirkel mit Bogen; Prompt Runde 150 Nr. 12 |
 ## Physik: Standardmodell (`standardmodell`)
 
 Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
