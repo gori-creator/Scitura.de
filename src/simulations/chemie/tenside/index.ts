@@ -548,7 +548,7 @@ export default defineSimulation({
       const c = p.c;
       const sigma = surfaceTension(c);
       // Blick ins Wasser, bis zum Rand der Karte
-      const tank: Box = { x: pad, y: pad, w: narrow ? W - 2 * pad : (W - 2 * pad) * 0.54, h: narrow ? H * 0.42 : H - 2 * pad };
+      const tank: Box = { x: pad, y: pad, w: narrow ? W - 2 * pad : (W - 2 * pad) * 0.54, h: narrow ? H * 0.45 : H - 2 * pad };
       const bx = tank.x + 1;
       const bw = tank.w - 2;
       const by = tank.y + 1;
@@ -600,10 +600,13 @@ export default defineSimulation({
       for (let m = 0; m < nm; m++) {
         const mx = bx + bw * mpos[m]![0];
         const my = ws + (by + bh - ws) * mpos[m]![1];
-        const Rm = len + r * 0.6;
+        // am Handy etwas kleiner, damit fünf Mizellen nebeneinander passen
+        const mr = narrow ? 5 : r;
+        const ml = mr * 4.6;
+        const Rm = ml + mr * 0.6;
         for (let q = 0; q < 10; q++) {
           const a = (q / 10) * Math.PI * 2 + m;
-          amph(mx + Rm * Math.cos(a), my + Rm * Math.sin(a), a + Math.PI, len * 0.92, r);
+          amph(mx + Rm * Math.cos(a), my + Rm * Math.sin(a), a + Math.PI, ml * 0.92, mr);
         }
       }
       for (let i = 0; i < mono; i++) {
@@ -623,7 +626,7 @@ export default defineSimulation({
       if (floats) clip(clipX, ws - 3, cw);
       else clip(bx + bw * 0.62, by + bh - 14, cw);
       // Diagramm
-      const plot: Box = narrow ? { x: pad, y: tank.y + tank.h + gap, w: tank.w, h: H * 0.3 } : { x: tank.x + tank.w + gap, y: pad, w: W - 2 * pad - tank.w - gap, h: H * 0.58 };
+      const plot: Box = narrow ? { x: pad, y: tank.y + tank.h + gap, w: tank.w, h: H * 0.28 } : { x: tank.x + tank.w + gap, y: pad, w: W - 2 * pad - tank.w - gap, h: H * 0.58 };
       drawCard(g, plot, t);
       const gx = plot.x + 42;
       const gy = plot.y + 40;
@@ -934,7 +937,7 @@ export default defineSimulation({
       const res = hardWater(dh, surf, !!p.zs);
       const sname = surf === 'seife' ? tx('Seife', 'soap') : 'LAS';
       // Labortisch: links destilliertes, rechts hartes Wasser
-      const scene: Box = { x: pad, y: pad, w: narrow ? full : full * 0.48, h: narrow ? H * 0.42 : H - 2 * pad };
+      const scene: Box = { x: pad, y: pad, w: narrow ? full : full * 0.48, h: narrow ? H * 0.4 : H - 2 * pad };
       drawCard(g, scene, t);
       const capH = 34;
       const pic: Box = { x: scene.x + 1, y: scene.y + 1, w: scene.w - 2, h: scene.h - capH };
