@@ -404,7 +404,7 @@ const HP_13_UNITS: CurriculumUnit[] = [
     code: '9',
     title: L('Pflichtbereich (wechselnde Themen)', 'Compulsory area (changing topics)'),
     summary: L('Themen nach Festlegung der Schulaufsicht: gebrochenrationale Funktionen, Kreis und Kugel, ln-Funktion; im LK auch vollständige Induktion.', 'Topics set by the school authority: rational functions, circle and sphere, the ln function; in the LK also mathematical induction.'),
-    simulations: ['polstellen-asymptoten', 'kugeln'],
+    simulations: ['polstellen-asymptoten', 'kugeln', 'kreisgleichung'],
   },
 ];
 

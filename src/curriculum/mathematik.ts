@@ -830,6 +830,22 @@ export const mathematik: Subject = {
               ['conic sections', 'locus', 'ellipse', 'parabola', 'hyperbola', 'circle', 'focus', 'directrix', 'gardener’s method', 'string construction', 'semi-axis', 'eccentricity', 'asymptote', 'double cone', 'Dandelin', 'sum of distances', 'difference of distances'],
             ),
           },
+          {
+            id: 'kreisgleichung',
+            status: 'ready',
+            slug: L('kreisgleichung-lage-tangenten', 'equation-of-a-circle-position-tangents'),
+            title: L('Kreisgleichung, Lagebeziehungen und Tangenten', 'Equation of a circle, relative positions and tangents'),
+            summary: L(
+              'Alle Punkte mit Abstand r von M erfüllen (x − a)² + (y − b)² = r². Damit lässt sich prüfen, wo ein Punkt liegt, ob eine Gerade schneidet oder berührt und wie sich zwei Kreise treffen. Tangenten von außen findet der Thaleskreis.',
+              'All points at distance r from M satisfy (x − a)² + (y − b)² = r². With it you can check where a point lies, whether a line cuts or touches and how two circles meet. The Thales circle finds tangents from outside.',
+            ),
+            grades: [10, 13],
+            kmk: ['M-L3', 'M-L4', 'M-K5', 'M-K1'],
+            keywords: L(
+              ['Kreisgleichung', 'Mittelpunktsform', 'allgemeine Form', 'Kreis und Gerade', 'Sekante', 'Tangente', 'Passante', 'Abstand Punkt Gerade', 'zwei Kreise', 'Schnittpunkte', 'Berührpunkt', 'Thaleskreis', 'analytische Geometrie'],
+              ['equation of a circle', 'centre-radius form', 'general form', 'circle and line', 'secant', 'tangent', 'non-intersecting line', 'distance point line', 'two circles', 'intersection points', 'point of contact', 'Thales circle', 'analytic geometry'],
+            ),
+          },
         ]),
       ],
     }),
@@ -1453,6 +1469,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Normalverteilung', 'Gauß', 'Glockenkurve', 'Dichtefunktion', 'Verteilungsfunktion', 'Erwartungswert', 'Standardabweichung', 'Sigma-Regeln', 'Standardisierung', 'z-Wert', 'Quantil', 'z-Tabelle', 'Wendestelle', 'Toleranz', 'Qualitätskontrolle', 'stetige Zufallsgröße', 'Binomialverteilung', 'Näherung', 'Stetigkeitskorrektur', 'Laplace-Bedingung', 'Stichprobe', 'Histogramm'],
               ['normal distribution', 'Gaussian', 'bell curve', 'density', 'distribution function', 'mean', 'standard deviation', 'sigma rules', 'z-score', 'quantile', 'z table', 'point of inflection', 'tolerance', 'quality control', 'continuous random variable', 'binomial distribution', 'approximation', 'continuity correction', 'Laplace condition', 'sample', 'histogram'],
+            ),
+          },
+          {
+            id: 'verteilungen',
+            status: 'ready',
+            slug: L('poisson-hypergeometrische-exponentialverteilung', 'poisson-hypergeometric-exponential'),
+            title: L('Weitere Verteilungen: Poisson, hypergeometrisch, exponentiell', 'More distributions: Poisson, hypergeometric, exponential'),
+            summary: L(
+              'Anrufe pro Minute, Lotto, Warten auf die erste Sechs oder auf den nächsten Zerfall: Vier Verteilungen neben der Binomialverteilung – zählen, ziehen, warten und entscheiden, welche passt.',
+              'Calls per minute, a lottery, waiting for the first six or the next decay: four distributions beyond the binomial – count, draw, wait and decide which one fits.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L5', 'M-K3', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Poisson-Verteilung', 'seltene Ereignisse', 'Näherung', 'Binomialverteilung', 'hypergeometrische Verteilung', 'Ziehen ohne Zurücklegen', 'Lotto', 'Qualitätskontrolle', 'Exponentialverteilung', 'Wartezeit', 'Lebensdauer', 'geometrische Verteilung', 'erster Treffer', 'Halbwertszeit', 'Dichte', 'Verteilungsfunktion', 'Erwartungswert', 'stetige Zufallsgröße', 'Gedächtnislosigkeit'],
+              ['Poisson distribution', 'rare events', 'approximation', 'binomial distribution', 'hypergeometric distribution', 'drawing without replacement', 'lottery', 'quality control', 'exponential distribution', 'waiting time', 'lifetime', 'geometric distribution', 'first success', 'half-life', 'density', 'distribution function', 'expected value', 'continuous random variable', 'memorylessness'],
             ),
           },
           {
