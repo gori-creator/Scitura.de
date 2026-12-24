@@ -102,7 +102,7 @@ function chart(v: View, r: Rect, s: DependState, phase: number): void {
     const y = lgAt(s, x0 + ((x1 - x0) * i) / 60 || 1e-4);
     if (Number.isFinite(y)) low = Math.min(low, y);
   }
-  const floor = -Math.min(40, Math.max(4, Math.ceil(-low / (-low > 20 ? 20 : 4)) * (-low > 20 ? 20 : 4)));
+  const floor = s.hidden ? -12 : -Math.min(40, Math.max(4, Math.ceil(-low / (-low > 20 ? 20 : 4)) * (-low > 20 ? 20 : 4)));
   const inner = { x: r.x + 2, y: r.y, w: r.w - 6, h: r.h - (s.approx ? 20 : 2) };
   const ax = axes(v, inner, {
     xMin: x0,
@@ -118,6 +118,8 @@ function chart(v: View, r: Rect, s: DependState, phase: number): void {
     xTicks: s.x === 'm' ? [0, 1, 2, 3] : undefined,
   });
   const f = (x: number): number => Math.max(floor - 5, lgAt(s, Math.max(x, 1e-4)));
+  // Verdeckt: nur die Achsen, sonst ließe sich T ablesen
+  if (s.hidden) return;
   if (s.approx && s.x !== 'm') {
     const m = massOf(s);
     const approx = (x: number): number => {
@@ -148,7 +150,8 @@ function chart(v: View, r: Rect, s: DependState, phase: number): void {
       const py = ax.y(Math.max(floor, y));
       polyline(v, [[ax.x(x), ax.area.y], [ax.x(x), ax.area.y + ax.area.h]], withAlpha(v.th.text, 0.3), 1, [3, 3]);
       if (y >= floor) dot(v, ax.x(x), py, 5, mainColor(v));
-      text(v, particleName(v, id), ax.x(x) + (id === 'p' ? -4 : 4), ax.area.y + 12, { size: 12, color: v.th.muted, align: id === 'p' ? 'right' : 'left', halo: true });
+      // unten beschriftet (dort läuft keine Kurve), Proton eine Zeile höher
+      text(v, particleName(v, id), ax.x(x) + (id === 'p' ? -4 : 4), ax.area.y + ax.area.h - (id === 'p' ? 24 : 8), { size: 12, color: v.th.muted, align: id === 'p' ? 'right' : 'left', halo: true });
     }
   const x = currentX(s);
   const y = lgAt(s, x);

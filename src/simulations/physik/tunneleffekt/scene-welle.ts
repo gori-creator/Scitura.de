@@ -1,6 +1,6 @@
 /** Ansicht „Welle in der Barriere“: Realteil und Betragsquadrat mit den Werten an den Rändern. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { altColor, axes, badColor, card, chips, curve, dot, legend, mainColor, okColor, polyline, say, table, text, title, warnColor, type Message, type Tv, type View } from './common';
+import { altColor, axes, badColor, card, chips, curve, dot, legend, mainColor, okColor, polyline, say, sci, table, text, title, warnColor, type Message, type Tv, type View } from './common';
 import { page, tail } from './layout';
 import { abs2, kappa, lnTransmission, solveBarrier, standingRange, wavelength, type Barrier, type Cx } from './model';
 import { percentPair, percentText } from './scene-vergleich';
@@ -31,8 +31,8 @@ export function waveRows(t: Pick<Tv, 'lang' | 'fmt'>, s: WaveState): string[][] 
   const edge = `${t.fmt.fixed(abs2(b.psi(0)), 2)} → ${t.fmt.fixed(abs2(b.psi(s.d)), 2)}`;
   return [
     [say(t, 'Energie', 'energy'), `${t.fmt.fixed(s.E, 1)} eV`, `${t.fmt.fixed(s.E, 1)} eV`, `${t.fmt.fixed(s.E, 1)} eV`],
-    [say(t, 'λ / Abfall', 'λ / decay'), lam, inside, lam],
-    ['|ψ|^{2}', q(`${t.fmt.fixed(range.min, 2)} … ${t.fmt.fixed(range.max, 2)}`), q(edge), q(t.fmt.fixed(b.T, b.T >= 0.1 ? 3 : 4))],
+    [say(t, 'λ / Abfall', 'λ / decay'), lam, q(inside), lam],
+    ['|ψ|^{2}', q(`${t.fmt.fixed(range.min, 2)} … ${t.fmt.fixed(range.max, 2)}`), q(edge), q(b.T >= 0.1 ? t.fmt.fixed(b.T, 3) : b.T >= 0.001 ? t.fmt.fixed(b.T, 4) : sci(t, b.T, 1))],
   ];
 }
 
@@ -41,8 +41,10 @@ export function waveMessage(t: Pick<Tv, 'lang' | 'fmt'>, s: WaveState): Message 
   const ln = lnTransmission(s.E, s.V, s.d);
   const p = percentPair(ln);
   const sum = p.T === 0 ? '' : ` T + R = ${t.fmt.fixed(p.T, p.digits)} % + ${t.fmt.fixed(p.R, p.digits)} % = 100 %.`;
-  const lead =
-    s.E < s.V
+  const resonance = s.E > s.V && p.T > 99.9;
+  const lead = resonance
+    ? say(t, 'Resonanz: In die Barriere passt ein Vielfaches der halben Wellenlänge, die Reflexionen heben sich fast ganz auf.', 'Resonance: a multiple of half the wavelength fits into the barrier, the reflections almost cancel.')
+    : s.E < s.V
       ? say(t, 'In der Barriere klingt die Welle ab; rechts läuft sie mit gleicher Wellenlänge und kleinerer Amplitude weiter.', 'Inside the barrier the wave decays; on the right it continues with the same wavelength and a smaller amplitude.')
       : say(t, 'Über der Barriere schwingt die Welle auch innen, nur langsamer (längere Wellenlänge). Ein Teil wird trotzdem reflektiert.', 'Above the barrier the wave also oscillates inside, only more slowly (longer wavelength). A part is still reflected.');
   return { tone: 'info', text: `${lead} T = ${percentText(t, ln)}.${sum}` };
@@ -76,7 +78,9 @@ function waveChart(v: View, r: Rect, s: WaveState, angle: number, b: Barrier): v
   card(v, r);
   const range = standingRange(b.R);
   const rho = s.show === 'rho';
-  const yMax = rho ? Math.max(1.2, Math.ceil(range.max * 1.1 * 2) / 2) : Math.max(1.2, Math.ceil((1 + Math.sqrt(b.R)) * 1.1 * 2) / 2);
+  // auch das Maximum in der Barriere zählt (bei Resonanz deutlich über dem Rand)
+  const peak = Math.max(range.max, ...Array.from({ length: 81 }, (_, i) => abs2(b.psi((s.d * i) / 80))));
+  const yMax = rho ? Math.max(1.2, Math.ceil(peak * 1.1 * 2) / 2) : Math.max(1.2, Math.ceil((1 + Math.sqrt(b.R)) * 1.1 * 2) / 2);
   const ax = axes(v, { x: r.x + 2, y: r.y, w: r.w - 6, h: r.h - 2 }, {
     xMin: X_MIN,
     xMax: xMax(s.d),

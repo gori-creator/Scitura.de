@@ -2,7 +2,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { altColor, arrow, badColor, box, card, dot, mainColor, okColor, paragraph, polyline, say, text, warnColor, wrap, line, type View } from './common';
 import type { Sketch, Task, Verdict } from './tasks';
-import { photoGrid, shot, type Shot } from './tiles';
+import { photoGrid } from './tiles';
 
 export interface QuizState {
   n: number;
@@ -18,13 +18,6 @@ export const showSolution = (s: Pick<QuizState, 'verdict' | 'tries'>): boolean =
 
 export const scoreText = (v: Pick<View, 'lang'>, s: QuizState['score']): string =>
   say(v, `Richtig: ${s.right} von ${s.total}, in Folge: ${s.streak}`, `Correct: ${s.right} of ${s.total}, streak: ${s.streak}`);
-
-/** Fotos der Aufgabe, danach Ergänzungen (ohne Doppelte). */
-export function quizShots(task: Task): Shot[] {
-  const extras = [shot('lupe'), shot('laptop'), shot('wafer'), shot('kamera'), shot('handy'), shot('sdkarte')];
-  const seen = new Set<string>();
-  return [...task.photos, ...extras].filter((p) => !seen.has(p.key) && !!seen.add(p.key));
-}
 
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const { task } = s;
@@ -67,24 +60,18 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (showSolution(s)) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 12.5, color: v.th.muted }) + 4;
     else if (bad) y += paragraph(v, say(v, 'Versuch es noch einmal.', 'Try once more.'), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
   }
-  const list = quizShots(task);
+  // Nur Fotos mit Bezug zur Aufgabe; die Skizze füllt den Rest
   if (wide) {
-    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 6), 170);
-    let top = y + 6;
-    if (bottom - top >= 120) {
-      const h = Math.min(170, bottom - top - 120 >= 130 ? (bottom - top) * 0.45 : bottom - top);
-      sketch(v, { x, y: top, w, h }, task.sketch);
-      top += h + 8;
-    }
-    photoGrid(v, x, top, w, bottom, list.slice(6, 10), 230);
+    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, task.photos, 170);
+    if (bottom - y >= 120) sketch(v, { x, y: y + 6, w, h: bottom - y - 6 }, task.sketch);
   } else {
     let top = y + 4;
     if (bottom - top >= 232) {
-      const h = Math.min(120, bottom - top - 122);
+      const h = Math.min(170, bottom - top - 122);
       sketch(v, { x, y: top, w: full, h }, task.sketch);
       top += h + 8;
     }
-    photoGrid(v, x, top, full, bottom, list.slice(0, 6), 150);
+    photoGrid(v, x, top, full, bottom, task.photos, 150);
   }
 }
 
@@ -125,11 +112,12 @@ function sketch(v: View, r: Rect, kind: Sketch): void {
     const sy = base - 4;
     for (let i = 0; i < 9; i++) dot(v, x0 + 16 + (i * (x1 - x0 - 32)) / 8, sy, 10, withAlpha(mainColor(v), 0.6));
     const tipY = sy - 34;
+    const shaft = Math.max(top, tipY - 130);
     g.save();
     g.beginPath();
     g.moveTo(mid, tipY);
-    g.lineTo(mid - 24, top);
-    g.lineTo(mid + 24, top);
+    g.lineTo(mid - 24, shaft);
+    g.lineTo(mid + 24, shaft);
     g.closePath();
     g.fillStyle = withAlpha(v.th.text, 0.22);
     g.fill();
@@ -145,7 +133,7 @@ function sketch(v: View, r: Rect, kind: Sketch): void {
     arrow(v, cx + 28, cy, x1 - 52, cy, okColor(v), 2);
     for (const [dx, dy, c] of [[-4, -4, warnColor(v)], [4, -4, mainColor(v)], [-4, 4, mainColor(v)], [4, 4, warnColor(v)]] as const) dot(v, x1 - 36 + dx, cy + dy, 5, c);
     text(v, 'α', x1 - 36, cy - 18, { size: 15, weight: 700, align: 'center' });
-    text(v, say(v, 'Kern', 'nucleus'), cx, base + 17, { size: 12, color: v.th.muted, align: 'center' });
+    text(v, say(v, 'Kern', 'nucleus'), cx, cy + 36, { size: 12, color: v.th.muted, align: 'center' });
   } else if (kind === 'count') {
     barrier((base - top) * 0.8);
     for (let i = 0; i < 5; i++) dot(v, x0 + 14 + i * 16, base - 12, 6, mainColor(v));

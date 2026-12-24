@@ -19,7 +19,11 @@ A particle is described by a **wave function** $\psi$. It is not a path. Its squ
 At both edges $\psi$ and its derivative are continuous. The **decay constant** is
 
 $$
-\kappa = \frac{\sqrt{2m\,(V-E)}}{\hbar}, \qquad \frac{\hbar^2}{2m_e} \approx 0.0381\ \text{eV nm}^2
+\kappa = \frac{\sqrt{2m\,(V-E)}}{\hbar}
+$$
+
+$$
+\frac{\hbar^2}{2m_e} \approx 0.0381\ \text{eV nm}^2
 $$
 
 ## Transmission probability
@@ -45,7 +49,11 @@ For $E > V$ the wave oscillates inside the barrier as well. Then $\sinh$ is repl
 A very fine tip is brought to within about half a nanometre of a conducting surface. The vacuum in between is a barrier of a few electronvolts (work function $\varphi$). With a small voltage a **tunnelling current** of about one nanoampere flows, and it depends exponentially on the distance $s$:
 
 $$
-I \sim e^{-2\kappa s}, \qquad \kappa = \frac{\sqrt{2m_e\,\varphi}}{\hbar}
+I \sim e^{-2\kappa s}
+$$
+
+$$
+\kappa = \frac{\sqrt{2m_e\,\varphi}}{\hbar}
 $$
 
 For $\varphi$ between 4 and 5 eV the current changes by a factor of about **8 to 10** per $0.1$ nm (at $4.5$ eV about $8.8$). This is why tiny height differences can be measured.

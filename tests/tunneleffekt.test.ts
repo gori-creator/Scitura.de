@@ -257,6 +257,7 @@ describe('Texte und Tabellen', () => {
     const w = { E: 3, V: 5, d: 0.4, show: 're' as const, hidden: true };
     expect(waveMessage(de, w).text).not.toContain('1,16');
     expect(JSON.stringify(waveRows(de, w))).not.toContain('1,16');
+    expect(JSON.stringify(waveRows(de, w))).not.toContain('0,14');
     expect(compareMessage(de, { ...state, hidden: false }).text).toContain('1,16');
   });
 
@@ -308,7 +309,8 @@ describe('Aufgaben', () => {
       expect(t.level).toBe((n - 1) % TASK_COUNT < 6 ? 'basic' : 'advanced');
       const right = t.options ? String(t.answer + 1) : String(t.answer);
       expect(checkTask(t, right), `${n}`).toBe('ok');
-      expect(t.photos.length).toBeGreaterThanOrEqual(4);
+      expect(t.photos.length).toBeGreaterThanOrEqual(6);
+      expect(new Set(t.photos.map((p) => p.key)).size).toBe(t.photos.length);
       for (const l of ['de', 'en'] as const) {
         expect(t.question[l]).toBeTruthy();
         expect(t.solution[l]).not.toContain('NaN');

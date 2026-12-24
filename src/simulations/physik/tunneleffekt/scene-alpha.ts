@@ -92,9 +92,11 @@ function wall(v: View, r: Rect, s: AlphaState, phase: number): void {
   }
   // Kernmulde (schematisch) und Coulombwall
   polyline(v, [[ax.x(0), ax.y(-8)], [ax.x(d.R), ax.y(-8)], [ax.x(d.R), ax.y(d.barrier)]], v.th.text, 2.2);
-  curve(v, ax, (x) => coulomb(d.Zd, x), d.R, rMax, v.th.text, { width: 2.2 });
-  polyline(v, [[ax.x(0), ax.y(Q)], [ax.x(rMax), ax.y(Q)]], badColor(v), 1.6, [6, 4]);
-  text(v, 'Q', ax.x(rMax) - 2, ax.y(Q) - 6, { size: 13, weight: 700, color: badColor(v), align: 'right', halo: true });
+  // Verdeckt: Wall nur angedeutet und Q nur im Kern, sonst ließe sich r_c ablesen
+  const wallEnd = s.hidden ? Math.min(d.R * 1.4, d.turn * 0.7) : rMax;
+  curve(v, ax, (x) => coulomb(d.Zd, x), d.R, wallEnd, v.th.text, { width: 2.2 });
+  polyline(v, [[ax.x(0), ax.y(Q)], [ax.x(s.hidden ? d.R : rMax), ax.y(Q)]], badColor(v), 1.6, [6, 4]);
+  text(v, 'Q', ax.x(s.hidden ? d.R * 0.8 : rMax) - 2, ax.y(Q) - 6, { size: 13, weight: 700, color: badColor(v), align: 'right', halo: true });
   text(v, say(v, 'Kern', 'nucleus'), ax.x(d.R / 2), ax.y(-8) - 6, { size: 12, color: v.th.muted, align: 'center', halo: true });
   text(v, say(v, 'Coulombwall', 'Coulomb wall'), ax.x(rMax * 0.33), ax.y(Math.min(top - 3, coulomb(d.Zd, rMax * 0.33))) - 8, { size: 12, color: v.th.muted, halo: true });
   if (!s.hidden) {
@@ -137,8 +139,11 @@ function geiger(v: View, r: Rect, s: AlphaState): void {
   const m = Math.log10(alphaDecay(n.Z, n.A, Q).half);
   dot(v, ax.x(X(Q)), ax.y(m), 6, mainColor(v));
   dot(v, ax.x(X(Q)), ax.y(m), 2.6, v.th.bg);
-  text(v, say(v, '● gemessen', '● measured'), ax.area.x + 6, ax.area.y + 12, { size: 12, color: v.th.muted });
-  text(v, say(v, `- - Modell (${n.name}-Kern)`, `- - model (${n.name} nucleus)`), ax.area.x + 6, ax.area.y + 28, { size: 12, color: mainColor(v) });
+  // Legende unten rechts: dort liegen weder Messpunkte noch die Modellkurve
+  const right = ax.area.x + ax.area.w - 6;
+  const low = ax.area.y + ax.area.h;
+  text(v, say(v, '● gemessen', '● measured'), right, low - 24, { size: 12, color: v.th.muted, align: 'right', halo: true });
+  text(v, say(v, `- - Modell (${n.name}-Kern)`, `- - model (${n.name} nucleus)`), right, low - 8, { size: 12, color: mainColor(v), align: 'right', halo: true });
 }
 
 export function drawAlpha(v: View, r: Rect, s: AlphaState, phase: number): void {
@@ -157,10 +162,11 @@ export function drawAlpha(v: View, r: Rect, s: AlphaState, phase: number): void 
     tail(v, p, y + th + 8, alphaMessage(v, s), alphaShots());
   } else {
     const free = p.limit - y - 8 * 20 - 16;
-    const wH = Math.max(150, free * 0.52);
+    const wH = Math.max(176, free * 0.58);
     wall(v, { x: p.left.x, y, w: p.left.w, h: wH }, s, phase);
-    geiger(v, { x: p.left.x, y: y + wH + 6, w: p.left.w, h: Math.max(130, free - wH) }, s);
-    const top = y + wH + Math.max(130, free - wH) + 12;
+    const gH = Math.max(124, free - wH);
+    geiger(v, { x: p.left.x, y: y + wH + 6, w: p.left.w, h: gH }, s);
+    const top = y + wH + gH + 12;
     const th = table(v, p.left.x, top, p.left.w, head, rows, { widths: [1.3, 1], rowH: 19 });
     tail(v, p, top + th + 6, alphaMessage(v, s), alphaShots());
   }

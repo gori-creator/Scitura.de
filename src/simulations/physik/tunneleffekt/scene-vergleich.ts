@@ -121,7 +121,7 @@ function ballScene(v: View, r: Rect, s: CompareState, phase: number): void {
   dot(v, X(u), by, 9, warnColor(v));
   dot(v, X(u) - 3, by - 3, 3, withAlpha(v.th.bg, 0.8));
   if (s.E < s.V) text(v, say(v, 'kehrt um', 'turns back'), X(0.98), base - 6, { size: 12, color: v.th.muted, align: 'right' });
-  else text(v, say(v, 'rollt weiter', 'rolls on'), X(0.98), base - 6, { size: 12, color: v.th.muted, align: 'right' });
+  else text(v, say(v, 'rollt weiter', 'rolls on'), X(0.98), base - 26, { size: 12, color: v.th.muted, align: 'right' });
 }
 
 function electronScene(v: View, r: Rect, s: CompareState, phase: number): void {

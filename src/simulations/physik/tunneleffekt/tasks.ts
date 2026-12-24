@@ -89,7 +89,7 @@ const CLASSIC: Concept[] = [
     why: txt('ψ ist keine Bahn. |ψ|² ist eine Aufenthaltswahrscheinlichkeitsdichte, bei der einfallenden Welle nur im Vergleich zum Eingang.', 'ψ is not a path. |ψ|² is a probability density; for an incoming wave only relative to the input.'),
   },
 ];
-const classicTask = (rand: Rand, round: number): Body => conceptBody(CLASSIC, rand, round, photo('rampe', 'murmelbahn', 'tennis', 'fussball'), round % 3 === 2 ? 'wave' : 'barrier');
+const classicTask = (rand: Rand, round: number): Body => conceptBody(CLASSIC, rand, round, photo('rampe', 'murmelbahn', 'tennis', 'fussball', 'berg', 'zaehlrohr'), round % 3 === 2 ? 'wave' : 'barrier');
 
 function decayTask(rand: Rand, round: number): Body {
   const k = pick([5, 6, 7, 8, 10] as const, rand) + (round % 3) * 0.5;
@@ -105,7 +105,7 @@ function decayTask(rand: Rand, round: number): Body {
     answer: ans,
     tol: 0.02,
     solution: both((l) => (l === 'de' ? `|ψ|² ~ e^{−2κx}, also Faktor e^{2κx} = e^{2·${nf(k, 1, l)}·${nf(x, 2, l)}} = e^{${nf(2 * k * x, 2, l)}} ≈ ${nf(ans, digitsFor(f), l)}.` : `|ψ|² ~ e^{−2κx}, so the factor is e^{2κx} = e^{2·${nf(k, 1, l)}·${nf(x, 2, l)}} = e^{${nf(2 * k * x, 2, l)}} ≈ ${nf(ans, digitsFor(f), l)}.`)),
-    photos: photo('oszi', 'lupe', 'wafer', 'chip'),
+    photos: photo('oszi', 'lupe', 'wafer', 'chip', 'rtm', 'spitze'),
     sketch: 'wave',
   };
 }
@@ -130,7 +130,7 @@ const AFTER: Concept[] = [
     why: txt('An jeder Potentialstufe wird die Welle teilweise reflektiert; nur bei Resonanz heben sich die Anteile auf.', 'At each potential step the wave is partly reflected; only at resonance do the parts cancel.'),
   },
 ];
-const afterTask = (rand: Rand, round: number): Body => conceptBody(AFTER, rand, round, photo('wafer', 'kupfer', 'gold', 'salz'), 'barrier');
+const afterTask = (rand: Rand, round: number): Body => conceptBody(AFTER, rand, round, photo('wafer', 'kupfer', 'gold', 'salz', 'chip', 'germanium'), 'barrier');
 
 function currentTask(rand: Rand, round: number): Body {
   const steps = 1 + (round % 2);
@@ -147,7 +147,7 @@ function currentTask(rand: Rand, round: number): Body {
     unit: 'nA',
     tol: 0.01,
     solution: both((l) => (l === 'de' ? `Je 0,1 nm ein Faktor 10: ${closer ? 'mal' : 'durch'} ${10 ** steps}, also ${nf(roundTo(I2, 4), 4, l)} nA.` : `A factor of 10 per 0.1 nm: ${closer ? 'times' : 'divided by'} ${10 ** steps}, so ${nf(roundTo(I2, 4), 4, l)} nA.`)),
-    photos: photo('rtm', 'spitze', 'piezo', 'oszi'),
+    photos: photo('rtm', 'spitze', 'piezo', 'oszi', 'vakuum', 'wolfram'),
     sketch: 'stm',
   };
 }
@@ -170,7 +170,7 @@ function countTask(rand: Rand, round: number): Body {
         ? `${through ? 'T' : 'R = 1 − T'} = ${through ? pct : 100 - pct} %, also ${N} · ${through ? pct : 100 - pct} % = ${n}. Jeder einzelne Versuch ist zufällig, nur der Mittelwert liegt fest.`
         : `${through ? 'T' : 'R = 1 − T'} = ${through ? pct : 100 - pct} %, so ${N} · ${through ? pct : 100 - pct} % = ${n}. Every single trial is random; only the average is fixed.`,
     ),
-    photos: photo('zaehlrohr', 'wafer', 'diode', 'kamera'),
+    photos: photo('zaehlrohr', 'wafer', 'diode', 'chip', 'sdkarte', 'usbstick'),
     sketch: 'count',
   };
 }
@@ -195,7 +195,7 @@ const MICRO: Concept[] = [
     why: txt('Tunneln geht auch in Luft, aber Gasmoleküle verschmutzen die Probe und Wärme verwackelt das Bild.', 'Tunnelling also works in air, but gas molecules contaminate the sample and heat blurs the image.'),
   },
 ];
-const microTask = (rand: Rand, round: number): Body => conceptBody(MICRO, rand, round, photo('rtm', 'vakuum', 'spitze', 'graphit'), 'barrier');
+const microTask = (rand: Rand, round: number): Body => conceptBody(MICRO, rand, round, photo('rtm', 'vakuum', 'spitze', 'graphit', 'piezo', 'wolfram'), 'barrier');
 
 /* ---------------- Erhöhtes Niveau ---------------- */
 
@@ -214,7 +214,7 @@ function kappaTask(rand: Rand, round: number): Body {
     unit: 'nm⁻¹',
     tol: 0.005,
     solution: both((l) => `κ = √((V − E)/(ħ^{2}/2m_{e})) = √(${nf(V - E, 2, l)} / ${fx(H2M, 4, l)}) nm^{−1} ≈ ${fx(ans, 2, l)} nm^{−1}.`),
-    photos: photo('germanium', 'chip', 'wafer', 'lupe'),
+    photos: photo('germanium', 'chip', 'wafer', 'lupe', 'rtm', 'diode'),
     sketch: 'barrier',
   };
 }
@@ -234,7 +234,7 @@ function approxTask(rand: Rand, round: number): Body {
     unit: '%',
     tol: 0.02,
     solution: both((l) => `T ≈ e^{−2κd} = e^{−2·${nf(k, 1, l)}·${nf(d, 2, l)}} = e^{−${nf(2 * k * d, 2, l)}} ≈ ${nf(ans, digitsFor(T), l)} %.`),
-    photos: photo('sdkarte', 'usbstick', 'chip', 'ssd'),
+    photos: photo('sdkarte', 'usbstick', 'chip', 'ssd', 'wafer', 'diode'),
     sketch: 'barrier',
   };
 }
@@ -259,7 +259,7 @@ function exactTask(rand: Rand, round: number): Body {
     solution: both((l) =>
       `T = 1 / (1 + V^{2}·sinh^{2}(κd) / (4E(V − E))), κd = ${nf(k * d, 3, l)}, sinh(κd) = ${fx(s, 3, l)} → T ≈ ${nf(ans, digitsFor(T), l)} %.`,
     ),
-    photos: photo('wafer', 'chip', 'germanium', 'steckbrett'),
+    photos: photo('wafer', 'chip', 'germanium', 'steckbrett', 'diode', 'batterie'),
     sketch: 'barrier',
   };
 }
@@ -279,7 +279,7 @@ function ratioTask(rand: Rand, round: number): Body {
     answer: ans,
     tol: 0.02,
     solution: both((l) => (l === 'de' ? `T ~ e^{−2κd}. Der Faktor hängt nur vom Zuwachs Δd = ${nf(dd, 2, l)} nm ab: e^{2κΔd} = e^{${nf(2 * k * dd, 2, l)}} ≈ ${nf(ans, digitsFor(f), l)}. Nicht doppelt so klein!` : `T ~ e^{−2κd}. The factor depends only on the increase Δd = ${nf(dd, 2, l)} nm: e^{2κΔd} = e^{${nf(2 * k * dd, 2, l)}} ≈ ${nf(ans, digitsFor(f), l)}. Not just twice as small!`)),
-    photos: photo('berg', 'wafer', 'blei', 'papier'),
+    photos: photo('berg', 'wafer', 'blei', 'papier', 'chip', 'gold'),
     sketch: 'barrier',
   };
 }
@@ -309,7 +309,7 @@ function alphaTask(rand: Rand, round: number): Body {
       const unit = turn ? 'fm' : 'MeV';
       return `${turn ? 'r_{c} = 2·Z·e^{2}/(4πε_{0}·Q)' : 'V(R) = 2·Z·e^{2}/(4πε_{0}·R)'} = 2·${Zd}·1${l === 'de' ? ',' : '.'}44 / ${x} ≈ ${fx(ans, 1, l)} ${unit}.`;
     }),
-    photos: photo('uranerz', 'gluehstrumpf', 'granit', 'zaehlrohr'),
+    photos: photo('uranerz', 'gluehstrumpf', 'granit', 'zaehlrohr', 'papier', 'blei'),
     sketch: 'alpha',
   };
 }
@@ -340,7 +340,7 @@ const WORLD: Concept[] = [
     why: txt('Stehen sich die Energiebereiche nicht mehr gegenüber, können weniger Elektronen tunneln. Man spricht von negativem differentiellem Widerstand.', 'When the energy ranges no longer face each other fewer electrons can tunnel. This is called negative differential resistance.'),
   },
 ];
-const worldTask = (rand: Rand, round: number): Body => conceptBody(WORLD, rand, round, photo('sonne', 'usbstick', 'uranerz', 'diode'), 'alpha');
+const worldTask = (rand: Rand, round: number): Body => conceptBody(WORLD, rand, round, photo('sonne', 'usbstick', 'uranerz', 'diode', 'tokamak', 'sdkarte'), 'alpha');
 
 const BUILDERS: ((rand: Rand, round: number) => Body)[] = [classicTask, decayTask, afterTask, currentTask, countTask, microTask, kappaTask, approxTask, exactTask, ratioTask, alphaTask, worldTask];
 

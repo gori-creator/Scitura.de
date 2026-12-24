@@ -19,10 +19,14 @@ Ein Teilchen wird durch eine **Wellenfunktion** $\psi$ beschrieben. Sie ist kein
 An beiden Rändern sind $\psi$ und ihre Ableitung stetig. Die **Abklingkonstante** ist
 
 $$
-\kappa = \frac{\sqrt{2m\,(V-E)}}{\hbar}, \qquad \frac{\hbar^2}{2m_e} \approx 0{,}0381\ \text{eV nm}^2
+\kappa = \frac{\sqrt{2m\,(V-E)}}{\hbar}
 $$
 
-## Durchlasswahrscheinlichkeit
+$$
+\frac{\hbar^2}{2m_e} \approx 0{,}0381\ \text{eV nm}^2
+$$
+
+## Wie viel kommt durch?
 
 Die **Durchlasswahrscheinlichkeit** $T$ ist der Anteil der Teilchen, die durchkommen. Der Rest $R = 1 - T$ wird reflektiert. Für die Rechteckbarriere mit Breite $d$ lässt sich $T$ genau berechnen ($E<V$):
 
@@ -45,7 +49,11 @@ Bei $E > V$ schwingt die Welle auch in der Barriere. Dann ist $\sinh$ durch $\si
 Eine sehr feine Spitze wird bis auf etwa einen halben Nanometer an eine leitende Oberfläche gebracht. Das Vakuum dazwischen ist eine Barriere von einigen Elektronenvolt (Austrittsarbeit $\varphi$). Mit einer kleinen Spannung fließt ein **Tunnelstrom** von etwa einem Nanoampere, und er hängt exponentiell vom Abstand $s$ ab:
 
 $$
-I \sim e^{-2\kappa s}, \qquad \kappa = \frac{\sqrt{2m_e\,\varphi}}{\hbar}
+I \sim e^{-2\kappa s}
+$$
+
+$$
+\kappa = \frac{\sqrt{2m_e\,\varphi}}{\hbar}
 $$
 
 Bei $\varphi$ zwischen 4 und 5 eV ändert sich der Strom je $0{,}1$ nm etwa um das **8- bis 10-Fache** (bei $4{,}5$ eV: rund $8{,}8$-fach). Deshalb lassen sich winzige Höhenunterschiede messen.
