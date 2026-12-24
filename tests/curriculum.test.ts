@@ -363,6 +363,7 @@ describe('Länder-Lehrpläne', () => {
       schall: 'Akustik erst als Wahlthema in 12/13; die Simulation ist für Klasse 5 bis 11 gedacht.',
     },
     'baden-wuerttemberg-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -373,6 +374,7 @@ describe('Länder-Lehrpläne', () => {
       kegelschnitte: 'Kegelschnitte nicht im Lehrplan (Ortslinien nur in Klasse 7/8 mit Kreis und Mittelsenkrechte)',
     },
     'bayern-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -391,6 +393,7 @@ describe('Länder-Lehrpläne', () => {
       'doppler-effekt': 'nur in der Lehrplanalternative Astrophysik (Jgst. 13), die nicht abgebildet ist',
     },
     'berlin-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
@@ -423,6 +426,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Rahmenlehrplan der Oberstufe',
     },
     'brandenburg-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
@@ -455,6 +459,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Rahmenlehrplan der Oberstufe',
     },
     'bremen-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -487,6 +492,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Bildungsplan der Oberstufe',
     },
     'hamburg-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -546,6 +552,7 @@ describe('Länder-Lehrpläne', () => {
       richtungsfeld: 'Differentialgleichungen kommen in den Rahmenplänen nicht vor.',
       'taylor-polynome': 'Taylorpolynome kommen in den Rahmenplänen nicht vor.',
       'fourier-reihen': 'Fourierreihen kommen in den Rahmenplänen nicht vor.',
+      parameterkurven: 'Parameterdarstellungen von Kurven und Polarkoordinaten kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
@@ -560,6 +567,7 @@ describe('Länder-Lehrpläne', () => {
       'diode-transistor': 'Halbleiterbauelemente wie Diode und Transistor kommen nicht vor; Klasse 8 nennt nur LED und Solarzelle bei der Lichterzeugung.',
     },
     'niedersachsen-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
@@ -589,6 +597,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Kerncurriculum',
     },
     'nordrhein-westfalen-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -617,6 +626,7 @@ describe('Länder-Lehrpläne', () => {
       'doppler-effekt': 'Doppler-Effekt nicht im Kernlehrplan (siehe docs/lehrplaene/nordrhein-westfalen-gymnasium-physik.md)',
     },
     'rheinland-pfalz-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
@@ -626,6 +636,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Lehrplan (Hochschule)',
     },
     'saarland-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -660,6 +671,7 @@ describe('Länder-Lehrpläne', () => {
       cavalieri: 'Prinzip von Cavalieri nicht im Lehrplan',
     },
     'sachsen-anhalt-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -685,6 +697,7 @@ describe('Länder-Lehrpläne', () => {
       'doppler-effekt': 'Doppler-Effekt nicht im Fachlehrplan (siehe docs/lehrplaene/sachsen-anhalt-gymnasium-physik.md)',
     },
     'schleswig-holstein-gymnasium-mathematik': {
+      parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
@@ -726,6 +739,7 @@ describe('Länder-Lehrpläne', () => {
       kugeln: 'Kugeln nur als Körper in Klasse 7/8; Kugelgleichung nicht im Lehrplan.',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan.',
       'matrix-abbildungen': 'Matrizen nur im Wahlbereich 2.4.7.3 (Gleichungssysteme, Determinanten), keine Abbildungsmatrizen.',
+      parameterkurven: 'Parameterdarstellungen von Kurven und Polarkoordinaten kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
     },
     'baden-wuerttemberg-gymnasium-physik': {
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',

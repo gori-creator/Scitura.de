@@ -7134,6 +7134,49 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
 
+## Parameterkurven (`parameterkurven`)
+
+Steckbrief: `docs/steckbriefe/parameterkurven.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 155 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 155 Nr. 13, bis dahin `thumb.svg`. Kurven, Koordinatensysteme und Diagramme sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `rad` | `src/assets/sims/parameterkurven/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | 640 × 640 | Rollkurven, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wagenrad` | `src/assets/sims/parameterkurven/wagen-rad.webp` (aus `schiefe-ebene/wagen-rad.webp`) | 1234 × 1242 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `uhr` | `src/assets/sims/parameterkurven/wanduhr.webp` (aus `strahlenschutz/wanduhr.webp`) | 480 × 480 | Punkt und Zeit, Wurf und Elimination, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `windrad` | `src/assets/sims/parameterkurven/windrad.webp` (aus `nachhaltigkeit/windrad.webp`) | 512 × 768 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `leuchtturm` | `src/assets/sims/parameterkurven/leuchtturm.webp` (aus `pixelgrafik/leuchtturm.webp`) | 512 × 384 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kompass` | `src/assets/sims/parameterkurven/kompass.webp` (aus `magnete/kompass-gehaeuse.webp`) | 512 × 512 | Wurf und Elimination, Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `cd` | `src/assets/sims/parameterkurven/cd.webp` (aus `laser/cd.webp`) | 482 × 482 | Punkt und Zeit, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `oszi` | `src/assets/sims/parameterkurven/oszilloskop.webp` (aus `laser/oszilloskop.webp`) | 768 × 512 | Punkt und Zeit, Tangente | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `basketball` | `src/assets/sims/parameterkurven/basketball.webp` (aus `quadratische-funktion/ball.webp`) | 249 × 249 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fussball` | `src/assets/sims/parameterkurven/fussball.webp` (aus `parabel-drei-punkte/ball.webp`) | 255 × 256 | Wurf und Elimination | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `turbine` | `src/assets/sims/parameterkurven/turbinenrad.webp` (aus `leistung/turbinenrad.webp`) | 512 × 512 | Rollkurven | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/parameterkurven/sonnenblume.webp` (aus `wachstumsmodelle/sonnenblume.webp`) | 384 × 768 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `galaxie` | `src/assets/sims/parameterkurven/galaxie-spirale.webp` (aus `hubble/galaxie-spirale.webp`) | 512 × 512 | Kurven r(φ) | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/parameterkurven/stoppuhr.webp` (aus `scheduling/stoppuhr.webp`) | 384 × 384 | Punkt und Zeit, Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lautsprecher` | `src/assets/sims/parameterkurven/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 512 × 640 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stimmgabel` | `src/assets/sims/parameterkurven/stimmgabel.webp` (aus `schall/stimmgabel.webp`) | 203 × 624 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `roboter` | `src/assets/sims/parameterkurven/roboter.webp` (aus `roboter-programmieren/lernroboter.webp`) | 512 × 384 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ballon` | `src/assets/sims/parameterkurven/heissluftballon.webp` (aus `waermeausdehnung/heissluftballon.webp`) | 512 × 640 | Punkt und Zeit, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `satellit` | `src/assets/sims/parameterkurven/gps-satellit.webp` (aus `minkowski/gps-satellit.webp`) | 640 × 512 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonne` | `src/assets/sims/parameterkurven/sonne.webp` (aus `leuchtmittel/sonne.webp`) | 401 × 401 | Kurven r(φ) | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `erde` | `src/assets/sims/parameterkurven/erde.webp` (aus `strahlenschutz/erde.webp`) | 256 × 256 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zielscheibe` | `src/assets/sims/parameterkurven/zielscheibe.webp` (aus `schiefer-wurf/zielscheibe.webp`) | 918 × 1186 | Polarkoordinaten, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kugel` | `src/assets/sims/parameterkurven/stosskugel.webp` (aus `schiefer-wurf/stosskugel.webp`) | 256 × 255 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/parameterkurven/geodreieck.webp` (aus `thales/geodreieck.webp`) | 499 × 367 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `nautilus` | `src/assets/sims/parameterkurven/nautilus.webp` | 512 × 384 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik: Gehäuse mit Kammern als Spirale; Prompt Runde 155 Nr. 1 |
+| `brunnen` | `src/assets/sims/parameterkurven/springbrunnen.webp` | 512 × 384 | Wurf und Elimination, Kurven r(φ) | gezeichnete Ersatzgrafik: Becken mit Wasserbögen; Prompt Runde 155 Nr. 2 |
+| `schablone` | `src/assets/sims/parameterkurven/zeichenschablone.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: runde Schablone mit Zahnkranz; Prompt Runde 155 Nr. 3 |
+| `getriebe` | `src/assets/sims/parameterkurven/planetengetriebe.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: Ring mit drei Zahnrädern; Prompt Runde 155 Nr. 4 |
+| `zahnraeder` | `src/assets/sims/parameterkurven/zahnraeder.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: zwei Zahnräder; Prompt Runde 155 Nr. 5 |
+| `reflektor` | `src/assets/sims/parameterkurven/speichenreflektor.webp` | 512 × 384 | Rollkurven, Tangente, Üben | gezeichnete Ersatzgrafik: Rad mit Reflektor; Prompt Runde 155 Nr. 6 |
+| `radar` | `src/assets/sims/parameterkurven/radarschirm.webp` | 512 × 384 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik: Schirm mit Ringen und Strahl; Prompt Runde 155 Nr. 7 |
+| `mikrofon` | `src/assets/sims/parameterkurven/mikrofon.webp` | 512 × 384 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik: Mikrofonkopf mit Griff; Prompt Runde 155 Nr. 8 |
+| `tasse` | `src/assets/sims/parameterkurven/tasse-lichtkurve.webp` | 512 × 384 | Kurven r(φ), Tangente | gezeichnete Ersatzgrafik: Tasse mit herzförmiger Lichtkurve; Prompt Runde 155 Nr. 9 |
+| `bluete` | `src/assets/sims/parameterkurven/bluete-vier.webp` | 512 × 384 | Kurven r(φ) | gezeichnete Ersatzgrafik: Blüte aus vier Blättern; Prompt Runde 155 Nr. 10 |
+| `schlauch` | `src/assets/sims/parameterkurven/gartenschlauch.webp` | 512 × 384 | Kurven r(φ) | gezeichnete Ersatzgrafik: aufgerollter Schlauch; Prompt Runde 155 Nr. 11 |
+| `sandpendel` | `src/assets/sims/parameterkurven/sandpendel.webp` | 512 × 384 | Punkt und Zeit, Kurven r(φ) | gezeichnete Ersatzgrafik: Pendel über Sandschale; Prompt Runde 155 Nr. 12 |
+
 ## Weitere Verteilungen
 
 Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet die Simulation jedes Motiv selbst. Die übrigen Fotos sind aus anderen Simulationen übernommen (Herkunft und Prompt dort).
