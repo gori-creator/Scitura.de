@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, Surface, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, fitMolecule, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, Surface, TaskSheet, withAlpha, wrapLines } from '../../../sim-core';
+import { buildMolecule, drawModelStage, drawMolecule, drawValueRows, fitMolecule, ModelView, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type Model3DStyle, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   alkaneName,
   checkTask,
@@ -45,8 +45,10 @@ function chainSkeleton(n: number): Skeleton {
 export default defineSimulation({
   id: 'alkane',
   layout: { aspect: 1.55, aspectNarrow: 0.6 },
-  // Fotos (Runde 20): Alltagsgegenstand rechts oben bei Propan, Butan und Octan
+  // Fotos: Alltagsgegenstand rechts oben auf der Bühne
   images: {
+    methan: 'gasflamme.webp',
+    decan: 'petroleumlampe.webp',
     propan: 'propangasflasche.webp',
     butan: 'feuerzeug.webp',
     octan: 'zapfpistole.webp',
@@ -139,7 +141,9 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
+    const view = new ModelView(surface);
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
     const th = (): ChemTheme => ctx.theme;
@@ -159,54 +163,6 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
-
-    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
-      const g = surface.g;
-      if (bottom !== undefined) {
-        const count = (s: string): number => {
-          let n = 0;
-          for (const para of s.split('\n')) {
-            let line = '';
-            for (const word of para.split(' ')) {
-              const next = line ? `${line} ${word}` : word;
-              if (g.measureText(next).width > maxW && line) {
-                n++;
-                line = word;
-              } else line = next;
-            }
-            n++;
-          }
-          return n;
-        };
-        const sentences: string[] = [];
-        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
-        let start = 0;
-        for (let m = re.exec(t); m; m = re.exec(t)) {
-          sentences.push(t.slice(start, m.index + 1));
-          start = m.index + m[0].length;
-        }
-        sentences.push(t.slice(start));
-        let k = sentences.length;
-        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
-        if (k === 0) return y;
-        t = sentences.slice(0, k).join(' ');
-      }
-      for (const para of t.split('\n')) {
-        let line = '';
-        for (const word of para.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
-    }
 
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
@@ -332,7 +288,7 @@ export default defineSimulation({
     }
 
     /** Molekül im gewünschten Stil in ein Rechteck zeichnen; gibt Lage der C-Atome zurück */
-    function drawStyled(adj: Skeleton, chain: number[], sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { highlight?: boolean; numbers?: boolean }): void {
+    function drawStyled(adj: Skeleton, chain: number[], sty: Sty, box: { x: number; y: number; w: number; h: number }, o: { highlight?: boolean; numbers?: boolean }, max = 62): void {
       if (sty === 'halb') {
         drawCondensed(adj, layout(adj, chain, false), box, { chain: o.highlight ? chain : undefined, numbers: o.numbers });
         return;
@@ -340,7 +296,7 @@ export default defineSimulation({
       const P = layout(adj, chain, sty !== 'voll');
       const mol = toMolecule(adj, P, sty === 'voll');
       const style = STY_STYLE[sty];
-      const bond = fitMolecule(mol, style, box.w, box.h, sty === 'voll' ? 46 : 62);
+      const bond = fitMolecule(mol, style, box.w, box.h, sty === 'voll' ? 46 : max);
       const cx = box.x + box.w / 2;
       const cy = box.y + box.h / 2;
       drawMolecule(surface.g, mol, { style, cx, cy, bond, colors, theme: th(), colorLabels: false });
@@ -381,76 +337,141 @@ export default defineSimulation({
       return `${c(q.alkane)}${formulaPlain(n)} + ${c(q.o2)}O₂ → ${c(q.co2)}CO₂ + ${c(q.h2o)}H₂O`;
     }
 
-    /** Alltagsfoto zu einzelnen Gliedern der Reihe (Propan, Butan, Octan) */
+    /** Alltagsfoto zu Gliedern der Reihe */
+    const PETROL = { key: 'octan', cap: { de: 'in Benzin', en: 'in petrol' } };
     const SERIES_PHOTO: Record<number, { key: string; cap: { de: string; en: string } }> = {
+      1: { key: 'methan', cap: { de: 'in Erdgas', en: 'in natural gas' } },
       3: { key: 'propan', cap: { de: 'Propangasflasche', en: 'propane cylinder' } },
       4: { key: 'butan', cap: { de: 'Gasfeuerzeug', en: 'gas lighter' } },
-      8: { key: 'octan', cap: { de: 'Zapfpistole (Benzin)', en: 'fuel nozzle (petrol)' } },
+      5: PETROL,
+      6: PETROL,
+      7: PETROL,
+      8: PETROL,
+      9: PETROL,
+      10: { key: 'decan', cap: { de: 'in Petroleum', en: 'in paraffin oil' } },
     };
+
+    /** Drehbares Modell in einen Bereich zeichnen; `chain` schreibt die Nummern der Hauptkette an */
+    function drawModel(adj: Skeleton, chain: number[], style: Model3DStyle, box: { x: number; y: number; w: number; h: number }, numbers: boolean): void {
+      const { atoms: S } = view.draw(surface.g, {
+        key: adj.map((nb) => nb.join('.')).join('|'),
+        build: () => toMolecule(adj, layout(adj, chain, true), false),
+        style,
+        box,
+        colors,
+        theme: th(),
+        max: adj.length === 1 ? 92 : 84,
+      });
+      if (!numbers) return;
+      chain.forEach((c, k) => {
+        const s = S[c]!;
+        const r = Math.max(9, Math.min(15, s.r * 0.72));
+        const g = surface.g;
+        g.save();
+        g.fillStyle = withAlpha(th().series[0]!, 0.92);
+        g.beginPath();
+        g.arc(s.x, s.y, r, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        text(String(k + 1), s.x, s.y + 0.5, { size: Math.max(12, r * 1.15), weight: 800, color: '#ffffff', align: 'center', base: 'middle' });
+      });
+    }
+
+    const is3D = (sty: Sty): sty is 'kugel' | 'kalotte' => sty === 'kugel' || sty === 'kalotte';
+    const style3D = (sty: Sty): Model3DStyle => (sty === 'kalotte' ? 'spacefill' : 'ballstick');
+    const turnHint = (x: number, y: number, align: CanvasTextAlign): void => view.hint(surface.g, lang(), x, y, align, th());
 
     function drawSeries(W: number, H: number): void {
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 14 : 22;
+      const pad = narrow ? 8 : 12;
+      const gap = narrow ? 8 : 12;
       const n = Math.round(p.n);
       const a = SERIES[n - 1]!;
       const sty = p.sty as Sty;
-      // Molekül oben
-      const molH = narrow ? H * 0.27 : H * 0.4;
+      const g = surface.g;
+      // Bühne: Name, drehbares Modell, darunter die gewählte Formel, rechts ein Alltagsfoto
+      const hero = { x: pad, y: pad, w: W - 2 * pad, h: narrow ? H * 0.41 : H * 0.54 };
+      drawModelStage(g, hero, t, t.series[0]!);
+      const nameSize = narrow ? 22 : 30;
+      text(alkaneName(n)[lang()], hero.x + 16, hero.y + nameSize + 6, { size: nameSize, weight: 800, color: t.series[0] });
+      text(formulaPlain(n), hero.x + 16, hero.y + nameSize + (narrow ? 24 : 30), { size: narrow ? 14 : 17, weight: 700 });
       const pic = SERIES_PHOTO[n];
       const img = pic ? (ctx.images.get(pic.key) as (CanvasImageSource & { width: number; height: number }) | null) : null;
-      const showPic = !!(pic && img && img.width > 0 && !(narrow && n > 4));
-      const size = Math.min(molH - 16, narrow ? 52 : 104);
-      // Mit Foto bekommt das Molekül nur den Platz links davon (kein Überdecken von Foto und Unterschrift)
-      drawStyled(chainSkeleton(n), Array.from({ length: n }, (_, i) => i), sty, { x: pad, y: pad, w: W - 2 * pad - (showPic ? size + 8 : 0), h: molH }, {});
-      if (pic && img && showPic) {
-        const px = W - pad - size;
-        drawImageFit(surface.g, img, { x: px, y: pad, w: size, h: size });
-        text(pic.cap[lang()], W - pad, pad + size + 10, { size: 11, weight: 600, color: t.muted, align: 'right' });
+      const size = narrow ? 62 : Math.min(118, hero.h * 0.42);
+      if (pic && img && img.width > 0) {
+        const px = hero.x + hero.w - 14 - size;
+        drawImageFit(g, img, { x: px, y: hero.y + 12, w: size, h: size });
+        text(pic.cap[lang()], hero.x + hero.w - 14, hero.y + 12 + size + 16, { size: 12, weight: 600, color: t.muted, align: 'right' });
       }
+      const chain = Array.from({ length: n }, (_, i) => i);
+      const side = narrow ? 10 : Math.max(size + 24, 130);
+      const topY = hero.y + (narrow ? 50 : 14);
+      // Lange Ketten brauchen weniger Höhe für die Formel: Der Platz geht an das Modell
+      const formulaH = is3D(sty) ? 0 : Math.min(hero.h * (sty === 'voll' ? 0.4 : 0.3), sty === 'voll' ? ((hero.w - 20) / (n + 1.2)) * 2.9 : Infinity);
+      const modelBox = { x: hero.x + side, y: topY, w: hero.w - 2 * side, h: hero.y + hero.h - topY - formulaH - (formulaH ? 24 : 10) };
+      // Kleine Moleküle lassen am Handy neben Namen und Foto genug Platz, lange brauchen die ganze Breite
+      if (narrow && n > 3 && pic) Object.assign(modelBox, { y: topY + 22, h: modelBox.h - 18 });
+      // Kurze Ketten: Modell groß in der Mitte, Formel rechts daneben
+      const beside = !narrow && n <= 4 && formulaH > 0;
+      if (beside) {
+        const fw = hero.w * 0.25;
+        const right = hero.x + hero.w - size - 34;
+        drawModel(chainSkeleton(n), chain, 'ballstick', { x: hero.x + 110, y: hero.y + 12, w: right - fw - hero.x - 126, h: hero.h - 24 }, false);
+        drawStyled(chainSkeleton(n), chain, sty, { x: right - fw, y: hero.y + 12, w: fw, h: hero.h - 24 }, {});
+      } else if (narrow && n <= 3 && formulaH) {
+        // Handy: Modell links, Formel rechts unter dem Foto
+        const cut = hero.x + hero.w * 0.55;
+        drawModel(chainSkeleton(n), chain, 'ballstick', { x: hero.x + 8, y: hero.y + 58, w: cut - hero.x - 8, h: hero.h - 82 }, false);
+        drawStyled(chainSkeleton(n), chain, sty, { x: cut + 6, y: hero.y + 102, w: hero.x + hero.w - cut - 16, h: hero.h - 124 }, {});
+      } else drawModel(chainSkeleton(n), chain, style3D(sty), modelBox, false);
+      if (formulaH && !beside && !(narrow && n <= 3)) drawStyled(chainSkeleton(n), chain, sty, { x: hero.x + (narrow ? 10 : 24), y: hero.y + hero.h - formulaH - 22, w: hero.w - (narrow ? 20 : 48), h: formulaH }, {});
+      turnHint(hero.x + 16, hero.y + hero.h - 12, 'left');
+
       // Steckbrief
-      const top = pad + molH + (narrow ? 8 : 14);
-      const cardW = narrow ? W - 2 * pad : Math.min(330, W * 0.42);
-      const g = surface.g;
+      const below = hero.y + hero.h + gap;
       const fs = narrow ? 12.5 : 14;
-      text(alkaneName(n)[lang()], pad, top + fs * 1.5, { size: fs * 1.7, weight: 800, color: t.series[0] });
+      const lh = fs * (narrow ? 1.44 : 1.56);
+      const eq = equationText(n);
       const rows: [string, string][] = [
-        [tx('Summenformel', 'Molecular formula'), formulaPlain(n)],
         [tx('Halbstrukturformel', 'Condensed formula'), condensedText(n)],
         [tx('Molare Masse', 'Molar mass'), `${fmt(molarMass(n), 2)} g/mol`],
         [tx('Schmelztemperatur', 'Melting point'), `${fmt(a.mp, 1)} °C`],
         [tx('Siedetemperatur', 'Boiling point'), `${fmt(a.bp, 1)} °C`],
         [tx('Bei 20 °C', 'At 20 °C'), STATE_NAME[stateAt(ROOM, a)][lang()]],
       ];
-      let y = top + fs * 3.1;
-      const lh = fs * 1.42;
-      const keyW = narrow ? cardW * 0.46 : 150;
-      g.textBaseline = 'alphabetic';
+      const inner = narrow ? 12 : 18;
+      const full = H - below - pad;
+      const card = { x: pad, y: below, w: narrow ? W - 2 * pad : Math.min(390, W * 0.45), h: narrow ? 8 + lh * 7.4 : full };
+      drawCard(g, card, t, t.series[0]!);
+      const step = narrow ? lh : Math.min(lh * 1.25, (card.h - 22) / 7);
+      let y = card.y + (narrow ? 8 : 12) + step * 0.72;
+      const keyW = narrow ? (card.w - 2 * inner) * 0.45 : 156;
       for (const [k, v] of rows) {
-        text(k, pad, y, { size: fs - 1, weight: 500, color: t.muted });
-        text(v, pad + keyW, y, { size: fitSize(v, fs, 700, cardW - keyW), weight: 700 });
-        y += lh;
+        text(k, card.x + inner, y, { size: fs - 0.5, weight: 500, color: t.muted });
+        text(v, card.x + inner + keyW, y, { size: fitSize(v, fs, 700, card.w - 2 * inner - keyW), weight: 700 });
+        y += step;
       }
-      y += 4;
-      text(tx('Vollständige Verbrennung', 'Complete combustion'), pad, y, { size: fs - 1, weight: 500, color: t.muted });
-      y += lh;
-      const eq = equationText(n);
-      text(eq, pad, y, { size: fitSize(eq, fs + 1, 700, cardW), weight: 700 });
+      text(tx('Vollständige Verbrennung', 'Complete combustion'), card.x + inner, y, { size: fs - 0.5, weight: 500, color: t.muted });
+      y += step;
+      text(eq, card.x + inner, y, { size: fitSize(eq, fs + 1, 700, card.w - 2 * inner), weight: 700 });
+
       // Diagramm
-      const chart = narrow ? { x: pad, y: y + 16, w: W - 2 * pad, h: H - y - 16 - pad } : { x: pad + cardW + 30, y: top, w: W - pad - (pad + cardW + 30), h: H - top - pad };
-      drawBpChart(chart, n);
+      const chart = narrow ? { x: pad, y: card.y + card.h + gap, w: W - 2 * pad, h: H - pad - (card.y + card.h + gap) } : { x: card.x + card.w + gap, y: below, w: W - pad - (card.x + card.w + gap), h: full };
+      drawCard(g, chart, t);
+      drawBpChart({ x: chart.x + inner, y: chart.y + 10, w: chart.w - 2 * inner, h: chart.h - 16 }, n);
     }
 
     function drawBpChart(r: { x: number; y: number; w: number; h: number }, n: number): void {
       const g = surface.g;
       const t = th();
       const small = r.w < 360;
-      const fs = small ? 11 : 12;
+      const fs = 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const ax = r.x + (small ? 34 : 42);
       // Hinweis „über der Linie …“ rechts neben dem Titel; passt beides nicht nebeneinander, steht er in einer zweiten Zeile
       const noteText = tx('über der Linie: bei 20 °C flüssig', 'above the line: liquid at 20 °C');
-      const noteFs = Math.max(11, fs - 0.5);
+      const noteFs = fs;
       g.save();
       g.font = `700 ${fs + 1}px ${t.font}`;
       const titleW = g.measureText(tx('Siedetemperatur in °C', 'Boiling point in °C')).width;
@@ -492,8 +513,11 @@ export default defineSimulation({
         g.font = `${sel ? 800 : 500} ${fs}px ${t.font}`;
         g.fillText(`C${subs(s.n)}`, x + w / 2, bottom + 4);
         if (sel) {
-          g.textBaseline = s.bp < 0 ? 'top' : 'bottom';
-          g.fillText(fmt(s.bp, 0), x + w / 2, s.bp < 0 ? y1 + 3 : y1 - 3);
+          // reicht die Säule fast bis zur Beschriftung, steht die Zahl rechts daneben
+          const low = s.bp < 0 && y1 + 3 + fs > bottom;
+          g.textAlign = low ? 'left' : 'center';
+          g.textBaseline = low ? 'bottom' : s.bp < 0 ? 'top' : 'bottom';
+          g.fillText(fmt(s.bp, 0), low ? x + w + 4 : x + w / 2, low ? y1 + 1 : s.bp < 0 ? y1 + 3 : y1 - 3);
         }
       });
       // Raumtemperatur
@@ -525,27 +549,36 @@ export default defineSimulation({
     function drawIsomers(W: number, H: number): void {
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 14 : 22;
+      const pad = narrow ? 8 : 12;
       const c = Math.round(p.c);
       const idx = isoIndex();
       const iso = ISOMERS[c]![idx - 1]!;
       const adj = parseSkeleton(iso.code);
       const nm = nameSkeleton(adj);
-      const leftW = narrow ? W - 2 * pad : W * 0.56;
-      const molH = narrow ? H * 0.3 : H * 0.56;
-      text(`${formulaPlain(c)} · ${tx('Isomer', 'isomer')} ${idx} ${tx('von', 'of')} ${isomerCount(c)}`, pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      drawStyled(adj, nm.chain, p.ist as Sty, { x: pad, y: pad + 22, w: leftW, h: molH - 22 }, { highlight: true, numbers: true });
-      // Schritte
+      const gap = narrow ? 8 : 12;
       const g = surface.g;
-      let y = pad + molH + (narrow ? 22 : 30);
-      const fs = narrow ? 12.5 : 14;
+      const sty = p.ist as Sty;
+      const leftW = narrow ? W - 2 * pad : W * 0.62 - pad;
+      // Bühne: Formel mit Nummern, daneben (am Handy darunter) das drehbare Modell
+      const hero = { x: pad, y: pad, w: leftW, h: narrow ? H * 0.41 : H * 0.6 };
+      drawModelStage(g, hero, t, t.series[0]!);
       const name = nm.name[lang()];
-      text(name, pad, y, { size: fitSize(name, narrow ? 20 : 24, 800, leftW), weight: 800, color: t.series[0] });
-      y += narrow ? 22 : 28;
-      g.font = `500 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
+      const nameSize = narrow ? 20 : 26;
+      text(name, hero.x + 16, hero.y + nameSize + 6, { size: fitSize(name, nameSize, 800, hero.w - 32), weight: 800, color: t.series[0] });
+      text(`${formulaPlain(c)} · ${tx('Isomer', 'isomer')} ${idx} ${tx('von', 'of')} ${isomerCount(c)}`, hero.x + 16, hero.y + nameSize + (narrow ? 23 : 28), { size: narrow ? 13 : 14, weight: 600, color: t.muted });
+      const y0 = hero.y + nameSize + (narrow ? 28 : 34);
+      const free = { x: hero.x + 10, y: y0, w: hero.w - 20, h: hero.y + hero.h - y0 - 20 };
+      if (is3D(sty)) drawModel(adj, nm.chain, style3D(sty), free, true);
+      else {
+        const cut = 0.52;
+        drawStyled(adj, nm.chain, sty, { x: free.x, y: free.y, w: free.w * cut - 6, h: free.h }, { highlight: true, numbers: true });
+        drawModel(adj, nm.chain, 'ballstick', { x: free.x + free.w * cut + 6, y: free.y, w: free.w * (1 - cut) - 6, h: free.h }, false);
+      }
+      turnHint(hero.x + hero.w - 14, hero.y + hero.h - 10, 'right');
+      // Schritte
+      const fs = narrow ? 12.5 : 14;
+      const inner = narrow ? 12 : 18;
+      const card = { x: pad, y: hero.y + hero.h + gap, w: leftW, h: 0 };
       const parent = alkaneName(nm.chain.length)[lang()];
       const steps: string[] = [
         tx(`1. Längste Kette: ${nm.chain.length} C-Atome → ${parent}`, `1. Longest chain: ${nm.chain.length} C atoms → ${parent}`),
@@ -564,55 +597,43 @@ export default defineSimulation({
             : tx('3. Nummer und Rest vor den Namen der Hauptkette setzen', '3. Put the number and substituent in front of the main chain name'),
         );
       } else steps.push(tx('2. Keine Verzweigung: unverzweigtes Alkan', '2. No branching: unbranched alkane'));
-      for (const s of steps) y = wrapText(s, pad, y, leftW, fs * 1.4, narrow ? H - pad - 140 : H - 6) + 2;
+      g.font = `500 ${fs}px ${t.font}`;
+      const stepLines = steps.map((v) => wrapLines(v, card.w - 2 * inner, (x) => g.measureText(x).width));
+      const lh = fs * 1.42;
+      const need = stepLines.reduce((sum, l) => sum + l.length * lh + 5, 0) + (narrow ? 14 : 20);
+      card.h = narrow ? need : H - pad - card.y;
+      drawCard(g, card, t, t.series[0]!);
+      g.font = `500 ${fs}px ${t.font}`;
+      g.fillStyle = t.text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      let y = card.y + (card.h - need) / 2 + (narrow ? 9 : 12) + lh / 2;
+      for (const l of stepLines) {
+        for (const line of l) {
+          g.fillText(line, card.x + inner, y);
+          y += lh;
+        }
+        y += 5;
+      }
       // Siedetemperaturen aller Isomere
-      const chart = narrow ? { x: pad, y: y + 10, w: W - 2 * pad, h: H - y - 10 - pad } : { x: pad + leftW + 24, y: pad, w: W - pad - (pad + leftW + 24), h: H - 2 * pad };
-      drawIsoChart(chart, c, idx);
+      const chart = narrow ? { x: pad, y: card.y + card.h + gap, w: W - 2 * pad, h: H - pad - (card.y + card.h + gap) } : { x: pad + leftW + gap, y: pad, w: W - 2 * pad - leftW - gap, h: H - 2 * pad };
+      drawCard(g, chart, t);
+      drawIsoChart({ x: chart.x + inner, y: chart.y + 12, w: chart.w - 2 * inner, h: chart.h - 22 }, c, idx);
     }
 
     function drawIsoChart(r: { x: number; y: number; w: number; h: number }, c: number, idx: number): void {
-      const g = surface.g;
-      const t = th();
-      const list = ISOMERS[c]!;
-      const fs = r.w < 300 ? 11 : 12;
-      text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
-      const names = list.map((i) => nameSkeleton(parseSkeleton(i.code)).name[lang()]);
-      g.save();
-      g.font = `600 ${fs}px ${t.font}`;
-      const nameW = Math.min(Math.max(...names.map((s) => g.measureText(s).width)) + 8, r.w * 0.52);
-      const top = r.y + fs * 2.2;
-      const rowH = Math.min(30, (r.h - fs * 2.4) / list.length);
-      const bx = r.x + nameW;
-      const vMin = Math.min(0, ...list.map((i) => i.bp)) - 5;
-      const vMax = Math.max(...list.map((i) => i.bp)) + 5;
-      const bw = r.w - nameW - 40;
-      const X = (v: number) => bx + ((v - vMin) / (vMax - vMin)) * bw;
-      list.forEach((iso, k) => {
-        const y = top + k * rowH;
-        const sel = k === idx - 1;
-        g.font = `${sel ? 800 : 500} ${fitSize(names[k]!, fs, sel ? 800 : 500, nameW - 6)}px ${t.font}`;
-        g.fillStyle = sel ? t.text : t.muted;
-        g.textAlign = 'right';
-        g.textBaseline = 'middle';
-        g.fillText(names[k]!, bx - 6, y + rowH / 2);
-        g.fillStyle = sel ? t.series[0]! : withAlpha(t.series[0]!, 0.3);
-        const x0 = X(Math.max(vMin, 0));
-        const x1 = X(iso.bp);
-        g.fillRect(Math.min(x0, x1), y + rowH * 0.18, Math.max(2, Math.abs(x1 - x0)), rowH * 0.64);
-        g.font = `${sel ? 800 : 500} ${fs}px ${t.font}`;
-        g.fillStyle = sel ? t.text : t.muted;
-        g.textAlign = 'left';
-        g.fillText(fmt(iso.bp, 1), Math.max(x0, x1) + 4, y + rowH / 2);
+      drawValueRows(surface.g, r, {
+        theme: th(),
+        title: tx('Siedetemperatur in °C', 'Boiling point in °C'),
+        rows: ISOMERS[c]!.map((iso) => {
+          const adj = parseSkeleton(iso.code);
+          const nm = nameSkeleton(adj);
+          return { name: nm.name[lang()], value: iso.bp, picture: (box) => drawStyled(adj, nm.chain, 'skelett', box, {}, 24) };
+        }),
+        selected: idx - 1,
+        format: (v) => fmt(v, 1),
+        note: tx('Je stärker verzweigt, desto kugeliger das Molekül und desto niedriger die Siedetemperatur.', 'The more branched, the more spherical the molecule and the lower the boiling point.'),
       });
-      const yEnd = top + list.length * rowH + fs + 6;
-      if (yEnd + fs * 2.6 < r.y + r.h) {
-        g.font = `500 ${fs}px ${t.font}`;
-        g.fillStyle = t.muted;
-        g.textAlign = 'left';
-        g.textBaseline = 'alphabetic';
-        wrapText(tx('Je stärker verzweigt, desto kugeliger das Molekül und desto niedriger die Siedetemperatur.', 'The more branched, the more spherical the molecule and the lower the boiling point.'), r.x, yEnd, r.w, fs * 1.35);
-      }
-      g.restore();
     }
 
     /* -------------------------------------------------------------- */
@@ -620,82 +641,25 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const showW = task.show && !narrow ? W * 0.36 : 0;
-      const maxW = Math.min(W - 2 * pad - showW, 760);
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.show) {
-        const adj = parseSkeleton(task.show);
-        const chain = nameSkeleton(adj).chain;
-        if (narrow) {
-          drawCondensed(adj, layout(adj, chain, false), { x: pad, y, w: W - 2 * pad, h: 120 }, {});
-          y += 128;
-        } else drawCondensed(adj, layout(adj, chain, false), { x: W - pad - showW, y: pad + 20, w: showW, h: Math.min(220, H * 0.5) }, {});
-        g.textAlign = 'left';
-        g.textBaseline = 'top';
-      }
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = p.qa.trim();
-      y =
-        wrapText(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}${task.unit ? ` ${task.unit}` : ''}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'),
-          pad,
-          y,
-          maxW,
-          (narrow ? 13 : 15) * 1.35,
-        ) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[3]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[3]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          wrapText(task.solution[lang()], pad, y, maxW, (narrow ? 13 : 14) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[3]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        unit: task.unit,
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+        figure: task.show
+          ? (r) => {
+              const adj = parseSkeleton(task.show!);
+              drawCondensed(adj, layout(adj, nameSkeleton(adj).chain, false), r, {});
+            }
+          : null,
+      });
     }
 
     function runCheck(): void {
@@ -775,6 +739,8 @@ export default defineSimulation({
         const H = surface.height;
         colors = readAtomColors(surface.canvas);
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
+        view.area = null;
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'isomere') return drawIsomers(W, H);

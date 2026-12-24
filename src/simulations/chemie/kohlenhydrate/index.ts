@@ -1,4 +1,4 @@
-import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
 import { atomColor, atomColorsFor, drawSphere, drawTestTube, liquidColor, substanceColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   betaShare,
@@ -168,6 +168,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
@@ -959,88 +960,29 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const showW = task.show && !narrow ? W * 0.34 : 0;
-      const maxW = Math.min(W - 2 * pad - showW, 760);
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.show) {
-        const s = sugarById(task.show.sugar);
-        const chain = task.show.form === 'chain';
-        if (narrow) {
-          if (chain) {
-            drawFischer(s, W / 2, y + 12, 24, 12);
-            y += 12 + (fischerRows(s).length - 1) * 24 + 22;
-          } else {
-            drawRing(haworth(s, task.show.form as Anomer), W / 2, y + 62, 56, { fs: 12, markAnomer: true });
-            y += 130;
-          }
-        } else if (chain) drawFischer(s, W - pad - showW / 2, pad + 40, Math.min(42, (H - 120) / 6), 15);
-        else drawRing(haworth(s, task.show.form as Anomer), W - pad - showW / 2, pad + 40 + Math.min(110, H * 0.25), Math.min(115, showW * 0.36), { fs: 16, markAnomer: true });
-        g.textAlign = 'left';
-        g.textBaseline = 'top';
-      }
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = p.qa.trim();
-      y =
-        wrapText(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'),
-          pad,
-          y,
-          maxW,
-          (narrow ? 13 : 15) * 1.35,
-        ) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[3]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[3]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          wrapText(task.solution[lang()], pad, y, maxW, (narrow ? 13 : 14) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[3]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+        figure: task.show
+          ? (r) => {
+              const s = sugarById(task.show!.sugar);
+              const cx = r.x + r.w / 2;
+              if (task.show!.form === 'chain') {
+                const n = fischerRows(s).length - 1;
+                const row = Math.min(42, (r.h - 24) / n);
+                drawFischer(s, cx, r.y + (r.h - row * n) / 2, row, row < 30 ? 12 : 15);
+              } else drawRing(haworth(s, task.show!.form as Anomer), cx, r.y + r.h / 2, Math.min(115, r.w * 0.36, r.h * 0.44), { fs: r.h < 160 ? 12 : 16, markAnomer: true });
+            }
+          : null,
+      });
     }
 
     function runCheck(): void {
@@ -1122,6 +1064,7 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'mut') return drawMut(W, H);
