@@ -125,6 +125,7 @@ const K7: CurriculumUnit[] = [
     code: 'W3',
     title: L('Vom Fliegen (Wahlbereich)', 'Flight (optional)'),
     summary: L('Geschichte des Fliegens und dynamischer Auftrieb am Tragflügel.', 'History of flight and dynamic lift on a wing.'),
+    simulations: ['stroemung'],
   },
 ];
 
@@ -179,6 +180,7 @@ const K8: CurriculumUnit[] = [
     code: 'W3',
     title: L('Elektrisches Messen nichtelektrischer Größen (Wahlbereich)', 'Electrical measurement of non-electrical quantities (optional)'),
     summary: L('Sensoren wandeln Größen wie Temperatur oder Licht in Spannungen um.', 'Sensors convert quantities such as temperature or light into voltages.'),
+    simulations: ['sensoren'],
   },
 ];
 

@@ -126,7 +126,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
       'Physikalische Grundprinzipien alltäglicher Technik: wie Sensoren und Signalwandler mit bekannten Wechselwirkungen Messgrößen in elektrische Signale umwandeln, etwa Mikrofon, CCD oder NTC.',
       'Basic physics of everyday technology: how sensors and transducers use known interactions to turn quantities into electrical signals, for example microphone, CCD or thermistor.',
     ),
-    simulations: ['diode-transistor'],
+    simulations: ['diode-transistor', 'sensoren'],
   },
   {
     code: '12',
@@ -497,6 +497,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.22',
         title: L('Strömungsphysik', 'Fluid dynamics'),
         summary: L('Strömungsarten, Kontinuitätsgleichung, Bernoulli-Gleichung und dynamischer Auftrieb.', 'Types of flow, the continuity equation, Bernoulli’s equation and dynamic lift.'),
+        simulations: ['stroemung'],
       },
       {
         code: 'GF-W.23',
@@ -745,6 +746,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.20',
         title: L('Strömungsphysik', 'Fluid dynamics'),
         summary: L('Strömungsarten, Kontinuitätsgleichung, Bernoulli-Gleichung und dynamischer Auftrieb.', 'Types of flow, the continuity equation, Bernoulli’s equation and dynamic lift.'),
+        simulations: ['stroemung'],
       },
       {
         code: 'LF-W.21',

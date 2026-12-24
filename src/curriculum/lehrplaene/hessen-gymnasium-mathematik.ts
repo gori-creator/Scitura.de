@@ -2578,6 +2578,7 @@ export const hessenGymnasiumMathematik: StateCurriculum = {
                 'Konvergenz und Divergenz begründen und Grenzwerte mit Grenzwertsätzen bestimmen.',
                 'Justifying convergence and divergence and finding limits with limit laws.',
               ),
+              simulations: ['folgen-reihen'],
             },
             {
               code: 'E.7.2',
@@ -2586,6 +2587,7 @@ export const hessenGymnasiumMathematik: StateCurriculum = {
                 'Arithmetische und geometrische Reihen und ihre Grenzwerte untersuchen.',
                 'Investigating arithmetic and geometric series and their limits.',
               ),
+              simulations: ['folgen-reihen'],
             },
           ],
         },
@@ -3475,6 +3477,7 @@ export const hessenGymnasiumMathematik: StateCurriculum = {
               code: 'Q3.5.3',
               title: L('Poisson-Verteilung', 'Poisson distribution'),
               summary: L('Seltene Ereignisse mit der Poisson-Verteilung berechnen.', 'Calculating rare events with the Poisson distribution.'),
+              simulations: ['verteilungen'],
             },
             {
               code: 'Q3.5.4',
@@ -3495,11 +3498,13 @@ export const hessenGymnasiumMathematik: StateCurriculum = {
                 'Poisson distribution as approximation of the binomial distribution with constant expected value (advanced course only)',
               ),
               summary: L('Grenzübergang für n → ∞ beweisen.', 'Proving the limit as n → ∞.'),
+              simulations: ['verteilungen'],
             },
             {
               code: 'Q3.5.6',
               title: L('Weitere stetige Verteilungen (nur LK)', 'Further continuous distributions (advanced course only)'),
               summary: L('Z. B. die Exponentialverteilung.', 'E.g. the exponential distribution.'),
+              simulations: ['verteilungen'],
             },
           ],
         },
