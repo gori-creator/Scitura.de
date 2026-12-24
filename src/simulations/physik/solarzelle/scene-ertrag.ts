@@ -1,6 +1,6 @@
 /** Ansicht „Ertrag“: Balkonkraftwerk und Dachanlage, Tagesgang, Jahr und Bilanz. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { altColor, axes, badColor, card, chips, dot, label, mainColor, okColor, polyline, say, table, title, warnColor, type Axes, type Message, type Tv, type View } from './common';
+import { altColor, axes, badColor, card, chips, dot, label, mainColor, okColor, say, table, title, warnColor, type Axes, type Message, type Tv, type View } from './common';
 import { curve, legend } from './draw';
 import { page, tail, type Shot } from './layout';
 import { dayFlow, roundedBalance, saving, specificYield, yearEnergy, type Balance, type Plant, type YearEnergy } from './model';
@@ -122,10 +122,13 @@ export function drawYieldChart(v: View, r: Rect, s: YieldState): void {
     legend(v, r, [{ text: say(v, 'Süd', 'south'), color: mainColor(v) }, { text: say(v, 'West', 'west'), color: altColor(v), dash: true }, { text: say(v, 'Nord', 'north'), color: badColor(v), dash: true }]);
     return;
   }
-  // Tagesgang an einem klaren Tag (erster Tagestyp des Modells)
+  // Tagesgang an einem klaren Tag (erster Tagestyp des Modells); mit Speicher darunter der Ladestand
   const flow = dayFlow(s.plant, s.month - 1, 1.7);
+  const store = s.plant.battery > 0;
+  const soc: Rect = { x: r.x, y: r.y + r.h - 96, w: r.w, h: 96 };
+  const main: Rect = store ? { ...r, h: r.h - 100 } : r;
   const max = niceMax(Math.max(...flow.production, ...flow.load));
-  const ax = axes(v, r, { xMin: 0, xMax: 24, yMax: max, xLabel: say(v, `Uhrzeit, klarer Tag im ${MONTH_NAMES.de[s.month - 1]}`, `hour, clear day in ${MONTH_NAMES.en[s.month - 1]}`), yLabel: say(v, 'Leistung in kW', 'power in kW'), xTicks: [0, 6, 12, 18, 24] });
+  const ax = axes(v, main, { xMin: 0, xMax: 24, yMax: max, xLabel: say(v, `Uhrzeit, klarer Tag im ${MONTH_NAMES.de[s.month - 1]}`, `hour, clear day in ${MONTH_NAMES.en[s.month - 1]}`), yLabel: say(v, 'Leistung in kW', 'power in kW'), xTicks: [0, 6, 12, 18, 24] });
   if (s.hidden) return veil(ax);
   const stair = (a: readonly number[]): [number, number][] => a.flatMap((val, h) => [[h, val], [h + 1, val]] as [number, number][]);
   const g = v.g;
@@ -138,11 +141,11 @@ export function drawYieldChart(v: View, r: Rect, s: YieldState): void {
   g.restore();
   curve(v, ax, stair(flow.production), warnColor(v), 2.4);
   curve(v, ax, stair(flow.load), mainColor(v), 2);
-  const full = Math.max(...flow.soc, 0);
-  if (s.plant.battery > 0 && full > 0.01) {
-    polyline(v, flow.soc.map((c, h) => [ax.x(h + 1), ax.y((c / s.plant.battery) * max)] as [number, number]), altColor(v), 1.8, [5, 3]);
+  legend(v, main, [{ text: say(v, 'erzeugt', 'generated'), color: warnColor(v) }, { text: say(v, 'Verbrauch', 'load'), color: mainColor(v) }]);
+  if (store) {
+    const bx = axes(v, { x: soc.x, y: soc.y - 2, w: soc.w, h: soc.h + 14 }, { xMin: 0, xMax: 24, yMax: s.plant.battery, xLabel: '', yLabel: say(v, 'Ladestand des Speichers in kWh', 'battery charge in kWh'), xTicks: [0, 6, 12, 18, 24] });
+    curve(v, bx, flow.soc.map((c, h) => [h + 1, c] as [number, number]), altColor(v), 2.2);
   }
-  legend(v, r, [{ text: say(v, 'erzeugt', 'generated'), color: warnColor(v) }, { text: say(v, 'Verbrauch', 'load'), color: mainColor(v) }, ...(s.plant.battery > 0 ? [{ text: say(v, 'Speicher', 'battery'), color: altColor(v), dash: true }] : [])]);
 }
 
 export function drawYieldView(v: View, r: Rect, s: YieldState): void {
@@ -165,7 +168,7 @@ export function drawYieldView(v: View, r: Rect, s: YieldState): void {
     tail(v, p, y + h + 8, yieldMessage(v, s), yieldShots(v));
   } else {
     const avail = p.limit - y;
-    const ch = Math.max(150, Math.min(280, avail - 10 * 18 - 8 - 60));
+    const ch = Math.max(150, Math.min(280, avail - 10 * 18 - 8 - 80));
     drawYieldChart(v, { x: p.left.x, y, w: p.left.w, h: ch }, s);
     let yy = y + ch + 8;
     yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.7, 1], rowH: 18 }) + 8;

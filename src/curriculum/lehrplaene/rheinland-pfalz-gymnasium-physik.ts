@@ -117,7 +117,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
       'Maschinen im Basiskonzept Energie: Energieerhaltung, Energieflussdiagramme, ΔE = P · Δt = F · Δs, Wirkungsgrad und einfache Maschinen wie lose Rolle und Flaschenzug.',
       'Machines and energy: conservation of energy, energy flow diagrams, ΔE = P · Δt = F · Δs, efficiency and simple machines such as pulleys and block and tackle.',
     ),
-    simulations: ['energieerhaltung', 'hebelgesetz', 'schiefe-ebene', 'energieversorgung'],
+    simulations: ['energieerhaltung', 'hebelgesetz', 'schiefe-ebene', 'energieversorgung', 'solarzelle'],
   },
   {
     code: '11',

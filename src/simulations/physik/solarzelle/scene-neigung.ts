@@ -114,7 +114,7 @@ export function drawSky(v: View, r: Rect, s: TiltState): void {
   // Kompass
   const cx = r.x + half + (r.w - half) / 2;
   const cy = r.y + r.h / 2 + 4;
-  const C = Math.min((r.w - half) / 2 - 26, r.h / 2 - 30);
+  const C = Math.min((r.w - half) / 2 - 28, r.h / 2 - 34);
   if (C > 14) {
     g.save();
     g.strokeStyle = withAlpha(v.th.text, 0.45);
@@ -124,8 +124,8 @@ export function drawSky(v: View, r: Rect, s: TiltState): void {
     g.restore();
     const at = (az: number, rad: number): [number, number] => [cx - Math.sin((az * Math.PI) / 180) * rad, cy + Math.cos((az * Math.PI) / 180) * rad];
     // Blick von oben: Süden unten, Westen links, Osten rechts
-    label(v, 'S', cx, cy + C + 11, { align: 'center' });
-    label(v, 'N', cx, cy - C - 11, { align: 'center' });
+    label(v, 'S', cx, cy + C + 16, { align: 'center' });
+    label(v, 'N', cx, cy - C - 14, { align: 'center' });
     label(v, say(v, 'O', 'E'), cx + C + 8, cy, { align: 'left' });
     label(v, 'W', cx - C - 8, cy, { align: 'right' });
     const [ax, ay] = at(s.azimuth, C * 0.9);
@@ -176,13 +176,13 @@ export function drawTiltView(v: View, r: Rect, s: TiltState): void {
     tail(v, p, y + h + 8, tiltMessage(v, s), tiltShots(v));
   } else {
     const avail = p.limit - y;
-    const sh = Math.min(150, avail * 0.25);
+    const sh = Math.max(112, Math.min(150, avail * 0.2));
     drawSky(v, { x: p.left.x, y, w: p.left.w, h: sh }, s);
     let yy = y + sh + 8;
-    const ch = Math.max(140, Math.min(230, avail - sh - 8 - 9 * 18 - 8 - 60));
+    const ch = Math.max(96, Math.min(230, avail - sh - 8 - 9 * 17 - 8 - 90));
     drawDayChart(v, { x: p.left.x, y: yy, w: p.left.w, h: ch }, s);
     yy += ch + 8;
-    yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.3, 1], rowH: 18, mark: 5 }) + 8;
+    yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.3, 1], rowH: 17, mark: 5 }) + 8;
     tail(v, p, yy, tiltMessage(v, s), tiltShots(v));
   }
 }

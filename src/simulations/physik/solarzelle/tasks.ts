@@ -71,8 +71,9 @@ function conceptBody(list: readonly Concept[], rand: Rand, round: number, photos
 /* ---------------- Grundniveau ---------------- */
 
 function powerTask(rand: Rand, round: number): Body {
-  const U = pick([3.2, 3.4, 3.6, 17.5, 30, 34, 36] as const, rand);
-  const I = round2(pick([0.5, 0.75, 1.5, 4, 9, 11] as const, rand) + (round % 2) * 0.2);
+  // Spannung und Stromstärke passen jeweils zu einem Modultyp.
+  const [U, base] = pick([[3.4, 0.75], [3.6, 0.6], [17.5, 4], [30, 8], [34, 9], [36, 11]] as const, rand);
+  const I = round2(base - (round % 2) * 0.1);
   const P = U * I;
   return {
     question: both((l) =>
@@ -83,7 +84,7 @@ function powerTask(rand: Rand, round: number): Body {
     answer: round2(P),
     unit: 'W',
     solution: both((l) => `P = U · I = ${fx(U, 1, l)} V · ${fx(I, 2, l)} A ${l === 'de' ? '≈' : '≈'} ${fx(P, 2, l)} W.`),
-    photos: [photo('schulmodul', 'Modul mit Leitungen', 'module with leads'), photo('netzgeraet', 'Messgerät', 'meter'), photo('schieber', 'Last', 'load')],
+    photos: [photo('schulmodul', 'Modul mit Leitungen', 'module with leads'), photo('netzgeraet', 'Laborgerät', 'lab instrument'), photo('schieber', 'Last', 'load')],
     sketch: 'iu',
   };
 }
@@ -141,8 +142,7 @@ function energyTask(rand: Rand, round: number): Body {
 function circuitTask(rand: Rand, round: number): Body {
   const series = round % 2 === 0;
   const n = pick([2, 3, 4, 5] as const, rand);
-  const U = pick([4, 18, 37, 41] as const, rand);
-  const I = pick([0.8, 2.5, 9, 12] as const, rand);
+  const [U, I] = pick([[4, 0.8], [18, 5], [37, 11], [41, 12]] as const, rand);
   const answer = series ? n * U : n * I;
   return {
     question: both((l) =>
@@ -223,8 +223,7 @@ function fillTask(rand: Rand, round: number): Body {
       sketch: 'iu',
     };
   }
-  const Uoc = pick([4.0, 4.1, 40, 41] as const, rand);
-  const Isc = pick([0.8, 8, 10, 12] as const, rand);
+  const [Uoc, Isc] = pick([[4.0, 0.8], [4.1, 0.8], [40, 10], [41, 12]] as const, rand);
   const Um = round2(Uoc * pick([0.82, 0.85, 0.88] as const, rand));
   const Im = round2(Isc * pick([0.9, 0.93, 0.95] as const, rand));
   const ff = (Um * Im) / (Uoc * Isc);
@@ -236,7 +235,7 @@ function fillTask(rand: Rand, round: number): Body {
     ),
     answer: round2(ff),
     solution: both((l) => `FF = (U · I) / (${l === 'de' ? 'U_L · I_K' : 'U_oc · I_sc'}) = (${fx(Um, 2, l)} V · ${fx(Im, 2, l)} A) / (${fx(Uoc, 1, l)} V · ${fx(Isc, 1, l)} A) ≈ ${fx(ff, 2, l)}.`),
-    photos: [photo('zelle', 'Zelle', 'cell'), photo('wafer', 'Siliciumscheibe', 'silicon wafer'), photo('netzgeraet', 'Messgerät', 'meter')],
+    photos: [photo('zelle', 'Zelle', 'cell'), photo('wafer', 'Siliciumscheibe', 'silicon wafer'), photo('netzgeraet', 'Laborgerät', 'lab instrument')],
     sketch: 'iu',
   };
 }
@@ -280,8 +279,8 @@ function cosineTask(rand: Rand, round: number): Body {
 }
 
 function resistanceTask(rand: Rand, round: number): Body {
-  const U = pick([3.4, 3.6, 17, 34, 36] as const, rand);
-  const I = round2(pick([0.75, 1.2, 4.5, 9.6, 11.5] as const, rand) + (round % 2) * 0.1);
+  const [U, base] = pick([[3.4, 0.75], [3.6, 0.72], [17, 4.5], [34, 9.6], [36, 11.5]] as const, rand);
+  const I = round2(base - (round % 2) * 0.1);
   const R = U / I;
   return {
     question: both((l) =>

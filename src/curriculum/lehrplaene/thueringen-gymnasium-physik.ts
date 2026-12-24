@@ -279,7 +279,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Leitungsvorgänge in Halbleitern, Diode und Solarzelle als Bauteile.',
                 'Conduction in semiconductors, diodes and solar cells as components.',
               ),
-              simulations: ['diode-transistor'],
+              simulations: ['diode-transistor', 'solarzelle'],
             },
             {
               code: '2.2.1.3',

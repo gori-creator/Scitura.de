@@ -142,10 +142,10 @@ export function drawShadeView(v: View, r: Rect, s: ShadeState): void {
     tail(v, p, y + h + 8, msg, shadeShots(v));
   } else {
     const avail = p.limit - y;
-    const sh = Math.min(170, avail * 0.3);
+    const sh = Math.min(170, avail * 0.24);
     drawString(v, { x: p.left.x, y, w: p.left.w, h: sh }, s, res);
     let yy = y + sh + 8;
-    const ch = Math.max(140, Math.min(240, avail - sh - 8 - 8 * 19 - 8 - 60));
+    const ch = Math.max(120, Math.min(240, avail - sh - 8 - 8 * 19 - 8 - 72));
     drawShadeChart(v, { x: p.left.x, y: yy, w: p.left.w, h: ch }, s, res);
     yy += ch + 8;
     yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.3, 1], rowH: 19, mark: 1 }) + 8;

@@ -160,7 +160,7 @@ export function drawCircuitView(v: View, r: Rect, s: CircuitState): void {
     const sh = Math.min(120, avail * 0.2);
     drawArray(v, { x: p.left.x, y, w: p.left.w, h: sh }, s);
     let yy = y + sh + 8;
-    const ch = Math.max(150, Math.min(250, avail - sh - 8 - 6 * 19 - 8 - 70));
+    const ch = Math.max(128, Math.min(250, avail - sh - 8 - 6 * 19 - 8 - 90));
     drawCircuitChart(v, { x: p.left.x, y: yy, w: p.left.w, h: ch }, s);
     yy += ch + 8;
     yy += table(v, p.left.x, yy, p.left.w, head, rows, { ...opt, rowH: 19 }) + 8;

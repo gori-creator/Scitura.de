@@ -165,7 +165,7 @@ export function drawPowerView(v: View, r: Rect, s: PowerState): void {
     tail(v, p, y + h + 8, powerMessage(v, s), powerShots(v));
   } else {
     const avail = p.limit - y;
-    const ch = Math.max(160, Math.min(300, avail - 9 * 19 - 8 - 60));
+    const ch = Math.max(128, Math.min(300, avail - 9 * 19 - 8 - 90));
     drawPowerChart(v, { x: p.left.x, y, w: p.left.w, h: ch }, s);
     let yy = y + ch + 8;
     yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.6, 1], rowH: 19, mark: 4 }) + 8;

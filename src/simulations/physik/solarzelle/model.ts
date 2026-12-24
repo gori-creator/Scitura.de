@@ -210,12 +210,19 @@ export function stringCurve(s: StringSetup, steps = 600): Point[] {
       if (i > 0 && i < isc) set.add(i);
     }
   }
-  return [...set]
+  const points = [...set]
     .sort((a, b) => a - b)
     .map((I) => {
       const U = Math.max(0, stringVoltage(I, s));
       return { U, I, P: U * I };
     });
+  // Ohne Bypass fällt die Spannung erst praktisch beim Kurzschlussstrom ab: bis U = 0 fortsetzen.
+  const last = points[points.length - 1]!;
+  for (let k = 1; k <= 20 && last.U > 0; k++) {
+    const U = last.U * (1 - k / 20);
+    points.push({ U, I: isc, P: U * isc });
+  }
+  return points;
 }
 
 /** Höchster Punkt und alle deutlichen örtlichen Maxima der Leistung (nach U geordnet). */

@@ -46,7 +46,7 @@ export function curveShots(v: Pick<View, 'lang'>): Shot[] {
   return [
     { key: 'schulmodul', caption: say(v, 'Schulmodul mit Messleitungen', 'school module with leads') },
     { key: 'schieber', caption: say(v, 'Schiebewiderstand als Last', 'rheostat as load') },
-    { key: 'netzgeraet', caption: say(v, 'Messgerät im Labor', 'lab instrument') },
+    { key: 'netzgeraet', caption: say(v, 'Netzgerät im Labor', 'lab power supply') },
     { key: 'zelle', caption: say(v, 'einzelne Zelle', 'single cell') },
     { key: 'gartenleuchte', caption: say(v, 'Zelle im Alltag', 'a cell in everyday use') },
   ];
@@ -85,7 +85,7 @@ export function drawCircuit(v: View, r: Rect, s: CurveState, phase: number): voi
   meter(v, vx, mid, 'V');
   dot(v, rx, mid - 26, 3, v.th.text);
   dot(v, rx, mid + 26, 3, v.th.text);
-  label(v, say(v, 'Zelle im Licht', 'cell in light'), left + 18, mid + 6, { color: v.th.muted });
+  if (r.w >= 340) label(v, say(v, 'Zelle im Licht', 'cell in light'), left + 18, mid + 6, { color: v.th.muted });
   label(v, s.load === 'r' ? 'R' : s.load === 'kurz' ? say(v, 'kurz', 'short') : say(v, 'offen', 'open'), rx - 30, mid, { align: 'right' });
   if (!s.hidden) {
     const w = shown(v, op, s.type === 'dach');
@@ -160,7 +160,7 @@ export function drawCurveView(v: View, r: Rect, s: CurveState, phase: number): v
     const sh = Math.min(130, avail * 0.22);
     drawCircuit(v, { x: p.left.x, y, w: p.left.w, h: sh }, s, phase);
     let yy = y + sh + 8;
-    const ch = Math.max(150, Math.min(260, avail - sh - 8 - 7 * 19 - 8 - 50));
+    const ch = Math.max(128, Math.min(260, avail - sh - 8 - 7 * 19 - 8 - 90));
     drawCurveChart(v, { x: p.left.x, y: yy, w: p.left.w, h: ch }, s);
     yy += ch + 8;
     yy += table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.5, 1], rowH: 19, mark: 3 }) + 8;
