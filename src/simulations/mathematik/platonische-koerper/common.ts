@@ -5,6 +5,7 @@
  */
 import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
 import { formula, hasMath, segments, type FormulaBox } from './math';
+import type { Stage3D } from './render';
 
 export type Lang = 'de' | 'en';
 export type Theme = SimContext<unknown>['theme'];
@@ -25,6 +26,10 @@ export interface View {
   /** Ergebnisse verdeckt (Aufgabenlink). */
   veiled: boolean;
   image: (key: string) => HTMLImageElement | null;
+  /** Drehbare 3D-Ansicht */
+  three: Stage3D;
+  /** Aktueller Drehwinkel der 3D-Ansicht in Grad */
+  turn: () => number;
   /** Unterkante der Überschrift (setzt `titleRow`). */
   top?: number;
 }
@@ -148,7 +153,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight = 400,
   const maths: string[] = [];
   const masked = s.replace(/\$[^$]*\$/g, (m) => `\u0001${maths.push(m) - 1}\u0001`);
   const restore = (t: string) => t.replace(/\u0001(\d+)\u0001/g, (_, i) => maths[Number(i)]!);
-  const glued = masked.replace(/ ([=≈·×]) /g, '\u00a0$1\u00a0').replace(/(\d) (s|m|h|km|kg|cm|€|%|Jahre|Jahr|years|year)(?=[\s.,;:!?)]|$)/g, '$1\u00a0$2');
+  const glued = masked.replace(/ ([=≈·×]) /g, '\u00a0$1\u00a0').replace(/(\d) (cm|cm²|cm³|°|%|Flächen|Kanten|Ecken|faces|edges|vertices)(?=[\s.,;:!?)]|$)/g, '$1\u00a0$2');
   const lines: string[] = [];
   for (const para of glued.split('\n')) {
     let line = '';
@@ -415,7 +420,3 @@ export function formulaHeight(v: View, w: number, lines: readonly string[], size
   return lineHeights(v, rows, k, 700).reduce((s, l) => s + l.h, 0) + 10;
 }
 
-export const fmtInt = (v: Pick<View, 'fmt'>, x: number): string => v.fmt.num(x, 0);
-
-/** Geld: immer zwei Nachkommastellen und das Eurozeichen. */
-export const euro = (v: Pick<View, 'fmt'>, x: number): string => `${v.fmt.fixed(x, 2)} €`;
