@@ -1456,6 +1456,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'verteilungen',
+            status: 'ready',
+            slug: L('poisson-hypergeometrische-exponentialverteilung', 'poisson-hypergeometric-exponential'),
+            title: L('Weitere Verteilungen: Poisson, hypergeometrisch, exponentiell', 'More distributions: Poisson, hypergeometric, exponential'),
+            summary: L(
+              'Anrufe pro Minute, Lotto, Warten auf die erste Sechs oder auf den nächsten Zerfall: Vier Verteilungen neben der Binomialverteilung – zählen, ziehen, warten und entscheiden, welche passt.',
+              'Calls per minute, a lottery, waiting for the first six or the next decay: four distributions beyond the binomial – count, draw, wait and decide which one fits.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L5', 'M-K3', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Poisson-Verteilung', 'seltene Ereignisse', 'Näherung', 'Binomialverteilung', 'hypergeometrische Verteilung', 'Ziehen ohne Zurücklegen', 'Lotto', 'Qualitätskontrolle', 'Exponentialverteilung', 'Wartezeit', 'Lebensdauer', 'geometrische Verteilung', 'erster Treffer', 'Halbwertszeit', 'Dichte', 'Verteilungsfunktion', 'Erwartungswert', 'stetige Zufallsgröße', 'Gedächtnislosigkeit'],
+              ['Poisson distribution', 'rare events', 'approximation', 'binomial distribution', 'hypergeometric distribution', 'drawing without replacement', 'lottery', 'quality control', 'exponential distribution', 'waiting time', 'lifetime', 'geometric distribution', 'first success', 'half-life', 'density', 'distribution function', 'expected value', 'continuous random variable', 'memorylessness'],
+            ),
+          },
+          {
             id: 'konfidenzintervall',
             status: 'ready',
             slug: L('prognose-konfidenzintervall', 'prediction-confidence-interval'),

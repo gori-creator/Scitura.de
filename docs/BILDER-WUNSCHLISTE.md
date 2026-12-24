@@ -1,5 +1,65 @@
 # Bilder-Wunschliste
 
+## Runde 152 · Mathematik: Bilder für `verteilungen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r152-<lauf>`.
+
+Diagramme, Urnenkugeln, Bäume und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/verteilungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `headset.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 2 | `ampel.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 3 | `rosinenkuchen.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 4 | `keimschale.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 5 | `bushaltestelle.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 6 | `wartezimmer.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 7 | `lostrommel.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 8 | `messschieber.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 9 | `abfuellanlage.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 10 | `festplatte.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 11 | `rauchmelder.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Üben, Zählen (Anrufe), Welche passt? | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Bügel mit zwei Muscheln und Mikrofonarm |
+| 2 | Zählen (Autos), Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Signalmast mit drei Lampen |
+| 3 | Zählen (Rosinen), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Kuchenstück mit Punkten |
+| 4 | Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Schale mit Keimlingen |
+| 5 | Wartezeit (Fläche) | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Wartehäuschen mit Bank |
+| 6 | Wartezeit (Fläche) | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: drei Stühle |
+| 7 | Urne | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Trommel mit farbigen Kugeln auf Gestell |
+| 8 | Urne (Aufgaben), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Messschieber |
+| 9 | Grenzfall, Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Flaschen auf einem Band |
+| 10 | Wartezeit (Gedächtnislosigkeit), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: offenes Laufwerk mit Scheibe |
+| 11 | Wartezeit (Gedächtnislosigkeit), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: runder Melder mit Schlitzen |
+
+### Prompts
+
+1. > A generic black call-centre headset with two ear cushions and a thin microphone boom, standing upright
+2. > A generic European traffic light with three round lamps on a short grey pole, all lamps softly lit, no signs attached
+3. > A slice of simple raisin pound cake with clearly visible raisins on the cut face
+4. > A shallow tray with moist soil and a row of small green seedlings, some spots still empty
+5. > A small modern bus shelter with a bench and a plain round stop pole, empty, no timetable text
+6. > A row of three plain waiting-room chairs side by side, empty
+7. > A small wire raffle drum with a hand crank on a wooden stand, filled with plain coloured balls without any numbers, as used at a school fete
+8. > A stainless steel vernier calliper lying diagonally, plain surface without any scale digits
+9. > A short section of a bottle filling line: four identical clear glass bottles on a steel conveyor under one filling nozzle, no labels
+10. > An opened 3.5 inch computer hard disk drive showing the shiny platter and actuator arm, no stickers
+11. > A white round ceiling smoke detector seen at an angle from below, one small red indicator, no printing
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilungen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| T | `verteilungen` | a clear glass jar filled with many pale blue balls and a few raspberry red balls, next to it an hourglass and a white die, above them a simple bar chart of six columns that first rise and then fall | offen |
+
 ## Runde 151 · Physik: Bilder für `stroemung` · offen (24.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r151-<lauf>`.
