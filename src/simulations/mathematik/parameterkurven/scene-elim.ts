@@ -80,12 +80,15 @@ export function elimMessage(v: View, s: ElimState): Message {
   return { tone: 'ok', text: v.say(de, en) };
 }
 
+/** Führende „0 +“ weglassen (Abwurf vom Boden). */
+const lead = (term: string, c: number) => (Math.abs(c) < 1e-9 ? term.replace(/^0\s*\+?\s*/, '') : term);
+
 /** Bahngleichung mit Zahlen; null bei senkrechtem Wurf. */
 export function wurfEquation(v: View, s: ElimState): string | null {
   const tr = trajectory(s.v0, s.al, s.h);
   if (!tr) return null;
   const b = Math.abs(tr.b) < 1e-9 ? '' : Math.abs(Math.abs(tr.b) - 1) < 5e-4 ? ` ${tr.b < 0 ? '−' : '+'} x` : plus(v, tr.b, 3, 'x');
-  return `$y ≈ ${nf(v, tr.c, 2)}${b}${plus(v, tr.a, 4, 'x^{2}')}$`;
+  return `$y ≈ ${lead(`${nf(v, tr.c, 2)}${b}`, tr.c)}${plus(v, tr.a, 4, 'x^{2}')}$`;
 }
 
 export function elimResult(v: View, s: ElimState): string {
@@ -200,7 +203,7 @@ function elimLines(v: View, s: ElimState): Line[] {
   if (s.el === 'wurf') {
     const [vx, vy] = comp(s);
     const x = `$x(t) ≈ ${nf(v, vx, 2)}·t$`;
-    const y = `$y(t) ≈ ${nf(v, s.h, 2)}${plus(v, vy, 2, '·t')} − ${nf(v, G / 2, 3)}·t^{2}$`;
+    const y = `$y(t) ≈ ${lead(`${nf(v, s.h, 2)}${plus(v, vy, 2, '·t')}`, s.h)} − ${nf(v, G / 2, 3)}·t^{2}$`;
     lines.push({ s: x, weight: 700, color: c }, { s: y, weight: 700, color: c });
     lines.push({ s: v.say(`Zeit t = ${nf(v, t)} s: P${point(v, now)} in m`, `time t = ${nf(v, t)} s: P${point(v, now)} in m`) });
     if (s.al === 90) {
@@ -208,13 +211,13 @@ function elimLines(v: View, s: ElimState): Line[] {
       return lines;
     }
     if (s.st >= 1) lines.push({ s: v.say(`1. Auflösen: $t ≈ \\f{x}{${nf(v, vx, 2)}}$`, `1. Solve: $t ≈ \\f{x}{${nf(v, vx, 2)}}$`), gap: 6 });
-    if (s.st >= 2) lines.push({ s: v.say(`2. Einsetzen: $y ≈ ${nf(v, s.h, 2)}${plus(v, vy, 2, `·\\f{x}{${nf(v, vx, 2)}}`)} − ${nf(v, G / 2, 3)}·(\\f{x}{${nf(v, vx, 2)}})^{2}$`, `2. Substitute: $y ≈ ${nf(v, s.h, 2)}${plus(v, vy, 2, `·\\f{x}{${nf(v, vx, 2)}}`)} − ${nf(v, G / 2, 3)}·(\\f{x}{${nf(v, vx, 2)}})^{2}$`) });
+    if (s.st >= 2) lines.push({ s: v.say(`2. Einsetzen: $y ≈ ${lead(`${nf(v, s.h, 2)}${plus(v, vy, 2, `·\\f{x}{${nf(v, vx, 2)}}`)}`, s.h)} − ${nf(v, G / 2, 3)}·(\\f{x}{${nf(v, vx, 2)}})^{2}$`, `2. Substitute: $y ≈ ${lead(`${nf(v, s.h, 2)}${plus(v, vy, 2, `·\\f{x}{${nf(v, vx, 2)}}`)}`, s.h)} − ${nf(v, G / 2, 3)}·(\\f{x}{${nf(v, vx, 2)}})^{2}$`) });
     if (s.st >= 3) {
       if (v.veiled) lines.push(veiledLine(v));
       else {
         lines.push({ s: v.say(`3. Parabel: ${wurfEquation(v, s)}`, `3. Parabola: ${wurfEquation(v, s)}`), weight: 700, gap: 4 });
         const W = throwRange(s.v0, s.al, s.h);
-        lines.push({ s: v.say(`Nur für 0 ≤ x ≤ W; Wurfweite W ≈ ${nf(v, W, 1)} m nach ${nf(v, flightTime(s.v0, s.al, s.h), 2)} s.`, `Only for 0 ≤ x ≤ W; range W ≈ ${nf(v, W, 1)} m after ${nf(v, flightTime(s.v0, s.al, s.h), 2)} s.`) });
+        lines.push({ s: v.say(`Nur für 0 ≤ x ≤ W; Wurfweite W ≈ ${nf(v, W, W < 1 ? 2 : 1)} m nach ${nf(v, flightTime(s.v0, s.al, s.h), 2)} s.`, `Only for 0 ≤ x ≤ W; range W ≈ ${nf(v, W, W < 1 ? 2 : 1)} m after ${nf(v, flightTime(s.v0, s.al, s.h), 2)} s.`) });
         if (s.cw) lines.push({ s: v.say(`Weiten bei 30°, 45°, 60°: ${COMPARE.map((w) => nf(v, throwRange(s.v0, w, s.h), 1)).join(' / ')} m`, `Ranges at 30°, 45°, 60°: ${COMPARE.map((w) => nf(v, throwRange(s.v0, w, s.h), 1)).join(' / ')} m`) });
       }
     }

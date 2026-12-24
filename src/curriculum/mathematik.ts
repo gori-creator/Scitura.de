@@ -852,7 +852,7 @@ export const mathematik: Subject = {
             slug: L('parameterkurven-polarkoordinaten', 'parametric-curves-polar-coordinates'),
             title: L('Kurven in Parameterdarstellung und Polarkoordinaten', 'Parametric curves and polar coordinates'),
             summary: L(
-              'Zu jedem Wert eines Parameters gehört ein Punkt: beim Wurf, beim rollenden Rad und in Polarkoordinaten. Dazu Eliminieren des Parameters, Rosetten, Spiralen, Tangenten und Bogenlänge.',
+              'Zu jedem Wert eines Parameters gehört ein Punkt: beim Wurf, beim rollenden Rad und in Polarkoordinaten. Außerdem geht es um das Eliminieren des Parameters, um Rosetten und Spiralen, Tangenten und Bogenlänge.',
               'Each value of a parameter gives a point: a thrown ball, a rolling wheel and polar coordinates. With eliminating the parameter, rose curves, spirals, tangents and arc length.',
             ),
             grades: [10, 13],

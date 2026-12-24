@@ -40,6 +40,7 @@ const TILES: Record<RollKind, [ImageKey, ImageKey]> = {
 
 export function rollMessage(v: View, s: RollState): Message {
   const q = s.spec;
+  if (q.kind === 'hypo' && q.n === 1) return { tone: 'no', text: v.say('Rollt ein Kreis in einem gleich großen, bleibt er liegen: Der Punkt bewegt sich nicht.', 'A circle rolling inside an equal one cannot move: the point stays put.') };
   if (!onRim(q)) {
     if (q.d < q.r) return { tone: 'info', text: v.say('Der Punkt liegt innerhalb des Rads: Die Kurve hat keine Spitzen, sie ist verkürzt.', 'The point lies inside the wheel: the curve has no cusps, it is shortened.') };
     return { tone: 'info', text: v.say('Der Punkt ragt über den Radrand hinaus: Die Kurve bildet kleine Schleifen.', 'The point sticks out beyond the rim: the curve forms small loops.') };
@@ -47,7 +48,6 @@ export function rollMessage(v: View, s: RollState): Message {
   if (q.kind === 'zyk') return { tone: 'info', text: v.say('In der Spitze steht der Punkt am Boden für einen Augenblick still: Geschwindigkeit null.', 'At the cusp the point touching the ground stands still for an instant: speed zero.') };
   if (q.kind === 'epi' && q.n === 1) return { tone: 'ok', text: v.say('Gleich große Kreise: Der Punkt zeichnet eine Kardioide, dieselbe Kurve wie bei r(φ).', 'Equal circles: the point draws a cardioid, the same curve as with r(φ).') };
   if (q.kind === 'hypo' && q.n === 2) return { tone: 'ok', text: v.say('Kleiner Kreis mit halbem Radius: Aus der Rollbewegung wird eine Strecke, der Punkt pendelt auf einem Durchmesser.', 'Small circle with half the radius: the rolling turns into a segment, the point swings along a diameter.') };
-  if (q.kind === 'hypo' && q.n === 1) return { tone: 'no', text: v.say('Rollt ein Kreis in einem gleich großen, bleibt er liegen: Der Punkt bewegt sich nicht.', 'A circle rolling inside an equal one cannot move: the point stays put.') };
   return { tone: 'info', text: v.say(`Verhältnis ${nf(v, q.n)} : 1, also ${nf(v, q.n)} Spitzen: Nach einem Umlauf schließt sich die Kurve.`, `Ratio ${nf(v, q.n)} : 1, hence ${nf(v, q.n)} cusps: the curve closes after one turn.`) };
 }
 
@@ -59,7 +59,7 @@ export function rollResult(v: View, s: RollState): string {
 }
 
 function formulas(v: View, q: RollSpec): [string, string] {
-  const times = (x: number) => (Math.abs(x - 1) < 1e-9 ? '' : `${nf(v, x)}·`);
+  const times = (x: number) => (Math.abs(x - 1) < 1e-9 ? '' : `${nf(v, x, 3)}·`);
   const d = times(q.d);
   if (q.kind === 'zyk') return [`$x = ${Math.abs(q.r - 1) < 1e-9 ? '' : nf(v, q.r)}t − ${d}sin t$`, `$y = ${nf(v, q.r)} − ${d}cos t$`];
   const R = fixedRadius(q);
