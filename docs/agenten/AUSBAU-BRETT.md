@@ -51,7 +51,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/uneigentliche-integrale` |
 | `standardmodell` | Standardmodell | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/standardmodell` |
 | `laser` | Laser | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/laser` |
-| `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
+| `solarzelle` | Solarzelle | Physik | 8–11 | läuft (Sitzung A) | `ausbau/solarzelle` |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/kreisgleichung` |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
