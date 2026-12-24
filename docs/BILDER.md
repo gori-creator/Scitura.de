@@ -44,6 +44,99 @@ Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baender
 | `maglev` | `src/assets/sims/baendermodell/magnetschwebebahn.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Zug über Fahrbahn); noch nicht geliefert (Runde 157); Prompt: A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering |
 | `supraleiterkabel` | `src/assets/sims/baendermodell/supraleiterkabel.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (Querschnitt mit Bändern); noch nicht geliefert (Runde 157); Prompt: A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation |
 | `beschleuniger` | `src/assets/sims/baendermodell/beschleunigermagnet.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (blaues Rohr auf Stützen); noch nicht geliefert (Runde 157); Prompt: A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering |
+## Solarzelle (`solarzelle`)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `schulmodul` | `src/assets/sims/solarzelle/solarmodul.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/solarmodul.webp` (Prompt dort) |
+| `panel` | `src/assets/sims/solarzelle/solarpanel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/solarpanel.webp` (Prompt dort) |
+| `zelle` | `src/assets/sims/solarzelle/solarzelle.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/solarzelle.webp` (Prompt dort) |
+| `wafer` | `src/assets/sims/solarzelle/siliciumscheibe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/siliciumscheibe.webp` (Prompt dort) |
+| `gartenleuchte` | `src/assets/sims/solarzelle/gartenleuchte.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/diode-transistor/gartenleuchte.webp` (Prompt dort) |
+| `netzgeraet` | `src/assets/sims/solarzelle/netzgeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/ohmsches-gesetz/netzgeraet.webp` (Prompt dort) |
+| `widerstand` | `src/assets/sims/solarzelle/widerstand.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/widerstand.webp` (Prompt dort) |
+| `gluehlampe` | `src/assets/sims/solarzelle/gluehlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/gluehlampe.webp` (Prompt dort) |
+| `halogen` | `src/assets/sims/solarzelle/halogenlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/halogenlampe.webp` (Prompt dort) |
+| `batterie` | `src/assets/sims/solarzelle/batterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/batterie.webp` (Prompt dort) |
+| `autobatterie` | `src/assets/sims/solarzelle/autobatterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/autobatterie.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/solarzelle/sonne.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/sonne.webp` (Prompt dort) |
+| `wolken` | `src/assets/sims/solarzelle/wolkenhimmel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/wolkenhimmel.webp` (Prompt dort) |
+| `winter` | `src/assets/sims/solarzelle/winterlandschaft.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/winterlandschaft.webp` (Prompt dort) |
+| `speicher` | `src/assets/sims/solarzelle/batteriespeicher.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/batteriespeicher.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/solarzelle/hochspannungsmast.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/hochspannungsmast.webp` (Prompt dort) |
+| `eauto` | `src/assets/sims/solarzelle/e-auto.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/e-auto.webp` (Prompt dort) |
+| `ladegeraet` | `src/assets/sims/solarzelle/ladegeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/ladegeraet.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/solarzelle/haus.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/waermekraftmaschine/haus.webp` (Prompt dort) |
+| `thermometer` | `src/assets/sims/solarzelle/thermometer.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/thermometer.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/solarzelle/elektromotor.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/magnetfeld-spule/elektromotor.webp` (Prompt dort) |
+| `balkon` | `src/assets/sims/solarzelle/balkonkraftwerk.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 1 |
+| `dach` | `src/assets/sims/solarzelle/dachanlage.webp` | 512 × 384 | `solarzelle`: Ertrag, Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 2 |
+| `wechselrichter` | `src/assets/sims/solarzelle/wechselrichter.webp` | 512 × 384 | `solarzelle`: Ertrag, Größte Leistung | gezeichnet; Prompt Runde 156 Nr. 3 |
+| `zaehler` | `src/assets/sims/solarzelle/stromzaehler.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 4 |
+| `schieber` | `src/assets/sims/solarzelle/schiebewiderstand.webp` | 512 × 384 | `solarzelle`: Kennlinie, Üben | gezeichnet; Prompt Runde 156 Nr. 5 |
+| `schornstein` | `src/assets/sims/solarzelle/schornstein-dach.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 6 |
+| `laub` | `src/assets/sims/solarzelle/laub-auf-modul.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 7 |
+| `dose` | `src/assets/sims/solarzelle/anschlussdose.webp` | 512 × 384 | `solarzelle`: Schatten, Schaltung, Üben | gezeichnet; Prompt Runde 156 Nr. 8 |
+| `rechner` | `src/assets/sims/solarzelle/solarrechner.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 9 |
+| `powerbank` | `src/assets/sims/solarzelle/solar-powerbank.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 10 |
+| `automat` | `src/assets/sims/solarzelle/parkscheinautomat.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 11 |
+| `satellit` | `src/assets/sims/solarzelle/satellit-solarfluegel.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 12 |
+| `neigung` | `src/assets/sims/solarzelle/neigungsmesser.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 13 |
+## Sensoren (Runde 154, 24.12.2026)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 154“. Ersatzgrafiken: `src/simulations/physik/sensoren/tiles.ts`.
+
+| Bild | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `thermometer` | `src/assets/sims/sensoren/thermometer.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/thermometer.webp` (Prompt dort) |
+| `wasserkocher` | `src/assets/sims/sensoren/wasserkocher.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/kalk/wasserkocher.webp` (Prompt dort) |
+| `kuehlschrank` | `src/assets/sims/sensoren/kuehlschrank.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/logikgatter/kuehlschrank.webp` (Prompt dort) |
+| `heizluefter` | `src/assets/sims/sensoren/heizluefter.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/mikrocontroller/heizluefter.webp` (Prompt dort) |
+| `heizung` | `src/assets/sims/sensoren/hausheizung.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/hausheizung.webp` (Prompt dort) |
+| `waschmaschine` | `src/assets/sims/sensoren/waschmaschine.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/computer-aufbau/waschmaschine.webp` (Prompt dort) |
+| `buegeleisen` | `src/assets/sims/sensoren/buegeleisen.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/waermeausdehnung/buegeleisen.webp` (Prompt dort) |
+| `bruecke` | `src/assets/sims/sensoren/bruecke.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/3d-modellierung/bruecke.webp` (Prompt dort) |
+| `widerstand` | `src/assets/sims/sensoren/widerstand.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/widerstand.webp` (Prompt dort) |
+| `steckbrett` | `src/assets/sims/sensoren/steckbrett.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aussagenlogik/steckbrett.webp` (Prompt dort) |
+| `messgeraet` | `src/assets/sims/sensoren/messgeraet.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/messgeraet.webp` (Prompt dort) |
+| `gartenleuchte` | `src/assets/sims/sensoren/gartenleuchte.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/diode-transistor/gartenleuchte.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/sensoren/sonne.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/sonne.webp` (Prompt dort) |
+| `mond` | `src/assets/sims/sensoren/mond.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/laser/mond.webp` (Prompt dort) |
+| `handy` | `src/assets/sims/sensoren/handy.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/handy.webp` (Prompt dort) |
+| `personenwaage` | `src/assets/sims/sensoren/personenwaage.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/newtonsche-gesetze/personenwaage.webp` (Prompt dort) |
+| `digitalwaage` | `src/assets/sims/sensoren/digitalwaage.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/dichte-auftrieb/digitalwaage.webp` (Prompt dort) |
+| `gewicht` | `src/assets/sims/sensoren/gewicht.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelpendel/gewicht.webp` (Prompt dort) |
+| `fahrradrad` | `src/assets/sims/sensoren/fahrradrad.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelpendel/fahrradrad.webp` (Prompt dort) |
+| `delfin` | `src/assets/sims/sensoren/delfin.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/entscheidungsbaum/delfin.webp` (Prompt dort) |
+| `fledermaus` | `src/assets/sims/sensoren/fledermaus.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/entscheidungsbaum/fledermaus.webp` (Prompt dort) |
+| `stabmagnet` | `src/assets/sims/sensoren/stabmagnet.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/induktion/stabmagnet.webp` (Prompt dort) |
+| `haengelampe` | `src/assets/sims/sensoren/haengelampe.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/farben/haengelampe.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/sensoren/ventilator.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/ventilator.webp` (Prompt dort) |
+| `auto` | `src/assets/sims/sensoren/auto.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aenderungsrate/auto.webp` (Prompt dort) |
+| `haustuer` | `src/assets/sims/sensoren/haustuer.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/haustuer.webp` (Prompt dort) |
+| `parkhaus` | `src/assets/sims/sensoren/parkhaus.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/logikgatter/parkhaus.webp` (Prompt dort) |
+| `becherglas` | `src/assets/sims/sensoren/becherglas.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/kalorimetrie/becherglas.webp` (Prompt dort) |
+| `heizplatte` | `src/assets/sims/sensoren/heizplatte.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/gasgesetze/heizplatte.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/sensoren/lineal.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/freier-fall/lineal.webp` (Prompt dort) |
+| `kraftmesser` | `src/assets/sims/sensoren/kraftmesser.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/dichte-auftrieb/kraftmesser.webp` (Prompt dort) |
+| `klingel` | `src/assets/sims/sensoren/klingel.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aussagenlogik/klingel.webp` (Prompt dort) |
+| `lautsprecher` | `src/assets/sims/sensoren/lautsprecher.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/lautsprecher.webp` (Prompt dort) |
+| `ntc` | `src/assets/sims/sensoren/heissleiter.webp` | 512 × 384 | `sensoren`: Kennlinien, Was ist ein Sensor, Üben | gezeichnet (dunkle Perle mit zwei Drähten); Prompt: A small bead-type NTC thermistor (a tiny dark epoxy drop) with two long thin wire leads, seen from the side, macro view (Runde 154) |
+| `pt100` | `src/assets/sims/sensoren/platin-messfuehler.webp` | 512 × 384 | `sensoren`: Kennlinien, Üben | gezeichnet (Metallrohr mit Kabel); Prompt: A stainless steel temperature probe (PT100 style): a thin polished metal tube with a short flexible cable, lying diagonally (Runde 154) |
+| `ldr` | `src/assets/sims/sensoren/fotowiderstand.webp` | 512 × 384 | `sensoren`: Kennlinien, Was ist ein Sensor, Teiler, Schalten, Üben | gezeichnet (runde Scheibe mit Zickzack); Prompt: A photoresistor (LDR): a small round component with the typical orange-brown serpentine track on top and two wire legs, macro view from a slight angle (Runde 154) |
+| `thermostat` | `src/assets/sims/sensoren/raumthermostat.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Schalten, Üben | gezeichnet (Gehäuse mit Drehrad); Prompt: A generic white wall-mounted room thermostat with one large round dial without any numbers or markings, seen from the front (Runde 154) |
+| `laterne` | `src/assets/sims/sensoren/strassenlaterne.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Schalten, Üben | gezeichnet (Mast mit Leuchte); Prompt: A modern street lamp head on a short piece of pole with a small round light sensor on top, switched off, seen from the side (Runde 154) |
+| `ultraschall` | `src/assets/sims/sensoren/ultraschall-sensormodul.webp` | 512 × 384 | `sensoren`: Weitere Sensoren, Was ist ein Sensor, Üben | gezeichnet (Platine mit zwei Kapseln); Prompt: A small ultrasonic distance sensor module: a blue circuit board with two round metal transducers side by side and four pins, no printing, seen from the front at a slight angle (Runde 154) |
+| `parksensor` | `src/assets/sims/sensoren/parksensor.webp` | 512 × 384 | `sensoren`: Weitere Sensoren, Was ist ein Sensor | gezeichnet (Stoßstange mit drei Punkten); Prompt: A rear car bumper with four small round parking sensors set into it, seen straight from behind, no number plate, no logo (Runde 154) |
+| `dms` | `src/assets/sims/sensoren/dehnungsmessstreifen.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren, Üben | gezeichnet (Folie mit Mäander); Prompt: A foil strain gauge: a small thin amber plastic foil with a fine metal meander pattern and two solder tabs, macro view from above (Runde 154) |
+| `reed` | `src/assets/sims/sensoren/reedkontakt.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren | gezeichnet (Glasröhrchen mit zwei Zungen); Prompt: A reed switch: a small sealed glass tube with two flat metal reeds inside and a wire at each end, macro view (Runde 154) |
+| `tacho` | `src/assets/sims/sensoren/fahrradcomputer.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren | gezeichnet (Gerät mit Anzeige); Prompt: A generic bicycle computer with a blank dark display, mounted on a short piece of handlebar, no company name (Runde 154) |
+| `hall` | `src/assets/sims/sensoren/hallsensor.webp` | 512 × 384 | `sensoren`: Weitere Sensoren | gezeichnet (schwarzes Gehäuse mit drei Beinen); Prompt: A Hall effect sensor: a small flat black plastic component with three metal legs, macro view from the front, no printing (Runde 154) |
+| `kuechenwaage` | `src/assets/sims/sensoren/kuechenwaage.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren, Üben | gezeichnet (Waage mit Schale); Prompt: A flat digital kitchen scale with a stainless steel platform and a blank dark display, empty, no company name (Runde 154) |
+| `fieber` | `src/assets/sims/sensoren/fieberthermometer.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Kennlinien, Üben | gezeichnet (Stab mit Anzeige); Prompt: A digital fever thermometer, white with a blue tip and a blank display, lying diagonally, no company name (Runde 154) |
+| `melder` | `src/assets/sims/sensoren/bewegungsmelder.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Üben | gezeichnet (Gehäuse mit Linse); Prompt: A generic white wall-mounted motion detector with a milky faceted infrared lens, seen from the front, no company name (Runde 154) |
 
 ## Laser (Runde 149, 24.12.2026)
 
@@ -7083,6 +7176,49 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
 
+## Parameterkurven (`parameterkurven`)
+
+Steckbrief: `docs/steckbriefe/parameterkurven.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 155 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 155 Nr. 13, bis dahin `thumb.svg`. Kurven, Koordinatensysteme und Diagramme sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `rad` | `src/assets/sims/parameterkurven/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | 640 × 640 | Rollkurven, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wagenrad` | `src/assets/sims/parameterkurven/wagen-rad.webp` (aus `schiefe-ebene/wagen-rad.webp`) | 1234 × 1242 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `uhr` | `src/assets/sims/parameterkurven/wanduhr.webp` (aus `strahlenschutz/wanduhr.webp`) | 480 × 480 | Punkt und Zeit, Wurf und Elimination, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `windrad` | `src/assets/sims/parameterkurven/windrad.webp` (aus `nachhaltigkeit/windrad.webp`) | 512 × 768 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `leuchtturm` | `src/assets/sims/parameterkurven/leuchtturm.webp` (aus `pixelgrafik/leuchtturm.webp`) | 512 × 384 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kompass` | `src/assets/sims/parameterkurven/kompass.webp` (aus `magnete/kompass-gehaeuse.webp`) | 512 × 512 | Wurf und Elimination, Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `cd` | `src/assets/sims/parameterkurven/cd.webp` (aus `laser/cd.webp`) | 482 × 482 | Punkt und Zeit, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `oszi` | `src/assets/sims/parameterkurven/oszilloskop.webp` (aus `laser/oszilloskop.webp`) | 768 × 512 | Punkt und Zeit, Tangente | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `basketball` | `src/assets/sims/parameterkurven/basketball.webp` (aus `quadratische-funktion/ball.webp`) | 249 × 249 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fussball` | `src/assets/sims/parameterkurven/fussball.webp` (aus `parabel-drei-punkte/ball.webp`) | 255 × 256 | Wurf und Elimination | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `turbine` | `src/assets/sims/parameterkurven/turbinenrad.webp` (aus `leistung/turbinenrad.webp`) | 512 × 512 | Rollkurven | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/parameterkurven/sonnenblume.webp` (aus `wachstumsmodelle/sonnenblume.webp`) | 384 × 768 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `galaxie` | `src/assets/sims/parameterkurven/galaxie-spirale.webp` (aus `hubble/galaxie-spirale.webp`) | 512 × 512 | Kurven r(φ) | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/parameterkurven/stoppuhr.webp` (aus `scheduling/stoppuhr.webp`) | 384 × 384 | Punkt und Zeit, Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lautsprecher` | `src/assets/sims/parameterkurven/lautsprecher.webp` (aus `schall/lautsprecher.webp`) | 512 × 640 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stimmgabel` | `src/assets/sims/parameterkurven/stimmgabel.webp` (aus `schall/stimmgabel.webp`) | 203 × 624 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `roboter` | `src/assets/sims/parameterkurven/roboter.webp` (aus `roboter-programmieren/lernroboter.webp`) | 512 × 384 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `ballon` | `src/assets/sims/parameterkurven/heissluftballon.webp` (aus `waermeausdehnung/heissluftballon.webp`) | 512 × 640 | Punkt und Zeit, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `satellit` | `src/assets/sims/parameterkurven/gps-satellit.webp` (aus `minkowski/gps-satellit.webp`) | 640 × 512 | Punkt und Zeit, Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonne` | `src/assets/sims/parameterkurven/sonne.webp` (aus `leuchtmittel/sonne.webp`) | 401 × 401 | Kurven r(φ) | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `erde` | `src/assets/sims/parameterkurven/erde.webp` (aus `strahlenschutz/erde.webp`) | 256 × 256 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zielscheibe` | `src/assets/sims/parameterkurven/zielscheibe.webp` (aus `schiefer-wurf/zielscheibe.webp`) | 918 × 1186 | Polarkoordinaten, Kurven r(φ), Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kugel` | `src/assets/sims/parameterkurven/stosskugel.webp` (aus `schiefer-wurf/stosskugel.webp`) | 256 × 255 | Tangente, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/parameterkurven/geodreieck.webp` (aus `thales/geodreieck.webp`) | 499 × 367 | Wurf und Elimination, Üben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `nautilus` | `src/assets/sims/parameterkurven/nautilus.webp` | 512 × 384 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik: Gehäuse mit Kammern als Spirale; Prompt Runde 155 Nr. 1 |
+| `brunnen` | `src/assets/sims/parameterkurven/springbrunnen.webp` | 512 × 384 | Wurf und Elimination, Kurven r(φ) | gezeichnete Ersatzgrafik: Becken mit Wasserbögen; Prompt Runde 155 Nr. 2 |
+| `schablone` | `src/assets/sims/parameterkurven/zeichenschablone.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: runde Schablone mit Zahnkranz; Prompt Runde 155 Nr. 3 |
+| `getriebe` | `src/assets/sims/parameterkurven/planetengetriebe.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: Ring mit drei Zahnrädern; Prompt Runde 155 Nr. 4 |
+| `zahnraeder` | `src/assets/sims/parameterkurven/zahnraeder.webp` | 512 × 384 | Rollkurven | gezeichnete Ersatzgrafik: zwei Zahnräder; Prompt Runde 155 Nr. 5 |
+| `reflektor` | `src/assets/sims/parameterkurven/speichenreflektor.webp` | 512 × 384 | Rollkurven, Tangente, Üben | gezeichnete Ersatzgrafik: Rad mit Reflektor; Prompt Runde 155 Nr. 6 |
+| `radar` | `src/assets/sims/parameterkurven/radarschirm.webp` | 512 × 384 | Polarkoordinaten, Üben | gezeichnete Ersatzgrafik: Schirm mit Ringen und Strahl; Prompt Runde 155 Nr. 7 |
+| `mikrofon` | `src/assets/sims/parameterkurven/mikrofon.webp` | 512 × 384 | Kurven r(φ), Üben | gezeichnete Ersatzgrafik: Mikrofonkopf mit Griff; Prompt Runde 155 Nr. 8 |
+| `tasse` | `src/assets/sims/parameterkurven/tasse-lichtkurve.webp` | 512 × 384 | Kurven r(φ), Tangente | gezeichnete Ersatzgrafik: Tasse mit herzförmiger Lichtkurve; Prompt Runde 155 Nr. 9 |
+| `bluete` | `src/assets/sims/parameterkurven/bluete-vier.webp` | 512 × 384 | Kurven r(φ) | gezeichnete Ersatzgrafik: Blüte aus vier Blättern; Prompt Runde 155 Nr. 10 |
+| `schlauch` | `src/assets/sims/parameterkurven/gartenschlauch.webp` | 512 × 384 | Kurven r(φ) | gezeichnete Ersatzgrafik: aufgerollter Schlauch; Prompt Runde 155 Nr. 11 |
+| `sandpendel` | `src/assets/sims/parameterkurven/sandpendel.webp` | 512 × 384 | Punkt und Zeit, Kurven r(φ) | gezeichnete Ersatzgrafik: Pendel über Sandschale; Prompt Runde 155 Nr. 12 |
+
 ## Weitere Verteilungen
 
 Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet die Simulation jedes Motiv selbst. Die übrigen Fotos sind aus anderen Simulationen übernommen (Herkunft und Prompt dort).
@@ -7296,3 +7432,46 @@ Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus and
 | `blutprobe` | `src/assets/sims/uneigentliche-integrale/blutroehrchen.webp` | 512 × 384 | Blutproben messen die Konzentration | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 12 |
 | `notizblock` | `src/assets/sims/uneigentliche-integrale/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Stammfunktion zuerst | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `laptop` | `src/assets/sims/uneigentliche-integrale/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | 512 × 384 | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+
+## Folgen und Reihen (`folgen-reihen`)
+
+Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 153 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 153 Nr. 13, bis dahin `thumb.svg`. Figuren, Diagramme, Tabellen, Zahlengeraden und die Schneeflocke sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/folgen-reihen/sparschwein.webp` (aus `binaer-rechnen/sparschwein.webp`) | 1326 × 979 | Jedes Jahr kommt etwas dazu | rosa Schwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/folgen-reihen/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Stapel aus Münzen | drei Münzstapel; Prompt wie dort |
+| `fussball` | `src/assets/sims/folgen-reihen/fussball.webp` (aus `3d-modellierung/fussball.webp`) | 256 × 256 | Jeder Sprung ist niedriger | Ball mit Fünfecken; Prompt wie dort |
+| `schneeflocke` | `src/assets/sims/folgen-reihen/schneeflocke.webp` (aus `kristalle/schneeflocke.webp`) | 512 × 512 | Muster in jeder Größe | sechsstrahliger Stern; Prompt wie dort |
+| `seerose` | `src/assets/sims/folgen-reihen/seerose.webp` (aus `exponentielles-wachstum/seerose.webp`) | 256 × 256 | Blätter vermehren sich | Blätter mit Blüte; Prompt wie dort |
+| `petrischale` | `src/assets/sims/folgen-reihen/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Kolonien verdoppeln sich | Schale mit Kolonien; Prompt wie dort |
+| `bausteine` | `src/assets/sims/folgen-reihen/bausteine.webp` (aus `3d-modellierung/bausteine.webp`) | 512 × 384 | Stein auf Stein | gestapelte Klötze; Prompt wie dort |
+| `fliesen` | `src/assets/sims/folgen-reihen/fliesen.webp` (aus `roboter-programmieren/fliesen.webp`) | 512 × 384 | Fliesen im Quadrat | Fliesenraster; Prompt wie dort |
+| `treppe` | `src/assets/sims/folgen-reihen/treppe.webp` (aus `halteproblem/treppe.webp`) | 512 × 384 | Jede Stufe gleich hoch | Stufen; Prompt wie dort |
+| `teller` | `src/assets/sims/folgen-reihen/tellerstapel.webp` (aus `grammatiken/tellerstapel.webp`) | 384 × 384 | Teller für Teller dazu | Tellerstapel; Prompt wie dort |
+| `matroschka` | `src/assets/sims/folgen-reihen/matroschka.webp` (aus `binaerbaum/matroschka.webp`) | 512 × 384 | Jede Puppe kleiner | Puppenreihe; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/folgen-reihen/sanduhr.webp` (aus `doppelpendel/sanduhr.webp`) | 512 × 768 | Immer weniger bleibt oben | Sanduhr; Prompt wie dort |
+| `sandkorn` | `src/assets/sims/folgen-reihen/sandkorn.webp` (aus `massstab/sandkorn.webp`) | 1280 × 973 | Winziges ε | kantiges Korn; Prompt wie dort |
+| `notizblock` | `src/assets/sims/folgen-reihen/notizblock.webp` (aus `datenbank-tabellen/notizblock.webp`) | 512 × 384 | Glieder aufschreiben | Block mit Zeilen; Prompt wie dort |
+| `laptop` | `src/assets/sims/folgen-reihen/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Tabelle am Rechner | Laptop; Prompt wie dort |
+| `perlen` | `src/assets/sims/folgen-reihen/perlenkette.webp` (aus `listen/perlenkette.webp`) | 512 × 384 | Perlen in fester Reihenfolge | Perlenschnur; Prompt wie dort |
+| `buecher` | `src/assets/sims/folgen-reihen/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 768 × 384 | Bücher der Reihe nach | Bücher im Regal; Prompt wie dort |
+| `haus` | `src/assets/sims/folgen-reihen/haus.webp` (aus `mittelsenkrechte/haus.webp`) | 600 × 531 | Kredit für ein Haus | Haus; Prompt wie dort |
+| `fahrrad` | `src/assets/sims/folgen-reihen/fahrrad.webp` (aus `aenderungsrate/fahrrad.webp`) | 1280 × 701 | Größere Anschaffung | Fahrrad; Prompt wie dort |
+| `schokolade` | `src/assets/sims/folgen-reihen/schokolade.webp` (aus `brueche-vergleichen/schokolade.webp`) | 777 × 476 | Immer wieder die Hälfte | Tafel; Prompt wie dort |
+| `kuchen` | `src/assets/sims/folgen-reihen/blechkuchen.webp` (aus `bruchteile/blechkuchen.webp`) | 1400 × 1000 | Ein Stück vom Rest | Blechkuchen; Prompt wie dort |
+| `karten` | `src/assets/sims/folgen-reihen/spielkarten.webp` (aus `kellerautomat/spielkarten.webp`) | 512 × 384 | Karten stapeln | gefächerte Karten; Prompt wie dort |
+| `ziegel` | `src/assets/sims/folgen-reihen/ziegelpalette.webp` (aus `leistung/ziegelpalette.webp`) | 512 × 384 | Ziegel Schicht für Schicht | Ziegelstapel; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/folgen-reihen/sonnenblume.webp` (aus `fette/sonnenblume.webp`) | 384 × 768 | Spiralen mit Fibonacci-Zahlen | Blüte mit Spirale; Prompt wie dort |
+| `hoelzer` | `src/assets/sims/folgen-reihen/streichhoelzer.webp` | 512 × 384 | Quadrate aus Streichhölzern | drei Quadrate aus Hölzern; Prompt Runde 153 Nr. 1 |
+| `tische` | `src/assets/sims/folgen-reihen/tischreihe.webp` | 512 × 384 | Tische in einer Reihe | Tischreihe mit Plätzen; Prompt Runde 153 Nr. 2 |
+| `kino` | `src/assets/sims/folgen-reihen/kinosessel.webp` | 512 × 384 | Sitzreihen hintereinander | Sitzreihen; Prompt Runde 153 Nr. 3 |
+| `kegel` | `src/assets/sims/folgen-reihen/kegel-aufstellung.webp` | 512 × 384 | 1 + 2 + 3 + 4 Kegel | vier Reihen Kegel; Prompt Runde 153 Nr. 4 |
+| `reisbrett` | `src/assets/sims/folgen-reihen/schachbrett-reis.webp` | 512 × 384 | Reis auf dem Schachbrett | Schachfeld mit Körnern; Prompt Runde 153 Nr. 5 |
+| `kaninchen` | `src/assets/sims/folgen-reihen/kaninchen.webp` | 512 × 384 | Fibonaccis Kaninchen | zwei Kaninchen; Prompt Runde 153 Nr. 6 |
+| `zapfen` | `src/assets/sims/folgen-reihen/tannenzapfen.webp` | 512 × 384 | Spiralen am Zapfen | Zapfen mit Schuppen; Prompt Runde 153 Nr. 7 |
+| `romanesco` | `src/assets/sims/folgen-reihen/romanesco.webp` | 512 × 384 | Kleine Teile wie das Ganze | gestufte Spitzen; Prompt Runde 153 Nr. 8 |
+| `flummi` | `src/assets/sims/folgen-reihen/flummi.webp` | 512 × 384 | Flummi | Ball mit Sprungbahn; Prompt Runde 153 Nr. 9 |
+| `rechner` | `src/assets/sims/folgen-reihen/taschenrechner.webp` | 512 × 384 | Mit Zahlen nachrechnen | Taschenrechner; Prompt Runde 153 Nr. 10 |
+| `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
+| `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |

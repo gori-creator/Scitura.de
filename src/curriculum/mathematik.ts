@@ -846,6 +846,22 @@ export const mathematik: Subject = {
               ['equation of a circle', 'centre-radius form', 'general form', 'circle and line', 'secant', 'tangent', 'non-intersecting line', 'distance point line', 'two circles', 'intersection points', 'point of contact', 'Thales circle', 'analytic geometry'],
             ),
           },
+          {
+            id: 'parameterkurven',
+            status: 'ready',
+            slug: L('parameterkurven-polarkoordinaten', 'parametric-curves-polar-coordinates'),
+            title: L('Kurven in Parameterdarstellung und Polarkoordinaten', 'Parametric curves and polar coordinates'),
+            summary: L(
+              'Zu jedem Wert eines Parameters gehört ein Punkt: beim Wurf, beim rollenden Rad und in Polarkoordinaten. Außerdem geht es um das Eliminieren des Parameters, um Rosetten und Spiralen, Tangenten und Bogenlänge.',
+              'Each value of a parameter gives a point: a thrown ball, a rolling wheel and polar coordinates. With eliminating the parameter, rose curves, spirals, tangents and arc length.',
+            ),
+            grades: [10, 13],
+            kmk: ['M-L4', 'M-L3', 'M-K3', 'M-K4'],
+            keywords: L(
+              ['Parameterdarstellung', 'Parameter', 'Kurve', 'Wurfparabel', 'schräger Wurf', 'Flugbahn', 'Bahngleichung', 'Lissajous-Figur', 'Zykloide', 'Ellipse', 'Polarkoordinaten', 'Spirale', 'Rosenkurve', 'Kardioide', 'Lemniskate'],
+              ['parametric form', 'parameter', 'curve', 'projectile path', 'oblique throw', 'trajectory', 'equation of the path', 'Lissajous figure', 'cycloid', 'ellipse', 'polar coordinates', 'spiral', 'rose curve', 'cardioid', 'lemniscate'],
+            ),
+          },
         ]),
       ],
     }),
@@ -1168,6 +1184,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Verschiebung', 'Streckung', 'Stauchung', 'Spiegelung', 'Transformation', 'Graph', 'Parameter', 'Grundfunktion', 'x-Richtung', 'y-Richtung', 'Asymptote', 'Reihenfolge', 'Definitionsmenge', 'Wertemenge'],
               ['shift', 'translation', 'stretch', 'compression', 'reflection', 'transformation', 'graph', 'parameter', 'basic function', 'order', 'domain', 'range'],
+            ),
+          },
+          {
+            id: 'folgen-reihen',
+            status: 'ready',
+            slug: L('folgen-und-reihen-grenzwert', 'sequences-and-series-limit'),
+            title: L('Folgen und Reihen: Grenzwert und Summe', 'Sequences and series: limit and sum'),
+            summary: L(
+              'Kommen die Glieder einer Folge einer Zahl beliebig nahe? Ein Streifen um den Grenzwert zeigt es. Teilsummen verraten, ob eine unendliche Summe einen Wert hat.',
+              'Do the terms of a sequence get close to a number? A strip around the limit shows it. Partial sums reveal whether an infinite sum has a value.',
+            ),
+            grades: [10, 12],
+            kmk: ['M-L4', 'M-K2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Folge', 'Zahlenfolge', 'Folgenglied', 'arithmetische Folge', 'geometrische Folge', 'explizit', 'rekursiv', 'Fibonacci', 'Grenzwert', 'Konvergenz', 'Divergenz', 'ε-Umgebung', 'Nullfolge', 'Eulersche Zahl', 'Reihe', 'Teilsumme', 'geometrische Reihe', 'harmonische Reihe', 'Gaußsche Summenformel', 'unendliche Summe', 'periodische Dezimalzahl', 'Koch-Kurve', 'Sparplan', 'Kredit'],
+              ['sequence', 'term', 'arithmetic sequence', 'geometric sequence', 'explicit', 'recursive', 'Fibonacci', 'limit', 'convergence', 'divergence', 'ε-neighbourhood', 'null sequence', "Euler's number", 'series', 'partial sum', 'geometric series', 'harmonic series', "Gauss's sum formula", 'infinite sum', 'recurring decimal', 'Koch curve', 'savings plan', 'loan'],
             ),
           },
           {

@@ -427,7 +427,7 @@ export const mecklenburgVorpommernGymnasiumMathematik: StateCurriculum = {
                 'Anschaulicher Grenzwert- und Stetigkeitsbegriff, Verhalten im Unendlichen; im Leistungskurs zusätzlich Zahlenfolgen und Grenzwertsätze.',
                 'Intuitive notion of limit and continuity, behaviour at infinity; sequences and limit theorems in the advanced course.',
               ),
-              simulations: ['grenzverhalten'],
+              simulations: ['grenzverhalten', 'folgen-reihen'],
             },
             {
               code: '1.2',
@@ -555,7 +555,7 @@ export const mecklenburgVorpommernGymnasiumMathematik: StateCurriculum = {
                 'Anschaulicher Grenzwert- und Stetigkeitsbegriff, Verhalten im Unendlichen; im Leistungskurs zusätzlich Zahlenfolgen und Grenzwertsätze.',
                 'Intuitive notion of limit and continuity, behaviour at infinity; sequences and limit theorems in the advanced course.',
               ),
-              simulations: ['grenzverhalten'],
+              simulations: ['grenzverhalten', 'folgen-reihen'],
             },
             {
               code: '1.2',
