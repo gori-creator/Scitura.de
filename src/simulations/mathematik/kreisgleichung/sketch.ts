@@ -106,7 +106,7 @@ export function drawSketch(v: View, r: Rect, id: SketchId): void {
       p.line([-1.5, 0], [1.3, 2.85], red);
       p.say('r', -0.6, 2, red);
       p.say('P?', 5.5, -2.5, v.th.text);
-      p.say('d ⋛ r', 5.5, 1, v.th.muted);
+      p.say('d ? r', 5.5, 1, v.th.muted);
       return;
     case 'half':
       p.circle(0, 0, 4.2);
@@ -144,12 +144,12 @@ export function drawSketch(v: View, r: Rect, id: SketchId): void {
       p.circle(0, 0, 3.4);
       p.dot(0, 0);
       p.say('M', -0.7, -0.4, blue);
-      p.line([-6, -0.2], [2.4, 4.6], green, false, 2);
+      p.line([-6, -0.5], [6, 2.5], green, false, 2);
       p.line([-4.6, 3.4], [6, 3.4], red, false, 2);
-      p.line([-5, -4.5], [6.5, -1.2], v.th.muted, false, 2);
-      p.say('g₁', 2.8, 4.4, green, 'left');
+      p.line([-6, -4.9], [6.5, -3.6], v.th.muted, false, 2);
+      p.say('g₁', 6.5, 2.5, green, 'left');
       p.say('g₂', 6.6, 3.4, red, 'left');
-      p.say('g₃', 6.9, -1.1, v.th.muted, 'left');
+      p.say('g₃', 6.9, -3.6, v.th.muted, 'left');
       return;
     case 'tangent':
     case 'length': {
@@ -177,7 +177,7 @@ export function drawSketch(v: View, r: Rect, id: SketchId): void {
       p.say('P', 5.7, 0, red);
       p.say('r', -1.6, 1.8, red);
       p.say('t = ?', 3.1, by / 2 + 1.1, green);
-      p.say('d', 1.6, -0.7, v.th.muted);
+      p.say('d', 3.2, -0.7, v.th.muted);
       return;
     }
     case 'two':
@@ -188,7 +188,7 @@ export function drawSketch(v: View, r: Rect, id: SketchId): void {
       p.line([-2, 0], [3.2, 0.4], v.th.muted, true);
       p.say('M₁', -2.4, -0.9, blue);
       p.say('M₂', 3.6, -0.5, red);
-      p.say('D = ?', 0.6, 0.9, v.th.text);
+      p.say('D = ?', 1.6, -2.2, v.th.text);
       p.say('r₁, r₂', -2, -4.2, v.th.muted);
       return;
     case 'bridge': {

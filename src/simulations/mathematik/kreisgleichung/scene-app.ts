@@ -121,7 +121,8 @@ function bridgeLines(v: View, s: BridgeState): Line[] {
   if (corner > s.s / 2) out.push({ s: v.say('Die Ecke liegt außerhalb der Spannweite.', 'The corner is outside the span.'), weight: 700 });
   else {
     out.push({ s: v.say(`Ecke bei x = ${nf(v, corner)} m: y = b + √(r² − x²)`, `corner at x = ${nf(v, corner)} m: y = b + √(r² − x²)`) });
-    out.push({ s: `y ≈ ${nf(v, q.edge)} m, ${v.say('Luft', 'clearance')} ≈ ${nf(v, q.gap)} m`, weight: 700 });
+    const rest = q.gap < 0 ? v.say(`es fehlen ≈ ${nf(v, -q.gap)} m`, `short by ≈ ${nf(v, -q.gap)} m`) : v.say(`Luft ≈ ${nf(v, q.gap)} m`, `clearance ≈ ${nf(v, q.gap)} m`);
+    out.push({ s: `y ≈ ${nf(v, q.edge)} m, ${rest}`, weight: 700 });
   }
   return out;
 }
@@ -138,7 +139,7 @@ function drawMast(v: View, r: Rect, s: MastState, pl: Plane): void {
       dot(pl, [m.a, m.b], `M_${i + 1}`, v.th.series[i ? 3 : 0]!, [-8, 16], 5);
     });
     for (const h of HOUSES) {
-      const has = reception(masts, h.p).covered.length > 0;
+      const has = !v.veiled && reception(masts, h.p).covered.length > 0;
       dot(pl, h.p, v.say(h.de, h.en), has ? v.th.series[2]! : v.th.muted, [8, -8], 4);
     }
     pl.plot.segment([masts[0]!.a, masts[0]!.b], s.p, { color: v.th.series[1], width: 1.6, dash: [5, 4] });
@@ -199,7 +200,7 @@ function drawBridge(v: View, r: Rect, s: BridgeState, pl: Plane): void {
       plot.polyline(line, { color: v.th.series[3], width: 3 });
       plot.hline(0, { color: v.th.axis, width: 2 });
       // Fahrzeug
-      const color = q.fits ? v.th.series[2]! : v.th.series[1]!;
+      const color = v.veiled ? v.th.muted : q.fits ? v.th.series[2]! : v.th.series[1]!;
       const g = v.g;
       const [x0, y0] = plot.toPx(s.x - s.w / 2, s.hv);
       const [x1, y1] = plot.toPx(s.x + s.w / 2, 0);

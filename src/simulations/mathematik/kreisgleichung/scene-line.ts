@@ -75,7 +75,8 @@ export function drawLineView(v: View, r: Rect, s: LineState, pl: Plane): void {
   titleRow(v, v.say('Gerade und Kreis', 'Line and circle'), r.w, v.veiled ? '' : kindName(v, q.kind));
   const bottom = footer(v, r, lineMessage(v, s));
   const a = areas(v, r, bottom, 0.42);
-  drawTiles(v, a.tiles, TILES[q.kind]);
+  // verdeckt: immer dieselben Fotos, sonst verraten sie den Fall
+  drawTiles(v, a.tiles, v.veiled ? ['geodreieck', 'kompass'] : TILES[q.kind]);
   const [c1, c2, , c4] = [v.th.series[0]!, v.th.series[1]!, v.th.series[2]!, v.th.series[3]!];
   const { c, line } = s;
   drawPlane(v, pl, a.plot, boundsOf([c], []), () => {

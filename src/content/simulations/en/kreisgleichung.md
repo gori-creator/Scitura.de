@@ -93,7 +93,7 @@ Subtracting the two equations removes $x^2$ and $y^2$. The remaining line is the
 
 ## Tasks
 
-**1.** Write the equation of the circle about $M(-2 \mid 3)$ with $r = 5$. Does $P(1 \mid 7)$ lie on it? [Load task](?mode=kreis&a=-2&b=3&r=5&px=1&py=7&_hide=1)
+**1.** Write the equation of the circle about $M(-2 \mid 3)$ with $r = 5$. Does $P(1 \mid 7)$ lie on it?
 
 <details><summary>Show solution</summary>
 

@@ -82,7 +82,7 @@ export function drawTwoView(v: View, r: Rect, s: TwoState, pl: Plane): void {
   titleRow(v, v.say('Zwei Kreise', 'Two circles'), r.w, v.veiled ? '' : v.say(...TWO_NAME[q.kind]));
   const bottom = footer(v, r, twoMessage(v, s));
   const a = areas(v, r, bottom, 0.42);
-  drawTiles(v, a.tiles, TILES[q.kind]);
+  drawTiles(v, a.tiles, v.veiled ? ['reifen', 'cd'] : TILES[q.kind]);
   const [c1, c2, c3, c4] = [0, 1, 2, 3].map((i) => v.th.series[i]!) as [string, string, string, string];
   const { k1, k2 } = s;
   drawPlane(v, pl, a.plot, boundsOf([k1, k2], []), () => {

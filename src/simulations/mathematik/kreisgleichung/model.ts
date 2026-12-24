@@ -220,7 +220,7 @@ export function lineCircle(c: Circle, line: Line): LineCircle {
   const raw = B * B - 4 * A * C;
   const disc = Math.abs(raw) < 1e-9 ? 0 : raw;
   const kind: LineKind = disc > 0 ? 'secant' : disc < 0 ? 'passant' : 'tangent';
-  const at = (s: number): Pt => (line.vertical ? [line.k, s] : [s, line.m * s + line.n]);
+  const at = (s: number): Pt => (line.vertical ? [line.k, s || 0] : [s || 0, line.m * s + line.n || 0]);
   const points: Pt[] = [];
   if (kind === 'tangent') points.push(at(-B / (2 * A)));
   else if (kind === 'secant') {

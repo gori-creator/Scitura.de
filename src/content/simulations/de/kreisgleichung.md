@@ -120,7 +120,7 @@ Subtrahiert man die beiden Kreisgleichungen, so fallen $x^2$ und $y^2$ weg. Übr
 
 ## Aufgaben
 
-**1. Gleichung aufstellen.** Gib die Gleichung des Kreises um $M(-2 \mid 3)$ mit $r = 5$ an. Liegt $P(1 \mid 7)$ auf dem Kreis? [Aufgabe laden](?mode=kreis&a=-2&b=3&r=5&px=1&py=7&_hide=1)
+**1. Gleichung aufstellen.** Gib die Gleichung des Kreises um $M(-2 \mid 3)$ mit $r = 5$ an. Liegt $P(1 \mid 7)$ auf dem Kreis?
 
 <details><summary>Lösung anzeigen</summary>
 

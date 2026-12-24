@@ -357,7 +357,7 @@ const slope: Maker = (rand) => {
   const numr = -u / g;
   const frac = den === 1 || den === -1 ? `${numr / den}` : `${(numr < 0) !== (den < 0) ? '−' : ''}\\f{${Math.abs(numr)}}{${Math.abs(den)}}`;
   return {
-    question: L(`Welche Steigung hat die Tangente im Punkt T? Als Bruch oder ${ask(2, 'de')}.`, `What is the slope of the tangent at T? As a fraction or ${ask(2, 'en')}.`),
+    question: L(`Welche Steigung hat die Tangente im Punkt T? Gib einen Bruch oder eine Dezimalzahl an ${ask(2, 'de')}.`, `What is the slope of the tangent at T? Give a fraction or a decimal ${ask(2, 'en')}.`),
     figure: [t((n) => [`$${eq(n, c)}$`, `$${eq(n, c)}$`]), t((n) => [`T(${n(tx)} | ${n(ty)})`, `T(${n(tx)} | ${n(ty)})`])],
     answer: -u / w,
     decimals: 2,
@@ -408,7 +408,8 @@ const twoTask: Maker = (rand, turn) => {
   const k1 = { a: int(rand, -3, 3), b: int(rand, -3, 3), r: r1 };
   const k2 = { a: k1.a + flip * (D % 5 === 0 && D > 0 ? (3 * D) / 5 : D), b: k1.b + (D % 5 === 0 && D > 0 ? (4 * D) / 5 : 0), r: r2 };
   const q = twoCircles(k1, k2);
-  const answer = Math.max(0, CASE_KINDS.indexOf(q.kind));
+  // konzentrische Kreise mit verschiedenen Radien: einer liegt im anderen
+  const answer = CASE_KINDS.indexOf(q.kind === 'concentric' ? 'inside' : q.kind);
   return {
     question: L('Wie liegen die beiden Kreise zueinander?', 'How do the two circles lie relative to each other?'),
     figure: [t((n) => [`$k_1: ${eq(n, k1)}$`, `$k_1: ${eq(n, k1)}$`]), t((n) => [`$k_2: ${eq(n, k2)}$`, `$k_2: ${eq(n, k2)}$`])],

@@ -51,6 +51,6 @@ export function rootText(v: V, value: number, d = 2): string {
   const exact = Math.abs(approx - Math.round(approx * 10 ** d) / 10 ** d) < 1e-9;
   if (!s) return `${exact ? '=' : '≈'} ${rounded}`;
   if (s.m === 1 && s.d <= 4) return `= ${nf(v, surdValue(s), 4)}`;
-  if (s.k <= 40 && s.m < 400 && s.d <= 16) return `= ${surdText(s)} ≈ ${rounded}`;
+  if (s.k <= 40 && s.m < 400 && s.d <= 16) return `= $${surdText(s)}$ ≈ ${rounded}`;
   return `≈ ${rounded}`;
 }

@@ -1,5 +1,5 @@
 import { defineSimulation, Plot, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import { L, type Lang, type View } from './common';
+import { eqs, L, type Lang, type View } from './common';
 import { plain } from './math';
 import { DIRECTIONS, halves, type Circle, type Pt } from './model';
 import type { Plane } from './plane';
@@ -219,7 +219,8 @@ export default defineSimulation({
           const s = circleS();
           if (s.hk) {
             const h = halves(s.c, pointOf(s)[0]);
-            return h ? say(`Bei x = ${ctx.fmt.num(pointOf(s)[0], 2)}: y ≈ ${ctx.fmt.num(h[0], 2)} und ${ctx.fmt.num(h[1], 2)}`, `at x = ${ctx.fmt.num(pointOf(s)[0], 2)}: y ≈ ${ctx.fmt.num(h[0], 2)} and ${ctx.fmt.num(h[1], 2)}`) : say('kein Kreispunkt an dieser Stelle', 'no point of the circle here');
+            const q = h && eqs(h[0]);
+            return h ? say(`Bei x = ${ctx.fmt.num(pointOf(s)[0], 2)}: y ${q} ${ctx.fmt.num(h[0], 2)} und ${ctx.fmt.num(h[1], 2)}`, `at x = ${ctx.fmt.num(pointOf(s)[0], 2)}: y ${q} ${ctx.fmt.num(h[0], 2)} and ${ctx.fmt.num(h[1], 2)}`) : say('kein Kreispunkt an dieser Stelle', 'no point of the circle here');
           }
           return circleResult(v, s);
         }
@@ -228,7 +229,7 @@ export default defineSimulation({
         case 'gerade':
           return lineResult(v, lineS());
         case 'tangente':
-          return plain(`$${tangentResult(v, tangentS())}$`, lang);
+          return `$${tangentResult(v, tangentS())}$`;
         case 'zwei':
           return twoResult(v, twoS());
         case 'anwendung':
@@ -244,7 +245,8 @@ export default defineSimulation({
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas${cap(m)}`));
       ctx.readout('info', message());
       ctx.readout('idea', ctx.t(`i${cap(m)}`));
-      ctx.readout('res', result());
+      const res = result();
+      ctx.readout('res', res === null ? null : plain(res, lang));
       ctx.requestRender();
     }
 

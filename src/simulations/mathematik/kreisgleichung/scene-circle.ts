@@ -38,7 +38,7 @@ export function circleMessage(v: View, s: CircleState): Message {
   }
   if (s.fz === 'radius') {
     if (s.c.r === 1) return { tone: 'info', text: v.say('Bei r = 1 ist r² = r. Wähle einen anderen Radius.', 'For r = 1 we have r² = r. Choose another radius.') };
-    return { tone: 'no', text: v.say(`Rechts steht r² = ${nf(v, s.c.r ** 2)}, nicht r. Mit ${nf(v, s.c.r)} rechts wäre der Radius nur ${rootText(v, s.c.r)}.`, `The right side is r² = ${nf(v, s.c.r ** 2)}, not r. With ${nf(v, s.c.r)} on the right the radius would only be ${rootText(v, s.c.r)}.`) };
+    return { tone: 'no', text: v.say(`Rechts steht r² = ${nf(v, s.c.r ** 2)}, nicht r. Mit ${nf(v, s.c.r)} rechts wäre nur noch r ${rootText(v, s.c.r)}.`, `The right side is r² = ${nf(v, s.c.r ** 2)}, not r. With ${nf(v, s.c.r)} on the right we would only have r ${rootText(v, s.c.r)}.`) };
   }
   if (s.hk) return { tone: 'info', text: v.say('Ein Kreis ist kein Funktionsgraph: Zu einem x gehören oft zwei y-Werte. Erst jede Hälfte für sich ist eine Funktion.', 'A circle is not the graph of a function: one x often has two y values. Each half on its own is a function.') };
   if (v.veiled) return { tone: 'info', text: v.say('Setze P in die linke Seite ein und vergleiche mit r².', 'Substitute P into the left side and compare with r².') };
@@ -69,7 +69,7 @@ function cardLines(v: View, s: CircleState): Line[] {
   lines.push({ s: v.say(`Mittelpunkt M${pt(v, [c.a, c.b])}, Radius r = ${nf(v, c.r)}`, `Centre M${pt(v, [c.a, c.b])}, radius r = ${nf(v, c.r)}`) });
   const wrong = wrongCircle(s);
   if (wrong) {
-    lines.push({ s: s.fz === 'vorz' ? v.say(`Falsch gelesen: M${pt(v, [wrong.a, wrong.b])} (gestrichelt). Richtig: Vorzeichen umdrehen.`, `Misread: M${pt(v, [wrong.a, wrong.b])} (dashed). Correct: flip the signs.`) : v.say(`Falsch: rechts nur ${nf(v, c.r)} ergibt den gestrichelten Kreis mit Radius ${rootText(v, c.r)}.`, `Wrong: only ${nf(v, c.r)} on the right gives the dashed circle with radius ${rootText(v, c.r)}.`), color: v.th.series[1], gap: 6 });
+    lines.push({ s: s.fz === 'vorz' ? v.say(`Falsch gelesen: M${pt(v, [wrong.a, wrong.b])} (gestrichelt). Richtig: Vorzeichen umdrehen.`, `Misread: M${pt(v, [wrong.a, wrong.b])} (dashed). Correct: flip the signs.`) : v.say(`Falsch: rechts nur ${nf(v, c.r)} ergibt den gestrichelten Kreis mit r ${rootText(v, c.r)}.`, `Wrong: only ${nf(v, c.r)} on the right gives the dashed circle with r ${rootText(v, c.r)}.`), color: v.th.series[1], gap: 6 });
     const w = pointPosition(c, p[0], p[1]);
     lines.push({ s: v.say(`Richtiger Kreis durch P? $d^2$ = ${nf(v, w.value, 4)}, $r^2$ = ${nf(v, c.r ** 2, 4)}.`, `Does P lie on the right circle? $d^2$ = ${nf(v, w.value, 4)}, $r^2$ = ${nf(v, c.r ** 2, 4)}.`) });
     return lines;
@@ -82,7 +82,8 @@ function cardLines(v: View, s: CircleState): Line[] {
       if (h < -1e-9) lines.push({ s: v.say(`Zu x = ${nf(v, p[0])} gibt es keinen Kreispunkt.`, `There is no point of the circle with x = ${nf(v, p[0])}.`), weight: 700, gap: 6 });
       else {
         const w = Math.sqrt(Math.max(0, h));
-        lines.push({ s: v.say(`Bei x = ${nf(v, p[0])}: y ≈ ${nf(v, c.b + w)} oder y ≈ ${nf(v, c.b - w)}.`, `At x = ${nf(v, p[0])}: y ≈ ${nf(v, c.b + w)} or y ≈ ${nf(v, c.b - w)}.`), weight: 700, gap: 6 });
+        const q = eqs(c.b + w);
+        lines.push({ s: v.say(`Bei x = ${nf(v, p[0])}: y ${q} ${nf(v, c.b + w)} oder y ${q} ${nf(v, c.b - w)}.`, `At x = ${nf(v, p[0])}: y ${q} ${nf(v, c.b + w)} or y ${q} ${nf(v, c.b - w)}.`), weight: 700, gap: 6 });
       }
     }
     return lines;
@@ -149,7 +150,7 @@ export function drawCircleView(v: View, r: Rect, s: CircleState, pl: Plane): voi
     if (distance(c, p) >= 2) name(pl, round((c.a + p[0]) / 2, 2), round((c.b + p[1]) / 2, 2), 'd', v.th.text, [p[0] >= c.a ? -7 : 7, -6]);
     if (wrong) dot(pl, [wrong.a, wrong.b], 'M′', c2, [-8, 16], 3.5);
     dot(pl, [c.a, c.b], 'M', c1, [-8, -8]);
-    dot(pl, p, 'P', pointPosition(c, p[0], p[1]).pos === 'on' ? c3 : c2, [p[0] >= c.a ? 9 : -9, p[1] >= c.b ? -10 : 18], 5.5);
+    dot(pl, p, 'P', !v.veiled && pointPosition(c, p[0], p[1]).pos === 'on' ? c3 : c2, [p[0] >= c.a ? 9 : -9, p[1] >= c.b ? -10 : 18], 5.5);
     if (!v.veiled && s.ph > 0) {
       plot.text(c.a, c.b - c.r, `r ${eqs(c.r)} ${nf(v, c.r)}`, { color: c1, size: 13, align: 'center', offset: [0, 17], avoid: 24 });
     }
