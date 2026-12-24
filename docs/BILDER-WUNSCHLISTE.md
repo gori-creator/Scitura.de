@@ -1,5 +1,88 @@
 # Bilder-Wunschliste
 
+## Runde 155 · Mathematik: Bilder für `parameterkurven` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r155-<lauf>`.
+
+Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Dinge, bei denen solche Kurven vorkommen (in der Natur immer nur näherungsweise). 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/parameterkurven.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `nautilus.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 2 | `springbrunnen.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 3 | `zeichenschablone.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 4 | `planetengetriebe.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 5 | `zahnraeder.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 6 | `speichenreflektor.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 7 | `radarschirm.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 8 | `mikrofon.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 9 | `tasse-lichtkurve.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 10 | `bluete-vier.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 11 | `gartenschlauch.webp` | 512 × 384 | transparent | parameterkurven | hoch | offen |
+| 12 | `sandpendel.webp` | 512 × 384 | transparent | parameterkurven | mittel | offen |
+| 13 | `parameterkurven.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Nautilus-Schale: Spiralen (Kurven r(φ)), Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Gehäuse mit Kammern als Spirale |
+| 2 | Wasserstrahlen eines Springbrunnens: Wurf, Lemniskate | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Becken mit Wasserbögen |
+| 3 | Zeichenschablone mit Zahnrädern: Rollkurven | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: runde Schablone mit Zahnkranz |
+| 4 | Planetengetriebe: Rollkurven (Hypozykloide) | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Ring mit drei Zahnrädern |
+| 5 | Zwei Zahnräder im Eingriff: Rollkurven (Epizykloide) | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: zwei Zahnräder |
+| 6 | Reflektor in den Speichen: Rollkurven, Tangente, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Rad mit Reflektor |
+| 7 | Radarschirm mit Ringen: Polarkoordinaten, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Schirm mit Ringen und Strahl |
+| 8 | Richtmikrofon: Kardioide, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Mikrofonkopf mit Griff |
+| 9 | Lichtkurve in einer Tasse: Kardioide | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Tasse mit herzförmiger Lichtkurve |
+| 10 | Blüte mit vier Blütenblättern: Rosette | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Blüte aus vier Blättern |
+| 11 | Aufgerollter Gartenschlauch: Archimedische Spirale | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: aufgerollter Schlauch |
+| 12 | Sandpendel mit Spur: Lissajous, Lemniskate | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Pendel über Sandschale |
+| 13 | Titelbild der Kachel auf den Übersichtsseiten | Kachel | `thumb.svg` |
+
+### Prompts
+
+#### 1 · `nautilus.webp` – Nautilus-Schale
+> A cross-section of a chambered nautilus shell showing its spiral of chambers, pearly cream and brown
+
+#### 2 · `springbrunnen.webp` – Wasserstrahlen eines Springbrunnens
+> A small round stone fountain seen from the side with several thin water jets rising and falling in clear parabolic arcs
+
+#### 3 · `zeichenschablone.webp` – Zeichenschablone mit Zahnrädern
+> A transparent plastic drawing toy for roulette curves: a toothed outer ring with a smaller toothed disc with several pen holes inside it, seen from above
+
+#### 4 · `planetengetriebe.webp` – Planetengetriebe
+> An open planetary gearbox seen straight from the front: ring gear, three planet gears and a central sun gear, brushed steel
+
+#### 5 · `zahnraeder.webp` – Zwei Zahnräder im Eingriff
+> Two meshing spur gears of different size, brass and steel, seen straight from the front
+
+#### 6 · `speichenreflektor.webp` – Reflektor in den Speichen
+> A bicycle wheel seen straight from the side with one bright orange reflector clipped between the spokes near the rim
+
+#### 7 · `radarschirm.webp` – Radarschirm mit Ringen
+> A round radar display screen seen straight from the front with concentric green range rings, radial lines and one sweeping beam with a few dots
+
+#### 8 · `mikrofon.webp` – Richtmikrofon
+> A studio microphone with a round metal grille head, seen from the side
+
+#### 9 · `tasse-lichtkurve.webp` – Lichtkurve in einer Tasse
+> A white cup of coffee with milk seen from above, a bright heart-shaped caustic light curve with one cusp clearly visible on the surface
+
+#### 10 · `bluete-vier.webp` – Blüte mit vier Blütenblättern
+> A single flower with exactly four broad rounded petals arranged like a cross, seen exactly from above
+
+#### 11 · `gartenschlauch.webp` – Aufgerollter Gartenschlauch
+> A green garden hose coiled flat on itself in a tight even spiral, seen exactly from above
+
+#### 12 · `sandpendel.webp` – Sandpendel mit Spur
+> A sand pendulum: a small funnel hanging on two strings over a dark tray, drawing a looping figure-eight trace of pale sand
+
+#### 13 · `incoming/vorschau/parameterkurven.webp` – Titelbild
+> A dark desk scene seen from above with a transparent drawing toy for roulette curves and a finished colourful looping pen drawing of rose and spiral curves on white paper, a snail shell beside it, warm light, photorealistic, format 16 : 9, opaque background, no text, no numbers, no logos, no people, no hands
+
 ## Runde 150 · Mathematik: Bilder für `kreisgleichung` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r150-<lauf>`.

@@ -846,6 +846,22 @@ export const mathematik: Subject = {
               ['equation of a circle', 'centre-radius form', 'general form', 'circle and line', 'secant', 'tangent', 'non-intersecting line', 'distance point line', 'two circles', 'intersection points', 'point of contact', 'Thales circle', 'analytic geometry'],
             ),
           },
+          {
+            id: 'parameterkurven',
+            status: 'ready',
+            slug: L('parameterkurven-polarkoordinaten', 'parametric-curves-polar-coordinates'),
+            title: L('Kurven in Parameterdarstellung und Polarkoordinaten', 'Parametric curves and polar coordinates'),
+            summary: L(
+              'Zu jedem Wert eines Parameters gehört ein Punkt: beim Wurf, beim rollenden Rad und in Polarkoordinaten. Dazu Eliminieren des Parameters, Rosetten, Spiralen, Tangenten und Bogenlänge.',
+              'Each value of a parameter gives a point: a thrown ball, a rolling wheel and polar coordinates. With eliminating the parameter, rose curves, spirals, tangents and arc length.',
+            ),
+            grades: [10, 13],
+            kmk: ['M-L4', 'M-L3', 'M-K3', 'M-K4'],
+            keywords: L(
+              ['Parameterdarstellung', 'Parameter', 'Kurve', 'Wurfparabel', 'schräger Wurf', 'Flugbahn', 'Bahngleichung', 'Lissajous-Figur', 'Zykloide', 'Ellipse', 'Polarkoordinaten', 'Spirale', 'Rosenkurve', 'Kardioide', 'Lemniskate'],
+              ['parametric form', 'parameter', 'curve', 'projectile path', 'oblique throw', 'trajectory', 'equation of the path', 'Lissajous figure', 'cycloid', 'ellipse', 'polar coordinates', 'spiral', 'rose curve', 'cardioid', 'lemniscate'],
+            ),
+          },
         ]),
       ],
     }),
