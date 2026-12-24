@@ -48,9 +48,9 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
 | `schleifenbahn` | Schleifenbahnen der Planeten | Physik | 9–13 | fertig (Informatik-Niveau) | `ausbau/schleifenbahn` |
-| `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | offen |  |
-| `standardmodell` | Standardmodell | Physik | 11–13 | offen |  |
-| `laser` | Laser | Physik | 11–13 | offen |  |
+| `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/uneigentliche-integrale` |
+| `standardmodell` | Standardmodell | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/standardmodell` |
+| `laser` | Laser | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/laser` |
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/kreisgleichung` |

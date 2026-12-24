@@ -1700,6 +1700,22 @@ export const mathematik: Subject = {
               ['solid of revolution', 'volume of revolution', 'integral', 'disc method', 'cross-section', 'sphere', 'cone', 'paraboloid', 'Gabriel’s horn', 'volume'],
             ),
           },
+          {
+            id: 'uneigentliche-integrale',
+            status: 'ready',
+            slug: L('uneigentliche-integrale', 'improper-integrals'),
+            title: L('Uneigentliche Integrale', 'Improper integrals'),
+            summary: L(
+              'Eine Fläche ohne Ende kann endlich sein: unter 1/x² ist es genau 1, unter 1/x wächst sie ohne Grenze. Offene Grenzen, Polstellen, beide Seiten, Gabriels Horn, Anwendungen und Übungsaufgaben.',
+              'A region without end can have a finite size: under 1/x² it is exactly 1, under 1/x it grows without bound. Open limits, poles, both sides, Gabriel’s horn, applications and practice tasks.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L2', 'M-L4', 'M-K2', 'M-K5'],
+            keywords: L(
+              ['uneigentliches Integral', 'unbeschränktes Intervall', 'Polstelle', 'Grenzwert', 'konvergent', 'divergent', 'Fläche ins Unendliche', '1/x²', '1/x', 'Exponentialfunktion', 'Stammfunktion', 'Gabriels Horn', 'Mantelfläche', 'Vergleichskriterium', 'Exponentialverteilung', 'Fluchtgeschwindigkeit', 'Wartezeit'],
+              ['improper integral', 'unbounded interval', 'pole', 'limit', 'convergent', 'divergent', 'area to infinity', '1/x²', '1/x', 'exponential function', 'antiderivative', 'Gabriel’s horn', 'surface area', 'comparison test', 'exponential distribution', 'escape velocity', 'waiting time'],
+            ),
+          },
         ]),
         topic('differenzialgleichungen', L('Differenzialgleichungen', 'Differential equations'), [
           {

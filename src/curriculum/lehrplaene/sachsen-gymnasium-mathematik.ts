@@ -576,7 +576,7 @@ const OBERSTUFE_UNITS: CurriculumUnit[] = [
     code: 'LK-9',
     title: L('Weitere Anwendungen (Leistungskurs)', 'Further applications (advanced course)'),
     summary: L('Extremale Abstände und Winkel, Spiegelung, begrenzte und unbegrenzte Flächen sowie Scharen.', 'Extremal distances and angles, reflection, bounded and unbounded areas, and families.'),
-    simulations: ['funktionenscharen', 'lage-abstaende'],
+    simulations: ['funktionenscharen', 'lage-abstaende', 'uneigentliche-integrale'],
   },
   {
     code: 'LK-W1',
