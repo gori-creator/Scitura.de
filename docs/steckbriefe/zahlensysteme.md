@@ -40,3 +40,5 @@ Abgrenzung: Bits, Bytes, Zweierkomplement, Rechnen im Binärsystem und Farbcodes
 Offen (bitte fachlich prüfen): historische Aussagen zu IIII auf Zifferblättern, zum babylonischen Lückenzeichen und zum Maya-Kalender sind knapp und vorsichtig formuliert.
 
 Bilder: 16 Fotos aus anderen Simulationen übernommen, 12 neue plus Titelbild in Runde 159; überall gezeichnete Ersatzgrafik.
+
+Prüfung (24.12.2026): Typprüfung und alle Tests; Ansichten bei 1280 px (hell, dunkel, Englisch) und 390 px angesehen. Kein Build, keine Prüfung auf echten Geräten.
