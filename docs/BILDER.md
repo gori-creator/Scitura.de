@@ -7624,6 +7624,36 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Prinzip von Le Chatelier und Entropie
+
+- `src/assets/sims/le-chatelier/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/le-chatelier/kolbenprober.webp` – Kopie aus `src/assets/sims/katalyse/`, Prompt dort.
+- `src/assets/sims/le-chatelier/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
+- `src/assets/sims/entropie/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/entropie/graphit.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kochsalz.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/wasser.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/ethanol.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eisen.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/blech-silber.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/natrium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/magnesiumoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/branntkalk.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kupfersulfat.webp` – Kopie aus `src/assets/sims/fotometrie/`, Prompt dort.
+- `src/assets/sims/entropie/ammoniumnitrat.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kaeltekompresse.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kochtopf.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eiswuerfel.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/kalkschachtofen.webp` – Kopie aus `src/assets/sims/technische-verfahren/`, Prompt dort.
+- `src/assets/sims/entropie/gasflamme.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/traubenzucker.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/thermit.webp` – Kopie aus `src/assets/sims/reaktionsgleichung/`, Prompt dort.
+- `src/assets/sims/entropie/kalkstein.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/aluminium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/eisenoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/reaktor.webp` – Kopie aus `src/assets/sims/haber-bosch/`, Prompt dort.
+
 ## Tunneleffekt (`tunneleffekt`)
 
 Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
