@@ -609,15 +609,22 @@ export default defineSimulation({
           amph(mx + Rm * Math.cos(a), my + Rm * Math.sin(a), a + Math.PI, ml * 0.92, mr);
         }
       }
+      const placed: [number, number][] = [];
       for (let i = 0; i < mono; i++) {
+        // den freiesten von einigen Plätzen neben den Mizellen nehmen
         let x = 0;
         let y = 0;
-        // Platz neben den Mizellen suchen
-        for (let k = 0; k < 40; k++) {
-          x = bx + bw * (0.06 + 0.88 * rnd(i + 40 + k * 17));
-          y = iy0 + (iy1 - iy0) * rnd(i + 60 + k * 17);
-          if (mpos.slice(0, nm).every(([u, v]) => Math.hypot(x - bx - bw * u, y - ws - (by + bh - ws) * v) > len * 2.2)) break;
+        let best = -1;
+        for (let k = 0; k < (nm ? 30 : 1); k++) {
+          const px = bx + bw * (0.08 + 0.84 * rnd(i + 40 + k * 17));
+          const py = iy0 + (iy1 - iy0) * rnd(i + 60 + k * 17);
+          const near = Math.min(...mpos.slice(0, nm).map(([u, v]) => Math.hypot(px - bx - bw * u, py - ws - (by + bh - ws) * v)), ...placed.map(([u, v]) => Math.hypot(px - u, py - v) + len));
+          if (near <= best) continue;
+          best = near;
+          x = px;
+          y = py;
         }
+        placed.push([x, y]);
         amph(x, y, rnd(i + 80) * Math.PI * 2, len, r);
       }
       // Büroklammer
@@ -662,7 +669,7 @@ export default defineSimulation({
       g.lineTo(gx + gw, Y(CLIP_LIMIT));
       g.stroke();
       g.restore();
-      text(`CMC ${num(CMC, 1)}`, X(CMC) + 5, gy + 12, { size: 12.5, weight: 700, color: t.series[4] });
+      text(`CMC ${num(CMC, 1)}`, X(CMC) + 5, gy - 3, { size: 12.5, weight: 700, color: t.series[4] });
       // Unterlage, damit die CMC-Linie die Beschriftung nicht durchstreicht
       const clipLab = tx('Büroklammer sinkt (Modellwert)', 'paper clip sinks (model value)');
       g.save();
