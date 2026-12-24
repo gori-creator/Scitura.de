@@ -7476,6 +7476,40 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simul
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
 
+## Zahlensysteme und alte Zahlschriften (`zahlensysteme`)
+
+Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 159 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 159 Nr. 13, bis dahin `thumb.svg`. Alle Zahlzeichen, Ziffern, Bündel und das Zifferblatt sind immer gezeichnet; die Fotos stehen als Kacheln daneben.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `abakus` | `src/assets/sims/zahlensysteme/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Vergleichen | gezeichnete Ersatzgrafik: Rahmen mit Perlen; Prompt wie dort |
+| `eierkarton` | `src/assets/sims/zahlensysteme/eierkarton.webp` (aus `synchronisation/eierkarton.webp`) | 512 × 384 | Bündeln zu je 10 | gezeichnete Ersatzgrafik: Karton mit zehn Mulden; Prompt wie dort |
+| `muenzen` | `src/assets/sims/zahlensysteme/muenzen.webp` (aus `handlungsreisender/muenzen.webp`) | 384 × 384 | Bündeln zu je 5 | gezeichnete Ersatzgrafik: Münzstapel; Prompt wie dort |
+| `paeckchen` | `src/assets/sims/zahlensysteme/paeckchen.webp` (aus `waagemodell/paeckchen.webp`) | 291 × 293 | Bündeln zu je 8, Üben | gezeichnete Ersatzgrafik: verschnürtes Päckchen; Prompt wie dort |
+| `holzkiste` | `src/assets/sims/zahlensysteme/holzkiste.webp` (aus `synchronisation/holzkiste.webp`) | 512 × 512 | Bündeln, Üben | gezeichnete Ersatzgrafik: Kiste mit Strebe; Prompt wie dort |
+| `schubladen` | `src/assets/sims/zahlensysteme/schubladen.webp` (aus `html-css/schubladen.webp`) | 512 × 384 | Stellenwerte: Fächer der Reihe nach | gezeichnete Ersatzgrafik: Kommode; Prompt wie dort |
+| `wachstafel` | `src/assets/sims/zahlensysteme/wachstafel.webp` (aus `transposition/wachstafel.webp`) | 512 × 384 | Römische Zahlen, Üben | gezeichnete Ersatzgrafik: Doppeltafel mit Griffel; Prompt wie dort |
+| `zaehlwerk` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` (aus `binaer-rechnen/zaehlwerk.webp`) | 384 × 384 | Stellenwerte: Weiterzählen | gezeichnete Ersatzgrafik: Zählwerk; Prompt wie dort |
+| `knochenfund` | `src/assets/sims/zahlensysteme/knochenfund.webp` (aus `atombau/knochenfund.webp`) | 800 × 600 | Babylon: Funde | gezeichnete Ersatzgrafik: Knochen im Boden; Prompt wie dort |
+| `kirchturm` | `src/assets/sims/zahlensysteme/kirchturm.webp` (aus `sin-cos-tan-dreieck/kirchturm.webp`) | 320 × 960 | Römische Uhr | gezeichnete Ersatzgrafik: Turm mit Uhr; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/zahlensysteme/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | 512 × 768 | Unsere Zeit, Üben | gezeichnete Ersatzgrafik: Sanduhr; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/zahlensysteme/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | 384 × 384 | Unsere Zeit | gezeichnete Ersatzgrafik: Stoppuhr; Prompt wie dort |
+| `notizblock` | `src/assets/sims/zahlensysteme/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Block mit Stift; Prompt wie dort |
+| `muschelschale` | `src/assets/sims/zahlensysteme/muschelschale.webp` (aus `zellulaere-automaten/muschelschale.webp`) | 384 × 384 | Maya: Zeichen für die leere Stelle | gezeichnete Ersatzgrafik: Muschel; Prompt wie dort |
+| `perlen` | `src/assets/sims/zahlensysteme/perlen.webp` (aus `zeichencodierung/perlen.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Perlenschnur; Prompt wie dort |
+| `bausteine` | `src/assets/sims/zahlensysteme/bausteine.webp` (aus `html-css/bausteine.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Klötze; Prompt wie dort |
+| `tontafel` | `src/assets/sims/zahlensysteme/tontafel.webp` | 512 × 384 | Babylon, Üben | gezeichnete Ersatzgrafik: weiche Tafel mit Griffel; Prompt Runde 159 Nr. 1 |
+| `papyrus` | `src/assets/sims/zahlensysteme/papyrus.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: Blatt mit Fasern und Schreibrohr; Prompt Runde 159 Nr. 2 |
+| `pyramiden` | `src/assets/sims/zahlensysteme/pyramiden.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: zwei Pyramiden mit Sonne; Prompt Runde 159 Nr. 3 |
+| `triumphbogen` | `src/assets/sims/zahlensysteme/triumphbogen.webp` | 512 × 384 | Jahreszahl am Haus, Üben | gezeichnete Ersatzgrafik: Bogen mit leerem Feld; Prompt Runde 159 Nr. 4 |
+| `meilenstein` | `src/assets/sims/zahlensysteme/meilenstein.webp` | 512 × 384 | Römische Zahlen aufbauen und lesen | gezeichnete Ersatzgrafik: runder Stein mit Linien; Prompt Runde 159 Nr. 5 |
+| `sonnenuhr` | `src/assets/sims/zahlensysteme/sonnenuhr.webp` | 512 × 384 | Römische Uhr, Üben | gezeichnete Ersatzgrafik: Scheibe mit Schattenwerfer; Prompt Runde 159 Nr. 6 |
+| `kerbholz` | `src/assets/sims/zahlensysteme/kerbholz.webp` | 512 × 384 | Bündeln zu je 5, Vergleichen | gezeichnete Ersatzgrafik: Stab mit Kerben; Prompt Runde 159 Nr. 7 |
+| `rechenbrett` | `src/assets/sims/zahlensysteme/rechenbrett.webp` | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Brett mit Linien und Steinen; Prompt Runde 159 Nr. 8 |
+| `eierpalette` | `src/assets/sims/zahlensysteme/eierpalette.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Paletten mit Mulden; Prompt Runde 159 Nr. 9 |
+| `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
+| `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
+| `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
 ## Tunneleffekt (`tunneleffekt`)
 
 Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
