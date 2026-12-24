@@ -10,23 +10,17 @@ export const IMAGES = {
   eierkarton: 'eierkarton.webp',
   muenzen: 'muenzen.webp',
   paeckchen: 'paeckchen.webp',
-  paket: 'paket.webp',
   holzkiste: 'holzkiste.webp',
   schubladen: 'schubladen.webp',
   wachstafel: 'wachstafel.webp',
   zaehlwerk: 'zaehlwerk.webp',
   knochenfund: 'knochenfund.webp',
-  wanduhr: 'wanduhr.webp',
   kirchturm: 'kirchturm.webp',
-  hausnummern: 'hausnummern.webp',
   sanduhr: 'sanduhr.webp',
   stoppuhr: 'stoppuhr.webp',
-  geodreieck: 'geodreieck.webp',
   notizblock: 'notizblock.webp',
   muschelschale: 'muschelschale.webp',
   perlen: 'perlen.webp',
-  siegelstempel: 'siegelstempel.webp',
-  marmor: 'marmor.webp',
   bausteine: 'bausteine.webp',
   tontafel: 'tontafel.webp',
   papyrus: 'papyrus.webp',
@@ -48,23 +42,17 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   eierkarton: L('Eierkarton', 'Egg carton'),
   muenzen: L('Münzen', 'Coins'),
   paeckchen: L('Päckchen', 'Small parcel'),
-  paket: L('Paket', 'Parcel'),
   holzkiste: L('Kiste', 'Crate'),
   schubladen: L('Kommode mit Schubladen', 'Chest of drawers'),
   wachstafel: L('Wachstafel zum Schreiben', 'Wax tablet for writing'),
   zaehlwerk: L('Handzählwerk', 'Hand tally counter'),
   knochenfund: L('Fundstück bei einer Ausgrabung', 'Find at an excavation'),
-  wanduhr: L('Wanduhr', 'Wall clock'),
   kirchturm: L('Kirchturm', 'Church tower'),
-  hausnummern: L('Häuser in einer Straße', 'Houses in a street'),
   sanduhr: L('Sanduhr', 'Hourglass'),
   stoppuhr: L('Stoppuhr', 'Stopwatch'),
-  geodreieck: L('Geodreieck', 'Set square'),
   notizblock: L('Block zum Rechnen', 'Notepad'),
   muschelschale: L('Muschelschale', 'Shell'),
   perlen: L('Perlen auf einer Schnur', 'Beads on a string'),
-  siegelstempel: L('Brief mit Siegel', 'Sealed letter'),
-  marmor: L('Stein', 'Stone'),
   bausteine: L('Bausteine', 'Building blocks'),
   tontafel: L('Tontafel und Schreibgriffel', 'Clay tablet and stylus'),
   papyrus: L('Papyrus und Schreibrohr', 'Papyrus and reed pen'),
@@ -205,13 +193,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.oval(70, 56, 10, 6);
     p.oval(90, 56, 10, 6);
   },
-  paket: (p) => {
-    p.path([[18, 44], [50, 24], [146, 24], [146, 84], [116, 104], [18, 104]], p.fill(3, 0.4), true);
-    p.line([18, 44], [116, 44]);
-    p.line([116, 44], [146, 24]);
-    p.line([116, 44], [116, 104]);
-    p.box(58, 62, 40, 24, 2, p.grey);
-  },
   holzkiste: (p) => {
     p.box(30, 24, 100, 84, 4, p.fill(3, 0.45));
     p.box(42, 36, 76, 60, 2);
@@ -247,25 +228,11 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.disc(104, 44, 8, p.grey);
     p.path([[108, 66], [134, 88]]);
   },
-  wanduhr: (p) => {
-    p.disc(80, 60, 50, p.grey);
-    n(12, (i) => p.line([80 + 41 * Math.cos((i * Math.PI) / 6), 60 + 41 * Math.sin((i * Math.PI) / 6)], [80 + 46 * Math.cos((i * Math.PI) / 6), 60 + 46 * Math.sin((i * Math.PI) / 6)]));
-    p.line([80, 60], [58, 46]);
-    p.line([80, 60], [112, 42]);
-  },
   kirchturm: (p) => {
     p.box(62, 46, 36, 68, 1, p.fill(3, 0.35));
     p.path([[58, 46], [80, 4], [102, 46]], p.fill(0, 0.55), true);
     p.disc(80, 62, 10, p.grey);
     p.box(72, 92, 16, 22, 6, p.grey);
-  },
-  hausnummern: (p) => {
-    n(3, (i) => {
-      const x = 10 + i * 48;
-      p.path([[x, 56], [x + 22, 34], [x + 44, 56]], p.fill(1, 0.45), true);
-      p.box(x + 3, 56, 38, 50, 1, p.fill(i % 2 ? 3 : 0, 0.35));
-      p.box(x + 15, 82, 14, 24, 2, p.grey);
-    });
   },
   sanduhr: (p) => {
     p.box(44, 8, 72, 10, 3, p.fill(3));
@@ -277,11 +244,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(72, 6, 16, 12, 3, p.grey);
     p.disc(80, 66, 44, p.grey);
     p.line([80, 66], [80, 30]);
-  },
-  geodreieck: (p) => {
-    p.path([[10, 92], [150, 92], [80, 22]], p.fill(0, 0.2), true);
-    p.disc(80, 44, 4);
-    n(11, (i) => p.line([30 + i * 10, 92], [30 + i * 10, i % 5 ? 86 : 82]));
   },
   notizblock: (p) => {
     p.box(28, 16, 90, 92, 4, p.grey);
@@ -296,18 +258,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   perlen: (p) => {
     p.line([8, 60], [152, 60]);
     n(10, (i) => p.disc(24 + i * 12.6, 60, 6.2, p.fill(i % 5, 0.85)));
-  },
-  siegelstempel: (p) => {
-    p.box(50, 40, 96, 64, 3, p.grey);
-    p.path([[50, 42], [98, 76], [146, 42]]);
-    p.disc(98, 74, 12, p.fill(1, 0.85));
-    p.path([[20, 90], [24, 52], [18, 36], [30, 22], [42, 36], [36, 52], [40, 90]], p.fill(3, 0.6), true);
-    p.box(16, 90, 28, 12, 2, p.fill(3, 0.9));
-  },
-  marmor: (p) => {
-    p.path([[30, 92], [22, 58], [52, 26], [104, 22], [138, 52], [128, 94], [80, 108]], p.grey, true);
-    p.path([[52, 26], [70, 58], [62, 100]]);
-    p.path([[70, 58], [138, 52]]);
   },
   bausteine: (p) => {
     n(3, (i) => p.box(26 + i * 36, 78, 34, 30, 2, p.fill(3, 0.45)));

@@ -1,5 +1,63 @@
 # Bilder-Wunschliste
 
+## Runde 159 · Mathematik: Bilder für `zahlensysteme` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r159-<lauf>`.
+
+Zahlzeichen, Ziffern und Bündel zeichnet die Simulation selbst; die Fotos zeigen Dinge rund ums Zählen und Schreiben von Zahlen. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/zahlensysteme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tontafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 2 | `papyrus.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 3 | `pyramiden.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 4 | `triumphbogen.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 5 | `meilenstein.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 6 | `sonnenuhr.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 7 | `kerbholz.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 8 | `rechenbrett.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 9 | `eierpalette.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 10 | `flaschenkasten.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 11 | `maya-pyramide.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 12 | `steintafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 13 | `zahlensysteme.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Babylon, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: weiche Tafel mit Griffel |
+| 2 | Ägypten, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Blatt mit Fasern und Schreibrohr |
+| 3 | Ägypten, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: zwei Pyramiden mit Sonne |
+| 4 | Jahreszahl am Haus, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Bogen mit leerem Feld |
+| 5 | Römische Zahlen aufbauen und lesen | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: runder Stein mit Linien |
+| 6 | Römische Uhr, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Scheibe mit Schattenwerfer |
+| 7 | Bündeln zu je 5, Vergleichen | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Stab mit Kerben |
+| 8 | Umrechnen, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Brett mit Linien und Steinen |
+| 9 | Bündeln zu je 12, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Paletten mit Mulden |
+| 10 | Bündeln zu je 12, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Kasten mit Flaschen |
+| 11 | Maya | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Stufenpyramide |
+| 12 | Römische Zahlen lesen, Jahreszahl, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Tafel mit Rahmen |
+| 13 | Karte in der Übersicht | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. `tontafel.webp`: A small rectangular tablet of damp beige clay, smooth and completely blank surface, with a cut reed stylus lying beside it, seen from above at a slight angle.
+2. `papyrus.webp`: A blank sheet of ancient style papyrus with visible crossed plant fibres and slightly frayed edges, a thin reed pen beside it, seen from above. No writing, no drawings.
+3. `pyramiden.webp`: The pyramids of Giza style: two large stone pyramids in desert sand, isolated as a compact group with a small patch of sand, daylight.
+4. `triumphbogen.webp`: A weathered ancient Roman triumphal arch of pale stone with one arch and an empty smooth panel above it, front view. No inscription.
+5. `meilenstein.webp`: An ancient Roman milestone, a weathered cylindrical stone column with rounded top standing on a little ground, smooth blank face, no inscription.
+6. `sonnenuhr.webp`: A horizontal stone sundial with a metal gnomon casting a clear shadow, dial marked only with short lines, no numerals.
+7. `kerbholz.webp`: A wooden tally stick with a row of carved notches, grouped in fives, lying horizontally.
+8. `rechenbrett.webp`: A wooden counting board with incised parallel lines and small smooth pebbles placed on the lines, seen from above at a slight angle.
+9. `eierpalette.webp`: A stack of two cardboard egg trays filled with brown eggs, seen from above at a slight angle.
+10. `flaschenkasten.webp`: A plastic drinks crate holding twelve plain glass bottles in three rows of four, no labels, seen from above at a slight angle.
+11. `maya-pyramide.webp`: A Maya step pyramid with a central staircase and a small temple on top, pale limestone, compact view, isolated.
+12. `steintafel.webp`: A blank rectangular stone plaque with a carved moulded frame, as built into an old house wall, smooth empty face, front view. No inscription.
+13. `zahlensysteme.webp` (Titelbild): Stil und Rahmen aus `docs/VORSCHAUBILDER.md`, `<MOTIV>` = three neat groups of small round counters bundled in frames on the left, next to a clay tablet with simple wedge marks and an abacus, arranged in a calm row.
+
 ## Runde 155 · Mathematik: Bilder für `parameterkurven` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r155-<lauf>`.

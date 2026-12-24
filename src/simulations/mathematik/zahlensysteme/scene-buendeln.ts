@@ -1,6 +1,6 @@
 /** Ansicht „Bündeln“: Gegenstände in Päckchen, Kisten und große Kisten. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { areas, fitSize, footer, panel, paragraph, pl, sub, text, titleRow, veilCard, type Base, type Message, type View } from './common';
+import { areas, fitSize, footer, panel, paragraph, pl, sub, text, titleRow, type Base, type Message, type View } from './common';
 import { bundle, toBase } from './model';
 import { big } from './num';
 import { drawTiles, type ImageKey } from './tiles';
@@ -35,6 +35,7 @@ export function bundleMessage(b: Base, s: BundleState): Message {
   const r = bundle(s.n, s.base, s.step);
   if (r.steps === 0) return { tone: 'info', text: b.say(`${s.n} Dinge liegen einzeln da. Spiele ab: Immer ${s.base} werden zu einem Päckchen.`, `${s.n} objects lie loose. Press play: every ${s.base} become one packet.`) };
   const top = r.steps === 3;
+  if (b.veiled) return { tone: 'info', text: b.say(`Bündle selbst: Immer ${s.base} werden zu einem Päckchen.`, `Do the grouping yourself: every ${s.base} become one packet.`) };
   return {
     tone: 'info',
     text: b.say(
@@ -93,7 +94,8 @@ export function drawBundles(v: View, r: Rect, s: BundleState): void {
   const a = areas(v, r, bottom);
   drawTiles(v, a.tiles, TILES[s.base] ?? TILES[10]!);
   const m = a.main;
-  const res = bundle(s.n, s.base, s.step);
+  // verdeckt: nur die losen Dinge (die Angabe), keine Bündel
+  const res = bundle(s.n, s.base, v.veiled ? 0 : s.step);
   const levels = [3, 2, 1, 0].filter((k) => k <= res.steps);
   // Höhe nach Bedarf verteilen: größere Bündel brauchen mehr Platz
   const weight = levels.map((k) => (res.count[k] ? 1 + Math.min(3, (res.count[k]! * (k + 1)) / (k ? 6 : 40)) : 0.45));
@@ -105,14 +107,14 @@ export function drawBundles(v: View, r: Rect, s: BundleState): void {
     const h = (avail * weight[i]!) / total;
     const c = res.count[k]!;
     panel(v, { x: m.x, y: y + 1, w: m.w, h: h - 4 }, 0.035);
-    const label = `${v.veiled ? '?' : c} ${levelName(v, k, v.veiled ? 2 : c)}${k ? v.say(` (je ${big(s.base ** k)})`, ` (${big(s.base ** k)} each)`) : ''}`;
+    const label = `${c} ${levelName(v, k, c)}${k ? v.say(` (je ${big(s.base ** k)})`, ` (${big(s.base ** k)} each)`) : ''}`;
     text(v, label, m.x + 8, y + 17, { size: fitSize(v, label, m.w - 16, 13, 700), weight: 700 });
     const area: Rect = { x: m.x + 8, y: y + 23, w: m.w - 16, h: h - 31 };
-    if (!v.veiled && c && area.h > 4) {
+    if (c && area.h > 4) {
       const size = cell(area.w, area.h, c, k === 0 ? 30 : k === 1 ? 72 : k === 2 ? 120 : 170);
       const per = Math.max(1, Math.floor(area.w / size));
       for (let j = 0; j < c; j++) drawBundle(v, { x: area.x + (j % per) * size + size * 0.07, y: area.y + Math.floor(j / per) * size + size * 0.07, w: size * 0.86, h: size * 0.86 }, k, s.base);
-    } else if (v.veiled && i === levels.length - 1) veilCard(v, area);
+    }
     y += h;
   });
   // Stellenschreibweise unten
@@ -122,5 +124,5 @@ export function drawBundles(v: View, r: Rect, s: BundleState): void {
     const terms = digits.split('').map((d, i) => `${d} · ${big(10 ** (digits.length - 1 - i))}`);
     const line = s.base === 10 ? `${s.n} = ${terms.join(' + ')}` : `${s.n} = ${digits}_{${s.base}}`;
     text(v, line, m.x + m.w / 2, y + (v.compact ? 24 : 21), { size: 17, weight: 700, align: 'center', color: v.th.series[1]! });
-  } else paragraph(v, v.say('Die Menge ist immer dieselbe.', 'The amount is always the same.'), m.x, y + 6, m.w, { size: 12.5, color: v.th.muted, align: 'center' });
+  } else paragraph(v, v.veiled ? v.say('Bündle selbst.', 'Do the grouping yourself.') : v.say('Die Menge ist immer dieselbe.', 'The amount is always the same.'), m.x, y + 6, m.w, { size: 12.5, color: v.th.muted, align: 'center' });
 }
