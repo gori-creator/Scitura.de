@@ -55,7 +55,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/kreisgleichung` |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
-| `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | läuft (Sitzung A) | `ausbau/zahlensysteme` |
+| `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/zahlensysteme` |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/verteilungen` |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
