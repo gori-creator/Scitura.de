@@ -32,7 +32,7 @@ Darin ist $T$ die Temperatur in Kelvin ($T = \vartheta + 273{,}15$). Die Werte $
 
 ### Platinfühler PT100
 
-Er hat bei 0 °C genau 100 Ω. Nach der Norm DIN EN IEC 60751 steigt der Widerstand bei 100 °C auf 138,51 Ω, also um etwa 0,39 Ω je Grad. Die Änderung ist viel kleiner als beim Heißleiter, dafür fast linear und sehr gut wiederholbar.
+Er hat bei 0 °C genau 100 Ω. Nach der Norm DIN EN IEC 60751 steigt der Widerstand bei 100 °C auf 138,51 Ω, also im Mittel um etwa 0,385 Ω je Grad. Die Änderung ist viel kleiner als beim Heißleiter, dafür fast linear und sehr gut wiederholbar.
 
 ### Fotowiderstand
 

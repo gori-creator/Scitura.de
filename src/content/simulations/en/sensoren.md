@@ -32,7 +32,7 @@ where $T$ is the temperature in kelvin ($T = \vartheta + 273.15$). The values $R
 
 ### Platinum probe PT100
 
-It has exactly 100 Ω at 0 °C. According to IEC 60751 the resistance rises to 138.51 Ω at 100 °C, about 0.39 Ω per degree. The change is much smaller than for a thermistor, but almost linear and very repeatable.
+It has exactly 100 Ω at 0 °C. According to IEC 60751 the resistance rises to 138.51 Ω at 100 °C, on average about 0.385 Ω per degree. The change is much smaller than for a thermistor, but almost linear and very repeatable.
 
 ### Photoresistor
 
