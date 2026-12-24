@@ -42,13 +42,13 @@ $$ g_\text{th} = \frac{1}{\sqrt{R\,(1-V)}} - 1 $$
 
 As the light grows it uses up excited atoms and the gain drops until it equals the threshold (**saturation**). More reflection is not always better: with $R$ near 100 % much light stays inside but little comes out.
 
-Only standing waves fit between the mirrors (see the simulation on standing waves). Their frequencies are spaced by $\Delta\nu = c/(2L)$. Several such **modes** can run at once.
+Only standing waves fit between the mirrors (see [standing waves](../../oscillations-and-waves/standing-waves/)). Their frequencies are spaced by $\Delta\nu = c/(2L)$. Several such **modes** can run at once.
 
 ## Laser light compared
 
 - The **line width** is small but not zero. For a He–Ne laser about 1.5 GHz, roughly 0.002 nm. The **coherence length** is about $\lambda^2/\Delta\lambda \approx c/\Delta\nu$, here about 0.2 m. Stabilised lasers reach far more.
 - The beam is narrow but **not perfectly parallel**: diffraction opens it. For an ideal beam of diameter $d_0$ roughly $\theta = 4\lambda/(\pi d_0)$.
-- Coherent light shows interference particularly well (double slit and Mach–Zehnder interferometer).
+- Coherent light shows interference particularly well ([double slit and grating](../../optics/double-slit-grating/), [Mach–Zehnder interferometer](../mach-zehnder-interferometer/)).
 
 ## Safety (draft; the standard and the device label count)
 
@@ -134,6 +134,6 @@ The eye focuses the parallel light onto a spot of the order of 20 µm (assumptio
 - Let them guess before the graph: can a two-level system be inverted by pumping?
 - Compare the laser threshold with a barrel with a hole (loss) and a tap (gain): it only overflows if the inflow is large enough.
 - Read the safety rules together before every demonstration; let students look for the laser class on the device label.
-- Going further: line spectra, standing waves, double slit and potential well.
+- Going further: [line spectra](../line-spectra-energy-levels/), [standing waves](../../oscillations-and-waves/standing-waves/), [double slit](../../optics/double-slit-grating/) and [particle in a box](../particle-in-a-box/).
 
 Model limits: one atom with sharp levels, rate equations without the time course of the atoms, a simplified resonator with one 100 % mirror and rough values for the light sources. Safety figures are a draft.

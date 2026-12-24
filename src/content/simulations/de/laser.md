@@ -42,13 +42,13 @@ $$ g_\text{th} = \frac{1}{\sqrt{R\,(1-V)}} - 1 $$
 
 Wächst das Licht, verbraucht es angeregte Atome, und die Verstärkung sinkt, bis sie genau der Schwelle entspricht (**Sättigung**). Mehr Spiegelung ist nicht immer besser: Bei $R$ nahe 100 % bleibt zwar viel Licht im Resonator, aber nur wenig kommt heraus.
 
-Zwischen den Spiegeln passen nur stehende Wellen (siehe die Simulation zu stehenden Wellen). Ihre Frequenzen haben den Abstand $\Delta\nu = c/(2L)$. In einer Röhre können mehrere solche **Moden** gleichzeitig laufen.
+Zwischen den Spiegeln passen nur stehende Wellen (siehe [Stehende Wellen](../../schwingungen-und-wellen/stehende-wellen/)). Ihre Frequenzen haben den Abstand $\Delta\nu = c/(2L)$. In einer Röhre können mehrere solche **Moden** gleichzeitig laufen.
 
 ## Laserlicht im Vergleich
 
 - Die **Linienbreite** ist schmal, aber nicht null. Beim He-Ne-Laser etwa 1,5 GHz, also rund 0,002 nm. Die **Kohärenzlänge** ist ungefähr $\lambda^2/\Delta\lambda \approx c/\Delta\nu$, hier etwa 0,2 m. Stabilisierte Laser erreichen viel mehr.
 - Der Strahl ist eng, aber **nicht völlig parallel**: Beugung öffnet ihn. Für einen idealen Strahl vom Durchmesser $d_0$ gilt ungefähr $\theta = 4\lambda/(\pi d_0)$.
-- Kohärentes Licht zeigt Interferenz besonders gut (Doppelspalt und Mach-Zehnder-Interferometer).
+- Kohärentes Licht zeigt Interferenz besonders gut ([Doppelspalt und Gitter](../../optik/doppelspalt-gitter/), [Mach-Zehnder-Interferometer](../mach-zehnder-interferometer/)).
 
 ## Sicherheit (Entwurf, maßgeblich sind Norm und Geräteschild)
 
@@ -134,6 +134,6 @@ Das Auge bündelt das parallele Licht auf einen Fleck von Größenordnung 20 µm
 - Vor dem Diagramm schätzen lassen: Kann ein Zwei-Niveau-System durch Pumpen invertiert werden?
 - Die Laserschwelle mit dem Wasserfass-Bild vergleichen: Ein Loch (Verlust) und ein Zufluss (Verstärkung), erst bei genügend Zufluss läuft es über.
 - Sicherheitsregeln vor jedem Demonstrationsversuch gemeinsam lesen; die Laserklasse auf dem Geräteschild suchen lassen.
-- Zur Vertiefung: Linienspektren, stehende Wellen, Doppelspalt und Potentialtopf.
+- Zur Vertiefung: [Linienspektren](../linienspektren-energieniveaus/), [stehende Wellen](../../schwingungen-und-wellen/stehende-wellen/), [Doppelspalt](../../optik/doppelspalt-gitter/) und [Potentialtopf](../potentialtopf/).
 
 Modellgrenzen: Ein Atom mit scharfen Niveaus, Ratengleichungen ohne Zeitverlauf der Atome, ein vereinfachter Resonator mit einem 100-%-Spiegel und Richtwerte für die Lichtquellen. Zahlen zur Sicherheit sind Entwurf.
