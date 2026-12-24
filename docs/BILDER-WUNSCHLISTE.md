@@ -58,6 +58,66 @@ Zahlzeichen, Ziffern und Bündel zeichnet die Simulation selbst; die Fotos zeige
 12. `steintafel.webp`: A blank rectangular stone plaque with a carved moulded frame, as built into an old house wall, smooth empty face, front view. No inscription.
 13. `zahlensysteme.webp` (Titelbild): Stil und Rahmen aus `docs/VORSCHAUBILDER.md`, `<MOTIV>` = three neat groups of small round counters bundled in frames on the left, next to a clay tablet with simple wedge marks and an abacus, arranged in a calm row.
 
+## Runde 157 · Physik: Bilder für `baendermodell` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r157-<lauf>`.
+
+Bänderschemata, Elektronen, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Stoffe, Bauteile und Geräte dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/baendermodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `magnesiumband.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 2 | `leuchtdioden-farben.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 3 | `cadmiumgelb.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 4 | `pt100-fuehler.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 5 | `fieberthermometer.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 6 | `schwebeversuch.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 7 | `stickstoffgefaess.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 8 | `mrt-geraet.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 9 | `magnetschwebebahn.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 10 | `supraleiterkabel.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 11 | `beschleunigermagnet.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Leiter/Halbleiter/Isolator (Magnesium); Üben | ca. 170 × 130 / ca. 110 × 90 | aufgerolltes Band |
+| 2 | Licht (Leuchtdiode); Üben | ca. 170 × 130 / ca. 110 × 90 | drei LEDs in Rot, Grün, Blau |
+| 3 | Licht (Cadmiumsulfid) | ca. 170 × 130 / ca. 110 × 90 | gelbes Pulver in Schale |
+| 4 | Widerstand (Messfühler); Üben | ca. 170 × 130 / ca. 110 × 90 | Metallhülse mit Kabel |
+| 5 | Widerstand (Messfühler); Üben | ca. 170 × 130 / ca. 110 × 90 | Thermometer mit leerer Anzeige |
+| 6 | Supraleitung (Schweben); Üben | ca. 170 × 130 / ca. 110 × 90 | Magnet über schwarzer Scheibe |
+| 7 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Gefäß mit Nebel |
+| 8 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Ring mit Liege |
+| 9 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Zug über Fahrbahn |
+| 10 | Supraleitung (Widerstand); Üben | ca. 170 × 130 / ca. 110 × 90 | Querschnitt mit Bändern |
+| 11 | Supraleitung (Widerstand); Üben | ca. 170 × 130 / ca. 110 × 90 | blaues Rohr auf Stützen |
+
+### Prompts
+
+1. > A loosely coiled ribbon of silvery-grey magnesium metal, matte surface
+2. > Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible
+3. > A small glass dish with a neat heap of bright yellow pigment powder
+4. > A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable
+5. > A generic white digital clinical thermometer with a blank display and a metal tip
+6. > A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist
+7. > A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing
+8. > A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table
+9. > A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering
+10. > A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation
+11. > A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/baendermodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| T | `baendermodell` | a shiny silicon wafer lying next to a coil of copper wire and a clear cut diamond, behind them two broad horizontal glowing bands of light separated by a dark gap with a few small glowing dots jumping across | offen |
+
 ## Runde 158 · Physik: Bilder für `tunneleffekt` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r158-<lauf>`.
