@@ -11,7 +11,7 @@ export interface Areas {
 }
 
 /** Breit: Bild links, Spalte rechts. Schmal: Bild oben, Spalte darunter. */
-export function areas(v: View, r: Rect, bottom: number, share = 0.56): Areas {
+export function areas(v: View, r: Rect, bottom: number, share = 0.56, bare = false): Areas {
   const top = v.top ?? 32;
   if (v.compact) {
     const h = Math.min(r.w, Math.round((bottom - top) * share));
@@ -20,7 +20,7 @@ export function areas(v: View, r: Rect, bottom: number, share = 0.56): Areas {
       side: { x: 8, y: top + h + 6, w: r.w - 16, h: bottom - top - h - 6 },
     };
   }
-  const w = Math.round((r.w - 24) * 0.6);
+  const w = Math.round((r.w - 24) * (bare ? 0.67 : 0.6));
   return {
     plot: { x: 8, y: top, w, h: bottom - top },
     side: { x: w + 16, y: top, w: r.w - w - 24, h: bottom - top },
@@ -113,8 +113,8 @@ function fitWidth(v: View, s: string, size: number): number {
 
 /** Zeile „z = 30x + 20y → möglichst groß“ */
 export function goalText(v: View, p: number, q: number, goal: 'max' | 'min', name?: Txt): string {
-  const dir = goal === 'max' ? v.say('möglichst groß', 'as large as possible') : v.say('möglichst klein', 'as small as possible');
-  return `${name ? `${name[v.lang]}: ` : ''}z = ${linear(v, p, q)} ${v.say('soll', 'should be')} ${dir}.`;
+  const dir = goal === 'max' ? v.say('möglichst groß sein', 'be as large as possible') : v.say('möglichst klein sein', 'be as small as possible');
+  return `${name ? `${name[v.lang]}: ` : ''}z = ${linear(v, p, q)} ${v.say('soll', 'should')} ${dir}.`;
 }
 
 export const axisLabels = (v: View, s: Story): { xLabel: string; yLabel: string } => ({ xLabel: s.xAxis[v.lang], yLabel: s.yAxis[v.lang] });

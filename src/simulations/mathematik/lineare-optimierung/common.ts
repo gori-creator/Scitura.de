@@ -248,6 +248,10 @@ export const rel = (v: Base, x: number): string => `${v.fmt.rel(x, 2)} ${n2(v, x
 export const point = (v: Base, p: Pt): string => `(${n2(v, p[0])} | ${n2(v, p[1])})`;
 /** Näherungszeichen, wenn eine Koordinate gerundet ist. */
 export const exactPoint = (v: Base, p: Pt): boolean => v.fmt.rel(p[0], 2) === '=' && v.fmt.rel(p[1], 2) === '=';
+/** Punkt mit „≈“, wenn eine Koordinate gerundet ist. */
+export const at = (v: Base, p: Pt): string => `${exactPoint(v, p) ? '' : '≈ '}${point(v, p)}`;
+/** „z = 260 €“ oder „z ≈ 26,67 €“ */
+export const zText = (v: Base, x: number, unit: string): string => `z ${v.fmt.rel(x, 2)} ${money(v, x, unit)}`;
 /** Zielwert mit Einheit */
 export const money = (v: Base, x: number, unit: string): string => `${n2(v, x)}${unit ? ` ${unit}` : ''}`;
 

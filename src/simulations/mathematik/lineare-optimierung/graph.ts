@@ -5,7 +5,7 @@
  */
 import { drawArrowHead, withAlpha, type Rect } from '../../../sim-core';
 import { badge, colorOf, measure, text, type View } from './common';
-import { region, type Constraint, type Pt } from './model';
+import { region, vertices, type Constraint, type Pt } from './model';
 
 export interface Graph {
   r: Rect;
@@ -174,9 +174,13 @@ export function badgeSpot(a: Graph, lines: readonly { a: number; b: number; c: n
 }
 
 /** Randgeraden mit Nummern. `show` legt fest, welche Nummern gezeichnet werden; `active` ist dicker. */
-export function constraintLines(v: View, a: Graph, cons: readonly Constraint[], show: number = cons.length, active = -1): void {
+export function constraintLines(v: View, a: Graph, cons: readonly Constraint[], show: number = cons.length, active = -1, between?: () => void): void {
   const shown = cons.slice(0, show);
+  // Scheiben nicht auf Ecken setzen
+  for (const vx of vertices(shown)) a.used.push({ x: a.X(vx.pt[0]), y: a.Y(vx.pt[1]), r: 9 });
   shown.forEach((k, i) => stroke(v, a, k, colorOf(v, i), i === active ? 3.5 : 2));
+  // Zielgerade o. Ä. unter den Scheiben
+  between?.();
   shown.forEach((_, i) => {
     const p = badgeSpot(a, shown, i);
     if (!p) return;

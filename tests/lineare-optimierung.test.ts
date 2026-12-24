@@ -27,6 +27,7 @@ import { CASES, ownStory, STORIES } from '../src/simulations/mathematik/lineare-
 import { BASIC_TYPES, CASE_ANSWERS, checkTask, makeTask, MAX_TASK, parseNumber, TASK_TYPES } from '../src/simulations/mathematik/lineare-optimierung/tasks';
 import { CAPTIONS, IMAGES } from '../src/simulations/mathematik/lineare-optimierung/tiles';
 import { Formatter } from '../src/sim-core';
+import { sanitize } from '../src/sim-core/params';
 
 const has = (list: readonly Pt[], x: number, y: number) => list.some((p) => Math.abs(p[0] - x) < 1e-6 && Math.abs(p[1] - y) < 1e-6);
 const base = { fmt: new Formatter('de'), say: (de: string) => de, veiled: false, lang: 'de' as const };
@@ -200,6 +201,15 @@ describe('Feste Prüfwerte (von Hand gerechnet)', () => {
     for (const i of [0, 1]) expect(isRedundant(CASES.ueber.cons, i)).toBe(false);
   });
 
+  it('die Proben bei leerem und offenem Gebiet stimmen', () => {
+    const leer = CASES.leer.cons;
+    expect([isFeasible([leer[0]!], [2, 1]), isFeasible([leer[1]!], [2, 1])]).toEqual([true, false]);
+    expect([isFeasible([leer[0]!], [5, 4]), isFeasible([leer[1]!], [5, 4])]).toEqual([false, true]);
+    for (const x of [4, 10, 100]) expect(isFeasible(CASES.offen.cons, [x, 0])).toBe(true);
+    expect(isFeasible(CASES.offenmin.cons, [0.5, 3.5])).toBe(true);
+    expect(2 * 0.5 + 3 * 3.5).toBe(11.5);
+  });
+
   it('ganzer Strahl und z = 0', () => {
     const cons: Constraint[] = [{ a: 0, b: 1, c: 3 }];
     expect(solve(cons, 0, 1, 'max').status).toBe('ray');
@@ -252,6 +262,39 @@ describe('Feste Prüfwerte (von Hand gerechnet)', () => {
   });
 });
 
+describe('Kaputte Werte aus Links', () => {
+  it('negative, zu große und unsinnige Zahlen werden auf den Bereich begrenzt', () => {
+    for (const d of def.params) {
+      if (d.type !== 'number') continue;
+      for (const bad of [-5, 1e9, 'abc', NaN, Infinity, '']) {
+        const v = sanitize(d, bad) as number;
+        expect(Number.isFinite(v)).toBe(true);
+        expect(v).toBeGreaterThanOrEqual(d.min);
+        expect(v).toBeLessThanOrEqual(d.max);
+      }
+    }
+    for (const d of def.params) if (d.type === 'choice') expect(sanitize(d, 'quatsch')).toBe(d.default);
+  });
+
+  it('eigene Bedingungen an allen Bereichsgrenzen ergeben immer ein Ergebnis ohne NaN', () => {
+    const coef = [0, 6];
+    for (const a1 of coef)
+      for (const b1 of coef)
+        for (const a2 of coef)
+          for (const b2 of coef)
+            for (const r1 of ['le', 'ge'])
+              for (const r2 of ['le', 'ge'])
+                for (const [c1, c2, p] of [[1, 30, 0], [30, 1, 50]] as const)
+                  for (const goal of ['max', 'min'] as const) {
+                    const s = ownStory({ a1, b1, c1, r1, a2, b2, c2, r2, goal, p, q: 50 - p });
+                    const sol = solve(s.cons, s.p, s.q, s.goal);
+                    expect(Number.isFinite(s.xmax) && Number.isFinite(s.ymax)).toBe(true);
+                    if (sol.value !== null) expect(Number.isFinite(sol.value)).toBe(true);
+                    for (const x of sol.best) expect(x.every(Number.isFinite)).toBe(true);
+                  }
+  });
+});
+
 describe('Aufgaben 1–999', () => {
   const numbers = Array.from({ length: MAX_TASK }, (_, i) => i + 1);
 
@@ -294,7 +337,7 @@ describe('Aufgaben 1–999', () => {
     for (const n of numbers) {
       const t = makeTask(n);
       const q = nums(t.question.de);
-      const cons: Constraint[] = [...q.matchAll(/(?<![\w.])(-?)(\d*)x(?: \+ (\d*)y)? (≤|≥) (\d+)/g)].filter((m) => Number(m[5]) > 0).map((m) => ({ a: (m[1] ? -1 : 1) * Number(m[2] || 1), b: m[0].includes('y') ? Number(m[3] || 1) : 0, c: Number(m[5]), ge: m[4] === '≥' }));
+      const cons: Constraint[] = [...q.matchAll(/(?:^|[^\w.])(-?)(\d*)x(?: \+ (\d*)y)? (≤|≥) (\d+)/g)].filter((m) => Number(m[5]) > 0).map((m) => ({ a: (m[1] ? -1 : 1) * Number(m[2] || 1), b: m[0].includes('y') ? Number(m[3] || 1) : 0, c: Number(m[5]), ge: m[4] === '≥' }));
       const goal = /z = (\d*)x \+ (\d*)y/.exec(q);
       const p = goal ? Number(goal[1] || 1) : 0;
       const w = goal ? Number(goal[2] || 1) : 0;

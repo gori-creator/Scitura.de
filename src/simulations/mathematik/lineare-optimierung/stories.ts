@@ -42,8 +42,8 @@ export interface Story {
   table: { rows: { name: Txt; x: string; y: string; limit: Txt }[]; xHead: Txt; yHead: Txt; limitHead: Txt };
   /** Ganzzahligkeit sinnvoll (Stückzahlen)? */
   whole: boolean;
-  tiles: [ImageKey, ImageKey];
-  more: [ImageKey, ImageKey];
+  tiles: readonly ImageKey[];
+  more: readonly ImageKey[];
 }
 
 export const STORIES: Record<Exclude<StoryId, 'eigen'>, Story> = {
@@ -116,8 +116,8 @@ export const STORIES: Record<Exclude<StoryId, 'eigen'>, Story> = {
     ],
     aim: T('Ein Korb Brötchen bringt 8 € Gewinn, ein Korb Brote 10 €. Der Gewinn soll möglichst groß sein.', 'A basket of rolls earns 8 € profit, a basket of bread 10 €. The profit should be as large as possible.'),
     table: {
-      xHead: T('je Korb Brötchen', 'per basket of rolls'),
-      yHead: T('je Korb Brote', 'per basket of bread'),
+      xHead: T('Brötchen', 'rolls'),
+      yHead: T('Brote', 'bread'),
       limitHead: T('vorhanden', 'available'),
       rows: [
         { name: T('Mehl (kg)', 'flour (kg)'), x: '2', y: '3', limit: T('24', '24') },
@@ -126,7 +126,7 @@ export const STORIES: Record<Exclude<StoryId, 'eigen'>, Story> = {
       ],
     },
     whole: true,
-    tiles: ['broetchen', 'brote'],
+    tiles: ['broetchen', 'brot'],
     more: ['ofen', 'mehl'],
   },
   fest: {
@@ -168,7 +168,7 @@ export const STORIES: Record<Exclude<StoryId, 'eigen'>, Story> = {
     },
     whole: true,
     tiles: ['muffins', 'limokrug'],
-    more: ['festtisch', 'muenzen'],
+    more: ['kuchen', 'muenzen'],
   },
   futter: {
     id: 'futter',
@@ -208,7 +208,7 @@ export const STORIES: Record<Exclude<StoryId, 'eigen'>, Story> = {
       ],
     },
     whole: false,
-    tiles: ['futtersack', 'koerner'],
+    tiles: ['futtersack', 'mehl'],
     more: ['waage', 'haferflocken'],
   },
 };
@@ -261,8 +261,8 @@ export function ownStory(v: OwnValues): Story {
     aim: T('', ''),
     table: { rows: [], xHead: T('', ''), yHead: T('', ''), limitHead: T('', '') },
     whole: false,
-    tiles: ['notizblock', 'lineal'],
-    more: ['laptop', 'lupe'],
+    tiles: [],
+    more: [],
   };
 }
 
@@ -280,7 +280,9 @@ export interface SpecialCase {
   xmax: number;
   ymax: number;
   text: Txt;
-  tiles: [ImageKey, ImageKey];
+  /** Probe mit Zahlen für die Fälle ohne Fotos */
+  check?: Txt;
+  tiles: readonly ImageKey[];
 }
 
 const OPEN: Constraint[] = [
@@ -302,7 +304,8 @@ export const CASES: Record<CaseId, SpecialCase> = {
     xmax: 9,
     ymax: 9,
     text: T('Die Bedingungen widersprechen sich: x + y kann nicht höchstens 4 und zugleich mindestens 7 sein. Das Gebiet ist leer, es gibt kein Optimum.', 'The constraints contradict each other: x + y cannot be at most 4 and at least 7 at the same time. The region is empty, there is no optimum.'),
-    tiles: ['balkenwaage', 'klemmbrett'],
+    check: T('Probe: (2 | 1) hat x + y = 3, das verletzt ②. (5 | 4) hat x + y = 9, das verletzt ①.', 'Check: (2 | 1) has x + y = 3, which violates ②. (5 | 4) has x + y = 9, which violates ①.'),
+    tiles: [],
   },
   offen: {
     title: T('Kein Maximum', 'No maximum'),
@@ -313,7 +316,8 @@ export const CASES: Record<CaseId, SpecialCase> = {
     xmax: 10,
     ymax: 10,
     text: T('Das Gebiet ist nach rechts offen. Zu jedem Punkt gibt es einen mit größerem z = 2x + y. Es gibt kein Maximum.', 'The region is open to the right. For every point there is one with a larger z = 2x + y. There is no maximum.'),
-    tiles: ['kiste', 'notizblock'],
+    check: T('Probe: (4 | 0) gibt z = 8, (10 | 0) gibt 20, (100 | 0) gibt 200. Alle drei sind erlaubt.', 'Check: (4 | 0) gives z = 8, (10 | 0) gives 20, (100 | 0) gives 200. All three are allowed.'),
+    tiles: [],
   },
   offenmin: {
     title: T('Offen, aber mit Minimum', 'Open, but with a minimum'),
@@ -324,7 +328,8 @@ export const CASES: Record<CaseId, SpecialCase> = {
     xmax: 10,
     ymax: 10,
     text: T('Dasselbe offene Gebiet: Beim Minimieren von z = 2x + 3y stört das nicht. Das Minimum liegt in der Ecke (4 | 0) und ist 8.', 'The same open region: when minimising z = 2x + 3y this does not matter. The minimum is at the vertex (4 | 0) and equals 8.'),
-    tiles: ['muenzen', 'sparschwein'],
+    check: T('Beide Ecken: (4 | 0) gibt z = 8, (0,5 | 3,5) gibt z = 11,5. Nach außen wird z größer.', 'Both vertices: (4 | 0) gives z = 8, (0.5 | 3.5) gives z = 11.5. Further out z gets larger.'),
+    tiles: [],
   },
   kante: {
     title: T('Eine ganze Kante ist optimal', 'A whole edge is optimal'),
@@ -335,7 +340,7 @@ export const CASES: Record<CaseId, SpecialCase> = {
     xmax: 10,
     ymax: 10,
     text: T('Die Zielgerade ist parallel zur Kante des Holzes. Alle Punkte zwischen (6 | 4) und (8 | 0) bringen z = 160.', 'The objective line is parallel to the wood edge. All points between (6 | 4) and (8 | 0) give z = 160.'),
-    tiles: ['bretter', 'lineal'],
+    tiles: ['bretter', 'tisch'],
   },
   ueber: {
     title: T('Eine überflüssige Bedingung', 'A redundant constraint'),
@@ -346,6 +351,6 @@ export const CASES: Record<CaseId, SpecialCase> = {
     xmax: 13,
     ymax: 13,
     text: T('Die Gerade x + y = 12 berührt das Vieleck nirgends: Schon Holz und Arbeitszeit lassen x + y höchstens 10 werden. Die Bedingung ändert nichts.', 'The line x + y = 12 touches the polygon nowhere: wood and working time already keep x + y at 10 at most. The constraint changes nothing.'),
-    tiles: ['lupe', 'holzwuerfel'],
+    tiles: ['tisch', 'stuhl'],
   },
 };

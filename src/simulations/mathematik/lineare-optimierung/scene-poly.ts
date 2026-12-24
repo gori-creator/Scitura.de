@@ -1,6 +1,6 @@
 /** Ansicht „Vieleck“: Ecken antippen und als Schnittpunkte berechnen. */
 import { type Rect } from '../../../sim-core';
-import { equation, footer, LETTERS, linear, n2, paragraph, paraHeight, panel, point, rel, titleRow, type Base, type Message, type View } from './common';
+import { at, equation, exactPoint, footer, LETTERS, linear, n2, paragraph, paraHeight, panel, point, rel, titleRow, type Base, type Message, type View } from './common';
 import { constraintLines, corner, dot, fillRegion, graph } from './graph';
 import { areas, axisLabels, Column, legend } from './layout';
 import { lineOf, recession, vertices, type Constraint, type Pt, type Vertex } from './model';
@@ -44,13 +44,13 @@ export function polyMessage(b: Base, s: PolyState): Message {
   if (!vs.length) return { tone: 'no', text: b.say('Kein Punkt erfüllt alle Bedingungen: Es gibt kein Vieleck.', 'No point satisfies all constraints: there is no polygon.') };
   const vx = vs[s.corner - 1];
   if (!vx || b.veiled) return { tone: 'info', text: b.say('Jede Ecke ist der Schnittpunkt von zwei Randgeraden. Tippe eine Ecke an.', 'Each vertex is where two boundary lines cross. Tap a vertex.') };
-  return { tone: 'info', text: b.say(`Ecke ${LETTERS[s.corner - 1]} = ${point(b, vx.pt)}: Hier sind zwei Bedingungen gleichzeitig genau ausgeschöpft.`, `Vertex ${LETTERS[s.corner - 1]} = ${point(b, vx.pt)}: here two constraints are used up exactly.`) };
+  return { tone: 'info', text: b.say(`Ecke ${LETTERS[s.corner - 1]} ${exactPoint(b, vx.pt) ? '=' : '≈'} ${point(b, vx.pt)}: Hier sind zwei Bedingungen gleichzeitig genau ausgeschöpft.`, `Vertex ${LETTERS[s.corner - 1]} ${exactPoint(b, vx.pt) ? '=' : '≈'} ${point(b, vx.pt)}: here two constraints are used up exactly.`) };
 }
 
 export function polyResult(b: Base, s: PolyState): string {
   const vs = vertices(s.story.cons);
   if (!vs.length) return b.say('Gebiet leer', 'region empty');
-  return vs.map((v, i) => `${LETTERS[i]} ${point(b, v.pt)}`).join(', ') + (recession(s.story.cons).length ? b.say('; Gebiet unbegrenzt', '; region unbounded') : '');
+  return vs.map((v, i) => `${LETTERS[i]} ${at(b, v.pt)}`).join(', ') + (recession(s.story.cons).length ? b.say('; Gebiet unbegrenzt', '; region unbounded') : '');
 }
 
 export function drawPoly(v: View, r: Rect, s: PolyState): void {
@@ -59,7 +59,7 @@ export function drawPoly(v: View, r: Rect, s: PolyState): void {
   const open = recession(story.cons).length > 0;
   titleRow(v, open ? v.say('Das Planungsgebiet (nach außen offen)', 'The feasible region (open)') : v.say('Das Planungsvieleck', 'The feasible polygon'), r.w);
   const bottom = footer(v, r, polyMessage(v, s));
-  const A = areas(v, r, bottom, 0.54);
+  const A = areas(v, r, bottom, story.tiles.length ? 0.54 : 0.66, !story.tiles.length);
   const a = graph(v, A.plot, { xmax: story.xmax, ymax: story.ymax, ...axisLabels(v, story) });
   fillRegion(v, a, story.cons);
   for (const vx of vs) a.used.push({ x: a.X(vx.pt[0]), y: a.Y(vx.pt[1]), r: 9 });
@@ -74,7 +74,7 @@ export function drawPoly(v: View, r: Rect, s: PolyState): void {
   const col = new Column(v, A.side);
   if (!v.compact || sel < 0) legend(col, story.cons, { equations: true, names: story.names });
   if (sel >= 0 && !v.veiled) {
-    const lines = [`${v.say('Ecke', 'Vertex')} ${LETTERS[sel]}:`, ...intersectionSteps(v, story.cons, vs[sel]!), `${LETTERS[sel]} ${v.fmt.rel(vs[sel]!.pt[0], 2) === '=' && v.fmt.rel(vs[sel]!.pt[1], 2) === '=' ? '=' : '≈'} ${point(v, vs[sel]!.pt)}`];
+    const lines = [`${v.say('Ecke', 'Vertex')} ${LETTERS[sel]}:`, ...intersectionSteps(v, story.cons, vs[sel]!), `${LETTERS[sel]} ${exactPoint(v, vs[sel]!.pt) ? '=' : '≈'} ${point(v, vs[sel]!.pt)}`];
     const size = v.compact ? 12.5 : 13.5;
     const heights = lines.map((l) => paraHeight(v, l, col.r.w - 20, size));
     const rect = col.rect(heights.reduce((x, y) => x + y, 0) + 12);

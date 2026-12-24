@@ -73,7 +73,7 @@ export function drawHalf(v: View, r: Rect, s: HalfState): { graph: Graph } {
   const story = s.story;
   titleRow(v, v.say(`Halbebenen: ${c} von ${story.cons.length} Bedingungen`, `Half-planes: ${c} of ${story.cons.length} constraints`), r.w);
   const bottom = footer(v, r, halfMessage(v, s));
-  const A = areas(v, r, bottom);
+  const A = areas(v, r, bottom, story.tiles.length ? 0.56 : 0.66, !story.tiles.length);
   const a = graph(v, A.plot, { xmax: story.xmax, ymax: story.ymax, ...axisLabels(v, story) });
   const cons = story.cons.slice(0, c);
   fillRegion(v, a, c ? cons : AXIS_CONSTRAINTS);

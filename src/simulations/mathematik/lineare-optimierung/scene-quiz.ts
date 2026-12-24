@@ -48,29 +48,47 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   y += 26;
   const bottom = c.y + c.h - 10;
   const full = c.w - 28;
-  const w = wide ? Math.round(full * 0.56) : full;
   const solved = showsSolution(s) && !v.veiled;
   const hasFigure = !!task.figure && (task.figure.inQuestion === true || solved);
+  // Breit mit Bild: zwei Spalten; sonst Text über die ganze Breite, Fotos darunter
+  const columns = wide && hasFigure;
+  const w = columns ? Math.round(full * 0.56) : full;
+  const grid = wide && !hasFigure ? 2 : 1;
+  // ohne Fotos werden Schrift und Antwortfelder größer und stehen mittig, damit der Platz genutzt ist
+  const roomy = task.tiles.length === 0 && (wide || !hasFigure);
+  const qStyle = { size: wide ? (roomy ? 22 : 18) : roomy ? 15.5 : 13.5, weight: 500 };
+  const oSize = wide ? (roomy ? 19 : 16) : roomy ? 15 : 13;
+  const cw = (w - (grid - 1) * 10) / grid;
+  const gap = wide ? (roomy ? 12 : 8) : roomy ? 9 : 5;
+  const minH = wide ? (roomy ? 72 : 44) : roomy ? 48 : 30;
+  const height = Math.max(minH, ...(task.options ?? []).map((o) => wrap(v, o[v.lang], cw - 46, oSize).length * 19 + 10));
+  const tipStyle = { size: wide ? 14 : 12.5, color: v.th.muted };
+  const tip = `${v.say('Tipp', 'Hint')}: ${task.tip[v.lang]}`;
+  if (roomy && !solved) {
+    const answers = task.options ? 18 + Math.ceil(task.options.length / grid) * (height + gap) : 100;
+    const verdict = s.verdict ? 28 : 0;
+    const total = paraHeight(v, task.question[v.lang], w, qStyle.size, qStyle.weight) + 18 + answers + verdict + paraHeight(v, tip, w - 20, tipStyle.size) + 20;
+    y += Math.max(0, (bottom - y - total) / 2);
+  }
 
-  y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 16 : 13.5, weight: 500 }) + 8;
+  y += paragraph(v, task.question[v.lang], x, y, w, qStyle) + (roomy ? 18 : 8);
 
   if (task.options) {
-    const size = wide ? 14 : 13;
     text(v, v.say('Tippe eine Antwort an, dann „Prüfen“.', 'Tap an answer, then “Check”.'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 18;
     task.options.forEach((o, i) => {
-      const lines = wrap(v, o[v.lang], w - 46, size);
-      const h = Math.max(wide ? 36 : 30, lines.length * 17 + 10);
-      const rect: Rect = { x, y, w, h };
+      const lines = wrap(v, o[v.lang], cw - 46, oSize);
+      const rect: Rect = { x: x + (i % grid) * (cw + 10), y: y + Math.floor(i / grid) * (height + gap), w: cw, h: height };
       const chosen = s.answer === String(i + 1);
       const right = solved && task.answer === i + 1;
       const color = right ? v.th.series[2]! : chosen ? v.th.series[1]! : accent;
       box(v, rect, color, { active: chosen || right });
-      text(v, right ? '✓' : String(i + 1), x + 12, y + h / 2 + 1, { size: 13, weight: 700, base: 'middle' });
-      lines.forEach((ln, k) => text(v, ln, x + 34, y + h / 2 - ((lines.length - 1) * 17) / 2 + k * 17 + 4.5, { size }));
+      const mid = rect.y + rect.h / 2;
+      text(v, right ? '✓' : String(i + 1), rect.x + 12, mid + 1, { size: 13, weight: 700, base: 'middle' });
+      lines.forEach((ln, k) => text(v, ln, rect.x + 34, mid - ((lines.length - 1) * 17) / 2 + k * 17 + 4.5, { size: oSize }));
       v.hit(`qa:${i + 1}`, rect, o[v.lang]);
-      y += h + (wide ? 8 : 5);
     });
+    y += Math.ceil(task.options.length / grid) * (height + gap);
   } else {
     const rect: Rect = { x, y, w: Math.min(w, 340), h: 42 };
     box(v, rect, accent, { active: s.answer !== '' });
@@ -89,6 +107,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
           : v.say('✗ Noch nicht. Versuch es noch einmal.', '✗ Not yet. Try once more.');
     y += paragraph(v, msg, x, y, w, { size: 14, weight: 700 }) + 4;
   }
+  if (!solved) {
+    const h = paraHeight(v, tip, w - 20, tipStyle.size) + 12;
+    if (y + h < bottom - (wide ? 0 : task.tiles.length ? 100 : 0)) {
+      panel(v, { x, y: y + 2, w, h }, 0.04);
+      paragraph(v, tip, x + 10, y + 7, w - 20, tipStyle);
+      y += h + 8;
+    }
+  }
   if (solved) {
     const sol = task.solution[v.lang];
     const size = wide ? 14 : 12.5;
@@ -99,14 +125,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
 
   // Bild zur Aufgabe und Fotos füllen den Rest
-  const area: Rect = wide ? { x: x + w + 14, y: c.y + 42, w: c.x + c.w - 14 - (x + w + 14), h: bottom - (c.y + 42) } : { x, y: y + 2, w: full, h: bottom - y - 2 };
+  const area: Rect = columns ? { x: x + w + 14, y: c.y + 42, w: c.x + c.w - 14 - (x + w + 14), h: bottom - (c.y + 42) } : { x, y: y + 2, w: full, h: bottom - y - 2 };
   if (hasFigure && area.h >= 130) {
-    const fh = wide ? Math.min(area.h - 108, area.w * 1.05) : area.h > 290 ? area.h - 100 : area.h;
-    figure(v, { x: area.x, y: area.y, w: area.w, h: fh }, task, solved);
-    fillTiles(v, { x: area.x, y: area.y + fh + 8, w: area.w, h: area.h - fh - 8 }, task.tiles);
-  } else if (wide) {
-    fillTiles(v, area, task.tiles);
-  } else fillTiles(v, { ...area, y: area.h > 220 ? area.y + (area.h - 220) / 2 : area.y, h: Math.min(area.h, 220) }, task.tiles);
-  // Breit, links unten frei: weitere Fläche mit Fotos der Geschichte füllen
-  if (wide && bottom - y > 120) fillTiles(v, { x, y: y + 4, w, h: Math.min(bottom - y - 4, 170) }, ['notizblock', 'lineal']);
+    const photos = task.tiles.length > 0;
+    const fh = !photos ? Math.min(area.h, area.w * 1.35) : columns ? Math.min(area.h - 108, area.w * 1.05) : area.h > 290 ? area.h - 100 : area.h;
+    const fy = photos ? area.y : area.y + (area.h - fh) / 2;
+    figure(v, { x: area.x, y: fy, w: area.w, h: fh }, task, solved);
+    if (photos) fillTiles(v, { x: area.x, y: area.y + fh + 8, w: area.w, h: area.h - fh - 8 }, task.tiles);
+  } else if (wide) fillTiles(v, area, task.tiles);
+  else fillTiles(v, area.h > 250 ? { ...area, y: area.y + (area.h - 250) / 2, h: 250 } : area, task.tiles);
 }

@@ -12,33 +12,19 @@ export const IMAGES = {
   bretter: 'bretterstapel.webp',
   hobelbank: 'hobelbank.webp',
   broetchen: 'broetchenkorb.webp',
-  brote: 'brotkorb.webp',
   ofen: 'backofen.webp',
   muffins: 'muffinblech.webp',
   limokrug: 'limonadenkrug.webp',
-  festtisch: 'kuchenstand.webp',
   futtersack: 'futtersack.webp',
-  koerner: 'koernerschaufel.webp',
   mehl: 'weizenaehren.webp',
   kuchen: 'blechkuchen.webp',
   brot: 'brot.webp',
   muenzen: 'muenzen.webp',
   sparschwein: 'sparschwein.webp',
   waage: 'digitalwaage.webp',
-  balkenwaage: 'balkenwaage.webp',
   haferflocken: 'haferflocken.webp',
-  messbecher: 'messbecher.webp',
-  zitronensaft: 'zitronensaft.webp',
   eierkarton: 'eierkarton.webp',
-  klemmbrett: 'klemmbrett.webp',
-  notizblock: 'notizblock.webp',
   kiste: 'holzkiste.webp',
-  holzwuerfel: 'wuerfel-holz.webp',
-  lineal: 'lineal.webp',
-  lupe: 'lupe.webp',
-  laptop: 'laptop.webp',
-  stoppuhr: 'stoppuhr.webp',
-  wanduhr: 'wanduhr.webp',
 } as const;
 export type ImageKey = keyof typeof IMAGES;
 
@@ -48,33 +34,19 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   bretter: T('Bretterstapel', 'Stack of boards'),
   hobelbank: T('Werkbank', 'Workbench'),
   broetchen: T('Korb Brötchen', 'Basket of rolls'),
-  brote: T('Korb Brote', 'Basket of bread'),
   ofen: T('Backofen', 'Oven'),
   muffins: T('Blech Muffins', 'Tray of muffins'),
   limokrug: T('Kanne Limonade', 'Jug of lemonade'),
-  festtisch: T('Kuchenstand', 'Cake stall'),
   futtersack: T('Futtersack', 'Feed sack'),
-  koerner: T('Körner', 'Grain'),
-  mehl: T('Getreide fürs Mehl', 'Grain for flour'),
+  mehl: T('Getreide', 'Grain'),
   kuchen: T('Blechkuchen', 'Tray cake'),
   brot: T('Brotscheibe', 'Slice of bread'),
   muenzen: T('Geld zählen', 'Counting money'),
   sparschwein: T('Sparschwein', 'Piggy bank'),
   waage: T('Waage', 'Scales'),
-  balkenwaage: T('Balkenwaage', 'Beam balance'),
   haferflocken: T('Schaufel mit Flocken', 'Scoop of flakes'),
-  messbecher: T('Messbecher', 'Measuring jug'),
-  zitronensaft: T('Zitronensaft', 'Lemon juice'),
   eierkarton: T('Eierkarton', 'Egg carton'),
-  klemmbrett: T('Liste abhaken', 'Checklist'),
-  notizblock: T('Notizblock', 'Notepad'),
   kiste: T('Kiste', 'Crate'),
-  holzwuerfel: T('Holzwürfel', 'Wooden cube'),
-  lineal: T('Lineal', 'Ruler'),
-  lupe: T('Genau hinsehen', 'Look closely'),
-  laptop: T('Am Rechner', 'At the computer'),
-  stoppuhr: T('Zeit messen', 'Timing'),
-  wanduhr: T('Die Zeit läuft', 'Time passes'),
 };
 
 export function drawPicture(v: View, r: Rect, key: ImageKey): void {
@@ -235,14 +207,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[18, 58], [142, 58], [126, 104], [34, 104]], wood(p));
     times(4, (i) => p.line([24 + i * 4, 70 + i * 9], [136 - i * 4, 70 + i * 9]));
   },
-  brote: (p) => {
-    [[52, 46], [108, 46], [80, 32]].forEach(([x, y]) => {
-      p.oval(x!, y!, 30, 18, p.fill(1, 0.45));
-      times(3, (i) => p.line([x! - 12 + i * 12, y! - 10], [x! - 6 + i * 12, y! + 2]));
-    });
-    p.path([[18, 56], [142, 56], [126, 104], [34, 104]], wood(p));
-    times(4, (i) => p.line([24 + i * 4, 68 + i * 9], [136 - i * 4, 68 + i * 9]));
-  },
   ofen: (p) => {
     p.box(30, 12, 100, 98, 6, p.grey);
     p.line([30, 34], [130, 34]);
@@ -267,14 +231,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.disc(70, 66, 10, p.fill(3, 0.9));
     p.disc(86, 84, 10, p.fill(3, 0.9));
   },
-  festtisch: (p) => {
-    p.path([[14, 58], [146, 58], [138, 108], [22, 108]], p.fill(0, 0.25));
-    p.box(10, 50, 140, 8, 2, p.fill(0, 0.5));
-    p.box(24, 30, 46, 20, 8, p.fill(3, 0.7));
-    times(3, (i) => p.disc(34 + i * 13, 28, 4, p.fill(1, 0.8)));
-    p.path([[96, 20], [122, 20], [118, 50], [100, 50]], p.fill(3, 0.4));
-    p.box(128, 34, 12, 16, 2, p.fill(3, 0.4));
-  },
   futtersack: (p) => {
     p.path([[46, 30], [114, 30], [124, 106], [36, 106]], wood(p));
     p.path([[46, 30], [56, 14], [104, 14], [114, 30]], p.fill(3, 0.3));
@@ -283,12 +239,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.line([80, 58], [80, 78]);
     times(3, (i) => p.line([80, 62 + i * 6], [70 + i, 58 + i * 6]));
     times(3, (i) => p.line([80, 62 + i * 6], [90 - i, 58 + i * 6]));
-  },
-  koerner: (p) => {
-    p.path([[58, 58], [124, 58], [116, 92], [66, 92]], wood(p));
-    p.box(18, 66, 42, 10, 5, wood(p));
-    [[70, 54], [82, 50], [94, 46], [106, 52], [114, 56], [88, 56], [100, 57], [76, 58], [96, 36]].forEach(([x, y]) => p.oval(x!, y!, 8, 5, p.fill(3, 0.9)));
-    [[132, 100], [142, 108], [120, 108]].forEach(([x, y]) => p.oval(x!, y!, 6, 4, p.fill(3, 0.9)));
   },
   mehl: (p) => {
     [-28, 0, 28].forEach((dx) => {
@@ -327,52 +277,14 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.oval(80, 52, 56, 12, p.grey);
     p.box(56, 74, 48, 18, 3, p.fill(0, 0.4));
   },
-  balkenwaage: (p) => {
-    p.line([80, 20], [80, 100]);
-    p.box(56, 100, 48, 8, 3, p.fill(3, 0.6));
-    p.line([28, 30], [132, 30]);
-    p.disc(80, 20, 5, p.fill(3, 0.8));
-    [28, 132].forEach((x) => {
-      p.line([x, 30], [x - 18, 68]);
-      p.line([x, 30], [x + 18, 68]);
-      p.path([[x - 22, 68], [x + 22, 68], [x + 12, 78], [x - 12, 78]], p.fill(3, 0.6));
-    });
-  },
   haferflocken: (p) => {
     p.oval(92, 66, 40, 28, wood(p));
     p.box(20, 62, 40, 10, 5, wood(p));
     [[78, 58], [92, 52], [106, 60], [86, 68], [100, 72], [74, 72], [112, 70]].forEach(([x, y]) => p.oval(x!, y!, 9, 6, p.fill(3, 0.7)));
   },
-  messbecher: (p) => {
-    p.path([[46, 18], [112, 18], [104, 106], [54, 106]], p.fill(4, 0.15));
-    p.path([[51, 62], [108, 62], [104, 106], [54, 106]], p.fill(0, 0.4));
-    p.line([112, 30], [134, 36], [134, 70], [108, 78]);
-    times(6, (i) => p.line([60, 34 + i * 12], [i % 2 ? 76 : 68, 34 + i * 12]));
-  },
-  zitronensaft: (p) => {
-    p.box(52, 36, 40, 74, 12, p.fill(3, 0.55));
-    p.box(63, 14, 18, 22, 3, p.fill(3, 0.8));
-    p.disc(108, 86, 24, p.fill(3, 0.8));
-    times(6, (i) => p.line([108, 86], [108 + 20 * Math.cos((i * Math.PI) / 3), 86 + 20 * Math.sin((i * Math.PI) / 3)]));
-  },
   eierkarton: (p) => {
     p.box(14, 46, 132, 56, 8, wood(p));
     times(6, (i) => p.oval(36 + (i % 3) * 44, 62 + Math.floor(i / 3) * 24, 14, 11, p.grey));
-  },
-  klemmbrett: (p) => {
-    p.box(38, 14, 84, 98, 6, wood(p));
-    p.box(46, 24, 68, 82, 2, p.grey);
-    p.box(62, 8, 36, 14, 3, p.fill(0, 0.6));
-    times(4, (i) => {
-      p.box(54, 36 + i * 17, 9, 9, 1);
-      p.line([70, 41 + i * 17], [106, 41 + i * 17]);
-    });
-    p.line([55, 40], [58, 43], [65, 35]);
-  },
-  notizblock: (p) => {
-    p.box(36, 16, 88, 94, 5, p.grey);
-    times(7, (i) => p.disc(46 + i * 11.5, 16, 3));
-    times(6, (i) => p.line([48, 36 + i * 12], [112, 36 + i * 12]));
   },
   kiste: (p) => {
     p.box(30, 24, 100, 84, 4, wood(p));
@@ -380,44 +292,5 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.line([40, 98], [120, 34]);
     p.line([30, 34], [130, 34]);
     p.line([30, 98], [130, 98]);
-  },
-  holzwuerfel: (p) => {
-    p.box(36, 46, 62, 62, 2, wood(p));
-    p.path([[36, 46], [62, 20], [124, 20], [98, 46]], p.fill(3, 0.35));
-    p.path([[98, 46], [124, 20], [124, 82], [98, 108]], p.fill(3, 0.7));
-    p.line([48, 64], [86, 66]);
-    p.line([46, 86], [88, 84]);
-  },
-  lineal: (p) => {
-    p.box(8, 48, 144, 26, 3, p.fill(3, 0.45));
-    times(17, (i) => p.line([16 + i * 8, 48], [16 + i * 8, i % 4 ? 56 : 62]));
-  },
-  lupe: (p) => {
-    p.disc(66, 52, 36, p.fill(4, 0.2));
-    p.line([92, 78], [132, 112]);
-    p.line([98, 74], [138, 108]);
-    p.line([48, 44], [56, 32], [68, 28]);
-  },
-  laptop: (p) => {
-    p.box(34, 18, 92, 66, 5, p.grey);
-    p.box(42, 26, 76, 50, 2, p.fill(0, 0.3));
-    p.path([[20, 100], [34, 84], [126, 84], [140, 100]], p.grey, true);
-    p.line([50, 66], [68, 46], [84, 56], [108, 36]);
-  },
-  stoppuhr: (p) => {
-    p.disc(80, 68, 42, p.grey);
-    p.box(72, 12, 16, 12, 3, p.fill(0, 0.6));
-    p.line([80, 24], [80, 30]);
-    p.line([80, 68], [80, 38]);
-    p.line([80, 68], [102, 78]);
-  },
-  wanduhr: (p) => {
-    p.disc(80, 60, 50, p.grey);
-    times(12, (i) => {
-      const a = (i * Math.PI) / 6;
-      p.line([80 + 42 * Math.cos(a), 60 + 42 * Math.sin(a)], [80 + 47 * Math.cos(a), 60 + 47 * Math.sin(a)]);
-    });
-    p.line([80, 60], [80, 26]);
-    p.line([80, 60], [104, 70]);
   },
 };

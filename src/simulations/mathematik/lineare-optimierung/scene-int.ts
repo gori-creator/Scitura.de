@@ -1,6 +1,6 @@
 /** Ansicht „Ganze Zahlen“: Ecke, Runden und das beste Paar ganzer Zahlen. */
 import { type Rect } from '../../../sim-core';
-import { footer, money, n2, point, table, titleRow, type Base, type Message, type View } from './common';
+import { at, footer, money, zText, n2, point, table, titleRow, type Base, type Message, type View } from './common';
 import { constraintLines, dot, fillRegion, graph } from './graph';
 import { areas, axisLabels, Column, legend } from './layout';
 import { isFeasible, latticePoints, rounded, solve, solveInteger, value, type Pt } from './model';
@@ -31,10 +31,10 @@ export function intMessage(b: Base, s: IntState): Message {
   if (d.sol.status === 'none') return { tone: 'no', text: b.say('z ist unbegrenzt: Es gibt auch mit ganzen Zahlen kein Optimum.', 'z is unbounded: there is no optimum with whole numbers either.') };
   if (b.veiled) return { tone: 'info', text: b.say('Suche das beste Paar ganzer Zahlen selbst.', 'Find the best pair of whole numbers yourself.') };
   if (s.step <= 0) {
-    const p = point(b, d.vertex!);
+    const p = at(b, d.vertex!);
     return d.isInt
       ? { tone: 'ok', text: b.say(`Die beste Ecke ${p} besteht schon aus ganzen Zahlen. Sie ist auch die ganzzahlige Lösung.`, `The best vertex ${p} already consists of whole numbers. It is also the whole-number solution.`) }
-      : { tone: 'info', text: b.say(`Die beste Ecke ist ${p} mit z = ${money(b, d.sol.value!, u)}. Halbe Stücke gibt es aber nicht!`, `The best vertex is ${p} with z = ${money(b, d.sol.value!, u)}. But there are no half items!`) };
+      : { tone: 'info', text: b.say(`Die beste Ecke ist ${p} mit ${zText(b, d.sol.value!, u)}. Halbe Stücke gibt es aber nicht!`, `The best vertex is ${p} with ${zText(b, d.sol.value!, u)}. But there are no half items!`) };
   }
   if (s.step === 1) return { tone: 'info', text: d.isInt ? b.say('Hier gibt es nichts zu runden.', 'There is nothing to round here.') : b.say('Runden: Manche Nachbarn sind verboten (✗), die erlaubten sind nicht unbedingt die besten.', 'Rounding: some neighbours are forbidden (✗), the allowed ones are not necessarily the best.') };
   const best = d.whole.best[0]!;
@@ -59,10 +59,12 @@ export function drawInt(v: View, r: Rect, s: IntState): void {
   const d = intData(s);
   titleRow(v, v.say('Nur ganze Zahlen', 'Whole numbers only'), r.w);
   const bottom = footer(v, r, intMessage(v, s));
-  const A = areas(v, r, bottom, 0.54);
+  const A = areas(v, r, bottom, story.tiles.length ? 0.54 : 0.66, !story.tiles.length);
   const a = graph(v, A.plot, { xmax: story.xmax, ymax: story.ymax, ...axisLabels(v, story) });
   fillRegion(v, a, story.cons, undefined, 0.14);
-  constraintLines(v, a, story.cons);
+  constraintLines(v, a, story.cons, story.cons.length, -1, () => {
+    if (!v.veiled && s.step >= 2 && d.whole.status === 'ok') objectiveLine(v, a, s.p, s.q, d.whole.value!);
+  });
   const radius = a.inner.w / story.xmax < 18 ? 2 : 3;
   for (const p of latticePoints(story.cons, Math.ceil(Math.max(story.xmax, story.ymax))))
     if (p[0] <= story.xmax && p[1] <= story.ymax) dot(v, a, p, v.th.muted, { radius });
@@ -75,7 +77,6 @@ export function drawInt(v: View, r: Rect, s: IntState): void {
     }
   if (show >= 2 && d.whole.status === 'ok') {
     for (const p of d.whole.best) dot(v, a, p, v.th.series[2]!, { radius: 7.5 });
-    objectiveLine(v, a, s.p, s.q, d.whole.value!);
   }
   const col = new Column(v, A.side);
   if (!v.compact) legend(col, story.cons, { names: story.names });
@@ -83,7 +84,7 @@ export function drawInt(v: View, r: Rect, s: IntState): void {
   const hi: number[] = [];
   const zOf = (p: Pt) => n2(v, value(s.p, s.q, p));
   if (d.vertex && !v.veiled) {
-    rows.push([v.say('beste Ecke', 'best vertex'), point(v, d.vertex), zOf(d.vertex)]);
+    rows.push([v.say('beste Ecke', 'best vertex'), at(v, d.vertex), zOf(d.vertex)]);
     if (show >= 1 && !d.isInt)
       for (const p of d.around) rows.push([v.say('gerundet', 'rounded'), point(v, p), isFeasible(story.cons, p) ? zOf(p) : v.say('✗ verboten', '✗ forbidden')]);
     if (show >= 2 && d.whole.status === 'ok') {
@@ -99,7 +100,9 @@ export function drawInt(v: View, r: Rect, s: IntState): void {
       ? v.say('Punkte: alle erlaubten Paare ganzer Zahlen.', 'Dots: all allowed pairs of whole numbers.')
       : story.whole
         ? v.say('Punkte: erlaubte ganze Paare. Quadrat: beste Ecke.', 'Dots: allowed whole pairs. Square: best vertex.')
-        : v.say('Hier dürfte man auch Bruchteile mischen. Wir suchen trotzdem nur ganze Kilogramm.', 'Fractions could be mixed here. We still look for whole kilograms only.'),
+        : story.id === 'eigen'
+          ? v.say('Hier sind nur Paare ganzer Zahlen gesucht.', 'Only pairs of whole numbers are wanted here.')
+          : v.say('Hier dürfte man auch Bruchteile mischen. Wir suchen trotzdem nur ganze Kilogramm.', 'Fractions could be mixed here. We still look for whole kilograms only.'),
   );
   col.photos(story.more);
 }

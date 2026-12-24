@@ -32,7 +32,9 @@ export interface Task {
   unit: string;
   options?: Txt[];
   solution: Txt;
-  tiles: [ImageKey, ImageKey];
+  /** Vorgehen (verrät die Lösung nicht) */
+  tip: Txt;
+  tiles: readonly ImageKey[];
   figure?: Figure;
 }
 
@@ -101,7 +103,7 @@ function goalFor(r: Rnd, cons: readonly Constraint[]): { p: number; q: number; b
 
 const cond = (cons: readonly Constraint[]) => `${cons.map(ineq).join(', ')}, x ≥ 0, y ≥ 0`;
 
-type Builder = (r: Rnd) => Omit<Task, 'type' | 'level'>;
+type Builder = (r: Rnd) => Omit<Task, 'type' | 'level' | 'tip'>;
 
 /* ---------------- Grundniveau ---------------- */
 
@@ -110,12 +112,12 @@ interface Thing {
   y: Txt;
   need: Txt;
   unit: Txt;
-  tiles: [ImageKey, ImageKey];
+  tiles: readonly ImageKey[];
 }
 const THINGS: readonly Thing[] = [
   { x: T('ein Tisch', 'a table'), y: T('ein Stuhl', 'a chair'), need: T('Bretter', 'boards'), unit: T('x Tische und y Stühle', 'x tables and y chairs'), tiles: ['tisch', 'stuhl'] },
   { x: T('ein Kuchen', 'a cake'), y: T('ein Brot', 'a loaf'), need: T('kg Mehl', 'kg of flour'), unit: T('x Kuchen und y Brote', 'x cakes and y loaves'), tiles: ['kuchen', 'brot'] },
-  { x: T('eine Kiste Saft', 'a crate of juice'), y: T('eine Kiste Wasser', 'a crate of water'), need: T('Plätze im Regal', 'places on the shelf'), unit: T('x Kisten Saft und y Kisten Wasser', 'x crates of juice and y crates of water'), tiles: ['kiste', 'zitronensaft'] },
+  { x: T('eine Kiste Saft', 'a crate of juice'), y: T('eine Kiste Wasser', 'a crate of water'), need: T('Plätze im Regal', 'places on the shelf'), unit: T('x Kisten Saft und y Kisten Wasser', 'x crates of juice and y crates of water'), tiles: ['kiste'] },
   { x: T('ein Muffinblech', 'a tray of muffins'), y: T('eine Kanne Limonade', 'a jug of lemonade'), need: T('Euro Zutaten', 'euros of ingredients'), unit: T('x Bleche und y Kannen', 'x trays and y jugs'), tiles: ['muffins', 'limokrug'] },
 ];
 
@@ -163,7 +165,7 @@ const feasiblePoint: Builder = (r) => {
       `Einsetzen: ${cons.map((k) => `${k.a} · ${right[0]} + ${k.b} · ${right[1]} = ${k.a * right[0] + k.b * right[1]} ≤ ${k.c}`).join(' und ')}. Bei ${pt(right, 'de')} stimmt alles.`,
       `Substitute: ${cons.map((k) => `${k.a} · ${right[0]} + ${k.b} · ${right[1]} = ${k.a * right[0] + k.b * right[1]} ≤ ${k.c}`).join(' and ')}. ${pt(right, 'en')} satisfies all.`,
     ),
-    tiles: ['klemmbrett', 'lupe'],
+    tiles: [],
     figure: { cons, mark: [right], ...extent(cons) },
   };
 };
@@ -202,7 +204,7 @@ const intersection: Builder = (r) => {
       `Aus der ersten Gleichung folgt y = ${k.c} − ${k.a}x. Einsetzen in die zweite ergibt x = ${vx}, dann y = ${vy}. Die ${axis}-Koordinate ist ${want}.`,
       `The first equation gives y = ${k.c} − ${k.a}x. Substituting into the second gives x = ${vx}, then y = ${vy}. The ${axis}-coordinate is ${want}.`,
     ),
-    tiles: ['notizblock', 'lineal'],
+    tiles: [],
     figure: { cons, mark: [[vx, vy]], ...extent(cons) },
   };
 };
@@ -217,8 +219,8 @@ const bestVertex: Builder = (r) => {
     question: T(`Das Vieleck hat die Ecken ${shuffle(r, [...vs]).map((v) => pt(v, 'de')).join(', ')}. In welcher ist z = ${lin(p, q)} am größten?`, `The polygon has the vertices ${shuffle(r, [...vs]).map((v) => pt(v, 'en')).join(', ')}. At which is z = ${lin(p, q)} largest?`),
     ...choose(r, T(pt(best, 'de'), pt(best, 'en')), others.map((v) => T(pt(v, 'de'), pt(v, 'en')))),
     solution: T(`Alle Ecken einsetzen: ${list}. Am größten ist z = ${z} in ${pt(best, 'de')}.`, `Put in all vertices: ${list}. The largest value is z = ${z} at ${pt(best, 'en')}.`),
-    tiles: ['muenzen', 'sparschwein'],
-    figure: { cons, mark: [best], ...extent(cons) },
+    tiles: [],
+    figure: { cons, inQuestion: true, mark: [best], ...extent(cons) },
   };
 };
 
@@ -243,7 +245,7 @@ const halfPlane: Builder = (r) => {
       `Die Gerade geht durch (${c / a} | 0) und (0 | ${c / b}). Die Fläche liegt ${side.de}, also ${ineq(k)}.`,
       `The line passes through (${c / a} | 0) and (0 | ${c / b}). The area lies ${side.en}, so ${ineq(k)}.`,
     ),
-    tiles: ['lineal', 'lupe'],
+    tiles: [],
     figure: { cons: [k], shade: true, inQuestion: true, xmax: Math.ceil(Math.max(c / a, c / b)) + 2, ymax: Math.ceil(Math.max(c / a, c / b)) + 2 },
   };
 };
@@ -257,8 +259,8 @@ const maximum: Builder = (r) => {
     question: T(`Gegeben: ${cond(cons)}. Wie groß ist das Maximum von z = ${lin(p, q)}?`, `Given: ${cond(cons)}. What is the maximum of z = ${lin(p, q)}?`),
     ...numeric(z),
     solution: T(`Die beste Ecke ist ${pt(best, 'de')}: z = ${p} · ${num(best[0], 'de')} + ${q} · ${num(best[1], 'de')} = ${num(z, 'de')}.`, `The best vertex is ${pt(best, 'en')}: z = ${p} · ${num(best[0], 'en')} + ${q} · ${num(best[1], 'en')} = ${num(z, 'en')}.`),
-    tiles: ['muenzen', 'kiste'],
-    figure: { cons, mark: [best], ...extent(cons) },
+    tiles: [],
+    figure: { cons, inQuestion: true, mark: [best], ...extent(cons) },
   };
 };
 
@@ -289,7 +291,7 @@ const cheapMix: Builder = (r) => {
         `The minimum is at ${pt(best, 'en')}: z = ${p} · ${num(best[0], 'en')} + ${q} · ${num(best[1], 'en')} = ${num(sol.value!, 'en')} €.`,
       ),
       tiles: ['futtersack', 'waage'],
-      figure: { cons, mark: [best], ...extent(cons, 2) },
+      figure: { cons, inQuestion: true, mark: [best], ...extent(cons, 2) },
     };
   }
 };
@@ -320,8 +322,8 @@ const integerBest: Builder = (r) => {
         `Die beste Ecke (${num(Math.round(best[0] * 100) / 100, 'de')} | ${num(Math.round(best[1] * 100) / 100, 'de')}) ist nicht ganzzahlig. Abrunden gibt ${value(p, q, down)}, aber ${pt(w, 'de')} gibt ${whole.value}.`,
         `The best vertex (${num(Math.round(best[0] * 100) / 100, 'en')} | ${num(Math.round(best[1] * 100) / 100, 'en')}) is not whole. Rounding down gives ${value(p, q, down)}, but ${pt(w, 'en')} gives ${whole.value}.`,
       ),
-      tiles: ['eierkarton', 'holzwuerfel'],
-      figure: { cons, mark: [w], ...extent(cons) },
+      tiles: ['eierkarton'],
+      figure: { cons, inQuestion: true, mark: [w], ...extent(cons) },
     };
   }
 };
@@ -382,7 +384,7 @@ const specialCase: Builder = (r) => {
     tolerance: 0,
     unit: '',
     solution: T(`${why.de} Also: ${CASE_ANSWERS[which]!.de}.`, `${why.en} So: ${CASE_ANSWERS[which]!.en}.`),
-    tiles: ['balkenwaage', 'notizblock'],
+    tiles: [],
     figure: { cons, xmax: 2 * s + 4, ymax: 2 * s + 4 },
   };
 };
@@ -401,7 +403,7 @@ const redundant: Builder = (r) => {
       `In allen Punkten der ersten beiden Bedingungen ist x + y höchstens ${num(Math.round(top * 100) / 100, 'de')}. Deshalb ändert ${ineq(extra)} nichts.`,
       `At all points of the first two constraints x + y is at most ${num(Math.round(top * 100) / 100, 'en')}. So ${ineq(extra)} changes nothing.`,
     ),
-    tiles: ['lupe', 'klemmbrett'],
+    tiles: [],
     figure: { cons: all, ...extent(all) },
   };
 };
@@ -428,7 +430,7 @@ const moreResource: Builder = (r) => {
         `Vorher ${num(g.z, 'de')} € in ${pt(g.best, 'de')}, nachher ${num(after.value!, 'de')} € in ${pt(after.best[0]!.map((v) => Math.round(v * 100) / 100) as unknown as Pt, 'de')}. Der Gewinn steigt um ${num(diff, 'de')} €.`,
         `Before ${num(g.z, 'en')} € at ${pt(g.best, 'en')}, afterwards ${num(after.value!, 'en')} € at ${pt(after.best[0]!.map((v) => Math.round(v * 100) / 100) as unknown as Pt, 'en')}. The profit rises by ${num(diff, 'en')} €.`,
       ),
-      tiles: ['bretter', 'hobelbank'],
+      tiles: ['muenzen', 'sparschwein'],
       figure: { cons: next, mark: [after.best[0]!], ...extent(next) },
     };
   }
@@ -436,12 +438,28 @@ const moreResource: Builder = (r) => {
 
 export const BUILDERS: readonly Builder[] = [translate, feasiblePoint, objectiveValue, intersection, bestVertex, halfPlane, maximum, cheapMix, integerBest, specialCase, redundant, moreResource];
 
+/** Vorgehen je Art. */
+export const TIPS: readonly Txt[] = [
+  T('Erst klären: Was zählen x und y? Dann: „höchstens“ heißt ≤, „mindestens“ heißt ≥.', 'First decide what x and y count. Then: “at most” means ≤, “at least” means ≥.'),
+  T('Jeden Punkt in alle Ungleichungen einsetzen. Eine verletzte Bedingung genügt zum Ausschließen.', 'Put each point into all inequalities. One violated constraint is enough to rule it out.'),
+  T('x und y in die Zielfunktion z einsetzen und ausrechnen.', 'Put x and y into the objective function z and calculate.'),
+  T('Ein Gleichungssystem: eine Gleichung nach y umstellen und in die andere einsetzen.', 'A system of equations: solve one equation for y and put it into the other.'),
+  T('In jede Ecke z ausrechnen und die Werte vergleichen.', 'Calculate z at every vertex and compare the values.'),
+  T('Achsenschnittpunkte ablesen und den Ursprung als Probepunkt einsetzen.', 'Read off where the line meets the axes and test the origin.'),
+  T('Gebiet skizzieren, alle Ecken berechnen und in z einsetzen.', 'Sketch the region, calculate all vertices and put them into z.'),
+  T('Gebiet skizzieren. Beim Minimieren liegt die Zielgerade so nah am Ursprung wie möglich.', 'Sketch the region. When minimising, the objective line is as close to the origin as possible.'),
+  T('Erst die beste Ecke suchen. Dann mehrere ganze Paare in der Nähe und entlang der Kanten prüfen.', 'Find the best vertex first. Then check several whole pairs nearby and along the edges.'),
+  T('Gebiet skizzieren: Ist es leer? Ist es offen? Ist die Zielgerade parallel zu einer Kante?', 'Sketch the region: is it empty? Is it open? Is the objective line parallel to an edge?'),
+  T('Welche Randgerade berührt das Gebiet nirgends? Skizziere die Geraden.', 'Which boundary line never touches the region? Sketch the lines.'),
+  T('Größten Gewinn vorher und nachher berechnen und die Differenz bilden.', 'Calculate the maximum profit before and after and take the difference.'),
+];
+
 export function makeTask(n: number): Task {
   const k = Math.max(1, Math.min(MAX_TASK, Math.round(Number.isFinite(n) ? n : 1)));
   const type = (k - 1) % TASK_TYPES;
   const rnd = seededRandom(k * 733 + 19);
   rnd();
-  return { type, level: BASIC_TYPES.includes(type) ? 'basic' : 'adv', ...BUILDERS[type]!(rnd) };
+  return { type, level: BASIC_TYPES.includes(type) ? 'basic' : 'adv', tip: TIPS[type]!, ...BUILDERS[type]!(rnd) };
 }
 
 /** Zahl aus der Eingabe (Komma oder Punkt, echtes Minus, Einheit erlaubt). */

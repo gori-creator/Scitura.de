@@ -75,8 +75,7 @@ export function drawMix(v: View, r: Rect, s: MixState): { graph: Graph } {
   const a = graph(v, A.plot, { xmax: story.xmax, ymax: story.ymax, ...axisLabels(v, story) });
   fillRegion(v, a, story.cons);
   a.used.push({ x: a.X(s.mix[0]), y: a.Y(s.mix[1]), r: 10 });
-  constraintLines(v, a, story.cons);
-  objectiveLine(v, a, story.p, story.q, d.cost);
+  constraintLines(v, a, story.cons, story.cons.length, -1, () => objectiveLine(v, a, story.p, story.q, d.cost));
   if (d.cheapest && !v.veiled) markOptimum(v, a, d.sol);
   dot(v, a, s.mix, d.ok ? (d.cheapest && !v.veiled ? v.th.series[2]! : v.th.series[0]!) : v.th.series[1]!, { radius: 6.5, square: !d.ok });
   const col = new Column(v, A.side);

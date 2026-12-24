@@ -70,7 +70,7 @@ export function drawText(v: View, r: Rect, s: TextState): void {
   }
   legend(right, story.cons, { show: Math.min(st, n), active: st - 1, veil: v.veiled, names: story.names });
   if (st > n && right.left > 40) right.note(v.veiled ? v.say('Ziel: Stelle z selbst auf.', 'Goal: write down z yourself.') : goalText(v, story.p, story.q, story.goal, story.zName), { weight: 700 });
-  if (right.left >= 56) fillTiles(v, { x: right.r.x, y: right.y, w: right.r.w, h: right.left }, st === 0 ? story.tiles : st <= n ? story.tiles : story.more);
+  if (right.left >= 56) fillTiles(v, { x: right.r.x, y: right.y, w: right.r.w, h: right.left }, story.tiles);
   if (wide && left.left >= 70) fillTiles(v, { x: left.r.x, y: left.y, w: left.r.w, h: Math.min(left.left, 190) }, story.more);
 }
 
