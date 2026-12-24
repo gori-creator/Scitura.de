@@ -10108,3 +10108,13 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 11 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Sofa von oben |
 | 12 | Grundriss (im Plan) | ca. 190 × 220 / ca. 150 × 120 | Tischplatte |
 | 13 | Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Stufen mit Handlauf |
+
+## Runde 201 – Schönere Ansichten, Chemie: Alkane (1 Bild)
+
+**Regeln:** wie Runde 20 (WebP, Qualität ca. 85, höchstens 300 KB, Ablage `incoming/chemie/<datei>`, Zweig `bilder/r201-<lauf>`, PR nach `main`; an den Prompt den Anhang für „transparent“ hängen). Danach nach `src/assets/sims/alkane/` legen.
+
+| Nr. | Datei | Größe | Stelle | Ersatz bis dahin |
+|---|---|---|---|---|
+| 1 | `petroleumlampe.webp` | 384 × 384, transparent | `alkane`, Homologe Reihe, Decan (oben rechts neben dem Modell, ca. 90 px) | kein Foto, das Modell nutzt den Platz |
+
+1. an old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view

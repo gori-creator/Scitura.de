@@ -1,5 +1,5 @@
-import { defineSimulation, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, liquidColor, moleculeLayout, readAtomColors, substanceColor, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, TaskSheet, withAlpha, wrapLines } from '../../../sim-core';
+import { buildMolecule, drawLabBench, drawModelStage, drawMolecule, drawTestTube, drawTubeRack, drawValueRows, fitMolecule, liquidColor, ModelView, mixColor, moleculeLayout, RACK_ASPECT, RACK_TUBE_ABOVE, readAtomColors, substanceColor, type AtomColors, type ChemTheme, type Model3DStyle, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   BONDS,
   bp,
@@ -43,6 +43,8 @@ const STY_OPTIONS = [
 export default defineSimulation({
   id: 'alkene-alkine',
   layout: { aspect: 1.55, aspectNarrow: 0.55 },
+  // Fotos für die Bromwasser-Probe (aus anderen Simulationen übernommen)
+  images: { bench: 'labortisch.webp', rack: 'staender.webp', drops: 'tropfflasche.webp' },
   params: [
     {
       key: 'mode',
@@ -115,6 +117,7 @@ export default defineSimulation({
     const surface = new Surface(ctx, ctx.t('canvas'));
     const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
+    const view = new ModelView(surface);
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
     const th = (): ChemTheme => ctx.theme;
@@ -135,54 +138,6 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
-
-    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
-      const g = surface.g;
-      if (bottom !== undefined) {
-        const count = (s: string): number => {
-          let n = 0;
-          for (const para of s.split('\n')) {
-            let line = '';
-            for (const word of para.split(' ')) {
-              const next = line ? `${line} ${word}` : word;
-              if (g.measureText(next).width > maxW && line) {
-                n++;
-                line = word;
-              } else line = next;
-            }
-            n++;
-          }
-          return n;
-        };
-        const sentences: string[] = [];
-        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
-        let start = 0;
-        for (let m = re.exec(t); m; m = re.exec(t)) {
-          sentences.push(t.slice(start, m.index + 1));
-          start = m.index + m[0].length;
-        }
-        sentences.push(t.slice(start));
-        let k = sentences.length;
-        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
-        if (k === 0) return y;
-        t = sentences.slice(0, k).join(' ');
-      }
-      for (const para of t.split('\n')) {
-        let line = '';
-        for (const word of para.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
-    }
 
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
@@ -245,97 +200,166 @@ export default defineSimulation({
     /* Vergleich                                                      */
     /* -------------------------------------------------------------- */
 
-    function drawTube(x: number, bottom: number, h: number, f: Family): void {
+    type Img = (CanvasImageSource & { width: number; height: number }) | null;
+    interface Box {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+    const image = (key: string): Img => ctx.images.get(key) as Img;
+
+    const is3D = (sty: Sty): boolean => sty === 'kugel' || sty === 'kalotte';
+    const style3D = (sty: Sty): Model3DStyle => (sty === 'kalotte' ? 'spacefill' : 'ballstick');
+
+    const modelOptions = (fr: Frame, style: Model3DStyle, box: Box, max: number) => ({ key: fr.id, build: () => toMolecule(fr), style, box, max });
+    /** Drehbares Modell; die Atome der Mehrfachbindung leuchten */
+    function drawModel(fr: Frame, style: Model3DStyle, box: Box, max: number): void {
+      view.draw(surface.g, {
+        ...modelOptions(fr, style, box, max),
+        colors,
+        theme: th(),
+        glow: (m) => [{ atoms: m.bonds.filter((b) => b.order > 1).flatMap((b) => [b.a, b.b]), color: th().series[0]! }],
+      });
+    }
+
+    const tubeColor = (f: Family): string => (p.br && decolorsBromine(f) ? mixColor(liquidColor(th()), '#ffffff', th().dark ? 0.25 : 0.6) : substanceColor('bromineWater', th()));
+    const tubeNote = (f: Family): string =>
+      !p.br ? tx('Bromwasser', 'bromine water') : decolorsBromine(f) ? tx('entfärbt', 'colourless') : tx('bleibt braun', 'stays brown');
+
+    /** Bromwasser-Probe: Ständer mit drei Gläsern auf dem Labortisch, rechts das Ergebnis */
+    function drawBromineTest(r: Box, n: number): void {
+      const g = surface.g;
       const t = th();
-      const reacted = p.br && decolorsBromine(f);
-      const liquid = reacted ? liquidColor(t) : substanceColor('bromineWater', t);
-      drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.45, liquid });
+      const narrow = r.w < 560;
+      drawCard(g, r, t);
+      const sceneW = r.w * (narrow ? 0.44 : 0.5);
+      const scene = { x: r.x + 1, y: r.y + 1, w: sceneW, h: r.h - 2 };
+      g.save();
+      roundRect(g, scene.x, scene.y, r.w - 2, scene.h, 12);
+      g.clip();
+      drawLabBench(g, { ...scene, top: scene.y + scene.h * 0.7, theme: t, image: image('bench') });
+      const bottom = scene.y + scene.h * 0.93;
+      const drops = image('drops');
+      const rackW = Math.min((bottom - scene.y - 10) / (RACK_ASPECT + 0.06), sceneW * (narrow ? 0.94 : 0.66));
+      const rackX = narrow ? scene.x + (sceneW - rackW) / 2 : scene.x + 16;
+      drawTubeRack(g, {
+        x: rackX,
+        bottom,
+        w: rackW,
+        theme: t,
+        image: image('rack'),
+        tube: (i, s) => drawTestTube(g, { x: s.x, y: s.bottom, h: Math.min(s.h, s.bottom - scene.y - 8), w: s.w, theme: t, level: 0.55, liquid: tubeColor(FAMILIES[i]!) }),
+      });
+      if (!narrow && drops) {
+        const h = Math.min(scene.h * 0.7, 130);
+        drawImageFit(g, drops, { x: rackX + rackW + 18, y: bottom - h, w: scene.x + sceneW - rackX - rackW - 34, h });
+      }
+      g.restore();
+      // Ergebnis: Reihenfolge wie im Ständer
+      const x = scene.x + sceneW + (narrow ? 12 : 22);
+      const w = r.x + r.w - x - (narrow ? 10 : 18);
+      const title = tx('Bromwasser-Probe', 'Bromine water test');
+      text(title, x, r.y + (narrow ? 22 : 30), { size: fitSize(title, narrow ? 14 : 16, 750, w), weight: 750 });
+      const note = p.br
+        ? tx('Brom lagert sich an die Mehrfachbindung an.', 'Bromine adds to the multiple bond.')
+        : tx('Alle drei Gläser enthalten Bromwasser.', 'All three tubes contain bromine water.');
+      const nfs = narrow ? 12 : 13;
+      g.save();
+      g.font = `500 ${nfs}px ${t.font}`;
+      const lines = wrapLines(note, w, (s) => g.measureText(s).width);
+      g.restore();
+      const noteTop = r.y + r.h - 12 - lines.length * nfs * 1.35;
+      const y0 = r.y + (narrow ? 32 : 44);
+      const step = Math.min(narrow ? 24 : 30, (noteTop - y0 - 4) / 3);
+      FAMILIES.forEach((f, i) => {
+        const y = y0 + step * (i + 0.5);
+        g.save();
+        g.beginPath();
+        g.arc(x + 6, y, 6, 0, Math.PI * 2);
+        g.fillStyle = tubeColor(f);
+        g.fill();
+        g.strokeStyle = t.axis;
+        g.lineWidth = 1;
+        g.stroke();
+        g.restore();
+        const nm = seriesFrame(f, n).name[lang()];
+        const nw = (narrow && !p.br ? w : w * 0.5) - 18;
+        text(nm, x + 20, y, { size: fitSize(nm, narrow ? 12 : 14, 650, nw), weight: 650, base: 'middle' });
+        if (narrow && !p.br) return;
+        const res = tubeNote(f);
+        text(res, x + w, y, { size: fitSize(res, narrow ? 12 : 14, 750, w * 0.5), weight: 750, align: 'right', base: 'middle', color: p.br ? (decolorsBromine(f) ? t.series[2] : t.series[3]) : t.muted });
+      });
+      lines.forEach((l, i) => text(l, x, noteTop + nfs * 1.35 * (i + 0.8), { size: nfs, weight: 500, color: t.muted }));
     }
 
     function drawCompare(W: number, H: number): void {
       const t = th();
+      const g = surface.g;
       const narrow = W < 600;
-      const pad = narrow ? 12 : 18;
+      const pad = narrow ? 8 : 12;
+      const gap = narrow ? 8 : 12;
       const n = Math.round(p.n);
       const sty = p.sty as Sty;
+      const foot = n === 2 ? (narrow ? 32 : 18) : 0;
       const rows = (f: Family): [string, string][] => [
-        [tx('Bindung', 'Bond'), BONDS[f].name[lang()].replace(/^\S+ /, '')],
-        [tx('Länge', 'Length'), `${BONDS[f].length} pm`],
+        [tx('Bindung', 'Bond'), `${BONDS[f].name[lang()].split(' ').pop()} · ${BONDS[f].length} pm`],
         [tx('Winkel', 'Angle'), `${ctx.fmt.num(BONDS[f].angle, 1)}°`],
         [tx('Siedetemp.', 'Boiling pt.'), `${fmt(bp(f, n), 1)} °C${f === 'in' && n === 2 ? '*' : ''}`],
       ];
-      const tubeNote = (f: Family) =>
-        !p.br ? tx('Bromwasser', 'bromine water') : decolorsBromine(f) ? tx('entfärbt', 'decolourised') : tx('bleibt braun', 'stays brown');
-      if (!narrow) {
-        const colW = (W - 2 * pad) / 3;
-        FAMILIES.forEach((f, k) => {
-          const x0 = pad + k * colW;
-          const cx = x0 + colW / 2;
-          const fr = seriesFrame(f, n);
-          if (k > 0) {
-            surface.g.strokeStyle = t.grid;
-            surface.g.lineWidth = 1;
-            surface.g.beginPath();
-            surface.g.moveTo(x0, pad);
-            surface.g.lineTo(x0, H - pad);
-            surface.g.stroke();
-          }
-          text(FAMILY_NAME[f][lang()], cx, pad + 14, { size: 13, weight: 600, color: t.muted, align: 'center' });
-          const nm = fr.name[lang()];
-          text(nm, cx, pad + 40, { size: fitSize(nm, 24, 800, colW - 16), weight: 800, color: t.series[0], align: 'center' });
-          text(`${formulaPlain(f, n)}  ·  ${GENERAL[f]}`, cx, pad + 62, { size: 14, weight: 700, align: 'center' });
-          drawFrame(fr, sty, { x: x0 + 12, y: pad + 74, w: colW - 24, h: H * 0.36 }, true, 52);
-          let y = pad + 82 + H * 0.36 + 8;
-          for (const [a, b] of rows(f)) {
-            text(a, x0 + 14, y, { size: 12.5, weight: 500, color: t.muted });
-            text(b, x0 + colW - 14, y, { size: fitSize(b, 13.5, 700, colW * 0.6), weight: 700, align: 'right' });
-            y += 20;
-          }
-          const tubeBottom = H - pad - (n === 2 ? 40 : 24);
-          const tubeH = Math.min(110, tubeBottom - y);
-          drawTube(cx, tubeBottom, tubeH, f);
-          text(tubeNote(f), cx, tubeBottom + 18, { size: 12.5, weight: 700, color: p.br ? (decolorsBromine(f) ? t.series[2] : t.series[3]) : t.muted, align: 'center' });
-        });
-      } else {
-        const rowH = (H - 2 * pad - (n === 2 ? 32 : 18)) / 3;
-        FAMILIES.forEach((f, k) => {
-          const y0 = pad + k * rowH;
-          const fr = seriesFrame(f, n);
-          if (k > 0) {
-            surface.g.strokeStyle = t.grid;
-            surface.g.lineWidth = 1;
-            surface.g.beginPath();
-            surface.g.moveTo(pad, y0);
-            surface.g.lineTo(W - pad, y0);
-            surface.g.stroke();
-          }
-          const nm = `${fr.name[lang()]}  ${formulaPlain(f, n)}`;
-          text(nm, pad, y0 + 18, { size: fitSize(nm, 16, 800, W - 2 * pad), weight: 800, color: t.series[0] });
-          const molW = (W - 2 * pad) * 0.5;
-          drawFrame(fr, sty, { x: pad, y: y0 + 24, w: molW, h: rowH - 30 }, true, 40);
-          let y = y0 + 42;
-          const x1 = pad + molW + 8;
-          for (const [a, b] of rows(f)) {
-            text(a, x1, y, { size: 11, weight: 500, color: t.muted });
-            text(b, W - pad - 34, y, { size: fitSize(b, 12, 700, W - pad - 34 - x1 - 60), weight: 700, align: 'right' });
-            y += 17;
-          }
-          const tubeH = Math.min(rowH - 34, 80);
-          drawTube(W - pad - 12, y0 + 24 + tubeH, tubeH, f);
-        });
-      }
+      const testH = narrow ? H * 0.23 : H * 0.275;
+      const cardsH = H - 2 * pad - gap - testH - foot;
+      const cells = FAMILIES.map((_, k): Box =>
+        narrow ? { x: pad, y: pad + k * ((cardsH + gap) / 3), w: W - 2 * pad, h: (cardsH - 2 * gap) / 3 } : { x: pad + k * ((W - 2 * pad + gap) / 3), y: pad, w: (W - 2 * pad - 2 * gap) / 3, h: cardsH },
+      );
+      const formula = !is3D(sty);
+      // Am Handy ist die lange Strukturformel neben einem Modell nicht lesbar: dann steht sie allein
+      const alone = narrow && sty === 'voll' && n > 2;
+      const formulaH = !formula ? 0 : sty === 'voll' ? 92 : 58;
+      // Zwei C-Atome: Modell und Formel passen nebeneinander
+      const pair = !narrow && n === 2 && formula;
+      // Platz für das Modell je Karte; alle drei bekommen denselben Maßstab, damit man sie vergleichen kann
+      const spots = cells.map((c): Box => (narrow ? { x: c.x + 6, y: c.y + 26, w: c.w * 0.5 - 6, h: c.h - 30 - (formula ? c.h * 0.36 : 0) } : { x: c.x + 10, y: c.y + 58, w: pair ? c.w * 0.54 - 10 : c.w - 20, h: c.h - 58 - 66 - (formula && !pair ? formulaH + 4 : 0) }));
+      const scale = Math.min(...FAMILIES.map((f, k) => view.fit(modelOptions(seriesFrame(f, n), style3D(sty), spots[k]!, 62))));
+      view.area = { x: pad, y: pad, w: narrow ? (W - 2 * pad) * 0.5 : W - 2 * pad, h: narrow ? cardsH : spots[0]!.y + spots[0]!.h - pad };
+      FAMILIES.forEach((f, k) => {
+        const c = cells[k]!;
+        const m = spots[k]!;
+        const fr = seriesFrame(f, n);
+        drawModelStage(g, c, t, t.series[0]!);
+        const nm = fr.name[lang()];
+        if (narrow) {
+          const size = fitSize(nm, 18, 800, c.w * 0.45);
+          text(nm, c.x + 12, c.y + 21, { size, weight: 800, color: t.series[0] });
+          text(formulaPlain(f, n), c.x + c.w - 12, c.y + 21, { size: 14, weight: 700, align: 'right' });
+        } else {
+          text(nm, c.x + 16, c.y + 32, { size: fitSize(nm, 25, 800, c.w - 90), weight: 800, color: t.series[0] });
+          text(formulaPlain(f, n), c.x + c.w - 16, c.y + 31, { size: 16, weight: 700, align: 'right' });
+          text(`${FAMILY_NAME[f][lang()]} · ${GENERAL[f]}`, c.x + 16, c.y + 52, { size: 13, weight: 600, color: t.muted });
+        }
+        if (alone) {
+          drawFrame(fr, sty, { x: m.x + 2, y: c.y + 28, w: m.w - 2, h: c.h - 36 }, true, 44);
+        } else drawModel(fr, style3D(sty), m, scale);
+        if (formula && !alone) drawFrame(fr, sty, narrow ? { x: m.x + 4, y: m.y + m.h + 2, w: m.w - 8, h: c.h * 0.36 - 8 } : pair ? { x: m.x + m.w + 2, y: m.y, w: c.w * 0.46 - 14, h: m.h } : { x: c.x + 14, y: m.y + m.h + 4, w: c.w - 28, h: formulaH }, true, narrow ? 30 : 40);
+        const list = rows(f);
+        const fs = narrow ? 12 : 13;
+        const step = narrow ? Math.min(22, (c.h - 40) / 3) : 19;
+        const x0 = narrow ? c.x + c.w * 0.54 : c.x + 16;
+        let y = narrow ? c.y + 26 + (c.h - 26 - 3 * step) / 2 + step * 0.6 : c.y + c.h - 14 - (list.length - 1) * step;
+        for (const [a, b] of list) {
+          text(a, x0, y, { size: fs, weight: 500, color: t.muted });
+          text(b, c.x + c.w - (narrow ? 12 : 16), y, { size: fitSize(b, fs + 0.5, 700, c.x + c.w - x0 - 86), weight: 700, align: 'right' });
+          y += step;
+        }
+      });
+      drawBromineTest({ x: pad, y: pad + cardsH + gap, w: W - 2 * pad, h: testH }, n);
       if (n === 2) {
-        // Hinweis bricht bei Bedarf in zwei Zeilen um, statt zu klein oder abgeschnitten zu sein
-        const g = surface.g;
         g.save();
-        g.font = `500 11px ${t.font}`;
-        g.fillStyle = t.muted;
-        g.textAlign = 'left';
-        g.textBaseline = 'alphabetic';
+        g.font = `500 12px ${t.font}`;
         const note = tx('* Ethin geht bei −84 °C direkt vom festen in den gasförmigen Zustand über.', '* Ethyne passes directly from solid to gas at −84 °C.');
-        const two = g.measureText(note).width > W - 2 * pad;
-        wrapText(note, pad, H - (two ? 18 : 4), W - 2 * pad, 14);
+        const lines = wrapLines(note, W - 2 * pad - 8, (s) => g.measureText(s).width);
         g.restore();
+        lines.forEach((l, i) => text(l, pad + 4, H - foot + 8 + i * 15, { size: 12, weight: 500, color: t.muted }));
       }
     }
 
@@ -345,80 +369,68 @@ export default defineSimulation({
 
     function drawIsomers(W: number, H: number): void {
       const t = th();
+      const g = surface.g;
       const narrow = W < 600;
-      const pad = narrow ? 14 : 22;
+      const pad = narrow ? 8 : 12;
+      const gap = narrow ? 8 : 12;
       const s = set();
       const idx = isoIndex();
       const fr = s.list[idx - 1]!;
-      const leftW = narrow ? W - 2 * pad : W * 0.56;
-      const molH = narrow ? H * 0.28 : H * 0.48;
-      text(`${formulaPlain(s.family, s.n)} · ${tx('Isomer', 'isomer')} ${idx} ${tx('von', 'of')} ${s.list.length}`, pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      drawFrame(fr, p.ist as Sty, { x: pad, y: pad + 22, w: leftW, h: molH - 22 }, true, 70);
-      const g = surface.g;
-      let y = pad + molH + (narrow ? 20 : 30);
+      const sty = p.ist as Sty;
+      const leftW = narrow ? W - 2 * pad : W * 0.62 - pad;
+      const hero = { x: pad, y: pad, w: leftW, h: narrow ? H * 0.4 : H * 0.64 };
+      drawModelStage(g, hero, t, t.series[0]!);
       const name = fr.name[lang()];
-      text(name, pad, y, { size: fitSize(name, narrow ? 20 : 24, 800, leftW), weight: 800, color: t.series[0] });
-      y += narrow ? 22 : 28;
-      const fs = narrow ? 12.5 : 14;
-      g.font = `500 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
+      const nameSize = narrow ? 20 : 26;
+      text(name, hero.x + 16, hero.y + nameSize + 6, { size: fitSize(name, nameSize, 800, hero.w - 32), weight: 800, color: t.series[0] });
+      text(`${formulaPlain(s.family, s.n)} · ${tx('Isomer', 'isomer')} ${idx} ${tx('von', 'of')} ${s.list.length}`, hero.x + 16, hero.y + nameSize + (narrow ? 23 : 28), { size: narrow ? 13 : 14, weight: 600, color: t.muted });
+      const y0 = hero.y + nameSize + (narrow ? 30 : 36);
+      const free = { x: hero.x + 10, y: y0, w: hero.w - 20, h: hero.y + hero.h - y0 - 22 };
+      if (is3D(sty)) {
+        view.area = free;
+        drawModel(fr, style3D(sty), free, 88);
+      } else {
+        const cut = 0.44;
+        drawFrame(fr, sty, { x: free.x + 4, y: free.y, w: free.w * cut - 10, h: free.h }, true, 62);
+        const box = { x: free.x + free.w * cut + 6, y: free.y, w: free.w * (1 - cut) - 6, h: free.h };
+        view.area = box;
+        drawModel(fr, 'ballstick', box, 88);
+      }
+      view.hint(g, lang(), hero.x + hero.w - 14, hero.y + hero.h - 10, 'right', t);
+
+      const fs = narrow ? 13 : 14.5;
+      const inner = narrow ? 12 : 18;
       const lines: string[] = [];
       if (fr.ez === 'cis') lines.push(tx('cis: Die beiden CH₃-Gruppen liegen auf derselben Seite der Doppelbindung.', 'cis: the two CH₃ groups lie on the same side of the double bond.'));
       if (fr.ez === 'trans') lines.push(tx('trans: Die beiden CH₃-Gruppen liegen sich gegenüber.', 'trans: the two CH₃ groups lie on opposite sides.'));
       if (fr.ez) lines.push(tx('Um die Doppelbindung kann sich das Molekül nicht drehen. cis- und trans-Form sind deshalb zwei verschiedene Stoffe.', 'The molecule cannot rotate about the double bond, so the cis and trans forms are two different substances.'));
       else if (s.family === 'in') lines.push(tx('Die Dreifachbindung ist linear: Die beiden C-Atome und ihre Nachbarn liegen auf einer Geraden. cis/trans gibt es hier nicht.', 'The triple bond is linear: both carbon atoms and their neighbours lie on a straight line. There is no cis/trans here.'));
       else lines.push(tx('Die Nummer gibt das erste C-Atom der Doppelbindung an. Die Kette wird so nummeriert, dass sie möglichst klein ist.', 'The number gives the first carbon atom of the double bond. The chain is numbered so that it is as low as possible.'));
-      for (const l of lines) y = wrapText(l, pad, y, leftW, fs * 1.4, narrow ? H - pad - 140 : H - 6) + 4;
-      const chart = narrow ? { x: pad, y: y + 8, w: W - 2 * pad, h: H - y - 8 - pad } : { x: pad + leftW + 24, y: pad, w: W - pad - (pad + leftW + 24), h: H - 2 * pad };
-      drawIsoChart(chart, idx);
-    }
-
-    function drawIsoChart(r: { x: number; y: number; w: number; h: number }, idx: number): void {
-      const g = surface.g;
-      const t = th();
-      const list = set().list;
-      const fs = r.w < 300 ? 11 : 12;
-      text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
-      const names = list.map((x) => x.name[lang()]);
       g.save();
-      g.font = `600 ${fs}px ${t.font}`;
-      const nameW = Math.min(Math.max(...names.map((s) => g.measureText(s).width)) + 8, r.w * 0.52);
-      const top = r.y + fs * 2.2;
-      const rowH = Math.min(34, (r.h - fs * 2.4) / list.length);
-      // Negative Werte stehen links neben ihrem Balken: dafür Platz zwischen Namen und Balken lassen
-      g.font = `800 ${fs}px ${t.font}`;
-      const valW = list.some((x) => x.bp < 0) ? Math.max(...list.map((x) => g.measureText(fmt(x.bp, 1)).width)) + 10 : 0;
-      const bx = r.x + nameW + valW;
-      const vMin = Math.min(0, ...list.map((x) => x.bp)) - 5;
-      const vMax = Math.max(0, ...list.map((x) => x.bp)) + 5;
-      const bw = r.w - nameW - valW - 44;
-      const X = (v: number) => bx + ((v - vMin) / (vMax - vMin)) * bw;
-      g.strokeStyle = t.axis;
-      g.lineWidth = 1;
-      g.beginPath();
-      g.moveTo(X(0), top - 4);
-      g.lineTo(X(0), top + list.length * rowH);
-      g.stroke();
-      list.forEach((iso, k) => {
-        const y = top + k * rowH;
-        const sel = k === idx - 1;
-        g.font = `${sel ? 800 : 500} ${fitSize(names[k]!, fs, sel ? 800 : 500, nameW - 6)}px ${t.font}`;
-        g.fillStyle = sel ? t.text : t.muted;
-        g.textAlign = 'right';
-        g.textBaseline = 'middle';
-        g.fillText(names[k]!, r.x + nameW - 6, y + rowH / 2);
-        g.fillStyle = sel ? t.series[0]! : withAlpha(t.series[0]!, 0.3);
-        const x0 = X(0);
-        const x1 = X(iso.bp);
-        g.fillRect(Math.min(x0, x1), y + rowH * 0.18, Math.max(2, Math.abs(x1 - x0)), rowH * 0.64);
-        g.font = `${sel ? 800 : 500} ${fs}px ${t.font}`;
-        g.fillStyle = sel ? t.text : t.muted;
-        g.textAlign = iso.bp < 0 ? 'right' : 'left';
-        g.fillText(fmt(iso.bp, 1), iso.bp < 0 ? Math.min(x0, x1) - 4 : Math.max(x0, x1) + 4, y + rowH / 2);
-      });
+      g.font = `500 ${fs}px ${t.font}`;
+      const parts = lines.map((l) => wrapLines(l, leftW - 2 * inner, (v) => g.measureText(v).width));
       g.restore();
+      const lh = fs * 1.42;
+      const need = parts.reduce((sum, l) => sum + l.length * lh + 6, 0) + (narrow ? 14 : 20);
+      const card = { x: pad, y: hero.y + hero.h + gap, w: leftW, h: narrow ? need : H - pad - hero.y - hero.h - gap };
+      drawCard(g, card, t, t.series[0]!);
+      let y = card.y + (card.h - need) / 2 + (narrow ? 10 : 13) + lh / 2;
+      for (const l of parts) {
+        for (const line of l) {
+          text(line, card.x + inner, y, { size: fs, weight: 500, base: 'middle' });
+          y += lh;
+        }
+        y += 6;
+      }
+      const chart = narrow ? { x: pad, y: card.y + card.h + gap, w: W - 2 * pad, h: H - pad - card.y - card.h - gap } : { x: pad + leftW + gap, y: pad, w: W - 2 * pad - leftW - gap, h: H - 2 * pad };
+      drawCard(g, chart, t);
+      drawValueRows(g, { x: chart.x + inner, y: chart.y + 12, w: chart.w - 2 * inner, h: chart.h - 22 }, {
+        theme: t,
+        title: tx('Siedetemperatur in °C', 'Boiling point in °C'),
+        rows: s.list.map((x) => ({ name: x.name[lang()], value: x.bp, picture: (box) => drawFrame(x, 'skelett', box, false, 26) })),
+        selected: idx - 1,
+        format: (v) => fmt(v, 1),
+      });
     }
 
     /* -------------------------------------------------------------- */
@@ -517,6 +529,7 @@ export default defineSimulation({
         colors = readAtomColors(surface.canvas);
         surface.begin();
         if (mode() !== 'ueben') sheet.leave();
+        view.area = null;
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'isomere') return drawIsomers(W, H);

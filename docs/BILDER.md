@@ -7667,3 +7667,21 @@ Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulatione
 | `gluehstrumpf` | `src/assets/sims/tunneleffekt/gluehstrumpf.webp` | 512 × 384 | Alphazerfall | Netzstrumpf; Prompt Runde 158 Nr. 10 |
 | `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
 | `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
+
+## Schönere Ansichten: Alkane, Alkene und Alkine, Alkohole, Carbonsäuren
+
+Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer und Gläser selbst oder lässt das Alltagsfoto weg; das drehbare Modell nutzt dann den Platz.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `methan` | `src/assets/sims/alkane/gasflamme.webp` | 512 × 640 | Homologe Reihe, Methan | Kopie aus `src/assets/sims/hess/gasflamme.webp`, Prompt dort |
+| `decan` | `src/assets/sims/alkane/petroleumlampe.webp` | 384 × 384 | Homologe Reihe, Decan („in Petroleum“) | fehlt noch, Runde 201 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`) |
+| `bench` | `src/assets/sims/alkene-alkine/labortisch.webp` | 1600 × 1000 | Vergleich, Bromwasser-Probe | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/alkene-alkine/staender.webp` | 640 × 443 | Vergleich, Bromwasser-Probe | aus `src/assets/sims/aromatische-substitution/staender.webp` auf drei Löcher gekürzt; die Gläser zeichnet die Simulation in die Löcher |
+| `drops` | `src/assets/sims/alkene-alkine/tropfflasche.webp` | 220 × 420 | Vergleich, Bromwasser-Probe | Kopie aus `src/assets/sims/elektrophile-addition/tropfflasche.webp`, Prompt dort |
+| `bench` | `src/assets/sims/alkohole/labortisch.webp` | 1600 × 1000 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
+| `rack` | `src/assets/sims/alkohole/staender.webp` | 640 × 443 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
+| `bench` | `src/assets/sims/carbonsaeuren/labortisch.webp` | 1600 × 1000 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
+| `rack` | `src/assets/sims/carbonsaeuren/staender.webp` | 640 × 443 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
+
+Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
