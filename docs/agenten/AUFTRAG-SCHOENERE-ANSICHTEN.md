@@ -110,8 +110,8 @@ Reine Funktionsgraphen dürfen ruhig sein. Dort reichen oft eine Karte daneben u
 
 ## Bilder
 
-- Zu jeder B- oder C-Simulation gehört eine Bilderliste, die Codex Stück für Stück erzeugt. So viele Bilder, wie wirklich etwas zeigen.
-- Zuerst prüfen, ob es ein passendes Bild in `src/assets/sims/` schon gibt, und es wiederverwenden.
+- **Regel von Louis:** Wo ein Foto besser aussieht als die Zeichnung, kommt ein Foto. Eine feste Zahl gibt es nicht. Füllbilder, die nichts mit dem Gezeigten zu tun haben, bestellen wir nicht.
+- Zuerst wiederverwenden: Fotos aus `src/assets/sims/` und Motive, die in `docs/BILDER-WUNSCHLISTE.md` schon bestellt sind. Erst danach neu bestellen. Codex erzeugt die Bilder Stück für Stück.
 - Eigene Rundennummern: **ab Runde 201** in `docs/BILDER-WUNSCHLISTE.md` (die Leitung benutzt 101 bis 199). Jedes Bild mit Prompt in `docs/BILDER.md`.
 - Immer eine gezeichnete Ersatzgrafik. Sie muss selbst ordentlich aussehen, denn sie ist online, bis das Foto kommt.
 
