@@ -42,3 +42,5 @@ atom, besetzung, resonator, licht, anwendung, sicherheit, ueben (12 Aufgabenarte
 
 ## Verwandte Simulationen
 linienspektren, stehende-wellen, doppelspalt, mach-zehnder, potentialtopf.
+
+Offen vor der Freigabe (Laser: 1M und 2M fehlen): Grenzen der Laserklassen an der gültigen DIN EN 60825-1 nachschlagen.
