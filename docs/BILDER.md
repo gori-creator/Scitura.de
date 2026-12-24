@@ -7433,3 +7433,47 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simul
 | `rechner` | `src/assets/sims/folgen-reihen/taschenrechner.webp` | 512 × 384 | Mit Zahlen nachrechnen | Taschenrechner; Prompt Runde 153 Nr. 10 |
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
+
+## Tunneleffekt (`tunneleffekt`)
+
+Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|
+| `chip` | `src/assets/sims/tunneleffekt/chip.webp` (aus `potentialtopf/chip.webp`) | 512 × 384 | Welle, Technik | Mikrochip; Prompt wie dort |
+| `wafer` | `src/assets/sims/tunneleffekt/siliciumscheibe.webp` (aus `potentialtopf/siliciumscheibe.webp`) | 384 × 384 | Welle, Durchlass | Scheibe; Prompt wie dort |
+| `lupe` | `src/assets/sims/tunneleffekt/lupe.webp` (aus `potentialtopf/lupe.webp`) | 512 × 512 | Welle, Aufgaben | Lupe; Prompt wie dort |
+| `oszi` | `src/assets/sims/tunneleffekt/oszilloskop.webp` (aus `potentialtopf/oszilloskop.webp`) | 768 × 512 | Welle, Aufgaben | Messgerät; Prompt wie dort |
+| `sonne` | `src/assets/sims/tunneleffekt/sonne.webp` (aus `standardmodell/sonne.webp`) | 401 × 401 | Technik (Sonne) | Sonne; Prompt wie dort |
+| `uranerz` | `src/assets/sims/tunneleffekt/uranerz.webp` (aus `standardmodell/uranerz.webp`) | 800 × 600 | Alphazerfall | Gesteinsbrocken; Prompt wie dort |
+| `zaehlrohr` | `src/assets/sims/tunneleffekt/zaehlrohr.webp` (aus `standardmodell/zaehlrohr.webp`) | 640 × 384 | Vergleich, Alphazerfall | Zählrohr; Prompt wie dort |
+| `goldfolie` | `src/assets/sims/tunneleffekt/goldfolie.webp` (aus `standardmodell/goldfolie.webp`) | 800 × 600 | Alphazerfall | Folie; Prompt wie dort |
+| `berg` | `src/assets/sims/tunneleffekt/berg.webp` (aus `standardmodell/berg.webp`) | 1280 × 852 | Vergleich, Durchlass | Berg; Prompt wie dort |
+| `fussball` | `src/assets/sims/tunneleffekt/fussball.webp` (aus `kleine-schritte/fussball.webp`) | 256 × 256 | Vergleich, Aufgaben | Ball; Prompt wie dort |
+| `handy` | `src/assets/sims/tunneleffekt/handy.webp` (aus `mikrocontroller/handy.webp`) | 265 × 565 | Technik, Aufgaben | Handy; Prompt wie dort |
+| `steckbrett` | `src/assets/sims/tunneleffekt/steckbrett.webp` (aus `mikrocontroller/steckbrett.webp`) | 512 × 384 | Tunneldiode, Aufgaben | Steckbrett; Prompt wie dort |
+| `sdkarte` | `src/assets/sims/tunneleffekt/speicherkarte.webp` (aus `computer-aufbau/speicherkarte.webp`) | 384 × 384 | Flash-Speicher | Karte; Prompt wie dort |
+| `laptop` | `src/assets/sims/tunneleffekt/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 512 × 384 | Flash-Speicher | Laptop; Prompt wie dort |
+| `kamera` | `src/assets/sims/tunneleffekt/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | Flash-Speicher, Aufgaben | Kamera; Prompt wie dort |
+| `germanium` | `src/assets/sims/tunneleffekt/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | 384 × 384 | Welle, Aufgaben | Brocken; Prompt wie dort |
+| `graphit` | `src/assets/sims/tunneleffekt/graphit.webp` (aus `nanomaterialien/graphit.webp`) | 512 × 512 | Mikroskop | Schichtkristall; Prompt wie dort |
+| `gold` | `src/assets/sims/tunneleffekt/goldbarren.webp` (aus `nanomaterialien/goldbarren.webp`) | 640 × 256 | Durchlass | Barren; Prompt wie dort |
+| `kupfer` | `src/assets/sims/tunneleffekt/kupferdraht.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | 512 × 512 | Welle | Drahtrolle; Prompt wie dort |
+| `wolfram` | `src/assets/sims/tunneleffekt/wolfram.webp` (aus `metallbindung/wolfram.webp`) | 384 × 384 | Mikroskop | Metallstab; Prompt wie dort |
+| `papier` | `src/assets/sims/tunneleffekt/papier.webp` (aus `radioaktivitaet/papier.webp`) | 384 × 384 | Durchlass | Blatt; Prompt wie dort |
+| `blei` | `src/assets/sims/tunneleffekt/bleiblock.webp` (aus `radioaktivitaet/bleiblock.webp`) | 384 × 512 | Durchlass | Block; Prompt wie dort |
+| `tennis` | `src/assets/sims/tunneleffekt/tennis.webp` (aus `nanomaterialien/tennis.webp`) | 224 × 256 | Vergleich, Aufgaben | Schläger; Prompt wie dort |
+| `salz` | `src/assets/sims/tunneleffekt/salzkristall.webp` (aus `kristalle/salzkristall.webp`) | 512 × 512 | Aufgaben | Kristall; Prompt wie dort |
+| `batterie` | `src/assets/sims/tunneleffekt/batterie.webp` (aus `mikrocontroller/batterie.webp`) | 350 × 307 | Technik | Batterie; Prompt wie dort |
+| `rampe` | `src/assets/sims/tunneleffekt/skateboard-rampe.webp` | 512 × 384 | Vergleich, Aufgaben | Rampe mit Brett; Prompt Runde 158 Nr. 1 |
+| `murmelbahn` | `src/assets/sims/tunneleffekt/murmelbahn.webp` | 512 × 384 | Vergleich, Aufgaben | Bahn mit Kugel; Prompt Runde 158 Nr. 2 |
+| `rtm` | `src/assets/sims/tunneleffekt/rtm-geraet.webp` | 512 × 384 | Mikroskop, Aufgaben | Gerät mit Spitze; Prompt Runde 158 Nr. 3 |
+| `spitze` | `src/assets/sims/tunneleffekt/wolframspitze.webp` | 512 × 384 | Mikroskop, Aufgaben | Spitze; Prompt Runde 158 Nr. 4 |
+| `vakuum` | `src/assets/sims/tunneleffekt/vakuumkammer.webp` | 512 × 384 | Mikroskop | Kammer; Prompt Runde 158 Nr. 5 |
+| `piezo` | `src/assets/sims/tunneleffekt/piezoelement.webp` | 512 × 384 | Mikroskop, Aufgaben | Kristallscheibe; Prompt Runde 158 Nr. 6 |
+| `usbstick` | `src/assets/sims/tunneleffekt/usb-stick.webp` | 512 × 384 | Flash-Speicher, Aufgaben | Stick; Prompt Runde 158 Nr. 7 |
+| `ssd` | `src/assets/sims/tunneleffekt/ssd.webp` | 512 × 384 | Flash-Speicher | Gehäuse; Prompt Runde 158 Nr. 8 |
+| `diode` | `src/assets/sims/tunneleffekt/tunneldiode.webp` | 512 × 384 | Tunneldiode, Aufgaben | Bauteil; Prompt Runde 158 Nr. 9 |
+| `gluehstrumpf` | `src/assets/sims/tunneleffekt/gluehstrumpf.webp` | 512 × 384 | Alphazerfall | Netzstrumpf; Prompt Runde 158 Nr. 10 |
+| `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
+| `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
