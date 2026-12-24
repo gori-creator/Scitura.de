@@ -127,8 +127,8 @@ function sheet(v: View, r: Rect, s: ViewsState): void {
     const w = measure(v, label, size, 700);
     text(v, label, Math.max(r.x + 2 + w / 2, Math.min(r.x + r.w - 2 - w / 2, cx)), y, { size, weight: 700, align: 'center', base: 'middle' });
   };
-  title(v.say('Aufriss', 'Front'), v.say('von vorn', 'view'), ox + (X * k) / 2, r.y + 9, X * k + gap);
-  title(v.say('Seitenriss', 'Side'), v.say('von links', 'from left'), oxS + (Y * k) / 2, r.y + 9, Math.max(78, Y * k + gap / 2));
+  title(v.say('Aufriss', 'Front view'), v.say('von vorn', 'from front'), ox + (X * k) / 2, r.y + 9, X * k + gap);
+  title(v.say('Seitenriss', 'Side view'), v.say('von links', 'from left'), oxS + (Y * k) / 2, r.y + 9, Math.max(78, Y * k + gap / 2));
   title(v.say('Grundriss', 'Plan'), v.say('von oben', 'from above'), ox + (X * k) / 2, topBase + 37, r.w - 20);
 
   // Maße außerhalb der Ansichten

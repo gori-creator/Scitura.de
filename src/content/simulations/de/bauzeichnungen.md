@@ -56,8 +56,8 @@ Verwandt: [Körpernetze](../koerpernetze/), [Prisma und Zylinder](../prisma-und-
 - [Punkt am First](?mode=tafeln&body=haus&a=10&b=6&h=3&d=3&pt=9): Lies ab, welche beiden Maße jede Ansicht von P zeigt.
 - [Quader mit Rinne](?mode=tafeln&body=nut&a=10&b=6&h=4&d=3): Warum ist nur in einer Ansicht eine Linie gestrichelt?
 - [Schrägbild neben Isometrie](?mode=schraeg&body=quader&a=6&b=6&h=6&al=45&k=0.5&iso=1): Welches Bild sieht eher wie ein Würfel aus?
-- [Doppelbett im Schlafzimmer](?mode=grundriss&ms=50&rm=schlafen&mo=doppelbett&mx=62&my=2): Verschiebe das Bett. Wo passt es nicht?
-- [Satteldach umklappen](?mode=dach&rt=sattel&ra=10&rb=6&beta=45&kl=0): Schiebe den Regler „Umklappen“ und beobachte die Fläche.
+- [Doppelbett im Schlafzimmer](?mode=grundriss&ms=50&rm=schlafen&mo=doppelbett&mx=62&my=8): Verschiebe das Bett. Wo passt es nicht?
+- [Satteldach umklappen](?mode=dach&rt=sattel&ra=10&rb=6&beta=40&kl=0): Schiebe den Regler „Umklappen“ und beobachte die Fläche.
 - [Walmdach](?mode=dach&rt=walm&ra=12&rb=8&beta=35): Vergleiche die Gesamtfläche mit der eines Satteldachs bei gleichen Maßen.
 - [So entsteht der Grundriss](?mode=schnitt&cut=waag): Vergleiche Draufsicht und Grundriss.
 - [Gleiche Ansichten, anderer Körper](?mode=wuerfel&wb=221/231/122&gleich=1): Baue selbst einen dritten Körper mit denselben Ansichten.

@@ -56,8 +56,8 @@ Related: [Nets of solids](../nets-of-solids/), [Prism and cylinder](../prism-and
 - [Point on the ridge](?mode=tafeln&body=haus&a=10&b=6&h=3&d=3&pt=9): read off which two measurements of P each view shows.
 - [Block with a groove](?mode=tafeln&body=nut&a=10&b=6&h=4&d=3): why is there a dashed line in only one view?
 - [Oblique next to isometric](?mode=schraeg&body=quader&a=6&b=6&h=6&al=45&k=0.5&iso=1): which picture looks more like a cube?
-- [Double bed in the bedroom](?mode=grundriss&ms=50&rm=schlafen&mo=doppelbett&mx=62&my=2): move the bed. Where does it not fit?
-- [Unfold a gable roof](?mode=dach&rt=sattel&ra=10&rb=6&beta=45&kl=0): move the unfold slider and watch the surface.
+- [Double bed in the bedroom](?mode=grundriss&ms=50&rm=schlafen&mo=doppelbett&mx=62&my=8): move the bed. Where does it not fit?
+- [Unfold a gable roof](?mode=dach&rt=sattel&ra=10&rb=6&beta=40&kl=0): move the unfold slider and watch the surface.
 - [Hip roof](?mode=dach&rt=walm&ra=12&rb=8&beta=35): compare its total surface with a gable roof of the same size.
 - [How a floor plan is made](?mode=schnitt&cut=waag): compare top view and floor plan.
 - [Same views, different solid](?mode=wuerfel&wb=221/231/122&gleich=1): build a third solid with the same views.

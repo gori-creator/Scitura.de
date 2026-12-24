@@ -157,7 +157,13 @@ export default defineSimulation({
 
     const viewsS = (): ViewsState => ({ id: p.body as BodyId, a: p.a, b: p.b, h: p.h, d: p.d, rot: p.rot, pt: p.pt, lines: p.ln });
     const obliqueS = (): ObliqueState => ({ id: p.body as BodyId, a: p.a, b: p.b, h: p.h, d: p.d, al: p.al, k: p.k, compare: p.iso });
-    const current = (): Piece => ({ id: p.mo as FurnitureId, x: p.mx, y: p.my, turned: p.md });
+    const current = (): Piece => {
+      // Das Möbelstück bleibt über dem Plan, auch wenn Regler oder Link weiter hinaus wollen
+      const piece: Piece = { id: p.mo as FurnitureId, x: p.mx, y: p.my, turned: p.md };
+      const plan = PLANS[p.fp as PlanId];
+      const size = footprint(piece);
+      return { ...piece, x: Math.min(piece.x, plan.w - size.w), y: Math.min(piece.y, plan.d - size.d) };
+    };
     const planS = (): PlanState => ({ plan: p.fp as PlanId, scale: Number(p.ms), room: p.rm, paper: p.pm, piece: current(), placed: parsePieces(p.ml) });
     const roofS = (): RoofState => ({ kind: p.rt as RoofId, a: p.ra, b: p.rb, beta: p.beta, open: p.kl });
     const sectionS = (): SectionState => ({ cut: p.cut as 'quer' | 'waag', floors: p.ge, storey: p.gh, steps: p.st, going: p.au });
