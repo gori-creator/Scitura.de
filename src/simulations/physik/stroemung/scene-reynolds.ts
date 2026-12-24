@@ -57,6 +57,8 @@ function pipe(v: View, r: Rect, s: ReynoldsState): void {
   const g = v.g;
   const th = v.th;
   const w = reynoldsValues(s);
+  // Im Aufgabenmodus verrät das Bild die Strömungsart nicht: kein Farbfaden, gleichförmige Teilchen
+  const kind = s.hidden ? 'laminar' : w.kind;
   const cy = r.y + r.h / 2 + 4;
   const R = Math.min(r.h / 2 - 16, 52);
   const x0 = r.x + 4;
@@ -76,15 +78,15 @@ function pipe(v: View, r: Rect, s: ReynoldsState): void {
   g.strokeStyle = forceColor(v);
   g.lineWidth = 2.5;
   g.beginPath();
-  const n = 120;
+  const n = s.hidden ? -1 : 120;
   for (let i = 0; i <= n; i++) {
     const u = i / n;
     const x = x0 + 18 + (x1 - x0 - 18) * u;
     const phase = u * 26 - s.time * 6;
     let off = 0;
-    if (w.kind !== 'laminar') {
-      const amp = (w.kind === 'turbulent' ? 0.55 : 0.28) * R * Math.min(1, u * (w.kind === 'turbulent' ? 3 : 1.4));
-      off = amp * (Math.sin(phase) * 0.6 + (w.kind === 'turbulent' ? Math.sin(phase * 2.7 + 1) * 0.4 : 0));
+    if (kind !== 'laminar') {
+      const amp = (kind === 'turbulent' ? 0.55 : 0.28) * R * Math.min(1, u * (kind === 'turbulent' ? 3 : 1.4));
+      off = amp * (Math.sin(phase) * 0.6 + (kind === 'turbulent' ? Math.sin(phase * 2.7 + 1) * 0.4 : 0));
     }
     if (i) g.lineTo(x, cy + off);
     else g.moveTo(x, cy + off);
@@ -96,12 +98,12 @@ function pipe(v: View, r: Rect, s: ReynoldsState): void {
   // Teilchen: in der Mitte schneller
   for (let i = 0; i < 80; i++) {
     const o = hash(i, 2) * 1.86 - 0.93;
-    const speed = 0.14 * profile(o, w.kind);
+    const speed = s.hidden ? 0.14 : 0.14 * profile(o, kind);
     const u = (hash(i) + s.time * speed) % 1;
-    const wobble = w.kind === 'turbulent' ? 0.12 * Math.sin(u * 55 + i * 3 + s.time * 3) : w.kind === 'transition' ? 0.05 * Math.sin(u * 30 + i) : 0;
+    const wobble = kind === 'turbulent' ? 0.12 * Math.sin(u * 55 + i * 3 + s.time * 3) : kind === 'transition' ? 0.05 * Math.sin(u * 30 + i) : 0;
     dotAt(v, x0 + (x1 - x0) * u, cy + Math.max(-0.95, Math.min(0.95, o + wobble)) * R, 2, waterColor(v));
   }
-  text(v, v.tr('dye'), x0 + 2, r.y + 12, { size: 12, weight: 700, color: forceColor(v) });
+  if (!s.hidden) text(v, v.tr('dye'), x0 + 2, r.y + 12, { size: 12, weight: 700, color: forceColor(v) });
   text(v, `d = ${v.fmt.num(s.d)} mm`, x1, r.y + 12, { size: 12, color: th.muted, align: 'right' });
 }
 

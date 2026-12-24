@@ -116,7 +116,7 @@ function rideScene(v: View, r: Rect, s: DragState): void {
   for (let i = 0; i < 16; i++) {
     const t = (hash(i) + s.time * air * 1.2) % 1;
     const tt = t < 0 ? t + 1 : t;
-    const y = r.y + 10 + hash(i, 3) * (r.h - 62);
+    const y = r.y + 24 + hash(i, 3) * Math.max(10, r.h - 76); // die Zeile mit dem Tempo bleibt frei
     const side = i % 2 ? [r.x, pic.x - 6] : [pic.x + pic.w + 6, r.x + r.w];
     const x = side[1]! - tt * (side[1]! - side[0]!);
     if (side[1]! - side[0]! > 20 && !s.hidden) segment(v, x, y, Math.min(side[1]!, x + 6 + Math.abs(air) * 20), y, withAlpha(waterColor(v), 0.8), 2);
@@ -231,7 +231,8 @@ function graph(v: View, r: Rect, s: DragState): void {
     const w = ride(s.body, kmh / 3.6, s.wind / 3.6);
     return power ? w.drag * (kmh / 3.6) : w.drag;
   };
-  const yMax = niceCeil(Math.max(1, f(xMax)));
+  // Luft nach oben für die Beschriftung der beiden Kurven
+  const yMax = niceCeil(1.4 * Math.max(1, f(xMax), f(xMax / 500)));
   const yMin = Math.min(0, f(0), fa(0));
   const a = axes(v, r, { xMin: 0, xMax, yMin: yMin < 0 ? -niceCeil(-yMin) : 0, yMax, xTicks: ticks(xMax), yTicks: yMin < 0 ? [-niceCeil(-yMin), 0, yMax] : ticks(yMax), xLabel: v.tr('axisKmh'), yLabel: v.tr(power ? 'axisPower' : 'axisForce'), format: (x) => v.fmt.num(x) });
   if (s.hidden) return;

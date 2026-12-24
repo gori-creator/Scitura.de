@@ -102,7 +102,8 @@ function tubes(v: View, r: Rect, s: BernoulliState): void {
       }
     }
     const value = s.hidden ? '?' : h < 0 ? v.tr('underShort') : `${fixed(v, heightsCm(s)[i]!, 1)} cm`;
-    const ly = h < 0 ? base - 14 : Math.max(top + 12, base - lv - 6);
+    // „Unterdruck“ über dem weiten Rohr, damit keine Rohrwand durch die Schrift läuft
+    const ly = h < 0 ? geo.cy - geo.R - 6 : Math.max(top + 12, base - lv - 6);
     text(v, value, x + tw / 2 + 4, ly, { size: 12.5, weight: 700, color: h < 0 ? warnColor(v) : water });
   });
   // Vermutung: das Wasser stünde in der Engstelle höher
