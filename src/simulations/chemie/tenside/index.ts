@@ -1,5 +1,21 @@
-import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { drawChargeBadge, drawSmallCharge, drawSphere, drawSphereShadow, drawTestTube, labelColorOn, liquidColor, mixColor, SMALL_ION_RADIUS, substanceColor, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
+import {
+  drawChargeBadge,
+  drawLabBench,
+  drawModelStage,
+  drawSmallCharge,
+  drawSphere,
+  drawSphereShadow,
+  drawTestTube,
+  drawTubeRack,
+  fitTubeRack,
+  labelColorOn,
+  liquidColor,
+  mixColor,
+  SMALL_ION_RADIUS,
+  substanceColor,
+  type ChemTheme,
+} from '../../../sim-core/chem';
 import {
   checkTask,
   CLIP_LIMIT,
@@ -43,6 +59,9 @@ export default defineSimulation({
     sds: 'shampoo.webp',
     nio: 'spuelmittel.webp',
     kation: 'weichspueler.webp',
+    // Labortisch und Reagenzglasständer für den Versuch mit hartem Wasser
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'waschen' && !!v.ab,
@@ -212,6 +231,51 @@ export default defineSimulation({
       return w > maxW ? Math.max(9, Math.floor((size * maxW) / w)) : size;
     }
 
+    interface Box {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+    type Img = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Img => ctx.images.get(key) as Img;
+    const frame = (W: number) => (W < 600 ? { narrow: true, pad: 8, gap: 8, inner: 14 } : { narrow: false, pad: 12, gap: 12, inner: 18 });
+    const cap = (q: string): string => q.charAt(0).toUpperCase() + q.slice(1);
+
+    /** Absatz mit Umbruch; gibt die nächste Grundlinie zurück */
+    function para(t: string, x: number, y: number, maxW: number, fs: number, o: { color?: string; weight?: number } = {}): number {
+      const g = surface.g;
+      g.save();
+      g.font = `${o.weight ?? 500} ${fs}px ${th().font}`;
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'alphabetic';
+      const end = wrapText(t, x, y, maxW, fs * 1.42);
+      g.restore();
+      return end;
+    }
+
+    /** Wasserfläche: oben hell, nach unten dunkler */
+    function fillWater(x: number, y: number, w: number, h: number): void {
+      const g = surface.g;
+      const base = th().dark ? '#0d1420' : '#ffffff';
+      const grad = g.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, mixColor(water(), base, 0.62));
+      grad.addColorStop(1, mixColor(water(), base, 0.22));
+      g.fillStyle = grad;
+      g.fillRect(x, y, w, h);
+    }
+
+    /** Fett als Kugel oder Kappe mit weichem Licht */
+    function fatFill(cx: number, cy: number, R: number): CanvasGradient {
+      const c = fatCol();
+      const grad = surface.g.createRadialGradient(cx - R * 0.3, cy - R * 0.45, 0, cx, cy, R);
+      grad.addColorStop(0, mixColor(c, '#ffffff', 0.6));
+      grad.addColorStop(0.55, c);
+      grad.addColorStop(1, mixColor(c, '#5a3a00', 0.3));
+      return grad;
+    }
+
     /** Kopf-Schwanz-Modell: Kopf bei (x, y), Schwanz in Richtung ang (Bogenmaß, Bildschirm) */
     function amph(x: number, y: number, ang: number, len: number, r: number, charge = '−', alpha = 1, tail = tailCol()): void {
       const g = surface.g;
@@ -379,130 +443,97 @@ export default defineSimulation({
     function drawBuild(W: number, H: number): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 14 : 24;
+      const { narrow, pad, gap, inner } = frame(W);
+      const full = W - 2 * pad;
       const s = surfById(p.ten);
-      let y = pad + 8;
-      // Foto des Alltagsprodukts rechts neben dem Titel (nur wenn es eines gibt)
-      const photo = ctx.images.get(s.id) as (CanvasImageSource & { width: number; height: number }) | null;
-      const ph = narrow ? 56 : 72;
-      const hasPhoto = !!photo && photo.width > 0;
-      if (hasPhoto) drawImageFit(g, photo, { x: W - pad - ph, y: pad, w: ph, h: ph });
-      const titleW = W - 2 * pad - (hasPhoto ? ph + 10 : 0);
-      text(s.name[lang()], pad, y + 10, { size: fitSize(s.name[lang()], narrow ? 17 : 21, 800, titleW), weight: 800, color: t.series[0] });
-      y += narrow ? 32 : 38;
-      if (narrow) {
-        text(KIND_NAME[s.kind][lang()], pad, y, { size: fitSize(KIND_NAME[s.kind][lang()], 12.5, 600, titleW), weight: 600, color: t.muted });
-        y += 18;
-        text(s.formula, pad, y, { size: 12.5, weight: 600, color: t.muted });
-        y += 62;
-      } else {
-        text(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, pad, y, { size: fitSize(`${KIND_NAME[s.kind][lang()]}  ·  ${s.formula}`, 14, 600, titleW), weight: 600, color: t.muted });
-        y += 80;
-      }
-      drawFormula(s, pad + 4, y, W - 2 * pad - 8, { labels: true });
-      y += narrow ? 58 : 66;
-      // Kopf-Schwanz-Modell
-      const lab = tx('Kopf-Schwanz-Modell:', 'Head-and-tail model:');
-      text(lab, pad, y, { size: narrow ? 12.5 : 14, weight: 700, color: t.text });
-      const lw = (() => {
-        g.save();
-        g.font = `700 ${narrow ? 12.5 : 14}px ${t.font}`;
-        const w = g.measureText(lab).width;
-        g.restore();
-        return w;
-      })();
-      const mr = narrow ? 8 : 11;
-      const mlen = Math.min(narrow ? 120 : 200, W - 2 * pad - lw - 40);
-      amph(pad + lw + 24 + mlen, y - 5, Math.PI, mlen, mr, chargeOf(s));
-      y += narrow ? 30 : 38;
-      // Eigenschaften
-      const fs = narrow ? 12.5 : 14;
-      const badge = (label: string, ok: boolean, x: number): number => {
-        const w = (() => {
-          g.save();
-          g.font = `700 ${fs - 1}px ${t.font}`;
-          const m = g.measureText(label).width;
-          g.restore();
-          return m + 20;
-        })();
-        g.save();
-        g.fillStyle = withAlpha(ok ? t.series[2]! : t.series[3]!, 0.15);
-        roundRect(g, x, y - fs, w, fs * 1.7, fs * 0.8);
-        g.fill();
-        g.restore();
-        text(label, x + 10, y - fs * 0.15, { size: fs - 1, weight: 700, base: 'middle', color: ok ? t.series[2] : t.series[3] });
-        return x + w + 8;
-      };
-      let bx = pad;
-      bx = badge(s.hardSensitive ? tx('hartes Wasser: fällt aus', 'hard water: precipitates') : tx('hartes Wasser: unempfindlich', 'hard water: not affected'), !s.hardSensitive, bx);
-      if (narrow) {
-        y += fs * 2.1;
-        bx = pad;
-      }
-      badge(s.acidSensitive ? tx('Säure: fällt als Fettsäure aus', 'acid: precipitates as fatty acid') : tx('Säure: unempfindlich', 'acid: not affected'), !s.acidSensitive, bx);
-      y += fs * 2.4;
-      g.font = `500 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      y = wrapText(s.use[lang()], pad, y, Math.min(W - 2 * pad, 680), fs * 1.42);
-      // drei typische Anordnungen
-      const boxTop = y + 6;
-      const boxH = H - pad - boxTop;
-      if (boxH < 80) return;
-      const n3 = 3;
-      const gap = 10;
-      const bw = (W - 2 * pad - gap * (n3 - 1)) / n3;
-      const r = narrow ? 3.6 : 5;
-      const len = r * 5;
       const ch = chargeOf(s);
-      const titles = narrow ? [tx('Oberfläche', 'surface'), tx('Mizelle', 'micelle'), tx('um Fett', 'round grease')] : [tx('an der Wasseroberfläche', 'at the water surface'), tx('Mizelle im Wasser', 'micelle in water'), tx('um ein Fetttröpfchen', 'around a grease droplet')];
-      for (let k = 0; k < n3; k++) {
-        const x = pad + k * (bw + gap);
+      const hero: Box = { x: pad, y: pad, w: full, h: narrow ? H * 0.42 : H * 0.52 };
+      drawModelStage(g, hero, t, t.series[0]!);
+      // Foto des Alltagsprodukts (nur wenn es eines gibt)
+      const photo = image(s.id);
+      const ph = photo ? (narrow ? 66 : 104) : 0;
+      if (photo) drawImageFit(g, photo, { x: hero.x + hero.w - ph - 14, y: hero.y + 10, w: ph, h: ph });
+      const titleW = hero.w - 2 * inner - (ph ? ph + 8 : 0);
+      const size = narrow ? 18 : 23;
+      const left = hero.x + inner;
+      text(cap(s.name[lang()]), left, hero.y + size + 8, { size: fitSize(s.name[lang()], size, 800, titleW), weight: 800, color: t.series[0] });
+      para(`${cap(KIND_NAME[s.kind][lang()])}  ·  ${s.formula}`, left, hero.y + size + (narrow ? 26 : 31), titleW, narrow ? 12.5 : 14, { weight: 600, color: t.muted });
+      // Formel, darunter dasselbe Teilchen als Kopf-Schwanz-Modell
+      const fy = hero.y + (narrow ? 140 : 142);
+      drawFormula(s, left, fy, hero.w - 2 * inner, { labels: true });
+      const mr = narrow ? 14 : 20;
+      const my = hero.y + hero.h - (narrow ? 26 : 32);
+      const mlen = Math.min(hero.w - 2 * inner - 2 * mr - 10, narrow ? 250 : 440);
+      const lab = tx('Kopf-Schwanz-Modell', 'Head-and-tail model');
+      const beside = !narrow && left + mlen + mr + 170 < hero.x + hero.w - inner;
+      amph(left + mlen, my, Math.PI, mlen, mr, ch);
+      if (beside) text(lab, hero.x + hero.w - inner, my, { size: 14, weight: 700, align: 'right', base: 'middle', color: t.muted });
+      else text(lab, left, my - mr - 8, { size: 12.5, weight: 700, color: t.muted });
+
+      // Verwendung und Eigenschaften
+      const card: Box = { x: pad, y: hero.y + hero.h + gap, w: narrow ? full : full * 0.38, h: narrow ? H * 0.27 : H - 2 * pad - hero.h - gap };
+      drawCard(g, card, t);
+      const fs = narrow ? 13 : 13.5;
+      const y = para(s.use[lang()], card.x + inner, card.y + 25, card.w - 2 * inner, fs);
+      const marks: [string, boolean][] = [
+        [s.hardSensitive ? tx('Hartes Wasser: fällt aus', 'Hard water: precipitates') : tx('Hartes Wasser: unempfindlich', 'Hard water: not affected'), !s.hardSensitive],
+        [s.acidSensitive ? tx('Säure: fällt als Fettsäure aus', 'Acid: precipitates as fatty acid') : tx('Säure: unempfindlich', 'Acid: not affected'), !s.acidSensitive],
+      ];
+      marks.forEach(([m, ok], i) => {
+        const my2 = Math.min(y + 8, card.y + card.h - 38) + i * 23;
+        const col = ok ? t.series[2]! : t.series[3]!;
         g.save();
-        g.fillStyle = withAlpha(t.text, 0.04);
-        roundRect(g, x, boxTop, bw, boxH, 8);
+        g.fillStyle = withAlpha(col, 0.2);
+        g.beginPath();
+        g.arc(card.x + inner + 8, my2, 9, 0, Math.PI * 2);
         g.fill();
         g.restore();
-        text(titles[k]!, x + bw / 2, boxTop + 16, { size: fitSize(titles[k]!, narrow ? 10.5 : 12, 700, bw - 8), weight: 700, align: 'center', color: t.muted });
+        text(ok ? '✓' : '!', card.x + inner + 8, my2 + 0.5, { size: 12.5, weight: 800, align: 'center', base: 'middle', color: col });
+        text(m, card.x + inner + 25, my2, { size: fitSize(m, 13, 700, card.w - 2 * inner - 25), weight: 700, base: 'middle', color: col });
+      });
+
+      // drei typische Anordnungen
+      const row: Box = narrow ? { x: pad, y: card.y + card.h + gap, w: full, h: H - pad - card.y - card.h - gap } : { x: card.x + card.w + gap, y: card.y, w: full - card.w - gap, h: card.h };
+      const boxTop = row.y;
+      const boxH = row.h;
+      const n3 = 3;
+      const bw = (row.w - gap * (n3 - 1)) / n3;
+      const r = narrow ? 5 : 6.5;
+      const len = r * 4.6;
+      const titles = [tx('Oberfläche', 'Surface'), tx('Mizelle', 'Micelle'), tx('um Fett', 'Round grease')];
+      for (let k = 0; k < n3; k++) {
+        const x = row.x + k * (bw + gap);
+        drawCard(g, { x, y: boxTop, w: bw, h: boxH }, t);
+        text(titles[k]!, x + bw / 2, boxTop + 19, { size: fitSize(titles[k]!, 13, 700, bw - 8), weight: 700, align: 'center' });
+        g.save();
+        roundRect(g, x + 6, boxTop + 28, bw - 12, boxH - 34, 8);
+        g.clip();
         const cx = x + bw / 2;
-        const cy = boxTop + 22 + (boxH - 22) / 2;
-        const inner = Math.min(bw * 0.42, (boxH - 30) * 0.42);
+        const cy = boxTop + 28 + (boxH - 34) / 2;
+        const inner = Math.min(bw / 2 - 8, (boxH - 34) / 2 - 4);
         if (k === 0) {
-          const ws = cy - inner * 0.1;
-          g.save();
-          g.fillStyle = water();
-          g.fillRect(x + 6, ws, bw - 12, boxTop + boxH - 6 - ws);
-          g.restore();
-          const m = Math.max(3, Math.floor((bw - 20) / (r * 3.2)));
-          for (let i = 0; i < m; i++) amph(x + 12 + ((bw - 24) * (i + 0.5)) / m, ws + r * 0.6, -Math.PI / 2, Math.min(len, inner * 0.9), r, ch);
+          const ws = cy;
+          fillWater(x, ws, bw, boxTop + boxH - ws);
+          const m = Math.max(3, Math.floor((bw - 20) / (r * 2.7)));
+          for (let i = 0; i < m; i++) amph(x + 8 + ((bw - 16) * (i + 0.5)) / m, ws + r * 0.6, -Math.PI / 2, Math.min(len, inner * 0.9), r, ch);
         } else {
-          if (k === 1) {
-            g.save();
-            g.fillStyle = water();
-            roundRect(g, x + 6, boxTop + 26, bw - 12, boxH - 32, 6);
-            g.fill();
-            g.restore();
-          } else {
-            g.save();
-            g.fillStyle = water();
-            roundRect(g, x + 6, boxTop + 26, bw - 12, boxH - 32, 6);
-            g.fill();
-            g.fillStyle = fatCol();
+          fillWater(x, boxTop + 28, bw, boxH - 34);
+          if (k === 2) {
+            const Rf = Math.max(4, inner - r - len * 0.75);
+            g.fillStyle = fatFill(cx, cy, Rf);
             g.beginPath();
-            g.arc(cx, cy, Math.max(4, inner - len * 0.9), 0, Math.PI * 2);
+            g.arc(cx, cy, Rf, 0, Math.PI * 2);
             g.fill();
-            g.restore();
           }
-          const Rm = Math.min(bw / 2 - r - 8, Math.max(len * 0.8, inner * 0.85 - r));
-          const cnt = Math.max(8, Math.round((2 * Math.PI * Rm) / (r * 3)));
-          const tl = k === 1 ? Math.min(len, Rm * 0.95) : Math.min(len, Rm * 0.6);
+          const Rm = inner - r;
+          const cnt = Math.max(8, Math.round((2 * Math.PI * Rm) / (r * 2.5)));
+          const tl = k === 1 ? Math.min(Rm * 0.93, len * 1.7) : Math.min(len, Rm * 0.6);
           for (let q = 0; q < cnt; q++) {
             const a = (q / cnt) * Math.PI * 2;
             amph(cx + Rm * Math.cos(a), cy + Rm * Math.sin(a), a + Math.PI, tl, r, ch);
           }
         }
+        g.restore();
       }
     }
 
@@ -513,41 +544,34 @@ export default defineSimulation({
     function drawSurface(W: number, H: number): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const c = p.c;
       const sigma = surfaceTension(c);
-      // Becken (Querschnitt)
-      const bx = pad;
-      const bw = narrow ? W - 2 * pad : W * 0.48;
-      const by = pad + 26;
-      const bh = narrow ? H * 0.4 : H - by - pad - 54;
-      const ws = by + bh * 0.2;
-      text(tx('Teilchenbild', 'Particle picture'), bx, pad + 12, { size: 13, weight: 700, color: t.muted });
+      // Blick ins Wasser, bis zum Rand der Karte
+      const tank: Box = { x: pad, y: pad, w: narrow ? W - 2 * pad : (W - 2 * pad) * 0.54, h: narrow ? H * 0.42 : H - 2 * pad };
+      const bx = tank.x + 1;
+      const bw = tank.w - 2;
+      const by = tank.y + 1;
+      const bh = tank.h - 2;
+      const ws = by + bh * (narrow ? 0.28 : 0.24);
+      drawModelStage(g, tank, t, t.series[0]!);
       g.save();
-      g.fillStyle = water();
-      g.fillRect(bx, ws, bw, by + bh - ws);
-      g.strokeStyle = withAlpha(t.text, 0.5);
+      roundRect(g, bx, by, bw, bh, 12);
+      g.clip();
+      fillWater(bx, ws, bw, by + bh - ws);
+      g.strokeStyle = mixColor(water(), t.dark ? '#ffffff' : '#1b3fa0', 0.35);
       g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(bx, by);
-      g.lineTo(bx, by + bh);
-      g.lineTo(bx + bw, by + bh);
-      g.lineTo(bx + bw, by);
-      g.stroke();
-      g.strokeStyle = withAlpha(t.series[0]!, 0.6);
-      g.lineWidth = 1.5;
       g.beginPath();
       g.moveTo(bx, ws);
       g.lineTo(bx + bw, ws);
       g.stroke();
       g.restore();
-      text(tx('Luft', 'Air'), bx + 8, by + 14, { size: 11.5, weight: 600, color: t.muted });
-      text(tx('Wasser', 'Water'), bx + 8, by + bh - 8, { size: 11.5, weight: 600, color: t.muted });
-      const r = narrow ? 4.5 : 5.5;
-      const len = r * 5.2;
+      text(tx('Luft', 'Air'), bx + 14, by + 22, { size: 13, weight: 700, color: t.muted });
+      text(tx('Wasser', 'Water'), bx + 14, by + bh - 14, { size: 13, weight: 700, color: t.text });
+      const r = narrow ? 6.5 : 7.6;
+      const len = r * 4.6;
       // Oberfläche
-      const slots = narrow ? 13 : 16;
+      const slots = narrow ? 17 : 19;
       const k = Math.round(coverage(c) * slots);
       const order = Array.from({ length: slots }, (_, i) => i).sort((a, b) => rnd(a + 3) - rnd(b + 3));
       const used = new Set(order.slice(0, k));
@@ -557,24 +581,21 @@ export default defineSimulation({
       const clipX = bx + bw * 0.78;
       for (let i = 0; i < slots; i++) {
         if (!used.has(i)) continue;
-        if (sigma0 >= CLIP_LIMIT && Math.abs(sx0 + i * sdx - clipX) < (narrow ? 26 : 32)) continue;
+        if (sigma0 >= CLIP_LIMIT && Math.abs(sx0 + i * sdx - clipX) < (narrow ? 38 : 46)) continue;
         amph(sx0 + i * sdx, ws + r * 0.6, -Math.PI / 2 + (rnd(i + 11) - 0.5) * 0.35, len, r);
       }
       // gelöste Einzelteilchen
       const mono = c <= 0 ? 0 : Math.min(6, 1 + Math.round((Math.min(c, CMC) / CMC) * 5));
       const iy0 = ws + len * 1.3;
       const iy1 = by + bh - len;
-      for (let i = 0; i < mono; i++) {
-        amph(bx + bw * (0.1 + 0.8 * rnd(i + 40)), iy0 + (iy1 - iy0) * rnd(i + 60), rnd(i + 80) * Math.PI * 2, len, r);
-      }
       // Mizellen
       const nm = c > CMC ? Math.min(5, 1 + Math.floor(((c - CMC) / (20 - CMC)) * 4.99)) : 0;
       const mpos: [number, number][] = [
-        [0.3, 0.62],
-        [0.7, 0.5],
-        [0.5, 0.82],
-        [0.18, 0.9],
-        [0.84, 0.86],
+        [0.19, 0.4],
+        [0.52, 0.34],
+        [0.83, 0.42],
+        [0.34, 0.75],
+        [0.72, 0.73],
       ];
       for (let m = 0; m < nm; m++) {
         const mx = bx + bw * mpos[m]![0];
@@ -585,19 +606,32 @@ export default defineSimulation({
           amph(mx + Rm * Math.cos(a), my + Rm * Math.sin(a), a + Math.PI, len * 0.92, r);
         }
       }
+      for (let i = 0; i < mono; i++) {
+        let x = 0;
+        let y = 0;
+        // Platz neben den Mizellen suchen
+        for (let k = 0; k < 40; k++) {
+          x = bx + bw * (0.06 + 0.88 * rnd(i + 40 + k * 17));
+          y = iy0 + (iy1 - iy0) * rnd(i + 60 + k * 17);
+          if (mpos.slice(0, nm).every(([u, v]) => Math.hypot(x - bx - bw * u, y - ws - (by + bh - ws) * v) > len * 2.2)) break;
+        }
+        amph(x, y, rnd(i + 80) * Math.PI * 2, len, r);
+      }
       // Büroklammer
       const floats = sigma >= CLIP_LIMIT;
-      const cw = narrow ? 34 : 44;
+      const cw = narrow ? 52 : 68;
       if (floats) clip(clipX, ws - 3, cw);
-      else clip(bx + bw * 0.62, by + bh - 6, cw);
+      else clip(bx + bw * 0.62, by + bh - 14, cw);
       // Diagramm
-      const gx = narrow ? pad + 34 : W * 0.56 + 36;
-      const gy = narrow ? by + bh + 34 : pad + 34;
-      const gw = narrow ? W - gx - pad - 6 : W - gx - pad - 6;
-      const gh = narrow ? H * 0.22 : H * 0.5;
+      const plot: Box = narrow ? { x: pad, y: tank.y + tank.h + gap, w: tank.w, h: H * 0.3 } : { x: tank.x + tank.w + gap, y: pad, w: W - 2 * pad - tank.w - gap, h: H * 0.58 };
+      drawCard(g, plot, t);
+      const gx = plot.x + 42;
+      const gy = plot.y + 40;
+      const gw = plot.w - 42 - 20;
+      const gh = plot.h - 40 - 40;
       const X = (v: number) => gx + (v / 20) * gw;
       const Y = (v: number) => gy + gh - (v / 80) * gh;
-      text(tx('σ in mN/m', 'σ in mN/m'), gx - 30, gy - 12, { size: 11.5, weight: 700, color: t.muted });
+      text('σ in mN/m', plot.x + 14, gy - 14, { size: 12.5, weight: 700, color: t.muted });
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.15);
       g.lineWidth = 1;
@@ -608,9 +642,9 @@ export default defineSimulation({
         g.stroke();
       }
       g.restore();
-      for (let v = 0; v <= 80; v += 20) text(String(v), gx - 6, Y(v), { size: 10.5, weight: 500, align: 'right', base: 'middle', color: t.muted });
-      for (let v = 0; v <= 20; v += 5) text(String(v), X(v), gy + gh + 13, { size: 10.5, weight: 500, align: 'center', color: t.muted });
-      text(tx('c in mmol/L', 'c in mmol/L'), gx + gw, gy + gh + 28, { size: 11.5, weight: 700, align: 'right', color: t.muted });
+      for (let v = 0; v <= 80; v += 20) text(String(v), gx - 6, Y(v), { size: 12, weight: 500, align: 'right', base: 'middle', color: t.muted });
+      for (let v = 0; v <= 20; v += 5) text(String(v), X(v), gy + gh + 15, { size: 12, weight: 500, align: 'center', color: t.muted });
+      text('c in mmol/L', gx + gw, gy + gh + 31, { size: 12.5, weight: 700, align: 'right', color: t.muted });
       g.save();
       g.setLineDash([5, 4]);
       g.strokeStyle = t.series[4]!;
@@ -625,16 +659,16 @@ export default defineSimulation({
       g.lineTo(gx + gw, Y(CLIP_LIMIT));
       g.stroke();
       g.restore();
-      text(`CMC ${num(CMC, 1)}`, X(CMC) + 5, gy + 12, { size: 11, weight: 700, color: t.series[4] });
+      text(`CMC ${num(CMC, 1)}`, X(CMC) + 5, gy + 12, { size: 12.5, weight: 700, color: t.series[4] });
       // Unterlage, damit die CMC-Linie die Beschriftung nicht durchstreicht
       const clipLab = tx('Büroklammer sinkt (Modellwert)', 'paper clip sinks (model value)');
       g.save();
-      g.font = `600 11px ${t.font}`;
+      g.font = `600 12px ${t.font}`;
       const clipW = g.measureText(clipLab).width;
-      g.fillStyle = withAlpha(t.bg, 0.9);
+      g.fillStyle = withAlpha(t.dark ? '#141b26' : '#ffffff', 0.92);
       g.fillRect(gx + gw - clipW - 3, Y(CLIP_LIMIT) - 17, clipW + 6, 14);
       g.restore();
-      text(clipLab, gx + gw, Y(CLIP_LIMIT) - 5, { size: 10.5, weight: 600, align: 'right', color: t.series[3] });
+      text(clipLab, gx + gw, Y(CLIP_LIMIT) - 5, { size: 12, weight: 600, align: 'right', color: t.series[3] });
       g.save();
       g.strokeStyle = t.series[0]!;
       g.lineWidth = 2.4;
@@ -652,12 +686,10 @@ export default defineSimulation({
       g.fill();
       g.restore();
       // Text
-      const fs = narrow ? 12.5 : 14;
-      let ty = narrow ? gy + gh + 50 : gy + gh + 56;
-      const tx0 = narrow ? pad : W * 0.56;
-      const tw = narrow ? W - 2 * pad : W * 0.44 - pad;
-      text(`σ = ${num(sigma, 1)} mN/m  (${tx('Wasser', 'water')} ${num(SIGMA_WATER, 1)})`, tx0, ty, { size: fitSize(`σ = ${num(sigma, 1)} mN/m  (water ${num(SIGMA_WATER, 1)})`, fs + 2, 800, tw), weight: 800, color: t.series[0] });
-      ty += fs * 1.7;
+      const info: Box = { x: plot.x, y: plot.y + plot.h + gap, w: plot.w, h: H - pad - plot.y - plot.h - gap };
+      drawCard(g, info, t, t.series[0]!);
+      const sigTxt = `σ = ${num(sigma, 1)} mN/m  (${tx('Wasser', 'water')} ${num(SIGMA_WATER, 1)})`;
+      text(sigTxt, info.x + inner, info.y + 28, { size: fitSize(sigTxt, 16, 800, info.w - 2 * inner), weight: 800, color: t.series[0] });
       const mz = micelleConc(c);
       const msg =
         c <= 0
@@ -665,11 +697,7 @@ export default defineSimulation({
           : c < CMC
             ? tx(`Die Tenside sammeln sich an der Oberfläche (${Math.round(coverage(c) * 100)} % besetzt): Köpfe ins Wasser, Schwänze in die Luft. Die Oberflächenspannung sinkt.`, `The surfactants collect at the surface (${Math.round(coverage(c) * 100)} % covered): heads in the water, tails in the air. The surface tension drops.`)
             : tx(`Über der CMC ist die Oberfläche voll. Weitere Tenside bilden Mizellen (etwa ${num(mz * 1000, 0)} µmol Mizellen je Liter, je ~60 Teilchen). σ bleibt gleich.`, `Above the CMC the surface is full. Further surfactant forms micelles (about ${num(mz * 1000, 0)} µmol micelles per litre, ~60 particles each). σ stays the same.`);
-      g.font = `500 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      wrapText(msg, tx0, ty, tw, fs * 1.4);
+      para(msg, info.x + inner, info.y + 51, info.w - 2 * inner, 13);
     }
 
     /* -------------------------------------------------------------- */
@@ -680,14 +708,14 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { pad, gap, inner } = frame(W);
       const pr = prog;
       const step = washStep(pr);
       // Schritt-Leiste
-      const chipH = narrow ? 24 : 28;
+      const chipH = narrow ? 28 : 30;
       // Passen die vier Schritte nicht in eine Zeile (Schrift < 11 px), zwei Zeilen zu je zwei Knöpfen
       const oneRowW = (W - 2 * pad - 3 * 6) / 4;
-      const fits = WASH_STEPS.every((s) => fitSize(s.title[lang()], narrow ? 11 : 13, 700, oneRowW - 10) >= 11);
+      const fits = WASH_STEPS.every((s) => fitSize(s.title[lang()], narrow ? 12.5 : 14, 700, oneRowW - 10) >= 12);
       const cols = fits ? 4 : 2;
       const chipW = (W - 2 * pad - (cols - 1) * 6) / cols;
       const chipRows = 4 / cols;
@@ -700,35 +728,57 @@ export default defineSimulation({
         g.fill();
         g.restore();
         const lab = s.title[lang()];
-        text(lab, x + chipW / 2, cy + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 11 : 13, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? labelColorOn(t.series[0]!, t) : t.text });
+        text(lab, x + chipW / 2, cy + chipH / 2 + 0.5, { size: fitSize(lab, narrow ? 12.5 : 14, 700, chipW - 10), weight: 700, align: 'center', base: 'middle', color: i === step ? labelColorOn(t.series[0]!, t) : t.text });
       });
       // Szene
       const sx = pad;
-      const sy = pad + chipRows * chipH + (chipRows - 1) * 6 + 10;
+      const sy = pad + chipRows * chipH + (chipRows - 1) * 6 + gap;
       const sw = W - 2 * pad;
-      const sh = narrow ? H * 0.5 : H * 0.6;
+      const sh = narrow ? H * 0.56 : H * 0.64;
       g.save();
-      roundRect(g, sx, sy, sw, sh, 10);
+      roundRect(g, sx, sy, sw, sh, 12);
       g.clip();
-      g.fillStyle = water();
-      g.fillRect(sx, sy, sw, sh);
+      fillWater(sx, sy, sw, sh);
       // Faser
       const fy = sy + sh * 0.8;
-      const fiber = mixColor(t.bg, t.series[3]!, 0.3);
-      g.fillStyle = fiber;
-      g.fillRect(sx, fy, sw, sy + sh - fy);
-      g.strokeStyle = withAlpha(t.text, 0.18);
-      g.lineWidth = 1;
-      for (let x = sx - 20; x < sx + sw; x += 18) {
-        g.beginPath();
-        g.moveTo(x, fy + 4);
-        g.quadraticCurveTo(x + 9, fy + (sy + sh - fy) / 2, x + 2, sy + sh);
-        g.stroke();
-      }
-      const r = narrow ? 4.5 : 6;
-      const len = r * 5;
+      // Gewebe im Schnitt: Kettfäden rund, der Schussfaden schlingt sich hindurch
+      const yarn = t.dark ? '#7d8aa8' : '#cfd6e6';
+      const depth = sy + sh - fy;
+      const cell = narrow ? 26 : 34;
+      g.fillStyle = mixColor(yarn, '#000000', 0.35);
+      g.fillRect(sx, fy + 5, sw, depth);
+      const thread = (y0: number, phase: number): void => {
+        const yr = cell * 0.3;
+        for (let k = -1; k * cell < sw + cell; k++) {
+          const yx = sx + (k + 0.5) * cell;
+          const grad = g.createRadialGradient(yx - yr * 0.4, y0 - yr * 0.5, 0, yx, y0, yr * 1.3);
+          grad.addColorStop(0, mixColor(yarn, '#ffffff', 0.75));
+          grad.addColorStop(1, mixColor(yarn, '#000000', 0.22));
+          g.fillStyle = grad;
+          g.beginPath();
+          g.arc(yx, y0, yr * 1.15, 0, Math.PI * 2);
+          g.fill();
+        }
+        for (const [lw, col] of [
+          [cell * 0.36, mixColor(yarn, '#000000', 0.32)],
+          [cell * 0.28, mixColor(yarn, '#ffffff', 0.28)],
+          [cell * 0.09, mixColor(yarn, '#ffffff', 0.72)],
+        ] as const) {
+          g.strokeStyle = col;
+          g.lineWidth = lw;
+          g.beginPath();
+          for (let x = -4; x <= sw + 4; x += 4) {
+            const yy = y0 + Math.sin((x / cell) * Math.PI + phase) * cell * 0.34;
+            x < 0 ? g.moveTo(sx + x, yy) : g.lineTo(sx + x, yy);
+          }
+          g.stroke();
+        }
+      };
+      for (let k = Math.ceil(depth / (cell * 0.95)); k >= 0; k--) thread(fy + cell * 0.52 + k * cell * 0.95, k % 2 ? Math.PI : 0);
+      const r = narrow ? 6 : 7.6;
+      const len = r * 4.4;
       // Fetttropfen
-      const area = (narrow ? 1700 : 4200) * (sw / (narrow ? 360 : 680));
+      const area = (narrow ? 2600 : 6400) * (sw / (narrow ? 360 : 680));
       const th0 = (contactAngle(pr) * Math.PI) / 180;
       const R = Math.sqrt(area / (th0 - Math.sin(th0) * Math.cos(th0)));
       const lift = ease((pr - 0.7) / 0.3);
@@ -741,7 +791,7 @@ export default defineSimulation({
         g.rect(sx, sy, sw, fy - sy);
         g.clip();
       }
-      g.fillStyle = fatCol();
+      g.fillStyle = fatFill(cx, lift > 0 ? cy : baseY, lift > 0 ? R : Math.max(R * Math.sin(Math.min(th0, Math.PI / 2)), R * (1 - Math.cos(th0))) * 1.02);
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
       g.fill();
@@ -750,7 +800,6 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       const fatY = lift > 0 ? cy : baseY - R * (1 - Math.cos(th0)) * 0.45;
-      text(tx('Fett', 'Grease'), cx, fatY, { size: narrow ? 11 : 13, weight: 800, align: 'center', base: 'middle', color: labelColorOn(fatCol(), t) });
       // Tenside: 12 auf dem Fett, 6 auf der Faser, 2 bleiben frei
       const att = ease((pr - 0.08) / 0.3);
       const late = ease((pr - 0.5) / 0.2);
@@ -786,38 +835,53 @@ export default defineSimulation({
         const ang = fa + ((((ta - fa + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * a;
         amph(x, y, ang, len, r);
       }
+      // Beschriftung zuletzt, mit hellem Rand über den Schwänzen
+      g.font = `800 ${narrow ? 13 : 16}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineWidth = 5;
+      g.strokeStyle = mixColor(fatCol(), '#ffffff', 0.25);
+      g.fillStyle = labelColorOn(fatCol(), t);
+      g.strokeText(tx('Fett', 'Grease'), cx, fatY);
+      g.fillText(tx('Fett', 'Grease'), cx, fatY);
       g.restore();
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.25);
       g.lineWidth = 1;
-      roundRect(g, sx, sy, sw, sh, 10);
+      roundRect(g, sx, sy, sw, sh, 12);
       g.stroke();
       g.restore();
-      text(tx('Faser', 'Fibre'), sx + 10, sy + sh - 8, { size: 11.5, weight: 700, color: t.text });
-      text(tx('Wasser', 'Water'), sx + 10, sy + 16, { size: 11.5, weight: 700, color: t.muted });
+      const tag = (q: string, y0: number): void => {
+        g.save();
+        g.font = `700 13px ${t.font}`;
+        const w = g.measureText(q).width + 16;
+        g.fillStyle = withAlpha(t.dark ? '#141b26' : '#ffffff', 0.85);
+        roundRect(g, sx + 10, y0, w, 22, 11);
+        g.fill();
+        g.restore();
+        text(q, sx + 18, y0 + 11.5, { size: 13, weight: 700, base: 'middle' });
+      };
+      tag(tx('Faser', 'Fibre'), sy + sh - 30);
+      tag(tx('Wasser', 'Water'), sy + 8);
       // Erklärung
-      const fs = narrow ? 12.5 : 14.5;
-      let y = sy + sh + (narrow ? 22 : 28);
+      const card: Box = { x: pad, y: sy + sh + gap, w: sw, h: H - pad - sy - sh - gap };
+      drawCard(g, card, t, t.series[0]!);
       const ws = WASH_STEPS[step]!;
-      text(ws.title[lang()], pad, y, { size: narrow ? 15 : 17, weight: 800, color: t.series[0] });
-      y += narrow ? 20 : 24;
-      g.font = `500 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      wrapText(ws.text[lang()], pad, y, Math.min(W - 2 * pad, 700), fs * 1.42);
+      text(ws.title[lang()], card.x + inner, card.y + 27, { size: 17, weight: 800, color: t.series[0] });
+      para(ws.text[lang()], card.x + inner, card.y + 51, card.w - 2 * inner, 14);
     }
 
     /* -------------------------------------------------------------- */
     /* Hartes Wasser                                                  */
     /* -------------------------------------------------------------- */
 
-    function tubeScene(x: number, bottom: number, h: number, dh: number, surf: 'seife' | 'synth', acid: boolean, label: string): void {
+    function tubeScene(x: number, bottom: number, h: number, dh: number, surf: 'seife' | 'synth', acid: boolean, w: number): void {
       const g = surface.g;
       const t = th();
       const res = hardWater(dh, surf, acid);
       const level = 0.5;
-      const geo = drawTestTube(g, { x, y: bottom, h, theme: t, level, liquid: mixColor(water(), t.grid, res.precipitated > 0 ? 0.25 : 0.05) });
+      const geo = drawTestTube(g, { x, y: bottom, h, w, theme: t, level, liquid: res.precipitated > 0 ? mixColor(water(), t.dark ? '#8b93a3' : '#dfe3ea', 0.6) : mixColor(water(), '#ffffff', t.dark ? 0.2 : 0.45) });
       const hw = geo.halfWidth;
       // Schaum
       const foamH = h * 0.36 * res.freeShare;
@@ -828,8 +892,8 @@ export default defineSimulation({
           const fy = geo.surface - rnd(i + 9) * foamH;
           const fr = 2 + rnd(i + 17) * Math.min(6, hw * 0.3);
           if (fy - fr < geo.surface - foamH - 2) continue;
-          g.fillStyle = withAlpha(t.dark ? t.text : t.bg, t.dark ? 0.55 : 0.9);
-          g.strokeStyle = withAlpha(t.text, 0.25);
+          g.fillStyle = withAlpha('#ffffff', t.dark ? 0.6 : 0.92);
+          g.strokeStyle = 'rgba(60,80,120,0.35)';
           g.lineWidth = 0.8;
           g.beginPath();
           g.arc(fx, fy, fr, 0, Math.PI * 2);
@@ -841,7 +905,7 @@ export default defineSimulation({
       // Kalkseife-Flocken
       const nf = Math.round((res.precipitated / 0.5) * 26);
       g.save();
-      g.fillStyle = t.muted;
+      g.fillStyle = t.dark ? '#d5dae3' : '#6f7785';
       for (let i = 0; i < nf; i++) {
         const fx = x - hw + 4 + rnd(i + 101) * (2 * hw - 8);
         const fy = geo.surface + 4 + rnd(i + 131) * (bottom - geo.surface - 10) * (i % 3 ? 0.35 : 1);
@@ -857,34 +921,58 @@ export default defineSimulation({
         g.strokeRect(x - hw, geo.surface - 6, 2 * hw, 8);
       }
       g.restore();
-      text(label, x, bottom + 18, { size: 12, weight: 700, align: 'center', color: t.text });
     }
 
     function drawHard(W: number, H: number): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
+      const full = W - 2 * pad;
       const dh = p.hd;
       const surf = (p.wt === 'synth' ? 'synth' : 'seife') as 'seife' | 'synth';
       const acid = !!p.zs && surf === 'seife';
       const res = hardWater(dh, surf, !!p.zs);
-      const tubeH = narrow ? H * 0.38 : H * 0.62;
-      const bottom = pad + 30 + tubeH;
-      const x1 = narrow ? W * 0.27 : W * 0.13;
-      const x2 = narrow ? W * 0.73 : W * 0.33;
       const sname = surf === 'seife' ? tx('Seife', 'soap') : 'LAS';
-      text(tx('geschüttelt, je 100 mL', 'shaken, 100 mL each'), (x1 + x2) / 2, pad + 12, { size: 12, weight: 700, align: 'center', color: t.muted });
-      tubeScene(x1, bottom, tubeH, 0, surf, false, tx('dest. Wasser', 'distilled water'));
-      tubeScene(x2, bottom, tubeH, dh, surf, !!p.zs, acid ? tx('mit Essig', 'with vinegar') : `${num(dh, 1)} °dH`);
-      // rechte Spalte
-      const x0 = narrow ? pad : W * 0.46;
-      const cw = narrow ? W - 2 * pad : W - x0 - pad;
-      let y = narrow ? bottom + 44 : pad + 24;
-      const fs = narrow ? 12.5 : 14;
-      const head = `0,5 mmol ${sname} · ${tx('Härte', 'hardness')} ${num(dh, 1)} °dH = ${num(hardnessMmol(dh), 2)} mmol/L`;
+      // Labortisch: links destilliertes, rechts hartes Wasser
+      const scene: Box = { x: pad, y: pad, w: narrow ? full : full * 0.48, h: narrow ? H * 0.42 : H - 2 * pad };
+      drawCard(g, scene, t);
+      const capH = 34;
+      const pic: Box = { x: scene.x + 1, y: scene.y + 1, w: scene.w - 2, h: scene.h - capH };
+      g.save();
+      roundRect(g, scene.x + 1, scene.y + 1, scene.w - 2, scene.h - 2, 12);
+      g.clip();
+      g.beginPath();
+      g.rect(pic.x, pic.y, pic.w, pic.h);
+      g.clip();
+      drawLabBench(g, { ...pic, top: pic.y + pic.h * 0.72, theme: t, image: image('bench') });
+      const bottom = pic.y + pic.h * 0.95;
+      const rackW = fitTubeRack(3, pic.w * 0.92, bottom - pic.y - 10);
+      const spots = drawTubeRack(g, {
+        x: pic.x + (pic.w - rackW) / 2,
+        bottom,
+        w: rackW,
+        theme: t,
+        image: image('rack'),
+        tube: (i, s) => {
+          if (i === 1) return;
+          tubeScene(s.x, s.bottom, Math.min(s.h, s.bottom - pic.y - 6), i ? dh : 0, surf, i ? !!p.zs : false, s.w);
+        },
+      });
+      g.restore();
+      text(tx('dest. Wasser', 'distilled water'), spots[0]!.x, scene.y + scene.h - 12, { size: 13.5, weight: 700, align: 'center' });
+      text(acid ? tx('mit Essig', 'with vinegar') : `${num(dh, 1)} °dH`, spots[2]!.x, scene.y + scene.h - 12, { size: 13.5, weight: 700, align: 'center' });
+      // rechte Spalte: Härte und Mengen, darunter die Erklärung
+      const c1: Box = narrow ? { x: pad, y: scene.y + scene.h + gap, w: full, h: 158 } : { x: scene.x + scene.w + gap, y: pad, w: full - scene.w - gap, h: 196 };
+      const c2: Box = { x: c1.x, y: c1.y + c1.h + gap, w: c1.w, h: H - pad - c1.y - c1.h - gap };
+      drawCard(g, c1, t);
+      drawCard(g, c2, t, t.series[0]!);
+      const x0 = c1.x + inner;
+      const cw = c1.w - 2 * inner;
+      let y = c1.y + 27;
+      const fs = narrow ? 13 : 14;
+      const head = `${num(0.5, 1)} mmol ${sname} · ${tx('Härte', 'hardness')} ${num(dh, 1)} °dH = ${num(hardnessMmol(dh), 2)} mmol/L`;
       text(head, x0, y, { size: fitSize(head, fs + 1, 800, cw), weight: 800, color: t.text });
-      y += fs * 1.6;
+      y += narrow ? 20 : 26;
       // Härteskala
       const sw = cw;
       const sh = 12;
@@ -897,12 +985,13 @@ export default defineSimulation({
       for (const [a, b, col] of ranges) {
         g.save();
         g.fillStyle = withAlpha(col, 0.35);
-        g.fillRect(sc(a), y, sc(b) - sc(a), sh);
+        roundRect(g, sc(a) + 1, y, sc(b) - sc(a) - 2, sh, 5);
+        g.fill();
         g.restore();
       }
-      text(RANGE_NAME.weich[lang()], (sc(0) + sc(8.41)) / 2, y + sh + 13, { size: 11, weight: 700, align: 'center', color: t.series[2] });
-      text(RANGE_NAME.mittel[lang()], (sc(8.41) + sc(14.02)) / 2, y + sh + 13, { size: 11, weight: 700, align: 'center', color: t.series[3] });
-      text(RANGE_NAME.hart[lang()], (sc(14.02) + sc(25)) / 2, y + sh + 13, { size: 11, weight: 700, align: 'center', color: t.series[1] });
+      text(RANGE_NAME.weich[lang()], (sc(0) + sc(8.41)) / 2, y + sh + 15, { size: 12.5, weight: 700, align: 'center', color: t.series[2] });
+      text(RANGE_NAME.mittel[lang()], (sc(8.41) + sc(14.02)) / 2, y + sh + 15, { size: 12.5, weight: 700, align: 'center', color: t.series[3] });
+      text(RANGE_NAME.hart[lang()], (sc(14.02) + sc(25)) / 2, y + sh + 15, { size: 12.5, weight: 700, align: 'center', color: t.series[1] });
       g.save();
       g.fillStyle = t.text;
       g.beginPath();
@@ -912,7 +1001,7 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       g.restore();
-      y += sh + 34;
+      y += sh + (narrow ? 36 : 42);
       const rows: [string, string][] = [
         [tx('Ca²⁺ und Mg²⁺ im Glas', 'Ca²⁺ and Mg²⁺ in the tube'), `${num(res.ions, 3)} mmol`],
         [acid ? tx('als Fettsäure ausgefallen', 'precipitated as fatty acid') : tx('als Kalkseife gefällt', 'precipitated as lime soap'), `${num(acid ? res.acid : res.precipitated, 3)} mmol`],
@@ -921,28 +1010,27 @@ export default defineSimulation({
       for (const [k, v] of rows) {
         text(k, x0, y, { size: fitSize(k, fs - 1, 500, cw * 0.58), weight: 500, color: t.muted });
         text(v, x0 + cw * 0.6, y, { size: fitSize(v, fs, 800, cw * 0.4), weight: 800, color: t.text });
-        y += fs * 1.5;
+        y += fs * 1.6;
       }
-      y += 4;
+      y = c2.y + 28;
       const eq =
         surf === 'synth'
           ? tx('LAS bildet mit Ca²⁺ und Mg²⁺ keine schwer löslichen Salze.', 'LAS does not form poorly soluble salts with Ca²⁺ and Mg²⁺.')
           : acid
             ? 'C₁₇H₃₅COO⁻ + H₃O⁺ → C₁₇H₃₅COOH↓ + H₂O'
             : '2 C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓';
-      text(eq, x0, y, { size: fitSize(eq, fs, 700, cw), weight: 700, color: t.series[0] });
-      y += fs * 1.8;
+      if (surf === 'synth') y = para(eq, x0, y, cw, 13.5, { weight: 700, color: t.series[0] }) + 3;
+      else {
+        text(eq, x0, y, { size: fitSize(eq, 15, 700, cw), weight: 700, color: t.series[0] });
+        y += 24;
+      }
       const note =
         surf === 'synth'
           ? tx('Darum wäscht Waschmittel auch in hartem Wasser. Enthärter im Waschmittel (z. B. Zeolithe) schützen vor allem die Heizstäbe der Maschine vor Kalk.', 'That is why detergent also washes in hard water. Softeners in detergent (e.g. zeolites) mainly protect the heating elements of the machine from limescale.')
           : acid
             ? tx('Die Seifen-Anionen werden zu Fettsäure protoniert. Ohne geladenen Kopf ist sie kaum wasserlöslich und schwimmt als Schicht oben: kein Schaum, keine Waschwirkung.', 'The soap anions are protonated to fatty acid. Without a charged head it hardly dissolves in water and floats on top as a layer: no foam, no washing action.')
             : tx(`Erst wenn alle Erdalkali-Ionen gefällt sind, bleibt Seife zum Waschen übrig. Bei 0,5 mmol Seife ist das ab ${num(soapLimitDh(), 0)} °dH nicht mehr der Fall: kein Schaum, graue Flocken.`, `Only when all alkaline earth ions have been precipitated is soap left over for washing. With 0.5 mmol soap this is no longer the case from ${num(soapLimitDh(), 0)} °dH: no foam, grey flakes.`);
-      g.font = `500 ${fs - 0.5}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      wrapText(note, x0, y, cw, (fs - 0.5) * 1.42);
+      para(note, x0, y, cw, 13);
       void hardnessRange;
     }
 
