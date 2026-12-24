@@ -350,6 +350,7 @@ describe('Länder-Lehrpläne', () => {
       leuchtmittel: 'Leuchtmittel (Glühlampe, Leuchtstofflampe, LED) kommen im Chemie-Lehrplan nicht vor.',
     },
     'sachsen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       magnete: 'In den erfassten Lernbereichen kommen Dauermagnete nicht vor (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -392,6 +393,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'berlin-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       roentgen: 'Röntgenstrahlung wird in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -416,6 +418,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'brandenburg-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       roentgen: 'Röntgenstrahlung wird in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -461,6 +464,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'hamburg-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       waermekraftmaschine: 'Wärmekraftmaschinen, Wärmepumpen und Entropie werden in den erfassten Lernbereichen nicht genannt.',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
@@ -484,6 +488,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Kerncurriculum (Hochschule)',
     },
     'hessen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       'doppler-effekt': 'kein passender Schwerpunkt (siehe docs/lehrplaene/hessen-gymnasium-physik.md)',
     },
     'mecklenburg-vorpommern-gymnasium-mathematik': {
@@ -498,6 +503,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'Fourierreihen kommen in den Rahmenplänen nicht vor.',
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       zeitdilatation: 'Spezielle Relativitätstheorie kommt in den Rahmenplänen nicht vor.',
       'hr-diagramm': 'Astronomie ist in M-V nicht Teil des Physik-Rahmenplans (nur Querverweise „[Astronomie]“); Sterne und HR-Diagramm kommen nicht vor.',
@@ -516,6 +522,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Kerncurriculum (Hochschule)',
     },
     'niedersachsen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
       'hr-diagramm': 'Astrophysik und Sterne kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
@@ -542,6 +549,7 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nicht im Kernlehrplan',
     },
     'nordrhein-westfalen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Nur „Universum“ in Klasse 7–10 (Sterne, Lichtjahre); Kosmologie und Hubble-Beziehung fehlen.',
       'diode-transistor': 'Halbleiter, Diode und Transistor nicht im Kernlehrplan (siehe docs/lehrplaene/nordrhein-westfalen-gymnasium-physik.md)',
@@ -565,6 +573,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Lehrplan (Hochschule)',
     },
     'saarland-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
       schall: 'Schall und Wellen erst in Klasse 12 (Mechanische Wellen); die Simulation ist für Klasse 5 bis 11 gedacht.',
@@ -592,6 +601,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Fachlehrplan (Hochschule)',
     },
     'sachsen-anhalt-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
       'hr-diagramm': 'Astrophysik und Sterne kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
@@ -635,6 +645,7 @@ describe('Länder-Lehrpläne', () => {
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
     'thueringen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
   };

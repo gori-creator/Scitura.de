@@ -981,6 +981,29 @@ export const physik: Subject = {
           ],
         },
         {
+          id: 'teilchenphysik',
+          title: L('Teilchenphysik', 'Particle physics'),
+          grades: [11, 13],
+          simulations: [
+            {
+              id: 'standardmodell',
+              status: 'ready',
+              slug: L('standardmodell-quarks-paarbildung', 'standard-model-quarks-pair-production'),
+              title: L('Standardmodell: Teilchen, Kräfte, Erhaltungssätze', 'Standard Model: particles, forces, conservation laws'),
+              summary: L(
+                'Tippe die Elementarteilchen an, setze Hadronen aus Quarks zusammen, prüfe Umwandlungen mit Erhaltungssätzen, sieh den Beta-Zerfall im Quarkbild und deute Spuren im Detektor.',
+                'Tap the elementary particles, build hadrons from quarks, check reactions with conservation laws, watch beta decay in the quark picture and read tracks in a detector.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Wechselwirkung'],
+              keywords: L(
+                ['Standardmodell', 'Elementarteilchen', 'Quark', 'Lepton', 'Neutrino', 'Generation', 'Austauschteilchen', 'Gluon', 'Photon', 'W-Boson', 'Z-Boson', 'Higgs-Boson', 'Hadron', 'Baryon', 'Meson', 'Proton', 'Neutron', 'Pion', 'Kaon', 'Teilchenzoo', 'Antiteilchen', 'Confinement', 'Farbladung', 'Paarbildung', 'Positron', 'Blasenkammer', 'Wechselwirkung', 'Erhaltungssatz', 'Leptonenzahl', 'Baryonenzahl', 'Beta-Zerfall', 'Teilchendetektor'],
+                ['standard model', 'elementary particles', 'quark', 'lepton', 'neutrino', 'generation', 'force carrier', 'gluon', 'photon', 'W boson', 'Z boson', 'Higgs boson', 'hadron', 'baryon', 'meson', 'proton', 'neutron', 'pion', 'kaon', 'particle zoo', 'antiparticle', 'confinement', 'colour charge', 'pair production', 'positron', 'bubble chamber', 'interaction', 'conservation law', 'lepton number', 'baryon number', 'beta decay', 'particle detector'],
+              ),
+            },
+          ],
+        },
+        {
           id: 'quanten',
           title: L('Quantenphysik', 'Quantum physics'),
           grades: [12, 14],
