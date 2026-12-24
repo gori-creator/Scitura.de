@@ -56,4 +56,4 @@ Grundniveau: Gleichgewicht, Folgenglied, fester Wert, Koch, Sierpinski, Begriffe
 
 ## Aufgabenlinks
 
-Bei `_hide=1` werden Gleichgewicht, Periode, Ergebnisse, Tabellen mit Lösungen und Meldungen dazu ausgeblendet.
+Bei `_hide=1` werden Gleichgewicht, Periode, Ergebnisse, Tabellenwerte und Meldungen mit der Lösung ausgeblendet; dazu die Spirale (begrenzte Beute), die Abstandskurve (Empfindlichkeit) sowie Menge und Folge (Mandelbrot). In den Ansichten Räuber und Beute, Logistische Folge und Empfindlichkeit bleiben Kurven sichtbar, aus denen man ungefähr ablesen kann. In „Üben“ erscheinen Skizzen, die die Antwort zeigen würden, erst mit der Lösung.
