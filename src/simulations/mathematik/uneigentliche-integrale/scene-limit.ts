@@ -4,7 +4,7 @@
  * aus der Stammfunktion bestimmt, nie aus der Tabelle.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, titleRow, veilCard, type Key, type Message, type View } from './common';
+import { areas, column, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sample, sampleLog, niceStep } from './chart';
 import { B_LIST, grenzeValue, GRENZEN, round, TABLE_B, type GrenzeId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -20,18 +20,18 @@ export const FN_NAMES: Record<GrenzeId, string> = {
   invq: '1/x²',
   inv: '1/x',
   wurzel: '1/√x',
-  exp: 'e^(−x)',
+  exp: 'e⁻ˣ',
   lor: '1/(1 + x²)',
-  xexp: 'x · e^(−x)',
+  xexp: 'x · e⁻ˣ',
 };
-/** I(b) als Term. */
-export const FORMULAS: Record<GrenzeId, string> = {
-  invq: '1 − 1/b',
-  inv: 'ln b',
-  wurzel: '2·√b − 2',
-  exp: '1 − e^(−b)',
-  lor: 'arctan b',
-  xexp: '1 − (1 + b)·e^(−b)',
+/** Dieselben Funktionen im Formelsatz. */
+export const FN_MATH: Record<GrenzeId, string> = {
+  invq: '\\f{1}{x^2}',
+  inv: '\\f{1}{x}',
+  wurzel: '\\f{1}{\\r{x}}',
+  exp: 'e^{−x}',
+  lor: '\\f{1}{1 + x^2}',
+  xexp: 'x·e^{−x}',
 };
 const TILES: Record<GrenzeId, [ImageKey, ImageKey]> = {
   invq: ['strasse', 'gleise'],
@@ -51,11 +51,11 @@ export function limitMessage(v: Pick<View, 'fmt' | 'say' | 'veiled' | 'lang'>, s
   const g = GRENZEN[s.id];
   const b = boundOf(s);
   if (v.veiled) return { tone: 'info', text: v.say('Bilde zuerst I(b) mit der Stammfunktion und entscheide dann, ob es für b → ∞ einen Grenzwert gibt.', 'First form I(b) with the antiderivative, then decide whether it has a limit for b → ∞.') };
-  if (s.id === 'inv') return { tone: 'no', text: v.say('1/x geht gegen 0, aber I(b) = ln b wächst über alle Grenzen. Gegen 0 zu gehen reicht nicht.', '1/x tends to 0, but I(b) = ln b grows without bound. Tending to 0 is not enough.') };
-  if (s.id === 'wurzel') return { tone: 'no', text: v.say('1/√x geht gegen 0, aber I(b) = 2·√b − 2 wird beliebig groß: divergent.', '1/√x tends to 0, but I(b) = 2·√b − 2 becomes arbitrarily large: divergent.') };
+  if (s.id === 'inv') return { tone: 'no', text: v.say('$\\f{1}{x}$ geht gegen 0, aber I(b) = ln b wächst über alle Grenzen. Gegen 0 zu gehen reicht nicht.', '$\\f{1}{x}$ tends to 0, but I(b) = ln b grows without bound. Tending to 0 is not enough.') };
+  if (s.id === 'wurzel') return { tone: 'no', text: v.say('$\\f{1}{\\r{x}}$ geht gegen 0, aber $I(b) = 2·\\r{b} − 2$ wird beliebig groß: divergent.', '$\\f{1}{\\r{x}}$ tends to 0, but $I(b) = 2·\\r{b} − 2$ becomes arbitrarily large: divergent.') };
   const gap = g.limit! - grenzeValue(s.id, b);
   const gapText = gap < 0.00005 ? v.say('weniger als 0,0001', 'less than 0.0001') : `${v.fmt.num(gap, 4)}`;
-  const lim = s.id === 'lor' ? 'π/2' : v.fmt.num(g.limit!, 4);
+  const lim = s.id === 'lor' ? '$\\f{π}{2}$' : v.fmt.num(g.limit!, 4);
   return { tone: 'ok', text: v.say(`Grenzwert ${lim}: Bis b = ${bText(v, b)} fehlen noch ${gapText}. Der Grenzwert folgt aus der Formel, nicht aus der Tabelle.`, `Limit ${lim}: up to b = ${bText(v, b)} there is still ${gapText} missing. The limit follows from the formula, not from the table.`) };
 }
 
@@ -64,13 +64,13 @@ export function limitResult(v: Pick<View, 'fmt' | 'say'>, s: LimitState): string
   const b = boundOf(s);
   const val = v.fmt.num(grenzeValue(s.id, b), 4);
   const lim = g.limit === null ? v.say('divergiert', 'diverges') : v.say(`konvergiert gegen ${v.fmt.num(g.limit, 4)}`, `converges to ${v.fmt.num(g.limit, 4)}`);
-  return `∫ ${g.a} … ${bText(v, b)} ≈ ${val}; ∫ ${g.a} … ∞ ${lim}`;
+  return v.say(`Integral von ${g.a} bis ${bText(v, b)} ≈ ${val}; von ${g.a} bis ∞: ${lim}`, `integral from ${g.a} to ${bText(v, b)} ≈ ${val}; from ${g.a} to ∞: ${lim}`);
 }
 
 export function drawLimit(v: View, r: Rect, s: LimitState): void {
   const g = GRENZEN[s.id];
   const b = boundOf(s);
-  titleRow(v, `f(x) = ${FN_NAMES[s.id]}`, r.w, `∫ ${g.a} … b f(x) dx`);
+  titleRow(v, `$f(x) = ${FN_MATH[s.id]}$`, r.w, `$\\i{${g.a}}{b} f(x) \\t{d}x$`);
   const bottom = footer(v, r, limitMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
   drawTiles(v, tiles, TILES[s.id]);
@@ -104,7 +104,7 @@ export function drawLimit(v: View, r: Rect, s: LimitState): void {
   const restH = main.h - graphH - 8;
   if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(190, main.w * 0.36);
-  const tableH = tableHeight(TABLE_B.length + 1);
+  const tableH = tableHeight(TABLE_B.length + 1, s.id === 'lor' ? 1 : 0);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
 
@@ -126,8 +126,10 @@ export function drawLimit(v: View, r: Rect, s: LimitState): void {
     hlines: g.limit !== null ? [{ y: g.limit, color: c3 }] : [],
   });
 
-  const rows: [string, string][] = TABLE_B.map((x) => [bText(v, x), nf(v, round(grenzeValue(s.id, x), 4))]);
-  rows.push(['b → ∞', (g.limit === null ? v.say('keiner', 'none') : s.id === 'lor' ? 'π/2' : v.fmt.num(g.limit, 4))]);
+  const lim: number | string = g.limit === null ? v.say('keiner', 'none') : s.id === 'lor' ? '$\\f{π}{2}$' : g.limit;
+  const values = column(v, [...TABLE_B.map((x) => round(grenzeValue(s.id, x), 4)), lim]);
+  const rows: [string, string][] = TABLE_B.map((x, i) => [bText(v, x), values[i]!]);
+  rows.push(['b → ∞', values[TABLE_B.length]!]);
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, {
     head: ['b', 'I(b) ≈'],
     rows,

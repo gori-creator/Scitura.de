@@ -6,8 +6,12 @@ import { drawApp } from '../src/simulations/mathematik/uneigentliche-integrale/s
 import { drawBoth } from '../src/simulations/mathematik/uneigentliche-integrale/scene-both';
 import { drawHorn } from '../src/simulations/mathematik/uneigentliche-integrale/scene-horn';
 import { drawLimit } from '../src/simulations/mathematik/uneigentliche-integrale/scene-limit';
-import { big, drawPole } from '../src/simulations/mathematik/uneigentliche-integrale/scene-pole';
+import { colBig, drawPole } from '../src/simulations/mathematik/uneigentliche-integrale/scene-pole';
 import { drawPower } from '../src/simulations/mathematik/uneigentliche-integrale/scene-power';
+import { drawQuiz } from '../src/simulations/mathematik/uneigentliche-integrale/scene-quiz';
+import { drawSketch, value } from '../src/simulations/mathematik/uneigentliche-integrale/sketch';
+import { plain } from '../src/simulations/mathematik/uneigentliche-integrale/math';
+import { column } from '../src/simulations/mathematik/uneigentliche-integrale/common';
 import type { View } from '../src/simulations/mathematik/uneigentliche-integrale/common';
 import simulation from '../src/simulations/mathematik/uneigentliche-integrale/index';
 
@@ -206,7 +210,7 @@ describe('Übungsaufgaben', () => {
   });
   it('Zahlaufgaben gegen die Quadratur', () => {
     for (const t of all.filter((x) => x.kind === 1 && x.n < 300)) {
-      const m = /f\(x\) = (?:(\d+)·)?x\^\(−(\d+)\)/.exec(t.figure![0]!.de)!;
+      const m = /f\(x\) = (?:(\d+)·)?x\^\{−(\d+)\}/.exec(t.figure![0]!.de)!;
       const c = Number(m[1] ?? 1);
       const p = Number(m[2]);
       // x = 1/u macht aus dem unendlichen Intervall (0; 1]
@@ -219,10 +223,10 @@ describe('Übungsaufgaben', () => {
   });
   it('Konvergenzfälle stimmen mit dem Modell überein', () => {
     for (const c of CASES) {
-      const m = /∫ (\d) … (\S+) {2}x\^\(−([\d,]+)\)/.exec(c.expr);
+      const m = /\\i\{\d\}\{(.)\} x\^\{−([\d,]+)\}/.exec(c.expr);
       if (!m) continue;
-      const p = Number(m[3]!.replace(',', '.'));
-      expect((m[2] === '∞' ? M.tailLimit(p) : M.poleLimit(p)) !== null, c.expr).toBe(c.conv);
+      const p = Number(m[2]!.replace(',', '.'));
+      expect((m[1] === '∞' ? M.tailLimit(p) : M.poleLimit(p)) !== null, c.expr).toBe(c.conv);
     }
   });
   it('Fragen verraten die verlangte Formel nicht', () => {
@@ -287,7 +291,7 @@ function recorder(veiled: boolean, compact: boolean): { v: View; texts: string[]
     g,
     th,
     lang: 'de',
-    fmt: { num: (x: number, d = 2) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',') },
+    fmt: { num: (x: number, d = 2) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ','), fixed: (x: number, d = 2) => x.toFixed(d).replace('.', ',') },
     say: (de: string) => de,
     hit: noop,
     compact,
@@ -324,12 +328,84 @@ describe('Aufgabenlinks verraten die Lösung nicht', () => {
   });
 });
 
-describe('Große Werte in der Poltabelle', () => {
-  it('werden ab einer Million als Zehnerpotenz geschrieben', () => {
+describe('Tabellenspalten', () => {
+  it('haben einheitliche Nachkommastellen', () => {
     const { v } = recorder(false, false);
-    expect(big(v, 1e12, 1)).toBe('10¹²');
-    expect(big(v, 1.8e6, 1)).toBe('1,8·10⁶');
-    expect(big(v, 9.99e6, 1)).toBe('10⁷');
-    expect(big(v, 999999, 1)).toBe('999999');
+    expect(column(v, [1.3675, 1.8, 2])).toEqual(['1,3675', '1,8000', '2,0000']);
+    expect(column(v, [62.5, 62.56, 'keiner'], 2)).toEqual(['62,50', '62,56', 'keiner']);
+    expect(column(v, [9, 9, 18])).toEqual(['9', '9', '18']);
+  });
+  it('wechseln bei sehr großen Werten ganz in Zehnerpotenzen', () => {
+    const { v } = recorder(false, false);
+    expect(colBig(v, [100, 1e4, 1e12], 1)).toEqual(['10²', '10⁴', '10¹²']);
+    expect(colBig(v, [10, 1.8e6], 1)).toEqual(['1,0·10¹', '1,8·10⁶']);
+    expect(colBig(v, [3.2, 1000], 1)).toEqual(['3,2', '1000,0']);
+  });
+});
+
+describe('Tabelle zur Wartezeit', () => {
+  it('rechnet die mittlere Wartezeit je Zeile mit τ = 2 s', () => {
+    const { v, texts } = recorder(false, false);
+    drawApp(v, { x: 0, y: 0, w: 780, h: 550 }, { app: 'warte', k: 4, body: 'erde', half: 4 });
+    for (const s of ['0,180', '0,528', '1,188', '1,919', '1,999', '2,000']) expect(texts, s).toContain(s);
+  });
+});
+
+describe('Formelsatz', () => {
+  const typed = /\^\(|\^\{|\\[fir]\{|\$/;
+  it('macht aus Formeln lesbaren Text', () => {
+    expect(plain('$f(x) = x^{−2}$')).toBe('f(x) = x⁻²');
+    expect(plain('$\\f{1}{p − 1}$')).toBe('1/(p − 1)');
+    expect(plain('$\\i{1}{∞} x \\t{d}x$')).toBe('Integral von 1 bis ∞ über x dx');
+    expect(plain('$\\i{0}{1} x^{−0,5} \\t{d}x$', 'de')).toContain('x hoch (−0,5)');
+    expect(plain('$\\r{|x|}$')).toBe('√|x|');
+  });
+  it('Aufgaben, Beispiele und Hinweise kommen ohne getippte Formeln aus', () => {
+    for (let n = 1; n <= 240; n++) {
+      const t = makeTask(n);
+      for (const lang of ['de', 'en'] as const) {
+        const all = [t.question, t.solution, ...(t.figure ?? []), ...(t.options ?? [])].map((x) => x[lang]);
+        for (const s of all) {
+          expect(s.split('$').length % 2, `Nr. ${n}: ${s}`).toBe(1);
+          expect(plain(s, lang), `Nr. ${n}`).not.toMatch(typed);
+          expect(s.replace(/\$[^$]*\$/g, ''), `Nr. ${n}: Formel außerhalb von $`).not.toMatch(/\^|∫ |\\/);
+        }
+      }
+    }
+    for (const p of PRESETS) expect(p.label.de + p.label.en).not.toMatch(typed);
+  });
+  it('die Zeichenfläche zeigt nirgends die Kurzschrift', () => {
+    for (let n = 1; n <= 24; n++) {
+      for (const compact of [false, true]) {
+        const { v, texts } = recorder(false, compact);
+        drawQuiz(v, { x: 0, y: 0, w: compact ? 380 : 780, h: compact ? 860 : 550 }, { n, task: makeTask(n), answer: '', verdict: 'wrong', tries: 2, score: { right: 0, total: 1, streak: 0 } });
+        expect(texts.join(''), `Nr. ${n}`).not.toMatch(typed);
+      }
+    }
+  });
+});
+
+describe('Skizzen im Üben', () => {
+  const tasks = Array.from({ length: 240 }, (_, i) => makeTask(i + 1));
+  it('jede Aufgabe hat eine', () => {
+    for (const t of tasks) expect(t.sketch, `Nr. ${t.n}`).not.toBeNull();
+  });
+  it('beschriften nur Stellen der x-Achse, nie das Ergebnis', () => {
+    for (const t of tasks) {
+      for (const compact of [false, true]) {
+        const { v, texts } = recorder(false, compact);
+        drawSketch(v, { x: 0, y: 0, w: compact ? 360 : 500, h: 220 }, t.sketch!);
+        const allowed = [...t.sketch!.marks.map((m) => t.sketch!.labels?.[m] ?? v.fmt.num(m, 2)), ...t.sketch!.marks.map((m) => `x = ${v.fmt.num(m, 2)}`), 'Skizze', '→ ∞', '−∞ ←', 'x', 't', 'r'];
+        for (const s of texts) expect(allowed, `Nr. ${t.n}: ${s}`).toContain(s);
+      }
+    }
+  });
+  it('rechnen mit denselben Funktionen wie die Aufgaben', () => {
+    expect(value({ id: 'pow', c: 3, p: 2 }, 2)).toBeCloseTo(0.75, 12);
+    expect(value({ id: 'exp', c: 4, k: 2 }, 0)).toBe(4);
+    expect(value({ id: 'lor', c: 2 }, 1)).toBe(1);
+    expect(value({ id: 'eabs', c: 2, m: 3 }, -3)).toBeCloseTo(2 / Math.E, 12);
+    expect(value({ id: 'shift' }, 5)).toBeCloseTo(0.1, 12);
+    for (let x = 1; x <= 5; x += 0.25) expect(value({ id: 'under' }, x)).toBeLessThanOrEqual(1 / (x * x));
   });
 });

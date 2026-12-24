@@ -12,6 +12,7 @@ import { drawQuiz } from './scene-quiz';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, MAX_TASK, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
+import { plain } from './math';
 
 const MODES = ['grenze', 'potenz', 'pol', 'beide', 'horn', 'anwendung', 'ueben'] as const;
 type Mode = (typeof MODES)[number];
@@ -163,6 +164,9 @@ export default defineSimulation({
     };
 
     function message(): string {
+      return plain(rawMessage(), lang);
+    }
+    function rawMessage(): string {
       const b = base();
       switch (mode()) {
         case 'grenze':

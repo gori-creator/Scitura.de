@@ -4,7 +4,7 @@
  * Körper selbst, darunter beide Größen über b. Längeneinheit: 1 dm.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, panel, text, titleRow, veilCard, type Key, type Message, type View } from './common';
+import { areas, column, footer, legend, panel, text, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sampleLog } from './chart';
 import { HORN_B, hornBound, hornSurface, hornVolume } from './model';
 import { drawTable, tableHeight } from './table';
@@ -19,7 +19,7 @@ export interface HornState {
 export const hornBoundOf = (s: HornState): number => HORN_B[Math.max(0, Math.min(HORN_B.length - 1, s.k))]!;
 
 export function hornMessage(v: Pick<View, 'fmt' | 'say' | 'veiled'>, s: HornState): Message {
-  if (v.veiled) return { tone: 'info', text: v.say('Rechne V = π ∫ y² dx und vergleiche mit der Mantelfläche. Wohin laufen beide für b → ∞?', 'Compute V = π ∫ y² dx and compare with the lateral surface. Where do both go for b → ∞?') };
+  if (v.veiled) return { tone: 'info', text: v.say('Rechne $V = π\\i{1}{∞} y^2 \\t{d}x$ und vergleiche mit der Mantelfläche. Wohin laufen beide für b → ∞?', 'Compute $V = π\\i{1}{∞} y^2 \\t{d}x$ and compare with the lateral surface. Where do both go for b → ∞?') };
   if (s.paint) return { tone: 'info', text: v.say('π Liter Farbe füllen das ganze Horn und berühren dabei jede Stelle der Fläche. Das geht nur, weil die Farbschicht immer dünner werden darf – echte Farbe aus Molekülen kann das nicht.', 'π litres of paint fill the whole horn and touch every spot of the surface. That only works because the paint layer may become arbitrarily thin – real paint made of molecules cannot.') };
   const b = hornBoundOf(s);
   return { tone: 'ok', text: v.say(`Bis b = ${v.fmt.num(b, 0)}: Volumen bleibt unter π, Mantelfläche ist größer als 2π · ln b und wächst ohne Ende.`, `Up to b = ${v.fmt.num(b, 0)}: the volume stays below π, the lateral surface exceeds 2π · ln b and grows without end.`) };
@@ -96,7 +96,7 @@ function drawBody(v: View, r: Rect, b: number, paint: boolean): void {
 
 export function drawHorn(v: View, r: Rect, s: HornState): void {
   const b = hornBoundOf(s);
-  titleRow(v, v.say('Gabriels Horn: y = 1/x', 'Gabriel’s horn: y = 1/x'), r.w, v.say('1 Einheit = 1 dm', '1 unit = 1 dm'));
+  titleRow(v, v.say('Gabriels Horn: $y = \\f{1}{x}$', 'Gabriel’s horn: $y = \\f{1}{x}$'), r.w, v.say('1 Einheit = 1 dm', '1 unit = 1 dm'));
   const bottom = footer(v, r, hornMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
   drawTiles(v, tiles, s.paint ? ['farbeimer', 'pinsel'] : ['trompete', 'waldhorn']);
@@ -114,8 +114,9 @@ export function drawHorn(v: View, r: Rect, s: HornState): void {
   if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(236, main.w * 0.44);
   const list = [2, 10, 100, 10000];
-  const rows: string[][] = list.map((x) => [v.fmt.num(x, 0), nf(v, hornVolume(x), 3), nf(v, hornSurface(x), 1)]);
-  rows.push(['b → ∞', 'π', '∞']);
+  const vol = column(v, [...list.map(hornVolume), 'π'], 3);
+  const surf = column(v, [...list.map(hornSurface), '∞'], 1);
+  const rows: string[][] = [...list.map((x) => v.fmt.num(x, 0)), 'b → ∞'].map((name, i) => [name, vol[i]!, surf[i]!]);
   const tableH = tableHeight(rows.length);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };

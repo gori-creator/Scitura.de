@@ -4,7 +4,7 @@
  * unter einer Konzentrationskurve.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
+import { areas, column, footer, legend, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, sample } from './chart';
 import { areaLimit, areaUnder, BODIES, C0, concentration, DOSE_MG, escapeSpeed, liftLimit, liftWork, R_LIST, T_LIST, TAU, VOLUME_L, waitDensity, waitMean, waitProbability, type AppId, type BodyId } from './model';
 import { drawTable, tableHeight } from './table';
@@ -27,9 +27,9 @@ const mj = (j: number) => j / 1e6;
 
 export function appMessage(v: Pick<View, 'fmt' | 'say' | 'veiled'>, s: AppState): Message {
   if (v.veiled) return { tone: 'info', text: v.say('Schreibe die gesuchte Größe als uneigentliches Integral und berechne den Grenzwert.', 'Write the wanted quantity as an improper integral and compute the limit.') };
-  if (s.app === 'warte') return { tone: 'ok', text: v.say(`Die ganze Fläche unter der Dichte ist 1: Irgendwann kommt sicher der nächste Impuls. Die mittlere Wartezeit ∫ t·f(t) dt von 0 bis ∞ ist τ = ${v.fmt.num(TAU, 1)} s.`, `The whole area under the density is 1: the next pulse will surely come. The mean waiting time, the integral of t·f(t) from 0 to ∞, is τ = ${v.fmt.num(TAU, 1)} s.`) };
+  if (s.app === 'warte') return { tone: 'ok', text: v.say(`Die ganze Fläche unter der Dichte ist 1: Irgendwann kommt sicher der nächste Impuls. Die mittlere Wartezeit $\\i{0}{∞} t·f(t) \\t{d}t$ ist τ = ${v.fmt.num(TAU, 1)} s.`, `The whole area under the density is 1: the next pulse will surely come. The mean waiting time $\\i{0}{∞} t·f(t) \\t{d}t$ is τ = ${v.fmt.num(TAU, 1)} s.`) };
   if (s.app === 'flucht') return { tone: 'ok', text: v.say(`Endlich viel Arbeit reicht für unendlich weit: ${v.fmt.num(mj(liftLimit(s.body)), 2)} MJ je kg, also v = ${v.fmt.num(escapeSpeed(s.body) / 1000, 2)} km/s (ohne Luft und Drehung).`, `A finite amount of work reaches infinitely far: ${v.fmt.num(mj(liftLimit(s.body)), 2)} MJ per kg, so v = ${v.fmt.num(escapeSpeed(s.body) / 1000, 2)} km/s (without air or rotation).`) };
-  return { tone: 'ok', text: v.say(`Fläche bis ∞: c₀ · T½ / ln 2 = ${v.fmt.num(areaLimit(s.half), 2)} mg·h/L. Die Kurve wird nie ganz 0, die Fläche bleibt trotzdem endlich.`, `Area up to ∞: c₀ · T½ / ln 2 = ${v.fmt.num(areaLimit(s.half), 2)} mg·h/L. The curve never becomes exactly 0, yet the area stays finite.`) };
+  return { tone: 'ok', text: v.say(`Fläche bis ∞: $\\f{c_{0}·T_{½}}{ln 2}$ = ${v.fmt.num(areaLimit(s.half), 2)} mg·h/L. Die Kurve wird nie ganz 0, die Fläche bleibt trotzdem endlich.`, `Area up to ∞: $\\f{c_{0}·T_{½}}{ln 2}$ = ${v.fmt.num(areaLimit(s.half), 2)} mg·h/L. The curve never becomes exactly 0, yet the area stays finite.`) };
 }
 
 export function appResult(v: Pick<View, 'fmt' | 'say'>, s: AppState): string {
@@ -61,6 +61,11 @@ interface Plan {
   xMax: number;
 }
 
+/** Spalten zu Zeilen; die letzte Zeile ist der Grenzwert. */
+function zip(names: readonly string[], ...cols: string[][]): string[][] {
+  return [...names, '∞'].map((name, i) => [name, ...cols.map((col) => col[i]!)]);
+}
+
 function plan(v: View, s: AppState): Plan {
   const a = appArg(s);
   if (s.app === 'warte') {
@@ -80,7 +85,7 @@ function plan(v: View, s: AppState): Plan {
       limit: 100,
       partialLabel: v.say('P(Wartezeit ≤ t) in %', 'P(wait ≤ t) in %'),
       head: ['t / s', 'P / %'],
-      rows: list.map((t) => [v.fmt.num(t, 0), v.fmt.num(100 * waitProbability(t), 2), v.fmt.num(waitMean(t), 3)]),
+      rows: zip(list.map((t) => v.fmt.num(t, 0)), column(v, [...list.map((t) => 100 * waitProbability(t)), 100], 2), column(v, [...list.map((t) => waitMean(t)), TAU], 3)),
       active: list.indexOf(a),
       xMax: 20,
     };
@@ -103,7 +108,7 @@ function plan(v: View, s: AppState): Plan {
       limit: mj(liftLimit(s.body)),
       partialLabel: v.say('Arbeit je kg in MJ', 'work per kg in MJ'),
       head: ['r / R', 'W / MJ'],
-      rows: list.map((k) => [v.fmt.num(k, 0), v.fmt.num(mj(liftWork(s.body, k)), 2)]),
+      rows: zip(list.map((k) => v.fmt.num(k, 0)), column(v, [...list.map((k) => mj(liftWork(s.body, k))), mj(liftLimit(s.body))], 2)),
       active: list.indexOf(a),
       xMax: 100,
     };
@@ -124,7 +129,7 @@ function plan(v: View, s: AppState): Plan {
     limit: areaLimit(s.half),
     partialLabel: v.say('Fläche in mg·h/L', 'area in mg·h/L'),
     head: ['t / h', v.say('Fläche', 'area')],
-    rows: list.map((t) => [v.fmt.num(t, 0), v.fmt.num(areaUnder(t, s.half), 2)]),
+    rows: zip(list.map((t) => v.fmt.num(t, 0)), column(v, [...list.map((t) => areaUnder(t, s.half)), areaLimit(s.half)], 2)),
     active: list.indexOf(a),
     xMax: 48,
   };
@@ -159,9 +164,8 @@ export function drawApp(v: View, r: Rect, s: AppState): void {
   const restH = main.h - graphH - 8;
   if (v.veiled) return veilCard(v, { x: main.x, y: restY, w: main.w, h: restH });
   const side = v.compact ? main.w : Math.min(s.app === 'warte' ? 230 : 190, main.w * 0.42);
-  const rows = p.rows.slice();
-  rows.push(s.app === 'warte' ? ['∞', '100', v.fmt.num(TAU, 3)] : ['∞', v.fmt.num(p.limit, 2)]);
-  const tableH = tableHeight(rows.length);
+  const rows = p.rows;
+  const tableH = tableHeight(rows.length - 1, 0) + 19 + (s.app === 'warte' ? 13 : 0);
   const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 8 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
   const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH };
   const lk: Key[] = [{ label: p.partialLabel, color: c2 }];
@@ -179,6 +183,6 @@ export function drawApp(v: View, r: Rect, s: AppState): void {
     ],
     hlines: [{ y: p.limit, color: c3 }],
   });
-  const head = s.app === 'warte' ? [p.head[0], p.head[1], v.say('∫ t·f / s', '∫ t·f / s')] : [...p.head];
+  const head = s.app === 'warte' ? [p.head[0], p.head[1], '$\\i{0}{t} t·f$ / s'] : [...p.head];
   drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, { head, rows, active: p.active });
 }

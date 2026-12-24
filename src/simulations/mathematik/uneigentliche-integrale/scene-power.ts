@@ -4,7 +4,7 @@
  * über p. So sieht man, warum p = 1 die Grenze ist.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, footer, legend, nf, titleRow, veilCard, type Key, type Message, type View } from './common';
+import { areas, column, fitSize, footer, legend, text, titleRow, veilCard, type Key, type Message, type View } from './common';
 import { drawChart, niceStep, pow10, sample, type Bar } from './chart';
 import { decadeTail, powerIntegral, tailLimit, tailRatio } from './model';
 import { drawTable, tableHeight } from './table';
@@ -28,8 +28,8 @@ export function powerMessage(v: Pick<View, 'fmt' | 'say' | 'veiled'>, s: PowerSt
   return {
     tone: 'ok',
     text: v.say(
-      `p > 1: Jeder Abschnitt ist ${f}-mal so groß wie der vorige (geometrische Folge). Grenzwert 1/(p − 1) = ${v.fmt.num(lim, 4)}${slow ? ' – die Summe nähert sich nur sehr langsam.' : '.'}`,
-      `p > 1: each section is ${f} times the one before (geometric sequence). Limit 1/(p − 1) = ${v.fmt.num(lim, 4)}${slow ? ' – the sum approaches it only very slowly.' : '.'}`,
+      `p > 1: Jeder Abschnitt ist ${f}-mal so groß wie der vorige (geometrische Folge). Grenzwert $\\f{1}{p − 1}$ = ${v.fmt.num(lim, 4)}${slow ? ' – die Summe nähert sich nur sehr langsam.' : '.'}`,
+      `p > 1: each section is ${f} times the one before (geometric sequence). Limit $\\f{1}{p − 1}$ = ${v.fmt.num(lim, 4)}${slow ? ' – the sum approaches it only very slowly.' : '.'}`,
     ),
   };
 }
@@ -37,11 +37,12 @@ export function powerMessage(v: Pick<View, 'fmt' | 'say' | 'veiled'>, s: PowerSt
 export function powerResult(v: Pick<View, 'fmt' | 'say'>, s: PowerState): string {
   const lim = tailLimit(s.p);
   const val = v.fmt.num(powerIntegral(s.p, 1, 10 ** s.m), 4);
-  return `∫ 1 … ${pow10(s.m)} ≈ ${val}; ∫ 1 … ∞ ${lim === null ? v.say('divergiert', 'diverges') : `= ${v.fmt.num(lim, 4)}`}`;
+  const inf = lim === null ? v.say('divergiert', 'diverges') : `= ${v.fmt.num(lim, 4)}`;
+  return v.say(`Integral von 1 bis ${pow10(s.m)} ≈ ${val}; von 1 bis ∞ ${inf}`, `integral from 1 to ${pow10(s.m)} ≈ ${val}; from 1 to ∞ ${inf}`);
 }
 
 export function drawPower(v: View, r: Rect, s: PowerState): void {
-  titleRow(v, `f(x) = x^(−p), p = ${v.fmt.num(s.p, 2)}`, r.w, v.say('Beitrag je Zehnerabschnitt', 'contribution per decade'));
+  titleRow(v, `$f(x) = x^{−p}$, p = ${v.fmt.num(s.p, 2)}`, r.w, v.say('Beitrag je Zehnerabschnitt', 'contribution per decade'));
   const bottom = footer(v, r, powerMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
   drawTiles(v, tiles, s.p > 1 ? ['matroschka', 'sanduhr'] : ['buecher', 'schnecke']);
@@ -80,13 +81,14 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   const restY = main.y + barH + 8;
   const restH = main.h - barH - 8;
   const side = v.compact ? main.w : Math.min(212, main.w * 0.42);
-  const rows: [string, string][] = values.map((y, k) => [`${pow10(k)} … ${pow10(k + 1)}`, nf(v, y, 4)]);
+  const adds = column(v, values.map((y) => (y < 0.00005 ? `< ${v.fmt.num(0.0001, 4)}` : y)));
+  const rows: [string, string][] = adds.map((y, k) => [`${pow10(k)} … ${pow10(k + 1)}`, y]);
   const tableH = tableHeight(Math.min(rows.length, v.compact ? 5 : 8));
-  const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 26 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
-  const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH - 22, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH - 22 };
+  const chartBox: Rect = v.compact ? { x: main.x, y: restY, w: main.w, h: restH - tableH - 36 } : { x: main.x, y: restY, w: main.w - side - 10, h: restH };
+  const tableBox: Rect = v.compact ? { x: main.x, y: restY + restH - tableH - 32, w: main.w, h: tableH } : { x: main.x + main.w - side, y: restY, w: side, h: restH - 32 };
 
   // Grenzwert über p
-  const lk: Key[] = [{ label: v.say('Grenzwert 1/(p − 1)', 'limit 1/(p − 1)'), color: c3 }];
+  const lk: Key[] = [{ label: v.say('Grenzwert $\\f{1}{p − 1}$', 'limit $\\f{1}{p − 1}$'), color: c3 }];
   const lh2 = legend(v, chartBox.x, chartBox.y, chartBox.w, lk);
   const lim = tailLimit(s.p);
   drawChart(v, { x: chartBox.x, y: chartBox.y + lh2, w: chartBox.w, h: chartBox.h - lh2 }, {
@@ -105,17 +107,9 @@ export function drawPower(v: View, r: Rect, s: PowerState): void {
   });
 
   const used = drawTable(v, { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h }, { head: [v.say('Abschnitt', 'section'), v.say('Beitrag ≈', 'adds ≈')], rows, widths: [1.3, 1] });
-  const total = `∫ 1 … ${pow10(s.m)} ≈ ${v.fmt.num(powerIntegral(s.p, 1, 10 ** s.m), 4)}`;
+  const total = `$\\i{1}{10^{${s.m}}} x^{−p} \\t{d}x$ ≈ ${v.fmt.num(powerIntegral(s.p, 1, 10 ** s.m), 4)}`;
   const limText = lim === null ? '∞' : v.fmt.num(lim, 4);
-  totals(v, tableBox.x + 4, tableBox.y + used + 16, tableBox.w - 8, `${total}; b → ∞: ${limText}`);
-}
-
-function totals(v: View, x: number, y: number, w: number, s: string): void {
-  v.g.save();
-  let size = 12.5;
-  v.g.font = `700 ${size}px ${v.th.font}`;
-  while (size > 11 && v.g.measureText(s).width > w) v.g.font = `700 ${(size -= 0.5)}px ${v.th.font}`;
-  v.g.fillStyle = v.th.text;
-  v.g.fillText(s, x, y);
-  v.g.restore();
+  const sum = `${total};  b → ∞: ${limText}`;
+  const w = tableBox.w - 8;
+  text(v, sum, tableBox.x + 4, tableBox.y + used + 24, { size: fitSize(v, sum, w, 12.5, 700), weight: 700 });
 }

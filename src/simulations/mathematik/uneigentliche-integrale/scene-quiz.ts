@@ -1,8 +1,10 @@
 /** Ansicht „Üben“: Aufgabe, Angaben, Antworten zum Antippen oder eine Zahl eintragen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, fitSize, measure, paragraph, panel, text, wrap, type View } from './common';
+import { card, fitSize, measure, lineHeights, paragraph, panel, text, wrap, type View } from './common';
 import type { Task, Verdict } from './tasks';
 import { drawTile } from './tiles';
+import { plain } from './math';
+import { drawSketch } from './sketch';
 
 export interface QuizState {
   n: number;
@@ -34,24 +36,27 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const full = c.w - 28;
   // Zwei Kacheln: breit untereinander rechts, schmal nebeneinander unten
   const side = wide ? 214 : 0;
-  // Schmal: Platz freihalten, die Kacheln füllen danach den Rest
-  const tileH = wide ? 0 : 110;
   if (wide) {
-    const th = (bottom - y - 8) / 2;
-    const h = Math.min(task.options ? 170 : 225, th);
+    const h = (bottom - y - 8) / 2;
     drawTile(v, { x: c.x + c.w - 14 - side, y, w: side, h }, task.tiles[0]);
     drawTile(v, { x: c.x + c.w - 14 - side, y: y + h + 8, w: side, h }, task.tiles[1]);
   }
   const w = wide ? full - side - 16 : full;
-  const end = wide ? bottom : bottom - tileH - 8;
+  // Schmal bleibt unten Platz für Skizze und Kacheln
+  const end = wide ? bottom : bottom - 230;
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 15 : 13.5, weight: 500, maxLines: 8 }) + 6;
   if (task.figure) {
     const lines = task.figure.map((f) => f[v.lang]);
     let size = 15;
-    while (size > 11 && lines.some((l) => measure(v, l, size, 700, true) > w - 22)) size -= 0.5;
-    const h = lines.length * 21 + 10;
+    while (size > 11 && lines.some((l) => measure(v, l, size, 700) > w - 22)) size -= 0.5;
+    const hs = lineHeights(v, lines, size, 700);
+    const h = hs.reduce((sum, l) => sum + l.h, 0) + 10;
     panel(v, { x, y, w, h });
-    lines.forEach((l, i) => text(v, l, x + 11, y + 20 + i * 21, { size, weight: 700, mono: true }));
+    let ly = y + 5;
+    lines.forEach((l, i) => {
+      text(v, l, x + 11, ly + hs[i]!.asc, { size, weight: 700 });
+      ly += hs[i]!.h;
+    });
     y += h + 8;
   }
   const solution = s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2);
@@ -59,9 +64,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     text(v, v.say('Tippe eine Antwort an, dann „Prüfen“.', 'Tap an answer, then “Check”.'), x, y + 11, { size: 12.5, color: v.th.muted });
     y += 18;
     // Zeilenhöhe nach längster Antwort
-    const rows = task.options.map((o) => wrap(v, o[v.lang], w - 52, 13, 400).length);
+    const heights = task.options.map((o) => lineHeights(v, wrap(v, o[v.lang], w - 52, 13), 13).reduce((sum, l) => sum + l.h, 0));
     task.options.forEach((o, i) => {
-      const h = Math.max(30, rows[i]! * 16 + 10);
+      const h = Math.max(30, heights[i]! + 8);
       option(v, { x, y, w, h }, o[v.lang], i, s, solution);
       y += h + 5;
     });
@@ -84,13 +89,24 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
             : v.say('✗ Noch nicht richtig. Versuch es noch einmal.', '✗ Not yet. Try again.')
           : v.say('Bitte eine Zahl eintragen oder eine Antwort antippen.', 'Please enter a number or tap an answer.');
     y += paragraph(v, head, x, y + 2, w, { size: 14, weight: 700, color: col, maxLines: 2 }) + 4;
-    if (solution) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted, maxLines: Math.max(3, Math.floor((end - y) / 18)) });
+    if (solution) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 14, maxLines: Math.max(3, Math.floor((end - y) / 18)) });
   }
-  if (!wide) {
-    const tw = (full - 8) / 2;
-    const h = Math.max(92, Math.min(320, bottom - y - 10));
-    task.tiles.forEach((k, i) => drawTile(v, { x: x + i * (tw + 8), y: bottom - h, w: tw, h }, k));
+  drawBottom(v, task, { x, y: y + 6, w, h: bottom - y - 6 }, wide);
+}
+
+/** Skizze (und schmal die Fotos) füllen den Rest der Karte. */
+function drawBottom(v: View, task: Task, r: Rect, wide: boolean): void {
+  if (wide) {
+    if (task.sketch && r.h >= 90) drawSketch(v, { ...r, h: Math.min(330, r.h) }, task.sketch);
+    return;
   }
+  let sketchH = task.sketch ? Math.min(300, r.h - Math.max(96, Math.min(220, r.h * 0.4)) - 8) : 0;
+  if (sketchH < 100) sketchH = 0;
+  const h = Math.max(92, Math.min(300, r.h - (sketchH ? sketchH + 8 : 0)));
+  const bottom = r.y + r.h;
+  if (sketchH && task.sketch) drawSketch(v, { x: r.x, y: bottom - h - 8 - sketchH, w: r.w, h: sketchH }, task.sketch);
+  const tw = (r.w - 8) / 2;
+  task.tiles.forEach((k, i) => drawTile(v, { x: r.x + i * (tw + 8), y: bottom - h, w: tw, h }, k));
 }
 
 function option(v: View, rr: Rect, label: string, i: number, s: QuizState, solution: boolean): void {
@@ -111,7 +127,12 @@ function option(v: View, rr: Rect, label: string, i: number, s: QuizState, solut
   const mid = rr.y + rr.h / 2;
   text(v, String(i + 1), rr.x + 16, mid, { size: 14, weight: 700, align: 'center', base: 'middle', color: v.th.series[0]! });
   const lines = wrap(v, label, rr.w - 52, 13, 400);
-  lines.forEach((ln, k) => text(v, ln, rr.x + 32, mid + (k - (lines.length - 1) / 2) * 16, { size: 13, base: 'middle' }));
+  const hs = lineHeights(v, lines, 13);
+  let top = mid - hs.reduce((sum, l) => sum + l.h, 0) / 2;
+  lines.forEach((ln, k) => {
+    text(v, ln, rr.x + 32, top + hs[k]!.asc, { size: 13 });
+    top += hs[k]!.h;
+  });
   if (correct || wrong) text(v, correct ? '✓' : '✗', rr.x + rr.w - 12, mid, { size: 15, weight: 700, color: col, align: 'center', base: 'middle' });
-  v.hit(`opt${i + 1}`, rr, `${i + 1}: ${label}`);
+  v.hit(`opt${i + 1}`, rr, `${i + 1}: ${plain(label, v.lang)}`);
 }

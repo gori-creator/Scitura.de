@@ -7,7 +7,7 @@ const preset = <const V>(id: string, de: string, en: string, values: V) => ({ id
 export const PRESETS = [
   preset('quadrat', '1/x²: unendlich lang, Fläche 1', '1/x²: infinitely long, area 1', { mode: 'grenze', gf: 'invq', gk: 6 }),
   preset('kehrwert', '1/x geht gegen 0, Fläche wächst', '1/x tends to 0, area grows', { mode: 'grenze', gf: 'inv', gk: 7 }),
-  preset('exp', 'e^(−x) fällt schnell: Fläche 1', 'e^(−x) falls fast: area 1', { mode: 'grenze', gf: 'exp', gk: 3 }),
+  preset('exp', 'e⁻ˣ fällt schnell: Fläche 1', 'e⁻ˣ falls fast: area 1', { mode: 'grenze', gf: 'exp', gk: 3 }),
   preset('langsam', 'p = 1,1: konvergiert, aber sehr langsam', 'p = 1.1: converges, but very slowly', { mode: 'potenz', pp: 1.1, pm: 6 }),
   preset('grenzfall', 'Grenzfall p = 1', 'Borderline case p = 1', { mode: 'potenz', pp: 1, pm: 6 }),
   preset('geometrisch', 'p = 2: geometrische Beiträge', 'p = 2: geometric contributions', { mode: 'potenz', pp: 2, pm: 4 }),
