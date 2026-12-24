@@ -150,8 +150,8 @@ function chart(v: View, r: Rect, s: DependState, phase: number): void {
       const py = ax.y(Math.max(floor, y));
       polyline(v, [[ax.x(x), ax.area.y], [ax.x(x), ax.area.y + ax.area.h]], withAlpha(v.th.text, 0.3), 1, [3, 3]);
       if (y >= floor) dot(v, ax.x(x), py, 5, mainColor(v));
-      // unten beschriftet (dort läuft keine Kurve), Proton eine Zeile höher
-      text(v, particleName(v, id), ax.x(x) + (id === 'p' ? -4 : 4), ax.area.y + ax.area.h - (id === 'p' ? 24 : 8), { size: 12, color: v.th.muted, align: id === 'p' ? 'right' : 'left', halo: true });
+      // Elektron unten (oben beginnt die Kurve), die schweren Teilchen oben über der Kurve, versetzt
+      text(v, particleName(v, id), ax.x(x) + (id === 'p' ? -4 : 4), id === 'e' ? ax.area.y + ax.area.h - 8 : ax.area.y + (id === 'p' ? 28 : 12), { size: 12, color: v.th.muted, align: id === 'p' ? 'right' : 'left', halo: true });
     }
   const x = currentX(s);
   const y = lgAt(s, x);

@@ -261,6 +261,11 @@ describe('Texte und Tabellen', () => {
     expect(compareMessage(de, { ...state, hidden: false }).text).toContain('1,16');
   });
 
+  it('Grenzfall E = V: klassisch weder durch noch zurück', () => {
+    const rows = compareRows(de, { E: 5, V: 5, d: 0.4, nr: 1, hidden: false });
+    expect([rows[0]![1], rows[1]![1]]).toEqual(['nie', 'nie']);
+  });
+
   it('Durchlass-Tabelle und Kurve passen zusammen', () => {
     const s = { x: 'd' as const, E: 3, V: 5, d: 0.4, particle: 'e' as const, approx: true, hidden: false };
     expect(10 ** lgAt(s, 0.4)).toBeCloseTo(transmission(3, 5, 0.4), 8);

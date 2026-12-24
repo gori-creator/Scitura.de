@@ -35,7 +35,7 @@ export function compareRows(t: Pick<Tv, 'lang' | 'fmt'>, s: CompareState): strin
   const q = (x: string): string => (s.hidden ? '?' : x);
   return [
     [say(t, 'kommt durch', 'gets through'), q(above ? say(t, 'immer', 'always') : say(t, 'nie', 'never')), q(percentText(t, ln))],
-    [say(t, 'kehrt um', 'turns back'), q(above ? say(t, 'nie', 'never') : say(t, 'immer', 'always')), q(percentText(t, ln, 'R'))],
+    [say(t, 'kehrt um', 'turns back'), q(s.E < s.V ? say(t, 'immer', 'always') : say(t, 'nie', 'never')), q(percentText(t, ln, 'R'))],
     [say(t, 'Energie danach', 'energy afterwards'), q(`${t.fmt.fixed(s.E, 1)} eV`), q(`${t.fmt.fixed(s.E, 1)} eV`)],
   ];
 }
@@ -79,6 +79,12 @@ export function ballPosition(E: number, V: number, phase: number): number {
       turn = i - 1;
       break;
     }
+    // Grenzfall E = V: der Ball kommt gerade bis auf die Kuppe und bleibt dort
+    if (E === V && x >= 0.55) {
+      times.push(times[i - 1]! + 1 / n / Math.sqrt(0.08 * E));
+      turn = i;
+      break;
+    }
     times.push(times[i - 1]! + 1 / n / Math.sqrt(Math.max(kin, 0.08 * E)));
   }
   const total = times[turn] ?? times[times.length - 1]!;
@@ -115,12 +121,15 @@ function ballScene(v: View, r: Rect, s: CompareState, phase: number): void {
   const yE = base - s.E * scale;
   polyline(v, [[X(0), yE], [X(1), yE]], badColor(v), 1.4, [6, 4]);
   text(v, 'E', X(0) + 2, yE - 6, { size: 13, weight: 700, color: badColor(v), halo: true });
-  text(v, 'V', X(0.55), Math.min(hill(0.55) - 8, base - 6), { size: 13, weight: 700, align: 'center', halo: true });
+  // V über der Kuppe; läuft dort die E-Linie, rückt die Beschriftung in den Hügel
+  const over = Math.min(hill(0.55) - 8, base - 6);
+  text(v, 'V', X(0.55), Math.abs(over - 4 - yE) < 11 ? hill(0.55) + 18 : over, { size: 13, weight: 700, align: 'center', halo: true });
   const u = ballPosition(s.E, s.V, phase);
   const by = hill(u) - 9;
   dot(v, X(u), by, 9, warnColor(v));
   dot(v, X(u) - 3, by - 3, 3, withAlpha(v.th.bg, 0.8));
   if (s.E < s.V) text(v, say(v, 'kehrt um', 'turns back'), X(0.98), base - 6, { size: 12, color: v.th.muted, align: 'right' });
+  else if (s.E === s.V) text(v, say(v, 'bleibt oben', 'stops on top'), X(0.98), base - 26, { size: 12, color: v.th.muted, align: 'right' });
   else text(v, say(v, 'rollt weiter', 'rolls on'), X(0.98), base - 26, { size: 12, color: v.th.muted, align: 'right' });
 }
 
