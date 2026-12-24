@@ -56,7 +56,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | offen |  |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | offen |  |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
-| `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | offen |  |
+| `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | läuft (Sitzung A) | `ausbau/verteilungen` |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | offen |  |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
 | `sensoren` | Sensoren | Physik | 7–10 | offen |  |
