@@ -66,6 +66,155 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`
 |---|---|---|---|
 | 14 | `laser` | a laser resonator on a school optics bench, two mirrors facing each other with a glass tube between them and a thin red beam leaving to the side, seen from the side | offen |
 
+## Runde 148 · Physik: Bilder für `standardmodell` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.
+
+Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `beschleunigertunnel.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 2 | `teilchendetektor.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 3 | `blasenkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 4 | `nebelkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 5 | `photomultiplier.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 6 | `neutrinotank.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 7 | `siliziumdetektor.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 8 | `kalorimeterkristall.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 9 | `pet-scanner.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 10 | `dipolmagnet.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 11 | `driftkammer.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 12 | `protonentherapie.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Tunnel mit Röhre |
+| 2 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ringe mit Speichen |
+| 3 | Hadronen, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: runde Scheibe mit Spiralspuren |
+| 4 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Glaskasten mit Spuren |
+| 5 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Kolben mit Kontaktstiften |
+| 6 | Teilchentafel, Wechselwirkungen, Erhaltungssätze, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Behälter mit goldenen Punkten |
+| 7 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Platte mit Streifen |
+| 8 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: klarer schräger Stab |
+| 9 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ring mit Liege |
+| 10 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: blaues Rohr auf Stützen |
+| 11 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Scheibe mit gespannten Drähten |
+| 12 | Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: große Ringanlage mit Liege |
+
+### Prompts
+
+1. `beschleunigertunnel.webp`
+   > A long curved particle accelerator tunnel segment with the beam pipe and blue superconducting magnet casings, concrete walls, cut out as a freestanding section
+
+2. `teilchendetektor.webp`
+   > The open end of a large barrel-shaped particle detector seen at a slight angle, concentric layers, many cables, clean metal
+
+3. `blasenkammer.webp`
+   > A historical bubble chamber apparatus, a thick round glass window in a heavy steel frame with faint thin particle tracks visible inside
+
+4. `nebelkammer.webp`
+   > A school diffusion cloud chamber, a flat black-bottomed box with a glass lid and short white condensation trails inside
+
+5. `photomultiplier.webp`
+   > A photomultiplier tube, a glass cylinder with a gold-tinted round entrance window and metal pins at the base
+
+6. `neutrinotank.webp`
+   > A cutaway model of a large cylindrical water neutrino detector tank whose inner walls are covered with rows of round golden light sensors
+
+7. `siliziumdetektor.webp`
+   > A silicon strip detector module from particle physics, thin rectangular dark silicon sensor with fine parallel strips on a carrier board
+
+8. `kalorimeterkristall.webp`
+   > A single clear lead tungstate calorimeter crystal, a long slightly tapered glass-like bar
+
+9. `pet-scanner.webp`
+   > A PET scanner, a white ring-shaped medical device with an empty patient table, no people, no logos
+
+10. `dipolmagnet.webp`
+   > A short section of a blue accelerator dipole magnet with the two beam pipes visible at its cut end
+
+11. `driftkammer.webp`
+   > A wire drift chamber, a metal cylinder end plate with hundreds of very thin stretched wires, seen at a slight angle
+
+12. `protonentherapie.webp`
+   > A proton therapy gantry, a large white rotating arm with a nozzle above an empty patient couch, no people, no logos
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | Simulation | Motiv | Stand |
+|---|---|---|---|
+| 13 | `standardmodell` | a neat schematic collision inside a particle detector: two beams meeting at the centre, thin curved tracks spreading through concentric ring layers, light blue textbook style, no text | offen |
+
+## Runde 147 · Mathematik: Bilder für `uneigentliche-integrale` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r147-<lauf>`.
+
+Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Simulation; die Fotos zeigen Alltagsdinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bahngleise.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 2 | `buecherstapel.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 3 | `schnecke.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 4 | `sendemast.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 5 | `wippe.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 6 | `kirchenglocke.webp` | 512 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 7 | `waldhorn.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 8 | `farbpinsel.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 9 | `telefon.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+| 10 | `mars.webp` | 512 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 11 | `traegerrakete.webp` | 384 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 12 | `blutroehrchen.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Offene Grenze (1/x², Gleise ohne Ende); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleise ohne sichtbares Ende) |
+| 2 | Offene Grenze (1/x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Überhang aus Büchern) |
+| 3 | Offene Grenze (1/x, 1/√x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Langsam, aber ohne Halt) |
+| 4 | Polstelle im Inneren; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Hoch und schlank) |
+| 5 | Beide Seiten (ungerade Funktionen); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleichgewicht ist kein Beweis) |
+| 6 | Beide Seiten (Glockenkurven); Offene Grenze; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Glockenförmige Kurven) |
+| 7 | Gabriels Horn; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Waldhorn mit weitem Trichter) |
+| 8 | Gabriels Horn (mit Farbe); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Farbe zum Streichen) |
+| 9 | Üben (Wartezeit) | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Warten auf den Anruf) |
+| 10 | Anwendungen (Fluchtenergie Mars); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Mars) |
+| 11 | Anwendungen (Fluchtenergie Mond); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Rakete beim Start) |
+| 12 | Anwendungen (Wirkstoff, T½ = 4 h); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Blutproben messen die Konzentration) |
+
+### Prompts
+
+1. > Perspective view along two straight empty railway rails with wooden sleepers vanishing towards a distant point, seen from just above the rails, no train, no scenery around the track bed
+2. > A stack of five plain hardcover books on top of each other, each one shifted a little further to the right than the one below so that the top book overhangs far beyond the bottom one, seen exactly from the side, no titles, no printing
+3. > A garden snail with a spiral shell crawling to the right, seen exactly from the side, both eye stalks visible
+4. > A tall slender red and white lattice transmission mast seen from the side, whole mast visible from the base to the tip, no cables to the ground, no dishes with printing
+5. > A simple playground seesaw with a wooden beam and red metal pivot, perfectly level, with two empty seats and handles, seen exactly from the side
+6. > A single large bronze church bell hanging from a short wooden yoke, seen exactly from the front, smooth surface without inscription or ornament lettering
+7. > A brass French horn with its coiled tubing and wide flared bell, seen from the front at a slight angle, no engraving
+8. > A flat house painting brush with a plain wooden handle, metal ferrule and pale bristles with a little red paint on the tips, standing upright, bristles down
+9. > A plain classic desk telephone with a handset resting on the cradle and a coiled cord, dark blue plastic, seen slightly from above, keypad buttons without any digits or letters
+10. > The planet Mars as a full sphere with its reddish surface, dark regions and a small white polar cap, evenly lit from the front, no stars
+11. > A generic white space launch rocket with two side boosters standing upright in flight with a short orange exhaust flame below, seen exactly from the side, no flags, no lettering
+12. > Three sealed laboratory blood sample tubes with red and purple caps standing side by side in a small plain rack, no labels, no barcodes
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentliche-integrale.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `uneigentliche-integrale` | a coordinate grid with a smooth curve falling steeply and then flattening towards the horizontal axis without ever touching it, the area under the curve softly shaded in blue and fading out towards the right edge, a dashed vertical line where the shading starts | offen |
+
 ## Runde 145 · Physik: Bilder für `minkowski` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.
