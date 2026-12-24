@@ -9,7 +9,7 @@
  *
  * Koordinaten in Längen einer C–C-Bindung, y nach oben, z zum Betrachter.
  */
-import { withAlpha } from '../../draw';
+import { drawCard, roundRect, withAlpha } from '../../draw';
 import type { PointerTarget, Surface, SurfacePointer } from '../../surface';
 import { drawSphere, drawSphereLabel, type ChemTheme } from './atoms';
 import { atomColor, mixColor, type AtomColors } from './colors';
@@ -168,15 +168,14 @@ export function rotateView(p: Vec3D, yaw: number, pitch: number): Vec3D {
   return [x, p[1] * Math.cos(pitch) - z * Math.sin(pitch), p[1] * Math.sin(pitch) + z * Math.cos(pitch)];
 }
 
-/** Größte Bindungslänge (px), mit der das Modell in w × h passt – gleich groß in jeder Drehung um die senkrechte Achse */
-export function fitMolecule3D(m: Molecule3D, style: Model3DStyle, w: number, h: number, pitch = 0, max = 90): number {
+/** Größte Bindungslänge (px), mit der das Modell in dieser Drehung in w × h passt (die Breite reicht für jede Drehung) */
+export function fitMolecule3D(m: Molecule3D, style: Model3DStyle, w: number, h: number, yaw = 0, pitch = 0, max = 90): number {
   let rx = 0.3;
   let ry = 0.3;
   for (const a of m.atoms) {
     const r = radiusOf(a.el, style);
-    const out = Math.hypot(a.pos[0], a.pos[2]);
-    rx = Math.max(rx, out + r);
-    ry = Math.max(ry, Math.abs(a.pos[1]) * Math.cos(pitch) + out * Math.abs(Math.sin(pitch)) * 0.5 + r);
+    rx = Math.max(rx, Math.hypot(a.pos[0], a.pos[2]) + r);
+    ry = Math.max(ry, Math.abs(rotateView(a.pos, yaw, pitch)[1]) + r);
   }
   return Math.min(max, w / (2 * rx * 1.06), h / (2 * ry * 1.06));
 }
@@ -194,7 +193,8 @@ export interface Molecule3DOptions {
   /** Elementsymbole auf den Kugeln (nur wo sie lesbar groß sind) */
   labels?: boolean;
   /** Gruppen mit leuchtendem Hof, z. B. die OH-Gruppe */
-  glow?: { atoms: readonly number[]; color: string }[];
+  /** Weicher Hof hinter Atomen; strength 0–1 (Standard 1) */
+  glow?: { atoms: readonly number[]; color: string; strength?: number }[];
   /** Weicher Schatten auf dem Boden */
   floor?: boolean;
 }
@@ -240,7 +240,7 @@ export function drawMolecule3D(g: CanvasRenderingContext2D, m: Molecule3D, o: Mo
       if (!s) continue;
       const R = s.r + o.bond * 0.34;
       const halo = g.createRadialGradient(s.x, s.y, s.r * 0.6, s.x, s.y, R);
-      halo.addColorStop(0, withAlpha(group.color, o.theme.dark ? 0.6 : 0.45));
+      halo.addColorStop(0, withAlpha(group.color, (o.theme.dark ? 0.6 : 0.45) * (group.strength ?? 1)));
       halo.addColorStop(1, withAlpha(group.color, 0));
       g.fillStyle = halo;
       g.beginPath();
@@ -294,6 +294,31 @@ function stick(g: CanvasRenderingContext2D, A: ScreenAtom, B: ScreenAtom, order:
     g.lineTo(B.x + nx * off, B.y + ny * off);
     g.stroke();
   }
+}
+
+/** Bühne für ein großes Modell: Karte mit weichem Licht in der Mitte und angedeutetem Boden */
+export function drawModelStage(g: CanvasRenderingContext2D, r: { x: number; y: number; w: number; h: number }, t: ChemTheme, accent: string): void {
+  drawCard(g, r, t, accent);
+  g.save();
+  roundRect(g, r.x + 1, r.y + 1, r.w - 2, r.h - 2, 12);
+  g.clip();
+  const sky = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+  sky.addColorStop(0, withAlpha(accent, t.dark ? 0.1 : 0.05));
+  sky.addColorStop(0.72, withAlpha(accent, t.dark ? 0.2 : 0.13));
+  sky.addColorStop(1, withAlpha(accent, t.dark ? 0.08 : 0.04));
+  g.fillStyle = sky;
+  g.fillRect(r.x, r.y, r.w, r.h);
+  const cx = r.x + r.w / 2;
+  const cy = r.y + r.h * 0.42;
+  const R = Math.max(r.w * 0.5, r.h * 0.7);
+  g.translate(cx, cy);
+  g.scale(1, Math.min(1, (r.h * 0.75) / R));
+  const light = g.createRadialGradient(0, 0, 0, 0, 0, R);
+  light.addColorStop(0, t.dark ? 'rgba(130,160,220,0.2)' : 'rgba(255,255,255,0.95)');
+  light.addColorStop(1, t.dark ? 'rgba(130,160,220,0)' : 'rgba(255,255,255,0)');
+  g.fillStyle = light;
+  g.fillRect(-r.w, -r.h * 3, r.w * 2, r.h * 6);
+  g.restore();
 }
 
 /* ------------------------------------------------------------------ */
@@ -352,5 +377,69 @@ export class TurnArea implements PointerTarget {
 
   wheel(): boolean {
     return false;
+  }
+}
+
+export interface ModelViewOptions {
+  /** Schlüssel des Moleküls: Das Modell wird nur gebaut, wenn er neu ist */
+  key: string;
+  build: () => Molecule;
+  style: Model3DStyle;
+  box: { x: number; y: number; w: number; h: number };
+  colors: AtomColors;
+  theme: ChemTheme;
+  /** Größte Bindungslänge in px (Standard 84) */
+  max?: number;
+  /** Atome mit leuchtendem Hof, aus dem Modell bestimmt */
+  glow?: (m: Molecule3D) => { atoms: readonly number[]; color: string; strength?: number }[];
+  labels?: boolean;
+}
+
+/** Drehbares Modell als Blickfang: merkt sich gebaute Modelle und die Drehung. */
+export class ModelView extends TurnArea {
+  private readonly models = new Map<string, Molecule3D>();
+
+  model(key: string, build: () => Molecule): Molecule3D {
+    let m = this.models.get(key);
+    if (!m) this.models.set(key, (m = moleculeTo3D(build())));
+    return m;
+  }
+
+  /** Größte passende Bindungslänge, z. B. für einen gemeinsamen Maßstab mehrerer Modelle */
+  fit(o: Pick<ModelViewOptions, 'key' | 'build' | 'style' | 'box' | 'max'>): number {
+    return fitMolecule3D(this.model(o.key, o.build), o.style, o.box.w, o.box.h - 14, this.yaw, this.pitch, o.max ?? 84);
+  }
+
+  /** Zeichnet das Modell mittig in den Bereich; der Bereich reagiert auf Ziehen, wenn `area` noch leer ist. */
+  draw(g: CanvasRenderingContext2D, o: ModelViewOptions): { atoms: ScreenAtom[]; model: Molecule3D; bond: number } {
+    const model = this.model(o.key, o.build);
+    const bond = this.fit(o);
+    this.area ??= o.box;
+    const atoms = drawMolecule3D(g, model, {
+      cx: o.box.x + o.box.w / 2,
+      cy: o.box.y + o.box.h / 2 - 5,
+      bond,
+      yaw: this.yaw,
+      pitch: this.pitch,
+      style: o.style,
+      colors: o.colors,
+      theme: o.theme,
+      floor: true,
+      labels: o.labels,
+      glow: o.glow?.(model),
+    });
+    return { atoms, model, bond };
+  }
+
+  /** Kleiner Hinweis „Ziehen zum Drehen“, bis jemand gedreht hat */
+  hint(g: CanvasRenderingContext2D, lang: string, x: number, y: number, align: CanvasTextAlign, t: ChemTheme): void {
+    if (this.used) return;
+    g.save();
+    g.font = `550 12px ${t.font}`;
+    g.fillStyle = t.muted;
+    g.textAlign = align;
+    g.textBaseline = 'alphabetic';
+    g.fillText(lang === 'en' ? 'Drag to rotate' : 'Ziehen zum Drehen', x, y);
+    g.restore();
   }
 }
