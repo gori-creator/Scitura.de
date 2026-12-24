@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, measureSubText, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import { arrow, drawBurner, drawCobaltGlass, drawFlame, drawPhoton, drawRainbow, drawRod, drawSpectroscope, drawSpectrum, lightColor, rgb, spectrumX } from './draw';
 import {
@@ -199,6 +199,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(780, 500);
     const p = ctx.params;
     const lang = () => ctx.lang;
@@ -1002,85 +1003,29 @@ export default defineSimulation({
     let score = { right: 0, all: 0 };
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const maxW = Math.min(W - 2 * pad, 760);
-      let y = pad;
       hits = [];
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'basic') : tx('Erhöhtes Niveau', 'advanced')}${task.predict ? tx(' · Vorhersage', ' · prediction') : ''}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 18;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = String(p.qa ?? '').trim();
-      y =
-        wrapText(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'),
-          pad,
-          y,
-          maxW,
-          (narrow ? 13 : 15) * 1.35,
-        ) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[1]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[1]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          y = wrapText(task.solution[lang()].replace(/_\{([^}]*)\}/g, '$1'), pad, y, maxW, (narrow ? 13 : 14) * 1.4) + 8;
-        }
-      }
-      // kleiner Regenbogen als Orientierung
-      if (y < H - 70) {
-        const rb: Rect = { x: pad, y: H - 58, w: Math.min(maxW, 360), h: 12 };
-        drawRainbow(g, rb, t);
-        g.font = `500 10px ${t.font}`;
-        g.fillStyle = t.muted;
-        g.textBaseline = 'top';
-        g.textAlign = 'left';
-        g.fillText('400 nm', rb.x, rb.y + 15);
-        g.textAlign = 'right';
-        g.fillText('780 nm', rb.x + rb.w, rb.y + 15);
-        g.textAlign = 'left';
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 14, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[1]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      const g = surface.g;
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        note: task.predict ? tx('Vorhersage', 'prediction') : undefined,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        answer: String(p.qa ?? ''),
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+        // Regenbogen als Orientierung für die Wellenlängen
+        figure: (r) => {
+          const h = Math.min(r.h - 22, 90);
+          const y = r.y + (r.h - h - 20) / 2;
+          drawRainbow(g, { x: r.x, y, w: r.w, h }, th());
+          label('400 nm', r.x, y + h + 14, { size: 12, color: th().muted });
+          label('780 nm', r.x + r.w, y + h + 14, { size: 12, color: th().muted, align: 'right' });
+        },
+      });
     }
 
     function runCheck(): void {
@@ -1255,13 +1200,14 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'flamme') drawFlameMode(W, H);
         else if (m === 'wasserstoff') drawHydrogen(W, H);
         else if (m === 'stufen') drawLevels(W, H);
         else if (m === 'analyse') drawAnalysis(W, H);
         else drawQuiz(W, H);
-        keyTargets();
+        if (m !== 'ueben') keyTargets();
       },
       destroy: () => surface.destroy(),
     };

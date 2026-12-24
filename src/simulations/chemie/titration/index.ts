@@ -1,5 +1,5 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
-import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
   drawBeaker,
@@ -117,7 +117,7 @@ function layoutFor(mode: Mode, w: number, h: number, quizPlot: boolean): Layout 
   if (mode === 'ueben') {
     if (!quizPlot) return { scene: null, chart: none, dist: null, card: null };
     if (wide) return { scene: null, chart: { x: Math.round(w * 0.58), y: Math.round(h * 0.3), w: Math.round(w * 0.42), h: Math.round(h * 0.62) }, dist: null, card: null };
-    return { scene: null, chart: { x: 0, y: Math.round(h * 0.6), w, h: Math.round(h * 0.34) }, dist: null, card: null };
+    return { scene: null, chart: { x: 0, y: Math.round(h * 0.68), w, h: Math.round(h * 0.3) }, dist: null, card: null };
   }
   // Kurve, Vergleich: Diagramm über die ganze Fläche, Karte mit Formeln (Kurve, breit)
   if (mode === 'kurve' && wide) {
@@ -382,15 +382,8 @@ export default defineSimulation({
       calcVinegar: '{c} mol/L in der Verdünnung → {p} g Essigsäure in 100 mL Essig',
       volText: '{v} mL {f}',
       distTitle: 'Anteile der Teilchensorten',
-      qTitle: 'Aufgabe {n} · {lvl}',
-      qLvl1: 'Grundniveau',
-      qLvl2: 'erhöhtes Niveau',
-      qYour: 'Deine Antwort: {a}',
-      qHow: 'Gib deine Antwort unten ein und drücke „Prüfen“.',
       qBad: 'Bitte eine Zahl eingeben.',
       qOk: 'Richtig!',
-      qNo: 'Noch nicht – versuche es noch einmal.',
-      qSol: 'Lösung',
       qCurve: 'So sieht die Titration aus',
     },
     en: {
@@ -473,21 +466,15 @@ export default defineSimulation({
       calcVinegar: '{c} mol/L in the dilution → {p} g acetic acid in 100 mL vinegar',
       volText: '{v} mL {f}',
       distTitle: 'Fractions of the species',
-      qTitle: 'Task {n} · {lvl}',
-      qLvl1: 'basic level',
-      qLvl2: 'advanced level',
-      qYour: 'Your answer: {a}',
-      qHow: 'Enter your answer below and press “Check”.',
       qBad: 'Please enter a number.',
       qOk: 'Correct!',
-      qNo: 'Not yet – try again.',
-      qSol: 'Solution',
       qCurve: 'This is what the titration looks like',
     },
   },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvasLab'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(700, 420);
     const p = ctx.params;
     const fmt = ctx.fmt;
@@ -1499,55 +1486,22 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const th = ctx.theme;
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 36;
-      const wide = isWide(W, surface.height);
-      const maxW = (wide && showQuizPlot() ? W * 0.56 : W) - 2 * pad;
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${th.font}`;
-      g.fillStyle = th.series[0]!;
-      g.fillText(tr('qTitle', { n: p.qn, lvl: ctx.t(task.level === 1 ? 'qLvl1' : 'qLvl2') }), pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 19;
-      g.font = `600 ${fs}px ${th.font}`;
-      g.fillStyle = th.text;
-      y = wrapText(task.text[ctx.lang], pad, y, maxW, fs * 1.35) + 8;
-      g.font = `500 ${narrow ? 13 : 15}px ${th.font}`;
-      g.fillStyle = th.muted;
-      const ans = p.qa.trim();
-      g.fillText(ans ? tr('qYour', { a: `${ans}${task.unit ? ` ${task.unit}` : ''}` }) : ctx.t('qHow'), pad, y);
-      y += 26;
-      if (badInput) {
-        g.fillStyle = th.series[3]!;
-        g.fillText(ctx.t('qBad'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 24}px ${th.font}`;
-        g.fillStyle = verdict ? th.series[2]! : th.series[3]!;
-        y = wrapText(ctx.t(verdict ? 'qOk' : 'qNo'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${th.font}`;
-          g.fillStyle = th.text;
-          g.fillText(`${ctx.t('qSol')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 15}px ${th.font}`;
-          wrapText(task.solution[ctx.lang], pad, y, maxW, (narrow ? 13 : 15) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = (wide && showQuizPlot() ? W * 0.28 : W / 2) - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 22, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? th.series[2]! : th.series[3]!) : withAlpha(th.muted, 0.25);
-        g.fill();
-      }
-      if (showQuizPlot()) drawQuizCurve();
+      const side = showQuizPlot();
+      const wide = isWide(W, H);
+      const room = sheet.draw(wide && side ? W * 0.54 : W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[ctx.lang],
+        unit: task.unit,
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[ctx.lang],
+        score,
+      }, side && !wide ? lay(W, H).chart.y - 14 : undefined);
+      if (!room) return;
+      if (side) drawQuizCurve();
     }
 
     function drawQuizCurve(): void {
@@ -1669,6 +1623,7 @@ export default defineSimulation({
         surface.begin();
         const mode = p.mode as Mode;
         if (mode === 'ueben') return drawQuiz(W, H);
+        sheet.leave();
         if (mode === 'labor') {
           drawScene(lo.scene!, p.lens);
           drawLabChart();
