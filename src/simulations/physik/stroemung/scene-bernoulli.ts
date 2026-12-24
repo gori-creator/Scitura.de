@@ -1,6 +1,6 @@
 /** Ansicht „Bernoulli“: Steigrohre, Energiehöhen und Venturi-Messung. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { chips, fixed, layout, line, pressColor, q, text, title, values, warnColor, waterColor, type Message, type Row, type Tv, type View } from './common';
+import { chips, fixed, layout, line, paragraph, pressColor, q, text, title, values, warnColor, waterColor, type Message, type Row, type Tv, type View } from './common';
 import { dotAt, drawPipe, hash, pipeHalf, pipeX, positionAt, travelTable, type PipeGeo } from './draw';
 import { segment } from './graph';
 import { P_ATM, venturi, venturiSpeed, G, type Venturi } from './model';
@@ -54,14 +54,15 @@ export function bernoulliRows(t: Tv, s: BernoulliState): Row[] {
     { label: t.tr('rowH1'), value: cm(a) },
     { label: t.tr('rowH2'), value: b < 0 ? (h ? '?' : t.tr('noColumn')) : cm(b), strong: true },
     { label: t.tr('rowH3'), value: cm(c) },
-    { label: t.tr('rowDh'), value: cm(dh) },
+    // Ohne Säule in der Engstelle lässt sich kein Höhenunterschied ablesen
+    { label: t.tr('rowDh'), value: b < 0 && !h ? '–' : cm(dh) },
     { label: t.tr('rowV2'), value: q(t, w.v2, 'm/s', h) },
   ];
   if (w.cavitation) rows.push({ label: t.tr('rowP2abs'), value: h ? '?' : t.tr('cavitation'), strong: true });
   else rows.push({ label: t.tr('rowP2'), value: q(t, w.p[1] / 1000, 'kPa', h), strong: true });
   if (w.h[1] < 0 && !w.cavitation) rows.push({ label: t.tr('rowP2abs'), value: q(t, (P_ATM + w.p[1]) / 1000, 'kPa', h) });
   const measured = venturiSpeed((w.h[0] - w.h[1]), s.ratio);
-  if (s.ratio < 0.999) rows.push({ label: t.tr('rowVenturi'), value: q(t, measured, 'm/s', h) });
+  if (s.ratio < 0.999 && b >= 0) rows.push({ label: t.tr('rowVenturi'), value: q(t, measured, 'm/s', h) });
   return rows;
 }
 
@@ -110,7 +111,7 @@ function tubes(v: View, r: Rect, s: BernoulliState): void {
     const guess = s.h1 / 100 + (w.v2 * w.v2 - s.v1 * s.v1) / (2 * G);
     const y = geo.cy - pipeHalf(geo, 0.5) - Math.min(guess * scale, geo.cy - geo.R - top);
     segment(v, x - tw, y, x + tw, y, pressColor(v), 2.5, [4, 3]);
-    text(v, v.tr('guessShort'), x - tw - 4, y + 4, { size: 12, weight: 700, color: pressColor(v), align: 'right' });
+    text(v, v.tr('guessShort'), x + tw, y - 5, { size: 12, weight: 700, color: pressColor(v) });
   }
   // Bezugslinie auf Höhe des ersten Wasserstands
   if (!s.hidden) {
@@ -135,6 +136,11 @@ function energy(v: View, r: Rect, s: BernoulliState): void {
   const th = v.th;
   const w = bernoulliValues(s);
   line(v, v.tr('energyHead'), r.x, r.y + 12, r.w, { size: 12.5, weight: 700, color: th.muted });
+  // Unter dem Dampfdruck gilt die Gleichung nicht mehr: keine Säulen zeigen
+  if (w.cavitation && !s.hidden) {
+    paragraph(v, v.tr('noBars'), r.x + 8, r.y + 44, r.w - 16, { size: 13, color: warnColor(v) });
+    return;
+  }
   const heights = heightsCm(s);
   const heads = w.head.map((x) => Math.round(x * 1000) / 10);
   const totals = heights.map((h, i) => Math.round((h + heads[i]!) * 10) / 10);
@@ -181,10 +187,13 @@ function energy(v: View, r: Rect, s: BernoulliState): void {
 
 export function drawBernoulli(v: View, r: Rect, s: BernoulliState): void {
   title(v, v.tr('berTitle'), r.w);
-  const h = chips(v, r.x + 8, 30, r.w - 16, [
-    { id: 'bs-hoehen', label: v.tr('bs_hoehen'), active: s.show === 'hoehen' },
-    { id: 'bs-energie', label: v.tr('bs_energie'), active: s.show === 'energie' },
-  ]);
+  // Umschalten nur am Handy – am Bildschirm sind beide Darstellungen zu sehen
+  const h = v.compact
+    ? chips(v, r.x + 8, 30, r.w - 16, [
+        { id: 'bs-hoehen', label: v.tr('bs_hoehen'), active: s.show === 'hoehen' },
+        { id: 'bs-energie', label: v.tr('bs_energie'), active: s.show === 'energie' },
+      ])
+    : 0;
   const l = layout(v, r, h + 4, { a: 0.3, b: 0.22, t: 0.22, wide: 0.6, body: 0.68 });
   if (v.compact) {
     // Am Handy: eine große Darstellung je Knopf, das spart Höhe

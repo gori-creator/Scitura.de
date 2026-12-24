@@ -256,7 +256,7 @@ describe('Angezeigte Werte', () => {
             const [a, b] = heightsCm(s);
             const rows = bernoulliRows(tv, s);
             const dh = rows.find((r) => r.label === tv.tr('rowDh'))!.value;
-            expect(dh).toBe(`${fixed(tv, Math.round((a - b) * 10) / 10, 1)}\u00A0cm`);
+            expect(dh).toBe(b < 0 ? '–' : `${fixed(tv, Math.round((a - b) * 10) / 10, 1)}\u00A0cm`);
           }
   });
   it('nennt bei Unterdruck keine negative Säule', () => {

@@ -128,8 +128,9 @@ function profileGraph(v: View, r: Rect, s: ReynoldsState): void {
       g.setLineDash(k ? [5, 4] : []);
       g.beginPath();
       for (let i = 0; i <= 60; i++) {
-        const o = i / 30 - 1;
-        const x = x0 + s.v * profile(o * 0.995, kind) * unit;
+        // an den Wänden dichter abtasten, dort fällt das Profil steil auf null
+        const o = Math.sin((i / 30 - 1) * (Math.PI / 2));
+        const x = x0 + s.v * profile(o, kind) * unit;
         if (i) g.lineTo(x, cy + o * R);
         else g.moveTo(x, cy + o * R);
       }
@@ -152,9 +153,9 @@ function scale(v: View, r: Rect, s: ReynoldsState): void {
   const th = v.th;
   const g = v.g;
   const w = reynoldsValues(s);
-  const lo = 10;
+  const lo = 1;
   const hi = 1e6;
-  const X = (re: number) => r.x + 8 + ((r.w - 16) * (Math.log10(Math.max(lo, Math.min(hi, re))) - 1)) / 5;
+  const X = (re: number) => r.x + 8 + ((r.w - 16) * Math.log10(Math.max(lo, Math.min(hi, re)))) / 6;
   const y = r.y + r.h - 22;
   g.save();
   for (const [a, b, col] of [[lo, RE_LAMINAR, okColor(v)], [RE_LAMINAR, RE_TURBULENT, warnColor(v)], [RE_TURBULENT, hi, pressColor(v)]] as const) {
@@ -162,7 +163,7 @@ function scale(v: View, r: Rect, s: ReynoldsState): void {
     g.fillRect(X(a), y - 8, X(b) - X(a), 12);
   }
   g.restore();
-  for (const t of [100, 1000, 10000, 100000]) {
+  for (const t of [10, 1000, 100000]) {
     segment(v, X(t), y - 8, X(t), y + 6, th.muted, 1);
     text(v, v.fmt.num(t), X(t), y + 20, { size: 12, color: th.muted, align: 'center' });
   }

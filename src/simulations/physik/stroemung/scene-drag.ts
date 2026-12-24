@@ -235,7 +235,8 @@ function graph(v: View, r: Rect, s: DragState): void {
   const yMin = Math.min(0, f(0), fa(0));
   const a = axes(v, r, { xMin: 0, xMax, yMin: yMin < 0 ? -niceCeil(-yMin) : 0, yMax, xTicks: ticks(xMax), yTicks: yMin < 0 ? [-niceCeil(-yMin), 0, yMax] : ticks(yMax), xLabel: v.tr('axisKmh'), yLabel: v.tr(power ? 'axisPower' : 'axisForce'), format: (x) => v.fmt.num(x) });
   if (s.hidden) return;
-  curve(v, a, f, 0, xMax, forceColor(v));
+  // knapp über 0 beginnen: im Stand gibt es keinen Rollwiderstand (Sprung bei v = 0)
+  curve(v, a, f, xMax / 500, xMax, forceColor(v));
   curve(v, a, fa, 0, xMax, waterColor(v), 2, [5, 4]);
   dot(v, a.X(s.kmh), a.Y(f(s.kmh)), forceColor(v));
   if (s.double) dot(v, a.X(2 * s.kmh), a.Y(f(2 * s.kmh)), pressColor(v), 5);

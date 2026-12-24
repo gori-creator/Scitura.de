@@ -188,6 +188,12 @@ function wingShape(v: View, f: Frame, s: WingState): void {
   g.restore();
 }
 
+/** Vorderkante des Profils (Punkt mit kleinstem x). */
+function outlineEnds(s: WingState): { lead: C } {
+  const pts = outline(s.symmetric ? SYMMETRIC : CAMBERED);
+  return { lead: pts.reduce((a, b) => (b[0] < a[0] ? b : a)) };
+}
+
 /** Stromlinien, Teilchen in gleichzeitig gestarteten Reihen und abgelöste Wirbel. */
 function flowPicture(v: View, r: Rect, s: WingState): void {
   const g = v.g;
@@ -223,16 +229,26 @@ function flowPicture(v: View, r: Rect, s: WingState): void {
     }
   }
   if (stalled) {
+    // Vier Wirbel (Spiralen) über der hinteren Flügelhälfte und dahinter
+    const le = f.P(toDisplay(outlineEnds(s).lead, s.alpha * DEG));
     const te = f.P(toDisplay(joukowski([1, 0]), s.alpha * DEG));
     g.save();
     g.strokeStyle = withAlpha(warnColor(v), 0.85);
     g.lineWidth = 1.8;
-    for (let i = 0; i < 5; i++) {
-      const x = te[0] + (-0.9 + i * 0.55) * f.unit;
-      const y = te[1] - (0.55 + 0.04 * i) * f.unit;
-      const rad = (0.16 + 0.04 * i) * f.unit;
+    for (let i = 0; i < 4; i++) {
+      const u = 0.45 + i * 0.25;
+      const rad = (0.09 + 0.03 * i) * f.unit;
+      const x = le[0] + (te[0] - le[0]) * u;
+      const y = le[1] + (te[1] - le[1]) * u - 0.3 * f.unit - rad;
       g.beginPath();
-      g.arc(x, y, rad, s.time * 4 + i, s.time * 4 + i + Math.PI * 1.5);
+      for (let k = 0; k <= 40; k++) {
+        const phi = s.time * 4 + i + (k / 40) * Math.PI * 4;
+        const rr = rad * (0.2 + (0.8 * k) / 40);
+        const px = x + rr * Math.cos(phi);
+        const py = y + rr * Math.sin(phi);
+        if (k) g.lineTo(px, py);
+        else g.moveTo(px, py);
+      }
       g.stroke();
     }
     g.restore();
