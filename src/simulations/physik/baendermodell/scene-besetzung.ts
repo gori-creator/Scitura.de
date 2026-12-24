@@ -111,11 +111,11 @@ function semiPicture(v: View, r: Rect, s: BesetzungState): void {
   text(v, `E_g = ${v.fmt.fixed(gap, 2)} eV`, cx + 10, (vbTop + cbBottom) / 2 + 4, { size: 12.5, weight: 700, color: hotColor(v) });
   const ef = (vbTop + cbBottom) / 2;
   segment(v, x, ef, cx - 12, ef, hotColor(v), 1.4, [5, 4]);
-  text(v, 'E_F', x + 4, ef - 5, { size: 12.5, weight: 700, color: hotColor(v) });
+  text(v, 'E_F', x + 4, ef - 8, { size: 12.5, weight: 700, color: hotColor(v) });
 }
 
 function curveMetal(v: View, r: Rect, s: BesetzungState): void {
-  const ax = chart(v, r, { x: [-0.4, 0.4], y: [0, 1.05], xTicks: [-0.4, -0.2, 0, 0.2, 0.4], yTicks: [0, 0.5, 1], xLabel: v.tr('dEAxis'), yLabel: v.tr('fAxis'), xFormat: (t) => v.fmt.num(t, 1), yFormat: (t) => v.fmt.num(t, 1) });
+  const ax = chart(v, r, { x: [-0.4, 0.4], y: [0, 1.05], xTicks: v.compact ? [-0.4, 0, 0.4] : [-0.4, -0.2, 0, 0.2, 0.4], yTicks: [0, 0.5, 1], xLabel: v.tr('dEAxis'), yLabel: v.tr('fAxis'), xFormat: (t) => v.fmt.num(t, 1), yFormat: (t) => v.fmt.num(t, 1) });
   plotLine(v, ax, -0.4, 0.4, (x) => (x < 0 ? 1 : 0), v.th.muted, 1.4, [5, 4], 400);
   if (s.T > 0) plotLine(v, ax, -0.4, 0.4, (x) => fermi(x, s.T), mainColor(v), 2.8, [], 240);
   else plotLine(v, ax, -0.4, 0.4, (x) => (x < 0 ? 1 : x > 0 ? 0 : 0.5), mainColor(v), 2.8, [], 400);
@@ -167,10 +167,10 @@ export function drawBesetzung(v: View, r: Rect, s: BesetzungState): void {
         ];
   const rowH = 20;
   const tableH = rowH * (rows.length + 1) + 3;
-  const picW = wide ? a.w * 0.4 : a.w * 0.5;
+  const picW = wide ? a.w * 0.4 : a.w * 0.44;
   const chartW = a.w - picW - 6;
   const picH = wide ? h : h - tableH - 8;
-  const pic: Rect = { x: a.x, y, w: picW, h: picH };
+  const pic: Rect = { x: a.x, y, w: picW, h: s.mode === 'halb' && wide ? picH - 16 : picH };
   if (s.mode === 'metall') metalPicture(v, pic, s);
   else semiPicture(v, pic, s);
   const cr: Rect = { x: a.x + picW + 6, y, w: chartW, h: wide ? h - tableH - 8 : picH };

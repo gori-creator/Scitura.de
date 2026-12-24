@@ -57,7 +57,7 @@ export default defineSimulation({
   id: 'baendermodell',
   animated: true,
   animatedIf: is('bildung', 'besetzung', 'widerstand', 'licht', 'supra'),
-  layout: { aspect: 1.3, aspectNarrow: 0.62, aspectPhone: 0.52 },
+  layout: { aspect: 1.3, aspectNarrow: 0.62, aspectPhone: 0.48 },
   images: { ...IMAGES },
   params: [
     {

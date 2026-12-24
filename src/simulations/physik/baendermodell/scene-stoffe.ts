@@ -1,6 +1,6 @@
 /** Ansicht „Leiter, Halbleiter, Isolator“: Bänderschemata mit maßstäblicher Lücke und Tabelle aller Stoffe. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { arrow, box, chips, frame, hotColor, line, mainColor, sciText, segment, table, text, type Message, type Tv, type View } from './common';
+import { arrow, box, chips, frame, hotColor, line, mainColor, sciText, segment, table, text, wrap, type Message, type Tv, type View } from './common';
 import { classify, INSULATOR_GAP, K_B, MATERIAL_IDS, MATERIALS, type MaterialId } from './model';
 import { bandRect, energyArrow, scaleY, slots } from './parts';
 import { photos, type ImageKey } from './tiles';
@@ -49,12 +49,15 @@ function scheme(v: View, r: Rect, id: MaterialId, s: StoffeState): void {
   if (selected) box(v, { x: r.x, y: r.y, w: r.w, h: r.h }, { fill: withAlpha(mainColor(v), v.th.dark ? 0.14 : 0.07), stroke: mainColor(v), width: 2 });
   const x = r.x + 6;
   const w = r.w - 12;
-  const top = r.y + 36;
+  const narrow = r.w < 112;
+  const top = r.y + (narrow ? 50 : 36);
   const bottom = r.y + r.h - 6;
   const Y = scaleY(LO, HI, top, bottom);
   line(v, m.name[v.lang], r.x + r.w / 2, r.y + 14, r.w - 4, { size: 12.5, weight: 700, align: 'center' });
   const cls = classify(m.gap);
-  line(v, s.hidden ? '?' : v.tr(m.metal === 'overlap' ? 'cMetal2' : m.metal === 'half' ? 'cMetal1' : cls === 'insulator' ? 'cIsol' : 'cSemi'), r.x + r.w / 2, r.y + 29, r.w - 4, { size: 12, align: 'center', color: v.th.muted });
+  const sub = s.hidden ? '?' : v.tr(m.metal === 'overlap' ? 'cMetal2' : m.metal === 'half' ? 'cMetal1' : cls === 'insulator' ? 'cIsol' : 'cSemi');
+  const subLines = narrow ? wrap(v, sub, r.w - 2, 12) : [sub];
+  subLines.forEach((ln, k) => line(v, ln, r.x + r.w / 2, r.y + 29 + k * 13, r.w - 2, { size: 12, align: 'center', color: v.th.muted }));
   const cols = Math.max(5, Math.floor(w / 11));
   const rowsFor = (a: number, b: number) => Math.max(2, Math.floor((Y(a) - Y(b)) / 9));
   const g = v.g;
@@ -79,7 +82,7 @@ function scheme(v: View, r: Rect, id: MaterialId, s: StoffeState): void {
     slots(v, x, w, Y(-3), Y(0), cols, rowsFor(-3, 0), () => 'full');
     const top2 = Math.min(HI - 0.2, m.gap + 1.6);
     bandRect(v, x, w, Y(m.gap), Y(top2), v.th.series[4]!);
-    const cx = r.x + r.w / 2;
+    const cx = r.x + (narrow ? r.w * 0.24 : r.w / 2);
     if (Y(0) - Y(m.gap) > 14) {
       arrow(v, cx, (Y(0) + Y(m.gap)) / 2, cx, Y(m.gap) + 1, hotColor(v), 1.8);
       arrow(v, cx, (Y(0) + Y(m.gap)) / 2, cx, Y(0) - 1, hotColor(v), 1.8);
@@ -87,7 +90,8 @@ function scheme(v: View, r: Rect, id: MaterialId, s: StoffeState): void {
     if (!s.hidden) {
       const label = `${v.fmt.fixed(m.gap, 2)} eV`;
       const inside = Y(0) - Y(m.gap) > 26;
-      const ly = inside ? (Y(0) + Y(m.gap)) / 2 + 4 : Y(top2) - 6;
+      const limit = s.grenze && cls === 'insulator';
+      const ly = inside ? (limit ? Y(INSULATOR_GAP / 2) : (Y(0) + Y(m.gap)) / 2) + 4 : Y(top2) - 6;
       g.save();
       g.font = `700 12px ${v.th.font}`;
       const tw = g.measureText(label).width;
@@ -97,8 +101,8 @@ function scheme(v: View, r: Rect, id: MaterialId, s: StoffeState): void {
       text(v, label, cx + 8, ly, { size: 12, weight: 700, color: hotColor(v) });
     }
     if (s.grenze && cls === 'insulator' && m.gap > INSULATOR_GAP) {
-      segment(v, r.x + 2, Y(INSULATOR_GAP), cx - 6, Y(INSULATOR_GAP), v.th.text, 1.3, [4, 3]);
-      text(v, '4 eV', r.x + 6, Y(INSULATOR_GAP) - 4, { size: 12, color: v.th.text });
+      segment(v, cx + 6, Y(INSULATOR_GAP), r.x + r.w - 4, Y(INSULATOR_GAP), v.th.text, 1.3, [4, 3]);
+      text(v, '4 eV', r.x + r.w - 6, Y(INSULATOR_GAP) - 4, { size: 12, color: v.th.text, align: 'right' });
     }
   }
 }
@@ -110,7 +114,7 @@ export function drawStoffe(v: View, r: Rect, s: StoffeState): void {
     a.x,
     a.y,
     a.w,
-    MATERIAL_IDS.map((id) => ({ id: `st-${id}`, label: MATERIALS[id].name[v.lang], active: s.st === id })),
+    MATERIAL_IDS.map((id) => ({ id: `st-${id}`, label: v.compact && id === 'gaas' ? 'GaAs' : v.compact && id === 'sic' ? 'SiC' : MATERIALS[id].name[v.lang], aria: MATERIALS[id].name[v.lang], active: s.st === id })),
     4,
     v.compact ? 26 : 28,
   ) + 6;

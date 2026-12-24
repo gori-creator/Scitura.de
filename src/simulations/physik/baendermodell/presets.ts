@@ -18,7 +18,7 @@ export const PRESETS = [
   { id: 'gecold', label: L('Germanium bei 300 K', 'Germanium at 300 K'), values: val({ mode: 'besetzung', bm: 'halb', sm: 'ge', t: 300 }) },
   { id: 'warm', label: L('Warm: Metall rauf, Silizium runter', 'Warm: metal up, silicon down'), values: val({ mode: 'widerstand', wm: 'stoffe', t: 350, gitter: false }) },
   { id: 'lattice', label: L('Gitterbild: gleich viele Elektronen', 'Lattice picture: same number of electrons'), values: val({ mode: 'widerstand', wm: 'stoffe', t: 550, gitter: true }) },
-  { id: 'sensors', label: L('Messfühler Pt100 und NTC', 'Sensors Pt100 and NTC'), values: val({ mode: 'widerstand', wm: 'fuehler', th: 60, gitter: false }) },
+  { id: 'sensors', label: L('Messfühler Pt100 und NTC', 'Sensors Pt100 and NTC'), values: val({ mode: 'widerstand', wm: 'fuehler', th: 60 }) },
   { id: 'glass', label: L('Sichtbares Licht durch Diamant', 'Visible light through diamond'), values: val({ mode: 'licht', lr: 'absorb', lm: 'diamant', nm: 550 }) },
   { id: 'sisun', label: L('Sonnenlicht in Silizium', 'Sunlight in silicon'), values: val({ mode: 'licht', lr: 'absorb', lm: 'si', nm: 600 }) },
   { id: 'cds', label: L('Gelbes Cadmiumsulfid', 'Yellow cadmium sulfide'), values: val({ mode: 'licht', lr: 'absorb', lm: 'cds', nm: 450 }) },
@@ -26,6 +26,6 @@ export const PRESETS = [
   { id: 'remote', label: L('Infrarot-LED der Fernbedienung', 'Infrared LED of a remote'), values: val({ mode: 'licht', lr: 'led', ld: 'ir' }) },
   { id: 'lead', label: L('Blei unter 7,2 K', 'Lead below 7.2 K'), values: val({ mode: 'supra', sv: 'kurve', sl: 'pb', ts: 5 }) },
   { id: 'meissner', label: L('Meißner gegen idealen Leiter', 'Meissner versus ideal conductor'), values: val({ mode: 'supra', sv: 'feld', sl: 'nb', ts: 4, vg: true }) },
-  { id: 'float', label: L('YBCO im Stickstoffbad', 'YBCO in a nitrogen bath'), values: val({ mode: 'supra', sv: 'schweben', sl: 'ybco', th: 77 }) },
+  { id: 'float', label: L('YBCO im Stickstoffbad', 'YBCO in a nitrogen bath'), values: val({ mode: 'supra', sv: 'schweben', sl: 'ybco', th2: 77 }) },
   { id: 'practice', label: L('Üben: Aufgabe 1', 'Practice: task 1'), values: val({ mode: 'ueben', qn: 1, qa: '' }) },
 ];

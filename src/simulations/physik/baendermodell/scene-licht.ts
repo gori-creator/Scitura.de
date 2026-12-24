@@ -1,6 +1,6 @@
 /** Ansicht „Licht und Bandlücke“: Wird das Photon geschluckt? Und LEDs, die Licht aussenden. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { arrow, badColor, box, chips, dot, frame, hotColor, line, mainColor, okColor, ring, segment, table, text, type Message, type Tv, type View } from './common';
+import { arrow, badColor, box, chips, dot, frame, hotColor, line, mainColor, okColor, ring, segment, table, text, wrap, type Message, type Tv, type View } from './common';
 import { absorbs, appearance, cutoffNm, LEDS, ledOf, LIGHT_STUFF, lightStuff, photonEnergy, VIS_MAX, VIS_MIN, wavelengthRgb, type Appearance } from './model';
 import { bandRect, energyArrow, scaleY } from './parts';
 import { photos, type ImageKey } from './tiles';
@@ -61,7 +61,7 @@ function spectrum(v: View, r: Rect, s: LichtState, gap: number): void {
   g.restore();
   text(v, v.tr('uvShort'), X(280), barY - 4, { size: 12, color: v.th.muted, align: 'center' });
   text(v, v.tr('irShort'), X(1400), barY - 4, { size: 12, color: v.th.muted, align: 'center' });
-  for (const nm of [200, 500, 1000, 1500, 2000]) {
+  for (const nm of v.compact ? [200, 1000, 1500, 2000] : [200, 500, 1000, 1500, 2000]) {
     const align = nm === 200 ? 'left' : nm === 2000 ? 'right' : 'center';
     text(v, `${v.fmt.num(nm, 0)} nm`, X(nm), barY + barH + 14, { size: 12, color: v.th.muted, align });
   }
@@ -79,7 +79,7 @@ function spectrum(v: View, r: Rect, s: LichtState, gap: number): void {
   const cut = cutoffNm(gap);
   if (!s.hidden && cut <= NM_HI && cut >= NM_LO) {
     const cx = X(cut);
-    segment(v, cx, barY - 2, cx, barY + barH + 16, hotColor(v), 2.4);
+    segment(v, cx, barY - 3, cx, barY + barH + 3, hotColor(v), 2.4);
     text(v, `λ_g = ${v.fmt.num(Math.round(cut), 0)} nm`, Math.max(r.x + 45, Math.min(r.x + r.w - 45, cx)), barY + barH + 32, { size: 12.5, weight: 700, color: hotColor(v), align: 'center' });
   }
 }
@@ -110,7 +110,8 @@ function scene(v: View, r: Rect, s: LichtState): void {
   const dashed = wavelengthRgb(s.nm) === null;
   const cx = r.x + r.w * 0.5;
   const bw = Math.min(110, r.w * 0.3);
-  const bh = r.h - 36;
+  const nameH = r.w < 260 ? 48 : 36;
+  const bh = r.h - nameH;
   const by = r.y + 4;
   const g = v.g;
   const look = appearance(st.gap);
@@ -130,7 +131,7 @@ function scene(v: View, r: Rect, s: LichtState): void {
   if (!s.hidden) {
     if (absorbs(st.gap, s.nm)) {
       for (let k = 0; k < 3; k++) ring(v, cx - bw / 2 + 12 + k * 6, mid, 4 + k * 6, withAlpha(badColor(v), 0.9 - k * 0.25), 1.8);
-      line(v, v.tr('lEaten'), r.x + r.w - 6, mid + 4, r.w / 2 - bw / 2 - 12, { size: 13, weight: 700, color: badColor(v), align: 'right' });
+      if (r.w >= 260) line(v, v.tr('lEaten'), r.x + r.w - 6, mid + 4, r.w / 2 - bw / 2 - 12, { size: 13, weight: 700, color: badColor(v), align: 'right' });
     } else {
       if (dashed) g.setLineDash([6, 4]);
       wave(v, cx + bw / 2 + 2, r.x + r.w - 14, mid, s.nm, color);
@@ -138,8 +139,10 @@ function scene(v: View, r: Rect, s: LichtState): void {
       arrow(v, r.x + r.w - 20, mid, r.x + r.w - 4, mid, color, 2);
     }
   }
-  line(v, st.name[v.lang], cx, r.y + r.h - 16, r.w * 0.8, { size: 13, weight: 700, align: 'center' });
-  line(v, s.hidden ? '?' : v.tr(`look_${look}`), cx, r.y + r.h - 1, r.w - 8, { size: 12, color: v.th.muted, align: 'center' });
+  const about = wrap(v, s.hidden ? '?' : v.tr(`look_${look}`), r.w - 4, 12).slice(0, 2);
+  const nameY = r.y + r.h - 2 - about.length * 14;
+  line(v, st.name[v.lang], cx, nameY, r.w - 8, { size: 13, weight: 700, align: 'center' });
+  about.forEach((ln, k) => line(v, ln, cx, nameY + 14 * (k + 1), r.w - 4, { size: 12, color: v.th.muted, align: 'center' }));
 }
 
 /** Zwei Bänder mit Photon-Pfeil: maßstäbliche Energien. */
@@ -151,11 +154,12 @@ function bandScheme(v: View, r: Rect, gap: number, photon: number, emission: boo
   const Y = scaleY(lo, hi, top, bottom);
   energyArrow(v, r.x + 16, top, bottom, v.tr('energy'));
   const x = r.x + 26;
-  const w = r.w - 26 - 66;
+  const small = r.w < 190;
+  const w = r.w - 26 - (small ? 34 : 66);
   bandRect(v, x, w, Y(-1.5), Y(0), mainColor(v));
   bandRect(v, x, w, Y(gap), Y(gap + Math.min(1.2, hi - gap - 0.1)), v.th.series[4]!);
-  text(v, v.tr('lbCbShort'), x + 6, Y(gap) - 6, { size: 12, weight: 700 });
-  text(v, v.tr('lbVbShort'), x + 6, Y(0) + 15, { size: 12, weight: 700 });
+  text(v, small ? v.tr('lbCbTiny') : v.tr('lbCbShort'), x + 6, Y(gap) - 6, { size: 12, weight: 700 });
+  text(v, small ? v.tr('lbVbTiny') : v.tr('lbVbShort'), x + 6, Y(0) + 15, { size: 12, weight: 700 });
   const xg = x + w + 8;
   segment(v, xg, Y(0), xg, Y(gap), v.th.text, 1.4);
   segment(v, xg - 3, Y(0), xg + 3, Y(0), v.th.text, 1.4);
@@ -163,12 +167,12 @@ function bandScheme(v: View, r: Rect, gap: number, photon: number, emission: boo
   text(v, 'E_g', xg + 8, (Y(0) + Y(gap)) / 2 + 4, { size: 13, weight: 700 });
   if (hidden) return;
   const col = emission ? okColor(v) : hotColor(v);
-  const px = x + w * 0.55;
+  const px = x + w * (small ? 0.72 : 0.55);
   if (emission) {
     dot(v, px, Y(gap) + 5, 4.5, mainColor(v));
     arrow(v, px, Y(gap) + 10, px, Y(0) - 4, col, 2.6);
     ring(v, px, Y(0) + 6, 4.5, v.th.series[1]!);
-    wave(v, px + 10, x + w - 2, (Y(0) + Y(gap)) / 2, lambdaOfLed(gap), col, 5);
+    if (!small) wave(v, px + 10, x + w - 2, (Y(0) + Y(gap)) / 2, lambdaOfLed(gap), col, 5);
   } else {
     const end = Math.min(photon, hi - 0.1);
     const from = Y(0);
@@ -219,10 +223,10 @@ export function drawLicht(v: View, r: Rect, s: LichtState): void {
         yy += 18;
       }
     } else {
-      const sh = Math.max(70, rest - tableH - 6);
+      const sh = rest - tableH - 6;
       scene(v, { x: a.x, y, w: a.w * 0.56, h: sh }, s);
       bandScheme(v, { x: a.x + a.w * 0.58, y: y + 4, w: a.w * 0.42, h: sh - 8 }, st.gap, e, false, hid);
-      table(v, a.x, a.bottom - tableH, a.w, [v.tr('lQty'), v.tr('lValue')], rows, { widths: [1, 1.5], rowH });
+      table(v, a.x, a.bottom - tableH, a.w, [v.tr('lQty'), v.tr('lValue')], rows, { widths: [1.45, 1.4], rowH });
     }
   } else {
     const led = ledOf(s.led);
@@ -241,7 +245,7 @@ export function drawLicht(v: View, r: Rect, s: LichtState): void {
     const bx: Rect = { x: a.x + lampW + 8, y, w: a.w - lampW - 8, h: wide ? h - tableH - 8 : lampH };
     bandScheme(v, bx, led.gap, led.gap, true, hid);
     const tr: Rect = wide ? { x: bx.x, y: a.bottom - tableH, w: bx.w, h: tableH } : { x: a.x, y: a.bottom - tableH, w: a.w, h: tableH };
-    table(v, tr.x, tr.y, tr.w, [v.tr('lQty'), v.tr('lValue')], rows, { widths: [1, 1.5], rowH });
+    table(v, tr.x, tr.y, tr.w, [v.tr('lQty'), v.tr('lValue')], rows, { widths: wide ? [1, 1.5] : [1.45, 1.4], rowH });
   }
   const list: ImageKey[] = s.mode === 'led' ? ['ledfarben', 'fernbedienung', 'ledlampe', 'monitor'] : s.stuff === 'si' ? ['wafer', 'solarzelle', 'chip'] : s.stuff === 'diamant' || s.stuff === 'quarz' ? ['diamant', 'quarz', 'sonnencreme'] : s.stuff === 'zno' ? ['sonnencreme', 'solarpanel', 'diamant'] : s.stuff === 'cds' ? ['cdspigment', 'prisma', 'quarz'] : s.stuff === 'sic' ? ['siliciumcarbid', 'chip', 'netzgeraet'] : s.stuff === 'ge' ? ['germanium', 'wafer', 'prisma'] : ['galliumarsenid', 'solarzelle', 'fernbedienung'];
   photos(v, a.x, a.photoY, a.w, a.photoBottom, [...list, 'prisma', 'led'].filter((k, i, all) => all.indexOf(k) === i) as ImageKey[]);

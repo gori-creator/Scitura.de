@@ -273,7 +273,7 @@ function fermiTask(rand: Rand): Body {
     ),
     answer: value,
     tol: 0.005,
-    solution: both((l) => `f = 1 / (e^x + 1), x = (E − E_F)/(kT) = ${fx(dE / kT, l, 2)}, f ≈ ${fx(value, l, 3)}.`),
+    solution: both((l) => `f = 1 / (exp(x) + 1), x = (E − E_F)/(kT) = ${fx(dE / kT, l, 2)}, f ≈ ${fx(value, l, 3)}.`),
     photos: ['thermometer', 'heizplatte', 'wafer'],
     figure: { type: 'step', T: temp },
   };
@@ -292,7 +292,7 @@ function densityTask(rand: Rand, round: number): Body {
     ),
     ...numeric(value),
     unit: '',
-    solution: both((l) => `n ∼ T¹·⁵ · e^(−E_g/(2kT)). ${l === 'de' ? 'Verhältnis' : 'Ratio'}: (${t2}/300)¹·⁵ · e^(E_g/(2k) · (1/300 − 1/${t2})) ≈ ${sig(value, l)}.`),
+    solution: both((l) => `n ∼ T¹·⁵ · exp(−E_g/(2kT)). ${l === 'de' ? 'Verhältnis' : 'Ratio'}: (${t2}/300)¹·⁵ · exp(E_g/(2k) · (1/300 − 1/${t2})) ≈ ${sig(value, l)}.`),
     photos: id === 'si' ? ['wafer', 'thermometer', 'chip'] : ['germanium', 'thermometer', 'chip'],
   };
 }
@@ -310,7 +310,7 @@ function gapTask(rand: Rand): Body {
     ),
     ...numeric(value),
     unit: 'eV',
-    solution: both((l) => `R ∼ e^(E_g/(2kT)) ⇒ E_g = 2k · ln(R₁/R₂) / (1/T₁ − 1/T₂) = ${fx(2 * K_B * 1e5, l, 3)}·10⁻⁵ · ln ${sig(ratio, l)} / (1/300 − 1/${t2}) eV ≈ ${sig(value, l)} eV.`),
+    solution: both((l) => `R ∼ exp(E_g/(2kT)) ⇒ E_g = 2k · ln(R₁/R₂) / (1/T₁ − 1/T₂) = ${fx(2 * K_B * 1e5, l, 3)}·10⁻⁵ · ln ${sig(ratio, l)} / (1/300 − 1/${t2}) eV ≈ ${sig(value, l)} eV.`),
     photos: ['messgeraet', 'heizplatte', 'wafer'],
   };
 }

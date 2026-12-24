@@ -1,6 +1,6 @@
 /** Ansicht „Widerstand und Temperatur“: Metall gegen reinen Halbleiter (logarithmisch) und zwei Messfühler. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { box, chips, dot, factorText, frame, hotColor, line, mainColor, segment, sigText, table, type Message, type Tv, type View } from './common';
+import { box, chips, dot, factorText, frame, hotColor, line, wrap, mainColor, segment, sigText, table, type Message, type Tv, type View } from './common';
 import { drawnPairs, intrinsicDensity, MATERIALS, metalRatio, ntc, NTC_GAP, pt100, semiRatio, T0, vibration } from './model';
 import { chart, hash, legend, plotLine } from './parts';
 import { photos, type ImageKey } from './tiles';
@@ -28,7 +28,7 @@ export function ratios(T: number): { cu: number; ge: number; si: number } {
 export function widerstandMessage(t: Tv, s: WiderstandState): Message {
   if (s.mode === 'fuehler') {
     if (s.hidden) return { tone: 'info', text: t.tr('wFHidden') };
-    return { tone: 'info', text: t.tr('wFMsg', { t: t.fmt.num(s.theta, 0), p: sigText(t, pt100(s.theta)), n: factorText(t, ntc(s.theta)) }) };
+    return { tone: 'info', text: t.tr('wFMsg', { t: t.fmt.num(s.theta, 0), p: sigText(t, pt100(s.theta)), n: sigText(t, ntc(s.theta)) }) };
   }
   if (s.hidden) return { tone: 'info', text: t.tr('wHidden') };
   if (s.T === 300) return { tone: 'info', text: t.tr('wRef') };
@@ -44,9 +44,10 @@ function latticeBox(v: View, r: Rect, label: string, electrons: number, T: numbe
   box(v, r);
   line(v, label, r.x + r.w / 2, r.y + 15, r.w - 8, { size: 13, weight: 700, align: 'center' });
   const top = r.y + 22;
-  const bottom = r.y + r.h - 22;
-  const cols = 5;
-  const rows = 3;
+  const notes = wrap(v, note, r.w - 8, 12).slice(0, 2);
+  const bottom = r.y + r.h - 8 - notes.length * 14;
+  const cols = r.w < 200 ? 4 : 5;
+  const rows = r.h < 100 ? 2 : 3;
   const amp = 1.2 + 2.6 * vibration(T);
   const g = v.g;
   for (let j = 0; j < rows; j++)
@@ -62,14 +63,14 @@ function latticeBox(v: View, r: Rect, label: string, electrons: number, T: numbe
       g.arc(bx, by, amp + 6, 0, Math.PI * 2);
       g.stroke();
       g.restore();
-      dot(v, bx + dx, by + dy, 5.5, withAlpha(v.th.text, 0.5));
+      dot(v, bx + dx, by + dy, r.w < 200 ? 4 : 5.5, withAlpha(v.th.text, 0.5));
     }
   for (let k = 0; k < electrons; k++) {
     const u = (hash(k + 1) + v.time * 0.12 * (1 + hash(k + 9)) / (0.5 + vibration(T))) % 1;
     const y = top + 4 + hash(k + 21) * (bottom - top - 8) + Math.sin(v.time * 8 + k) * amp;
     dot(v, r.x + 6 + u * (r.w - 12), Math.max(top, Math.min(bottom, y)), 2.8, mainColor(v));
   }
-  line(v, note, r.x + r.w / 2, r.y + r.h - 7, r.w - 8, { size: 12, align: 'center', color: v.th.muted });
+  notes.forEach((ln, k) => line(v, ln, r.x + r.w / 2, r.y + r.h - 7 - (notes.length - 1 - k) * 14, r.w - 8, { size: 12, align: 'center', color: v.th.muted }));
 }
 
 function stoffeChart(v: View, r: Rect, s: WiderstandState): void {
@@ -150,7 +151,7 @@ export function drawWiderstand(v: View, r: Rect, s: WiderstandState): void {
       : [
           [v.tr('rTheta'), `${v.fmt.num(s.theta, 0)} °C = ${v.fmt.num(Math.round(s.theta + T0), 0)} K`],
           ['Pt100', s.hidden ? '?' : `${sigText(v, pt100(s.theta))} Ω`],
-          [v.tr('wNtc'), s.hidden ? '?' : `${factorText(v, ntc(s.theta))} Ω`],
+          [v.tr('wNtc'), s.hidden ? '?' : `${sigText(v, ntc(s.theta))} Ω`],
         ];
   const head = s.mode === 'stoffe' ? [v.tr('wStoff'), v.tr('wRatio')] : [v.tr('lQty'), v.tr('lValue')];
   if (s.mode === 'stoffe') stoffeChart(v, cr, s);

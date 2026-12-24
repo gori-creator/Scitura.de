@@ -129,7 +129,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const w = sideW ? full - sideW - 14 : full;
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 14.5 : 13, weight: 500 }) + 6;
   if (task.figure) {
-    if (wide) figure(v, { x: c.x + c.w - 10 - sideW, y: c.y + 36, w: sideW, h: 190 }, task);
+    if (wide) figure(v, { x: c.x + c.w - 10 - sideW, y: c.y + 36, w: sideW, h: 240 }, task);
     else {
       // Am Handy nur, wenn darunter Platz für Antworten und Rückmeldung bleibt
       const need = task.options ? 250 : 110;
@@ -178,7 +178,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     } else photos(v, x, Math.max(end - band, y + 4), full, end, list);
   } else {
     const h = Math.min(230, Math.max(band, free));
-    photos(v, x, Math.max(y + 4, end - h), full, end, list.slice(0, 4), 250);
+    photos(v, x, Math.max(y + 4, end - h), full, end, list.slice(0, free > 200 ? 3 : 4), 300);
   }
 }
 
