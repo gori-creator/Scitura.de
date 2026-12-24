@@ -64,7 +64,7 @@ const T_1_2: CurriculumUnit = {
     'Elektrischer Widerstand und ohmsches Gesetz, Schaltpläne, Spannungen, Ströme und Leistung von Haushaltsgeräten, elektrische Energie, Generator und Transformator.',
     'Electrical resistance and Ohm’s law, circuit diagrams, voltage, current and power of household appliances, electrical energy, generator and transformer.',
   ),
-  simulations: ['einfacher-stromkreis', 'reihe-parallel', 'ohmsches-gesetz', 'induktion', 'energieversorgung'],
+  simulations: ['einfacher-stromkreis', 'reihe-parallel', 'ohmsches-gesetz', 'induktion', 'energieversorgung', 'solarzelle'],
 };
 
 const T_3_1: CurriculumUnit = {

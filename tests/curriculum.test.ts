@@ -350,12 +350,14 @@ describe('Länder-Lehrpläne', () => {
       leuchtmittel: 'Leuchtmittel (Glühlampe, Leuchtstofflampe, LED) kommen im Chemie-Lehrplan nicht vor.',
     },
     'sachsen-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       magnete: 'In den erfassten Lernbereichen kommen Dauermagnete nicht vor (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
     },
     'rheinland-pfalz-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
@@ -410,6 +412,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'berlin-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -444,6 +447,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'brandenburg-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -512,6 +516,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'hamburg-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -563,6 +568,7 @@ describe('Länder-Lehrpläne', () => {
       parameterkurven: 'Parameterdarstellungen von Kurven und Polarkoordinaten kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
@@ -589,6 +595,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Kerncurriculum (Hochschule)',
     },
     'niedersachsen-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -626,6 +633,7 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nicht im Kernlehrplan',
     },
     'nordrhein-westfalen-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -724,6 +732,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht in den Fachanforderungen (Hochschule)',
     },
     'schleswig-holstein-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -761,6 +770,7 @@ describe('Länder-Lehrpläne', () => {
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
     'thueringen-gymnasium-physik': {
+      tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',

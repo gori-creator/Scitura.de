@@ -2,6 +2,46 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Solarzelle (`solarzelle`)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `schulmodul` | `src/assets/sims/solarzelle/solarmodul.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/solarmodul.webp` (Prompt dort) |
+| `panel` | `src/assets/sims/solarzelle/solarpanel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/solarpanel.webp` (Prompt dort) |
+| `zelle` | `src/assets/sims/solarzelle/solarzelle.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/solarzelle.webp` (Prompt dort) |
+| `wafer` | `src/assets/sims/solarzelle/siliciumscheibe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/siliciumscheibe.webp` (Prompt dort) |
+| `gartenleuchte` | `src/assets/sims/solarzelle/gartenleuchte.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/diode-transistor/gartenleuchte.webp` (Prompt dort) |
+| `netzgeraet` | `src/assets/sims/solarzelle/netzgeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/ohmsches-gesetz/netzgeraet.webp` (Prompt dort) |
+| `widerstand` | `src/assets/sims/solarzelle/widerstand.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/widerstand.webp` (Prompt dort) |
+| `gluehlampe` | `src/assets/sims/solarzelle/gluehlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/gluehlampe.webp` (Prompt dort) |
+| `halogen` | `src/assets/sims/solarzelle/halogenlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/halogenlampe.webp` (Prompt dort) |
+| `batterie` | `src/assets/sims/solarzelle/batterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/batterie.webp` (Prompt dort) |
+| `autobatterie` | `src/assets/sims/solarzelle/autobatterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/autobatterie.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/solarzelle/sonne.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/sonne.webp` (Prompt dort) |
+| `wolken` | `src/assets/sims/solarzelle/wolkenhimmel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/wolkenhimmel.webp` (Prompt dort) |
+| `winter` | `src/assets/sims/solarzelle/winterlandschaft.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/winterlandschaft.webp` (Prompt dort) |
+| `speicher` | `src/assets/sims/solarzelle/batteriespeicher.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/batteriespeicher.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/solarzelle/hochspannungsmast.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/hochspannungsmast.webp` (Prompt dort) |
+| `eauto` | `src/assets/sims/solarzelle/e-auto.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/e-auto.webp` (Prompt dort) |
+| `ladegeraet` | `src/assets/sims/solarzelle/ladegeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/ladegeraet.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/solarzelle/haus.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/waermekraftmaschine/haus.webp` (Prompt dort) |
+| `thermometer` | `src/assets/sims/solarzelle/thermometer.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/thermometer.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/solarzelle/elektromotor.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/magnetfeld-spule/elektromotor.webp` (Prompt dort) |
+| `balkon` | `src/assets/sims/solarzelle/balkonkraftwerk.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 1 |
+| `dach` | `src/assets/sims/solarzelle/dachanlage.webp` | 512 × 384 | `solarzelle`: Ertrag, Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 2 |
+| `wechselrichter` | `src/assets/sims/solarzelle/wechselrichter.webp` | 512 × 384 | `solarzelle`: Ertrag, Größte Leistung | gezeichnet; Prompt Runde 156 Nr. 3 |
+| `zaehler` | `src/assets/sims/solarzelle/stromzaehler.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 4 |
+| `schieber` | `src/assets/sims/solarzelle/schiebewiderstand.webp` | 512 × 384 | `solarzelle`: Kennlinie, Üben | gezeichnet; Prompt Runde 156 Nr. 5 |
+| `schornstein` | `src/assets/sims/solarzelle/schornstein-dach.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 6 |
+| `laub` | `src/assets/sims/solarzelle/laub-auf-modul.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 7 |
+| `dose` | `src/assets/sims/solarzelle/anschlussdose.webp` | 512 × 384 | `solarzelle`: Schatten, Schaltung, Üben | gezeichnet; Prompt Runde 156 Nr. 8 |
+| `rechner` | `src/assets/sims/solarzelle/solarrechner.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 9 |
+| `powerbank` | `src/assets/sims/solarzelle/solar-powerbank.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 10 |
+| `automat` | `src/assets/sims/solarzelle/parkscheinautomat.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 11 |
+| `satellit` | `src/assets/sims/solarzelle/satellit-solarfluegel.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 12 |
+| `neigung` | `src/assets/sims/solarzelle/neigungsmesser.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 13 |
 ## Sensoren (Runde 154, 24.12.2026)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 154“. Ersatzgrafiken: `src/simulations/physik/sensoren/tiles.ts`.
@@ -7428,3 +7468,46 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Tunneleffekt (`tunneleffekt`)
+
+Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|
+| `chip` | `src/assets/sims/tunneleffekt/chip.webp` (aus `potentialtopf/chip.webp`) | 512 × 384 | Welle, Technik | Mikrochip; Prompt wie dort |
+| `wafer` | `src/assets/sims/tunneleffekt/siliciumscheibe.webp` (aus `potentialtopf/siliciumscheibe.webp`) | 384 × 384 | Welle, Durchlass | Scheibe; Prompt wie dort |
+| `lupe` | `src/assets/sims/tunneleffekt/lupe.webp` (aus `potentialtopf/lupe.webp`) | 512 × 512 | Welle, Aufgaben | Lupe; Prompt wie dort |
+| `oszi` | `src/assets/sims/tunneleffekt/oszilloskop.webp` (aus `potentialtopf/oszilloskop.webp`) | 768 × 512 | Welle, Aufgaben | Messgerät; Prompt wie dort |
+| `sonne` | `src/assets/sims/tunneleffekt/sonne.webp` (aus `standardmodell/sonne.webp`) | 401 × 401 | Technik (Sonne) | Sonne; Prompt wie dort |
+| `uranerz` | `src/assets/sims/tunneleffekt/uranerz.webp` (aus `standardmodell/uranerz.webp`) | 800 × 600 | Alphazerfall | Gesteinsbrocken; Prompt wie dort |
+| `zaehlrohr` | `src/assets/sims/tunneleffekt/zaehlrohr.webp` (aus `standardmodell/zaehlrohr.webp`) | 640 × 384 | Vergleich, Alphazerfall | Zählrohr; Prompt wie dort |
+| `goldfolie` | `src/assets/sims/tunneleffekt/goldfolie.webp` (aus `standardmodell/goldfolie.webp`) | 800 × 600 | Alphazerfall | Folie; Prompt wie dort |
+| `berg` | `src/assets/sims/tunneleffekt/berg.webp` (aus `standardmodell/berg.webp`) | 1280 × 852 | Vergleich, Durchlass | Berg; Prompt wie dort |
+| `fussball` | `src/assets/sims/tunneleffekt/fussball.webp` (aus `kleine-schritte/fussball.webp`) | 256 × 256 | Vergleich, Aufgaben | Ball; Prompt wie dort |
+| `handy` | `src/assets/sims/tunneleffekt/handy.webp` (aus `mikrocontroller/handy.webp`) | 265 × 565 | Technik, Aufgaben | Handy; Prompt wie dort |
+| `steckbrett` | `src/assets/sims/tunneleffekt/steckbrett.webp` (aus `mikrocontroller/steckbrett.webp`) | 512 × 384 | Tunneldiode, Aufgaben | Steckbrett; Prompt wie dort |
+| `sdkarte` | `src/assets/sims/tunneleffekt/speicherkarte.webp` (aus `computer-aufbau/speicherkarte.webp`) | 384 × 384 | Flash-Speicher | Karte; Prompt wie dort |
+| `laptop` | `src/assets/sims/tunneleffekt/laptop.webp` (aus `computer-aufbau/laptop.webp`) | 512 × 384 | Flash-Speicher | Laptop; Prompt wie dort |
+| `kamera` | `src/assets/sims/tunneleffekt/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | Flash-Speicher, Aufgaben | Kamera; Prompt wie dort |
+| `germanium` | `src/assets/sims/tunneleffekt/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | 384 × 384 | Welle, Aufgaben | Brocken; Prompt wie dort |
+| `graphit` | `src/assets/sims/tunneleffekt/graphit.webp` (aus `nanomaterialien/graphit.webp`) | 512 × 512 | Mikroskop | Schichtkristall; Prompt wie dort |
+| `gold` | `src/assets/sims/tunneleffekt/goldbarren.webp` (aus `nanomaterialien/goldbarren.webp`) | 640 × 256 | Durchlass | Barren; Prompt wie dort |
+| `kupfer` | `src/assets/sims/tunneleffekt/kupferdraht.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | 512 × 512 | Welle | Drahtrolle; Prompt wie dort |
+| `wolfram` | `src/assets/sims/tunneleffekt/wolfram.webp` (aus `metallbindung/wolfram.webp`) | 384 × 384 | Mikroskop | Metallstab; Prompt wie dort |
+| `papier` | `src/assets/sims/tunneleffekt/papier.webp` (aus `radioaktivitaet/papier.webp`) | 384 × 384 | Durchlass | Blatt; Prompt wie dort |
+| `blei` | `src/assets/sims/tunneleffekt/bleiblock.webp` (aus `radioaktivitaet/bleiblock.webp`) | 384 × 512 | Durchlass | Block; Prompt wie dort |
+| `tennis` | `src/assets/sims/tunneleffekt/tennis.webp` (aus `nanomaterialien/tennis.webp`) | 224 × 256 | Vergleich, Aufgaben | Schläger; Prompt wie dort |
+| `salz` | `src/assets/sims/tunneleffekt/salzkristall.webp` (aus `kristalle/salzkristall.webp`) | 512 × 512 | Aufgaben | Kristall; Prompt wie dort |
+| `batterie` | `src/assets/sims/tunneleffekt/batterie.webp` (aus `mikrocontroller/batterie.webp`) | 350 × 307 | Technik | Batterie; Prompt wie dort |
+| `rampe` | `src/assets/sims/tunneleffekt/skateboard-rampe.webp` | 512 × 384 | Vergleich, Aufgaben | Rampe mit Brett; Prompt Runde 158 Nr. 1 |
+| `murmelbahn` | `src/assets/sims/tunneleffekt/murmelbahn.webp` | 512 × 384 | Vergleich, Aufgaben | Bahn mit Kugel; Prompt Runde 158 Nr. 2 |
+| `rtm` | `src/assets/sims/tunneleffekt/rtm-geraet.webp` | 512 × 384 | Mikroskop, Aufgaben | Gerät mit Spitze; Prompt Runde 158 Nr. 3 |
+| `spitze` | `src/assets/sims/tunneleffekt/wolframspitze.webp` | 512 × 384 | Mikroskop, Aufgaben | Spitze; Prompt Runde 158 Nr. 4 |
+| `vakuum` | `src/assets/sims/tunneleffekt/vakuumkammer.webp` | 512 × 384 | Mikroskop | Kammer; Prompt Runde 158 Nr. 5 |
+| `piezo` | `src/assets/sims/tunneleffekt/piezoelement.webp` | 512 × 384 | Mikroskop, Aufgaben | Kristallscheibe; Prompt Runde 158 Nr. 6 |
+| `usbstick` | `src/assets/sims/tunneleffekt/usb-stick.webp` | 512 × 384 | Flash-Speicher, Aufgaben | Stick; Prompt Runde 158 Nr. 7 |
+| `ssd` | `src/assets/sims/tunneleffekt/ssd.webp` | 512 × 384 | Flash-Speicher | Gehäuse; Prompt Runde 158 Nr. 8 |
+| `diode` | `src/assets/sims/tunneleffekt/tunneldiode.webp` | 512 × 384 | Tunneldiode, Aufgaben | Bauteil; Prompt Runde 158 Nr. 9 |
+| `gluehstrumpf` | `src/assets/sims/tunneleffekt/gluehstrumpf.webp` | 512 × 384 | Alphazerfall | Netzstrumpf; Prompt Runde 158 Nr. 10 |
+| `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
+| `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |

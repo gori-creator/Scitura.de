@@ -94,7 +94,7 @@ const EP_UNITS: CurriculumUnit[] = [
       'Energieerhaltung und Energieentwertung mit den Hauptsätzen der Thermodynamik, Wärme und Arbeit, Wirkungsgrad von Wärmekraftmaschinen und Wärmepumpen, Verfahren der Energiegewinnung.',
       'Conservation and dissipation of energy with the laws of thermodynamics, heat and work, efficiency of heat engines and heat pumps, ways of generating energy.',
     ),
-    simulations: ['energieerhaltung', 'gasgesetze', 'energieversorgung', 'waermekraftmaschine'],
+    simulations: ['energieerhaltung', 'gasgesetze', 'energieversorgung', 'waermekraftmaschine', 'solarzelle'],
   },
 ];
 
@@ -143,7 +143,7 @@ const QP_UNITS: CurriculumUnit[] = [
     code: '6',
     title: L('Quantenobjekte', 'Quantum objects'),
     summary: L('Fotoeffekt, Photonen und Elektronen als Quantenobjekte, Elektronenbeugung, Doppelspalt mit Elektronen.', 'The photoelectric effect, photons and electrons as quantum objects, electron diffraction, the double slit with electrons.'),
-    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'potentialtopf', 'mach-zehnder'],
+    simulations: ['doppelspalt', 'photoeffekt', 'elektronenbeugung', 'potentialtopf', 'tunneleffekt', 'mach-zehnder'],
   },
   {
     code: '7',

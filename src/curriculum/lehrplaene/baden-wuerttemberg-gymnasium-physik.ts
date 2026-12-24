@@ -264,7 +264,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Widerstand und Kennlinien, Ersatzwiderstand in Reihen- und Parallelschaltung; Induktion qualitativ, Generator, Transformator und elektrische Energieversorgung.",
             "Resistance and characteristic curves, equivalent resistance in series and parallel; induction qualitatively, generator, transformer and electrical power supply.",
           ),
-          simulations: ["ohmsches-gesetz", "reihe-parallel", "magnetfeld-spule", "energieversorgung", "diode-transistor"],
+          simulations: ["ohmsches-gesetz", "reihe-parallel", "magnetfeld-spule", "energieversorgung", "diode-transistor", 'solarzelle'],
         },
         {
           code: "3.2.6",
@@ -346,7 +346,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Widerstand und Kennlinien, Ersatzwiderstand in Reihen- und Parallelschaltung; Induktion qualitativ, Generator, Transformator und elektrische Energieversorgung.",
             "Resistance and characteristic curves, equivalent resistance in series and parallel; induction qualitatively, generator, transformer and electrical power supply.",
           ),
-          simulations: ["induktion", "magnetfeld-spule", "energieversorgung", "diode-transistor"],
+          simulations: ["induktion", "magnetfeld-spule", "energieversorgung", "diode-transistor", 'solarzelle'],
         },
         {
           code: "3.2.6",
@@ -745,7 +745,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "roentgen", "mach-zehnder"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "tunneleffekt", "roentgen", "mach-zehnder"],
         },
         {
           code: "3.6.7",
@@ -1064,7 +1064,7 @@ export const badenWuerttembergGymnasiumPhysik: StateCurriculum = {
             "Fotoeffekt, Photonen und Materiewellen, Quantenobjekte am Doppelspalt mit Wahrscheinlichkeitsdichte, Unbestimmtheit und Verschränkung; Linienspektren, Röntgenspektrum, Potenzialtopf und Atommodelle mit Pauli-Prinzip.",
             "Photoelectric effect, photons and matter waves, quantum objects at the double slit with probability density, uncertainty and entanglement; line spectra, X-ray spectrum, the particle in a box and atomic models with the Pauli principle.",
           ),
-          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "roentgen", "mach-zehnder"],
+          simulations: ["photoeffekt", "linienspektren", "elektronenbeugung", "potentialtopf", "tunneleffekt", "roentgen", "mach-zehnder"],
         },
         {
           code: "3.6.7",

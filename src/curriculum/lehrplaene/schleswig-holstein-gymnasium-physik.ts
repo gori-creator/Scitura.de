@@ -62,7 +62,7 @@ const SEK_I_UNITS: CurriculumUnit[] = [
           'Arten der Energieversorgung vergleichen und bewerten, Transport und Speicherung, regenerative Energien und verantwortungsvoller Umgang mit Energie.',
           'Comparing and evaluating energy supply, transport and storage, renewable energy and responsible use of energy.',
         ),
-        simulations: ['energieversorgung'],
+        simulations: ['energieversorgung', 'solarzelle'],
       },
     ],
   },

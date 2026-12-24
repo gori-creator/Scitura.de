@@ -528,6 +528,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'solarzelle',
+              status: 'ready',
+              slug: L('solarzelle-kennlinie-mpp', 'solar-cell-characteristic-mpp'),
+              title: L('Solarzelle: Kennlinie, Schatten, Ertrag', 'Solar cell: characteristic, shade, yield'),
+              summary: L(
+                'Miss die Kennlinie eines Solarmoduls, finde den Punkt größter Leistung, schalte Module in Reihe und parallel, wirf Schatten darauf, stelle die Neigung ein und schätze den Ertrag einer Anlage.',
+                'Record the characteristic of a solar module, find the maximum power point, connect modules in series and parallel, shade them, set the tilt and estimate the yield of a system.',
+              ),
+              grades: [8, 11],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-System'],
+              keywords: L(
+                ['Solarzelle', 'Solarmodul', 'Photovoltaik', 'Fotovoltaik', 'Kennlinie', 'U-I-Kennlinie', 'Leerlaufspannung', 'Kurzschlussstrom', 'Punkt maximaler Leistung', 'MPP', 'Reihenschaltung', 'Parallelschaltung', 'Bestrahlungsstärke', 'Einfallswinkel', 'Neigung', 'Verschattung', 'Lastwiderstand', 'Arbeitspunkt', 'erneuerbare Energie', 'Bypassdiode', 'Füllfaktor', 'Eigenverbrauch', 'Balkonkraftwerk', 'Sonnenstand'],
+                ['solar cell', 'solar module', 'photovoltaics', 'characteristic curve', 'I-V curve', 'open-circuit voltage', 'short-circuit current', 'maximum power point', 'MPP', 'series connection', 'parallel connection', 'irradiance', 'angle of incidence', 'tilt', 'shading', 'load resistance', 'operating point', 'renewable energy', 'bypass diode', 'fill factor', 'self-consumption', 'balcony solar', 'sun position'],
+              ),
+            },
+            {
               id: 'diode-transistor',
               status: 'ready',
               slug: L('diode-und-transistor', 'diode-and-transistor'),
@@ -1184,6 +1200,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Potentialtopf', 'Potenzialtopf', 'unendlich hoher Potentialtopf', 'endlich tiefer Potentialtopf', 'Energiestufen', 'Energieniveaus', 'Quantenzahl', 'Wellenfunktion', 'Betragsquadrat', 'Aufenthaltswahrscheinlichkeit', 'stehende Welle', 'de-Broglie-Wellenlänge', 'Nullpunktsenergie', 'Farbstoffmolekül', 'Quantenpunkt', 'Kuhn-Modell'],
                 ['potential well', 'particle in a box', 'infinite square well', 'finite square well', 'energy levels', 'quantum number', 'wave function', 'squared magnitude', 'probability of presence', 'standing wave', 'de Broglie wavelength', 'zero-point energy', 'dye molecule', 'quantum dot', 'Kuhn model'],
+              ),
+            },
+            {
+              id: 'tunneleffekt',
+              status: 'ready',
+              slug: L('tunneleffekt-rastertunnelmikroskop', 'tunnelling-scanning-tunnelling-microscope'),
+              title: L('Tunneleffekt und Rastertunnelmikroskop', 'Tunnelling and the scanning tunnelling microscope'),
+              summary: L(
+                'Ein Elektron kommt durch eine Wand, die es nach klassischer Physik nie überwinden könnte. Mit Wellenfunktion, Rastertunnelmikroskop, Alphazerfall, Flash-Speicher und Aufgaben.',
+                'An electron gets through a wall that classical physics says it could never cross. With wave function, scanning tunnelling microscope, alpha decay, flash memory and tasks.',
+              ),
+              grades: [12, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren', 'P-BK-Zufall'],
+              keywords: L(
+                ['Tunneleffekt', 'Tunneln', 'Potentialbarriere', 'Energiebarriere', 'Wellenfunktion', 'Schrödinger-Gleichung', 'Transmission', 'Durchlasswahrscheinlichkeit', 'Abklingkonstante', 'exponentiell', 'Rastertunnelmikroskop', 'Tunnelstrom', 'Austrittsarbeit', 'Alpha-Zerfall', 'Gamow', 'Geiger-Nuttall', 'Flash-Speicher', 'Tunneldiode', 'Kernfusion', 'Reflexion', 'Resonanz', 'Quantenphysik'],
+                ['tunnelling', 'tunneling', 'potential barrier', 'energy barrier', 'wave function', 'Schrödinger equation', 'transmission', 'transmission probability', 'decay constant', 'exponential', 'scanning tunnelling microscope', 'tunnelling current', 'work function', 'alpha decay', 'Gamow', 'Geiger–Nuttall', 'flash memory', 'tunnel diode', 'nuclear fusion', 'reflection', 'resonance', 'quantum physics'],
               ),
             },
           ],

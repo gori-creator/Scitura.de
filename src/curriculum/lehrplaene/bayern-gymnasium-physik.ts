@@ -143,6 +143,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Solarmodule in Reihe und parallel messen und äußere Einflüsse wie Neigung und Schatten untersuchen; weitere Quellen wie galvanische Elemente oder Netzgeräte erkunden.",
                 "Measuring solar modules in series and parallel and investigating external influences such as tilt and shade; exploring other sources such as galvanic cells or power supplies.",
               ),
+              simulations: ['solarzelle'],
             },
             {
               code: "4.2",
@@ -440,6 +441,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "U-I-Kennlinie einer Solarzelle und den Punkt maximaler Leistung bestimmen, Komponenten von Photovoltaikanlagen kennen und ihren Nutzen bewerten.",
                 "Determining the U–I curve of a solar cell and its maximum power point, knowing the components of photovoltaic systems and assessing their benefit.",
               ),
+              simulations: ['solarzelle'],
             },
             {
               code: "4.3",
@@ -690,7 +692,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Bindungsenergie je Nukleon, Potentialtopfmodell des Kerns, Entstehung der Strahlungsarten und Energiebilanzen bei Zerfällen und Kernreaktionen.",
                 "Binding energy per nucleon, the potential-well model of the nucleus, the origin of the types of radiation, and energy balances in decays and nuclear reactions.",
               ),
-              simulations: ['kernspaltung', 'potentialtopf'],
+              simulations: ['kernspaltung', 'potentialtopf', 'tunneleffekt'],
             },
             {
               code: "4.2",
@@ -806,7 +808,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Schrödinger-Gleichung im Potentialtopf, Orbitale und Energiewerte von Wasserstoff und wasserstoffähnlichen Systemen, Pauli-Prinzip, Röntgenspektren und Franck-Hertz-Versuch.",
             "The Schrödinger equation in a potential well, orbitals and energy values of hydrogen and hydrogen-like systems, the Pauli principle, X-ray spectra and the Franck–Hertz experiment.",
           ),
-          simulations: ["linienspektren", "potentialtopf", 'roentgen'],
+          simulations: ["linienspektren", "potentialtopf", "tunneleffekt", 'roentgen'],
         },
         {
           code: "E3",

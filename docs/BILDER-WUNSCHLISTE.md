@@ -58,6 +58,168 @@ Zahlzeichen, Ziffern und Bündel zeichnet die Simulation selbst; die Fotos zeige
 12. `steintafel.webp`: A blank rectangular stone plaque with a carved moulded frame, as built into an old house wall, smooth empty face, front view. No inscription.
 13. `zahlensysteme.webp` (Titelbild): Stil und Rahmen aus `docs/VORSCHAUBILDER.md`, `<MOTIV>` = three neat groups of small round counters bundled in frames on the left, next to a clay tablet with simple wedge marks and an abacus, arranged in a calm row.
 
+## Runde 158 · Physik: Bilder für `tunneleffekt` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r158-<lauf>`.
+
+Barrieren, Wellen, Diagramme und Messkurven zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/tunneleffekt.md`, Einträge mit vollem Pfad in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Figuren.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `skateboard-rampe.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 2 | `murmelbahn.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 3 | `rtm-geraet.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 4 | `wolframspitze.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 5 | `vakuumkammer.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 6 | `piezoelement.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 7 | `usb-stick.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 8 | `ssd.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 9 | `tunneldiode.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 10 | `gluehstrumpf.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 11 | `granitstein.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 12 | `tokamak.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 13 | Titelbild `tunneleffekt` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Vergleich, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Rampe mit Brett |
+| 2 | Vergleich, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Bahn mit Kugel |
+| 3 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gerät mit Spitze |
+| 4 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Spitze |
+| 5 | Mikroskop | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Kammer |
+| 6 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Kristallscheibe |
+| 7 | Flash-Speicher, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Stick |
+| 8 | Flash-Speicher | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gehäuse |
+| 9 | Tunneldiode, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Bauteil |
+| 10 | Alphazerfall | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Netzstrumpf |
+| 11 | Alphazerfall | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gestein |
+| 12 | Sonne und Fusion | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Ringkammer |
+| 13 | Übersicht und Startseite | Kachel | gezeichnetes `thumb.svg` |
+
+### Prompts
+
+**1. Rampe mit Skateboard** (`skateboard-rampe.webp`)
+
+> a small wooden skateboard ramp with a U shape and a plain skateboard resting at the bottom, side view
+
+**2. Murmelbahn mit Hügel** (`murmelbahn.webp`)
+
+> a wooden marble run with a gentle hill in the track and one blue glass marble at the start
+
+**3. Rastertunnelmikroskop** (`rtm-geraet.webp`)
+
+> a compact laboratory scanning tunnelling microscope head on a vibration damping stage, metal frame, a tiny sharp tip above a small flat sample
+
+**4. Wolframspitze** (`wolframspitze.webp`)
+
+> a single etched tungsten wire tip held in a small metal holder, the tip extremely sharp, macro photograph
+
+**5. Vakuumkammer** (`vakuumkammer.webp`)
+
+> a stainless steel ultra high vacuum chamber with round flanges and one glass viewport
+
+**6. Piezoelement** (`piezoelement.webp`)
+
+> a small cylindrical piezoelectric ceramic tube actuator with thin silver electrodes and two fine wires
+
+**7. USB-Stick** (`usb-stick.webp`)
+
+> a plain anonymous USB flash drive with its cap off
+
+**8. SSD-Speicher** (`ssd.webp`)
+
+> a plain anonymous 2.5 inch solid state drive, brushed aluminium case
+
+**9. Tunneldiode** (`tunneldiode.webp`)
+
+> a vintage tunnel diode electronic component, small metal can with two wire leads, macro photograph
+
+**10. Gas-Glühstrumpf** (`gluehstrumpf.webp`)
+
+> a white mesh gas lantern mantle, unused, tied at the top
+
+**11. Granit** (`granitstein.webp`)
+
+> a fist sized polished-and-rough piece of speckled grey and pink granite
+
+**12. Ringförmige Fusionsanlage** (`tokamak.webp`)
+
+> a tabletop cutaway model of a tokamak fusion device with a torus shaped chamber and coil rings
+
+**13. Titelbild `tunneleffekt`**
+
+> Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: a wave approaching a narrow rectangular barrier from the left, decaying inside it and leaving on the right with a smaller amplitude and the same wavelength
+
+## Runde 156 · Physik: Bilder für `solarzelle` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r156-<lauf>`.
+
+Kennlinien, Schaltzeichen, Module im Schnitt und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Alltagsdinge dazu. 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/solarzelle.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `balkonkraftwerk.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 2 | `dachanlage.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 3 | `wechselrichter.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 4 | `stromzaehler.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 5 | `schiebewiderstand.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 6 | `schornstein-dach.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 7 | `laub-auf-modul.webp` | 512 × 384 | transparent | solarzelle | hoch | offen |
+| 8 | `anschlussdose.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+| 9 | `solarrechner.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+| 10 | `solar-powerbank.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+| 11 | `parkscheinautomat.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+| 12 | `satellit-solarfluegel.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+| 13 | `neigungsmesser.webp` | 512 × 384 | transparent | solarzelle | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Ertrag, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Balkongeländer mit zwei Modulen |
+| 2 | Ertrag, Neigung, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Haus mit Modulen auf beiden Dachhälften |
+| 3 | Ertrag, Größte Leistung | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Kasten mit Anzeigefeld und Leitungen |
+| 4 | Ertrag, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Zählergehäuse mit zwei Richtungspfeilen |
+| 5 | Kennlinie, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Wickelrohr mit Schieber auf zwei Füßen |
+| 6 | Schatten, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Dachschräge mit Schornstein und Modul |
+| 7 | Schatten, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Zellraster mit einem Blatt |
+| 8 | Schatten, Schaltung, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Kasten mit drei Diodenzeichen |
+| 9 | Üben | ca. 110 × 130 / ca. 130 × 90 | gezeichnet: Gehäuse mit Zellstreifen und Tasten |
+| 10 | Üben | ca. 110 × 130 / ca. 130 × 90 | gezeichnet: Gehäuse mit Zellfeld und Leuchtpunkt |
+| 11 | Üben | ca. 110 × 130 / ca. 130 × 90 | gezeichnet: Säule mit schrägem Modul |
+| 12 | Neigung, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: Kasten mit zwei Zellflügeln |
+| 13 | Neigung, Üben | ca. 150 × 110 / ca. 130 × 90 | gezeichnet: schiefe Ebene mit Messkästchen und Libelle |
+
+### Prompts
+
+1. > A balcony railing with two dark blue solar modules mounted on it, seen from the front at a slight angle, no building behind, no people
+2. > A small single-family house with a red tiled gable roof carrying two rows of dark solar modules, seen at a slight angle, no people, no car
+3. > A generic light grey solar inverter cabinet with a small blank display and cable glands at the bottom, front view, no company name
+4. > A modern digital household electricity meter with a blank display and two small arrow symbols without any text or digits, front view
+5. > A school laboratory rheostat: a ceramic tube wound with resistance wire on two metal feet, a sliding contact on a rod above it, two terminal sockets
+6. > A close view of a sloped roof with solar modules and a brick chimney whose clear shadow falls across part of one module
+7. > A solar module seen from above at a slight angle with a few autumn leaves lying on some of its cells
+8. > An opened black junction box from the back of a solar module showing three small diodes on metal strips and two cables leaving it
+9. > A simple pocket calculator with a small solar cell strip at the top, blank display, plain keys without any printed characters
+10. > A rugged portable power bank with small folding solar panels, unfolded, lying at a slight angle
+11. > A generic street parking ticket machine with a small tilted solar panel on top, blank display, no signs, no lettering
+12. > A generic satellite with gold foil body, two long solar panel wings and a small dish antenna, no flags, no markings
+13. > A simple analogue inclinometer (spirit level with angle dial without digits) lying on an inclined wooden board
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/solarzelle.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| T | `solarzelle` | a blue solar module tilted towards a bright sun, a small house with a solar roof in the background and a simple falling current-voltage curve floating beside it | offen |
+
 ## Runde 155 · Mathematik: Bilder für `parameterkurven` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r155-<lauf>`.
