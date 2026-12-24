@@ -40,3 +40,11 @@ Zustandsdichten N_c, N_v, Sprungtemperaturen und LED-Energien sind gerundete Lit
 ## Bilder
 
 25 übernommene Fotos, 11 neue in Runde 157 (siehe `docs/BILDER-WUNSCHLISTE.md`).
+
+## Lehrplan-Zuordnungen (bitte prüfen)
+
+- Hessen Q4.5.1 (Leiter, Nichtleiter, Halbleiter), Q4.5.3 (Fermienergie, Energiebänder, LK), Q4.5.5 (Supraleitung, LK).
+- Rheinland-Pfalz GF-W.8 und LF-W.8 (Bändermodell und Festkörper).
+- Sachsen GK-W1 und LK-W2 (Leitungsvorgänge in Halbleitern, Wahlbereich): deckt nur den Bänder- und Eigenleitungsteil ab, neben `diode-transistor`.
+- Nicht zugeordnet: Schleswig-Holstein (Thema nur als Beispiel für ein Profilseminar genannt).
+- Die übrigen Länder stehen mit Begründung in `NOT_IN_CURRICULUM` (`tests/curriculum.test.ts`); Begründungstext aus der kleinen Fassung übernommen, nicht je Land neu am Original geprüft.
