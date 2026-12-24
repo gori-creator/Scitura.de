@@ -156,5 +156,6 @@ $\dfrac{4 - 1.022}{2}\,\mathrm{MeV} \approx 1.49\,\mathrm{MeV}$.
 - Let students sort the particle table by charge and generation themselves and then compare with the simulation.
 - The view “Quarks to hadrons” is good for testing the claim “mass comes from the Higgs particle”.
 - With “Guess first” the conservation laws become a short game: guess, then justify.
+- Masses, lifetimes and discovery years are rounded literature values and count as a draft; for precise figures use the tables of the Particle Data Group.
 - The strengths of the interactions are only orders of magnitude (our own simplification); they depend on distance and energy.
 - Possible discussion: what does the model not explain (gravity, dark matter, neutrino masses, the matter–antimatter imbalance)?

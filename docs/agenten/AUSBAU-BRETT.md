@@ -49,7 +49,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | --- | --- | --- | --- | --- | --- |
 | `schleifenbahn` | Schleifenbahnen der Planeten | Physik | 9–13 | offen |  |
 | `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | offen |  |
-| `standardmodell` | Standardmodell | Physik | 11–13 | läuft (Sitzung A) | `ausbau/standardmodell` |
+| `standardmodell` | Standardmodell | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/standardmodell` |
 | `laser` | Laser | Physik | 11–13 | offen |  |
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |

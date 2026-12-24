@@ -156,5 +156,6 @@ $\dfrac{4 - 1{,}022}{2}\,\mathrm{MeV} \approx 1{,}49\,\mathrm{MeV}$.
 - Lass die Lernenden die Teilchentafel selbst nach Ladung und Generation ordnen und dann mit der Simulation vergleichen.
 - Die Ansicht „Quarks zu Hadronen“ eignet sich, um die Aussage „Masse kommt vom Higgs-Teilchen“ zu prüfen.
 - Mit „Selbst urteilen“ wird aus den Erhaltungssätzen ein kurzes Spiel: erst vermuten, dann begründen.
+- Massen, Lebensdauern und Entdeckungsjahre sind gerundete Literaturwerte und als Entwurf zu verstehen; für genaue Angaben die Tabellen der Particle Data Group benutzen.
 - Die Stärkeangaben der Wechselwirkungen sind nur Größenordnungen (eigene Vereinfachung); sie hängen von Abstand und Energie ab.
 - Mögliche Diskussion: Was erklärt das Modell nicht (Schwerkraft, Dunkle Materie, Neutrinomassen, Materie-Antimaterie-Ungleichgewicht)?

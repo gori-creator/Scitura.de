@@ -124,7 +124,7 @@ function exchange(v: View, r: Rect, f: ForceId, phase: number): void {
 /** Dämpfungsfaktor e^(−r/λ) über dem Abstand (logarithmisch). */
 function rangeChart(v: View, r: Rect, s: ForceState): void {
   box(v, r);
-  line(v, say(v, 'Reichweitenfaktor e^(−r/λ)', 'range factor e^(−r/λ)'), r.x + 8, r.y + 17, r.w - 16, { size: 12, color: v.th.muted });
+  line(v, say(v, 'Reichweitenfaktor exp(−r/λ)', 'range factor exp(−r/λ)'), r.x + 8, r.y + 17, r.w - 16, { size: 12, color: v.th.muted });
   const area: Rect = { x: r.x + 34, y: r.y + 30, w: r.w - 46, h: r.h - 30 - 58 };
   const X = (e: number): number => area.x + ((e - EXP_MIN) / (EXP_MAX - EXP_MIN)) * area.w;
   const Y = (f: number): number => area.y + area.h - f * area.h;
