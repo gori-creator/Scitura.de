@@ -7624,6 +7624,19 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: saure und alkalische Lösungen, Neutralisation
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und Geräte selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/saeuren-laugen/labortisch.webp` | „Lösungen testen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/saeuren-laugen/staender-5.webp` | „Lösungen testen“, Ständer mit fünf Löchern | aus `src/assets/sims/aromatische-substitution/staender.webp` auf fünf Löcher gekürzt, Prompt dort |
+| `bench` | `src/assets/sims/neutralisation/labortisch.webp` | „Versuch“ und „Salze“, Hintergrund | wie oben |
+| `stand` | `src/assets/sims/neutralisation/stativ.webp` | „Versuch“, Halter der Bürette | Kopie aus `src/assets/sims/titration/stativ.webp`, Prompt dort |
+| `stirrer` | `src/assets/sims/neutralisation/magnetruehrer.webp` | „Versuch“, unter dem Kolben | Kopie aus `src/assets/sims/titration/magnetruehrer.webp`, Prompt dort |
+| `salz` | `src/assets/sims/neutralisation/kochsalz.webp` | „Salze“, nur bei Natriumchlorid | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+
 ## Tunneleffekt (`tunneleffekt`)
 
 Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
