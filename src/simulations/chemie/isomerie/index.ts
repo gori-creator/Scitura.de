@@ -19,7 +19,7 @@ const STY_OPTIONS = [
  */
 export default defineSimulation({
   id: 'isomerie',
-  layout: { aspect: 1.38, aspectNarrow: 0.5 },
+  layout: { aspect: 1.38, aspectNarrow: 0.54 },
   // Foto (Runde 20): Gasfeuerzeug beim Isomerenpaar Butan / Isobutan (gleiches Foto wie in `alkane`)
   images: {
     feuerzeug: 'feuerzeug.webp',
@@ -210,7 +210,8 @@ export default defineSimulation({
       return { key: m.id, build: () => toMolecule(m, 'voll'), style: 'ballstick' as const, box, max, colors, theme: th(), glow: () => [{ atoms: list, color, strength: 0.8 }] };
     };
 
-    const HEAD = { small: 60, big: 70 };
+    /** Höhe der Kopfzeilen; sehr niedrige Karten zeigen nur den Namen (die Werte stehen dann im Balkenbild) */
+    const headH = (r: Box) => (r.w >= 250 ? 70 : r.h < 240 ? 28 : 60);
 
     /** Große Karte: Name, Stoffklasse, Siedetemperatur, drehbares Modell und darunter die Formel */
     function card(m: Isomer, sty: Sty, r: Box, scale: number, rel: Relation | null): void {
@@ -224,8 +225,8 @@ export default defineSimulation({
       const sub = m.trivial ? `${m.trivial[lang()]} · ${m.cls[lang()]}` : m.cls[lang()];
       if (small) {
         text(nm, x, r.y + 22, { size: fitSize(nm, 16, 800, w), weight: 800, color: t.series[0] });
-        text(sub, x, r.y + 39, { size: fitSize(sub, 12, 600, w), weight: 600, color: t.muted });
-        text(`${tx('siedet bei', 'boils at')} ${bp}`, x, r.y + 56, { size: 12, weight: 700 });
+        if (headH(r) > 30) text(sub, x, r.y + 39, { size: fitSize(sub, 12, 600, w), weight: 600, color: t.muted });
+        if (headH(r) > 30) text(`${tx('siedet bei', 'boils at')} ${bp}`, x, r.y + 56, { size: 12, weight: 700 });
       } else {
         text(nm, x, r.y + 30, { size: fitSize(nm, 22, 800, w - 92), weight: 800, color: t.series[0] });
         text(sub, x, r.y + 50, { size: 13, weight: 600, color: t.muted });
@@ -240,9 +241,9 @@ export default defineSimulation({
     }
 
     function modelBox(r: Box, sty: Sty): Box {
-      const head = r.w < 250 ? HEAD.small : HEAD.big;
+      const head = headH(r);
       const free = r.h - head - 10;
-      return { x: r.x + 8, y: r.y + head, w: r.w - 16, h: sty === 'kugel' ? free : free * (free < 190 ? 0.48 : 0.6) };
+      return { x: r.x + 8, y: r.y + head, w: r.w - 16, h: sty === 'kugel' ? free : free * (headH(r) < 30 ? 0.46 : 0.6) };
     }
 
     /** Mehrere Karten mit gemeinsamem Maßstab; Ziehen dreht alle Modelle zusammen */
