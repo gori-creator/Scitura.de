@@ -69,7 +69,7 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     g.moveTo(axisX - 4, y);
     g.lineTo(axisX, y);
     g.stroke();
-    subText(g, formatNumber(v, o.lang, { decimals: 1, fixed: true, signed: v !== 0 }), axisX - 7, y, { size: 10, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+    subText(g, formatNumber(v, o.lang, { decimals: 1, fixed: true, signed: v !== 0 }), axisX - 7, y, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
     g.strokeStyle = withAlpha(t.grid, 0.5);
     g.beginPath();
     g.moveTo(axisX + 1, y);
@@ -78,7 +78,7 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     g.strokeStyle = withAlpha(t.axis, 0.7);
   }
   // „E in V“ links über der Achse (rechtsbündig), damit es den Spaltenkopf „Kathode“ nicht berührt
-  subText(g, 'E in V', axisX + 6, top - 12, { size: 10.5, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
+  subText(g, 'E in V', axisX + 6, top - 12, { size: 11, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
   g.restore();
   // Spaltenköpfe
   subText(g, de ? 'Kathode (−): Reduktion' : 'Cathode (−): reduction', catX + colW / 2, box.y + 36, { size: 11.5, family: t.font, weight: 700, color: roles.red, baseline: 'middle' });
@@ -89,7 +89,7 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
     // Text je Eintrag in Zeilen: Passt eine Zeile bei 11 px nicht (kleiner geht wegen des Kerns nicht),
     // bricht die Gleichung am Pfeil und der Wert vor „(η …)“ um – statt am Rand abgeschnitten zu werden.
     const LH = 13;
-    const maxW = x0 + colW - (x0 + 46) - 4;
+    const maxW = Math.min(x0 + colW, box.x + box.w - 8) - (x0 + 46) - 2;
     const fits = (text: string, weight: number) => {
       g.font = `${weight} 11px ${t.font}`;
       return g.measureText(text).width <= maxW;
@@ -103,7 +103,11 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
       const valueText = o.hideValues ? '?' : volt(o.withEta ? r.Edep : r.Erev, o.lang);
       const etaText = o.withEta && !o.hideValues && r.eta !== null && r.eta > 0.0005 ? ` (η = ${formatNumber(r.eta, o.lang, { decimals: 2, fixed: true })} V)` : o.withEta && r.eta === null ? (de ? ' (η unbekannt)' : ' (η unknown)') : '';
       const eText = `E = ${valueText}${etaText}${isAlso ? (de ? ' · auch' : ' · also') : ''}`;
-      const eq = fits(r.equation, 700) ? [r.equation] : split(r.equation, '→');
+      // zu breite Teile zusätzlich vor dem letzten „+“ umbrechen
+      const eq = (fits(r.equation, 700) ? [r.equation] : split(r.equation, '→')).flatMap((x) => {
+        const k = x.lastIndexOf(' + ');
+        return fits(x, 700) || k < 0 ? [x] : [x.slice(0, k), x.slice(k + 1)];
+      });
       const ev = (fits(eText, 600) ? [eText] : split(eText, ' (η')).flatMap((x) => (fits(x, 600) ? [x] : split(x, ' · ').map((y, k) => (k === 1 ? y.replace(/^· /, '') : y))));
       return { r, y: Y(o.withEta ? r.Edep : r.Erev), eq, ev, h: (eq.length + ev.length) * LH };
     });
@@ -116,6 +120,12 @@ export function drawCompetitionLadder(g: CanvasRenderingContext2D, box: Box, o: 
       // nicht in den Spaltenkopf („Kathode/Anode …“) hineinragen
       labelY.push(Math.max(wanted, box.y + 47 + it.h / 2));
     });
+    // und nicht unter den Kartenrand: von unten her wieder hochschieben
+    for (let i = items.length - 1; i >= 0; i--) {
+      const next = items[i + 1];
+      const max = next ? labelY[i + 1]! - (items[i]!.h + next.h) / 2 - 4 : box.y + box.h - 5 - items[i]!.h / 2;
+      labelY[i] = Math.min(labelY[i]!, max);
+    }
     items.forEach((it, i) => {
       const r = it.r;
       const isWin = !o.hideWinner && r === winner;
@@ -249,9 +259,9 @@ export function drawRefineLadder(
     g.moveTo(axisX - 4, y);
     g.lineTo(axisX, y);
     g.stroke();
-    subText(g, formatNumber(v, o.lang, { decimals: 1, fixed: true, signed: v !== 0 }), axisX - 7, y, { size: 10, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+    subText(g, formatNumber(v, o.lang, { decimals: 1, fixed: true, signed: v !== 0 }), axisX - 7, y, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
   }
-  subText(g, 'E° in V', axisX, top - 10, { size: 10, family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
+  subText(g, 'E° in V', axisX, top - 10, { size: 11, family: t.font, weight: 700, color: t.muted, baseline: 'middle' });
   // Linien für Anoden- und Kathodenpotenzial
   // Zeilenlagen der Metalle vorab, damit die Linienbeschriftungen ihnen ausweichen
   const sorted = [...o.metals].sort((a, b) => b.E0 - a.E0);
@@ -276,7 +286,7 @@ export function drawRefineLadder(
     g.setLineDash([]);
     // kein Platz an der Linie: als Legende oben (Anode) bzw. unten (Kathode) in der Karte
     const ty = dy !== null ? y + dy : color === roles.ox ? top - 10 : bottom + 8;
-    subText(g, text, box.x + box.w - 14, ty, { size: 10.5, family: t.font, weight: 700, color, align: 'right', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+    subText(g, text, box.x + box.w - 14, ty, { size: 11, family: t.font, weight: 700, color, align: 'right', baseline: 'middle', halo: t.bg, haloWidth: 3 });
   };
   if (!o.hide) {
     lineAt(o.Eanode, roles.ox, de ? `Anode ${volt(o.Eanode, o.lang)}` : `Anode ${volt(o.Eanode, o.lang)}`);

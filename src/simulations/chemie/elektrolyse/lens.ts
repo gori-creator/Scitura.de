@@ -64,7 +64,7 @@ export function drawElectrolysisLens(g: CanvasRenderingContext2D, box: Box, o: L
     g.fillStyle = mixColor(t.text, t.bg, t.dark ? 0.45 : 0.3);
     g.fillRect(x - ew / 2, inner.y - 6, ew, inner.h + 6);
     subText(g, sign, x, inner.y + 12, { size: 16, family: t.font, weight: 800, color: col, baseline: 'middle', halo: t.bg, haloWidth: 3 });
-    subText(g, label, x, inner.y + inner.h + 12, { size: 10.5, family: t.font, weight: 700, color: col, baseline: 'middle' });
+    subText(g, label, x, inner.y + inner.h + 12, { size: 11, family: t.font, weight: 700, color: col, baseline: 'middle' });
   };
   elec(inner.x + ew / 2, '−', roles.red, de ? 'Kathode' : 'Cathode');
   elec(inner.x + inner.w - ew / 2, '+', roles.ox, de ? 'Anode' : 'Anode');

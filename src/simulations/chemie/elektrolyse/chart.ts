@@ -229,11 +229,11 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
     const yy = freeY(Y(m.value) - 9);
     subText(g, m.label, left + 6, yy, { size: 11, family: t.font, weight: 700, color: m.color, align: 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
-  for (const m of o.vMarks ?? []) {
+  for (const [i, m] of (o.vMarks ?? []).entries()) {
     if (!m.label || m.value < o.xMin || m.value > o.xMax) continue;
     const xx = X(m.value);
     const alignRight = xx > (left + right) / 2;
-    subText(g, m.label, xx + (alignRight ? -5 : 5), bottom - 12, { size: 11, family: t.font, weight: 700, color: m.color, align: alignRight ? 'right' : 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
+    subText(g, m.label, xx + (alignRight ? -5 : 5), top + 10 + i * 16, { size: 11, family: t.font, weight: 700, color: m.color, align: alignRight ? 'right' : 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
 
   // Punkte
