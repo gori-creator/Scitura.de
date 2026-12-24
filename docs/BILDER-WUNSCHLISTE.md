@@ -1,5 +1,71 @@
 # Bilder-Wunschliste
 
+## Runde 149 · Physik: Bilder für `laser` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r149-<lauf>`.
+
+Niveaus, Photonen, Spiegel im Schema, Strahlen, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Stoffe dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/laser.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen. Kein Strahl, der zur Kamera zeigt; kein Bild, in dem jemand in einen Strahl schaut.**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `he-ne-roehre.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 2 | `laserpointer.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 3 | `rubinstab.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 4 | `blitzlampe.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 5 | `nd-yag-stab.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 6 | `laserdiode.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 7 | `laserspiegel.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 8 | `laser-entfernungsmesser.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 9 | `laserdrucker.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 10 | `laserschneider.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 11 | `laserschutzbrille.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 12 | `glasfaserkabel.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 13 | `laserwarnzeichen.webp` | 512 × 384 | transparent | laser | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Resonator, Atom, Besetzung, Licht | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Glasröhre mit Endfenstern |
+| 2 | Atom, Licht, Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Stift |
+| 3 | Atom, Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter roter Stab |
+| 4 | Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Wendel |
+| 5 | Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter blasser Stab |
+| 6 | Besetzung, Licht, Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Gehäuse mit drei Beinen |
+| 7 | Besetzung, Resonator, Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Spiegel im Halter |
+| 8 | Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Handgerät |
+| 9 | Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Drucker |
+| 10 | Anwendungen | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Kasten mit Fenster |
+| 11 | Anwendungen, Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Brille |
+| 12 | Resonator, Licht, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Bündel |
+| 13 | Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes gelbes Dreieck mit Strahlensymbol |
+
+### Prompts
+
+1. > A helium-neon laser tube lying horizontally, a thin clear glass tube with a narrower inner capillary and metal end caps, switched off, no beam, no light emerging
+2. > A plain pen-shaped laser pointer in dark metal, switched off, lying diagonally, no beam, the aperture not facing the camera
+3. > A polished cylindrical ruby laser rod of deep red transparent crystal, lying diagonally
+4. > A spiral-shaped xenon flash lamp made of clear glass with metal terminals, not lit
+5. > A polished cylindrical Nd:YAG laser rod, pale lilac transparent crystal, lying diagonally
+6. > A small metal can laser diode with three wire legs, switched off, macro view from a side angle
+7. > A round laser mirror in a black adjustable kinematic mount on a short post, the mirror surface showing a faint coloured coating, seen at an angle
+8. > A generic handheld laser distance measuring device with a blank dark display, switched off, no beam, no company name
+9. > A compact generic office laser printer in grey and white with a sheet of blank paper in the output tray, no company name
+10. > A generic enclosed laser cutting machine with a closed tinted safety window, a metal sheet visible inside, no beam, no company name
+11. > A pair of laser safety goggles with green tinted lenses and a black wraparound frame, no printing
+12. > A bundle of optical fibres with loose glowing tips in blue and white, with a yellow fibre patch cable beside it, no connector labels
+13. > A yellow triangular metal warning sign with the black laser radiation symbol (a starburst with one long ray), no text, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `laser` | a laser resonator on a school optics bench, two mirrors facing each other with a glass tube between them and a thin red beam leaving to the side, seen from the side | offen |
+
 ## Runde 148 · Physik: Bilder für `standardmodell` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.

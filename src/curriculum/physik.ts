@@ -1073,6 +1073,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'laser',
+              status: 'ready',
+              slug: L('laser-besetzungsinversion', 'laser-population-inversion'),
+              title: L('Laser: Pumpen, Inversion, stimulierte Emission', 'Laser: pumping, inversion, stimulated emission'),
+              summary: L(
+                'Ein Photon löst bei einem angeregten Atom ein zweites, gleiches aus. Mit genug Atomen oben und zwei Spiegeln wird daraus Laserlicht – samt Anwendungen und Sicherheit.',
+                'A photon makes an excited atom send out an identical second one. With enough atoms up and two mirrors this becomes laser light – plus applications and safety.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Laser', 'stimulierte Emission', 'induzierte Emission', 'spontane Emission', 'Absorption', 'Besetzungsinversion', 'Pumpen', 'metastabiles Niveau', 'Dreiniveau-Laser', 'Vierniveau-Laser', 'Rubinlaser', 'Helium-Neon-Laser', 'Resonator', 'Spiegel', 'Laserschwelle', 'Moden', 'Kohärenz', 'Kohärenzlänge', 'Boltzmann-Verteilung', 'Laserklassen', 'Lasersicherheit', 'Entfernungsmessung', 'Strichcode', 'Laserpointer'],
+                ['laser', 'stimulated emission', 'spontaneous emission', 'absorption', 'population inversion', 'pumping', 'metastable level', 'three-level laser', 'four-level laser', 'ruby laser', 'helium-neon laser', 'resonator', 'mirror', 'laser threshold', 'modes', 'coherence', 'coherence length', 'Boltzmann distribution', 'laser classes', 'laser safety', 'distance measurement', 'barcode', 'laser pointer'],
+              ),
+            },
+            {
               id: 'photoeffekt',
               status: 'ready',
               slug: L('photoeffekt-gegenfeldmethode', 'photoelectric-effect-retarding-field'),

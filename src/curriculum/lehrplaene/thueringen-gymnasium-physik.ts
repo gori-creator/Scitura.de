@@ -578,7 +578,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.',
                 'Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well.',
               ),
-              simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
+              simulations: ['linienspektren', 'potentialtopf', 'roentgen', 'laser'],
             },
             {
               code: '2.2.4 (3)',
@@ -796,7 +796,7 @@ export const thueringenGymnasiumPhysik: StateCurriculum = {
                 'Rutherfords Streuversuch, Linienspektrum und Energieniveaus des Wasserstoffatoms, bohrsches Modell, Röntgenstrahlung und Laser. Auf eA zusätzlich Orbitale und Potentialtopf.',
                 'Rutherford’s scattering experiment, line spectrum and energy levels of hydrogen, Bohr’s model, X-rays and lasers. At the higher level also orbitals and the potential well.',
               ),
-              simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
+              simulations: ['linienspektren', 'potentialtopf', 'roentgen', 'laser'],
             },
             {
               code: '2.2.4 (3)',
