@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, subText, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
   drawBeaker,
@@ -103,7 +103,7 @@ function layoutFor(mode: Mode, cmp: CompareSet, w: number, h: number, quizSide: 
   // Üben: Text links bzw. oben, Kurve(n) rechts bzw. unten
   if (!quizSide) return { scene: null, chart: NONE, chart2: null, card: null };
   if (wide) return { scene: null, chart: { x: Math.round(w * 0.56), y: Math.round(h * 0.12), w: Math.round(w * 0.44), h: Math.round(h * 0.76) }, chart2: null, card: null };
-  return { scene: null, chart: { x: 0, y: Math.round(h * 0.58), w, h: Math.round(h * 0.36) }, chart2: null, card: null };
+  return { scene: null, chart: { x: 0, y: Math.round(h * 0.68), w, h: Math.round(h * 0.3) }, chart2: null, card: null };
 }
 
 /**
@@ -335,15 +335,8 @@ export default defineSimulation({
       unkHigh: 'Zu groß – prüfe den Schnittpunkt.',
       unkLow: 'Zu klein – prüfe den Schnittpunkt.',
       unkSolution: 'Richtig wäre {c} mol/L.',
-      qTitle: 'Aufgabe {n} · {lvl}',
-      qLvl1: 'Grundniveau',
-      qLvl2: 'erhöhtes Niveau',
-      qYour: 'Deine Antwort: {a}',
-      qHow: 'Gib deine Antwort unten ein und tippe auf „Prüfen“.',
       qBad: 'Bitte eine Zahl eingeben.',
       qOk: 'Richtig!',
-      qNo: 'Noch nicht – versuch es noch einmal.',
-      qSol: 'Lösung',
       qCurve: 'So sieht die Titration aus',
       qChoices: 'Welche Kurve?',
     },
@@ -412,15 +405,8 @@ export default defineSimulation({
       unkHigh: 'Too high – check the crossing.',
       unkLow: 'Too low – check the crossing.',
       unkSolution: 'The answer is {c} mol/L.',
-      qTitle: 'Task {n} · {lvl}',
-      qLvl1: 'basic level',
-      qLvl2: 'advanced level',
-      qYour: 'Your answer: {a}',
-      qHow: 'Enter your answer below and press “Check”.',
       qBad: 'Please enter a number.',
       qOk: 'Correct!',
-      qNo: 'Not yet – try again.',
-      qSol: 'Solution',
       qCurve: 'This is what the titration looks like',
       qChoices: 'Which curve?',
     },
@@ -428,6 +414,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvasLab'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
     const p = ctx.params;
     const fmt = ctx.fmt;
@@ -1339,57 +1326,25 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const th = ctx.theme;
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
       const side = showQuizSide();
       const wide = W >= 600 && W / H >= 1.1;
-      const maxW = (wide && side ? W * 0.54 : W) - 2 * pad;
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${th.font}`;
-      g.fillStyle = th.series[0]!;
-      g.fillText(tr('qTitle', { n: p.qn, lvl: ctx.t(task.level === 1 ? 'qLvl1' : 'qLvl2') }), pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 18;
-      g.font = `600 ${fs}px ${th.font}`;
-      g.fillStyle = th.text;
-      y = wrapText(task.text[ctx.lang], pad, y, maxW, fs * 1.35) + 8;
-      g.font = `500 ${narrow ? 13 : 15}px ${th.font}`;
-      g.fillStyle = th.muted;
-      const ans = p.qa.trim();
-      y = wrapText(ans ? tr('qYour', { a: `${ans}${task.unit ? ` ${task.unit}` : ''}` }) : ctx.t('qHow'), pad, y, maxW, (narrow ? 13 : 15) * 1.35) + 6;
-      if (badInput) {
-        g.fillStyle = th.series[3]!;
-        g.fillText(ctx.t('qBad'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${th.font}`;
-        g.fillStyle = verdict ? th.series[2]! : th.series[3]!;
-        y = wrapText(ctx.t(verdict ? 'qOk' : 'qNo'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${th.font}`;
-          g.fillStyle = th.text;
-          g.fillText(`${ctx.t('qSol')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${th.font}`;
-          wrapText(task.solution[ctx.lang], pad, y, maxW, (narrow ? 13 : 14) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = (wide && side ? W * 0.27 : W / 2) - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? th.series[2]! : th.series[3]!) : withAlpha(th.muted, 0.25);
-        g.fill();
-      }
-      if (!side) return;
-      if (task.kind === 'shape' && task.choices) drawChoices(lay(W, H).chart);
-      else drawQuizCurve();
+      // Bei „Welche Kurve passt?“ stehen die Antworten im Bild, es darf also nie wegfallen
+      const pick = task.kind === 'shape';
+      const room = sheet.draw(wide && side ? W * 0.54 : W, pick && side && !wide ? lay(W, H).chart.y : H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[ctx.lang],
+        unit: task.unit,
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[ctx.lang],
+        score,
+      }, side && !wide && !pick ? lay(W, H).chart.y - 14 : undefined);
+      if (!room) return;
+      if (side && task.kind === 'shape' && task.choices) drawChoices(lay(W, H).chart);
+      else if (side) drawQuizCurve();
     }
 
     function drawChoices(r: Rect): void {
@@ -1435,7 +1390,8 @@ export default defineSimulation({
       g.fillStyle = th.muted;
       g.textAlign = 'left';
       g.textBaseline = 'bottom';
-      g.fillText(`${ctx.t('qCurve')}: ${SYSTEMS[tp.sys].name[ctx.lang]}`, r.x + 4, r.y - 2);
+      const title = `${ctx.t('qCurve')}: ${SYSTEMS[tp.sys].name[ctx.lang]}`;
+      g.fillText(g.measureText(title).width <= r.w ? title : ctx.t('qCurve'), r.x + 4, r.y - 2);
       g.restore();
     }
 
@@ -1532,6 +1488,7 @@ export default defineSimulation({
         surface.begin();
         const mode = p.mode as Mode;
         if (mode === 'ueben') return drawQuiz(W, H);
+        sheet.leave();
         if (mode === 'labor') {
           drawScene(lo.scene!);
           drawLabChart();

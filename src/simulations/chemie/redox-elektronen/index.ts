@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import {
   aqueousColor,
   drawLabelPill,
@@ -226,6 +226,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(760, 490);
     const p = ctx.params;
     const lang = () => ctx.lang;
@@ -1108,63 +1109,26 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const maxW = Math.min(W - 2 * pad, 760);
-      let y = pad + 12;
       hits = [];
-      const lvl = task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level');
-      label(`${tx('Aufgabe', 'Task')} ${p.qn} · ${lvl}${task.predict ? tx(' · erst vermuten', ' · predict first') : ''}`, pad, y, { size: narrow ? 13 : 15, weight: 700, color: t.series[0] });
-      y += narrow ? 22 : 28;
-      const fs = narrow ? 15 : 17;
-      y = wrap(task.text[lang()], pad, y, maxW, { size: fs, weight: 600, lh: fs * 1.35 }) + 4;
-      if (task.choices) {
-        task.choices.forEach((c, i) => {
-          y = wrap(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, { size: fs - 2, weight: 600, color: t.series[4], lh: (fs - 2) * 1.4 });
-        });
-        y += 4;
-      }
-      const ans = p.qa.trim();
-      y =
-        wrap(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'),
-          pad,
-          y + 4,
-          maxW,
-          { size: narrow ? 13 : 15, color: t.muted },
-        ) + 6;
-      if (badInput) {
-        label(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y + 10, { size: 14, color: t.series[1], weight: 700 });
-        y += 26;
-      }
-      if (verdict !== null) {
-        y =
-          wrap(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y + 16, maxW, {
-            size: narrow ? 19 : 23,
-            weight: 800,
-            color: verdict ? t.series[2] : t.series[1],
-          }) + 2;
-        if (verdict || tries >= 2) {
-          label(`${tx('Lösung', 'Solution')}:`, pad, y + 8, { size: narrow ? 13 : 15, weight: 700, color: t.text });
-          y = wrap(task.solution[lang()], pad, y + 28, maxW, { size: narrow ? 13 : 14, lh: (narrow ? 13 : 14) * 1.4 }) + 2;
-          const room = H - y - 40;
-          if (task.show && room >= 90) drawTaskPicture(task.show, { x: pad, y, w: Math.min(maxW, 440), h: Math.min(room, 180) });
-        }
-      }
-      const g = surface.g;
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[1]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        note: task.predict ? tx('erst vermuten', 'predict first') : undefined,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+        figure: task.show && (verdict === true || tries >= 2)
+          ? (r) => {
+              const h = Math.min(r.h, 180);
+              drawTaskPicture(task.show!, { x: r.x, y: r.y + (r.h - h) / 2, w: r.w, h });
+            }
+          : null,
+      });
     }
 
     /** kleines Bild zur Lösung */
@@ -1398,13 +1362,14 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'reaktion') drawReactionView(W, H);
         else if (m === 'ausgleich') drawBalanceView(W, H);
         else if (m === 'loesung') drawSaltView(W, H);
         else if (m === 'vergleich') drawCompareView(W, H);
         else drawQuiz(W, H);
-        keyTargets();
+        if (m !== 'ueben') keyTargets();
       },
       destroy: () => surface.destroy(),
     };

@@ -1,8 +1,7 @@
-import { defineSimulation, prefersReducedMotion, Surface } from '../../../sim-core';
+import { defineSimulation, prefersReducedMotion, Surface, TaskSheet } from '../../../sim-core';
 import { drawAusbeute } from './scene-ausbeute';
 import { drawEnergie } from './scene-energie';
 import { drawGegenstrom } from './scene-gegenstrom';
-import { drawQuiz } from './scene-quiz';
 import type { V } from './common';
 import {
   checkTask,
@@ -133,6 +132,7 @@ export default defineSimulation({
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
     surface.autoZoom(720, 465);
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     const p = ctx.params;
     const mode = () => p.mode as Mode;
     const still = () => prefersReducedMotion();
@@ -223,10 +223,23 @@ export default defineSimulation({
         const v: V = { g, th: ctx.theme, lang: ctx.lang, fmt: ctx.fmt, W: surface.width, H: surface.height, hid: ctx.hidden, time, still: still(), image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null };
         if (v.W < 120 || v.H < 120) return;
         const m = mode();
+        if (m !== 'ueben') sheet.leave();
         if (m === 'ausbeute') drawAusbeute(v, { re: reaction(), res: yieldNow() });
         else if (m === 'energie') drawEnergie(v, { res: energyNow(), recovery: p.rg / 100 });
         else if (m === 'gegenstrom') drawGegenstrom(v, { flow: flow(), ex: example(), thIn: hotIn(), tcIn: p.tcI, r: p.rr, res: exchNow() });
-        else drawQuiz(v, { n: p.qn, task, answer: p.qa, verdict, tries, bad: badInput, score });
+        else
+          sheet.draw(v.W, v.H, {
+            n: p.qn,
+            advanced: task.level !== 1,
+            question: task.text[ctx.lang],
+            choices: task.choices.map((c) => c[ctx.lang]),
+            answer: p.qa,
+            badInput,
+            verdict,
+            tries,
+            solution: task.solution[ctx.lang],
+            score,
+          });
       },
       destroy: () => surface.destroy(),
     };
