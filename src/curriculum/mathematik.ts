@@ -807,6 +807,22 @@ export const mathematik: Subject = {
               ['Cavalieri', 'Cavalieri’s principle', 'cross-section', 'volume', 'oblique cylinder', 'oblique prism', 'oblique pyramid', 'oblique cone', 'volume of a sphere', 'hemisphere', 'stack of coins', 'slices', 'limit'],
             ),
           },
+          {
+            id: 'bauzeichnungen',
+            status: 'ready',
+            slug: L('bauzeichnungen-projektionen', 'building-drawings-projections'),
+            title: L('Baupläne: Ansichten, Schrägbild und wahre Größe', 'Building plans: views, oblique drawing and true size'),
+            summary: L(
+              'Drei Ansichten mit Ordnungslinien, Schrägbild, Wohnungsgrundriss im Maßstab, Dachflächen in wahrer Größe, Schnitt durch ein Haus mit Treppe und Körper aus Würfeln. Übungen mit zwölf Aufgabenarten.',
+              'Three views with projection lines, oblique drawing, a floor plan to scale, roof surfaces in true size, a section through a house with stairs and solids made of cubes. Practice with twelve kinds of tasks.',
+            ),
+            grades: [8, 10],
+            kmk: ['M-L3', 'M-L2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Bauzeichnung', 'Bauplan', 'Grundriss', 'Aufriss', 'Seitenriss', 'Dreitafelprojektion', 'Zweitafelbild', 'Ansichten', 'Schrägbild', 'Parallelprojektion', 'Kavalierprojektion', 'Isometrie', 'wahre Größe', 'Satteldach', 'Walmdach', 'Pultdach', 'Dachneigung', 'Maßstab', 'Treppe', 'Würfelbauten', 'Ordnungslinie'],
+              ['building drawing', 'building plan', 'plan view', 'front view', 'side view', 'three views', 'orthographic projection', 'oblique drawing', 'parallel projection', 'cavalier projection', 'isometric', 'true size', 'gable roof', 'hip roof', 'shed roof', 'roof pitch', 'scale', 'stairs', 'cube buildings', 'projection line'],
+            ),
+          },
         ]),
         topic('volumen', L('Volumen', 'Volume'), [
           {

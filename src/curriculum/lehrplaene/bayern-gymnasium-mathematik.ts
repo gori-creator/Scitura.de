@@ -348,7 +348,7 @@ export const bayernGymnasiumMathematik: StateCurriculum = {
             'Kreisumfang, Kreisfläche und Näherungen für π; Prismen und Zylinder: Schrägbild, Netz, Oberfläche und Volumen.',
             'Circumference, area of a circle and approximations of π; prisms and cylinders: oblique drawings, nets, surface area and volume.',
           ),
-          simulations: ['kreiszahl-pi', 'prisma-zylinder', 'koerpernetze'],
+          simulations: ['kreiszahl-pi', 'prisma-zylinder', 'koerpernetze', 'bauzeichnungen'],
         },
       ],
     },

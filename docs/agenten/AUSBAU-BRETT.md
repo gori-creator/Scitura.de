@@ -58,7 +58,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/zahlensysteme` |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/verteilungen` |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
-| `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
+| `bauzeichnungen` | Baupläne | Mathe | 8–10 | fertig (Informatik-Niveau) | `ausbau/bauzeichnungen` |
 | `sensoren` | Sensoren | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/sensoren` |
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/parameterkurven` |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | fertig (Informatik-Niveau) | `ausbau/tunneleffekt` |
