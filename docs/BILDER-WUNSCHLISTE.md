@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.
 
-Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -38,7 +38,7 @@ Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; di
 | 9 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ring mit Liege |
 | 10 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: blaues Rohr auf Stützen |
 | 11 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Scheibe mit gespannten Drähten |
-| 12 | Reserve für Üben und Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: große Ringanlage mit Liege |
+| 12 | Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: große Ringanlage mit Liege |
 
 ### Prompts
 

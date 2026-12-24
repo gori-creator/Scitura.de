@@ -47,7 +47,7 @@ export function tableShots(v: Pick<View, 'lang'>, id: string): Shot[] {
   const own = (PHOTO_OF[id] ?? PHOTO_OF.e!).map(([key, de, en]) => ({ key, caption: say(v, de, en) }));
   const extra: Shot[] = [
     { key: 'goldfolie', caption: say(v, 'Streuversuch: Atomkern', 'scattering finds the nucleus') },
-    { key: 'sterne', caption: say(v, 'Materie im Weltall', 'matter in the universe') },
+    { key: 'blasenkammer', caption: say(v, 'Spuren neuer Teilchen', 'tracks of new particles') },
     { key: 'waage', caption: say(v, 'Masse vergleichen', 'compare masses') },
   ];
   const seen = new Set<ImageKey>();

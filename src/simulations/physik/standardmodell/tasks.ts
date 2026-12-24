@@ -148,7 +148,7 @@ const FAMILY_CONCEPTS: Concept[] = [
     why: txt('Beispiel: Das Positron hat die Masse des Elektrons und die Ladung +e.', 'Example: the positron has the mass of the electron and charge +e.'),
   },
 ];
-const familyTask = (rand: Rand, round: number): Body => conceptBody(FAMILY_CONCEPTS, rand, round, [photo('apfel', 'Alltagsmaterie', 'everyday matter'), photo('sterne', 'Weltall', 'universe'), photo('pet', 'PET-Untersuchung', 'PET scan')]);
+const familyTask = (rand: Rand, round: number): Body => conceptBody(FAMILY_CONCEPTS, rand, round, [photo('apfel', 'Alltagsmaterie', 'everyday matter'), photo('sonne', 'Sonne', 'Sun'), photo('pet', 'PET-Untersuchung', 'PET scan')]);
 
 const FORCE_CONCEPTS: Concept[] = [
   {

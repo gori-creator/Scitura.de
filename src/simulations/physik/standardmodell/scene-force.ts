@@ -64,7 +64,7 @@ export const forceShots = (v: Pick<View, 'lang'>, f: ForceId): Shot[] => {
     gr: [
       { key: 'apfel', caption: say(v, 'fallender Apfel', 'falling apple') },
       { key: 'erde', caption: say(v, 'Erde', 'Earth') },
-      { key: 'sterne', caption: say(v, 'Galaxie: Schwerkraft', 'galaxy held by gravity') },
+      { key: 'atmosphaere', caption: say(v, 'Lufthülle: von der Erde gehalten', 'air held by the Earth') },
     ],
   };
   return [...by[f], { key: 'tunnel', caption: say(v, 'gemessen im Beschleuniger', 'measured in accelerators') }, { key: 'detektor', caption: say(v, 'Detektor', 'detector') }];

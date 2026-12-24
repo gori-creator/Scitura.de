@@ -6926,7 +6926,7 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 
 ## Physik: Standardmodell (`standardmodell`)
 
-Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 25 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -6954,7 +6954,6 @@ Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standa
 | `waage` | `src/assets/sims/standardmodell/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
 | `magnet` | `src/assets/sims/standardmodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
 | `lupe` | `src/assets/sims/standardmodell/lupe.webp` (aus `potentialtopf/lupe.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
-| `sterne` | `src/assets/sims/standardmodell/sternenhimmel.webp` (aus `hr-diagramm/sternenhimmel.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
 | `tunnel` | `src/assets/sims/standardmodell/beschleunigertunnel.webp` | 512 × 384 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | Tunnel mit Röhre |
 | `detektor` | `src/assets/sims/standardmodell/teilchendetektor.webp` | 512 × 384 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | Ringe mit Speichen |
 | `blasenkammer` | `src/assets/sims/standardmodell/blasenkammer.webp` | 512 × 384 | Hadronen, Erhaltungssätze, Nachweis, Üben | runde Scheibe mit Spiralspuren |
@@ -6966,4 +6965,4 @@ Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standa
 | `pet` | `src/assets/sims/standardmodell/pet-scanner.webp` | 512 × 384 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | Ring mit Liege |
 | `dipol` | `src/assets/sims/standardmodell/dipolmagnet.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | blaues Rohr auf Stützen |
 | `draht` | `src/assets/sims/standardmodell/driftkammer.webp` | 512 × 384 | Nachweis | Scheibe mit gespannten Drähten |
-| `therapie` | `src/assets/sims/standardmodell/protonentherapie.webp` | 512 × 384 | (Reserve für Üben und Nachweis) | große Ringanlage mit Liege |
+| `therapie` | `src/assets/sims/standardmodell/protonentherapie.webp` | 512 × 384 | Üben | große Ringanlage mit Liege |

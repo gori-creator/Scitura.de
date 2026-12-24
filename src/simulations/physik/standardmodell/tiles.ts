@@ -28,7 +28,6 @@ export const IMAGES = {
   waage: 'balkenwaage.webp',
   magnet: 'stabmagnet.webp',
   lupe: 'lupe.webp',
-  sterne: 'sternenhimmel.webp',
   // eigene Fotos (Runde 148)
   tunnel: 'beschleunigertunnel.webp',
   detektor: 'teilchendetektor.webp',
@@ -286,10 +285,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
   lupe: (p) => {
     p.disc(68, 50, 32, p.fill(0, 0.18));
     p.path([[91, 73], [124, 106]]);
-  },
-  sterne: (p) => {
-    p.box(10, 18, 140, 86, 6, p.fill(0, 0.5));
-    for (const [x, y, r] of [[30, 36, 2], [58, 66, 1.5], [80, 46, 3], [102, 80, 2], [128, 34, 1.5], [44, 90, 1.5], [116, 60, 2]] as const) p.disc(x, y, r, p.fill(3, 0.9));
   },
   tunnel: (p) => {
     p.disc(80, 60, 52, p.grey);

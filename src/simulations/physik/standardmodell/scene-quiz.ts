@@ -24,7 +24,7 @@ export function quizShots(v: Pick<View, 'lang'>, task: Task): { key: ImageKey; c
   const extras: { key: ImageKey; caption: string }[] = [
     { key: 'lupe', caption: say(v, 'genau hinsehen', 'look closely') },
     { key: 'detektor', caption: say(v, 'Teilchendetektor', 'particle detector') },
-    { key: 'sterne', caption: say(v, 'Weltall', 'universe') },
+    { key: 'therapie', caption: say(v, 'Teilchen in der Medizin', 'particles in medicine') },
     { key: 'zaehlgeraet', caption: say(v, 'messen', 'measure') },
     { key: 'tunnel', caption: say(v, 'Beschleuniger', 'accelerator') },
   ];
