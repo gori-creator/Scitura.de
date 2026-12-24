@@ -20,7 +20,7 @@ Klassenstufen: 11–13 · Niveau: Grundkurs und Leistungskurs
 7. „Neutrinos wechselwirken gar nicht.“ → schwache Wechselwirkung; Detektor misst fehlenden Impuls.
 
 ## Modelle und Grenzen
-- Massen gerundet (PDG 2024); Quarkmassen hängen vom Rechenschema ab.
+- Massen gerundet (nach PDG 2024, nicht gegen die Quelle geprüft: Entwurf); Quarkmassen hängen vom Rechenschema ab.
 - Teilchen als Punkte bzw. Kugeln; Bahnen schematisch, keine Größenverhältnisse.
 - Familien-Leptonenzahlen gelten im Schulmodell als erhalten; Neutrinooszillationen verletzen sie.
 - Relative Stärken der Wechselwirkungen nur als Größenordnung (Entwurf).

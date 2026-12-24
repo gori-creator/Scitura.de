@@ -2,7 +2,9 @@
  * Rechenlogik zum Standardmodell: Elementarteilchen, Hadronen aus Quarks,
  * Wechselwirkungen, Erhaltungssätze, Beta-Zerfall und Spuren im Detektor.
  *
- * Zahlenwerte: Particle Data Group (PDG 2024), gerundet. Quarkmassen sind
+ * Zahlenwerte: gerundet nach Particle Data Group (PDG 2024), aus dem Gedächtnis
+ * übernommen und nicht gegen die Quelle geprüft (Entwurf), ebenso Lebensdauern,
+ * Halbwertszeiten, Zerfallsenergien und Entdeckungsjahre. Quarkmassen sind
  * schemaabhängig (hier gerundete MS-bar-Werte, Top aus direkten Messungen).
  * Neutrinomassen: nur eine obere Schranke. Relative Stärken der Wechselwirkungen
  * sind Größenordnungen (Entwurf).
