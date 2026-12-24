@@ -60,7 +60,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
 | `sensoren` | Sensoren | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/sensoren` |
-| `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | offen |  |
+| `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/parameterkurven` |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | offen |  |
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | offen |  |
 | `platonische-koerper` | Platonische Körper | Mathe | 7–10 | offen |  |
