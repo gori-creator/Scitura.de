@@ -66,6 +66,128 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/solarzelle.
 |---|---|---|---|
 | T | `solarzelle` | a blue solar module tilted towards a bright sun, a small house with a solar roof in the background and a simple falling current-voltage curve floating beside it | offen |
 
+## Runde 154 · Physik: Bilder für `sensoren` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r154-<lauf>`.
+
+Schaltzeichen, Kennlinien, Zahlen und Pfeile zeichnet die Simulation selbst; die Fotos zeigen Bauteile und Geräte dazu. 33 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/sensoren.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände. Anzeigen bleiben leer.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `heissleiter.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 2 | `platin-messfuehler.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 3 | `fotowiderstand.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 4 | `raumthermostat.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 5 | `strassenlaterne.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 6 | `ultraschall-sensormodul.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 7 | `parksensor.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+| 8 | `dehnungsmessstreifen.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 9 | `reedkontakt.webp` | 512 × 384 | transparent | sensoren | hoch | offen |
+| 10 | `fahrradcomputer.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+| 11 | `hallsensor.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+| 12 | `kuechenwaage.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+| 13 | `fieberthermometer.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+| 14 | `bewegungsmelder.webp` | 512 × 384 | transparent | sensoren | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Heißleiter: Kennlinien, Was ist ein Sensor, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: dunkle Perle mit zwei Drähten |
+| 2 | Platinfühler: Kennlinien, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Metallrohr mit Kabel |
+| 3 | Fotowiderstand: Kennlinien, Was ist ein Sensor, Teiler, Schalten, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: runde Scheibe mit Zickzack |
+| 4 | Raumthermostat: Was ist ein Sensor, Schalten, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Gehäuse mit Drehrad |
+| 5 | Straßenlaterne: Was ist ein Sensor, Schalten, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Mast mit Leuchte |
+| 6 | Ultraschallmodul: Weitere Sensoren, Was ist ein Sensor, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Platine mit zwei Kapseln |
+| 7 | Parksensoren: Weitere Sensoren, Was ist ein Sensor | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Stoßstange mit drei Punkten |
+| 8 | Dehnungsmessstreifen: Was ist ein Sensor, Weitere Sensoren, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Folie mit Mäander |
+| 9 | Reedkontakt: Was ist ein Sensor, Weitere Sensoren | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Glasröhrchen mit zwei Zungen |
+| 10 | Fahrradtacho: Was ist ein Sensor, Weitere Sensoren | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Gerät mit Anzeige |
+| 11 | Hall-Sensor: Weitere Sensoren | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: schwarzes Gehäuse mit drei Beinen |
+| 12 | Küchenwaage: Was ist ein Sensor, Weitere Sensoren, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Waage mit Schale |
+| 13 | Fieberthermometer: Was ist ein Sensor, Kennlinien, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Stab mit Anzeige |
+| 14 | Bewegungsmelder: Was ist ein Sensor, Üben | ca. 170 × 140 / ca. 110 × 90 | gezeichnet: Gehäuse mit Linse |
+
+### Prompts
+
+1. > A small bead-type NTC thermistor (a tiny dark epoxy drop) with two long thin wire leads, seen from the side, macro view
+2. > A stainless steel temperature probe (PT100 style): a thin polished metal tube with a short flexible cable, lying diagonally
+3. > A photoresistor (LDR): a small round component with the typical orange-brown serpentine track on top and two wire legs, macro view from a slight angle
+4. > A generic white wall-mounted room thermostat with one large round dial without any numbers or markings, seen from the front
+5. > A modern street lamp head on a short piece of pole with a small round light sensor on top, switched off, seen from the side
+6. > A small ultrasonic distance sensor module: a blue circuit board with two round metal transducers side by side and four pins, no printing, seen from the front at a slight angle
+7. > A rear car bumper with four small round parking sensors set into it, seen straight from behind, no number plate, no logo
+8. > A foil strain gauge: a small thin amber plastic foil with a fine metal meander pattern and two solder tabs, macro view from above
+9. > A reed switch: a small sealed glass tube with two flat metal reeds inside and a wire at each end, macro view
+10. > A generic bicycle computer with a blank dark display, mounted on a short piece of handlebar, no company name
+11. > A Hall effect sensor: a small flat black plastic component with three metal legs, macro view from the front, no printing
+12. > A flat digital kitchen scale with a stainless steel platform and a blank dark display, empty, no company name
+13. > A digital fever thermometer, white with a blue tip and a blank display, lying diagonally, no company name
+14. > A generic white wall-mounted motion detector with a milky faceted infrared lens, seen from the front, no company name
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sensoren.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A simple circuit of two resistors in series between two rails, the upper one a thermistor symbol, with a wire tapped between them leading to a small lamp, a thermometer and a sun standing beside the circuit, and a gently falling curve on a small graph
+
+## Runde 153 · Mathematik: Bilder für `folgen-reihen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r153-<lauf>`.
+
+Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation selbst; die Fotos zeigen Alltagsgegenstände dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/folgen-reihen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen, kein echtes Geld mit Aufdruck.**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 2 | `tischreihe.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 3 | `kinosessel.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 4 | `kegel-aufstellung.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 5 | `schachbrett-reis.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 6 | `kaninchen.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 7 | `tannenzapfen.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 8 | `romanesco.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 9 | `flummi.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 10 | `taschenrechner.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 11 | `muenzglas.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 12 | `bandmass.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 13 | Titelbild `folgen-reihen` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Muster entdecken (Streichholzquadrate), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Hölzer |
+| 2 | Muster entdecken (Plätze an Tischen), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Tischreihe |
+| 3 | Muster entdecken (Rechteckzahlen) | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Sitzreihen |
+| 4 | Muster entdecken, Teilsummen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kegel |
+| 5 | Verdoppeln, Abziehtrick, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Feld mit Körnern |
+| 6 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kaninchen |
+| 7 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Zapfen |
+| 8 | Koch-Schneeflocke, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Spitzen |
+| 9 | Springender Ball, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Ball mit Bahn |
+| 10 | Grenzwert, Zahlen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Rechner |
+| 11 | Sparplan, Folge zur Zahl e, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Glas |
+| 12 | Periodische Zahlen, Grenzwert, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Band |
+
+### Prompts
+
+1. > Wooden matchsticks with red heads laid out flat on a table as a row of four connected squares, seen from directly above, the squares sharing their vertical sides
+2. > A row of four identical small square wooden tables pushed together end to end with simple chairs along both long sides and one chair at each end, seen from a high angle, empty, no tableware
+3. > Several rows of red cinema seats, one behind the other, seen from the front at a slight angle, empty
+4. > Ten white bowling pins standing in the classic triangle arrangement of four rows (1, 2, 3, 4), seen from a high angle, plain pins without stripes of any brand
+5. > A wooden chessboard corner with small heaps of rice grains on the first squares, each heap about twice as large as the previous one, seen at an angle
+6. > Two small brown and white domestic rabbits sitting side by side, full body, side view
+7. > A single closed pine cone seen from the base so that the two families of spirals are clearly visible
+8. > A whole head of green romanesco broccoli showing its spiralling conical florets, seen from a slight top angle
+9. > A colourful translucent rubber bouncy ball, swirled blue and orange, slightly above a plain light surface with a soft shadow
+10. > A simple generic pocket calculator with a blank display and unlabeled grey keys, seen from a slight angle, no brand
+11. > A clear glass jar half filled with plain golden coins without any inscriptions, lid off beside it
+12. > A yellow retractable tape measure with the tape partly pulled out, the tape showing only tick marks without any numbers, no brand
+13. > Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: a row of light blue columns that halve from left to right on a baseline, and above them a series of dots approaching a dashed horizontal line inside a pale strip
+
 ## Runde 152 · Mathematik: Bilder für `verteilungen` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r152-<lauf>`.

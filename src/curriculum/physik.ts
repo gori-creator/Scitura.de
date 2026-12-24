@@ -507,6 +507,61 @@ export const physik: Subject = {
           ],
         },
         {
+          id: 'elektronik',
+          title: L('Elektronik', 'Electronics'),
+          grades: [7, 13],
+          simulations: [
+            {
+              id: 'sensoren',
+              status: 'ready',
+              slug: L('sensoren-spannungsteiler', 'sensors-voltage-divider'),
+              title: L('Sensoren: Temperatur, Licht und mehr messen', 'Sensors: measuring temperature, light and more'),
+              summary: L(
+                'Vom Heißleiter über den Spannungsteiler bis zum Dämmerungsschalter: Kennlinien, Schaltungen mit Schaltzeichen, Schwelle und Hysterese, Ultraschall und Kalibrieren – mit Aufgaben auf zwei Niveaus.',
+                'From the thermistor through the voltage divider to the dusk switch: characteristics, circuits with symbols, threshold and hysteresis, ultrasound and calibration – with tasks on two levels.',
+              ),
+              grades: [7, 10],
+              kmk: ['P-S', 'P-E', 'P-BK-System', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Sensor', 'Heißleiter', 'NTC', 'PT100', 'Kaltleiter', 'Fotowiderstand', 'LDR', 'Spannungsteiler', 'Kennlinie', 'Schaltschwelle', 'Hysterese', 'Thermostat', 'Dämmerungsschalter', 'Ultraschall', 'Dehnungsmessstreifen', 'Reedkontakt', 'Hall-Sensor', 'Kalibrieren', 'Genauigkeit', 'Auflösung', 'Empfindlichkeit', 'Messen', 'Signal'],
+                ['sensor', 'thermistor', 'NTC', 'PT100', 'PTC', 'photoresistor', 'LDR', 'voltage divider', 'characteristic', 'switching threshold', 'hysteresis', 'thermostat', 'dusk switch', 'ultrasound', 'strain gauge', 'reed switch', 'Hall sensor', 'calibration', 'accuracy', 'resolution', 'sensitivity', 'measuring', 'signal'],
+              ),
+            },
+            {
+              id: 'solarzelle',
+              status: 'ready',
+              slug: L('solarzelle-kennlinie-mpp', 'solar-cell-characteristic-mpp'),
+              title: L('Solarzelle: Kennlinie, Schatten, Ertrag', 'Solar cell: characteristic, shade, yield'),
+              summary: L(
+                'Miss die Kennlinie eines Solarmoduls, finde den Punkt größter Leistung, schalte Module in Reihe und parallel, wirf Schatten darauf, stelle die Neigung ein und schätze den Ertrag einer Anlage.',
+                'Record the characteristic of a solar module, find the maximum power point, connect modules in series and parallel, shade them, set the tilt and estimate the yield of a system.',
+              ),
+              grades: [8, 11],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-System'],
+              keywords: L(
+                ['Solarzelle', 'Solarmodul', 'Photovoltaik', 'Fotovoltaik', 'Kennlinie', 'U-I-Kennlinie', 'Leerlaufspannung', 'Kurzschlussstrom', 'Punkt maximaler Leistung', 'MPP', 'Reihenschaltung', 'Parallelschaltung', 'Bestrahlungsstärke', 'Einfallswinkel', 'Neigung', 'Verschattung', 'Lastwiderstand', 'Arbeitspunkt', 'erneuerbare Energie', 'Bypassdiode', 'Füllfaktor', 'Eigenverbrauch', 'Balkonkraftwerk', 'Sonnenstand'],
+                ['solar cell', 'solar module', 'photovoltaics', 'characteristic curve', 'I-V curve', 'open-circuit voltage', 'short-circuit current', 'maximum power point', 'MPP', 'series connection', 'parallel connection', 'irradiance', 'angle of incidence', 'tilt', 'shading', 'load resistance', 'operating point', 'renewable energy', 'bypass diode', 'fill factor', 'self-consumption', 'balcony solar', 'sun position'],
+              ),
+            },
+            {
+              id: 'diode-transistor',
+              status: 'ready',
+              slug: L('diode-und-transistor', 'diode-and-transistor'),
+              title: L('Diode und Transistor', 'Diode and transistor'),
+              summary: L(
+                'Nimm die Kennlinie einer Diode auf, sieh Löcher und Elektronen am pn-Übergang, richte Wechselspannung gleich und schalte mit einem kleinen Basisstrom einen großen Kollektorstrom.',
+                'Record the characteristic of a diode, watch holes and electrons at the pn junction, rectify AC voltage and switch a large collector current with a small base current.',
+              ),
+              grades: [9, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-System', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Diode', 'Halbleiter', 'pn-Übergang', 'Sperrschicht', 'Dotierung', 'Löcher', 'Kennlinie', 'Schleusenspannung', 'Durchlassrichtung', 'Sperrrichtung', 'Shockley-Gleichung', 'Leuchtdiode', 'LED', 'Gleichrichter', 'Brückengleichrichter', 'Glättungskondensator', 'Transistor', 'Stromverstärkung', 'Dämmerungsschalter', 'Fotowiderstand', 'Elektronik'],
+                ['diode', 'semiconductor', 'pn junction', 'depletion layer', 'doping', 'holes', 'characteristic', 'threshold voltage', 'forward bias', 'reverse bias', 'Shockley equation', 'light-emitting diode', 'LED', 'rectifier', 'bridge rectifier', 'smoothing capacitor', 'transistor', 'current gain', 'twilight switch', 'photoresistor', 'electronics'],
+              ),
+            },
+          ],
+        },
+        {
           id: 'felder',
           title: L('Elektrische und magnetische Felder', 'Electric and magnetic fields'),
           grades: [8, 13],
@@ -621,45 +676,6 @@ export const physik: Subject = {
               keywords: L(
                 ['Wechselstrom', 'Wechselspannung', 'Generator', 'Effektivwert', 'Scheitelwert', 'Zeigerdiagramm', 'induktiver Widerstand', 'kapazitiver Widerstand', 'Blindwiderstand', 'Scheinwiderstand', 'Impedanz', 'Phasenverschiebung', 'Wirkleistung', 'Blindleistung', 'Scheinleistung', 'cos phi', 'Leistungsfaktor', 'Blindstromkompensation', 'Reihenschwingkreis', 'Parallelschwingkreis', 'Resonanzfrequenz', 'RLC', 'Transformator', 'Hochspannung', 'Leitungsverluste', 'Stromnetz'],
                 ['alternating current', 'AC voltage', 'generator', 'rms value', 'peak value', 'phasor diagram', 'inductive reactance', 'capacitive reactance', 'reactance', 'impedance', 'phase shift', 'real power', 'reactive power', 'apparent power', 'power factor', 'power factor correction', 'series RLC circuit', 'parallel RLC circuit', 'resonance frequency', 'RLC', 'transformer', 'high voltage', 'line losses', 'power grid'],
-              ),
-            },
-          ],
-        },
-        {
-          id: 'elektronik',
-          title: L('Elektronik', 'Electronics'),
-          grades: [9, 13],
-          simulations: [
-            {
-              id: 'solarzelle',
-              status: 'ready',
-              slug: L('solarzelle-kennlinie-mpp', 'solar-cell-characteristic-mpp'),
-              title: L('Solarzelle: Kennlinie, Schatten, Ertrag', 'Solar cell: characteristic, shade, yield'),
-              summary: L(
-                'Miss die Kennlinie eines Solarmoduls, finde den Punkt größter Leistung, schalte Module in Reihe und parallel, wirf Schatten darauf, stelle die Neigung ein und schätze den Ertrag einer Anlage.',
-                'Record the characteristic of a solar module, find the maximum power point, connect modules in series and parallel, shade them, set the tilt and estimate the yield of a system.',
-              ),
-              grades: [8, 11],
-              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-System'],
-              keywords: L(
-                ['Solarzelle', 'Solarmodul', 'Photovoltaik', 'Fotovoltaik', 'Kennlinie', 'U-I-Kennlinie', 'Leerlaufspannung', 'Kurzschlussstrom', 'Punkt maximaler Leistung', 'MPP', 'Reihenschaltung', 'Parallelschaltung', 'Bestrahlungsstärke', 'Einfallswinkel', 'Neigung', 'Verschattung', 'Lastwiderstand', 'Arbeitspunkt', 'erneuerbare Energie', 'Bypassdiode', 'Füllfaktor', 'Eigenverbrauch', 'Balkonkraftwerk', 'Sonnenstand'],
-                ['solar cell', 'solar module', 'photovoltaics', 'characteristic curve', 'I-V curve', 'open-circuit voltage', 'short-circuit current', 'maximum power point', 'MPP', 'series connection', 'parallel connection', 'irradiance', 'angle of incidence', 'tilt', 'shading', 'load resistance', 'operating point', 'renewable energy', 'bypass diode', 'fill factor', 'self-consumption', 'balcony solar', 'sun position'],
-              ),
-            },
-            {
-              id: 'diode-transistor',
-              status: 'ready',
-              slug: L('diode-und-transistor', 'diode-and-transistor'),
-              title: L('Diode und Transistor', 'Diode and transistor'),
-              summary: L(
-                'Nimm die Kennlinie einer Diode auf, sieh Löcher und Elektronen am pn-Übergang, richte Wechselspannung gleich und schalte mit einem kleinen Basisstrom einen großen Kollektorstrom.',
-                'Record the characteristic of a diode, watch holes and electrons at the pn junction, rectify AC voltage and switch a large collector current with a small base current.',
-              ),
-              grades: [9, 13],
-              kmk: ['P-S', 'P-E', 'P-BK-System', 'P-BK-Materie', 'P-BK-Mathematisieren'],
-              keywords: L(
-                ['Diode', 'Halbleiter', 'pn-Übergang', 'Sperrschicht', 'Dotierung', 'Löcher', 'Kennlinie', 'Schleusenspannung', 'Durchlassrichtung', 'Sperrrichtung', 'Shockley-Gleichung', 'Leuchtdiode', 'LED', 'Gleichrichter', 'Brückengleichrichter', 'Glättungskondensator', 'Transistor', 'Stromverstärkung', 'Dämmerungsschalter', 'Fotowiderstand', 'Elektronik'],
-                ['diode', 'semiconductor', 'pn junction', 'depletion layer', 'doping', 'holes', 'characteristic', 'threshold voltage', 'forward bias', 'reverse bias', 'Shockley equation', 'light-emitting diode', 'LED', 'rectifier', 'bridge rectifier', 'smoothing capacitor', 'transistor', 'current gain', 'twilight switch', 'photoresistor', 'electronics'],
               ),
             },
           ],
