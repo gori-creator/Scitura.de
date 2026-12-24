@@ -35,7 +35,9 @@ export function measureRows(s: MeasureState): Row[] {
 export function quality(s: MeasureState): { sens: number; step: number; worst: number } {
   const [a, b] = RANGES[s.range];
   const sens = sensitivity((a + b) / 2);
-  return { sens, step: s.resolution / sens, worst: worstError(s, lineOf(s)) };
+  // Die genannte größte Abweichung darf nie kleiner sein als ein Wert der Tabelle (mit Streuung).
+  const worst = Math.max(worstError(s, lineOf(s)), ...measureRows(s).map((row) => Math.abs(row.diff)));
+  return { sens, step: s.resolution / sens, worst };
 }
 
 export function measureMessage(v: Pick<View, 'lang' | 'fmt'>, s: MeasureState): Message {
