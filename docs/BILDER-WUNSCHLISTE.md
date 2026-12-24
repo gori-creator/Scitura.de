@@ -36,7 +36,7 @@ Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; di
 | 6 | Reflektor in den Speichen: Rollkurven, Tangente, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Rad mit Reflektor |
 | 7 | Radarschirm mit Ringen: Polarkoordinaten, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Schirm mit Ringen und Strahl |
 | 8 | Richtmikrofon: Kardioide, Üben | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Mikrofonkopf mit Griff |
-| 9 | Lichtkurve in einer Tasse: Kardioide | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Tasse mit herzförmiger Lichtkurve |
+| 9 | Lichtkurve in einer Tasse (herzähnlich, bei fernem Licht eigentlich eine Nephroide) | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Tasse mit herzförmiger Lichtkurve |
 | 10 | Blüte mit vier Blütenblättern: Rosette | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Blüte aus vier Blättern |
 | 11 | Aufgerollter Gartenschlauch: Archimedische Spirale | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: aufgerollter Schlauch |
 | 12 | Sandpendel mit Spur: Lissajous, Lemniskate | ca. 160 × 110 / ca. 120 × 90 | gezeichnet: Pendel über Sandschale |
@@ -69,7 +69,7 @@ Kurven, Koordinatensysteme, Kreise und Zahlen zeichnet die Simulation selbst; di
 > A studio microphone with a round metal grille head, seen from the side
 
 #### 9 · `tasse-lichtkurve.webp` – Lichtkurve in einer Tasse
-> A white cup of coffee with milk seen from above, a bright heart-shaped caustic light curve with one cusp clearly visible on the surface
+> A white cup of coffee with milk seen from above, a bright curved caustic line of reflected light with one inward cusp clearly visible on the surface, physically realistic, not a drawn heart
 
 #### 10 · `bluete-vier.webp` – Blüte mit vier Blütenblättern
 > A single flower with exactly four broad rounded petals arranged like a cross, seen exactly from above

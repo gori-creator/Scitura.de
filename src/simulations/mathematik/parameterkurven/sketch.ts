@@ -152,16 +152,21 @@ export function drawSketch(v: View, r: Rect, id: SketchId, data: Record<string, 
       p.line([4.6, 1.6], [3.9, 1.5], green, false, 2.6);
       p.line([4.6, 1.6], [4.3, 0.95], green, false, 2.6);
       p.say('v', 4.2, 2.4, green);
-      p.say('|v| = ?', -4.4, 3.2, v.th.text);
+      p.say('|v| = ?', -4.4, -2.8, v.th.text);
       return;
     case 'slope': {
       const k = (data.c ?? 1) > 0 ? 1.1 : -1.6;
       const f = (t: number): [number, number] => [t * t * 1.6, t * t * t * 0.55 + k * t];
-      const at = f(1.5);
-      const m = (3 * 0.55 * 2.25 + k) / (2 * 1.6 * 1.5);
+      // Seite und Richtung wie in der Aufgabe (steigend, fallend oder waagerecht), aber nicht der Wert
+      const top = 3 * (data.k ?? 1) ** 2 + (data.c ?? 1);
+      const size = top > 0 ? 1.5 : top < 0 ? 0.6 : Math.sqrt(-k / (3 * 0.55));
+      const t0 = Math.sign(data.k ?? 1) * size;
+      const at = f(t0);
+      const m = (3 * 0.55 * t0 * t0 + k) / (2 * 1.6 * t0);
       p.axes();
       p.curve(f, -1.75, 1.75, blue);
-      p.line([at[0] - 2.6, at[1] - 2.6 * m], [at[0] + 2.6, at[1] + 2.6 * m], green, true, 2);
+      const w = 2.9 / Math.hypot(1, m);
+      p.line([at[0] - w, at[1] - w * m], [at[0] + w, at[1] + w * m], green, true, 2);
       p.dot(at[0], at[1], red);
       p.say('dy/dx = ?', -4.4, 3.2, v.th.text);
       return;
