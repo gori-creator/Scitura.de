@@ -28,7 +28,9 @@ export function visibleRows(total: number, height: number, active?: number): num
   const tail = Math.max(1, fit - head - 1);
   const rows = [...Array.from({ length: head }, (_, i) => i), -1, ...Array.from({ length: tail }, (_, i) => total - tail + i)];
   // Fiele die gewählte Zeile in die Lücke, tritt sie an die Stelle der ersten Zeile danach
-  if (active !== undefined && active >= 0 && !rows.includes(active)) rows[head + 1] = active;
+  if (active === undefined || active < 0 || rows.includes(active)) return rows;
+  if (active === head) [rows[head], rows[head + 1]] = [active, -1];
+  else rows[head + 1] = active;
   return rows;
 }
 
