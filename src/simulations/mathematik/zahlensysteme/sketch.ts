@@ -42,7 +42,9 @@ function sketch(v: View, r: Rect, s: Sketch): void {
       // genau so viele Bälle wie in der Aufgabe
       let d = 46;
       while (d > 6 && Math.floor(r.w / d) * Math.floor(r.h / d) < s.n) d -= 0.5;
-      const per = Math.floor(r.w / d);
+      // Zehnerreihen, wenn der Platz reicht: leichter zu zählen
+      const fit = Math.floor(r.w / d);
+      const per = fit > 10 && Math.ceil(s.n / 10) * d <= r.h ? 10 : fit;
       const rows = Math.ceil(s.n / per);
       const x0 = r.x + (r.w - Math.min(per, s.n) * d) / 2;
       const y0 = r.y + Math.max(0, (r.h - rows * d) / 2);
