@@ -1,5 +1,62 @@
 # Bilder-Wunschliste
 
+## Runde 153 · Mathematik: Bilder für `folgen-reihen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r153-<lauf>`.
+
+Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation selbst; die Fotos zeigen Alltagsgegenstände dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/folgen-reihen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen, kein echtes Geld mit Aufdruck.**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 2 | `tischreihe.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 3 | `kinosessel.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 4 | `kegel-aufstellung.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 5 | `schachbrett-reis.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 6 | `kaninchen.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 7 | `tannenzapfen.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 8 | `romanesco.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 9 | `flummi.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 10 | `taschenrechner.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 11 | `muenzglas.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 12 | `bandmass.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 13 | Titelbild `folgen-reihen` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Muster entdecken (Streichholzquadrate), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Hölzer |
+| 2 | Muster entdecken (Plätze an Tischen), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Tischreihe |
+| 3 | Muster entdecken (Rechteckzahlen) | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Sitzreihen |
+| 4 | Muster entdecken, Teilsummen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kegel |
+| 5 | Verdoppeln, Abziehtrick, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Feld mit Körnern |
+| 6 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kaninchen |
+| 7 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Zapfen |
+| 8 | Koch-Schneeflocke, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Spitzen |
+| 9 | Springender Ball, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Ball mit Bahn |
+| 10 | Grenzwert, Zahlen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Rechner |
+| 11 | Sparplan, Folge zur Zahl e, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Glas |
+| 12 | Periodische Zahlen, Grenzwert, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Band |
+
+### Prompts
+
+1. > Wooden matchsticks with red heads laid out flat on a table as a row of four connected squares, seen from directly above, the squares sharing their vertical sides
+2. > A row of four identical small square wooden tables pushed together end to end with simple chairs along both long sides and one chair at each end, seen from a high angle, empty, no tableware
+3. > Several rows of red cinema seats, one behind the other, seen from the front at a slight angle, empty
+4. > Ten white bowling pins standing in the classic triangle arrangement of four rows (1, 2, 3, 4), seen from a high angle, plain pins without stripes of any brand
+5. > A wooden chessboard corner with small heaps of rice grains on the first squares, each heap about twice as large as the previous one, seen at an angle
+6. > Two small brown and white domestic rabbits sitting side by side, full body, side view
+7. > A single closed pine cone seen from the base so that the two families of spirals are clearly visible
+8. > A whole head of green romanesco broccoli showing its spiralling conical florets, seen from a slight top angle
+9. > A colourful translucent rubber bouncy ball, swirled blue and orange, slightly above a plain light surface with a soft shadow
+10. > A simple generic pocket calculator with a blank display and unlabeled grey keys, seen from a slight angle, no brand
+11. > A clear glass jar half filled with plain golden coins without any inscriptions, lid off beside it
+12. > A yellow retractable tape measure with the tape partly pulled out, the tape showing only tick marks without any numbers, no brand
+13. > Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: a row of light blue columns that halve from left to right on a baseline, and above them a series of dots approaching a dashed horizontal line inside a pale strip
+
 ## Runde 149 · Physik: Bilder für `laser` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r149-<lauf>`.

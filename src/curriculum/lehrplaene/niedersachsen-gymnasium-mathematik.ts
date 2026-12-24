@@ -719,7 +719,7 @@ const DJ_9_10: CurriculumUnit[] = [
           'Näherung irrationaler Quadratwurzeln, Kreiszahl π, exponentieller Zerfall und Grenzverhalten von 1/x.',
           'Approximating irrational square roots, the number π, exponential decay and the limiting behaviour of 1/x.',
         ),
-        simulations: ['quadratwurzel', 'kreiszahl-pi', 'grenzverhalten'],
+        simulations: ['quadratwurzel', 'kreiszahl-pi', 'grenzverhalten', 'folgen-reihen'],
       },
       {
         code: '22.2',

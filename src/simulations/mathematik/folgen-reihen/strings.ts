@@ -1,0 +1,33 @@
+/** Beschriftungen der Zeichenfläche (für Screenreader) und Modellhinweise je Ansicht. */
+export const STRINGS = {
+  de: {
+    canvasEntdecken: 'Ein Muster wächst Figur für Figur, darunter die explizite und rekursive Vorschrift und eine Wertetabelle',
+    canvasVergleich: 'Punktdiagramm und Tabelle einer arithmetischen und einer geometrischen Folge',
+    canvasGrenz: 'Folgenglieder als Punkte mit einem ε-Streifen um einen Wert und einer Tabelle am Index N',
+    canvasSummen: 'Bild zur Summe: zwei Treppen, ein Quadrat aus Winkeln oder zwei versetzte Zeilen von Gliedern',
+    canvasUnendlich: 'Glieder und Teilsummen einer unendlichen Reihe als Diagramm und Tabelle',
+    canvasAnwendung: 'Anwendung der geometrischen Reihe mit Diagramm und Tabelle',
+    canvasUeben: 'Übungsaufgabe zu Folgen und Reihen',
+    iEntdecken: 'Zählung ab n = 1. Aus wenigen Gliedern folgt kein eindeutiges Gesetz; erst die Regel der Figur legt die Folge fest.',
+    iVergleich: 'Arithmetisch: aₙ = a₁ + (n − 1)·d. Geometrisch: gₙ = a₁·qⁿ⁻¹. Zählung ab n = 1.',
+    iGrenz: 'Der Grenzwert muss für jedes ε > 0 passen. Die Zahl N hängt von ε ab. „Im Streifen“ heißt: Abstand kleiner als ε.',
+    iSummen: 'Die Teilsumme sₙ = a₁ + … + aₙ gehört zu endlich vielen Gliedern. Folge und Reihe sind zweierlei.',
+    iUnendlich: 'Eine Reihe hat einen Wert, wenn ihre Teilsummen einen Grenzwert haben. Gerundete Zahlen zeigen ein Verhalten, beweisen es aber nicht.',
+    iAnwendung: 'Modelle: Zinsen ohne Steuern und Gebühren, auf Cent gerundet; Ball ohne Luft mit unendlich kurzen Stößen; die Koch-Kurve ist eine mathematische Konstruktion.',
+  },
+  en: {
+    canvasEntdecken: 'A pattern grows figure by figure, below it the explicit and recursive rule and a table of values',
+    canvasVergleich: 'Dot plot and table of an arithmetic and a geometric sequence',
+    canvasGrenz: 'Terms of a sequence as dots with an ε strip around a value and a table at the index N',
+    canvasSummen: 'Picture of a sum: two staircases, a square of L-shaped layers or two shifted rows of terms',
+    canvasUnendlich: 'Terms and partial sums of an infinite series as chart and table',
+    canvasAnwendung: 'Application of the geometric series with chart and table',
+    canvasUeben: 'Practice task on sequences and series',
+    iEntdecken: 'Counting starts at n = 1. A few terms do not fix a unique rule; only the rule of the figure determines the sequence.',
+    iVergleich: 'Arithmetic: aₙ = a₁ + (n − 1)·d. Geometric: gₙ = a₁·qⁿ⁻¹. Counting starts at n = 1.',
+    iGrenz: 'The limit has to work for every ε > 0. The number N depends on ε. “Inside the strip” means: distance less than ε.',
+    iSummen: 'The partial sum sₙ = a₁ + … + aₙ belongs to finitely many terms. Sequence and series are two different things.',
+    iUnendlich: 'A series has a value if its partial sums have a limit. Rounded numbers show a behaviour but do not prove it.',
+    iAnwendung: 'Models: interest without taxes and fees, rounded to the cent; a ball without air with instant impacts; the Koch curve is a mathematical construction.',
+  },
+};
