@@ -192,8 +192,7 @@ export interface Molecule3DOptions {
   theme: ChemTheme;
   /** Elementsymbole auf den Kugeln (nur wo sie lesbar groß sind) */
   labels?: boolean;
-  /** Gruppen mit leuchtendem Hof, z. B. die OH-Gruppe */
-  /** Weicher Hof hinter Atomen; strength 0–1 (Standard 1) */
+  /** Weicher Hof hinter Atomen, z. B. an der OH-Gruppe; `strength` 0–1 (Standard 1) */
   glow?: { atoms: readonly number[]; color: string; strength?: number }[];
   /** Weicher Schatten auf dem Boden */
   floor?: boolean;
