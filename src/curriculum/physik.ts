@@ -631,6 +631,22 @@ export const physik: Subject = {
           grades: [9, 13],
           simulations: [
             {
+              id: 'solarzelle',
+              status: 'ready',
+              slug: L('solarzelle-kennlinie-mpp', 'solar-cell-characteristic-mpp'),
+              title: L('Solarzelle: Kennlinie, Schatten, Ertrag', 'Solar cell: characteristic, shade, yield'),
+              summary: L(
+                'Miss die Kennlinie eines Solarmoduls, finde den Punkt größter Leistung, schalte Module in Reihe und parallel, wirf Schatten darauf, stelle die Neigung ein und schätze den Ertrag einer Anlage.',
+                'Record the characteristic of a solar module, find the maximum power point, connect modules in series and parallel, shade them, set the tilt and estimate the yield of a system.',
+              ),
+              grades: [8, 11],
+              kmk: ['P-S', 'P-E', 'P-BK-Energie', 'P-BK-System'],
+              keywords: L(
+                ['Solarzelle', 'Solarmodul', 'Photovoltaik', 'Fotovoltaik', 'Kennlinie', 'U-I-Kennlinie', 'Leerlaufspannung', 'Kurzschlussstrom', 'Punkt maximaler Leistung', 'MPP', 'Reihenschaltung', 'Parallelschaltung', 'Bestrahlungsstärke', 'Einfallswinkel', 'Neigung', 'Verschattung', 'Lastwiderstand', 'Arbeitspunkt', 'erneuerbare Energie', 'Bypassdiode', 'Füllfaktor', 'Eigenverbrauch', 'Balkonkraftwerk', 'Sonnenstand'],
+                ['solar cell', 'solar module', 'photovoltaics', 'characteristic curve', 'I-V curve', 'open-circuit voltage', 'short-circuit current', 'maximum power point', 'MPP', 'series connection', 'parallel connection', 'irradiance', 'angle of incidence', 'tilt', 'shading', 'load resistance', 'operating point', 'renewable energy', 'bypass diode', 'fill factor', 'self-consumption', 'balcony solar', 'sun position'],
+              ),
+            },
+            {
               id: 'diode-transistor',
               status: 'ready',
               slug: L('diode-und-transistor', 'diode-and-transistor'),
