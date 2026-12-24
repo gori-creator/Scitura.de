@@ -1,5 +1,102 @@
 # Bilder-Wunschliste
 
+## Runde 158 · Physik: Bilder für `tunneleffekt` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r158-<lauf>`.
+
+Barrieren, Wellen, Diagramme und Messkurven zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/tunneleffekt.md`, Einträge mit vollem Pfad in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Figuren.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `skateboard-rampe.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 2 | `murmelbahn.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 3 | `rtm-geraet.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 4 | `wolframspitze.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 5 | `vakuumkammer.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 6 | `piezoelement.webp` | 512 × 384 | transparent | tunneleffekt | hoch | offen |
+| 7 | `usb-stick.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 8 | `ssd.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 9 | `tunneldiode.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 10 | `gluehstrumpf.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 11 | `granitstein.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 12 | `tokamak.webp` | 512 × 384 | transparent | tunneleffekt | mittel | offen |
+| 13 | Titelbild `tunneleffekt` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Vergleich, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Rampe mit Brett |
+| 2 | Vergleich, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Bahn mit Kugel |
+| 3 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gerät mit Spitze |
+| 4 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Spitze |
+| 5 | Mikroskop | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Kammer |
+| 6 | Mikroskop, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Kristallscheibe |
+| 7 | Flash-Speicher, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Stick |
+| 8 | Flash-Speicher | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gehäuse |
+| 9 | Tunneldiode, Aufgaben | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Bauteil |
+| 10 | Alphazerfall | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Netzstrumpf |
+| 11 | Alphazerfall | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Gestein |
+| 12 | Sonne und Fusion | ca. 160 × 140 / ca. 170 × 120 | gezeichnet: Ringkammer |
+| 13 | Übersicht und Startseite | Kachel | gezeichnetes `thumb.svg` |
+
+### Prompts
+
+**1. Rampe mit Skateboard** (`skateboard-rampe.webp`)
+
+> a small wooden skateboard ramp with a U shape and a plain skateboard resting at the bottom, side view
+
+**2. Murmelbahn mit Hügel** (`murmelbahn.webp`)
+
+> a wooden marble run with a gentle hill in the track and one blue glass marble at the start
+
+**3. Rastertunnelmikroskop** (`rtm-geraet.webp`)
+
+> a compact laboratory scanning tunnelling microscope head on a vibration damping stage, metal frame, a tiny sharp tip above a small flat sample
+
+**4. Wolframspitze** (`wolframspitze.webp`)
+
+> a single etched tungsten wire tip held in a small metal holder, the tip extremely sharp, macro photograph
+
+**5. Vakuumkammer** (`vakuumkammer.webp`)
+
+> a stainless steel ultra high vacuum chamber with round flanges and one glass viewport
+
+**6. Piezoelement** (`piezoelement.webp`)
+
+> a small cylindrical piezoelectric ceramic tube actuator with thin silver electrodes and two fine wires
+
+**7. USB-Stick** (`usb-stick.webp`)
+
+> a plain anonymous USB flash drive with its cap off
+
+**8. SSD-Speicher** (`ssd.webp`)
+
+> a plain anonymous 2.5 inch solid state drive, brushed aluminium case
+
+**9. Tunneldiode** (`tunneldiode.webp`)
+
+> a vintage tunnel diode electronic component, small metal can with two wire leads, macro photograph
+
+**10. Gas-Glühstrumpf** (`gluehstrumpf.webp`)
+
+> a white mesh gas lantern mantle, unused, tied at the top
+
+**11. Granit** (`granitstein.webp`)
+
+> a fist sized polished-and-rough piece of speckled grey and pink granite
+
+**12. Ringförmige Fusionsanlage** (`tokamak.webp`)
+
+> a tabletop cutaway model of a tokamak fusion device with a torus shaped chamber and coil rings
+
+**13. Titelbild `tunneleffekt`**
+
+> Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: a wave approaching a narrow rectangular barrier from the left, decaying inside it and leaving on the right with a smaller amplitude and the same wavelength
+
+
 ## Runde 153 · Mathematik: Bilder für `folgen-reihen` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r153-<lauf>`.

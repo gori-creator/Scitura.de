@@ -360,7 +360,7 @@ const Q_UNITS: CurriculumUnit[] = [
           'Eindimensionaler Potenzialtopf, quantenhafte Emission in Linienspektren, Resonanzabsorption und Franck-Hertz-Versuch.',
           'The one-dimensional potential well, quantised emission in line spectra, resonance absorption and the Franck–Hertz experiment.',
         ),
-        simulations: ['linienspektren', 'potentialtopf'],
+        simulations: ['linienspektren', 'potentialtopf', 'tunneleffekt'],
       },
       {
         code: 'Q-4.2',

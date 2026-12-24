@@ -229,7 +229,7 @@ const Q34_UNITS: CurriculumUnit[] = [
       'Energieniveaus und Linienspektren, quantenmechanisches Atommodell mit Nachweiswahrscheinlichkeiten und optische Spektralanalyse.',
       'Energy levels and line spectra, the quantum model of the atom with detection probabilities and optical spectral analysis.',
     ),
-    simulations: ['linienspektren', 'potentialtopf'],
+    simulations: ['linienspektren', 'potentialtopf', 'tunneleffekt'],
   },
 ];
 

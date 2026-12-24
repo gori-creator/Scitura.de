@@ -690,7 +690,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Bindungsenergie je Nukleon, Potentialtopfmodell des Kerns, Entstehung der Strahlungsarten und Energiebilanzen bei Zerfällen und Kernreaktionen.",
                 "Binding energy per nucleon, the potential-well model of the nucleus, the origin of the types of radiation, and energy balances in decays and nuclear reactions.",
               ),
-              simulations: ['kernspaltung', 'potentialtopf'],
+              simulations: ['kernspaltung', 'potentialtopf', 'tunneleffekt'],
             },
             {
               code: "4.2",
@@ -806,7 +806,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Schrödinger-Gleichung im Potentialtopf, Orbitale und Energiewerte von Wasserstoff und wasserstoffähnlichen Systemen, Pauli-Prinzip, Röntgenspektren und Franck-Hertz-Versuch.",
             "The Schrödinger equation in a potential well, orbitals and energy values of hydrogen and hydrogen-like systems, the Pauli principle, X-ray spectra and the Franck–Hertz experiment.",
           ),
-          simulations: ["linienspektren", "potentialtopf", 'roentgen'],
+          simulations: ["linienspektren", "potentialtopf", "tunneleffekt", 'roentgen'],
         },
         {
           code: "E3",
