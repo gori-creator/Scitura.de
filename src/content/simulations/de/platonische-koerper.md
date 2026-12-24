@@ -84,7 +84,7 @@ In der Natur gibt es die Formen nur **näherungsweise**:
 - Beim Methan-Molekül CH₄ sitzen die vier Wasserstoffatome an den Ecken eines Tetraeders. Der Bindungswinkel ist etwa $109{,}47^\circ$.
 - Würfel mit 4, 6, 8, 12 oder 20 Flächen sind faire Spielwürfel, weil alle Flächen gleichberechtigt sind.
 
-Verwandt: Körpernetze, Prisma und Zylinder sowie Pyramide, Kegel und Kugel.
+Verwandt: [Netze und Oberflächen von Körpern](../koerpernetze/), [Prisma und Zylinder](../prisma-und-zylinder/), [Pyramide, Kegel und Kugel](../pyramide-kegel-kugel/), in der Chemie [Kristalle](../../../chemie/stoffe-und-teilchen/kristalle/) und [Molekülgeometrie](../../../chemie/atombau-und-bindung/molekuelgeometrie/).
 
 ## Ausprobieren
 

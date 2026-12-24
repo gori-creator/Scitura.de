@@ -84,7 +84,7 @@ In nature the shapes occur only **approximately**:
 - In the methane molecule CH₄ the four hydrogen atoms sit at the corners of a tetrahedron. The bond angle is about $109.47^\circ$.
 - Dice with 4, 6, 8, 12 or 20 faces are fair because all faces are equivalent.
 
-Related: nets of solids, prism and cylinder, and pyramid, cone and sphere.
+Related: [Nets and surface areas of solids](../nets-of-solids/), [Prism and cylinder](../prism-and-cylinder/), [Pyramid, cone and sphere](../pyramid-cone-sphere/), and in chemistry [Crystals](../../../chemistry/substances-and-particles/crystals/) and [Molecular geometry](../../../chemistry/atoms-and-bonding/molecular-geometry/).
 
 ## Try it out
 
