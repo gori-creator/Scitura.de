@@ -20,7 +20,20 @@ function boxes(v: View, r: Rect, chars: readonly string[]): void {
   });
 }
 
+/** Diese Skizzen passen sich selbst an die Fläche an und werden nicht vergrößert. */
+const SELF_SIZED: readonly Sketch['kind'][] = ['bundle', 'gable', 'egypt'];
+
+/** Skizze auf die freie Fläche vergrößern (höchstens 1,8-fach). */
 export function drawSketch(v: View, r: Rect, s: Sketch): void {
+  const f = SELF_SIZED.includes(s.kind) ? 1 : Math.max(1, Math.min(1.8, r.h / 175, r.w / 250));
+  v.g.save();
+  v.g.translate(r.x, r.y);
+  v.g.scale(f, f);
+  sketch(v, { x: 0, y: 0, w: r.w / f, h: r.h / f }, s);
+  v.g.restore();
+}
+
+function sketch(v: View, r: Rect, s: Sketch): void {
   if (r.h < 44 || r.w < 120) return;
   const g = v.g;
   const col = v.th.series[1]!;
@@ -119,11 +132,12 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     }
     case 'compare': {
       // Ziffern mit unbekannter Basis b, darunter die Zahl im Zehnersystem
-      const inner: Rect = { x: r.x + 20, y: r.y, w: r.w - 40, h: Math.min(120, r.h * 0.62) };
+      const ih = Math.min(120, r.h * 0.62);
+      const inner: Rect = { x: r.x + 20, y: r.y + Math.max(0, (r.h - ih - 44) / 2), w: r.w - 40, h: ih };
       boxes(v, inner, s.code.split(''));
       const w = Math.min(100, inner.w / s.code.length) * s.code.length;
       text(v, 'b', inner.x + (inner.w + w) / 2 + 6, inner.y + inner.h, { size: 24, weight: 700, color: v.th.muted });
-      if (r.h - inner.h > 26) text(v, `= ${s.n}`, r.x + r.w / 2, inner.y + inner.h + Math.min(40, r.h - inner.h - 4), { size: 30, weight: 800, align: 'center', color: col });
+      if (r.h - ih > 26) text(v, `= ${s.n}`, r.x + r.w / 2, inner.y + ih + Math.min(40, r.h - ih - 4), { size: 30, weight: 800, align: 'center', color: col });
       return;
     }
   }

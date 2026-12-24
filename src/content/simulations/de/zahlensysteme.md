@@ -80,7 +80,7 @@ Die Maya rechneten in **Zwanzigern**. Ein Punkt steht für 1, ein Strich für 5,
 
 ## Zahlschriften vergleichen
 
-Stellenwertsysteme brauchen oft wenige Zeichen, weil der Platz mitzählt. Unsere Zahlschrift stammt aus Indien und kam über die arabische Welt nach Europa. Mit der Null lassen sich damit alle Zahlen mit zehn Ziffern schreiben.
+In Stellenwertsystemen zählt der Platz mit: Je größer die Basis, desto weniger Stellen braucht man. Dafür braucht man mehr verschiedene Ziffern. In Babylon setzte man jede dieser Ziffern aus bis zu 14 Keilen zusammen, deshalb ist dort die Zahl der Zeichen trotzdem groß. Unsere Zahlschrift stammt aus Indien und kam über die arabische Welt nach Europa. Mit der Null lassen sich damit alle Zahlen mit zehn Ziffern schreiben.
 
 ## Ausprobieren
 

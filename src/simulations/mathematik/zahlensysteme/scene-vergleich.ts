@@ -37,7 +37,7 @@ export function systemRows(s: CompareState): SystemRow[] {
 export function compareMessage(b: Base, s: CompareState): Message {
   if (b.veiled) return { tone: 'info', text: b.say('Schätze zuerst: Welche Schreibweise braucht die meisten Zeichen?', 'Guess first: which way of writing needs the most signs?') };
   if (s.n === 0) return { tone: 'info', text: b.say('Römisch, ägyptisch und babylonisch gibt es für die Zahl Null kein Zahlzeichen. Ein Stellenwertsystem mit Null schreibt sie wie jede andere Zahl.', 'Roman, Egyptian and Babylonian numerals have no sign for the number zero. A place value system with a zero writes it like any other number.') };
-  return { tone: 'info', text: b.say('Die Zahl ist überall dieselbe, nur die Schreibweise ist anders. Stellenwertsysteme brauchen wenige Zeichen, weil der Platz mitzählt.', 'The number is the same everywhere, only the writing differs. Place value systems need few signs because position counts.') };
+  return { tone: 'info', text: b.say('Die Zahl ist überall dieselbe, nur die Schreibweise ist anders. Im Stellenwertsystem zählt der Platz mit: Je größer die Basis, desto weniger Stellen.', 'The number is the same everywhere, only the writing differs. In a place value system position counts: the larger the base, the fewer places.') };
 }
 
 export function compareResult(b: Base, s: CompareState): string {

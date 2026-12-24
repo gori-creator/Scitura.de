@@ -80,7 +80,7 @@ The Maya counted in **twenties**. A dot stands for 1, a bar for 5, a shell for a
 
 ## Comparing numerals
 
-Place value systems often need few signs because position counts. Our way of writing numbers comes from India and reached Europe through the Arab world. With the zero all numbers can be written with ten digits.
+In place value systems position counts: the larger the base, the fewer places you need. In return you need more different digits. In Babylon each of these digits was made of up to 14 wedges, so the number of signs is large all the same. Our way of writing numbers comes from India and reached Europe through the Arab world. With the zero all numbers can be written with ten digits.
 
 ## Try it out
 
