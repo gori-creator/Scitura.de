@@ -117,8 +117,11 @@ function semiPicture(v: View, r: Rect, s: BesetzungState): void {
 function curveMetal(v: View, r: Rect, s: BesetzungState): void {
   const ax = chart(v, r, { x: [-0.4, 0.4], y: [0, 1.05], xTicks: v.compact ? [-0.4, 0, 0.4] : [-0.4, -0.2, 0, 0.2, 0.4], yTicks: [0, 0.5, 1], xLabel: v.tr('dEAxis'), yLabel: v.tr('fAxis'), xFormat: (t) => v.fmt.num(t, 1), yFormat: (t) => v.fmt.num(t, 1) });
   plotLine(v, ax, -0.4, 0.4, (x) => (x < 0 ? 1 : 0), v.th.muted, 1.4, [5, 4], 400);
-  if (s.T > 0) plotLine(v, ax, -0.4, 0.4, (x) => fermi(x, s.T), mainColor(v), 2.8, [], 240);
-  else plotLine(v, ax, -0.4, 0.4, (x) => (x < 0 ? 1 : x > 0 ? 0 : 0.5), mainColor(v), 2.8, [], 400);
+  // Verdeckt nur die Stufe bei 0 K, sonst wäre die gesuchte Besetzung ablesbar
+  if (!s.hidden) {
+    const f = (x: number) => (s.T > 0 ? fermi(x, s.T) : x < 0 ? 1 : x > 0 ? 0 : 0.5);
+    plotLine(v, ax, -0.4, 0.4, f, mainColor(v), 2.8, [], s.T > 0 ? 240 : 400);
+  }
   segment(v, ax.x(0), ax.area.y, ax.x(0), ax.area.y + ax.area.h, hotColor(v), 1.4, [6, 4]);
   const x = Math.max(-0.4, Math.min(0.4, s.dE));
   if (!s.hidden) {

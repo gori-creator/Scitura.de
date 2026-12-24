@@ -17,6 +17,8 @@ export type Figure =
   | { type: 'step'; T: number }
   | { type: 'photon'; gap: number; nm: number }
   | { type: 'field' }
+  | { type: 'heat'; to: number }
+  | { type: 'emit'; gap: number }
   | { type: 'wire'; T: number };
 
 export interface Task {
@@ -294,6 +296,7 @@ function densityTask(rand: Rand, round: number): Body {
     unit: '',
     solution: both((l) => `n ∼ T¹·⁵ · exp(−E_g/(2kT)). ${l === 'de' ? 'Verhältnis' : 'Ratio'}: (${t2}/300)¹·⁵ · exp(E_g/(2k) · (1/300 − 1/${t2})) ≈ ${sig(value, l)}.`),
     photos: id === 'si' ? ['wafer', 'thermometer', 'chip'] : ['germanium', 'thermometer', 'chip'],
+    figure: { type: 'heat', to: t2 },
   };
 }
 
@@ -312,6 +315,7 @@ function gapTask(rand: Rand): Body {
     unit: 'eV',
     solution: both((l) => `R ∼ exp(E_g/(2kT)) ⇒ E_g = 2k · ln(R₁/R₂) / (1/T₁ − 1/T₂) = ${fx(2 * K_B * 1e5, l, 3)}·10⁻⁵ · ln ${sig(ratio, l)} / (1/300 − 1/${t2}) eV ≈ ${sig(value, l)} eV.`),
     photos: ['messgeraet', 'heizplatte', 'wafer'],
+    figure: { type: 'heat', to: t2 },
   };
 }
 
@@ -337,6 +341,7 @@ function photonTask(rand: Rand, round: number): Body {
       unit: 'nm',
       solution: both((l) => `λ ≈ h·c / E_g = 1240 / ${fx(gap, l, 2)} nm ≈ ${sig(value, l)} nm.`),
       photos: ['ledfarben', 'fernbedienung', 'ledlampe'],
+      figure: { type: 'emit', gap },
     };
   }
   const nm = pick([400, 500, 600, 700, 800, 900], rand);

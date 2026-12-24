@@ -304,7 +304,8 @@ describe('Aufgaben', () => {
 });
 
 describe('Beispiele, Texte und Bilder', () => {
-  const params = new Map(def.params.map((p) => [p.key, p]));
+  type Param = { key: string; type: string; options: readonly { value: string }[]; min: number; max: number; visibleIf?: (v: never) => boolean };
+  const params = new Map<string, Param>((def.params as unknown as Param[]).map((p) => [p.key, p]));
   it('hat mindestens 12 Beispiele, deren Werte alle ankommen', () => {
     expect(PRESETS.length).toBeGreaterThanOrEqual(12);
     expect(new Set(PRESETS.map((p) => p.id)).size).toBe(PRESETS.length);

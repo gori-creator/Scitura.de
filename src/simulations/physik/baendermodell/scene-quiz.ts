@@ -23,7 +23,7 @@ function figure(v: View, r: Rect, task: Task): void {
   if (f.type === 'atoms') {
     const cols = Math.min(f.N, 10);
     const rows = Math.ceil(f.N / cols);
-    const sp = Math.min((r.w - 10) / cols, (r.h - 30) / Math.max(rows, 2), 24);
+    const sp = Math.min((r.w - 10) / cols, (r.h - 30) / Math.max(rows, 2), 44);
     for (let i = 0; i < f.N; i++) {
       const x = r.x + r.w / 2 + ((i % cols) - (cols - 1) / 2) * sp;
       const y = r.y + r.h / 2 - 8 + (Math.floor(i / cols) - (rows - 1) / 2) * sp;
@@ -89,6 +89,43 @@ function figure(v: View, r: Rect, task: Task): void {
     g.stroke();
     g.restore();
     text(v, 'h·f', x + w - 4, mid - 12, { size: 12.5, weight: 700, color: hotColor(v), align: 'right' });
+  } else if (f.type === 'heat') {
+    // Derselbe Kristall kalt und warm; Zahlen der Lösung werden nicht gezeigt
+    const size = Math.max(24, Math.min(r.h - 30, r.w * 0.22, 130));
+    const cy = r.y + (r.h - 22) / 2;
+    [300, f.to].forEach((T, k) => {
+      const cx = r.x + r.w * (k ? 0.76 : 0.24);
+      box(v, { x: cx - size / 2, y: cy - size / 2, w: size, h: size }, { fill: withAlpha(k ? hotColor(v) : mainColor(v), v.th.dark ? 0.24 : 0.12), stroke: k ? hotColor(v) : mainColor(v), width: 2 });
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) dot(v, cx + (i - 1) * size * 0.28, cy + (j - 1) * size * 0.28, Math.max(2.5, size * 0.06), withAlpha(v.th.text, 0.45));
+      text(v, `${T} K`, cx, cy + size / 2 + 18, { size: 14, weight: 700, align: 'center' });
+    });
+    arrow(v, r.x + r.w * 0.24 + size / 2 + 10, cy, r.x + r.w * 0.76 - size / 2 - 10, cy, v.th.muted, 2);
+  } else if (f.type === 'emit') {
+    const w = Math.min(r.w - 110, 260);
+    const x = r.x + (r.w - w - 90) / 2 + 24;
+    const top = r.y + 4;
+    const bottom = r.y + r.h - 4;
+    const Y = scaleY(-1.2, f.gap + 1.2, top, bottom);
+    energyArrow(v, x - 12, top, bottom, v.tr('energy'));
+    bandRect(v, x, w, Y(-1.1), Y(0), mainColor(v));
+    bandRect(v, x, w, Y(f.gap), Y(f.gap + 1.1), v.th.series[4]!);
+    const cx = x + w * 0.3;
+    dot(v, cx, Y(f.gap) + 6, 5, mainColor(v));
+    arrow(v, cx, Y(f.gap) + 12, cx, Y(0) - 3, v.th.text, 2);
+    const mid = (Y(0) + Y(f.gap)) / 2;
+    const g = v.g;
+    g.save();
+    g.strokeStyle = hotColor(v);
+    g.lineWidth = 2.4;
+    g.beginPath();
+    for (let px = cx + 14; px <= x + w + 20; px += 2) {
+      const yy = mid + 6 * Math.sin((px - cx) / 5);
+      if (px === cx + 14) g.moveTo(px, yy);
+      else g.lineTo(px, yy);
+    }
+    g.stroke();
+    g.restore();
+    text(v, 'λ = ?', x + w + 28, mid + 5, { size: 14, weight: 700, color: hotColor(v) });
   } else if (f.type === 'field') {
     const cx = r.x + r.w / 2;
     const cy = r.y + r.h / 2;
@@ -99,14 +136,13 @@ function figure(v: View, r: Rect, task: Task): void {
     text(v, 'B', r.x + 34, cy - 2 * a * 0.8 + 4, { size: 13, weight: 700, color: mainColor(v) });
   } else {
     // Drahtwicklung mit Thermometer
-    const cx = r.x + r.w * 0.45;
-    const cy = r.y + r.h / 2;
-    for (let i = 0; i < 6; i++) {
-      ring(v, cx - 45 + i * 16, cy, 18, v.th.series[3]!, 3);
-    }
-    segment(v, cx - 63, cy, cx - 80, cy, v.th.text, 2);
-    segment(v, cx + 53, cy, cx + 70, cy, v.th.text, 2);
-    text(v, `${f.T} K`, cx, cy + 40, { size: 13, weight: 700, align: 'center' });
+    const k = Math.max(0.7, Math.min(2.4, (r.h - 30) / 40, r.w / 170));
+    const cx = r.x + r.w / 2;
+    const cy = r.y + (r.h - 20) / 2;
+    for (let i = 0; i < 6; i++) ring(v, cx + (i - 2.5) * 16 * k, cy, 18 * k, v.th.series[3]!, 3);
+    segment(v, cx - 58 * k, cy, cx - 76 * k, cy, v.th.text, 2);
+    segment(v, cx + 58 * k, cy, cx + 76 * k, cy, v.th.text, 2);
+    text(v, `${f.T} K`, cx, cy + 18 * k + 18, { size: 14, weight: 700, align: 'center' });
   }
 }
 
@@ -125,15 +161,17 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   text(v, `${v.tr('qTitle', { n: s.n })} · ${v.tr(task.level === 'basic' ? 'qBasic' : 'qAdvanced')}`, x, y + 16, { size: wide ? 16 : 14, weight: 700, color: accent });
   if (wide) text(v, score, c.x + c.w - 12, y + 16, { size: 12.5, color: v.th.muted, align: 'right' });
   y += 24;
-  const sideW = wide && task.figure ? Math.min(260, full * 0.36) : 0;
+  // Rechenaufgaben: große Skizze über die ganze Breite unter dem Text
+  const under = wide && !task.options;
+  const sideW = wide && task.figure && !under ? Math.min(260, full * 0.36) : 0;
   const w = sideW ? full - sideW - 14 : full;
   y += paragraph(v, task.question[v.lang], x, y, w, { size: wide ? 14.5 : 13, weight: 500 }) + 6;
-  if (task.figure) {
+  if (task.figure && !under) {
     if (wide) figure(v, { x: c.x + c.w - 10 - sideW, y: c.y + 36, w: sideW, h: 240 }, task);
     else {
       // Am Handy nur, wenn darunter Platz für Antworten und Rückmeldung bleibt
-      const need = task.options ? 250 : 110;
-      const fh = Math.min(130, bottom - y - need);
+      const need = task.options ? 250 : 200;
+      const fh = Math.min(task.options ? 130 : 220, bottom - y - need);
       if (fh >= 56) {
         figure(v, { x, y, w: full, h: fh }, task);
         y += fh + 6;
@@ -165,6 +203,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, mark + v.tr(ok ? 'qOk' : bad ? 'qNo' : 'qInvalid'), x, y, w, { size: 13.5, weight: 700, color: ok ? okColor(v) : bad ? badColor(v) : v.th.muted }) + 2;
     if (done) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 12.5, color: v.th.muted }) + 2;
     else if (bad) y += paragraph(v, v.tr('qAgain'), x, y, w, { size: 12.5, color: v.th.muted }) + 2;
+  }
+  if (under && task.figure) {
+    const fh = Math.min(250, c.y + c.h - 190 - y - 14);
+    if (fh >= 80) {
+      figure(v, { x, y: y + 8, w: full, h: fh }, task);
+      y += fh + 14;
+    }
   }
   if (!wide && !s.verdict) line(v, score, x, Math.min(bottom - 2, y + 14), full, { size: 12, color: v.th.muted });
   // Große Fotos zum Thema; bleibt viel Platz, wachsen sie bzw. stehen in zwei Reihen

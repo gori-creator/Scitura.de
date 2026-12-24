@@ -131,8 +131,8 @@ export function drawBildung(v: View, r: Rect, s: BildungState): void {
   const occ = occupation(s.N, s.z, s.d);
   const up = occ.upper.reduce((x, n) => x + n, 0);
   const rows = [
-    [v.tr('bRowLevels'), v.fmt.num(s.N, 0)],
-    [v.tr('bRowStates'), v.fmt.num(statesPerBand(s.N), 0)],
+    [v.tr('bRowLevels'), s.hidden ? '?' : v.fmt.num(s.N, 0)],
+    [v.tr('bRowStates'), s.hidden ? '?' : v.fmt.num(statesPerBand(s.N), 0)],
     [v.tr('bRowUp'), s.hidden ? '?' : v.fmt.num(up, 0)],
   ];
   if (wide) {

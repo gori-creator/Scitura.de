@@ -56,7 +56,7 @@ function scheme(v: View, r: Rect, id: MaterialId, s: StoffeState): void {
   line(v, m.name[v.lang], r.x + r.w / 2, r.y + 14, r.w - 4, { size: 12.5, weight: 700, align: 'center' });
   const cls = classify(m.gap);
   const sub = s.hidden ? '?' : v.tr(m.metal === 'overlap' ? 'cMetal2' : m.metal === 'half' ? 'cMetal1' : cls === 'insulator' ? 'cIsol' : 'cSemi');
-  const subLines = narrow ? wrap(v, sub, r.w - 2, 12) : [sub];
+  const subLines = narrow ? (sub === v.tr('cSemi') ? v.tr('cSemiNarrow').split('|') : wrap(v, sub, r.w - 2, 12)) : [sub];
   subLines.forEach((ln, k) => line(v, ln, r.x + r.w / 2, r.y + 29 + k * 13, r.w - 2, { size: 12, align: 'center', color: v.th.muted }));
   const cols = Math.max(5, Math.floor(w / 11));
   const rowsFor = (a: number, b: number) => Math.max(2, Math.floor((Y(a) - Y(b)) / 9));
