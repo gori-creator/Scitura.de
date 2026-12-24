@@ -3,7 +3,7 @@
  * auf Cent gerundet (wie ein Kontoauszug), daneben steht die Formel.
  */
 import type { Rect } from '../../../sim-core';
-import { areas, euro, footer, formulaBox, formulaHeight, legend, stack, titleRow, veilCard, type Message, type View } from './common';
+import { areas, euro, footer, panel, text, formulaBox, formulaHeight, legend, stack, titleRow, veilCard, type Message, type View } from './common';
 import { drawChart, ticks, niceStep } from './chart';
 import { cent, loanFormula, loanLedger, loanYears, savingsFormula, savingsLedger, type YearRow } from './model';
 import { drawTable, tableHeight } from './table';
@@ -52,6 +52,56 @@ function moneyTable(v: View, r: Rect, rows: readonly YearRow[], head: readonly s
   });
 }
 
+/** Zeitstrahl der Einzahlungen: zeigt nur Gegebenes, nie das Ergebnis. */
+function timeline(v: View, r: Rect, s: SavingState): void {
+  const g = v.g;
+  panel(v, r, 0.04);
+  text(v, v.say('Wann wird eingezahlt?', 'When is money paid in?'), r.x + 12, r.y + 22, { size: 13, weight: 700 });
+  const x0 = r.x + 24;
+  const x1 = r.x + r.w - 24;
+  const y = r.y + r.h * 0.66;
+  const px = (t: number): number => x0 + (t / s.years) * (x1 - x0);
+  const color = v.th.series[0]!;
+  const top = y - Math.min(90, r.h * 0.34);
+  const every = Math.max(1, Math.ceil(s.years / (v.compact ? 6 : 12)));
+  g.save();
+  g.strokeStyle = v.th.axis;
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.moveTo(x0, y);
+  g.lineTo(x1, y);
+  g.stroke();
+  for (let t = 0; t <= s.years; t++) {
+    g.strokeStyle = v.th.axis;
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.moveTo(px(t), y - 4);
+    g.lineTo(px(t), y + 4);
+    g.stroke();
+    if (t % every === 0 || t === s.years) {
+      const crowded = t !== s.years && s.years - t < every * 0.7;
+      if (!crowded) text(v, String(t), px(t), y + 20, { size: 12, align: 'center', color: v.th.muted });
+    }
+    if (s.begin ? t === s.years : t === 0) continue;
+    g.strokeStyle = color;
+    g.fillStyle = color;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(px(t), top);
+    g.lineTo(px(t), y - 14);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(px(t), y - 6);
+    g.lineTo(px(t) - 4, y - 15);
+    g.lineTo(px(t) + 4, y - 15);
+    g.closePath();
+    g.fill();
+  }
+  g.restore();
+  text(v, v.say(`jeder Pfeil: ${euro(v, s.rate)}`, `each arrow: ${euro(v, s.rate)}`), r.x + r.w / 2, top - 8, { size: 12.5, align: 'center' });
+  text(v, v.say('Zeit in Jahren', 'time in years'), x1, y + 38, { size: 12, align: 'right', color: v.th.muted });
+}
+
 export function drawSaving(v: View, r: Rect, s: SavingState): void {
   titleRow(v, v.say('Sparplan', 'Savings plan'), r.w, `${v.fmt.num(s.percent, 1)} % · ${s.years} ${v.say('Jahre', 'years')}`);
   const bottom = footer(v, r, savingMessage(v, s));
@@ -68,7 +118,10 @@ export function drawSaving(v: View, r: Rect, s: SavingState): void {
   const fh = formulaHeight(v, main.w, lines, 14);
   formulaBox(v, main.x, upper.y, main.w, lines, 14);
   if (v.veiled) {
-    veilCard(v, { x: main.x, y: upper.y + fh + 6, w: main.w, h: main.h - fh - 6 });
+    const free = { x: main.x, y: upper.y + fh + 6, w: main.w, h: main.h - fh - 6 };
+    const th = Math.round(free.h * 0.62);
+    timeline(v, { ...free, h: th }, s);
+    veilCard(v, { ...free, y: free.y + th + 8, h: free.h - th - 8 });
     return;
   }
   const ly = upper.y + fh + 6;
