@@ -67,7 +67,7 @@ The image mainly shows the **electron density** at the surface, not the atomic n
 
 Inside the nucleus an alpha particle keeps hitting the **Coulomb wall**. Classically it could not get out, because the wall (about 26 MeV for Po-212) is far above its energy (about 9 MeV). Thanks to tunnelling it has a tiny chance at every hit. In 1928 George Gamow explained the **Geiger–Nuttall** rule in this way: a little more decay energy shortens the half-life by many orders of magnitude.
 
-The simulation uses a very simple model (spherical nucleus, hit frequency $v/(2R)$, alpha particle already formed). For the nuclei shown, the calculated half-lives are off by up to a factor of about 40, but they give the order of magnitude. **Draft:** the measured values are rounded literature values; check a chart of nuclides for exams.
+The simulation uses a very simple model (spherical nucleus, hit frequency $v/(2R)$, alpha particle already formed). For the nuclei shown, the calculated half-lives are off by up to a factor of about 40. The model still follows the trend well over about 24 powers of ten. **Draft:** the measured values are rounded literature values; check a chart of nuclides for exams.
 
 ## Technology and nature
 

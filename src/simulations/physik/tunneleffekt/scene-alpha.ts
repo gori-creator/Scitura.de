@@ -48,8 +48,8 @@ export function alphaMessage(t: Pick<Tv, 'lang' | 'fmt'>, s: AlphaState): Messag
     tone: 'info',
     text: say(
       t,
-      `${s.nuclide.name}: Schon 1 MeV mehr verkürzt T½ im Modell um das ${times}-Fache. Das einfache Gamow-Modell trifft nur die Größenordnung, oft um Faktor 10 oder mehr daneben.`,
-      `${s.nuclide.name}: just 1 MeV more shortens T½ in the model by a factor of ${times}. The simple Gamow model only gets the order of magnitude, often off by a factor of 10 or more.`,
+      `${s.nuclide.name}: Schon 1 MeV mehr verkürzt T½ im Modell um das ${times}-Fache. Das einfache Gamow-Modell trifft den Verlauf; einzelne Werte liegen bis etwa 40-fach daneben.`,
+      `${s.nuclide.name}: just 1 MeV more shortens T½ in the model by a factor of ${times}. The simple Gamow model follows the trend; single values are off by up to about a factor of 40.`,
     ),
   };
 }

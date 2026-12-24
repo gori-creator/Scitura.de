@@ -302,7 +302,7 @@ const QUANTEN: CurriculumUnit = {
       code: 'Q.2',
       title: L('Atomvorstellungen', 'Models of the atom'),
       summary: L('Quantenmechanisches Atommodell, Orbitale und Energieniveaus des Wasserstoffatoms, Linienspektren, Potenzialtopf, charakteristische Röntgenstrahlung und Pauli-Prinzip.', 'The quantum model of the atom, orbitals and energy levels of hydrogen, line spectra, the potential well, characteristic X-rays and the Pauli principle.'),
-      simulations: ['linienspektren', 'potentialtopf', 'tunneleffekt', 'roentgen'],
+      simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
     },
   ],
 };

@@ -67,7 +67,7 @@ Das Bild zeigt vor allem die **Elektronendichte** an der Oberfläche, nicht dire
 
 Im Kern stößt ein Alphateilchen ständig gegen den **Coulombwall**. Klassisch käme es nicht heraus, denn die Wallhöhe (rund 26 MeV bei Po-212) liegt weit über seiner Energie (rund 9 MeV). Durch den Tunneleffekt hat es bei jedem Stoß eine winzige Chance. George Gamow erklärte 1928 so die Regel von **Geiger und Nuttall**: Schon etwas mehr Zerfallsenergie verkürzt die Halbwertszeit um viele Größenordnungen.
 
-Die Simulation rechnet mit einem sehr einfachen Modell (kugelförmiger Kern, Anklopffrequenz $v/(2R)$, das Alphateilchen ist schon vorgeformt). Die berechneten Halbwertszeiten liegen bei den gezeigten Kernen um bis zu etwa das 40-Fache daneben, zeigen aber die Größenordnung. **Entwurf:** Die Messwerte sind gerundete Literaturwerte; für Prüfungen in einer Nuklidkarte nachsehen.
+Die Simulation rechnet mit einem sehr einfachen Modell (kugelförmiger Kern, Anklopffrequenz $v/(2R)$, das Alphateilchen ist schon vorgeformt). Die berechneten Halbwertszeiten liegen bei den gezeigten Kernen um bis zu etwa das 40-Fache daneben. Den Verlauf über rund 24 Zehnerpotenzen trifft das Modell trotzdem gut. **Entwurf:** Die Messwerte sind gerundete Literaturwerte; für Prüfungen in einer Nuklidkarte nachsehen.
 
 ## Technik und Natur
 
