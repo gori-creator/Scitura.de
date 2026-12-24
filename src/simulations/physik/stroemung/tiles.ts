@@ -78,10 +78,10 @@ export interface Photo {
 }
 
 /** Fotos nebeneinander in `r`; bei zu wenig Platz entfällt die Reihe. Gibt die Zahl der Kacheln zurück. */
-export function photos(v: View, r: Rect, list: readonly Photo[], maxH = 170): number {
+export function photos(v: View, r: Rect, list: readonly Photo[], maxH = 170, maxW = 240): number {
   if (r.h < 52 || r.w < 90 || !list.length) return 0;
   const n = Math.min(list.length, Math.max(1, Math.floor((r.w + 8) / 118)));
-  const tw = Math.min(240, (r.w - (n - 1) * 8) / n);
+  const tw = Math.min(maxW, (r.w - (n - 1) * 8) / n);
   const items = list.slice(0, n);
   const capH = Math.max(...items.map((p) => captionHeight(v, p.caption ?? '', tw)));
   const withCaption = r.h - capH >= 44;
@@ -344,11 +344,16 @@ const DRAWINGS: Record<ImageKey, Draw> = {
     for (const x of [16, 48, 112, 144]) p.path([[x, x === 48 || x === 112 ? 44 : 52], [80, 98]]);
     p.box(68, 98, 24, 18, 3, p.fill(0));
   },
+  // Rennrad ohne Person: flacher Rahmen, tiefer Lenker
   rennrad: (p) => {
-    bikeFrame(p);
-    p.path([[66, 42], [88, 24], [108, 40]]);
-    p.disc(100, 22, 9, p.fill(1));
-    p.path([[68, 42], [88, 56], [80, 82]]);
+    wheel(p, 40, 80, 27);
+    wheel(p, 120, 80, 27);
+    p.path([[40, 80], [66, 46], [106, 46], [120, 80]]);
+    p.path([[63, 36], [80, 82], [106, 46]]);
+    p.path([[40, 80], [80, 82]]);
+    p.disc(80, 82, 7, p.fill(1));
+    p.path([[52, 36], [74, 36]]);
+    p.path([[106, 46], [104, 36], [120, 36], [126, 44], [120, 52], [112, 52]]);
   },
   lkw: (p) => {
     p.box(8, 24, 96, 60, 4, p.fill(0));

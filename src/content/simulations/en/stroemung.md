@@ -67,7 +67,7 @@ $$F_L = \tfrac12 \rho v^2 A \, c_L$$
 
 with air density $\rho \approx 1.2\,\text{kg/m}^3$ and wing area $A$.
 
-**Wrong explanation:** “the path is longer on top, so the air must arrive at the back together with the lower air”. No such law exists. The calculation shows the upper particles arrive **earlier**. That is why a symmetric profile without camber lifts too, and an aerobatic plane can fly upside down.
+**Wrong explanation:** “the path is longer on top, so the air must arrive at the back together with the lower air”. No such law exists. The calculation shows the upper particles arrive **earlier**. Besides, a symmetric profile without camber lifts too, and an aerobatic plane can fly upside down.
 
 At a very large angle of attack the air on the upper side can no longer follow: the flow separates into eddies and the lift collapses (**stall**).
 

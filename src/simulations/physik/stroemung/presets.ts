@@ -10,7 +10,7 @@ export const PRESETS = [
   { id: 'energie', label: L('Bernoulli: Höhen addieren sich', 'Bernoulli: heads add up'), values: val({ mode: 'bernoulli', bv: 0.8, be: 30, bd: 2, h1: 100, rb: false, vm: false, bs: 'energie' }) },
   { id: 'guess', label: L('Irrtum: Stau erhöht den Druck?', 'Misconception: piling up raises pressure?'), values: val({ mode: 'bernoulli', bv: 0.5, be: 25, bd: 2, h1: 80, rb: false, vm: true, bs: 'hoehen' }) },
   { id: 'friction', label: L('Mit Reibung: hinten fehlt Höhe', 'With friction: head is lost'), values: val({ mode: 'bernoulli', bv: 1.5, be: 50, bd: 1, h1: 120, rb: true, vm: false, bs: 'energie' }) },
-  { id: 'suction', label: L('Unterdruck: Luft wird angesaugt', 'Low pressure: air is drawn in'), values: val({ mode: 'bernoulli', bv: 1.2, be: 20, bd: 2, h1: 40, rb: false, vm: false, bs: 'hoehen' }) },
+  { id: 'suction', label: L('Unterdruck: Luft strömt hinein', 'Low pressure: air flows in'), values: val({ mode: 'bernoulli', bv: 1.2, be: 20, bd: 2, h1: 40, rb: false, vm: false, bs: 'hoehen' }) },
   { id: 'cavitation', label: L('Kavitation: Wasser verdampft', 'Cavitation: water boils'), values: val({ mode: 'bernoulli', bv: 2.5, be: 10, bd: 2, h1: 50, rb: false, vm: false, bs: 'hoehen' }) },
   { id: 'jets', label: L('Drei Löcher: welches spritzt weit?', 'Three holes: which jet goes farthest?'), values: val({ mode: 'ausfluss', tp: 1, ly: 50, dl: 10, st: false, h3: true, nf: true }) },
   { id: 'drain', label: L('Behälter läuft leer', 'The tank drains'), values: val({ mode: 'ausfluss', tp: 1.2, ly: 10, dl: 20, st: true, h3: false, nf: false }) },

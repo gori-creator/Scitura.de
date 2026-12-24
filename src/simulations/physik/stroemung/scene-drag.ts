@@ -1,6 +1,6 @@
 /** Ansicht „Luftwiderstand“: Fahrt, Fallschirm und Körperform. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { chips, forceColor, layout, num, okColor, pressColor, q, text, title, values, warnColor, waterColor, type Message, type Row, type Tv, type View } from './common';
+import { fixed, chips, forceColor, layout, num, okColor, pressColor, q, text, title, values, warnColor, waterColor, type Message, type Row, type Tv, type View } from './common';
 import { dotAt, hash } from './draw';
 import { arrow, axes, bars, curve, dot, niceCeil, segment, ticks } from './graph';
 import { BODIES, G, SHAPES, dragForce, dropHeight, ride, terminalSpeed, type BodyId } from './model';
@@ -83,7 +83,7 @@ export function dragRows(t: Tv, s: DragState): Row[] {
   if (s.topic === 'form') {
     const f = shapeForces(s);
     return [
-      ...SHAPES.map((id, i) => ({ label: `${t.tr(`body_${id}`)} (c_W ${num(t, BODIES[id].cw)})`, value: q(t, f[i]!, 'N', h) })),
+      ...SHAPES.map((id, i) => ({ label: `${t.tr(`body_${id}`)} (c_W ${fixed(t, BODIES[id].cw, 2)})`, value: q(t, f[i]!, 'N', h) })),
       { label: t.tr('rowFace'), value: q(t, s.face, 'm²') },
       { label: t.tr('rowRatio'), value: h ? '?' : f[2]! > 0 ? t.tr('timesAsMuch', { f: num(t, f[0]! / f[2]!, 2) }) : '–', strong: true },
     ];

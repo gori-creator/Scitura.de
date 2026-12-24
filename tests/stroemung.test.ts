@@ -11,7 +11,7 @@ import { IMAGES } from '../src/simulations/physik/stroemung/tiles';
 import { fixed, num, q, type View } from '../src/simulations/physik/stroemung/common';
 import { positionAt, travelTable } from '../src/simulations/physik/stroemung/draw';
 import { drawPipeScene, pipeMessage, pipeRows, pipeValues, type PipeState } from '../src/simulations/physik/stroemung/scene-pipe';
-import { bernoulliMessage, bernoulliRows, drawBernoulli, heightsCm, type BernoulliState } from '../src/simulations/physik/stroemung/scene-bernoulli';
+import { boilingSpeed, bernoulliMessage, bernoulliRows, drawBernoulli, heightsCm, type BernoulliState } from '../src/simulations/physik/stroemung/scene-bernoulli';
 import { drawOutflow, outflowMessage, outflowRows, outflowValues, type OutflowState } from '../src/simulations/physik/stroemung/scene-outflow';
 import { drawWing, transitOf, wingMessage, wingRows, wingValues, type WingState } from '../src/simulations/physik/stroemung/scene-wing';
 import { dragMessage, dragRows, drawDrag, fallValues, rideValues, shapeForces, type DragState } from '../src/simulations/physik/stroemung/scene-drag';
@@ -462,5 +462,15 @@ describe('Zeichnen', () => {
         const hidden = fakeView(r.w);
         d(hidden.v, r);
       }
+  });
+});
+
+describe('Grenze zum Dampfdruck', () => {
+  it('liegt dort, wo der absolute Druck in der Engstelle den Dampfdruck erreicht', () => {
+    const s = { d: 0.02, ratio: 0.1, h1: 50, friction: false };
+    const v = boilingSpeed(s);
+    // ½ρ(v₂² − v₁²) = p₁ − p_D mit v₂ = 10·v₁
+    expect(v).toBeCloseTo(Math.sqrt((2 * (101325 + 1000 * 9.81 * 0.5 - 2340)) / (1000 * 99)), 6);
+    expect(boilingSpeed({ ...s, friction: true })).toBeLessThan(v);
   });
 });

@@ -54,7 +54,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | offen |  |
-| `stroemung` | Strömung und Bernoulli | Physik | 7–13 | läuft (Sitzung A) | `ausbau/stroemung` |
+| `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | offen |  |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | offen |  |

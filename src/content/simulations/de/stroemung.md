@@ -67,7 +67,7 @@ $$F_A = \tfrac12 \rho v^2 A \, c_A$$
 
 mit der Luftdichte $\rho \approx 1{,}2\,\text{kg/m}^3$ und der Flügelfläche $A$.
 
-**Falsche Erklärung:** „Oben ist der Weg länger, und die Luft muss gleichzeitig mit der unteren hinten ankommen.“ Es gibt kein solches Gesetz. Die Rechnung zeigt: Die oberen Teilchen kommen **früher** an. Deshalb trägt auch ein symmetrisches Profil ohne Wölbung, und ein Kunstflugzeug kann auf dem Rücken fliegen.
+**Falsche Erklärung:** „Oben ist der Weg länger, und die Luft muss gleichzeitig mit der unteren hinten ankommen.“ Es gibt kein solches Gesetz. Die Rechnung zeigt: Die oberen Teilchen kommen **früher** an. Außerdem trägt auch ein symmetrisches Profil ohne Wölbung, und ein Kunstflugzeug kann auf dem Rücken fliegen.
 
 Bei sehr großem Anstellwinkel kann die Luft der Oberseite nicht mehr folgen: Die Strömung reißt ab und verwirbelt, der Auftrieb bricht ein (**Strömungsabriss**).
 

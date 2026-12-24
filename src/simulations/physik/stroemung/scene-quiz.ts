@@ -66,12 +66,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   if (wide) {
     drawTile(v, { x: c.x + c.w - 12 - sideW, y: c.y + 40, w: sideW, h: 190 }, task.photo, v.tr(`ph_${task.photo}`));
-    photos(v, { x, y: Math.max(y + 6, c.y + 240), w: full, h: bottom - Math.max(y + 6, c.y + 240) }, task.extra.map((key) => ({ key, caption: v.tr(`ph_${key}`) })), 260);
+    photos(v, { x, y: Math.max(y + 6, c.y + 240), w: full, h: bottom - Math.max(y + 6, c.y + 240) }, task.extra.map((key) => ({ key, caption: v.tr(`ph_${key}`) })), 420, 420);
   } else if (bottom - y > 62) {
     // Am Handy bleibt bei kurzen Aufgaben viel Höhe: dann zwei Fotoreihen
     const list = [task.photo, ...task.extra].map((key) => ({ key, caption: v.tr(`ph_${key}`) }));
     const two = bottom - y - 4 >= 300 && list.length > 2;
-    const h = two ? Math.min(200, (bottom - y - 12) / 2) : Math.min(230, bottom - y - 4);
+    const h = two ? Math.min(270, (bottom - y - 12) / 2) : Math.min(230, bottom - y - 4);
     photos(v, { x, y: y + 4, w: full, h }, list.slice(0, 2), 180);
     if (two) photos(v, { x, y: y + h + 12, w: full, h }, list.slice(2, 4), 180);
   }

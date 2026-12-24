@@ -2,8 +2,8 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { chips, fixed, layout, line, paragraph, pressColor, q, text, title, values, warnColor, waterColor, type Message, type Row, type Tv, type View } from './common';
 import { dotAt, drawPipe, hash, pipeHalf, pipeX, positionAt, travelTable, type PipeGeo } from './draw';
-import { segment } from './graph';
-import { P_ATM, venturi, venturiSpeed, G, type Venturi } from './model';
+import { axes, curve, dot, segment } from './graph';
+import { P_ATM, P_VAPOR, venturi, venturiSpeed, G, type Venturi } from './model';
 import { foot, type ImageKey } from './tiles';
 
 export type BernoulliShow = 'hoehen' | 'energie';
@@ -131,17 +131,58 @@ function tubes(v: View, r: Rect, s: BernoulliState): void {
   TUBES.forEach((u, i) => text(v, v.tr(names[i]!), pipeX(geo, u), geo.cy + geo.R + 18, { size: 12, color: th.muted, align: 'center' }));
 }
 
+/** Größte Geschwindigkeit im weiten Rohr, bei der das Wasser in der Engstelle noch flüssig bleibt. */
+export function boilingSpeed(s: Pick<BernoulliState, 'd' | 'ratio' | 'h1' | 'friction'>): number {
+  let lo = 0;
+  let hi = 100;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (venturi({ d: s.d, ratio: s.ratio, v1: mid, h1: s.h1 / 100, friction: s.friction }).cavitation) hi = mid;
+    else lo = mid;
+  }
+  return lo;
+}
+
+/** Absoluter Druck in der Engstelle über der Geschwindigkeit, bis das Wasser verdampft. */
+function vapourLimit(v: View, r: Rect, s: BernoulliState): void {
+  const top = paragraph(v, v.tr('noBars'), r.x, r.y - 2, r.w, { size: 13, color: warnColor(v) });
+  const limit = boilingSpeed(s);
+  const xMax = Math.max(1, Math.ceil(s.v1 * 1.1 * 2) / 2);
+  const a = axes(v, { x: r.x, y: r.y + top + 10, w: r.w, h: Math.min(320, r.h - top - 10) }, {
+    xMax,
+    yMin: 0,
+    yMax: 120,
+    xTicks: [0, xMax / 2, xMax],
+    yTicks: [0, 40, 80, 120],
+    xLabel: v.tr('vapourX'),
+    yLabel: v.tr('vapourY'),
+    format: (x) => v.fmt.num(x, 2),
+  });
+  const p = (x: number) => (P_ATM + venturi({ d: s.d, ratio: s.ratio, v1: x, h1: s.h1 / 100, friction: s.friction }).p[1]) / 1000;
+  const g = v.g;
+  g.save();
+  g.fillStyle = withAlpha(warnColor(v), 0.16);
+  g.fillRect(a.X(limit), a.plot.y, a.plot.x + a.plot.w - a.X(limit), a.plot.h);
+  g.restore();
+  curve(v, a, p, 0, limit, waterColor(v));
+  segment(v, a.X(limit), a.plot.y, a.X(limit), a.plot.y + a.plot.h, warnColor(v), 1.5, [5, 4]);
+  dot(v, a.X(limit), a.Y(P_VAPOR / 1000), warnColor(v));
+  text(v, v.tr('vapourZone'), Math.min(a.X(limit) + 8, a.plot.x + a.plot.w - 70), a.plot.y + 18, { size: 12.5, weight: 700, color: warnColor(v) });
+  text(v, v.tr('vapourNow'), a.X(s.v1), a.plot.y + a.plot.h - 14, { size: 12, weight: 700, align: 'center' });
+  dot(v, a.X(s.v1), a.Y(0), pressColor(v));
+}
+
 /** Säulen je Messstelle: Druckhöhe + Geschwindigkeitshöhe = Gesamthöhe. */
 function energy(v: View, r: Rect, s: BernoulliState): void {
   const g = v.g;
   const th = v.th;
   const w = bernoulliValues(s);
-  line(v, v.tr('energyHead'), r.x, r.y + 12, r.w, { size: 12.5, weight: 700, color: th.muted });
-  // Unter dem Dampfdruck gilt die Gleichung nicht mehr: keine Säulen zeigen
+  // Unter dem Dampfdruck gilt die Gleichung nicht mehr: statt der Säulen die Grenze zeigen
   if (w.cavitation && !s.hidden) {
-    paragraph(v, v.tr('noBars'), r.x + 8, r.y + 44, r.w - 16, { size: 13, color: warnColor(v) });
+    vapourLimit(v, r, s);
     return;
   }
+  line(v, v.tr('energyHead'), r.x, r.y + 12, r.w, { size: 12.5, weight: 700, color: th.muted });
   const heights = heightsCm(s);
   const heads = w.head.map((x) => Math.round(x * 1000) / 10);
   const totals = heights.map((h, i) => Math.round((h + heads[i]!) * 10) / 10);
