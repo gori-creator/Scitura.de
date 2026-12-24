@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { drawIon, drawSphere, drawSphereShadow, type ChemTheme } from '../../../sim-core/chem';
 import { AL_ION_R, arrow, atomPalette, drawAlCell, O_ION_R, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
 import {
@@ -227,6 +227,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(800, 520);
     const p = ctx.params;
     const lang = () => ctx.lang;
@@ -1110,72 +1111,21 @@ export default defineSimulation({
     let score = { right: 0, all: 0 };
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const maxW = Math.min(W - 2 * pad, 760);
-      let y = pad;
       hits = [];
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'basic') : tx('Erhöhtes Niveau', 'advanced')}${task.predict ? tx(' · Vorhersage', ' · prediction') : ''}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 18;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = String(p.qa ?? '').trim();
-      y =
-        wrapText(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}${task.unit && !task.choices ? ` ${task.unit}` : ''}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx(`Gib deine Antwort${task.unit ? ` in ${task.unit}` : ''} unten ein und tippe auf „Prüfen“.`, `Enter your answer${task.unit ? ` in ${task.unit}` : ''} below and tap “Check”.`),
-          pad,
-          y,
-          maxW,
-          (narrow ? 13 : 15) * 1.35,
-        ) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[1]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[1]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          y = wrapText(task.solution[lang()].replace(/_\{([^}]*)\}/g, '$1'), pad, y, maxW, (narrow ? 13 : 14) * 1.4) + 8;
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 14, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[1]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        note: task.predict ? tx('erst vermuten', 'predict first') : undefined,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        unit: task.unit,
+        answer: String(p.qa ?? ''),
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+      });
     }
 
     function runCheck(): void {
@@ -1347,6 +1297,7 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'reduktion') drawReduction(W, H);
         else if (m === 'hochofen') drawFurnace(W, H);
@@ -1354,7 +1305,7 @@ export default defineSimulation({
         else if (m === 'aluminium') drawAluminium(W, H);
         else if (m === 'recycling') drawRecycling(W, H);
         else drawQuiz(W, H);
-        keyTargets();
+        if (m !== 'ueben') keyTargets();
       },
       destroy: () => surface.destroy(),
     };

@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   boltzmannEntropy,
@@ -82,7 +82,7 @@ function layoutFor(mode: Mode, w: number, h: number, quizSide: boolean): Layout 
   if (mode === 'ueben') {
     if (!quizSide) return { main: null, chart: NONE, card: null };
     if (wide) return { main: null, chart: { x: Math.round(w * 0.56), y: Math.round(h * 0.08), w: Math.round(w * 0.44), h: Math.round(h * 0.8) }, card: null };
-    return { main: null, chart: { x: 0, y: Math.round(h * 0.6), w, h: Math.round(h * 0.34) }, card: null };
+    return { main: null, chart: { x: 0, y: Math.round(h * 0.68), w, h: Math.round(h * 0.3) }, card: null };
   }
   // temperatur, tabelle, reaktion: Diagramm und Karte
   if (wide) {
@@ -241,6 +241,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
     const p = ctx.params;
     const fmt = ctx.fmt;
@@ -1270,62 +1271,22 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
       const side = showQuizSide();
       const wide = W >= 600 && W / H >= 1.1;
-      const maxW = (wide && side ? W * 0.54 : W) - 2 * pad;
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[ctx.lang], pad, y, maxW, fs * 1.35) + 4;
-      if (task.choices) {
-        g.font = `600 ${fs - 1}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[ctx.lang]}`, pad + 10, y, maxW - 10, (fs - 1) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = p.qa.trim();
-      y = wrapText(ans ? `${tx('Deine Antwort', 'Your answer')}: ${ans}${task.unit ? ` ${task.unit}` : ''}` : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'), pad, y, maxW, (narrow ? 13 : 15) * 1.35) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[3]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[3]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          wrapText(task.solution[ctx.lang], pad, y, maxW, (narrow ? 13 : 14) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = (wide && side ? W * 0.27 : W / 2) - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[3]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      const room = sheet.draw(wide && side ? W * 0.54 : W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[ctx.lang],
+        choices: task.choices?.map((c) => c[ctx.lang]),
+        unit: task.unit,
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[ctx.lang],
+        score,
+      }, side && !wide ? lay(W, H).chart.y : undefined);
+      if (!room) return;
       if (side && task.reaction) drawStacks(lay(W, H).chart, reactionData(task.reaction), false, true);
     }
 
@@ -1427,6 +1388,7 @@ export default defineSimulation({
         const lo = lay(W, H);
         plot.resize();
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'teilchen') {

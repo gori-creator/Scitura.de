@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, measureSubText, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { drawSphere, drawThermometer, elementBySymbol, liquidColor, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawAttraction, drawForceChip, drawHBond, drawMolecule, drawPot, drawStrengthBars, drawTempPartials, forceColorIndex } from './draw';
 import {
@@ -226,6 +226,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(760, 490);
     const p = ctx.params;
     const lang = () => ctx.lang;
@@ -271,24 +272,6 @@ export default defineSimulation({
 
     function formula(t: string, x: number, y: number, o: { size?: number; color?: string; weight?: number; align?: CanvasTextAlign } = {}): number {
       return subText(surface.g, idx(t), x, y, { size: o.size ?? 14, family: th().font, color: o.color ?? th().text, align: o.align ?? 'left', weight: o.weight ?? 700 });
-    }
-
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
-      const g = surface.g;
-      for (const para of t.split('\n')) {
-        let line = '';
-        for (const word of para.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
     }
 
     function splitLines(text: string, maxW: number, font: string): string[] {
@@ -1075,87 +1058,37 @@ export default defineSimulation({
     let score = { right: 0, all: 0 };
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const maxW = Math.min(W - 2 * pad, 760);
-      let y = pad;
       hits = [];
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      const lvl = task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level');
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${lvl}${task.predict ? tx(' · erst vermuten', ' · predict first') : ''}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[lang()], pad, y, maxW, fs * 1.35) + 4;
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[lang()]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = p.qa.trim();
-      y =
-        wrapText(
-          ans
-            ? `${tx('Deine Antwort', 'Your answer')}: ${ans}`
-            : task.choices
-              ? tx('Gib die Nummer der richtigen Antwort ein und tippe auf „Prüfen“.', 'Enter the number of the right answer and tap “Check”.')
-              : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“.', 'Enter your answer below and tap “Check”.'),
-          pad,
-          y,
-          maxW,
-          (narrow ? 13 : 15) * 1.35,
-        ) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[1]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[1]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          y = wrapText(task.solution[lang()], pad, y, maxW, (narrow ? 13 : 14) * 1.4) + 6;
-          const room = H - y - 40;
-          if (task.show && room >= 80) {
-            const n = Math.min(3, task.show.length);
-            const bw = Math.min(200, (maxW - (n - 1) * 8) / n);
-            const bh = Math.min(room, 130);
-            task.show.slice(0, 3).forEach((id, i) => {
-              const s = SUBSTANCES[id];
-              const box: Rect = { x: pad + i * (bw + 8), y, w: bw, h: bh };
-              panel(box);
-              formula(s.f, box.x + 8, box.y + 18, { size: 13 });
-              label(degC(s.bp), box.x + box.w - 8, box.y + 18, { size: 12, align: 'right', color: t.text, weight: 700 });
-              moleculeIn(s, { x: box.x + 4, y: box.y + 24, w: box.w - 8, h: box.h - 28 }, { partials: true });
-            });
-          }
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[1]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        note: task.predict ? tx('erst vermuten', 'predict first') : undefined,
+        question: task.text[lang()],
+        choices: task.choices?.map((c) => c[lang()]),
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[lang()],
+        score,
+        figure: task.show?.length && (verdict === true || tries >= 2)
+          ? (r) => {
+              const ids = task.show!.slice(0, 3);
+              const across = r.w > r.h * 1.4;
+              const n = ids.length;
+              const bw = across ? (r.w - (n - 1) * 8) / n : r.w;
+              const bh = across ? r.h : Math.min(170, (r.h - (n - 1) * 8) / n);
+              const y0 = across ? r.y : r.y + (r.h - n * bh - (n - 1) * 8) / 2;
+              ids.forEach((id, i) => {
+                const s = SUBSTANCES[id];
+                const box: Rect = { x: r.x + (across ? i * (bw + 8) : 0), y: y0 + (across ? 0 : i * (bh + 8)), w: bw, h: bh };
+                formula(s.f, box.x + 6, box.y + 14, { size: 13 });
+                label(degC(s.bp), box.x + box.w - 6, box.y + 14, { size: 12, align: 'right', color: th().text, weight: 700 });
+                moleculeIn(s, { x: box.x + 4, y: box.y + 24, w: box.w - 8, h: box.h - 28 }, { partials: true });
+              });
+            }
+          : null,
+      });
     }
 
     function runCheck(): void {
@@ -1334,13 +1267,14 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'kraefte') drawFieldView(W, H);
         else if (m === 'sieden') drawChartView(W, H);
         else if (m === 'vergleich') drawCompareView(W, H);
         else if (m === 'verdampfen') drawEvapView(W, H);
         else drawQuiz(W, H);
-        keyTargets();
+        if (m !== 'ueben') keyTargets();
       },
       destroy: () => surface.destroy(),
     };
