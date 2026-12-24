@@ -78,12 +78,16 @@ export function drawPicture(v: View, r: Rect, key: ImageKey): void {
     const iw = img.naturalWidth || img.width || 4;
     const ih = img.naturalHeight || img.height || 3;
     // Sehr schmale Streifen (Bleistift, Lineal) dürfen die Breite voll nutzen
-    const s = Math.min(r.w / iw, r.h / ih);
-    v.g.drawImage(img, r.x + (r.w - iw * s) / 2, r.y + (r.h - ih * s) / 2, iw * s, ih * s);
-    if (v.th.dark) {
-      v.g.fillStyle = withAlpha(v.th.bg, 0.25);
-      v.g.fillRect(r.x + (r.w - iw * s) / 2, r.y + (r.h - ih * s) / 2, iw * s, ih * s);
-    }
+    // Sehr schmale Streifen (Bleistift, Lineal) liegen in hohen Feldern schräg, sonst wirken sie winzig
+    const turn = iw / ih > 4 && r.h > r.w * 0.6 ? -Math.atan2(r.h, r.w) : 0;
+    const co = Math.abs(Math.cos(turn));
+    const si = Math.abs(Math.sin(turn));
+    const s = Math.min(r.w / (iw * co + ih * si), r.h / (iw * si + ih * co));
+    v.g.save();
+    v.g.translate(r.x + r.w / 2, r.y + r.h / 2);
+    v.g.rotate(turn);
+    v.g.drawImage(img, (-iw * s) / 2, (-ih * s) / 2, iw * s, ih * s);
+    v.g.restore();
     return;
   }
   withPen(v, r, DRAWINGS[key]);

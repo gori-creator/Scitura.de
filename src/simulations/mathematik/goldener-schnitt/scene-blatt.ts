@@ -29,8 +29,11 @@ export function simpleTurn(angle: number): { p: number; q: number } | null {
 export function leafMessage(b: Base, s: LeafState): Message {
   const t = simpleTurn(s.angle);
   if (b.veiled) return { text: b.say('Verändere den Winkel und beobachte, wie gleichmäßig die Fläche gefüllt ist.', 'Change the angle and watch how evenly the disc is filled.'), tone: 'info' };
-  if (t) return { text: b.say(`Bei ${b.fmt.num(s.angle, 2)}° liegen nach ${t.q} Schritten die Kerne wieder übereinander: Es entstehen ${t.q} gerade Strahlen mit großen Lücken.`, `At ${b.fmt.num(s.angle, 2)}° the seeds repeat after ${t.q} steps: ${t.q} straight rays with wide gaps appear.`), tone: 'no' };
-  if (isGoldenAngle(s.angle)) return { text: b.say('Beim goldenen Winkel füllen die Kerne die Scheibe sehr gleichmäßig. Die Spiralen sind Fibonacci-Zahlen.', 'At the golden angle the seeds fill the disc very evenly. The spiral counts are Fibonacci numbers.'), tone: 'ok' };
+  const leaves = s.form === 'blaetter';
+  const [de, en] = leaves ? ['die Blätter', 'the leaves'] : ['die Kerne', 'the seeds'];
+  if (t) return { text: b.say(`Bei ${b.fmt.num(s.angle, 2)}° liegen nach ${t.q} Schritten ${de} wieder übereinander: Es entstehen ${t.q} gerade Strahlen mit großen Lücken.`, `At ${b.fmt.num(s.angle, 2)}° ${en} repeat after ${t.q} steps: ${t.q} straight rays with wide gaps appear.`), tone: 'no' };
+  if (isGoldenAngle(s.angle) && leaves) return { text: b.say('Beim goldenen Winkel liegt kein Blatt genau über einem anderen: So bekommt jedes Licht.', 'At the golden angle no leaf lies exactly above another: each one gets light.'), tone: 'ok' };
+  if (isGoldenAngle(s.angle)) return { text: b.say('Beim goldenen Winkel füllen die Kerne die Scheibe sehr gleichmäßig. Die Anzahlen der Spiralen sind Fibonacci-Zahlen.', 'At the golden angle the seeds fill the disc very evenly. The spiral counts are Fibonacci numbers.'), tone: 'ok' };
   return { text: b.say('Schon kleine Änderungen des Winkels ändern das Muster stark: Es entstehen andere Spiralen und Lücken.', 'Small changes of the angle alter the pattern strongly: different spirals and gaps appear.'), tone: 'info' };
 }
 
@@ -45,7 +48,7 @@ export function drawLeaves(v: View, r: Rect, s: LeafState): void {
   const a = areas(v, r, bottom);
   drawTiles(v, a.tiles, s.form === 'kerne' ? ['sonnenblume', 'gaense'] : ['sukkulente', 'romanesco']);
   const m = a.main;
-  const infoH = v.compact ? 112 : 108;
+  const infoH = v.compact ? 62 : 108;
   const disc: Rect = { x: m.x, y: m.y, w: m.w, h: m.h - infoH - 6 };
   figure(v, disc, s);
   info(v, { x: m.x, y: m.y + m.h - infoH, w: m.w, h: infoH }, s);

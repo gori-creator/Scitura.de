@@ -1,6 +1,6 @@
 /** Ansicht „Die Zahl φ“: Herleitung Schritt für Schritt und Flächenbild. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, boxM, chip, drawM, fitSize, footer, frac, line, panel, paragraph, polygon, root, sup, text, titleRow, type Base, type M, type Message, type Txt, type View, L } from './common';
+import { wrap, areas, boxM, chip, drawM, fitSize, footer, frac, line, panel, paragraph, polygon, root, sup, text, titleRow, type Base, type M, type Message, type Txt, type View, L } from './common';
 import { INV, PHI } from './model';
 import { drawTiles } from './tiles';
 
@@ -14,6 +14,8 @@ export interface NumberState {
 export interface Step {
   title: Txt;
   math: M[];
+  /** englische Schreibweise, wo sich die Zahl unterscheidet */
+  mathEn?: M[];
 }
 
 export const STEPS: readonly Step[] = [
@@ -22,7 +24,7 @@ export const STEPS: readonly Step[] = [
   { title: L('Mal x auf beiden Seiten', 'Multiply both sides by x'), math: ['x', sup('2'), ' = x + 1'] },
   { title: L('Alles auf eine Seite', 'Move everything to one side'), math: ['x', sup('2'), ' − x − 1 = 0'] },
   { title: L('Lösungsformel (nur die positive Zahl)', 'Quadratic formula (positive root only)'), math: ['x = ', frac(['1 + ', root('5')], '2')] },
-  { title: L('Die goldene Zahl', 'The golden ratio'), math: ['φ = ', frac(['1 + ', root('5')], '2'), ' ≈ 1,618'] },
+  { title: L('Die goldene Zahl', 'The golden ratio'), math: ['φ = ', frac(['1 + ', root('5')], '2'), ' ≈ 1,618'], mathEn: ['φ = ', frac(['1 + ', root('5')], '2'), ' ≈ 1.618'] },
 ];
 
 export const MAX_STEP = STEPS.length;
@@ -59,7 +61,7 @@ export function drawNumber(v: View, r: Rect, s: NumberState): void {
   const m = a.main;
   const k = visibleSteps(s.step, v.veiled);
   const listW = v.compact ? m.w : m.w * 0.46;
-  const listH = v.compact ? m.h * 0.58 : m.h;
+  const listH = v.compact ? m.h * 0.56 : m.h;
   drawSteps(v, { x: m.x, y: m.y, w: listW, h: listH }, k);
   const pic: Rect = v.compact ? { x: m.x, y: m.y + listH + 6, w: m.w, h: m.h - listH - 6 } : { x: m.x + listW + 10, y: m.y, w: m.w - listW - 10, h: m.h };
   if (s.picture === 'quadrat') drawSquarePicture(v, pic);
@@ -68,38 +70,70 @@ export function drawNumber(v: View, r: Rect, s: NumberState): void {
 
 /** Alle bisherigen Schritte, untereinander; der neueste ist hervorgehoben. */
 function drawSteps(v: View, r: Rect, k: number): void {
+  if (v.compact) {
+    drawColumns(v, r, k);
+    return;
+  }
   const size = v.compact ? 14 : 16;
   const items = STEPS.slice(0, k).map((st) => {
-    const h = boxM(v, st.math, size);
-    return { st, h: h.up + h.down + 20, up: h.up };
+    const math = (v.lang === 'en' && st.mathEn) || st.math;
+    const h = boxM(v, math, size);
+    return { st, math, h: h.up + h.down + 20, up: h.up };
   });
   // Nicht alles passt: die ältesten Schritte weglassen
   let first = 0;
   let total = items.reduce((a, i) => a + i.h + 4, 0);
   while (total > r.h && first < items.length - 1) total -= items[first++]!.h + 4;
+  // freien Platz gleichmäßig auf die Kästen verteilen
+  const extra = Math.max(0, Math.min(22, (r.h - total) / Math.max(1, items.length - first)));
   let y = r.y;
   for (let i = first; i < items.length; i++) {
-    const { st, h, up } = items[i]!;
+    const { st, math, h, up } = items[i]!;
     const active = i === k - 1;
-    panel(v, { x: r.x, y, w: r.w, h }, active ? 0.07 : 0.03);
+    const box = h + extra;
+    panel(v, { x: r.x, y, w: r.w, h: box }, active ? 0.07 : 0.03);
     if (active) {
       v.g.fillStyle = v.th.series[1]!;
-      v.g.fillRect(r.x, y + 6, 3, h - 12);
+      v.g.fillRect(r.x, y + 6, 3, box - 12);
     }
     const title = `${i + 1}. ${st.title[v.lang]}`;
-    text(v, title, r.x + 10, y + 14, { size: fitSize(v, title, r.w - 18, 12, 600), weight: 600, color: v.th.muted });
-    drawM(v, st.math, r.x + 20, y + 19 + up, size);
-    y += h + 4;
+    text(v, title, r.x + 10, y + 14 + extra / 4, { size: fitSize(v, title, r.w - 18, 12, 600), weight: 600, color: v.th.muted });
+    drawM(v, math, r.x + 20, y + 19 + up + extra / 2, size);
+    y += box + 4;
   }
+}
+
+/** Am Handy: Schritte 1 bis 3 links, 4 bis 6 rechts, damit alle sichtbar bleiben. */
+function drawColumns(v: View, r: Rect, k: number): void {
+  const w = (r.w - 6) / 2;
+  const h = (r.h - 8) / 3;
+  STEPS.slice(0, k).forEach((st, i) => {
+    const x = r.x + (i < 3 ? 0 : w + 6);
+    const y = r.y + (i % 3) * (h + 4);
+    const active = i === k - 1;
+    panel(v, { x, y, w, h }, active ? 0.07 : 0.03);
+    if (active) {
+      v.g.fillStyle = v.th.series[1]!;
+      v.g.fillRect(x, y + 6, 3, h - 12);
+    }
+    const lines = wrap(v, `${i + 1}. ${st.title[v.lang]}`, w - 14, 12).slice(0, 2);
+    lines.forEach((ln, n) => text(v, ln, x + 8, y + 14 + n * 14, { size: 12, weight: 600, color: v.th.muted }));
+    const math = (v.lang === 'en' && st.mathEn) || st.math;
+    let size = 15;
+    while (size > 12 && boxM(v, math, size).w > w - 16) size -= 0.5;
+    const box = boxM(v, math, size);
+    const top = y + 6 + lines.length * 14;
+    drawM(v, math, x + 10, top + (y + h - top - box.up - box.down) / 2 + box.up, size);
+  });
 }
 
 /** φ² = φ + 1: Das Quadrat mit Seite φ besteht aus den Flächen φ und 1. */
 function drawSquarePicture(v: View, r: Rect): void {
   const th = v.th;
-  const side = Math.min(r.w - 44, r.h - 62);
+  const side = Math.min(r.w - 90, r.h - 62);
   if (side < 60) return;
   const x = r.x + (r.w - side) / 2;
-  const y = r.y + 24;
+  const y = r.y + 24 + Math.max(0, (r.h - side - 62) / 2);
   const h1 = side / PHI; // Höhe 1
   polygon(v, rect(x, y, side, h1), { fill: withAlpha(th.series[0]!, 0.3), stroke: th.series[0]! });
   polygon(v, rect(x, y + h1, side, side - h1), { fill: withAlpha(th.series[3]!, 0.3), stroke: th.series[3]! });
@@ -119,7 +153,7 @@ function drawRestPicture(v: View, r: Rect): void {
   if (w < 80) return;
   const h = w / PHI;
   const x = r.x + (r.w - w) / 2;
-  const y = r.y + 24;
+  const y = r.y + 24 + Math.max(0, (r.h - h - 100) / 2);
   polygon(v, rect(x, y, h, h), { fill: withAlpha(th.series[0]!, 0.25), stroke: th.series[0]! });
   polygon(v, rect(x + h, y, w - h, h), { fill: withAlpha(th.series[1]!, 0.3), stroke: th.series[1]! });
   chip(v, v.say('Quadrat', 'square'), x + h / 2, y + h / 2, { size: 13 });

@@ -1,6 +1,6 @@
 /** Ansicht „Nachmessen“: Verhältnisse an Gegenständen und Bauwerken, Mythen prüfen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { areas, chip, dot, footer, frame, line, panel, paragraph, polygon, text, titleRow, veilCard, type Base, type Message, type Txt, type View, L } from './common';
+import { areas, measure, chip, dot, footer, frame, line, panel, paragraph, polygon, text, titleRow, veilCard, type Base, type Message, type Txt, type View, L } from './common';
 import { deviation, INV, MEASURES, NAUTILUS_PER_TURN, PHI, range, SPIRAL_PER_TURN, type Measured, type MeasureId, type Pt } from './model';
 import { drawPicture, drawTiles, type ImageKey } from './tiles';
 
@@ -33,8 +33,8 @@ export const OBJECTS: Record<MeasureId, Info> = {
   monitor: { title: L('Computerbildschirm 16 : 10', 'Computer screen 16 : 10'), image: 'monitor', long: L('Breite', 'width'), short: L('Höhe', 'height'), note: L('16 : 10 liegt nahe bei φ, ist aber eine eigene Festlegung.', '16 : 10 is close to φ, but it is its own standard.'), tiles: ['handy', 'kamera'] },
   foto: { title: L('Foto 3 : 2', 'Photo 3 : 2'), image: 'kamera', long: L('Breite', 'width'), short: L('Höhe', 'height'), note: L('3 : 2 kommt vom Kleinbildfilm, nicht von φ.', '3 : 2 comes from 35 mm film, not from φ.'), tiles: ['rahmen', 'buch'] },
   grundriss: { title: L('Parthenon: Stufenbau von oben', 'Parthenon: floor plan'), image: 'tempel', long: L('Länge', 'length'), short: L('Breite', 'width'), note: L('Literaturwerte (Entwurf). Länge : Breite ist rund 9 : 4 und nicht φ.', 'Literature values (draft). Length : width is about 9 : 4, not φ.'), tiles: ['zirkel', 'lineal'] },
-  front: { title: L('Parthenon: Front bis zum Gesims', 'Parthenon: front up to the cornice'), image: 'tempel', long: L('Breite', 'width'), short: L('Höhe', 'height'), note: L('Literaturwerte (Entwurf). Ohne Giebel wieder rund 9 : 4.', 'Literature values (draft). Without the pediment again about 9 : 4.'), tiles: ['kirchturm', 'haus'] },
-  giebel: { title: L('Parthenon: Front mit Giebel', 'Parthenon: front with pediment'), image: 'tempel', long: L('Breite', 'width'), short: L('Höhe (ungefähr)', 'height (approx.)'), note: L('Entwurf: Die Höhe mit Giebel ist nur geschätzt. Der Wert hängt davon ab, wo man misst.', 'Draft: the height with pediment is an estimate. The value depends on where you measure.'), tiles: ['kirchturm', 'haus'] },
+  front: { title: L('Parthenon: Front bis zum Gesims', 'Parthenon: front up to the cornice'), image: 'tempel', long: L('Breite', 'width'), short: L('Höhe', 'height'), note: L('Literaturwerte (Entwurf). Ohne Giebel wieder rund 9 : 4.', 'Literature values (draft). Without the pediment again about 9 : 4.'), tiles: ['lineal', 'bleistift'] },
+  giebel: { title: L('Parthenon: Front mit Giebel', 'Parthenon: front with pediment'), image: 'tempel', long: L('Breite', 'width'), short: L('Höhe (ungefähr)', 'height (approx.)'), note: L('Entwurf: Die Höhe mit Giebel ist nur geschätzt. Der Wert hängt davon ab, wo man misst.', 'Draft: the height with pediment is an estimate. The value depends on where you measure.'), tiles: ['lineal', 'bleistift'] },
   pyramide: { title: L('Cheops-Pyramide: Seitenhöhe', 'Great Pyramid: slant height'), image: 'pyramide', long: L('Seitenhöhe', 'slant height'), short: L('halbe Grundkante', 'half the base'), note: L('Entwurf: passt fast zu φ. Die Neigung folgt aber aus dem ägyptischen Maß für Steigungen; Absicht ist nicht belegt.', 'Draft: nearly matches φ. The slope follows from the Egyptian measure of inclination; intention is not proven.'), tiles: ['lineal', 'zirkel'] },
 };
 
@@ -85,7 +85,7 @@ export function drawMeasure(v: View, r: Rect, s: MeasureState): void {
     info?.title[v.lang] ?? (s.object === 'eigen' ? v.say('Deine eigene Messung', 'Your own measurement') : s.object === 'nautilus' ? v.say('Spirale im Nautilus', 'The nautilus spiral') : v.say('Welches Rechteck gefällt dir?', 'Which rectangle do you like?'));
   titleRow(v, title, r.w);
   const a = areas(v, r, bottom);
-  const tiles: [ImageKey, ImageKey] = info?.tiles ?? (s.object === 'nautilus' ? ['schnecke', 'muschel'] : s.object === 'wahl' ? ['rahmen', 'buch'] : ['lineal', 'blatt']);
+  const tiles: [ImageKey, ImageKey] = info?.tiles ?? (s.object === 'nautilus' ? ['schnecke', 'muschel'] : s.object === 'wahl' ? ['rahmen', 'buch'] : ['bleistift', 'blatt']);
   drawTiles(v, a.tiles, tiles);
   const m = a.main;
   if (s.object === 'wahl') choices(v, m, s);
@@ -114,19 +114,21 @@ function object(v: View, r: Rect, s: MeasureState): void {
   if (room < 50) return;
   // Maßrechteck im richtigen Seitenverhältnis
   const q = m.long / m.short;
-  const w = Math.min(r.w - 110, (room - 34) * q);
+  const lenText = (val: number) => `${v.fmt.fixed(val, m.d)} ${m.unit}`;
+  const longName = info ? info.long[v.lang] : v.say('lange Länge', 'long length');
+  const shortName = info ? info.short[v.lang] : v.say('kurze Länge', 'short length');
+  // Platz rechts für Name und Wert der kurzen Länge
+  const need = Math.max(measure(v, shortName, 12), measure(v, lenText(m.short), 12.5, 700)) + 16;
+  const w = Math.min(r.w - need - 16, (room - 34) * q);
   const h = w / q;
   if (w < 30) return;
-  const x = r.x + (r.w - w) / 2 - 10;
+  const x = r.x + (r.w - w - need) / 2;
   const y = top + 22;
   polygon(v, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { fill: withAlpha(th.series[0]!, 0.14), stroke: th.series[0]!, width: 2 });
   if (!v.veiled && w > 90 && h > 24) {
     const gx = x + w * INV;
     line(v, [gx, y], [gx, y + h], th.series[2]!, 1.5, [5, 4]);
   }
-  const lenText = (val: number) => `${v.fmt.fixed(val, m.d)} ${m.unit}`;
-  const longName = info ? info.long[v.lang] : v.say('lange Länge', 'long length');
-  const shortName = info ? info.short[v.lang] : v.say('kurze Länge', 'short length');
   line(v, [x, y - 8], [x + w, y - 8], th.text, 1.3);
   line(v, [x, y - 12], [x, y - 4], th.text, 1.3);
   line(v, [x + w, y - 12], [x + w, y - 4], th.text, 1.3);
@@ -135,8 +137,8 @@ function object(v: View, r: Rect, s: MeasureState): void {
   line(v, [sx, y], [sx, y + h], th.text, 1.3);
   line(v, [sx - 4, y], [sx + 4, y], th.text, 1.3);
   line(v, [sx - 4, y + h], [sx + 4, y + h], th.text, 1.3);
-  text(v, lenText(m.short), sx + 7, y + h / 2 + 4, { size: 12.5, weight: 700 });
-  text(v, shortName, r.x + r.w / 2, y + h + 17, { size: 12, color: th.muted, align: 'center' });
+  text(v, shortName, sx + 8, y + h / 2 - 4, { size: 12, color: th.muted });
+  text(v, lenText(m.short), sx + 8, y + h / 2 + 13, { size: 12.5, weight: 700 });
 }
 
 /** Zahlenstrahl mit den bekannten Verhältnissen und dem gemessenen Wert. */

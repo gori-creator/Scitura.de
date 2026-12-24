@@ -281,7 +281,7 @@ const algebraTask: Builder = (r) => {
     ...choice(r, T(a.right, a.right), wrong),
     solution: T(`${a.ask} = ${a.right}. ${a.why.de}`, `${a.ask} = ${a.right}. ${a.why.en}`),
     tiles: ['buch', 'bleistift'],
-    sketch: seg(INV, '1', '1 : φ', 'φ'),
+    sketch: { kind: 'rect', ratio: PHI, long: 'φ', short: '1', golden: false },
   };
 };
 
@@ -313,14 +313,14 @@ const buildTask: Builder = (r) => {
   };
 };
 
-export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: Txt; image: ImageKey; tiles: [ImageKey, ImageKey] }[] = [
+export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: Txt; image: ImageKey; sketch?: Sketch; tiles: [ImageKey, ImageKey] }[] = [
   {
     q: T('Ist ein DIN-A4-Blatt ein goldenes Rechteck?', 'Is an A4 sheet a golden rectangle?'),
     right: T('Nein, sein Verhältnis ist √2', 'No, its ratio is √2'),
     wrong: [T('Ja, genau', 'Yes, exactly'), T('Ja, das ist eine Norm für φ', 'Yes, it is a standard for φ')],
     why: T('297 : 210 ≈ 1,414, φ ≈ 1,618.', '297 : 210 ≈ 1.414, φ ≈ 1.618.'),
     image: 'a4',
-    tiles: ['a4', 'karopapier'],
+    tiles: ['bleistift', 'karopapier'],
   },
   {
     q: T('Das Haus des Nautilus ist eine logarithmische Spirale. Ist sie eine goldene Spirale?', 'The nautilus shell is a logarithmic spiral. Is it a golden spiral?'),
@@ -328,7 +328,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Ja, immer', 'Yes, always'), T('Ja, weil jede logarithmische Spirale golden ist', 'Yes, every logarithmic spiral is golden')],
     why: T('Eine goldene Spirale wächst je Umdrehung um φ⁴ ≈ 6,9, der Nautilus nur etwa um 3 (Literaturwert, Entwurf).', 'A golden spiral grows by φ⁴ ≈ 6.9 per turn, the nautilus only by about 3 (literature value, draft).'),
     image: 'nautilus',
-    tiles: ['nautilus', 'schnecke'],
+    tiles: ['bleistift', 'schnecke'],
   },
   {
     q: T('Die Spirale aus Viertelkreisen im goldenen Rechteck ist …', 'The spiral of quarter circles in the golden rectangle is …'),
@@ -336,7 +336,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('genau die goldene Spirale', 'exactly the golden spiral'), T('ein Teil eines einzigen Kreises', 'part of a single circle')],
     why: T('Die Krümmung springt bei jedem Viertelkreis; die echte logarithmische Spirale ändert sie stetig.', 'The curvature jumps at each quarter circle; the true logarithmic spiral changes it continuously.'),
     image: 'muschel',
-    tiles: ['muschel', 'schnecke'],
+    tiles: ['bleistift', 'schnecke'],
   },
   {
     q: T('Jedes berühmte Bauwerk ist nach dem goldenen Schnitt gebaut. Stimmt das?', 'Every famous building was designed with the golden ratio. Is that true?'),
@@ -344,7 +344,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Ja, der Parthenon beweist es', 'Yes, the Parthenon proves it'), T('Ja, alle Baumeister kannten φ', 'Yes, all builders knew φ')],
     why: T('Beim Parthenon passt je nach Messpunkten ganz Verschiedenes; eine Absicht ist nicht belegt.', 'At the Parthenon quite different values fit depending on the points measured; intention is not proven.'),
     image: 'tempel',
-    tiles: ['tempel', 'pyramide'],
+    tiles: ['bleistift', 'pyramide'],
   },
   {
     q: T('Haben Sonnenblumen immer eine Fibonacci-Zahl von Spiralen?', 'Do sunflowers always have a Fibonacci number of spirals?'),
@@ -352,7 +352,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Immer, ohne Ausnahme', 'Always, without exception'), T('Nie, das ist erfunden', 'Never, that is made up')],
     why: T('Viele Blüten folgen ungefähr dem goldenen Winkel, manche zeigen andere Zahlen.', 'Many flower heads follow the golden angle roughly; some show other numbers.'),
     image: 'sonnenblume',
-    tiles: ['sonnenblume', 'gaense'],
+    tiles: ['bleistift', 'gaense'],
   },
   {
     q: T('Wie ändern sich die Quotienten aufeinanderfolgender Fibonacci-Zahlen?', 'How do the ratios of successive Fibonacci numbers behave?'),
@@ -360,7 +360,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Sie steigen immer weiter', 'They keep increasing'), T('Sie erreichen φ genau nach einigen Schritten', 'They reach φ exactly after a few steps')],
     why: T('φ ist irrational, ein Bruch kann es nie genau treffen.', 'φ is irrational; no fraction equals it.'),
     image: 'zapfen',
-    tiles: ['zapfen', 'ananas'],
+    tiles: ['bleistift', 'ananas'],
   },
   {
     q: T('Teilt man eine Strecke in der Mitte, ist das dann der goldene Schnitt?', 'Is halving a segment the golden section?'),
@@ -368,6 +368,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Ja, das ist die schönste Teilung', 'Yes, it is the most beautiful division'), T('Ja, weil beide Teile gleich sind', 'Yes, because both parts are equal')],
     why: T('Beim goldenen Schnitt liegt der Teilpunkt bei rund 61,8 %.', 'In the golden section the point lies at about 61.8 %.'),
     image: 'lineal',
+    sketch: { kind: 'segment', share: 0.5, major: 'a', minor: 'b', whole: '' },
     tiles: ['lineal', 'bleistift'],
   },
   {
@@ -376,7 +377,7 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     wrong: [T('Ja, das ist bewiesen', 'Yes, that is proven'), T('Ja, die Mathematik beweist Schönheit', 'Yes, mathematics proves beauty')],
     why: T('Schönheit lässt sich nicht beweisen; Befragungen fallen unterschiedlich aus.', 'Beauty cannot be proven; surveys give different results.'),
     image: 'rahmen',
-    tiles: ['rahmen', 'kamera'],
+    tiles: ['bleistift', 'kamera'],
   },
 ];
 
@@ -387,7 +388,7 @@ const mythTask: Builder = (r) => {
     ...choice(r, m.right, m.wrong),
     solution: T(`${m.right.de}. ${m.why.de}`, `${m.right.en}. ${m.why.en}`),
     tiles: m.tiles,
-    sketch: { kind: 'picture', image: m.image },
+    sketch: m.sketch ?? { kind: 'picture', image: m.image },
   };
 };
 

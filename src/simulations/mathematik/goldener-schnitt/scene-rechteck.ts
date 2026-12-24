@@ -1,6 +1,6 @@
 /** Ansicht „Rechteck und Spirale“: Quadrate abschneiden und Formate vergleichen. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, chip, footer, line, polygon, table, text, titleRow, veilCard, type Base, type Message, type Txt, type View, L } from './common';
+import { areas, chip, footer, line, polygon, text, titleRow, veilCard, panel, type Base, type Message, type Txt, type View, L } from './common';
 import { aspect, cutSquares, logSpiral, RATIOS, type Cutting, type RatioId, type Square } from './model';
 import { drawTiles, type ImageKey } from './tiles';
 
@@ -51,11 +51,9 @@ export function drawRectangle(v: View, r: Rect, s: RectState): void {
   const a = areas(v, r, bottom);
   drawTiles(v, a.tiles, RECT_TILES[s.ratio]);
   const m = a.main;
-  const sideW = v.compact ? m.w : Math.min(190, m.w * 0.32);
-  const sideH = v.compact ? Math.min(180, m.h * 0.34) : m.h;
-  const stage: Rect = v.compact ? { x: m.x, y: m.y, w: m.w, h: m.h - sideH - 8 } : { x: m.x, y: m.y, w: m.w - sideW - 10, h: m.h };
-  drawFigure(v, stage, s);
-  const side: Rect = v.compact ? { x: m.x, y: m.y + m.h - sideH, w: m.w, h: sideH } : { x: m.x + m.w - sideW, y: m.y, w: sideW, h: m.h };
+  const sideH = stripBands(v, m.w, rectData(s).ratios.length) * (v.compact ? 40 : 66) + 8;
+  drawFigure(v, { x: m.x, y: m.y, w: m.w, h: m.h - sideH - 8 }, s);
+  const side: Rect = { x: m.x, y: m.y + m.h - sideH, w: m.w, h: sideH };
   drawRatios(v, side, s);
 }
 
@@ -65,8 +63,33 @@ function drawRatios(v: View, r: Rect, s: RectState): void {
     return;
   }
   const c = rectData(s);
-  const rows = c.ratios.map((_, i) => (i === 0 ? v.say('Start', 'start') : String(i)));
-  table(v, r, [{ head: v.say('Schnitt', 'cut'), cells: rows }, { head: v.say('Rest lang : kurz', 'rest long : short'), cells: c.ratios.map((x) => v.fmt.fixed(x, 3)) }], c.ratios.length - 1);
+  strip(v, r, c.ratios.map((_, i) => (i === 0 ? v.say('Start', 'start') : String(i))), c.ratios.map((x) => v.fmt.fixed(x, 3)));
+}
+
+const stripBands = (v: View, width: number, count: number): number => Math.max(1, Math.ceil(count / Math.max(1, Math.floor((width - (v.compact ? 90 : 104)) / (v.compact ? 40 : 48)))));
+
+/** Liegende Tabelle: eine Spalte je Schnitt, die letzte ist hervorgehoben; schmal in zwei Zeilen. */
+function strip(v: View, r: Rect, cuts: string[], values: string[]): void {
+  panel(v, r, 0.035);
+  const headW = v.compact ? 82 : 96;
+  const bands = stripBands(v, r.w, cuts.length);
+  const per = Math.ceil(cuts.length / bands);
+  const bh = (r.h - 8) / bands;
+  const cw = Math.min(58, (r.w - headW - 8) / per);
+  for (let b = 0; b < bands; b++) {
+    const y = r.y + 4 + b * bh;
+    text(v, v.say('Schnitt', 'cut'), r.x + 8, y + bh / 2 - 6, { size: 12.5, weight: 700 });
+    text(v, v.say('lang : kurz', 'long : short'), r.x + 8, y + bh / 2 + 13, { size: 12.5, weight: 700 });
+    for (let i = b * per; i < Math.min(cuts.length, (b + 1) * per); i++) {
+      const x = r.x + headW + (i - b * per) * cw;
+      if (i === cuts.length - 1) {
+        v.g.fillStyle = withAlpha(v.th.series[1]!, 0.2);
+        v.g.fillRect(x + 1, y + 2, cw - 2, bh - 4);
+      }
+      text(v, cuts[i]!, x + cw / 2, y + bh / 2 - 6, { size: 12, align: 'center', color: v.th.muted });
+      text(v, values[i]!, x + cw / 2, y + bh / 2 + 13, { size: 12.5, weight: 600, align: 'center' });
+    }
+  }
 }
 
 function drawFigure(v: View, r: Rect, s: RectState): void {
@@ -74,7 +97,7 @@ function drawFigure(v: View, r: Rect, s: RectState): void {
   const { w, h } = RATIOS[s.ratio];
   const q = aspect(w, h);
   const legend = s.spiral === 'beide' || s.spiral === 'log' ? 24 : 0;
-  const bw = Math.min(r.w - 4, (r.h - 26 - legend) * q);
+  const bw = Math.min(r.w - 48, (r.h - 26 - legend) * q);
   const scale = bw / w;
   if (bw < 60) return;
   const bh = h * scale;

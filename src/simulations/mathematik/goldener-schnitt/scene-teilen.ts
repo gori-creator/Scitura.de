@@ -69,8 +69,11 @@ export function drawDivision(v: View, r: Rect, s: DivState): DivGeometry {
   const labelAt = (from: number, to: number, name: string, value: number, color: string) => {
     const mid = (from + to) / 2;
     if (to - from < 26) return;
-    const s1 = v.veiled || to - from < 96 ? name : `${name} = ${len(v, value, 'cm')}`;
-    text(v, s1, mid, y + 34, { size: 14, weight: 700, align: 'center', color });
+    const s1 = v.veiled ? name : `${name} = ${len(v, value, 'cm')}`;
+    // Schmale Teile: Beschriftung am äußeren Ende ausrichten, damit die Zahl lesbar bleibt
+    const narrow = !v.veiled && to - from < 96;
+    const align = !narrow ? 'center' : from === x0 ? 'left' : 'right';
+    text(v, s1, !narrow ? mid : from === x0 ? from : to, y + 34, { size: 14, weight: 700, align, color });
   };
   labelAt(x0, x, leftBig ? 'a' : 'b', d.left, leftBig ? col[0]! : col[1]!);
   labelAt(x, x1, leftBig ? 'b' : 'a', d.right, leftBig ? col[1]! : col[0]!);

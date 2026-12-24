@@ -111,16 +111,16 @@ function sequence(v: View, r: Rect, cells: readonly string[]): void {
 
 function triangle(v: View, r: Rect, s: Extract<Sketch, { kind: 'triangle' }>): void {
   const th = v.th;
-  const w = Math.min(r.w - 110, (r.h - 44) * 2, 420);
+  const w = Math.min(r.w - 130, (r.h - 44) * 2, 420);
   if (w < 60) return;
   const h = w / 2;
-  const x = r.x + (r.w - w) / 2 - 10;
+  const x = r.x + (r.w - w) / 2 - 30;
   const y = r.y + (r.h - h) / 2 + h - 4;
   polygon(v, [[x, y], [x + w, y], [x + w, y - h]], { fill: withAlpha(th.series[0]!, 0.14), stroke: th.text, width: 2 });
   line(v, [x, y], [x + w, y - h], th.series[1]!, 3);
   line(v, [x + w - 12, y], [x + w - 12, y - 12], th.muted, 1.2);
   line(v, [x + w - 12, y - 12], [x + w, y - 12], th.muted, 1.2);
-  text(v, 'A', x - 12, y + 6, { size: 14, weight: 700 });
+  text(v, 'A', x - 15, y + 6, { size: 14, weight: 700 });
   text(v, 'B', x + w + 6, y + 14, { size: 14, weight: 700 });
   text(v, 'C', x + w + 6, y - h + 4, { size: 14, weight: 700 });
   text(v, `AB = ${s.ab}`, x + w / 2, y + 20, { size: 14, weight: 700, align: 'center' });
