@@ -1,5 +1,64 @@
 # Bilder-Wunschliste
 
+## Runde 150 · Mathematik: Bilder für `kreisgleichung` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r150-<lauf>`.
+
+Koordinatensysteme, Kreise, Geraden und Zahlen zeichnet die Simulation selbst; die Fotos zeigen runde Dinge und Geräte dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kreisgleichung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mobilfunkmast.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 2 | `steinbogenbruecke.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 3 | `tunnelportal.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 4 | `riesenrad.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 5 | `dartscheibe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 6 | `gymnastikreifen.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 7 | `rasensprenger.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 8 | `seismograph.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 9 | `wasserringe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 10 | `winkelschleifer.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 11 | `wurfhammer.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 12 | `zirkel.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Handymast, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Mast mit Antennen und Funkbögen |
+| 2 | Brückenbogen, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Fahrbahn über rundem Bogen |
+| 3 | Brückenbogen, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Hügel mit rundem Portal |
+| 4 | Gerade und Kreis (Passante), Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Rad mit bunten Gondeln |
+| 5 | Fehler-Ansicht, Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Ringe und Sektoren |
+| 6 | Allgemeine Form, Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: bunter Reifen |
+| 7 | Lernmaterial-Reserve, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Sprenger mit Wasserbögen |
+| 8 | Ortung | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Messgerät mit Kurve |
+| 9 | Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Ringe um einen Tropfen |
+| 10 | Tangenten, Gerade und Kreis, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Schleifer mit Funken |
+| 11 | Tangenten, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Kugel an Seil und Flugrichtung |
+| 12 | Kreisgleichung, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Zirkel mit Bogen |
+
+### Prompts
+
+1. > A freestanding mobile phone mast: a slim grey steel lattice tower with several rectangular panel antennas at the top, seen from slightly below, no buildings
+2. > An old stone arch bridge with a single wide circular arch of light sandstone blocks, seen exactly from the side, no water surface, no vegetation
+3. > A road tunnel portal with a semicircular concrete entrance in a grassy hill, seen exactly from the front, empty road, no vehicles
+4. > A small fairground Ferris wheel with eight coloured closed cabins on a round steel wheel, seen exactly from the front
+5. > A classic round dartboard with concentric rings, seen exactly from the front, without any numbers around the edge
+6. > A single colourful gymnastics hoop lying flat, seen exactly from above, wrapped with tape in two colours
+7. > A small rotating garden lawn sprinkler on a metal stand spraying a circular fan of water drops
+8. > A modern broadband seismometer: a squat cylindrical metal instrument with a level bubble on top and one cable
+9. > One water drop hitting a calm water surface, with several concentric circular ripples, seen at a slight angle, round cut-out of water
+10. > A generic cordless angle grinder with its spinning cutting disc and a straight fan of bright sparks flying off tangentially, no brand
+11. > An athletics throwing hammer: a metal ball on a steel wire with a triangular handle, wire taut, seen from the side
+12. > A metal drawing compass with a pencil lead, standing opened in a natural drawing position, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kreisgleichung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A large circle on a coordinate grid with one straight line touching it at exactly one point, the radius to that point of contact with a small right-angle mark, and a drawing compass standing beside the circle
+
 ## Runde 145 · Physik: Bilder für `minkowski` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.

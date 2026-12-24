@@ -469,7 +469,7 @@ const OBERSTUFE_UNITS: CurriculumUnit[] = [
     code: 'GK-W1',
     title: L('Kegelschnitte (Wahlbereich Grundkurs)', 'Conic sections (optional, basic course)'),
     summary: L('Kreis, Ellipse, Parabel und Hyperbel als Kegelschnitte; Konstruktion der Ellipse.', 'Circle, ellipse, parabola and hyperbola as conic sections; constructing the ellipse.'),
-    simulations: ['kegelschnitte'],
+    simulations: ['kegelschnitte', 'kreisgleichung'],
   },
   {
     code: 'GK-W2',
