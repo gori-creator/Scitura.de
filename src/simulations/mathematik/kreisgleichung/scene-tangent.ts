@@ -23,13 +23,13 @@ export const touchPoint = (s: TangentState): Pt => onCircle(s.c, s.ti);
 export function tangentText(v: View, c: Circle, t: Pt): { eq: string; m: number | null; n: number | null } {
   const l = tangentLine(c, t);
   const sf = slopeForm(l);
-  if (!sf || Math.abs(sf.m) > 1e6) return { eq: `x = ${nf(v, l.w / l.u)}`, m: null, n: null };
+  if (!sf || Math.abs(sf.m) > 1e6) return { eq: `x ${eqs(l.w / l.u)} ${nf(v, l.w / l.u)}`, m: null, n: null };
   const m = Math.abs(sf.m) < 1e-9 ? 0 : sf.m;
-  return { eq: lineEq(v, Math.round(m * 100) / 100, Math.round(sf.n * 100) / 100), m, n: sf.n };
+  const eq = lineEq(v, Math.round(m * 100) / 100, Math.round(sf.n * 100) / 100);
+  return { eq: exact2(m) && exact2(sf.n) ? eq : eq.replace('=', '≈'), m, n: sf.n };
 }
 
 const exact2 = (x: number) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6;
-const approxOf = (t: { m: number | null; n: number | null }) => (t.m === null || (exact2(t.m) && exact2(t.n!)) ? '' : '≈ ');
 
 const outside = (s: TangentState): Outside => tangentsFrom(s.c, s.p);
 
@@ -78,7 +78,7 @@ function atPointLines(v: View, s: TangentState): Line[] {
   out.push({ s: v.say('ausmultipliziert:', 'expanded:') });
   out.push({ s: `$${implicitEq(v, l.u, l.v, l.w)}$` });
   const tt = tangentText(v, c, t);
-  out.push({ s: `${approxOf(tt)}$${tt.eq}$`, weight: 700, color: v.th.series[2], gap: 4 });
+  out.push({ s: `$${tt.eq}$`, weight: 700, color: v.th.series[2], gap: 4 });
   if (tt.m === null) out.push({ s: v.say('Keine Steigung: senkrechte Gerade.', 'No slope: vertical line.') });
   else if (Math.abs(t[0] - c.a) > 1e-9) {
     const mr = (t[1] - c.b) / (t[0] - c.a);
@@ -108,7 +108,7 @@ function fromOutsideLines(v: View, s: TangentState, q: Outside): Line[] {
     out.push({ s: q.points.map((b, i) => `B${i ? '₂' : '₁'} ${q.points.every((x) => exact2(x[0]) && exact2(x[1])) ? '' : '≈ '}${pt(v, b)}`).join(', '), gap: 6 });
     q.points.forEach((b) => {
       const tt = tangentText(v, c, b);
-      out.push({ s: `${approxOf(tt)}$${tt.eq}$`, weight: 700, color: v.th.series[2] });
+      out.push({ s: `$${tt.eq}$`, weight: 700, color: v.th.series[2] });
     });
   }
   return out;
