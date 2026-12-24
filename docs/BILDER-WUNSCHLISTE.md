@@ -65,6 +65,185 @@ Schaltzeichen, Kennlinien, Zahlen und Pfeile zeichnet die Simulation selbst; die
 
 Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/sensoren.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A simple circuit of two resistors in series between two rails, the upper one a thermistor symbol, with a wire tapped between them leading to a small lamp, a thermometer and a sun standing beside the circuit, and a gently falling curve on a small graph
 
+## Runde 153 · Mathematik: Bilder für `folgen-reihen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r153-<lauf>`.
+
+Figuren, Diagramme, Streifen, Zahlengeraden und Formeln zeichnet die Simulation selbst; die Fotos zeigen Alltagsgegenstände dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/folgen-reihen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt (1–12) anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen, kein echtes Geld mit Aufdruck.**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `streichhoelzer.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 2 | `tischreihe.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 3 | `kinosessel.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 4 | `kegel-aufstellung.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 5 | `schachbrett-reis.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 6 | `kaninchen.webp` | 512 × 384 | transparent | folgen-reihen | hoch | offen |
+| 7 | `tannenzapfen.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 8 | `romanesco.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 9 | `flummi.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 10 | `taschenrechner.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 11 | `muenzglas.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 12 | `bandmass.webp` | 512 × 384 | transparent | folgen-reihen | mittel | offen |
+| 13 | Titelbild `folgen-reihen` | 1280 × 720 | voll | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Muster entdecken (Streichholzquadrate), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Hölzer |
+| 2 | Muster entdecken (Plätze an Tischen), Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Tischreihe |
+| 3 | Muster entdecken (Rechteckzahlen) | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Sitzreihen |
+| 4 | Muster entdecken, Teilsummen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kegel |
+| 5 | Verdoppeln, Abziehtrick, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Feld mit Körnern |
+| 6 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Kaninchen |
+| 7 | Fibonacci | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Zapfen |
+| 8 | Koch-Schneeflocke, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnete Spitzen |
+| 9 | Springender Ball, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Ball mit Bahn |
+| 10 | Grenzwert, Zahlen, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichneter Rechner |
+| 11 | Sparplan, Folge zur Zahl e, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Glas |
+| 12 | Periodische Zahlen, Grenzwert, Üben | ca. 190 × 200 / ca. 130 × 100 | gezeichnetes Band |
+
+### Prompts
+
+1. > Wooden matchsticks with red heads laid out flat on a table as a row of four connected squares, seen from directly above, the squares sharing their vertical sides
+2. > A row of four identical small square wooden tables pushed together end to end with simple chairs along both long sides and one chair at each end, seen from a high angle, empty, no tableware
+3. > Several rows of red cinema seats, one behind the other, seen from the front at a slight angle, empty
+4. > Ten white bowling pins standing in the classic triangle arrangement of four rows (1, 2, 3, 4), seen from a high angle, plain pins without stripes of any brand
+5. > A wooden chessboard corner with small heaps of rice grains on the first squares, each heap about twice as large as the previous one, seen at an angle
+6. > Two small brown and white domestic rabbits sitting side by side, full body, side view
+7. > A single closed pine cone seen from the base so that the two families of spirals are clearly visible
+8. > A whole head of green romanesco broccoli showing its spiralling conical florets, seen from a slight top angle
+9. > A colourful translucent rubber bouncy ball, swirled blue and orange, slightly above a plain light surface with a soft shadow
+10. > A simple generic pocket calculator with a blank display and unlabeled grey keys, seen from a slight angle, no brand
+11. > A clear glass jar half filled with plain golden coins without any inscriptions, lid off beside it
+12. > A yellow retractable tape measure with the tape partly pulled out, the tape showing only tick marks without any numbers, no brand
+13. > Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: a row of light blue columns that halve from left to right on a baseline, and above them a series of dots approaching a dashed horizontal line inside a pale strip
+
+## Runde 152 · Mathematik: Bilder für `verteilungen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r152-<lauf>`.
+
+Diagramme, Urnenkugeln, Bäume und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge dazu. 23 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/verteilungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `headset.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 2 | `ampel.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 3 | `rosinenkuchen.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 4 | `keimschale.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 5 | `bushaltestelle.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 6 | `wartezimmer.webp` | 512 × 384 | transparent | verteilungen | hoch | offen |
+| 7 | `lostrommel.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 8 | `messschieber.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 9 | `abfuellanlage.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 10 | `festplatte.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+| 11 | `rauchmelder.webp` | 512 × 384 | transparent | verteilungen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Üben, Zählen (Anrufe), Welche passt? | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Bügel mit zwei Muscheln und Mikrofonarm |
+| 2 | Zählen (Autos), Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Signalmast mit drei Lampen |
+| 3 | Zählen (Rosinen), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Kuchenstück mit Punkten |
+| 4 | Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Schale mit Keimlingen |
+| 5 | Wartezeit (Fläche) | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Wartehäuschen mit Bank |
+| 6 | Wartezeit (Fläche) | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: drei Stühle |
+| 7 | Urne | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Trommel mit farbigen Kugeln auf Gestell |
+| 8 | Urne (Aufgaben), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Messschieber |
+| 9 | Grenzfall, Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: Flaschen auf einem Band |
+| 10 | Wartezeit (Gedächtnislosigkeit), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: offenes Laufwerk mit Scheibe |
+| 11 | Wartezeit (Gedächtnislosigkeit), Welche passt?, Üben | ca. 170 × 230 / ca. 160 × 100 | gezeichnet: runder Melder mit Schlitzen |
+
+### Prompts
+
+1. > A generic black call-centre headset with two ear cushions and a thin microphone boom, standing upright
+2. > A generic European traffic light with three round lamps on a short grey pole, all lamps softly lit, no signs attached
+3. > A slice of simple raisin pound cake with clearly visible raisins on the cut face
+4. > A shallow tray with moist soil and a row of small green seedlings, some spots still empty
+5. > A small modern bus shelter with a bench and a plain round stop pole, empty, no timetable text
+6. > A row of three plain waiting-room chairs side by side, empty
+7. > A small wire raffle drum with a hand crank on a wooden stand, filled with plain coloured balls without any numbers, as used at a school fete
+8. > A stainless steel vernier calliper lying diagonally, plain surface without any scale digits
+9. > A short section of a bottle filling line: four identical clear glass bottles on a steel conveyor under one filling nozzle, no labels
+10. > An opened 3.5 inch computer hard disk drive showing the shiny platter and actuator arm, no stickers
+11. > A white round ceiling smoke detector seen at an angle from below, one small red indicator, no printing
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilungen.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| T | `verteilungen` | a clear glass jar filled with many pale blue balls and a few raspberry red balls, next to it an hourglass and a white die, above them a simple bar chart of six columns that first rise and then fall | offen |
+
+## Runde 151 · Physik: Bilder für `stroemung` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r151-<lauf>`.
+
+Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/stroemung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gartenschlauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 2 | `wasserhahn.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 3 | `wasserstrahlpumpe.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 4 | `spruehflasche.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 5 | `flasche-loecher.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 6 | `windkanal.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 7 | `fallschirm.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 8 | `rennradfahrerin.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 9 | `lkw.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 10 | `fluegelprofil.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 11 | `kerzenrauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 12 | `segelflugzeug.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | aufgerollter Schlauch mit Spritzdüse |
+| 2 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | Hahn mit Strahl |
+| 3 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Glasdüse mit Seitenstutzen |
+| 4 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit Sprühkopf |
+| 5 | Ausfluss; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit drei Strahlen |
+| 6 | Tragflügel; Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Röhre mit Modell |
+| 7 | Luftwiderstand; Üben | ca. 200 × 130 / ca. 170 × 110 | Schirm mit Leinen |
+| 8 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Rad mit Fahrerin |
+| 9 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Lastwagen mit Kasten |
+| 10 | Tragflügel | ca. 200 × 130 / ca. 170 × 110 | Profil auf Stab |
+| 11 | Laminar; Üben | ca. 200 × 130 / ca. 170 × 110 | Docht mit Rauchfaden |
+| 12 | Tragflügel; Üben | ca. 200 × 130 / ca. 170 × 110 | Segelflugzeug mit langen Flügeln |
+
+### Prompts
+
+1. > A coiled green garden hose with a brass spray nozzle at one end, seen slightly from above
+2. > A simple chrome outdoor water tap on a short pipe with a thin straight water jet coming out
+3. > A laboratory glass water jet pump with its side tube, mounted vertically, transparent glass
+4. > A plain translucent household spray bottle with a trigger sprayer releasing a fine mist, no label
+5. > A plain clear plastic bottle filled with water with three small holes at different heights on one side, three thin water jets arcing out to the right
+6. > A small educational wind tunnel with a transparent test section holding a little aerodynamic model on a thin support
+7. > An open round parachute canopy in red and white with its lines hanging down to a small empty harness, seen from the side, no person
+8. > A fictional adult racing cyclist in a tucked aerodynamic position on a road bike, seen from the side, plain dark kit without any print, face not in detail
+9. > A generic European box truck with a plain white trailer, seen exactly from the side, no lettering
+10. > A wooden cambered wing section model mounted on a thin metal rod and a small base, seen from the side
+11. > A just-blown-out candle whose smoke rises first as a smooth thin thread and breaks into swirls higher up, plain candle
+12. > A white glider plane with very long slender wings seen from a slightly raised side angle, no registration letters
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/stroemung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `stroemung` | a wooden wing section model in a small transparent wind tunnel with thin smoke streaks flowing around it, a coiled garden hose beside it | offen |
 
 ## Runde 150 · Mathematik: Bilder für `kreisgleichung` · offen (24.12.2026)
 

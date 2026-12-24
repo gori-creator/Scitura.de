@@ -216,6 +216,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'stroemung',
+              status: 'ready',
+              slug: L('stroemung-bernoulli-tragfluegel', 'fluid-flow-bernoulli-wing'),
+              title: L('Strömung: Bernoulli, Auftrieb und Luftwiderstand', 'Fluid flow: Bernoulli, lift and air drag'),
+              summary: L(
+                'Daumen auf dem Gartenschlauch, Steigrohre, spritzende Löcher, Tragflügel und Fahrtwind: Sieh, warum enge Stellen schnell sind, wie ein Flügel Luft nach unten lenkt und wann eine Strömung verwirbelt.',
+                'A thumb on the garden hose, standpipes, squirting holes, wings and headwind: see why narrow places are fast, how a wing turns air downwards and when a flow starts to swirl.',
+              ),
+              grades: [7, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Strömung', 'Strömungslehre', 'Kontinuitätsgleichung', 'Bernoulli', 'Bernoulli-Gleichung', 'Venturi', 'Engstelle', 'Steigrohr', 'statischer Druck', 'Staudruck', 'laminar', 'turbulent', 'Reynolds-Zahl', 'Tragflügel', 'Auftrieb', 'dynamischer Auftrieb', 'Anstellwinkel', 'Auftriebsbeiwert', 'Strömungsabriss', 'Stromlinien', 'Fliegen', 'Flugzeug', 'Torricelli', 'Ausfluss', 'Wurfweite', 'Luftwiderstand', 'c_W-Wert', 'Fallschirm', 'Kavitation', 'Wasserstrahlpumpe', 'Volumenstrom'],
+                ['flow', 'fluid dynamics', 'continuity equation', 'Bernoulli', 'Bernoulli’s equation', 'Venturi', 'constriction', 'standpipe', 'static pressure', 'dynamic pressure', 'laminar', 'turbulent', 'Reynolds number', 'wing', 'airfoil', 'lift', 'dynamic lift', 'angle of attack', 'lift coefficient', 'stall', 'streamlines', 'flight', 'aeroplane', 'Torricelli', 'outflow', 'range', 'air drag', 'drag coefficient', 'parachute', 'cavitation', 'water jet pump', 'volume flow'],
+              ),
+            },
+            {
               id: 'energieerhaltung',
               status: 'ready',
               slug: L('energieerhaltung-achterbahn', 'energy-roller-coaster'),

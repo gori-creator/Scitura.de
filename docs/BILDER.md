@@ -6876,7 +6876,7 @@ Steckbrief: `docs/steckbriefe/doppelpendel.md`. Ablage `src/assets/sims/doppelpe
 | `thermo` | `src/assets/sims/doppelpendel/thermometer.webp` (aus `sprachmodell/thermometer.webp`) | wie dort | Vorhersage | Thermometer |
 | `laptop` | `src/assets/sims/doppelpendel/laptop.webp` (aus `computer-aufbau/laptop.webp`) | wie dort | Vorhersage, Logistisch, Üben | Klapprechner |
 | `server` | `src/assets/sims/doppelpendel/server.webp` (aus `mikrocontroller/server.webp`) | wie dort | Vorhersage, Üben | Schrank mit Einschüben |
-| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `gesetz-grosse-zahlen/wuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
+| `wuerfel` | `src/assets/sims/doppelpendel/wuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | wie dort | Empfindlichkeit, Logistisch, Üben | Würfel |
 | `muenze` | `src/assets/sims/doppelpendel/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Empfindlichkeit, Üben | Münze |
 | `stahl` | `src/assets/sims/doppelpendel/stahlkugel.webp` (aus `kreisbewegung/stahlkugel.webp`) | wie dort | Empfindlichkeit | Stahlkugel |
 | `fahrrad` | `src/assets/sims/doppelpendel/fahrrad.webp` (aus `wechselstrom/fahrrad.webp`) | wie dort | Energie, Üben | Fahrrad |
@@ -7094,6 +7094,100 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
 
+## Weitere Verteilungen
+
+Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet die Simulation jedes Motiv selbst. Die übrigen Fotos sind aus anderen Simulationen übernommen (Herkunft und Prompt dort).
+
+| Schlüssel | Datei | Größe | Stelle | Ersatzgrafik / Motiv |
+|---|---|---|---|---|
+| `headset` | `src/assets/sims/verteilungen/headset.webp` | 512 × 384 | Zählen, Welche passt?, Üben | Bügel mit zwei Muscheln und Mikrofonarm |
+| `handy` | `src/assets/sims/verteilungen/handy.webp` (aus `datenmengen/handy.webp`) | wie dort | Zählen, Welche passt?, Üben | Anrufe am Handy |
+| `autoOben` | `src/assets/sims/verteilungen/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | wie dort | Zählen, Üben | Auto von oben |
+| `ampel` | `src/assets/sims/verteilungen/ampel.webp` | 512 × 384 | Zählen, Üben | Signalmast mit drei Lampen |
+| `buch` | `src/assets/sims/verteilungen/buch.webp` (aus `sprachmodell/buch.webp`) | wie dort | Zählen, Üben | Buchseiten |
+| `lupe` | `src/assets/sims/verteilungen/lupe.webp` (aus `html-css/lupe.webp`) | wie dort | Zählen, Üben | Lupe zum Prüfen |
+| `zaehlrohr` | `src/assets/sims/verteilungen/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Zählen, Wartezeit, Üben | Zählrohr |
+| `zaehlgeraet` | `src/assets/sims/verteilungen/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Zählen, Üben | Zählgerät |
+| `rosinenkuchen` | `src/assets/sims/verteilungen/rosinenkuchen.webp` | 512 × 384 | Zählen, Welche passt?, Üben | Kuchenstück mit Punkten |
+| `brot` | `src/assets/sims/verteilungen/brot.webp` (aus `naehrstoffe/brot.webp`) | wie dort | Zählen, Welche passt?, Üben | Brotscheibe |
+| `muenze` | `src/assets/sims/verteilungen/muenze-kopf.webp` (aus `gesetz-grosse-zahlen/muenze-kopf.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Münze |
+| `handzaehler` | `src/assets/sims/verteilungen/handzaehler.webp` (aus `synchronisation/handzaehler.webp`) | wie dort | Welche passt?, Üben | Handzähler |
+| `wuerfel` | `src/assets/sims/verteilungen/wuerfel.webp` (aus `koerpernetze/spielwuerfel.webp`) | wie dort | Erster Treffer, Welche passt?, Üben | Würfel |
+| `sanduhr` | `src/assets/sims/verteilungen/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | wie dort | Welche passt?, Üben | Sanduhr |
+| `briefumschlag` | `src/assets/sims/verteilungen/briefumschlag.webp` (aus `phishing/briefumschlag.webp`) | wie dort | Üben | Fragebogen im Umschlag |
+| `briefkasten` | `src/assets/sims/verteilungen/briefkasten.webp` (aus `asymmetrische-verschluesselung/briefkasten.webp`) | wie dort | Üben | Briefkasten |
+| `keimschale` | `src/assets/sims/verteilungen/keimschale.webp` | 512 × 384 | Welche passt?, Üben | Schale mit Keimlingen |
+| `leinsamen` | `src/assets/sims/verteilungen/leinsamen.webp` (aus `fette/leinsamen.webp`) | wie dort | Welche passt?, Üben | Saatkörner |
+| `stoppuhr` | `src/assets/sims/verteilungen/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Stoppuhr |
+| `wanduhr` | `src/assets/sims/verteilungen/wanduhr.webp` (aus `scheduling/wanduhr.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Wanduhr |
+| `bahnsteig` | `src/assets/sims/verteilungen/bahnsteig.webp` (aus `zeitdilatation/bahnsteig.webp`) | wie dort | Üben | Bahnsteig |
+| `bushaltestelle` | `src/assets/sims/verteilungen/bushaltestelle.webp` | 512 × 384 | Wartezeit | Wartehäuschen mit Bank |
+| `wartezimmer` | `src/assets/sims/verteilungen/wartezimmer.webp` | 512 × 384 | Wartezeit | drei Stühle |
+| `karten` | `src/assets/sims/verteilungen/spielkarten-faecher.webp` (aus `selection-sort/spielkarten-faecher.webp`) | wie dort | Welche passt?, Üben | Spielkarten |
+| `holzkiste` | `src/assets/sims/verteilungen/holzkiste.webp` (aus `synchronisation/holzkiste.webp`) | wie dort | Urne, Welche passt?, Üben | Lieferkiste |
+| `lostrommel` | `src/assets/sims/verteilungen/lostrommel.webp` | 512 × 384 | Urne | Trommel mit farbigen Kugeln auf Gestell |
+| `messschieber` | `src/assets/sims/verteilungen/messschieber.webp` | 512 × 384 | Welche passt?, Üben | Messschieber |
+| `abfuellanlage` | `src/assets/sims/verteilungen/abfuellanlage.webp` | 512 × 384 | Grenzfall, Welche passt?, Üben | Flaschen auf einem Band |
+| `chip` | `src/assets/sims/verteilungen/chip.webp` (aus `rechenmaschinen/chip.webp`) | wie dort | Wartezeit, Welche passt?, Üben | Elektronischer Baustein |
+| `festplatte` | `src/assets/sims/verteilungen/festplatte.webp` | 512 × 384 | Wartezeit, Üben | offenes Laufwerk mit Scheibe |
+| `rauchmelder` | `src/assets/sims/verteilungen/rauchmelder.webp` | 512 × 384 | Wartezeit, Welche passt?, Üben | runder Melder mit Schlitzen |
+| `gluehlampe` | `src/assets/sims/verteilungen/gluehlampe.webp` (aus `leuchtmittel/gluehlampe.webp`) | wie dort | Grenzfall, Üben | Glühlampe |
+| `ausweiskarte` | `src/assets/sims/verteilungen/ausweiskarte.webp` (aus `asymmetrische-verschluesselung/ausweiskarte.webp`) | wie dort | Üben | Ausweiskarte |
+| `eierkarton` | `src/assets/sims/verteilungen/eierkarton.webp` (aus `synchronisation/eierkarton.webp`) | wie dort | Üben | Eierkarton |
+
+### Prompts der neuen Bilder
+
+- `src/assets/sims/verteilungen/headset.webp` (512 × 384, transparent): „A generic black call-centre headset with two ear cushions and a thin microphone boom, standing upright, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/ampel.webp` (512 × 384, transparent): „A generic European traffic light with three round lamps on a short grey pole, all lamps softly lit, no signs attached, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/rosinenkuchen.webp` (512 × 384, transparent): „A slice of simple raisin pound cake with clearly visible raisins on the cut face, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/keimschale.webp` (512 × 384, transparent): „A shallow tray with moist soil and a row of small green seedlings, some spots still empty, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/bushaltestelle.webp` (512 × 384, transparent): „A small modern bus shelter with a bench and a plain round stop pole, empty, no timetable text, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/wartezimmer.webp` (512 × 384, transparent): „A row of three plain waiting-room chairs side by side, empty, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/lostrommel.webp` (512 × 384, transparent): „A small wire raffle drum with a hand crank on a wooden stand, filled with plain coloured balls without any numbers, as used at a school fete, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/messschieber.webp` (512 × 384, transparent): „A stainless steel vernier calliper lying diagonally, plain surface without any scale digits, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/abfuellanlage.webp` (512 × 384, transparent): „A short section of a bottle filling line: four identical clear glass bottles on a steel conveyor under one filling nozzle, no labels, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/festplatte.webp` (512 × 384, transparent): „An opened 3.5 inch computer hard disk drive showing the shiny platter and actuator arm, no stickers, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+- `src/assets/sims/verteilungen/rauchmelder.webp` (512 × 384, transparent): „A white round ceiling smoke detector seen at an angle from below, one small red indicator, no printing, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
+## Strömung: Bernoulli, Auftrieb und Luftwiderstand (`stroemung`)
+
+Steckbrief: `docs/steckbriefe/stroemung.md`. Ablage `src/assets/sims/stroemung/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue noch nicht geliefert (Runde 151 Nr. 1–12); Titelbild Runde 151 Nr. 13, bis dahin `thumb.svg`. Rohre, Pfeile, Kurven, Teilchen und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `turm` | `src/assets/sims/stroemung/wasserturm.webp` (aus `druck/wasserturm.webp`) | wie dort | Fotoleiste, Üben | Wasserturm mit Stützen |
+| `pumpe` | `src/assets/sims/stroemung/pumpe.webp` (aus `waermekraftmaschine/pumpe.webp`) | wie dort | Fotoleiste, Üben | Pumpengehäuse |
+| `honig` | `src/assets/sims/stroemung/honig.webp` (aus `naehrstoffe/honig.webp`) | wie dort | Fotoleiste, Üben | Glas mit Honiglöffel |
+| `oel` | `src/assets/sims/stroemung/oel.webp` (aus `naehrstoffe/oel.webp`) | wie dort | Fotoleiste, Üben | Ölflasche |
+| `glas` | `src/assets/sims/stroemung/wasser.webp` (aus `naehrstoffe/wasser.webp`) | wie dort | Fotoleiste, Üben | Glas |
+| `auto` | `src/assets/sims/stroemung/auto.webp` (aus `aenderungsrate/auto.webp`) | wie dort | Fotoleiste, Üben | Auto |
+| `tank` | `src/assets/sims/stroemung/wassertank.webp` (aus `aenderungsrate/wassertank.webp`) | wie dort | Fotoleiste, Üben | Tank |
+| `fahrrad` | `src/assets/sims/stroemung/fahrrad.webp` (aus `leistung/fahrrad.webp`) | wie dort | Fotoleiste, Üben | Fahrrad |
+| `feder` | `src/assets/sims/stroemung/vogelfeder.webp` (aus `kleine-schritte/vogelfeder.webp`) | wie dort | Fotoleiste, Üben | Feder |
+| `fussball` | `src/assets/sims/stroemung/fussball.webp` (aus `kleine-schritte/fussball.webp`) | wie dort | Fotoleiste, Üben | Ball mit Flecken |
+| `drachen` | `src/assets/sims/stroemung/drachen.webp` (aus `stromwirkungen/drachen.webp`) | wie dort | Fotoleiste, Üben | Drachen |
+| `delfin` | `src/assets/sims/stroemung/delfin.webp` (aus `sprachmodell/delfin.webp`) | wie dort | Fotoleiste, Üben | Delfinumriss |
+| `fisch` | `src/assets/sims/stroemung/fisch.webp` (aus `sprachmodell/fisch.webp`) | wie dort | Fotoleiste, Üben | Fischumriss |
+| `rohr` | `src/assets/sims/stroemung/rohrleitung.webp` (aus `korrosion/rohrleitung.webp`) | wie dort | Fotoleiste, Üben | Rohr mit Flanschen |
+| `flugzeug` | `src/assets/sims/stroemung/flugzeug.webp` (aus `minkowski/flugzeug.webp`) | wie dort | Fotoleiste, Üben | Flugzeug von der Seite |
+| `windrad` | `src/assets/sims/stroemung/windrad.webp` (aus `energieversorgung/windrad.webp`) | wie dort | Fotoleiste, Üben | Mast mit drei Flügeln |
+| `bus` | `src/assets/sims/stroemung/wasserstoff-bus.webp` (aus `brennstoffzelle/wasserstoff-bus.webp`) | wie dort | Fotoleiste, Üben | Bus |
+| `eimer` | `src/assets/sims/stroemung/luft-eimer.webp` (aus `luft/luft-eimer.webp`) | wie dort | Fotoleiste, Üben | Eimer |
+| `becher` | `src/assets/sims/stroemung/messbecher.webp` (aus `datenmengen/messbecher.webp`) | wie dort | Fotoleiste, Üben | Messbecher |
+| `ventilator` | `src/assets/sims/stroemung/ventilator.webp` (aus `brennstoffzelle/ventilator.webp`) | wie dort | Fotoleiste, Üben | Ventilator |
+| `uhr` | `src/assets/sims/stroemung/stoppuhr.webp` (aus `reaktionsgeschwindigkeit/stoppuhr.webp`) | wie dort | Fotoleiste, Üben | Uhr mit Knopf |
+| `ballon` | `src/assets/sims/stroemung/heissluftballon.webp` (aus `kleine-schritte/heissluftballon.webp`) | wie dort | Fotoleiste, Üben | Ballon mit Korb |
+| `schlauch` | `src/assets/sims/stroemung/gartenschlauch.webp` | 512 × 384 | Engstelle; Üben | aufgerollter Schlauch mit Spritzdüse; Prompt: A coiled green garden hose with a brass spray nozzle at one end, seen slightly from above, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `hahn` | `src/assets/sims/stroemung/wasserhahn.webp` | 512 × 384 | Engstelle; Üben | Hahn mit Strahl; Prompt: A simple chrome outdoor water tap on a short pipe with a thin straight water jet coming out, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `strahlpumpe` | `src/assets/sims/stroemung/wasserstrahlpumpe.webp` | 512 × 384 | Bernoulli; Üben | Glasdüse mit Seitenstutzen; Prompt: A laboratory glass water jet pump with its side tube, mounted vertically, transparent glass, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `spruehflasche` | `src/assets/sims/stroemung/spruehflasche.webp` | 512 × 384 | Bernoulli; Üben | Flasche mit Sprühkopf; Prompt: A plain translucent household spray bottle with a trigger sprayer releasing a fine mist, no label, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `lochflasche` | `src/assets/sims/stroemung/flasche-loecher.webp` | 512 × 384 | Ausfluss; Üben | Flasche mit drei Strahlen; Prompt: A plain clear plastic bottle filled with water with three small holes at different heights on one side, three thin water jets arcing out to the right, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `windkanal` | `src/assets/sims/stroemung/windkanal.webp` | 512 × 384 | Tragflügel; Luftwiderstand | Röhre mit Modell; Prompt: A small educational wind tunnel with a transparent test section holding a little aerodynamic model on a thin support, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `fallschirm` | `src/assets/sims/stroemung/fallschirm.webp` | 512 × 384 | Luftwiderstand; Üben | Schirm mit Leinen; Prompt: An open round parachute canopy in red and white with its lines hanging down to a small empty harness, seen from the side, no person, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `rennrad` | `src/assets/sims/stroemung/rennradfahrerin.webp` | 512 × 384 | Luftwiderstand | Rad mit Fahrerin; Prompt: A fictional adult racing cyclist in a tucked aerodynamic position on a road bike, seen from the side, plain dark kit without any print, face not in detail, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `lkw` | `src/assets/sims/stroemung/lkw.webp` | 512 × 384 | Luftwiderstand | Lastwagen mit Kasten; Prompt: A generic European box truck with a plain white trailer, seen exactly from the side, no lettering, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `profil` | `src/assets/sims/stroemung/fluegelprofil.webp` | 512 × 384 | Tragflügel | Profil auf Stab; Prompt: A wooden cambered wing section model mounted on a thin metal rod and a small base, seen from the side, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `rauch` | `src/assets/sims/stroemung/kerzenrauch.webp` | 512 × 384 | Laminar; Üben | Docht mit Rauchfaden; Prompt: A just-blown-out candle whose smoke rises first as a smooth thin thread and breaks into swirls higher up, plain candle, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+| `segler` | `src/assets/sims/stroemung/segelflugzeug.webp` | 512 × 384 | Tragflügel; Üben | Segelflugzeug mit langen Flügeln; Prompt: A white glider plane with very long slender wings seen from a slightly raised side angle, no registration letters, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 ## Kreisgleichung (`kreisgleichung`)
 
 Steckbrief: `docs/steckbriefe/kreisgleichung.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 150 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 150 Nr. 13, bis dahin `thumb.svg`. Kreise, Geraden, Koordinatensysteme und Flächenbilder sind immer gezeichnet.
@@ -7213,3 +7307,46 @@ Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus and
 | `blutprobe` | `src/assets/sims/uneigentliche-integrale/blutroehrchen.webp` | 512 × 384 | Blutproben messen die Konzentration | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 12 |
 | `notizblock` | `src/assets/sims/uneigentliche-integrale/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Stammfunktion zuerst | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `laptop` | `src/assets/sims/uneigentliche-integrale/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | 512 × 384 | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+
+## Folgen und Reihen (`folgen-reihen`)
+
+Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 153 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 153 Nr. 13, bis dahin `thumb.svg`. Figuren, Diagramme, Tabellen, Zahlengeraden und die Schneeflocke sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/folgen-reihen/sparschwein.webp` (aus `binaer-rechnen/sparschwein.webp`) | 1326 × 979 | Jedes Jahr kommt etwas dazu | rosa Schwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/folgen-reihen/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Stapel aus Münzen | drei Münzstapel; Prompt wie dort |
+| `fussball` | `src/assets/sims/folgen-reihen/fussball.webp` (aus `3d-modellierung/fussball.webp`) | 256 × 256 | Jeder Sprung ist niedriger | Ball mit Fünfecken; Prompt wie dort |
+| `schneeflocke` | `src/assets/sims/folgen-reihen/schneeflocke.webp` (aus `kristalle/schneeflocke.webp`) | 512 × 512 | Muster in jeder Größe | sechsstrahliger Stern; Prompt wie dort |
+| `seerose` | `src/assets/sims/folgen-reihen/seerose.webp` (aus `exponentielles-wachstum/seerose.webp`) | 256 × 256 | Blätter vermehren sich | Blätter mit Blüte; Prompt wie dort |
+| `petrischale` | `src/assets/sims/folgen-reihen/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Kolonien verdoppeln sich | Schale mit Kolonien; Prompt wie dort |
+| `bausteine` | `src/assets/sims/folgen-reihen/bausteine.webp` (aus `3d-modellierung/bausteine.webp`) | 512 × 384 | Stein auf Stein | gestapelte Klötze; Prompt wie dort |
+| `fliesen` | `src/assets/sims/folgen-reihen/fliesen.webp` (aus `roboter-programmieren/fliesen.webp`) | 512 × 384 | Fliesen im Quadrat | Fliesenraster; Prompt wie dort |
+| `treppe` | `src/assets/sims/folgen-reihen/treppe.webp` (aus `halteproblem/treppe.webp`) | 512 × 384 | Jede Stufe gleich hoch | Stufen; Prompt wie dort |
+| `teller` | `src/assets/sims/folgen-reihen/tellerstapel.webp` (aus `grammatiken/tellerstapel.webp`) | 384 × 384 | Teller für Teller dazu | Tellerstapel; Prompt wie dort |
+| `matroschka` | `src/assets/sims/folgen-reihen/matroschka.webp` (aus `binaerbaum/matroschka.webp`) | 512 × 384 | Jede Puppe kleiner | Puppenreihe; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/folgen-reihen/sanduhr.webp` (aus `doppelpendel/sanduhr.webp`) | 512 × 768 | Immer weniger bleibt oben | Sanduhr; Prompt wie dort |
+| `sandkorn` | `src/assets/sims/folgen-reihen/sandkorn.webp` (aus `massstab/sandkorn.webp`) | 1280 × 973 | Winziges ε | kantiges Korn; Prompt wie dort |
+| `notizblock` | `src/assets/sims/folgen-reihen/notizblock.webp` (aus `datenbank-tabellen/notizblock.webp`) | 512 × 384 | Glieder aufschreiben | Block mit Zeilen; Prompt wie dort |
+| `laptop` | `src/assets/sims/folgen-reihen/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Tabelle am Rechner | Laptop; Prompt wie dort |
+| `perlen` | `src/assets/sims/folgen-reihen/perlenkette.webp` (aus `listen/perlenkette.webp`) | 512 × 384 | Perlen in fester Reihenfolge | Perlenschnur; Prompt wie dort |
+| `buecher` | `src/assets/sims/folgen-reihen/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 768 × 384 | Bücher der Reihe nach | Bücher im Regal; Prompt wie dort |
+| `haus` | `src/assets/sims/folgen-reihen/haus.webp` (aus `mittelsenkrechte/haus.webp`) | 600 × 531 | Kredit für ein Haus | Haus; Prompt wie dort |
+| `fahrrad` | `src/assets/sims/folgen-reihen/fahrrad.webp` (aus `aenderungsrate/fahrrad.webp`) | 1280 × 701 | Größere Anschaffung | Fahrrad; Prompt wie dort |
+| `schokolade` | `src/assets/sims/folgen-reihen/schokolade.webp` (aus `brueche-vergleichen/schokolade.webp`) | 777 × 476 | Immer wieder die Hälfte | Tafel; Prompt wie dort |
+| `kuchen` | `src/assets/sims/folgen-reihen/blechkuchen.webp` (aus `bruchteile/blechkuchen.webp`) | 1400 × 1000 | Ein Stück vom Rest | Blechkuchen; Prompt wie dort |
+| `karten` | `src/assets/sims/folgen-reihen/spielkarten.webp` (aus `kellerautomat/spielkarten.webp`) | 512 × 384 | Karten stapeln | gefächerte Karten; Prompt wie dort |
+| `ziegel` | `src/assets/sims/folgen-reihen/ziegelpalette.webp` (aus `leistung/ziegelpalette.webp`) | 512 × 384 | Ziegel Schicht für Schicht | Ziegelstapel; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/folgen-reihen/sonnenblume.webp` (aus `fette/sonnenblume.webp`) | 384 × 768 | Spiralen mit Fibonacci-Zahlen | Blüte mit Spirale; Prompt wie dort |
+| `hoelzer` | `src/assets/sims/folgen-reihen/streichhoelzer.webp` | 512 × 384 | Quadrate aus Streichhölzern | drei Quadrate aus Hölzern; Prompt Runde 153 Nr. 1 |
+| `tische` | `src/assets/sims/folgen-reihen/tischreihe.webp` | 512 × 384 | Tische in einer Reihe | Tischreihe mit Plätzen; Prompt Runde 153 Nr. 2 |
+| `kino` | `src/assets/sims/folgen-reihen/kinosessel.webp` | 512 × 384 | Sitzreihen hintereinander | Sitzreihen; Prompt Runde 153 Nr. 3 |
+| `kegel` | `src/assets/sims/folgen-reihen/kegel-aufstellung.webp` | 512 × 384 | 1 + 2 + 3 + 4 Kegel | vier Reihen Kegel; Prompt Runde 153 Nr. 4 |
+| `reisbrett` | `src/assets/sims/folgen-reihen/schachbrett-reis.webp` | 512 × 384 | Reis auf dem Schachbrett | Schachfeld mit Körnern; Prompt Runde 153 Nr. 5 |
+| `kaninchen` | `src/assets/sims/folgen-reihen/kaninchen.webp` | 512 × 384 | Fibonaccis Kaninchen | zwei Kaninchen; Prompt Runde 153 Nr. 6 |
+| `zapfen` | `src/assets/sims/folgen-reihen/tannenzapfen.webp` | 512 × 384 | Spiralen am Zapfen | Zapfen mit Schuppen; Prompt Runde 153 Nr. 7 |
+| `romanesco` | `src/assets/sims/folgen-reihen/romanesco.webp` | 512 × 384 | Kleine Teile wie das Ganze | gestufte Spitzen; Prompt Runde 153 Nr. 8 |
+| `flummi` | `src/assets/sims/folgen-reihen/flummi.webp` | 512 × 384 | Flummi | Ball mit Sprungbahn; Prompt Runde 153 Nr. 9 |
+| `rechner` | `src/assets/sims/folgen-reihen/taschenrechner.webp` | 512 × 384 | Mit Zahlen nachrechnen | Taschenrechner; Prompt Runde 153 Nr. 10 |
+| `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
+| `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
