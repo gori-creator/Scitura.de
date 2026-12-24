@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, fitMolecule, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, TaskSheet, withAlpha, wrapLines } from '../../../sim-core';
+import { buildMolecule, drawModelStage, drawMolecule, drawValueRows, fitMolecule, ModelView, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import { checkTask, family, hCounts, relation, RELATION_NAME, RELATION_TEXT, setById, SETS, skeletalAtoms, taskFor, type Isomer, type IsoTask, type Relation } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -19,7 +19,7 @@ const STY_OPTIONS = [
  */
 export default defineSimulation({
   id: 'isomerie',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.38, aspectNarrow: 0.5 },
   // Foto (Runde 20): Gasfeuerzeug beim Isomerenpaar Butan / Isobutan (gleiches Foto wie in `alkane`)
   images: {
     feuerzeug: 'feuerzeug.webp',
@@ -89,6 +89,7 @@ export default defineSimulation({
     const surface = new Surface(ctx, ctx.t('canvas'));
     const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
+    const view = new ModelView(surface);
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
     const th = (): ChemTheme => ctx.theme;
@@ -111,50 +112,28 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
+    interface Box {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+
+    const frame = (W: number) => {
+      const narrow = W < 600;
+      return { narrow, pad: narrow ? 8 : 12, gap: narrow ? 8 : 12, inner: narrow ? 14 : 18 };
+    };
+
+    /** Absatz mit Umbruch; gibt die Grundlinie der nächsten Zeile zurück */
+    function para(t: string, x: number, y: number, maxW: number, fs: number, o: { color?: string; weight?: number } = {}): number {
       const g = surface.g;
-      if (bottom !== undefined) {
-        const count = (s: string): number => {
-          let n = 0;
-          for (const para of s.split('\n')) {
-            let line = '';
-            for (const word of para.split(' ')) {
-              const next = line ? `${line} ${word}` : word;
-              if (g.measureText(next).width > maxW && line) {
-                n++;
-                line = word;
-              } else line = next;
-            }
-            n++;
-          }
-          return n;
-        };
-        const sentences: string[] = [];
-        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
-        let start = 0;
-        for (let m = re.exec(t); m; m = re.exec(t)) {
-          sentences.push(t.slice(start, m.index + 1));
-          start = m.index + m[0].length;
-        }
-        sentences.push(t.slice(start));
-        let k = sentences.length;
-        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
-        if (k === 0) return y;
-        t = sentences.slice(0, k).join(' ');
-      }
-      for (const para of t.split('\n')) {
-        let line = '';
-        for (const word of para.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
+      g.save();
+      g.font = `${o.weight ?? 500} ${fs}px ${th().font}`;
+      const lines = wrapLines(t, maxW, (v) => g.measureText(v).width);
+      g.restore();
+      for (const l of lines) {
+        text(l, x, y, { size: fs, weight: o.weight ?? 500, color: o.color });
+        y += fs * 1.42;
       }
       return y;
     }
@@ -209,32 +188,69 @@ export default defineSimulation({
       drawMolecule(surface.g, mol, { style, cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond, colors, theme: th(), colorLabels: true });
     }
 
-    /** Karte: Kasten mit Name, Klasse, Siedetemperatur unter dem Molekül */
-    function card(m: Isomer, sty: Sty, r: { x: number; y: number; w: number; h: number }, hl: boolean, label?: string): void {
-      const g = surface.g;
+    /** Atome, an denen man den Unterschied erkennt: O und Cl, Doppelbindung, Verzweigung, Lage an der Doppelbindung */
+    function marked(m: Isomer, rel: Relation | null): number[] {
+      const list: number[] = [];
+      const dbl = m.bonds.find((b) => b[2] === 2);
+      const inDbl = (i: number) => !!dbl && (dbl[0] === i || dbl[1] === i);
+      m.atoms.forEach(([el], i) => {
+        if (rel === 'cistrans') {
+          if (!inDbl(i)) list.push(i);
+        } else if (el !== 'C') list.push(i);
+        else if (rel === 'kette') {
+          if (m.bonds.filter((b) => b[0] === i || b[1] === i).length >= 3) list.push(i);
+        } else if (m.fg === 'en' && inDbl(i)) list.push(i);
+      });
+      return list;
+    }
+
+    const modelOptions = (m: Isomer, box: Box, max: number, rel: Relation | null) => {
+      const color = th().series[1]!;
+      const list = marked(m, rel);
+      return { key: m.id, build: () => toMolecule(m, 'voll'), style: 'ballstick' as const, box, max, colors, theme: th(), glow: () => [{ atoms: list, color, strength: 0.8 }] };
+    };
+
+    const HEAD = { small: 60, big: 70 };
+
+    /** Große Karte: Name, Stoffklasse, Siedetemperatur, drehbares Modell und darunter die Formel */
+    function card(m: Isomer, sty: Sty, r: Box, scale: number, rel: Relation | null): void {
       const t = th();
-      g.save();
-      roundRect(g, r.x, r.y, r.w, r.h, 10);
-      g.fillStyle = hl ? withAlpha(t.series[0]!, 0.07) : withAlpha(t.muted, 0.05);
-      g.fill();
-      g.strokeStyle = hl ? withAlpha(t.series[0]!, 0.5) : withAlpha(t.muted, 0.25);
-      g.lineWidth = 1.2;
-      g.stroke();
-      g.restore();
-      const small = r.w < 200;
-      const fs = small ? 11.5 : 13;
-      const textH = fs * 4.3;
-      if (label) text(label, r.x + 8, r.y + fs + 4, { size: fs - 1, weight: 700, color: t.muted });
-      drawIso(m, sty, { x: r.x + 6, y: r.y + (label ? fs + 6 : 6), w: r.w - 12, h: r.h - textH - (label ? fs + 10 : 10) }, small ? 30 : 44);
-      let y = r.y + r.h - textH + fs;
+      const small = r.w < 250;
+      drawModelStage(surface.g, r, t, t.series[0]!);
+      const x = r.x + (small ? 11 : 16);
+      const w = r.w - (small ? 22 : 32);
       const nm = m.name[lang()];
-      text(nm, r.x + r.w / 2, y, { size: fitSize(nm, fs + 1, 800, r.w - 12), weight: 800, color: hl ? t.series[0] : t.text, align: 'center' });
-      y += fs * 1.3;
-      const sub = m.trivial ? m.trivial[lang()] : '';
-      if (sub) text(sub, r.x + r.w / 2, y, { size: fitSize(sub, fs - 1, 500, r.w - 12), weight: 500, color: t.muted, align: 'center' });
-      y += fs * 1.3;
-      const bp = `${m.cls[lang()]} · ${tx('Sdt.', 'b.p.')} ${fmt(m.bp, 1)} °C`;
-      text(bp, r.x + r.w / 2, y, { size: fitSize(bp, fs - 1, 600, r.w - 12), weight: 600, align: 'center' });
+      const bp = `${fmt(m.bp, 1)} °C`;
+      const sub = m.trivial ? `${m.trivial[lang()]} · ${m.cls[lang()]}` : m.cls[lang()];
+      if (small) {
+        text(nm, x, r.y + 22, { size: fitSize(nm, 16, 800, w), weight: 800, color: t.series[0] });
+        text(sub, x, r.y + 39, { size: fitSize(sub, 12, 600, w), weight: 600, color: t.muted });
+        text(`${tx('siedet bei', 'boils at')} ${bp}`, x, r.y + 56, { size: 12, weight: 700 });
+      } else {
+        text(nm, x, r.y + 30, { size: fitSize(nm, 22, 800, w - 92), weight: 800, color: t.series[0] });
+        text(sub, x, r.y + 50, { size: 13, weight: 600, color: t.muted });
+        text(bp, x + w, r.y + 29, { size: 17, weight: 800, align: 'right' });
+        text(tx('Siedetemperatur', 'boiling point'), x + w, r.y + 48, { size: 12, weight: 600, align: 'right', color: t.muted });
+      }
+      view.draw(surface.g, { ...modelOptions(m, modelBox(r, sty), 78, rel), max: scale });
+      if (sty === 'kugel') return;
+      const mb = modelBox(r, sty);
+      const y = mb.y + mb.h + 4;
+      drawIso(m, sty, { x, y, w, h: r.y + r.h - 12 - y }, small ? 30 : 38);
+    }
+
+    function modelBox(r: Box, sty: Sty): Box {
+      const head = r.w < 250 ? HEAD.small : HEAD.big;
+      const free = r.h - head - 10;
+      return { x: r.x + 8, y: r.y + head, w: r.w - 16, h: sty === 'kugel' ? free : free * (free < 190 ? 0.48 : 0.6) };
+    }
+
+    /** Mehrere Karten mit gemeinsamem Maßstab; Ziehen dreht alle Modelle zusammen */
+    function cards(list: readonly Isomer[], cells: readonly Box[], sty: Sty, rel: Relation | null): void {
+      const scale = Math.min(...list.map((m, k) => view.fit(modelOptions(m, modelBox(cells[k]!, sty), 78, rel))));
+      const last = cells[cells.length - 1]!;
+      view.area = { x: cells[0]!.x, y: cells[0]!.y, w: Math.max(...cells.map((c) => c.x + c.w)) - cells[0]!.x, h: last.y + last.h - cells[0]!.y };
+      list.forEach((m, k) => card(m, sty, cells[k]!, scale, rel));
     }
 
     /* -------------------------------------------------------------- */
@@ -242,88 +258,117 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawCompare(W: number, H: number): void {
+      const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const s = set();
       const A = s.list[idx(p.a) - 1]!;
       const B = s.list[idx(p.b) - 1]!;
       const rel = relation(A, B);
-      const sty = p.sty as Sty;
-      text(`${s.formula} · ${s.name[lang()]}`, pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      const top = pad + 22;
-      const cardH = narrow ? H * 0.36 : H * 0.5;
-      const gap = narrow ? 10 : 18;
       const cw = (W - 2 * pad - gap) / 2;
-      card(A, sty, { x: pad, y: top, w: cw, h: cardH }, true, `${idx(p.a)}`);
-      card(B, sty, { x: pad + cw + gap, y: top, w: cw, h: cardH }, true, `${idx(p.b)}`);
-      let y = top + cardH + (narrow ? 22 : 30);
-      const colW = narrow ? W - 2 * pad : W * 0.5;
+      const ch = narrow ? H * 0.44 : H * 0.58;
+      const cells = [0, 1].map((k) => ({ x: pad + k * (cw + gap), y: pad, w: cw, h: ch }));
+      cards([A, B], cells, p.sty as Sty, rel);
+      view.hint(g, lang(), cells[1]!.x + cw - 12, pad + ch - 9, 'right', t);
+
+      // Ergebnis
+      const y0 = pad + ch + gap;
+      const rest = H - pad - y0;
+      const v: Box = { x: pad, y: y0, w: narrow ? W - 2 * pad : (W - 2 * pad - gap) * 0.52, h: narrow ? rest * 0.53 : rest };
+      drawCard(g, v, t, t.series[0]!);
+      const x = v.x + inner;
+      const w = v.w - 2 * inner;
+      let y = v.y + (narrow ? 27 : 32);
+      const head = RELATION_NAME[rel][lang()];
+      text(head, x, y, { size: fitSize(head, narrow ? 18 : 22, 800, w), weight: 800, color: t.series[0] });
       const fam = family(rel);
-      const head = rel === 'gleich' ? RELATION_NAME.gleich[lang()] : RELATION_NAME[rel][lang()];
-      text(head, pad, y, { size: fitSize(head, narrow ? 18 : 22, 800, colW), weight: 800, color: t.series[0] });
-      y += narrow ? 18 : 22;
-      if (fam) text(fam === 'stereo' ? tx('eine Form der Stereoisomerie', 'a form of stereoisomerism') : tx('eine Form der Konstitutionsisomerie', 'a form of constitutional isomerism'), pad, y, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      y += narrow ? 18 : 24;
-      const g = surface.g;
-      const fs = narrow ? 12.5 : 14;
-      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      y = wrapText(RELATION_TEXT[rel][lang()], pad, y, colW, fs * 1.4);
+      const fs = narrow ? 13 : 14;
+      if (fam) {
+        y += narrow ? 18 : 21;
+        text(fam === 'stereo' ? tx('eine Form der Stereoisomerie', 'a form of stereoisomerism') : tx('eine Form der Konstitutionsisomerie', 'a form of constitutional isomerism'), x, y, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
+      }
+      y = para(RELATION_TEXT[rel][lang()], x, y + fs * 1.6, w, fs);
       if (rel !== 'gleich') {
         const d = Math.abs(A.bp - B.bp);
-        wrapText(tx(`Unterschied der Siedetemperaturen: ${fmt(d, 1)} °C.`, `Difference in boiling points: ${fmt(d, 1)} °C.`), pad, y + 2, colW, fs * 1.4);
-        y += fs * 1.4;
+        para(tx(`Siedetemperaturen: ${fmt(d, 1)} °C Unterschied`, `Boiling points: ${fmt(d, 1)} °C apart`), x, y + 3, w, fs, { weight: 700 });
       }
-      const tree = narrow ? { x: pad, y: y + 8, w: W - 2 * pad, h: H - y - 8 - pad } : { x: pad + colW + 24, y: top + cardH + 14, w: W - 2 * pad - colW - 24, h: H - pad - (top + cardH + 14) };
-      drawTree(tree, rel);
+      const tr: Box = narrow ? { x: pad, y: v.y + v.h + gap, w: W - 2 * pad, h: rest - v.h - gap } : { x: v.x + v.w + gap, y: y0, w: W - 2 * pad - v.w - gap, h: rest };
+      drawCard(g, tr, t);
+      drawTree({ x: tr.x + 10, y: tr.y + 10, w: tr.w - 20, h: tr.h - 20 }, rel);
     }
 
     /** Stammbaum der Isomerie-Arten mit hervorgehobenem Zweig */
     function drawTree(r: { x: number; y: number; w: number; h: number }, rel: Relation): void {
       const g = surface.g;
       const t = th();
-      const fs = r.w < 330 ? 11 : 12;
-      const rows = [r.y + fs * 1.2, r.y + r.h * 0.42, r.y + r.h * 0.82];
+      const fs = r.w < 380 ? 12 : 13;
+      const ph = Math.min(28, r.h * 0.2);
       const fam = family(rel);
       const leaves: { key: Relation | 'spiegel'; label: string; fam: 'konstitution' | 'stereo' }[] = [
         { key: 'kette', label: tx('Kette', 'chain'), fam: 'konstitution' },
         { key: 'stellung', label: tx('Stellung', 'position'), fam: 'konstitution' },
         { key: 'funktion', label: tx('Funktion', 'function'), fam: 'konstitution' },
         { key: 'cistrans', label: 'cis/trans', fam: 'stereo' },
-        { key: 'spiegel', label: tx('Spiegelbild', 'mirror image'), fam: 'stereo' },
+        { key: 'spiegel', label: tx('Spiegelbild', 'mirror'), fam: 'stereo' },
       ];
-      const lx = (k: number) => r.x + ((k + 0.5) / leaves.length) * r.w;
-      const kx = (lx(0) + lx(2)) / 2;
-      const sx = (lx(3) + lx(4)) / 2;
-      const rx = r.x + r.w / 2;
-      const on = (col: boolean) => (col ? t.series[0]! : withAlpha(t.muted, 0.6));
+      g.save();
+      g.font = `700 ${fs}px ${t.font}`;
+      const widths = leaves.map((lf) => g.measureText(lf.label).width);
+      g.restore();
+      // Blätter nach Textbreite verteilen, damit alle Schilder nebeneinander passen
+      const slack = (r.w - widths.reduce((a, b) => a + b, 0)) / leaves.length;
+      const inX = Math.max(4, Math.min(11, slack / 2 - 2));
+      let run = r.x;
+      const lx = widths.map((w) => {
+        const c = run + (w + slack) / 2;
+        run += w + slack;
+        return c;
+      });
+      const kx = (lx[0]! + lx[2]!) / 2;
+      const sx = (lx[3]! + lx[4]!) / 2;
+      const rx = r.x + r.w * 0.5;
+      const rows = [r.y + ph / 2, r.y + r.h * 0.42, r.y + r.h * 0.78];
       const line = (x1: number, y1: number, x2: number, y2: number, hl: boolean) => {
-        g.strokeStyle = on(hl);
-        g.lineWidth = hl ? 2.5 : 1.2;
+        g.strokeStyle = hl ? t.series[0]! : withAlpha(t.muted, 0.45);
+        g.lineWidth = hl ? 3.5 : 1.8;
         g.beginPath();
         g.moveTo(x1, y1);
-        g.lineTo(x2, y2);
+        g.bezierCurveTo(x1, (y1 + y2) / 2, x2, (y1 + y2) / 2, x2, y2);
         g.stroke();
       };
+      const pill = (label: string, x: number, y: number, hl: boolean, w: number) => {
+        roundRect(g, x - w / 2, y - ph / 2, w, ph, ph / 2);
+        g.fillStyle = t.bg;
+        g.fill();
+        g.fillStyle = hl ? t.series[0]! : withAlpha(t.muted, 0.14);
+        g.fill();
+        text(label, x, y + 0.5, { size: fs, weight: hl ? 800 : 700, align: 'center', base: 'middle', color: hl ? t.bg : t.text });
+      };
+      const wide = (label: string) => {
+        g.save();
+        g.font = `800 ${fs}px ${t.font}`;
+        const w = g.measureText(label).width + 26;
+        g.restore();
+        return w;
+      };
       g.save();
-      line(rx, rows[0]! + 6, kx, rows[1]! - fs, fam === 'konstitution');
-      line(rx, rows[0]! + 6, sx, rows[1]! - fs, fam === 'stereo');
-      leaves.forEach((lf, k) => line(lf.fam === 'konstitution' ? kx : sx, rows[1]! + 6, lx(k), rows[2]! - fs, lf.key === rel));
+      line(rx, rows[0]!, kx, rows[1]!, fam === 'konstitution');
+      line(rx, rows[0]!, sx, rows[1]!, fam === 'stereo');
+      leaves.forEach((lf, k) => {
+        if (lf.key !== rel) line(lf.fam === 'konstitution' ? kx : sx, rows[1]!, lx[k]!, rows[2]!, false);
+      });
+      leaves.forEach((lf, k) => {
+        if (lf.key === rel) line(lf.fam === 'konstitution' ? kx : sx, rows[1]!, lx[k]!, rows[2]!, true);
+      });
+      const root = tx('Isomerie', 'Isomerism');
+      pill(root, rx, rows[0]!, fam !== null, wide(root));
+      const kon = tx('Konstitution', 'constitutional');
+      pill(kon, kx, rows[1]!, fam === 'konstitution', wide(kon));
+      const ste = tx('Stereo', 'stereo');
+      pill(ste, sx, rows[1]!, fam === 'stereo', wide(ste));
+      leaves.forEach((lf, k) => pill(lf.label, lx[k]!, rows[2]!, lf.key === rel, widths[k]! + 2 * inX));
       g.restore();
-      text(tx('Isomerie', 'Isomerism'), rx, rows[0]!, { size: fs + 1, weight: 800, align: 'center', color: fam ? t.series[0] : t.text });
-      text(tx('Konstitution', 'constitutional'), kx, rows[1]!, { size: fs, weight: fam === 'konstitution' ? 800 : 600, align: 'center', color: fam === 'konstitution' ? t.series[0] : t.muted });
-      text(tx('Stereo', 'stereo'), sx, rows[1]!, { size: fs, weight: fam === 'stereo' ? 800 : 600, align: 'center', color: fam === 'stereo' ? t.series[0] : t.muted });
-      // Passen die Blätter nicht nebeneinander, steht jedes zweite eine Zeile tiefer
-      g.save();
-      g.font = `700 ${Math.max(11, fs)}px ${t.font}`;
-      const stagger = leaves.some((lf) => g.measureText(lf.label).width > r.w / leaves.length - 4);
-      g.restore();
-      const ly = (k: number) => rows[2]! + (stagger && k % 2 === 1 ? fs * 1.3 : 0);
-      leaves.forEach((lf, k) => text(lf.label, lx(k), ly(k), { size: fitSize(lf.label, fs, 700, stagger ? (2 * r.w) / leaves.length - 4 : r.w / leaves.length - 4), weight: lf.key === rel ? 800 : 600, align: 'center', color: lf.key === rel ? t.series[0] : t.muted }));
-      text(tx('→ Chiralität', '→ chirality'), lx(4), rows[2]! + fs * 1.3 * (stagger ? 2 : 1), { size: fs - 1, weight: 500, align: 'center', color: t.muted });
+      text(tx('→ Chiralität', '→ chirality'), Math.min(lx[4]!, r.x + r.w - 36), Math.min(r.y + r.h - 1, rows[2]! + ph / 2 + 16), { size: 12, weight: 600, align: 'center', color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -331,27 +376,24 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawAll(W: number, H: number): void {
+      const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const s = set();
       const n = s.list.length;
-      text(`${s.formula}: ${n} ${tx('Isomere', 'isomers')}`, pad, pad + 16, { size: narrow ? 17 : 20, weight: 800, color: t.series[0] });
-      const top = pad + 30;
       const cols = narrow ? 2 : n;
+      // Drei Isomere am Handy: Das vierte Feld nimmt den Merksatz auf
+      const fourth = narrow && n === 3;
       const rowsN = Math.ceil(n / cols);
-      const gap = 10;
-      const noteH = narrow ? 70 : s.id === 'c4h10' ? 86 : 60;
+      const bottomH = narrow ? (fourth ? 108 : n > 2 ? 180 : 200) : Math.max(150, H * 0.31);
+      const ch = (H - 2 * pad - bottomH - gap * rowsN) / rowsN;
       const cw = (W - 2 * pad - gap * (cols - 1)) / cols;
-      const ch = Math.min(narrow ? 220 : Math.max(200, cw * 1.25), (H - top - pad - noteH - gap * (rowsN - 1)) / rowsN);
-      s.list.forEach((m, k) => card(m, p.sty as Sty, { x: pad + (k % cols) * (cw + gap), y: top + Math.floor(k / cols) * (ch + gap), w: cw, h: ch }, false));
-      const y = top + rowsN * (ch + gap) + 14;
-      const g = surface.g;
-      const fs = narrow ? 12.5 : 14;
-      g.font = `500 ${Math.max(11, fs)}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
+      const cells = s.list.map((_, k) => ({ x: pad + (k % cols) * (cw + gap), y: pad + Math.floor(k / cols) * (ch + gap), w: cw, h: ch }));
+      cards(s.list, cells, p.sty as Sty, null);
+      const last = cells[n - 1]!;
+      if (!narrow || n === 2) view.hint(g, lang(), last.x + cw - 12, last.y + ch - 9, 'right', t);
+      const box: Box = { x: pad, y: H - pad - bottomH, w: W - 2 * pad, h: bottomH };
+      drawCard(g, box, t, t.series[0]!);
       const notes: Record<string, string> = {
         c4h10: tx('Das verzweigte Isobutan siedet tiefer: Seine Moleküle sind kompakter und ziehen sich schwächer an.', 'Branched isobutane boils lower: its molecules are more compact and attract each other less.'),
         c2h6o: tx('Gleiche Formel, über 100 °C Unterschied: Nur Ethanol bildet Wasserstoffbrücken.', 'Same formula, more than 100 °C difference: only ethanol forms hydrogen bonds.'),
@@ -361,13 +403,25 @@ export default defineSimulation({
         c2h2cl2: tx('cis-1,2-Dichlorethen ist ein Dipol und siedet deshalb höher als das trans-Isomer, in dem sich die Teilladungen aufheben.', 'cis-1,2-dichloroethene is a dipole and therefore boils higher than the trans isomer, in which the partial charges cancel out.'),
       };
       const lighter = s.id === 'c4h10' ? (ctx.images.get('feuerzeug') as (CanvasImageSource & { width: number; height: number }) | null) : null;
-      const ps = Math.min(noteH - 4, H - y - pad + 4, 54);
-      const showPhoto = !!lighter && lighter.width > 0 && ps >= 40;
-      if (showPhoto) {
-        drawImageFit(surface.g, lighter!, { x: W - pad - ps, y: y - 4, w: ps, h: ps });
-        text(tx('Gasfeuerzeug', 'gas lighter'), W - pad - ps / 2, y + ps + 8, { size: 10.5, weight: 600, color: t.muted, align: 'center' });
+      const ps = lighter && lighter.width > 0 ? (narrow ? 62 : Math.min(110, bottomH - 40)) : 0;
+      const tw = narrow ? box.w - 2 * inner - (ps ? ps + 8 : 0) : box.w * 0.5 - inner - (ps ? ps + 14 : 0);
+      if (ps) {
+        const px = box.x + inner + tw + 8;
+        drawImageFit(g, lighter!, { x: px, y: box.y + 12, w: ps, h: ps });
+        text(tx('Gasfeuerzeug', 'gas lighter'), px + ps / 2, box.y + 12 + ps + 13, { size: narrow ? 11 : 12, weight: 600, color: t.muted, align: 'center' });
       }
-      wrapText(notes[s.id] ?? '', pad, y + fs, W - 2 * pad - (showPhoto ? ps + 10 : 0), fs * 1.4);
+      const head = `${s.formula}: ${n} ${tx('Isomere', 'isomers')}`;
+      const nb = fourth ? { x: pad + cw + gap, y: pad + ch + gap, w: cw, h: ch } : box;
+      if (fourth) drawCard(g, nb, t, t.series[0]!);
+      const nw = fourth ? cw - 2 * inner : tw;
+      text(head, nb.x + inner, nb.y + (narrow ? 26 : 34), { size: fitSize(head, narrow ? 18 : 22, 800, nw), weight: 800, color: t.series[0] });
+      const yEnd = para(notes[s.id] ?? '', nb.x + inner, nb.y + (narrow ? 49 : 60), nw, narrow ? 13 : 14);
+      const y = fourth ? box.y + 8 : yEnd;
+      const rows = { x: narrow ? box.x + inner : box.x + box.w * 0.53, y: narrow ? Math.max(y + 2, box.y + (ps ? ps + 32 : 0)) : box.y + 16, w: 0, h: 0 };
+      rows.w = box.x + box.w - inner - rows.x;
+      rows.h = box.y + box.h - 12 - rows.y;
+      if (rows.h > 22 + n * 13)
+        drawValueRows(g, rows, { theme: t, title: tx('Siedetemperatur', 'Boiling point'), rows: s.list.map((m) => ({ name: m.name[lang()], value: m.bp })), selected: -1, format: (v) => `${fmt(v, 1)} °C` });
     }
 
     /* -------------------------------------------------------------- */
