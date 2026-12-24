@@ -418,8 +418,8 @@ const twoTask: Maker = (rand, turn) => {
     sketch: 'two',
     data: { a1: k1.a, b1: k1.b, r1, a2: k2.a, b2: k2.b, r2 },
     solution: t((n) => [
-      `Abstand der Mittelpunkte D = ${n(q.D, 2)}, $r_1 + r_2 = ${n(sum)}$, $r_1 − r_2 = ${n(diff)}$. ${CASE_TEXT[answer]!.de}.`,
-      `Distance of the centres D = ${n(q.D, 2)}, $r_1 + r_2 = ${n(sum)}$, $r_1 − r_2 = ${n(diff)}$. ${CASE_TEXT[answer]!.en}.`,
+      `Abstand der Mittelpunkte d = ${n(q.D, 2)}, $r_1 + r_2 = ${n(sum)}$, $r_1 − r_2 = ${n(diff)}$. ${CASE_TEXT[answer]!.de}.`,
+      `Distance of the centres d = ${n(q.D, 2)}, $r_1 + r_2 = ${n(sum)}$, $r_1 − r_2 = ${n(diff)}$. ${CASE_TEXT[answer]!.en}.`,
     ]),
     tiles: ['ring', 'reifen'],
   };

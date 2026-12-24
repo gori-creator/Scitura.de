@@ -88,15 +88,15 @@ Die Tangentenstrecke $\overline{PB}$ hat die Länge $t = \sqrt{|MP|^2 - r^2}$.
 
 ## Zwei Kreise
 
-Entscheidend ist der Abstand $D = |M_1M_2|$ der Mittelpunkte:
+Entscheidend ist der Abstand $d = |M_1M_2|$ der Mittelpunkte:
 
 | Vergleich | Lage |
 | --- | --- |
-| $D > r_1 + r_2$ | getrennt |
-| $D = r_1 + r_2$ | Berührung von außen |
-| $\lvert r_1 - r_2 \rvert < D < r_1 + r_2$ | zwei Schnittpunkte |
-| $D = \lvert r_1 - r_2 \rvert$ (mit $D > 0$) | Berührung von innen |
-| $D < \lvert r_1 - r_2 \rvert$ | ein Kreis liegt im anderen |
+| $d > r_1 + r_2$ | getrennt |
+| $d = r_1 + r_2$ | Berührung von außen |
+| $\lvert r_1 - r_2 \rvert < d < r_1 + r_2$ | zwei Schnittpunkte |
+| $d = \lvert r_1 - r_2 \rvert$ (mit $d > 0$) | Berührung von innen |
+| $d < \lvert r_1 - r_2 \rvert$ | ein Kreis liegt im anderen |
 
 Subtrahiert man die beiden Kreisgleichungen, so fallen $x^2$ und $y^2$ weg. Übrig bleibt eine Gerade, die **Potenzgerade**. Schneiden sich die Kreise, geht sie durch beide Schnittpunkte; man muss sie nur noch mit einem Kreis schneiden.
 

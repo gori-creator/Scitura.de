@@ -188,7 +188,7 @@ export function drawSketch(v: View, r: Rect, id: SketchId): void {
       p.line([-2, 0], [3.2, 0.4], v.th.muted, true);
       p.say('M₁', -2.4, -0.9, blue);
       p.say('M₂', 3.6, -0.5, red);
-      p.say('D = ?', 1.6, -2.2, v.th.text);
+      p.say('d = ?', 1.6, -2.2, v.th.text);
       p.say('r₁, r₂', -2, -4.2, v.th.muted);
       return;
     case 'bridge': {

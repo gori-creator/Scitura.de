@@ -65,15 +65,15 @@ From a point $P$ **outside** there are two tangents. The angle $\angle MBP$ at a
 
 ## Two circles
 
-Compare the distance $D$ of the centres with $r_1 + r_2$ and $|r_1 - r_2|$:
+Compare the distance $d$ of the centres with $r_1 + r_2$ and $|r_1 - r_2|$:
 
 | comparison | position |
 | --- | --- |
-| $D > r_1 + r_2$ | separate |
-| $D = r_1 + r_2$ | touch from outside |
-| $\lvert r_1 - r_2 \rvert < D < r_1 + r_2$ | two intersection points |
-| $D = \lvert r_1 - r_2 \rvert$ (with $D > 0$) | touch from inside |
-| $D < \lvert r_1 - r_2 \rvert$ | one circle inside the other |
+| $d > r_1 + r_2$ | separate |
+| $d = r_1 + r_2$ | touch from outside |
+| $\lvert r_1 - r_2 \rvert < d < r_1 + r_2$ | two intersection points |
+| $d = \lvert r_1 - r_2 \rvert$ (with $d > 0$) | touch from inside |
+| $d < \lvert r_1 - r_2 \rvert$ | one circle inside the other |
 
 Subtracting the two equations removes $x^2$ and $y^2$. The remaining line is the **radical line**; if the circles intersect, it passes through both points; you then only have to intersect it with one of the circles.
 

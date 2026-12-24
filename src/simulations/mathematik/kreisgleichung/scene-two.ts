@@ -32,13 +32,13 @@ export function twoMessage(v: View, s: TwoState): Message {
   const sum = nf(v, q.sum);
   const diff = nf(v, q.diff);
   const text: Record<TwoKind, [string, string]> = {
-    apart: [`D ${D} > r₁ + r₂ = ${sum}: Die Kreise liegen getrennt, kein gemeinsamer Punkt.`, `D ${D} > r₁ + r₂ = ${sum}: the circles are separate.`],
-    touchOut: [`D = r₁ + r₂ = ${sum}: Die Kreise berühren sich von außen.`, `D = r₁ + r₂ = ${sum}: the circles touch from outside.`],
-    cut: [`|r₁ − r₂| = ${diff} < D ${D} < r₁ + r₂ = ${sum}: zwei Schnittpunkte.`, `|r₁ − r₂| = ${diff} < D ${D} < r₁ + r₂ = ${sum}: two intersection points.`],
-    touchIn: [`D = |r₁ − r₂| = ${diff}: Die Kreise berühren sich von innen.`, `D = |r₁ − r₂| = ${diff}: the circles touch from inside.`],
-    inside: [`D ${D} < |r₁ − r₂| = ${diff}: Ein Kreis liegt ganz im anderen.`, `D ${D} < |r₁ − r₂| = ${diff}: one circle lies inside the other.`],
-    same: ['D = 0 und r₁ = r₂: Die Kreise sind gleich, unendlich viele gemeinsame Punkte.', 'D = 0 and r₁ = r₂: the circles coincide, infinitely many common points.'],
-    concentric: ['D = 0 und r₁ ≠ r₂: gleicher Mittelpunkt, kein gemeinsamer Punkt.', 'D = 0 and r₁ ≠ r₂: same centre, no common point.'],
+    apart: [`d ${D} > r₁ + r₂ = ${sum}: Die Kreise liegen getrennt, kein gemeinsamer Punkt.`, `d ${D} > r₁ + r₂ = ${sum}: the circles are separate.`],
+    touchOut: [`d = r₁ + r₂ = ${sum}: Die Kreise berühren sich von außen.`, `d = r₁ + r₂ = ${sum}: the circles touch from outside.`],
+    cut: [`|r₁ − r₂| = ${diff} < d ${D} < r₁ + r₂ = ${sum}: zwei Schnittpunkte.`, `|r₁ − r₂| = ${diff} < d ${D} < r₁ + r₂ = ${sum}: two intersection points.`],
+    touchIn: [`d = |r₁ − r₂| = ${diff}: Die Kreise berühren sich von innen.`, `d = |r₁ − r₂| = ${diff}: the circles touch from inside.`],
+    inside: [`d ${D} < |r₁ − r₂| = ${diff}: Ein Kreis liegt ganz im anderen.`, `d ${D} < |r₁ − r₂| = ${diff}: one circle lies inside the other.`],
+    same: ['d = 0 und r₁ = r₂: Die Kreise sind gleich, unendlich viele gemeinsame Punkte.', 'd = 0 and r₁ = r₂: the circles coincide, infinitely many common points.'],
+    concentric: ['d = 0 und r₁ ≠ r₂: gleicher Mittelpunkt, kein gemeinsamer Punkt.', 'd = 0 and r₁ ≠ r₂: same centre, no common point.'],
   };
   return { tone: q.points.length ? 'ok' : 'info', text: v.say(...text[q.kind]) };
 }
@@ -56,12 +56,12 @@ function cardLines(v: View, s: TwoState, q: TwoCircles): Line[] {
     { s: `$k_2: ${circleEq(v, k2)}$`, color: v.th.series[1], weight: 700 },
   ];
   if (v.veiled) return [...out, veiledLine(v)];
-  out.push({ s: v.say(`Abstand D = $|M_1M_2|$ ${rootText(v, q.D2)}`, `distance D = $|M_1M_2|$ ${rootText(v, q.D2)}`), gap: 6 });
+  out.push({ s: v.say(`Abstand d = $|M_1M_2|$ ${rootText(v, q.D2)}`, `distance d = $|M_1M_2|$ ${rootText(v, q.D2)}`), gap: 6 });
   out.push({ s: `$r_1 + r_2 = ${nf(v, q.sum)}$, $|r_1 − r_2| = ${nf(v, q.diff)}$` });
   if (q.radical) {
     out.push({ s: v.say('Gleichung (1) − Gleichung (2):', 'equation (1) − equation (2):'), gap: 6, color: v.th.series[2] });
     out.push({ s: `$${implicitEq(v, q.radical.u, q.radical.v, q.radical.w)}$`, weight: 700, color: v.th.series[2] });
-  } else out.push({ s: v.say('D = 0: Beim Subtrahieren fallen x und y weg.', 'D = 0: subtracting removes x and y.'), gap: 6 });
+  } else out.push({ s: v.say('d = 0: Beim Subtrahieren fallen x und y weg.', 'd = 0: subtracting removes x and y.'), gap: 6 });
   if (q.points.length) out.push({ s: q.points.map((p, i) => `S${q.points.length > 1 ? (i ? '₂' : '₁') : ''} ${q.points.every((x) => Math.abs(x[0] * 100 - Math.round(x[0] * 100)) < 1e-6 && Math.abs(x[1] * 100 - Math.round(x[1] * 100)) < 1e-6) ? '' : '≈ '}${pt(v, p)}`).join(', '), weight: 700, gap: 4 });
   else out.push({ s: q.kind === 'same' ? v.say('alle Punkte gemeinsam', 'all points common') : v.say('kein gemeinsamer Punkt', 'no common point'), weight: 700, gap: 4 });
   return out;
@@ -105,8 +105,8 @@ export function drawTwoView(v: View, r: Rect, s: TwoState, pl: Plane): void {
   rows(v, { ...a.card, h: showTable ? a.card.h - tableH - 6 : a.card.h }, cardLines(v, s, q));
   if (showTable) {
     drawTable(v, { x: a.card.x, y: a.card.y + a.card.h - tableH, w: a.card.w, h: tableH }, {
-      head: [v.say('D im Vergleich', 'compare D'), v.say('Lage', 'case')],
-      rows: ['D > r₁ + r₂', 'D = r₁ + r₂', '|r₁ − r₂| < D < r₁ + r₂', 'D = |r₁ − r₂|', 'D < |r₁ − r₂|'].map((t, i) => [t, v.say(...TWO_NAME[order[i]!])]),
+      head: [v.say('d im Vergleich', 'compare d'), v.say('Lage', 'case')],
+      rows: ['d > r₁ + r₂', 'd = r₁ + r₂', '|r₁ − r₂| < d < r₁ + r₂', 'd = |r₁ − r₂|', 'd < |r₁ − r₂|'].map((t, i) => [t, v.say(...TWO_NAME[order[i]!])]),
       widths: [1.5, 1],
       active: order.indexOf(q.kind),
     });
