@@ -52,7 +52,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `standardmodell` | Standardmodell | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/standardmodell` |
 | `laser` | Laser | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/laser` |
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
-| `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
+| `baendermodell` | Bändermodell | Physik | 11–13 | läuft (Sitzung A) | `ausbau/baendermodell` |
 | `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/kreisgleichung` |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
