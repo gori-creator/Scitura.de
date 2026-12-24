@@ -14,9 +14,9 @@ describe('Wertetabellen: die gewählte Zeile bleibt sichtbar', () => {
           const rows = m.visibleRows!(total, height, active);
           const real = rows.filter((i) => i >= 0);
           expect(real).toContain(active);
-          // aufsteigend, ohne Dopplung, und nicht länger als ohne Auswahl
+          // aufsteigend, ohne Dopplung, und nicht länger als der Platz (mindestens vier Zeilen)
           expect(real).toEqual([...new Set(real)].sort((a, b) => a - b));
-          expect(rows.length).toBeLessThanOrEqual(m.visibleRows!(total, height).length);
+          expect(rows.length).toBeLessThanOrEqual(Math.max(4, Math.floor((height - 6) / 19) - 1));
         }
   });
 });
