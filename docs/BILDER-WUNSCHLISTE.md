@@ -1,5 +1,65 @@
 # Bilder-Wunschliste
 
+## Runde 163 · Mathematik: Bilder für `goldener-schnitt` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r163-<lauf>`.
+
+Strecken, Konstruktionen, Rechtecke, Fünfecke, Punktmuster und Zahlen zeichnet die Simulation selbst; die Fotos zeigen, wo der goldene Schnitt (angeblich oder wirklich) vorkommt. 17 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/goldener-schnitt.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Figuren.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `nautilus.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 2 | `schneckenhaus.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
+| 3 | `tempel-parthenon.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 4 | `cheops-pyramide.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 5 | `kiefernzapfen.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 6 | `ananas.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 7 | `gaensebluemchen.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
+| 8 | `sukkulente.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 9 | `din-a4-blatt.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
+| 10 | `bilderrahmen.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 11 | `seestern.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 12 | `apfel-querschnitt.webp` | 512 × 384 | transparent | goldener-schnitt | hoch | offen |
+| 13 | `romanesco.webp` | 512 × 384 | transparent | goldener-schnitt | mittel | offen |
+| 14 | `goldener-schnitt.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Rechteck, Nachmessen, Üben | ca. 200 × 140 / ca. 150 × 100 | aufgeschnittenes Gehäuse mit Kammern |
+| 2 | Nachmessen, Üben | ca. 200 × 140 / ca. 150 × 100 | Schneckenhaus |
+| 3 | Nachmessen (Parthenon), Üben | ca. 200 × 140 / ca. 150 × 100 | Tempelfront mit Säulen |
+| 4 | Nachmessen, Üben | ca. 200 × 140 / ca. 150 × 100 | Pyramide |
+| 5 | Fibonacci, Üben | ca. 200 × 140 / ca. 150 × 100 | Zapfen mit Schuppen |
+| 6 | Fibonacci, Üben | ca. 200 × 140 / ca. 150 × 100 | Ananas |
+| 7 | Blattstellung, Üben | ca. 200 × 140 / ca. 150 × 100 | Blüte von oben |
+| 8 | Blattstellung, Üben | ca. 200 × 140 / ca. 150 × 100 | Rosette von oben |
+| 9 | Rechteck DIN A4, Üben | ca. 200 × 140 / ca. 150 × 100 | Blatt mit Zeilen |
+| 10 | Rechteck, Nachmessen, Üben | ca. 200 × 140 / ca. 150 × 100 | Rahmen mit Landschaft |
+| 11 | Fünfeck, Üben | ca. 200 × 140 / ca. 150 × 100 | Seestern |
+| 12 | Fünfeck, Üben | ca. 200 × 140 / ca. 150 × 100 | Apfelscheibe mit Stern |
+| 13 | Blattstellung, Üben | ca. 200 × 140 / ca. 150 × 100 | Romanesco |
+
+### Prompts
+
+1. > A chambered nautilus shell cut in half, showing its spiral chambers, seen exactly from the side
+2. > An empty garden snail shell seen from the side showing its spiral clearly
+3. > The Parthenon temple ruins in Athens, front view from the west, straight on, the whole facade visible, only the building
+4. > The Great Pyramid of Giza seen from ground level at a slight angle, only the pyramid and a strip of sand, no people
+5. > A pine cone seen from its base, showing the spiral rows of scales clearly
+6. > A whole ripe pineapple with its spiral pattern of scales clearly visible
+7. > A single daisy flower head seen exactly from above, the yellow centre with its spiral florets clearly visible
+8. > A rosette succulent plant seen exactly from above, leaves arranged in a spiral
+9. > A single blank white sheet of paper in portrait orientation, A4 proportions, very slightly curled corner, seen straight from above
+10. > An empty plain wooden picture frame in landscape orientation, seen straight from the front
+11. > A starfish with five arms seen exactly from above
+12. > An apple cut crosswise, the five-pointed star of seed chambers clearly visible, seen from above
+13. > A whole romanesco cauliflower seen from above, the spiral cones clearly visible
+14. `goldener-schnitt.webp` (Titelbild): Stil und Rahmen aus `docs/VORSCHAUBILDER.md`, `<MOTIV>` = a golden rectangle divided into squares with a smooth quarter-circle spiral drawn through them, a pair of drafting compasses and a ruler beside it, a small nautilus shell in the corner.
+
 ## Runde 159 · Mathematik: Bilder für `zahlensysteme` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r159-<lauf>`.

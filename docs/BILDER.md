@@ -2,6 +2,43 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Der goldene Schnitt (`goldener-schnitt`, Runde 163, 24.12.2026)
+
+Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild bis dahin `thumb.svg`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `sonnenblume` | `src/assets/sims/goldener-schnitt/sonnenblume.webp` (aus `folgen-reihen/sonnenblume.webp`) | 384 × 768 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Blüte mit Kernen); Prompt dort |
+| `haus` | `src/assets/sims/goldener-schnitt/haus.webp` (aus `folgen-reihen/haus.webp`) | 600 × 531 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Haus); Prompt dort |
+| `zirkel` | `src/assets/sims/goldener-schnitt/zirkel-teile.webp` (aus `dreieckskonstruktion/zirkel-teile.webp`) | 459 × 1038 | `goldener-schnitt`: Konstruktion, Fünfeck, Üben | gezeichnet (Zirkel); Prompt dort |
+| `bleistift` | `src/assets/sims/goldener-schnitt/bleistift.webp` (aus `dreieckskonstruktion/bleistift.webp`) | 1600 × 120 | `goldener-schnitt`: Strecke teilen, Üben | gezeichnet (Stift); Prompt dort |
+| `lineal` | `src/assets/sims/goldener-schnitt/lineal.webp` (aus `einheiten/lineal.webp`) | 1024 × 160 | `goldener-schnitt`: Strecke teilen, Konstruktion, Nachmessen, Üben | gezeichnet (Lineal mit Strichen); Prompt dort |
+| `karopapier` | `src/assets/sims/goldener-schnitt/karopapier.webp` (aus `transposition/karopapier.webp`) | 504 × 504 | `goldener-schnitt`: Die Zahl φ, Kettenbruch, Rechteck | gezeichnet (Kästchenblatt); Prompt dort |
+| `chipkarte` | `src/assets/sims/goldener-schnitt/chipkarte.webp` (aus `asymmetrische-verschluesselung/chipkarte.webp`) | 512 × 384 | `goldener-schnitt`: Nachmessen (Bankkarte), Üben | gezeichnet (Karte mit Chip); Prompt dort |
+| `monitor` | `src/assets/sims/goldener-schnitt/monitor.webp` (aus `computer-aufbau/monitor.webp`) | 768 × 640 | `goldener-schnitt`: Rechteck 4 : 3, Nachmessen, Üben | gezeichnet (Bildschirm); Prompt dort |
+| `fernseher` | `src/assets/sims/goldener-schnitt/fernseher.webp` (aus `leistung/fernseher.webp`) | 512 × 384 | `goldener-schnitt`: Rechteck 16 : 9, Nachmessen | gezeichnet (Fernseher); Prompt dort |
+| `handy` | `src/assets/sims/goldener-schnitt/handy.webp` (aus `computer-aufbau/handy.webp`) | 265 × 565 | `goldener-schnitt`: Rechteck 16 : 9, Nachmessen, Üben | gezeichnet (Handy); Prompt dort |
+| `kamera` | `src/assets/sims/goldener-schnitt/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | `goldener-schnitt`: Foto 3 : 2, Nachmessen, Üben | gezeichnet (Kamera); Prompt dort |
+| `blatt` | `src/assets/sims/goldener-schnitt/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | `goldener-schnitt`: Nachmessen (eigene Messung) | gezeichnet (Laubblatt); Prompt dort |
+| `kirchturm` | `src/assets/sims/goldener-schnitt/kirchturm.webp` (aus `zahlensysteme/kirchturm.webp`) | 320 × 960 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Turm); Prompt dort |
+| `tanne` | `src/assets/sims/goldener-schnitt/tanne.webp` (aus `ladungen-coulomb/tanne.webp`) | 384 × 768 | `goldener-schnitt`: Üben | gezeichnet (Tanne); Prompt dort |
+| `muschel` | `src/assets/sims/goldener-schnitt/muschelschale.webp` (aus `zahlensysteme/muschelschale.webp`) | 384 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Muschelschale); Prompt dort |
+| `apfel` | `src/assets/sims/goldener-schnitt/apfel.webp` (aus `zehnerpotenzen/apfel.webp`) | 1051 × 1115 | `goldener-schnitt`: Üben | gezeichnet (Apfel); Prompt dort |
+| `buch` | `src/assets/sims/goldener-schnitt/buch.webp` (aus `sprachmodell/buch.webp`) | 512 × 384 | `goldener-schnitt`: Die Zahl φ, Nachmessen, Üben | gezeichnet (offenes Buch); Prompt dort |
+| `nautilus` | `src/assets/sims/goldener-schnitt/nautilus.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (aufgeschnittenes Gehäuse mit Kammern); noch nicht geliefert (Runde 163); Prompt: A chambered nautilus shell cut in half, showing its spiral chambers, seen exactly from the side |
+| `schnecke` | `src/assets/sims/goldener-schnitt/schneckenhaus.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Schneckenhaus); noch nicht geliefert (Runde 163); Prompt: An empty garden snail shell seen from the side showing its spiral clearly |
+| `tempel` | `src/assets/sims/goldener-schnitt/tempel-parthenon.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen (Parthenon), Üben | gezeichnet (Tempelfront mit Säulen); noch nicht geliefert (Runde 163); Prompt: The Parthenon temple ruins in Athens, front view from the west, straight on, the whole facade visible, only the building |
+| `pyramide` | `src/assets/sims/goldener-schnitt/cheops-pyramide.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Pyramide); noch nicht geliefert (Runde 163); Prompt: The Great Pyramid of Giza seen from ground level at a slight angle, only the pyramid and a strip of sand, no people |
+| `zapfen` | `src/assets/sims/goldener-schnitt/kiefernzapfen.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Zapfen mit Schuppen); noch nicht geliefert (Runde 163); Prompt: A pine cone seen from its base, showing the spiral rows of scales clearly |
+| `ananas` | `src/assets/sims/goldener-schnitt/ananas.webp` | 512 × 384 | `goldener-schnitt`: Fibonacci, Üben | gezeichnet (Ananas); noch nicht geliefert (Runde 163); Prompt: A whole ripe pineapple with its spiral pattern of scales clearly visible |
+| `gaense` | `src/assets/sims/goldener-schnitt/gaensebluemchen.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Blüte von oben); noch nicht geliefert (Runde 163); Prompt: A single daisy flower head seen exactly from above, the yellow centre with its spiral florets clearly visible |
+| `sukkulente` | `src/assets/sims/goldener-schnitt/sukkulente.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Rosette von oben); noch nicht geliefert (Runde 163); Prompt: A rosette succulent plant seen exactly from above, leaves arranged in a spiral |
+| `a4` | `src/assets/sims/goldener-schnitt/din-a4-blatt.webp` | 512 × 384 | `goldener-schnitt`: Rechteck DIN A4, Üben | gezeichnet (Blatt mit Zeilen); noch nicht geliefert (Runde 163); Prompt: A single blank white sheet of paper in portrait orientation, A4 proportions, very slightly curled corner, seen straight from above |
+| `rahmen` | `src/assets/sims/goldener-schnitt/bilderrahmen.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (Rahmen mit Landschaft); noch nicht geliefert (Runde 163); Prompt: An empty plain wooden picture frame in landscape orientation, seen straight from the front |
+| `seestern` | `src/assets/sims/goldener-schnitt/seestern.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Seestern); noch nicht geliefert (Runde 163); Prompt: A starfish with five arms seen exactly from above |
+| `apfelquer` | `src/assets/sims/goldener-schnitt/apfel-querschnitt.webp` | 512 × 384 | `goldener-schnitt`: Fünfeck, Üben | gezeichnet (Apfelscheibe mit Stern); noch nicht geliefert (Runde 163); Prompt: An apple cut crosswise, the five-pointed star of seed chambers clearly visible, seen from above |
+| `romanesco` | `src/assets/sims/goldener-schnitt/romanesco.webp` | 512 × 384 | `goldener-schnitt`: Blattstellung, Üben | gezeichnet (Romanesco); noch nicht geliefert (Runde 163); Prompt: A whole romanesco cauliflower seen from above, the spiral cones clearly visible |
+
 ## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
 
 Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.

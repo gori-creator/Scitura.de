@@ -792,6 +792,11 @@ describe('Länder-Lehrpläne', () => {
     },
   };
 
+  // Goldener Schnitt: nur ein Land nennt das Thema (Wahlbereich); sonst kein passender Lernbereich
+  for (const c of STATE_CURRICULA.filter((x) => x.subject === 'mathematik' && x.id !== 'sachsen-gymnasium-mathematik')) {
+    NOT_IN_CURRICULUM[c.id] = { ...NOT_IN_CURRICULUM[c.id], 'goldener-schnitt': 'Der goldene Schnitt wird in den erfassten Lernbereichen nicht genannt.' };
+  }
+
   it.each(STATE_CURRICULA.map((c) => [c.id, c] as const))('%s ordnet jede fertige Simulation einem Jahrgang zu (oder begründet die Ausnahme)', (id, curriculum) => {
     const used = new Set(curriculum.grades.flatMap((g) => simulationsOfGrade(g)));
     const except = NOT_IN_CURRICULUM[id] ?? {};
