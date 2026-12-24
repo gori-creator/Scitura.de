@@ -1865,6 +1865,22 @@ export const mathematik: Subject = {
         ]),
         topic('weiterfuehrend', L('Weiterführend (Hochschule)', 'Further topics (university)'), [
           {
+            id: 'funktionen-zwei-variablen',
+            status: 'ready',
+            slug: L('funktionen-zwei-veraenderliche', 'functions-of-two-variables'),
+            title: L('Funktionen mit zwei Veränderlichen', 'Functions of two variables'),
+            summary: L(
+              'Hängt ein Wert von x und y ab, ist sein Graph eine Fläche im Raum. Höhenlinien, Schnittkurven, partielle Ableitungen, Gradient, Tangentialebene und Sattelpunkte zum Drehen und Ausprobieren.',
+              'If a value depends on x and y, its graph is a surface in space. Contour lines, sections, partial derivatives, gradient, tangent plane and saddle points to rotate and explore.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-L3', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Funktion mit zwei Veränderlichen', 'Fläche im Raum', 'Höhenlinien', 'Richtungsableitung', 'Tangentialebene', 'Nebenbedingung', 'Schnittkurve', 'partielle Ableitung', 'Gradient', 'Sattelpunkt', 'Paraboloid', 'Hochpunkt', 'Tiefpunkt', 'Tangente', '3D'],
+              ['function of two variables', 'surface in space', 'contour lines', 'directional derivative', 'tangent plane', 'constraint', 'section curve', 'partial derivative', 'gradient', 'saddle point', 'paraboloid', 'maximum', 'minimum', 'tangent', '3D'],
+            ),
+          },
+          {
             id: 'taylor-polynome',
             status: 'ready',
             slug: L('taylorpolynome', 'taylor-polynomials'),

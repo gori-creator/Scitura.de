@@ -1,5 +1,39 @@
 # Bilder-Wunschliste
 
+## Runde 165 · Mathematik: Bilder für `funktionen-zwei-variablen` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r165-<lauf>`.
+
+Flächen, Höhenlinien und Schaubilder rechnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Landschaften mit diesen Formen. 8 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/funktionen-zwei-variablen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `reliefmodell.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
+| 2 | `bergpass.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
+| 3 | `reitsattel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
+| 4 | `reisterrassen.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | hoch | offen |
+| 5 | `vulkankegel.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 6 | `halfpipe.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 7 | `sandduene.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 8 | `sattelpavillon.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 9 | `holzschale.webp` | 512 × 384 | transparent | funktionen-zwei-variablen | mittel | offen |
+| 10 | `funktionen-zwei-variablen.png` (Titelbild) | 1600 × 900 | deckend | vorschau | mittel | offen |
+
+**Prompts**
+
+1. > A small physical relief model of a hilly landscape made of stacked contour layers in light wood, seen obliquely from above
+2. > A mountain pass: a low saddle between two rocky peaks with a narrow path crossing it, landscape cut out as one compact tile
+3. > A brown leather riding saddle without a horse, side view, showing its curved saddle shape
+4. > Terraced rice fields on a hillside, the terraces following the contour of the slope, seen obliquely from above, cut out as one compact tile
+5. > A single symmetrical volcanic cone with a clearly visible crater, seen slightly from above, cut out as one compact tile
+6. > An empty skateboard halfpipe ramp made of plywood with metal coping, seen obliquely from one end
+7. > A single sand dune with a sharp curved ridge, one side lit and one side in shadow, cut out as one compact tile
+8. > A small open pavilion with a saddle-shaped hyperbolic paraboloid roof made of timber on slender supports
+9. > An empty round wooden bowl with smooth curved inside, seen obliquely from above
+10. Titelbild: Prompt in `docs/VORSCHAUBILDER.md`, Eintrag „Funktionen mit zwei Veränderlichen“, Ablage `incoming/vorschau/funktionen-zwei-variablen.png`.
+
 ## Runde 163 · Mathematik: Bilder für `goldener-schnitt` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r163-<lauf>`.
