@@ -7433,3 +7433,46 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simul
 | `rechner` | `src/assets/sims/folgen-reihen/taschenrechner.webp` | 512 × 384 | Mit Zahlen nachrechnen | Taschenrechner; Prompt Runde 153 Nr. 10 |
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
+
+## Dynamische Systeme und Fraktale (`dynamische-systeme`)
+
+Steckbrief: `docs/steckbriefe/dynamische-systeme.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 160 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 160 Nr. 13, bis dahin `thumb.svg`. Diagramme, Fraktale, Küstenlinien und die Mandelbrot-Menge sind immer gerechnet und gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `petrischale` | `src/assets/sims/dynamische-systeme/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Bakterien wachsen, bis es eng wird | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `teich` | `src/assets/sims/dynamische-systeme/teich.webp` (aus `exponentielles-wachstum/teich.webp`) | 1024 × 1024 | Ein abgeschlossener Lebensraum | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fisch` | `src/assets/sims/dynamische-systeme/fisch.webp` (aus `systemdynamik/fisch.webp`) | 384 × 192 | Forelle: Beute und Räuber | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wald` | `src/assets/sims/dynamische-systeme/wald.webp` (aus `treibhauseffekt/wald.webp`) | 480 × 320 | Lebensraum mit vielen Arten | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wiese` | `src/assets/sims/dynamische-systeme/wiese.webp` (aus `suchmaschine/wiese.webp`) | 900 × 900 | Futter für die Beute ist begrenzt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `schneeflocke` | `src/assets/sims/dynamische-systeme/schneeflocke.webp` (aus `folgen-reihen/schneeflocke.webp`) | 512 × 512 | Muster in jeder Größe | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `muschel` | `src/assets/sims/dynamische-systeme/muschelschale.webp` (aus `zellulaere-automaten/muschelschale.webp`) | 384 × 384 | Streifen beim Wachsen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `baumkrone` | `src/assets/sims/dynamische-systeme/baumkrone.webp` (aus `strahlensaetze/baumkrone.webp`) | 450 × 440 | Krone aus vielen Zweigen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `blatt` | `src/assets/sims/dynamische-systeme/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | Adern verzweigen sich | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wolke` | `src/assets/sims/dynamische-systeme/wolke.webp` (aus `suchmaschine/wolke.webp`) | 1600 × 660 | Wolken haben zerklüftete Ränder | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `strand` | `src/assets/sims/dynamische-systeme/sandstrand.webp` (aus `druck/kueste.webp`) | 1600 × 900 | Ein glatter Strand aus der Ferne | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `berg` | `src/assets/sims/dynamische-systeme/berg.webp` (aus `potenzgesetze/berg.webp`) | 1280 × 852 | Zacken in vielen Größen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `galaxie` | `src/assets/sims/dynamische-systeme/galaxie-spirale.webp` (aus `hubble/galaxie-spirale.webp`) | 512 × 512 | Spiralarme einer Galaxie | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lupe` | `src/assets/sims/dynamische-systeme/lupe.webp` (aus `suchmaschine/lupe.webp`) | 384 × 384 | Genauer hinsehen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/dynamische-systeme/laptop.webp` (aus `doppelpendel/laptop.webp`) | 512 × 384 | Tausende Schritte am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wuerfel` | `src/assets/sims/dynamische-systeme/wuerfel.webp` (aus `doppelpendel/wuerfel.webp`) | 435 × 483 | Würfeln ist Zufall | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `muenze` | `src/assets/sims/dynamische-systeme/muenze-kopf.webp` (aus `doppelpendel/muenze-kopf.webp`) | 480 × 480 | Münzwurf ist Zufall | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `regenwolke` | `src/assets/sims/dynamische-systeme/regenwolke.webp` (aus `doppelpendel/regenwolke.webp`) | 256 × 256 | Wetter ist empfindlich | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `himmel` | `src/assets/sims/dynamische-systeme/wolkenhimmel.webp` (aus `doppelpendel/wolkenhimmel.webp`) | 480 × 320 | Morgen noch so wie heute? | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kompass` | `src/assets/sims/dynamische-systeme/kompass.webp` (aus `suchmaschine/kompass.webp`) | 512 × 512 | Richtung an jedem Punkt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `thermometer` | `src/assets/sims/dynamische-systeme/thermometer.webp` (aus `doppelpendel/thermometer.webp`) | 200 × 1410 | Kleine Messfehler | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `abakus` | `src/assets/sims/dynamische-systeme/abakus.webp` (aus `doppelpendel/abakus.webp`) | 512 × 384 | Schritt für Schritt rechnen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `notizblock` | `src/assets/sims/dynamische-systeme/notizblock.webp` (aus `folgen-reihen/notizblock.webp`) | 512 × 384 | Werte aufschreiben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/dynamische-systeme/sonnenblume.webp` (aus `folgen-reihen/sonnenblume.webp`) | 384 × 768 | Regel im Kleinen wiederholt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `schneeschuhhase` | `src/assets/sims/dynamische-systeme/schneeschuhhase.webp` | 512 × 384 | Schneeschuhhase (Beute) | Hase mit langen Ohren; Prompt Runde 160 Nr. 1 |
+| `luchs` | `src/assets/sims/dynamische-systeme/luchs.webp` | 512 × 384 | Luchs (Räuber) | Raubkatze mit Ohrpinseln; Prompt Runde 160 Nr. 2 |
+| `fuchs` | `src/assets/sims/dynamische-systeme/fuchs.webp` | 512 × 384 | Fuchs (Räuber) | Tier mit buschigem Schwanz; Prompt Runde 160 Nr. 3 |
+| `farn` | `src/assets/sims/dynamische-systeme/farn.webp` | 512 × 384 | Fiedern wie kleine Wedel | Wedel mit kleinen Fiedern; Prompt Runde 160 Nr. 4 |
+| `felsenkueste` | `src/assets/sims/dynamische-systeme/felsenkueste.webp` | 512 × 384 | Buchten in Buchten | gezackte Uferlinie; Prompt Runde 160 Nr. 5 |
+| `flussdelta` | `src/assets/sims/dynamische-systeme/flussdelta.webp` | 512 × 384 | Verzweigte Flussarme | verzweigter Fluss; Prompt Runde 160 Nr. 6 |
+| `blitz` | `src/assets/sims/dynamische-systeme/blitz.webp` | 512 × 384 | Verzweigter Blitz | verzweigte Linie; Prompt Runde 160 Nr. 7 |
+| `winterbaum` | `src/assets/sims/dynamische-systeme/winterbaum.webp` | 512 × 384 | Äste teilen sich immer wieder | Baum aus gegabelten Ästen; Prompt Runde 160 Nr. 8 |
+| `koralle` | `src/assets/sims/dynamische-systeme/koralle.webp` | 512 × 384 | Verzweigte Koralle | zwei verzweigte Stöcke; Prompt Runde 160 Nr. 9 |
+| `marienkaefer` | `src/assets/sims/dynamische-systeme/marienkaefer.webp` | 512 × 384 | Räuber und Beute im Kleinen | Käfer und Blattläuse; Prompt Runde 160 Nr. 10 |
+| `hecht` | `src/assets/sims/dynamische-systeme/hecht.webp` | 512 × 384 | Raubfisch Hecht | schlanker Fisch; Prompt Runde 160 Nr. 11 |
+| `feldstation` | `src/assets/sims/dynamische-systeme/feldstation.webp` | 512 × 384 | Messen für die Wettervorhersage | Kasten mit Lamellen und Windmesser; Prompt Runde 160 Nr. 12 |
