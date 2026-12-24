@@ -67,7 +67,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `goldener-schnitt` | Der goldene Schnitt | Mathe | 9–10 | offen |  |
 | `lineare-optimierung` | Lineare Optimierung | Mathe | 8–10 | offen |  |
 | `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | offen |  |
-| `funktionen-zwei-variablen` | Funktionen mit zwei Veränderlichen | Mathe | 12–13 | offen |  |
+| `funktionen-zwei-variablen` | Funktionen mit zwei Veränderlichen | Mathe | 12–13 | läuft (Sitzung A) | `ausbau/funktionen-zwei-variablen` |
 | `strategiespiele` | Strategiespiele (Nim) | Mathe | 5–7 | offen |  |
 | `optische-taeuschungen` | Optische Täuschungen | Mathe | 5–7 | offen |  |
 
