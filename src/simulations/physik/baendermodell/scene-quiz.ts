@@ -183,10 +183,10 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     // Nach der Auflösung am Handy nur noch die eigene und die richtige Antwort
     task.options.forEach((o, i) => {
       if (done && v.compact && i !== task.answer && s.answer.trim() !== String(i + 1)) return;
-      const lines = wrap(v, o[v.lang], w - 56, 12.5);
-      const h = Math.max(v.compact ? 36 : 38, lines.length * 16 + 10);
+      const lines = wrap(v, o[v.lang], w - 56, v.compact ? 12.5 : 14);
+      const h = Math.max(v.compact ? 38 : 48, lines.length * 16 + 10);
       drawOption(v, { x, y, w, h }, lines, o[v.lang], i, s, accent);
-      y += h + 5;
+      y += h + (v.compact ? 5 : 8);
     });
   } else {
     y += paragraph(v, v.tr(task.unit ? 'qHowUnit' : 'qHowNum', { u: task.unit }), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
@@ -211,19 +211,27 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       y += fh + 14;
     }
   }
-  if (!wide && !s.verdict) line(v, score, x, Math.min(bottom - 2, y + 14), full, { size: 12, color: v.th.muted });
+  if (!wide && !s.verdict) {
+    const sy = Math.min(bottom - 2, y + 14);
+    line(v, score, x, sy, full, { size: 12, color: v.th.muted });
+    y = Math.max(y, sy + 4);
+  }
   // Große Fotos zum Thema; bleibt viel Platz, wachsen sie bzw. stehen in zwei Reihen
   const end = c.y + c.h - 4;
   const list = [...new Set<ImageKey>([...task.photos, 'wafer', 'chip', 'kupfer'])];
   const free = end - y - 8;
   if (v.compact) {
     if (free > 250) {
-      photos(v, x, end - 232, full, end - 120, list);
-      photos(v, x, end - 112, full, end, list.slice(2));
+      // Zwei Reihen teilen sich den freien Platz
+      const h = Math.min(162, (free - 8) / 2);
+      const top = y + 6 + Math.max(0, (free - 2 * h - 8) / 2);
+      photos(v, x, top, full, top + h, list);
+      photos(v, x, top + h + 8, full, top + 2 * h + 8, list.slice(2));
     } else photos(v, x, Math.max(end - band, y + 4), full, end, list);
   } else {
-    const h = Math.min(230, Math.max(band, free));
-    photos(v, x, Math.max(y + 4, end - h), full, end, list.slice(0, free > 200 ? 3 : 4), 300);
+    const h = Math.min(260, Math.max(band, free));
+    const top = Math.max(y + 4, end - h - Math.max(0, free - h) / 2);
+    photos(v, x, top, full, top + h, list.slice(0, free > 200 ? 3 : 4), 300);
   }
 }
 
@@ -235,7 +243,7 @@ function drawOption(v: View, rr: Rect, lines: string[], label: string, i: number
   box(v, rr, col ? { fill: withAlpha(col, v.th.dark ? 0.22 : 0.12), stroke: col, width: 2, dash: wrong ? [5, 3] : [] } : {});
   const mid = rr.y + rr.h / 2;
   text(v, String(i + 1), rr.x + 15, mid, { size: 14, weight: 700, align: 'center', base: 'middle', color: accent });
-  lines.forEach((ln, k) => text(v, ln, rr.x + 30, mid + (k - (lines.length - 1) / 2) * 16, { size: 12.5, base: 'middle' }));
+  lines.forEach((ln, k) => text(v, ln, rr.x + 30, mid + (k - (lines.length - 1) / 2) * 16, { size: v.compact ? 12.5 : 14, base: 'middle' }));
   if (correct || wrong) text(v, correct ? '✓' : '✗', rr.x + rr.w - 12, mid, { size: 16, weight: 700, color: col!, align: 'center', base: 'middle' });
   v.hit(`opt-${i + 1}`, rr, `${i + 1}: ${label}`);
 }

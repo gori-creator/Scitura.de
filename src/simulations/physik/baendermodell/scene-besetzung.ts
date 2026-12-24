@@ -140,7 +140,9 @@ function curveSemi(v: View, r: Rect, s: BesetzungState): void {
   roundRect(g, ax.x(-gap / 2), ax.area.y, ax.x(gap / 2) - ax.x(-gap / 2), ax.area.h, 2);
   g.fill();
   g.restore();
-  text(v, v.tr('noStates'), ax.x(0), ax.area.y + 14, { size: 12, color: v.th.muted, align: 'center' });
+  // Auf schmalen Bildern zwei Zeilen, damit nichts aus dem Diagramm ragt
+  const words = ax.area.w < 260 ? v.tr('noStates').split(' ') : [v.tr('noStates')];
+  words.forEach((s, k) => text(v, s, ax.x(0) - 5, ax.area.y + ax.area.h - 10 - (words.length - 1 - k) * 14, { size: 12, color: v.th.muted, align: 'right' }));
   plotLine(v, ax, -lim, lim, (x) => fermi(x, s.T), mainColor(v), 2.8, [], 300);
   segment(v, ax.x(0), ax.area.y + 20, ax.x(0), ax.area.y + ax.area.h, hotColor(v), 1.4, [6, 4]);
 }
