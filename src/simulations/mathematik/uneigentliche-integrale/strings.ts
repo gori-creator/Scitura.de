@@ -1,0 +1,33 @@
+/** Beschriftungen der Zeichenfläche (für Screenreader) und Modellhinweise je Ansicht. */
+export const STRINGS = {
+  de: {
+    canvasGrenze: 'Fläche unter einer Funktion bis zur Grenze b, darunter der Integralwert über b und eine Wertetabelle',
+    canvasPotenz: 'Säulen der Beiträge je Zehnerabschnitt von x⁻ᵖ und der Grenzwert in Abhängigkeit von p',
+    canvasPol: 'Fläche an einer Polstelle mit der Grenze ε, am Rand oder im Inneren des Intervalls',
+    canvasBeide: 'Linke und rechte Hälfte eines Integrals über die ganze x-Achse mit Tabelle',
+    canvasHorn: 'Gabriels Horn mit Volumen und Mantelfläche über der Länge',
+    canvasAnwendung: 'Anwendung mit Fläche unter dem Integranden und dem Teilintegral bis zur Grenze',
+    canvasUeben: 'Übungsaufgabe zu uneigentlichen Integralen',
+    iGrenze: 'Die Werte I(b) stammen aus der Stammfunktion und sind gerundet. Sie zeigen ein Verhalten, beweisen aber keinen Grenzwert.',
+    iPotenz: 'Jede Säule ist das exakte Integral über einen Zehnerabschnitt. Für p > 1 bilden sie eine geometrische Folge mit dem Faktor 10¹⁻ᵖ.',
+    iPol: 'Am Pol zählt das Integral von ε bis 1. Bei einem Pol im Inneren werden beide Stücke unabhängig voneinander untersucht.',
+    iBeide: 'Das Integral über die ganze Achse existiert nur, wenn linke und rechte Hälfte jede für sich einen Grenzwert haben.',
+    iHorn: 'Mathematischer Körper mit y = 1/x, Längeneinheit 1 dm. Ein echtes Horn endet bei Atomgröße.',
+    iAnwendung: 'Modelle: Impulse ohne Gedächtnis mit τ = 2 s; eine ruhende Kugel ohne Luft; ein Wirkstoff, der sofort verteilt ist und exponentiell abgebaut wird. Keine Dosierungsangabe.',
+  },
+  en: {
+    canvasGrenze: 'Area under a function up to the limit b, below it the integral value against b and a table',
+    canvasPotenz: 'Columns of the contributions per decade of x⁻ᵖ and the limit as a function of p',
+    canvasPol: 'Area at a pole with the limit ε, at the edge or inside the interval',
+    canvasBeide: 'Left and right half of an integral over the whole x-axis with a table',
+    canvasHorn: 'Gabriel’s horn with volume and lateral surface against its length',
+    canvasAnwendung: 'Application with the area under the integrand and the partial integral up to the limit',
+    canvasUeben: 'Practice task on improper integrals',
+    iGrenze: 'The values I(b) come from the antiderivative and are rounded. They show a behaviour but do not prove a limit.',
+    iPotenz: 'Each column is the exact integral over one decade. For p > 1 they form a geometric sequence with factor 10¹⁻ᵖ.',
+    iPol: 'At a pole the integral from ε to 1 counts. With a pole inside, both parts are examined independently.',
+    iBeide: 'The integral over the whole axis exists only if the left and right halves each have a limit on their own.',
+    iHorn: 'A mathematical solid with y = 1/x, length unit 1 dm. A real horn ends at atomic size.',
+    iAnwendung: 'Models: pulses without memory with τ = 2 s; a resting sphere without air; a drug distributed at once and eliminated exponentially. Not a dosing guideline.',
+  },
+};
