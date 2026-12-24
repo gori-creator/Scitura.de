@@ -65,33 +65,6 @@ export const DRAWINGS = {
     p.path([[52, 66], [54, 102], [108, 102], [110, 66]], p.fill(0, 0.4), true);
     for (let y = 40; y < 100; y += 12) p.line([56, y], [68, y]);
   },
-  notizblock: (p: Pen) => {
-    p.box(42, 20, 76, 88, 4, p.grey);
-    for (let x = 52; x <= 108; x += 14) p.disc(x, 20, 3);
-    for (let y = 40; y <= 94; y += 13) p.line([52, y], [108, y]);
-  },
-  laptop: (p: Pen) => {
-    p.box(36, 26, 88, 60, 4, p.fill(0, 0.2));
-    p.path([[22, 100], [36, 86], [124, 86], [138, 100]], p.grey, true);
-    p.line(...curve(46, 114, (u) => 70 - 26 * (1 - u * u)));
-  },
-  thermometer: (p: Pen) => {
-    p.box(72, 14, 16, 78, 8, p.grey);
-    p.disc(80, 96, 15, p.fill(1, 0.7));
-    p.box(76, 50, 8, 40, 3, p.fill(1, 0.7));
-    for (let y = 24; y < 80; y += 11) p.line([92, y], [102, y]);
-  },
-  lineal: (p: Pen) => {
-    p.box(10, 48, 140, 28, 3, p.fill(3, 0.35));
-    for (let x = 18; x <= 142; x += 8) p.line([x, 48], [x, x % 40 === 18 ? 64 : 57]);
-  },
-  ballon: (p: Pen) => {
-    p.oval(80, 46, 34, 38, p.fill(1, 0.45));
-    p.oval(80, 46, 14, 38, p.fill(3, 0.5));
-    p.line([56, 74], [72, 96]);
-    p.line([104, 74], [88, 96]);
-    p.box(72, 96, 16, 13, 2, p.fill(3, 0.8));
-  },
   relief: (p: Pen) => rings(p, 76, 84),
   pass: (p: Pen) => {
     // zwei Gipfel, dazwischen der Sattel mit Passweg

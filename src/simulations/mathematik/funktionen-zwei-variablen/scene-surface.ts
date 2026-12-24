@@ -35,7 +35,7 @@ export function surfaceResult(b: Base, s: SurfState): string {
 
 export function drawFlaeche(v: View, stage: Stage, r: Rect, s: SurfState, b: Base): void {
   const F = fnOf(s.fn);
-  const a = frame(v, r, F.name[v.lang], v.compact ? '' : '−2 ≤ x, y ≤ 2', surfaceMessage(b, s), F.id === 'sattel' ? ['pass', 'reitsattel'] : F.id === 'paraboloid' || F.id === 'quart' ? ['schuessel', 'schale'] : F.id === 'ebene' ? ['zelt', 'lineal'] : ['huegel', 'pavillon']);
+  const a = frame(v, r, F.name[v.lang], v.compact ? '' : '−2 ≤ x, y ≤ 2', surfaceMessage(b, s), F.id === 'sattel' ? ['pass', 'reitsattel'] : F.id === 'paraboloid' || F.id === 'quart' ? ['schuessel', 'schale'] : F.id === 'ebene' ? ['zelt'] : ['huegel', 'pavillon']);
   const rest = headline(v, a.main, [`$${term(v.lang, F.term)}$`], 16);
   const note = scaleNote(v, F.zs);
   const body: Rect = { ...rest, h: rest.h - 20 };

@@ -30,7 +30,7 @@ export const cutResult = (b: Base, s: CutState): string => `fₓ = ${nf(b, fnOf(
 
 export function drawSchnitt(v: View, stage: Stage, r: Rect, s: CutState, b: Base): void {
   const F = fnOf(s.fn);
-  const a = frame(v, r, b.say('Schnittkurven und partielle Ableitungen', 'Sections and partial derivatives'), '', cutMessage(b, s), ['messbecher', 'thermometer'], true);
+  const a = frame(v, r, b.say('Schnittkurven und partielle Ableitungen', 'Sections and partial derivatives'), '', cutMessage(b, s), ['halfpipe', 'duene'], true);
   const lines = [`$${term(v.lang, F.term)}$`, `$f_{x} = ${term(v.lang, F.fxTerm)}$     $f_{y} = ${term(v.lang, F.fyTerm)}$`];
   const rest = headline(v, a.main, b.veiled ? [lines[0]!] : lines, 15);
   const [space, graphs] = v.compact ? rows(rest, 0.52) : cols(rest, 0.55);
@@ -210,7 +210,7 @@ export function planeResult(b: Base, s: PlaneState): string {
 
 export function drawTangential(v: View, stage: Stage, r: Rect, s: PlaneState, b: Base): void {
   const F = fnOf(s.fn);
-  const a = frame(v, r, b.say('Tangentialebene und lineare Näherung', 'Tangent plane and linear approximation'), '', planeMessage(b, s), ['lineal', 'ballon']);
+  const a = frame(v, r, b.say('Tangentialebene und lineare Näherung', 'Tangent plane and linear approximation'), '', planeMessage(b, s), ['huegel', 'schale'], true);
   const rest = headline(v, a.main, [`$${term(v.lang, F.term)}$`], 15);
   const [space, side] = v.compact ? rows(rest, 0.6) : cols(rest, 0.56);
   const view3 = stage.view3(space);

@@ -40,7 +40,14 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     if (s.gradient) arrowPx(v, P, tip(s.gradient, b * 0.45), v.th.series[1]!, 3.5);
     if (s.target) dot(v, map.px(s.target), v.th.series[4]!, 4.5);
     dot(v, P, v.th.text, 5.5);
-    if (s.point[0] !== 0 || s.point[1] !== 0) text(v, 'P', P[0] - 12, P[1] - 10, { size: 14, weight: 800, align: 'center', base: 'middle' });
+    if (s.point[0] !== 0 || s.point[1] !== 0) {
+      // Beschriftung mit Untergrund, damit sie auf keiner Linie liegt; am linken Rand rechts vom Punkt
+      const lx = P[0] - map.plot.x < 30 ? P[0] + 14 : P[0] - 13;
+      const ly = P[1] - map.plot.y < 24 ? P[1] + 14 : P[1] - 12;
+      v.g.fillStyle = v.th.bg;
+      v.g.fillRect(lx - 8, ly - 9, 16, 18);
+      text(v, 'P', lx, ly, { size: 14, weight: 800, align: 'center', base: 'middle' });
+    }
     return;
   }
   if (s.type === 'cut') {

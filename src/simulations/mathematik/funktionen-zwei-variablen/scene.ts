@@ -27,7 +27,7 @@ export const term = (lang: Lang, s: string): string => s.replace(/\{(\d+),(\d+)\
 export const point = (b: Base, coords: readonly number[], d = 2): string => `(${coords.map((c) => nf(b, c, d)).join(' | ')})`;
 
 /** Überschrift, Meldung unten und die beiden Fotokacheln; liefert die Arbeitsfläche. */
-export function frame(v: View, r: Rect, title: string, right: string, message: Message, tiles: readonly [ImageKey, ImageKey] | null, dense = false): Areas {
+export function frame(v: View, r: Rect, title: string, right: string, message: Message, tiles: readonly ImageKey[] | null, dense = false): Areas {
   titleRow(v, title, r.w, right);
   const bottom = footer(v, r, message);
   const a = areas(v, r, bottom);

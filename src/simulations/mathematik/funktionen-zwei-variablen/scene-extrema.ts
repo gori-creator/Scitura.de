@@ -68,16 +68,17 @@ export function drawExtrema(v: View, stage: Stage, r: Rect, s: ExtState, b: Base
   const n = F.critical.length;
   const th = tableHeight(Math.max(1, n));
   const bottomH = Math.max(th, v.compact ? 0 : 150);
-  const [upper, lower] = v.compact ? rows(rest, 0.4) : rows(rest, Math.min(0.56, Math.max(0.45, 1 - (bottomH + 8) / rest.h)));
+  // Bei Aufgabenlinks weder Stellen noch Schnitte zeigen: nur Formel, Karte und Fläche
+  const [upper, lower] = b.veiled ? [rest, null] : v.compact ? rows(rest, 0.4) : rows(rest, Math.min(0.56, Math.max(0.45, 1 - (bottomH + 8) / rest.h)));
   const [mapBox, spaceBox] = v.compact ? [upper, null] : cols(upper, 0.5);
   const ext = s.rd ? globalExtrema(F) : null;
   const map = drawMap(v, mapBox, { f: F.f, step: F.step, avoid: [...F.critical.map((k) => k.p), ...(ext ? [ext.max.p, ext.min.p] : [])] });
   const colorOf = (k: Kind | 'offen') => (k === 'max' ? v.th.series[1]! : k === 'min' ? v.th.series[0]! : k === 'sattel' ? v.th.series[4]! : v.th.muted);
-  F.critical.forEach((k, i) => {
+  (b.veiled ? [] : F.critical).forEach((k, i) => {
     const h = hesse(F, k.p[0], k.p[1]);
     const at = map.px(k.p);
     // Nummer steht im Punkt, damit sie auf keiner Linie liegt
-    dot(v, at, b.veiled ? v.th.text : colorOf(h.verdict), c === k ? 11 : 9);
+    dot(v, at, colorOf(h.verdict), c === k ? 11 : 9);
     text(v, String(i + 1), at[0], at[1] + 0.5, { size: 12, weight: 800, align: 'center', base: 'middle', color: v.th.bg });
     v.hit(`crit${i + 1}`, { x: at[0] - 16, y: at[1] - 16, w: 32, h: 32 }, b.say(`Punkt ${i + 1}`, `point ${i + 1}`));
   });
@@ -98,10 +99,11 @@ export function drawExtrema(v: View, stage: Stage, r: Rect, s: ExtState, b: Base
     begin3d(view3, sc);
     drawSurface(view3, v, sc, { n: 20 });
     axes3d(view3, v, sc);
-    if (c) drawPoint(view3, v, sc, c.p[0], c.p[1]);
+    if (c && !b.veiled) drawPoint(view3, v, sc, c.p[0], c.p[1]);
     view3.end();
   }
 
+  if (!lower) return;
   const [graphBox, tableBox] = v.compact ? rows(lower, Math.max(0.45, 1 - (th + 8) / lower.h)) : cols(lower, 0.45);
   const at: Pt = c ? c.p : [0, 0];
   const colors = [v.th.series[3]!, v.th.series[4]!, v.th.series[1]!, v.th.series[0]!];
@@ -118,7 +120,7 @@ export function drawExtrema(v: View, stage: Stage, r: Rect, s: ExtState, b: Base
   });
   const data = F.critical.map((k, i) => {
     const h = hesse(F, k.p[0], k.p[1]);
-    return [`${i + 1}: (${nf(b, k.p[0])} | ${nf(b, k.p[1])})`, hv(b, h.fxx), hv(b, h.D), b.veiled ? '?' : KIND_NAMES[h.verdict][v.lang]];
+    return [`${i + 1}: (${nf(b, k.p[0])} | ${nf(b, k.p[1])})`, hv(b, h.fxx), hv(b, h.D), KIND_NAMES[h.verdict][v.lang]];
   });
   const tr: Rect = { x: tableBox.x, y: tableBox.y, w: tableBox.w, h: tableBox.h };
   if (data.length) drawTable(v, tr, { head: [b.say('Punkt', 'point'), '$f_{xx}$', 'D', b.say('Kriterium', 'test')], rows: data, widths: [1.5, 0.7, 0.7, 1.2], active: Math.min(n, Math.round(s.ek)) - 1 });
@@ -181,7 +183,7 @@ export const along = (C: Constraint, c: number) => (t: number): number => {
 export function drawNeben(v: View, stage: Stage, r: Rect, s: ConsState, b: Base): void {
   const val = consValues(s);
   const { C, p } = val;
-  const a = frame(v, r, C.name[v.lang], '', consMessage(b, s), C.id === 'produkt' ? ['zelt', 'lineal'] : C.id === 'abstand' ? ['satellit', 'lineal'] : ['wanderschuhe', 'halfpipe'], true);
+  const a = frame(v, r, C.name[v.lang], '', consMessage(b, s), C.id === 'produkt' ? ['wanderschuhe', 'berg'] : C.id === 'abstand' ? ['wanderschuhe', 'satellit'] : ['wanderschuhe', 'vulkan'], true);
   const condText = C.cond(nf(b, s.nc));
   const rest = headline(v, a.main, [`$${C.term}$,   ${b.say('nur Punkte mit', 'only points with')} $${condText}$`], 15);
   const [mapSide, other] = v.compact ? rows(rest, 0.56) : cols(rest, 0.54);

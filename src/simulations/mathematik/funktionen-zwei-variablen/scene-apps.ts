@@ -99,7 +99,7 @@ export function drawApps(v: View, r: Rect, s: AppState, b: Base): void {
 
 function drawCardMap(v: View, r: Rect, s: AppState, b: Base): void {
   const a = frame(v, r, b.say('Wanderkarte: die Höhe ist eine Funktion', 'Hiking map: height is a function'), '', appMessage(b, s), ['wanderschuhe', 'berg'], true);
-  const [mapBox, prof] = v.compact ? rows(a.main, 0.62) : cols(a.main, 0.56);
+  const [mapBox, prof] = v.compact ? rows(a.main, 0.52) : cols(a.main, 0.56);
   const box: Box2 = { x0: -2, x1: 2, y0: -2, y1: 2 };
   const map = drawMap(v, mapBox, { f: hillHeight, step: 50, digits: 0, avoid: PATH, names: ['x', 'y'], box });
   const g = v.g;
@@ -192,7 +192,7 @@ function drawCylinder(v: View, r: Rect, s: AppState, b: Base): void {
 }
 
 function drawRect(v: View, r: Rect, s: AppState, b: Base): void {
-  const a = frame(v, r, b.say('Rechteck mit festem Umfang', 'Rectangle with fixed perimeter'), '', appMessage(b, s), ['lineal', 'notizblock'], true);
+  const a = frame(v, r, b.say('Rechteck mit festem Umfang', 'Rectangle with fixed perimeter'), '', appMessage(b, s), null, true);
   const x = side(s);
   const y = s.ru / 2 - x;
   const rest = headline(v, a.main, [`$A(a, b) = a·b$,   ${b.say('Umfang', 'perimeter')} $U = 2a + 2b = ${nf(b, s.ru)}$`], 15);
@@ -221,7 +221,7 @@ function drawRect(v: View, r: Rect, s: AppState, b: Base): void {
     { label: b.say('Linien gleicher Fläche', 'lines of equal area'), color: v.th.series[0]! },
     { label: b.say('Fläche in P', 'area at P'), color: v.th.text },
   ]);
-  const map = drawMap(v, { x: mapBox.x, y: mapBox.y + lh, w: mapBox.w, h: mapBox.h - lh }, { f: (p, q) => p * q, box, step: Math.max(2, Math.round((M * M) / 20)), mark: x * y, digits: 1, avoid: [[x, y]], names: ['a', 'b'] });
+  const map = drawMap(v, { x: mapBox.x, y: mapBox.y + lh, w: mapBox.w, h: mapBox.h - lh }, { f: (p, q) => p * q, box, step: Math.max(2, Math.round((M * M) / 20)), mark: x * y, digits: 1, avoid: [[x, y], ...Array.from({ length: 21 }, (_, i): [number, number] => [(M * i) / 20, M - (M * i) / 20])], names: ['a', 'b'] });
   const g2 = v.g;
   g2.save();
   g2.strokeStyle = v.th.series[3]!;
@@ -239,7 +239,7 @@ function drawRect(v: View, r: Rect, s: AppState, b: Base): void {
 }
 
 function drawFit(v: View, r: Rect, s: AppState, b: Base): void {
-  const a = frame(v, r, b.say('Ausgleichsgerade: ein Minimum suchen', 'Line of best fit: finding a minimum'), '', appMessage(b, s), ['notizblock', 'laptop'], true);
+  const a = frame(v, r, b.say('Ausgleichsgerade: ein Minimum suchen', 'Line of best fit: finding a minimum'), '', appMessage(b, s), null, true);
   const rest = headline(v, a.main, ['$S(m, b) = (y_{1} − m·x_{1} − b)^{2} + … + (y_{5} − m·x_{5} − b)^{2}$'], 14);
   const [plot, mapSide] = v.compact ? rows(rest, 0.48) : cols(rest, 0.5);
   const box: Box2 = { x0: 0, x1: 6, y0: 0, y1: 6 };

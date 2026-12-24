@@ -100,6 +100,11 @@ function drawBottom(v: View, task: Task, sketch: Sketch, r: Rect, wide: boolean)
     if (r.h >= 90) drawSketch(v, { ...r, h: Math.min(360, r.h) }, sketch);
     return;
   }
+  // Mit Antwortknöpfen ist am Handy wenig Platz: dann nur die Skizze, dafür lesbar
+  if (task.options && r.h < 330) {
+    if (r.h >= 90) drawSketch(v, r, sketch);
+    return;
+  }
   let sketchH = Math.min(300, r.h - Math.max(96, Math.min(220, r.h * 0.4)) - 8);
   if (sketchH < 100) sketchH = 0;
   const h = Math.max(92, Math.min(300, r.h - (sketchH ? sketchH + 8 : 0)));

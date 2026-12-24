@@ -87,7 +87,7 @@ const valueTask: Maker = (rand, r) => {
   const x = nz(rand, -3, 3);
   const y = nz(rand, -3, 3);
   const f: Fn2 = r % 2 === 0 ? (u, v) => a * u * u * v + b * v + c : (u, v) => a * u * u + b * u * v + c * v;
-  const body = (n: N) => (r % 2 === 0 ? terms(n, [[a, 'x^{2}y'], [b, 'y'], [c, '']]) : terms(n, [[a, 'x^{2}'], [b, 'xy'], [c, 'y']]));
+  const body = (n: N) => (r % 2 === 0 ? terms(n, [[a, 'x^{2}y'], [b, 'y'], [c, '']]) : terms(n, [[a, 'x^{2}'], [b, 'x·y'], [c, 'y']]));
   const answer = f(x, y);
   return {
     question: t((n) => [`Berechne den Funktionswert f(${n(x)} | ${n(y)}).`, `Compute the function value f(${n(x)} | ${n(y)}).`]),
@@ -98,7 +98,7 @@ const valueTask: Maker = (rand, r) => {
       `Substitute x = ${n(x)} and y = ${n(y)}: ${r % 2 === 0 ? `${par(n, a)}·${par(n, x)}²·${par(n, y)} + ${par(n, b)}·${par(n, y)} + ${par(n, c)}` : `${par(n, a)}·${par(n, x)}² + ${par(n, b)}·${par(n, x)}·${par(n, y)} + ${par(n, c)}·${par(n, y)}`} = ${n(answer)}.`,
     ]),
     sketch: mapSketch(f, x, y, { box: range(x, y) }),
-    tiles: ['notizblock', 'ballon'],
+    tiles: ['berg', 'relief'],
     probe: () => [a * x * x * (r % 2 === 0 ? y : 1), b * (r % 2 === 0 ? y : x * y), c * (r % 2 === 0 ? 1 : y)].reduce((s, q) => s + q, 0),
   };
 };
@@ -120,7 +120,7 @@ const partialTask = (dir: 'x' | 'y'): Maker => (rand) => {
     figure: [def((n) => terms(n, [[a, 'x^{2}y'], [b, 'y^{2}'], [c, 'x']]))],
     answer,
     solution: t((n) => {
-      const d = dir === 'x' ? terms(n, [[2 * a, 'xy'], [c, '']]) : terms(n, [[a, 'x^{2}'], [2 * b, 'y']]);
+      const d = dir === 'x' ? terms(n, [[2 * a, 'x·y'], [c, '']]) : terms(n, [[a, 'x^{2}'], [2 * b, 'y']]);
       return [
         `${dir === 'x' ? 'y wie eine Zahl behandeln' : 'x wie eine Zahl behandeln'}: $f_{${dir}} = ${d}$. Einsetzen ergibt ${n(answer)}.`,
         `Treat ${dir === 'x' ? 'y' : 'x'} as a number: $f_{${dir}} = ${d}$. Substituting gives ${n(answer)}.`,
@@ -128,7 +128,7 @@ const partialTask = (dir: 'x' | 'y'): Maker => (rand) => {
     }),
     sketch: mapSketch(f, x, y, { box: range(x, y), cut: dir }),
     after: { type: 'cut', f, point: [x, y], dir },
-    tiles: dir === 'x' ? ['lineal', 'messbecher'] : ['thermometer', 'notizblock'],
+    tiles: ['wanderschuhe', 'berg'],
     probe: () => Math.round(numericPartial(f, dir, x, y) * 1000) / 1000,
   };
 };
@@ -138,11 +138,11 @@ const termTask: Maker = (rand) => {
   const b = pick(rand, [1, 2, -1, -2]);
   const c = pick(rand, [3, 5, -4, 7]);
   const f: Fn2 = (u, v) => a * u * u * v + b * v * v * v + c * u;
-  const fx = (n: N) => terms(n, [[2 * a, 'xy'], [c, '']]);
+  const fx = (n: N) => terms(n, [[2 * a, 'x·y'], [c, '']]);
   const list = [
     fx,
     (n: N) => terms(n, [[2 * a, 'x'], [c, '']]),
-    (n: N) => terms(n, [[2 * a, 'xy'], [3 * b, 'y^{2}'], [c, '']]),
+    (n: N) => terms(n, [[2 * a, 'x·y'], [3 * b, 'y^{2}'], [c, '']]),
     (n: N) => terms(n, [[a, 'x^{2}'], [3 * b, 'y^{2}']]),
   ];
   const order = shuffle(rand, [0, 1, 2, 3]);
@@ -157,7 +157,7 @@ const termTask: Maker = (rand) => {
       `y is a fixed number here: the term with $y^{3}$ drops out and y stays as a factor. $f_{x} = ${fx(n)}$.`,
     ]),
     sketch: mapSketch(f, 1, 1, { cut: 'x' }),
-    tiles: ['notizblock', 'laptop'],
+    tiles: ['relief', 'berg'],
     probe: () => {
       const [u, v] = probeAt;
       const d = numericPartial(f, 'x', u, v);
@@ -203,7 +203,7 @@ const levelTask: Maker = (rand, r) => {
   const cases: { f: Fn2; body: string; shape: number; why: Txt }[] = [
     { f: (x, y) => k * x * x + k * y * y, body: `${k}x^{2} + ${k}y^{2}`, shape: 0, why: L(`Teilt man durch ${k}, bleibt $x^{2} + y^{2}$ = fest: ein Kreis.`, `Dividing by ${k} leaves $x^{2} + y^{2}$ = constant: a circle.`) },
     { f: (x, y) => k * x + 2 * y, body: `${k}x + 2y`, shape: 1, why: L('Die Gleichung mit festem Wert ist eine Geradengleichung. Für jeden Wert entsteht eine Gerade mit derselben Steigung.', 'The equation with a fixed value is the equation of a line. Every value gives a line with the same slope.') },
-    { f: (x, y) => k * x * y, body: `${k}xy`, shape: 2, why: L('Aus x·y = fest folgt y = fest : x. Das sind Hyperbeln.', 'x·y = constant gives y = constant : x. These are hyperbolas.') },
+    { f: (x, y) => k * x * y, body: `${k}x·y`, shape: 2, why: L('Aus x·y = fest folgt y = fest : x. Das sind Hyperbeln.', 'x·y = constant gives y = constant : x. These are hyperbolas.') },
     { f: (x, y) => x * x + k * y * y, body: `x^{2} + ${k}y^{2}`, shape: 3, why: L('Die beiden Quadrate haben verschiedene Faktoren: Die Kreise werden in einer Richtung gestaucht.', 'The two squares have different factors: the circles are squeezed in one direction.') },
   ];
   const c = cases[Math.floor(r / 2) % cases.length]!;
@@ -342,7 +342,7 @@ const linearTask: Maker = (rand, r) => {
       `f(${n(x)} | ${n(y)}) = ${n(z)}, $f_{x}$ = ${n(gx)}, $f_{y}$ = ${n(gy)}. L = ${n(z)} + ${par(n, gx)}·${par(n, dx)} + ${par(n, gy)}·${par(n, dy)} = ${n(answer, 2)}. The exact value is ${n(f(x1, y1), 4)}.`,
     ]),
     sketch: mapSketch(f, x, y, { box: range(x, y), target: [x1, y1] }),
-    tiles: ['lineal', 'ballon'],
+    tiles: ['huegel', 'relief'],
     probe: () => Math.round((f(x, y) + numericPartial(f, 'x', x, y) * (x1 - x) + numericPartial(f, 'y', x, y) * (y1 - y)) * 100) / 100,
   };
 };
@@ -403,7 +403,7 @@ const stationaryTask: Maker = (rand, r) => {
       `Die Funktion hat genau einen Punkt mit $f_{x}$ = 0 und $f_{y}$ = 0, und dort liegt ein Tiefpunkt. Wie groß ist seine ${coord === 0 ? 'x' : 'y'}-Koordinate?`,
       `The function has exactly one point with $f_{x}$ = 0 and $f_{y}$ = 0, and it is a minimum. What is its ${coord === 0 ? 'x' : 'y'}-coordinate?`,
     ]),
-    figure: [def((n) => `x^{2} + xy + y^{2} ${d < 0 ? '−' : '+'} ${n(Math.abs(d))}x ${e < 0 ? '−' : '+'} ${n(Math.abs(e))}y`.replace(/ [+−] 0[xy]/g, ''))],
+    figure: [def((n) => `x^{2} + x·y + y^{2} ${d < 0 ? '−' : '+'} ${n(Math.abs(d))}x ${e < 0 ? '−' : '+'} ${n(Math.abs(e))}y`.replace(/ [+−] 0[xy]/g, ''))],
     answer: coord === 0 ? p : q,
     solution: t((n) => [
       `$f_{x}$ = 2x + y ${d < 0 ? '−' : '+'} ${n(Math.abs(d))} = 0 und $f_{y}$ = x + 2y ${e < 0 ? '−' : '+'} ${n(Math.abs(e))} = 0. Das Gleichungssystem hat die Lösung x = ${n(p)}, y = ${n(q)}. D = 2·2 − 1² = 3 > 0 und $f_{xx}$ > 0: Tiefpunkt.`,
@@ -436,7 +436,7 @@ const constraintTask: Maker = (rand, r) => {
       solution: t((n) => [`y = ${n(s)} − x einsetzen: f = x·(${n(s)} − x). Ableitung ${n(s)} − 2x = 0 gibt x = y = ${n(s / 2)}. Wert ${n((s * s) / 4)}.`, `Substitute y = ${n(s)} − x: f = x·(${n(s)} − x). The derivative ${n(s)} − 2x = 0 gives x = y = ${n(s / 2)}. Value ${n((s * s) / 4)}.`]),
       sketch: { type: 'line', f, s },
       after: { type: 'line', f, s, mark: [s / 2, s / 2] },
-      tiles: ['zelt', 'notizblock'],
+      tiles: ['wanderschuhe', 'berg'],
       probe: () => {
         let best = -Infinity;
         for (let i = 0; i <= 2000; i++) best = Math.max(best, f((s * i) / 2000, s - (s * i) / 2000));
@@ -452,7 +452,7 @@ const constraintTask: Maker = (rand, r) => {
     solution: t((n) => [`y = ${n(s)} − x einsetzen: f = $x^{2} + (${n(s)} − x)^{2}$. Ableitung 4x − ${n(2 * s)} = 0 gibt x = y = ${n(s / 2)}. Wert ${n((s * s) / 2)}.`, `Substitute y = ${n(s)} − x: f = $x^{2} + (${n(s)} − x)^{2}$. The derivative 4x − ${n(2 * s)} = 0 gives x = y = ${n(s / 2)}. Value ${n((s * s) / 2)}.`]),
     sketch: { type: 'line', f, s },
     after: { type: 'line', f, s, mark: [s / 2, s / 2] },
-    tiles: ['lineal', 'satellit'],
+    tiles: ['wanderschuhe', 'satellit'],
     probe: () => {
       let best = Infinity;
       for (let i = 0; i <= 2000; i++) best = Math.min(best, f((s * i) / 2000, s - (s * i) / 2000));

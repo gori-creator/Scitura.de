@@ -63,7 +63,7 @@ export function mapFrame(r: Rect, box: Box2, equal = true): { plot: Rect; px: (p
 
 export function ticksFor(a: number, b: number, max = 6): number[] {
   const span = b - a;
-  const step = [0.5, 1, 2, 4, 5, 10, 20].find((s) => span / s <= max) ?? 50;
+  const step = [0.5, 1, 2, 4, 5, 10, 20, 50, 100, 200, 500].find((s) => span / s <= max) ?? 1000;
   const out: number[] = [];
   for (let k = Math.ceil(a / step - 1e-9); k * step <= b + 1e-9; k++) out.push(k * step);
   return out;

@@ -315,7 +315,14 @@ export function contourSegments(f: Fn2, c: number, box: Box2 = SQUARE, n = 64): 
           cuts.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
         }
       }
-      if (cuts.length === 2) out.push([cuts[0]!, cuts[1]!]);
+      if (cuts.length === 2) {
+        // Liegt die Linie auf zwei Feldkanten (Ecke genau auf der Höhe), nicht schräg abkürzen
+        const via = corners.find(
+          ([k, a]) => a === 1e-12 && cuts.every((p) => Math.hypot(p[0] - k[0], p[1] - k[1]) > dx / 2 && (Math.abs(p[0] - k[0]) < 1e-9 || Math.abs(p[1] - k[1]) < 1e-9)),
+        );
+        if (via) out.push([cuts[0]!, via[0]], [via[0], cuts[1]!]);
+        else out.push([cuts[0]!, cuts[1]!]);
+      }
       else if (cuts.length === 4) {
         // Sattel im Feld: der Wert in der Mitte entscheidet, welche Ecken verbunden sind
         const mid = f(x + dx / 2, y + dy / 2) - c;

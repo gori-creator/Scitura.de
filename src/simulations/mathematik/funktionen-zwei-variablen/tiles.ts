@@ -15,11 +15,6 @@ export const IMAGES = {
   satellit: 'gps-satellit.webp',
   schuessel: 'satellitenschuessel.webp',
   messbecher: 'messbecher.webp',
-  notizblock: 'notizblock.webp',
-  laptop: 'laptop.webp',
-  thermometer: 'thermometer.webp',
-  lineal: 'lineal.webp',
-  ballon: 'heissluftballon.webp',
   relief: 'reliefmodell.webp',
   pass: 'bergpass.webp',
   reitsattel: 'reitsattel.webp',
@@ -28,7 +23,7 @@ export const IMAGES = {
   halfpipe: 'halfpipe.webp',
   trichter: 'trichter.webp',
   duene: 'sandduene.webp',
-  wanderschuhe: 'wanderschuhe.webp',
+  wanderschuhe: 'wanderstiefel.webp',
   pavillon: 'sattelpavillon.webp',
   schale: 'holzschale.webp',
 } as const;
@@ -43,11 +38,6 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   satellit: L('Ein Ort: zwei Koordinaten', 'A place: two coordinates'),
   schuessel: L('Ein Paraboloid als Antenne', 'A paraboloid as a dish'),
   messbecher: L('Messen mit kleinen Fehlern', 'Measuring with small errors'),
-  notizblock: L('Werte notieren', 'Write down the values'),
-  laptop: L('Flächen am Rechner drehen', 'Rotate surfaces on a computer'),
-  thermometer: L('Temperatur hängt vom Ort ab', 'Temperature depends on the place'),
-  lineal: L('Abstand messen', 'Measure the distance'),
-  ballon: L('Höhe über der Karte', 'Height above the map'),
   relief: L('Schichten als Höhenlinien', 'Layers as contour lines'),
   pass: L('Ein Pass ist ein Sattelpunkt', 'A pass is a saddle point'),
   reitsattel: L('Daher der Name Sattel', 'Where the name saddle comes from'),
@@ -89,8 +79,11 @@ export function drawTile(v: View, r: Rect, key: ImageKey, caption?: string): voi
 }
 
 /** Die beiden Kacheln einer Ansicht. */
-export function drawTiles(v: View, slots: readonly [Rect, Rect], keys: readonly [ImageKey, ImageKey]): void {
-  slots.forEach((s, i) => drawTile(v, s, keys[i]!));
+export function drawTiles(v: View, slots: readonly [Rect, Rect], keys: readonly ImageKey[]): void {
+  const [a, b] = slots;
+  // Ein einzelnes Foto bekommt den Platz beider Kacheln
+  if (keys.length === 1) drawTile(v, { x: a.x, y: a.y, w: b.x + b.w - a.x, h: b.y + b.h - a.y }, keys[0]!);
+  else slots.forEach((s, i) => drawTile(v, s, keys[i]!));
 }
 
 /* ---------------- Zeichenwerkzeug ---------------- */

@@ -7,7 +7,7 @@ const preset = <const V>(id: string, de: string, en: string, values: V) => ({ id
 export const PRESETS = [
   preset('sattel', 'Sattel: der Bergpass', 'Saddle: the mountain pass', { mode: 'flaeche', fn: 'sattel', x0: 0, y0: 0 }),
   preset('huegel', 'Hügel in Glockenform', 'Bell-shaped hill', { mode: 'flaeche', fn: 'huegel', x0: 0.5, y0: 0.5 }),
-  preset('linien', 'Höhenlinien der Schüssel', 'Contour lines of the bowl', { mode: 'hoehen', fn: 'paraboloid', x0: 1, y0: 0.5, st: '0.5', lk: 25 }),
+  preset('linien', 'Höhenlinien der Schüssel', 'Contour lines of the bowl', { mode: 'hoehen', fn: 'paraboloid', x0: 1, y0: 0.5, st: '0.5', lk: 26 }),
   preset('dicht', 'Dichte Linien = steiler Hang', 'Close lines = steep slope', { mode: 'hoehen', fn: 'huegel', x0: 1, y0: 0, st: '0.25', lk: 60 }),
   preset('schnitte', 'Zwei Schnitte im Sattel', 'Two sections of the saddle', { mode: 'schnitt', fn: 'sattel', x0: 1, y0: 0.5, cut: 'beide', tan: true }),
   preset('welle', 'Welle: Schnitt mit y fest', 'Wave: section with y fixed', { mode: 'schnitt', fn: 'welle', x0: 0.5, y0: 1, cut: 'x', tan: true }),
