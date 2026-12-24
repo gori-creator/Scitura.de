@@ -6845,6 +6845,47 @@ Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls
 | `rolle` | `src/assets/sims/drehimpuls/papprolle.webp` | 512 × 384 | Wettrollen; Körper; Üben | gezeichneter Hohlzylinder von vorn; Prompt: A thick plain brown cardboard tube (hollow cylinder) lying on its side, the circular opening facing slightly towards the viewer, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `komet` | `src/assets/sims/drehimpuls/komet.webp` | 512 × 384 | Komet; Üben | gezeichneter Kern mit Schweif; Prompt: A comet with a small irregular icy nucleus, a bright coma and a long soft bluish tail pointing to the lower left, no stars, no background, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `schluessel` | `src/assets/sims/drehimpuls/drehmomentschluessel.webp` | 512 × 384 | Drehmoment; Üben | gezeichneter Griff mit Ratschenkopf; Prompt: A torque wrench with a ratchet head and a black rubber grip lying horizontally, no scale numbers, no brand, seen from above, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+
+## Physik: Minkowski-Diagramm (`minkowski`)
+
+Steckbrief: `docs/steckbriefe/minkowski.md`. 22 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 145 in `docs/BILDER-WUNSCHLISTE.md`. Diagramme, Linien und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `zug` | `src/assets/sims/minkowski/zug.webp` | wie Vorlage | Gleichzeitigkeit, Geschwindigkeiten, Zeit und Länge, Üben | gezeichneter Zug; übernommen aus `src/assets/sims/zeitdilatation/zug.webp` (Prompt dort) |
+| `tunnel` | `src/assets/sims/minkowski/tunnel.webp` | wie Vorlage | Zeit und Länge (Stab), Üben | gezeichneter Tunnel; übernommen aus `src/assets/sims/zeitdilatation/tunnel.webp` (Prompt dort) |
+| `gps` | `src/assets/sims/minkowski/gps-satellit.webp` | wie Vorlage | Üben | gezeichneter Satellit; übernommen aus `src/assets/sims/zeitdilatation/gps-satellit.webp` (Prompt dort) |
+| `station` | `src/assets/sims/minkowski/raumstation.webp` | wie Vorlage | Zweites System, Üben | gezeichnete Station; übernommen aus `src/assets/sims/zehnerpotenzen/raumstation.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/minkowski/erde.webp` | wie Vorlage | Zwillinge, Üben | gezeichnete Erde; übernommen aus `src/assets/sims/licht-schatten/erde.webp` (Prompt dort) |
+| `flugzeug` | `src/assets/sims/minkowski/flugzeug.webp` | wie Vorlage | Üben | gezeichnetes Flugzeug; übernommen aus `src/assets/sims/zehnerpotenzen/flugzeug.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/minkowski/sonne.webp` | wie Vorlage | Kausalität, Üben | gezeichnete Sonne; übernommen aus `src/assets/sims/licht-schatten/sonne.webp` (Prompt dort) |
+| `mond` | `src/assets/sims/minkowski/mond.webp` | wie Vorlage | Üben | gezeichneter Mond; übernommen aus `src/assets/sims/licht-schatten/mond.webp` (Prompt dort) |
+| `sterne` | `src/assets/sims/minkowski/sternenhimmel.webp` | wie Vorlage | Üben | gezeichneter Himmel; übernommen aus `src/assets/sims/licht-schatten/sternenhimmel.webp` (Prompt dort) |
+| `galaxie` | `src/assets/sims/minkowski/galaxie-spirale.webp` | wie Vorlage | Üben | gezeichnete Spirale; übernommen aus `src/assets/sims/hubble/galaxie-spirale.webp` (Prompt dort) |
+| `lampe` | `src/assets/sims/minkowski/lampe.webp` | wie Vorlage | Üben | gezeichnete Lampe; übernommen aus `src/assets/sims/licht-schatten/lampe.webp` (Prompt dort) |
+| `stoppuhr` | `src/assets/sims/minkowski/stoppuhr.webp` | wie Vorlage | Diagramm lesen, Üben | gezeichnete Stoppuhr; übernommen aus `src/assets/sims/strahlenschutz/stoppuhr.webp` (Prompt dort) |
+| `uhr` | `src/assets/sims/minkowski/wanduhr.webp` | wie Vorlage | Zeit und Länge, Üben | gezeichnete Uhr; übernommen aus `src/assets/sims/strahlenschutz/wanduhr.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/minkowski/lineal.webp` | wie Vorlage | Diagramm lesen, Zweites System, Zeit und Länge, Üben | gezeichnetes Lineal; übernommen aus `src/assets/sims/strahlenschutz/lineal.webp` (Prompt dort) |
+| `taschenlampe` | `src/assets/sims/minkowski/taschenlampe.webp` | wie Vorlage | Diagramm lesen (Licht) | gezeichnete Taschenlampe; übernommen aus `src/assets/sims/batterien-akkus/taschenlampe.webp` (Prompt dort) |
+| `laser` | `src/assets/sims/minkowski/laser.webp` | wie Vorlage | Üben | gezeichneter Laser; übernommen aus `src/assets/sims/reflexion/laser.webp` (Prompt dort) |
+| `person` | `src/assets/sims/minkowski/person-steht.webp` | wie Vorlage | Gleichzeitigkeit (Person am Bahnsteig) | gezeichnete Figur; übernommen aus `src/assets/sims/schall/person-steht.webp` (Prompt dort) |
+| `vorne` | `src/assets/sims/minkowski/person-vorne.webp` | wie Vorlage | Diagramm lesen (ruht) | gezeichnete Figur; übernommen aus `src/assets/sims/leistung/person-vorne.webp` (Prompt dort) |
+| `fahrrad` | `src/assets/sims/minkowski/fahrrad.webp` | wie Vorlage | Diagramm lesen, Üben | gezeichnetes Fahrrad; übernommen aus `src/assets/sims/leistung/fahrrad.webp` (Prompt dort) |
+| `schuessel` | `src/assets/sims/minkowski/satellitenschuessel.webp` | wie Vorlage | Üben | gezeichnete Antenne; übernommen aus `src/assets/sims/kegelschnitte/satellitenschuessel.webp` (Prompt dort) |
+| `sanduhr` | `src/assets/sims/minkowski/sanduhr.webp` | wie Vorlage | Üben | gezeichnete Sanduhr; übernommen aus `src/assets/sims/kegelschnitte/sanduhr.webp` (Prompt dort) |
+| `auto` | `src/assets/sims/minkowski/auto.webp` | wie Vorlage | Diagramm lesen (gleichförmig), Üben | gezeichnetes Auto; übernommen aus `src/assets/sims/kleine-schritte/auto.webp` (Prompt dort) |
+| `rakete` | `src/assets/sims/minkowski/rakete.webp` | 512 × 384 | Diagramm lesen, Zweites System, Zwillinge, Üben | gezeichnete Rakete; Prompt: A generic small spacecraft flying to the right, a slim white rocket-shaped ship with small fins and a soft engine glow, seen exactly from the side, no flag (Runde 145) |
+| `blitz` | `src/assets/sims/minkowski/blitz.webp` | 512 × 384 | Gleichzeitigkeit, Kausalität, Üben | gezeichneter Blitz; Prompt: A single bright branched lightning bolt, running from top to bottom, no clouds, no ground (Runde 145) |
+| `bahnhofsuhr` | `src/assets/sims/minkowski/bahnhofsuhr.webp` | 512 × 384 | Gleichzeitigkeit, Üben | gezeichnete Uhr an Halterung; Prompt: A round station platform clock with plain white face and black hand strokes but no digits, hanging on a short metal bracket, no brand (Runde 145) |
+| `signallampe` | `src/assets/sims/minkowski/signallampe.webp` | 512 × 384 | Kausalität, Üben | gezeichnete Lampe; Prompt: A handheld signal lamp with a round lens and a shutter, switched on with a warm yellow light, no lettering (Runde 145) |
+| `atomuhr` | `src/assets/sims/minkowski/atomuhr.webp` | 512 × 384 | Zeit und Länge, Üben | gezeichnetes Gerät mit Anzeige; Prompt: A generic laboratory atomic clock, a flat metal instrument box with a blank dark display, a few connectors and knobs, no labels (Runde 145) |
+| `radioteleskop` | `src/assets/sims/minkowski/radioteleskop.webp` | 512 × 384 | Üben | gezeichnete Schüssel; Prompt: A large white radio telescope dish on a sturdy mount, pointing upward to the left, no buildings around (Runde 145) |
+| `teleskop` | `src/assets/sims/minkowski/teleskop.webp` | 512 × 384 | Üben | gezeichnetes Fernrohr auf Stativ; Prompt: A classic refracting telescope on a wooden tripod, pointing up to the right, no logo (Runde 145) |
+| `ring` | `src/assets/sims/minkowski/ringbeschleuniger.webp` | 512 × 384 | Zeit und Länge, Üben | gezeichneter Ring mit Magneten; Prompt: A section of a particle accelerator ring seen at a slight angle: a curved metal beam pipe with several blue dipole magnets on supports, no signs (Runde 145) |
+| `helm` | `src/assets/sims/minkowski/raumhelm.webp` | 512 × 384 | Zwillinge, Üben | gezeichneter Helm; Prompt: An empty white astronaut helmet with a golden reflective visor, seen slightly from the side, no patches, no flag (Runde 145) |
+| `torte` | `src/assets/sims/minkowski/geburtstagstorte.webp` | 512 × 384 | Zwillinge, Üben | gezeichnete Torte mit Kerzen; Prompt: A small round birthday cake with several lit candles, no writing and no number candles (Runde 145) |
+| `glasfaser` | `src/assets/sims/minkowski/glasfaser.webp` | 512 × 384 | Kausalität, Üben | gezeichnetes Faserbündel; Prompt: A bundle of thin optical fibres fanning out from a cable end, the fibre tips glowing, no connectors with labels (Runde 145) |
+| `sonde` | `src/assets/sims/minkowski/raumsonde.webp` | 512 × 384 | Zweites System, Zwillinge, Üben | gezeichnete Sonde; Prompt: A generic deep-space probe with a large white dish antenna, a boxy body with golden foil and two long booms, seen from the side, no flag (Runde 145) |
 ## Physik: Röntgenstrahlung (`roentgen`)
 
 Steckbrief: `docs/steckbriefe/roentgen.md`. Ablage `src/assets/sims/roentgen/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 144 Nr. 1–13); Titelbild Runde 144 Nr. 14, bis dahin `thumb.svg`. Strahlen, Spektren, Kristallebenen, Körpermodell, Diagramme und Zahlen sind immer gezeichnet.
@@ -6885,6 +6926,42 @@ Steckbrief: `docs/steckbriefe/roentgen.md`. Ablage `src/assets/sims/roentgen/`. 
 | `wolfram` | `src/assets/sims/roentgen/wolframstab.webp` | 512 × 384 | Röntgenröhre, Moseley, Üben | Metallstab |
 | `molybdaen` | `src/assets/sims/roentgen/molybdaenblech.webp` | 512 × 384 | Röntgenröhre, Moseley | Blech |
 | `rfa` | `src/assets/sims/roentgen/rfa-handgeraet.webp` | 512 × 384 | Moseley, Üben | Handgerät mit Griff |
+## Schleifenbahnen der Planeten (schleifenbahn)
+
+Steckbrief: `docs/steckbriefe/schleifenbahn.md`. Ablage `src/assets/sims/schleifenbahn/`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 146 Nr. 1–13); Titelbild Runde 146 Nr. 14, bis dahin `thumb.svg`. Bahnen, Kurven, Venusscheibe und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 146.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sonne` | `src/assets/sims/schleifenbahn/sonne.webp` (aus `planetenbahnen/sonne.webp`) | wie dort | Von oben, Zwei Weltbilder | gelbe Scheibe |
+| `erde` | `src/assets/sims/schleifenbahn/erde.webp` (aus `planetenbahnen/erde.webp`) | wie dort | Von oben | Kugel mit Landflächen |
+| `mond` | `src/assets/sims/schleifenbahn/mond.webp` (aus `licht-schatten/mond.webp`) | wie dort | Venusphasen | Scheibe mit Kratern |
+| `sterne` | `src/assets/sims/schleifenbahn/sternenhimmel.webp` (aus `planetenbahnen/sternenhimmel.webp`) | wie dort | Weg am Himmel, Üben | dunkles Feld mit Punkten |
+| `marsboden` | `src/assets/sims/schleifenbahn/hintergrund-mars.webp` (aus `schiefer-wurf/hintergrund-mars.webp`) | wie dort | Üben | Hügel unter Himmel |
+| `satellit` | `src/assets/sims/schleifenbahn/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | wie dort | Üben | Körper mit Solarflügeln |
+| `auto` | `src/assets/sims/schleifenbahn/auto-oben.webp` (aus `kreisbewegung/auto-oben.webp`) | wie dort | Von oben, Stellungen, Üben | Auto von oben |
+| `stadion` | `src/assets/sims/schleifenbahn/stadion.webp` (aus `atombau/stadion.webp`) | wie dort | Stellungen, Üben | Ovalbahn |
+| `kompass` | `src/assets/sims/schleifenbahn/kompass.webp` (aus `suchmaschine/kompass.webp`) | wie dort | Weg am Himmel, Üben | Kreis mit Nadel |
+| `lineal` | `src/assets/sims/schleifenbahn/lineal.webp` (aus `lineare-regression/lineal.webp`) | wie dort | Weg am Himmel, Länge über der Zeit, Üben | Stab mit Strichen |
+| `stativ` | `src/assets/sims/schleifenbahn/stativ.webp` (aus `doppelpendel/stativ.webp`) | wie dort | Weg am Himmel | Dreibein |
+| `kamera` | `src/assets/sims/schleifenbahn/kamera.webp` (aus `datenmengen/kamera.webp`) | wie dort | Weg am Himmel, Venusphasen, Üben | Fotoapparat |
+| `laptop` | `src/assets/sims/schleifenbahn/laptop.webp` (aus `doppelpendel/laptop.webp`) | wie dort | Länge über der Zeit | Klapprechner |
+| `stoppuhr` | `src/assets/sims/schleifenbahn/stoppuhr.webp` (aus `doppelpendel/stoppuhr.webp`) | wie dort | Länge über der Zeit, Stellungen, Üben | Stoppuhr |
+| `wanduhr` | `src/assets/sims/schleifenbahn/wanduhr.webp` (aus `doppelpendel/wanduhr.webp`) | wie dort | Länge über der Zeit, Üben | Uhr mit Zeigern |
+| `sanduhr` | `src/assets/sims/schleifenbahn/sanduhr.webp` (aus `doppelpendel/sanduhr.webp`) | wie dort | Länge über der Zeit, Üben | Sanduhr |
+| `teleskop` | `src/assets/sims/schleifenbahn/teleskop.webp` | 512 × 384 | Von oben, Venusphasen, Üben | Rohr auf Dreibein |
+| `fernglas` | `src/assets/sims/schleifenbahn/fernglas.webp` | 512 × 384 | Stellungen, Venusphasen, Üben | zwei Rohre |
+| `sternwarte` | `src/assets/sims/schleifenbahn/sternwarte.webp` | 512 × 384 | Üben | Kuppelbau |
+| `orrery` | `src/assets/sims/schleifenbahn/orrery.webp` | 512 × 384 | Von oben, Zwei Weltbilder, Üben | Kugeln an Armen auf Sockel |
+| `armillar` | `src/assets/sims/schleifenbahn/armillarsphaere.webp` | 512 × 384 | Zwei Weltbilder, Üben | Ringe um eine Kugel |
+| `globus` | `src/assets/sims/schleifenbahn/himmelsglobus.webp` | 512 × 384 | Weg am Himmel, Zwei Weltbilder, Üben | Kugel mit Sternpunkten im Bügel |
+| `altfernrohr` | `src/assets/sims/schleifenbahn/fernrohr-historisch.webp` | 512 × 384 | Venusphasen, Üben | langes Rohr mit Ringen auf Stiel |
+| `merkur` | `src/assets/sims/schleifenbahn/merkur.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | graue Kugel mit Kratern |
+| `venus` | `src/assets/sims/schleifenbahn/venus.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Venusphasen, Üben | Kugel mit Wolkenstreifen |
+| `mars` | `src/assets/sims/schleifenbahn/mars.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | rote Kugel mit Flecken |
+| `jupiter` | `src/assets/sims/schleifenbahn/jupiter.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | Kugel mit Bändern |
+| `saturn` | `src/assets/sims/schleifenbahn/saturn.webp` | 512 × 384 | Von oben, Weg am Himmel, Zwei Weltbilder, Stellungen, Üben | Kugel mit Ring |
+| `karussell` | `src/assets/sims/schleifenbahn/karussell.webp` | 512 × 384 | Zwei Weltbilder, Stellungen, Üben | Dach mit Sitzen |
+
 ## Mach-Zehnder-Interferometer (mach-zehnder)
 
 Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zehnder/`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 142 Nr. 1–12); Titelbild Runde 142 Nr. 13, bis dahin `thumb.svg`. Strahlen, Bauteile im Interferometer, Kurven und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 142.

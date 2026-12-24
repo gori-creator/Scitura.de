@@ -41,13 +41,13 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `mach-zehnder` | Mach-Zehnder-Interferometer | Physik | 12–13 | fertig (Informatik-Niveau) | `ausbau/mach-zehnder` |
 | `doppelpendel` | Doppelpendel und Chaos | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/doppelpendel` |
 | `roentgen` | Röntgenstrahlung | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/roentgen` |
-| `minkowski` | Minkowski-Diagramm | Physik | 11–13 | offen |  |
+| `minkowski` | Minkowski-Diagramm | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/minkowski` |
 
 ## Kann warten
 
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
-| `schleifenbahn` | Schleifenbahnen der Planeten | Physik | 9–13 | offen |  |
+| `schleifenbahn` | Schleifenbahnen der Planeten | Physik | 9–13 | fertig (Informatik-Niveau) | `ausbau/schleifenbahn` |
 | `uneigentliche-integrale` | Uneigentliche Integrale | Mathe | 12–13 | läuft (Sitzung A) | `ausbau/uneigentliche-integrale` |
 | `standardmodell` | Standardmodell | Physik | 11–13 | offen |  |
 | `laser` | Laser | Physik | 11–13 | offen |  |
