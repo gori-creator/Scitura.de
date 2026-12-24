@@ -38,7 +38,9 @@ export function geoMessage(b: Base, s: GeoState): Message {
   if (b.veiled) return { tone: 'info', text: b.say(`p = ${b.fmt.num(s.p, 2)}, Versuche unabhängig. Rechne selbst.`, `p = ${b.fmt.num(s.p, 2)}, independent trials. Work it out yourself.`) };
   const head = done
     ? b.say(`Erster Treffer im ${d.seq.length}. Versuch.`, `First hit on trial ${d.seq.length}.`)
-    : b.say(`${d.shown} ${pl(d.shown, 'Versuch', 'Versuche')} ohne Treffer.`, `${d.shown} ${pl(d.shown, 'trial', 'trials')} without a hit.`);
+    : d.shown === 0
+      ? b.say('Noch kein Versuch gespielt.', 'No trial played yet.')
+      : b.say(`${d.shown} ${pl(d.shown, 'Versuch', 'Versuche')} ohne Treffer.`, `${d.shown} ${pl(d.shown, 'trial', 'trials')} without a hit.`);
   return {
     tone: done ? 'ok' : 'info',
     text: head + b.say(' Egal wie lange du schon wartest: Die Chance beim nächsten Versuch bleibt p.', ' However long you have been waiting, the chance on the next trial stays p.'),
