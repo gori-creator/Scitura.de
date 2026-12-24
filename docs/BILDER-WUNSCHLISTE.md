@@ -1,5 +1,68 @@
 # Bilder-Wunschliste
 
+## Runde 151 · Physik: Bilder für `stroemung` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r151-<lauf>`.
+
+Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/stroemung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gartenschlauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 2 | `wasserhahn.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 3 | `wasserstrahlpumpe.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 4 | `spruehflasche.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 5 | `flasche-loecher.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 6 | `windkanal.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 7 | `fallschirm.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 8 | `rennradfahrerin.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 9 | `lkw.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 10 | `fluegelprofil.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 11 | `kerzenrauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 12 | `segelflugzeug.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | aufgerollter Schlauch mit Spritzdüse |
+| 2 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | Hahn mit Strahl |
+| 3 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Glasdüse mit Seitenstutzen |
+| 4 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit Sprühkopf |
+| 5 | Ausfluss; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit drei Strahlen |
+| 6 | Tragflügel; Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Röhre mit Modell |
+| 7 | Luftwiderstand; Üben | ca. 200 × 130 / ca. 170 × 110 | Schirm mit Leinen |
+| 8 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Rad mit Fahrerin |
+| 9 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Lastwagen mit Kasten |
+| 10 | Tragflügel | ca. 200 × 130 / ca. 170 × 110 | Profil auf Stab |
+| 11 | Laminar; Üben | ca. 200 × 130 / ca. 170 × 110 | Docht mit Rauchfaden |
+| 12 | Tragflügel; Üben | ca. 200 × 130 / ca. 170 × 110 | Segelflugzeug mit langen Flügeln |
+
+### Prompts
+
+1. > A coiled green garden hose with a brass spray nozzle at one end, seen slightly from above
+2. > A simple chrome outdoor water tap on a short pipe with a thin straight water jet coming out
+3. > A laboratory glass water jet pump with its side tube, mounted vertically, transparent glass
+4. > A plain translucent household spray bottle with a trigger sprayer releasing a fine mist, no label
+5. > A plain clear plastic bottle filled with water with three small holes at different heights on one side, three thin water jets arcing out to the right
+6. > A small educational wind tunnel with a transparent test section holding a little aerodynamic model on a thin support
+7. > An open round parachute canopy in red and white with its lines hanging down to a small empty harness, seen from the side, no person
+8. > A fictional adult racing cyclist in a tucked aerodynamic position on a road bike, seen from the side, plain dark kit without any print, face not in detail
+9. > A generic European box truck with a plain white trailer, seen exactly from the side, no lettering
+10. > A wooden cambered wing section model mounted on a thin metal rod and a small base, seen from the side
+11. > A just-blown-out candle whose smoke rises first as a smooth thin thread and breaks into swirls higher up, plain candle
+12. > A white glider plane with very long slender wings seen from a slightly raised side angle, no registration letters
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/stroemung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `stroemung` | a wooden wing section model in a small transparent wind tunnel with thin smoke streaks flowing around it, a coiled garden hose beside it | offen |
+
 ## Runde 150 · Mathematik: Bilder für `kreisgleichung` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r150-<lauf>`.
