@@ -6,6 +6,7 @@
  * Salzbrücke laufen als gezeichnete Teilchen.
  */
 import { drawArrowHead, mixColor, roundRect, subText, withAlpha } from '../../../sim-core';
+import { plate } from './util';
 import {
   drawBeaker,
   drawElectrode,
@@ -280,7 +281,9 @@ function drawLoadDevice(g: CanvasRenderingContext2D, o: SceneOptions, d: SceneLa
   const t = o.theme as ChemTheme;
   const size = d.w * 0.72;
   const y = d.y + d.h * 0.45;
-  const fromImage = (img: HTMLImageElement, w: number) => {
+  const fromImage = (img: HTMLImageElement, want: number) => {
+    // nie über den oberen Rand der Szene hinaus (Lampe und Motor sind hoch)
+    const w = Math.min(want, ((y - o.y - 4) * img.width) / img.height);
     const scale = w / img.width;
     const ih = img.height * scale;
     g.drawImage(img, d.x - w / 2, y - ih, w, ih);
@@ -483,7 +486,13 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
     const bk = lay.beaker[side];
     const v = side === 'left' ? o.left : o.right;
     const name = tx(v.option.solution, o.lang);
-    subText(g, name, bk.x, bk.y - bk.h * 0.16, { size: Math.max(10, Math.min(13, bk.w * 0.11)), family: t.font, weight: 600, color: t.text, halo: withAlpha(t.bg, 0.85), haloWidth: 3 });
+    const nameSize = Math.max(11, Math.min(13, bk.w * 0.11));
+    g.save();
+    g.font = `600 ${nameSize}px ${t.font}`;
+    const nameW = g.measureText(name).width + 12;
+    g.restore();
+    plate(g, t.bg, bk.x, bk.y - bk.h * 0.16 - nameSize / 2 - 3, nameW, nameSize + 6);
+    subText(g, name, bk.x, bk.y - bk.h * 0.16, { size: nameSize, family: t.font, weight: 600, color: t.text });
     if (o.showRoles && o.cathode) {
       const isCathode = o.cathode === side;
       const label = isCathode ? (o.lang === 'de' ? 'Kathode (+)' : 'Cathode (+)') : o.lang === 'de' ? 'Anode (−)' : 'Anode (−)';

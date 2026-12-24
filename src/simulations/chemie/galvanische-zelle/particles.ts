@@ -151,7 +151,12 @@ export function drawParticleView(g: CanvasRenderingContext2D, o: ParticleViewOpt
   const pad = 10;
   const wireY = o.y + Math.max(34, o.h * 0.12);
   const top = wireY + 26;
-  const bottom = o.y + o.h - (o.showCounters ? Math.max(56, o.h * 0.17) : 14);
+  // Hinweis (warum nichts passiert) bekommt einen eigenen Streifen unter den Becken, sonst läge er auf den Teilchen
+  const noteW = Math.min(o.w * 0.92, 460);
+  const noteLines = o.stopReason ? wrapLines(g, o.stopReason, noteW - 24, `600 13px ${t.font}`) : [];
+  const noteH = noteLines.length ? noteLines.length * 18 + 16 : 0;
+  const counterH = o.showCounters ? Math.max(56, o.h * 0.17) : 14;
+  const bottom = o.y + o.h - counterH - (noteH ? noteH + 6 : 0);
   const gap = Math.max(40, o.w * 0.1);
   const boxW = (o.w - 2 * pad - gap) / 2;
   const boxes: Record<Side, Box> = {
@@ -343,15 +348,10 @@ export function drawParticleView(g: CanvasRenderingContext2D, o: ParticleViewOpt
     pill(g, t, de ? 'Kathode (+): Reduktion' : 'Cathode (+): reduction', bC.x + bC.w / 2, bC.y + bC.h - 12, rc.red, 11);
   }
 
-  if (o.stopReason) {
-    // Mehrzeilig umbrechen, damit auch lange Hinweise auf schmale Bildschirme passen
-    const w = Math.min(o.w * 0.86, 460);
-    const lines = wrapLines(g, o.stopReason, w - 24, `600 13px ${t.font}`);
-    const lh = 18;
-    const h = lines.length * lh + 22;
-    const top = o.y + o.h * 0.42 - h / 2;
-    infoCard(g, t, { x: o.x + (o.w - w) / 2, y: top, w, h }, t.series[3]);
-    lines.forEach((line, i) => subText(g, line, o.x + o.w / 2, top + 11 + lh * (i + 0.5), { size: 13, family: t.font, weight: 600, color: t.text, baseline: 'middle' }));
+  if (noteH) {
+    const y = bottom + 8;
+    infoCard(g, t, { x: o.x + (o.w - noteW) / 2, y, w: noteW, h: noteH }, t.series[3]);
+    noteLines.forEach((line, i) => subText(g, line, o.x + o.w / 2, y + 8 + 18 * (i + 0.5), { size: 13, family: t.font, weight: 600, color: t.text, baseline: 'middle' }));
   }
 
   // Zähler
