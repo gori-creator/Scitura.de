@@ -2,7 +2,7 @@
 
 <!-- Automatisch erzeugt mit `npm run lehrplan:luecken` aus src/curriculum/lehrplaene/ – nicht von Hand bearbeiten. -->
 
-Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **52 von 3343** Lernbereichen ohne Simulation.
+Lernbereiche der Länder-Lehrpläne, zu denen es noch **keine** Simulation gibt – Vorrat für neue Simulationen (Anleitung: `docs/NEUE-SIMULATION.md`). Insgesamt **51 von 3343** Lernbereichen ohne Simulation.
 
 Nicht jeder Lernbereich eignet sich für eine Simulation. Reine Methoden-, Praktikums- und Projektthemen sind im Lehrplan mit `method: true` gekennzeichnet und zählen nicht als Lücke. Kommt ein Thema in mehreren Ländern vor, lohnt es sich besonders.
 
@@ -100,7 +100,7 @@ Alle Lernbereiche haben eine Simulation.
 | 10 | 2.4.7.4 | Lernbereich mit Wahlcharakter › Wahlbereich Darstellende Geometrie | Körper im Zweitafelbild, in Parallel- und Zentralprojektion und im Schrägbild darstellen. |
 | 10 | 2.4.7.5 | Lernbereich mit Wahlcharakter › Wahlbereich Mathematische Aussagen und Beweise | Aussagen aus Geometrie und Arithmetik prüfen und mit direktem Beweis, Widerspruchsbeweis oder vollständiger Induktion beweisen. |
 
-## Physik (20)
+## Physik (19)
 
 ### Baden-Württemberg · Gymnasium (0)
 
@@ -170,12 +170,11 @@ Alle Lernbereiche haben eine Simulation.
 
 Alle Lernbereiche haben eine Simulation.
 
-### Sachsen · Gymnasium (2)
+### Sachsen · Gymnasium (1)
 
 | Stufe | Nr. | Lernbereich | Kurz |
 | --- | --- | --- | --- |
 | 7 | W3 | Vom Fliegen (Wahlbereich) | Geschichte des Fliegens und dynamischer Auftrieb am Tragflügel. |
-| 8 | W3 | Elektrisches Messen nichtelektrischer Größen (Wahlbereich) | Sensoren wandeln Größen wie Temperatur oder Licht in Spannungen um. |
 
 ### Sachsen-Anhalt · Gymnasium (0)
 
