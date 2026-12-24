@@ -209,7 +209,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Gravitationskraft und Gravitationsfeld, Keplersche Gesetze, Bahnen, Umlaufzeiten und Zentralkörpermassen; eA: Gravitationspotenzial und Fluchtgeschwindigkeiten.',
       'Gravitational force and field, Kepler’s laws, orbits, periods and central masses; eA: gravitational potential and escape velocities.',
     ),
-    simulations: ['planetenbahnen'],
+    simulations: ['planetenbahnen', 'schleifenbahn'],
   },
   {
     code: '4.2',
@@ -218,7 +218,7 @@ const S_UNITS: CurriculumUnit[] = [
       'Himmelsbeobachtung und Instrumente, Raumzeit, Sternentwicklung und schwarze Löcher, Gravitationswellen, Skalen im Universum, Strahlungsbilanzen von Planeten.',
       'Observing the sky and instruments, spacetime, stellar evolution and black holes, gravitational waves, scales in the universe, radiation budgets of planets.',
     ),
-    simulations: ['hubble', 'hr-diagramm', 'zeitdilatation'],
+    simulations: ['hubble', 'hr-diagramm', 'zeitdilatation', 'minkowski'],
   },
 ];
 

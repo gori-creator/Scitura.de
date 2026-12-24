@@ -86,6 +86,197 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmod
 |---|---|---|---|
 | 13 | `standardmodell` | a neat schematic collision inside a particle detector: two beams meeting at the centre, thin curved tracks spreading through concentric ring layers, light blue textbook style, no text | offen |
 
+## Runde 147 · Mathematik: Bilder für `uneigentliche-integrale` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r147-<lauf>`.
+
+Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Simulation; die Fotos zeigen Alltagsdinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bahngleise.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 2 | `buecherstapel.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 3 | `schnecke.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 4 | `sendemast.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 5 | `wippe.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 6 | `kirchenglocke.webp` | 512 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 7 | `waldhorn.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 8 | `farbpinsel.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 9 | `telefon.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+| 10 | `mars.webp` | 512 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 11 | `traegerrakete.webp` | 384 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 12 | `blutroehrchen.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Offene Grenze (1/x², Gleise ohne Ende); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleise ohne sichtbares Ende) |
+| 2 | Offene Grenze (1/x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Überhang aus Büchern) |
+| 3 | Offene Grenze (1/x, 1/√x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Langsam, aber ohne Halt) |
+| 4 | Polstelle im Inneren; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Hoch und schlank) |
+| 5 | Beide Seiten (ungerade Funktionen); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleichgewicht ist kein Beweis) |
+| 6 | Beide Seiten (Glockenkurven); Offene Grenze; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Glockenförmige Kurven) |
+| 7 | Gabriels Horn; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Waldhorn mit weitem Trichter) |
+| 8 | Gabriels Horn (mit Farbe); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Farbe zum Streichen) |
+| 9 | Üben (Wartezeit) | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Warten auf den Anruf) |
+| 10 | Anwendungen (Fluchtenergie Mars); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Mars) |
+| 11 | Anwendungen (Fluchtenergie Mond); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Rakete beim Start) |
+| 12 | Anwendungen (Wirkstoff, T½ = 4 h); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Blutproben messen die Konzentration) |
+
+### Prompts
+
+1. > Perspective view along two straight empty railway rails with wooden sleepers vanishing towards a distant point, seen from just above the rails, no train, no scenery around the track bed
+2. > A stack of five plain hardcover books on top of each other, each one shifted a little further to the right than the one below so that the top book overhangs far beyond the bottom one, seen exactly from the side, no titles, no printing
+3. > A garden snail with a spiral shell crawling to the right, seen exactly from the side, both eye stalks visible
+4. > A tall slender red and white lattice transmission mast seen from the side, whole mast visible from the base to the tip, no cables to the ground, no dishes with printing
+5. > A simple playground seesaw with a wooden beam and red metal pivot, perfectly level, with two empty seats and handles, seen exactly from the side
+6. > A single large bronze church bell hanging from a short wooden yoke, seen exactly from the front, smooth surface without inscription or ornament lettering
+7. > A brass French horn with its coiled tubing and wide flared bell, seen from the front at a slight angle, no engraving
+8. > A flat house painting brush with a plain wooden handle, metal ferrule and pale bristles with a little red paint on the tips, standing upright, bristles down
+9. > A plain classic desk telephone with a handset resting on the cradle and a coiled cord, dark blue plastic, seen slightly from above, keypad buttons without any digits or letters
+10. > The planet Mars as a full sphere with its reddish surface, dark regions and a small white polar cap, evenly lit from the front, no stars
+11. > A generic white space launch rocket with two side boosters standing upright in flight with a short orange exhaust flame below, seen exactly from the side, no flags, no lettering
+12. > Three sealed laboratory blood sample tubes with red and purple caps standing side by side in a small plain rack, no labels, no barcodes
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentliche-integrale.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `uneigentliche-integrale` | a coordinate grid with a smooth curve falling steeply and then flattening towards the horizontal axis without ever touching it, the area under the curve softly shaded in blue and fading out towards the right edge, a dashed vertical line where the shading starts | offen |
+
+## Runde 145 · Physik: Bilder für `minkowski` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.
+
+Diagramme, Linien, Achsen und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Fahrzeuge, Uhren und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/minkowski.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rakete.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 2 | `blitz.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 3 | `bahnhofsuhr.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 4 | `signallampe.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 5 | `atomuhr.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 6 | `radioteleskop.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 7 | `teleskop.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 8 | `ringbeschleuniger.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 9 | `raumhelm.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 10 | `geburtstagstorte.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+| 11 | `glasfaser.webp` | 512 × 384 | transparent | minkowski | mittel | offen |
+| 12 | `raumsonde.webp` | 512 × 384 | transparent | minkowski | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Diagramm lesen, Zweites System, Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Rakete |
+| 2 | Gleichzeitigkeit, Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Blitz |
+| 3 | Gleichzeitigkeit, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Uhr an Halterung |
+| 4 | Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Lampe |
+| 5 | Zeit und Länge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Gerät mit Anzeige |
+| 6 | Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Schüssel |
+| 7 | Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Fernrohr auf Stativ |
+| 8 | Zeit und Länge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Ring mit Magneten |
+| 9 | Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichneter Helm |
+| 10 | Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Torte mit Kerzen |
+| 11 | Kausalität, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnetes Faserbündel |
+| 12 | Zweites System, Zwillinge, Üben | ca. 180 × 140 / ca. 110 × 90 | gezeichnete Sonde |
+
+### Prompts
+
+1. > A generic small spacecraft flying to the right, a slim white rocket-shaped ship with small fins and a soft engine glow, seen exactly from the side, no flag
+2. > A single bright branched lightning bolt, running from top to bottom, no clouds, no ground
+3. > A round station platform clock with plain white face and black hand strokes but no digits, hanging on a short metal bracket, no brand
+4. > A handheld signal lamp with a round lens and a shutter, switched on with a warm yellow light, no lettering
+5. > A generic laboratory atomic clock, a flat metal instrument box with a blank dark display, a few connectors and knobs, no labels
+6. > A large white radio telescope dish on a sturdy mount, pointing upward to the left, no buildings around
+7. > A classic refracting telescope on a wooden tripod, pointing up to the right, no logo
+8. > A section of a particle accelerator ring seen at a slight angle: a curved metal beam pipe with several blue dipole magnets on supports, no signs
+9. > An empty white astronaut helmet with a golden reflective visor, seen slightly from the side, no patches, no flag
+10. > A small round birthday cake with several lit candles, no writing and no number candles
+11. > A bundle of thin optical fibres fanning out from a cable end, the fibre tips glowing, no connectors with labels
+12. > A generic deep-space probe with a large white dish antenna, a boxy body with golden foil and two long booms, seen from the side, no flag
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/minkowski.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `minkowski` | a simple spacetime diagram as two crossed axes, two straight lines tilted symmetrically towards a dashed diagonal line, and one dot joined to the tilted lines by two short dashed helper lines, a tiny rocket flying beside the upper tilted line | offen |
+
+## Runde 146 · Physik: Bilder für `schleifenbahn` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r146-<lauf>`.
+
+Bahnen, Kurven, die Venusscheibe im Fernrohr und alle Zahlen zeichnet die Simulation selbst; die Fotos zeigen Himmelskörper und Geräte dazu. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/schleifenbahn.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `teleskop.webp` | 512 × 384 | transparent | schleifenbahn | hoch | offen |
+| 2 | `fernglas.webp` | 512 × 384 | transparent | schleifenbahn | mittel | offen |
+| 3 | `sternwarte.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+| 4 | `orrery.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 5 | `armillarsphaere.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 6 | `himmelsglobus.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+| 7 | `fernrohr-historisch.webp` | 512 × 384 | transparent | schleifenbahn | hoch | offen |
+| 8 | `merkur.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 9 | `venus.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 10 | `mars.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 11 | `jupiter.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 12 | `saturn.webp` | 512 × 512 | transparent | schleifenbahn | hoch | offen |
+| 13 | `karussell.webp` | 512 × 512 | transparent | schleifenbahn | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Von oben, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Rohr auf Dreibein |
+| 2 | Stellungen, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: zwei Rohre |
+| 3 | Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kuppelbau |
+| 4 | Von oben, Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugeln an Armen auf Sockel |
+| 5 | Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Ringe um eine Kugel |
+| 6 | Weg am Himmel, Zwei Weltbilder, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Sternpunkten im Bügel |
+| 7 | Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: langes Rohr mit Ringen auf Stiel |
+| 8 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: graue Kugel mit Kratern |
+| 9 | Planetenwahl, Venusphasen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Wolkenstreifen |
+| 10 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: rote Kugel mit Flecken |
+| 11 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Bändern |
+| 12 | alle Ansichten mit Planetenwahl, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Kugel mit Ring |
+| 13 | Zwei Weltbilder, Stellungen, Üben | ca. 125 × 100 / ca. 140 × 75 | gezeichnet: Dach mit Sitzen |
+
+### Prompts
+
+1. > A modern amateur telescope with a white tube on a black tripod mount, side view, tube pointing upwards
+2. > A pair of black astronomy binoculars lying at an angle, large front lenses visible
+3. > A small observatory building with a white rotating dome, the slit of the dome open with a telescope inside
+4. > A brass mechanical orrery with a golden sun sphere in the centre and small planet spheres on thin arms above a wooden base, no engravings
+5. > An antique brass armillary sphere with several nested rings around a small central globe, on a turned wooden stand, no scale markings
+6. > A dark blue celestial globe showing star dots and thin constellation lines, in a brass meridian ring on a wooden stand
+7. > A replica of an early seventeenth century refracting telescope, a long slender leather-covered tube with brass rings on a simple wooden stand
+8. > The planet Mercury as a full disc, grey cratered surface, true colour
+9. > The planet Venus as a full disc, pale yellowish white cloud cover with faint bands
+10. > The planet Mars as a full disc, reddish surface with dark markings and a small polar cap
+11. > The planet Jupiter as a full disc with brown and cream cloud bands and the great red spot
+12. > The planet Saturn with its ring system, slightly tilted, the whole rings visible
+13. > A small children’s merry-go-round with a striped roof and simple wooden horses, side view, empty
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schleifenbahn.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | schleifenbahn | the planet Mars in the foreground above a star field with its path traced as a single thin glowing loop, a small Earth on a circular orbit around a bright Sun in the lower corner | offen |
 
 ## Runde 143 · Physik: Bilder für `doppelpendel` · offen (23.12.2026)
 

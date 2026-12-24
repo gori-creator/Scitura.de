@@ -877,6 +877,22 @@ export const physik: Subject = {
                 ['star', 'stars', 'Hertzsprung–Russell diagram', 'HR diagram', 'main sequence', 'red giant', 'supergiant', 'white dwarf', 'luminosity', 'surface temperature', 'spectral class', 'Stefan–Boltzmann law', 'Wien’s displacement law', 'Planck', 'black body', 'stellar evolution', 'supernova', 'neutron star', 'black hole', 'planetary nebula', 'parallax', 'parsec', 'light year', 'absolute magnitude', 'Sun', 'Betelgeuse', 'Sirius'],
               ),
             },
+            {
+              id: 'schleifenbahn',
+              status: 'ready',
+              slug: L('schleifenbahn-planeten-himmel', 'planetary-retrograde-loop'),
+              title: L('Schleifenbahnen der Planeten', 'Retrograde loops of the planets'),
+              summary: L(
+                'Mars läuft vor den Sternen eine Weile rückwärts und zieht eine Schleife. Von oben ist der Grund einfach: Die Erde überholt ihn. Mit Weltbildern, Stellungen und Venusphasen.',
+                'For a while Mars moves backwards against the stars and traces a loop. Seen from above the reason is simple: Earth overtakes it. With world views, configurations and the phases of Venus.',
+              ),
+              grades: [9, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-System', 'P-BK-Wechselwirkung'],
+              keywords: L(
+                ['Schleifenbahn', 'rückläufig', 'rechtläufig', 'Opposition', 'Konjunktion', 'Elongation', 'Sichtbarkeit', 'Abendhimmel', 'Morgenhimmel', 'Planet', 'Mars', 'Venus', 'Jupiter', 'Saturn', 'Ekliptik', 'heliozentrisch', 'geozentrisch', 'Weltbild', 'synodische Umlaufzeit', 'Sternhimmel', 'Orientierung am Himmel', 'Epizykel', 'Deferent', 'Kopernikus', 'Ptolemäus', 'Venusphasen', 'Galilei', 'untere Konjunktion', 'Quadratur', 'Merkur', 'Bahnneigung', 'Knoten'],
+                ['retrograde loop', 'retrograde', 'prograde', 'opposition', 'conjunction', 'elongation', 'visibility', 'evening sky', 'morning sky', 'planet', 'Mars', 'Venus', 'Jupiter', 'Saturn', 'ecliptic', 'heliocentric', 'geocentric', 'world view', 'synodic period', 'night sky', 'orientation in the sky', 'epicycle', 'deferent', 'Copernicus', 'Ptolemy', 'phases of Venus', 'Galileo', 'inferior conjunction', 'quadrature', 'Mercury', 'inclination', 'node'],
+              ),
+            },
           ],
         },
         {
@@ -953,6 +969,22 @@ export const physik: Subject = {
               keywords: L(
                 ['spezielle Relativitätstheorie', 'Relativitätstheorie', 'Einstein', 'Postulate', 'Relativitätsprinzip', 'Lichtgeschwindigkeit', 'Konstanz der Lichtgeschwindigkeit', 'Lichtuhr', 'Zeitdilatation', 'Eigenzeit', 'Längenkontraktion', 'Ruhelänge', 'Lorentzfaktor', 'Relativität der Gleichzeitigkeit', 'Gleichzeitigkeit', 'Inertialsystem', 'Bezugssystem', 'Myon', 'Höhenstrahlung', 'GPS', 'relativistische Masse', 'Massenzunahme', 'Ruheenergie', 'Gesamtenergie', 'E = mc²', 'relativistischer Impuls', 'Teilchenbeschleuniger', 'Weltbild'],
                 ['special relativity', 'theory of relativity', 'Einstein', 'postulates', 'principle of relativity', 'speed of light', 'constancy of the speed of light', 'light clock', 'time dilation', 'proper time', 'length contraction', 'rest length', 'Lorentz factor', 'relativity of simultaneity', 'simultaneity', 'inertial frame', 'frame of reference', 'muon', 'cosmic rays', 'GPS', 'relativistic mass', 'mass increase', 'rest energy', 'total energy', 'E = mc²', 'relativistic momentum', 'particle accelerator', 'world view'],
+              ),
+            },
+            {
+              id: 'minkowski',
+              status: 'ready',
+              slug: L('minkowski-diagramm-lorentz-transformation', 'minkowski-diagram-lorentz-transformation'),
+              title: L('Minkowski-Diagramm und Lorentz-Transformation', 'Minkowski diagram and Lorentz transformation'),
+              summary: L(
+                'Raum und Zeit in einem Bild: Weltlinien lesen, die gekippten Achsen eines bewegten Beobachters zeichnen und sehen, warum Gleichzeitigkeit relativ ist. Mit Kausalität und Zwillingen.',
+                'Space and time in one picture: read world lines, draw the tilted axes of a moving observer and see why simultaneity is relative. With causality and twins.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-K', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Minkowski-Diagramm', 'Raum-Zeit-Diagramm', 'Raumzeit', 'Weltlinie', 'Ereignis', 'Lichtkegel', 'Lorentz-Transformation', 'Lorentz-Faktor', 'Bezugssystem', 'Inertialsystem', 'Relativität der Gleichzeitigkeit', 'Zeitdilatation', 'Längenkontraktion', 'Kausalität', 'zeitartig', 'raumartig', 'lichtartig', 'Raumzeit-Intervall', 'Eigenzeit', 'Zwillingsparadoxon', 'Zwillingsparadox', 'Geschwindigkeitsaddition', 'Lichtgeschwindigkeit', 'spezielle Relativitätstheorie'],
+                ['Minkowski diagram', 'spacetime diagram', 'spacetime', 'world line', 'event', 'light cone', 'Lorentz transformation', 'Lorentz factor', 'frame of reference', 'inertial frame', 'relativity of simultaneity', 'time dilation', 'length contraction', 'causality', 'timelike', 'spacelike', 'lightlike', 'spacetime interval', 'proper time', 'twin paradox', 'velocity addition', 'speed of light', 'special relativity'],
               ),
             },
           ],
