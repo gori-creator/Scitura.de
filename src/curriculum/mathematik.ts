@@ -1798,6 +1798,22 @@ export const mathematik: Subject = {
               ['differential equation', 'ODE', 'direction field', 'slope field', 'initial value problem', 'solution curve', 'Euler method', 'Heun method', 'Runge–Kutta', 'step size', 'exponential growth', 'bounded growth', 'logistic growth', 'cooling', 'oscillation', 'damping', 'phase plane', 'isocline', 'separation of variables'],
             ),
           },
+          {
+            id: 'dynamische-systeme',
+            status: 'ready',
+            slug: L('dynamische-systeme-chaos-fraktale', 'dynamical-systems-chaos-fractals'),
+            title: L('Dynamische Systeme, Chaos und Fraktale', 'Dynamical systems, chaos and fractals'),
+            summary: L(
+              'Hasen und Füchse schwingen im Wechsel. Eine einfache Wachstumsformel wird ab einem bestimmten Faktor unvorhersagbar, und Fraktale wiederholen sich im Kleinen.',
+              'Hares and foxes oscillate in turn. A simple growth formula becomes unpredictable beyond a certain factor, and fractals repeat themselves on a small scale.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-K3', 'M-K5'],
+            keywords: L(
+              ['dynamisches System', 'Räuber-Beute-Modell', 'Lotka-Volterra', 'Phasendiagramm', 'Richtungsfeld', 'Gleichgewicht', 'logistische Folge', 'logistische Gleichung', 'Spinnwebdiagramm', 'Feigenbaum-Diagramm', 'Periodenverdopplung', 'Chaos', 'Empfindlichkeit', 'Fraktal', 'Koch-Schneeflocke', 'Sierpinski-Dreieck', 'Cantor-Menge', 'Selbstähnlichkeit', 'fraktale Dimension', 'Küstenlänge', 'Mandelbrot-Menge'],
+              ['dynamical system', 'predator-prey model', 'Lotka-Volterra', 'phase diagram', 'direction field', 'equilibrium', 'logistic map', 'logistic equation', 'cobweb diagram', 'Feigenbaum diagram', 'period doubling', 'chaos', 'sensitivity', 'fractal', 'Koch snowflake', 'Sierpinski triangle', 'Cantor set', 'self-similarity', 'fractal dimension', 'coastline length', 'Mandelbrot set'],
+            ),
+          },
         ]),
         topic('weiterfuehrend', L('Weiterführend (Hochschule)', 'Further topics (university)'), [
           {

@@ -1,5 +1,45 @@
 # Bilder-Wunschliste
 
+## Runde 160 · Mathematik: Bilder für `dynamische-systeme` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r160-<lauf>`.
+
+Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos zeigen Tiere und Naturformen dazu (Selbstähnlichkeit dort immer nur näherungsweise). 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/dynamische-systeme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schneeschuhhase.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 2 | `luchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 3 | `fuchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 4 | `farn.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 5 | `felsenkueste.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 6 | `flussdelta.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 7 | `blitz.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 8 | `winterbaum.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 9 | `koralle.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 10 | `marienkaefer.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 11 | `hecht.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 12 | `feldstation.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 13 | `dynamische-systeme.png` (Titelbild) | 1600 × 900 | deckend | vorschau | mittel | offen |
+
+**Prompts**
+
+1. > A snowshoe hare in its brown summer coat with large hind feet, sitting, full body, side view
+2. > A Canada lynx with tufted ears and short tail, standing, full body, side view
+3. > A red fox standing, full body with bushy tail, side view
+4. > A single large fern frond showing its repeatedly divided leaflets, seen flat from above
+5. > Aerial view straight down on a short piece of rocky coastline with many small bays and headlands, blue water and green-brown rock, the piece of land cut out as one compact tile
+6. > Aerial view straight down on a river delta with repeatedly branching channels through flat land, cut out as one compact tile
+7. > A single branched lightning bolt with several side branches, as a compact tile of dark evening sky
+8. > A single leafless broad-leaved tree in winter with clearly visible repeatedly forking branches, full tree
+9. > A branching coral colony, single piece, side view
+10. > A seven-spotted ladybird on a green leaf next to a few small aphids, close-up
+11. > A northern pike swimming, full body, side view
+12. > A small automatic weather station with anemometer and white radiation shield on a tripod
+13. Titelbild: Prompt in `docs/VORSCHAUBILDER.md`, Eintrag „Dynamische Systeme, Chaos und Fraktale“, Ablage `incoming/vorschau/dynamische-systeme.png`.
+
 ## Runde 159 · Mathematik: Bilder für `zahlensysteme` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r159-<lauf>`.
