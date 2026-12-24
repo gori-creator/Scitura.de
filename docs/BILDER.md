@@ -2,6 +2,46 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Solarzelle (`solarzelle`)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `schulmodul` | `src/assets/sims/solarzelle/solarmodul.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/solarmodul.webp` (Prompt dort) |
+| `panel` | `src/assets/sims/solarzelle/solarpanel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/solarpanel.webp` (Prompt dort) |
+| `zelle` | `src/assets/sims/solarzelle/solarzelle.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/solarzelle.webp` (Prompt dort) |
+| `wafer` | `src/assets/sims/solarzelle/siliciumscheibe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/halbleiter-solarzelle/siliciumscheibe.webp` (Prompt dort) |
+| `gartenleuchte` | `src/assets/sims/solarzelle/gartenleuchte.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/diode-transistor/gartenleuchte.webp` (Prompt dort) |
+| `netzgeraet` | `src/assets/sims/solarzelle/netzgeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/ohmsches-gesetz/netzgeraet.webp` (Prompt dort) |
+| `widerstand` | `src/assets/sims/solarzelle/widerstand.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/widerstand.webp` (Prompt dort) |
+| `gluehlampe` | `src/assets/sims/solarzelle/gluehlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/gluehlampe.webp` (Prompt dort) |
+| `halogen` | `src/assets/sims/solarzelle/halogenlampe.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/halogenlampe.webp` (Prompt dort) |
+| `batterie` | `src/assets/sims/solarzelle/batterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/batterie.webp` (Prompt dort) |
+| `autobatterie` | `src/assets/sims/solarzelle/autobatterie.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/autobatterie.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/solarzelle/sonne.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/sonne.webp` (Prompt dort) |
+| `wolken` | `src/assets/sims/solarzelle/wolkenhimmel.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/wolkenhimmel.webp` (Prompt dort) |
+| `winter` | `src/assets/sims/solarzelle/winterlandschaft.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/winterlandschaft.webp` (Prompt dort) |
+| `speicher` | `src/assets/sims/solarzelle/batteriespeicher.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/batteriespeicher.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/solarzelle/hochspannungsmast.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/hochspannungsmast.webp` (Prompt dort) |
+| `eauto` | `src/assets/sims/solarzelle/e-auto.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/e-auto.webp` (Prompt dort) |
+| `ladegeraet` | `src/assets/sims/solarzelle/ladegeraet.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/ladegeraet.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/solarzelle/haus.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/waermekraftmaschine/haus.webp` (Prompt dort) |
+| `thermometer` | `src/assets/sims/solarzelle/thermometer.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/treibhauseffekt/thermometer.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/solarzelle/elektromotor.webp` | wie Vorlage | `solarzelle`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/magnetfeld-spule/elektromotor.webp` (Prompt dort) |
+| `balkon` | `src/assets/sims/solarzelle/balkonkraftwerk.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 1 |
+| `dach` | `src/assets/sims/solarzelle/dachanlage.webp` | 512 × 384 | `solarzelle`: Ertrag, Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 2 |
+| `wechselrichter` | `src/assets/sims/solarzelle/wechselrichter.webp` | 512 × 384 | `solarzelle`: Ertrag, Größte Leistung | gezeichnet; Prompt Runde 156 Nr. 3 |
+| `zaehler` | `src/assets/sims/solarzelle/stromzaehler.webp` | 512 × 384 | `solarzelle`: Ertrag, Üben | gezeichnet; Prompt Runde 156 Nr. 4 |
+| `schieber` | `src/assets/sims/solarzelle/schiebewiderstand.webp` | 512 × 384 | `solarzelle`: Kennlinie, Üben | gezeichnet; Prompt Runde 156 Nr. 5 |
+| `schornstein` | `src/assets/sims/solarzelle/schornstein-dach.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 6 |
+| `laub` | `src/assets/sims/solarzelle/laub-auf-modul.webp` | 512 × 384 | `solarzelle`: Schatten, Üben | gezeichnet; Prompt Runde 156 Nr. 7 |
+| `dose` | `src/assets/sims/solarzelle/anschlussdose.webp` | 512 × 384 | `solarzelle`: Schatten, Schaltung, Üben | gezeichnet; Prompt Runde 156 Nr. 8 |
+| `rechner` | `src/assets/sims/solarzelle/solarrechner.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 9 |
+| `powerbank` | `src/assets/sims/solarzelle/solar-powerbank.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 10 |
+| `automat` | `src/assets/sims/solarzelle/parkscheinautomat.webp` | 512 × 384 | `solarzelle`: Üben | gezeichnet; Prompt Runde 156 Nr. 11 |
+| `satellit` | `src/assets/sims/solarzelle/satellit-solarfluegel.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 12 |
+| `neigung` | `src/assets/sims/solarzelle/neigungsmesser.webp` | 512 × 384 | `solarzelle`: Neigung, Üben | gezeichnet; Prompt Runde 156 Nr. 13 |
 ## Sensoren (Runde 154, 24.12.2026)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 154“. Ersatzgrafiken: `src/simulations/physik/sensoren/tiles.ts`.
