@@ -1,6 +1,6 @@
 /**
  * Gemeinsame Zeichenhilfen aller Ansichten: Schrift, Umbruch, Flächen,
- * Meldung, Legende, Aufteilung der Bühne. Farben nur aus dem Farbschema.
+ * Meldung, Legende, Tabelle, Aufteilung der Bühne. Farben nur aus dem Farbschema.
  * Zahlen werden hier in der Sprache der Seite geschrieben.
  */
 import { drawCard, roundRect, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
@@ -342,35 +342,6 @@ export function areas(v: View, r: Rect, bottom: number): Areas {
 }
 
 /**
- * Eine Tabellenspalte mit einheitlichen Nachkommastellen: so viele, wie der
- * genaueste Wert (höchstens `max`) braucht. Texte bleiben unverändert.
- */
-export function column(v: View, values: readonly (number | string)[], max = 4): string[] {
-  let d = 0;
-  for (const x of values) {
-    if (typeof x !== 'number' || !Number.isFinite(x)) continue;
-    while (d < max && Math.abs(Math.round(x * 10 ** max) / 10 ** max - Math.round(x * 10 ** d) / 10 ** d) > 0.4 / 10 ** max) d++;
-  }
-  return values.map((x) => (typeof x === 'string' ? x : v.fmt.fixed(x, d)));
-}
-
-/** Zahl für die Anzeige: höchstens `d` Nachkommastellen, große Zahlen ohne Rest. */
-export const nf = (v: View, x: number, d = 4): string => v.fmt.num(x, Math.abs(x) >= 1000 ? Math.min(d, 1) : d);
-
-/**
- * Ersatz für Tabelle und Wertekurve in Aufgabenlinks: Beides würde den
- * gesuchten Wert verraten.
- */
-export function veilCard(v: View, r: Rect): void {
-  panel(v, r, 0.04);
-  const h = Math.min(r.h, 110);
-  const box: Rect = { x: r.x, y: r.y + (r.h - h) / 2, w: r.w, h };
-  text(v, '?', box.x + box.w / 2, box.y + 30, { size: 24, weight: 700, align: 'center', color: v.th.series[0]! });
-  const s = v.say('Die Ergebnisse sind ausgeblendet, damit du selbst rechnen kannst.', 'The results are hidden so that you can do the calculation yourself.');
-  wrap(v, s, box.w - 24, 13).forEach((ln, i) => text(v, ln, box.x + box.w / 2, box.y + 56 + i * 18, { size: 13, align: 'center', color: v.th.muted }));
-}
-
-/**
  * Arbeitsfläche senkrecht teilen: oben die Zeichnung, unten eine Tabelle mit
  * `rows` Zeilen. Die Tabelle bekommt höchstens den Anteil `max`.
  */
@@ -391,31 +362,30 @@ export function halves(r: Rect, gap = 8): [Rect, Rect] {
   ];
 }
 
-/** Formelzeilen in einer getönten Fläche, zentriert; gibt die Höhe zurück. */
-export function formulaBox(v: View, x: number, y: number, w: number, lines: readonly string[], size = 15): number {
-  let k = size;
-  while (k > 11 && lines.some((l) => measure(v, l, k, 700) > w - 20)) k -= 0.5;
-  const rows = lines.flatMap((l) => (measure(v, l, k, 700) > w - 20 ? wrap(v, l, w - 20, k, 700) : [l]));
-  const hs = lineHeights(v, rows, k, 700);
-  const h = hs.reduce((s, l) => s + l.h, 0) + 10;
+/** Kleine Tabelle mit Kopfzeile; erste Spalte links, die anderen rechtsbündig. */
+export function table(v: View, x: number, y: number, w: number, rows: readonly (readonly string[])[], o: { size?: number; widths?: readonly number[] } = {}): number {
+  const size = o.size ?? 13;
+  const cols = rows[0]!.length;
+  const parts = o.widths ?? [1.4, ...Array.from({ length: cols - 1 }, () => 1)];
+  const sum = parts.reduce((a, b) => a + b, 0);
+  const rowH = Math.round(size * 1.75);
+  const h = rows.length * rowH + 6;
   panel(v, { x, y, w, h });
-  let cy = y + 5;
-  rows.forEach((l, i) => {
-    text(v, l, x + w / 2, cy + hs[i]!.asc, { size: k, weight: 700, align: 'center' });
-    cy += hs[i]!.h;
+  rows.forEach((row, r) => {
+    let cx = x + 8;
+    const base = y + 3 + r * rowH + rowH / 2;
+    row.forEach((cell, c) => {
+      const cw = ((w - 16) * parts[c]!) / sum;
+      const weight = r === 0 || c === 0 ? 700 : 500;
+      const k = fitSize(v, cell, cw - 6, size, weight);
+      text(v, cell, c === 0 ? cx : cx + cw, base, { size: k, weight, base: 'middle', align: c === 0 ? 'left' : 'right', color: r === 0 ? v.th.muted : v.th.text });
+      cx += cw;
+    });
+    if (r === 0) {
+      v.g.fillStyle = withAlpha(v.th.text, 0.18);
+      v.g.fillRect(x + 8, y + 3 + rowH, w - 16, 1);
+    }
   });
   return h;
 }
-
-/** Höhe, die `formulaBox` belegen wird. */
-export function formulaHeight(v: View, w: number, lines: readonly string[], size = 15): number {
-  let k = size;
-  while (k > 11 && lines.some((l) => measure(v, l, k, 700) > w - 20)) k -= 0.5;
-  const rows = lines.flatMap((l) => (measure(v, l, k, 700) > w - 20 ? wrap(v, l, w - 20, k, 700) : [l]));
-  return lineHeights(v, rows, k, 700).reduce((s, l) => s + l.h, 0) + 10;
-}
-
-export const fmtInt = (v: Pick<View, 'fmt'>, x: number): string => v.fmt.num(x, 0);
-
-/** Geld: immer zwei Nachkommastellen und das Eurozeichen. */
-export const euro = (v: Pick<View, 'fmt'>, x: number): string => `${v.fmt.fixed(x, 2)} €`;
+export const tableHeight = (rows: number, size = 13): number => rows * Math.round(size * 1.75) + 6;

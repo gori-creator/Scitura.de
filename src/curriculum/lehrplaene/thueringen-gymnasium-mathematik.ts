@@ -631,6 +631,7 @@ export const thueringenGymnasiumMathematik: StateCurriculum = {
                 'Körper im Zweitafelbild, in Parallel- und Zentralprojektion und im Schrägbild darstellen.',
                 'Drawing solids in two-view projection, parallel and central projection and in oblique view.',
               ),
+              simulations: ['bauzeichnungen'],
             },
             {
               code: '2.4.7.5',

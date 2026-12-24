@@ -328,6 +328,7 @@ const K9: CurriculumUnit[] = [
     code: 'W3',
     title: L('Baupläne und Bauzeichnungen (Wahlbereich)', 'Building plans and technical drawings (optional)'),
     summary: L('Parallelprojektionen und wahre Größen in Bauzeichnungen.', 'Parallel projections and true sizes in technical drawings.'),
+    simulations: ['bauzeichnungen'],
   },
 ];
 

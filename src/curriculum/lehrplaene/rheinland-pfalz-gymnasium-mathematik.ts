@@ -541,7 +541,7 @@ const KS_9_10_UNITS: CurriculumUnit[] = [
           'Schrägbilder und Netze von Pyramide und Kegel zeichnen und mit dem Körper in Beziehung setzen.',
           'Drawing oblique views and nets of pyramids and cones and relating them to the solid.',
         ),
-        simulations: ['pyramide-kegel-kugel'],
+        simulations: ['pyramide-kegel-kugel', 'bauzeichnungen'],
       },
     ],
   },

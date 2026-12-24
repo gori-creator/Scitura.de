@@ -597,6 +597,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Kerncurriculum',
     },
     'nordrhein-westfalen-gymnasium-mathematik': {
+      bauzeichnungen: 'Schrägbilder werden nur in den Klassen 5/6 genannt; Baupläne, Ansichten und wahre Größe kommen in den erfassten Lernbereichen der Klassen 8 bis 10 nicht vor.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -636,6 +637,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Lehrplan (Hochschule)',
     },
     'saarland-gymnasium-mathematik': {
+      bauzeichnungen: 'Schrägbilder werden nur in Klasse 5 genannt; Baupläne, Ansichten und wahre Größe kommen in den erfassten Lernbereichen der Klassen 8 bis 10 nicht vor.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',

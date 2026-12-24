@@ -272,7 +272,7 @@ export const mecklenburgVorpommernGymnasiumMathematik: StateCurriculum = {
             'Prisma, Pyramide und Zylinder als Schrägbild und Netz darstellen, Volumen und Oberflächeninhalt berechnen; Satz von Cavalieri.',
             'Drawing prisms, pyramids and cylinders as oblique projections and nets, calculating volume and surface area; Cavalieri’s principle.',
           ),
-          simulations: ['koerpernetze', 'prisma-zylinder', 'pyramide-kegel-kugel', 'cavalieri'],
+          simulations: ['koerpernetze', 'prisma-zylinder', 'pyramide-kegel-kugel', 'cavalieri', 'bauzeichnungen'],
         },
       ],
     },
