@@ -2,6 +2,60 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Sensoren (Runde 154, 24.12.2026)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 154“. Ersatzgrafiken: `src/simulations/physik/sensoren/tiles.ts`.
+
+| Bild | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `thermometer` | `src/assets/sims/sensoren/thermometer.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/thermometer.webp` (Prompt dort) |
+| `wasserkocher` | `src/assets/sims/sensoren/wasserkocher.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/kalk/wasserkocher.webp` (Prompt dort) |
+| `kuehlschrank` | `src/assets/sims/sensoren/kuehlschrank.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/logikgatter/kuehlschrank.webp` (Prompt dort) |
+| `heizluefter` | `src/assets/sims/sensoren/heizluefter.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/mikrocontroller/heizluefter.webp` (Prompt dort) |
+| `heizung` | `src/assets/sims/sensoren/hausheizung.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/hausheizung.webp` (Prompt dort) |
+| `waschmaschine` | `src/assets/sims/sensoren/waschmaschine.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/computer-aufbau/waschmaschine.webp` (Prompt dort) |
+| `buegeleisen` | `src/assets/sims/sensoren/buegeleisen.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/waermeausdehnung/buegeleisen.webp` (Prompt dort) |
+| `bruecke` | `src/assets/sims/sensoren/bruecke.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/3d-modellierung/bruecke.webp` (Prompt dort) |
+| `widerstand` | `src/assets/sims/sensoren/widerstand.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reihe-parallel/widerstand.webp` (Prompt dort) |
+| `steckbrett` | `src/assets/sims/sensoren/steckbrett.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aussagenlogik/steckbrett.webp` (Prompt dort) |
+| `messgeraet` | `src/assets/sims/sensoren/messgeraet.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/batterien-akkus/messgeraet.webp` (Prompt dort) |
+| `gartenleuchte` | `src/assets/sims/sensoren/gartenleuchte.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/diode-transistor/gartenleuchte.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/sensoren/sonne.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/sonne.webp` (Prompt dort) |
+| `mond` | `src/assets/sims/sensoren/mond.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/laser/mond.webp` (Prompt dort) |
+| `handy` | `src/assets/sims/sensoren/handy.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/handy.webp` (Prompt dort) |
+| `personenwaage` | `src/assets/sims/sensoren/personenwaage.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/newtonsche-gesetze/personenwaage.webp` (Prompt dort) |
+| `digitalwaage` | `src/assets/sims/sensoren/digitalwaage.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/dichte-auftrieb/digitalwaage.webp` (Prompt dort) |
+| `gewicht` | `src/assets/sims/sensoren/gewicht.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelpendel/gewicht.webp` (Prompt dort) |
+| `fahrradrad` | `src/assets/sims/sensoren/fahrradrad.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelpendel/fahrradrad.webp` (Prompt dort) |
+| `delfin` | `src/assets/sims/sensoren/delfin.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/entscheidungsbaum/delfin.webp` (Prompt dort) |
+| `fledermaus` | `src/assets/sims/sensoren/fledermaus.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/entscheidungsbaum/fledermaus.webp` (Prompt dort) |
+| `stabmagnet` | `src/assets/sims/sensoren/stabmagnet.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/induktion/stabmagnet.webp` (Prompt dort) |
+| `haengelampe` | `src/assets/sims/sensoren/haengelampe.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/farben/haengelampe.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/sensoren/ventilator.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/brennstoffzelle/ventilator.webp` (Prompt dort) |
+| `auto` | `src/assets/sims/sensoren/auto.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aenderungsrate/auto.webp` (Prompt dort) |
+| `haustuer` | `src/assets/sims/sensoren/haustuer.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/haustuer.webp` (Prompt dort) |
+| `parkhaus` | `src/assets/sims/sensoren/parkhaus.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/logikgatter/parkhaus.webp` (Prompt dort) |
+| `becherglas` | `src/assets/sims/sensoren/becherglas.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/kalorimetrie/becherglas.webp` (Prompt dort) |
+| `heizplatte` | `src/assets/sims/sensoren/heizplatte.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/gasgesetze/heizplatte.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/sensoren/lineal.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/freier-fall/lineal.webp` (Prompt dort) |
+| `kraftmesser` | `src/assets/sims/sensoren/kraftmesser.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/dichte-auftrieb/kraftmesser.webp` (Prompt dort) |
+| `klingel` | `src/assets/sims/sensoren/klingel.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/aussagenlogik/klingel.webp` (Prompt dort) |
+| `lautsprecher` | `src/assets/sims/sensoren/lautsprecher.webp` | wie Vorlage | `sensoren`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/abtasten/lautsprecher.webp` (Prompt dort) |
+| `ntc` | `src/assets/sims/sensoren/heissleiter.webp` | 512 × 384 | `sensoren`: Kennlinien, Was ist ein Sensor, Üben | gezeichnet (dunkle Perle mit zwei Drähten); Prompt: A small bead-type NTC thermistor (a tiny dark epoxy drop) with two long thin wire leads, seen from the side, macro view (Runde 154) |
+| `pt100` | `src/assets/sims/sensoren/platin-messfuehler.webp` | 512 × 384 | `sensoren`: Kennlinien, Üben | gezeichnet (Metallrohr mit Kabel); Prompt: A stainless steel temperature probe (PT100 style): a thin polished metal tube with a short flexible cable, lying diagonally (Runde 154) |
+| `ldr` | `src/assets/sims/sensoren/fotowiderstand.webp` | 512 × 384 | `sensoren`: Kennlinien, Was ist ein Sensor, Teiler, Schalten, Üben | gezeichnet (runde Scheibe mit Zickzack); Prompt: A photoresistor (LDR): a small round component with the typical orange-brown serpentine track on top and two wire legs, macro view from a slight angle (Runde 154) |
+| `thermostat` | `src/assets/sims/sensoren/raumthermostat.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Schalten, Üben | gezeichnet (Gehäuse mit Drehrad); Prompt: A generic white wall-mounted room thermostat with one large round dial without any numbers or markings, seen from the front (Runde 154) |
+| `laterne` | `src/assets/sims/sensoren/strassenlaterne.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Schalten, Üben | gezeichnet (Mast mit Leuchte); Prompt: A modern street lamp head on a short piece of pole with a small round light sensor on top, switched off, seen from the side (Runde 154) |
+| `ultraschall` | `src/assets/sims/sensoren/ultraschall-sensormodul.webp` | 512 × 384 | `sensoren`: Weitere Sensoren, Was ist ein Sensor, Üben | gezeichnet (Platine mit zwei Kapseln); Prompt: A small ultrasonic distance sensor module: a blue circuit board with two round metal transducers side by side and four pins, no printing, seen from the front at a slight angle (Runde 154) |
+| `parksensor` | `src/assets/sims/sensoren/parksensor.webp` | 512 × 384 | `sensoren`: Weitere Sensoren, Was ist ein Sensor | gezeichnet (Stoßstange mit drei Punkten); Prompt: A rear car bumper with four small round parking sensors set into it, seen straight from behind, no number plate, no logo (Runde 154) |
+| `dms` | `src/assets/sims/sensoren/dehnungsmessstreifen.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren, Üben | gezeichnet (Folie mit Mäander); Prompt: A foil strain gauge: a small thin amber plastic foil with a fine metal meander pattern and two solder tabs, macro view from above (Runde 154) |
+| `reed` | `src/assets/sims/sensoren/reedkontakt.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren | gezeichnet (Glasröhrchen mit zwei Zungen); Prompt: A reed switch: a small sealed glass tube with two flat metal reeds inside and a wire at each end, macro view (Runde 154) |
+| `tacho` | `src/assets/sims/sensoren/fahrradcomputer.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren | gezeichnet (Gerät mit Anzeige); Prompt: A generic bicycle computer with a blank dark display, mounted on a short piece of handlebar, no company name (Runde 154) |
+| `hall` | `src/assets/sims/sensoren/hallsensor.webp` | 512 × 384 | `sensoren`: Weitere Sensoren | gezeichnet (schwarzes Gehäuse mit drei Beinen); Prompt: A Hall effect sensor: a small flat black plastic component with three metal legs, macro view from the front, no printing (Runde 154) |
+| `kuechenwaage` | `src/assets/sims/sensoren/kuechenwaage.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Weitere Sensoren, Üben | gezeichnet (Waage mit Schale); Prompt: A flat digital kitchen scale with a stainless steel platform and a blank dark display, empty, no company name (Runde 154) |
+| `fieber` | `src/assets/sims/sensoren/fieberthermometer.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Kennlinien, Üben | gezeichnet (Stab mit Anzeige); Prompt: A digital fever thermometer, white with a blue tip and a blank display, lying diagonally, no company name (Runde 154) |
+| `melder` | `src/assets/sims/sensoren/bewegungsmelder.webp` | 512 × 384 | `sensoren`: Was ist ein Sensor, Üben | gezeichnet (Gehäuse mit Linse); Prompt: A generic white wall-mounted motion detector with a milky faceted infrared lens, seen from the front, no company name (Runde 154) |
+
 ## Laser (Runde 149, 24.12.2026)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 149“. Ersatzgrafiken: `src/simulations/physik/laser/tiles.ts`.
