@@ -45,7 +45,7 @@ const MAX_NETS = 14;
 const VIEWS: Record<Mode, [number, number]> = {
   koerper: [28, 20],
   fuenf: [-90, 52],
-  netz: [-90, 55],
+  netz: [-70, 46],
   euler: [28, 22],
   dual: [28, 20],
   masse: [28, 18],
@@ -91,7 +91,7 @@ export default defineSimulation({
     num('fu', L('Hochklappen', 'Folding up'), 0, 100, 1, 0, is('fuenf'), '%'),
     // Netze
     choice('nt', L('Körper', 'Solid'), platonicOptions, 'hexa', is('netz')),
-    num('nr', L('Netz Nr.', 'Net no.'), 1, MAX_NETS, 1, 1, is('netz')),
+    num('nr', L('Figur Nr.', 'Figure no.'), 1, MAX_NETS, 1, 1, is('netz')),
     num('fa', L('Falten', 'Fold'), 0, 100, 1, 0, is('netz'), '%'),
     // Eulerscher Polyedersatz
     choice('ek', L('Körper', 'Solid'), eulerOptions, 'ikosa', is('euler')),
@@ -250,7 +250,9 @@ export default defineSimulation({
     }
 
     function setView(): void {
-      const [azimuth, elevation] = VIEWS[mode()];
+      const [azimuth, base] = VIEWS[mode()];
+      // Die Delle sieht man nur von weiter oben
+      const elevation = mode() === 'koerper' && p.so === 'delle' ? 58 : base;
       view.setInitialView({ azimuth, elevation });
       view.setCamera({ azimuth, elevation });
     }
@@ -332,8 +334,9 @@ export default defineSimulation({
           tries = 0;
         }
         if (changed.has('qa') && verdict !== 'ok') verdict = null;
-        if (p.mode !== lastMode || (first && lastMode)) {
-          lastMode = p.mode;
+        const viewKey = `${p.mode}:${p.so === 'delle'}`;
+        if (viewKey !== lastMode || (first && lastMode)) {
+          lastMode = viewKey;
           setView();
         }
         refresh();

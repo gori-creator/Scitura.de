@@ -22,7 +22,7 @@ const TILES: Record<PlatonicId | CounterId, [ImageKey, ImageKey]> = {
   tetra: ['teebeutel', 'verpackung'],
   hexa: ['spielwuerfel', 'holzwuerfel'],
   okta: ['alaun', 'fluoritokta'],
-  dodeka: ['kalender', 'pyritdodeka'],
+  dodeka: ['kalender', 'holzkoerper'],
   ikosa: ['wuerfelsatz', 'kuppel'],
   doppel: ['papiermodell', 'holzkoerper'],
   delle: ['holzkoerper', 'papiermodell'],
@@ -51,7 +51,7 @@ const MARK_NAME: Record<'f' | 'e' | 'k', [string, string]> = { f: ['Flächen', '
 
 export function bodyMessage(v: Pick<View, 'say' | 'veiled'>, s: BodyState): Message {
   if (s.id === 'doppel') return { tone: 'no', text: v.say('Sechs gleichseitige Dreiecke, aber nicht platonisch: An zwei Ecken treffen sich 3, an drei Ecken 4 Flächen.', 'Six equilateral triangles, but not platonic: 3 faces meet at two vertices, 4 at three vertices.') };
-  if (s.id === 'delle') return { tone: 'no', text: v.say('20 gleichseitige Dreiecke, überall 5 an der Ecke – trotzdem nicht platonisch: eine Spitze ist eingedrückt, der Körper ist nicht konvex.', '20 equilateral triangles, 5 at every vertex – still not platonic: one tip is pushed in, so the solid is not convex.') };
+  if (s.id === 'delle') return { tone: 'no', text: v.say('20 gleichseitige Dreiecke, überall 5 an der Ecke – trotzdem nicht platonisch: eine Spitze ist eingedrückt (farbige Flächen), der Körper ist nicht konvex.', '20 equilateral triangles, 5 at every vertex – still not platonic: one tip is pushed in, so the solid is not convex.') };
   const [p, q] = SCHLAEFLI[s.id];
   if (s.mark !== 'keine' && shownCount(s) >= markTotal(s) && !v.veiled) {
     const [de, en] = MARK_NAME[s.mark];
@@ -67,6 +67,14 @@ export function bodyResult(v: Pick<View, 'say'>, s: BodyState): string {
   return v.say(`${c.f} Flächen, ${c.e} Ecken, ${c.k} Kanten`, `${c.f} faces, ${c.e} vertices, ${c.k} edges`);
 }
 
+/** Färbt die fünf Flächen der Delle, damit man sie als Vertiefung erkennt. */
+function dentColor(p: Poly, s: BodyState, v: View): ((f: number) => string | undefined) | undefined {
+  if (s.id !== 'delle') return undefined;
+  const far = p.vertices.map((q) => Math.hypot(...q));
+  const apex = far.indexOf(Math.min(...far));
+  return (f) => (p.faces[f]!.includes(apex) ? v.th.series[1]! : undefined);
+}
+
 export function drawBodies(v: View, r: Rect, s: BodyState): void {
   const p = solid(s.id);
   const total = markTotal(s);
@@ -75,18 +83,19 @@ export function drawBodies(v: View, r: Rect, s: BodyState): void {
   titleRow(v, bodyName(v.lang, s.id), r.w, right);
   const bottom = footer(v, r, bodyMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
-  drawTiles(v, tiles, TILES[s.id]);
+  // Bei Aufgabenlinks keine Bildunterschrift, die Zahlen verrät
+  drawTiles(v, tiles, v.veiled ? ['holzkoerper', 'lupe'] : TILES[s.id]);
   const extra = v.compact && right ? 18 : 0;
   if (extra) text(v, right, main.x + main.w / 2, main.y + 12, { size: 13, weight: 700, align: 'center', color: v.th.series[1]! });
   const [upper, table] = stack({ x: main.x, y: main.y + extra, w: main.w, h: main.h - extra }, tableHeight(5) + 2, 0.4);
 
   const order = s.mark === 'keine' ? [] : countOrder(p, s.mark).slice(0, n);
   const set = new Set(order);
-  v.three(upper, radiusOf(p) * 1.08, (pr, g) => {
+  v.three(upper, radiusOf(p) * (s.id === 'doppel' ? 1.3 : 1.08), (pr, g) => {
     const front = drawSolid(g, pr, p, v.th, {
       hidden: s.hidden,
       color: s.id === 'doppel' || s.id === 'delle' ? v.th.series[3]! : v.th.series[0]!,
-      faceColor: s.mark === 'f' ? (f) => (set.has(f) ? v.th.series[1]! : undefined) : undefined,
+      faceColor: s.mark === 'f' ? (f) => (set.has(f) ? v.th.series[1]! : undefined) : dentColor(p, s, v),
       markEdges: s.mark === 'k' ? set : undefined,
       markVertices: s.mark === 'e' ? set : undefined,
       dots: s.mark !== 'e',

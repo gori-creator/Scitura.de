@@ -128,7 +128,7 @@ function drawFan(v: View, pr: Projector, g: CanvasRenderingContext2D, s: VertexS
       line(g, prev, next, v.th.series[1]!, 2.5, [5, 4]);
       prev = next;
     }
-    const [x, y] = at((from + to) / 2, 0.98);
+    const [x, y] = at((from + to) / 2, gap < 100 ? 1.36 : 1);
     text(v, `${v.say('Lücke', 'gap')} ${v.fmt.num(gap, 0)}°`, x, y, { size: 12, weight: 700, align: 'center', base: 'middle', color: v.th.series[1]! });
   }
 }

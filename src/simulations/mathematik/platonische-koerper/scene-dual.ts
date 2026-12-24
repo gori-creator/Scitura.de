@@ -19,7 +19,7 @@ export function dualMessage(v: Pick<View, 'say' | 'veiled'>, s: DualState): Mess
   if (s.t >= 0.999) return { tone: 'ok', text: v.say('Die Kanten beider Körper kreuzen sich in ihren Mitten: je eine Kante außen zu einer innen.', 'The edges of the two solids cross at their midpoints: one outer edge for each inner one.') };
   return s.id === 'tetra'
     ? { tone: 'ok', text: v.say('Das Tetraeder ist zu sich selbst dual: innen steckt wieder ein Tetraeder.', 'The tetrahedron is its own dual: inside there is another tetrahedron.') }
-    : { tone: 'ok', text: v.say(`Die Flächenmitten von ${NAMES[s.id].de} bilden ein ${NAMES[d].de}: Flächen und Ecken tauschen die Plätze.`, `The face centres of the ${NAMES[s.id].en.toLowerCase()} form a ${NAMES[d].en.toLowerCase()}: faces and vertices swap places.`) };
+    : { tone: 'ok', text: v.say(`Die Flächenmitten ${s.id === 'hexa' ? 'eines Würfels' : `eines ${NAMES[s.id].de}s`} bilden ${d === 'hexa' ? 'einen' : 'ein'} ${NAMES[d].de}: Flächen und Ecken tauschen die Plätze.`, `The face centres of the ${NAMES[s.id].en.toLowerCase()} form a ${NAMES[d].en.toLowerCase()}: faces and vertices swap places.`) };
 }
 export function dualResult(v: Pick<View, 'say' | 'lang'>, s: DualState): string {
   return `${v.say('Dual zu', 'Dual of')} ${NAMES[s.id][v.lang]}: ${NAMES[DUAL_OF[s.id]][v.lang]}`;
@@ -43,7 +43,8 @@ export function drawDual(v: View, r: Rect, s: DualState): void {
     list.forEach((e, i) => {
       if (!seen(i)) line(g, pts[e.a]!, pts[e.b]!, withAlpha(v.th.text, 0.45), 1.3, [5, 5]);
     });
-    drawSolid(g, pr, inner, v.th, { color: v.th.series[1]!, alpha: 0.6, lineWidth: 1.8 });
+    // Bei Aufgabenlinks nur die Flächenmitten: der innere Körper wäre die Lösung
+    if (!v.veiled) drawSolid(g, pr, inner, v.th, { color: v.th.series[1]!, alpha: 0.6, lineWidth: 1.8 });
     outer.faces.forEach((face, f) => {
       if (front[f]) fillFace(g, face.map((i) => pts[i]!), v.th.series[0]!, 0.1, 0, v.th);
     });
@@ -54,7 +55,7 @@ export function drawDual(v: View, r: Rect, s: DualState): void {
     outer.faces.forEach((_, f) => {
       const c = centroid(facePoints(outer, f));
       const [x, y] = pr.px(c);
-      if (front[f]) dotAt(g, x, y, 4.5, v.th.series[0]!);
+      if (front[f] && s.t < 0.999) dotAt(g, x, y, 4.5, v.th.series[0]!);
     });
     if (s.t < 0.999)
       for (const q of inner.vertices) {

@@ -39,7 +39,7 @@ export function netResult(v: Pick<View, 'say'>, s: NetState): string {
 export function drawNets(v: View, r: Rect, s: NetState): void {
   const cat = catalog(s.id);
   const nr = netNo(s);
-  titleRow(v, `${NAMES[s.id][v.lang]}: ${v.say('Netz', 'net')} ${nr} ${v.say('von', 'of')} ${cat.nets.length}`, r.w, `${v.say('gefaltet', 'folded')} ${v.fmt.num(Math.round(s.t * 100), 0)} %`);
+  titleRow(v, `${NAMES[s.id][v.lang]}: ${v.say('Figur', 'figure')} ${nr} ${v.say('von', 'of')} ${cat.nets.length}`, r.w, `${v.say('gefaltet', 'folded')} ${v.fmt.num(Math.round(s.t * 100), 0)} %`);
   const bottom = footer(v, r, netMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
   drawTiles(v, tiles, ['faltschachtel', 'papiermodell']);

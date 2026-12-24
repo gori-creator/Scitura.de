@@ -61,7 +61,10 @@ function sphere(g: CanvasRenderingContext2D, pr: Projector, r: number, color: st
 }
 
 export function drawMeasure(v: View, r: Rect, s: MeasureState): void {
-  titleRow(v, `${NAMES[s.id][v.lang]}: ${s.same === 'kante' ? v.say('gleiche Kante', 'same edge') : v.say('gleiches Volumen', 'same volume')}`, r.w, `a = ${v.fmt.fixed(measured(s, s.id).a, s.same === 'kante' ? 1 : 2)} cm`);
+  const edge = `a = ${v.fmt.fixed(measured(s, s.id).a, s.same === 'kante' ? 1 : 2)} cm`;
+  const what = s.same === 'kante' ? v.say('gleiche Kante', 'same edge') : v.say('gleiches Volumen', 'same volume');
+  // Schmal hat die Titelzeile keinen Platz rechts: die Kante steht dann im Titel
+  titleRow(v, v.compact ? `${NAMES[s.id][v.lang]}: ${edge}` : `${NAMES[s.id][v.lang]}: ${what}`, r.w, v.compact ? '' : edge);
   const bottom = footer(v, r, measureMessage(v, s));
   const { main, tiles } = areas(v, r, bottom);
   drawTiles(v, tiles, ['orange', s.id === 'hexa' ? 'kupferwuerfel' : 'dose']);

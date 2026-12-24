@@ -150,6 +150,8 @@ export function drawSolid(g: CanvasRenderingContext2D, pr: Projector, p: Poly, t
       g.lineJoin = 'round';
       g.stroke();
       g.restore();
+      // Eckpunkte mit der Fläche zeichnen, damit spätere Flächen sie verdecken
+      if (o.dots) for (const i of p.faces[f]!) dotAt(g, pts[i]![0], pts[i]![1], 3, th.text);
     }
     list.forEach((e, i) => {
       if (marked(i)) stroke(i, true);
@@ -162,7 +164,7 @@ export function drawSolid(g: CanvasRenderingContext2D, pr: Projector, p: Poly, t
     if (!mark && !o.dots) return;
     const [x, y] = pts[i]!;
     if (mark) dotAt(g, x, y, seenVertex(i) ? 6.5 : 5, seenVertex(i) ? (o.markColor ?? th.series[1]!) : withAlpha(o.markColor ?? th.series[1]!, 0.55));
-    else if (seenVertex(i)) dotAt(g, x, y, 3, th.text);
+    else if (convex && seenVertex(i)) dotAt(g, x, y, 3, th.text);
   });
   return front;
 }

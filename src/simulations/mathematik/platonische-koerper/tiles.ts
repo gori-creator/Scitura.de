@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { panel, text, wrap, L, type Txt, type View } from './common';
-import { archimedean, platonic, prism, scale, type ArchId, type PlatonicId, type Poly, PLATONIC_IDS, centroid, facePoints } from './model';
+import { archimedean, platonic, prism, scale, type ArchId, type PlatonicId, type Poly, PLATONIC_IDS, centroid, facePoints, hull, type V3 } from './model';
 import { dotAt, drawSolid, fixedProjector, line, radiusOf } from './render';
 
 export const IMAGES = {
@@ -172,9 +172,24 @@ function drawFallback(v: View, r: Rect, key: ImageKey): void {
       drawSolid(g, pr, platonic('tetra'), th, { color: th.series[key === 'teebeutel' ? 2 : 1]!, alpha: 0.4, lineWidth: 1.5 });
       return;
     }
-    case 'pyritdodeka':
+    case 'pyritdodeka': {
+      // Pyritoeder: zwölf Fünfecke, die nicht regelmäßig sind
+      const h = 0.45;
+      const pts: V3[] = [];
+      for (const a of [-1, 1]) {
+        for (const b of [-1, 1]) {
+          for (const c of [-1, 1]) pts.push([a, b, c]);
+          const x = a * (1 + h);
+          const y = b * (1 - h * h);
+          pts.push([0, x, y], [y, 0, x], [x, y, 0]);
+        }
+      }
+      const p = hull(pts);
+      drawSolid(g, fixedProjector(r, radiusOf(p) * 1.05, 24, 18), p, th, { color: th.series[3]!, alpha: 0.45, lineWidth: 1.5 });
+      return;
+    }
     case 'kalender':
-      return solidTile(v, r, 'dodeka', key === 'kalender' ? 1 : 3);
+      return solidTile(v, r, 'dodeka', 1);
     case 'virus': {
       const pr = fixedProjector(r, radiusOf(platonic('ikosa')) * 1.12);
       const p = platonic('ikosa');

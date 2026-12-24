@@ -218,7 +218,7 @@ const archimedean: Maker = (rand, r) => {
   const c = counts(p);
   const deg = ARCH_FACES[id];
   const what = pick(rand, ['e', 'k'] as const);
-  const list = (l: Lang) => kinds.map(([sides, num]) => `${num} ${POLYGON[sides]![l]}`).join(l === 'de' ? ' und ' : ' and ');
+  const list = (l: Lang) => kinds.map(([sides, num]) => `${num} ${POLYGON[sides]![l]}${l === 'de' ? 'n' : ''}`).join(l === 'de' ? ' und ' : ' and ');
   const sum = kinds.map(([sides, num]) => `${num}·${sides}`).join(' + ');
   const total = kinds.reduce((s, [sides, num]) => s + sides * num, 0);
   return {
@@ -264,7 +264,7 @@ const impossible: Maker = (rand) => {
   const good = shuffle(rand, [[3, 3], [3, 4], [3, 5], [4, 3], [5, 3]] as const).slice(0, 3);
   const sum = bad[1] * interiorAngle(bad[0]);
   return {
-    question: L('Aus welcher Anordnung kann keine Ecke eines Körpers entstehen, bei dem alle Flächen nach außen gewölbt liegen (konvex)?', 'Which arrangement cannot become a vertex of a convex solid?'),
+    question: L('Aus welcher Anordnung kann keine Ecke eines konvexen Körpers entstehen?', 'Which arrangement cannot become a vertex of a convex solid?'),
     ...choose(rand, vertexOption(bad[0], bad[1]), good.map((x) => vertexOption(x[0], x[1]))),
     solution: t((n, l) => (l === 'de' ? `${bad[1]} ${POLYGON[bad[0]]!.de} ergeben ${n(sum)}° – nicht weniger als 360°. Die anderen Summen sind kleiner.` : `${bad[1]} ${POLYGON[bad[0]]!.en} give ${n(sum)}° – not less than 360°. The other sums are smaller.`)),
     tiles: ['papiermodell', 'holzkoerper'],

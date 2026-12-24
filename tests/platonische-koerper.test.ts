@@ -7,6 +7,11 @@ import {
 } from '../src/simulations/mathematik/platonische-koerper/model';
 import { allNets, catalog, check, fold, isFlat, NET_TOTAL } from '../src/simulations/mathematik/platonische-koerper/nets';
 import { BASIC, checkTask, makeTask, MAX_TASK, parseNumber, STATEMENTS, TASK_COUNT } from '../src/simulations/mathematik/platonische-koerper/tasks';
+import { bodyMessage } from '../src/simulations/mathematik/platonische-koerper/scene-bodies';
+import { dualMessage } from '../src/simulations/mathematik/platonische-koerper/scene-dual';
+import { EULER_IDS, eulerMessage } from '../src/simulations/mathematik/platonische-koerper/scene-euler';
+import { netNo } from '../src/simulations/mathematik/platonische-koerper/scene-nets';
+import { NAMES } from '../src/simulations/mathematik/platonische-koerper/names';
 import { PRESETS } from '../src/simulations/mathematik/platonische-koerper/presets';
 
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -232,5 +237,25 @@ describe('Beispiele', () => {
     expect(PRESETS.length).toBeGreaterThanOrEqual(10);
     expect(PRESETS.length).toBeLessThanOrEqual(20);
     expect(new Set(PRESETS.map((p) => p.id)).size).toBe(PRESETS.length);
+  });
+});
+
+describe('Aufgabenlinks verraten nichts', () => {
+  const blind = { say: (de: string) => de, veiled: true, lang: 'de' as const, fmt: undefined as never };
+
+  it('Ergebnisse stehen nicht in den Meldungen', () => {
+    for (const id of PLATONIC_IDS) {
+      expect(dualMessage(blind, { id, t: 0 }).text).not.toContain(NAMES[DUAL_OF[id]].de + ':');
+      const text = bodyMessage(blind, { id, mark: 'keine', n: 30, hidden: true }).text;
+      expect(text).not.toMatch(/\d/);
+    }
+    for (const id of EULER_IDS) expect(eulerMessage(blind, { id, n: 5, show: 'alle' }).text).not.toMatch(/\d{2}/);
+  });
+
+  it('Zahl der Figur wird bei kaputten Links begrenzt', () => {
+    expect(netNo({ id: 'hexa', nr: -3 })).toBe(1);
+    expect(netNo({ id: 'hexa', nr: 999 })).toBe(catalog('hexa').nets.length);
+    expect(netNo({ id: 'tetra', nr: 14 })).toBe(catalog('tetra').nets.length);
+    expect(netNo({ id: 'ikosa', nr: 2.4 })).toBe(2);
   });
 });

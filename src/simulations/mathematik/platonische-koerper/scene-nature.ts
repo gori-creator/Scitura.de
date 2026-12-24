@@ -99,15 +99,15 @@ function methane(v: View, r: Rect): void {
       text(v, label, q[0]!, q[1]! + 0.5, { size: 13, weight: 700, align: 'center', base: 'middle', color: ink });
     };
     const rad = Math.max(12, pr.scale * 0.17);
+    // Hintere Atome, dann die vorderen Bindungen, dann C und zuletzt die vorderen H
     for (const h of order.filter((h) => h[2] >= c[2])) {
       line(g, c, h, v.th.muted, 6);
       atom(h, rad, v.th.series[0]!, 'H', v.th.bg);
     }
+    const front = order.filter((h) => h[2] < c[2]);
+    for (const h of front) line(g, c, h, v.th.muted, 6);
     atom(c, rad * 1.35, v.th.text, 'C', v.th.bg);
-    for (const h of order.filter((h) => h[2] < c[2])) {
-      line(g, c, h, v.th.muted, 6);
-      atom(h, rad, v.th.series[0]!, 'H', v.th.bg);
-    }
+    for (const h of front) atom(h, rad, v.th.series[0]!, 'H', v.th.bg);
   });
 }
 
