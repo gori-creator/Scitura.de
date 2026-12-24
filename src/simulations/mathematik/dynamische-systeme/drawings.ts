@@ -175,7 +175,13 @@ export const DRAWINGS = {
     for (const [x, y] of [[54, 68], [72, 78], [86, 66]] as const) p.disc(x, y, 3);
   },
   fuchs: (p: Pen) => {
-    beast(p, p.fill(1, 0.45), 18, 30);
+    const fur = p.fill(3, 0.6);
+    // Buschiger Schwanz mit heller Spitze, spitze Schnauze
+    p.path([[42, 68], [28, 50], [14, 44], [8, 58], [16, 74], [36, 78]], fur, true);
+    p.path([[14, 44], [8, 58], [16, 74], [20, 58]], p.grey, true);
+    beast(p, fur, 20, 0);
+    p.path([[118, 45], [142, 61], [116, 68]], fur, true);
+    p.disc(141, 61, 3);
   },
   farn: (p: Pen) => {
     p.line([30, 108], [60, 66], [100, 34], [142, 14]);
