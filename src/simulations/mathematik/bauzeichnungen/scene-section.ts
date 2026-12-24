@@ -16,6 +16,9 @@ export interface SectionState {
   going: number;
 }
 
+/** „=“, wenn der Wert mit einer Nachkommastelle genau ist, sonst „≈“. */
+const sign = (x: number): string => (Math.abs(x * 10 - Math.round(x * 10)) < 1e-6 ? '=' : '≈');
+
 const WIDTH = 8;
 const WALL = 0.36;
 const SLAB = 0.25;
@@ -32,7 +35,7 @@ export function sectionMessage(v: Pick<View, 'say' | 'fmt' | 'veiled'>, s: Secti
   const verdict = strideVerdict(st.stride);
   if (v.veiled) return v.say('Berechne die Steigung s und prüfe mit der Faustregel 2s + a ≈ 63 cm.', 'Work out the rise s and check it with the rule of thumb 2s + a ≈ 63 cm.');
   return verdict === 'good'
-    ? v.say(`2s + a ≈ ${x} cm passt zur Faustregel von 63 cm: So geht sich die Treppe bequem.`, `2s + a ≈ ${x} cm fits the rule of thumb of 63 cm: the stairs are comfortable.`)
+    ? v.say(`2s + a ${sign(st.stride)} ${x} cm passt zur Faustregel von 63 cm: So geht sich die Treppe bequem.`, `2s + a ${sign(st.stride)} ${x} cm fits the rule of thumb of 63 cm: the stairs are comfortable.`)
     : verdict === 'short'
       ? v.say(`2s + a = ${x} cm ist deutlich unter 63 cm: Die Schritte sind kurz. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is well below 63 cm: the steps are short. Change the going or the number of steps.`)
       : v.say(`2s + a = ${x} cm ist deutlich über 63 cm: Die Schritte sind lang. Ändere Auftritt oder Stufenzahl.`, `2s + a = ${x} cm is well above 63 cm: the steps are long. Change the going or the number of steps.`);
@@ -42,8 +45,8 @@ export function sectionResult(v: Pick<View, 'say' | 'fmt'>, s: SectionState): st
   const st = stair(s.storey, s.steps, s.going);
   const n = (x: number, d = 1) => v.fmt.num(x, d);
   return v.say(
-    `Steigung s ≈ ${n(st.rise)} cm, Auftritt a = ${n(st.going, 0)} cm, 2s + a ≈ ${n(st.stride)} cm, Lauflänge ${n(st.run, 2)} m, Neigung ≈ ${n(st.angle)}°.`,
-    `Rise s ≈ ${n(st.rise)} cm, going a = ${n(st.going, 0)} cm, 2s + a ≈ ${n(st.stride)} cm, flight length ${n(st.run, 2)} m, angle ≈ ${n(st.angle)}°.`,
+    `Steigung s ${sign(st.rise)} ${n(st.rise)} cm, Auftritt a = ${n(st.going, 0)} cm, 2s + a ${sign(st.stride)} ${n(st.stride)} cm, Lauflänge ${n(st.run, 2)} m, Neigung ≈ ${n(st.angle)}°.`,
+    `Rise s ${sign(st.rise)} ${n(st.rise)} cm, going a = ${n(st.going, 0)} cm, 2s + a ${sign(st.stride)} ${n(st.stride)} cm, flight length ${n(st.run, 2)} m, angle ≈ ${n(st.angle)}°.`,
   );
 }
 
@@ -101,16 +104,19 @@ function detail(v: View, r: Rect, s: SectionState): void {
   const st = stair(s.storey, s.steps, s.going);
   const title = v.say('Zwei Stufen vergrößert', 'Two steps enlarged');
   text(v, title, r.x + 8, r.y + 16, { size: fitSize(v, title, r.w - 14, 13, 700), weight: 700 });
-  const k = Math.min((r.w - 100) / (2.3 * s.going), (r.h - 58) / (2.4 * st.rise));
-  const ox = r.x + 90 + Math.max(0, (r.w - 100 - 2.3 * s.going * k) / 2);
-  const base = r.y + r.h - 26;
+  // Maße als Zeilen unter dem Titel, an der Zeichnung nur die Buchstaben
+  text(v, v.veiled ? 's = ?' : `s ${sign(st.rise)} ${v.fmt.num(st.rise, 1)} cm`, r.x + 8, r.y + 36, { size: 13 });
+  text(v, `a = ${v.fmt.num(s.going, 0)} cm`, r.x + 8, r.y + 54, { size: 13 });
+  const k = Math.min((r.w - 50) / (2.3 * s.going), (r.h - 96) / (2 * st.rise));
+  const ox = r.x + 32 + Math.max(0, (r.w - 50 - 2.3 * s.going * k) / 2);
+  const base = r.y + 62 + (r.h - 86 + 2 * st.rise * k) / 2;
   const X = (cm: number) => ox + cm * k;
   const Y = (cm: number) => base - cm * k;
   const a = s.going;
   const h = st.rise;
   polygon(v, [[X(0), Y(0)], [X(0), Y(h)], [X(a), Y(h)], [X(a), Y(2 * h)], [X(2.3 * a), Y(2 * h)], [X(2.3 * a), Y(0)]], withAlpha(th.series[1]!, 0.25), th.series[1]!, 2);
-  dimension(v, [X(0) - 8, Y(h)], [X(0) - 8, Y(0)], v.veiled ? 's = ?' : `s ≈ ${v.fmt.num(h, 1)} cm`, th.text, true);
-  dimension(v, [X(0), Y(0) + 13], [X(a), Y(0) + 13], `a = ${v.fmt.num(a, 0)} cm`, th.text);
+  dimension(v, [X(0) - 8, Y(h)], [X(0) - 8, Y(0)], 's', th.text, true);
+  dimension(v, [X(0), Y(0) + 13], [X(a), Y(0) + 13], 'a', th.text);
 }
 
 /** Waagerechter Schnitt: Draufsicht, Grundriss und das aufgeschnittene Haus. */
@@ -184,8 +190,8 @@ export function drawSection(v: View, r: Rect, s: SectionState, message: string):
   const rows = [
     [v.say('Treppe', 'Stairs'), v.say('Wert', 'Value')],
     [v.say('Geschosshöhe', 'Storey height'), `${v.fmt.num(s.storey * 100, 0)} cm`],
-    [v.say('Steigung s = Höhe : Stufenzahl', 'Rise s = height : steps'), hide(`${v.fmt.num(s.storey * 100, 0)} : ${s.steps} ≈ ${v.fmt.num(st.rise, 1)} cm`)],
-    [v.say('Schrittmaß 2s + a', 'Stride 2s + a'), hide(`≈ ${v.fmt.num(st.stride, 1)} cm`)],
+    [v.say('Steigung s = Höhe : Stufenzahl', 'Rise s = height : steps'), hide(`${v.fmt.num(s.storey * 100, 0)} : ${s.steps} ${sign(st.rise)} ${v.fmt.num(st.rise, 1)} cm`)],
+    [v.say('Schrittmaß 2s + a', 'Stride 2s + a'), hide(`${sign(st.stride)} ${v.fmt.num(st.stride, 1)} cm`)],
     [v.say('Lauflänge', 'Flight length'), `${s.steps - 1} · ${s.going} cm = ${v.fmt.num(st.run, 2)} m`],
   ];
   const th = tableHeight(rows.length, 12.5);

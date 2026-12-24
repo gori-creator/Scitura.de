@@ -148,7 +148,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight = 400,
   const maths: string[] = [];
   const masked = s.replace(/\$[^$]*\$/g, (m) => `\u0001${maths.push(m) - 1}\u0001`);
   const restore = (t: string) => t.replace(/\u0001(\d+)\u0001/g, (_, i) => maths[Number(i)]!);
-  const glued = masked.replace(/ ([=≈·×]) /g, '\u00a0$1\u00a0').replace(/(\d) (s|m|h|km|kg|cm|€|%|Jahre|Jahr|years|year)(?=[\s.,;:!?)]|$)/g, '$1\u00a0$2');
+  const glued = masked.replace(/ ([=≈·×]) /g, '\u00a0$1\u00a0').replace(/(\d) (s|m|h|km|kg|cm|€|%|Jahre|Jahr|years|year)(?=[\s.,;:!?)]|$)/g, '$1\u00a0$2').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2');
   const lines: string[] = [];
   for (const para of glued.split('\n')) {
     let line = '';

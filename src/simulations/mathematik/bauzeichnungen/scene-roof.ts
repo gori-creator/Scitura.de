@@ -51,7 +51,7 @@ function field(v: View, r: Rect, title: string): Rect {
 
 /** Querschnitt: Wände, Dach, Neigungswinkel und das Umklappen der Schräge. */
 function profile(v: View, r: Rect, s: RoofState): void {
-  const box = field(v, r, v.say('Querschnitt (Giebel)', 'Cross-section (gable)'));
+  const box = field(v, r, s.kind === 'walm' ? v.say('Querschnitt', 'Cross-section') : v.say('Querschnitt (Giebel)', 'Cross-section (gable)'));
   const roofData = roof(s.kind, s.a, s.b, s.beta);
   const th = v.th;
   const wall = 1.4;

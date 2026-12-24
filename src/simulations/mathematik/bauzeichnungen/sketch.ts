@@ -175,7 +175,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     // Nur die Vorderfläche und die Richtung der Tiefenkanten, keine Länge dafür
     const k = Math.min((r.w - 90) / 1.6, (r.h - 60) / 1.45);
     const x0 = mid - k * 0.65;
-    const y0 = r.y + r.h - 34;
+    const y0 = r.y + (r.h + 1.16 * k + 24) / 2 - 24;
     polygon(v, [[x0, y0], [x0 + k, y0], [x0 + k, y0 - k], [x0, y0 - k]], withAlpha(th.series[0]!, 0.12), th.text, 2.5);
     const e = k * 0.16;
     for (const [x, y] of [[x0, y0 - k], [x0 + k, y0 - k], [x0 + k, y0]] as const) segment(v, [x, y], [x + e, y - e], th.series[1]!, 2.5, [5, 3]);
@@ -186,7 +186,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     const wall = 0.6;
     const k = Math.min((r.w - 90) / (2 * s.run), (r.h - 56) / (s.rise + wall));
     const x0 = mid - s.run * k + 12;
-    const y0 = r.y + r.h - 30 - wall * k;
+    const y0 = r.y + (r.h - (s.rise + wall) * k - 22) / 2 + s.rise * k;
     polygon(v, [[x0, y0], [x0 + 2 * s.run * k, y0], [x0 + 2 * s.run * k, y0 + wall * k], [x0, y0 + wall * k]], withAlpha(th.text, 0.1), th.muted, 1);
     polygon(v, [[x0, y0], [x0 + s.run * k, y0 - s.rise * k], [x0 + 2 * s.run * k, y0]], withAlpha(th.series[1]!, 0.16), th.text, 2);
     segment(v, [x0 + s.run * k, y0], [x0 + s.run * k, y0 - s.rise * k], th.muted, 1, [4, 3]);
@@ -218,7 +218,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     const rise = Math.tan((beta * Math.PI) / 180);
     const k = Math.min(r.w - 130, (r.h - 70) / Math.max(rise, 0.2));
     const x0 = mid - k / 2;
-    const y0 = r.y + r.h - 40;
+    const y0 = r.y + (r.h + rise * k + 24) / 2 - 24;
     polygon(v, [[x0, y0], [x0 + k, y0], [x0 + k, y0 - rise * k]], withAlpha(th.series[1]!, 0.16), th.text, 2);
     // Winkelbogen; die Beschriftung steht links davor
     const g = v.g;
@@ -237,7 +237,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     // Treppe mit der gegebenen Zahl an Stufen
     const k = Math.min((r.w - 80) / (s.steps * 26), (r.h - 40) / (s.steps * 17));
     const x0 = mid - (s.steps * 26 * k) / 2 + 28;
-    const y0 = r.y + r.h - 20;
+    const y0 = r.y + (r.h + s.steps * 17 * k) / 2;
     const pts: [number, number][] = [[x0, y0]];
     for (let i = 0; i < s.steps; i++) pts.push([x0 + i * 26 * k, y0 - (i + 1) * 17 * k], [x0 + (i + 1) * 26 * k, y0 - (i + 1) * 17 * k]);
     pts.push([x0 + s.steps * 26 * k, y0]);

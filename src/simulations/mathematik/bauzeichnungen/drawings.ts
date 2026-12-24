@@ -40,7 +40,12 @@ const gable = (p: Pen, roof: string): void => {
 const house = (p: Pen, ridge: [number, number, number, number], kind: 'sattel' | 'walm' | 'pult'): void => {
   p.box(24, 66, 66, 42, 1, p.grey);
   p.path([[90, 66], [140, 46], [140, 88], [90, 108]], p.fill(0, 0.2), true);
-  if (kind === 'pult') p.path([[18, 66], [70, 26], [140, 26], [140, 46], [90, 66]], p.fill(1, 0.45), true);
+  if (kind === 'sattel') {
+    // Giebel vorn, First nach hinten
+    const [x1, y1, x2, y2] = ridge;
+    p.path([[24, 66], [x1, y1], [90, 66]], p.grey, true);
+    p.path([[90, 66], [x1, y1], [x2, y2], [140, 46]], p.fill(1, 0.55), true);
+  } else if (kind === 'pult') p.path([[18, 66], [70, 26], [140, 26], [140, 46], [90, 66]], p.fill(1, 0.45), true);
   else {
     const [x1, y1, x2, y2] = ridge;
     p.path([[24, 66], [x1, y1], [x2, y2], [90, 66]], p.fill(1, 0.45), true);
@@ -151,7 +156,7 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[24, 112], [110, 104], [120, 108], [110, 112]], p.fill(3, 0.8), true);
   },
   satteldach: (p) => house(p, [57, 30, 107, 10], 'sattel'),
-  walmdach: (p) => house(p, [66, 32, 108, 20], 'walm'),
+  walmdach: (p) => house(p, [68, 26, 96, 26], 'walm'),
   pultdach: (p) => house(p, [0, 0, 0, 0], 'pult'),
   dachziegel: (p) => {
     n(4, (r) => n(5, (c) => p.path([[18 + c * 26 + (r % 2) * 8, 28 + r * 20], [40 + c * 26 + (r % 2) * 8, 28 + r * 20], [40 + c * 26 + (r % 2) * 8, 46 + r * 20], [29 + c * 26 + (r % 2) * 8, 52 + r * 20], [18 + c * 26 + (r % 2) * 8, 46 + r * 20]], p.fill(1, 0.55), true)));
