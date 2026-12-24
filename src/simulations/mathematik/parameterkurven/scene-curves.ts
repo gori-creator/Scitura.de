@@ -24,7 +24,7 @@ export const phiOf = (s: CurveState): number => (phiMax(s.pk) * s.s) / 100;
 const TILES: Record<PolarKind, [ImageKey, ImageKey]> = {
   kreis: ['zielscheibe', 'sonne'],
   kreisaus: ['cd', 'uhr'],
-  spirale: ['schlauch', 'sonnenblume'],
+  spirale: ['schlauch', 'cd'],
   log: ['nautilus', 'galaxie'],
   rose: ['bluete', 'sonnenblume'],
   kardioide: ['mikrofon', 'tasse'],

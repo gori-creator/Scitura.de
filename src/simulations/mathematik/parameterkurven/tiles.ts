@@ -79,7 +79,7 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   reflektor: L('Reflektor am Rad: seine Bahn', 'Reflector on a wheel: its path'),
   radar: L('Radar: Abstand und Winkel', 'Radar: distance and angle'),
   mikrofon: L('Richtmikrofon: oft Nierenform', 'Microphone: often cardioid pattern'),
-  tasse: L('Lichtkurve in der Tasse (Spitze)', 'Light curve in a cup (cusp)'),
+  tasse: L('Lichtkurve in der Tasse: herzähnlich', 'Light curve in a cup: heart-like'),
   bluete: L('Blätter rund um die Mitte', 'Petals around a centre'),
   schlauch: L('Aufgerollt: etwa gleiche Abstände', 'Coiled: roughly equal spacing'),
   sandpendel: L('Pendel zeichnet Schleifen in Sand', 'Pendulum drawing loops in sand'),
