@@ -32,7 +32,7 @@ atom, besetzung, resonator, licht, anwendung, sicherheit, ueben (12 Aufgabenarte
 - He-Ne: E = 1239,84/632,8 = 1,959 eV.
 - Zwei Niveaus, w = 10: N₂ = 10/21 = 47,6 %.
 - Drei Niveaus, w = 3: N₂ − N₁ = (3 − 1)/(3 + 1) = 50 %.
-- R = 99 %, 0,5 % Verlust: g_th = 1/√(0,99·0,995) − 1 = 0,75 %.
+- R = 99 %, 0,5 % Verlust: g_th = 1/√(0,99·0,995) − 1 = 0,76 %.
 - L = 30 cm: Δν = c/(2L) = 499,7 MHz; Umlaufzeit 2,00 ns.
 - He-Ne-Strahl, d₀ = 1 mm: θ = 4λ/(π·d₀) = 0,81 mrad.
 - Entfernung 18 m: t = 2·18/c = 120,1 ns; Mond: 2,56 s.

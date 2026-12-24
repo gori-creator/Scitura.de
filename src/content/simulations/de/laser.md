@@ -100,7 +100,7 @@ Oben $3/4 = 75\,\%$, unten $1/4 = 25\,\%$, Differenz 50 Prozentpunkte.
 
 <details><summary>Lösung anzeigen</summary>
 
-$g_\text{th} = 1/\sqrt{0{,}99 \cdot 0{,}995} - 1 \approx 0{,}0075 = 0{,}75\,\%$.
+$g_\text{th} = 1/\sqrt{0{,}99 \cdot 0{,}995} - 1 \approx 0{,}0076 = 0{,}76\,\%$.
 
 </details>
 
@@ -112,15 +112,15 @@ $\Delta\nu = c/(2L) = 2{,}998\cdot 10^8 / 0{,}6\ \text{Hz} \approx 500\ \text{MH
 
 </details>
 
-**5. Entfernung.** Ein Laserpuls kommt nach 120,1 ns zurück. Wie weit ist das Ziel entfernt? [Aufgabe laden](?mode=anwendung&use=dist&dm=18&_hide=1)
+**5. Laufzeit.** Ein Ziel ist 18 m entfernt. Wie lange ist ein Laserpuls bis dorthin und zurück unterwegs? [Aufgabe laden](?mode=anwendung&use=dist&dm=18&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$d = c\,t/2 = 2{,}998\cdot10^8 \cdot 120{,}1\cdot10^{-9}/2\ \text{m} \approx 18{,}0\ \text{m}$. Der Puls läuft hin und zurück.
+$t = 2d/c = 36\ \text{m} / (2{,}998\cdot10^8\ \text{m/s}) \approx 120{,}1\ \text{ns}$. Der Puls läuft hin und zurück.
 
 </details>
 
-**6. Pointer und Netzhaut.** Warum kann ein 1-mW-Strahl das Auge gefährden, obwohl 1 mW wenig ist? [Aufgabe laden](?mode=sicherheit&pw=1)
+**6. Pointer und Netzhaut.** Warum kann ein 1-mW-Strahl das Auge gefährden, obwohl 1 mW wenig ist? [Aufgabe laden](?mode=sicherheit&pw=1&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

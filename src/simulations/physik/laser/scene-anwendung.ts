@@ -48,7 +48,7 @@ export function useRows(t: Pick<Tv, 'lang' | 'fmt'>, s: UseState): string[][] {
 }
 
 export function useMessage(t: Pick<Tv, 'lang' | 'fmt'>, s: UseState): Message {
-  if (s.hidden) return { tone: 'info', text: say(t, 'Sage voraus, was das Gerät misst.', 'Predict what the device measures.') };
+  if (s.hidden) return { tone: 'info', text: s.use === 'dist' || s.use === 'moon' ? say(t, 'Sage voraus, wie lange der Puls unterwegs ist.', 'Predict how long the pulse is under way.') : say(t, 'Sage voraus, was passiert.', 'Predict what happens.') };
   if (s.use === 'dist') return { tone: 'info', text: say(t, 'Das Gerät misst nicht die Entfernung, sondern die Laufzeit: d = c·t/2. Für 1 mm Genauigkeit müssten Zeiten auf etwa 7 ps stimmen, daher messen viele Geräte die Phase einer modulierten Welle.', 'The device measures time, not distance: d = c·t/2. For 1 mm accuracy times must be right to about 7 ps, so many devices measure the phase of a modulated wave instead.') };
   if (s.use === 'moon') return { tone: 'ok', text: say(t, 'Astronauten ließen Spiegel (Retroreflektoren) auf dem Mond. Trotz Bündelung wird der Fleck dort mehrere Kilometer groß, nur sehr wenige Photonen kommen zurück.', 'Astronauts left mirrors (retroreflectors) on the Moon. Even a focused beam grows to kilometres there; only very few photons come back.') };
   if (s.use === 'scan') return { tone: 'info', text: say(t, 'Der Laserfleck wandert über den Code. Weiße Streifen werfen viel Licht zurück, schwarze wenig. Ein Fotosensor macht daraus ein Signal.', 'The laser spot moves across the code. White stripes reflect much light, black ones little. A photo sensor turns this into a signal.') };
@@ -93,12 +93,12 @@ function scene(v: View, rr: Rect, s: UseState, phase: number): void {
   if (s.use === 'scan') {
     const x0 = rr.x + 14;
     const w = rr.w - 28;
-    const top = rr.y + 26;
+    const top = rr.y + 12;
     const bh = Math.max(30, rr.h * 0.34);
     g.save();
-    g.fillStyle = '#fff'; // Papier: bleibt in beiden Farbschemata hell
+    g.fillStyle = v.th.dark ? v.th.text : v.th.bg; // Papier bleibt in beiden Farbschemata hell
     g.fillRect(x0, top, w, bh);
-    g.fillStyle = '#111';
+    g.fillStyle = v.th.dark ? v.th.bg : v.th.text;
     BARS.forEach((black, i) => {
       if (black) g.fillRect(x0 + (i * w) / BARS.length, top, w / BARS.length, bh);
     });
@@ -106,12 +106,12 @@ function scene(v: View, rr: Rect, s: UseState, phase: number): void {
     const u = phase;
     dot(v, x0 + u * w, top + bh / 2, 5, badColor(v));
     const base = rr.y + rr.h - 14;
-    const amp = Math.max(20, base - top - bh - 18);
+    const amp = Math.max(20, base - top - bh - 32);
     const pts: [number, number][] = [];
     const upto = s.hidden ? 0 : Math.floor(u * 200);
     for (let i = 0; i <= upto; i++) pts.push([x0 + (i / 200) * w, base - reflectance(i / 200) * amp]);
     polyline(v, pts, mainColor(v), 2);
-    text(v, say(v, 'Signal des Sensors', 'sensor signal'), x0, rr.y + 18, { size: 12, color: v.th.muted });
+    text(v, say(v, 'Signal des Sensors', 'sensor signal'), x0, top + bh + 20, { size: 12, color: v.th.muted });
     return;
   }
   if (s.use === 'cut') {
@@ -157,7 +157,7 @@ function scene(v: View, rr: Rect, s: UseState, phase: number): void {
   const px = from + u * (x1 - (moon ? 16 : 4) - from);
   dot(v, px, cy, 6, badColor(v));
   arrow(v, px - (phase < 0.5 ? 24 : -24), cy - 16, px - (phase < 0.5 ? 6 : -6), cy - 16, okColor(v), 2);
-  text(v, say(v, `gesucht: ${moon ? 'Laufzeit' : 'Entfernung'}`, `sought: ${moon ? 'travel time' : 'distance'}`), rr.x + 12, rr.y + 18, { size: 12, color: v.th.muted });
+  text(v, s.hidden ? say(v, 'gesucht: Laufzeit', 'sought: travel time') : say(v, 'Puls hin und zurück', 'pulse there and back'), rr.x + 12, rr.y + 18, { size: 12, color: v.th.muted });
 }
 
 export function drawUse(v: View, r: Rect, s: UseState, phase: number): void {
@@ -167,7 +167,8 @@ export function drawUse(v: View, r: Rect, s: UseState, phase: number): void {
   const p = page(v, r, y);
   const rows = useRows(v, s);
   const head = [say(v, 'Größe', 'Quantity'), say(v, 'Wert', 'Value')];
-  const sh = p.wide ? Math.min(240, (p.bottom - y) * 0.45) : Math.min(170, (p.limit - y) * 0.4);
+  // Breit füllt die Zeichnung den Platz, den die Tabelle (und beim Schneiden der Hinweis) übrig lässt.
+  const sh = p.wide ? Math.min(400, p.bottom - y - 26 * (rows.length + 1) - (s.use === 'cut' ? 40 : 14)) : Math.min(170, (p.limit - y) * 0.4);
   scene(v, { x: p.left.x, y, w: p.left.w, h: sh }, s, phase);
   const yt = y + sh + 8;
   if (p.wide) {

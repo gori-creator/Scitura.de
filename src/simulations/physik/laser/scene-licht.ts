@@ -125,6 +125,8 @@ function spectrum(v: View, rr: Rect, s: LightState): void {
     }
     polyline(v, Array.from({ length: 101 }, (_, i) => [a.x(400 + i * 4), a.y(spectrumRel(src, 400 + i * 4))] as const), color, active ? 2.4 : 1.2);
   }
+  text(v, say(v, 'Lampe', 'bulb'), a.x(790), a.y(0.5), { size: 12, color: v.th.muted, align: 'right' });
+  text(v, 'LED', a.x(595), a.y(0.82), { size: 12, color: v.th.muted, align: 'right' });
 }
 
 /** Wellenzug: Laser gleichmäßig, LED und Lampe mit Phasensprüngen (Länge schematisch). */

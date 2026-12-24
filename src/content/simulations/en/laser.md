@@ -100,7 +100,7 @@ Up $3/4 = 75\,\%$, down $1/4 = 25\,\%$, difference 50 percentage points.
 
 <details><summary>Show solution</summary>
 
-$g_\text{th} = 1/\sqrt{0.99 \cdot 0.995} - 1 \approx 0.0075 = 0.75\,\%$.
+$g_\text{th} = 1/\sqrt{0.99 \cdot 0.995} - 1 \approx 0.0076 = 0.76\,\%$.
 
 </details>
 
@@ -112,15 +112,15 @@ $\Delta\nu = c/(2L) = 2.998\cdot 10^8 / 0.6\ \text{Hz} \approx 500\ \text{MHz}$.
 
 </details>
 
-**5. Distance.** A laser pulse returns after 120.1 ns. How far away is the target? [Load task](?mode=anwendung&use=dist&dm=18&_hide=1)
+**5. Travel time.** A target is 18 m away. How long does a laser pulse take to get there and back? [Load task](?mode=anwendung&use=dist&dm=18&_hide=1)
 
 <details><summary>Show solution</summary>
 
-$d = c\,t/2 = 2.998\cdot10^8 \cdot 120.1\cdot10^{-9}/2\ \text{m} \approx 18.0\ \text{m}$. The pulse travels there and back.
+$t = 2d/c = 36\ \text{m} / (2.998\cdot10^8\ \text{m/s}) \approx 120.1\ \text{ns}$. The pulse travels there and back.
 
 </details>
 
-**6. Pointer and retina.** Why can a 1 mW beam endanger the eye although 1 mW is little? [Load task](?mode=sicherheit&pw=1)
+**6. Pointer and retina.** Why can a 1 mW beam endanger the eye although 1 mW is little? [Load task](?mode=sicherheit&pw=1&_hide=1)
 
 <details><summary>Show solution</summary>
 

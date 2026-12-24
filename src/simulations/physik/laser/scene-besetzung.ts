@@ -104,7 +104,7 @@ function levels(v: View, rr: Rect, s: BandState, flow: number): void {
   if (s.sys === '3' || s.sys === '4') list.push({ y: pumpY, share: 0, label: s.sys === '4' ? 'E₃' : 'E₃', pct: 0 });
   const dots = 24;
   const counts = percentShares(list.map((l) => l.share), 0).map((x) => Math.round((x / 100) * dots));
-  const span = (x1 - x0) * 0.52;
+  const span = (x1 - x0) * (v.compact ? 0.36 : 0.52);
   list.forEach((l, i) => {
     polyline(v, [[x0, l.y], [x1, l.y]], v.th.text, 2);
     text(v, `${l.label} ${s.hidden ? '?' : `${v.fmt.fixed(l.pct, 1)} %`}`, x1 + 8, l.y + 4, { size: 12, weight: 600 });
@@ -143,8 +143,8 @@ function levels(v: View, rr: Rect, s: BandState, flow: number): void {
     arrow(v, bx, pumpY, bx, up, v.th.muted, 1.8);
     arrow(v, cx, up, cx, low, badColor(v), 2.5);
     if (s.w > 0) move(ax, ground, pumpY, okColor(v));
-    text(v, say(v, 'pumpen', 'pump'), ax - 6, (ground + up) / 2 + 8, { align: 'right', color: okColor(v), size: 12 });
-    text(v, say(v, 'schnell', 'fast'), bx - 6, (pumpY + up) / 2 + 4, { align: 'right', color: v.th.muted, size: 12 });
+    text(v, say(v, 'pumpen', 'pump'), ax - 6, s.sys === '4' ? (up + low) / 2 + 4 : (ground + up) / 2 + 8, { align: 'right', color: okColor(v), size: 12 });
+    text(v, say(v, 'schnell', 'fast'), bx + 6, (pumpY + up) / 2 + 4, { color: v.th.muted, size: 12 });
     text(v, say(v, 'Laser', 'laser'), cx - 6, (up + low) / 2 + 4, { align: 'right', color: badColor(v), size: 12, weight: 700 });
     if (s.sys === '4') arrow(v, cx, low, cx, list[0]!.y, v.th.muted, 1.8);
   }
@@ -171,12 +171,12 @@ function chart(v: View, rr: Rect, s: BandState): void {
     dot(v, a.x(s.T), a.y((100 * r) / (1 + r)), 5.5, mainColor(v));
     return;
   }
-  const a = axes(v, rr, { xMin: -0.0001, xMax: 10, yMax: 1.05, xTicks: [0, 2, 4, 6, 8, 10], xLabel: say(v, 'Pumprate (in spontanen Raten)', 'pump rate (in spontaneous rates)'), yLabel: say(v, 'oben − unten (Anteil)', 'upper − lower (share)'), yNumbers: false });
+  const a = axes(v, rr, { xMin: -0.0001, xMax: 10, yMax: 1.05, xTicks: [0, 2, 4, 6, 8, 10], xLabel: say(v, 'Pumprate (in spontanen Raten)', 'pump rate (in spontaneous rates)'), yLabel: say(v, 'oben − unten (Anteil); grau: andere Systeme', 'upper − lower (share); grey: other systems'), yNumbers: false });
   // Eigene Achse von −1 bis 1: Nulllinie in der Mitte
   const yOf = (inv: number): number => a.area.y + a.area.h * (0.5 - inv / 2.1);
   polyline(v, [[a.area.x, yOf(0)], [a.area.x + a.area.w, yOf(0)]], v.th.muted, 1.4, [5, 4]);
   text(v, '0', a.area.x - 4, yOf(0) + 4, { size: 12, color: v.th.muted, align: 'right' });
-  text(v, say(v, 'Inversion', 'inversion'), a.area.x + a.area.w, yOf(0.62) - 4, { size: 12, color: okColor(v), align: 'right' });
+  text(v, say(v, 'Inversion', 'inversion'), a.area.x + 6, yOf(0.9), { size: 12, color: okColor(v) });
   text(v, say(v, 'keine Inversion', 'no inversion'), a.area.x + a.area.w, yOf(-0.85), { size: 12, color: badColor(v), align: 'right' });
   if (s.hidden) return;
   const curve = (sys: System, color: string, width: number, dash: number[] = []): void =>
@@ -212,15 +212,17 @@ export function drawBand(v: View, r: Rect, s: BandState, flow: number): void {
     tail(v, p, yy, bandMessage(v, s), bandShots(v, s));
   } else {
     const avail = p.limit - y;
-    const lh = Math.min(200, avail * 0.42);
+    const lh = Math.min(170, avail * 0.36);
     levels(v, { x: p.left.x, y, w: p.left.w, h: lh }, s, flow);
     let yy = y + lh + 8;
     const h = table(v, p.left.x, yy, p.left.w, head, rows, { widths: [1.6, 1], rowH: 19 });
     yy += h + 8;
-    if (p.limit - yy >= 125) {
+    // Das Diagramm trägt die Widerlegung; die Meldung steht notfalls nur unter dem Bild.
+    if (p.limit - yy >= 100) {
       const ch = Math.min(150, p.limit - yy);
       chart(v, { x: p.left.x, y: yy, w: p.left.w, h: ch }, s);
       yy += ch + 8;
+      if (p.limit - yy < 90) yy = p.limit;
     }
     tail(v, p, yy, bandMessage(v, s), bandShots(v, s));
   }

@@ -36,8 +36,8 @@ export function cavityRows(t: Pick<Tv, 'lang' | 'fmt'>, s: CavityState): string[
     [say(t, 'Faktor je Umlauf (schwaches Licht)', 'Factor per round trip (weak light)'), hide(t.fmt.fixed(roundFactor(s.gain, s.R), 4))],
     [say(t, 'Licht im Resonator I (relativ)', 'Light in the resonator I (relative)'), hide(t.fmt.fixed(steadyIntensity(s.gain, s.R), 2))],
     [say(t, 'Ausgang (1 − R)·I', 'Output (1 − R)·I'), hide(t.fmt.fixed(outputRel(s.gain, s.R), 4))],
-    [say(t, 'Umlaufzeit 2L/c', 'Round-trip time 2L/c'), `${t.fmt.fixed(roundTripTime(s.L) * 1e9, 2)} ns`],
-    [say(t, 'Modenabstand c/(2L)', 'Mode spacing c/(2L)'), `${t.fmt.fixed(modeSpacing(s.L) / 1e6, 0)} MHz`],
+    [say(t, 'Umlaufzeit 2L/c', 'Round-trip time 2L/c'), hide(`${t.fmt.fixed(roundTripTime(s.L) * 1e9, 2)} ns`)],
+    [say(t, 'Modenabstand c/(2L)', 'Mode spacing c/(2L)'), hide(`${t.fmt.fixed(modeSpacing(s.L) / 1e6, 0)} MHz`)],
     [say(t, 'Moden über der Schwelle', 'Modes above threshold'), hide(t.fmt.num(modes, 0))],
   ];
 }
@@ -55,7 +55,7 @@ export function cavityMessage(t: Pick<Tv, 'lang' | 'fmt'>, s: CavityState): Mess
   return { tone: 'ok', text: say(t, `Laser läuft: Das Licht wächst, bis es die Verstärkung auf den Schwellenwert gedrückt hat.`, `The laser runs: the light grows until it has pushed the gain down to threshold.`) + hint };
 }
 
-export function cavityShots(v: Pick<View, 'lang'>, s: CavityState): Shot[] {
+export function cavityShots(v: Pick<View, 'lang' | 'fmt'>, s: CavityState): Shot[] {
   const list: Shot[] = [
     { key: 'hene', caption: say(v, 'He-Ne-Röhre im Resonator', 'He–Ne tube in the resonator') },
     { key: 'spiegel', caption: say(v, `Spiegel: hier R = ${v.fmt.fixed(s.R * 100, 1)} %`, `mirror: here R = ${v.fmt.fixed(s.R * 100, 1)} %`) },
@@ -118,7 +118,7 @@ function timeChart(v: View, rr: Rect, s: CavityState, trip: number, series: numb
   card(v, rr);
   const n = series.length - 1;
   const steady = steadyIntensity(s.gain, s.R);
-  const yMax = Math.max(0.01, steady * 1.25);
+  const yMax = steady > 0 ? Math.max(0.01, steady * 1.25) : 4;
   const a = axes(v, rr, { xMax: n, yMax, xLabel: say(v, 'Umläufe', 'round trips'), yLabel: say(v, 'Licht im Resonator I', 'light in the resonator I'), yNumbers: true });
   if (s.hidden) return;
   if (steady > 0) polyline(v, [[a.x(0), a.y(steady)], [a.x(n), a.y(steady)]], v.th.muted, 1.4, [5, 4]);
@@ -147,11 +147,10 @@ function modeChart(v: View, rr: Rect, s: CavityState): void {
   const span = 1.5; // GHz zu jeder Seite
   const gth = thresholdGain(s.R);
   const yMax = Math.max(s.gain, gth) * 100 * 1.3;
-  const a = axes(v, rr, { xMin: -span, xMax: span, yMax, xTicks: [-1.5, -0.75, 0, 0.75, 1.5], xLabel: say(v, 'Abstand zur Linienmitte in GHz', 'offset from line centre in GHz'), yLabel: say(v, 'Verstärkung in %', 'gain in %') });
+  const a = axes(v, rr, { xMin: -span, xMax: span, yMax, xTicks: [-1, 0, 1], xLabel: say(v, 'Abstand zur Linienmitte in GHz', 'offset from line centre in GHz'), yLabel: say(v, 'Verstärkung in %; Strichlinie: Schwelle', 'gain in %; dashed: threshold') });
   if (s.hidden) return;
   polyline(v, Array.from({ length: 101 }, (_, i) => [a.x(-span + (i * span) / 50), a.y(lineGain(s.gain, ((-span + (i * span) / 50) * 1e9), GAIN_WIDTH_HZ) * 100)] as const), badColor(v), 2);
   polyline(v, [[a.x(-span), a.y(gth * 100)], [a.x(span), a.y(gth * 100)]], v.th.muted, 1.4, [5, 4]);
-  text(v, say(v, 'Schwelle', 'threshold'), a.area.x + a.area.w, a.y(gth * 100) - 5, { size: 12, color: v.th.muted, align: 'right' });
   const spacing = modeSpacing(s.L) / 1e9;
   const lasing = new Set(lasingModes(s.gain, s.R, s.L));
   for (let k = -Math.floor(span / spacing); k <= Math.floor(span / spacing); k++) {

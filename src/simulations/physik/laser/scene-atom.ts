@@ -104,9 +104,9 @@ function scene(v: View, rr: Rect, s: AtomState, phase: number): void {
   polyline(v, [[lx, y2], [lx + lw, y2]], v.th.text, 2);
   text(v, say(v, 'angeregt', 'excited'), lx, y2 - 7, { color: v.th.muted });
   text(v, say(v, 'Grundzustand', 'ground state'), lx, y1 + 17, { color: v.th.muted });
-  dot(v, lx + lw * 0.45, (state ? y2 : y1) - 6, 6, warnColor(v));
+  dot(v, lx + lw - 7, (state ? y2 : y1) - 6, 6, warnColor(v));
   if (b.happens && !s.hidden && phase >= 0.4 && phase < 0.65)
-    arrow(v, lx + lw * 0.75, state === b.before ? (b.before ? y2 : y1) : b.before ? y2 : y1, lx + lw * 0.75, b.after ? y2 : y1, mainColor(v), 2);
+    arrow(v, lx + lw + 9, state === b.before ? (b.before ? y2 : y1) : b.before ? y2 : y1, lx + lw + 9, b.after ? y2 : y1, mainColor(v), 2);
 
   // Atom
   g.save();
@@ -171,7 +171,7 @@ function scene(v: View, rr: Rect, s: AtomState, phase: number): void {
 }
 
 export function drawAtomView(v: View, r: Rect, s: AtomState, phase: number): void {
-  title(v, say(v, 'Licht und ein Atom', 'Light and one atom'), r.w, `ΔE = ${v.fmt.fixed(balanceOf(s).gap, 2)} eV`);
+  title(v, say(v, 'Licht und ein Atom', 'Light and one atom'), r.w, s.hidden ? 'ΔE = ?' : `ΔE = ${v.fmt.fixed(balanceOf(s).gap, 2)} eV`);
   let y = r.y + 30;
   const labels = v.compact ? [say(v, 'Absorption', 'Absorption'), say(v, 'spontan', 'spontaneous'), say(v, 'stimuliert', 'stimulated')] : (['abs', 'spon', 'stim'] as const).map((id) => processName(v, id));
   y += chips(v, r.x + 8, y, r.w - 16, (['abs', 'spon', 'stim'] as const).map((id, i) => ({ id: `pr-${id}`, label: labels[i]!, aria: processName(v, id), active: s.process === id })), 3, 34) + 8;
