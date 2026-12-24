@@ -32,6 +32,26 @@ export function dateText(t: Pick<Tv, 'lang'>, month: number): string {
   return t.lang === 'de' ? `21. ${MONTH_NAMES.de[month - 1]}` : `21 ${MONTH_NAMES.en[month - 1]}`;
 }
 
+const COMPASS = {
+  de: ['Süden', 'Südwesten', 'Westen', 'Nordwesten', 'Norden', 'Nordosten', 'Osten', 'Südosten'],
+  en: ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'],
+} as const;
+
+/** Name der Himmelsrichtung (0° = Süden, 90° = Westen, −90° = Osten). */
+export function compassName(t: Pick<Tv, 'lang'>, azimuth: number): string {
+  const k = ((Math.round(azimuth / 45) % 8) + 8) % 8;
+  return COMPASS[t.lang][k]!;
+}
+
+/**
+ * Lage der Sonne im Schnitt durch das Modul (Kreis mit Radius 1): rechts ist die Richtung,
+ * in die das Modul zeigt. Steht die Sonne seitlich, liegt sie im Bild näher an der Mitte.
+ */
+export function sunInSection(elevation: number, sunAzimuth: number, azimuth: number): { x: number; y: number } {
+  const e = (elevation * Math.PI) / 180;
+  return { x: Math.cos(e) * Math.cos(((sunAzimuth - azimuth) * Math.PI) / 180), y: Math.sin(e) };
+}
+
 export function sunState(s: TiltState) {
   const sun = sunPosition(s.lat, dayOf(s), s.hour);
   return { sun, irr: tiltedIrradiance(sun, s.tilt, s.azimuth, s.sky) };
@@ -45,7 +65,7 @@ export function tiltRows(t: Pick<Tv, 'lang' | 'fmt'>, s: TiltState): string[][] 
   const diffuse = Math.round(irr.diffuse);
   return [
     [say(t, 'Sonnenhöhe', 'sun elevation'), hide(`${t.fmt.fixed(sun.elevation, 1)}°`)],
-    [say(t, 'Himmelsrichtung', 'sun azimuth'), hide(up ? `${t.fmt.fixed(sun.azimuth, 0)}°` : '–')],
+    [say(t, 'Sonne im', 'sun in the'), hide(up ? compassName(t, sun.azimuth) : '–')],
     [say(t, 'Einfallswinkel', 'angle of incidence'), hide(up ? `${t.fmt.fixed(irr.incidence, 1)}°` : '–')],
     [say(t, 'direktes Licht', 'direct light'), hide(`${direct} W/m²`)],
     [say(t, 'diffuses Licht', 'diffuse light'), hide(`${diffuse} W/m²`)],
@@ -91,7 +111,7 @@ export function drawSky(v: View, r: Rect, s: TiltState): void {
   g.stroke();
   g.restore();
   polyline(v, [[r.x + 10, gy], [r.x + half, gy]], v.th.text, 2);
-  // Modul im Schnitt, nach rechts (Süden) geneigt
+  // Modul im Schnitt: Es zeigt immer nach rechts, die Himmelsrichtung steht darüber
   const b = (s.tilt * Math.PI) / 180;
   const L = R * 0.55;
   const ex = Math.cos(b) * L * 0.5;
@@ -102,14 +122,13 @@ export function drawSky(v: View, r: Rect, s: TiltState): void {
   const ny = -Math.cos(b);
   arrow(v, gx, my, gx + nx * R * 0.5, my + ny * R * 0.5, mainColor(v), 1.6);
   if (sun.elevation > 0 && !s.hidden) {
-    const e = (sun.elevation * Math.PI) / 180;
-    const side = Math.cos((sun.azimuth * Math.PI) / 180) >= 0 ? 1 : -1;
-    const sx = gx + side * Math.cos(e) * R;
-    const sy = gy - Math.sin(e) * R;
+    const at = sunInSection(sun.elevation, sun.azimuth, s.azimuth);
+    const sx = gx + at.x * R;
+    const sy = gy - at.y * R;
     arrow(v, sx, sy, gx + (sx - gx) * 0.2, my + (sy - my) * 0.2, warnColor(v), 2.2);
     dot(v, sx, sy, 9, warnColor(v));
   }
-  label(v, say(v, 'Süden rechts', 'south on the right'), r.x + 10, r.y + 13, { color: v.th.muted });
+  label(v, say(v, `rechts: ${compassName(v, s.azimuth)}`, `right: ${compassName(v, s.azimuth)}`), r.x + 10, r.y + 13, { color: v.th.muted });
   label(v, say(v, `Neigung ${v.fmt.num(s.tilt, 0)}°`, `tilt ${v.fmt.num(s.tilt, 0)}°`), r.x + 10, gy + 14);
   // Kompass
   const cx = r.x + half + (r.w - half) / 2;

@@ -16,7 +16,7 @@ import { curveMessage, curveRows, type CurveState } from '../src/simulations/phy
 import { powerRows, temperatureChange, type PowerState } from '../src/simulations/physik/solarzelle/scene-leistung';
 import { circuitMessage, circuitRows, type CircuitState } from '../src/simulations/physik/solarzelle/scene-schaltung';
 import { shadeResult, shadeRows, type ShadeState } from '../src/simulations/physik/solarzelle/scene-schatten';
-import { tiltRows, type TiltState } from '../src/simulations/physik/solarzelle/scene-neigung';
+import { compassName, sunInSection, tiltRows, type TiltState } from '../src/simulations/physik/solarzelle/scene-neigung';
 import { checkTask, makeTask, MAX_TASK, TASK_COUNT } from '../src/simulations/physik/solarzelle/tasks';
 import { IMAGES } from '../src/simulations/physik/solarzelle/tiles';
 import sim from '../src/simulations/physik/solarzelle';
@@ -321,6 +321,19 @@ describe('Ertrag', () => {
 });
 
 describe('Tabellen und Anzeigen', () => {
+  it('nennt die Himmelsrichtung der Sonne beim Namen', () => {
+    const de = { lang: 'de' } as const;
+    expect([0, 90, -90, 180, -180, 45, -135, -83].map((a) => compassName(de, a))).toEqual(['Süden', 'Westen', 'Osten', 'Norden', 'Norden', 'Südwesten', 'Nordosten', 'Osten']);
+    expect(compassName({ lang: 'en' }, -45)).toBe('south-east');
+  });
+  it('zeichnet die Sonne auf der Seite, von der sie das Modul trifft', () => {
+    // Ostmodul: morgens rechts (vor der Fläche), abends links (dahinter)
+    expect(sunInSection(30, -90, -90).x).toBeCloseTo(Math.cos(Math.PI / 6), 9);
+    expect(sunInSection(30, 90, -90).x).toBeCloseTo(-Math.cos(Math.PI / 6), 9);
+    // Südmodul, Sonne genau im Osten: im Schnitt in der Mitte
+    expect(sunInSection(30, -90, 0).x).toBeCloseTo(0, 9);
+    expect(sunInSection(30, 0, 0).y).toBeCloseTo(0.5, 9);
+  });
   const curve = (o: Partial<CurveState> = {}): CurveState => ({ type: 'klein', G: 1000, celsius: 25, R: 8, load: 'r', hidden: false, ...o });
 
   it('angezeigte Leistung ist das Produkt der angezeigten Spannung und Stromstärke', () => {

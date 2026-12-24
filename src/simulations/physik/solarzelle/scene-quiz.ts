@@ -76,24 +76,38 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     else if (bad) y += paragraph(v, say(v, 'Versuch es noch einmal.', 'Try once more.'), x, y, w, { size: 12.5, color: v.th.muted }) + 4;
   }
   const list = quizShots(v, task);
+  const own = task.photos.length;
   if (wide) {
-    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 4), 170);
-    let top = y + 6;
+    const top = y + 6;
     if (bottom - top >= 120) {
-      const h = Math.min(140, (bottom - top) * 0.5);
-      sketch(v, { x, y: top, w, h }, task.sketch);
-      top += h + 8;
+      // Die Skizze nimmt den ganzen freien Platz; Ergänzungsfotos braucht es dann nicht.
+      photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, own), 230);
+      bigSketch(v, { x, y: top, w, h: Math.min(330, bottom - top) }, task.sketch);
+      return;
     }
+    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 4), 170);
     photoGrid(v, x, top, w, bottom, list.slice(4, 8), 240);
   } else {
     let top = y + 4;
     if (bottom - top >= 214) {
-      const sh = Math.min(130, bottom - top - 130);
-      sketch(v, { x, y: top, w: full, h: sh }, task.sketch);
-      top += sh + 8;
+      const h = Math.min(230, bottom - top - 140);
+      bigSketch(v, { x, y: top, w: full, h }, task.sketch);
+      top += h + 8;
+      photoGrid(v, x, top, full, bottom, list.slice(0, bottom - top >= 270 ? own : 2), 200);
+      return;
     }
     photoGrid(v, x, top, full, bottom, list.slice(0, 4), 150);
   }
+}
+
+/** Skizze auf die freie Fläche vergrößern (höchstens 1,8-fach). */
+function bigSketch(v: View, r: Rect, kind: Sketch): void {
+  const f = Math.max(1, Math.min(1.8, r.h / 140, r.w / 260));
+  v.g.save();
+  v.g.translate(r.x, r.y);
+  v.g.scale(f, f);
+  sketch(v, { x: 0, y: 0, w: r.w / f, h: r.h / f }, kind);
+  v.g.restore();
 }
 
 /** Skizze zum Thema der Aufgabe, ohne Zahlen und ohne die gefragte Größe zu zeigen. */
@@ -195,16 +209,17 @@ function sketch(v: View, r: Rect, kind: Sketch): void {
       wire(v, [[x + w / 2 + 6, cy + 36], [x + w, cy + 36], [x + w, cy + 18]]);
     }
   } else {
-    const hx = x0 + 20;
-    polyline(v, [[hx, cy - 4], [hx + 36, r.y + 14], [hx + 72, cy - 4]], v.th.text, 2);
-    box(v, { x: hx + 8, y: cy - 4, w: 56, h: 36 }, { stroke: v.th.text, width: 2 });
-    mod(mid - 22, r.y + 14, 52, 30);
-    arrow(v, mid - 26, r.y + 30, hx + 68, cy, sun, 2.2);
-    polyline(v, [[x1 - 22, r.y + 16], [x1 - 34, r.y + r.h - 14]], v.th.text, 2);
-    polyline(v, [[x1 - 22, r.y + 16], [x1 - 10, r.y + r.h - 14]], v.th.text, 2);
-    polyline(v, [[x1 - 40, r.y + 34], [x1 - 4, r.y + 34]], v.th.text, 2);
-    arrow(v, hx + 70, cy + 18, x1 - 40, cy + 18, blue, 2);
-    arrow(v, x1 - 40, cy + 30, hx + 70, cy + 30, badColor(v), 2);
+    // Haus mit Modul auf dem Dach, Strommast, Pfeile für Einspeisung und Bezug
+    const hx = x0 + 12;
+    polyline(v, [[hx - 6, cy - 4], [hx + 36, cy - 36], [hx + 78, cy - 4]], v.th.text, 2);
+    box(v, { x: hx + 4, y: cy - 4, w: 64, h: 42 }, { stroke: v.th.text, width: 2 });
+    polyline(v, [[hx + 42, cy - 37], [hx + 74, cy - 13]], blue, 6);
+    rays(hx + 56, cy - 34, 2);
+    const mx = x1 - 26;
+    polyline(v, [[mx - 12, cy + 38], [mx, cy - 40], [mx + 12, cy + 38]], v.th.text, 2);
+    polyline(v, [[mx - 18, cy - 22], [mx + 18, cy - 22]], v.th.text, 2);
+    arrow(v, hx + 78, cy + 10, mx - 18, cy + 10, blue, 2);
+    arrow(v, mx - 18, cy + 26, hx + 78, cy + 26, badColor(v), 2);
   }
 }
 

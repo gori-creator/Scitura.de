@@ -358,7 +358,9 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     cells(p, 108, 48, 44, 24, 4, 2, p.fill(0, 0.65));
     p.path([[52, 60], [64, 60]]);
     p.path([[96, 60], [108, 60]]);
-    p.disc(80, 30, 10, p.grey);
+    // Antennenschüssel nach unten zur Erde
+    p.path([[80, 78], [80, 88]]);
+    p.path([[66, 98], [72, 90], [88, 90], [94, 98]], p.grey, true);
   },
   neigung: (p) => {
     p.path([[16, 100], [144, 100], [144, 42]], p.fill(0, 0.2), true);
