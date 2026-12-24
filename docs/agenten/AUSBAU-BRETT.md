@@ -57,7 +57,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | offen |  |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | offen |  |
-| `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | offen |  |
+| `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | läuft (Sitzung A) | `ausbau/folgen-reihen` |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
 | `sensoren` | Sensoren | Physik | 7–10 | offen |  |
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | offen |  |
