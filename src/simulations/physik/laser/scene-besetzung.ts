@@ -11,6 +11,9 @@ export interface BandState extends PumpState {
 export const systemName = (t: Pick<Tv, 'lang'>, s: System): string =>
   s === 'therm' ? say(t, 'Wärme', 'heat') : say(t, `${s} Niveaus`, `${s} levels`);
 
+/** Verhältnis lesbar: ab 0,01 als Dezimalzahl, darunter mit Zehnerpotenz. */
+const ratioText = (t: Parameters<typeof sci>[0], x: number): string => (x >= 0.01 ? t.fmt(x, 2) : sci(t, x));
+
 /** Prozente der Niveaus (unten nach oben), die zusammen 100 ergeben. */
 export function levelPercents(s: PumpState): { ground: number; lower: number; upper: number; inversion: number } {
   const p = populations(s);
@@ -26,7 +29,7 @@ export function bandRows(t: Pick<Tv, 'lang' | 'fmt'>, s: BandState): string[][] 
   rows.push([s.sys === '3' ? say(t, 'unten = Grundzustand E₁', 'lower = ground state E₁') : say(t, 'unteres Niveau E₁', 'lower level E₁'), pc(q.lower)]);
   rows.push([say(t, 'oberes Niveau E₂', 'upper level E₂'), pc(q.upper)]);
   rows.push([say(t, 'Überschuss oben − unten', 'excess upper − lower'), pc(q.inversion)]);
-  if (s.sys === 'therm') rows.push([say(t, 'Verhältnis N₂/N₁', 'ratio N₂/N₁'), s.hidden ? '?' : sci(t, boltzmannRatio(s.gap, s.T))]);
+  if (s.sys === 'therm') rows.push([say(t, 'Verhältnis N₂/N₁', 'ratio N₂/N₁'), s.hidden ? '?' : ratioText(t, boltzmannRatio(s.gap, s.T))]);
   return rows;
 }
 
@@ -35,7 +38,7 @@ export function bandMessage(t: Pick<Tv, 'lang' | 'fmt'>, s: BandState): Message 
   if (s.hidden) return { tone: 'info', text: say(t, 'Sage voraus: Sind oben mehr Atome als unten?', 'Predict: are there more atoms up than down?') };
   const inverted = q.inversion > 0;
   if (s.sys === 'therm')
-    return { tone: 'no', text: say(t, `Im Wärmegleichgewicht ist oben nie mehr als unten: N₂/N₁ = e^(−ΔE/kT) ist immer kleiner als 1. Heizen erzeugt keine Inversion.`, `In thermal equilibrium there are never more atoms up than down: N₂/N₁ = e^(−ΔE/kT) is always below 1. Heating gives no inversion.`) };
+    return { tone: 'no', text: say(t, `Im Wärmegleichgewicht ist oben nie mehr als unten: N₂/N₁ = exp(−ΔE/kT) ist immer kleiner als 1. Heizen erzeugt keine Inversion.`, `In thermal equilibrium there are never more atoms up than down: N₂/N₁ = exp(−ΔE/kT) is always below 1. Heating gives no inversion.`) };
   if (s.sys === '2')
     return { tone: 'no', text: say(t, 'Derselbe Übergang pumpt und räumt ab: Je mehr oben sind, desto mehr Photonen holen Atome wieder herunter. Höchstens 50 %, nie Inversion.', 'The same transition pumps and empties: the more atoms are up, the more photons knock them down again. At most 50 %, never inversion.') };
   if (inverted)

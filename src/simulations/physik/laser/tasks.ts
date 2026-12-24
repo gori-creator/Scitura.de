@@ -202,8 +202,8 @@ function boltzmannTask(rand: Rand, round: number): Body {
     unit: '%',
     solution: both((l) =>
       l === 'de'
-        ? `N₂/N₁ = e^(−ΔE/(k·T)) = e^(−${fx(gap, 2, l)} / (8,617·10⁻⁵ · ${T})) ≈ ${fx(pc, 2, l)} %. Immer unter 100 %: keine Inversion.`
-        : `N₂/N₁ = e^(−ΔE/(k·T)) = e^(−${fx(gap, 2, l)} / (8.617·10⁻⁵ · ${T})) ≈ ${fx(pc, 2, l)} %. Always below 100 %: no inversion.`,
+        ? `N₂/N₁ = exp(−ΔE/(k·T)) = exp(−${fx(gap, 2, l)} / (8,617·10⁻⁵ · ${T})) ≈ ${fx(pc, 2, l)} %. Immer unter 100 %: keine Inversion.`
+        : `N₂/N₁ = exp(−ΔE/(k·T)) = exp(−${fx(gap, 2, l)} / (8.617·10⁻⁵ · ${T})) ≈ ${fx(pc, 2, l)} %. Always below 100 %: no inversion.`,
     ),
     photos: [photo('sonne', 'sehr heiß', 'very hot'), photo('halogen', 'heißer Draht', 'hot wire'), photo('blech', 'Metall', 'metal')],
     sketch: 'levels',
@@ -307,7 +307,7 @@ const RESONATOR_CONCEPTS: Concept[] = [
     q: txt('Kann man durch bloßes Erhitzen eine Besetzungsinversion erzeugen?', 'Can heating alone produce population inversion?'),
     right: txt('Nein, im Wärmegleichgewicht sind oben immer weniger Atome als unten.', 'No; in thermal equilibrium there are always fewer atoms up than down.'),
     wrong: [txt('Ja, ab der Temperatur der Sonne.', 'Yes, above the temperature of the Sun.'), txt('Ja, bei sehr hohem Druck.', 'Yes, at very high pressure.'), txt('Ja, wenn die Spiegel heiß sind.', 'Yes, if the mirrors are hot.')],
-    why: txt('N₂/N₁ = e^(−ΔE/kT) ist für jede endliche Temperatur kleiner als 1.', 'N₂/N₁ = e^(−ΔE/kT) is below 1 at every finite temperature.'),
+    why: txt('N₂/N₁ = exp(−ΔE/kT) ist für jede endliche Temperatur kleiner als 1.', 'N₂/N₁ = exp(−ΔE/kT) is below 1 at every finite temperature.'),
   },
 ];
 const resonatorTask = (rand: Rand, round: number): Body => conceptBody(RESONATOR_CONCEPTS, rand, round, [photo('ndyag', 'Laserkristall', 'laser crystal'), photo('spiegel', 'Spiegel', 'mirror'), photo('blitz', 'Pumpe', 'pump')], 'levels');
