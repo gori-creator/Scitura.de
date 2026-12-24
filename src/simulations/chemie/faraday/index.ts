@@ -1,7 +1,8 @@
-import { defineSimulation, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, drawPhotoRow, roundRect, Surface, TapTarget, subText, withAlpha } from '../../../sim-core';
 import {
   drawDigitalBalance,
   drawNeedleMeter,
+  drawLabelPill,
   drawPowerSupply,
   drawStopwatch,
   drawCurrentCable,
@@ -466,18 +467,38 @@ export default defineSimulation({
      * Elektronen wandern sichtbar in diese Richtung.
      */
     function drawCircuit(g: CanvasRenderingContext2D, t: ChemTheme, pl: Places, cathode: DevicePoint, anode: DevicePoint, I: number, Imax: number, flowing: boolean) {
-      const term = drawPowerSupply(g, { ...pl.supply, theme: t, image: img('supply'), value: `${ctx.fmt.fixed(I, 2)} A`, fraction: I / Imax, on: true, label: de ? 'Netzgerät' : 'Power supply' });
-      const mt = drawNeedleMeter(g, { ...pl.meter, theme: t, image: img('meter'), value: I, max: Imax, unit: 'A', lang, hideValue: false, label: de ? 'Strommesser' : 'Ammeter' });
+      const term = drawPowerSupply(g, { ...pl.supply, theme: t, image: img('supply'), value: `${ctx.fmt.fixed(I, 2)} A`, fraction: I / Imax, on: true });
+      const mt = drawNeedleMeter(g, { ...pl.meter, theme: t, image: img('meter'), value: I, max: Imax, unit: 'A', lang, hideValue: false });
       const ph = flow % 1;
       drawCurrentCable(g, term.minus, cathode, { color: t.text, theme: t, sag: -50, electrons: flowing, phase: ph });
       drawCurrentCable(g, anode, mt.minus, { color: t.series[1]!, theme: t, sag: -40, electrons: flowing, phase: ph });
       drawCurrentCable(g, mt.plus, term.plus, { color: t.series[1]!, theme: t, sag: 30, electrons: flowing, phase: ph, count: 3 });
+      // Gerätenamen auf Plaketten, erst nach den Kabeln
+      deviceName(g, t, de ? 'Netzgerät' : 'Power supply', pl.supply.x + pl.supply.w / 2, pl.supply.y + pl.supply.h + 12);
+      deviceName(g, t, de ? 'Strommesser' : 'Ammeter', pl.meter.x + pl.meter.w / 2, pl.meter.y + pl.meter.h + 12);
     }
 
-    function poleLabels(g: CanvasRenderingContext2D, t: ChemTheme, c: { cathode: DevicePoint; anode: DevicePoint }, dy = 14) {
+    const deviceName = (g: CanvasRenderingContext2D, t: ChemTheme, text: string, x: number, y: number) => {
+      g.save();
+      g.font = `700 11.5px ${t.font}`;
+      const half = g.measureText(text).width / 2 + 9;
+      g.restore();
+      drawLabelPill(g, t, text, Math.max(half + 2, x), y, t.muted, 11.5);
+    };
+
+    /** Polnamen als Plaketten außen neben den Blechen, unter den Klemmen (dort verläuft kein Kabel). */
+    function poleLabels(g: CanvasRenderingContext2D, t: ChemTheme, c: { cathode: DevicePoint; anode: DevicePoint }) {
       const roles = redoxRoleColors(t);
-      subText(g, de ? '− Kathode' : '− cathode', c.cathode.x - 8, c.cathode.y + dy, { size: 11, family: t.font, weight: 700, color: roles.red, align: 'right', halo: t.bg, haloWidth: 3 });
-      subText(g, de ? '+ Anode' : '+ anode', c.anode.x + 8, c.anode.y + dy, { size: 11, family: t.font, weight: 700, color: roles.ox, align: 'left', halo: t.bg, haloWidth: 3 });
+      for (const [text, p, color, side] of [
+        [de ? '− Kathode' : '− cathode', c.cathode, roles.red, -1],
+        [de ? '+ Anode' : '+ anode', c.anode, roles.ox, 1],
+      ] as const) {
+        g.save();
+        g.font = `700 ${surface.width < 500 ? 11 : 11.5}px ${t.font}`;
+        const half = g.measureText(text).width / 2 + 9;
+        g.restore();
+        drawLabelPill(g, t, text, p.x + side * (half + (surface.width < 500 ? 4 : 10)), p.y + 18, color, surface.width < 500 ? 11 : 11.5);
+      }
     }
 
     /** Zähler der Teilchen (Elektronen durch den Draht, abgeschiedene Atome). */
@@ -486,8 +507,16 @@ export default defineSimulation({
       const text = hide
         ? `N(e⁻) = ?  ·  N(${q.formula}) = ?`
         : `N(e⁻) = ${Q > 0 ? formatSci(Ne, lang, 3) : '0'}  ·  N(${q.formula}) = ${Q > 0 ? formatSci(Ne / q.z, lang, 3) : '0'}`;
-      subText(g, text, x, y, { size: 11.5, family: t.font, weight: 700, color: t.series[4] ?? t.text, halo: t.bg, haloWidth: 3 });
-      subText(g, de ? `je ${q.z} Elektron${q.z > 1 ? 'en' : ''} ein ${q.formula}` : `${q.z} electron${q.z > 1 ? 's' : ''} per ${q.formula}`, x, y + 15, { size: 10.5, family: t.font, weight: 500, color: t.muted, halo: t.bg, haloWidth: 3 });
+      const per = de ? `je ${q.z} Elektron${q.z > 1 ? 'en' : ''} ein ${q.formula}` : `${q.z} electron${q.z > 1 ? 's' : ''} per ${q.formula}`;
+      g.save();
+      g.font = `700 11.5px ${t.font}`;
+      const w = g.measureText(text).width + 20;
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, x - w / 2, y - 11, w, 36, 8);
+      g.fill();
+      g.restore();
+      subText(g, text, x, y, { size: 11.5, family: t.font, weight: 700, color: t.series[4] ?? t.text });
+      subText(g, per, x, y + 15, { size: 11, family: t.font, weight: 500, color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -514,11 +543,13 @@ export default defineSimulation({
         label: de ? 'CuSO₄-Lösung' : 'CuSO₄ solution',
       });
       // Kathode auf der Waage nach dem Versuch; Kabel enden dann an der leeren Klemme
-      const bal = drawDigitalBalance(g, { ...pl.balance, theme: t, image: img('balance'), value: weighed !== null ? `${ctx.fmt.fixed(weighed, 3)} g` : `${ctx.fmt.fixed(0, 3)} g`, label: de ? 'Digitalwaage' : 'Digital balance' });
+      const bal = drawDigitalBalance(g, { ...pl.balance, theme: t, image: img('balance'), value: weighed !== null ? `${ctx.fmt.fixed(weighed, 3)} g` : `${ctx.fmt.fixed(0, 3)} g` });
       if (weighed !== null) drawPlateOnPan(g, { pan: bal.pan, width: bal.panWidth, metal: 'Cu', coatMetal: 'Cu', coating: coat, theme: t });
-      drawStopwatch(g, { ...pl.watch, theme: t, image: img('stopwatch'), seconds: elapsed, running, time, label: de ? 'Stoppuhr' : 'Stopwatch' });
+      drawStopwatch(g, { ...pl.watch, theme: t, image: img('stopwatch'), seconds: elapsed, running, time });
       drawCircuit(g, t, pl, clamps.cathode, clamps.anode, p.I, 2, running);
-      poleLabels(g, t, clamps, -12);
+      deviceName(g, t, de ? 'Digitalwaage' : 'Digital balance', pl.balance.x + pl.balance.w / 2, pl.base + 12);
+      deviceName(g, t, de ? 'Stoppuhr' : 'Stopwatch', pl.watch.x + pl.watch.w / 2, pl.watch.y + pl.watch.h + 12);
+      poleLabels(g, t, clamps);
       // Teilchen-Lupe oben links (nur, wenn Platz ist)
       const lensSize = Math.min(b.scene.w * 0.27, pl.meter.y - b.scene.y - 44);
       if (!narrow && lensSize > 80) {
@@ -561,7 +592,7 @@ export default defineSimulation({
       const gas = p.g1 === 'gas';
       const Q = p.I * target();
       const hideAmount = ctx.isHidden('amount');
-      const appBox = { x: b.scene.x + b.scene.w * 0.36, y: b.scene.y + b.scene.h * 0.16, w: b.scene.w * 0.6, h: pl.base - b.scene.y - b.scene.h * 0.16 };
+      const appBox = { x: b.scene.x + b.scene.w * (narrow && gas ? 0.38 : 0.36), y: b.scene.y + b.scene.h * 0.16, w: b.scene.w * (narrow && gas ? 0.52 : 0.6), h: pl.base - b.scene.y - b.scene.h * 0.16 };
       let clamps: { cathode: DevicePoint; anode: DevicePoint };
       const vH2 = productVolume(product('h2'), Q);
       if (gas) {
@@ -575,7 +606,7 @@ export default defineSimulation({
       supplyBox.y = pl.base - supplyBox.h;
       const mw = Math.min(supplyBox.w * 0.7, 90);
       drawCircuit(g, t, { ...pl, supply: supplyBox, meter: { x: supplyBox.x + (supplyBox.w - mw) / 2, y: supplyBox.y - mw - 24, w: mw, h: mw } }, clamps.cathode, clamps.anode, p.I, 2, ctx.clock.playing);
-      if (!gas) poleLabels(g, t, clamps, -12);
+      if (!gas) poleLabels(g, t, clamps);
       // Diagramm
       const yUnit = gas ? 'mL' : 'g';
       const maxQ = Math.max(Q, ...points.map((q) => q.Q), 600);
@@ -590,6 +621,8 @@ export default defineSimulation({
       const series: ChartSeries[] = [];
       const fit = originSlope(points.map((q) => ({ x: q.Q, y: q.y })));
       const hideFit = ctx.isHidden('F');
+      // Blasse Vorschau der erwarteten Geraden, solange noch nichts gemessen ist
+      if (!points.length && !hideFit) series.push({ points: [[0, 0], [xMax, k1 * xMax]], color: withAlpha(t.muted, 0.45), width: 1.6, dash: [3, 5], endLabel: de ? 'Vorschau' : 'preview' });
       if (fit !== null && points.length >= 2 && !hideFit) series.push({ points: [[0, 0], [xMax, fit * xMax]], color: t.series[3]!, width: 2, endLabel: gas ? 'H₂' : 'Cu' });
       if (gas && points.length >= 2 && !hideFit) {
         const fit2 = originSlope(points.map((q) => ({ x: q.Q, y: q.y2 })));
@@ -622,7 +655,7 @@ export default defineSimulation({
           g.arc(lx, ly, 4, 0, Math.PI * 2);
           g.fill();
           g.restore();
-          lx += 8 + subText(g, `${ctx.fmt.num(I, 2)} A`, lx + 7, ly, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' }) + 10;
+          lx += 8 + subText(g, `${ctx.fmt.num(I, 2)} A`, lx + 7, ly, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' }) + 10;
         }
       }
       const q = gas ? product('h2') : product('cu');
@@ -653,7 +686,8 @@ export default defineSimulation({
       const supply: Box = { x: pad, y: base - sh, w: sw, h: sh };
       const I = 0.5;
       const flowing = ctx.clock.playing && prog < 1;
-      const term = drawPowerSupply(g, { ...supply, theme: t, image: img('supply'), value: `${ctx.fmt.fixed(I, 2)} A`, fraction: 0.25, on: true, label: de ? 'Netzgerät' : 'Power supply' });
+      const term = drawPowerSupply(g, { ...supply, theme: t, image: img('supply'), value: `${ctx.fmt.fixed(I, 2)} A`, fraction: 0.25, on: true });
+      deviceName(g, t, de ? 'Netzgerät' : 'Power supply', supply.x + supply.w / 2, base + 12);
       const x0 = supply.x + sw + 16;
       const cw = (W - x0 - pad) / keys.length;
       const clamps: { cathode: DevicePoint; anode: DevicePoint }[] = [];
@@ -664,7 +698,7 @@ export default defineSimulation({
         const full = r.p.gas ? productVolume(r.p, 3000) : productMass(r.p, 3000) / 2;
         const caption = `${r.p.ion} → ${r.p.formula}`;
         clamps.push(drawSeriesCell(g, c, { theme: t, p: r.p, amount: r.amount * prog, full, time, flowing, images: { plate: plateImage(r.p.formula), pt: img('pt') }, caption }));
-        subText(g, `${i + 1}`, c.x, box.y - 8, { size: 12, family: t.font, weight: 800, color: colors[i % colors.length]!, halo: t.bg, haloWidth: 3 });
+        drawLabelPill(g, t, `${i + 1}`, c.x, box.y - 8, colors[i % colors.length]!, 12);
       });
       // Reihenschaltung: Minuspol → Kathode 1, Anode 1 → Kathode 2, …, letzte Anode → Pluspol
       const ph = flow % 1;
@@ -749,7 +783,7 @@ export default defineSimulation({
         const right = q.key === 'cl2' ? amount : vH2 / 2;
         const cap = law1Capacity(Math.max(left, right));
         drawGasScene(g, t, appBox, left, right, cap, hide && p.unk === 'amount');
-        if (q.key === 'cl2') subText(g, de ? 'Chlor aus Kochsalzlösung (Anode)' : 'Chlorine from salt solution (anode)', appBox.x + appBox.w / 2, b.scene.y + 18, { size: 11, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+        if (q.key === 'cl2') deviceName(g, t, de ? 'Chlor aus Kochsalzlösung (Anode)' : 'Chlorine from salt solution (anode)', appBox.x + appBox.w / 2, b.scene.y + 18);
       } else {
         const c = cellLayout(appBox);
         const coat = Math.min(1, amount / (q.key === 'al' ? 0.3 : 2));
@@ -763,7 +797,7 @@ export default defineSimulation({
           label: q.key === 'al' ? (de ? 'Al₂O₃ in Kryolith (Modell)' : 'Al₂O₃ in cryolite (model)') : `${q.ion}-${de ? 'Lösung' : 'solution'}`,
         });
       }
-      particleCounter(g, t, b.scene.x + b.scene.w / 2, b.scene.y + (q.gas && q.key === 'cl2' ? 36 : 18), plating() ? (platingMass() / q.M) * q.z * F_REFERENCE : r.Q, q, hide);
+      particleCounter(g, t, b.scene.x + b.scene.w / 2, b.scene.y + (q.gas && q.key === 'cl2' ? 44 : 18), plating() ? (platingMass() / q.M) * q.z * F_REFERENCE : r.Q, q, hide);
       if (plating()) {
         drawChain(g, b.top, {
           theme: t,
@@ -810,7 +844,7 @@ export default defineSimulation({
       const barBox: Box = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.38 } : { x: pad, y: pad, w: W - 2 * pad, h: H * 0.4 };
       const hits = drawEnergyBars(g, barBox, { theme: t, lang, bars, hide, accent: t.series[3]!, fmt: (v) => (v >= 10 ? ctx.fmt.num(v, 0) : v >= 1 ? ctx.fmt.num(v, 1) : ctx.fmt.num(v, 2)) });
       buttons = hits.map((h) => ({ id: `proc:${h.key}`, label: processByKey(h.key).name[lang], rect: h.rect }));
-      subText(g, de ? 'Strich: Mindestspannung; der Rest wird Wärme' : 'Mark: minimum voltage; the rest becomes heat', barBox.x + barBox.w - 14, barBox.y + barBox.h - 11, { size: 10.5, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
+      subText(g, de ? 'Strich: Mindestspannung; der Rest wird Wärme' : 'Mark: minimum voltage; the rest becomes heat', barBox.x + barBox.w - 14, barBox.y + barBox.h - 11, { size: 11, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
       const cardBox: Box = { x: pad, y: barBox.y + barBox.h + 8, w: W - 2 * pad, h: H - barBox.h - 2 * pad - 8 };
       // Produkt als Foto neben der Karte (nur wenn die Karte breit und hoch genug ist)
       let techBox = cardBox;

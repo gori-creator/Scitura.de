@@ -4,6 +4,7 @@
  * Die Zahl der Atomlagen wächst mit der abgeschiedenen Masse.
  */
 import { subText, withAlpha } from '../../../sim-core';
+import { drawLabelPill } from '../../../sim-core/chem';
 import { atomColorsFor, drawSpecies, drawSphere, metalSurfaceColor, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import { hash01 } from './apparatus';
 import type { Box, Lang } from './util';
@@ -109,8 +110,8 @@ export function drawDepositLens(g: CanvasRenderingContext2D, box: Box, o: LensOp
   g.arc(cx, cy, R, 0, Math.PI * 2);
   g.stroke();
   g.restore();
-  subText(g, de ? `Lupe: ${o.ion} + ${o.z} e⁻ → ${o.atom}` : `Lens: ${o.ion} + ${o.z} e⁻ → ${o.atom}`, cx, box.y + box.h + 2, { size: 11, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
-  subText(g, de ? 'Kathode' : 'Cathode', cx - R * 0.72, cy - R * 0.6, { size: 10, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+  drawLabelPill(g, t, de ? `Lupe: ${o.ion} + ${o.z} e⁻ → ${o.atom}` : `Lens: ${o.ion} + ${o.z} e⁻ → ${o.atom}`, cx, box.y + box.h + 6, t.muted, 11);
+  drawLabelPill(g, t, de ? 'Kathode' : 'Cathode', cx - R * 0.72, cy - R * 0.78, t.muted, 11);
 }
 
 function atomDisc(g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, t: ChemTheme, fresh = false): void {
