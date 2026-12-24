@@ -51,11 +51,15 @@ A line can cut the circle in two points (**secant**), touch it in one point (**t
 
 ## Tangents
 
+### At a point of the circle
+
 At a point of contact $T(t_1 \mid t_2)$ the tangent is **perpendicular to the radius**:
 
 $$(x - a)(t_1 - a) + (y - b)(t_2 - b) = r^2.$$
 
-This form always works, even for vertical tangents which have no slope.
+This form always works, even for vertical tangents which have no slope. If neither radius nor tangent is vertical, $m_{\text{radius}} \cdot m_{\text{tangent}} = -1$ also holds.
+
+### From a point outside
 
 From a point $P$ **outside** there are two tangents. The angle $\angle MBP$ at a point of contact $B$ is a right angle, so both points lie on the **Thales circle** over $\overline{MP}$. The line through them is the **polar** of $P(p \mid q)$: $(p - a)(x - a) + (q - b)(y - b) = r^2$. The tangent length is $t = \sqrt{|MP|^2 - r^2}$.
 
@@ -71,7 +75,7 @@ Compare the distance $D$ of the centres with $r_1 + r_2$ and $|r_1 - r_2|$:
 | $D = \lvert r_1 - r_2 \rvert$ (with $D > 0$) | touch from inside |
 | $D < \lvert r_1 - r_2 \rvert$ | one circle inside the other |
 
-Subtracting the two equations removes $x^2$ and $y^2$. The remaining line is the **radical line**; if the circles intersect, it passes through both points.
+Subtracting the two equations removes $x^2$ and $y^2$. The remaining line is the **radical line**; if the circles intersect, it passes through both points; you then only have to intersect it with one of the circles.
 
 ## Applications
 
