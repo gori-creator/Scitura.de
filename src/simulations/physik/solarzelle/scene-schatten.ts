@@ -114,7 +114,7 @@ export function drawShadeChart(v: View, r: Rect, s: ShadeState, res: ShadeResult
   res.local.forEach((p) => {
     const top = p.P === res.best.P;
     dot(v, ax.x(p.U), ax.y(p.P), top ? 6 : 5, top ? badColor(v) : mainColor(v));
-    label(v, top ? 'MPP' : say(v, 'Nebenmaximum', 'local maximum'), ax.x(p.U) - 8, ax.y(p.P) - 12, { align: 'right', color: top ? badColor(v) : mainColor(v) });
+    label(v, top ? 'MPP' : say(v, 'Nebenmaximum', 'local maximum'), ax.x(p.U) - 8, ax.y(p.P) + (top ? -12 : ax.area.h > 150 ? 30 : 14), { align: 'right', color: top ? badColor(v) : mainColor(v) });
   });
   if (shadow) legend(v, r, [{ text: say(v, 'mit Schatten', 'shaded'), color: mainColor(v) }, { text: say(v, 'ohne', 'free'), color: v.th.muted, dash: true }]);
 }
