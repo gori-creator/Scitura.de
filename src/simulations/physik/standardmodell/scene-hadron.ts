@@ -128,7 +128,7 @@ function massShare(v: View, r: Rect, h: Hadron): number {
   g.restore();
   const pct = v.fmt.num(share * 100, share < 0.1 ? 1 : 0);
   line(v, say(v, `Quarkmassen ${v.fmt.num(h.quarkSum, 1)} MeV = ${pct} %`, `quark masses ${v.fmt.num(h.quarkSum, 1)} MeV = ${pct} %`), r.x, r.y + 58, r.w, { size: 12, color: v.th.series[0]!, weight: 700 });
-  line(v, say(v, `Rest: Bewegungs- und Bindungsenergie (Gesamtmasse ${v.fmt.num(h.mass, 1)} MeV/c²)`, `rest: motion and binding energy (total ${v.fmt.num(h.mass, 1)} MeV/c²)`), r.x, r.y + 74, r.w, { size: 12, color: v.th.muted });
+  line(v, v.compact ? say(v, 'Rest: Bewegungs- und Bindungsenergie', 'rest: motion and binding energy') : say(v, `Rest: Bewegungs- und Bindungsenergie (Gesamtmasse ${v.fmt.num(h.mass, 1)} MeV/c²)`, `rest: motion and binding energy (total ${v.fmt.num(h.mass, 1)} MeV/c²)`), r.x, r.y + 74, r.w, { size: 12, color: v.th.muted });
   return 80;
 }
 
@@ -154,12 +154,13 @@ export function drawHadron(v: View, r: Rect, s: HadronState, phase: number): voi
     const rows: string[][] = [
       [say(v, 'Ladung Q (in e)', 'charge Q (in e)'), dash ?? charge3Text(h.q3)],
       [say(v, 'Baryonenzahl B', 'baryon number B'), dash ?? charge3Text(h.b3)],
-      [say(v, 'Strangeness S', 'strangeness S'), dash ?? String(h.s).replace('-', '−')],
     ];
+    // Am Handy nur die Zahlen, die etwas aussagen (Platz für den Massenbalken).
+    if (!v.compact || h.s) rows.push([say(v, 'Strangeness S', 'strangeness S'), dash ?? String(h.s).replace('-', '−')]);
     if (h.c) rows.push([say(v, 'Charm C', 'charm C'), dash ?? String(h.c).replace('-', '−')]);
     if (h.bot) rows.push([say(v, 'Bottomness', 'bottomness'), dash ?? String(h.bot).replace('-', '−')]);
     if (h.mass !== null) rows.push([say(v, 'Masse', 'mass'), dash ?? `${v.fmt.num(h.mass, 1)} MeV/c²`]);
-    if (h.sym && h.mass !== null) rows.push([say(v, 'Lebensdauer', 'mean life'), dash ?? lifeText(v, h.life, say(v, 'stabil', 'stable'))]);
+    if (!v.compact && h.sym && h.mass !== null) rows.push([say(v, 'Lebensdauer', 'mean life'), dash ?? lifeText(v, h.life, say(v, 'stabil', 'stable'))]);
     ry += table(v, right.x, ry, right.w, [say(v, 'Zahl', 'number'), say(v, 'Wert', 'value')], rows, { widths: [1.3, 1], rowH: v.compact ? 20 : 23 }) + 8;
   }
   if (!pg.wide && !s.hidden && ry + 84 < pg.limit) ry += massShare(v, { x: right.x, y: ry, w: right.w, h: 80 }, h) + 6;

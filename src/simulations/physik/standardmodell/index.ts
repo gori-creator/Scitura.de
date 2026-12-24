@@ -62,7 +62,7 @@ export default defineSimulation({
   id: 'standardmodell',
   animated: true,
   animatedIf: (v) => is('hadron', 'kraefte', 'umwandlung', 'beta', 'detektor')(v),
-  layout: { aspect: 1.25, aspectNarrow: 0.62, aspectPhone: 0.55 },
+  layout: { aspect: 1.25, aspectNarrow: 0.62, aspectPhone: 0.52 },
   images: { ...IMAGES },
   params: [
     {
@@ -175,7 +175,7 @@ export default defineSimulation({
       if (m === 'tafel') {
         const s = tableState();
         const q = particle(s.id);
-        return `${nameOf(tv, q, s.anti)}: ${de ? 'Ladung' : 'charge'} ${charge3Text(chargeOf(q, s.anti))} e, ${de ? 'Masse' : 'mass'} ${massText(q.mass, fmt.num)}`;
+        return `${nameOf(tv, q, s.anti)}: ${de ? 'Ladung' : 'charge'} ${charge3Text(chargeOf(q, s.anti))} e, ${de ? 'Masse' : 'mass'} ${massText(q.mass, (x, d) => fmt.num(x, d))}`;
       }
       if (m === 'hadron') {
         const h = combine(quarksOf(hadronState()));

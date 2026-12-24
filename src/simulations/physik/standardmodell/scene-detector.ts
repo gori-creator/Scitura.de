@@ -22,6 +22,8 @@ export const LAYER_NAMES: Record<Layer, [string, string]> = {
   had: ['Had.-Kalor.', 'had calo'],
   muon: ['Myonen', 'muon'],
 };
+/** Kurze Namen über den Schichten am Handy. */
+const SHORT_LAYERS: Record<Layer, [string, string]> = { spur: ['Spur', 'track'], em: ['EM', 'EM'], had: ['Had.', 'had'], muon: ['Myonen', 'muon'] };
 const SIGNAL_NAMES: Record<Signal, [string, string]> = {
   none: ['–', '–'],
   track: ['Spur', 'track'],
@@ -80,7 +82,7 @@ function layers(v: View, r: Rect, s: DetectorState, phase: number): void {
     v.g.fillStyle = withAlpha(colors[i]!, v.th.dark ? 0.18 : 0.1);
     v.g.fillRect(bounds[i]!, top, bounds[i + 1]! - bounds[i]! - 2, bot - top);
     v.g.restore();
-    line(v, say(v, ...LAYER_NAMES[l]), (bounds[i]! + bounds[i + 1]!) / 2, r.y + 17, bounds[i + 1]! - bounds[i]! - 4, { size: 12, weight: 700, color: v.th.muted, align: 'center' });
+    line(v, v.compact ? say(v, ...SHORT_LAYERS[l]) : say(v, ...LAYER_NAMES[l]), (bounds[i]! + bounds[i + 1]!) / 2, r.y + 17, bounds[i + 1]! - bounds[i]! - 4, { size: 12, weight: 700, color: v.th.muted, align: 'center' });
   });
   const y0 = (top + bot) / 2;
   /** Krümmung überhöht gezeichnet: proportional zu |q|·B/p. */
@@ -143,14 +145,14 @@ function bubble(v: View, r: Rect, s: DetectorState, phase: number): void {
   const vx = r.x + r.w * 0.3;
   const vy = r.y + r.h * 0.5;
   const pxPerCm = Math.min(r.w / 30, r.h / 18) * 1.1;
-  subText(v.g, say(v, `B = ${v.fmt.num(BUBBLE_B, 1)} T aus der Ebene`, `B = ${v.fmt.num(BUBBLE_B, 1)} T out of the page`), r.x + 10, r.y + 17, { size: 12, family: v.th.font, weight: 600, color: v.th.muted });
+  subText(v.g, say(v, `B = ${v.fmt.num(BUBBLE_B, 1)} T aus der Ebene`, `B = ${v.fmt.num(BUBBLE_B, 1)} T out of the page`), r.x + 10, r.y + 17, { size: 12, family: v.th.font, weight: 600, color: v.th.muted, align: 'left' });
   const Ek = pairKinetic(s.E);
   const end = Ek > 0 ? vx : r.x + r.w - 16;
   const gamma = v.th.series[3]!;
   const pts: [number, number][] = [];
   for (let x = r.x + 12; x <= end; x += 2) pts.push([x, vy + 5 * Math.sin((x - r.x) / 6 - phase * 12)]);
   polyline(v, pts, gamma, 2, [6, 4]);
-  subText(v.g, `γ (${v.fmt.num(s.E, 1)} MeV)`, r.x + 14, vy - 16, { size: 13, family: v.th.mathFont, weight: 700, color: gamma });
+  subText(v.g, `γ (${v.fmt.num(s.E, 1)} MeV)`, r.x + 14, vy - 16, { size: 13, family: v.th.mathFont, weight: 700, color: gamma, align: 'left' });
   if (Ek <= 0) {
     line(v, say(v, `zu wenig Energie: nötig sind ${v.fmt.num(PAIR_THRESHOLD, 3)} MeV`, `too little energy: ${v.fmt.num(PAIR_THRESHOLD, 3)} MeV needed`), r.x + r.w / 2, vy + 44, r.w - 20, { size: 13, weight: 700, color: gamma, align: 'center' });
     return;
@@ -176,7 +178,7 @@ function bubble(v: View, r: Rect, s: DetectorState, phase: number): void {
     v.g.clip();
     polyline(v, path.slice(0, shown), color, 2);
     v.g.restore();
-    subText(v.g, label, r.x + 14, ly, { size: 14, family: v.th.mathFont, weight: 700, color });
+    subText(v.g, label, r.x + 14, ly, { size: 14, family: v.th.mathFont, weight: 700, color, align: 'left' });
   };
   // Bei B aus der Ebene wird das positive Teilchen auf dem Bildschirm nach unten abgelenkt.
   track(1, v.th.series[1]!, say(v, 'e⁺ (nach unten)', 'e⁺ (downwards)'), r.y + r.h - 12);

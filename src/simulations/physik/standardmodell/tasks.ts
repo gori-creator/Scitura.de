@@ -203,8 +203,8 @@ const BREACHES: readonly Breach[] = [
 function breachTask(rand: Rand, round: number): Body {
   const b = BREACHES[(round * 2 + Math.floor(rand() * 2)) % BREACHES.length]!;
   const eqEn = b.eq.replace('(freies Proton)', '(free proton)');
-  // Bei ν_e + n → p + μ⁻ sind beide Familienzahlen verletzt: nur eine davon anbieten.
-  const banned = b.eq.startsWith('ν_e + n') ? [Q_NAMES.lm] : [];
+  // Bei ν_e + n → p + μ⁻ (Lₑ und Lμ) und e⁻ + p → n + e⁺ (Q und Lₑ) sind zwei Größen verletzt: nur eine anbieten.
+  const banned = b.eq.startsWith('ν_e + n') ? [Q_NAMES.lm] : b.eq.startsWith('e⁻ + p') ? [Q_NAMES.le] : [];
   const pool = Object.values(Q_NAMES).filter((x) => x !== b.right && !banned.includes(x));
   return {
     question: both((l) => (l === 'de' ? `Warum ist ${b.eq} nicht möglich? Welche Erhaltung wird verletzt?` : `Why is ${eqEn} impossible? Which conservation law is broken?`)),

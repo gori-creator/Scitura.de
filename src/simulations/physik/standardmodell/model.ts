@@ -403,7 +403,7 @@ export const SPECIES = {
   mup: sp('μ⁺', 'Antimyon', 'antimuon', 1, 0, 0, -1, 0, 0, MMU),
   taum: sp('τ⁻', 'Tauon', 'tau', -1, 0, 0, 0, 1, 0, MTAU),
   ve: sp('ν_e', 'Elektron-Neutrino', 'electron neutrino', 0, 0, 1, 0, 0, 0, 0),
-  veb: sp('ν̄_e', 'Antineutrino (e)', 'antineutrino (e)', 0, 0, -1, 0, 0, 0, 0),
+  veb: sp('ν̄_e', 'Antineutrino', 'antineutrino', 0, 0, -1, 0, 0, 0, 0),
   vm: sp('ν_μ', 'Myon-Neutrino', 'muon neutrino', 0, 0, 0, 1, 0, 0, 0),
   vt: sp('ν_τ', 'Tau-Neutrino', 'tau neutrino', 0, 0, 0, 0, 1, 0, 0),
   pip: sp('π⁺', 'Pion', 'pion', 1, 0, 0, 0, 0, 0, MPI),
@@ -449,7 +449,7 @@ export const REACTIONS: readonly Reaction[] = [
   rx('gammaN', ['n'], ['p', 'gam'], 'none', L('Neutron zu Proton und Photon?', 'neutron into proton and photon?'), L('Die Ladung ändert sich: ausgeschlossen.', 'The charge would change: impossible.')),
   rx('tau', ['taum'], ['pim', 'vt'], 'sw', L('Tauon-Zerfall', 'tau decay'), L('Das Tauon ist schwer genug, um in ein Pion zu zerfallen.', 'The tau is heavy enough to decay into a pion.')),
   rx('lambda', ['lambda'], ['p', 'pim'], 'sw', L('Lambda-Zerfall', 'lambda decay'), L('Die Strangeness ändert sich: nur schwache Wechselwirkung kann das.', 'Strangeness changes: only the weak interaction can do that.')),
-  rx('osc', ['vm'], ['ve'], 'none', L('Neutrino wechselt die Sorte?', 'does a neutrino change its type?'), L('Im Standardmodell der Schule ist die Familienzahl erhalten. Neutrinooszillationen verletzen sie: Sie wurden beobachtet und zeigen, dass Neutrinos Masse haben.', 'In the school version of the Standard Model each family number is conserved. Neutrino oscillations break it: they are observed and show that neutrinos have mass.'), { oscillation: true }),
+  rx('osc', ['vm'], ['ve'], 'none', L('Neutrino wechselt die Sorte?', 'Does a neutrino change type?'), L('Im Standardmodell der Schule ist die Familienzahl erhalten. Neutrinooszillationen verletzen sie: Sie wurden beobachtet und zeigen, dass Neutrinos Masse haben.', 'In the school version of the Standard Model each family number is conserved. Neutrino oscillations break it: they are observed and show that neutrinos have mass.'), { oscillation: true }),
 ];
 
 export const REACTION_IDS = REACTIONS.map((r) => r.id);

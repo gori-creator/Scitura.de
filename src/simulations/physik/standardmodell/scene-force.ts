@@ -166,12 +166,13 @@ export function drawForce(v: View, r: Rect, s: ForceState, phase: number): void 
   const col = pg.left;
   const names: Record<ForceId, [string, string]> = { st: ['stark', 'strong'], em: ['elektromagn.', 'electromagn.'], sw: ['schwach', 'weak'], gr: ['Schwerkraft', 'gravity'] };
   let ly = y;
-  ly += chips(v, col.x, ly, col.w, FORCE_IDS.map((f) => ({ id: `ww-${f}`, label: say(v, ...names[f]), active: s.force === f })), 4, 32) + 8;
-  const exH = pg.wide ? 170 : 130;
+  ly += chips(v, col.x, ly, col.w, FORCE_IDS.map((f) => ({ id: `ww-${f}`, label: v.compact && f === 'em' ? say(v, 'elmagn.', 'em') : say(v, ...names[f]), active: s.force === f })), 4, 32) + 8;
+  const exH = pg.wide ? 170 : 124;
   exchange(v, { x: col.x, y: ly, w: col.w, h: exH }, s.force, phase);
   ly += exH + 8;
-  const chartH = pg.wide ? Math.min(200, pg.bottom - ly) : 0;
+  const chartH = pg.wide ? Math.min(200, pg.bottom - ly) : 132;
   if (chartH >= 130) rangeChart(v, { x: col.x, y: ly, w: col.w, h: chartH }, s);
+  if (!pg.wide) ly += chartH + 6;
   const right = pg.wide ? pg.right : { x: col.x, y: ly, w: col.w, h: pg.bottom - ly };
   const it = INTERACTIONS[s.force];
   let ry = right.y;
@@ -186,19 +187,21 @@ export function drawForce(v: View, r: Rect, s: ForceState, phase: number): void 
     [
       [say(v, 'Austausch', 'exchange'), it.carrier[v.lang]],
       [say(v, 'Reichweite', 'range'), it.range[v.lang]],
-      [say(v, 'Stärke etwa', 'strength about'), power10(it.strength)],
-      [say(v, 'bei r = ', 'at r = ') + `${power10(s.exp)} m`, factorText(v, damping(it.carrierMass || (s.force === 'st' ? MPI : 0), 10 ** s.exp))],
+      [say(v, 'Stärke etwa', 'strength about'), it.strength === 0 ? '1' : power10(it.strength)],
+      [(s.force === 'st' ? say(v, 'π-Rest, r = ', 'π remnant, r = ') : say(v, 'bei r = ', 'at r = ')) + `${power10(s.exp)} m`, factorText(v, damping(it.carrierMass || (s.force === 'st' ? MPI : 0), 10 ** s.exp))],
     ],
     { widths: [1, 1.4], rowH: v.compact ? 20 : 23 },
   ) + 8;
-  if (!pg.wide && ry + 130 < pg.limit - 60) {
-    rangeChart(v, { x: right.x, y: ry, w: right.w, h: 130 }, s);
-    ry += 138;
-  }
   const probeRows = [[PROBE_NAMES[s.probe][v.lang], ...FORCE_IDS.map((f) => (PROBE_FORCES[s.probe][f] ? '✓' : '–'))]];
-  if (ry + 34 + 30 + 40 < pg.limit) {
+  if (pg.wide) {
     ry += chips(v, right.x, ry, right.w, PROBES.map((p) => ({ id: `pt-${p}`, label: PROBE_NAMES[p][v.lang], active: p === s.probe })), 3, 28) + 6;
     ry += table(v, right.x, ry, right.w, [say(v, 'Teilchen', 'particle'), ...FORCE_IDS.map((f) => say(v, ...(f === 'gr' ? ['Grav.', 'grav.'] : f === 'em' ? ['elm.', 'em'] : names[f]) as [string, string]))], probeRows, { widths: [1.5, 1, 1, 1, 1], rowH: 22 }) + 8;
+  }
+  else {
+    // Am Handy eine Zeile statt Knöpfen und Tabelle (Testteilchen im Regler wählbar).
+    const felt = FORCE_IDS.filter((f) => PROBE_FORCES[s.probe][f]).map((f) => say(v, ...(f === 'gr' ? (['Grav.', 'grav.'] as [string, string]) : f === 'em' ? (['elm.', 'em'] as [string, string]) : names[f])));
+    line(v, `${PROBE_NAMES[s.probe][v.lang]} ${say(v, 'spürt', 'feels')}: ${felt.join(', ')}`, right.x, ry + 12, right.w, { size: 12.5, weight: 700 });
+    ry += 22;
   }
   const probeNote = PROBE_NOTES[s.probe][v.lang];
   const msg = forceMessage(v, s);

@@ -79,7 +79,8 @@ function quarkPicture(v: View, r: Rect, s: BetaState, phase: number): void {
   const cy = r.y + 26 + R;
   const before = c.kind === 'bm' ? ['u', 'd', 'd'] : ['u', 'u', 'd'];
   const after = c.kind === 'bm' ? ['u', 'u', 'd'] : ['u', 'd', 'd'];
-  const mark = c.kind === 'bm' ? 2 : 1;
+  /** Das mittlere Quark ändert sich (d ↔ u). */
+  const mark = 1;
   const nb = c.kind === 'bm' ? 'n' : 'p';
   const na = c.kind === 'bm' ? 'p' : 'n';
   const done = s.step >= 1 && res.possible;
@@ -185,7 +186,7 @@ export function drawBeta(v: View, r: Rect, s: BetaState, phase: number): void {
   const pg = page(v, r, y);
   const col = pg.left;
   let ly = y;
-  ly += chips(v, col.x, ly, col.w, BETA_IDS.map((id) => ({ id: `bz-${id}`, label: id === 'n' ? say(v, 'Neutron', 'neutron') : id === 'p' ? say(v, 'Proton', 'proton') : BETA_CASES[id].from, active: id === s.id, aria: BETA_CASES[id].name[v.lang] })), 6, 30) + 8;
+  ly += chips(v, col.x, ly, col.w, BETA_IDS.map((id) => ({ id: `bz-${id}`, label: id === 'n' ? (v.compact ? 'n' : say(v, 'Neutron', 'neutron')) : id === 'p' ? (v.compact ? 'p' : say(v, 'Proton', 'proton')) : BETA_CASES[id].from, active: id === s.id, aria: BETA_CASES[id].name[v.lang] })), 6, 30) + 8;
   line(v, `${c.from} → ${c.to} + ${leptonsOf(s.id).join(' + ').replace('ν̄_e', 'ν̄ₑ').replace('ν_e', 'νₑ')}${c.kind === 'ec' ? say(v, '  (mit Hüllenelektron)', '  (with a shell electron)') : ''}`, col.x + col.w / 2, ly + 16, col.w, { size: v.compact ? 15 : 17, weight: 700, align: 'center' });
   ly += 26;
   const ph = pg.wide ? 170 : 140;
@@ -207,6 +208,10 @@ export function drawBeta(v: View, r: Rect, s: BetaState, phase: number): void {
   if (ry + 14 < right.y + right.h && pg.wide) {
     line(v, say(v, 'Verwendung: ', 'Use: ') + c.use[v.lang], right.x, ry + 11, right.w, { size: 12, color: v.th.muted });
     ry += 20;
+  }
+  if (!pg.wide && res.possible && ry + 124 + 62 <= pg.limit) {
+    feynman(v, { x: right.x, y: ry, w: right.w, h: 124 }, s, phase);
+    ry += 130;
   }
   tail(v, pg, ry, betaMessage(v, s), betaShots(v, s.id));
 }

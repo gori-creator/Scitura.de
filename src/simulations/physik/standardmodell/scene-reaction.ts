@@ -76,11 +76,13 @@ function picture(v: View, r: Rect, rx: Reaction, phase: number): void {
     const R = Math.min(21, width / (n * 2.5));
     ids.forEach((id, i) => {
       const x = cx + (i - (n - 1) / 2) * Math.min(R * 2.7, width / n);
-      const y = cy + (n > 2 ? (i % 2) * 14 - 7 : 0);
+      const y = cy + (n > 2 ? (i % 2) * 8 - 4 : 0);
       const sym = SPECIES[id].sym;
       const col = SPECIES[id].b !== 0 ? v.th.series[0]! : id === 'gam' ? v.th.series[3]! : SPECIES[id].le || SPECIES[id].lm || SPECIES[id].lt ? v.th.series[2]! : v.th.series[4]!;
       ball(v, x, y, R, col, sym, { size: Math.max(13, R * 0.8) });
-      line(v, SPECIES[id].name[v.lang], x, y + R + 16, Math.max(46, width / n - 4), { size: 12, color: v.th.muted, align: 'center' });
+      // Bei drei und mehr Teilchen stehen die Namen abwechselnd oben und unten.
+      const above = n > 2 && i % 2 === 1;
+      line(v, SPECIES[id].name[v.lang], x, above ? y - R - 7 : y + R + 16, n > 2 ? (width / n) * 1.7 : width / n - 4, { size: 12, color: v.th.muted, align: 'center' });
     });
   };
   const gap = 46;
@@ -120,7 +122,7 @@ export function drawReaction(v: View, r: Rect, s: ReactionState, phase: number):
   const rows: string[][] = a.rows.map((q) => [QUANTITY_NAMES[q.key as Exclude<typeof q.key, 's'>][v.lang], show ? signed(q.before) : '?', show ? signed(q.after) : '?', show ? (q.ok ? '✓' : '✗') : '?']);
   if (a.strangeness.before !== 0 || a.strangeness.after !== 0) rows.push([say(v, 'Strangeness S', 'strangeness S'), show ? signed(a.strangeness.before) : '?', show ? signed(a.strangeness.after) : '?', show ? (a.strangeness.ok ? '✓' : say(v, 'schwach', 'weak')) : '?']);
   ly += table(v, col.x, ly, col.w, [say(v, 'Größe', 'quantity'), say(v, 'vorher', 'before'), say(v, 'nachher', 'after'), 'ok?'], rows, { widths: [2.2, 1, 1, 0.8], rowH: v.compact ? 20 : 23 }) + 6;
-  if (show) line(v, energyText(v, a), col.x, ly + 12, col.w, { size: 12.5, weight: 700, color: a.broken.includes('energy') ? v.th.series[1]! : v.th.text });
+  if (show && a.verdict !== 'osc') line(v, energyText(v, a), col.x, ly + 12, col.w, { size: 12.5, weight: 700, color: a.broken.includes('energy') ? v.th.series[1]! : v.th.text });
   ly += 20;
   const right = pg.wide ? pg.right : { x: col.x, y: ly, w: col.w, h: pg.bottom - ly };
   let ry = right.y;

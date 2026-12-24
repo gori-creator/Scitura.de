@@ -1,6 +1,6 @@
 /** Ansicht „Teilchentafel“: alle Elementarteilchen mit Antiteilchen und Steckbrief. */
 import { subText, withAlpha, type Rect } from '../../../sim-core';
-import { box, chips, line, mainColor, say, table, text, title, wrap, type Message, type Tv, type View } from './common';
+import { box, chips, line, mainColor, say, table, text, title, type Message, type Tv, type View } from './common';
 import { classColor } from './draw';
 import { page, tail, type Shot } from './layout';
 import { charge3Text, massText, particle, PARTICLES, type Particle } from './model';
@@ -76,7 +76,7 @@ export function tableMessage(v: Tv, s: TableState): Message {
   return { tone: 'info', text: `${name}: ${p.role[v.lang]}. ${p.found[v.lang]}.${anti}` };
 }
 
-const shortMass = (v: View, m: number): string => massText(m, v.fmt.num).replace('/c²', '');
+const shortMass = (v: View, m: number): string => massText(m, (x, d) => v.fmt.num(x, d)).replace('/c²', '');
 
 function cellValue(v: View, p: Particle, s: TableState): string {
   if (s.show === 'q') return charge3Text(chargeOf(p, s.anti));
@@ -122,8 +122,8 @@ function drawGrid(v: View, r: Rect, s: TableState): number {
     line(v, say(v, de, en), lx + 14, y + 9, cw - 14, { size: 12, color: v.th.muted });
   });
   if (s.show === 'f') {
-    const lines = wrap(v, say(v, 's stark, e elektromagn., w schwach', 's strong, e electromagn., w weak'), cw, 12);
-    lines.slice(0, 4).forEach((ln, i) => text(v, ln, lx + 2, Y(2) + 34 + i * 15, { size: 12, color: v.th.muted }));
+    const lines = [say(v, 's stark', 's strong'), say(v, 'e elektr.', 'e electr.'), say(v, 'w schwach', 'w weak')];
+    lines.forEach((ln, i) => line(v, ln, lx + 2, Y(2) + 34 + i * 15, cw - 2, { size: 12, color: v.th.muted }));
   }
   return bottom - r.y;
 }
@@ -186,7 +186,7 @@ export function drawTable(v: View, r: Rect, s: TableState): void {
   const right = top.wide ? top.right : { x: col.x, y: ly, w: col.w, h: top.bottom - ly };
   const rows: string[][] = [
     [say(v, 'Ladung (in e)', 'charge (in e)'), charge3Text(chargeOf(p, s.anti))],
-    [say(v, 'Masse', 'mass'), massText(p.mass, v.fmt.num)],
+    [say(v, 'Masse', 'mass'), massText(p.mass, (x, d) => v.fmt.num(x, d))],
     [say(v, 'Spin', 'spin'), p.spin],
     [say(v, 'Kräfte', 'forces'), forceWords(v, p)],
     [say(v, 'Lebensdauer', 'mean life'), lifeText(v, p.life, p.cls === 'quark' ? say(v, 'nicht frei', 'not free') : say(v, 'stabil', 'stable'))],
