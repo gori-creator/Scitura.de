@@ -7592,3 +7592,42 @@ Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulatione
 | `gluehstrumpf` | `src/assets/sims/tunneleffekt/gluehstrumpf.webp` | 512 × 384 | Alphazerfall | Netzstrumpf; Prompt Runde 158 Nr. 10 |
 | `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
 | `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
+
+## Lineare Optimierung (`lineare-optimierung`)
+
+Steckbrief: `docs/steckbriefe/lineare-optimierung.md`. 20 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 164 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 164 Nr. 13, bis dahin `thumb.svg`. Diagramme, Geraden, Vielecke, Punkte und Tabellen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `mehl` | `src/assets/sims/lineare-optimierung/weizenaehren.webp` (aus `boden/weizenaehren.webp`) | 256 × 512 | Bäckerei | gezeichnet: Ähren; Prompt wie dort |
+| `kuchen` | `src/assets/sims/lineare-optimierung/blechkuchen.webp` (aus `bruchteile/blechkuchen.webp`) | 1400 × 1000 | Aufgaben | gezeichnet: Blech mit Kuchen; Prompt wie dort |
+| `brot` | `src/assets/sims/lineare-optimierung/brot.webp` (aus `carbonsaeuren/brot.webp`) | 384 × 384 | Aufgaben | gezeichnet: Brotscheibe; Prompt wie dort |
+| `muenzen` | `src/assets/sims/lineare-optimierung/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Klassenfest, Sonderfälle, Üben | gezeichnet: Münzstapel; Prompt wie dort |
+| `sparschwein` | `src/assets/sims/lineare-optimierung/sparschwein.webp` (aus `binaer-rechnen/sparschwein.webp`) | 1326 × 979 | Sonderfälle, Üben | gezeichnet: Sparschwein; Prompt wie dort |
+| `waage` | `src/assets/sims/lineare-optimierung/digitalwaage.webp` (aus `dichte-auftrieb/digitalwaage.webp`) | 512 × 256 | Futtermischung, Üben | gezeichnet: Waage; Prompt wie dort |
+| `balkenwaage` | `src/assets/sims/lineare-optimierung/balkenwaage.webp` (aus `aussagenlogik/balkenwaage.webp`) | 768 × 640 | Sonderfälle, Üben | gezeichnet: Balkenwaage; Prompt wie dort |
+| `haferflocken` | `src/assets/sims/lineare-optimierung/haferflocken.webp` (aus `naehrstoffe/haferflocken.webp`) | 384 × 384 | Futtermischung | gezeichnet: Schaufel mit Flocken; Prompt wie dort |
+| `messbecher` | `src/assets/sims/lineare-optimierung/messbecher.webp` (aus `brueche-rechnen/messbecher.webp`) | 487 × 349 | Reserve für Mischungen | gezeichnet: Messbecher; Prompt wie dort |
+| `zitronensaft` | `src/assets/sims/lineare-optimierung/zitronensaft.webp` (aus `ph-wert/zitronensaft.webp`) | 384 × 640 | Üben | gezeichnet: Flasche und Zitrone; Prompt wie dort |
+| `eierkarton` | `src/assets/sims/lineare-optimierung/eierkarton.webp` (aus `laufzeit/eierkarton.webp`) | 512 × 384 | Üben (ganze Zahlen) | gezeichnet: Eierkarton; Prompt wie dort |
+| `klemmbrett` | `src/assets/sims/lineare-optimierung/klemmbrett.webp` (aus `aussagenlogik/klemmbrett.webp`) | 512 × 384 | Sonderfälle, Üben | gezeichnet: Klemmbrett; Prompt wie dort |
+| `notizblock` | `src/assets/sims/lineare-optimierung/notizblock.webp` (aus `datenbank-tabellen/notizblock.webp`) | 512 × 384 | Eigene Bedingungen, Üben | gezeichnet: Block; Prompt wie dort |
+| `kiste` | `src/assets/sims/lineare-optimierung/holzkiste.webp` (aus `klassifikation/holzkiste.webp`) | 512 × 512 | Sonderfälle, Üben | gezeichnet: Kiste; Prompt wie dort |
+| `holzwuerfel` | `src/assets/sims/lineare-optimierung/wuerfel-holz.webp` (aus `dichte-auftrieb/wuerfel-holz.webp`) | 384 × 384 | Sonderfälle, Üben | gezeichnet: Holzwürfel; Prompt wie dort |
+| `lineal` | `src/assets/sims/lineare-optimierung/lineal.webp` (aus `einheiten/lineal.webp`) | 1024 × 160 | Sonderfälle, Üben | gezeichnet: Lineal; Prompt wie dort |
+| `lupe` | `src/assets/sims/lineare-optimierung/lupe.webp` (aus `aussagenlogik/lupe.webp`) | 512 × 512 | Sonderfälle, Üben | gezeichnet: Lupe; Prompt wie dort |
+| `laptop` | `src/assets/sims/lineare-optimierung/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Eigene Bedingungen | gezeichnet: Laptop; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/lineare-optimierung/stoppuhr.webp` (aus `abtasten/stoppuhr.webp`) | 384 × 384 | Reserve für Zeitangaben | gezeichnet: Stoppuhr; Prompt wie dort |
+| `wanduhr` | `src/assets/sims/lineare-optimierung/wanduhr.webp` (aus `binaer-rechnen/wanduhr.webp`) | 480 × 480 | Reserve für Zeitangaben | gezeichnet: Uhr; Prompt wie dort |
+| `tisch` | `src/assets/sims/lineare-optimierung/tisch.webp` | 512 × 384 | Werkstatt | gezeichnet: Tisch mit vier Beinen; Prompt Runde 164 Nr. 1 |
+| `stuhl` | `src/assets/sims/lineare-optimierung/stuhl.webp` | 512 × 384 | Werkstatt | gezeichnet: Stuhl; Prompt Runde 164 Nr. 2 |
+| `bretter` | `src/assets/sims/lineare-optimierung/bretterstapel.webp` | 512 × 384 | Werkstatt, Üben | gezeichnet: Stapel aus vier Brettern; Prompt Runde 164 Nr. 3 |
+| `hobelbank` | `src/assets/sims/lineare-optimierung/hobelbank.webp` | 512 × 384 | Werkstatt, Üben | gezeichnet: Werkbank mit Schraubstock; Prompt Runde 164 Nr. 4 |
+| `broetchen` | `src/assets/sims/lineare-optimierung/broetchenkorb.webp` | 512 × 384 | Bäckerei | gezeichnet: Korb mit runden Brötchen; Prompt Runde 164 Nr. 5 |
+| `brote` | `src/assets/sims/lineare-optimierung/brotkorb.webp` | 512 × 384 | Bäckerei | gezeichnet: Korb mit Broten; Prompt Runde 164 Nr. 6 |
+| `ofen` | `src/assets/sims/lineare-optimierung/backofen.webp` | 512 × 384 | Bäckerei | gezeichnet: Ofen mit Tür und Brot; Prompt Runde 164 Nr. 7 |
+| `muffins` | `src/assets/sims/lineare-optimierung/muffinblech.webp` | 512 × 384 | Klassenfest | gezeichnet: Blech mit Muffins; Prompt Runde 164 Nr. 8 |
+| `limokrug` | `src/assets/sims/lineare-optimierung/limonadenkrug.webp` | 512 × 384 | Klassenfest | gezeichnet: Krug mit Zitronenscheiben; Prompt Runde 164 Nr. 9 |
+| `festtisch` | `src/assets/sims/lineare-optimierung/kuchenstand.webp` | 512 × 384 | Klassenfest | gezeichnet: Tisch mit Tuch, Kuchen und Krug; Prompt Runde 164 Nr. 10 |
+| `futtersack` | `src/assets/sims/lineare-optimierung/futtersack.webp` | 512 × 384 | Futtermischung | gezeichnet: Sack mit Ähre; Prompt Runde 164 Nr. 11 |
+| `koerner` | `src/assets/sims/lineare-optimierung/koernerschaufel.webp` | 512 × 384 | Futtermischung | gezeichnet: Schaufel mit Körnern; Prompt Runde 164 Nr. 12 |
