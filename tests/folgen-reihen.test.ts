@@ -376,6 +376,12 @@ describe('Aufgaben', () => {
     }
     for (const d of DECIMAL_TASKS) expect(M.decimalFraction(d).den).toBeGreaterThan(1);
   });
+  it('Summen stehen mit Rechenzeichen da, nicht als „+ −“', () => {
+    for (let n = 1; n <= MAX_TASK; n++) {
+      const t = makeTask(n);
+      for (const f of t.figure ?? []) expect(f.de, `Aufgabe ${n}`).not.toContain('+ −');
+    }
+  });
   it('Eingaben lesen', () => {
     expect(parseNumber('3,5')).toBe(3.5);
     expect(parseNumber('−4')).toBe(-4);

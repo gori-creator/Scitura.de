@@ -58,7 +58,7 @@ export function sumFormulas(v: Pick<View, 'fmt' | 'say'>, s: SumState): string[]
   }
   const q = value(qRatio(s.q));
   if (q === 1) return [`$s_n = n·a$`, `$s_{${s.n}}$ = ${s.n}·${v.fmt.num(s.a, 2)} = ${v.fmt.num(s.n * s.a, 4)}`];
-  return [`$s_n = a·\\f{1 − q^n}{1 − q}$`, `$s_{${s.n}} = ${par(v, s.a)}·\\f{1 − ${qMath(v, s.q)}^{${s.n}}}{1 − ${qMath(v, s.q)}}$ ≈ ${v.fmt.num(round(geomSum(s.a, q, s.n), 4), 4)}`];
+  return [`$s_n = a·\\f{1 − q^n}{1 − q}$`, `$s_{${s.n}} = ${par(v, s.a)}·\\f{1 − ${qMath(v, s.q)}^{${s.n}}}{1 − ${qMath(v, s.q)}}$ ${Math.abs(geomSum(s.a, q, s.n) - Math.round(geomSum(s.a, q, s.n))) < 1e-6 ? '=' : '≈'} ${v.fmt.num(round(geomSum(s.a, q, s.n), 4), 4)}`];
 }
 
 export function drawSums(v: View, r: Rect, s: SumState): void {

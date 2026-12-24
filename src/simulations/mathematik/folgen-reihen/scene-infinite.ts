@@ -90,7 +90,7 @@ function seriesView(v: View, main: Rect, s: InfiniteState): void {
   const ly = upper.y + fh + 6;
   const lh = legend(v, main.x, ly, main.w, [
     { label: v.say('Glieder (Säulen)', 'terms (bars)'), color: c1 },
-    { label: v.say('Teilsummen sₙ', 'partial sums sₙ'), color: c2, dot: true },
+    ...(v.veiled ? [] : [{ label: v.say('Teilsummen sₙ', 'partial sums sₙ'), color: c2, dot: true }]),
     ...(lim === null ? [] : [{ label: v.say('Wert der Reihe', 'value of the series'), color: c3, dash: true }]),
   ]);
   const box: Rect = { x: main.x, y: ly + lh, w: main.w, h: upper.y + upper.h - ly - lh };
@@ -98,7 +98,7 @@ function seriesView(v: View, main: Rect, s: InfiniteState): void {
   const sums: Pt[] = [];
   let acc = 0;
   terms.forEach((t, i) => sums.push([i + 1, (acc += t)]));
-  const vals = [0, ...terms, ...sums.map((p) => p[1]), ...(lim === null ? [] : [lim])];
+  const vals = [0, ...terms, ...(v.veiled ? [] : sums.map((p) => p[1])), ...(lim === null ? [] : [lim])];
   let lo = Math.min(...vals);
   let hi = Math.max(...vals);
   if (hi - lo < 1) hi = lo + 1;
@@ -109,20 +109,27 @@ function seriesView(v: View, main: Rect, s: InfiniteState): void {
     x: [0, s.n + 1],
     y: [lo < 0 ? lo - pad : 0, hi + pad],
     xLabel: 'n',
-    yLabel: 'aₙ, sₙ',
+    yLabel: v.veiled ? 'aₙ' : 'aₙ, sₙ',
     xTicks: ticks(0, s.n, false, v.compact ? 5 : 8).map((t) => ({ x: t, label: String(t) })),
     bars: terms.map((t, i) => ({ x0: i + 0.7, x1: i + 1.3, y: t, color: c1, alpha: 0.5 })),
     hlines: lim === null ? [] : [{ y: lim, color: c3 }],
-    series: [{ pts: sums, color: c2, width: 1.5, dots: s.n > 24 ? 2.5 : 4 }],
+    series: v.veiled ? [] : [{ pts: sums, color: c2, width: 1.5, dots: s.n > 24 ? 2.5 : 4 }],
   });
   if (v.veiled) return veilCard(v, table);
   const ks = Array.from({ length: Math.min(rows, s.n) }, (_, i) => s.n - Math.min(rows, s.n) + 1 + i);
   drawTable(v, table, {
     head: ['n', 'aₙ ≈', 'sₙ ≈'],
-    rows: ks.map((k) => [String(k), v.fmt.fixed(seriesTerm(s.kind, k, s.a, q), 6), v.fmt.fixed(s.kind === 'tele' ? teleSum(k) : seriesPartial(s.kind, k, s.a, q), 6)]),
+    rows: ks.map((k) => [String(k), cell(v, seriesTerm(s.kind, k, s.a, q)), cell(v, s.kind === 'tele' ? teleSum(k) : seriesPartial(s.kind, k, s.a, q))]),
     widths: [0.6, 1.4, 1.4],
     active: ks.length - 1,
   });
+}
+
+/** Tabellenwert; riesige Beträge (|q| > 1) in Zehnerpotenz-Schreibweise, damit die Spalten lesbar bleiben. */
+function cell(v: View, x: number): string {
+  if (Math.abs(x) < 1e6) return v.fmt.fixed(x, 6);
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  return `$${v.fmt.fixed(x / 10 ** e, 3)}·10^{${e}}$`;
 }
 
 /** Die Blöcke 1, ½, (⅓ + ¼), (⅕ + … + ⅛), …: jeder mindestens ½. */

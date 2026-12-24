@@ -12,7 +12,6 @@ export type Sketch =
   | { type: 'stairs'; values: number[] }
   | { type: 'pattern'; id: PatternId; n: number }
   | { type: 'bounce' }
-  | { type: 'approach' }
   | { type: 'koch'; n: number };
 
 export function drawSketch(v: View, r: Rect, s: Sketch): void {
@@ -73,7 +72,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     g.fillStyle = v.th.series[1]!;
     g.fill();
   } else {
-    const values = s.type === 'approach' ? [1, 0.62, 0.4, 0.29, 0.22, 0.18, 0.15, 0.13] : s.values;
+    const values = s.values;
     const line = s.type === 'points' ? s.line : undefined;
     const lo = Math.min(0, ...values, line ?? 0);
     const hi = Math.max(...values, line ?? 0) || 1;

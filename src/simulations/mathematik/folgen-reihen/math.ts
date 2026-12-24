@@ -196,7 +196,7 @@ function layout(g: CanvasRenderingContext2D, nodes: Node[], ctx: Ctx, style: For
         const color = ctx.color;
         const w = Math.max(gw, lo.w, hi.w);
         const top = big * 0.78;
-        const bottom = big * 0.28;
+        const bottom = big * 0.44;
         boxes.push({
           w: w + ctx.size * 0.2,
           asc: top + hi.asc + hi.desc,

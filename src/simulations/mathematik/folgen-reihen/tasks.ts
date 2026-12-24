@@ -54,7 +54,7 @@ const arithNth: Maker = (rand) => {
   const k = int(rand, 10, 40);
   const r = arithTerm(a, d, k);
   return {
-    question: t((n) => [`Eine arithmetische Folge hat a₁ = ${n(a)} und die Differenz d = ${n(d)}. Wie groß ist a mit dem Index ${k}?`, `An arithmetic sequence has a₁ = ${n(a)} and common difference d = ${n(d)}. What is the term with index ${k}?`]),
+    question: t((n) => [`Eine arithmetische Folge hat a₁ = ${n(a)} und die Differenz d = ${n(d)}. Wie groß ist das Glied mit dem Index ${k}?`, `An arithmetic sequence has a₁ = ${n(a)} and common difference d = ${n(d)}. What is the term with index ${k}?`]),
     figure: [t((n) => [`$a_1 = ${n(a)}$,  d = ${n(d)},  n = ${k}`, `$a_1 = ${n(a)}$,  d = ${n(d)},  n = ${k}`])],
     answer: r,
     solution: t((n) => [`$a_{${k}} = a_1 + (${k} − 1)·d$ = ${n(a)} + ${k - 1}·${par(n(d), d)} = ${n(r)}.`, `$a_{${k}} = a_1 + (${k} − 1)·d$ = ${n(a)} + ${k - 1}·${par(n(d), d)} = ${n(r)}.`]),
@@ -268,7 +268,7 @@ const index: Maker = (rand) => {
     figure: [same(formula)],
     answer: r,
     solution: t((n) => [`Abstand: $${dist}$ < ${n(eps, 3)} gilt für n > ${n(type === 0 ? c / eps : c / eps - c, 3)}. Kleinstes ganzes N: ${n(r)}.`, `Distance: $${dist}$ < ${n(eps, 3)} holds for n > ${n(type === 0 ? c / eps : c / eps - c, 3)}. Smallest whole N: ${n(r)}.`]),
-    sketch: { type: 'approach' },
+    sketch: { type: 'points', values: Array.from({ length: 8 }, (_, i) => (type === 0 ? c / (i + 1) : (i + 1) / (i + 1 + c))), line: g },
     tiles: ['sandkorn', 'bandmass'],
   };
 };
@@ -282,11 +282,16 @@ const finite: Maker = (rand) => {
   const shown = [1, 2, 3].map((i) => geomTerm(a, q, i));
   return {
     question: t((n) => [`Berechne die Summe der ersten ${k} Glieder.${decimals ? ' Runde auf vier Nachkommastellen.' : ''}`, `Compute the sum of the first ${k} terms.${decimals ? ' Round to four decimal places.' : ''}`]),
-    figure: [t((n) => [`${shown.map((x) => n(x, 3)).join(' + ')} + …  (a₁ = ${n(a)}, q = ${n(q, 2)})`, `${shown.map((x) => n(x, 3)).join(' + ')} + …  (a₁ = ${n(a)}, q = ${n(q, 2)})`])],
+    figure: [t((n) => {
+      // Vorzeichen als Rechenzeichen schreiben (2 − 4 + 8 …), nicht „+ −4“
+      const sum = shown.map((x, i) => (i ? `${x < 0 ? '−' : '+'} ${n(Math.abs(x), 3)}` : n(x, 3))).join(' ');
+      const line = `${sum} ${q < 0 ? '−' : '+'} …  (a₁ = ${n(a)}, q = ${n(q, 2)})`;
+      return [line, line];
+    })],
     answer: round(r, 4),
     decimals,
     solution: t((n) => [`$s_{${k}} = a·\\f{q^{${k}} − 1}{q − 1}$ mit a = ${n(a)}, q = ${n(q, 2)}: ${n(round(r, 4), 4)}.`, `$s_{${k}} = a·\\f{q^{${k}} − 1}{q − 1}$ with a = ${n(a)}, q = ${n(q, 2)}: ${n(round(r, 4), 4)}.`]),
-    sketch: { type: 'stairs', values: shown.map(Math.abs) },
+    sketch: { type: 'stairs', values: shown },
     tiles: ['reisbrett', 'muenzen'],
   };
 };
@@ -313,7 +318,7 @@ const infinite: Maker = (rand, r) => {
       answer: round(x, 3),
       decimals: 3,
       solution: t((n) => [`Wegen |q| < 1 gilt $\\f{a}{1 − q} = \\f{${a}}{1 − ${q[0] < 0 ? `(${qt})` : qt}}$ = ${n(round(x, 3), 3)}.`, `Since |q| < 1 we have $\\f{a}{1 − q} = \\f{${a}}{1 − ${q[0] < 0 ? `(${qt})` : qt}}$ = ${n(round(x, 3), 3)}.`]),
-      sketch: { type: 'stairs', values: [1, 2, 3, 4].map((i) => Math.abs(a * (q[0] / q[1]) ** (i - 1))) },
+      sketch: { type: 'stairs', values: [1, 2, 3, 4].map((i) => a * (q[0] / q[1]) ** (i - 1)) },
       tiles: ['schokolade', 'kuchen'],
     };
   }
@@ -355,7 +360,7 @@ const recurring: Maker = (rand, r) => {
     answer: f.num / f.den,
     decimals: 6,
     solution: L(`Als Reihe: q = 1/${nines + 1}, also ${d.prefix ? `${d.prefix}/${10 ** d.prefix.length} + ` : ''}${d.period}/${nines}${d.prefix ? `·1/${10 ** d.prefix.length}` : ''} = ${f.num}/${f.den}.`, `As a series: q = 1/${nines + 1}, so ${d.prefix ? `${d.prefix}/${10 ** d.prefix.length} + ` : ''}${d.period}/${nines}${d.prefix ? `·1/${10 ** d.prefix.length}` : ''} = ${f.num}/${f.den}.`),
-    sketch: { type: 'approach' },
+    sketch: { type: 'stairs', values: [4, 2, 1, 0.5] },
     tiles: ['bandmass', 'rechner'],
   };
 };

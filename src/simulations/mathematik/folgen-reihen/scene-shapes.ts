@@ -106,7 +106,7 @@ const comma = (v: Pick<View, 'lang'>): string => (v.lang === 'en' ? '.' : ',');
 export function decimalName(lang: 'de' | 'en', id: DecId): string {
   const d = DECIMALS[id];
   const c = lang === 'en' ? '.' : ',';
-  return `0${c}${d.prefix}(${d.period})`;
+  return `0${c}${d.prefix}${d.period.repeat(d.period.length === 1 ? 3 : 2)}…`;
 }
 
 export function decimalMessage(v: Pick<View, 'say' | 'veiled' | 'fmt' | 'lang'>, s: DecimalState): Message {
@@ -133,9 +133,10 @@ export function drawDecimal(v: View, r: Rect, s: DecimalState): void {
   const f = decimalFraction(d);
   const P = Number(d.period);
   const shift = d.prefix ? `$\\f{${d.prefix}}{${10 ** d.prefix.length}}$ + ` : '';
-  const head = `$\\f{${P}}{10^{${d.prefix.length + d.period.length}}}$`;
-  const q = `$\\f{1}{10^{${d.period.length}}}$`;
-  const lines = [v.say(`${shift}geometrische Reihe: erstes Glied ${head}, q = ${q}`, `${shift}geometric series: first term ${head}, q = ${q}`), ...(v.veiled ? [] : [`${decimalName(v.lang, s.id)} = $\\f{${f.num}}{${f.den}}$${f.num === f.den ? ' = 1' : ''}`])];
+  const places = d.prefix.length + d.period.length;
+  const head = `$\\f{${P}}{${places === 1 ? '10' : `10^{${places}}`}}$`;
+  const q = `$\\f{1}{${d.period.length === 1 ? '10' : `10^{${d.period.length}}`}}$`;
+  const lines = [v.say(`${shift}geometrische Reihe: erstes Glied ${head}, q = ${q}`, `${shift}geometric series: first term ${head}, q = ${q}`), ...(v.veiled ? [] : [`${decimalName(v.lang, s.id)} = ${f.num === f.den ? '1' : `$\\f{${f.num}}{${f.den}}$`}`])];
   const fh = formulaHeight(v, main.w, lines, 14);
   formulaBox(v, main.x, upper.y + upper.h - fh, main.w, lines, 14);
   const fig: Rect = { x: main.x, y: upper.y, w: main.w, h: upper.h - fh - 6 };
@@ -148,7 +149,8 @@ export function drawDecimal(v: View, r: Rect, s: DecimalState): void {
     head: ['n', 'sₙ', v.say('Rest zum Grenzwert', 'gap to the limit')],
     rows: ks.map((k) => {
       const gap = decimalGap(d, k);
-      const factor = gap.factor.num === gap.factor.den ? '' : `\\f{${gap.factor.num}}{${gap.factor.den}}·`;
+      // Faktor mit Schrägstrich, damit die Tabellenzeilen niedrig bleiben
+      const factor = gap.factor.num === gap.factor.den ? '' : `${gap.factor.num}/${gap.factor.den} · `;
       return [String(k), `0${comma(v)}${decimalDigits(d, k).slice(0, 14)}${decimalDigits(d, k).length > 14 ? '…' : ''}`, `$${factor}10^{−${gap.places}}$`];
     }),
     widths: [0.5, 1.9, 1.3],
