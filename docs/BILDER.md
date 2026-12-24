@@ -21,9 +21,6 @@ Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/gold
 | `kamera` | `src/assets/sims/goldener-schnitt/kamera.webp` (aus `computer-aufbau/kamera.webp`) | 384 × 384 | `goldener-schnitt`: Foto 3 : 2, Nachmessen, Üben | gezeichnet (Kamera); Prompt dort |
 | `blatt` | `src/assets/sims/goldener-schnitt/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | `goldener-schnitt`: Nachmessen (eigene Messung) | gezeichnet (Laubblatt); Prompt dort |
 | `kirchturm` | `src/assets/sims/goldener-schnitt/kirchturm.webp` (aus `zahlensysteme/kirchturm.webp`) | 320 × 960 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Turm); Prompt dort |
-| `tanne` | `src/assets/sims/goldener-schnitt/tanne.webp` (aus `ladungen-coulomb/tanne.webp`) | 384 × 768 | `goldener-schnitt`: Üben | gezeichnet (Tanne); Prompt dort |
-| `muschel` | `src/assets/sims/goldener-schnitt/muschelschale.webp` (aus `zahlensysteme/muschelschale.webp`) | 384 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Muschelschale); Prompt dort |
-| `apfel` | `src/assets/sims/goldener-schnitt/apfel.webp` (aus `zehnerpotenzen/apfel.webp`) | 1051 × 1115 | `goldener-schnitt`: Üben | gezeichnet (Apfel); Prompt dort |
 | `buch` | `src/assets/sims/goldener-schnitt/buch.webp` (aus `sprachmodell/buch.webp`) | 512 × 384 | `goldener-schnitt`: Die Zahl φ, Nachmessen, Üben | gezeichnet (offenes Buch); Prompt dort |
 | `nautilus` | `src/assets/sims/goldener-schnitt/nautilus.webp` | 512 × 384 | `goldener-schnitt`: Rechteck, Nachmessen, Üben | gezeichnet (aufgeschnittenes Gehäuse mit Kammern); noch nicht geliefert (Runde 163); Prompt: A chambered nautilus shell cut in half, showing its spiral chambers, seen exactly from the side |
 | `schnecke` | `src/assets/sims/goldener-schnitt/schneckenhaus.webp` | 512 × 384 | `goldener-schnitt`: Nachmessen, Üben | gezeichnet (Schneckenhaus); noch nicht geliefert (Runde 163); Prompt: An empty garden snail shell seen from the side showing its spiral clearly |

@@ -85,7 +85,7 @@ export function drawMeasure(v: View, r: Rect, s: MeasureState): void {
     info?.title[v.lang] ?? (s.object === 'eigen' ? v.say('Deine eigene Messung', 'Your own measurement') : s.object === 'nautilus' ? v.say('Spirale im Nautilus', 'The nautilus spiral') : v.say('Welches Rechteck gefällt dir?', 'Which rectangle do you like?'));
   titleRow(v, title, r.w);
   const a = areas(v, r, bottom);
-  const tiles: [ImageKey, ImageKey] = info?.tiles ?? (s.object === 'nautilus' ? ['schnecke', 'muschel'] : s.object === 'wahl' ? ['rahmen', 'buch'] : ['bleistift', 'blatt']);
+  const tiles: [ImageKey, ImageKey] = info?.tiles ?? (s.object === 'nautilus' ? ['schnecke', 'lineal'] : s.object === 'wahl' ? ['rahmen', 'buch'] : ['bleistift', 'blatt']);
   drawTiles(v, a.tiles, tiles);
   const m = a.main;
   if (s.object === 'wahl') choices(v, m, s);

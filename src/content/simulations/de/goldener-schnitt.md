@@ -85,7 +85,7 @@ Ein Verhältnis, das „ungefähr 1,6“ ist, beweist noch keine Absicht. Messfe
 - [Stern im Stern](?mode=fuenfeck&fm=stern&se=8&lv=4): Wie oft passt das Muster in sich selbst?
 - [Andere Startzahlen](?mode=fibo&fa=quotient&nn=12&a1=1&a2=3): Ändert sich der Grenzwert?
 - [Goldener Winkel](?mode=blatt&w=137.5&cnt=200&bl=kerne&ar=1): Verstelle den Winkel auf 137,0° und 138,0°.
-- [Schönheitsversuch](?mode=messen&ob=wahl&rw=0): Wähle ein Rechteck und vergleicht in der Klasse.
+- [Schönheitsversuch](?mode=messen&ob=wahl&rw=0): Wähle ein Rechteck und vergleiche mit deiner Klasse.
 
 ## Aufgaben
 

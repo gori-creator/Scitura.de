@@ -35,7 +35,7 @@ export function rectMessage(b: Base, s: RectState): Message {
   const c = rectData(s);
   if (s.ratio === 'gold') return { text: b.say('Nach jedem Quadrat bleibt wieder ein goldenes Rechteck. Das hört nie auf.', 'After each square a golden rectangle is left again. This never ends.'), tone: 'ok' };
   if (c.done) return { text: b.say('Hier geht der Schnitt auf: Irgendwann bleibt nichts mehr übrig. Beim goldenen Rechteck passiert das nie.', 'Here the cutting finishes: eventually nothing is left. With the golden rectangle that never happens.'), tone: 'no' };
-  if (s.ratio === 'a4') return { text: b.say('DIN A4 ist kein goldenes Rechteck: Der Rest hat eine andere Form. A4 hat das Verhältnis √2.', 'A4 is not a golden rectangle: the remainder has a different shape. A4 has the ratio √2.'), tone: 'no' };
+  if (s.ratio === 'a4') return { text: b.say('DIN A4 ist kein goldenes Rechteck: Der Rest hat eine andere Form. A4 hat etwa das Verhältnis √2.', 'A4 is not a golden rectangle: the remainder has a different shape. A4 has a ratio of about √2.'), tone: 'no' };
   return { text: b.say('Der Rest hat eine andere Form als das Ausgangsrechteck.', 'The remainder has a different shape from the original rectangle.'), tone: 'info' };
 }
 

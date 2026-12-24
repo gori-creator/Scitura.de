@@ -81,18 +81,20 @@ function choice(r: Rnd, right: Txt, wrong: readonly Txt[]) {
 interface Thing {
   one: Txt;
   tiles: [ImageKey, ImageKey];
+  /** größte sinnvolle gegebene Länge in cm (sonst 60) */
+  max?: number;
 }
 const THINGS: readonly Thing[] = [
   { one: T('eine Holzleiste', 'a wooden strip'), tiles: ['lineal', 'bleistift'] },
-  { one: T('ein Zaunpfosten', 'a fence post'), tiles: ['haus', 'tanne'] },
-  { one: T('ein Geschenkband', 'a ribbon'), tiles: ['buch', 'apfel'] },
+  { one: T('ein Holzbrett', 'a wooden board'), tiles: ['lineal', 'karopapier'] },
+  { one: T('ein Geschenkband', 'a ribbon'), tiles: ['bleistift', 'lineal'] },
   { one: T('die Höhe eines Turms in einer Zeichnung', 'the height of a tower in a drawing'), tiles: ['kirchturm', 'zirkel'] },
   { one: T('eine Kante auf einem Blatt', 'an edge on a sheet'), tiles: ['karopapier', 'bleistift'] },
 ];
 const RECT_THINGS: readonly Thing[] = [
   { one: T('ein Bilderrahmen', 'a picture frame'), tiles: ['rahmen', 'lineal'] },
   { one: T('eine Fensterscheibe', 'a window pane'), tiles: ['haus', 'lineal'] },
-  { one: T('eine Buchseite', 'a book page'), tiles: ['buch', 'bleistift'] },
+  { one: T('eine Buchseite', 'a book page'), tiles: ['buch', 'bleistift'], max: 20 },
   { one: T('ein Plakat', 'a poster'), tiles: ['karopapier', 'rahmen'] },
 ];
 
@@ -132,7 +134,6 @@ const goldenMinor: Builder = (r) => {
 };
 
 const goldenWhole: Builder = (r) => {
-  const t = pick(r, THINGS);
   const A = int(r, 5, 90);
   const x = A * PHI;
   const [w, we] = both(x, 1);
@@ -140,7 +141,7 @@ const goldenWhole: Builder = (r) => {
     question: T(`Eine Strecke ist golden geteilt. Der größere Teil a ist ${A} cm lang. Wie lang ist die ganze Strecke? Runde auf eine Nachkommastelle.`, `A segment is divided in the golden ratio. The larger part a is ${A} cm long. How long is the whole segment? Round to one decimal place.`),
     ...numeric(x, 1, CM),
     solution: T(`Ganzes : a = φ, also Ganzes = ${A} cm · 1,618 ≈ ${w} cm.`, `whole : a = φ, so whole = ${A} cm · 1.618 ≈ ${we} cm.`),
-    tiles: t.tiles,
+    tiles: ['lineal', 'bleistift'],
     sketch: seg(INV, `a = ${A} cm`, 'b', '?'),
   };
 };
@@ -174,7 +175,7 @@ const checkRatio: Builder = (r) => {
 
 const goldenRect: Builder = (r) => {
   const t = pick(r, RECT_THINGS);
-  const given = int(r, 8, 60);
+  const given = int(r, 8, t.max ?? 60);
   const askLong = r() < 0.5;
   const x = askLong ? given * PHI : given * INV;
   const [w, we] = both(x, 1);
@@ -316,7 +317,7 @@ const buildTask: Builder = (r) => {
 export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: Txt; image: ImageKey; sketch?: Sketch; tiles: [ImageKey, ImageKey] }[] = [
   {
     q: T('Ist ein DIN-A4-Blatt ein goldenes Rechteck?', 'Is an A4 sheet a golden rectangle?'),
-    right: T('Nein, sein Verhältnis ist √2', 'No, its ratio is √2'),
+    right: T('Nein, sein Verhältnis ist etwa √2', 'No, its ratio is about √2'),
     wrong: [T('Ja, genau', 'Yes, exactly'), T('Ja, das ist eine Norm für φ', 'Yes, it is a standard for φ')],
     why: T('297 : 210 ≈ 1,414, φ ≈ 1,618.', '297 : 210 ≈ 1.414, φ ≈ 1.618.'),
     image: 'a4',
@@ -335,8 +336,8 @@ export const MYTHS: readonly { q: Txt; right: Txt; wrong: readonly Txt[]; why: T
     right: T('eine Näherung an die goldene Spirale', 'an approximation of the golden spiral'),
     wrong: [T('genau die goldene Spirale', 'exactly the golden spiral'), T('ein Teil eines einzigen Kreises', 'part of a single circle')],
     why: T('Die Krümmung springt bei jedem Viertelkreis; die echte logarithmische Spirale ändert sie stetig.', 'The curvature jumps at each quarter circle; the true logarithmic spiral changes it continuously.'),
-    image: 'muschel',
-    tiles: ['bleistift', 'schnecke'],
+    image: 'schnecke',
+    tiles: ['zirkel', 'nautilus'],
   },
   {
     q: T('Jedes berühmte Bauwerk ist nach dem goldenen Schnitt gebaut. Stimmt das?', 'Every famous building was designed with the golden ratio. Is that true?'),

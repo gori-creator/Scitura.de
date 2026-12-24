@@ -477,7 +477,7 @@ describe('Aufgaben', () => {
 describe('Bilder, Beispiele und Regler', () => {
   it('jedes Bild hat eine Unterschrift', () => {
     for (const k of Object.keys(IMAGES)) expect(CAPTIONS[k as keyof typeof IMAGES].en).toBeTruthy();
-    expect(Object.keys(IMAGES).length).toBeGreaterThanOrEqual(30);
+    expect(Object.keys(IMAGES).length).toBeGreaterThanOrEqual(20);
   });
   it('jeder Wert eines Beispiels kommt unverändert an', () => {
     const params = simulation.params;

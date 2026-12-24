@@ -19,9 +19,6 @@ export const IMAGES = {
   kamera: 'kamera.webp',
   blatt: 'blatt.webp',
   kirchturm: 'kirchturm.webp',
-  tanne: 'tanne.webp',
-  muschel: 'muschelschale.webp',
-  apfel: 'apfel.webp',
   buch: 'buch.webp',
   nautilus: 'nautilus.webp',
   schnecke: 'schneckenhaus.webp',
@@ -53,9 +50,6 @@ export const CAPTIONS: Record<ImageKey, Txt> = {
   kamera: L('Kamera', 'Camera'),
   blatt: L('Laubblatt', 'Leaf'),
   kirchturm: L('Kirchturm', 'Church tower'),
-  tanne: L('Tanne', 'Fir tree'),
-  muschel: L('Muschelschale', 'Sea shell'),
-  apfel: L('Apfel', 'Apple'),
   buch: L('Buch', 'Book'),
   nautilus: L('Nautilus, aufgeschnitten', 'Nautilus, cut open'),
   schnecke: L('Schneckenhaus', 'Snail shell'),
@@ -287,19 +281,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[56, 48], [80, 6], [104, 48]], p.fill(4, 0.6), true);
     p.disc(80, 62, 8, p.fill(3, 0.4));
     p.box(73, 92, 14, 22, 7, p.fill(3, 0.6));
-  },
-  tanne: (p) => {
-    p.path([[80, 6], [110, 46], [96, 46], [122, 80], [104, 80], [130, 106], [30, 106], [56, 80], [38, 80], [64, 46], [50, 46]], p.fill(2, 0.6), true);
-    p.box(73, 106, 14, 12, 1, p.fill(3, 0.7));
-  },
-  muschel: (p) => {
-    p.path([[24, 92], [34, 48], [58, 24], [80, 18], [102, 24], [126, 48], [136, 92], [80, 104]], p.fill(3, 0.35), true);
-    n(5, (i) => p.line([80, 102], [34 + i * 23, 40 - (i === 2 ? 16 : i % 2 ? 8 : 0)]));
-  },
-  apfel: (p) => {
-    p.path([[80, 36], [104, 24], [130, 40], [132, 70], [112, 104], [92, 112], [80, 104], [68, 112], [48, 104], [28, 70], [30, 40], [56, 24]], p.fill(1, 0.6), true);
-    p.line([80, 36], [84, 12]);
-    p.oval(98, 16, 14, 6, p.fill(2, 0.8), -0.3);
   },
   buch: (p) => {
     p.path([[12, 92], [80, 80], [148, 92], [148, 28], [80, 18], [12, 28]], p.grey, true);

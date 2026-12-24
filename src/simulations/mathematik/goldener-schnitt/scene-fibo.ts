@@ -123,14 +123,14 @@ function chain(v: View, m: Rect, s: FiboState): void {
     for (let i = 0; i < shown; i++) inner = ['1 + ', frac('1', inner)];
     return inner;
   })() : chainMath(depth);
-  let size = v.compact ? 17 : 20;
+  let size = v.compact ? 19 : 30;
   let b = boxM(v, math, size);
   const tabH = v.compact ? 130 : 150;
   while (size > 12 && (b.w > m.w - 10 || b.up + b.down > m.h - tabH - 10)) {
     size -= 0.5;
     b = boxM(v, math, size);
   }
-  drawM(v, math, m.x + (m.w - b.w) / 2, m.y + 6 + b.up, size, th.text);
+  drawM(v, math, m.x + (m.w - b.w) / 2, m.y + Math.max(6, (m.h - tabH - b.up - b.down) / 2) + b.up, size, th.text);
   const r: Rect = { x: m.x, y: m.y + m.h - tabH, w: m.w, h: tabH };
   if (v.veiled) {
     veilCard(v, r);

@@ -8,8 +8,12 @@ import { pentagon, type Pt } from './model';
 import { drawPicture, CAPTIONS } from './tiles';
 import type { Sketch } from './tasks';
 
-export function drawSketch(v: View, r: Rect, s: Sketch): void {
+/** Zahlen in den Beschriftungen stehen mit Komma; auf Englisch mit Punkt. */
+const inLanguage = (s: Sketch, lang: string): Sketch => (lang === 'en' ? (Object.fromEntries(Object.entries(s).map(([k, x]) => [k, typeof x === 'string' ? x.replace(/(\d),(\d)/g, '$1.$2') : x])) as unknown as Sketch) : s);
+
+export function drawSketch(v: View, r: Rect, sketch: Sketch): void {
   if (r.h < 46 || r.w < 120) return;
+  const s = inLanguage(sketch, v.lang);
   switch (s.kind) {
     case 'segment':
       return segment(v, r, s);
@@ -37,17 +41,20 @@ function segment(v: View, r: Rect, s: Extract<Sketch, { kind: 'segment' }>): voi
   const x0 = r.x + 14;
   const x1 = r.x + r.w - 14;
   const x = x0 + (x1 - x0) * s.share;
-  line(v, [x0, y], [x, y], th.series[0]!, 10);
-  line(v, [x, y], [x1, y], th.series[3]!, 10);
-  for (const p of [x0, x, x1]) line(v, [p, y - 14], [p, y + 14], th.text, 2);
-  const gap = Math.min(30, r.h / 2 - 14);
-  text(v, s.major, (x0 + x) / 2, y - 18, { size: 15, weight: 700, align: 'center', color: th.series[0]! });
-  text(v, s.minor, (x + x1) / 2, y - 18, { size: 15, weight: 700, align: 'center', color: th.series[3]! });
-  if (s.whole && gap > 16) {
-    line(v, [x0, y + 24], [x1, y + 24], th.text, 1.2);
-    line(v, [x0, y + 20], [x0, y + 28], th.text, 1.2);
-    line(v, [x1, y + 20], [x1, y + 28], th.text, 1.2);
-    text(v, s.whole, (x0 + x1) / 2, y + 41, { size: 15, weight: 700, align: 'center' });
+  const half = Math.max(5, Math.min(22, r.h * 0.12));
+  const bar = (a: number, b: number, col: string) => polygon(v, [[a, y - half], [b, y - half], [b, y + half], [a, y + half]], { fill: withAlpha(col, 0.35), stroke: col, width: 2.5 });
+  bar(x0, x, th.series[0]!);
+  bar(x, x1, th.series[3]!);
+  line(v, [x, y - half - 9], [x, y + half + 9], th.text, 2.5);
+  const size = half > 14 ? 18 : 15;
+  text(v, s.major, (x0 + x) / 2, y - half - 10, { size, weight: 700, align: 'center', color: th.series[0]! });
+  text(v, s.minor, (x + x1) / 2, y - half - 10, { size, weight: 700, align: 'center', color: th.series[3]! });
+  if (s.whole && r.h / 2 > half + 40) {
+    const ym = y + half + 18;
+    line(v, [x0, ym], [x1, ym], th.text, 1.2);
+    line(v, [x0, ym - 5], [x0, ym + 5], th.text, 1.2);
+    line(v, [x1, ym - 5], [x1, ym + 5], th.text, 1.2);
+    text(v, s.whole, (x0 + x1) / 2, ym + 20, { size, weight: 700, align: 'center' });
   }
 }
 
