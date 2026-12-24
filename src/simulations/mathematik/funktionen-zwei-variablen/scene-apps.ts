@@ -33,8 +33,8 @@ export function appMessage(b: Base, s: AppState): Message {
       const m = pathSlope(d);
       return {
         text: b.say(
-          `Nach ${nf(b, d)} km bist du auf ${nf(b, hillHeight(p[0], p[1]), 0)} m Höhe. Der Weg steigt hier mit ${nf(b, m, 0)} %${m < 0 ? ' (bergab)' : ''}.`,
-          `After ${nf(b, d)} km you are at ${nf(b, hillHeight(p[0], p[1]), 0)} m height. The path climbs at ${nf(b, m, 0)} %${m < 0 ? ' (downhill)' : ''}.`,
+          `Nach ${nf(b, d)} km bist du auf ${nf(b, hillHeight(p[0], p[1]), 0)} m Höhe. ${m < -0.5 ? `Der Weg fällt hier um ${nf(b, -m, 0)} %` : m < 0.5 ? 'Der Weg ist hier fast eben' : `Der Weg steigt hier um ${nf(b, m, 0)} %`}.`,
+          `After ${nf(b, d)} km you are at ${nf(b, hillHeight(p[0], p[1]), 0)} m height. ${m < -0.5 ? `The path falls by ${nf(b, -m, 0)} % here` : m < 0.5 ? 'The path is almost level here' : `The path rises by ${nf(b, m, 0)} % here`}.`,
         ),
         tone: 'info',
       };
@@ -172,7 +172,7 @@ function drawCylinder(v: View, r: Rect, s: AppState, b: Base): void {
   text(v, `h = ${nf(b, s.zh, 1)} cm`, cx + rx + 8, base - hh / 2, { size: 13, weight: 700, base: 'middle' });
 
   const c = cylinder(s.zr, s.zh);
-  const [mapBox, tab] = rows(data, 0.66);
+  const [mapBox, tab] = rows(data, v.compact ? 0.56 : 0.66);
   const box: Box2 = { x0: 1, x1: 6, y0: 1, y1: 12 };
   const map = drawMap(v, mapBox, { f: (x, y) => Math.PI * x * x * y, box, step: 200, digits: 0, equal: false, avoid: [[s.zr, s.zh]], names: ['r', 'h'] });
   dot(v, map.px([s.zr, s.zh]), v.th.series[1]!, 7);
