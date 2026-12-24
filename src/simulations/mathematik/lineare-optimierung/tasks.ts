@@ -50,8 +50,10 @@ export const num = (x: number, lang: 'de' | 'en'): string => {
 };
 
 const lin = (a: number, b: number): string => {
-  const part = (k: number, name: string) => (k === 1 ? name : `${k}${name}`);
-  return [a ? part(a, 'x') : '', b ? part(b, 'y') : ''].filter(Boolean).join(' + ');
+  const part = (k: number, name: string) => `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}${name}`;
+  if (!a) return part(b, 'y');
+  if (!b) return part(a, 'x');
+  return `${part(a, 'x')} ${b < 0 ? '−' : '+'} ${part(Math.abs(b), 'y')}`;
 };
 const ineq = (k: Constraint): string => `${lin(k.a, k.b)} ${k.ge ? '≥' : '≤'} ${k.c}`;
 const pt = (p: Pt, lang: 'de' | 'en') => `(${num(p[0], lang)} | ${num(p[1], lang)})`;
@@ -115,8 +117,8 @@ interface Thing {
   tiles: readonly ImageKey[];
 }
 const THINGS: readonly Thing[] = [
-  { x: T('ein Tisch', 'a table'), y: T('ein Stuhl', 'a chair'), need: T('Bretter', 'boards'), unit: T('x Tische und y Stühle', 'x tables and y chairs'), tiles: ['tisch', 'stuhl'] },
-  { x: T('ein Kuchen', 'a cake'), y: T('ein Brot', 'a loaf'), need: T('kg Mehl', 'kg of flour'), unit: T('x Kuchen und y Brote', 'x cakes and y loaves'), tiles: ['kuchen', 'brot'] },
+  { x: T('einen Tisch', 'a table'), y: T('einen Stuhl', 'a chair'), need: T('Bretter', 'boards'), unit: T('x Tische und y Stühle', 'x tables and y chairs'), tiles: ['tisch', 'stuhl'] },
+  { x: T('einen Kuchen', 'a cake'), y: T('ein Brot', 'a loaf'), need: T('kg Mehl', 'kg of flour'), unit: T('x Kuchen und y Brote', 'x cakes and y loaves'), tiles: ['kuchen', 'brot'] },
   { x: T('eine Kiste Saft', 'a crate of juice'), y: T('eine Kiste Wasser', 'a crate of water'), need: T('Plätze im Regal', 'places on the shelf'), unit: T('x Kisten Saft und y Kisten Wasser', 'x crates of juice and y crates of water'), tiles: ['kiste'] },
   { x: T('ein Muffinblech', 'a tray of muffins'), y: T('eine Kanne Limonade', 'a jug of lemonade'), need: T('Euro Zutaten', 'euros of ingredients'), unit: T('x Bleche und y Kannen', 'x trays and y jugs'), tiles: ['muffins', 'limokrug'] },
 ];

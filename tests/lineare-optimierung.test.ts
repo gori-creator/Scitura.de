@@ -442,3 +442,14 @@ describe('Simulation, Beispiele und Lernmaterial', () => {
     }
   });
 });
+
+describe('Sprache der Aufgaben', () => {
+  it('Wenfall nach „für“ und echtes Minus ohne Faktor 1', () => {
+    for (let n = 1; n <= MAX_TASK; n++) {
+      const t = makeTask(n);
+      const all = [t.question, t.solution, ...(t.options ?? [])].map((x) => `${x.de} ${x.en}`).join(' ');
+      expect(all).not.toMatch(/[Ff]ür ein (Tisch|Stuhl|Kuchen)/);
+      expect(all).not.toMatch(/-\d|[−-]1x|[^\d,.]1[xy]\b/);
+    }
+  });
+});
