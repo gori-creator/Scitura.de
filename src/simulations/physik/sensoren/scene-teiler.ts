@@ -148,7 +148,7 @@ export function drawDivider(v: View, r: Rect, s: DividerState, flow: number): vo
     30,
   ) + 8;
   const col = columns(v, r, y, 0.48);
-  const circuitH = col.wide ? 300 : 210;
+  const circuitH = col.wide ? 300 : 180;
   drawCircuit(v, { x: col.left.x, y, w: col.left.w, h: circuitH }, s, flow);
   let cy = y + circuitH + 6;
   const rect = col.wide ? col.right : col.left;
@@ -171,9 +171,9 @@ export function drawDivider(v: View, r: Rect, s: DividerState, flow: number): vo
   }
   ry += banner(v, rect.x, ry, rect.w, message) + 6;
   const room = r.y + r.h - 6 - ry - 126;
-  if (room >= 150) {
-    drawChart(v, { x: rect.x, y: ry, w: rect.w, h: Math.min(190, room) }, s);
-    ry += Math.min(190, room) + 6;
+  if (room >= 120) {
+    drawChart(v, { x: rect.x, y: ry, w: rect.w, h: Math.min(200, room) }, s);
+    ry += Math.min(200, room) + 6;
   }
   photoGrid(v, rect.x, ry, rect.w, r.y + r.h - 6, shots(v, s).slice(0, 3), 150);
 }

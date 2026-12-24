@@ -101,7 +101,7 @@ Alle Kennlinien sind idealisiert und gelten nur in einem begrenzten Bereich. Bau
 - [Spannungsteiler](?mode=teiler&s2=ntc&T=25&Rf=10&pos=oben): Schiebe die Temperatur nach oben und beobachte $U_1$ und $U_2$.
 - [Widerstände vertauscht](?mode=teiler&s2=ntc&T=60&Rf=10&pos=unten): Was ändert sich?
 - [Mit Last](?mode=teiler&s2=ntc&T=25&Rf=10&rl=k1): Vergleiche mit der unbelasteten Schaltung.
-- [Eine Schwelle](?mode=schalten&app=licht&Us=2.5&h=0&z=0.08): Zähle die Umschaltungen und stelle dann die Hysterese ein.
+- [Eine Schwelle](?mode=schalten&app=licht&Us=2.5&h=0&z=0.2): Zähle die Umschaltungen und stelle dann die Hysterese ein.
 - [Kalte Luft](?mode=mehr&w=us&d=3&air=-20): Schalte die Temperaturmessung des Geräts ein.
 - [Kalibrieren](?mode=messen&cal=1&rg=schmal&np=5&off=60): Vergleiche mit dem Datenblatt.
 
@@ -155,11 +155,11 @@ $v = u/T = 2{,}10\,\text{m} / 0{,}42\,\text{s} = 5{,}0\,\text{m/s} = 18\,\text{k
 
 </details>
 
-**7. Genau oder nur fein?** Ein Thermometer zeigt 21,437 °C an, das Referenzgerät 19,4 °C. Beschreibe das Gerät. [Aufgabe laden](?mode=messen&cal=0&off=150&res=1&nz=0&_hide=1)
+**7. Genau oder nur fein?** Die Anzeige hat Stufen von nur 0,02 K. Bei 10,0 °C (Referenzthermometer) zeigt das Gerät 12,7 °C. Beschreibe das Gerät. [Aufgabe laden](?mode=messen&cal=0&off=150&res=1&nz=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-Feine Auflösung (drei Nachkommastellen), aber schlechte Genauigkeit (rund 2 K Abweichung). Kalibrieren kann einen festen Fehler ausgleichen.
+Feine Auflösung (Stufen von 0,02 K), aber schlechte Genauigkeit (rund 3 K Abweichung). Kalibrieren kann einen festen Fehler ausgleichen.
 
 </details>
 

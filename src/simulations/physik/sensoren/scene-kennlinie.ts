@@ -33,18 +33,19 @@ export const currentResistance = (s: CurveState): number => (s.s === 'ntc' ? ntc
 
 export function curveTable(v: Pick<View, 'lang' | 'fmt'>, s: CurveState): { head: string[]; rows: string[][] } {
   const f = v.fmt;
+  const q = (x: string): string => (s.hidden ? '?' : x);
   if (s.s === 'ldr')
     return {
       head: [say(v, 'E in lx', 'E in lx'), 'R in kΩ'],
-      rows: TABLE_E.map((e) => [f.num(e, 0), f.fixed(ldrResistance(e) / 1000, 2)]),
+      rows: TABLE_E.map((e) => [f.num(e, 0), q(f.fixed(ldrResistance(e) / 1000, 2))]),
     };
   if (s.s === 'pt')
-    return { head: [say(v, 'ϑ in °C', 'ϑ in °C'), 'R in Ω'], rows: TABLE_T.map((t) => [f.num(t, 0), f.fixed(ptResistance(t), 2)]) };
+    return { head: [say(v, 'ϑ in °C', 'ϑ in °C'), 'R in Ω'], rows: TABLE_T.map((t) => [f.num(t, 0), q(f.fixed(ptResistance(t), 2))]) };
   const head = ['ϑ in °C', 'R in kΩ'];
   if (s.lin) head.push(say(v, 'Gerade in kΩ', 'line in kΩ'));
   return {
     head,
-    rows: TABLE_T.map((t) => [f.num(t, 0), f.fixed(ntcResistance(t) / 1000, 2), ...(s.lin ? [f.fixed(straightLine(t), 2)] : [])]),
+    rows: TABLE_T.map((t) => [f.num(t, 0), q(f.fixed(ntcResistance(t) / 1000, 2)), ...(s.lin ? [q(f.fixed(straightLine(t), 2))] : [])]),
   };
 }
 
@@ -112,7 +113,7 @@ function drawChart(v: View, r: Rect, s: CurveState): void {
 }
 
 export function drawCurve(v: View, r: Rect, s: CurveState): void {
-  title(v, say(v, 'Kennlinien: Widerstand hängt von der Umgebung ab', 'Characteristics: resistance depends on the surroundings'), r.w);
+  title(v, say(v, 'Kennlinien: Widerstand hängt von der Umgebung ab', 'Characteristics: resistance and surroundings'), r.w);
   let y = r.y + 30;
   const list = [
     { id: 's-ntc', label: say(v, 'Heißleiter', 'thermistor'), active: s.s === 'ntc' },
@@ -120,10 +121,14 @@ export function drawCurve(v: View, r: Rect, s: CurveState): void {
     { id: 's-ldr', label: say(v, 'Fotowiderstand', 'photoresistor'), active: s.s === 'ldr' },
   ];
   const symW = 70;
-  chips(v, r.x + 8, y + 12, r.w - 28 - symW, list, 3, 40);
-  symbolBox(v, { x: r.x + r.w - 8 - symW, y, w: symW, h: 82 }, SYMBOL_OF[s.s]);
-  if (s.s === 'ntc') chips(v, r.x + 8, y + 58, r.w - 28 - symW, [{ id: `lin-${s.lin ? 0 : 1}`, label: say(v, s.lin ? 'Gerade ausblenden' : 'Ist sie eine Gerade?', s.lin ? 'hide the line' : 'is it a straight line?'), active: s.lin }], 1, 26);
-  y += 90;
+  // Am Handy stehen die drei Knöpfe über die ganze Breite, das Schaltzeichen darunter.
+  const listW = v.compact ? r.w - 16 : r.w - 28 - symW;
+  chips(v, r.x + 8, v.compact ? y : y + 12, listW, list, 3, v.compact ? 34 : 40);
+  const symY = v.compact ? y + 40 : y;
+  symbolBox(v, { x: r.x + r.w - 8 - symW, y: symY, w: symW, h: 82 }, SYMBOL_OF[s.s]);
+  if (s.s === 'ntc')
+    chips(v, r.x + 8, v.compact ? symY + 26 : y + 58, r.w - 28 - symW, [{ id: `lin-${s.lin ? 0 : 1}`, label: say(v, s.lin ? 'Gerade ausblenden' : 'Ist sie eine Gerade?', s.lin ? 'hide the line' : 'is it a straight line?'), active: s.lin }], 1, 30);
+  y = symY + 90;
   const p = page(v, r, y);
   const h = p.wide ? p.limit - y - 4 : 230;
   drawChart(v, { x: p.left.x, y, w: p.left.w, h }, s);

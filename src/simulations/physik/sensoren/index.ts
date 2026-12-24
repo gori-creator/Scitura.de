@@ -40,7 +40,7 @@ export default defineSimulation({
   id: 'sensoren',
   animated: true,
   animatedIf: animated,
-  layout: { aspect: 1.2, aspectNarrow: 0.6, aspectPhone: 0.5 },
+  layout: { aspect: 1.2, aspectNarrow: 0.6, aspectPhone: 0.43 },
   images: { ...IMAGES },
   params: [
     {
@@ -71,7 +71,7 @@ export default defineSimulation({
     { key: 'app', type: 'choice', label: L('Anwendung', 'Application'), options: [option('licht', 'Dämmerungsschalter', 'dusk switch'), option('heizen', 'Thermostat', 'thermostat'), option('luefter', 'Lüfter', 'fan')], default: 'licht', visibleIf: is('schalten') },
     { key: 'Us', type: 'number', label: L('Schaltschwelle (Mitte)', 'Switching threshold (middle)'), min: 1, max: 4, step: 0.05, default: 2.5, unit: 'V', visibleIf: is('schalten') },
     { key: 'h', type: 'number', label: L('Hysterese', 'Hysteresis'), min: 0, max: 1, step: 0.05, default: 0.4, unit: 'V', visibleIf: is('schalten') },
-    { key: 'z', type: 'number', label: L('Störung', 'Noise'), min: 0, max: 0.3, step: 0.01, default: 0.08, unit: 'V', visibleIf: is('schalten') },
+    { key: 'z', type: 'number', label: L('Störung', 'Noise'), min: 0, max: 0.3, step: 0.01, default: 0.12, unit: 'V', visibleIf: is('schalten') },
     { key: 'w', type: 'choice', label: L('Sensorart', 'Kind of sensor'), options: [option('us', 'Ultraschall', 'ultrasound'), option('dms', 'Dehnungsmessstreifen', 'strain gauge'), option('reed', 'Impulsgeber am Rad', 'pulse sensor on a wheel')], default: 'us', visibleIf: is('mehr') },
     { key: 'd', type: 'number', label: L('Abstand zum Hindernis', 'Distance to the obstacle'), min: 0.1, max: 4, step: 0.05, default: 1.5, unit: 'm', visibleIf: (v) => is('mehr')(v) && v.w === 'us' },
     { key: 'air', type: 'number', label: L('Lufttemperatur', 'Air temperature'), min: -20, max: 40, step: 1, default: 20, unit: '°C', visibleIf: (v) => is('mehr')(v) && v.w === 'us' },
@@ -140,7 +140,7 @@ export default defineSimulation({
     const divider = (): DividerState => ({ kind: p.s2 === 'ldr' ? 'ldr' : 'ntc', T: bounded(p.T, -20, 100, 25), lg: bounded(p.lg, -1, 4, 2), rFixed: bounded(p.Rf, 0.1, 100, 10) * 1000, position: p.pos === 'unten' ? 'unten' : 'oben', U: bounded(Number(p.U), 3.3, 9, 5), load: loadOf(p.rl), hidden: veiled() });
     const switching = (): SwitchState => {
       const app = appOf(p.app);
-      return { app, us: bounded(p.Us, 1, 4, APPS[app].us), h: bounded(p.h, 0, 1, APPS[app].h), z: bounded(p.z, 0, 0.3, 0.08), hidden: veiled() };
+      return { app, us: bounded(p.Us, 1, 4, APPS[app].us), h: bounded(p.h, 0, 1, APPS[app].h), z: bounded(p.z, 0, 0.3, 0.12), hidden: veiled() };
     };
     const extra = (): MoreState => ({ w: moreOf(p.w), d: bounded(p.d, 0.1, 4, 1.5), air: bounded(p.air, -20, 40, 20), komp: !!p.komp, eps: bounded(p.eps, 0, 2000, 500), kmh: bounded(p.kmh, 5, 45, 18), um: bounded(p.um, 1.5, 2.3, 2.1), hidden: veiled() });
     const measuring = (): MeasureState => ({

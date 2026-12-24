@@ -101,7 +101,7 @@ All characteristics are idealised and hold only in a limited range. Component to
 - [Voltage divider](?mode=teiler&s2=ntc&T=25&Rf=10&pos=oben): Raise the temperature and watch $U_1$ and $U_2$.
 - [Resistors swapped](?mode=teiler&s2=ntc&T=60&Rf=10&pos=unten): What changes?
 - [With load](?mode=teiler&s2=ntc&T=25&Rf=10&rl=k1): Compare with the unloaded circuit.
-- [One threshold](?mode=schalten&app=licht&Us=2.5&h=0&z=0.08): Count the switchings, then add hysteresis.
+- [One threshold](?mode=schalten&app=licht&Us=2.5&h=0&z=0.2): Count the switchings, then add hysteresis.
 - [Cold air](?mode=mehr&w=us&d=3&air=-20): Turn on the temperature measurement of the device.
 - [Calibrating](?mode=messen&cal=1&rg=schmal&np=5&off=60): Compare with the datasheet.
 
@@ -155,11 +155,11 @@ $v = u/T = 2.10\,\text{m} / 0.42\,\text{s} = 5.0\,\text{m/s} = 18\,\text{km/h}$.
 
 </details>
 
-**7. Accurate or just fine?** A thermometer shows 21.437 °C, the reference 19.4 °C. Describe the device. [Load task](?mode=messen&cal=0&off=150&res=1&nz=0&_hide=1)
+**7. Accurate or just fine?** The display has steps of only 0.02 K. At 10.0 °C (reference thermometer) the device shows 12.7 °C. Describe the device. [Load task](?mode=messen&cal=0&off=150&res=1&nz=0&_hide=1)
 
 <details><summary>Show solution</summary>
 
-Fine resolution (three decimals) but poor accuracy (about 2 K off). Calibrating can compensate a fixed error.
+Fine resolution (steps of 0.02 K) but poor accuracy (about 3 K off). Calibrating can compensate a fixed error.
 
 </details>
 

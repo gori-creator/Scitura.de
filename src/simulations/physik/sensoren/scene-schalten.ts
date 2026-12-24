@@ -39,8 +39,8 @@ export function switchRows(v: Pick<View, 'lang' | 'fmt'>, s: SwitchState): strin
   const onBelow = APPS[s.app].onBelow;
   const f = (x: number) => `${v.fmt.fixed(x, 2)} V`;
   return [
-    [say(v, onBelow ? 'an unter' : 'aus unter', onBelow ? 'on below' : 'off below'), f(r.low), quantityText(v, s.app, r.low)],
-    [say(v, onBelow ? 'aus über' : 'an über', onBelow ? 'off above' : 'on above'), f(r.high), quantityText(v, s.app, r.high)],
+    [say(v, onBelow ? 'an unter' : 'aus unter', onBelow ? 'on below' : 'off below'), f(r.low), s.hidden ? '?' : quantityText(v, s.app, r.low)],
+    [say(v, onBelow ? 'aus über' : 'an über', onBelow ? 'off above' : 'on above'), f(r.high), s.hidden ? '?' : quantityText(v, s.app, r.high)],
     [say(v, 'Umschaltungen', 'switchings'), s.hidden ? '?' : v.fmt.num(r.count, 0), ''],
   ];
 }
@@ -55,7 +55,7 @@ export function switchMessage(v: Pick<View, 'lang' | 'fmt'>, s: SwitchState): Me
       text: say(v, `Der Ausgang flattert: ${n} Umschaltungen statt 2. Die Störung überschreitet die Schwelle immer wieder.`, `The output chatters: ${n} switchings instead of 2. The noise crosses the threshold again and again.`),
     };
   if (s.h === 0)
-    return { tone: 'ok', text: say(v, `Ohne Störung genügt eine Schwelle: ${n} Umschaltungen. Mit Störung flattert es.`, `Without noise one threshold is enough: ${n} switchings. With noise it chatters.`) };
+    return { tone: 'ok', text: say(v, `Hier genügt eine Schwelle noch: ${n} Umschaltungen, weil die Störung zu klein ist.`, `One threshold is still enough here: ${n} switchings, because the noise is too small.`) };
   return { tone: 'ok', text: say(v, `Mit Hysterese schaltet er sauber: ${n} Umschaltungen. Dazwischen bleibt der alte Zustand.`, `With hysteresis it switches cleanly: ${n} switchings. In between, the old state is kept.`) };
 }
 

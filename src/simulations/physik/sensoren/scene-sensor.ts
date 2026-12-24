@@ -1,6 +1,6 @@
 /** Ansicht „Was ist ein Sensor?“: von der Größe über das Signal zur Reaktion, ohne Formeln. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { arrow, banner, box, chips, dot, mainColor, say, title, wrap, text, type Message, type View } from './common';
+import { line, arrow, banner, box, chips, dot, mainColor, say, title, wrap, text, type Message, type View } from './common';
 import { photos, type ImageKey } from './tiles';
 
 export type Device = 'thermostat' | 'laterne' | 'einpark' | 'waage' | 'tacho' | 'fieber' | 'melder';
@@ -134,7 +134,7 @@ export function sensorMessage(v: Pick<View, 'lang'>, s: SensorState): Message {
     text:
       i === 0
         ? `${d.name[0]}: Der Sensor wandelt nur um (${d.quantity[0]} → Signal). Entschieden wird in der Auswertung.`
-        : `${d.name[1]}: the sensor only converts (${d.quantity[1]} → signal). The decision is made in the processing.`,
+        : `${d.name[1].charAt(0).toUpperCase()}${d.name[1].slice(1)}: the sensor only converts (${d.quantity[1]} → signal). The decision is made in the processing.`,
   };
 }
 
@@ -149,7 +149,7 @@ function station(v: View, r: Rect, role: string, value: string, highlight: boole
   } else {
     text(v, role, r.x + r.w / 2, r.y + 18, { size: 12, weight: 700, color: highlight ? col : v.th.muted, align: 'center' });
     const lines = wrap(v, value, r.w - 10, 13, 500).slice(0, 5);
-    lines.forEach((ln, k) => text(v, ln, r.x + r.w / 2, r.y + 40 + k * 17, { size: 13, weight: 500, align: 'center' }));
+    lines.forEach((ln, k) => line(v, ln, r.x + r.w / 2, r.y + 40 + k * 17, r.w - 6, { size: 13, weight: 500, align: 'center' }));
   }
 }
 
@@ -158,7 +158,7 @@ export function drawSensor(v: View, r: Rect, s: SensorState, phase: number): voi
   title(v, say(v, 'Was macht ein Sensor?', 'What does a sensor do?'), r.w);
   let y = r.y + 32;
   const chipList = DEVICE_KEYS.map((k) => ({ id: `dev-${k}`, label: pickLang(v, DEVICES[k].name), active: k === s.dev }));
-  y += chips(v, r.x + 8, y, r.w - 16, chipList, v.compact ? 3 : 4) + 10;
+  y += chips(v, r.x + 8, y, r.w - 16, chipList, v.compact ? 2 : 4, v.compact ? 30 : 34) + 10;
   const items = chain(v, s.dev);
   const col = mainColor(v);
   const caps = [

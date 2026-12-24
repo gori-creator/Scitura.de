@@ -2,6 +2,7 @@
 import type { Rect } from '../../../sim-core';
 import { axes, chips, dot, mainColor, okColor, polyline, say, table, text, title, warnColor, type Message, type View } from './common';
 import { page, tail } from './layout';
+import { photoGrid } from './tiles';
 import { datasheetTemperature, fitLine, indicated, measurements, RANGES, sensitivity, worstError, type CalSetup, type Line } from './model';
 
 export interface MeasureState extends CalSetup {
@@ -133,6 +134,11 @@ export function drawMeasure(v: View, r: Rect, s: MeasureState): void {
     const below = y + h + 6;
     text(v, say(v, 'Punkte: Vergleich mit dem Referenzthermometer', 'dots: comparison with the reference thermometer'), p.left.x + 6, below + 14, { size: 12, color: warnColor(v) });
     text(v, say(v, s.cal ? 'durchgezogen: Ausgleichsgerade, gestrichelt: Datenblatt' : 'Kurve: Umrechnung nach Datenblatt', s.cal ? 'solid: best-fit line, dashed: datasheet' : 'curve: conversion by datasheet'), p.left.x + 6, below + 32, { size: 12, color: s.cal ? okColor(v) : mainColor(v) });
+    photoGrid(v, p.left.x, below + 44, p.left.w, p.bottom, [
+      { key: 'fieber', caption: say(v, 'Fieberthermometer', 'fever thermometer') },
+      { key: 'digitalwaage', caption: say(v, 'auch Waagen werden kalibriert', 'scales are calibrated too') },
+      { key: 'kuechenwaage', caption: say(v, 'Küchenwaage', 'kitchen scale') },
+    ], 160);
   }
   tail(v, p, ty, measureMessage(v, s), [
     { key: 'thermometer', caption: say(v, 'Referenzthermometer', 'reference thermometer') },

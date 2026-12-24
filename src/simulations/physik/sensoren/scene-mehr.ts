@@ -3,7 +3,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { arrow, axes, box, chips, dot, formula, line, mainColor, okColor, polyline, say, table, text, title, warnColor, type Message, type View } from './common';
 import { page, tail, type Page } from './layout';
 import { echoTime, GAUGE_K, GAUGE_R, gaugeDelta, gaugeVoltageChange, pulsePeriod, shownDistance, soundSpeed } from './model';
-import { drawTile } from './tiles';
+import { drawTile, photoGrid, type ImageKey } from './tiles';
 
 export type More = 'us' | 'dms' | 'reed';
 export const moreOf = (v: unknown): More => (v === 'dms' || v === 'reed' ? v : 'us');
@@ -36,7 +36,7 @@ export function moreRows(v: Pick<View, 'lang' | 'fmt'>, s: MoreState): { head: s
         [say(v, 'Laufzeit hin und zurück', 'time there and back'), `${f.fixed(echoTime(s.d, s.air) * 1000, 2)} ms`],
         [say(v, 'Gerät rechnet mit', 'device assumes'), `${f.num(assumed, 0)} °C`],
         [say(v, 'Anzeige', 'display'), q(`${f.fixed(shownDistance(s.d, s.air, assumed), 3)} m`)],
-        [say(v, 'wirklich', 'real'), `${f.fixed(s.d, 3)} m`],
+        [say(v, 'wirklich', 'real'), q(`${f.fixed(s.d, 3)} m`)],
       ],
     };
   }
@@ -108,7 +108,7 @@ function drawUltrasound(v: View, r: Rect, s: MoreState, phase: number): void {
   const by = r.y + r.h - 22;
   arrow(v, (x0 + wall) / 2, by, x0, by, v.th.text, 1.6);
   arrow(v, (x0 + wall) / 2, by, wall, by, v.th.text, 1.6);
-  text(v, `d = ${v.fmt.fixed(s.d, 2)} m`, (x0 + wall) / 2, by - 8, { size: 13, align: 'center', weight: 700 });
+  text(v, s.hidden ? 'd = ?' : `d = ${v.fmt.fixed(s.d, 2)} m`, (x0 + wall) / 2, by - 8, { size: 13, align: 'center', weight: 700 });
 }
 
 /** Biegebalken mit aufgeklebtem Messstreifen nahe der Einspannung. */
@@ -165,6 +165,8 @@ function drawWheel(v: View, r: Rect, s: MoreState, phase: number): void {
     g.stroke();
   }
   g.restore();
+  // Gabel, an der der Kontakt befestigt ist
+  polyline(v, [[cx, cy], [cx + 14, cy - rad - 12]], v.th.muted, 4);
   dot(v, cx, cy, 5, v.th.text);
   const a = -Math.PI / 2 + phase * 2 * Math.PI;
   const mx = cx + Math.cos(a) * rad * 0.62;
@@ -173,7 +175,8 @@ function drawWheel(v: View, r: Rect, s: MoreState, phase: number): void {
   const near = phase < 0.06 || phase > 0.94;
   const sensorY = cy - rad * 0.62;
   box(v, { x: cx + 12, y: sensorY - 8, w: 30, h: 16 }, { fill: near ? withAlpha(okColor(v), 0.8) : v.th.bg, stroke: v.th.text, width: 1.5 });
-  text(v, say(v, 'Kontakt', 'contact'), cx + 14, r.y + 18, { size: 12, color: v.th.muted });
+  polyline(v, [[cx + 42, sensorY], [cx + rad + 14, r.y + 24]], v.th.muted, 1);
+  text(v, say(v, 'Kontakt', 'contact'), cx + rad + 18, r.y + 22, { size: 12, color: v.th.muted });
   text(v, say(v, 'Magnet (orange)', 'magnet (orange)'), r.x + 10, r.y + r.h - 8, { size: 12, color: warnColor(v) });
   // Impulsfolge
   const dx = cx + rad + 20;
@@ -247,6 +250,15 @@ export function drawMore(v: View, r: Rect, s: MoreState, phase: number): void {
   if (p.wide) {
     below += formula(v, p.left.x + 6, below, parts, { size: 15 }) + 4;
     line(v, say(v, s.w === 'us' ? 't: Laufzeit hin und zurück' : s.w === 'dms' ? 'ε: relative Längenänderung' : 'T: Zeit zwischen zwei Impulsen', s.w === 'us' ? 't: time there and back' : s.w === 'dms' ? 'ε: relative change in length' : 'T: time between two pulses'), p.left.x + 6, below + 12, p.left.w - 12, { size: 12, color: v.th.muted });
+  }
+  if (p.wide) {
+    const extra: [ImageKey, string, string][] =
+      s.w === 'us'
+        ? [['ultraschall', 'Ultraschallmodul', 'ultrasonic module'], ['parkhaus', 'Parkhaus', 'car park'], ['lautsprecher', 'Schall erzeugen', 'making sound']]
+        : s.w === 'dms'
+          ? [['digitalwaage', 'Digitalwaage', 'digital scale'], ['kraftmesser', 'Federkraftmesser', 'spring balance'], ['gewicht', 'Wägestück', 'weight']]
+          : [['fahrradrad', 'Vorderrad', 'front wheel'], ['stabmagnet', 'Magnet', 'magnet'], ['klingel', 'Klingel', 'bell']];
+    photoGrid(v, p.left.x, below + 26, p.left.w, p.bottom, extra.map(([key, de, en]) => ({ key, caption: say(v, de, en) })), 180);
   }
   lowerPart(v, p, p.wide ? y : below, s);
 }

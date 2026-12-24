@@ -101,7 +101,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       sketch(v, { x, y: top, w, h }, task.sketch);
       top += h + 8;
     }
-    photoGrid(v, x, top, w, bottom, list.slice(4, 8), 240);
+    photoGrid(v, x, top, w, bottom, list.slice(4, 4 + Math.max(1, Math.floor((w + 8) / 112))), 240);
   } else {
     let top = y + 4;
     if (withSketch && bottom - top >= 246) {
@@ -109,7 +109,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       sketch(v, { x, y: top, w: full, h }, task.sketch);
       top += h + 8;
     }
-    photoGrid(v, x, top, full, bottom, list.slice(0, 4), 150);
+    photoGrid(v, x, top, full, bottom, list.slice(0, bottom - top >= 380 ? 6 : 4), 160);
   }
 }
 
@@ -136,9 +136,9 @@ function sketch(v: View, r: Rect, kind: Task['sketch']): void {
     const x = r.x + r.w * 0.42;
     const top = r.y + 8;
     const bottom = r.y + r.h - 8;
-    const s = Math.min(1, (r.h - 16) / 120);
-    const y1 = cy - 25 * s;
-    const y2 = cy + 25 * s;
+    const s = Math.min(1, (r.h - 16) / 132);
+    const y1 = cy - 31 * s;
+    const y2 = cy + 31 * s;
     wire(v, [[x - 50, top], [x, top], [x, y1 - BODY.h * s]]);
     wire(v, [[x, y1 + BODY.h * s], [x, y2 - BODY.h * s]]);
     wire(v, [[x, y2 + BODY.h * s], [x, bottom], [x - 50, bottom]]);

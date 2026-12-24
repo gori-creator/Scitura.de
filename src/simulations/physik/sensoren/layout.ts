@@ -34,7 +34,7 @@ export function tail(v: View, p: Page, y: number, message: Message, shots: reado
   let top = y;
   const room = p.limit - top;
   if (p.wide || room >= 48) top += banner(v, rect.x, top, rect.w, message) + 8;
-  const start = p.wide ? top : Math.min(Math.max(top, p.limit), p.bottom - 90);
-  if (p.wide) photoGrid(v, rect.x, start, rect.w, p.bottom, shots, 160);
-  else photoGrid(v, rect.x, Math.max(start, top), rect.w, p.bottom, shots.slice(0, 3), 150);
+  // Am Handy füllen die Fotos den Rest der Höhe, bei genug Platz in zwei Reihen.
+  const start = p.wide ? top : Math.min(top, p.bottom - 90);
+  photoGrid(v, rect.x, start, rect.w, p.bottom, shots, p.wide ? 160 : 170);
 }

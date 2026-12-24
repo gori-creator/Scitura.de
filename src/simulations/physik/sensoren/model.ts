@@ -129,8 +129,8 @@ export interface AppSetting {
 
 export const APPS: Record<App, AppSetting> = {
   licht: { us: 2.5, h: 0.4, onBelow: true },
-  heizen: { us: 2.2, h: 0.2, onBelow: true },
-  luefter: { us: 2.8, h: 0.2, onBelow: false },
+  heizen: { us: 2.2, h: 0.4, onBelow: true },
+  luefter: { us: 2.8, h: 0.4, onBelow: false },
 };
 
 /**
@@ -148,7 +148,7 @@ export function course(app: App, t: number): number {
 export const signalVoltage = (app: App, t: number): number => dividerOutput(5, app === 'licht' ? ldrResistance(10 ** course(app, t)) : ntcResistance(course(app, t)), 10_000);
 
 /** Störung (deterministisch), höchstens ±z Volt. */
-export const noise = (t: number, z: number): number => z * (0.6 * Math.sin(2 * Math.PI * 37 * t) + 0.4 * Math.sin(2 * Math.PI * 61 * t + 1.3));
+export const noise = (t: number, z: number): number => z * (0.6 * Math.sin(2 * Math.PI * 83 * t) + 0.4 * Math.sin(2 * Math.PI * 131 * t + 1.3));
 
 export const series = (app: App, z: number): number[] => Array.from({ length: SAMPLES + 1 }, (_, i) => signalVoltage(app, i / SAMPLES) + noise(i / SAMPLES, z));
 
