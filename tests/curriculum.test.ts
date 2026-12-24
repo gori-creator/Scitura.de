@@ -181,6 +181,42 @@ describe('Länder-Lehrpläne', () => {
    * sie nach Wahl des Bundeslands bei keinem Jahrgang.
    */
   const NOT_IN_CURRICULUM: Record<string, Record<string, string>> = {
+    'baden-wuerttemberg-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'bayern-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'berlin-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'brandenburg-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'bremen-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'hamburg-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'niedersachsen-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'nordrhein-westfalen-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'rheinland-pfalz-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'saarland-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'sachsen-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
+    'sachsen-anhalt-gymnasium-mathematik': {
+      verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+    },
     'thueringen-gymnasium-chemie': {
       radioaktivitaet: 'Radioaktivität kommt in den erfassten Lernbereichen nicht vor.',
       arzneimittel: 'Arzneimittel kommen in den erfassten Lernbereichen nicht vor.',
