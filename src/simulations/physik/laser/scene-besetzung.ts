@@ -12,7 +12,7 @@ export const systemName = (t: Pick<Tv, 'lang'>, s: System): string =>
   s === 'therm' ? say(t, 'Wärme', 'heat') : say(t, `${s} Niveaus`, `${s} levels`);
 
 /** Verhältnis lesbar: ab 0,01 als Dezimalzahl, darunter mit Zehnerpotenz. */
-const ratioText = (t: Parameters<typeof sci>[0], x: number): string => (x >= 0.01 ? t.fmt(x, 2) : sci(t, x));
+const ratioText = (t: Parameters<typeof sci>[0], x: number): string => (x >= 0.01 ? t.fmt.fixed(x, 2) : sci(t, x));
 
 /** Prozente der Niveaus (unten nach oben), die zusammen 100 ergeben. */
 export function levelPercents(s: PumpState): { ground: number; lower: number; upper: number; inversion: number } {
