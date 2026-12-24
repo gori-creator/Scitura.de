@@ -93,24 +93,38 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   const list = quizShots(v, task);
   const withSketch = task.sketch !== 'symbols';
+  const own = task.photos.length;
   if (wide) {
-    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 4), 170);
-    let top = y + 6;
+    const top = y + 6;
     if (withSketch && bottom - top >= 120) {
-      const h = Math.min(170, (bottom - top) * 0.55);
-      sketch(v, { x, y: top, w, h }, task.sketch);
-      top += h + 8;
+      // Die Skizze nimmt den ganzen freien Platz; Ergänzungsfotos braucht es dann nicht.
+      photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, own), 230);
+      bigSketch(v, { x, y: top, w, h: Math.min(330, bottom - top) }, task.sketch);
+      return;
     }
+    photoGrid(v, c.x + c.w - 12 - side, c.y + 56, side, bottom, list.slice(0, 4), 170);
     photoGrid(v, x, top, w, bottom, list.slice(4, 4 + Math.max(1, Math.floor((w + 8) / 112))), 240);
   } else {
     let top = y + 4;
     if (withSketch && bottom - top >= 246) {
-      const h = Math.min(130, bottom - top - 126);
-      sketch(v, { x, y: top, w: full, h }, task.sketch);
+      const h = Math.min(230, bottom - top - 140);
+      bigSketch(v, { x, y: top, w: full, h }, task.sketch);
       top += h + 8;
+      photoGrid(v, x, top, full, bottom, list.slice(0, bottom - top >= 270 ? own : 2), 200);
+      return;
     }
     photoGrid(v, x, top, full, bottom, list.slice(0, bottom - top >= 380 ? 6 : 4), 160);
   }
+}
+
+/** Skizze auf die freie Fläche vergrößern (höchstens 1,8-fach). */
+function bigSketch(v: View, r: Rect, kind: Task['sketch']): void {
+  const f = Math.max(1, Math.min(1.8, r.h / 150, r.w / (kind === 'chain' ? 330 : kind === 'sensor' ? 290 : 250)));
+  v.g.save();
+  v.g.translate(r.x, r.y);
+  v.g.scale(f, f);
+  sketch(v, { x: 0, y: 0, w: r.w / f, h: r.h / f }, kind);
+  v.g.restore();
 }
 
 /** Skizze zum Thema der Aufgabe, ohne Zahlen und ohne die gefragte Größe zu zeigen. */

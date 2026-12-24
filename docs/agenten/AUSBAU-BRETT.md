@@ -59,7 +59,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | offen |  |
 | `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | offen |  |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
-| `sensoren` | Sensoren | Physik | 7–10 | läuft (Sitzung A) | `ausbau/sensoren` |
+| `sensoren` | Sensoren | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/sensoren` |
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | offen |  |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | offen |  |
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | offen |  |
