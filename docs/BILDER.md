@@ -7716,3 +7716,5 @@ Alle Fotos sind optional; fehlt eines, zeichnet die Simulation das Gerät selbst
 | `flasche` | `src/assets/sims/nachweise/tropfflasche.webp` | 220 × 420 | Silbernitrat, Bariumchlorid (Reagenz) | Kopie aus `src/assets/sims/alkene-alkine/tropfflasche.webp`, Prompt dort |
 | `salz` | `src/assets/sims/nachweise/kupfersulfat.webp` | 384 × 384 | Wassernachweis; das weiße Kupfersulfat entsteht im Programm aus demselben Foto ohne Farbe | Kopie aus `src/assets/sims/elektrolyse/kupfersulfat.webp`, Prompt dort |
 | `gas` | `src/assets/sims/nachweise/gasflasche-klein.webp` | 256 × 640 | Kalkwasserprobe, Wassernachweis mit Gas | Kopie aus `src/assets/sims/aggregatzustaende/gasflasche-klein.webp`, Prompt dort |
+| `bench` | `src/assets/sims/stoffeigenschaften/labortisch.webp` | 1600 × 1000 | Hintergrund aller Untersuchungen | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/trennverfahren/labortisch.webp` | 1600 × 1000 | Hintergrund aller Trennversuche | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
