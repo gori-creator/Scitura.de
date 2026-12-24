@@ -366,6 +366,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'baden-wuerttemberg-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -378,6 +380,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'bayern-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -392,12 +396,15 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nicht im LehrplanPLUS',
     },
     'bayern-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
       'doppler-effekt': 'nur in der Lehrplanalternative Astrophysik (Jgst. 13), die nicht abgebildet ist',
     },
     'berlin-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -412,6 +419,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'berlin-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -433,6 +441,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'brandenburg-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -447,6 +457,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Rahmenlehrplan (Hochschule)',
     },
     'brandenburg-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -468,6 +479,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'bremen-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -486,6 +499,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'bremen-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -502,6 +516,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'hamburg-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -516,6 +532,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Bildungsplan (Hochschule)',
     },
     'hamburg-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -537,6 +554,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'hessen-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan',
       ziegenproblem: 'kein passender Schwerpunkt',
@@ -553,6 +572,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'mecklenburg-vorpommern-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -568,6 +589,7 @@ describe('Länder-Lehrpläne', () => {
       parameterkurven: 'Parameterdarstellungen von Kurven und Polarkoordinaten kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -582,6 +604,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'niedersachsen-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
@@ -595,6 +619,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Kerncurriculum (Hochschule)',
     },
     'niedersachsen-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -614,6 +639,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'nordrhein-westfalen-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -633,6 +660,7 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nicht im Kernlehrplan',
     },
     'nordrhein-westfalen-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -645,6 +673,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'rheinland-pfalz-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -656,6 +685,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'saarland-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -670,6 +700,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Lehrplan (Hochschule)',
     },
     'saarland-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -692,6 +723,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'sachsen-anhalt-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -708,6 +741,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Fachlehrplan (Hochschule)',
     },
     'sachsen-anhalt-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
@@ -719,6 +753,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'schleswig-holstein-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       parameterkurven: 'Kurven in Parameterdarstellung und Polarkoordinaten kommen im Lehrplan nicht vor (Parameterform nur für Geraden und Ebenen).',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -734,6 +770,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht in den Fachanforderungen (Hochschule)',
     },
     'schleswig-holstein-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -746,6 +783,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'thueringen-gymnasium-mathematik': {
       'platonische-koerper': 'Platonische Körper und der Eulersche Polyedersatz werden in den erfassten Lernbereichen nicht genannt.',
+      'dynamische-systeme': 'Räuber-Beute-Modell, logistische Folge, Chaos und Fraktale werden in den erfassten Lernbereichen der Klassen 12 und 13 nicht genannt (bitte am Lehrplan prüfen).',
+      zahlensysteme: 'Zahlensysteme und alte Zahlschriften werden in den erfassten Lernbereichen nicht genannt.',
       'folgen-reihen': 'Folgen, Reihen und ihre Grenzwerte werden in den erfassten Lernbereichen der Klassen 10 bis 13 nicht genannt.',
       verteilungen: 'Poisson-, hypergeometrische, geometrische und Exponentialverteilung werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
@@ -766,12 +805,14 @@ describe('Länder-Lehrpläne', () => {
       parameterkurven: 'Parameterdarstellungen von Kurven und Polarkoordinaten kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
     },
     'baden-wuerttemberg-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen und Tragflügel werden nicht genannt; Luftwiderstand steht nur beim Fall (dafür freier-fall). Zuordnung bitte am Lehrplan prüfen.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },
     'thueringen-gymnasium-physik': {
+      baendermodell: 'Bändermodell und Supraleitung kommen in den erfassten Lernbereichen der Oberstufe nicht vor (Halbleiter nur qualitativ in der Mittelstufe).',
       tunneleffekt: 'Der Tunneleffekt wird in den erfassten Lernbereichen nicht genannt; die Atomvorstellungen behandeln nur Energieniveaus, Orbitale und höchstens den Potentialtopf (bitte am Lehrplan prüfen).',
       sensoren: 'Sensoren und Messschaltungen wie der Spannungsteiler sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',

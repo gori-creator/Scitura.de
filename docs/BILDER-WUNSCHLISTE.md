@@ -96,6 +96,164 @@ Körper, Netze und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Geg
 
 > Titelbild im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md`, Motiv: the five platonic solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron) drawn as translucent polyhedra with dashed hidden edges in a row, exact geometry
 
+## Runde 160 · Mathematik: Bilder für `dynamische-systeme` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r160-<lauf>`.
+
+Diagramme, Fraktale und Küstenlinien rechnet die Simulation selbst; die Fotos zeigen Tiere und Naturformen dazu (Selbstähnlichkeit dort immer nur näherungsweise). 21 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/dynamische-systeme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schneeschuhhase.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 2 | `luchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 3 | `fuchs.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 4 | `farn.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 5 | `felsenkueste.webp` | 512 × 384 | transparent | dynamische-systeme | hoch | offen |
+| 6 | `flussdelta.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 7 | `blitz.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 8 | `winterbaum.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 9 | `koralle.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 10 | `marienkaefer.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 11 | `hecht.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 12 | `feldstation.webp` | 512 × 384 | transparent | dynamische-systeme | mittel | offen |
+| 13 | `dynamische-systeme.png` (Titelbild) | 1600 × 900 | deckend | vorschau | mittel | offen |
+
+**Prompts**
+
+1. > A snowshoe hare in its brown summer coat with large hind feet, sitting, full body, side view
+2. > A Canada lynx with tufted ears and short tail, standing, full body, side view
+3. > A red fox standing, full body with bushy tail, side view
+4. > A single large fern frond showing its repeatedly divided leaflets, seen flat from above
+5. > Aerial view straight down on a short piece of rocky coastline with many small bays and headlands, blue water and green-brown rock, the piece of land cut out as one compact tile
+6. > Aerial view straight down on a river delta with repeatedly branching channels through flat land, cut out as one compact tile
+7. > A single branched lightning bolt with several side branches, as a compact tile of dark evening sky
+8. > A single leafless broad-leaved tree in winter with clearly visible repeatedly forking branches, full tree
+9. > A branching coral colony, single piece, side view
+10. > A seven-spotted ladybird on a green leaf next to a few small aphids, close-up
+11. > A northern pike swimming, full body, side view
+12. > A small automatic weather station with anemometer and white radiation shield on a tripod
+13. Titelbild: Prompt in `docs/VORSCHAUBILDER.md`, Eintrag „Dynamische Systeme, Chaos und Fraktale“, Ablage `incoming/vorschau/dynamische-systeme.png`.
+
+## Runde 159 · Mathematik: Bilder für `zahlensysteme` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r159-<lauf>`.
+
+Zahlzeichen, Ziffern und Bündel zeichnet die Simulation selbst; die Fotos zeigen Dinge rund ums Zählen und Schreiben von Zahlen. 16 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/zahlensysteme.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tontafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 2 | `papyrus.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 3 | `pyramiden.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 4 | `triumphbogen.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 5 | `meilenstein.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 6 | `sonnenuhr.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 7 | `kerbholz.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 8 | `rechenbrett.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 9 | `eierpalette.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 10 | `flaschenkasten.webp` | 512 × 384 | transparent | zahlensysteme | mittel | offen |
+| 11 | `maya-pyramide.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 12 | `steintafel.webp` | 512 × 384 | transparent | zahlensysteme | hoch | offen |
+| 13 | `zahlensysteme.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Babylon, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: weiche Tafel mit Griffel |
+| 2 | Ägypten, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Blatt mit Fasern und Schreibrohr |
+| 3 | Ägypten, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: zwei Pyramiden mit Sonne |
+| 4 | Jahreszahl am Haus, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Bogen mit leerem Feld |
+| 5 | Römische Zahlen aufbauen und lesen | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: runder Stein mit Linien |
+| 6 | Römische Uhr, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Scheibe mit Schattenwerfer |
+| 7 | Bündeln zu je 5, Vergleichen | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Stab mit Kerben |
+| 8 | Umrechnen, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Brett mit Linien und Steinen |
+| 9 | Bündeln zu je 12, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Paletten mit Mulden |
+| 10 | Bündeln zu je 12, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Kasten mit Flaschen |
+| 11 | Maya | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Stufenpyramide |
+| 12 | Römische Zahlen lesen, Jahreszahl, Üben | ca. 160 × 220 / ca. 150 × 80 | gezeichnet: Tafel mit Rahmen |
+| 13 | Karte in der Übersicht | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. `tontafel.webp`: A small rectangular tablet of damp beige clay, smooth and completely blank surface, with a cut reed stylus lying beside it, seen from above at a slight angle.
+2. `papyrus.webp`: A blank sheet of ancient style papyrus with visible crossed plant fibres and slightly frayed edges, a thin reed pen beside it, seen from above. No writing, no drawings.
+3. `pyramiden.webp`: The pyramids of Giza style: two large stone pyramids in desert sand, isolated as a compact group with a small patch of sand, daylight.
+4. `triumphbogen.webp`: A weathered ancient Roman triumphal arch of pale stone with one arch and an empty smooth panel above it, front view. No inscription.
+5. `meilenstein.webp`: An ancient Roman milestone, a weathered cylindrical stone column with rounded top standing on a little ground, smooth blank face, no inscription.
+6. `sonnenuhr.webp`: A horizontal stone sundial with a metal gnomon casting a clear shadow, dial marked only with short lines, no numerals.
+7. `kerbholz.webp`: A wooden tally stick with a row of carved notches, grouped in fives, lying horizontally.
+8. `rechenbrett.webp`: A wooden counting board with incised parallel lines and small smooth pebbles placed on the lines, seen from above at a slight angle.
+9. `eierpalette.webp`: A stack of two cardboard egg trays filled with brown eggs, seen from above at a slight angle.
+10. `flaschenkasten.webp`: A plastic drinks crate holding twelve plain glass bottles in three rows of four, no labels, seen from above at a slight angle.
+11. `maya-pyramide.webp`: A Maya step pyramid with a central staircase and a small temple on top, pale limestone, compact view, isolated.
+12. `steintafel.webp`: A blank rectangular stone plaque with a carved moulded frame, as built into an old house wall, smooth empty face, front view. No inscription.
+13. `zahlensysteme.webp` (Titelbild): Stil und Rahmen aus `docs/VORSCHAUBILDER.md`, `<MOTIV>` = three neat groups of small round counters bundled in frames on the left, next to a clay tablet with simple wedge marks and an abacus, arranged in a calm row.
+
+## Runde 157 · Physik: Bilder für `baendermodell` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r157-<lauf>`.
+
+Bänderschemata, Elektronen, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Stoffe, Bauteile und Geräte dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/baendermodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `magnesiumband.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 2 | `leuchtdioden-farben.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 3 | `cadmiumgelb.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 4 | `pt100-fuehler.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 5 | `fieberthermometer.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 6 | `schwebeversuch.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 7 | `stickstoffgefaess.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 8 | `mrt-geraet.webp` | 512 × 384 | transparent | baendermodell | hoch | offen |
+| 9 | `magnetschwebebahn.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 10 | `supraleiterkabel.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+| 11 | `beschleunigermagnet.webp` | 512 × 384 | transparent | baendermodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Leiter/Halbleiter/Isolator (Magnesium); Üben | ca. 170 × 130 / ca. 110 × 90 | aufgerolltes Band |
+| 2 | Licht (Leuchtdiode); Üben | ca. 170 × 130 / ca. 110 × 90 | drei LEDs in Rot, Grün, Blau |
+| 3 | Licht (Cadmiumsulfid) | ca. 170 × 130 / ca. 110 × 90 | gelbes Pulver in Schale |
+| 4 | Widerstand (Messfühler); Üben | ca. 170 × 130 / ca. 110 × 90 | Metallhülse mit Kabel |
+| 5 | Widerstand (Messfühler); Üben | ca. 170 × 130 / ca. 110 × 90 | Thermometer mit leerer Anzeige |
+| 6 | Supraleitung (Schweben); Üben | ca. 170 × 130 / ca. 110 × 90 | Magnet über schwarzer Scheibe |
+| 7 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Gefäß mit Nebel |
+| 8 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Ring mit Liege |
+| 9 | Supraleitung; Üben | ca. 170 × 130 / ca. 110 × 90 | Zug über Fahrbahn |
+| 10 | Supraleitung (Widerstand); Üben | ca. 170 × 130 / ca. 110 × 90 | Querschnitt mit Bändern |
+| 11 | Supraleitung (Widerstand); Üben | ca. 170 × 130 / ca. 110 × 90 | blaues Rohr auf Stützen |
+
+### Prompts
+
+1. > A loosely coiled ribbon of silvery-grey magnesium metal, matte surface
+2. > Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible
+3. > A small glass dish with a neat heap of bright yellow pigment powder
+4. > A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable
+5. > A generic white digital clinical thermometer with a blank display and a metal tip
+6. > A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist
+7. > A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing
+8. > A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table
+9. > A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering
+10. > A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation
+11. > A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/baendermodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| T | `baendermodell` | a shiny silicon wafer lying next to a coil of copper wire and a clear cut diamond, behind them two broad horizontal glowing bands of light separated by a dark gap with a few small glowing dots jumping across | offen |
+
 ## Runde 158 · Physik: Bilder für `tunneleffekt` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r158-<lauf>`.

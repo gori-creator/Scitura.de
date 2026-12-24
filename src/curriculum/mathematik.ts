@@ -48,6 +48,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'zahlensysteme',
+            status: 'ready',
+            slug: L('zahlensysteme-zahlschriften', 'number-systems-numerals'),
+            title: L('Zahlensysteme und alte Zahlschriften', 'Number systems and ancient numerals'),
+            summary: L(
+              'Bündle Dinge zu Päckchen und Kisten, schreibe Zahlen zu jeder Basis von 2 bis 16 und vergleiche sie mit römischen, ägyptischen und babylonischen Zahlen. Mit Umrechnen Schritt für Schritt und Übungsaufgaben.',
+              'Group objects into packets and crates, write numbers in any base from 2 to 16 and compare them with Roman, Egyptian and Babylonian numerals. With step-by-step conversion and practice tasks.',
+            ),
+            grades: [5, 8],
+            kmk: ['M-L1', 'M-K5', 'M-K6'],
+            keywords: L(
+              ['Zahlensystem', 'Stellenwertsystem', 'Basis', 'Bündeln', 'Zweiersystem', 'Umrechnen', 'Divisionsverfahren', 'römische Zahlen', 'ägyptische Zahlen', 'babylonische Zahlen', 'Keilschrift', 'Sechzigersystem', 'Maya', 'Zahlschrift', 'Null'],
+              ['number system', 'place value system', 'base', 'grouping', 'base two', 'converting', 'repeated division', 'Roman numerals', 'Egyptian numerals', 'Babylonian numerals', 'cuneiform', 'sexagesimal', 'Maya', 'numerals', 'zero'],
+            ),
+          },
+          {
             id: 'zahlengerade',
             status: 'ready',
             slug: L('ganze-zahlen-zahlengerade', 'integers-number-line'),
@@ -1796,6 +1812,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Differenzialgleichung', 'Differentialgleichung', 'DGL', 'Richtungsfeld', 'Steigungsfeld', 'Anfangswertproblem', 'Lösungskurve', 'Euler-Verfahren', 'Heun-Verfahren', 'Runge-Kutta', 'Schrittweite', 'exponentielles Wachstum', 'beschränktes Wachstum', 'logistisches Wachstum', 'Abkühlung', 'Schwingung', 'Dämpfung', 'Phasenebene', 'Isokline', 'Trennung der Variablen'],
               ['differential equation', 'ODE', 'direction field', 'slope field', 'initial value problem', 'solution curve', 'Euler method', 'Heun method', 'Runge–Kutta', 'step size', 'exponential growth', 'bounded growth', 'logistic growth', 'cooling', 'oscillation', 'damping', 'phase plane', 'isocline', 'separation of variables'],
+            ),
+          },
+          {
+            id: 'dynamische-systeme',
+            status: 'ready',
+            slug: L('dynamische-systeme-chaos-fraktale', 'dynamical-systems-chaos-fractals'),
+            title: L('Dynamische Systeme, Chaos und Fraktale', 'Dynamical systems, chaos and fractals'),
+            summary: L(
+              'Hasen und Füchse schwingen im Wechsel. Eine einfache Wachstumsformel wird ab einem bestimmten Faktor unvorhersagbar, und Fraktale wiederholen sich im Kleinen.',
+              'Hares and foxes oscillate in turn. A simple growth formula becomes unpredictable beyond a certain factor, and fractals repeat themselves on a small scale.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-K3', 'M-K5'],
+            keywords: L(
+              ['dynamisches System', 'Räuber-Beute-Modell', 'Lotka-Volterra', 'Phasendiagramm', 'Richtungsfeld', 'Gleichgewicht', 'logistische Folge', 'logistische Gleichung', 'Spinnwebdiagramm', 'Feigenbaum-Diagramm', 'Periodenverdopplung', 'Chaos', 'Empfindlichkeit', 'Fraktal', 'Koch-Schneeflocke', 'Sierpinski-Dreieck', 'Cantor-Menge', 'Selbstähnlichkeit', 'fraktale Dimension', 'Küstenlänge', 'Mandelbrot-Menge'],
+              ['dynamical system', 'predator-prey model', 'Lotka-Volterra', 'phase diagram', 'direction field', 'equilibrium', 'logistic map', 'logistic equation', 'cobweb diagram', 'Feigenbaum diagram', 'period doubling', 'chaos', 'sensitivity', 'fractal', 'Koch snowflake', 'Sierpinski triangle', 'Cantor set', 'self-similarity', 'fractal dimension', 'coastline length', 'Mandelbrot set'],
             ),
           },
         ]),

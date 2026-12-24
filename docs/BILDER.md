@@ -40,6 +40,48 @@ Steckbrief: `docs/steckbriefe/platonische-koerper.md`. 19 Fotos sind aus anderen
 | `methan` | `src/assets/sims/platonische-koerper/methanmodell.webp` | 512 × 384 | Natur: Methan | gezeichnet (Kugelmodell); Prompt in Runde 162 |
 | `verpackung` | `src/assets/sims/platonische-koerper/tetraederverpackung.webp` | 512 × 384 | Tetraeder | gezeichnet (Tetraeder); Prompt in Runde 162 |
 
+## Bändermodell (`baendermodell`, Runde 157, 24.12.2026)
+
+Steckbrief: `docs/steckbriefe/baendermodell.md`. Ablage `src/assets/sims/baendermodell/`. 25 Fotos sind aus anderen Simulationen übernommen, 11 noch nicht geliefert (Runde 157); Titelbild bis dahin `thumb.svg`. Bänder, Kurven, Atome und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/physik/baendermodell/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `kupfer` | `src/assets/sims/baendermodell/kupfer.webp` (aus `halbleiter-solarzelle/kupfer.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Besetzung, Widerstand, Üben | gezeichnet (Drahtrolle); Prompt dort |
+| `magnesium` | `src/assets/sims/baendermodell/magnesiumband.webp` | 512 × 384 | `baendermodell`: Leiter/Halbleiter/Isolator (Magnesium); Üben | gezeichnet (aufgerolltes Band); noch nicht geliefert (Runde 157); Prompt: A loosely coiled ribbon of silvery-grey magnesium metal, matte surface |
+| `germanium` | `src/assets/sims/baendermodell/germanium.webp` (aus `halbleiter-solarzelle/germanium.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Brocken); Prompt dort |
+| `galliumarsenid` | `src/assets/sims/baendermodell/galliumarsenid.webp` (aus `halbleiter-solarzelle/galliumarsenid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht | gezeichnet (gespaltene Scheibe); Prompt dort |
+| `siliciumcarbid` | `src/assets/sims/baendermodell/siliciumcarbid.webp` (aus `halbleiter-solarzelle/siliciumcarbid.webp`) | wie dort | `baendermodell`: Stoffe, Besetzung, Licht, Üben | gezeichnet (Kristallbrocken); Prompt dort |
+| `diamant` | `src/assets/sims/baendermodell/diamant.webp` (aus `halbleiter-solarzelle/diamant.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Licht, Üben | gezeichnet (geschliffener Stein); Prompt dort |
+| `quarz` | `src/assets/sims/baendermodell/quarzglas.webp` (aus `halbleiter-solarzelle/quarzglas.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Licht, Üben | gezeichnet (Glasrohr); Prompt dort |
+| `wafer` | `src/assets/sims/baendermodell/siliciumscheibe.webp` (aus `halbleiter-solarzelle/siliciumscheibe.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben, alle Ansichten mit Silizium | gezeichnet (Scheibe mit Raster); Prompt dort |
+| `solarzelle` | `src/assets/sims/baendermodell/solarzelle.webp` (aus `halbleiter-solarzelle/solarzelle.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben | gezeichnet (Zelle mit Linien); Prompt dort |
+| `solarpanel` | `src/assets/sims/baendermodell/solarpanel.webp` (aus `energieversorgung/solarpanel.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Modul auf Stützen); Prompt dort |
+| `chip` | `src/assets/sims/baendermodell/chip.webp` (aus `potentialtopf/chip.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Gehäuse mit Beinen); Prompt dort |
+| `led` | `src/assets/sims/baendermodell/led.webp` (aus `diode-transistor/led.webp`) | wie dort | `baendermodell`: Stoffe, Licht, Üben | gezeichnet (Diode mit Beinen); Prompt dort |
+| `ledlampe` | `src/assets/sims/baendermodell/led-lampe.webp` (aus `potentialtopf/led.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Lampe mit Sockel); Prompt dort |
+| `ledfarben` | `src/assets/sims/baendermodell/leuchtdioden-farben.webp` | 512 × 384 | `baendermodell`: Licht (Leuchtdiode); Üben | gezeichnet (drei LEDs in Rot, Grün, Blau); noch nicht geliefert (Runde 157); Prompt: Three single through-hole light-emitting diodes standing side by side, one glowing red, one glowing green and one glowing blue, wire legs visible |
+| `monitor` | `src/assets/sims/baendermodell/monitor.webp` (aus `potentialtopf/monitor.webp`) | wie dort | `baendermodell`: Licht | gezeichnet (Bildschirm); Prompt dort |
+| `fernbedienung` | `src/assets/sims/baendermodell/fernbedienung.webp` (aus `batterien-akkus/fernbedienung.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Gerät mit Tasten); Prompt dort |
+| `prisma` | `src/assets/sims/baendermodell/prisma.webp` (aus `potentialtopf/prisma.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Prisma mit Farben); Prompt dort |
+| `sonnencreme` | `src/assets/sims/baendermodell/sonnencreme.webp` (aus `potentialtopf/sonnencreme.webp`) | wie dort | `baendermodell`: Licht, Üben | gezeichnet (Tube); Prompt dort |
+| `cdspigment` | `src/assets/sims/baendermodell/cadmiumgelb.webp` | 512 × 384 | `baendermodell`: Licht (Cadmiumsulfid) | gezeichnet (gelbes Pulver in Schale); noch nicht geliefert (Runde 157); Prompt: A small glass dish with a neat heap of bright yellow pigment powder |
+| `spule` | `src/assets/sims/baendermodell/kupferspule.webp` (aus `magnetfeld-spule/kupferspule.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Stoffe, Üben | gezeichnet (Wicklung); Prompt dort |
+| `mast` | `src/assets/sims/baendermodell/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`) | wie dort | `baendermodell`: Vom Atom zum Kristall, Widerstand, Üben | gezeichnet (Gittermast); Prompt dort |
+| `toaster` | `src/assets/sims/baendermodell/toaster.webp` (aus `stromwirkungen/toaster.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Toaster); Prompt dort |
+| `gluehlampe` | `src/assets/sims/baendermodell/gluehlampe.webp` (aus `einfacher-stromkreis/gluehlampe.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Lampe); Prompt dort |
+| `heizplatte` | `src/assets/sims/baendermodell/heizplatte.webp` (aus `teilchenmodell/heizplatte.webp`) | wie dort | `baendermodell`: Besetzung, Üben | gezeichnet (Platte); Prompt dort |
+| `thermometer` | `src/assets/sims/baendermodell/thermometer.webp` (aus `teilchenmodell/thermometer.webp`) | wie dort | `baendermodell`: Besetzung, Üben | gezeichnet (Thermometer); Prompt dort |
+| `netzgeraet` | `src/assets/sims/baendermodell/netzgeraet.webp` (aus `ohmsches-gesetz/netzgeraet.webp`) | wie dort | `baendermodell`: Stoffe, Widerstand, Üben | gezeichnet (Gehäuse mit Buchsen); Prompt dort |
+| `messgeraet` | `src/assets/sims/baendermodell/messgeraet.webp` (aus `ohmsches-gesetz/messgeraet.webp`) | wie dort | `baendermodell`: Widerstand, Üben | gezeichnet (Handgerät); Prompt dort |
+| `pt100` | `src/assets/sims/baendermodell/pt100-fuehler.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Metallhülse mit Kabel); noch nicht geliefert (Runde 157); Prompt: A stainless steel Pt100 temperature probe: a thin metal sheath with a connector head and a short grey cable |
+| `fieberthermometer` | `src/assets/sims/baendermodell/fieberthermometer.webp` | 512 × 384 | `baendermodell`: Widerstand (Messfühler); Üben | gezeichnet (Thermometer mit leerer Anzeige); noch nicht geliefert (Runde 157); Prompt: A generic white digital clinical thermometer with a blank display and a metal tip |
+| `stabmagnet` | `src/assets/sims/baendermodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | `baendermodell`: Supraleitung, Üben | gezeichnet (Stabmagnet); Prompt dort |
+| `schwebeversuch` | `src/assets/sims/baendermodell/schwebeversuch.webp` | 512 × 384 | `baendermodell`: Supraleitung (Schweben); Üben | gezeichnet (Magnet über schwarzer Scheibe); noch nicht geliefert (Runde 157); Prompt: A small cube-shaped silver magnet floating a few millimetres above a round black ceramic superconductor disc in a white insulating dish with liquid nitrogen mist |
+| `stickstoff` | `src/assets/sims/baendermodell/stickstoffgefaess.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Gefäß mit Nebel); noch nicht geliefert (Runde 157); Prompt: A generic stainless steel liquid nitrogen dewar flask with a loose lid and a little white mist at the neck, no writing |
+| `mrt` | `src/assets/sims/baendermodell/mrt-geraet.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Ring mit Liege); noch nicht geliefert (Runde 157); Prompt: A generic white magnetic resonance imaging scanner with its round tunnel and an empty patient table |
+| `maglev` | `src/assets/sims/baendermodell/magnetschwebebahn.webp` | 512 × 384 | `baendermodell`: Supraleitung; Üben | gezeichnet (Zug über Fahrbahn); noch nicht geliefert (Runde 157); Prompt: A generic white magnetically levitated train on its guideway, seen from the side at a slight angle, no lettering |
+| `supraleiterkabel` | `src/assets/sims/baendermodell/supraleiterkabel.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (Querschnitt mit Bändern); noch nicht geliefert (Runde 157); Prompt: A cut end of a superconducting power cable showing concentric layers: thin metallic tapes around a hollow cooling channel and white insulation |
+| `beschleuniger` | `src/assets/sims/baendermodell/beschleunigermagnet.webp` | 512 × 384 | `baendermodell`: Supraleitung (Widerstand); Üben | gezeichnet (blaues Rohr auf Stützen); noch nicht geliefert (Runde 157); Prompt: A long blue dipole magnet segment of a generic particle accelerator on two supports, no signs or lettering |
 ## Solarzelle (`solarzelle`)
 
 Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 156“. Ersatzgrafiken: `src/simulations/physik/solarzelle/tiles.ts`.
@@ -6404,7 +6446,7 @@ Steckbrief: `docs/informatik/steckbriefe/zellulaere-automaten.md`. Ablage `src/a
 | `webstoff` | `src/assets/sims/zellulaere-automaten/webstoff.webp` | 384 × 384 | Üben | gezeichnetes Webmuster |
 ## Methode der kleinen Schritte (`kleine-schritte`)
 
-Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/kleine-schritte.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 139 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 139 Nr. 13, bis dahin `thumb.svg`. Diagramme, Tabellen und Pfeile sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -6818,7 +6860,7 @@ Steckbrief `docs/informatik/steckbriefe/synchronisation.md`. Jedes Bild hat eine
 
 ## Physik: Strahlenschutz (`strahlenschutz`)
 
-Steckbrief: `docs/steckbriefe/strahlenschutz.md`. 22 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 140 in `docs/BILDER-WUNSCHLISTE.md`. Teilchen, Kurven, Tabellen und Zahlen sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/strahlenschutz.md`. 21 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 140 in `docs/BILDER-WUNSCHLISTE.md`. Teilchen, Kurven, Tabellen und Zahlen sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 |---|---|---|---|---|
@@ -6858,7 +6900,7 @@ Steckbrief: `docs/steckbriefe/strahlenschutz.md`. 22 Fotos sind aus anderen Simu
 | `handschuhe` | `src/assets/sims/strahlenschutz/schutzhandschuhe.webp` | 512 × 384 | Regeln, Abschirmung Alpha, Üben | gezeichneter Handschuh; Prompt: A pair of blue disposable laboratory protective gloves lying flat (Runde 140) |
 ### Potentialtopf (potentialtopf)
 
-Steckbrief: `docs/steckbriefe/potentialtopf.md`. Ablage `src/assets/sims/potentialtopf/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 138 Nr. 1–11); Titelbild Runde 138 Nr. 12, bis dahin `thumb.svg`. Wellen, Kurven, Stufen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 138.
+Steckbrief: `docs/steckbriefe/potentialtopf.md`. Ablage `src/assets/sims/potentialtopf/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 11 noch nicht geliefert (Runde 138 Nr. 1–11); Titelbild Runde 138 Nr. 12, bis dahin `thumb.svg`. Wellen, Kurven, Stufen und Zahlen sind immer gezeichnet. Prompts: `docs/BILDER-WUNSCHLISTE.md`, Runde 138.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -6897,7 +6939,7 @@ Steckbrief: `docs/steckbriefe/potentialtopf.md`. Ablage `src/assets/sims/potenti
 | `tunnel` | `src/assets/sims/potentialtopf/rastertunnelmikroskop.webp` | 512 × 384 | Wo ist das Teilchen?, Endlich tiefer Topf, Üben | Messspitze über Atomreihe |
 ## Treibhauseffekt und Strahlungshaushalt (treibhauseffekt)
 
-Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treibhauseffekt/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 135 Nr. 1–12); Titelbild Runde 135 Nr. 13, bis dahin `thumb.svg`. Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/treibhauseffekt.md`. Ablage `src/assets/sims/treibhauseffekt/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 135 Nr. 1–12); Titelbild Runde 135 Nr. 13, bis dahin `thumb.svg`. Strahlungspfeile, Spektren, Moleküle, Diagramme und Zahlen sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -6977,7 +7019,7 @@ Steckbrief: `docs/steckbriefe/doppelpendel.md`. Ablage `src/assets/sims/doppelpe
 | `leuchte` | `src/assets/sims/doppelpendel/gelenkleuchte.webp` | 512 × 512 | Doppelpendel, Üben | Tischleuchte mit Gelenken |
 ## Drehimpuls und Trägheitsmoment (`drehimpuls`)
 
-Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 141 Nr. 1–13); Titelbild Runde 141 Nr. 14, bis dahin `thumb.svg`. Achsen, Pfeile, Kurven, Balken und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
+Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 13 noch nicht geliefert (Runde 141 Nr. 1–13); Titelbild Runde 141 Nr. 14, bis dahin `thumb.svg`. Achsen, Pfeile, Kurven, Balken und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -7019,7 +7061,7 @@ Steckbrief: `docs/steckbriefe/drehimpuls.md`. Ablage `src/assets/sims/drehimpuls
 
 ## Physik: Minkowski-Diagramm (`minkowski`)
 
-Steckbrief: `docs/steckbriefe/minkowski.md`. 22 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 145 in `docs/BILDER-WUNSCHLISTE.md`. Diagramme, Linien und Zahlen sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/minkowski.md`. 21 Fotos sind aus anderen Simulationen übernommen, 12 Fotos und das Titelbild sind Runde 145 in `docs/BILDER-WUNSCHLISTE.md`. Diagramme, Linien und Zahlen sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
 |---|---|---|---|---|
@@ -7174,7 +7216,7 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 
 ## Parameterkurven (`parameterkurven`)
 
-Steckbrief: `docs/steckbriefe/parameterkurven.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 155 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 155 Nr. 13, bis dahin `thumb.svg`. Kurven, Koordinatensysteme und Diagramme sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/parameterkurven.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 155 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 155 Nr. 13, bis dahin `thumb.svg`. Kurven, Koordinatensysteme und Diagramme sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -7271,7 +7313,7 @@ Bestellt in Runde 152 (`docs/BILDER-WUNSCHLISTE.md`); bis zur Lieferung zeichnet
 - `src/assets/sims/verteilungen/rauchmelder.webp` (512 × 384, transparent): „A white round ceiling smoke detector seen at an angle from below, one small red indicator, no printing, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“
 ## Strömung: Bernoulli, Auftrieb und Luftwiderstand (`stroemung`)
 
-Steckbrief: `docs/steckbriefe/stroemung.md`. Ablage `src/assets/sims/stroemung/`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue noch nicht geliefert (Runde 151 Nr. 1–12); Titelbild Runde 151 Nr. 13, bis dahin `thumb.svg`. Rohre, Pfeile, Kurven, Teilchen und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
+Steckbrief: `docs/steckbriefe/stroemung.md`. Ablage `src/assets/sims/stroemung/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue noch nicht geliefert (Runde 151 Nr. 1–12); Titelbild Runde 151 Nr. 13, bis dahin `thumb.svg`. Rohre, Pfeile, Kurven, Teilchen und Zahlen sind immer gezeichnet; jede Fotostelle hat eine gezeichnete Ersatzgrafik.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -7348,7 +7390,7 @@ Steckbrief: `docs/steckbriefe/kreisgleichung.md`. 19 Fotos sind aus anderen Simu
 | `zirkel` | `src/assets/sims/kreisgleichung/zirkel.webp` | 512 × 384 | Kreisgleichung, Üben | gezeichnete Ersatzgrafik: Zirkel mit Bogen; Prompt Runde 150 Nr. 12 |
 ## Physik: Standardmodell (`standardmodell`)
 
-Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
 |---|---|---|---|---|
@@ -7390,7 +7432,7 @@ Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standa
 | `therapie` | `src/assets/sims/standardmodell/protonentherapie.webp` | 512 × 384 | Üben | große Ringanlage mit Liege |
 ## Uneigentliche Integrale (`uneigentliche-integrale`)
 
-Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 147 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 147 Nr. 13, bis dahin `thumb.svg`. Graphen, Flächen, Tabellen und das Horn sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 147 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 147 Nr. 13, bis dahin `thumb.svg`. Graphen, Flächen, Tabellen und das Horn sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -7431,7 +7473,7 @@ Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus and
 
 ## Folgen und Reihen (`folgen-reihen`)
 
-Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 153 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 153 Nr. 13, bis dahin `thumb.svg`. Figuren, Diagramme, Tabellen, Zahlengeraden und die Schneeflocke sind immer gezeichnet.
+Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 153 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 153 Nr. 13, bis dahin `thumb.svg`. Figuren, Diagramme, Tabellen, Zahlengeraden und die Schneeflocke sind immer gezeichnet.
 
 | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- |
@@ -7472,6 +7514,79 @@ Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simul
 | `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
 | `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |
 
+## Dynamische Systeme und Fraktale (`dynamische-systeme`)
+
+Steckbrief: `docs/steckbriefe/dynamische-systeme.md`. 21 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 160 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 160 Nr. 13, bis dahin `thumb.svg`. Diagramme, Fraktale, Küstenlinien und die Mandelbrot-Menge sind immer gerechnet und gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `petrischale` | `src/assets/sims/dynamische-systeme/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Bakterien wachsen, bis es eng wird | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `teich` | `src/assets/sims/dynamische-systeme/teich.webp` (aus `exponentielles-wachstum/teich.webp`) | 1024 × 1024 | Ein abgeschlossener Lebensraum | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `fisch` | `src/assets/sims/dynamische-systeme/fisch.webp` (aus `systemdynamik/fisch.webp`) | 384 × 192 | Forelle: Beute und Räuber | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wald` | `src/assets/sims/dynamische-systeme/wald.webp` (aus `treibhauseffekt/wald.webp`) | 480 × 320 | Lebensraum mit vielen Arten | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wiese` | `src/assets/sims/dynamische-systeme/wiese.webp` (aus `suchmaschine/wiese.webp`) | 900 × 900 | Futter für die Beute ist begrenzt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `schneeflocke` | `src/assets/sims/dynamische-systeme/schneeflocke.webp` (aus `folgen-reihen/schneeflocke.webp`) | 512 × 512 | Muster in jeder Größe | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `muschel` | `src/assets/sims/dynamische-systeme/muschelschale.webp` (aus `zellulaere-automaten/muschelschale.webp`) | 384 × 384 | Streifen beim Wachsen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `blatt` | `src/assets/sims/dynamische-systeme/blatt.webp` (aus `farben/blatt.webp`) | 384 × 384 | Adern verzweigen sich | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `strand` | `src/assets/sims/dynamische-systeme/sandstrand.webp` (aus `druck/kueste.webp`) | 1600 × 900 | Ein glatter Strand aus der Ferne | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `berg` | `src/assets/sims/dynamische-systeme/berg.webp` (aus `potenzgesetze/berg.webp`) | 1280 × 852 | Zacken in vielen Größen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `galaxie` | `src/assets/sims/dynamische-systeme/galaxie-spirale.webp` (aus `hubble/galaxie-spirale.webp`) | 512 × 512 | Spiralarme einer Galaxie | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `lupe` | `src/assets/sims/dynamische-systeme/lupe.webp` (aus `suchmaschine/lupe.webp`) | 384 × 384 | Genauer hinsehen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/dynamische-systeme/laptop.webp` (aus `doppelpendel/laptop.webp`) | 512 × 384 | Tausende Schritte am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wuerfel` | `src/assets/sims/dynamische-systeme/wuerfel.webp` (aus `doppelpendel/wuerfel.webp`) | 435 × 483 | Würfeln ist Zufall | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `muenze` | `src/assets/sims/dynamische-systeme/muenze-kopf.webp` (aus `doppelpendel/muenze-kopf.webp`) | 480 × 480 | Münzwurf ist Zufall | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `regenwolke` | `src/assets/sims/dynamische-systeme/regenwolke.webp` (aus `doppelpendel/regenwolke.webp`) | 256 × 256 | Wetter ist empfindlich | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `himmel` | `src/assets/sims/dynamische-systeme/wolkenhimmel.webp` (aus `doppelpendel/wolkenhimmel.webp`) | 480 × 320 | Morgen noch so wie heute? | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `thermometer` | `src/assets/sims/dynamische-systeme/thermometer.webp` (aus `doppelpendel/thermometer.webp`) | 200 × 1410 | Kleine Messfehler | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `abakus` | `src/assets/sims/dynamische-systeme/abakus.webp` (aus `doppelpendel/abakus.webp`) | 512 × 384 | Schritt für Schritt rechnen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `notizblock` | `src/assets/sims/dynamische-systeme/notizblock.webp` (aus `folgen-reihen/notizblock.webp`) | 512 × 384 | Werte aufschreiben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/dynamische-systeme/sonnenblume.webp` (aus `folgen-reihen/sonnenblume.webp`) | 384 × 768 | Regel im Kleinen wiederholt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `schneeschuhhase` | `src/assets/sims/dynamische-systeme/schneeschuhhase.webp` | 512 × 384 | Schneeschuhhase (Beute) | Hase mit langen Ohren; Prompt Runde 160 Nr. 1 |
+| `luchs` | `src/assets/sims/dynamische-systeme/luchs.webp` | 512 × 384 | Luchs (Räuber) | Raubkatze mit Ohrpinseln; Prompt Runde 160 Nr. 2 |
+| `fuchs` | `src/assets/sims/dynamische-systeme/fuchs.webp` | 512 × 384 | Fuchs (Räuber) | Tier mit buschigem Schwanz; Prompt Runde 160 Nr. 3 |
+| `farn` | `src/assets/sims/dynamische-systeme/farn.webp` | 512 × 384 | Fiedern wie kleine Wedel | Wedel mit kleinen Fiedern; Prompt Runde 160 Nr. 4 |
+| `felsenkueste` | `src/assets/sims/dynamische-systeme/felsenkueste.webp` | 512 × 384 | Buchten in Buchten | gezackte Uferlinie; Prompt Runde 160 Nr. 5 |
+| `flussdelta` | `src/assets/sims/dynamische-systeme/flussdelta.webp` | 512 × 384 | Verzweigte Flussarme | verzweigter Fluss; Prompt Runde 160 Nr. 6 |
+| `blitz` | `src/assets/sims/dynamische-systeme/blitz.webp` | 512 × 384 | Verzweigter Blitz | verzweigte Linie; Prompt Runde 160 Nr. 7 |
+| `winterbaum` | `src/assets/sims/dynamische-systeme/winterbaum.webp` | 512 × 384 | Äste teilen sich immer wieder | Baum aus gegabelten Ästen; Prompt Runde 160 Nr. 8 |
+| `koralle` | `src/assets/sims/dynamische-systeme/koralle.webp` | 512 × 384 | Verzweigte Koralle | zwei verzweigte Stöcke; Prompt Runde 160 Nr. 9 |
+| `marienkaefer` | `src/assets/sims/dynamische-systeme/marienkaefer.webp` | 512 × 384 | Räuber und Beute im Kleinen | Käfer und Blattläuse; Prompt Runde 160 Nr. 10 |
+| `hecht` | `src/assets/sims/dynamische-systeme/hecht.webp` | 512 × 384 | Raubfisch Hecht | schlanker Fisch; Prompt Runde 160 Nr. 11 |
+| `feldstation` | `src/assets/sims/dynamische-systeme/feldstation.webp` | 512 × 384 | Messen für die Wettervorhersage | Kasten mit Lamellen und Windmesser; Prompt Runde 160 Nr. 12 |
+## Zahlensysteme und alte Zahlschriften (`zahlensysteme`)
+
+Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 159 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 159 Nr. 13, bis dahin `thumb.svg`. Alle Zahlzeichen, Ziffern, Bündel und das Zifferblatt sind immer gezeichnet; die Fotos stehen als Kacheln daneben.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `abakus` | `src/assets/sims/zahlensysteme/abakus.webp` (aus `binaerzahlen/abakus.webp`) | 512 × 384 | Vergleichen | gezeichnete Ersatzgrafik: Rahmen mit Perlen; Prompt wie dort |
+| `eierkarton` | `src/assets/sims/zahlensysteme/eierkarton.webp` (aus `synchronisation/eierkarton.webp`) | 512 × 384 | Bündeln zu je 10 | gezeichnete Ersatzgrafik: Karton mit zehn Mulden; Prompt wie dort |
+| `muenzen` | `src/assets/sims/zahlensysteme/muenzen.webp` (aus `handlungsreisender/muenzen.webp`) | 384 × 384 | Bündeln zu je 5 | gezeichnete Ersatzgrafik: Münzstapel; Prompt wie dort |
+| `paeckchen` | `src/assets/sims/zahlensysteme/paeckchen.webp` (aus `waagemodell/paeckchen.webp`) | 291 × 293 | Bündeln zu je 8, Üben | gezeichnete Ersatzgrafik: verschnürtes Päckchen; Prompt wie dort |
+| `holzkiste` | `src/assets/sims/zahlensysteme/holzkiste.webp` (aus `synchronisation/holzkiste.webp`) | 512 × 512 | Bündeln, Üben | gezeichnete Ersatzgrafik: Kiste mit Strebe; Prompt wie dort |
+| `schubladen` | `src/assets/sims/zahlensysteme/schubladen.webp` (aus `html-css/schubladen.webp`) | 512 × 384 | Stellenwerte: Fächer der Reihe nach | gezeichnete Ersatzgrafik: Kommode; Prompt wie dort |
+| `wachstafel` | `src/assets/sims/zahlensysteme/wachstafel.webp` (aus `transposition/wachstafel.webp`) | 512 × 384 | Römische Zahlen, Üben | gezeichnete Ersatzgrafik: Doppeltafel mit Griffel; Prompt wie dort |
+| `zaehlwerk` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` (aus `binaer-rechnen/zaehlwerk.webp`) | 384 × 384 | Stellenwerte: Weiterzählen | gezeichnete Ersatzgrafik: Zählwerk; Prompt wie dort |
+| `knochenfund` | `src/assets/sims/zahlensysteme/knochenfund.webp` (aus `atombau/knochenfund.webp`) | 800 × 600 | Babylon: Funde | gezeichnete Ersatzgrafik: Knochen im Boden; Prompt wie dort |
+| `kirchturm` | `src/assets/sims/zahlensysteme/kirchturm.webp` (aus `sin-cos-tan-dreieck/kirchturm.webp`) | 320 × 960 | Römische Uhr | gezeichnete Ersatzgrafik: Turm mit Uhr; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/zahlensysteme/sanduhr.webp` (aus `handlungsreisender/sanduhr.webp`) | 512 × 768 | Unsere Zeit, Üben | gezeichnete Ersatzgrafik: Sanduhr; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/zahlensysteme/stoppuhr.webp` (aus `datenmengen/stoppuhr.webp`) | 384 × 384 | Unsere Zeit | gezeichnete Ersatzgrafik: Stoppuhr; Prompt wie dort |
+| `notizblock` | `src/assets/sims/zahlensysteme/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Block mit Stift; Prompt wie dort |
+| `muschelschale` | `src/assets/sims/zahlensysteme/muschelschale.webp` (aus `zellulaere-automaten/muschelschale.webp`) | 384 × 384 | Maya: Zeichen für die leere Stelle | gezeichnete Ersatzgrafik: Muschel; Prompt wie dort |
+| `perlen` | `src/assets/sims/zahlensysteme/perlen.webp` (aus `zeichencodierung/perlen.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Perlenschnur; Prompt wie dort |
+| `bausteine` | `src/assets/sims/zahlensysteme/bausteine.webp` (aus `html-css/bausteine.webp`) | 512 × 384 | Bündeln zu je 2, Üben | gezeichnete Ersatzgrafik: Klötze; Prompt wie dort |
+| `tontafel` | `src/assets/sims/zahlensysteme/tontafel.webp` | 512 × 384 | Babylon, Üben | gezeichnete Ersatzgrafik: weiche Tafel mit Griffel; Prompt Runde 159 Nr. 1 |
+| `papyrus` | `src/assets/sims/zahlensysteme/papyrus.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: Blatt mit Fasern und Schreibrohr; Prompt Runde 159 Nr. 2 |
+| `pyramiden` | `src/assets/sims/zahlensysteme/pyramiden.webp` | 512 × 384 | Ägypten, Üben | gezeichnete Ersatzgrafik: zwei Pyramiden mit Sonne; Prompt Runde 159 Nr. 3 |
+| `triumphbogen` | `src/assets/sims/zahlensysteme/triumphbogen.webp` | 512 × 384 | Jahreszahl am Haus, Üben | gezeichnete Ersatzgrafik: Bogen mit leerem Feld; Prompt Runde 159 Nr. 4 |
+| `meilenstein` | `src/assets/sims/zahlensysteme/meilenstein.webp` | 512 × 384 | Römische Zahlen aufbauen und lesen | gezeichnete Ersatzgrafik: runder Stein mit Linien; Prompt Runde 159 Nr. 5 |
+| `sonnenuhr` | `src/assets/sims/zahlensysteme/sonnenuhr.webp` | 512 × 384 | Römische Uhr, Üben | gezeichnete Ersatzgrafik: Scheibe mit Schattenwerfer; Prompt Runde 159 Nr. 6 |
+| `kerbholz` | `src/assets/sims/zahlensysteme/kerbholz.webp` | 512 × 384 | Bündeln zu je 5, Vergleichen | gezeichnete Ersatzgrafik: Stab mit Kerben; Prompt Runde 159 Nr. 7 |
+| `rechenbrett` | `src/assets/sims/zahlensysteme/rechenbrett.webp` | 512 × 384 | Umrechnen, Üben | gezeichnete Ersatzgrafik: Brett mit Linien und Steinen; Prompt Runde 159 Nr. 8 |
+| `eierpalette` | `src/assets/sims/zahlensysteme/eierpalette.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Paletten mit Mulden; Prompt Runde 159 Nr. 9 |
+| `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
+| `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
+| `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
 ## Tunneleffekt (`tunneleffekt`)
 
 Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
