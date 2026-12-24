@@ -113,5 +113,5 @@ Meist Wahlthemen, die nur in 1–7 Ländern vorkommen.
 - `baendermodell` (Physik): Entstehung der Bänder, Besetzung, Leitfähigkeit und Temperatur, Supraleitung. Dotierung nur kurz, sonst verlinken.
 - `zahlensysteme` (Mathematik, 5–8): Bündeln, beliebige Basis, römische, ägyptische und babylonische Zahlen. Bits, Hexadezimal und Zweierkomplement bleiben in `binaerzahlen` und `binaer-rechnen` (Informatik).
 - `dynamische-systeme` (Mathematik): Räuber und Beute, logistische Folge, Fraktale. Pendel und Empfindlichkeit stehen in `doppelpendel`.
-- `aussagenlogik` (Mathematik): Die Informatik hat schon eine gleichnamige Simulation mit derselben ID und fast allen Inhalten. Vorschlag: keine zweite bauen, sondern die vorhandene auch der Mathematik zuordnen. Entscheidung von Louis nötig.
-- `strategiespiele` (Mathematik, 5–7): Nim mit einem Haufen, Gewinnstellungen und Computergegner stehen in `spielbaum` (Informatik). Vorschlag: hier andere Spiele (mehrere Haufen, Chomp, Spiel gegen Zufall) oder ebenfalls zuordnen. Entscheidung von Louis nötig.
+- `aussagenlogik` (Mathematik): wird nicht noch einmal gebaut. Die gleichnamige Informatik-Simulation gilt auch für die Mathematik (Louis, 24.12.2026).
+- `strategiespiele` (Mathematik, 5–7): wird nicht gebaut. `spielbaum` (Informatik) gilt auch für die Mathematik (Louis, 24.12.2026). Zuordnung beim Freischalten der Informatik: `docs/INFORMATIK-PLAN.md`.
