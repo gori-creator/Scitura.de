@@ -53,7 +53,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `laser` | Laser | Physik | 11–13 | offen |  |
 | `solarzelle` | Solarzelle | Physik | 8–11 | offen |  |
 | `baendermodell` | Bändermodell | Physik | 11–13 | offen |  |
-| `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | offen |  |
+| `kreisgleichung` | Kreisgleichung und Tangenten | Mathe | 10–13 | läuft (Sitzung A) | `ausbau/kreisgleichung` |
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | offen |  |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | offen |  |
