@@ -1218,6 +1218,22 @@ export const physik: Subject = {
                 ['potential well', 'particle in a box', 'infinite square well', 'finite square well', 'energy levels', 'quantum number', 'wave function', 'squared magnitude', 'probability of presence', 'standing wave', 'de Broglie wavelength', 'zero-point energy', 'dye molecule', 'quantum dot', 'Kuhn model'],
               ),
             },
+            {
+              id: 'tunneleffekt',
+              status: 'ready',
+              slug: L('tunneleffekt-rastertunnelmikroskop', 'tunnelling-scanning-tunnelling-microscope'),
+              title: L('Tunneleffekt und Rastertunnelmikroskop', 'Tunnelling and the scanning tunnelling microscope'),
+              summary: L(
+                'Ein Elektron kommt durch eine Wand, die es nach klassischer Physik nie überwinden könnte. Mit Wellenfunktion, Rastertunnelmikroskop, Alphazerfall, Flash-Speicher und Aufgaben.',
+                'An electron gets through a wall that classical physics says it could never cross. With wave function, scanning tunnelling microscope, alpha decay, flash memory and tasks.',
+              ),
+              grades: [12, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren', 'P-BK-Zufall'],
+              keywords: L(
+                ['Tunneleffekt', 'Tunneln', 'Potentialbarriere', 'Energiebarriere', 'Wellenfunktion', 'Schrödinger-Gleichung', 'Transmission', 'Durchlasswahrscheinlichkeit', 'Abklingkonstante', 'exponentiell', 'Rastertunnelmikroskop', 'Tunnelstrom', 'Austrittsarbeit', 'Alpha-Zerfall', 'Gamow', 'Geiger-Nuttall', 'Flash-Speicher', 'Tunneldiode', 'Kernfusion', 'Reflexion', 'Resonanz', 'Quantenphysik'],
+                ['tunnelling', 'tunneling', 'potential barrier', 'energy barrier', 'wave function', 'Schrödinger equation', 'transmission', 'transmission probability', 'decay constant', 'exponential', 'scanning tunnelling microscope', 'tunnelling current', 'work function', 'alpha decay', 'Gamow', 'Geiger–Nuttall', 'flash memory', 'tunnel diode', 'nuclear fusion', 'reflection', 'resonance', 'quantum physics'],
+              ),
+            },
           ],
         },
       ],
