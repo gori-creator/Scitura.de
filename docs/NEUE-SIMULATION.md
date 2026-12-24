@@ -95,6 +95,7 @@ export default defineSimulation({
 | `FixedStepper`, `rk4` | Physik: feste Zeitschritte und genaue Integration |
 | `actions` + `action(id)` | Knöpfe unter der Bühne (z. B. „Würfeln“); `ctx.setAction(id, { enabled, label })` ändert sie zur Laufzeit |
 | `new TapTarget(surface, { hit, onTap })` | antippbare Bereiche ohne Koordinatensystem (Türen, Karten …) |
+| `new TaskSheet(ctx, surface, onPick)` | Übungsansicht als große Aufgabenkarte: Frage, antippbare Antworten oder Antwortfeld, Lösungsweg, optional Bild (`figure`) oder eigenes Diagramm daneben; in anderen Ansichten `leave()` aufrufen |
 | `Tween`, `ease` | Übergänge, die durch Knöpfe ausgelöst werden; in `render()` abfragen und `ctx.requestRender()` aufrufen, solange `running` |
 | `images` + `ctx.images.get(key)` | optionale Bilder; liefert `null`, solange das Bild fehlt → immer eine gezeichnete Ersatzgrafik vorsehen |
 | `plot.setRangePadded(x, y, { left, bottom })` | Diagramme mit Platz für Achsenzahlen |

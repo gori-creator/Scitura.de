@@ -627,6 +627,22 @@ export const mathematik: Subject = {
               ['scale factor', 'similar', 'similarity', 'enlargement', 'reduction', 'area', 'surface area', 'volume', 'unit cube', 'square', 'cube', 'cuboid', 'cube root', 'scale', 'pizza', 'surface to volume'],
             ),
           },
+          {
+            id: 'goldener-schnitt',
+            status: 'ready',
+            slug: L('goldener-schnitt', 'golden-ratio'),
+            title: L('Der goldene Schnitt', 'The golden ratio'),
+            summary: L(
+              'Eine Strecke so teilen, dass zwei Verhältnisse gleich sind: konstruieren, im Fünfeck und bei Fibonacci-Zahlen wiederfinden und nachmessen, was wirklich golden ist.',
+              'Divide a segment so that two ratios are equal: construct it, find it in the pentagon and in Fibonacci numbers, and measure what is really golden.',
+            ),
+            grades: [9, 10],
+            kmk: ['M-L4', 'M-L3', 'M-K2', 'M-K5'],
+            keywords: L(
+              ['goldener Schnitt', 'goldene Zahl', 'Phi', 'φ', 'Teilverhältnis', 'Konstruktion', 'Zirkel und Lineal', 'goldenes Rechteck', 'Spirale', 'Fünfeck', 'Pentagramm', 'goldenes Dreieck', 'Fibonacci', 'goldener Winkel', 'Blattstellung', 'DIN A4', 'Kettenbruch', 'quadratische Gleichung', 'Ähnlichkeit'],
+              ['golden ratio', 'golden section', 'phi', 'φ', 'division', 'construction', 'compass and ruler', 'golden rectangle', 'spiral', 'pentagon', 'pentagram', 'golden triangle', 'Fibonacci', 'golden angle', 'phyllotaxis', 'A4', 'continued fraction', 'quadratic equation', 'similarity'],
+            ),
+          },
         ]),
         topic('trigonometrie-dreieck', L('Trigonometrie im Dreieck', 'Trigonometry in triangles'), [
           {
@@ -792,6 +808,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'platonische-koerper',
+            status: 'ready',
+            slug: L('platonische-koerper', 'platonic-solids'),
+            title: L('Platonische Körper und Eulerscher Polyedersatz', 'Platonic solids and Euler’s polyhedron formula'),
+            summary: L(
+              'Warum gibt es nur fünf regelmäßige Körper? Drehe sie, falte ihre Netze, zähle Ecken, Kanten und Flächen und stelle duale Körper ineinander.',
+              'Why are there only five regular solids? Turn them, fold their nets, count vertices, edges and faces and nest dual solids inside one another.',
+            ),
+            grades: [7, 10],
+            kmk: ['M-L3', 'M-K1', 'M-K4'],
+            keywords: L(
+              ['platonische Körper', 'reguläres Polyeder', 'Tetraeder', 'Würfel', 'Hexaeder', 'Oktaeder', 'Dodekaeder', 'Ikosaeder', 'Eulerscher Polyedersatz', 'Ecken', 'Kanten', 'Flächen', 'dualer Körper', 'Netz', 'Umkugel', 'Vielflächner', 'Fußball'],
+              ['Platonic solids', 'regular polyhedron', 'tetrahedron', 'cube', 'hexahedron', 'octahedron', 'dodecahedron', 'icosahedron', 'Euler’s polyhedron formula', 'vertices', 'edges', 'faces', 'dual solid', 'net', 'circumsphere', 'polyhedron', 'football'],
+            ),
+          },
+          {
             id: 'cavalieri',
             status: 'ready',
             slug: L('prinzip-von-cavalieri', 'cavalieris-principle'),
@@ -805,6 +837,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Cavalieri', 'Prinzip von Cavalieri', 'Querschnitt', 'Schnittfläche', 'Volumen', 'schiefer Zylinder', 'schiefes Prisma', 'schiefe Pyramide', 'schiefer Kegel', 'Kugelvolumen', 'Halbkugel', 'Münzstapel', 'Scheiben', 'Grenzwert'],
               ['Cavalieri', 'Cavalieri’s principle', 'cross-section', 'volume', 'oblique cylinder', 'oblique prism', 'oblique pyramid', 'oblique cone', 'volume of a sphere', 'hemisphere', 'stack of coins', 'slices', 'limit'],
+            ),
+          },
+          {
+            id: 'bauzeichnungen',
+            status: 'ready',
+            slug: L('bauzeichnungen-projektionen', 'building-drawings-projections'),
+            title: L('Baupläne: Ansichten, Schrägbild und wahre Größe', 'Building plans: views, oblique drawing and true size'),
+            summary: L(
+              'Drei Ansichten mit Ordnungslinien, Schrägbild, Wohnungsgrundriss im Maßstab, Dachflächen in wahrer Größe, Schnitt durch ein Haus mit Treppe und Körper aus Würfeln. Übungen mit zwölf Aufgabenarten.',
+              'Three views with projection lines, oblique drawing, a floor plan to scale, roof surfaces in true size, a section through a house with stairs and solids made of cubes. Practice with twelve kinds of tasks.',
+            ),
+            grades: [8, 10],
+            kmk: ['M-L3', 'M-L2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Bauzeichnung', 'Bauplan', 'Grundriss', 'Aufriss', 'Seitenriss', 'Dreitafelprojektion', 'Zweitafelbild', 'Ansichten', 'Schrägbild', 'Parallelprojektion', 'Kavalierprojektion', 'Isometrie', 'wahre Größe', 'Satteldach', 'Walmdach', 'Pultdach', 'Dachneigung', 'Maßstab', 'Treppe', 'Würfelbauten', 'Ordnungslinie'],
+              ['building drawing', 'building plan', 'plan view', 'front view', 'side view', 'three views', 'orthographic projection', 'oblique drawing', 'parallel projection', 'cavalier projection', 'isometric', 'true size', 'gable roof', 'hip roof', 'shed roof', 'roof pitch', 'scale', 'stairs', 'cube buildings', 'projection line'],
             ),
           },
         ]),
@@ -1832,6 +1880,22 @@ export const mathematik: Subject = {
           },
         ]),
         topic('weiterfuehrend', L('Weiterführend (Hochschule)', 'Further topics (university)'), [
+          {
+            id: 'funktionen-zwei-variablen',
+            status: 'ready',
+            slug: L('funktionen-zwei-veraenderliche', 'functions-of-two-variables'),
+            title: L('Funktionen mit zwei Veränderlichen', 'Functions of two variables'),
+            summary: L(
+              'Hängt ein Wert von x und y ab, ist sein Graph eine Fläche im Raum. Höhenlinien, Schnittkurven, partielle Ableitungen, Gradient, Tangentialebene und Sattelpunkte zum Drehen und Ausprobieren.',
+              'If a value depends on x and y, its graph is a surface in space. Contour lines, sections, partial derivatives, gradient, tangent plane and saddle points to rotate and explore.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-L3', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Funktion mit zwei Veränderlichen', 'Fläche im Raum', 'Höhenlinien', 'Richtungsableitung', 'Tangentialebene', 'Nebenbedingung', 'Schnittkurve', 'partielle Ableitung', 'Gradient', 'Sattelpunkt', 'Paraboloid', 'Hochpunkt', 'Tiefpunkt', 'Tangente', '3D'],
+              ['function of two variables', 'surface in space', 'contour lines', 'directional derivative', 'tangent plane', 'constraint', 'section curve', 'partial derivative', 'gradient', 'saddle point', 'paraboloid', 'maximum', 'minimum', 'tangent', '3D'],
+            ),
+          },
           {
             id: 'taylor-polynome',
             status: 'ready',

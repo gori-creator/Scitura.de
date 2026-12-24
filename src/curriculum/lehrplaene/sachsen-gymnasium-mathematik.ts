@@ -204,6 +204,7 @@ const K7: CurriculumUnit[] = [
     code: 'W3',
     title: L('Platonische Körper (Wahlbereich)', 'Platonic solids (optional)'),
     summary: L('Reguläre Polyeder und der Euler’sche Polyedersatz.', 'Regular polyhedra and Euler’s polyhedron formula.'),
+    simulations: ['platonische-koerper'],
   },
 ];
 
@@ -319,6 +320,7 @@ const K9: CurriculumUnit[] = [
     code: 'W1',
     title: L('Der goldene Schnitt (Wahlbereich)', 'The golden ratio (optional)'),
     summary: L('Definition, Konstruktion und Vorkommen in Kunst und Architektur.', 'Definition, construction and occurrence in art and architecture.'),
+    simulations: ['goldener-schnitt'],
   },
   {
     code: 'W2',
@@ -330,6 +332,7 @@ const K9: CurriculumUnit[] = [
     code: 'W3',
     title: L('Baupläne und Bauzeichnungen (Wahlbereich)', 'Building plans and technical drawings (optional)'),
     summary: L('Parallelprojektionen und wahre Größen in Bauzeichnungen.', 'Parallel projections and true sizes in technical drawings.'),
+    simulations: ['bauzeichnungen'],
   },
 ];
 
@@ -604,6 +607,7 @@ const OBERSTUFE_UNITS: CurriculumUnit[] = [
     code: 'LK-W4',
     title: L('Funktionen mit zwei Veränderlichen (Wahlbereich Leistungskurs)', 'Functions of two variables (optional, advanced course)'),
     summary: L('Graphen im Raum, Schnittfiguren und partielle Ableitungen.', 'Graphs in space, cross-sections and partial derivatives.'),
+    simulations: ['funktionen-zwei-variablen'],
   },
   {
     code: 'LK-W5',

@@ -404,7 +404,7 @@ const KS_7_9_UNITS: CurriculumUnit[] = [
         code: '4.5',
         title: L('Körper', 'solids'),
         summary: L('Prismen, Pyramiden, Zylinder, Kegel und Kugeln mit Netzen und Schrägbildern.', 'Prisms, pyramids, cylinders, cones and spheres with nets and oblique drawings.'),
-        simulations: ['koerpernetze'],
+        simulations: ['koerpernetze', 'bauzeichnungen'],
       },
     ],
   },

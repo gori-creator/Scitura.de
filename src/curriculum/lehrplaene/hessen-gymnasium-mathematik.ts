@@ -1925,7 +1925,7 @@ export const hessenGymnasiumMathematik: StateCurriculum = {
                 'Auch Pyramiden und Kegel in Netz und Schrägbild darstellen.',
                 'Representing pyramids and cones as nets and oblique drawings too.',
               ),
-              simulations: ['koerpernetze'],
+              simulations: ['koerpernetze', 'bauzeichnungen'],
             },
           ],
         },
