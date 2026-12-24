@@ -48,6 +48,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'zahlensysteme',
+            status: 'ready',
+            slug: L('zahlensysteme-zahlschriften', 'number-systems-numerals'),
+            title: L('Zahlensysteme und alte Zahlschriften', 'Number systems and ancient numerals'),
+            summary: L(
+              'Bündle Dinge zu Päckchen und Kisten, schreibe Zahlen zu jeder Basis von 2 bis 16 und vergleiche sie mit römischen, ägyptischen und babylonischen Zahlen. Mit Umrechnen Schritt für Schritt und Übungsaufgaben.',
+              'Group objects into packets and crates, write numbers in any base from 2 to 16 and compare them with Roman, Egyptian and Babylonian numerals. With step-by-step conversion and practice tasks.',
+            ),
+            grades: [5, 8],
+            kmk: ['M-L1', 'M-K5', 'M-K6'],
+            keywords: L(
+              ['Zahlensystem', 'Stellenwertsystem', 'Basis', 'Bündeln', 'Zweiersystem', 'Umrechnen', 'Divisionsverfahren', 'römische Zahlen', 'ägyptische Zahlen', 'babylonische Zahlen', 'Keilschrift', 'Sechzigersystem', 'Maya', 'Zahlschrift', 'Null'],
+              ['number system', 'place value system', 'base', 'grouping', 'base two', 'converting', 'repeated division', 'Roman numerals', 'Egyptian numerals', 'Babylonian numerals', 'cuneiform', 'sexagesimal', 'Maya', 'numerals', 'zero'],
+            ),
+          },
+          {
             id: 'zahlengerade',
             status: 'ready',
             slug: L('ganze-zahlen-zahlengerade', 'integers-number-line'),

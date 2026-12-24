@@ -559,6 +559,22 @@ export const physik: Subject = {
                 ['diode', 'semiconductor', 'pn junction', 'depletion layer', 'doping', 'holes', 'characteristic', 'threshold voltage', 'forward bias', 'reverse bias', 'Shockley equation', 'light-emitting diode', 'LED', 'rectifier', 'bridge rectifier', 'smoothing capacitor', 'transistor', 'current gain', 'twilight switch', 'photoresistor', 'electronics'],
               ),
             },
+            {
+              id: 'baendermodell',
+              status: 'ready',
+              slug: L('baendermodell-halbleiter-supraleitung', 'band-model-semiconductors-superconductivity'),
+              title: L('Bändermodell: Leiter, Halbleiter, Supraleiter', 'Band model: conductors, semiconductors, superconductors'),
+              summary: L(
+                'Rücken viele Atome zusammen, werden aus ihren Energieniveaus Bänder. Die Lücke dazwischen entscheidet, ob ein Stoff leitet – und manche Metalle verlieren in großer Kälte jeden Widerstand.',
+                'When many atoms come close together, their energy levels become bands. The gap in between decides whether a material conducts – and some metals lose all resistance when very cold.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Bändermodell', 'Energieband', 'Valenzband', 'Leitungsband', 'Bandlücke', 'Fermi-Energie', 'Fermi-Verteilung', 'Leiter', 'Halbleiter', 'Isolator', 'Eigenleitung', 'Elektron-Loch-Paar', 'Silizium', 'Germanium', 'Diamant', 'Magnesium', 'Leitfähigkeit', 'Temperaturabhängigkeit', 'NTC', 'Leuchtdiode', 'Grenzwellenlänge', 'Supraleitung', 'Sprungtemperatur', 'Meißner-Ochsenfeld-Effekt', 'Festkörperphysik'],
+                ['band model', 'energy band', 'valence band', 'conduction band', 'band gap', 'Fermi energy', 'Fermi distribution', 'conductor', 'semiconductor', 'insulator', 'intrinsic conduction', 'electron-hole pair', 'silicon', 'germanium', 'diamond', 'magnesium', 'conductivity', 'temperature dependence', 'NTC', 'light-emitting diode', 'cut-off wavelength', 'superconductivity', 'critical temperature', 'Meissner effect', 'solid-state physics'],
+              ),
+            },
           ],
         },
         {
@@ -1200,6 +1216,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Potentialtopf', 'Potenzialtopf', 'unendlich hoher Potentialtopf', 'endlich tiefer Potentialtopf', 'Energiestufen', 'Energieniveaus', 'Quantenzahl', 'Wellenfunktion', 'Betragsquadrat', 'Aufenthaltswahrscheinlichkeit', 'stehende Welle', 'de-Broglie-Wellenlänge', 'Nullpunktsenergie', 'Farbstoffmolekül', 'Quantenpunkt', 'Kuhn-Modell'],
                 ['potential well', 'particle in a box', 'infinite square well', 'finite square well', 'energy levels', 'quantum number', 'wave function', 'squared magnitude', 'probability of presence', 'standing wave', 'de Broglie wavelength', 'zero-point energy', 'dye molecule', 'quantum dot', 'Kuhn model'],
+              ),
+            },
+            {
+              id: 'tunneleffekt',
+              status: 'ready',
+              slug: L('tunneleffekt-rastertunnelmikroskop', 'tunnelling-scanning-tunnelling-microscope'),
+              title: L('Tunneleffekt und Rastertunnelmikroskop', 'Tunnelling and the scanning tunnelling microscope'),
+              summary: L(
+                'Ein Elektron kommt durch eine Wand, die es nach klassischer Physik nie überwinden könnte. Mit Wellenfunktion, Rastertunnelmikroskop, Alphazerfall, Flash-Speicher und Aufgaben.',
+                'An electron gets through a wall that classical physics says it could never cross. With wave function, scanning tunnelling microscope, alpha decay, flash memory and tasks.',
+              ),
+              grades: [12, 14],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren', 'P-BK-Zufall'],
+              keywords: L(
+                ['Tunneleffekt', 'Tunneln', 'Potentialbarriere', 'Energiebarriere', 'Wellenfunktion', 'Schrödinger-Gleichung', 'Transmission', 'Durchlasswahrscheinlichkeit', 'Abklingkonstante', 'exponentiell', 'Rastertunnelmikroskop', 'Tunnelstrom', 'Austrittsarbeit', 'Alpha-Zerfall', 'Gamow', 'Geiger-Nuttall', 'Flash-Speicher', 'Tunneldiode', 'Kernfusion', 'Reflexion', 'Resonanz', 'Quantenphysik'],
+                ['tunnelling', 'tunneling', 'potential barrier', 'energy barrier', 'wave function', 'Schrödinger equation', 'transmission', 'transmission probability', 'decay constant', 'exponential', 'scanning tunnelling microscope', 'tunnelling current', 'work function', 'alpha decay', 'Gamow', 'Geiger–Nuttall', 'flash memory', 'tunnel diode', 'nuclear fusion', 'reflection', 'resonance', 'quantum physics'],
               ),
             },
           ],
