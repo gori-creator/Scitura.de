@@ -6923,3 +6923,47 @@ Steckbrief: `docs/steckbriefe/mach-zehnder.md`. Ablage `src/assets/sims/mach-zeh
 | `schutz` | `src/assets/sims/mach-zehnder/laserschutzbrille.webp` | 512 × 384 | Aufbau (Laser), Schwacher Laser, Hindernis | Schutzbrille |
 | `aufbau` | `src/assets/sims/mach-zehnder/interferometer-aufbau.webp` | 512 × 384 | Aufbau, Matrizen, Verzögerte Wahl, Üben | Platte mit Spiegeln und Strahlweg |
 | `welle` | `src/assets/sims/mach-zehnder/gravitationswellendetektor.webp` | 512 × 384 | Aufbau (Strahlteiler, Spiegel) | zwei lange Arme im rechten Winkel |
+
+## Physik: Standardmodell (`standardmodell`)
+
+Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 25 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sonne` | `src/assets/sims/standardmodell/sonne.webp` (aus `strahlenschutz/sonne.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `erde` | `src/assets/sims/standardmodell/erde.webp` (aus `strahlenschutz/erde.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `berg` | `src/assets/sims/standardmodell/berg.webp` (aus `strahlenschutz/berg.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `flugzeug` | `src/assets/sims/standardmodell/flugzeug.webp` (aus `strahlenschutz/flugzeug.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `banane` | `src/assets/sims/standardmodell/banane.webp` (aus `strahlenschutz/banane.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `wasser` | `src/assets/sims/standardmodell/wasser.webp` (aus `strahlenschutz/wasser.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `bleiblock` | `src/assets/sims/standardmodell/bleiblock.webp` (aus `strahlenschutz/bleiblock.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `zaehlrohr` | `src/assets/sims/standardmodell/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `zaehlgeraet` | `src/assets/sims/standardmodell/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `apfel` | `src/assets/sims/standardmodell/apfel.webp` (aus `strahlenschutz/apfel.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `gluehlampe` | `src/assets/sims/standardmodell/gluehlampe.webp` (aus `roentgen/gluehlampe.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `oszilloskop` | `src/assets/sims/standardmodell/oszilloskop.webp` (aus `teilchen-felder/oszilloskop.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `laser` | `src/assets/sims/standardmodell/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `pellets` | `src/assets/sims/standardmodell/uran-pellets.webp` (aus `kernspaltung/uran-pellets.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `reaktor` | `src/assets/sims/standardmodell/reaktordruckbehaelter.webp` (aus `kernspaltung/reaktordruckbehaelter.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `goldfolie` | `src/assets/sims/standardmodell/goldfolie.webp` (aus `atombau/goldfolie.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `stadion` | `src/assets/sims/standardmodell/stadion.webp` (aus `atombau/stadion.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `uranerz` | `src/assets/sims/standardmodell/uranerz.webp` (aus `atombau/uranerz.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `fadenstrahl` | `src/assets/sims/standardmodell/fadenstrahlrohr.webp` (aus `lorentzkraft/fadenstrahlrohr.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `spule` | `src/assets/sims/standardmodell/kupferspule.webp` (aus `magnetfeld-spule/kupferspule.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `atmosphaere` | `src/assets/sims/standardmodell/atmosphaere.webp` (aus `zeitdilatation/atmosphaere.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `waage` | `src/assets/sims/standardmodell/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `magnet` | `src/assets/sims/standardmodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `lupe` | `src/assets/sims/standardmodell/lupe.webp` (aus `potentialtopf/lupe.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `sterne` | `src/assets/sims/standardmodell/sternenhimmel.webp` (aus `hr-diagramm/sternenhimmel.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `tunnel` | `src/assets/sims/standardmodell/beschleunigertunnel.webp` | 512 × 384 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | Tunnel mit Röhre |
+| `detektor` | `src/assets/sims/standardmodell/teilchendetektor.webp` | 512 × 384 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | Ringe mit Speichen |
+| `blasenkammer` | `src/assets/sims/standardmodell/blasenkammer.webp` | 512 × 384 | Hadronen, Erhaltungssätze, Nachweis, Üben | runde Scheibe mit Spiralspuren |
+| `nebelkammer` | `src/assets/sims/standardmodell/nebelkammer.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | Glaskasten mit Spuren |
+| `photomultiplier` | `src/assets/sims/standardmodell/photomultiplier.webp` | 512 × 384 | Nachweis | Kolben mit Kontaktstiften |
+| `neutrinotank` | `src/assets/sims/standardmodell/neutrinotank.webp` | 512 × 384 | Teilchentafel, Wechselwirkungen, Erhaltungssätze, Üben | Behälter mit goldenen Punkten |
+| `silizium` | `src/assets/sims/standardmodell/siliziumdetektor.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | Platte mit Streifen |
+| `kristall` | `src/assets/sims/standardmodell/kalorimeterkristall.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | klarer schräger Stab |
+| `pet` | `src/assets/sims/standardmodell/pet-scanner.webp` | 512 × 384 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | Ring mit Liege |
+| `dipol` | `src/assets/sims/standardmodell/dipolmagnet.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | blaues Rohr auf Stützen |
+| `draht` | `src/assets/sims/standardmodell/driftkammer.webp` | 512 × 384 | Nachweis | Scheibe mit gespannten Drähten |
+| `therapie` | `src/assets/sims/standardmodell/protonentherapie.webp` | 512 × 384 | (Reserve für Üben und Nachweis) | große Ringanlage mit Liege |

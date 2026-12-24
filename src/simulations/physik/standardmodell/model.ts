@@ -615,7 +615,7 @@ export function trackRadius(pGeV: number, B: number, q: number): number {
 /** Radius des Spurdetektors in Metern (vereinfacht). */
 export const TRACKER_R = 1.1;
 
-/** Pfeilhöhe über die Länge `len` in m; 0 bei gerader Bahn, `null` wenn die Bahn vorher umkehrt. */
+/** Versatz von der geraden Linie nach der Strecke `len` (senkrecht zum Start) in m; 0 bei gerader Bahn, `null` wenn die Bahn vorher umkehrt. */
 export function sagitta(radius: number, len = TRACKER_R): number | null {
   if (!Number.isFinite(radius)) return 0;
   if (radius < len) return null;

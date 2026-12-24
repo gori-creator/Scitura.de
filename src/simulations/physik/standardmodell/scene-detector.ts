@@ -223,7 +223,7 @@ export function drawDetector(v: View, r: Rect, s: DetectorState, phase: number):
       [say(v, 'Impuls p', 'momentum p'), `${v.fmt.num(s.p, 1)} GeV/c`],
       [say(v, 'Feld B', 'field B'), `${v.fmt.num(s.B, 1)} T`],
       [say(v, 'Bahnradius r', 'radius r'), q ?? radiusText(v, s)],
-      [say(v, `Pfeilhöhe auf ${v.fmt.num(TRACKER_R, 1)} m`, `sagitta over ${v.fmt.num(TRACKER_R, 1)} m`), q ?? sagittaText(v, s)],
+      [say(v, `Versatz nach ${v.fmt.num(TRACKER_R, 1)} m`, `offset after ${v.fmt.num(TRACKER_R, 1)} m`), q ?? sagittaText(v, s)],
     ];
     ry += table(v, right.x, ry, right.w, [say(v, 'Größe', 'quantity'), say(v, 'Wert', 'value')], rows, { widths: [1.3, 1], rowH: v.compact ? 20 : 23 }) + 8;
     if (pg.wide || ry + 46 < pg.limit) {

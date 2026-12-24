@@ -1,5 +1,92 @@
 # Bilder-Wunschliste
 
+## Runde 148 · Physik: Bilder für `standardmodell` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.
+
+Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 25 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `beschleunigertunnel.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 2 | `teilchendetektor.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 3 | `blasenkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 4 | `nebelkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 5 | `photomultiplier.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 6 | `neutrinotank.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 7 | `siliziumdetektor.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 8 | `kalorimeterkristall.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 9 | `pet-scanner.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 10 | `dipolmagnet.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 11 | `driftkammer.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 12 | `protonentherapie.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Tunnel mit Röhre |
+| 2 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ringe mit Speichen |
+| 3 | Hadronen, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: runde Scheibe mit Spiralspuren |
+| 4 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Glaskasten mit Spuren |
+| 5 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Kolben mit Kontaktstiften |
+| 6 | Teilchentafel, Wechselwirkungen, Erhaltungssätze, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Behälter mit goldenen Punkten |
+| 7 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Platte mit Streifen |
+| 8 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: klarer schräger Stab |
+| 9 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ring mit Liege |
+| 10 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: blaues Rohr auf Stützen |
+| 11 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Scheibe mit gespannten Drähten |
+| 12 | Reserve für Üben und Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: große Ringanlage mit Liege |
+
+### Prompts
+
+1. `beschleunigertunnel.webp`
+   > A long curved particle accelerator tunnel segment with the beam pipe and blue superconducting magnet casings, concrete walls, cut out as a freestanding section
+
+2. `teilchendetektor.webp`
+   > The open end of a large barrel-shaped particle detector seen at a slight angle, concentric layers, many cables, clean metal
+
+3. `blasenkammer.webp`
+   > A historical bubble chamber apparatus, a thick round glass window in a heavy steel frame with faint thin particle tracks visible inside
+
+4. `nebelkammer.webp`
+   > A school diffusion cloud chamber, a flat black-bottomed box with a glass lid and short white condensation trails inside
+
+5. `photomultiplier.webp`
+   > A photomultiplier tube, a glass cylinder with a gold-tinted round entrance window and metal pins at the base
+
+6. `neutrinotank.webp`
+   > A cutaway model of a large cylindrical water neutrino detector tank whose inner walls are covered with rows of round golden light sensors
+
+7. `siliziumdetektor.webp`
+   > A silicon strip detector module from particle physics, thin rectangular dark silicon sensor with fine parallel strips on a carrier board
+
+8. `kalorimeterkristall.webp`
+   > A single clear lead tungstate calorimeter crystal, a long slightly tapered glass-like bar
+
+9. `pet-scanner.webp`
+   > A PET scanner, a white ring-shaped medical device with an empty patient table, no people, no logos
+
+10. `dipolmagnet.webp`
+   > A short section of a blue accelerator dipole magnet with the two beam pipes visible at its cut end
+
+11. `driftkammer.webp`
+   > A wire drift chamber, a metal cylinder end plate with hundreds of very thin stretched wires, seen at a slight angle
+
+12. `protonentherapie.webp`
+   > A proton therapy gantry, a large white rotating arm with a nozzle above an empty patient couch, no people, no logos
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | Simulation | Motiv | Stand |
+|---|---|---|---|
+| 13 | `standardmodell` | a neat schematic collision inside a particle detector: two beams meeting at the centre, thin curved tracks spreading through concentric ring layers, light blue textbook style, no text | offen |
+
+
 ## Runde 143 · Physik: Bilder für `doppelpendel` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r143-<lauf>`.
