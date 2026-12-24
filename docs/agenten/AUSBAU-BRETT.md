@@ -63,7 +63,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | fertig (Informatik-Niveau) | `ausbau/parameterkurven` |
 | `tunneleffekt` | Tunneleffekt | Physik | 12–13 | fertig (Informatik-Niveau) | `ausbau/tunneleffekt` |
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/dynamische-systeme` |
-| `platonische-koerper` | Platonische Körper | Mathe | 7–10 | fertig (Informatik-Niveau, geprüft) | `ausbau/platonische-koerper` |
+| `platonische-koerper` | Platonische Körper | Mathe | 7–10 | fertig (Informatik-Niveau) | `ausbau/platonische-koerper` |
 | `goldener-schnitt` | Der goldene Schnitt | Mathe | 9–10 | offen |  |
 | `lineare-optimierung` | Lineare Optimierung | Mathe | 8–10 | offen |  |
 | `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | offen |  |
