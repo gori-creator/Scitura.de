@@ -60,6 +60,343 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/verteilunge
 |---|---|---|---|
 | T | `verteilungen` | a clear glass jar filled with many pale blue balls and a few raspberry red balls, next to it an hourglass and a white die, above them a simple bar chart of six columns that first rise and then fall | offen |
 
+## Runde 151 · Physik: Bilder für `stroemung` · offen (24.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r151-<lauf>`.
+
+Rohre, Stromlinien, Pfeile und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Alltagsdinge und Geräte dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/stroemung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `gartenschlauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 2 | `wasserhahn.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 3 | `wasserstrahlpumpe.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 4 | `spruehflasche.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 5 | `flasche-loecher.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 6 | `windkanal.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 7 | `fallschirm.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 8 | `rennradfahrerin.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 9 | `lkw.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 10 | `fluegelprofil.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+| 11 | `kerzenrauch.webp` | 512 × 384 | transparent | stroemung | hoch | offen |
+| 12 | `segelflugzeug.webp` | 512 × 384 | transparent | stroemung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | aufgerollter Schlauch mit Spritzdüse |
+| 2 | Engstelle; Üben | ca. 200 × 130 / ca. 170 × 110 | Hahn mit Strahl |
+| 3 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Glasdüse mit Seitenstutzen |
+| 4 | Bernoulli; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit Sprühkopf |
+| 5 | Ausfluss; Üben | ca. 200 × 130 / ca. 170 × 110 | Flasche mit drei Strahlen |
+| 6 | Tragflügel; Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Röhre mit Modell |
+| 7 | Luftwiderstand; Üben | ca. 200 × 130 / ca. 170 × 110 | Schirm mit Leinen |
+| 8 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Rad mit Fahrerin |
+| 9 | Luftwiderstand | ca. 200 × 130 / ca. 170 × 110 | Lastwagen mit Kasten |
+| 10 | Tragflügel | ca. 200 × 130 / ca. 170 × 110 | Profil auf Stab |
+| 11 | Laminar; Üben | ca. 200 × 130 / ca. 170 × 110 | Docht mit Rauchfaden |
+| 12 | Tragflügel; Üben | ca. 200 × 130 / ca. 170 × 110 | Segelflugzeug mit langen Flügeln |
+
+### Prompts
+
+1. > A coiled green garden hose with a brass spray nozzle at one end, seen slightly from above
+2. > A simple chrome outdoor water tap on a short pipe with a thin straight water jet coming out
+3. > A laboratory glass water jet pump with its side tube, mounted vertically, transparent glass
+4. > A plain translucent household spray bottle with a trigger sprayer releasing a fine mist, no label
+5. > A plain clear plastic bottle filled with water with three small holes at different heights on one side, three thin water jets arcing out to the right
+6. > A small educational wind tunnel with a transparent test section holding a little aerodynamic model on a thin support
+7. > An open round parachute canopy in red and white with its lines hanging down to a small empty harness, seen from the side, no person
+8. > A fictional adult racing cyclist in a tucked aerodynamic position on a road bike, seen from the side, plain dark kit without any print, face not in detail
+9. > A generic European box truck with a plain white trailer, seen exactly from the side, no lettering
+10. > A wooden cambered wing section model mounted on a thin metal rod and a small base, seen from the side
+11. > A just-blown-out candle whose smoke rises first as a smooth thin thread and breaks into swirls higher up, plain candle
+12. > A white glider plane with very long slender wings seen from a slightly raised side angle, no registration letters
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/stroemung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `stroemung` | a wooden wing section model in a small transparent wind tunnel with thin smoke streaks flowing around it, a coiled garden hose beside it | offen |
+
+## Runde 150 · Mathematik: Bilder für `kreisgleichung` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r150-<lauf>`.
+
+Koordinatensysteme, Kreise, Geraden und Zahlen zeichnet die Simulation selbst; die Fotos zeigen runde Dinge und Geräte dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/kreisgleichung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `mobilfunkmast.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 2 | `steinbogenbruecke.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 3 | `tunnelportal.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 4 | `riesenrad.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 5 | `dartscheibe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 6 | `gymnastikreifen.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 7 | `rasensprenger.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 8 | `seismograph.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 9 | `wasserringe.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 10 | `winkelschleifer.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+| 11 | `wurfhammer.webp` | 512 × 384 | transparent | kreisgleichung | mittel | offen |
+| 12 | `zirkel.webp` | 512 × 384 | transparent | kreisgleichung | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Handymast, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Mast mit Antennen und Funkbögen |
+| 2 | Brückenbogen, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Fahrbahn über rundem Bogen |
+| 3 | Brückenbogen, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Hügel mit rundem Portal |
+| 4 | Gerade und Kreis (Passante), Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Rad mit bunten Gondeln |
+| 5 | Fehler-Ansicht, Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Ringe und Sektoren |
+| 6 | Allgemeine Form, Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: bunter Reifen |
+| 7 | Lernmaterial-Reserve, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Sprenger mit Wasserbögen |
+| 8 | Ortung | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Messgerät mit Kurve |
+| 9 | Zwei Kreise, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Ringe um einen Tropfen |
+| 10 | Tangenten, Gerade und Kreis, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Schleifer mit Funken |
+| 11 | Tangenten, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Kugel an Seil und Flugrichtung |
+| 12 | Kreisgleichung, Üben | ca. 170 × 140 / ca. 150 × 100 | gezeichnet: Zirkel mit Bogen |
+
+### Prompts
+
+1. > A freestanding mobile phone mast: a slim grey steel lattice tower with several rectangular panel antennas at the top, seen from slightly below, no buildings
+2. > An old stone arch bridge with a single wide circular arch of light sandstone blocks, seen exactly from the side, no water surface, no vegetation
+3. > A road tunnel portal with a semicircular concrete entrance in a grassy hill, seen exactly from the front, empty road, no vehicles
+4. > A small fairground Ferris wheel with eight coloured closed cabins on a round steel wheel, seen exactly from the front
+5. > A classic round dartboard with concentric rings, seen exactly from the front, without any numbers around the edge
+6. > A single colourful gymnastics hoop lying flat, seen exactly from above, wrapped with tape in two colours
+7. > A small rotating garden lawn sprinkler on a metal stand spraying a circular fan of water drops
+8. > A modern broadband seismometer: a squat cylindrical metal instrument with a level bubble on top and one cable
+9. > One water drop hitting a calm water surface, with several concentric circular ripples, seen at a slight angle, round cut-out of water
+10. > A generic cordless angle grinder with its spinning cutting disc and a straight fan of bright sparks flying off tangentially, no brand
+11. > An athletics throwing hammer: a metal ball on a steel wire with a triangular handle, wire taut, seen from the side
+12. > A metal drawing compass with a pencil lead, standing opened in a natural drawing position, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/kreisgleichung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A large circle on a coordinate grid with one straight line touching it at exactly one point, the radius to that point of contact with a small right-angle mark, and a drawing compass standing beside the circle
+
+## Runde 149 · Physik: Bilder für `laser` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r149-<lauf>`.
+
+Niveaus, Photonen, Spiegel im Schema, Strahlen, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Stoffe dazu. 19 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/laser.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. **Keine Menschen. Kein Strahl, der zur Kamera zeigt; kein Bild, in dem jemand in einen Strahl schaut.**
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `he-ne-roehre.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 2 | `laserpointer.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 3 | `rubinstab.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 4 | `blitzlampe.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 5 | `nd-yag-stab.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 6 | `laserdiode.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 7 | `laserspiegel.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 8 | `laser-entfernungsmesser.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 9 | `laserdrucker.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 10 | `laserschneider.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 11 | `laserschutzbrille.webp` | 512 × 384 | transparent | laser | hoch | offen |
+| 12 | `glasfaserkabel.webp` | 512 × 384 | transparent | laser | mittel | offen |
+| 13 | `laserwarnzeichen.webp` | 512 × 384 | transparent | laser | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Resonator, Atom, Besetzung, Licht | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Glasröhre mit Endfenstern |
+| 2 | Atom, Licht, Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Stift |
+| 3 | Atom, Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter roter Stab |
+| 4 | Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Wendel |
+| 5 | Besetzung, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter blasser Stab |
+| 6 | Besetzung, Licht, Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Gehäuse mit drei Beinen |
+| 7 | Besetzung, Resonator, Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Spiegel im Halter |
+| 8 | Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Handgerät |
+| 9 | Anwendungen, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Drucker |
+| 10 | Anwendungen | ca. 190 × 120 / ca. 130 × 90 | gezeichneter Kasten mit Fenster |
+| 11 | Anwendungen, Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnete Brille |
+| 12 | Resonator, Licht, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes Bündel |
+| 13 | Sicherheit, Üben | ca. 190 × 120 / ca. 130 × 90 | gezeichnetes gelbes Dreieck mit Strahlensymbol |
+
+### Prompts
+
+1. > A helium-neon laser tube lying horizontally, a thin clear glass tube with a narrower inner capillary and metal end caps, switched off, no beam, no light emerging
+2. > A plain pen-shaped laser pointer in dark metal, switched off, lying diagonally, no beam, the aperture not facing the camera
+3. > A polished cylindrical ruby laser rod of deep red transparent crystal, lying diagonally
+4. > A spiral-shaped xenon flash lamp made of clear glass with metal terminals, not lit
+5. > A polished cylindrical Nd:YAG laser rod, pale lilac transparent crystal, lying diagonally
+6. > A small metal can laser diode with three wire legs, switched off, macro view from a side angle
+7. > A round laser mirror in a black adjustable kinematic mount on a short post, the mirror surface showing a faint coloured coating, seen at an angle
+8. > A generic handheld laser distance measuring device with a blank dark display, switched off, no beam, no company name
+9. > A compact generic office laser printer in grey and white with a sheet of blank paper in the output tray, no company name
+10. > A generic enclosed laser cutting machine with a closed tinted safety window, a metal sheet visible inside, no beam, no company name
+11. > A pair of laser safety goggles with green tinted lenses and a black wraparound frame, no printing
+12. > A bundle of optical fibres with loose glowing tips in blue and white, with a yellow fibre patch cable beside it, no connector labels
+13. > A yellow triangular metal warning sign with the black laser radiation symbol (a starburst with one long ray), no text, seen from the front
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/laser.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 14 | `laser` | a laser resonator on a school optics bench, two mirrors facing each other with a glass tube between them and a thin red beam leaving to the side, seen from the side | offen |
+
+## Runde 148 · Physik: Bilder für `standardmodell` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r148-<lauf>`.
+
+Teilchensymbole, Diagramme, Spuren und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Geräte und Anlagen dazu. 24 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/standardmodell.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `beschleunigertunnel.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 2 | `teilchendetektor.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 3 | `blasenkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 4 | `nebelkammer.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 5 | `photomultiplier.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 6 | `neutrinotank.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 7 | `siliziumdetektor.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 8 | `kalorimeterkristall.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 9 | `pet-scanner.webp` | 512 × 384 | transparent | standardmodell | hoch | offen |
+| 10 | `dipolmagnet.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 11 | `driftkammer.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+| 12 | `protonentherapie.webp` | 512 × 384 | transparent | standardmodell | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Tunnel mit Röhre |
+| 2 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ringe mit Speichen |
+| 3 | Hadronen, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: runde Scheibe mit Spiralspuren |
+| 4 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Glaskasten mit Spuren |
+| 5 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Kolben mit Kontaktstiften |
+| 6 | Teilchentafel, Wechselwirkungen, Erhaltungssätze, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Behälter mit goldenen Punkten |
+| 7 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Platte mit Streifen |
+| 8 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: klarer schräger Stab |
+| 9 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Ring mit Liege |
+| 10 | Teilchentafel, Nachweis, Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: blaues Rohr auf Stützen |
+| 11 | Nachweis | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: Scheibe mit gespannten Drähten |
+| 12 | Üben | ca. 160 × 120 / ca. 115 × 90 | gezeichnet: große Ringanlage mit Liege |
+
+### Prompts
+
+1. `beschleunigertunnel.webp`
+   > A long curved particle accelerator tunnel segment with the beam pipe and blue superconducting magnet casings, concrete walls, cut out as a freestanding section
+
+2. `teilchendetektor.webp`
+   > The open end of a large barrel-shaped particle detector seen at a slight angle, concentric layers, many cables, clean metal
+
+3. `blasenkammer.webp`
+   > A historical bubble chamber apparatus, a thick round glass window in a heavy steel frame with faint thin particle tracks visible inside
+
+4. `nebelkammer.webp`
+   > A school diffusion cloud chamber, a flat black-bottomed box with a glass lid and short white condensation trails inside
+
+5. `photomultiplier.webp`
+   > A photomultiplier tube, a glass cylinder with a gold-tinted round entrance window and metal pins at the base
+
+6. `neutrinotank.webp`
+   > A cutaway model of a large cylindrical water neutrino detector tank whose inner walls are covered with rows of round golden light sensors
+
+7. `siliziumdetektor.webp`
+   > A silicon strip detector module from particle physics, thin rectangular dark silicon sensor with fine parallel strips on a carrier board
+
+8. `kalorimeterkristall.webp`
+   > A single clear lead tungstate calorimeter crystal, a long slightly tapered glass-like bar
+
+9. `pet-scanner.webp`
+   > A PET scanner, a white ring-shaped medical device with an empty patient table, no people, no logos
+
+10. `dipolmagnet.webp`
+   > A short section of a blue accelerator dipole magnet with the two beam pipes visible at its cut end
+
+11. `driftkammer.webp`
+   > A wire drift chamber, a metal cylinder end plate with hundreds of very thin stretched wires, seen at a slight angle
+
+12. `protonentherapie.webp`
+   > A proton therapy gantry, a large white rotating arm with a nozzle above an empty patient couch, no people, no logos
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/standardmodell.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | Simulation | Motiv | Stand |
+|---|---|---|---|
+| 13 | `standardmodell` | a neat schematic collision inside a particle detector: two beams meeting at the centre, thin curved tracks spreading through concentric ring layers, light blue textbook style, no text | offen |
+
+## Runde 147 · Mathematik: Bilder für `uneigentliche-integrale` · offen (23.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r147-<lauf>`.
+
+Graphen, Flächen, Säulen, Tabellen, Pfeile und das Horn selbst zeichnet die Simulation; die Fotos zeigen Alltagsdinge dazu. 22 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe wie in der Tabelle. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“, dazu das Seitenverhältnis. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `bahngleise.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 2 | `buecherstapel.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 3 | `schnecke.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 4 | `sendemast.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 5 | `wippe.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 6 | `kirchenglocke.webp` | 512 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 7 | `waldhorn.webp` | 512 × 384 | transparent | uneigentliche-integrale | hoch | offen |
+| 8 | `farbpinsel.webp` | 384 × 512 | transparent | uneigentliche-integrale | hoch | offen |
+| 9 | `telefon.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+| 10 | `mars.webp` | 512 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 11 | `traegerrakete.webp` | 384 × 512 | transparent | uneigentliche-integrale | mittel | offen |
+| 12 | `blutroehrchen.webp` | 512 × 384 | transparent | uneigentliche-integrale | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Offene Grenze (1/x², Gleise ohne Ende); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleise ohne sichtbares Ende) |
+| 2 | Offene Grenze (1/x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Überhang aus Büchern) |
+| 3 | Offene Grenze (1/x, 1/√x); Potenzen; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Langsam, aber ohne Halt) |
+| 4 | Polstelle im Inneren; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Hoch und schlank) |
+| 5 | Beide Seiten (ungerade Funktionen); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Gleichgewicht ist kein Beweis) |
+| 6 | Beide Seiten (Glockenkurven); Offene Grenze; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Glockenförmige Kurven) |
+| 7 | Gabriels Horn; Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Waldhorn mit weitem Trichter) |
+| 8 | Gabriels Horn (mit Farbe); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Farbe zum Streichen) |
+| 9 | Üben (Wartezeit) | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Warten auf den Anruf) |
+| 10 | Anwendungen (Fluchtenergie Mars); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Mars) |
+| 11 | Anwendungen (Fluchtenergie Mond); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Rakete beim Start) |
+| 12 | Anwendungen (Wirkstoff, T½ = 4 h); Üben | ca. 190 × 120 / ca. 180 × 100 | gezeichnete Ersatzgrafik (Blutproben messen die Konzentration) |
+
+### Prompts
+
+1. > Perspective view along two straight empty railway rails with wooden sleepers vanishing towards a distant point, seen from just above the rails, no train, no scenery around the track bed
+2. > A stack of five plain hardcover books on top of each other, each one shifted a little further to the right than the one below so that the top book overhangs far beyond the bottom one, seen exactly from the side, no titles, no printing
+3. > A garden snail with a spiral shell crawling to the right, seen exactly from the side, both eye stalks visible
+4. > A tall slender red and white lattice transmission mast seen from the side, whole mast visible from the base to the tip, no cables to the ground, no dishes with printing
+5. > A simple playground seesaw with a wooden beam and red metal pivot, perfectly level, with two empty seats and handles, seen exactly from the side
+6. > A single large bronze church bell hanging from a short wooden yoke, seen exactly from the front, smooth surface without inscription or ornament lettering
+7. > A brass French horn with its coiled tubing and wide flared bell, seen from the front at a slight angle, no engraving
+8. > A flat house painting brush with a plain wooden handle, metal ferrule and pale bristles with a little red paint on the tips, standing upright, bristles down
+9. > A plain classic desk telephone with a handset resting on the cradle and a coiled cord, dark blue plastic, seen slightly from above, keypad buttons without any digits or letters
+10. > The planet Mars as a full sphere with its reddish surface, dark regions and a small white polar cap, evenly lit from the front, no stars
+11. > A generic white space launch rocket with two side boosters standing upright in flight with a short orange exhaust flame below, seen exactly from the side, no flags, no lettering
+12. > Three sealed laboratory blood sample tubes with red and purple caps standing side by side in a small plain rack, no labels, no barcodes
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/uneigentliche-integrale.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 13 | `uneigentliche-integrale` | a coordinate grid with a smooth curve falling steeply and then flattening towards the horizontal axis without ever touching it, the area under the curve softly shaded in blue and fading out towards the right edge, a dashed vertical line where the shading starts | offen |
+
 ## Runde 145 · Physik: Bilder für `minkowski` · offen (23.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r145-<lauf>`.

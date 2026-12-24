@@ -216,6 +216,22 @@ export const physik: Subject = {
               ),
             },
             {
+              id: 'stroemung',
+              status: 'ready',
+              slug: L('stroemung-bernoulli-tragfluegel', 'fluid-flow-bernoulli-wing'),
+              title: L('Strömung: Bernoulli, Auftrieb und Luftwiderstand', 'Fluid flow: Bernoulli, lift and air drag'),
+              summary: L(
+                'Daumen auf dem Gartenschlauch, Steigrohre, spritzende Löcher, Tragflügel und Fahrtwind: Sieh, warum enge Stellen schnell sind, wie ein Flügel Luft nach unten lenkt und wann eine Strömung verwirbelt.',
+                'A thumb on the garden hose, standpipes, squirting holes, wings and headwind: see why narrow places are fast, how a wing turns air downwards and when a flow starts to swirl.',
+              ),
+              grades: [7, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Strömung', 'Strömungslehre', 'Kontinuitätsgleichung', 'Bernoulli', 'Bernoulli-Gleichung', 'Venturi', 'Engstelle', 'Steigrohr', 'statischer Druck', 'Staudruck', 'laminar', 'turbulent', 'Reynolds-Zahl', 'Tragflügel', 'Auftrieb', 'dynamischer Auftrieb', 'Anstellwinkel', 'Auftriebsbeiwert', 'Strömungsabriss', 'Stromlinien', 'Fliegen', 'Flugzeug', 'Torricelli', 'Ausfluss', 'Wurfweite', 'Luftwiderstand', 'c_W-Wert', 'Fallschirm', 'Kavitation', 'Wasserstrahlpumpe', 'Volumenstrom'],
+                ['flow', 'fluid dynamics', 'continuity equation', 'Bernoulli', 'Bernoulli’s equation', 'Venturi', 'constriction', 'standpipe', 'static pressure', 'dynamic pressure', 'laminar', 'turbulent', 'Reynolds number', 'wing', 'airfoil', 'lift', 'dynamic lift', 'angle of attack', 'lift coefficient', 'stall', 'streamlines', 'flight', 'aeroplane', 'Torricelli', 'outflow', 'range', 'air drag', 'drag coefficient', 'parachute', 'cavitation', 'water jet pump', 'volume flow'],
+              ),
+            },
+            {
               id: 'energieerhaltung',
               status: 'ready',
               slug: L('energieerhaltung-achterbahn', 'energy-roller-coaster'),
@@ -1013,6 +1029,29 @@ export const physik: Subject = {
           ],
         },
         {
+          id: 'teilchenphysik',
+          title: L('Teilchenphysik', 'Particle physics'),
+          grades: [11, 13],
+          simulations: [
+            {
+              id: 'standardmodell',
+              status: 'ready',
+              slug: L('standardmodell-quarks-paarbildung', 'standard-model-quarks-pair-production'),
+              title: L('Standardmodell: Teilchen, Kräfte, Erhaltungssätze', 'Standard Model: particles, forces, conservation laws'),
+              summary: L(
+                'Tippe die Elementarteilchen an, setze Hadronen aus Quarks zusammen, prüfe Umwandlungen mit Erhaltungssätzen, sieh den Beta-Zerfall im Quarkbild und deute Spuren im Detektor.',
+                'Tap the elementary particles, build hadrons from quarks, check reactions with conservation laws, watch beta decay in the quark picture and read tracks in a detector.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Wechselwirkung'],
+              keywords: L(
+                ['Standardmodell', 'Elementarteilchen', 'Quark', 'Lepton', 'Neutrino', 'Generation', 'Austauschteilchen', 'Gluon', 'Photon', 'W-Boson', 'Z-Boson', 'Higgs-Boson', 'Hadron', 'Baryon', 'Meson', 'Proton', 'Neutron', 'Pion', 'Kaon', 'Teilchenzoo', 'Antiteilchen', 'Confinement', 'Farbladung', 'Paarbildung', 'Positron', 'Blasenkammer', 'Wechselwirkung', 'Erhaltungssatz', 'Leptonenzahl', 'Baryonenzahl', 'Beta-Zerfall', 'Teilchendetektor'],
+                ['standard model', 'elementary particles', 'quark', 'lepton', 'neutrino', 'generation', 'force carrier', 'gluon', 'photon', 'W boson', 'Z boson', 'Higgs boson', 'hadron', 'baryon', 'meson', 'proton', 'neutron', 'pion', 'kaon', 'particle zoo', 'antiparticle', 'confinement', 'colour charge', 'pair production', 'positron', 'bubble chamber', 'interaction', 'conservation law', 'lepton number', 'baryon number', 'beta decay', 'particle detector'],
+              ),
+            },
+          ],
+        },
+        {
           id: 'quanten',
           title: L('Quantenphysik', 'Quantum physics'),
           grades: [12, 14],
@@ -1047,6 +1086,22 @@ export const physik: Subject = {
               keywords: L(
                 ['Röntgenstrahlung', 'Röntgenröhre', 'Bremsstrahlung', 'Bremsspektrum', 'Duane-Hunt', 'Grenzwellenlänge', 'charakteristische Strahlung', 'K-alpha', 'Moseley-Gesetz', 'Wirkungsgrad', 'Anode', 'Kathode', 'Duane-Hunt-Gesetz', 'Schwächungsgesetz', 'Halbwertsdicke', 'Durchleuchten', 'Röntgenbild', 'Bragg-Reflexion', 'Bragg-Bedingung', 'Drehkristall', 'Glanzwinkel', 'Zählrohr', 'Compton-Effekt', 'Compton-Wellenlänge', 'Photonenimpuls', 'Streuung'],
                 ['X-rays', 'X-ray tube', 'bremsstrahlung', 'continuous spectrum', 'Duane–Hunt law', 'cut-off wavelength', 'characteristic radiation', 'K-alpha', 'Moseley’s law', 'efficiency', 'anode', 'cathode', 'attenuation law', 'half-value layer', 'radiography', 'X-ray image', 'Bragg reflection', 'Bragg condition', 'rotating crystal', 'glancing angle', 'Geiger counter', 'Compton effect', 'Compton wavelength', 'photon momentum', 'scattering'],
+              ),
+            },
+            {
+              id: 'laser',
+              status: 'ready',
+              slug: L('laser-besetzungsinversion', 'laser-population-inversion'),
+              title: L('Laser: Pumpen, Inversion, stimulierte Emission', 'Laser: pumping, inversion, stimulated emission'),
+              summary: L(
+                'Ein Photon löst bei einem angeregten Atom ein zweites, gleiches aus. Mit genug Atomen oben und zwei Spiegeln wird daraus Laserlicht – samt Anwendungen und Sicherheit.',
+                'A photon makes an excited atom send out an identical second one. With enough atoms up and two mirrors this becomes laser light – plus applications and safety.',
+              ),
+              grades: [11, 13],
+              kmk: ['P-S', 'P-E', 'P-BK-Materie', 'P-BK-Mathematisieren'],
+              keywords: L(
+                ['Laser', 'stimulierte Emission', 'induzierte Emission', 'spontane Emission', 'Absorption', 'Besetzungsinversion', 'Pumpen', 'metastabiles Niveau', 'Dreiniveau-Laser', 'Vierniveau-Laser', 'Rubinlaser', 'Helium-Neon-Laser', 'Resonator', 'Spiegel', 'Laserschwelle', 'Moden', 'Kohärenz', 'Kohärenzlänge', 'Boltzmann-Verteilung', 'Laserklassen', 'Lasersicherheit', 'Entfernungsmessung', 'Strichcode', 'Laserpointer'],
+                ['laser', 'stimulated emission', 'spontaneous emission', 'absorption', 'population inversion', 'pumping', 'metastable level', 'three-level laser', 'four-level laser', 'ruby laser', 'helium-neon laser', 'resonator', 'mirror', 'laser threshold', 'modes', 'coherence', 'coherence length', 'Boltzmann distribution', 'laser classes', 'laser safety', 'distance measurement', 'barcode', 'laser pointer'],
               ),
             },
             {

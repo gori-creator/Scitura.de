@@ -336,7 +336,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
                 "Wahlthemen wie Physik im Sport (optimaler Wurf, Billardstöße), Fliegen, Chaos, Anwendungen der Radioaktivität oder Elektrotechnik.",
                 "Optional topics such as physics in sport (optimal throw, billiard collisions), flight, chaos, applications of radioactivity or electrical engineering.",
               ),
-              simulations: ["schiefer-wurf", "stoesse", "drehimpuls"],
+              simulations: ["schiefer-wurf", "stoesse", "drehimpuls", "stroemung"],
             },
           ],
         },
@@ -674,7 +674,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Methoden wie Streu- und Kollisionsexperimente sowie Grundaussagen des Standardmodells, selbstständig recherchiert und präsentiert.",
             "Methods such as scattering and collision experiments and the basic statements of the Standard Model, researched and presented independently.",
           ),
-          simulations: ["linienspektren"],
+          simulations: ["linienspektren", 'standardmodell'],
         },
         {
           code: "4",
@@ -818,7 +818,7 @@ export const bayernGymnasiumPhysik: StateCurriculum = {
             "Methoden der Strukturuntersuchung und Standardmodell, zusätzlich Röntgen-Strukturanalyse und Synchrotronstrahlung.",
             "Methods of structural investigation and the Standard Model, plus X-ray structure analysis and synchrotron radiation.",
           ),
-          simulations: ['roentgen'],
+          simulations: ['roentgen', 'standardmodell'],
         },
         {
           code: "E4",

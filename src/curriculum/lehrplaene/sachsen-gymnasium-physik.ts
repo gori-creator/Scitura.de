@@ -125,6 +125,7 @@ const K7: CurriculumUnit[] = [
     code: 'W3',
     title: L('Vom Fliegen (Wahlbereich)', 'Flight (optional)'),
     summary: L('Geschichte des Fliegens und dynamischer Auftrieb am Tragflügel.', 'History of flight and dynamic lift on a wing.'),
+    simulations: ['stroemung'],
   },
 ];
 
@@ -455,7 +456,7 @@ const J12: CurriculumUnit[] = [
     code: 'GK-4',
     title: L('Atomvorstellungen (Grundkurs)', 'Models of the atom (basic course)'),
     summary: L('Bohr’sches Modell, Energieniveaus und diskrete Spektren, Orbitale und Laser.', 'The Bohr model, energy levels and discrete spectra, orbitals and lasers.'),
-    simulations: ['linienspektren'],
+    simulations: ['linienspektren', 'laser'],
   },
   {
     code: 'GK-W1',
@@ -509,7 +510,7 @@ const J12: CurriculumUnit[] = [
       'Atommodelle, Energieniveaus und Spektren, Potentialtopf, Lumineszenz, Laser und Röntgenspektrum.',
       'Atomic models, energy levels and spectra, the potential well, luminescence, lasers and the X-ray spectrum.',
     ),
-    simulations: ['linienspektren', 'potentialtopf', 'roentgen'],
+    simulations: ['linienspektren', 'potentialtopf', 'roentgen', 'laser'],
   },
   {
     code: 'LK-6',
