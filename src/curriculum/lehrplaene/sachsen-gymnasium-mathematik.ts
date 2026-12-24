@@ -367,13 +367,13 @@ const K10: CurriculumUnit[] = [
       'Umkehrfunktionen und Logarithmus, Exponentialgleichungen, Verknüpfen und Verketten von Funktionen, wichtige Funktionsgraphen ohne Hilfsmittel und Zahlenfolgen mit Grenzwert.',
       'Inverse functions and logarithms, exponential equations, combining and composing functions, key graphs by hand, and sequences with limits.',
     ),
-    simulations: ['umkehrfunktion', 'logarithmus', 'grenzverhalten', 'funktionsplotter'],
+    simulations: ['umkehrfunktion', 'logarithmus', 'grenzverhalten', 'funktionsplotter', 'folgen-reihen'],
   },
   {
     code: '5',
     title: L('Vernetzung: Zinsrechnung', 'Connections: interest'),
     summary: L('Zinsen und Zinseszinsen, Kredit und Tilgung.', 'Simple and compound interest, loans and repayment.'),
-    simulations: ['exponentielles-wachstum', 'wachstumsmodelle'],
+    simulations: ['exponentielles-wachstum', 'wachstumsmodelle', 'folgen-reihen'],
   },
   {
     code: 'W1',

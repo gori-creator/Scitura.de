@@ -57,7 +57,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `stroemung` | Strömung und Bernoulli | Physik | 7–13 | fertig (Informatik-Niveau) | `ausbau/stroemung` |
 | `zahlensysteme` | Zahlensysteme | Mathe | 5–8 | offen |  |
 | `verteilungen` | Weitere Verteilungen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/verteilungen` |
-| `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | offen |  |
+| `folgen-reihen` | Folgen und Reihen | Mathe | 10–12 | fertig (Informatik-Niveau) | `ausbau/folgen-reihen` |
 | `bauzeichnungen` | Baupläne | Mathe | 8–10 | offen |  |
 | `sensoren` | Sensoren | Physik | 7–10 | offen |  |
 | `parameterkurven` | Parameterkurven und Polarkoordinaten | Mathe | 10–13 | offen |  |

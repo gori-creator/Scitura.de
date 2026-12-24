@@ -7253,3 +7253,46 @@ Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus and
 | `blutprobe` | `src/assets/sims/uneigentliche-integrale/blutroehrchen.webp` | 512 × 384 | Blutproben messen die Konzentration | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 12 |
 | `notizblock` | `src/assets/sims/uneigentliche-integrale/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Stammfunktion zuerst | gezeichnete Ersatzgrafik; Prompt wie dort |
 | `laptop` | `src/assets/sims/uneigentliche-integrale/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | 512 × 384 | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
+
+## Folgen und Reihen (`folgen-reihen`)
+
+Steckbrief: `docs/steckbriefe/folgen-reihen.md`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 153 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 153 Nr. 13, bis dahin `thumb.svg`. Figuren, Diagramme, Tabellen, Zahlengeraden und die Schneeflocke sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/folgen-reihen/sparschwein.webp` (aus `binaer-rechnen/sparschwein.webp`) | 1326 × 979 | Jedes Jahr kommt etwas dazu | rosa Schwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/folgen-reihen/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Stapel aus Münzen | drei Münzstapel; Prompt wie dort |
+| `fussball` | `src/assets/sims/folgen-reihen/fussball.webp` (aus `3d-modellierung/fussball.webp`) | 256 × 256 | Jeder Sprung ist niedriger | Ball mit Fünfecken; Prompt wie dort |
+| `schneeflocke` | `src/assets/sims/folgen-reihen/schneeflocke.webp` (aus `kristalle/schneeflocke.webp`) | 512 × 512 | Muster in jeder Größe | sechsstrahliger Stern; Prompt wie dort |
+| `seerose` | `src/assets/sims/folgen-reihen/seerose.webp` (aus `exponentielles-wachstum/seerose.webp`) | 256 × 256 | Blätter vermehren sich | Blätter mit Blüte; Prompt wie dort |
+| `petrischale` | `src/assets/sims/folgen-reihen/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Kolonien verdoppeln sich | Schale mit Kolonien; Prompt wie dort |
+| `bausteine` | `src/assets/sims/folgen-reihen/bausteine.webp` (aus `3d-modellierung/bausteine.webp`) | 512 × 384 | Stein auf Stein | gestapelte Klötze; Prompt wie dort |
+| `fliesen` | `src/assets/sims/folgen-reihen/fliesen.webp` (aus `roboter-programmieren/fliesen.webp`) | 512 × 384 | Fliesen im Quadrat | Fliesenraster; Prompt wie dort |
+| `treppe` | `src/assets/sims/folgen-reihen/treppe.webp` (aus `halteproblem/treppe.webp`) | 512 × 384 | Jede Stufe gleich hoch | Stufen; Prompt wie dort |
+| `teller` | `src/assets/sims/folgen-reihen/tellerstapel.webp` (aus `grammatiken/tellerstapel.webp`) | 384 × 384 | Teller für Teller dazu | Tellerstapel; Prompt wie dort |
+| `matroschka` | `src/assets/sims/folgen-reihen/matroschka.webp` (aus `binaerbaum/matroschka.webp`) | 512 × 384 | Jede Puppe kleiner | Puppenreihe; Prompt wie dort |
+| `sanduhr` | `src/assets/sims/folgen-reihen/sanduhr.webp` (aus `doppelpendel/sanduhr.webp`) | 512 × 768 | Immer weniger bleibt oben | Sanduhr; Prompt wie dort |
+| `sandkorn` | `src/assets/sims/folgen-reihen/sandkorn.webp` (aus `massstab/sandkorn.webp`) | 1280 × 973 | Winziges ε | kantiges Korn; Prompt wie dort |
+| `notizblock` | `src/assets/sims/folgen-reihen/notizblock.webp` (aus `datenbank-tabellen/notizblock.webp`) | 512 × 384 | Glieder aufschreiben | Block mit Zeilen; Prompt wie dort |
+| `laptop` | `src/assets/sims/folgen-reihen/laptop.webp` (aus `3d-modellierung/laptop.webp`) | 512 × 384 | Tabelle am Rechner | Laptop; Prompt wie dort |
+| `perlen` | `src/assets/sims/folgen-reihen/perlenkette.webp` (aus `listen/perlenkette.webp`) | 512 × 384 | Perlen in fester Reihenfolge | Perlenschnur; Prompt wie dort |
+| `buecher` | `src/assets/sims/folgen-reihen/buecherregal.webp` (aus `binaerbaum/buecherregal.webp`) | 768 × 384 | Bücher der Reihe nach | Bücher im Regal; Prompt wie dort |
+| `haus` | `src/assets/sims/folgen-reihen/haus.webp` (aus `mittelsenkrechte/haus.webp`) | 600 × 531 | Kredit für ein Haus | Haus; Prompt wie dort |
+| `fahrrad` | `src/assets/sims/folgen-reihen/fahrrad.webp` (aus `aenderungsrate/fahrrad.webp`) | 1280 × 701 | Größere Anschaffung | Fahrrad; Prompt wie dort |
+| `schokolade` | `src/assets/sims/folgen-reihen/schokolade.webp` (aus `brueche-vergleichen/schokolade.webp`) | 777 × 476 | Immer wieder die Hälfte | Tafel; Prompt wie dort |
+| `kuchen` | `src/assets/sims/folgen-reihen/blechkuchen.webp` (aus `bruchteile/blechkuchen.webp`) | 1400 × 1000 | Ein Stück vom Rest | Blechkuchen; Prompt wie dort |
+| `karten` | `src/assets/sims/folgen-reihen/spielkarten.webp` (aus `kellerautomat/spielkarten.webp`) | 512 × 384 | Karten stapeln | gefächerte Karten; Prompt wie dort |
+| `ziegel` | `src/assets/sims/folgen-reihen/ziegelpalette.webp` (aus `leistung/ziegelpalette.webp`) | 512 × 384 | Ziegel Schicht für Schicht | Ziegelstapel; Prompt wie dort |
+| `sonnenblume` | `src/assets/sims/folgen-reihen/sonnenblume.webp` (aus `fette/sonnenblume.webp`) | 384 × 768 | Spiralen mit Fibonacci-Zahlen | Blüte mit Spirale; Prompt wie dort |
+| `hoelzer` | `src/assets/sims/folgen-reihen/streichhoelzer.webp` | 512 × 384 | Quadrate aus Streichhölzern | drei Quadrate aus Hölzern; Prompt Runde 153 Nr. 1 |
+| `tische` | `src/assets/sims/folgen-reihen/tischreihe.webp` | 512 × 384 | Tische in einer Reihe | Tischreihe mit Plätzen; Prompt Runde 153 Nr. 2 |
+| `kino` | `src/assets/sims/folgen-reihen/kinosessel.webp` | 512 × 384 | Sitzreihen hintereinander | Sitzreihen; Prompt Runde 153 Nr. 3 |
+| `kegel` | `src/assets/sims/folgen-reihen/kegel-aufstellung.webp` | 512 × 384 | 1 + 2 + 3 + 4 Kegel | vier Reihen Kegel; Prompt Runde 153 Nr. 4 |
+| `reisbrett` | `src/assets/sims/folgen-reihen/schachbrett-reis.webp` | 512 × 384 | Reis auf dem Schachbrett | Schachfeld mit Körnern; Prompt Runde 153 Nr. 5 |
+| `kaninchen` | `src/assets/sims/folgen-reihen/kaninchen.webp` | 512 × 384 | Fibonaccis Kaninchen | zwei Kaninchen; Prompt Runde 153 Nr. 6 |
+| `zapfen` | `src/assets/sims/folgen-reihen/tannenzapfen.webp` | 512 × 384 | Spiralen am Zapfen | Zapfen mit Schuppen; Prompt Runde 153 Nr. 7 |
+| `romanesco` | `src/assets/sims/folgen-reihen/romanesco.webp` | 512 × 384 | Kleine Teile wie das Ganze | gestufte Spitzen; Prompt Runde 153 Nr. 8 |
+| `flummi` | `src/assets/sims/folgen-reihen/flummi.webp` | 512 × 384 | Flummi | Ball mit Sprungbahn; Prompt Runde 153 Nr. 9 |
+| `rechner` | `src/assets/sims/folgen-reihen/taschenrechner.webp` | 512 × 384 | Mit Zahlen nachrechnen | Taschenrechner; Prompt Runde 153 Nr. 10 |
+| `muenzglas` | `src/assets/sims/folgen-reihen/muenzglas.webp` | 512 × 384 | Erspartes im Glas | Glas mit Münzen; Prompt Runde 153 Nr. 11 |
+| `bandmass` | `src/assets/sims/folgen-reihen/bandmass.webp` | 512 × 384 | Weg messen | aufgerolltes Band; Prompt Runde 153 Nr. 12 |

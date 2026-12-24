@@ -1171,6 +1171,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'folgen-reihen',
+            status: 'ready',
+            slug: L('folgen-und-reihen-grenzwert', 'sequences-and-series-limit'),
+            title: L('Folgen und Reihen: Grenzwert und Summe', 'Sequences and series: limit and sum'),
+            summary: L(
+              'Kommen die Glieder einer Folge einer Zahl beliebig nahe? Ein Streifen um den Grenzwert zeigt es. Teilsummen verraten, ob eine unendliche Summe einen Wert hat.',
+              'Do the terms of a sequence get close to a number? A strip around the limit shows it. Partial sums reveal whether an infinite sum has a value.',
+            ),
+            grades: [10, 12],
+            kmk: ['M-L4', 'M-K2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Folge', 'Zahlenfolge', 'Folgenglied', 'arithmetische Folge', 'geometrische Folge', 'explizit', 'rekursiv', 'Fibonacci', 'Grenzwert', 'Konvergenz', 'Divergenz', 'ε-Umgebung', 'Nullfolge', 'Eulersche Zahl', 'Reihe', 'Teilsumme', 'geometrische Reihe', 'harmonische Reihe', 'Gaußsche Summenformel', 'unendliche Summe', 'periodische Dezimalzahl', 'Koch-Kurve', 'Sparplan', 'Kredit'],
+              ['sequence', 'term', 'arithmetic sequence', 'geometric sequence', 'explicit', 'recursive', 'Fibonacci', 'limit', 'convergence', 'divergence', 'ε-neighbourhood', 'null sequence', "Euler's number", 'series', 'partial sum', 'geometric series', 'harmonic series', "Gauss's sum formula", 'infinite sum', 'recurring decimal', 'Koch curve', 'savings plan', 'loan'],
+            ),
+          },
+          {
             id: 'grenzverhalten',
             status: 'ready',
             slug: L('grenzverhalten-asymptoten', 'limits-and-asymptotes'),
