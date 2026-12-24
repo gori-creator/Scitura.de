@@ -14,6 +14,7 @@ export * from './ions';
 export * from './crystals';
 export * from './molecule';
 export * from './molecule-draw';
+export * from './molecule3d';
 export * from './skeletal-check';
 export * from './mechanism';
 export * from './energy';
