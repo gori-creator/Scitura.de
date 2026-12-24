@@ -425,7 +425,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.10',
         title: L('Quantenmechanische Atomvorstellung II', 'Quantum view of the atom II'),
         summary: L('Franck-Hertz-Versuch, Resonanzabsorption, Lumineszenz, Laser und Spektralanalyse.', 'The Franck–Hertz experiment, resonance absorption, luminescence, lasers and spectral analysis.'),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'laser'],
       },
       {
         code: 'GF-W.11',
@@ -443,6 +443,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'GF-W.13',
         title: L('Elementarteilchenphysik', 'Particle physics'),
         summary: L('Fundamentalteilchen und Wechselwirkungen, Standardmodell und offene Fragen.', 'Fundamental particles and interactions, the Standard Model and open questions.'),
+        simulations: ['standardmodell'],
       },
       {
         code: 'GF-W.14',
@@ -691,7 +692,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.11',
         title: L('Quantenmechanische Atomvorstellung II', 'Quantum view of the atom II'),
         summary: L('Franck-Hertz-Versuch, Resonanzabsorption, Lumineszenz, Laser und Spektralanalyse.', 'The Franck–Hertz experiment, resonance absorption, luminescence, lasers and spectral analysis.'),
-        simulations: ['linienspektren'],
+        simulations: ['linienspektren', 'laser'],
       },
       {
         code: 'LF-W.12',
@@ -703,6 +704,7 @@ const QP_UNITS: CurriculumUnit[] = [
         code: 'LF-W.13',
         title: L('Elementarteilchenphysik', 'Particle physics'),
         summary: L('Standardmodell, fundamentale Wechselwirkungen, experimentelle Befunde und offene Fragen.', 'The Standard Model, fundamental interactions, experimental findings and open questions.'),
+        simulations: ['standardmodell'],
       },
       {
         code: 'LF-W.14',

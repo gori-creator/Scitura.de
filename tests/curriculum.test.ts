@@ -350,6 +350,7 @@ describe('Länder-Lehrpläne', () => {
       leuchtmittel: 'Leuchtmittel (Glühlampe, Leuchtstofflampe, LED) kommen im Chemie-Lehrplan nicht vor.',
     },
     'sachsen-gymnasium-physik': {
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       magnete: 'In den erfassten Lernbereichen kommen Dauermagnete nicht vor (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -362,6 +363,7 @@ describe('Länder-Lehrpläne', () => {
       schall: 'Akustik erst als Wahlthema in 12/13; die Simulation ist für Klasse 5 bis 11 gedacht.',
     },
     'baden-wuerttemberg-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       konfidenzintervall: 'Prognose- und Konfidenzintervalle nicht im Lehrplan (nur Hypothesentests bzw. Sigma-Regeln der Normalverteilung)',
@@ -369,6 +371,7 @@ describe('Länder-Lehrpläne', () => {
       kegelschnitte: 'Kegelschnitte nicht im Lehrplan (Ortslinien nur in Klasse 7/8 mit Kreis und Mittelsenkrechte)',
     },
     'bayern-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       konfidenzintervall: 'Prognose- und Konfidenzintervalle nicht im Lehrplan (nur Hypothesentests bzw. Sigma-Regeln der Normalverteilung)',
@@ -379,9 +382,11 @@ describe('Länder-Lehrpläne', () => {
       'matrix-abbildungen': 'Matrizen nicht im LehrplanPLUS',
     },
     'bayern-gymnasium-physik': {
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
       'doppler-effekt': 'nur in der Lehrplanalternative Astrophysik (Jgst. 13), die nicht abgebildet ist',
     },
     'berlin-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
@@ -394,6 +399,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'berlin-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -409,6 +416,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Rahmenlehrplan der Oberstufe',
     },
     'brandenburg-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
@@ -421,6 +429,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'brandenburg-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -436,6 +446,8 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Rahmenlehrplan der Oberstufe',
     },
     'bremen-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
@@ -450,6 +462,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'bremen-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -462,6 +475,8 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Bildungsplan der Oberstufe',
     },
     'hamburg-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
       kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan',
@@ -472,6 +487,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'hamburg-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       waermekraftmaschine: 'Wärmekraftmaschinen, Wärmepumpen und Entropie werden in den erfassten Lernbereichen nicht genannt.',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
@@ -487,6 +504,7 @@ describe('Länder-Lehrpläne', () => {
       gasgesetze: 'Gasgesetze nicht im Bildungsplan (Sek. I nur Temperatur im Teilchenmodell)',
     },
     'hessen-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan',
       ziegenproblem: 'kein passender Schwerpunkt',
       'monte-carlo-pi': 'kein passender Schwerpunkt',
@@ -496,9 +514,12 @@ describe('Länder-Lehrpläne', () => {
     },
     'hessen-gymnasium-physik': {
       stroemung: 'Strömungen und Tragflügel werden nicht genannt; Luftwiderstand steht nur beim Fall (dafür freier-fall). Zuordnung bitte am Lehrplan prüfen.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       'doppler-effekt': 'kein passender Schwerpunkt (siehe docs/lehrplaene/hessen-gymnasium-physik.md)',
     },
     'mecklenburg-vorpommern-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       'newton-verfahren': 'Näherungsverfahren für Nullstellen kommen in den Rahmenplänen nicht vor.',
       konfidenzintervall: 'Konfidenzintervalle kommen nicht vor; im Leistungskurs nur Hypothesentests.',
       'komplexe-zahlen': 'Komplexe Zahlen kommen in den Rahmenplänen nicht vor.',
@@ -511,6 +532,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'mecklenburg-vorpommern-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -532,6 +554,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'niedersachsen-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
@@ -545,6 +569,7 @@ describe('Länder-Lehrpläne', () => {
       zeitdilatation: 'Spezielle Relativitätstheorie nicht im Kerncurriculum',
     },
     'nordrhein-westfalen-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       ungleichungen: 'Ungleichungen werden im Lehrplan nicht eigens genannt (nur Gleichungen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
@@ -561,12 +586,15 @@ describe('Länder-Lehrpläne', () => {
     },
     'nordrhein-westfalen-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Nur „Universum“ in Klasse 7–10 (Sterne, Lichtjahre); Kosmologie und Hubble-Beziehung fehlen.',
       'diode-transistor': 'Halbleiter, Diode und Transistor nicht im Kernlehrplan (siehe docs/lehrplaene/nordrhein-westfalen-gymnasium-physik.md)',
       'doppler-effekt': 'Doppler-Effekt nicht im Kernlehrplan (siehe docs/lehrplaene/nordrhein-westfalen-gymnasium-physik.md)',
     },
     'rheinland-pfalz-gymnasium-mathematik': {
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
       kegelschnitte: 'Kegelschnitte und Ortslinien von Ellipse/Parabel/Hyperbel nicht im Lehrplan',
@@ -574,6 +602,7 @@ describe('Länder-Lehrpläne', () => {
       'fourier-reihen': 'nicht im Lehrplan (Hochschule)',
     },
     'saarland-gymnasium-mathematik': {
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       konfidenzintervall: 'Prognose- und Konfidenzintervalle nicht im Lehrplan (nur Hypothesentests bzw. Sigma-Regeln der Normalverteilung)',
@@ -585,6 +614,8 @@ describe('Länder-Lehrpläne', () => {
     },
     'saarland-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       minkowski: 'Spezielle Relativitätstheorie mit Raum-Zeit-Diagrammen kommt in den erfassten Lernbereichen nicht vor.',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
@@ -601,6 +632,7 @@ describe('Länder-Lehrpläne', () => {
       cavalieri: 'Prinzip von Cavalieri nicht im Lehrplan',
     },
     'sachsen-anhalt-gymnasium-mathematik': {
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
@@ -614,12 +646,15 @@ describe('Länder-Lehrpläne', () => {
     },
     'sachsen-anhalt-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       hubble: 'Kosmologie, Rotverschiebung und Hubble-Beziehung kommen im Lehrplan nicht vor.',
       'hr-diagramm': 'Astrophysik und Sterne kommen in den erfassten Lernbereichen nicht vor (bitte am Lehrplan prüfen).',
       'doppler-effekt': 'Doppler-Effekt nicht im Fachlehrplan (siehe docs/lehrplaene/sachsen-anhalt-gymnasium-physik.md)',
     },
     'schleswig-holstein-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
       uebergangsmatrizen: 'Übergangsmatrizen und Markov-Ketten nicht im Lehrplan',
       richtungsfeld: 'Differenzialgleichungen und Richtungsfelder nicht im Lehrplan',
       'komplexe-zahlen': 'Komplexe Zahlen nicht im Lehrplan',
@@ -633,6 +668,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'schleswig-holstein-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      laser: 'Laser (Besetzungsinversion, stimulierte Emission) kommt in den erfassten Lernbereichen nicht ausdrücklich vor.',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       leistung: 'Mechanische Arbeit und Leistung sind in den erfassten Lernbereichen nicht ausdrücklich genannt.',
       stromwirkungen: 'Wirkungen und Gefahren des Stroms sind in den erfassten Lernbereichen nicht ausdrücklich genannt (ggf. im Fach Naturwissenschaften 5/6).',
@@ -640,6 +676,8 @@ describe('Länder-Lehrpläne', () => {
       hebelgesetz: 'Hebel und Drehmoment nicht in den Fachanforderungen (siehe docs/lehrplaene/schleswig-holstein-gymnasium-physik.md)',
     },
     'thueringen-gymnasium-mathematik': {
+      kreisgleichung: 'Die Kreisgleichung in der Ebene kommt in den erfassten Lernbereichen nicht vor.',
+      'uneigentliche-integrale': 'Uneigentliche Integrale werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
       ungleichungen: 'Ungleichungen nur in der Lernausgangslage (Grundschule) genannt, kein eigenes Ziel im Lehrplan.',
       cavalieri: 'Prinzip von Cavalieri nicht im Lehrplan.',
       'polstellen-asymptoten': 'Gebrochenrationale Funktionen nicht im Lehrplan (Asymptoten nur bei Potenzfunktionen in Klasse 10).',
@@ -661,6 +699,7 @@ describe('Länder-Lehrpläne', () => {
     },
     'thueringen-gymnasium-physik': {
       stroemung: 'Strömungen, Bernoulli-Gleichung und Auftrieb am Tragflügel werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
+      standardmodell: 'Elementarteilchen und Standardmodell kommen in den erfassten Lernbereichen nicht vor (Kernaufbau nur bis Proton und Neutron).',
       schleifenbahn: 'Scheinbare Planetenbewegung, Schleifenbahnen und Weltbilder kommen in den erfassten Lernbereichen der Klassen 9 bis 13 nicht vor (bitte am Lehrplan prüfen).',
       drehimpuls: 'Drehimpuls und Trägheitsmoment werden in den erfassten Lernbereichen nicht genannt (bitte am Lehrplan prüfen).',
     },

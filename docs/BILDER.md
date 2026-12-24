@@ -2,6 +2,45 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Laser (Runde 149, 24.12.2026)
+
+Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 149“. Ersatzgrafiken: `src/simulations/physik/laser/tiles.ts`.
+
+| Bild | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+| --- | --- | --- | --- | --- |
+| `optiklaser` | `src/assets/sims/laser/optiklaser.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/doppelspalt/laser.webp` (Prompt dort) |
+| `gluehlampe` | `src/assets/sims/laser/gluehlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/gluehlampe.webp` (Prompt dort) |
+| `led` | `src/assets/sims/laser/led-lampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/stromwirkungen/led-lampe.webp` (Prompt dort) |
+| `halogen` | `src/assets/sims/laser/halogenlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/halogenlampe.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/laser/sonne.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/leuchtmittel/sonne.webp` (Prompt dort) |
+| `taschenlampe` | `src/assets/sims/laser/taschenlampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/minkowski/taschenlampe.webp` (Prompt dort) |
+| `mond` | `src/assets/sims/laser/mond.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/minkowski/mond.webp` (Prompt dort) |
+| `cd` | `src/assets/sims/laser/cd.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/mach-zehnder/cd.webp` (Prompt dort) |
+| `auge` | `src/assets/sims/laser/auge.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/reflexion/auge.webp` (Prompt dort) |
+| `scanner` | `src/assets/sims/laser/kassenscanner.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/suchen/kassenscanner.webp` (Prompt dort) |
+| `lineal` | `src/assets/sims/laser/lineal.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/lineal.webp` (Prompt dort) |
+| `natrium` | `src/assets/sims/laser/natriumdampflampe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/schalenmodell/natriumdampflampe.webp` (Prompt dort) |
+| `neon` | `src/assets/sims/laser/neonroehre.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/atombau/neonroehre.webp` (Prompt dort) |
+| `prisma` | `src/assets/sims/laser/prisma.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/linienspektren/prisma.webp` (Prompt dort) |
+| `leuchte` | `src/assets/sims/laser/experimentierleuchte.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/polarisation/experimentierleuchte.webp` (Prompt dort) |
+| `oszilloskop` | `src/assets/sims/laser/oszilloskop.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/teilchen-felder/oszilloskop.webp` (Prompt dort) |
+| `wand` | `src/assets/sims/laser/ziegelwand.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/pythagoras/ziegelwand.webp` (Prompt dort) |
+| `lupe` | `src/assets/sims/laser/lupe.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/lupe.webp` (Prompt dort) |
+| `blech` | `src/assets/sims/laser/stahlblech.webp` | wie Vorlage | `laser`: Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/korrosion/stahlblech.webp` (Prompt dort) |
+| `hene` | `src/assets/sims/laser/he-ne-roehre.webp` | 512 × 384 | `laser`: Resonator, Atom, Besetzung, Licht | gezeichnete Glasröhre mit Endfenstern; Prompt: A helium-neon laser tube lying horizontally, a thin clear glass tube with a narrower inner capillary and metal end caps, switched off, no beam, no light emerging (Runde 149) |
+| `pointer` | `src/assets/sims/laser/laserpointer.webp` | 512 × 384 | `laser`: Atom, Licht, Sicherheit, Üben | gezeichneter Stift; Prompt: A plain pen-shaped laser pointer in dark metal, switched off, lying diagonally, no beam, the aperture not facing the camera (Runde 149) |
+| `rubin` | `src/assets/sims/laser/rubinstab.webp` | 512 × 384 | `laser`: Atom, Besetzung, Üben | gezeichneter roter Stab; Prompt: A polished cylindrical ruby laser rod of deep red transparent crystal, lying diagonally (Runde 149) |
+| `blitz` | `src/assets/sims/laser/blitzlampe.webp` | 512 × 384 | `laser`: Besetzung, Üben | gezeichnete Wendel; Prompt: A spiral-shaped xenon flash lamp made of clear glass with metal terminals, not lit (Runde 149) |
+| `ndyag` | `src/assets/sims/laser/nd-yag-stab.webp` | 512 × 384 | `laser`: Besetzung, Üben | gezeichneter blasser Stab; Prompt: A polished cylindrical Nd:YAG laser rod, pale lilac transparent crystal, lying diagonally (Runde 149) |
+| `diode` | `src/assets/sims/laser/laserdiode.webp` | 512 × 384 | `laser`: Besetzung, Licht, Anwendungen, Üben | gezeichnetes Gehäuse mit drei Beinen; Prompt: A small metal can laser diode with three wire legs, switched off, macro view from a side angle (Runde 149) |
+| `spiegel` | `src/assets/sims/laser/laserspiegel.webp` | 512 × 384 | `laser`: Besetzung, Resonator, Anwendungen, Üben | gezeichneter Spiegel im Halter; Prompt: A round laser mirror in a black adjustable kinematic mount on a short post, the mirror surface showing a faint coloured coating, seen at an angle (Runde 149) |
+| `messer` | `src/assets/sims/laser/laser-entfernungsmesser.webp` | 512 × 384 | `laser`: Anwendungen, Üben | gezeichnetes Handgerät; Prompt: A generic handheld laser distance measuring device with a blank dark display, switched off, no beam, no company name (Runde 149) |
+| `drucker` | `src/assets/sims/laser/laserdrucker.webp` | 512 × 384 | `laser`: Anwendungen, Üben | gezeichneter Drucker; Prompt: A compact generic office laser printer in grey and white with a sheet of blank paper in the output tray, no company name (Runde 149) |
+| `schneider` | `src/assets/sims/laser/laserschneider.webp` | 512 × 384 | `laser`: Anwendungen | gezeichneter Kasten mit Fenster; Prompt: A generic enclosed laser cutting machine with a closed tinted safety window, a metal sheet visible inside, no beam, no company name (Runde 149) |
+| `brille` | `src/assets/sims/laser/laserschutzbrille.webp` | 512 × 384 | `laser`: Anwendungen, Sicherheit, Üben | gezeichnete Brille; Prompt: A pair of laser safety goggles with green tinted lenses and a black wraparound frame, no printing (Runde 149) |
+| `glasfaser` | `src/assets/sims/laser/glasfaserkabel.webp` | 512 × 384 | `laser`: Resonator, Licht, Üben | gezeichnetes Bündel; Prompt: A bundle of optical fibres with loose glowing tips in blue and white, with a yellow fibre patch cable beside it, no connector labels (Runde 149) |
+| `warnschild` | `src/assets/sims/laser/laserwarnzeichen.webp` | 512 × 384 | `laser`: Sicherheit, Üben | gezeichnetes gelbes Dreieck mit Strahlensymbol; Prompt: A yellow triangular metal warning sign with the black laser radiation symbol (a starburst with one long ray), no text, seen from the front (Runde 149) |
+
 ## So werden Bilder eingebunden
 
 1. Bild mit dem Prompt unten erzeugen (die Prompts sind auf Englisch, weil die meisten Bildgeneratoren damit am besten arbeiten).
@@ -7041,3 +7080,122 @@ Steckbrief: `docs/steckbriefe/stroemung.md`. Ablage `src/assets/sims/stroemung/`
 | `profil` | `src/assets/sims/stroemung/fluegelprofil.webp` | 512 × 384 | Tragflügel | Profil auf Stab; Prompt: A wooden cambered wing section model mounted on a thin metal rod and a small base, seen from the side, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `rauch` | `src/assets/sims/stroemung/kerzenrauch.webp` | 512 × 384 | Laminar; Üben | Docht mit Rauchfaden; Prompt: A just-blown-out candle whose smoke rises first as a smooth thin thread and breaks into swirls higher up, plain candle, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
 | `segler` | `src/assets/sims/stroemung/segelflugzeug.webp` | 512 × 384 | Tragflügel; Üben | Segelflugzeug mit langen Flügeln; Prompt: A white glider plane with very long slender wings seen from a slightly raised side angle, no registration letters, centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels |
+## Kreisgleichung (`kreisgleichung`)
+
+Steckbrief: `docs/steckbriefe/kreisgleichung.md`. 19 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 150 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 150 Nr. 13, bis dahin `thumb.svg`. Kreise, Geraden, Koordinatensysteme und Flächenbilder sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `cd` | `src/assets/sims/kreisgleichung/cd.webp` (aus `kreiszahl-pi/cd.webp`) | 482 × 482 | Allgemeine Form, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Scheibe mit Loch; Prompt wie dort |
+| `teller` | `src/assets/sims/kreisgleichung/teller.webp` (aus `kreiszahl-pi/teller.webp`) | 482 × 482 | Fehler-Ansicht, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Teller; Prompt wie dort |
+| `pizza` | `src/assets/sims/kreisgleichung/pizza.webp` (aus `kreiszahl-pi/pizza.webp`) | 481 × 481 | Allgemeine Form, Sekante, Üben | gezeichnete Ersatzgrafik: Pizza; Prompt wie dort |
+| `uhr` | `src/assets/sims/kreisgleichung/wanduhr.webp` (aus `kreiszahl-pi/wanduhr.webp`) | 480 × 480 | Kreisgleichung, Üben | gezeichnete Ersatzgrafik: Zifferblatt; Prompt wie dort |
+| `rad` | `src/assets/sims/kreisgleichung/fahrradrad.webp` (aus `kreiszahl-pi/fahrradrad.webp`) | 640 × 640 | Allgemeine Form, Üben | gezeichnete Ersatzgrafik: Speichenrad; Prompt wie dort |
+| `schuessel` | `src/assets/sims/kreisgleichung/satellitenschuessel.webp` (aus `kegelschnitte/satellitenschuessel.webp`) | 605 × 601 | Reserve, Üben | gezeichnete Ersatzgrafik: Parabolschüssel; Prompt wie dort |
+| `geodreieck` | `src/assets/sims/kreisgleichung/geodreieck.webp` (aus `thales/geodreieck.webp`) | 499 × 367 | Allgemeine Form, Tangenten, Üben | gezeichnete Ersatzgrafik: Geodreieck; Prompt wie dort |
+| `strommast` | `src/assets/sims/kreisgleichung/hochspannungsmast.webp` (aus `energieversorgung/hochspannungsmast.webp`) | 384 × 768 | Reserve, Üben | gezeichnete Ersatzgrafik: Gittermast; Prompt wie dort |
+| `leuchtturm` | `src/assets/sims/kreisgleichung/leuchtturm.webp` (aus `lauflaengencodierung/leuchtturm.webp`) | 512 × 384 | Tangenten von außen, Üben | gezeichnete Ersatzgrafik: Turm mit Lichtstrahlen; Prompt wie dort |
+| `teich` | `src/assets/sims/kreisgleichung/teich-von-oben.webp` (aus `strahlensaetze/teich-von-oben.webp`) | 1200 × 900 | Sekante, Üben | gezeichnete Ersatzgrafik: Teich mit Seerosen; Prompt wie dort |
+| `kompass` | `src/assets/sims/kreisgleichung/kompass.webp` (aus `lineare-regression/kompass.webp`) | 512 × 512 | Passante | gezeichnete Ersatzgrafik: Kompassnadel; Prompt wie dort |
+| `ball` | `src/assets/sims/kreisgleichung/ball.webp` (aus `quadratische-funktion/ball.webp`) | 249 × 249 | Halbkreise, Üben | gezeichnete Ersatzgrafik: Ball mit Nähten; Prompt wie dort |
+| `ring` | `src/assets/sims/kreisgleichung/ring.webp` (aus `drehimpuls/ring.webp`) | 512 × 512 | Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Fingerring; Prompt wie dort |
+| `brunnen` | `src/assets/sims/kreisgleichung/brunnen.webp` (aus `mittelsenkrechte/brunnen.webp`) | 384 × 384 | Üben | gezeichnete Ersatzgrafik: Brunnen mit Dach; Prompt wie dort |
+| `erde` | `src/assets/sims/kreisgleichung/erde.webp` (aus `kegelschnitte/erde.webp`) | 256 × 256 | Reserve | gezeichnete Ersatzgrafik: Erdkugel; Prompt wie dort |
+| `satellit` | `src/assets/sims/kreisgleichung/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 640 × 512 | Ortung | gezeichnete Ersatzgrafik: Satellit mit Solarflächen; Prompt wie dort |
+| `handy` | `src/assets/sims/kreisgleichung/handy.webp` (aus `abtasten/handy.webp`) | 265 × 565 | Handymast, Üben | gezeichnete Ersatzgrafik: Handy mit Funkbögen; Prompt wie dort |
+| `windrad` | `src/assets/sims/kreisgleichung/windrad.webp` (aus `energieversorgung/windrad.webp`) | 512 × 768 | Halbkreise, Üben | gezeichnete Ersatzgrafik: Windrad; Prompt wie dort |
+| `wagenrad` | `src/assets/sims/kreisgleichung/wagen-rad.webp` (aus `drehimpuls/wagen-rad.webp`) | 1234 × 1242 | Tangente, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Rad auf der Straße; Prompt wie dort |
+| `funkmast` | `src/assets/sims/kreisgleichung/mobilfunkmast.webp` | 512 × 384 | Handymast, Üben | gezeichnete Ersatzgrafik: Mast mit Antennen und Funkbögen; Prompt Runde 150 Nr. 1 |
+| `steinbruecke` | `src/assets/sims/kreisgleichung/steinbogenbruecke.webp` | 512 × 384 | Brückenbogen, Üben | gezeichnete Ersatzgrafik: Fahrbahn über rundem Bogen; Prompt Runde 150 Nr. 2 |
+| `tunnel` | `src/assets/sims/kreisgleichung/tunnelportal.webp` | 512 × 384 | Brückenbogen, Üben | gezeichnete Ersatzgrafik: Hügel mit rundem Portal; Prompt Runde 150 Nr. 3 |
+| `riesenrad` | `src/assets/sims/kreisgleichung/riesenrad.webp` | 512 × 384 | Gerade und Kreis (Passante), Üben | gezeichnete Ersatzgrafik: Rad mit bunten Gondeln; Prompt Runde 150 Nr. 4 |
+| `dartscheibe` | `src/assets/sims/kreisgleichung/dartscheibe.webp` | 512 × 384 | Fehler-Ansicht, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Ringe und Sektoren; Prompt Runde 150 Nr. 5 |
+| `reifen` | `src/assets/sims/kreisgleichung/gymnastikreifen.webp` | 512 × 384 | Allgemeine Form, Zwei Kreise, Üben | gezeichnete Ersatzgrafik: bunter Reifen; Prompt Runde 150 Nr. 6 |
+| `sprenger` | `src/assets/sims/kreisgleichung/rasensprenger.webp` | 512 × 384 | Lernmaterial-Reserve, Üben | gezeichnete Ersatzgrafik: Sprenger mit Wasserbögen; Prompt Runde 150 Nr. 7 |
+| `seismograph` | `src/assets/sims/kreisgleichung/seismograph.webp` | 512 × 384 | Ortung | gezeichnete Ersatzgrafik: Messgerät mit Kurve; Prompt Runde 150 Nr. 8 |
+| `wellen` | `src/assets/sims/kreisgleichung/wasserringe.webp` | 512 × 384 | Zwei Kreise, Üben | gezeichnete Ersatzgrafik: Ringe um einen Tropfen; Prompt Runde 150 Nr. 9 |
+| `schleifer` | `src/assets/sims/kreisgleichung/winkelschleifer.webp` | 512 × 384 | Tangenten, Gerade und Kreis, Üben | gezeichnete Ersatzgrafik: Schleifer mit Funken; Prompt Runde 150 Nr. 10 |
+| `hammer` | `src/assets/sims/kreisgleichung/wurfhammer.webp` | 512 × 384 | Tangenten, Üben | gezeichnete Ersatzgrafik: Kugel an Seil und Flugrichtung; Prompt Runde 150 Nr. 11 |
+| `zirkel` | `src/assets/sims/kreisgleichung/zirkel.webp` | 512 × 384 | Kreisgleichung, Üben | gezeichnete Ersatzgrafik: Zirkel mit Bogen; Prompt Runde 150 Nr. 12 |
+## Physik: Standardmodell (`standardmodell`)
+
+Steckbrief: `docs/steckbriefe/standardmodell.md`. Ablage `src/assets/sims/standardmodell/`. 24 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 noch nicht geliefert (Runde 148 Nr. 1–12); Titelbild Runde 148 Nr. 13, bis dahin `thumb.svg`. Teilchensymbole, Diagramme, Spuren und Zahlen sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik |
+|---|---|---|---|---|
+| `sonne` | `src/assets/sims/standardmodell/sonne.webp` (aus `strahlenschutz/sonne.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `erde` | `src/assets/sims/standardmodell/erde.webp` (aus `strahlenschutz/erde.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `berg` | `src/assets/sims/standardmodell/berg.webp` (aus `strahlenschutz/berg.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `flugzeug` | `src/assets/sims/standardmodell/flugzeug.webp` (aus `strahlenschutz/flugzeug.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `banane` | `src/assets/sims/standardmodell/banane.webp` (aus `strahlenschutz/banane.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `wasser` | `src/assets/sims/standardmodell/wasser.webp` (aus `strahlenschutz/wasser.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `bleiblock` | `src/assets/sims/standardmodell/bleiblock.webp` (aus `strahlenschutz/bleiblock.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `zaehlrohr` | `src/assets/sims/standardmodell/zaehlrohr.webp` (aus `strahlenschutz/zaehlrohr.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `zaehlgeraet` | `src/assets/sims/standardmodell/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `apfel` | `src/assets/sims/standardmodell/apfel.webp` (aus `strahlenschutz/apfel.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `gluehlampe` | `src/assets/sims/standardmodell/gluehlampe.webp` (aus `roentgen/gluehlampe.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `oszilloskop` | `src/assets/sims/standardmodell/oszilloskop.webp` (aus `teilchen-felder/oszilloskop.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `laser` | `src/assets/sims/standardmodell/laser.webp` (aus `doppelspalt/laser.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `pellets` | `src/assets/sims/standardmodell/uran-pellets.webp` (aus `kernspaltung/uran-pellets.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `reaktor` | `src/assets/sims/standardmodell/reaktordruckbehaelter.webp` (aus `kernspaltung/reaktordruckbehaelter.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `goldfolie` | `src/assets/sims/standardmodell/goldfolie.webp` (aus `atombau/goldfolie.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `stadion` | `src/assets/sims/standardmodell/stadion.webp` (aus `atombau/stadion.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `uranerz` | `src/assets/sims/standardmodell/uranerz.webp` (aus `atombau/uranerz.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `fadenstrahl` | `src/assets/sims/standardmodell/fadenstrahlrohr.webp` (aus `lorentzkraft/fadenstrahlrohr.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `spule` | `src/assets/sims/standardmodell/kupferspule.webp` (aus `magnetfeld-spule/kupferspule.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `atmosphaere` | `src/assets/sims/standardmodell/atmosphaere.webp` (aus `zeitdilatation/atmosphaere.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `waage` | `src/assets/sims/standardmodell/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `magnet` | `src/assets/sims/standardmodell/stabmagnet.webp` (aus `induktion/stabmagnet.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `lupe` | `src/assets/sims/standardmodell/lupe.webp` (aus `potentialtopf/lupe.webp`) | wie dort | Ansichten und Üben | gezeichnet (`tiles.ts`) |
+| `tunnel` | `src/assets/sims/standardmodell/beschleunigertunnel.webp` | 512 × 384 | Teilchentafel, Hadronen, Wechselwirkungen, Üben | Tunnel mit Röhre |
+| `detektor` | `src/assets/sims/standardmodell/teilchendetektor.webp` | 512 × 384 | Teilchentafel, Wechselwirkungen, Nachweis, Üben | Ringe mit Speichen |
+| `blasenkammer` | `src/assets/sims/standardmodell/blasenkammer.webp` | 512 × 384 | Hadronen, Erhaltungssätze, Nachweis, Üben | runde Scheibe mit Spiralspuren |
+| `nebelkammer` | `src/assets/sims/standardmodell/nebelkammer.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | Glaskasten mit Spuren |
+| `photomultiplier` | `src/assets/sims/standardmodell/photomultiplier.webp` | 512 × 384 | Nachweis | Kolben mit Kontaktstiften |
+| `neutrinotank` | `src/assets/sims/standardmodell/neutrinotank.webp` | 512 × 384 | Teilchentafel, Wechselwirkungen, Erhaltungssätze, Üben | Behälter mit goldenen Punkten |
+| `silizium` | `src/assets/sims/standardmodell/siliziumdetektor.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | Platte mit Streifen |
+| `kristall` | `src/assets/sims/standardmodell/kalorimeterkristall.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | klarer schräger Stab |
+| `pet` | `src/assets/sims/standardmodell/pet-scanner.webp` | 512 × 384 | Beta-Zerfall, Erhaltungssätze, Nachweis, Üben | Ring mit Liege |
+| `dipol` | `src/assets/sims/standardmodell/dipolmagnet.webp` | 512 × 384 | Teilchentafel, Nachweis, Üben | blaues Rohr auf Stützen |
+| `draht` | `src/assets/sims/standardmodell/driftkammer.webp` | 512 × 384 | Nachweis | Scheibe mit gespannten Drähten |
+| `therapie` | `src/assets/sims/standardmodell/protonentherapie.webp` | 512 × 384 | Üben | große Ringanlage mit Liege |
+## Uneigentliche Integrale (`uneigentliche-integrale`)
+
+Steckbrief: `docs/steckbriefe/uneigentliche-integrale.md`. 22 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 12 neue stehen als Runde 147 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 147 Nr. 13, bis dahin `thumb.svg`. Graphen, Flächen, Tabellen und das Horn sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `strasse` | `src/assets/sims/uneigentliche-integrale/landstrasse.webp` (aus `leistung/landstrasse.webp`) | 1600 × 900 | Straße bis zum Horizont | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `gleise` | `src/assets/sims/uneigentliche-integrale/bahngleise.webp` | 512 × 384 | Gleise ohne sichtbares Ende | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 1 |
+| `sanduhr` | `src/assets/sims/uneigentliche-integrale/sanduhr.webp` (aus `kleine-schritte/sanduhr.webp`) | 512 × 768 | Immer weniger bleibt oben | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `matroschka` | `src/assets/sims/uneigentliche-integrale/matroschka.webp` (aus `html-css/matroschka.webp`) | 512 × 384 | Jede Puppe kleiner als die vorige | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `buecher` | `src/assets/sims/uneigentliche-integrale/buecherstapel.webp` | 512 × 384 | Überhang aus Büchern | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 2 |
+| `schnecke` | `src/assets/sims/uneigentliche-integrale/schnecke.webp` | 512 × 384 | Langsam, aber ohne Halt | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 3 |
+| `stecknadel` | `src/assets/sims/uneigentliche-integrale/stecknadel.webp` (aus `k-means/stecknadel.webp`) | 400 × 400 | Schmal und spitz | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sendemast` | `src/assets/sims/uneigentliche-integrale/sendemast.webp` | 384 × 512 | Hoch und schlank | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 4 |
+| `lupe` | `src/assets/sims/uneigentliche-integrale/lupe.webp` (aus `massstab/lupe.webp`) | 1000 × 994 | Ganz nah an den Pol | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `sandkorn` | `src/assets/sims/uneigentliche-integrale/sandkorn.webp` (aus `zehnerpotenzen/sandkorn.webp`) | 1280 × 973 | Winziges ε | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `waage` | `src/assets/sims/uneigentliche-integrale/balkenwaage.webp` (aus `einheiten/balkenwaage.webp`) | 768 × 640 | Beide Seiten einzeln | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `wippe` | `src/assets/sims/uneigentliche-integrale/wippe.webp` | 512 × 384 | Gleichgewicht ist kein Beweis | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 5 |
+| `glocke` | `src/assets/sims/uneigentliche-integrale/kirchenglocke.webp` | 512 × 512 | Glockenförmige Kurven | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 6 |
+| `trompete` | `src/assets/sims/uneigentliche-integrale/trompete.webp` (aus `rotationskoerper/trompete.webp`) | 713 × 248 | Trichter einer Trompete | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `waldhorn` | `src/assets/sims/uneigentliche-integrale/waldhorn.webp` | 512 × 384 | Waldhorn mit weitem Trichter | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 7 |
+| `farbeimer` | `src/assets/sims/uneigentliche-integrale/farbeimer.webp` (aus `vergroessern/farbeimer.webp`) | 1055 × 1226 | Farbe zum Füllen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `pinsel` | `src/assets/sims/uneigentliche-integrale/farbpinsel.webp` | 384 × 512 | Farbe zum Streichen | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 8 |
+| `wassertank` | `src/assets/sims/uneigentliche-integrale/wassertank.webp` (aus `aenderungsrate/wassertank.webp`) | 640 × 512 | Endlich viel Inhalt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zaehlgeraet` | `src/assets/sims/uneigentliche-integrale/zaehlgeraet.webp` (aus `strahlenschutz/zaehlgeraet.webp`) | 1277 × 886 | Zählgerät für Impulse | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zaehlrohr` | `src/assets/sims/uneigentliche-integrale/zaehlrohr.webp` (aus `radioaktiver-zerfall/zaehlrohr.webp`) | 1600 × 181 | Zählrohr | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `stoppuhr` | `src/assets/sims/uneigentliche-integrale/stoppuhr.webp` (aus `kleine-schritte/stoppuhr.webp`) | 384 × 384 | Wartezeit messen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `telefon` | `src/assets/sims/uneigentliche-integrale/telefon.webp` | 512 × 384 | Warten auf den Anruf | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 9 |
+| `erde` | `src/assets/sims/uneigentliche-integrale/erde.webp` (aus `planetenbahnen/erde.webp`) | 256 × 256 | Erde | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `mond` | `src/assets/sims/uneigentliche-integrale/mond.webp` (aus `em-spektrum/mond.webp`) | 512 × 512 | Mond | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `mars` | `src/assets/sims/uneigentliche-integrale/mars.webp` | 512 × 512 | Mars | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 10 |
+| `rakete` | `src/assets/sims/uneigentliche-integrale/traegerrakete.webp` | 384 × 512 | Rakete beim Start | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 11 |
+| `satellit` | `src/assets/sims/uneigentliche-integrale/gps-satellit.webp` (aus `zeitdilatation/gps-satellit.webp`) | 640 × 512 | Satellit weit draußen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `station` | `src/assets/sims/uneigentliche-integrale/raumstation.webp` (aus `zehnerpotenzen/raumstation.webp`) | 1280 × 606 | Station in der Umlaufbahn | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `tablette` | `src/assets/sims/uneigentliche-integrale/tablette.webp` (aus `arzneimittel/tablette.webp`) | 384 × 256 | Eine Tablette | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `tabletten` | `src/assets/sims/uneigentliche-integrale/tabletten.webp` (aus `exponentielles-wachstum/tabletten.webp`) | 487 × 297 | Tablettenstreifen | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `infusion` | `src/assets/sims/uneigentliche-integrale/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Infusionsbeutel | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `blutprobe` | `src/assets/sims/uneigentliche-integrale/blutroehrchen.webp` | 512 × 384 | Blutproben messen die Konzentration | gezeichnete Ersatzgrafik; Prompt Runde 147 Nr. 12 |
+| `notizblock` | `src/assets/sims/uneigentliche-integrale/notizblock.webp` (aus `html-css/notizblock.webp`) | 512 × 384 | Stammfunktion zuerst | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `laptop` | `src/assets/sims/uneigentliche-integrale/laptop.webp` (aus `tabellenkalkulation/laptop.webp`) | 512 × 384 | Tabelle am Rechner | gezeichnete Ersatzgrafik; Prompt wie dort |
