@@ -21,7 +21,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (PR #315) | `ausbau/stromwirkungen` |
 | `ungleichungen` | Lineare Ungleichungen (Mathe) | Mathe | 6–9 | fertig (PR #316) | `ausbau/ungleichungen` |
 | `leistung` | Arbeit und Leistung | Physik | 7–11 | fertig (PR #319) | `ausbau/leistung` |
-| `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
+| `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
 | `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
 | `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/teilchen-felder` |

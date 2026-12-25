@@ -78,7 +78,11 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
       const w = Math.min(r.w - 20, 360);
       const amp = Math.min(r.h * 0.22, 36);
       const x0 = cx - w / 2;
-      if (s.wave === 'sound' || s.wave === 'spring') {
+      if (s.wave === 'light' || s.wave === 'radio' || s.wave === 'sound') {
+        // Wellenart nicht zeigen: Sie wäre schon die Antwort
+        segment(v, x0, cy, x0 + w, cy, v.th.series[0]!, 2, [6, 6]);
+        text(v, '?', cx, cy - 12, { size: 26, weight: 800, color: v.th.series[0]!, align: 'center' });
+      } else if (s.wave === 'spring') {
         for (let x = x0; x <= x0 + w; x += 7) {
           const xx = x + 7 * Math.sin((x - x0) / 14);
           segment(v, xx, cy - amp, xx, cy + amp, v.th.series[0]!, 2);

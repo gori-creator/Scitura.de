@@ -44,6 +44,11 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     for (let i = 0; i < 6; i++) p.path([[126, 26 + i * 13], [136, 26 + i * 13]]);
   },
   glasses: (p) => spectacles(p, 62, p.fill(5, 0.7)),
+  diamond: (p) => {
+    p.path([[46, 28], [114, 28], [138, 52], [80, 108], [22, 52]], p.fill(0, 0.25), true);
+    p.path([[22, 52], [138, 52]]);
+    p.path([[46, 28], [60, 52], [80, 108], [100, 52], [114, 28]]);
+  },
   lake: (p) => {
     p.box(8, 10, 144, 100, 4, p.fill(0, 0.18));
     p.box(8, 62, 144, 48, 0, p.fill(0, 0.5));

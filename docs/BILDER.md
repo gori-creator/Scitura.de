@@ -1895,6 +1895,7 @@ Fotos in Kacheln unter den Ansichten und bei den Übungsaufgaben. Alle haben ein
 | `eye` | `src/assets/sims/polarisation/auge.webp` | Kopie aus `src/assets/sims/laser/auge.webp` (Prompt dort) | Kino | gezeichnet: Auge |
 | `sun` | `src/assets/sims/polarisation/sonne.webp` | Kopie aus `src/assets/sims/laser/sonne.webp` (Prompt dort) | Himmel | gezeichnet: Sonne |
 | `clouds` | `src/assets/sims/polarisation/wolkenhimmel.webp` | Kopie aus `src/assets/sims/solarzelle/wolkenhimmel.webp` (Prompt dort) | Üben | gezeichnet: Wolken |
+| `diamond` | `src/assets/sims/polarisation/diamant.webp` | Kopie aus `src/assets/sims/hess/diamant.webp` (Prompt dort) | Üben (Brewster-Winkel) | gezeichnet: Diamant |
 | `fish` | `src/assets/sims/polarisation/fisch.webp` | Kopie aus `src/assets/sims/brechung/fisch.webp` (Prompt dort) | Spiegelung, Huygens, Üben | gezeichnet: Fisch |
 | `laser` | `src/assets/sims/polarisation/laser.webp` | Kopie aus `src/assets/sims/brechung/laser.webp` (Prompt dort) | Huygens | gezeichnet: Laser |
 | `prisma` | `src/assets/sims/polarisation/prisma.webp` | Kopie aus `src/assets/sims/laser/prisma.webp` (Prompt dort) | Spiegelung, Huygens | gezeichnet: Prisma |

@@ -251,7 +251,7 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       [
         [txt('Wasser', 'water'), 1.33, 'lake'],
         [txt('Glas', 'glass'), 1.5, 'window'],
-        [txt('Diamant', 'diamond'), 2.42, 'glassstack'],
+        [txt('Diamant', 'diamond'), 2.42, 'diamond'],
       ] as [Loc, number, ImageKey][],
       r,
     );

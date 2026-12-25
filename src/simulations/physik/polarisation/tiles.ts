@@ -26,6 +26,7 @@ export const IMAGES = {
   fish: 'fisch.webp',
   laser: 'laser.webp',
   prisma: 'prisma.webp',
+  diamond: 'diamant.webp',
   // Runde 174
   film: 'polfilterfolien.webp',
   camfilter: 'kamera-polfilter.webp',
