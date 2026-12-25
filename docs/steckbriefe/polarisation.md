@@ -41,3 +41,8 @@
 
 - Fotos der Runde 174.
 - Die Länder-Zuordnungen sind unverändert.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten, Schwingungsrichtungen in den Zeichnungen und deutsches Lernmaterial nachgerechnet; alle Ansichten am Computer und Handy angesehen.
+- Skizze bei „Lässt sich … polarisieren?“ zeigt die Wellenart nicht mehr.
+- Offen: Filterwerte und Polarisationsgrad des Himmels sind Richtwerte; Tastaturbedienung und Screenreader.
