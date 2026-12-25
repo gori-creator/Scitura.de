@@ -7726,6 +7726,31 @@ Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulatione
 | `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
 | `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
 
+## Funktionen mit zwei Veränderlichen (`funktionen-zwei-variablen`)
+
+Steckbrief: `docs/steckbriefe/funktionen-zwei-variablen.md`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 2 Motive sind für andere Simulationen schon bestellt, 9 neue stehen als Runde 165 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 165 Nr. 10, bis dahin `thumb.svg`. Flächen, Höhenlinien, Karten und Schaubilder sind immer gerechnet und gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `berg` | `src/assets/sims/funktionen-zwei-variablen/berg.webp` (aus `dynamische-systeme/berg.webp`) | 1280 × 852 | Ein Berg: Höhe über jedem Ort | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `huegel` | `src/assets/sims/funktionen-zwei-variablen/himmel-huegel.webp` (aus `dichte-auftrieb/himmel-huegel.webp`) | 1600 × 900 | Sanfte Hügel | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `kompass` | `src/assets/sims/funktionen-zwei-variablen/kompass.webp` (aus `kreisgleichung/kompass.webp`) | 512 × 512 | Die Richtung zählt | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `zelt` | `src/assets/sims/funktionen-zwei-variablen/zelt.webp` (aus `handlungsreisender/zelt.webp`) | 768 × 512 | Ebene Flächen haben überall gleiche Steigung | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `dose` | `src/assets/sims/funktionen-zwei-variablen/dose.webp` (aus `drehimpuls/dose-seitlich.webp`) | 512 × 640 | Volumen hängt von Radius und Höhe ab | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `satellit` | `src/assets/sims/funktionen-zwei-variablen/gps-satellit.webp` (aus `drehimpuls/gps-satellit.webp`) | 640 × 512 | Ein Ort: zwei Koordinaten | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `schuessel` | `src/assets/sims/funktionen-zwei-variablen/satellitenschuessel.webp` (aus `kegelschnitte/satellitenschuessel.webp`) | 605 × 601 | Ein Paraboloid als Antenne | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `messbecher` | `src/assets/sims/funktionen-zwei-variablen/messbecher.webp` (aus `brueche-rechnen/messbecher.webp`) | 487 × 349 | Messen mit kleinen Fehlern | gezeichnete Ersatzgrafik; Prompt wie dort |
+| `relief` | `src/assets/sims/funktionen-zwei-variablen/reliefmodell.webp` | 512 × 384 | Schichten als Höhenlinien | gezeichnete Ersatzgrafik; Runde 165 Nr. 1 |
+| `pass` | `src/assets/sims/funktionen-zwei-variablen/bergpass.webp` | 512 × 384 | Ein Pass ist ein Sattelpunkt | gezeichnete Ersatzgrafik; Runde 165 Nr. 2 |
+| `reitsattel` | `src/assets/sims/funktionen-zwei-variablen/reitsattel.webp` | 512 × 384 | Daher der Name Sattel | gezeichnete Ersatzgrafik; Runde 165 Nr. 3 |
+| `terrassen` | `src/assets/sims/funktionen-zwei-variablen/reisterrassen.webp` | 512 × 384 | Terrassen folgen den Höhenlinien | gezeichnete Ersatzgrafik; Runde 165 Nr. 4 |
+| `vulkan` | `src/assets/sims/funktionen-zwei-variablen/vulkankegel.webp` | 512 × 384 | Rund um den Krater: Höhenlinien | gezeichnete Ersatzgrafik; Runde 165 Nr. 5 |
+| `halfpipe` | `src/assets/sims/funktionen-zwei-variablen/halfpipe.webp` | 512 × 384 | Quer steil, längs eben | gezeichnete Ersatzgrafik; Runde 165 Nr. 6 |
+| `trichter` | `src/assets/sims/funktionen-zwei-variablen/trichter.webp` (wie `sql-abfragen/trichter.webp`) | 512 × 384 | Alles rollt zur tiefsten Stelle | gezeichnete Ersatzgrafik; Motiv schon bestellt (Runde 33 Nr. 8), nach Lieferung hierher kopieren |
+| `duene` | `src/assets/sims/funktionen-zwei-variablen/sandduene.webp` | 512 × 384 | Grat und Hang einer Düne | gezeichnete Ersatzgrafik; Runde 165 Nr. 7 |
+| `wanderschuhe` | `src/assets/sims/funktionen-zwei-variablen/wanderstiefel.webp` (wie `neuronales-netz/wanderstiefel.webp`) | 384 × 384 | Bergauf in Prozent | gezeichnete Ersatzgrafik; Motiv schon bestellt (Runde 37 Nr. 13), nach Lieferung hierher kopieren |
+| `pavillon` | `src/assets/sims/funktionen-zwei-variablen/sattelpavillon.webp` | 512 × 384 | Ein Dach als Sattelfläche | gezeichnete Ersatzgrafik; Runde 165 Nr. 8 |
+| `schale` | `src/assets/sims/funktionen-zwei-variablen/holzschale.webp` | 512 × 384 | Tiefster Punkt der Schale | gezeichnete Ersatzgrafik; Runde 165 Nr. 9 |
 ## Schönere Ansichten: Alkane, Alkene und Alkine, Alkohole, Carbonsäuren
 
 Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer und Gläser selbst oder lässt das Alltagsfoto weg; das drehbare Modell nutzt dann den Platz.
