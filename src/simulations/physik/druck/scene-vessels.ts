@@ -1,7 +1,7 @@
 /** Ansicht „Verbundene Gefäße und Wasserturm“. */
 import { scaledSprite, withAlpha, type Rect } from '../../../sim-core';
 import { bottomPressure, outflowSpeed, RHO_FRESH, tapPressure, vessels } from './model';
-import { arrow, banner, box, chips, fx, layout, nf, pressureText, say, segment, tag, text, values, type View } from './common';
+import { arrow, banner, box, chips, fx, layout, nf, say, segment, tag, text, values, type View } from './common';
 import { axes, curve, point, ticks } from './graph';
 import { photos, picture } from './tiles';
 
@@ -20,6 +20,8 @@ const NAMES = [
   ['Eimer', 'bucket'],
   ['Schüssel', 'bowl'],
 ] as const;
+
+const barText = (v: View, pa: number): string => `${v.hidden ? '?' : fx(v, pa / 1e5, 2)}\u00a0bar`;
 
 function shapes(v: View, r: Rect, s: VesselState): void {
   const g = v.g;
@@ -118,7 +120,7 @@ function tower(v: View, r: Rect, s: VesselState): void {
       }
     }
     const label = dp > 0 ? `${v.hidden ? '?' : fx(v, tapPressure(s.th, z) / 1e5, 2)}\u00a0bar` : say(v, 'kein Wasser', 'no water');
-    text(v, label, hx + hw + 6, Y(z + 1.5) + 4, { size: 12, weight: 700, color: dp > 0 ? th.text : th.series[1]! });
+    text(v, label, hx + hw + 6, Y(z + 2.6) + 4, { size: 12, weight: 700, color: dp > 0 ? th.text : th.series[1]! });
   }
   segment(v, r.x + 4, base, r.x + r.w - 4, base, th.text, 2);
 }
@@ -163,9 +165,9 @@ export function drawVessels(v: View, rect: Rect, s: VesselState): void {
     chart(v, l.b, s);
     values(v, l.t, [
       { label: say(v, 'Wasserspiegel über dem Boden', 'water level above ground'), value: `${nf(v, s.th)}\u00a0m` },
-      { label: say(v, 'Hahn im Erdgeschoss', 'tap on the ground floor'), value: v.hidden ? '?' : pressureText(v, tapPressure(s.th, 0)), strong: true },
-      { label: say(v, 'Hahn in 16\u00a0m Höhe', 'tap at 16\u00a0m'), value: v.hidden ? '?' : pressureText(v, tapPressure(s.th, 16)) },
-      { label: say(v, 'Hahn in 32\u00a0m Höhe', 'tap at 32\u00a0m'), value: v.hidden ? '?' : tapPressure(s.th, 32) > 0 ? pressureText(v, tapPressure(s.th, 32)) : say(v, 'kein Wasser', 'no water') },
+      { label: say(v, 'Hahn im Erdgeschoss', 'tap on the ground floor'), value: barText(v, tapPressure(s.th, 0)), strong: true },
+      { label: say(v, 'Hahn in 16\u00a0m Höhe', 'tap at 16\u00a0m'), value: barText(v, tapPressure(s.th, 16)) },
+      { label: say(v, 'Hahn in 32\u00a0m Höhe', 'tap at 32\u00a0m'), value: v.hidden || tapPressure(s.th, 32) > 0 ? barText(v, tapPressure(s.th, 32)) : say(v, 'kein Wasser', 'no water') },
     ]);
   }
   const msg = banner(v, l.foot.x, l.foot.y, l.foot.w, {

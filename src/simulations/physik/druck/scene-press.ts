@@ -64,9 +64,9 @@ function scene(v: View, r: Rect, s: PressState): void {
   tag(v, `F₁ = ${nf(v, s.F1)}\u00a0N`, x1, a1 - Math.min(54, r.h * 0.22) - 14, r.x + 4, x2 - cw / 2 - 4, th.series[1]!);
   const ax = Math.min(r.x + r.w - 14, x2 + cw / 2 + 14);
   const a2 = l2 - 8;
-  const len = Math.min(r.h * 0.34, 18 + 14 * Math.log2(1 + h.F2 / s.F1));
+  const len = Math.min(r.h * 0.28, 18 + 14 * Math.log2(1 + h.F2 / s.F1));
   arrow(v, ax, a2, ax, a2 - len, th.series[2]!, 5);
-  tag(v, `F₂ = ${v.hidden ? '?' : nf(v, h.F2)}\u00a0N`, ax - 30, Math.min(a2 - len, l2 - 7 - ch) - 2, x1 + 70, r.x + r.w - 2, th.series[2]!);
+  tag(v, `F₂ = ${v.hidden ? '?' : nf(v, h.F2)}\u00a0N`, ax - 30, Math.min(a2 - len, l2 - 7 - ch) - 14, x1 + 70, r.x + r.w - 2, th.series[2]!);
   text(v, say(v, `Hübe: ${s.strokes}`, `strokes: ${s.strokes}`), r.x + r.w / 2, r.y + r.h - 6, { size: 12, color: th.muted, align: 'center' });
 }
 
@@ -81,12 +81,12 @@ function chart(v: View, r: Rect, s: PressState): void {
     { name: say(v, 'Weg', 'distance'), a: w.way1, b: w.way2, fa: `${nf(v, w.way1 * 100)}\u00a0cm`, fb: `${nf(v, w.way2 * 100, 2)}\u00a0cm` },
     { name: say(v, 'Arbeit', 'work'), a: w.W1, b: w.W2, fa: `${nf(v, w.W1, 1)}\u00a0J`, fb: `${nf(v, w.W2, 1)}\u00a0J` },
   ];
-  const headLines = wrap(v, say(v, `Nach ${n} Hüben: links klein, rechts groß`, `After ${n} strokes: left small, right large`), r.w - 16, 12.5, 700);
+  const headLines = wrap(v, say(v, `Nach ${n}\u00a0${n === 1 ? 'Hub' : 'Hüben'}: links klein, rechts groß`, `After ${n}\u00a0${n === 1 ? 'stroke' : 'strokes'}: left small, right large`), r.w - 16, 12.5, 700);
   headLines.forEach((ln, i) => text(v, ln, r.x + r.w / 2, r.y + 17 + i * 16, { size: 12.5, weight: 700, color: th.muted, align: 'center' }));
   const top = r.y + 10 + headLines.length * 16;
   const gw = (r.w - 16) / 3;
   const base = r.y + r.h - 22;
-  const maxH = Math.max(14, base - top - 20);
+  const maxH = Math.max(14, base - top - 36);
   groups.forEach((gr, i) => {
     const x = r.x + 8 + gw * i;
     const m = Math.max(gr.a, gr.b);

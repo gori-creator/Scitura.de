@@ -46,11 +46,19 @@ function scene(v: View, r: Rect, s: AreaState): void {
   const h = Math.min(r.h * 0.62, r.w * 0.4);
   const w = Math.min(r.w * 0.62, h * 1.6);
   picture(v, { x: cx - w / 2, y: ground + sink - h, w, h }, SHOES[s.shoe].image);
-  // Schnee vor dem eingesunkenen Teil
-  g.save();
-  g.fillStyle = withAlpha(th.dark ? '#aab8cc' : '#eef4fb', 0.82);
-  g.fillRect(r.x + 4, ground, r.w - 8, Math.max(0, sink));
-  g.restore();
+  // Schnee vor dem eingesunkenen Teil (weiche Mulde nur unter dem Schuh)
+  if (sink > 2) {
+    g.save();
+    g.fillStyle = withAlpha(th.dark ? '#aab8cc' : '#eef4fb', th.dark ? 0.4 : 0.85);
+    g.beginPath();
+    g.moveTo(cx - w * 0.6, ground);
+    g.quadraticCurveTo(cx - w * 0.52, ground + sink + 6, cx - w * 0.3, ground + sink + 6);
+    g.lineTo(cx + w * 0.3, ground + sink + 6);
+    g.quadraticCurveTo(cx + w * 0.52, ground + sink + 6, cx + w * 0.6, ground);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
   segment(v, r.x + 4, ground, r.x + r.w - 4, ground, th.muted, 1.5, [5, 4]);
   const fx = r.x + r.w - 46;
   arrow(v, fx, r.y + r.h * 0.3, fx, r.y + r.h * 0.3 + 24 + (s.F / 1000) * r.h * 0.3, th.series[1]!, 4);
@@ -67,13 +75,13 @@ function chart(v: View, r: Rect, s: AreaState): void {
     return {
       label: SHOES[k].name[v.lang === 'de' ? 0 : 1],
       value: v.hidden ? 0 : p / 1000,
-      text: pressureText(v, p),
+      text: v.hidden ? '?' : `${nf(v, p / 1000, p < 100000 ? 1 : 0)}\u00a0kPa`,
       color: k === s.shoe ? th.series[1]! : withAlpha(th.muted, 0.55),
     };
   });
   const elephant = pressureCm2(elephantForce(), ELEPHANT.area);
   bars.push({ label: say(v, 'zum Vergleich: Elefant', 'for comparison: elephant'), value: elephant / 1000, text: `≈\u00a0${nf(v, elephant / 1000)}\u00a0kPa`, color: th.series[2]! });
-  const inner: Rect = { x: r.x + 10, y: r.y + 24, w: r.w - 20, h: r.h - 44 };
+  const inner: Rect = { x: r.x + 10, y: r.y + 34, w: r.w - 20, h: r.h - 46 };
   tag(v, say(v, 'Druck (Balken logarithmisch)', 'pressure (bars logarithmic)'), r.x + r.w / 2, r.y + 13, r.x + 4, r.x + r.w - 4, th.muted);
   hbars(v, inner, bars, logScale, 52);
 }

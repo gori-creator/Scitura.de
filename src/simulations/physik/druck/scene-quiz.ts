@@ -71,7 +71,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const capH = 20;
   if (wide) {
     const sw = Math.round(free.w * 0.56);
-    const sh = Math.min(free.h, 300);
+    const sh = Math.min(free.h, 360);
     const top = free.y + (free.h - sh) / 2;
     drawSketch(v, { x: free.x, y: top, w: sw, h: sh }, task.sketch);
     const pw = free.w - sw - 10;
@@ -79,8 +79,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const th2 = (sh - (n - 1) * 8) / n;
     list.slice(0, n).forEach((k, i) => drawTile(v, { x: free.x + sw + 10, y: top + i * (th2 + 8), w: pw, h: th2 }, k, caption(v, k)));
   } else {
-    const photoH = Math.min(150, Math.max(70, free.h * 0.38));
-    const sh = Math.min(260, free.h - photoH - 8);
+    const photoH = Math.min(210, Math.max(70, free.h * 0.4));
+    const sh = Math.min(350, free.h - photoH - 8);
     const total = sh >= 90 ? sh + 8 + photoH : Math.min(photoH + capH, free.h);
     const top = free.y + Math.max(0, (free.h - total) / 2);
     let py = top;

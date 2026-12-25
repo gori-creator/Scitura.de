@@ -223,9 +223,12 @@ export function chips(v: View, x: number, y: number, w: number, list: readonly C
     const r: Rect = { x: x + i * (cw + 6), y, w: cw, h };
     const col = v.th.series[0]!;
     box(v, r, c.active ? { fill: withAlpha(col, v.th.dark ? 0.28 : 0.14), stroke: col, width: 2.2 } : {});
-    const lines = wrap(v, c.label, r.w - 6, 12, 600).slice(0, 2);
+    // Weiche Trennstelle: nur trennen, wenn das Wort nicht in den Knopf passt
+    const whole = c.label.replace('\u00ad', '');
+    const parts = c.label.split('\u00ad');
+    const lines = parts.length > 1 && measure(v, whole, 12, 600) > r.w - 4 ? [`${parts[0]}-`, parts[1]!] : wrap(v, whole, r.w - 6, 12, 600).slice(0, 2);
     lines.forEach((ln, k) => text(v, ln, r.x + r.w / 2, r.y + r.h / 2 + (k - (lines.length - 1) / 2) * 13, { size: 12, weight: 600, align: 'center', base: 'middle' }));
-    v.hit(c.id, r, c.label);
+    v.hit(c.id, r, whole);
   });
   return h;
 }

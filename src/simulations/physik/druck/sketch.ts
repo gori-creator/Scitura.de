@@ -149,7 +149,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
     arrow(v, x - 22, lvl - 28, x - 22, lvl - 2, th.series[2]!, 3);
     arrow(v, x + 22, lvl - 28, x + 22, lvl - 2, th.series[2]!, 3);
     if (s.dp) tag(v, s.dp, x + 80, top + h * 0.12, x + 12, r.x + r.w - 4);
-    tag(v, 'h = ?', x + 60, top + h * 0.4, x + 12, r.x + r.w - 4);
+    if (s.dp) tag(v, 'h = ?', x + 60, top + h * 0.4, x + 12, r.x + r.w - 4);
   } else {
     const x = cx - w * 0.18;
     const yh = top + h * 0.2;

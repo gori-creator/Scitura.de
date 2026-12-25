@@ -102,7 +102,7 @@ function chart(v: View, r: Rect, s: StrawState): void {
   for (const k of Object.keys(LIQUIDS) as Liquid[]) curve(v, a, (dp) => strawHeight(dp, LIQUIDS[k]) * 100, 0, 150, colour[k], k === s.liquid ? 3.5 : 1.5, k === s.liquid ? [] : [5, 4]);
   if (s.hl <= 160) {
     segment(v, a.plot.x, a.Y(s.hl), a.plot.x + a.plot.w, a.Y(s.hl), th.series[2]!, 2, [8, 4]);
-    tag(v, say(v, `Halm ${nf(v, s.hl)}\u00a0cm`, `straw ${nf(v, s.hl)}\u00a0cm`), a.plot.x + 4, a.Y(s.hl) - 13 < a.plot.y + 6 ? a.Y(s.hl) + 13 : a.Y(s.hl) - 13, a.plot.x + 4, a.plot.x + a.plot.w);
+    tag(v, say(v, `Halm ${nf(v, s.hl)}\u00a0cm`, `straw ${nf(v, s.hl)}\u00a0cm`), a.plot.x + a.plot.w, a.Y(s.hl) - 13 < a.plot.y + 6 ? a.Y(s.hl) + 13 : a.Y(s.hl) - 13, a.plot.x + 4, a.plot.x + a.plot.w);
   }
   point(v, a, s.hdp, strawHeight(s.hdp, LIQUIDS[s.liquid]) * 100, th.series[1]!);
 }

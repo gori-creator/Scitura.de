@@ -39,7 +39,7 @@ function baro(v: View, r: Rect, s: MeasureState): void {
     for (const t of c.ticks) {
       const y = base - (h * t) / c.max;
       segment(v, c.x - tube / 2 - 5, y, c.x - tube / 2, y, th.muted, 1);
-      text(v, t === 0 ? '0' : `${t}\u00a0${c.u}`, c.x - tube / 2 - 8, y, { size: 12, color: th.muted, align: 'right', base: 'middle' });
+      if (t > 0) text(v, `${t}\u00a0${c.u}`, c.x - tube / 2 - 8, y, { size: 12, color: th.muted, align: 'right', base: 'middle' });
     }
     arrow(v, c.x + 22, base - 36, c.x + 22, base - 7, th.series[1]!, 2.5);
     text(v, `${c.name}: ${v.hidden ? '?' : c.label}`, c.x, base + 33, { size: 12.5, weight: 700, align: 'center' });
