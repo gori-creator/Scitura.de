@@ -1,0 +1,33 @@
+/** Beispiele im Menü. */
+const L = (de: string, en: string) => ({ de, en });
+
+export const PRESETS = [
+  { id: 'mm', label: L('(−3) · (−4)', '(−3) · (−4)'), values: { mode: 'strahl' as const, a: -3, b: -4 } },
+  { id: 'pm', label: L('3 · (−4)', '3 · (−4)'), values: { mode: 'strahl' as const, a: 3, b: -4 } },
+  { id: 'muster', label: L('Muster mit −2', 'Pattern with −2'), values: { mode: 'muster' as const, a: -2, b: -2 } },
+  { id: 'streichen', label: L('Schulden streichen', 'Cancel debts'), values: { mode: 'schulden' as const, st: -20, k: -3, w: -5 } },
+  { id: 'div', label: L('−12 : (−3)', '−12 : (−3)'), values: { mode: 'teilen' as const, dd: -12, dv: -3 } },
+  { id: 'divpm', label: L('20 : (−4)', '20 : (−4)'), values: { mode: 'teilen' as const, dd: 20, dv: -4 } },
+  { id: 'tafel', label: L('Tafel: (−3) · (−4)', 'Table: (−3) · (−4)'), values: { mode: 'tafel' as const, a: -3, b: -4 } },
+  { id: 'tafel2', label: L('Tafel: 5 · (−6)', 'Table: 5 · (−6)'), values: { mode: 'tafel' as const, a: 5, b: -6 } },
+  { id: 'even', label: L('Vier negative Faktoren', 'Four negative factors'), values: { mode: 'viele' as const, nf: 4, nn: 4, fv: 2 } },
+  { id: 'odd', label: L('(−2)⁵: ungerade Hochzahl', '(−2)⁵: odd exponent'), values: { mode: 'viele' as const, nf: 5, nn: 5, fv: 2 } },
+  { id: 'mixed', label: L('Gemischt: 3 von 6 negativ', 'Mixed: 3 of 6 negative'), values: { mode: 'viele' as const, nf: 6, nn: 3, fv: 1 } },
+  { id: 'night', label: L('Kälteeinbruch: vor 4 Stunden?', 'Cold snap: 4 hours ago?'), values: { mode: 'alltag' as const, ts: 2, rt: -3, hh: -4 } },
+  { id: 'warm', label: L('Erwärmung: in 5 Stunden', 'Warming: in 5 hours'), values: { mode: 'alltag' as const, ts: -6, rt: 2, hh: 5 } },
+  { id: 'punkt1', label: L('Punkt vor Strich: Aufgabe 1', 'Order of operations: task 1'), values: { mode: 'punkt' as const, ex: 1 } },
+  { id: 'punkt7', label: L('Punkt vor Strich: Aufgabe 7', 'Order of operations: task 7'), values: { mode: 'punkt' as const, ex: 7 } },
+  { id: 'minusKlammer', label: L('−(3 − 5 + 1)', '−(3 − 5 + 1)'), values: { mode: 'klammer' as const, kf: -1, k1: 3, k2: -5, k3: 1 } },
+  { id: 'malKlammer', label: L('−3 · (2 + 4 − 6)', '−3 · (2 + 4 − 6)'), values: { mode: 'klammer' as const, kf: -3, k1: 2, k2: 4, k3: -6 } },
+  { id: 'plusKlammer', label: L('+(−4 + 7 − 2): nichts ändert sich', '+(−4 + 7 − 2): nothing changes'), values: { mode: 'klammer' as const, kf: 1, k1: -4, k2: 7, k3: -2 } },
+  { id: 'drill', label: L('Üben: Kopfrechnen', 'Practice: mental arithmetic'), values: { mode: 'ueben' as const, dq: 1, da: '' } },
+  { id: 'chipSub', label: L('(+2) − (−4) mit Plättchen', '(+2) − (−4) with counters'), values: { mode: 'plaettchen' as const, pa: 2, po: 'minus' as const, pb: -4 } },
+  { id: 'chipAdd', label: L('(−3) + (−4): bleibt negativ', '(−3) + (−4): stays negative'), values: { mode: 'plaettchen' as const, pa: -3, po: 'plus' as const, pb: -4 } },
+  { id: 'chipMix', label: L('(−5) + (+3): Nullpaare', '(−5) + (+3): zero pairs'), values: { mode: 'plaettchen' as const, pa: -5, po: 'plus' as const, pb: 3 } },
+  { id: 'chipTake', label: L('(−6) − (−2): wegnehmen', '(−6) − (−2): taking away'), values: { mode: 'plaettchen' as const, pa: -6, po: 'minus' as const, pb: -2 } },
+  { id: 'dive', label: L('Tauchroboter: vor 3 Minuten', 'Diving robot: 3 minutes ago'), values: { mode: 'alltag' as const, sz: 'tauch' as const, ts: -10, rt: -4, hh: -3 } },
+  { id: 'lift', label: L('Aufzug in die Tiefgarage', 'Lift to the car park'), values: { mode: 'alltag' as const, sz: 'lift' as const, ts: 5, rt: -2, hh: 4 } },
+  { id: 'saving', label: L('Konto: seit 4 Wochen ins Minus', 'Account: falling for 4 weeks'), values: { mode: 'alltag' as const, sz: 'konto' as const, ts: 4, rt: -3, hh: -4 } },
+  { id: 'quiz5', label: L('Üben: Rechen- oder Vorzeichen?', 'Practice: operation or number sign?'), values: { mode: 'ueben' as const, dq: 5, da: '' } },
+  { id: 'quiz12', label: L('Üben: Welche Aussage stimmt?', 'Practice: which statement is true?'), values: { mode: 'ueben' as const, dq: 12, da: '' } },
+];
