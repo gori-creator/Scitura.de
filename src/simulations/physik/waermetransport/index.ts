@@ -49,7 +49,7 @@ export default defineSimulation({
   images: { ...IMAGES },
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben' && !(v.mode === 'leitung' && v.vers === 'anfassen'),
-  layout: { aspect: 1.25, aspectNarrow: 0.62, aspectPhone: 0.46 },
+  layout: { aspect: 1.25, aspectNarrow: 0.62, aspectPhone: 0.43 },
   params: [
     {
       key: 'mode',

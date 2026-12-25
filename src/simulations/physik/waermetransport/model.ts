@@ -162,7 +162,8 @@ export function collectorEfficiency(G: number, tColl: number, tAir: number, glas
   const alpha = black ? 0.95 : 0.3;
   const tau = glass ? 0.9 : 1;
   const U = glass ? 4 : 12;
-  return Math.max(0, alpha * tau - (U * (tColl - tAir)) / G);
+  // Vereinfachung: Ist das Wasser kälter als die Luft, wird der Wärmegewinn aus der Luft nicht mitgezählt.
+  return Math.max(0, alpha * tau - (U * Math.max(0, tColl - tAir)) / G);
 }
 
 /** Kollektorfläche in m² */

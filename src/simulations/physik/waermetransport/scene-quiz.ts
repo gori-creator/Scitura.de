@@ -66,7 +66,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const free = c.y + c.h - 8 - y - 6;
   const list = task.photos.map((key) => ({ key, caption: v.tr(`ph_${key}`) }));
   if (task.sketch === 'frage') {
-    drawSketch(v, { x, y: y + 6, w: full, h: free }, task);
+    // Denkfragen: die Fotos nutzen den ganzen Rest der Karte
+    photos(v, { x, y: y + 6, w: full, h: free }, list, 300);
     return;
   }
   if (!v.compact && full > 520) {

@@ -321,9 +321,13 @@ export function layout(v: View, r: Rect, share: { a?: number; b?: number; t?: nu
   const w = r.w - 16;
   const free = r.h - 8;
   if (v.compact) {
-    const ah = Math.round(free * (share.a ?? 0.3));
-    const bh = Math.round(free * (share.b ?? 0.24));
     const th = Math.round(Math.min(share.t ?? 150, free * 0.2));
+    // Unten bleibt genug Platz für Meldung und zwei Fotos mit Unterschrift
+    const wantA = free * (share.a ?? 0.3);
+    const wantB = free * (share.b ?? 0.24);
+    const k = Math.min(1, (free - th - 214) / (wantA + wantB));
+    const ah = Math.round(wantA * k);
+    const bh = Math.round(wantB * k);
     const a: Rect = { x, y: 6, w, h: ah };
     const b: Rect = { x, y: a.y + ah + 6, w, h: bh };
     const t: Rect = { x, y: b.y + bh + 6, w, h: th };

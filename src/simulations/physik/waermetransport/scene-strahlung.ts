@@ -29,8 +29,9 @@ function scene(v: View, r: Rect, p: Params): void {
   g.fill();
   g.restore();
   const cx = r.x + r.w / 2;
-  const cy = r.y + r.h / 2;
-  const rad = Math.max(24, Math.min(r.h * 0.17, 44));
+  // Unten bleiben 38 Bildpunkte für die Legende frei
+  const cy = r.y + (r.h - 38) / 2 + 6;
+  const rad = Math.max(20, Math.min((r.h - 38) * 0.18, 44));
   const eps = Number(p.surf);
   const glow = Math.max(0, Math.min(1, (p.tk - 500) / 300));
   g.save();
@@ -46,7 +47,7 @@ function scene(v: View, r: Rect, p: Params): void {
   g.lineWidth = 2;
   g.stroke();
   g.restore();
-  const len = Math.max(30, Math.min(r.w / 2 - rad - 20, r.h / 2 - rad - 8, 100));
+  const len = Math.max(20, Math.min(r.w / 2 - rad - 20, (r.h - 38) / 2 - rad - 6, 100));
   const eCol = hotColor(v);
   const aCol = v.th.series[3]!;
   for (let k = 0; k < 8; k++) {
@@ -75,13 +76,15 @@ export function drawStrahlung(v: View, r: Rect, p: Params, chart: Chart): void {
   const eps = Number(p.surf);
   const top = Math.max(2, (emitted / 1000) * 1.35, (absorbed / 1000) * 1.35);
   chart(lay.b, { x: [0, 800], y: [0, top], xLabel: 'ϑ in °C', yLabel: 'P in kW/m²' }, (plot) => {
+    // In Aufgaben (verdeckt) keine Kurven: Man könnte die Leistung ablesen
+    if (v.veiled) return;
     for (const s of SURFACES) {
       const e = Number(s.value);
       if (e !== eps) plot.fn((t) => radiatedPower(e, 1, t + 273.15) / 1000, { color: withAlpha(v.th.muted, 0.5), width: 1.5, from: 0, to: 800 });
     }
     plot.fn((t) => radiatedPower(eps, 1, t + 273.15) / 1000, { color: hotColor(v), width: 3, from: 0, to: 800 });
     plot.hline(absorbed / 1000, { color: v.th.series[3]!, dash: [6, 5], width: 1.8 });
-    if (!v.veiled) plot.point(p.tk, emitted / 1000, { color: hotColor(v), radius: 6 });
+    plot.point(p.tk, emitted / 1000, { color: hotColor(v), radius: 6 });
   });
   table(v, lay.t, {
     head: [v.tr('col_surface'), 'ε', v.tr('col_emit'), v.tr('col_net')],

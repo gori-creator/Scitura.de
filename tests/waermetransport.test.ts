@@ -20,7 +20,24 @@ import {
   uValue,
   wallTemperatures,
   WINDOWS,
+  airDensity,
+  collectorBalance,
+  contactTemperature,
+  effusivity,
+  ICE_AREA,
+  iceLeft,
+  iceMeltHours,
+  icePower,
+  SIGMA,
+  SKIN_B,
+  waterDensity,
 } from '../src/simulations/physik/waermetransport/model';
+import sim from '../src/simulations/physik/waermetransport';
+import { PRESETS } from '../src/simulations/physik/waermetransport/presets';
+import { layerRows } from '../src/simulations/physik/waermetransport/scene-daemmung';
+import { radiation, SURFACES } from '../src/simulations/physik/waermetransport/scene-strahlung';
+import { flows, spots } from '../src/simulations/physik/waermetransport/scene-stroemung';
+import { CONCEPTS, KINDS, SITUATIONS } from '../src/simulations/physik/waermetransport/tasks';
 
 describe('Wärmetransport', () => {
   it('Wärmestrom durch eine Schicht', () => {
@@ -139,6 +156,205 @@ describe('Kleidung, Wind und Sonnenkollektor', () => {
     for (let n = 1; n <= 100; n++) {
       const t = makeTask(n);
       if (t.kind === 'body' || t.kind === 'solar') expect(checkTask(t, String(Math.round(t.answer)))).toBe(true);
+    }
+  });
+});
+
+describe('Anfassen: Kontakttemperatur', () => {
+  it('Wärmeeindringkoeffizient b = √(λ ρ c) mit Tabellenwerten', () => {
+    // Kupfer: √(390 · 8960 · 385) ≈ 36 680 W·√s/(m²·K); Styropor einige Dutzend
+    expect(effusivity('copper')).toBeGreaterThan(30_000);
+    expect(effusivity('copper')).toBeLessThan(40_000);
+    expect(effusivity('wood')).toBeGreaterThan(250);
+    expect(effusivity('wood')).toBeLessThan(600);
+    expect(effusivity('polystyrene')).toBeLessThan(60);
+  });
+
+  it('liegt zwischen beiden Temperaturen und näher beim besseren Leiter', () => {
+    // gleiche Stoffe: Mittelwert
+    expect(contactTemperature(500, 10, 500, 30)).toBeCloseTo(20, 12);
+    const metal = contactTemperature(SKIN_B, 33, effusivity('iron'), 20);
+    const wood = contactTemperature(SKIN_B, 33, effusivity('wood'), 20);
+    expect(metal).toBeLessThan(wood);
+    expect(metal).toBeGreaterThan(20);
+    expect(wood).toBeLessThan(33);
+  });
+
+  it('in der heißen Sauna fühlt sich Metall heißer an als Holz', () => {
+    const metal = contactTemperature(SKIN_B, 33, effusivity('iron'), 80);
+    const wood = contactTemperature(SKIN_B, 33, effusivity('wood'), 80);
+    expect(metal).toBeGreaterThan(wood);
+  });
+});
+
+describe('Dichte als Antrieb der Strömung', () => {
+  it('Wasser: Tabellenwerte und fallende Dichte', () => {
+    expect(waterDensity(20)).toBeCloseTo(998.2, 6);
+    expect(waterDensity(30)).toBeCloseTo((998.2 + 992.2) / 2, 6);
+    expect(waterDensity(-5)).toBeCloseTo(1000.0, 6);
+    expect(waterDensity(150)).toBeCloseTo(959.1, 6);
+    for (let t = 4; t < 99; t++) expect(waterDensity(t + 1)).toBeLessThan(waterDensity(t));
+  });
+
+  it('Luft als ideales Gas: etwa 1,29 kg/m³ bei 0 °C und 1,20 bei 20 °C', () => {
+    expect(airDensity(0)).toBeCloseTo(1.292, 2);
+    expect(airDensity(20)).toBeCloseTo(1.204, 2);
+    expect(airDensity(30)).toBeLessThan(airDensity(10));
+  });
+
+  it('Topf: Strömung nur mit Heizung unten und Schwerkraft', () => {
+    expect(flows({ sz: 'topf', heiz: 60, ho: 'unten', gr: true })).toBe(true);
+    expect(flows({ sz: 'topf', heiz: 60, ho: 'oben', gr: true })).toBe(false);
+    expect(flows({ sz: 'topf', heiz: 60, ho: 'unten', gr: false })).toBe(false);
+    expect(flows({ sz: 'topf', heiz: 0, ho: 'unten', gr: true })).toBe(false);
+  });
+
+  it('Küste: am Tag ist das Land wärmer, nachts das Meer', () => {
+    const day = spots({ sz: 'see', heiz: 60, nacht: false });
+    const night = spots({ sz: 'see', heiz: 60, nacht: true });
+    expect(day.warm).toBeGreaterThan(day.cool);
+    expect(night.warm).toBeGreaterThan(night.cool);
+    expect(day.warm).not.toBe(night.warm);
+  });
+});
+
+describe('Strahlung mit Umgebung', () => {
+  it('rechnet in Kelvin: abgestrahlt, aufgenommen, netto', () => {
+    const r = radiation({ tk: 34, tu: 20, surf: '0.95' });
+    expect(r.emitted).toBeCloseTo(0.95 * SIGMA * 307.15 ** 4, 6);
+    expect(r.absorbed).toBeCloseTo(0.95 * SIGMA * 293.15 ** 4, 6);
+    expect(r.net).toBeCloseTo(r.emitted - r.absorbed, 9);
+    // Lehrbuchgröße: rund 80 W je m² Haut im Zimmer
+    expect(r.net).toBeGreaterThan(75);
+    expect(r.net).toBeLessThan(90);
+  });
+
+  it('gleich warm: netto null; kälter als die Umgebung: netto negativ', () => {
+    for (const s of SURFACES) expect(radiation({ tk: 20, tu: 20, surf: s.value }).net).toBeCloseTo(0, 9);
+    expect(radiation({ tk: 20, tu: 100, surf: '0.95' }).net).toBeLessThan(0);
+  });
+});
+
+describe('Wand: Schichten', () => {
+  it('angezeigte ΔT ergeben zusammen den ganzen Unterschied', () => {
+    for (const dw of [11, 17.5, 24, 36.5]) {
+      for (let di = 0; di <= 30; di += 2) {
+        for (const ta of [-20, -5, 0, 15]) {
+          const rows = layerRows({ dw, di, ta });
+          const sum = rows.reduce((a, b) => a + b.dT, 0);
+          expect(sum).toBeCloseTo(20 - ta, 6);
+          for (const row of rows) expect(row.dT).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
+  });
+
+  it('Widerstände ergeben den Kehrwert des U-Werts', () => {
+    const rows = layerRows({ dw: 24, di: 16, ta: -5 });
+    const R = rows.reduce((a, b) => a + b.R, 0);
+    expect(1 / R).toBeCloseTo(uValue([{ lambda: 0.8, d: 0.24 }, { lambda: 0.035, d: 0.16 }]), 10);
+  });
+});
+
+describe('Kollektor-Bilanz', () => {
+  it('Verluste und Nutzen ergeben die eingestrahlte Leistung', () => {
+    for (const G of [100, 400, 800, 1000]) {
+      for (const T of [10, 50, 90]) {
+        for (const glass of [true, false]) {
+          for (const black of [true, false]) {
+            const b = collectorBalance(G, T, 20, glass, black);
+            expect(b.optical + b.thermal + b.useful).toBeCloseTo(b.sun, 6);
+            expect(b.useful).toBeGreaterThanOrEqual(0);
+            expect(b.useful).toBeLessThanOrEqual(b.sun);
+          }
+        }
+      }
+    }
+  });
+});
+
+describe('Eiswürfel im Wolltuch', () => {
+  it('Wärmestrom durch Luftschicht und Wolle, Schmelzzeit', () => {
+    // offen: A · 20 K · 10 W/(m²·K)
+    expect(icePower(20, 0)).toBeCloseTo(ICE_AREA * 20 * 10, 10);
+    // 20 g Eis brauchen 6680 J; 0,94 W ergeben knapp zwei Stunden
+    expect(iceMeltHours(20, 0)).toBeCloseTo(6680 / (ICE_AREA * 200) / 3600, 8);
+    expect(iceMeltHours(20, 0.01)).toBeGreaterThan(iceMeltHours(20, 0));
+    expect(iceMeltHours(0, 0.01)).toBe(Infinity);
+    expect(iceMeltHours(-5, 0)).toBe(Infinity);
+  });
+
+  it('Restmenge beginnt bei 1 und wird nie negativ', () => {
+    expect(iceLeft(20, 0.01, 0)).toBe(1);
+    expect(iceLeft(20, 0, 100)).toBe(0);
+    expect(iceLeft(-5, 0, 100)).toBe(1);
+  });
+});
+
+describe('Aufgabenfolge', () => {
+  const tasks = Array.from({ length: 999 }, (_, i) => makeTask(i + 1));
+
+  it('alle 999 Nummern sind lösbar und wiederholbar', () => {
+    for (let n = 1; n <= 999; n++) {
+      const t = tasks[n - 1]!;
+      expect(Number.isFinite(t.answer)).toBe(true);
+      expect(checkTask(t, String(t.answer))).toBe(true);
+      expect(makeTask(n)).toEqual(t);
+      expect(t.solution.de.length).toBeGreaterThan(10);
+      expect(t.solution.en.length).toBeGreaterThan(10);
+      expect(t.text.de + t.solution.de).not.toMatch(/NaN|Infinity|undefined/);
+      expect(t.photos.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('kaputte Aufgabennummern aus Links brechen nichts', () => {
+    for (const n of [0, -7, 1e9, 2.4]) {
+      const t = makeTask(n);
+      expect(KINDS).toContain(t.kind);
+      expect(Number.isFinite(t.answer)).toBe(true);
+    }
+  });
+
+  it('Auswahlaufgaben haben drei verschiedene Antworten', () => {
+    for (const t of tasks) {
+      if (!t.choices) continue;
+      expect(new Set(t.choices.map((c) => c.de)).size).toBe(3);
+      expect(new Set(t.choices.map((c) => c.en)).size).toBe(3);
+      expect([1, 2, 3]).toContain(t.answer);
+    }
+  });
+
+  it('die ersten zwölf Runden zeigen verschiedene Situationen, die ersten acht verschiedene Begriffe', () => {
+    const texts = (kind: string, count: number) => new Set(tasks.filter((t) => t.kind === kind).slice(0, count).map((t) => t.text.de)).size;
+    expect(texts('which', SITUATIONS.length)).toBe(SITUATIONS.length);
+    expect(texts('which2', CONCEPTS.length)).toBe(CONCEPTS.length);
+  });
+
+  it('Grundniveau und erhöhtes Niveau wechseln sich ab', () => {
+    tasks.slice(0, 24).forEach((t, i) => expect(t.level).toBe(i % 2 === 0 ? 'basic' : 'advanced'));
+  });
+});
+
+describe('Beispiele und geteilte Links', () => {
+  it('frühere Ansichten und Beispiele bleiben erhalten', () => {
+    const mode = sim.params.find((p) => p.key === 'mode') as { options: { value: string }[] };
+    expect(mode.options.map((o) => o.value)).toEqual(['leitung', 'stroemung', 'strahlung', 'daemmung', 'abkuehlen', 'koerper', 'kollektor', 'ueben']);
+    const ids = PRESETS.map((p) => p.id);
+    for (const id of ['cu', 'wood', 'conv', 'rad', 'old', 'new', 'iron', 'shiny', 'body', 'gentle', 'win1', 'win3', 'tea', 'flask', 'winter', 'tshirt', 'sommer', 'nackt', 'quiz']) expect(ids).toContain(id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('jedes Beispiel nennt Zahlen innerhalb der Reglergrenzen', () => {
+    for (const preset of PRESETS) {
+      for (const [key, value] of Object.entries(preset.values)) {
+        const param = sim.params.find((p) => p.key === key) as { type: string; min?: number; max?: number; options?: { value: string }[] } | undefined;
+        expect(param, `${preset.id}: ${key}`).toBeDefined();
+        if (param!.type === 'number') {
+          expect(value as number).toBeGreaterThanOrEqual(param!.min!);
+          expect(value as number).toBeLessThanOrEqual(param!.max!);
+        }
+        if (param!.options) expect(param!.options.map((o) => o.value)).toContain(value);
+      }
     }
   });
 });

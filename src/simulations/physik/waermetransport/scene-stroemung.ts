@@ -98,7 +98,7 @@ function potScene(v: View, r: Rect, p: Params): void {
   g.fill();
   g.restore();
   tag(v, v.tr(top ? 'heater_top' : 'heater'), r.x + r.w / 2, top ? y - 24 : y + ph + 36, v.th.text, r);
-  text(v, v.tr('water'), x + 10, y + ph - 10, { size: 12.5, color: v.th.muted });
+  text(v, v.tr('water'), x + 4, y - 7, { size: 12.5, color: v.th.muted });
   if (flows(p)) {
     const w = pw * 0.3;
     const h = ph * 0.6;
@@ -168,7 +168,7 @@ function coastScene(v: View, r: Rect, p: Params): void {
 }
 
 export function drawStroemung(v: View, r: Rect, p: Params, chart: Chart): void {
-  const lay = layout(v, r, { a: v.compact ? 0.34 : 0.48 });
+  const lay = layout(v, r, { a: v.compact ? 0.34 : 0.48, t: 86 });
   if (p.sz === 'zimmer') roomScene(v, lay.a, p);
   else if (p.sz === 'see') coastScene(v, lay.a, p);
   else potScene(v, lay.a, p);

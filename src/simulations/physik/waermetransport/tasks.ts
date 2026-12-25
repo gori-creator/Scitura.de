@@ -191,7 +191,8 @@ function concept(c: Concept, r: Rand, sketch: SketchId): Body {
 
 const GENERATORS: Record<TaskKind, (r: Rand, n: number) => Body> = {
   which: (r, n) => {
-    const it = SITUATIONS[(Math.floor((n - 1) / KINDS.length) * 5 + Math.floor(r() * SITUATIONS.length)) % SITUATIONS.length]!;
+    // Jede Runde nimmt die nächste Situation (Schrittweite 5 ist teilerfremd zu zwölf)
+    const it = SITUATIONS[(Math.floor((n - 1) / KINDS.length) * 5 + 1) % SITUATIONS.length]!;
     return {
       text: txt(`Welche Art des Wärmetransports ist vor allem am Werk? „${it.q.de}“`, `Which kind of heat transfer is mainly at work? “${it.q.en}”`),
       choices: KINDS_3,
@@ -226,7 +227,7 @@ const GENERATORS: Record<TaskKind, (r: Rand, n: number) => Body> = {
     );
   },
 
-  which2: (r, n) => concept(CONCEPTS[(Math.floor((n - 1) / KINDS.length) + Math.floor(r() * CONCEPTS.length)) % CONCEPTS.length]!, r, 'frage'),
+  which2: (r, n) => concept(CONCEPTS[Math.floor((n - 1) / KINDS.length) % CONCEPTS.length]!, r, 'frage'),
 
   uwert: (r) => {
     const dw = pick([17.5, 24, 36.5], r);
@@ -310,7 +311,7 @@ const GENERATORS: Record<TaskKind, (r: Rand, n: number) => Body> = {
       ),
       txt(`Die Strahlungsleistung wächst mit T⁴: ${f}⁴ = ${f ** 4}.`, `The radiated power grows with T⁴: ${f}⁴ = ${f ** 4}.`),
       'strahler',
-      [300 * f - 273],
+      [300 * f, 0],
       ['sun', 'candle'],
     );
   },
@@ -417,7 +418,7 @@ const GENERATORS: Record<TaskKind, (r: Rand, n: number) => Body> = {
         : txt('Beide haben dieselbe Temperatur. Das Metall entzieht der warmen Haut die Wärme schnell und fühlt sich deshalb kälter an.', 'Both have the same temperature. Metal quickly takes heat away from the warm skin and therefore feels colder.'),
       sketch: 'anfassen',
       values: [room],
-      photos: ['cubeIron', 'cubeWood'],
+      photos: ['spoon', 'woodspoon'],
     };
   },
 

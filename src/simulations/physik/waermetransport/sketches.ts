@@ -16,8 +16,8 @@ export function drawSketch(v: View, r: Rect, task: HeatTask): void {
   g.beginPath();
   g.rect(r.x, r.y, r.w, r.h);
   g.clip();
-  const w = Math.min(r.w - 16, 420);
-  const h = Math.min(r.h - 16, 220);
+  const w = Math.min(r.w - 16, 460);
+  const h = Math.min(r.h - 16, 280);
   const c: Rect = { x: r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h };
   const cx = c.x + c.w / 2;
   const cy = c.y + c.h / 2;
@@ -54,12 +54,6 @@ export function drawSketch(v: View, r: Rect, task: HeatTask): void {
         }
         text(v, names[i]!, x, y + Math.min(k + 24, c.h / 2), { size: 12, color: v.th.muted, align: 'center' });
       }
-      break;
-    }
-    case 'frage': {
-      const keys = task.photos.slice(0, 2);
-      const tw = (c.w - 8) / keys.length;
-      keys.forEach((key, i) => drawTile(v, { x: c.x + i * (tw + 8), y: c.y, w: tw, h: c.h }, key, v.tr(`ph_${key}`)));
       break;
     }
     case 'schicht': {
@@ -188,7 +182,7 @@ function drawOther(v: View, c: Rect, task: HeatTask): void {
       const an = (i / 8) * Math.PI * 2;
       waveArrow(v, cx + (rad + 6) * Math.cos(an), cy + (rad + 6) * Math.sin(an), cx + (rad + 42) * Math.cos(an), cy + (rad + 42) * Math.sin(an), hotColor(v), 2, v.t * 5);
     }
-    tag(v, `${nf(v, a, 0)}${nbsp}°C`, cx, cy, v.th.text, c);
+    tag(v, `${nf(v, a, 0)}${nbsp}${task.values.length > 1 && !b ? 'K' : '°C'}`, cx, cy, v.th.text, c);
     if (b) tag(v, `ε = ${nf(v, b, 2)}`, c.x + 8, c.y + c.h - 12, v.th.text, c, 'left');
   } else if (task.sketch === 'kollektor') {
     const x0 = c.x + c.w * 0.2;

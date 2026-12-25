@@ -1,6 +1,6 @@
 /** Sonnenkollektor: Querschnitt auf dem Dach mit Bilanz aus Einstrahlung, Verlusten und Nutzen. */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { arrow, banner, coldColor, hotColor, layout, nf, okColor, q, table, tag, type Chart, type Params, type View } from './common';
+import { arrow, foot, coldColor, hotColor, layout, nf, okColor, q, table, tag, type Chart, type Params, type View } from './common';
 import { collectorBalance, collectorEfficiency } from './model';
 
 export const balance = (p: Pick<Params, 'sg' | 'stc' | 'sta' | 'sglas' | 'sschw'>) => collectorBalance(p.sg, p.stc, p.sta, p.sglas, p.sschw);
@@ -116,5 +116,5 @@ export function drawKollektor(v: View, r: Rect, p: Params, chart: Chart): void {
       { cells: [v.tr('bal_use'), q(v, use, 'W')], color: okColor(v), active: true },
     ],
   });
-  banner(v, lay.foot.x, lay.foot.y, lay.foot.w, v.tr(b.useful <= 0 ? 'msg_col_zero' : 'msg_col'), okColor(v));
+  foot(v, lay.foot, v.tr(b.useful <= 0 ? 'msg_col_zero' : 'msg_col'), ['sun', 'house', 'insulation'], okColor(v));
 }
