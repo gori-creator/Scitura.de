@@ -213,6 +213,8 @@ export const NA = 6.02214076e23;
 export const E_FISSION_J = 200 * 1.602176634e-13;
 /** Heizwert von Steinkohle in J/kg. */
 export const COAL_J_PER_KG = 29e6;
+/** Richtwert: kg CO₂ je kg Steinkohle (3,667 kg je kg Kohlenstoff bei rund 74 % Kohlenstoffanteil). */
+export const CO2_PER_KG_COAL = 2.7;
 /** Jahresverbrauch eines Haushalts in kWh (Strom). */
 export const HOUSEHOLD_KWH = 3500;
 /** Wirkungsgrad eines Kraftwerks (Wärme → Strom). */

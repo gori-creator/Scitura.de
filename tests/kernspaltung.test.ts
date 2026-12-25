@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   bindingPerNucleon,
+  CO2_PER_KG_COAL,
   MEASURED,
   measuredAt,
   measuredBinding,
@@ -185,6 +186,12 @@ describe('Kraftwerk', () => {
         expect(w.count * w.per * 60000).toBeGreaterThanOrEqual(kg - 1e-6);
       }
     }
+  });
+});
+
+describe('Kohlevergleich', () => {
+  it('CO₂ je kg Steinkohle entspricht rund 74 % Kohlenstoff', () => {
+    expect(CO2_PER_KG_COAL).toBeCloseTo(0.74 * (44 / 12), 1);
   });
 });
 

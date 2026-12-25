@@ -1,7 +1,7 @@
 /** Ansicht „Kraftwerk“: Aufbau eines Druckwasserreaktors und Vergleich Uran und Kohle. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { badColor, box, card, chips, columns, dot, line, mainColor, note, okColor, paragraph, say, segment, table, text, title, warnColor, type View } from './common';
-import { coalEquivalent, householdYears, plantPower, PWR, uraniumHeat, uraniumPerDay } from './model';
+import { CO2_PER_KG_COAL, coalEquivalent, householdYears, plantPower, PWR, uraniumHeat, uraniumPerDay } from './model';
 import { drawTile, photoGrid, type ImageKey } from './tiles';
 
 export type PartId = 'kern' | 'stab' | 'primaer' | 'erzeuger' | 'sekundaer' | 'turbine' | 'kuehl' | 'huelle';
@@ -375,7 +375,7 @@ function drawCompare(v: View, r: Rect, s: PlantState): void {
       [
         [say(v, 'Masse', 'mass'), (s.g < 1000 ? `${v.fmt.num(s.g, 0)}\u00a0g` : massText(v, s.g / 1000)), massText(v, coal)],
         [say(v, 'Wärme', 'heat'), energyText(v, J), energyText(v, J)],
-        [say(v, 'CO₂ beim Verbrennen', 'CO₂ on burning'), say(v, 'keines', 'none'), `≈ ${massText(v, coal * 2.7)}`],
+        [say(v, 'CO₂ beim Verbrennen', 'CO₂ on burning'), say(v, 'keines', 'none'), `≈ ${massText(v, coal * CO2_PER_KG_COAL)}`],
       ],
       { widths: [1.4, 1, 1] },
     ) + 8;
@@ -387,8 +387,8 @@ function drawCompare(v: View, r: Rect, s: PlantState): void {
     rw,
     say(
       v,
-      'Uran liefert kein CO₂ beim Spalten, hinterlässt aber radioaktiven Abfall. Bergbau, Bau und Entsorgung verursachen bei beiden weitere Emissionen. 29\u00a0MJ/kg Heizwert, 200\u00a0MeV je Spaltung.',
-      'Uranium releases no CO₂ when split but leaves radioactive waste. Mining, construction and disposal cause further emissions for both. Heating value 29\u00a0MJ/kg, 200\u00a0MeV per fission.',
+      'Uran liefert kein CO₂ beim Spalten, hinterlässt aber radioaktiven Abfall. Bergbau, Bau und Entsorgung verursachen bei beiden weitere Emissionen. Richtwerte: 29\u00a0MJ/kg Heizwert, 2,7\u00a0kg CO₂ je kg Kohle, 200\u00a0MeV je Spaltung.',
+      'Uranium releases no CO₂ when split but leaves radioactive waste. Mining, construction and disposal cause further emissions for both. Typical values: heating value 29\u00a0MJ/kg, 2.7\u00a0kg CO₂ per kg of coal, 200\u00a0MeV per fission.',
     ),
   ) + 8;
   const bottom = r.y + r.h - 8;
