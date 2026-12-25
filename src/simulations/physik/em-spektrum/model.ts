@@ -127,8 +127,8 @@ export const GADGETS: Record<GadgetId, Gadget> = {
     f: 1e6,
     name: { de: 'Mittelwellen-Radio', en: 'medium-wave radio' },
     fact: {
-      de: 'Die Wellen sind 300 m lang und folgen nachts der Erdkrümmung weit über den Horizont.',
-      en: 'The waves are 300 m long and at night follow the curvature of the Earth far beyond the horizon.',
+      de: 'Die Wellen sind 300 m lang. Nachts wirft die hohe Atmosphäre (Ionosphäre) sie zurück, dann reichen sie weit über den Horizont.',
+      en: 'The waves are 300 m long. At night the upper atmosphere (ionosphere) reflects them, so they reach far beyond the horizon.',
     },
   },
   ukw: {
@@ -181,8 +181,8 @@ export const GADGETS: Record<GadgetId, Gadget> = {
     f: C_LIGHT / 550e-9,
     name: { de: 'Licht (grün)', en: 'light (green)' },
     fact: {
-      de: 'Unser Auge ist bei etwa 550 nm am empfindlichsten – genau dort strahlt die Sonne am stärksten.',
-      en: 'Our eyes are most sensitive at about 550 nm – right where the Sun shines most strongly.',
+      de: 'Unser Auge ist bei etwa 550 nm am empfindlichsten – ganz in der Nähe strahlt auch die Sonne am stärksten.',
+      en: 'Our eyes are most sensitive at about 550 nm – close to where the Sun shines most strongly.',
     },
   },
   uvlampe: {

@@ -879,8 +879,8 @@ export const physik: Subject = {
               slug: L('elektromagnetisches-spektrum', 'electromagnetic-spectrum'),
               title: L('Elektromagnetisches Spektrum, Dipol und Modulation', 'Electromagnetic spectrum, dipole and modulation'),
               summary: L(
-                'Radio, WLAN, Wärme, Licht, Röntgen: alles dieselbe Art Welle, nur mit anderer Wellenlänge. Ein Stab als Sender strahlt sie ab, und Musik reist huckepack auf der Radiowelle. Außerdem: Geräte im Alltag, Laufzeit bis Mond und Sonne und ein Übungsmodus.',
-                'Radio, Wi-Fi, heat, light, X-rays: all the same kind of wave, just with a different wavelength. A rod antenna sends them out, and music rides piggyback on the radio wave. Also: everyday devices, travel time to the Moon and Sun and a practice mode.',
+                'Radio, WLAN, Wärme, Licht, Röntgen: alles dieselbe Art Welle, nur mit anderer Wellenlänge. Ein Stab als Sender strahlt sie ab, und Musik reist huckepack auf der Radiowelle. Außerdem: Energie und Wirkung (was geht durch Glas, Körper oder Blei?), Geräte im Alltag, Laufzeit bis Mond und Sonne und zwölf Aufgabenarten zum Üben.',
+                'Radio, Wi-Fi, heat, light, X-rays: all the same kind of wave, just with a different wavelength. A rod antenna sends them out, and music rides piggyback on the radio wave. Also: energy and effects (what gets through glass, the body or lead?), everyday devices, travel time to the Moon and Sun and twelve kinds of practice tasks.',
               ),
               grades: [10, 13],
               kmk: ['P-S', 'P-E', 'P-BK-Wechselwirkung', 'P-BK-Mathematisieren'],

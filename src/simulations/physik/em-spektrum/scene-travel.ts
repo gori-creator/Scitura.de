@@ -84,7 +84,7 @@ function compare(v: View, r: Rect, s: TravelState): void {
     TARGET_ORDER.map((id) => {
       const t = travelTime(TARGETS[id].d);
       const full = loc(v, [TARGETS[id].name.de, TARGETS[id].name.en]);
-      return { label: full.replace(/ \(.*\)$/, ''), value: t, text: v.hidden && id === s.ziel ? '?' : timeText(v.fmt, t), color: id === s.ziel ? th.series[0]! : withAlpha(th.series[0]!, 0.4) };
+      return { label: full.replace(/ \(.*\)$/, ''), value: v.hidden && id === s.ziel ? 0 : t, text: v.hidden && id === s.ziel ? '?' : timeText(v.fmt, t), color: id === s.ziel ? th.series[0]! : withAlpha(th.series[0]!, 0.4) };
     }),
     (t) => (Math.log10(t) - lo) / (hi - lo),
   );

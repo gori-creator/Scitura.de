@@ -57,9 +57,10 @@ export function band(v: View, r: Rect, lg: number, showLabels = true): (px: numb
   // Ionisationsgrenze als Bereich (8 bis 12 eV): schraffiert
   const za = X(Math.log10(lambdaOfEv(ION_RANGE_EV[1])));
   const zb = X(Math.log10(lambdaOfEv(ION_RANGE_EV[0])));
+  // In Aufgaben-Links bleibt offen, was ionisiert
   g.save();
   g.beginPath();
-  g.rect(za, by, zb - za, bh);
+  g.rect(za, by, v.hidden ? 0 : zb - za, bh);
   g.clip();
   g.strokeStyle = th.text;
   g.lineWidth = 1.2;
@@ -86,8 +87,10 @@ export function band(v: View, r: Rect, lg: number, showLabels = true): (px: numb
   const under = by + bh + 34;
   text(v, say(v, 'λ in m →', 'λ in m →'), x1, under, { size: 12, color: th.muted, align: 'right', weight: 700 });
   // „ionisierend“ links von der Grenze
-  arrow(v, za - 4, under - 4, x0, under - 4, th.series[1]!, 2);
-  if (r.w < 520) text(v, say(v, 'ionisiert', 'ionising'), za + 4, under, { size: 12, weight: 700, color: th.series[1]! });
+  if (!v.hidden) arrow(v, za - 4, under - 4, x0, under - 4, th.series[1]!, 2);
+  if (v.hidden) {
+    // nichts verraten
+  } else if (r.w < 520) text(v, say(v, 'ionisiert', 'ionising'), za + 4, under, { size: 12, weight: 700, color: th.series[1]! });
   else text(v, say(v, 'ionisiert', 'ionising'), (x0 + za) / 2, under + 13, { size: 12, weight: 700, color: th.series[1]!, align: 'center' });
   // Markierung
   const mx = X(lg);
@@ -199,7 +202,7 @@ function table(v: View, r: Rect, s: SpectrumState): void {
     v.g.fillRect(r.x + 8, mid - 9, 8, 8);
     line(v, loc(v, REGION_INFO[id].short), r.x + 20, mid, c2 - r.x - 24, { size: 12.5, weight: id === sel ? 700 : 400 });
     text(v, rangeText(v, id), c2, mid, { size: 12, color: id === sel ? th.text : th.muted });
-    const ion = id === 'xray' || id === 'gamma' ? say(v, 'ja', 'yes') : id === 'uv' ? say(v, 'teils', 'partly') : say(v, 'nein', 'no');
+    const ion = v.hidden ? '?' : id === 'xray' || id === 'gamma' ? say(v, 'ja', 'yes') : id === 'uv' ? say(v, 'teils', 'partly') : say(v, 'nein', 'no');
     text(v, ion, c3, mid, { size: 12.5, weight: 700, align: 'right' });
     v.hit(`reg-${id}`, { x: r.x, y, w: r.w, h: rowH }, `${loc(v, REGION_INFO[id].name)}, ${rangeText(v, id)}`);
   });

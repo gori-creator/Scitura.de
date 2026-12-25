@@ -120,9 +120,9 @@ function scene(v: View, r: Rect, s: DipoleState): void {
   segment(v, x0, yb, x0 + lpx, yb, th.text, 1.5);
   segment(v, x0, yb - 5, x0, yb + 5, th.text, 1.5);
   segment(v, x0 + lpx, yb - 5, x0 + lpx, yb + 5, th.text, 1.5);
-  text(v, `λ ≈ ${lengthText(v.fmt, wavelengthOf(s.fMHz * 1e6))}`, x0 + lpx / 2, yb - 8, { size: 13, weight: 700, align: 'center' });
+  text(v, v.hidden ? 'λ = ?' : `λ ≈ ${lengthText(v.fmt, wavelengthOf(s.fMHz * 1e6))}`, x0 + lpx / 2, yb - 8, { size: 13, weight: 700, align: 'center' });
   text(v, say(v, 'E (Pfeile)', 'E (arrows)'), x0, r.y + r.h - 9, { size: 12, weight: 700, color: th.series[0]! });
-  text(v, say(v, 'B ⊙ ⊗ (senkrecht zum Bild)', 'B ⊙ ⊗ (out of / into the page)'), x1, r.y + r.h - 9, { size: 12, weight: 700, color: th.series[3]!, align: 'right' });
+  text(v, say(v, 'B ⊙ ⊗ (senkrecht zum Bild)', 'B ⊙ ⊗ (⊥ page)'), x1, r.y + r.h - 9, { size: 12, weight: 700, color: th.series[3]!, align: 'right' });
 }
 
 function graph(v: View, r: Rect, s: DipoleState): void {
@@ -161,7 +161,8 @@ function graph(v: View, r: Rect, s: DipoleState): void {
     g.stroke();
     g.restore();
   }
-  text(v, say(v, `Weg x in λ (1\u00a0λ ≈ ${lengthText(v.fmt, wavelengthOf(s.fMHz * 1e6))})`, `position x in λ (1\u00a0λ ≈ ${lengthText(v.fmt, wavelengthOf(s.fMHz * 1e6))})`), x1, r.y + r.h - 6, { size: 12, color: th.muted, weight: 700, align: 'right' });
+  const one = v.hidden ? '' : ` (1\u00a0λ ≈ ${lengthText(v.fmt, wavelengthOf(s.fMHz * 1e6))})`;
+  text(v, say(v, `Weg x in λ${one}`, `position x in λ${one}`), x1, r.y + r.h - 6, { size: 12, color: th.muted, weight: 700, align: 'right' });
 }
 
 function table(v: View, r: Rect, s: DipoleState): void {
@@ -173,7 +174,9 @@ function table(v: View, r: Rect, s: DipoleState): void {
     { label: say(v, `gebaut: ${v.fmt.num(SHORTENING, 2)} · λ/2`, `built: ${v.fmt.num(SHORTENING, 2)} · λ/2`), value: lengthText(v.fmt, realDipoleLength(f)) },
     { label: say(v, 'Stab über Metallfläche λ/4', 'rod over metal surface λ/4'), value: lengthText(v.fmt, monopoleLength(f)) },
   ];
-  values(v, r, v.compact ? rows.slice(0, 4) : rows);
+  const shown = v.compact ? rows.slice(0, 4) : rows;
+  // In Aufgaben-Links bleiben die Längen offen (nur die Frequenz ist gegeben)
+  values(v, r, v.hidden ? shown.map((row, i) => (i ? { ...row, value: '?' } : row)) : shown);
 }
 
 export function drawDipoleView(v: View, r: Rect, s: DipoleState): void {

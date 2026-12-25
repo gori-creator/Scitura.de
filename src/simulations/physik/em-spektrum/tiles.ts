@@ -20,7 +20,6 @@ export const IMAGES = {
   led: 'led-lampe.webp',
   cream: 'sonnencreme.webp',
   shades: 'sonnenbrille.webp',
-  tv: 'fernseher.webp',
   prism: 'prisma.webp',
   plane: 'flugzeug.webp',
   window: 'fenster-beschlagen.webp',
@@ -32,15 +31,13 @@ export const IMAGES = {
   water: 'wasser.webp',
   alu: 'aluplatte.webp',
   paper: 'papier.webp',
-  solar: 'solarpanel.webp',
-  uvlamp: 'uv-lampe.webp',
+  uvlamp: 'uv-handlampe.webp',
   tower: 'funkturm.webp',
-  mast: 'mobilfunkmast.webp',
-  yagi: 'dachantenne.webp',
+  mast: 'mobilfunkantenne.webp',
+  yagi: 'yagi-antenne.webp',
   walkie: 'funkgeraet.webp',
   radar: 'radaranlage.webp',
-  radiotel: 'radioteleskop.webp',
-  fibre: 'glasfaser.webp',
+  radiotel: 'parabol-radioteleskop.webp',
   irthermo: 'infrarot-thermometer.webp',
   dipolekit: 'hertz-dipol.webp',
 } as const;
@@ -66,7 +63,6 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   led: ['LED-Lampe', 'LED lamp'],
   cream: ['Sonnencreme', 'sunscreen'],
   shades: ['Sonnenbrille', 'sunglasses'],
-  tv: ['Fernseher', 'television'],
   prism: ['Prisma', 'prism'],
   plane: ['Flugzeug', 'aeroplane'],
   window: ['Fensterscheibe', 'window pane'],
@@ -78,7 +74,6 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   water: ['Wasser', 'water'],
   alu: ['Aluminiumplatte', 'aluminium plate'],
   paper: ['Papier', 'paper'],
-  solar: ['Solarmodul', 'solar panel'],
   uvlamp: ['UV-Lampe', 'UV lamp'],
   tower: ['Sendemast', 'broadcast mast'],
   mast: ['Mobilfunkmast', 'mobile phone mast'],
@@ -86,7 +81,6 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   walkie: ['Funkgerät', 'two-way radio'],
   radar: ['Radaranlage', 'radar station'],
   radiotel: ['Radioteleskop', 'radio telescope'],
-  fibre: ['Glasfaserkabel', 'optical fibre cable'],
   irthermo: ['Infrarot-Thermometer', 'infrared thermometer'],
   dipolekit: ['Versuchsdipol', 'demonstration dipole'],
 };
@@ -329,11 +323,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(90, 44, 52, 34, 14, p.fill(4, 0.75));
     p.path([[70, 54], [80, 48], [90, 54]]);
   },
-  tv: (p) => {
-    p.box(18, 16, 124, 78, 4, p.fill(0, 0.4));
-    p.box(72, 94, 16, 10, 1);
-    p.box(52, 104, 56, 6, 2);
-  },
   prism: (p) => {
     p.path([[80, 14], [134, 102], [26, 102]], p.fill(0, 0.15), true);
     p.path([[8, 70], [62, 62]]);
@@ -387,14 +376,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[42, 10], [106, 10], [122, 26], [122, 112], [42, 112]], p.fill(0, 0.06), true);
     for (let y = 36; y < 100; y += 12) p.path([[54, y], [110, y]]);
   },
-  solar: (p) => {
-    p.path([[38, 22], [148, 22], [126, 84], [12, 84]], p.fill(0, 0.55), true);
-    p.path([[72, 22], [48, 84]]);
-    p.path([[110, 22], [88, 84]]);
-    p.path([[25, 53], [137, 53]]);
-    p.path([[44, 84], [44, 108]]);
-    p.path([[104, 84], [104, 108]]);
-  },
   uvlamp: (p) => {
     p.box(30, 24, 100, 30, 12, p.fill(4, 0.5));
     p.box(40, 46, 80, 10, 5, p.fill(0, 0.6));
@@ -430,13 +411,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[26, 28], [138, 46]]);
     p.path([[80, 37], [86, 12]]);
     p.path([[62, 112], [80, 68], [98, 112]]);
-  },
-  fibre: (p) => {
-    p.path([[12, 100], [50, 92], [70, 66], [96, 56]]);
-    for (const [x, y] of [[138, 22], [146, 44], [132, 62], [116, 20]] as const) {
-      p.path([[96, 56], [x, y]]);
-      p.disc(x, y, 4, p.fill(3, 0.9));
-    }
   },
   irthermo: (p) => {
     p.box(36, 30, 86, 34, 9, p.fill(3, 0.5));

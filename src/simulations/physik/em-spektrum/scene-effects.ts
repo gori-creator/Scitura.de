@@ -53,14 +53,14 @@ function scene(v: View, r: Rect, s: EffectState): void {
   box(v, r);
   const ray = RAYS[s.str];
   const col = regionColor(v, regionOf(ray.lambda));
-  const cy = r.y + r.h * 0.46;
+  const cy = r.y + 24 + (r.h - 62) / 2;
   const srcW = r.w * 0.26;
-  const src: Rect = { x: r.x + 6, y: r.y + 24, w: srcW, h: r.h - 56 };
+  const src: Rect = { x: r.x + 6, y: r.y + 24, w: srcW, h: r.h - 62 };
   picture(v, src, ray.photo);
   const slabX = r.x + r.w * 0.5;
   const slabW = r.w * 0.14;
-  const slab: Rect = { x: slabX, y: r.y + 24, w: slabW, h: r.h - 56 };
-  const pass = passOf(s.hind, s.str);
+  const slab: Rect = { x: slabX, y: r.y + 24, w: slabW, h: r.h - 62 };
+  const pass = v.hidden ? null : passOf(s.hind, s.str);
   const beam = (x0: number, x1: number, alpha: number, amp: number) => {
     if (x1 - x0 < 8 || amp <= 0) return;
     g.save();
@@ -81,9 +81,10 @@ function scene(v: View, r: Rect, s: EffectState): void {
   const out = slabX + slabW + 2;
   const end = r.x + r.w - 10;
   const tr = s.str === 'xray' || s.str === 'gamma' ? transmission(s.hind, s.str) : null;
-  const strength = pass === 2 ? Math.max(0.75, tr ?? 1) : pass === 1 ? 0.4 : 0;
+  const strength = pass === null ? 0 : pass === 2 ? Math.max(0.75, tr ?? 1) : pass === 1 ? 0.4 : 0;
   beam(out, end, strength > 0.5 ? 1 : 0.55, 5 * strength);
-  if (!strength) {
+  if (pass === null) text(v, '?', out + 24, cy + 7, { size: 22, weight: 700, align: 'center' });
+  else if (!strength) {
     segment(v, out + 8, cy - 10, out + 28, cy + 10, th.series[1]!, 3);
     segment(v, out + 8, cy + 10, out + 28, cy - 10, th.series[1]!, 3);
   }
@@ -208,9 +209,13 @@ export function drawEffectView(v: View, r: Rect, s: EffectState): void {
   scene(v, L.a, s);
   energies(v, L.b, s);
   table(v, L.t, s);
-  const msg = myth(v, s);
-  const bh = bannerHeight(v, msg, L.foot.w);
-  banner(v, L.foot.x, L.foot.y, L.foot.w, msg);
+  // In Aufgaben-Links steht keine Erklärung, sie könnte die Antwort sein
+  let bh = -5;
+  if (!v.hidden) {
+    const msg = myth(v, s);
+    bh = bannerHeight(v, msg, L.foot.w);
+    banner(v, L.foot.x, L.foot.y, L.foot.w, msg);
+  }
   const ray = RAYS[s.str];
   const list = [ray.photo, MATERIALS[s.hind].photo, ...(s.str === 'uv' ? (['cream', 'shades'] as const) : s.str === 'xray' || s.str === 'gamma' ? (['lead'] as const) : s.str === 'ir' ? (['irthermo'] as const) : (['phone'] as const))];
   photos(v, { x: L.foot.x, y: L.foot.y + bh + 5, w: L.foot.w, h: L.foot.h - bh - 5 }, [...new Set(list)]);
