@@ -1,5 +1,56 @@
 # Bilder-Wunschliste
 
+## Runde 167 · Mathematik: Bilder für `vorzeichenregeln` · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
+
+Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spielchips.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 2 | `geldbeutel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 3 | `schuldzettel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
+| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+
+Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchronisation`, `binaer-rechnen`): ist eines davon geliefert, hierher kopieren statt neu erzeugen.
+
+### Prompts
+
+1. six flat round game counters, three glossy blue and three glossy red, lying loosely side by side, plain without any symbols
+2. an open empty brown leather purse with a clasp, three-quarter view
+3. a small slightly crumpled slip of paper used as a note of debt, a few soft grey wavy lines instead of writing, a blank signature line, lying flat next to a ballpoint pen
+4. a simple outdoor window thermometer on a wooden window frame with frost on the pane, the scale without any numbers or printing
+5. an upright freezer with its door open showing three drawers with a light frost, front view
+6. a blue diving mask with a snorkel, three-quarter view
+7. a round analog altimeter with a silver rim and a single needle, dial without numbers or letters, front view
+8. (entfällt)
+9. a modern glass lift cabin with a metal frame and two cables above, empty, front view
+10. a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Zahlenstrahl, Tafel, Plättchen, Üben | ca. 190 × 100 / ca. 165 × 100 | Scheiben mit + und − |
+| 2 | Schuldenmodell, Klammern, Üben | ca. 190 × 100 / ca. 165 × 100 | Geldbeutel |
+| 3 | Schuldenmodell, Üben | ca. 190 × 100 / ca. 165 × 100 | Zettel mit Zeilen |
+| 4 | Temperatur, Üben | ca. 190 × 100 / ca. 165 × 100 | Fenster mit Thermometer |
+| 5 | Muster, Temperatur | ca. 190 × 100 / ca. 165 × 100 | Schrank mit Schubladen |
+| 6 | Tauchroboter | ca. 190 × 100 / ca. 165 × 100 | Maske mit Schnorchel |
+| 7 | Tauchroboter/Meereshöhe | ca. 190 × 100 / ca. 165 × 100 | Zifferblatt |
+| 8 | entfällt | – | – |
+| 9 | Alltag Aufzug: Kabine im Anzeigebild | ca. 190 × 100 / ca. 165 × 100 | Kabine im Schacht |
+| 10 | Alltag Konto, Üben | ca. 190 × 100 / ca. 165 × 100 | Blatt mit Zeilen |
+
 ## Runde 168 · Physik: Bilder für `schwingkreis` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r168-<lauf>`.

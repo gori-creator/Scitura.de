@@ -1803,7 +1803,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 6, Nr. 25. Unbeschnitten
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik. Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
+| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik (nur breite Ansicht). Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
 
 ## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
 
@@ -7793,6 +7793,33 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+## Vorzeichenregeln (`vorzeichenregeln`), Ausbau (Runde 167)
+
+Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`. 17 Fotos sind aus anderen Simulationen übernommen (Prompts dort); 10 neue stehen als Runde 167 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert. Zahlenstrahl, Plättchen, Tabellen und Diagramme sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/vorzeichenregeln/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Schuldenmodell, Plättchen, Konto | gezeichnet: Sparschwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/vorzeichenregeln/muenzen.webp` (aus `lineare-optimierung/muenzen.webp`) | 384 × 384 | Schuldenmodell, Dividieren, Viele Faktoren, Üben | gezeichnet: Münzstapel; Prompt wie dort |
+| `meer` | `src/assets/sims/vorzeichenregeln/meer.webp` (aus `zahlengerade/meer.webp`) | 1024 × 1024 | Alltag Tauchroboter, Üben | gezeichnet: Wasserfläche mit Sonne; Prompt wie dort |
+| `unterwasser` | `src/assets/sims/vorzeichenregeln/unterwasser.webp` (aus `druck/unterwasser.webp`) | 1600 × 900 | Alltag Tauchroboter: Anzeigebild unter der Nulllinie | gezeichnet: Wasserfläche; Prompt wie dort |
+| `tauchroboter` | `src/assets/sims/vorzeichenregeln/tauchroboter.webp` (aus `druck/tauchroboter.webp`) | 640 × 320 | Alltag Tauchroboter, Üben | gezeichnet: Tauchkörper; Prompt wie dort |
+| `frosch` | `src/assets/sims/vorzeichenregeln/frosch.webp` (aus `zahlengerade/frosch.webp`) | 1045 × 899 | Zahlenstrahl (Sprünge), Üben | gezeichnet: Frosch; Prompt wie dort |
+| `aufzugtasten` | `src/assets/sims/vorzeichenregeln/aufzugtasten.webp` (aus `aussagenlogik/aufzugtasten.webp`) | 512 × 384 | Alltag Aufzug | gezeichnet: Tastenfeld mit Pfeilen; Prompt wie dort |
+| `aufzuginnen` | `src/assets/sims/vorzeichenregeln/aufzug-innen.webp` (aus `newtonsche-gesetze/aufzug-innen.webp`) | 768 × 1024 | Alltag Aufzug | gezeichnet: Kabine; Prompt wie dort |
+| `schneefeld` | `src/assets/sims/vorzeichenregeln/schneefeld.webp` (aus `druck/schneefeld.webp`) | 1600 × 600 | Muster, Temperatur, Üben | gezeichnet: Schneefeld; Prompt wie dort |
+| `eiswuerfel` | `src/assets/sims/vorzeichenregeln/eiswuerfel.webp` (aus `aggregatzustaende/eiswuerfel.webp`) | 512 × 512 | Temperatur, Viele Faktoren, Plättchen, Üben | gezeichnet: Eiswürfel; Prompt wie dort |
+| `sparbuch` | `src/assets/sims/vorzeichenregeln/sparbuch.webp` (aus `prozentstreifen/sparbuch.webp`) | 1200 × 799 | Alltag Konto | gezeichnet: Kontobuch; Prompt wie dort |
+| `kassenbon` | `src/assets/sims/vorzeichenregeln/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 754 × 1336 | Dividieren, Punkt vor Strich, Klammern, Üben | gezeichnet: Kassenzettel; Prompt wie dort |
+| `plaettchen` | `src/assets/sims/vorzeichenregeln/spielchips.webp` | 512 × 384 | Zahlenstrahl, Tafel, Plättchen, Üben | gezeichnet: Scheiben mit + und −; Runde 167 Nr. 1 |
+| `geldbeutel` | `src/assets/sims/vorzeichenregeln/geldbeutel.webp` | 512 × 384 | Schuldenmodell, Klammern, Üben | gezeichnet: Geldbeutel; Runde 167 Nr. 2 |
+| `schuldschein` | `src/assets/sims/vorzeichenregeln/schuldzettel.webp` | 512 × 384 | Schuldenmodell, Üben | gezeichnet: Zettel mit Zeilen; Runde 167 Nr. 3 |
+| `fensterthermometer` | `src/assets/sims/vorzeichenregeln/fensterthermometer.webp` | 512 × 384 | Temperatur, Üben | gezeichnet: Fenster mit Thermometer; Runde 167 Nr. 4 |
+| `gefrierfach` | `src/assets/sims/vorzeichenregeln/gefrierschrank.webp` | 512 × 384 | Muster, Temperatur | gezeichnet: Schrank mit Schubladen; Runde 167 Nr. 5 |
+| `tauchmaske` | `src/assets/sims/vorzeichenregeln/tauchmaske.webp` | 512 × 384 | Tauchroboter | gezeichnet: Maske mit Schnorchel; Runde 167 Nr. 6 |
+| `hoehenmesser` | `src/assets/sims/vorzeichenregeln/hoehenmesser.webp` | 512 × 384 | Tauchroboter/Meereshöhe | gezeichnet: Zifferblatt; Runde 167 Nr. 7 |
+| `glasaufzug` | `src/assets/sims/vorzeichenregeln/glasaufzug.webp` | 512 × 384 | Alltag Aufzug: Kabine im Anzeigebild | gezeichnet: Kabine im Schacht; Runde 167 Nr. 9 |
+| `kontoauszug` | `src/assets/sims/vorzeichenregeln/kontoauszug.webp` | 512 × 384 | Alltag Konto, Üben | gezeichnet: Blatt mit Zeilen; Runde 167 Nr. 10 |
 ## Physik: Schwingkreis und Selbstinduktion (`schwingkreis`, Ausbau, Runde 168)
 
 Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingkreis/tiles.ts` (im Federpendel: gezeichnetes Massestück). Übernommene Fotos sind Kopien; die Prompts stehen bei der Vorlage. Neue Motive: Runde 168 in `docs/BILDER-WUNSCHLISTE.md`.
