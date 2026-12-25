@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 179 · Physik: Bilder für `stromwirkungen` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r179-<lauf>`.
+
+Schaltungen, Leitungen, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen die Bauteile dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/stromwirkungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `sicherungskasten.webp` | 512 × 384 | transparent | stromwirkungen | hoch | offen |
+| 2 | `leitungsschutzschalter.webp` | 512 × 384 | transparent | stromwirkungen | hoch | offen |
+| 3 | `fi-schalter.webp` | 512 × 384 | transparent | stromwirkungen | hoch | offen |
+| 4 | `schmelzsicherung.webp` | 512 × 384 | transparent | stromwirkungen | mittel | offen |
+| 5 | `steckdose.webp` | 512 × 384 | transparent | stromwirkungen | hoch | offen |
+| 6 | `schutzkontaktstecker.webp` | 512 × 384 | transparent | stromwirkungen | hoch | offen |
+| 7 | `stromzaehler.webp` | 512 × 384 | transparent | stromwirkungen | mittel | offen |
+| 8 | `tueroeffner.webp` | 512 × 384 | transparent | stromwirkungen | mittel | offen |
+| 9 | `wasserhahn.webp` | 512 × 384 | transparent | stromwirkungen | mittel | offen |
+| 10 | `tauchsieder.webp` | 512 × 384 | transparent | stromwirkungen | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Haushalt, Schutz, Üben | ca. 180 × 120 / ca. 110 × 100 | Kasten mit Schaltern |
+| 2 | Haushalt, Schutz, Üben | ca. 180 × 120 / ca. 110 × 100 | Modul mit Hebel |
+| 3 | Gefahr, Schutz, Üben | ca. 180 × 120 / ca. 110 × 100 | zwei Module mit Prüftaste |
+| 4 | Schutz | ca. 180 × 120 / ca. 110 × 100 | Glasröhre mit Draht |
+| 5 | Gefahr, Üben | ca. 180 × 120 / ca. 110 × 100 | Steckdose mit zwei Löchern |
+| 6 | Gefahr, Schutz | ca. 180 × 120 / ca. 110 × 100 | Stecker mit zwei Stiften |
+| 7 | Haushalt, Üben | ca. 180 × 120 / ca. 110 × 100 | Kasten mit Anzeige |
+| 8 | Kran, Üben | ca. 180 × 120 / ca. 110 × 100 | Türrahmen mit Schließblech |
+| 9 | Verkupfern (Nickel), Üben | ca. 180 × 120 / ca. 110 × 100 | Wasserhahn |
+| 10 | Wirkungen (Heizdraht), Üben | ca. 180 × 120 / ca. 110 × 100 | Heizwendel mit Griff |
+
+### Prompts
+
+1. > A closed-front household consumer unit (fuse box) with a row of identical circuit breakers behind an open flap, front view
+2. > A single generic grey circuit breaker module for a DIN rail with one toggle lever, three-quarter view
+3. > A generic residual current device module for a DIN rail, two poles wide, with a toggle lever and a small square test button, three-quarter view
+4. > A glass tube cartridge fuse with metal end caps and a thin visible wire inside, lying horizontally
+5. > A single white German type F (Schuko) wall socket with its earthing clips visible, front view
+6. > A black German type F (Schuko) plug with a short piece of cable, showing the two pins and the earth contact strips, three-quarter view
+7. > A generic modern digital household electricity meter with a blank display, front view
+8. > A generic electric door strike (electromagnetic door release) in stainless steel, the small metal mechanism alone, three-quarter view
+9. > A shiny nickel-plated kitchen tap, side view, no water
+10. > A classic electric immersion heater with a metal heating coil and a black handle with a short cable, standing upright
+
 ## Runde 175 · Physik: Bilder für `waermetransport` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r175-<lauf>`.

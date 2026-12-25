@@ -110,8 +110,8 @@ describe('Verkupfern und Schrottkran', () => {
     expect(holdForce(300, 2)).toBeLessThan(1000 * 9.81);
   });
   it('neue Übungsarten kommen vor und sind lösbar', () => {
-    const kinds = new Set(Array.from({ length: 16 }, (_, i) => makeTask(i + 1).kind));
-    expect(kinds.size).toBe(8);
+    const kinds = new Set(Array.from({ length: 24 }, (_, i) => makeTask(i + 1).kind));
+    expect(kinds.size).toBe(12);
     for (let n = 1; n <= 80; n++) {
       const t = makeTask(n);
       if (t.kind === 'plate' || t.kind === 'magnet') {
