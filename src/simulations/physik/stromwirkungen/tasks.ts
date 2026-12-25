@@ -325,7 +325,7 @@ const BUILD: Record<TaskKind, (r: Rand) => Body> = {
     const wet = r() < 0.5;
     const R = wet ? 1000 : 3000;
     const mA = bodyCurrent(U, wet);
-    const tail = mA >= 50 ? txt(' – lebensgefährlich', ' – deadly') : mA >= 10 ? txt(' – Muskelkrampf, gefährlich', ' – muscle cramp, dangerous') : txt('', '');
+    const tail = U === 24 ? txt(' (Modell; bei kleiner Spannung leitet die Haut in Wirklichkeit schlechter)', ' (model; at low voltage skin really conducts less well)') : mA >= 50 ? txt(' – lebensgefährlich', ' – deadly') : mA >= 10 ? txt(' – Muskelkrampf, gefährlich', ' – muscle cramp, dangerous') : txt('', '');
     return {
       text: txt(
         `Eine Person mit ${wet ? 'nasser' : 'trockener'} Haut (Körperwiderstand etwa ${R}${N}Ω) berührt ${U}${N}V. Wie groß ist der Körperstrom in mA?`,

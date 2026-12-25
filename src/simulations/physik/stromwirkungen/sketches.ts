@@ -17,7 +17,7 @@ function resistor(v: View, cx: number, cy: number, w: number, h: number): void {
 }
 
 /** Stromkreis aus Quelle links und Bauteil rechts; gibt die Mitte des rechten Zweigs zurück. */
-function loop(v: View, c: Rect): { x: number; y: number; x0: number } {
+function loop(v: View, c: Rect, mains = false): { x: number; y: number; x0: number } {
   const x0 = c.x + c.w * 0.2;
   const x1 = c.x + c.w * 0.62;
   const y0 = c.y + 24;
@@ -29,7 +29,23 @@ function loop(v: View, c: Rect): { x: number; y: number; x0: number } {
     [x0, y1],
     [x0, y0],
   ]);
-  source(v, x0, (y0 + y1) / 2);
+  if (mains) {
+    // Wechselspannung: Kreis mit Welle statt Batterie
+    const g = v.g;
+    const cy = (y0 + y1) / 2;
+    g.save();
+    g.beginPath();
+    g.arc(x0, cy, 15, 0, Math.PI * 2);
+    g.fillStyle = v.th.bg;
+    g.fill();
+    g.strokeStyle = v.th.text;
+    g.lineWidth = 2;
+    g.stroke();
+    g.beginPath();
+    for (let k = -9; k <= 9; k++) g.lineTo(x0 + k, cy - 5 * Math.sin((k / 9) * Math.PI));
+    g.stroke();
+    g.restore();
+  } else source(v, x0, (y0 + y1) / 2);
   return { x: x1, y: (y0 + y1) / 2, x0 };
 }
 
@@ -50,7 +66,7 @@ export function drawSketch(v: View, r: Rect, task: CurrentTask): void {
   const amber = warnColor(v);
   switch (task.sketch) {
     case 'geraet': {
-      const m = loop(v, c);
+      const m = loop(v, c, task.labels[0]!.de.startsWith('230'));
       resistor(v, m.x, m.y, 26, 50);
       tag(v, L[0]!, m.x0 + 40, m.y, v.th.text, c, 'left');
       tag(v, L[1]!, m.x + 24, m.y - 14, amber, c, 'left');
@@ -58,10 +74,10 @@ export function drawSketch(v: View, r: Rect, task: CurrentTask): void {
       break;
     }
     case 'koerper': {
-      const m = loop(v, c);
+      const m = loop(v, c, task.labels[0]!.de.startsWith('230'));
       resistor(v, m.x, m.y, 26, 50);
       meter(v, (m.x + m.x0) / 2, c.y + 24);
-      tag(v, L[0]!, m.x0 + 20, m.y, v.th.text, c, 'left');
+      tag(v, L[0]!, m.x0 + 24, m.y, v.th.text, c, 'left');
       tag(v, L[1]!, m.x + 24, m.y - 14, amber, c, 'left');
       tag(v, L[2]!, m.x + 24, m.y + 16, coldColor(v), c, 'left');
       break;

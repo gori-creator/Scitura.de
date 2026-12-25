@@ -38,7 +38,7 @@ What matters is **current, duration and path** through the body. Voltage alone d
 
 ### At home: currents add up
 
-Each device draws the current $I = \frac{P}{U}$: a 2000 W kettle at 230 V about 8.7 A. On a power strip the currents add up in the supply cable. A circuit usually has a **16 A** breaker: kettle, hair dryer and fan heater together (more than 25 A) trip it. The cable itself produces heat,
+Each device draws the current $I = \frac{P}{U}$: a 2000 W kettle at 230 V about 8.7 A. On a power strip the currents add up in the supply cable. A circuit usually has a **16 A** breaker: kettle, hair dryer and fan heater together (more than 25 A) trip it. For simplicity the simulation switches off at once above 16 A; a real breaker takes some time when the overload is slight. The cable itself produces heat,
 
 $$Q = R \cdot I^2 \cdot t,$$
 

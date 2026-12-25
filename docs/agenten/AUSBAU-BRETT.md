@@ -18,7 +18,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `ladungen-coulomb` | Ladung und Coulomb’sches Gesetz | Physik | 6–12 | fertig (PR #312) | `ausbau/ladungen-coulomb` |
 | `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/vorzeichenregeln` |
 | `farben` | Farben: Prisma und Farbmischung | Physik | 6–10 | fertig (PR #314) | `ausbau/farben` |
-| `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (PR #315) | `ausbau/stromwirkungen` |
+| `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (Informatik-Niveau) | `ausbau/stromwirkungen` |
 | `ungleichungen` | Lineare Ungleichungen (Mathe) | Mathe | 6–9 | fertig (Informatik-Niveau) | `ausbau/ungleichungen` |
 | `leistung` | Arbeit und Leistung | Physik | 7–11 | fertig (PR #319) | `ausbau/leistung` |
 | `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/polarisation` |

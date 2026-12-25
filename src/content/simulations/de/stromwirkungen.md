@@ -38,7 +38,7 @@ Entscheidend sind **Stromstärke, Dauer und Weg** durch den Körper. Die Spannun
 
 ### Im Haushalt: Ströme addieren sich
 
-Jedes Gerät zieht den Strom $I = \frac{P}{U}$: ein Wasserkocher mit 2000 W bei 230 V etwa 8,7 A. An einer Mehrfachsteckdose addieren sich die Ströme in der Zuleitung. Ein Stromkreis ist meist mit **16 A** abgesichert: Kocher, Föhn und Heizlüfter zusammen (über 25 A) lösen den Leitungsschutzschalter aus. In der Leitung selbst entsteht Wärme,
+Jedes Gerät zieht den Strom $I = \frac{P}{U}$: ein Wasserkocher mit 2000 W bei 230 V etwa 8,7 A. An einer Mehrfachsteckdose addieren sich die Ströme in der Zuleitung. Ein Stromkreis ist meist mit **16 A** abgesichert: Kocher, Föhn und Heizlüfter zusammen (über 25 A) lösen den Leitungsschutzschalter aus. Die Simulation schaltet vereinfacht sofort über 16 A ab; ein echter Schalter braucht bei leichter Überlast einige Zeit. In der Leitung selbst entsteht Wärme,
 
 $$Q = R \cdot I^2 \cdot t,$$
 

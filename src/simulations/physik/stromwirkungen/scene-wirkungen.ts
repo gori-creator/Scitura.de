@@ -228,7 +228,14 @@ function scene(v: View, r: Rect, p: Params): void {
   tag(v, `${amps}\u00a0A`, mx, y1 - 22, coldColor(v), r);
   // Foto zum Gerät
   const ph = Math.min(photoW * 1.15, r.h - 10);
-  sideTile(v, { x: r.x + r.w - photoW, y: r.y + (r.h - ph) / 2, w: photoW, h: ph }, DEVICE_PHOTO[dev]);
+  const tile: Rect = { x: r.x + r.w - photoW, y: r.y + (r.h - ph) / 2, w: photoW, h: ph };
+  sideTile(v, tile, DEVICE_PHOTO[dev]);
+  if (p.kurz || circuit(p).blown) {
+    // Durch das Gerät fließt kein nennenswerter Strom: Foto abblenden (die Lampe leuchtet nicht)
+    v.g.fillStyle = withAlpha(v.th.bg, 0.68);
+    v.g.fillRect(tile.x, tile.y, tile.w, tile.h);
+    tag(v, v.lang === 'de' ? 'aus' : 'off', tile.x + tile.w / 2, tile.y + tile.h - 16, v.th.text, r);
+  }
 }
 
 export function drawWirkungen(v: View, r: Rect, p: Params, chart: Chart): void {

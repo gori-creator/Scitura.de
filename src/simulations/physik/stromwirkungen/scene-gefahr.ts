@@ -127,6 +127,6 @@ export function drawGefahr(v: View, r: Rect, p: Params, chart: Chart): void {
       return { cells: [v.tr(`src_${id}`), f(false), f(true)], active: id === p.quelle, color: dangerColors(v)[s.effect] };
     }),
   });
-  const msg = v.veiled ? v.tr('msg_dangerTask') : s.tripped ? v.tr('msg_dangerFi') : v.tr('msg_danger', { mA: nf(v, s.mA, s.mA < 10 ? 1 : 0), e: v.tr(s.effect) });
+  const msg = v.veiled ? v.tr('msg_dangerTask') : s.tripped ? v.tr('msg_dangerFi') : `${v.tr('msg_danger', { mA: nf(v, s.mA, s.mA < 10 ? 1 : 0), e: v.tr(s.effect) })}${s.U <= 24 ? ` ${v.tr('msg_lowU')}` : ''}`;
   foot(v, lay.foot, msg, s.U >= 230 ? ['socket', 'earthplug', 'rcd'] : s.U === 12 ? ['carbattery', 'battery'] : ['battery', 'supply', 'mast'], v.veiled ? coldColor(v) : dangerColors(v)[s.effect]);
 }
