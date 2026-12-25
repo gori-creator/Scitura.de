@@ -4,7 +4,8 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { chip, line, polygon, text, type View } from './common';
-import { penroseCubes, project, MAGIC, tangram, type Pt, type V3 } from './model';
+import { tangram, type Pt } from './model';
+import { cubesView } from './scene-unmoeglich';
 import { CAPTIONS, drawPicture } from './tiles';
 import type { Sketch } from './tasks';
 
@@ -113,25 +114,6 @@ function slope(v: View, r: Rect, s: Extract<Sketch, { kind: 'slope' }>): void {
 
 /** Der Würfelkörper aus der Sonderrichtung. */
 function cubes(v: View, r: Rect, n: number): void {
-  const th = v.th;
-  const list = penroseCubes(n).slice(0, -1);
-  const pr = (p: V3) => project(p, MAGIC.yaw, MAGIC.pitch);
-  const half = (p: V3, a: number, b: number, c: number): V3 => [p[0] + a / 2, p[1] + b / 2, p[2] + c / 2];
-  const faces = (p: V3) => [
-    { tone: 0.3, pts: [half(p, 1, -1, -1), half(p, 1, 1, -1), half(p, 1, 1, 1), half(p, 1, -1, 1)] },
-    { tone: 0.55, pts: [half(p, -1, 1, -1), half(p, -1, 1, 1), half(p, 1, 1, 1), half(p, 1, 1, -1)] },
-    { tone: 0.08, pts: [half(p, -1, -1, 1), half(p, 1, -1, 1), half(p, 1, 1, 1), half(p, -1, 1, 1)] },
-  ];
-  const all = list.flatMap((c) => faces(c).flatMap((f) => f.pts.map(pr)));
-  const xs = all.map((p) => p[0]);
-  const ys = all.map((p) => p[1]);
-  const w = Math.max(...xs) - Math.min(...xs);
-  const h = Math.max(...ys) - Math.min(...ys);
-  const k = Math.min((r.w - 20) / w, (r.h - 10) / h, 46);
-  const ox = r.x + r.w / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * k;
-  const oy = r.y + r.h / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * k;
-  const draw = (c: V3) =>
-    faces(c).forEach((f) => polygon(v, f.pts.map((p) => [ox + pr(p)[0] * k, oy + pr(p)[1] * k] as [number, number]), { fill: withAlpha(th.series[0]!, 0.15 + f.tone), stroke: th.text, width: 1 }));
-  list.forEach(draw);
+  cubesView(v, r, { fig: 'dreieck', corner: 0, steps: n, turn: 0, tilt: 0 });
   chip(v, `n = ${n}`, r.x + r.w - 34, r.y + r.h - 14, { size: 13 });
 }

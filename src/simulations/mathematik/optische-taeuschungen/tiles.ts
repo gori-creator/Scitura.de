@@ -265,7 +265,7 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     });
   },
   fassade: (p) => {
-    n(5, (row) => n(8, (i) => p.box(10 + i * 20 + (row % 2) * 10 - 6, 18 + row * 18, 18, 14, 1, i % 2 ? p.fill(4, 0.45) : p.fill(4, 0.08))));
+    n(5, (row) => n(8, (i) => p.box(5 + i * 18 + (row % 2) * 9, 18 + row * 18, 16, 14, 1, i % 2 ? p.fill(4, 0.45) : p.fill(4, 0.08))));
   },
   tische: (p) => {
     p.path([[14, 46], [56, 30], [80, 86], [38, 102]], p.fill(3, 0.5), true);

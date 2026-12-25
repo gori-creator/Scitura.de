@@ -241,7 +241,7 @@ const perceived: Builder = (r) => {
   const x = a * (1 + ((longer ? 1 : -1) * p) / 100);
   const [s, se] = both(x, 1);
   return {
-    question: T(`Eine Strecke ist wirklich ${a} mm lang. Jemand schätzt sie um ${p} % ${longer ? 'zu lang' : 'zu kurz'}. Welche Länge hat er angegeben? Runde auf eine Nachkommastelle.`, `A segment is really ${a} mm long. Someone estimates it ${p} % too ${longer ? 'long' : 'short'}. What length did they give? Round to one decimal place.`),
+    question: T(`Eine Strecke ist wirklich ${a} mm lang. Jemand schätzt sie um ${p} % ${longer ? 'zu lang' : 'zu kurz'}. Welche Länge wurde angegeben? Runde auf eine Nachkommastelle.`, `A segment is really ${a} mm long. Someone estimates it ${p} % too ${longer ? 'long' : 'short'}. What length did they give? Round to one decimal place.`),
     ...numeric(x, 1, MM),
     solution: T(`${p} % von ${a} mm sind ${num((a * p) / 100, 2, 'de')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'de')} mm ${eq(x, 1)} ${s} mm.`, `${p} % of ${a} mm is ${num((a * p) / 100, 2, 'en')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'en')} mm ${eq(x, 1)} ${se} mm.`),
     tiles: ['lineal', 'bleistift'],

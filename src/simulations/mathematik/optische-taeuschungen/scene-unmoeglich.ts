@@ -79,7 +79,7 @@ function near(n: number, p: V3, corner: number): boolean {
   return d(cornerCube(n, corner)) <= 2 || (corner === 1 && d([n, n, n]) <= 2);
 }
 
-function cubesView(v: View, r: Rect, s: ImpossibleState): void {
+export function cubesView(v: View, r: Rect, s: ImpossibleState): void {
   const th = v.th;
   const [yaw, pitch] = view(s);
   const n = s.steps;
@@ -128,16 +128,25 @@ function cubesView(v: View, r: Rect, s: ImpossibleState): void {
   const order = [...cubes].sort((a, b) => project(a, yaw, pitch)[2] - project(b, yaw, pitch)[2]);
   order.forEach(draw);
   if (magic) {
-    // Kerbe: Wo die letzten Würfel des dritten Balkens liegen, kommt der erste Balken wieder nach vorn
-    const last = cubes.slice(-2);
+    // Kerbe: Wo der letzte Würfel des dritten Balkens liegt, kommt der erste Balken wieder nach vorn
+    const last = cubes[cubes.length - 1]!;
+    const [mx, my] = at(last);
     v.g.save();
     v.g.beginPath();
-    for (const c of last) for (const f of faces(c)) {
-      f.forEach(([x, y], i) => (i ? v.g.lineTo(x, y) : v.g.moveTo(x, y)));
+    // Etwas größer als der Umriss, sonst bleibt dessen Randlinie als Strich stehen
+    for (const f of faces(last)) {
+      f.forEach(([x, y], i) => {
+        const len = Math.hypot(x - mx, y - my);
+        const e = len > 1 ? 1 + 2 / len : 1;
+        const px = mx + (x - mx) * e;
+        const py = my + (y - my) * e;
+        if (i) v.g.lineTo(px, py);
+        else v.g.moveTo(px, py);
+      });
       v.g.closePath();
     }
     v.g.clip('nonzero');
-    cubes.slice(0, 3).forEach(draw);
+    cubes.slice(0, 5).forEach(draw);
     v.g.restore();
   } else if (s.corner === 0) {
     const a = at(all[0]!);
