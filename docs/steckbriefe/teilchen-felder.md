@@ -47,3 +47,8 @@ Klassenstufen: 10–13 · Niveau: Sek II (Grundlagen und erhöht) · Fach: Physi
 
 - Fotos: Runde 171 in `docs/BILDER-WUNSCHLISTE.md`; `pet-scanner.webp` ist bereits für `standardmodell` bestellt und wird nach Lieferung kopiert.
 - Zehn `mode`-Werte (statt 5–7 Ansichten): alle bleiben wegen geteilter Links.
+
+## Prüfung (25.12.2026)
+- Formeln, Konstanten (CODATA), Feld- und Kraftrichtungen in allen Zeichnungen, Aufgaben und deutsches Lernmaterial nachgerechnet.
+- Richtungsaufgaben ohne Bild der Ablenkröhre, weil der gezeichnete Strahl die Antwort verriet.
+- Offen: Trägerdichten und Öldaten sind Modellwerte; Tastaturbedienung und Screenreader.
