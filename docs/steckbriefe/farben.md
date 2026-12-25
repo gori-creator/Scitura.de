@@ -40,3 +40,8 @@ Luftmasse nach Kasten und Young. Farbfächer und Aufspaltung im Tropfen vergrö�
 - `spectralName` nennt 450 bis 495 nm weiterhin „cyan“ (bestehender Test); die Anzeige benutzt `spectralWord`.
 - Länder-Zuordnungen unverändert.
 - Fotos der Runde 178 fehlen noch; bis dahin Ersatzgrafiken.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten, Farbreihenfolgen an Prisma und Regenbogen und deutsches Lernmaterial nachgerechnet; Ansichten am Computer und Handy angesehen.
+- Abendhimmel neu gezeichnet (oben blau, am Horizont orange), Prisma-Aufgabe rechnet jetzt mit der Brechzahl statt nur einer Differenz.
+- Offen: Tastaturbedienung und Screenreader; Zapfenkurven, Rückstrahlung und Filter sind vereinfachte Modelle.
