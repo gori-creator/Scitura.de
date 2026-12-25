@@ -46,6 +46,108 @@ Bahnen, Felder, Kräfte, Diagramme und Zahlen zeichnet die Simulation selbst; di
 8. > A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people
 9. > A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text
 
+## Runde 170 · Physik: Bilder für `newtonsche-gesetze` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r170-<lauf>`.
+
+12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/newtonsche-gesetze.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384 (Titelbild 1280 × 720, deckend). Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt außer dem Titelbild anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rollbrett.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 2 | `modellrakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 3 | `einkaufswagen.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 4 | `sicherheitsgurt.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 5 | `gedeck.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 6 | `eishockeypuck.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 7 | `ruderboot.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 8 | `traktor-anhaenger.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 9 | `haltegriff.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 10 | `startende-rakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 11 | `newtonsche-gesetze.webp` (Titelbild, ersetzt das vorhandene) | 1280 × 720 | deckend | vorschau | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Rollbretter in Ansicht 3 und Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Brett mit zwei Rollen |
+| 2 | Rakete (Ansicht 2), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flossen |
+| 3 | Fotokachel (Zuggewicht, Kiste schieben), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Korb auf Rollen |
+| 4 | Fotokachel beim Bremsen, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Gurt mit Schloss |
+| 5 | Trägheit (Tischtuch), Kräftepaare, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Tisch mit Tuch, Teller und Glas |
+| 6 | Gleiten (Ansicht 1) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete flache Scheibe |
+| 7 | Wechselwirkung, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Boot mit Rudern |
+| 8 | Kräftepaare „Traktor“, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Traktor mit Anhänger |
+| 9 | Trägheit (Anfahren), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Halteschlaufe an der Stange |
+| 10 | Rakete, Raketenstart (Fotokachel) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flamme |
+
+### Prompts
+
+1. > A single flat wooden skateboard seen exactly from the side, four small wheels, no riders, no stickers
+2. > A small model rocket standing upright, red nose cone, white body tube, three fins, no flame, front view
+3. > An empty metal shopping trolley seen from the side, no branding, no coin lock sticker
+4. > A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else
+5. > A small table with a white tablecloth, one plate, one drinking glass and cutlery, seen from the front at table height
+6. > A black ice hockey puck seen slightly from above, plain surface, no logo
+7. > An empty small wooden rowing boat with two oars resting, seen from the side
+8. > A generic green farm tractor pulling a small flatbed trailer, seen exactly from the side facing right, no driver, no brand lettering
+9. > A hanging hand strap on a horizontal grab rail as found in a bus, only strap and rail
+10. > A generic white launch rocket lifting off with a bright exhaust flame and a little smoke, full rocket visible, no flags, no lettering
+11. > A wooden crate on the flatbed of a small truck braking on a country road, bright daylight, the crate clearly loose, wide shot, photorealistic, no people, no text, no logos
+
+## Runde 167 · Mathematik: Bilder für `vorzeichenregeln` · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
+
+Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spielchips.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 2 | `geldbeutel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 3 | `schuldzettel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
+| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+
+Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchronisation`, `binaer-rechnen`): ist eines davon geliefert, hierher kopieren statt neu erzeugen.
+
+### Prompts
+
+1. six flat round game counters, three glossy blue and three glossy red, lying loosely side by side, plain without any symbols
+2. an open empty brown leather purse with a clasp, three-quarter view
+3. a small slightly crumpled slip of paper used as a note of debt, a few soft grey wavy lines instead of writing, a blank signature line, lying flat next to a ballpoint pen
+4. a simple outdoor window thermometer on a wooden window frame with frost on the pane, the scale without any numbers or printing
+5. an upright freezer with its door open showing three drawers with a light frost, front view
+6. a blue diving mask with a snorkel, three-quarter view
+7. a round analog altimeter with a silver rim and a single needle, dial without numbers or letters, front view
+8. (entfällt)
+9. a modern glass lift cabin with a metal frame and two cables above, empty, front view
+10. a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Zahlenstrahl, Tafel, Plättchen, Üben | ca. 190 × 100 / ca. 165 × 100 | Scheiben mit + und − |
+| 2 | Schuldenmodell, Klammern, Üben | ca. 190 × 100 / ca. 165 × 100 | Geldbeutel |
+| 3 | Schuldenmodell, Üben | ca. 190 × 100 / ca. 165 × 100 | Zettel mit Zeilen |
+| 4 | Temperatur, Üben | ca. 190 × 100 / ca. 165 × 100 | Fenster mit Thermometer |
+| 5 | Muster, Temperatur | ca. 190 × 100 / ca. 165 × 100 | Schrank mit Schubladen |
+| 6 | Tauchroboter | ca. 190 × 100 / ca. 165 × 100 | Maske mit Schnorchel |
+| 7 | Tauchroboter/Meereshöhe | ca. 190 × 100 / ca. 165 × 100 | Zifferblatt |
+| 8 | entfällt | – | – |
+| 9 | Alltag Aufzug: Kabine im Anzeigebild | ca. 190 × 100 / ca. 165 × 100 | Kabine im Schacht |
+| 10 | Alltag Konto, Üben | ca. 190 × 100 / ca. 165 × 100 | Blatt mit Zeilen |
+
 ## Runde 168 · Physik: Bilder für `schwingkreis` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r168-<lauf>`.
@@ -10399,3 +10501,52 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 1 | `petroleumlampe.webp` | 384 × 384, transparent | `alkane`, Homologe Reihe, Decan (oben rechts neben dem Modell, ca. 90 px) | kein Foto, das Modell nutzt den Platz |
 
 1. an old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view
+
+## Runde 169 · Physik: Bilder für `kernspaltung` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r169-<lauf>`.
+
+Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Bauteile, Geräte und Orte dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/kernspaltung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. Keine Menschen, keine Hände, keine echten Anlagen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `brennelement.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 2 | `brennstab.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 3 | `steuerstaebe.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 4 | `reaktorgebaeude.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 5 | `abklingbecken.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 6 | `endlagerstollen.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 7 | `tokamak.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 8 | `stellarator.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 9 | `leitwarte.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 10 | `kondensator-rohre.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Eine Spaltung, Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Stäbe mit drei Gittern |
+| 2 | Eine Spaltung, Üben | ca. 160 × 140 / ca. 170 × 110 | Rohr mit Tabletten |
+| 3 | Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Halter mit Stäben |
+| 4 | Kraftwerk (Sicherheitshülle) | ca. 160 × 140 / ca. 170 × 110 | Kuppelbau |
+| 5 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Becken mit Raster |
+| 6 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Stollen mit Behälter |
+| 7 | Bindung, Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | Ring mit Spulen |
+| 8 | Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | verdrehte Spulen |
+| 9 | Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Pult mit Bildschirmen |
+| 10 | Aufbau (Sekundärkreis) | ca. 160 × 140 / ca. 170 × 110 | Trommel mit Rohren |
+
+### Prompts
+
+1. > A single nuclear fuel assembly: a tall square bundle of many thin metal rods held by several spacer grids, standing upright, clean new metal
+2. > A single thin metal fuel rod shown partly cut open, with a row of small dark cylindrical pellets visible inside, lying diagonally
+3. > A reactor control rod cluster: a spider-shaped metal holder at the top with many thin parallel rods hanging down
+4. > A generic nuclear reactor containment building, a large plain concrete cylinder with a dome, on a small patch of ground, three-quarter view
+5. > A spent fuel pool cut-out: a deep rectangular pool of clear blue water with a steel lining and a grid of fuel assemblies at the bottom, seen from above at an angle
+6. > A short section of an underground tunnel in grey rock salt with a single large grey steel storage cask on the floor, warm work light
+7. > A cutaway model of a tokamak fusion device showing the ring-shaped vacuum vessel surrounded by large magnet coils
+8. > A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support
+9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
+10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside

@@ -1803,7 +1803,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 6, Nr. 25. Unbeschnitten
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik. Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
+| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik (nur breite Ansicht). Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
 
 ## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
 
@@ -7793,6 +7793,89 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
+
+| Name | Datei | Größe | Wo | Herkunft |
+|---|---|---|---|---|
+| `auto` | `src/assets/sims/newtonsche-gesetze/auto.webp` | wie Vorlage | Auto (Alltag, Ansicht 2 und Üben) | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sensoren/auto.webp` (Prompt dort) |
+| `landstrasse` | `src/assets/sims/newtonsche-gesetze/landstrasse.webp` | wie Vorlage | Hintergrund beim Lastwagen, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/landstrasse.webp` (Prompt dort) |
+| `kraftmesser` | `src/assets/sims/newtonsche-gesetze/kraftmesser.webp` | wie Vorlage | Kraftmesser | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/kraftmesser.webp` (Prompt dort) |
+| `brett-eis` | `src/assets/sims/newtonsche-gesetze/brett-eis.webp` | wie Vorlage | Eisfläche beim Gleiten | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/schiefe-ebene/brett-eis.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/newtonsche-gesetze/erde.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/erde.webp` (Prompt dort) |
+| `apfel` | `src/assets/sims/newtonsche-gesetze/apfel.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/standardmodell/apfel.webp` (Prompt dort) |
+| `lampe` | `src/assets/sims/newtonsche-gesetze/lampe.webp` | wie Vorlage | Kräftepaare an der Lampe | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/lampe.webp` (Prompt dort) |
+| `zug` | `src/assets/sims/newtonsche-gesetze/zug.webp` | wie Vorlage | Alltag Anfahren/Bremsen | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/minkowski/zug.webp` (Prompt dort) |
+| `raumstation` | `src/assets/sims/newtonsche-gesetze/raumstation.webp` | wie Vorlage | Trägheit, Kräftepaare (Erde-Feld), Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/uneigentliche-integrale/raumstation.webp` (Prompt dort) |
+| `rollbrett` | `src/assets/sims/newtonsche-gesetze/rollbrett.webp` | 512 × 384, transparent | Rollbretter in Ansicht 3 und Üben | fehlt noch, Runde 170 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Brett mit zwei Rollen |
+| `modellrakete` | `src/assets/sims/newtonsche-gesetze/modellrakete.webp` | 512 × 384, transparent | Rakete (Ansicht 2), Üben | fehlt noch, Runde 170 Nr. 2 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flossen |
+| `einkaufswagen` | `src/assets/sims/newtonsche-gesetze/einkaufswagen.webp` | 512 × 384, transparent | Fotokachel (Zuggewicht, Kiste schieben), Üben | fehlt noch, Runde 170 Nr. 3 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Korb auf Rollen |
+| `sicherheitsgurt` | `src/assets/sims/newtonsche-gesetze/sicherheitsgurt.webp` | 512 × 384, transparent | Fotokachel beim Bremsen, Üben | fehlt noch, Runde 170 Nr. 4 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Gurt mit Schloss |
+| `gedeck` | `src/assets/sims/newtonsche-gesetze/gedeck.webp` | 512 × 384, transparent | Trägheit (Tischtuch), Kräftepaare, Üben | fehlt noch, Runde 170 Nr. 5 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Tisch mit Tuch, Teller und Glas |
+| `eishockeypuck` | `src/assets/sims/newtonsche-gesetze/eishockeypuck.webp` | 512 × 384, transparent | Gleiten (Ansicht 1) | fehlt noch, Runde 170 Nr. 6 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete flache Scheibe |
+| `ruderboot` | `src/assets/sims/newtonsche-gesetze/ruderboot.webp` | 512 × 384, transparent | Wechselwirkung, Üben | fehlt noch, Runde 170 Nr. 7 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Boot mit Rudern |
+| `traktor-anhaenger` | `src/assets/sims/newtonsche-gesetze/traktor-anhaenger.webp` | 512 × 384, transparent | Kräftepaare „Traktor“, Üben | fehlt noch, Runde 170 Nr. 8 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Traktor mit Anhänger |
+| `haltegriff` | `src/assets/sims/newtonsche-gesetze/haltegriff.webp` | 512 × 384, transparent | Trägheit (Anfahren), Üben | fehlt noch, Runde 170 Nr. 9 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Halteschlaufe an der Stange |
+| `startende-rakete` | `src/assets/sims/newtonsche-gesetze/startende-rakete.webp` | 512 × 384, transparent | Rakete, Raketenstart (Fotokachel) | fehlt noch, Runde 170 Nr. 10 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flamme |
+
+Die Prompts der neuen Motive stehen in `docs/BILDER-WUNSCHLISTE.md`, Runde 170.
+## Physik: Kernspaltung und Kernfusion (`kernspaltung`), Ausbau
+
+Steckbrief: `docs/steckbriefe/kernspaltung.md`. Teilchen, Kurven, Schemata und Zahlen sind immer gezeichnet. 14 Fotos sind übernommen, 10 sind Runde 169 in `docs/BILDER-WUNSCHLISTE.md`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `uranerz` | `src/assets/sims/kernspaltung/uranerz.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/uranerz.webp` (Prompt dort) |
+| `kuehlturm` | `src/assets/sims/kernspaltung/kuehlturm.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/kuehlturm.webp` (Prompt dort) |
+| `kohlekraftwerk` | `src/assets/sims/kernspaltung/kohlekraftwerk.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/kohlekraftwerk.webp` (Prompt dort) |
+| `pumpe` | `src/assets/sims/kernspaltung/pumpe.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/stroemung/pumpe.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/kernspaltung/hochspannungsmast.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/wechselstrom/hochspannungsmast.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/kernspaltung/sonne.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/sonne.webp` (Prompt dort) |
+| `wasser` | `src/assets/sims/kernspaltung/wasser.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/wasser.webp` (Prompt dort) |
+| `graphit` | `src/assets/sims/kernspaltung/graphit.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/graphit.webp` (Prompt dort) |
+| `blei` | `src/assets/sims/kernspaltung/bleiblock.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/bleiblock.webp` (Prompt dort) |
+| `zaehlrohr` | `src/assets/sims/kernspaltung/zaehlrohr.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/zaehlrohr.webp` (Prompt dort) |
+| `salz` | `src/assets/sims/kernspaltung/steinsalz.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/steinsalz.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/kernspaltung/haus.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/haus.webp` (Prompt dort) |
+| `stosskugel` | `src/assets/sims/kernspaltung/stosskugel.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/stosskugel.webp` (Prompt dort) |
+| `brennelement` | `src/assets/sims/kernspaltung/brennelement.webp` | 512 × 384 | Eine Spaltung, Kette, Aufbau, Üben | Stäbe mit drei Gittern; A single nuclear fuel assembly: a tall square bundle of many thin metal rods held by several spacer grids, standing upright, clean new metal (Runde 169) |
+| `brennstab` | `src/assets/sims/kernspaltung/brennstab.webp` | 512 × 384 | Eine Spaltung, Üben | Rohr mit Tabletten; A single thin metal fuel rod shown partly cut open, with a row of small dark cylindrical pellets visible inside, lying diagonally (Runde 169) |
+| `steuerstaebe` | `src/assets/sims/kernspaltung/steuerstaebe.webp` | 512 × 384 | Kette, Aufbau, Üben | Halter mit Stäben; A reactor control rod cluster: a spider-shaped metal holder at the top with many thin parallel rods hanging down (Runde 169) |
+| `huelle` | `src/assets/sims/kernspaltung/reaktorgebaeude.webp` | 512 × 384 | Kraftwerk (Sicherheitshülle) | Kuppelbau; A generic nuclear reactor containment building, a large plain concrete cylinder with a dome, on a small patch of ground, three-quarter view (Runde 169) |
+| `becken` | `src/assets/sims/kernspaltung/abklingbecken.webp` | 512 × 384 | Abfall, Üben | Becken mit Raster; A spent fuel pool cut-out: a deep rectangular pool of clear blue water with a steel lining and a grid of fuel assemblies at the bottom, seen from above at an angle (Runde 169) |
+| `stollen` | `src/assets/sims/kernspaltung/endlagerstollen.webp` | 512 × 384 | Abfall, Üben | Stollen mit Behälter; A short section of an underground tunnel in grey rock salt with a single large grey steel storage cask on the floor, warm work light (Runde 169) |
+| `tokamak` | `src/assets/sims/kernspaltung/tokamak.webp` | 512 × 384 | Bindung, Massendefekt, Üben | Ring mit Spulen; A cutaway model of a tokamak fusion device showing the ring-shaped vacuum vessel surrounded by large magnet coils (Runde 169) |
+| `stellarator` | `src/assets/sims/kernspaltung/stellarator.webp` | 512 × 384 | Massendefekt, Üben | verdrehte Spulen; A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support (Runde 169) |
+| `leitwarte` | `src/assets/sims/kernspaltung/leitwarte.webp` | 512 × 384 | Aufbau, Üben | Pult mit Bildschirmen; A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people (Runde 169) |
+| `kondensator` | `src/assets/sims/kernspaltung/kondensator-rohre.webp` | 512 × 384 | Aufbau (Sekundärkreis) | Trommel mit Rohren; A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside (Runde 169) |
+## Vorzeichenregeln (`vorzeichenregeln`), Ausbau (Runde 167)
+
+Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`. 17 Fotos sind aus anderen Simulationen übernommen (Prompts dort); 10 neue stehen als Runde 167 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert. Zahlenstrahl, Plättchen, Tabellen und Diagramme sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/vorzeichenregeln/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Schuldenmodell, Plättchen, Konto | gezeichnet: Sparschwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/vorzeichenregeln/muenzen.webp` (aus `lineare-optimierung/muenzen.webp`) | 384 × 384 | Schuldenmodell, Dividieren, Viele Faktoren, Üben | gezeichnet: Münzstapel; Prompt wie dort |
+| `meer` | `src/assets/sims/vorzeichenregeln/meer.webp` (aus `zahlengerade/meer.webp`) | 1024 × 1024 | Alltag Tauchroboter, Üben | gezeichnet: Wasserfläche mit Sonne; Prompt wie dort |
+| `unterwasser` | `src/assets/sims/vorzeichenregeln/unterwasser.webp` (aus `druck/unterwasser.webp`) | 1600 × 900 | Alltag Tauchroboter: Anzeigebild unter der Nulllinie | gezeichnet: Wasserfläche; Prompt wie dort |
+| `tauchroboter` | `src/assets/sims/vorzeichenregeln/tauchroboter.webp` (aus `druck/tauchroboter.webp`) | 640 × 320 | Alltag Tauchroboter, Üben | gezeichnet: Tauchkörper; Prompt wie dort |
+| `frosch` | `src/assets/sims/vorzeichenregeln/frosch.webp` (aus `zahlengerade/frosch.webp`) | 1045 × 899 | Zahlenstrahl (Sprünge), Üben | gezeichnet: Frosch; Prompt wie dort |
+| `aufzugtasten` | `src/assets/sims/vorzeichenregeln/aufzugtasten.webp` (aus `aussagenlogik/aufzugtasten.webp`) | 512 × 384 | Alltag Aufzug | gezeichnet: Tastenfeld mit Pfeilen; Prompt wie dort |
+| `aufzuginnen` | `src/assets/sims/vorzeichenregeln/aufzug-innen.webp` (aus `newtonsche-gesetze/aufzug-innen.webp`) | 768 × 1024 | Alltag Aufzug | gezeichnet: Kabine; Prompt wie dort |
+| `schneefeld` | `src/assets/sims/vorzeichenregeln/schneefeld.webp` (aus `druck/schneefeld.webp`) | 1600 × 600 | Muster, Temperatur, Üben | gezeichnet: Schneefeld; Prompt wie dort |
+| `eiswuerfel` | `src/assets/sims/vorzeichenregeln/eiswuerfel.webp` (aus `aggregatzustaende/eiswuerfel.webp`) | 512 × 512 | Temperatur, Viele Faktoren, Plättchen, Üben | gezeichnet: Eiswürfel; Prompt wie dort |
+| `sparbuch` | `src/assets/sims/vorzeichenregeln/sparbuch.webp` (aus `prozentstreifen/sparbuch.webp`) | 1200 × 799 | Alltag Konto | gezeichnet: Kontobuch; Prompt wie dort |
+| `kassenbon` | `src/assets/sims/vorzeichenregeln/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 754 × 1336 | Dividieren, Punkt vor Strich, Klammern, Üben | gezeichnet: Kassenzettel; Prompt wie dort |
+| `plaettchen` | `src/assets/sims/vorzeichenregeln/spielchips.webp` | 512 × 384 | Zahlenstrahl, Tafel, Plättchen, Üben | gezeichnet: Scheiben mit + und −; Runde 167 Nr. 1 |
+| `geldbeutel` | `src/assets/sims/vorzeichenregeln/geldbeutel.webp` | 512 × 384 | Schuldenmodell, Klammern, Üben | gezeichnet: Geldbeutel; Runde 167 Nr. 2 |
+| `schuldschein` | `src/assets/sims/vorzeichenregeln/schuldzettel.webp` | 512 × 384 | Schuldenmodell, Üben | gezeichnet: Zettel mit Zeilen; Runde 167 Nr. 3 |
+| `fensterthermometer` | `src/assets/sims/vorzeichenregeln/fensterthermometer.webp` | 512 × 384 | Temperatur, Üben | gezeichnet: Fenster mit Thermometer; Runde 167 Nr. 4 |
+| `gefrierfach` | `src/assets/sims/vorzeichenregeln/gefrierschrank.webp` | 512 × 384 | Muster, Temperatur | gezeichnet: Schrank mit Schubladen; Runde 167 Nr. 5 |
+| `tauchmaske` | `src/assets/sims/vorzeichenregeln/tauchmaske.webp` | 512 × 384 | Tauchroboter | gezeichnet: Maske mit Schnorchel; Runde 167 Nr. 6 |
+| `hoehenmesser` | `src/assets/sims/vorzeichenregeln/hoehenmesser.webp` | 512 × 384 | Tauchroboter/Meereshöhe | gezeichnet: Zifferblatt; Runde 167 Nr. 7 |
+| `glasaufzug` | `src/assets/sims/vorzeichenregeln/glasaufzug.webp` | 512 × 384 | Alltag Aufzug: Kabine im Anzeigebild | gezeichnet: Kabine im Schacht; Runde 167 Nr. 9 |
+| `kontoauszug` | `src/assets/sims/vorzeichenregeln/kontoauszug.webp` | 512 × 384 | Alltag Konto, Üben | gezeichnet: Blatt mit Zeilen; Runde 167 Nr. 10 |
 ## Physik: Schwingkreis und Selbstinduktion (`schwingkreis`, Ausbau, Runde 168)
 
 Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingkreis/tiles.ts` (im Federpendel: gezeichnetes Massestück). Übernommene Fotos sind Kopien; die Prompts stehen bei der Vorlage. Neue Motive: Runde 168 in `docs/BILDER-WUNSCHLISTE.md`.
