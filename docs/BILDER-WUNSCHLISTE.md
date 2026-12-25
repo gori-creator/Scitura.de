@@ -10492,6 +10492,24 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 12 | Grundriss (im Plan) | ca. 190 × 220 / ca. 150 × 120 | Tischplatte |
 | 13 | Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Stufen mit Handlauf |
 
+## Runde 172 · Mathematik: Bilder für `ungleichungen` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r172-<lauf>`.
+
+Geraden, Zahlenstrahlen und Zahlen zeichnet die Simulation selbst. Die vorhandenen Fotos (Handy, Sportschuh, Fahrrad, Sparschwein, Taxi, Aufzug, Kiste, Münzen, Waage) sind wiederverwendet. Steckbrief: `docs/steckbriefe/ungleichungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `hantel.webp` | 512 × 384 | transparent | ungleichungen | mittel | offen |
+| 2 | `messlatte.webp` | 512 × 384 | transparent | ungleichungen | hoch | offen |
+| 3 | `kinokarten.webp` | 512 × 384 | transparent | ungleichungen | hoch | offen |
+
+1. a single hex dumbbell with a chrome handle and black rubber ends, three-quarter view
+2. a wooden height measuring post as used at an amusement park ride entrance, a tall board with plain tick marks and a horizontal red wooden bar at the top, no figures, no text, front view
+3. two blank paper cinema tickets with perforated tear-off edges, slightly fanned, no printing at all
+
 ## Runde 201 – Schönere Ansichten, Chemie: Alkane (1 Bild)
 
 **Regeln:** wie Runde 20 (WebP, Qualität ca. 85, höchstens 300 KB, Ablage `incoming/chemie/<datei>`, Zweig `bilder/r201-<lauf>`, PR nach `main`; an den Prompt den Anhang für „transparent“ hängen). Danach nach `src/assets/sims/alkane/` legen.
