@@ -8042,3 +8042,38 @@ Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Die früher eing
 | `lackieren` | `src/assets/sims/ladungen-coulomb/lackierpistole.webp` | 512 × 384, transparent | Coulomb; Feldlinien | Runde 176: An electrostatic powder coating spray gun with a fine cloud of blue powder leaving the nozzle towards a small hanging metal part | gezeichnete Pistole mit Tröpfchen |
 | `erdung` | `src/assets/sims/ladungen-coulomb/erdungsklemme.webp` | 512 × 384, transparent | Influenz; Üben | Runde 176: A large metal earthing clamp with a green and yellow insulated cable, as used to earth a tank truck | gezeichnete Klemme mit Kabel |
 | `blitz` | `src/assets/sims/ladungen-coulomb/blitzeinschlag.webp` | 512 × 384, deckend | Gewitter; Üben | Runde 176: A photorealistic landscape at dusk with a single bright lightning stroke from a dark storm cloud to a distant hill, no buildings, no people | gezeichnete Wolke mit Blitz |
+## Physik: Wärmetransport (`waermetransport`, Ausbau, Runde 175)
+
+Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Die früheren Fotos der Simulation stehen oben.
+
+| Schlüssel | Datei | Größe | Ansicht | Herkunft / Prompt | Ersatz |
+|---|---|---|---|---|---|
+| `spoon` | `src/assets/sims/waermetransport/teeloeffel.webp` | wie Vorlage | Leitung; Anfassen; Üben | `kristalle/teeloeffel.webp` (Prompt dort) | gezeichnetes Motiv |
+| `pan` | `src/assets/sims/waermetransport/butter-pfanne.webp` | wie Vorlage | Leitung; Üben | `chemische-reaktion/butter-pfanne.webp` (Prompt dort) | gezeichnetes Motiv |
+| `ice` | `src/assets/sims/waermetransport/eiswuerfel.webp` | wie Vorlage | Eis im Wolltuch; Üben | `aggregatzustaende/eiswuerfel.webp` (Prompt dort) | gezeichnetes Motiv |
+| `cubeWood` | `src/assets/sims/waermetransport/wuerfel-holz.webp` | wie Vorlage | Anfassen | `dichte-auftrieb/wuerfel-holz.webp` (Prompt dort) | gezeichnetes Motiv |
+| `cubeIron` | `src/assets/sims/waermetransport/wuerfel-eisen.webp` | wie Vorlage | Anfassen | `dichte-auftrieb/wuerfel-eisen.webp` (Prompt dort) | gezeichnetes Motiv |
+| `cubeFoam` | `src/assets/sims/waermetransport/wuerfel-styropor.webp` | wie Vorlage | Anfassen | `dichte-auftrieb/wuerfel-styropor.webp` (Prompt dort) | gezeichnetes Motiv |
+| `coast` | `src/assets/sims/waermetransport/kueste.webp` | wie Vorlage | Strömung: Küste; Üben | `druck/kueste.webp` (Prompt dort) | gezeichnetes Motiv |
+| `sun` | `src/assets/sims/waermetransport/sonne.webp` | wie Vorlage | Strahlung; Üben | `em-spektrum/sonne.webp` (Prompt dort) | gezeichnetes Motiv |
+| `cap` | `src/assets/sims/waermetransport/muetze.webp` | wie Vorlage | Kleidung; Üben | `zaehlprinzip/muetze.webp` (Prompt dort) | gezeichnetes Motiv |
+| `balloon` | `src/assets/sims/waermetransport/heissluftballon.webp` | wie Vorlage | Strömung; Üben | `waermeausdehnung/heissluftballon.webp` (Prompt dort) | gezeichnetes Motiv |
+| `brickwall` | `src/assets/sims/waermetransport/ziegelwand.webp` | wie Vorlage | Dämmung (Ziegelschicht); Üben | `bauzeichnungen/ziegelwand.webp` (Prompt dort) | gezeichnetes Motiv |
+| `window` | `src/assets/sims/waermetransport/fenster-beschlagen.webp` | wie Vorlage | Dämmung: Fenster; Üben | `stoffumwandlung/fenster-beschlagen.webp` (Prompt dort) | gezeichnetes Motiv |
+| `fanheater` | `src/assets/sims/waermetransport/heizluefter.webp` | wie Vorlage | Strömung: Zimmer; Üben | `mikrocontroller/heizluefter.webp` (Prompt dort) | gezeichnetes Motiv |
+| `styrocup` | `src/assets/sims/waermetransport/styroporbecher.webp` | wie Vorlage | Abkühlen | `kalorimetrie/styroporbecher.webp` (Prompt dort) | gezeichnetes Motiv |
+| `penguin` | `src/assets/sims/waermetransport/pinguin.webp` | wie Vorlage | Kleidung | `entscheidungsbaum/pinguin.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kettle` | `src/assets/sims/waermetransport/wasserkocher.webp` | wie Vorlage | Strömung; Abkühlen; Üben | `leistung/wasserkocher.webp` (Prompt dort) | gezeichnetes Motiv |
+| `house` | `src/assets/sims/waermetransport/haus.webp` | wie Vorlage | Dämmung; Üben | `bauzeichnungen/haus.webp` (Prompt dort) | gezeichnetes Motiv |
+| `iron` | `src/assets/sims/waermetransport/buegeleisen.webp` | wie Vorlage | Leitung; Üben | `waermeausdehnung/buegeleisen.webp` (Prompt dort) | gezeichnetes Motiv |
+| `candle` | `src/assets/sims/waermetransport/kerze.webp` | wie Vorlage | Strömung; Üben | `aggregatzustaende/kerze.webp` (Prompt dort) | gezeichnetes Motiv |
+| `radiator` | `src/assets/sims/waermetransport/heizkoerper.webp` | 512 × 384, transparent | Strömung: Zimmer; Üben | Runde 175: A modern white panel radiator with vertical fins, seen from the front at a slight angle, with a thermostat valve on one side | gezeichnet: Heizkörper mit Rippen |
+| `blanket` | `src/assets/sims/waermetransport/wolldecke.webp` | 512 × 384, transparent | Eis im Wolltuch; Üben | Runde 175: A folded thick woollen blanket in warm red with short fringes | gezeichnet: gefaltete Decke |
+| `sweater` | `src/assets/sims/waermetransport/pullover.webp` | 512 × 384, transparent | Kleidung; Üben | Runde 175: A green knitted wool sweater laid flat, front view | gezeichnet: Pullover |
+| `rescue` | `src/assets/sims/waermetransport/rettungsdecke.webp` | 512 × 384, transparent | Strahlung; Üben | Runde 175: A gold and silver emergency rescue foil blanket, partly unfolded and crinkled | gezeichnet: Folie mit Falten |
+| `campfire` | `src/assets/sims/waermetransport/lagerfeuer.webp` | 512 × 384, transparent | Strahlung; Üben | Runde 175: A small campfire of crossed logs with orange flames, no surroundings | gezeichnet: Holzscheite mit Flammen |
+| `insulation` | `src/assets/sims/waermetransport/daemmstoffe.webp` | 512 × 384, transparent | Dämmung; Üben | Runde 175: Building insulation samples side by side: a white polystyrene foam board and a roll of yellow mineral wool | gezeichnet: Styroporplatte und Wollrolle |
+| `woodspoon` | `src/assets/sims/waermetransport/kochloeffel.webp` | 512 × 384, transparent | Leitung; Anfassen | Runde 175: A wooden cooking spoon, lying diagonally | gezeichnet: Holzlöffel |
+| `heatsink` | `src/assets/sims/waermetransport/kuehlkoerper.webp` | 512 × 384, transparent | Strahlung; Üben | Runde 175: A black anodised aluminium heat sink with many parallel fins | gezeichnet: Kühlrippen |
+| `thermohouse` | `src/assets/sims/waermetransport/waermebild-haus.webp` | 512 × 384, deckend | Dämmung; Üben | Runde 175: An infrared thermal camera image of a single family house in winter seen from the street, false colours from dark blue to yellow and red at the windows, no people, no scale bar, no text | gezeichnet: Haus in Falschfarben |
+| `bottle` | `src/assets/sims/waermetransport/waermflasche.webp` | 512 × 384, transparent | Abkühlen; Eis im Wolltuch | Runde 175: A classic red rubber hot water bottle with a screw cap | gezeichnet: Wärmflasche |
