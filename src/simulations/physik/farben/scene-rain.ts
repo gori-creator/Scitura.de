@@ -226,11 +226,11 @@ export function drawRain(v: View, r: Rect, s: { rb: number; phase: number }): vo
     ? { tone: 'info', text: say(v, 'Jeder Tropfen bricht, spiegelt und bricht noch einmal. Wohin schaut, wer einen Regenbogen sieht?', 'Each drop refracts, reflects and refracts again. Which way does someone look who sees a rainbow?') }
     : {
         tone: 'info',
-        short: say(v, 'Sonne im Rücken, Rot außen (42°), Blau innen (40°). Aufspaltung vergrößert.', 'Sun behind you, red outside (42°), blue inside (40°). Split enlarged.'),
+        short: say(v, 'Sonne im Rücken, Rot außen (42°), Blau innen (41°). Aufspaltung vergrößert.', 'Sun behind you, red outside (42°), blue inside (41°). Split enlarged.'),
         text: say(
           v,
-          'Sonne im Rücken: Der Bogen steht um den Punkt gegenüber der Sonne, Rot außen (etwa 42°), Blau innen (etwa 40°). Aufspaltung in den Zeichnungen vergrößert.',
-          'Sun behind you: the bow surrounds the point opposite the Sun, red outside (about 42°), blue inside (about 40°). Colour split enlarged in the drawings.',
+          'Sonne im Rücken: Der Bogen steht um den Punkt gegenüber der Sonne, Rot außen (etwa 42°), Blau innen (etwa 41°). Aufspaltung in den Zeichnungen vergrößert.',
+          'Sun behind you: the bow surrounds the point opposite the Sun, red outside (about 42°), blue inside (about 41°). Colour split enlarged in the drawings.',
         ),
       };
   const h = bannerHeight(v, msg, A.foot.w);

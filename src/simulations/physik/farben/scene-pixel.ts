@@ -99,7 +99,9 @@ export function drawPixels(v: View, r: Rect, s: { r: number; g: number; b: numbe
     text(v, v.hidden ? '?' : `${nf(v, value)}\u00a0%`, tr.x + tr.w - 10, y + rowH / 2 + 4, { size: 13, weight: 700, align: 'right' });
   });
   text(v, v.hidden ? say(v, 'Mischfarbe: ?', 'mixed colour: ?') : `${say(v, 'Mischfarbe', 'mixed colour')}: ${colorLabel(v, colorName(mix))}`, tr.x + 10, tr.y + tr.h - 8, { size: 13, weight: 700 });
-  const msg: Message = {
+  const msg: Message = v.hidden
+    ? { tone: 'info', text: say(v, 'Welche der drei Bildpunktsorten leuchten? Überlege, wie sich Licht mischt.', 'Which of the three kinds of dot light up? Think about how light mixes.') }
+    : {
     tone: 'info',
     short: say(v, 'Nur R, G, B leuchten. Gelb entsteht erst im Auge.', 'Only R, G, B light up. Yellow arises in the eye.'),
     text: say(
@@ -110,5 +112,5 @@ export function drawPixels(v: View, r: Rect, s: { r: number; g: number; b: numbe
   };
   const h = bannerHeight(v, msg, A.foot.w);
   banner(v, A.foot.x, A.foot.y, A.foot.w, msg);
-  photos(v, { x: A.foot.x, y: A.foot.y + h + 6, w: A.foot.w, h: A.foot.h - h - 6 }, ['phone', 'tv', 'laptop', 'macro'], 150);
+  photos(v, { x: A.foot.x, y: A.foot.y + h + 6, w: A.foot.w, h: A.foot.h - h - 6 }, v.hidden ? ['phone', 'tv'] : ['phone', 'tv', 'laptop', 'macro'], 150);
 }

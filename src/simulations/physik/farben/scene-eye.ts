@@ -109,7 +109,9 @@ export function drawEye(v: View, r: Rect, s: { lam: number; mixe: boolean }): vo
     colors: cols,
     widths: mixe ? [1.4, 1, 1] : [1.4, 1],
   });
-  const msg: Message = mixe
+  const msg: Message = v.hidden
+    ? { tone: 'info', text: say(v, 'Welche Zapfen reizt dieses Licht? Lies die Kurven an der gestrichelten Linie ab.', 'Which cones does this light stimulate? Read the curves at the dashed line.') }
+    : mixe
     ? {
         tone: 'info',
         short: say(v, 'Gleicher Zapfenreiz, gleiche Farbe: Rot + Grün wirkt wie Gelb.', 'Same cone stimulus, same colour: red + green looks like yellow.'),

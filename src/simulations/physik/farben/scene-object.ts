@@ -148,7 +148,9 @@ export function drawObjects(v: View, r: Rect, s: { light: LightId; obj: ObjectId
     rows: names.map((n, i) => [n, pct(LIGHTS[light][i]!), pct(refl[i]!), v.hidden ? '?' : pct(c[i]!)]),
     widths: [2, 0.9, 0.9, 1],
   });
-  const msg: Message = sodium
+  const msg: Message = v.hidden
+    ? { tone: 'info', text: say(v, 'Welche Teile des Lampenlichts kann jeder Gegenstand zurückwerfen?', 'Which parts of the lamp light can each object reflect?') }
+    : sodium
     ? {
         tone: 'info',
         short: say(v, 'Fast nur gelbes Licht: alles sieht gelb, grau oder schwarz aus (vereinfacht).', 'Almost only yellow light: everything looks yellow, grey or black (simplified).'),

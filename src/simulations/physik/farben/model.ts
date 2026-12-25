@@ -234,7 +234,7 @@ export function airMass(elevDeg: number): number {
 
 /** Durchgelassener Anteil bei Wellenlänge λ (nm) und Luftmasse m. */
 export function transmission(lambdaNm: number, m: number): number {
-  const tau = 0.1 * (550 / lambdaNm) ** 4;
+  const tau = opticalDepth(lambdaNm);
   return Math.exp(-tau * m);
 }
 

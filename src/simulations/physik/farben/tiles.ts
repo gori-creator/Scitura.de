@@ -45,7 +45,6 @@ export const IMAGES = {
   inks: 'druckerpatronen.webp',
   glass: 'buntglasfenster.webp',
   macro: 'bildpunkte-makro.webp',
-  gels: 'farbfolien.webp',
 } as const;
 
 export type ImageKey = keyof typeof IMAGES;
@@ -91,7 +90,6 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   inks: ['Druckerpatronen', 'printer cartridges'],
   glass: ['Buntglasfenster', 'stained-glass window'],
   macro: ['Bildpunkte vergrößert', 'pixels magnified'],
-  gels: ['Farbfolien', 'colour filter sheets'],
 };
 
 export const caption = (v: Pick<View, 'lang'>, k: ImageKey): string => CAPTIONS[k][v.lang === 'de' ? 0 : 1];
@@ -370,9 +368,6 @@ const DRAWINGS: Partial<Record<ImageKey, (p: Pen) => void>> = {
   },
   macro: (p) => {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) [650, 540, 450].forEach((nm, k) => p.box(14 + i * 34 + k * 10, 20 + j * 30, 8, 24, 2, lightCss(nm, 0.9)));
-  },
-  gels: (p) => {
-    [650, 540, 460].forEach((nm, i) => p.box(25 + i * 30, 25 + i * 12, 55, 60, 4, lightCss(nm, 0.5)));
   },
   apple: (p) => p.disc(80, 62, 34, p.fill(3, 0.7)),
   leaf: (p) => p.path([[30, 90], [60, 30], [130, 25], [105, 85]], p.fill(2, 0.6), true),

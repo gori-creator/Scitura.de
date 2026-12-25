@@ -235,6 +235,7 @@ export function drawPrism(v: View, r: Rect, s: { filter: FilterId; zp: SecondPri
       short: say(v, 'Das Prisma färbt nichts: Die Farben stecken schon im weißen Licht.', 'The prism dyes nothing: the colours are already in white light.'),
       text: say(v, '„Das Prisma färbt das Licht“? Nein: Alle Farben stecken im weißen Licht. Rot wird am wenigsten abgelenkt, Violett am stärksten. Fächer gezeichnet aufgeweitet.', '“The prism dyes the light”? No: all colours are in the white light. Red is deflected least, violet most. The fan is drawn widened.'),
     };
+  if (v.hidden) msg = { tone: 'info', text: say(v, 'Überlege zuerst: Welche Farben stecken im Licht, und was macht das Glas mit ihnen?', 'Think first: which colours are in the light, and what does the glass do with them?') };
   const h = bannerHeight(v, msg, A.foot.w);
   banner(v, A.foot.x, A.foot.y, A.foot.w, msg);
   photos(v, { x: A.foot.x, y: A.foot.y + h + 6, w: A.foot.w, h: A.foot.h - h - 6 }, ['prism', 'crystal', 'cd'], 150);

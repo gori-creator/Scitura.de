@@ -255,7 +255,7 @@ const BUILDERS: Record<TaskKind, (c: Ctx) => Body> = {
       ...choose([NAME.red, NAME.yellow, NAME.green, { de: 'Violett', en: 'violet' }], outside ? 0 : 3),
       solution: outside
         ? { de: 'Rotes Licht wird im Tropfen am wenigsten gebrochen und kommt unter dem größten Winkel (etwa 42°) zurück: Es liegt außen.', en: 'Red light is refracted least in the drop and returns at the largest angle (about 42°): it is on the outside.' }
-        : { de: 'Violettes Licht wird am stärksten gebrochen und kommt unter dem kleinsten Winkel (etwa 40°) zurück: Es liegt innen.', en: 'Violet light is refracted most and returns at the smallest angle (about 40°): it is on the inside.' },
+        : { de: 'Violettes Licht wird am stärksten gebrochen und kommt unter dem kleinsten Winkel (etwa 40,5°) zurück: Es liegt innen.', en: 'Violet light is refracted most and returns at the smallest angle (about 40.5°): it is on the inside.' },
       sketch: { type: 'rainbow' },
       photos: ['sun'],
     };
@@ -422,7 +422,7 @@ const BUILDERS: Record<TaskKind, (c: Ctx) => Body> = {
           { de: 'Nein, er nimmt immer die Farbe der Lampe an.', en: 'No, it always takes on the colour of the lamp.' },
         ],
         why: { de: 'Ein Gegenstand wirft nur zurück, was im Licht enthalten ist.', en: 'An object can only reflect what is in the light.' },
-        sketch: { type: 'object', object: 'coal', light: [1, 1, 1] } as Sketch,
+        sketch: { type: 'object', object: 'apple', light: [1, 1, 1] } as Sketch,
         photos: ['lamp'] as ImageKey[],
       },
       {

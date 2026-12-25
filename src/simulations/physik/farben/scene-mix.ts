@@ -53,8 +53,9 @@ function circles(v: View, r: Rect, s: MixState): void {
   const cx = r.x + r.w / 2;
   const rad = Math.min(r.w * 0.22, (r.h - spotH - 16) * 0.33);
   const d = v.hidden ? rad * 1.45 : rad * 0.62;
-  const cy = r.y + 8 + (r.h - spotH - 16) / 2 + (v.hidden ? rad * 0.1 : d * 0.22);
-  const k = v.hidden ? Math.min(1, (r.w / 2 - 10) / (d * Math.cos(30 * DEG) + rad)) : 1;
+  // Verdeckt liegen die Kreise ohne Überschneidung nebeneinander und werden verkleinert
+  const k = v.hidden ? Math.min(1, (r.w / 2 - 10) / (d * Math.cos(30 * DEG) + rad), (r.h - 16) / (1.5 * d + 2 * rad)) : 1;
+  const cy = v.hidden ? r.y + 8 + (rad + d) * k : r.y + 8 + (r.h - spotH - 16) / 2 + d * 0.22;
   const R = rad * k;
   const D = d * k;
   const pos: [number, number][] = [
@@ -170,7 +171,9 @@ export function drawMix(v: View, r: Rect, s: MixState): void {
   const fit = Math.max(1, Math.min(8, Math.floor((t.h - 24) / h + 0.001)));
   const first = active >= fit ? Math.min(8 - fit, active - fit + 1) : 0;
   for (let i = 0; i < fit; i++) v.hit(`combo-${first + i}`, { x: t.x, y: t.y + 23 + i * h, w: t.w, h: Math.min(h, rowH) }, comboName(COMBOS[first + i]!));
-  const msg: Message = sub
+  const msg: Message = v.hidden
+    ? { tone: 'info', text: say(v, 'Überlege zuerst: Kommt hier Licht dazu, oder wird Licht weggenommen?', 'Think first: is light added here, or is light removed?') }
+    : sub
     ? {
         tone: 'info',
         short: say(v, 'Filter nehmen Licht weg: alle drei geben Schwarz, nicht Weiß.', 'Filters remove light: all three give black, not white.'),
@@ -191,6 +194,6 @@ export function drawMix(v: View, r: Rect, s: MixState): void {
       };
   const bh = bannerHeight(v, msg, A.foot.w);
   banner(v, A.foot.x, A.foot.y, A.foot.w, msg);
-  photos(v, { x: A.foot.x, y: A.foot.y + bh + 6, w: A.foot.w, h: A.foot.h - bh - 6 }, sub ? ['paints', 'fan', 'inks', 'glass'] : ['spots', 'stage', 'phone'], 150);
+  photos(v, { x: A.foot.x, y: A.foot.y + bh + 6, w: A.foot.w, h: A.foot.h - bh - 6 }, v.hidden ? ['torch'] : sub ? ['paints', 'fan', 'inks', 'glass'] : ['spots', 'stage', 'phone'], 150);
 }
 
