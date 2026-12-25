@@ -7828,3 +7828,32 @@ Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingk
 | `detektor` | `src/assets/sims/schwingkreis/metalldetektor.webp` | 512 × 384 | Rückkopplung | Runde 168 | gezeichnet: Suchspule mit Stiel |
 | `quarz` | `src/assets/sims/schwingkreis/quarz.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `flipflop` (`flipflop/quarz.webp`); nach Lieferung kopieren | gezeichnet: Gehäuse mit zwei Drähten |
 | `transistor` | `src/assets/sims/schwingkreis/transistor.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `rechenmaschinen` (`rechenmaschinen/transistor.webp`); nach Lieferung kopieren | gezeichnet: Bauteil mit drei Beinen |
+
+## Physik: Geladene Teilchen in Feldern (`teilchen-felder`, Ausbau, Runde 171)
+
+Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). `oszilloskop.webp` und `erde.webp` siehe oben.
+
+| Schlüssel | Datei | Größe | Ansicht | Herkunft / Prompt | Ersatz |
+|---|---|---|---|---|---|
+| `strahlrohr` | `src/assets/sims/teilchen-felder/strahlrohr.webp` | wie Vorlage | Längsfeld; Oszilloskop; Üben | `elektronenbeugung/beugungsroehre.webp` (Prompt dort) | gezeichnetes Motiv |
+| `netzgeraet` | `src/assets/sims/teilchen-felder/netzgeraet.webp` | wie Vorlage | Längsfeld; Millikan; Fadenstrahlrohr; Üben | `ohmsches-gesetz/netzgeraet.webp` (Prompt dort) | gezeichnetes Motiv |
+| `teslameter` | `src/assets/sims/teilchen-felder/teslameter.webp` | wie Vorlage | Hall-Effekt; Üben | `magnetfeld-spule/teslameter.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kupferspule` | `src/assets/sims/teilchen-felder/kupferspule.webp` | wie Vorlage | Fadenstrahlrohr; Üben | `magnetfeld-spule/kupferspule.webp` (Prompt dort) | gezeichnetes Motiv |
+| `fadenrohr` | `src/assets/sims/teilchen-felder/fadenstrahlrohr.webp` | wie Vorlage | Fadenstrahlrohr; Üben | `lorentzkraft/fadenstrahlrohr.webp` (Prompt dort) | gezeichnetes Motiv |
+| `chlor` | `src/assets/sims/teilchen-felder/ampulle-chlor.webp` | wie Vorlage | Massenspektrometer (Probe Chlor); Üben | `massenspektrometrie/ampulle-chlor.webp` (Prompt dort) | gezeichnetes Motiv |
+| `graphit` | `src/assets/sims/teilchen-felder/graphit.webp` | wie Vorlage | Massenspektrometer (Probe Kohlenstoff); Üben | `massenspektrometrie/probe-graphit.webp` (Prompt dort) | gezeichnetes Motiv |
+| `neon` | `src/assets/sims/teilchen-felder/neonroehre.webp` | wie Vorlage | Massenspektrometer (Probe Neon); Üben | `periodensystem/edelgasroehre-neon.webp` (Prompt dort) | gezeichnetes Motiv |
+| `uran` | `src/assets/sims/teilchen-felder/uran-pellets.webp` | wie Vorlage | Massenspektrometer (Probe Uran) | `kernspaltung/uran-pellets.webp` (Prompt dort) | gezeichnetes Motiv |
+| `wafer` | `src/assets/sims/teilchen-felder/siliciumscheibe.webp` | wie Vorlage | Hall-Effekt (Halbleiter); Üben | `tunneleffekt/siliciumscheibe.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kupfer` | `src/assets/sims/teilchen-felder/kupferdraht.webp` | wie Vorlage | Hall-Effekt (Kupfer); Üben | `tunneleffekt/kupferdraht.webp` (Prompt dort) | gezeichnetes Motiv |
+| `sonne` | `src/assets/sims/teilchen-felder/sonne.webp` | wie Vorlage | Schraubenbahn und Polarlicht | `treibhauseffekt/sonne.webp` (Prompt dort) | gezeichnetes Motiv |
+| `pet` | `src/assets/sims/teilchen-felder/pet-scanner.webp` | 512 × 384, transparent | Zyklotron; Üben | schon bestellt für `standardmodell` (`standardmodell/pet-scanner.webp`, Prompt dort); nach Lieferung kopieren | gezeichnet: Ring mit Liege |
+| `ablenkroehre` | `src/assets/sims/teilchen-felder/ablenkroehre.webp` | 512 × 384, transparent | Ablenkung im Querfeld; Üben | Runde 171: A school physics electron deflection tube: a large evacuated glass bulb with two parallel metal plates inside, an electron gun in a glass neck on the left, mounted on a small black stand | gezeichnet: Ablenkröhre mit Plattenpaar |
+| `roehrentv` | `src/assets/sims/teilchen-felder/roehrenfernseher.webp` | 512 × 384, transparent | Längsfeld; Querfeld; Oszilloskop; Üben | Runde 171: A generic old cathode-ray tube television set from the 1980s with a curved dark glass screen and two round control knobs, seen at a slight angle, screen switched off | gezeichnet: Röhrenfernseher |
+| `millikan` | `src/assets/sims/teilchen-felder/millikan-apparat.webp` | 512 × 384, transparent | Millikan; Üben | Runde 171: A school Millikan oil drop apparatus: a small round plate capacitor chamber with a transparent wall on a metal base, a short measuring microscope pointing into the chamber from the side | gezeichnet: Gerät mit kleiner Kammer und Mikroskop |
+| `zerstaeuber` | `src/assets/sims/teilchen-felder/oelzerstaeuber.webp` | 512 × 384, transparent | Millikan; Üben | Runde 171: A laboratory oil atomiser: a small glass bottle with a little yellow oil, a thin metal nozzle and a red rubber squeeze bulb | gezeichnet: Zerstäuber mit Ball |
+| `zyklotron` | `src/assets/sims/teilchen-felder/zyklotron.webp` | 512 × 384, transparent | Zyklotron; Üben | Runde 171: A compact medical cyclotron in a hospital laboratory without any people: a massive round electromagnet yoke in neutral paint with a flat vacuum chamber, cables and pipes, the whole machine isolated | gezeichnet: Zyklotron (Magnet mit Kammer) |
+| `drehzahl` | `src/assets/sims/teilchen-felder/drehzahlsensor.webp` | 512 × 384, transparent | Hall-Effekt; Üben | Runde 171: A car wheel speed sensor next to a toothed steel encoder ring mounted on a wheel hub, the small black sensor head pointing at the teeth, with a short cable | gezeichnet: Zahnkranz mit Sensor |
+| `spektrometer` | `src/assets/sims/teilchen-felder/massenspektrometer.webp` | 512 × 384, transparent | Massenspektrometer; Üben | Runde 171: A generic benchtop mass spectrometer in a laboratory: a light grey instrument housing with a small sample inlet, a metal flight tube section and no visible screen text | gezeichnet: Laborgerät mit Bildschirm |
+| `polarlicht` | `src/assets/sims/teilchen-felder/polarlicht.webp` | 512 × 384, deckend | Schraubenbahn und Polarlicht (deckend) | Runde 171: A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people | gezeichnet: Vorhänge aus Linien über Bergen |
+| `ekg` | `src/assets/sims/teilchen-felder/ekg-monitor.webp` | 512 × 384, transparent | Oszilloskop | Runde 171: A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text | gezeichnet: Monitor mit Kurve |
