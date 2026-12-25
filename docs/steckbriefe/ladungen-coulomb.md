@@ -38,3 +38,8 @@
 ## Konstanten
 
 k = 8,9875517923·10⁹ N m²/C², e = 1,602176634·10⁻¹⁹ C, G = 6,674·10⁻¹¹ m³/(kg s²), Protonradius ≈ 0,84 fm, Bohr-Radius ≈ 52,9 pm, Schall 343 m/s.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten, Ladungsbuchhaltung, Kraft- und Feldrichtungen und deutsches Lernmaterial nachgerechnet; Ansichten am Computer und Handy angesehen.
+- Ladungszeichen sitzen jetzt auf dem Ballon, Fotozeile am Computer vergrößert.
+- Offen: Gewitterwerte sind Modellwerte, Verhaltensregeln an einer amtlichen Quelle abgleichen; Tastaturbedienung und Screenreader.
