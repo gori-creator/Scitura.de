@@ -99,11 +99,6 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[122, 60], [146, 42], [146, 78]], p.fill(2, 0.45), true);
     p.disc(50, 54, 3, p.fill(5, 0.9));
   },
-  bulb: (p) => {
-    p.disc(80, 48, 34, p.fill(3, 0.4));
-    p.box(66, 80, 28, 26, 4, p.grey);
-    p.path([[72, 76], [76, 46], [84, 46], [88, 76]]);
-  },
   laser: (p) => {
     p.box(18, 46, 100, 28, 6, p.grey);
     p.box(118, 52, 8, 16, 1, p.fill(5, 0.6));

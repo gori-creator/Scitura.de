@@ -56,7 +56,7 @@ function reflection(v: View, r: Rect, label: string): void {
   segment(v, cx, sy - len * 0.9, cx, sy + 14, v.th.muted, 1, [4, 4]);
   arrow(v, cx - len * Math.sin(a), sy - len * Math.cos(a), cx, sy, v.th.series[3]!, 3);
   arrow(v, cx, sy, cx + len * Math.sin(a), sy - len * Math.cos(a), v.th.series[3]!, 3);
-  text(v, label, cx - 14, sy - len * 0.42, { size: 14, weight: 700, align: 'right' });
+  text(v, label, cx - len * Math.sin(a), sy - len * Math.cos(a) - 7, { size: 14, weight: 700, align: 'center' });
 }
 
 /** Skizze in `r`. */
@@ -139,7 +139,7 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
       break;
     }
     case 'glasses':
-      drawSunglasses(g, v.th, v.image('glasses'), cx, cy, Math.min(r.w * 0.55, r.h * 2.4, 240));
+      // das Foto der Brille steht darunter
       break;
   }
 }

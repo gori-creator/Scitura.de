@@ -192,9 +192,9 @@ function waves(v: View, r: Rect, st: HuygensState): void {
   }
 
   // Beschriftung
-  text(v, v.tr('m1'), left + 8, top + 14, { size: 12, color: th.muted });
-  text(v, v.tr('m2'), left + 8, cy + 16, { size: 12, color: th.muted });
-  text(v, v.tr('lot'), cx + 6, top + 14, { size: 12, color: th.muted });
+  subText(g, v.tr('m1'), left + 8, top + 14, { size: 12, family: th.font, color: th.muted, align: 'left', halo: th.bg });
+  subText(g, v.tr('m2'), left + 8, cy + 16, { size: 12, family: th.font, color: th.muted, align: 'left', halo: th.bg });
+  subText(g, v.tr('lot'), cx + 6, top + 14, { size: 12, family: th.font, color: th.muted, align: 'left', halo: th.bg });
   if (tir && !st.hidden) subText(g, v.tr('total'), right - 8, cy + 18, { size: 13, family: th.font, weight: 700, color: th.series[3]!, align: 'right', halo: th.bg });
 }
 

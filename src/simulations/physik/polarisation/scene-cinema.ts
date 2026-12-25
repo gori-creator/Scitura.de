@@ -133,7 +133,7 @@ function scene(v: View, r: Rect, s: CinemaState): void {
     g.stroke();
     const cx = b.x + b.w / 2;
     const cy = b.y + b.h / 2;
-    const rad = Math.min(b.w, b.h) * 0.3;
+    const rad = Math.max(2, Math.min(b.w, b.h) * 0.3);
     const o = rad * 0.55;
     ball(v, cx + side * (s.glasses ? 0 : o), cy, rad, own, s.glasses ? (s.hidden ? 1 : e.own) : 1);
     ball(v, cx - side * (s.glasses ? o : o), cy, rad, other, s.glasses ? (s.hidden ? 0 : e.ghost) : 1);

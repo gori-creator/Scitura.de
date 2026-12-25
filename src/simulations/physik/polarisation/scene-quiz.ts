@@ -52,7 +52,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     y += paragraph(v, task.unit ? v.tr('quizHowNum', { u: task.unit }) : v.tr('quizHowCount'), x, y, full, { size: 12.5, color: v.th.muted }) + 6;
     const mine = s.answer.trim();
     if (mine) {
-      text(v, v.tr('quizYour', { a: `${mine}${task.unit && !mine.includes(task.unit) ? ` ${task.unit}` : ''}` }), x, y + 14, { size: 15, weight: 700 });
+      text(v, v.tr('quizYour', { a: `${mine}${task.unit && !mine.includes(task.unit) ? `${task.unit === '°' ? '' : '\u00A0'}${task.unit}` : ''}` }), x, y + 14, { size: 15, weight: 700 });
       y += 24;
     }
   }
@@ -68,10 +68,11 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const list = task.photos.map((key) => ({ key, caption: v.tr(`ph_${key}`) }));
   const free = c.y + c.h - 8 - y;
   if (free < 70) return;
-  const sh = Math.min(wide ? 190 : 150, list.length ? free * 0.5 : free);
+  // Die Brillen-Skizze wäre nur eine Verdopplung des Fotos; sonst bekommen die Fotos mindestens 90 px
+  const sh = task.sketch.type === 'glasses' ? 0 : Math.max(0, Math.min(wide ? 190 : 150, free * 0.5, free - 98));
   const ph = Math.min(wide ? 250 : 210, free - sh - 8);
   const top = y + Math.max(0, (free - sh - ph - 8) / 2);
-  drawSketch(v, { x, y: top, w: full, h: sh }, task.sketch);
+  if (sh >= 60) drawSketch(v, { x, y: top, w: full, h: sh }, task.sketch);
   if (ph >= 56) photos(v, { x, y: top + sh + 8, w: full, h: ph }, list, 230);
 }
 

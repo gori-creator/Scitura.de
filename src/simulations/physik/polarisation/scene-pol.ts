@@ -221,10 +221,10 @@ export function drawPol(v: View, r: Rect, s: PolState): void {
   const rows = [
     { cells: [v.tr('rowLamp'), '100,0\u00A0%', '–', ...(s.real ? ['100,0\u00A0%'] : [])].map((c) => (v.lang === 'en' ? c.replace(',', '.') : c)) },
     ...ideal.map((i, k) => {
-      const hide = s.hidden && k === ideal.length - 1;
+      const hide = s.hidden && k > 0;
       return {
         active: k === ideal.length - 1,
-        cells: [v.tr(names[k]!), hide ? '?' : pct(v, i), hide ? '?' : pct(v, Math.sqrt(i / ideal[0]!)), ...(s.real ? [hide ? '?' : pct(v, real[k]!)] : [])],
+        cells: [v.tr(names[k]!), hide ? '?' : pct(v, i), hide ? '?' : pct(v, Math.sqrt(i / ideal[0]!)), ...(s.real ? [hide ? '?' : `${v.fmt.fixed(100 * real[k]!, 2)}\u00A0%`] : [])],
       };
     }),
   ];

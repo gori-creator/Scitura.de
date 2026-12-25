@@ -12,6 +12,32 @@
 8. Lernmaterial nannte „sechs Aufgabenarten“ (es waren acht).
 9. `index.ts` mit 1583 Zeilen in einer Datei.
 
-## Geändert
+## Geändert (25.12.2026)
 
-(wird am Ende ergänzt)
+- In Module aufgeteilt (Ansichten `scene-*.ts`, Rechnung `model.ts`, Aufgaben `tasks.ts`, Skizzen, Ersatzgrafiken, Texte).
+- Alle acht Ansichten und alle früheren Parameter bleiben; neu sind `gl` (Polfilter oder graue Brille), `dg` (Diagramm beim dritten Filter) und `real` (reale Folien).
+- Jede Ansicht hat Diagramm mit aktuellem Punkt und Wertetabelle: Malus-Kurve (Intensität, Amplitude, reale Folie), Durchlass am Spalt, Reflexionsgrade mit Brewster-Winkel, Helligkeit über der LCD-Spannung, Polarisationsgrad des Himmels, Geisterbild über der Kopfneigung, Brechungswinkel.
+- Querwelle und LCD neu gezeichnet: Schwingungsrichtungen liegen quer zum Lichtweg. Reflexion mit s (senkrecht zur Einfallsebene) und p (in der Einfallsebene).
+- Üben: zwölf Aufgabenarten auf zwei Niveaus mit Skizze und Fotos, Antworten antippbar.
+- Fotos: 19 vorhandene wiederverwendet, 11 neue bestellt (Runde 174), alle mit gezeichneter Ersatzgrafik.
+- Lernmaterial DE und EN neu gefasst, Tests erweitert.
+
+## Fehlvorstellungen, die sichtbar widerlegt werden
+
+1. „Gekreuzte Filter bleiben dunkel, egal was dazwischen steht“: drittes Filter, 12,5 %.
+2. „Ein Polfilter dunkelt nur ab wie eine Sonnenbrille“: Vergleich mit grauer Brille (Blendung zu übrigem Licht).
+3. „Bei 45° kommt die halbe Amplitude durch“: Amplitude 70,7 %, Intensität 50 %.
+4. „Schall lässt sich polarisieren“: Längswelle am Spalt bleibt bei 100 %.
+
+## Modellannahmen und Richtwerte (fachlich bitte prüfen)
+
+- Reale Folie k1 = 0,8 und k2 = 0,002: Beispielwerte, keine Herstellerangaben.
+- LCD: Drehung nimmt linear mit der Spannung ab; echte Zellen haben eine Schwellenspannung.
+- Himmel: Polarisationsgrad auf höchstens 0,75 begrenzt (Richtwert).
+- Spiegelung: Licht vom Grund unpolarisiert angenommen; „Blendung“ und „übriges Licht“ sind jeweils auf „ohne Brille“ bezogen.
+- Zirkulare 3D-Brillen ideal, ohne Restlicht.
+
+## Offen
+
+- Fotos der Runde 174.
+- Die Länder-Zuordnungen sind unverändert.

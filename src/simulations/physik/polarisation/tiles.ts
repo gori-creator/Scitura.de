@@ -24,7 +24,6 @@ export const IMAGES = {
   sun: 'sonne.webp',
   clouds: 'wolkenhimmel.webp',
   fish: 'fisch.webp',
-  bulb: 'gluehlampe.webp',
   laser: 'laser.webp',
   prisma: 'prisma.webp',
   // Runde 174
@@ -55,7 +54,7 @@ export function drawTile(v: View, r: Rect, key: ImageKey, caption = ''): void {
   const pic: Rect = { x: r.x, y: r.y, w: r.w, h: Math.max(20, r.h - capH) };
   g.save();
   roundRect(g, pic.x, pic.y, pic.w, pic.h, 8);
-  g.fillStyle = withAlpha(th.text, th.dark ? 0.06 : 0.035);
+  g.fillStyle = withAlpha(th.text, th.dark ? 0.14 : 0.035);
   g.fill();
   g.clip();
   const img = v.image(key);

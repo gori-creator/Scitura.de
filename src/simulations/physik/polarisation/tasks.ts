@@ -168,7 +168,7 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       tol: 1,
       unit: '%',
       choices: null,
-      solution: both((l) => `cos²(${d}°) = ${numText(pc / 100, l, 2)} → ${numText(pc, l, 0)} %`),
+      solution: both((l) => `cos²(${d}°) = ${numText(pc / 100, l, 2)} → ${numText(pc, l, 0)}\u00A0%`),
       photos: ['film', 'lamp'],
       sketch: { type: 'filters', angles: [d], unpolarised: false },
     };
@@ -188,8 +188,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       choices: null,
       solution: both((l) =>
         l === 'de'
-          ? `E = E₀ · cos ${d}° ≈ ${numText(pc / 100, l, 3)} · E₀, also ${numText(pc, l)} %. Die Intensität ist das Quadrat: ${numText(malus(d) * 100, l, 0)} %.`
-          : `E = E₀ · cos ${d}° ≈ ${numText(pc / 100, l, 3)} · E₀, so ${numText(pc, l)} %. The intensity is the square: ${numText(malus(d) * 100, l, 0)} %.`,
+          ? `E = E₀ · cos ${d}° ≈ ${numText(pc / 100, l, 3)} · E₀, also ${numText(pc, l)}\u00A0%. Die Intensität ist das Quadrat: ${numText(malus(d) * 100, l, 0)}\u00A0%.`
+          : `E = E₀ · cos ${d}° ≈ ${numText(pc / 100, l, 3)} · E₀, so ${numText(pc, l)}\u00A0%. The intensity is the square: ${numText(malus(d) * 100, l, 0)}\u00A0%.`,
       ),
       photos: ['film', 'lamp'],
       sketch: { type: 'filters', angles: [d], unpolarised: false },
@@ -202,8 +202,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
     return {
       text: both((l) =>
         l === 'de'
-          ? `Hinter einem idealen Analysator sollen nur ${p} % der Intensität des linear polarisierten Lichts ankommen. Um wie viel Grad (zwischen 0° und 90°) muss er gegen die Schwingungsrichtung gedreht werden?`
-          : `Only ${p} % of the intensity of the linearly polarised light should arrive behind an ideal analyser. By how many degrees (between 0° and 90°) must it be turned against the oscillation?`,
+          ? `Hinter einem idealen Analysator sollen nur ${p}\u00A0% der Intensität des linear polarisierten Lichts ankommen. Um wie viel Grad (zwischen 0° und 90°) muss er gegen die Schwingungsrichtung gedreht werden?`
+          : `Only ${p}\u00A0% of the intensity of the linearly polarised light should arrive behind an ideal analyser. By how many degrees (between 0° and 90°) must it be turned against the oscillation?`,
       ),
       answer: d,
       tol: 0.6,
@@ -241,7 +241,7 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       tol: 0.5,
       unit: '%',
       choices: null,
-      solution: both((l) => `0${l === 'de' ? ',' : '.'}5 · cos²(${m}°) · cos²(${90 - m}°) ≈ ${numText(i / 100, l, 3)} → ${numText(i, l)} %`),
+      solution: both((l) => `0${l === 'de' ? ',' : '.'}5 · cos²(${m}°) · cos²(${90 - m}°) ≈ ${numText(i / 100, l, 3)} → ${numText(i, l)}\u00A0%`),
       photos: ['film', 'lamp'],
       sketch: { type: 'filters', angles: [0, m, 90], unpolarised: true },
     };
@@ -259,8 +259,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
     return {
       text: both((l) =>
         l === 'de'
-          ? `Unter welchem Einfallswinkel ist das an ${name.de} (n = ${numText(n, l, 2)}) gespiegelte Licht vollständig polarisiert?`
-          : `At which angle of incidence is light reflected from ${name.en} (n = ${numText(n, l, 2)}) completely polarised?`,
+          ? `Unter welchem Einfallswinkel ist das an ${name.de} (n\u00A0=\u00A0${numText(n, l, 2)}) gespiegelte Licht vollständig polarisiert?`
+          : `At which angle of incidence is light reflected from ${name.en} (n\u00A0=\u00A0${numText(n, l, 2)}) completely polarised?`,
       ),
       answer: b,
       tol: 1,
@@ -286,14 +286,14 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
     return {
       text: both((l) =>
         l === 'de'
-          ? `Von unpolarisiertem Licht spiegelt eine Fläche ${numText(rs, l)} % des s-Anteils (waagerecht) und ${numText(rp, l)} % des p-Anteils. Wie viel Prozent der Spiegelung lässt eine ideale Polarisationsbrille (Durchlass senkrecht, nur p) durch?`
-          : `A surface reflects ${numText(rs, l)} % of the s part (horizontal) and ${numText(rp, l)} % of the p part of unpolarised light. What percentage of the reflection do ideal polarising sunglasses (vertical, p only) let through?`,
+          ? `Von unpolarisiertem Licht spiegelt eine Fläche ${numText(rs, l)}\u00A0% des s-Anteils (waagerecht) und ${numText(rp, l)}\u00A0% des p-Anteils. Wie viel Prozent der Spiegelung lässt eine ideale Polarisationsbrille (Durchlass senkrecht, nur p) durch?`
+          : `A surface reflects ${numText(rs, l)}\u00A0% of the s part (horizontal) and ${numText(rp, l)}\u00A0% of the p part of unpolarised light. What percentage of the reflection do ideal polarising sunglasses (vertical, p only) let through?`,
       ),
       answer: share,
       tol: 1,
       unit: '%',
       choices: null,
-      solution: both((l) => `R_p / (R_s + R_p) = ${numText(rp, l)} / ${numText(rs + rp, l)} ≈ ${numText(share, l)} %`),
+      solution: both((l) => `R_p / (R_s + R_p) = ${numText(rp, l)} / ${numText(rs + rp, l)} ≈ ${numText(share, l)}\u00A0%`),
       photos: ['glasses', 'wetroad'],
       sketch: { type: 'reflect' },
     };
@@ -305,8 +305,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
     return {
       text: both((l) =>
         l === 'de'
-          ? `Das Himmelslicht an einer Stelle ist zu ${P} % polarisiert. Ein Fotograf dreht sein ideales Polfilter in die dunkelste Stellung. Wie viel Prozent des Himmelslichts kommen noch durch?`
-          : `The skylight at one spot is ${P} % polarised. A photographer turns an ideal polarising filter to the darkest position. What percentage of the skylight still gets through?`,
+          ? `Das Himmelslicht an einer Stelle ist zu ${P}\u00A0% polarisiert. Ein Fotograf dreht sein ideales Polfilter in die dunkelste Stellung. Wie viel Prozent des Himmelslichts kommen noch durch?`
+          : `The skylight at one spot is ${P}\u00A0% polarised. A photographer turns an ideal polarising filter to the darkest position. What percentage of the skylight still gets through?`,
       ),
       answer: pc,
       tol: 0.5,
@@ -314,8 +314,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       choices: null,
       solution: both((l) =>
         l === 'de'
-          ? `Unpolarisiert sind ${100 - P} %, davon kommt die Hälfte durch: ${numText(pc, l)} %. Der polarisierte Anteil wird ganz gesperrt.`
-          : `${100 - P} % is unpolarised, half of it passes: ${numText(pc, l)} %. The polarised part is blocked completely.`,
+          ? `Unpolarisiert sind ${100 - P}\u00A0%, davon kommt die Hälfte durch: ${numText(pc, l)}\u00A0%. Der polarisierte Anteil wird ganz gesperrt.`
+          : `${100 - P}\u00A0% is unpolarised, half of it passes: ${numText(pc, l)}\u00A0%. The polarised part is blocked completely.`,
       ),
       photos: ['camera', 'clouds'],
       sketch: { type: 'sky' },
@@ -337,8 +337,8 @@ const BODY: Record<TaskKind, (r: Rand) => Body> = {
       choices: null,
       solution: both((l) =>
         l === 'de'
-          ? `Zum falschen Bild steht das Glas jetzt unter ${90 - a}°: cos²(${90 - a}°) = sin²(${a}°) ≈ ${numText(pc, l)} %`
-          : `The lens is now at ${90 - a}° to the wrong image: cos²(${90 - a}°) = sin²(${a}°) ≈ ${numText(pc, l)} %`,
+          ? `Zum falschen Bild steht das Glas jetzt unter ${90 - a}°: cos²(${90 - a}°) = sin²(${a}°) ≈ ${numText(pc, l)}\u00A0%`
+          : `The lens is now at ${90 - a}° to the wrong image: cos²(${90 - a}°) = sin²(${a}°) ≈ ${numText(pc, l)}\u00A0%`,
       ),
       photos: ['cinema', 'projector'],
       sketch: { type: 'head', tilt: a },
