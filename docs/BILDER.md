@@ -2,6 +2,31 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
+
+Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik und Herkunft |
+|---|---|---|---|---|
+| `lineal` | `src/assets/sims/optische-taeuschungen/lineal.webp` | 1024 × 160 | `optische-taeuschungen`: Längen, Parallel, Üben | Holzlineal gezeichnet; Kopie aus `bauzeichnungen/lineal.webp` |
+| `geodreieck` | `src/assets/sims/optische-taeuschungen/geodreieck.webp` | 1482 × 750 | `optische-taeuschungen`: Parallel, Üben | Geodreieck gezeichnet; Kopie aus `winkel-messen/geodreieck.webp` |
+| `bleistift` | `src/assets/sims/optische-taeuschungen/bleistift.webp` | 1600 × 120 | `optische-taeuschungen`: Längen, Parallel, Unmöglich, Üben | Bleistift gezeichnet; Kopie aus `goldener-schnitt/bleistift.webp` |
+| `karopapier` | `src/assets/sims/optische-taeuschungen/karopapier.webp` | 504 × 504 | `optische-taeuschungen`: Legespiele, Unmöglich, Üben | Karoblatt gezeichnet; Kopie aus `goldener-schnitt/karopapier.webp` |
+| `zirkel` | `src/assets/sims/optische-taeuschungen/zirkel-teile.webp` | 459 × 1038 | `optische-taeuschungen`: Größen, Unmöglich | Zirkel gezeichnet; Kopie aus `besondere-linien/zirkel-teile.webp` |
+| `schere` | `src/assets/sims/optische-taeuschungen/schere.webp` | 512 × 512 | `optische-taeuschungen`: Größen, Legespiele, Üben | Schere gezeichnet; Kopie aus `magnete/schere.webp` |
+| `wuerfel` | `src/assets/sims/optische-taeuschungen/spielwuerfel.webp` | 435 × 483 | `optische-taeuschungen`: Kippfiguren, Unmöglich, Üben | Würfel gezeichnet; Kopie aus `platonische-koerper/spielwuerfel.webp` |
+| `holz` | `src/assets/sims/optische-taeuschungen/wuerfel-holz.webp` | 384 × 384 | `optische-taeuschungen`: Längen, Unmöglich, Kippfiguren, Üben | Holzwürfel gezeichnet; Kopie aus `platonische-koerper/wuerfel-holz.webp` |
+| `treppe` | `src/assets/sims/optische-taeuschungen/treppe.webp` | 512 × 384 | `optische-taeuschungen`: Kippfiguren | Treppe gezeichnet; Kopie aus `rekursion/treppe.webp` |
+| `fliesen` | `src/assets/sims/optische-taeuschungen/fliesen.webp` | 512 × 384 | `optische-taeuschungen`: Kippfiguren | Fliesenraster gezeichnet; Kopie aus `platonische-koerper/fliesen.webp` |
+| `mauer` | `src/assets/sims/optische-taeuschungen/mauer.webp` | 677 × 118 | `optische-taeuschungen`: Parallel, Kippfiguren | Ziegelmauer gezeichnet; Kopie aus `extremwert-parabel/mauer.webp` |
+| `bahnsteig` | `src/assets/sims/optische-taeuschungen/bahnsteig.webp` | 1600 × 900 | `optische-taeuschungen`: Ponzo | Bahnsteig gezeichnet; Kopie aus `verteilungen/bahnsteig.webp` |
+| `papier` | `src/assets/sims/optische-taeuschungen/papier.webp` | 384 × 384 | `optische-taeuschungen`: Größen, Üben | Papierstapel gezeichnet; Kopie aus `farben/papier.webp` |
+| `tangram` | `src/assets/sims/optische-taeuschungen/tangram.webp` | 512 × 384 | `optische-taeuschungen`: Tangram, Üben | gezeichnet (sieben Teile im Holzrahmen); noch nicht geliefert (Runde 166) |
+| `vase` | `src/assets/sims/optische-taeuschungen/porzellanvase.webp` | 512 × 384 | `optische-taeuschungen`: Vase oder Gesichter | gezeichnet (Vase); noch nicht geliefert (Runde 166) |
+| `schienen` | `src/assets/sims/optische-taeuschungen/eisenbahnschienen.webp` | 512 × 384 | `optische-taeuschungen`: Ponzo | gezeichnet (zulaufende Gleise); noch nicht geliefert (Runde 166) |
+| `fassade` | `src/assets/sims/optische-taeuschungen/fliesen-versetzt.webp` | 512 × 384 | `optische-taeuschungen`: Kaffeehauswand | gezeichnet (versetzte Reihen); noch nicht geliefert (Runde 166) |
+| `tische` | `src/assets/sims/optische-taeuschungen/zwei-tische.webp` | 512 × 384 | `optische-taeuschungen`: Tischplatten, Üben | gezeichnet (zwei Tische); noch nicht geliefert (Runde 166) |
+
 ## Der goldene Schnitt (`goldener-schnitt`, Runde 163, 24.12.2026)
 
 Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild bis dahin `thumb.svg`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.

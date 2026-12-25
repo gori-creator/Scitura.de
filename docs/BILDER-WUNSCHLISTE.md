@@ -54,6 +54,43 @@ Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schwingkrei
 |---|---|---|---|
 | 10 | `schwingkreis` | a large copper coil and a blue capacitor connected by two red and black leads on a dark table, next to them an oscilloscope showing a decaying wave | offen |
 
+## Runde 166 · Mathematik: Bilder für `optische-taeuschungen` · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r166-<lauf>`.
+
+Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen passende Gegenstände daneben. 13 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Figuren.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tangram.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
+| 2 | `porzellanvase.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
+| 3 | `eisenbahnschienen.webp` | 512 × 384 | transparent | optische-taeuschungen | hoch | offen |
+| 4 | `fliesen-versetzt.webp` | 512 × 384 | transparent | optische-taeuschungen | mittel | offen |
+| 5 | `zwei-tische.webp` | 512 × 384 | transparent | optische-taeuschungen | mittel | offen |
+| 6 | `optische-taeuschungen.webp` (Titelbild) | 1280 × 720 | deckend | vorschau | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Legespiele (Tangram), Üben | etwa 170 × 190 / 170 × 100 | sieben Teile im Holzrahmen |
+| 2 | Kippfiguren (Vase) | etwa 170 × 190 / 170 × 100 | gezeichnete Vase |
+| 3 | Längen (Ponzo) | etwa 170 × 190 / 170 × 100 | zulaufende Gleise |
+| 4 | Parallel (Kaffeehauswand) | etwa 170 × 190 / 170 × 100 | versetzte Fliesenreihen |
+| 5 | Größen (Tischplatten), Üben | etwa 170 × 190 / 170 × 100 | zwei Tische |
+| 6 | Karte der Simulation | 1280 × 720 | `thumb.svg` |
+
+### Prompts
+
+1. A wooden tangram puzzle, seven coloured wooden pieces arranged as a square in a shallow light wood tray, seen straight from above
+2. A plain simple porcelain vase with a narrow neck and a wide belly, pale glaze, front view, no decoration
+3. A straight railway track seen from a low viewpoint looking along it, the two rails and wooden sleepers narrowing into the distance, only the track and a little gravel
+4. A small wall section of ceramic tiles in rows that are shifted by half a tile, soft grey and white, thin grey mortar lines, seen straight from the front
+5. Two identical simple wooden tables with a rectangular top, one seen lengthwise and one seen crosswise, side by side
+6. (Titelbild, Stil wie in `docs/VORSCHAUBILDER.md`, `<MOTIV>`:) two equally long horizontal line segments with arrow heads pointing in opposite directions, a wooden ruler below them measuring both
+
 ## Runde 164 · Mathematik: Bilder für `lineare-optimierung` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r164-<lauf>`.
