@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 175 · Physik: Bilder für `waermetransport` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r175-<lauf>`.
+
+Stäbe, Pfeile, Teilchen, Diagramme und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände aus dem Alltag. 19 weitere Fotos sind aus anderen Simulationen übernommen. Das Titelbild bleibt. Einträge mit Ersatzgrafik in `docs/BILDER.md`, Steckbrief `docs/steckbriefe/waermetransport.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. **An jeden Prompt außer Nr. 9 anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Nr. 9 ist deckend (Format 4 : 3). Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `heizkoerper.webp` | 512 × 384 | transparent | waermetransport | hoch | offen |
+| 2 | `wolldecke.webp` | 512 × 384 | transparent | waermetransport | hoch | offen |
+| 3 | `pullover.webp` | 512 × 384 | transparent | waermetransport | mittel | offen |
+| 4 | `rettungsdecke.webp` | 512 × 384 | transparent | waermetransport | mittel | offen |
+| 5 | `lagerfeuer.webp` | 512 × 384 | transparent | waermetransport | mittel | offen |
+| 6 | `daemmstoffe.webp` | 512 × 384 | transparent | waermetransport | mittel | offen |
+| 7 | `kochloeffel.webp` | 512 × 384 | transparent | waermetransport | mittel | offen |
+| 8 | `kuehlkoerper.webp` | 512 × 384 | transparent | waermetransport | niedrig | offen |
+| 9 | `waermebild-haus.webp` | 512 × 384 | deckend | waermetransport | hoch | offen |
+| 10 | `waermflasche.webp` | 512 × 384 | transparent | waermetransport | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Strömung: Zimmer; Üben | gezeichnet: Heizkörper mit Rippen |
+| 2 | Eis im Wolltuch; Üben | gezeichnet: gefaltete Decke |
+| 3 | Kleidung; Üben | gezeichnet: Pullover |
+| 4 | Strahlung; Üben | gezeichnet: Folie mit Falten |
+| 5 | Strahlung; Üben | gezeichnet: Holzscheite mit Flammen |
+| 6 | Dämmung; Üben | gezeichnet: Styroporplatte und Wollrolle |
+| 7 | Leitung; Anfassen | gezeichnet: Holzlöffel |
+| 8 | Strahlung; Üben | gezeichnet: Kühlrippen |
+| 9 | Dämmung; Üben | gezeichnet: Haus in Falschfarben |
+| 10 | Abkühlen; Eis im Wolltuch | gezeichnet: Wärmflasche |
+
+### Prompts
+
+1. > A modern white panel radiator with vertical fins, seen from the front at a slight angle, with a thermostat valve on one side
+2. > A folded thick woollen blanket in warm red with short fringes
+3. > A green knitted wool sweater laid flat, front view
+4. > A gold and silver emergency rescue foil blanket, partly unfolded and crinkled
+5. > A small campfire of crossed logs with orange flames, no surroundings
+6. > Building insulation samples side by side: a white polystyrene foam board and a roll of yellow mineral wool
+7. > A wooden cooking spoon, lying diagonally
+8. > A black anodised aluminium heat sink with many parallel fins
+9. > An infrared thermal camera image of a single family house in winter seen from the street, false colours from dark blue to yellow and red at the windows, no people, no scale bar, no text
+10. > A classic red rubber hot water bottle with a screw cap
+
 ## Runde 174 · Physik: Bilder für `polarisation` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r174-<lauf>`.
