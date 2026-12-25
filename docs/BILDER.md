@@ -7792,3 +7792,34 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 | `rack` | `src/assets/sims/carbonsaeuren/staender.webp` | 640 × 443 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+## Physik: Kernspaltung und Kernfusion (`kernspaltung`), Ausbau
+
+Steckbrief: `docs/steckbriefe/kernspaltung.md`. Teilchen, Kurven, Schemata und Zahlen sind immer gezeichnet. 14 Fotos sind übernommen, 10 sind Runde 169 in `docs/BILDER-WUNSCHLISTE.md`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `uranerz` | `src/assets/sims/kernspaltung/uranerz.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/uranerz.webp` (Prompt dort) |
+| `kuehlturm` | `src/assets/sims/kernspaltung/kuehlturm.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/kuehlturm.webp` (Prompt dort) |
+| `kohlekraftwerk` | `src/assets/sims/kernspaltung/kohlekraftwerk.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/energieversorgung/kohlekraftwerk.webp` (Prompt dort) |
+| `pumpe` | `src/assets/sims/kernspaltung/pumpe.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/stroemung/pumpe.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/kernspaltung/hochspannungsmast.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/wechselstrom/hochspannungsmast.webp` (Prompt dort) |
+| `sonne` | `src/assets/sims/kernspaltung/sonne.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/sonne.webp` (Prompt dort) |
+| `wasser` | `src/assets/sims/kernspaltung/wasser.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/wasser.webp` (Prompt dort) |
+| `graphit` | `src/assets/sims/kernspaltung/graphit.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/graphit.webp` (Prompt dort) |
+| `blei` | `src/assets/sims/kernspaltung/bleiblock.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/bleiblock.webp` (Prompt dort) |
+| `zaehlrohr` | `src/assets/sims/kernspaltung/zaehlrohr.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/radioaktivitaet/zaehlrohr.webp` (Prompt dort) |
+| `salz` | `src/assets/sims/kernspaltung/steinsalz.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/roentgen/steinsalz.webp` (Prompt dort) |
+| `haus` | `src/assets/sims/kernspaltung/haus.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/strahlenschutz/haus.webp` (Prompt dort) |
+| `stoppuhr` | `src/assets/sims/kernspaltung/stoppuhr.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/messunsicherheit/stoppuhr.webp` (Prompt dort) |
+| `stosskugel` | `src/assets/sims/kernspaltung/stosskugel.webp` | wie Vorlage | Fotokacheln in Ansichten und Üben | gezeichnet; übernommen aus `src/assets/sims/drehimpuls/stosskugel.webp` (Prompt dort) |
+| `brennelement` | `src/assets/sims/kernspaltung/brennelement.webp` | 512 × 384 | Eine Spaltung, Kette, Aufbau, Üben | Stäbe mit drei Gittern; A single nuclear fuel assembly: a tall square bundle of many thin metal rods held by several spacer grids, standing upright, clean new metal (Runde 169) |
+| `brennstab` | `src/assets/sims/kernspaltung/brennstab.webp` | 512 × 384 | Eine Spaltung, Üben | Rohr mit Tabletten; A single thin metal fuel rod shown partly cut open, with a row of small dark cylindrical pellets visible inside, lying diagonally (Runde 169) |
+| `steuerstaebe` | `src/assets/sims/kernspaltung/steuerstaebe.webp` | 512 × 384 | Kette, Aufbau, Üben | Halter mit Stäben; A reactor control rod cluster: a spider-shaped metal holder at the top with many thin parallel rods hanging down (Runde 169) |
+| `huelle` | `src/assets/sims/kernspaltung/reaktorgebaeude.webp` | 512 × 384 | Kraftwerk (Sicherheitshülle) | Kuppelbau; A generic nuclear reactor containment building, a large plain concrete cylinder with a dome, on a small patch of ground, three-quarter view (Runde 169) |
+| `becken` | `src/assets/sims/kernspaltung/abklingbecken.webp` | 512 × 384 | Abfall, Üben | Becken mit Raster; A spent fuel pool cut-out: a deep rectangular pool of clear blue water with a steel lining and a grid of fuel assemblies at the bottom, seen from above at an angle (Runde 169) |
+| `stollen` | `src/assets/sims/kernspaltung/endlagerstollen.webp` | 512 × 384 | Abfall, Üben | Stollen mit Behälter; A short section of an underground tunnel in grey rock salt with a single large grey steel storage cask on the floor, warm work light (Runde 169) |
+| `tokamak` | `src/assets/sims/kernspaltung/tokamak.webp` | 512 × 384 | Bindung, Massendefekt, Üben | Ring mit Spulen; A cutaway model of a tokamak fusion device showing the ring-shaped vacuum vessel surrounded by large magnet coils (Runde 169) |
+| `stellarator` | `src/assets/sims/kernspaltung/stellarator.webp` | 512 × 384 | Massendefekt, Üben | verdrehte Spulen; A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support (Runde 169) |
+| `leitwarte` | `src/assets/sims/kernspaltung/leitwarte.webp` | 512 × 384 | Aufbau, Üben | Pult mit Bildschirmen; A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people (Runde 169) |
+| `kondensator` | `src/assets/sims/kernspaltung/kondensator-rohre.webp` | 512 × 384 | Aufbau (Sekundärkreis) | Trommel mit Rohren; A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside (Runde 169) |
