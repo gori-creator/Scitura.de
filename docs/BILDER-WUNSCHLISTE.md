@@ -1,5 +1,51 @@
 # Bilder-Wunschliste
 
+## Runde 171 · Physik: Bilder für `teilchen-felder` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r171-<lauf>`.
+
+Bahnen, Felder, Kräfte, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen die Geräte dazu. 14 weitere Fotos sind aus anderen Simulationen übernommen, `pet-scanner.webp` ist schon für `standardmodell` bestellt. Das bisherige Titelbild passt fachlich und bleibt. Einträge mit Ersatzgrafik in `docs/BILDER.md`, Steckbrief `docs/steckbriefe/teilchen-felder.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. **An jeden Prompt außer Nr. 8 anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Nr. 8 ist deckend (Landschaft, Format 4 : 3). Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `ablenkroehre.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 2 | `roehrenfernseher.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 3 | `millikan-apparat.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 4 | `oelzerstaeuber.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 5 | `zyklotron.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 6 | `drehzahlsensor.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 7 | `massenspektrometer.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 8 | `polarlicht.webp` | 512 × 384 | deckend | teilchen-felder | hoch | offen |
+| 9 | `ekg-monitor.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Ablenkung im Querfeld; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Ablenkröhre mit Plattenpaar |
+| 2 | Längsfeld; Querfeld; Oszilloskop; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Röhrenfernseher |
+| 3 | Millikan; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Gerät mit kleiner Kammer und Mikroskop |
+| 4 | Millikan; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zerstäuber mit Ball |
+| 5 | Zyklotron; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zyklotron (Magnet mit Kammer) |
+| 6 | Hall-Effekt; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zahnkranz mit Sensor |
+| 7 | Massenspektrometer; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Laborgerät mit Bildschirm |
+| 8 | Schraubenbahn und Polarlicht (deckend) | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Vorhänge aus Linien über Bergen |
+| 9 | Oszilloskop | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Monitor mit Kurve |
+
+### Prompts
+
+1. > A school physics electron deflection tube: a large evacuated glass bulb with two parallel metal plates inside, an electron gun in a glass neck on the left, mounted on a small black stand
+2. > A generic old cathode-ray tube television set from the 1980s with a curved dark glass screen and two round control knobs, seen at a slight angle, screen switched off
+3. > A school Millikan oil drop apparatus: a small round plate capacitor chamber with a transparent wall on a metal base, a short measuring microscope pointing into the chamber from the side
+4. > A laboratory oil atomiser: a small glass bottle with a little yellow oil, a thin metal nozzle and a red rubber squeeze bulb
+5. > A compact medical cyclotron in a hospital laboratory without any people: a massive round electromagnet yoke in neutral paint with a flat vacuum chamber, cables and pipes, the whole machine isolated
+6. > A car wheel speed sensor next to a toothed steel encoder ring mounted on a wheel hub, the small black sensor head pointing at the teeth, with a short cable
+7. > A generic benchtop mass spectrometer in a laboratory: a light grey instrument housing with a small sample inlet, a metal flight tube section and no visible screen text
+8. > A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people
+9. > A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text
+
 ## Runde 170 · Physik: Bilder für `newtonsche-gesetze` · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r170-<lauf>`.
