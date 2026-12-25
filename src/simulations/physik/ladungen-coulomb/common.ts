@@ -365,8 +365,10 @@ export function layout(v: View, r: Rect, head = 0, share: Share = {}): Layout {
     const t: Rect = { x, y: b.y + bh + 6, w, h: th };
     return { a, b, t, foot: { x, y: t.y + th + 6, w, h: r.h - (t.y + th + 6) - 4 } };
   }
-  const ah = Math.round(free * (share.a ?? 0.43));
-  const mid = Math.round(free * 0.3);
+  const mid = Math.round(free * 0.29);
+  const want = share.a ?? 0.43;
+  // Ansichten mit Fotozeile: Die Szene gibt nach, damit die Fotos groß genug sind
+  const ah = Math.round(want >= 0.46 ? free * want : Math.min(free * want, free - mid - 190));
   const a: Rect = { x, y: top, w, h: ah };
   const bw = Math.round(w * 0.55);
   const b: Rect = { x, y: top + ah + 8, w: bw, h: mid };

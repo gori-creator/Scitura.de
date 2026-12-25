@@ -76,7 +76,7 @@ function drawScene(v: View, r: Rect, s: BalloonState): void {
   if (img && img.naturalWidth > 0) g.drawImage(img, 0, 15, 512, 465, bx - w / 2, by - R, w, 2 * R);
   else sketchIn(v, { x: bx - R * 1.8, y: by - R * 1.3, w: R * 3.6, h: R * 2.7 }, 'balloon');
   const n = Math.round(s.q / 3);
-  if (n) excessMarks(v, { x: bx - w / 2 - 54, y: by - R, w: 46, h: 2 * R }, -n, 6.5);
+  if (n) excessMarks(v, { x: bx - R * 0.65, y: by - R * 0.8, w: R * 1.3, h: R * 1.2 }, -n, 6.5);
   // Maßpfeil Ballon–Tisch
   const mx = bx + w / 2 + 22;
   segment(v, mx, by + R, mx, table, v.th.muted, 1);

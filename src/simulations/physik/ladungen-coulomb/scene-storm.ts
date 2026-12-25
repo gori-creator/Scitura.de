@@ -34,7 +34,7 @@ export function stormSummary(t: Tv, s: StormState): { ground: string; tip: strin
 
 export function drawStorm(v: View, r: Rect, s: StormState): void {
   title(v, v.tr('gTitle'), r.w);
-  const L = layout(v, r, 0, { a: v.compact ? 0.33 : 0.46, b: 0.23, t: 140 });
+  const L = layout(v, r, 0, { a: v.compact ? 0.33 : 0.42, b: 0.23, t: 140 });
   drawScene(v, L.a, s);
   drawBars(v, L.b, s);
   drawRules(v, L.t, s);
