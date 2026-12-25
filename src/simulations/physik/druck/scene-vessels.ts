@@ -87,7 +87,7 @@ function tower(v: View, r: Rect, s: VesselState): void {
     part(36, 12, 312, 243, Yp(12), 243 * k);
   } else picture(v, { x: tx, y: Y(s.th) - 14, w: tw, h: base - Y(s.th) + 14 }, 'tower');
   segment(v, tx, Y(s.th), r.x + r.w - 6, Y(s.th), withAlpha(th.series[0]!, 0.8), 1.5, [6, 5]);
-  tag(v, say(v, `Wasserspiegel ${nf(v, s.th)}\u00a0m`, `water level ${nf(v, s.th)}\u00a0m`), r.x + r.w * 0.45, Math.max(r.y + 12, Y(s.th) - 14), r.x + tw + 16, r.x + r.w - 4, th.series[0]!);
+  tag(v, say(v, `Wasserspiegel ${nf(v, s.th)}\u00a0m`, `water level ${nf(v, s.th)}\u00a0m`), r.x + r.w * 0.45, Math.max(r.y + 12, Math.min(Y(s.th) - 14, Y(TAPS[4]! + 6) - 12)), r.x + tw + 16, r.x + r.w - 4, th.series[0]!);
   const hx = r.x + r.w * 0.42;
   const hw = r.w * 0.3;
   segment(v, tx + tw / 2, base - 2, hx + 6, base - 2, th.series[0]!, 4);
