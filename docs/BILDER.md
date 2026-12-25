@@ -333,6 +333,39 @@ Prompts der neuen Fotos wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „
 | `glasfaser` | `src/assets/sims/laser/glasfaserkabel.webp` | 512 × 384 | `laser`: Resonator, Licht, Üben | gezeichnetes Bündel; Prompt: A bundle of optical fibres with loose glowing tips in blue and white, with a yellow fibre patch cable beside it, no connector labels (Runde 149) |
 | `warnschild` | `src/assets/sims/laser/laserwarnzeichen.webp` | 512 × 384 | `laser`: Sicherheit, Üben | gezeichnetes gelbes Dreieck mit Strahlensymbol; Prompt: A yellow triangular metal warning sign with the black laser radiation symbol (a starburst with one long ray), no text, seen from the front (Runde 149) |
 
+## Wirkungen und Gefahren des Stroms (`stromwirkungen`), Ausbau
+
+Vorhandene Fotos aus anderen Simulationen übernommen, neue in `docs/BILDER-WUNSCHLISTE.md`, „Runde 179“. Ersatzgrafiken: `src/simulations/physik/stromwirkungen/drawings.ts`.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik / Prompt |
+|---|---|---|---|---|
+| `iron` | `src/assets/sims/stromwirkungen/buegeleisen.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Heizdraht), Üben | gezeichnet (Bügeleisen); übernommen aus `src/assets/sims/waermetransport/buegeleisen.webp` (Prompt dort) |
+| `motor` | `src/assets/sims/stromwirkungen/motor.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Spule), Kran, Üben | gezeichnet (Motor mit Propeller); übernommen aus `src/assets/sims/einfacher-stromkreis/motor.webp` (Prompt dort) |
+| `bell` | `src/assets/sims/stromwirkungen/klingel.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Spule), Kran, Üben | gezeichnet (Klingel); übernommen aus `src/assets/sims/einfacher-stromkreis/klingel.webp` (Prompt dort) |
+| `clip` | `src/assets/sims/stromwirkungen/bueroklammer.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Spule) | gezeichnet (Büroklammer); übernommen aus `src/assets/sims/einfacher-stromkreis/bueroklammer.webp` (Prompt dort) |
+| `battery` | `src/assets/sims/stromwirkungen/batterie.webp` | wie Vorlage | `stromwirkungen`: Wirkungen, Gefahr | gezeichnet (Batterie); übernommen aus `src/assets/sims/reihe-parallel/batterie.webp` (Prompt dort) |
+| `carbattery` | `src/assets/sims/stromwirkungen/autobatterie.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Salzwasser), Gefahr | gezeichnet (Autobatterie); übernommen aus `src/assets/sims/solarzelle/autobatterie.webp` (Prompt dort) |
+| `supply` | `src/assets/sims/stromwirkungen/netzgeraet.webp` | wie Vorlage | `stromwirkungen`: Wirkungen, Gefahr, Verkupfern | gezeichnet (Netzgerät); übernommen aus `src/assets/sims/ohmsches-gesetz/netzgeraet.webp` (Prompt dort) |
+| `nickel` | `src/assets/sims/stromwirkungen/blech-nickel.webp` | wie Vorlage | `stromwirkungen`: Verkupfern (Nickel), Üben | gezeichnet (graues Blech); übernommen aus `src/assets/sims/nernst/blech-nickel.webp` (Prompt dort) |
+| `silver` | `src/assets/sims/stromwirkungen/blech-silber.webp` | wie Vorlage | `stromwirkungen`: Verkupfern (Silber), Üben | gezeichnet (helles Blech); übernommen aus `src/assets/sims/nernst/blech-silber.webp` (Prompt dort) |
+| `spoon` | `src/assets/sims/stromwirkungen/teeloeffel.webp` | wie Vorlage | `stromwirkungen`: Verkupfern (Silber), Üben | gezeichnet (Löffel); übernommen aus `src/assets/sims/waermetransport/teeloeffel.webp` (Prompt dort) |
+| `nail` | `src/assets/sims/stromwirkungen/nagel.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Spule) | gezeichnet (Nagel); übernommen aus `src/assets/sims/magnete/nagel.webp` (Prompt dort) |
+| `coil` | `src/assets/sims/stromwirkungen/kupferspule.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Spule), Kran, Üben | gezeichnet (Spule); übernommen aus `src/assets/sims/teilchen-felder/kupferspule.webp` (Prompt dort) |
+| `fridge` | `src/assets/sims/stromwirkungen/kuehlschrank.webp` | wie Vorlage | `stromwirkungen`: Energie eines Tages, Üben | gezeichnet (Kühlschrank); übernommen aus `src/assets/sims/waermekraftmaschine/kuehlschrank.webp` (Prompt dort) |
+| `mast` | `src/assets/sims/stromwirkungen/hochspannungsmast.webp` | wie Vorlage | `stromwirkungen`: Gefahr, Vogel | gezeichnet (Gittermast); übernommen aus `src/assets/sims/energieversorgung/hochspannungsmast.webp` (Prompt dort) |
+| `cable` | `src/assets/sims/stromwirkungen/kabel-kupfer.webp` | wie Vorlage | `stromwirkungen`: Sicherung, Üben | gezeichnet (Kabel mit Kupferadern); übernommen aus `src/assets/sims/metallbindung/kupferdraht.webp` (Prompt dort) |
+| `torch` | `src/assets/sims/stromwirkungen/taschenlampe.webp` | wie Vorlage | `stromwirkungen`: Wirkungen (Lampe), Üben | gezeichnet (Taschenlampe); übernommen aus `src/assets/sims/batterien-akkus/taschenlampe.webp` (Prompt dort) |
+| `fusebox` | `src/assets/sims/stromwirkungen/sicherungskasten.webp` | 512 × 384 | `stromwirkungen`: Haushalt, Schutz, Üben | gezeichnet (Kasten mit Schaltern); Prompt: A closed-front household consumer unit (fuse box) with a row of identical circuit breakers behind an open flap, front view (Runde 179) |
+| `breaker` | `src/assets/sims/stromwirkungen/leitungsschutzschalter.webp` | 512 × 384 | `stromwirkungen`: Haushalt, Schutz, Üben | gezeichnet (Modul mit Hebel); Prompt: A single generic grey circuit breaker module for a DIN rail with one toggle lever, three-quarter view (Runde 179) |
+| `rcd` | `src/assets/sims/stromwirkungen/fi-schalter.webp` | 512 × 384 | `stromwirkungen`: Gefahr, Schutz, Üben | gezeichnet (zwei Module mit Prüftaste); Prompt: A generic residual current device module for a DIN rail, two poles wide, with a toggle lever and a small square test button, three-quarter view (Runde 179) |
+| `cartridge` | `src/assets/sims/stromwirkungen/schmelzsicherung.webp` | 512 × 384 | `stromwirkungen`: Schutz | gezeichnet (Glasröhre mit Draht); Prompt: A glass tube cartridge fuse with metal end caps and a thin visible wire inside, lying horizontally (Runde 179) |
+| `socket` | `src/assets/sims/stromwirkungen/steckdose.webp` | 512 × 384 | `stromwirkungen`: Gefahr, Üben | gezeichnet (Steckdose mit zwei Löchern); Prompt: A single white German type F (Schuko) wall socket with its earthing clips visible, front view (Runde 179) |
+| `earthplug` | `src/assets/sims/stromwirkungen/schutzkontaktstecker.webp` | 512 × 384 | `stromwirkungen`: Gefahr, Schutz | gezeichnet (Stecker mit zwei Stiften); Prompt: A black German type F (Schuko) plug with a short piece of cable, showing the two pins and the earth contact strips, three-quarter view (Runde 179) |
+| `meter` | `src/assets/sims/stromwirkungen/stromzaehler.webp` | 512 × 384 | `stromwirkungen`: Haushalt, Üben | gezeichnet (Kasten mit Anzeige); Prompt: A generic modern digital household electricity meter with a blank display, front view (Runde 179) |
+| `door` | `src/assets/sims/stromwirkungen/tueroeffner.webp` | 512 × 384 | `stromwirkungen`: Kran, Üben | gezeichnet (Türrahmen mit Schließblech); Prompt: A generic electric door strike (electromagnetic door release) in stainless steel, the small metal mechanism alone, three-quarter view (Runde 179) |
+| `tap` | `src/assets/sims/stromwirkungen/wasserhahn.webp` | 512 × 384 | `stromwirkungen`: Verkupfern (Nickel), Üben | gezeichnet (Wasserhahn); Prompt: A shiny nickel-plated kitchen tap, side view, no water (Runde 179) |
+| `immersion` | `src/assets/sims/stromwirkungen/tauchsieder.webp` | 512 × 384 | `stromwirkungen`: Wirkungen (Heizdraht), Üben | gezeichnet (Heizwendel mit Griff); Prompt: A classic electric immersion heater with a metal heating coil and a black handle with a short cable, standing upright (Runde 179) |
+
 ## So werden Bilder eingebunden
 
 1. Bild mit dem Prompt unten erzeugen (die Prompts sind auf Englisch, weil die meisten Bildgeneratoren damit am besten arbeiten).
