@@ -8240,3 +8240,48 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `dam` | `src/assets/sims/leistung/talsperre.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle | gezeichnet: Mauer mit Wasser |
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
+
+## Übernommen statt neu bestellt (25.12.2026)
+
+Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild steht bei der Quelle, Schlüssel und Ersatzgrafik beim Eintrag der Simulation. Der dort genannte Bestellprompt gilt für diese Dateien nicht mehr.
+
+| Datei | Kopie von |
+|---|---|
+| `src/assets/sims/sql-abfragen/abakus.webp` | `src/assets/sims/binaerzahlen/abakus.webp` |
+| `src/assets/sims/kellerautomat/balkenwaage.webp` | `src/assets/sims/merge-sort/balkenwaage.webp` |
+| `src/assets/sims/nea-dea/baukasten.webp` | `src/assets/sims/endliche-automaten/baukasten.webp` |
+| `src/assets/sims/automat-mit-ausgabe/baukasten.webp` | `src/assets/sims/endliche-automaten/baukasten.webp` |
+| `src/assets/sims/sql-abfragen/buecherregal.webp` | `src/assets/sims/suchen/buecherregal.webp` |
+| `src/assets/sims/flipflop/drehkreuz.webp` | `src/assets/sims/endliche-automaten/drehkreuz.webp` |
+| `src/assets/sims/objekte-klassen/fernbedienung.webp` | `src/assets/sims/mikrocontroller/fernbedienung.webp` |
+| `src/assets/sims/automat-mit-ausgabe/getraenkeautomat.webp` | `src/assets/sims/endliche-automaten/getraenkeautomat.webp` |
+| `src/assets/sims/nea-dea/handzaehler.webp` | `src/assets/sims/halteproblem/handzaehler.webp` |
+| `src/assets/sims/nea-dea/heckenlabyrinth.webp` | `src/assets/sims/halteproblem/heckenlabyrinth.webp` |
+| `src/assets/sims/nea-dea/karteikasten.webp` | `src/assets/sims/suchen/karteikasten.webp` |
+| `src/assets/sims/sql-abfragen/karteikasten.webp` | `src/assets/sims/suchen/karteikasten.webp` |
+| `src/assets/sims/treibhauseffekt/kuh.webp` | `src/assets/sims/fette/kuh.webp` |
+| `src/assets/sims/zeichencodierung/lochstreifen.webp` | `src/assets/sims/huffman/lochstreifen.webp` |
+| `src/assets/sims/nea-dea/lupe.webp` | `src/assets/sims/laser/lupe.webp` |
+| `src/assets/sims/automat-mit-ausgabe/lupe.webp` | `src/assets/sims/laser/lupe.webp` |
+| `src/assets/sims/turingmaschine/lupe.webp` | `src/assets/sims/laser/lupe.webp` |
+| `src/assets/sims/sql-abfragen/lupe.webp` | `src/assets/sims/laser/lupe.webp` |
+| `src/assets/sims/bubble-sort/marienkaefer.webp` | `src/assets/sims/zehnerpotenzen/marienkaefer.webp` |
+| `src/assets/sims/automat-mit-ausgabe/muenzen.webp` | `src/assets/sims/dijkstra/muenzen.webp` |
+| `src/assets/sims/nea-dea/perlenkette.webp` | `src/assets/sims/listen/perlenkette.webp` |
+| `src/assets/sims/laufzeit/puzzle.webp` | `src/assets/sims/blockchiffre/puzzle.webp` |
+| `src/assets/sims/nea-dea/schluesselbund.webp` | `src/assets/sims/suchen/schluesselbund.webp` |
+| `src/assets/sims/flipflop/speicherriegel.webp` | `src/assets/sims/datenmengen/speicherriegel.webp` |
+| `src/assets/sims/flipflop/steckbrett.webp` | `src/assets/sims/logikgatter/steckbrett.webp` |
+| `src/assets/sims/addierer/steckbrett.webp` | `src/assets/sims/logikgatter/steckbrett.webp` |
+| `src/assets/sims/nea-dea/stempel.webp` | `src/assets/sims/endliche-automaten/stempel.webp` |
+| `src/assets/sims/automat-mit-ausgabe/stempel.webp` | `src/assets/sims/endliche-automaten/stempel.webp` |
+| `src/assets/sims/turingmaschine/stoppuhr.webp` | `src/assets/sims/datenmengen/stoppuhr.webp` |
+| `src/assets/sims/addierer/stoppuhr.webp` | `src/assets/sims/datenmengen/stoppuhr.webp` |
+| `src/assets/sims/entscheidungsbaum/spatz.webp` | `src/assets/sims/stromwirkungen/spatz.webp` |
+| `src/assets/sims/abtasten/treppe.webp` | `src/assets/sims/html-css/treppe.webp` |
+| `src/assets/sims/asymmetrische-verschluesselung/wanduhr.webp` | `src/assets/sims/scheduling/wanduhr.webp` |
+| `src/assets/sims/struktogramm/waschmaschine.webp` | `src/assets/sims/mikrocontroller/waschmaschine.webp` |
+| `src/assets/sims/nea-dea/wuerfel.webp` | `src/assets/sims/zeichencodierung/wuerfel.webp` |
+| `src/assets/sims/turingmaschine/zaehlwerk.webp` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` |
+| `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
+| `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
