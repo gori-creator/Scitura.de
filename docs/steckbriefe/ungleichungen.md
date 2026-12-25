@@ -49,3 +49,7 @@ Tarife, Preise, Lasten und Körpergrößen sind erfundene Rechenbeispiele. Die M
 
 - Neue Fotos: Runde 172 (Hantel, Messlatte, Kinokarten), bis dahin gezeichnete Ersatzgrafiken.
 - Länder-Zuordnungen unverändert.
+
+## Prüfung (25.12.2026)
+- Rechenlogik, Aufgabenarten und deutsches Lernmaterial nachgerechnet; Ansichten und Aufgaben am Computer und Handy angesehen.
+- Offen: Tastaturbedienung und Screenreader.
