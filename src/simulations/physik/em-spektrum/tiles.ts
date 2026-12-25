@@ -40,6 +40,7 @@ export const IMAGES = {
   radiotel: 'parabol-radioteleskop.webp',
   irthermo: 'infrarot-thermometer.webp',
   dipolekit: 'hertz-dipol.webp',
+  source: 'pruefstrahler.webp',
 } as const;
 
 export type ImageKey = keyof typeof IMAGES;
@@ -83,6 +84,7 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   radiotel: ['Radioteleskop', 'radio telescope'],
   irthermo: ['Infrarot-Thermometer', 'infrared thermometer'],
   dipolekit: ['Versuchsdipol', 'demonstration dipole'],
+  source: ['Schulstrahler', 'school source'],
 };
 
 export const caption = (v: Pick<View, 'lang'>, k: ImageKey): string => CAPTIONS[k][v.lang === 'de' ? 0 : 1];
@@ -342,6 +344,14 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[36, 34], [56, 18], [124, 18], [104, 34]], p.grey, true);
     p.box(36, 34, 68, 74, 2, p.fill(4, 0.6));
     p.path([[104, 34], [124, 18], [124, 92], [104, 108]], p.grey, true);
+  },
+  source: (p) => {
+    // Stiftförmiger Schulstrahler in einer Bleiabschirmung, Öffnung rechts
+    p.box(14, 38, 98, 48, 5, p.grey);
+    p.box(4, 54, 40, 16, 4, p.grey);
+    p.box(44, 56, 80, 12, 3, p.grey);
+    p.disc(124, 62, 6, p.fill(3, 0.8));
+    p.path([[30, 86], [24, 108], [102, 108], [96, 86]], p.grey, true);
   },
   geiger: (p) => {
     p.box(16, 34, 70, 56, 6, p.fill(4, 0.3));

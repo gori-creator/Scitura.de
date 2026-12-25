@@ -66,7 +66,9 @@ function scene(v: View, r: Rect, s: EffectState): void {
     g.save();
     g.strokeStyle = withAlpha(col, alpha);
     g.lineWidth = 3;
-    for (const off of [-20, 0, 20]) {
+    // Abstand der drei Strahlen an die Höhe anpassen (Handy)
+    const gap = Math.max(8, Math.min(20, (r.h - 62) / 2 - 8));
+    for (const off of [-gap, 0, gap]) {
       g.beginPath();
       for (let x = x0; x <= x1; x += 2) {
         const y = cy + off + amp * Math.sin((x - x0) / 5);
@@ -187,8 +189,8 @@ function myth(v: View, s: EffectState) {
     ]);
   if (s.str === 'xray' || s.str === 'gamma')
     return mythMessage(v, ['„Bestrahlte Dinge werden radioaktiv.“', '“Irradiated things become radioactive.”'], [
-      'Bei Röntgen- und Gammastrahlung dieser Energien bleiben die Atomkerne unverändert; die Strahlung ist weg, sobald die Quelle aus ist. Die Dosis zählt trotzdem.',
-      'At these energies X-rays and gamma rays leave the atomic nuclei unchanged; the radiation is gone once the source is off. The dose still matters.',
+      'Bei Röntgen- und Gammastrahlung dieser Energien bleiben die Atomkerne unverändert; die Strahlung ist weg, sobald die Quelle aus oder entfernt ist. Die Dosis zählt trotzdem.',
+      'At these energies X-rays and gamma rays leave the atomic nuclei unchanged; the radiation is gone once the source is off or removed. The dose still matters.',
     ]);
   return mythMessage(v, ['„Jede Strahlung ist radioaktiv.“', '“All radiation is radioactive.”'], [
     'Radioaktiv sind nur Stoffe mit instabilen Atomkernen. Wärme und UV entstehen in Elektronenhüllen und warmen Körpern.',
@@ -205,7 +207,7 @@ export function drawEffectView(v: View, r: Rect, s: EffectState): void {
     head += chips(v, r.x + 8, r.y + 6, r.w - 16, rays, 30) + 4;
     head += chips(v, r.x + 8, r.y + 6 + head, r.w - 16, mats, 30) + 4;
   }
-  const L = layout(v, r, head, v.compact ? { a: 0.18, b: 0.26, t: 0.22 } : { body: 0.69, wide: 0.55 });
+  const L = layout(v, r, head, v.compact ? { a: 0.22, b: 0.25, t: 0.22 } : { body: 0.69, wide: 0.55 });
   scene(v, L.a, s);
   energies(v, L.b, s);
   table(v, L.t, s);
@@ -217,6 +219,6 @@ export function drawEffectView(v: View, r: Rect, s: EffectState): void {
     banner(v, L.foot.x, L.foot.y, L.foot.w, msg);
   }
   const ray = RAYS[s.str];
-  const list = [ray.photo, MATERIALS[s.hind].photo, ...(s.str === 'uv' ? (['cream', 'shades'] as const) : s.str === 'xray' || s.str === 'gamma' ? (['lead'] as const) : s.str === 'ir' ? (['irthermo'] as const) : (['phone'] as const))];
+  const list = [ray.photo, MATERIALS[s.hind].photo, ...(s.str === 'uv' ? (['cream', 'shades'] as const) : s.str === 'gamma' ? (['geiger', 'lead'] as const) : s.str === 'xray' ? (['lead'] as const) : s.str === 'ir' ? (['irthermo'] as const) : (['phone'] as const))];
   photos(v, { x: L.foot.x, y: L.foot.y + bh + 5, w: L.foot.w, h: L.foot.h - bh - 5 }, [...new Set(list)]);
 }

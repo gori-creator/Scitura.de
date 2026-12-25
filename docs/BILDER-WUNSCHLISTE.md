@@ -19,6 +19,7 @@ Wellen, Felder, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos z
 | 7 | `parabol-radioteleskop.webp` | 512 × 384 | transparent | em-spektrum | niedrig | offen |
 | 8 | `infrarot-thermometer.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
 | 9 | `hertz-dipol.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
+| 10 | `pruefstrahler.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
 
 ### Wo und warum
 
@@ -33,6 +34,7 @@ Wellen, Felder, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos z
 | 7 | Spektrum | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Parabolschirm |
 | 8 | Spektrum, Wirkung | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Pistolenthermometer |
 | 9 | Dipol, Üben | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: zwei Stäbe mit Lampe auf Stativ |
+| 10 | Spektrum (Gamma), Wirkung (Gamma) | wie oben | Stift in Bleihalter |
 
 ### Prompts
 
@@ -45,6 +47,7 @@ Wellen, Felder, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos z
 7. > A large white parabolic radio telescope dish on a steel support structure, only the telescope
 8. > A generic infrared thermometer pistol with a small blank display, side view
 9. > A school physics demonstration dipole antenna: two horizontal metal rods with a small lamp bulb between them on an insulating stand
+10. > A small school radioactive test source: a slim aluminium rod with a tiny round active tip, resting in a small grey lead holder, plain and unlabeled
 
 ## Runde 178 · Physik: Bilder für `farben` (Ausbau) · offen (25.12.2026)
 

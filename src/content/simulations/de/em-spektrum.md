@@ -22,7 +22,7 @@ Das Elektronenvolt (eV) ist die handliche Einheit dafür: $1\,\text{eV} \approx 
 
 Je kürzer die Wellenlänge, desto mehr Energie pro Photon. Ab etwa 10 eV reicht sie, um Elektronen aus Atomen zu lösen: Die Strahlung ist **ionisierend**. Diese Grenze ist kein scharfer Wert, sondern hängt vom Stoff ab (etwa 8 bis 12 eV, also im fernen UV-C).
 
-Schaden kann Strahlung aber auch **unterhalb** dieser Grenze: UV-B hat etwa 4 eV je Photon. Das reicht nicht zum Ionisieren, wohl aber, um Bindungen in Molekülen der Erbsubstanz zu verändern. Deshalb entstehen Sonnenbrand und Hautkrebs. Radiowellen und Mikrowellen haben millionenfach weniger Energie je Photon; sie wirken durch Erwärmung. „Strahlung“ heißt auch nicht „radioaktiv“: Radioaktiv sind Stoffe mit instabilen Atomkernen (mehr dazu: [Ionisierende Strahlung und Strahlenschutz](../../atom-kern-und-quantenphysik/ionisierende-strahlung-strahlenschutz/)). Dass Licht Energie in Portionen abgibt, zeigt der [Photoeffekt](../../atom-kern-und-quantenphysik/photoeffekt-gegenfeldmethode/).
+Schaden kann Strahlung aber auch **unterhalb** dieser Grenze: UV-B hat etwa 4 eV je Photon. Das reicht nicht zum Ionisieren, wohl aber, um Bindungen in Molekülen der Erbsubstanz zu verändern. Deshalb entstehen Sonnenbrand und Hautkrebs. Radiowellen und Mikrowellen haben mehr als hunderttausendfach weniger Energie je Photon; sie wirken durch Erwärmung. „Strahlung“ heißt auch nicht „radioaktiv“: Radioaktiv sind Stoffe mit instabilen Atomkernen (mehr dazu: [Ionisierende Strahlung und Strahlenschutz](../../atom-kern-und-quantenphysik/ionisierende-strahlung-strahlenschutz/)). Dass Licht Energie in Portionen abgibt, zeigt der [Photoeffekt](../../atom-kern-und-quantenphysik/photoeffekt-gegenfeldmethode/).
 
 ### Was geht durch?
 

@@ -210,12 +210,12 @@ const MAKERS: Record<TaskKind, (r: Rand) => Body> = {
     const d = TARGETS[id].d;
     const s = d / C;
     return num(
-      t(`Wie viele Sekunden braucht ein Funksignal bis zum Ziel ${name.de}? (c = 3 · 10⁸ m/s)`, `How many seconds does a radio signal take to reach ${name.en}? (c = 3 · 10⁸ m/s)`),
+      t(`Wie viele Sekunden braucht ein Funksignal, um ${name.de} zu erreichen? (c = 3 · 10⁸ m/s)`, `How many seconds does a radio signal take to reach ${name.en}? (c = 3 · 10⁸ m/s)`),
       s,
       's',
       both((l, n) => `t = s ${l === 'de' ? ':' : '/'} c ≈ ${n(s, s < 1 ? 3 : 1)} s`),
       [photo],
-      { type: 'distance', to: name, given: t(`s = ${id === 'sonne' ? '149,6 Mio.' : id === 'mond' ? '384 400' : id === 'gps' ? '20 200' : '35 786'} km`, `s = ${id === 'sonne' ? '149.6 million' : id === 'mond' ? '384 400' : id === 'gps' ? '20 200' : '35 786'} km`), ask: same('t = ?'), round: id === 'sonne' || id === 'mond' },
+      { type: 'distance', to: TARGETS[id].name, given: t(`s = ${id === 'sonne' ? '149,6 Mio.' : id === 'mond' ? '384 400' : id === 'gps' ? '20 200' : '35 786'} km`, `s = ${id === 'sonne' ? '149.6 million' : id === 'mond' ? '384 400' : id === 'gps' ? '20 200' : '35 786'} km`), ask: same('t = ?'), round: false },
       0.03,
     );
   },
@@ -285,7 +285,7 @@ const MAKERS: Record<TaskKind, (r: Rand) => Body> = {
       [
         t('Ein WLAN-Router ist nicht radioaktiv.', 'A Wi-Fi router is not radioactive.'),
         [t('Alles, was Strahlung aussendet, ist radioaktiv.', 'Everything that sends out radiation is radioactive.'), t('Nach dem Röntgen sendet der Körper weiter Strahlung aus.', 'After an X-ray the body keeps sending out radiation.')],
-        t('Radioaktiv sind Stoffe mit instabilen Atomkernen. Der Router sendet Mikrowellen aus, sonst nichts dergleichen.', 'Substances with unstable atomic nuclei are radioactive. The router sends out microwaves, nothing of that kind.'),
+        t('Radioaktiv sind Stoffe mit instabilen Atomkernen. Der Router sendet nur Mikrowellen aus.', 'Substances with unstable atomic nuclei are radioactive. The router only sends out microwaves.'),
         'router',
       ],
       [

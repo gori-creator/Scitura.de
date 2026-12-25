@@ -111,7 +111,7 @@ export const REGION_INFO: Record<RegionId, RegionInfo> = {
     src: ['Atomkerne (radioaktiver Zerfall), Weltall', 'atomic nuclei (radioactive decay), outer space'],
     use: ['Tumorbehandlung, Sterilisation, Materialprüfung', 'tumour treatment, sterilisation, materials testing'],
     lg: -12,
-    photos: ['geiger', 'lead'],
+    photos: ['source', 'geiger', 'lead'],
     myth: {
       wrong: ['„Gammastrahlung ist schneller als Radiowellen.“', '“Gamma rays are faster than radio waves.”'],
       right: [
@@ -141,7 +141,7 @@ export const SIZES: [number, string, string][] = [
   [1e-8, 'ein großes Molekül', 'a large molecule'],
   [1e-9, 'ein kleines Molekül', 'a small molecule'],
   [1e-10, 'ein Atom', 'an atom'],
-  [1e-12, 'ein Atom ist 100-mal größer', 'an atom is 100 times larger'],
+  [1e-12, 'ein Hundertstel eines Atoms', 'one hundredth of an atom'],
   [1e-14, 'ein Atomkern', 'an atomic nucleus'],
 ];
 

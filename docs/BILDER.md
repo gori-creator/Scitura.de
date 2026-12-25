@@ -2031,6 +2031,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 
 | em-spektrum | `src/assets/sims/em-spektrum/parabol-radioteleskop.webp` | 512 × 384, transparent | Spektrum; Runde 181: A large white parabolic radio telescope dish on a steel support structure, only the telescope | gezeichnet: Parabolschirm |
 | em-spektrum | `src/assets/sims/em-spektrum/infrarot-thermometer.webp` | 512 × 384, transparent | Spektrum, Wirkung; Runde 181: A generic infrared thermometer pistol with a small blank display, side view | gezeichnet: Pistolenthermometer |
 | em-spektrum | `src/assets/sims/em-spektrum/hertz-dipol.webp` | 512 × 384, transparent | Dipol, Üben; Runde 181: A school physics demonstration dipole antenna: two horizontal metal rods with a small lamp bulb between them on an insulating stand | gezeichnet: zwei Stäbe mit Lampe auf Stativ |
+| em-spektrum | `src/assets/sims/em-spektrum/pruefstrahler.webp` | 512 × 384, transparent | Spektrum, Wirkung; Runde 181: A small school radioactive test source: a slim aluminium rod with a tiny round active tip, resting in a small grey lead holder, plain and unlabeled | gezeichnet: Stift in Bleihalter |
 
 ## Runde 6 · Schall (eingebaut 02.12.2026)
 

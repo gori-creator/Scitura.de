@@ -70,7 +70,7 @@ export const RAYS: Record<RayId, Ray> = {
     lambda: evToLambda(662e3),
     name: ['Gamma', 'gamma'],
     source: ['Cäsium-137, 662 keV', 'caesium-137, 662 keV'],
-    photo: 'geiger',
+    photo: 'source',
     effect: ['ionisiert, dringt tief ein', 'ionises, penetrates deeply'],
   },
 };
