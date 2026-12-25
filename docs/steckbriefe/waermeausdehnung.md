@@ -44,3 +44,4 @@ Physik, Klassen 6–10. Ausbau Runde 177 (25.12.2026).
 - Formeln, alle Aufgabenarten, Biegerichtungen und deutsches Lernmaterial nachgerechnet; Ansichten am Computer und Handy angesehen.
 - Unter dem Eis hat das Wasser am Grund jetzt genau 4 °C, Formulierungen in den Aufgaben verbessert, Bimetallbild aus der Biege-Aufgabe entfernt.
 - Offen: neun Fotos (Runde 177), laufender Thermostat, Tastaturbedienung und Screenreader; Ausdehnungskoeffizienten nicht neu mit der Quelle verglichen.
+- Vergleichsbilder nach dem Zusammenführen erneuert.
