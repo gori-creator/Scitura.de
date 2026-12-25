@@ -14,7 +14,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `newtonsche-gesetze` | Newton’sche Gesetze | Physik | 7–12 | fertig (Informatik-Niveau) | `ausbau/newtonsche-gesetze` |
 | `druck` | Druck und Hydraulik | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/druck` |
 | `waermetransport` | Wärmetransport und Klima | Physik | 5–13 | fertig (PR #310) | `ausbau/waermetransport` |
-| `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (PR #311) | `ausbau/waermeausdehnung` |
+| `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (Informatik-Niveau) | `ausbau/waermeausdehnung` |
 | `ladungen-coulomb` | Ladung und Coulomb’sches Gesetz | Physik | 6–12 | fertig (PR #312) | `ausbau/ladungen-coulomb` |
 | `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/vorzeichenregeln` |
 | `farben` | Farben: Prisma und Farbmischung | Physik | 6–10 | fertig (PR #314) | `ausbau/farben` |

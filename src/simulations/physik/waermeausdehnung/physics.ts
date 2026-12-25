@@ -210,8 +210,8 @@ export const IRON_LEVELS = [110, 150, 200] as const;
 export function lakeProfile(air: number, z: number): number {
   if (air >= 4) return 4 + (air - 4) * Math.max(0, 1 - z / 0.35);
   if (air > 0) return 4 - (4 - air) * Math.max(0, 1 - z / 0.25);
-  // unter Eis: 0 °C an der Eisunterseite, 4 °C am Grund
-  return Math.min(4, 4 * z ** 0.5);
+  // unter Eis: 0 °C an der Eisunterseite, 4 °C im unteren Fünftel
+  return Math.min(4, 4 * (z / 0.8) ** 0.5);
 }
 
 /* ------------------------------------------------------------------ */

@@ -30,7 +30,7 @@ An iron contains a **bimetal**: two strips of metals that expand differently, bo
 
 ### Hot-air balloon
 
-Air also expands when it is heated: a cubic metre of air at 100 °C is about a quarter lighter than one at 15 °C. The difference from the cooler air outside carries the balloon – around 700 kg with a 2500 m³ envelope. On hot summer days the difference is smaller, which is why balloons prefer to take off early in the morning.
+Air also expands when it is heated: a cubic metre of air at 100 °C is about a quarter lighter than one at 15 °C. The difference from the cooler air outside carries the balloon – around 700 kg with a 2500 m³ envelope. On hot summer days the difference is smaller. This is one reason why balloons prefer to take off early in the morning; above all, the air is calmer then.
 
 ### Ice: water is an exception
 

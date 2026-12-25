@@ -111,8 +111,8 @@ function dLTask(r: Rand): Body {
   return num(
     both((l, n) =>
       l === 'de'
-        ? `Ein ${n(L)}${NB}m langer Stab aus ${NAMES[m].de} (α = ${alphaText(m, n)}) wird um ${n(dT)}${NB}K erwärmt. Um wie viele Millimeter wird er länger?`
-        : `A ${n(L)}${NB}m rod of ${NAMES[m].en} (α = ${alphaText(m, n)}) is heated by ${n(dT)}${NB}K. By how many millimetres does it get longer?`,
+        ? `Ein ${n(L)}${NB}m langer Stab aus ${NAMES[m].de} (α${NB}=${NB}${alphaText(m, n)}) wird um ${n(dT)}${NB}K erwärmt. Um wie viele Millimeter wird er länger?`
+        : `A ${n(L)}${NB}m rod of ${NAMES[m].en} (α${NB}=${NB}${alphaText(m, n)}) is heated by ${n(dT)}${NB}K. By how many millimetres does it get longer?`,
     ),
     d,
     'mm',
@@ -133,11 +133,11 @@ function lenTask(r: Rand): Body {
         ? `Zwei Stäbe aus ${NAMES[m].de} sind ${n(L)}${NB}m und ${n(factor * L)}${NB}m lang. Beide werden um gleich viele Kelvin erwärmt. Was stimmt?`
         : `Two ${NAMES[m].en} rods are ${n(L)}${NB}m and ${n(factor * L)}${NB}m long. Both are heated by the same number of kelvin. What is true?`,
     ),
-    t(`Der lange Stab wird ${word.de} so viel länger wie der kurze.`, `The long rod grows ${word.en} as much as the short one.`),
+    t(`Der lange Stab verlängert sich ${word.de} so stark wie der kurze.`, `The long rod grows ${word.en} as much as the short one.`),
     [
-      t('Beide werden gleich viel länger, weil sie aus demselben Stoff sind.', 'Both grow by the same amount because they are the same material.'),
-      t('Der kurze Stab wird mehr länger, weil er sich schneller erwärmt.', 'The short rod grows more because it heats up faster.'),
-      t('Der lange Stab wird weniger länger, weil die Wärme sich verteilt.', 'The long rod grows less because the heat spreads out.'),
+      t('Beide verlängern sich gleich stark, weil sie aus demselben Stoff sind.', 'Both grow by the same amount because they are the same material.'),
+      t('Der kurze Stab verlängert sich stärker, weil er schneller warm wird.', 'The short rod grows more because it heats up faster.'),
+      t('Der lange Stab verlängert sich weniger, weil sich die Wärme verteilt.', 'The long rod grows less because the heat spreads out.'),
     ],
     t(
       'ΔL = α · L₀ · ΔT: Die Verlängerung wächst wie die Ausgangslänge. Jeder Meter des Stabs wird um gleich viel länger, und der lange Stab hat mehr Meter.',
@@ -260,8 +260,8 @@ function bimetalTask(r: Rand): Body {
   return choice(
     both((l, n) =>
       l === 'de'
-        ? `Ein Bimetallstreifen ist links eingespannt: oben ${NAMES[top].de} (α = ${alphaText(top, n)}), unten ${NAMES[bottom].de} (α = ${alphaText(bottom, n)}). Er wird ${heat ? 'erwärmt' : 'abgekühlt'}. Was passiert?`
-        : `A bimetal strip is clamped on the left: ${NAMES[top].en} on top (α = ${alphaText(top, n)}), ${NAMES[bottom].en} underneath (α = ${alphaText(bottom, n)}). It is ${heat ? 'heated' : 'cooled'}. What happens?`,
+        ? `Ein Bimetallstreifen ist links eingespannt: oben ${NAMES[top].de} (α${NB}=${NB}${alphaText(top, n)}), unten ${NAMES[bottom].de} (α${NB}=${NB}${alphaText(bottom, n)}). Er wird ${heat ? 'erwärmt' : 'abgekühlt'}. Was passiert?`
+        : `A bimetal strip is clamped on the left: ${NAMES[top].en} on top (α${NB}=${NB}${alphaText(top, n)}), ${NAMES[bottom].en} underneath (α${NB}=${NB}${alphaText(bottom, n)}). It is ${heat ? 'heated' : 'cooled'}. What happens?`,
     ),
     topLonger ? down : up,
     [topLonger ? up : down, t('Er bleibt gerade und wird nur länger.', 'It stays straight and only gets longer.')],
@@ -274,7 +274,7 @@ function bimetalTask(r: Rand): Body {
           'Beim Abkühlen schrumpft die Schicht mit dem größeren α stärker. Sie liegt innen am Bogen, der Streifen biegt sich zu ihr hin.',
           'When cooled, the layer with the larger α shrinks more. It is on the inside of the curve, so the strip bends towards it.',
         ),
-    ['bimetal', 'dial'],
+    ['dial', 'kettle'],
     { type: 'strip', top: NAMES[top], bottom: NAMES[bottom], action: heat ? t('wird erwärmt', 'is heated') : t('wird abgekühlt', 'is cooled') },
     r,
   );
@@ -290,8 +290,8 @@ function l0Task(r: Rand): Body {
   return num(
     both((l, n) =>
       l === 'de'
-        ? `Ein Träger aus ${NAMES[m].de} (α = ${alphaText(m, n)}) wird bei ${n(dT)}${NB}K Erwärmung um ${n(d)}${NB}mm länger. Wie lang (in m) war er vorher?`
-        : `A ${NAMES[m].en} girder (α = ${alphaText(m, n)}) gets ${n(d)}${NB}mm longer when heated by ${n(dT)}${NB}K. How long (in m) was it before?`,
+        ? `Ein Träger aus ${NAMES[m].de} (α${NB}=${NB}${alphaText(m, n)}) wird bei ${n(dT)}${NB}K Erwärmung um ${n(d)}${NB}mm länger. Wie lang (in m) war er vorher?`
+        : `A ${NAMES[m].en} girder (α${NB}=${NB}${alphaText(m, n)}) gets ${n(d)}${NB}mm longer when heated by ${n(dT)}${NB}K. How long (in m) was it before?`,
     ),
     L,
     'm',
@@ -312,8 +312,8 @@ function gapTask(r: Rand): Body {
   return num(
     both((l, n) =>
       l === 'de'
-        ? `Eine Stahlbrücke ist bei 20${NB}°C ${n(L)}${NB}m lang (α = ${alphaText('steel', n)}). Wie breit (in mm) muss die Dehnungsfuge bei 20${NB}°C mindestens sein, damit sie sich bei ${n(tc)}${NB}°C gerade noch nicht schließt?`
-        : `A steel bridge is ${n(L)}${NB}m long at 20${NB}°C (α = ${alphaText('steel', n)}). How wide (in mm) must the expansion joint be at 20${NB}°C at least so that it does not quite close at ${n(tc)}${NB}°C?`,
+        ? `Eine Stahlbrücke ist bei 20${NB}°C ${n(L)}${NB}m lang (α${NB}=${NB}${alphaText('steel', n)}). Wie breit (in mm) muss die Dehnungsfuge bei 20${NB}°C mindestens sein, damit sie sich bei ${n(tc)}${NB}°C gerade noch nicht schließt?`
+        : `A steel bridge is ${n(L)}${NB}m long at 20${NB}°C (α${NB}=${NB}${alphaText('steel', n)}). How wide (in mm) must the expansion joint be at 20${NB}°C at least so that it does not quite close at ${n(tc)}${NB}°C?`,
     ),
     need,
     'mm',
@@ -353,8 +353,8 @@ function overflowTask(r: Rand): Body {
   return num(
     both((l, n) =>
       l === 'de'
-        ? `Ein Glasgefäß ist randvoll mit ${n(V)}${NB}L Ethanol. Beides wird um ${n(dT)}${NB}K erwärmt. Wie viele Milliliter laufen über? (Ethanol: γ = 1,1 · 10⁻³${NB}1/K; Glas: α = ${alphaText('glass', n)})`
-        : `A glass vessel is filled to the brim with ${n(V)}${NB}L of ethanol. Both are heated by ${n(dT)}${NB}K. How many millilitres overflow? (ethanol: γ = 1.1 · 10⁻³${NB}1/K; glass: α = ${alphaText('glass', n)})`,
+        ? `Ein Glasgefäß ist randvoll mit ${n(V)}${NB}L Ethanol. Beides wird um ${n(dT)}${NB}K erwärmt. Wie viele Milliliter laufen über? (Ethanol: γ = 1,1 · 10⁻³${NB}1/K; Glas: α${NB}=${NB}${alphaText('glass', n)})`
+        : `A glass vessel is filled to the brim with ${n(V)}${NB}L of ethanol. Both are heated by ${n(dT)}${NB}K. How many millilitres overflow? (ethanol: γ = 1.1 · 10⁻³${NB}1/K; glass: α${NB}=${NB}${alphaText('glass', n)})`,
     ),
     x,
     'mL',

@@ -34,7 +34,7 @@ Physik, Klassen 6–10. Ausbau Runde 177 (25.12.2026).
 - α: wie bisher (IQB-Formelsammlung; Invar Schulbuchwert), als Richtwerte gekennzeichnet.
 - Wasserdichte: Formel nach Tanaka et al. 2001; im Test gegen 999,84 / 999,97 / 999,70 kg/m³ (0 / 4 / 10 °C). Eine offene Tabelle (NIST) war aus dieser Sitzung nicht erreichbar.
 - γ Ethanol 1,1 · 10⁻³, Quecksilber 0,18 · 10⁻³ 1/K (wie bisher); Überlaufaufgabe mit Fensterglas α = 8,7 · 10⁻⁶ 1/K.
-- Bügelsymbole 110 / 150 / 200 °C (ISO 3758, aus dem Gedächtnis; bitte gegenprüfen).
+- Bügelsymbole 110 / 150 / 200 °C (ISO 3758).
 
 ## Offen
 

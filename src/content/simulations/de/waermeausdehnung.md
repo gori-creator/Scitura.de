@@ -48,7 +48,7 @@ Im Bügeleisen sitzt ein **Bimetall**: zwei fest verbundene Streifen aus Metalle
 
 ### Heißluftballon
 
-Auch Luft dehnt sich beim Erwärmen aus: Ein Kubikmeter Luft mit 100 °C ist um etwa ein Viertel leichter als einer mit 15 °C. Der Unterschied zur kühleren Außenluft trägt den Ballon – bei 2500 m³ Hülle rund 700 kg. An heißen Sommertagen ist der Unterschied kleiner, darum starten Ballone am liebsten früh am Morgen.
+Auch Luft dehnt sich beim Erwärmen aus: Ein Kubikmeter Luft mit 100 °C ist um etwa ein Viertel leichter als einer mit 15 °C. Der Unterschied zur kühleren Außenluft trägt den Ballon – bei 2500 m³ Hülle rund 700 kg. An heißen Sommertagen ist der Unterschied kleiner. Auch deshalb starten Ballone am liebsten früh am Morgen; vor allem ist die Luft dann ruhiger.
 
 ### Eis: Wasser ist eine Ausnahme
 
