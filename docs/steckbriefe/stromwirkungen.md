@@ -43,3 +43,8 @@ Physik, Elektrizitätslehre, Klasse 5–9. Ausbau, Stand 25.12.2026.
 ## Offen
 
 - Zehn neue Fotos: `docs/BILDER-WUNSCHLISTE.md`, Runde 179. Bis dahin Ersatzzeichnungen.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten, Polungen, Schutzmaßnahmen und deutsches Lernmaterial nachgerechnet; Ansichten am Computer und Handy angesehen.
+- Hinweis bei kleinen Spannungen direkt in der Ansicht (Modell überschätzt den Körperstrom), Wechselspannungszeichen statt Batterie bei 230 V, Gerätefoto bei Kurzschluss abgeblendet, vereinfachtes Auslösen der Sicherung im Lernmaterial genannt.
+- Offen: Körper- und Vogelwiderstand, Loslassschwelle und Schleifenwiderstand sind Richtwerte ohne nachgeschlagene Quelle; Tastaturbedienung und Screenreader.
