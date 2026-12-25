@@ -1,12 +1,16 @@
 ## What is it about?
 
-Isaac Newton summed up mechanics in three laws. The simulation shows an experiment for each. It also covers the resultant force with static and sliding friction, scales in a lift as an everyday example, a measurement series for the second law and practice tasks.
+Isaac Newton summed up mechanics in three laws. The simulation shows several experiments for each: inertia when braking, pulling away and gliding; the second law with a hanging weight, a car and a rocket; action and reaction with carts, skateboards and force pairs. It also covers pushing a box against friction, scales in a lift, a measurement series and practice tasks.
 
 ### 1. Law of inertia
 
 > A body stays at rest or moves in a straight line at constant speed as long as no force acts on it.
 
 Every body is **inert**: it "wants" to keep its state of motion. When a truck brakes hard, a loose box on the platform keeps going – only friction slows it, and that is often not enough. That is why there are **seat belts** and load securing: the strap provides the force needed to brake the box (or the person).
+
+**Pulling away** is the mirror image: if the truck accelerates harder than friction can take the box along ($a > \mu \cdot g$), the box lags behind. Seen from the road it does not fly backwards; the truck drives away under it.
+
+**Gliding:** “Without a force everything stops” is wrong. A puck only slows because of friction, with $a = \mu \cdot g$ and a gliding distance of $s = \frac{v^2}{2 \mu g}$. The smoother the surface, the further it gets; on a frictionless air cushion it keeps going. The friction coefficients used (carpet 0.4, wood 0.2, ice 0.02) are typical values only.
 
 ### 2. Second law
 
@@ -16,11 +20,27 @@ $$
 
 A weight pulls a cart over a pulley. The pulling force $F = m_h \cdot g$ has to accelerate **both** masses: $a = \frac{m_h \cdot g}{m_c + m_h}$. With **friction**, subtract $\mu \cdot m_c \cdot g$. Ignoring friction and treating the cart as a **point mass** is an **idealisation** you can test here.
 
+**Car:** drive and brakes act through the tyres; the road can act on them with at most $F = \mu \cdot m \cdot g$ (here $\mu = 0.8$, dry asphalt, a typical value). For the same braking force the stopping distance grows with the square of the speed: $s = \frac{v^2}{2a}$.
+
+**Rocket:** thrust $F$ acts upwards, weight $m \cdot g$ downwards. The resultant counts: $a = \frac{F - m \cdot g}{m}$. If $F \le m \cdot g$ it does not lift off. The simulation assumes a constant mass and no air resistance.
+
 ### 3. Action and reaction
 
 > If body A exerts a force on B, then B exerts an equal and opposite force on A.
 
 The compressed spring pushes both carts apart with **equal** force. The lighter cart is accelerated more. Afterwards $m_1 \cdot v_1 = -m_2 \cdot v_2$.
+
+**Skateboards:** two people push off from each other. Even if only one pushes, the same force acts on both. So “the heavier one pushes harder” is wrong; only the accelerations $a = \frac{F}{m}$ and hence the final speeds differ.
+
+**Balance or interaction?** In both cases two forces are equal and opposite, but:
+
+| | Balanced forces | Action–reaction pair |
+|---|---|---|
+| Bodies | **one** body | **two** bodies |
+| Apple on a table | weight and table force on the apple | Earth pulls apple, apple pulls Earth |
+| do they cancel? | yes, the sum is zero | no, they act on different bodies |
+
+So “action and reaction cancel” is wrong. In a tractor–trailer team the drawbar forces are equal; it starts because the ground pushes the tractor forwards harder than rolling resistance holds the trailer back.
 
 ### Forces and motion: the resultant force
 
@@ -65,7 +85,16 @@ Together this gives $a = \frac{F}{m}$. Small deviations come from errors in timi
 - [Lift going up](?mode=aufzug&pm=60&ldir=up&la=1.5) and [going down](?mode=aufzug&pm=60&ldir=down&la=1.5): when do the scales show more, when less?
 - [Cable snaps](?mode=aufzug&pm=60&fall=1): what do the scales show in free fall?
 - [Series a ∝ F](?mode=mess&mr=F&mf=0.5&mw=0.5) and [series a ∝ 1/m](?mode=mess&mr=m&mf=0.5&mw=0.5): measure at four different values.
-- [Practice](?mode=ueben&qn=1): nine tasks on all three laws.
+- [Pulling away](?mode=traeg&tv=anfahr&mub=0.2&ab=4): does the box slide forwards or backwards? Predict first.
+- [Gliding on ice](?mode=traeg&tv=gleit&un=eis&u0=3) and [without friction](?mode=traeg&tv=gleit&un=luft&u0=2): how far does the puck get?
+- [Car braking](?mode=grund&gv=auto&ak=brems&av=50&am=1200&af=6): double the speed. What happens to the stopping distance?
+- [Model rocket](?mode=grund&gv=rakete&rk=200&rs=6): when does it fail to lift off?
+- [Skateboards](?mode=wechsel&wv=board&bm1=90&bm2=30&wm=1): compare the prediction with the forces.
+- [Apple on the table](?mode=wechsel&wv=paare&pv=apfel&ks=gg): switch between balance and action–reaction.
+- [Tractor and trailer](?mode=wechsel&wv=paare&pv=gespann&ks=ww&hf=6&hr=2): why does the team start moving?
+- [Practice](?mode=ueben&qn=1): twelve kinds of task on two levels.
+
+More: [inclined plane with friction](../../../physics/mechanics/inclined-plane/), [collisions and momentum](../../../physics/mechanics/elastic-and-inelastic-collisions/), [motion graphs](../../../physics/mechanics/motion-graphs/), [adding and resolving forces](../../../physics/mechanics/adding-and-resolving-forces/).
 
 ## Exercises
 
@@ -130,6 +159,30 @@ $F_N = 60 \cdot (9.81 + 1.5)\,\text{N} \approx 679\,\text{N}$, reading about $69
 <details><summary>Show solution</summary>
 
 The slope of the line through the origin is $2\,\frac{1}{\text{kg}} = \frac{1}{m}$, so $m = 0.5\,\text{kg}$.
+
+</details>
+
+**9. Stopping distance.** A car ($1200\,\text{kg}$) travels at $50\,\frac{\text{km}}{\text{h}}$ and brakes with $6\,\text{kN}$. How long is the stopping distance? [Load exercise](?mode=grund&gv=auto&ak=brems&av=50&am=1200&af=6&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$v = 13.9\,\frac{\text{m}}{\text{s}}$, $a = \frac{6000}{1200}\,\frac{\text{m}}{\text{s}^2} = 5\,\frac{\text{m}}{\text{s}^2}$, $s = \frac{v^2}{2a} \approx 19.3\,\text{m}$.
+
+</details>
+
+**10. Rocket.** A model rocket ($200\,\text{g}$) has $6\,\text{N}$ of thrust. What is its acceleration? [Load exercise](?mode=grund&gv=rakete&rk=200&rs=6&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$F_G = 0.2 \cdot 9.81\,\text{N} \approx 1.96\,\text{N}$, $F_\text{res} \approx 4.04\,\text{N}$, $a = \frac{F_\text{res}}{m} \approx 20.2\,\frac{\text{m}}{\text{s}^2}$.
+
+</details>
+
+**11. Forces on an apple.** Which force is the reaction to the weight of an apple on a table? [Load exercise](?mode=wechsel&wv=paare&pv=apfel&ks=gg&_hide=1)
+
+<details><summary>Show solution</summary>
+
+The force with which the apple pulls on the Earth. The force of the table is not: it acts on the same body as the weight and balances it.
 
 </details>
 

@@ -52,6 +52,103 @@ Gefäße, Säulen, Pfeile, Diagramme und Zahlen zeichnet die Simulation selbst; 
 10. > A single car tyre on a plain alloy wheel, slightly angled front view
 11. > A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text
 
+## Runde 171 · Physik: Bilder für `teilchen-felder` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r171-<lauf>`.
+
+Bahnen, Felder, Kräfte, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen die Geräte dazu. 14 weitere Fotos sind aus anderen Simulationen übernommen, `pet-scanner.webp` ist schon für `standardmodell` bestellt. Das bisherige Titelbild passt fachlich und bleibt. Einträge mit Ersatzgrafik in `docs/BILDER.md`, Steckbrief `docs/steckbriefe/teilchen-felder.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. **An jeden Prompt außer Nr. 8 anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Nr. 8 ist deckend (Landschaft, Format 4 : 3). Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `ablenkroehre.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 2 | `roehrenfernseher.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 3 | `millikan-apparat.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 4 | `oelzerstaeuber.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 5 | `zyklotron.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 6 | `drehzahlsensor.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+| 7 | `massenspektrometer.webp` | 512 × 384 | transparent | teilchen-felder | hoch | offen |
+| 8 | `polarlicht.webp` | 512 × 384 | deckend | teilchen-felder | hoch | offen |
+| 9 | `ekg-monitor.webp` | 512 × 384 | transparent | teilchen-felder | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Ablenkung im Querfeld; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Ablenkröhre mit Plattenpaar |
+| 2 | Längsfeld; Querfeld; Oszilloskop; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Röhrenfernseher |
+| 3 | Millikan; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Gerät mit kleiner Kammer und Mikroskop |
+| 4 | Millikan; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zerstäuber mit Ball |
+| 5 | Zyklotron; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zyklotron (Magnet mit Kammer) |
+| 6 | Hall-Effekt; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Zahnkranz mit Sensor |
+| 7 | Massenspektrometer; Üben | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Laborgerät mit Bildschirm |
+| 8 | Schraubenbahn und Polarlicht (deckend) | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Vorhänge aus Linien über Bergen |
+| 9 | Oszilloskop | ca. 230 × 90 / ca. 170 × 60 | gezeichnet: Monitor mit Kurve |
+
+### Prompts
+
+1. > A school physics electron deflection tube: a large evacuated glass bulb with two parallel metal plates inside, an electron gun in a glass neck on the left, mounted on a small black stand
+2. > A generic old cathode-ray tube television set from the 1980s with a curved dark glass screen and two round control knobs, seen at a slight angle, screen switched off
+3. > A school Millikan oil drop apparatus: a small round plate capacitor chamber with a transparent wall on a metal base, a short measuring microscope pointing into the chamber from the side
+4. > A laboratory oil atomiser: a small glass bottle with a little yellow oil, a thin metal nozzle and a red rubber squeeze bulb
+5. > A compact medical cyclotron in a hospital laboratory without any people: a massive round electromagnet yoke in neutral paint with a flat vacuum chamber, cables and pipes, the whole machine isolated
+6. > A car wheel speed sensor next to a toothed steel encoder ring mounted on a wheel hub, the small black sensor head pointing at the teeth, with a short cable
+7. > A generic benchtop mass spectrometer in a laboratory: a light grey instrument housing with a small sample inlet, a metal flight tube section and no visible screen text
+8. > A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people
+9. > A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text
+
+## Runde 170 · Physik: Bilder für `newtonsche-gesetze` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r170-<lauf>`.
+
+12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/newtonsche-gesetze.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384 (Titelbild 1280 × 720, deckend). Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt außer dem Titelbild anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rollbrett.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 2 | `modellrakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 3 | `einkaufswagen.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 4 | `sicherheitsgurt.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 5 | `gedeck.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 6 | `eishockeypuck.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 7 | `ruderboot.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 8 | `traktor-anhaenger.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 9 | `haltegriff.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 10 | `startende-rakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 11 | `newtonsche-gesetze.webp` (Titelbild, ersetzt das vorhandene) | 1280 × 720 | deckend | vorschau | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Rollbretter in Ansicht 3 und Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Brett mit zwei Rollen |
+| 2 | Rakete (Ansicht 2), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flossen |
+| 3 | Fotokachel (Zuggewicht, Kiste schieben), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Korb auf Rollen |
+| 4 | Fotokachel beim Bremsen, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Gurt mit Schloss |
+| 5 | Trägheit (Tischtuch), Kräftepaare, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Tisch mit Tuch, Teller und Glas |
+| 6 | Gleiten (Ansicht 1) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete flache Scheibe |
+| 7 | Wechselwirkung, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Boot mit Rudern |
+| 8 | Kräftepaare „Traktor“, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Traktor mit Anhänger |
+| 9 | Trägheit (Anfahren), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Halteschlaufe an der Stange |
+| 10 | Rakete, Raketenstart (Fotokachel) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flamme |
+
+### Prompts
+
+1. > A single flat wooden skateboard seen exactly from the side, four small wheels, no riders, no stickers
+2. > A small model rocket standing upright, red nose cone, white body tube, three fins, no flame, front view
+3. > An empty metal shopping trolley seen from the side, no branding, no coin lock sticker
+4. > A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else
+5. > A small table with a white tablecloth, one plate, one drinking glass and cutlery, seen from the front at table height
+6. > A black ice hockey puck seen slightly from above, plain surface, no logo
+7. > An empty small wooden rowing boat with two oars resting, seen from the side
+8. > A generic green farm tractor pulling a small flatbed trailer, seen exactly from the side facing right, no driver, no brand lettering
+9. > A hanging hand strap on a horizontal grab rail as found in a bus, only strap and rail
+10. > A generic white launch rocket lifting off with a bright exhaust flame and a little smoke, full rocket visible, no flags, no lettering
+11. > A wooden crate on the flatbed of a small truck braking on a country road, bright daylight, the crate clearly loose, wide shot, photorealistic, no people, no text, no logos
+
 ## Runde 167 · Mathematik: Bilder für `vorzeichenregeln` · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
@@ -10446,6 +10543,24 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 11 | Grundriss (im Plan), Üben | ca. 190 × 220 / ca. 150 × 120 | Sofa von oben |
 | 12 | Grundriss (im Plan) | ca. 190 × 220 / ca. 150 × 120 | Tischplatte |
 | 13 | Schnitt, Üben | ca. 190 × 220 / ca. 150 × 120 | Stufen mit Handlauf |
+
+## Runde 172 · Mathematik: Bilder für `ungleichungen` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r172-<lauf>`.
+
+Geraden, Zahlenstrahlen und Zahlen zeichnet die Simulation selbst. Die vorhandenen Fotos (Handy, Sportschuh, Fahrrad, Sparschwein, Taxi, Aufzug, Kiste, Münzen, Waage) sind wiederverwendet. Steckbrief: `docs/steckbriefe/ungleichungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `hantel.webp` | 512 × 384 | transparent | ungleichungen | mittel | offen |
+| 2 | `messlatte.webp` | 512 × 384 | transparent | ungleichungen | hoch | offen |
+| 3 | `kinokarten.webp` | 512 × 384 | transparent | ungleichungen | hoch | offen |
+
+1. a single hex dumbbell with a chrome handle and black rubber ends, three-quarter view
+2. a wooden height measuring post as used at an amusement park ride entrance, a tall board with plain tick marks and a horizontal red wooden bar at the top, no figures, no text, front view
+3. two blank paper cinema tickets with perforated tear-off edges, slightly fanned, no printing at all
 
 ## Runde 201 – Schönere Ansichten, Chemie: Alkane (1 Bild)
 
