@@ -98,11 +98,13 @@ export function drawDive(v: View, rect: Rect, s: DiveState): void {
   ]);
   const msg = banner(v, l.foot.x, l.foot.y, l.foot.w, {
     tone: 'info',
-    text: say(
-      v,
-      'Alle 10\u00a0m Wasser kommt etwa 1\u00a0bar Schweredruck dazu. Der Druck wirkt von allen Seiten, nicht nur von oben.',
-      'Every 10\u00a0m of water adds about 1\u00a0bar of water pressure. It acts from all sides, not only from above.',
-    ),
+    text: v.hidden
+      ? say(v, 'Rechne zuerst selbst: Wovon hängt der Druck in dieser Tiefe ab?', 'Calculate first: what does the pressure at this depth depend on?')
+      : say(
+          v,
+          'Alle 10\u00a0m Wasser kommt etwa 1\u00a0bar Schweredruck dazu. Der Druck wirkt von allen Seiten, nicht nur von oben.',
+          'Every 10\u00a0m of water adds about 1\u00a0bar of water pressure. It acts from all sides, not only from above.',
+        ),
   });
   photos(v, { x: l.foot.x, y: l.foot.y + msg + 5, w: l.foot.w, h: l.foot.h - msg - 5 }, ['sub', 'depthGauge', 'dam']);
 }

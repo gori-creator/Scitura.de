@@ -276,7 +276,7 @@ function hydwork(r: Rand): Body {
   const s1 = pick([20, 30, 40], r);
   if (pick([0, 1, 1], r) === 0) {
     return choice(
-      t('Eine hydraulische Presse macht aus 100 N am kleinen Kolben 2000 N am großen. Was gilt für die Arbeit (ohne Reibung)?', 'A hydraulic press turns 100 N on the small piston into 2000 N on the large one. What holds for the work (without friction)?'),
+      t('Eine hydraulische Presse macht aus 100\u00a0N am kleinen Kolben 2000\u00a0N am großen. Was gilt für die Arbeit (ohne Reibung)?', 'A hydraulic press turns 100\u00a0N on the small piston into 2000\u00a0N on the large one. What holds for the work (without friction)?'),
       t('Die Arbeit ist auf beiden Seiten gleich; der große Kolben bewegt sich viel weniger weit.', 'The work is the same on both sides; the large piston moves far less.'),
       [t('Am großen Kolben wird 20-mal so viel Arbeit verrichtet.', 'Twenty times as much work is done at the large piston.'), t('Am großen Kolben wird weniger Arbeit verrichtet, deshalb spart man Energie.', 'Less work is done at the large piston, so energy is saved.')],
       t('F₁ · s₁ = F₂ · s₂: 20-fache Kraft, ein Zwanzigstel des Weges.', 'F₁ · s₁ = F₂ · s₂: twenty times the force, one twentieth of the distance.'),

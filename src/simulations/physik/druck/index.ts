@@ -66,7 +66,7 @@ export default defineSimulation({
             'Pressure is the same throughout the liquid – the large piston feels a much larger force. Pump and watch how far the pistons move.',
           )
         : v.mode === 'wasser'
-          ? L('Alle 10 m Wassertiefe kommt etwa 1 bar dazu.', 'Every 10 m of water adds about 1 bar.')
+          ? L('Alle 10\u00a0m Wassertiefe kommt etwa 1\u00a0bar dazu.', 'Every 10\u00a0m of water adds about 1\u00a0bar.')
           : v.mode === 'gefaesse'
             ? L(
                 'Der Druck am Boden hängt nur von der Höhe des Wassers ab – nicht davon, wie viel Wasser im Gefäß ist.',
@@ -112,24 +112,24 @@ export default defineSimulation({
     { id: 'snow', label: L('Schneeschuh', 'Snowshoe'), values: { mode: 'auflage', flaeche: 'schneeschuh' } },
     { id: 'car', label: L('Auto heben', 'Lift a car'), values: { mode: 'hydraulik', F1: 100, d1: 2, d2: 20 } },
     { id: 'same', label: L('Gleiche Kolben: keine Verstärkung', 'Equal pistons: no gain'), values: { mode: 'hydraulik', F1: 100, d1: 10, d2: 10 } },
-    { id: 'dive', label: L('Tauchen 10 m', 'Diving 10 m'), values: { mode: 'wasser', h: 10 } },
-    { id: 'dive30', label: L('Tauchen 30 m im Meer', 'Diving 30 m in the sea'), values: { mode: 'wasser', h: 30, salz: true } },
+    { id: 'dive', label: L('Tauchen 10\u00a0m', 'Diving 10\u00a0m'), values: { mode: 'wasser', h: 10 } },
+    { id: 'dive30', label: L('Tauchen 30\u00a0m im Meer', 'Diving 30\u00a0m in the sea'), values: { mode: 'wasser', h: 30, salz: true } },
     { id: 'paradox', label: L('Hydrostatisches Paradoxon', 'Hydrostatic paradox'), values: { mode: 'gefaesse', gv: 'form', fh: 30 } },
-    { id: 'tower', label: L('Wasserturm 40 m', 'Water tower 40 m'), values: { mode: 'gefaesse', gv: 'turm', th: 40 } },
+    { id: 'tower', label: L('Wasserturm 40\u00a0m', 'Water tower 40\u00a0m'), values: { mode: 'gefaesse', gv: 'turm', th: 40 } },
     { id: 'towerlow', label: L('Turm zu niedrig: oben kein Wasser', 'Tower too low: no water at the top'), values: { mode: 'gefaesse', gv: 'turm', th: 20 } },
     { id: 'zug', label: L('Zugspitze', 'Zugspitze'), values: { mode: 'luft', hoehe: 2962 } },
     { id: 'everest', label: L('Mount Everest', 'Mount Everest'), values: { mode: 'luft', hoehe: 8849 } },
     { id: 'baro', label: L('Barometer: Quecksilber und Wasser', 'Barometer: mercury and water'), values: { mode: 'messen', mv: 'baro', pa: 1013 } },
-    { id: 'storm', label: L('Sturmtief 960 hPa', 'Storm low 960 hPa'), values: { mode: 'messen', mv: 'baro', pa: 960 } },
+    { id: 'storm', label: L('Sturmtief 960\u00a0hPa', 'Storm low 960\u00a0hPa'), values: { mode: 'messen', mv: 'baro', pa: 960 } },
     { id: 'magde', label: L('Magdeburger Halbkugeln (1656)', 'Magdeburg hemispheres (1656)'), values: { mode: 'messen', mv: 'magde', r: 25, pin: 50 } },
     { id: 'day', label: L('Seewind am Tag', 'Sea breeze by day'), values: { mode: 'wind', tag: true } },
     { id: 'night', label: L('Landwind in der Nacht', 'Land breeze at night'), values: { mode: 'wind', tag: false } },
-    { id: 'halm', label: L('Strohhalm 25 cm', 'Straw 25 cm'), values: { mode: 'halm', hdp: 40, hl: 25, hfl: 'wasser' } },
-    { id: 'halm2', label: L('Strohhalm 2 m – zu lang?', 'Straw 2 m – too long?'), values: { mode: 'halm', hdp: 100, hl: 200, hfl: 'wasser' } },
+    { id: 'halm', label: L('Strohhalm 25\u00a0cm', 'Straw 25\u00a0cm'), values: { mode: 'halm', hdp: 40, hl: 25, hfl: 'wasser' } },
+    { id: 'halm2', label: L('Strohhalm 2\u00a0m – zu lang?', 'Straw 2\u00a0m – too long?'), values: { mode: 'halm', hdp: 100, hl: 200, hfl: 'wasser' } },
     { id: 'fuss', label: L('Blutdruck an den Füßen', 'Blood pressure at the feet'), values: { mode: 'blut', bsys: 120, bmh: -120, bliegt: false } },
     { id: 'arm', label: L('Arm hochgestreckt', 'Arm raised'), values: { mode: 'blut', bsys: 120, bmh: 50, bliegt: false } },
     { id: 'ski', label: L('Ski', 'Skis'), values: { mode: 'auflage', flaeche: 'ski' } },
-    { id: 'seawater', label: L('Tauchen 20 m im Meer', 'Diving 20 m in the sea'), values: { mode: 'wasser', h: 20, salz: true } },
+    { id: 'seawater', label: L('Tauchen 20\u00a0m im Meer', 'Diving 20\u00a0m in the sea'), values: { mode: 'wasser', h: 20, salz: true } },
     { id: 'blanc', label: L('Mont Blanc', 'Mont Blanc'), values: { mode: 'luft', hoehe: 4806 } },
     { id: 'mercury', label: L('Strohhalm mit Quecksilber (gedacht)', 'Straw with mercury (imagined)'), values: { mode: 'halm', hdp: 100, hl: 25, hfl: 'quecksilber' } },
     { id: 'lying', label: L('Blutdruck im Liegen', 'Blood pressure lying down'), values: { mode: 'blut', bsys: 120, bliegt: true } },
@@ -187,7 +187,7 @@ export default defineSimulation({
         }
         case 'wasser': {
           const w = waterPressureBar(p.h, p.salz ? RHO_SEA : RHO_FRESH);
-          ctx.readout('p', say(`p = p_Luft + ρ · g · h ≈ ${fmt.fixed(w.air, 3)} bar + ${fmt.fixed(w.water, 2)} bar = ${fmt.fixed(w.total, 3)} bar (Gesamtdruck)`, `p = p_air + ρ · g · h ≈ ${fmt.fixed(w.air, 3)} bar + ${fmt.fixed(w.water, 2)} bar = ${fmt.fixed(w.total, 3)} bar (total pressure)`));
+          ctx.readout('p', say(`p = p_Luft + ρ · g · h ≈ ${fmt.fixed(w.air, 3)}\u00a0bar + ${fmt.fixed(w.water, 2)}\u00a0bar = ${fmt.fixed(w.total, 3)}\u00a0bar (Gesamtdruck)`, `p = p_air + ρ · g · h ≈ ${fmt.fixed(w.air, 3)}\u00a0bar + ${fmt.fixed(w.water, 2)}\u00a0bar = ${fmt.fixed(w.total, 3)}\u00a0bar (total pressure)`));
           break;
         }
         case 'gefaesse':
@@ -228,7 +228,7 @@ export default defineSimulation({
           const max = strawHeight(p.hdp, LIQUIDS[p.hfl as Liquid]) * 100;
           ctx.readout('p', say(`außen ${n(P0)}\u00a0hPa, im Mund ${n(P0 - p.hdp)}\u00a0hPa`, `outside ${n(P0)}\u00a0hPa, in the mouth ${n(P0 - p.hdp)}\u00a0hPa`));
           ctx.readout('F2', max >= p.hl ? say('Die Flüssigkeit erreicht den Mund, du trinkst.', 'The liquid reaches your mouth, you are drinking.') : say(`Zu lang: Die Flüssigkeit bleibt nach ${n(max, max < 10 ? 1 : 0)}\u00a0cm stehen.`, `Too long: the liquid stops after ${n(max, max < 10 ? 1 : 0)}\u00a0cm.`));
-          ctx.readout('info', say('Mit dem Mund schafft man etwa 100 hPa Unterdruck, genug für rund einen Meter Wasser. Auch die beste Saugpumpe hebt Wasser höchstens etwa 10 m, weil der Luftdruck nicht mehr hergibt.', 'With your mouth you can manage about 100 hPa of underpressure, enough for roughly one metre of water. Even the best suction pump lifts water by at most about 10 m because air pressure cannot give more.'));
+          ctx.readout('info', say('Mit dem Mund schafft man etwa 100\u00a0hPa Unterdruck, genug für rund einen Meter Wasser. Auch die beste Saugpumpe hebt Wasser höchstens etwa 10\u00a0m, weil der Luftdruck nicht mehr hergibt.', 'With your mouth you can manage about 100\u00a0hPa of underpressure, enough for roughly one metre of water. Even the best suction pump lifts water by at most about 10\u00a0m because air pressure cannot give more.'));
           break;
         }
         case 'blut':

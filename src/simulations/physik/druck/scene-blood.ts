@@ -64,9 +64,9 @@ function scene(v: View, r: Rect, s: BloodState): void {
 }
 
 const rowsOf = (v: View, s: BloodState): [string, number][] => [
-  [say(v, 'Kopf (45 cm über dem Herzen)', 'head (45 cm above the heart)'), s.lying ? 0 : BODY_POINTS.head],
+  [say(v, 'Kopf (45\u00a0cm über dem Herzen)', 'head (45\u00a0cm above the heart)'), s.lying ? 0 : BODY_POINTS.head],
   [say(v, 'Herz', 'heart'), 0],
-  [say(v, 'Füße (128 cm darunter)', 'feet (128 cm below)'), s.lying ? 0 : BODY_POINTS.feet],
+  [say(v, 'Füße (128\u00a0cm darunter)', 'feet (128\u00a0cm below)'), s.lying ? 0 : BODY_POINTS.feet],
   [say(v, 'Messstelle', 'measuring point'), s.lying ? 0 : s.bmh / 100],
 ];
 

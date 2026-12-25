@@ -40,7 +40,7 @@ export const PARAMS = [
     { key: 'd1', type: 'number', label: L('Durchmesser kleiner Kolben', 'Diameter small piston'), min: 1, max: 10, step: 0.5, default: 2, unit: 'cm', visibleIf: (v) => v.mode === 'hydraulik' },
     { key: 'd2', type: 'number', label: L('Durchmesser großer Kolben', 'Diameter large piston'), min: 5, max: 40, step: 1, default: 20, unit: 'cm', visibleIf: (v) => v.mode === 'hydraulik' },
     { key: 'h', type: 'number', label: L('Tauchtiefe', 'Diving depth'), min: 0, max: 40, step: 0.5, default: 10, unit: 'm', visibleIf: (v) => v.mode === 'wasser' },
-    { key: 'salz', type: 'boolean', label: L('Meerwasser (ρ = 1025 kg/m³)', 'Sea water (ρ = 1025 kg/m³)'), default: false, visibleIf: (v) => v.mode === 'wasser' },
+    { key: 'salz', type: 'boolean', label: L('Meerwasser (ρ = 1025\u00a0kg/m³)', 'Sea water (ρ = 1025\u00a0kg/m³)'), default: false, visibleIf: (v) => v.mode === 'wasser' },
     {
       key: 'gv',
       type: 'choice',
