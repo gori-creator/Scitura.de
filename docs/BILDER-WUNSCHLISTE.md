@@ -10404,3 +10404,52 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 1 | `petroleumlampe.webp` | 384 × 384, transparent | `alkane`, Homologe Reihe, Decan (oben rechts neben dem Modell, ca. 90 px) | kein Foto, das Modell nutzt den Platz |
 
 1. an old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view
+
+## Runde 169 · Physik: Bilder für `kernspaltung` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r169-<lauf>`.
+
+Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Bauteile, Geräte und Orte dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/kernspaltung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. Keine Menschen, keine Hände, keine echten Anlagen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `brennelement.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 2 | `brennstab.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 3 | `steuerstaebe.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 4 | `reaktorgebaeude.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 5 | `abklingbecken.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 6 | `endlagerstollen.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 7 | `tokamak.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 8 | `stellarator.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 9 | `leitwarte.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 10 | `kondensator-rohre.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Eine Spaltung, Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Stäbe mit drei Gittern |
+| 2 | Eine Spaltung, Üben | ca. 160 × 140 / ca. 170 × 110 | Rohr mit Tabletten |
+| 3 | Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Halter mit Stäben |
+| 4 | Kraftwerk (Sicherheitshülle) | ca. 160 × 140 / ca. 170 × 110 | Kuppelbau |
+| 5 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Becken mit Raster |
+| 6 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Stollen mit Behälter |
+| 7 | Bindung, Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | Ring mit Spulen |
+| 8 | Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | verdrehte Spulen |
+| 9 | Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Pult mit Bildschirmen |
+| 10 | Aufbau (Sekundärkreis) | ca. 160 × 140 / ca. 170 × 110 | Trommel mit Rohren |
+
+### Prompts
+
+1. > A single nuclear fuel assembly: a tall square bundle of many thin metal rods held by several spacer grids, standing upright, clean new metal
+2. > A single thin metal fuel rod shown partly cut open, with a row of small dark cylindrical pellets visible inside, lying diagonally
+3. > A reactor control rod cluster: a spider-shaped metal holder at the top with many thin parallel rods hanging down
+4. > A generic nuclear reactor containment building, a large plain concrete cylinder with a dome, on a small patch of ground, three-quarter view
+5. > A spent fuel pool cut-out: a deep rectangular pool of clear blue water with a steel lining and a grid of fuel assemblies at the bottom, seen from above at an angle
+6. > A short section of an underground tunnel in grey rock salt with a single large grey steel storage cask on the floor, warm work light
+7. > A cutaway model of a tokamak fusion device showing the ring-shaped vacuum vessel surrounded by large magnet coils
+8. > A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support
+9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
+10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside
