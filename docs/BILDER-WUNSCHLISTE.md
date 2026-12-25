@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 174 · Physik: Bilder für `polarisation` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r174-<lauf>`.
+
+Filter, Strahlen, Schwingungen, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände und Orte dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/polarisation.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt mit transparentem Hintergrund anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. **An die deckenden Bilder (Nr. 4, 5):** „format 4 : 3, photorealistic, natural daylight, fills the whole frame, no text, no numbers, no logos, no brand marks, no people“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `polfilterfolien.webp` | 512 × 384 | transparent | polarisation | hoch | offen |
+| 2 | `kamera-polfilter.webp` | 512 × 384 | transparent | polarisation | hoch | offen |
+| 3 | `digitaluhr.webp` | 512 × 384 | transparent | polarisation | hoch | offen |
+| 4 | `nasse-strasse.webp` | 512 × 384 | deckend | polarisation | mittel | offen |
+| 5 | `schaufenster.webp` | 512 × 384 | deckend | polarisation | mittel | offen |
+| 6 | `seil-am-zaun.webp` | 512 × 384 | transparent | polarisation | hoch | offen |
+| 7 | `dachantenne.webp` | 512 × 384 | transparent | polarisation | mittel | offen |
+| 8 | `biene.webp` | 512 × 384 | transparent | polarisation | mittel | offen |
+| 9 | `spannungsoptik.webp` | 512 × 384 | transparent | polarisation | hoch | offen |
+| 10 | `projektor-3d.webp` | 512 × 384 | transparent | polarisation | mittel | offen |
+| 11 | `glasplattenstapel.webp` | 512 × 384 | transparent | polarisation | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Filter (Ansicht), Üben | ca. 160 × 110 / ca. 170 × 80 | zwei getönte Folien |
+| 2 | Filter, Himmel, Üben | ca. 160 × 110 / ca. 170 × 80 | runde Fassung |
+| 3 | LCD, Üben | ca. 160 × 110 / ca. 170 × 80 | Uhr mit Anzeigefeld |
+| 4 | Spiegelung, Üben | ca. 160 × 110 / ca. 170 × 80 | Straße mit Sonne |
+| 5 | Spiegelung, Üben | ca. 160 × 110 / ca. 170 × 80 | Fensterscheibe |
+| 6 | Welle, Üben | ca. 160 × 110 / ca. 170 × 80 | Seil zwischen zwei Latten |
+| 7 | Welle, Üben | ca. 160 × 110 / ca. 170 × 80 | Antennenstäbe |
+| 8 | Himmel | ca. 160 × 110 / ca. 170 × 80 | gezeichnete Biene |
+| 9 | Filter (Versuch zwischen Filtern) | ca. 160 × 110 / ca. 170 × 80 | Kunststoffstück mit Ringen |
+| 10 | Kino, Üben | ca. 160 × 110 / ca. 170 × 80 | Projektor mit Linse |
+| 11 | Spiegelung, Üben | ca. 160 × 110 / ca. 170 × 80 | schräge Platten |
+
+### Prompts
+
+1. > Two square sheets of grey-tinted polarising film, partly overlapping, the overlapping area clearly darker
+2. > A round screw-on polarising filter for a camera lens, black metal ring with fine knurling, grey glass, three-quarter view
+3. > A simple black digital wristwatch with a grey liquid crystal display that is completely blank, no digits
+4. > A wet asphalt road after rain seen from driver height, strong low sun glare reflecting on the surface, open countryside, no vehicles, no people, no road signs
+5. > A generic shop window seen at a slight angle, strong reflection of sky and trees in the glass, simple vases faintly visible behind it, no people, no lettering
+6. > A thick rope passing through the narrow gap between two vertical wooden fence slats, the rope forming a visible vertical wave on one side
+7. > A rooftop Yagi television antenna with many parallel horizontal metal rods on a short mast
+8. > A single honeybee in flight, side view, wings spread, sharp detail
+9. > A clear plastic ruler showing colourful rainbow stress fringes as seen between crossed polarising films
+10. > A generic digital cinema projector with a large front lens and a flat polarising filter panel mounted in front of the lens
+11. > A neat stack of several thin clear glass plates, slightly offset like stairs, visible greenish edges
+
 ## Runde 173 · Physik: Bilder für `druck` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r173-<lauf>`.

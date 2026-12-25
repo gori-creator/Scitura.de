@@ -1923,6 +1923,37 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“
 | polarisation | `src/assets/sims/polarisation/landschaft-ohne-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: Foto ohne Filter | gezeichneter Himmel, Wolke, Hügel |
 | polarisation | `src/assets/sims/polarisation/landschaft-mit-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: wird je nach Filterwinkel über das Foto ohne Filter geblendet (Anteil (1 − Helligkeit)/0,75); ist der Himmel heller als ohne Filter, liegt ein heller Schleier darüber | wie oben |
 
+## Ausbau `polarisation` (25.12.2026)
+
+Fotos in Kacheln unter den Ansichten und bei den Übungsaufgaben. Alle haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Neue Bilder: `docs/BILDER-WUNSCHLISTE.md`, Runde 174 (Prompts dort).
+
+| Schlüssel | Datei | Herkunft | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `speaker` | `src/assets/sims/polarisation/lautsprecher.webp` | Kopie aus `src/assets/sims/schall/lautsprecher.webp` (Prompt dort) | Welle, Üben | gezeichnet: Lautsprecherbox |
+| `fork` | `src/assets/sims/polarisation/stimmgabel.webp` | Kopie aus `src/assets/sims/schall/stimmgabel.webp` (Prompt dort) | Welle, Üben | gezeichnet: Stimmgabel |
+| `radio` | `src/assets/sims/polarisation/radio.webp` | Kopie aus `src/assets/sims/em-spektrum/radio.webp` (Prompt dort) | Welle, Üben | gezeichnet: Radio |
+| `phone` | `src/assets/sims/polarisation/handy.webp` | Kopie aus `src/assets/sims/datenmengen/handy.webp` (Prompt dort) | LCD, Üben | gezeichnet: Handy |
+| `monitor` | `src/assets/sims/polarisation/monitor.webp` | Kopie aus `src/assets/sims/computer-aufbau/monitor.webp` (Prompt dort) | LCD, Üben | gezeichnet: Monitor |
+| `camera` | `src/assets/sims/polarisation/kamera.webp` | Kopie aus `src/assets/sims/computer-aufbau/kamera.webp` (Prompt dort) | Himmel, Üben | gezeichnet: Kamera |
+| `eye` | `src/assets/sims/polarisation/auge.webp` | Kopie aus `src/assets/sims/laser/auge.webp` (Prompt dort) | Kino | gezeichnet: Auge |
+| `sun` | `src/assets/sims/polarisation/sonne.webp` | Kopie aus `src/assets/sims/laser/sonne.webp` (Prompt dort) | Himmel | gezeichnet: Sonne |
+| `clouds` | `src/assets/sims/polarisation/wolkenhimmel.webp` | Kopie aus `src/assets/sims/solarzelle/wolkenhimmel.webp` (Prompt dort) | Üben | gezeichnet: Wolken |
+| `diamond` | `src/assets/sims/polarisation/diamant.webp` | Kopie aus `src/assets/sims/hess/diamant.webp` (Prompt dort) | Üben (Brewster-Winkel) | gezeichnet: Diamant |
+| `fish` | `src/assets/sims/polarisation/fisch.webp` | Kopie aus `src/assets/sims/brechung/fisch.webp` (Prompt dort) | Spiegelung, Huygens, Üben | gezeichnet: Fisch |
+| `laser` | `src/assets/sims/polarisation/laser.webp` | Kopie aus `src/assets/sims/brechung/laser.webp` (Prompt dort) | Huygens | gezeichnet: Laser |
+| `prisma` | `src/assets/sims/polarisation/prisma.webp` | Kopie aus `src/assets/sims/laser/prisma.webp` (Prompt dort) | Spiegelung, Huygens | gezeichnet: Prisma |
+| `film` | `src/assets/sims/polarisation/polfilterfolien.webp` | Runde 174, noch offen | Filter (Ansicht), Üben | zwei getönte Folien |
+| `camfilter` | `src/assets/sims/polarisation/kamera-polfilter.webp` | Runde 174, noch offen | Filter, Himmel, Üben | runde Fassung |
+| `watch` | `src/assets/sims/polarisation/digitaluhr.webp` | Runde 174, noch offen | LCD, Üben | Uhr mit Anzeigefeld |
+| `wetroad` | `src/assets/sims/polarisation/nasse-strasse.webp` | Runde 174, noch offen | Spiegelung, Üben | Straße mit Sonne |
+| `window` | `src/assets/sims/polarisation/schaufenster.webp` | Runde 174, noch offen | Spiegelung, Üben | Fensterscheibe |
+| `rope` | `src/assets/sims/polarisation/seil-am-zaun.webp` | Runde 174, noch offen | Welle, Üben | Seil zwischen zwei Latten |
+| `antenna` | `src/assets/sims/polarisation/dachantenne.webp` | Runde 174, noch offen | Welle, Üben | Antennenstäbe |
+| `bee` | `src/assets/sims/polarisation/biene.webp` | Runde 174, noch offen | Himmel | gezeichnete Biene |
+| `stress` | `src/assets/sims/polarisation/spannungsoptik.webp` | Runde 174, noch offen | Filter (Versuch zwischen Filtern) | Kunststoffstück mit Ringen |
+| `projector` | `src/assets/sims/polarisation/projektor-3d.webp` | Runde 174, noch offen | Kino, Üben | Projektor mit Linse |
+| `glassstack` | `src/assets/sims/polarisation/glasplattenstapel.webp` | Runde 174, noch offen | Spiegelung, Üben | schräge Platten |
+
 ## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
 
 Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 21, 22). Auf den Inhalt zugeschnitten. Die Erde ist eine Kopie von `planetenbahnen/erde.webp` (Wiederverwendung, kein neues Bild).
