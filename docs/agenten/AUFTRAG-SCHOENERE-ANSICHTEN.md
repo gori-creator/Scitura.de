@@ -112,6 +112,7 @@ Reine Funktionsgraphen dürfen ruhig sein. Dort reichen oft eine Karte daneben u
 
 - **Regel von Louis:** Wo ein Foto besser aussieht als die Zeichnung, kommt ein Foto. Eine feste Zahl gibt es nicht. Füllbilder, die nichts mit dem Gezeigten zu tun haben, bestellen wir nicht.
 - Zuerst wiederverwenden: Fotos aus `src/assets/sims/` und Motive, die in `docs/BILDER-WUNSCHLISTE.md` schon bestellt sind. Erst danach neu bestellen. Codex erzeugt die Bilder Stück für Stück.
+- Ist das Motiv schon bestellt, aber noch nicht geliefert: trotzdem eine Zeile in die eigene Runde, Stand ``Kopie von `ordner/datei.webp` (Runde X Nr. Y)`` statt „offen“. `node scripts/bilder-kopien.mjs` verteilt das Foto nach der Lieferung.
 - Eigene Rundennummern: **ab Runde 201** in `docs/BILDER-WUNSCHLISTE.md` (die Leitung benutzt 101 bis 199). Jedes Bild mit Prompt in `docs/BILDER.md`.
 - Immer eine gezeichnete Ersatzgrafik. Sie muss selbst ordentlich aussehen, denn sie ist online, bis das Foto kommt.
 
