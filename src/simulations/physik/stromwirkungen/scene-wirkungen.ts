@@ -241,7 +241,7 @@ export function drawWirkungen(v: View, r: Rect, p: Params, chart: Chart): void {
   const lh = legend(v, lay.b.x + 4, lay.b.y, lay.b.w - 8, DEVICES.map((d) => ({ label: v.tr(`dev_${d}`), color: colors[d] })));
   chart({ x: lay.b.x, y: lay.b.y + lh, w: lay.b.w, h: lay.b.h - lh }, { x: [0, 12], y: [0, 6], xLabel: 'U (V)', yLabel: 'I (A)' }, (plot) => {
     plot.hline(fuse, { color: warnColor(v), width: 1.5, dash: [6, 4] });
-    plot.text(12, fuse, v.tr('fuseLine', { r: fuse }), { color: warnColor(v), size: 12, weight: 'bold', align: 'right', offset: [-2, -8] });
+    plot.text(0.4, fuse, v.tr('fuseLine', { r: fuse }), { color: warnColor(v), size: 12, weight: 'bold', align: 'left', offset: [2, -8] });
     if (!v.veiled)
       for (const d of DEVICES) plot.segment([0, 0], [12, current(12, d, false)], { color: colors[d], width: d === dev ? 3.5 : 1.5 });
     if (!v.veiled && !p.kurz) plot.point(p.U, Math.min(6, s.I), { color: colors[dev], radius: 5 });
