@@ -333,8 +333,9 @@ export function layout(v: View, r: Rect, share: { a?: number; b?: number; t?: nu
     const t: Rect = { x, y: b.y + bh + 6, w, h: th };
     return { a, b, t, foot: { x, y: t.y + th + 6, w, h: r.h - (t.y + th + 6) - 4 } };
   }
-  const ah = Math.round(free * (share.a ?? 0.43));
   const mid = Math.round(free * 0.32);
+  // Die Szene gibt nach, damit unter Meldung und Diagramm noch Fotos Platz haben
+  const ah = Math.round(Math.min(free * (share.a ?? 0.43), free - mid - 150));
   const a: Rect = { x, y: 6, w, h: ah };
   const bw = Math.round(w * 0.55);
   const b: Rect = { x, y: a.y + ah + 8, w: bw, h: mid };

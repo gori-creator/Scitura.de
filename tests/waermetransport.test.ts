@@ -337,7 +337,7 @@ describe('Aufgabenfolge', () => {
 
 describe('Beispiele und geteilte Links', () => {
   it('frühere Ansichten und Beispiele bleiben erhalten', () => {
-    const mode = sim.params.find((p) => p.key === 'mode') as { options: { value: string }[] };
+    const mode = sim.params.find((p) => p.key === 'mode') as unknown as { options: { value: string }[] };
     expect(mode.options.map((o) => o.value)).toEqual(['leitung', 'stroemung', 'strahlung', 'daemmung', 'abkuehlen', 'koerper', 'kollektor', 'ueben']);
     const ids = PRESETS.map((p) => p.id);
     for (const id of ['cu', 'wood', 'conv', 'rad', 'old', 'new', 'iron', 'shiny', 'body', 'gentle', 'win1', 'win3', 'tea', 'flask', 'winter', 'tshirt', 'sommer', 'nackt', 'quiz']) expect(ids).toContain(id);
@@ -347,7 +347,7 @@ describe('Beispiele und geteilte Links', () => {
   it('jedes Beispiel nennt Zahlen innerhalb der Reglergrenzen', () => {
     for (const preset of PRESETS) {
       for (const [key, value] of Object.entries(preset.values)) {
-        const param = sim.params.find((p) => p.key === key) as { type: string; min?: number; max?: number; options?: { value: string }[] } | undefined;
+        const param = sim.params.find((p) => p.key === key) as unknown as { type: string; min?: number; max?: number; options?: { value: string }[] } | undefined;
         expect(param, `${preset.id}: ${key}`).toBeDefined();
         if (param!.type === 'number') {
           expect(value as number).toBeGreaterThanOrEqual(param!.min!);

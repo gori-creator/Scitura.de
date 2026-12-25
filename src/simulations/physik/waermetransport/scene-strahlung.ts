@@ -70,7 +70,7 @@ function scene(v: View, r: Rect, p: Params): void {
 }
 
 export function drawStrahlung(v: View, r: Rect, p: Params, chart: Chart): void {
-  const lay = layout(v, r, { a: v.compact ? 0.34 : 0.46 });
+  const lay = layout(v, r, { a: v.compact ? 0.34 : 0.46, t: 100 });
   scene(v, lay.a, p);
   const { emitted, absorbed, net } = radiation(p);
   const eps = Number(p.surf);
