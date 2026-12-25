@@ -24,7 +24,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
 | `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
-| `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (PR #325) | `ausbau/teilchen-felder` |
+| `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/teilchen-felder` |
 | `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (PR #326) | `ausbau/kernspaltung` |
 
 ## Zweite Wahl

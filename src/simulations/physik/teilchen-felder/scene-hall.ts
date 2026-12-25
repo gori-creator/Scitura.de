@@ -97,7 +97,7 @@ function scene(v: View, r: Rect, s: HallState): void {
   g.stroke();
   g.restore();
   text(v, 'V', xm, cy + 1, { size: 15, weight: 800, align: 'center', base: 'middle' });
-  tag(v, `U_H ≈ ${scaled(v, Math.abs(hallValue(s)), 'V', s.hidden)}`, r.x + r.w - 2, r.y + r.h - 12, v.th.series[2]!, 'right');
+  tag(v, `|U_H| ≈ ${scaled(v, Math.abs(hallValue(s)), 'V', s.hidden)}`, r.x + r.w - 2, r.y + r.h - 12, v.th.series[2]!, 'right');
   tag(v, `B = ${num(v, s.B, 2)} T, ⊗`, r.x + 2, r.y + r.h - 12, magColor(v), 'left');
 }
 

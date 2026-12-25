@@ -68,28 +68,28 @@ const UP = txt('nach oben', 'upwards');
 const DOWN = txt('nach unten', 'downwards');
 const NONE = txt('gar nicht', 'not at all');
 
-/** Richtungsfragen für beide Feldarten und alle Vorzeichen. */
+/** Richtungsfragen für beide Feldarten und alle Vorzeichen (kein Bild der Ablenkröhre: Ihr Strahl verriete die Richtung). */
 export const DIRECTIONS: readonly Concept[] = [
   {
     q: txt('Ein Elektron fliegt nach rechts zwischen zwei Platten; die obere ist positiv. Wohin wird es abgelenkt?', 'An electron flies to the right between two plates; the top one is positive. Which way is it deflected?'),
     right: UP,
     wrong: [DOWN, NONE],
     why: txt('Elektronen sind negativ und werden zur positiven Platte gezogen, also gegen die Feldrichtung.', 'Electrons are negative and are pulled towards the positive plate, against the field direction.'),
-    photos: ['ablenkroehre', 'netzgeraet'],
+    photos: ['strahlrohr', 'netzgeraet'],
   },
   {
     q: txt('Ein Proton fliegt nach rechts zwischen zwei Platten; die obere ist positiv. Wohin wird es abgelenkt?', 'A proton flies to the right between two plates; the top one is positive. Which way is it deflected?'),
     right: DOWN,
     wrong: [UP, NONE],
     why: txt('Protonen sind positiv: Die Kraft zeigt in Feldrichtung, von der positiven zur negativen Platte.', 'Protons are positive: the force points along the field, from the positive to the negative plate.'),
-    photos: ['ablenkroehre', 'netzgeraet'],
+    photos: ['strahlrohr', 'netzgeraet'],
   },
   {
     q: txt('Ein Neutron fliegt zwischen zwei geladenen Platten hindurch. Wohin wird es abgelenkt?', 'A neutron flies between two charged plates. Which way is it deflected?'),
     right: NONE,
     wrong: [UP, DOWN],
     why: txt('Neutronen sind ungeladen; auf sie wirken weder das elektrische noch die Lorentzkraft.', 'Neutrons have no charge; neither the electric field nor the Lorentz force acts on them.'),
-    photos: ['ablenkroehre', 'netzgeraet'],
+    photos: ['strahlrohr', 'netzgeraet'],
   },
   {
     q: txt('Ein Proton fliegt nach rechts; das Magnetfeld zeigt in die Zeichenebene hinein. Wohin zeigt die Lorentzkraft zuerst?', 'A proton flies to the right; the magnetic field points into the page. Which way does the Lorentz force point at first?'),
