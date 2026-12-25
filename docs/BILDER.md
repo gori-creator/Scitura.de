@@ -2,6 +2,34 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Wärmeausdehnung, Ausbau (`waermeausdehnung`, Runde 177, 25.12.2026)
+
+Steckbrief: `docs/steckbriefe/waermeausdehnung.md`. Die älteren Fotos stehen in den Abschnitten weiter unten. 12 Fotos sind als Kopie aus anderen Simulationen übernommen (Prompts dort), 9 sind noch nicht geliefert (Runde 177). Ersatzgrafiken: `src/simulations/physik/waermeausdehnung/tiles.ts`.
+
+| Schlüssel | Datei | Ansicht | Herkunft / Prompt |
+|---|---|---|---|
+| `rods` | `src/assets/sims/waermeausdehnung/metallstaebe.webp` | Stab und Bimetall, Länge, Teilchen, Üben | Kopie aus `src/assets/sims/metallbindung/metallstaebe.webp` |
+| `pipe` | `src/assets/sims/waermeausdehnung/rohrleitung.webp` | Stab, Länge, Brücke, Üben | Kopie aus `src/assets/sims/korrosion/rohrleitung.webp` |
+| `kettle` | `src/assets/sims/waermeausdehnung/wasserkocher.webp` | Thermostat | Kopie aus `src/assets/sims/sensoren/wasserkocher.webp` |
+| `heating` | `src/assets/sims/waermeausdehnung/hausheizung.webp` | Flüssigkeiten, Üben | Kopie aus `src/assets/sims/waermekraftmaschine/hausheizung.webp` |
+| `pot` | `src/assets/sims/waermeausdehnung/kochtopf.webp` | Flüssigkeiten, Üben | Kopie aus `src/assets/sims/aggregatzustaende/kochtopf.webp` |
+| `rubber` | `src/assets/sims/waermeausdehnung/luftballon.webp` | Gas, Ballon, Üben | Kopie aus `src/assets/sims/ladungen-coulomb/luftballon.webp` |
+| `winter` | `src/assets/sims/waermeausdehnung/see-winter.webp` | See, Üben | Kopie aus `src/assets/sims/wasser/see-winter.webp` |
+| `summer` | `src/assets/sims/waermeausdehnung/see-sommer.webp` | See | Kopie aus `src/assets/sims/wasser/see-sommer.webp` |
+| `fish` | `src/assets/sims/waermeausdehnung/fisch.webp` | See, Üben | Kopie aus `src/assets/sims/wasser/fisch.webp` |
+| `cube` | `src/assets/sims/waermeausdehnung/eiswuerfel.webp` | Dichte, Eis, Üben | Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp` |
+| `scale` | `src/assets/sims/waermeausdehnung/digitalwaage.webp` | Teilchen, Üben | Kopie aus `src/assets/sims/kalorimetrie/digitalwaage.webp` |
+| `train` | `src/assets/sims/waermeausdehnung/zug.webp` | Alltag (Schiene) | Kopie aus `src/assets/sims/newtonsche-gesetze/zug.webp` |
+| `rail` | `src/assets/sims/waermeausdehnung/schienenstoss.webp` | Alltag (Schiene), Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Schienenstücke mit Lücke auf Schwellen; Prompt: A short section of a railway rail joint: two steel rail ends on wooden sleepers with a clearly visible small expansion gap between them, joined by a bolted fishplate, seen from a slight angle |
+| `ballRing` | `src/assets/sims/waermeausdehnung/kugel-ring.webp` | Platte mit Loch, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Kugel an einer Kette und Ring am Stiel; Prompt: A school physics ball and ring apparatus: a brass ball hanging on a short chain from a handle and next to it a brass ring on a second handle, the ball slightly smaller than the ring opening |
+| `bimetal` | `src/assets/sims/waermeausdehnung/bimetallstreifen.webp` | Stab und Bimetall, Thermostat, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: eingespannter Streifen über einer Flamme; Prompt: A school bimetal strip clamped in a small black holder, made of two differently coloured metal layers (silvery and coppery) visible along the edge, gently curved |
+| `dial` | `src/assets/sims/waermeausdehnung/bimetallthermometer.webp` | Flüssigkeiten, Thermostat, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: runde Anzeige mit Zeiger; Prompt: A simple round bimetal dial thermometer with a metal case and a single pointer, blank white dial without any numbers or letters, short metal stem |
+| `jar` | `src/assets/sims/waermeausdehnung/marmeladenglas.webp` | Platte mit Loch, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Glas mit Deckel; Prompt: A plain glass jam jar filled with red jam, closed with a silver metal screw lid, no label |
+| `tank` | `src/assets/sims/waermeausdehnung/ausdehnungsgefaess.webp` | Flüssigkeiten, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: rotes Gefäß mit Anschluss; Prompt: A red membrane expansion vessel of a home heating system with a short pipe connection at the top, no labels, no stickers |
+| `frost` | `src/assets/sims/waermeausdehnung/frostsprengung.webp` | Eis, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: gespaltener Fels mit Eis im Spalt; Prompt: A grey rock boulder split by frost, a wide crack filled with white ice, small broken stone pieces beside it |
+| `burstPipe` | `src/assets/sims/waermeausdehnung/wasserrohr-geplatzt.webp` | Eis, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Rohr mit Riss; Prompt: A short copper water pipe that has burst with a long split along its side, a little ice showing inside the split |
+| `loop` | `src/assets/sims/waermeausdehnung/dehnungsbogen.webp` | Stab, Brücke, Schiene, Üben | noch nicht geliefert (Runde 177), Ersatz gezeichnet: Rohr mit U-förmigem Bogen; Prompt: An industrial insulated steel pipeline section with a U-shaped expansion loop, resting on two small supports, seen from a slight angle |
+
 ## Druck, Ausbau (`druck`, Runde 173, 25.12.2026)
 
 Steckbrief: `docs/steckbriefe/druck.md`. Ablage `src/assets/sims/druck/`. 14 Fotos sind zusätzlich aus anderen Simulationen übernommen (Kopien), 11 sind noch nicht geliefert (Runde 173). Die älteren Fotos stehen in den Abschnitten weiter unten. Ersatzgrafiken: `src/simulations/physik/druck/tiles.ts`.
@@ -2033,6 +2061,39 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/druck/koerper-kreislauf.webp` | 512 × 1024, transparent | „Blutdruck im Körper“: Herz des Bildes genau auf der Herzhöhe des Modells, pulsierender Ring darum; stehend und liegend. Bei hochgestrecktem Arm (Messstelle über 20 cm) das Bild darunter (Nr. 7) | Herz 268 \| 275, Scheitel 25, Sohle 998 |
 | `src/assets/sims/druck/koerper-kreislauf-arm.webp` | 512 × 1024, transparent | „Blutdruck im Körper“ mit hochgestrecktem rechtem Arm (Messstelle über 20 cm über dem Herzen, stehend): Herz auf der Herzhöhe des Modells, der Messpunkt sitzt auf dem Arm. Nachgeliefert von Codex (04.12.2026, Auftrag `AUFTRAG-LETZTE-RUNDE.md` Punkt 9); ohne Bild die gezeichnete Figur mit erhobenem Arm | Herz 266 \| 345, Scheitel 118, Sohle 997, Armmitte x ≈ 155 (Hand oben links im Bild) |
 | `src/assets/sims/waermetransport/waermebild-person.webp` | 512 × 1024, transparent | „Kleidung und Wind“: Person im Wärmebild, Kleidungsschichten und Wärmepfeile darum (Nr. 8) | Scheitel 25, Sohle 998, Mitte 256 |
+## Farben: Ausbau (Fotozeilen und Aufgaben)
+
+Übernommene Fotos (Kopien, ggf. verkleinert; Prompts beim Original) und neue Motive der Runde 178. Alle mit gezeichneter Ersatzgrafik (`tiles.ts`).
+
+| Datei | Herkunft | Verwendung |
+| --- | --- | --- |
+| `src/assets/sims/farben/taschenlampe.webp` | Kopie aus `batterien-akkus` | Üben (Mischung, Filter), verdeckte Aufgaben |
+| `src/assets/sims/farben/scheinwerfer.webp` | Kopie aus `pixelgrafik` | Additiv: Fotozeile |
+| `src/assets/sims/farben/buehne.webp` | Kopie aus `ziegenproblem` | Additiv |
+| `src/assets/sims/farben/handy.webp` | Kopie aus `abtasten` | Additiv, Bildschirm, Auge, Üben |
+| `src/assets/sims/farben/fernseher.webp` | Kopie aus `digitaler-fussabdruck` | Bildschirm, Üben |
+| `src/assets/sims/farben/laptop.webp` | Kopie aus `3d-modellierung` | Bildschirm |
+| `src/assets/sims/farben/tuschkasten.webp` | Kopie aus `html-css` | Subtraktiv, Üben |
+| `src/assets/sims/farben/farbfaecher.webp` | Kopie aus `binaerzahlen` | Subtraktiv |
+| `src/assets/sims/farben/auge.webp` | Kopie aus `laser` | Auge, Üben |
+| `src/assets/sims/farben/papagei.webp` | Kopie aus `lauflaengencodierung` | Auge |
+| `src/assets/sims/farben/obstschale.webp` | Kopie aus `k-means` | Körperfarben |
+| `src/assets/sims/farben/natriumdampflampe.webp` | Kopie aus `laser` | Körperfarben |
+| `src/assets/sims/farben/sonnenblume.webp` | Kopie aus `dynamische-systeme` | Körperfarben |
+| `src/assets/sims/farben/himmel.webp` | Kopie aus `energieerhaltung` | Himmel, Üben |
+| `src/assets/sims/farben/himmel-abend.webp` | Kopie aus `energieerhaltung` | Himmel, Üben |
+| `src/assets/sims/farben/meer.webp` | Kopie aus `dichte-auftrieb` | Himmel |
+| `src/assets/sims/farben/cd.webp` | Kopie aus `abtasten` | Prisma (Vergleich Beugung) |
+| `src/assets/sims/farben/sonnenbrille.webp` | Kopie aus `lineare-regression` | Üben (Filter) |
+| `src/assets/sims/farben/sonne.webp` | Kopie aus `drehimpuls` | Regenbogen (verdeckt), Üben |
+| `src/assets/sims/farben/regenbogen.webp` | Runde 178 Nr. 1, noch nicht geliefert; Prompt: A vivid natural rainbow arching over a green rural landscape after rain, dark grey sky behind it | Regenbogen |
+| `src/assets/sims/farben/spruehregenbogen.webp` | Runde 178 Nr. 2, noch nicht geliefert; Prompt: Fine water spray from a garden hose nozzle in bright low sunlight, a clear small rainbow visible in the mist, garden background | Regenbogen |
+| `src/assets/sims/farben/regentropfen.webp` | Runde 178 Nr. 3, noch nicht geliefert; Prompt: Extreme close-up of round water drops on a green leaf, sunlight sparkling in them | Regenbogen, Üben |
+| `src/assets/sims/farben/kristallprisma.webp` | Runde 178 Nr. 4, noch nicht geliefert; Prompt: A small faceted crystal pendant in a sunny window casting a bright rainbow-coloured spectrum onto a white wall | Prisma |
+| `src/assets/sims/farben/druckerpatronen.webp` | Runde 178 Nr. 5, noch nicht geliefert; Prompt: Three generic inkjet printer ink cartridges side by side, visibly cyan, magenta and yellow | Subtraktiv |
+| `src/assets/sims/farben/buntglasfenster.webp` | Runde 178 Nr. 6, noch nicht geliefert; Prompt: A small stained-glass window with simple geometric panes in red, blue, green and yellow, daylight shining through | Subtraktiv |
+| `src/assets/sims/farben/bildpunkte-makro.webp` | Runde 178 Nr. 7, noch nicht geliefert; Prompt: Extreme macro photograph of an LCD screen showing a regular grid of tiny red, green and blue subpixel stripes | Bildschirm |
+
 ## Runden 13 und 14 · Restliche gezeichnete Gegenstände (eingebaut 05.12.2026)
 
 Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 13 und 14. Eingebaut von der Leitung. Skalen, Zeiger, Anzeigen, Flüssigkeiten und Messwerte zeichnet die Simulation darüber; ohne Bild bleibt überall die gezeichnete Ersatzgrafik. Ankerpunkte stehen als Kommentar im Code an der Zeichenstelle.
