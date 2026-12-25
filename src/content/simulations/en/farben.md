@@ -79,7 +79,7 @@ Yellow absorbs blue, leaving red and green; cyan then absorbs red. **Green** rem
 
 </details>
 
-**3. Red letters in green light.** A red poster on a white background is lit only with green light. What does it look like?
+**3. Red letters in green light.** A poster with red letters on a white background is lit only with green light. What does it look like?
 
 <details><summary>Show solution</summary>
 

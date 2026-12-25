@@ -344,9 +344,11 @@ describe('Übungsaufgaben (alle Nummern)', () => {
         expect(t.answer).toBeCloseTo((l! / s!) ** 4, 1);
       }
       if (t.kind === 'angle') {
-        const [a, b] = [...t.text.de.matchAll(/(\d+),(\d)°/g)].map((m) => Number(`${m[1]}.${m[2]}`));
-        expect(t.answer).toBeCloseTo(b! - a!, 6);
-        expect(b).toBeGreaterThan(a!);
+        const apex = Number(t.text.de.match(/γ\s=\s(\d+)°/)![1]);
+        const n = Number(t.text.de.match(/n\s=\s(\d,\d{3})/)![1]!.replace(',', '.'));
+        expect(n).toBeGreaterThan(1.5);
+        expect(n).toBeLessThan(1.54);
+        expect(Math.abs(t.answer - (n - 1) * apex)).toBeLessThanOrEqual(0.05 + 1e-9);
       }
       if (t.kind === 'stack') {
         const [a, b] = [...t.text.de.matchAll(/(\d+) %/g)].map((m) => Number(m[1]));

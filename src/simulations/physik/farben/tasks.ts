@@ -5,7 +5,6 @@
  */
 import {
   colorName,
-  deviationDeg,
   filterRgb,
   objectColorUnder,
   rayleighRatio,
@@ -36,7 +35,7 @@ export type Sketch =
   | { type: 'rainbow' }
   | { type: 'sky'; evening: boolean }
   | { type: 'wave'; lambda: number }
-  | { type: 'prism'; angles?: readonly [number, number] }
+  | { type: 'prism'; single?: boolean }
   | { type: 'scatter'; short: number; long: number };
 
 export interface ColorTask {
@@ -183,7 +182,7 @@ const BUILDERS: Record<TaskKind, (c: Ctx) => Body> = {
       },
       ...colors(res, ['black', 'red', 'green', 'blue', 'white']),
       solution: {
-        de: f === l ? `Der Filter lässt ${NAME[f].de} durch, es kommt also ${NAME[l].de} an.` : `Der ${NAME[f].de}filter schluckt ${NAME[l].de}es Licht. Dahinter bleibt es dunkel (Schwarz). Ein Filter kann nichts hinzufügen.`,
+        de: f === l ? `Der Filter lässt ${NAME[f].de} durch, es kommt also ${NAME[l].de} an.` : `Der ${NAME[f].de}filter schluckt ${NAME[l].de.toLowerCase()}es Licht. Dahinter bleibt es dunkel (Schwarz). Ein Filter kann nichts hinzufügen.`,
         en: f === l ? `The filter lets ${NAME[f].en} through.` : `The ${NAME[f].en} filter absorbs ${NAME[l].en} light, so it stays dark (black). A filter cannot add anything.`,
       },
       sketch: { type: 'filter', light: PURE[l], filter: filterRgb(f) },
@@ -306,30 +305,29 @@ const BUILDERS: Record<TaskKind, (c: Ctx) => Body> = {
     };
   },
   angle: ({ pick }) => {
-    const [a, b] = pick([
-      [660, 460],
-      [660, 410],
-      [605, 410],
-      [580, 460],
-      [660, 530],
-    ] as [number, number][]);
-    const da = Math.round(deviationDeg(a) * 10) / 10;
-    const db = Math.round(deviationDeg(b) * 10) / 10;
-    const answer = Math.round((db - da) * 10) / 10;
+    const [nm, de, en] = pick([
+      [660, 'rotes', 'red'],
+      [530, 'grünes', 'green'],
+      [410, 'violettes', 'violet'],
+    ] as [number, string, string][]);
+    const apex = pick([8, 10, 12, 15]);
+    const nGlass = Math.round(refractiveIndex(nm) * 1000) / 1000;
+    const exact = (nGlass - 1) * apex;
+    const answer = Math.round(exact * 10) / 10;
     return {
       text: {
-        de: `Ein Prisma lenkt Licht von ${a} nm um ${dec(da, 1, 'de')}° ab, Licht von ${b} nm um ${dec(db, 1, 'de')}°. Um wie viel Grad unterscheiden sich die beiden Strahlen?`,
-        en: `A prism deflects light of ${a} nm by ${da.toFixed(1)}° and light of ${b} nm by ${db.toFixed(1)}°. By how many degrees do the two rays differ?`,
+        de: `Bei einem schmalen Prisma ist die Ablenkung etwa δ = (n − 1) · γ. Das Glasprisma hat γ\u00a0=\u00a0${apex}° und für ${de} Licht n\u00a0=\u00a0${dec(nGlass, 3, 'de')}. Um wie viel Grad wird es abgelenkt? (Eine Nachkommastelle.)`,
+        en: `For a narrow prism the deflection is about δ = (n − 1) · γ. The glass prism has γ\u00a0=\u00a0${apex}° and n\u00a0=\u00a0${nGlass.toFixed(3)} for ${en} light. By how many degrees is it deflected? (One decimal place.)`,
       },
       answer,
       choices: null,
       digits: 1,
       unit: '°',
       solution: {
-        de: `${dec(db, 1, 'de')}° − ${dec(da, 1, 'de')}° = ${dec(answer, 1, 'de')}°. Kurzwelliges Licht wird stärker gebrochen (n = ${dec(refractiveIndex(b), 3, 'de')} statt ${dec(refractiveIndex(a), 3, 'de')}).`,
-        en: `${db.toFixed(1)}° − ${da.toFixed(1)}° = ${answer.toFixed(1)}°. Short-wavelength light is refracted more strongly (n = ${refractiveIndex(b).toFixed(3)} instead of ${refractiveIndex(a).toFixed(3)}).`,
+        de: `δ = (${dec(nGlass, 3, 'de')} − 1) · ${apex}° ≈ ${dec(answer, 1, 'de')}°. Für Violett ist n größer als für Rot, deshalb wird Violett stärker abgelenkt.`,
+        en: `δ = (${nGlass.toFixed(3)} − 1) · ${apex}° ≈ ${answer.toFixed(1)}°. For violet n is larger than for red, so violet is deflected more.`,
       },
-      sketch: { type: 'prism', angles: [da, db] },
+      sketch: { type: 'prism', single: true },
       photos: ['prism'],
     };
   },

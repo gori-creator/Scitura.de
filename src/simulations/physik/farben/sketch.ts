@@ -218,13 +218,13 @@ export function drawSketch(v: View, r: Rect, s: Sketch): void {
       const Q: [number, number] = [px + h * 0.29, base - h * 0.5];
       segment(v, r.x + 12, P[1] + 12, P[0], P[1], white, 4);
       segment(v, P[0], P[1], Q[0], Q[1], white, 2);
-      const ends = [-0.06, 0.2];
+      const ends = s.single ? [0.06] : [-0.06, 0.2];
       ends.forEach((f, i) => {
         const y = Q[1] + r.h * (0.16 + f);
         segment(v, Q[0], Q[1], r.x + r.w - 56, y, '#d1d5db', 2.5, i ? [7, 4] : []);
-        label(s.angles ? `${i + 1}` : '?', r.x + r.w - 40, y + 4);
+        label('?', r.x + r.w - 40, y + 4);
       });
-      label(say(v, 'weißes Licht', 'white light'), r.x + r.w * 0.14, P[1] - 4);
+      label(s.single ? say(v, 'Licht', 'light') : say(v, 'weißes Licht', 'white light'), r.x + r.w * 0.14, P[1] - 4);
       break;
     }
     case 'scatter': {

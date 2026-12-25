@@ -19,8 +19,13 @@ function scene(v: View, r: Rect, e: number, air: boolean): void {
   const dim = (c: Rgb, f: number): Rgb => [c[0] * f, c[1] * f, c[2] * f];
   if (air) {
     const grad = g.createLinearGradient(0, r.y, 0, horizon);
-    grad.addColorStop(0, rgbCss(dim(sk.sky, bright * 0.75)));
-    grad.addColorStop(1, rgbCss(dim(mix(sk.sky, sk.sun, e < 15 ? 0.8 : 0.35), bright)));
+    // Bei tiefer Sonne bleibt der Himmel oben blau, nur am Horizont wird er orange (angedeutet)
+    const low = Math.max(0, Math.min(1, (15 - e) / 11));
+    const top = mix(dim(sk.sky, bright * 0.75), [0.13, 0.2, 0.46], low);
+    const edge = mix(dim(mix(sk.sky, sk.sun, 0.35), bright), dim(sk.sun, 0.92), low);
+    grad.addColorStop(0, rgbCss(top));
+    if (low > 0) grad.addColorStop(0.6, rgbCss(mix(mix(top, edge, 0.6), [0.55, 0.32, 0.5], low)));
+    grad.addColorStop(1, rgbCss(edge));
     g.fillStyle = grad;
   } else g.fillStyle = '#000000';
   g.fillRect(r.x, r.y, r.w, horizon - r.y);
@@ -35,7 +40,7 @@ function scene(v: View, r: Rect, e: number, air: boolean): void {
   g.arc(sx, sy, 15, 0, Math.PI * 2);
   g.fillStyle = air ? rgbCss(sk.sun) : '#ffffff';
   g.fill();
-  g.fillStyle = air ? rgbCss(dim(sk.sky, 0.18)) : '#6b7280';
+  g.fillStyle = air ? '#111a2e' : '#6b7280';
   g.beginPath();
   g.moveTo(r.x, horizon);
   for (let x = 0; x <= r.w + 20; x += 20) g.lineTo(r.x + x, horizon - 5 - 5 * Math.sin(x * 0.03));

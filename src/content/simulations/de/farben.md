@@ -102,7 +102,7 @@ Der Gelbfilter verschluckt Blau, übrig bleiben Rot und Grün. Der Cyanfilter ve
 
 </details>
 
-**3. Rote Schrift unter grünem Licht.** Ein rotes Plakat mit weißem Hintergrund wird nur mit grünem Licht beleuchtet. Wie sieht es aus?
+**3. Rote Schrift unter grünem Licht.** Ein Plakat mit roter Schrift auf weißem Grund wird nur mit grünem Licht beleuchtet. Wie sieht es aus?
 
 <details><summary>Lösung anzeigen</summary>
 
