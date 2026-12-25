@@ -12,7 +12,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
 | `newtonsche-gesetze` | Newton’sche Gesetze | Physik | 7–12 | fertig (Informatik-Niveau) | `ausbau/newtonsche-gesetze` |
-| `druck` | Druck und Hydraulik | Physik | 7–10 | fertig (PR #309) | `ausbau/druck` |
+| `druck` | Druck und Hydraulik | Physik | 7–10 | fertig (Informatik-Niveau) | `ausbau/druck` |
 | `waermetransport` | Wärmetransport und Klima | Physik | 5–13 | fertig (PR #310) | `ausbau/waermetransport` |
 | `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (PR #311) | `ausbau/waermeausdehnung` |
 | `ladungen-coulomb` | Ladung und Coulomb’sches Gesetz | Physik | 6–12 | fertig (Informatik-Niveau) | `ausbau/ladungen-coulomb` |
@@ -21,7 +21,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (PR #315) | `ausbau/stromwirkungen` |
 | `ungleichungen` | Lineare Ungleichungen (Mathe) | Mathe | 6–9 | fertig (Informatik-Niveau) | `ausbau/ungleichungen` |
 | `leistung` | Arbeit und Leistung | Physik | 7–11 | fertig (PR #319) | `ausbau/leistung` |
-| `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
+| `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
 | `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
 | `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/teilchen-felder` |

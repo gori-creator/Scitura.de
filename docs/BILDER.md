@@ -2,6 +2,38 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Druck, Ausbau (`druck`, Runde 173, 25.12.2026)
+
+Steckbrief: `docs/steckbriefe/druck.md`. Ablage `src/assets/sims/druck/`. 14 Fotos sind zusätzlich aus anderen Simulationen übernommen (Kopien), 11 sind noch nicht geliefert (Runde 173). Die älteren Fotos stehen in den Abschnitten weiter unten. Ersatzgrafiken: `src/simulations/physik/druck/tiles.ts`.
+
+| Datei | Wo | Ersatzgrafik und Herkunft |
+|---|---|---|
+| `src/assets/sims/druck/elefant.webp` | `druck`: Auflage (Vergleich) | gezeichnet; Kopie aus `src/assets/sims/schall/elefant.webp` |
+| `src/assets/sims/druck/reisszwecke.webp` | `druck`: Auflage, Üben | gezeichnet; Kopie aus `src/assets/sims/gesetz-grosse-zahlen/reissnagel-spitze-oben.webp` |
+| `src/assets/sims/druck/u-boot.webp` | `druck`: Wasser, Üben | gezeichnet; Kopie aus `src/assets/sims/dichte-auftrieb/u-boot-seite.webp` |
+| `src/assets/sims/druck/messzylinder.webp` | `druck`: Gefäße, Üben | gezeichnet; Kopie aus `src/assets/sims/dichte-auftrieb/messzylinder.webp` |
+| `src/assets/sims/druck/flugzeug.webp` | `druck`: Luft | gezeichnet; Kopie aus `src/assets/sims/standardmodell/flugzeug.webp` |
+| `src/assets/sims/druck/heissluftballon.webp` | `druck`: Luft, Wind | gezeichnet; Kopie aus `src/assets/sims/waermeausdehnung/heissluftballon.webp` |
+| `src/assets/sims/druck/manometer.webp` | `druck`: Messen, Üben | gezeichnet; Kopie aus `src/assets/sims/gasgesetze/manometer.webp` |
+| `src/assets/sims/druck/luftpumpe.webp` | `druck`: Halbkugeln, Üben | gezeichnet; Kopie aus `src/assets/sims/waermekraftmaschine/luftpumpe.webp` |
+| `src/assets/sims/druck/windrad.webp` | `druck`: Wind | gezeichnet; Kopie aus `src/assets/sims/treibhauseffekt/windrad.webp` |
+| `src/assets/sims/druck/drachen.webp` | `druck`: Wind | gezeichnet; Kopie aus `src/assets/sims/stroemung/drachen.webp` |
+| `src/assets/sims/druck/pumpe.webp` | `druck`: Wasserturm, Üben | gezeichnet; Kopie aus `src/assets/sims/waermekraftmaschine/pumpe.webp` |
+| `src/assets/sims/druck/becherglas.webp` | `druck`: Gefäße, Üben | gezeichnet; Kopie aus `src/assets/sims/teilchenmodell/becherglas.webp` |
+| `src/assets/sims/druck/konservendose.webp` | `druck`: Halbkugeln | gezeichnet; Kopie aus `src/assets/sims/3d-modellierung/konservendose.webp` |
+| `src/assets/sims/druck/infusionsbeutel.webp` | `druck`: Blutdruck, Üben | gezeichnet; Kopie aus `src/assets/sims/konzentration/infusionsbeutel.webp` |
+| `src/assets/sims/druck/ski.webp` | `druck`: Auflage, Üben | zwei Ski mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern alpine skis lying flat side by side, seen at a slightly raised angle, without bindings decoration |
+| `src/assets/sims/druck/schneeschuhe.webp` | `druck`: Auflage, Üben | zwei ovale Rahmen mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern snowshoes with tubular aluminium frames and straps, lying side by side, seen from above at a slight angle |
+| `src/assets/sims/druck/kuechenmesser.webp` | `druck`: Auflage, Üben | Messer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single plain kitchen chef knife with a steel blade and wooden handle, seen from the side, blade pointing left |
+| `src/assets/sims/druck/wagenheber.webp` | `druck`: Hydraulik, Üben | Scherenheber gezeichnet; noch nicht geliefert (Runde 173); Prompt: A hydraulic bottle jack for cars in red painted steel with its pump handle, seen from a slight angle |
+| `src/assets/sims/druck/bagger.webp` | `druck`: Hydraulik, Üben | Bagger mit Arm gezeichnet; noch nicht geliefert (Runde 173); Prompt: A compact yellow excavator with visible hydraulic cylinders on the arm, side view, empty cab |
+| `src/assets/sims/druck/spritzen-schlauch.webp` | `druck`: Hydraulik, Halm, Üben | zwei Zylinder mit Schlauch gezeichnet; noch nicht geliefert (Runde 173); Prompt: Two clear plastic syringes of clearly different diameters without needles, connected at their tips by a short transparent tube filled with blue water |
+| `src/assets/sims/druck/saugnapf.webp` | `druck`: Halbkugeln, Üben | Saugnapf gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single large rubber suction cup lifter with a handle, seen from a slight angle |
+| `src/assets/sims/druck/staudamm.webp` | `druck`: Wasser, Gefäße | Querschnitt einer Staumauer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A scale model cutaway of a concrete gravity dam that is much thicker at the bottom than at the top, with blue water on one side |
+| `src/assets/sims/druck/schwengelpumpe.webp` | `druck`: Halm, Üben | Pumpe mit Schwengel gezeichnet; noch nicht geliefert (Runde 173); Prompt: An old cast iron hand water pump with a long lever handle and spout |
+| `src/assets/sims/druck/autoreifen.webp` | `druck`: Messen | Reifen mit Felge gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single car tyre on a plain alloy wheel, slightly angled front view |
+| `src/assets/sims/druck/tiefenmesser.webp` | `druck`: Wasser, Üben | Messgerät am Band gezeichnet; noch nicht geliefert (Runde 173); Prompt: A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text |
+
 ## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
 
 Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
@@ -1890,6 +1922,37 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`: Sonnenbrille in „Runde 6“
 | polarisation | `src/assets/sims/polarisation/see.webp` | 1600 × 900, deckend | „Reflexion und Sonnenbrille“: Hintergrund der Szene (wie `object-fit: cover`, Uferlinie knapp über der Wasserlinie), Schleier hell 28 %, dunkel 45 % | gezeichneter Himmel und See mit Wellen |
 | polarisation | `src/assets/sims/polarisation/landschaft-ohne-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: Foto ohne Filter | gezeichneter Himmel, Wolke, Hügel |
 | polarisation | `src/assets/sims/polarisation/landschaft-mit-filter.webp` | 800 × 600, deckend | „Blauer Himmel und Polfilter“: wird je nach Filterwinkel über das Foto ohne Filter geblendet (Anteil (1 − Helligkeit)/0,75); ist der Himmel heller als ohne Filter, liegt ein heller Schleier darüber | wie oben |
+
+## Ausbau `polarisation` (25.12.2026)
+
+Fotos in Kacheln unter den Ansichten und bei den Übungsaufgaben. Alle haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Neue Bilder: `docs/BILDER-WUNSCHLISTE.md`, Runde 174 (Prompts dort).
+
+| Schlüssel | Datei | Herkunft | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `speaker` | `src/assets/sims/polarisation/lautsprecher.webp` | Kopie aus `src/assets/sims/schall/lautsprecher.webp` (Prompt dort) | Welle, Üben | gezeichnet: Lautsprecherbox |
+| `fork` | `src/assets/sims/polarisation/stimmgabel.webp` | Kopie aus `src/assets/sims/schall/stimmgabel.webp` (Prompt dort) | Welle, Üben | gezeichnet: Stimmgabel |
+| `radio` | `src/assets/sims/polarisation/radio.webp` | Kopie aus `src/assets/sims/em-spektrum/radio.webp` (Prompt dort) | Welle, Üben | gezeichnet: Radio |
+| `phone` | `src/assets/sims/polarisation/handy.webp` | Kopie aus `src/assets/sims/datenmengen/handy.webp` (Prompt dort) | LCD, Üben | gezeichnet: Handy |
+| `monitor` | `src/assets/sims/polarisation/monitor.webp` | Kopie aus `src/assets/sims/computer-aufbau/monitor.webp` (Prompt dort) | LCD, Üben | gezeichnet: Monitor |
+| `camera` | `src/assets/sims/polarisation/kamera.webp` | Kopie aus `src/assets/sims/computer-aufbau/kamera.webp` (Prompt dort) | Himmel, Üben | gezeichnet: Kamera |
+| `eye` | `src/assets/sims/polarisation/auge.webp` | Kopie aus `src/assets/sims/laser/auge.webp` (Prompt dort) | Kino | gezeichnet: Auge |
+| `sun` | `src/assets/sims/polarisation/sonne.webp` | Kopie aus `src/assets/sims/laser/sonne.webp` (Prompt dort) | Himmel | gezeichnet: Sonne |
+| `clouds` | `src/assets/sims/polarisation/wolkenhimmel.webp` | Kopie aus `src/assets/sims/solarzelle/wolkenhimmel.webp` (Prompt dort) | Üben | gezeichnet: Wolken |
+| `diamond` | `src/assets/sims/polarisation/diamant.webp` | Kopie aus `src/assets/sims/hess/diamant.webp` (Prompt dort) | Üben (Brewster-Winkel) | gezeichnet: Diamant |
+| `fish` | `src/assets/sims/polarisation/fisch.webp` | Kopie aus `src/assets/sims/brechung/fisch.webp` (Prompt dort) | Spiegelung, Huygens, Üben | gezeichnet: Fisch |
+| `laser` | `src/assets/sims/polarisation/laser.webp` | Kopie aus `src/assets/sims/brechung/laser.webp` (Prompt dort) | Huygens | gezeichnet: Laser |
+| `prisma` | `src/assets/sims/polarisation/prisma.webp` | Kopie aus `src/assets/sims/laser/prisma.webp` (Prompt dort) | Spiegelung, Huygens | gezeichnet: Prisma |
+| `film` | `src/assets/sims/polarisation/polfilterfolien.webp` | Runde 174, noch offen | Filter (Ansicht), Üben | zwei getönte Folien |
+| `camfilter` | `src/assets/sims/polarisation/kamera-polfilter.webp` | Runde 174, noch offen | Filter, Himmel, Üben | runde Fassung |
+| `watch` | `src/assets/sims/polarisation/digitaluhr.webp` | Runde 174, noch offen | LCD, Üben | Uhr mit Anzeigefeld |
+| `wetroad` | `src/assets/sims/polarisation/nasse-strasse.webp` | Runde 174, noch offen | Spiegelung, Üben | Straße mit Sonne |
+| `window` | `src/assets/sims/polarisation/schaufenster.webp` | Runde 174, noch offen | Spiegelung, Üben | Fensterscheibe |
+| `rope` | `src/assets/sims/polarisation/seil-am-zaun.webp` | Runde 174, noch offen | Welle, Üben | Seil zwischen zwei Latten |
+| `antenna` | `src/assets/sims/polarisation/dachantenne.webp` | Runde 174, noch offen | Welle, Üben | Antennenstäbe |
+| `bee` | `src/assets/sims/polarisation/biene.webp` | Runde 174, noch offen | Himmel | gezeichnete Biene |
+| `stress` | `src/assets/sims/polarisation/spannungsoptik.webp` | Runde 174, noch offen | Filter (Versuch zwischen Filtern) | Kunststoffstück mit Ringen |
+| `projector` | `src/assets/sims/polarisation/projektor-3d.webp` | Runde 174, noch offen | Kino, Üben | Projektor mit Linse |
+| `glassstack` | `src/assets/sims/polarisation/glasplattenstapel.webp` | Runde 174, noch offen | Spiegelung, Üben | schräge Platten |
 
 ## Runde 6 · Elektromagnetisches Spektrum (eingebaut 02.12.2026)
 
