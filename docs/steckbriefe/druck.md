@@ -36,3 +36,7 @@ Modellgrenzen: Auflageflächen und Elefant (5 t, 0,48 m²) sind gerundete Richtw
 Quellen: Dichten, Normdruck und Verdampfungswärme sind Lehrbuch- und Tabellenwerte aus dem Gedächtnis (keine Tabelle in dieser Sitzung nachgeschlagen), ebenso die Vergleichswerte 705 hPa, 337 hPa und die Dampfdruckpunkte in den Tests.
 
 Bilder: 16 vorhandene und 14 aus anderen Simulationen übernommene Fotos, 11 neue in Runde 173 (`docs/BILDER-WUNSCHLISTE.md`); überall gezeichnete Ersatzgrafik.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten und deutsches Lernmaterial nachgerechnet, ebenso Normatmosphäre auf der Zugspitze (705 hPa); alle Ansichten am Computer und Handy angesehen.
+- Offen: Auflageflächen und Elefant sind Richtwerte; Tastaturbedienung und Screenreader.
