@@ -27,7 +27,7 @@ function strip(v: View, r: Rect, p: Params, tripped: boolean): void {
   HOME.forEach((d, i) => {
     const on = p[d];
     const c: Rect = { x: r.x + (i % cols) * cw + 2, y: r.y + head + Math.floor(i / cols) * ch + 2, w: cw - 4, h: ch - 4 };
-    const live = on && !tripped;
+    const live = on && (v.veiled || !tripped);
     box(v, c, { fill: withAlpha(on ? (live ? okColor(v) : hotColor(v)) : th.text, on ? 0.13 : 0.03), stroke: on ? (live ? okColor(v) : hotColor(v)) : withAlpha(th.text, 0.2), width: on ? 2 : 1 });
     const picH = c.h - 34;
     if (picH >= 24) {

@@ -67,23 +67,23 @@ function scene(v: View, r: Rect, p: Params, s: ProtectState): void {
   tag(v, 'L', lx + 10, yL, '#8a5a2b');
   tag(v, 'N', lx + 10, yN, coldColor(v));
   if (p.pe) tag(v, 'PE', lx + 12, yP, okColor(v));
-  // Schalter im Kasten: Sicherung in L, FI um L und N
-  switchBox(v, x0 + 8, yL - 12, boxW, `${BREAKER}\u00a0A`, s.c.breaker);
-  if (p.fi) switchBox(v, x0 + 14 + boxW, yL - 12, boxW - 14, 'FI', s.c.rcd);
   if (!s.off) {
     flow(v, [[x0, yL], [gx + 4, yL]], 40, '#8a5a2b', 30, 3);
     flow(v, [[gx + 4, yN], [x0, yN]], 40, coldColor(v), 30, 3);
   }
+  // Schalter im Kasten: Sicherung in L, FI um L und N
+  switchBox(v, x0 + 8, yL - 12, boxW, `${BREAKER}\u00a0A`, s.c.breaker);
+  if (p.fi) switchBox(v, x0 + 14 + boxW, yL - 12, boxW - 14, 'FI', s.c.rcd);
   if (fall === 'defekt' && p.fehl) {
     wire(v, [[gx + 4, yL], [gx + 20, yL + 14], [gx + 14, yL + 18], [gx + 30, yL + 32]], warnColor(v), 3);
-    tag(v, v.tr('fault'), gx + gw / 2, gy + gh * 0.55, warnColor(v), r);
+    tag(v, v.tr('fault'), gx + gw * (s.touching && v.compact ? 0.05 : 0.5), gy + gh * 0.55, warnColor(v), r);
   }
   if (fall === 'ueberlast') {
     const sw = Math.min(r.x + r.w - (gx + gw) - 10, 190);
     drawStripPhoto(v, { x: gx + gw + 6, y: gy + 6, w: sw, h: gh * 0.55 });
     tag(v, v.tr('overloadTag'), gx + gw + 6 + sw / 2, gy + gh * 0.75, hotColor(v), r);
   }
-  tag(v, v.tr('casing'), gx + gw / 2, gy - 13, th.text, r);
+  tag(v, v.tr('casing'), gx + gw * (s.touching && v.compact ? 0.15 : 0.5), gy - 13, th.text, r);
   ground(v, r.x + 4, r.x + r.w - 4, floor);
   if (fall !== 'ueberlast') {
     const ph = Math.min(r.h - 36, gh * 1.75);
@@ -118,6 +118,9 @@ function drawStripPhoto(v: View, r: Rect): void {
   }
 }
 
+/** Unterschied mit passender Einheit (mA, ab 1 A in A). */
+export const diffText = (v: View, mA: number): string => (mA >= 1000 ? `${nf(v, mA / 1000, 0)}\u00a0A` : `${nf(v, mA, 0)}\u00a0mA`);
+
 /** „Stromwaage“ des FI: Hinstrom und Rückstrom als Balken, dazu der Unterschied. */
 function balance(v: View, r: Rect, s: ProtectState): void {
   box(v, r);
@@ -139,11 +142,11 @@ function balance(v: View, r: Rect, s: ProtectState): void {
     g.fillStyle = withAlpha(col, 0.85);
     g.fill();
     g.restore();
-    text(v, `${v.veiled ? '?' : nf(v, I, 3)}\u00a0A`, r.x + r.w - 6, y + h / 2 + 4, { size: 12.5, weight: 600, align: 'right' });
+    text(v, `${v.veiled ? '?' : nf(v, I, I > 20 ? 0 : 3)}\u00a0A`, r.x + r.w - 6, y + h / 2 + 4, { size: 12.5, weight: 600, align: 'right' });
   });
   const y = r.y + 28 + 2 * (h + 8) + 14;
   const bad = s.c.diffMA >= RCD_LIMIT;
-  line(v, v.tr('diff', { d: v.veiled ? '?' : nf(v, s.c.diffMA, 0) }), r.x + 8, y, r.w - 16, { size: 13.5, weight: 700, color: v.veiled ? v.th.text : bad ? hotColor(v) : okColor(v) });
+  line(v, v.tr('diff', { d: v.veiled ? '?\u00a0mA' : diffText(v, s.c.diffMA) }), r.x + 8, y, r.w - 16, { size: 13.5, weight: 700, color: v.veiled ? v.th.text : bad ? hotColor(v) : okColor(v) });
   if (r.y + r.h - y > 20) line(v, v.tr('diffLimit'), r.x + 8, y + 18, r.w - 16, { size: 12, color: v.th.muted });
   segment(v, r.x + 8, y - 16, r.x + r.w - 8, y - 16, withAlpha(v.th.text, 0.15), 1);
   if (s.c.diffMA > 0 && !v.veiled) arrow(v, x + 2 + (s.c.N / max) * w, r.y + 28 + 2 * h + 12, x + 2 + (s.c.L / max) * w, r.y + 28 + 2 * h + 12, hotColor(v), 2);

@@ -110,9 +110,11 @@ export function drawGefahr(v: View, r: Rect, p: Params, chart: Chart): void {
   chart({ x: lay.b.x, y: lay.b.y + lh, w: lay.b.w, h: lay.b.h - lh }, { x: [0, 250], y: [0, 250], xLabel: 'U (V)', yLabel: 'I (mA)' }, (plot) => {
     plot.hline(50, { color: hotColor(v), width: 1.2, dash: [5, 4] });
     plot.hline(10, { color: okColor(v), width: 1.2, dash: [2, 3] });
+    // Die Geraden würden in Aufgaben die gesuchte Stromstärke verraten
+    if (v.veiled) return;
     plot.segment([0, 0], [250, 250 / 3], { color: warnColor(v), width: p.nass ? 1.8 : 3.5 });
     plot.segment([0, 0], [250, 250], { color: coldColor(v), width: p.nass ? 3.5 : 1.8 });
-    if (!v.veiled && s.U <= 250) plot.point(s.U, s.mA, { color: v.th.text, radius: 5 });
+    if (s.U <= 250) plot.point(s.U, s.mA, { color: v.th.text, radius: 5 });
   });
   table(v, lay.t, {
     head: [v.tr('col_source'), v.tr('dry'), v.tr('wet')],

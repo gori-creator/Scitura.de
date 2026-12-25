@@ -15,8 +15,8 @@ function scene(v: View, r: Rect, p: Params): void {
   const g = v.g;
   const th = v.th;
   const floor = r.y + r.h - 14;
-  const y1 = r.y + r.h * 0.4;
-  const y2 = r.y + r.h * 0.56;
+  const y1 = r.y + r.h * 0.5;
+  const y2 = r.y + r.h * 0.66;
   if (!cover(v, 'lineSky', { ...r, h: floor - r.y })) {
     g.fillStyle = withAlpha(th.series[0]!, 0.1);
     g.fillRect(r.x, r.y, r.w, floor - r.y);
@@ -52,7 +52,7 @@ function scene(v: View, r: Rect, p: Params): void {
     tag(v, lab, r.x + 46, y - 12, th.text);
   }
   const k = p.kon as Contact;
-  const col = k === 'eins' ? okColor(v) : hotColor(v);
+  const col = v.veiled ? v.th.muted : k === 'eins' ? okColor(v) : hotColor(v);
   const bx = r.x + r.w * 0.42;
   const by = y1 + bend(bx);
   if (k === 'eins') {

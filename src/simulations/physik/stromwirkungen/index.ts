@@ -9,9 +9,9 @@ import {
   cableResistance,
   householdCurrent,
   layerThickness,
-  MAINS,
   platedMass,
   power,
+  R_PATH,
   type Device,
   type Metal,
 } from './model';
@@ -22,7 +22,7 @@ import { drawGalvanik, AREA } from './scene-galvanik';
 import { drawHaushalt, HOME, onList, totalPower } from './scene-haushalt';
 import { craneState, drawKran } from './scene-kran';
 import { drawQuiz, showSolution, type Verdict } from './scene-quiz';
-import { drawSchutz, protectState } from './scene-schutz';
+import { diffText, drawSchutz, protectState } from './scene-schutz';
 import { birdVoltage, drawVogel } from './scene-vogel';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, MAX_TASK, type CurrentTask } from './tasks';
@@ -296,10 +296,10 @@ export default defineSimulation({
       } else if (p.mode === 'schutz') {
         const s = protectState(p, touched);
         const c = s.c;
-        if (s.touching) ctx.readout('Ib', tr('IbVal', { I: fmt.num(c.bodyMA, 0), R: fmt.num(MAINS / 0.115, 0) }));
+        if (s.touching) ctx.readout('Ib', tr('IbVal', { I: fmt.num(c.bodyMA, 0), R: fmt.num(R_PATH, 0) }));
         ctx.readout('fuse', ctx.t(c.breaker ? 'breakerTrip' : 'breakerHolds'));
         ctx.readout('fiS', !p.fi ? ctx.t('fiOff') : ctx.t(c.rcd ? 'fiTrip' : 'fiStay'));
-        ctx.readout('I', tr('diff', { d: fmt.num(c.diffMA, 0) }));
+        ctx.readout('I', tr('diff', { d: diffText(view(), c.diffMA) }));
       } else if (p.mode === 'vogel') {
         const U = birdVoltage(p);
         ctx.readout('I', p.kon === 'eins' ? tr('vEins', { U: fmt.num(U * 1000, 1) }) : ctx.t(p.kon === 'zwei' ? 'vZwei' : 'vBoden'));
