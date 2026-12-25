@@ -21,41 +21,70 @@ $$
 
 A larger capacitance or a larger inductance makes the oscillation slower. Four times the capacitance means twice the period.
 
-### Damping
+### Damping: three cases
 
-Every real circuit has a resistance $R$. There, part of the energy is turned into **heat** on every cycle, and the amplitude decreases. With weak damping the circuit keeps oscillating, just smaller and smaller (decay constant $\delta = \frac{R}{2L}$). If $R$ is large enough ($R = 2\sqrt{L/C}$, **critical damping**), the capacitor discharges without overshooting. Even larger resistances give the **overdamped** case.
+Every real circuit has a resistance $R$. There energy turns into **heat** and the oscillation dies away. The decay constant is $\delta = \frac{R}{2L}$, the **critical resistance** $R_c = 2\sqrt{L/C}$.
 
-### Compared with a spring pendulum
+| Case | Condition | Behaviour |
+|---|---|---|
+| underdamped | $R < R_c$ | oscillates with shrinking amplitude, $T_d = \frac{2\pi}{\sqrt{1/(LC) - \delta^2}}$ |
+| critically damped | $R = R_c$ | returns fastest without overshoot |
+| overdamped | $R > R_c$ | discharges without oscillating, and **more slowly** the larger $R$ is |
 
-An LC circuit and a spring pendulum obey the same equation. The charge $Q$ corresponds to the displacement $s$, the current $I$ to the velocity $v$, the inductance $L$ to the mass $m$ (inertia) and $\frac{1}{C}$ to the spring constant $D$. The energy in the electric field corresponds to the elastic energy, the energy in the magnetic field to the kinetic energy.
+In the simulation $R$ within 0.1 % of $R_c$ counts as critical. The view **Damping** also shows how long it takes until the charge stays below 5 %. This time is shortest a little below $R_c$, because a small overshoot is allowed there. The steps in the curve appear when one more swing slips below the 5 % limit.
+
+### Comparison with the spring pendulum
+
+LC circuit and spring pendulum obey the same equation.
+
+| LC circuit | Spring pendulum |
+|---|---|
+| charge $q$ | displacement $s$ |
+| current $I$ | velocity $v$ |
+| inductance $L$ | mass $m$ (inertia) |
+| $1/C$ | spring constant $D$ |
+| resistance $R$ | friction |
+| energy in the electric field | elastic energy |
+| energy in the magnetic field | kinetic energy |
+
+More about the mechanical side: [spring pendulum](../../oscillations-and-waves/spring-pendulum/).
 
 ### Self-induction
 
-If the current in a coil changes, its magnetic field changes, and a voltage is induced in the coil itself that opposes the change (Lenz's law): $u_L = -L \cdot \frac{\Delta I}{\Delta t}$. The unit of inductance is the **henry**, $1\,\text{H} = 1\,\frac{\text{V}\,\text{s}}{\text{A}}$.
+When the current in a coil changes, its magnetic field changes and a voltage is induced in the coil itself that opposes the change (Lenz's law): $u_\text{ind} = -L \cdot \frac{\Delta I}{\Delta t}$. The unit of inductance is the **henry**, $1\,\text{H} = 1\,\frac{\text{V}\,\text{s}}{\text{A}}$. The simulation shows the voltage **across** the coil with the sign $u_L = +L \cdot \frac{\Delta I}{\Delta t}$: positive while the current rises, negative while it falls.
 
-- **Switching on:** the current through the coil only rises gradually, $I(t) = I_0 \cdot (1 - e^{-t/\tau})$ with the time constant $\tau = \frac{L}{R}$. A lamp with a coil lights up later than a lamp with an equal resistor.
-- **Switching off:** the coil keeps driving the current. If it flows through another branch, a large voltage can appear there briefly (spark at the switch, a glow lamp flashes).
+Two branches sit side by side: a coil with lamp 1 and a resistor with lamp 2, each branch with resistance $R$.
 
-The magnetic field of a coil carrying a current stores the energy $W = \frac{1}{2} L I^2$.
+- **Switching on:** $I(t) = I_0 \cdot (1 - e^{-t/\tau})$ with $\tau = \frac{L}{R}$ and $I_0 = U_0/R$. Lamp 1 lights up later than lamp 2.
+- **Switching off:** the source is disconnected and the coil current keeps flowing through **both** branches: $I(t) = I_0 \cdot e^{-t/\tau}$ with $\tau = \frac{L}{2R}$. Lamp 2 carries it backwards, and the coil initially has $2 U_0$ across it. Without the second branch a much larger voltage and a spark at the switch appear.
 
-### Resonance: how a radio picks a station
+The magnetic field stores the energy $W = \frac{1}{2} L I^2$. The basics are shown in [electromagnetic induction](../../electricity-and-magnetism/electromagnetic-induction/).
 
-All stations produce tiny alternating voltages in the antenna at the same time. The LC circuit in the radio, however, only responds strongly at its **natural frequency** $f_0 = \frac{1}{2\pi\sqrt{LC}}$ – that is **resonance**. A variable capacitor changes $C$ and so $f_0$: a smaller $C$ gives a higher frequency. The smaller the resistance in the circuit, the narrower the resonance curve and the better the radio separates neighbouring stations (**selectivity**).
+### Driving and resonance: how a radio picks a station
+
+In the aerial all stations create tiny alternating voltages at the same time. The circuit only responds strongly near its **natural frequency** $f_0 = \frac{1}{2\pi\sqrt{LC}}$. A variable capacitor changes $C$ and thus $f_0$: a smaller $C$ gives a higher frequency. The **quality factor** $Q = \frac{\sqrt{L/C}}{R}$ says how sharp the selection is; the width of the curve between the points with $I = I_\text{max}/\sqrt{2}$ is $\Delta f = \frac{R}{2\pi L}$. How a driver forces a system is shown in [driven oscillation](../../oscillations-and-waves/driven-oscillation-resonance/), phasor diagrams of the series circuit in [AC circuits](../../electricity-and-magnetism/ac-circuits-phasors/), and where radio waves belong in the [electromagnetic spectrum](../../oscillations-and-waves/electromagnetic-spectrum/).
 
 ### Feedback: undamped oscillations
 
-Every real LC circuit loses energy in its resistance, so the oscillation dies away. In the **Meissner circuit** the oscillation itself controls an amplifier (transistor) that supplies energy from the battery at the right moment. The oscillation builds up until supply and loss are equal. This is how transmitters, quartz clocks and radio chips produce steady oscillations.
+In the **Meissner circuit** the oscillation itself controls an amplifier (transistor) that supplies energy from the battery in step until supply and loss are equal. This is how transmitters, quartz clocks and radio chips produce steady oscillations. The build-up shown in the simulation is a **simplified picture** (not a circuit model).
+
+### Limits of the model
+
+- Capacitor, coil and resistor are ideal: no losses except in $R$, no radiation, no saturation of the iron core.
+- $L = 500\,\text{H}$ is a very large, idealised coil so that you can follow the oscillation.
+- The lamps are treated as constant resistors; real filament lamps change their resistance as they heat up.
+- The stations are invented; the radio is just a series LC circuit.
 
 ## Try it
 
-1. Press **Charge and release** and watch the energy bars. When is all the energy in the coil?
-2. Make the capacitance four times as large. What happens to the period? [C = 160 µF](?C=160)
-3. Set a resistance. Where does the energy go? [Weakly damped](?R=400) · [Critically damped](?R=7070)
-4. Compare with the spring pendulum: which quantity of the pendulum corresponds to the current? [Spring pendulum](?mode=pendel)
-5. **Self-induction:** flip the switch and watch the two lamps, then switch off again. [Self-induction](?mode=spule)
+1. Press **Charge and release** and switch to the **Energy** graph. When is all the energy in the coil? [Energy](?bild=energie)
+2. Predict what four times the capacitance does. [Thomson graph](?bild=thomson)
+3. Compare the three damping cases. Does more resistance always make the discharge faster? [Damping](?mode=daempf&R=1000) · [Strongly overdamped](?mode=daempf&C=200&Lh=100&R=8000)
+4. Match with the spring pendulum: which quantity corresponds to the current? [Spring pendulum](?mode=pendel)
+5. **Self-induction:** switch on, then off, and watch both lamps. [Switching on](?mode=spule) · [Switching off](?mode=spule&sw=aus&tz=0)
 6. **Radio:** set the variable capacitor so that you hear “Classical”. What happens with a large resistance? [Radio](?mode=radio&dc=127&rr=20) · [Poor selectivity](?mode=radio&dc=127&rr=200)
-7. **Feedback:** compare the oscillation [without](?mode=rueck&R=400&rk=0) and [with](?mode=rueck&R=400&rk=1) the amplifier.
-8. **Practice:** [six kinds of tasks](?mode=ueben&qn=1) with a score.
+7. **Feedback:** compare the oscillation [without](?mode=rueck&R=400&rk=0) and [with](?mode=rueck&R=400&rk=1) an amplifier.
+8. **Practise:** [twelve kinds of tasks](?mode=ueben&qn=1) on two levels.
 
 ## Exercises
 
@@ -114,12 +143,35 @@ $C = \frac{1}{4\pi^2 f^2 L} = \frac{1}{4\pi^2 \cdot (8 \cdot 10^5)^2 \cdot 2 \cd
 
 </details>
 
+### Exercise 6: damping
+
+A series LC circuit has $L = 400\,\text{H}$, $C = 100\,\mu\text{F}$ and $R = 400\,\Omega$. Calculate the critical resistance and the damped period. [Check](?mode=daempf&Lh=400&C=100&R=400&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$R_c = 2\sqrt{L/C} = 4000\,\Omega$, so the circuit oscillates. $\delta = \frac{R}{2L} = 0.5\,\text{s}^{-1}$, $\omega_0^2 = \frac{1}{LC} = 25\,\text{s}^{-2}$, $T_d = \frac{2\pi}{\sqrt{25 - 0.25}}\,\text{s} \approx 1.263\,\text{s}$.
+
+</details>
+
+### Exercise 7: switching off a coil
+
+In the two-branch set-up, $L = 400\,\text{H}$, $R = 100\,\Omega$ per branch and $U_0 = 10\,\text{V}$. The current has reached its final value, then the source is disconnected. Which voltage is across the coil at once, and how large is the current after $2\,\text{s}$? [Check](?mode=spule&sw=aus&Lh=400&Rz=100&U0=10&tz=0.5&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$I_0 = \frac{U_0}{R} = 100\,\text{mA}$. When switching off the resistance in the loop is $2R$, so the magnitude of the coil voltage is $2 R I_0 = 20\,\text{V}$. $\tau = \frac{L}{2R} = 2\,\text{s}$, so $I = I_0 \cdot e^{-1} \approx 36.8\,\text{mA}$.
+
+</details>
+
 ## Ideas for the classroom
 
 - **Use:** upper secondary (induction and electromagnetic oscillations, often advanced course). Well prepared by the simulations on the capacitor and on induction.
-- **Use the analogy:** first review the spring pendulum, then match the quantities in pairs. The table appears under “Results” in the part “Compared with a spring pendulum”.
-- **Slow motion:** the values are chosen so that the circuit makes about one oscillation per second (as with an iron-core coil in a school experiment). With “Slow motion ¼” the four phases are easy to discuss.
+- **Use the analogy:** first review the spring pendulum, then match the quantities in pairs. The view “Compared with a spring pendulum” shows the pairs with their values.
+- **Slow motion:** the values are chosen so that the circuit makes about one oscillation per second (as with an iron-core coil in a school experiment). With “Slow motion ¼” or the slider “Instant” the four phases are easy to discuss.
 - **Common pitfalls:**
   - “When the capacitor is empty, no current flows.” – That is exactly when the current is largest.
+  - “More resistance always makes the oscillation vanish faster.” – In the overdamped case it is the other way round.
   - In an undamped circuit no energy is lost; it only changes place.
   - When switching off, many expect the current to be zero at once. The coil keeps driving it, and the current in the second lamp reverses its direction.

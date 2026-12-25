@@ -21,41 +21,70 @@ $$
 
 Größere Kapazität oder größere Induktivität machen die Schwingung langsamer. Vierfache Kapazität bedeutet doppelte Periodendauer.
 
-### Dämpfung
+### Dämpfung: drei Fälle
 
-Jeder echte Schwingkreis hat einen Widerstand $R$. Dort wird bei jedem Durchgang ein Teil der Energie in **Wärme** umgewandelt, die Amplitude nimmt ab. Bei schwacher Dämpfung schwingt der Kreis weiter, nur immer kleiner (Abklingkonstante $\delta = \frac{R}{2L}$). Ist $R$ groß genug ($R = 2\sqrt{L/C}$, **aperiodischer Grenzfall**), entlädt sich der Kondensator ohne Überschwingen. Noch größere Widerstände ergeben den **Kriechfall**.
+Jeder echte Schwingkreis hat einen Widerstand $R$. Dort wird Energie in **Wärme** umgewandelt, die Schwingung klingt ab. Die Abklingkonstante ist $\delta = \frac{R}{2L}$, der **Grenzwiderstand** $R_c = 2\sqrt{L/C}$.
+
+| Fall | Bedingung | Verhalten |
+|---|---|---|
+| Schwingfall | $R < R_c$ | schwingt mit abnehmender Amplitude, $T_d = \frac{2\pi}{\sqrt{1/(LC) - \delta^2}}$ |
+| aperiodischer Grenzfall | $R = R_c$ | kehrt am schnellsten ohne Überschwingen zurück |
+| Kriechfall | $R > R_c$ | entlädt sich ohne Schwingung, und **langsamer**, je größer $R$ ist |
+
+In der Simulation gilt $R$ auf 0,1 % genau bei $R_c$ als Grenzfall. Die Ansicht **Dämpfung** zeigt auch, wie lange es dauert, bis die Ladung dauerhaft unter 5 % bleibt. Diese Zeit ist etwas unterhalb von $R_c$ am kürzesten, weil dort ein kleines Überschwingen erlaubt ist. Die Stufen in der Kurve entstehen, wenn ein weiterer Ausschlag unter die 5-%-Grenze rutscht.
 
 ### Vergleich mit dem Federpendel
 
-Schwingkreis und Federpendel gehorchen derselben Gleichung. Die Ladung $Q$ entspricht der Auslenkung $s$, die Stromstärke $I$ der Geschwindigkeit $v$, die Induktivität $L$ der Masse $m$ (Trägheit) und $\frac{1}{C}$ der Federhärte $D$. Die Energie im elektrischen Feld entspricht der Spannenergie, die im Magnetfeld der Bewegungsenergie.
+Schwingkreis und Federpendel gehorchen derselben Gleichung.
+
+| Schwingkreis | Federpendel |
+|---|---|
+| Ladung $q$ | Auslenkung $s$ |
+| Stromstärke $I$ | Geschwindigkeit $v$ |
+| Induktivität $L$ | Masse $m$ (Trägheit) |
+| $1/C$ | Federhärte $D$ |
+| Widerstand $R$ | Reibung |
+| Energie im elektrischen Feld | Spannenergie |
+| Energie im Magnetfeld | Bewegungsenergie |
+
+Mehr zur mechanischen Seite: [Federpendel](../../schwingungen-und-wellen/federpendel/).
 
 ### Selbstinduktion
 
-Ändert sich der Strom in einer Spule, ändert sich ihr Magnetfeld, und in der Spule selbst wird eine Spannung induziert, die der Änderung entgegenwirkt (Lenzsche Regel): $u_L = -L \cdot \frac{\Delta I}{\Delta t}$. Die Einheit der Induktivität ist das **Henry**, $1\,\text{H} = 1\,\frac{\text{V}\,\text{s}}{\text{A}}$.
+Ändert sich der Strom in einer Spule, ändert sich ihr Magnetfeld, und in der Spule selbst wird eine Spannung induziert, die der Änderung entgegenwirkt (Lenzsche Regel): $u_\text{ind} = -L \cdot \frac{\Delta I}{\Delta t}$. Die Einheit der Induktivität ist das **Henry**, $1\,\text{H} = 1\,\frac{\text{V}\,\text{s}}{\text{A}}$. Die Simulation zeigt die Spannung **an** der Spule mit dem Vorzeichen $u_L = +L \cdot \frac{\Delta I}{\Delta t}$: positiv beim Ansteigen, negativ beim Abfallen des Stroms.
 
-- **Einschalten:** Der Strom durch die Spule steigt nur allmählich an, $I(t) = I_0 \cdot (1 - e^{-t/\tau})$ mit der Zeitkonstante $\tau = \frac{L}{R}$. Eine Lampe mit Spule leuchtet später auf als eine Lampe mit gleich großem Widerstand.
-- **Ausschalten:** Die Spule treibt den Strom weiter. Fließt er über einen anderen Zweig, kann dort kurz eine große Spannung entstehen (Funke am Schalter, Glimmlampe blitzt).
+Zwei Zweige liegen nebeneinander: Spule mit Lampe 1 und Widerstand mit Lampe 2, jeder Zweig mit dem Widerstand $R$.
 
-Im Magnetfeld einer stromdurchflossenen Spule steckt die Energie $W = \frac{1}{2} L I^2$.
+- **Einschalten:** $I(t) = I_0 \cdot (1 - e^{-t/\tau})$ mit $\tau = \frac{L}{R}$ und $I_0 = U_0/R$. Lampe 1 leuchtet später auf als Lampe 2.
+- **Ausschalten:** Die Quelle ist abgetrennt, der Spulenstrom läuft durch **beide** Zweige weiter: $I(t) = I_0 \cdot e^{-t/\tau}$ mit $\tau = \frac{L}{2R}$. Lampe 2 wird rückwärts durchflossen, an der Spule liegen anfangs $2 U_0$. Ohne zweiten Zweig entsteht eine viel größere Spannung und ein Funke am Schalter.
 
-### Resonanz: So wählt ein Radio den Sender
+Im Magnetfeld steckt die Energie $W = \frac{1}{2} L I^2$. Die Grundlagen dazu zeigt die [elektromagnetische Induktion](../../elektrizitaetslehre/elektromagnetische-induktion/).
 
-In der Antenne erzeugen alle Sender gleichzeitig winzige Wechselspannungen. Der Schwingkreis im Radio schwingt aber nur bei seiner **Eigenfrequenz** $f_0 = \frac{1}{2\pi\sqrt{LC}}$ kräftig mit – das ist **Resonanz**. Mit einem Drehkondensator verändert man $C$ und damit $f_0$: Kleineres $C$ ergibt eine höhere Frequenz. Je kleiner der Widerstand im Kreis, desto schmaler ist die Resonanzkurve und desto besser trennt das Radio benachbarte Sender (**Trennschärfe**).
+### Anregung und Resonanz: So wählt ein Radio den Sender
+
+In der Antenne erzeugen alle Sender gleichzeitig winzige Wechselspannungen. Der Schwingkreis schwingt aber nur nahe seiner **Eigenfrequenz** $f_0 = \frac{1}{2\pi\sqrt{LC}}$ kräftig mit. Mit einem Drehkondensator verändert man $C$ und damit $f_0$: Kleineres $C$ ergibt eine höhere Frequenz. Die **Güte** $Q = \frac{\sqrt{L/C}}{R}$ sagt, wie scharf die Auswahl ist; die Breite der Kurve zwischen den Stellen mit $I = I_\text{max}/\sqrt{2}$ ist $\Delta f = \frac{R}{2\pi L}$. Wie ein Erreger ein System antreibt, zeigt die [erzwungene Schwingung](../../schwingungen-und-wellen/erzwungene-schwingung-resonanz/), Zeigerdiagramme zum Reihenschwingkreis zeigt [Wechselstrom](../../elektrizitaetslehre/wechselstromkreise-zeigerdiagramm/). Wohin die Radiowellen gehören, zeigt das [elektromagnetische Spektrum](../../schwingungen-und-wellen/elektromagnetisches-spektrum/).
 
 ### Rückkopplung: ungedämpfte Schwingungen
 
-Jeder echte Schwingkreis verliert Energie im Widerstand, die Schwingung klingt ab. In der **Meißner-Schaltung** steuert die Schwingung selbst einen Verstärker (Transistor), der im richtigen Moment Energie aus der Batterie nachliefert. Die Schwingung schaukelt sich auf, bis Zufuhr und Verlust gleich groß sind. So erzeugen Sender, Quarzuhren und Funkchips gleichmäßige Schwingungen.
+In der **Meißner-Schaltung** steuert die Schwingung selbst einen Verstärker (Transistor), der im richtigen Takt Energie aus der Batterie nachliefert, bis Zufuhr und Verlust gleich groß sind. So erzeugen Sender, Quarzuhren und Funkchips gleichmäßige Schwingungen. Der Verlauf des Aufschaukelns in der Simulation ist eine **vereinfachte Darstellung** (kein Schaltungsmodell).
+
+### Grenzen des Modells
+
+- Kondensator, Spule und Widerstand sind ideal: keine Verluste außer in $R$, keine Abstrahlung, kein Sättigen des Eisenkerns.
+- $L = 500\,\text{H}$ ist eine sehr große, idealisierte Spule, damit man den Verlauf verfolgen kann.
+- Die Lampen werden als feste Widerstände gerechnet; echte Glühlampen ändern ihren Widerstand beim Aufheizen.
+- Die Sender sind ausgedacht; das Radio besteht nur aus einem Reihenschwingkreis.
 
 ## Ausprobieren
 
-1. Drücke **Laden und loslassen** und beobachte die Energiebalken. Wann steckt die ganze Energie in der Spule?
-2. Vervierfache die Kapazität. Was passiert mit der Periodendauer? [C = 160 µF](?C=160)
-3. Stelle einen Widerstand ein. Wohin verschwindet die Energie? [Schwach gedämpft](?R=400) · [Aperiodischer Grenzfall](?R=7070)
-4. Vergleiche mit dem Federpendel: Welche Größe beim Pendel entspricht dem Strom? [Federpendel](?mode=pendel)
-5. **Selbstinduktion:** Lege den Schalter um und beobachte die beiden Lampen, danach schalte wieder aus. [Selbstinduktion](?mode=spule)
+1. Drücke **Laden und loslassen** und schalte auf das Diagramm **Energie**. Wann steckt die ganze Energie in der Spule? [Energie](?bild=energie)
+2. Sage voraus, was vierfache Kapazität bewirkt. [Thomson-Diagramm](?bild=thomson)
+3. Vergleiche die drei Fälle der Dämpfung. Wird das Entladen mit mehr Widerstand immer schneller? [Dämpfung](?mode=daempf&R=1000) · [Deutlicher Kriechfall](?mode=daempf&C=200&Lh=100&R=8000)
+4. Ordne beim Federpendel zu: Welche Größe entspricht dem Strom? [Federpendel](?mode=pendel)
+5. **Selbstinduktion:** Schalte ein, dann aus, und beobachte beide Lampen. [Einschalten](?mode=spule) · [Ausschalten](?mode=spule&sw=aus&tz=0)
 6. **Radio:** Stelle den Drehkondensator so ein, dass du „Klassik“ hörst. Was passiert bei großem Widerstand? [Radio](?mode=radio&dc=127&rr=20) · [Schlechte Trennschärfe](?mode=radio&dc=127&rr=200)
 7. **Rückkopplung:** Vergleiche die Schwingung [ohne](?mode=rueck&R=400&rk=0) und [mit](?mode=rueck&R=400&rk=1) Verstärker.
-8. **Üben:** [Sechs Aufgabenarten](?mode=ueben&qn=1) mit Punktestand.
+8. **Üben:** [Zwölf Aufgabenarten](?mode=ueben&qn=1) auf zwei Niveaus.
 
 ## Aufgaben
 
@@ -114,12 +143,35 @@ $C = \frac{1}{4\pi^2 f^2 L} = \frac{1}{4\pi^2 \cdot (8 \cdot 10^5)^2 \cdot 2 \cd
 
 </details>
 
+### Aufgabe 6: Dämpfung
+
+Ein Reihenschwingkreis hat $L = 400\,\text{H}$, $C = 100\,\mu\text{F}$ und $R = 400\,\Omega$. Berechne den Grenzwiderstand und die gedämpfte Periodendauer. [Nachprüfen](?mode=daempf&Lh=400&C=100&R=400&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$R_c = 2\sqrt{L/C} = 4000\,\Omega$, also schwingt der Kreis. $\delta = \frac{R}{2L} = 0{,}5\,\text{s}^{-1}$, $\omega_0^2 = \frac{1}{LC} = 25\,\text{s}^{-2}$, $T_d = \frac{2\pi}{\sqrt{25 - 0{,}25}}\,\text{s} \approx 1{,}263\,\text{s}$.
+
+</details>
+
+### Aufgabe 7: Ausschalten einer Spule
+
+Im Aufbau mit zwei Zweigen ist $L = 400\,\text{H}$, $R = 100\,\Omega$ je Zweig und $U_0 = 10\,\text{V}$. Der Strom hat seinen Endwert erreicht, dann wird die Quelle abgetrennt. Welche Spannung liegt sofort an der Spule, und wie groß ist der Strom nach $2\,\text{s}$? [Nachprüfen](?mode=spule&sw=aus&Lh=400&Rz=100&U0=10&tz=0.5&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+$I_0 = \frac{U_0}{R} = 100\,\text{mA}$. Beim Ausschalten ist der Widerstand im Kreis $2R$, die Spannung an der Spule also dem Betrag nach $2 R I_0 = 20\,\text{V}$. $\tau = \frac{L}{2R} = 2\,\text{s}$, also $I = I_0 \cdot e^{-1} \approx 36{,}8\,\text{mA}$.
+
+</details>
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Oberstufe (Induktion und elektromagnetische Schwingungen, oft Leistungskurs). Gut vorbereitet durch die Simulationen zum Kondensator und zur Induktion.
-- **Analogie nutzen:** Erst das Federpendel wiederholen, dann die Größen paarweise zuordnen. Die Tabelle erscheint unter „Ergebnisse“ im Teil „Vergleich mit dem Federpendel“.
-- **Zeitlupe:** Die Werte sind so gewählt, dass der Kreis etwa eine Schwingung pro Sekunde macht (wie mit Eisenkernspule im Schulversuch). Mit „Zeitlupe ¼“ lassen sich die vier Phasen gut besprechen.
+- **Analogie nutzen:** Erst das Federpendel wiederholen, dann die Größen paarweise zuordnen. Die Ansicht „Vergleich mit dem Federpendel“ zeigt die Paare mit ihren Werten.
+- **Zeitlupe:** Die Werte sind so gewählt, dass der Kreis etwa eine Schwingung pro Sekunde macht (wie mit Eisenkernspule im Schulversuch). Mit „Zeitlupe ¼“ oder dem Regler „Zeitpunkt“ lassen sich die vier Phasen gut besprechen.
 - **Häufige Stolpersteine:**
   - „Wenn der Kondensator leer ist, fließt kein Strom.“ – Genau dann ist der Strom am größten.
+  - „Mehr Widerstand lässt die Schwingung immer schneller verschwinden.“ – Im Kriechfall ist es umgekehrt.
   - Die Energie geht im ungedämpften Kreis nicht verloren, sie wechselt nur den Ort.
   - Beim Ausschalten erwarten viele, dass der Strom sofort null ist. Die Spule treibt ihn weiter, der Strom in der zweiten Lampe kehrt dabei seine Richtung um.
