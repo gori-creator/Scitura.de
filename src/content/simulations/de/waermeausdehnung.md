@@ -54,6 +54,36 @@ Auch Luft dehnt sich beim Erwärmen aus: Ein Kubikmeter Luft mit 100 °C ist um 
 
 Fast alle Stoffe ziehen sich beim Erstarren zusammen, Wasser dehnt sich dagegen um etwa 9 % aus. Darum platzen volle Flaschen im Gefrierfach, Wasserleitungen frieren auf und Frost sprengt Felsen. Eis ist leichter als Wasser und schwimmt: Von einem Eisberg ragt nur gut ein Zehntel aus dem Meer.
 
+### Ein Loch wird beim Erwärmen größer
+
+Eine Platte mit einem runden Loch wird erwärmt. Manche erwarten, dass das Metall nach innen wächst und das Loch schrumpft. Das stimmt nicht: **Alle Längen im Körper wachsen im gleichen Verhältnis**, auch der Umfang und der Durchmesser des Lochs. Das Loch dehnt sich genau so aus, als wäre es mit demselben Material gefüllt. Ein Loch mit 80 mm Durchmesser in Aluminium wird bei 80 K Erwärmung um $23{,}1 \cdot 10^{-6}\,\tfrac{1}{\text{K}} \cdot 80\,\text{mm} \cdot 80\,\text{K} \approx 0{,}15\,\text{mm}$ weiter. Darum lässt sich ein festsitzender Metalldeckel unter heißem Wasser leichter vom Glas drehen.
+
+### Doppelt so lang, doppelt so viel
+
+$\Delta L$ ist proportional zur Ausgangslänge $L_0$. Jeder Meter eines Stabs wird bei gleicher Erwärmung um dasselbe länger. Ein doppelt so langer Stab hat doppelt so viele Meter und wird daher doppelt so viel länger. Das **Verhältnis** $\Delta L / L_0 = \alpha \cdot \Delta T$ hängt nicht von der Länge ab.
+
+### Teilchen, Masse und Dichte
+
+Die Teilchen selbst werden beim Erwärmen **nicht größer**. Sie schwingen heftiger und halten dadurch im Mittel etwas mehr Abstand. Es kommen keine Teilchen dazu: Die **Masse bleibt gleich**, das Volumen wächst, also sinkt die **Dichte**.
+
+### Längen- und Volumenausdehnung
+
+Bei festen Körpern wächst jede Kante um den Faktor $1 + \alpha \cdot \Delta T$. Das Volumen wächst dann ungefähr um $3\alpha \cdot \Delta T$. Man schreibt für Flüssigkeiten und Gase den **Volumenausdehnungskoeffizienten** $\gamma$:
+
+$$
+\Delta V = \gamma \cdot V_0 \cdot \Delta T
+$$
+
+Füllt man ein Gefäß randvoll, läuft beim Erwärmen nur der Überschuss über: Auch das Gefäß wird größer, es bleibt $\Delta V = (\gamma_\text{Flüssigkeit} - 3\alpha_\text{Gefäß}) \cdot V \cdot \Delta T$. Bei Gasen gilt die Gerade nur in **Kelvin**: Von 20 °C auf 40 °C verdoppelt sich das Volumen nicht, es wächst um etwa 7 %.
+
+### Wie genau sind die Werte?
+
+Die Ausdehnungskoeffizienten sind Richtwerte aus Formelsammlungen (Invar: Schulbuchwert) und hängen von der genauen Legierung und der Temperatur ab. Die Wasserdichte folgt der Formel nach Tanaka und anderen (2001) für luftfreies Wasser bei Normaldruck. Modellrechnungen: Luft als ideales Gas bei Normaldruck, gleich dicke Bimetallschichten, ein schematisches Temperaturprofil im See sowie erfundene Heizwerte beim Bügeleisen. Die Höchsttemperaturen 110, 150 und 200 °C gehören zu den Bügelsymbolen mit einem, zwei und drei Punkten.
+
+### Weiter mit anderen Simulationen
+
+[Gasgesetze](../gasgesetze/) (Druck, Volumen und Temperatur), [Teilchenmodell und Temperatur](../teilchenmodell-temperatur/), [Wärmeleitung, Strömung, Strahlung](../waermeleitung-stroemung-strahlung/) und [Dichte, Schwimmen, Auftrieb](../dichte-schwimmen-auftrieb/).
+
 ## Ausprobieren
 
 - [Heißluftballon](?mode=ballon&bvol=2500&bto=15&bti=100&blast=600) und [heißer Sommertag](?mode=ballon&bvol=2500&bto=35&bti=80&blast=600): Wann steigt der Ballon?
@@ -66,7 +96,12 @@ Fast alle Stoffe ziehen sich beim Erstarren zusammen, Wasser dehnt sich dagegen 
 - [Schienen bei 50 °C](?mode=alltag&av=schiene&jt=50): Bei welcher Temperatur schließt sich die Lücke?
 - [Stromleitung](?mode=alltag&av=leitung&jt=40): Wie viel tiefer hängt sie im Sommer als im Winter?
 - [Bügeleisen](?mode=thermostat&set=200&hy=12): Drücke „Einschalten“ und beobachte, wie die Heizung ein- und ausschaltet. Vergleiche mit [Seide](?mode=thermostat&set=110&hy=12).
-- [Üben](?mode=ueben&qn=1): Acht Aufgaben.
+- [Doppelt so langer Stab](?mode=fest&fv=laenge&mat=copper&L0=10&t=80): Vergleiche die Verlängerungen.
+- [Platte mit Loch](?mode=fest&fv=loch&mat=aluminium&t=100): Wird das Loch größer oder kleiner?
+- [Teilchen beim Erwärmen](?mode=fest&fv=teilchen&mat=aluminium&t=100): Was wächst, was bleibt gleich?
+- [1 L Stahl, Ethanol und Luft](?mode=fluessig&fl=vergleich&t=80): Was dehnt sich am stärksten aus?
+- [Dichte des Wassers von 0 bis 10 °C](?mode=wasser&wv=dichte&wt=0): Bei welcher Temperatur braucht 1 kg am wenigsten Platz?
+- [Üben](?mode=ueben&qn=1): zwölf Aufgabenarten auf zwei Niveaus.
 - [See im Herbst](?mode=wasser&luft=8) und [im Winter](?mode=wasser&luft=-6).
 
 ## Aufgaben

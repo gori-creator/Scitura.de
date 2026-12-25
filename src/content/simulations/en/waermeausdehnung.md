@@ -36,6 +36,36 @@ Air also expands when it is heated: a cubic metre of air at 100 °C is about a q
 
 Almost all substances contract when they solidify, but water expands by about 9 %. That is why full bottles burst in the freezer, water pipes freeze and burst and frost splits rocks. Ice is lighter than water and floats: only just over a tenth of an iceberg sticks out of the sea.
 
+### A hole gets bigger when heated
+
+A plate with a round hole is heated. Some expect the metal to grow inwards and the hole to shrink. It does not: **all lengths in the body grow in the same proportion**, including the rim and the diameter of the hole. The hole expands exactly as if it were filled with the same material. A hole of 80 mm diameter in aluminium becomes $23.1 \cdot 10^{-6}\,\tfrac{1}{\text{K}} \cdot 80\,\text{mm} \cdot 80\,\text{K} \approx 0.15\,\text{mm}$ wider when heated by 80 K. That is why a stuck metal lid comes off a jar more easily under hot water.
+
+### Twice as long, twice as much
+
+$\Delta L$ is proportional to the original length $L_0$. Every metre of a rod grows by the same amount for the same heating. A rod twice as long has twice as many metres and therefore grows twice as much. The **ratio** $\Delta L / L_0 = \alpha \cdot \Delta T$ does not depend on the length.
+
+### Particles, mass and density
+
+The particles themselves do **not get bigger** when heated. They vibrate more strongly and therefore keep a little more distance on average. No particles are added: the **mass stays the same**, the volume grows, so the **density** falls.
+
+### Linear and volume expansion
+
+In a solid every edge grows by the factor $1 + \alpha \cdot \Delta T$. The volume then grows by about $3\alpha \cdot \Delta T$. For liquids and gases one uses the **volume expansion coefficient** $\gamma$:
+
+$$
+\Delta V = \gamma \cdot V_0 \cdot \Delta T
+$$
+
+If a vessel is filled to the brim, only the excess overflows on heating: the vessel grows too, leaving $\Delta V = (\gamma_\text{liquid} - 3\alpha_\text{vessel}) \cdot V \cdot \Delta T$. For gases the straight line only holds in **kelvin**: from 20 °C to 40 °C the volume does not double, it grows by about 7 %.
+
+### How accurate are the values?
+
+The expansion coefficients are typical values from formula collections (Invar: textbook value) and depend on the exact alloy and temperature. The density of water follows the formula by Tanaka and co-workers (2001) for air-free water at standard pressure. Model calculations: air as an ideal gas at standard pressure, bimetal layers of equal thickness, a schematic temperature profile in the lake and invented heating values for the iron. The maximum temperatures 110, 150 and 200 °C belong to the ironing symbols with one, two and three dots.
+
+### Continue with other simulations
+
+[Gas laws](../gas-laws/) (pressure, volume and temperature), [Particle model and temperature](../particle-model-temperature/), [Conduction, convection, radiation](../conduction-convection-radiation/) and [Density, floating, buoyancy](../density-floating-buoyancy/).
+
 ## Try it
 
 - [Hot-air balloon](?mode=ballon&bvol=2500&bto=15&bti=100&blast=600) and [hot summer day](?mode=ballon&bvol=2500&bto=35&bti=80&blast=600): when does the balloon rise?
@@ -45,7 +75,12 @@ Almost all substances contract when they solidify, but water expands by about 9 
 - [Thermometer at 80 °C](?mode=fluessig&t=80) and [at 2 °C](?mode=fluessig&t=2)
 - [Bridge in winter](?mode=alltag&av=bruecke&jt=-20), [in midsummer](?mode=alltag&av=bruecke&jt=50), [rails at 50 °C](?mode=alltag&av=schiene&jt=50), [power line](?mode=alltag&av=leitung&jt=40)
 - [Iron](?mode=thermostat&set=200&hy=12): press “Switch on”. Compare with [silk](?mode=thermostat&set=110&hy=12).
-- [Practice](?mode=ueben&qn=1): eight tasks.
+- [Rod twice as long](?mode=fest&fv=laenge&mat=copper&L0=10&t=80): compare the increases.
+- [Plate with a hole](?mode=fest&fv=loch&mat=aluminium&t=100): does the hole get bigger or smaller?
+- [Particles when heated](?mode=fest&fv=teilchen&mat=aluminium&t=100): what grows, what stays the same?
+- [1 L of steel, ethanol and air](?mode=fluessig&fl=vergleich&t=80): what expands most?
+- [Density of water from 0 to 10 °C](?mode=wasser&wv=dichte&wt=0): at which temperature does 1 kg take up the least space?
+- [Practice](?mode=ueben&qn=1): twelve kinds of tasks on two levels.
 - [Lake in autumn](?mode=wasser&luft=8), [in winter](?mode=wasser&luft=-6)
 
 ## Exercises
