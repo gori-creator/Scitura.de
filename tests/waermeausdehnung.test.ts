@@ -214,7 +214,7 @@ describe('Ausbau: zwölf Aufgabenarten', () => {
   });
   it('Zahlenaufgaben: mit den gerundeten Werten aus dem Text nachrechenbar', () => {
     for (const t of all.filter((x) => x.kind === 'dL')) {
-      const m = t.text.de.match(/Ein ([\d,]+).m langer.*α = ([\d,]+).*um ([\d,]+).K/)!;
+      const m = t.text.de.match(/Ein ([\d,]+).m langer.*α\s=\s([\d,]+).*um ([\d,]+).K/)!;
       const [L, a, dT] = m.slice(1).map((x) => Number(x.replace(',', '.')));
       expect(t.answer).toBeCloseTo(L! * a! * 1e-6 * dT! * 1000, 6);
     }
@@ -226,7 +226,7 @@ describe('Ausbau: zwölf Aufgabenarten', () => {
   });
   it('Bimetall: die längere Schicht liegt außen', () => {
     for (const t of all.filter((x) => x.kind === 'bimetal')) {
-      const [a, b] = [...t.text.de.matchAll(/α = ([\d,]+)/g)].map((x) => Number(x[1]!.replace(',', '.')));
+      const [a, b] = [...t.text.de.matchAll(/α\s=\s([\d,]+)/g)].map((x) => Number(x[1]!.replace(',', '.')));
       const heated = t.text.de.includes('erwärmt');
       const topLonger = (a! - b!) * (heated ? 1 : -1) > 0;
       expect(t.choices![t.answer - 1]!.de).toContain(topLonger ? 'nach unten' : 'nach oben');
