@@ -131,7 +131,7 @@ Der Durchmesser ist 10-mal so groß, die Fläche also 100-mal. $F_2 = 100 \cdot 
 
 <details><summary>Lösung anzeigen</summary>
 
-$p = 1{,}013\,\text{bar} + \frac{1000 \cdot 9{,}81 \cdot 25}{100\,000}\,\text{bar} \approx 1{,}013\,\text{bar} + 2{,}45\,\text{bar} \approx 3{,}47\,\text{bar}$.
+$p = 1{,}013\,\text{bar} + \frac{1000 \cdot 9{,}81 \cdot 25}{100\,000}\,\text{bar} \approx 1{,}013\,\text{bar} + 2{,}45\,\text{bar} \approx 3{,}5\,\text{bar}$.
 
 </details>
 

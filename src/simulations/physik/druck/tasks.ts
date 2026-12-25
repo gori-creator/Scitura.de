@@ -181,7 +181,7 @@ function compare(r: Rand): Body {
   }
   if (variant === 2) {
     return choice(
-      t('Warum dringt eine Reißzwecke mit der Spitze in die Wand ein, aber nicht in deinen Daumen auf dem Kopf?', 'Why does a drawing pin push its point into the wall but not its head into your thumb?'),
+      t('Du drückst eine Reißzwecke in die Pinnwand. Warum dringt die Spitze ein, der Kopf aber nicht in deinen Daumen?', 'You push a drawing pin into a board. Why does the point go in, but the head not into your thumb?'),
       t('Dieselbe Kraft wirkt auf sehr verschieden große Flächen; an der Spitze ist der Druck viel größer.', 'The same force acts on very different areas; at the point the pressure is far larger.'),
       [t('An der Spitze wirkt eine viel größere Kraft als am Kopf.', 'A much larger force acts at the point than at the head.'), t('An der Spitze ist der Druck kleiner, weil sie schmal ist.', 'The pressure at the point is smaller because it is narrow.')],
       t('Kraft und Druck sind verschieden: Die Kraft ist (fast) gleich, die Fläche der Spitze aber winzig.', 'Force and pressure differ: the force is (almost) the same, but the area of the point is tiny.'),

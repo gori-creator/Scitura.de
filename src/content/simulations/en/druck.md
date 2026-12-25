@@ -108,7 +108,7 @@ $1\,750\,000\,\text{Pa} = 17.5\,\text{bar}$; with trainers about 23 kPa – 75 t
 
 <details><summary>Show solution</summary>
 
-About $1.013 + 2.45 \approx 3.47\,\text{bar}$.
+About $1.013 + 2.45 \approx 3.5\,\text{bar}$.
 
 </details>
 

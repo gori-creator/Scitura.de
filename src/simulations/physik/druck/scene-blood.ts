@@ -59,7 +59,7 @@ function scene(v: View, r: Rect, s: BloodState): void {
   dot(v, at[0], at[1], th.series[3]!, 6);
   tag(v, say(v, 'Herz', 'heart'), centre - 0.42 * pxPerM, heartY, r.x + 2, r.x + r.w, th.series[1]!);
   const mx = centre + 0.42 * pxPerM + 8;
-  if (r.x + r.w - mx > 110) picture(v, { x: mx, y: my - 54, w: 56, h: 40 }, 'cuff');
+  if (r.x + r.w - mx > 110) picture(v, { x: mx, y: my - 54 < r.y + 2 ? my + 18 : my - 54, w: 56, h: 40 }, 'cuff');
   tag(v, `${v.hidden ? '?' : nf(v, bloodPressureAt(s.bsys, -s.bmh / 100))}\u00a0mmHg`, mx + 46, Math.max(r.y + 14, my), mx, r.x + r.w - 2, th.series[3]!);
 }
 
