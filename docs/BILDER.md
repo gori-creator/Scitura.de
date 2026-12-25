@@ -7792,3 +7792,35 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 | `rack` | `src/assets/sims/carbonsaeuren/staender.webp` | 640 × 443 | Homologe Reihe, Mischversuch | wie bei `alkene-alkine` |
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
+
+## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
+
+| Name | Datei | Größe | Wo | Herkunft |
+|---|---|---|---|---|
+| `auto` | `src/assets/sims/newtonsche-gesetze/auto.webp` | wie Vorlage | Auto (Alltag, Ansicht 2 und Üben) | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sensoren/auto.webp` (Prompt dort) |
+| `schubkarre` | `src/assets/sims/newtonsche-gesetze/schubkarre.webp` | wie Vorlage | Schubkarre | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/schubkarre.webp` (Prompt dort) |
+| `fussball` | `src/assets/sims/newtonsche-gesetze/fussball.webp` | wie Vorlage | Fußball | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/fussball.webp` (Prompt dort) |
+| `fahrrad` | `src/assets/sims/newtonsche-gesetze/fahrrad.webp` | wie Vorlage | Fahrrad | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/fahrrad.webp` (Prompt dort) |
+| `landstrasse` | `src/assets/sims/newtonsche-gesetze/landstrasse.webp` | wie Vorlage | Hintergrund beim Lastwagen, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/landstrasse.webp` (Prompt dort) |
+| `kraftmesser` | `src/assets/sims/newtonsche-gesetze/kraftmesser.webp` | wie Vorlage | Kraftmesser | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/kraftmesser.webp` (Prompt dort) |
+| `brett-eis` | `src/assets/sims/newtonsche-gesetze/brett-eis.webp` | wie Vorlage | Eisfläche beim Gleiten | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/schiefe-ebene/brett-eis.webp` (Prompt dort) |
+| `apfel` | `src/assets/sims/newtonsche-gesetze/apfel.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/standardmodell/apfel.webp` (Prompt dort) |
+| `lampe` | `src/assets/sims/newtonsche-gesetze/lampe.webp` | wie Vorlage | Kräftepaare an der Lampe | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/lampe.webp` (Prompt dort) |
+| `zug` | `src/assets/sims/newtonsche-gesetze/zug.webp` | wie Vorlage | Alltag Anfahren/Bremsen | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/minkowski/zug.webp` (Prompt dort) |
+| `heissluftballon` | `src/assets/sims/newtonsche-gesetze/heissluftballon.webp` | wie Vorlage | Alltag, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/stroemung/heissluftballon.webp` (Prompt dort) |
+| `rollstuhl` | `src/assets/sims/newtonsche-gesetze/rollstuhl.webp` | wie Vorlage | Alltag, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sin-cos-tan-dreieck/rollstuhl.webp` (Prompt dort) |
+| `raumstation` | `src/assets/sims/newtonsche-gesetze/raumstation.webp` | wie Vorlage | Trägheit, Kräftepaare (Erde-Feld), Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/uneigentliche-integrale/raumstation.webp` (Prompt dort) |
+| `rollbrett` | `src/assets/sims/newtonsche-gesetze/rollbrett.webp` | 512 × 384, transparent | Rollbretter in Ansicht 3 und Üben | fehlt noch, Runde 170 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Brett mit zwei Rollen |
+| `modellrakete` | `src/assets/sims/newtonsche-gesetze/modellrakete.webp` | 512 × 384, transparent | Rakete (Ansicht 2), Üben | fehlt noch, Runde 170 Nr. 2 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flossen |
+| `einkaufswagen` | `src/assets/sims/newtonsche-gesetze/einkaufswagen.webp` | 512 × 384, transparent | Fotokachel (Zuggewicht, Kiste schieben), Üben | fehlt noch, Runde 170 Nr. 3 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Korb auf Rollen |
+| `sicherheitsgurt` | `src/assets/sims/newtonsche-gesetze/sicherheitsgurt.webp` | 512 × 384, transparent | Fotokachel beim Bremsen, Üben | fehlt noch, Runde 170 Nr. 4 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Gurt mit Schloss |
+| `gedeck` | `src/assets/sims/newtonsche-gesetze/gedeck.webp` | 512 × 384, transparent | Trägheit (Tischtuch), Kräftepaare, Üben | fehlt noch, Runde 170 Nr. 5 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Tisch mit Tuch, Teller und Glas |
+| `eishockeypuck` | `src/assets/sims/newtonsche-gesetze/eishockeypuck.webp` | 512 × 384, transparent | Gleiten (Ansicht 1) | fehlt noch, Runde 170 Nr. 6 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete flache Scheibe |
+| `ruderboot` | `src/assets/sims/newtonsche-gesetze/ruderboot.webp` | 512 × 384, transparent | Wechselwirkung, Üben | fehlt noch, Runde 170 Nr. 7 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Boot mit Rudern |
+| `traktor-anhaenger` | `src/assets/sims/newtonsche-gesetze/traktor-anhaenger.webp` | 512 × 384, transparent | Kräftepaare „Traktor“, Üben | fehlt noch, Runde 170 Nr. 8 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Traktor mit Anhänger |
+| `haltegriff` | `src/assets/sims/newtonsche-gesetze/haltegriff.webp` | 512 × 384, transparent | Trägheit (Anfahren), Üben | fehlt noch, Runde 170 Nr. 9 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Halteschlaufe an der Stange |
+| `startende-rakete` | `src/assets/sims/newtonsche-gesetze/startende-rakete.webp` | 512 × 384, transparent | Rakete, Raketenstart (Fotokachel) | fehlt noch, Runde 170 Nr. 10 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flamme |
+
+Die Prompts der neuen Motive stehen in `docs/BILDER-WUNSCHLISTE.md`, Runde 170.

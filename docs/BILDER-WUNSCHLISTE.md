@@ -1,5 +1,56 @@
 # Bilder-Wunschliste
 
+## Runde 170 · Physik: Bilder für `newtonsche-gesetze` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r170-<lauf>`.
+
+13 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/newtonsche-gesetze.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384 (Titelbild 1280 × 720, deckend). Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt außer dem Titelbild anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `rollbrett.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 2 | `modellrakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 3 | `einkaufswagen.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 4 | `sicherheitsgurt.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 5 | `gedeck.webp` | 512 × 384 | transparent | newtonsche-gesetze | hoch | offen |
+| 6 | `eishockeypuck.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 7 | `ruderboot.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 8 | `traktor-anhaenger.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 9 | `haltegriff.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 10 | `startende-rakete.webp` | 512 × 384 | transparent | newtonsche-gesetze | mittel | offen |
+| 11 | `newtonsche-gesetze.webp` (Titelbild, ersetzt das vorhandene) | 1280 × 720 | deckend | vorschau | niedrig | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Rollbretter in Ansicht 3 und Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Brett mit zwei Rollen |
+| 2 | Rakete (Ansicht 2), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flossen |
+| 3 | Fotokachel (Zuggewicht, Kiste schieben), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Korb auf Rollen |
+| 4 | Fotokachel beim Bremsen, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Gurt mit Schloss |
+| 5 | Trägheit (Tischtuch), Kräftepaare, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Tisch mit Tuch, Teller und Glas |
+| 6 | Gleiten (Ansicht 1) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete flache Scheibe |
+| 7 | Wechselwirkung, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnetes Boot mit Rudern |
+| 8 | Kräftepaare „Traktor“, Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichneter Traktor mit Anhänger |
+| 9 | Trägheit (Anfahren), Üben | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Halteschlaufe an der Stange |
+| 10 | Rakete, Raketenstart (Fotokachel) | ca. 260 × 190 / ca. 165 × 130 | gezeichnete Rakete mit Flamme |
+
+### Prompts
+
+1. > A single flat wooden skateboard seen exactly from the side, four small wheels, no riders, no stickers
+2. > A small model rocket standing upright, red nose cone, white body tube, three fins, no flame, front view
+3. > An empty metal shopping trolley seen from the side, no branding, no coin lock sticker
+4. > A car seat belt strap with its metal tongue plugged into a red buckle, short section, nothing else
+5. > A small table with a white tablecloth, one plate, one drinking glass and cutlery, seen from the front at table height
+6. > A black ice hockey puck seen slightly from above, plain surface, no logo
+7. > An empty small wooden rowing boat with two oars resting, seen from the side
+8. > A generic green farm tractor pulling a small flatbed trailer, seen exactly from the side facing right, no driver, no brand lettering
+9. > A hanging hand strap on a horizontal grab rail as found in a bus, only strap and rail
+10. > A generic white launch rocket lifting off with a bright exhaust flame and a little smoke, full rocket visible, no flags, no lettering
+11. > A wooden crate on the flatbed of a small truck braking on a country road, bright daylight, the crate clearly loose, wide shot, photorealistic, no people, no text, no logos
+
 ## Runde 166 · Mathematik: Bilder für `optische-taeuschungen` · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r166-<lauf>`.
