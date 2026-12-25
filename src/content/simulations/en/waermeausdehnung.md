@@ -64,7 +64,7 @@ The expansion coefficients are typical values from formula collections (Invar: t
 
 ### Continue with other simulations
 
-[Gas laws](../gas-laws/) (pressure, volume and temperature), [Particle model and temperature](../particle-model-temperature/), [Conduction, convection, radiation](../conduction-convection-radiation/) and [Density, floating, buoyancy](../density-floating-buoyancy/).
+[Gas laws](../gas-laws/) (pressure, volume and temperature), [Particle model and temperature](../particle-model-temperature/), [Conduction, convection, radiation](../conduction-convection-radiation/) and [Density, floating, buoyancy](../../mechanics/density-floating-buoyancy/).
 
 ## Try it
 

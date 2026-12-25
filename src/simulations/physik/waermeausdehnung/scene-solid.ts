@@ -90,7 +90,7 @@ function drawRods(v: View, r: Rect, s: SolidState): void {
   const by = rodsTop + 96;
   const room = a.y + a.h - by;
   const bl = base * 1.2;
-  const diff = (ALPHA[s.mat] - ALPHA[other]) * dT;
+  const diff = v.hidden ? 0 : (ALPHA[s.mat] - ALPHA[other]) * dT;
   const bend = Math.max(-1, Math.min(1, diff * 1000)) * Math.min(34, Math.max(8, room * 0.3));
   const mid = by + Math.min(40, room * 0.45);
   text(v, say(v, `Bimetall: oben ${name(v, s.mat)}, unten ${name(v, other)}`, `Bimetal: ${name(v, s.mat)} on top, ${name(v, other)} below`), x0, by + 4, { size: 12, weight: 700 });
@@ -131,7 +131,9 @@ function drawRods(v: View, r: Rect, s: SolidState): void {
   footer(
     v,
     L.foot,
-    {
+    v.hidden
+      ? { text: say(v, 'Überlege zuerst: Wie ändern sich die Stäbe, und was macht das Bimetall?', 'Think first: how do the rods change, and what does the bimetal do?'), tone: 'info' }
+      : {
       text: say(v, `Alle Stoffe wachsen um ΔL = α · L₀ · ΔT. Beim Bimetall liegt die Schicht mit dem größeren α außen am Bogen. α-Werte sind Richtwerte.`, `Every material grows by ΔL = α · L₀ · ΔT. In a bimetal the layer with the larger α is on the outside of the curve. The α values are typical values.`),
       tone: 'info',
     },

@@ -22,6 +22,7 @@ import {
   ICE_DENSITY,
   ICE_EXPANSION,
   lengthChange,
+  riseOf,
   liquidVolume,
   makeTask,
   parseAnswer,
@@ -233,5 +234,27 @@ describe('Ausbau: zwölf Aufgabenarten', () => {
   });
   it('kaputte Nummern werden abgefangen', () => {
     for (const n of [0, -5, 1e9, Number.NaN, 3.7]) expect(makeTask(n).kind).toBeTruthy();
+  });
+});
+
+describe('Ausbau: Alltagswerte und Lösungstexte', () => {
+  it('Schienenlücke schließt sich erst über 50 °C', () => {
+    // 11 mm : (11,7e-6 1/K · 30 m) ≈ 31,3 K, also bei etwa 51,3 °C
+    expect(gapWidth(ALPHA.steel, 30, 0.011, 50)).toBeGreaterThan(0);
+    expect(gapWidth(ALPHA.steel, 30, 0.011, 52)).toBe(0);
+  });
+  it('Steighöhe im Modellthermometer passt zur Kapillarformel', () => {
+    expect(riseOf('ethanol', 80)).toBeCloseTo(capillaryRise(GAMMA_LIQ.ethanol, 150, 0.15, 60), 9);
+    expect(riseOf('water', 4)).toBeLessThan(riseOf('water', 0));
+  });
+  it('Lösungstext nennt das angezeigte Ergebnis', () => {
+    for (let n = 1; n <= 240; n++) {
+      const t = makeTask(n);
+      if (t.kind !== 'gap' && t.kind !== 'overflow' && t.kind !== 'gas') continue;
+      const digits = t.kind === 'gas' ? 2 : 1;
+      const shown = (Math.round(t.answer * 10 ** digits) / 10 ** digits).toString().replace('.', ',');
+      expect(t.solution.de).toContain('≈');
+      expect(t.solution.de).toContain(shown);
+    }
   });
 });

@@ -237,7 +237,7 @@ function anomalyTask(r: Rand): Body {
     t('Es wird etwas größer.', 'It gets slightly bigger.'),
     [t('Es wird etwas kleiner.', 'It gets slightly smaller.'), t('Es bleibt gleich.', 'It stays the same.')],
     t('Unterhalb von 4 °C dehnt sich Wasser beim Abkühlen aus: die Anomalie des Wassers.', 'Below 4 °C water expands when cooled: the anomaly of water.'),
-    ['pot', 'cube'],
+    ['winter', 'cube'],
     { type: 'lake' },
     r,
   );
@@ -318,7 +318,7 @@ function gapTask(r: Rand): Body {
     need,
     'mm',
     both((l, n) => `ΔL = ${alphaText('steel', n)} · ${n(L)}${NB}m · ${n(tc - T0)}${NB}K ≈ ${n(need, 1)}${NB}mm`),
-    ['jointL', 'bridge'],
+    ['bridge', 'loop'],
     { type: 'joint', length: `${L}${NB}m`, temp: `20${NB}°C → ${tc}${NB}°C` },
   );
 }

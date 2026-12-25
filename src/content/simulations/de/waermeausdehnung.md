@@ -82,7 +82,7 @@ Die Ausdehnungskoeffizienten sind Richtwerte aus Formelsammlungen (Invar: Schulb
 
 ### Weiter mit anderen Simulationen
 
-[Gasgesetze](../gasgesetze/) (Druck, Volumen und Temperatur), [Teilchenmodell und Temperatur](../teilchenmodell-temperatur/), [Wärmeleitung, Strömung, Strahlung](../waermeleitung-stroemung-strahlung/) und [Dichte, Schwimmen, Auftrieb](../dichte-schwimmen-auftrieb/).
+[Gasgesetze](../gasgesetze/) (Druck, Volumen und Temperatur), [Teilchenmodell und Temperatur](../teilchenmodell-temperatur/), [Wärmeleitung, Strömung, Strahlung](../waermeleitung-stroemung-strahlung/) und [Dichte, Schwimmen, Auftrieb](../../mechanik/dichte-schwimmen-auftrieb/).
 
 ## Ausprobieren
 

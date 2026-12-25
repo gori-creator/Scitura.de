@@ -63,6 +63,8 @@ export function axes(v: View, r: Rect, s: AxesSpec): Axes {
 }
 
 export function curve(v: View, a: Axes, f: (x: number) => number, x0: number, x1: number, color: string, width = 3, dash: number[] = [], steps = 100): void {
+  // Verdeckte Ergebnisse: Aus der Kurve ließe sich die Lösung ablesen
+  if (v.hidden) return;
   const g = v.g;
   g.save();
   g.beginPath();

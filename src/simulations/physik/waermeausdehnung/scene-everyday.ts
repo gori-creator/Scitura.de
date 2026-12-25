@@ -130,7 +130,7 @@ function drawJoint(v: View, r: Rect, av: 'bruecke' | 'schiene', jt: number): voi
     g.beginPath();
     g.rect(x0, zy, jw, zh);
     g.clip();
-    g.fillStyle = withAlpha(v.th.text, 0.85);
+    g.fillStyle = withAlpha(v.th.dark ? v.th.bg : v.th.text, 0.85);
     g.fillRect(cx - gpx / 2 - 30, zy, gpx + 60, zh);
     g.drawImage(jl, cx - gpx / 2 - JOINT.cx * k, zy + zh / 2 - ih / 2, jw, ih);
     g.drawImage(jr, cx + gpx / 2 - JOINT.cx * k, zy + zh / 2 - ih / 2, jw, ih);
@@ -178,7 +178,7 @@ function everydayRows(v: View, av: Everyday, jt: number): Row[] {
       const L = av === 'bruecke' ? BRIDGE.L : RAIL.L;
       const g0 = av === 'bruecke' ? BRIDGE.gap0 : RAIL.gap0;
       const d = lengthChange(ALPHA.steel, L, t - T0) * 1000;
-      label += `, ΔL = ${d > 0 ? '+' : ''}${fx(v, d, 1)}\u00a0mm`;
+      if (!v.hidden) label += `, ΔL = ${d > 0 ? '+' : ''}${fx(v, d, 1)}\u00a0mm`;
       value = `${fx(v, gapWidth(ALPHA.steel, L, g0, t) * 1000, 1)}\u00a0mm`;
     }
     return { label, value: v.hidden ? '?' : value, strong: t === jt };
