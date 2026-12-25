@@ -1,5 +1,57 @@
 # Bilder-Wunschliste
 
+## Runde 173 · Physik: Bilder für `druck` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r173-<lauf>`.
+
+Gefäße, Säulen, Pfeile, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. Die übrigen Fotos sind vorhanden oder aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/druck.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `ski.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 2 | `schneeschuhe.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 3 | `kuechenmesser.webp` | 512 × 384 | transparent | druck | mittel | offen |
+| 4 | `wagenheber.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 5 | `bagger.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 6 | `spritzen-schlauch.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 7 | `saugnapf.webp` | 512 × 384 | transparent | druck | mittel | offen |
+| 8 | `staudamm.webp` | 512 × 384 | transparent | druck | hoch | offen |
+| 9 | `schwengelpumpe.webp` | 512 × 384 | transparent | druck | mittel | offen |
+| 10 | `autoreifen.webp` | 512 × 384 | transparent | druck | niedrig | offen |
+| 11 | `tiefenmesser.webp` | 512 × 384 | transparent | druck | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Auflage, Üben | ca. 190 × 100 / ca. 165 × 100 | zwei Ski mit Bindung |
+| 2 | Auflage, Üben | ca. 190 × 100 / ca. 165 × 100 | zwei ovale Rahmen mit Bindung |
+| 3 | Auflage, Üben | ca. 190 × 100 / ca. 165 × 100 | Messer |
+| 4 | Hydraulik, Üben | ca. 190 × 100 / ca. 165 × 100 | Scherenheber |
+| 5 | Hydraulik, Üben | ca. 190 × 100 / ca. 165 × 100 | Bagger mit Arm |
+| 6 | Hydraulik, Halm, Üben | ca. 190 × 100 / ca. 165 × 100 | zwei Zylinder mit Schlauch |
+| 7 | Halbkugeln, Üben | ca. 190 × 100 / ca. 165 × 100 | Saugnapf |
+| 8 | Wasser, Gefäße | ca. 190 × 100 / ca. 165 × 100 | Querschnitt einer Staumauer |
+| 9 | Halm, Üben | ca. 190 × 100 / ca. 165 × 100 | Pumpe mit Schwengel |
+| 10 | Messen | ca. 190 × 100 / ca. 165 × 100 | Reifen mit Felge |
+| 11 | Wasser, Üben | ca. 190 × 100 / ca. 165 × 100 | Messgerät am Band |
+
+### Prompts
+
+1. > A pair of modern alpine skis lying flat side by side, seen at a slightly raised angle, without bindings decoration
+2. > A pair of modern snowshoes with tubular aluminium frames and straps, lying side by side, seen from above at a slight angle
+3. > A single plain kitchen chef knife with a steel blade and wooden handle, seen from the side, blade pointing left
+4. > A hydraulic bottle jack for cars in red painted steel with its pump handle, seen from a slight angle
+5. > A compact yellow excavator with visible hydraulic cylinders on the arm, side view, empty cab
+6. > Two clear plastic syringes of clearly different diameters without needles, connected at their tips by a short transparent tube filled with blue water
+7. > A single large rubber suction cup lifter with a handle, seen from a slight angle
+8. > A scale model cutaway of a concrete gravity dam that is much thicker at the bottom than at the top, with blue water on one side
+9. > An old cast iron hand water pump with a long lever handle and spout
+10. > A single car tyre on a plain alloy wheel, slightly angled front view
+11. > A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text
+
 ## Runde 171 · Physik: Bilder für `teilchen-felder` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r171-<lauf>`.

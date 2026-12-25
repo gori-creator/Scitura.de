@@ -12,6 +12,27 @@ Gebräuchlich sind auch $1\,\text{hPa} = 100\,\text{Pa}$ und $1\,\text{bar} = 10
 
 Dieselbe Gewichtskraft erzeugt auf kleiner Fläche einen großen Druck. Ein Stöckelschuhabsatz drückt stärker in den Boden als ein Elefantenfuß; Schneeschuhe und Ski verteilen das Gewicht, damit man nicht einsinkt. Umgekehrt nutzt man kleine Flächen, wenn man großen Druck will: Messerschneide, Nadelspitze, Reißzwecke.
 
+**Kraft und Druck sind nicht dasselbe.** Die Kraft sagt, wie stark insgesamt gedrückt wird (in Newton). Der Druck sagt, wie viel davon auf jedes Stück Fläche entfällt (in Pascal). Ein Vergleich mit gerundeten Richtwerten:
+
+| Körper | Kraft | Fläche | Druck |
+|---|---|---|---|
+| Mensch auf Absätzen | 700 N | 4 cm² | ≈ 1750 kPa |
+| Elefant (5 t) auf vier Füßen | ≈ 49 kN | 0,48 m² | ≈ 102 kPa |
+| Mensch in Turnschuhen | 700 N | 300 cm² | ≈ 23 kPa |
+| Mensch auf Ski | 700 N | 3200 cm² | ≈ 2,2 kPa |
+
+Der Elefant drückt mit der 70-fachen Kraft, der Absatz aber mit dem 17-fachen Druck.
+
+### Mit oder ohne Luftdruck?
+
+Die Luft drückt immer mit. Man muss deshalb sagen, welcher Druck gemeint ist:
+
+- **Gesamtdruck** (absoluter Druck): mit Luftdruck, in 10 m Wassertiefe etwa 2 bar.
+- **Überdruck** oder **Schweredruck**: ohne Luftdruck, also nur der Unterschied zur Luft, in 10 m Tiefe etwa 1 bar. So zeigen es der Reifendruckprüfer, der Wasserturm und das Blutdruckmessgerät.
+- **Unterdruck**: Der Druck liegt unter dem Luftdruck, ist aber immer noch größer als null.
+
+Ein Reifen mit „2,4 bar“ hat innen also einen Gesamtdruck von etwa 3,4 bar.
+
 ### Hydraulische Presse
 
 In einer eingeschlossenen Flüssigkeit ist der Druck **überall gleich groß**. Drückt man mit der Kraft $F_1$ auf einen kleinen Kolben (Fläche $A_1$), wirkt auf den großen Kolben
@@ -32,7 +53,7 @@ $$
 p = \rho \cdot g \cdot h
 $$
 
-Alle 10 m Wassertiefe kommt etwa 1 bar dazu. Der Druck wirkt von **allen Seiten** gleich.
+Alle 10 m Wassertiefe kommt etwa 1 bar dazu. Der Druck wirkt von **allen Seiten** gleich. Meerwasser ist etwas dichter (etwa 1025 statt 1000 kg/m³), darum ist der Schweredruck dort bei gleicher Tiefe etwas größer. Warum ein Körper im Wasser Auftrieb bekommt, zeigt [Dichte, Schwimmen und Auftrieb](../dichte-schwimmen-auftrieb/); was passiert, wenn Wasser strömt, zeigt [Strömung](../stroemung-bernoulli-tragfluegel/).
 
 ### Verbundene Gefäße und Wasserturm
 
@@ -42,7 +63,7 @@ Darum steht ein **Wasserturm** auf einer Anhöhe. Sein Wasserspiegel bestimmt de
 
 ### Luftdruck
 
-Auch die Luft hat ein Gewicht. Auf Meereshöhe drückt sie mit etwa $1013\,\text{hPa}$. Je höher man steigt, desto weniger Luft liegt darüber; auf etwa 5,5 km Höhe ist der Druck nur noch halb so groß.
+Auch die Luft hat ein Gewicht. Auf Meereshöhe drückt sie mit etwa $1013\,\text{hPa}$. Je höher man steigt, desto weniger Luft liegt darüber; auf etwa 5,5 km Höhe ist der Druck nur noch halb so groß. Wie Druck, Volumen und Temperatur eines Gases zusammenhängen, zeigen die [Gasgesetze](../../waermelehre/gasgesetze/).
 
 ### Druck messen: Barometer und Magdeburger Halbkugeln
 
@@ -62,11 +83,21 @@ Wer am Strohhalm „saugt“, zieht das Getränk nicht hoch. Er vergrößert den
 
 Auch das Blut in den Adern bildet eine Flüssigkeitssäule. Beim Stehen ist der Blutdruck an den Füßen um rund 100 mmHg höher als am Herzen, im Kopf etwas niedriger. Darum misst man den Blutdruck am Oberarm, etwa auf Herzhöhe. Die Einheit mmHg stammt vom Quecksilber-Barometer: 1 mmHg ≈ 133 Pa.
 
+### Was das Modell vereinfacht
+
+- Die Auflageflächen und die Werte zum Elefanten sind gerundete Richtwerte; in Wirklichkeit verteilt sich die Kraft ungleich.
+- Die hydraulische Presse rechnet ohne Reibung, ohne Gewicht der Kolben und mit einer Flüssigkeit, die sich nicht zusammendrücken lässt. Wie beim [Hebelgesetz](../hebelgesetz/) gewinnt man Kraft und verliert Weg; die Energie bleibt erhalten (siehe [Energieerhaltung](../energieerhaltung-achterbahn/)).
+- Im Wasser ist die Dichte in jeder Tiefe gleich.
+- Die Höhenformel rechnet mit gleicher Temperatur in allen Höhen. Auf hohen Bergen weichen die Werte um einige Prozent ab; die Siedetemperatur ist eine Näherung.
+- Land- und Seewind sind stark vereinfacht; die Temperaturen sind Beispielwerte.
+- Der Blutdruck wird wie in einer ruhenden Flüssigkeit gerechnet, ohne Strömung und ohne die Muskeln der Gefäße.
+
 ## Ausprobieren
 
 - [Strohhalm 25 cm](?mode=halm&hdp=40&hl=25&hfl=wasser) und [Strohhalm 2 m](?mode=halm&hdp=100&hl=200&hfl=wasser): Wie lang darf ein Strohhalm höchstens sein?
 - [Blutdruck an den Füßen](?mode=blut&bsys=120&bmh=-120&bliegt=0) und [Arm hochgestreckt](?mode=blut&bsys=120&bmh=50&bliegt=0): Wo ist der Druck am größten?
-- [Stöckelschuh](?mode=auflage&flaeche=absatz) und [Schneeschuh](?mode=auflage&flaeche=schneeschuh): Vergleiche die Drücke im Diagramm.
+- [Stöckelschuh](?mode=auflage&flaeche=absatz), [Schneeschuh](?mode=auflage&flaeche=schneeschuh) und [Ski](?mode=auflage&flaeche=ski): Vergleiche die Drücke mit dem Elefanten.
+- [Tauchen im Meer](?mode=wasser&h=20&salz=1): Wie viel mehr ist es als im Süßwasser?
 - [Auto heben](?mode=hydraulik&F1=100&d1=2&d2=20): Wie ändert sich $F_2$, wenn du den großen Durchmesser verdoppelst?
 - [Tauchen](?mode=wasser&h=10): Wie groß ist der Druck in 10 m Tiefe?
 - [Zugspitze](?mode=luft&hoehe=2962) und [Mount Everest](?mode=luft&hoehe=8849).
@@ -76,7 +107,7 @@ Auch das Blut in den Adern bildet eine Flüssigkeitssäule. Beim Stehen ist der 
 - [Wasserturm](?mode=gefaesse&gv=turm&th=40) und [zu niedriger Turm](?mode=gefaesse&gv=turm&th=20): In welchem Stock kommt noch Wasser?
 - [Barometer](?mode=messen&mv=baro&pa=1013) und [Sturmtief](?mode=messen&mv=baro&pa=960): Wie weit sinkt die Quecksilbersäule?
 - [Magdeburger Halbkugeln](?mode=messen&mv=magde&r=25&pin=50): Wie ändert sich die Kraft, wenn du mehr Luft hineinlässt?
-- [Üben](?mode=ueben&qn=1): Neun Aufgaben zu allen Themen.
+- [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten auf zwei Niveaus, zum Rechnen und zum Überlegen.
 
 ## Aufgaben
 
@@ -100,7 +131,7 @@ Der Durchmesser ist 10-mal so groß, die Fläche also 100-mal. $F_2 = 100 \cdot 
 
 <details><summary>Lösung anzeigen</summary>
 
-$p = 1{,}013\,\text{bar} + \frac{1000 \cdot 9{,}81 \cdot 25}{100\,000}\,\text{bar} \approx 1{,}013\,\text{bar} + 2{,}45\,\text{bar} \approx 3{,}47\,\text{bar}$.
+$p = 1{,}013\,\text{bar} + \frac{1000 \cdot 9{,}81 \cdot 25}{100\,000}\,\text{bar} \approx 1{,}013\,\text{bar} + 2{,}45\,\text{bar} \approx 3{,}5\,\text{bar}$.
 
 </details>
 
@@ -120,17 +151,18 @@ Erdgeschoss: $p = 1000 \cdot 9{,}81 \cdot 40\,\text{Pa} \approx 3{,}9\,\text{bar
 
 </details>
 
-**6. Magdeburger Halbkugeln.** Halbkugeln mit $r = 25\,\text{cm}$ werden luftleer gepumpt. Mit welcher Kraft drückt der Luftdruck ($1000\,\text{hPa}$) sie zusammen? [Aufgabe laden](?mode=messen&mv=magde&r=25&pin=0&_hide=1)
+**6. Magdeburger Halbkugeln.** Halbkugeln mit $r = 25\,\text{cm}$ werden luftleer gepumpt. Mit welcher Kraft drückt der Luftdruck ($1013\,\text{hPa}$) sie zusammen? [Aufgabe laden](?mode=messen&mv=magde&r=25&pin=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$A = \pi \cdot (0{,}25\,\text{m})^2 \approx 0{,}196\,\text{m}^2$, $F = 100\,000\,\text{Pa} \cdot 0{,}196\,\text{m}^2 \approx 19\,600\,\text{N}$.
+$A = \pi \cdot (0{,}25\,\text{m})^2 \approx 0{,}196\,\text{m}^2$, $F = 101\,300\,\text{Pa} \cdot 0{,}196\,\text{m}^2 \approx 19\,900\,\text{N}$.
 
 </details>
 
 ## Ideen für den Unterricht
 
 - **Versuch:** Zwei Spritzen verschiedener Größe mit einem Schlauch verbinden und die Kräfte vergleichen.
+- **Versuch:** Mit Millimeterpapier die eigene Schuhfläche abschätzen, das Gewicht messen und den Auflagedruck berechnen.
 - **Alltag:** Warum knacken die Ohren beim Tauchen oder im Flugzeug? Warum sind Staudämme unten dicker?
 - **Versuch:** Ein Glas randvoll mit Wasser füllen, eine Postkarte darauflegen und umdrehen – der Luftdruck hält die Karte.
 - **Häufiger Fehler:** Mehr Wasser bedeutet nicht mehr Druck am Boden – nur die Höhe zählt.
