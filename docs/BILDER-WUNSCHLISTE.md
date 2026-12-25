@@ -49,6 +49,54 @@ Wellen, Felder, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos z
 9. > A school physics demonstration dipole antenna: two horizontal metal rods with a small lamp bulb between them on an insulating stand
 10. > A small school radioactive test source: a slim aluminium rod with a tiny round active tip, resting in a small grey lead holder, plain and unlabeled
 
+## Runde 180 · Physik: Bilder für `leistung` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r180-<lauf>`.
+
+Treppe, Kran, Diagramme, Kräfte und Tabellen zeichnet die Simulation selbst; die Fotos zeigen Geräte, Fahrzeuge und Orte. 17 weitere Fotos sind aus anderen Simulationen übernommen, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/leistung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden transparenten Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Bei deckenden Bildern: „format 4 : 3, photorealistic, no text, no logos, no people in close-up“. Keine Menschen und Hände, außer bei Nr. 4 (dort eine Person als Foto, erfunden, nicht erkennbar einer echten Person nachgebildet).
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `aufzug.webp` | 512 × 384 | transparent | leistung | hoch | offen |
+| 2 | `pferd.webp` | 512 × 384 | transparent | leistung | hoch | offen |
+| 3 | `ebike.webp` | 512 × 384 | transparent | leistung | hoch | offen |
+| 4 | `radfahrer.webp` | 512 × 384 | transparent | leistung | hoch | offen |
+| 5 | `stromzaehler.webp` | 512 × 384 | transparent | leistung | hoch | offen |
+| 6 | `wasserrad.webp` | 512 × 384 | deckend | leistung | mittel | offen |
+| 7 | `talsperre.webp` | 512 × 384 | deckend | leistung | hoch | offen |
+| 8 | `fahrradergometer.webp` | 512 × 384 | transparent | leistung | mittel | offen |
+| 9 | `rolltreppe.webp` | 512 × 384 | deckend | leistung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Ersatzgrafik |
+|---|---|---|
+| 1 | Heben (Kachel) | gezeichnet: Aufzugtüren |
+| 2 | Treppe (Kachel), Üben (PS) | gezeichnet: Pferdeumriss |
+| 3 | Fahrrad (Kachel), Üben | gezeichnet: Rad mit Akku |
+| 4 | Fahrrad: fährt am Hang (ersetzt das leere Rad), Üben | Foto leeres Rad, sonst gezeichnetes Rad |
+| 5 | Energie, Wirkungsgrad, Üben | gezeichnet: Zählerkasten |
+| 6 | Wasserkraft (Kachel) | gezeichnet: Speichenrad im Wasser |
+| 7 | Wasserkraft (Kachel) | gezeichnet: Mauer mit Wasser |
+| 8 | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | gezeichnet: Ergometer |
+| 9 | Heben (Kachel) | gezeichnet: Rolltreppe |
+
+### Prompts
+
+| Nr. | Prompt |
+|---|---|
+| 1 | A passenger lift in a modern building with the sliding doors half open, empty cabin, seen from the front |
+| 2 | A strong brown draft horse standing, side view, with a simple leather harness |
+| 3 | A modern electric city bicycle with battery on the down tube and mid motor, side view, no rider |
+| 4 | A teenage girl with a cycling helmet riding a city bicycle uphill, exact side view facing right, whole bicycle and person visible, lower edge of the tyres at the lower image edge |
+| 5 | A household electricity meter with a blank mechanical display, front view, generic design |
+| 6 | A small wooden water wheel next to an old mill at a stream in summer |
+| 7 | A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle |
+| 8 | A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it |
+| 9 | An empty escalator in a bright station hall, seen from below at a slight angle |
+
 ## Runde 179 · Physik: Bilder für `stromwirkungen` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r179-<lauf>`.

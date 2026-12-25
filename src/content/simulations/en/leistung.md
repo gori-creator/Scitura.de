@@ -18,7 +18,7 @@ $$P = \frac{W}{t}$$
 
 Its unit is the **watt**: $1\,\text{W} = 1\,\tfrac{\text{J}}{\text{s}}$. Running twice as fast means twice the power.
 
-Power used to be given in **horsepower**: $1\,\text{hp} \approx 736\,\text{W}$ (metric) – about what a strong horse can deliver for a long time. Running up stairs, teenagers often manage more than 1 hp for a few seconds. Over hours, though, a person delivers only about 100 W.
+Power used to be given in **horsepower**: $1\,\text{hp} \approx 736\,\text{W}$ (metric) – roughly what a strong working horse can deliver for a long time. Fit people running up stairs can reach about as much or more for a few seconds; over hours a person delivers only about 100 W (guide values).
 
 ### Measuring your own power
 
@@ -46,11 +46,45 @@ In a hydroelectric plant the water flow $Q$ falls down the head $h$ every second
 
 ### Cycling: P = F · v
 
-When cycling you push against three forces: the **downhill force** on a slope, **rolling resistance** and **air resistance**, which grows with the square of the speed. The power needed is $P = F \cdot v$. A fit person can sustain about 150 to 250 W, an e-bike motor helps with up to 250 W.
+When cycling you push against three forces: the **downhill force** on a slope, **rolling resistance** and **air resistance**, which grows with the square of the speed. The power needed is $P = F \cdot v$. A fit person can sustain about 150 to 250 W, an e-bike assists up to 25 km/h with at most 250 W of continuous power. Because the air force grows with $v^2$, the power against air resistance grows with $v^3$: riding twice as fast needs eight times that power.
 
 ### Efficiency
 
-No device turns all the energy it takes in into the desired form. The **efficiency** $\eta = \frac{P_\text{useful}}{P_\text{in}}$ is the share put to use. An incandescent bulb turns only about 5 % of its power into light, an LED around 40 %, an electric motor as much as 90 %. The rest becomes heat.
+No device turns all the energy it takes in into the desired form. The **efficiency** $\eta = \frac{P_\text{useful}}{P_\text{in}}$ is the share put to use. An incandescent bulb turns only about 5 % of its power into light, an LED around 40 %, an electric motor as much as 90 %. The rest becomes heat. It does not vanish, but it is hardly usable any more: the energy is **degraded**.
+
+### Chains of efficiencies
+
+With several stages in a row, the efficiencies **multiply**:
+
+$$\eta_\text{total} = \eta_1 \cdot \eta_2 \cdot \eta_3$$
+
+From a coal power plant (about 40 %) via the grid (about 95 %) to an incandescent bulb (about 5 %) only about 1.9 % is left as light, with an LED (about 40 %) about 15 %.
+
+### Keeping work, energy and power apart
+
+| Misconception | What is right |
+| --- | --- |
+| “Power and energy are the same.” | Energy is what is transferred (J, kWh); power is how much **per second** (W). |
+| “kWh is a power” or “kW per hour”. | kWh is an energy: power **times** time. |
+| “Going slower means doing less work.” | The work $m \cdot g \cdot h$ is the same; only the power is smaller. |
+| “More power always means more energy used.” | Time matters too: 2000 W for 3 min equals 100 W for 1 h. |
+| “Lost energy is gone.” | It mostly becomes heat; the balance always adds up. |
+
+### Model and limits
+
+- Gravitational field strength $g = 9.81\,\tfrac{\text{N}}{\text{kg}}$ everywhere.
+- Stairs and crane: uniform motion; starting, friction and moving your limbs are not calculated. A real motor takes in more power than it puts out.
+- Device powers, efficiencies, electricity price (€0.35 per kWh) and the average household demand (400 W) are **guide values**.
+- Bicycle: city bike with rolling coefficient 0.006, $c_d \cdot A = 0.5\,\text{m}^2$, air density 1.2 kg/m³, no wind, no drivetrain losses.
+- Hydropower: efficiency of turbine and generator about 85 %; pipe friction is included in a simplified way.
+
+### More in Scitura
+
+- [Conservation of energy](../energy-roller-coaster/): where does the potential energy go?
+- [Inclined plane](../inclined-plane/) and [law of the lever](../law-of-the-lever/): you save force, not work.
+- [Effects of current](../../electricity-and-magnetism/effects-and-dangers-of-current/): what devices do with electrical energy.
+- [Energy supply](../../electricity-and-magnetism/energy-supply-power-plants-electricity-mix/) and [solar cell](../../electricity-and-magnetism/solar-cell-characteristic-mpp/): where electricity comes from.
+- [Heat engine](../../thermodynamics/heat-engine-heat-pump/): why thermal power plants give off so much waste heat.
 
 ## Try it
 
@@ -59,11 +93,14 @@ No device turns all the energy it takes in into the desired form. The **efficien
 - [Church tower](?m=70&h=20&t=60): How large is the work, how large the power?
 - [Tower crane](?mode=heben&lm=1000&lh=20&lp=10000) and [weak motor](?mode=heben&lm=600&lh=15&lp=1000): Press play. What changes, what stays the same?
 - [Anna versus Ben](?mode=diagramm&h=6&ma=50&ta=6&mb=80&tb=10): Whose line is steeper?
+- [Same work in half the time](?mode=diagramm&h=6&ma=60&ta=10&mb=60&tb=5) and [the same as power against time](?mode=diagramm&gd=pt&h=6&ma=60&ta=10&mb=60&tb=5): What is equal, what is twice as large?
+- [TV for 1 h and kettle for 3 min](?mode=energie&dv=tv&dur=60&m=55): Why are the two areas the same size?
+- [Chain with bulb](?mode=wirkung&wk=kette&ke=gluehlampe&pin=1000) and [with LED](?mode=wirkung&wk=kette&ke=led&pin=1000): Where does most energy turn into heat?
 - [Evening of TV](?mode=energie&dv=tv&dur=180&m=55) and [kettle](?mode=energie&dv=kocher&dur=3&m=55): How many floors would you have to climb for it?
 - [River plant](?mode=wasser&q=100&wh=10) and [reservoir](?mode=wasser&q=20&wh=300): How many households can be supplied?
 - [Bicycle uphill](?mode=fahrrad&bm=85&bs=8&bv=12) and [fast on the flat](?mode=fahrrad&bm=85&bs=0&bv=35): which force dominates?
 - [Incandescent bulb](?mode=wirkung&eff=gluehlampe&pin=60), [LED](?mode=wirkung&eff=led&pin=10) and [electric motor](?mode=wirkung&eff=motor&pin=1000): how much becomes heat?
-- [Practice](?mode=ueben&qn=1): Eight kinds of tasks with a score.
+- [Practice](?mode=ueben&qn=1): Twelve kinds of tasks on two levels with sketches and a score.
 
 ## Exercises
 
@@ -104,6 +141,30 @@ Anna: $P = \dfrac{50 \cdot 9.81 \cdot 6\,\text{J}}{6\,\text{s}} \approx 491\,\te
 <details><summary>Show solution</summary>
 
 $E = 2\,\text{kW} \cdot 0.05\,\text{h} = 0.1\,\text{kWh}$, cost $0.1 \cdot €0.35 \approx €0.04$.
+
+</details>
+
+**6. Comparing lamps.** A 60 W incandescent bulb and a 10 W LED lamp give about the same light. What does each cost for 1000 operating hours a year (€0.35 per kWh)?
+
+<details><summary>Show solution</summary>
+
+Bulb: $E = 0.06\,\text{kW} \cdot 1000\,\text{h} = 60\,\text{kWh}$, so €21. LED: $10\,\text{kWh}$, so €3.50.
+
+</details>
+
+**7. Chain.** Power plant ($\eta = 0.40$), grid ($\eta = 0.95$) and LED ($\eta = 0.40$): how much of the coal's energy becomes light? [Load task](?mode=wirkung&wk=kette&ke=led&pin=1000&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$\eta = 0.40 \cdot 0.95 \cdot 0.40 = 0.152$, a good 15 %.
+
+</details>
+
+**8. Storage power plant.** 20 m³ of water per second fall 300 m, the efficiency is 85 %. What power is produced? [Load task](?mode=wasser&q=20&wh=300&_hide=1)
+
+<details><summary>Show solution</summary>
+
+$P = 0.85 \cdot 1000 \cdot 9.81 \cdot 20 \cdot 300\,\text{W} \approx 50\,\text{MW}$.
 
 </details>
 
