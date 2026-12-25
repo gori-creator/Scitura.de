@@ -119,8 +119,8 @@ export const mathematik: Subject = {
             slug: L('vorzeichenregeln-multiplizieren-dividieren', 'sign-rules-multiplying-dividing'),
             title: L('Vorzeichenregeln beim Multiplizieren und Dividieren', 'Sign rules for multiplying and dividing'),
             summary: L(
-              'Warum ist minus mal minus plus? Sprünge am Zahlenstrahl, ein Muster, das über die Null weiterläuft, gestrichene Schuldscheine und ein Blick zurück auf die Temperatur liefern Antworten. Mit Einmaleins-Tafel, vielen Faktoren, Potenzen und Kopfrechentraining.',
-              'Why is minus times minus plus? Jumps on the number line, a pattern that runs on past zero, cancelled IOUs and a look back at the temperature give answers. With a times table, many factors, powers and mental arithmetic practice.',
+              'Warum ist minus mal minus plus? Sprünge am Zahlenstrahl, ein Muster, das über die Null weiterläuft, gestrichene Schuldscheine und ein Blick zurück auf die Temperatur liefern Antworten. Mit Plättchen zum Addieren und Subtrahieren, Einmaleins-Tafel, vielen Faktoren, Potenzen und Übungsaufgaben.',
+              'Why is minus times minus plus? Jumps on the number line, a pattern that runs on past zero, cancelled IOUs and a look back at the temperature give answers. With counters for adding and subtracting, a times table, many factors, powers and practice tasks.',
             ),
             grades: [5, 8],
             kmk: ['M-L1', 'M-K1', 'M-K4'],
