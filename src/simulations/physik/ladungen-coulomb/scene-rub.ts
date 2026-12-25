@@ -125,7 +125,7 @@ function drawScene(v: View, r: Rect, s: RubState): void {
   g.rotate(Math.PI / 2 - tilt);
   rod(v, { x: 0, y: -14, w: len, h: 28 }, s.ma);
   g.restore();
-  if (!s.hidden) excessMarks(v, { x: rx - 14, y: rodTop + 8, w: 28, h: len - 16 }, led.rod, 6);
+  if (!s.hidden) excessMarks(v, { x: rx - 14, y: rodTop + 8, w: 28, h: len - 16 }, led.rod, 5);
   if (!v.compact) text(v, v.tr(`mat_${s.ma}`), rx + 22, rodTop + len - 4, { size: 12.5, weight: 700 });
   // Tuch
   const cw = Math.min(150, r.w * 0.28);
@@ -146,10 +146,10 @@ function drawScene(v: View, r: Rect, s: RubState): void {
   } else if (led.rod !== 0 && led.cloth !== 0 && !s.hidden) {
     // Ungleichnamige Ladungen ziehen sich an: zwei gleich lange Pfeile
     const y = rodTop + len * 0.45;
-    const len = Math.min(38, (rest.x - 4 - (rx + 24)) / 2 - 3);
-    if (len > 9) {
-      arrow(v, rx + 24, y, rx + 24 + len, y, v.th.series[2]!, 3);
-      arrow(v, rest.x - 4, y, rest.x - 4 - len, y, v.th.series[2]!, 3);
+    const alen = Math.min(38, (rest.x - 4 - (rx + 24)) / 2 - 3);
+    if (alen > 9) {
+      arrow(v, rx + 24, y, rx + 24 + alen, y, v.th.series[2]!, 3);
+      arrow(v, rest.x - 4, y, rest.x - 4 - alen, y, v.th.series[2]!, 3);
     }
   }
   if (v.compact) series(v, { x: r.x + 4, y: r.y + h - 6, w: r.w - 8, h: rows.series }, s.ma, s.mb);
