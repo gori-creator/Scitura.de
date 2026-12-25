@@ -113,7 +113,7 @@ const SKETCHES: Record<Exclude<PowerTask['sketch'], 'frage'>, (f: Frame, t: Powe
   engine(f, t) {
     const [kW] = t.values as [number];
     const w = 130 * f.s;
-    block(f, f.cx - w / 2, f.cy - 26, w, 52, `${u(f.v, kW, 'kW')}`);
+    block(f, f.cx - w / 2, f.cy - 26, w, 52, `${nf(f.v, kW, (String(kW).split('.')[1] ?? '').length)}\u00a0kW`);
     label(f, '? PS', f.cx, f.cy + 46, 'center', f.v.th.muted);
   },
   bike(f, t) {
@@ -141,7 +141,7 @@ const SKETCHES: Record<Exclude<PowerTask['sketch'], 'frage'>, (f: Frame, t: Powe
     g.lineTo(f.cx, y);
     g.stroke();
     g.restore();
-    arrow(f.v, f.cx + 70 * f.s, y - 26 * f.s, f.cx + 34 * f.s, y - 26 * f.s - 14, f.v.th.series[1]!, 3);
+    arrow(f.v, f.cx + 72 * f.s, y - 34 * f.s, f.cx + 38 * f.s, y - 34 * f.s, f.v.th.series[1]!, 3);
     label(f, `F\u00a0=\u00a0${u(f.v, F, 'N')}`, f.cx + 74 * f.s, y - 34 * f.s, 'left', f.v.th.series[1]!);
     arrow(f.v, f.cx - 30 * f.s, y + R + 16, f.cx + 30 * f.s, y + R + 16, f.v.th.series[0]!, 3);
     label(f, `v\u00a0=\u00a0${u(f.v, vk, 'km/h')}`, f.cx + 34 * f.s, y + R + 16, 'left', f.v.th.series[0]!);

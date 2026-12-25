@@ -41,7 +41,7 @@ Treppe, Kran, Diagramme, Kräfte und Tabellen zeichnet die Simulation selbst; di
 | 1 | A passenger lift in a modern building with the sliding doors half open, empty cabin, seen from the front |
 | 2 | A strong brown draft horse standing, side view, with a simple leather harness |
 | 3 | A modern electric city bicycle with battery on the down tube and mid motor, side view, no rider |
-| 4 | A teenage cyclist with a helmet riding a city bicycle uphill, exact side view facing right, whole bicycle and person visible, lower edge of the tyres at the lower image edge |
+| 4 | A teenage girl with a cycling helmet riding a city bicycle uphill, exact side view facing right, whole bicycle and person visible, lower edge of the tyres at the lower image edge |
 | 5 | A household electricity meter with a blank mechanical display, front view, generic design |
 | 6 | A small wooden water wheel next to an old mill at a stream in summer |
 | 7 | A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle |

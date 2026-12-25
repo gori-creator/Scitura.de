@@ -72,12 +72,14 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   if (!v.compact && full > 520) {
     const sw = Math.round(full * 0.56);
-    drawSketch(v, { x, y: y + 6, w: sw, h: free }, task);
-    photos(v, { x: x + sw + 8, y: y + 6, w: full - sw - 8, h: free }, list, 230);
+    const h = Math.min(free, Math.round(sw * 0.9));
+    const top = y + 6 + (free - h) / 2;
+    drawSketch(v, { x, y: top, w: sw, h }, task);
+    photos(v, { x: x + sw + 8, y: top, w: full - sw - 8, h }, list, 300);
   } else if (free >= 260) {
-    const sh = Math.round(free * 0.55);
+    const sh = Math.min(Math.round(free * 0.55), Math.round(full * 0.68));
     drawSketch(v, { x, y: y + 6, w: full, h: sh }, task);
-    photos(v, { x, y: y + 12 + sh, w: full, h: free - sh - 6 }, list, 200);
+    photos(v, { x, y: y + 12 + sh, w: full, h: free - sh - 6 }, list, 260);
   } else drawSketch(v, { x, y: y + 6, w: full, h: free }, task);
 }
 

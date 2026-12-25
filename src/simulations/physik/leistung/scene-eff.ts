@@ -76,12 +76,17 @@ function chainScene(v: View, r: Rect, p: Params, ride: number): void {
     paragraph(v, name, x, r.y + 8 + photoH, bw, { size: 12, weight: 700, align: 'center' });
     const h = Math.max(3, (maxH * s.output) / p.pin);
     const loss = Math.max(0, (maxH * (s.input - s.output)) / p.pin);
-    // unten: was ankommt (grün), darüber der Verlust dieser Stufe (Wärme)
     const base = flowTop + maxH;
+    if (v.veiled) {
+      // im Aufgabenmodus verraten die Höhen nichts
+      box(v, { x: x + bw * 0.2, y: base - maxH * 0.6, w: bw * 0.6, h: maxH * 0.6 }, { dash: [4, 4] });
+      text(v, '?', x + bw / 2, base - maxH * 0.3, { size: 16, weight: 700, color: th.muted, align: 'center', base: 'middle' });
+    }
+    // unten: was ankommt (grün), darüber der Verlust dieser Stufe (Wärme)
     v.g.fillStyle = withAlpha(th.series[2]!, 0.8);
-    v.g.fillRect(x + bw * 0.2, base - h, bw * 0.6, h);
+    if (!v.veiled) v.g.fillRect(x + bw * 0.2, base - h, bw * 0.6, h);
     v.g.fillStyle = withAlpha(th.series[3]!, 0.65 + 0.1 * Math.sin(ride * 3 + i));
-    v.g.fillRect(x + bw * 0.2, base - h - loss, bw * 0.6, loss);
+    if (!v.veiled) v.g.fillRect(x + bw * 0.2, base - h - loss, bw * 0.6, loss);
     text(v, `${num1(v, s.output)}\u00a0W`, x + bw / 2, base + 17, { size: 13, weight: 700, align: 'center' });
     if (i < n - 1) arrow(v, x + bw * 0.82, base - 8, x + bw + gap + bw * 0.18, base - 8, th.muted, 2);
   });

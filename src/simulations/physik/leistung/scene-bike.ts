@@ -95,7 +95,9 @@ export function drawRad(v: View, r: Rect, p: Params, ride: number, chart: Chart)
   const pmax = Math.max(300, bikePower(p.bm, p.bs, vmax / 3.6) * 1.08);
   chart(lay.b, { x: [0, vmax], y: [0, pmax], xLabel: v.tr('ax_v'), yLabel: v.tr('ax_P') }, (plot) => {
     plot.hline(250, { color: v.th.muted, width: 1, dash: [4, 4] });
-    plot.text(0, 250, v.tr('ebikeLine'), { color: v.th.muted, size: 12, align: 'left', offset: [6, -8] });
+    // Beschriftung auf die Seite, auf der die Kurve nicht durch die Linie läuft
+    const low = bikePower(p.bm, p.bs, (vmax * 0.45) / 3.6) < 175;
+    plot.text(low ? 0 : vmax, 250, v.tr('ebikeLine'), { color: v.th.muted, size: 12, align: low ? 'left' : 'right', offset: [low ? 6 : -6, -8] });
     if (v.veiled) return;
     plot.fn((kmh: number) => bikePower(p.bm, p.bs, kmh / 3.6), { color: v.th.series[0]!, width: 2.5, from: 0, to: vmax });
     plot.point(p.bv, bikePower(p.bm, p.bs, p.bv / 3.6), { color: v.th.series[0]!, radius: 5 });

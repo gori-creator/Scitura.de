@@ -1,6 +1,6 @@
 /** Ansicht „Wasserkraftwerk“: Stausee, Rohr und Turbine, Leistung über der Wassermenge und Bilanz. */
 import { roundRect, scaledSprite, softShadow, withAlpha, type Rect } from '../../../sim-core';
-import { cover, foot, footRect, layout, nf, table, tag, text, watts, type Chart, type Params, type View } from './common';
+import { cover, foot, footRect, layout, nf, table, tag, text, watts, type Chart, type Params, type View , paragraph } from './common';
 import { ETA_HYDRO, HOUSEHOLD_W, hydroBalance, hydroPower, roundedSplit } from './physics';
 
 function plant(v: View, scene: Rect, p: Params, phase: number): void {
@@ -122,7 +122,7 @@ export function drawWasser(v: View, r: Rect, p: Params, phase: number, chart: Ch
       { cells: [v.tr('row_heat'), show(s.loss, kw.loss), nf(v, 100 - ETA_HYDRO * 100)] },
     ],
   });
-  const households = v.veiled ? '?' : nf(v, P / HOUSEHOLD_W, 0);
-  if (lay.t.h - h >= 18) text(v, v.tr('wHH', { n: households }), lay.t.x + 6, lay.t.y + h + 15, { size: 12.5, weight: 700, color: v.th.series[2]! });
-  foot(v, footRect(v, lay, h + 22), v.tr('msg_water'), ['dam', 'waterwheel', 'windmill']);
+  const households = v.veiled ? '?' : nf(v, Number((P / HOUSEHOLD_W).toPrecision(3)), 0);
+  const note = lay.t.h - h >= 18 ? paragraph(v, v.tr('wHH', { n: households }), lay.t.x + 6, lay.t.y + h + 5, lay.t.w - 12, { size: 12.5, weight: 700, color: v.th.series[2]! }) : 0;
+  foot(v, footRect(v, lay, h + note + 8), v.tr('msg_water'), ['dam', 'waterwheel', 'windmill']);
 }
