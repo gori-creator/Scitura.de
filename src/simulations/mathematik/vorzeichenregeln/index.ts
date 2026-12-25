@@ -23,22 +23,22 @@ const is =
 
 const NOTE_KEY = { start: 'pStart', dot: 'pDot', signs: 'pSigns', sum: 'pSum' } as const;
 
-/** Fotos unter der Zeichnung, je Ansicht und Situation. */
+/** Fotos unter der Zeichnung: nur, wo sie zum Gezeigten gehören; leer = die Zeichnung füllt alles. */
 const STRIP: Record<Exclude<Mode, 'ueben' | 'alltag'>, ImageKey[]> = {
-  strahl: ['frosch', 'sanduhr', 'plaettchen', 'preisschild'],
-  muster: ['schneefeld', 'gefrierfach', 'kuehlschrank', 'eiswuerfel'],
+  strahl: ['frosch'],
+  muster: [],
   schulden: ['schuldschein', 'sparschwein', 'geldbeutel', 'muenzen'],
-  teilen: ['muenzen', 'kassenbon', 'preisschild', 'geldbeutel'],
-  tafel: ['plaettchen', 'sanduhr', 'eiswuerfel', 'preisschild'],
-  viele: ['plaettchen', 'muenzen', 'eiswuerfel', 'sanduhr'],
-  punkt: ['kassenbon', 'preisschild', 'muenzen', 'geldbeutel'],
-  klammer: ['geldbeutel', 'kassenbon', 'preisschild', 'muenzen'],
-  plaettchen: ['plaettchen', 'sparschwein', 'eiswuerfel', 'geldbeutel'],
+  teilen: ['schuldschein', 'geldbeutel', 'muenzen'],
+  tafel: [],
+  viele: [],
+  punkt: ['kassenbon', 'geldbeutel', 'muenzen'],
+  klammer: [],
+  plaettchen: ['plaettchen'],
 };
 const SCENE_STRIP: Record<SceneId, ImageKey[]> = {
   temp: ['fensterthermometer', 'eiswuerfel', 'gefrierfach', 'schneefeld'],
   tauch: ['tauchroboter', 'meer', 'tauchmaske', 'hoehenmesser'],
-  lift: ['glasaufzug', 'aufzugtasten', 'aufzuginnen', 'sanduhr'],
+  lift: ['glasaufzug', 'aufzugtasten', 'aufzuginnen'],
   konto: ['kontoauszug', 'sparbuch', 'sparschwein', 'geldbeutel'],
 };
 
@@ -356,8 +356,9 @@ export default defineSimulation({
         if (m === 'ueben') drawQuiz(v, { x: 0, y: 0, w: W, h: H }, { n: p.dq, task, answer: p.da, verdict, tries, score });
         else {
           // unten eine Fotozeile, darüber die Zeichnung der Ansicht
-          const strip = W < 560 ? 112 : Math.round(Math.max(96, Math.min(132, H * 0.19)));
-          const h = H - strip - 8;
+          const photos = m === 'alltag' ? SCENE_STRIP[sceneOf(p.sz)] : STRIP[m];
+          const strip = !photos.length ? 0 : W < 560 ? 112 : Math.round(Math.max(96, Math.min(132, H * 0.19)));
+          const h = photos.length ? H - strip - 8 : H;
           if (m === 'punkt') drawPunktScene(v, W, h, expr, pStep);
           else if (m === 'klammer') drawKlammerScene(v, W, h, u);
           else if (m === 'tafel') drawTafelScene(v, W, h, u);
@@ -365,7 +366,7 @@ export default defineSimulation({
           else if (m === 'alltag') drawAlltagScene(v, W, h, u);
           else if (m === 'plaettchen') drawChipScene(v, W, h, u);
           else drawLineViews(v, W, h, u);
-          drawStrip(v, { x: 8, y: h + 2, w: W - 16, h: strip }, m === 'alltag' ? SCENE_STRIP[sceneOf(p.sz)] : STRIP[m]);
+          if (photos.length) drawStrip(v, { x: 8, y: h + 2, w: W - 16, h: strip }, photos);
         }
         const keys: KeyTarget[] = hits.map((t) => ({ id: t.id, label: t.label, rect: t.r, activate: () => tap(t.id) }));
         const sig = keys.map((k) => `${k.id}:${k.label}:${Math.round(k.rect!.x)},${Math.round(k.rect!.y)}`).join('|');

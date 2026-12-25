@@ -16,7 +16,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `waermetransport` | Wärmetransport und Klima | Physik | 5–13 | fertig (PR #310) | `ausbau/waermetransport` |
 | `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (PR #311) | `ausbau/waermeausdehnung` |
 | `ladungen-coulomb` | Ladung und Coulomb’sches Gesetz | Physik | 6–12 | fertig (PR #312) | `ausbau/ladungen-coulomb` |
-| `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (PR #313) | `ausbau/vorzeichenregeln` |
+| `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/vorzeichenregeln` |
 | `farben` | Farben: Prisma und Farbmischung | Physik | 6–10 | fertig (PR #314) | `ausbau/farben` |
 | `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (PR #315) | `ausbau/stromwirkungen` |
 | `ungleichungen` | Lineare Ungleichungen (Mathe) | Mathe | 6–9 | fertig (PR #316) | `ausbau/ungleichungen` |

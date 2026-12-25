@@ -11,18 +11,13 @@ export const IMAGES = {
   meer: 'meer.webp',
   unterwasser: 'unterwasser.webp',
   tauchroboter: 'tauchroboter.webp',
-  pinguin: 'pinguin.webp',
-  eisberg: 'eisberg.webp',
   frosch: 'frosch.webp',
-  berg: 'berg.webp',
-  kuehlschrank: 'kuehlschrank.webp',
   aufzugtasten: 'aufzugtasten.webp',
   aufzuginnen: 'aufzug-innen.webp',
   schneefeld: 'schneefeld.webp',
   eiswuerfel: 'eiswuerfel.webp',
   sparbuch: 'sparbuch.webp',
   kassenbon: 'kassenbon.webp',
-  preisschild: 'preisschild.webp',
   // neue Fotos (Bilder-Wunschliste, Runde 167)
   plaettchen: 'spielchips.webp',
   geldbeutel: 'geldbeutel.webp',
@@ -31,7 +26,6 @@ export const IMAGES = {
   gefrierfach: 'gefrierschrank.webp',
   tauchmaske: 'tauchmaske.webp',
   hoehenmesser: 'hoehenmesser.webp',
-  sanduhr: 'sanduhr.webp',
   glasaufzug: 'glasaufzug.webp',
   kontoauszug: 'kontoauszug.webp',
 } as const;
@@ -43,18 +37,13 @@ export const CAPTIONS: Record<ImageKey, { de: string; en: string }> = {
   meer: { de: 'Meeresspiegel: 0 m', en: 'Sea level: 0 m' },
   unterwasser: { de: 'unter Wasser', en: 'under water' },
   tauchroboter: { de: 'Tauchroboter', en: 'Diving robot' },
-  pinguin: { de: 'Pinguin', en: 'Penguin' },
-  eisberg: { de: 'Eisberg', en: 'Iceberg' },
   frosch: { de: 'Sprünge', en: 'Jumps' },
-  berg: { de: 'Höhe über dem Meer', en: 'Height above sea' },
-  kuehlschrank: { de: 'Kühlschrank', en: 'Fridge' },
   aufzugtasten: { de: 'hoch und runter', en: 'up and down' },
   aufzuginnen: { de: 'Aufzug', en: 'Lift' },
   schneefeld: { de: 'Frost', en: 'Frost' },
   eiswuerfel: { de: 'Eiswürfel', en: 'Ice cube' },
   sparbuch: { de: 'Kontobuch', en: 'Account book' },
   kassenbon: { de: 'Kassenzettel', en: 'Receipt' },
-  preisschild: { de: 'Preisschild', en: 'Price tag' },
   plaettchen: { de: 'Spielmarken', en: 'Counters' },
   geldbeutel: { de: 'Geldbeutel', en: 'Purse' },
   schuldschein: { de: 'Schuldschein', en: 'IOU note' },
@@ -62,7 +51,6 @@ export const CAPTIONS: Record<ImageKey, { de: string; en: string }> = {
   gefrierfach: { de: 'Gefrierschrank', en: 'Freezer' },
   tauchmaske: { de: 'Tauchmaske', en: 'Diving mask' },
   hoehenmesser: { de: 'Höhenmesser', en: 'Altimeter' },
-  sanduhr: { de: 'Zeit', en: 'Time' },
   glasaufzug: { de: 'Glasaufzug', en: 'Glass lift' },
   kontoauszug: { de: 'Kontoauszug', en: 'Bank statement' },
 };
@@ -83,7 +71,7 @@ export function drawFit(v: View, r: Rect, key: ImageKey): void {
     const s = Math.min(r.w / s0.w, r.h / s0.h);
     const d: Rect = { x: r.x + (r.w - s0.w * s) / 2, y: r.y + (r.h - s0.h * s) / 2, w: s0.w * s, h: s0.h * s };
     v.g.drawImage(img, d.x, d.y, d.w, d.h);
-    if (v.th.dark && (key === 'meer' || key === 'unterwasser' || key === 'berg' || key === 'schneefeld' || key === 'aufzuginnen')) shade(v, d);
+    if (v.th.dark && (key === 'meer' || key === 'unterwasser' || key === 'schneefeld' || key === 'aufzuginnen')) shade(v, d);
     return;
   }
   withPen(v, r, DRAWINGS[key]);
@@ -212,10 +200,6 @@ const times = (n: number, f: (i: number) => void) => {
 
 /** Wellenlinie über die ganze Breite. */
 const wave = (p: Pen, y: number) => p.line(...Array.from({ length: 17 }, (_, i) => [i * 10, y + (i % 2 ? 4 : -4)] as [number, number]));
-const mountain = (p: Pen) => {
-  p.path([[6, 108], [62, 28], [92, 70], [112, 48], [154, 108]], p.grey);
-  p.path([[48, 48], [62, 28], [76, 48], [62, 42]], p.fill(0, 0.15));
-};
 const thermometer = (p: Pen, x: number) => {
   p.box(x - 7, 14, 14, 78, 7);
   p.disc(x, 96, 14, p.fill(1, 0.7));
@@ -256,19 +240,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.line([60, 44], [66, 30], [100, 30], [106, 44]);
     p.line([34, 66], [12, 54]);
   },
-  pinguin: (p) => {
-    p.oval(80, 66, 28, 44, p.grey);
-    p.oval(80, 72, 18, 32, p.fill(0, 0.08));
-    p.disc(72, 36, 3, p.fill(0, 0.8));
-    p.path([[84, 38], [104, 44], [84, 48]], p.fill(3, 0.8), true);
-    p.oval(68, 110, 12, 5, p.fill(3, 0.8));
-    p.oval(92, 110, 12, 5, p.fill(3, 0.8));
-  },
-  eisberg: (p) => {
-    wave(p, 46);
-    p.path([[48, 46], [70, 14], [84, 32], [96, 20], [112, 46]], p.fill(0, 0.15), true);
-    p.path([[40, 50], [118, 50], [132, 78], [100, 112], [58, 104], [30, 74]], p.fill(0, 0.45), true);
-  },
   frosch: (p) => {
     p.oval(78, 72, 42, 28, p.fill(2, 0.6));
     p.disc(98, 42, 13, p.fill(2, 0.6));
@@ -276,13 +247,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.line([46, 82], [24, 102], [52, 102]);
     p.line([104, 92], [112, 108], [130, 108]);
     p.line([92, 56], [118, 58]);
-  },
-  berg: (p) => mountain(p),
-  kuehlschrank: (p) => {
-    p.box(46, 8, 68, 106, 6, p.fill(0, 0.08));
-    p.line([46, 46], [114, 46]);
-    p.line([104, 22], [104, 36]);
-    p.line([104, 56], [104, 76]);
   },
   aufzugtasten: (p) => {
     p.box(56, 12, 48, 98, 8, p.grey);
@@ -320,11 +284,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
       p.line([56, 24 + i * 15], [86, 24 + i * 15]);
       p.line([96, 24 + i * 15], [104, 24 + i * 15]);
     });
-  },
-  preisschild: (p) => {
-    p.path([[30, 60], [56, 32], [140, 32], [140, 90], [56, 90]], p.fill(3, 0.45), true);
-    p.disc(58, 61, 7);
-    p.line([52, 58], [22, 40], [12, 56]);
   },
   plaettchen: (p) => {
     [[36, 42, 0], [78, 34, 1], [118, 46, 0], [56, 82, 1], [102, 84, 1]].forEach(([x, y, c]) => {
@@ -368,13 +327,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     });
     p.line([80, 62], [102, 40]);
     p.disc(80, 62, 4, p.fill(1, 0.8));
-  },
-  sanduhr: (p) => {
-    p.box(46, 8, 68, 8, 3, p.fill(3, 0.7));
-    p.box(46, 104, 68, 8, 3, p.fill(3, 0.7));
-    p.path([[54, 16], [106, 16], [84, 60], [106, 104], [54, 104], [76, 60]], undefined, true);
-    p.path([[66, 32], [94, 32], [80, 58]], p.fill(3, 0.6), true);
-    p.path([[60, 102], [80, 84], [100, 102]], p.fill(3, 0.6), true);
   },
   glasaufzug: (p) => {
     p.line([44, 4], [44, 116]);

@@ -256,7 +256,7 @@ describe('Aufgaben 1 bis 999', () => {
         expect(x.en.length).toBeGreaterThan(0);
         expect(`${x.de} ${x.en}`).not.toMatch(/(^|[\s(])-\d|NaN|undefined/);
       }
-      expect(t.tiles.length).toBeGreaterThanOrEqual(2);
+      expect(t.tiles.length).toBeGreaterThanOrEqual(1);
       for (const k of t.tiles) expect(IMAGES[k]).toBeDefined();
     }
   });

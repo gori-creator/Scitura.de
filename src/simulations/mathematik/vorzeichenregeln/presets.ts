@@ -25,7 +25,7 @@ export const PRESETS = [
   { id: 'chipAdd', label: L('(−3) + (−4): bleibt negativ', '(−3) + (−4): stays negative'), values: { mode: 'plaettchen' as const, pa: -3, po: 'plus' as const, pb: -4 } },
   { id: 'chipMix', label: L('(−5) + (+3): Nullpaare', '(−5) + (+3): zero pairs'), values: { mode: 'plaettchen' as const, pa: -5, po: 'plus' as const, pb: 3 } },
   { id: 'chipTake', label: L('(−6) − (−2): wegnehmen', '(−6) − (−2): taking away'), values: { mode: 'plaettchen' as const, pa: -6, po: 'minus' as const, pb: -2 } },
-  { id: 'dive', label: L('Tauchroboter: vor 3 Minuten', 'Diving robot: 3 minutes ago'), values: { mode: 'alltag' as const, sz: 'tauch' as const, ts: -10, rt: -4, hh: -3 } },
+  { id: 'dive', label: L('Tauchroboter: vor 3 Minuten', 'Diving robot: 3 minutes ago'), values: { mode: 'alltag' as const, sz: 'tauch' as const, ts: -10, rt: -2, hh: -3 } },
   { id: 'lift', label: L('Aufzug in die Tiefgarage', 'Lift to the car park'), values: { mode: 'alltag' as const, sz: 'lift' as const, ts: 5, rt: -2, hh: 4 } },
   { id: 'saving', label: L('Konto: seit 4 Wochen ins Minus', 'Account: falling for 4 weeks'), values: { mode: 'alltag' as const, sz: 'konto' as const, ts: 4, rt: -3, hh: -4 } },
   { id: 'quiz5', label: L('Üben: Rechen- oder Vorzeichen?', 'Practice: operation or number sign?'), values: { mode: 'ueben' as const, dq: 5, da: '' } },

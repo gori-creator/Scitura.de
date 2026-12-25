@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
 
-Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 17 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
+Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
 
@@ -17,7 +17,7 @@ Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst;
 | 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
 | 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
-| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
 | 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 | 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
 
@@ -32,7 +32,7 @@ Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchroni
 5. an upright freezer with its door open showing three drawers with a light frost, front view
 6. a blue diving mask with a snorkel, three-quarter view
 7. a round analog altimeter with a silver rim and a single needle, dial without numbers or letters, front view
-8. a wooden hourglass with sand running, front view
+8. (entfällt)
 9. a modern glass lift cabin with a metal frame and two cables above, empty, front view
 10. a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner
 
@@ -47,7 +47,7 @@ Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchroni
 | 5 | Muster, Temperatur | ca. 190 × 100 / ca. 165 × 100 | Schrank mit Schubladen |
 | 6 | Tauchroboter | ca. 190 × 100 / ca. 165 × 100 | Maske mit Schnorchel |
 | 7 | Tauchroboter/Meereshöhe | ca. 190 × 100 / ca. 165 × 100 | Zifferblatt |
-| 8 | Zahlenstrahl, Tafel, Aufzug, Üben | ca. 190 × 100 / ca. 165 × 100 | Sanduhr |
+| 8 | entfällt | – | – |
 | 9 | Alltag Aufzug: Kabine im Anzeigebild | ca. 190 × 100 / ca. 165 × 100 | Kabine im Schacht |
 | 10 | Alltag Konto, Üben | ca. 190 × 100 / ca. 165 × 100 | Blatt mit Zeilen |
 

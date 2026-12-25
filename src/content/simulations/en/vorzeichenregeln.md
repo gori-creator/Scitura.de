@@ -86,7 +86,7 @@ $-(3 - 5 + 1) = -3 + 5 - 1 \qquad -3 \cdot (2 + 4 - 6) = -6 - 12 + 18$
 - [Cancel debts](?mode=schulden&st=-20&k=-3&w=-5): How does the balance change?
 - [(+2) − (−4) with counters](?mode=plaettchen&pa=2&po=minus&pb=-4): Why do you need zero pairs?
 - [(−3) + (−4)](?mode=plaettchen&pa=-3&po=plus&pb=-4): Two minus signs and still no plus. Explain.
-- [Diving robot](?mode=alltag&sz=tauch&ts=-10&rt=-4&hh=-3): Where was it 3 minutes ago?
+- [Diving robot](?mode=alltag&sz=tauch&ts=-10&rt=-2&hh=-3): Where was it 3 minutes ago?
 - [Lift](?mode=alltag&sz=lift&ts=5&rt=-2&hh=4) and [account](?mode=alltag&sz=konto&ts=4&rt=-3&hh=-4): Which calculation is behind it?
 - [−12 : (−3)](?mode=teilen&dd=-12&dv=-3): Check the result by multiplying back.
 - [Times table](?mode=tafel&a=-3&b=-4): Which quarters are positive, which negative?
@@ -170,11 +170,11 @@ Five zero pairs, because five blue counters have to go. Eight red ones remain: $
 
 </details>
 
-**10. Three minutes ago.** A diving robot is at a height of $-10$ m and sinks by 4 m per minute. Where was it 3 minutes ago? [Load exercise](?mode=alltag&sz=tauch&ts=-10&rt=-4&hh=-3&_hide=1)
+**10. Three minutes ago.** A diving robot is at a height of $-10$ m and sinks by 2 m per minute. Where was it 3 minutes ago? [Load exercise](?mode=alltag&sz=tauch&ts=-10&rt=-2&hh=-3&_hide=1)
 
 <details><summary>Show solution</summary>
 
-$(-4)\cdot(-3) = 12$, so $-10 + 12 = 2$ m: it was 2 m above sea level.
+$(-2)\cdot(-3) = 6$, so $-10 + 6 = -4$ m: it was 4 m below sea level.
 
 </details>
 

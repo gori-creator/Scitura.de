@@ -22,8 +22,7 @@ export type Figure =
   | { kind: 'scale'; unit: string; marks: number[] }
   | { kind: 'cards'; values: number[]; unit: string; cross: boolean }
   | { kind: 'signs'; parts: string[] }
-  | { kind: 'term'; text: string }
-  | { kind: 'chips'; pos: number; neg: number };
+  | { kind: 'term'; text: string };
 
 export interface Task {
   type: number;
@@ -88,7 +87,7 @@ const signTask: Builder = (r) => {
       s === 0
         ? T('Ein Faktor ist 0, also ist auch das Produkt 0. Die 0 hat kein Vorzeichen.', 'One factor is 0, so the product is 0. Zero has no sign.')
         : T(`${s > 0 ? 'Gleiche Vorzeichen ergeben plus.' : 'Verschiedene Vorzeichen ergeben minus.'}`, `${s > 0 ? 'Same signs give plus.' : 'Different signs give minus.'}`),
-    tiles: ['plaettchen', 'sanduhr'],
+    tiles: ['plaettchen', 'schuldschein'],
     figure: { kind: 'tafel', op: div ? ':' : '·' },
   };
 };
@@ -123,7 +122,7 @@ const mulTask: Builder = (r, k) => {
       `Erst die Beträge rechnen, dann das Vorzeichen: ${d.task} = ${num(d.answer)}.`,
       `First calculate with the sizes, then set the sign: ${d.task} = ${num(d.answer)}.`,
     ),
-    tiles: ['muenzen', 'preisschild'],
+    tiles: ['schuldschein', 'muenzen'],
     figure: { kind: 'tafel', op: d.task.includes(':') ? ':' : '·' },
   };
 };
@@ -171,7 +170,7 @@ const roleTask: Builder = (r) => {
       'Zeichen 1 gehört zur ersten Zahl, Zeichen 2 sagt, was gerechnet wird, Zeichen 3 gehört zur zweiten Zahl (in der Klammer).',
       'Sign 1 belongs to the first number, sign 2 says what is calculated, sign 3 belongs to the second number (in the bracket).',
     ),
-    tiles: ['plaettchen', 'preisschild'],
+    tiles: ['plaettchen'],
     figure: { kind: 'signs', parts },
   };
 };
@@ -252,7 +251,7 @@ const orderTask: Builder = (_r, k) => {
     answer: e.value,
     unit: '',
     solution: T(chain, chain),
-    tiles: ['kassenbon', 'preisschild'],
+    tiles: ['kassenbon', 'geldbeutel'],
     figure: { kind: 'term', text: e.steps[0]! },
   };
 };
@@ -300,7 +299,7 @@ const powerTask: Builder = (r) => {
         `${e} Faktoren (−${b}), also ${e} Minuszeichen: ${e % 2 ? 'ungerade, negativ' : 'gerade, positiv'}. Ergebnis ${num(v)}.`,
         `${e} factors (−${b}), so ${e} minus signs: ${e % 2 ? 'odd, negative' : 'even, positive'}. Result ${num(v)}.`,
       ),
-      tiles: ['eiswuerfel', 'sanduhr'],
+      tiles: ['plaettchen'],
       figure: { kind: 'tafel', op: '·' },
     };
   }
@@ -311,7 +310,7 @@ const powerTask: Builder = (r) => {
       answer: v,
       unit: '',
       solution: T(`Die Hochzahl gehört nur zur ${b}: −${b}${sup(e)} = −(${b}${sup(e)}) = ${num(v)}.`, `The exponent belongs to ${b} only: −${b}${sup(e)} = −(${b}${sup(e)}) = ${num(v)}.`),
-      tiles: ['eiswuerfel', 'sanduhr'],
+      tiles: ['plaettchen'],
       figure: { kind: 'tafel', op: '·' },
     };
   }
@@ -324,8 +323,8 @@ const powerTask: Builder = (r) => {
     question: T(`Berechne ${term}.`, `Calculate ${term}.`),
     answer: v,
     unit: '',
-    solution: T(`${k} ${k === 1 ? 'Minuszeichen' : 'Minuszeichen'}: ${k % 2 ? 'ungerade, also negativ' : 'gerade, also positiv'}. Ergebnis ${num(v)}.`, `${k} minus ${k === 1 ? 'sign' : 'signs'}: ${k % 2 ? 'odd, so negative' : 'even, so positive'}. Result ${num(v)}.`),
-    tiles: ['eiswuerfel', 'muenzen'],
+    solution: T(`${k} Minuszeichen: ${k % 2 ? 'ungerade, also negativ' : 'gerade, also positiv'}. Ergebnis ${num(v)}.`, `${k} minus ${k === 1 ? 'sign' : 'signs'}: ${k % 2 ? 'odd, so negative' : 'even, so positive'}. Result ${num(v)}.`),
+    tiles: ['plaettchen'],
     figure: { kind: 'term', text: term },
   };
 };
@@ -356,8 +355,8 @@ const truthTask: Builder = (r) => {
     answer,
     unit: '',
     solution: T(`Aussage ${answer}: ${good.why.de} Falsch: ${bad.map((b) => b.why.de).join(' ')}`, `Statement ${answer}: ${good.why.en} Wrong: ${bad.map((b) => b.why.en).join(' ')}`),
-    tiles: ['pinguin', 'eisberg'],
-    figure: { kind: 'chips', pos: 0, neg: 0 },
+    tiles: ['plaettchen', 'schuldschein'],
+    figure: { kind: 'line', marks: [] },
   };
 };
 

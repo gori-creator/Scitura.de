@@ -192,7 +192,7 @@ export function drawAlltagScene(v: View, W: number, H: number, u: number): void 
       return;
     }
     const size = Math.min(r.w * 0.7, S * 6);
-    drawFit(v, { x: tx - size / 2, y: cy - size / 2, w: size, h: size }, sz === 'tauch' ? (T > 0 ? 'berg' : 'tauchroboter') : 'glasaufzug');
+    drawFit(v, { x: tx - size / 2, y: cy - size / 2, w: size, h: size }, sz === 'tauch' ? 'tauchroboter' : 'glasaufzug');
     text(g, label, tx, r.y - S * 0.6, { font: font(800, S), color: th.text });
   }
 

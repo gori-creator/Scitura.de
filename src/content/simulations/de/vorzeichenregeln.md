@@ -88,7 +88,7 @@ $-(3 - 5 + 1) = -3 + 5 - 1 \qquad -3 \cdot (2 + 4 - 6) = -6 - 12 + 18$
 - [Schulden streichen](?mode=schulden&st=-20&k=-3&w=-5): Wie verändert sich der Kontostand?
 - [(+2) − (−4) mit Plättchen](?mode=plaettchen&pa=2&po=minus&pb=-4): Warum braucht man Nullpaare?
 - [(−3) + (−4)](?mode=plaettchen&pa=-3&po=plus&pb=-4): Zwei Minuszeichen und doch kein Plus. Erkläre.
-- [Tauchroboter](?mode=alltag&sz=tauch&ts=-10&rt=-4&hh=-3): Wo war er vor 3 Minuten?
+- [Tauchroboter](?mode=alltag&sz=tauch&ts=-10&rt=-2&hh=-3): Wo war er vor 3 Minuten?
 - [Aufzug](?mode=alltag&sz=lift&ts=5&rt=-2&hh=4) und [Konto](?mode=alltag&sz=konto&ts=4&rt=-3&hh=-4): Welche Rechnung steckt dahinter?
 - [−12 : (−3)](?mode=teilen&dd=-12&dv=-3): Prüfe das Ergebnis mit der Probe.
 - [Einmaleins-Tafel](?mode=tafel&a=-3&b=-4): Welche Viertel sind positiv, welche negativ?
@@ -172,11 +172,11 @@ Fünf Nullpaare, denn es sollen fünf blaue Plättchen weg. Danach bleiben acht 
 
 </details>
 
-**10. Vor drei Minuten.** Ein Tauchroboter ist in $-10$ m Höhe und sinkt um 4 m je Minute. Wo war er vor 3 Minuten? [Aufgabe laden](?mode=alltag&sz=tauch&ts=-10&rt=-4&hh=-3&_hide=1)
+**10. Vor drei Minuten.** Ein Tauchroboter ist in $-10$ m Höhe und sinkt um 2 m je Minute. Wo war er vor 3 Minuten? [Aufgabe laden](?mode=alltag&sz=tauch&ts=-10&rt=-2&hh=-3&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 
-$(-4)\cdot(-3) = 12$, also $-10 + 12 = 2$ m: Er war 2 m über dem Meeresspiegel.
+$(-2)\cdot(-3) = 6$, also $-10 + 6 = -4$ m: Er war 4 m unter dem Meeresspiegel.
 
 </details>
 
