@@ -4,7 +4,7 @@ Stand der Arbeit an den 50 kleinen Simulationen. **Nur die Leitung bearbeitet di
 
 Status: **offen** · **läuft (wer)** · **PR #…** · **fertig**
 
-Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
+Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wahl“ werden noch auf Informatik-Niveau gehoben („fertig (Informatik-Niveau)“ = erledigt).
 
 
 ## Erste Wahl
@@ -23,7 +23,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `leistung` | Arbeit und Leistung | Physik | 7–11 | fertig (PR #319) | `ausbau/leistung` |
 | `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
-| `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (PR #324) | `ausbau/schwingkreis` |
+| `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
 | `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (PR #325) | `ausbau/teilchen-felder` |
 | `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (PR #326) | `ausbau/kernspaltung` |
 
@@ -69,7 +69,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | fertig (über Informatik `aussagenlogik`) | – |
 | `funktionen-zwei-variablen` | Funktionen mit zwei Veränderlichen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/funktionen-zwei-variablen` |
 | `strategiespiele` | Strategiespiele (Nim) | Mathe | 5–7 | fertig (über Informatik `spielbaum`) | – |
-| `optische-taeuschungen` | Optische Täuschungen | Mathe | 5–7 | offen |  |
+| `optische-taeuschungen` | Optische Täuschungen | Mathe | 5–7 | fertig (Informatik-Niveau) | `ausbau/optische-taeuschungen` |
 
 ## Chemie
 

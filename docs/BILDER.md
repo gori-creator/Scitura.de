@@ -2,6 +2,31 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
+
+Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
+
+| Schlüssel | Datei | Größe | Wo | Ersatzgrafik und Herkunft |
+|---|---|---|---|---|
+| `lineal` | `src/assets/sims/optische-taeuschungen/lineal.webp` | 1024 × 160 | `optische-taeuschungen`: Längen, Parallel, Üben | Holzlineal gezeichnet; Kopie aus `bauzeichnungen/lineal.webp` |
+| `geodreieck` | `src/assets/sims/optische-taeuschungen/geodreieck.webp` | 1482 × 750 | `optische-taeuschungen`: Parallel, Üben | Geodreieck gezeichnet; Kopie aus `winkel-messen/geodreieck.webp` |
+| `bleistift` | `src/assets/sims/optische-taeuschungen/bleistift.webp` | 1600 × 120 | `optische-taeuschungen`: Längen, Parallel, Unmöglich, Üben | Bleistift gezeichnet; Kopie aus `goldener-schnitt/bleistift.webp` |
+| `karopapier` | `src/assets/sims/optische-taeuschungen/karopapier.webp` | 504 × 504 | `optische-taeuschungen`: Legespiele, Unmöglich, Üben | Karoblatt gezeichnet; Kopie aus `goldener-schnitt/karopapier.webp` |
+| `zirkel` | `src/assets/sims/optische-taeuschungen/zirkel-teile.webp` | 459 × 1038 | `optische-taeuschungen`: Größen, Unmöglich | Zirkel gezeichnet; Kopie aus `besondere-linien/zirkel-teile.webp` |
+| `schere` | `src/assets/sims/optische-taeuschungen/schere.webp` | 512 × 512 | `optische-taeuschungen`: Größen, Legespiele, Üben | Schere gezeichnet; Kopie aus `magnete/schere.webp` |
+| `wuerfel` | `src/assets/sims/optische-taeuschungen/spielwuerfel.webp` | 435 × 483 | `optische-taeuschungen`: Kippfiguren, Unmöglich, Üben | Würfel gezeichnet; Kopie aus `platonische-koerper/spielwuerfel.webp` |
+| `holz` | `src/assets/sims/optische-taeuschungen/wuerfel-holz.webp` | 384 × 384 | `optische-taeuschungen`: Längen, Unmöglich, Kippfiguren, Üben | Holzwürfel gezeichnet; Kopie aus `platonische-koerper/wuerfel-holz.webp` |
+| `treppe` | `src/assets/sims/optische-taeuschungen/treppe.webp` | 512 × 384 | `optische-taeuschungen`: Kippfiguren | Treppe gezeichnet; Kopie aus `rekursion/treppe.webp` |
+| `fliesen` | `src/assets/sims/optische-taeuschungen/fliesen.webp` | 512 × 384 | `optische-taeuschungen`: Kippfiguren | Fliesenraster gezeichnet; Kopie aus `platonische-koerper/fliesen.webp` |
+| `mauer` | `src/assets/sims/optische-taeuschungen/mauer.webp` | 677 × 118 | `optische-taeuschungen`: Parallel, Kippfiguren | Ziegelmauer gezeichnet; Kopie aus `extremwert-parabel/mauer.webp` |
+| `bahnsteig` | `src/assets/sims/optische-taeuschungen/bahnsteig.webp` | 1600 × 900 | `optische-taeuschungen`: Ponzo | Bahnsteig gezeichnet; Kopie aus `verteilungen/bahnsteig.webp` |
+| `papier` | `src/assets/sims/optische-taeuschungen/papier.webp` | 384 × 384 | `optische-taeuschungen`: Größen, Üben | Papierstapel gezeichnet; Kopie aus `farben/papier.webp` |
+| `tangram` | `src/assets/sims/optische-taeuschungen/tangram.webp` | 512 × 384 | `optische-taeuschungen`: Tangram, Üben | gezeichnet (sieben Teile im Holzrahmen); noch nicht geliefert (Runde 166) |
+| `vase` | `src/assets/sims/optische-taeuschungen/porzellanvase.webp` | 512 × 384 | `optische-taeuschungen`: Vase oder Gesichter | gezeichnet (Vase); noch nicht geliefert (Runde 166) |
+| `schienen` | `src/assets/sims/optische-taeuschungen/eisenbahnschienen.webp` | 512 × 384 | `optische-taeuschungen`: Ponzo | gezeichnet (zulaufende Gleise); noch nicht geliefert (Runde 166) |
+| `fassade` | `src/assets/sims/optische-taeuschungen/fliesen-versetzt.webp` | 512 × 384 | `optische-taeuschungen`: Kaffeehauswand | gezeichnet (versetzte Reihen); noch nicht geliefert (Runde 166) |
+| `tische` | `src/assets/sims/optische-taeuschungen/zwei-tische.webp` | 512 × 384 | `optische-taeuschungen`: Tischplatten, Üben | gezeichnet (zwei Tische); noch nicht geliefert (Runde 166) |
+
 ## Der goldene Schnitt (`goldener-schnitt`, Runde 163, 24.12.2026)
 
 Steckbrief: `docs/steckbriefe/goldener-schnitt.md`. Ablage `src/assets/sims/goldener-schnitt/`. 17 Fotos sind aus anderen Simulationen übernommen, 13 noch nicht geliefert (Runde 163); Titelbild bis dahin `thumb.svg`. Strecken, Zirkelbögen, Rechtecke, Fünfecke, Punktmuster und Zahlen sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/goldener-schnitt/tiles.ts`.
@@ -1402,7 +1427,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | energieversorgung | `tower`, `solar`, `wind` | `kuehlturm.webp`, `solarpanel.webp`, `windrad.webp` (schon vorhanden) | – | dieselbe Ansicht: Kern, Sonne, Wind (zusätzlich zur bisherigen Verwendung) | Karte ohne Bild |
 | kernspaltung | `pellets` | `src/assets/sims/kernspaltung/uran-pellets.webp` (19) | 384 × 256, transparent | „Kraftwerk: Uran oder Kohle?“: Brennstoff-Pellets statt des Würfels, mit der Masse etwas größer | gezeichneter Würfel |
 | kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
-| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio unter dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | nur der Pegel |
+| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio neben dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | gezeichnetes Radio |
 
 ## Kondensator (Runde 7)
 
@@ -7795,3 +7820,38 @@ Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`. 17 Fotos sind aus anderen Si
 | `hoehenmesser` | `src/assets/sims/vorzeichenregeln/hoehenmesser.webp` | 512 × 384 | Tauchroboter/Meereshöhe | gezeichnet: Zifferblatt; Runde 167 Nr. 7 |
 | `glasaufzug` | `src/assets/sims/vorzeichenregeln/glasaufzug.webp` | 512 × 384 | Alltag Aufzug: Kabine im Anzeigebild | gezeichnet: Kabine im Schacht; Runde 167 Nr. 9 |
 | `kontoauszug` | `src/assets/sims/vorzeichenregeln/kontoauszug.webp` | 512 × 384 | Alltag Konto, Üben | gezeichnet: Blatt mit Zeilen; Runde 167 Nr. 10 |
+## Physik: Schwingkreis und Selbstinduktion (`schwingkreis`, Ausbau, Runde 168)
+
+Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingkreis/tiles.ts` (im Federpendel: gezeichnetes Massestück). Übernommene Fotos sind Kopien; die Prompts stehen bei der Vorlage. Neue Motive: Runde 168 in `docs/BILDER-WUNSCHLISTE.md`.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `radio` | `src/assets/sims/schwingkreis/radio.webp` | 768 × 512 | Radio: Senderskala mit Zeiger; Üben | bisherige Datei (Runde 49) | gezeichnetes Radio |
+| `kofferradio` | `src/assets/sims/schwingkreis/kofferradio.webp` | wie Vorlage | Radio; Üben | `em-spektrum/radio.webp` | gezeichnetes Motiv |
+| `spule` | `src/assets/sims/schwingkreis/spule.webp` | wie Vorlage | Spule schalten; Üben | `wechselstrom/spule.webp` | gezeichnetes Motiv |
+| `kupferspule` | `src/assets/sims/schwingkreis/kupferspule.webp` | wie Vorlage | Schwingkreis; Federpendel; Üben | `magnetfeld-spule/kupferspule.webp` | gezeichnetes Motiv |
+| `kondensator` | `src/assets/sims/schwingkreis/kondensator.webp` | wie Vorlage | Schwingkreis; Üben | `wechselstrom/kondensator.webp` | gezeichnetes Motiv |
+| `widerstand` | `src/assets/sims/schwingkreis/widerstand.webp` | wie Vorlage | Dämpfung; Üben | `wechselstrom/widerstand.webp` | gezeichnetes Motiv |
+| `oszi` | `src/assets/sims/schwingkreis/oszilloskop.webp` | wie Vorlage | Üben | `wechselstrom/oszilloskop.webp` | gezeichnetes Motiv |
+| `netzgeraet` | `src/assets/sims/schwingkreis/netzgeraet.webp` | wie Vorlage | Schwingkreis; Üben | `ohmsches-gesetz/netzgeraet.webp` | gezeichnetes Motiv |
+| `gluehlampe` | `src/assets/sims/schwingkreis/gluehlampe.webp` | wie Vorlage | Spule schalten; Üben | `reihe-parallel/gluehlampe.webp` | gezeichnetes Motiv |
+| `schalter` | `src/assets/sims/schwingkreis/schalter.webp` | wie Vorlage | Spule schalten; Üben | `einfacher-stromkreis/schalter.webp` | gezeichnetes Motiv |
+| `gewicht` | `src/assets/sims/schwingkreis/gewicht.webp` | wie Vorlage | Federpendel: Massestück an der Feder; Üben | `federpendel/gewicht.webp` | gezeichnetes Motiv |
+| `stativ` | `src/assets/sims/schwingkreis/stativ.webp` | wie Vorlage | Federpendel; Üben | `federpendel/stativ.webp` | gezeichnetes Motiv |
+| `schaukel` | `src/assets/sims/schwingkreis/schaukel.webp` | wie Vorlage | Federpendel; Üben | `doppelpendel/schaukel.webp` | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/schwingkreis/stoppuhr.webp` | wie Vorlage | Federpendel; Üben | `doppelpendel/stoppuhr.webp` | gezeichnetes Motiv |
+| `wanduhr` | `src/assets/sims/schwingkreis/wanduhr.webp` | wie Vorlage | Rückkopplung | `doppelpendel/wanduhr.webp` | gezeichnetes Motiv |
+| `drehpendel` | `src/assets/sims/schwingkreis/drehpendel.webp` | wie Vorlage | Federpendel | `doppelpendel/drehpendel.webp` | gezeichnetes Motiv |
+| `relais` | `src/assets/sims/schwingkreis/relais.webp` | wie Vorlage | Spule schalten | `logikgatter/relais.webp` | gezeichnetes Motiv |
+| `chipkarte` | `src/assets/sims/schwingkreis/chipkarte.webp` | wie Vorlage | Radio | `goldener-schnitt/chipkarte.webp` | gezeichnetes Motiv |
+| `drehkondensator` | `src/assets/sims/schwingkreis/drehkondensator.webp` | 512 × 384 | Radio; Üben | Runde 168 | gezeichnet: Drehkondensator mit Plattenpaketen |
+| `ferritantenne` | `src/assets/sims/schwingkreis/ferritantenne.webp` | 512 × 384 | Radio; Üben | Runde 168 | gezeichnet: Ferritstab mit Wicklung |
+| `zuendspule` | `src/assets/sims/schwingkreis/zuendspule.webp` | 512 × 384 | Spule schalten (Ausschalten) | Runde 168 | gezeichnet: Zylinder mit Kappe und Zündkabel |
+| `weidezaun` | `src/assets/sims/schwingkreis/weidezaungeraet.webp` | 512 × 384 | Spule schalten (Ausschalten) | Runde 168 | gezeichnet: Kasten mit Zaun |
+| `stossdaempfer` | `src/assets/sims/schwingkreis/stossdaempfer.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Zylinder mit Feder |
+| `tuerschliesser` | `src/assets/sims/schwingkreis/tuerschliesser.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Gehäuse mit Gestänge |
+| `zeiger` | `src/assets/sims/schwingkreis/zeigermessgeraet.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Messgerät mit Zeiger |
+| `eisenkern` | `src/assets/sims/schwingkreis/eisenkernspule.webp` | 512 × 384 | Schwingkreis; Üben | Runde 168 | gezeichnet: Wicklung auf Eisenkern |
+| `detektor` | `src/assets/sims/schwingkreis/metalldetektor.webp` | 512 × 384 | Rückkopplung | Runde 168 | gezeichnet: Suchspule mit Stiel |
+| `quarz` | `src/assets/sims/schwingkreis/quarz.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `flipflop` (`flipflop/quarz.webp`); nach Lieferung kopieren | gezeichnet: Gehäuse mit zwei Drähten |
+| `transistor` | `src/assets/sims/schwingkreis/transistor.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `rechenmaschinen` (`rechenmaschinen/transistor.webp`); nach Lieferung kopieren | gezeichnet: Bauteil mit drei Beinen |

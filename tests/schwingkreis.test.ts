@@ -1,13 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
+  bandwidth,
   capacitanceFor,
-  checkTask,
+  CM_PER_VOLT,
+  criticalResistance,
+  energySplit,
+  feedbackBalance,
+  maxCurrent,
+  overshoot,
+  PENDULUM_MASS,
+  pendulumState,
+  quality,
+  settleTime,
   dampedPeriod,
   dampingCase,
   energies,
   feedbackAmplitude,
   lcState,
-  makeTask,
   RADIO_L,
   resonanceFrequency,
   resonanceResponse,
@@ -19,6 +28,11 @@ import {
   timeConstant,
   tuning,
 } from '../src/simulations/physik/schwingkreis/model';
+import { PRESETS } from '../src/simulations/physik/schwingkreis/presets';
+import { caseChips } from '../src/simulations/physik/schwingkreis/scene-damp';
+import { STRINGS } from '../src/simulations/physik/schwingkreis/strings';
+import { checkTask, KINDS, makeTask } from '../src/simulations/physik/schwingkreis/tasks';
+import { IMAGES } from '../src/simulations/physik/schwingkreis/tiles';
 
 describe('Schwingkreis', () => {
   it('Thomson-Gleichung mit Lehrbuchwerten', () => {
@@ -127,7 +141,7 @@ describe('Rückkopplung', () => {
 describe('Übung', () => {
   it('ist reproduzierbar und wechselt die Aufgabenarten', () => {
     expect(makeTask(9)).toEqual(makeTask(9));
-    expect(new Set(Array.from({ length: 12 }, (_, i) => makeTask(i + 1).kind)).size).toBe(6);
+    expect(new Set(Array.from({ length: 12 }, (_, i) => makeTask(i + 1).kind)).size).toBe(12);
   });
   it('erkennt die hinterlegte Antwort', () => {
     for (let i = 1; i <= 120; i++) {
@@ -145,5 +159,186 @@ describe('Übung', () => {
       expect(t.text.en + t.solution.en).not.toMatch(/\d,\d/);
       expect(t.text.de + t.solution.de).not.toMatch(/\d\.\d/);
     }
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/* Ausbau: Grenzwiderstand, Energie, Abklingen, Analogie, Güte,        */
+/* Rückkopplung und die zwölf Aufgabenarten                            */
+/* ------------------------------------------------------------------ */
+
+const GRID = { L: [100, 250, 500, 1000], C: [10e-6, 40e-6, 100e-6, 200e-6], R: [0, 10, 400, 1000, 4000, 7070, 8000] };
+
+describe('Dämpfung', () => {
+  it('Grenzwiderstand: Lehrbuchwerte', () => {
+    expect(criticalResistance(500, 40e-6)).toBeCloseTo(7071.07, 1);
+    expect(criticalResistance(400, 100e-6)).toBeCloseTo(4000, 6);
+  });
+  it('am Regler einstellbarer Grenzfall zählt als Grenzfall', () => {
+    expect(dampingCase(500, 40e-6, 7070)).toBe('critical');
+    expect(dampingCase(500, 40e-6, 7000)).toBe('weak');
+    expect(dampingCase(500, 40e-6, 7200)).toBe('strong');
+  });
+  it('Überschwingen ist der Betrag am ersten Umkehrpunkt', () => {
+    const T = dampedPeriod(500, 40e-6, 1000);
+    expect(overshoot(500, 40e-6, 1000)).toBeCloseTo(-lcState(500, 40e-6, 1000, 1, T / 2).q, 9);
+    expect(overshoot(500, 40e-6, 8000)).toBe(0);
+  });
+  it('Abklingzeit stimmt mit dem Abtasten der Kurve überein', () => {
+    for (const R of [400, 1000, 4000, 4900, 7070, 8000]) {
+      const t = settleTime(500, 40e-6, R);
+      let last = 0;
+      for (let x = 0; x <= 20; x += 0.0005) if (Math.abs(lcState(500, 40e-6, R, 1, x).q) > 0.05) last = x;
+      expect(Math.abs(t - last)).toBeLessThan(0.002);
+    }
+    expect(settleTime(500, 40e-6, 0)).toBe(Infinity);
+  });
+  it('im Kriechfall dauert es mit mehr Widerstand länger', () => {
+    expect(settleTime(100, 200e-6, 8000)).toBeGreaterThan(settleTime(100, 200e-6, 4000));
+    expect(settleTime(100, 200e-6, 4000)).toBeGreaterThan(settleTime(100, 200e-6, 1420));
+  });
+});
+
+describe('Energieanteile in der Anzeige', () => {
+  it('die gerundeten Anteile ergeben die gerundete Summe, nie negativ', () => {
+    for (const L of GRID.L)
+      for (const C of GRID.C)
+        for (const R of GRID.R)
+          for (const U0 of [2, 7, 12])
+            for (const t of [0, 0.01, 0.1, 0.37, 1, 4]) {
+              const e = energySplit(L, C, R, U0, t);
+              const k = 10 ** e.decimals;
+              expect(Math.round((e.el + e.mag + e.heat) * k)).toBe(Math.round(e.total * k));
+              expect(Math.min(e.el, e.mag, e.heat)).toBeGreaterThanOrEqual(0);
+              if (R === 0) expect(e.heat).toBe(0);
+            }
+  });
+  it('Anfangsenergie ½·C·U²', () => {
+    expect(energySplit(500, 40e-6, 0, 10, 0)).toMatchObject({ total: 2, el: 2, mag: 0, heat: 0 });
+  });
+  it('größter Strom aus der Energieerhaltung', () => {
+    // U·√(C/L) = 10 V · √(40 µF / 500 H) ≈ 2,83 mA
+    expect(maxCurrent(500, 40e-6, 10) * 1000).toBeCloseTo(2.828, 3);
+    const T = thomsonPeriod(500, 40e-6);
+    expect(Math.abs(lcState(500, 40e-6, 0, 4e-4, T / 4).i)).toBeCloseTo(maxCurrent(500, 40e-6, 10), 12);
+  });
+});
+
+describe('Federpendel im Vergleich', () => {
+  it('erfüllt m·s″ + k·s′ + D·s = 0 mit derselben Lösung', () => {
+    const [L, C, R, U, h] = [500, 40e-6, 1000, 10, 1e-4];
+    for (const t of [0.1, 0.4, 0.9]) {
+      const a = pendulumState(L, C, R, U, t - h);
+      const b = pendulumState(L, C, R, U, t);
+      const c = pendulumState(L, C, R, U, t + h);
+      expect((c.s - a.s) / (2 * h)).toBeCloseTo(b.v, 4);
+      expect((PENDULUM_MASS * (c.s - 2 * b.s + a.s)) / (h * h) + b.friction * b.v + b.stiffness * b.s).toBeCloseTo(0, 2);
+    }
+    expect(pendulumState(L, C, R, U, 0)).toMatchObject({ s: U * CM_PER_VOLT, v: -0 });
+    expect(pendulumState(L, C, R, U, 0).stiffness).toBeCloseTo(25, 9);
+  });
+});
+
+describe('Güte und Bandbreite', () => {
+  it('Lehrbuchwerte des Radiokreises', () => {
+    expect(quality(RADIO_L, 127e-12, 20)).toBeCloseTo(62.75, 1);
+    expect(bandwidth(RADIO_L, 20) / 1e3).toBeCloseTo(15.915, 2);
+  });
+  it('an den Rändern der Bandbreite ist der Strom I_max/√2', () => {
+    const [C, R] = [127e-12, 50];
+    const w0 = 1 / Math.sqrt(RADIO_L * C);
+    const half = R / (2 * RADIO_L);
+    for (const sign of [1, -1]) {
+      const w = Math.sqrt(w0 * w0 + half * half) + sign * half;
+      expect(resonanceResponse(w / (2 * Math.PI), RADIO_L, C, R)).toBeCloseTo(Math.SQRT1_2, 9);
+    }
+  });
+});
+
+describe('Energiebilanz der Rückkopplung', () => {
+  it('ohne Verstärker wird nichts nachgeliefert', () => {
+    const b = feedbackBalance(0, 0.4, false);
+    expect(b).toMatchObject({ amplitude: 1, supplied: 0 });
+    expect(b.lost).toBeCloseTo(100 * (1 - Math.exp(-0.8)), 9);
+  });
+  it('beim Aufschaukeln mehr als der Verlust, eingeschwungen genau so viel', () => {
+    const start = feedbackBalance(1, 0.3, true);
+    expect(start.supplied).toBeGreaterThan(start.lost);
+    const end = feedbackBalance(80, 0.3, true);
+    expect(end.supplied).toBeCloseTo(end.lost, 6);
+    expect(end.amplitude).toBeCloseTo(1, 6);
+  });
+});
+
+/** Alle Zahlen eines deutschen Aufgabentextes in der Reihenfolge ihres Auftretens. */
+const numbersIn = (s: string) => [...s.replace(/[\u00A0\u202F](?=\d{3})/g, '').matchAll(/\d+(?:,\d+)?/g)].map((m) => Number(m[0].replace(',', '.')));
+
+describe('Zwölf Aufgabenarten', () => {
+  const all = Array.from({ length: 999 }, (_, i) => makeTask(i + 1));
+
+  it('wechseln zwischen zwei Niveaus und kommen alle vor', () => {
+    expect(new Set(all.slice(0, 12).map((t) => t.kind))).toEqual(new Set(KINDS));
+    all.forEach((t, i) => expect(t.level).toBe(i % 2 === 0 ? 'basic' : 'advanced'));
+  });
+  it('jede Aufgabe nimmt ihre Lösung an und hat keine doppelten Antworten', () => {
+    for (const t of all) {
+      expect(checkTask(t, String(t.tol === 0 ? t.answer : Math.round(t.answer * 1000) / 1000))).toBe(true);
+      expect(Number.isFinite(t.answer) && t.answer > 0).toBe(true);
+      if (t.choices) {
+        expect(Number.isInteger(t.answer) && t.answer >= 1 && t.answer <= t.choices.length).toBe(true);
+        for (const l of ['de', 'en'] as const) expect(new Set(t.choices.map((c) => c[l])).size).toBe(t.choices.length);
+      }
+      expect(t.text.en + t.solution.en).not.toMatch(/\d,\d/);
+      expect(t.text.de + t.solution.de).not.toMatch(/\d\.\d/);
+    }
+  });
+  it('Zahlenaufgaben lassen sich aus dem Text nachrechnen', () => {
+    for (const t of all.slice(0, 480)) {
+      const x = numbersIn(t.text.de);
+      let expected: number | null = null;
+      if (t.kind === 'period') expected = 2 * Math.PI * Math.sqrt(x[0]! * x[1]! * 1e-6);
+      if (t.kind === 'freq') expected = 1 / (2 * Math.PI * Math.sqrt(x[0]! * 1e-6 * x[1]! * 1e-12)) / 1000;
+      if (t.kind === 'cap') expected = 1e12 / (4 * Math.PI ** 2 * (x[0]! * 1000) ** 2 * x[1]! * 1e-6);
+      if (t.kind === 'energy') expected = 0.5 * x[0]! * x[1]! ** 2;
+      if (t.kind === 'imax') expected = 1000 * x[1]! * Math.sqrt((x[0]! * 1e-6) / x[2]!);
+      if (t.kind === 'tau') expected = x[0]! / x[1]!;
+      if (t.kind === 'switchoff') expected = 1000 * (x[0]! / x[2]!) * Math.exp((-x[3]! * 2 * x[2]!) / x[1]!);
+      if (expected !== null) expect(t.answer, t.text.de).toBeCloseTo(expected, 6);
+    }
+  });
+  it('Dämpfungsaufgabe: Fall passt zum Grenzwiderstand', () => {
+    for (const t of all.filter((x) => x.kind === 'damping')) {
+      const [L, C, R] = numbersIn(t.text.de) as [number, number, number];
+      const rc = 2 * Math.sqrt(L / (C * 1e-6));
+      expect(t.answer).toBe(Math.abs(R - rc) < 1 ? 2 : R < rc ? 1 : 3);
+    }
+  });
+  it('liest Einheiten und Dezimalkomma, weist Unsinn ab', () => {
+    const t = makeTask(1);
+    expect(checkTask(t, `${String(Math.round(t.answer * 1000) / 1000).replace('.', ',')} s`)).toBe(true);
+    for (const bad of ['', 'abc', '-1', '1,2,3']) expect(checkTask(t, bad)).toBeNull();
+    for (const nr of [0, -5, 1e9, 2.4]) expect(KINDS).toContain(makeTask(nr).kind);
+  });
+});
+
+describe('Beispiele und Texte', () => {
+  it('Kennungen der früheren Beispiele bleiben erhalten', () => {
+    const ids = PRESETS.map((p) => p.id);
+    for (const id of ['start', 'weak', 'critical', 'slow', 'pendel', 'spule', 'tau', 'stark', 'pop', 'klassik', 'unscharf', 'ohne', 'mit', 'quiz']) expect(ids).toContain(id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBeGreaterThanOrEqual(12);
+  });
+  it('deutsche und englische Texte haben dieselben Schlüssel, jedes Foto eine Unterschrift', () => {
+    expect(Object.keys(STRINGS.en).sort()).toEqual(Object.keys(STRINGS.de).sort());
+    for (const key of Object.keys(IMAGES)) expect(STRINGS.de).toHaveProperty(`ph_${key}`);
+  });
+  it('die Antipp-Widerstände ergeben den genannten Fall', () => {
+    for (const L of GRID.L)
+      for (const C of GRID.C)
+        for (const c of caseChips(L, C)) {
+          expect(c.r).toBeLessThanOrEqual(8000);
+          expect(c.r % 10).toBe(0);
+          if (c.id !== 'critical') expect(dampingCase(L, C, c.r)).toBe(c.id);
+        }
   });
 });

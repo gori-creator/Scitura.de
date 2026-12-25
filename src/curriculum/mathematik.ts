@@ -455,6 +455,22 @@ export const mathematik: Subject = {
               ['quadrilateral', 'square', 'rectangle', 'rhombus', 'parallelogram', 'trapezium', 'trapezoid', 'isosceles trapezium', 'kite', 'parallel', 'line of symmetry', 'point symmetry', 'diagonal', 'properties'],
             ),
           },
+          {
+            id: 'optische-taeuschungen',
+            status: 'ready',
+            slug: L('optische-taeuschungen', 'optical-illusions'),
+            title: L('Optische Täuschungen', 'Optical illusions'),
+            summary: L(
+              'Längen, Größen und parallele Linien nachmessen statt dem Auge trauen; unmögliche Figuren, Kippfiguren, Tangram und das verschwundene Quadrat.',
+              'Measure lengths, sizes and parallel lines instead of trusting your eye; impossible figures, ambiguous figures, tangram and the vanishing square.',
+            ),
+            grades: [5, 7],
+            kmk: ['M-L4', 'M-L2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['optische Täuschung', 'Müller-Lyer', 'Ebbinghaus', 'Zöllner', 'Hering', 'Kaffeehauswand', 'Poggendorff', 'parallel', 'messen', 'Penrose-Dreieck', 'unmögliche Figur', 'Necker-Würfel', 'Tangram', 'Legespiel', 'verschwundenes Quadrat', 'Kongruenz', 'Flächeninhalt', 'Steigung'],
+              ['optical illusion', 'Müller-Lyer', 'Ebbinghaus', 'Zöllner', 'Hering', 'café wall', 'Poggendorff', 'parallel', 'measuring', 'Penrose triangle', 'impossible figure', 'Necker cube', 'tangram', 'tiling puzzle', 'missing square', 'congruence', 'area', 'slope'],
+            ),
+          },
         ]),
         topic('symmetrie', L('Symmetrie und Konstruktionen', 'Symmetry and constructions'), [
           {
