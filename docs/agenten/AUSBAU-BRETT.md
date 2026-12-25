@@ -11,7 +11,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 
 | ID | Simulation | Fach | Klassen | Status | Zweig |
 | --- | --- | --- | --- | --- | --- |
-| `newtonsche-gesetze` | Newton’sche Gesetze | Physik | 7–12 | fertig (PR #307) | `ausbau/newtonsche-gesetze` |
+| `newtonsche-gesetze` | Newton’sche Gesetze | Physik | 7–12 | fertig (Informatik-Niveau) | `ausbau/newtonsche-gesetze` |
 | `druck` | Druck und Hydraulik | Physik | 7–10 | fertig (PR #309) | `ausbau/druck` |
 | `waermetransport` | Wärmetransport und Klima | Physik | 5–13 | fertig (PR #310) | `ausbau/waermetransport` |
 | `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (PR #311) | `ausbau/waermeausdehnung` |
@@ -24,7 +24,7 @@ Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wah
 | `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
 | `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
-| `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (PR #325) | `ausbau/teilchen-felder` |
+| `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (Informatik-Niveau) | `ausbau/teilchen-felder` |
 | `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (Informatik-Niveau) | `ausbau/kernspaltung` |
 
 ## Zweite Wahl

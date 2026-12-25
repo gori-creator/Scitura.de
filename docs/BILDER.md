@@ -7804,6 +7804,33 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
+
+| Name | Datei | Größe | Wo | Herkunft |
+|---|---|---|---|---|
+| `auto` | `src/assets/sims/newtonsche-gesetze/auto.webp` | wie Vorlage | Auto (Alltag, Ansicht 2 und Üben) | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sensoren/auto.webp` (Prompt dort) |
+| `landstrasse` | `src/assets/sims/newtonsche-gesetze/landstrasse.webp` | wie Vorlage | Hintergrund beim Lastwagen, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/landstrasse.webp` (Prompt dort) |
+| `kraftmesser` | `src/assets/sims/newtonsche-gesetze/kraftmesser.webp` | wie Vorlage | Kraftmesser | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/kraftmesser.webp` (Prompt dort) |
+| `brett-eis` | `src/assets/sims/newtonsche-gesetze/brett-eis.webp` | wie Vorlage | Eisfläche beim Gleiten | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/schiefe-ebene/brett-eis.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/newtonsche-gesetze/erde.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/erde.webp` (Prompt dort) |
+| `apfel` | `src/assets/sims/newtonsche-gesetze/apfel.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/standardmodell/apfel.webp` (Prompt dort) |
+| `lampe` | `src/assets/sims/newtonsche-gesetze/lampe.webp` | wie Vorlage | Kräftepaare an der Lampe | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/lampe.webp` (Prompt dort) |
+| `zug` | `src/assets/sims/newtonsche-gesetze/zug.webp` | wie Vorlage | Alltag Anfahren/Bremsen | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/minkowski/zug.webp` (Prompt dort) |
+| `raumstation` | `src/assets/sims/newtonsche-gesetze/raumstation.webp` | wie Vorlage | Trägheit, Kräftepaare (Erde-Feld), Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/uneigentliche-integrale/raumstation.webp` (Prompt dort) |
+| `rollbrett` | `src/assets/sims/newtonsche-gesetze/rollbrett.webp` | 512 × 384, transparent | Rollbretter in Ansicht 3 und Üben | fehlt noch, Runde 170 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Brett mit zwei Rollen |
+| `modellrakete` | `src/assets/sims/newtonsche-gesetze/modellrakete.webp` | 512 × 384, transparent | Rakete (Ansicht 2), Üben | fehlt noch, Runde 170 Nr. 2 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flossen |
+| `einkaufswagen` | `src/assets/sims/newtonsche-gesetze/einkaufswagen.webp` | 512 × 384, transparent | Fotokachel (Zuggewicht, Kiste schieben), Üben | fehlt noch, Runde 170 Nr. 3 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Korb auf Rollen |
+| `sicherheitsgurt` | `src/assets/sims/newtonsche-gesetze/sicherheitsgurt.webp` | 512 × 384, transparent | Fotokachel beim Bremsen, Üben | fehlt noch, Runde 170 Nr. 4 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Gurt mit Schloss |
+| `gedeck` | `src/assets/sims/newtonsche-gesetze/gedeck.webp` | 512 × 384, transparent | Trägheit (Tischtuch), Kräftepaare, Üben | fehlt noch, Runde 170 Nr. 5 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Tisch mit Tuch, Teller und Glas |
+| `eishockeypuck` | `src/assets/sims/newtonsche-gesetze/eishockeypuck.webp` | 512 × 384, transparent | Gleiten (Ansicht 1) | fehlt noch, Runde 170 Nr. 6 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete flache Scheibe |
+| `ruderboot` | `src/assets/sims/newtonsche-gesetze/ruderboot.webp` | 512 × 384, transparent | Wechselwirkung, Üben | fehlt noch, Runde 170 Nr. 7 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Boot mit Rudern |
+| `traktor-anhaenger` | `src/assets/sims/newtonsche-gesetze/traktor-anhaenger.webp` | 512 × 384, transparent | Kräftepaare „Traktor“, Üben | fehlt noch, Runde 170 Nr. 8 (`docs/BILDER-WUNSCHLISTE.md`); gezeichneter Traktor mit Anhänger |
+| `haltegriff` | `src/assets/sims/newtonsche-gesetze/haltegriff.webp` | 512 × 384, transparent | Trägheit (Anfahren), Üben | fehlt noch, Runde 170 Nr. 9 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Halteschlaufe an der Stange |
+| `startende-rakete` | `src/assets/sims/newtonsche-gesetze/startende-rakete.webp` | 512 × 384, transparent | Rakete, Raketenstart (Fotokachel) | fehlt noch, Runde 170 Nr. 10 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flamme |
+
+Die Prompts der neuen Motive stehen in `docs/BILDER-WUNSCHLISTE.md`, Runde 170.
 ## Physik: Kernspaltung und Kernfusion (`kernspaltung`), Ausbau
 
 Steckbrief: `docs/steckbriefe/kernspaltung.md`. Teilchen, Kurven, Schemata und Zahlen sind immer gezeichnet. 14 Fotos sind übernommen, 10 sind Runde 169 in `docs/BILDER-WUNSCHLISTE.md`.
@@ -7895,3 +7922,32 @@ Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingk
 | `detektor` | `src/assets/sims/schwingkreis/metalldetektor.webp` | 512 × 384 | Rückkopplung | Runde 168 | gezeichnet: Suchspule mit Stiel |
 | `quarz` | `src/assets/sims/schwingkreis/quarz.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `flipflop` (`flipflop/quarz.webp`); nach Lieferung kopieren | gezeichnet: Gehäuse mit zwei Drähten |
 | `transistor` | `src/assets/sims/schwingkreis/transistor.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `rechenmaschinen` (`rechenmaschinen/transistor.webp`); nach Lieferung kopieren | gezeichnet: Bauteil mit drei Beinen |
+
+## Physik: Geladene Teilchen in Feldern (`teilchen-felder`, Ausbau, Runde 171)
+
+Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). `oszilloskop.webp` und `erde.webp` siehe oben.
+
+| Schlüssel | Datei | Größe | Ansicht | Herkunft / Prompt | Ersatz |
+|---|---|---|---|---|---|
+| `strahlrohr` | `src/assets/sims/teilchen-felder/strahlrohr.webp` | wie Vorlage | Längsfeld; Oszilloskop; Üben | `elektronenbeugung/beugungsroehre.webp` (Prompt dort) | gezeichnetes Motiv |
+| `netzgeraet` | `src/assets/sims/teilchen-felder/netzgeraet.webp` | wie Vorlage | Längsfeld; Millikan; Fadenstrahlrohr; Üben | `ohmsches-gesetz/netzgeraet.webp` (Prompt dort) | gezeichnetes Motiv |
+| `teslameter` | `src/assets/sims/teilchen-felder/teslameter.webp` | wie Vorlage | Hall-Effekt; Üben | `magnetfeld-spule/teslameter.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kupferspule` | `src/assets/sims/teilchen-felder/kupferspule.webp` | wie Vorlage | Fadenstrahlrohr; Üben | `magnetfeld-spule/kupferspule.webp` (Prompt dort) | gezeichnetes Motiv |
+| `fadenrohr` | `src/assets/sims/teilchen-felder/fadenstrahlrohr.webp` | wie Vorlage | Fadenstrahlrohr; Üben | `lorentzkraft/fadenstrahlrohr.webp` (Prompt dort) | gezeichnetes Motiv |
+| `chlor` | `src/assets/sims/teilchen-felder/ampulle-chlor.webp` | wie Vorlage | Massenspektrometer (Probe Chlor); Üben | `massenspektrometrie/ampulle-chlor.webp` (Prompt dort) | gezeichnetes Motiv |
+| `graphit` | `src/assets/sims/teilchen-felder/graphit.webp` | wie Vorlage | Massenspektrometer (Probe Kohlenstoff); Üben | `massenspektrometrie/probe-graphit.webp` (Prompt dort) | gezeichnetes Motiv |
+| `neon` | `src/assets/sims/teilchen-felder/neonroehre.webp` | wie Vorlage | Massenspektrometer (Probe Neon); Üben | `periodensystem/edelgasroehre-neon.webp` (Prompt dort) | gezeichnetes Motiv |
+| `uran` | `src/assets/sims/teilchen-felder/uran-pellets.webp` | wie Vorlage | Massenspektrometer (Probe Uran) | `kernspaltung/uran-pellets.webp` (Prompt dort) | gezeichnetes Motiv |
+| `wafer` | `src/assets/sims/teilchen-felder/siliciumscheibe.webp` | wie Vorlage | Hall-Effekt (Halbleiter); Üben | `tunneleffekt/siliciumscheibe.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kupfer` | `src/assets/sims/teilchen-felder/kupferdraht.webp` | wie Vorlage | Hall-Effekt (Kupfer); Üben | `tunneleffekt/kupferdraht.webp` (Prompt dort) | gezeichnetes Motiv |
+| `sonne` | `src/assets/sims/teilchen-felder/sonne.webp` | wie Vorlage | Schraubenbahn und Polarlicht | `treibhauseffekt/sonne.webp` (Prompt dort) | gezeichnetes Motiv |
+| `pet` | `src/assets/sims/teilchen-felder/pet-scanner.webp` | 512 × 384, transparent | Zyklotron; Üben | schon bestellt für `standardmodell` (`standardmodell/pet-scanner.webp`, Prompt dort); nach Lieferung kopieren | gezeichnet: Ring mit Liege |
+| `ablenkroehre` | `src/assets/sims/teilchen-felder/ablenkroehre.webp` | 512 × 384, transparent | Ablenkung im Querfeld; Üben | Runde 171: A school physics electron deflection tube: a large evacuated glass bulb with two parallel metal plates inside, an electron gun in a glass neck on the left, mounted on a small black stand | gezeichnet: Ablenkröhre mit Plattenpaar |
+| `roehrentv` | `src/assets/sims/teilchen-felder/roehrenfernseher.webp` | 512 × 384, transparent | Längsfeld; Querfeld; Oszilloskop; Üben | Runde 171: A generic old cathode-ray tube television set from the 1980s with a curved dark glass screen and two round control knobs, seen at a slight angle, screen switched off | gezeichnet: Röhrenfernseher |
+| `millikan` | `src/assets/sims/teilchen-felder/millikan-apparat.webp` | 512 × 384, transparent | Millikan; Üben | Runde 171: A school Millikan oil drop apparatus: a small round plate capacitor chamber with a transparent wall on a metal base, a short measuring microscope pointing into the chamber from the side | gezeichnet: Gerät mit kleiner Kammer und Mikroskop |
+| `zerstaeuber` | `src/assets/sims/teilchen-felder/oelzerstaeuber.webp` | 512 × 384, transparent | Millikan; Üben | Runde 171: A laboratory oil atomiser: a small glass bottle with a little yellow oil, a thin metal nozzle and a red rubber squeeze bulb | gezeichnet: Zerstäuber mit Ball |
+| `zyklotron` | `src/assets/sims/teilchen-felder/zyklotron.webp` | 512 × 384, transparent | Zyklotron; Üben | Runde 171: A compact medical cyclotron in a hospital laboratory without any people: a massive round electromagnet yoke in neutral paint with a flat vacuum chamber, cables and pipes, the whole machine isolated | gezeichnet: Zyklotron (Magnet mit Kammer) |
+| `drehzahl` | `src/assets/sims/teilchen-felder/drehzahlsensor.webp` | 512 × 384, transparent | Hall-Effekt; Üben | Runde 171: A car wheel speed sensor next to a toothed steel encoder ring mounted on a wheel hub, the small black sensor head pointing at the teeth, with a short cable | gezeichnet: Zahnkranz mit Sensor |
+| `spektrometer` | `src/assets/sims/teilchen-felder/massenspektrometer.webp` | 512 × 384, transparent | Massenspektrometer; Üben | Runde 171: A generic benchtop mass spectrometer in a laboratory: a light grey instrument housing with a small sample inlet, a metal flight tube section and no visible screen text | gezeichnet: Laborgerät mit Bildschirm |
+| `polarlicht` | `src/assets/sims/teilchen-felder/polarlicht.webp` | 512 × 384, deckend | Schraubenbahn und Polarlicht (deckend) | Runde 171: A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people | gezeichnet: Vorhänge aus Linien über Bergen |
+| `ekg` | `src/assets/sims/teilchen-felder/ekg-monitor.webp` | 512 × 384, transparent | Oszilloskop | Runde 171: A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text | gezeichnet: Monitor mit Kurve |
