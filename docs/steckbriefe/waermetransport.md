@@ -51,3 +51,8 @@
 ## Vereinfachungen
 
 Kein seitlicher Verlust am Stab; Kontakttemperatur nur im ersten Augenblick; Strömung schematisch; Abkühlen mit festem k; Kollektor ohne Wärmegewinn aus wärmerer Luft (neu: der Wirkungsgrad bleibt damit höchstens bei den optischen Werten); Wand ohne Wärmebrücken.
+
+## Prüfung (25.12.2026)
+- Formeln, alle Aufgabenarten, Richtungen von Wärmestrom und Strömung und deutsches Lernmaterial nachgerechnet; Ansichten am Computer und Handy angesehen.
+- Fotozeile am Computer vergrößert, Fotos waren angeschnitten.
+- Offen: Materialwerte, Emissionsgrade, U-Werte und Kollektorwerte sind Richtwerte; Tastaturbedienung und Screenreader.
