@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   brewster,
   chain,
-  checkTask,
   cinemaEye,
   criticalAngle,
   fresnel,
   glareThroughSunglasses,
   lcdBrightness,
-  makeTask,
   malus,
   refractionAngle,
   SEGMENTS,
@@ -17,6 +15,7 @@ import {
   skyThroughFilter,
   wavelengthRatio,
 } from '../src/simulations/physik/polarisation/model';
+import { checkTask, makeTask } from '../src/simulations/physik/polarisation/tasks';
 
 describe('Polarisation', () => {
   it('Gesetz von Malus', () => {
@@ -93,7 +92,7 @@ describe('LCD', () => {
 describe('Übung', () => {
   it('ist reproduzierbar und wechselt die Aufgabenarten', () => {
     expect(makeTask(4)).toEqual(makeTask(4));
-    expect(new Set(Array.from({ length: 16 }, (_, i) => makeTask(i + 1).kind)).size).toBe(8);
+    expect(new Set(Array.from({ length: 16 }, (_, i) => makeTask(i + 1).kind)).size).toBe(12);
   });
   it('erkennt die hinterlegte Antwort', () => {
     for (let i = 1; i <= 120; i++) {
