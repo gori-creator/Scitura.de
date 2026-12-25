@@ -4,7 +4,7 @@ Stand der Arbeit an den 50 kleinen Simulationen. **Nur die Leitung bearbeitet di
 
 Status: **offen** · **läuft (wer)** · **PR #…** · **fertig**
 
-Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
+Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wahl“ werden noch auf Informatik-Niveau gehoben („fertig (Informatik-Niveau)“ = erledigt).
 
 
 ## Erste Wahl
