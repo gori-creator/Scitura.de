@@ -102,7 +102,7 @@ function edgeTask(v: number, r: Rnd): Built {
   const cond = `x ${REL_SYMBOL[rel]} `;
   const strict = rel === 'gt' || rel === 'lt';
   return {
-    question: L(`Welche ist die ${up ? 'kleinste' : 'größte'} ganze Zahl mit ${cond}${de(at)}?`, `What is the ${up ? 'smallest' : 'largest'} integer with ${cond}${en(at)}?`),
+    question: L(`Was ist die ${up ? 'kleinste' : 'größte'} ganze Zahl mit ${cond}${de(at)}?`, `What is the ${up ? 'smallest' : 'largest'} integer with ${cond}${en(at)}?`),
     answer: answer || 0,
     tol: 0,
     choices: null,
@@ -154,7 +154,7 @@ function whichTask(v: number, r: Rnd): Built {
 
 /** 6: Randpunkt: welches Zeichen gehört zu „höchstens“, „mehr als“ …? */
 function wordSignTask(v: number, r: Rnd): Built {
-  const limit = int(r, 3, 60);
+  const limit = int(r, 4, 20);
   const cases: { q: Loc; rel: Rel; photo: ImageKey }[] = [
     { q: L(`In den Aufzug dürfen höchstens ${limit} Personen. x ist die Zahl der Personen.`, `At most ${limit} people may use the lift. x is the number of people.`), rel: 'le', photo: 'aufzug' },
     { q: L(`Für eine Fahrt braucht man mindestens ${limit} Münzen. x ist die Zahl der Münzen.`, `A ride needs at least ${limit} coins. x is the number of coins.`), rel: 'ge', photo: 'muenzen' },
