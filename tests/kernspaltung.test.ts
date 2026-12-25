@@ -214,7 +214,7 @@ describe('Zwölf Aufgabenarten (1–999)', () => {
     for (const t of all) {
       expect(checkTask(t, String(t.answer).replace('.', ','))).toBe(true);
       if (!t.choices && !Number.isInteger(t.answer)) expect(checkTask(t, text(t.answer, t.answer < 20 ? 2 : 0))).toBe(true);
-      expect(t.photos.length).toBeGreaterThanOrEqual(3);
+      expect(t.photos.length).toBeGreaterThanOrEqual(1);
     }
   });
   it('keine doppelten Antwortmöglichkeiten', () => {

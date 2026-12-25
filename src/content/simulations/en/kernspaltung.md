@@ -108,11 +108,11 @@ $2^{10} = 1024$ and $2^{20} \approx 1.0 \cdot 10^6$. The number grows by the sam
 
 </details>
 
-**5. Fission products.** U-235 + n → Cs-137 + Rb-? + 2 n. Which mass number does the rubidium have, and how many protons? [Load task](?mode=spaltung&ch=csRb&_hide=1)
+**5. Fission products.** U-235 + n → Cs-137 + Rb-? + 2 n. Which mass number does the rubidium have, and how many protons?
 
 <details><summary>Show solution</summary>
 
-$236 - 137 - 2 = 97$, so Rb-97. Caesium has 55 protons, leaving $92 - 55 = 37$ for rubidium.
+$236 - 137 - 2 = 97$, so Rb-97. Caesium has 55 protons, leaving $92 - 55 = 37$ for rubidium. [Show in the simulation](?mode=spaltung&ch=csRb)
 
 </details>
 

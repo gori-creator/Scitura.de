@@ -66,7 +66,7 @@ export const MEASURED: readonly Measured[] = [
   { sym: 'Ni', A: 62, Z: 28, b: 8.795 },
   { sym: 'Kr', A: 84, Z: 36, b: 8.717 },
   { sym: 'Zr', A: 90, Z: 40, b: 8.71 },
-  { sym: 'Sn', A: 120, Z: 50, b: 8.505 },
+  { sym: 'Sn', A: 120, Z: 50, b: 8.504 },
   { sym: 'Xe', A: 132, Z: 54, b: 8.428 },
   { sym: 'Ce', A: 140, Z: 58, b: 8.376 },
   { sym: 'Nd', A: 144, Z: 60, b: 8.327 },
@@ -97,19 +97,19 @@ export function curve(A: number): number {
   return last.b;
 }
 
-/** Massenüberschuss Δ in MeV (AME2020, gerundet). */
+/** Massenüberschuss Δ in MeV; mit den Atommassen der AME2020 (massround.mas20) verglichen. */
 export const MASS_EXCESS: Readonly<Record<string, number>> = {
   n: 8.0713,
   p: 7.289,
   'U-235': 40.919,
-  'Ba-141': -79.733,
-  'Kr-92': -68.78,
-  'Xe-140': -72.99,
-  'Sr-94': -78.84,
-  'Cs-137': -86.55,
-  'Rb-97': -58.36,
-  'Te-134': -82.53,
-  'Zr-100': -76.38,
+  'Ba-141': -79.732,
+  'Kr-92': -68.769,
+  'Xe-140': -72.986,
+  'Sr-94': -78.846,
+  'Cs-137': -86.546,
+  'Rb-97': -58.519,
+  'Te-134': -82.534,
+  'Zr-100': -76.373,
 };
 
 /** Bindungsenergie (MeV) aus dem gemessenen Massenüberschuss: B = Z·Δp + N·Δn − Δ. */

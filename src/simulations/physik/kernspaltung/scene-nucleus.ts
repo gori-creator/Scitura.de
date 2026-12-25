@@ -131,7 +131,7 @@ export function drawBinding(v: View, r: Rect, s: BindingState): void {
     ),
   ) + 8;
   const bottom = r.y + r.h - 8;
-  const list: ImageKey[] = s.A < 30 ? ['sonne', 'wasser', 'tokamak', 'stellarator'] : ['uranerz', 'pellets', 'reactor', 'brennelement'];
+  const list: ImageKey[] = s.A < 30 ? ['sonne', 'tokamak', 'stellarator'] : ['uranerz', 'pellets', 'reactor', 'brennelement'];
   photoGrid(v, x, ry, w, bottom, list, 170);
   if (wide) photoGrid(v, left.x, y, left.w, bottom, ['sonne', 'uranerz', 'reactor', 'tokamak'].filter((k) => !list.includes(k as ImageKey)) as ImageKey[], 150);
 }

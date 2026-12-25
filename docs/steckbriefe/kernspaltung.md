@@ -35,4 +35,4 @@ Modellgrenzen: Kettenreaktion als Gitter ohne Geometrie und ohne Uran-238-Einfan
 
 Quellen: AME2020 (Massenüberschüsse, Bindungsenergien); Halbwertszeiten nach gängigen Nuklidtabellen.
 
-Bilder: 7 eigene und 14 aus anderen Simulationen übernommene Fotos, 10 neue in Runde 169 (`docs/BILDER-WUNSCHLISTE.md`); überall gezeichnete Ersatzgrafik.
+Bilder: 7 eigene und 13 aus anderen Simulationen übernommene Fotos, 10 neue in Runde 169 (`docs/BILDER-WUNSCHLISTE.md`); überall gezeichnete Ersatzgrafik.

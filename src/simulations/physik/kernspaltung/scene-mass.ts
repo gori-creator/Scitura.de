@@ -97,18 +97,20 @@ function ppChain(v: View, r: Rect): void {
     ['³He + ³He → ⁴He + 2 p', [3, 3], [4, 1, 1]],
   ];
   const h = r.h / rows.length;
-  const rad = Math.min(9, h / 4, r.w / 60);
+  // Viel Höhe: Reaktionsgleichung unter die Kugeln, dann ist Platz für größere
+  const tall = h > 80;
+  const rad = tall ? Math.min(14, h / 6, r.w / 28) : Math.min(9, h / 4, r.w / 60);
   if (rad < 3) return;
   const cluster = (x: number, y: number, n: number) => {
     const pts: [number, number][] = n === 1 ? [[0, 0]] : n === 2 ? [[-1, 0], [1, 0]] : n === 3 ? [[-1, 0.7], [1, 0.7], [0, -0.9]] : [[-1, -1], [1, -1], [-1, 1], [1, 1]];
     pts.forEach(([dx, dy], i) => nucleus(v, x + dx * rad * 0.85, y + dy * rad * 0.85, rad, i % 2 ? v.th.muted : badColor(v)));
   };
   rows.forEach(([label, from, to], i) => {
-    const y = r.y + i * h + h / 2;
+    const y = r.y + i * h + (tall ? h * 0.42 : h / 2);
     const left = r.x + 8;
-    text(v, label, r.x + r.w - 8, y, { size: 12, weight: 600, align: 'right', base: 'middle' });
-    const space = Math.max(120, r.w - 160);
-    const step = Math.min(46, space / 6);
+    if (tall) text(v, label, left, y + rad * 2 + 16, { size: 13, weight: 600 });
+    else text(v, label, r.x + r.w - 8, y, { size: 12, weight: 600, align: 'right', base: 'middle' });
+    const step = tall ? Math.min(70, (r.w - 16) / 6) : Math.min(46, Math.max(120, r.w - 160) / 6);
     let x = left + step * 0.5;
     for (const n of from) {
       cluster(x, y, n);
@@ -156,15 +158,18 @@ export function drawMass(v: View, r: Rect, s: MassState): void {
         : say(v, 'Im Inneren der Sonne herrschen rund 15\u00a0Millionen °C und ein enormer Druck. In mehreren Schritten werden vier Protonen zu Helium (26,7\u00a0MeV samt Vernichtung der Positronen).', 'In the core of the Sun there are about 15\u00a0million °C and enormous pressure. In several steps four protons become helium (26.7\u00a0MeV including positron annihilation).');
   ry += note(v, x, ry, w, text1, warnColor(v)) + 8;
   if (s.re !== 'spaltung') {
-    const h = Math.min(wide ? 200 : 120, Math.max(90, r.y + r.h - ry - 190));
+    const h = wide ? Math.max(120, r.y + r.h - ry - 72) : Math.min(120, Math.max(90, r.y + r.h - ry - 190));
     card(v, { x, y: ry, w, h }, badColor(v));
     if (s.re === 'dt') torus(v, { x, y: ry, w, h }, s.t);
     else ppChain(v, { x: x + 4, y: ry + 4, w: w - 8, h: h - 8 });
     ry += h + 4;
-    ry += note(v, x, ry, w, s.re === 'dt' ? say(v, 'Schema von oben: Plasma (gelb) im ringförmigen Gefäß, Magnetspulen (blau) außen herum.', 'Diagram from above: plasma (yellow) in the ring vessel, magnet coils (blue) around it.') : say(v, 'Kugeln: Protonen (farbig) und Neutronen (grau). Die Positronen und Neutrinos sind weggelassen.', 'Balls: protons (coloured) and neutrons (grey). Positrons and neutrinos are omitted.')) + 8;
+    ry += note(v, x, ry, w, s.re === 'dt' ? say(v, 'Schema von oben: Plasma (rosa) im ringförmigen Gefäß, Magnetspulen (blau) außen herum.', 'Diagram from above: plasma (pink) in the ring vessel, magnet coils (blue) around it.') : say(v, 'Kugeln: Protonen (farbig) und Neutronen (grau). Die Positronen und Neutrinos sind weggelassen.', 'Balls: protons (coloured) and neutrons (grey). Positrons and neutrinos are omitted.')) + 8;
   }
   const bottom = r.y + r.h - 8;
-  const list = s.re === 'spaltung' ? (['reactor', 'pellets', 'brennelement', 'kuehlturm'] as const) : s.re === 'dt' ? (['tokamak', 'stellarator', 'wasser', 'sonne'] as const) : (['sonne', 'wasser', 'tokamak', 'stellarator'] as const);
-  photoGrid(v, x, ry, w, bottom, list, 170);
-  if (wide) photoGrid(v, left.x, y, left.w, bottom, s.re === 'spaltung' ? ['uranerz', 'turbine', 'generator'] : ['haus', 'mast', 'wasser'], 150);
+  const list = s.re === 'spaltung' ? (['reactor', 'pellets', 'brennelement', 'kuehlturm'] as const) : s.re === 'dt' ? (['tokamak', 'stellarator'] as const) : (['sonne'] as const);
+  if (!wide) photoGrid(v, x, ry, w, bottom, list, 170);
+  else if (s.re === 'spaltung') {
+    photoGrid(v, x, ry, w, bottom, list, 170);
+    photoGrid(v, left.x, y, left.w, bottom, ['uranerz', 'turbine', 'generator'], 150);
+  } else photoGrid(v, left.x, y, left.w, bottom, list, 240);
 }

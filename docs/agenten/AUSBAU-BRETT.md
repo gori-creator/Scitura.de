@@ -25,7 +25,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
 | `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (PR #324) | `ausbau/schwingkreis` |
 | `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (PR #325) | `ausbau/teilchen-felder` |
-| `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (PR #326) | `ausbau/kernspaltung` |
+| `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (Informatik-Niveau) | `ausbau/kernspaltung` |
 
 ## Zweite Wahl
 

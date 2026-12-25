@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { altColor, badColor, box, card, line, mainColor, okColor, paragraph, say, text, wrap, type View } from './common';
 import type { NuclearTask } from './tasks';
-import { photoGrid, type ImageKey } from './tiles';
+import { photoGrid } from './tiles';
 
 export interface QuizState {
   n: number;
@@ -20,9 +20,6 @@ export const showSolution = (s: Pick<QuizState, 'verdict' | 'tries'>): boolean =
 
 export const scoreText = (v: Pick<View, 'lang'>, s: QuizState['score']): string => say(v, `Richtig: ${s.right} von ${s.all}, in Folge: ${s.streak}`, `Correct: ${s.right} of ${s.all}, streak: ${s.streak}`);
 
-/** Weitere passende Motive, damit neben kurzen Aufgaben keine Fläche leer bleibt. */
-const EXTRAS: readonly ImageKey[] = ['reactor', 'uranerz', 'kuehlturm', 'turbine', 'brennelement', 'leitwarte'];
-
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const { task } = s;
   const c: Rect = { x: r.x + 6, y: r.y + 6, w: r.w - 12, h: r.h - 12 };
@@ -38,8 +35,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   line(v, scoreText(v, s.score), x, y + 16, full, { size: 12, color: v.th.muted });
   y += 26;
   const bottom = c.y + c.h - 8;
-  const sideW = wide ? Math.min(300, full * 0.36) : 0;
-  const w = wide ? full - sideW - 16 : full;
+  const w = full;
   y += paragraph(v, task.text[v.lang], x, y, w, { size: wide ? 16 : 14, weight: 500 }) + 10;
   if (task.choices) {
     task.choices.forEach((o, i) => {
@@ -66,13 +62,8 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (showSolution(s)) y += paragraph(v, task.solution[v.lang], x, y, w, { size: 13, color: v.th.muted }) + 4;
     else if (s.verdict === false) y += paragraph(v, say(v, 'Versuch es noch einmal.', 'Try once more.'), x, y, w, { size: 13, color: v.th.muted }) + 4;
   }
-  const own = task.photos;
-  const rest = EXTRAS.filter((k) => !own.includes(k));
-  if (wide) {
-    const sx = c.x + c.w - 12 - sideW;
-    photoGrid(v, sx, c.y + 56, sideW, bottom, own.slice(0, 3), 200);
-    photoGrid(v, x, y + 8, w, bottom, rest.slice(0, 4), 220);
-  } else photoGrid(v, x, y + 6, full, bottom, [...own, ...rest].slice(0, 6), 190);
+  // Nur Fotos, die zur Aufgabe gehören; dafür groß.
+  photoGrid(v, x, y + 8, full, bottom, task.photos, wide ? 260 : 190);
 }
 
 function drawOption(v: View, rr: Rect, lines: string[], label: string, i: number, s: QuizState, accent: string): void {

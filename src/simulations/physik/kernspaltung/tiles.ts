@@ -22,7 +22,6 @@ export const IMAGES = {
   zaehlrohr: 'zaehlrohr.webp',
   salz: 'steinsalz.webp',
   haus: 'haus.webp',
-  stoppuhr: 'stoppuhr.webp',
   stosskugel: 'stosskugel.webp',
   // Runde 169
   brennelement: 'brennelement.webp',
@@ -60,7 +59,6 @@ export const CAPTIONS: Record<ImageKey, readonly [string, string]> = {
   zaehlrohr: ['Zählrohr', 'Geiger counter'],
   salz: ['Steinsalz', 'rock salt'],
   haus: ['Haushalt', 'household'],
-  stoppuhr: ['Zeit', 'time'],
   stosskugel: ['Stoß zweier Kugeln', 'colliding balls'],
   brennelement: ['Brennelement', 'fuel assembly'],
   brennstab: ['Brennstab', 'fuel rod'],
@@ -292,11 +290,6 @@ const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.box(40, 54, 80, 56, 2, p.grey);
     p.path([[30, 56], [80, 16], [130, 56]], p.fill(1, 0.5), true);
     p.box(70, 78, 20, 32, 2, p.fill(0, 0.4));
-  },
-  stoppuhr: (p) => {
-    p.disc(80, 66, 42, p.grey);
-    p.box(72, 8, 16, 14, 2, p.fill(1, 0.6));
-    p.path([[80, 66], [102, 46]]);
   },
   stosskugel: (p) => {
     p.disc(52, 66, 28, p.fill(4, 0.45));

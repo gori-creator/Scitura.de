@@ -108,11 +108,11 @@ $2^{10} = 1024$ und $2^{20} \approx 1{,}0 \cdot 10^6$. Die Zahl wächst in gleic
 
 </details>
 
-**5. Spaltprodukte.** U-235 + n → Cs-137 + Rb-? + 2 n. Welche Massenzahl hat das Rubidium, und wie viele Protonen hat es? [Aufgabe laden](?mode=spaltung&ch=csRb&_hide=1)
+**5. Spaltprodukte.** U-235 + n → Cs-137 + Rb-? + 2 n. Welche Massenzahl hat das Rubidium, und wie viele Protonen hat es?
 
 <details><summary>Lösung anzeigen</summary>
 
-$236 - 137 - 2 = 97$, also Rb-97. Cäsium hat 55 Protonen, es bleiben $92 - 55 = 37$ für Rubidium.
+$236 - 137 - 2 = 97$, also Rb-97. Cäsium hat 55 Protonen, es bleiben $92 - 55 = 37$ für Rubidium. [In der Simulation zeigen](?mode=spaltung&ch=csRb)
 
 </details>
 

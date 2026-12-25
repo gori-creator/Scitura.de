@@ -109,7 +109,7 @@ function protons(r: Rand): Body {
         ? `Die Protonenzahl bleibt erhalten, Neutronen tragen keine Ladung: 92 − ${c.a.Z} = ${c.b.Z}.`
         : `The number of protons is conserved and neutrons carry no charge: 92 − ${c.a.Z} = ${c.b.Z}.`,
     ),
-    ['uranerz', 'brennelement', 'zaehlrohr'],
+    ['uranerz', 'pellets', 'brennelement'],
     0,
   );
 }
@@ -127,7 +127,7 @@ function kFactor(r: Rand): Body {
     k,
     '',
     both((_l, n) => `k = ${n(nu)} · ${n(p)} = ${n(k)}`),
-    ['pellets', 'brennelement', 'stoppuhr'],
+    ['pellets', 'brennelement', 'reactor'],
     0.01,
   );
 }
@@ -177,7 +177,7 @@ const PARTS: Concept[] = [
   },
 ];
 
-const moderator = (r: Rand, round: number): Body => conceptBody(PARTS[round % PARTS.length]!, r, ['reactor', 'wasser', 'kuehlturm']);
+const moderator = (r: Rand, round: number): Body => conceptBody(PARTS[round % PARTS.length]!, r, ['reactor', 'brennelement', 'kuehlturm']);
 
 function halflife(r: Rand): Body {
   const w = pick([WASTE[1]!, WASTE[2]!], r);
@@ -211,7 +211,7 @@ function mass(r: Rand): Body {
     md.E,
     'MeV',
     both((_l, n) => `E = Δm · c² = ${n(md.dm, 4)} · ${n(U_MEV, 1)}${NB}MeV ≈ ${n(md.E, 1)}${NB}MeV`),
-    id === 'sonne' ? ['sonne', 'wasser', 'stoppuhr'] : id === 'dt' ? ['tokamak', 'stellarator', 'wasser'] : ['uranerz', 'pellets', 'brennelement'],
+    id === 'sonne' ? ['sonne'] : id === 'dt' ? ['tokamak', 'stellarator'] : ['uranerz', 'pellets', 'brennelement'],
     0.02,
   );
 }
@@ -258,7 +258,7 @@ function chainTask(r: Rand): Body {
     N,
     '',
     both((l) => (l === 'de' ? `N = 1 · ${k} hoch ${g} = ${N}. Bei k > 1 wächst die Zahl exponentiell.` : `N = 1 · ${k} to the power ${g} = ${N}. For k > 1 the number grows exponentially.`)),
-    ['brennelement', 'stoppuhr', 'leitwarte'],
+    ['pellets', 'brennelement', 'leitwarte'],
     0,
   );
 }

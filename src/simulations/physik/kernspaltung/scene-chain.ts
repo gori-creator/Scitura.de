@@ -192,7 +192,7 @@ export function drawModerator(v: View, r: Rect, s: ModeratorState): void {
   ) + 8;
   const x = wide ? right.x : left.x;
   const w = wide ? right.w : left.w;
-  if (wide) photoGrid(v, left.x, y, left.w, r.y + r.h - 8, ['brennelement', 'kuehlturm', 'turbine'], 160);
+  if (wide) photoGrid(v, left.x, y, left.w, r.y + r.h - 8, ['reactor', 'brennelement'], 160);
   let ry = wide ? right.y : y;
   const ids: ModId[] = ['wasser', 'graphit', 'blei'];
   const rows = ids.map((id) => [
@@ -216,5 +216,5 @@ export function drawModerator(v: View, r: Rect, s: ModeratorState): void {
       'As in billiards: a partner of equal mass takes over much energy, while the neutron bounces off heavy nuclei almost without loss. Mean values; water also absorbs some neutrons.',
     ),
   ) + 8;
-  photoGrid(v, x, ry, w, r.y + r.h - 8, [s.mod === 'wasser' ? 'wasser' : s.mod === 'graphit' ? 'graphit' : 'blei', 'stosskugel', 'reactor', 'steuerstaebe'], 160);
+  photoGrid(v, x, ry, w, r.y + r.h - 8, [s.mod === 'wasser' ? 'wasser' : s.mod === 'graphit' ? 'graphit' : 'blei', 'stosskugel'], 160);
 }
