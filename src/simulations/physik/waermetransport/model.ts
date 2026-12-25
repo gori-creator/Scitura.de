@@ -133,11 +133,8 @@ export function energyKWh(P: number, hours: number): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Übung                                                               */
+/* Mensch: Kleidung und Wind                                           */
 /* ------------------------------------------------------------------ */
-
-export type Loc = { de: string; en: string };
-/* ---------- Mensch: Kleidung und Wind ---------- */
 
 /** Hautfläche eines Erwachsenen (m²) und mittlere Hauttemperatur (°C) */
 export const BODY_AREA = 1.8;
@@ -171,218 +168,95 @@ export function collectorEfficiency(G: number, tColl: number, tAir: number, glas
 /** Kollektorfläche in m² */
 export const COLLECTOR_AREA = 2;
 
-export type TaskKind = 'which' | 'cond' | 'loss' | 'rad4' | 'kwh' | 'which2' | 'window' | 'cool' | 'body' | 'solar';
-
-export interface HeatTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  unit: string;
-  tol: number;
-  solution: Loc;
+/** Bilanz des Kollektors in W (2 m²): Einstrahlung = optische Verluste + Wärmeverluste + Nutzen. */
+export function collectorBalance(G: number, tColl: number, tAir: number, glass: boolean, black: boolean): { sun: number; optical: number; thermal: number; useful: number } {
+  const sun = G * COLLECTOR_AREA;
+  const optical = sun * (1 - (black ? 0.95 : 0.3) * (glass ? 0.9 : 1));
+  const useful = collectorEfficiency(G, tColl, tAir, glass, black) * sun;
+  // Wenn der Wirkungsgrad auf 0 begrenzt ist, geht alles Aufgenommene als Wärme verloren.
+  return { sun, optical, thermal: sun - optical - useful, useful };
 }
 
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
+/* ------------------------------------------------------------------ */
+/* Anfassen: Kontakttemperatur                                         */
+/* ------------------------------------------------------------------ */
+
+/** Wärmeeindringkoeffizient b = √(λ ρ c) in W·s^0,5/(m²·K). */
+export function effusivity(m: MaterialId): number {
+  const x = MATERIALS[m];
+  return Math.sqrt(x.lambda * x.rho * x.c);
 }
 
-const round = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d;
-const de = (x: number, d = 2) => round(x, d).toString().replace('.', ',');
-const en = (x: number, d = 2) => round(x, d).toString();
+/** Haut: Richtwert des Wärmeeindringkoeffizienten (W·s^0,5/(m²·K)) und Temperatur an den Fingern in °C. */
+export const SKIN_B = 1200;
 
-/** Situationen zum Zuordnen: 1 = Leitung, 2 = Strömung, 3 = Strahlung. */
-const SITUATIONS: { de: string; en: string; kind: 1 | 2 | 3 }[] = [
-  { de: 'Ein Metalllöffel im heißen Tee wird am Griff warm.', en: 'A metal spoon in hot tea gets warm at the handle.', kind: 1 },
-  { de: 'Die Pfanne auf der Herdplatte wird heiß.', en: 'The pan on the hotplate gets hot.', kind: 1 },
-  { de: 'Barfuß fühlen sich Fliesen kälter an als ein Teppich.', en: 'Barefoot, tiles feel colder than a carpet.', kind: 1 },
-  { de: 'Ein Heizkörper wärmt das ganze Zimmer.', en: 'A radiator warms the whole room.', kind: 2 },
-  { de: 'Warme Luft über dem Lagerfeuer steigt nach oben.', en: 'Warm air above a campfire rises.', kind: 2 },
-  { de: 'Der Golfstrom bringt warmes Wasser nach Europa.', en: 'The Gulf Stream carries warm water to Europe.', kind: 2 },
-  { de: 'Die Sonne wärmt die Erde durch den leeren Weltraum.', en: 'The Sun warms the Earth through empty space.', kind: 3 },
-  { de: 'Vor einem Kaminfeuer wird das Gesicht warm, obwohl die Luft kühl ist.', en: 'In front of a fireplace your face gets warm although the air is cool.', kind: 3 },
-  { de: 'Ein schwarzes Auto heizt sich in der Sonne stärker auf als ein weißes.', en: 'A black car heats up more in the sun than a white one.', kind: 3 },
+/**
+ * Temperatur an der Berührstelle im ersten Augenblick (zwei sehr dicke Körper):
+ * T = (b₁ T₁ + b₂ T₂) / (b₁ + b₂). Grobes Modell ohne Durchblutung.
+ */
+export function contactTemperature(b1: number, t1: number, b2: number, t2: number): number {
+  return (b1 * t1 + b2 * t2) / (b1 + b2);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dichte von Wasser und Luft (Antrieb der Strömung)                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Dichte von Wasser bei Normaldruck in kg/m³ (IAPWS-IF97, mit dem Python-Paket
+ * `iapws` nachgerechnet und auf 0,1 gerundet).
+ */
+export const WATER_DENSITY: readonly (readonly [number, number])[] = [
+  [4, 1000.0],
+  [20, 998.2],
+  [40, 992.2],
+  [60, 983.2],
+  [80, 971.8],
+  [99, 959.1],
 ];
 
-const KIND_NAME: Record<1 | 2 | 3, Loc> = {
-  1: { de: 'Wärmeleitung: Die Wärme wandert durch den Stoff von Teilchen zu Teilchen.', en: 'Conduction: heat passes through the material from particle to particle.' },
-  2: { de: 'Wärmeströmung: Ein warmer Stoff (Luft, Wasser) bewegt sich und nimmt die Wärme mit.', en: 'Convection: a warm substance (air, water) moves and carries the heat with it.' },
-  3: { de: 'Wärmestrahlung: Die Wärme kommt als Strahlung, auch ohne Stoff dazwischen.', en: 'Radiation: heat arrives as radiation, even with no material in between.' },
-};
-
-/** Übungsaufgabe Nummer n; die Arten wechseln reihum, Zahlen zufällig, aber fest je Nummer. */
-export function makeTask(n: number): HeatTask {
-  const r = rng(n * 173 + 11);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['which', 'cond', 'loss', 'which2', 'rad4', 'kwh', 'window', 'cool', 'body', 'solar'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  if (kind === 'which' || kind === 'which2') {
-    const it = pick(SITUATIONS);
-    return {
-      kind,
-      text: {
-        de: `Welche Art des Wärmetransports ist das? „${it.de}“ (1 = Leitung, 2 = Strömung, 3 = Strahlung)`,
-        en: `Which kind of heat transfer is this? “${it.en}” (1 = conduction, 2 = convection, 3 = radiation)`,
-      },
-      answer: it.kind,
-      unit: '',
-      tol: 0,
-      solution: KIND_NAME[it.kind],
-    };
-  }
-  if (kind === 'cond') {
-    const lam = pick([0.8, 1, 0.13, 0.035]);
-    const A = pick([1, 2, 5, 10]);
-    const d = pick([0.1, 0.2, 0.25]);
-    const dT = pick([10, 20, 25]);
-    const P = conductionPower(lam, A, dT, d);
-    return {
-      kind,
-      text: {
-        de: `Durch eine ${de(d * 100, 0)} cm dicke Schicht (λ = ${de(lam, 3)} W/(m · K), Fläche ${de(A)} m²) fließt Wärme bei ${de(dT)} K Temperaturunterschied. Wie groß ist der Wärmestrom in W?`,
-        en: `Heat flows through a layer ${en(d * 100, 0)} cm thick (λ = ${en(lam, 3)} W/(m · K), area ${en(A)} m²) with a temperature difference of ${en(dT)} K. What is the heat flow in W?`,
-      },
-      answer: P,
-      unit: 'W',
-      tol: 0.02,
-      solution: {
-        de: `P = λ · A · ΔT : d = ${de(lam, 3)} · ${de(A)} · ${de(dT)} : ${de(d)} ≈ ${de(P, 1)} W`,
-        en: `P = λ · A · ΔT / d = ${en(lam, 3)} · ${en(A)} · ${en(dT)} / ${en(d)} ≈ ${en(P, 1)} W`,
-      },
-    };
-  }
-  if (kind === 'loss') {
-    const U = pick([0.2, 0.25, 1.4, 1.5]);
-    const A = pick([10, 20, 50]);
-    const dT = pick([20, 25, 30]);
-    const P = heatLoss(U, A, dT);
-    return {
-      kind,
-      text: {
-        de: `Eine Wand (${de(A)} m², U = ${de(U)} W/(m² · K)) trennt 20 °C innen von ${de(20 - dT)} °C außen. Wie groß ist der Wärmeverlust in W?`,
-        en: `A wall (${en(A)} m², U = ${en(U)} W/(m² · K)) separates 20 °C inside from ${en(20 - dT)} °C outside. What is the heat loss in W?`,
-      },
-      answer: P,
-      unit: 'W',
-      tol: 0.02,
-      solution: { de: `P = U · A · ΔT = ${de(U)} · ${de(A)} · ${de(dT)} W = ${de(P, 1)} W`, en: `P = U · A · ΔT = ${en(U)} · ${en(A)} · ${en(dT)} W = ${en(P, 1)} W` },
-    };
-  }
-  if (kind === 'rad4') {
-    const f = pick([2, 3]);
-    return {
-      kind,
-      text: {
-        de: `Ein Körper wird von 300 K auf ${300 * f} K erhitzt. Um welchen Faktor steigt die abgestrahlte Leistung?`,
-        en: `A body is heated from 300 K to ${300 * f} K. By what factor does the radiated power increase?`,
-      },
-      answer: f ** 4,
-      unit: '',
-      tol: 0.001,
-      solution: {
-        de: `P ~ T⁴: (${f})⁴ = ${f ** 4} – die ${f}-fache Temperatur in Kelvin bringt die ${f ** 4}-fache Strahlung.`,
-        en: `P ∝ T⁴: (${f})⁴ = ${f ** 4} – ${f} times the kelvin temperature gives ${f ** 4} times the radiation.`,
-      },
-    };
-  }
-  if (kind === 'kwh') {
-    const P = pick([500, 800, 1200, 1500]);
-    const h = pick([10, 24]);
-    const E = energyKWh(P, h);
-    return {
-      kind,
-      text: { de: `Durch eine Wand gehen ständig ${de(P)} W verloren. Wie viele kWh sind das in ${h} Stunden?`, en: `A wall loses ${en(P)} W all the time. How many kWh is that in ${h} hours?` },
-      answer: E,
-      unit: 'kWh',
-      tol: 0.01,
-      solution: { de: `E = P · t = ${de(P)} W · ${h} h = ${de(P * h, 0)} Wh = ${de(E, 2)} kWh`, en: `E = P · t = ${en(P)} W · ${h} h = ${en(P * h, 0)} Wh = ${en(E, 2)} kWh` },
-    };
-  }
-  if (kind === 'window') {
-    const A = pick([2, 3, 4]);
-    const dT = pick([20, 25, 30]);
-    const saved = heatLoss(WINDOWS.einfach - WINDOWS.dreifach, A, dT);
-    return {
-      kind,
-      text: {
-        de: `Ein Fenster mit ${de(A)} m² Einfachglas (U = 5,8 W/(m² · K)) wird durch Dreifachglas (U = 0,7 W/(m² · K)) ersetzt. Wie viele Watt Wärmeverlust spart man bei ${de(dT)} K Temperaturunterschied?`,
-        en: `A window of ${en(A)} m² single glazing (U = 5.8 W/(m² · K)) is replaced by triple glazing (U = 0.7 W/(m² · K)). How many watts of heat loss are saved at a temperature difference of ${en(dT)} K?`,
-      },
-      answer: saved,
-      unit: 'W',
-      tol: 0.02,
-      solution: { de: `ΔP = (5,8 − 0,7) · ${de(A)} · ${de(dT)} W = ${de(saved, 0)} W`, en: `ΔP = (5.8 − 0.7) · ${en(A)} · ${en(dT)} W = ${en(saved, 0)} W` },
-    };
-  }
-  if (kind === 'body') {
-    const Ta = pick([0, 5, 10, 15]);
-    const R = pick([0.2, 0.25, 0.3, 0.4]);
-    const P = (BODY_AREA * (SKIN_T - Ta)) / R;
-    return {
-      kind,
-      text: {
-        de: `Die Haut (1,8 m², 33 °C) ist mit Kleidung und Luftschicht zusammen ${de(R)} m²·K/W gedämmt. Draußen sind es ${de(Ta)} °C. Wie viel Wärme gibt der Körper ab (in W)?`,
-        en: `The skin (1.8 m², 33 °C) is insulated by clothing and the air layer by ${en(R)} m²·K/W in total. Outside it is ${en(Ta)} °C. How much heat does the body give off (in W)?`,
-      },
-      answer: P,
-      unit: 'W',
-      tol: 0.02,
-      solution: { de: `P = A · ΔT / R = 1,8 · ${de(SKIN_T - Ta)} / ${de(R)} W ≈ ${de(P, 0)} W`, en: `P = A · ΔT / R = 1.8 · ${en(SKIN_T - Ta)} / ${en(R)} W ≈ ${en(P, 0)} W` },
-    };
-  }
-  if (kind === 'solar') {
-    const G = pick([600, 800, 1000]);
-    const dT = pick([20, 30, 40, 50]);
-    const eta = 0.85 - (4 * dT) / G;
-    const P = eta * G * COLLECTOR_AREA;
-    return {
-      kind,
-      text: {
-        de: `Ein Sonnenkollektor (2 m²) hat den Wirkungsgrad η = 0,85 − 4 · ΔT / G. Die Sonne liefert G = ${G} W/m², das Wasser ist ${dT} K wärmer als die Luft. Welche Leistung nimmt das Wasser auf (in W)?`,
-        en: `A solar collector (2 m²) has the efficiency η = 0.85 − 4 · ΔT / G. The sun delivers G = ${G} W/m², the water is ${dT} K warmer than the air. What power does the water take up (in W)?`,
-      },
-      answer: P,
-      unit: 'W',
-      tol: 0.02,
-      solution: { de: `η = 0,85 − 4 · ${dT} / ${G} ≈ ${de(eta, 3)}; P = η · G · A ≈ ${de(P, 0)} W`, en: `η = 0.85 − 4 · ${dT} / ${G} ≈ ${en(eta, 3)}; P = η · G · A ≈ ${en(P, 0)} W` },
-    };
-  }
-  const T0 = pick([80, 90]);
-  const k = pick([0.02, 0.025]);
-  const t = pick([10, 20, 30]);
-  const T = cooling(T0, 20, k, t);
-  return {
-    kind: 'cool',
-    text: {
-      de: `Tee mit ${de(T0)} °C kühlt im Raum (20 °C) nach T = 20 °C + (${de(T0)} °C − 20 °C) · e^(−${de(k, 3)} · t) ab (t in Minuten). Wie warm ist er nach ${t} Minuten (in °C)?`,
-      en: `Tea at ${en(T0)} °C cools in a room (20 °C) as T = 20 °C + (${en(T0)} °C − 20 °C) · e^(−${en(k, 3)} · t) (t in minutes). How warm is it after ${t} minutes (in °C)?`,
-    },
-    answer: T,
-    unit: '°C',
-    tol: 0.01,
-    solution: { de: `T = 20 + ${de(T0 - 20)} · e^(−${de(k * t, 2)}) ≈ ${de(T, 1)} °C`, en: `T = 20 + ${en(T0 - 20)} · e^(−${en(k * t, 2)}) ≈ ${en(T, 1)} °C` },
-  };
+/** Dichte von Wasser zwischen 4 °C und 99 °C, linear zwischen den Tabellenwerten. */
+export function waterDensity(t: number): number {
+  const table = WATER_DENSITY;
+  const x = Math.max(table[0]![0], Math.min(table[table.length - 1]![0], t));
+  let i = 1;
+  while (i < table.length - 1 && table[i]![0] < x) i++;
+  const [t0, r0] = table[i - 1]!;
+  const [t1, r1] = table[i]!;
+  return r0 + ((x - t0) / (t1 - t0)) * (r1 - r0);
 }
 
-export function parseAnswer(input: string): number | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace('−', '-')
-    .replace(',', '.')
-    .replace(/[a-zA-Z/²°]+$/, '');
-  if (!s || !/^-?\d*\.?\d+(e-?\d+)?$/.test(s)) return null;
-  return Number(s);
+/** Dichte trockener Luft bei 1013 hPa als ideales Gas: ρ = p M / (R T). */
+export function airDensity(t: number): number {
+  return (101_325 * 0.028_97) / (8.314_46 * (t + 273.15));
 }
 
-export function checkTask(task: HeatTask, input: string): boolean | null {
-  const x = parseAnswer(input);
-  if (x === null) return null;
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
+/* ------------------------------------------------------------------ */
+/* Eiswürfel im Wolltuch                                               */
+/* ------------------------------------------------------------------ */
+
+/** Masse (kg), Oberfläche (m²) eines Eiswürfels mit 2,8 cm Kante und Schmelzwärme (J/kg). */
+export const ICE_MASS = 0.02;
+export const ICE_AREA = 6 * 0.028 * 0.028;
+export const ICE_HEAT = 334_000;
+/** Wärmeübergang an ruhender Luft (W/(m²·K)) und Leitfähigkeit von Wolle (W/(m·K)), Richtwerte. */
+export const ICE_ALPHA = 10;
+export const WOOL_LAMBDA = 0.04;
+
+/** Wärmestrom in den Eiswürfel in W; `wool` = Dicke des Wolltuchs in m (Fläche bleibt vereinfacht gleich). */
+export function icePower(roomT: number, wool: number): number {
+  return (ICE_AREA * Math.max(0, roomT)) / (1 / ICE_ALPHA + wool / WOOL_LAMBDA);
 }
+
+/** Schmelzzeit in Stunden; bei 0 °C oder kälter nie. */
+export function iceMeltHours(roomT: number, wool: number): number {
+  const P = icePower(roomT, wool);
+  return P > 0 ? (ICE_MASS * ICE_HEAT) / P / 3600 : Infinity;
+}
+
+/** Noch nicht geschmolzener Anteil (0 bis 1) nach t Stunden. */
+export function iceLeft(roomT: number, wool: number, hours: number): number {
+  return Math.max(0, 1 - hours / iceMeltHours(roomT, wool));
+}
+
+export { checkTask, makeTask, parseAnswer, type HeatTask, type TaskKind } from './tasks';

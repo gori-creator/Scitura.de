@@ -134,8 +134,8 @@ describe('Kleidung, Wind und Sonnenkollektor', () => {
     expect(collectorEfficiency(800, 50, 20, true, false)).toBeLessThan(collectorEfficiency(800, 50, 20, true, true));
     expect(collectorEfficiency(200, 90, 0, false, false)).toBe(0);
   });
-  it('alle zehn Aufgabenarten kommen vor, neue sind lösbar', () => {
-    expect(new Set(Array.from({ length: 20 }, (_, i) => makeTask(i + 1).kind)).size).toBe(10);
+  it('alle zwölf Aufgabenarten kommen vor, neue sind lösbar', () => {
+    expect(new Set(Array.from({ length: 24 }, (_, i) => makeTask(i + 1).kind)).size).toBe(12);
     for (let n = 1; n <= 100; n++) {
       const t = makeTask(n);
       if (t.kind === 'body' || t.kind === 'solar') expect(checkTask(t, String(Math.round(t.answer)))).toBe(true);
