@@ -1,5 +1,45 @@
 # Bilder-Wunschliste
 
+## Runde 178 · Physik: Bilder für `farben` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r178-<lauf>`.
+
+Strahlen, Farbkreise, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände und Naturerscheinungen dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/farben.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. **An jeden Prompt mit transparentem Hintergrund anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. **An die deckenden Bilder:** „format 4 : 3, photorealistic, natural daylight, fills the whole frame, no text, no numbers, no logos, no brand marks, no people“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `regenbogen.webp` | 512 × 384 | deckend | farben | mittel | offen |
+| 2 | `spruehregenbogen.webp` | 512 × 384 | deckend | farben | mittel | offen |
+| 3 | `regentropfen.webp` | 512 × 384 | deckend | farben | mittel | offen |
+| 4 | `kristallprisma.webp` | 512 × 384 | deckend | farben | mittel | offen |
+| 5 | `druckerpatronen.webp` | 512 × 384 | transparent | farben | mittel | offen |
+| 6 | `buntglasfenster.webp` | 512 × 384 | deckend | farben | niedrig | offen |
+| 7 | `bildpunkte-makro.webp` | 512 × 384 | deckend | farben | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Regenbogen | ca. 150 × 110 / ca. 100 × 70 | Halbbogen über Wiese |
+| 2 | Regenbogen | ca. 150 × 110 / ca. 100 × 70 | Bogen mit Strahl |
+| 3 | Regenbogen, Üben | ca. 150 × 110 / ca. 100 × 70 | drei Tropfen |
+| 4 | Prisma | ca. 150 × 110 / ca. 100 × 70 | Dreieck und Farbstreifen |
+| 5 | Subtraktiv | ca. 150 × 110 / ca. 100 × 70 | drei Kästchen |
+| 6 | Subtraktiv | ca. 150 × 110 / ca. 100 × 70 | Fenster mit Farbfeldern |
+| 7 | Bildschirm | ca. 150 × 110 / ca. 100 × 70 | Streifenraster |
+
+### Prompts
+
+1. > A vivid natural rainbow arching over a green rural landscape after rain, dark grey sky behind it
+2. > Fine water spray from a garden hose nozzle in bright low sunlight, a clear small rainbow visible in the mist, garden background
+3. > Extreme close-up of round water drops on a green leaf, sunlight sparkling in them
+4. > A small faceted crystal pendant in a sunny window casting a bright rainbow-coloured spectrum onto a white wall
+5. > Three generic inkjet printer ink cartridges side by side, visibly cyan, magenta and yellow
+6. > A small stained-glass window with simple geometric panes in red, blue, green and yellow, daylight shining through
+7. > Extreme macro photograph of an LCD screen showing a regular grid of tiny red, green and blue subpixel stripes
+
 ## Runde 177 · Physik: Bilder für `waermeausdehnung` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r177-<lauf>`.
