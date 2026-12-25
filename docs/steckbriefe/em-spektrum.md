@@ -33,3 +33,8 @@ Ausbau Dezember 2026. Ordner `src/simulations/physik/em-spektrum`.
 ## Bilder
 
 Neue Fotos: Runde 181 in `docs/BILDER-WUNSCHLISTE.md`; bis dahin gezeichnete Ersatzgrafiken. Übrige Fotos vorhanden oder übernommen.
+
+## Prüfung (25.12.2026)
+- Formeln, alle zwölf Aufgabenarten, Schwächungskoeffizienten (gegen bekannte Werte, nicht gegen die Tabelle selbst) und deutsches Lernmaterial durchgesehen; Ansichten am Computer und Handy angesehen.
+- Berichtigt: Skizze zur Laufzeit zeigte Hin- und Rückweg statt Hinweg; Gammaquelle war das Zählrohr, jetzt Schulstrahler (Runde 181, Nr. 10); Größenvergleich bei 1 pm; „hunderttausendfach“ statt „millionenfach“ bei Mikrowellen; überlappende Strahlen am Handy.
+- Offen: qualitative Durchlässigkeit für Funk bis UV und Schwächungskoeffizienten sind Richtwerte; Tastaturbedienung und Screenreader.
