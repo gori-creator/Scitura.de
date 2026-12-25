@@ -1,5 +1,110 @@
 # Bilder-Wunschliste
 
+## Runde 167 · Mathematik: Bilder für `vorzeichenregeln` · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
+
+Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spielchips.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 2 | `geldbeutel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 3 | `schuldzettel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
+| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+
+Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchronisation`, `binaer-rechnen`): ist eines davon geliefert, hierher kopieren statt neu erzeugen.
+
+### Prompts
+
+1. six flat round game counters, three glossy blue and three glossy red, lying loosely side by side, plain without any symbols
+2. an open empty brown leather purse with a clasp, three-quarter view
+3. a small slightly crumpled slip of paper used as a note of debt, a few soft grey wavy lines instead of writing, a blank signature line, lying flat next to a ballpoint pen
+4. a simple outdoor window thermometer on a wooden window frame with frost on the pane, the scale without any numbers or printing
+5. an upright freezer with its door open showing three drawers with a light frost, front view
+6. a blue diving mask with a snorkel, three-quarter view
+7. a round analog altimeter with a silver rim and a single needle, dial without numbers or letters, front view
+8. (entfällt)
+9. a modern glass lift cabin with a metal frame and two cables above, empty, front view
+10. a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Zahlenstrahl, Tafel, Plättchen, Üben | ca. 190 × 100 / ca. 165 × 100 | Scheiben mit + und − |
+| 2 | Schuldenmodell, Klammern, Üben | ca. 190 × 100 / ca. 165 × 100 | Geldbeutel |
+| 3 | Schuldenmodell, Üben | ca. 190 × 100 / ca. 165 × 100 | Zettel mit Zeilen |
+| 4 | Temperatur, Üben | ca. 190 × 100 / ca. 165 × 100 | Fenster mit Thermometer |
+| 5 | Muster, Temperatur | ca. 190 × 100 / ca. 165 × 100 | Schrank mit Schubladen |
+| 6 | Tauchroboter | ca. 190 × 100 / ca. 165 × 100 | Maske mit Schnorchel |
+| 7 | Tauchroboter/Meereshöhe | ca. 190 × 100 / ca. 165 × 100 | Zifferblatt |
+| 8 | entfällt | – | – |
+| 9 | Alltag Aufzug: Kabine im Anzeigebild | ca. 190 × 100 / ca. 165 × 100 | Kabine im Schacht |
+| 10 | Alltag Konto, Üben | ca. 190 × 100 / ca. 165 × 100 | Blatt mit Zeilen |
+
+## Runde 168 · Physik: Bilder für `schwingkreis` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r168-<lauf>`.
+
+Schaltbilder, Kurven, Federn und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Bauteile und Geräte dazu. 17 weitere Fotos sind aus anderen Simulationen übernommen, `quarz.webp` (flipflop) und `transistor.webp` (rechenmaschinen) sind schon bestellt. Steckbrief: `docs/steckbriefe/schwingkreis.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drehkondensator.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 2 | `ferritantenne.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 3 | `zuendspule.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 4 | `weidezaungeraet.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+| 5 | `stossdaempfer.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 6 | `tuerschliesser.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 7 | `zeigermessgeraet.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+| 8 | `eisenkernspule.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 9 | `metalldetektor.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Radio und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Drehkondensator mit Plattenpaketen |
+| 2 | Radio und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Ferritstab mit Wicklung |
+| 3 | Spule schalten, Ausschalten | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Zylinder mit Kappe und Zündkabel |
+| 4 | Spule schalten, Ausschalten | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Kasten mit Zaun |
+| 5 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Zylinder mit Feder |
+| 6 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Gehäuse mit Gestänge |
+| 7 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Messgerät mit Zeiger |
+| 8 | Schwingkreis und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Wicklung auf Eisenkern |
+| 9 | Rückkopplung | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Suchspule mit Stiel |
+
+### Prompts
+
+1. > A variable air capacitor from an old radio: two sets of interleaved half-round metal plates on a shaft with a small metal frame, seen from the front at a slight angle
+2. > A radio ferrite rod aerial: a dark grey ferrite rod with a coil of thin copper wire wound around its middle, two thin lead wires, horizontal
+3. > A generic car ignition coil, a metal cylinder with a plastic top, two small terminals and one high-voltage socket, standing upright, slight angle
+4. > A generic electric fence energiser box in plain green plastic with two terminals and a small indicator lamp, next to a short wooden fence post with two white insulators and wire
+5. > A single car shock absorber with coil spring, standing upright at a slight angle
+6. > A generic overhead hydraulic door closer in plain silver metal with its folding arm, mounted on a short piece of door frame
+7. > A classic analogue moving-coil pointer meter in a plain black housing with two terminals, needle in the middle of a blank scale without any numbers or letters
+8. > A large school demonstration coil with many turns of copper wire mounted on a laminated U-shaped iron core with yoke, seen at a slight angle
+9. > A generic handheld metal detector with a round search coil, a black shaft and a small control box, leaning at a slight angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schwingkreis.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt das bisherige Vorschaubild.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `schwingkreis` | a large copper coil and a blue capacitor connected by two red and black leads on a dark table, next to them an oscilloscope showing a decaying wave | offen |
+
 ## Runde 166 · Mathematik: Bilder für `optische-taeuschungen` · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r166-<lauf>`.

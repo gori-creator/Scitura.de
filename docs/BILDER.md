@@ -1427,7 +1427,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | energieversorgung | `tower`, `solar`, `wind` | `kuehlturm.webp`, `solarpanel.webp`, `windrad.webp` (schon vorhanden) | – | dieselbe Ansicht: Kern, Sonne, Wind (zusätzlich zur bisherigen Verwendung) | Karte ohne Bild |
 | kernspaltung | `pellets` | `src/assets/sims/kernspaltung/uran-pellets.webp` (19) | 384 × 256, transparent | „Kraftwerk: Uran oder Kohle?“: Brennstoff-Pellets statt des Würfels, mit der Masse etwas größer | gezeichneter Würfel |
 | kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
-| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio unter dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | nur der Pegel |
+| schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio neben dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | gezeichnetes Radio |
 
 ## Kondensator (Runde 7)
 
@@ -1803,7 +1803,7 @@ Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 6, Nr. 25. Unbeschnitten
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik. Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
+| vorzeichenregeln | `thermo` | `src/assets/sims/vorzeichenregeln/thermometer.webp` | 256 × 768, transparent | „Alltag: Temperatur im Tagesverlauf“: Außenthermometer rechts neben der Grafik (nur breite Ansicht). Hauptstriche bei Bildzeile 147,5 … 610 (Abstand 38,54); ein Strich ist ein Gitterschritt der Grafik (5 bzw. 10 °C), der unterste die untere Grenze, „0 °C“ steht am passenden Strich. Die Säule entsteht aus dem Foto: über Zeile 296 wird Flüssigkeit aus Zeile 450 gestreckt, darunter leeres Glas aus Zeile 250 (Röhre x = 118 … 138). Nicht auf dem Handy | gezeichnetes Thermometer |
 
 ## Mathematik Runde 7: Brüche multiplizieren und dividieren (eingebaut 03.12.2026)
 
@@ -7822,3 +7822,65 @@ Steckbrief: `docs/steckbriefe/kernspaltung.md`. Teilchen, Kurven, Schemata und Z
 | `stellarator` | `src/assets/sims/kernspaltung/stellarator.webp` | 512 × 384 | Massendefekt, Üben | verdrehte Spulen; A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support (Runde 169) |
 | `leitwarte` | `src/assets/sims/kernspaltung/leitwarte.webp` | 512 × 384 | Aufbau, Üben | Pult mit Bildschirmen; A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people (Runde 169) |
 | `kondensator` | `src/assets/sims/kernspaltung/kondensator-rohre.webp` | 512 × 384 | Aufbau (Sekundärkreis) | Trommel mit Rohren; A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside (Runde 169) |
+## Vorzeichenregeln (`vorzeichenregeln`), Ausbau (Runde 167)
+
+Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`. 17 Fotos sind aus anderen Simulationen übernommen (Prompts dort); 10 neue stehen als Runde 167 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert. Zahlenstrahl, Plättchen, Tabellen und Diagramme sind immer gezeichnet.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `sparschwein` | `src/assets/sims/vorzeichenregeln/sparschwein.webp` (aus `zahlengerade/sparschwein.webp`) | 1326 × 979 | Schuldenmodell, Plättchen, Konto | gezeichnet: Sparschwein; Prompt wie dort |
+| `muenzen` | `src/assets/sims/vorzeichenregeln/muenzen.webp` (aus `lineare-optimierung/muenzen.webp`) | 384 × 384 | Schuldenmodell, Dividieren, Viele Faktoren, Üben | gezeichnet: Münzstapel; Prompt wie dort |
+| `meer` | `src/assets/sims/vorzeichenregeln/meer.webp` (aus `zahlengerade/meer.webp`) | 1024 × 1024 | Alltag Tauchroboter, Üben | gezeichnet: Wasserfläche mit Sonne; Prompt wie dort |
+| `unterwasser` | `src/assets/sims/vorzeichenregeln/unterwasser.webp` (aus `druck/unterwasser.webp`) | 1600 × 900 | Alltag Tauchroboter: Anzeigebild unter der Nulllinie | gezeichnet: Wasserfläche; Prompt wie dort |
+| `tauchroboter` | `src/assets/sims/vorzeichenregeln/tauchroboter.webp` (aus `druck/tauchroboter.webp`) | 640 × 320 | Alltag Tauchroboter, Üben | gezeichnet: Tauchkörper; Prompt wie dort |
+| `frosch` | `src/assets/sims/vorzeichenregeln/frosch.webp` (aus `zahlengerade/frosch.webp`) | 1045 × 899 | Zahlenstrahl (Sprünge), Üben | gezeichnet: Frosch; Prompt wie dort |
+| `aufzugtasten` | `src/assets/sims/vorzeichenregeln/aufzugtasten.webp` (aus `aussagenlogik/aufzugtasten.webp`) | 512 × 384 | Alltag Aufzug | gezeichnet: Tastenfeld mit Pfeilen; Prompt wie dort |
+| `aufzuginnen` | `src/assets/sims/vorzeichenregeln/aufzug-innen.webp` (aus `newtonsche-gesetze/aufzug-innen.webp`) | 768 × 1024 | Alltag Aufzug | gezeichnet: Kabine; Prompt wie dort |
+| `schneefeld` | `src/assets/sims/vorzeichenregeln/schneefeld.webp` (aus `druck/schneefeld.webp`) | 1600 × 600 | Muster, Temperatur, Üben | gezeichnet: Schneefeld; Prompt wie dort |
+| `eiswuerfel` | `src/assets/sims/vorzeichenregeln/eiswuerfel.webp` (aus `aggregatzustaende/eiswuerfel.webp`) | 512 × 512 | Temperatur, Viele Faktoren, Plättchen, Üben | gezeichnet: Eiswürfel; Prompt wie dort |
+| `sparbuch` | `src/assets/sims/vorzeichenregeln/sparbuch.webp` (aus `prozentstreifen/sparbuch.webp`) | 1200 × 799 | Alltag Konto | gezeichnet: Kontobuch; Prompt wie dort |
+| `kassenbon` | `src/assets/sims/vorzeichenregeln/kassenbon.webp` (aus `prozentstreifen/kassenbon.webp`) | 754 × 1336 | Dividieren, Punkt vor Strich, Klammern, Üben | gezeichnet: Kassenzettel; Prompt wie dort |
+| `plaettchen` | `src/assets/sims/vorzeichenregeln/spielchips.webp` | 512 × 384 | Zahlenstrahl, Tafel, Plättchen, Üben | gezeichnet: Scheiben mit + und −; Runde 167 Nr. 1 |
+| `geldbeutel` | `src/assets/sims/vorzeichenregeln/geldbeutel.webp` | 512 × 384 | Schuldenmodell, Klammern, Üben | gezeichnet: Geldbeutel; Runde 167 Nr. 2 |
+| `schuldschein` | `src/assets/sims/vorzeichenregeln/schuldzettel.webp` | 512 × 384 | Schuldenmodell, Üben | gezeichnet: Zettel mit Zeilen; Runde 167 Nr. 3 |
+| `fensterthermometer` | `src/assets/sims/vorzeichenregeln/fensterthermometer.webp` | 512 × 384 | Temperatur, Üben | gezeichnet: Fenster mit Thermometer; Runde 167 Nr. 4 |
+| `gefrierfach` | `src/assets/sims/vorzeichenregeln/gefrierschrank.webp` | 512 × 384 | Muster, Temperatur | gezeichnet: Schrank mit Schubladen; Runde 167 Nr. 5 |
+| `tauchmaske` | `src/assets/sims/vorzeichenregeln/tauchmaske.webp` | 512 × 384 | Tauchroboter | gezeichnet: Maske mit Schnorchel; Runde 167 Nr. 6 |
+| `hoehenmesser` | `src/assets/sims/vorzeichenregeln/hoehenmesser.webp` | 512 × 384 | Tauchroboter/Meereshöhe | gezeichnet: Zifferblatt; Runde 167 Nr. 7 |
+| `glasaufzug` | `src/assets/sims/vorzeichenregeln/glasaufzug.webp` | 512 × 384 | Alltag Aufzug: Kabine im Anzeigebild | gezeichnet: Kabine im Schacht; Runde 167 Nr. 9 |
+| `kontoauszug` | `src/assets/sims/vorzeichenregeln/kontoauszug.webp` | 512 × 384 | Alltag Konto, Üben | gezeichnet: Blatt mit Zeilen; Runde 167 Nr. 10 |
+## Physik: Schwingkreis und Selbstinduktion (`schwingkreis`, Ausbau, Runde 168)
+
+Jedes Bild hat eine gezeichnete Ersatzgrafik in `src/simulations/physik/schwingkreis/tiles.ts` (im Federpendel: gezeichnetes Massestück). Übernommene Fotos sind Kopien; die Prompts stehen bei der Vorlage. Neue Motive: Runde 168 in `docs/BILDER-WUNSCHLISTE.md`.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `radio` | `src/assets/sims/schwingkreis/radio.webp` | 768 × 512 | Radio: Senderskala mit Zeiger; Üben | bisherige Datei (Runde 49) | gezeichnetes Radio |
+| `kofferradio` | `src/assets/sims/schwingkreis/kofferradio.webp` | wie Vorlage | Radio; Üben | `em-spektrum/radio.webp` | gezeichnetes Motiv |
+| `spule` | `src/assets/sims/schwingkreis/spule.webp` | wie Vorlage | Spule schalten; Üben | `wechselstrom/spule.webp` | gezeichnetes Motiv |
+| `kupferspule` | `src/assets/sims/schwingkreis/kupferspule.webp` | wie Vorlage | Schwingkreis; Federpendel; Üben | `magnetfeld-spule/kupferspule.webp` | gezeichnetes Motiv |
+| `kondensator` | `src/assets/sims/schwingkreis/kondensator.webp` | wie Vorlage | Schwingkreis; Üben | `wechselstrom/kondensator.webp` | gezeichnetes Motiv |
+| `widerstand` | `src/assets/sims/schwingkreis/widerstand.webp` | wie Vorlage | Dämpfung; Üben | `wechselstrom/widerstand.webp` | gezeichnetes Motiv |
+| `oszi` | `src/assets/sims/schwingkreis/oszilloskop.webp` | wie Vorlage | Üben | `wechselstrom/oszilloskop.webp` | gezeichnetes Motiv |
+| `netzgeraet` | `src/assets/sims/schwingkreis/netzgeraet.webp` | wie Vorlage | Schwingkreis; Üben | `ohmsches-gesetz/netzgeraet.webp` | gezeichnetes Motiv |
+| `gluehlampe` | `src/assets/sims/schwingkreis/gluehlampe.webp` | wie Vorlage | Spule schalten; Üben | `reihe-parallel/gluehlampe.webp` | gezeichnetes Motiv |
+| `schalter` | `src/assets/sims/schwingkreis/schalter.webp` | wie Vorlage | Spule schalten; Üben | `einfacher-stromkreis/schalter.webp` | gezeichnetes Motiv |
+| `gewicht` | `src/assets/sims/schwingkreis/gewicht.webp` | wie Vorlage | Federpendel: Massestück an der Feder; Üben | `federpendel/gewicht.webp` | gezeichnetes Motiv |
+| `stativ` | `src/assets/sims/schwingkreis/stativ.webp` | wie Vorlage | Federpendel; Üben | `federpendel/stativ.webp` | gezeichnetes Motiv |
+| `schaukel` | `src/assets/sims/schwingkreis/schaukel.webp` | wie Vorlage | Federpendel; Üben | `doppelpendel/schaukel.webp` | gezeichnetes Motiv |
+| `stoppuhr` | `src/assets/sims/schwingkreis/stoppuhr.webp` | wie Vorlage | Federpendel; Üben | `doppelpendel/stoppuhr.webp` | gezeichnetes Motiv |
+| `wanduhr` | `src/assets/sims/schwingkreis/wanduhr.webp` | wie Vorlage | Rückkopplung | `doppelpendel/wanduhr.webp` | gezeichnetes Motiv |
+| `drehpendel` | `src/assets/sims/schwingkreis/drehpendel.webp` | wie Vorlage | Federpendel | `doppelpendel/drehpendel.webp` | gezeichnetes Motiv |
+| `relais` | `src/assets/sims/schwingkreis/relais.webp` | wie Vorlage | Spule schalten | `logikgatter/relais.webp` | gezeichnetes Motiv |
+| `chipkarte` | `src/assets/sims/schwingkreis/chipkarte.webp` | wie Vorlage | Radio | `goldener-schnitt/chipkarte.webp` | gezeichnetes Motiv |
+| `drehkondensator` | `src/assets/sims/schwingkreis/drehkondensator.webp` | 512 × 384 | Radio; Üben | Runde 168 | gezeichnet: Drehkondensator mit Plattenpaketen |
+| `ferritantenne` | `src/assets/sims/schwingkreis/ferritantenne.webp` | 512 × 384 | Radio; Üben | Runde 168 | gezeichnet: Ferritstab mit Wicklung |
+| `zuendspule` | `src/assets/sims/schwingkreis/zuendspule.webp` | 512 × 384 | Spule schalten (Ausschalten) | Runde 168 | gezeichnet: Zylinder mit Kappe und Zündkabel |
+| `weidezaun` | `src/assets/sims/schwingkreis/weidezaungeraet.webp` | 512 × 384 | Spule schalten (Ausschalten) | Runde 168 | gezeichnet: Kasten mit Zaun |
+| `stossdaempfer` | `src/assets/sims/schwingkreis/stossdaempfer.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Zylinder mit Feder |
+| `tuerschliesser` | `src/assets/sims/schwingkreis/tuerschliesser.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Gehäuse mit Gestänge |
+| `zeiger` | `src/assets/sims/schwingkreis/zeigermessgeraet.webp` | 512 × 384 | Dämpfung; Üben | Runde 168 | gezeichnet: Messgerät mit Zeiger |
+| `eisenkern` | `src/assets/sims/schwingkreis/eisenkernspule.webp` | 512 × 384 | Schwingkreis; Üben | Runde 168 | gezeichnet: Wicklung auf Eisenkern |
+| `detektor` | `src/assets/sims/schwingkreis/metalldetektor.webp` | 512 × 384 | Rückkopplung | Runde 168 | gezeichnet: Suchspule mit Stiel |
+| `quarz` | `src/assets/sims/schwingkreis/quarz.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `flipflop` (`flipflop/quarz.webp`); nach Lieferung kopieren | gezeichnet: Gehäuse mit zwei Drähten |
+| `transistor` | `src/assets/sims/schwingkreis/transistor.webp` | 384 × 384 | Rückkopplung; Üben | schon bestellt für `rechenmaschinen` (`rechenmaschinen/transistor.webp`); nach Lieferung kopieren | gezeichnet: Bauteil mit drei Beinen |
