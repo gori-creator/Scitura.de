@@ -2094,6 +2094,39 @@ Erzeugt mit ChatGPT (OpenAI), Fotos 1–6 zeigen dieselbe Person. Die Prompts st
 | `src/assets/sims/druck/koerper-kreislauf.webp` | 512 × 1024, transparent | „Blutdruck im Körper“: Herz des Bildes genau auf der Herzhöhe des Modells, pulsierender Ring darum; stehend und liegend. Bei hochgestrecktem Arm (Messstelle über 20 cm) das Bild darunter (Nr. 7) | Herz 268 \| 275, Scheitel 25, Sohle 998 |
 | `src/assets/sims/druck/koerper-kreislauf-arm.webp` | 512 × 1024, transparent | „Blutdruck im Körper“ mit hochgestrecktem rechtem Arm (Messstelle über 20 cm über dem Herzen, stehend): Herz auf der Herzhöhe des Modells, der Messpunkt sitzt auf dem Arm. Nachgeliefert von Codex (04.12.2026, Auftrag `AUFTRAG-LETZTE-RUNDE.md` Punkt 9); ohne Bild die gezeichnete Figur mit erhobenem Arm | Herz 266 \| 345, Scheitel 118, Sohle 997, Armmitte x ≈ 155 (Hand oben links im Bild) |
 | `src/assets/sims/waermetransport/waermebild-person.webp` | 512 × 1024, transparent | „Kleidung und Wind“: Person im Wärmebild, Kleidungsschichten und Wärmepfeile darum (Nr. 8) | Scheitel 25, Sohle 998, Mitte 256 |
+## Farben: Ausbau (Fotozeilen und Aufgaben)
+
+Übernommene Fotos (Kopien, ggf. verkleinert; Prompts beim Original) und neue Motive der Runde 178. Alle mit gezeichneter Ersatzgrafik (`tiles.ts`).
+
+| Datei | Herkunft | Verwendung |
+| --- | --- | --- |
+| `src/assets/sims/farben/taschenlampe.webp` | Kopie aus `batterien-akkus` | Üben (Mischung, Filter), verdeckte Aufgaben |
+| `src/assets/sims/farben/scheinwerfer.webp` | Kopie aus `pixelgrafik` | Additiv: Fotozeile |
+| `src/assets/sims/farben/buehne.webp` | Kopie aus `ziegenproblem` | Additiv |
+| `src/assets/sims/farben/handy.webp` | Kopie aus `abtasten` | Additiv, Bildschirm, Auge, Üben |
+| `src/assets/sims/farben/fernseher.webp` | Kopie aus `digitaler-fussabdruck` | Bildschirm, Üben |
+| `src/assets/sims/farben/laptop.webp` | Kopie aus `3d-modellierung` | Bildschirm |
+| `src/assets/sims/farben/tuschkasten.webp` | Kopie aus `html-css` | Subtraktiv, Üben |
+| `src/assets/sims/farben/farbfaecher.webp` | Kopie aus `binaerzahlen` | Subtraktiv |
+| `src/assets/sims/farben/auge.webp` | Kopie aus `laser` | Auge, Üben |
+| `src/assets/sims/farben/papagei.webp` | Kopie aus `lauflaengencodierung` | Auge |
+| `src/assets/sims/farben/obstschale.webp` | Kopie aus `k-means` | Körperfarben |
+| `src/assets/sims/farben/natriumdampflampe.webp` | Kopie aus `laser` | Körperfarben |
+| `src/assets/sims/farben/sonnenblume.webp` | Kopie aus `dynamische-systeme` | Körperfarben |
+| `src/assets/sims/farben/himmel.webp` | Kopie aus `energieerhaltung` | Himmel, Üben |
+| `src/assets/sims/farben/himmel-abend.webp` | Kopie aus `energieerhaltung` | Himmel, Üben |
+| `src/assets/sims/farben/meer.webp` | Kopie aus `dichte-auftrieb` | Himmel |
+| `src/assets/sims/farben/cd.webp` | Kopie aus `abtasten` | Prisma (Vergleich Beugung) |
+| `src/assets/sims/farben/sonnenbrille.webp` | Kopie aus `lineare-regression` | Üben (Filter) |
+| `src/assets/sims/farben/sonne.webp` | Kopie aus `drehimpuls` | Regenbogen (verdeckt), Üben |
+| `src/assets/sims/farben/regenbogen.webp` | Runde 178 Nr. 1, noch nicht geliefert; Prompt: A vivid natural rainbow arching over a green rural landscape after rain, dark grey sky behind it | Regenbogen |
+| `src/assets/sims/farben/spruehregenbogen.webp` | Runde 178 Nr. 2, noch nicht geliefert; Prompt: Fine water spray from a garden hose nozzle in bright low sunlight, a clear small rainbow visible in the mist, garden background | Regenbogen |
+| `src/assets/sims/farben/regentropfen.webp` | Runde 178 Nr. 3, noch nicht geliefert; Prompt: Extreme close-up of round water drops on a green leaf, sunlight sparkling in them | Regenbogen, Üben |
+| `src/assets/sims/farben/kristallprisma.webp` | Runde 178 Nr. 4, noch nicht geliefert; Prompt: A small faceted crystal pendant in a sunny window casting a bright rainbow-coloured spectrum onto a white wall | Prisma |
+| `src/assets/sims/farben/druckerpatronen.webp` | Runde 178 Nr. 5, noch nicht geliefert; Prompt: Three generic inkjet printer ink cartridges side by side, visibly cyan, magenta and yellow | Subtraktiv |
+| `src/assets/sims/farben/buntglasfenster.webp` | Runde 178 Nr. 6, noch nicht geliefert; Prompt: A small stained-glass window with simple geometric panes in red, blue, green and yellow, daylight shining through | Subtraktiv |
+| `src/assets/sims/farben/bildpunkte-makro.webp` | Runde 178 Nr. 7, noch nicht geliefert; Prompt: Extreme macro photograph of an LCD screen showing a regular grid of tiny red, green and blue subpixel stripes | Bildschirm |
+
 ## Runden 13 und 14 · Restliche gezeichnete Gegenstände (eingebaut 05.12.2026)
 
 Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runden 13 und 14. Eingebaut von der Leitung. Skalen, Zeiger, Anzeigen, Flüssigkeiten und Messwerte zeichnet die Simulation darüber; ohne Bild bleibt überall die gezeichnete Ersatzgrafik. Ankerpunkte stehen als Kommentar im Code an der Zeichenstelle.
