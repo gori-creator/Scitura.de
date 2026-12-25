@@ -51,11 +51,116 @@
 10. > A generic white launch rocket lifting off with a bright exhaust flame and a little smoke, full rocket visible, no flags, no lettering
 11. > A wooden crate on the flatbed of a small truck braking on a country road, bright daylight, the crate clearly loose, wide shot, photorealistic, no people, no text, no logos
 
+## Runde 167 · Mathematik: Bilder für `vorzeichenregeln` · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r167-<lauf>`.
+
+Zahlenstrahl, Plättchen, Tabellen und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/vorzeichenregeln.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`. Das Titelbild ist schon vorhanden.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `spielchips.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 2 | `geldbeutel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 3 | `schuldzettel.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 4 | `fensterthermometer.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 5 | `gefrierschrank.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 6 | `tauchmaske.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 7 | `hoehenmesser.webp` | 512 × 384 | transparent | vorzeichenregeln | mittel | offen |
+| 8 | `sanduhr.webp` | 512 × 384 | transparent | vorzeichenregeln | – | entfällt |
+| 9 | `glasaufzug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+| 10 | `kontoauszug.webp` | 512 × 384 | transparent | vorzeichenregeln | hoch | offen |
+
+Nr. 10 ist dasselbe Motiv wie das schon bestellte `kontoauszug.webp` (`synchronisation`, `binaer-rechnen`): ist eines davon geliefert, hierher kopieren statt neu erzeugen.
+
+### Prompts
+
+1. six flat round game counters, three glossy blue and three glossy red, lying loosely side by side, plain without any symbols
+2. an open empty brown leather purse with a clasp, three-quarter view
+3. a small slightly crumpled slip of paper used as a note of debt, a few soft grey wavy lines instead of writing, a blank signature line, lying flat next to a ballpoint pen
+4. a simple outdoor window thermometer on a wooden window frame with frost on the pane, the scale without any numbers or printing
+5. an upright freezer with its door open showing three drawers with a light frost, front view
+6. a blue diving mask with a snorkel, three-quarter view
+7. a round analog altimeter with a silver rim and a single needle, dial without numbers or letters, front view
+8. (entfällt)
+9. a modern glass lift cabin with a metal frame and two cables above, empty, front view
+10. a single sheet of a bank statement lying flat with rows made of soft grey bars instead of text, two columns of small bars on the right, a paper clip on the top corner
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Zahlenstrahl, Tafel, Plättchen, Üben | ca. 190 × 100 / ca. 165 × 100 | Scheiben mit + und − |
+| 2 | Schuldenmodell, Klammern, Üben | ca. 190 × 100 / ca. 165 × 100 | Geldbeutel |
+| 3 | Schuldenmodell, Üben | ca. 190 × 100 / ca. 165 × 100 | Zettel mit Zeilen |
+| 4 | Temperatur, Üben | ca. 190 × 100 / ca. 165 × 100 | Fenster mit Thermometer |
+| 5 | Muster, Temperatur | ca. 190 × 100 / ca. 165 × 100 | Schrank mit Schubladen |
+| 6 | Tauchroboter | ca. 190 × 100 / ca. 165 × 100 | Maske mit Schnorchel |
+| 7 | Tauchroboter/Meereshöhe | ca. 190 × 100 / ca. 165 × 100 | Zifferblatt |
+| 8 | entfällt | – | – |
+| 9 | Alltag Aufzug: Kabine im Anzeigebild | ca. 190 × 100 / ca. 165 × 100 | Kabine im Schacht |
+| 10 | Alltag Konto, Üben | ca. 190 × 100 / ca. 165 × 100 | Blatt mit Zeilen |
+
+## Runde 168 · Physik: Bilder für `schwingkreis` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r168-<lauf>`.
+
+Schaltbilder, Kurven, Federn und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Bauteile und Geräte dazu. 17 weitere Fotos sind aus anderen Simulationen übernommen, `quarz.webp` (flipflop) und `transistor.webp` (rechenmaschinen) sind schon bestellt. Steckbrief: `docs/steckbriefe/schwingkreis.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `drehkondensator.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 2 | `ferritantenne.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 3 | `zuendspule.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 4 | `weidezaungeraet.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+| 5 | `stossdaempfer.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 6 | `tuerschliesser.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 7 | `zeigermessgeraet.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+| 8 | `eisenkernspule.webp` | 512 × 384 | transparent | schwingkreis | hoch | offen |
+| 9 | `metalldetektor.webp` | 512 × 384 | transparent | schwingkreis | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Radio und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Drehkondensator mit Plattenpaketen |
+| 2 | Radio und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Ferritstab mit Wicklung |
+| 3 | Spule schalten, Ausschalten | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Zylinder mit Kappe und Zündkabel |
+| 4 | Spule schalten, Ausschalten | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Kasten mit Zaun |
+| 5 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Zylinder mit Feder |
+| 6 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Gehäuse mit Gestänge |
+| 7 | Dämpfung und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Messgerät mit Zeiger |
+| 8 | Schwingkreis und Üben | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Wicklung auf Eisenkern |
+| 9 | Rückkopplung | ca. 190 × 130 / ca. 160 × 70 | gezeichnet: Suchspule mit Stiel |
+
+### Prompts
+
+1. > A variable air capacitor from an old radio: two sets of interleaved half-round metal plates on a shaft with a small metal frame, seen from the front at a slight angle
+2. > A radio ferrite rod aerial: a dark grey ferrite rod with a coil of thin copper wire wound around its middle, two thin lead wires, horizontal
+3. > A generic car ignition coil, a metal cylinder with a plastic top, two small terminals and one high-voltage socket, standing upright, slight angle
+4. > A generic electric fence energiser box in plain green plastic with two terminals and a small indicator lamp, next to a short wooden fence post with two white insulators and wire
+5. > A single car shock absorber with coil spring, standing upright at a slight angle
+6. > A generic overhead hydraulic door closer in plain silver metal with its folding arm, mounted on a short piece of door frame
+7. > A classic analogue moving-coil pointer meter in a plain black housing with two terminals, needle in the middle of a blank scale without any numbers or letters
+8. > A large school demonstration coil with many turns of copper wire mounted on a laminated U-shaped iron core with yoke, seen at a slight angle
+9. > A generic handheld metal detector with a round search coil, a black shaft and a small control box, leaning at a slight angle
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/schwingkreis.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt das bisherige Vorschaubild.
+
+| Nr. | id | `<MOTIV>` | Stand |
+|---|---|---|---|
+| 10 | `schwingkreis` | a large copper coil and a blue capacitor connected by two red and black leads on a dark table, next to them an oscilloscope showing a decaying wave | offen |
+
 ## Runde 166 · Mathematik: Bilder für `optische-taeuschungen` · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r166-<lauf>`.
 
-Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen passende Gegenstände daneben. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen passende Gegenstände daneben. 13 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Figuren.
 
@@ -10350,3 +10455,52 @@ Ausnahme für die Nummern der Möbel (Ansicht von oben): Die Simulation streckt 
 | 1 | `petroleumlampe.webp` | 384 × 384, transparent | `alkane`, Homologe Reihe, Decan (oben rechts neben dem Modell, ca. 90 px) | kein Foto, das Modell nutzt den Platz |
 
 1. an old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view
+
+## Runde 169 · Physik: Bilder für `kernspaltung` · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r169-<lauf>`.
+
+Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Bauteile, Geräte und Orte dazu. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/kernspaltung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no warning signs“. Keine Menschen, keine Hände, keine echten Anlagen.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `brennelement.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 2 | `brennstab.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 3 | `steuerstaebe.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 4 | `reaktorgebaeude.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 5 | `abklingbecken.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 6 | `endlagerstollen.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 7 | `tokamak.webp` | 512 × 384 | transparent | kernspaltung | hoch | offen |
+| 8 | `stellarator.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 9 | `leitwarte.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+| 10 | `kondensator-rohre.webp` | 512 × 384 | transparent | kernspaltung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Eine Spaltung, Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Stäbe mit drei Gittern |
+| 2 | Eine Spaltung, Üben | ca. 160 × 140 / ca. 170 × 110 | Rohr mit Tabletten |
+| 3 | Kette, Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Halter mit Stäben |
+| 4 | Kraftwerk (Sicherheitshülle) | ca. 160 × 140 / ca. 170 × 110 | Kuppelbau |
+| 5 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Becken mit Raster |
+| 6 | Abfall, Üben | ca. 160 × 140 / ca. 170 × 110 | Stollen mit Behälter |
+| 7 | Bindung, Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | Ring mit Spulen |
+| 8 | Massendefekt, Üben | ca. 160 × 140 / ca. 170 × 110 | verdrehte Spulen |
+| 9 | Aufbau, Üben | ca. 160 × 140 / ca. 170 × 110 | Pult mit Bildschirmen |
+| 10 | Aufbau (Sekundärkreis) | ca. 160 × 140 / ca. 170 × 110 | Trommel mit Rohren |
+
+### Prompts
+
+1. > A single nuclear fuel assembly: a tall square bundle of many thin metal rods held by several spacer grids, standing upright, clean new metal
+2. > A single thin metal fuel rod shown partly cut open, with a row of small dark cylindrical pellets visible inside, lying diagonally
+3. > A reactor control rod cluster: a spider-shaped metal holder at the top with many thin parallel rods hanging down
+4. > A generic nuclear reactor containment building, a large plain concrete cylinder with a dome, on a small patch of ground, three-quarter view
+5. > A spent fuel pool cut-out: a deep rectangular pool of clear blue water with a steel lining and a grid of fuel assemblies at the bottom, seen from above at an angle
+6. > A short section of an underground tunnel in grey rock salt with a single large grey steel storage cask on the floor, warm work light
+7. > A cutaway model of a tokamak fusion device showing the ring-shaped vacuum vessel surrounded by large magnet coils
+8. > A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support
+9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
+10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside

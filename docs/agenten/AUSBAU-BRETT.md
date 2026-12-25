@@ -4,7 +4,7 @@ Stand der Arbeit an den 50 kleinen Simulationen. **Nur die Leitung bearbeitet di
 
 Status: **offen** · **läuft (wer)** · **PR #…** · **fertig**
 
-Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
+Stand: 25.12.2026 · Die 34 kleinen sind fertig. Die 15 der Tabelle „Erste Wahl“ werden noch auf Informatik-Niveau gehoben („fertig (Informatik-Niveau)“ = erledigt).
 
 
 ## Erste Wahl
@@ -16,16 +16,16 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `waermetransport` | Wärmetransport und Klima | Physik | 5–13 | fertig (PR #310) | `ausbau/waermetransport` |
 | `waermeausdehnung` | Wärmeausdehnung, Anomalie des Wassers | Physik | 6–10 | fertig (PR #311) | `ausbau/waermeausdehnung` |
 | `ladungen-coulomb` | Ladung und Coulomb’sches Gesetz | Physik | 6–12 | fertig (PR #312) | `ausbau/ladungen-coulomb` |
-| `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (PR #313) | `ausbau/vorzeichenregeln` |
+| `vorzeichenregeln` | Vorzeichenregeln (Mathe) | Mathe | 5–8 | fertig (Informatik-Niveau) | `ausbau/vorzeichenregeln` |
 | `farben` | Farben: Prisma und Farbmischung | Physik | 6–10 | fertig (PR #314) | `ausbau/farben` |
 | `stromwirkungen` | Wirkungen und Gefahren des Stroms | Physik | 5–9 | fertig (PR #315) | `ausbau/stromwirkungen` |
 | `ungleichungen` | Lineare Ungleichungen (Mathe) | Mathe | 6–9 | fertig (PR #316) | `ausbau/ungleichungen` |
 | `leistung` | Arbeit und Leistung | Physik | 7–11 | fertig (PR #319) | `ausbau/leistung` |
 | `polarisation` | Polarisation und Brechung | Physik | 10–13 | fertig (PR #321) | `ausbau/polarisation` |
 | `em-spektrum` | Elektromagnetisches Spektrum | Physik | 10–13 | fertig (PR #322) | `ausbau/em-spektrum` |
-| `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (PR #324) | `ausbau/schwingkreis` |
+| `schwingkreis` | Schwingkreis und Selbstinduktion | Physik | 11–13 | fertig (Informatik-Niveau) | `ausbau/schwingkreis` |
 | `teilchen-felder` | Geladene Teilchen in Feldern | Physik | 10–13 | fertig (PR #325) | `ausbau/teilchen-felder` |
-| `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (PR #326) | `ausbau/kernspaltung` |
+| `kernspaltung` | Kernspaltung und Kernfusion | Physik | 9–13 | fertig (Informatik-Niveau) | `ausbau/kernspaltung` |
 
 ## Zweite Wahl
 
