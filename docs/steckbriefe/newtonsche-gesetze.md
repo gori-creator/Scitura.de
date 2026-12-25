@@ -28,3 +28,8 @@ Reibung im Gefälle: `schiefe-ebene`; Impuls bei Stößen: `stoesse`; Bewegungsd
 
 ## Modellannahmen (Entwurf)
 Massepunkte; Rollen und Seile masselos; Gleitreibungszahlen Teppich 0,4, Holz 0,2, Eis 0,02 und Reifen–Asphalt 0,8 sind Richtwerte; Rakete mit konstanter Masse während 1,5 s ohne Luftwiderstand; Gespann ohne Schlupf, Massen 3000 kg und 2000 kg.
+
+## Prüfung (25.12.2026)
+- Formeln, Aufgaben und deutsches Lernmaterial nachgerechnet; Ansichten und Aufgaben am Computer und Handy angesehen.
+- Fotos ohne Bezug zum Inhalt entfernt (Fahrrad, Fußball, Rollstuhl, Schubkarre); in Aufgaben stehen nur Fotos zur Frage.
+- Offen: Reibungszahlen an einer Quelle prüfen; Tastaturbedienung und Screenreader.
