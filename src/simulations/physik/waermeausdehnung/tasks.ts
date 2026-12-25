@@ -376,15 +376,17 @@ function balloonTask(r: Rand): Body {
   const rin = round(airDensity(tin), 3);
   const rout = round(airDensity(tout), 3);
   const grams = round((rout - rin) * V * 1000, 0);
+  // Dichten immer mit drei Nachkommastellen (1,000 statt 1)
+  const f3 = (x: number, lang: 'de' | 'en') => (lang === 'de' ? x.toFixed(3).replace('.', ',') : x.toFixed(3));
   return num(
     both((l, n) =>
       l === 'de'
-        ? `Wie viel Gramm kann die Auftriebskraft von ${n(V)}${NB}m³ Luft mit ${n(tin)}${NB}°C in ${n(tout)}${NB}°C kalter Umgebung tragen (Hülle nicht mitgerechnet)? Luftdichte außen ${n(rout, 3)}${NB}kg/m³, innen ${n(rin, 3)}${NB}kg/m³.`
-        : `How many grams can the lift of ${n(V)}${NB}m³ of air at ${n(tin)}${NB}°C carry in surroundings at ${n(tout)}${NB}°C (envelope not counted)? Air density outside ${n(rout, 3)}${NB}kg/m³, inside ${n(rin, 3)}${NB}kg/m³.`,
+        ? `Wie viel Gramm kann die Auftriebskraft von ${n(V)}${NB}m³ Luft mit ${n(tin)}${NB}°C in ${n(tout)}${NB}°C kalter Umgebung tragen (Hülle nicht mitgerechnet)? Luftdichte außen ${f3(rout, l)}${NB}kg/m³, innen ${f3(rin, l)}${NB}kg/m³.`
+        : `How many grams can the lift of ${n(V)}${NB}m³ of air at ${n(tin)}${NB}°C carry in surroundings at ${n(tout)}${NB}°C (envelope not counted)? Air density outside ${f3(rout, l)}${NB}kg/m³, inside ${f3(rin, l)}${NB}kg/m³.`,
     ),
     grams,
     'g',
-    both((l, n) => `m = (${n(rout, 3)} − ${n(rin, 3)})${NB}kg/m³ · ${n(V)}${NB}m³ = ${n(grams, 0)}${NB}g`),
+    both((l, n) => `m = (${f3(rout, l)} − ${f3(rin, l)})${NB}kg/m³ · ${n(V)}${NB}m³ = ${n(grams, 0)}${NB}g`),
     ['balloon', 'rubber'],
     { type: 'balloon', inside: `${tin}${NB}°C`, outside: `${tout}${NB}°C` },
     0.03,

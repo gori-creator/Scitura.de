@@ -1,5 +1,51 @@
 # Bilder-Wunschliste
 
+## Runde 177 · Physik: Bilder für `waermeausdehnung` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r177-<lauf>`.
+
+Stäbe, Gitter, Gefäße, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Gegenstände dazu. Die übrigen Fotos sind vorhanden oder aus anderen Simulationen übernommen, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/waermeausdehnung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `schienenstoss.webp` | 512 × 384 | transparent | waermeausdehnung | hoch | offen |
+| 2 | `kugel-ring.webp` | 512 × 384 | transparent | waermeausdehnung | hoch | offen |
+| 3 | `bimetallstreifen.webp` | 512 × 384 | transparent | waermeausdehnung | hoch | offen |
+| 4 | `bimetallthermometer.webp` | 512 × 384 | transparent | waermeausdehnung | mittel | offen |
+| 5 | `marmeladenglas.webp` | 512 × 384 | transparent | waermeausdehnung | mittel | offen |
+| 6 | `ausdehnungsgefaess.webp` | 512 × 384 | transparent | waermeausdehnung | mittel | offen |
+| 7 | `frostsprengung.webp` | 512 × 384 | transparent | waermeausdehnung | hoch | offen |
+| 8 | `wasserrohr-geplatzt.webp` | 512 × 384 | transparent | waermeausdehnung | hoch | offen |
+| 9 | `dehnungsbogen.webp` | 512 × 384 | transparent | waermeausdehnung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Alltag (Schiene), Üben | ca. 260 × 130 / ca. 110 × 80 | Schienenstücke mit Lücke auf Schwellen |
+| 2 | Platte mit Loch, Üben | ca. 260 × 130 / ca. 110 × 80 | Kugel an einer Kette und Ring am Stiel |
+| 3 | Stab und Bimetall, Thermostat, Üben | ca. 200 × 130 / ca. 110 × 80 | eingespannter Streifen über einer Flamme |
+| 4 | Flüssigkeiten, Thermostat, Üben | ca. 260 × 130 / ca. 170 × 80 | runde Anzeige mit Zeiger |
+| 5 | Platte mit Loch, Üben | ca. 260 × 130 / ca. 110 × 80 | Glas mit Deckel |
+| 6 | Flüssigkeiten, Üben | ca. 200 × 130 / ca. 170 × 80 | rotes Gefäß mit Anschluss |
+| 7 | Eis, Üben | ca. 260 × 130 / ca. 110 × 80 | gespaltener Fels mit Eis im Spalt |
+| 8 | Eis, Üben | ca. 260 × 130 / ca. 110 × 80 | Rohr mit Riss |
+| 9 | Stab, Brücke, Schiene, Üben | ca. 200 × 130 / ca. 110 × 80 | Rohr mit U-förmigem Bogen |
+
+### Prompts
+
+1. > A short section of a railway rail joint: two steel rail ends on wooden sleepers with a clearly visible small expansion gap between them, joined by a bolted fishplate, seen from a slight angle
+2. > A school physics ball and ring apparatus: a brass ball hanging on a short chain from a handle and next to it a brass ring on a second handle, the ball slightly smaller than the ring opening
+3. > A school bimetal strip clamped in a small black holder, made of two differently coloured metal layers (silvery and coppery) visible along the edge, gently curved
+4. > A simple round bimetal dial thermometer with a metal case and a single pointer, blank white dial without any numbers or letters, short metal stem
+5. > A plain glass jam jar filled with red jam, closed with a silver metal screw lid, no label
+6. > A red membrane expansion vessel of a home heating system with a short pipe connection at the top, no labels, no stickers
+7. > A grey rock boulder split by frost, a wide crack filled with white ice, small broken stone pieces beside it
+8. > A short copper water pipe that has burst with a long split along its side, a little ice showing inside the split
+9. > An industrial insulated steel pipeline section with a U-shaped expansion loop, resting on two small supports, seen from a slight angle
+
 ## Runde 174 · Physik: Bilder für `polarisation` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r174-<lauf>`.

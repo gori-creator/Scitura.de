@@ -7,6 +7,16 @@ import {
   cableSag,
   capillaryRise,
   checkTask,
+  COMPARE,
+  GAMMA_LIQ,
+  KINDS,
+  lakeProfile,
+  lengthAt,
+  LEVELS,
+  MAX_TASK,
+  overflow,
+  volumeDelta,
+  waterVolumePerKg,
   gapWidth,
   gasVolume,
   ICE_DENSITY,
@@ -137,5 +147,91 @@ describe('Heißluftballon und Eis', () => {
       const t = makeTask(n);
       if (t.kind === 'balloon' || t.kind === 'ice') expect(checkTask(t, String(Math.round(t.answer * 100) / 100).replace('.', ','))).toBe(true);
     }
+  });
+});
+
+describe('Ausbau: Loch, doppelte Länge, Teilchen', () => {
+  it('Loch wächst wie eine gefüllte Scheibe', () => {
+    // 80 mm Aluminium, +80 K: 80 · 23,1e-6 · 80 = 0,14784 mm
+    expect(lengthAt(ALPHA.aluminium, 80, 100) - 80).toBeCloseTo(0.14784, 9);
+    expect(lengthAt(ALPHA.aluminium, 80, -20)).toBeLessThan(80);
+  });
+  it('doppelt so lang heißt doppelt so viel länger', () => {
+    expect(lengthChange(ALPHA.copper, 20, 60)).toBeCloseTo(2 * lengthChange(ALPHA.copper, 10, 60), 12);
+  });
+  it('1 kg Wasser braucht bei 4 °C am wenigsten Platz', () => {
+    // Lehrbuchwerte (luftfreies Wasser, 1013 hPa): 999,84; 999,97; 999,70 kg/m³
+    expect(waterDensity(0)).toBeCloseTo(999.84, 2);
+    expect(waterDensity(4)).toBeCloseTo(999.97, 2);
+    expect(waterDensity(10)).toBeCloseTo(999.7, 2);
+    expect(waterVolumePerKg(4)).toBeCloseTo(1000.03, 2);
+    expect(waterVolumePerKg(4)).toBeLessThan(waterVolumePerKg(0));
+    expect(waterVolumePerKg(4)).toBeLessThan(waterVolumePerKg(10));
+  });
+});
+
+describe('Ausbau: Volumenvergleich und Überlaufen', () => {
+  it('1 L, von 20 °C auf 80 °C', () => {
+    // Stahl: 3 · 11,7e-6 · 1000 mL · 60 K = 2,106 mL; Ethanol: 66 mL; Luft: 1000 · 60 / 293,15
+    expect(volumeDelta('steel', 80)).toBeCloseTo(2.106, 9);
+    expect(volumeDelta('ethanol', 80)).toBeCloseTo(66, 9);
+    expect(volumeDelta('air', 80)).toBeCloseTo(204.67, 1);
+    expect(volumeDelta('steel', 20)).toBeCloseTo(0, 12);
+    for (const id of COMPARE) expect(Number.isFinite(volumeDelta(id, -20))).toBe(true);
+  });
+  it('Ethanol im Glas: Das Gefäß wächst mit', () => {
+    // (1,1e-3 − 3 · 8,7e-6) · 1000 mL · 30 K = 32,217 mL
+    expect(overflow(GAMMA_LIQ.ethanol, ALPHA.glass, 1, 30)).toBeCloseTo(32.217, 9);
+  });
+  it('Seeprofil: am Grund 4 °C, unter Eis oben 0 °C', () => {
+    expect(lakeProfile(-6, 0)).toBe(0);
+    expect(lakeProfile(-6, 1)).toBeCloseTo(4, 12);
+    expect(lakeProfile(10, 1)).toBe(4);
+    expect(lakeProfile(10, 0)).toBe(10);
+  });
+});
+
+describe('Ausbau: zwölf Aufgabenarten', () => {
+  const all = Array.from({ length: MAX_TASK }, (_, i) => makeTask(i + 1));
+  it('alle Arten auf zwei Niveaus, je sechs', () => {
+    expect(new Set(all.map((t) => t.kind)).size).toBe(12);
+    expect(KINDS.filter((k) => LEVELS[k] === 'basic')).toHaveLength(6);
+  });
+  it('Lösung wird angenommen, Antworten sind eindeutig, Texte zweisprachig sauber', () => {
+    for (const t of all) {
+      expect(checkTask(t, String(t.answer))).toBe(true);
+      expect(t.photos.length).toBeGreaterThan(0);
+      for (const s of [t.text.de, t.solution.de, ...(t.choices ?? []).map((c) => c.de)]) expect(s).not.toMatch(/\d\.\d|NaN|undefined/);
+      for (const s of [t.text.en, t.solution.en]) expect(s).not.toMatch(/\d,\d|NaN|undefined/);
+      if (t.choices) {
+        expect(new Set(t.choices.map((c) => c.de)).size).toBe(t.choices.length);
+        expect(t.answer).toBeGreaterThanOrEqual(1);
+        expect(t.answer).toBeLessThanOrEqual(t.choices.length);
+        for (let i = 1; i <= t.choices.length; i++) expect(checkTask(t, String(i))).toBe(i === t.answer);
+      } else expect(t.answer).toBeGreaterThan(0);
+    }
+  });
+  it('Zahlenaufgaben: mit den gerundeten Werten aus dem Text nachrechenbar', () => {
+    for (const t of all.filter((x) => x.kind === 'dL')) {
+      const m = t.text.de.match(/Ein ([\d,]+).m langer.*α = ([\d,]+).*um ([\d,]+).K/)!;
+      const [L, a, dT] = m.slice(1).map((x) => Number(x.replace(',', '.')));
+      expect(t.answer).toBeCloseTo(L! * a! * 1e-6 * dT! * 1000, 6);
+    }
+    for (const t of all.filter((x) => x.kind === 'balloon')) {
+      const [out, inside] = [...t.text.de.matchAll(/(\d,\d{1,3}).kg\/m³/g)].map((x) => Number(x[1]!.replace(',', '.')));
+      const V = Number(t.text.de.match(/von (\d).m³/)![1]);
+      expect(t.answer).toBeCloseTo((out! - inside!) * V * 1000, 0);
+    }
+  });
+  it('Bimetall: die längere Schicht liegt außen', () => {
+    for (const t of all.filter((x) => x.kind === 'bimetal')) {
+      const [a, b] = [...t.text.de.matchAll(/α = ([\d,]+)/g)].map((x) => Number(x[1]!.replace(',', '.')));
+      const heated = t.text.de.includes('erwärmt');
+      const topLonger = (a! - b!) * (heated ? 1 : -1) > 0;
+      expect(t.choices![t.answer - 1]!.de).toContain(topLonger ? 'nach unten' : 'nach oben');
+    }
+  });
+  it('kaputte Nummern werden abgefangen', () => {
+    for (const n of [0, -5, 1e9, Number.NaN, 3.7]) expect(makeTask(n).kind).toBeTruthy();
   });
 });
