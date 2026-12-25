@@ -76,7 +76,7 @@ export function drawGrund(v: View, r: Rect, p: Settings, s: Run): Rect {
   else drawRocket(v, L.a, p, s);
   v.g.restore();
   values(v, L.t, rows(v, p, s));
-  const keys: ImageKey[] = p.gv === 'rolle' ? ['kraftmesser', 'piece', 'wagen', 'schubkarre'] : p.gv === 'auto' ? ['auto', 'gurt', 'fahrrad', 'zug'] : ['start', 'rakete', 'station'];
+  const keys: ImageKey[] = p.gv === 'rolle' ? ['pulley', 'piece', 'kraftmesser'] : p.gv === 'auto' ? ['auto', 'gurt'] : ['start', 'rakete'];
   foot(v, L.foot, grundMessage(v, p, s), keys);
   return L.b;
 }

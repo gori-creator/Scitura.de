@@ -94,7 +94,7 @@ Together this gives $a = \frac{F}{m}$. Small deviations come from errors in timi
 - [Tractor and trailer](?mode=wechsel&wv=paare&pv=gespann&ks=ww&hf=6&hr=2): why does the team start moving?
 - [Practice](?mode=ueben&qn=1): twelve kinds of task on two levels.
 
-More: [inclined plane with friction](/en/physics/mechanics/inclined-plane/), [collisions and momentum](/en/physics/mechanics/elastic-and-inelastic-collisions/), [motion graphs](/en/physics/mechanics/motion-graphs/), [adding and resolving forces](/en/physics/mechanics/adding-and-resolving-forces/).
+More: [inclined plane with friction](../../../physics/mechanics/inclined-plane/), [collisions and momentum](../../../physics/mechanics/elastic-and-inelastic-collisions/), [motion graphs](../../../physics/mechanics/motion-graphs/), [adding and resolving forces](../../../physics/mechanics/adding-and-resolving-forces/).
 
 ## Exercises
 

@@ -18,15 +18,12 @@ export const IMAGES = {
   // aus anderen Simulationen übernommen
   countryside: 'landstrasse.webp',
   auto: 'auto.webp',
-  schubkarre: 'schubkarre.webp',
-  fussball: 'fussball.webp',
-  fahrrad: 'fahrrad.webp',
   kraftmesser: 'kraftmesser.webp',
   eis: 'brett-eis.webp',
   apfel: 'apfel.webp',
+  erde: 'erde.webp',
   lampe: 'lampe.webp',
   zug: 'zug.webp',
-  rollstuhl: 'rollstuhl.webp',
   station: 'raumstation.webp',
   // Runde 170 (neu bestellt)
   rollbrett: 'rollbrett.webp',

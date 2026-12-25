@@ -44,7 +44,7 @@ export function drawWechsel(v: View, r: Rect, p: PairSettings, s: Run): Rect | n
   else drawBoards(v, L.a, p, s);
   v.g.restore();
   values(v, L.t, p.wv === 'wagen' ? cartRows(v, p, s) : boardRows(v, p, s));
-  const keys: ImageKey[] = p.wv === 'wagen' ? ['boot', 'start', 'fussball', 'rollbrett'] : ['rollbrett', 'rollstuhl', 'boot', 'fussball'];
+  const keys: ImageKey[] = p.wv === 'wagen' ? ['boot', 'start', 'rollbrett'] : ['rollbrett', 'boot'];
   foot(v, L.foot, wechselMessage(v, p), keys);
   return L.b;
 }
@@ -179,7 +179,7 @@ function drawBoards(v: View, r: Rect, p: PairSettings, s: Run): void {
 interface Body {
   name: string;
   /** Foto (Apfel, Lampe) oder gezeichnetes Sinnbild. */
-  key: 'apfel' | 'lampe' | Icon;
+  key: 'apfel' | 'lampe' | 'erde' | Icon;
   /** Kräfte auf diesen Körper: Richtung (+1 = nach oben bzw. vorwärts), Betrag, Ursache, Farbe. */
   forces: { dir: 1 | -1; value: number; from: string; color: string; faded: boolean }[];
 }
@@ -236,16 +236,16 @@ function bodiesFor(v: View, p: PairSettings): { bodies: Body[]; horizontal: bool
       },
       {
         name: v.tr('bEarth'),
-        key: 'earth',
+        key: 'erde',
         forces: [{ dir: 1, value: f.onEarth, from: v.tr(lamp ? 'fByLamp' : 'fByApple'), color: earth, faded: gg }],
       },
     ],
   };
 }
 
-type Icon = 'table' | 'ceiling' | 'earth' | 'tractor' | 'trailer';
+type Icon = 'table' | 'ceiling' | 'tractor' | 'trailer';
 
-/** Schlichtes Sinnbild eines Körpers (Tisch, Decke, Erde, Traktor, Anhänger). */
+/** Schlichtes Sinnbild eines Körpers (Tisch, Decke, Traktor, Anhänger). */
 function drawIcon(v: View, r: Rect, icon: Icon): void {
   const g = v.g;
   const th = v.th;
@@ -278,10 +278,6 @@ function drawIcon(v: View, r: Rect, icon: Icon): void {
       g.stroke();
     }
     bar(48, 34, 4, 48, ink);
-  } else if (icon === 'earth') {
-    disc(50, 50, 44, withAlpha(th.series[0]!, 0.55));
-    disc(36, 36, 15, withAlpha(th.series[2]!, 0.75));
-    disc(62, 62, 19, withAlpha(th.series[2]!, 0.75));
   } else if (icon === 'tractor') {
     bar(20, 34, 34, 30, withAlpha(th.series[2]!, 0.8));
     bar(52, 48, 38, 16, withAlpha(th.series[2]!, 0.8));
@@ -319,7 +315,7 @@ function drawPairs(v: View, r: Rect, p: PairSettings): void {
     const cy = panel.y + panel.h * 0.52;
     const pic = Math.min(panel.w * (horizontal ? 0.4 : 0.66), panel.h * 0.24);
     const tile = { x: cx - pic / 2, y: cy - pic / 2, w: pic, h: pic };
-    if (b.key === 'apfel' || b.key === 'lampe') drawTile(v, tile, b.key);
+    if (b.key === 'apfel' || b.key === 'lampe' || b.key === 'erde') drawTile(v, tile, b.key);
     else drawIcon(v, tile, b.key);
     // Im Aufgabenmodus nur der erste Körper: die Gegenkräfte sind gefragt
     (v.veiled && i > 0 ? [] : b.forces).forEach((f) => {
@@ -360,7 +356,7 @@ function drawPairs(v: View, r: Rect, p: PairSettings): void {
   const th2 = values(v, { x, y: by, w: tw, h: v.compact ? bottomH * 0.38 : bottomH - 8 }, rows);
   const msg = wechselMessage(v, p);
   const footR: Rect = v.compact ? { x, y: by + th2 + 6, w, h: r.y + r.h - by - th2 - 10 } : { x: x + tw + 10, y: by, w: w - tw - 10, h: r.y + r.h - by - 4 };
-  foot(v, footR, msg, p.pv === 'gespann' ? ['gespann', 'schubkarre'] : p.pv === 'lampe' ? ['lampe', 'kraftmesser'] : ['apfel', 'gedeck']);
+  foot(v, footR, msg, p.pv === 'gespann' ? ['gespann'] : p.pv === 'lampe' ? ['lampe'] : ['apfel', 'gedeck']);
 }
 
 function towRows(v: View, p: PairSettings): Row[] {

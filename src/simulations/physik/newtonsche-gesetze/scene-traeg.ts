@@ -55,7 +55,7 @@ export function drawTraeg(v: View, r: Rect, p: Settings, s: Run): Rect {
   else drawTruck(v, L.a, p, s);
   v.g.restore();
   values(v, L.t, rows(v, p, s));
-  const keys: ImageKey[] = p.tv === 'gleit' ? ['puck', 'eis', 'station', 'gedeck'] : p.tv === 'anfahr' ? ['haltegriff', 'zug', 'gedeck', 'schubkarre'] : ['gurt', 'auto', 'haltegriff', 'gedeck'];
+  const keys: ImageKey[] = p.tv === 'gleit' ? ['puck', 'eis'] : p.tv === 'anfahr' ? ['haltegriff', 'zug'] : ['gurt', 'haltegriff', 'gedeck'];
   foot(v, L.foot, traegMessage(v, p, s), keys);
   return L.b;
 }

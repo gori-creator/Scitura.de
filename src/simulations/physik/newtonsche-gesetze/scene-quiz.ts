@@ -2,7 +2,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { arrow, box, line, paragraph, text, wrap, type View } from './common';
 import { taskLevel, type NewtonTask, type TaskKind } from './model';
-import { drawTile, gallery, type ImageKey } from './tiles';
+import { gallery, type ImageKey } from './tiles';
 
 export interface QuizState {
   n: number;
@@ -19,45 +19,39 @@ export const showSolution = (verdict: boolean | null, tries: number, veiled: boo
 
 /** Zu jeder Aufgabenart passende Fotos (keine Lösung darin ablesbar). */
 export const QUIZ_PHOTOS: Record<TaskKind, ImageKey[]> = {
-  a: ['schubkarre', 'wagen', 'fahrrad', 'auto'],
-  F: ['auto', 'zug', 'schubkarre', 'fahrrad'],
-  law: ['wagen', 'boot', 'station', 'gedeck'],
-  m: ['wagen', 'kraftmesser', 'rollbrett', 'piece'],
-  lift: ['cabin', 'scales', 'station'],
+  a: ['kraftmesser', 'piece'],
+  F: ['kraftmesser', 'piece'],
+  law: [],
+  m: ['cart', 'kraftmesser'],
+  lift: ['cabin', 'scales'],
   rope: ['cart', 'pulley', 'piece', 'gate'],
-  brake: ['auto', 'gurt', 'zug', 'fahrrad'],
-  push: ['rollbrett', 'boot', 'rollstuhl', 'fussball'],
-  pair: ['rollbrett', 'station', 'boot', 'kraftmesser'],
-  rocket: ['rakete', 'start', 'station'],
-  fric: ['crate', 'warehouse', 'schubkarre', 'eis'],
+  brake: ['auto', 'gurt'],
+  push: ['rollbrett'],
+  pair: [],
+  rocket: ['rakete', 'start'],
+  fric: ['crate', 'warehouse'],
 };
 
-/** Stichwörter in Begriffsfragen: Das passende Foto kommt zuerst. */
+/** Stichwörter in Begriffsfragen: nur Fotos, die zur Frage gehören. */
 const SUBJECTS: readonly (readonly [RegExp, readonly ImageKey[]])[] = [
   [/Apfel/, ['apfel', 'gedeck']],
-  [/Lampe/, ['lampe', 'kraftmesser']],
-  [/Gehen/, ['countryside', 'fahrrad']],
-  [/Bus/, ['haltegriff', 'zug']],
-  [/Tischtuch/, ['gedeck', 'apfel']],
-  [/Einkaufswagen/, ['wagen', 'schubkarre']],
+  [/Lampe/, ['lampe']],
+  [/Gehen/, ['countryside']],
+  [/Bus/, ['haltegriff']],
+  [/Tischtuch/, ['gedeck']],
+  [/Einkaufswagen/, ['wagen']],
   [/gleiche Wagen/, ['cart', 'kraftmesser']],
-  [/Rennwagen|100 km/, ['auto', 'countryside']],
-  [/Raumschiff|Raumsonde/, ['station', 'start']],
+  [/Rennwagen|100 km|Reifen/, ['auto']],
+  [/Raumschiff|Raumsonde/, ['station']],
   [/Rakete/, ['start', 'rakete']],
-  [/Boot/, ['boot', 'fussball']],
-  [/Beckenrand|Gewehr/, ['boot', 'rollbrett']],
-  [/Rollbrett/, ['rollbrett', 'rollstuhl']],
-  [/Traktor/, ['gespann', 'schubkarre']],
-  [/actio/, ['boot', 'rollbrett']],
+  [/Boot/, ['boot']],
+  [/Rollbrett|actio/, ['rollbrett']],
+  [/Traktor/, ['gespann']],
 ];
 
-/** Fotos zur Aufgabe: zuerst zum Thema der Frage, sonst zur Aufgabenart. */
+/** Fotos zur Aufgabe: bei Begriffsfragen zum Thema der Frage, sonst zur Aufgabenart. */
 export function quizPhotos(task: NewtonTask): ImageKey[] {
-  if (task.options) {
-    const hit = SUBJECTS.find(([re]) => re.test(task.text.de));
-    // mit Fotos zur Aufgabenart auffüllen, ohne Doppelte
-    if (hit) return [...new Set([...hit[1], ...QUIZ_PHOTOS[task.kind]])].slice(0, 4);
-  }
+  if (task.options) return [...(SUBJECTS.find(([re]) => re.test(task.text.de))?.[1] ?? [])];
   return QUIZ_PHOTOS[task.kind];
 }
 
@@ -80,8 +74,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   }
   y += 28;
   const bottom = c.y + c.h - 8;
-  const sideW = wide ? Math.min(340, full * 0.4) : 0;
-  const w = wide ? full - sideW - 16 : full;
+  const sketched = hasSketch(task);
+  const sideW = wide && sketched ? Math.min(340, full * 0.4) : 0;
+  const w = sideW ? full - sideW - 16 : full;
   y += paragraph(v, nb(task.text[v.lang]), x, y, w, { size: wide ? 16 : 14, weight: 500 }) + 8;
   if (task.options) {
     y += paragraph(v, v.tr('qHowTap'), x, y, w, { size: 12, color: v.th.muted }) + 4;
@@ -109,20 +104,20 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const keys = quizPhotos(task);
   const list = keys.map((key) => ({ key, caption: v.tr(`ph_${key}`) }));
   if (wide) {
-    // Rechts: Skizze oder großes Foto, darunter über die ganze Breite die übrigen
+    // Rechts die Skizze, darunter über die ganze Breite die Fotos
     const sh = Math.min(230, (bottom - c.y - 40) * 0.52);
     const side: Rect = { x: c.x + c.w - 12 - sideW, y: c.y + 38, w: sideW, h: sh };
-    if (!sketch(v, side, task)) drawTile(v, side, keys[0]!, v.tr(`ph_${keys[0]}`));
-    const top = Math.max(y + 8, side.y + side.h + 8);
-    gallery(v, { x, y: top, w: full, h: bottom - top }, list.slice(1), 320);
+    if (sketched) sketch(v, side, task);
+    const top = sketched ? Math.max(y + 8, side.y + side.h + 8) : y + 8;
+    gallery(v, { x, y: top, w: full, h: bottom - top }, list, 320);
   } else if (bottom - y > 60) {
     const h = bottom - y - 4;
-    const withSketch = h >= 250;
+    const withSketch = sketched && h >= 250;
     if (withSketch) {
       const side: Rect = { x, y: y + 4, w: full, h: Math.min(170, h * 0.45) };
-      if (!sketch(v, side, task)) drawTile(v, side, keys[0]!, v.tr(`ph_${keys[0]}`));
+      sketch(v, side, task);
       const top = side.y + side.h + 8;
-      gallery(v, { x, y: top, w: full, h: bottom - top }, list.slice(1), 260);
+      gallery(v, { x, y: top, w: full, h: bottom - top }, list, 260);
     } else gallery(v, { x, y: y + 4, w: full, h }, list, 260);
   }
 }
@@ -130,10 +125,12 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
 /** Geschützte Leerzeichen zwischen Zahl und Einheit. */
 export const nb = (s: string): string => s.replace(/(\d) (kg|g|N|kN|m\/s²|m\/s|km\/h|m|s)(?![\p{L}])/gu, '$1\u00A0$2').replace(/(g|μ) = /g, '$1\u00A0=\u00A0');
 
-/** Skizze zur Rechenaufgabe: Körper mit Kraftpfeilen ohne Zahlen. Gibt `false`, wenn es keine passende gibt. */
-function sketch(v: View, r: Rect, task: NewtonTask): boolean {
+/** Begriffsfragen und der Zug über die Rolle haben keine Skizze. */
+const hasSketch = (task: NewtonTask): boolean => !task.options && task.kind !== 'rope';
+
+/** Skizze zur Rechenaufgabe: Körper mit Kraftpfeilen ohne Zahlen. */
+function sketch(v: View, r: Rect, task: NewtonTask): void {
   const k = task.kind;
-  if (task.options || k === 'rope') return false;
   const g = v.g;
   const th = v.th;
   box(v, r);
@@ -160,7 +157,7 @@ function sketch(v: View, r: Rect, task: NewtonTask): boolean {
     arrow(v, cx + 10 * u, cy + h / 2 + 2, 0, 38 * u, th.muted);
     text(v, k === 'rocket' ? 'F' : 'F_N', cx - 16 * u, cy - h / 2 - 22 * u, { size: 14, weight: 700, color: F, align: 'right' });
     text(v, 'F_G', cx + 18 * u, cy + h / 2 + 30 * u, { size: 14, weight: 700, color: th.muted });
-    return true;
+    return;
   }
   const gy = cy + 34 * u;
   floor(gy);
@@ -171,7 +168,7 @@ function sketch(v: View, r: Rect, task: NewtonTask): boolean {
     arrow(v, cx + 46 * u, gy - 62 * u, 46 * u, 0, F);
     text(v, 'F', cx - 68 * u, gy - 72 * u, { size: 14, weight: 700, color: F, align: 'center' });
     text(v, 'F', cx + 68 * u, gy - 72 * u, { size: 14, weight: 700, color: F, align: 'center' });
-    return true;
+    return;
   }
   block(cx - 34 * u, gy - 50 * u, 68 * u, 50 * u, 'm');
   if (k === 'brake') {
@@ -190,7 +187,6 @@ function sketch(v: View, r: Rect, task: NewtonTask): boolean {
     text(v, 'a', cx + 6 * u, gy - 68 * u, { size: 14, weight: 700, color: th.series[2]!, align: 'center' });
     arrow(v, cx - 26 * u, gy - 60 * u, 52 * u, 0, th.series[2]!);
   }
-  return true;
 }
 
 function option(v: View, rr: Rect, lines: string[], label: string, num: number, s: QuizState, accent: string): void {

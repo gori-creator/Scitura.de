@@ -107,7 +107,7 @@ Zusammen ergibt das $a = \frac{F}{m}$. Kleine Abweichungen von der Geraden komme
 - [Traktor und Anhänger](?mode=wechsel&wv=paare&pv=gespann&ks=ww&hf=6&hr=2): Warum fährt das Gespann an?
 - [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten auf zwei Niveaus.
 
-Mehr dazu: [schiefe Ebene mit Reibung](/de/physik/mechanik/schiefe-ebene/), [Stöße und Impuls](/de/physik/mechanik/elastische-und-unelastische-stoesse/), [Bewegungsdiagramme](/de/physik/mechanik/bewegungsdiagramme/), [Kräfte addieren und zerlegen](/de/physik/mechanik/kraefte-addieren-und-zerlegen/).
+Mehr dazu: [schiefe Ebene mit Reibung](../../../physik/mechanik/schiefe-ebene/), [Stöße und Impuls](../../../physik/mechanik/elastische-und-unelastische-stoesse/), [Bewegungsdiagramme](../../../physik/mechanik/bewegungsdiagramme/), [Kräfte addieren und zerlegen](../../../physik/mechanik/kraefte-addieren-und-zerlegen/).
 
 ## Aufgaben
 

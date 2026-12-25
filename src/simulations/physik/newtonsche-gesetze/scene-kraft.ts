@@ -18,6 +18,7 @@ export function kraftMessage(v: View, p: Settings, s: Run): Message {
   const max = p.muh * p.mk * G;
   if (p.fs <= max) return { tone: 'no', text: v.tr('kHold', { max: v.veiled ? '?' : v.fmt.num(max, 0) }) };
   if (s.t >= p.toff && p.mug === 0) return { tone: 'ok', text: v.tr('kStateFree') };
+  if (s.t >= p.toff) return { tone: 'info', text: v.tr('kAfter') };
   return { tone: 'info', text: v.tr('kStart', { max: v.veiled ? '?' : v.fmt.num(max, 0) }) };
 }
 
@@ -43,7 +44,7 @@ export function drawKraft(v: View, r: Rect, p: Settings, s: Run): Rect {
   drawBox(v, L.a, p, s);
   v.g.restore();
   values(v, L.t, rows(v, p, s));
-  foot(v, L.foot, kraftMessage(v, p, s), ['schubkarre', 'kraftmesser', 'eis', 'wagen']);
+  foot(v, L.foot, kraftMessage(v, p, s), ['kraftmesser', 'crate']);
   return L.b;
 }
 

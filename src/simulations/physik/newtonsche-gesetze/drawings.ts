@@ -90,26 +90,6 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.disc(128, 28, 12, p.fill(3, 0.5));
   },
   auto: (p) => car(p, 0),
-  schubkarre: (p) => {
-    p.path([[36, 40], [120, 40], [104, 76], [56, 76]], p.fill(2, 0.45), true);
-    p.path([[104, 68], [148, 46]]);
-    p.path([[96, 76], [106, 102]]);
-    wheel(p, 46, 90, 16);
-  },
-  fussball: (p) => {
-    p.disc(80, 60, 46, p.grey);
-    p.path([[80, 44], [96, 56], [90, 74], [70, 74], [64, 56]], p.fill(1, 0.45), true);
-    spokes(p, 80, 60, 46, 5);
-  },
-  fahrrad: (p) => {
-    p.disc(40, 80, 28);
-    p.disc(120, 80, 28);
-    p.path([[40, 80], [66, 46], [104, 46], [80, 80], [40, 80]]);
-    p.path([[66, 46], [80, 80]]);
-    p.path([[104, 46], [120, 80]]);
-    p.path([[58, 40], [74, 40]]);
-    p.path([[104, 46], [98, 32], [110, 30]]);
-  },
   kraftmesser: (p) => {
     p.box(64, 24, 32, 72, 8, p.grey);
     for (let i = 0; i < 6; i++) p.path([[70, 36 + i * 10], [82, 36 + i * 10]]);
@@ -120,6 +100,11 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     p.path([[8, 70], [152, 62], [152, 92], [8, 100]], p.fill(0, 0.25), true);
     p.path([[30, 80], [60, 74]]);
     p.path([[84, 82], [128, 76]]);
+  },
+  erde: ({ disc, fill }) => {
+    disc(80, 60, 48, fill(0, 0.55));
+    disc(66, 46, 15, fill(2, 0.6));
+    disc(94, 74, 19, fill(2, 0.6));
   },
   apfel: (p) => {
     p.disc(68, 68, 30, p.fill(1, 0.5));
@@ -138,13 +123,6 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     wheel(p, 34, 86, 8);
     wheel(p, 116, 86, 8);
     p.path([[6, 96], [154, 96]]);
-  },
-  rollstuhl: (p) => {
-    p.disc(70, 80, 30);
-    spokes(p, 70, 80, 30, 6);
-    p.path([[56, 36], [62, 70], [108, 70], [118, 98]]);
-    p.disc(118, 100, 10, p.grey);
-    p.path([[62, 58], [100, 58]]);
   },
   station: (p) => {
     p.box(16, 34, 34, 52, 2, p.fill(0, 0.4));

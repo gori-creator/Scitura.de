@@ -7800,16 +7800,13 @@ Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
 | Name | Datei | Größe | Wo | Herkunft |
 |---|---|---|---|---|
 | `auto` | `src/assets/sims/newtonsche-gesetze/auto.webp` | wie Vorlage | Auto (Alltag, Ansicht 2 und Üben) | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sensoren/auto.webp` (Prompt dort) |
-| `schubkarre` | `src/assets/sims/newtonsche-gesetze/schubkarre.webp` | wie Vorlage | Schubkarre | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/schubkarre.webp` (Prompt dort) |
-| `fussball` | `src/assets/sims/newtonsche-gesetze/fussball.webp` | wie Vorlage | Fußball | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/fussball.webp` (Prompt dort) |
-| `fahrrad` | `src/assets/sims/newtonsche-gesetze/fahrrad.webp` | wie Vorlage | Fahrrad | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/fahrrad.webp` (Prompt dort) |
 | `landstrasse` | `src/assets/sims/newtonsche-gesetze/landstrasse.webp` | wie Vorlage | Hintergrund beim Lastwagen, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/leistung/landstrasse.webp` (Prompt dort) |
 | `kraftmesser` | `src/assets/sims/newtonsche-gesetze/kraftmesser.webp` | wie Vorlage | Kraftmesser | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/kraftmesser.webp` (Prompt dort) |
 | `brett-eis` | `src/assets/sims/newtonsche-gesetze/brett-eis.webp` | wie Vorlage | Eisfläche beim Gleiten | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/schiefe-ebene/brett-eis.webp` (Prompt dort) |
+| `erde` | `src/assets/sims/newtonsche-gesetze/erde.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/drehimpuls/erde.webp` (Prompt dort) |
 | `apfel` | `src/assets/sims/newtonsche-gesetze/apfel.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/standardmodell/apfel.webp` (Prompt dort) |
 | `lampe` | `src/assets/sims/newtonsche-gesetze/lampe.webp` | wie Vorlage | Kräftepaare an der Lampe | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/lampe.webp` (Prompt dort) |
 | `zug` | `src/assets/sims/newtonsche-gesetze/zug.webp` | wie Vorlage | Alltag Anfahren/Bremsen | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/minkowski/zug.webp` (Prompt dort) |
-| `rollstuhl` | `src/assets/sims/newtonsche-gesetze/rollstuhl.webp` | wie Vorlage | Alltag, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sin-cos-tan-dreieck/rollstuhl.webp` (Prompt dort) |
 | `raumstation` | `src/assets/sims/newtonsche-gesetze/raumstation.webp` | wie Vorlage | Trägheit, Kräftepaare (Erde-Feld), Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/uneigentliche-integrale/raumstation.webp` (Prompt dort) |
 | `rollbrett` | `src/assets/sims/newtonsche-gesetze/rollbrett.webp` | 512 × 384, transparent | Rollbretter in Ansicht 3 und Üben | fehlt noch, Runde 170 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Brett mit zwei Rollen |
 | `modellrakete` | `src/assets/sims/newtonsche-gesetze/modellrakete.webp` | 512 × 384, transparent | Rakete (Ansicht 2), Üben | fehlt noch, Runde 170 Nr. 2 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnete Rakete mit Flossen |

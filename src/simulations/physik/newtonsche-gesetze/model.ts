@@ -255,14 +255,14 @@ const en = (x: number, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toString().
 const LAW_ITEMS: { de: string; en: string; law: 1 | 2 | 3 }[] = [
   { de: 'Im Bus, der scharf bremst, kippst du nach vorn.', en: 'In a bus that brakes hard, you tip forwards.', law: 1 },
   { de: 'Ein Raumschiff fliegt ohne Antrieb geradeaus mit gleicher Geschwindigkeit weiter.', en: 'A spaceship with its engines off keeps flying straight at the same speed.', law: 1 },
-  { de: 'Beim Abschlagen eines Tischtuchs bleibt das Geschirr stehen.', en: 'When a tablecloth is pulled away quickly, the dishes stay put.', law: 1 },
+  { de: 'Beim schnellen Wegziehen des Tischtuchs bleibt das Geschirr stehen.', en: 'When a tablecloth is pulled away quickly, the dishes stay put.', law: 1 },
   { de: 'Ein leerer Einkaufswagen lässt sich leichter anschieben als ein voller.', en: 'An empty shopping trolley is easier to get moving than a full one.', law: 2 },
   { de: 'Mit doppelter Kraft beschleunigt der gleiche Wagen doppelt so stark.', en: 'With twice the force, the same cart accelerates twice as much.', law: 2 },
   { de: 'Ein Rennwagen ist leicht gebaut, damit er schneller beschleunigt.', en: 'A racing car is built light so that it accelerates faster.', law: 2 },
   { de: 'Eine Rakete stößt Gas nach hinten aus und fliegt nach vorn.', en: 'A rocket pushes gas out backwards and flies forwards.', law: 3 },
   { de: 'Wer im Boot ans Ufer springt, stößt das Boot vom Ufer weg.', en: 'Jumping from a boat to the shore pushes the boat away from the shore.', law: 3 },
-  { de: 'Beim Schuss mit einem Gewehr spürt man einen Rückstoß.', en: 'When a rifle is fired, you feel a recoil.', law: 3 },
-  { de: 'Du stößt dich mit den Füßen vom Beckenrand ab und gleitest durchs Wasser.', en: 'You push off the pool wall with your feet and glide through the water.', law: 3 },
+  { de: 'Wer auf einem Rollbrett einen schweren Ball nach vorn wirft, rollt nach hinten.', en: 'Throwing a heavy ball forwards while standing on a skateboard makes you roll backwards.', law: 3 },
+  { de: 'Die Reifen drücken die Straße nach hinten, die Straße schiebt das Auto nach vorn.', en: 'The tyres push the road backwards, the road pushes the car forwards.', law: 3 },
 ];
 
 /**
