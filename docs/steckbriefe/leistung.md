@@ -38,3 +38,8 @@ g = 9,81 N/kg; 1 PS = 735,5 W; Mensch über Stunden etwa 100 W; Wirkungsgrade Gl
 ## Modellgrenzen
 
 Gleichmäßige Bewegung ohne Anfahren; keine Verluste in Fahrradkette und Kran; kein Wind; Rohrreibung bei der Wasserkraft nur im Wirkungsgrad.
+
+## Prüfung (25.12.2026)
+- Formeln, alle zwölf Aufgabenarten (Aufgaben 1 bis 12) und das deutsche Lernmaterial durchgesehen; alle Ansichten am Computer und Handy angesehen.
+- Ersatzzeichnung „Pferd“ neu gezeichnet.
+- Offen: Wirkungsgrade, Dauerleistung des Menschen, Strompreis, Haushaltsbedarf und Fahrradwerte sind Richtwerte ohne nachgeschlagene Quelle; Tastaturbedienung und Screenreader.
