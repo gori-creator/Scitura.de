@@ -186,8 +186,10 @@ function fork(v: View, r: Rect, corner: number): void {
   const th = v.th;
   const k = Math.min(r.w / 200, r.h / 100);
   const ox = r.x + (r.w - 200 * k) / 2;
-  const oy = r.y + (r.h - 100 * k) / 2;
-  const P = (x: number, y: number): Pt => [ox + x * k, oy + y * k];
+  // In hohen Feldern (Handy) wird die Gabel in der Höhe gestreckt
+  const ky = Math.min(k * 1.7, r.h / 100);
+  const oy = r.y + (r.h - 100 * ky) / 2;
+  const P = (x: number, y: number): Pt => [ox + x * k, oy + y * ky];
   const w = Math.max(2, 1.1 * k);
   const col = th.series[0]!;
   const fade = (x0: number, x1: number, y0: number, y1: number, from: number, to: number) => {
@@ -196,7 +198,7 @@ function fork(v: View, r: Rect, corner: number): void {
     g.addColorStop(1, withAlpha(col, to));
     v.g.fillStyle = g;
     const a = P(x0, y0);
-    v.g.fillRect(a[0], a[1], (x1 - x0) * k, (y1 - y0) * k);
+    v.g.fillRect(a[0], a[1], (x1 - x0) * k, (y1 - y0) * ky);
   };
   for (const y of [12, 42, 72]) fade(22, 120, y, y + 16, 0.45, 0);
   for (const y of [12, 58]) fade(90, 178, y, y + 30, 0, 0.45);
@@ -207,7 +209,7 @@ function fork(v: View, r: Rect, corner: number): void {
   for (const y of [20, 50, 80]) {
     v.g.save();
     v.g.beginPath();
-    v.g.ellipse(P(22, y)[0], P(22, y)[1], 6 * k, 8 * k, 0, 0, Math.PI * 2);
+    v.g.ellipse(P(22, y)[0], P(22, y)[1], 6 * k, 8 * ky, 0, 0, Math.PI * 2);
     v.g.fillStyle = mixColor(col, th.dark ? '#000000' : '#ffffff', 0.45);
     v.g.fill();
     v.g.strokeStyle = th.text;
@@ -219,9 +221,9 @@ function fork(v: View, r: Rect, corner: number): void {
   if (corner > 0) {
     const a = corner === 1 ? P(100, 0) : P(0, 0);
     v.g.fillStyle = th.bg;
-    v.g.fillRect(a[0], a[1], 100 * k + 2, 100 * k);
+    v.g.fillRect(a[0], a[1], 100 * k + 2, 100 * ky);
     const x = corner === 1 ? P(100, 0)[0] : P(100, 0)[0] + 2;
-    line(v, [x, oy], [x, oy + 100 * k], th.muted, 2, [6, 5]);
+    line(v, [x, oy], [x, oy + 100 * ky], th.muted, 2, [6, 5]);
     chip(v, v.say('verdeckt', 'covered'), corner === 1 ? P(150, 50)[0] : P(50, 50)[0], P(0, 50)[1], { size: 13, color: th.muted });
   }
 }

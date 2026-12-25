@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as m from '../src/simulations/mathematik/optische-taeuschungen/model';
-import { BASIC_TYPES, checkTask, makeTask, MAX_TASK, MYTHS, parseAnswer, TASK_TYPES } from '../src/simulations/mathematik/optische-taeuschungen/tasks';
+import { BASIC_TYPES, checkTask, eq, makeTask, MAX_TASK, MYTHS, parseAnswer, TASK_TYPES } from '../src/simulations/mathematik/optische-taeuschungen/tasks';
 import { PRESETS } from '../src/simulations/mathematik/optische-taeuschungen/presets';
 import { gaps, lineResult } from '../src/simulations/mathematik/optische-taeuschungen/scene-linien';
 import { lengthMessage, lengthResult } from '../src/simulations/mathematik/optische-taeuschungen/scene-laengen';
@@ -275,5 +275,14 @@ describe('Beispiele und Abspielen', () => {
     }
     expect(moving({ mode: 'ueben' })).toBeNull();
     expect(moving({ mode: 'linien', li: 'poggendorff', hl: true })).toBeNull();
+  });
+});
+
+describe('Gleichheitszeichen in Lösungswegen', () => {
+  it('schreibt „=“ nur bei genauen Werten, sonst „≈“', () => {
+    expect(eq(0.625, 3)).toBe('=');
+    expect(eq(1 / 3, 3)).toBe('≈');
+    expect(eq(59.4, 1)).toBe('=');
+    expect(eq(89.25, 1)).toBe('≈');
   });
 });

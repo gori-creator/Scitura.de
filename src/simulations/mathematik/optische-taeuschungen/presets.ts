@@ -9,7 +9,7 @@ export const PRESETS = [
   preset('nachgemessen', 'Müller-Lyer: nachgemessen', 'Müller-Lyer: measured', { mode: 'laengen', lf: 'mueller', set: 100, rv: true }),
   preset('ponzo', 'Ponzo auf Schienen', 'Ponzo on rails', { mode: 'laengen', lf: 'ponzo', set: 100, rv: false }),
   preset('senkrecht', 'Senkrecht wirkt länger', 'Vertical looks longer', { mode: 'laengen', lf: 'senkrecht', set: 100, rv: true }),
-  preset('ebbinghaus', 'Ebbinghaus mit Deckungsprobe', 'Ebbinghaus with overlay test', { mode: 'groessen', gf: 'ebbinghaus', gs: 100, sch: 0.6, rv: true }),
+  preset('ebbinghaus', 'Ebbinghaus mit Deckungsprobe', 'Ebbinghaus with overlay test', { mode: 'groessen', gf: 'ebbinghaus', gs: 100, sch: 1, rv: true }),
   preset('jastrow', 'Jastrow: Stücke übereinander', 'Jastrow: pieces overlaid', { mode: 'groessen', gf: 'jastrow', sch: 1, rv: true }),
   preset('tische', 'Tischplatten gedreht', 'Turned table tops', { mode: 'groessen', gf: 'tische', sch: 0, rv: false }),
   preset('zoellner', 'Zöllner: Abstand messen', 'Zöllner: measure the gap', { mode: 'linien', li: 'zoellner', st: true, hl: true, mx: 30 }),

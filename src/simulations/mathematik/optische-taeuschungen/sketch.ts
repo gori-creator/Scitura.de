@@ -55,17 +55,21 @@ function lines(v: View, r: Rect, s: Extract<Sketch, { kind: 'lines' }>): void {
   const big = Math.max(s.left, s.right);
   const scale = Math.min((r.h - 50) / big, 5);
   if (scale <= 0) return;
-  const x0 = r.x + 60;
-  const x1 = r.x + r.w - 60;
+  const x0 = r.x + 80;
+  const x1 = r.x + r.w - 80;
   const y = r.y + r.h / 2 - (big * scale) / 2;
   const yl: [number, number] = [y + ((big - s.left) * scale) / 2, y + (big * scale) - ((big - s.left) * scale) / 2];
   const yr: [number, number] = [y + ((big - s.right) * scale) / 2, y + (big * scale) - ((big - s.right) * scale) / 2];
-  line(v, [x0, yl[0]], [x1, yr[0]], th.text, 3);
-  line(v, [x0, yl[1]], [x1, yr[1]], th.text, 3);
+  // Die Geraden laufen über die Messstellen hinaus
+  const over = 26;
+  for (const i of [0, 1] as const) {
+    const m = (yr[i] - yl[i]) / (x1 - x0);
+    line(v, [x0 - over, yl[i] - m * over], [x1 + over, yr[i] + m * over], th.text, 3);
+  }
   line(v, [x0, yl[0]], [x0, yl[1]], th.series[2]!, 2.5);
   line(v, [x1, yr[0]], [x1, yr[1]], th.series[2]!, 2.5);
-  text(v, s.labelLeft, x0 - 8, (yl[0] + yl[1]) / 2 + 5, { size: 13.5, weight: 700, align: 'right', color: th.series[2]! });
-  text(v, s.labelRight, x1 + 8, (yr[0] + yr[1]) / 2 + 5, { size: 13.5, weight: 700, color: th.series[2]! });
+  text(v, s.labelLeft, x0 - 32, (yl[0] + yl[1]) / 2 + 5, { size: 13.5, weight: 700, align: 'right', color: th.series[2]! });
+  text(v, s.labelRight, x1 + 32, (yr[0] + yr[1]) / 2 + 5, { size: 13.5, weight: 700, color: th.series[2]! });
 }
 
 function square(v: View, r: Rect, s: Extract<Sketch, { kind: 'square' }>): void {

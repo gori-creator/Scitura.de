@@ -32,7 +32,7 @@ Set the Müller-Lyer figure so that both look equal. By what percentage are you 
 <details>
 <summary>Show solution</summary>
 
-It depends on you. Only at 100 % are both 80 mm (drawing millimetres). At 108 %, B is 86.4 mm, which is 8 % too long. [Show in the simulation](?mode=laengen&lf=mueller&set=108&rv=1)
+It depends on you. Only at 100 % are both 80 mm (drawing millimetres). At 92 %, B is 73.6 mm, which is 8 % too short. [Show in the simulation](?mode=laengen&lf=mueller&set=92&rv=1)
 
 </details>
 

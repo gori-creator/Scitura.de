@@ -1,6 +1,6 @@
 /** Ansicht „Längen vergleichen“: Müller-Lyer, Ponzo, senkrecht und waagerecht. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, chip, footer, line, panel, text, titleRow, veilCard, L, type Base, type Message, type View } from './common';
+import { areas, chip, footer, line, panel, paragraph, text, titleRow, veilCard, L, type Base, type Message, type View } from './common';
 import { BASE_MM, measureSet, type LengthFig, type Pt } from './model';
 import { drawTiles, type ImageKey } from './tiles';
 
@@ -90,7 +90,9 @@ function figure(v: View, r: Rect, s: LengthState): void {
     }
     const bar = (len: number, y: number, col: string, name: string) => {
       seg(P(100 - len / 2, y), P(100 + len / 2, y), col, lw * 3);
-      label(name, 100 - len / 2 - 10, y, col);
+      // Beschriftung links außerhalb von Balken und linker Schiene
+      const rail = 34 + (54 * (128 - y)) / 124;
+      label(name, Math.min(100 - len / 2, rail) - 9, y, col);
     };
     bar(BASE_MM, 102, reveal ? th.series[0]! : th.series[3]!, 'A');
     bar(set, 34, reveal ? th.series[1]! : th.series[3]!, 'B');
@@ -108,7 +110,7 @@ function ruler(v: View, r: Rect, s: LengthState): void {
   const th = v.th;
   panel(v, r, 0.035);
   if (!s.reveal) {
-    text(v, v.say('Zum Nachmessen den Schalter „Nachmessen“ einschalten.', 'Switch on “Measure” to check with the ruler.'), r.x + r.w / 2, r.y + r.h / 2 + 4, { size: 12.5, color: th.muted, align: 'center' });
+    paragraph(v, v.say('Zum Nachmessen den Schalter „Nachmessen“ einschalten.', 'Switch on “Measure” to check with the ruler.'), r.x + 8, r.y + 3, r.w - 16, { size: 12.5, color: th.muted, align: 'center' });
     return;
   }
   const m = measureSet(s.percent);
@@ -141,7 +143,7 @@ export function drawLengths(v: View, r: Rect, s: LengthState): void {
   const a = areas(v, r, bottom);
   drawTiles(v, a.tiles, TILES[s.fig]);
   const m = a.main;
-  const rh = s.reveal && !v.veiled ? Math.min(128, m.h * 0.36) : v.veiled ? Math.min(100, m.h * 0.3) : 34;
+  const rh = s.reveal && !v.veiled ? Math.min(128, m.h * 0.36) : v.veiled ? Math.min(100, m.h * 0.3) : v.compact ? 42 : 30;
   figure(v, { x: m.x, y: m.y, w: m.w, h: m.h - rh - 8 }, s);
   ruler(v, { x: m.x, y: m.y + m.h - rh, w: m.w, h: rh }, s);
 }

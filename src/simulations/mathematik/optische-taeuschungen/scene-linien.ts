@@ -1,6 +1,6 @@
 /** Ansicht „Parallel oder schief“: Zöllner, Hering, Wundt, Kaffeehauswand, Poggendorff. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, chip, dot, footer, line, panel, polygon, text, titleRow, veilCard, L, type Base, type Message, type View } from './common';
+import { areas, dot, footer, line, panel, paragraph, polygon, text, titleRow, veilCard, L, type Base, type Message, type View } from './common';
 import { gapAt, hatches, mainLines, onSegment, PG, pgY, type LineFig, type Pt, type Segment } from './model';
 import { drawPicture, drawTiles, type ImageKey } from './tiles';
 
@@ -131,9 +131,7 @@ function ruler(v: View, s: LineState, P: (p: Pt) => Pt, first: Segment, second: 
   line(v, P(p), P(q), col, 3);
   dot(v, P(p)[0], P(p)[1], 4.5, col, true);
   dot(v, P(q)[0], P(q)[1], 4.5, col, true);
-  const mid: Pt = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  const m = P([mid[0] + (s.fig === 'zoellner' ? 10 : 0), mid[1]]);
-  chip(v, `${v.fmt.fixed(gapAt(first, second, t), 1)} mm`, m[0] + (s.fig === 'zoellner' ? 14 : s.at > 70 ? -34 : 34), m[1], { size: 13, weight: 700, color: col });
+  // Der Wert steht nur in der Tabelle: In den Mustern läge eine Beschriftung auf Linien
 }
 
 function poggendorff(v: View, s: LineState, P: (p: Pt) => Pt, k: number): void {
@@ -182,7 +180,7 @@ function gapTable(v: View, r: Rect, s: LineState): void {
   panel(v, r, 0.035);
   if (!s.help) {
     drawPicture(v, { x: r.x + 6, y: r.y + 6, w: r.h - 12, h: r.h - 12 }, 'geodreieck');
-    text(v, v.say('Abstand erst messen: „Hilfslinie“ einschalten.', 'Measure the gap: switch on “Guide line”.'), r.x + r.h + 4, r.y + r.h / 2 + 4, { size: 12.5, color: v.th.muted });
+    paragraph(v, v.say('Abstand erst messen: „Hilfslinie“ einschalten.', 'Measure the gap: switch on “Guide line”.'), r.x + r.h + 4, r.y + r.h / 2 - 18, r.w - r.h - 12, { size: 12.5, color: v.th.muted });
     return;
   }
   const g = gaps(s.fig);

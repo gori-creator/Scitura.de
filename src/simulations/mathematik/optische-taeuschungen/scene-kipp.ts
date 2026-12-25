@@ -143,9 +143,9 @@ function vase(v: View, r: Rect, s: KippState): void {
 function staircase(): { front: Pt[]; shift: Pt } {
   return {
     front: [
-      [0, 0], [0, -20], [20, -20], [20, -40], [40, -40], [40, -60], [60, -60], [60, -80],
+      [0, 0], [0, -18], [-24, -18], [-24, -36], [-48, -36], [-48, -54], [-72, -54], [-72, -72],
     ],
-    shift: [36, -24],
+    shift: [40, -26],
   };
 }
 
@@ -155,13 +155,13 @@ function stairs(v: View, r: Rect, s: KippState): void {
   const back = front.map(([x, y]) => [x + shift[0], y + shift[1]] as Pt);
   const cx = (front[0]![0] + back[back.length - 1]![0]) / 2;
   const cy = (front[0]![1] + back[back.length - 1]![1]) / 2;
-  const k = Math.min(r.w, r.h) / 150;
+  const k = Math.min(r.w, r.h) / 160;
   const P = (p: Pt): [number, number] => {
     const q = rotate([p[0] - cx, p[1] - cy], s.angle);
     return [r.x + r.w / 2 + q[0] * k, r.y + r.h / 2 + q[1] * k];
   };
   // Wände an beiden Enden
-  const wallA: Pt[] = [front[0]!, ...front.slice(1), [front[front.length - 1]![0] + 0, 0]];
+  const wallA: Pt[] = [...front, [front[front.length - 1]![0], 0]];
   const wallB: Pt[] = [back[0]!, [back[0]![0], back[back.length - 1]![1]], ...back.slice().reverse()];
   polygon(v, wallB.map(P), { fill: withAlpha(th.series[1]!, 0.18), stroke: th.text, width: 1.6 });
   for (let i = 0; i < front.length - 1; i++) {

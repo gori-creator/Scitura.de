@@ -1,6 +1,6 @@
 /** Ansicht „Legespiele“: Tangram und das verschwundene Quadrat. */
 import { withAlpha, type Rect } from '../../../sim-core';
-import { areas, chip, footer, formula, frac, frame, line, panel, polygon, text, titleRow, veilCard, type Base, type M, type Message, type View } from './common';
+import { areas, chip, footer, formula, frac, frame, line, panel, paragraph, polygon, text, titleRow, veilCard, type Base, type M, type Message, type View } from './common';
 import { centroid, moved, parts, polygonArea, puzzle, rigidMotion, sliver, tangram, type Pt, type Puzzle, type TangramFig } from './model';
 import { drawTiles } from './tiles';
 
@@ -75,7 +75,6 @@ function tangramScene(v: View, r: Rect, s: LayState): void {
     const xs = pts.map((q) => P(q)[0]);
     const ys = pts.map((q) => P(q)[1]);
     v.hit(`tn:${i + 1}`, { x: c[0] - Math.min(24, (Math.max(...xs) - Math.min(...xs)) / 4), y: c[1] - Math.min(24, (Math.max(...ys) - Math.min(...ys)) / 4), w: Math.min(48, (Math.max(...xs) - Math.min(...xs)) / 2), h: Math.min(48, (Math.max(...ys) - Math.min(...ys)) / 2) }, v.say(p.de, p.en));
-    if (chosen && !v.veiled) chip(v, `1/${p.part}`, c[0], c[1], { size: 13.5, weight: 700 });
   });
 }
 
@@ -93,7 +92,7 @@ function fractions(v: View, r: Rect): void {
   const cols = colors(v);
   const two = r.w > 420;
   const perCol = two ? 3 : rows.length;
-  const rh = Math.min(30, (r.h - 8) / perCol);
+  const rh = Math.min(36, (r.h - 8) / perCol);
   const cw = two ? r.w / 2 : r.w;
   rows.forEach((row, k) => {
     const x = r.x + 8 + Math.floor(k / perCol) * cw;
@@ -176,7 +175,7 @@ export function drawLaying(v: View, r: Rect, s: LayState): void {
   drawTiles(v, a.tiles, s.game === 'tangram' ? ['tangram', 'schere'] : ['karopapier', 'schere']);
   const m = a.main;
   if (s.game === 'tangram') {
-    const th = v.veiled ? 90 : v.compact ? 140 : 100;
+    const th = v.veiled ? 90 : v.compact ? 196 : 112;
     tangramScene(v, { x: m.x, y: m.y, w: m.w, h: m.h - th - 8 }, s);
     const box: Rect = { x: m.x, y: m.y + m.h - th, w: m.w, h: th };
     if (v.veiled) veilCard(v, box);
@@ -191,7 +190,7 @@ export function drawLaying(v: View, r: Rect, s: LayState): void {
   if (v.veiled) return veilCard(v, { x: m.x, y, w: m.w, h: extra });
   if (!two) {
     frame(v, { x: m.x, y, w: m.w, h: extra }, v.th.series[0]!, {});
-    text(v, v.say('Zuerst den Regler „Umlegen“ ganz nach rechts.', 'First move the slider “Rearrange” fully to the right.'), m.x + m.w / 2, y + extra / 2 + 4, { size: 12.5, align: 'center' });
+    paragraph(v, v.say('Stelle den Regler „Umlegen“ ganz nach rechts, dann erscheint der Steigungsvergleich.', 'Move the slider “Rearrange” fully to the right to compare the slopes.'), m.x + 10, y + extra / 2 - 18, m.w - 20, { size: 12.5, align: 'center' });
     return;
   }
   const w = v.compact ? m.w : (m.w - 8) / 2;
@@ -201,6 +200,6 @@ export function drawLaying(v: View, r: Rect, s: LayState): void {
   if (s.zoom) magnifier(v, boxB, s);
   else {
     frame(v, boxB, v.th.series[1]!, {});
-    text(v, v.say('„Spalt vergrößern“ einschalten', 'Switch on “Magnify gap”'), boxB.x + boxB.w / 2, boxB.y + boxB.h / 2 + 4, { size: 12.5, align: 'center' });
+    paragraph(v, v.say('Zum Ansehen „Spalt vergrößern“ einschalten.', 'Switch on “Magnify the gap” to see it.'), boxB.x + 10, boxB.y + boxB.h / 2 - 18, boxB.w - 20, { size: 12.5, align: 'center' });
   }
 }

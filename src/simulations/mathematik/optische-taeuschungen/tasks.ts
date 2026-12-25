@@ -57,6 +57,8 @@ export const num = (x: number, d: number, lang: 'de' | 'en'): string => {
   return s.replace('-', '−');
 };
 const both = (x: number, d: number): [string, string] => [num(x, d, 'de'), num(x, d, 'en')];
+/** „=“ nur, wenn der gerundete Wert genau ist, sonst „≈“. */
+export const eq = (x: number, d: number): '=' | '≈' => (Math.abs(Math.round(x * 10 ** d) / 10 ** d - x) < 1e-9 ? '=' : '≈');
 
 type Rnd = () => number;
 const pick = <X>(r: Rnd, list: readonly X[]): X => list[Math.floor(r() * list.length)]!;
@@ -204,7 +206,7 @@ const slope: Builder = (r) => {
   return {
     question: T(`Eine schräge Seite steigt um ${h} Kästchen, während sie ${b} Kästchen nach rechts läuft. Wie groß ist die Steigung? Runde auf drei Nachkommastellen.`, `A slanted side rises by ${h} units while running ${b} units to the right. What is its slope? Round to three decimal places.`),
     ...numeric(m, 3, T('', '')),
-    solution: T(`Steigung = Höhe : Breite = ${h} : ${b} ≈ ${s}.`, `slope = rise : run = ${h} : ${b} ≈ ${se}.`),
+    solution: T(`Steigung = Höhe : Breite = ${h} : ${b} ${eq(m, 3)} ${s}.`, `slope = rise : run = ${h} : ${b} ${eq(m, 3)} ${se}.`),
     tiles: ['karopapier', 'bleistift'],
     sketch: { kind: 'slope', b, h, labelB: `${b}`, labelH: `${h}` },
   };
@@ -225,7 +227,7 @@ const compareSlopes: Builder = (r) => {
   return {
     question: T(`Zuerst steigt eine Linie ${h1} auf ${b1} Kästchen, danach ${h2} auf ${b2}. Liegen beide Stücke auf einer Geraden?`, `First a line rises ${h1} over ${b1} units, then ${h2} over ${b2}. Do both pieces lie on one straight line?`),
     ...choice(r, texts[idx]!, texts.filter((_, i) => i !== idx)),
-    solution: T(`${h1} : ${b1} ≈ ${a}, ${h2} : ${b2} ≈ ${c}. ${texts[idx]!.de}.`, `${h1} : ${b1} ≈ ${ae}, ${h2} : ${b2} ≈ ${ce}. ${texts[idx]!.en}.`),
+    solution: T(`${h1} : ${b1} ${eq(m1, 3)} ${a}, ${h2} : ${b2} ${eq(m2, 3)} ${c}. ${texts[idx]!.de}.`, `${h1} : ${b1} ${eq(m1, 3)} ${ae}, ${h2} : ${b2} ${eq(m2, 3)} ${ce}. ${texts[idx]!.en}.`),
     tiles: ['lineal', 'karopapier'],
     sketch: { kind: 'slope', b: b1, h: h1, labelB: `${b1}`, labelH: `${h1}` },
   };
@@ -241,7 +243,7 @@ const perceived: Builder = (r) => {
   return {
     question: T(`Eine Strecke ist wirklich ${a} mm lang. Jemand schätzt sie um ${p} % ${longer ? 'zu lang' : 'zu kurz'}. Welche Länge hat er angegeben? Runde auf eine Nachkommastelle.`, `A segment is really ${a} mm long. Someone estimates it ${p} % too ${longer ? 'long' : 'short'}. What length did they give? Round to one decimal place.`),
     ...numeric(x, 1, MM),
-    solution: T(`${p} % von ${a} mm sind ${num((a * p) / 100, 2, 'de')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'de')} mm ≈ ${s} mm.`, `${p} % of ${a} mm is ${num((a * p) / 100, 2, 'en')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'en')} mm ≈ ${se} mm.`),
+    solution: T(`${p} % von ${a} mm sind ${num((a * p) / 100, 2, 'de')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'de')} mm ${eq(x, 1)} ${s} mm.`, `${p} % of ${a} mm is ${num((a * p) / 100, 2, 'en')} mm; ${a} mm ${longer ? '+' : '−'} ${num((a * p) / 100, 2, 'en')} mm ${eq(x, 1)} ${se} mm.`),
     tiles: ['lineal', 'bleistift'],
     sketch: { kind: 'bars', a, b: a, labelA: `${a} mm`, labelB: '?' },
   };
@@ -249,15 +251,15 @@ const perceived: Builder = (r) => {
 
 /** 11: Abstand im Raum beim Würfelkörper. */
 const spaceGap: Builder = (r) => {
-  const n = int(r, 3, 12);
+  const n = int(r, 3, 9);
   const x = n * Math.sqrt(3);
   const [s, se] = both(x, 2);
   return {
     question: T(`Beim Würfelkörper liegen die Mitten der beiden Endwürfel in der Ecke (0|0|0) und bei (${n}|${n}|${n}). Wie weit sind sie im Raum voneinander entfernt (in Kantenlängen)? Runde auf zwei Nachkommastellen.`, `In the body of cubes the centres of the two end cubes are at (0|0|0) and (${n}|${n}|${n}). How far apart are they in space (in edge lengths)? Round to two decimal places.`),
     ...numeric(x, 2, T('', '')),
-    solution: T(`Pythagoras zweimal: √(${n}² + ${n}² + ${n}²) = ${n} · √3 ≈ ${s}. Im Bild aus der Sonderrichtung ist der Abstand 0.`, `Pythagoras twice: √(${n}² + ${n}² + ${n}²) = ${n} · √3 ≈ ${se}. In the picture from the special direction it is 0.`),
+    solution: T(`Pythagoras zweimal: d² = ${n}² + ${n}² + ${n}² = 3 · ${n}², also d = ${n} · √3 ≈ ${s}. Im Bild aus der Sonderrichtung ist der Abstand 0.`, `Pythagoras twice: d² = ${n}² + ${n}² + ${n}² = 3 · ${n}², so d = ${n} · √3 ≈ ${se}. In the picture from the special direction it is 0.`),
     tiles: ['holz', 'wuerfel'],
-    sketch: { kind: 'cubes', steps: Math.min(n, 6) },
+    sketch: { kind: 'cubes', steps: n },
   };
 };
 

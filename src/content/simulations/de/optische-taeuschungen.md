@@ -56,7 +56,7 @@ Stelle bei der Müller-Lyer-Figur ein, was für dich gleich aussieht. Wie groß 
 <details>
 <summary>Lösung anzeigen</summary>
 
-Die Abweichung hängt von dir ab. Richtig ist: Erst bei 100 % sind beide Strecken 80 mm lang (Zeichnungs-Millimeter). Stellst du zum Beispiel 108 % ein, ist B $80\cdot 1{,}08 = 86{,}4$ mm lang, also 6,4 mm zu lang. Das sind $8\,\%$ von 80 mm. [In der Simulation zeigen](?mode=laengen&lf=mueller&set=108&rv=1)
+Die Abweichung hängt von dir ab. Richtig ist: Erst bei 100 % sind beide Strecken 80 mm lang (Zeichnungs-Millimeter). Stellst du zum Beispiel 92 % ein, ist B $80\cdot 0{,}92 = 73{,}6$ mm lang, also 6,4 mm zu kurz. Das sind $8\,\%$ von 80 mm. [In der Simulation zeigen](?mode=laengen&lf=mueller&set=92&rv=1)
 
 </details>
 

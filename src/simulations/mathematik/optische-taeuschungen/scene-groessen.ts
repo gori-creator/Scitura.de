@@ -155,13 +155,13 @@ function tables(v: View, r: Rect, s: SizeState): void {
   });
   const left: Pt = [-72, -10];
   const right: Pt = [48, -10];
-  const legs = (pts: [number, number][], col: string) => {
-    for (const p of pts) line(v, p, [p[0], p[1] + 34 * k], withAlpha(col, 0.85), Math.max(3, 5 * k));
+  const legs = (pts: [number, number][], count: number, col: string) => {
+    for (const p of [...pts].sort((x, y) => y[1] - x[1]).slice(0, count)) line(v, p, [p[0], p[1] + 34 * k], withAlpha(col, 0.85), Math.max(3, 5 * k));
   };
   const a = at(left, 0);
   const b = at(right, 90);
-  legs(a, th.series[3]!);
-  legs(b, th.series[3]!);
+  legs(a, 2, th.series[3]!);
+  legs(b, 4, th.series[3]!);
   polygon(v, a, { fill: withAlpha(th.series[3]!, 0.7), stroke: th.text, width: 2 });
   polygon(v, b, { fill: withAlpha(th.series[3]!, 0.7), stroke: th.text, width: 2 });
   if (s.slide > 0) {
