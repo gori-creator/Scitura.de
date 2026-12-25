@@ -362,6 +362,22 @@ export const mathematik: Subject = {
             ),
           },
           {
+            id: 'lineare-optimierung',
+            status: 'ready',
+            slug: L('lineare-optimierung', 'linear-programming'),
+            title: L('Lineare Optimierung', 'Linear programming'),
+            summary: L(
+              'Wie viele Tische und Stühle bringen den größten Gewinn? Aus Texten werden Ungleichungen, daraus ein Planungsvieleck und eine Zielgerade. Mit ganzen Zahlen, Sonderfällen und Übungsaufgaben.',
+              'How many tables and chairs bring the biggest profit? Texts become inequalities, then a feasible polygon and an objective line. With whole numbers, special cases and practice tasks.',
+            ),
+            grades: [8, 10],
+            kmk: ['M-L4', 'M-K3', 'M-K2', 'M-K4'],
+            keywords: L(
+              ['lineare Optimierung', 'Planungsvieleck', 'Planungsbereich', 'Ungleichungssystem', 'Halbebene', 'Zielfunktion', 'Zielgerade', 'Maximum', 'Minimum', 'Gewinn', 'Kosten', 'Nebenbedingungen', 'ganzzahlig'],
+              ['linear programming', 'feasible region', 'feasible polygon', 'system of inequalities', 'half-plane', 'objective function', 'objective line', 'maximum', 'minimum', 'profit', 'cost', 'constraints', 'integer'],
+            ),
+          },
+          {
             id: 'gleichungen-grafisch',
             status: 'ready',
             slug: L('gleichungen-grafisch-loesen', 'solving-equations-graphically'),

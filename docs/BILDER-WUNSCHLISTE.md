@@ -1,5 +1,55 @@
 # Bilder-Wunschliste
 
+## Runde 164 · Mathematik: Bilder für `lineare-optimierung` · offen (24.12.2026)
+
+**Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r164-<lauf>`.
+
+Geraden, Vielecke, Punkte, Zahlen und Tabellen zeichnet die Simulation selbst; die Fotos zeigen die Gegenstände der Geschichten. 9 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/lineare-optimierung.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `tisch.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 2 | `stuhl.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 3 | `bretterstapel.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 4 | `hobelbank.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 5 | `broetchenkorb.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 6 | `backofen.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 7 | `muffinblech.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 8 | `limonadenkrug.webp` | 512 × 384 | transparent | lineare-optimierung | hoch | offen |
+| 9 | `futtersack.webp` | 512 × 384 | transparent | lineare-optimierung | mittel | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Werkstatt: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung, Sonderfälle und Üben | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Tisch mit vier Beinen |
+| 2 | Werkstatt: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung, Sonderfälle und Üben | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Stuhl |
+| 3 | Werkstatt: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung und Sonderfälle | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Stapel aus vier Brettern |
+| 4 | Werkstatt: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Werkbank mit Schraubstock |
+| 5 | Bäckerei: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Korb mit runden Brötchen |
+| 6 | Bäckerei: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Ofen mit Tür und Brot |
+| 7 | Klassenfest: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung und Üben | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Blech mit Muffins |
+| 8 | Klassenfest: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung und Üben | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Krug mit Zitronenscheiben |
+| 9 | Futtermischung: Ansichten Text, Halbebenen, Vieleck, Zielgerade, Ecken, Ganze Zahlen, Mischung und Üben | ca. 150 × 130 / ca. 110 × 90 | gezeichnet: Sack mit Ähre |
+
+### Prompts
+
+1. > A plain solid wooden kitchen table with four legs, seen from the front at a slight angle from above
+2. > A plain solid wooden chair with a simple backrest, seen from the side at a slight angle
+3. > A small neat stack of light softwood boards of equal length, seen from the front end at a slight angle
+4. > A wooden workbench with a vice and a hand plane lying on it, seen from the front, nothing else on it
+5. > A wicker basket filled with fresh round bread rolls, seen from the front at a slight angle from above
+6. > A generic stainless steel oven with a closed glass door through which a warm glow and a loaf are visible, no labels, no numbers
+7. > A metal muffin tray with six golden muffins, seen from above at an angle
+8. > A clear glass jug of lemonade with lemon slices and ice cubes, side view
+9. > An open plain burlap sack filled with mixed feed pellets and grain, no printing, front view
+
+### Titelbild
+
+Regeln wie Runde 22 (1280 × 720, deckend, Ablage `incoming/vorschau/lineare-optimierung.webp`, Stil nach `docs/VORSCHAUBILDER.md`). Bis zur Lieferung bleibt `thumb.svg`. Motiv: > A shaded five-cornered region in a coordinate system with a dashed straight line touching one corner, next to it a small wooden table and a wooden chair
+
 ## Runde 165 · Mathematik: Bilder für `funktionen-zwei-variablen` · offen (24.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r165-<lauf>`.

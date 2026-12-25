@@ -7701,6 +7701,30 @@ Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulatione
 | `granit` | `src/assets/sims/tunneleffekt/granitstein.webp` | 512 × 384 | Alphazerfall | Gestein; Prompt Runde 158 Nr. 11 |
 | `tokamak` | `src/assets/sims/tunneleffekt/tokamak.webp` | 512 × 384 | Sonne und Fusion | Ringkammer; Prompt Runde 158 Nr. 12 |
 
+## Lineare Optimierung (`lineare-optimierung`)
+
+Steckbrief: `docs/steckbriefe/lineare-optimierung.md`. 9 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 9 neue stehen als Runde 164 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 164 Nr. 10, bis dahin `thumb.svg`. Diagramme, Geraden, Vielecke, Punkte und Tabellen sind immer gezeichnet; abstrakte Fälle und Aufgaben ohne Gegenstand haben keine Fotos.
+
+| Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| `mehl` | `src/assets/sims/lineare-optimierung/weizenaehren.webp` (aus `boden/weizenaehren.webp`) | 256 × 512 | Bäckerei, Futtermischung | gezeichnet: Ähren; Prompt wie dort |
+| `kuchen` | `src/assets/sims/lineare-optimierung/blechkuchen.webp` (aus `bruchteile/blechkuchen.webp`) | 1400 × 1000 | Klassenfest, Üben | gezeichnet: Blech mit Kuchen; Prompt wie dort |
+| `brot` | `src/assets/sims/lineare-optimierung/brot.webp` (aus `carbonsaeuren/brot.webp`) | 384 × 384 | Bäckerei, Üben | gezeichnet: Brotscheibe; Prompt wie dort |
+| `muenzen` | `src/assets/sims/lineare-optimierung/muenzen.webp` (aus `dijkstra/muenzen.webp`) | 384 × 384 | Klassenfest, Üben | gezeichnet: Münzstapel; Prompt wie dort |
+| `sparschwein` | `src/assets/sims/lineare-optimierung/sparschwein.webp` (aus `binaer-rechnen/sparschwein.webp`) | 1326 × 979 | Üben (Gewinn) | gezeichnet: Sparschwein; Prompt wie dort |
+| `waage` | `src/assets/sims/lineare-optimierung/digitalwaage.webp` (aus `dichte-auftrieb/digitalwaage.webp`) | 512 × 256 | Futtermischung, Üben | gezeichnet: Waage; Prompt wie dort |
+| `haferflocken` | `src/assets/sims/lineare-optimierung/haferflocken.webp` (aus `naehrstoffe/haferflocken.webp`) | 384 × 384 | Futtermischung | gezeichnet: Schaufel mit Flocken; Prompt wie dort |
+| `eierkarton` | `src/assets/sims/lineare-optimierung/eierkarton.webp` (aus `laufzeit/eierkarton.webp`) | 512 × 384 | Üben (ganze Zahlen) | gezeichnet: Eierkarton; Prompt wie dort |
+| `kiste` | `src/assets/sims/lineare-optimierung/holzkiste.webp` (aus `klassifikation/holzkiste.webp`) | 512 × 512 | Üben | gezeichnet: Kiste; Prompt wie dort |
+| `tisch` | `src/assets/sims/lineare-optimierung/tisch.webp` | 512 × 384 | Werkstatt, Sonderfälle, Üben | gezeichnet: Tisch mit vier Beinen; Prompt Runde 164 Nr. 1 |
+| `stuhl` | `src/assets/sims/lineare-optimierung/stuhl.webp` | 512 × 384 | Werkstatt, Sonderfälle, Üben | gezeichnet: Stuhl; Prompt Runde 164 Nr. 2 |
+| `bretter` | `src/assets/sims/lineare-optimierung/bretterstapel.webp` | 512 × 384 | Werkstatt, Sonderfälle | gezeichnet: Stapel aus vier Brettern; Prompt Runde 164 Nr. 3 |
+| `hobelbank` | `src/assets/sims/lineare-optimierung/hobelbank.webp` | 512 × 384 | Werkstatt | gezeichnet: Werkbank mit Schraubstock; Prompt Runde 164 Nr. 4 |
+| `broetchen` | `src/assets/sims/lineare-optimierung/broetchenkorb.webp` | 512 × 384 | Bäckerei | gezeichnet: Korb mit runden Brötchen; Prompt Runde 164 Nr. 5 |
+| `ofen` | `src/assets/sims/lineare-optimierung/backofen.webp` | 512 × 384 | Bäckerei | gezeichnet: Ofen mit Tür und Brot; Prompt Runde 164 Nr. 6 |
+| `muffins` | `src/assets/sims/lineare-optimierung/muffinblech.webp` | 512 × 384 | Klassenfest, Üben | gezeichnet: Blech mit Muffins; Prompt Runde 164 Nr. 7 |
+| `limokrug` | `src/assets/sims/lineare-optimierung/limonadenkrug.webp` | 512 × 384 | Klassenfest, Üben | gezeichnet: Krug mit Zitronenscheiben; Prompt Runde 164 Nr. 8 |
+| `futtersack` | `src/assets/sims/lineare-optimierung/futtersack.webp` | 512 × 384 | Futtermischung, Üben | gezeichnet: Sack mit Ähre; Prompt Runde 164 Nr. 9 |
 ## Funktionen mit zwei Veränderlichen (`funktionen-zwei-variablen`)
 
 Steckbrief: `docs/steckbriefe/funktionen-zwei-variablen.md`. 8 Fotos sind aus anderen Simulationen übernommen (Prompts dort), 2 Motive sind für andere Simulationen schon bestellt, 9 neue stehen als Runde 165 in `docs/BILDER-WUNSCHLISTE.md` und sind noch nicht geliefert; Titelbild Runde 165 Nr. 10, bis dahin `thumb.svg`. Flächen, Höhenlinien, Karten und Schaubilder sind immer gerechnet und gezeichnet.

@@ -65,7 +65,7 @@ Stand: 23.12.2026 · 49 Aufgaben, 15 fertig
 | `dynamische-systeme` | Dynamische Systeme, Chaos, Fraktale | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/dynamische-systeme` |
 | `platonische-koerper` | Platonische Körper | Mathe | 7–10 | fertig (Informatik-Niveau) | `ausbau/platonische-koerper` |
 | `goldener-schnitt` | Der goldene Schnitt | Mathe | 9–10 | fertig (Informatik-Niveau) | `ausbau/goldener-schnitt` |
-| `lineare-optimierung` | Lineare Optimierung | Mathe | 8–10 | offen |  |
+| `lineare-optimierung` | Lineare Optimierung | Mathe | 8–10 | fertig (Informatik-Niveau) | `ausbau/lineare-optimierung` |
 | `aussagenlogik` | Aussagenlogik | Mathe | 7–10 | fertig (über Informatik `aussagenlogik`) | – |
 | `funktionen-zwei-variablen` | Funktionen mit zwei Veränderlichen | Mathe | 12–13 | fertig (Informatik-Niveau) | `ausbau/funktionen-zwei-variablen` |
 | `strategiespiele` | Strategiespiele (Nim) | Mathe | 5–7 | fertig (über Informatik `spielbaum`) | – |
