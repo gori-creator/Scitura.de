@@ -1,5 +1,60 @@
 # Bilder-Wunschliste
 
+## Runde 176 · Physik: Bilder für `ladungen-coulomb` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r176-<lauf>`.
+
+Ladungszeichen, Pfeile, Feldlinien und Diagramme zeichnet die Simulation selbst; die Fotos zeigen Gegenstände, Geräte und Alltagsbeispiele. Vorhandene Fotos sind wiederverwendet, das Titelbild gibt es schon. Steckbrief: `docs/steckbriefe/ladungen-coulomb.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden transparenten Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Beim deckenden Bild: „format 4 : 3, photorealistic, no text, no logos“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `kamm.webp` | 512 × 384 | transparent | ladungen-coulomb | hoch | offen |
+| 2 | `wollpullover.webp` | 512 × 384 | transparent | ladungen-coulomb | hoch | offen |
+| 3 | `tuerklinke.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 4 | `bandgenerator.webp` | 512 × 384 | transparent | ladungen-coulomb | hoch | offen |
+| 5 | `drehwaage.webp` | 512 × 384 | transparent | ladungen-coulomb | hoch | offen |
+| 6 | `wasserstrahl.webp` | 512 × 384 | transparent | ladungen-coulomb | hoch | offen |
+| 7 | `papierschnipsel.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 8 | `kopiertrommel.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 9 | `elektrofilter.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 10 | `lackierpistole.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 11 | `erdungsklemme.webp` | 512 × 384 | transparent | ladungen-coulomb | mittel | offen |
+| 12 | `blitzeinschlag.webp` | 512 × 384 | deckend | ladungen-coulomb | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Reibungselektrizität; Ballon; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichneter Kamm |
+| 2 | Reibungselektrizität; Ballon; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichneter Pullover |
+| 3 | Reibungselektrizität | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Klinke mit Funkenstrichen |
+| 4 | Elektroskop; Influenz; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichneter Generator mit Erdungskugel |
+| 5 | Coulomb; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Drehwaage |
+| 6 | Ballon und Schnipsel | ca. 180 × 120 / ca. 170 × 90 | gezeichneter Hahn mit gebogenem Strahl |
+| 7 | Ballon und Schnipsel; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Schnipsel |
+| 8 | Coulomb; Feldlinien | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Walze |
+| 9 | Feldlinien | ca. 180 × 120 / ca. 170 × 90 | gezeichneter Filterkasten mit Platten |
+| 10 | Coulomb; Feldlinien | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Pistole mit Tröpfchen |
+| 11 | Influenz; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Klemme mit Kabel |
+| 12 | Gewitter; Üben | ca. 180 × 120 / ca. 170 × 90 | gezeichnete Wolke mit Blitz |
+
+### Prompts
+
+1. > A simple black plastic hair comb with many fine teeth, lying slightly diagonally
+2. > A folded and slightly puffed thick knitted wool jumper in a plain warm colour, fine fibres standing up
+3. > A brushed metal door handle with its round rosette mounted on a short piece of a wooden door, seen at a slight angle
+4. > A school Van de Graaff generator with a large polished metal dome on a clear plastic column with a rubber belt inside, and a small grounded metal discharge sphere on a rod next to it
+5. > A historical Coulomb torsion balance: a glass cylinder with a thin vertical fibre holding a light horizontal rod with two small metal balls, one fixed ball on an insulating stem, on a wooden base
+6. > A thin stream of water running from a chrome tap and bending clearly sideways towards a charged plastic rod held by a small laboratory clamp beside it
+7. > A small loose pile of tiny torn white paper scraps, seen from slightly above
+8. > A photoconductor drum unit from a laser printer: a long green coated cylinder with black gear wheels at its ends
+9. > A cutaway model of an electrostatic precipitator: a metal duct with several parallel collecting plates and thin discharge wires between them, some grey dust on the plates
+10. > An electrostatic powder coating spray gun with a fine cloud of blue powder leaving the nozzle towards a small hanging metal part
+11. > A large metal earthing clamp with a green and yellow insulated cable, as used to earth a tank truck
+12. > A photorealistic landscape at dusk with a single bright lightning stroke from a dark storm cloud to a distant hill, no buildings, no people
+
 ## Runde 171 · Physik: Bilder für `teilchen-felder` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r171-<lauf>`.
