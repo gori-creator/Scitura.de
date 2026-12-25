@@ -8171,3 +8171,36 @@ Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Die früheren Fo
 | `heatsink` | `src/assets/sims/waermetransport/kuehlkoerper.webp` | 512 × 384, transparent | Strahlung; Üben | Runde 175: A black anodised aluminium heat sink with many parallel fins | gezeichnet: Kühlrippen |
 | `thermohouse` | `src/assets/sims/waermetransport/waermebild-haus.webp` | 512 × 384, deckend | Dämmung; Üben | Runde 175: An infrared thermal camera image of a single family house in winter seen from the street, false colours from dark blue to yellow and red at the windows, no people, no scale bar, no text | gezeichnet: Haus in Falschfarben |
 | `bottle` | `src/assets/sims/waermetransport/waermflasche.webp` | 512 × 384, transparent | Abkühlen; Eis im Wolltuch | Runde 175: A classic red rubber hot water bottle with a screw cap | gezeichnet: Wärmflasche |
+
+## Leistung: Ausbau (25.12.2026)
+
+Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (neu bestellt). Jede Stelle hat eine gezeichnete Ersatzgrafik.
+
+| Schlüssel | Datei | Größe | Verwendung | Herkunft oder Prompt | Ersatz ohne Bild |
+|---|---|---|---|---|---|
+| `washer` | `src/assets/sims/leistung/waschmaschine.webp` | wie Vorlage | Energie (Kachel), Gerätefoto Waschmaschine | `stromwirkungen/waschmaschine.webp` (Prompt dort) | gezeichnetes Motiv |
+| `ledlamp` | `src/assets/sims/leistung/led-lampe.webp` | wie Vorlage | Energie, Wirkungsgrad, Üben | `stromwirkungen/led-lampe.webp` (Prompt dort) | gezeichnetes Motiv |
+| `toaster` | `src/assets/sims/leistung/toaster.webp` | wie Vorlage | Üben: Leistung-Zeit-Diagramm | `stromwirkungen/toaster.webp` (Prompt dort) | gezeichnetes Motiv |
+| `windmill` | `src/assets/sims/leistung/windrad.webp` | wie Vorlage | Wasserkraft (Kachel) | `energieversorgung/windrad.webp` (Prompt dort) | gezeichnetes Motiv |
+| `coalplant` | `src/assets/sims/leistung/kohlekraftwerk.webp` | wie Vorlage | Wirkungsgrad: Kette, Üben | `energieversorgung/kohlekraftwerk.webp` (Prompt dort) | gezeichnetes Motiv |
+| `pylon` | `src/assets/sims/leistung/hochspannungsmast.webp` | wie Vorlage | Kette: Stromnetz, Üben | `energieversorgung/hochspannungsmast.webp` (Prompt dort) | gezeichnetes Motiv |
+| `solarpanel` | `src/assets/sims/leistung/solarpanel.webp` | wie Vorlage | Wirkungsgrad, Üben | `energieversorgung/solarpanel.webp` (Prompt dort) | gezeichnetes Motiv |
+| `phone` | `src/assets/sims/leistung/handy.webp` | wie Vorlage | Energie: Handy laden | `computer-aufbau/handy.webp` (Prompt dort) | gezeichnetes Motiv |
+| `charger` | `src/assets/sims/leistung/ladegeraet.webp` | wie Vorlage | Üben: Kette mit Ladegerät | `stromwirkungen/ladegeraet.webp` (Prompt dort) | gezeichnetes Motiv |
+| `ecar` | `src/assets/sims/leistung/e-auto.webp` | wie Vorlage | Üben: Kette mit E-Auto | `batterien-akkus/e-auto.webp` (Prompt dort) | gezeichnetes Motiv |
+| `car` | `src/assets/sims/leistung/auto.webp` | wie Vorlage | Wirkungsgrad: Benzinmotor, Üben (PS) | `druck/auto.webp` (Prompt dort) | gezeichnetes Motiv |
+| `fridge` | `src/assets/sims/leistung/kuehlschrank.webp` | wie Vorlage | Energie (Kachel) | `bauzeichnungen/kuehlschrank.webp` (Prompt dort) | gezeichnetes Motiv |
+| `motor` | `src/assets/sims/leistung/motor.webp` | wie Vorlage | Wirkungsgrad: Elektromotor, Üben | `einfacher-stromkreis/motor.webp` (Prompt dort) | gezeichnetes Motiv |
+| `stopwatch` | `src/assets/sims/leistung/stoppuhr.webp` | wie Vorlage | Treppe, Zwei Läufer, Üben | `faraday/stoppuhr.webp` (Prompt dort) | gezeichnetes Motiv |
+| `pump` | `src/assets/sims/leistung/pumpe.webp` | wie Vorlage | Üben: Kette mit Pumpe | `druck/pumpe.webp` (Prompt dort) | gezeichnetes Motiv |
+| `stairs` | `src/assets/sims/leistung/treppe.webp` | wie Vorlage | Zwei Läufer, Üben | `bauzeichnungen/treppe.webp` (Prompt dort) | gezeichnetes Motiv |
+| `socket` | `src/assets/sims/leistung/steckdosenleiste.webp` | wie Vorlage | Energie, Üben | `stromwirkungen/steckdosenleiste.webp` (Prompt dort) | gezeichnetes Motiv |
+| `lift` | `src/assets/sims/leistung/aufzug.webp` | 512 × 384, transparent | Heben (Kachel) | Runde 180: A passenger lift in a modern building with the sliding doors half open, empty cabin, seen from the front | gezeichnet: Aufzugtüren |
+| `horse` | `src/assets/sims/leistung/pferd.webp` | 512 × 384, transparent | Treppe (Kachel), Üben (PS) | Runde 180: A strong brown draft horse standing, side view, with a simple leather harness | gezeichnet: Pferdeumriss |
+| `ebike` | `src/assets/sims/leistung/ebike.webp` | 512 × 384, transparent | Fahrrad (Kachel), Üben | Runde 180: A modern electric city bicycle with battery on the down tube and mid motor, side view, no rider | gezeichnet: Rad mit Akku |
+| `cyclist` | `src/assets/sims/leistung/radfahrer.webp` | 512 × 384, transparent | Fahrrad: fährt am Hang (ersetzt das leere Rad), Üben | Runde 180: A teenage girl with a cycling helmet riding a city bicycle uphill, exact side view facing right, whole bicycle and person visible, lower edge of the tyres at the lower image edge | Foto leeres Rad, sonst gezeichnetes Rad |
+| `meter` | `src/assets/sims/leistung/stromzaehler.webp` | 512 × 384, transparent | Energie, Wirkungsgrad, Üben | Runde 180: A household electricity meter with a blank mechanical display, front view, generic design | gezeichnet: Zählerkasten |
+| `waterwheel` | `src/assets/sims/leistung/wasserrad.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A small wooden water wheel next to an old mill at a stream in summer | gezeichnet: Speichenrad im Wasser |
+| `dam` | `src/assets/sims/leistung/talsperre.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle | gezeichnet: Mauer mit Wasser |
+| `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
+| `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
