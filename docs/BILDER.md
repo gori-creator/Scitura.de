@@ -8015,6 +8015,33 @@ Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). `oszilloskop.web
 | `polarlicht` | `src/assets/sims/teilchen-felder/polarlicht.webp` | 512 × 384, deckend | Schraubenbahn und Polarlicht (deckend) | Runde 171: A photorealistic night sky with green and faint red aurora curtains above a dark snowy mountain silhouette, stars, no buildings, no people | gezeichnet: Vorhänge aus Linien über Bergen |
 | `ekg` | `src/assets/sims/teilchen-felder/ekg-monitor.webp` | 512 × 384, transparent | Oszilloskop | Runde 171: A generic bedside patient heart monitor on its own, dark screen showing one simple green heart signal line, no numbers, no text | gezeichnet: Monitor mit Kurve |
 
+## Physik: Elektrische Ladung und Coulomb’sches Gesetz (`ladungen-coulomb`, Ausbau, Runde 176)
+
+Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Die früher eingebauten Fotos stehen weiter oben; `tanne.webp`, `gewitter.webp` und `stativ.webp` dienen weiter als Bausteine der Zeichnungen.
+
+| Schlüssel | Datei | Größe | Ansicht | Herkunft / Prompt | Ersatz |
+|---|---|---|---|---|---|
+| `lineal` | `src/assets/sims/ladungen-coulomb/kunststofflineal.webp` | 1600 × 180 | Reibungselektrizität | Kopie aus `einfacher-stromkreis/kunststofflineal.webp` (Prompt dort) | gezeichnetes Motiv |
+| `alufolie` | `src/assets/sims/ladungen-coulomb/alufolie.webp` | 1600 × 228 | Elektroskop | Kopie aus `einfacher-stromkreis/alufolie.webp` (Prompt dort) | gezeichnetes Motiv |
+| `auto` | `src/assets/sims/ladungen-coulomb/auto.webp` | 1600 × 686 | Gewitter | Kopie aus `newtonsche-gesetze/auto.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kirchturm` | `src/assets/sims/ladungen-coulomb/kirchturm.webp` | 320 × 960 | Gewitter | Kopie aus `bauzeichnungen/kirchturm.webp` (Prompt dort) | gezeichnetes Motiv |
+| `flugzeug` | `src/assets/sims/ladungen-coulomb/flugzeug.webp` | 1600 × 442 | Gewitter | Kopie aus `strahlenschutz/flugzeug.webp` (Prompt dort) | gezeichnetes Motiv |
+| `goldfolie` | `src/assets/sims/ladungen-coulomb/goldfolie.webp` | 800 × 600 | Elektroskop; Üben | Kopie aus `atombau/goldfolie.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kupfer` | `src/assets/sims/ladungen-coulomb/kupferdraht.webp` | 800 × 600 | Elektroskop; Influenz | Kopie aus `atombau/kupferdraht.webp` (Prompt dort) | gezeichnetes Motiv |
+| `stadion` | `src/assets/sims/ladungen-coulomb/stadion.webp` | 1600 × 1000 | Atom (Größenvergleich) | Kopie aus `atombau/stadion.webp` (Prompt dort) | gezeichnetes Motiv |
+| `stecknadel` | `src/assets/sims/ladungen-coulomb/stecknadel.webp` | 400 × 400 | Atom (Größenvergleich) | Kopie aus `atombau/stecknadel.webp` (Prompt dort) | gezeichnetes Motiv |
+| `kamm` | `src/assets/sims/ladungen-coulomb/kamm.webp` | 512 × 384, transparent | Reibungselektrizität; Ballon; Üben | Runde 176: A simple black plastic hair comb with many fine teeth, lying slightly diagonally | gezeichneter Kamm |
+| `pullover` | `src/assets/sims/ladungen-coulomb/wollpullover.webp` | 512 × 384, transparent | Reibungselektrizität; Ballon; Üben | Runde 176: A folded and slightly puffed thick knitted wool jumper in a plain warm colour, fine fibres standing up | gezeichneter Pullover |
+| `klinke` | `src/assets/sims/ladungen-coulomb/tuerklinke.webp` | 512 × 384, transparent | Reibungselektrizität | Runde 176: A brushed metal door handle with its round rosette mounted on a short piece of a wooden door, seen at a slight angle | gezeichnete Klinke mit Funkenstrichen |
+| `bandgenerator` | `src/assets/sims/ladungen-coulomb/bandgenerator.webp` | 512 × 384, transparent | Elektroskop; Influenz; Üben | Runde 176: A school Van de Graaff generator with a large polished metal dome on a clear plastic column with a rubber belt inside, and a small grounded metal discharge sphere on a rod next to it | gezeichneter Generator mit Erdungskugel |
+| `drehwaage` | `src/assets/sims/ladungen-coulomb/drehwaage.webp` | 512 × 384, transparent | Coulomb; Üben | Runde 176: A historical Coulomb torsion balance: a glass cylinder with a thin vertical fibre holding a light horizontal rod with two small metal balls, one fixed ball on an insulating stem, on a wooden base | gezeichnete Drehwaage |
+| `wasserstrahl` | `src/assets/sims/ladungen-coulomb/wasserstrahl.webp` | 512 × 384, transparent | Ballon und Schnipsel | Runde 176: A thin stream of water running from a chrome tap and bending clearly sideways towards a charged plastic rod held by a small laboratory clamp beside it | gezeichneter Hahn mit gebogenem Strahl |
+| `schnipsel` | `src/assets/sims/ladungen-coulomb/papierschnipsel.webp` | 512 × 384, transparent | Ballon und Schnipsel; Üben | Runde 176: A small loose pile of tiny torn white paper scraps, seen from slightly above | gezeichnete Schnipsel |
+| `kopiertrommel` | `src/assets/sims/ladungen-coulomb/kopiertrommel.webp` | 512 × 384, transparent | Coulomb; Feldlinien | Runde 176: A photoconductor drum unit from a laser printer: a long green coated cylinder with black gear wheels at its ends | gezeichnete Walze |
+| `elektrofilter` | `src/assets/sims/ladungen-coulomb/elektrofilter.webp` | 512 × 384, transparent | Feldlinien | Runde 176: A cutaway model of an electrostatic precipitator: a metal duct with several parallel collecting plates and thin discharge wires between them, some grey dust on the plates | gezeichneter Filterkasten mit Platten |
+| `lackieren` | `src/assets/sims/ladungen-coulomb/lackierpistole.webp` | 512 × 384, transparent | Coulomb; Feldlinien | Runde 176: An electrostatic powder coating spray gun with a fine cloud of blue powder leaving the nozzle towards a small hanging metal part | gezeichnete Pistole mit Tröpfchen |
+| `erdung` | `src/assets/sims/ladungen-coulomb/erdungsklemme.webp` | 512 × 384, transparent | Influenz; Üben | Runde 176: A large metal earthing clamp with a green and yellow insulated cable, as used to earth a tank truck | gezeichnete Klemme mit Kabel |
+| `blitz` | `src/assets/sims/ladungen-coulomb/blitzeinschlag.webp` | 512 × 384, deckend | Gewitter; Üben | Runde 176: A photorealistic landscape at dusk with a single bright lightning stroke from a dark storm cloud to a distant hill, no buildings, no people | gezeichnete Wolke mit Blitz |
 ## Physik: Wärmetransport (`waermetransport`, Ausbau, Runde 175)
 
 Alle Fotos haben eine gezeichnete Ersatzgrafik (`drawings.ts`). Die früheren Fotos der Simulation stehen oben.
