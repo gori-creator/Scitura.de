@@ -4,7 +4,7 @@
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r170-<lauf>`.
 
-13 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/newtonsche-gesetze.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/newtonsche-gesetze.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384 (Titelbild 1280 × 720, deckend). Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt außer dem Titelbild anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine echten Marken, keine Menschen.
 
@@ -55,7 +55,7 @@
 
 **Auftrag:** wie Runden 22–37 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md` bzw. `docs/agenten/PROMPT-BILDER-INFORMATIK.md`), Zweig `bilder/r166-<lauf>`.
 
-Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen passende Gegenstände daneben. 13 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+Alle Figuren der Täuschungen zeichnet die Simulation selbst; die Fotos zeigen passende Gegenstände daneben. 12 weitere Fotos sind aus anderen Simulationen übernommen. Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
 
 **Regeln:** wie Runde 22. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/mathematik/<datei>`, Größe genau 512 × 384. Das Motiv muss noch bei 80 px Kantenlänge erkennbar sein. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no writing, no logos, no brand marks, no labels“. Keine Menschen, keine Hände, keine Figuren.
 

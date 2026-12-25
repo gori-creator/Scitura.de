@@ -42,6 +42,7 @@ function rows(v: View, p: Settings, s: Run): Row[] {
     const b = braking(p.am, p.av / 3.6, c.F);
     return [
       { label: v.tr('rMass'), value: `${v.fmt.num(p.am, 0)}\u00A0kg` },
+      { label: v.tr('rMuTyre'), value: v.fmt.num(TYRE_MU, 1) },
       { label: v.tr('rWanted'), value: `${v.fmt.num(p.af, 1)}\u00A0kN` },
       { label: v.tr('rActual'), value: q(v, c.F / 1000, 'kN'), color: th.series[1] },
       { label: v.tr(p.ak === 'brems' ? 'rDecel' : 'rA'), value: q(v, c.a, 'm/s²'), strong: true },
@@ -75,7 +76,7 @@ export function drawGrund(v: View, r: Rect, p: Settings, s: Run): Rect {
   else drawRocket(v, L.a, p, s);
   v.g.restore();
   values(v, L.t, rows(v, p, s));
-  const keys: ImageKey[] = p.gv === 'rolle' ? ['kraftmesser', 'piece', 'wagen', 'schubkarre'] : p.gv === 'auto' ? ['auto', 'gurt', 'fahrrad', 'zug'] : ['start', 'ballon', 'station', 'rakete'];
+  const keys: ImageKey[] = p.gv === 'rolle' ? ['kraftmesser', 'piece', 'wagen', 'schubkarre'] : p.gv === 'auto' ? ['auto', 'gurt', 'fahrrad', 'zug'] : ['start', 'rakete', 'station'];
   foot(v, L.foot, grundMessage(v, p, s), keys);
   return L.b;
 }
@@ -228,7 +229,6 @@ function drawCar(v: View, r: Rect, p: Settings, s: Run): void {
     arrow(v, mid - vl / 2, ay - 40, vl, 0, th.series[2]!);
     tag(v, r, `v = ${q(v, s.v * 3.6, 'km/h', 0)}`, mid, ay - 58, th.series[2]!);
   }
-  text(v, `${v.tr('rMu')}: ${v.fmt.num(TYRE_MU, 1)}`, r.x + r.w - 8, r.y + 18, { size: 12, color: th.muted, align: 'right' });
 }
 
 function drawRocket(v: View, r: Rect, p: Settings, s: Run): void {
@@ -286,7 +286,8 @@ function drawRocket(v: View, r: Rect, p: Settings, s: Run): void {
   const my = y + h * 0.55;
   arrow(v, lx, my, 0, -p.rs * k, th.series[2]!);
   tag(v, r, `F = ${v.fmt.num(p.rs, 1)}\u00A0N`, lx + 46, my - p.rs * k * 0.6, th.series[2]!);
-  arrow(v, lx - 8, my + 6, 0, rk.weight * k, th.series[1]!);
-  tag(v, r, `F_G = ${q(v, rk.weight, 'N')}`, lx + 54, my + 6 + rk.weight * k * 0.6, th.series[1]!);
+  const wy = y + h * 0.2;
+  arrow(v, lx - 10, wy, 0, rk.weight * k, th.series[1]!);
+  tag(v, r, `F_G = ${q(v, rk.weight, 'N')}`, lx + 54, wy + rk.weight * k * 0.7, th.series[1]!);
   text(v, `${v.fmt.num(p.rk, 0)}\u00A0g`, cx - w * 1.4 - 6, y + h * 0.5, { size: 13, weight: 700, align: 'right' });
 }

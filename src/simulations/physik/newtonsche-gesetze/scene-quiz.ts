@@ -23,12 +23,12 @@ export const QUIZ_PHOTOS: Record<TaskKind, ImageKey[]> = {
   F: ['auto', 'zug', 'schubkarre', 'fahrrad'],
   law: ['wagen', 'boot', 'station', 'gedeck'],
   m: ['wagen', 'kraftmesser', 'rollbrett', 'piece'],
-  lift: ['cabin', 'scales', 'station', 'ballon'],
+  lift: ['cabin', 'scales', 'station'],
   rope: ['cart', 'pulley', 'piece', 'gate'],
   brake: ['auto', 'gurt', 'zug', 'fahrrad'],
   push: ['rollbrett', 'boot', 'rollstuhl', 'fussball'],
   pair: ['rollbrett', 'station', 'boot', 'kraftmesser'],
-  rocket: ['rakete', 'start', 'ballon', 'station'],
+  rocket: ['rakete', 'start', 'station'],
   fric: ['crate', 'warehouse', 'schubkarre', 'eis'],
 };
 
@@ -42,7 +42,7 @@ const SUBJECTS: readonly (readonly [RegExp, readonly ImageKey[]])[] = [
   [/Einkaufswagen/, ['wagen', 'schubkarre']],
   [/gleiche Wagen/, ['cart', 'kraftmesser']],
   [/Rennwagen|100 km/, ['auto', 'countryside']],
-  [/Raumschiff|Raumsonde/, ['station', 'ballon']],
+  [/Raumschiff|Raumsonde/, ['station', 'start']],
   [/Rakete/, ['start', 'rakete']],
   [/Boot/, ['boot', 'fussball']],
   [/Beckenrand|Gewehr/, ['boot', 'rollbrett']],
@@ -55,7 +55,8 @@ const SUBJECTS: readonly (readonly [RegExp, readonly ImageKey[]])[] = [
 export function quizPhotos(task: NewtonTask): ImageKey[] {
   if (task.options) {
     const hit = SUBJECTS.find(([re]) => re.test(task.text.de));
-    if (hit) return [...hit[1]];
+    // mit Fotos zur Aufgabenart auffüllen, ohne Doppelte
+    if (hit) return [...new Set([...hit[1], ...QUIZ_PHOTOS[task.kind]])].slice(0, 4);
   }
   return QUIZ_PHOTOS[task.kind];
 }
@@ -113,7 +114,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     const side: Rect = { x: c.x + c.w - 12 - sideW, y: c.y + 38, w: sideW, h: sh };
     if (!sketch(v, side, task)) drawTile(v, side, keys[0]!, v.tr(`ph_${keys[0]}`));
     const top = Math.max(y + 8, side.y + side.h + 8);
-    gallery(v, { x, y: top, w: full, h: bottom - top }, keys.length > 2 ? list.slice(1) : list, 320);
+    gallery(v, { x, y: top, w: full, h: bottom - top }, list.slice(1), 320);
   } else if (bottom - y > 60) {
     const h = bottom - y - 4;
     const withSketch = h >= 250;
@@ -121,7 +122,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       const side: Rect = { x, y: y + 4, w: full, h: Math.min(170, h * 0.45) };
       if (!sketch(v, side, task)) drawTile(v, side, keys[0]!, v.tr(`ph_${keys[0]}`));
       const top = side.y + side.h + 8;
-      gallery(v, { x, y: top, w: full, h: bottom - top }, keys.length > 2 ? list.slice(1) : list, 260);
+      gallery(v, { x, y: top, w: full, h: bottom - top }, list.slice(1), 260);
     } else gallery(v, { x, y: y + 4, w: full, h }, list, 260);
   }
 }
@@ -182,8 +183,9 @@ function sketch(v: View, r: Rect, task: NewtonTask): boolean {
     arrow(v, cx - 98 * u, gy - 26 * u, 62 * u, 0, F);
     text(v, 'F', cx - 68 * u, gy - 36 * u, { size: 14, weight: 700, color: F, align: 'center' });
     if (k === 'fric') {
-      arrow(v, cx + 34 * u, gy - 8 * u, 52 * u, 0, th.muted);
-      text(v, 'F_R', cx + 68 * u, gy - 18 * u, { size: 14, weight: 700, color: th.muted, align: 'center' });
+      // Reibung am Boden, gegen die Bewegungsrichtung
+      arrow(v, cx + 16 * u, gy + 12 * u, -58 * u, 0, th.muted);
+      text(v, 'F_R', cx + 34 * u, gy + 17 * u, { size: 14, weight: 700, color: th.muted, align: 'center' });
     }
     text(v, 'a', cx + 6 * u, gy - 68 * u, { size: 14, weight: 700, color: th.series[2]!, align: 'center' });
     arrow(v, cx - 26 * u, gy - 60 * u, 52 * u, 0, th.series[2]!);

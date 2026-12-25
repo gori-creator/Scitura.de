@@ -26,7 +26,6 @@ export const IMAGES = {
   apfel: 'apfel.webp',
   lampe: 'lampe.webp',
   zug: 'zug.webp',
-  ballon: 'heissluftballon.webp',
   rollstuhl: 'rollstuhl.webp',
   station: 'raumstation.webp',
   // Runde 170 (neu bestellt)

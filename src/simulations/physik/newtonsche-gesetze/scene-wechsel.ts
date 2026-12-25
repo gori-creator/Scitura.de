@@ -178,7 +178,8 @@ function drawBoards(v: View, r: Rect, p: PairSettings, s: Run): void {
 
 interface Body {
   name: string;
-  key: ImageKey;
+  /** Foto (Apfel, Lampe) oder gezeichnetes Sinnbild. */
+  key: 'apfel' | 'lampe' | Icon;
   /** Kräfte auf diesen Körper: Richtung (+1 = nach oben bzw. vorwärts), Betrag, Ursache, Farbe. */
   forces: { dir: 1 | -1; value: number; from: string; color: string; faded: boolean }[];
 }
@@ -197,7 +198,7 @@ function bodiesFor(v: View, p: PairSettings): { bodies: Body[]; horizontal: bool
       bodies: [
         {
           name: v.tr('bTractor'),
-          key: 'gespann',
+          key: 'tractor',
           forces: [
             { dir: 1, value: Math.max(H, 0), from: v.tr('fGround'), color: a, faded: false },
             { dir: -1, value: t.S, from: v.tr('fTrailer'), color: b, faded: gg },
@@ -205,7 +206,7 @@ function bodiesFor(v: View, p: PairSettings): { bodies: Body[]; horizontal: bool
         },
         {
           name: v.tr('bTrailer'),
-          key: 'wagen',
+          key: 'trailer',
           forces: [
             { dir: 1, value: t.S, from: v.tr('fTractor'), color: b, faded: gg },
             { dir: -1, value: Math.min(R, H), from: v.tr('fRoll'), color: c, faded: false },
@@ -230,16 +231,68 @@ function bodiesFor(v: View, p: PairSettings): { bodies: Body[]; horizontal: bool
       },
       {
         name: v.tr(lamp ? 'bCord' : 'bTable'),
-        key: lamp ? 'haltegriff' : 'gedeck',
+        key: lamp ? 'ceiling' : 'table',
         forces: [{ dir: -1, value: f.onSupport, from: v.tr(lamp ? 'fByLamp' : 'fByApple'), color: hold, faded: gg }],
       },
       {
         name: v.tr('bEarth'),
-        key: 'station',
+        key: 'earth',
         forces: [{ dir: 1, value: f.onEarth, from: v.tr(lamp ? 'fByLamp' : 'fByApple'), color: earth, faded: gg }],
       },
     ],
   };
+}
+
+type Icon = 'table' | 'ceiling' | 'earth' | 'tractor' | 'trailer';
+
+/** Schlichtes Sinnbild eines Körpers (Tisch, Decke, Erde, Traktor, Anhänger). */
+function drawIcon(v: View, r: Rect, icon: Icon): void {
+  const g = v.g;
+  const th = v.th;
+  const u = r.w / 100;
+  const at = (x: number, y: number): [number, number] => [r.x + x * u, r.y + y * u];
+  const bar = (x: number, y: number, w: number, h: number, color: string) => {
+    g.fillStyle = color;
+    g.fillRect(...at(x, y), w * u, h * u);
+  };
+  const disc = (x: number, y: number, rad: number, color: string) => {
+    g.beginPath();
+    g.arc(...at(x, y), rad * u, 0, 2 * Math.PI);
+    g.fillStyle = color;
+    g.fill();
+  };
+  g.save();
+  const ink = withAlpha(th.text, 0.7);
+  if (icon === 'table') {
+    bar(6, 34, 88, 12, ink);
+    bar(16, 46, 8, 46, ink);
+    bar(76, 46, 8, 46, ink);
+  } else if (icon === 'ceiling') {
+    bar(6, 22, 88, 12, ink);
+    for (let x = 12; x < 90; x += 14) {
+      g.strokeStyle = ink;
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(...at(x, 22));
+      g.lineTo(...at(x + 10, 10));
+      g.stroke();
+    }
+    bar(48, 34, 4, 48, ink);
+  } else if (icon === 'earth') {
+    disc(50, 50, 44, withAlpha(th.series[0]!, 0.55));
+    disc(36, 36, 15, withAlpha(th.series[2]!, 0.75));
+    disc(62, 62, 19, withAlpha(th.series[2]!, 0.75));
+  } else if (icon === 'tractor') {
+    bar(20, 34, 34, 30, withAlpha(th.series[2]!, 0.8));
+    bar(52, 48, 38, 16, withAlpha(th.series[2]!, 0.8));
+    disc(32, 68, 22, ink);
+    disc(78, 74, 14, ink);
+  } else {
+    bar(10, 36, 72, 28, withAlpha(th.series[4]!, 0.8));
+    bar(82, 56, 16, 5, ink);
+    disc(46, 72, 15, ink);
+  }
+  g.restore();
 }
 
 /** Jeder Körper bekommt ein eigenes Feld („freigeschnitten“); Paare haben dieselbe Farbe. */
@@ -265,7 +318,9 @@ function drawPairs(v: View, r: Rect, p: PairSettings): void {
     const cx = panel.x + panel.w / 2;
     const cy = panel.y + panel.h * 0.52;
     const pic = Math.min(panel.w * (horizontal ? 0.4 : 0.66), panel.h * 0.24);
-    drawTile(v, { x: cx - pic / 2, y: cy - pic / 2, w: pic, h: pic }, b.key);
+    const tile = { x: cx - pic / 2, y: cy - pic / 2, w: pic, h: pic };
+    if (b.key === 'apfel' || b.key === 'lampe') drawTile(v, tile, b.key);
+    else drawIcon(v, tile, b.key);
     // Im Aufgabenmodus nur der erste Körper: die Gegenkräfte sind gefragt
     (v.veiled && i > 0 ? [] : b.forces).forEach((f) => {
       const color = f.faded ? withAlpha(th.muted, 0.45) : f.color;

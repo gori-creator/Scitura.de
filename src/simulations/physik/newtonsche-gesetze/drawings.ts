@@ -139,12 +139,6 @@ export const DRAWINGS: Record<ImageKey, (p: Pen) => void> = {
     wheel(p, 116, 86, 8);
     p.path([[6, 96], [154, 96]]);
   },
-  ballon: (p) => {
-    p.disc(80, 46, 36, p.fill(1, 0.45));
-    p.path([[60, 76], [70, 92]]);
-    p.path([[100, 76], [90, 92]]);
-    p.box(68, 92, 24, 18, 3, p.fill(3, 0.5));
-  },
   rollstuhl: (p) => {
     p.disc(70, 80, 30);
     spokes(p, 70, 80, 30, 6);

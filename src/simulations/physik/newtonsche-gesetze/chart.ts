@@ -97,7 +97,7 @@ export function drawChart(plot: Plot, rect: Rect, ctx: SimContext<unknown>, d: C
     line(2, th.series[2]!);
   } else if (m === 'kraft') {
     plot.vline(p.toff, { color: withAlpha(th.series[1]!, 0.7), dash: [6, 5], width: 1.5 });
-    plot.text(p.toff, 0, ctx.t('off'), { color: th.series[1]!, size: 12, align: 'left', offset: [4, -12] });
+    plot.text(p.toff, 0, ctx.t('off'), { color: th.series[1]!, size: 12, align: p.toff > KRAFT_T * 0.6 ? 'right' : 'left', offset: [p.toff > KRAFT_T * 0.6 ? -4 : 4, -12] });
     line(1, th.series[3]!);
   } else if (m === 'aufzug') {
     plot.segment([0, p.pm], [end, p.pm], { color: withAlpha(th.muted, 0.7), dash: [6, 5], width: 1.5 });

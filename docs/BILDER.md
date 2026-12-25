@@ -7809,7 +7809,6 @@ Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
 | `apfel` | `src/assets/sims/newtonsche-gesetze/apfel.webp` | wie Vorlage | Kräftepaare am Apfel | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/standardmodell/apfel.webp` (Prompt dort) |
 | `lampe` | `src/assets/sims/newtonsche-gesetze/lampe.webp` | wie Vorlage | Kräftepaare an der Lampe | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/kraefteaddition/lampe.webp` (Prompt dort) |
 | `zug` | `src/assets/sims/newtonsche-gesetze/zug.webp` | wie Vorlage | Alltag Anfahren/Bremsen | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/minkowski/zug.webp` (Prompt dort) |
-| `heissluftballon` | `src/assets/sims/newtonsche-gesetze/heissluftballon.webp` | wie Vorlage | Alltag, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/stroemung/heissluftballon.webp` (Prompt dort) |
 | `rollstuhl` | `src/assets/sims/newtonsche-gesetze/rollstuhl.webp` | wie Vorlage | Alltag, Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/sin-cos-tan-dreieck/rollstuhl.webp` (Prompt dort) |
 | `raumstation` | `src/assets/sims/newtonsche-gesetze/raumstation.webp` | wie Vorlage | Trägheit, Kräftepaare (Erde-Feld), Üben | gezeichnete Ersatzgrafik; Kopie von `src/assets/sims/uneigentliche-integrale/raumstation.webp` (Prompt dort) |
 | `rollbrett` | `src/assets/sims/newtonsche-gesetze/rollbrett.webp` | 512 × 384, transparent | Rollbretter in Ansicht 3 und Üben | fehlt noch, Runde 170 Nr. 1 (`docs/BILDER-WUNSCHLISTE.md`); gezeichnetes Brett mit zwei Rollen |

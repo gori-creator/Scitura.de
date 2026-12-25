@@ -32,7 +32,7 @@ export function drawAufzug(v: View, r: Rect, p: Settings, s: Run): Rect {
     { label: v.tr('rPhase'), value: liftPhase(v, p, s, a) },
   ];
   values(v, L.t, rows);
-  foot(v, L.foot, aufzugMessage(v, p, s), ['scales', 'station', 'ballon', 'gurt']);
+  foot(v, L.foot, aufzugMessage(v, p, s), ['scales', 'station']);
   return L.b;
 }
 

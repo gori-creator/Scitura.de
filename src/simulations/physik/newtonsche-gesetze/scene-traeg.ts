@@ -158,7 +158,7 @@ function drawSlide(v: View, r: Rect, p: Settings, s: Run): void {
     g.moveTo(x, gy);
     g.lineTo(x, gy + 7);
     g.stroke();
-    text(v, `${m}\u00A0m`, x, r.y + r.h - 6, { size: 12, color: th.muted, align: 'center' });
+    tag(v, r, `${m}\u00A0m`, x, r.y + r.h - 12, th.text);
   }
   // Unterlage mit Teppichfransen bzw. Luftdüsen kenntlich machen
   g.strokeStyle = withAlpha(th.text, 0.35);
