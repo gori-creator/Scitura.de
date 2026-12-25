@@ -36,9 +36,21 @@ export function photonEnergyEv(lambda: number): number {
   return (PLANCK * frequencyOf(lambda)) / E_CHARGE;
 }
 
+/**
+ * Die Ionisationsgrenze ist kein scharfer Wert, sondern hängt vom Stoff ab (Richtwert:
+ * etwa 8 bis 12 eV, im fernen UV-C). Zur Einteilung dient die Mitte, etwa 10 eV.
+ */
+export const ION_EV = 10;
+export const ION_RANGE_EV: readonly [number, number] = [8, 12];
+
 /** Ionisierend ab etwa 10 eV (fernes UV): genug Energie, um Elektronen aus Atomen zu lösen. */
 export function isIonizing(lambda: number): boolean {
-  return photonEnergyEv(lambda) >= 10;
+  return photonEnergyEv(lambda) >= ION_EV;
+}
+
+/** Wellenlänge (m) eines Photons mit der Energie E (eV): λ = h · c / (E · e). */
+export function lambdaOfEv(eV: number): number {
+  return (PLANCK * C_LIGHT) / (eV * E_CHARGE);
 }
 
 /** Wellenlänge λ = c / f in m. */
@@ -154,8 +166,8 @@ export const GADGETS: Record<GadgetId, Gadget> = {
     f: 2.45e9,
     name: { de: 'Mikrowellenherd', en: 'microwave oven' },
     fact: {
-      de: 'Die Wellen bringen Wassermoleküle zum Schwingen, das Essen wird von innen warm. Das Gitter in der Tür hat Löcher, die viel kleiner als 12 cm sind.',
-      en: 'The waves make water molecules oscillate and heat food from inside. The mesh in the door has holes much smaller than 12 cm.',
+      de: 'Das wechselnde E-Feld dreht Wassermoleküle hin und her, ihre Reibung heizt das Essen. Die Wellen dringen nur wenige Zentimeter ein; das ist keine Resonanz des Wassers. Die Löcher im Türgitter sind viel kleiner als 12 cm.',
+      en: 'The alternating E-field turns water molecules to and fro and their friction heats the food. The waves penetrate only a few centimetres; this is not a resonance of water. The holes in the door mesh are much smaller than 12 cm.',
     },
   },
   fernbed: {
@@ -214,178 +226,44 @@ export function travelTime(d: number): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Übung                                                               */
+/* Antennen, Modulation, Laufzeit                                      */
 /* ------------------------------------------------------------------ */
 
-export type TaskKind = 'freq' | 'lambda' | 'region' | 'energy' | 'dipole' | 'time';
+/** Verkürzungsfaktor eines dünnen Drahtdipols gegenüber λ/2 (Richtwert). */
+export const SHORTENING = 0.95;
 
-export interface SpecTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  /** zulässige relative Abweichung (0 = genau) */
-  tol: number;
-  choices: Loc[] | null;
-  solution: Loc;
+/** Praktische Länge eines Halbwellendipols (etwas kürzer als λ/2). */
+export function realDipoleLength(f: number): number {
+  return SHORTENING * dipoleLength(f);
 }
 
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
+/** Länge einer Stabantenne über leitender Fläche: λ/4. */
+export function monopoleLength(f: number): number {
+  return wavelengthOf(f) / 4;
 }
 
-/** Zahl mit Dezimalkomma (de) bzw. Punkt (en). */
-export function numText(x: number, lang: 'de' | 'en', d = 2): string {
-  const s = String(Math.round(x * 10 ** d) / 10 ** d);
-  return lang === 'de' ? s.replace('.', ',') : s;
+/** Bandbreite bei AM: zwei Seitenbänder im Abstand der Tonfrequenz. */
+export function amBandwidth(fs: number): number {
+  return 2 * fs;
 }
 
-const REGION_NAMES: Record<RegionId, Loc> = {
-  radio: { de: 'Radiowellen', en: 'radio waves' },
-  micro: { de: 'Mikrowellen', en: 'microwaves' },
-  ir: { de: 'Infrarot', en: 'infrared' },
-  visible: { de: 'sichtbares Licht', en: 'visible light' },
-  uv: { de: 'Ultraviolett', en: 'ultraviolet' },
-  xray: { de: 'Röntgenstrahlung', en: 'X-rays' },
-  gamma: { de: 'Gammastrahlung', en: 'gamma rays' },
-};
-
-/** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeTask(n: number): SpecTask {
-  const r = rng(n * 53 + 17);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['freq', 'region', 'lambda', 'energy', 'dipole', 'time'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  const nt = numText;
-  const C = 3e8;
-  if (kind === 'freq') {
-    const [lamM, label] = pick([
-      [3, '3 m'],
-      [0.12, '12 cm'],
-      [300, '300 m'],
-      [1.5, '1,5 m'],
-      [0.6, '60 cm'],
-    ] as [number, string][]);
-    const fMHz = C / lamM / 1e6;
-    return {
-      kind,
-      text: {
-        de: `Eine Radiowelle hat die Wellenlänge ${label}. Wie groß ist ihre Frequenz in MHz? (c = 3 · 10⁸ m/s)`,
-        en: `A radio wave has a wavelength of ${label.replace(',', '.')}. What is its frequency in MHz? (c = 3 · 10⁸ m/s)`,
-      },
-      answer: fMHz,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `f = c : λ = 3 · 10⁸ m/s : ${label} = ${nt(fMHz, 'de', 1)} MHz`, en: `f = c / λ = 3 · 10⁸ m/s / ${label.replace(',', '.')} = ${nt(fMHz, 'en', 1)} MHz` },
-    };
-  }
-  if (kind === 'lambda') {
-    const [fHz, de, en] = pick([
-      [2.4e9, '2,4 GHz', '2.4 GHz'],
-      [100e6, '100 MHz', '100 MHz'],
-      [5e9, '5 GHz', '5 GHz'],
-      [900e6, '900 MHz', '900 MHz'],
-    ] as [number, string, string][]);
-    const cm = (C / fHz) * 100;
-    return {
-      kind,
-      text: { de: `Wie lang ist eine Welle mit ${de} in cm? (c = 3 · 10⁸ m/s)`, en: `How long in cm is a wave at ${en}? (c = 3 · 10⁸ m/s)` },
-      answer: cm,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `λ = c : f = ${nt(cm / 100, 'de', 3)} m = ${nt(cm, 'de', 1)} cm`, en: `λ = c / f = ${nt(cm / 100, 'en', 3)} m = ${nt(cm, 'en', 1)} cm` },
-    };
-  }
-  if (kind === 'region') {
-    const items: [Loc, RegionId][] = [
-      [{ de: 'Eine Wärmebildkamera zeigt die Wärmestrahlung eines Hauses.', en: 'A thermal camera shows the heat radiation of a house.' }, 'ir'],
-      [{ de: 'Beim Zahnarzt wird ein Bild der Zähne gemacht.', en: 'The dentist takes a picture of the teeth.' }, 'xray'],
-      [{ de: 'Sonnencreme schützt vor Sonnenbrand.', en: 'Sunscreen protects against sunburn.' }, 'uv'],
-      [{ de: 'Ein Radarsensor im Auto misst den Abstand.', en: 'A radar sensor in a car measures the distance.' }, 'micro'],
-      [{ de: 'Ein Regenbogen am Himmel.', en: 'A rainbow in the sky.' }, 'visible'],
-      [{ de: 'Ein Radiosender überträgt Musik.', en: 'A radio station broadcasts music.' }, 'radio'],
-    ];
-    const [t, reg] = pick(items);
-    const opts: RegionId[] = ['radio', 'micro', 'ir', 'visible', 'uv', 'xray'];
-    return {
-      kind,
-      text: { de: `Welcher Bereich des Spektrums ist gemeint? „${t.de}“`, en: `Which part of the spectrum is meant? “${t.en}”` },
-      answer: opts.indexOf(reg) + 1,
-      tol: 0,
-      choices: opts.map((o) => REGION_NAMES[o]),
-      solution: { de: `${REGION_NAMES[reg].de}.`, en: `${REGION_NAMES[reg].en[0]!.toUpperCase()}${REGION_NAMES[reg].en.slice(1)}.` },
-    };
-  }
-  if (kind === 'energy') {
-    const pairs: [RegionId, RegionId][] = [
-      ['uv', 'ir'],
-      ['xray', 'visible'],
-      ['micro', 'visible'],
-      ['radio', 'uv'],
-    ];
-    const [a, b] = pick(pairs);
-    const center: Record<RegionId, number> = { radio: 1, micro: 1e-2, ir: 1e-5, visible: 5.5e-7, uv: 2e-7, xray: 1e-10, gamma: 1e-12 };
-    const ans = center[a] < center[b] ? 1 : 2;
-    return {
-      kind,
-      text: {
-        de: `Welche Strahlung hat die energiereicheren Photonen: ${REGION_NAMES[a].de} oder ${REGION_NAMES[b].de}?`,
-        en: `Which radiation has the more energetic photons: ${REGION_NAMES[a].en} or ${REGION_NAMES[b].en}?`,
-      },
-      answer: ans,
-      tol: 0,
-      choices: [REGION_NAMES[a], REGION_NAMES[b]],
-      solution: {
-        de: 'Kürzere Wellenlänge heißt höhere Frequenz und damit mehr Energie pro Photon (E = h · f).',
-        en: 'Shorter wavelength means higher frequency and so more energy per photon (E = h · f).',
-      },
-    };
-  }
-  if (kind === 'dipole') {
-    const fMHz = pick([100, 150, 300, 500]);
-    const l = (C / (fMHz * 1e6) / 2) * 100;
-    return {
-      kind,
-      text: {
-        de: `Wie lang (in cm) muss ein Dipol für ${fMHz} MHz sein, damit er in Grundschwingung strahlt? (l = λ/2)`,
-        en: `How long (in cm) must a dipole be for ${fMHz} MHz to radiate in its fundamental mode? (l = λ/2)`,
-      },
-      answer: l,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `λ = ${nt(C / (fMHz * 1e6), 'de', 2)} m, l = λ/2 = ${nt(l, 'de', 0)} cm`, en: `λ = ${nt(C / (fMHz * 1e6), 'en', 2)} m, l = λ/2 = ${nt(l, 'en', 0)} cm` },
-    };
-  }
-  const id = pick(['mond', 'gps', 'geo', 'sonne'] as TargetId[]);
-  const d = TARGETS[id].d;
-  const sec = d / C;
-  return {
-    kind: 'time',
-    text: {
-      de: `Wie viele Sekunden braucht ein Funksignal bis zum Ziel: ${TARGETS[id].name.de}? (c = 3 · 10⁸ m/s)`,
-      en: `How many seconds does a radio signal take to reach: ${TARGETS[id].name.en}? (c = 3 · 10⁸ m/s)`,
-    },
-    answer: sec,
-    tol: 0.03,
-    choices: null,
-    solution: { de: `t = s : c ≈ ${nt(sec, 'de', sec < 1 ? 3 : 1)} s`, en: `t = s / c ≈ ${nt(sec, 'en', sec < 1 ? 3 : 1)} s` },
-  };
+/** Bandbreite bei FM nach der Carson-Faustformel. */
+export function fmBandwidth(fs: number, df: number): number {
+  return 2 * (df + fs);
 }
 
-/** Antwort prüfen: null bei unlesbarer Eingabe. */
-export function checkTask(task: SpecTask, input: string): boolean | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .replace(/[a-zA-Z]+$/, '');
-  if (!/^\d*\.?\d+$/.test(s)) return null;
-  const x = Number(s);
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
+/** Reproduzierbares „Rauschen“ zwischen −1 und 1 für die Störung der Empfangsbilder. */
+export function noise(i: number): number {
+  const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
+  return 2 * (x - Math.floor(x)) - 1;
 }
+
+/** Strecke, die ein Signal in der Zeit t (s) zurücklegt. */
+export function distanceOf(t: number): number {
+  return C_LIGHT * t;
+}
+
+/** Kleinste und größte Entfernung Erde–Mars in m (Richtwerte). */
+export const MARS_RANGE: readonly [number, number] = [54.6e9, 401e9];
+
+export { checkTask, makeTask, numText, type SpecTask, type TaskKind } from './tasks';

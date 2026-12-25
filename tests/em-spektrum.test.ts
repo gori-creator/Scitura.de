@@ -81,7 +81,7 @@ describe('Alltag und Laufzeit', () => {
 describe('Übung', () => {
   it('ist reproduzierbar und wechselt die Aufgabenarten', () => {
     expect(makeTask(7)).toEqual(makeTask(7));
-    expect(new Set(Array.from({ length: 12 }, (_, i) => makeTask(i + 1).kind)).size).toBe(6);
+    expect(new Set(Array.from({ length: 12 }, (_, i) => makeTask(i + 1).kind)).size).toBe(12);
   });
   it('erkennt die hinterlegte Antwort', () => {
     for (let i = 1; i <= 120; i++) {
