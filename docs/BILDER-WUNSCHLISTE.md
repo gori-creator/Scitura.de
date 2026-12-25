@@ -1,5 +1,54 @@
 # Bilder-Wunschliste
 
+## Runde 181 · Physik: Bilder für `em-spektrum` (Ausbau) · offen (25.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r181-<lauf>`.
+
+Wellen, Felder, Diagramme und Zahlen zeichnet die Simulation selbst; die Fotos zeigen Sender, Empfänger und Geräte dazu. Die übrigen Fotos sind aus anderen Simulationen übernommen, das Titelbild gibt es schon. Einige Motive ähneln offenen Bestellungen anderer Simulationen (UV-Lampe, Mobilfunkmast, Dachantenne, Radioteleskop); sie haben eigene Dateinamen und dürfen durch Kopien ersetzt werden, falls jene zuerst da sind. Steckbrief: `docs/steckbriefe/em-spektrum.md`, Einträge mit Ersatzgrafik in `docs/BILDER.md`.
+
+**Regeln:** wie Runde 134. WebP mit Transparenz (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/physik/<datei>`, Größe genau 512 × 384. **An jeden Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `uv-handlampe.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
+| 2 | `funkturm.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
+| 3 | `mobilfunkantenne.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
+| 4 | `yagi-antenne.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
+| 5 | `funkgeraet.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
+| 6 | `radaranlage.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
+| 7 | `parabol-radioteleskop.webp` | 512 × 384 | transparent | em-spektrum | niedrig | offen |
+| 8 | `infrarot-thermometer.webp` | 512 × 384 | transparent | em-spektrum | mittel | offen |
+| 9 | `hertz-dipol.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
+| 10 | `pruefstrahler.webp` | 512 × 384 | transparent | em-spektrum | hoch | offen |
+
+### Wo und warum
+
+| Nr. | Stelle | Fläche (1280 / 390 px) | Ersatzgrafik |
+|---|---|---|---|
+| 1 | Spektrum, Geräte im Alltag, Üben | ca. 150 × 100 / ca. 100 × 70 | gezeichnet: Lampe mit violettem Schein |
+| 2 | Spektrum, Wirkung, Dipol, Modulation | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Gittermast |
+| 3 | Dipol | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Mast mit Sektorantennen |
+| 4 | Dipol, Üben | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Stäbe an einem Träger |
+| 5 | Dipol, Modulation | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Funkgerät mit Antenne |
+| 6 | Spektrum, Üben | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Schirm auf Turm |
+| 7 | Spektrum | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Parabolschirm |
+| 8 | Spektrum, Wirkung | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: Pistolenthermometer |
+| 9 | Dipol, Üben | ca. 130 × 90 / ca. 100 × 70 | gezeichnet: zwei Stäbe mit Lampe auf Stativ |
+| 10 | Spektrum (Gamma), Wirkung (Gamma) | wie oben | Stift in Bleihalter |
+
+### Prompts
+
+1. > A handheld ultraviolet lamp with a dark violet filter glass, switched on with a soft violet glow
+2. > A tall red and white lattice radio broadcast mast with guy wires, seen from a distance, only the mast
+3. > A mobile phone antenna mast head with three sector antennas and a small dish on a steel pole
+4. > A rooftop Yagi television antenna with several parallel aluminium elements on a short mast
+5. > A generic handheld two-way radio (walkie-talkie) with a short rubber antenna, plain casing
+6. > A radar station antenna: a large curved rotating reflector on a small white tower
+7. > A large white parabolic radio telescope dish on a steel support structure, only the telescope
+8. > A generic infrared thermometer pistol with a small blank display, side view
+9. > A school physics demonstration dipole antenna: two horizontal metal rods with a small lamp bulb between them on an insulating stand
+10. > A small school radioactive test source: a slim aluminium rod with a tiny round active tip, resting in a small grey lead holder, plain and unlabeled
+
 ## Runde 180 · Physik: Bilder für `leistung` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r180-<lauf>`.

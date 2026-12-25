@@ -2030,6 +2030,42 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 
 | em-spektrum | `src/assets/sims/em-spektrum/sonne.webp` | 401 × 401, transparent | „Laufzeit von Signalen“: Ziel Sonne, mit gezeichnetem Schein (Kopie aus `planetenbahnen`) | gezeichnete Sonne |
 | em-spektrum | `src/assets/sims/em-spektrum/sternenhimmel.webp` | 1400 × 1400, deckend | Weltraum in „Laufzeit von Signalen“ und hinter dem GPS-Satelliten (wie `object-fit: cover`; Kopie aus `planetenbahnen`) | gezeichneter Sternenhimmel |
 
+Übernommene Fotos (Kopien, Prompt an der Quelle; transparente Ränder teils beschnitten) und neue Fotos aus Runde 181. Schlüssel stehen in `src/simulations/physik/em-spektrum/tiles.ts`.
+
+| Simulation | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- |
+| em-spektrum | `src/assets/sims/em-spektrum/handy.webp` | wie Vorlage | Wirkung, Geräte im Alltag, Laufzeit, Üben; Kopie von `src/assets/sims/abtasten/handy.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/fernbedienung.webp` | wie Vorlage | Spektrum, Geräte im Alltag, Üben; Kopie von `src/assets/sims/baendermodell/fernbedienung.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/router.webp` | wie Vorlage | Spektrum, Geräte im Alltag, Laufzeit, Üben; Kopie von `src/assets/sims/datenmengen/router.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/gps-satellit.webp` | wie Vorlage | Geräte im Alltag, Laufzeit, Üben; Kopie von `src/assets/sims/drehimpuls/gps-satellit.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/satellitenschuessel.webp` | wie Vorlage | Laufzeit, Üben; Kopie von `src/assets/sims/funktionen-zwei-variablen/satellitenschuessel.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/waermebild-person.webp` | wie Vorlage | Spektrum, Wirkung, Üben; Kopie von `src/assets/sims/treibhauseffekt/waermebild-person.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/gluehlampe.webp` | wie Vorlage | Spektrum, Üben; Kopie von `src/assets/sims/baendermodell/gluehlampe.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/led-lampe.webp` | wie Vorlage | Spektrum, Wirkung, Geräte im Alltag, Üben; Kopie von `src/assets/sims/baendermodell/led-lampe.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/sonnencreme.webp` | wie Vorlage | Spektrum, Wirkung, Üben; Kopie von `src/assets/sims/baendermodell/sonnencreme.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/sonnenbrille.webp` | wie Vorlage | Spektrum, Wirkung; Kopie von `src/assets/sims/lineare-regression/sonnenbrille.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/prisma.webp` | wie Vorlage | Spektrum, Üben; Kopie von `src/assets/sims/baendermodell/prisma.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/flugzeug.webp` | wie Vorlage | Üben; Kopie von `src/assets/sims/druck/flugzeug.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/fenster-beschlagen.webp` | wie Vorlage | Wirkung, Üben; Kopie von `src/assets/sims/treibhauseffekt/fenster-beschlagen.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/bleiblock.webp` | wie Vorlage | Spektrum, Wirkung; Kopie von `src/assets/sims/kernspaltung/bleiblock.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/zaehlrohr.webp` | wie Vorlage | Spektrum, Wirkung, Üben; Kopie von `src/assets/sims/roentgen/zaehlrohr.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/kamera.webp` | wie Vorlage | Üben; Kopie von `src/assets/sims/computer-aufbau/kamera.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/oszilloskop.webp` | wie Vorlage | Modulation; Kopie von `src/assets/sims/abtasten/oszilloskop.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/lautsprecher.webp` | wie Vorlage | Modulation, Üben; Kopie von `src/assets/sims/abtasten/lautsprecher.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/wasser.webp` | wie Vorlage | Wirkung; Kopie von `src/assets/sims/strahlenschutz/wasser.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/aluplatte.webp` | wie Vorlage | Wirkung; Kopie von `src/assets/sims/strahlenschutz/aluplatte.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/papier.webp` | wie Vorlage | Ansichten; Kopie von `src/assets/sims/strahlenschutz/papier.webp` (Prompt dort) | gezeichnetes Motiv |
+| em-spektrum | `src/assets/sims/em-spektrum/uv-handlampe.webp` | 512 × 384, transparent | Spektrum, Geräte im Alltag, Üben; Runde 181: A handheld ultraviolet lamp with a dark violet filter glass, switched on with a soft violet glow | gezeichnet: Lampe mit violettem Schein |
+| em-spektrum | `src/assets/sims/em-spektrum/funkturm.webp` | 512 × 384, transparent | Spektrum, Wirkung, Dipol, Modulation; Runde 181: A tall red and white lattice radio broadcast mast with guy wires, seen from a distance, only the mast | gezeichnet: Gittermast |
+| em-spektrum | `src/assets/sims/em-spektrum/mobilfunkantenne.webp` | 512 × 384, transparent | Dipol; Runde 181: A mobile phone antenna mast head with three sector antennas and a small dish on a steel pole | gezeichnet: Mast mit Sektorantennen |
+| em-spektrum | `src/assets/sims/em-spektrum/yagi-antenne.webp` | 512 × 384, transparent | Dipol, Üben; Runde 181: A rooftop Yagi television antenna with several parallel aluminium elements on a short mast | gezeichnet: Stäbe an einem Träger |
+| em-spektrum | `src/assets/sims/em-spektrum/funkgeraet.webp` | 512 × 384, transparent | Dipol, Modulation; Runde 181: A generic handheld two-way radio (walkie-talkie) with a short rubber antenna, plain casing | gezeichnet: Funkgerät mit Antenne |
+| em-spektrum | `src/assets/sims/em-spektrum/radaranlage.webp` | 512 × 384, transparent | Spektrum, Üben; Runde 181: A radar station antenna: a large curved rotating reflector on a small white tower | gezeichnet: Schirm auf Turm |
+| em-spektrum | `src/assets/sims/em-spektrum/parabol-radioteleskop.webp` | 512 × 384, transparent | Spektrum; Runde 181: A large white parabolic radio telescope dish on a steel support structure, only the telescope | gezeichnet: Parabolschirm |
+| em-spektrum | `src/assets/sims/em-spektrum/infrarot-thermometer.webp` | 512 × 384, transparent | Spektrum, Wirkung; Runde 181: A generic infrared thermometer pistol with a small blank display, side view | gezeichnet: Pistolenthermometer |
+| em-spektrum | `src/assets/sims/em-spektrum/hertz-dipol.webp` | 512 × 384, transparent | Dipol, Üben; Runde 181: A school physics demonstration dipole antenna: two horizontal metal rods with a small lamp bulb between them on an insulating stand | gezeichnet: zwei Stäbe mit Lampe auf Stativ |
+| em-spektrum | `src/assets/sims/em-spektrum/pruefstrahler.webp` | 512 × 384, transparent | Spektrum, Wirkung; Runde 181: A small school radioactive test source: a slim aluminium rod with a tiny round active tip, resting in a small grey lead holder, plain and unlabeled | gezeichnet: Stift in Bleihalter |
+
 ## Runde 6 · Schall (eingebaut 02.12.2026)
 
 Prompt wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Abschnitt „Runde 6“ (Nr. 17). Auf den Inhalt zugeschnitten (Ränder entfernt).
