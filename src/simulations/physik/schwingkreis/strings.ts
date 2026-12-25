@@ -154,7 +154,7 @@ const de = {
   ph_stossdaempfer: 'Stoßdämpfer am Fahrzeug',
   ph_tuerschliesser: 'Türschließer: kein Zuschlagen',
   ph_zeiger: 'Zeigergerät: Zeiger pendelt kaum',
-  ph_eisenkern: 'Spule mit Eisenkern: große L',
+  ph_eisenkern: 'Spule mit Eisenkern: großes L',
   ph_detektor: 'Metalldetektor mit Suchspule',
   ph_quarz: 'Schwingquarz als Taktgeber',
   ph_transistor: 'Transistor als Verstärker',

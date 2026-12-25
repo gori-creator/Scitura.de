@@ -224,12 +224,16 @@ const BUILD: Record<TaskKind, (r: Rand, round: number) => Body> = {
   expert: (r, round) => concept(CONCEPTS_ADVANCED, r, round),
 };
 
+/** Gleichungen und Zahl mit Einheit nicht über das Zeilenende trennen. */
+const glue = (s: string): string => s.replace(/ = /g, '\u00A0=\u00A0').replace(/(\d) (?=(?:H|µH|µF|pF|Ω|V|A|s|kHz|%)(?![a-zäöü]))/g, '$1\u00A0');
+
 /** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
 export function makeTask(nr: number): LcTask {
   const index = (((Math.round(nr) - 1) % KINDS.length) + KINDS.length) % KINDS.length;
   const kind = KINDS[index]!;
   const r = seededRandom(Math.round(nr) * 71 + 3);
-  return { kind, level: index % 2 === 0 ? 'basic' : 'advanced', ...BUILD[kind](r, Math.floor((Math.round(nr) - 1) / KINDS.length)) };
+  const body = BUILD[kind](r, Math.floor((Math.round(nr) - 1) / KINDS.length));
+  return { kind, level: index % 2 === 0 ? 'basic' : 'advanced', ...body, text: { de: glue(body.text.de), en: glue(body.text.en) } };
 }
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. */

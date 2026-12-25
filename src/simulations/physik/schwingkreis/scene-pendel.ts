@@ -49,7 +49,7 @@ function pendulum(v: View, r: Rect, s: LcState): void {
     g.restore();
   }
   segment(v, x - 40, rest, x - 18, rest, v.th.muted, 1.5, [4, 3]);
-  text(v, 's = 0', x - 44, rest + 4, { size: 12, color: v.th.muted, align: 'right' });
+  text(v, 's = 0', x - 20, rest + 15, { size: 12, color: v.th.muted, align: 'right' });
   if (!s.hidden && Math.abs(p.v) > 0.05 * p.s0) {
     const vmax = (p.s0 * 2 * Math.PI) / thomsonPeriod(s.l, s.c);
     const len = (32 * p.v) / vmax;

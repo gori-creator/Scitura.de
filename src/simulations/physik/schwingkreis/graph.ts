@@ -25,12 +25,15 @@ export function axes(v: View, r: Rect, s: AxesSpec): Axes {
   const g = v.g;
   const xMin = s.xMin ?? 0;
   const left = Math.max(...s.yTicks.map((t) => measure(v, s.format(t), 12))) + 8;
-  const plot: Rect = { x: r.x + left, y: r.y + 18, w: r.w - left - 8, h: r.h - 18 - 33 };
+  const plot: Rect = { x: r.x + left, y: r.y + 21, w: r.w - left - 8, h: r.h - 21 - 33 };
   const X = (x: number) => plot.x + ((x - xMin) / (s.xMax - xMin)) * plot.w;
   const Y = (y: number) => plot.y + ((s.yMax - y) / (s.yMax - s.yMin)) * plot.h;
   g.save();
   g.lineWidth = 1;
-  for (const t of s.yTicks) {
+  // Bei wenig Höhe nur die äußeren Werte und die Null beschriften
+  const tight = s.yTicks.length > 1 && Math.abs(Y(s.yTicks[1]!) - Y(s.yTicks[0]!)) < 14;
+  const yTicks = tight ? s.yTicks.filter((t, i) => i === 0 || i === s.yTicks.length - 1 || t === 0) : s.yTicks;
+  for (const t of yTicks) {
     g.strokeStyle = withAlpha(v.th.text, t === 0 ? 0.55 : 0.12);
     g.beginPath();
     g.moveTo(plot.x, Y(t));
