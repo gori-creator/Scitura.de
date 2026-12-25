@@ -2,6 +2,38 @@
 
 Einige Simulationen können Fotos bzw. gerenderte Bilder verwenden, damit sie hochwertiger aussehen. **Alle Bilder sind optional:** Fehlt eine Datei, zeichnet die Simulation eine eigene Ersatzgrafik. Man kann die Bilder also nach und nach ergänzen.
 
+## Druck, Ausbau (`druck`, Runde 173, 25.12.2026)
+
+Steckbrief: `docs/steckbriefe/druck.md`. Ablage `src/assets/sims/druck/`. 14 Fotos sind zusätzlich aus anderen Simulationen übernommen (Kopien), 11 sind noch nicht geliefert (Runde 173). Die älteren Fotos stehen in den Abschnitten weiter unten. Ersatzgrafiken: `src/simulations/physik/druck/tiles.ts`.
+
+| Datei | Wo | Ersatzgrafik und Herkunft |
+|---|---|---|
+| `src/assets/sims/druck/elefant.webp` | `druck`: Auflage (Vergleich) | gezeichnet; Kopie aus `src/assets/sims/schall/elefant.webp` |
+| `src/assets/sims/druck/reisszwecke.webp` | `druck`: Auflage, Üben | gezeichnet; Kopie aus `src/assets/sims/gesetz-grosse-zahlen/reissnagel-spitze-oben.webp` |
+| `src/assets/sims/druck/u-boot.webp` | `druck`: Wasser, Üben | gezeichnet; Kopie aus `src/assets/sims/dichte-auftrieb/u-boot-seite.webp` |
+| `src/assets/sims/druck/messzylinder.webp` | `druck`: Gefäße, Üben | gezeichnet; Kopie aus `src/assets/sims/dichte-auftrieb/messzylinder.webp` |
+| `src/assets/sims/druck/flugzeug.webp` | `druck`: Luft | gezeichnet; Kopie aus `src/assets/sims/standardmodell/flugzeug.webp` |
+| `src/assets/sims/druck/heissluftballon.webp` | `druck`: Luft, Wind | gezeichnet; Kopie aus `src/assets/sims/waermeausdehnung/heissluftballon.webp` |
+| `src/assets/sims/druck/manometer.webp` | `druck`: Messen, Üben | gezeichnet; Kopie aus `src/assets/sims/gasgesetze/manometer.webp` |
+| `src/assets/sims/druck/luftpumpe.webp` | `druck`: Halbkugeln, Üben | gezeichnet; Kopie aus `src/assets/sims/waermekraftmaschine/luftpumpe.webp` |
+| `src/assets/sims/druck/windrad.webp` | `druck`: Wind | gezeichnet; Kopie aus `src/assets/sims/treibhauseffekt/windrad.webp` |
+| `src/assets/sims/druck/drachen.webp` | `druck`: Wind | gezeichnet; Kopie aus `src/assets/sims/stroemung/drachen.webp` |
+| `src/assets/sims/druck/pumpe.webp` | `druck`: Wasserturm, Üben | gezeichnet; Kopie aus `src/assets/sims/waermekraftmaschine/pumpe.webp` |
+| `src/assets/sims/druck/becherglas.webp` | `druck`: Gefäße, Üben | gezeichnet; Kopie aus `src/assets/sims/teilchenmodell/becherglas.webp` |
+| `src/assets/sims/druck/konservendose.webp` | `druck`: Halbkugeln | gezeichnet; Kopie aus `src/assets/sims/3d-modellierung/konservendose.webp` |
+| `src/assets/sims/druck/infusionsbeutel.webp` | `druck`: Blutdruck, Üben | gezeichnet; Kopie aus `src/assets/sims/konzentration/infusionsbeutel.webp` |
+| `src/assets/sims/druck/ski.webp` | `druck`: Auflage, Üben | zwei Ski mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern alpine skis lying flat side by side, seen at a slightly raised angle, without bindings decoration |
+| `src/assets/sims/druck/schneeschuhe.webp` | `druck`: Auflage, Üben | zwei ovale Rahmen mit Bindung gezeichnet; noch nicht geliefert (Runde 173); Prompt: A pair of modern snowshoes with tubular aluminium frames and straps, lying side by side, seen from above at a slight angle |
+| `src/assets/sims/druck/kuechenmesser.webp` | `druck`: Auflage, Üben | Messer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single plain kitchen chef knife with a steel blade and wooden handle, seen from the side, blade pointing left |
+| `src/assets/sims/druck/wagenheber.webp` | `druck`: Hydraulik, Üben | Scherenheber gezeichnet; noch nicht geliefert (Runde 173); Prompt: A hydraulic bottle jack for cars in red painted steel with its pump handle, seen from a slight angle |
+| `src/assets/sims/druck/bagger.webp` | `druck`: Hydraulik, Üben | Bagger mit Arm gezeichnet; noch nicht geliefert (Runde 173); Prompt: A compact yellow excavator with visible hydraulic cylinders on the arm, side view, empty cab |
+| `src/assets/sims/druck/spritzen-schlauch.webp` | `druck`: Hydraulik, Halm, Üben | zwei Zylinder mit Schlauch gezeichnet; noch nicht geliefert (Runde 173); Prompt: Two clear plastic syringes of clearly different diameters without needles, connected at their tips by a short transparent tube filled with blue water |
+| `src/assets/sims/druck/saugnapf.webp` | `druck`: Halbkugeln, Üben | Saugnapf gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single large rubber suction cup lifter with a handle, seen from a slight angle |
+| `src/assets/sims/druck/staudamm.webp` | `druck`: Wasser, Gefäße | Querschnitt einer Staumauer gezeichnet; noch nicht geliefert (Runde 173); Prompt: A scale model cutaway of a concrete gravity dam that is much thicker at the bottom than at the top, with blue water on one side |
+| `src/assets/sims/druck/schwengelpumpe.webp` | `druck`: Halm, Üben | Pumpe mit Schwengel gezeichnet; noch nicht geliefert (Runde 173); Prompt: An old cast iron hand water pump with a long lever handle and spout |
+| `src/assets/sims/druck/autoreifen.webp` | `druck`: Messen | Reifen mit Felge gezeichnet; noch nicht geliefert (Runde 173); Prompt: A single car tyre on a plain alloy wheel, slightly angled front view |
+| `src/assets/sims/druck/tiefenmesser.webp` | `druck`: Wasser, Üben | Messgerät am Band gezeichnet; noch nicht geliefert (Runde 173); Prompt: A diving depth gauge with a wrist strap and a round analogue dial that has a needle but no numbers or markings text |
+
 ## Optische Täuschungen (`optische-taeuschungen`, Runde 166, 25.12.2026)
 
 Steckbrief: `docs/steckbriefe/optische-taeuschungen.md`. Ablage `src/assets/sims/optische-taeuschungen/`. 13 Fotos sind aus anderen Simulationen übernommen, 5 noch nicht geliefert (Runde 166); Titelbild bis dahin `thumb.svg`. Alle Figuren, Linien, Maße und Teile sind immer gezeichnet. Ersatzgrafiken: `src/simulations/mathematik/optische-taeuschungen/tiles.ts`.
@@ -1729,6 +1761,17 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | ungleichungen | `stand` | `src/assets/sims/ungleichungen/waage.webp` | wie im Waagemodell | „Waage: Zahlen durchprobieren“ (aus waagemodell): Säule mit Sockel (ohne das Kreuz), Schale (nur der Teller, an drei Schnüren), je ein Gewichtsstück mit dem Wert der Seite; Term unter der Schale | graue Balkenwaage |
 | ungleichungen | `pan` | `src/assets/sims/ungleichungen/schale.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
 | ungleichungen | `weight` | `src/assets/sims/ungleichungen/gewicht.webp` | wie im Waagemodell | ebenso | graue Balkenwaage |
+| ungleichungen | `handy` | `src/assets/sims/ungleichungen/handy.webp` | aus computer-aufbau | Alltag „Handytarif“ (auch Üben) | gezeichnetes Handy |
+| ungleichungen | `turnschuh` | `src/assets/sims/ungleichungen/turnschuh.webp` | aus druck | Alltag „Zwei Fitnessstudios“ | gezeichneter Sportschuh |
+| ungleichungen | `fahrrad` | `src/assets/sims/ungleichungen/fahrrad.webp` | aus aenderungsrate | Alltag „Sparen“ (auch Üben) | gezeichnetes Fahrrad |
+| ungleichungen | `sparschwein` | `src/assets/sims/ungleichungen/sparschwein.webp` | aus e-funktion | ebenso | gezeichnetes Sparschwein |
+| ungleichungen | `taxi` | `src/assets/sims/ungleichungen/taxi.webp` | aus lineare-funktion | Alltag „Taxi“ | gezeichnetes Taxi |
+| ungleichungen | `aufzug` | `src/assets/sims/ungleichungen/aufzug-innen.webp` | aus newtonsche-gesetze | Alltag „Aufzug“ (auch Üben); im Dunkelmodus abgedämpft | gezeichnete Aufzugtür |
+| ungleichungen | `kiste` | `src/assets/sims/ungleichungen/holzkiste.webp` | aus zahlensysteme | Alltag „Aufzug“ (auch Üben) | gezeichnete Kiste |
+| ungleichungen | `muenzen` | `src/assets/sims/ungleichungen/muenzen.webp` | aus lineare-optimierung | Alltag „Kinokarten“, Üben | gezeichnete Münzstapel |
+| ungleichungen | `hantel` | `src/assets/sims/ungleichungen/hantel.webp` | Runde 172, offen | Alltag „Zwei Fitnessstudios“ | gezeichnete Hantel |
+| ungleichungen | `messlatte` | `src/assets/sims/ungleichungen/messlatte.webp` | Runde 172, offen | Alltag „Mindestgröße“ | gezeichnete Messlatte |
+| ungleichungen | `kinokarten` | `src/assets/sims/ungleichungen/kinokarten.webp` | Runde 172, offen | Alltag „Kinokarten“, Üben | gezeichnete Karten |
 | kreiszahl-pi | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (8) | 640 × 640, transparent | „Umfang: Rad abrollen“: ersetzt `rad.webp`, Ausschnitt bis zur Reifenkante; Ventil unten an der Startmarke | gezeichnetes Rad |
 | aenderungsrate | `tank` | `src/assets/sims/aenderungsrate/wassertank.webp` (9) | 640 × 512, transparent | „Wassertank“ und „Eigene Zuflussrate“: Tank hinter der gezeichneten Füllhöhe (Wasser halb durchsichtig), Breite des Tanks aus dem Foto; Rohre, Skala und Ventil bleiben gezeichnet | gezeichneter Glastank |
 | extremwertprobleme | `beach` | `src/assets/sims/extremwertprobleme/strand-von-oben.webp` (10) | 1600 × 900, deckend | „Rettungsschwimmer“: senkrecht gespiegelt (Sand oben, Meer unten), die Wasserkante (Bildzeile 516) liegt auf der Uferlinie | gezeichneter Sand und Wellen |
