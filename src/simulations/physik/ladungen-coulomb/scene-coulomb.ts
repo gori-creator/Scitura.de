@@ -1,7 +1,7 @@
 /** Ansicht „Coulomb’sches Gesetz“: Kraftpfeile, F über r mit aktuellem Punkt und Vergleich. */
 import { type Rect } from '../../../sim-core';
 import { axes, curve, dot } from './chart';
-import { arrow, ball, box, foot, layout, line, segment, text, title, values, type Message, type Tv, type View } from './common';
+import { arrow, ball, box, foot, layout, segment, text, title, values, wrap, type Message, type Tv, type View } from './common';
 import { coulomb, variantForce, VARIANTS } from './model';
 
 export interface CoulombState {
@@ -55,7 +55,9 @@ export function drawCoulomb(v: View, r: Rect, s: CoulombState): void {
 
 function drawScene(v: View, r: Rect, s: CoulombState): void {
   box(v, r);
-  const gap = (s.r / 50) * (r.w - 124);
+  const R = (q: number) => 11 + 1.4 * Math.abs(q);
+  // maßstäblich, aber die Kugeln überlappen nie
+  const gap = Math.max(R(s.q1) + R(s.q2) + 8, (s.r / 50) * (r.w - 124));
   const x1 = r.x + (r.w - gap) / 2;
   const x2 = x1 + gap;
   const cy = r.y + r.h * 0.56;
@@ -67,9 +69,10 @@ function drawScene(v: View, r: Rect, s: CoulombState): void {
   segment(v, x2, ry - 5, x2, cy - 20, v.th.muted, 1);
   text(v, `r = ${v.fmt.num(s.r, 0)} cm`, Math.max(r.x + 45, (x1 + x2) / 2), ry - 7, { size: 12.5, weight: 700, align: 'center' });
   // Pfeile: gleich lang, entgegengesetzt, Länge logarithmisch gestaucht
-  const len = F === 0 ? 0 : Math.min(54, 16 + 14 * Math.log10(1 + Math.abs(F) * 30));
+  // Bei Anziehung dürfen sich die Pfeile nicht kreuzen
+  const room = F < 0 ? gap / 2 - 4 : 54;
+  const len = F === 0 ? 0 : Math.max(8, Math.min(54, room, 16 + 14 * Math.log10(1 + Math.abs(F) * 30)));
   const dir = Math.sign(F); // +1: Abstoßung
-  const R = (q: number) => 11 + 1.4 * Math.abs(q);
   const ay = cy + Math.max(R(s.q1), R(s.q2)) + 10;
   if (len) {
     arrow(v, x1, ay, x1 - dir * len, ay, v.th.series[2]!, 4);
@@ -85,7 +88,8 @@ function drawScene(v: View, r: Rect, s: CoulombState): void {
     lab(x1 - 20, s.q1, 'Q₁');
     lab(x2 + 60, s.q2, 'Q₂');
   }
-  line(v, v.tr('cArrows'), r.x + 8, r.y + r.h - 7, r.w - 16, { size: 12, color: v.th.muted });
+  const lines = wrap(v, v.tr('cArrows'), r.w - 16, 12);
+  lines.forEach((ln, k) => text(v, ln, r.x + 8, r.y + r.h - 7 - (lines.length - 1 - k) * 14, { size: 12, color: v.th.muted }));
 }
 
 function drawChart(v: View, r: Rect, s: CoulombState): void {
