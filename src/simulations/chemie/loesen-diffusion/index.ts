@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, offscreenCanvas, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawCrystalSolid, drawSphere, drawWaterMolecule, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawBeaker, drawCrystalSolid, drawSphere, drawVessel, drawWaterMolecule, glassColors, readAtomColors, roundProfile, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   BOX_H,
   BOX_W,
@@ -336,8 +336,24 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Beschriftung auf deckender Plakette (mittig um x, y). */
+    function plaque(t: string, x: number, y: number, color: string, size = 11): void {
+      const g = surface.g;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(t).width + 10;
+      g.fillStyle = withAlpha(th().bg, 0.94);
+      roundRect(g, x - w / 2, y - size / 2 - 4, w, size + 8, 6);
+      g.fill();
+      g.fillStyle = color;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(t, x, y + 0.5);
+      g.restore();
+    }
+
     /** Diagramm 0 … yMax über der Zeit; Kurven mit Beschriftung. */
-    function drawTimePlot(r: Rect, curves: { c: Curve; color: string; ghost?: boolean }[], yLabel: string, ref?: { v: number; text: string }): void {
+    function drawTimePlot(r: Rect, curves: { c: Curve; color: string; ghost?: boolean }[], yLabel: string, previewTo: number, ref?: { v: number; text: string }): void {
       const g = surface.g;
       const t = th();
       const pl = 40;
@@ -391,6 +407,24 @@ export default defineSimulation({
         g.stroke();
         g.setLineDash([]);
         label(ref.text, x0 + w - 4, Y(ref.v) - 5, { align: 'right', size: 10.5 });
+      }
+      // Am Anfang: blasse, rein schematische Kurve (keine Messwerte), damit die Achsen nicht leer stehen
+      const only = curves.length === 1 ? curves[0]!.c : null;
+      const last = only?.pts[only.pts.length - 1];
+      if (only && last && last.t < 2) {
+        const f = (s: number) => previewTo * 0.92 * (1 - Math.exp(-s / (tMax * 0.24)));
+        g.strokeStyle = withAlpha(curves[0]!.color, t.dark ? 0.65 : 0.42);
+        g.lineWidth = 2;
+        g.setLineDash([3, 5]);
+        g.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const s = (i / 40) * tMax;
+          if (i) g.lineTo(X(s), Y(f(s)));
+          else g.moveTo(X(s), Y(f(s)));
+        }
+        g.stroke();
+        g.setLineDash([]);
+        plaque(tx('Vorschau', 'preview'), X(tMax * 0.55), Y(f(tMax * 0.55)) + 13, t.muted, 11);
       }
       for (const k of curves) {
         const pts = k.c.pts;
@@ -577,7 +611,7 @@ export default defineSimulation({
       // Diagramm
       const curves = [{ c: solveCurve, color: accent }];
       if (solveGhost) curves.unshift({ c: solveGhost, color: accent, ghost: true } as { c: Curve; color: string; ghost?: boolean });
-      drawTimePlot(lo.plot, curves, tx('Gelöster Anteil', 'Dissolved fraction'));
+      drawTimePlot(lo.plot, curves, tx('Gelöster Anteil', 'Dissolved fraction'), 100);
 
       // Karte
       const w = card(lo.card, accent);
@@ -633,7 +667,7 @@ export default defineSimulation({
 
       // Stoff-Ebene: zwei Gefäße übereinander, Farbe aus der Verteilung der Teilchen
       const lab = lo.lab;
-      const cw = Math.min(lab.w * 0.42, 70);
+      const cw = Math.min(lab.w * 0.5, 84);
       const ch = Math.min(lab.h - 60, cw * 4.2);
       const cx = lab.x + lab.w / 2;
       const cyTop = lab.y + 26 + (lab.h - 60 - ch) / 2;
@@ -653,14 +687,34 @@ export default defineSimulation({
         let n = 0;
         for (let k = -2; k <= 2; k++) {
           const c = counts[i + k];
-          if (c === undefined) continue;
+          // bei geschlossener Trennwand nicht über die Mitte hinweg glätten
+          if (c === undefined || (!open && i + k < bins / 2 !== i < bins / 2)) continue;
           s += c;
           n++;
         }
         return s / n;
       });
       const liquid = p.med === 'fluessig';
+      const midY = cyTop + ch / 2;
+      // Zwei Glaszylinder, Öffnung an Öffnung (der obere steht kopfüber)
+      const profile = roundProfile([[0, 0], [cw / 2, 0], [cw / 2, ch / 2]], Math.min(12, cw * 0.18));
       g.save();
+      g.fillStyle = withAlpha('#000000', t.dark ? 0.4 : 0.13);
+      g.beginPath();
+      g.ellipse(cx, cyTop + ch + 3, cw * 0.66, 4.5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      drawVessel(g, profile, { x: cx, y: cyTop + ch, theme: t, shadow: false, rim: false });
+      g.save();
+      g.translate(0, 2 * cyTop);
+      g.scale(1, -1);
+      drawVessel(g, profile, { x: cx, y: cyTop + ch, theme: t, shadow: false, rim: false });
+      g.restore();
+      // Inhalt, mit abgerundeten Böden
+      const rad = Math.min(11, cw * 0.17);
+      g.save();
+      roundRect(g, cx - cw / 2 + 1, cyTop + 1, cw - 2, ch - 2, rad);
+      g.clip();
       for (let i = 0; i < bins; i++) {
         // i = 0 ist unten (links im Modell)
         const a = Math.min(1, smooth[i]! / Math.max(1, full));
@@ -672,33 +726,43 @@ export default defineSimulation({
         g.fillStyle = withAlpha(dc, 0.85 * a);
         g.fillRect(cx - cw / 2, y1, cw, ch / bins + 0.5);
       }
-      // Glaswände
-      g.strokeStyle = withAlpha(t.text, 0.5);
-      g.lineWidth = 2;
-      g.strokeRect(cx - cw / 2, cyTop, cw, ch);
+      // Rundung des Zylinders: Ränder dunkler, Glanzstreifen links
+      const shade = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+      shade.addColorStop(0, withAlpha('#000000', 0.22));
+      shade.addColorStop(0.2, withAlpha('#ffffff', 0.04));
+      shade.addColorStop(0.3, withAlpha('#ffffff', t.dark ? 0.2 : 0.4));
+      shade.addColorStop(0.42, withAlpha('#ffffff', 0));
+      shade.addColorStop(0.72, withAlpha('#000000', 0));
+      shade.addColorStop(1, withAlpha('#000000', 0.26));
+      g.fillStyle = shade;
+      g.fillRect(cx - cw / 2, cyTop, cw, ch);
+      g.restore();
+      // Glaskanten
+      g.save();
+      g.strokeStyle = glassColors(t).edge;
+      g.lineWidth = 1.8;
+      roundRect(g, cx - cw / 2, cyTop, cw, ch, rad + 1);
+      g.stroke();
       // Glasplatte bzw. Trennwand in der Mitte
-      const midY = cyTop + ch / 2;
       if (!open || wallFade < 1) {
         g.globalAlpha = open ? 1 - wallFade : 1;
+        const px = cx - cw / 2 - 10 - (open ? wallFade * cw * 1.4 : 0);
         g.fillStyle = withAlpha(t.text, 0.55);
-        g.fillRect(cx - cw / 2 - 10 - (open ? wallFade * cw * 1.4 : 0), midY - 2, cw + 20, 4);
+        roundRect(g, px, midY - 3, cw + 20, 6, 2);
+        g.fill();
+        g.fillStyle = withAlpha('#ffffff', 0.45);
+        g.fillRect(px + 2, midY - 2, cw + 16, 1.5);
         g.globalAlpha = 1;
       }
       g.restore();
-      label(
-        p.med === 'vakuum' ? tx('Vakuum', 'vacuum') : p.med === 'gas' ? tx('Luft', 'air') : tx('Wasser', 'water'),
-        cx,
-        cyTop + 16,
-        { color: t.text, size: 11 },
-      );
+      plaque(p.med === 'vakuum' ? tx('Vakuum', 'vacuum') : p.med === 'gas' ? tx('Luft', 'air') : tx('Wasser', 'water'), cx, cyTop + 17, t.text);
       // Name passt nicht ins schmale Gefäß: kurz „Brom“
       const gasName = liquid ? tx('Farbstoff', 'dye') : tx('Bromdampf', 'bromine vapour');
-      const g2 = surface.g;
-      g2.save();
-      g2.font = `700 11px ${t.font}`;
-      const gasFits = g2.measureText(gasName).width <= cw - 6;
-      g2.restore();
-      label(gasFits ? gasName : liquid ? gasName : tx('Brom', 'bromine'), cx, cyTop + ch - 8, { color: '#ffffff', size: 11, weight: 700 });
+      g.save();
+      g.font = `700 11px ${t.font}`;
+      const gasFits = g.measureText(gasName).width + 10 <= cw - 4;
+      g.restore();
+      plaque(gasFits || liquid ? gasName : tx('Brom', 'bromine'), cx, cyTop + ch - 14, t.text);
       label(open ? tx('Trennwand entfernt', 'divider removed') : tx('Trennwand', 'divider'), cx, cyTop + ch + 18, { size: 11 });
 
       // Teilchen-Ebene (gedreht: Modell-x nach oben)
@@ -763,7 +827,7 @@ export default defineSimulation({
       const curves: { c: Curve; color: string; ghost?: boolean }[] = [];
       if (diffGhost) curves.push({ c: diffGhost, color: dc, ghost: true });
       curves.push({ c: diffCurve, color: dc });
-      drawTimePlot(lo.plot, curves, liquid ? tx('Farbstoff in der oberen Hälfte', 'Dye in the upper half') : tx('Brom in der oberen Hälfte', 'Bromine in the upper half'), { v: 50, text: tx('gleichmäßig verteilt', 'evenly spread') });
+      drawTimePlot(lo.plot, curves, liquid ? tx('Farbstoff in der oberen Hälfte', 'Dye in the upper half') : tx('Brom in der oberen Hälfte', 'Bromine in the upper half'), 50, { v: 50, text: tx('gleichmäßig verteilt', 'evenly spread') });
 
       // Karte
       const share = diffBox.fractionRight(KIND_DYE) * 100;
