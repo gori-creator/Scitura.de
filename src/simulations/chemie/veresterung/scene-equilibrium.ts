@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, hbar, label, legend, measure, miniPlot, paragraph, type MiniSeries, type View } from './common';
 import { isoColor } from './formula';
-import { equilibriumAmounts, equilibriumExtent, K_EST, quotient, rates, rateConstant, yieldOf, type Amounts, type EqRun, type Sample } from './model';
+import { baseAmounts, equilibriumAmounts, equilibriumExtent, K_EST, quotient, rates, rateConstant, yieldOf, type Amounts, type EqRun, type Sample } from './model';
 
 export interface EqView {
   run: EqRun;
@@ -192,14 +192,24 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   // Rechnung (vertieft)
   const bottom = side.y + side.h - 10;
   if (e.numbers && !e.simple && sy < bottom - 60) {
-    sy = drawCalculation(v, sx, sy, sw, e.run.n0, bottom);
+    const base = calculationBase(e.run, e.now.t);
+    sy = drawCalculation(v, sx, sy, sw, base.n, bottom, base.changed);
   } else if (sy < bottom - 40) {
     paragraph(v, v.tr('eqSimpleNote'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: Math.floor((bottom - sy) / 17), whole: true });
   }
 }
 
-/** MWG mit quadratischer Gleichung für die Startwerte; gibt die neue y-Position zurück. */
-function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, bottom: number): number {
+let baseCache: { key: string; value: ReturnType<typeof baseAmounts> } | null = null;
+
+/** Ausgangsmengen der Rechnung, nur bei einem neuen Eingriff neu bestimmt. */
+function calculationBase(run: EqRun, t: number): ReturnType<typeof baseAmounts> {
+  const key = JSON.stringify([run.n0, run.cat, run.warm, run.events.filter((e) => e.t <= t)]);
+  if (baseCache?.key !== key) baseCache = { key, value: baseAmounts(run, t) };
+  return baseCache.value;
+}
+
+/** MWG mit quadratischer Gleichung ab den Mengen n0 (Start oder nach dem letzten Eingriff); gibt die neue y-Position zurück. */
+function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, bottom: number, changed: boolean): number {
   const g = v.g;
   g.save();
   roundRect(g, x - 4, y, w + 8, Math.min(bottom - y, 118), 8);
@@ -209,7 +219,7 @@ function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, 
   const xe = equilibriumExtent(n0);
   const f = (q: number) => v.fmt.num(q, 2);
   const lines: string[] = [
-    v.tr('calcK'),
+    v.tr(changed ? 'calcKNew' : 'calcK'),
     `(${f(n0.ester)} + x)(${f(n0.water)} + x) / ((${f(n0.acid)} − x)(${f(n0.alc)} − x)) = 4`,
     v.tr('calcX', { x: v.fmt.num(xe, 3) }),
     v.tr('calcEq', { s: f(n0.acid - xe), a: f(n0.alc - xe), e: f(n0.ester + xe), w: f(n0.water + xe) }),

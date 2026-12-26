@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkBalance, molarMass, parseEquation } from '../src/sim-core/chem';
 import {
+  baseAmounts,
   ACIDS,
   acidFormula,
   ALCOHOLS,
@@ -239,6 +240,26 @@ describe('Gleichgewicht (von Hand gerechnet)', () => {
     expect(quotient(applyEvent(base, 'alcohol').n)).toBeLessThan(K_EST);
     expect(quotient(applyEvent(base, 'ester').n)).toBe(0);
     expect(applyEvent(base, 'water').n.water).toBe(0);
+  });
+});
+
+describe('Rechnung nach einem Eingriff', () => {
+  const n0 = { acid: 1, alc: 1, ester: 0, water: 0 };
+  it('ohne Eingriff und vor dem Eingriff zählen die Startmengen', () => {
+    expect(baseAmounts(run(n0), 5)).toEqual({ n: n0, changed: false });
+    expect(baseAmounts(run(n0, { events: [{ t: 8, kind: 'water' }] }), 5).changed).toBe(false);
+  });
+  it('nach „Wasser entfernen“ führt die Rechnung auf die Mengen, die der Verlauf erreicht', () => {
+    const r = run(n0, { events: [{ t: 8, kind: 'water' }] });
+    const base = baseAmounts(r, 8.5);
+    expect(base.changed).toBe(true);
+    expect(base.n.water).toBe(0);
+    const eq = equilibriumAmounts(base.n);
+    const curve = simulate(r, 100, 400);
+    const end = curve[curve.length - 1]!.n;
+    for (const k of ['acid', 'alc', 'ester', 'water'] as const) expect(eq[k]).toBeCloseTo(end[k], 3);
+    // vorher standen hier die Werte für die Startmengen
+    expect(Math.abs(eq.ester - equilibriumAmounts(n0).ester)).toBeGreaterThan(0.05);
   });
 });
 

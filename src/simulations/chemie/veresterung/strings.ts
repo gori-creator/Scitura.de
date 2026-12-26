@@ -51,6 +51,7 @@ export const STRINGS = {
     yield: 'Ausbeute an Ester: {y} %',
     eqSimpleNote: 'Im Gleichgewicht laufen Hin- und Rückreaktion weiter, aber gleich schnell. Der Katalysator macht beide schneller – die Endmengen bleiben gleich.',
     calcK: 'Massenwirkungsgesetz mit Umsatz x (Volumen kürzt sich):',
+    calcKNew: 'Nach dem Eingriff neu gerechnet (x zählt ab da):',
     calcX: 'quadratische Gleichung → x = {x} mol',
     calcEq: 'Gleichgewicht: Säure {s}, Alkohol {a}, Ester {e}, Wasser {w} mol',
     // Ester
@@ -173,6 +174,7 @@ export const STRINGS = {
     yield: 'Yield of ester: {y} %',
     eqSimpleNote: 'At equilibrium the forward and reverse reactions continue, but equally fast. The catalyst speeds up both – the final amounts stay the same.',
     calcK: 'Law of mass action with extent x (the volume cancels):',
+    calcKNew: 'Recalculated after the change (x counts from there):',
     calcX: 'quadratic equation → x = {x} mol',
     calcEq: 'Equilibrium: acid {s}, alcohol {a}, ester {e}, water {w} mol',
     buildTitle: 'Builder',
