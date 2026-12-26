@@ -119,8 +119,8 @@ export const mathematik: Subject = {
             slug: L('vorzeichenregeln-multiplizieren-dividieren', 'sign-rules-multiplying-dividing'),
             title: L('Vorzeichenregeln beim Multiplizieren und Dividieren', 'Sign rules for multiplying and dividing'),
             summary: L(
-              'Warum ist minus mal minus plus? Sprünge am Zahlenstrahl, ein Muster, das über die Null weiterläuft, gestrichene Schuldscheine und ein Blick zurück auf die Temperatur liefern Antworten. Mit Einmaleins-Tafel, vielen Faktoren, Potenzen und Kopfrechentraining.',
-              'Why is minus times minus plus? Jumps on the number line, a pattern that runs on past zero, cancelled IOUs and a look back at the temperature give answers. With a times table, many factors, powers and mental arithmetic practice.',
+              'Warum ist minus mal minus plus? Sprünge am Zahlenstrahl, ein Muster, das über die Null weiterläuft, gestrichene Schuldscheine und ein Blick zurück auf die Temperatur liefern Antworten. Mit Plättchen zum Addieren und Subtrahieren, Einmaleins-Tafel, vielen Faktoren, Potenzen und Übungsaufgaben.',
+              'Why is minus times minus plus? Jumps on the number line, a pattern that runs on past zero, cancelled IOUs and a look back at the temperature give answers. With counters for adding and subtracting, a times table, many factors, powers and practice tasks.',
             ),
             grades: [5, 8],
             kmk: ['M-L1', 'M-K1', 'M-K4'],
@@ -319,8 +319,8 @@ export const mathematik: Subject = {
             slug: L('lineare-ungleichungen', 'linear-inequalities'),
             title: L('Lineare Ungleichungen lösen', 'Solving linear inequalities'),
             summary: L(
-              'Wann ist 2x + 1 kleiner als 7? Zwei Geraden, eine Waage und der Zahlenstrahl zeigen alle Lösungen, die Umformungen samt umgedrehtem Zeichen stehen daneben. Außerdem: Bedingungen mit „und“ und „oder“, Tarife und Aufzüge aus dem Alltag, Halbebenen und ein Übungsmodus.',
-              'When is 2x + 1 less than 7? Two lines, a balance and the number line show all solutions, with the transformation steps including the reversed sign. Also: conditions with “and” and “or”, plans and lifts from everyday life, half-planes and a practice mode.',
+              'Wann ist 2x + 1 kleiner als 7? Zwei Geraden, eine Waage und der Zahlenstrahl zeigen alle Lösungen, die Umformungen samt umgedrehtem Zeichen stehen daneben. Am gespiegelten Zahlenstrahl sieht man, warum sich das Zeichen umdreht. Außerdem: Bedingungen mit „und“ und „oder“, Tarife und Aufzüge aus dem Alltag, Halbebenen und ein Übungsmodus.',
+              'When is 2x + 1 less than 7? Two lines, a balance and the number line show all solutions, with the transformation steps including the reversed sign. A mirrored number line shows why the sign reverses. Also: conditions with “and” and “or”, plans and lifts from everyday life, half-planes and a practice mode.',
             ),
             grades: [6, 9],
             kmk: ['M-L4', 'M-L1', 'M-K5'],
@@ -359,6 +359,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['lineares Gleichungssystem', 'LGS', 'Schnittpunkt', 'grafisches Lösungsverfahren', 'Gerade', 'parallel', 'identisch', 'Lösungsmenge', 'Probe', 'Gleichsetzungsverfahren', 'Tarifvergleich'],
               ['system of linear equations', 'simultaneous equations', 'intersection', 'graphical method', 'line', 'parallel', 'coincident', 'solution set', 'check', 'tariff comparison'],
+            ),
+          },
+          {
+            id: 'lineare-optimierung',
+            status: 'ready',
+            slug: L('lineare-optimierung', 'linear-programming'),
+            title: L('Lineare Optimierung', 'Linear programming'),
+            summary: L(
+              'Wie viele Tische und Stühle bringen den größten Gewinn? Aus Texten werden Ungleichungen, daraus ein Planungsvieleck und eine Zielgerade. Mit ganzen Zahlen, Sonderfällen und Übungsaufgaben.',
+              'How many tables and chairs bring the biggest profit? Texts become inequalities, then a feasible polygon and an objective line. With whole numbers, special cases and practice tasks.',
+            ),
+            grades: [8, 10],
+            kmk: ['M-L4', 'M-K3', 'M-K2', 'M-K4'],
+            keywords: L(
+              ['lineare Optimierung', 'Planungsvieleck', 'Planungsbereich', 'Ungleichungssystem', 'Halbebene', 'Zielfunktion', 'Zielgerade', 'Maximum', 'Minimum', 'Gewinn', 'Kosten', 'Nebenbedingungen', 'ganzzahlig'],
+              ['linear programming', 'feasible region', 'feasible polygon', 'system of inequalities', 'half-plane', 'objective function', 'objective line', 'maximum', 'minimum', 'profit', 'cost', 'constraints', 'integer'],
             ),
           },
           {
@@ -437,6 +453,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Viereck', 'Haus der Vierecke', 'Quadrat', 'Rechteck', 'Raute', 'Parallelogramm', 'Trapez', 'gleichschenkliges Trapez', 'Drachenviereck', 'parallel', 'Symmetrieachse', 'punktsymmetrisch', 'Diagonale', 'Eigenschaften'],
               ['quadrilateral', 'square', 'rectangle', 'rhombus', 'parallelogram', 'trapezium', 'trapezoid', 'isosceles trapezium', 'kite', 'parallel', 'line of symmetry', 'point symmetry', 'diagonal', 'properties'],
+            ),
+          },
+          {
+            id: 'optische-taeuschungen',
+            status: 'ready',
+            slug: L('optische-taeuschungen', 'optical-illusions'),
+            title: L('Optische Täuschungen', 'Optical illusions'),
+            summary: L(
+              'Längen, Größen und parallele Linien nachmessen statt dem Auge trauen; unmögliche Figuren, Kippfiguren, Tangram und das verschwundene Quadrat.',
+              'Measure lengths, sizes and parallel lines instead of trusting your eye; impossible figures, ambiguous figures, tangram and the vanishing square.',
+            ),
+            grades: [5, 7],
+            kmk: ['M-L4', 'M-L2', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['optische Täuschung', 'Müller-Lyer', 'Ebbinghaus', 'Zöllner', 'Hering', 'Kaffeehauswand', 'Poggendorff', 'parallel', 'messen', 'Penrose-Dreieck', 'unmögliche Figur', 'Necker-Würfel', 'Tangram', 'Legespiel', 'verschwundenes Quadrat', 'Kongruenz', 'Flächeninhalt', 'Steigung'],
+              ['optical illusion', 'Müller-Lyer', 'Ebbinghaus', 'Zöllner', 'Hering', 'café wall', 'Poggendorff', 'parallel', 'measuring', 'Penrose triangle', 'impossible figure', 'Necker cube', 'tangram', 'tiling puzzle', 'missing square', 'congruence', 'area', 'slope'],
             ),
           },
         ]),
@@ -609,6 +641,22 @@ export const mathematik: Subject = {
             keywords: L(
               ['Streckfaktor', 'ähnlich', 'Ähnlichkeit', 'zentrische Streckung', 'Vergrößerung', 'Verkleinerung', 'Flächeninhalt', 'Oberfläche', 'Volumen', 'Einheitswürfel', 'Quadrat', 'Würfel', 'Quader', 'Kubikwurzel', 'Maßstab', 'Pizza', 'Oberfläche zu Volumen'],
               ['scale factor', 'similar', 'similarity', 'enlargement', 'reduction', 'area', 'surface area', 'volume', 'unit cube', 'square', 'cube', 'cuboid', 'cube root', 'scale', 'pizza', 'surface to volume'],
+            ),
+          },
+          {
+            id: 'goldener-schnitt',
+            status: 'ready',
+            slug: L('goldener-schnitt', 'golden-ratio'),
+            title: L('Der goldene Schnitt', 'The golden ratio'),
+            summary: L(
+              'Eine Strecke so teilen, dass zwei Verhältnisse gleich sind: konstruieren, im Fünfeck und bei Fibonacci-Zahlen wiederfinden und nachmessen, was wirklich golden ist.',
+              'Divide a segment so that two ratios are equal: construct it, find it in the pentagon and in Fibonacci numbers, and measure what is really golden.',
+            ),
+            grades: [9, 10],
+            kmk: ['M-L4', 'M-L3', 'M-K2', 'M-K5'],
+            keywords: L(
+              ['goldener Schnitt', 'goldene Zahl', 'Phi', 'φ', 'Teilverhältnis', 'Konstruktion', 'Zirkel und Lineal', 'goldenes Rechteck', 'Spirale', 'Fünfeck', 'Pentagramm', 'goldenes Dreieck', 'Fibonacci', 'goldener Winkel', 'Blattstellung', 'DIN A4', 'Kettenbruch', 'quadratische Gleichung', 'Ähnlichkeit'],
+              ['golden ratio', 'golden section', 'phi', 'φ', 'division', 'construction', 'compass and ruler', 'golden rectangle', 'spiral', 'pentagon', 'pentagram', 'golden triangle', 'Fibonacci', 'golden angle', 'phyllotaxis', 'A4', 'continued fraction', 'quadratic equation', 'similarity'],
             ),
           },
         ]),
@@ -1848,6 +1896,22 @@ export const mathematik: Subject = {
           },
         ]),
         topic('weiterfuehrend', L('Weiterführend (Hochschule)', 'Further topics (university)'), [
+          {
+            id: 'funktionen-zwei-variablen',
+            status: 'ready',
+            slug: L('funktionen-zwei-veraenderliche', 'functions-of-two-variables'),
+            title: L('Funktionen mit zwei Veränderlichen', 'Functions of two variables'),
+            summary: L(
+              'Hängt ein Wert von x und y ab, ist sein Graph eine Fläche im Raum. Höhenlinien, Schnittkurven, partielle Ableitungen, Gradient, Tangentialebene und Sattelpunkte zum Drehen und Ausprobieren.',
+              'If a value depends on x and y, its graph is a surface in space. Contour lines, sections, partial derivatives, gradient, tangent plane and saddle points to rotate and explore.',
+            ),
+            grades: [12, 13],
+            kmk: ['M-L4', 'M-L3', 'M-K4', 'M-K5'],
+            keywords: L(
+              ['Funktion mit zwei Veränderlichen', 'Fläche im Raum', 'Höhenlinien', 'Richtungsableitung', 'Tangentialebene', 'Nebenbedingung', 'Schnittkurve', 'partielle Ableitung', 'Gradient', 'Sattelpunkt', 'Paraboloid', 'Hochpunkt', 'Tiefpunkt', 'Tangente', '3D'],
+              ['function of two variables', 'surface in space', 'contour lines', 'directional derivative', 'tangent plane', 'constraint', 'section curve', 'partial derivative', 'gradient', 'saddle point', 'paraboloid', 'maximum', 'minimum', 'tangent', '3D'],
+            ),
+          },
           {
             id: 'taylor-polynome',
             status: 'ready',
