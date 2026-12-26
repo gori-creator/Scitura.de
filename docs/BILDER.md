@@ -8455,6 +8455,8 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 
 - `src/assets/sims/loeslichkeitsprodukt/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
 
+- `src/assets/sims/ph-wert/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
 
 Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
