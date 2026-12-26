@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, roundRect, Surface, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
 import { derivative, evaluate, hasX, mul, parse, sameFunction, simplify, sub, toText, type Expr } from '../../../sim-core/expr';
 import { definite, expAnsatz, integrate, NotIntegrable, simpson, type Ansatz, type IntRule, type IntStep } from './model';
 
@@ -44,6 +45,9 @@ const ORIGIN: Record<IntRule, { rule: Loc; formula: string }> = {
 
 /** Grundintegrale (eine Zeile ohne weitere Teile). */
 const BASIC: IntRule[] = ['const', 'power', 'recip', 'exp', 'sin', 'cos', 'sqrt'];
+
+/** Regeln in der Übersicht beim Prüfen. */
+const RULE_ROWS: IntRule[] = ['power', 'sum', 'factor', 'linear', 'subst', 'parts'];
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const GREEK = ['γ', 'β', 'α', 'δ'];
@@ -141,6 +145,7 @@ export default defineSimulation({
   ],
   strings: {
     de: {
+      rulesT: 'Die Regeln zum Nachschlagen',
       canvas: 'Links die Stammfunktion Schritt für Schritt, rechts oben der Graph von f mit der Fläche zwischen a und b, rechts unten die Stammfunktion F + C mit dem Höhenunterschied F(b) − F(a).',
       given: 'f(x) =',
       anti: 'F(x) =',
@@ -193,6 +198,7 @@ export default defineSimulation({
       diff: 'F(b) − F(a)',
     },
     en: {
+      rulesT: 'The rules at a glance',
       canvas: 'On the left the antiderivative step by step, top right the graph of f with the area between a and b, bottom right the antiderivative F + C with the height difference F(b) − F(a).',
       given: 'f(x) =',
       anti: 'F(x) =',
@@ -658,10 +664,7 @@ export default defineSimulation({
 
     function segWidth(g: CanvasRenderingContext2D, segs: Seg[], size: number): number {
       let w = 0;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${size}px ${th().font}`;
-        w += g.measureText(sg.s).width;
-      }
+      for (const sg of raiseSplit(segs)) w += measureRich(g, sg.up ? `^(${sg.s})` : sg.s, { size, family: th().font, weight: sg.w ?? 500, color: '' });
       return w;
     }
     /** Zeile aus Teilen; zu breit → Schrift kleiner, notfalls Umbruch an Teilen. Liefert die Höhe. */
@@ -674,18 +677,19 @@ export default defineSimulation({
       g.textAlign = 'left';
       let cx = x;
       let cy = y;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
+      for (const sg of raiseSplit(segs)) {
+        const style = { size: s, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text };
+        const lift = (t: string) => (sg.up ? `^(${t})` : t);
         // sehr lange Teile an Leerzeichen aufteilen
-        const words = g.measureText(sg.s).width > maxW * 0.6 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s];
+        const long = measureRich(g, lift(sg.s), style) > maxW * 0.6;
+        const words = long ? protectRaised(sg.s).match(/[^ ]+ *| +/g) ?? [] : [sg.s];
         for (const wd of words) {
-          const w = g.measureText(wd).width;
+          const w = measureRich(g, lift(wd), style);
           if (cx + w > x + maxW && cx > x + 20) {
             cx = x + 18;
             cy += s * 1.4;
           }
-          g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          rich(g, lift(wd), cx, cy, style);
           cx += w;
         }
       }
@@ -860,6 +864,46 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
     /* Karte zeichnen                                                  */
     /* -------------------------------------------------------------- */
+
+    /**
+     * Übersicht zum Nachschlagen: Name links, Formel rechts (bzw. darunter).
+     * Gezeichnet werden nur so viele Zeilen, wie bis `bottom` passen.
+     */
+    function ruleSheet(g: CanvasRenderingContext2D, x: number, y: number, maxW: number, bottom: number, title: string, rows: { name: string; formula: string; on: boolean }[]): void {
+      const t = th();
+      const name = { size: 12.5, family: t.font, weight: 700, color: t.text };
+      const formula = { size: 13, family: t.font, weight: 500, color: t.muted };
+      const col = Math.max(...rows.map((r) => measureRich(g, r.name, name))) + 14;
+      const oneLine = rows.every((r) => col + measureRich(g, r.formula, formula) <= maxW - 8);
+      const lh = oneLine ? 25 : 33;
+      const room = Math.floor((bottom - y - 26) / lh);
+      if (room < Math.min(3, rows.length)) return;
+      // Die markierte Regel steht vorn, falls nicht alle Zeilen passen
+      const list = room < rows.length ? [...rows].sort((a, b) => Number(b.on) - Number(a.on)) : rows;
+      const shown = list.slice(0, room);
+      g.save();
+      g.strokeStyle = withAlpha(t.text, 0.14);
+      g.fillStyle = withAlpha(t.text, t.dark ? 0.04 : 0.025);
+      roundRect(g, x - 8, y, maxW + 16, 26 + shown.length * lh + 4, 10);
+      g.fill();
+      g.stroke();
+      g.restore();
+      rich(g, title, x, y + 15, { ...name, color: t.muted });
+      shown.forEach((r, i) => {
+        const top = y + 28 + i * lh;
+        if (r.on) {
+          g.save();
+          g.fillStyle = withAlpha(COL.u(), t.dark ? 0.24 : 0.13);
+          roundRect(g, x - 5, top, maxW + 10, lh - 2, 6);
+          g.fill();
+          g.restore();
+        }
+        const cy = top + (oneLine ? lh / 2 : 10);
+        rich(g, r.name, x, cy, { ...name, color: r.on ? COL.u() : t.text });
+        const size = Math.min(13, (13 * (maxW - (oneLine ? col : 0))) / measureRich(g, r.formula, formula));
+        rich(g, r.formula, oneLine ? x + col : x, oneLine ? cy : top + 24, { ...formula, size });
+      });
+    }
 
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
@@ -1149,9 +1193,12 @@ export default defineSimulation({
         }
         if (!ok) {
           y += segLine(g, [{ s: tr('hint', { rule: `${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}` }), c: t.muted }], x, y, maxW, size - 1.5);
-          segLine(g, [{ s: tr('wrongGraph'), c: t.muted }], x, y + 2, maxW, size - 1.5);
+          y += segLine(g, [{ s: tr('wrongGraph'), c: t.muted }], x, y + 2, maxW, size - 1.5);
         }
       }
+      // Platz bis zum Ergebnisfeld: die Regeln zum Nachschlagen
+      const bottom = R.y + R.h - (p.show ? resultHeight(size) + size * 0.8 : 14);
+      ruleSheet(g, x, y + 6, maxW, bottom, ctx.t('rulesT'), RULE_ROWS.map((r) => ({ name: RULES[r].name[ctx.lang], formula: RULES[r].formula, on: verdict?.ok === false && top.rule === r })));
       if (p.show) drawResult(g, R, x, R.y + R.h - resultHeight(size), maxW, size, 1);
     }
 
@@ -1178,9 +1225,6 @@ export default defineSimulation({
     /* Ergebnisse                                                      */
     /* -------------------------------------------------------------- */
 
-    function esc(s: string): string {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
     function updateReadouts(): void {
       if (!st.ok) {
         ctx.readout('f', st.msg);
@@ -1188,10 +1232,10 @@ export default defineSimulation({
         ctx.readout('int', approx !== null ? `≈ ${N(approx, 4)} (${tr('numeric', { v: N(approx, 4) })})` : null);
         return;
       }
-      ctx.readout('f', { html: `<var>f</var>(<var>x</var>) = ${esc(T(st.fs))}` });
+      ctx.readout('f', { html: `<var>f</var>(<var>x</var>) = ${htmlRich(T(st.fs))}` });
       const top = st.steps[0];
-      ctx.readout('rule', top ? `${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}` : '–');
-      ctx.readout('F', { html: `<var>F</var>(<var>x</var>) = ${esc(T(st.F))} + <var>C</var>` });
+      ctx.readout('rule', top ? { html: htmlRich(`${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}`) } : '–');
+      ctx.readout('F', { html: `<var>F</var>(<var>x</var>) = ${htmlRich(T(st.F))} + <var>C</var>` });
       if (!integral) ctx.readout('int', tr('undefinedInt'));
       else ctx.readout('int', `${N(integral.value, 4)} (${tr('numeric', { v: N(integral.numeric, 4) })})`);
     }

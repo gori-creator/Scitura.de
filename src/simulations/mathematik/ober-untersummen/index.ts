@@ -14,6 +14,9 @@ import {
   type SumKind,
   type SumTask,
 } from './model';
+import { drawChart, drawTextCard, drawTiles, type Line, type Series, type Tile } from './cards';
+import { drawTankScene } from './tank';
+import { rich, measureRich } from './rich';
 
 const L = (de: string, en: string) => ({ de, en });
 const VIEW: Record<FunctionId, { x: [number, number]; y: [number, number] }> = {
@@ -35,6 +38,8 @@ const START: Record<FunctionId, [number, number]> = { x2: [0, 2], sqrt: [0, 9], 
 export default defineSimulation({
   id: 'ober-untersummen',
   dragHint: true,
+  images: { tank: 'wassertank.webp' },
+  layout: { aspect: 1.6, aspectNarrow: 0.55 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -140,6 +145,14 @@ export default defineSimulation({
       mid: 'Mittelsumme',
       trapez: 'Trapezsumme',
       diff: 'Differenz',
+      gap: 'Abstand',
+      exactTile: 'Integral (exakt)',
+      water: 'Wassermenge',
+      hidden: 'verdeckt',
+      course: 'Verlauf über n',
+      courseHidden: 'Die Ergebnisse sind verdeckt.',
+      noteBoth: 'Je größer n, desto enger rücken Unter- und Obersumme zusammen.',
+      noteOne: 'Je größer n, desto näher kommt die Summe dem Integral.',
       sumText: '{name} mit n = {n}: {v}',
       tank: 'Becken',
       rateAxis: 'r in l/min',
@@ -178,6 +191,14 @@ export default defineSimulation({
       mid: 'Midpoint sum',
       trapez: 'Trapezoidal sum',
       diff: 'Difference',
+      gap: 'Gap',
+      exactTile: 'Integral (exact)',
+      water: 'Amount of water',
+      hidden: 'hidden',
+      course: 'Change with n',
+      courseHidden: 'The results are hidden.',
+      noteBoth: 'The larger n is, the closer lower and upper sum get.',
+      noteOne: 'The larger n is, the closer the sum gets to the integral.',
       sumText: '{name} with n = {n}: {v}',
       tank: 'Tank',
       rateAxis: 'r in l/min',
@@ -216,16 +237,24 @@ export default defineSimulation({
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     /** Höhe der Aufgabenkarte über dem Graphen (nur beim Üben). */
     const stripH = () => (p.mode === 'quiz' ? (surface.width < 520 ? 150 : 104) : 0);
-    /** Breite des Beckens rechts neben dem Graphen (nur beim Zufluss). */
-    const tankW = (w: number) => (p.mode === 'fill' ? Math.round(Math.min(240, Math.max(104, w * 0.26))) : 0);
+    /** Aufteilung: Graph links (am Handy oben), daneben Karten bzw. Becken. */
+    function layout(w: number, h: number): { wide: boolean; plot: Rect; col: Rect } {
+      if (p.mode === 'quiz') {
+        const s = stripH();
+        return { wide: true, plot: { x: 0, y: s, w, h: h - s }, col: { x: 0, y: 0, w: 0, h: 0 } };
+      }
+      if (w >= 640) {
+        const colW = Math.round(Math.min(340, Math.max(250, w * 0.34)));
+        return { wide: true, plot: { x: 0, y: 0, w: w - colW - 6, h }, col: { x: w - colW, y: 6, w: colW - 6, h: h - 12 } };
+      }
+      const ph = Math.round(h * (p.mode === 'fill' ? 0.52 : 0.55));
+      return { wide: false, plot: { x: 0, y: 0, w, h: ph }, col: { x: 4, y: ph + 6, w: w - 8, h: h - ph - 10 } };
+    }
     const plot = new Plot(surface, {
       x: VIEW.x2.x,
       y: VIEW.x2.y,
       equalAspect: false,
-      region: (w, h) => {
-        const s = stripH();
-        return { x: 0, y: s, w: w - tankW(w), h: h - s };
-      },
+      region: (w, h) => layout(w, h).plot,
     });
     const profile = () => PROFILES[(p.prof as ProfileId) in PROFILES ? (p.prof as ProfileId) : 'const'];
     const FILL_Y: Record<ProfileId, [number, number]> = { const: [-0.9, 4.6], linear: [-0.9, 6.9], wave: [-0.9, 5.9], outflow: [-6.9, 4.9] };
@@ -377,86 +406,92 @@ export default defineSimulation({
       }
     }
 
-    function drawTank(): void {
-      const g = surface.g;
+    function drawFillCards(): void {
       const theme = ctx.theme;
       const pr = profile();
       const t = timeNow();
       const v = volume(pr, t);
-      const W = surface.width;
-      const H = surface.height;
-      const tw = tankW(W);
-      const x = W - tw + 16;
-      const w = tw - 32;
-      const top = 54;
-      const bottom = H - 40;
-      const cap = 40;
-      const level = bottom - ((bottom - top) * Math.max(0, Math.min(cap, v))) / cap;
-      // Titel
-      g.font = `700 14px ${theme.font}`;
-      g.fillStyle = theme.text;
-      g.textAlign = 'center';
-      g.textBaseline = 'alphabetic';
-      g.fillText(ctx.t('tank'), x + w / 2, 26);
-      // Wasser
-      g.save();
-      roundRect(g, x, top, w, bottom - top, 10);
-      g.clip();
-      g.fillStyle = withAlpha(theme.series[5]!, 0.45);
-      g.fillRect(x, level, w, bottom - level);
-      g.strokeStyle = theme.series[5]!;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(x, level);
-      g.lineTo(x + w, level);
-      g.stroke();
-      g.restore();
-      // Rand und Skala (alle 10 l)
-      roundRect(g, x, top, w, bottom - top, 10);
-      g.strokeStyle = theme.text;
-      g.lineWidth = 2;
-      g.stroke();
-      g.font = `11px ${theme.font}`;
-      g.textAlign = 'right';
-      g.textBaseline = 'middle';
-      for (let l = 0; l <= cap; l += 10) {
-        const y = bottom - ((bottom - top) * l) / cap;
-        g.strokeStyle = withAlpha(theme.text, 0.5);
-        g.lineWidth = 1;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.lineTo(x + 8, y);
-        g.stroke();
-        g.fillStyle = theme.muted;
-        g.fillText(String(l), x - 4, y);
-      }
-      // Zu- bzw. Abfluss als Pfeil
+      const { wide, col } = layout(surface.width, surface.height);
+      const g = surface.g;
+      const sceneW = wide ? col.w : Math.round(col.w * 0.44);
+      const sceneH = wide ? Math.round(col.h * 0.64) : col.h;
       const rate = pr.rate(t);
-      if (Math.abs(rate) > 0.05) {
-        g.strokeStyle = rate > 0 ? theme.series[0]! : theme.series[1]!;
-        g.lineWidth = Math.min(8, 2 + Math.abs(rate));
-        g.lineCap = 'round';
-        const cx = x + w / 2;
-        const [y0, y1] = rate > 0 ? [top - 16, Math.min(level - 6, top + 26)] : [bottom - 4, bottom + 26];
-        g.beginPath();
-        g.moveTo(cx, y0);
-        g.lineTo(cx, y1);
-        g.stroke();
-        g.fillStyle = g.strokeStyle;
-        g.beginPath();
-        g.moveTo(cx - 7, y1 - 4);
-        g.lineTo(cx + 7, y1 - 4);
-        g.lineTo(cx, y1 + 6);
-        g.closePath();
-        g.fill();
+      const showRate = !ctx.isHidden('exact');
+      drawTankScene(g, theme, { x: col.x, y: col.y, w: sceneW, h: sceneH }, ctx.images.get('tank'), {
+        title: ctx.t('tank'),
+        volume: tr('liters', { v: fmt.num(v, 1) }),
+        value: v,
+        rate,
+        rateText: `${ctx.t(rate > 0 ? 'inflow' : 'outflowLabel')}${showRate ? ` ${fmt.num(Math.abs(rate), 2)} l/min` : ''}`,
+        water: theme.series[5]!,
+        inColor: theme.series[0]!,
+        outColor: theme.series[1]!,
+      });
+      const est = pr.v0 + strips(pr.rate, 0, 10, p.n, 'left').reduce((sum, st) => sum + st.h0 * Math.max(0, Math.min(st.x1, t) - st.x0), 0);
+      const lines: Line[] = [
+        { text: `V(t) = ${fmt.num(pr.v0, 0)} + ∫ r(t) dt`, muted: true },
+        { text: `V(${fmt.num(t, 1)}) ≈ ${fmt.num(v, 2)} l`, big: true },
+      ];
+      if (t > 0 && !ctx.isHidden('sum')) lines.push({ text: tr('estimate', { n: p.n, v: fmt.num(est, 2) }), color: theme.series[0] });
+      if (showRate) lines.push({ text: tr('rateNow', { t: fmt.num(t, 1), r: fmt.num(rate, 2) }), muted: true });
+      const card: Rect = wide ? { x: col.x, y: col.y + sceneH + 8, w: col.w, h: col.h - sceneH - 8 } : { x: col.x + sceneW + 8, y: col.y, w: col.w - sceneW - 8, h: col.h };
+      drawTextCard(g, theme, card, ctx.t('water'), theme.series[5]!, lines);
+    }
+
+    /* ───────────── Summen: Karten ───────────── */
+
+    function drawSumCards(): void {
+      const theme = ctx.theme;
+      const g = surface.g;
+      const { col } = layout(surface.width, surface.height);
+      const f = def().f;
+      const a = lo();
+      const b = hi();
+      const sumHidden = ctx.isHidden('sum');
+      const exactHidden = ctx.isHidden('exact');
+      const colors = { lower: theme.series[0]!, upper: theme.series[3]!, one: theme.series[0]!, exact: theme.series[2]! };
+      const value = (k: SumKind, n: number) => sumOf(strips(f, a, b, n, k, crit()));
+      const short = (k: string) => (k === 'lower' ? 'U' : k === 'upper' ? 'O' : '');
+      const name = (k: string) => (short(k) ? `${ctx.t(k)} ${short(k)}_{${p.n}}` : ctx.t(k));
+      const exact = exactIntegral(def(), a, b);
+      const exactTile: Tile = { label: tr('exactTile', {}), value: exactHidden ? null : fmt.num(exact, 4), color: colors.exact };
+      // Tiefgestelltes n als kleine Schreibweise ohne „_“
+      const sub = (s: string) => s.replace(/_\{(\d+)\}/g, (_, d: string) => d.replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[+c]!));
+      let tiles: Tile[];
+      let kindList: SumKind[];
+      if (p.kind === 'both') {
+        kindList = ['lower', 'upper'];
+        const low = value('lower', p.n);
+        const up = value('upper', p.n);
+        tiles = [
+          { label: sub(name('lower')), value: sumHidden ? null : fmt.num(low, 4), color: colors.lower, swatch: 0.45 },
+          { label: sub(name('upper')), value: sumHidden ? null : fmt.num(up, 4), color: colors.lower, swatch: 0.12 },
+          { label: sub(`${ctx.t('gap')} O_{${p.n}} − U_{${p.n}}`), value: sumHidden ? null : fmt.num(up - low, 4), color: colors.upper },
+          exactTile,
+        ];
+      } else {
+        kindList = [p.kind as SumKind];
+        tiles = [{ label: sub(name(p.kind)), value: sumHidden ? null : fmt.num(value(kindList[0]!, p.n), 4), color: colors.one, swatch: 0.32 }, exactTile];
       }
-      // Menge
-      g.font = `700 15px ${theme.font}`;
-      g.fillStyle = theme.text;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      const ly = Math.max(top + 14, Math.min(bottom - 14, level - 14));
-      g.fillText(tr('liters', { v: fmt.num(v, 1) }), x + w / 2 + 6, ly);
+      const bottom = drawTiles(g, theme, col, tiles, ctx.t('hidden'));
+      const h = col.y + col.h - bottom - 8;
+      if (h < 92) return;
+      const ns = [...new Set([1, 2, 4, 8, 16, 32, 64, 128, p.n])].sort((x, y) => x - y);
+      const series: Series[] = kindList.map((k) => ({
+        label: sub(short(k) ? `${short(k)}_{n}` : ctx.t(k)).replace('_{n}', 'ₙ'),
+        color: kindList.length === 2 ? colors[k as 'lower' | 'upper'] : colors.one,
+        values: ns.map((n) => value(k, n)),
+      }));
+      drawChart(g, theme, { x: col.x, y: bottom + 8, w: col.w, h }, {
+        title: ctx.t('course'),
+        ns,
+        current: p.n,
+        series,
+        exact: exactHidden ? null : { label: '∫', value: exact },
+        note: ctx.t(p.kind === 'both' ? 'noteBoth' : 'noteOne'),
+        veiled: sumHidden || ctx.isHidden('table') ? ctx.t('courseHidden') : null,
+        fmt: (v) => fmt.num(v, 2),
+      });
     }
 
     /* ───────────── Üben ───────────── */
@@ -660,7 +695,7 @@ export default defineSimulation({
           else drawQuiz();
           plot.end();
           if (p.mode === 'fill') {
-            drawTank();
+            drawFillCards();
             if (run.running) updateFillReadouts();
             else if (wasRunning) {
               wasRunning = false;
@@ -718,12 +753,13 @@ export default defineSimulation({
         const r = plot.rect;
         const label = `f(x) = ${ctx.lang === 'de' ? def().term : def().term.replace(',', '.')}`;
         const g = surface.g;
-        g.font = `700 15px ${theme.font}`;
+        const style = { size: 16, family: theme.font, weight: 700, color: theme.text };
         g.fillStyle = withAlpha(theme.bg, 0.9);
-        roundRect(g, r.x + 8, r.y + 8, g.measureText(label).width + 18, 28, 8);
+        roundRect(g, r.x + 8, r.y + 6, measureRich(g, label, style) + 18, 34, 8);
         g.fill();
-        plot.textPx(r.x + 17, r.y + 22, label, { color: theme.text, size: 15, weight: 'bold', align: 'left', halo: false });
+        rich(g, label, r.x + 17, r.y + 26, style);
         plot.end();
+        drawSumCards();
         if (split.running) ctx.requestRender();
       },
 
