@@ -401,6 +401,9 @@ describe('Teilchenreaktor', () => {
 });
 
 describe('Moleküle der Simulation', () => {
+  it('zeichnet die Ionen der Heterolyse ohne zusätzliche H-Atome', () => {
+    for (const x of HALOGENS) for (const kind of ['Xplus', 'Xminus'] as const) expect(halogenMolecule(kind, x).atoms.map((a) => a.el)).toEqual([x]);
+  });
   it('Halogen-Moleküle haben die richtigen Atome und Radikale', () => {
     for (const x of HALOGENS) {
       expect(elementCounts(halogenMolecule('CH3X', x))).toEqual({ C: 1, H: 3, [x]: 1 });

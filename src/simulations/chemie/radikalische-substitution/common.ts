@@ -313,7 +313,8 @@ export function halogenMolecule(kind: 'X2' | 'HX' | 'CH3X' | 'X' | 'CH2X' | 'CH2
     case 'X':
       return mol({ id, name: L(`${x}·`, `${x}·`), formula: `${x}·`, atoms: [[x, 0, 0, { radical: 1 }]], bonds: [] });
     case 'Xplus':
-      return mol({ id, name: L(`${x}+`, `${x}+`), formula: `${x}^+`, atoms: [[x, 0, 0, { charge: 1 }]], bonds: [] });
+      // h: 0 – sonst ergänzt der Baukasten zwei H-Atome (H₂Cl⁺ statt Cl⁺)
+      return mol({ id, name: L(`${x}+`, `${x}+`), formula: `${x}^+`, atoms: [[x, 0, 0, { charge: 1, h: 0 }]], bonds: [] });
     case 'Xminus':
       return mol({ id, name: L(`${x}-`, `${x}-`), formula: `${x}^-`, atoms: [[x, 0, 0, { charge: -1 }]], bonds: [] });
     case 'CH2X':
