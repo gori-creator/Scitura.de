@@ -8447,6 +8447,9 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
+
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
 
 Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
