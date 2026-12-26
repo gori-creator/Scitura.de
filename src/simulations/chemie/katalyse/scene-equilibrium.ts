@@ -126,7 +126,9 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
   const cU = runAt(s.uncat, s.t);
   const cC = runAt(s.cat, s.t);
   // zwei Kolben mit Teilchen (Ester als Punkte, Säure als Ringe)
-  const flaskH = Math.max(70, Math.min(130, r.h * 0.3));
+  // niedrige Karte (Handy): kleinere Kolben, damit die Tabelle Platz hat
+  const low = r.h < 360;
+  const flaskH = low ? Math.max(52, Math.min(80, r.h * 0.2)) : Math.max(70, Math.min(130, r.h * 0.3));
   const fw = Math.min(150, (w - 20) / 2);
   const cols = [v.th.series[1]!, v.th.series[2]!];
   [cU, cC].forEach((c, i) => {
@@ -134,7 +136,7 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
     flask(v, { x: fx, y, w: fw, h: flaskH }, c, s.alcohol, cols[i]!, i);
     label(v, v.tr(i === 0 ? 'legUncat' : 'legAcid'), fx + fw / 2, y + flaskH + 10, { size: 11.5, align: 'center', color: v.th.muted });
   });
-  y += flaskH + 32;
+  y += flaskH + (low ? 26 : 32);
   // Legende der Teilchen
   {
     let lx = x0;
@@ -164,7 +166,7 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
       g.restore();
       lx += 14 + label(v, text, lx + 12, y, { size: 11, color: v.th.muted }) + 12;
     }
-    y += 16;
+    y += low ? 10 : 16;
   }
   if (s.simple) {
     paragraph(v, v.tr('eqSimple'), x0, y, w, { size: 12.5, maxLines: 6 });
@@ -175,7 +177,8 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
   const rate = (x: number) => (s.numbers ? v.fmt.fixed(x * 1000, 2) : x > 0 ? '·' : '0');
   const q = (x: number) => (Number.isFinite(x) ? v.fmt.fixed(x, 2) : '∞');
   // Tabelle (Kopf + 4 Zeilen) nur, wenn sie ganz in die Karte passt
-  if (y + 5 * 20 > r.y + r.h - 8) return;
+  const rowH = low ? 17 : 20;
+  if (y + 5 * rowH > r.y + r.h - 4) return;
   const h = table(
     v,
     x0,
@@ -189,7 +192,7 @@ function drawState(v: View, r: Rect, s: EquilibriumView): void {
       [v.tr('rowVb'), rate(rU.back), rate(rC.back)],
       ['Q', q(rU.q), q(rC.q)],
     ],
-    { size: 12, align: ['left', 'right', 'right'] },
+    { size: 12, rowH, align: ['left', 'right', 'right'] },
   );
   y += h + 10;
   paragraph(v, v.tr('eqExplain', { k: v.fmt.num(K_ESTER, 0), f: v.fmt.num(CAT_FACTOR, 0) }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: Math.min(6, Math.floor((r.y + r.h - y - 6) / 16)), whole: true });

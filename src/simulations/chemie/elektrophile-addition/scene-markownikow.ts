@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawMolecule, fitMolecule, moleculeLayout, type Molecule } from '../../../sim-core/chem';
-import { alkeneMolecule, card, cardTitle, cationMolecule, equationText, hbar, label, loc, markovnikovMolecule, paragraph, pill, type Substituent, type View } from './common';
+import { alkeneMolecule, card, cardTitle, cationMolecule, equationText, hbar, label, loc, markovnikovMolecule, measure, paragraph, pill, plate, type Substituent, type View } from './common';
 import {
   ACTIVATION_GAP,
   ALKENE_FORMULA,
@@ -176,4 +176,22 @@ export function drawMarkovnikov(v: View, r: Rect, s: MarkView): void {
     const ratio = markovnikovRatio(s.alkene);
     sy += paragraph(v, v.tr('mkModel', { e: v.fmt.num(ACTIVATION_GAP[s.alkene], 0), r: ratio > 1e5 ? v.fmt.num(ratio / 1e6, 1) + ' · 10⁶' : v.fmt.num(ratio, 0) }), sideR.x + 14, sy, sideR.w - 28, { size: 11.5, color: v.th.muted, maxLines: 4 });
   }
+  if (!revealed) drawPreview(v, { x: sideR.x + 8, y: sy, w: sideR.w - 16, h: Math.min(190, sideR.y + sideR.h - sy - 8) }, prof.M, prof.anti);
+}
+
+/**
+ * Blasse Vorschau des Energieprofils: nur eine Kurve aus den Mittelwerten
+ * beider Wege, ohne Beschriftung der Stufen – so verrät sie die Lösung nicht.
+ */
+function drawPreview(v: View, r: Rect, a: ReturnType<typeof markovnikovProfiles>['M'], b: ReturnType<typeof markovnikovProfiles>['anti']): void {
+  if (r.h < 70) return;
+  const stages = a.map((st, i) => ({ ...st, energy: (st.energy + (b[i]?.energy ?? st.energy)) / 2 }));
+  v.g.save();
+  v.g.globalAlpha = 0.3;
+  drawProfile(v, r, { stages, color: v.th.muted, labels: false, small: true });
+  v.g.restore();
+  const text = v.tr('preview');
+  const w = measure(v, text, 12, 650) + 16;
+  plate(v, { x: r.x + r.w - w - 6, y: r.y + 4, w, h: 22 });
+  label(v, text, r.x + r.w - w / 2 - 6, r.y + 15, { size: 12, weight: 650, color: v.th.muted, align: 'center' });
 }

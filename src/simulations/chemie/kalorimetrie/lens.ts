@@ -6,6 +6,7 @@
  * löst sich auf, Cu²⁺ wird zu Cu, H⁺ wird zu H₂.
  */
 import { subText, withAlpha } from '../../../sim-core';
+import { plate } from './util';
 import { atomColorsFor, drawSpecies, drawSphere, drawSphereShadow, drawWaterMolecule, labelColorOn, metalSurfaceColor, mixColor, parseSpecies, type ChemTheme } from '../../../sim-core/chem';
 import type { Reaction } from './model';
 import type { Box, Lang } from './util';
@@ -145,5 +146,5 @@ export function drawParticleLens(g: CanvasRenderingContext2D, box: Box, o: LensO
   g.stroke();
   g.restore();
   const trend = speed > 1.05 ? (de ? 'schneller' : 'faster') : speed < 0.95 ? (de ? 'langsamer' : 'slower') : de ? 'wie am Anfang' : 'as at the start';
-  subText(g, de ? `Teilchen ${trend} (übertrieben)` : `Particles ${trend} (exaggerated)`, box.x + 2, cy + R + 13, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left', halo: t.bg, haloWidth: 3 });
+  plate(g, t, de ? `Teilchen ${trend} (übertrieben)` : `Particles ${trend} (exaggerated)`, box.x + 4, cy + R + 13, 'left');
 }
