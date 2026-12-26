@@ -5,7 +5,7 @@
  */
 import { subText } from '../../../sim-core';
 import type { ChargeStep } from '../../../sim-core/chem';
-import { battery, electrodeRole, migratingIons, OX_CHANGES, oxText, partText, reactions, SHORT_NAME, type BatteryId, type ChargeState, type Direction, type DischargeRun, type PartId } from './model';
+import { battery, electrodeRole, ionMoveNote, OX_CHANGES, oxText, partText, reactions, SHORT_NAME, type BatteryId, type ChargeState, type Direction, type DischargeRun, type PartId } from './model';
 import { cardFill, drawChart, linesCard, roleColors, type Box, type CardLine, type Lang, type Series, type Theme } from './util';
 
 export interface ReactionCardOptions {
@@ -43,7 +43,7 @@ export function drawReactionCard(g: CanvasRenderingContext2D, t: Theme, r: Box, 
     return;
   }
   lines.push({ label: de ? 'Gesamtreaktion' : 'Overall reaction', text: rx.overall, bold: true });
-  lines.push({ label: de ? 'Im Elektrolyten' : 'In the electrolyte', text: migratingIons(o.id).note[o.lang], color: t.muted });
+  lines.push({ label: de ? 'Im Elektrolyten' : 'In the electrolyte', text: ionMoveNote(o.id, o.dir)[o.lang], color: t.muted });
   if (o.dir === 'charge' && !b.rechargeable) {
     lines.push({
       text: de
