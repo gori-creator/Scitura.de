@@ -8241,6 +8241,12 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
 
+Messunsicherheit, Ansicht „Am Lineal messen“:
+
+- `src/assets/sims/messunsicherheit/bleistift.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
+- `src/assets/sims/messunsicherheit/lineal.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
+- `src/assets/sims/messunsicherheit/lupe.webp` – Kopie aus `src/assets/sims/laser/`, Prompt dort.
+
 ## Übernommen statt neu bestellt (25.12.2026)
 
 Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild steht bei der Quelle, Schlüssel und Ersatzgrafik beim Eintrag der Simulation. Der dort genannte Bestellprompt gilt für diese Dateien nicht mehr.

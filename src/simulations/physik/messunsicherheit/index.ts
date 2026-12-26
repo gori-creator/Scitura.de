@@ -13,7 +13,7 @@ export default defineSimulation({
   // Holzklotz (Messschieber) und Stoppuhr (Zeit stoppen, neben der Anzeige)
   // stativ.webp: Kopie aus fadenpendel (Runde 12)
   // Messschieber: aus einem Foto (Runde 13) in Schiene und Schieber zerlegt, aufgedruckte Skalen entfernt
-  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp', stand: 'stativ.webp', rail: 'messschieber-schiene.webp', slide: 'messschieber-schieber.webp' },
+  images: { block: 'holzklotz.webp', stopwatch: 'stoppuhr.webp', stand: 'stativ.webp', rail: 'messschieber-schiene.webp', slide: 'messschieber-schieber.webp', pencil: 'bleistift.webp', wood: 'lineal.webp', lens: 'lupe.webp' },
   animated: true,
   animatedIf: (v) => ['series', 'fit', 'stopwatch', 'area', 'speed', 'density', 'pendulum'].includes(v.mode as string),
   dragHint: true,
@@ -138,7 +138,7 @@ export default defineSimulation({
   strings: {
     de: {
       swT: 'Pendel stoppen', swSide: 'Deine Messungen von T', swRun: 'läuft …', swReady: 'bereit',
-      swHow: 'Tippe auf „Start / Stopp“, wenn das Pendel ganz rechts umkehrt, und noch einmal nach {n} Schwingung(en).',
+      swHow: 'Tippe auf „Start / Stopp“, wenn das Pendel ganz rechts umkehrt, und noch einmal nach {n}.',
       swWhy: 'Beim Drücken reagierst du etwa 0,2 s zu spät – beim Start und beim Stopp. Was bleibt, ist die Schwankung deiner Reaktion. Stoppst du 10 Schwingungen, verteilt sie sich auf 10 Perioden: T wird etwa zehnmal genauer.',
       swTrue: 'wahre Periodendauer', swCount: 'Schwingungen gezählt: {c}', swNone: 'Noch keine Messung.',
       swOne: '1 Schwingung', swTen: '10 Schwingungen', swRes: 'T = {t} s ± {u} s (aus {n} Messungen)', swTry: 'Versuch Nr.',
@@ -182,7 +182,7 @@ export default defineSimulation({
     },
     en: {
       swT: 'Timing a pendulum', swSide: 'Your measurements of T', swRun: 'running …', swReady: 'ready',
-      swHow: 'Tap “Start / Stop” when the pendulum turns at the far right, and again after {n} oscillation(s).',
+      swHow: 'Tap “Start / Stop” when the pendulum turns at the far right, and again after {n}.',
       swWhy: 'When pressing you react about 0.2 s late – at start and at stop. What remains is the variation of your reaction. If you time 10 oscillations, it is shared among 10 periods: T becomes about ten times more precise.',
       swTrue: 'true period', swCount: 'oscillations counted: {c}', swNone: 'No measurement yet.',
       swOne: '1 oscillation', swTen: '10 oscillations', swRes: 'T = {t} s ± {u} s (from {n} measurements)', swTry: 'Attempt no.',
@@ -339,13 +339,18 @@ export default defineSimulation({
       const wide = w >= 640 || w >= h * 1.25;
       if (wide) {
         const sw = Math.round(w * 0.61);
+        // Messschieber: Gerät über die ganze Breite, darunter Ablesung und Lupe nebeneinander
+        if (p.mode === 'caliper') {
+          const mh = Math.round(h * 0.56);
+          return { main: { x: 0, y: 0, w, h: mh }, side: { x: sw + 6, y: mh + 10, w: w - sw - 6, h: h - mh - 10 }, foot: { x: 0, y: mh + 10, w: sw - 6, h: h - mh - 10 }, wide };
+        }
         // Erklärkasten unten: genug Höhe für die längeren Erklärtexte (Nonius, Fortpflanzung, Stoppuhr)
         const footH = Math.max(128, h * 0.29);
         return { main: { x: 0, y: 0, w: sw - 6, h: h - footH - 10 }, side: { x: sw + 6, y: 0, w: w - sw - 6, h: h - footH - 10 }, foot: { x: 0, y: h - footH, w, h: footH }, wide };
       }
       // schmal: mehr Höhe für den Erklärkasten unten (sonst fehlen Satzenden)
-      const mh = Math.round(h * 0.4);
-      const sh = Math.round(h * 0.28);
+      const mh = Math.round(h * (p.mode === 'stopwatch' ? 0.35 : p.mode === 'caliper' ? 0.33 : 0.4));
+      const sh = Math.round(h * (p.mode === 'stopwatch' ? 0.24 : 0.28));
       return { main: { x: 0, y: 0, w, h: mh }, side: { x: 0, y: mh + 10, w, h: sh }, foot: { x: 0, y: mh + sh + 20, w, h: h - mh - sh - 20 }, wide };
     }
 
@@ -498,45 +503,105 @@ export default defineSimulation({
       });
     }
 
+    /** Schreibunterlage: ruhiger Grund, von dem sich Holz und Stift abheben. */
+    function drawMat(r: Rect, radius = 10): void {
+      const g = surface.g;
+      const t = ctx.theme;
+      const shade = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+      shade.addColorStop(0, mixColor(color(0), t.bg, t.dark ? 0.76 : 0.84));
+      shade.addColorStop(1, mixColor(color(0), t.bg, t.dark ? 0.86 : 0.7));
+      g.fillStyle = shade;
+      roundRect(g, r.x, r.y, r.w, r.h, radius);
+      g.fill();
+    }
+    /** Holzlineal (Foto ohne Aufdruck); ohne Bild ein Verlauf in Holzfarbe. */
+    function drawWood(r: Rect, crop = { x: 24, y: 6, w: 976, h: 148 }): void {
+      const g = surface.g;
+      const img = ctx.images.get('wood');
+      g.save();
+      softShadow(g, ctx.theme.dark, 10, 4);
+      if (img) {
+        g.drawImage(img, crop.x, crop.y, crop.w, crop.h, r.x, r.y, r.w, r.h);
+      } else {
+        const wood = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+        wood.addColorStop(0, '#efc07c');
+        wood.addColorStop(1, '#d99a4c');
+        g.fillStyle = wood;
+        roundRect(g, r.x, r.y, r.w, r.h, 4);
+        g.fill();
+      }
+      g.restore();
+    }
+    /**
+     * Bleistift von x0 (Radiergummi) bis x1 (Spitze). Spitze und Ende behalten ihre Form,
+     * nur der Schaft wird länger; ein kurzer Stummel wird im Ganzen kleiner.
+     */
+    function drawPencil(x0: number, x1: number, bottom: number, thick: number): void {
+      const g = surface.g;
+      const len = x1 - x0;
+      const h = Math.min(thick, (len * 120) / 500);
+      const k = h / 120;
+      const y = bottom - h;
+      const img = ctx.images.get('pencil');
+      g.save();
+      softShadow(g, ctx.theme.dark, 8, 4);
+      // Das Bild zeigt nach links: gespiegelt zeichnen, damit die Spitze am Messwert liegt
+      g.translate(x1, y);
+      g.scale(-1, 1);
+      const tip = 200 * k;
+      const end = 270 * k;
+      if (img) {
+        // Ein Pixel Überlappung, damit zwischen den Teilen keine Fuge entsteht
+        g.drawImage(img, 200, 0, 1130, 120, tip - 0.5, 0, len - tip - end + 1, h);
+        g.shadowColor = 'transparent';
+        g.drawImage(img, 0, 0, 200, 120, 0, 0, tip, h);
+        g.drawImage(img, 1330, 0, 270, 120, len - end, 0, end, h);
+      } else {
+        g.fillStyle = '#f2b20c';
+        g.fillRect(tip, 0, len - tip - end, h);
+        g.fillStyle = '#e8c9a0';
+        g.beginPath();
+        g.moveTo(0, h / 2);
+        g.lineTo(tip, 0);
+        g.lineTo(tip, h);
+        g.fill();
+        g.fillStyle = '#e0657a';
+        g.fillRect(len - end, 0, end, h);
+      }
+      g.restore();
+    }
+    const RULER_INK = '#33200c';
+
     /** Maßstab und Gegenstand: nicht nur ein Diagramm, sondern tatsächliches Ablesen. */
     function drawRuler(r: Rect): void {
       panel(r, ctx.t('measure'));
-      const g = surface.g;
-      const left = r.x + 24;
-      const width = r.w - 48;
+      const mat: Rect = { x: r.x + 12, y: r.y + 38, w: r.w - 24, h: r.h - 38 - 42 };
+      drawMat(mat);
+      const left = mat.x + 22;
+      const width = mat.w - 44;
       const x = (cm: number) => left + cm / 20 * width;
-      const top = r.y + r.h * 0.52;
-      const height = Math.min(52, r.h * 0.23);
-      const animatedCursor = p.cursor;
-      rulerArea = { x: left, y: top - 55, w: width, h: height + 75 };
-      // Der Gegenstand ist räumlich leicht modelliert, aber maßstäblich lang.
-      const material = g.createLinearGradient(0, top - 38, 0, top - 9);
-      material.addColorStop(0, mixColor(color(0), ctx.theme.bg, 0.4));
-      material.addColorStop(1, color(0));
-      g.fillStyle = material;
-      roundRect(g, x(0), top - 38, x(p.length) - x(0), 29, 5);
-      g.fill();
-      line(x(0) + 4, top - 34, x(p.length) - 4, top - 34, withAlpha(ctx.theme.bg, 0.6), 2);
-      label(ctx.t('reference'), left, top - 57, 11, ctx.theme.muted);
-      if (visibleResults()) label(centimeters(p.length, 2), left + width, top - 57, 12, color(0), 'right');
-      const wood = g.createLinearGradient(0, top, 0, top + height);
-      wood.addColorStop(0, mixColor(color(3), ctx.theme.bg, ctx.theme.dark ? 0.72 : 0.86));
-      wood.addColorStop(1, mixColor(color(3), ctx.theme.bg, ctx.theme.dark ? 0.84 : 0.72));
-      g.fillStyle = wood;
-      roundRect(g, left - 8, top, width + 16, height, 5);
-      g.fill();
+      const height = clamp(mat.h * 0.36, 46, 84);
+      const top = mat.y + mat.h * 0.54;
+      const thick = clamp(mat.h * 0.13, 17, 28);
+      rulerArea = { x: left, y: mat.y, w: width, h: mat.h };
+      drawWood({ x: left - 12, y: top, w: width + 24, h: height });
+      drawPencil(x(0), x(p.length), top - 7, thick);
+      label(ctx.t('reference'), left, mat.y + 19, 12, ctx.theme.text);
+      if (visibleResults()) label(centimeters(p.length, 2), left + width, mat.y + 19, 13, color(0), 'right', 700);
       // Auf der Übersicht maximal Millimeter; feinere Teilung wird in der Lupe gezeigt.
       const minor = width > 360 ? 0.2 : 0.5;
-      for (let i = 0; i <= 20 / minor; i++) {
+      const long = height * 0.36;
+      for (let i = 0; i <= Math.round(20 / minor); i++) {
         const v = i * minor;
         const major = Math.abs(v - Math.round(v)) < 1e-6;
-        line(x(v), top + 1, x(v), top + (major ? 15 : 8), ctx.theme.text, major ? 1.5 : 1);
-        if (Math.round(v) % 2 === 0 && major) label(fmt.num(v, 0), x(v), top + 28, 11, ctx.theme.text, 'center');
+        line(x(v), top + 1, x(v), top + (major ? long : long * 0.55), RULER_INK, major ? 1.5 : 1);
+        if (Math.round(v) % 2 === 0 && major) label(fmt.num(v, 0), x(v), top + long + 13, 13, RULER_INK, 'center');
       }
-      line(x(animatedCursor), top - 45, x(animatedCursor), top + height + 8, color(1), 2);
-      dot(x(animatedCursor), top - 47, color(1), 7);
-      label(ctx.t('ruler'), r.x + 16, r.y + r.h - 18, 11, ctx.theme.muted);
-      label(centimeters(instrumentReading(p.cursor, 0, resolution()), 2), r.x + r.w - 16, r.y + r.h - 18, 14, color(1), 'right');
+      const cy = mat.y + 38;
+      line(x(p.cursor), cy, x(p.cursor), top + long, color(1), 2);
+      dot(x(p.cursor), cy, color(1), 8);
+      label(ctx.t('ruler'), r.x + 16, r.y + r.h - 20, 12, ctx.theme.muted);
+      label(centimeters(instrumentReading(p.cursor, 0, resolution()), 2), r.x + r.w - 16, r.y + r.h - 20, 17, color(1), 'right', 750);
     }
 
     function drawMagnifier(r: Rect): void {
@@ -544,27 +609,110 @@ export default defineSimulation({
       const g = surface.g;
       const d = resolution();
       const center = instrumentReading(p.cursor, 0, d);
-      const left = r.x + 25;
-      const width = r.w - 50;
-      const y = r.y + r.h * 0.49;
-      const x = (value: number) => left + ((value - center) / (d * 8) + 0.5) * width;
-      // Jede Teilung bleibt mindestens 20 Pixel auseinander, auch bei 0,01 cm.
-      g.fillStyle = withAlpha(color(3), 0.1);
-      roundRect(g, left - 8, y - 12, width + 16, 63, 6);
-      g.fill();
-      for (let i = -4; i <= 4; i++) {
-        const value = center + i * d;
-        line(x(value), y - 11, x(value), y + 8, ctx.theme.text, 1.5);
-        if (i % 2 === 0) label(fmt.num(value, 2), x(value), y + 26, 11, ctx.theme.text, 'center');
+      const top = r.y + 38;
+      const bottom = r.y + r.h - 50;
+      // Rechts unten bleibt Platz für den Griff der Lupe
+      const R = Math.max(40, Math.min((bottom - top) / 2, (r.w - 36) * 0.41));
+      const cx = r.w > 4 * R ? r.x + r.w / 2 - 24 : r.x + 16 + R;
+      const cy = (top + bottom) / 2;
+      const width = 2 * R * 0.98;
+      const x = (value: number) => cx + ((value - center) / (d * 8)) * width;
+      const y = cy + R * 0.02;
+      g.save();
+      g.beginPath();
+      g.arc(cx, cy, R, 0, Math.PI * 2);
+      g.clip();
+      drawMat({ x: cx - R, y: cy - R, w: 2 * R, h: 2 * R }, 0);
+      drawWood({ x: cx - R - 4, y, w: 2 * R + 8, h: R * 1.1 }, { x: 300, y: 12, w: 240, h: 130 });
+      // Bleistiftspitze: bei 1 cm der ganze Stift, sonst nur noch der Kegel der Mine
+      const tipX = x(p.length);
+      if (d === 1) drawPencil(x(0), tipX, y - 4, R * 0.34);
+      else if (tipX > cx - R) {
+        const back = cx - R - 10;
+        const half = Math.min(R * 0.42, (tipX - back) * 0.27);
+        const my = y - 4 - half;
+        const lead = g.createLinearGradient(0, my - half, 0, my + half);
+        lead.addColorStop(0, '#8a8f98');
+        lead.addColorStop(0.35, '#4a4f58');
+        lead.addColorStop(1, '#1e2127');
+        g.fillStyle = lead;
+        g.beginPath();
+        g.moveTo(tipX, my);
+        g.lineTo(back, my - half);
+        g.lineTo(back, my + half);
+        g.closePath();
+        g.fill();
       }
       if (visibleResults() && p.band) {
-        g.fillStyle = withAlpha(color(1), 0.13);
-        g.fillRect(x(center - d / 2), y - 30, x(center + d / 2) - x(center - d / 2), 88);
+        g.fillStyle = withAlpha(color(1), 0.2);
+        g.fillRect(x(center - d / 2), cy - R, x(center + d / 2) - x(center - d / 2), 2 * R);
       }
-      line(x(p.cursor), y - 31, x(p.cursor), y + 56, color(1), 2);
-      dot(x(p.cursor), y - 34, color(1), 5);
-      label(`${ctx.t('division')}: ${centimeters(d, 2)}`, r.x + 16, r.y + r.h - 38, 12, color(3));
-      label(`±d/2 = ±${fmt.num(d / 2, 3)} cm`, r.x + 16, r.y + r.h - 18, 12, ctx.theme.muted);
+      // Jede Teilung bleibt gut unterscheidbar, auch bei 0,01 cm.
+      const numbers = R > 74 ? 2 : 4;
+      for (let i = -4; i <= 4; i++) {
+        const value = center + i * d;
+        line(x(value), y + 1, x(value), y + R * 0.24, RULER_INK, 2);
+        if (i % numbers === 0 && Math.abs(i) < 4) label(fmt.num(value, 2), x(value), y + R * 0.24 + 14, 12, RULER_INK, 'center', 700);
+      }
+      line(x(p.cursor), cy - R, x(p.cursor), y + R * 0.24, color(1), 2);
+      g.restore();
+      // Fassung und Griff aus dem Foto (Glasmitte bei 256/145, Innenradius etwa 125)
+      const lens = ctx.images.get('lens');
+      if (lens) {
+        const k = R / 125;
+        g.save();
+        g.beginPath();
+        g.rect(r.x + 1, r.y + 30, r.w - 2, r.h - 31);
+        g.clip();
+        g.translate(cx, cy);
+        g.rotate(-0.95);
+        g.drawImage(lens, -256 * k, -145 * k, 512 * k, 512 * k);
+        g.restore();
+      } else {
+        g.beginPath();
+        g.arc(cx, cy, R, 0, Math.PI * 2);
+        g.strokeStyle = ctx.theme.muted;
+        g.lineWidth = 5;
+        g.stroke();
+      }
+      label(`${ctx.t('division')}: ${centimeters(d, 2)}`, r.x + 16, r.y + r.h - 36, 12, color(3));
+      label(`±d/2 = ±${fmt.num(d / 2, 3)} cm`, r.x + 16, r.y + r.h - 17, 12, ctx.theme.muted);
+    }
+
+    /** Leere Messreihe: blasse Beispielreihe zeigt, was hier entsteht; sie ist nicht antippbar. */
+    function drawEmpty(main: Rect, side: Rect): void {
+      const g = surface.g;
+      const values = parseData(p.mode === 'fit' ? FIT_DATA : DEFAULT_DATA).values;
+      const s = statistics(values);
+      const f = linearFit(timedPoints(values, p.dt));
+      g.save();
+      g.globalAlpha *= 0.28;
+      if (p.mode === 'series') {
+        drawSeries(main, values, s);
+        drawDeviations(side, values, s);
+      } else {
+        drawFit(main, values, f);
+        drawResiduals(side, values, f);
+      }
+      g.restore();
+      hits = [];
+      activeChart = null;
+      for (const r of [main, side]) {
+        const big = r === main;
+        const w = big ? Math.min(r.w - 40, 380) : textWidth(local('Beispiel', 'Example'), 12, 700) + 24;
+        const h = big ? 78 : 26;
+        const box: Rect = { x: big ? r.x + (r.w - w) / 2 : r.x + r.w - w - 12, y: big ? r.y + (r.h - h) / 2 : r.y + 34, w, h };
+        g.save();
+        softShadow(g, ctx.theme.dark, 14, 4);
+        g.fillStyle = withAlpha(ctx.theme.bg, 0.95);
+        roundRect(g, box.x, box.y, box.w, box.h, 10);
+        g.fill();
+        g.restore();
+        if (big) {
+          label(ctx.t('empty'), box.x + 16, box.y + 22, 15, color(0), 'left', 750);
+          paragraph(ctx.t('emptyHint'), { x: box.x + 16, y: box.y + 45, w: box.w - 32, h: 26 }, 13);
+        } else label(local('Beispiel', 'Example'), box.x + box.w / 2, box.y + 13, 12, ctx.theme.muted, 'center', 700);
+      }
     }
 
     /** Zusammenfassung in eigenen Bereichen: keine Etiketten über Datenpunkten. */
@@ -675,11 +823,18 @@ export default defineSimulation({
       const g = surface.g;
       const jaw = calShown;
       const sc = noniusScale(kind());
-      const x0 = r.x + 34;
-      const k = (r.w - 60) / 75;
+      // Breit: ganzes Gerät (Schiene etwa 100 mm, langer Nonius etwas mehr); schmal: nur die Skala, das Ende ragt heraus
+      const wide = r.w > 560;
+      const k = wide ? Math.min((r.w - 28) / 111, ((r.h - 62) / 364) * (777 / 76)) : (r.w - 60) / 75;
+      const x0 = wide ? r.x + (r.w - 111 * k) / 2 + 9 * k : r.x + 34;
       calScale = { x0, k };
       const X = (mm: number) => x0 + mm * k;
       const s = (k * 76) / 777;
+      const small = clamp(56 * s * 0.34, 10, 13);
+      g.save();
+      g.beginPath();
+      g.rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+      g.clip();
       const barY = r.y + 50 + 124 * s;
       const Y = (py: number) => barY + (py - 132) * s;
       const Xp = (px: number) => X(0) + (px - 88) * s;
@@ -717,9 +872,9 @@ export default defineSimulation({
       for (let mm = 0; mm <= 70; mm++) {
         const long = mm % 10 === 0 ? 0.62 : mm % 5 === 0 ? 0.45 : 0.3;
         line(X(mm), barY + 1, X(mm), barY + barH * long, '#1d232c', mm % 5 === 0 ? 1.4 : 1);
-        if (mm % 10 === 0) label(String(mm / 10), X(mm) + 2, barY + barH * 0.82, 10, '#1d232c', 'left', 700);
+        if (mm % 10 === 0) label(String(mm / 10), X(mm) + 2, barY + barH * 0.8, small, '#1d232c', 'left', 700);
       }
-      label('cm', X(71), barY + barH * 0.82, 10, '#1d232c', 'right', 700);
+      label('cm', X(73), barY + barH * 0.8, small, '#1d232c', 'left', 700);
       // Schieber: beim 1/20-Nonius (39 mm) wird die glatte Mitte der Platte verlängert
       const sx = X(jaw);
       const shift = sx - X(0);
@@ -727,10 +882,11 @@ export default defineSimulation({
       const at = (px: number) => Xp(px) + shift;
       g.save();
       softShadow(g, ctx.theme.dark, 6, 2);
-      part(slide, 85, 0, 85, 218, at(85));
+      // Je ein Bildpunkt Überlappung, damit an den Schnittkanten keine helle Fuge bleibt
+      part(slide, 85, 0, 86, 219, at(85));
       part(slide, 85, 218, 165, 166, at(85));
-      if (stretch > 0) part(slide, 169, 50, 2, 168, at(170), stretch * s + 1);
-      part(slide, 170, 0, 192, 218, at(170) + stretch * s);
+      if (stretch > 0) part(slide, 169, 50, 2, 169, at(170) - 0.5, stretch * s + 1.5);
+      part(slide, 170, 0, 192, 219, at(170) + stretch * s);
       part(slide, 250, 218, 112, 166, at(250) + stretch * s);
       g.restore();
       // Noniusstriche auf der Platte
@@ -740,10 +896,11 @@ export default defineSimulation({
       for (let i = 0; i <= sc.divisions; i++) {
         const xx = X(noniusLine(jaw, i, kind()));
         const hit = i === nr.k && !p.quiz;
-        const long = i % 5 === 0 ? 14 : 9;
+        const long = (i % 5 === 0 ? 0.42 : 0.28) * (plateBottom - ny);
         line(xx, ny, xx, ny + long, hit ? color(2) : '#1d232c', hit ? 2.4 : 1.1);
-        const ly = ny + long + 9;
-        if (i % (sc.divisions === 10 ? 5 : 10) === 0) label(fmt.num(sc.divisions === 10 ? i : i / 2, 0), xx, ly, 9, ly + 4 < plateBottom ? '#1d232c' : ctx.theme.text, 'center', 700);
+        const onPlate = plateBottom - ny >= 19;
+        const ly = onPlate ? ny + long + 6.5 : plateBottom + 6;
+        if (i % (sc.divisions === 10 ? 5 : 10) === 0) label(fmt.num(sc.divisions === 10 ? i : i / 2, 0), xx, ly, 11, '#1d232c', 'center', 700);
       }
       // Ziehfläche
       const sw = (362 - 85 + stretch) * s;
@@ -757,7 +914,8 @@ export default defineSimulation({
         g.stroke();
         g.setLineDash([]);
       }
-      label(ctx.t('slider'), at(220) + stretch * s, Y(50) - 10, 11, ctx.theme.muted, 'center');
+      g.restore();
+      label(ctx.t('slider'), at(220) + stretch * s, Y(50) - 10, 12, ctx.theme.muted, 'center');
       const readTxt = p.quiz && quizVerdict !== true ? ctx.t('calHidden') : `${ctx.t('calRead')}: ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`;
       label(readTxt, r.x + r.w - 16, r.y + 23, r.w < 350 ? 12 : 14, color(2), 'right', 800);
     }
@@ -902,7 +1060,7 @@ export default defineSimulation({
       g.fillStyle = ctx.theme.dark ? '#aab2bc' : '#d4dae1';
       g.fillRect(area.x, mid, area.w, area.h * 0.5);
       for (let mm = Math.floor(lo) - 1; mm <= lo + span + 1; mm++) {
-        const len = mm % 10 === 0 ? 0.42 : mm % 5 === 0 ? 0.32 : 0.22;
+        const len = mm % 10 === 0 ? 0.34 : mm % 5 === 0 ? 0.28 : 0.2;
         line(X(mm), mid - area.h * len, X(mm), mid, '#1d232c', 1.6);
         if (mm % 5 === 0 && X(mm) > area.x + 12 && X(mm) < area.x + area.w - 12) label(fmt.num(mm, 0), X(mm), mid - area.h * len - 8, 11, '#1d232c', 'center', 700);
       }
@@ -1182,8 +1340,8 @@ export default defineSimulation({
       const stand = ctx.images.get('stand');
       const sScale = r.w > 420 ? 0.5 : 0.42;
       const sTop = stand ? 26 : 0;
-      const pivot = { x: r.x + r.w * (r.w > 420 ? 0.36 : 0.5), y: r.y + 52 + sTop };
-      const len = (r.w > 420 ? Math.min(r.h - 120, r.w * 0.6, 260) : Math.min(r.h - 190, r.w * 0.6, 260)) - sTop;
+      const pivot = { x: r.x + r.w * 0.36, y: r.y + 52 + sTop };
+      const len = (r.w > 420 ? Math.min(r.h - 120, r.w * 0.6, 260) : Math.min(r.h - 110, r.w * 0.46)) - sTop;
       if (stand) pivot.x = Math.max(pivot.x, r.x + Math.sin(0.42) * len + 34 + 97 * sScale + 10);
       const a = prefersReducedMotion() ? 0.42 : pendulumAngle(t);
       const bx = pivot.x + Math.sin(a) * len;
@@ -1195,7 +1353,7 @@ export default defineSimulation({
           rodX: pivot.x - Math.sin(0.42) * len - 34,
           armY: pivot.y - 3,
           armTo: pivot.x + 6,
-          floorY: r.w > 420 ? r.y + r.h - 14 : pivot.y + len + 40,
+          floorY: r.y + r.h - 14,
           scale: sScale,
           dpr: surface.dpr,
           dark: ctx.theme.dark,
@@ -1220,28 +1378,34 @@ export default defineSimulation({
       g.arc(bx, by, 14, 0, Math.PI * 2);
       g.fill();
       // Stoppuhr
-      const cx = r.w > 420 ? r.x + r.w * 0.78 : r.x + r.w * 0.5;
-      const cy = r.w > 420 ? r.y + r.h * 0.5 : r.y + r.h - 46;
+      const big = r.w > 420;
+      const dw = big ? 148 : 112;
+      const dh = big ? 60 : 48;
+      const cx = big ? r.x + r.w * 0.78 : r.x + r.w - 14 - dw / 2;
+      const cy = r.y + r.h * 0.5;
       const shown = swStart === null ? (stops.at(-1) ? stops.at(-1)!.T * stops.at(-1)!.n : 0) : t - swStart;
-      // Foto der Stoppuhr: breit über der Anzeige, schmal links daneben
-      if (r.w > 420) {
-        const wh = Math.min(120, cy - 30 - 12 - (r.y + 44));
-        drawWatchPhoto(cx - (wh * WATCH_CROP.w) / WATCH_CROP.h / 2, cy - 30 - 12 - wh, wh);
-      } else {
-        const wh = 64;
-        const ww = (wh * WATCH_CROP.w) / WATCH_CROP.h;
-        if (cx - 74 - 10 - ww > r.x + 8) drawWatchPhoto(cx - 74 - 10 - ww, cy - wh / 2, wh);
-      }
+      // Foto der Stoppuhr über der Anzeige
+      const wh = Math.min(big ? 120 : 88, cy - dh / 2 - 12 - (r.y + 40));
+      drawWatchPhoto(cx - (wh * WATCH_CROP.w) / WATCH_CROP.h / 2, cy - dh / 2 - 12 - wh, wh);
       g.fillStyle = ctx.theme.dark ? '#0f141c' : '#1d232c';
-      roundRect(g, cx - 74, cy - 30, 148, 60, 12);
+      roundRect(g, cx - dw / 2, cy - dh / 2, dw, dh, 12);
       g.fill();
-      label(`${fmt.num(shown, 2)} s`, cx, cy + 1, 26, swStart === null ? '#9fe8b0' : '#ffd166', 'center', 800);
-      label(swStart === null ? ctx.t('swReady') : `${ctx.t('swRun')}  ${ctx.t('swCount').replace('{c}', String(Math.floor((t - swStart) / PENDULUM_T)))}`, cx, cy + 46, 11, ctx.theme.muted, 'center');
+      label(`${fmt.num(shown, 2)} s`, cx, cy + 1, big ? 26 : 21, swStart === null ? '#9fe8b0' : '#ffd166', 'center', 800);
+      const count = ctx.t('swCount').replace('{c}', String(swStart === null ? 0 : Math.floor((t - swStart) / PENDULUM_T)));
+      label(ctx.t(swStart === null ? 'swReady' : 'swRun'), cx, cy + dh / 2 + 16, 12, ctx.theme.muted, 'center');
+      if (swStart !== null) label(count, big ? cx : r.x + r.w - 10, cy + dh / 2 + 34, 12, ctx.theme.muted, big ? 'center' : 'right');
     }
     function drawStopChart(r: Rect): void {
       panel(r, ctx.t('swSide'), color(3));
       if (!stops.length) {
-        paragraph(ctx.t('swNone'), { x: r.x + 16, y: r.y + 60, w: r.w - 32, h: 40 }, 13);
+        // Blasse Beispielpunkte: links einzelne Schwingungen (streuen stark), rechts zehn (streuen kaum)
+        const g = surface.g;
+        g.save();
+        g.globalAlpha *= 0.28;
+        const c = chart(r, [0.5, 6.5], [PENDULUM_T - 0.25, PENDULUM_T + 0.25], ctx.t('swTry'), '', 4);
+        [0.14, -0.1, 0.07, 0.012, -0.009, 0.006].forEach((q, i) => dot(c.x(i + 1), c.y(PENDULUM_T + q), i < 3 ? color(1) : color(0), 5));
+        g.restore();
+        label(`${ctx.t('swNone')} ${local('(blass: Beispiel)', '(pale: example)')}`, r.x + 16, r.y + 46, 12, ctx.theme.muted);
         return;
       }
       const Ts = stops.map((q) => q.T);
@@ -1506,9 +1670,11 @@ export default defineSimulation({
           drawMagnifier(lay.side);
         } else if (p.mode === 'repeat') {
           drawRepeat(lay.main, lay.side);
+        } else if (parsed.error === 'empty') {
+          drawEmpty(lay.main, lay.side);
         } else if (parsed.error) {
           panel(lay.main, ctx.t('empty'));
-          paragraph(ctx.t(parsed.error === 'empty' ? 'emptyHint' : parsed.error), { x: lay.main.x + 20, y: lay.main.y + 75, w: lay.main.w - 40, h: lay.main.h - 90 }, 14);
+          paragraph(ctx.t(parsed.error), { x: lay.main.x + 20, y: lay.main.y + 75, w: lay.main.w - 40, h: lay.main.h - 90 }, 14);
           panel(lay.side, ctx.t('result'), color(2));
         } else if (p.mode === 'series') {
           drawSeries(lay.main, shownValues, shownStats);

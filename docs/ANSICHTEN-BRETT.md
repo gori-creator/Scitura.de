@@ -156,7 +156,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `lorentzkraft` | A | – | – | – | |
 | `magnete` | C | Eisennagel, Magnetfeld und Zuordnung klein auf weißer Fläche, Karten halb leer | Echte Gegenstände groß auf dem Tisch, Nagel plastisch mit Elementarmagneten | offen | |
 | `magnetfeld-spule` | C | Relais, Motor und Messreihe sind Umrisse auf weißer Fläche | Relais, Motor und Messplatz plastisch, vorhandene Fotos groß | offen | |
-| `messunsicherheit` | C | Messreihen starten leer, Gegenstand ist ein blauer Balken | Echter Messgegenstand mit Lineal, blasse Beispielreihe | offen | |
+| `messunsicherheit` | C | Messreihen starten leer, Gegenstand ist ein blauer Balken | Echter Messgegenstand mit Lineal, blasse Beispielreihe | fertig auf `ansicht/messen` | |
 | `ohmsches-gesetz` | A | – | – | – | |
 | `photoeffekt` | A | – | – | – | |
 | `planetenbahnen` | B | Diagramme am Anfang leer | Blasse Vorschau wie beim freien Fall | offen | |
