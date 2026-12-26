@@ -7,7 +7,7 @@
 import { offscreenCanvas, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawLabLamp, drawLightCone, drawMolecule, fitMolecule, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
 import { card, cardTitle, formulaSub, halogenMolecule, hbar, L, label, legend, loc, measure, miniPlot, plate, paragraph, pill, type View } from './common';
-import { chainRun, KIN, type ChainState, type Halogen } from './model';
+import { chainAdvance, chainInitial, KIN, type ChainState, type Halogen } from './model';
 import { isRadicalKind, P_KINDS, P_RADIUS, type PKind, type Reactor } from './reactor';
 
 export interface ChainView {
@@ -21,6 +21,8 @@ export interface ChainView {
   experiment: 'mix' | 'ch4' | 'pre';
   simple: boolean;
   numbers: boolean;
+  /** Mehrfachsubstitution eingeschaltet (für die Vorschau) */
+  multi: boolean;
   /** Zeitfenster des Diagramms in s */
   window: number;
 }
@@ -259,7 +261,10 @@ function drawKinetics(v: View, r: Rect, s: ChainView): void {
   // gilt auch für die ersten Sekunden, solange die Kurven nur ein Stummel sind
   if (s.kin.t < s.window / 10 && s.experiment === 'mix') {
     const c0 = s.kin.c;
-    const run = chainRun(s.x, c0[KIN.CH4]! > 0 ? c0[KIN.X2]! / c0[KIN.CH4]! : 1, s.program === 'blitz' ? 'flash' : s.program === 'aus' ? 'off' : 'on', s.window, 60);
+    const light = () => (s.program === 'aus' ? 0 : 1);
+    const flash = (t: number) => (t < 2 ? light() : 0);
+    const run = [chainInitial(c0[KIN.CH4]! > 0 ? c0[KIN.X2]! / c0[KIN.CH4]! : 1)];
+    for (let i = 0; i < 60; i++) run.push(chainAdvance(run[i]!, s.x, s.program === 'blitz' ? flash : light, s.window / 60, s.multi));
     const box = { x: r.x + 34, y: r.y + lg + 28, w: r.w - 44, h: r.h - lg - 58 };
     const g = v.g;
     g.save();

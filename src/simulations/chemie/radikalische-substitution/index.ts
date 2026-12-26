@@ -563,6 +563,7 @@ export default defineSimulation({
               experiment: p.ex as 'mix' | 'ch4' | 'pre',
               simple: simple(),
               numbers: numbers(),
+              multi: p.multi,
               window: WINDOW,
             });
             break;
