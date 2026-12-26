@@ -8029,6 +8029,14 @@ Alle Fotos sind optional; fehlt eines, zeichnet die Simulation das Gerät selbst
 | `gas` | `src/assets/sims/nachweise/gasflasche-klein.webp` | 256 × 640 | Kalkwasserprobe, Wassernachweis mit Gas | Kopie aus `src/assets/sims/aggregatzustaende/gasflasche-klein.webp`, Prompt dort |
 | `bench` | `src/assets/sims/stoffeigenschaften/labortisch.webp` | 1600 × 1000 | Hintergrund aller Untersuchungen | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 | `bench` | `src/assets/sims/trennverfahren/labortisch.webp` | 1600 × 1000 | Hintergrund aller Trennversuche | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+## Schönere Ansichten: Isomerie, Chiralität
+
+Beide Fotos sind optional. Fehlt eines, zeichnet die Simulation einen einfachen Schuhabdruck bzw. eine Tasse.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `schuh` | `src/assets/sims/chiralitaet/turnschuh.webp` | 768 × 512 | Bild und Spiegelbild, chirale Moleküle (Schuh und gespiegelter Schuh) | Kopie aus `src/assets/sims/druck/turnschuh.webp`, Prompt dort |
+| `tasse` | `src/assets/sims/chiralitaet/kaffeetasse.webp` | 384 × 384 | Bild und Spiegelbild, achirale Moleküle | Kopie aus `src/assets/sims/binaerzahlen/kaffeetasse.webp`, Prompt dort |
 ## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
 
 Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
