@@ -197,7 +197,8 @@ export function drawDevice(g: CanvasRenderingContext2D, geo: DeviceGeom, o: Devi
   g.moveTo(s.x + s.w * 0.5 + 5, s.y + s.h);
   g.lineTo(s.x + s.w * 0.5 + 5, s.y + s.h + 14);
   g.stroke();
-  label(g, t, o.labels.sample, s.x + s.w * 0.5 - 10, s.y + s.h + 14, { size: 10, align: 'right' });
+  // unter den Rohrstutzen: daneben liefe das Wort am Handy aus der Zeichenfläche
+  label(g, t, o.labels.sample, s.x + s.w * 0.5, s.y + s.h + 23, { size: 11, align: 'center' });
   // Glühdraht oben, Strahl nach unten
   const fx = s.x + s.w * 0.5;
   g.strokeStyle = t.series[3]!;

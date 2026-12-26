@@ -157,7 +157,8 @@ function roundPoleTags(g: CanvasRenderingContext2D, t: Theme, o: CellDrawOptions
   for (const pole of ['plus', 'minus'] as const) {
     const r = roleText(o.lang, pole, o.dir, false);
     const proc = r.anode ? (o.lang === 'de' ? 'Oxidation' : 'oxidation') : o.lang === 'de' ? 'Reduktion' : 'reduction';
-    const yy = pole === 'plus' ? y + h * 0.1 : y + h * 0.86;
+    // bei kleiner Zelle (Handy) höher, sonst läge die zweite Zeile auf der Leitung
+    const yy = pole === 'plus' ? y + h * 0.1 : Math.min(y + h * 0.86, y + h - 18);
     const color = r.anode ? rc.ox : rc.red;
     subText(g, r.text, x + w + 8, yy, { size: 12.5, family: t.font, weight: 700, color, align: 'left', halo: t.bg, haloWidth: 4 });
     subText(g, proc, x + w + 8, yy + 15, { size: 11, family: t.font, weight: 600, color, align: 'left', halo: t.bg, haloWidth: 4 });
