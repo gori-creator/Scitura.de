@@ -7,7 +7,7 @@
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawCable, drawPowerSupply, liquidColor, mixColor } from '../../../sim-core/chem';
 import { PLATE, protection, SUBSTANCE_COLORS, type ProtectionId, type ProtectionState, type SiteId } from './model';
-import { arrow, card, pill, pillWidth, roleColors, wrapLines, type Box, type Lang, type Theme } from './util';
+import { arrow, card, pill, pillWidth, roleColors, wrapLines, type Box, type Lang, type Theme, plate as plateText } from './util';
 
 type Img = HTMLImageElement | null | undefined;
 
@@ -80,13 +80,7 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
   } else g.fillStyle = mixColor(t.bg, t.text, 0.04);
   g.fillRect(r.x, r.y, r.w, envH + 20);
   g.restore();
-  subText(g, immersed ? (de ? 'Meerwasser' : 'seawater') : de ? 'Küstenluft: feucht und salzig' : 'coastal air: damp and salty', r.x + 12, r.y + 16, {
-    size: 11.5,
-    family: t.font,
-    weight: 600,
-    color: t.muted,
-    align: 'left',
-  });
+  plateText(g, t, [immersed ? (de ? 'Meerwasser' : 'seawater') : de ? 'Küstenluft: feucht und salzig' : 'coastal air: damp and salty'], r.x + 12, r.y + 16, { weight: 600, align: 'left' });
   // Blech: Stahl 2 mm entspricht 30 % der Höhe; Schichten überhöht
   const plateTop = r.y + envH;
   const steelH = r.h * 0.3;
@@ -108,15 +102,8 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
     g.fillRect(plate.x, plate.y, plate.w, plate.h);
   }
   g.restore();
-  subText(g, o.id === 'steel' ? (de ? 'Edelstahl' : 'stainless steel') : de ? 'Stahl, 2 mm' : 'steel, 2 mm', plate.x + 10, plate.y + plate.h - 14, {
-    size: 11.5,
-    family: t.font,
-    weight: 700,
-    color: t.text,
-    align: 'left',
-    halo: t.bg,
-    haloWidth: 3,
-  });
+  const plateLabel = o.id === 'steel' ? (de ? 'Edelstahl' : 'stainless steel') : de ? 'Stahl, 2 mm' : 'steel, 2 mm';
+  plateText(g, t, [plateLabel], plate.x + 10, plate.y + plate.h - 14, { align: 'left' });
   // Abtrag des Stahls: gleichmäßig oder als Grube am Kratzer
   const loss = PLATE.steel - st.steel;
   const lossPx = loss * scale;
@@ -170,8 +157,8 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
     }
     g.restore();
     const name = o.id === 'zinc' ? (de ? 'Zinkschicht' : 'zinc layer') : o.id === 'tin' ? (de ? 'Zinnschicht' : 'tin layer') : de ? 'Lack' : 'paint';
-    subText(g, name, plate.x + plate.w - 10, plate.y - full - 10, { size: 11, family: t.font, weight: 700, color: t.text, align: 'right', halo: t.bg, haloWidth: 3 });
-    if (scratch) subText(g, de ? 'Kratzer' : 'scratch', cx, plate.y - full - 10, { size: 11, family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
+    plateText(g, t, [name], plate.x + plate.w - 10, plate.y - full - 11, { size: 11, align: 'right' });
+    if (scratch) plateText(g, t, [de ? 'Kratzer' : 'scratch'], cx, plate.y - full - 11, { size: 11 });
   }
   // Passivschicht beim Edelstahl
   if (o.id === 'steel') {
@@ -244,7 +231,7 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
         const f = (o.time * 0.3 + k / 3) % 1;
         g.save();
         g.globalAlpha = 1 - f;
-        subText(g, 'Zn²⁺', ax - bw / 2 - 8 - f * 30, ay + bh * (0.3 + 0.2 * k) - f * 16, { size: 10.5, family: t.font, weight: 700, color: rc.cation, halo: t.bg, haloWidth: 2 });
+        subText(g, 'Zn²⁺', ax - bw / 2 - 8 - f * 30, ay + bh * (0.3 + 0.2 * k) - f * 16, { size: 11, family: t.font, weight: 700, color: rc.cation, halo: t.bg, haloWidth: 2 });
         g.restore();
       }
     }
@@ -258,7 +245,7 @@ export function drawProtectionScene(g: CanvasRenderingContext2D, o: ProtectionSc
     const aTop = r.y + envH * 0.45;
     g.fillStyle = mixColor(SUBSTANCE_COLORS.stainless, t.text, 0.2);
     g.fillRect(ax - 5, aTop, 10, envH * 0.35);
-    subText(g, de ? 'Hilfsanode' : 'auxiliary anode', ax, aTop - 10, { size: 10.5, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+    subText(g, de ? 'Hilfsanode' : 'auxiliary anode', ax, aTop - 10, { size: 11, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
     drawCable(g, poles.plus.x, poles.plus.y, ax, aTop, withAlpha(t.series[1]!, 0.9), 20);
     drawCable(g, poles.minus.x, poles.minus.y, plate.x + plate.w * 0.62, plate.y, withAlpha(t.text, 0.75), 30);
     if (o.roles) {
@@ -295,19 +282,23 @@ export function drawExampleCard(g: CanvasRenderingContext2D, o: { box: Box; them
   const t = o.theme;
   const r = o.box;
   const prot = protection(o.id);
-  card(g, t, r, roleColors(t).protect);
-  subText(g, prot.name[o.lang], r.x + 18, r.y + 20, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
   const textW = r.w - 30;
-  let y = r.y + 42;
   const paras = [prot.how[o.lang], EXAMPLE_TEXT[o.id][o.lang], ...o.extra];
-  const imgH = o.img ? Math.min(r.h * 0.42, 130) : 0;
-  for (const [k, para] of paras.entries()) {
-    for (const line of wrapLines(g, para, textW, `${k === 0 ? 600 : 500} 12px ${t.font}`)) {
-      if (y > r.y + r.h - imgH - 10) break;
+  const imgH = o.img ? Math.min(r.h * 0.42, 150) : 0;
+  const wrapped = paras.map((para, k) => wrapLines(g, para, textW, `${k === 0 ? 600 : 500} 12px ${t.font}`));
+  // Die Karte endet unter Text und Bild (höchstens so hoch wie der Platz)
+  const textH = 42 + wrapped.reduce((a, lines) => a + lines.length * 16 + 4, 0);
+  const h = Math.min(r.h, textH + (imgH ? imgH + 8 : 0));
+  card(g, t, { ...r, h }, roleColors(t).protect);
+  subText(g, prot.name[o.lang], r.x + 18, r.y + 20, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
+  let y = r.y + 42;
+  for (const [k, lines] of wrapped.entries()) {
+    for (const line of lines) {
+      if (y > r.y + h - imgH - 10) break;
       subText(g, line, r.x + 18, y, { size: 12, family: t.font, weight: k === 0 ? 600 : 500, color: k >= 2 ? roleColors(t).time : t.text, align: 'left' });
       y += 16;
     }
     y += 4;
   }
-  if (o.img) drawImageFit(g, o.img, { x: r.x + 14, y: r.y + r.h - imgH - 8, w: r.w - 28, h: imgH }, 'contain');
+  if (o.img) drawImageFit(g, o.img, { x: r.x + 14, y: r.y + h - imgH - 6, w: r.w - 28, h: imgH }, 'contain');
 }

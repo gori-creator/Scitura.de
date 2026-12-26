@@ -7,7 +7,7 @@
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawSphere, drawSphereShadow, labelColorOn, liquidColor, mixColor } from '../../../sim-core/chem';
 import { dropParticles, indicatorLevel, SUBSTANCE_COLORS, T_OXIDATION, T_PRECIPITATE, T_REDUCTION, T_RUST, type DropEnv, type Particle, type ParticleKind } from './model';
-import { arrow, pillWidth, roleColors, solidPill, type Box, type Lang, type Theme } from './util';
+import { arrow, pillWidth, roleColors, solidPill, type Box, type Lang, type Theme, plate } from './util';
 
 type Img = HTMLImageElement | null | undefined;
 
@@ -112,7 +112,7 @@ export function drawParticle(g: CanvasRenderingContext2D, t: Theme, kind: Partic
   const text = PARTICLE_LABEL[kind];
   const size = Math.max(7.5, Math.min(13, r * (text.length > 4 ? 0.52 : text.length > 2 ? 0.72 : 0.9)));
   if (label) subText(g, text, x, y + 0.5, { size, family: t.font, weight: 700, color: labelColorOn(color, t) });
-  if (ox && PARTICLE_OX[kind]) subText(g, PARTICLE_OX[kind]!, x, y - r - 7, { size: 9.5, family: t.font, weight: 800, color: t.text, halo: t.bg, haloWidth: 2.5 });
+  if (ox && PARTICLE_OX[kind]) subText(g, PARTICLE_OX[kind]!, x, y - r - 7, { size: 11, family: t.font, weight: 800, color: t.text, halo: t.bg, haloWidth: 2.5 });
   g.restore();
 }
 
@@ -158,15 +158,7 @@ export function drawDropScene(g: CanvasRenderingContext2D, o: DropSceneOptions):
     g.fillRect(metal.x, metal.y, metal.w, metal.h);
   }
   g.restore();
-  subText(g, de ? 'Eisen (Stahl)' : 'iron (steel)', metal.x + 10, metal.y + metal.h - 12, {
-    size: 11.5,
-    family: t.font,
-    weight: 700,
-    color: labelColorOn(SUBSTANCE_COLORS.ironDark, t),
-    align: 'left',
-    halo: SUBSTANCE_COLORS.ironDark,
-    haloWidth: 3,
-  });
+  plate(g, t, [de ? 'Eisen (Stahl)' : 'iron (steel)'], metal.x + 10, metal.y + metal.h - 12, { align: 'left' });
 
   // Indikatorfarben und Rost auf dem Metall unter dem Tropfen
   const ind = indicatorLevel(o.env, o.cycles);
@@ -236,7 +228,7 @@ export function drawDropScene(g: CanvasRenderingContext2D, o: DropSceneOptions):
   g.restore();
 
   // Luft über dem Tropfen
-  subText(g, de ? 'Luft (Sauerstoff)' : 'air (oxygen)', r.x + 12, r.y + 14, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
+  plate(g, t, [de ? 'Luft (Sauerstoff)' : 'air (oxygen)'], r.x + 12, r.y + 14, { weight: 600, align: 'left' });
 
   // Teilchen
   const base = Math.max(8, Math.min(18, R * 0.07));

@@ -7,7 +7,7 @@
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawGasTestTube, liquidColor, mixColor } from '../../../sim-core/chem';
 import { magnesiumLossAt, rustAt, SUBSTANCE_COLORS, tube, TUBES, woolWaterRise, type TubeId } from './model';
-import { card, fitFont, roleColors, wrapLines, type Box, type Lang, type Theme } from './util';
+import { card, fitFont, roleColors, wrapLines, type Box, type Lang, type Theme, plate } from './util';
 
 type Img = HTMLImageElement | null | undefined;
 
@@ -172,14 +172,13 @@ export function drawTubeScene(g: CanvasRenderingContext2D, o: TubeSceneOptions):
   drawBench(g, t, r, o.bench);
   const n = TUBES.length;
   const slot = (r.w - 32) / n;
-  const tubeH = Math.min(r.h * 0.62, slot * 3.4);
+  // Unter den Gläsern Platz für die Namen in zwei versetzten Reihen, darüber für Tag, Nummer und Rostgrad
+  const bottomY = r.y + r.h - Math.max(r.h * 0.2, 100);
+  const tubeH = Math.min(r.h * 0.62, slot * 3.4, bottomY - r.y - 80);
   const tubeW = Math.min(slot * 0.52, tubeH * 0.24);
-  const bottomY = r.y + r.h * 0.8;
   const rackY = bottomY - tubeH * 0.42;
   drawRack(g, t, r.x + 10, rackY, r.w - 20, tubeH * 0.42 + 12, o.rack);
   const layout: TubeSceneLayout = { tubes: [] };
-  // Namen nur, wenn jedes Wort in die Spalte passt (sonst stehen sie in der Tabelle)
-  const names = TUBES.every((tb) => tb.name[o.lang].split(' ').every((w) => fitFont(g, w, slot - 6, 10.5, t.font, 600, 8) > 0));
   const water = liquidColor(t, 0);
   TUBES.forEach((tb, i) => {
     const cx = r.x + 16 + slot * (i + 0.5);
@@ -263,13 +262,29 @@ export function drawTubeScene(g: CanvasRenderingContext2D, o: TubeSceneOptions):
       const grade = rustGrade(rust);
       subText(g, grade, cx, numY - 17, { size: 12, family: t.font, weight: 800, color: grade === '0' ? t.muted : SUBSTANCE_COLORS.rust, halo: t.bg, haloWidth: 3 });
     }
-    // Name unter dem Ständer (umbrochen)
-    const lines = names ? wrapLines(g, tb.name[o.lang], slot - 6, `600 10.5px ${t.font}`).slice(0, 3) : [];
-    lines.forEach((line, k) => {
-      const size = fitFont(g, line, slot - 6, 10.5, t.font, 600, 8) || 8;
-      subText(g, line, cx, bottomY + 18 + k * 13, { size, family: t.font, weight: 600, color: selected ? t.text : t.muted, halo: t.bg, haloWidth: 3 });
-    });
-    const hit: Box = { x: cx - slot / 2 + 2, y: geo.top - 26, w: slot - 4, h: bottomY - geo.top + 26 + 14 + lines.length * 13 };
+    // Name unter dem Ständer: abwechselnd in zwei Reihen, so hat jedes Schild zwei Spaltenbreiten
+    const nameSize = 11;
+    const nameFont = `600 ${nameSize}px ${t.font}`;
+    const maxW = slot * 2 - 14;
+    const lines = wrapLines(g, tb.name[o.lang], maxW, nameFont);
+    g.save();
+    g.font = nameFont;
+    const half = Math.max(...lines.map((l) => g.measureText(l).width)) / 2 + 6;
+    g.restore();
+    const row = i % 2;
+    const nameY = bottomY + 20 + row * 34;
+    if (row) {
+      g.save();
+      g.strokeStyle = withAlpha(t.muted, 0.7);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(cx, bottomY + 4);
+      g.lineTo(cx, nameY - 9);
+      g.stroke();
+      g.restore();
+    }
+    plate(g, t, lines, Math.max(r.x + half, Math.min(r.x + r.w - half, cx)), nameY, { size: nameSize, weight: 600, color: selected ? rc.ox : t.text });
+    const hit: Box = { x: cx - slot / 2 + 2, y: geo.top - 26, w: slot - 4, h: bottomY - geo.top + 26 + 10 };
     if (selected) {
       g.save();
       g.strokeStyle = rc.ox;

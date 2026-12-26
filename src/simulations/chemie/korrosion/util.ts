@@ -91,10 +91,10 @@ export interface CardLine {
 
 /**
  * Karte mit Titel und Zeilen; zu viel Text wird kleiner gesetzt, bis er passt.
- * Gibt die Unterkante des Textes zurück.
+ * `r` ist der höchstens verfügbare Platz, die Karte endet unter dem Text.
+ * Gibt die Unterkante der Karte zurück.
  */
 export function linesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: string, lines: readonly CardLine[], accent?: string): number {
-  card(g, t, r, accent);
   const x = r.x + (accent ? 18 : 14);
   const w = r.w - (accent ? 30 : 26);
   // Schrift nicht unter 11 px (Kern-Mindestgröße). Passt es nicht, entfallen zuerst die grauen
@@ -109,7 +109,9 @@ export function linesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: 
     const extra = (wrapLines(g, title, w, `700 ${size + 1}px ${t.font}`).length - 1) * (size + 4);
     return { rows, height: 30 + extra + rows.reduce((a, b) => a + b.size * 1.38, 0) };
   };
-  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[]) => {
+  const draw = (size: number, rows: { text: string; size: number; color: string; weight: number }[], height: number) => {
+    const h = Math.min(r.h, height + 10);
+    card(g, t, { ...r, h }, accent);
     const tl = wrapLines(g, title, w, `700 ${size + 1}px ${t.font}`);
     tl.forEach((line, k) => subText(g, line, x, r.y + 20 + k * (size + 4), { size: size + 1, family: t.font, weight: 700, color: t.text, align: 'left' }));
     let y = r.y + 30 + size * 0.9 + (tl.length - 1) * (size + 4);
@@ -117,16 +119,16 @@ export function linesCard(g: CanvasRenderingContext2D, t: Theme, r: Box, title: 
       subText(g, row.text, x, y, { size: row.size, family: t.font, weight: row.weight, color: row.color, align: 'left' });
       y += row.size * 1.38;
     }
-    return y;
+    return r.y + h;
   };
   for (let size = 13; size >= 12.5; size -= 0.5) {
     const { rows, height } = layout(size, lines);
-    if (height <= r.h - 8) return draw(size, rows);
+    if (height <= r.h - 8) return draw(size, rows, height);
   }
   let rest = lines.filter((l) => !l.head);
   for (;;) {
     const { rows, height } = layout(11.5, rest);
-    if (height <= r.h - 8 || rest.length <= 1) return draw(11.5, rows);
+    if (height <= r.h - 8 || rest.length <= 1) return draw(11.5, rows, height);
     rest = rest.slice(0, -1);
   }
 }
@@ -207,4 +209,24 @@ export function fitBottom(img: { width: number; height: number }, box: Box): Box
   const w = img.width * s;
   const h = img.height * s;
   return { x: box.x + (box.w - w) / 2, y: box.y + box.h - h, w, h };
+}
+
+/**
+ * Textzeilen auf einer deckenden Plakette (lesbar auf Bildern, Wasser und
+ * Metall). `y` ist die Mitte der ersten Zeile; `align: 'left'` beginnt bei `x`.
+ */
+export function plate(g: CanvasRenderingContext2D, t: Theme, lines: readonly string[], x: number, y: number, o: { size?: number; weight?: number; color?: string; align?: 'left' | 'center' | 'right' } = {}): void {
+  const size = o.size ?? 11.5;
+  const weight = o.weight ?? 700;
+  const align = o.align ?? 'center';
+  const lh = size * 1.3;
+  g.save();
+  g.font = `${weight} ${size}px ${t.font}`;
+  const w = Math.max(...lines.map((l) => g.measureText(l).width));
+  const left = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+  g.fillStyle = withAlpha(t.bg, 0.93);
+  roundRect(g, left - 5, y - lh / 2 - 2, w + 10, lines.length * lh + 4, 6);
+  g.fill();
+  g.restore();
+  lines.forEach((line, k) => subText(g, line, x, y + k * lh, { size, family: t.font, weight, color: o.color ?? t.text, align, baseline: 'middle' }));
 }

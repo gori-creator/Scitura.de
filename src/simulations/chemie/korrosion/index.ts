@@ -1,6 +1,6 @@
 import { defineSimulation, Plot, subText, Surface, TapTarget, withAlpha, type KeyTarget } from '../../../sim-core';
 import { equationText, parseEquation, rustFromIron, type ChemTheme, type CorrosionMetalId } from '../../../sim-core/chem';
-import { anodeNotes, calcLines, drawAnodeScene, drawMetalBars } from './anode';
+import { anodeNotes, calcLines, drawAnodeScene, BARS_HEIGHT, drawMetalBars } from './anode';
 import { drawContactScene, drawSeriesLadder } from './contact';
 import { drawDropScene, drawParticleLegend, dropStep, legendKinds } from './drop';
 import {
@@ -578,8 +578,8 @@ export default defineSimulation({
           text: de ? 'Na⁺ und Cl⁻ reagieren nicht mit, machen das Wasser aber leitfähig: Es geht schneller.' : 'Na⁺ and Cl⁻ do not react, but they make the water conductive: it goes faster.',
         });
       const sideBox = narrow ? { ...side, h: side.h - legendH - 6 } : side;
-      linesCard(g, t, sideBox, env === 'acid' ? (de ? 'Säurekorrosion' : 'Acid corrosion') : de ? 'Sauerstoffkorrosion' : 'Oxygen corrosion', lines, rc.ox);
-      const lb: Box = narrow ? { x: side.x, y: side.y + side.h - legendH, w: side.w, h: legendH } : { x: main.x, y: main.y + main.h - legendH, w: main.w, h: legendH };
+      const textBottom = linesCard(g, t, sideBox, env === 'acid' ? (de ? 'Säurekorrosion' : 'Acid corrosion') : de ? 'Sauerstoffkorrosion' : 'Oxygen corrosion', lines, rc.ox);
+      const lb: Box = narrow ? { x: side.x, y: textBottom + 8, w: side.w, h: legendH } : { x: main.x, y: main.y + main.h - legendH, w: main.w, h: legendH };
       card(g, t, lb);
       drawParticleLegend(g, t, legendKinds(env), lb);
     }
@@ -587,7 +587,7 @@ export default defineSimulation({
     function renderKontakt(g: CanvasRenderingContext2D, W: number, H: number, narrow: boolean) {
       const t = th();
       const st = contactState(p.m1, p.m2);
-      const { main, side } = split(W, H, narrow, 0.56, 0.4);
+      const { main, side } = split(W, H, narrow, 0.56, 0.48);
       const hide = ctx.isHidden('I');
       drawContactScene(g, { box: main, theme: t, lang, left: p.m1, right: p.m2, state: st, time, wear, roles: !hideRoles(), hide, meter: img('meter'), fmt });
       const ladderH = narrow ? side.h * 0.5 : side.h * 0.56;
@@ -690,18 +690,18 @@ export default defineSimulation({
       const metal = anodeMetal();
       const c = anodeCalc(obj, p.area, p.coat, metal, p.yrs);
       const hide = ctx.isHidden('mass');
-      const sceneBox: Box = narrow ? { x: 8, y: 8, w: W - 16, h: H * 0.28 } : { x: 10, y: 10, w: W * 0.58 - 16, h: H * 0.48 };
+      const sceneBox: Box = narrow ? { x: 8, y: 8, w: W - 16, h: H * 0.28 } : { x: 10, y: 10, w: W * 0.58 - 16, h: H * 0.56 };
       drawAnodeScene(g, { box: sceneBox, theme: t, lang, obj, metal, calc: c, years: p.yrs, used, img: img(protectedObject(obj).image), hide, fmt });
       const calcBox: Box = narrow ? { x: 8, y: sceneBox.y + sceneBox.h + 8, w: W - 16, h: H * 0.3 } : { x: 10, y: sceneBox.y + sceneBox.h + 8, w: W * 0.58 - 16, h: H - sceneBox.h - 28 };
       const lines: CardLine[] = hide
         ? [{ text: de ? 'Rechne selbst: I = A · j, Q = I · t, m = Q · M / (z · F)' : 'Work it out: I = A · j, Q = I · t, m = Q · M / (z · F)' }]
         : calcLines({ lang, area: p.area, years: p.yrs, metal, calc: c, fmt }).map((text, i) => ({ text, bold: i === 3, color: i === 3 ? roleColors(t).ox : undefined }));
       for (const n of anodeNotes(lang, metal)) lines.push({ text: n, head: true });
-      linesCard(g, t, calcBox, de ? 'Rechenweg' : 'Calculation', lines, roleColors(t).ox);
+      const calcBottom = linesCard(g, t, calcBox, de ? 'Rechenweg' : 'Calculation', lines, roleColors(t).ox);
       const sideX = narrow ? 8 : W * 0.58 + 2;
       const sideW = narrow ? W - 16 : W * 0.42 - 12;
-      const barsY = narrow ? calcBox.y + calcBox.h + 8 : 10;
-      const barsH = narrow ? H * 0.17 : H * 0.42;
+      const barsY = narrow ? calcBottom + 8 : 10;
+      const barsH = Math.min(narrow ? H * 0.17 : H * 0.42, BARS_HEIGHT);
       barHits = drawMetalBars(g, { box: { x: sideX, y: barsY, w: sideW, h: barsH }, theme: t, lang, obj, area: p.area, coated: p.coat, years: p.yrs, metal, hide, fmt });
       // Abtrag bei gleicher Stromdichte
       const rateBox: Box = { x: sideX, y: barsY + barsH + 8, w: sideW, h: H - (barsY + barsH + 8) - 10 };

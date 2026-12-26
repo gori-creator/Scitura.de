@@ -7,7 +7,7 @@
 import { drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
 import { ANODE_METALS, anodeCalc, corrosionMetal, metalColor, protectedObject, SUBSTANCE_COLORS, type AnodeCalc, type ObjectId } from './model';
-import { card, fitFont, roleColors, wrapLines, type Box, type Lang, type Theme } from './util';
+import { card, fitFont, roleColors, wrapLines, type Box, type Lang, type Theme, plate } from './util';
 import type { CorrosionMetalId } from '../../../sim-core/chem';
 
 type Img = HTMLImageElement | null | undefined;
@@ -108,16 +108,10 @@ export function drawAnodeScene(g: CanvasRenderingContext2D, o: AnodeSceneOptions
     ? `${obj.name.de}: ${n} Blöcke ${metal.name.de} zu je ${BLOCK_KG[o.obj]} kg${n > shown ? ` (${shown} gezeigt)` : ''}`
     : `${obj.name.en}: ${n} blocks of ${metal.name.en}, ${BLOCK_KG[o.obj]} kg each${n > shown ? ` (${shown} shown)` : ''}`;
   if (!o.hide) {
-    const size = fitFont(g, label, r.w - 24, 12, t.font, 700, 8.5) || 8.5;
-    subText(g, label, r.x + 12, r.y + r.h - 14, { size, family: t.font, weight: 700, color: t.text, align: 'left', halo: t.bg, haloWidth: 3 });
+    const lines = wrapLines(g, label, r.w - 28, `700 11.5px ${t.font}`);
+    plate(g, t, lines, r.x + 14, r.y + r.h - 14 - (lines.length - 1) * 15, { align: 'left' });
   }
-  subText(g, de ? `${o.fmt(o.years * left, 1)} von ${o.fmt(o.years, 0)} Jahren übrig` : `${o.fmt(o.years * left, 1)} of ${o.fmt(o.years, 0)} years left`, r.x + 12, r.y + 16, {
-    size: 11.5,
-    family: t.font,
-    weight: 700,
-    color: rc.time,
-    align: 'left',
-  });
+  plate(g, t, [de ? `${o.fmt(o.years * left, 1)} von ${o.fmt(o.years, 0)} Jahren übrig` : `${o.fmt(o.years * left, 1)} of ${o.fmt(o.years, 0)} years left`], r.x + 14, r.y + 16, { align: 'left', color: roleColors(t).time });
 }
 
 /** Rechenweg in vier Schritten. */
@@ -147,12 +141,12 @@ export function drawMetalBars(
   const t = o.theme;
   const r = o.box;
   const de = o.lang === 'de';
-  card(g, t, r);
+  card(g, t, { ...r, h: Math.min(r.h, BARS_HEIGHT) });
   subText(g, de ? 'Nötige Anodenmasse (Praxis)' : 'Anode mass needed (practice)', r.x + 12, r.y + 18, { size: 12.5, family: t.font, weight: 700, color: t.text, align: 'left' });
   const rows = ANODE_METALS.map((id) => ({ id, kg: anodeCalc(o.obj, o.area, o.coated, id, o.years).practical }));
   const max = Math.max(...rows.map((x) => x.kg), 1e-9);
   const top = r.y + 34;
-  const rowH = Math.min(34, (r.h - 44) / rows.length);
+  const rowH = Math.min(34, (Math.min(r.h, BARS_HEIGHT) - 44) / rows.length);
   const labelW = Math.min(96, r.w * 0.3);
   const barW = r.w - labelW - 80;
   const hits: { id: CorrosionMetalId; box: Box }[] = [];
@@ -176,6 +170,9 @@ export function drawMetalBars(
   });
   return hits;
 }
+
+/** Höhe der Balkenkarte bei voller Zeilenhöhe. */
+export const BARS_HEIGHT = 146;
 
 /** Hinweise unter dem Rechenweg. */
 export function anodeNotes(lang: Lang, metal: CorrosionMetalId): string[] {
