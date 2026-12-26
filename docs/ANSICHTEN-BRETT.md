@@ -37,18 +37,18 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `chemische-reaktion` | B | Ansicht 2 und 3 rechts leer, Text auf Fotokacheln · Ü | Platz nutzen, Beschriftung unter die Fotos | offen | |
 | `chiralitaet` | C | Flache Strichmoleküle ohne Karten · Ü | Plastische Moleküle mit Spiegel in der Mitte | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
 | `chromatografie` | B | Rechts leer, Ansicht 2 und 3 schlicht · Ü | Labortisch, Karten, Platz nutzen | offen | |
-| `elektrolyse` | B | Beschriftung überdeckt Geräte | Texte freistellen | offen | |
+| `elektrolyse` | B | Beschriftung überdeckt Geräte | Texte freistellen | fertig auf `ansicht/elektrochemie` | |
 | `elektronenpaarbindung` | C | Sehr leer, Atome klein, Ansicht 3 nur Striche · Ü | Große Atome mit leuchtendem Elektronenpaar, Foto des Stoffs | fertig auf `ansicht/licht` | |
 | `elektrophile-addition` | B | Text auf dem Foto, eine Karte leer | Text in eine Karte | offen | |
 | `eliminierung` | B | Kugeln überdecken Text, Text auf dem Foto | Texte freistellen | offen | |
 | `entropie` | C | Nur Diagramme, kein echter Gegenstand · Ü | Echte Vorgänge als Szene neben das Diagramm | fertig auf `ansicht/gleichgewicht` | |
 | `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig auf `ansicht/erdoel` | |
-| `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | offen | |
+| `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | fertig auf `ansicht/elektrochemie` | |
 | `farbstoffe` | C | Leere Glasumrisse, keine Karten · Ü | Küvette im Lichtstrahl, Fotos gefärbter Gegenstände | fertig auf `ansicht/licht` | |
 | `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig auf `ansicht/licht` | |
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | offen | |
-| `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | offen | |
+| `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | fertig auf `ansicht/elektrochemie` | |
 | `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | offen | |
 | `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | offen | |
@@ -63,7 +63,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `kohlenstoffkreislauf` | C | Kästchen mit Pfeilen statt Landschaft · Ü | Landschaft mit vorhandenen Fotos der Speicher | fertig auf `ansicht/kreislauf` | |
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
-| `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | offen | |
+| `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | fertig auf `ansicht/elektrochemie` | |
 | `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | offen | |
 | `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig auf `ansicht/gleichgewicht` | |
@@ -82,7 +82,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
-| `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | offen | |
+| `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | fertig auf `ansicht/elektrochemie` | |
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig auf `ansicht/saeuren` | |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | offen | |
 | `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
@@ -106,7 +106,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig auf `ansicht/saeuren` | |
 | `saeurestaerke` | C | Ansicht 1: Ionen klein im Leeren; Kapseln statt Teilchen · Ü | Große plastische Moleküle, Proton wandert sichtbar | fertig auf `ansicht/saeuren` | |
 | `schalenmodell` | A | – | – | bleibt | |
-| `spannungsreihe` | B | Beschriftung der Halbzellen überdeckt sich | Texte freistellen | offen | |
+| `spannungsreihe` | B | Beschriftung der Halbzellen überdeckt sich | Texte freistellen | fertig auf `ansicht/elektrochemie` | |
 | `stoffeigenschaften` | C | Probe winzig, zwei Drittel leer · Ü | Untersuchungstisch mit Probe, Geräten und Steckbrief | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `stoffmenge` | C | Würfel klein, Ansicht 3 nur Tabelle · Ü | Größere Würfel und Molekül als Blickfang | fertig auf `ansicht/stoffmenge` | |
 | `stoffumwandlung` | A | – | – | bleibt | |
