@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawMolecule, fitMolecule, moleculeById, moleculeLayout, neighbors, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, hbar, isobutylMolecule, L, label, loc, paragraph, propylMolecule, type View } from './common';
+import { card, cardTitle, formulaSub, hbar, isobutylMolecule, L, label, loc, measure, paragraph, propylMolecule, type View } from './common';
 import { ALKANE_NAME, chBond, H_TYPES, productName, productShares, RELATIVE_REACTIVITY, radicalStabilization, type Alkane, type Halogen, type HType } from './model';
 
 export interface SelectivityState {
@@ -129,7 +129,7 @@ export function drawSelectivity(v: View, r: Rect, s: SelectivityState): void {
   const shares = productShares(s.alkane, s.x, s.T + 273.15);
   const main = shares[shares.length - 1]!;
   const leftW = wide ? r.w * 0.44 : r.w - 2 * pad;
-  const leftH = wide ? r.h - 2 * pad : r.h * 0.4;
+  const leftH = wide ? r.h - 2 * pad : r.h * 0.3;
   const left: Rect = { x: r.x + pad, y: r.y + pad, w: leftW - (wide ? pad : 0), h: leftH };
   card(v, left, v.th.series[0]);
   let y = cardTitle(v, left, `${loc(v, ALKANE_NAME[s.alkane])} + ${formulaSub(`${s.x}2`)}`, v.th.series[0]);
@@ -148,13 +148,13 @@ export function drawSelectivity(v: View, r: Rect, s: SelectivityState): void {
   const refT = Math.round(ref.T - 273.15);
   if (s.numbers) {
     const rr = shares.map((sh) => `${loc(v, H_TYPE_NAME[sh.h])} ${v.fmt.num(sh.r, sh.r < 10 ? 2 : 0)}`).join(' : ');
-    label(v, v.tr('relReact', { r: rr, T: Math.round(s.T) }), x0, y + 6, { size: 12.5 });
-    y += 16;
+    y += paragraph(v, v.tr('relReact', { r: rr, T: Math.round(s.T) }), x0, y, w, { size: 12.5, maxLines: 3, lineHeight: 16 });
     y += paragraph(v, v.tr('source', { T: refT }), x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, lineHeight: 15 }) + 4;
   }
-  // Produkte
-  const molH = Math.min(70, (right.y + right.h - y) * 0.25);
-  shares.forEach((sh, i) => {
+  // Produkte; am Handy nach dem Auflösen ohne Formelbilder (die Namen stehen an den Balken), damit die Erklärung Platz hat
+  const pictures = wide || !s.revealed || right.h > 480;
+  const molH = Math.min(wide ? 70 : 52, (right.y + right.h - y) * 0.25);
+  if (pictures) shares.forEach((sh, i) => {
     const pm = productMolecule(s.alkane, sh.h, s.x);
     const cw = w / shares.length;
     const cx = x0 + cw * i + cw / 2;
@@ -162,21 +162,23 @@ export function drawSelectivity(v: View, r: Rect, s: SelectivityState): void {
     drawMolecule(v.g, pm, { style: 'skeletal', cx, cy: y + molH / 2 + 4, bond, colors: v.colors, theme: v.th, colorLabels: true });
     label(v, loc(v, productName(s.alkane, sh.h, s.x)), cx, y + molH + 14, { size: 12, align: 'center', weight: 600, color: hTypeColor(v, sh.h) });
   });
-  y += molH + 30;
+  y += pictures ? molH + 30 : 4;
   // Balken: statistisch und tatsächlich
   const barW = w;
+  // Spalte für die Namen nach dem längsten Wort, damit nichts auf dem Balken liegt
+  const nameW = Math.max(...['stat', 'real', 'guessBar'].map((k) => measure(v, v.tr(k), 12.5))) + 10;
   for (const sh of shares) {
     const name = loc(v, productName(s.alkane, sh.h, s.x));
     label(v, name, x0, y + 6, { size: 12.5, weight: 600 });
     y += 16;
-    hbar(v, x0, y, barW, 12, sh.statistical, withAlpha(hTypeColor(v, sh.h), 0.35), { name: v.tr('stat'), value: `${v.fmt.num(sh.statistical * 100, 1)} %`, nameW: 92 });
+    hbar(v, x0, y, barW, 12, sh.statistical, withAlpha(hTypeColor(v, sh.h), 0.35), { name: v.tr('stat'), value: `${v.fmt.num(sh.statistical * 100, 1)} %`, nameW });
     y += 18;
     const isMain = sh === main;
     if (s.revealed) {
-      hbar(v, x0, y, barW, 12, sh.share, hTypeColor(v, sh.h), { name: v.tr('real'), value: `${v.fmt.num(sh.share * 100, 1)} %`, nameW: 92 });
+      hbar(v, x0, y, barW, 12, sh.share, hTypeColor(v, sh.h), { name: v.tr('real'), value: `${v.fmt.num(sh.share * 100, 1)} %`, nameW });
     } else {
       const guess = isMain ? s.guess / 100 : 1 - s.guess / 100;
-      hbar(v, x0, y, barW, 12, guess, withAlpha(v.th.text, 0.25), { name: v.tr('guessBar'), value: `${v.fmt.num(guess * 100, 0)} %`, nameW: 92 });
+      hbar(v, x0, y, barW, 12, guess, withAlpha(v.th.text, 0.25), { name: v.tr('guessBar'), value: `${v.fmt.num(guess * 100, 0)} %`, nameW });
     }
     y += 24;
   }
@@ -186,8 +188,7 @@ export function drawSelectivity(v: View, r: Rect, s: SelectivityState): void {
   }
   // Auflösung mit Rechnung
   const diff = Math.abs(s.guess - main.share * 100);
-  label(v, v.tr(diff <= 5 ? 'guessGood' : 'guessOff', { g: Math.round(s.guess), d: v.fmt.num(diff, 0) }), x0, y + 4, { size: 12.5, weight: 650, color: diff <= 5 ? v.th.series[2] : v.th.series[1] });
-  y += 20;
+  y += paragraph(v, v.tr(diff <= 5 ? 'guessGood' : 'guessOff', { g: Math.round(s.guess), d: v.fmt.num(diff, 0) }), x0, y - 4, w, { size: 12.5, weight: 650, color: diff <= 5 ? v.th.series[2] : v.th.series[1], maxLines: 3 }) + 4;
   if (s.numbers) {
     const terms = shares.map((sh) => `${sh.n} · ${v.fmt.num(sh.r, sh.r < 10 ? 2 : 0)}`).join(' + ');
     const total = shares.reduce((a, sh) => a + sh.weight, 0);

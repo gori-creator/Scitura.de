@@ -9,7 +9,7 @@
  * gezeichnet.
  */
 import { roundRect, subText, withAlpha } from '../../../sim-core';
-import { aqueousColor, drawBeaker, drawElectrode, glassColors, liquidColor, metalSurfaceColor, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { aqueousColor, drawBeaker, drawElectrode, drawLabelPill, glassColors, liquidColor, metalSurfaceColor, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import type { Product } from './model';
 import type { Box } from './util';
 
@@ -201,7 +201,7 @@ export function drawCell(g: CanvasRenderingContext2D, c: CellLayout, o: CellDraw
   };
   if (!o.cathodeOut) clamp(c.cathodeX);
   clamp(c.anodeX);
-  if (o.label) subText(g, o.label, c.x, c.y + 12, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  if (o.label) drawLabelPill(g, t, o.label, c.x, c.y + 12, t.muted, 11.5);
   return { cathode: { x: c.cathodeX, y: c.plateTop - 4 }, anode: { x: c.anodeX, y: c.plateTop - 4 } };
 }
 
@@ -318,7 +318,9 @@ export function drawGasTubes(
       g.moveTo(x0 + 2, y);
       g.lineTo(x0 + (isMajor ? l.tube * 0.45 : l.tube * 0.28), y);
       g.stroke();
-      if (isMajor && x === l.left) subText(g, String(mL), x0 - 4, y, { size: 9, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+      // eng: nur jede zweite Zahl, damit sich nichts überlappt
+      const spread = ((l.yFull - l.y0) * major) / l.capacity;
+      if (isMajor && x === l.left && (spread >= 12 || Math.round(mL / major) % 2 === 0)) subText(g, String(mL), x0 - 4, y, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
     }
     // Meniskus
     g.strokeStyle = withAlpha(t.text, 0.6);
@@ -329,11 +331,11 @@ export function drawGasTubes(
     g.stroke();
     subText(g, label, x, l.top - 10, { size: 11.5, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
     if (!o.hideVolumes && v > 0.05) {
-      const txt = `${(Math.round(v * 10) / 10).toFixed(1).replace('.', o.lang === 'de' ? ',' : '.')} mL`;
-      subText(g, txt, x + (x === l.left ? -l.tube * 0.8 : l.tube * 0.8), gasBottom, { size: 11, family: t.font, weight: 700, color: t.text, align: x === l.left ? 'right' : 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+      const txt = `${(Math.round(v * 10) / 10).toFixed(1).replace('.', o.lang === 'de' ? ',' : '.')}\u00a0mL`;
+      subText(g, txt, x + l.tube * 0.8, gasBottom, { size: 11, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
     }
   }
-  subText(g, 'mL', l.left - l.tube / 2 - 4, l.y0 - 12, { size: 9, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
+  subText(g, 'mL', l.left - l.tube / 2 - 4, l.y0 - 12, { size: 11, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
   g.restore();
 }
 
@@ -380,6 +382,6 @@ export function drawSeriesCell(
     bubblesAnode: (o.p.gas || o.p.key === 'au') && o.flowing ? 0.35 : 0,
     time: o.time,
   });
-  subText(g, o.caption, c.x, c.y + 13, { size: 11, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+  drawLabelPill(g, t, o.caption, c.x, c.y + 13, t.muted, 11.5);
   return r;
 }
