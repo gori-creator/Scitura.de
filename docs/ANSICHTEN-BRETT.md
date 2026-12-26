@@ -129,7 +129,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | offen | |
 | `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Blasse Vorschau, Hinweis freistellen | offen | |
 | `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | offen | |
-| `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | offen | |
+| `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | fertig auf `ansicht/stromkreise` | |
 | `doppelspalt` | A | – | – | – | |
 | `doppler-effekt` | A | – | – | – | |
 | `einfacher-stromkreis` | A | – | – | – | |
@@ -145,9 +145,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | offen | |
 | `hr-diagramm` | B | Sternnamen und Radiuslinien überdecken sich | Namen entzerren | offen | |
 | `hubble` | B | Eigene Messreihe startet leer, Beschriftung auf den Galaxien | Teleskop mit Vorschau, Plaketten | offen | |
-| `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | offen | |
+| `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | fertig auf `ansicht/stromkreise` | |
 | `interferenz` | A | – | – | – | |
-| `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | offen | |
+| `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | fertig auf `ansicht/stromkreise` | |
 | `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | offen | |
 | `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | offen | |
 | `licht-schatten` | A | – | – | – | |
@@ -162,7 +162,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `planetenbahnen` | B | Diagramme am Anfang leer | Blasse Vorschau wie beim freien Fall | offen | |
 | `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | offen | |
 | `reflexion` | A | – | – | – | |
-| `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
+| `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | fertig auf `ansicht/stromkreise` | |
 | `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | offen | |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
 | `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | offen | |
