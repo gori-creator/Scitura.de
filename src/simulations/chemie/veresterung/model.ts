@@ -837,6 +837,18 @@ export function sampleAt(run: EqRun, t: number): Sample {
   return all[all.length - 1]!;
 }
 
+/**
+ * Mengen, ab denen das Gleichgewicht neu zu rechnen ist: direkt nach dem
+ * letzten Eingriff in die Mengen bis zur Zeit t, sonst die Startmengen.
+ */
+export function baseAmounts(run: EqRun, t: number): { n: Amounts; changed: boolean } {
+  const done = run.events.filter((e) => e.kind !== 'cat' && e.t <= t).sort((p, q) => p.t - q.t);
+  if (done.length === 0) return { n: run.n0, changed: false };
+  const last = done[done.length - 1]!.t;
+  if (last <= 0) return { n: done.reduce((s, e) => applyEvent(s, e.kind), startSample(run)).n, changed: true };
+  return { n: sampleAt(run, last).n, changed: true };
+}
+
 /** Passendes Zeitfenster (h) für das Diagramm. */
 export function timeWindow(cat: boolean, warm: boolean): number {
   const k = rateConstant(cat, warm);

@@ -326,7 +326,8 @@ export function parseSubText(value: string, options: SubTextOptions = {}): SubTe
           end = close + 1;
         }
       } else {
-        const match = /^[\p{L}\p{N}]+/u.exec(value.slice(end));
+        // Summenformeln („Fe_2O_3“): Folgt auf die Zahl ein Großbuchstabe, gehört nur die Zahl in den Index
+        const match = /^(?:\p{N}+(?=\p{Lu})|[\p{L}\p{N}]+)/u.exec(value.slice(end));
         if (match) {
           sub = match[0];
           end += sub.length;

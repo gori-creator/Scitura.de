@@ -146,7 +146,7 @@ function drawPlot(v: View, r: Rect, s: ArrView): void {
     g.stroke();
     g.restore();
     if (s.numbers) {
-      label(v, `Δ(1/T) = ${v.fmt.num(xb - xa, 3)} · 10⁻³`, (ax.X(xa) + ax.X(xb)) / 2, ax.Y(yb) + 12, { size: 11, color: v.th.series[3], align: 'center', halo: true });
+      label(v, `Δ(1/T) = ${v.fmt.num(xb - xa, 3)} · 10⁻³`, (ax.X(xa) + ax.X(xb)) / 2, ax.Y(yb) - 9, { size: 11, color: v.th.series[3], align: 'center', halo: true });
       label(v, `Δ ln k = ${v.fmt.num(yb - ya, 2)}`, ax.X(xa) - 4, (ax.Y(ya) + ax.Y(yb)) / 2, { size: 11, color: v.th.series[3], align: 'right', halo: true });
     }
   }

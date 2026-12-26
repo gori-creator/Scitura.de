@@ -169,12 +169,13 @@ export function drawChain(g: CanvasRenderingContext2D, r: Box, o: { theme: ChemT
   const narrow = r.w < 430;
   const gap = narrow ? 14 : Math.min(52, r.w * 0.07);
   const bw = (r.w - gap * (n - 1)) / n;
-  const bh = Math.min(r.h, 58);
-  const y = r.y + (r.h - bh) / 2;
-  const size = Math.max(10, Math.min(13.5, bw / 7.5));
+  // Schmal Platz über den Kästen für den Rechenschritt lassen
+  const bh = Math.min(narrow ? r.h - 16 : r.h, 58);
+  const y = r.y + (r.h - bh) / 2 + (narrow ? 6 : 0);
+  const size = Math.max(11, Math.min(13.5, bw / 7.5));
   o.steps.forEach((s0, i) => {
     // Schmal: Zusatz in Klammern weglassen
-    const s = narrow ? { ...s0, name: s0.name.replace(/\s*\(.*\)/, '') } : s0;
+    const s = narrow ? { ...s0, name: s0.name.replace(/\s+\(.*\)/, '') } : s0;
     const x = r.x + i * (bw + gap);
     g.save();
     g.fillStyle = s.role === 'given' ? withAlpha(t.series[0]!, t.dark ? 0.22 : 0.12) : s.role === 'wanted' ? withAlpha(o.accent, t.dark ? 0.22 : 0.12) : mixColor(t.bg, t.muted, 0.08);
@@ -216,6 +217,8 @@ export function drawChain(g: CanvasRenderingContext2D, r: Box, o: { theme: ChemT
       g.fill();
       g.restore();
       const op = o.ops[i];
+      // Schmal steht der Rechenschritt über dem Pfeil oberhalb der Kästen
+      if (op && narrow && y - r.y >= 10) subText(g, op, (ax + bx) / 2, y - 7, { size: 11, family: t.font, weight: 600, color: t.muted, baseline: 'middle' });
       if (op && !narrow) subText(g, op, (ax + bx) / 2, ay - 12, { size: fitText(g, op, gap - 2, size - 2, t.font), family: t.font, weight: 600, color: t.muted, baseline: 'middle', halo: t.bg, haloWidth: 3 });
     }
   });
@@ -256,7 +259,13 @@ export function drawEnergyBars(
   const de = o.lang === 'de';
   drawCard(g, r, t, o.accent);
   const size = Math.max(10.5, Math.min(13, r.w / 40));
-  subText(g, de ? 'Elektrische Energie je kg Produkt (kWh/kg, logarithmisch)' : 'Electrical energy per kg of product (kWh/kg, logarithmic)', r.x + 14, r.y + 18, { size: size + 0.5, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
+  // Schmal: kürzerer Titel, damit er in der Karte bleibt
+  g.save();
+  g.font = `700 ${size + 0.5}px ${t.font}`;
+  let title = de ? 'Elektrische Energie je kg Produkt (kWh/kg, logarithmisch)' : 'Electrical energy per kg of product (kWh/kg, logarithmic)';
+  if (g.measureText(title).width > r.w - 28) title = de ? 'Energie je kg (kWh/kg, logarithmisch)' : 'Energy per kg (kWh/kg, logarithmic)';
+  g.restore();
+  subText(g, title, r.x + 14, r.y + 18, { size: size + 0.5, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const labelW = Math.min(r.w * 0.36, 210);
   const x0 = r.x + 14 + labelW;
   const x1 = r.x + r.w - 56;

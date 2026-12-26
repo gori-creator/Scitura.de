@@ -70,7 +70,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
   const tight = o.compact || r.w < 420;
   // Zeilenabstand: so viel wie möglich, aber alle Paare müssen in die Karte passen
   const fit = (bottom - top) / Math.max(1, o.pairs.length - 1);
-  const size = Math.max(9, Math.min(tight ? 11.5 : Math.max(11, Math.min(14, (bottom - top) / Math.max(8, o.pairs.length * 1.55))), fit / 1.3));
+  const size = Math.max(11, Math.min(tight ? 11.5 : Math.max(11, Math.min(14, (bottom - top) / Math.max(8, o.pairs.length * 1.55))), fit / 1.3));
   const gap = Math.min(size * 1.45, fit);
   const axisX = r.x + (tight ? 42 : 50);
   const valueX = axisX + (tight ? 62 : 76);
@@ -82,7 +82,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
   g.save();
   g.strokeStyle = withAlpha(t.grid, 0.9);
   g.fillStyle = t.muted;
-  g.font = `500 ${Math.max(10, size - 1.5)}px ${t.font}`;
+  g.font = `500 ${Math.max(11, size - 1.5)}px ${t.font}`;
   g.textAlign = 'right';
   g.textBaseline = 'middle';
   const step = axisStep(hi - lo);
@@ -102,7 +102,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
   g.stroke();
   drawArrowHead(g, axisX, top - 10, -Math.PI / 2, 8, t.axis);
   g.restore();
-  subText(g, 'E° in V', axisX + 6, top - 10, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
+  subText(g, 'E° in V', axisX + 6, top - 10, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
 
   // Bezugslinie E = 0
   const y0 = Y(0);
@@ -111,10 +111,12 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
   g.strokeStyle = withAlpha(t.muted, 0.6);
   g.beginPath();
   g.moveTo(axisX, y0);
+  g.lineTo(valueX - 50, y0);
+  g.moveTo(redLeft + 34, y0);
   g.lineTo(r.x + r.w - 10, y0);
   g.stroke();
   g.restore();
-  if (o.zeroLabel) subText(g, o.zeroLabel, r.x + r.w - 12, y0 - 9, { size: 10, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+  if (o.zeroLabel) subText(g, o.zeroLabel, r.x + r.w - 12, y0 - 9, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
 
   // Zeilen entzerren
   const trueY = o.pairs.map((p) => Y(p.E0));
@@ -169,7 +171,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
     g.globalAlpha = alpha;
     subText(g, o.showValues ? o.fmtE(p.E0) : '?', valueX, y, { size: size - 0.5, family: t.font, weight, color: t.muted, align: 'right', baseline: 'middle' });
     subText(g, forms.ox, oxRight, y, { size, family: t.font, weight, color: oxCol, align: 'right', baseline: 'middle' });
-    subText(g, tight ? '⇌' : `+ ${p.z} e⁻ ⇌`, midX, y, { size: size - 1.5, family: t.font, weight: 500, color: t.muted, align: 'left', baseline: 'middle' });
+    subText(g, tight ? '⇌' : `+ ${p.z} e⁻ ⇌`, midX, y, { size: Math.max(11, size - 1.5), family: t.font, weight: 500, color: t.muted, align: 'left', baseline: 'middle' });
     subText(g, forms.red, redLeft, y, { size, family: t.font, weight, color: redCol, align: 'left', baseline: 'middle' });
     g.restore();
     rows.push({ id: p.id, rect: { x: valueX - 44, y: y - size * 0.85, w: r.x + r.w - (valueX - 44) - 8, h: size * 1.7 } });
@@ -266,7 +268,7 @@ function verticalLabel(g: CanvasRenderingContext2D, t: ChemTheme, text: string, 
   g.save();
   g.translate(x, y);
   g.rotate(-Math.PI / 2);
-  subText(g, text, 0, 0, { size: 10.5, family: t.font, weight: 700, color, baseline: 'middle', halo: t.bg, haloWidth: 3 });
+  subText(g, text, 0, 0, { size: 11, family: t.font, weight: 700, color, baseline: 'middle', halo: t.bg, haloWidth: 3 });
   g.restore();
 }
 

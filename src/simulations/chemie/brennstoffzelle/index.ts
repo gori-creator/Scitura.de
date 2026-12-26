@@ -634,7 +634,8 @@ export default defineSimulation({
       const img = ctx.images.get('plant');
       const top = r.y + 44;
       const barX = r.x + 16;
-      const barW = r.w - 32;
+      // rechts bleibt Platz für die Prozentzahl hinter dem längsten Balken
+      const barW = r.w - 62;
       const rowH = Math.min(66, (r.h - 96 - (img ? r.h * 0.25 : 0)) / rows.length);
       rows.forEach((row, i) => {
         const y = top + i * rowH;
@@ -709,8 +710,10 @@ export default defineSimulation({
       });
       const y = top.y + top.h + 10;
       const h = H - y - 10;
-      const eBox: Box = narrow ? { x: 10, y, w: W - 20, h: h * 0.42 } : { x: 10, y, w: W * 0.4 - 14, h };
-      const rBox: Box = narrow ? { x: 10, y: y + h * 0.42 + 8, w: W - 20, h: h * 0.58 - 8 } : { x: W * 0.4 + 4, y, w: W * 0.6 - 14, h };
+      // schmal mindestens so hoch, dass alle drei Zeilen der Energiebilanz hineinpassen
+      const eh = Math.max(132, h * 0.42);
+      const eBox: Box = narrow ? { x: 10, y, w: W - 20, h: eh } : { x: 10, y, w: W * 0.4 - 14, h };
+      const rBox: Box = narrow ? { x: 10, y: y + eh + 8, w: W - 20, h: h - eh - 8 } : { x: W * 0.4 + 4, y, w: W * 0.6 - 14, h };
       drawCycleEnergy(g, t, eBox, cycle, lang, fmt, ctx.isHidden('eta'));
       drawReactionCard(g, t, rBox, { id: 'pem', lang, electrolysis: p.ph === 'store', roles: !hideRoles(), ox: false, states: isAdv(p) });
     }
