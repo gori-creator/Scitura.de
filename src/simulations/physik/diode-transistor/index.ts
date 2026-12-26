@@ -1657,7 +1657,8 @@ export default defineSimulation({
         addHit({ id: `led-${id}`, label: DIODE_LABEL[id][ctx.lang], r: cr, act: () => ctx.set({ d: id }) });
         const lam = DIODES[id].lambda!;
         rich(`${n(lam, 0)} nm`, x, yB + (sm ? 12 : 14), sm ? 10 : 11, sel ? diodeColor(id) : th.muted, 'center', true, sel ? 800 : 600);
-        if (showVal()) rich(amp(o.I, 2), x, (yT + yRes - (sm ? 15 : 20)) / 2, sm ? 9.5 : 10.5, diodeColor(id), 'center', true, 700);
+        // deckende Plakette, damit die Leitung nicht durch den Wert läuft
+        const valueAt = showVal() ? (yT + yRes - (sm ? 15 : 20)) / 2 : null;
         const path = new Path([
           [x, yT],
           [x, yB],
@@ -1666,6 +1667,7 @@ export default defineSimulation({
         carriers(path, `led-${id}`, sm ? 15 : 18, sm ? 2 : 2.4, elecCol(), 0.75);
         // Bauteil nach den Ladungsträgern zeichnen, damit sie hinter dem Gehäuse laufen
         ledBody(x, yLed, s, LED_LIGHT[id]!, Math.min(1, k), sel);
+        if (valueAt !== null) pill(x, valueAt, amp(o.I, 2).replace(' ', '\u00a0'), diodeColor(id), 'center', 11);
       });
       rich(`R = ${n(p.R, 0)} Ω ${T('je Zweig', 'each')}`, xa - 4, yT + (yB - yT) * 0.24, sm ? 10 : 11, th.muted, 'right', true, 650);
     }
@@ -1754,8 +1756,9 @@ export default defineSimulation({
       const yM = (yT + yB) / 2;
       const xS = r.x + pad + (sm ? 16 : 22);
       const rs = sm ? 15 : 20;
-      const xL = r.x + r.w - (sm ? 40 : 60);
-      const xC = xL - (sm ? 44 : 64);
+      // rechts Platz für die Beschriftung des Lastwiderstands
+      const xL = r.x + r.w - (sm ? 74 : 92);
+      const xC = xL - (sm ? 48 : 64);
       const act = withAlpha(orange(), 0.95);
       const s = sm ? 20 : 26;
       const IL = wave.uout[bi]! / (p.RL * 1e3);
@@ -1870,11 +1873,11 @@ export default defineSimulation({
       const sine: Pt[] = [];
       for (let i = 0; i <= 24; i++) sine.push([xS - rs * 0.6 + (1.2 * rs * i) / 24, yM - Math.sin((i / 24) * TAU) * rs * 0.35]);
       line(sine, ctx.theme.text, 1.8);
-      rich('u_ein', xS, yM - rs - 12, sm ? 10.5 : 12, CH1(), 'center', true, 750);
+      rich('u_ein', Math.max(r.x + 6 + textW('u_ein', sm ? 11 : 12, 750), xS - 5), yM - rs - 12, sm ? 11 : 12, CH1(), 'right', true, 750);
       // Last und Kondensator
       const yTop = bridge ? yT : yT;
       resistor(xL, yM, sm ? 40 : 54, sm ? 13 : 16, true, 0);
-      rich(`R_L = ${n(p.RL, 1)} kΩ`, xL + (sm ? 10 : 14), yM + (sm ? 34 : 44), sm ? 10 : 11, th.text, 'right', true, 650);
+      rich(`R_L = ${n(p.RL, 1)}\u00a0kΩ`, xL + (sm ? 11 : 13), yM, sm ? 11 : 12, th.text, 'left', true, 650);
       const cOn = p.cap;
       const capCol = cOn ? purple() : withAlpha(wc, 0.4);
       line(
@@ -1904,9 +1907,10 @@ export default defineSimulation({
       const cr = { x: xC - 24, y: yM - 30, w: 48, h: 60 };
       hotRing(cr, 'cap', purple());
       addHit({ id: 'cap', label: T('Glättungskondensator', 'Smoothing capacitor'), r: cr, act: () => ctx.set({ cap: !p.cap }) });
-      rich(cOn ? `C = ${n(p.C, 0)} µF` : T('C (antippen)', 'C (tap)'), xC - (sm ? 16 : 20), yM, sm ? 10 : 11, cOn ? purple() : th.muted, 'right', true, 700);
+      // über der oberen Leitung: links vom Kondensator liegt die Brücke
+      rich(cOn ? `C = ${n(p.C, 0)}\u00a0µF` : T('C (antippen)', 'C (tap)'), xC, yT - 12, sm ? 11 : 12, cOn ? purple() : th.muted, 'center', true, 700);
       // Ausgangsspannung
-      rich('u_aus', xL + (sm ? 12 : 18), yT - 12, sm ? 10.5 : 12, CH2(), 'right', true, 750);
+      rich('u_aus', xL + 8, yT - 12, sm ? 11 : 12, CH2(), 'left', true, 750);
       // Ladungsträger
       for (const pts of pathFwd) carriers(new Path(pts), 'rect', sm ? 15 : 18, sm ? 2.2 : 2.6, elecCol());
       if (!conducting && p.cap && IL > 1e-5) {
@@ -2402,7 +2406,10 @@ export default defineSimulation({
       }
       if (showVal()) {
         const lab = `I_C = ${n(ic, ic < 10 ? 2 : 1)} mA`;
-        rich(lab, clamp(px + 10, ax.A.x + 4, ax.A.x + ax.A.w - textW(lab, ax.fs + 0.5) - 4), Math.max(ax.A.y + 10, py - 14), ax.fs + 0.5, th.text, 'left', true, 750);
+        // beim Verstärker steigt die Kennlinie nach rechts oben – Wert darum darunter
+        const below = mode() === 'amp' && ic < lim - 1e-9;
+        const labY = below ? Math.min(ax.A.y + ax.A.h - 8, py + 13) : Math.max(ax.A.y + 10, py - 14);
+        rich(lab, clamp(px + 10, ax.A.x + 4, ax.A.x + ax.A.w - textW(lab, ax.fs + 0.5) - 4), labY, ax.fs + 0.5, th.text, 'left', true, 750);
       }
       // B rechts unterhalb des Anstiegs, damit es nicht auf der Achse oder dem Signal liegt
       const yTop = Math.min(lim, y1);
@@ -2533,7 +2540,7 @@ export default defineSimulation({
       if (showVal()) {
         pill(xC - 8, yRc - (sm ? 24 : 30), `i_C = ${amp(opNow.IC, 3)}`, red(), 'right', sm ? 10 : 11.5, r);
         pill(T0.b[0] - (sm ? 22 : 28), yQ - (sm ? 46 : 58), `i_B = ${amp(ib, 3)}`, green(), 'left', sm ? 10 : 11.5, r);
-        pill(xC + 6, yQ + (sm ? 4 : 6), `U_CE = ${volt(opNow.UCE, 2)}`, orange(), 'left', sm ? 10 : 11.5, r);
+        pill(xC + 18, T0.e[1] + (sm ? 12 : 14), `U_CE = ${volt(opNow.UCE, 2)}`, orange(), 'left', sm ? 10 : 11.5, r);
       }
       if (opNow.saturated) rich(T('gesättigt', 'saturated'), xQ, yQ + qs + (sm ? 12 : 16), sm ? 10 : 11, red(), 'center', true, 750);
       else if (opNow.IC < 1e-7) rich(T('gesperrt', 'cut off'), xQ, yQ + qs + (sm ? 12 : 16), sm ? 10 : 11, th.muted, 'center', true, 750);
