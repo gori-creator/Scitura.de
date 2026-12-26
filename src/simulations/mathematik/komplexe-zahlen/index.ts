@@ -36,9 +36,13 @@ import {
   shapeLines,
   type MapKind,
 } from './model';
+import { circleMerk, discMerk, drawMerk, mapMerk, matrixMerk, opMerk, orbitMerk, polygonMerk, setMerk, wheelMerk, type Merk } from './merk';
 
 const L = (de: string, en: string) => ({ de, en });
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Ganze Zahl als Hochzahl, auch mehrstellig (12 → ¹²). */
+const supOf = (n: number) => [...String(n)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)] ?? d).join('');
 
 type Op = 'add' | 'sub' | 'mul' | 'div' | 'conj' | 'pow';
 
@@ -246,6 +250,47 @@ export default defineSimulation({
       mapMorph: 'Die Figur wandert gleichmäßig von z zu f(z).',
       polyT: 'Fundamentalsatz der Algebra',
       polyG: 'Jedes Polynom n-ten Grades hat in ℂ genau n Nullstellen (mit Vielfachheit). Hat es reelle Koeffizienten, kommen nicht reelle Nullstellen als konjugierte Paare.',
+      m_add: 'Addieren: Pfeile aneinanderhängen',
+      m_addC: 'Real- und Imaginärteile werden einzeln addiert.',
+      m_sub: 'Subtrahieren: −w anhängen',
+      m_subC: 'Erst w umdrehen, dann anhängen.',
+      m_mul: 'Malnehmen: drehen und strecken',
+      m_mulC: 'Längen mal, Winkel plus',
+      m_div: 'Teilen: zurückdrehen',
+      m_divC: 'Längen teilen, Winkel minus',
+      m_conj: 'Konjugieren: spiegeln',
+      m_conjC: 'Spiegelung an der reellen Achse',
+      m_pow: 'Potenzieren: immer weiter',
+      m_powC: 'Länge rⁿ, Winkel n · φ',
+      m_circle: 'Merkwinkel',
+      m_circleC: 'Mal i dreht um 90°.',
+      m_disc: 'Wo liegen die Lösungen?',
+      m_discC: 'Für reelle p und q',
+      m_root: 'Schema: Lage der Wurzeln',
+      m_rootC: 'Ein regelmäßiges {n}-Eck (bei n = 2 eine Strecke)',
+      m_mat: 'Matrix: drehen und strecken',
+      m_matC: 'Die Spalten sind die Bilder von 1 und i.',
+      m_map: 'Ein Kreis vorher und nachher',
+      m_map_mulw: 'Längen mal |w|, Winkel plus arg w',
+      m_map_sq: 'Länge quadriert, Winkel verdoppelt',
+      m_map_inv: 'Länge 1/r, Winkel mit Minus',
+      m_map_conj: 'Spiegelung an der reellen Achse',
+      m_map_exp: 'Aus a + bi wird Länge eᵃ, Winkel b.',
+      m_map_jouk: 'Der Kreis wird zur Ellipse.',
+      m_set_disk: 'Merke: Abstand',
+      m_set_diskC: '|z − a| ist der Abstand von z zu a.',
+      m_set_ring: 'Merke: Abstand',
+      m_set_ringC: '|z − a| ist der Abstand von z zu a.',
+      m_set_bisect: 'Merke: gleich weit entfernt',
+      m_set_bisectC: 'Auf der Mittelsenkrechten von a und b',
+      m_set_sector: 'Merke: Winkel',
+      m_set_sectorC: 'arg misst den Winkel von a aus.',
+      m_set_half: 'Merke: Realteil',
+      m_set_halfC: 'Re(z) ist die waagerechte Koordinate.',
+      m_orbit: 'Abstand |zₙ| Schritt für Schritt',
+      m_orbitC: 'Einmal über 2: Die Bahn flieht.',
+      m_wheel: 'Farbschlüssel',
+      m_wheelC: 'Farbton = Winkel von p(z)',
       polyDc: 'Farbe = Winkel von p(z), Helligkeit = Betrag. Um jede Nullstelle laufen alle Farben einmal herum.',
       polyRoots: 'Nullstellen',
       polySum: 'Summe der Nullstellen = −aₙ₋₁/aₙ',
@@ -318,6 +363,47 @@ export default defineSimulation({
       mapMorph: 'The figure moves evenly from z to f(z).',
       polyT: 'Fundamental theorem of algebra',
       polyG: 'Every polynomial of degree n has exactly n roots in ℂ (counted with multiplicity). With real coefficients, non-real roots come in conjugate pairs.',
+      m_add: 'Adding: chain the arrows',
+      m_addC: 'Real and imaginary parts add separately.',
+      m_sub: 'Subtracting: attach −w',
+      m_subC: 'Turn w round, then attach it.',
+      m_mul: 'Multiplying: rotate and stretch',
+      m_mulC: 'Multiply lengths, add angles',
+      m_div: 'Dividing: rotate back',
+      m_divC: 'Divide lengths, subtract angles',
+      m_conj: 'Conjugating: reflect',
+      m_conjC: 'Reflection in the real axis',
+      m_pow: 'Powers: keep going',
+      m_powC: 'Length rⁿ, angle n · φ',
+      m_circle: 'Key angles',
+      m_circleC: 'Times i rotates by 90°.',
+      m_disc: 'Where are the solutions?',
+      m_discC: 'For real p and q',
+      m_root: 'Sketch: position of the roots',
+      m_rootC: 'A regular {n}-gon (for n = 2 a segment)',
+      m_mat: 'Matrix: rotate and stretch',
+      m_matC: 'Its columns are the images of 1 and i.',
+      m_map: 'A circle before and after',
+      m_map_mulw: 'Lengths times |w|, angles plus arg w',
+      m_map_sq: 'Length squared, angle doubled',
+      m_map_inv: 'Length 1/r, angle negated',
+      m_map_conj: 'Reflection in the real axis',
+      m_map_exp: 'a + bi gives length eᵃ, angle b.',
+      m_map_jouk: 'The circle becomes an ellipse.',
+      m_set_disk: 'Remember: distance',
+      m_set_diskC: '|z − a| is the distance from z to a.',
+      m_set_ring: 'Remember: distance',
+      m_set_ringC: '|z − a| is the distance from z to a.',
+      m_set_bisect: 'Remember: equally far',
+      m_set_bisectC: 'On the perpendicular bisector of a and b',
+      m_set_sector: 'Remember: angle',
+      m_set_sectorC: 'arg measures the angle seen from a.',
+      m_set_half: 'Remember: real part',
+      m_set_halfC: 'Re(z) is the horizontal coordinate.',
+      m_orbit: 'Distance |zₙ| step by step',
+      m_orbitC: 'Once above 2 the orbit escapes.',
+      m_wheel: 'Colour key',
+      m_wheelC: 'Hue = angle of p(z)',
       polyDc: 'Colour = angle of p(z), brightness = modulus. All colours go round each root once.',
       polyRoots: 'roots',
       polySum: 'sum of the roots = −aₙ₋₁/aₙ',
@@ -685,7 +771,7 @@ export default defineSimulation({
             }
             plot.polyline(pts, { color: withAlpha(COL.r(), 0.7), width: 1.8 });
             plot.segment([0, 0], [q.re, q.im], { color: withAlpha(COL.r(), 0.25), width: 1 });
-            dot(q, j === 1 ? COL.z() : COL.r(), j === 1 ? 'z' : j <= 9 ? `z${'⁰¹²³⁴⁵⁶⁷⁸⁹'[j]}` : `z^${j}`);
+            dot(q, j === 1 ? COL.z() : COL.r(), j === 1 ? 'z' : `z${supOf(j)}`);
             prev = q;
           }
           angleArc(0, arg(z), Math.min(abs(z), 1) * 0.5, COL.ang(), 'φ');
@@ -1218,14 +1304,70 @@ export default defineSimulation({
       return `z²${term(pc, 'z')}${term(qc, '')}`;
     }
 
+    /** Unterkante des Inhalts der Textkarte (daraus ergibt sich ihre Höhe). */
+    let cardEnd = 0;
+
+    /** Passendes Merkbild zur Ansicht (null: keines). */
+    function merk(): Merk | null {
+      const m = (k: string) => ctx.t(k);
+      switch (p.mode) {
+        case 'ops':
+        case 'practice':
+          return opMerk(op(), m(`m_${op()}`), m(`m_${op()}C`));
+        case 'polar':
+          return circleMerk(m('m_circle'), m('m_circleC'));
+        case 'equation': {
+          if (p.eq === 'root') return polygonMerk(p.n, m('m_root'), tr('m_rootC', { n: p.n }));
+          if (!pp || !qq || Math.abs(pp.im) > 1e-12 || Math.abs(qq.im) > 1e-12) return null;
+          const d = solveQuadratic(pp, qq).disc.re;
+          return discMerk(m('m_disc'), m('m_discC'), Math.abs(d) < 1e-9 ? 1 : d > 0 ? 0 : 2);
+        }
+        case 'matrix':
+          return matrixMerk(m('m_mat'), m('m_matC'));
+        case 'map':
+          return mapMerk(p.fmap as MapKind, mapW(), m('m_map'), m(`m_map_${p.fmap}`));
+        case 'sets':
+          return setMerk(p.sk, m(`m_set_${p.sk}`), m(`m_set_${p.sk}C`));
+        case 'iter': {
+          const cc = iterC();
+          if (!cc || !p.show) return null;
+          return orbitMerk(orbit(cc, Math.min(p.its, 30)).map(abs), m('m_orbit'), m('m_orbitC'));
+        }
+        case 'poly':
+          return p.dc ? wheelMerk(m('m_wheel'), m('m_wheelC')) : null;
+        default:
+          return null;
+      }
+    }
+
+    /** Textkarte so hoch wie ihr Inhalt, darunter das Merkbild. */
+    function drawColumn(g: CanvasRenderingContext2D, R: Rect): void {
+      // Erst unsichtbar zeichnen und dabei die Höhe messen
+      g.save();
+      g.beginPath();
+      g.rect(0, 0, 0, 0);
+      g.clip();
+      drawCardBody(g, R);
+      g.restore();
+      const h = Math.min(R.h, Math.ceil(cardEnd - R.y) + 4);
+      const rest = R.h - h - 10;
+      const m = rest >= 130 ? merk() : null;
+      drawCardBody(g, { ...R, h });
+      if (m) drawMerk(g, th(), { x: R.x, y: R.y + h + 10, w: R.w, h: Math.min(rest, 230) }, m);
+    }
+
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
+      cardEnd = R.y;
       drawCard(g, R, t, COL.z());
       const x = R.x + 16;
       const maxW = R.w - 32;
       const size = R.w < 330 ? 13 : R.w < 440 ? 14 : 15;
       let y = R.y + 22;
-      const line = (segs: Seg[], d = 0) => (y += segLine(g, segs, x, y, maxW, size + d));
+      const line = (segs: Seg[], d = 0) => {
+        y += segLine(g, segs, x, y, maxW, size + d);
+        cardEnd = y;
+      };
       const bad = (s: string) => line([{ s: tr('bad', { s }), c: COL.w(), w: 600 }], -1);
       const reveal = p.show;
 
@@ -1325,7 +1467,7 @@ export default defineSimulation({
         }
         line([{ s: tr('rootT'), c: t.muted, w: 700 }], -1);
         if (!w) return void bad(p.w);
-        line([{ s: `z${'⁰¹²³⁴⁵⁶⁷⁸⁹'[p.n] ?? `^${p.n}`} = ${T(w, 2)}`, c: t.text, w: 700 }], 1);
+        line([{ s: `z${supOf(p.n)} = ${T(w, 2)}`, c: t.text, w: 700 }], 1);
         line([{ s: `w = ${P(w)}`, c: COL.w() }], -1.5);
         const r = abs(w) ** (1 / p.n);
         line([{ s: tr('rootR', { r: N(r, 3), d: N(360 / p.n, 2) }), c: t.text }], -1.5);
@@ -1379,6 +1521,7 @@ export default defineSimulation({
           g.restore();
           segLine(g, [{ s: verdict.ok ? tr('right') : tr('wrong'), c: col, w: 800 }], x, y + size * 0.9, maxW, size + 1, a);
           y += size * 3;
+          cardEnd = y;
           const res = result();
           if (!verdict.ok && res) {
             const dRe = Math.abs(verdict.mine.re - res.re) > 1e-6;
@@ -1415,6 +1558,7 @@ export default defineSimulation({
           cx += 16;
           if (reveal) matrixBox(g, matMul(toMatrix(z), toMatrix(w)), cx, y, size - 2, COL.r());
           y += size * 2;
+          cardEnd = y;
           if (reveal) line([{ s: `z · w = ${T(mul(z, w))}`, c: COL.r(), w: 700 }], -0.5);
         }
         return;
@@ -1460,23 +1604,28 @@ export default defineSimulation({
           for (let j = 2; j <= p.n; j++) {
             if (y > R.y + R.h - size * 3.5) break;
             const q = powInt(zz, j);
-            line([{ s: `z${'⁰¹²³⁴⁵⁶⁷⁸⁹'[j] ?? `^${j}`} = ${T(q, 3)}  (r = ${N(abs(q), 3)}, ${N(argDeg(q), 1)}°)`, c: j === p.n ? COL.r() : t.text, w: j === p.n ? 700 : 500 }], -2);
+            const sup = supOf(j);
+            // letzte Potenz ist das Ergebnis: bei „Ergebnis zeigen“ aus verdeckt
+            if (j === p.n && !p.show) line([{ s: `z${sup} = ?`, c: COL.r(), w: 700 }], -2);
+            else line([{ s: `z${sup} = ${T(q, 3)}  (r = ${N(abs(q), 3)}, ${N(argDeg(q), 1)}°)`, c: j === p.n ? COL.r() : t.text, w: j === p.n ? 700 : 500 }], -2);
           }
           break;
       }
       // Ergebnis unten
-      const by = Math.max(y + 10, R.y + R.h - size * 3.2);
+      const by = y + 10;
       g.save();
       g.fillStyle = withAlpha(COL.r(), t.dark ? 0.16 : 0.08);
       roundRect(g, x - 8, by - size * 0.95, maxW + 16, R.y + R.h - by + size * 0.95 - 10, 10);
       g.fill();
       g.restore();
-      const label = { add: 'z + w', sub: 'z − w', mul: 'z · w', div: 'z : w', conj: 'z̄', pow: `z${'⁰¹²³⁴⁵⁶⁷⁸⁹'[p.n] ?? `^${p.n}`}` }[op()];
+      const label = { add: 'z + w', sub: 'z − w', mul: 'z · w', div: 'z : w', conj: 'z̄', pow: `z${supOf(p.n)}` }[op()];
+      cardEnd = by + size * 1.6;
       if (!res) segLine(g, [{ s: '–', c: t.muted }], x, by, maxW, size);
       else if (!reveal) segLine(g, [{ s: `${label} = ?  (${tr('hidden')})`, c: t.muted, w: 600 }], x, by, maxW, size);
       else {
         const h = segLine(g, [{ s: `${label} = ${T(res)}`, c: COL.r(), w: 800 }], x, by, maxW, size + 2);
-        segLine(g, [{ s: P(res), c: t.muted }], x, by + h - 2, maxW, size - 2);
+        const h2 = segLine(g, [{ s: P(res), c: t.muted }], x, by + h - 2, maxW, size - 2);
+        cardEnd = by + h - 2 + h2 + 6;
       }
     }
 
@@ -1600,7 +1749,7 @@ export default defineSimulation({
         const g = surface.begin();
         const R = regions();
         drawPlane(g, R.plane);
-        drawCardBody(g, R.card);
+        drawColumn(g, R.card);
         if (anim.running || build.running || verdictTw.running) ctx.requestRender();
       },
       destroy: () => surface.destroy(),

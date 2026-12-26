@@ -531,11 +531,14 @@ export default defineSimulation({
     }
     function tableGeo(R: Rect): TableGeo {
       const small = R.w < 360;
-      const hw = clamp(R.w * 0.24, 44, 130);
+      // „Tafel ergänzen“: Die Tafel ist die Hauptsache und darf groß werden
+      const big = mode() === 'fill' && R.w >= 360;
+      const hw = clamp(R.w * 0.24, 44, big ? 150 : 130);
       const cw = (R.w - 28 - hw) / 3;
       const top = R.y + (p.ctx !== 'abc' && !isProb() ? 58 : 48);
-      const rh = clamp((R.y + R.h - 12 - top) / 3.2, 22, small ? 46 : 64);
-      const y0 = top + Math.max(0, (R.y + R.h - 12 - top - rh * 3.2) / 2) + rh * 0.2;
+      // unten bleibt bei „Tafel ergänzen“ Platz für den Hinweis
+      const rh = clamp((R.y + R.h - (big ? 34 : 12) - top) / 3.2, 22, small ? 46 : big ? 104 : 64);
+      const y0 = top + Math.max(0, (R.y + R.h - (big ? 34 : 12) - top - rh * 3.2) / 2) + rh * 0.2;
       const x0 = R.x + 14;
       const cell = (i: number): Rect => {
         const r = Math.floor(i / 3);
@@ -562,7 +565,7 @@ export default defineSimulation({
       if (p.ctx !== 'abc' && !isProb()) rich(`A: ${T(cx().A)} · B: ${T(cx().B)}`, R.x + 14, R.y + 38, small ? 10.5 : 11.5, th().muted, 'left', 600);
       const colX = (j: number) => tg.x0 + tg.hw + j * tg.cw;
       const rowY = (i: number) => tg.y0 + i * tg.rh;
-      const hs = small ? 12 : 13;
+      const hs = small ? 12 : tg.rh > 64 ? 16 : 13;
       ['B', 'B̄', 'Σ'].forEach((h, j) => rich(h, colX(j) + tg.cw / 2, tg.y0 - tg.rh * 0.2 - 4, hs, j < 2 ? c.B : th().muted, 'center', 800));
       const rowsL = [T(cx().A), `${tt('nicht', 'not')} ${T(cx().A)}`];
       ['A', 'Ā', 'Σ'].forEach((h, i) => {
@@ -600,7 +603,7 @@ export default defineSimulation({
         g.restore();
         const hid = opts.hidden?.(i) ?? false;
         const src = hid ? '?' : opts.values[i]!;
-        const size = Math.min(small ? 13 : 15, tg.rh * 0.38);
+        const size = Math.min(small ? 13 : tg.rh > 64 ? 26 : 15, tg.rh * 0.38);
         const fs = fitSize(src, r.w - 8, inner ? size : size - 1, 800, 9);
         g.save();
         if (pop < 1) {
@@ -1166,20 +1169,35 @@ export default defineSimulation({
       drawSteps(lay.steps!, now);
       g.restore();
     }
+    const stepFormula = (st: SolveStep) => {
+      const nm = (i: number) => (i === 8 ? tt('gesamt', 'total') : `|${NAME_OF_INDEX[i]!}|`);
+      return `${nm(st.target)} = ${nm(st.from[0])} ${st.op} ${nm(st.from[1])}`;
+    };
     function stepText(st: SolveStep): string {
       const v = tableValues(cells());
-      const n = (i: number) => NAME_OF_INDEX[i]!;
-      const nm = (i: number) => (i === 8 ? tt('gesamt', 'total') : `|${n(i)}|`);
-      return `${nm(st.target)} = ${nm(st.from[0])} ${st.op} ${nm(st.from[1])} = ${v[st.from[0]]} ${st.op} ${v[st.from[1]]} = ${v[st.target]}`;
+      return `${stepFormula(st)} = ${v[st.from[0]]} ${st.op} ${v[st.from[1]]} = ${v[st.target]}`;
+    }
+    /** Noch offene Schritte in der Reihenfolge von „Nächsten Wert erschließen“. */
+    function openSteps(): SolveStep[] {
+      const k = known.slice();
+      const out: SolveStep[] = [];
+      for (;;) {
+        const st = k.map((v, i) => (v ? null : solveStep(k, i))).find((x) => x);
+        if (!st) return out;
+        k[st.target] = true;
+        out.push(st);
+      }
     }
     function drawSteps(R: Rect, now: number): void {
       const c = C();
       cardFrame(R, tt('Rechenweg', 'Working'), tt(`${steps.length} von ${9 - (GIVEN_SETS[p.given as 'g1'] ?? GIVEN_SETS.g1).length} Werten`, `${steps.length} of ${9 - (GIVEN_SETS[p.given as 'g1'] ?? GIVEN_SETS.g1).length} values`));
       const pad = 14;
-      const rows: { src: string; col: string }[] = [];
+      const rows: { src: string; col: string; pale?: boolean }[] = [];
       rows.push({ src: tt('Jede Zeile und jede Spalte ist eine Summe:', 'Every row and every column is a sum:'), col: th().muted });
       rows.push({ src: '|A ∩ B| + |A ∩ B̄| = |A|,   |A| + |Ā| = ' + tt('gesamt', 'total'), col: th().muted });
       steps.forEach((st, i) => rows.push({ src: `${i + 1}.  ${stepText(st)}`, col: i === steps.length - 1 && lastStep && now - lastStep.t0 < 2400 ? c.ok : th().text }));
+      // Vorschau: kommende Schritte blass und ohne Zahlen
+      openSteps().forEach((st, i) => rows.push({ src: `${steps.length + i + 1}.  ${stepFormula(st)} = ?`, col: th().muted, pale: true }));
       if (known.every(Boolean)) {
         const t = table(cells());
         rows.push({ src: tt(`Probe: ${t.A} + ${t.nA} = ${t.N} und ${t.B} + ${t.nB} = ${t.N} ✓`, `Check: ${t.A} + ${t.nA} = ${t.N} and ${t.B} + ${t.nB} = ${t.N} ✓`), col: c.ok });
@@ -1192,7 +1210,7 @@ export default defineSimulation({
         const age = i >= 2 && i === steps.length + 1 && lastStep ? clamp01((now - lastStep.t0) / 400) : 1;
         const s = fitSize(row.src, R.w - 2 * pad, Math.min(baseSize(), lh * 0.6), 650, 9);
         g.save();
-        g.globalAlpha *= reduced() ? 1 : ease.outCubic(age);
+        g.globalAlpha *= (reduced() ? 1 : ease.outCubic(age)) * (row.pale ? 0.6 : 1);
         rich(row.src, R.x + pad + (1 - ease.outCubic(age)) * 10, y, s, row.col, 'left', 650);
         g.restore();
         y += lh;
