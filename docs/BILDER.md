@@ -8449,6 +8449,12 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 
 - `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
 - `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/kochsalz.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/essig.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/ethanol.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/propangasflasche.webp` – Kopie aus `src/assets/sims/alkane/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/laborflasche.webp` – Kopie aus `src/assets/sims/rotkohl/`, Prompt dort.
+- `src/assets/sims/gefahrstoffe/tropfflasche.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
 
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
 
