@@ -5,8 +5,8 @@
  * Ketten: X̄ₙ = 1 + √(K / w).
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawWaterMolecule, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, table, type View } from './common';
+import { drawVessel, drawWaterMolecule, glassColors, mixColor } from '../../../sim-core/chem';
+import { axes, benchTop, card, cardTitle, clipTo, dot, footShadow, label, paragraph, polyline, table, type View } from './common';
 import { sciText } from './format';
 import { equilibriumConversion, equilibriumDegree, hash, repeatMass, SYSTEMS, type SystemId } from './model';
 
@@ -42,29 +42,72 @@ function drawFlask(v: View, r: Rect, s: EqView): void {
   const inner: Rect = { x: r.x + 12, y: y0 + 4, w: r.w - 24, h: r.y + r.h - y0 - 40 };
   const floor = inner.y + inner.h;
   // Heizpilz mit Rundkolben
-  const R = Math.min(inner.w * 0.2, (inner.h - 10) / 4.4, 80);
+  const R = Math.min(inner.w * 0.2, (inner.h - 14) / 4.4, 80);
   const fx = inner.x + R + 14;
-  const fy = floor - R;
+  const table = floor - 5;
+  const base = R * 0.34;
+  const fy = table - base - R;
+  const nw = R * 0.24;
+  const neckTop = fy - R * 1.9;
+  const tx = fx + R * 1.4;
+  const tTop = neckTop + 6;
+  const tBot = fy + R * 0.2;
+  benchTop(v, inner.x, inner.x + inner.w, table);
+  footShadow(v, fx, table, R * 1.25);
+  footShadow(v, tx + R * 0.34, table, R * 0.45);
+  const metal = (x0: number, x1: number) => {
+    const grad = g.createLinearGradient(x0, 0, x1, 0);
+    grad.addColorStop(0, mixColor(v.th.text, v.th.bg, v.th.dark ? 0.75 : 0.35));
+    grad.addColorStop(0.35, mixColor(v.th.text, v.th.bg, v.th.dark ? 0.35 : 0.75));
+    grad.addColorStop(1, mixColor(v.th.text, v.th.bg, v.th.dark ? 0.7 : 0.4));
+    return grad;
+  };
+  // Stativ hinter dem Abscheider mit Klemme
+  const sx = tx + R * 0.34;
   g.save();
-  g.fillStyle = mixColor(v.th.text, v.th.bg, v.th.dark ? 0.7 : 0.25);
+  g.fillStyle = metal(sx - 2.5, sx + 2.5);
+  g.fillRect(sx - 2.5, tTop - R * 0.6, 5, table - tTop + R * 0.6);
+  g.fillStyle = metal(sx - R * 0.35, sx + R * 0.35);
+  roundRect(g, sx - R * 0.35, table - 6, R * 0.7, 6, 2);
+  g.fill();
+  g.fillStyle = metal(tx, sx + 4);
+  roundRect(g, tx, tTop + R * 0.12, sx - tx + 4, 6, 2);
+  g.fill();
+  g.restore();
+  // Heizpilz: Schale mit Heizgewebe auf einem Sockel mit Drehknopf
+  g.save();
+  g.fillStyle = metal(fx - R * 1.2, fx + R * 1.2);
   g.beginPath();
-  g.ellipse(fx, fy + R * 0.25, R * 1.2, R * 0.75, 0, 0, Math.PI);
+  g.moveTo(fx - R * 1.2, fy + R * 0.3);
+  g.bezierCurveTo(fx - R * 1.2, fy + R * 1.1, fx - R * 0.8, table - 2, fx - R * 0.75, table);
+  g.lineTo(fx + R * 0.75, table);
+  g.bezierCurveTo(fx + R * 0.8, table - 2, fx + R * 1.2, fy + R * 1.1, fx + R * 1.2, fy + R * 0.3);
+  g.closePath();
+  g.fill();
+  g.fillStyle = mixColor(v.th.series[3]!, v.th.bg, v.th.dark ? 0.55 : 0.45);
+  g.beginPath();
+  g.ellipse(fx, fy + R * 0.3, R * 1.12, R * 0.2, 0, 0, Math.PI * 2);
   g.fill();
   g.restore();
   // Schmelze: je länger die Ketten, desto zäher (dunkler, glatter)
   const visc = Math.min(1, Math.log10(xn) / 2.5);
-  const melt = mixColor(mixColor(v.th.bg, v.th.series[3]!, 0.2), v.th.series[3]!, visc * 0.75);
-  g.save();
-  g.beginPath();
-  g.arc(fx, fy, R, 0, Math.PI * 2);
-  g.fillStyle = withAlpha(v.th.bg, 0.6);
-  g.fill();
-  g.clip();
-  g.fillStyle = melt;
-  g.fillRect(fx - R, fy - R * 0.1, 2 * R, 2 * R);
+  const melt = mixColor(mixColor(v.th.bg, v.th.series[3]!, 0.3), v.th.series[3]!, visc * 0.75);
+  // Rundkolben aus Glas: Kugel mit Hals als Profil von unten nach oben
+  const profile: [number, number][] = [[R * 0.18, 0]];
+  const joint = Math.PI - Math.asin(nw / R);
+  for (let i = 1; i <= 22; i++) {
+    const a = 0.18 + ((joint - 0.18) * i) / 22;
+    profile.push([R * Math.sin(a), R * (1 - Math.cos(a))]);
+  }
+  profile.push([nw, fy + R - neckTop]);
+  drawVessel(g, profile, { x: fx, y: fy + R, theme: v.th, fillHeight: R * 1.1, liquid: melt, shadow: false });
   // Blasen (Wasserdampf), weniger je zäher
   if (!v.still) {
-    g.fillStyle = withAlpha(v.th.dark ? v.th.text : v.th.bg, 0.6);
+    g.save();
+    g.beginPath();
+    g.arc(fx, fy, R - 2, 0, Math.PI * 2);
+    g.clip();
+    g.fillStyle = withAlpha(v.th.dark ? v.th.text : v.th.bg, 0.7);
     const n = Math.round(10 * (1 - visc) + 2);
     for (let i = 0; i < n; i++) {
       const ph = (v.time * (0.4 + hash(i) * 0.4) + hash(i + 5)) % 1;
@@ -72,60 +115,63 @@ function drawFlask(v: View, r: Rect, s: EqView): void {
       g.arc(fx + (hash(i * 7) - 0.5) * R * 1.4, fy + R * 0.8 - ph * R * 0.9, 1.5 + hash(i * 3) * 2, 0, Math.PI * 2);
       g.fill();
     }
+    g.restore();
   }
-  g.restore();
+  const glass = glassColors(v.th);
+  /** Glasrohr entlang eines Linienzugs: Kante, Glas, Glanzlicht */
+  const tube = (pts: [number, number][], width: number) => {
+    g.save();
+    g.lineJoin = 'round';
+    for (const [w2, color, dy] of [
+      [width, glass.edge, 0],
+      [width - 3, mixColor(glass.tint, v.th.bg, 0.45), 0],
+      [width * 0.18, glass.shine, -width * 0.2],
+    ] as const) {
+      g.strokeStyle = color;
+      g.lineWidth = w2;
+      g.beginPath();
+      pts.forEach(([px, py], i) => (i ? g.lineTo(px + dy, py + dy) : g.moveTo(px + dy, py + dy)));
+      g.stroke();
+    }
+    g.restore();
+  };
+  // Seitenrohr zum Abscheider
+  tube([[fx + nw, neckTop + 10], [tx - nw, neckTop + 10]], Math.max(7, nw * 0.7));
+  // Rückflusskühler auf dem Abscheider: Innenrohr mit Kühlmantel und Schlauchanschlüssen
+  tube([[tx, tTop], [tx, tTop - R * 1.25]], Math.max(7, nw));
   g.save();
-  g.strokeStyle = withAlpha(v.th.axis, 0.9);
-  g.lineWidth = 1.6;
-  g.beginPath();
-  g.arc(fx, fy, R, -Math.PI / 2 + 0.25, -Math.PI / 2 - 0.25 + Math.PI * 2);
-  g.stroke();
-  // Hals
-  const nw = R * 0.24;
-  const neckTop = fy - R * 1.9;
-  g.beginPath();
-  g.moveTo(fx - nw, fy - R * 0.97);
-  g.lineTo(fx - nw, neckTop);
-  g.moveTo(fx + nw, fy - R * 0.97);
-  g.lineTo(fx + nw, neckTop);
-  g.stroke();
-  // Wasserabscheider: Seitenrohr nach rechts, senkrechtes Sammelrohr mit Hahn
-  const tx = fx + R * 1.4;
-  const tTop = neckTop + 6;
-  const tBot = fy + R * 0.2;
-  g.beginPath();
-  g.moveTo(fx + nw, neckTop + 10);
-  g.lineTo(tx - nw, neckTop + 10);
-  g.stroke();
-  roundRect(g, tx - nw, tTop, 2 * nw, tBot - tTop, nw * 0.6);
-  g.stroke();
-  g.beginPath();
-  g.moveTo(tx, tBot);
-  g.lineTo(tx, tBot + 14);
-  g.stroke();
-  g.fillStyle = v.th.text;
-  g.fillRect(tx - 6, tBot + 6, 12, 4);
-  // Rückflusskühler auf dem Abscheider: Innenrohr mit Kühlmantel
-  g.beginPath();
-  g.moveTo(tx - nw * 0.5, tTop);
-  g.lineTo(tx - nw * 0.5, tTop - R * 1.25);
-  g.moveTo(tx + nw * 0.5, tTop);
-  g.lineTo(tx + nw * 0.5, tTop - R * 1.25);
-  g.stroke();
-  g.strokeStyle = withAlpha(v.th.series[0]!, 0.8);
-  g.lineWidth = 1.4;
+  const water = v.th.series[0]!;
+  g.fillStyle = withAlpha(water, v.th.dark ? 0.28 : 0.2);
   roundRect(g, tx - nw * 1.3, tTop - R * 1.1, nw * 2.6, R * 0.9, nw * 0.8);
+  g.fill();
+  g.strokeStyle = glass.edge;
+  g.lineWidth = 1.5;
   g.stroke();
+  g.fillStyle = glass.shine;
+  roundRect(g, tx - nw * 1.0, tTop - R * 1.04, Math.max(2, nw * 0.3), R * 0.78, 2);
+  g.fill();
+  g.fillStyle = withAlpha(water, 0.85);
+  for (const yy of [tTop - R * 0.98, tTop - R * 0.4]) g.fillRect(tx - nw * 1.3 - 6, yy, 6, 5);
   g.restore();
-  // gesammeltes Wasser im Abscheider: Anteil des gebildeten Wassers, der entfernt wurde
+  // Sammelrohr mit gesammeltem Wasser (Anteil des gebildeten Wassers, der entfernt wurde)
   const removed = p * (1 - s.w);
-  const fill = Math.min(1, removed) * (tBot - tTop - 8);
+  const tubeProfile: [number, number][] = [
+    [2, 0],
+    [nw * 0.7, 2],
+    [nw, nw * 0.7],
+    [nw, tBot - tTop],
+  ];
+  drawVessel(g, tubeProfile, { x: tx, y: tBot, theme: v.th, fillHeight: Math.min(1, removed) * (tBot - tTop - 8), liquid: v.th.series[5] ?? water, rim: false, shadow: false });
+  // Hahn
+  tube([[tx, tBot], [tx, tBot + 16]], 6);
   g.save();
-  g.fillStyle = withAlpha(v.th.series[5] ?? v.th.series[0]!, 0.45);
-  g.fillRect(tx - nw + 2, tBot - 3 - fill, 2 * nw - 4, fill);
+  g.fillStyle = v.th.series[1]!;
+  roundRect(g, tx - 8, tBot + 5, 16, 5, 2);
+  g.fill();
   g.restore();
-  label(v, v.tr('trap'), tx + nw + 6, (tTop + tBot) / 2, { size: 10.5, color: v.th.muted });
-  label(v, v.tr('melt'), fx, fy + R * 0.5, { size: 10.5, color: v.th.text, align: 'center', halo: true });
+  // rechts neben der Stativstange, sonst liefe sie durch das Wort
+  label(v, v.tr('trap'), Math.max(tx + nw, tx + R * 0.34 + 2.5) + 6, (tTop + tBot) / 2, { size: 11, color: v.th.muted });
+  label(v, v.tr('melt'), fx, fy + R * 0.45, { size: 10.5, color: v.th.text, align: 'center', halo: true });
   // Teilchen-Zoom oben rechts neben dem Kühler: Ketten aus Bausteinen, Wassermoleküle
   const zR = Math.min(64, (inner.x + inner.w - (tx + nw * 1.3 + 10)) / 2 - 2, (tTop + tBot) / 2 - inner.y - 24);
   if (zR >= 26) drawZoom(v, inner.x + inner.w - zR - 2, inner.y + zR + 4, zR, p, s.w);

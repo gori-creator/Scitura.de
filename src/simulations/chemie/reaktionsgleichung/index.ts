@@ -830,11 +830,15 @@ export default defineSimulation({
       const bal = isBalanced(r, k);
       const tl = tally(r, k);
       hits = [];
-      // Kopf: Wortgleichung
+      // Kopf: Wortgleichung (auf schmaler Bühne bei Bedarf kleiner)
+      g.save();
+      g.font = `700 13px ${t.font}`;
+      const headW = g.measureText(wordEquation(r)[lang()]).width;
+      g.restore();
       label(wordEquation(r)[lang()], 14, 22, {
         color: t.text,
         weight: 700,
-        size: 13,
+        size: Math.max(11, Math.min(13, (13 * (W - 24)) / headW)),
       });
       if (wide) {
         // Alltagsbezug rechts oben, falls Platz
@@ -940,14 +944,18 @@ export default defineSimulation({
         : anim !== null
           ? tx('So geht es nicht: Atome bleiben übrig (rot) oder fehlen (?).', 'This does not work: atoms are left over (red) or missing (?).')
           : tx('Noch nicht ausgeglichen.', 'Not balanced yet.');
-      label(status, W / 2, statusY, {
-        align: 'center',
-        size: 12.5,
-        weight: 700,
-        color: bal ? (smallest ? t.series[2] : t.series[3]) : t.series[1],
-      });
+      // schmal: Satz umbrechen, damit er nicht über den Rand läuft
+      const statusLines = splitLines(status, W - 20, `700 12.5px ${t.font}`);
+      statusLines.forEach((line, i) =>
+        label(line, W / 2, statusY + i * 16, {
+          align: 'center',
+          size: 12.5,
+          weight: 700,
+          color: bal ? (smallest ? t.series[2] : t.series[3]) : t.series[1],
+        }),
+      );
       // Teilchen und Säulen
-      const top = statusY + 12;
+      const top = statusY + 12 + (statusLines.length - 1) * 16;
       const items = species.map((s, i) => ({ f: s.f, k: k[i]! }));
       const pm = bal ? null : partialMoves(r, k);
       const moves = bal ? atomMoves(r, k) : pm!.moves;
@@ -1307,15 +1315,15 @@ export default defineSimulation({
       // Teilchenbild unter dem Schritt: vorher (alle 1) bzw. nachher (ausgeglichen)
       const kPic = st === 4 ? solution(r) : ones;
       const room = H - y - 10;
-      if (st > 1 && room >= 90) {
+      if (room >= 90) {
         const items = species.map((s, i) => ({ f: s.f, k: kPic[i]! }));
         const bw = Math.min((W - 2 * pad - 30) / 2, 330);
-        const bh = Math.min(room, 220);
+        const bh = Math.min(room, 260);
         const x0 = pad;
         const lb: Rect = { x: x0, y, w: bw, h: bh };
         const rb: Rect = { x: x0 + bw + 30, y, w: bw, h: bh };
         const ok = st === 4 ? true : isBalanced(r, ones) ? true : null;
-        const cap = st === 4 ? tx('ausgeglichen', 'balanced') : tx('jeder Stoff einmal', 'each substance once');
+        const cap = st === 4 ? tx('ausgeglichen', 'balanced') : narrow ? tx('je 1', '1 each') : tx('jeder Stoff einmal', 'each substance once');
         sideBox(lb, `${tx('Edukte', 'Reactants')} · ${cap}`, ok);
         sideBox(rb, tx('Produkte', 'Products'), ok);
         arrow(lb.x + lb.w + 4, rb.x - 4, y + bh / 2);

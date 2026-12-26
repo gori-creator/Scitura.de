@@ -4,7 +4,7 @@
  * Pipette, unten die Farbskala; rechts Vermutung und Ergebnis.
  */
 import { type Rect } from '../../../sim-core';
-import { card, cardTitle, loc, statusLine, T, timer, type View } from './common';
+import { bench, card, cardTitle, loc, statusLine, T, timer, type View } from './common';
 import { cabbageColor, drawBottle, drawColorScale, drawDropper, drawSampleTiles, drawTube, kindColor, kindWord, testColor } from './devices';
 import { cabbageHue, dropsAt, dropStrength, DROPS_FULL, HUE_NAME, RUN_T, SAMPLE, SAMPLES, sampleKind, stripNumber, type Kind, type SampleId } from './model';
 import { drawSide, testLayout, type GuessOption } from './scene-side';
@@ -82,7 +82,8 @@ function drawTestCard(v: View, r: Rect, s: PruefState): void {
   // Flasche links, Reagenzglas Mitte, Pipette darüber
   const tubeH = Math.min(scene.h * 0.62, 170);
   const tubeX = scene.x + scene.w * 0.58;
-  const base = scene.y + scene.h - 10;
+  const base = scene.y + scene.h - 18;
+  bench(v, { x: r.x + 8, y: y0 + 2, w: r.w - 16, h: scene.y + scene.h + 2 - y0 - 2 }, base + 8);
   const bw = Math.min(scene.w * 0.26, tubeH * 0.62);
   drawBottle(v, s.id, { x: scene.x + scene.w * 0.2 - bw / 2, y: base - tubeH * 0.95, w: bw, h: tubeH * 0.95 });
   const col = testColor(v, s.id, sm.pH, dropStrength(drops));

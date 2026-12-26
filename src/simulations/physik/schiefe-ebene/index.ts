@@ -535,9 +535,9 @@ export default defineSimulation({
     }
     function sceneGeo(r: Rect): { P0: Pt; L: number; groundY: number; r: Rect } {
       const sm = small();
-      // Tischplatte so hoch, dass die Kraftpfeile darunter Platz haben
-      const groundY = r.y + r.h * (sm ? 0.76 : 0.72);
-      const left = sm ? 40 : 78;
+      // Tischplatte flach, aber so hoch, dass die Kraftpfeile darunter Platz haben
+      const groundY = r.y + r.h * 0.8;
+      const left = sm ? 34 : 52;
       const av = ((viewA ?? viewTarget()) * Math.PI) / 180;
       // über der Ebene Platz für die Längenangabe l (liegt bei flacher Ebene höher über dem oberen Ende)
       const lo = sm ? 30 : 40;
@@ -696,6 +696,20 @@ export default defineSimulation({
       subText(gx, label, x, y, style);
     }
 
+    /** Beschriftung auf deckender Plakette (liegt auf Körper, Ebene oder Pfeilen). */
+    function plate(label: string, x: number, y: number, color: string, size: number, align: CanvasTextAlign = 'center'): void {
+      const gx = surface.g;
+      const style = { size, family: ctx.theme.font, weight: 700, color, align, baseline: 'middle' as CanvasTextBaseline };
+      const tw = measureSubText(gx, label, style);
+      let left = align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2;
+      const shift = Math.max(0, 7 - left) - Math.max(0, left + tw - (surface.width - 7));
+      left += shift;
+      gx.fillStyle = withAlpha(ctx.theme.bg, 0.93);
+      roundRect(gx, left - 3, y - size * 0.68, tw + 6, size * 1.5, 5);
+      gx.fill();
+      subText(gx, label, x + shift, y, style);
+    }
+
     function arrowPx(x0: number, y0: number, x1: number, y1: number, color: string, width = 3.4, head = 13, dash: number[] = []): void {
       const gx = surface.g;
       const len = Math.hypot(x1 - x0, y1 - y0);
@@ -809,7 +823,7 @@ export default defineSimulation({
         }
       }
       if (!best) return;
-      haloText(label, best[0], best[1], color, size, align);
+      plate(label, best[0], best[1], color, size, align);
       obst.boxes.push(labelBox(label, best[0], best[1], size, align));
     }
 
@@ -1017,6 +1031,7 @@ export default defineSimulation({
         gx.lineTo(A2[0] + n[0] * 4, A2[1] + n[1] * 4);
         gx.stroke();
         obst.segs.push({ a: A1, b: A2, w: 8 });
+        obst.boxes.push({ x: A1[0] + (A2[0] - A1[0]) * 0.78 + n[0] * 10 - 24, y: A1[1] + (A2[1] - A1[1]) * 0.78 + n[1] * 10 - 12, w: 48, h: 24 });
         gx.save();
         // Beschriftung im oberen Teil, damit sie nicht mit den Kräften am Körper kollidiert
         gx.translate(A1[0] + (A2[0] - A1[0]) * 0.78 + n[0] * 10, A1[1] + (A2[1] - A1[1]) * 0.78 + n[1] * 10);
@@ -1025,20 +1040,28 @@ export default defineSimulation({
         gx.restore();
       }
 
+      // Legende und Statusplaketten werden zuletzt gezeichnet: ihren Platz freihalten
+      const label = statusLabel();
+      const right = `t = ${fmt.fixed(t, 2)} s · v = ${fmt.num(Math.abs(state.v), 2)} m/s`;
+      const legendRight = T[0] < r.x + r.w / 2;
+      if (sm) obst.boxes.push({ x: label ? r.x : r.x + r.w - 190, y: r.y, w: 190, h: 34 });
+      else {
+        const rows = 1 + (p.parts ? 2 : 0) + (p.body === 'block' ? 1 : 0) + (p.km ? 1 : 0);
+        obst.boxes.push({ x: legendRight ? r.x + r.w - 240 : r.x + 10, y: r.y + 10, w: 230, h: rows * 21 + 40 });
+      }
       // Kraftmesser
-      if (p.km) drawMeter(g0);
+      obst.boxes.push({ x: T[0] - 11, y: T[1] - 11, w: 22, h: 22 });
+      const meterLabel = p.km ? drawMeter(g0) : null;
       // Körper
       drawBody(g0);
       // Kräfte
       drawForces(g0, angleLabel);
+      meterLabel?.();
       // Status
-      const label = statusLabel();
-      const right = `t = ${fmt.fixed(t, 2)} s · v = ${fmt.num(Math.abs(state.v), 2)} m/s`;
       if (sm) {
         if (label) pill(r.x + 8, r.y + 8, label.text, label.color, 'left', 11);
         else pill(r.x + r.w - 8, r.y + 8, right, theme.text, 'right', 11);
       } else {
-        const legendRight = T[0] < r.x + r.w / 2;
         drawLegend(r, legendRight);
         if (label) {
           if (legendRight) pill(r.x + 10, r.y + 10, label.text, label.color, 'left', 12.5);
@@ -1234,18 +1257,9 @@ export default defineSimulation({
         const loc = (x: number, y: number): Pt => [c[0] + x * Math.cos(a) + y * Math.sin(a), c[1] - x * Math.sin(a) + y * Math.cos(a)];
         obst.polys.push([loc(-bw / 2, 0), loc(bw / 2 + ext, 0), loc(bw / 2 + ext, -bh), loc(-bw / 2, -bh)]);
       }
-      // Masse auf dem Körper
-      const cc = bodyCenter(g0, state.s);
-      // Fotowagen: Beschriftung mitten auf dem (flacheren) Kasten
-      const cartLift = cart ? bh / 2 - (CART_IMG.h * bw) / CART_IMG.bodyW / 2 : bh * 0.12;
-      gx.save();
-      gx.translate(cc[0], cc[1] - (p.body === 'cart' && !cart ? bh * 0.12 : 0));
-      gx.rotate(-a);
-      text(gx, `${fmt.num(p.m, 1)} kg`, 0, p.body === 'cart' ? -cartLift : 0, { font: `700 ${small() ? 9.5 : 11}px ${ctx.theme.font}`, color: p.mat === 'rubber' && p.body === 'block' ? '#e6eaf0' : p.body === 'cart' ? '#ffffff' : '#3d2a06' });
-      gx.restore();
     }
 
-    function drawMeter(g0: { P0: Pt; L: number }): void {
+    function drawMeter(g0: { P0: Pt; L: number }): () => void {
       const gx = surface.g;
       const theme = ctx.theme;
       const mg = meterGeo(g0);
@@ -1317,13 +1331,31 @@ export default defineSimulation({
       gx.restore();
       // Anzeige über dem Gehäuse
       const a = (p.a * Math.PI) / 180;
-      const mid = mg.hook + ext + mg.housing / 2;
-      const lx = mg.start[0] + mg.u[0] * mid - Math.sin(a) * 22;
-      const ly = mg.start[1] + mg.u[1] * mid - Math.cos(a) * 22;
-      const label = p.fz > METER_RANGE ? `F_Z = ${fmt.fixed(p.fz, 1)} N (≥ ${METER_RANGE} N)` : `F_Z = ${fmt.fixed(p.fz, 1)} N`;
-      const pw = pill(lx, ly - 11, label, color, 'center', small() ? 10.5 : 12);
-      obst.boxes.push({ x: lx - pw / 2, y: ly - 11, w: pw, h: (small() ? 10.5 : 12) + 11 });
       obst.segs.push({ a: mg.start, b: mg.ring, w: mg.width + 4 });
+      obst.boxes.push({ x: mg.ring[0] - 11, y: mg.ring[1] - 11, w: 22, h: 22 });
+      // Die Anzeige kommt erst nach den Kraftpfeilen, damit sie ihnen ausweichen kann
+      return () => {
+        const mid = mg.hook + ext + mg.housing / 2;
+        const label = p.fz > METER_RANGE ? `F_Z = ${fmt.fixed(p.fz, 1)} N (≥ ${METER_RANGE} N)` : `F_Z = ${fmt.fixed(p.fz, 1)} N`;
+        const size = small() ? 10.5 : 12;
+        const bw = measureSubText(gx, label, { size, family: theme.font, weight: 700, color }) + 16;
+        // zuerst über dem Gehäuse, sonst unter der Ebene bzw. weiter zum Körper hin
+        let best: Box | null = null;
+        let bestN = Infinity;
+        for (const [along, d] of [[0, 22], [-40, 22], [0, -34], [-50, -34], [-90, 30], [30, -40], [-70, 44]] as Pt[]) {
+          const cx = mg.start[0] + mg.u[0] * (mid + along) - Math.sin(a) * d;
+          const cy = mg.start[1] + mg.u[1] * (mid + along) - Math.cos(a) * d;
+          const b = { x: Math.max(4, Math.min(surface.width - 4 - bw, cx - bw / 2)), y: cy - 11, w: bw, h: size + 11 };
+          const n = collisions(b, 1);
+          if (n < bestN) {
+            best = b;
+            bestN = n;
+            if (n === 0) break;
+          }
+        }
+        pill(best!.x, best!.y, label, color, 'left', size);
+        obst.boxes.push(best!);
+      };
     }
 
     function drawForces(g0: { P0: Pt; L: number; groundY: number; r: Rect }, angleLabel: (() => void) | null): void {
@@ -1367,7 +1399,7 @@ export default defineSimulation({
         if (f.FN * k > 14) {
           const nx = Nn[0] + Math.cos(a) * 12 + 4;
           const ny = Nn[1] - Math.sin(a) * 12 + 6;
-          haloText('F_N', nx, ny, theme.series[0]!, fs, 'left');
+          plate('F_N', nx, ny, theme.series[0]!, fs, 'left');
           obst.boxes.push(labelBox('F_N', nx, ny, fs, 'left'));
         }
         // Winkel α zwischen F_G und F_N
@@ -1381,7 +1413,7 @@ export default defineSimulation({
           gx.stroke();
           later.push(() => {
             const cands: Pt[] = [];
-            for (const d of [9, 14, 20, 27, 35]) cands.push([C[0] + Math.cos(Math.PI / 2 - a / 2) * (rr + d), C[1] + Math.sin(Math.PI / 2 - a / 2) * (rr + d)]);
+            for (const d of [9, 14, 20, 27, 35, 45]) cands.push([C[0] + Math.cos(Math.PI / 2 - a / 2) * (rr + d), C[1] + Math.sin(Math.PI / 2 - a / 2) * (rr + d)]);
             placeLabel('α', cands, theme.series[3]!, fs, 'center');
           });
         }
@@ -1411,13 +1443,21 @@ export default defineSimulation({
         }
       }
       const fgStr = `F_G = ${fmt.fixed(f.FG, 2)} N`;
-      haloText(fgStr, G1[0] - 8, G1[1] - 4, theme.series[1]!, fs, 'right');
+      plate(fgStr, G1[0] - 8, G1[1] - 4, theme.series[1]!, fs, 'right');
       const fgW = measureSubText(surface.g, fgStr, { size: fs, family: theme.font, weight: 700, color: theme.series[1]! });
-      fgBox = { x: G1[0] - 8 - fgW, y: G1[1] - 4 - fs / 2 - 2, w: fgW, h: fs + 4 };
-      obst.boxes.push(fgBox);
+      // Die Plakette rückt am linken Rand nach innen (siehe `plate`)
+      fgBox = { x: Math.max(7, G1[0] - 8 - fgW) - 3, y: G1[1] - 4 - fs / 2 - 2, w: fgW + 6, h: fs + 4 };
+      // doppelt: ein Buchstabe darauf wäre schlimmer als auf Körper oder Pfeil
+      obst.boxes.push(fgBox, fgBox);
       // Winkel an der Ebene zuerst (feste Stelle bevorzugt), dann die Beschriftungen am Körper
       angleLabel?.();
       for (const fn of later) fn();
+      // Masse über dem Körper (auf dem Körper läge sie unter den Pfeilen)
+      const out: Pt = [-Math.sin(a), -Math.cos(a)];
+      const { bw, bh } = bodySize(g0);
+      const cands: Pt[] = [];
+      for (const d of [11, 18]) for (const along of [0, -0.45, 0.45, -0.8]) cands.push([C[0] + out[0] * (bh / 2 + d) + down[0] * along * bw, C[1] + out[1] * (bh / 2 + d) + down[1] * along * bw]);
+      placeLabel(`${fmt.num(p.m, 1)}\u00a0kg`, cands, theme.text, fs, 'center', 1);
     }
 
     /* ---------- Diagramm ---------- */
@@ -1440,7 +1480,17 @@ export default defineSimulation({
       // schmales Diagramm (Tablet quer): Beschriftungen so setzen, dass sie sich nicht berühren
       const slim = chart.rect.w < 260;
       if (slim) ct(0, f.FG, 'F_G', { color: theme.series[1]!, size: 11.5, weight: 700, align: 'left', baseline: 'bottom', offset: [6, -4] });
-      else ct(40, f.FG, 'F_G', { color: theme.series[1]!, size: 11.5, weight: 700, baseline: 'bottom', offset: [0, -4] });
+      else {
+        // nicht unter die Beschriftung des Grenzwinkels oben legen
+        let gAt = 40;
+        const ag = limitAngle(muH);
+        if (block && ag < 89 && !ctx.isHidden('limit') && chart.py(f.FG) - 18 < chart.py(yTop * 0.97) + 16) {
+          const w = measureSubText(gx, tr('limitLine', { a: fmt.fixed(ag, 1) }), { size: 11, family: theme.font, weight: '600', color: theme.text });
+          const from = ag > 60 ? chart.px(ag) - 4 - w : chart.px(ag) + 4;
+          gAt = [40, 62, 72, 15].find((x) => chart.px(x) + 18 < from || chart.px(x) > from + w + 4) ?? 40;
+        }
+        ct(gAt, f.FG, 'F_G', { color: theme.series[1]!, size: 11.5, weight: 700, baseline: 'bottom', offset: [0, -4] });
+      }
       if (block) {
         const ag = limitAngle(muH);
         chart.fn((a) => fn(a).FRmax, { color: theme.series[2], width: 2.2, dash: [7, 4], from: 0, to: 90 });
@@ -1466,7 +1516,9 @@ export default defineSimulation({
       ct(nAt, fn(nAt).FN, 'F_N', { color: theme.series[0]!, size: 12, weight: 700, baseline: 'top', offset: [2, 8] });
       // bei kleiner Haftreibung (Eis) über der Kurve, sonst läge die Beschriftung auf der α-Achse
       const lowR = fn(58).FRmax < yTop * 0.12;
-      if (block) ct(58, fn(58).FRmax, 'F_{R,max}', { color: theme.series[2]!, size: 11.5, weight: 700, align: 'right', baseline: lowR ? 'bottom' : 'top', offset: [-4, lowR ? -6 : 6] });
+      // unten an der Achse nicht auf den Punkt beim aktuellen Winkel setzen
+      const rAt = lowR ? ([58, 32, 20].find((x) => chart.px(p.a) < chart.px(x) - 56 || chart.px(p.a) > chart.px(x) + 4) ?? 58) : 58;
+      if (block) ct(rAt, fn(rAt).FRmax, 'F_{R,max}', { color: theme.series[2]!, size: 11.5, weight: 700, align: 'right', baseline: lowR ? 'bottom' : 'top', offset: [-4, lowR ? -6 : 6] });
       // aktueller Winkel
       chart.vline(p.a, { color: theme.muted, width: 1.2, dash: [2, 3] });
       chart.point(p.a, f.FH, { color: theme.series[3], radius: 5 });

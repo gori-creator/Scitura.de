@@ -450,90 +450,214 @@ export interface ConverterScene {
   c: number;
 }
 
-/** Sauerstoffaufblaskonverter im Schnitt */
+/** Sauerstoffaufblaskonverter im Schnitt (Stahlmantel, Ausmauerung, Schmelze, Lanze) in der Halle */
 export function drawConverter(g: CanvasRenderingContext2D, r: Rect, s: ConverterScene, t: Theme): void {
   const cx = r.x + r.w / 2;
   const w = Math.min(r.w * 0.8, r.h * 0.62);
   const top = r.y + r.h * 0.28;
-  const bottom = r.y + r.h - 8;
-  const mouth = w * 0.36;
-  const shape = (inset: number) => {
+  const floor = r.y + r.h - 6;
+  const bottom = floor - Math.max(8, r.h * 0.045);
+  const mouth = w * 0.4;
+  const th = Math.max(5, w * 0.042);
+  const lining = Math.max(7, w * 0.058);
+  const shoulder = top + (bottom - top) * 0.34;
+  const curve = bottom - w * 0.22;
+  /** Birnenform, um dx nach innen versetzt; topY: Höhe der Mündung */
+  const shape = (dx: number, topY: number) => {
     g.beginPath();
-    g.moveTo(cx - mouth / 2 + inset, top + inset);
-    g.lineTo(cx - w / 2 + inset, top + (bottom - top) * 0.34);
-    g.lineTo(cx - w / 2 + inset, bottom - w * 0.22);
-    g.quadraticCurveTo(cx - w / 2 + inset, bottom - inset, cx, bottom - inset);
-    g.quadraticCurveTo(cx + w / 2 - inset, bottom - inset, cx + w / 2 - inset, bottom - w * 0.22);
-    g.lineTo(cx + w / 2 - inset, top + (bottom - top) * 0.34);
-    g.lineTo(cx + mouth / 2 - inset, top + inset);
+    g.moveTo(cx - mouth / 2 + dx * 0.9, topY);
+    g.lineTo(cx - w / 2 + dx, shoulder);
+    g.lineTo(cx - w / 2 + dx, curve);
+    g.quadraticCurveTo(cx - w / 2 + dx, bottom - dx, cx, bottom - dx);
+    g.quadraticCurveTo(cx + w / 2 - dx, bottom - dx, cx + w / 2 - dx, curve);
+    g.lineTo(cx + w / 2 - dx, shoulder);
+    g.lineTo(cx + mouth / 2 - dx * 0.9, topY);
+    g.closePath();
   };
+  /** Verlauf quer über einen Zylinder: dunkle Ränder, Glanzstreifen */
+  const metal = (x0: number, x1: number, dark: string, mid: string, shine: string) => {
+    const grad = g.createLinearGradient(x0, 0, x1, 0);
+    grad.addColorStop(0, dark);
+    grad.addColorStop(0.24, shine);
+    grad.addColorStop(0.42, mid);
+    grad.addColorStop(0.75, mid);
+    grad.addColorStop(1, dark);
+    return grad;
+  };
+  const steel = (x0: number, x1: number) => (t.dark ? metal(x0, x1, '#2f343a', '#666d75', '#a9b0b8') : metal(x0, x1, '#4a5057', '#8a9199', '#d6dbe0'));
   g.save();
-  // Stahlmantel und Futter
-  shape(0);
-  g.strokeStyle = t.dark ? '#8d939b' : '#5d636a';
-  g.lineWidth = 7;
-  g.stroke();
-  shape(7);
-  g.strokeStyle = t.dark ? '#5a3d33' : '#9b5f4b';
-  g.lineWidth = 8;
-  g.stroke();
-  // Tragzapfen
-  g.fillStyle = t.dark ? '#8d939b' : '#5d636a';
+
+  // Hallenboden mit Schatten
+  const floorW = w * 1.45;
+  const floorGrad = g.createLinearGradient(cx - floorW / 2, 0, cx + floorW / 2, 0);
+  floorGrad.addColorStop(0, withAlpha(t.text, 0));
+  floorGrad.addColorStop(0.18, withAlpha(t.text, 0.2));
+  floorGrad.addColorStop(0.82, withAlpha(t.text, 0.2));
+  floorGrad.addColorStop(1, withAlpha(t.text, 0));
+  g.fillStyle = floorGrad;
+  g.fillRect(cx - floorW / 2, floor, floorW, 2);
+  g.fillStyle = withAlpha('#000000', t.dark ? 0.45 : 0.18);
+  g.beginPath();
+  g.ellipse(cx, floor, w * 0.5, Math.max(4, (floor - bottom) * 0.55), 0, 0, Math.PI * 2);
+  g.fill();
+
+  // Lagerböcke links und rechts
+  const pivot = top + (bottom - top) * 0.5;
   for (const side of [-1, 1]) {
+    const x = cx + side * (w / 2 + w * 0.07);
+    g.fillStyle = steel(x - w * 0.07, x + w * 0.07);
     g.beginPath();
-    g.arc(cx + side * (w / 2 + 6), top + (bottom - top) * 0.5, 7, 0, Math.PI * 2);
+    g.moveTo(x - w * 0.028, pivot);
+    g.lineTo(x + w * 0.028, pivot);
+    g.lineTo(x + w * 0.07, floor);
+    g.lineTo(x - w * 0.07, floor);
+    g.closePath();
     g.fill();
   }
-  // Schmelze
-  const level = bottom - (bottom - top) * 0.42;
+
+  // Stahlmantel
+  shape(0, top);
+  g.fillStyle = steel(cx - w / 2, cx + w / 2);
+  g.fill();
+  g.strokeStyle = withAlpha('#1f2328', 0.7);
+  g.lineWidth = 1.2;
+  g.stroke();
+  // Ausmauerung (feuerfeste Steine)
+  shape(th, top);
+  g.fillStyle = t.dark ? metal(cx - w / 2, cx + w / 2, '#3f2820', '#6d4637', '#86594a') : metal(cx - w / 2, cx + w / 2, '#7a4434', '#a8654e', '#bd7a61');
+  g.fill();
   g.save();
-  shape(11);
-  g.closePath();
   g.clip();
+  g.strokeStyle = withAlpha('#2a140e', 0.45);
+  g.lineWidth = 1;
+  const brickH = Math.max(7, lining * 0.8);
+  for (let y = bottom - th; y > top; y -= brickH) {
+    g.beginPath();
+    g.moveTo(cx - w / 2, y);
+    g.lineTo(cx + w / 2, y);
+    g.stroke();
+  }
+  g.restore();
+
+  // Innenraum
+  const inner = th + lining;
+  const level = bottom - (bottom - top) * 0.42;
   const glow = glowColor(s.tC);
-  g.fillStyle = glow;
-  g.fillRect(r.x, level, r.w, bottom - level);
+  shape(inner, top - 0.5);
+  const hot = g.createLinearGradient(0, top, 0, level);
+  hot.addColorStop(0, '#1d1a19');
+  hot.addColorStop(1, s.blowing ? '#8a3d14' : '#5a2a14');
+  g.fillStyle = hot;
+  g.fill();
+  g.save();
+  g.clip();
+  // Schmelze
+  const bath = g.createLinearGradient(0, level, 0, bottom);
+  bath.addColorStop(0, '#fff3b0');
+  bath.addColorStop(0.18, glow);
+  bath.addColorStop(1, glowColor(s.tC - 420));
+  g.fillStyle = bath;
+  g.fillRect(cx - w / 2, level, w, bottom - level);
   // Schlacke
-  g.fillStyle = withAlpha('#d9c27a', 0.85);
   const wave = s.blowing ? Math.sin(s.time * 8) * 2 : 0;
-  g.fillRect(r.x, level - 8 + wave, r.w, 8);
+  g.fillStyle = withAlpha('#d9c27a', 0.92);
+  g.fillRect(cx - w / 2, level - 8 + wave, w, 8);
+  g.fillStyle = withAlpha('#8d7640', 0.6);
+  for (let k = 0; k < 16; k++) g.fillRect(cx - w / 2 + w * rnd(k + 20), level - 7 + wave + 4 * rnd(k + 60), 4, 2);
   // Blasen (CO)
   if (s.blowing)
     for (let k = 0; k < 22; k++) {
       const ph = (s.time * 1.3 + rnd(k)) % 1;
-      const x = cx + (rnd(k + 9) - 0.5) * w * 0.7;
+      const x = cx + (rnd(k + 9) - 0.5) * w * 0.66;
       const y = bottom - 10 - ph * (bottom - level - 6);
-      g.strokeStyle = withAlpha('#ffffff', 0.55 * (1 - ph));
+      g.strokeStyle = withAlpha('#ffffff', 0.7 * (1 - ph));
       g.lineWidth = 1.2;
       g.beginPath();
       g.arc(x, y, 2 + 3 * ph, 0, Math.PI * 2);
       g.stroke();
     }
   g.restore();
-  // Lanze
+
+  // Tragring mit Zapfen
+  const ringH = Math.max(9, (bottom - top) * 0.07);
+  g.fillStyle = steel(cx - w / 2 - 6, cx + w / 2 + 6);
+  for (const side of [-1, 1]) {
+    // im Schnitt: Ring nur außen an der Wand sichtbar
+    const x = side < 0 ? cx - w / 2 - 6 : cx + w / 2 - th + 2;
+    roundRect(g, x, pivot - ringH / 2, th + 4, ringH, 2);
+    g.fill();
+  }
+  for (const side of [-1, 1]) {
+    const x = cx + side * (w / 2 + w * 0.07);
+    const rad = Math.max(6, w * 0.045);
+    g.fillStyle = steel(x - rad, x + rad);
+    g.fillRect(Math.min(x, cx + side * (w / 2 + 5)), pivot - rad * 0.45, Math.abs(x - cx - side * (w / 2 + 5)), rad * 0.9);
+    g.beginPath();
+    g.arc(x, pivot, rad, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = withAlpha('#1f2328', 0.7);
+    g.lineWidth = 1;
+    g.stroke();
+    g.fillStyle = withAlpha('#1f2328', 0.6);
+    g.beginPath();
+    g.arc(x, pivot, rad * 0.35, 0, Math.PI * 2);
+    g.fill();
+  }
+  // Mündungsring
+  g.fillStyle = steel(cx - mouth / 2 - 4, cx + mouth / 2 + 4);
+  for (const side of [-1, 1]) {
+    const x = side < 0 ? cx - mouth / 2 - 4 : cx + mouth / 2 - inner - 1;
+    roundRect(g, x, top - 4, inner + 5, 8, 2);
+    g.fill();
+  }
+
+  // Flamme an der Mündung: stark, solange viel Kohlenstoff verbrennt
   const lanceBottom = level - 18;
-  g.fillStyle = t.dark ? '#c9cdd3' : '#7b8188';
-  g.fillRect(cx - 4, r.y, 8, lanceBottom - r.y);
+  const f = s.blowing ? Math.min(1, s.c / 1.2) : 0;
+  if (f > 0.02) {
+    const fh = (r.h * 0.2 + 6 * Math.sin(s.time * 11)) * (0.4 + 0.6 * f);
+    const grad = g.createLinearGradient(0, top, 0, top - fh);
+    grad.addColorStop(0, withAlpha('#fff1b8', 0.95 * f));
+    grad.addColorStop(0.5, withAlpha('#ff9a2e', 0.75 * f));
+    grad.addColorStop(1, withAlpha('#ff5a1f', 0));
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(cx - mouth / 2 + 6, top);
+    g.quadraticCurveTo(cx - mouth / 2 - 8, top - fh * 0.5, cx + Math.sin(s.time * 7) * 6, top - fh);
+    g.quadraticCurveTo(cx + mouth / 2 + 8, top - fh * 0.5, cx + mouth / 2 - 6, top);
+    g.closePath();
+    g.fill();
+  }
+
+  // Lanze (wassergekühltes Rohr)
+  const lw = Math.max(8, w * 0.05);
+  g.fillStyle = t.dark ? metal(cx - lw / 2, cx + lw / 2, '#5d636a', '#a9b0b8', '#eef1f4') : metal(cx - lw / 2, cx + lw / 2, '#565c63', '#98a0a8', '#eef1f4');
+  g.fillRect(cx - lw / 2, r.y, lw, lanceBottom - r.y);
+  g.fillStyle = '#b8662f';
+  g.fillRect(cx - lw / 2 - 1.5, lanceBottom - 7, lw + 3, 7);
+
   if (s.blowing) {
+    // Sauerstoffstrahl
     for (let k = 0; k < 3; k++) {
       const ph = (s.time * 3 + k / 3) % 1;
-      arrow(g, cx, lanceBottom + ph * 6, cx, lanceBottom + 10 + ph * 6, withAlpha(t.series[0]!, 0.9 * (1 - ph)), 2, 6);
+      arrow(g, cx, lanceBottom + ph * 6, cx, lanceBottom + 10 + ph * 6, withAlpha('#bfe0ff', 0.95 * (1 - ph)), 2, 6);
     }
-    // Flamme an der Mündung: stark, solange viel Kohlenstoff verbrennt
-    const f = Math.min(1, s.c / 1.2);
-    if (f > 0.02) {
-      const fh = (r.h * 0.22 + 6 * Math.sin(s.time * 11)) * (0.4 + 0.6 * f);
-      const grad = g.createLinearGradient(0, top, 0, top - fh);
-      grad.addColorStop(0, withAlpha('#fff1b8', 0.95 * f));
-      grad.addColorStop(0.5, withAlpha('#ff9a2e', 0.7 * f));
-      grad.addColorStop(1, withAlpha('#ff5a1f', 0));
-      g.fillStyle = grad;
+    // Funken aus der Mündung
+    g.lineCap = 'round';
+    g.lineWidth = 1.8;
+    const n = Math.round(6 + 18 * f);
+    for (let k = 0; k < n; k++) {
+      const ph = (s.time * (0.8 + 0.5 * rnd(k + 2)) + rnd(k + 11)) % 1;
+      const vx = (rnd(k + 5) - 0.5) * w * 0.95;
+      const vy = r.h * (0.28 + 0.2 * rnd(k + 8));
+      const at = (q: number) => ({ x: cx + (rnd(k) - 0.5) * mouth * 0.4 + vx * q, y: top - vy * q + r.h * 0.3 * q * q });
+      const p1 = at(ph);
+      const p0 = at(Math.max(0, ph - 0.07));
+      g.strokeStyle = withAlpha(ph < 0.5 ? '#ffb02e' : '#ff6a1f', 1 - ph * 0.8);
       g.beginPath();
-      g.moveTo(cx - mouth / 2 + 6, top);
-      g.quadraticCurveTo(cx - mouth / 2 - 6, top - fh * 0.5, cx + Math.sin(s.time * 7) * 6, top - fh);
-      g.quadraticCurveTo(cx + mouth / 2 + 6, top - fh * 0.5, cx + mouth / 2 - 6, top);
-      g.closePath();
-      g.fill();
+      g.moveTo(p0.x, p0.y);
+      g.lineTo(p1.x, p1.y);
+      g.stroke();
     }
   }
   g.restore();
