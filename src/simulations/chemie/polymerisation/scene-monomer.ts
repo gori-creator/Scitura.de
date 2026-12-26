@@ -85,6 +85,14 @@ export function drawMonomer(v: View, r: Rect, s: MonomerView): void {
   clipTo(v, right, () => drawSample(v, right, s));
 }
 
+function textW(v: View, text: string, size: number): number {
+  v.g.save();
+  v.g.font = `500 ${size}px ${v.th.font}`;
+  const w = v.g.measureText(text).width;
+  v.g.restore();
+  return w;
+}
+
 function style(v: View, size: number): StructureStyle {
   return { size, accent: v.th.series[1]!, fresh: v.th.series[2]!, initiator: v.th.series[3]!, arrows: false };
 }
@@ -96,20 +104,26 @@ function drawFormulas(v: View, r: Rect, s: MonomerView): void {
   const x0 = r.x + 16;
   const w = r.w - 32;
   const m = MONOMER[s.id];
-  const rowH = (r.y + r.h - y - 12) / 3;
-  const size = Math.max(11, Math.min(15, rowH * 0.13));
+  const txt = s.tacticity ? v.tr(`tac_${s.tacticity}`) : v.tr(s.simple ? 'monExplainSimple' : 'monExplain');
+  // Erklärung nach ihrer Zeilenzahl; der Rest der Karte gehört den Formeln
+  const textSize = r.w < 420 ? 11.5 : 12.5;
+  const textH = Math.min(6, wrap(v, txt, w, textSize).length) * textSize * 1.38 + 8;
+  const rowH = (r.y + r.h - y - textH - 6) / 2;
+  /** Schriftgröße passend zur Bindungslänge */
+  const fontFor = (bond: number) => Math.max(11, Math.min(20, bond * 0.42));
   // 1. Monomer
   label(v, `${v.tr('rowMonomer')}: ${loc(v, m.name)}`, x0, y + 6, { size: 12.5, weight: 650 });
   const mon = monomerStructure(s.id);
   const nW = 40;
-  label(v, 'n', x0 + 10, y + rowH / 2 + 8, { size: size + 3, weight: 650, color: v.th.series[0] });
   const compact = w < 420;
-  const monW = compact ? w * 0.3 : Math.min(w * 0.42, 240);
-  const al = compact ? 34 : 50;
-  const pm = fitStructure(mon.atoms, x0 + nW, y + 14, monW, rowH - 18, 46);
+  const monW = compact ? w * 0.34 : Math.min(w * 0.42, 280);
+  const al = compact ? 28 : 50;
+  const pm = fitStructure(mon.atoms, x0 + (compact ? 24 : nW), y + 16, monW, rowH - 22, 72);
+  const size = fontFor(pm.s);
+  label(v, 'n', x0 + (compact ? 6 : 10), y + rowH / 2 + 8, { size: size + 3, weight: 650, color: v.th.series[0] });
   drawStructure(v, mon.atoms, mon.bonds, [], pm, style(v, size));
   // Pfeil zum Polymer
-  const ax = x0 + nW + monW + 16;
+  const ax = x0 + (compact ? 24 : nW) + monW + (compact ? 6 : 16);
   g.save();
   g.strokeStyle = v.th.text;
   g.lineWidth = 2;
@@ -128,16 +142,20 @@ function drawFormulas(v: View, r: Rect, s: MonomerView): void {
   label(v, v.tr('initShort'), ax + al / 2, y + rowH / 2 - 4, { size: 10.5, color: v.th.muted, align: 'center' });
   // Wiederholungseinheit rechts neben dem Pfeil
   const rep = segmentStructure(s.id, 1, null, false);
-  const rx = ax + al + 14;
+  const rx = ax + al + (compact ? 6 : 14);
   const rw = x0 + w - rx;
   if (rw > 90) {
-    const pr = fitStructure(rep.atoms, rx + 14, y + 14, rw - 40, rowH - 18, 46);
-    drawStructure(v, rep.atoms, rep.bonds, [], pr, style(v, size));
+    const pr = fitStructure(rep.atoms, rx + 14, y + 16, rw - (compact ? 28 : 40), rowH - 22, 72);
+    // COOCH₃ unter dem H des Nachbarn: etwas tiefer setzen
+    const repAtoms = rep.atoms.map((a) => (textW(v, subDigits(a.label), size * 0.86) > 1.5 * DX * pr.s ? { ...a, y: a.y * 1.5 } : a));
+    drawStructure(v, repAtoms, rep.bonds, [], pr, style(v, size));
     // Klammern mit n
     const left = pr.x - pr.s * 0.55;
-    const right = pr.x + DX * pr.s + pr.s * 0.55;
+    // Klammer erst rechts neben breiten Gruppen
+    const over = Math.max(...rep.atoms.filter((a) => a.x > DX * 0.5).map((a) => textW(v, subDigits(a.label), size * 0.86) / 2));
+    const right = pr.x + DX * pr.s + Math.max(pr.s * 0.55, over + 3);
     const top = pr.y - pr.s * 1.25;
-    const bot = pr.y + pr.s * 1.25;
+    const bot = pr.y + pr.s * (repAtoms.some((a) => a.y > 1.2) ? 1.75 : 1.25);
     g.save();
     g.strokeStyle = v.th.text;
     g.lineWidth = 1.8;
@@ -161,7 +179,11 @@ function drawFormulas(v: View, r: Rect, s: MonomerView): void {
   // 2. Strukturausschnitt
   label(v, v.tr('rowSegment', { n: s.units }), x0, y + 6, { size: 12.5, weight: 650 });
   const seg = segmentStructure(s.id, s.units, s.tacticity);
-  const ps = fitStructure(seg.atoms, x0, y + 14, w, rowH - 18, 46);
+  const ps = fitStructure(seg.atoms, x0 - 6, y + 16, w + 12, rowH - 22, 60);
+  // breite Gruppen (COOCH₃) unter die H-Atome der Nachbarn setzen, wenn sie sonst zusammenstoßen
+  const wide = (a: MAtom) => a.label !== '~' && textW(v, subDigits(a.label), fontFor(ps.s) * 0.86) > 2 * DX * ps.s - 12;
+  const placed = seg.atoms.map((a) => (wide(a) && a.y !== 0 ? { ...a, y: a.y * 1.65 } : a));
+  if (placed.some((a) => a.y > 1.2)) ps.y -= ps.s * 0.3;
   // Einheiten abwechselnd hinterlegen
   for (let u = 0; u < s.units; u++) {
     const ux = ps.x + (u * 2 * DX - ps.x0) * ps.s - ps.s * 0.45;
@@ -171,11 +193,10 @@ function drawFormulas(v: View, r: Rect, s: MonomerView): void {
     g.fill();
     g.restore();
   }
-  drawStructure(v, seg.atoms, seg.bonds, [], ps, style(v, size));
+  drawStructure(v, placed, seg.bonds, [], ps, style(v, fontFor(ps.s)));
   y += rowH;
   // 3. Erklärung
-  const txt = s.tacticity ? v.tr(`tac_${s.tacticity}`) : v.tr(s.simple ? 'monExplainSimple' : 'monExplain');
-  paragraph(v, txt, x0, y + 2, w, { size: 12.5, maxLines: 5 });
+  paragraph(v, txt, x0, y + 2, w, { size: textSize, maxLines: 6 });
 }
 
 function drawSample(v: View, r: Rect, s: MonomerView): void {
@@ -186,10 +207,11 @@ function drawSample(v: View, r: Rect, s: MonomerView): void {
   const w = r.w - 32;
   // Kunststoffprobe als Zeichnung
   const narrow = r.w < 460;
-  const ph = Math.min(narrow ? 56 : 80, r.h * 0.18);
+  // eine Zeile mehr in der Tabelle (Massenanteil): Bild kleiner, damit der Merksatz ganz bleibt
+  const ph = Math.min(narrow ? (massFraction(s.id, 'Cl') > 0 || massFraction(s.id, 'F') > 0 ? 40 : 56) : 80, r.h * 0.18);
   sampleShape(v, s.id, x0 + 4, y + 4, Math.min(w * 0.4, 130), ph);
   paragraph(v, loc(v, m.use), x0 + Math.min(w * 0.4, 130) + 16, y + 8, w - Math.min(w * 0.4, 130) - 16, { size: 12, color: v.th.muted, maxLines: narrow ? 3 : 4 });
-  y += ph + 14;
+  y += ph + (narrow ? 6 : 14);
   const mm = monomerMass(s.id);
   const P = degreeOfPolymerization(s.id, s.mPolymer);
   const rows: string[][] = [
@@ -205,7 +227,7 @@ function drawSample(v: View, r: Rect, s: MonomerView): void {
     rows.push([v.tr('rowDH'), s.numbers ? `${v.fmt.num(bondEnthalpyEstimate(), 0)} kJ/mol` : '?']);
     rows.push([v.tr('rowDHlit'), `${v.fmt.num(m.dHlit, 0)} kJ/mol`]);
   }
-  y += table(v, x0, y, w, [0, 0.58], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: 21, align: ['left', 'right'] }) + 10;
+  y += table(v, x0, y, w, [0, 0.58], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: narrow && rows.length > 6 - (s.simple ? 1 : 0) ? (rows.length > 6 ? 18 : 19) : 21, align: ['left', 'right'] }) + 10;
   // Rechenwege nur, wenn sie ganz hineinpassen und der Merksatz darunter noch Platz hat
   // (schmal ist die Karte niedriger; die Werte stehen ohnehin in der Tabelle)
   const mass = v.tr('massBalance');
