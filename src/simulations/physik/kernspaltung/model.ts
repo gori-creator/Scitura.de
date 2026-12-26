@@ -1,6 +1,6 @@
 /**
- * Kernspaltung und Kernfusion: Bindungsenergie pro Nukleon (Tröpfchenmodell
- * nach Weizsäcker), Massendefekt, Energie bei Spaltung und Fusion,
+ * Kernspaltung und Kernfusion: Bindungsenergie pro Nukleon (Messwerte nach AME2020,
+ * dazu das Tröpfchenmodell nach Weizsäcker), Massendefekt, Energie bei Spaltung und Fusion,
  * Kettenreaktion mit Vermehrungsfaktor k.
  */
 
@@ -37,38 +37,89 @@ export function bindingPerNucleon(A: number): number {
  */
 export const LIGHT: Record<number, number> = { 1: 0, 2: 1.112, 3: 2.827, 4: 7.074, 6: 5.332, 7: 5.606, 9: 6.463, 12: 7.68, 16: 7.976 };
 
-/** Glatte Modellkurve (ohne Paarungsterm, Z kontinuierlich) für A ≥ 12. */
-function smooth(A: number): number {
-  const Z = A / (2 + (AC / (2 * AA)) * A ** (2 / 3));
-  const B = AV * A - AS * A ** (2 / 3) - (AC * Z * (Z - 1)) / A ** (1 / 3) - (AA * (A - 2 * Z) ** 2) / A;
-  return B / A;
+/** Gemessener Kern mit Bindungsenergie pro Nukleon (MeV, AME2020, gerundet). */
+export interface Measured {
+  sym: string;
+  A: number;
+  Z: number;
+  b: number;
 }
 
-/**
- * Bindungsenergie pro Nukleon zum Zeichnen: bei leichten Kernen (A < 12)
- * zwischen Messwerten interpoliert, sonst glatte Modellkurve.
- */
+/** Stützstellen der gemessenen Kurve, nach der Massenzahl geordnet. */
+export const MEASURED: readonly Measured[] = [
+  { sym: 'H', A: 2, Z: 1, b: 1.112 },
+  { sym: 'H', A: 3, Z: 1, b: 2.827 },
+  { sym: 'He', A: 4, Z: 2, b: 7.074 },
+  { sym: 'Li', A: 6, Z: 3, b: 5.332 },
+  { sym: 'Li', A: 7, Z: 3, b: 5.606 },
+  { sym: 'Be', A: 9, Z: 4, b: 6.463 },
+  { sym: 'B', A: 11, Z: 5, b: 6.928 },
+  { sym: 'C', A: 12, Z: 6, b: 7.68 },
+  { sym: 'N', A: 14, Z: 7, b: 7.476 },
+  { sym: 'O', A: 16, Z: 8, b: 7.976 },
+  { sym: 'Ne', A: 20, Z: 10, b: 8.032 },
+  { sym: 'Mg', A: 24, Z: 12, b: 8.261 },
+  { sym: 'Si', A: 28, Z: 14, b: 8.448 },
+  { sym: 'S', A: 32, Z: 16, b: 8.493 },
+  { sym: 'Ca', A: 40, Z: 20, b: 8.551 },
+  { sym: 'Fe', A: 56, Z: 26, b: 8.79 },
+  { sym: 'Ni', A: 62, Z: 28, b: 8.795 },
+  { sym: 'Kr', A: 84, Z: 36, b: 8.717 },
+  { sym: 'Zr', A: 90, Z: 40, b: 8.71 },
+  { sym: 'Sn', A: 120, Z: 50, b: 8.504 },
+  { sym: 'Xe', A: 132, Z: 54, b: 8.428 },
+  { sym: 'Ce', A: 140, Z: 58, b: 8.376 },
+  { sym: 'Nd', A: 144, Z: 60, b: 8.327 },
+  { sym: 'W', A: 184, Z: 74, b: 8.005 },
+  { sym: 'Au', A: 197, Z: 79, b: 7.916 },
+  { sym: 'Pb', A: 208, Z: 82, b: 7.867 },
+  { sym: 'Th', A: 232, Z: 90, b: 7.615 },
+  { sym: 'U', A: 235, Z: 92, b: 7.591 },
+  { sym: 'U', A: 238, Z: 92, b: 7.57 },
+  { sym: 'Pu', A: 239, Z: 94, b: 7.56 },
+];
+
+/** Gemessener Kern mit genau dieser Massenzahl (oder undefined). */
+export function measuredAt(A: number): Measured | undefined {
+  return MEASURED.find((m) => m.A === A);
+}
+
+/** Bindungsenergie pro Nukleon zum Zeichnen: zwischen den Messwerten linear verbunden. */
 export function curve(A: number): number {
-  if (A >= 12) return smooth(A);
-  const keys = Object.keys(LIGHT)
-    .map(Number)
-    .sort((x, y) => x - y);
-  if (A <= keys[0]!) return LIGHT[keys[0]!]!;
-  for (let i = 1; i < keys.length; i++) {
-    const k0 = keys[i - 1]!;
-    const k1 = keys[i]!;
-    if (A <= k1) {
-      const f = (A - k0) / (k1 - k0);
-      const end = k1 === 12 ? smooth(12) : LIGHT[k1]!;
-      return LIGHT[k0]! + f * (end - LIGHT[k0]!);
-    }
+  const first = MEASURED[0]!;
+  const last = MEASURED[MEASURED.length - 1]!;
+  if (A <= first.A) return A < first.A ? 0 : first.b;
+  for (let i = 1; i < MEASURED.length; i++) {
+    const p = MEASURED[i - 1]!;
+    const q = MEASURED[i]!;
+    if (A <= q.A) return p.b + ((A - p.A) / (q.A - p.A)) * (q.b - p.b);
   }
-  return smooth(A);
+  return last.b;
 }
 
-/** Energie bei der Spaltung U-235 + n → Ba-141 + Kr-92 + 3 n (aus den Bindungsenergien, MeV). */
+/** Massenüberschuss Δ in MeV; mit den Atommassen der AME2020 (massround.mas20) verglichen. */
+export const MASS_EXCESS: Readonly<Record<string, number>> = {
+  n: 8.0713,
+  p: 7.289,
+  'U-235': 40.919,
+  'Ba-141': -79.732,
+  'Kr-92': -68.769,
+  'Xe-140': -72.986,
+  'Sr-94': -78.846,
+  'Cs-137': -86.546,
+  'Rb-97': -58.519,
+  'Te-134': -82.534,
+  'Zr-100': -76.373,
+};
+
+/** Bindungsenergie (MeV) aus dem gemessenen Massenüberschuss: B = Z·Δp + N·Δn − Δ. */
+export function measuredBinding(sym: string, A: number, Z: number): number {
+  return Z * MASS_EXCESS.p! + (A - Z) * MASS_EXCESS.n! - MASS_EXCESS[`${sym}-${A}`]!;
+}
+
+/** Sofort frei werdende Energie bei U-235 + n → Ba-141 + Kr-92 + 3 n (MeV). */
 export function fissionEnergy(): number {
-  return bindingEnergy(141, 56) + bindingEnergy(92, 36) - bindingEnergy(235, 92);
+  return channelEnergy(CHANNELS[0]!);
 }
 
 /** Energie bei der Fusion D + T → He-4 + n aus gemessenen Bindungsenergien (MeV). */
@@ -121,9 +172,12 @@ export function channelBalanced(c: FissionChannel): boolean {
   return c.a.A + c.b.A + c.n === 236 && c.a.Z + c.b.Z === 92;
 }
 
-/** Energie eines Spaltkanals aus den Bindungsenergien (MeV); das Neutron bringt keine Bindung mit. */
+/**
+ * Sofort frei werdende Energie eines Spaltkanals aus gemessenen Bindungsenergien (MeV);
+ * freie Neutronen bringen keine Bindung mit. Mit den späteren Zerfällen der Bruchstücke sind es rund 200 MeV.
+ */
 export function channelEnergy(c: FissionChannel): number {
-  return bindingEnergy(c.a.A, c.a.Z) + bindingEnergy(c.b.A, c.b.Z) - bindingEnergy(235, 92);
+  return measuredBinding(c.a.sym, c.a.A, c.a.Z) + measuredBinding(c.b.sym, c.b.A, c.b.Z) - measuredBinding('U', 235, 92);
 }
 
 /* ------------------------------------------------------------------ */
@@ -159,6 +213,8 @@ export const NA = 6.02214076e23;
 export const E_FISSION_J = 200 * 1.602176634e-13;
 /** Heizwert von Steinkohle in J/kg. */
 export const COAL_J_PER_KG = 29e6;
+/** Richtwert: kg CO₂ je kg Steinkohle (3,667 kg je kg Kohlenstoff bei rund 74 % Kohlenstoffanteil). */
+export const CO2_PER_KG_COAL = 2.7;
 /** Jahresverbrauch eines Haushalts in kWh (Strom). */
 export const HOUSEHOLD_KWH = 3500;
 /** Wirkungsgrad eines Kraftwerks (Wärme → Strom). */
@@ -177,207 +233,6 @@ export function coalEquivalent(J: number): number {
 /** Haushaltsjahre Strom (bei Wirkungsgrad PLANT_ETA). */
 export function householdYears(J: number): number {
   return (J * PLANT_ETA) / 3.6e6 / HOUSEHOLD_KWH;
-}
-
-/* ------------------------------------------------------------------ */
-/* Übung                                                               */
-/* ------------------------------------------------------------------ */
-
-export type Loc = { de: string; en: string };
-export type TaskKind = 'neutrons' | 'k' | 'state' | 'energy' | 'side' | 'mass' | 'moderator' | 'halflife';
-
-export interface NuclearTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  /** zulässige relative Abweichung (0 = genau) */
-  tol: number;
-  choices: Loc[] | null;
-  solution: Loc;
-}
-
-function taskRng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Zahl mit Dezimalkomma (de) bzw. Punkt (en). */
-export function numText(x: number, lang: 'de' | 'en', d = 2): string {
-  const s = String(Math.round(x * 10 ** d) / 10 ** d);
-  return lang === 'de' ? s.replace('.', ',') : s;
-}
-
-/** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeTask(n: number): NuclearTask {
-  const r = taskRng(n * 67 + 5);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['neutrons', 'k', 'state', 'side', 'energy', 'mass', 'moderator', 'halflife'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  const nt = numText;
-  if (kind === 'neutrons') {
-    const c = pick(CHANNELS);
-    return {
-      kind,
-      text: {
-        de: `U-235 + n → ${c.a.sym}-${c.a.A} + ${c.b.sym}-${c.b.A} + ? n. Wie viele Neutronen werden frei?`,
-        en: `U-235 + n → ${c.a.sym}-${c.a.A} + ${c.b.sym}-${c.b.A} + ? n. How many neutrons are released?`,
-      },
-      answer: c.n,
-      tol: 0,
-      choices: null,
-      solution: { de: `236 − ${c.a.A} − ${c.b.A} = ${c.n}. Die Zahl der Nukleonen bleibt erhalten.`, en: `236 − ${c.a.A} − ${c.b.A} = ${c.n}. The number of nucleons is conserved.` },
-    };
-  }
-  if (kind === 'k') {
-    const p = pick([0.3, 0.4, 0.5, 0.6]);
-    const nu = 2.5;
-    const kk = nu * p;
-    return {
-      kind,
-      text: {
-        de: `Jede Spaltung setzt im Mittel 2,5 Neutronen frei. ${nt(p * 100, 'de', 0)} % davon lösen eine neue Spaltung aus. Wie groß ist der Vermehrungsfaktor k?`,
-        en: `Each fission releases 2.5 neutrons on average. ${nt(p * 100, 'en', 0)} % of them cause a new fission. What is the multiplication factor k?`,
-      },
-      answer: kk,
-      tol: 0.01,
-      choices: null,
-      solution: { de: `k = 2,5 · ${nt(p, 'de')} = ${nt(kk, 'de')}`, en: `k = 2.5 · ${nt(p, 'en')} = ${nt(kk, 'en')}` },
-    };
-  }
-  if (kind === 'state') {
-    const kk = pick([0.8, 1, 1.25]);
-    return {
-      kind,
-      text: {
-        de: `Ein Reaktor hat den Vermehrungsfaktor k = ${nt(kk, 'de')}. Wie verhält sich die Kettenreaktion?`,
-        en: `A reactor has the multiplication factor k = ${nt(kk, 'en')}. How does the chain reaction behave?`,
-      },
-      answer: kk < 1 ? 1 : kk === 1 ? 2 : 3,
-      tol: 0,
-      choices: [
-        { de: 'sie erlischt (unterkritisch)', en: 'it dies out (subcritical)' },
-        { de: 'sie bleibt gleich (kritisch)', en: 'it stays constant (critical)' },
-        { de: 'sie wächst an (überkritisch)', en: 'it grows (supercritical)' },
-      ],
-      solution: {
-        de: 'k < 1: weniger Neutronen je Generation; k = 1: gleich viele (Normalbetrieb); k > 1: immer mehr.',
-        en: 'k < 1: fewer neutrons each generation; k = 1: the same number (normal operation); k > 1: more and more.',
-      },
-    };
-  }
-  if (kind === 'side') {
-    const items: [Loc, number][] = [
-      [{ de: 'Uran-235 wird gespalten.', en: 'Uranium-235 is split.' }, 1],
-      [{ de: 'In der Sonne verschmelzen Wasserstoffkerne zu Helium.', en: 'In the Sun hydrogen nuclei fuse into helium.' }, 2],
-      [{ de: 'Eisen-56 wird gespalten.', en: 'Iron-56 is split.' }, 3],
-      [{ de: 'Deuterium und Tritium verschmelzen.', en: 'Deuterium and tritium fuse.' }, 2],
-    ];
-    const [t, a] = pick(items);
-    return {
-      kind,
-      text: { de: `Wird bei diesem Vorgang Energie frei? „${t.de}“`, en: `Is energy released in this process? “${t.en}”` },
-      answer: a,
-      tol: 0,
-      choices: [
-        { de: 'ja, durch Spaltung schwerer Kerne', en: 'yes, by splitting heavy nuclei' },
-        { de: 'ja, durch Verschmelzen leichter Kerne', en: 'yes, by fusing light nuclei' },
-        { de: 'nein, Eisen ist am festesten gebunden', en: 'no, iron is the most tightly bound' },
-      ],
-      solution: {
-        de: 'Energie wird frei, wenn die Kerne in Richtung Eisen (höchste Bindungsenergie pro Nukleon) wandern.',
-        en: 'Energy is released when nuclei move towards iron (highest binding energy per nucleon).',
-      },
-    };
-  }
-  if (kind === 'energy') {
-    const g = pick([1, 2, 5]);
-    const MWh = uraniumHeat(g) / 3.6e9;
-    return {
-      kind,
-      text: {
-        de: `Wie viel Wärme in MWh entsteht, wenn ${g} g Uran-235 vollständig gespalten werden? (200 MeV je Spaltung)`,
-        en: `How much heat in MWh is produced when ${g} g of uranium-235 are completely split? (200 MeV per fission)`,
-      },
-      answer: MWh,
-      tol: 0.04,
-      choices: null,
-      solution: {
-        de: `N = ${g} g : 235 g/mol · 6,02 · 10²³ ≈ ${nt((g / 235) * 6.022, 'de', 3)} · 10²³ Kerne; E ≈ ${nt(MWh, 'de', 1)} MWh – so viel wie etwa ${nt(coalEquivalent(uraniumHeat(g)) / 1000, 'de', 1)} t Kohle.`,
-        en: `N = ${g} g / 235 g/mol · 6.02 · 10²³ ≈ ${nt((g / 235) * 6.022, 'en', 3)} · 10²³ nuclei; E ≈ ${nt(MWh, 'en', 1)} MWh – as much as about ${nt(coalEquivalent(uraniumHeat(g)) / 1000, 'en', 1)} t of coal.`,
-      },
-    };
-  }
-  if (kind === 'moderator') {
-    return {
-      kind,
-      text: {
-        de: 'Womit bremst man schnelle Neutronen am besten ab? (1) mit schweren Bleikernen (2) mit leichten Kernen wie Wasserstoff im Wasser (3) gar nicht, schnelle Neutronen spalten am besten',
-        en: 'What is best for slowing down fast neutrons? (1) heavy lead nuclei (2) light nuclei such as hydrogen in water (3) nothing, fast neutrons split best',
-      },
-      answer: 2,
-      tol: 0,
-      choices: [
-        { de: 'schwere Bleikerne', en: 'heavy lead nuclei' },
-        { de: 'leichte Kerne (Wasserstoff im Wasser)', en: 'light nuclei (hydrogen in water)' },
-        { de: 'gar nicht abbremsen', en: 'no slowing down at all' },
-      ],
-      solution: {
-        de: 'Wie beim Billard: Stößt ein Teilchen auf ein gleich schweres, gibt es viel Energie ab. U-235 spaltet am besten mit langsamen Neutronen.',
-        en: 'As in billiards: when a particle hits one of the same mass it loses a lot of energy. U-235 splits best with slow neutrons.',
-      },
-    };
-  }
-  if (kind === 'halflife') {
-    const [nuc, T] = pick([
-      ['Cäsium-137', 30],
-      ['Strontium-90', 29],
-    ] as [string, number][]);
-    const k = pick([2, 3, 4, 5]);
-    const left = 100 / 2 ** k;
-    const nucEn = nuc.replace('Cäsium', 'Caesium');
-    return {
-      kind,
-      text: {
-        de: `${nuc} hat eine Halbwertszeit von etwa ${T} Jahren. Wie viel Prozent sind nach ${k * T} Jahren noch übrig?`,
-        en: `${nucEn} has a half-life of about ${T} years. What percentage is left after ${k * T} years?`,
-      },
-      answer: left,
-      tol: 0.01,
-      choices: null,
-      solution: { de: `${k} Halbwertszeiten: 100 % · (½)^${k} = ${nt(left, 'de', 2)} %`, en: `${k} half-lives: 100 % · (½)^${k} = ${nt(left, 'en', 2)} %` },
-    };
-  }
-  const id = pick(['dt', 'spaltung'] as ReactionId[]);
-  const md = massDefect(id);
-  return {
-    kind: 'mass',
-    text: {
-      de: `Bei ${REACTIONS[id].de} verschwinden ${nt(md.dm, 'de', 4)} u Masse. Wie viel Energie in MeV wird frei? (1 u entspricht 931,5 MeV)`,
-      en: `In ${REACTIONS[id].en} a mass of ${nt(md.dm, 'en', 4)} u disappears. How much energy in MeV is released? (1 u corresponds to 931.5 MeV)`,
-    },
-    answer: md.E,
-    tol: 0.02,
-    choices: null,
-    solution: { de: `E = Δm · c² = ${nt(md.dm, 'de', 4)} · 931,5 MeV ≈ ${nt(md.E, 'de', 1)} MeV`, en: `E = Δm · c² = ${nt(md.dm, 'en', 4)} · 931.5 MeV ≈ ${nt(md.E, 'en', 1)} MeV` },
-  };
-}
-
-/** Antwort prüfen: null bei unlesbarer Eingabe. */
-export function checkTask(task: NuclearTask, input: string): boolean | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .replace(/[a-zA-Z]+$/, '');
-  if (!/^\d*\.?\d+$/.test(s)) return null;
-  const x = Number(s);
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
 }
 
 /* ------------------------------------------------------------------ */
@@ -433,4 +288,43 @@ export const WASTE: readonly WasteNuclide[] = [
 /** Verbliebener Anteil nach t Jahren. */
 export function remaining(T: number, t: number): number {
   return 0.5 ** (t / T);
+}
+
+/* ------------------------------------------------------------------ */
+/* Druckwasserreaktor: Richtwerte eines großen Blocks                  */
+/* ------------------------------------------------------------------ */
+
+/** Gerundete Richtwerte: Wärmeleistung, elektrische Leistung, Kühlwasser-Zustände. */
+export const PWR = {
+  thermalMW: 3900,
+  electricMW: 1300,
+  /** Primärkreis: Druck in bar, Temperatur am Kern ein/aus in °C */
+  primaryBar: 155,
+  inC: 290,
+  outC: 325,
+  /** Sekundärkreis: Dampfdruck in bar */
+  secondaryBar: 65,
+  /** Anteil der Nachzerfallswärme unmittelbar nach dem Abschalten (Richtwert) */
+  decayShare: 0.06,
+} as const;
+
+export interface PlantPower {
+  /** Wärme aus dem Kern in MW */
+  heat: number;
+  /** elektrische Leistung in MW */
+  electric: number;
+  /** an die Kühlung abgegebene Wärme in MW */
+  waste: number;
+}
+
+/** Leistungsbilanz im Betrieb oder kurz nach dem Abschalten (dann fließt die Wärme ganz in die Kühlung). */
+export function plantPower(running: boolean): PlantPower {
+  if (running) return { heat: PWR.thermalMW, electric: PWR.electricMW, waste: PWR.thermalMW - PWR.electricMW };
+  const heat = Math.round(PWR.thermalMW * PWR.decayShare);
+  return { heat, electric: 0, waste: heat };
+}
+
+/** Uran-235 in kg, das bei der Wärmeleistung an einem Tag gespalten wird. */
+export function uraniumPerDay(thermalMW: number): number {
+  return (thermalMW * 1e6 * 86400) / uraniumHeat(1000);
 }

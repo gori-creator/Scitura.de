@@ -2,6 +2,16 @@
 
 Wärme fließt von selbst immer vom **wärmeren** zum **kälteren** Körper – so lange, bis beide gleich warm sind. Dafür gibt es drei Wege.
 
+### Temperatur, Wärme und Wärmestrom
+
+Diese drei Wörter meinen Verschiedenes:
+
+- Die **Temperatur** ($\vartheta$ in °C, $T$ in K) sagt, wie heftig sich die Teilchen im Mittel bewegen.
+- Die **Wärme** $Q$ (in Joule) ist Energie, die wegen eines Temperaturunterschieds von einem Körper auf den anderen übergeht. Ein Körper „hat“ keine Wärme, er hat innere Energie.
+- Der **Wärmestrom** $P = Q / t$ (in Watt) sagt, wie viel Wärme je Sekunde fließt.
+
+Kälte ist keine eigene Größe: Es strömt nie „Kälte“ herein, sondern Wärme hinaus.
+
 ### Wärmeleitung
 
 Im Stab schwingen die Teilchen am heißen Ende stark und stoßen ihre Nachbarn an. So wandert die Energie durch den Stoff, **ohne dass der Stoff selbst sich bewegt**. Metalle leiten Wärme sehr gut (Kupfer, Aluminium), Holz, Glas, Styropor und vor allem Luft schlecht – sie sind **Wärmedämmstoffe**. Ein Maß dafür ist die **Wärmeleitfähigkeit** $\lambda$. Fließt Wärme durch eine Schicht der Dicke $l$ mit der Fläche $A$, gilt im Gleichgewicht
@@ -10,9 +20,21 @@ $$
 P = \lambda \cdot A \cdot \frac{\Delta T}{l}
 $$
 
+### Warum fühlt sich Metall kälter an als Holz?
+
+Liegen beide lange im selben Raum, haben sie **dieselbe Temperatur**. Unsere Haut misst aber nicht die Temperatur des Gegenstands, sondern wie warm sie selbst an der Berührstelle wird. Metall leitet die Wärme schnell weg, Holz kaum. Ein grobes Maß ist der Wärmeeindringkoeffizient $b = \sqrt{\lambda \rho c}$; für den ersten Augenblick gilt näherungsweise
+
+$$
+\vartheta_\text{Kontakt} = \frac{b_\text{Haut}\,\vartheta_\text{Haut} + b\,\vartheta}{b_\text{Haut} + b}
+$$
+
+In der heißen Sauna ist es umgekehrt: Metall liefert Wärme schnell nach und fühlt sich heißer an. Wie viel Wärme ein Stoff speichert, zeigt die Simulation zur [Kalorimetrie](../../../chemie/energetik/kalorimetrie/); die Teilchenbewegung das [Teilchenmodell der Temperatur](../teilchenmodell-temperatur/).
+
 ### Wärmeströmung (Konvektion)
 
 In Flüssigkeiten und Gasen kann sich der Stoff selbst bewegen. Wasser, das unten erwärmt wird, dehnt sich aus, wird leichter und **steigt auf**; kaltes Wasser sinkt an den Seiten ab. Die Strömung **trägt die Wärme mit**. So funktionieren Heizkörper, Föhn, Wind und Meeresströmungen.
+
+Nicht „die Wärme“ steigt, sondern das **warme Wasser** oder die **warme Luft**, weil ihre Dichte kleiner ist als die der Umgebung. Heizt man von oben, bleibt das warme Wasser oben liegen; ohne Schwerkraft gibt es keinen Auftrieb. An der Küste erwärmt sich das Land am Tag schneller als das Meer: Über dem Land steigt Luft auf, unten weht **Seewind**. Nachts kehrt sich die Strömung um (**Landwind**). Zur Ausdehnung von Wasser siehe [Wärmeausdehnung und Anomalie](../waermeausdehnung-anomalie-wasser/), zu Gasen die [Gasgesetze](../gasgesetze/).
 
 ### Wärmestrahlung
 
@@ -23,6 +45,14 @@ P = \varepsilon \cdot \sigma \cdot A \cdot T^4 \qquad \sigma \approx 5{,}67 \cdo
 $$
 
 Matt schwarze Flächen strahlen viel ab (und nehmen viel auf, Emissionsgrad $\varepsilon \approx 1$), blanke Metallflächen kaum ($\varepsilon \approx 0{,}05$). Darum ist eine Rettungsdecke silbern und eine Thermoskanne innen verspiegelt.
+
+Auch die **Umgebung** strahlt und der Körper nimmt davon auf. Netto zählt der Unterschied, mit beiden Temperaturen in Kelvin:
+
+$$
+P_\text{netto} = \varepsilon \cdot \sigma \cdot A \cdot (T^4 - T_U^4)
+$$
+
+Ist der Körper kälter als die Umgebung, wird $P_\text{netto}$ negativ: Er erwärmt sich. Dunkle Flächen strahlen nicht weniger, sondern mehr ab. Mehr zu den Strahlungsarten im [elektromagnetischen Spektrum](../../schwingungen-und-wellen/elektromagnetisches-spektrum/), zur Erde im [Treibhauseffekt](../treibhauseffekt-strahlungshaushalt/).
 
 ### Wärmedämmung
 
@@ -52,9 +82,15 @@ $$
 
 Der Körper erzeugt in Ruhe etwa 100 W Wärme, beim zügigen Gehen deutlich mehr. Abgegeben wird sie über die Haut: durch Leitung, Strömung und Strahlung. Kleidung dämmt, weil sie Luft zwischen den Fasern festhält – wie eine Hauswand mit Dämmung. Wind bläst die warme Luftschicht an der Oberfläche weg, darum fühlt sich ein windiger Tag kälter an als ein windstiller bei gleicher Temperatur. Die Simulation rechnet ohne Schwitzen mit P = A · ΔT / (R_Kleidung + R_Luft).
 
+**Macht ein Pullover warm?** Nein. Er erzeugt keine Wärme, er bremst nur den Wärmestrom. Dasselbe Wolltuch, das uns warm hält, lässt einen Eiswürfel **langsamer** schmelzen. Die Simulation rechnet dafür vereinfacht mit einem Würfel von 20 g, gleich bleibender Oberfläche und trockener Wolle.
+
 ### Sonnenkollektor
 
 Ein Flachkollektor auf dem Dach nutzt alle drei Arten des Wärmetransports: Ein schwarzer Absorber schluckt die Sonnenstrahlung, über Wärmeleitung gelangt die Wärme ins Wasser, und eine Glasscheibe bremst die Verluste durch Strömung und Wärmestrahlung. Je heißer das Wasser im Vergleich zur Luft, desto mehr geht wieder verloren – der Wirkungsgrad sinkt.
+
+### Grenzen des Modells
+
+Alle Zahlen sind **Richtwerte**. Die Wärmeleitfähigkeiten sind gerundete Tabellenwerte; je nach Sorte, Legierung oder Feuchte weichen sie deutlich ab (Aluminiumlegierungen leiten zum Beispiel schlechter als reines Aluminium). Emissionsgrade hängen von der Oberfläche ab. Der Stab verliert zur Seite keine Wärme. Die Kontakttemperatur gilt nur für den ersten Augenblick und ohne Durchblutung. Die Strömungsbilder sind schematisch und nicht berechnet. Der Tee kühlt nach einem festen Newtonschen Gesetz ab, die Anteile der drei Wege sind grob geschätzt. Beim Kollektor wird ein Wärmegewinn aus wärmerer Luft nicht mitgezählt. Die Wand rechnet ohne Wärmebrücken und Feuchte.
 
 ## Ausprobieren
 
@@ -68,7 +104,13 @@ Ein Flachkollektor auf dem Dach nutzt alle drei Arten des Wärmetransports: Ein 
 - [Blanke Oberfläche](?mode=strahlung&tk=200&surf=0.05) und [Mensch](?mode=strahlung&tk=34&surf=0.95): Wie viel strahlt unsere Haut ab?
 - [Tee im Becher](?mode=abkuehlen&gef=becher&t0=85&dauer=60): Drücke „Start“. Wann ist der Tee auf 50 °C abgekühlt?
 - [Thermoskanne über 6 Stunden](?mode=abkuehlen&gef=thermos&t0=85&dauer=360): Wie warm ist der Tee am Nachmittag noch?
-- [Üben](?mode=ueben&qn=1): Acht Aufgaben – zuordnen und rechnen.
+- [Fünf Stäbe im Wettlauf](?mode=leitung&vers=alle&th=100&raffer=1000): In welchem Stab wandert die Wärme am schnellsten?
+- [Anfassen bei 20 °C](?mode=leitung&vers=anfassen&rt=20) und [in der Sauna](?mode=leitung&vers=anfassen&rt=80): Sage zuerst voraus, was sich kälter oder heißer anfühlt.
+- [Von oben geheizt](?mode=stroemung&sz=topf&ho=oben&heiz=80) und [ohne Schwerkraft](?mode=stroemung&sz=topf&ho=unten&gr=0&heiz=80): Warum bleibt die Strömung aus?
+- [Seewind](?mode=stroemung&sz=see&nacht=0) und [Landwind](?mode=stroemung&sz=see&nacht=1): Wo steigt die Luft auf?
+- [Kalter Körper in warmer Umgebung](?mode=strahlung&tk=20&tu=100): Was zeigt die Nettoleistung?
+- [Eiswürfel im Wolltuch](?mode=koerper&kw=eis&wd=1): Welcher Würfel ist zuerst weg?
+- [Üben](?mode=ueben&qn=1): zwölf Aufgabenarten auf zwei Niveaus.
 
 ## Aufgaben
 
@@ -122,6 +164,9 @@ $T = 20\,°\text{C} + 65\,\text{K} \cdot e^{-0{,}024 \cdot 30} = 20\,°\text{C} 
 </details>
 
 ## Ideen für den Unterricht
+
+- **Vorhersagen:** Vor dem [Anfassen-Versuch](?mode=leitung&vers=anfassen&rt=20) abstimmen lassen, welcher Würfel „kälter ist“, danach mit Thermometern nachmessen.
+- **Wolle und Eis:** Zwei Eiswürfel, einen davon einwickeln, und die Vermutung der Klasse vorher notieren.
 
 - **Versuch:** Stäbe aus verschiedenen Metallen mit Wachs bestreichen und an einem Ende erwärmen – wo schmilzt das Wachs zuerst?
 - **Konvektion sichtbar machen:** Einen Tropfen Tinte oder ein paar Tee-Krümel in einem von unten erwärmten Becherglas beobachten.

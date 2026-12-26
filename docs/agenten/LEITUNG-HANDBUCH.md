@@ -64,7 +64,7 @@ Der eigene Zweig der Leitung wird nach jedem Merge von GitHub gelöscht: neu von
 - **Vorschaubilder für geteilte Links** (`og:image`, 1200 × 630): gleicher Stil, Auftrag `docs/agenten/AUFTRAG-OG-BILDER-CODEX.md`.
 
 **Ablauf:**
-1. Leitung sieht alle Ansichten durch (Kontaktbögen, Abschnitt 8) und schreibt Listen mit englischen Prompts: `docs/BILDER-WUNSCHLISTE.md` (Runden, neueste oben), `docs/VORSCHAUBILDER.md`. Bei Wiederverwendung vorhandener Fotos keine neue Zeile mit Prompt, sondern „–“ und Quelle.
+1. Leitung sieht alle Ansichten durch (Kontaktbögen, Abschnitt 8) und schreibt Listen mit englischen Prompts: `docs/BILDER-WUNSCHLISTE.md` (Runden, neueste oben), `docs/VORSCHAUBILDER.md`. Bei Wiederverwendung vorhandener Fotos keine neue Zeile mit Prompt, sondern „–“ und Quelle. Vor dem Bestellen prüfen, ob es das Motiv schon als Foto oder Bestellung gibt; mehrfach gebrauchte Motive bekommen den Stand „Kopie von …“ und werden nach dem Einbau mit `node scripts/bilder-kopien.mjs` verteilt.
 2. Codex erzeugt, lädt nach `incoming/<simulation>/<datei>` bzw. `incoming/vorschau/<id>.png` auf einem Zweig `bilder/…`, PR.
 3. Leitung sichtet (Kontaktbogen mit grauem Hintergrund zeigt Transparenz), ggf. Nachbesserung.
 4. Claude-Agent baut ein: in `images:` der Simulation deklarieren, über `ctx.images.get(key)` zeichnen, **gezeichnete Grafik bleibt als Ersatz**, Fotos im Dunkelmodus mit Schleier `withAlpha(theme.bg, 0.45)`, Messwerte/Pfeile/Skalen liegen über dem Bild, Eintrag in `docs/BILDER.md` (Tabelle je Bild), in der Wunschliste „eingebaut“, Rohbild aus `incoming/` löschen.

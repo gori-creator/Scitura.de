@@ -21,14 +21,21 @@ export function decay(R: number, L: number): number {
   return R / (2 * L);
 }
 
+/** Relative Breite um R_c, die als aperiodischer Grenzfall gilt. */
+export const CRITICAL_TOLERANCE = 1e-3;
+
 export type DampingCase = 'none' | 'weak' | 'critical' | 'strong';
 
-/** Art der Dämpfung: ungedämpft, schwach (schwingt), aperiodischer Grenzfall, Kriechfall. */
+/**
+ * Art der Dämpfung: ungedämpft, schwach (schwingt), aperiodischer Grenzfall, Kriechfall.
+ * Als Grenzfall gilt R auf 0,1 % genau bei R_c = 2·√(L/C): Am Regler ist der Wert nur
+ * auf 10 Ω einstellbar, und so nah am Grenzfall ist kein Überschwingen erkennbar.
+ */
 export function dampingCase(L: number, C: number, R: number): DampingCase {
   if (R <= 0) return 'none';
   const d = decay(R, L);
   const w0 = omega0(L, C);
-  if (Math.abs(d - w0) < 1e-9 * w0) return 'critical';
+  if (Math.abs(d - w0) <= CRITICAL_TOLERANCE * w0) return 'critical';
   return d < w0 ? 'weak' : 'strong';
 }
 
@@ -192,160 +199,156 @@ export function feedbackAmplitude(t: number, delta: number, feedback: boolean, a
 }
 
 /* ------------------------------------------------------------------ */
-/* Übung                                                               */
+/* Grenzwiderstand, Energieanteile, Abklingen                          */
 /* ------------------------------------------------------------------ */
 
-export type Loc = { de: string; en: string };
-export type TaskKind = 'period' | 'scale' | 'freq' | 'tau' | 'energy' | 'tune';
-
-export interface LcTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  /** zulässige relative Abweichung (0 = genau) */
-  tol: number;
-  choices: Loc[] | null;
-  solution: Loc;
+/** Grenzwiderstand des aperiodischen Grenzfalls R_c = 2·√(L/C). */
+export function criticalResistance(L: number, C: number): number {
+  return 2 * Math.sqrt(L / C);
 }
 
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
+/** Größter Strom im ungedämpften Kreis aus ½·C·U₀² = ½·L·I² (A). */
+export function maxCurrent(L: number, C: number, U0: number): number {
+  return U0 * Math.sqrt(C / L);
 }
 
-/** Zahl mit Dezimalkomma (de) bzw. Punkt (en). */
-export function numText(x: number, lang: 'de' | 'en', d = 2): string {
-  const s = String(Math.round(x * 10 ** d) / 10 ** d);
-  return lang === 'de' ? s.replace('.', ',') : s;
+export interface EnergySplit {
+  /** alle Werte in mJ, schon gerundet: el + mag + heat = total */
+  total: number;
+  el: number;
+  mag: number;
+  heat: number;
+  decimals: number;
 }
 
-/** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeTask(n: number): LcTask {
-  const r = rng(n * 71 + 3);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['period', 'scale', 'freq', 'tau', 'energy', 'tune'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  const nt = numText;
-  if (kind === 'period') {
-    const L = pick([100, 250, 500, 1000]);
-    const C = pick([10, 40, 100]);
-    const T = thomsonPeriod(L, C * 1e-6);
-    return {
-      kind,
-      text: {
-        de: `Ein Schwingkreis hat L = ${L} H und C = ${C} µF. Wie groß ist die Periodendauer in s? (T = 2π√(LC))`,
-        en: `An LC circuit has L = ${L} H and C = ${C} µF. What is the period in s? (T = 2π√(LC))`,
-      },
-      answer: T,
-      tol: 0.03,
-      choices: null,
-      solution: { de: `T = 2π · √(${L} H · ${C} · 10⁻⁶ F) ≈ ${nt(T, 'de', 2)} s`, en: `T = 2π · √(${L} H · ${C} · 10⁻⁶ F) ≈ ${nt(T, 'en', 2)} s` },
-    };
-  }
-  if (kind === 'scale') {
-    const [factor, what]: [number, Loc] = pick([
-      [4, { de: 'die Kapazität vervierfacht', en: 'the capacitance is quadrupled' }],
-      [4, { de: 'die Induktivität vervierfacht', en: 'the inductance is quadrupled' }],
-      [0.25, { de: 'die Kapazität geviertelt', en: 'the capacitance is quartered' }],
-    ] as [number, Loc][]);
-    const ans = factor === 4 ? 1 : 2;
-    return {
-      kind,
-      text: { de: `Was passiert mit der Periodendauer, wenn man ${what.de}?`, en: `What happens to the period if ${what.en}?` },
-      answer: ans,
-      tol: 0,
-      choices: [
-        { de: 'sie verdoppelt sich', en: 'it doubles' },
-        { de: 'sie halbiert sich', en: 'it halves' },
-        { de: 'sie vervierfacht sich', en: 'it quadruples' },
-        { de: 'sie bleibt gleich', en: 'it stays the same' },
-      ],
-      solution: { de: `T ist proportional zu √(LC). √${factor === 4 ? '4 = 2' : '¼ = ½'}.`, en: `T is proportional to √(LC). √${factor === 4 ? '4 = 2' : '¼ = ½'}.` },
-    };
-  }
-  if (kind === 'freq') {
-    const LuH = pick([100, 200, 250]);
-    const CpF = pick([100, 250, 400]);
-    const f = resonanceFrequency(LuH * 1e-6, CpF * 1e-12) / 1e3;
-    return {
-      kind,
-      text: {
-        de: `Ein Radio-Schwingkreis hat L = ${LuH} µH und C = ${CpF} pF. Auf welche Frequenz in kHz ist er abgestimmt?`,
-        en: `A radio LC circuit has L = ${LuH} µH and C = ${CpF} pF. Which frequency in kHz is it tuned to?`,
-      },
-      answer: f,
-      tol: 0.03,
-      choices: null,
-      solution: { de: `f = 1 / (2π√(LC)) ≈ ${nt(f, 'de', 0)} kHz`, en: `f = 1 / (2π√(LC)) ≈ ${nt(f, 'en', 0)} kHz` },
-    };
-  }
-  if (kind === 'tau') {
-    const L = pick([100, 200, 500]);
-    const R = pick([50, 100, 250]);
-    const tau = L / R;
-    return {
-      kind,
-      text: {
-        de: `Eine Spule (L = ${L} H) liegt in Reihe mit R = ${R} Ω. Wie groß ist die Zeitkonstante τ = L/R in s?`,
-        en: `A coil (L = ${L} H) is in series with R = ${R} Ω. What is the time constant τ = L/R in s?`,
-      },
-      answer: tau,
-      tol: 0.02,
-      choices: null,
-      solution: {
-        de: `τ = ${L} H : ${R} Ω = ${nt(tau, 'de', 2)} s. Nach τ hat der Strom 63 % seines Endwerts erreicht.`,
-        en: `τ = ${L} H / ${R} Ω = ${nt(tau, 'en', 2)} s. After τ the current has reached 63 % of its final value.`,
-      },
-    };
-  }
-  if (kind === 'energy') {
-    const L = pick([100, 200, 500]);
-    const I = pick([0.05, 0.1, 0.2]);
-    const E = fieldEnergy(L, I);
-    return {
-      kind,
-      text: {
-        de: `Durch eine Spule mit L = ${L} H fließen ${nt(I, 'de')} A. Wie viel Energie in J steckt im Magnetfeld? (E = ½ L I²)`,
-        en: `A current of ${nt(I, 'en')} A flows through a coil with L = ${L} H. How much energy in J is stored in the magnetic field? (E = ½ L I²)`,
-      },
-      answer: E,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `E = ½ · ${L} H · (${nt(I, 'de')} A)² = ${nt(E, 'de', 2)} J`, en: `E = ½ · ${L} H · (${nt(I, 'en')} A)² = ${nt(E, 'en', 2)} J` },
-    };
-  }
-  const st = pick(STATIONS.slice(1, 4));
-  const higher = r() < 0.5;
-  return {
-    kind: 'tune',
-    text: {
-      de: `Das Radio empfängt gerade „${st.de}“ (${st.f / 1e3} kHz). Du willst einen Sender mit ${higher ? 'höherer' : 'niedrigerer'} Frequenz. Wie musst du den Drehkondensator verstellen?`,
-      en: `The radio is receiving “${st.en}” (${st.f / 1e3} kHz). You want a station with a ${higher ? 'higher' : 'lower'} frequency. How must you turn the variable capacitor?`,
-    },
-    answer: higher ? 2 : 1,
-    tol: 0,
-    choices: [
-      { de: 'Kapazität vergrößern', en: 'increase the capacitance' },
-      { de: 'Kapazität verkleinern', en: 'decrease the capacitance' },
-    ],
-    solution: { de: 'f = 1 / (2π√(LC)): Kleineres C ergibt eine höhere Frequenz.', en: 'f = 1 / (2π√(LC)): a smaller C gives a higher frequency.' },
-  };
+/**
+ * Energieanteile zur Zeit t in mJ, so gerundet, dass die angezeigte Summe
+ * aufgeht: Der Rest nach dem Runden fällt in den Spulenanteil (ungedämpft ist
+ * die Wärme damit genau null).
+ */
+export function energySplit(L: number, C: number, R: number, U0: number, t: number): EnergySplit {
+  const q0 = C * U0;
+  const s = lcState(L, C, R, q0, t);
+  const e = energies(L, C, s.q, s.i);
+  const E0 = 1000 * energies(L, C, q0, 0).el;
+  const decimals = E0 < 1 ? 3 : E0 < 10 ? 2 : 1;
+  const k = 10 ** decimals;
+  const total = Math.round(E0 * k);
+  const el = Math.min(total, Math.round(1000 * e.el * k));
+  const heat = R > 0 ? Math.min(total - el, Math.max(0, Math.round((E0 - 1000 * (e.el + e.mag)) * k))) : 0;
+  return { total: total / k, el: el / k, mag: (total - el - heat) / k, heat: heat / k, decimals };
 }
 
-/** Antwort prüfen: null bei unlesbarer Eingabe. */
-export function checkTask(task: LcTask, input: string): boolean | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .replace(/[a-zA-Z]+$/, '');
-  if (!/^\d*\.?\d+$/.test(s)) return null;
-  const x = Number(s);
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
+/** Kleinste Stelle in [a, b], an der die fallende Funktion f den Wert y erreicht. */
+function bisect(f: (t: number) => number, a: number, b: number, y: number): number {
+  for (let i = 0; i < 80; i++) {
+    const m = (a + b) / 2;
+    if (f(m) > y) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
+}
+
+/**
+ * Zeit, nach der die Ladung dauerhaft unter dem Anteil `frac` von q₀ bleibt (s);
+ * ohne Widerstand unendlich. Beim Schwingfall liegt sie hinter dem letzten
+ * Scheitel, der noch über `frac` liegt.
+ */
+export function settleTime(L: number, C: number, R: number, frac = 0.05): number {
+  if (R <= 0) return Infinity;
+  const rel = (t: number) => Math.abs(lcState(L, C, R, 1, t).q);
+  const d = decay(R, L);
+  const w0 = omega0(L, C);
+  if (d < w0 * (1 - 1e-9)) {
+    const wd = Math.sqrt(w0 * w0 - d * d);
+    const half = Math.PI / wd;
+    const k = Math.floor(Math.log(1 / frac) / (d * half));
+    // Nach dem Scheitel k fällt |q| bis zum nächsten Nulldurchgang
+    const zero = (Math.PI - Math.atan2(wd, d)) / wd;
+    return bisect(rel, k * half, k * half + zero, frac);
+  }
+  let b = 1 / w0;
+  while (rel(b) > frac) b *= 2;
+  return bisect(rel, 0, b, frac);
+}
+
+/** Überschwingen beim ersten Gegenausschlag als Anteil von q₀ (0, wenn nichts schwingt). */
+export function overshoot(L: number, C: number, R: number): number {
+  const d = decay(R, L);
+  const w0 = omega0(L, C);
+  return d < w0 ? Math.exp((-Math.PI * d) / Math.sqrt(w0 * w0 - d * d)) : 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Federpendel zum Vergleich                                           */
+/* ------------------------------------------------------------------ */
+
+/** Masse des Vergleichspendels (kg). */
+export const PENDULUM_MASS = 0.5;
+/** Auslenkung in cm je Volt Ladespannung (frei gewählter Maßstab). */
+export const CM_PER_VOLT = 0.5;
+
+export interface PendulumState {
+  /** Federhärte D = m·ω₀² in N/m */
+  stiffness: number;
+  /** Reibungskonstante k = m·R/L in kg/s (gleiches δ = k/(2m)) */
+  friction: number;
+  /** Auslenkung in cm */
+  s: number;
+  /** Geschwindigkeit in cm/s */
+  v: number;
+  /** Anfangsauslenkung in cm */
+  s0: number;
+}
+
+/** Federpendel, das dieselbe Gleichung erfüllt wie der Schwingkreis. */
+export function pendulumState(L: number, C: number, R: number, U0: number, t: number): PendulumState {
+  const s0 = U0 * CM_PER_VOLT;
+  const state = lcState(L, C, R, 1, t);
+  return { stiffness: springForSamePeriod(L, C, PENDULUM_MASS), friction: (PENDULUM_MASS * R) / L, s: s0 * state.q, v: s0 * state.i, s0 };
+}
+
+/* ------------------------------------------------------------------ */
+/* Güte und Bandbreite                                                 */
+/* ------------------------------------------------------------------ */
+
+/** Güte eines Reihenschwingkreises Q = √(L/C) / R (auch Spannungsüberhöhung am Kondensator). */
+export function quality(L: number, C: number, R: number): number {
+  return Math.sqrt(L / C) / R;
+}
+
+/** Breite der Resonanzkurve zwischen den Stellen mit I = I_max/√2: Δf = R / (2πL) in Hz. */
+export function bandwidth(L: number, R: number): number {
+  return R / (2 * Math.PI * L);
+}
+
+/* ------------------------------------------------------------------ */
+/* Energiebilanz der Rückkopplung                                      */
+/* ------------------------------------------------------------------ */
+
+/** Kleinster Zuwachs je Periode im vereinfachten Verlauf mit Verstärker. */
+export const FEEDBACK_MIN_RATE = 0.05;
+/** Anfangsamplitude mit Verstärker (Anteil der Endamplitude). */
+export const FEEDBACK_START = 0.15;
+
+export interface FeedbackBalance {
+  /** Amplitude als Anteil der Ladeamplitude */
+  amplitude: number;
+  /** Verlust in der nächsten Periode in Prozent der vollen Schwingungsenergie */
+  lost: number;
+  /** Nachlieferung des Verstärkers in denselben Prozent */
+  supplied: number;
+}
+
+/**
+ * Energiebilanz für die Periode ab x (Zeit in Perioden), delta = δ·T₀.
+ * Mit Verstärker gilt: Nachlieferung = Verlust + Zuwachs der Schwingungsenergie.
+ */
+export function feedbackBalance(x: number, delta: number, feedback: boolean): FeedbackBalance {
+  const rate = Math.max(delta, FEEDBACK_MIN_RATE);
+  const amp = (y: number) => (feedback ? feedbackAmplitude(y, rate, true, FEEDBACK_START) : Math.exp(-delta * y));
+  const a = amp(x);
+  const lost = 100 * a * a * (1 - Math.exp(-2 * delta));
+  const supplied = feedback ? 100 * (amp(x + 1) ** 2 - a * a) + lost : 0;
+  return { amplitude: a, lost, supplied };
 }
