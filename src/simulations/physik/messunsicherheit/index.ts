@@ -1110,8 +1110,9 @@ export default defineSimulation({
         if (quizVerdict === true) label(ctx.t('calOk'), x + w, r.y + 92, 13, color(2), 'right', 800);
       }
       const why = ctx.t('calWhy').replaceAll('{d}', fmt.num(sc.resolution, 2));
-      if (wide) paragraph(`${why} ${ctx.t('calRes').replace('{r}', fmt.num(sc.resolution, 2))}`, { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
-      else paragraph(why, { x, y: r.y + 114, w, h: r.h - 120 }, 12);
+      const full = `${why} ${ctx.t('calRes').replace('{r}', fmt.num(sc.resolution, 2))}`;
+      if (wide) paragraph(full, { x: r.x + r.w / 2 + 8, y: r.y + 24, w: r.w / 2 - 24, h: r.h - 36 }, 12);
+      else paragraph(full, { x, y: r.y + 114, w, h: r.h - 120 }, 12);
     }
 
     /* -------------------------------------------------------------- */
