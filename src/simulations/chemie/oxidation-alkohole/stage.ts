@@ -171,7 +171,7 @@ function prepare(env: StageEnv): Prep {
   const nbAng: number[] = [];
   for (const [mol, P, nh] of [[fm, Pf, nhF], [tm, Pt, nhT]] as const) {
     for (const b of mol.bonds) {
-      if ((b.a !== fc && b.b !== fc) || b.a >= nh || b.b >= nh) continue;
+      if ((b.a !== fc && b.b !== fc) || (style === 'skeletal' && (b.a >= nh || b.b >= nh))) continue;
       const j = b.a === fc ? b.b : b.a;
       nbAng.push(Math.atan2(P[j]!.y - P[fc]!.y, P[j]!.x - P[fc]!.x));
     }
@@ -421,7 +421,7 @@ export function drawOxStage(env: StageEnv): void {
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
     g.fillStyle = kind === 'none' ? warn : accent;
-    g.fillText(prefix, env.pad, env.pad + 12);
+    g.fillText(prefix, env.pad, env.pad + 8);
     const x0 = env.pad + g.measureText(prefix).width;
     g.fillStyle = t.text;
     subs.forEach((s, i) => {
@@ -432,7 +432,7 @@ export function drawOxStage(env: StageEnv): void {
       const a = aIn * (1 - aOut);
       if (a <= 0.01) return;
       g.globalAlpha = ui * a;
-      g.fillText(s.text[env.lang], x0, env.pad + 12 + (1 - aIn) * SUBTITLE_SHIFT - aOut * SUBTITLE_SHIFT);
+      g.fillText(s.text[env.lang], x0, env.pad + 8 + (1 - aIn) * SUBTITLE_SHIFT - aOut * SUBTITLE_SHIFT);
     });
     g.restore();
   }
@@ -490,10 +490,16 @@ export function drawOxStage(env: StageEnv): void {
     g.beginPath();
     g.arc(lensCx, lensCy, R, 0, Math.PI * 2);
     g.stroke();
-    g.font = `600 ${narrow ? 11 : 12}px ${t.font}`;
-    g.fillStyle = t.muted;
+    // Beschriftung als Plakette, damit sie auf dem Labortisch und am Bildrand lesbar bleibt
+    const cap = tx('Teilchen am Draht', 'Particles on the wire');
+    g.font = `600 12px ${t.font}`;
+    const capW = g.measureText(cap).width + 16;
+    g.fillStyle = t.bg;
+    roundRect(g, lensCx - capW / 2, lensCy - R - 24, capW, 20, 10);
+    g.fill();
+    g.fillStyle = t.text;
     g.textAlign = 'center';
-    g.fillText(tx('Teilchen am Draht', 'Particles on the wire'), lensCx, lensCy - R - 6);
+    g.fillText(cap, lensCx, lensCy - R - 10);
     // Cu: Ladung ploppt bei jedem Elektron auf, das ankommt
     flatAtom(cuPos, rCu, 'Cu', 1, 0);
     {
@@ -689,10 +695,10 @@ export function drawOxStage(env: StageEnv): void {
     const labels = Array.from({ length: n + 1 }, (_, j) => roman(oxAt(P.ox0, P.ox1, (j + 0.01) / (n + 1))));
     const popLen = Math.min(0.28, 1 / (n + 1) - 0.03);
     const e = (j: number) => (j === 0 ? 1 : enter(span(lin, j / (n + 1), j / (n + 1) + popLen)));
-    const fs = Math.max(10, Math.min(18, bondPx * 0.34));
+    const fs = Math.max(11, Math.min(18, bondPx * 0.3));
     g.save();
     g.font = `800 ${fs}px ${t.font}`;
-    const wd = Math.max(...labels.map((l) => g.measureText(l).width)) + 14;
+    const wd = Math.max(...labels.map((l) => g.measureText(l).width)) + 8;
     const dist = bondPx * 0.62 + wd * 0.2;
     const bx = cPos.x + Math.cos(P.shieldDir) * dist;
     const by = cPos.y + Math.sin(P.shieldDir) * dist;
