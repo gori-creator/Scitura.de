@@ -2,7 +2,7 @@
  * Gemeinsame Hilfen der Ansichten: Zeichenumgebung, Karten, Formeltext,
  * Balken, kleines Diagramm, Tippflächen.
  */
-import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
+import { drawCard, keepTogether, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
 import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 /** Zweisprachiger Text (lokal, Simulationen importieren nicht aus i18n). */
 export type Localized = { de: string; en: string };
@@ -77,7 +77,8 @@ export function measure(v: View, s: string, size = 13, weight: number | string =
 
 /** Text umbrechen (Wortgrenzen) – liefert die Zeilen. */
 export function wrap(v: View, s: string, width: number, size = 13, weight: number | string = 400): string[] {
-  const words = s.split(/\s+/);
+  // \u200b markiert eine Umbruchstelle ohne Leerzeichen (in langen Formeln)
+  const words = keepTogether(s).split(/[ \n]+|(?<=\u200b)/);
   const lines: string[] = [];
   let line = '';
   for (const word of words) {
@@ -91,7 +92,7 @@ export function wrap(v: View, s: string, width: number, size = 13, weight: numbe
       line = '';
       w = w.slice(k);
     }
-    const next = line ? `${line} ${w}` : w;
+    const next = line ? `${line}${line.endsWith('\u200b') ? '' : ' '}${w}` : w;
     if (line && measure(v, next, size, weight) > width) {
       lines.push(line);
       line = w;

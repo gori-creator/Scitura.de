@@ -36,7 +36,7 @@ export { defaultValues, sanitize } from './params';
 export { onThemeChange, readTheme } from './theme';
 export { Plot, type AxesOptions, type Handle, type PlotOptions } from './plot';
 export { Clock, FixedStepper } from './clock';
-export { bindUnits, Formatter, formatNumber, formatPiFraction, formatSig, groupThousands, MINUS, NBSP, NNBSP, roundHalfUp, sigDecimals, withUnit } from './format';
+export { bindUnits, Formatter, formatNumber, formatPiFraction, formatSig, groupThousands, MINUS, NBSP, NNBSP, roundHalfUp, sigDecimals, toleranceDigits, withUnit } from './format';
 export * as term from './formula';
 /** Bewegungssystem für Reaktionsanimationen (Kurven, drei Effekte, Zeitleiste auf anime.js), siehe docs/BEWEGUNG.md */
 export * as motion from './motion';
@@ -66,7 +66,7 @@ export { ImageStore, simAssetUrl } from './images';
 export { drawImageDimmed, invertedImage, offscreenCanvas, scaledSprite, tintedSprite, type SpriteOptions, type TintOptions } from './sprites';
 export { drawPersonPhoto, personPhotoMap, type PersonPhotoOptions, type PhotoMap } from './person-photo';
 export { drawPhotoRow, drawPhotoTile, type PhotoRowItem, type PhotoTheme, type PhotoTileBox, type PhotoTileOptions } from './photo-tile';
-export { TaskSheet, wrapLines, type TaskSheetState } from './task-sheet';
+export { TaskSheet, keepTogether, wrapLines, type TaskSheetState } from './task-sheet';
 export { drawLabStand, type LabStandOptions } from './lab-stand';
 export {
   BATTERY_IMG,
