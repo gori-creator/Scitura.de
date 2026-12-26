@@ -164,7 +164,7 @@ function drawEnzymeSide(v: View, r: Rect, s: WirkState, accent: string): void {
   }
   const lines = [
     s.given
-      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. Nach ${v.fmt.num(s.hours, 0)} h bildet die Zelle schon wieder neue Enzyme (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Bei ihnen hält die Hemmung an, bis neue Blutplättchen gebildet sind (Tage).`, `The acetyl group stays in the pocket. After ${v.fmt.num(s.hours, 0)} h the cell already makes new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: in them the block lasts until new platelets are made (days).`)
+      ? T(v, `Die Acetylgruppe sitzt dauerhaft in der Tasche. ${s.hours < 1 ? 'Ab jetzt bildet die Zelle nach und nach' : `Nach ${v.fmt.num(s.hours, 0)} h hat die Zelle schon wieder`} neue Enzyme${s.hours < 1 ? '' : ' gebildet'} (Halbwertszeit ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, Modellwert). Blutplättchen können das nicht: Bei ihnen hält die Hemmung an, bis neue Blutplättchen gebildet sind (Tage).`, `The acetyl group stays in the pocket. ${s.hours < 1 ? 'From now on the cell gradually makes' : `After ${v.fmt.num(s.hours, 0)} h the cell has already made`} new enzymes (half-life ${v.fmt.num(ENZYME_RENEW_HALF, 0)} h, model value). Platelets cannot: in them the block lasts until new platelets are made (days).`)
       : T(v, 'Das Enzym baut aus Arachidonsäure Prostaglandin (Schmerz, Fieber, Entzündung) und Thromboxan (Blutplättchen verkleben). Tippe auf „ASS geben“.', 'The enzyme turns arachidonic acid into prostaglandin (pain, fever, inflammation) and thromboxane (platelets stick together). Press “Give ASA”.'),
   ];
   const noteH = r.h > 330 ? 54 : 0;
