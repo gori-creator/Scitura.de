@@ -6,8 +6,8 @@
  */
 import { offscreenCanvas, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawLabLamp, drawLightCone, drawMolecule, fitMolecule, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, halogenMolecule, hbar, L, label, legend, loc, miniPlot, paragraph, pill, type View } from './common';
-import { KIN, type ChainState, type Halogen } from './model';
+import { card, cardTitle, formulaSub, halogenMolecule, hbar, L, label, legend, loc, measure, miniPlot, plate, paragraph, pill, type View } from './common';
+import { chainRun, KIN, type ChainState, type Halogen } from './model';
 import { isRadicalKind, P_KINDS, P_RADIUS, type PKind, type Reactor } from './reactor';
 
 export interface ChainView {
@@ -72,7 +72,7 @@ export const KIND_LABEL: Record<PKind, string> = {
 /** Gasraum mit Teilchen, Lampe und Lichtkegel. Gibt das Rechteck des Kastens zurück. */
 export function drawReactorBox(v: View, r: Rect, s: ChainView): Rect {
   const g = v.g;
-  const lampW = Math.min(110, r.w * 0.2);
+  const lampW = Math.min(130, r.w * 0.23);
   const box: Rect = { x: r.x, y: r.y, w: r.w - lampW - 6, h: r.h };
   const aspect = s.reactor.aspect;
   // Kasten auf das Seitenverhältnis des Reaktors bringen
@@ -93,9 +93,14 @@ export function drawReactorBox(v: View, r: Rect, s: ChainView): Rect {
   g.fill();
   g.clip();
   // Licht von rechts
-  const lampX = bx + bw + lampW * 0.5;
   const lampY = by + bh * 0.62 + Math.min(70, lampW);
-  const geo = labLampGeometry({ x: lampX, y: lampY, h: Math.min(bh * 0.6, lampW * 1.3) });
+  // Lampe so groß und so weit links, dass das Foto ganz in der Lampenspalte bleibt
+  let lampH = Math.min(bh * 0.6, lampW * 1.3);
+  const wanted = labLampGeometry({ x: 0, y: lampY, h: lampH }).size * 3.2;
+  if (wanted > lampW + 10) lampH *= (lampW + 10) / wanted;
+  const photoH = labLampGeometry({ x: 0, y: lampY, h: lampH }).size * 3.2;
+  const lampX = Math.min(bx + bw + lampW * 0.5, r.x + r.w - photoH * 0.7);
+  const geo = labLampGeometry({ x: lampX, y: lampY, h: lampH });
   if (s.light > 0) {
     drawLightCone(g, { x: geo.mouthX, y: geo.mouthY, angle: Math.PI, length: bw * 1.1, spread: 0.32, width: geo.size * 0.8, intensity: s.light * 0.8, theme: v.th });
   }
@@ -158,7 +163,7 @@ export function drawReactorBox(v: View, r: Rect, s: ChainView): Rect {
       g.fill();
     }
   } else {
-    drawLabLamp(g, { x: lampX, y: lampY, h: Math.min(bh * 0.6, lampW * 1.3), theme: v.th, on: s.light });
+    drawLabLamp(g, { x: lampX, y: lampY, h: lampH, theme: v.th, on: s.light });
   }
   v.hit('lamp', { x: lampX - geo.size, y: geo.headY - geo.size, w: geo.size * 2, h: lampY - geo.headY + geo.size }, v.tr('lampTap'));
   return { x: bx, y: by, w: bw, h: bh };
@@ -200,10 +205,10 @@ function drawCounters(v: View, r: Rect, s: ChainView): number {
       label(v, name, cx + 12, cy + 31, { size: 11.5, color: v.th.muted });
     });
   }
-  const y = r.y + 84;
+  const y = r.y + 94;
   const len = re.chainLength();
   label(v, v.tr('chainLen', { n: re.photons > 0 ? v.fmt.num(len, 1) : '–' }), r.x, y + 8, { size: 13, weight: 600 });
-  return 112;
+  return 122;
 }
 
 /** Teilchenzahlen je Sorte als kleine Balken. */
@@ -212,9 +217,10 @@ function drawSpeciesBars(v: View, r: Rect, s: ChainView): void {
   const kinds = P_KINDS.filter((k) => k !== 'CH2X' || re.count('CH2X') > 0);
   const max = Math.max(1, ...kinds.map((k) => re.count(k)));
   const rowH = Math.min(18, (r.h - 4) / kinds.length);
+  const barH = Math.max(6, rowH - 7);
   kinds.forEach((k, i) => {
     const color = isRadicalKind(k) ? v.th.series[1]! : k === 'CH4' ? v.th.series[0]! : k === 'X2' ? v.th.series[3]! : k === 'HX' ? v.th.series[5]! : v.th.series[2]!;
-    hbar(v, r.x, r.y + i * rowH + 2, r.w, rowH - 5, re.count(k) / max, color, { name: formulaSub(KIND_LABEL[k], s.x), value: String(re.count(k)), nameW: 64 });
+    hbar(v, r.x, r.y + i * rowH + 2, r.w, barH, re.count(k) / max, color, { name: formulaSub(KIND_LABEL[k], s.x), value: String(re.count(k)), nameW: 64 });
   });
 }
 
@@ -249,6 +255,33 @@ function drawKinetics(v: View, r: Rect, s: ChainView): void {
     xFmt: (x) => v.fmt.num(x + t0, 0),
     yFmt: (y) => v.fmt.num(y, 1),
   });
+  // Vor dem Start: blasse Vorschau des Modellverlaufs
+  // gilt auch für die ersten Sekunden, solange die Kurven nur ein Stummel sind
+  if (s.kin.t < s.window / 10 && s.experiment === 'mix') {
+    const c0 = s.kin.c;
+    const run = chainRun(s.x, c0[KIN.CH4]! > 0 ? c0[KIN.X2]! / c0[KIN.CH4]! : 1, s.program === 'blitz' ? 'flash' : s.program === 'aus' ? 'off' : 'on', s.window, 60);
+    const box = { x: r.x + 34, y: r.y + lg + 28, w: r.w - 44, h: r.h - lg - 58 };
+    const g = v.g;
+    g.save();
+    g.globalAlpha = 0.35;
+    g.strokeStyle = v.th.muted;
+    g.lineWidth = 2;
+    for (const idx of [KIN.CH4, KIN.X2, KIN.CH3X, KIN.CH2X2]) {
+      g.beginPath();
+      run.forEach((h, i) => {
+        const x = box.x + (h.t / s.window) * box.w;
+        const y = box.y + box.h - (h.c[idx]! / yMax) * box.h;
+        if (i === 0) g.moveTo(x, y);
+        else g.lineTo(x, y);
+      });
+      g.stroke();
+    }
+    g.restore();
+    const text = v.tr('preview');
+    const w = measure(v, text, 12, 650) + 16;
+    plate(v, { x: r.x + r.w - w - 8, y: box.y - 4, w, h: 22 });
+    label(v, text, r.x + r.w - w / 2 - 8, box.y + 7, { size: 12, weight: 650, color: v.th.muted, align: 'center' });
+  }
 }
 
 export function drawChain(v: View, r: Rect, s: ChainView): void {
@@ -275,9 +308,10 @@ export function drawChain(v: View, r: Rect, s: ChainView): void {
     label(v, status, bx + 8, by + 14, { size: 12.5, color: v.th.muted });
     const leftW = r.w * 0.56;
     const boxR: Rect = { x: r.x + pad, y: top, w: leftW - pad, h: r.y + r.h - top - pad };
-    const boxH = boxR.h - 120;
+    const barsH = P_KINDS.filter((k) => k !== 'CH2X' || s.reactor.count('CH2X') > 0).length * 17 + 4;
+    const boxH = boxR.h - barsH - 8;
     drawReactorBox(v, { x: boxR.x, y: boxR.y, w: boxR.w, h: boxH }, s);
-    drawSpeciesBars(v, { x: boxR.x, y: boxR.y + boxH + 8, w: boxR.w * 0.62, h: 112 }, s);
+    drawSpeciesBars(v, { x: boxR.x, y: boxR.y + boxH + 8, w: boxR.w * 0.62, h: barsH }, s);
     paragraph(v, loc(v, L('Radikale haben einen roten Ring. Ohne Licht entstehen keine neuen Radikale.', 'Radicals have a red ring. Without light no new radicals form.')), boxR.x + boxR.w * 0.65, boxR.y + boxH + 12, boxR.w * 0.35, { size: 12, color: v.th.muted, maxLines: 5 });
     const right: Rect = { x: r.x + leftW + pad, y: top, w: r.w - leftW - 2 * pad, h: boxR.h };
     card(v, right, v.th.series[0]);

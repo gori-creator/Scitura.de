@@ -112,6 +112,15 @@ export function card(v: View, r: Rect, accent?: string): void {
   drawCard(v.g, r, v.th, accent);
 }
 
+/** Deckende Plakette hinter Schrift auf Fotos. */
+export function plate(v: View, r: Rect): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(v.g, r.x, r.y, r.w, r.h, 6);
+  v.g.fill();
+  v.g.restore();
+}
+
 /** Überschrift einer Karte; gibt die y-Position darunter zurück. */
 export function cardTitle(v: View, r: Rect, title: string, accent?: string): number {
   let size = 14;
@@ -197,7 +206,8 @@ export function miniPlot(
   const g = v.g;
   const left = r.x + 34;
   const bottom = r.y + r.h - 30;
-  const top = r.y + 14;
+  // Platz für den Achsentitel über dem obersten Strich
+  const top = r.y + 24;
   const right = r.x + r.w - 10;
   const X = (x: number) => left + (x / o.xMax) * (right - left);
   const Y = (y: number) => bottom - (y / o.yMax) * (bottom - top);
@@ -220,7 +230,7 @@ export function miniPlot(
   g.lineTo(right + 4, bottom);
   g.stroke();
   label(v, o.xLabel, right, bottom + 23, { size: 11.5, align: 'right', color: v.th.muted });
-  label(v, o.yLabel, left + 4, top - 2, { size: 11.5, color: v.th.muted });
+  label(v, o.yLabel, left + 4, r.y + 7, { size: 11.5, color: v.th.muted });
   g.beginPath();
   g.rect(left, top - 6, right - left + 2, bottom - top + 7);
   g.clip();

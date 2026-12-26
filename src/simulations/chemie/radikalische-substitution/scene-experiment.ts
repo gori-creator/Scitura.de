@@ -6,7 +6,7 @@
  */
 import { drawImageFit, drawLabStand, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawLabLamp, drawLightCone, drawMolecule, drawGasTestTube, fitMolecule, glassColors, labLampGeometry, lightColor, mixColor, moleculeById, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, formulaSub, label, paragraph, wrap, type View } from './common';
+import { card, cardTitle, formulaSub, label, measure, paragraph, plate, wrap, type View } from './common';
 import { bromineLeft } from './model';
 
 export interface ExperimentState {
@@ -197,9 +197,11 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
     }
   }
   // Licht von rechts auf das linke Glas (über das rechte hinweg, das ja in Folie steckt)
-  const lampX = scene.x + scene.w * 0.88;
   const lampY = tableY + 2;
   const lampH = h * 0.9;
+  // das Foto der Lampe bleibt ganz in der Szene
+  const photoW = labLampGeometry({ x: 0, y: lampY, h: lampH }).size * 3.2;
+  const lampX = Math.min(scene.x + scene.w * 0.88, scene.x + scene.w - photoW * 0.7 - 2);
   const geo = labLampGeometry({ x: lampX, y: lampY, h: lampH });
   if (s.light > 0) {
     drawLightCone(g, { x: geo.mouthX, y: geo.mouthY, angle: Math.PI + 0.06, length: geo.mouthX - x1 + tubeW * 2, spread: 0.18, width: geo.size, intensity: s.light, theme: v.th });
@@ -243,11 +245,19 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
     }
   } else drawLabLamp(g, { x: lampX, y: lampY, h: lampH, theme: v.th, on: s.light });
   v.hit('lamp', { x: lampX - geo.size, y: geo.headY - geo.size, w: geo.size * 2, h: lampY - geo.headY + geo.size }, v.tr('lampTap'));
-  // Beschriftungen
-  label(v, v.tr('tubeLight'), x1, bottomY + tubeW * 0.9, { size: 12.5, align: 'center', weight: 650, halo: true });
-  label(v, v.tr('tubeDark'), x2, bottomY + tubeW * 0.9, { size: 12.5, align: 'center', weight: 650, halo: true });
-  label(v, v.tr('paper'), paper.x + paper.w / 2, paper.y - 10, { size: 11.5, align: 'center', color: v.th.muted, halo: true });
-  label(v, v.tr('time', { t: v.fmt.num(s.t, 0) }), wide ? scene.x + 12 : scene.x + scene.w - 12, scene.y + 16, { size: 13, weight: 650, halo: true, align: wide ? 'left' : 'right' });
+  // Beschriftungen auf deckenden Plaketten
+  const tag = (text: string, cx: number, cy: number, size: number, muted = false) => {
+    const w = measure(v, text, size, muted ? 400 : 650) + 14;
+    const x = Math.max(scene.x + 4, Math.min(scene.x + scene.w - w - 4, cx - w / 2));
+    plate(v, { x, y: cy - size, w, h: size * 2 - 2 });
+    label(v, text, x + w / 2, cy, { size, align: 'center', weight: muted ? 400 : 650, color: muted ? v.th.muted : v.th.text });
+  };
+  tag(v.tr('tubeLight'), x1, bottomY + tubeW * 0.9, 12.5);
+  tag(v.tr('tubeDark'), x2, bottomY + tubeW * 0.9, 12.5);
+  tag(v.tr('paper'), paper.x + paper.w / 2, paper.y - 13, 12, true);
+  const time = v.tr('time', { t: v.fmt.num(s.t, 0) });
+  const timeW = measure(v, time, 13, 650) + 14;
+  tag(time, wide ? scene.x + 8 + timeW / 2 : scene.x + scene.w - 8 - timeW / 2, scene.y + 18, 13);
   // Lupe und Erklärung
   const info: Rect = wide ? { x: scene.x + scene.w + pad, y: r.y + pad, w: r.w - scene.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: scene.y + scene.h + pad, w: r.w - 2 * pad, h: r.h - scene.h - 3 * pad };
   card(v, info, v.th.series[3]);
