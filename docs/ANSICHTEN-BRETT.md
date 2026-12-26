@@ -136,13 +136,13 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `elektronenbeugung` | A | – | – | – | |
 | `energieerhaltung` | A | – | – | – | |
 | `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | offen | |
-| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | offen | |
-| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | offen | |
+| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | fertig auf `ansicht/pendel` | |
+| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | fertig auf `ansicht/pendel` | |
 | `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
 | `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, blasse Vorschau | offen | |
 | `gasgesetze` | A | – | – | – | |
 | `hebelgesetz` | A | – | – | – | |
-| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | offen | |
+| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | fertig auf `ansicht/pendel` | |
 | `hr-diagramm` | B | Sternnamen und Radiuslinien überdecken sich | Namen entzerren | offen | |
 | `hubble` | B | Eigene Messreihe startet leer, Beschriftung auf den Galaxien | Teleskop mit Vorschau, Plaketten | offen | |
 | `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | offen | |
@@ -163,7 +163,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | offen | |
 | `reflexion` | A | – | – | – | |
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
-| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | offen | |
+| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig auf `ansicht/pendel` | |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
 | `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | offen | |
 | `schiefer-wurf` | A | – | – | – | |
