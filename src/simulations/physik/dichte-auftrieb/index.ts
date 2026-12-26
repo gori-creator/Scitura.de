@@ -788,7 +788,7 @@ export default defineSimulation({
       const h = surface.height;
       const side = w >= 640 || w >= h * 1.3;
       if (side) {
-        const pw = Math.round(clamp(w * 0.3, 214, 330));
+        const pw = Math.round(clamp(w * 0.3, 228, 330));
         return {
           side,
           scene: { x: 0, y: 0, w: w - pw - 12, h },
@@ -2360,7 +2360,11 @@ export default defineSimulation({
       });
       const top = r.y + (sm ? 40 : 48);
       const bottom = r.y + r.h - (sm ? 14 : 22);
-      const axisX = Math.round(r.x + r.w * 0.45);
+      const fs = sm ? 11 : 11.5;
+      // Achse so weit rechts, dass der längste Flüssigkeitsname in der Karte bleibt
+      const liqLabel = (id: LiquidId) => `${loc(LIQ_NAME[id]).replace(' (Ethanol)', '').replace(' (ethanol)', '')} ${rhoStr(LIQUID_DENSITY[id])}`;
+      const leftW = Math.max(...LIQUIDS.map((id) => subW(liqLabel(id), fs, 700)));
+      const axisX = Math.round(r.x + Math.max(r.w * 0.45, leftW + 21));
       const yOf = (rho: number) => top + ((Math.log10(clamp(rho, 0.02, 25)) - LOG_LO) / (LOG_HI - LOG_LO)) * (bottom - top);
       const rhoF = liqRho();
       const yF = yOf(rhoF);
@@ -2384,7 +2388,6 @@ export default defineSimulation({
         gx.stroke();
       }
       ladderItems = [];
-      const fs = sm ? 11 : 11.5;
       const gap = sm ? 12.5 : 14.5;
       // Flüssigkeiten links
       const liqs = LIQUIDS.map((id) => ({ id, y: yOf(LIQUID_DENSITY[id]) }));
@@ -2397,7 +2400,7 @@ export default defineSimulation({
       liqs.forEach((q, i) => {
         const cur = q.id === liq();
         const y = ly[i]!;
-        const lab = `${loc(LIQ_NAME[q.id]).replace(' (Ethanol)', '').replace(' (ethanol)', '')} ${rhoStr(LIQUID_DENSITY[q.id])}`;
+        const lab = liqLabel(q.id);
         const col = cur ? blue() : theme.muted;
         gx.strokeStyle = withAlpha(col, cur ? 1 : 0.6);
         gx.lineWidth = cur ? 2.2 : 1;
