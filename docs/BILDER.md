@@ -8408,6 +8408,9 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 - `src/assets/sims/ionenbindung/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
 - `src/assets/sims/ionenbindung/gluehlampe.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort.
 
+- `src/assets/sims/rotkohl/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender-5.webp` – Kopie aus `src/assets/sims/kohlenhydrate/`, Prompt dort.
 Messunsicherheit, Ansicht „Am Lineal messen“:
 
 - `src/assets/sims/messunsicherheit/bleistift.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
