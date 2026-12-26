@@ -5,7 +5,7 @@
  * Teilchenbild: Kohlenstoffdioxid bildet mit dem gelösten Kalk Körnchen.
  */
 import { type Rect } from '../../../sim-core';
-import { cap, card, cardTitle, clipTo, label, loc, statusLine, T, timer, zoomCircle, type View } from './common';
+import { benchStage, cap, clipTo, label, loc, pill, statusLine, T, timer, zoomCircle, type View } from './common';
 import { bubbles, drawGasTiles, drawPump, drawStraw, gasJar, limeColor, limeTube } from './devices';
 import { co2Absorbed, ease, GAS, GASES, gasPassed, LIME_END, LIME_T, LIME_WORDS, limeAt, limeLevel, limeMethod, SHAKE_T, timeToCloudy, type GasId, type LimeLevel } from './model';
 import { drawLimeParticles } from './particles';
@@ -85,26 +85,24 @@ export function drawLimeView(v: View, r: Rect, s: LimeState): void {
       hintRun: T(v, 'Beobachte das Kalkwasser …', 'Watch the limewater …'),
       warn: s.warn,
       result: { swatch: limeColor(v, m), head: cap(loc(v, LIME_WORDS[lvl])), right: lvl > 0 ? 'ja' : 'nein', text: limeExplain(v, s.gas, s.t, s.simple) },
-      scale: { colors: [0, 0.3, 0.6, 1].map((x) => limeColor(v, x)), words: ([0, 1, 2, 3] as LimeLevel[]).map((k) => loc(v, LIME_WORDS[k])), hit: lvl },
+      scale: { colors: [0, 0.3, 0.6, 1].map((x) => limeColor(v, x)), words: ([0, 1, 2, 3] as LimeLevel[]).map((k) => loc(v, LIME_WORDS[k])), hit: lvl, icon: (i, b) => limeTube(v, b.x + b.w / 2, b.y + b.h - 6, b.h - 14, [0, 0.3, 0.6, 1][i]!) },
     }),
   );
 }
 
 function drawExp(v: View, r: Rect, s: LimeState): void {
-  const accent = v.th.series[0]!;
-  card(v, r, accent);
   const method = limeMethod(s.gas);
   const titleDe = method === 'atem' ? 'Ausatemluft durch Kalkwasser pusten' : method === 'pumpe' ? 'Zimmerluft durch Kalkwasser pumpen' : `Kalkwasser im Zylinder mit ${loc(v, GAS[s.gas].name)}`;
   const titleEn = method === 'atem' ? 'Blowing exhaled air through limewater' : method === 'pumpe' ? 'Pumping room air through limewater' : `Limewater in the jar with ${loc(v, GAS[s.gas].name)}`;
-  const y0 = cardTitle(v, r, T(v, titleDe, titleEn), accent, T(v, 'Kalkwasser', 'Limewater'));
   const bottom = r.y + r.h - 56;
+  const y0 = benchStage(v, r, T(v, titleDe, titleEn), bottom - r.h * 0.1, bottom + 4, T(v, 'Kalkwasser', 'Limewater'));
   const m = limeAt(s.gas, s.t, !s.simple);
   const flowing = s.running && method !== 'zylinder' && s.t < LIME_T;
   const showZoom = s.particles && r.w >= 300;
   const mainX = r.x + (showZoom ? r.w * 0.3 : r.w * 0.45);
   const avail = bottom - y0 - 10;
   if (method === 'zylinder') {
-    const jarH = Math.max(60, Math.min(avail - 10, r.h * 0.6));
+    const jarH = Math.max(60, Math.min(avail - 10, r.h * 0.66));
     const shake = s.running && s.t < SHAKE_T && !v.still ? Math.sin(v.time * 18) * 4 : 0;
     const g = v.g;
     g.save();
@@ -119,14 +117,14 @@ function drawExp(v: View, r: Rect, s: LimeState): void {
     g.fillRect(jar.left + 1, jar.bottom - lh, jar.right - jar.left - 2, lh - 1);
     g.globalAlpha = 1;
     g.restore();
-    label(v, T(v, 'Kalkwasser', 'limewater'), mainX, bottom + 14, { size: 12, align: 'center', weight: 600 });
+    label(v, T(v, 'Kalkwasser', 'limewater'), mainX, bottom + 17, { size: 13, align: 'center', weight: 600 });
   } else {
-    const tubeH = Math.max(70, Math.min(avail * 0.75, 190));
+    const tubeH = Math.max(70, Math.min(avail * 0.76, 300));
     const tube = limeTube(v, mainX, bottom, tubeH, m);
     if (method === 'atem') {
       const top = Math.max(y0 + 4, bottom - tubeH - avail * 0.25);
       drawStraw(v, mainX, top, bottom - tube.halfWidth * 1.6);
-      label(v, T(v, 'pusten', 'blow'), mainX + 14, top + 10, { size: 12.5, weight: 600, color: v.th.muted });
+      pill(v, T(v, 'pusten', 'blow'), mainX + 16, top + 14, { align: 'left' });
     } else {
       // Glasrohr vom Schlauch in das Kalkwasser
       const g = v.g;
@@ -138,26 +136,26 @@ function drawExp(v: View, r: Rect, s: LimeState): void {
       g.lineTo(mainX, bottom - tube.halfWidth * 1.6);
       g.stroke();
       g.restore();
-      const pumpH = Math.min(avail * 0.6, 120);
+      const pumpH = Math.min(avail * 0.62, 190);
       const px = Math.max(r.x + 30, mainX - (showZoom ? r.w * 0.2 : r.w * 0.3));
       const stroke = flowing && !v.still ? 0.5 + 0.5 * Math.sin(v.time * 6) : 1;
       drawPump(v, px, bottom, pumpH, mainX, bottom - tubeH - 14, stroke);
     }
     if (flowing || (s.t > 0 && s.t < 0.5)) bubbles(v, mainX, bottom - tube.halfWidth * 1.5, tube.surface + 3, tube.halfWidth, 7, method === 'pumpe' ? 1.6 : 1.1);
-    label(v, T(v, 'Kalkwasser', 'limewater'), mainX, bottom + 14, { size: 12, align: 'center', weight: 600 });
+    label(v, T(v, 'Kalkwasser', 'limewater'), mainX, bottom + 17, { size: 13, align: 'center', weight: 600 });
   }
   if (s.t > 0) {
     const end = LIME_END[method];
-    timer(v, r.x + 34, y0 + 26, 16, Math.min(1, s.t / (s.t > end ? LIME_T : end)), `${v.fmt.num(s.t, s.t < 10 && s.t % 1 ? 1 : 0)} s`);
+    timer(v, r.x + 34, y0 + 24, 18, Math.min(1, s.t / (s.t > end ? LIME_T : end)), `${v.fmt.num(s.t, s.t < 10 && s.t % 1 ? 1 : 0)} s`);
   }
   if (showZoom) {
-    const zr = Math.max(40, Math.min(84, r.w * 0.17, (bottom - y0) * 0.38));
-    const zx = r.x + r.w - zr - 18;
-    const zy = y0 + zr + 10;
+    const zr = Math.max(40, Math.min(120, r.w * 0.22, (bottom - y0) * 0.38));
+    const zx = r.x + r.w - zr - 14;
+    const zy = y0 + zr + 2;
     const co2Shown = s.gas === 'luft' ? (s.t > 20 ? 1 : 0) : GAS[s.gas].mix.co2 > 1 && (flowing || s.t > 0) ? 3 : 0;
     zoomCircle(v, zx, zy, zr, (box) => drawLimeParticles(v, box, m, co2Shown, v.still, v.time), { x: mainX, y: bottom - 20 }, m > 0.15 ? T(v, 'Kalk-Körnchen', 'grains of chalk') : T(v, 'gelöster Kalk', 'dissolved lime'));
     if (!s.simple && zy + zr + 34 < bottom) {
-      label(v, T(v, `Gas: ${v.fmt.num(gasPassed(s.gas, s.t), 2)} L`, `gas: ${v.fmt.num(gasPassed(s.gas, s.t), 2)} L`), zx, zy + zr + 32, { size: 12, align: 'center', color: v.th.muted });
+      pill(v, T(v, `Gas: ${v.fmt.num(gasPassed(s.gas, s.t), 2)} L`, `gas: ${v.fmt.num(gasPassed(s.gas, s.t), 2)} L`), zx, zy + zr + 32);
     }
   }
   const lvl = limeLevel(m);

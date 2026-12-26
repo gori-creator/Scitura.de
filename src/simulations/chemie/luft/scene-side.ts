@@ -38,6 +38,9 @@ export interface GuessOption {
   swatch?: string;
 }
 
+/** Zeichnet das Vergleichsbild Nr. `i` in das Feld `r` */
+export type ScaleIcon = (i: number, r: Rect) => void;
+
 export interface SideSpec {
   accent: string;
   /** Frage vor dem Versuch */
@@ -62,7 +65,7 @@ export interface SideSpec {
     right: string;
     text: string;
   };
-  scale?: { colors: string[]; words: string[]; hit: number | null };
+  scale?: { colors: string[]; words: string[]; hit: number | null; icon?: ScaleIcon };
 }
 
 /** Ergebniskarte rechts */
@@ -72,7 +75,9 @@ export function drawSide(v: View, r: Rect, s: SideSpec): void {
   let y = cardTitle(v, r, title, s.accent);
   const x0 = r.x + 14;
   const w = r.w - 28;
-  const scaleH = s.scale && r.h > 210 ? 46 : 0;
+  // Vergleichsbilder, soweit die Karte Platz hat
+  const iconH = s.scale?.icon ? Math.min(130, r.h - (s.done ? 285 : 265)) : 0;
+  const scaleH = s.scale && r.h > 210 ? 46 + (iconH >= 54 ? iconH : 0) : 0;
   const bottom = r.y + r.h - 10 - scaleH;
   if (scaleH && s.scale) drawScale(v, { x: x0, y: bottom + 2, w, h: scaleH - 4 }, s.scale, s.done ? s.scale.hit : null);
   if (!s.done) {
@@ -122,7 +127,7 @@ export function drawSide(v: View, r: Rect, s: SideSpec): void {
 }
 
 /** Vergleichsskala unten in der Karte; der erreichte Wert ist umrandet. */
-export function drawScale(v: View, r: Rect, sc: { colors: string[]; words: string[] }, hit: number | null): void {
+export function drawScale(v: View, r: Rect, sc: { colors: string[]; words: string[]; icon?: ScaleIcon }, hit: number | null): void {
   const n = sc.colors.length;
   const gap = 5;
   const bw = (r.w - gap * (n - 1)) / n;
@@ -130,8 +135,22 @@ export function drawScale(v: View, r: Rect, sc: { colors: string[]; words: strin
   label(v, T(v, 'Vergleich:', 'Compare:'), r.x, r.y + 6, { size: 11.5, color: v.th.muted });
   for (let i = 0; i < n; i++) {
     const x = r.x + i * (bw + gap);
-    const y = r.y + 14;
-    const h = Math.max(10, r.h - 30);
+    const pic = sc.icon && r.h > 90 ? r.h - 46 : 0;
+    const y = r.y + 16 + pic + (pic ? 2 : -2);
+    const h = Math.max(10, r.y + r.h - 16 - y);
+    if (pic && sc.icon) {
+      const box: Rect = { x, y: r.y + 16, w: bw, h: pic - 2 };
+      g.save();
+      roundRect(g, box.x, box.y, box.w, box.h, 6);
+      const back = g.createLinearGradient(0, box.y, 0, box.y + box.h);
+      back.addColorStop(0, v.th.dark ? '#1b2636' : '#eef2f6');
+      back.addColorStop(1, v.th.dark ? '#111a27' : '#d9e0e8');
+      g.fillStyle = back;
+      g.fill();
+      g.clip();
+      sc.icon(i, box);
+      g.restore();
+    }
     g.save();
     roundRect(g, x, y, bw, h, 4);
     g.fillStyle = sc.colors[i]!;

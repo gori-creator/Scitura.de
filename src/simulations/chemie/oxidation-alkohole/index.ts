@@ -1,5 +1,5 @@
-import { defineSimulation, motion, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawBeaker, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, motion, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { buildMolecule, drawBeaker, drawFlame, drawLabBench, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   ALCOHOLS,
   CLASS_NAME,
@@ -26,6 +26,7 @@ import {
   type OxTask,
   type TestId,
 } from './model';
+import { drawBathPhoto } from './bath-photo';
 import { drawOxStage } from './stage';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -58,7 +59,8 @@ const SCHIFF = '#c22a86';
  */
 export default defineSimulation({
   id: 'oxidation-alkohole',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.42, aspectNarrow: 0.49 },
+  images: { bench: 'labortisch.webp', burner: 'bunsenbrenner.webp', mirror: 'silberspiegel.webp', bath: 'wasserbad.webp' },
   // Der Oxidationsschritt läuft als kurze Animation (Abspielen wiederholt sie)
   animated: true,
   animatedIf: (v) => v.mode === 'reaktion',
@@ -263,6 +265,35 @@ export default defineSimulation({
       return w > maxW ? Math.max(11, Math.floor((size * maxW) / w)) : size;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? Math.max(11, fitSize(s, o.size ?? 13, 700, o.maxW)) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
     function toMolecule(c: Compound, sty: Sty): Molecule {
       const h = hCounts(c);
       // Skelettformel als Zickzack-Kette (Knicke = C-Atome), sonst die gerade Lage mit H-Atomen
@@ -309,12 +340,12 @@ export default defineSimulation({
       if (o.ox) {
         const q = pos[c.fc]!;
         const label = roman(oxidationNumber(c, c.fc));
-        const fs = Math.max(9, Math.min(14, bond * 0.36));
+        const fs = Math.max(11, Math.min(15, bond * 0.32));
         g.font = `800 ${Math.max(11, fs)}px ${t.font}`;
         const w = g.measureText(label).width + 8;
         // Schild in die freieste Richtung (nicht auf eine Bindung oder ein Etikett); bevorzugt rechts unten
-        const nbAng = c.bonds.filter((b) => b[0] === c.fc || b[1] === c.fc).map((b) => {
-          const r = pos[b[0] === c.fc ? b[1] : b[0]]!;
+        const nbAng = mol.bonds.filter((b) => (b.a === c.fc || b.b === c.fc) && (sty !== 'skelett' || Math.max(b.a, b.b) < c.atoms.length)).map((b) => {
+          const r = pos[b.a === c.fc ? b.b : b.a]!;
           return Math.atan2(r.y - q.y, r.x - q.x);
         });
         const gap = (a: number) => Math.min(Math.PI, ...nbAng.map((n) => Math.abs(((a - n + 3 * Math.PI) % (2 * Math.PI)) - Math.PI)));
@@ -392,14 +423,43 @@ export default defineSimulation({
       };
       path();
       g.strokeStyle = withAlpha(t.text, 0.35);
-      g.lineWidth = 5;
+      g.lineWidth = Math.max(5, h * 0.036);
       g.stroke();
       path();
       g.strokeStyle = wire;
-      g.lineWidth = 3;
+      g.lineWidth = Math.max(3.4, h * 0.026);
       g.stroke();
       g.restore();
-      text(label, x, bottom + 16, { size: 11.5, weight: 700, color: labelColor ?? (wire === CU ? t.series[1] : t.muted), align: 'center' });
+      pill(label, x, bottom + 18, { size: 12, color: labelColor ?? (wire === CU ? t.series[1] : t.text) });
+    }
+
+    /** Labortisch mit Becherglas, Reagenzglas und Kupferdraht; der Brenner tritt während der Animation zurück */
+    function wireBench(r: Rect, x: number, bottom: number, h: number, wire: string, label: string, labelColor: string | undefined, burner: number): void {
+      const g = surface.g;
+      const t = th();
+      g.save();
+      bench(r, bottom - h * 0.12);
+      if (burner > 0) {
+        const img = image('burner');
+        const bh = h * 0.78;
+        const bx = r.x + r.w - Math.min(74, r.w * 0.26);
+        g.globalAlpha *= burner;
+        if (img) {
+          const bw = (bh * img.width) / img.height;
+          drawFlame(g, { x: bx, y: bottom + 4 - bh, h: h * 0.42, theme: t, time: 0, sooty: 0 });
+          g.drawImage(img, bx - bw * 0.5, bottom + 4 - bh, bw, bh);
+        } else {
+          drawFlame(g, { x: bx, y: bottom - bh * 0.7, h: h * 0.42, theme: t, time: 0, sooty: 0 });
+          g.fillStyle = '#8a939d';
+          g.fillRect(bx - 6, bottom - bh * 0.7, 12, bh * 0.7);
+          roundRect(g, bx - 24, bottom - 10, 48, 12, 4);
+          g.fill();
+        }
+        g.globalAlpha /= burner;
+      }
+      drawBeaker(g, { x, y: bottom + 5, h: h * 0.56, theme: t, level: 0, marks: false });
+      wireTube(x, bottom, h, wire, label, labelColor);
+      g.restore();
     }
 
     /* -------------------------------------------------------------- */
@@ -409,18 +469,38 @@ export default defineSimulation({
     /** Maße der Reaktionsansicht (gemeinsam für das Ruhebild und die Animation) */
     function reactionGeom(W: number, H: number) {
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
-      const molH = narrow ? H * 0.5 : H * 0.42;
-      const y = pad + molH + (narrow ? 8 : 14);
-      const tubeH = Math.min(narrow ? 110 : 150, H - y - pad - 30);
-      const tubeX = narrow ? pad + 30 : pad + 50;
-      return { narrow, pad, molH, y, tubeH, tubeX };
+      const pad = narrow ? 16 : 22;
+      const mol: Rect = { x: 8, y: 8, w: W - 16, h: Math.round(H * (narrow ? 0.43 : 0.42)) };
+      const y1 = mol.y + mol.h + 10;
+      const panel: Rect = narrow ? { x: 8, y: y1, w: W - 16, h: Math.round(H * 0.245) } : { x: 8, y: y1, w: Math.round(W * 0.38), h: H - y1 - 8 };
+      const card: Rect = narrow ? { x: 8, y: panel.y + panel.h + 10, w: W - 16, h: H - panel.y - panel.h - 18 } : { x: panel.x + panel.w + 12, y: y1, w: W - panel.w - 28, h: H - y1 - 8 };
+      const tubeH = Math.min(210, (panel.h - 44) * 0.8);
+      const tubeX = panel.x + (narrow ? 62 : 84);
+      const bottom = panel.y + panel.h - 34;
+      return { narrow, pad, mol, panel, card, tubeH, tubeX, bottom };
+    }
+
+    /** Felder für Ausgangsstoff und Produkt des Schritts s (gleich im Ruhebild und in der Animation) */
+    function moleculeBoxes(W: number, H: number, s: number): { from: Rect; to: Rect; max: number; mid: number } {
+      const { mol, pad, narrow } = reactionGeom(W, H);
+      const y = mol.y + 26;
+      const h = mol.h - 34;
+      const x = pad;
+      const w = W - 2 * pad;
+      if (s === 0) return { from: { x, y, w, h }, to: { x, y, w, h }, max: 64, mid: 0 };
+      if (narrow) {
+        const h2 = (h - 28) / 2;
+        return { from: { x, y, w, h: h2 }, to: { x, y: y + h2 + 28, w, h: h2 }, max: 48, mid: y + h2 + 12 };
+      }
+      const bw = (w - 140) / 2;
+      return { from: { x, y, w: bw, h }, to: { x: x + w - bw, y, w: bw, h }, max: 56, mid: y + h / 2 };
     }
 
     function drawReaction(W: number, H: number, s = step()): void {
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const geo = reactionGeom(W, H);
+      const { narrow, pad } = geo;
+      const B = moleculeBoxes(W, H, s);
       const a = alc();
       const sty = p.sty as Sty;
       const cur = productAt(a, s);
@@ -428,45 +508,42 @@ export default defineSimulation({
       const from = prev ?? cur.compound;
       const to = cur.compound;
       const reacted = s > 0 && cur.reacted;
-      const molH = narrow ? H * 0.5 : H * 0.42;
-      let y = pad;
+      drawCard(surface.g, geo.mol, t, t.series[0]!);
       const head = s === 0 ? tx('Ausgangsstoff', 'Starting material') : `${s}. ${tx('Oxidationsschritt', 'oxidation step')}`;
-      text(head, pad, y + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      y += 20;
+      text(head, pad, geo.mol.y + 21, { size: narrow ? 13 : 14, weight: 700, color: t.muted });
       if (s === 0) {
-        drawCompound(from, sty, { x: pad, y, w: W - 2 * pad, h: molH - 20 }, { ox: true, max: 56 });
+        drawCompound(from, sty, B.from, { ox: true, max: B.max });
       } else if (narrow) {
-        const h2 = (molH - 20 - 40) / 2;
-        drawCompound(from, sty, { x: pad, y, w: W - 2 * pad, h: h2 }, { ox: true, max: 44, dim: !reacted });
-        const ay = y + h2 + 16;
-        text(reacted ? `↓  + CuO   ·   ${to.cls === 'saeure' ? '− Cu' : '− Cu, − H₂O'}` : tx('↓  keine Reaktion', '↓  no reaction'), W / 2, ay + 6, { size: 13, weight: 700, align: 'center', color: reacted ? t.text : t.series[3] });
-        if (reacted) drawCompound(to, sty, { x: pad, y: ay + 20, w: W - 2 * pad, h: h2 }, { ox: true, max: 44 });
-        else text(tx('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom mehr.', 'The carbon atom with the OH group has no H atom left.'), W / 2, ay + 40, { size: 12, weight: 600, color: t.muted, align: 'center' });
-      } else {
-        const bw = (W - 2 * pad - 150) / 2;
-        drawCompound(from, sty, { x: pad, y, w: bw, h: molH - 20 }, { ox: true, max: 50, dim: !reacted });
-        const ay = y + (molH - 20) / 2;
-        arrow(pad + bw + 15, pad + bw + 135, ay, '+ CuO', reacted ? (to.cls === 'saeure' ? '− Cu' : '− Cu, − H₂O') : tx('keine Reaktion', 'no reaction'), !reacted);
-        if (reacted) drawCompound(to, sty, { x: W - pad - bw, y, w: bw, h: molH - 20 }, { ox: true, max: 50 });
+        drawCompound(from, sty, B.from, { ox: true, max: B.max, dim: !reacted });
+        text(reacted ? `↓  + CuO   ·   ${to.cls === 'saeure' ? '− Cu' : '− Cu, − H₂O'}` : tx('↓  keine Reaktion', '↓  no reaction'), W / 2, B.mid + 5, { size: 13, weight: 700, align: 'center', color: reacted ? t.text : t.series[3] });
+        if (reacted) drawCompound(to, sty, B.to, { ox: true, max: B.max });
         else {
           surface.g.font = `600 13px ${t.font}`;
-          surface.g.fillStyle = t.muted;
+          surface.g.fillStyle = t.text;
           surface.g.textAlign = 'left';
-          wrapText(tx('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom, das abgegeben werden kann.', 'The carbon atom with the OH group carries no H atom that could be removed.'), W - pad - bw + 10, ay - 10, bw - 20, 18);
+          wrapText(tx('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom, das abgegeben werden kann.', 'The carbon atom with the OH group carries no H atom that could be removed.'), B.to.x + 8, B.to.y + 34, B.to.w - 16, 18);
+        }
+      } else {
+        drawCompound(from, sty, B.from, { ox: true, max: B.max, dim: !reacted });
+        arrow(B.from.x + B.from.w + 12, B.to.x - 12, B.mid, '+ CuO', reacted ? (to.cls === 'saeure' ? '− Cu' : '− Cu, − H₂O') : tx('keine Reaktion', 'no reaction'), !reacted);
+        if (reacted) drawCompound(to, sty, B.to, { ox: true, max: B.max });
+        else {
+          surface.g.font = `600 13px ${t.font}`;
+          surface.g.fillStyle = t.text;
+          surface.g.textAlign = 'left';
+          wrapText(tx('Am C-Atom mit der OH-Gruppe sitzt kein H-Atom, das abgegeben werden kann.', 'The carbon atom with the OH group carries no H atom that could be removed.'), B.to.x + 10, B.mid - 10, B.to.w - 20, 18);
         }
       }
-      y = pad + molH + (narrow ? 8 : 14);
       const fs = narrow ? 12.5 : 14;
       const show = reacted ? to : from;
       // Reagenzglas
-      const tubeH = Math.min(narrow ? 110 : 150, H - y - pad - 30);
-      const tubeX = narrow ? pad + 30 : pad + 50;
       const wire = s === 0 ? CUO : reacted ? CU : CUO;
-      wireTube(tubeX, y + 20 + tubeH, tubeH, wire, s === 0 ? tx('CuO, schwarz', 'CuO, black') : reacted ? tx('Cu, kupferrot', 'Cu, copper red') : tx('bleibt schwarz', 'stays black'));
+      wireBench(geo.panel, geo.tubeX, geo.bottom, geo.tubeH, wire, s === 0 ? tx('CuO, schwarz', 'CuO, black') : reacted ? tx('Cu, kupferrot', 'Cu, copper red') : tx('bleibt schwarz', 'stays black'), undefined, 1);
       // Steckbrief
-      const cx = narrow ? pad + 80 : pad + 150;
-      const cw = W - pad - cx;
-      let cy = y + fs * 1.6;
+      drawCard(surface.g, geo.card, t, t.series[0]!);
+      const cx = geo.card.x + 14;
+      const cw = geo.card.w - 28;
+      let cy = geo.card.y + (narrow ? 26 : 32);
       const title = nameOf(show);
       text(title, cx, cy, { size: fitSize(title, narrow ? 18 : 22, 800, cw), weight: 800, color: t.series[0] });
       cy += fs * 1.9;
@@ -508,33 +585,19 @@ export default defineSimulation({
               : to.cls === 'keton'
                 ? tx('Sekundäre Alkohole werden zum Keton oxidiert. Das C-Atom der Ketogruppe trägt kein H-Atom mehr.', 'Secondary alcohols are oxidised to the ketone. The carbon atom of the keto group no longer carries an H atom.')
                 : tx('Der Aldehyd nimmt ein O-Atom auf: Es entsteht die Carbonsäure. In der Natur machen das Essigsäurebakterien mit Luftsauerstoff.', 'The aldehyde takes up one O atom: the carboxylic acid is formed. In nature acetic acid bacteria do this with oxygen from the air.');
-      wrapText(note, cx, cy + 6, cw, (fs - 0.5) * 1.4);
+      wrapText(note, cx, cy + 6, cw, (fs - 0.5) * 1.35, geo.card.y + geo.card.h - 8);
     }
 
     /** Lage und Größe des Moleküls im Ruhebild des Schritts s (wie in drawReaction) */
     function staticSpot(W: number, H: number, s: number): { cx: number; cy: number; bond: number } {
-      const geo = reactionGeom(W, H);
-      const { pad, narrow, molH } = geo;
       const sty = p.sty as Sty;
       const cur = productAt(alc(), s);
       const reacted = s > 0 && cur.reacted;
       const mol = toMolecule(reacted ? cur.compound : s > 0 ? productAt(alc(), s - 1).compound : cur.compound, sty);
       const style = STY_STYLE[sty];
-      let box: { x: number; y: number; w: number; h: number };
-      let max = 50;
-      const y = pad + 20;
-      if (s === 0) {
-        box = { x: pad, y, w: W - 2 * pad, h: molH - 20 };
-        max = 56;
-      } else if (narrow) {
-        const h2 = (molH - 20 - 40) / 2;
-        max = 44;
-        box = reacted ? { x: pad, y: y + h2 + 16 + 20, w: W - 2 * pad, h: h2 } : { x: pad, y, w: W - 2 * pad, h: h2 };
-      } else {
-        const bw = (W - 2 * pad - 150) / 2;
-        box = { x: reacted ? W - pad - bw : pad, y, w: bw, h: molH - 20 };
-      }
-      return { cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond: fitMolecule(mol, style, box.w, box.h * 0.86, max) };
+      const B = moleculeBoxes(W, H, s);
+      const box = reacted ? B.to : B.from;
+      return { cx: box.x + box.w / 2, cy: box.y + box.h / 2, bond: fitMolecule(mol, style, box.w, box.h * 0.86, B.max) };
     }
 
     /** Oxidationsschritt als Animation: vorheriges Bild blendet in die Bühne über, am Ende ins Endbild */
@@ -570,14 +633,14 @@ export default defineSimulation({
           spotOut: staticSpot(W, H, a.step),
           build: (c) => toMolecule(c, p.sty as Sty),
           box: p.lupe
-            ? { x: geo.pad, y: geo.pad + 20, w: W - 2 * geo.pad, h: geo.molH - 20 }
+            ? { x: geo.pad, y: geo.mol.y + 30, w: W - 2 * geo.pad, h: geo.mol.h - 34 }
             : geo.narrow
-              ? { x: geo.pad, y: geo.pad + 24, w: W - 2 * geo.pad, h: geo.y - geo.pad - 24 + 60 }
-              : { x: geo.pad + 84, y: geo.pad + 24, w: W - 2 * geo.pad - 84, h: H - 2 * geo.pad - 24 },
-          tube: { x: geo.tubeX, bottom: geo.y + 20 + geo.tubeH, h: geo.tubeH },
+              ? { x: geo.pad, y: geo.mol.y + 30, w: W - 2 * geo.pad, h: geo.mol.h - 34 }
+              : { x: geo.panel.x + geo.panel.w + 14, y: geo.pad + 24, w: W - geo.panel.w - geo.pad - 24, h: H - 2 * geo.pad - 24 },
+          tube: { x: geo.tubeX, bottom: geo.bottom, h: geo.tubeH },
           narrow: geo.narrow,
           pad: geo.pad,
-          drawTube: (wire, label, labelColor) => wireTube(geo.tubeX, geo.y + 20 + geo.tubeH, geo.tubeH, wire, label, labelColor),
+          drawTube: (wire, label, labelColor) => wireBench(geo.panel, geo.tubeX, geo.bottom, geo.tubeH, wire, label, labelColor, 1 - inK * (1 - outK)),
           cuoColor: CUO,
           cuColor: CU,
         });
@@ -600,29 +663,42 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
       const test = (TESTS.includes(p.nw as TestId) ? p.nw : 'fehling') as TestId;
       const sub = COMPOUNDS[p.sub] ?? COMPOUNDS.ethanal!;
       const warm = !!p.wm;
       const res = testResult(test, sub.id, warm);
       const pos = res === 'positiv';
-      // Reagenzglas mit Wasserbad
-      const tubeH = narrow ? Math.min(150, H * 0.26) : Math.min(230, H * 0.55);
-      const tx0 = narrow ? pad + 60 : pad + 90;
-      const bottom = narrow ? pad + 30 + tubeH : pad + 40 + tubeH;
+      // Labortisch: links das Reagenz allein, rechts die Probe (warm: im Wasserbad)
+      const panel: Rect = narrow ? { x: 8, y: 8, w: W - 16, h: Math.round(H * 0.37) } : { x: 8, y: 8, w: Math.round(W * 0.45), h: H - 16 };
+      const tubeH = narrow ? panel.h * (warm ? 0.6 : 0.68) : Math.min(290, panel.h * 0.62);
+      const tx0 = panel.x + panel.w * 0.66;
+      const refX = panel.x + panel.w * (narrow ? 0.18 : 0.16);
+      const base = panel.y + panel.h - (narrow ? 38 : 56);
+      const bathH = tubeH * 0.66;
+      // warm: Das Glas steht auf dem Boden der Wasserschale (Bildzeile 366 von 704)
+      const bottom = warm ? base + 4 - bathH * (1 - 366 / 704) : base;
+      g.save();
+      bench(panel, base - tubeH * 0.1);
+      const water = withAlpha(t.dark ? '#6fa3cf' : '#9cc8ea', 0.55);
+      const bathImg = warm ? image('bath') : null;
       if (warm) {
-        drawBeaker(g, { x: tx0, y: bottom + tubeH * 0.12, h: tubeH * 0.62, theme: t, level: 0.75, liquid: mixColor(t.bg, t.dark ? '#7f9bb6' : '#b8cfe4', 0.35), marks: false });
-      }
+        const bw = tubeH * (narrow ? 1.05 : 0.86);
+        if (!bathImg || !drawBathPhoto(g, bathImg, tx0 - bw / 2, base + 8 - bathH, bw, bathH, water)) drawBeaker(g, { x: tx0, y: base + 4, h: tubeH * 0.95, theme: t, level: 0.65, liquid: mixColor(t.bg, t.dark ? '#7f9bb6' : '#b8cfe4', 0.35), marks: false });
+      } else drawBeaker(g, { x: tx0, y: base + 5, h: tubeH * 0.45, theme: t, level: 0, marks: false });
+      drawBeaker(g, { x: refX, y: base + 5, h: tubeH * 0.33, theme: t, level: 0, marks: false });
       const clear = mixColor(t.bg, t.dark ? '#c8d4de' : '#e6edf2', 0.4);
       let liquid = clear;
       if (test === 'fehling') liquid = pos ? mixColor(CU2O, '#e3a15a', 0.35) : FEHLING;
       else if (test === 'schiff') liquid = pos ? SCHIFF : mixColor(clear, SCHIFF, 0.08);
       else liquid = pos ? mixColor(clear, '#6b6b6b', 0.4) : clear;
+      drawTestTube(g, { x: refX, y: base, h: tubeH * 0.72, theme: t, level: 0.42, liquid: test === 'fehling' ? FEHLING : test === 'schiff' ? mixColor(clear, SCHIFF, 0.08) : clear });
+      const mirror = test === 'tollens' && pos ? image('mirror') : null;
       const geo =
         test === 'fehling' && pos
           ? drawTestTube(g, { x: tx0, y: bottom, h: tubeH, theme: t, level: 0.08, liquid: CU2O, upper: { level: 0.4, color: liquid } })
           : drawTestTube(g, { x: tx0, y: bottom, h: tubeH, theme: t, level: 0.48, liquid });
-      if (test === 'tollens' && pos) {
+      if (mirror) drawImageFit(g, mirror, { x: tx0 - tubeH, y: bottom - tubeH - 2, w: tubeH * 2, h: tubeH + 4 });
+      else if (test === 'tollens' && pos) {
         // Silberspiegel an der Glaswand
         const hw = geo.halfWidth;
         const lg = g.createLinearGradient(tx0 - hw, 0, tx0 + hw, 0);
@@ -641,17 +717,17 @@ export default defineSimulation({
         g.restore();
       }
       const lab = res === 'warten' ? tx('noch kalt', 'still cold') : pos ? (test === 'fehling' ? tx('ziegelrot', 'brick red') : test === 'tollens' ? tx('Silberspiegel', 'silver mirror') : tx('violett', 'violet')) : tx('keine Änderung', 'no change');
-      text(lab, tx0, bottom + (warm ? tubeH * 0.12 + 18 : 18), { size: 12, weight: 800, align: 'center', color: pos ? t.series[2] : res === 'warten' ? t.muted : t.series[3] });
+      pill(tx('Reagenz', 'reagent'), refX, base + (narrow ? 22 : 30), { size: narrow ? 12 : 13 });
+      pill(lab, tx0, base + (narrow ? 22 : 30), { size: narrow ? 12 : 13, color: pos ? t.series[2] : res === 'warten' ? t.muted : t.series[3] });
       // rechte Seite
-      const rx = narrow ? pad : tx0 + 130;
-      const rw = W - pad - rx;
-      let y = narrow ? bottom + (warm ? tubeH * 0.12 + 40 : 40) : pad;
-      if (narrow) {
-        drawCompound(sub, 'voll', { x: tx0 + 70, y: pad, w: W - pad - tx0 - 70, h: tubeH + 20 }, { max: 34 });
-      } else {
-        drawCompound(sub, 'voll', { x: rx, y, w: rw, h: H * 0.34 }, { max: 44 });
-        y += H * 0.34 + 10;
-      }
+      g.restore();
+      const right: Rect = narrow ? { x: 8, y: panel.y + panel.h + 10, w: W - 16, h: H - panel.h - 26 } : { x: panel.x + panel.w + 12, y: 8, w: W - panel.w - 28, h: H - 16 };
+      drawCard(g, right, t, pos ? t.series[2]! : t.series[0]!);
+      const rx = right.x + 14;
+      const rw = right.w - 28;
+      const mh = right.h * (narrow ? 0.4 : 0.42);
+      drawCompound(sub, 'voll', { x: rx, y: right.y + 10, w: rw, h: mh }, { max: narrow ? 46 : 54 });
+      let y = right.y + mh + 18;
       const fs = narrow ? 12.5 : 14;
       const title = `${TEST_NAME[test][lang()]} · ${sub.name[lang()]}`;
       text(title, rx, y + fs, { size: fitSize(title, narrow ? 16 : 19, 800, rw), weight: 800, color: t.series[0] });
@@ -677,7 +753,7 @@ export default defineSimulation({
           : test === 'tollens'
             ? tx('Tollens-Reagenz ist eine ammoniakalische Silbernitrat-Lösung. Aldehyde reduzieren Ag⁺ zu metallischem Silber, das sich als Spiegel an der Glaswand absetzt.', 'Tollens reagent is an ammoniacal silver nitrate solution. Aldehydes reduce Ag⁺ to metallic silver, which forms a mirror on the glass wall.')
             : tx('Schiffs Reagenz ist ein entfärbter Farbstoff. Mit Aldehyden bildet er schon bei Raumtemperatur einen rotvioletten Farbstoff. Hier ist es keine Redoxreaktion.', "Schiff's reagent is a decolourised dye. With aldehydes it forms a red-violet dye even at room temperature. This is not a redox reaction.");
-      wrapText(note, rx, y + 6, rw, (fs - 0.5) * 1.4);
+      wrapText(note, rx, y + 6, rw, (fs - 0.5) * 1.4, right.y + right.h - 8);
     }
 
     /* -------------------------------------------------------------- */
