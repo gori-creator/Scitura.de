@@ -271,28 +271,6 @@ export function drawLakeFallback(g: CanvasRenderingContext2D, t: ArtTheme, x: nu
   }
 }
 
-/** Polarisationsfolie als Platte, von der Seite leicht schräg gesehen. */
-export function drawFilterPlate(g: CanvasRenderingContext2D, t: ArtTheme, x: number, cy: number, hh: number): void {
-  const d = hh * 0.07;
-  const pts: [number, number][] = [
-    [x - 5 + d, cy - hh - d * 0.5],
-    [x + 5 + d, cy - hh - d * 0.5],
-    [x + 5 - d, cy + hh + d * 0.5],
-    [x - 5 - d, cy + hh + d * 0.5],
-  ];
-  g.beginPath();
-  pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
-  g.closePath();
-  const gr = g.createLinearGradient(x - d, 0, x + d, 0);
-  gr.addColorStop(0, t.dark ? 'rgba(140,150,165,0.55)' : 'rgba(90,100,115,0.35)');
-  gr.addColorStop(1, t.dark ? 'rgba(90,100,115,0.55)' : 'rgba(60,68,80,0.45)');
-  g.fillStyle = gr;
-  g.fill();
-  g.strokeStyle = '#2a2f37';
-  g.lineWidth = 2;
-  g.stroke();
-}
-
 /**
  * Taschenrechner-Anzeige: Gehäuse mit grün-grauem Flüssigkristall-Feld, in das die
  * Segmente gezeichnet werden. Gibt das Feld zurück.
