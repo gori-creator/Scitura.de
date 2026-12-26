@@ -1522,15 +1522,28 @@ export default defineSimulation({
       let cx = x;
       let cy = y;
       for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
+        const font = `${sg.w ?? 500} ${s}px ${th().font}`;
+        const lowFont = `${sg.w ?? 500} ${Math.max(9, s * 0.78)}px ${th().font}`;
         for (const wd of sg.s.match(/[^ ]+ *| +/g) ?? []) {
-          const w = g.measureText(wd).width;
+          // „λ_max“ mit echtem Tiefindex
+          const low = /^(λ)_(max)(.*)$/.exec(wd);
+          g.font = lowFont;
+          const lowW = low ? g.measureText(low[2]!).width : 0;
+          g.font = font;
+          const w = low ? g.measureText(low[1]!).width + lowW + g.measureText(low[3]!).width : g.measureText(wd).width;
           if (cx + w > x + maxW && cx > x + 20) {
             cx = x;
             cy += s * 1.38;
           }
           g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          if (low) {
+            const a = g.measureText(low[1]!).width;
+            g.fillText(low[1]!, cx, cy);
+            g.fillText(low[3]!, cx + a + lowW, cy);
+            g.font = lowFont;
+            g.fillText(low[2]!, cx + a, cy + s * 0.24);
+            g.font = font;
+          } else g.fillText(wd, cx, cy);
           cx += w;
         }
       }

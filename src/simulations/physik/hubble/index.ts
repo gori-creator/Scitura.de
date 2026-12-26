@@ -249,7 +249,6 @@ export default defineSimulation({
       perfect: 'Besser geht es nicht!',
       resT: 'Eigene Messreihe',
       resHow: '1. Supernova vom Typ Ia: scheinbare Helligkeit m → Entfernung d (Standardkerze, M = −19,3).  2. Spektrum: Rotverschiebung z → Geschwindigkeit v.',
-      example: 'Beispielpunkte',
       resEmpty: 'Noch keine Galaxie gemessen. Tippe auf „Galaxie beobachten“.',
       resN: '{n} Galaxien gemessen',
       fitH: 'H₀ = {h} ± {s} km/(s·Mpc)',
@@ -320,7 +319,6 @@ export default defineSimulation({
       perfect: 'It does not get any better!',
       resT: 'Your own data set',
       resHow: '1. Type Ia supernova: apparent magnitude m → distance d (standard candle, M = −19.3).  2. Spectrum: redshift z → velocity v.',
-      example: 'example points',
       resEmpty: 'No galaxy measured yet. Tap “Observe a galaxy”.',
       resN: '{n} galaxies measured',
       fitH: 'H₀ = {h} ± {s} km/(s·Mpc)',
@@ -899,7 +897,7 @@ export default defineSimulation({
       const a = scaleNow();
       const h = homeDot();
       const dMax = UNIT_MPC * a * 2.4;
-      plotRV.setRange([-dMax * 0.12, dMax], [-p.h0 * dMax * 0.13, p.h0 * dMax * 1.05]);
+      plotRV.setRange([-dMax * 0.12, dMax], [-p.h0 * dMax * (narrow() ? 0.24 : 0.13), p.h0 * dMax * 1.05]);
       plotRV.resize();
       plotRV.begin();
       plotRV.grid();
@@ -1476,10 +1474,6 @@ export default defineSimulation({
       g.restore();
     }
 
-    /** Beispielpunkte (d in Mpc, v als Anteil der Diagrammhöhe), absichtlich grob gestreut. */
-    const EXAMPLE: readonly [number, number][] = [
-      [45, 0.17], [95, 0.14], [130, 0.42], [185, 0.31], [240, 0.62], [290, 0.45], [350, 0.74],
-    ];
     function drawResearchChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const yMax = p.h0 * 430 * 1.1;
@@ -1497,11 +1491,6 @@ export default defineSimulation({
         for (let i = 20; i >= 0; i--) band.push([(430 * i) / 20, (fit.H - fit.sigma) * ((430 * i) / 20)]);
         plotH.polygon(band, { fill: withAlpha(COL.green(), 0.14) });
         plotH.fn((x) => fit.H * x, { color: COL.green(), width: 2.2, from: 0 });
-      }
-      // Leeres Diagramm: blasse Beispielpunkte, ohne Gerade und unabhängig vom eingestellten H₀
-      if (!pts.length && !current && !ctx.locked && !ctx.isHidden('H')) {
-        for (const [d, v] of EXAMPLE) plotH.point(d, v * yMax, { color: withAlpha(th().muted, 0.35), radius: 4 });
-        plotH.text(425, 0.9 * yMax, ctx.t('example'), { color: th().muted, size: 11, weight: '600', align: 'right', halo: true });
       }
       for (const q of pts) plotH.point(q.d, q.v, { color: withAlpha(COL.blue(), 0.85), radius: 4 });
       if (current && !obsTw.running) {
