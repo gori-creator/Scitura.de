@@ -447,6 +447,11 @@ export default defineSimulation({
       g.font = `700 11px ${th().font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
+      // deckendes Schild, damit keine Linie durch die Schrift läuft
+      const wide = Math.max(...items.map(([, text]) => g.measureText(text).width));
+      g.fillStyle = withAlpha(th().bg, 0.94);
+      roundRect(g, r.x + r.w - wide - 9, r.y - 1, wide + 10, items.length * 14 + 4, 5);
+      g.fill();
       items.forEach(([col, text], i) => {
         g.fillStyle = col;
         g.fillText(text, r.x + r.w - 4, r.y + 2 + i * 14);
@@ -519,12 +524,14 @@ export default defineSimulation({
         const d = reactionData(p.cx as ReactionId);
         const z = REACTIONS[p.cx as ReactionId].z!;
         const xmax = Math.max(400, niceCeil(p.t * 1.1));
-        const es = [cellVoltage(d, z, 250), cellVoltage(d, z, xmax), cellVoltage(d, z, p.t)];
+        // unter 250 K reicht die Achse bis 0 K, sonst läge die Marke außerhalb
+        const xmin = p.t < 260 ? 0 : 250;
+        const es = [cellVoltage(d, z, xmin), cellVoltage(d, z, xmax), cellVoltage(d, z, p.t)];
         const lo = Math.min(...es);
         const hi = Math.max(...es);
         const span = Math.max(0.1, hi - lo);
         plot.setAxes({ x: { label: 'T in K', minStep: 25 }, y: { label: 'ΔE in V', format: (v) => num(v, 2) } });
-        range1([250, xmax], [Math.max(0, lo - span * 0.4), hi + span * 0.4]);
+        range1([xmin, xmax], [Math.max(0, lo - span * 0.4), hi + span * 0.4]);
       } else if (m === 'kopplung') {
         const c = COUPLINGS[p.kp as CouplingId];
         const cd = couplingData(p.kp as CouplingId);
@@ -594,11 +601,13 @@ export default defineSimulation({
         ],
         { fill: withAlpha(t.series[2]!, t.dark ? 0.1 : 0.06) },
       );
-      plot.text(xmax, ylo, tx('exergonisch (ΔG < 0)', 'exergonic (ΔG < 0)'), { color: t.series[2], size: 11, weight: 'bold', align: 'right', baseline: 'bottom', offset: [-6, -4] });
+      plot.vline(T, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
+      const rising = d.dS < 0;
+      plot.text(rising ? xmax : 0, ylo, tx('exergonisch (ΔG < 0)', 'exergonic (ΔG < 0)'), { color: t.series[2], size: 11, weight: 'bold', align: rising ? 'right' : 'left', baseline: 'bottom', offset: [rising ? -6 : 8, -4] });
       // liegt die Nulllinie knapp darunter, rückt die Schrift unter die Zahlen der Achse
       const zeroAt = plot.rect.y + (yhi / (yhi - ylo)) * plot.rect.h;
       const endY = zeroAt - plot.rect.y > -4 && zeroAt - plot.rect.y < 32 ? zeroAt - plot.rect.y + 20 : 18;
-      plot.text(xmax, yhi, tx('endergonisch (ΔG > 0)', 'endergonic (ΔG > 0)'), { color: t.series[1], size: 11, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, endY] });
+      plot.text(rising ? 0 : xmax, yhi, tx('endergonisch (ΔG > 0)', 'endergonic (ΔG > 0)'), { color: t.series[1], size: 11, weight: 'bold', align: rising ? 'left' : 'right', baseline: 'top', offset: rising ? [8, 24] : [-6, endY] });
       if (!hidden) {
         plot.segment([0, d.dH], [xmax, deltaG(d, xmax)], { color: t.series[0], width: 3.5 });
         plot.point(0, d.dH, { color: t.series[3], radius: 5 });
@@ -606,14 +615,13 @@ export default defineSimulation({
         const tc = limitTemperature(d);
         if (tc !== null && tc < xmax) {
           plot.point(tc, 0, { color: t.text, radius: 5 });
-          plot.text(tc, 0, `${num(tc, 0)} K`, { color: t.text, size: 12, weight: 'bold', align: tc > 0.8 * xmax ? 'right' : 'left', baseline: 'bottom', offset: [tc > 0.8 * xmax ? -6 : 6, -6] });
+          plot.text(tc, 0, `${num(tc, 0)} K`, { color: t.text, size: 12, weight: 'bold', align: tc > (rising ? 0.2 : 0.8) * xmax ? 'right' : 'left', baseline: 'bottom', offset: [tc > (rising ? 0.2 : 0.8) * xmax ? -6 : 6, -6] });
         }
         plot.point(T, deltaG(d, T), { color: t.series[4], radius: 6 });
       } else {
         plot.point(0, d.dH, { color: t.series[3], radius: 5 });
         plot.text(0, d.dH, `ΔH = ${num(d.dH)}`, { color: t.series[3], size: 11, weight: 'bold', align: 'left', baseline: 'bottom', offset: [8, -4] });
       }
-      plot.vline(T, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
       plot.axes();
       plot.end();
     }
@@ -680,9 +688,6 @@ export default defineSimulation({
         ],
         { fill: withAlpha(t.series[2]!, t.dark ? 0.08 : 0.05) },
       );
-      if (yhi > 0) plot.text(x0, yhi, tx('K > 1: Produkte überwiegen', 'K > 1: products predominate'), { color: t.series[2], size: 11, weight: 'bold', align: 'left', baseline: 'top', offset: [8, 4] });
-      // unten rechts, damit sie die Zahlen der T-Achse (auf der Nulllinie) nicht berührt
-      if (ylo < 0) plot.text(xmax, ylo, tx('K < 1: Edukte überwiegen', 'K < 1: reactants predominate'), { color: t.series[1], size: 11, weight: 'bold', align: 'right', baseline: 'bottom', offset: [-8, -4] });
       const pts: [number, number][] = [];
       const tStart = Math.max(x0, 100);
       for (let i = 0; i <= 240; i++) {
@@ -693,12 +698,21 @@ export default defineSimulation({
       plot.polyline(pts, { color: t.series[0], width: 3 });
       const tc = limitTemperature(d);
       if (tc !== null && tc < xmax) {
+        // steigt die Kurve, steht die Schrift links vom Punkt, fällt sie, rechts
+        const rises = log10K(d, xmax) > log10K(d, Math.max(x0, 100));
+        const kLeft = tc > x0 + (rises ? 0.25 : 0.65) * (xmax - x0);
         plot.point(tc, 0, { color: t.text, radius: 4.5 });
-        plot.text(tc, 0, `K = 1 (${num(tc, 0)} K)`, { color: t.text, size: 11, weight: 'bold', align: tc > x0 + 0.65 * (xmax - x0) ? 'right' : 'left', baseline: 'bottom', offset: [tc > x0 + 0.65 * (xmax - x0) ? -6 : 6, -6] });
+        plot.text(tc, 0, `K = 1 (${num(tc, 0)} K)`, { color: t.text, size: 11, weight: 'bold', align: kLeft ? 'right' : 'left', baseline: 'bottom', offset: [kLeft ? -6 : 6, -6] });
       }
       const y = log10K(d, p.t);
       plot.vline(p.t, { color: withAlpha(t.series[4]!, 0.8), width: 1.5, dash: [5, 4] });
       if (y >= ylo && y <= yhi) plot.point(p.t, y, { color: t.series[4], radius: 6 });
+      // Schilder zuletzt, damit keine Linie durch die Schrift läuft
+      // fällt die Kurve, sind oben rechts und unten links frei
+      const falls = log10K(d, xmax) < log10K(d, Math.max(x0, 100));
+      if (yhi > 0) plot.text(falls ? xmax : x0, yhi, tx('K > 1: Produkte überwiegen', 'K > 1: products predominate'), { color: t.series[2], size: 11, weight: 'bold', align: falls ? 'right' : 'left', baseline: 'top', offset: [falls ? -8 : 8, 4] });
+      // am unteren Rand, damit sie die Zahlen der T-Achse (auf der Nulllinie) nicht berührt
+      if (ylo < 0) plot.text(falls ? x0 : xmax, ylo, tx('K < 1: Edukte überwiegen', 'K < 1: reactants predominate'), { color: t.series[1], size: 11, weight: 'bold', align: falls ? 'left' : 'right', baseline: 'bottom', offset: [falls ? 8 : -8, -4] });
       plot.axes();
       plot.end();
     }
@@ -715,7 +729,7 @@ export default defineSimulation({
       const gMin = c.reduce((a, b) => (b[1] < a[1] ? b : a));
       plot2.vline(xi, { color: withAlpha(t.series[2]!, 0.7), width: 1.2, dash: [4, 4] });
       plot2.point(xi, gMin[1], { color: t.series[2], radius: 6 });
-      plot2.text(xi, gMin[1], tx(`Gleichgewicht ξ = ${num(xi, 3)}`, `Equilibrium ξ = ${num(xi, 3)}`), { color: t.series[2], size: 11, weight: 'bold', align: xi > 0.6 ? 'right' : 'left', baseline: 'top', offset: [xi > 0.6 ? -8 : 8, 6], avoid: 16 });
+      plot2.text(xi, gMin[1], tx(`Gleichgewicht ξ = ${num(xi, 3)}`, `Equilibrium ξ = ${num(xi, 3)}`), { color: t.series[2], size: 11, weight: 'bold', align: xi > 0.6 ? 'right' : 'left', baseline: xi < 0.2 ? 'bottom' : 'top', offset: [xi > 0.6 ? -8 : 8, xi < 0.2 ? -42 : 6], avoid: 16 });
       plot2.axes();
       plot2.end();
       legend(plot2, [
@@ -1021,12 +1035,20 @@ export default defineSimulation({
           width: sel ? 3.5 : 1.6,
           dash: OXIDES[id].reducer ? [7, 4] : undefined,
         });
+      }
+      // Namen erst nach allen Linien; die gewählten zuerst, die anderen weichen ihnen aus
+      const top = plot.rect.h < 450 ? -190 : -130;
+      for (const id of [...OXIDE_IDS].sort((a, b) => Number(b === me || b === re) - Number(a === me || a === re))) {
+        const sel = id === me || id === re;
+        const col = oxideColor(id);
         // Beschriftung am rechten Rand (bzw. bei T, wo die Linie im Bild ist)
         const yEnd = oxideG(id, 2500);
         const dd = oxideData(id);
-        const yL = Math.max(-1300, Math.min(-25, yEnd));
+        const yL = Math.max(-1300, Math.min(top, yEnd));
         const xL = yL === yEnd ? 2500 : ((dd.dH - yL) * 1000) / dd.dS;
-        plot.text(xL, yL, OXIDES[id].name[ctx.lang], { color: sel ? col : withAlpha(col, 0.7), size: sel ? 12 : 10, weight: sel ? 'bold' : '600', align: 'right', baseline: 'bottom', offset: [-4, -3], avoid: 14 });
+        // die gewählte fallende Linie wird weiter links beschriftet, abseits der Namen am rechten Rand
+        const inner = sel && dd.dS > 0;
+        plot.text(inner ? 1800 : xL, inner ? oxideG(id, 1800) : yL, OXIDES[id].name[ctx.lang], { color: sel ? col : withAlpha(col, 0.7), size: sel ? 12 : 10, weight: sel ? 'bold' : '600', align: 'right', baseline: dd.dS > 0 ? 'top' : 'bottom', offset: [sel && p.t > 2350 ? -14 : -4, dd.dS > 0 ? 6 : -3], avoid: 14 });
       }
       const tr = reductionTemperature(me, re);
       if (tr !== null && tr < 2500) {
