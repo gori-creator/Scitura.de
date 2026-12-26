@@ -5,8 +5,9 @@
  * in Liter, vertieft auch die Masse der Luft.
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { bigButton, cap, card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
-import { AIR, AIR_SIMPLE, airMass, particleCounts, particlesPerCo2, PART_NAME, PART_SHORT, PARTS, partVolume, ROOM, ROOMS, type Part, type RoomId } from './model';
+import { drawGasJar, drawSphere } from '../../../sim-core/chem';
+import { bigButton, cap, card, cardTitle, clipTo, label, loc, measure, paragraph, pill, T, type View } from './common';
+import { AIR, AIR_SIMPLE, airMass, hash, particleCounts, particlesPerCo2, PART_NAME, PART_SHORT, PARTS, partVolume, ROOM, ROOMS, type Part, type RoomId } from './model';
 import { drawParticleGrid, gridSpot, partColor, partLegend, ringAround, shuffledKinds } from './particles';
 
 export type AirView = 'kreis' | 'balken' | 'teilchen';
@@ -59,27 +60,55 @@ function drawChart(v: View, r: Rect, s: AirState): void {
 /** verdeckte Darstellung vor der Vermutung */
 function drawHidden(v: View, a: Rect): void {
   const g = v.g;
-  const cx = a.x + a.w / 2;
-  const cy = a.y + a.h * 0.45;
-  const rad = Math.max(20, Math.min(a.w, a.h) * 0.33);
+  const r: Rect = { x: a.x - 8, y: a.y, w: a.w + 16, h: a.h };
+  const text = T(v, 'Erst vermuten: Welches Gas ist am meisten in der Luft? Dann wird aufgedeckt.', 'Predict first: which gas is there most of in air? Then it is revealed.');
+  const textH = paragraph(v, text, 0, 0, r.w - 24, { size: 13.5, draw: false }) + 18;
+  // Luft im Freien, eingefangen in einem Glas
   g.save();
-  g.beginPath();
-  g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = withAlpha(v.th.text, 0.07);
-  g.fill();
-  g.strokeStyle = withAlpha(v.th.text, 0.25);
-  g.setLineDash([6, 5]);
-  g.lineWidth = 2;
-  g.stroke();
+  roundRect(g, r.x, r.y, r.w, r.h, 12);
+  g.clip();
+  const sky = v.image('himmel');
+  if (sky) drawImageFit(g, sky, r, 'cover');
+  else {
+    const air = g.createLinearGradient(0, r.y, 0, r.y + r.h);
+    air.addColorStop(0, '#5aa4e0');
+    air.addColorStop(1, '#d6ecfb');
+    g.fillStyle = air;
+    g.fillRect(r.x, r.y, r.w, r.h);
+  }
+  if (v.th.dark) {
+    g.fillStyle = 'rgba(12,18,30,0.5)';
+    g.fillRect(r.x, r.y, r.w, r.h);
+  }
+  g.fillStyle = withAlpha(v.th.dark ? '#0f1624' : '#ffffff', 0.92);
+  g.fillRect(r.x, r.y + r.h - textH, r.w, textH);
   g.restore();
-  label(v, '?', cx, cy, { size: Math.min(64, rad * 0.8), align: 'center', weight: 700, color: v.th.muted });
-  paragraph(v, T(v, 'Erst vermuten: Welches Gas ist am meisten in der Luft? Dann wird aufgedeckt.', 'Predict first: which gas is there most of in air? Then it is revealed.'), a.x, cy + rad + 14, a.w, { size: 13.5, color: v.th.muted, maxH: a.y + a.h - (cy + rad + 14) });
+  const bottom = r.y + r.h - textH - 8;
+  const h = bottom - r.y - 18;
+  const w = Math.min(h * 0.86, r.w * 0.66);
+  const jar = drawGasJar(g, { x: r.x + r.w / 2, y: bottom, h, w, theme: v.th, cover: true });
+  // graue Teilchen: noch unbekannt, welche Gase es sind
+  const n = 30;
+  const iw = jar.inner.right - jar.inner.left;
+  const ih = jar.inner.bottom - jar.top;
+  const rad = Math.max(4, Math.min(iw, ih) * 0.028);
+  const t = v.still ? 0 : v.time;
+  for (let i = 0; i < n; i++) {
+    const col = i % 5;
+    const row = Math.floor(i / 5);
+    const x = jar.inner.left + iw * ((col + 0.5) / 5 + (hash(i * 3.7) - 0.5) * 0.12) + Math.sin(t * 0.9 + i * 2.1) * rad * 0.9;
+    const y = jar.top + ih * ((row + 0.6) / 6.2 + (hash(i * 5.1 + 2) - 0.5) * 0.08) + Math.cos(t * 0.8 + i * 1.7) * rad * 0.9;
+    const q = hash(i * 7.3) * Math.PI + t * 0.4;
+    for (const k of [-0.75, 0.75]) drawSphere(g, x + Math.cos(q) * rad * k, y + Math.sin(q) * rad * k, rad, v.th.dark ? '#8e99a8' : '#9aa5b3', { dark: v.th.dark });
+  }
+  pill(v, '?', r.x + r.w / 2, jar.top + ih * 0.5, { size: Math.min(54, h * 0.2), weight: 800, color: v.th.series[0] });
+  paragraph(v, text, r.x + 12, r.y + r.h - textH + 9, r.w - 24, { size: 13.5, color: v.th.muted });
 }
 
 function drawPie(v: View, a: Rect, mix: Record<Part, number>, simple: boolean): void {
   const g = v.g;
   const legendH = 44;
-  const rad = Math.max(30, Math.min(a.w * 0.3, (a.h - legendH) * 0.42));
+  const rad = Math.max(30, Math.min(a.w * 0.3, (a.h - legendH) * 0.45));
   const cx = a.x + Math.min(a.w * 0.34, rad + 20);
   const cy = a.y + rad + 14;
   const total = PARTS.reduce((t, p) => t + mix[p], 0);
