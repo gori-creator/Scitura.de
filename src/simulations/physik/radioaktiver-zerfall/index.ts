@@ -1587,9 +1587,13 @@ export default defineSimulation({
         g.save();
         g.globalAlpha *= hintA;
         const hint = ctx.t(G.sm ? 'tapHintS' : 'tapHint');
-        const hw = textW(hint, `600 ${fs}px ${theme.font}`);
-        const hx = Math.max(G.A.x + 2, Math.min(G.cx - hw / 2, G.box.x - hw - 10));
-        haloText(hint, hx, Math.min(G.cy + G.dishR + 12, G.A.y + G.A.h - 6), `600 ${fs}px ${theme.font}`, theme.muted, 'left');
+        const hw = pillWidth(hint, fs);
+        const h = fs + 11;
+        const bottom = G.A.y + G.A.h;
+        // Schmal füllt die Schale die Höhe – dann in die freie Ecke unten links
+        const hx = G.sm ? G.r.x + 4 : Math.max(G.A.x + 2, Math.min(G.cx - hw / 2, G.box.x - hw - 10));
+        const hy = G.sm ? G.r.y + G.r.h - h - 3 : Math.min(G.cy + G.dishR + 1, bottom - h);
+        pill(hx, hy, hint, theme.muted, 'left', fs);
         g.restore();
       }
       const doneA = ease2('doneA', finished ? 1 : 0, 5);
@@ -1825,16 +1829,18 @@ export default defineSimulation({
       g.stroke();
     }
 
-    function emptyNote(A: Rect, msg: string, fs: number, yFrac = 0.5): void {
+    function emptyNote(A: Rect, msg: string, fs: number, yFrac = 0.5, cx = A.x + A.w / 2): void {
       const g = surface.g;
       const theme = ctx.theme;
+      const lines = msg.split('\n');
+      const h = 26 + (lines.length - 1) * (fs + 4);
       g.font = `600 ${fs}px ${theme.font}`;
-      const w = Math.min(A.w - 8, g.measureText(msg).width + 24);
+      const w = Math.min(A.w - 8, Math.max(...lines.map((ln) => g.measureText(ln).width)) + 24);
       const y = A.y + A.h * yFrac - 13;
       g.fillStyle = theme.dark ? 'rgba(16,22,31,0.9)' : 'rgba(255,255,255,0.92)';
-      roundRect(g, A.x + A.w / 2 - w / 2, y, w, 26, 13);
+      roundRect(g, cx - w / 2, y, w, h, 13);
       g.fill();
-      text(g, msg, A.x + A.w / 2, y + 13.5, { font: g.font, color: theme.muted });
+      lines.forEach((ln, i) => text(g, ln, cx, y + 13.5 + i * (fs + 4), { font: `600 ${fs}px ${theme.font}`, color: theme.muted }));
     }
 
     /** gemeinsamer Zeitbereich beider Diagramme (in Halbwertszeiten) */
@@ -2049,7 +2055,36 @@ export default defineSimulation({
       g.beginPath();
       g.arc(lx - 9, ly, 3.2, 0, TAU);
       g.fill();
-      if (u === 0 && !ctx.clock.playing && !intro.running) emptyNote(A, ctx.t(A.w < 260 ? 'emptyNS' : 'emptyN'), fs, 0.62);
+      if (u === 0 && !ctx.clock.playing && !intro.running) {
+        // Hinweis an eine Stelle setzen, an der er weder die Theoriekurve noch die Legende verdeckt
+        const curve: [number, number][] = theoA > 0.01 ? Array.from({ length: 121 }, (_, i) => [X((i / 120) * xMax), Y(expectedRemaining(count, (i / 120) * xMax, 1))]) : [];
+        // Erst einzeilig, dann am Gedankenstrich umbrochen, zuletzt die Kurzfassung
+        const long = ctx.t('emptyN');
+        const msgs = A.w < 260 ? [ctx.t('emptyNS')] : [long, long.replace(' – ', ' –\n'), ctx.t('emptyNS')];
+        let spot: { msg: string; yFrac: number; cx: number } | null = null;
+        for (const msg of msgs) {
+          const lines = msg.split('\n');
+          const h = 26 + (lines.length - 1) * (fs + 4);
+          const w = Math.min(A.w - 8, Math.max(...lines.map((ln) => textW(ln, `600 ${fs}px ${theme.font}`))) + 24);
+          // Von der gewohnten Höhe aus schrittweise nach oben und unten suchen
+          for (let k = 0; k < 40 && !spot; k++) {
+            const yFrac = 0.55 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.025;
+            for (const cx of [A.x + A.w / 2, A.x + A.w - w / 2 - 4, A.x + w / 2 + 4]) {
+              const y = A.y + A.h * yFrac - 13;
+              const outside = y + h > A.y + A.h;
+              const hitsLegend = y < ly + 9 && y + h > ly - 9;
+              if (!outside && !hitsLegend && !curve.some(([px, py]) => px > cx - w / 2 - 4 && px < cx + w / 2 + 4 && py > y - 4 && py < y + h + 4)) {
+                spot = { msg, yFrac, cx };
+                break;
+              }
+            }
+            if (spot) break;
+          }
+          if (spot) break;
+        }
+        // Ist nirgends Platz, bleibt der Hinweis weg – der Startknopf steht darunter
+        if (spot) emptyNote(A, spot.msg, fs, spot.yFrac, spot.cx);
+      }
       g.restore();
     }
 
@@ -2396,7 +2431,9 @@ export default defineSimulation({
         g.restore();
         const h = survivingShare(done, 1);
         const lab = `${n(Math.round(h * 100), 0)} %`;
-        pill(Math.max(A.x + 4, X(1) - pillWidth(lab, fs) - 8), clamp(Y(h) + 8, A.y, A.y + A.h - fs - 14), lab, motherCol(), 'left', fs);
+        // Unter der Treppenkurve und unter der gestrichelten 50-%-Hilfslinie
+        const below = theoA > 0.01 ? Math.max(Y(h), Y(0.5)) : Y(h);
+        pill(Math.max(A.x + 4, X(1) - pillWidth(lab, fs) - 8), clamp(below + 6, A.y, A.y + A.h - fs - 14), lab, motherCol(), 'left', fs);
       } else soft.set('survA', 0);
       g.restore();
     }
