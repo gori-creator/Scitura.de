@@ -28,6 +28,8 @@ export interface ChartOptions {
   showRead?: boolean;
   /** Zahlen an ΔT verdecken (Aufgabenmodus). */
   hideValues?: boolean;
+  /** Blasse Vorschau des Verlaufs (vor dem Start). */
+  preview?: readonly TemperatureSample[];
   /** Farbe der Messpunkte. */
   color?: string;
 }
@@ -62,7 +64,14 @@ export function drawTemperatureChart(g: CanvasRenderingContext2D, box: Box, o: C
   const de = o.lang === 'de';
   drawCard(g, box, t);
   const size = Math.max(10.5, Math.min(12.5, box.w / 42));
-  subText(g, o.title, box.x + 13, box.y + 17, { size: size + 1, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
+  // zu langer Titel: erst verkleinern, dann ohne den Zusatz nach „·“
+  let title = o.title;
+  let titleSize = size + 1;
+  g.font = `700 ${titleSize}px ${t.font}`;
+  if (g.measureText(title).width > box.w - 22) titleSize = 11;
+  g.font = `700 ${titleSize}px ${t.font}`;
+  if (g.measureText(title).width > box.w - 22) title = title.split(' · ')[0]!;
+  subText(g, title, box.x + 13, box.y + 17, { size: titleSize, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const left = box.x + size * 3.6;
   const right = box.x + box.w - 14;
   const top = box.y + 36;
@@ -129,6 +138,16 @@ export function drawTemperatureChart(g: CanvasRenderingContext2D, box: Box, o: C
 
   // Messpunkte und Verbindungslinie
   const color = o.color ?? t.series[1]!;
+  if (o.preview && o.preview.length > 1) {
+    g.strokeStyle = withAlpha(color, 0.35);
+    g.lineWidth = 2;
+    g.setLineDash([6, 5]);
+    g.beginPath();
+    o.preview.forEach((p, i) => (i === 0 ? g.moveTo(X(p.t), Y(p.T)) : g.lineTo(X(p.t), Y(p.T))));
+    g.stroke();
+    g.setLineDash([]);
+    subText(g, de ? 'blass: Vorschau' : 'faint: preview', right, top - 4, { size: 11, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
+  }
   if (o.samples.length > 1) {
     g.strokeStyle = withAlpha(color, 0.55);
     g.lineWidth = 1.5;

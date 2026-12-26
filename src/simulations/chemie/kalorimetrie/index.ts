@@ -56,7 +56,7 @@ import {
   type TableRow,
 } from './model';
 import { burnSteps, energySteps, evalSteps, kjmol, mixSteps, runSteps, type PanelContext } from './panels';
-import { drawPills, drawSteps, fixed, inBox, sig, tr, type Box, type Hit, type Loc } from './util';
+import { drawPills, plate as namePlate, drawSteps, fixed, inBox, sig, tr, type Box, type Hit, type Loc } from './util';
 
 /**
  * Reaktionsenthalpie und Kalorimetrie (Chemie, Schwerpunkt Nr. 8).
@@ -479,7 +479,8 @@ export default defineSimulation({
       const stirW = Math.min(s.w * 0.36, 190, (base - s.y) * 0.5);
       const cx = s.x + s.w * 0.5;
       const plate = drawStirrer(g, t, img('stirrer'), cx, base, stirW, p.stir);
-      const vh = Math.min((plate - s.y) * 0.5, stirW * 0.95);
+      // Thermometer (1,62 · Gefäßhöhe) und Anzeige darüber müssen auch auf niedriger Bühne ganz sichtbar sein
+      const vh = Math.min((plate - s.y) * 0.5, stirW * 0.95, Math.max(30, (plate - s.y - 32) / 1.62));
       // Füllstand: vor der Zugabe nur die vorgelegte Lösung bzw. das Wasser
       const capacity = 400;
       const before = r.kind === 'mix' ? input().V : r.kind === 'solid' ? p.mw : b.mass;
@@ -511,7 +512,8 @@ export default defineSimulation({
       }
       // Stoppuhr rechts
       const ww = Math.min(s.w * 0.13, 70);
-      drawStopwatch(g, { x: s.x + s.w * 0.97 - ww, y: base - ww * 1.17 - 2, w: ww, h: ww * 1.17, theme: t, image: img('stopwatch'), seconds: elapsed, running: ctx.clock.playing && elapsed < DURATION, time, label: de ? 'Stoppuhr' : 'Stopwatch' });
+      drawStopwatch(g, { x: s.x + s.w * 0.97 - ww, y: base - ww * 1.17 - 2, w: ww, h: ww * 1.17, theme: t, image: img('stopwatch'), seconds: elapsed, running: ctx.clock.playing && elapsed < DURATION, time, label: '' });
+      namePlate(g, t, de ? 'Stoppuhr' : 'Stopwatch', s.x + s.w * 0.97 - ww / 2, base + 12);
       if (showLens) {
         const size = Math.min(s.w * 0.3, (base - s.y) * 0.42, 150);
         if (size > 90) drawParticleLens(g, { x: s.x + 10, y: s.y + 36, w: size, h: size + 30 }, { theme: t, lang, reaction: r, progress, T, T0: setup().T0, time });
@@ -529,7 +531,7 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function renderRun(g: CanvasRenderingContext2D, t: ChemTheme, W: number, H: number, narrow: boolean) {
-      const b = split(W, H, narrow, 0.48, 0.44, 0.3);
+      const b = split(W, H, narrow, 0.48, 0.44, 0.36);
       const s = setup();
       const rg = range();
       const samples = samplesNow();
@@ -549,7 +551,7 @@ export default defineSimulation({
         const right = (p.pred === 'warm') === exo;
         subText(g, right ? (de ? 'Vorhersage stimmt.' : 'Prediction correct.') : de ? 'Vorhersage stimmt nicht.' : 'Prediction wrong.', b.scene.x + b.scene.w / 2, b.scene.y + 18, { size: 13, family: t.font, weight: 700, color: right ? t.series[2]! : t.series[1]!, halo: t.bg, haloWidth: 3 });
       }
-      drawTemperatureChart(g, b.top, { theme: t, lang, title: de ? 'Temperatur-Zeit-Diagramm' : 'Temperature–time graph', samples: predicting() ? [] : samples, range: rg, tAdd: T_ADD, duration: DURATION, now: ctx.clock.playing ? elapsed : null });
+      drawTemperatureChart(g, b.top, { theme: t, lang, title: de ? 'Temperatur-Zeit-Diagramm' : 'Temperature–time graph', samples: predicting() ? [] : samples, preview: elapsed <= 0 && !p.ask && !ctx.isHidden('dH') ? fullRun() : undefined, range: rg, tAdd: T_ADD, duration: DURATION, now: ctx.clock.playing ? elapsed : null });
       const rd = reading(samples);
       const phase = elapsed <= T_ADD ? 'before' : elapsed >= DURATION ? 'done' : 'running';
       const ev = rd.after ? evaluation(rd.dT) : null;
@@ -592,7 +594,7 @@ export default defineSimulation({
       const complete = elapsed >= DURATION;
       const fit = complete ? extrapolate(all, postStart()) : null;
       const hide = ctx.isHidden('dH');
-      const chart = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.5 } : { x: pad, y: pad, w: W * 0.6 - pad, h: H - 2 * pad };
+      const chart = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.56 } : { x: pad, y: pad, w: W * 0.6 - pad, h: H - 2 * pad };
       drawTemperatureChart(g, chart, {
         theme: t,
         lang,
@@ -607,7 +609,7 @@ export default defineSimulation({
         showRead: true,
         hideValues: ctx.isHidden('dT'),
       });
-      const card = narrow ? { x: pad, y: H * 0.5 + 2 * pad, w: W - 2 * pad, h: H * 0.5 - 3 * pad } : { x: W * 0.6 + 6, y: pad, w: W * 0.4 - 6 - pad, h: H - 2 * pad };
+      const card = narrow ? { x: pad, y: H * 0.56 + 2 * pad, w: W - 2 * pad, h: H * 0.44 - 3 * pad } : { x: W * 0.6 + 6, y: pad, w: W * 0.4 - 6 - pad, h: H - 2 * pad };
       const b = currentBatch();
       const CK = p.ck ? s.vessel.CK : 0;
       steps(g, t, card, de ? 'ΔT abgelesen und extrapoliert' : 'ΔT read off and extrapolated', evalSteps(panel(t), { reaction: rx(), batch: b, vessel: s.vessel, fit, read: fit ? evaluate(rx(), b, fit.read, CK) : null, extr: fit ? evaluate(rx(), b, fit.dT, CK) : null, postStart: postStart(), hide }));
@@ -646,7 +648,7 @@ export default defineSimulation({
       drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.66, target: { x: z.cx - z.hw * 0.3, y: z.rim }, pour, liquid: hot, label: de ? 'warmes Wasser' : 'warm water', done: mixP >= 0.55 }); // Temperatur steht im Schild ϑ₁ (vorher am Rand abgeschnitten)
       if (mixP === 0) drawReading(g, t, lang, restX, base - vh * 0.66 - 20, x.T1, 'ϑ₁', t.series[1]);
       const hide = ctx.isHidden('dH');
-      drawHeatBalance(g, t, lang, b.top, { result: res, hide: hide || mixP < 1, title: de ? 'Wärmebilanz' : 'Heat balance' });
+      drawHeatBalance(g, t, lang, b.top, { result: res, hide: hide || (mixP > 0 && mixP < 1), preview: mixP === 0, title: de ? 'Wärmebilanz' : 'Heat balance' });
       // Titel mit Gefäß nur, wenn er in die Karte passt (sonst wurde er abgeschnitten)
       const ckTitle = de ? `Kalorimeterkonstante: ${tr(v.name, lang)}` : `Calorimeter constant: ${tr(v.name, lang)}`;
       g.font = `700 14px ${t.font}`;
@@ -658,7 +660,7 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function renderBurn(g: CanvasRenderingContext2D, t: ChemTheme, W: number, H: number, narrow: boolean) {
-      const b = split(W, H, narrow, 0.5, 0, 0.46);
+      const b = split(W, H, narrow, 0.5, 0, 0.52);
       const s = b.scene;
       const base = s.y + s.h - Math.max(26, s.h * 0.07);
       drawBench(g, t, s, base, img('bench'));
@@ -672,9 +674,10 @@ export default defineSimulation({
         drawBombCalorimeter(g, t, lang, { cx: s.x + s.w * 0.45, bottom: base, h, T, range: rg, ignited: burnP, label: de ? 'Bombenkalorimeter (C = 10 kJ/K)' : 'Bomb calorimeter (C = 10 kJ/K)' });
         drawReading(g, t, lang, s.x + s.w * 0.45, Math.max(s.y + 16, base - h * 1.4 - 10), T, 'ϑ');
       } else {
-        const bw = Math.min(s.w * 0.4, 200);
+        // niedrige Bühne (Handy): Aufbau so verkleinern, dass Dose und Thermometer ganz sichtbar sind
+        const bw = Math.min(s.w * 0.4, 200, (base - s.y) * 0.45);
         const bal = { x: s.x + s.w * 0.45 - bw / 2, y: base - bw / 2, w: bw, h: bw / 2 };
-        const burnerH = Math.min(bw * 0.5, (base - s.y) * 0.2);
+        const burnerH = Math.min(bw * 0.5, (base - s.y) * 0.18);
         const mass = BURNER_START - x.mb * Math.min(1, burnP);
         const balance = drawDigitalBalance(g, { ...bal, theme: t, image: img('balance'), value: `${fixed(mass, 2, lang)} g`, label: de ? 'Digitalwaage' : 'Digital balance' });
         const lit = burnP > 0 && burnP < 1;
@@ -683,7 +686,7 @@ export default defineSimulation({
           x.fuel.burner === 'gas'
             ? drawGasCartridge(g, t, { cx: balance.pan.x, bottom: balance.pan.y, h: burnerH * 1.25, flame: flameH, time, image: img('cartridge') })
             : drawBurner(g, t, img('burner'), { cx: balance.pan.x, bottom: balance.pan.y, h: burnerH, level: 0.7 - 0.3 * Math.min(1, burnP), flame: flameH, time });
-        const canH = Math.min((base - s.y) * 0.34, bw * 0.75);
+        const canH = Math.max(30, Math.min((base - s.y) * 0.34, bw * 0.75, (base - s.y - bw / 2 - burnerH * 1.9 - 20) / 1.55));
         const canBottom = Math.min(flameTop - 4, balance.pan.y - burnerH * 1.9);
         drawStand(g, t, { x: s.x + s.w * 0.12, base, top: canBottom - canH - 30, ringX: balance.pan.x, ringY: canBottom - canH * 0.35, ringW: (canH * 384) / 640 + 14 });
         drawCan(g, t, img('can'), { cx: balance.pan.x, bottom: canBottom, h: canH, level: Math.min(0.9, 0.3 + x.mw / 600), soot: Math.min(1, burnP) * (x.fuel.burner === 'gas' ? 0.15 : 0.6) });
@@ -695,7 +698,9 @@ export default defineSimulation({
       const full = { x: b.top.x, y: b.top.y, w: b.top.w, h: b.card.y + b.card.h - b.top.y };
       const used = steps(g, t, { ...full, h: full.h * (narrow ? 1 : 0.68) }, title, burnSteps(panel(t), { input: x, result: r, done: burnP >= 1, hide }));
       const by = full.y + used + 8;
-      drawBurnBalance(g, t, lang, { x: full.x, y: by, w: full.w, h: full.y + full.h - by }, { released: r.released * Math.min(1, burnP), absorbed: r.absorbed * Math.min(1, burnP), bomb: x.setup === 'bomb', hide: hide || burnP < 1, title: de ? 'Wohin geht die Wärme?' : 'Where does the heat go?' });
+      const preview = burnP <= 0;
+      const share = preview ? 1 : Math.min(1, burnP);
+      drawBurnBalance(g, t, lang, { x: full.x, y: by, w: full.w, h: full.y + full.h - by }, { released: r.released * share, absorbed: r.absorbed * share, bomb: x.setup === 'bomb', hide: hide || (!preview && burnP < 1), preview, title: de ? 'Wohin geht die Wärme?' : 'Where does the heat go?' });
     }
 
     /* -------------------------------------------------------------- */
@@ -706,7 +711,7 @@ export default defineSimulation({
       const pad = 10;
       const e = selectedEntry();
       const hide = ctx.isHidden('ref');
-      const left = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.34 } : { x: pad, y: pad, w: W * 0.56 - pad, h: H * 0.54 };
+      const left = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.3 } : { x: pad, y: pad, w: W * 0.56 - pad, h: H * 0.54 };
       const bars = narrow ? { x: pad, y: left.y + left.h + 8, w: W - 2 * pad, h: H * 0.36 } : { x: W * 0.56 + 6, y: pad, w: W * 0.44 - 6 - pad, h: H - 2 * pad };
       const card = narrow ? { x: pad, y: bars.y + bars.h + 8, w: W - 2 * pad, h: H - bars.y - bars.h - 8 - pad } : { x: pad, y: left.y + left.h + 8, w: left.w, h: H - left.h - 8 - 2 * pad };
       drawEnthalpyPanel(g, t, lang, left, { dH: e.perMol, title: de ? `Energiediagramm: ${e.name.de}` : `Energy diagram: ${e.name.en}`, hide });

@@ -60,7 +60,7 @@ export function drawEnthalpyPanel(g: CanvasRenderingContext2D, t: ChemTheme, lan
   g.strokeStyle = withAlpha(t.text, 0.6);
   g.stroke();
   subText(g, de ? 'System' : 'System', bx + bw / 2, by + bh / 2 - 7, { size: 11.5, family: t.font, weight: 700, color: t.text, baseline: 'middle' });
-  subText(g, de ? '(Stoffe)' : '(substances)', bx + bw / 2, by + bh / 2 + 8, { size: 10, family: t.font, color: t.muted, baseline: 'middle' });
+  subText(g, de ? '(Stoffe)' : '(substances)', bx + bw / 2, by + bh / 2 + 8, { size: 11, family: t.font, color: t.muted, baseline: 'middle' });
   // Wärmepfeile: exotherm nach außen, endotherm nach innen
   const col = exo ? warm : cold;
   g.strokeStyle = col;
@@ -77,8 +77,13 @@ export function drawEnthalpyPanel(g: CanvasRenderingContext2D, t: ChemTheme, lan
     drawArrowHead(g, b, y, b > a ? 0 : Math.PI, 8, col);
   }
   subText(g, de ? 'Wärme' : 'heat', bx + bw / 2, by - 10, { size: 11, family: t.font, weight: 700, color: col });
-  subText(g, exo ? (de ? 'exotherm:' : 'exothermic:') : de ? 'endotherm:' : 'endothermic:', sx + side / 2, sy + sh - 25, { size: 10.5, family: t.font, weight: 700, color: col });
-  subText(g, exo ? (de ? 'Wasser wird warm' : 'water warms up') : de ? 'Wasser kühlt ab' : 'water cools down', sx + side / 2, sy + sh - 11, { size: 10.5, family: t.font, weight: 600, color: col });
+  subText(g, exo ? (de ? 'exotherm:' : 'exothermic:') : de ? 'endotherm:' : 'endothermic:', sx + side / 2, sy + sh - (g.measureText(de ? 'Wasser wird warm' : 'water warms up').width > side - 8 ? 34 : 25), { size: 11, family: t.font, weight: 700, color: col });
+  const effect = exo ? (de ? 'Wasser wird warm' : 'water warms up') : de ? 'Wasser kühlt ab' : 'water cools down';
+  g.font = `600 11px ${t.font}`;
+  const words = effect.split(' ');
+  const two = g.measureText(effect).width > side - 6;
+  const lines = two ? [words[0]!, words.slice(1).join(' ')] : [effect];
+  lines.forEach((ln, i) => subText(g, ln, sx + side / 2, sy + sh - 11 + (i - lines.length + 1) * 13 + (two ? 4 : 0), { size: 11, family: t.font, weight: 600, color: col }));
   g.restore();
 }
 
@@ -139,7 +144,7 @@ export function drawEnthalpyBars(g: CanvasRenderingContext2D, t: ChemTheme, lang
 }
 
 /** Wärmebilanz des Mischversuchs: abgegebene Wärme gegen Aufnahme durch kaltes Wasser und Kalorimeter. */
-export function drawHeatBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang: Lang, box: Box, o: { result: MixingResult; hide: boolean; title: string }): void {
+export function drawHeatBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang: Lang, box: Box, o: { result: MixingResult; hide: boolean; preview?: boolean; title: string }): void {
   const de = lang === 'de';
   drawCard(g, box, t);
   subText(g, o.title, box.x + 13, box.y + 17, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
@@ -148,24 +153,26 @@ export function drawHeatBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang:
   const max = Math.max(1, r.released);
   const left = box.x + 16;
   const right = box.x + box.w - 16;
-  const barH = Math.min(30, (box.h - 70) / 2.6);
+  const barH = Math.min(48, (box.h - 70 - (o.preview ? 16 : 0)) / 2.6);
   const y1 = box.y + 40;
   const y2 = y1 + barH + 28;
   if (y2 + barH > box.y + box.h) return;
   const W = (v: number) => (v / max) * (right - left);
+  const k = o.preview ? 0.35 : 1;
   g.save();
-  g.fillStyle = withAlpha(t.series[1]!, 0.8);
+  g.fillStyle = withAlpha(t.series[1]!, 0.8 * k);
   roundRect(g, left, y1, W(r.released), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[0]!, 0.8);
+  g.fillStyle = withAlpha(t.series[0]!, 0.8 * k);
   roundRect(g, left, y2, W(r.absorbed), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[3]!, 0.85);
+  g.fillStyle = withAlpha(t.series[3]!, 0.85 * k);
   roundRect(g, left + W(r.absorbed), y2, Math.max(2, W(calo)), barH, 4);
   g.fill();
   const fmt = (v: number) => (o.hide ? '?' : `${formatNumber(v, lang, { decimals: 0 })} J`);
   subText(g, `${de ? 'abgegeben (warmes Wasser)' : 'released (warm water)'}: ${fmt(r.released)}`, left + 4, y1 - 9, { size: 11, family: t.font, weight: 600, color: t.series[1]!, align: 'left', baseline: 'middle' });
   subText(g, `${de ? 'kaltes Wasser' : 'cold water'}: ${fmt(r.absorbed)}  ·  ${de ? 'Kalorimeter' : 'calorimeter'}: ${fmt(calo)}`, left + 4, y2 - 9, { size: 11, family: t.font, weight: 600, color: t.text, align: 'left', baseline: 'middle' });
+  if (o.preview && y2 + barH + 16 < box.y + box.h) previewNote(g, t, lang, left, y2 + barH + 13);
   g.restore();
 }
 
@@ -173,35 +180,45 @@ export function drawHeatBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang:
  * Wärmebilanz der Verbrennung: frei werdende Wärme (Tabellenwert) gegen die
  * Wärme im Wasser bzw. in der Bombe; der Rest geht an Luft, Dose und Stativ.
  */
-export function drawBurnBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang: Lang, box: Box, o: { released: number; absorbed: number; bomb: boolean; hide: boolean; title: string }): void {
+export function drawBurnBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang: Lang, box: Box, o: { released: number; absorbed: number; bomb: boolean; hide: boolean; preview?: boolean; title: string }): void {
   const de = lang === 'de';
   if (box.h < 90) return;
   drawCard(g, box, t);
   subText(g, o.title, box.x + 13, box.y + 17, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
   const left = box.x + 16;
   const right = box.x + box.w - 16;
-  const barH = Math.min(28, (box.h - 76) / 2.4);
+  const barH = Math.min(48, (box.h - 76 - (o.preview ? 18 : 0)) / 2.4);
   const y1 = box.y + 46;
   const y2 = y1 + barH + 30;
   if (y2 + barH > box.y + box.h - 4) return;
   const max = Math.max(1e-9, o.released);
   const W = (v: number) => (Math.max(0, v) / max) * (right - left);
   const lost = Math.max(0, o.released - o.absorbed);
+  const k = o.preview ? 0.35 : 1;
   g.save();
-  g.fillStyle = withAlpha(t.series[1]!, 0.8);
+  g.fillStyle = withAlpha(t.series[1]!, 0.8 * k);
   roundRect(g, left, y1, W(o.released), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[0]!, 0.8);
+  g.fillStyle = withAlpha(t.series[0]!, 0.8 * k);
   roundRect(g, left, y2, W(o.absorbed), barH, 4);
   g.fill();
   if (lost > 0.001 * o.released) {
-    g.fillStyle = withAlpha(t.muted, 0.35);
+    g.fillStyle = withAlpha(t.muted, 0.35 * k);
     roundRect(g, left + W(o.absorbed), y2, W(lost), barH, 4);
     g.fill();
   }
   const kj = (v: number) => (o.hide ? '?' : `${formatNumber(v, lang, { decimals: 2, fixed: true })} kJ`);
   subText(g, `${de ? 'frei bei der Verbrennung (Tabellenwert)' : 'released by combustion (table value)'}: ${kj(o.released)}`, left + 2, y1 - 10, { size: 11, family: t.font, weight: 600, color: t.series[1]!, align: 'left', baseline: 'middle' });
   const second = o.bomb ? `${de ? 'in der Bombe gemessen' : 'measured in the bomb'}: ${kj(o.absorbed)}` : `${de ? 'im Wasser' : 'in the water'}: ${kj(o.absorbed)}  ·  ${de ? 'an Luft, Dose, Stativ' : 'to air, can, stand'}: ${kj(lost)}`;
-  subText(g, second, left + 2, y2 - 10, { size: 11, family: t.font, weight: 600, color: t.text, align: 'left', baseline: 'middle' });
+  // zu lange Zeile (Handy) in zwei Zeilen teilen
+  g.font = `600 11px ${t.font}`;
+  const parts = g.measureText(second).width > box.w - 28 ? second.split('  ·  ') : [second];
+  parts.forEach((part, i) => subText(g, part, left + 2, y2 - 10 - (parts.length - 1 - i) * 13, { size: 11, family: t.font, weight: 600, color: t.text, align: 'left', baseline: 'middle' }));
+  if (o.preview && y2 + barH + 18 < box.y + box.h) previewNote(g, t, lang, left, y2 + barH + 14);
   g.restore();
+}
+
+/** Hinweis unter blassen Balken. */
+function previewNote(g: CanvasRenderingContext2D, t: ChemTheme, lang: Lang, x: number, y: number): void {
+  subText(g, lang === 'de' ? 'blass: Vorschau vor dem Versuch' : 'faint: preview before the experiment', x, y, { size: 11, family: t.font, weight: 500, color: t.muted, align: 'left', baseline: 'middle' });
 }
