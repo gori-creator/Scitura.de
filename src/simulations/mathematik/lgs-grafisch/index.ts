@@ -1,4 +1,4 @@
-import { defineSimulation, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, textOn, Tween, withAlpha } from '../../../sim-core';
+import { defineSimulation, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, Surface, text, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   approxText,
   compareTariffs,
@@ -21,6 +21,7 @@ import {
   type Line,
   type Solution,
 } from './model';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
 
 const L = (de: string, en: string) => ({ de, en });
 type Form = 'normal' | 'general' | 'tarif';
@@ -60,7 +61,7 @@ export default defineSimulation({
   id: 'lgs-grafisch',
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Punkte auf den Geraden – der Schnittpunkt wandert mit.', en: 'Tip: Drag the points on the lines – the intersection moves along.' },
-  layout: { aspect: 1.5, aspectNarrow: 0.88 },
+  layout: { aspect: 1.55, aspectNarrow: 0.56 },
   images: { phone: 'handy.webp' },
   groups: [
     { id: 'eq1', label: L('Gleichung I', 'Equation I') },
@@ -145,6 +146,13 @@ export default defineSimulation({
       perMin: '{g} € + {p} ct pro min',
       vertical: 'senkrecht – keine Normalform',
       equate: 'Gleichsetzen',
+      cardEq: 'Gleichungen', cardProbe: 'Probe', cardCases: 'Wie viele Lösungen?',
+      probeNone: 'Kein Punkt erfüllt beide Gleichungen: Die Geraden schneiden sich nicht.',
+      probeSlope: 'Gleiche Steigung {m}, aber verschiedene y-Achsenabschnitte.',
+      probeAll: 'Jeder Punkt der Geraden passt, zum Beispiel {p}:',
+      probeAny: 'Jeder Punkt der Geraden erfüllt beide Gleichungen.',
+      probeHidden: 'Setz deinen abgelesenen Punkt in beide Gleichungen ein.',
+      one: 'eine', none: 'keine', many: '∞ viele',
     },
     en: {
       canvas: 'Coordinate plane with the lines of equations I and II and their point of intersection S; its coordinates are the solution of the system',
@@ -172,6 +180,13 @@ export default defineSimulation({
       perMin: '€{g} + {p} ct per min',
       vertical: 'vertical – no slope-intercept form',
       equate: 'Equating',
+      cardEq: 'Equations', cardProbe: 'Check', cardCases: 'How many solutions?',
+      probeNone: 'No point satisfies both equations: the lines do not intersect.',
+      probeSlope: 'Same slope {m}, but different y-intercepts.',
+      probeAll: 'Every point on the line works, for example {p}:',
+      probeAny: 'Every point on the line satisfies both equations.',
+      probeHidden: 'Substitute the point you read off into both equations.',
+      one: 'one', none: 'none', many: '∞ many',
     },
   },
 
@@ -182,9 +197,9 @@ export default defineSimulation({
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (m, k: string) => String(vars[k] ?? m));
     const form = () => p.form as Form;
-    /** Höhe des Streifens unter dem Koordinatensystem für die Aussage zur Lösung. */
-    const strip = () => (surface.width < 600 ? 56 : 48);
-    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8], equalAspect: false, region: (w, h) => ({ x: 0, y: 0, w, h: h - strip() }) });
+    /** Graph links, Karten rechts; am Handy Graph oben, Karten darunter. */
+    const regions = () => splitLayout(surface.width, surface.height, form() === 'tarif' ? 0.46 : 0.5);
+    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8], equalAspect: false, region: () => regions().plot });
     const reduced = prefersReducedMotion();
 
     function lines(): [Line, Line] {
@@ -200,8 +215,8 @@ export default defineSimulation({
     const morph = new Tween(700, ease.inOutCubic);
     const pop = new Tween(600, ease.outBack);
     const probeTween = new Tween(1400, ease.linear);
-    let probeOn = false;
     let viewKey = '';
+    let probeOpen = false;
 
     /* ---------- Ansicht ---------- */
     const narrow = () => surface.width < 600;
@@ -465,149 +480,217 @@ export default defineSimulation({
       return o.canvas;
     }
 
-    function drawLegend(): void {
+    /* ---------- Karten ---------- */
+
+    /** Kennzeichen „I“, „II“ (bzw. „A“, „B“) als farbige Plakette. */
+    function chip(x: number, cy: number, name: string, color: string): void {
       const g = surface.g;
-      const theme = ctx.theme;
-      const r = plot.rect;
-      const small = narrow();
-      const fs = small ? 13 : 15;
+      g.fillStyle = color;
+      roundRect(g, x, cy - 9, 24, 18, 5);
+      g.fill();
+      text(g, name, x + 12, cy + 0.5, { font: `800 12px ${ctx.theme.font}`, color: textOn(color, ctx.theme) });
+    }
+
+    interface EqRow {
+      name: string;
+      eq: string;
+      sub?: string;
+      color: string;
+    }
+    function eqRows(): EqRow[] {
       const names = form() === 'tarif' ? ['A', 'B'] : ['I', 'II'];
-      const rows: { name: string; eq: string; sub?: string; color: string }[] = [0, 1].map((i) => {
+      return [0, 1].map((i) => {
         const l = lines()[i as 0 | 1];
         let sub: string | undefined;
         if (form() === 'general') sub = normalOf(l).kind === 'normal' ? `⇔ ${normalText(l, lang)}` : ctx.t('vertical');
         if (form() === 'tarif') sub = tr('perMin', { g: fmt.num(i === 0 ? p.g1 : p.g2, 2), p: fmt.num(i === 0 ? p.p1 : p.p2, 0) });
         return { name: names[i]!, eq: eqText(i as 0 | 1), sub, color: i === 0 ? color1() : color2() };
       });
-      const nameW = small ? 26 : 30;
-      const w = Math.max(...rows.map((q) => Math.max(mathWidth(q.eq, fs), q.sub ? mathWidth(q.sub, fs * 0.8, 500) : 0))) + nameW + 22;
-      const rowH = rows.some((q) => q.sub) ? fs * 2.55 : fs * 1.75;
-      const h = rows.length * rowH + 10;
-      // Beim Tarifvergleich rechts neben der y-Achse und unter ihrer Beschriftung
-      const x = form() === 'tarif' ? Math.max(r.x + 10, plot.px(0) + 12) : r.x + 10;
-      const y = form() === 'tarif' ? r.y + 30 : r.y + 10;
-      // Beim Tarifvergleich stehen die Tarife auf dem Bildschirm eines Handys (Foto, quer)
+    }
+
+    const PHONE_MAX = () => (regions().wide ? 340 : 230);
+    const eqHeight = (w: number): number => {
+      if (form() === 'tarif' && ctx.images.get('phone')) return Math.round((Math.min(w, PHONE_MAX()) * PHONE.h) / PHONE.w);
+      return eqRows().reduce((h, r) => h + (r.sub ? 40 : 26), 0);
+    };
+
+    /** Die beiden Gleichungen; beim Tarifvergleich auf dem Bildschirm eines Handys (Foto, quer). */
+    function paintEquations(R: Rect): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const rows = eqRows();
       const photo = form() === 'tarif' ? ctx.images.get('phone') : null;
-      let ox = x;
-      let oy = y;
+      let box = R;
       let ink = theme.text;
       let inkSub = theme.muted;
       if (photo) {
-        const sc = PHONE.screen;
-        const k = Math.max(w / sc.w, h / sc.h);
-        const pw = Math.round(PHONE.w * k);
-        const ph = Math.round(PHONE.h * k);
+        const pw = Math.round(Math.min(R.w, PHONE_MAX()));
+        const k = pw / PHONE.w;
+        const x = R.x + (R.w - pw) / 2;
         g.save();
         g.shadowColor = theme.dark ? 'rgba(0,0,0,0.6)' : 'rgba(16,24,40,0.28)';
         g.shadowBlur = 14;
         g.shadowOffsetY = 4;
-        g.drawImage(phoneSprite(photo, k), x, y, pw, ph);
+        g.drawImage(phoneSprite(photo, k), x, R.y, pw, Math.round(PHONE.h * k));
         g.restore();
+        const sc = PHONE.screen;
+        box = { x: x + sc.x * k, y: R.y + sc.y * k, w: sc.w * k, h: sc.h * k };
         // Spiegelung auf dem Glas etwas abschwächen, damit die Schrift gut lesbar ist
         g.fillStyle = 'rgba(8,10,14,0.55)';
-        roundRect(g, x + sc.x * k, y + sc.y * k, sc.w * k, sc.h * k, 4);
+        roundRect(g, box.x, box.y, box.w, box.h, 4);
         g.fill();
-        ox = x + sc.x * k + (sc.w * k - w) / 2;
-        oy = y + sc.y * k + (sc.h * k - h) / 2;
         ink = '#f3f5f9';
         inkSub = '#aab4c2';
-      } else card(x, y, w, h);
-      rows.forEach((q, i) => {
-        const cy = oy + 5 + i * rowH + (q.sub ? fs * 0.85 : rowH / 2);
-        g.fillStyle = q.color;
-        roundRect(g, ox + 9, cy - fs * 0.62, nameW - 6, fs * 1.24, 5);
-        g.fill();
-        text(g, q.name, ox + 9 + (nameW - 6) / 2, cy + 0.5, { font: `800 ${fs * 0.82}px ${theme.font}`, color: textOn(q.color, theme) });
-        mathText(q.eq, ox + nameW + 12, cy, fs, ink);
-        if (q.sub) mathText(q.sub, ox + nameW + 12, cy + fs * 1.15, fs * 0.8, inkSub, 'left', 500);
-      });
+      }
+      const widest = (size: number) => Math.max(...rows.map((q) => Math.max(mathWidth(q.eq, size), q.sub ? mathWidth(q.sub, 12, 500) : 0)));
+      let fs = 15;
+      while (fs > 12 && widest(fs) > box.w - 40) fs -= 0.5;
+      const block = widest(fs) + 34;
+      const x = photo ? box.x + Math.max(4, (box.w - block) / 2) : box.x;
+      const total = rows.reduce((h, q) => h + (q.sub ? 40 : 26), 0);
+      let y = photo ? box.y + (box.h - total) / 2 : box.y;
+      for (const q of rows) {
+        const cy = y + 13;
+        chip(x, cy, q.name, q.color);
+        mathText(q.eq, x + 32, cy, fs, ink);
+        if (q.sub) mathText(q.sub, x + 32, cy + 17, 12, inkSub, 'left', 500);
+        y += q.sub ? 40 : 26;
+      }
     }
 
-    function drawBanner(now: number): void {
+    /** Probe: Schnittpunkt (bzw. ein Beispielpunkt) in beide Gleichungen eingesetzt. */
+    function probeCard(): Card {
+      const card_: Card = { title: ctx.t('cardProbe'), color: ctx.theme.series[2]! };
+      if (ctx.hidden || ctx.isHidden('probe')) return { ...card_, rows: [{ text: ctx.t('probeHidden'), muted: true }] };
+      const [l1, l2] = lines();
+      let head: Row | null = null;
+      let points: { x: Frac; y: Frac } | null = null;
+      if (sol.kind === 'unique') {
+        head = { text: keep(tr('probeTitle', { p: pt(sol.x, sol.y) })), muted: true };
+        points = { x: sol.x, y: sol.y };
+      } else if (sol.kind === 'identical') {
+        const n = normalOf(l1);
+        if (n.kind !== 'normal') return { ...card_, rows: [{ text: ctx.t('probeAny') }] };
+        points = { x: frac(0), y: n.t };
+        head = { text: tr('probeAll', { p: keep(pt(points.x, points.y)) }), muted: true };
+      } else {
+        const rows: Row[] = [{ text: ctx.t(sol.kind === 'parallel' ? 'probeNone' : 'invalid') }];
+        const n1 = normalOf(l1);
+        const n2 = normalOf(l2);
+        if (sol.kind === 'parallel' && n1.kind === 'normal' && n2.kind === 'normal') rows.push({ text: tr('probeSlope', { m: fracText(n1.m, lang) }), muted: true, gap: 4 });
+        return { ...card_, rows };
+      }
+      const { x, y } = points;
+      return {
+        ...card_,
+        rows: [head],
+        figure: {
+          height: () => 46,
+          paint: (R) => {
+            const g = surface.g;
+            const t = probeTween.value;
+            [probeLine(0, x, y), probeLine(1, x, y)].forEach((q, i) => {
+              const k = probeTween.running ? Math.min(1, Math.max(0, (t - 0.1 - i * 0.35) / 0.35)) : 1;
+              if (k <= 0) return;
+              let fs = 14;
+              while (fs > 11.5 && mathWidth(q.text, fs) > R.w) fs -= 0.5;
+              g.save();
+              g.globalAlpha = k;
+              mathText(q.text, R.x + (1 - k) * 12, R.y + 11 + i * 23, fs, q.ok ? ctx.theme.text : ctx.theme.series[1]!);
+              g.restore();
+            });
+          },
+        },
+      };
+    }
+
+    /** Drei kleine Bilder: eine, keine, unendlich viele Lösungen; der aktuelle Fall ist hervorgehoben. */
+    function paintCases(R: Rect, active: number): void {
       const g = surface.g;
       const theme = ctx.theme;
-      const pr = plot.rect;
-      const r = { x: pr.x, y: pr.y + pr.h, w: pr.w, h: strip() };
-      const small = narrow();
+      const gap = 6;
+      const w = (R.w - 2 * gap) / 3;
+      const h = R.h - 18;
+      const accents = [theme.series[2]!, theme.series[3]!, theme.series[4]!];
+      const labels = [ctx.t('one'), ctx.t('none'), ctx.t('many')];
+      for (let i = 0; i < 3; i++) {
+        const x = R.x + i * (w + gap);
+        const on = i === active;
+        g.fillStyle = on ? withAlpha(accents[i]!, theme.dark ? 0.22 : 0.12) : withAlpha(theme.text, 0.035);
+        roundRect(g, x, R.y, w, h, 8);
+        g.fill();
+        g.strokeStyle = on ? accents[i]! : withAlpha(theme.text, 0.12);
+        g.lineWidth = on ? 2 : 1;
+        g.stroke();
+        const s_ = Math.min(w, h) * 0.36;
+        const cx = x + w / 2;
+        const cy = R.y + h / 2;
+        const seg = (x1: number, y1: number, x2: number, y2: number, c: string, dash: number[] = [], width = 2.5) => {
+          g.save();
+          g.strokeStyle = c;
+          g.lineWidth = width;
+          g.lineCap = 'round';
+          g.setLineDash(dash);
+          g.beginPath();
+          g.moveTo(cx + x1 * s_, cy + y1 * s_);
+          g.lineTo(cx + x2 * s_, cy + y2 * s_);
+          g.stroke();
+          g.restore();
+        };
+        if (i === 0) {
+          seg(-1.1, 0.9, 1.1, -0.9, color1());
+          seg(-1.1, -0.7, 1.1, 0.7, color2());
+          g.fillStyle = theme.text;
+          g.beginPath();
+          g.arc(cx, cy, 3.5, 0, Math.PI * 2);
+          g.fill();
+        } else if (i === 1) {
+          seg(-1.1, 0.5, 1.1, -0.9, color1());
+          seg(-1.1, 0.95, 1.1, -0.45, color2());
+        } else {
+          seg(-1.1, 0.75, 1.1, -0.75, color1(), [], 4.5);
+          seg(-1.1, 0.75, 1.1, -0.75, color2(), [6, 8], 4.5);
+        }
+        text(g, labels[i]!, cx, R.y + h + 11, { font: `${on ? 800 : 500} 12px ${theme.font}`, color: on ? theme.text : theme.muted });
+      }
+    }
+
+    function casesCard(): Card {
+      const theme = ctx.theme;
+      const secret = ctx.hidden || ctx.isHidden('case');
       let msg: string;
-      let color: string;
-      if (ctx.hidden) {
-        // Aufgabenmodus: keine Aussage zur Lösung verraten
-        msg = ctx.t('hiddenBanner');
-        color = theme.series[2]!;
-      } else if (sol.kind === 'unique') {
+      let active = -1;
+      if (secret) msg = ctx.t('hiddenBanner');
+      else if (sol.kind === 'unique') {
         const p0 = pt(sol.x, sol.y);
         const ok = exact(sol.x) && exact(sol.y);
-        msg = ok ? tr('unique', { p: p0 }) : tr('uniqueApprox', { p: p0, approx: lang === 'de' ? `(${approxText(sol.x, lang)} | ${approxText(sol.y, lang)})` : `(${approxText(sol.x, lang)}, ${approxText(sol.y, lang)})` });
-        color = theme.series[2]!;
+        msg = ok ? tr('unique', { p: keep(p0) }) : tr('uniqueApprox', { p: keep(p0), approx: keep(lang === 'de' ? `(${approxText(sol.x, lang)} | ${approxText(sol.y, lang)})` : `(${approxText(sol.x, lang)}, ${approxText(sol.y, lang)})`) });
+        active = 0;
       } else if (sol.kind === 'parallel') {
-        const vertical = lines()[0].b === 0;
-        msg = ctx.t(vertical ? 'parallelV' : 'parallel');
-        color = theme.series[3]!;
+        msg = ctx.t(lines()[0].b === 0 ? 'parallelV' : 'parallel');
+        active = 1;
       } else if (sol.kind === 'identical') {
         msg = ctx.t('identical');
-        color = theme.series[4]!;
-      } else {
-        msg = ctx.t('invalid');
-        color = theme.series[1]!;
-      }
-      const fs = small ? 11.5 : 13;
-      g.font = `650 ${fs}px ${theme.font}`;
-      const maxW = r.w - 40;
-      const rows: string[] = [];
-      let line = '';
-      for (const wd of msg.split(' ')) {
-        const test = line ? `${line} ${wd}` : wd;
-        if (g.measureText(test).width > maxW && line) {
-          rows.push(line);
-          line = wd;
-        } else line = test;
-      }
-      if (line) rows.push(line);
-      const lh = fs * 1.32;
-      const w = Math.max(...rows.map((q) => g.measureText(q).width)) + 34;
-      const h = rows.length * lh + 14;
-      const x = r.x + (r.w - w) / 2;
-      const y = r.y + (r.h - h) / 2 + 2;
-      const appear = pop.running ? Math.min(1, pop.t * 1.6) : 1;
-      g.save();
-      g.globalAlpha = appear;
-      card(x, y, w, h, color);
-      g.fillStyle = withAlpha(color, theme.dark ? 0.15 : 0.08);
-      roundRect(g, x, y, w, h, 10);
-      g.fill();
-      g.fillStyle = color;
-      g.beginPath();
-      g.arc(x + 13, y + h / 2, 4, 0, Math.PI * 2);
-      g.fill();
-      rows.forEach((q, i) => text(g, q, x + 23, y + 7 + lh * (i + 0.5), { font: `650 ${fs}px ${theme.font}`, color: theme.text, align: 'left' }));
-      g.restore();
-      void now;
+        active = 2;
+      } else msg = ctx.t('invalid');
+      const color = active < 0 ? theme.series[2]! : [theme.series[2]!, theme.series[3]!, theme.series[4]!][active]!;
+      return {
+        title: ctx.t('cardCases'),
+        color,
+        rows: [{ text: msg }],
+        figure: { height: () => (regions().wide ? 82 : 66), paint: (R) => paintCases(R, active) },
+      };
     }
 
-    function drawProbe(): void {
-      if (!probeOn || sol.kind !== 'unique' || ctx.hidden) return;
-      const g = surface.g;
-      const theme = ctx.theme;
-      const r = plot.rect;
-      const small = narrow();
-      const fs = small ? 12.5 : 14.5;
-      const title = tr('probeTitle', { p: pt(sol.x, sol.y) });
-      const rows = [probeLine(0, sol.x, sol.y), probeLine(1, sol.x, sol.y)];
-      const w = Math.max(mathWidth(title, fs * 0.92, 700), ...rows.map((q) => mathWidth(q.text, fs))) + 26;
-      const h = fs * 1.6 * 3 + 8;
-      const x = small ? r.x + 10 : r.x + r.w - w - 54;
-      const y = small ? r.y + r.h - h - 10 : r.y + 10;
-      const t = probeTween.t;
-      card(x, y, w, h, theme.series[2]);
-      mathText(title, x + 13, y + 4 + fs * 0.8, fs * 0.92, theme.muted, 'left', 700);
-      rows.forEach((q, i) => {
-        const k = reduced ? 1 : Math.min(1, Math.max(0, (t - 0.15 - i * 0.3) / 0.3));
-        if (k <= 0) return;
-        g.globalAlpha = k;
-        mathText(q.text, x + 13 + (1 - k) * 12, y + 4 + fs * 0.8 + (i + 1) * fs * 1.6, fs, q.ok ? theme.text : theme.series[1]!);
-        g.globalAlpha = 1;
-      });
+    function drawSide(): void {
+      const { col, wide } = regions();
+      const cards: Card[] = [
+        { title: ctx.t('cardEq'), color: color1(), figure: { height: eqHeight, paint: paintEquations } },
+      ];
+      // Am Handy ist nur Platz für eine der beiden Karten: „Probe durch Einsetzen“ blendet die Probe ein
+      if (wide) cards.push(probeCard(), casesCard());
+      else cards.push(probeOpen ? probeCard() : casesCard());
+      drawCards(surface.g, ctx.theme, col, cards, wide && col.w >= 280 ? 14 : 13);
     }
 
     function render(): void {
@@ -787,9 +870,7 @@ export default defineSimulation({
       }
 
       plot.end();
-      drawLegend();
-      drawBanner(now);
-      drawProbe();
+      drawSide();
       if (morph.running || pop.running || probeTween.running || (sol.kind === 'unique' && !reduced)) ctx.requestRender();
     }
 
@@ -847,10 +928,10 @@ export default defineSimulation({
         } else if (sol.kind !== lastSol.kind) pop.play();
         if (changed.has('form') || source === 'replace' || source === 'init') {
           viewKey = '';
-          probeOn = false;
+          probeOpen = false;
+          plot.resize();
         }
         if (source === 'replace' || changed.has('form')) plot.resetView();
-        if (sol.kind !== 'unique') probeOn = false;
         lastForm = form();
         lastSol = sol;
         updateReadouts();
@@ -858,7 +939,7 @@ export default defineSimulation({
 
       action(id) {
         if (id === 'probe' && sol.kind === 'unique') {
-          probeOn = true;
+          probeOpen = !probeOpen;
           probeTween.play();
         } else if (id === 'fit') {
           fitView(true);
@@ -866,8 +947,7 @@ export default defineSimulation({
         ctx.requestRender();
       },
 
-      hiddenChange(hidden) {
-        if (hidden) probeOn = false;
+      hiddenChange() {
         updateReadouts();
       },
 

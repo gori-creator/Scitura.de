@@ -1,4 +1,4 @@
-import { defineSimulation, ease, prefersReducedMotion, roundRect, Surface, TapTarget, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, prefersReducedMotion, roundRect, Surface, TapTarget, text, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   bracketDepths,
   children,
@@ -79,7 +79,7 @@ interface Laid {
  */
 export default defineSimulation({
   id: 'termbaum',
-  layout: { aspect: 1.45, aspectNarrow: 0.72 },
+  layout: { aspect: 1.34, aspectNarrow: 0.66 },
   groups: [
     { id: 'vars', label: L('Variablen belegen', 'Values of the variables') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -149,6 +149,14 @@ export default defineSimulation({
       leftToRight: 'von links nach rechts',
       last: 'letzte Rechnung',
       divZero: 'Durch 0 kann man nicht teilen. Der Term hat keinen Wert.',
+      orderTitle: 'Reihenfolge',
+      r1: 'Klammern zuerst',
+      r2: 'Potenzen, dann Vorzeichen',
+      r3: 'Punkt vor Strich',
+      r4: 'von links nach rechts',
+      r2short: 'Potenzen',
+      stepOf: 'Schritt {k} von {n}',
+      ownOrder: 'eigene Reihenfolge',
       zeroPowZero: '0⁰ ist nicht festgelegt. Der Term hat keinen Wert.',
       fracExp: 'Hier sind nur ganze Zahlen als Exponent möglich.',
       tooBig: 'Das Ergebnis wird zu groß.',
@@ -211,6 +219,14 @@ export default defineSimulation({
       leftToRight: 'from left to right',
       last: 'last operation',
       divZero: 'You cannot divide by 0. The expression has no value.',
+      orderTitle: 'Order',
+      r1: 'brackets first',
+      r2: 'powers, then signs',
+      r3: '× and ÷ before + and −',
+      r4: 'from left to right',
+      r2short: 'powers',
+      stepOf: 'step {k} of {n}',
+      ownOrder: 'your own order',
       zeroPowZero: '0⁰ is not defined. The expression has no value.',
       fracExp: 'Only whole-number exponents are possible here.',
       tooBig: 'The result gets too large.',
@@ -641,20 +657,30 @@ export default defineSimulation({
     interface Regions {
       header: Rect;
       tree: Rect;
+      /** Karte „Reihenfolge“: rechts neben dem Baum, am Handy darunter. */
+      rules: Rect;
       footer: Rect;
     }
+
+    /** Ab dieser Breite steht die Karte rechts. */
+    const sideCard = () => surface.width >= 640;
 
     function regions(): Regions {
       const w = surface.width;
       const h = surface.height;
       const pad = narrow() ? 10 : 16;
-      const headerH = narrow() ? 74 : 104;
+      const headerH = narrow() ? 74 : 98;
       const footerH = narrow() ? 40 : 46;
-      return {
-        header: { x: pad, y: pad, w: w - pad * 2, h: headerH },
-        tree: { x: pad, y: pad + headerH + 8, w: w - pad * 2, h: h - headerH - footerH - pad * 2 - 16 },
-        footer: { x: pad, y: h - pad - footerH, w: w - pad * 2, h: footerH },
-      };
+      const top = pad + headerH + 8;
+      const treeH = h - headerH - footerH - pad * 2 - 16;
+      const header = { x: pad, y: pad, w: w - pad * 2, h: headerH };
+      const footer = { x: pad, y: h - pad - footerH, w: w - pad * 2, h: footerH };
+      if (sideCard()) {
+        const cardW = Math.round(Math.min(230, Math.max(208, w * 0.26)));
+        return { header, footer, tree: { x: pad, y: top, w: w - pad * 2 - cardW - 10, h: treeH }, rules: { x: w - pad - cardW, y: top + 4, w: cardW, h: treeH - 4 } };
+      }
+      const cardH = 72;
+      return { header, footer, tree: { x: pad, y: top, w: w - pad * 2, h: treeH - cardH - 6 }, rules: { x: pad, y: top + treeH - cardH, w: w - pad * 2, h: cardH } };
     }
 
     /** Maße und Schrift für die Knoten (abhängig vom Platz). */
@@ -700,7 +726,7 @@ export default defineSimulation({
       const gapX = narrow() ? 10 : 18;
       const rows = term.height + 1;
       // Maßstab so wählen, dass der Baum die Fläche gut füllt – in der Breite und in der Höhe
-      const maxScale = narrow() ? 1.2 : 1.45;
+      const maxScale = narrow() ? 1.2 : 1.8;
       const widthAt = (s: number) => {
         const m = metrics(s);
         const minSlot = m.opR * 2.7;
@@ -725,7 +751,7 @@ export default defineSimulation({
       const slots = sizes.map((z) => Math.max(minSlot, z.w + gapX));
       // Übrige Breite gleichmäßig verteilen (höchstens 1,6-fach), damit der Baum nicht gedrängt wirkt
       const spare = tree.w * 0.94 - slots.reduce((s2, z) => s2 + z, 0);
-      const extra = spare > 0 ? Math.min(spare / slots.length, minSlot * 0.6) : 0;
+      const extra = spare > 0 ? Math.min(spare / slots.length, minSlot * (sideCard() ? 1.1 : 0.6)) : 0;
       const wide = slots.map((z) => z + extra);
       const total = wide.reduce((s2, z) => s2 + z, 0);
       let cx = tree.x + (tree.w - total) / 2;
@@ -738,7 +764,7 @@ export default defineSimulation({
       const reserveTop = maxChip / 2 + 4;
       const reserveBottom = m.opR + m.pillFont * 2.1 + 6;
       const usable = tree.h - reserveTop - reserveBottom;
-      const rowH = rows > 1 ? Math.min((narrow() ? 92 : 124) * Math.max(0.85, Math.min(1, scale)), usable / (rows - 1)) : 0;
+      const rowH = rows > 1 ? Math.min((narrow() ? 92 : 140) * Math.max(0.85, Math.min(1, scale)), usable / (rows - 1)) : 0;
       const used = rowH * (rows - 1) + reserveTop + reserveBottom;
       const top = tree.y + (tree.h - used) / 2 + reserveTop;
       const heightOf = new Map<number, number>();
@@ -1201,7 +1227,8 @@ export default defineSimulation({
           // Rechts neben dem Knoten: Dort verlaufen keine Kanten (am rechten Rand links davon)
           const ny = gn.y;
           surface.g.font = `${isRoot ? 800 : 700} ${fs}px ${theme.font}`;
-          const right = gn.x + gn.hw + 7 + surface.g.measureText(name).width <= surface.width - 6;
+          const edge = regions().tree;
+          const right = gn.x + gn.hw + 7 + surface.g.measureText(name).width <= edge.x + edge.w + 6;
           const nx = right ? gn.x + gn.hw + 7 : gn.x - gn.hw - 7 - surface.g.measureText(name).width;
           surface.g.font = `${isRoot ? 800 : 700} ${fs}px ${theme.font}`;
           const tw = surface.g.measureText(name).width;
@@ -1286,6 +1313,84 @@ export default defineSimulation({
           const [x, y] = edgePoint(a, b, t);
           valuePill(x, y, v.value, colorOf(c.kind === 'num' ? node : c), m.pillFont, 1 - 0.25 * t, animT > 0.5 ? (0.6 - animT) * 10 : 1, false);
         }
+      }
+    }
+
+    /**
+     * Karte „Reihenfolge“: die Vorrangregeln; hervorgehoben ist die Regel des
+     * zuletzt ausgeführten Schritts – der nächste wird nicht verraten.
+     */
+    function drawRules(r: Rect): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      let active = -1;
+      let note = '';
+      if (term) {
+        const count = term.nodes.filter(isInner).length;
+        const k = done.length;
+        if (count) note = tr('stepOf', { k, n: count });
+        const last = k ? done[k - 1]! : null;
+        if (last !== null && values[last]?.ok) {
+          const before = new Set(done.slice(0, -1));
+          const node = term.nodes[last] as InnerNode;
+          if (conventionalNext(term, before, depths)?.id !== last) note += ` · ${ctx.t('ownOrder')}`;
+          else {
+            const remaining = term.nodes.filter((n): n is InnerNode => isInner(n) && !done.includes(n.id));
+            const reason = reasonFor(node, remaining, depths[last] ?? 0);
+            active = { bracket: 0, power: 1, sign: 1, point: 2, leftToRight: 3, last: -1 }[reason];
+            if (reason === 'last') note += ` · ${ctx.t('last')}`;
+          }
+        }
+      }
+      const color = theme.series[0]!;
+      const badge = (i: number, x: number, y: number, size: number) => {
+        g.fillStyle = i === active ? color : withAlpha(theme.text, 0.08);
+        g.beginPath();
+        g.arc(x, y, size, 0, Math.PI * 2);
+        g.fill();
+        text(g, String(i + 1), x, y + 0.5, { font: `800 ${size * 1.2}px ${theme.font}`, color: i === active ? (theme.dark ? '#10161f' : '#ffffff') : theme.text });
+      };
+      const mark = (x: number, y: number, w: number, h: number) => {
+        g.fillStyle = withAlpha(color, theme.dark ? 0.24 : 0.13);
+        roundRect(g, x, y, w, h, 8);
+        g.fill();
+      };
+      if (!sideCard()) {
+        // Handy: die vier Regeln in zwei Spalten
+        drawCard(g, r, theme, color);
+        const colW = (r.w - 16) / 2;
+        const keys = ['r1', 'r2short', 'r3', 'r4'];
+        keys.forEach((key, i) => {
+          const x = r.x + 8 + (i % 2) * colW;
+          const y = r.y + 6 + Math.floor(i / 2) * 22;
+          if (i === active) mark(x, y, colW - 4, 20);
+          badge(i, x + 11, y + 10, 8);
+          let size = 12.5;
+          g.font = `600 ${size}px ${theme.font}`;
+          while (g.measureText(ctx.t(key)).width > colW - 30 && size > 10.5) g.font = `600 ${(size -= 0.5)}px ${theme.font}`;
+          text(g, ctx.t(key), x + 24, y + 10.5, { font: `${i === active ? 800 : 600} ${size}px ${theme.font}`, color: theme.text, align: 'left' });
+        });
+        if (note) text(g, note, r.x + r.w / 2, r.y + r.h - 11, { font: `600 12px ${theme.font}`, color: theme.muted });
+        return;
+      }
+      const rowH = 34;
+      const box = { x: r.x, y: r.y, w: r.w, h: Math.min(r.h, 46 + 4 * rowH + (note ? 30 : 4)) };
+      drawCard(g, box, theme, color);
+      text(g, ctx.t('orderTitle'), box.x + 14, box.y + 22, { font: `750 15px ${theme.font}`, color: theme.text, align: 'left' });
+      for (let i = 0; i < 4; i++) {
+        const y = box.y + 40 + i * rowH;
+        if (i === active) mark(box.x + 7, y + 2, box.w - 14, rowH - 4);
+        badge(i, box.x + 24, y + rowH / 2, 10);
+        let size = 13.5;
+        g.font = `600 ${size}px ${theme.font}`;
+        while (g.measureText(ctx.t(`r${i + 1}`)).width > box.w - 52 && size > 11) g.font = `600 ${(size -= 0.5)}px ${theme.font}`;
+        text(g, ctx.t(`r${i + 1}`), box.x + 42, y + rowH / 2 + 0.5, { font: `${i === active ? 800 : 600} ${size}px ${theme.font}`, color: theme.text, align: 'left' });
+      }
+      if (note) {
+        let size = 12.5;
+        g.font = `600 ${size}px ${theme.font}`;
+        while (g.measureText(note).width > box.w - 20 && size > 11) g.font = `600 ${(size -= 0.5)}px ${theme.font}`;
+        text(g, note, box.x + box.w / 2, box.y + 40 + 4 * rowH + 13, { font: `600 ${size}px ${theme.font}`, color: theme.muted });
       }
     }
 
@@ -1438,6 +1543,7 @@ export default defineSimulation({
           done = savedDone;
           term = keep;
         }
+        drawRules(reg.rules);
         drawFooter(reg.footer);
 
         // Ablauf der Animation
