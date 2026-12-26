@@ -4,6 +4,8 @@
  * Wechselwirkung (zwei Wagen stoßen sich ab).
  */
 
+import { BALANCE_ITEMS, MYTH_ITEMS, type Concept } from './concepts';
+
 export const G = 9.81;
 
 /**
@@ -117,6 +119,79 @@ export function scaleReading(m: number, a: number, g = G): number {
 }
 
 /* ------------------------------------------------------------------ */
+/* Alltag: Gleiten, Auto, Rakete, Rollbretter, Gespann                 */
+/* ------------------------------------------------------------------ */
+
+/** Unterlagen für den Gleitversuch: Gleitreibungszahlen als Richtwerte (Entwurf). */
+export const SURFACES = { teppich: 0.4, holz: 0.2, eis: 0.02, luft: 0 } as const;
+export type SurfaceId = keyof typeof SURFACES;
+
+/**
+ * Gleiten ohne Antrieb: gebremst wird nur von der Reibung, a = μ · g.
+ * Ohne Reibung gibt es weder Haltezeit noch Bremsweg (Infinity).
+ */
+export function glide(v0: number, mu: number, g = G): { a: number; t: number; s: number } {
+  const a = mu * g;
+  return a > 0 ? { a, t: v0 / a, s: (v0 * v0) / (2 * a) } : { a: 0, t: Infinity, s: Infinity };
+}
+
+/** Größte Reibungszahl Reifen – trockener Asphalt (Richtwert). */
+export const TYRE_MU = 0.8;
+
+/**
+ * Auto auf ebener Straße: Die Straße kann höchstens mit μ · m · g auf die Reifen
+ * wirken. `force` ist der Betrag der gewünschten Antriebs- oder Bremskraft in N.
+ */
+export function carForce(m: number, force: number, mu = TYRE_MU, g = G): { F: number; limited: boolean } {
+  const max = mu * m * g;
+  return force > max ? { F: max, limited: true } : { F: force, limited: false };
+}
+
+/** Bremsen aus v0 bis zum Stillstand mit der Kraft F: Verzögerung, Zeit, Weg. */
+export function braking(m: number, v0: number, F: number): { a: number; t: number; s: number } {
+  const a = F / m;
+  return { a, t: v0 / a, s: (v0 * v0) / (2 * a) };
+}
+
+/** Brenndauer der Modellrakete (s); die Masse wird dabei als gleichbleibend angenommen. */
+export const BURN = 1.5;
+
+/**
+ * Senkrecht startende Rakete: nach oben der Schub F, nach unten m · g.
+ * Ist der Schub nicht größer als die Gewichtskraft, bleibt sie auf der Rampe.
+ */
+export function rocket(m: number, F: number, g = G): { a: number; lifts: boolean; weight: number; v: number; s: number } {
+  const weight = m * g;
+  const a = F > weight ? (F - weight) / m : 0;
+  return { a, lifts: a > 0, weight, v: a * BURN, s: 0.5 * a * BURN * BURN };
+}
+
+/** Dauer, die sich die beiden auf den Rollbrettern abstoßen (s). */
+export const BOARD_PUSH = 0.4;
+
+/** Massen von Traktor und Anhänger im Gespann (kg). */
+export const TRACTOR = 3000;
+export const TRAILER = 2000;
+
+/**
+ * Traktor zieht einen Anhänger. Der Boden schiebt die Traktorreifen mit H nach
+ * vorn, der Anhänger erfährt den Rollwiderstand R nach hinten. Die Kraft S an
+ * der Deichsel wirkt auf beide gleich groß und entgegengesetzt.
+ * Reicht H nicht gegen R, steht das Gespann; dann ist S = H.
+ */
+export function towing(mt: number, ma: number, H: number, R: number): { a: number; S: number } {
+  if (H <= R) return { a: 0, S: H };
+  const a = (H - R) / (mt + ma);
+  return { a, S: ma * a + R };
+}
+
+/** Kraftpaar beim Ruhen (Apfel auf dem Tisch, Lampe an der Schnur): alle vier Beträge sind m · g. */
+export function restingForces(m: number, g = G): { weight: number; support: number; onSupport: number; onEarth: number } {
+  const F = m * g;
+  return { weight: F, support: F, onSupport: F, onEarth: F };
+}
+
+/* ------------------------------------------------------------------ */
 /* Messreihe                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -136,7 +211,11 @@ export function slopeThroughOrigin(points: readonly (readonly [number, number])[
 /* ------------------------------------------------------------------ */
 
 export type Loc = { de: string; en: string };
-export type TaskKind = 'a' | 'F' | 'm' | 'law' | 'lift' | 'rope' | 'brake' | 'push';
+export type TaskKind = 'a' | 'F' | 'm' | 'law' | 'lift' | 'rope' | 'brake' | 'push' | 'pair' | 'rocket' | 'fric';
+export type TaskLevel = 'basic' | 'advanced';
+
+/** Zahl der Aufgabenarten (Plätze im Zyklus). */
+export const TASK_COUNT = 12;
 
 export interface NewtonTask {
   kind: TaskKind;
@@ -147,6 +226,13 @@ export interface NewtonTask {
   /** zulässige relative Abweichung */
   tol: number;
   solution: Loc;
+  /** Antwortmöglichkeiten; die richtige Antwort ist ihre Nummer ab 1. */
+  options?: Loc[];
+}
+
+/** Grundlagen (Aufgabe 1–6 jedes Zyklus) oder Vertiefung (7–12). */
+export function taskLevel(n: number): TaskLevel {
+  return (Math.max(1, n) - 1) % TASK_COUNT < 6 ? 'basic' : 'advanced';
 }
 
 /** Kleiner, reproduzierbarer Zufall (gleiche Aufgabe für gleiche Nummer). */
@@ -169,14 +255,14 @@ const en = (x: number, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toString().
 const LAW_ITEMS: { de: string; en: string; law: 1 | 2 | 3 }[] = [
   { de: 'Im Bus, der scharf bremst, kippst du nach vorn.', en: 'In a bus that brakes hard, you tip forwards.', law: 1 },
   { de: 'Ein Raumschiff fliegt ohne Antrieb geradeaus mit gleicher Geschwindigkeit weiter.', en: 'A spaceship with its engines off keeps flying straight at the same speed.', law: 1 },
-  { de: 'Beim Abschlagen eines Tischtuchs bleibt das Geschirr stehen.', en: 'When a tablecloth is pulled away quickly, the dishes stay put.', law: 1 },
+  { de: 'Beim schnellen Wegziehen des Tischtuchs bleibt das Geschirr stehen.', en: 'When a tablecloth is pulled away quickly, the dishes stay put.', law: 1 },
   { de: 'Ein leerer Einkaufswagen lässt sich leichter anschieben als ein voller.', en: 'An empty shopping trolley is easier to get moving than a full one.', law: 2 },
   { de: 'Mit doppelter Kraft beschleunigt der gleiche Wagen doppelt so stark.', en: 'With twice the force, the same cart accelerates twice as much.', law: 2 },
   { de: 'Ein Rennwagen ist leicht gebaut, damit er schneller beschleunigt.', en: 'A racing car is built light so that it accelerates faster.', law: 2 },
   { de: 'Eine Rakete stößt Gas nach hinten aus und fliegt nach vorn.', en: 'A rocket pushes gas out backwards and flies forwards.', law: 3 },
   { de: 'Wer im Boot ans Ufer springt, stößt das Boot vom Ufer weg.', en: 'Jumping from a boat to the shore pushes the boat away from the shore.', law: 3 },
-  { de: 'Beim Schuss mit einem Gewehr spürt man einen Rückstoß.', en: 'When a rifle is fired, you feel a recoil.', law: 3 },
-  { de: 'Du stößt dich mit den Füßen vom Beckenrand ab und gleitest durchs Wasser.', en: 'You push off the pool wall with your feet and glide through the water.', law: 3 },
+  { de: 'Wer auf einem Rollbrett einen schweren Ball nach vorn wirft, rollt nach hinten.', en: 'Throwing a heavy ball forwards while standing on a skateboard makes you roll backwards.', law: 3 },
+  { de: 'Die Reifen drücken die Straße nach hinten, die Straße schiebt das Auto nach vorn.', en: 'The tyres push the road backwards, the road pushes the car forwards.', law: 3 },
 ];
 
 /**
@@ -186,8 +272,13 @@ const LAW_ITEMS: { de: string; en: string; law: 1 | 2 | 3 }[] = [
 export function makeTask(n: number, g = G): NewtonTask {
   const r = rng(n * 97 + 13);
   const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['a', 'F', 'law', 'm', 'lift', 'rope', 'law', 'brake', 'push'];
-  const kind = kinds[(n - 1) % kinds.length]!;
+  const slot = (n - 1) % TASK_COUNT;
+  const round = Math.floor((n - 1) / TASK_COUNT);
+  const kinds: TaskKind[] = ['a', 'F', 'law', 'm', 'lift', 'rope', 'law', 'brake', 'push', 'pair', 'rocket', 'fric'];
+  const kind = kinds[slot]!;
+  // Platz 7: Begriffsfrage „Gleichgewicht oder Wechselwirkung?“; Platz 10: Fehlvorstellungen
+  if (slot === 6) return conceptTask('law', BALANCE_ITEMS, round, r);
+  if (kind === 'pair') return conceptTask('pair', MYTH_ITEMS, round, r);
   if (kind === 'a') {
     const m = pick([2, 4, 5, 8, 10, 20, 50, 1200]);
     const F = m === 1200 ? pick([2400, 3600, 6000]) : pick([4, 6, 10, 12, 20, 40]);
@@ -235,6 +326,11 @@ export function makeTask(n: number, g = G): NewtonTask {
       answer: it.law,
       unit: '',
       tol: 0,
+      options: [
+        { de: '1. Gesetz: Trägheit', en: '1st law: inertia' },
+        { de: '2. Gesetz: F = m · a', en: '2nd law: F = m · a' },
+        { de: '3. Gesetz: Wechselwirkung', en: '3rd law: action and reaction' },
+      ],
       solution: {
         de: it.law === 1 ? '1. Trägheitsgesetz: Ohne Kraft ändert sich der Bewegungszustand nicht.' : it.law === 2 ? '2. Grundgleichung F = m · a: Kraft, Masse und Beschleunigung hängen zusammen.' : '3. Wechselwirkung: Zu jeder Kraft gibt es eine gleich große Gegenkraft auf den anderen Körper.',
         en: it.law === 1 ? '1st law (inertia): without a force the state of motion does not change.' : it.law === 2 ? '2nd law F = m · a: force, mass and acceleration are linked.' : '3rd law: every force has an equal and opposite force on the other body.',
@@ -300,6 +396,47 @@ export function makeTask(n: number, g = G): NewtonTask {
       },
     };
   }
+  if (kind === 'rocket') {
+    const m = pick([100, 150, 200, 250, 400]) / 1000;
+    const F = pick([5, 6, 8, 10]);
+    const a = (F - m * g) / m;
+    return {
+      kind,
+      text: {
+        de: `Eine Modellrakete (${de(m * 1000, 0)} g) wird mit ${de(F)} N Schub senkrecht nach oben geschoben. Wie groß ist die Beschleunigung in m/s²? (g = 9,81 m/s², ohne Luftwiderstand)`,
+        en: `A model rocket (${en(m * 1000, 0)} g) is pushed straight up with a thrust of ${en(F)} N. What is its acceleration in m/s²? (g = 9.81 m/s², no air resistance)`,
+      },
+      answer: a,
+      unit: 'm/s²',
+      tol: 0.02,
+      solution: {
+        de: `Resultierend: F − m · g = ${de(F)} N − ${de(m * g)} N = ${de(F - m * g)} N; a = F_res : m ≈ ${de(a)} m/s²`,
+        en: `Resultant: F − m · g = ${en(F)} N − ${en(m * g)} N = ${en(F - m * g)} N; a = F_res / m ≈ ${en(a)} m/s²`,
+      },
+    };
+  }
+  if (kind === 'fric') {
+    const m = pick([10, 20, 40, 50]);
+    const mu = pick([0.2, 0.3, 0.4]);
+    const extra = pick([20, 40, 60, 80]);
+    const fr = mu * m * g;
+    const F = Math.round(fr + extra);
+    const a = (F - fr) / m;
+    return {
+      kind,
+      text: {
+        de: `Eine Kiste (${de(m)} kg) rutscht schon und wird mit ${de(F)} N waagerecht geschoben. Gleitreibungszahl ${de(mu)}. Wie groß ist die Beschleunigung in m/s²? (g = 9,81 m/s²)`,
+        en: `A box (${en(m)} kg) is already sliding and is pushed horizontally with ${en(F)} N. Coefficient of sliding friction ${en(mu)}. What is the acceleration in m/s²? (g = 9.81 m/s²)`,
+      },
+      answer: a,
+      unit: 'm/s²',
+      tol: 0.025,
+      solution: {
+        de: `Reibung μ · m · g = ${de(fr)} N; F_res = ${de(F)} N − ${de(fr)} N = ${de(F - fr)} N; a = F_res : m ≈ ${de(a)} m/s²`,
+        en: `Friction μ · m · g = ${en(fr)} N; F_res = ${en(F)} N − ${en(fr)} N = ${en(F - fr)} N; a = F_res / m ≈ ${en(a)} m/s²`,
+      },
+    };
+  }
   // push: Wechselwirkung beim Abstoßen
   const m1 = pick([40, 50, 60]);
   const m2 = pick([20, 30, 80, 100]);
@@ -319,6 +456,17 @@ export function makeTask(n: number, g = G): NewtonTask {
       en: `Equal force for the same time → equal momenta: ${en(m1)} · ${en(v1)} = ${en(m2)} · v₂ → v₂ = ${en(v2)} m/s (in the opposite direction)`,
     },
   };
+}
+
+/** Frage mit Antwortmöglichkeiten: `right` ist richtig, die Reihenfolge wird gemischt. */
+function conceptTask(kind: TaskKind, items: readonly Concept[], round: number, r: () => number): NewtonTask {
+  const c = items[round % items.length]!;
+  const options = [c.right, ...c.wrong];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [options[i], options[j]] = [options[j]!, options[i]!];
+  }
+  return { kind, text: c.q, options, answer: options.indexOf(c.right) + 1, unit: '', tol: 0, solution: c.why };
 }
 
 /** Liest eine Zahl mit Komma oder Punkt; null, wenn keine Zahl. */

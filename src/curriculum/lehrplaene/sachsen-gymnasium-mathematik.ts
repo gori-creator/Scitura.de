@@ -144,6 +144,7 @@ const K6: CurriculumUnit[] = [
     code: 'W2',
     title: L('Unterhaltsame Geometrie (Wahlbereich)', 'Entertaining geometry (optional)'),
     summary: L('Optische Täuschungen, „unmögliche Figuren“ und Legespiele.', 'Optical illusions, “impossible figures” and tiling puzzles.'),
+    simulations: ['optische-taeuschungen'],
   },
   {
     code: 'W3',
@@ -262,6 +263,7 @@ const K8: CurriculumUnit[] = [
     code: 'W2',
     title: L('Lineare Optimierung (Wahlbereich)', 'Linear optimisation (optional)'),
     summary: L('Optimierungsprobleme grafisch mit einer Zielfunktion lösen.', 'Solving optimisation problems graphically with an objective function.'),
+    simulations: ['lineare-optimierung'],
   },
   {
     code: 'W3',
@@ -319,6 +321,7 @@ const K9: CurriculumUnit[] = [
     code: 'W1',
     title: L('Der goldene Schnitt (Wahlbereich)', 'The golden ratio (optional)'),
     summary: L('Definition, Konstruktion und Vorkommen in Kunst und Architektur.', 'Definition, construction and occurrence in art and architecture.'),
+    simulations: ['goldener-schnitt'],
   },
   {
     code: 'W2',
@@ -605,6 +608,7 @@ const OBERSTUFE_UNITS: CurriculumUnit[] = [
     code: 'LK-W4',
     title: L('Funktionen mit zwei Veränderlichen (Wahlbereich Leistungskurs)', 'Functions of two variables (optional, advanced course)'),
     summary: L('Graphen im Raum, Schnittfiguren und partielle Ableitungen.', 'Graphs in space, cross-sections and partial derivatives.'),
+    simulations: ['funktionen-zwei-variablen'],
   },
   {
     code: 'LK-W5',
