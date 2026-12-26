@@ -1325,7 +1325,7 @@ export default defineSimulation({
         g.drawImage(scaledSprite(img, w, h, surface.dpr, { crop: WATCH_CROP }), 0, 0, w, h);
         if (th.dark) {
           g.globalCompositeOperation = 'source-atop';
-          g.fillStyle = withAlpha(th.bg, 0.45);
+          g.fillStyle = withAlpha(th.bg, 0.15);
           g.fillRect(0, 0, w, h);
         }
         watchCache = { key, canvas };
@@ -1382,7 +1382,8 @@ export default defineSimulation({
       const dw = big ? 148 : 112;
       const dh = big ? 60 : 48;
       const cx = big ? r.x + r.w * 0.78 : r.x + r.w - 14 - dw / 2;
-      const cy = r.y + r.h * 0.5;
+      // Mit Foto sitzt die Anzeige tiefer, damit die Stoppuhr darüber groß genug ist
+      const cy = r.y + r.h * (ctx.images.get('stopwatch') ? 0.62 : 0.5);
       const shown = swStart === null ? (stops.at(-1) ? stops.at(-1)!.T * stops.at(-1)!.n : 0) : t - swStart;
       // Foto der Stoppuhr über der Anzeige
       const wh = Math.min(big ? 120 : 88, cy - dh / 2 - 12 - (r.y + 40));
