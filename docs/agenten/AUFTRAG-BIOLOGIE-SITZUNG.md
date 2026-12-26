@@ -1,15 +1,18 @@
 # Auftrag: Nachlese, dann Biologie (Sitzung I)
 
-Stand 26.12.2026, von der Leitung. **Entwurf für Phase 2 und 3:** Die Liste der Simulationen steht unter Vorbehalt, bis die Lehrpläne ausgewertet sind. Reihenfolge laut Louis: erst Lehrpläne und Plan, dann Kern und Simulationen.
+Stand 26.12.2026, von der Leitung.
+
+**Entscheidung von Louis (26.12.2026):** Wir bauen schon jetzt, die Lehrpläne kommen später. Das Fach bleibt versteckt (`hidden: true`), bis die Lehrpläne ausgewertet und alle Simulationen zugeordnet sind. Klassenstufen sind bis dahin geschätzt.
 
 | Phase | Was | Wer | Start |
 |---|---|---|---|
 | 0 | Schönere Ansichten abschließen, Nachlese der Übungsansichten | Sitzung I | sofort |
-| 1 | Lehrpläne auswerten, Übersicht, `docs/BIOLOGIE-PLAN.md`, `QUALITAET-BIOLOGIE.md` | Leitung | sobald Louis die Lehrpläne hochgeladen hat |
-| 2 | Fach anlegen (versteckt), Bio-Kern, zwei Piloten | Sitzung I | wenn der Plan in `main` ist |
-| 3 | Welle 1 | Sitzung I | nach Abnahme der Piloten durch die Leitung |
+| 1 | Fach anlegen (versteckt), Bio-Kern, Piloten Nr. 1 und 2 | Leitung | sofort |
+| 2 | Welle 1: Nr. 3, 4, 5, 11, 12, 13, 14 | Sitzung I | nach Phase 0, sobald der Kern in `main` ist |
+| 2 | Welle 1: Nr. 6 bis 10 (Genetik) | Leitung | nach Phase 1 |
+| 3 | Lehrpläne auswerten, Länder-Zuordnung, Klassenstufen prüfen, Lücken und Welle 2 planen | Leitung | sobald die Lehrpläne da sind |
 
-**Vor Phase 2 keinen Biologie-Code schreiben.** Ohne Lehrpläne wären Klassenstufen, Zuschnitt und Länder-Zuordnung geraten.
+Jede Sitzung baut nur ihre Nummern, damit nichts doppelt entsteht. Themen, die sicher in jedem Lehrplan stehen, kommen zuerst; was nur einzelne Länder verlangen, wartet auf Phase 3.
 
 ## Phase 0 – Abschluss und Nachlese (Chemie, Physik)
 
@@ -18,15 +21,15 @@ Stand 26.12.2026, von der Leitung. **Entwurf für Phase 2 und 3:** Die Liste der
 3. Die in den PRs genannten Handy-Reste beheben, soweit klein: `kreisbewegung` („Eis“ und „v_max“), `schiefe-ebene` (Kraftmesser bei steiler Rampe), `feldlinien` (Kraftpfeil bei drei Ladungen), `batterien-akkus` (Name im Vergleichsdiagramm), `polykondensation` (Kennzeichen bei PA 6,6), `schall` („T = …“ liegt am Handy auf der Kurve).
 4. Nur ändern, was wirklich stört. Mehrere Simulationen je PR, wie bisher.
 
-## Phase 2 – Gerüst, Kern, zwei Piloten (ein PR, dann auf Abnahme warten)
+## Phase 1 – Gerüst, Kern, zwei Piloten (Leitung)
 
-1. **Fach versteckt anlegen:** `src/curriculum/biologie.ts` mit `hidden: true` nach dem Muster von `informatik.ts`, Fachfarbe Grün, alle Simulationen des Plans als `planned`.
+1. **Fach versteckt anlegen:** `src/curriculum/biologie.ts` mit `hidden: true` nach dem Muster von `informatik.ts`, Fachfarbe Grün, alle Simulationen der Welle 1 als `planned`, noch ohne Länder-Lehrpläne.
 2. **Kern** `src/sim-core/bio/` mit `index.ts` als einzigem Einstieg (in `tests/simulations-sicherheit.test.ts` erlauben). Nur, was die Piloten brauchen: Zelle mit Organellen, Membran mit Kanälen, Teilchen beiderseits der Membran. Weitere Bausteine (DNA-Strang, Chromosomen, Kreuzungsschema, Populationskurven) entstehen mit der ersten Simulation, die sie braucht.
 3. **Piloten:** Nr. 1 `zelle-mikroskop` und Nr. 2 `osmose`.
 
-## Phase 3 – Welle 1 (Vorschlag, vorbehaltlich Lehrplan-Auswertung)
+## Phase 2 – Welle 1
 
-Die Klassenstufen sind geschätzt und werden in Phase 1 geprüft.
+Die Klassenstufen sind geschätzt und werden in Phase 3 geprüft.
 
 | Nr. | ID | Titel | Klasse | Kern der Simulation |
 |---|---|---|---|---|
@@ -54,7 +57,7 @@ Die Klassenstufen sind geschätzt und werden in Phase 1 geprüft.
 
 ## Regeln für Biologie
 
-- Es gelten `CLAUDE.md`, `docs/ABLAUF-NEUE-SIMULATION.md` und `docs/agenten/QUALITAETSSICHERUNG.md`; sobald vorhanden auch `QUALITAET-BIOLOGIE.md`.
+- Es gelten `CLAUDE.md`, `docs/ABLAUF-NEUE-SIMULATION.md` und `docs/agenten/QUALITAETSSICHERUNG.md`. Der Punkt „Länder-Lehrpläne“ entfällt vorerst und wird in Phase 3 nachgeholt.
 - **Modell und Wirklichkeit trennen:** Farben von Ionen, Organellen und Molekülen sind Modellfarben, Größen meist nicht maßstäblich. Das in der Simulation sagen.
 - **Keine Zweckdeutung:** Lebewesen passen sich nicht „an, um zu“. Selektion wirkt auf vorhandene Unterschiede.
 - **Behutsam bei Menschen:** keine Bewertung von Körpern, keine Ableitung über echte Personen, menschliche Merkmale nicht vereinfacht als Ein-Gen-Merkmal darstellen (Zungenrollen, Augenfarbe). Gesundheitsangaben nur mit Quelle, keine medizinischen Ratschläge.
