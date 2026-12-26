@@ -644,9 +644,11 @@ export default defineSimulation({
       w.line(`pH = −lg c(H₃O⁺) = ${num(st.pH, 2)} · pOH = ${num(st.pOH, 2)}`, t.text, 700, 12);
       w.line(tx(`Schulformel: ${approxFormula(s.id, ctx.lang)} → pH ≈ ${num(st.approx, 2)}`, `School formula: ${approxFormula(s.id, ctx.lang)} → pH ≈ ${num(st.approx, 2)}`), t.series[0]!, 600, 11.5);
       const dev = Math.abs(st.approx - st.pH);
+      // Formel landet auf der falschen Seite von pH 7 (z. B. saures Salz „basisch“)
+      const wrongSide = (st.approx - 7) * (st.pH - 7) < 0;
       if (dev > 0.05)
         w.line(
-          tx(`Abweichung ${num(dev, 2)}: Bei so kleiner Konzentration zählen die Ionen aus dem Wasser mit${isWeak(s) && st.alpha > 0.1 ? ' (und der Stoff reagiert nicht mehr nur zu einem kleinen Teil)' : ''}.`, `Deviation ${num(dev, 2)}: at such a low concentration the ions from water count too${isWeak(s) && st.alpha > 0.1 ? ' (and the substance no longer reacts only to a small extent)' : ''}.`),
+          tx(`Abweichung ${num(dev, 2)}: Bei so kleiner Konzentration zählen die Ionen aus dem Wasser mit${isWeak(s) && st.alpha > 0.1 ? ' (und der Stoff reagiert nicht mehr nur zu einem kleinen Teil)' : ''}.${wrongSide ? ' Die Schulformel gilt hier nicht mehr.' : ''}`, `Deviation ${num(dev, 2)}: at such a low concentration the ions from water count too${isWeak(s) && st.alpha > 0.1 ? ' (and the substance no longer reacts only to a small extent)' : ''}.${wrongSide ? ' The school formula no longer applies here.' : ''}`),
           t.series[4]!,
           500,
           11,
@@ -654,7 +656,7 @@ export default defineSimulation({
       w.y += 2;
       w.line(
         isWeak(s)
-          ? tx(`Protolysegrad α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: Nur ein Teil reagiert mit Wasser.`, `Degree of protolysis α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: only part reacts with water.`)
+          ? tx(`Protolysegrad α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: ${st.alpha > 0.9 ? 'Fast alles' : 'Nur ein Teil'} reagiert mit Wasser.`, `Degree of protolysis α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: ${st.alpha > 0.9 ? 'almost everything' : 'only part'} reacts with water.`)
           : tx('Reagiert vollständig (α = 100 %).', 'Reacts completely (α = 100 %).'),
         t.muted,
         600,

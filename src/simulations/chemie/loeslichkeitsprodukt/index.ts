@@ -644,7 +644,14 @@ export default defineSimulation({
       const ratio = sw / sc;
       const r2 = ratio < 10 ? ratio : Number(ratio.toPrecision(2));
       const rt = num(r2, ratio < 10 ? 1 : 0);
-      w.line(tx(`also etwa ${rt}-mal weniger`, `i.e. about ${rt} times less`), t.series[3]!, 700, 11.5);
+      w.line(
+        ratio < 1.05
+          ? tx('also praktisch unverändert', 'i.e. practically unchanged')
+          : tx(`also um den Faktor ${rt} kleiner`, `i.e. lower by a factor of about ${rt}`),
+        t.series[3]!,
+        700,
+        11.5,
+      );
       w.y += 4;
       w.line(
         tx(
