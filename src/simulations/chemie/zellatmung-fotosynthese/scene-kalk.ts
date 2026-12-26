@@ -5,8 +5,8 @@
  * stammt aus der Zellatmung des Körpers.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawTestTube, liquidColor, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, paragraph, T, type View } from './common';
+import { drawLabBench, drawTestTube, drawTubeRack, liquidColor, mixColor } from '../../../sim-core/chem';
+import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
 import { CLOUD_WORDS, cloudWord, CO2_EXHALED, CO2_ROOM, limeCloud } from './model';
 
 export interface LimeState {
@@ -19,75 +19,140 @@ export interface LimeState {
 /** Dauer bis zum Ende des Versuchs (s) */
 export const LIME_END = 60;
 
-function column(v: View, r: Rect, s: LimeState, gas: 'exhaled' | 'room'): void {
+/** Beschriftung auf deckender Plakette, waagerecht um x zentriert; `lines` untereinander. */
+function plaque(v: View, x: number, y: number, lines: { text: string; size: number; weight?: number; color?: string }[]): void {
   const g = v.g;
-  const pct = gas === 'exhaled' ? CO2_EXHALED : CO2_ROOM;
-  const cloud = limeCloud(s.t, pct);
-  const cx = r.x + r.w / 2;
-  const name = gas === 'exhaled' ? T(v, 'Ausatemluft', 'Exhaled air') : T(v, 'Zimmerluft', 'Room air');
-  label(v, name, cx, r.y + 14, { size: 14.5, weight: 700, align: 'center' });
-  label(v, `${T(v, 'etwa', 'about')} ${v.fmt.num(pct, pct < 1 ? 2 : 0)} % CO₂`, cx, r.y + 32, { size: 12.5, align: 'center', color: v.th.muted });
-  const boxH = s.particles ? 92 : 0;
-  const wordH = 34;
-  const th = Math.max(90, Math.min(240, r.h - 96 - wordH - boxH - 12));
-  const base = r.y + 92 + th + 8;
-  // milchige Farbe: im Hellen grau-bläulich, im Dunkeln hell
+  const w = Math.max(...lines.map((l) => measure(v, l.text, l.size, l.weight ?? 400))) + 14;
+  const h = lines.reduce((s, l) => s + l.size + 5, 0) + 5;
+  g.save();
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(g, x - w / 2, y, w, h, 7);
+  g.fill();
+  g.restore();
+  let yy = y + 3;
+  for (const l of lines) {
+    label(v, l.text, x, yy + (l.size + 5) / 2 + 0.5, { size: l.size, weight: l.weight, color: l.color, align: 'center' });
+    yy += l.size + 5;
+  }
+}
+
+/** Höhe der Stative samt Gläsern je Pixel Ständerbreite, gemessen ab der Tischfläche */
+const TUBE_TOP = 0.86;
+/** Lage der beiden äußeren Löcher im Ständerfoto (Anteil der Breite) */
+const HOLES = [178 / 640, (178 + 2 * 142.7) / 640] as const;
+
+/** Labortisch mit Ständer und den beiden Reagenzgläsern */
+function scene(v: View, r: Rect, s: LimeState): void {
+  const g = v.g;
+  const wordH = 46;
+  const floor = r.y + r.h - wordH - 6;
+  const headH = 94;
+  const w = Math.max(120, Math.min(r.w - 8, 440, (floor - r.y - headH) / TUBE_TOP));
+  const x = r.x + (r.w - w) / 2;
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 10);
+  g.clip();
+  drawLabBench(g, { x: r.x, y: r.y, w: r.w, h: r.h, top: floor - 4, theme: v.th, image: v.image('bench') });
+  g.restore();
+  const xs = [x + HOLES[0] * w, x + HOLES[1] * w] as const;
+  const gases = ['exhaled', 'room'] as const;
   const clear = liquidColor(v.th, 0);
+  // milchige Farbe: im Hellen grau-bläulich, im Dunkeln hell
   const milky = v.th.dark ? '#e8edf5' : '#cfd5df';
-  const geo = drawTestTube(g, { x: cx, y: base, h: th, theme: v.th, level: 0.58, liquid: mixColor(clear, milky, cloud * 0.9) });
-  // Kalkkörnchen
-  const grains = Math.floor(cloud * 70);
-  g.save();
-  g.fillStyle = withAlpha(v.th.dark ? '#ffffff' : '#7b8494', 0.55);
-  let seed = gas === 'exhaled' ? 7 : 19;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < grains; i++) {
-    const gx = cx + (rnd() - 0.5) * geo.halfWidth * 1.7;
-    const gy = geo.surface + 4 + rnd() * (base - geo.surface - 10);
-    g.beginPath();
-    g.arc(gx, gy, 1.1 + rnd() * 0.8, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.restore();
-  // Einleitungsrohr und Bläschen
-  g.save();
-  g.strokeStyle = withAlpha(v.th.muted, 0.95);
-  g.lineWidth = 4;
-  g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(cx - geo.halfWidth * 2.6, geo.top - 16);
-  g.lineTo(cx - 3, geo.top - 16);
-  g.lineTo(cx - 3, base - 12);
-  g.stroke();
-  if (s.t > 0 && s.t < LIME_END) {
-    const rate = gas === 'exhaled' ? 1 : 0.55;
-    g.fillStyle = withAlpha('#ffffff', 0.85);
-    g.strokeStyle = withAlpha(v.th.text, 0.45);
-    g.lineWidth = 1;
-    for (let k = 0; k < 6; k++) {
-      const f = v.still ? (k + 0.4) / 6 : (((v.time * rate * 0.9 + k / 6) % 1) + 1) % 1;
-      const by = base - 14 - f * (base - 14 - geo.surface);
+  let tubeTop = floor;
+  let hw = 10;
+  drawTubeRack(g, {
+    x,
+    bottom: floor,
+    w,
+    theme: v.th,
+    image: v.image('rack'),
+    tube: (index, spot) => {
+      if (index === 1) return;
+      const gas = gases[index === 0 ? 0 : 1];
+      const cloud = limeCloud(s.t, gas === 'exhaled' ? CO2_EXHALED : CO2_ROOM);
+      const cx = spot.x;
+      const base = spot.bottom;
+      const geo = drawTestTube(g, { x: cx, y: base, h: spot.h, w: spot.w, theme: v.th, level: 0.52, liquid: mixColor(clear, milky, cloud * 0.9) });
+      tubeTop = geo.top;
+      hw = geo.halfWidth;
+      // Kalkkörnchen
+      const grains = Math.floor(cloud * 70);
+      g.save();
+      g.fillStyle = withAlpha(v.th.dark ? '#ffffff' : '#7b8494', 0.55);
+      let seed = gas === 'exhaled' ? 7 : 19;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < grains; i++) {
+        const gx = cx + (rnd() - 0.5) * geo.halfWidth * 1.7;
+        const gy = geo.surface + 4 + rnd() * (base - geo.surface - 10);
+        g.beginPath();
+        g.arc(gx, gy, 1.1 + rnd() * 0.8, 0, Math.PI * 2);
+        g.fill();
+      }
+      // Einleitungsrohr und Bläschen
+      g.strokeStyle = v.th.dark ? '#aab4c4' : '#667085';
+      g.lineWidth = 4;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
       g.beginPath();
-      g.arc(cx - 3 + Math.sin(f * 9 + k) * geo.halfWidth * 0.5, by, 2.4, 0, Math.PI * 2);
-      g.fill();
+      g.moveTo(cx - geo.halfWidth * 2.6, geo.top - 16);
+      g.lineTo(cx - 3, geo.top - 16);
+      g.lineTo(cx - 3, base - 12);
       g.stroke();
-    }
-  }
-  g.restore();
-  label(v, gas === 'exhaled' ? (r.w < 220 ? T(v, 'Strohhalm', 'straw') : T(v, 'Pusten durch den Strohhalm', 'blowing through a straw')) : T(v, 'Luftpumpe', 'air pump'), cx - geo.halfWidth * 2.6 + (r.w < 220 ? 8 : 0), geo.top - 28, { size: 11.5, color: v.th.muted, align: r.w < 220 ? 'left' : 'left' });
-  // Ergebnis
-  const word = loc(v, CLOUD_WORDS[cloudWord(cloud)]);
-  const wy = base + 18;
-  label(v, `${T(v, 'Kalkwasser:', 'Limewater:')} ${word}`, cx, wy, { size: 13.5, weight: 700, align: 'center', color: cloud >= 0.3 ? v.th.series[1] : v.th.text });
-  g.save();
-  roundRect(g, cx - 46, wy + 10, 92, 5, 2.5);
-  g.fillStyle = withAlpha(v.th.text, 0.12);
-  g.fill();
-  roundRect(g, cx - 46, wy + 10, Math.max(4, 92 * cloud), 5, 2.5);
-  g.fillStyle = withAlpha(v.th.series[1]!, 0.85);
-  g.fill();
-  g.restore();
-  if (s.particles) particles(v, cx, wy + 26, pct, gas, r.w < 220);
+      if (s.t > 0 && s.t < LIME_END) {
+        const rate = gas === 'exhaled' ? 1 : 0.55;
+        g.fillStyle = withAlpha('#ffffff', 0.85);
+        g.strokeStyle = withAlpha(v.th.text, 0.45);
+        g.lineWidth = 1;
+        for (let k = 0; k < 6; k++) {
+          const f = v.still ? (k + 0.4) / 6 : (((v.time * rate * 0.9 + k / 6) % 1) + 1) % 1;
+          const by = base - 14 - f * (base - 14 - geo.surface);
+          g.beginPath();
+          g.arc(cx - 3 + Math.sin(f * 9 + k) * geo.halfWidth * 0.5, by, 2.4, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        }
+      }
+      g.restore();
+    },
+  });
+  // Beschriftungen auf Plaketten
+  // lange Beschriftung nur, wenn die beiden Plaketten dann nicht aneinanderstoßen
+  const long = T(v, 'Pusten durch den Strohhalm', 'blowing through a straw');
+  const pump = T(v, 'Luftpumpe', 'air pump');
+  const narrow = r.w < 440 || (measure(v, long, 11.5) + measure(v, pump, 11.5)) / 2 + 22 > xs[1] - xs[0];
+  const half = r.w / 2;
+  gases.forEach((gas, i) => {
+    const pct = gas === 'exhaled' ? CO2_EXHALED : CO2_ROOM;
+    const cloud = limeCloud(s.t, pct);
+    const cx = r.x + half * (i + 0.5);
+    plaque(v, cx, r.y + 6, [
+      { text: gas === 'exhaled' ? T(v, 'Ausatemluft', 'Exhaled air') : T(v, 'Zimmerluft', 'Room air'), size: 14, weight: 700 },
+      { text: `${T(v, 'etwa', 'about')} ${v.fmt.num(pct, pct < 1 ? 2 : 0)}\u00a0% CO₂`, size: 12, color: v.th.muted },
+    ]);
+    const straw = gas === 'exhaled' ? (narrow ? T(v, 'Strohhalm', 'straw') : long) : pump;
+    // über dem waagerechten Rohrstück
+    plaque(v, xs[i as 0 | 1] - hw * 1.3, tubeTop - 42, [{ text: straw, size: 11.5, color: v.th.muted }]);
+    // Ergebnis auf der Tischfläche
+    const word = loc(v, CLOUD_WORDS[cloudWord(cloud)]);
+    const wy = floor + 8;
+    const text = `${T(v, 'Kalkwasser:', 'Limewater:')} ${word}`;
+    const pw = Math.min(half - 6, Math.max(104, measure(v, text, 13, 700) + 14));
+    g.save();
+    g.fillStyle = withAlpha(v.th.bg, 0.94);
+    roundRect(g, cx - pw / 2, wy, pw, 36, 7);
+    g.fill();
+    g.restore();
+    label(v, text, cx, wy + 13, { size: 13, weight: 700, align: 'center', color: cloud >= 0.3 ? v.th.series[1] : v.th.text });
+    g.save();
+    roundRect(g, cx - 44, wy + 25, 88, 5, 2.5);
+    g.fillStyle = withAlpha(v.th.text, 0.12);
+    g.fill();
+    roundRect(g, cx - 44, wy + 25, Math.max(4, 88 * cloud), 5, 2.5);
+    g.fillStyle = withAlpha(v.th.series[1]!, 0.85);
+    g.fill();
+    g.restore();
+  });
 }
 
 /** 100 Teilchen Gas als Raster; Kohlenstoffdioxid hervorgehoben */
@@ -158,8 +223,12 @@ export function drawLimeView(v: View, r: Rect, s: LimeState): void {
   card(v, main, accent);
   const y0 = cardTitle(v, main, T(v, `Kalkwasserprobe nach ${v.fmt.num(s.t, 0)} s`, `Limewater test after ${v.fmt.num(s.t, 0)} s`), accent, T(v, `Kalkwasser, ${v.fmt.num(s.t, 0)} s`, `Limewater, ${v.fmt.num(s.t, 0)} s`));
   const cols: Rect = { x: main.x + 8, y: y0 - 4, w: main.w - 16, h: main.y + main.h - y0 - 4 };
-  const half = cols.w / 2;
-  column(v, { x: cols.x, y: cols.y, w: half, h: cols.h }, s, 'exhaled');
-  column(v, { x: cols.x + half, y: cols.y, w: half, h: cols.h }, s, 'room');
+  const boxH = s.particles ? 96 : 0;
+  const stage: Rect = { x: cols.x, y: cols.y + 4, w: cols.w, h: Math.max(200, cols.h - boxH - 8) };
+  scene(v, stage, s);
+  if (s.particles) {
+    const half = cols.w / 2;
+    (['exhaled', 'room'] as const).forEach((gas, i) => particles(v, cols.x + half * (i + 0.5), stage.y + stage.h + 12, gas === 'exhaled' ? CO2_EXHALED : CO2_ROOM, gas, half < 220));
+  }
   explain(v, side, s);
 }
