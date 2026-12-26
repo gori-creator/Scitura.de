@@ -9,7 +9,7 @@
  */
 import { mixColor, subText, withAlpha } from '../../../sim-core';
 import { atomColorsFor, drawIon, drawSphere, drawSphereShadow, labelColorOn, metalSurfaceColor, parseSpecies, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
-import { wrapLines, type Lang } from './util';
+import { plateText, wrapLines, type Lang } from './util';
 
 export interface Point {
   x: number;
@@ -242,7 +242,7 @@ export function drawMetalLens(g: CanvasRenderingContext2D, c: Point, radius: num
     const y = lerp(c.y - radius * 0.55, siteY - pr * 0.3, there);
     drawParticle(g, t, x, y, pr, o.oxidant, ionCol, rc.ox);
     if (o.running && there > 0.85) {
-      subText(g, de ? 'kein Übergang' : 'no transfer', x, y - pr * 1.9, { size: Math.max(10, pr * 0.8), family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
+      subText(g, de ? 'kein Übergang' : 'no transfer', x, y - pr * 1.9, { size: Math.max(11, pr * 0.8), family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
     }
   }
   return {
@@ -308,7 +308,7 @@ export function drawHalogenLens(g: CanvasRenderingContext2D, c: Point, radius: n
       }
     }
     if (!o.reacts && o.running && bounce > 0.8) {
-      subText(g, de ? 'kein Übergang' : 'no transfer', mid.x, mid.y - pr * 3, { size: Math.max(10, pr * 0.8), family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
+      subText(g, de ? 'kein Übergang' : 'no transfer', mid.x, mid.y - pr * 3, { size: Math.max(11, pr * 0.8), family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
     }
   } else {
     // Produkte: 2 X⁻ wandern nach links unten, Y₂ nach rechts oben
@@ -339,5 +339,5 @@ export function drawLensCaption(g: CanvasRenderingContext2D, t: ChemTheme, c: Po
   const top = wrapLines(g, cap.title, maxW, `700 ${size}px ${t.font}`);
   top.forEach((line, i) => subText(g, line, c.x, c.y - radius - 10 - (top.length - 1 - i) * lh, { size, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 }));
   const bottom = wrapLines(g, cap.note, maxW, `500 ${size - 1}px ${t.font}`);
-  bottom.forEach((line, i) => subText(g, line, c.x, c.y + radius + 13 + i * lh, { size: size - 1, family: t.font, weight: 500, color: t.muted, halo: t.bg, haloWidth: 4 }));
+  plateText(g, t, bottom.map((text) => ({ text, size: Math.max(11, size - 1), weight: 600 })), c.x, c.y + radius + 14);
 }

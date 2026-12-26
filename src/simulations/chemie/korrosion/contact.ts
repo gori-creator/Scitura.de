@@ -8,7 +8,7 @@
 import { roundRect, subText, withAlpha } from '../../../sim-core';
 import { drawBeaker, drawCable, drawElectrode, drawNeedleMeter, drawSphere, drawSphereShadow, formulaText, labelColorOn, liquidColor, mixColor } from '../../../sim-core/chem';
 import { CORROSION_METALS, corrosionMetal, metalColor, type ContactState } from './model';
-import { alongPath, arrow, card, fitFont, pill, pillWidth, roleColors, type Box, type Lang, type Pt, type Theme } from './util';
+import { alongPath, arrow, card, fitFont, pill, pillWidth, roleColors, type Box, type Lang, type Pt, type Theme, plate } from './util';
 
 type Img = HTMLImageElement | null | undefined;
 
@@ -42,11 +42,13 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
   const rc = roleColors(t);
   const de = o.lang === 'de';
   const st = o.state;
-  const beakerH = Math.min(r.h * 0.52, r.w * 0.6);
+  // Messgerät oben; die Elektroden enden darunter
+  const mSize = Math.min(r.h * 0.3, r.w * 0.34, 150);
+  const beakerH = Math.min(r.h * 0.52, r.w * 0.6, (r.h - 34 - 6 - mSize - 30) / 1.12);
   const bx = r.x + r.w / 2;
   const by = r.y + r.h - 34;
   drawBeaker(g, { x: bx, y: by, h: beakerH, theme: t, level: 0.86, liquid: mixColor(liquidColor(t, 0), t.bg, 0.1), marks: false });
-  subText(g, de ? 'Salzwasser' : 'salt water', bx, by - 14, { size: 11.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  plate(g, t, [de ? 'Salzwasser' : 'salt water'], bx, by - 9, { weight: 600 });
   const bw = beakerH * 0.78;
   const gap = bw * 0.48;
   const stripW = Math.max(12, bw * 0.1);
@@ -80,8 +82,6 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
   strip(xl, o.left, wearL);
   strip(xr, o.right, wearR);
 
-  // Messgerät oben
-  const mSize = Math.min(r.h * 0.34, r.w * 0.32, 150);
   const mBox: Box = { x: bx - mSize / 2, y: r.y + 6, w: mSize, h: mSize };
   const mA = st.current * 1000;
   const poles = drawNeedleMeter(g, { ...mBox, theme: t, image: o.meter, value: o.hide ? null : mA, max: 25, unit: 'mA', lang: o.lang, hideValue: o.hide });
@@ -107,20 +107,25 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
     // Metall-Ionen verlassen die Anode
     const ax = anodeLeft ? xl : xr;
     const ion = formulaText(st.anode.ion);
+    // Schmales Glas: kleine Ionen ohne Aufschrift außen neben der Anode, der Name steht neben dem Glas
+    const small = bw < 130;
+    const ionR = small ? 7 : 12;
+    const dir = (anodeLeft ? 1 : -1) * (small ? -1 : 1);
     for (let k = 0; k < 3; k++) {
       const f = (o.time * 0.25 + k / 3) % 1;
-      const dir = anodeLeft ? 1 : -1;
       // Ionen steigen über dem Metallsymbol auf (nicht darauf)
-      const x = ax + dir * (stripW / 2 + 14 + f * gap * 0.3);
+      const x = ax + dir * (stripW / 2 + (small ? ionR + 2 + f * 4 : 14 + f * gap * 0.3));
       const y = bottom - (bottom - top) * (0.5 + 0.14 * k);
       const al = 1 - f * 0.7;
-      drawSphereShadow(g, x, y, 12, t.dark, al);
-      drawSphere(g, x, y, 12, rc.cation, { dark: t.dark, alpha: al });
+      drawSphereShadow(g, x, y, ionR, t.dark, al);
+      drawSphere(g, x, y, ionR, rc.cation, { dark: t.dark, alpha: al });
+      if (small) continue;
       g.save();
       g.globalAlpha = al;
-      subText(g, ion, x, y + 0.5, { size: 9.5, family: t.font, weight: 700, color: labelColorOn(rc.cation, t) });
+      subText(g, ion, x, y + 0.5, { size: 11, family: t.font, weight: 700, color: labelColorOn(rc.cation, t) });
       g.restore();
     }
+    if (small) plate(g, t, [ion], bx + (anodeLeft ? -1 : 1) * (bw / 2 + 24), bottom - (bottom - top) * 0.62, { color: rc.cation });
     // Rollen
     if (o.roles) {
       const yl = by + 18;
@@ -131,7 +136,7 @@ export function drawContactScene(g: CanvasRenderingContext2D, o: ContactSceneOpt
       pill(g, t, de ? 'Kathode (+)' : 'cathode (+)', (anodeLeft ? xr : xl) + (anodeLeft ? shift : -shift), yl, rc.red, 11.5);
     }
   } else if (st.same) {
-    subText(g, de ? 'gleiches Metall: keine Spannung' : 'same metal: no voltage', bx, top - 22, { size: 12, family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
+    plate(g, t, [de ? 'gleiches Metall: keine Spannung' : 'same metal: no voltage'], bx, by - beakerH * 0.45, { size: 12, color: t.muted });
   }
   return {
     left: { x: xl - stripW * 1.5, y: top - 10, w: stripW * 3, h: bottom - top + 10 },
