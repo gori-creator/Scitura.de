@@ -991,7 +991,11 @@ export default defineSimulation({
       }
       // Bauteil in Vergrößerung (nur bei genug Platz): Ring bzw. kurzes Bein = Kathode
       const free = xTag - 14 - (S.plus[0] + 30);
-      if (free > 56 && yB - yT > 260) drawPart((S.plus[0] + xTag) / 2, yT + (yB - yT) * 0.22, clamp(free / 120, 0.6, 1.2), ang, d, cond);
+      if (free > 56 && yB - yT > 260) {
+        // Abstand zum Widerstand: Der Anschlussdraht darf nicht wie angeschlossen aussehen
+        const k = clamp(free / 120, 0.6, 0.9);
+        drawPart((S.plus[0] + xTag) / 2, Math.max(yT + (yB - yT) * 0.22, yT + 58 * k + 18), k, ang, d, cond);
+      }
       // Legende Elektronen
       const ly = r.y + r.h - (sm ? 11 : 15);
       const lw = rich(T('Elektronen', 'electrons'), r.x + r.w - 14, ly, sm ? 10 : 10.5, th.muted, 'right', false, 600);
@@ -2063,7 +2067,7 @@ export default defineSimulation({
         const xRB = (xK + bx) / 2;
         top.push(() => {
           pushButton(g(), xK, yKey, ks, pr, th.dark);
-          tag(xK + ks, yKey, 'button', Math.PI / 2, p.on);
+          tag(xK + ks + 8, yKey, 'button', Math.PI / 2, p.on);
           rich(T('Taster', 'button'), xK - ks * 1.5, yKey - (sm ? 6 : 8), sm ? 11 : 12, p.on ? orange() : th.muted, 'right', true, 700);
           rich(p.on ? T('zu', 'closed') : T('offen', 'open'), xK - ks * 1.5, yKey + (sm ? 8 : 10), 11, p.on ? orange() : th.muted, 'right', true, 600);
           resistor(xRB, yQ, sm ? 46 : 62, sm ? 13 : 17, false, RB_KEY);
