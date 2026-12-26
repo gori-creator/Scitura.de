@@ -6,7 +6,9 @@ Stand 24.12.2026, von der Leitung, für die eigene Claude-Code-Sitzung (Sitzung 
 
 Die Simulationen sollen **schöner, anschaulicher und professioneller** aussehen, mit mehr Bildern. Die meisten sind schon gut und bleiben, wie sie sind. Einige sehen aber schlicht oder leer aus, vor allem in Chemie. Um diese geht es. Es wird nicht alles umgebaut.
 
-Zuerst Chemie, dann Physik, dann Mathe.
+Zuerst Chemie, dann Physik. **Mathe übernimmt seit 26.12.2026 die Leitung (Sitzung A)**, nach denselben Kriterien.
+
+In Physik zuerst `messunsicherheit`. Kleine Verbesserungen (Stufe B) nur dort, wo wirklich etwas stört.
 
 ## Vorher lesen
 
