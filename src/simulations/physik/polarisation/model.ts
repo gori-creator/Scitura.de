@@ -23,6 +23,70 @@ export function chain(angles: readonly number[]): number {
   return I;
 }
 
+/**
+ * Amplitude hinter einem idealen Filter, bezogen auf die Amplitude davor:
+ * |cos Δθ|. Die Intensität ist das Quadrat davon (Gesetz von Malus).
+ */
+export function amplitudeFactor(deltaDeg: number): number {
+  return Math.abs(Math.cos(deltaDeg * DEG));
+}
+
+/** Drehwinkel (0…90°), bei dem der Anteil `share` der polarisierten Intensität durchkommt. */
+export function angleForShare(share: number): number {
+  return Math.acos(Math.sqrt(Math.max(0, Math.min(1, share)))) / DEG;
+}
+
+/**
+ * Folienfilter: `k1` ist der durchgelassene Anteil der Intensität für die
+ * Schwingung in Durchlassrichtung, `k2` für die Schwingung quer dazu.
+ */
+export interface Filter {
+  k1: number;
+  k2: number;
+}
+/** Ideales Filter: alles in Durchlassrichtung, nichts quer dazu. */
+export const IDEAL: Filter = { k1: 1, k2: 0 };
+/** Reale Folie, Beispielwerte zum Vergleich (Richtwerte, keine Herstellerangaben). */
+export const REAL: Filter = { k1: 0.8, k2: 0.002 };
+
+/**
+ * Intensität nach jedem Filter einer Kette, bezogen auf unpolarisiertes Licht.
+ * Gerechnet mit der Kohärenzmatrix J (unpolarisiert: halbe Einheitsmatrix):
+ * J' = M·J·M mit M = Dreh(θ)·diag(√k1, √k2)·Dreh(−θ); Intensität = Spur(J).
+ */
+export function stages(angles: readonly number[], f: Filter = IDEAL): number[] {
+  let a = 0.5;
+  let b = 0;
+  let d = 0.5;
+  const t1 = Math.sqrt(f.k1);
+  const t2 = Math.sqrt(f.k2);
+  return angles.map((deg) => {
+    const c = Math.cos(deg * DEG);
+    const s = Math.sin(deg * DEG);
+    const m11 = t1 * c * c + t2 * s * s;
+    const m12 = (t1 - t2) * c * s;
+    const m22 = t1 * s * s + t2 * c * c;
+    const p11 = m11 * a + m12 * b;
+    const p12 = m11 * b + m12 * d;
+    const p21 = m12 * a + m22 * b;
+    const p22 = m12 * b + m22 * d;
+    a = p11 * m11 + p12 * m12;
+    b = p11 * m12 + p12 * m22;
+    d = p21 * m12 + p22 * m22;
+    return a + d;
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Seil- und Schallwelle am Spalt                                      */
+/* ------------------------------------------------------------------ */
+
+/** Anteil der Intensität, der durch den Spalt kommt. */
+export function slitPass(wave: 'quer' | 'unpol' | 'laengs', angleDeg: number): number {
+  if (wave === 'laengs') return 1;
+  return wave === 'unpol' ? 0.5 : malus(angleDeg);
+}
+
 /** Brechungswinkel in ° für Einfallswinkel α (in °) und n = c₁/c₂; `null` bei Totalreflexion. */
 export function refractionAngle(alphaDeg: number, n: number): number | null {
   const s = Math.sin(alphaDeg * DEG) / n;
@@ -75,6 +139,28 @@ export function glareThroughSunglasses(alphaDeg: number, n: number): number {
   return rs + rp === 0 ? 0 : rp / (rs + rp);
 }
 
+/** Polarisationsgrad des gespiegelten Lichts: (R_s − R_p)/(R_s + R_p). */
+export function reflectedDegree(alphaDeg: number, n: number): number {
+  const { rs, rp } = fresnel(alphaDeg, n);
+  return rs + rp === 0 ? 0 : (rs - rp) / (rs + rp);
+}
+
+/** Durchlass einer neutralen grauen Tönung (gleich für jede Schwingungsrichtung). */
+export const GREY = 0.5;
+
+export type Glasses = 'none' | 'grau' | 'pol';
+
+/**
+ * Was von zwei Lichtsorten durch die Brille kommt, jeweils bezogen auf „ohne Brille“:
+ * die Blendung (Spiegelung, s und p verschieden stark) und das übrige, als
+ * unpolarisiert angenommene Licht (Modellannahme, z. B. vom Grund des Sees).
+ */
+export function glasses(kind: Glasses, alphaDeg: number, n: number): { glare: number; rest: number } {
+  if (kind === 'none') return { glare: 1, rest: 1 };
+  if (kind === 'grau') return { glare: GREY, rest: GREY };
+  return { glare: glareThroughSunglasses(alphaDeg, n), rest: 0.5 };
+}
+
 /* ------------------------------------------------------------------ */
 /* Flüssigkristall-Anzeige (LCD)                                       */
 /* ------------------------------------------------------------------ */
@@ -91,6 +177,11 @@ export function lcdBrightness(u: number): number {
   return 0.5 * malus(90 - twist);
 }
 
+/** Drehung der Schwingungsrichtung im Flüssigkristall in ° (vereinfacht linear mit der Spannung). */
+export function lcdTwist(u: number): number {
+  return 90 * (1 - Math.max(0, Math.min(1, u)));
+}
+
 /** Segmente einer Sieben-Segment-Anzeige je Ziffer (a b c d e f g). */
 export const SEGMENTS: Record<number, string> = {
   0: 'abcdef',
@@ -105,12 +196,7 @@ export const SEGMENTS: Record<number, string> = {
   9: 'abcdfg',
 };
 
-/* ------------------------------------------------------------------ */
-/* Übung                                                               */
-/* ------------------------------------------------------------------ */
-
-export type Loc = { de: string; en: string };
-/** Größter Polarisationsgrad des blauen Himmels (Dunst und Mehrfachstreuung verhindern 100 %) */
+/** Größter Polarisationsgrad des blauen Himmels (Dunst und Mehrfachstreuung verhindern 100 %; Richtwert). */
 export const SKY_PMAX = 0.75;
 
 /**
@@ -118,7 +204,7 @@ export const SKY_PMAX = 0.75;
  * auf SKY_PMAX begrenzt): am größten bei 90°, null zur Sonne hin und genau gegenüber.
  */
 export function skyPolarization(thetaDeg: number): number {
-  const c = Math.cos(thetaDeg * (Math.PI / 180));
+  const c = Math.cos(thetaDeg * DEG);
   return (SKY_PMAX * (1 - c * c)) / (1 + c * c);
 }
 
@@ -127,7 +213,7 @@ export function skyPolarization(thetaDeg: number): number {
  * zwischen Durchlassrichtung und Schwingungsrichtung des Himmelslichts.
  */
 export function skyThroughFilter(P: number, phiDeg: number): number {
-  return 0.5 * (1 + P * Math.cos(2 * phiDeg * (Math.PI / 180)));
+  return 0.5 * (1 + P * Math.cos(2 * phiDeg * DEG));
 }
 
 /**
@@ -135,207 +221,6 @@ export function skyThroughFilter(P: number, phiDeg: number): number {
  * „falschen“ Bildes (Geisterbild), wenn der Kopf um tiltDeg geneigt ist.
  */
 export function cinemaEye(tiltDeg: number): { own: number; ghost: number } {
-  const own = Math.cos(tiltDeg * (Math.PI / 180)) ** 2;
+  const own = Math.cos(tiltDeg * DEG) ** 2;
   return { own, ghost: 1 - own };
-}
-
-export type TaskKind = 'malus' | 'chain' | 'crossed' | 'brewster' | 'wave' | 'lcd' | 'sky' | 'ghost';
-
-export interface PolTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  /** zulässige absolute Abweichung (0 = genau) */
-  tol: number;
-  choices: Loc[] | null;
-  solution: Loc;
-}
-
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Zahl mit Dezimalkomma (de) bzw. Punkt (en). */
-export function numText(x: number, lang: 'de' | 'en', d = 1): string {
-  const s = String(Math.round(x * 10 ** d) / 10 ** d);
-  return lang === 'de' ? s.replace('.', ',') : s;
-}
-
-/** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeTask(n: number): PolTask {
-  const r = rng(n * 61 + 29);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['malus', 'crossed', 'chain', 'wave', 'brewster', 'lcd', 'sky', 'ghost'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  const nt = numText;
-  if (kind === 'malus') {
-    const d = pick([30, 45, 60]);
-    const pc = malus(d) * 100;
-    return {
-      kind,
-      text: {
-        de: `Polarisiertes Licht trifft auf ein Filter, das um ${d}° gegen die Schwingungsrichtung gedreht ist. Wie viel Prozent der Helligkeit kommen durch?`,
-        en: `Polarised light hits a filter turned by ${d}° against its direction of oscillation. What percentage of the brightness gets through?`,
-      },
-      answer: pc,
-      tol: 1,
-      choices: null,
-      solution: { de: `cos²(${d}°) = ${nt(pc / 100, 'de', 2)}, also ${nt(pc, 'de', 0)} %`, en: `cos²(${d}°) = ${nt(pc / 100, 'en', 2)}, so ${nt(pc, 'en', 0)} %` },
-    };
-  }
-  if (kind === 'chain') {
-    const m = pick([30, 45, 60]);
-    const I = chain([0, m, 90]) * 100;
-    return {
-      kind,
-      text: {
-        de: `Unpolarisiertes Licht geht durch drei Filter mit 0°, ${m}° und 90°. Wie viel Prozent der ursprünglichen Helligkeit kommen am Ende an?`,
-        en: `Unpolarised light passes three filters at 0°, ${m}° and 90°. What percentage of the original brightness arrives at the end?`,
-      },
-      answer: I,
-      tol: 1,
-      choices: null,
-      solution: {
-        de: `0,5 · cos²(${m}°) · cos²(${90 - m}°) ≈ ${nt(I / 100, 'de', 3)}, also etwa ${nt(I, 'de', 1)} %`,
-        en: `0.5 · cos²(${m}°) · cos²(${90 - m}°) ≈ ${nt(I / 100, 'en', 3)}, so about ${nt(I, 'en', 1)} %`,
-      },
-    };
-  }
-  if (kind === 'crossed') {
-    return {
-      kind,
-      text: {
-        de: 'Zwei Polarisationsfilter stehen genau senkrecht zueinander (gekreuzt). Was sieht man hinter dem zweiten Filter?',
-        en: 'Two polarising filters are exactly perpendicular to each other (crossed). What do you see behind the second filter?',
-      },
-      answer: 3,
-      tol: 0,
-      choices: [
-        { de: 'die halbe Helligkeit', en: 'half the brightness' },
-        { de: 'ein Viertel der Helligkeit', en: 'a quarter of the brightness' },
-        { de: 'Dunkelheit', en: 'darkness' },
-        { de: 'die volle Helligkeit', en: 'full brightness' },
-      ],
-      solution: { de: 'cos²(90°) = 0: Es wird dunkel.', en: 'cos²(90°) = 0: it goes dark.' },
-    };
-  }
-  if (kind === 'wave') {
-    const items: [Loc, number][] = [
-      [{ de: 'Licht', en: 'light' }, 1],
-      [{ de: 'Schall in Luft', en: 'sound in air' }, 2],
-      [{ de: 'Radiowellen', en: 'radio waves' }, 1],
-      [{ de: 'eine Seilwelle (Seil wird quer ausgelenkt)', en: 'a wave on a rope (rope displaced sideways)' }, 1],
-    ];
-    const [w, a] = pick(items);
-    return {
-      kind,
-      text: { de: `Lässt sich ${w.de} polarisieren?`, en: `Can ${w.en} be polarised?` },
-      answer: a,
-      tol: 0,
-      choices: [
-        { de: 'ja, es ist eine Querwelle', en: 'yes, it is a transverse wave' },
-        { de: 'nein, es ist eine Längswelle', en: 'no, it is a longitudinal wave' },
-      ],
-      solution: {
-        de: 'Nur Querwellen haben eine Schwingungsrichtung quer zur Ausbreitung, die ein Filter auswählen kann.',
-        en: 'Only transverse waves have a direction of oscillation across the direction of travel that a filter can select.',
-      },
-    };
-  }
-  if (kind === 'sky') {
-    const P = pick([60, 70, 75, 80]);
-    const pc = ((1 - P / 100) / 2) * 100;
-    return {
-      kind,
-      text: {
-        de: `Der Himmel ist 90° neben der Sonne zu ${P} % polarisiert. Ein Fotograf dreht sein Polfilter in die dunkelste Stellung. Wie viel Prozent des Himmelslichts kommen noch durch?`,
-        en: `The sky 90° away from the sun is ${P} % polarised. A photographer turns the polarising filter to the darkest position. What percentage of the skylight still gets through?`,
-      },
-      answer: pc,
-      tol: 0.5,
-      choices: null,
-      solution: {
-        de: `Unpolarisierter Anteil ${100 - P} %, davon die Hälfte: ${nt(pc, 'de')} %. Der polarisierte Anteil wird ganz gesperrt.`,
-        en: `Unpolarised part ${100 - P} %, half of it: ${nt(pc, 'en')} %. The polarised part is blocked completely.`,
-      },
-    };
-  }
-  if (kind === 'ghost') {
-    const a = pick([10, 15, 20, 30]);
-    const pc = cinemaEye(a).ghost * 100;
-    return {
-      kind,
-      text: {
-        de: `Im 3D-Kino sind die Bilder für das linke und das rechte Auge senkrecht zueinander polarisiert. Jemand neigt den Kopf um ${a}°. Wie viel Prozent des falschen Bildes sieht jedes Auge?`,
-        en: `In a 3D cinema the images for the left and right eye are polarised at right angles. Someone tilts their head by ${a}°. What percentage of the wrong image does each eye see?`,
-      },
-      answer: pc,
-      tol: 0.5,
-      choices: null,
-      solution: {
-        de: `Zum falschen Bild stehen die Filter jetzt unter ${90 - a}°: cos²(${90 - a}°) = sin²(${a}°) ≈ ${nt(pc, 'de')} %`,
-        en: `The filters are now at ${90 - a}° to the wrong image: cos²(${90 - a}°) = sin²(${a}°) ≈ ${nt(pc, 'en')} %`,
-      },
-    };
-  }
-  if (kind === 'brewster') {
-    const [name, nn]: [Loc, number] = pick([
-      [{ de: 'Wasser', en: 'water' }, 1.33],
-      [{ de: 'Glas', en: 'glass' }, 1.5],
-      [{ de: 'Diamant', en: 'diamond' }, 2.42],
-    ] as [Loc, number][]);
-    const b = brewster(nn);
-    return {
-      kind,
-      text: {
-        de: `Unter welchem Einfallswinkel (in °) ist das an ${name.de} (n = ${nt(nn, 'de', 2)}) reflektierte Licht vollständig polarisiert? (tan θ = n)`,
-        en: `At which angle of incidence (in °) is light reflected from ${name.en} (n = ${nt(nn, 'en', 2)}) completely polarised? (tan θ = n)`,
-      },
-      answer: b,
-      tol: 1,
-      choices: null,
-      solution: { de: `θ = arctan(${nt(nn, 'de', 2)}) ≈ ${nt(b, 'de', 1)}°`, en: `θ = arctan(${nt(nn, 'en', 2)}) ≈ ${nt(b, 'en', 1)}°` },
-    };
-  }
-  const on = r() < 0.5;
-  return {
-    kind: 'lcd',
-    text: {
-      de: `Ein LCD-Bildpunkt liegt zwischen gekreuzten Filtern. ${on ? 'Am Flüssigkristall liegt Spannung an.' : 'Am Flüssigkristall liegt keine Spannung an.'} Ist der Bildpunkt hell oder dunkel?`,
-      en: `An LCD pixel sits between crossed filters. ${on ? 'A voltage is applied to the liquid crystal.' : 'No voltage is applied to the liquid crystal.'} Is the pixel bright or dark?`,
-    },
-    answer: on ? 2 : 1,
-    tol: 0,
-    choices: [
-      { de: 'hell', en: 'bright' },
-      { de: 'dunkel', en: 'dark' },
-    ],
-    solution: on
-      ? {
-          de: 'Mit Spannung richten sich die Kristalle aus und drehen nicht mehr: Das zweite Filter sperrt, der Punkt ist dunkel.',
-          en: 'With voltage the crystals line up and no longer twist: the second filter blocks, the pixel is dark.',
-        }
-      : {
-          de: 'Ohne Spannung dreht der Kristall die Schwingungsrichtung um 90°: Das Licht passt durch das zweite Filter, der Punkt ist hell.',
-          en: 'Without voltage the crystal twists the direction by 90°: the light passes the second filter, the pixel is bright.',
-        },
-  };
-}
-
-/** Antwort prüfen: null bei unlesbarer Eingabe. */
-export function checkTask(task: PolTask, input: string): boolean | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .replace(/[%°a-zA-Z]+$/, '');
-  if (!/^\d*\.?\d+$/.test(s)) return null;
-  const x = Number(s);
-  return Math.abs(x - task.answer) <= task.tol + 1e-9;
 }

@@ -37,3 +37,4 @@ Modellgrenzen (in Bild und Lernmaterial): globale Mittelwerte, eine Schicht, kei
 Abgrenzung: Wärmetransport (`waermetransport`), Spektrum (`em-spektrum`), Stromerzeugung (`energieversorgung`) werden verlinkt, nicht wiederholt.
 
 Bilder: vorhandene Fotos (Erde, Sonne, Mond, Meereis, Wald, See, Schnee, Kohle und Öl, Trockeneis, Thermometer, Wärmebild u. a.) und neue Runde 135 (Gewächshaus, Venus, Mars, Wüste, Gletscher, Kuh, Reisfeld, Messstation, Wetterballon, Satellit, Sprudelflasche, Schneefeld, Titelbild).
+- Vergleichsbilder nach dem Zusammenführen erneuert.

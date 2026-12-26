@@ -113,7 +113,7 @@ export function countIntegers(c: Combined): number {
 /* ------------------------------------------------------------------ */
 
 export type Loc = { de: string; en: string };
-export type ScenarioId = 'handy' | 'fitness' | 'sparen' | 'taxi' | 'aufzug';
+export type ScenarioId = 'handy' | 'fitness' | 'sparen' | 'taxi' | 'aufzug' | 'groesse' | 'kino';
 
 export interface Scenario {
   id: ScenarioId;
@@ -236,6 +236,48 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
       en: 'How many boxes can the person take at most?',
     },
   },
+  groesse: {
+    id: 'groesse',
+    a: 0.5,
+    b: 128,
+    c: 0,
+    d: 140,
+    rel: 'ge',
+    xMax: 36,
+    integer: true,
+    xLabel: { de: 'Monate', en: 'months' },
+    yLabel: { de: 'cm', en: 'cm' },
+    left: {
+      de: 'Körpergröße: 128 cm + 0,5 cm pro Monat',
+      en: 'Height: 128 cm + 0.5 cm per month',
+    },
+    right: { de: 'Achterbahn: mindestens 140 cm', en: 'Roller coaster: at least 140 cm' },
+    question: {
+      de: 'In wie vielen Monaten darf Ben mitfahren?',
+      en: 'In how many months may Ben ride?',
+    },
+  },
+  kino: {
+    id: 'kino',
+    a: 8,
+    b: 6,
+    c: 0,
+    d: 50,
+    rel: 'le',
+    xMax: 10,
+    integer: true,
+    xLabel: { de: 'Karten', en: 'tickets' },
+    yLabel: { de: '€', en: '€' },
+    left: {
+      de: 'Kino: 8 € pro Karte + 6 € Popcorn',
+      en: 'Cinema: €8 per ticket + €6 popcorn',
+    },
+    right: { de: 'Geld: 50 €', en: 'Money: €50' },
+    question: {
+      de: 'Wie viele Karten sind höchstens möglich?',
+      en: 'How many tickets are possible at most?',
+    },
+  },
 };
 
 /**
@@ -294,6 +336,9 @@ function rng(seed: number): () => number {
     return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** Ist x mit höchstens zwei Nachkommastellen genau? */
+const isShort = (x: number): boolean => Math.abs(x * 100 - Math.round(x * 100)) < 1e-7;
 
 /** Zahl mit Minuszeichen „−“ und Dezimalkomma (de) bzw. -punkt (en). */
 export function numText(x: number, lang: 'de' | 'en'): string {
@@ -483,8 +528,8 @@ export function makeTask(n: number): IneqTask {
       tol: 0,
       choices: null,
       solution: {
-        de: `${t('de', it.s.a, it.s.b)} ${REL_SYMBOL[it.s.rel]} ${numText(it.s.d, 'de')} ergibt x ${REL_SYMBOL[fr]} ${numText(ans.bound, 'de')}, also ${ans.side === 'min' ? 'mindestens' : 'höchstens'} ${ans.best}.`,
-        en: `${t('en', it.s.a, it.s.b)} ${REL_SYMBOL[it.s.rel]} ${numText(it.s.d, 'en')} gives x ${REL_SYMBOL[fr]} ${numText(ans.bound, 'en')}, so ${ans.side === 'min' ? 'at least' : 'at most'} ${ans.best}.`,
+        de: `${t('de', it.s.a, it.s.b)} ${REL_SYMBOL[it.s.rel]} ${numText(it.s.d, 'de')} ergibt x ${REL_SYMBOL[fr]} ${isShort(ans.bound) ? '' : 'ungefähr '}${numText(ans.bound, 'de')}, also ${ans.side === 'min' ? 'mindestens' : 'höchstens'} ${ans.best}.`,
+        en: `${t('en', it.s.a, it.s.b)} ${REL_SYMBOL[it.s.rel]} ${numText(it.s.d, 'en')} gives x ${REL_SYMBOL[fr]} ${isShort(ans.bound) ? '' : 'about '}${numText(ans.bound, 'en')}, so ${ans.side === 'min' ? 'at least' : 'at most'} ${ans.best}.`,
       },
     };
   }
@@ -513,7 +558,7 @@ export function makeTask(n: number): IneqTask {
 }
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. Erlaubt Minus, Komma und „x <“ davor. */
-export function checkTask(task: IneqTask, input: string): boolean | null {
+export function checkTask(task: Pick<IneqTask, 'answer' | 'tol'>, input: string): boolean | null {
   const s = input
     .trim()
     .replace(/\s/g, '')
@@ -524,4 +569,55 @@ export function checkTask(task: IneqTask, input: string): boolean | null {
   if (!/^-?\d*\.?\d+$/.test(s)) return null;
   const x = Number(s);
   return Math.abs(x - task.answer) <= task.tol + 1e-9;
+}
+
+/* ------------------------------------------------------------------ */
+/* Randprobe: genau an, knapp unter und knapp über der Grenze          */
+/* ------------------------------------------------------------------ */
+
+/** Drei Probezahlen um die Grenze; bei „alle“ und „keine“ drei beliebige Zahlen. */
+export function boundaryProbes(sol: Solution): { x: number; ok: boolean }[] {
+  const mid = sol.kind === 'bound' ? sol.x : 0;
+  const step = sol.kind === 'bound' ? 1 : 5;
+  // bei einer gebrochenen Grenze sind die Nachbarn die ganzen Zahlen daneben
+  const whole = Math.abs(mid - Math.round(mid)) < 1e-9;
+  const around = whole ? [mid - step, mid, mid + step] : [Math.floor(mid), mid, Math.ceil(mid)];
+  return around.map((x) => ({ x, ok: inSolution(sol, x) }));
+}
+
+/**
+ * Gekürzter Bruch zu x (Nenner bis 100), z. B. 7/3; null, wenn x eine ganze
+ * Zahl ist oder mit höchstens zwei Nachkommastellen genau geschrieben werden kann.
+ */
+export function asFraction(x: number): { num: number; den: number } | null {
+  if (Math.abs(x * 100 - Math.round(x * 100)) < 1e-7) return null;
+  for (let den = 3; den <= 100; den++) {
+    const num = Math.round(x * den);
+    if (Math.abs(x - num / den) < 1e-10) return { num, den };
+  }
+  return null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Zahlenstrahl umformen: was passiert mit der Reihenfolge?            */
+/* ------------------------------------------------------------------ */
+
+export type Op = 'plus' | 'minus' | 'mal' | 'durch';
+export type Order = '<' | '>' | '=';
+
+/** Ergebnis der Operation; null beim Teilen durch 0. */
+export function applyOp(v: number, op: Op, k: number): number | null {
+  if (op === 'plus') return v + k;
+  if (op === 'minus') return v - k;
+  if (op === 'mal') return v * k;
+  return k === 0 ? null : v / k;
+}
+
+export function order(a: number, b: number): Order {
+  return Math.abs(a - b) < 1e-9 ? '=' : a < b ? '<' : '>';
+}
+
+/** Dreht sich das Zeichen? Nur beim Multiplizieren oder Dividieren mit einer negativen Zahl. */
+export function reverses(op: Op, k: number): boolean {
+  return (op === 'mal' || op === 'durch') && k < 0;
 }

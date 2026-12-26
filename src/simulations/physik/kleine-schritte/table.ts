@@ -17,13 +17,18 @@ export interface TableSpec {
 export const ROW_H = 19;
 export const tableHeight = (rows: number): number => (rows + 1) * ROW_H + 6;
 
-/** Zeigt die Zeilen, die in die Höhe passen; bei mehr Zeilen die ersten, „⋮“ und die letzten. */
-export function visibleRows(total: number, height: number): number[] {
+/** Zeigt die Zeilen, die in die Höhe passen; bei mehr Zeilen die ersten, „⋮“ und die letzten. Die Zeile `active` bleibt immer sichtbar. */
+export function visibleRows(total: number, height: number, active?: number): number[] {
   const fit = Math.max(3, Math.floor((height - 6) / ROW_H) - 1);
   if (total <= fit) return Array.from({ length: total }, (_, i) => i);
   const head = 2;
   const tail = Math.max(1, fit - head - 1);
-  return [...Array.from({ length: head }, (_, i) => i), -1, ...Array.from({ length: tail }, (_, i) => total - tail + i)];
+  const rows = [...Array.from({ length: head }, (_, i) => i), -1, ...Array.from({ length: tail }, (_, i) => total - tail + i)];
+  // Fiele die gewählte Zeile in die Lücke, tritt sie an die Stelle der ersten Zeile danach
+  if (active === undefined || active < 0 || rows.includes(active)) return rows;
+  if (active === head) [rows[head], rows[head + 1]] = [active, -1];
+  else rows[head + 1] = active;
+  return rows;
 }
 
 export function drawTable(v: View, r: Rect, t: TableSpec): number {
@@ -33,7 +38,7 @@ export function drawTable(v: View, r: Rect, t: TableSpec): number {
   const sum = widths.reduce((a, b) => a + b, 0);
   const xs: number[] = [r.x];
   for (let i = 0; i < n; i++) xs.push(xs[i]! + (widths[i]! / sum) * r.w);
-  const list = visibleRows(t.rows.length, r.h);
+  const list = visibleRows(t.rows.length, r.h, t.active ?? t.cell?.[0]);
   const h = (list.length + 1) * ROW_H + 4;
   g.save();
   roundRect(g, r.x, r.y, r.w, h, 8);

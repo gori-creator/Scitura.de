@@ -263,3 +263,61 @@ export function expandBracket(k: number, t: readonly number[]): number[] {
 export function sumText(t: readonly number[]): string {
   return t.map((x, i) => (i === 0 ? fmtInt(x) : x < 0 ? ` − ${-x}` : ` + ${x}`)).join('');
 }
+
+/* ------------------------------------------------------------------ */
+/* Alltag: Situationen                                                 */
+/* ------------------------------------------------------------------ */
+
+export const SCENE_IDS = ['temp', 'tauch', 'lift', 'konto'] as const;
+export type SceneId = (typeof SCENE_IDS)[number];
+/** Unbekannte Werte aus Links fallen auf die Temperatur zurück. */
+export const sceneOf = (x: string): SceneId => (SCENE_IDS.includes(x as SceneId) ? (x as SceneId) : 'temp');
+
+/* ------------------------------------------------------------------ */
+/* Plättchen: Addieren und Subtrahieren                                */
+/* ------------------------------------------------------------------ */
+
+export type Op = 'plus' | 'minus';
+
+export interface Chips {
+  pos: number;
+  neg: number;
+}
+
+export interface ChipPlan {
+  /** Plättchen der ersten Zahl */
+  start: Chips;
+  /** Nullpaare, die nötig sind, damit man genug wegnehmen kann (nur beim Subtrahieren) */
+  zeroPairs: number;
+  /** Plättchen, die dazukommen (plus) bzw. weggenommen werden (minus) */
+  change: Chips;
+  /** Stand danach, noch mit Nullpaaren */
+  end: Chips;
+  /** Nullpaare, die sich am Ende aufheben */
+  cancel: number;
+  result: number;
+}
+
+const chipsOf = (x: number): Chips => ({ pos: Math.max(0, x), neg: Math.max(0, -x) });
+
+/**
+ * Plättchenmodell: a + b legt die Plättchen von b dazu; a − b nimmt sie weg und
+ * legt vorher, falls nötig, Nullpaare (+1 und −1) dazu, die den Wert nicht ändern.
+ */
+export function chipPlan(a: number, op: Op, b: number): ChipPlan {
+  const start = chipsOf(a);
+  const change = chipsOf(b);
+  let zeroPairs = 0;
+  let end: Chips;
+  if (op === 'plus') end = { pos: start.pos + change.pos, neg: start.neg + change.neg };
+  else {
+    zeroPairs = Math.max(0, change.pos - start.pos, change.neg - start.neg);
+    end = { pos: start.pos + zeroPairs - change.pos, neg: start.neg + zeroPairs - change.neg };
+  }
+  const cancel = Math.min(end.pos, end.neg);
+  const result = end.pos - end.neg || 0;
+  return { start, zeroPairs, change, end, cancel, result };
+}
+
+/** a − b als a + (Gegenzahl von b): Zahl, die nach dem Umformen addiert wird. */
+export const addend = (op: Op, b: number): number => (op === 'plus' ? b : -b || 0);
