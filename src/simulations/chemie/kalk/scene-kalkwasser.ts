@@ -134,20 +134,21 @@ function drawExperiment(v: View, r: Rect, s: LimeViewState, st: LimeState): void
     const chartH = !s.simple && area.h > 330 ? Math.min(100, area.h * 0.26) : 0;
     const top: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - noteH - chartH - (chartH ? 8 : 0) };
     // links Reagenzglas mit Gasquelle und Text, rechts Zoom mit Teilchen
-    const leftW = Math.min(top.w * 0.46, 230);
-    const tx = top.x + 34;
+    const leftW = Math.min(top.w * (top.w < 360 ? 0.5 : 0.46), 230);
+    const tx = top.x + (top.w < 360 ? 24 : 34);
     const base = top.y + top.h - 6;
     const th = Math.max(80, Math.min(top.h - 64, 230));
     const bub = s.bubble !== null ? Math.sin(Math.PI * Math.min(1, s.bubble)) : 0;
     const geo = drawLimeTube(v, tx, base, th, st.turbid, bub, v.time, st.turbid);
     drawGasIcon(v, { x: geo.x - 22, y: geo.top - 58, w: 44, h: 36 }, s.gas);
     const f = v.fmt;
-    const colX = tx + 40;
+    const colX = tx + (top.w < 360 ? 28 : 40);
     const colW = top.x + leftW - colX;
     let ty = Math.max(top.y + 4, geo.top - 50);
     const gasName = loc(v, GAS[s.gas].name);
-    const nameSize = measure(v, gasName, 13, 700) <= colW ? 13 : Math.max(10.5, (13 * colW) / measure(v, gasName, 13, 700));
-    ty += paragraph(v, gasName, colX, ty, colW, { size: nameSize, weight: 700, maxH: 36 }) + 2;
+    const nameSize = measure(v, gasName, 13, 700) <= colW ? 13 : (12.6 * colW) / measure(v, gasName, 13, 700);
+    // passt der Name auch klein nicht (Handy), bleibt er weg: Er steht auf der Kachel
+    if (nameSize >= 11) ty += paragraph(v, gasName, colX, ty, colW, { size: nameSize, weight: 700, maxH: 36 }) + 2;
     ty += paragraph(v, loc(v, GAS[s.gas].how), colX, ty, colW, { size: 11.5, color: v.th.muted, maxH: 30 }) + 8;
     if (!s.simple) ty += paragraph(v, T(v, `je Portion ${f.num(GAS[s.gas].portion, 0)} mL Gas`, `${f.num(GAS[s.gas].portion, 0)} mL gas per portion`), colX, ty, colW, { size: 11.5, color: v.th.muted, maxH: 30 }) + 4;
     paragraph(v, T(v, `${s.presses} von ${s.max} Portionen`, `${s.presses} of ${s.max} portions`), colX, ty, colW, { size: 12.5, weight: 650, maxH: 34 });

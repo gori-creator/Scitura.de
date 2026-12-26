@@ -8,7 +8,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, type View } from './common';
-import { drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, drawWatchGlass, milkColor, safetyNote, safetyNoteH, waterColor, whiteColor } from './devices';
+import { drawBench, drawBottle, drawBubbles, drawDrop, drawKettle, drawTiles, plate, drawWatchGlass, milkColor, safetyNote, safetyNoteH, waterColor, whiteColor } from './devices';
 import {
   ease,
   EVAP_ML,
@@ -189,10 +189,13 @@ function drawExperiment(v: View, r: Rect, s: HardViewState): void {
 
 function drawEvap(v: View, r: Rect, s: HardViewState): void {
   const p = s.anim !== null ? ease(s.anim) : s.ran ? 1 : 0;
-  const cx = r.x + r.w * 0.38;
-  const gw = Math.min(r.w * 0.5, 220);
-  const burnerH = Math.min(80, r.h * 0.32);
-  const base = r.y + r.h - burnerH - 20;
+  const table = drawBench(v, r);
+  // Dreifuß so groß, wie Höhe und Breite zulassen
+  const th = Math.min((table - r.y) * 0.92, r.w * 0.82, 330);
+  const cx = r.x + Math.max(r.w * 0.34, th * 0.42);
+  const gw = th * 0.62;
+  const burnerH = th * 0.5;
+  const base = table - burnerH - 18;
   const g = v.g;
   const mg = residueMg(s.id);
   const tri = v.image('dreifuss');
@@ -200,9 +203,8 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
   const photoTri = !!tri && tri.width > 0;
   if (photoTri) {
     // Füße auf dem Tisch, das Drahtnetz knapp über der Brennermündung
-    const th = Math.min(r.h, 1.5 * (burnerH + 24));
     const tw = (th * tri!.width) / tri!.height;
-    const ty = r.y + r.h - th;
+    const ty = table - th;
     g.drawImage(tri!, cx - tw / 2, ty, tw, th);
     // Öffnung der Schale (Anteile des Fotos 640 × 448): Mitte (316, 42), Halbachsen 120 × 15
     const k = tw / 640;
@@ -226,7 +228,7 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
     }
     g.restore();
     const burnImg = v.image('brenner');
-    drawGasBurner(g, { x: cx, y: r.y + r.h - 2, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? 20 : 0, time: v.time, hose: -1, image: burnImg });
+    drawGasBurner(g, { x: cx, y: table, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? burnerH * 0.24 : 0, time: v.time, hose: -1, image: burnImg });
   } else {
   // Dreifuß mit Drahtnetz
   g.save();
@@ -236,25 +238,26 @@ function drawEvap(v: View, r: Rect, s: HardViewState): void {
   g.moveTo(cx - gw * 0.42, base + 4);
   g.lineTo(cx + gw * 0.42, base + 4);
   g.moveTo(cx - gw * 0.36, base + 4);
-  g.lineTo(cx - gw * 0.42, r.y + r.h - 2);
+  g.lineTo(cx - gw * 0.42, table);
   g.moveTo(cx + gw * 0.36, base + 4);
-  g.lineTo(cx + gw * 0.42, r.y + r.h - 2);
+  g.lineTo(cx + gw * 0.42, table);
   g.stroke();
   g.restore();
   drawWatchGlass(v, cx, base, gw, 1 - p, (Math.min(1, mg / 40) * p));
-  drawGasBurner(g, { x: cx, y: r.y + r.h - 2, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? 20 : 0, time: v.time, hose: -1, image: v.image('brenner') });
+  drawGasBurner(g, { x: cx, y: table, h: burnerH, theme: v.th, air: 0.7, flame: s.anim !== null ? burnerH * 0.24 : 0, time: v.time, hose: -1, image: v.image('brenner') });
   }
   const f = v.fmt;
-  const tx = cx + gw * 0.55 + 10;
-  if (tx < r.x + r.w - 60) {
+  const tx = cx + gw * 0.55 + 6;
+  const room = r.x + r.w - tx - 6;
+  if (room >= 70) {
     const ml = (1 - p) * EVAP_ML;
-    let ty = r.y + 10;
-    ty += paragraph(v, T(v, `Wasser: ${f.num(ml, 0)} mL`, `water: ${f.num(ml, 0)} mL`), tx, ty, r.x + r.w - tx, { size: 12.5, weight: 650, maxH: 20 }) + 6;
+    let ty = r.y + 8;
+    ty += plate(v, T(v, `Wasser: ${f.num(ml, 0)} mL`, `water: ${f.num(ml, 0)} mL`), tx, ty, room, { weight: 650 }) + 6;
     if (p >= 1) {
       const txt = mg >= 1 ? T(v, `Kalkrand${s.simple ? '' : `: ${f.num(mg, 0)} mg`}`, `lime ring${s.simple ? '' : `: ${f.num(mg, 0)} mg`}`) : T(v, 'kein Rand', 'no ring');
-      ty += paragraph(v, txt, tx, ty, r.x + r.w - tx, { size: 13, weight: 700, color: mg >= 1 ? v.th.text : v.th.muted, maxH: 40 }) + 8;
+      ty += plate(v, txt, tx, ty, room, { size: 13, weight: 700, color: mg >= 1 ? v.th.text : v.th.muted }) + 6;
     }
-    if (!s.simple) paragraph(v, T(v, `${EVAP_ML} mL Probe (im Versuch nur ein paar mL; hier hochgerechnet)`, `${EVAP_ML} mL sample (in practice a few mL; scaled up here)`), tx, Math.max(ty, r.y + 80), r.x + r.w - tx, { size: 11, color: v.th.muted, maxH: 46 });
+    if (!s.simple) plate(v, T(v, `${EVAP_ML} mL Probe (im Versuch nur ein paar mL; hier hochgerechnet)`, `${EVAP_ML} mL sample (in practice a few mL; scaled up here)`), tx, ty, room, { size: 11, color: v.th.muted });
   }
 }
 
@@ -420,7 +423,8 @@ function drawGauge(v: View, r: Rect, c: number, simple: boolean): void {
     const tw = measure(v, txt, 12, 700);
     const lx = Math.max(r.x, Math.min(r.x + r.w - tw, X(c) - tw / 2));
     label(v, txt, lx, r.y + 2, { size: 12, weight: 700, halo: true });
-    label(v, v.fmt.num(SOFT_MAX, 1), X(SOFT_MAX), y + h + 9, { size: 10, align: 'center', color: v.th.muted });
-    label(v, v.fmt.num(MEDIUM_MAX, 1), X(MEDIUM_MAX), y + h + 9, { size: 10, align: 'center', color: v.th.muted });
+    // wird es eng (Handy), stehen die Grenzwerte im Balken statt neben „mittel“
+    const tight = X(MEDIUM_MAX) - X(SOFT_MAX) < measure(v, words[1]![1], 11.5) + measure(v, v.fmt.num(MEDIUM_MAX, 1), 11) + 8;
+    for (const m of [SOFT_MAX, MEDIUM_MAX]) label(v, v.fmt.num(m, 1), X(m), tight ? y + h / 2 + 0.5 : y + h + 9, { size: 11, align: 'center', color: tight ? v.th.text : v.th.muted });
   }
 }

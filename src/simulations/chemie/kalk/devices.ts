@@ -6,7 +6,7 @@
  * Teilchen im Zoom, Warnhinweis.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawSphere, drawTestTube, drawVessel, mixColor, roundProfile, type TestTubeGeometry } from '../../../sim-core/chem';
+import { drawSphere, drawTestTube, drawVessel, mixColor, roundProfile, type TestTubeGeometry, drawLabBench } from '../../../sim-core/chem';
 import { label, measure, wrap, type View } from './common';
 import { hash } from './model';
 
@@ -838,5 +838,55 @@ export function bar(v: View, r: Rect, frac: number, color: string, text: string)
     g.fill();
   }
   g.restore();
-  label(v, text, r.x + 6, r.y + r.h / 2, { size: 12, weight: 650, halo: true });
+  // am Handy kleiner, damit der Satz in den Balken passt
+  let size = 12;
+  while (size > 11 && measure(v, text, size, 650) > r.w - 12) size -= 0.5;
+  label(v, text, r.x + 6, r.y + r.h / 2, { size, weight: 650, halo: true });
+}
+
+/**
+ * Labortisch hinter dem Versuch (Foto `bench`, sonst gezeichnet) im Bereich
+ * `area` einer Karte. Gibt die Höhe zurück, auf der Geräte stehen.
+ */
+export function drawBench(v: View, area: Rect): number {
+  const below = Math.max(30, Math.min(80, area.h * 0.2));
+  const top = area.y + area.h - below;
+  const g = v.g;
+  g.save();
+  roundRect(g, area.x, area.y, area.w, area.h, 8);
+  g.clip();
+  drawLabBench(g, { ...area, top, theme: v.th, image: v.image('bench') });
+  g.restore();
+  return top + below * 0.6;
+}
+
+/**
+ * Text auf deckender Plakette, damit er nicht auf dem Foto steht; bricht in
+ * `w` um. `x` ist je nach `align` linker Rand, Mitte oder rechter Rand, `y`
+ * die Oberkante (mit `up` die Unterkante). Gibt die Höhe zurück.
+ */
+export function plate(
+  v: View,
+  text: string,
+  x: number,
+  y: number,
+  w: number,
+  o: { size?: number; weight?: number; color?: string; align?: 'left' | 'center' | 'right'; up?: boolean } = {},
+): number {
+  const size = o.size ?? 12.5;
+  const weight = o.weight ?? 600;
+  const lines = wrap(v, text, w - 14, size, weight);
+  const lh = Math.round(size * 1.25);
+  const bw = Math.max(...lines.map((l) => measure(v, l, size, weight))) + 14;
+  const h = lines.length * lh + 8;
+  const left = o.align === 'center' ? x - bw / 2 : o.align === 'right' ? x - bw : x;
+  const g = v.g;
+  g.save();
+  const top = o.up ? y - h : y;
+  roundRect(g, left, top, bw, h, 7);
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  g.fill();
+  g.restore();
+  lines.forEach((l, i) => label(v, l, left + 7, top + 4 + lh * (i + 0.5), { size, weight, color: o.color }));
+  return h;
 }
