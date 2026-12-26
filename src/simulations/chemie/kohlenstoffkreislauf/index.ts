@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { drawAtom, mixColor, readAtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { drawAtom, readAtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   carbonateRel,
   checkTask,
@@ -43,7 +43,7 @@ const RUNS: Record<Scenario, YearState[]> = { hoch: run('hoch'), weiter: run('we
  */
 export default defineSimulation({
   id: 'kohlenstoffkreislauf',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.54 },
   // Fotos der Speicher (Runde 18), Schlüssel = Speicher-ID; ohne Foto bleibt die Info reiner Text
   images: {
     atm: 'kreislauf-atmosphaere.webp',
@@ -54,6 +54,8 @@ export default defineSimulation({
     fossil: 'kreislauf-fossil.webp',
     gestein: 'kreislauf-kalkstein.webp',
     muschel: 'muschelschale.webp',
+    werk: 'kohlekraftwerk.webp',
+    windrad: 'windrad.webp',
   },
   params: [
     {
@@ -170,6 +172,15 @@ export default defineSimulation({
       g.restore();
     }
 
+    function fitSize(s: string, size: number, weight: number, maxW: number): number {
+      const g = surface.g;
+      g.save();
+      g.font = `${weight} ${size}px ${th().font}`;
+      const w = g.measureText(s).width;
+      g.restore();
+      return w > maxW ? Math.max(11, (size * maxW) / w) : size;
+    }
+
     function para(t: string, x: number, y: number, maxW: number, fs: number, o: { color?: string; weight?: number } = {}): number {
       const g = surface.g;
       g.save();
@@ -177,9 +188,65 @@ export default defineSimulation({
       g.fillStyle = o.color ?? th().text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      const yy = wrapText(t, x, y, maxW, fs * 1.38);
+      // Zahl und Einheit nicht auf zwei Zeilen verteilen
+      const yy = wrapText(t.replace(/(\d) (%|Gt C|°C)/g, (_m, a: string, b: string) => `${a}\u00a0${b.replace(' ', '\u00a0')}`), x, y, maxW, fs * 1.38);
       g.restore();
       return yy;
+    }
+
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right' } = {}): void {
+      const g = surface.g;
+      const size = o.size ?? 13;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Bühne links (schmal: oben) und Rechenkarte daneben */
+    function split(W: number, H: number, wide: number, tall: number): { lab: Rect; card: Rect } {
+      const pad = 8;
+      if (W < 600) {
+        const h = Math.round(H * tall) - pad;
+        return { lab: { x: pad, y: pad, w: W - 2 * pad, h }, card: { x: pad, y: pad + h + 10, w: W - 2 * pad, h: H - h - 10 - 2 * pad } };
+      }
+      const w = Math.round(W * wide) - pad;
+      return { lab: { x: pad, y: pad, w, h: H - 2 * pad }, card: { x: pad + w + 12, y: pad, w: W - w - 12 - 2 * pad, h: H - 2 * pad } };
+    }
+
+    /** Foto füllt das Rechteck; ohne Foto eine Farbfläche. Im Dunkelmodus gedämpft */
+    function scene(key: string, r: Rect, fallback: string): void {
+      const g = surface.g;
+      const img = image(key);
+      g.save();
+      g.beginPath();
+      g.rect(r.x, r.y, r.w, r.h);
+      g.clip();
+      g.fillStyle = fallback;
+      g.fillRect(r.x, r.y, r.w, r.h);
+      if (img && key === 'fossil') {
+        // hohes, schmales Feld: Ausschnitt mit der Kohle statt der leeren Bildmitte
+        const sw = img.width * 0.38;
+        const sh = Math.min(img.height * 0.98, (sw * r.h) / r.w);
+        g.drawImage(img, 0, Math.max(0, img.height * 0.47 - sh * 0.52), sw, sh, r.x, r.y, r.w, r.h);
+      } else if (img) drawImageFit(g, img, r, 'cover');
+      if (th().dark) {
+        g.fillStyle = 'rgba(8, 14, 26, 0.35)';
+        g.fillRect(r.x, r.y, r.w, r.h);
+      }
+      g.restore();
     }
 
     interface Axes {
@@ -227,15 +294,22 @@ export default defineSimulation({
       return { X, Y, x0, y0, w, h };
     }
 
+    /** Pfeil mit hellem (dunkel: dunklem) Saum, damit er auf Fotos gut zu sehen ist */
     function arrow(x1: number, y1: number, x2: number, y2: number, w: number, color: string): void {
+      arrowRaw(x1, y1, x2, y2, w, color, th().dark ? '#0f1624' : '#ffffff');
+      arrowRaw(x1, y1, x2, y2, w, color, null);
+    }
+
+    function arrowRaw(x1: number, y1: number, x2: number, y2: number, w: number, color: string, halo: string | null): void {
       const g = surface.g;
       const a = Math.atan2(y2 - y1, x2 - x1);
       const hl = 7 + w * 1.2;
       g.save();
-      g.strokeStyle = color;
-      g.fillStyle = color;
-      g.lineWidth = w;
+      g.strokeStyle = halo ?? color;
+      g.fillStyle = halo ?? color;
+      g.lineWidth = halo ? w + 5 : w;
       g.lineCap = 'round';
+      g.lineJoin = 'round';
       g.beginPath();
       g.moveTo(x1, y1);
       g.lineTo(x2 - Math.cos(a) * hl * 0.8, y2 - Math.sin(a) * hl * 0.8);
@@ -246,6 +320,10 @@ export default defineSimulation({
       g.lineTo(x2 - Math.cos(a + 0.45) * hl, y2 - Math.sin(a + 0.45) * hl);
       g.closePath();
       g.fill();
+      if (halo) {
+        g.lineWidth = 5;
+        g.stroke();
+      }
       g.restore();
     }
 
@@ -253,153 +331,133 @@ export default defineSimulation({
     /* Kreislauf                                                      */
     /* -------------------------------------------------------------- */
 
-    const POS: Record<Exclude<ReservoirId, 'gestein'>, [number, number]> = {
-      atm: [0.5, 0.11],
-      pflanzen: [0.16, 0.44],
-      boden: [0.16, 0.84],
-      ozean: [0.84, 0.44],
-      tiefsee: [0.84, 0.84],
-      fossil: [0.5, 0.66],
+    /** Lage der Speicher im Landschaftsschnitt: Fläche und Schildmitte (Anteile der Bühne) */
+    const ZONES: { id: Exclude<ReservoirId, 'gestein'>; box: [number, number, number, number]; tag: [number, number]; fallback: string }[] = [
+      { id: 'atm', box: [0, 0, 1, 0.3], tag: [0.5, 0.085], fallback: '#8fbbe8' },
+      { id: 'pflanzen', box: [0, 0.3, 0.64, 0.33], tag: [0.21, 0.525], fallback: '#4d8a3c' },
+      { id: 'ozean', box: [0.64, 0.3, 0.36, 0.33], tag: [0.82, 0.485], fallback: '#2b8f9c' },
+      { id: 'boden', box: [0, 0.63, 0.37, 0.37], tag: [0.21, 0.9], fallback: '#7a5233' },
+      { id: 'fossil', box: [0.37, 0.63, 0.27, 0.37], tag: [0.505, 0.9], fallback: '#33302e' },
+      { id: 'tiefsee', box: [0.64, 0.63, 0.36, 0.37], tag: [0.82, 0.9], fallback: '#0b2f49' },
+    ];
+
+    /** Senkrechte Pfeile der Flüsse: x, Beginn und Ende als Anteile der Bühne */
+    const LANES: Record<string, [number, number, number]> = {
+      'atm-pflanzen': [0.16, 0.17, 0.44],
+      'pflanzen-atm': [0.27, 0.44, 0.17],
+      'pflanzen-atm-h': [0.385, 0.44, 0.17],
+      'boden-atm': [0.045, 0.76, 0.17],
+      'pflanzen-boden': [0.21, 0.6, 0.79],
+      'atm-ozean': [0.74, 0.17, 0.4],
+      'ozean-atm': [0.9, 0.4, 0.17],
+      'ozean-tiefsee': [0.74, 0.57, 0.8],
+      'tiefsee-ozean': [0.9, 0.8, 0.57],
     };
 
     function drawCycle(W: number, H: number): void {
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const dw = narrow ? W : W * 0.66;
-      const dh = narrow ? H * 0.58 : H - 10;
-      // drei Kästen nebeneinander müssen in die Zeichenfläche passen
-      const bw = narrow ? 100 : Math.min(136, (dw - 24) / 3 - 14);
-      const bh = narrow ? 46 : 54;
-      const fs = narrow ? 10.5 : 12;
-      // Fossile Speicher zwischen Pflanzen und Meer, damit sich nichts überdeckt (auch breit:
-      // in der alten Anordnung lag der Pfeil Böden → Atmosphäre hinter Pflanzen und Kohle)
-      const pos = (id: keyof typeof POS): [number, number] => ({ ...POS, pflanzen: [0, 0.47], ozean: [1, 0.47], fossil: [0.5, 0.47], boden: [0, 0.88], tiefsee: [1, 0.88] } as typeof POS)[id];
-      const at = (id: keyof typeof POS): [number, number] => [16 + bw / 2 + pos(id)[0] * (dw - 32 - bw), 8 + bh / 2 + pos(id)[1] * (dh - 16 - bh)];
+      const { lab: st, card } = split(W, H, 0.66, 0.62);
+      const fs = narrow ? 12 : 12.5;
       const sel = p.rv as ReservoirId;
       const nat = t.series[2]!;
       const hum = t.series[3]!;
-      // Pfeile
-      const edge = (a: [number, number], b: [number, number]): [number, number, number, number] => {
-        const dx = b[0] - a[0];
-        const dy = b[1] - a[1];
-        const k = (q: number, r: number) => Math.min(Math.abs(bw / 2 / (q || 1e-9)), Math.abs(bh / 2 / (r || 1e-9)));
-        const ka = k(dx, dy) + 0.02;
-        return [a[0] + dx * ka, a[1] + dy * ka, b[0] - dx * ka, b[1] - dy * ka];
+      const PX = (f: number) => st.x + f * st.w;
+      const PY = (f: number) => st.y + f * st.h;
+      g.save();
+      roundRect(g, st.x, st.y, st.w, st.h, 12);
+      g.clip();
+      const rect = (b: [number, number, number, number]): Rect => ({ x: PX(b[0]), y: PY(b[1]), w: b[2] * st.w + 0.5, h: b[3] * st.h + 0.5 });
+      for (const z of ZONES) scene(z.id, rect(z.box), z.fallback);
+      // Trennlinien zwischen den Speichern
+      g.strokeStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.85);
+      g.lineWidth = 2;
+      for (const z of ZONES) {
+        const b = rect(z.box);
+        g.strokeRect(b.x, b.y, b.w, b.h);
+      }
+      const selZone = ZONES.find((z) => z.id === sel);
+      if (selZone) {
+        const b = rect(selZone.box);
+        g.strokeStyle = t.series[0]!;
+        g.lineWidth = 4;
+        roundRect(g, b.x + 2, b.y + 2, b.w - 4, b.h - 4, 10);
+        g.stroke();
+      }
+      // Flüsse
+      const flow = (gt: number, human: boolean, x: number, y1: number, y2: number, at = 0.5): void => {
+        arrow(PX(x), PY(y1), PX(x), PY(y2), Math.max(2.5, Math.sqrt(gt) * (narrow ? 0.75 : 0.95)), human ? hum : nat);
+        pill(num(gt, 0), PX(x), PY(y1 + (y2 - y1) * at), { size: fs, color: human ? hum : t.text });
       };
-      const pairs = new Map<string, number>();
-      // Flusszahl an eine freie Stelle des Pfeils: nicht in einem Kasten, nicht auf einer anderen Zahl
-      const placed: [number, number][] = [];
-      const free = (x: number, y: number) =>
-        (Object.keys(POS) as (keyof typeof POS)[]).every((id) => {
-          const [cx, cy] = at(id);
-          return Math.abs(x - cx) > bw / 2 + fs * 1.2 || Math.abs(y - cy) > bh / 2 + fs * 0.8;
-        }) && placed.every(([px, py]) => Math.abs(x - px) > fs * 2.4 || Math.abs(y - py) > fs * 1.5);
       for (const f of FLUXES) {
         if (f.human && !p.mh) continue;
-        if (f.from === 'gestein' || f.to === 'gestein') continue;
-        const a = at(f.from as keyof typeof POS);
-        const b = at(f.to as keyof typeof POS);
-        const key = [f.from, f.to].sort().join('-');
-        const n = pairs.get(key) ?? 0;
-        pairs.set(key, n + 1);
-        const hasBack = FLUXES.some((o) => o.from === f.to && o.to === f.from && (!o.human || p.mh));
-        // Normale bezogen auf die sortierte Richtung, damit Hin- und Rückpfeil auseinanderliegen
-        const [ca, cb] = f.from < f.to ? [a, b] : [b, a];
-        const len = Math.hypot(cb[0] - ca[0], cb[1] - ca[1]);
-        const nx = -(cb[1] - ca[1]) / len;
-        const ny = (cb[0] - ca[0]) / len;
-        const side = f.from < f.to ? 1 : -1;
-        const off = (hasBack || n > 0 ? side * 11 : 0) + (f.human && n > 0 ? side * 16 : 0);
-        const [x1, y1, x2, y2] = edge(a, b);
-        const w = Math.max(1.5, Math.sqrt(f.gt) * (narrow ? 0.7 : 0.85));
-        const col = f.human ? hum : withAlpha(nat, 0.85);
-        if (f.from === 'boden' && f.to === 'atm') {
-          // Außen herum: Der Rückfluss bleibt links von den Pflanzenkästen.
-          const lane = 7;
-          const startX = a[0] - bw / 2 - 3;
-          const endX = b[0] - bw / 2 - 4;
-          g.save();
-          g.strokeStyle = col;
-          g.lineWidth = w;
-          g.lineJoin = 'round';
-          g.lineCap = 'round';
-          g.beginPath();
-          g.moveTo(startX, a[1]);
-          g.lineTo(lane, a[1]);
-          g.lineTo(lane, b[1]);
-          g.lineTo(endX - 18, b[1]);
-          g.stroke();
-          g.restore();
-          arrow(endX - 19, b[1], endX, b[1], w, col);
-          const my = (at('pflanzen')[1] + a[1]) / 2;
-          text(num(f.gt, 0), lane + 9, my, { size: fs, weight: 700, color: t.text, base: 'middle' });
-          placed.push([lane + 16, my]);
+        if (f.from === 'fossil') {
+          // Kohle, Öl und Gas gehen erst ins Kraftwerk, von dort als CO₂ in die Luft
+          const wh = st.h * 0.27;
+          const img = image('werk');
+          const ww = wh * 1.5;
+          const wx = PX(0.505) - ww * 0.5;
+          const wy = PY(0.645) - wh;
+          if (img) g.drawImage(img, wx, wy, ww, wh);
+          else {
+            g.fillStyle = '#6f7884';
+            g.fillRect(wx + ww * 0.25, wy + wh * 0.5, ww * 0.5, wh * 0.45);
+            g.fillRect(wx + ww * 0.7, wy + wh * 0.05, ww * 0.07, wh * 0.9);
+          }
+          arrow(PX(0.505), PY(0.76), PX(0.505), PY(0.655), Math.sqrt(f.gt) * 0.95, hum);
+          const cx = (wx + ww * 0.735 - st.x) / st.w;
+          flow(f.gt, true, cx, 0.375, 0.17, 0.45);
           continue;
         }
-        arrow(x1 + nx * off, y1 + ny * off, x2 + nx * off, y2 + ny * off, w, col);
-        const lo = off === 0 ? 16 : off + Math.sign(off) * 12;
-        const tPos = [0.5, 0.35, 0.65, 0.25, 0.75].find((q) => free(x1 + (x2 - x1) * q + nx * lo, y1 + (y2 - y1) * q + ny * lo)) ?? 0.5;
-        const mx = x1 + (x2 - x1) * tPos + nx * lo;
-        const my = y1 + (y2 - y1) * tPos + ny * lo;
-        placed.push([mx, my]);
-        g.save();
-        g.fillStyle = withAlpha(t.bg, 0.85);
-        g.fillRect(mx - fs * 1.1, my - fs * 0.7, fs * 2.2, fs * 1.4);
-        g.restore();
-        text(num(f.gt, 0), mx, my, { size: fs, weight: 700, color: f.human ? hum : t.text, align: 'center', base: 'middle' });
+        const lane = LANES[`${f.from}-${f.to}${f.human ? '-h' : ''}`];
+        if (lane) flow(f.gt, !!f.human, ...lane, f.from === 'boden' ? 0.62 : 0.5);
       }
-      // Speicher
-      for (const id of Object.keys(POS) as (keyof typeof POS)[]) {
-        const r = reservoirById(id);
-        const [cx, cy] = at(id);
-        g.save();
-        roundRect(g, cx - bw / 2, cy - bh / 2, bw, bh, 8);
-        g.fillStyle = id === sel ? withAlpha(t.series[0]!, 0.18) : t.bg;
-        g.fill();
-        g.strokeStyle = id === sel ? t.series[0]! : t.axis;
-        g.lineWidth = id === sel ? 2.5 : 1.2;
-        g.stroke();
-        g.restore();
-        g.save();
-        g.font = `700 ${fs + 0.5}px ${t.font}`;
-        const nw = g.measureText(r.name[lang()]).width;
-        g.restore();
-        // Name passt nicht in den Kasten (Schrift mindestens 11 px): kürzere Fassung
-        const shortName = id === 'ozean' ? tx('Meer (oben)', 'surface ocean') : id === 'fossil' ? tx('Kohle, Öl, Gas', 'coal, oil, gas') : r.name[lang()];
-        const name = (nw * 11) / (fs + 0.5) > bw - 8 ? shortName : r.name[lang()];
-        g.save();
-        g.font = `700 ${fs + 0.5}px ${t.font}`;
-        const nw2 = g.measureText(name).width;
-        g.restore();
-        const nfs = nw2 > bw - 8 ? ((fs + 0.5) * (bw - 8)) / nw2 : fs + 0.5;
-        text(name, cx, cy - bh * 0.12, { size: nfs, weight: 700, align: 'center' });
+      // Schilder der Speicher
+      for (const z of ZONES) {
+        const r = reservoirById(z.id);
         const now = r.pre + (p.mh ? r.delta : 0);
-        const dtxt = p.mh && r.delta !== 0 ? ` (${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta), 0)})` : '';
-        const vfs = narrow && dtxt ? fs - 1.5 : fs - 0.5;
-        // Wert zu breit: Einheit weglassen (steht in der Info daneben)
-        let val = `${num(now, 0)} Gt C${dtxt}`;
-        g.save();
-        g.font = `600 ${Math.max(11, vfs)}px ${t.font}`;
-        if (g.measureText(val).width > bw - 6) val = `${num(now, 0)}${dtxt}`;
-        g.restore();
-        text(val, cx, cy + bh * 0.3, { size: vfs, weight: 600, color: p.mh && r.delta !== 0 ? hum : t.muted, align: 'center' });
+        const changed = p.mh && r.delta !== 0;
+        const val = `${num(now, 0)}${narrow ? '' : ' Gt C'}${changed ? ` (${r.delta > 0 ? '+' : '−'}${num(Math.abs(r.delta), 0)})` : narrow ? ' Gt C' : ''}`;
+        let name = r.name[lang()];
+        const maxW = Math.min(z.box[2] * st.w, 150) - 14;
+        g.font = `700 ${fs + 0.5}px ${t.font}`;
+        if (g.measureText(name).width > maxW) name = z.id === 'ozean' ? tx('Meer (oben)', 'surface ocean') : z.id === 'fossil' ? (narrow ? tx('Kohle, Öl', 'coal, oil') : tx('Kohle, Öl, Gas', 'coal, oil, gas')) : name;
+        const nw = g.measureText(name).width;
+        g.font = `600 ${fs}px ${t.font}`;
+        const w = Math.max(nw, g.measureText(val).width) + 14;
+        const h = fs * 3.1;
+        const cx = PX(z.tag[0]);
+        const cy = PY(z.tag[1]);
+        roundRect(g, cx - w / 2, cy - h / 2, w, h, 8);
+        g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.93);
+        g.fill();
+        if (z.id === sel) {
+          g.strokeStyle = t.series[0]!;
+          g.lineWidth = 2.5;
+          g.stroke();
+        }
+        text(name, cx, cy - fs * 0.22, { size: fs + 0.5, weight: 700, align: 'center', color: z.id === sel ? t.series[0] : t.text });
+        text(val, cx, cy + fs * 1.05, { size: fs, weight: 600, align: 'center', color: changed ? hum : t.muted });
       }
+      g.restore();
+      drawCard(g, card, t, t.series[0]!);
 
       // Info
-      const bx = narrow ? 16 : W * 0.68;
-      const bwid = narrow ? W - 32 : W * 0.3;
-      let y = narrow ? dh + 22 : 30;
+      const bx = card.x + 12;
+      const bwid = card.w - 24;
+      let y = card.y + (narrow ? 22 : 26);
       const r = reservoirById(sel);
       // Foto des Speichers: breit oben in der Spalte, schmal klein rechts neben Name und Werten
-      const img = ctx.images.get(sel) as (CanvasImageSource & { width: number; height: number }) | null;
+      // Schmal nur für den Kalkstein: Er kommt im Landschaftsschnitt nicht vor
+      const img = !narrow || sel === 'gestein' ? image(sel) : null;
       let headW = bwid;
       let photoBottom = 0;
       if (img) {
         const pw = narrow ? Math.min(110, bwid * 0.34) : bwid;
-        const ph = narrow ? pw / 1.5 : Math.min(pw / 1.5, H * 0.27);
+        const ph = narrow ? pw / 1.5 : Math.min(pw / 1.5, H * 0.22);
         const px = narrow ? bx + bwid - pw : bx;
-        const py = narrow ? y - 12 : y - 14;
+        const py = y - 14;
         g.save();
         roundRect(g, px, py, pw, ph, 8);
         g.clip();
@@ -434,7 +492,7 @@ export default defineSimulation({
       text(natFits ? natLong : tx('natürlich (Gt C/Jahr)', 'natural (Gt C/yr)'), bx + 30, y - 3, { size: fs, weight: 500 });
       text(tx('menschlich verursacht', 'caused by humans'), bx + 30, y + fs * 1.4 - 3, { size: fs, weight: 500 });
       y += fs * 2.8 + 4;
-      if (!narrow || y < H - 20)
+      if (!narrow || y + 4 * fs * 1.38 < card.y + card.h)
         para(
           p.mh
             ? tx('Die natürlichen Flüsse sind riesig, aber fast ausgeglichen. Die 11 Gt C aus Verbrennung und Rodung bringen das Gleichgewicht durcheinander.', 'The natural fluxes are huge but almost balanced. The 11 Gt C from burning and clearing upset the balance.')
@@ -455,24 +513,26 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const fs = narrow ? 10.5 : 11.5;
+      const fs = 12;
+      const { lab: st, card } = split(W, H, 0.62, 0.56);
+      drawCard(g, st, t, t.series[0]!);
+      drawCard(g, card, t, t.series[0]!);
       const cur = sc();
       const ys = yearState();
       const j = ys.year;
-      const gx = narrow ? 46 : 54;
-      const gw = narrow ? W - gx - 14 : W * 0.6 - gx;
-      const total = narrow ? H * 0.64 : H - 34;
-      const gap = 2 * fs + 12;
-      const gh = (total - 2 * gap - 20) / 3;
+      const gx = st.x + 38;
+      const gw = st.w - 38 - 20;
+      const gap = 2 * fs + (narrow ? 8 : 12);
+      const gh = (st.h - 2 * gap - 26 - 38) / 3;
       const charts: { key: 'emission' | 'ppm' | 'dT'; label: string; range: [number, number]; ticks: number[]; dec: number }[] = [
         { key: 'emission', label: tx('Emissionen in Gt C pro Jahr', 'emissions in Gt C per year'), range: [-2, 28], ticks: [0, 10, 20], dec: 0 },
         { key: 'ppm', label: tx('CO₂ in der Luft in ppm', 'CO₂ in the air in ppm'), range: [250, 720], ticks: [300, 400, 500, 600, 700], dec: 0 },
         { key: 'dT', label: tx('Erwärmung in °C seit 1850', 'warming in °C since 1850'), range: [0, 4], ticks: [0, 1, 2, 3, 4], dec: 0 },
       ];
       charts.forEach((c, k) => {
-        const y0 = 18 + k * (gh + gap);
+        const y0 = st.y + 26 + k * (gh + gap);
         const last = k === 2;
-        const A = axes(gx, y0, gw, gh, [1850, 2100], c.range, last ? [1850, 1900, 1950, 2000, 2050, 2100] : [], c.ticks, last ? tx('Jahr', 'year') : '', c.label, fs, (v) => String(v), (v) => num(v, c.dec));
+        const A = axes(gx, y0, gw, gh, [1850, 2100], c.range, last ? (narrow ? [1850, 1900, 1950, 2000, 2050] : [1850, 1900, 1950, 2000, 2050, 2100]) : [], c.ticks, last ? tx('Jahr', 'year') : '', c.label, fs, (v) => String(v), (v) => num(v, c.dec));
         g.save();
         g.beginPath();
         g.rect(A.x0, A.y0 - 2, A.w, A.h + 4);
@@ -525,12 +585,51 @@ export default defineSimulation({
         g.fill();
         g.restore();
         // heute
-        if (k === 0) text(tx('heute', 'today'), A.X(2025), A.y0 + 10, { size: fs - 1, weight: 600, color: t.muted, align: 'center' });
+        if (k === 0) text(tx('heute', 'today'), A.X(2025), A.y0 + 10, { size: fs, weight: 600, color: t.muted, align: 'center' });
       });
       // Text
-      const bx = narrow ? 16 : W * 0.64;
-      const bw = narrow ? W - 32 : W * 0.34;
-      let y = narrow ? total + 44 : 34;
+      // Bild zur Emission: je 5 Gt C pro Jahr ein Kraftwerk, eingesparte Emissionen als Windräder
+      const pic: Rect = { x: card.x + 8, y: card.y + 8, w: card.w - 16, h: narrow ? 72 : Math.round(card.h * 0.3) };
+      g.save();
+      roundRect(g, pic.x, pic.y, pic.w, pic.h, 8);
+      g.clip();
+      scene('atm', { x: pic.x, y: pic.y - pic.h * 0.5, w: pic.w, h: pic.h * 1.5 }, '#8fbbe8');
+      g.fillStyle = t.dark ? '#2c4a2a' : '#7ea85f';
+      g.fillRect(pic.x, pic.y + pic.h * 0.86, pic.w, pic.h * 0.14);
+      const plants = Math.max(0, Math.round(ys.emission / 5));
+      const saved = j > 2025 ? Math.max(0, Math.min(5, Math.round((11 - ys.emission) / 2.2))) : 0;
+      const werk = image('werk');
+      const rad = image('windrad');
+      const slots = plants * 1.5 + saved * 0.6;
+      const ph = Math.min(pic.h * 0.72, (pic.w - 16) / Math.max(1.5, slots));
+      let px = pic.x + (pic.w - slots * ph) / 2;
+      const ground = pic.y + pic.h * 0.94;
+      for (let i = 0; i < plants; i++) {
+        if (werk) g.drawImage(werk, px, ground - ph, ph * 1.5, ph);
+        else {
+          g.fillStyle = '#6f7884';
+          g.fillRect(px + ph * 0.3, ground - ph * 0.5, ph * 0.75, ph * 0.5);
+          g.fillRect(px + ph * 1.1, ground - ph * 0.95, ph * 0.12, ph * 0.95);
+        }
+        px += ph * 1.5;
+      }
+      for (let i = 0; i < saved; i++) {
+        if (rad) g.drawImage(rad, px, ground - ph * 0.9, ph * 0.6, ph * 0.9);
+        else {
+          g.fillStyle = '#eef2f6';
+          g.fillRect(px + ph * 0.28, ground - ph * 0.6, ph * 0.04, ph * 0.6);
+        }
+        px += ph * 0.6;
+      }
+      g.restore();
+      const bx = card.x + 14;
+      const bw = card.w - 28;
+      let y = pic.y + pic.h + 14;
+      if (plants > 0) {
+        text(tx('1 Kraftwerk = 5 Gt C pro Jahr', '1 power plant = 5 Gt C per year'), bx + bw / 2, y, { size: 12, weight: 600, color: t.muted, align: 'center' });
+        y += 10;
+      }
+      y += narrow ? 12 : 16;
       y = para(`${j}: ${SC_LABEL[cur][lang()]}`, bx, y, bw, narrow ? 13.5 : 15, { weight: 700, color: t.series[0] });
       const rows: [string, string][] = [
         [tx('Emission', 'emission'), `${num(ys.emission, 1)} Gt C/${tx('Jahr', 'year')}`],
@@ -570,53 +669,69 @@ export default defineSimulation({
       const ppm = Math.max(PPM_PRE, p.co2);
       const pH = oceanPH(ppm);
       const carb = carbonateRel(ppm);
-      const sw = narrow ? W : W * 0.56;
-      const sh = narrow ? H * 0.5 : H - 20;
-      const sea = sh * 0.36;
-      // Luft und Wasser
+      const { lab: st, card } = split(W, H, 0.58, 0.5);
+      const sea = st.y + st.h * 0.36;
+      const bottom = st.y + st.h;
       g.save();
-      g.fillStyle = withAlpha(t.series[0]!, 0.07);
-      g.fillRect(10, 10, sw - 20, sea - 10);
-      g.fillStyle = withAlpha(t.series[0]!, 0.22);
-      g.fillRect(10, sea, sw - 20, sh - sea);
-      g.restore();
+      roundRect(g, st.x, st.y, st.w, st.h, 12);
+      g.clip();
+      // Luft, Wasser und Meeresboden
+      scene('atm', { x: st.x, y: st.y, w: st.w, h: sea - st.y }, '#8fbbe8');
+      const floorY = sea + (bottom - sea) * 0.3;
+      scene('tiefsee', { x: st.x, y: floorY, w: st.w, h: bottom - floorY }, '#0b2f49');
+      const water = g.createLinearGradient(0, sea, 0, bottom);
+      const near = t.dark ? '#2f7f9d' : '#6cc0d8';
+      const deep = t.dark ? '#17506c' : '#3390b3';
+      water.addColorStop(0, near);
+      water.addColorStop(0.3, deep);
+      water.addColorStop(0.6, withAlpha(deep, 0.55));
+      water.addColorStop(1, withAlpha(deep, 0.3));
+      g.fillStyle = water;
+      g.fillRect(st.x, sea, st.w, bottom - sea);
+      // Wasseroberfläche mit kleinen Wellen
+      g.beginPath();
+      for (let x = st.x; x <= st.x + st.w; x += 4) {
+        const yy = sea + Math.sin((x - st.x) / 13) * 2;
+        if (x === st.x) g.moveTo(x, yy);
+        else g.lineTo(x, yy);
+      }
+      g.strokeStyle = withAlpha('#ffffff', 0.8);
+      g.lineWidth = 2.5;
+      g.stroke();
+      // CO₂-Teilchen auf einem lockeren Raster, damit sie sich nicht überdecken
       let seed = 7;
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const nAir = Math.round(ppm / 40);
-      for (let i = 0; i < 26; i++) {
-        const x = 24 + rnd() * (sw - 48);
-        const y = 22 + rnd() * (sea - 36);
-        if (i < nAir) co2Mol(x, y, narrow ? 3.2 : 4);
-      }
-      const nWater = Math.round((ppm / 40) * 0.8);
-      for (let i = 0; i < 22; i++) {
-        const x = 24 + rnd() * (sw - 48);
-        const y = sea + 14 + rnd() * (sh - sea) * 0.35;
-        if (i < nWater) co2Mol(x, y, narrow ? 2.8 : 3.4);
-      }
-      text(tx('Luft', 'air'), 18, 26, { size: 12, weight: 700, color: t.muted });
-      text(tx('Meer', 'sea'), 18, sea + 18, { size: 12, weight: 700, color: t.muted });
+      const s = narrow ? 5 : 6.5;
+      const cols = narrow ? 6 : 7;
+      const spread = (n: number, y0: number, y1: number): void => {
+        const rows = 4;
+        const cw = (st.w - 24) / cols;
+        const rh = (y1 - y0) / rows;
+        const cells = Array.from({ length: cols * rows }, (_, i) => i).map((i) => ({ i, k: rnd(), dx: rnd() - 0.5, dy: rnd() - 0.5 }));
+        cells.sort((a, b) => a.k - b.k);
+        for (const c of cells.slice(0, n)) co2Mol(st.x + 12 + ((c.i % cols) + 0.5) * cw + c.dx * Math.max(0, cw - s * 6), y0 + (Math.floor(c.i / cols) + 0.5) * rh + c.dy * Math.max(0, rh - s * 2.4), s);
+      };
+      spread(Math.min(cols * 4, Math.round(ppm / 40)), st.y + 38, sea - 6);
+      spread(Math.min(cols * 4, Math.round((ppm / 40) * 0.8)), sea + 36, sea + 36 + (bottom - sea - 36) * (narrow ? 0.34 : 0.48));
+      pill(tx('Luft', 'air'), st.x + 12, st.y + 22, { size: 13, align: 'left' });
+      pill(tx('Meer', 'sea'), st.x + 12, sea + 22, { size: 13, align: 'left' });
       // Muschel
-      const mx = sw * 0.5;
-      const my = sh - (narrow ? 34 : 50);
-      const r = narrow ? 30 : 44;
-      const shellImg = ctx.images.get('muschel') as (CanvasImageSource & { width: number; height: number }) | null;
+      const mx = st.x + st.w * 0.5;
+      const r = narrow ? 34 : 56;
+      const my = bottom - 34 - r * 0.35;
+      const shellImg = image('muschel');
+      g.globalAlpha = 0.35 + 0.65 * carb;
       if (shellImg) {
         // Foto der Muschelschale; das Verblassen bei Säure bleibt über die Deckkraft
-        g.save();
-        g.globalAlpha = 0.35 + 0.65 * carb;
         drawImageFit(g, shellImg, { x: mx - r * 1.5, y: my + r * 0.3 - r * 2.2, w: r * 3, h: r * 2.2 });
-        g.restore();
       } else {
-        g.save();
-        g.globalAlpha = 0.35 + 0.65 * carb;
         g.beginPath();
         g.moveTo(mx - r, my + r * 0.3);
         g.quadraticCurveTo(mx, my - r * 1.4, mx + r, my + r * 0.3);
         g.closePath();
-        g.fillStyle = mixColor(t.series[3]!, t.bg, 0.78);
+        g.fillStyle = '#e9e2d6';
         g.fill();
-        g.strokeStyle = mixColor(t.series[3]!, t.text, 0.45);
+        g.strokeStyle = '#8d8375';
         g.lineWidth = 1.5 + 2 * carb;
         g.stroke();
         for (let k = -2; k <= 2; k++) {
@@ -625,20 +740,22 @@ export default defineSimulation({
           g.lineTo(mx + k * r * 0.42, my - r * 0.6 + Math.abs(k) * r * 0.25);
           g.stroke();
         }
-        g.restore();
       }
-      text(tx('Kalkschale', 'lime shell'), mx, my + r * 0.3 + 16, { size: 11.5, weight: 600, align: 'center' });
+      g.globalAlpha = 1;
+      pill(tx('Kalkschale', 'lime shell'), mx, bottom - 20, { size: 13 });
+      g.restore();
+      drawCard(g, card, t, t.series[0]!);
       // Gleichungen
-      const bx = narrow ? 16 : W * 0.6;
-      const bw = narrow ? W - 32 : W * 0.38;
-      let y = narrow ? sh + 20 : 30;
-      const fs = narrow ? 11.5 : 13;
+      const bx = card.x + 14;
+      const bw = card.w - 28;
+      let y = card.y + (narrow ? 24 : 30);
+      const fs = narrow ? 12 : 12.5;
       const eq = ['CO₂(g) ⇌ CO₂(aq)', 'CO₂(aq) + H₂O(l) ⇌ H₂CO₃(aq)', 'H₂CO₃(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)', 'CO₃²⁻(aq) + H₃O⁺(aq) → HCO₃⁻(aq) + H₂O(l)'];
       eq.forEach((e, i) => {
-        text(e, bx, y, { size: fs, weight: 600, color: i === 3 ? t.series[3] : t.text });
-        y += fs * 1.5;
+        text(e, bx, y, { size: fitSize(e, fs, 600, bw), weight: 600, color: i === 3 ? t.series[3] : t.text });
+        y += fs * (narrow ? 1.5 : 1.8);
       });
-      y += 6;
+      y += narrow ? 8 : 16;
       // pH-Skala
       const pw = bw;
       const lo = 7.6;
@@ -659,8 +776,8 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       g.restore();
-      for (const v of [7.6, 7.8, 8.0, 8.2]) text(num(v, 1), X(v), y + 26, { size: 10.5, weight: 500, color: t.muted, align: 'center' });
-      y += 46;
+      for (const v of [7.6, 7.8, 8.0, 8.2]) text(num(v, 1), X(v), y + 26, { size: 12, weight: 500, color: t.muted, align: v === 7.6 ? 'left' : 'center' });
+      y += narrow ? 48 : 58;
       const fac = 10 ** (8.18 - pH);
       const rows: [string, string][] = [
         [tx('pH-Wert', 'pH'), num(pH, 2)],
@@ -674,7 +791,7 @@ export default defineSimulation({
       }
       y += 4;
       const yearTxt = ppm <= 290 ? tx('So war es vor der Industrialisierung.', 'This is what it was like before industrialisation.') : ppm <= 430 ? tx(`${ppm >= 400 ? 'Etwa heute: ' : ''}Der pH-Wert ist um ${num(8.18 - pH, 2)} gesunken – ${num((fac - 1) * 100, 0)} % mehr Oxonium-Ionen.`, `${ppm >= 400 ? 'About today: ' : ''}the pH has fallen by ${num(8.18 - pH, 2)} – ${num((fac - 1) * 100, 0)} % more oxonium ions.`) : tx('Mit weniger Carbonat-Ionen können Muscheln, Schnecken und Korallen schwerer Kalk bilden.', 'With fewer carbonate ions, mussels, snails and corals find it harder to build lime.');
-      para(yearTxt, bx, y, bw, narrow ? 11.5 : 12.5, { color: t.muted });
+      para(yearTxt, bx, y, bw, narrow ? 12 : 13, { color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
