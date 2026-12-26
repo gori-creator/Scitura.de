@@ -1,0 +1,66 @@
+# Auftrag: Nachlese, dann Biologie (Sitzung I)
+
+Stand 26.12.2026, von der Leitung. **Entwurf für Phase 2 und 3:** Die Liste der Simulationen steht unter Vorbehalt, bis die Lehrpläne ausgewertet sind. Reihenfolge laut Louis: erst Lehrpläne und Plan, dann Kern und Simulationen.
+
+| Phase | Was | Wer | Start |
+|---|---|---|---|
+| 0 | Schönere Ansichten abschließen, Nachlese der Übungsansichten | Sitzung I | sofort |
+| 1 | Lehrpläne auswerten, Übersicht, `docs/BIOLOGIE-PLAN.md`, `QUALITAET-BIOLOGIE.md` | Leitung | sobald Louis die Lehrpläne hochgeladen hat |
+| 2 | Fach anlegen (versteckt), Bio-Kern, zwei Piloten | Sitzung I | wenn der Plan in `main` ist |
+| 3 | Welle 1 | Sitzung I | nach Abnahme der Piloten durch die Leitung |
+
+**Vor Phase 2 keinen Biologie-Code schreiben.** Ohne Lehrpläne wären Klassenstufen, Zuschnitt und Länder-Zuordnung geraten.
+
+## Phase 0 – Abschluss und Nachlese (Chemie, Physik)
+
+1. Offene Zeilen im `docs/ANSICHTEN-BRETT.md` fertig machen.
+2. **Übungs- und Aufgabenansichten** ansehen. Sie stehen in fast jedem PR unter „Nicht geprüft“. Je Simulation bei 1280 und 390 px, dazu einmal mit `_hide=1`: Ist etwas abgeschnitten oder überdeckt? Verrät ein Bild, eine Vorschaukurve oder eine Achse die Lösung?
+3. Die in den PRs genannten Handy-Reste beheben, soweit klein: `kreisbewegung` („Eis“ und „v_max“), `schiefe-ebene` (Kraftmesser bei steiler Rampe), `feldlinien` (Kraftpfeil bei drei Ladungen), `batterien-akkus` (Name im Vergleichsdiagramm), `polykondensation` (Kennzeichen bei PA 6,6), `schall` („T = …“ liegt am Handy auf der Kurve).
+4. Nur ändern, was wirklich stört. Mehrere Simulationen je PR, wie bisher.
+
+## Phase 2 – Gerüst, Kern, zwei Piloten (ein PR, dann auf Abnahme warten)
+
+1. **Fach versteckt anlegen:** `src/curriculum/biologie.ts` mit `hidden: true` nach dem Muster von `informatik.ts`, Fachfarbe Grün, alle Simulationen des Plans als `planned`.
+2. **Kern** `src/sim-core/bio/` mit `index.ts` als einzigem Einstieg (in `tests/simulations-sicherheit.test.ts` erlauben). Nur, was die Piloten brauchen: Zelle mit Organellen, Membran mit Kanälen, Teilchen beiderseits der Membran. Weitere Bausteine (DNA-Strang, Chromosomen, Kreuzungsschema, Populationskurven) entstehen mit der ersten Simulation, die sie braucht.
+3. **Piloten:** Nr. 1 `zelle-mikroskop` und Nr. 2 `osmose`.
+
+## Phase 3 – Welle 1 (Vorschlag, vorbehaltlich Lehrplan-Auswertung)
+
+Die Klassenstufen sind geschätzt und werden in Phase 1 geprüft.
+
+| Nr. | ID | Titel | Klasse | Kern der Simulation |
+|---|---|---|---|---|
+| 1 | `zelle-mikroskop` | Zellen unter dem Mikroskop | 5–11 | Scharf stellen und vergrößern; Tier-, Pflanzen- und Bakterienzelle vergleichen; Organellen und Aufgaben |
+| 2 | `osmose` | Osmose: Wasser wandert durch die Membran | 9–12 | Konzentrationen einstellen; Zwiebelzelle (Plasmolyse) und rotes Blutkörperchen vergleichen |
+| 3 | `enzyme` | Enzyme | 9–12 | Schlüssel-Schloss-Modell; Temperatur, pH-Wert und Substratmenge; Hemmung als Vertiefung |
+| 4 | `fotosynthese-faktoren` | Fotosynthese: Licht, CO₂ und Temperatur | 7–12 | Messreihen, begrenzender Faktor, Lichtkompensationspunkt |
+| 5 | `herz-kreislauf` | Herz und Blutkreislauf | 5–10 | Herzzyklus mit Klappen und Druck, Körper- und Lungenkreislauf, Puls bei Belastung |
+| 6 | `mitose` | Mitose und Zellzyklus | 9–12 | Phasen Schritt für Schritt, Chromosomen zählen |
+| 7 | `meiose` | Meiose | 9–12 | Reduktions- und Äquationsteilung, Neukombination, Vergleich mit der Mitose |
+| 8 | `mendel` | Mendelsche Regeln | 9–12 | Kreuzungsschema, Zufall gegen erwartetes Verhältnis, dihybrid als Vertiefung |
+| 9 | `dna-replikation` | DNA: Aufbau und Verdopplung | 9–12 | Basenpaarung selbst legen, Replikation Schritt für Schritt |
+| 10 | `proteinbiosynthese` | Vom Gen zum Protein | 9–12 | Transkription, Translation mit Code-Sonne, Mutationen und ihre Folgen |
+| 11 | `aktionspotenzial` | Nervenzelle: Ruhe- und Aktionspotenzial | 11–13 | Ionenkanäle und Spannungskurve gekoppelt, Schwelle, Refraktärzeit |
+| 12 | `synapse` | Synapse | 9–13 | Übertragung Schritt für Schritt, Verrechnung, Wirkung von Giften |
+| 13 | `selektion` | Natürliche Selektion | 9–13 | Variation, Selektion und Zufall über Generationen, Häufigkeiten im Diagramm |
+| 14 | `raeuber-beute` | Räuber und Beute | 7–13 | Population im Lebensraum und Kurven gekoppelt, Lotka-Volterra-Regeln und Grenzen des Modells |
+
+**Warum diese Reihenfolge:** Zelle und Membran zuerst, weil Osmose, Nervenzelle und Synapse darauf aufbauen. Nr. 3 bis 5 bringen früh Themen für die Sekundarstufe I. Danach folgt die Genetik in der Reihenfolge des Verstehens: Chromosomen (6, 7), Vererbung (8), DNA (9), Protein (10). Neurobiologie, Evolution und Ökologie runden die Welle ab, damit jeder große Bereich vertreten ist. Je PR eine bis zwei Simulationen.
+
+**Nichts doppelt bauen.** Diese Simulationen gibt es schon, Biologie verweist nur darauf:
+- `zellatmung-fotosynthese` (Überblick und Stoffkreislauf; Nr. 4 behandelt nur die Abhängigkeit von Licht, CO₂ und Temperatur)
+- `naehrstoffe`, `kohlenhydrate`, `proteine`, `fette`, `boden`, `nachhaltigkeit` (Chemie); `loesen-diffusion` als Grundlage für Nr. 2, `katalyse` für Nr. 3
+- `systemdynamik` (Informatik) und `dynamische-systeme` (Mathe): Nr. 14 zeigt Lebewesen und Lebensraum; vorher ansehen und klar abgrenzen
+
+## Regeln für Biologie
+
+- Es gelten `CLAUDE.md`, `docs/ABLAUF-NEUE-SIMULATION.md` und `docs/agenten/QUALITAETSSICHERUNG.md`; sobald vorhanden auch `QUALITAET-BIOLOGIE.md`.
+- **Modell und Wirklichkeit trennen:** Farben von Ionen, Organellen und Molekülen sind Modellfarben, Größen meist nicht maßstäblich. Das in der Simulation sagen.
+- **Keine Zweckdeutung:** Lebewesen passen sich nicht „an, um zu“. Selektion wirkt auf vorhandene Unterschiede.
+- **Behutsam bei Menschen:** keine Bewertung von Körpern, keine Ableitung über echte Personen, menschliche Merkmale nicht vereinfacht als Ein-Gen-Merkmal darstellen (Zungenrollen, Augenfarbe). Gesundheitsangaben nur mit Quelle, keine medizinischen Ratschläge.
+- Zahlen mit Quelle oder als Richtwert kennzeichnen.
+- Bilderliste gleich beim Steckbrief anlegen. Fotos dort, wo sie besser sind als die Zeichnung; immer mit gezeichneter Ersatzgrafik.
+
+## Ablauf
+
+Zweige `biologie/kern`, danach `biologie/<simulation>`. PRs nach `main`, **nicht selbst mergen**. Konflikte durch Mergen von `main` lösen, kein Rebase, kein Force-Push. Keine Modellnamen in Commits, Dateien oder PRs.
