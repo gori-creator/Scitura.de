@@ -1531,15 +1531,6 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
 | schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio neben dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | gezeichnetes Radio |
 
-## Kondensator (Runde 7)
-
-Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 29–30. Beide Bauteilbeispiele haben gezeichnete Ersatzgrafiken.
-
-| Datei | Größe | Hintergrund | Verwendung |
-| --- | --- | --- | --- |
-| `src/assets/sims/kondensator/kondensator.webp` | 384 × 640 | transparent | Bauform des Kondensators unter dem Schaltplan |
-| `src/assets/sims/kondensator/widerstand.webp` | 640 × 256 | transparent | Bauform eines Widerstands unter dem Schaltplan |
-
 ## Kernspaltung (Runde 7)
 
 Erzeugt mit ChatGPT (OpenAI). Der Prompt steht in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 26.

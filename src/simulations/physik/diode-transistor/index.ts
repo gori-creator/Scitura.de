@@ -323,6 +323,10 @@ export default defineSimulation({
     const p = ctx.params;
     const fmt = ctx.fmt;
     const de = ctx.lang === 'de';
+    // Ein- und Ausgangsspannung heißen im Englischen „in“ und „out“
+    const uIn = de ? 'u_ein' : 'u_in';
+    const uOut = de ? 'u_aus' : 'u_out';
+    const uPk = de ? 'û_aus' : 'û_out';
     const T = (d: string, e: string) => (de ? d : e);
     const mode = () => p.mode as Mode;
     const dio = () => p.d as DiodeId;
@@ -1749,7 +1753,7 @@ export default defineSimulation({
           }
         }
       }
-      rich('u_ein', Math.max(r.x + 6 + textW('u_ein', sm ? 11 : 12, 750), xS - 5), yM - rs - 12, sm ? 11 : 12, CH1(), 'right', true, 750);
+      rich(uIn, Math.max(r.x + 6 + textW(uIn, sm ? 11 : 12, 750), xS - 5), yM - rs - 12, sm ? 11 : 12, CH1(), 'right', true, 750);
       // Last und Kondensator
       const cOn = p.cap;
       const eh = sm ? 46 : 60;
@@ -1781,7 +1785,7 @@ export default defineSimulation({
       // über der oberen Leitung: links vom Kondensator liegt die Brücke
       rich(cOn ? `C = ${n(p.C, 0)}\u00a0µF` : T('C (antippen)', 'C (tap)'), xC, yT - 12, sm ? 11 : 12, cOn ? purple() : th.muted, 'center', true, 700);
       // Ausgangsspannung
-      rich('u_aus', xL + 8, yT - 12, sm ? 11 : 12, CH2(), 'left', true, 750);
+      rich(uOut, xL + 8, yT - 12, sm ? 11 : 12, CH2(), 'left', true, 750);
       // Ladungsträger
       for (const pts of pathFwd) carriers(new Path(pts), 'rect', sm ? 15 : 18, sm ? 2.2 : 2.6, elecCol());
       if (!conducting && p.cap && IL > 1e-5) {
@@ -1811,8 +1815,8 @@ export default defineSimulation({
       if (cOn) rich('+', xC - (sm ? 10 : 12), yM - eh / 2 - 9, 14, red(), 'center', true, 800);
       tag(xC + (sm ? 26 : 34), yM + (sm ? 30 : 38), 'capacitor', Math.PI / 2);
       if (showVal()) {
-        pill(r.x + 14, yB + (sm ? 16 : 22), `u_ein = ${volt(uin, 1)}`, CH1(), 'left', sm ? 10 : 11.5, r);
-        pill(xL + 6, yB + (sm ? 16 : 22), `u_aus = ${volt(wave.uout[bi]!, 1)}`, CH2(), 'right', sm ? 10 : 11.5, r);
+        pill(r.x + 14, yB + (sm ? 16 : 22), `${uIn} = ${volt(uin, 1)}`, CH1(), 'left', sm ? 10 : 11.5, r);
+        pill(xL + 6, yB + (sm ? 16 : 22), `${uOut} = ${volt(wave.uout[bi]!, 1)}`, CH2(), 'right', sm ? 10 : 11.5, r);
       }
       if (!sm && !ctx.locked) rich(T('(Gleichrichter antippen: umschalten)', '(tap the rectifier to switch)'), r.x + r.w / 2 - 20, r.y + (sm ? 36 : 44), 10, th.muted, 'center', true, 600);
     }
@@ -1904,8 +1908,8 @@ export default defineSimulation({
       }
       gg.restore();
       const fs = sm ? 9.5 : 10.5;
-      rich(sm ? `CH1 ${n(vdiv, 0)} V/div` : `CH1 u_ein ${n(vdiv, 0)} V/div`, S.x + 2, S.y + S.h + (sm ? 11 : 14), fs, CH1(), 'left', false, 700);
-      rich(sm ? `CH2 ${n(vdiv, 0)} V/div` : `CH2 u_aus ${n(vdiv, 0)} V/div`, S.x + S.w / 2 + (sm ? 0 : 4), S.y + S.h + (sm ? 11 : 14), fs, CH2(), 'left', false, 700);
+      rich(sm ? `CH1 ${n(vdiv, 0)} V/div` : `CH1 ${uIn} ${n(vdiv, 0)} V/div`, S.x + 2, S.y + S.h + (sm ? 11 : 14), fs, CH1(), 'left', false, 700);
+      rich(sm ? `CH2 ${n(vdiv, 0)} V/div` : `CH2 ${uOut} ${n(vdiv, 0)} V/div`, S.x + S.w / 2 + (sm ? 0 : 4), S.y + S.h + (sm ? 11 : 14), fs, CH2(), 'left', false, 700);
       rich('4 ms/div', S.x + S.w - 2, S.y + S.h + (sm ? 11 : 14), fs, th.muted, 'right', false, 650);
       if (!reduced) rich(T('Zeitlupe 1 : 75', 'slow motion 1 : 75'), R.x + R.w - 14, R.y + (sm ? 16 : 20), fs, purple(), 'right', false, 650);
     }
@@ -1916,7 +1920,7 @@ export default defineSimulation({
       const nd = kind === 'bridge' ? 2 : 1;
       const rows: [string, string][] = [
         [`Û = ${volt(p.Uh, 1)},  U_eff = Û / √2 = ${volt(rms(p.Uh), 2)},  f = 50 Hz`, CH1()],
-        [v ? `û_aus = Û − ${nd > 1 ? '2 · ' : ''}U_F = ${n(p.Uh, 1)} V − ${n(nd * U_F, 1)} V = ${volt(rectPeak(p.Uh, kind), 1)}` : `û_aus = Û − ${nd > 1 ? '2 · ' : ''}U_F = ?`, CH2()],
+        [v ? `${uPk} = Û − ${nd > 1 ? '2 · ' : ''}U_F = ${n(p.Uh, 1)} V − ${n(nd * U_F, 1)} V = ${volt(rectPeak(p.Uh, kind), 1)}` : `${uPk} = Û − ${nd > 1 ? '2 · ' : ''}U_F = ?`, CH2()],
         [
           v
             ? p.cap
