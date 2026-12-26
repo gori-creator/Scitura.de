@@ -1,6 +1,5 @@
-import { drawSplintPhoto } from './splint-photo';
-import { defineSimulation, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { drawTestTube, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, ease, roundRect, Surface, TaskSheet, Tween, withAlpha, wrapLines } from '../../../sim-core';
+import type { ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
   result,
@@ -12,10 +11,10 @@ import {
   unknownSample,
   UNKNOWN,
   type ProofTask,
-  type Result,
   type SampleId,
   type TestId,
 } from './model';
+import { drawScene, type Box } from './scene';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -28,10 +27,16 @@ type Mode = 'labor' | 'raetsel' | 'ueben';
  */
 export default defineSimulation({
   id: 'nachweise',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.58 },
   images: {
     brenner: 'bunsenbrenner.webp',
     splint: 'holzspan.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
+    pipette: 'pipette.webp',
+    flasche: 'tropfflasche.webp',
+    salz: 'kupfersulfat.webp',
+    gas: 'gasflasche-klein.webp',
   },
   params: [
     {
@@ -99,27 +104,14 @@ export default defineSimulation({
     let tries = 0;
     let badInput = false;
     let score = { right: 0, all: 0 };
+    // Ablauf nach einem neuen Test: Reagenz zugeben, dann zeigt sich das Ergebnis
+    const run = new Tween(2400, ease.linear);
+    // Tests, die an dieser Probe schon gemacht wurden (Merkliste in der Ergebniskarte)
+    let triedFor = '';
+    const tried = new Set<TestId>();
 
     const sample = (): SampleId => (mode() === 'raetsel' ? unknownSample(p.u) : SAMPLES.includes(p.pr as SampleId) ? (p.pr as SampleId) : 'co2');
     const test = (): TestId => (TESTS.includes(p.t as TestId) ? (p.t as TestId) : 'kalk');
-
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
-      const g = surface.g;
-      for (const pa of t.split('\n')) {
-        let line = '';
-        for (const word of pa.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
-    }
 
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       const g = surface.g;
@@ -136,263 +128,129 @@ export default defineSimulation({
       const g = surface.g;
       g.save();
       g.font = `${o.weight ?? 500} ${fs}px ${th().font}`;
-      g.fillStyle = o.color ?? th().text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      const yy = wrapText(t, x, y, maxW, fs * 1.38);
+      const lines = wrapLines(t, maxW, (v) => g.measureText(v).width);
       g.restore();
-      return yy;
-    }
-
-
-
-    function flameShape(x: number, y: number, w: number, h: number, color: string): void {
-      const g = surface.g;
-      g.save();
-      g.beginPath();
-      g.moveTo(x, y - h);
-      g.bezierCurveTo(x + w * 0.6, y - h * 0.45, x + w * 0.55, y, x, y);
-      g.bezierCurveTo(x - w * 0.55, y, x - w * 0.6, y - h * 0.45, x, y - h);
-      g.fillStyle = color;
-      g.fill();
-      g.restore();
-    }
-
-    /** Versuchsaufbau in der Box (x, y, w, h) */
-    function drawSetup(r: Result, x: number, y: number, w: number, h: number): void {
-      const g = surface.g;
-      const t = th();
-      const cx = x + w / 2;
-      const base = y + h - 16;
-      const widerPrecipitationSetup = w >= 350 && (test() === 'silber' || test() === 'barium');
-      const tubeH = widerPrecipitationSetup ? Math.min(h * 0.64, 248) : Math.min(h * 0.62, 200);
-      const s = sample();
-      const info = SAMPLE_INFO[s];
-      const solCol = info.color ? withAlpha(info.color, 0.55) : withAlpha(t.series[0]!, 0.12);
-      switch (test()) {
-        case 'glimm': {
-          const geo = drawTestTube(g, { x: cx, y: base, h: tubeH, theme: t, level: 0 });
-          // Span
-          const splintImg = ctx.images.get('splint');
-          if (splintImg) {
-            const hx = cx + 8;
-            const hy = geo.top - tubeH * 0.45;
-            const ty = base - tubeH * 0.3;
-            drawSplintPhoto(g, splintImg, cx, ty, hx - cx, hy - ty, Math.hypot(hx - cx, hy - ty));
-          } else {
-            g.save();
-            g.strokeStyle = '#b5874d';
-            g.lineWidth = 5;
-            g.lineCap = 'round';
-            g.beginPath();
-            g.moveTo(cx + 8, geo.top - tubeH * 0.45);
-            g.lineTo(cx, base - tubeH * 0.3);
-            g.stroke();
-            g.restore();
-          }
-          const tipY = base - tubeH * 0.3;
-          if (r.positive) flameShape(cx, tipY + 4, 22, 48, '#ff9a2e');
-          else if (s !== 'co2') {
-            g.save();
-            g.fillStyle = '#e2462a';
-            g.beginPath();
-            g.arc(cx, tipY, 4, 0, Math.PI * 2);
-            g.fill();
-            g.restore();
-          }
-          break;
-        }
-        case 'knall': {
-          // Reagenzglas waagerecht zur Flamme
-          // Öffnung zeigt schräg nach unten zur Flamme
-          const th0 = Math.min(tubeH * 0.9, w * 0.5);
-          const bx0 = cx - w * 0.38;
-          const by0 = base - h * 0.5;
-          const ang = Math.PI / 2 + 0.25;
-          g.save();
-          g.translate(bx0, by0);
-          g.rotate(ang);
-          drawTestTube(g, { x: 0, y: 0, h: th0, theme: t, level: 0 });
-          g.restore();
-          const mx = bx0 + Math.sin(ang) * th0;
-          const my = by0 - Math.cos(ang) * th0;
-          const fx = mx + 18;
-          const fy = my + 30;
-          g.save();
-          g.fillStyle = withAlpha(t.text, 0.75);
-          g.fillRect(fx - 7, fy, 14, Math.max(20, base - fy));
-          g.restore();
-          flameShape(fx, fy, 16, 34, '#ffb347');
-          if (r.positive) {
-            g.save();
-            g.strokeStyle = t.series[3]!;
-            g.lineWidth = 2.5;
-            for (let k = 0; k < 7; k++) {
-              const a = -Math.PI * 0.9 + (k * Math.PI * 0.8) / 6;
-              g.beginPath();
-              g.moveTo(fx - 26 + Math.cos(a) * 30, fy - 34 + Math.sin(a) * 30);
-              g.lineTo(fx - 26 + Math.cos(a) * 46, fy - 34 + Math.sin(a) * 46);
-              g.stroke();
-            }
-            g.restore();
-            text(tx('Plopp!', 'Pop!'), fx - 26, fy - 94, { size: 20, weight: 800, color: t.series[3], align: 'center' });
-          }
-          break;
-        }
-        case 'kalk': {
-          const col = r.positive ? 'rgba(240,240,240,0.95)' : withAlpha(t.series[0]!, 0.1);
-          const geo = drawTestTube(g, { x: cx, y: base, h: tubeH, theme: t, level: 0.55, liquid: col });
-          // Einleitungsrohr
-          g.save();
-          g.strokeStyle = t.muted;
-          g.lineWidth = 4;
-          g.beginPath();
-          g.moveTo(cx - w * 0.35, geo.top - 30);
-          g.lineTo(cx - 4, geo.top - 30);
-          g.lineTo(cx - 4, base - 18);
-          g.stroke();
-          g.fillStyle = withAlpha(t.text, 0.25);
-          for (let k = 0; k < 6; k++) {
-            g.beginPath();
-            g.arc(cx - 4 + (k % 2) * 6, base - 26 - k * (tubeH * 0.07), 3, 0, Math.PI * 2);
-            g.fill();
-          }
-          g.restore();
-          text(info.formula, cx - w * 0.35, geo.top - 40, { size: 12, weight: 700, color: t.muted });
-          break;
-        }
-        case 'wasser': {
-          // Uhrglas mit Pulver, darüber Tropfen
-          const gy = base - 20;
-          g.save();
-          g.beginPath();
-          g.ellipse(cx, gy, w * 0.28, 16, 0, 0, Math.PI);
-          g.strokeStyle = t.text;
-          g.lineWidth = 2;
-          g.stroke();
-          g.beginPath();
-          g.ellipse(cx, gy - 2, w * 0.16, 14, 0, Math.PI, 0);
-          g.fillStyle = r.positive ? r.color! : '#f3f3f3';
-          g.fill();
-          g.strokeStyle = withAlpha(t.text, 0.4);
-          g.lineWidth = 1;
-          g.stroke();
-          g.restore();
-          if (info.kind !== 'gas') {
-            g.save();
-            g.fillStyle = withAlpha(t.series[0]!, 0.5);
-            for (const k of [0, 1]) {
-              g.beginPath();
-              g.arc(cx, gy - 50 - k * 24, 5, 0, Math.PI * 2);
-              g.fill();
-            }
-            g.restore();
-          }
-          break;
-        }
-        case 'silber':
-        case 'barium': {
-          const geo = drawTestTube(g, { x: cx, y: base, h: tubeH, theme: t, level: 0.5, liquid: info.kind === 'gas' ? undefined : solCol });
-          // Pipette
-          g.save();
-          g.fillStyle = withAlpha(t.text, 0.15);
-          g.strokeStyle = t.text;
-          g.lineWidth = 1.5;
-          roundRect(g, cx - 5, geo.top - 70, 10, 50, 3);
-          g.fill();
-          g.stroke();
-          g.fillStyle = t.series[3]!;
-          roundRect(g, cx - 8, geo.top - 88, 16, 20, 5);
-          g.fill();
-          g.restore();
-          if (r.positive) {
-            g.save();
-            let seed = 3;
-            const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-            g.fillStyle = r.color!;
-            g.strokeStyle = withAlpha(t.text, 0.25);
-            for (let k = 0; k < 40; k++) {
-              const px = cx + (rnd() - 0.5) * geo.halfWidth * 1.6;
-              const py = base - 6 - rnd() * (base - geo.surface) * (k < 25 ? 0.35 : 0.9);
-              g.beginPath();
-              g.arc(px, py, 2.4, 0, Math.PI * 2);
-              g.fill();
-              g.stroke();
-            }
-            g.restore();
-          }
-          break;
-        }
-        case 'flamme': {
-          // Brenner
-          const bx = cx;
-          const by = base;
-          const img = ctx.images.get('brenner') as (CanvasImageSource & { width: number; height: number }) | null;
-          if (img) {
-            // Foto: Brennerrohr oben in der Bildmitte
-            const iw = (70 * img.width) / img.height;
-            g.drawImage(img, bx - iw / 2, by - 70, iw, 70);
-          } else {
-            g.save();
-            g.fillStyle = withAlpha(t.text, 0.7);
-            g.fillRect(bx - 30, by - 8, 60, 8);
-            g.fillRect(bx - 8, by - 70, 16, 62);
-            g.restore();
-          }
-          flameShape(bx, by - 70, 34, 110, withAlpha('#5b8cff', 0.35));
-          if (r.positive) flameShape(bx, by - 74, 28, 96, withAlpha(r.color!, 0.85));
-          // Magnesiastäbchen
-          g.save();
-          g.strokeStyle = '#cfcfcf';
-          g.lineWidth = 4;
-          g.lineCap = 'round';
-          g.beginPath();
-          g.moveTo(bx + w * 0.35, by - 160);
-          g.lineTo(bx + 6, by - 110);
-          g.stroke();
-          g.restore();
-          break;
-        }
+      for (const l of lines) {
+        text(l, x, y, { size: fs, weight: o.weight ?? 500, color: o.color });
+        y += fs * 1.4;
       }
-      if (r.show === 'none') text(tx('nicht sinnvoll', 'not useful'), cx, y + h * 0.4, { size: 16, weight: 700, color: t.muted, align: 'center' });
+      return y;
     }
 
     function drawLab(W: number, H: number): void {
+      const g = surface.g;
       const t = th();
       const narrow = W < 600;
+      const pad = narrow ? 8 : 12;
+      const gap = pad;
+      const inner = narrow ? 14 : 18;
       const s = sample();
       const k = test();
       const r = result(k, s);
       const info = TEST_INFO[k];
-      const sw = narrow ? W : W * 0.5;
-      const sh = narrow ? H * 0.46 : H - 20;
-      drawSetup(r, 10, 10, sw - 20, sh);
-      const bx = narrow ? 16 : W * 0.52;
-      const bw = narrow ? W - 32 : W * 0.46;
-      let y = narrow ? sh + 26 : 34;
-      const fs = narrow ? 12 : 13;
       const raetsel = mode() === 'raetsel';
-      y = para(info.name[lang()], bx, y, bw, fs + 3, { weight: 700, color: t.series[0] });
-      y = para(`${tx('Nachweis von', 'detects')}: ${info.detects[lang()]}`, bx, y, bw, fs, { weight: 600 });
-      y = para(`${tx('Reagenz', 'reagent')}: ${info.reagent[lang()]}`, bx, y, bw, fs, { color: t.muted });
-      y += 6;
-      const sName = raetsel && !p.zg ? `${tx('Probe', 'Sample')} ${Math.round(p.u)} (${tx('unbekannt', 'unknown')})` : `${SAMPLE_INFO[s].name[lang()]} (${SAMPLE_INFO[s].formula})`;
-      y = para(`${tx('Probe', 'Sample')}: ${sName}`, bx, y, bw, fs, { weight: 600 });
-      y += 4;
-      y = para(r.positive ? tx('positiv', 'positive') : tx('negativ', 'negative'), bx, y, bw, fs + 4, { weight: 800, color: r.positive ? t.series[2] : t.series[3] });
-      y = para(r.text[lang()], bx, y, bw, fs);
-      if (r.eq && (!raetsel || p.zg)) y = para(r.eq, bx, y + 4, bw, fs + 1, { weight: 700 });
-      if (raetsel) {
-        y += 6;
-        para(
-          p.zg ? tx(`Lösung: ${SAMPLE_INFO[s].name.de} – ${s === 'luft' ? '' : 'erkennbar an den positiven Tests.'}`, `Answer: ${SAMPLE_INFO[s].name.en} – ${s === 'luft' ? '' : 'recognisable from the positive tests.'}`) : tx('Probiere weitere Tests. Welche Kombination passt nur zu einem Stoff?', 'Try more tests. Which combination fits only one substance?'),
-          bx,
-          y,
-          bw,
-          fs,
-          { color: p.zg ? t.series[2] : t.muted, weight: 600 },
-        );
+      const secret = raetsel && !p.zg;
+      const number = `${tx('Probe', 'Sample')} ${Math.round(p.u)}`;
+      const hero: Box = { x: pad, y: pad, w: narrow ? W - 2 * pad : (W - 2 * pad - gap) * 0.58, h: narrow ? H * 0.47 : H - 2 * pad };
+      drawScene(g, { box: hero, theme: t, test: k, sample: s, secret: secret ? number : null, result: r, q: run.running ? run.t : 1, image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null, tx });
+
+      const fs = narrow ? 13 : 14;
+      const cw = narrow ? hero.w : W - 2 * pad - gap - hero.w;
+      const cx = narrow ? pad : hero.x + hero.w + gap;
+      const bw = cw - 2 * inner;
+      const x = cx + inner;
+      const infoCard = (y0: number, h: number): void => {
+        drawCard(g, { x: cx, y: y0, w: cw, h }, t);
+        let y = y0 + (narrow ? 26 : 33);
+        y = para(info.name[lang()], x, y, bw, narrow ? 17 : 21, { weight: 800, color: t.series[0] }) + (narrow ? 0 : 3);
+        const sName = secret ? `${number} (${tx('unbekannt', 'unknown')})` : `${SAMPLE_INFO[s].name[lang()]} (${SAMPLE_INFO[s].formula})`;
+        for (const [a, b] of [
+          [tx('Nachweis von', 'detects'), info.detects[lang()]],
+          [tx('Reagenz', 'reagent'), info.reagent[lang()]],
+          [tx('Probe', 'sample'), sName],
+        ] as const) {
+          if (narrow) y = para(`${a}: ${b}`, x, y, bw, fs, { weight: a === tx('Probe', 'sample') ? 700 : 500 });
+          else {
+            text(a, x, y, { size: 12, weight: 600, color: t.muted });
+            y = para(b, x, y + 18, bw, fs, { weight: 700 }) + 6;
+          }
+        }
+      };
+      const resultCard = (y0: number, h: number): void => {
+        const col = r.positive ? t.series[2]! : t.series[3]!;
+        const shown = !run.running || run.t > 0.75;
+        drawCard(g, { x: cx, y: y0, w: cw, h }, t, shown ? col : undefined);
+        const word = r.positive ? tx('positiv', 'positive') : tx('negativ', 'negative');
+        const size = narrow ? 15 : 17;
+        if (!shown) {
+          text(tx('Beobachte …', 'Watch …'), x, y0 + (narrow ? 27 : 36), { size, weight: 700, color: t.muted });
+          return;
+        }
+        g.save();
+        g.font = `800 ${size}px ${t.font}`;
+        const pw = g.measureText(word).width + 26;
+        roundRect(g, x, y0 + (narrow ? 10 : 15), pw, size * 1.75, size * 0.9);
+        g.fillStyle = col;
+        g.fill();
+        g.restore();
+        text(word, x + pw / 2, y0 + (narrow ? 10 : 15) + size * 0.9, { size, weight: 800, align: 'center', base: 'middle', color: t.bg });
+        let y = y0 + (narrow ? 10 : 15) + size * 1.75 + fs * 1.55;
+        y = para(r.text[lang()], x, y, bw, fs + (narrow ? 0 : 1), { weight: 600 });
+        if (r.eq && !secret) y = para(r.eq, x, y + 4, bw, fs + 2, { weight: 800, color: t.series[0] });
+        const list = TESTS.filter((k2) => tried.has(k2) && k2 !== k);
+        if (raetsel && (p.zg || !list.length))
+          y = para(
+            p.zg ? tx(`Lösung: ${SAMPLE_INFO[s].name.de}, erkennbar an den positiven Tests.`, `Answer: ${SAMPLE_INFO[s].name.en}, recognisable from the positive tests.`) : tx('Probiere weitere Tests. Welche Kombination passt nur zu einem Stoff?', 'Try more tests. Which combination fits only one substance?'),
+            x,
+            y + 5,
+            bw,
+            fs,
+            { color: p.zg ? t.series[2] : t.muted, weight: 600 },
+          );
+        // Merkliste: schon gemachte Tests mit Ergebnis
+        if (!list.length) return;
+        const ch = narrow ? 21 : 24;
+        const bottom = y0 + h - (narrow ? 8 : 12);
+        if (y + 14 + ch > bottom) return;
+        y += narrow ? 4 : 10;
+        text(tx('Schon getestet', 'Already tested'), x, y, { size: 12, weight: 600, color: t.muted });
+        y += 8;
+        let px = x;
+        for (const k2 of list) {
+          const pos = result(k2, s).positive;
+          const label = `${pos ? '+' : '−'} ${TEST_INFO[k2].name[lang()]}`;
+          g.save();
+          g.font = `700 12px ${t.font}`;
+          const pw2 = Math.min(bw, g.measureText(label).width + 18);
+          if (px + pw2 > x + bw && px > x) {
+            px = x;
+            y += ch + 4;
+          }
+          if (y + ch > bottom) {
+            g.restore();
+            break;
+          }
+          const c2 = pos ? t.series[2]! : t.muted;
+          roundRect(g, px, y, pw2, ch, ch / 2);
+          g.fillStyle = withAlpha(c2, 0.15);
+          g.fill();
+          g.restore();
+          text(label, px + 9, y + ch / 2 + 0.5, { size: 12, weight: 700, base: 'middle', color: pos ? c2 : t.text });
+          px += pw2 + 6;
+        }
+      };
+      if (narrow) {
+        const y0 = hero.y + hero.h + gap;
+        const rest = H - pad - y0;
+        const h1 = rest * 0.56;
+        resultCard(y0, h1);
+        infoCard(y0 + h1 + gap, rest - h1 - gap);
+      } else {
+        const h1 = hero.h * 0.5;
+        infoCard(pad, h1);
+        resultCard(pad + h1 + gap, hero.h - h1 - gap);
       }
+      if (run.running) ctx.requestRender();
     }
 
     /* -------------------------------------------------------------- */
@@ -451,6 +309,13 @@ export default defineSimulation({
           if (verdict === false) verdict = null;
           badInput = false;
         }
+        const probe = `${mode()}-${sample()}`;
+        if (triedFor !== probe) {
+          triedFor = probe;
+          tried.clear();
+        }
+        tried.add(test());
+        if (source === 'input' && mode() !== 'ueben' && (changed.has('t') || changed.has('pr') || changed.has('u'))) run.play();
         surface.canvas.setAttribute('aria-label', ctx.t(mode() === 'ueben' ? 'canvasQuiz' : 'canvasLab'));
         updateReadouts();
       },
