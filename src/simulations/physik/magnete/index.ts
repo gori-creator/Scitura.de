@@ -29,6 +29,8 @@ const L = (de: string, en: string) => ({ de, en });
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const TAU = 2 * Math.PI;
 const DEG = Math.PI / 180;
+/** Büroklammern auf dem Tisch (so viele trägt der Nagel höchstens) */
+const CLIPS = 8;
 
 /** Magnet A liegt fest links, Magnet B lässt sich auf dem Tisch verschieben. */
 const A_X = -7;
@@ -64,6 +66,8 @@ export default defineSimulation({
     // Runde 12: Stabmagnet (Kopie aus induktion; links grün = S, rechts rot = N) und Erde von der Seite (Kopie aus zehnerpotenzen)
     bar: 'stabmagnet.webp',
     earth: 'erde.webp',
+    // Holzplatte (Kopie aus hebelgesetz)
+    table: 'tischkante.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'poles' || v.mode === 'field' || v.mode === 'earth',
@@ -1062,6 +1066,71 @@ export default defineSimulation({
     /* Ansicht 1: Anziehen und Abstoßen                                */
     /* -------------------------------------------------------------- */
 
+    /** Holzplatte als Foto (sonst Verlauf) ab der Höhe y; r begrenzt die Szene. */
+    function woodTop(g: CanvasRenderingContext2D, r: Rect, y: number): void {
+      const h = r.y + r.h - y;
+      g.save();
+      g.beginPath();
+      g.rect(r.x, y, r.w, h);
+      g.clip();
+      const wood = g.createLinearGradient(0, y, 0, r.y + r.h);
+      wood.addColorStop(0, th().dark ? '#4a3a2a' : '#e8d3b0');
+      wood.addColorStop(1, th().dark ? '#2e241a' : '#cfae7c');
+      g.fillStyle = wood;
+      g.fillRect(r.x, y, r.w, h);
+      const img = ctx.images.get('table');
+      if (img) {
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const k = Math.max(h / ih, r.w / iw);
+        g.globalAlpha = th().dark ? 0.55 : 0.9;
+        g.drawImage(img, r.x + (r.w - iw * k) / 2, y, iw * k, ih * k);
+        g.globalAlpha = 1;
+      }
+      const sh = g.createLinearGradient(0, y, 0, r.y + r.h);
+      sh.addColorStop(0, 'rgba(255,255,255,0.18)');
+      sh.addColorStop(0.12, 'rgba(255,255,255,0)');
+      sh.addColorStop(1, 'rgba(0,0,0,0.22)');
+      g.fillStyle = sh;
+      g.fillRect(r.x, y, r.w, h);
+      g.fillStyle = 'rgba(0,0,0,0.25)';
+      g.fillRect(r.x, y, r.w, 1.5);
+      g.restore();
+    }
+    /** Szene mit Wand und Holztisch, in die Karte R eingepasst; Tischkante bei y. */
+    function bench(g: CanvasRenderingContext2D, R: Rect, y: number): void {
+      drawCard(g, R, th());
+      g.save();
+      roundRect(g, R.x + 1, R.y + 1, R.w - 2, R.h - 2, 13);
+      g.clip();
+      const wall = g.createLinearGradient(0, R.y, 0, y);
+      wall.addColorStop(0, th().dark ? '#1d2636' : '#f4f7fb');
+      wall.addColorStop(1, th().dark ? '#2b3649' : '#dde5ef');
+      g.fillStyle = wall;
+      g.fillRect(R.x, R.y, R.w, y - R.y);
+      woodTop(g, R, y);
+      g.restore();
+    }
+    /** Büroklammer als Foto, sonst als Drahtbogen; Mitte (x, y), Länge len, ang = 0 heißt senkrecht. */
+    function drawClip(g: CanvasRenderingContext2D, x: number, y: number, len: number, ang: number): void {
+      const img = ctx.images.get('clip');
+      g.save();
+      g.translate(x, y);
+      if (img) {
+        // Foto liegt schräg (etwa 45°), Klammer füllt 78 % der Diagonale
+        g.rotate(ang - Math.PI / 4);
+        const k = len / 0.98;
+        g.drawImage(img, -k / 2, -k / 2, k, k);
+      } else {
+        g.rotate(ang);
+        g.strokeStyle = th().dark ? '#c3cad3' : '#6b7380';
+        g.lineWidth = 2;
+        roundRect(g, -len * 0.16, -len / 2, len * 0.32, len, len * 0.16);
+        g.stroke();
+      }
+      g.restore();
+    }
+
     function drawTable(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       plot.resize();
@@ -1069,18 +1138,7 @@ export default defineSimulation({
       // Tischplatte
       const r = plot.rect;
       const [, ty] = plot.toPx(0, -BAR_W / 2 - 0.15);
-      g.save();
-      const wood = g.createLinearGradient(0, ty, 0, r.y + r.h);
-      wood.addColorStop(0, th().dark ? '#4a3a2a' : '#e8d3b0');
-      wood.addColorStop(1, th().dark ? '#2e241a' : '#cfae7c');
-      g.fillStyle = wood;
-      g.fillRect(r.x, ty, r.w, r.y + r.h - ty);
-      g.strokeStyle = withAlpha(th().text, 0.25);
-      g.beginPath();
-      g.moveTo(r.x, ty);
-      g.lineTo(r.x + r.w, ty);
-      g.stroke();
-      g.restore();
+      woodTop(g, r, ty);
       if (p.lines) drawLines(g, 0.5);
       // Körper
       drawBar(g, magA());
@@ -1266,7 +1324,7 @@ export default defineSimulation({
       drawCompassPx(g, cx, cy, rad, cAng);
       if (p.val) {
         const B = Math.hypot(...field(p.cx, p.cy));
-        tag(g, cx, cy + rad + 20, `${ctx.t('strength')}: ${strengthWord(B)}`, COL.purple(), r, 12);
+        tag(g, cx, cy - rad * 1.62 - 14 > r.y + 14 ? cy - rad * 1.62 - 14 : cy + rad + 20, `${ctx.t('strength')}: ${strengthWord(B)}`, COL.purple(), r, 12);
       }
       plot.end();
       void ps;
@@ -1278,16 +1336,17 @@ export default defineSimulation({
 
     function nailRects(R: Rect): Rect[] {
       const n = +p.pieces;
-      const w = R.w * 0.82;
-      const h = Math.min(R.h * 0.34, w / 3.6);
+      const w = R.w * 0.84;
+      const h = Math.min(R.h * 0.3, w / 3.4);
       const gap = n > 1 ? Math.min(28, w * 0.05) : 0;
       const pw = (w - gap * (n - 1)) / n;
       const x0 = R.x + (R.w - w) / 2;
-      const y0 = R.y + R.h * 0.4 - h / 2;
+      const y0 = R.y + R.h * 0.42 - h / 2;
       return Array.from({ length: n }, (_, k) => ({ x: x0 + k * (pw + gap), y: y0, w: pw, h }));
     }
     function drawDomains(g: CanvasRenderingContext2D, R: Rect): void {
-      drawCard(g, R, th());
+      const deskY = R.y + R.h * 0.8;
+      bench(g, R, deskY);
       const n = +p.pieces;
       const parts = nailRects(R);
       const whole: Rect = { x: parts[0]!.x, y: parts[0]!.y, w: parts.at(-1)!.x + parts.at(-1)!.w - parts[0]!.x, h: parts[0]!.h };
@@ -1300,12 +1359,16 @@ export default defineSimulation({
         // Nagel: Kopf links, Spitze rechts (nur beim ganzen bzw. an den Enden)
         g.save();
         const gr = g.createLinearGradient(0, P.y, 0, P.y + P.h);
-        gr.addColorStop(0, '#b3bac4');
-        gr.addColorStop(0.45, '#8a929e');
-        gr.addColorStop(1, '#5a616b');
+        // Rundung wie bei einem Stahlstab: Glanz oben, dunkler Rand unten
+        gr.addColorStop(0, '#7d858f');
+        gr.addColorStop(0.1, '#c3c9d1');
+        gr.addColorStop(0.24, '#e6eaee');
+        gr.addColorStop(0.5, '#aab1bb');
+        gr.addColorStop(0.85, '#757d88');
+        gr.addColorStop(1, '#565d67');
         g.fillStyle = gr;
         g.beginPath();
-        const tip = k === n - 1 ? P.h * 0.7 : 0;
+        const tip = k === n - 1 ? P.h * 0.85 : 0;
         g.moveTo(P.x + 6, P.y);
         g.lineTo(P.x + P.w - tip, P.y);
         g.lineTo(P.x + P.w, P.y + P.h / 2);
@@ -1329,8 +1392,13 @@ export default defineSimulation({
         g.stroke();
         if (k === 0) {
           // Nagelkopf
-          g.fillStyle = '#7c838d';
-          roundRect(g, P.x - 8, P.y - P.h * 0.25, 10, P.h * 1.5, 3);
+          const hg = g.createLinearGradient(0, P.y - P.h * 0.3, 0, P.y + P.h * 1.3);
+          hg.addColorStop(0, '#6f7782');
+          hg.addColorStop(0.2, '#dfe3e8');
+          hg.addColorStop(0.55, '#9aa2ad');
+          hg.addColorStop(1, '#4f5660');
+          g.fillStyle = hg;
+          roundRect(g, P.x - 13, P.y - P.h * 0.3, 16, P.h * 1.6, 6);
           g.fill();
           g.stroke();
         }
@@ -1347,7 +1415,9 @@ export default defineSimulation({
         const P = parts[part]!;
         const localX = (d.x * DOM_COLS - (part * DOM_COLS) / n) / (DOM_COLS / n);
         const cx = P.x + localX * (P.w - (part === n - 1 ? P.h * 0.5 : 0));
-        const cy = P.y + d.y * P.h;
+        // in der Spitze rücken die Elementarmagnete zur Achse
+        const taper = part === n - 1 ? clamp((P.x + P.w - cx - len) / (P.h * 0.85), 0.12, 1) : 1;
+        const cy = P.y + P.h / 2 + (d.y - 0.5) * P.h * 0.92 * taper;
         const a = d.a + (heat > 0 ? (domRng() - 0.5) * heat * 0.6 : 0);
         const ux = Math.cos(a) * len * appear;
         const uy = -Math.sin(a) * len * appear;
@@ -1374,9 +1444,9 @@ export default defineSimulation({
           g.font = `800 ${Math.min(18, P.h * 0.5)}px ${th().font}`;
           g.textAlign = 'center';
           g.textBaseline = 'bottom';
-          const yL = P.y - 6;
+          const yL = P.y - 8;
           g.fillStyle = nRight ? COL.south() : COL.north();
-          g.fillText(nRight ? 'S' : 'N', P.x + 12, yL);
+          g.fillText(nRight ? 'S' : 'N', P.x + 22, yL);
           g.fillStyle = nRight ? COL.north() : COL.south();
           g.fillText(nRight ? 'N' : 'S', P.x + P.w - 12, yL);
           g.restore();
@@ -1389,31 +1459,27 @@ export default defineSimulation({
         const xs = u - Math.floor(u);
         const lift = Math.sin(xs * Math.PI) < 0.15 ? 0 : 0;
         const mx = whole.x + xs * whole.w;
-        const my = whole.y - whole.h * 0.9 - lift;
+        const my = whole.y - lift;
         const len2 = Math.min(160, whole.w * 0.35);
         const wid = Math.min(30, whole.h * 0.55);
         // Magnet schräg, Nordpol unten am Nagel
-        drawBarPx(g, mx - len2 * 0.32, my - len2 * 0.25, Math.PI / 5, len2, wid);
+        drawBarPx(g, mx - len2 * 0.4, my - len2 * 0.29 - wid * 0.45, Math.PI / 5, len2, wid);
       }
       // Büroklammern an der Spitze
       const clips = n === 1 ? paperclips(mz.M) : 0;
       const last = parts.at(-1)!;
-      const tx = last.x + last.w + 6;
-      const ty = last.y + last.h / 2;
-      for (let k = 0; k < clips; k++) {
-        const cx = tx + 6;
-        const cy = ty + 8 + k * 17;
-        g.save();
-        g.strokeStyle = th().dark ? '#c3cad3' : '#6b7380';
-        g.lineWidth = 2;
-        roundRect(g, cx - 5, cy, 10, 18, 5);
-        g.stroke();
-        g.restore();
+      const tx = last.x + last.w - 5;
+      const cl = clamp((R.y + R.h - 8 - last.y - last.h / 2) / 6.8, 20, 48);
+      // Klammern auf dem Tisch; angehobene hängen als Kette an der Spitze
+      for (let k = clips; k < CLIPS; k++) {
+        const cx = R.x + R.w * (0.86 - 0.103 * k);
+        drawClip(g, cx, deskY + (R.y + R.h - deskY) * (0.32 + 0.32 * (k % 2)), cl * 1.45, 1.2 + (k % 3) * 0.5);
       }
+      for (let k = 0; k < clips; k++) drawClip(g, tx, last.y + last.h / 2 + cl * (0.42 + 0.78 * k), cl, k % 2 ? 0.1 : -0.1);
       // Anzeige der Ordnung
-      const by = Math.min(R.y + R.h - 34, whole.y + whole.h + 40);
+      const by = Math.min(deskY - 26, whole.y + whole.h * 1.3 + 34);
       const bw = Math.min(R.w * 0.6, 340);
-      const bx = R.x + (R.w - bw) / 2;
+      const bx = whole.x;
       g.save();
       g.fillStyle = withAlpha(th().text, 0.1);
       roundRect(g, bx, by, bw, 14, 7);
@@ -1423,9 +1489,9 @@ export default defineSimulation({
       g.fill();
       g.font = `700 13px ${th().font}`;
       g.fillStyle = th().text;
-      g.textAlign = 'center';
+      g.textAlign = 'left';
       g.textBaseline = 'bottom';
-      g.fillText(tr('domM', { m: N(mz.M * 100, 0) }), bx + bw / 2, by - 4);
+      g.fillText(tr('domM', { m: N(mz.M * 100, 0) }), bx, by - 5);
       g.restore();
       if (heat > 0 && p.val) tag(g, R.x + R.w / 2, whole.y - 26, `≈ ${N(20 + 900 * heat, 0)} °C`, COL.orange(), R, 13);
     }
@@ -1762,41 +1828,113 @@ export default defineSimulation({
       g.restore();
     }
     function drawSort(g: CanvasRenderingContext2D, R: Rect): void {
-      drawCard(g, R, th());
+      const s = Math.min(R.w, R.h) * 0.19;
+      // Tisch so hoch, dass darauf Name, Rückmeldung und die sortierten Gegenstände Platz haben
+      const restY = R.y + R.h * 0.56;
+      const deskY = restY + s * 0.55;
+      bench(g, R, deskY);
       const cx = R.x + R.w / 2;
       // Hufeisenmagnet oben (Öffnung nach unten)
       const mw = Math.min(R.w * 0.42, 220);
-      const mh = Math.min(R.h * 0.3, 120);
-      const top = R.y + 16;
-      g.save();
+      const mh = Math.min(R.h * 0.3, 130);
+      const top = R.y + 14;
       const t = mw * 0.24;
+      const steelH = t * 0.62;
+      const arm = (): void => {
+        // Bogen mit runden Schultern
+        g.beginPath();
+        g.moveTo(cx - mw / 2, top + mh);
+        g.lineTo(cx - mw / 2, top + t);
+        g.quadraticCurveTo(cx - mw / 2, top, cx - mw / 2 + t, top);
+        g.lineTo(cx + mw / 2 - t, top);
+        g.quadraticCurveTo(cx + mw / 2, top, cx + mw / 2, top + t);
+        g.lineTo(cx + mw / 2, top + mh);
+        g.lineTo(cx + mw / 2 - t, top + mh);
+        g.lineTo(cx + mw / 2 - t, top + t * 1.2);
+        g.quadraticCurveTo(cx + mw / 2 - t, top + t, cx + mw / 2 - t * 1.2, top + t);
+        g.lineTo(cx - mw / 2 + t * 1.2, top + t);
+        g.quadraticCurveTo(cx - mw / 2 + t, top + t, cx - mw / 2 + t, top + t * 1.2);
+        g.lineTo(cx - mw / 2 + t, top + mh);
+        g.closePath();
+      };
+      g.save();
+      g.shadowColor = 'rgba(0,0,0,0.35)';
+      g.shadowBlur = 10;
+      g.shadowOffsetY = 5;
+      arm();
+      g.fillStyle = '#6b7380';
+      g.fill();
+      g.restore();
+      g.save();
+      arm();
+      g.clip();
       for (const [side, col] of [
         [-1, COL.north()],
         [1, COL.south()],
       ] as const) {
         g.fillStyle = col;
-        g.beginPath();
-        g.moveTo(cx, top);
-        g.lineTo(cx + side * (mw / 2 - t * 0.0), top);
-        g.lineTo(cx + side * (mw / 2), top + mh);
-        g.lineTo(cx + side * (mw / 2 - t), top + mh);
-        g.lineTo(cx + side * (mw / 2 - t), top + t);
-        g.lineTo(cx, top + t);
-        g.closePath();
-        g.fill();
-        g.fillStyle = textOn(col, th());
-        g.font = `800 ${Math.min(18, t * 0.6)}px ${th().font}`;
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.fillText(side < 0 ? 'N' : 'S', cx + side * (mw / 2 - t / 2), top + mh - t * 0.45);
+        g.fillRect(side < 0 ? cx - mw / 2 : cx, top, mw / 2, mh);
+        // Glanz und Schatten quer über den Schenkel
+        const xa = side < 0 ? cx - mw / 2 : cx + mw / 2 - t;
+        const sh = g.createLinearGradient(xa, 0, xa + t, 0);
+        sh.addColorStop(0, 'rgba(255,255,255,0.28)');
+        sh.addColorStop(0.3, 'rgba(255,255,255,0.1)');
+        sh.addColorStop(1, 'rgba(0,0,0,0.28)');
+        g.fillStyle = sh;
+        g.fillRect(xa, top + t, t, mh - t);
+        // blanke Polflächen aus Stahl
+        const st = g.createLinearGradient(xa, 0, xa + t, 0);
+        st.addColorStop(0, '#9aa2ad');
+        st.addColorStop(0.3, '#e8ecf0');
+        st.addColorStop(1, '#747c87');
+        g.fillStyle = st;
+        g.fillRect(xa, top + mh - steelH, t, steelH);
+      }
+      const bow = g.createLinearGradient(0, top, 0, top + t);
+      bow.addColorStop(0, 'rgba(255,255,255,0.3)');
+      bow.addColorStop(0.45, 'rgba(255,255,255,0.04)');
+      bow.addColorStop(1, 'rgba(0,0,0,0.25)');
+      g.fillStyle = bow;
+      g.fillRect(cx - mw / 2, top, mw, t);
+      g.restore();
+      g.save();
+      g.font = `800 ${Math.max(14, Math.min(18, t * 0.45))}px ${th().font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      for (const side of [-1, 1]) {
+        g.fillStyle = textOn(side < 0 ? COL.north() : COL.south(), th());
+        g.fillText(side < 0 ? 'N' : 'S', cx + side * (mw / 2 - t / 2), top + (mh - steelH + t * 0.4) / 2 + t * 0.2);
       }
       g.restore();
+      // schon geprüfte Gegenstände: links angezogen, rechts nicht
+      const done = order.slice(0, Math.min(idx, order.length));
+      const q = Math.min(R.w * 0.072, 30);
+      for (const mag of [true, false]) {
+        const list = done.filter((d) => d.magnetic === mag);
+        const bx = mag ? R.x + 10 : cx + 5;
+        const bw = R.w / 2 - 15;
+        const by = R.y + R.h - q * 1.9 - 24;
+        g.save();
+        g.fillStyle = withAlpha(th().bg, 0.82);
+        roundRect(g, bx, by, bw, q * 1.9 + 16, 10);
+        g.fill();
+        g.strokeStyle = withAlpha(mag ? COL.south() : COL.north(), 0.55);
+        g.lineWidth = 1.5;
+        g.stroke();
+        g.font = `700 12px ${th().font}`;
+        g.fillStyle = mag ? COL.south() : COL.north();
+        g.textAlign = 'left';
+        g.fillText(ctx.t(mag ? 'sortYes' : 'sortNo'), bx + 10, by + 15);
+        g.restore();
+        const step = Math.min(q * 1.55, (bw - 20) / Math.max(1, list.length));
+        list.forEach((d, k) => drawThing(g, d.id, bx + 12 + step * (k + 0.5), by + 20 + q * 0.8, q * 0.85));
+      }
       if (idx >= order.length) {
         g.save();
         g.font = `800 ${narrow() ? 20 : 26}px ${th().font}`;
         g.fillStyle = COL.purple();
         g.textAlign = 'center';
-        g.fillText(tr('sortScore', { k: correct, n: asked }), cx, R.y + R.h * 0.62);
+        g.fillText(tr('sortScore', { k: correct, n: asked }), cx, R.y + R.h * 0.58);
         g.restore();
         // magnetische Gegenstände hängen am Magneten
         const mags = THINGS.filter((q) => q.magnetic);
@@ -1804,9 +1942,6 @@ export default defineSimulation({
         return;
       }
       const thing = order[idx]!;
-      const s = Math.min(R.w, R.h) * 0.16;
-      // Tisch so hoch, dass darunter Name und Rückmeldung Platz haben
-      const restY = Math.min(R.y + R.h * 0.72, R.y + R.h - s * 0.65 - 92);
       const stickY = top + mh + s * 0.6;
       let y = restY;
       let rot = 0;
@@ -1818,10 +1953,12 @@ export default defineSimulation({
           rot = Math.sin(u * Math.PI * 3) * 0.08 * (1 - u);
         }
       }
-      // Tisch
+      // Schatten auf dem Tisch
       g.save();
-      g.fillStyle = th().dark ? '#3b3024' : '#e9d6b4';
-      g.fillRect(R.x + 10, restY + s * 0.65, R.w - 20, 8);
+      g.fillStyle = 'rgba(0,0,0,0.22)';
+      g.beginPath();
+      g.ellipse(cx, deskY + 5, s * 0.62 * (1 - 0.5 * clamp((restY - y) / s, 0, 1)), 5, 0, 0, TAU);
+      g.fill();
       g.restore();
       const pop = reduced ? 1 : popTw.value;
       g.save();
@@ -1831,16 +1968,25 @@ export default defineSimulation({
       drawThing(g, thing.id, 0, 0, s);
       g.restore();
       g.save();
-      g.font = `700 ${narrow() ? 15 : 17}px ${th().font}`;
+      const name = ctx.lang === 'de' ? thing.de : thing.en;
+      const fs = narrow() ? 15 : 17;
+      g.font = `700 ${fs}px ${th().font}`;
+      const nw = g.measureText(name).width + 24;
+      const ny = deskY + 9;
+      g.fillStyle = withAlpha(th().bg, 0.92);
+      roundRect(g, cx - nw / 2, ny, nw, fs + 13, (fs + 13) / 2);
+      g.fill();
       g.fillStyle = th().text;
       g.textAlign = 'center';
-      g.fillText(ctx.lang === 'de' ? thing.de : thing.en, cx, restY + s * 0.65 + 32);
+      g.textBaseline = 'middle';
+      g.fillText(name, cx, ny + (fs + 13) / 2 + 1);
       g.font = `600 12px ${th().font}`;
       g.fillStyle = th().muted;
-      g.fillText(`${idx + 1} / ${order.length}`, R.x + R.w - 34, R.y + R.h - 14);
+      g.textAlign = 'right';
+      g.fillText(`${idx + 1} / ${order.length}`, R.x + R.w - 14, R.y + 18);
       g.restore();
       if (answered !== null) {
-        tag(g, cx, restY + s * 0.65 + 72, answered ? ctx.t('sortRight') : ctx.t('sortWrong'), answered ? COL.south() : COL.north(), R, 15);
+        tag(g, R.x + R.w * 0.84, restY - s * 0.5, answered ? ctx.t('sortRight') : ctx.t('sortWrong'), answered ? COL.south() : COL.north(), R, 15);
       }
     }
 
@@ -1860,7 +2006,8 @@ export default defineSimulation({
           g.font = `${sg.w ?? 500} ${z}px ${th().font}`;
           return sum + g.measureText(sg.s).width;
         }, 0);
-      while (s > 11 && width(s) > maxW) s -= 0.5;
+      // etwas verkleinern hilft kurzen Zeilen, lange brechen um
+      while (s > Math.max(11.5, size - 1.5) && width(s) > maxW) s -= 0.5;
       g.save();
       g.textBaseline = 'middle';
       g.textAlign = 'left';
@@ -1887,10 +2034,11 @@ export default defineSimulation({
       drawCard(g, R, t, COL.blue());
       const x = R.x + 16;
       const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : R.w < 440 ? 14 : 15;
+      let size = 13;
       let y = R.y + 22;
       const line = (segs: Seg[], d = 0) => (y += segLine(g, segs, x, y, maxW, size + d));
       const gap = (h = 5) => (y += h);
+      const content = (): void => {
       switch (p.mode) {
         case 'poles': {
           line([{ s: ctx.t('polesT'), c: COL.blue(), w: 800 }], 1);
@@ -1958,6 +2106,18 @@ export default defineSimulation({
           break;
         }
       }
+      };
+      // Probelauf ohne Farbe: größte Schrift, mit der der Text in die Karte passt
+      g.save();
+      g.globalAlpha = 0;
+      for (size = 18; size > 13; size -= 0.5) {
+        y = R.y + 22;
+        content();
+        if (y < R.y + R.h - 8) break;
+      }
+      g.restore();
+      y = R.y + 22 + (size - 13) * 0.6;
+      content();
     }
 
     /* -------------------------------------------------------------- */

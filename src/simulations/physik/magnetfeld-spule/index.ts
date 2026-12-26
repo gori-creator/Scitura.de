@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
 import {
   coilField,
   commutatorSign,
@@ -43,6 +43,12 @@ export default defineSimulation({
     motor: 'elektromotor.webp',
     // Runde 14: Teslameter (Handgerät ohne Kabel; Kabel und Sonde zeichnet die Simulation)
     teslameter: 'teslameter.webp',
+    // Kopien: Holzplatte (hebelgesetz), Relais (logikgatter), Netzgerät (ohmsches-gesetz), Glühlampe und Batterie (einfacher-stromkreis)
+    table: 'tischkante.webp',
+    relay: 'relais.webp',
+    supply: 'netzgeraet.webp',
+    lamp: 'gluehlampe.webp',
+    battery: 'batterie.webp',
   },
   animated: true,
   dragHint: true,
@@ -215,6 +221,7 @@ export default defineSimulation({
       measN: 'B ist proportional zu N: Doppelt so viele Windungen auf gleicher Länge, doppeltes Feld.',
       measL: 'B ist umgekehrt proportional zu l: Doppelte Länge bei gleicher Windungszahl, halbes Feld.',
       supply: 'Netzgerät',
+      realRelay: 'echtes Relais',
       meter: 'Teslameter',
       fitK: 'Ausgleichskurve',
       theory: 'Theorie',
@@ -271,6 +278,7 @@ export default defineSimulation({
       measN: 'B is proportional to N: twice the turns on the same length, double the field.',
       measL: 'B is inversely proportional to l: double the length with the same turns, half the field.',
       supply: 'power supply',
+      realRelay: 'a real relay',
       meter: 'teslameter',
       fitK: 'fitted curve',
       theory: 'theory',
@@ -956,6 +964,90 @@ export default defineSimulation({
       }
       g.restore();
     }
+    /** Holzplatte als Foto (sonst Verlauf) ab der Höhe y; r begrenzt die Szene. */
+    function woodTop(g: CanvasRenderingContext2D, r: Rect, y: number): void {
+      const h = r.y + r.h - y;
+      g.save();
+      g.beginPath();
+      g.rect(r.x, y, r.w, h);
+      g.clip();
+      const wood = g.createLinearGradient(0, y, 0, r.y + r.h);
+      wood.addColorStop(0, th().dark ? '#4a3a2a' : '#e8d3b0');
+      wood.addColorStop(1, th().dark ? '#2e241a' : '#cfae7c');
+      g.fillStyle = wood;
+      g.fillRect(r.x, y, r.w, h);
+      const img = ctx.images.get('table');
+      if (img) {
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const k = Math.max(h / ih, r.w / iw);
+        g.globalAlpha = th().dark ? 0.55 : 0.9;
+        g.drawImage(img, r.x + (r.w - iw * k) / 2, y, iw * k, ih * k);
+        g.globalAlpha = 1;
+      }
+      const sh = g.createLinearGradient(0, y, 0, r.y + r.h);
+      sh.addColorStop(0, 'rgba(255,255,255,0.18)');
+      sh.addColorStop(0.12, 'rgba(255,255,255,0)');
+      sh.addColorStop(1, 'rgba(0,0,0,0.22)');
+      g.fillStyle = sh;
+      g.fillRect(r.x, y, r.w, h);
+      g.fillStyle = 'rgba(0,0,0,0.25)';
+      g.fillRect(r.x, y, r.w, 1.5);
+      g.restore();
+    }
+    /** Szene mit Wand und Holztisch, in die Karte R eingepasst; Tischkante bei y. */
+    function bench(g: CanvasRenderingContext2D, R: Rect, y: number): void {
+      drawCard(g, R, th());
+      g.save();
+      roundRect(g, R.x + 1, R.y + 1, R.w - 2, R.h - 2, 13);
+      g.clip();
+      const wall = g.createLinearGradient(0, R.y, 0, y);
+      wall.addColorStop(0, th().dark ? '#1d2636' : '#f4f7fb');
+      wall.addColorStop(1, th().dark ? '#2b3649' : '#dde5ef');
+      g.fillStyle = wall;
+      g.fillRect(R.x, R.y, R.w, y - R.y);
+      woodTop(g, R, y);
+      g.restore();
+    }
+    /** Zusätzliche Höhe (Bühnen-Einheiten), wenn die Karte höher ist als die Grundbühne 600 × 380. */
+    const extraH = (R: Rect, max = 230): number => clamp((R.h / R.w) * 600 - 380, 0, max);
+    /** Kabel als Bézier-Bogen: verlässt das Gerät seitlich nach unten und steigt dann zur Spule. */
+    function bendCable(a: V2, c1: V2, c2: V2, b: V2): V2[] {
+      return Array.from({ length: 33 }, (_, k) => {
+        const u = k / 32;
+        const v = 1 - u;
+        const f = (i: 0 | 1): number => v * v * v * a[i] + 3 * v * v * u * c1[i] + 3 * v * u * u * c2[i] + u * u * u * b[i];
+        return [f(0), f(1)] as V2;
+      });
+    }
+    /** Weiches Kabel zwischen zwei Punkten, hängt nach unten durch. */
+    function cable(a: V2, b: V2, sag: number): V2[] {
+      return Array.from({ length: 25 }, (_, k) => {
+        const u = k / 24;
+        return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + sag * 4 * u * (1 - u)] as V2;
+      });
+    }
+    /** Batterie als Foto (Pole oben bei x − 18 und x + 20), sonst das Schaltzeichen. */
+    function batteryPhoto(g: CanvasRenderingContext2D, S: Stage, x: number, y: number): void {
+      const img = ctx.images.get('battery');
+      const [bx, by] = S.T(x - 35, y);
+      if (img) {
+        g.save();
+        softShadow(g, th().dark, 8, 3);
+        g.drawImage(img, bx, by, 70 * S.s, 61 * S.s);
+        g.restore();
+        return;
+      }
+      g.save();
+      g.fillStyle = '#5d646e';
+      roundRect(g, bx, by + 8 * S.s, 70 * S.s, 53 * S.s, 6 * S.s);
+      g.fill();
+      g.fillStyle = '#c9a35c';
+      g.fillRect(bx + 12 * S.s, by, 10 * S.s, 10 * S.s);
+      g.fillRect(bx + 50 * S.s, by, 10 * S.s, 10 * S.s);
+      g.restore();
+    }
+
     function stageText(g: CanvasRenderingContext2D, S: Stage, s: string, x: number, y: number, col: string, size = 13, align: CanvasTextAlign = 'center', weight = 700): void {
       const [px, py] = S.T(x, y);
       g.save();
@@ -1007,8 +1099,20 @@ export default defineSimulation({
     }
 
     function drawRelay(g: CanvasRenderingContext2D, R: Rect): void {
-      drawCard(g, R, th());
-      const S = stage(inner(R, 10));
+      const area = inner(R, 10);
+      const ext = extraH(area);
+      const S = stage(area, 600, 380 + ext);
+      bench(g, R, S.T(0, ext > 90 ? 380 + ext - 34 : 330)[1]);
+      // echtes Relais auf dem Tisch
+      const real = ctx.images.get('relay');
+      if (real && ext > 90) {
+        const [rx, ry] = S.T(300 - ext * 0.5, 378);
+        g.save();
+        softShadow(g, th().dark, 10, 4);
+        drawImageFit(g, real, { x: rx, y: ry, w: ext * S.s, h: (ext - 14) * S.s });
+        g.restore();
+        stageText(g, S, ctx.t('realRelay'), 300 + ext * 0.5 + 12, 380 + ext * 0.45, th().muted, 13, 'left', 600);
+      }
       const t = th();
       const coilOn = relayI() > 0;
       const contact = armAng > ARM_CLOSED * 0.92;
@@ -1016,45 +1120,51 @@ export default defineSimulation({
       const armLen = 230;
       const armEnd: V2 = [pivot[0] + armLen * Math.cos(armAng), pivot[1] + armLen * Math.sin(armAng)];
       // Arbeitsstromkreis
-      wirePath(g, S, [pivot, [162, 60], [500, 60], [500, 100]], contact, 1);
-      wirePath(g, S, [[500, 160], [500, 270]], contact, 1);
-      wirePath(g, S, [[500, 300], [500, 340], [400, 340], [400, 226]], contact, 1);
-      battery(g, S, 500, 285);
+      wirePath(g, S, [pivot, [162, 60], [448, 60], [448, 178], [490, 178]], contact, 1);
+      wirePath(g, S, [[500, 194], [500, 235], [482, 235], [482, 285]], contact, 1);
+      wirePath(g, S, [[520, 285], [520, 262], [560, 262], [560, 355], [382, 355], [382, 224]], contact, 1);
+      batteryPhoto(g, S, 500, 285);
       // Lampe
-      const [lx, ly] = S.T(500, 130);
+      const [lx, ly] = S.T(500, 118);
       g.save();
       if (contact) {
-        const glow = g.createRadialGradient(lx, ly, 2, lx, ly, 70 * S.s);
+        const glow = g.createRadialGradient(lx, ly, 2, lx, ly, 90 * S.s);
         glow.addColorStop(0, 'rgba(255,230,120,0.95)');
         glow.addColorStop(0.35, 'rgba(255,210,80,0.45)');
         glow.addColorStop(1, 'rgba(255,200,60,0)');
         g.fillStyle = glow;
         g.beginPath();
-        g.arc(lx, ly, 70 * S.s, 0, TAU);
+        g.arc(lx, ly, 90 * S.s, 0, TAU);
         g.fill();
       }
-      g.fillStyle = contact ? '#ffe680' : t.dark ? '#2a313d' : '#f4f5f7';
-      g.strokeStyle = t.text;
-      g.lineWidth = 2 * S.s;
-      g.beginPath();
-      g.arc(lx, ly, 24 * S.s, 0, TAU);
-      g.fill();
-      g.stroke();
-      g.beginPath();
-      g.moveTo(lx - 17 * S.s, ly - 17 * S.s);
-      g.lineTo(lx + 17 * S.s, ly + 17 * S.s);
-      g.moveTo(lx + 17 * S.s, ly - 17 * S.s);
-      g.lineTo(lx - 17 * S.s, ly + 17 * S.s);
-      g.stroke();
+      const bulb = ctx.images.get('lamp');
+      if (bulb) {
+        const [ix, iy] = S.T(466, 76);
+        // ohne Strom ist der Glühfaden dunkel: Foto entsättigt
+        if (!contact) g.filter = 'saturate(0.15) brightness(0.92)';
+        g.drawImage(bulb, ix, iy, 68 * S.s, 121 * S.s);
+        g.filter = 'none';
+      } else {
+        g.fillStyle = contact ? '#ffe680' : t.dark ? '#2a313d' : '#f4f5f7';
+        g.strokeStyle = t.text;
+        g.lineWidth = 2 * S.s;
+        g.beginPath();
+        g.arc(lx, ly, 32 * S.s, 0, TAU);
+        g.fill();
+        g.stroke();
+        const [fx, fy] = S.T(486, 150);
+        g.fillStyle = '#3b4048';
+        g.fillRect(fx, fy, 28 * S.s, 44 * S.s);
+      }
       g.restore();
       // Steuerstromkreis: Taster, Batterie, Spule
-      wirePath(g, S, [[190, 268], [190, 340], [60, 340], [60, 300]], coilOn, 0.6);
-      wirePath(g, S, [[60, 270], [60, 230]], coilOn, 0.6);
-      wirePath(g, S, [[60, 180], [60, 120], [110, 120], [110, 300], [300, 300], [300, 268]], coilOn, 0.6);
-      battery(g, S, 60, 285);
+      wirePath(g, S, [[300, 262], [300, 345], [100, 345], [100, 268], [80, 268], [80, 285]], coilOn, 0.6);
+      wirePath(g, S, [[42, 285], [42, 230]], coilOn, 0.6);
+      wirePath(g, S, [[42, 180], [42, 112], [112, 112], [112, 300], [190, 300], [190, 262]], coilOn, 0.6);
+      batteryPhoto(g, S, 60, 285);
       // Taster
-      const [t0x, t0y] = S.T(60, 230);
-      const [t1x, t1y] = S.T(pressed ? 60 : 82, pressed ? 180 : 188);
+      const [t0x, t0y] = S.T(42, 230);
+      const [t1x, t1y] = S.T(pressed ? 42 : 66, pressed ? 180 : 188);
       g.save();
       g.strokeStyle = COL.purple();
       g.lineWidth = 3.5 * S.s;
@@ -1064,32 +1174,65 @@ export default defineSimulation({
       g.lineTo(t1x, t1y);
       g.stroke();
       g.fillStyle = COL.purple();
-      for (const q of [S.T(60, 230), S.T(60, 180)]) {
+      for (const q of [S.T(42, 230), S.T(42, 180)]) {
         g.beginPath();
         g.arc(q[0], q[1], 4 * S.s, 0, TAU);
         g.fill();
       }
       g.restore();
       // Joch, Kern und Spule
-      const iron = t.dark ? '#69717e' : '#a3aab5';
-      const [jx, jy] = S.T(150, 140);
-      g.fillStyle = iron;
-      g.fillRect(jx, jy, 25 * S.s, 100 * S.s);
-      const [kx, ky] = S.T(150, 200);
-      g.fillRect(kx, ky, 170 * S.s, 40 * S.s);
-      // Wicklung
+      const iron = t.dark ? '#7b8492' : '#a3aab5';
+      const steel = (x0: number, y0: number, x1: number, y1: number): CanvasGradient => {
+        const l = g.createLinearGradient(x0, y0, x1, y1);
+        l.addColorStop(0, t.dark ? '#8d96a4' : '#d3d8df');
+        l.addColorStop(0.35, t.dark ? '#a9b1bd' : '#eef1f4');
+        l.addColorStop(1, t.dark ? '#515967' : '#7f8792');
+        return l;
+      };
       g.save();
-      const copper = '#c0702f';
-      for (let i = 0; i < 12; i++) {
-        const x = 192 + i * 9.5;
-        const [ax, ay] = S.T(x, 186);
-        const [, by] = S.T(x, 254);
-        g.strokeStyle = copper;
-        g.lineWidth = 5 * S.s;
-        g.beginPath();
-        g.moveTo(ax, ay);
-        g.lineTo(ax + 4 * S.s, by);
-        g.stroke();
+      softShadow(g, t.dark, 8, 3);
+      const [jx, jy] = S.T(150, 140);
+      g.fillStyle = steel(jx, 0, jx + 25 * S.s, 0);
+      roundRect(g, jx, jy, 25 * S.s, 100 * S.s, 3 * S.s);
+      g.fill();
+      const [kx, ky] = S.T(150, 200);
+      g.fillStyle = steel(0, ky, 0, ky + 40 * S.s);
+      roundRect(g, kx, ky, 172 * S.s, 40 * S.s, 3 * S.s);
+      g.fill();
+      // Spulenkörper mit runder Wicklung
+      const [wx0, wy0] = S.T(186, 184);
+      const ww = 122 * S.s;
+      const wh = 72 * S.s;
+      g.fillStyle = '#c0702f';
+      roundRect(g, wx0, wy0, ww, wh, 5 * S.s);
+      g.fill();
+      g.restore();
+      g.save();
+      roundRect(g, wx0, wy0, ww, wh, 5 * S.s);
+      g.clip();
+      for (let i = 0; i < 20; i++) {
+        const x = wx0 + ((i + 0.5) * ww) / 20;
+        const l = g.createLinearGradient(x - ww / 40, 0, x + ww / 40, 0);
+        l.addColorStop(0, 'rgba(70,30,5,0.55)');
+        l.addColorStop(0.45, 'rgba(255,200,150,0.35)');
+        l.addColorStop(1, 'rgba(70,30,5,0.55)');
+        g.fillStyle = l;
+        g.fillRect(x - ww / 40, wy0, ww / 20, wh);
+      }
+      const rnd = g.createLinearGradient(0, wy0, 0, wy0 + wh);
+      rnd.addColorStop(0, 'rgba(50,20,0,0.45)');
+      rnd.addColorStop(0.28, 'rgba(255,225,195,0.4)');
+      rnd.addColorStop(0.6, 'rgba(120,55,15,0.05)');
+      rnd.addColorStop(1, 'rgba(40,15,0,0.55)');
+      g.fillStyle = rnd;
+      g.fillRect(wx0, wy0, ww, wh);
+      g.restore();
+      g.save();
+      g.fillStyle = t.dark ? '#3a414d' : '#4c5460';
+      for (const x of [180, 306]) {
+        const [fx, fy] = S.T(x, 178);
+        roundRect(g, fx, fy, 8 * S.s, 84 * S.s, 2.5 * S.s);
+        g.fill();
       }
       g.restore();
       // Feldlinien im Eisen, wenn Strom fließt
@@ -1122,14 +1265,16 @@ export default defineSimulation({
       g.save();
       const [px0, py0] = S.T(pivot[0], pivot[1]);
       const [px1, py1] = S.T(armEnd[0], armEnd[1]);
-      g.strokeStyle = iron;
+      softShadow(g, t.dark, 6, 3);
+      g.strokeStyle = steel(0, Math.min(py0, py1) - 8 * S.s, 0, Math.max(py0, py1) + 8 * S.s);
       g.lineWidth = 14 * S.s;
       g.lineCap = 'round';
       g.beginPath();
       g.moveTo(px0, py0);
       g.lineTo(px1, py1);
       g.stroke();
-      g.fillStyle = t.text;
+      g.shadowColor = 'transparent';
+      g.fillStyle = '#3b424d';
       g.beginPath();
       g.arc(px0, py0, 4 * S.s, 0, TAU);
       g.fill();
@@ -1138,7 +1283,7 @@ export default defineSimulation({
       g.beginPath();
       g.arc(px1, py1 + 6 * S.s, 5 * S.s, 0, TAU);
       g.fill();
-      const [cx2, cy2] = S.T(400, 226);
+      const [cx2, cy2] = S.T(382, 224);
       g.beginPath();
       g.arc(cx2, cy2, 5 * S.s, 0, TAU);
       g.fill();
@@ -1156,9 +1301,9 @@ export default defineSimulation({
       }
       g.stroke();
       g.restore();
-      stageText(g, S, `${ctx.t('control')} · ${ctx.t(pressed ? 'pressed' : 'released')}`, 130, 365, pressed ? COL.purple() : t.muted, 12, 'center', 600);
-      stageText(g, S, ctx.t('work'), 450, 30, t.muted, 12, 'center', 600);
-      if (p.val) stageText(g, S, `N·I = ${N(RELAY.N * relayI(), 0)} A`, 245, 282, COL.orange(), 13, 'center', 800);
+      stageText(g, S, `${ctx.t('control')} · ${ctx.t(pressed ? 'pressed' : 'released')}`, 200, 366, pressed ? COL.purple() : t.muted, 12, 'center', 600);
+      stageText(g, S, ctx.t('work'), 430, 38, t.muted, 12, 'center', 600);
+      if (p.val) stageText(g, S, `N·I = ${N(RELAY.N * relayI(), 0)} A`, 232, 323, COL.orange(), 13, 'center', 800);
     }
 
     function drawRelayChart(g: CanvasRenderingContext2D, R: Rect): void {
@@ -1199,19 +1344,19 @@ export default defineSimulation({
     const motorI = () => p.im;
     function drawMotor(g: CanvasRenderingContext2D, R: Rect): void {
       if (R.w <= 20 || R.h <= 20) return;
-      drawCard(g, R, th());
       const area = inner(R, 10);
+      bench(g, R, area.y + area.h - Math.min(64, area.h * 0.14));
       const motor = ctx.images.get('motor');
       let mechanism = area;
       if (motor) {
-        const portrait = area.h >= area.w * 0.84;
-        const rail = portrait ? Math.min(84, area.h * 0.23) : Math.min(132, area.w * 0.26);
+        const portrait = area.h >= area.w * 0.72;
+        const rail = portrait ? Math.min(190, area.h * 0.36) : Math.min(132, area.w * 0.26);
         const photo = portrait
           ? { x: area.x, y: area.y + area.h - rail, w: area.w, h: rail }
           : { x: area.x + area.w - rail, y: area.y, w: rail, h: area.h };
         mechanism = portrait ? { ...area, h: area.h - rail - 8 } : { ...area, w: area.w - rail - 8 };
         const subject = { x: 12, y: 101, w: 487, h: 309 };
-        const scale = Math.min((photo.w - 8) / subject.w, (photo.h - 8) / subject.h, 0.31);
+        const scale = Math.min((photo.w - 8) / subject.w, (photo.h - 8) / subject.h, 0.6);
         const w = subject.w * scale;
         const h = subject.h * scale;
         g.drawImage(motor, subject.x, subject.y, subject.w, subject.h, photo.x + (photo.w - w) / 2, photo.y + (photo.h - h) / 2, w, h);
@@ -1240,11 +1385,12 @@ export default defineSimulation({
       const pole = (x0: number, isN: boolean) => {
         const col = isN ? COL.red() : COL.green();
         g.save();
-        g.fillStyle = withAlpha(col, t.dark ? 0.75 : 0.85);
+        g.fillStyle = col;
         g.beginPath();
         const [a, b] = S.T(x0, 60);
         const [a2, b2] = S.T(x0 + (isN ? 130 : -130), 320);
         const xIn = isN ? x0 + 130 : x0 - 130;
+        softShadow(g, t.dark, 10, 4);
         g.moveTo(a, b);
         g.lineTo(S.T(xIn, 60)[0], b);
         // gewölbte Polfläche
@@ -1254,6 +1400,14 @@ export default defineSimulation({
         g.quadraticCurveTo(S.T(xIn + (isN ? -45 : 45), 190)[0], cy, bx2, by2);
         g.lineTo(a, b2);
         g.closePath();
+        g.fill();
+        g.shadowColor = 'transparent';
+        const gl = g.createLinearGradient(0, b, 0, b2);
+        gl.addColorStop(0, 'rgba(255,255,255,0.34)');
+        gl.addColorStop(0.18, 'rgba(255,255,255,0.12)');
+        gl.addColorStop(0.6, 'rgba(0,0,0,0.02)');
+        gl.addColorStop(1, 'rgba(0,0,0,0.32)');
+        g.fillStyle = gl;
         g.fill();
         g.restore();
         stageText(g, S, isN ? 'N' : 'S', isN ? x0 + 50 : x0 - 50, 190, '#ffffff', 30, 'center', 800);
@@ -1278,13 +1432,20 @@ export default defineSimulation({
       const [ax, ay] = S.T(A[0], A[1]);
       const [bx, by] = S.T(Bp[0], Bp[1]);
       g.save();
-      g.strokeStyle = '#c0702f';
-      g.lineWidth = 7 * S.s;
       g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(ax, ay);
-      g.lineTo(bx, by);
-      g.stroke();
+      // Kupferspule: dunkler Rand, helle Mitte
+      for (const [col, lw] of [
+        ['#7d3f12', 15],
+        ['#c0702f', 11],
+        ['#efb58a', 3.5],
+      ] as const) {
+        g.strokeStyle = col;
+        g.lineWidth = lw * S.s;
+        g.beginPath();
+        g.moveTo(ax, ay);
+        g.lineTo(bx, by);
+        g.stroke();
+      }
       g.restore();
       const s = p.comm ? commutatorSign(phi) : 1;
       const IA = motorI() * s;
@@ -1365,7 +1526,7 @@ export default defineSimulation({
         g.restore();
       }
       if (Math.abs(Math.sin(phi)) < 0.12) stageText(g, S, ctx.t('dead'), 300, 350, COL.orange(), 13, 'center', 800);
-      if (p.val) stageText(g, S, `${ctx.t('rpm')}: ${N(Math.abs(omega) * 60 / TAU, 0)} min⁻¹`, 300, 30, t.text, 13, 'center', 700);
+      if (p.val) stageText(g, S, `${ctx.t('rpm')}: ${N(Math.abs(omega) * 60 / TAU, 0)} min⁻¹`, 300, 16, t.text, 13, 'center', 700);
     }
 
     function drawMotorChart(g: CanvasRenderingContext2D, R: Rect): void {
@@ -1491,24 +1652,49 @@ export default defineSimulation({
       g.fillStyle = '#1d2a22';
       g.fillText(value, sx + sw / 2, sy + sh / 2);
       g.font = `600 ${Math.max(11, 12 * S.s)}px ${th().font}`;
+      const lw = g.measureText(label).width + 12;
+      const lcx = Math.min(bx + W / 2, R.x + R.w - lw / 2 - 6);
+      g.fillStyle = withAlpha(th().bg, 0.92);
+      roundRect(g, lcx - lw / 2, by + H + 3, lw, 20, 10);
+      g.fill();
       g.fillStyle = th().muted;
-      g.fillText(label, bx + W / 2, by - 10 * S.s);
+      g.fillText(label, lcx, by + H + 13.5);
       g.restore();
       return true;
     }
 
     function drawMeasure(g: CanvasRenderingContext2D, R: Rect): void {
-      drawCard(g, R, th());
-      const S = stage(inner(R, 10));
+      const area = inner(R, 10);
+      const ext = extraH(area);
+      const S = stage(area, 600, 380 + ext);
+      const desk = 344 + ext;
+      bench(g, R, S.T(0, desk)[1]);
       const t = th();
       // Spule: Länge und Windungsdichte sichtbar
       const lenPx = 80 + (p.len / 40) * 300;
       const x0 = 300 - lenPx / 2;
       const x1 = 300 + lenPx / 2;
-      const yTop = 150;
-      const yBot = 230;
+      const yTop = 64 + ext * 0.42;
+      const yBot = yTop + 84;
+      const yMid = (yTop + yBot) / 2;
       const [ax0, ay0] = S.T(x0, yTop);
       const [ax1, ay1] = S.T(x1, yBot);
+      // Halter für die Spule
+      g.save();
+      for (const u of [0.12, 0.88]) {
+        const [hx, hy0] = S.T(x0 + lenPx * u, yBot - 4);
+        const hy1 = S.T(0, desk + 8)[1];
+        const rod = g.createLinearGradient(hx - 4 * S.s, 0, hx + 4 * S.s, 0);
+        rod.addColorStop(0, '#6d7580');
+        rod.addColorStop(0.4, '#dfe3e8');
+        rod.addColorStop(1, '#59616c');
+        g.fillStyle = rod;
+        g.fillRect(hx - 3.5 * S.s, hy0, 7 * S.s, hy1 - hy0);
+        g.fillStyle = '#434a55';
+        roundRect(g, hx - 20 * S.s, hy1 - 3 * S.s, 40 * S.s, 8 * S.s, 3 * S.s);
+        g.fill();
+      }
+      g.restore();
       g.save();
       const body = g.createLinearGradient(0, ay0, 0, ay1);
       body.addColorStop(0, t.dark ? '#3a3226' : '#efe3d0');
@@ -1518,8 +1704,13 @@ export default defineSimulation({
       roundRect(g, ax0, ay0, ax1 - ax0, ay1 - ay0, 6 * S.s);
       g.fill();
       const turns = clamp(Math.round(p.N / 12), 4, 80);
-      g.strokeStyle = '#c0702f';
-      g.lineWidth = Math.max(1, Math.min(4, (lenPx / turns) * 0.55) * S.s);
+      const wire = g.createLinearGradient(0, ay0 - 4 * S.s, 0, ay1 + 4 * S.s);
+      wire.addColorStop(0, '#8a4515');
+      wire.addColorStop(0.28, '#f0b489');
+      wire.addColorStop(0.55, '#c0702f');
+      wire.addColorStop(1, '#6b3410');
+      g.strokeStyle = wire;
+      g.lineWidth = Math.max(1, Math.min(6, (lenPx / turns) * 0.8) * S.s);
       for (let i = 0; i < turns; i++) {
         const x = x0 + ((i + 0.5) / turns) * lenPx;
         const [wx, wy] = S.T(x, yTop - 4);
@@ -1531,12 +1722,33 @@ export default defineSimulation({
       }
       g.restore();
       // Netzgerät und Zuleitungen
-      display(g, S, 20, 280, 130, ctx.t('supply'), `${N(Math.abs(p.I), 1)} A`, '#7dffa0');
-      wirePath(g, S, [[60, 280], [60, 240], [x0, 240], [x0, yBot]], Math.abs(p.I) > 0, 0.8);
-      wirePath(g, S, [[110, 280], [110, 262], [x1, 262], [x1, yBot]], Math.abs(p.I) > 0, -0.8);
+      const sw = 140 + ext * 0.2;
+      const sh = (sw * 251) / 347;
+      const sx = 14;
+      const sy = desk + 10 - sh;
+      const amps = `${N(Math.abs(p.I), 1)} A`;
+      const sup = ctx.images.get('supply');
+      if (sup) {
+        const [ux, uy] = S.T(sx, sy);
+        g.save();
+        softShadow(g, t.dark, 10, 4);
+        g.drawImage(scaledSprite(sup, sw * S.s, sh * S.s, surface.dpr), ux, uy, sw * S.s, sh * S.s);
+        g.restore();
+        g.save();
+        g.font = `700 ${Math.max(12, sh * 0.17 * S.s)}px ${t.font}`;
+        g.fillStyle = '#7dffa0';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(amps, ux + sw * 0.638 * S.s, uy + sh * 0.297 * S.s);
+        g.restore();
+      } else display(g, S, sx, desk + 10 - 70, sw, ctx.t('supply'), amps, '#7dffa0');
+      wirePath(g, S, bendCable([sx + sw * 0.433, sy + sh * 0.65], [sx + sw + 50, sy + sh * 1.05], [Math.max(x0 - 60, sx + sw + 6), yBot + 60], [x0 - 12, yBot - 8]), Math.abs(p.I) > 0, 0.8);
+      wirePath(g, S, [[x0 - 12, yBot - 8], [x0 + 2, yBot - 8]], false);
+      wirePath(g, S, bendCable([sx + sw * 0.612, sy + sh * 0.65], [sx + sw + 90, sy + sh * 1.05], [x1 - 20, sy], [x1 + 12, yBot - 8]), Math.abs(p.I) > 0, -0.8);
+      wirePath(g, S, [[x1 + 12, yBot - 8], [x1 - 2, yBot - 8]], false);
       // Hallsonde von rechts bis zur Mitte
-      const [hx0, hy] = S.T(560, 190);
-      const [hx1] = S.T(300, 190);
+      const [hx0, hy] = S.T(566, yMid);
+      const [hx1] = S.T(300, yMid);
       g.save();
       g.strokeStyle = t.dark ? '#9aa3b2' : '#5c6573';
       g.lineWidth = 6 * S.s;
@@ -1550,13 +1762,13 @@ export default defineSimulation({
       g.arc(hx1, hy, 7 * S.s, 0, TAU);
       g.fill();
       g.restore();
-      wirePath(g, S, [[560, 190], [560, 120], [520, 120]], false);
+      wirePath(g, S, [[566, yMid], [566, desk - 150]], false);
       const live = solenoidAxisB(p.N, Math.abs(p.I), p.len / 100, R_MEAS, 0) * 1000;
-      if (!teslameterPhoto(g, S, R, 520, 120, `${ctx.t('meter')} (mT)`, N(live, 2))) display(g, S, 420, 50, 150, ctx.t('meter'), `${N(live, 2)} mT`, '#7dd8ff');
-      stageText(g, S, `N = ${N(p.N, 0)}`, 300, yTop - 22, t.text, 14, 'center', 700);
+      if (!teslameterPhoto(g, S, R, 530, desk + 10, `${ctx.t('meter')} (mT)`, N(live, 2))) display(g, S, 440, desk - 60, 150, ctx.t('meter'), `${N(live, 2)} mT`, '#7dd8ff');
+      stageText(g, S, `N = ${N(p.N, 0)}`, 300, yTop - 24, t.text, 14, 'center', 700);
       // Maßpfeil für l
-      const [lx0, ly] = S.T(x0, yBot + 50);
-      const [lx1] = S.T(x1, yBot + 50);
+      const [lx0, ly] = S.T(x0, yBot + 26);
+      const [lx1] = S.T(x1, yBot + 26);
       g.save();
       g.strokeStyle = t.muted;
       g.fillStyle = t.muted;
@@ -1577,7 +1789,7 @@ export default defineSimulation({
         g.fill();
       }
       g.restore();
-      stageText(g, S, `l = ${N(p.len, 0)} cm`, 300, yBot + 66, t.text, 13, 'center', 700);
+      stageText(g, S, `l = ${N(p.len, 0)} cm`, 300, yBot + 44, t.text, 13, 'center', 700);
     }
 
     function drawMeasureChart(g: CanvasRenderingContext2D, R: Rect): void {
@@ -1585,7 +1797,7 @@ export default defineSimulation({
       drawCard(g, R, th());
       const xMax = p.vary === 'I' ? Math.max(5, Math.abs(p.I), ...meas.map((m) => m.x)) * 1.1 : p.vary === 'N' ? 1050 : 42;
       const yMax = Math.max(1, ...meas.map((m) => m.B), p.vary === 'l' ? theory(Math.max(4, Math.min(...meas.map((m) => m.x), p.len))) : theory(xMax)) * 1.15;
-      plotC.setRange([-xMax * 0.08, xMax], [-yMax * 0.12, yMax]);
+      plotC.setRange([-xMax * 0.08, xMax], [-yMax * (wide() ? 0.13 : 0.24), yMax]);
       plotC.setAxes({ x: { label: p.vary === 'I' ? 'I in A' : p.vary === 'N' ? 'N' : 'l in cm' }, y: { label: ctx.t('bAx') } });
       plotC.resize();
       plotC.begin();
@@ -1612,7 +1824,7 @@ export default defineSimulation({
       const xs = meas.map((m) => 100 / m.x);
       const xMax = Math.max(0.3, ...xs, 100 / p.len) * 1.15;
       const yMax = Math.max(1, ...meas.map((m) => m.B), theory(100 / xMax)) * 1.15;
-      plotC.setRange([-xMax * 0.08, xMax], [-yMax * 0.12, yMax]);
+      plotC.setRange([-xMax * 0.08, xMax], [-yMax * (wide() ? 0.13 : 0.24), yMax]);
       plotC.setAxes({ x: { label: '1/l in 1/m' }, y: { label: ctx.t('bAx') } });
       plotC.resize();
       plotC.begin();
@@ -1670,16 +1882,16 @@ export default defineSimulation({
       drawCard(g, R, t, COL.blue());
       const x = R.x + 16;
       const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : 14;
+      let size = 13;
       let y = R.y + 22;
       const bottom = R.y + R.h - 6;
       const line = (segs: Seg[], d = 0) => {
-        if (y > bottom) return;
         y += segLine(g, segs, x, y, maxW, size + d);
       };
       const muted = (s: string) => line([{ s, c: t.muted }], -1.5);
       const [bx, by] = pointMode() ? field(p.px, p.py) : [0, 0];
       const Bp = Math.hypot(bx, by);
+      const content = (): void => {
       switch (p.mode) {
         case 'wire': {
           line([{ s: ctx.t('wireT'), c: COL.blue(), w: 800 }]);
@@ -1760,6 +1972,18 @@ export default defineSimulation({
           muted(ctx.t(p.comm ? 'motorComm' : 'motorNoComm'));
           return;
       }
+      };
+      // Probelauf ohne Farbe: größte Schrift, mit der der Text in die Karte passt
+      g.save();
+      g.globalAlpha = 0;
+      for (size = 17; size > 12.5; size -= 0.5) {
+        y = R.y + 22;
+        content();
+        if (y < bottom) break;
+      }
+      g.restore();
+      y = R.y + 22;
+      content();
     }
 
     /* -------------------------------------------------------------- */
