@@ -1,4 +1,7 @@
 import { defineSimulation, drawCard, drawPerson, ease, offscreenCanvas, Plot, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, type Card, type Row } from './cards';
+import { measureRich, parseRich, rich, richFit } from './rich';
+import { traps } from './traps';
 import { monoPowerForm, monoText, monoValue, nodeText, parseTerm, powQ, q, qText, sameTerm, simplify, sup, type Law, type Mono, type Step, checkDrill, makeDrill, type Drill, domainOf, orderRatio, powReal, prefixFor, sciParts, symmetryOf, THINGS } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -41,7 +44,7 @@ export default defineSimulation({
     earth: 'erde.webp',
     sun: 'sonne.webp',
   },
-  layout: { aspect: 1.6, aspectNarrow: 0.55 },
+  layout: { aspect: 1.6, aspectNarrow: 0.5 },
   params: [
     {
       key: 'mode',
@@ -139,6 +142,25 @@ export default defineSimulation({
   strings: {
     de: {
       drT: 'Kopfrechnen mit Potenzen',
+      c_law: 'Gesetz',
+      c_num: 'Mit Zahlen',
+      c_here: 'Hier',
+      c_note: 'Merke',
+      c_profile: 'Steckbrief',
+      c_width: 'Bildbreite',
+      c_rules: 'Die Regeln',
+      factor1: '1 Faktor',
+      st_write: 'ausschreiben',
+      st_push: 'zusammenschieben',
+      st_count: 'zählen',
+      st_cancel: 'wegkürzen',
+      st_rest: 'Rest ablesen',
+      st_groups: 'Gruppen bilden',
+      st_pairs: 'Paare bilden',
+      st_sort: 'umsortieren',
+      dr_prodpow: 'Jeder Faktor in der Klammer bekommt die Hochzahl.',
+      drTask: 'Aufgabe {n}',
+      drHint: 'Trage deine Zahl bei „Deine Antwort“ ein.',
       drHow: 'Setze für ? die passende Zahl ein und tippe auf „Prüfen“.',
       drOk: 'Richtig!',
       drNo: 'Noch nicht.',
@@ -200,6 +222,25 @@ export default defineSimulation({
     },
     en: {
       drT: 'Mental arithmetic with powers',
+      c_law: 'Law',
+      c_num: 'With numbers',
+      c_here: 'Here',
+      c_note: 'Remember',
+      c_profile: 'Profile',
+      c_width: 'Picture width',
+      c_rules: 'The rules',
+      factor1: '1 factor',
+      st_write: 'write out',
+      st_push: 'push together',
+      st_count: 'count',
+      st_cancel: 'cancel',
+      st_rest: 'read off the rest',
+      st_groups: 'form groups',
+      st_pairs: 'form pairs',
+      st_sort: 'reorder',
+      dr_prodpow: 'Every factor in the bracket gets the exponent.',
+      drTask: 'Task {n}',
+      drHint: 'Enter your number under “Your answer”.',
       drHow: 'Replace ? with the right number and tap “Check”.',
       drOk: 'Correct!',
       drNo: 'Not yet.',
@@ -315,7 +356,8 @@ export default defineSimulation({
         const mw = Math.round(W * 0.6);
         return { main: { x: pad, y: pad, w: mw - pad, h: H - 2 * pad }, card: { x: mw + pad, y: pad, w: W - mw - 2 * pad, h: H - 2 * pad } };
       }
-      const mh = Math.round(H * 0.55);
+      // Mit Umkehrfunktion braucht die Karte am Handy mehr Platz
+      const mh = Math.round(H * (p.mode === 'fn' && p.inv ? 0.45 : 0.52));
       return { main: { x: pad, y: pad, w: W - 2 * pad, h: mh }, card: { x: pad, y: mh + 2 * pad, w: W - 2 * pad, h: H - mh - 3 * pad } };
     }
     const COL = {
@@ -353,8 +395,7 @@ export default defineSimulation({
       let s = size;
       const width = (z: number) =>
         segs.reduce((sum, sg) => {
-          g.font = `${sg.w ?? 500} ${z}px ${th().font}`;
-          return sum + g.measureText(sg.s).width;
+          return sum + measureRich(g, sg.s, { size: z, family: th().font, weight: sg.w ?? 500, color: '' });
         }, 0);
       while (s > 10.5 && width(s) > maxW) s -= 0.5;
       g.save();
@@ -364,15 +405,16 @@ export default defineSimulation({
       let cx = x;
       let cy = y;
       for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
-        for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
-          const ww = g.measureText(wd).width;
+        const st = { size: s, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text };
+        // Leerzeichen in „^(…)“ schützen, sonst trennt der Umbruch die Hochzahl
+        const whole = sg.s.replace(/\^\([^()]*(\([^()]*\))?[^()]*\)/g, (hit) => hit.replace(/ /g, '\u00a0'));
+        for (const wd of measureRich(g, sg.s, st) > maxW * 0.5 ? whole.match(/[^ ]+ *| +/g) ?? [] : [whole]) {
+          const ww = measureRich(g, wd, st);
           if (cx + ww > x + maxW && cx > x + 20) {
             cx = x + 12;
             cy += s * 1.4;
           }
-          g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          rich(g, wd, cx, cy, st);
           cx += ww;
         }
       }
@@ -411,133 +453,232 @@ export default defineSimulation({
       g.restore();
     }
 
+    const factorText = (count: number) => (count === 1 ? tr('factor1') : tr('factors', { k: count }));
+
+    /** Klammer unter (oder über) einer Kachelgruppe mit Beschriftung. */
+    function brace(g: CanvasRenderingContext2D, x1: number, x2: number, y: number, dir: 1 | -1, label: string, col: string, alpha = 1): void {
+      if (alpha <= 0.01 || x2 <= x1) return;
+      g.save();
+      g.globalAlpha *= alpha;
+      g.strokeStyle = col;
+      g.lineWidth = 1.8;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(x1, y - 5 * dir);
+      g.lineTo(x1, y);
+      g.lineTo(x2, y);
+      g.lineTo(x2, y - 5 * dir);
+      g.moveTo((x1 + x2) / 2, y);
+      g.lineTo((x1 + x2) / 2, y + 5 * dir);
+      g.stroke();
+      g.font = `700 13px ${th().font}`;
+      g.fillStyle = col;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const R = regions().main;
+      const half = g.measureText(label).width / 2;
+      g.fillText(label, clamp((x1 + x2) / 2, R.x + half + 6, R.x + R.w - half - 6), y + 15 * dir);
+      g.restore();
+    }
+
+    /** Titel, Ablauf in drei Schritten und das Ergebnis unten; gibt die freie Fläche zurück. */
+    function lawFrame(g: CanvasRenderingContext2D, R: Rect, title: string, steps: string[], result: string): Rect {
+      const t = th();
+      const tt = k();
+      const cx = R.x + R.w / 2;
+      richFit(g, title, cx, R.y + 30, { size: Math.min(32, R.w / 14), family: t.font, weight: 800, color: t.text, align: 'center' }, R.w - 24);
+      const active = tt < 0.15 ? 0 : tt < 0.95 ? 1 : 2;
+      const labels = steps.map((key, i) => `${i + 1}  ${tr(key)}`);
+      let size = 12.5;
+      const widths = () => labels.map((l) => {
+        g.font = `700 ${size}px ${t.font}`;
+        return g.measureText(l).width + 18;
+      });
+      let ws = widths();
+      while (ws.reduce((a, b) => a + b, 12) > R.w - 16 && size > 11) {
+        size -= 0.5;
+        ws = widths();
+      }
+      let x = cx - (ws.reduce((a, b) => a + b, 0) + 12) / 2;
+      const py = R.y + 52;
+      labels.forEach((label, i) => {
+        const on = i === active;
+        g.save();
+        g.fillStyle = withAlpha(on ? COL.res() : t.muted, on ? (t.dark ? 0.28 : 0.15) : 0.08);
+        roundRect(g, x, py, ws[i]!, 24, 12);
+        g.fill();
+        g.font = `700 ${size}px ${t.font}`;
+        g.fillStyle = on ? COL.res() : t.muted;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(label, x + ws[i]! / 2, py + 12.5);
+        g.restore();
+        x += ws[i]! + 6;
+      });
+      const alpha = clamp((tt - 0.85) / 0.12, 0, 1);
+      const boxH = 46;
+      const by = R.y + R.h - boxH - 14;
+      if (alpha > 0) {
+        const style = { size: 24, family: t.font, weight: 800, color: COL.res(), align: 'center' as const };
+        const bw = Math.min(R.w - 24, measureRich(g, result, style) + 44);
+        g.save();
+        g.globalAlpha = alpha;
+        g.fillStyle = withAlpha(COL.res(), t.dark ? 0.2 : 0.1);
+        g.strokeStyle = withAlpha(COL.res(), 0.5);
+        g.lineWidth = 1.5;
+        roundRect(g, cx - bw / 2, by, bw, boxH, 12);
+        g.fill();
+        g.stroke();
+        richFit(g, result, cx, by + boxH / 2 + 2, style, bw - 20);
+        g.restore();
+      }
+      return { x: R.x + 14, y: R.y + 86, w: R.w - 28, h: by - 8 - (R.y + 86) };
+    }
+
     function drawLaws(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       const tt = k();
       const m = p.m;
       const n = p.n;
-      const maxTiles = law() === 'powpow' ? m * n : law() === 'prodpow' ? 2 * n : m + n;
-      const s = clamp(Math.min((R.w - 60) / Math.max(6, law() === 'powpow' ? m * n + n : maxTiles + 1), R.h / 7), 16, 46);
-      const gap = s * 0.18;
       const cx = R.x + R.w / 2;
-      const head = (txt: string, y: number, col = t.text) => segLine(g, [{ s: txt, c: col, w: 800 }], R.x + 18, y, R.w - 36, Math.min(22, s * 0.6 + 6));
+      const one = (y: number, size: number) => rich(g, '1', cx, y, { size, family: t.font, weight: 800, color: t.text, align: 'center' });
       if (law() === 'mul') {
-        // zwei Reihen → eine Reihe
-        const y1 = R.y + R.h * 0.24;
-        const y2 = R.y + R.h * 0.4;
-        const yRes = R.y + R.h * 0.58;
-        head(`${A()}${S(m)} · ${A()}${S(n)}`, R.y + 26);
         const total = m + n;
-        const rowW = (c: number) => c * (s + gap) - gap;
-        const startRes = cx - rowW(total) / 2 + s / 2;
-        for (let i = 0; i < m; i++) {
-          const x0 = cx - rowW(m) / 2 + s / 2 + i * (s + gap);
-          const x1 = startRes + i * (s + gap);
-          tile(g, lerp(x0, x1, tt), lerp(y1, yRes, tt), s, A(), COL.a());
+        const F = lawFrame(g, R, `${A()}${S(m)} · ${A()}${S(n)}`, ['st_write', 'st_push', 'st_count'], `${A()}${S(m)} · ${A()}${S(n)} = ${A()}${S(total)}`);
+        // zwei Gruppen in einer Reihe mit Lücke, die sich schließt
+        const slots = Math.max(1, total) * 1.16 + 1.3;
+        const s = clamp(Math.min(F.w / slots, F.h * 0.4), 14, 64);
+        const step = s * 1.16;
+        const space = s * 1.3 * (1 - tt);
+        const y = F.y + F.h * 0.45;
+        const x0 = cx - (total * step - s * 0.16 + space) / 2 + s / 2;
+        for (let i = 0; i < total; i++) tile(g, x0 + i * step + (i >= m ? space : 0), y, s, A(), i < m ? COL.a() : COL.b());
+        if (!total) one(y, 30);
+        if (m && n) {
+          g.save();
+          g.globalAlpha = clamp(1 - tt * 1.6, 0, 1);
+          rich(g, '·', x0 + (m - 0.5) * step - s * 0.08 + space / 2, y, { size: Math.max(22, s * 0.8), family: t.font, weight: 800, color: t.text, align: 'center' });
+          g.restore();
         }
-        for (let i = 0; i < n; i++) {
-          const x0 = cx - rowW(n) / 2 + s / 2 + i * (s + gap);
-          const x1 = startRes + (m + i) * (s + gap);
-          tile(g, lerp(x0, x1, tt), lerp(y2, yRes, tt), s, A(), COL.b());
-        }
-        if (tt < 0.3) {
-          segLine(g, [{ s: tr('factors', { k: m }), c: COL.a(), w: 600 }], R.x + 18, y1 - s * 0.9, R.w - 36, 12);
-          segLine(g, [{ s: tr('factors', { k: n }), c: COL.b(), w: 600 }], R.x + 18, y2 - s * 0.9, R.w - 36, 12);
-        }
-        if (tt > 0.95) segLine(g, [{ s: `= ${A()}${S(m)}${S(n) ? '⁺' + S(n).replace('⁻', '') : ''} = ${A()}${S(total)}  (${tr('factors', { k: total })})`, c: COL.res(), w: 800 }], R.x + 18, yRes + s * 1.1, R.w - 36, 16);
+        const by = y + s / 2 + 12;
+        const apart = clamp(1 - (tt - 0.5) * 3, 0, 1);
+        const end1 = x0 + (m - 1) * step + s / 2;
+        const start2 = x0 + m * step + space - s / 2;
+        const end = x0 + (total - 1) * step + space + s / 2;
+        if (m) brace(g, x0 - s / 2, end1, by, 1, factorText(m), COL.a(), apart);
+        if (n) brace(g, start2, end, by, 1, factorText(n), COL.b(), apart);
+        brace(g, x0 - s / 2, end, by, 1, factorText(total), COL.res(), 1 - apart);
         return;
       }
       if (law() === 'div') {
         // Bruch: m oben, n unten, Paare kürzen
-        head(`${A()}${S(m)} : ${A()}${S(n)}`, R.y + 26);
-        const yTop = R.y + R.h * 0.38;
-        const yBot = R.y + R.h * 0.62;
-        const rowW = (c: number) => c * (s + gap) - gap;
+        const d = m - n;
+        const res = d === 0 ? `${A()}⁰ = 1` : d > 0 ? `${A()}${S(d)}` : `${A()}${S(d)} = 1 / ${A()}${S(-d)}`;
+        const F = lawFrame(g, R, `${A()}${S(m)} : ${A()}${S(n)}`, ['st_write', 'st_cancel', 'st_rest'], `${A()}${S(m)} : ${A()}${S(n)} = ${res}`);
+        const most = Math.max(m, n, 1);
+        // Platz für Klammer-Beschriftung und Hinweiszeile darunter lassen
+        const s = clamp(Math.min(F.w / (most * 1.16 + 0.5), F.h * 0.22, (F.h * 0.52 - 46) / 1.35), 14, 60);
+        const step = s * 1.16;
+        const mid = F.y + F.h * 0.48;
+        const yTop = mid - s * 0.85;
+        const yBot = mid + s * 0.85;
         const pairs = Math.min(m, n);
         const cut = clamp(tt * 1.6, 0, 1);
         const fade = clamp(tt * 1.6 - 0.6, 0, 1);
-        const lineW = Math.max(rowW(Math.max(m, n, 1)), s * 2) + 20;
+        const rowW = (c: number) => c * step - s * 0.16;
+        const lineW = Math.max(rowW(most), s * 2) + 20;
         g.save();
         g.strokeStyle = t.text;
-        g.lineWidth = 2.4;
+        g.lineWidth = 2.6;
         g.beginPath();
-        g.moveTo(cx - lineW / 2, (yTop + yBot) / 2);
-        g.lineTo(cx + lineW / 2, (yTop + yBot) / 2);
+        g.moveTo(cx - lineW / 2, mid);
+        g.lineTo(cx + lineW / 2, mid);
         g.stroke();
         g.restore();
-        for (let i = 0; i < m; i++) {
-          const x = cx - rowW(m) / 2 + s / 2 + i * (s + gap);
-          tile(g, x, yTop, s, A(), COL.a(), i < pairs ? 1 - fade * 0.75 : 1, i < pairs ? cut : 0);
-        }
-        for (let i = 0; i < n; i++) {
-          const x = cx - rowW(n) / 2 + s / 2 + i * (s + gap);
-          tile(g, x, yBot, s, A(), COL.b(), i < pairs ? 1 - fade * 0.75 : 1, i < pairs ? cut : 0);
-        }
-        if (m === 0) segLine(g, [{ s: '1', c: t.text, w: 800 }], cx - 5, yTop, 30, 20);
-        if (n === 0) segLine(g, [{ s: '1', c: t.text, w: 800 }], cx - 5, yBot, 30, 20);
-        if (tt > 0.95) {
-          const d = m - n;
-          const res = d === 0 ? `${A()}⁰ = 1` : d > 0 ? `${A()}${S(d)}` : `${A()}${S(d)} = 1 / ${A()}${S(-d)}`;
-          segLine(g, [{ s: `= ${A()}${S(m)}⁻${S(n).replace('⁻', '')} = ${res}`, c: COL.res(), w: 800 }], R.x + 18, R.y + R.h * 0.84, R.w - 36, 16);
-          segLine(g, [{ s: tr('cancel'), c: t.muted }], R.x + 18, R.y + R.h * 0.93, R.w - 36, 12.5);
+        const row = (count: number, y: number, col: string) => {
+          for (let i = 0; i < count; i++) tile(g, cx - rowW(count) / 2 + s / 2 + i * step, y, s, A(), col, i < pairs ? 1 - fade * 0.75 : 1, i < pairs ? cut : 0);
+          if (!count) one(y, Math.max(22, s * 0.7));
+        };
+        row(m, yTop, COL.a());
+        row(n, yBot, COL.b());
+        const span = (count: number, y: number, dir: 1 | -1, col: string) => {
+          if (count) brace(g, cx - rowW(count) / 2, cx + rowW(count) / 2, y + dir * (s / 2 + 10), dir, factorText(count), col);
+        };
+        span(m, yTop, -1, COL.a());
+        span(n, yBot, 1, COL.b());
+        const note = clamp(fade * 2 - 1, 0, 1);
+        if (note > 0 && pairs) {
+          g.save();
+          g.globalAlpha = note;
+          g.font = `600 12.5px ${t.font}`;
+          g.fillStyle = t.muted;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          const text = tr('cancel');
+          if (g.measureText(text).width <= F.w) g.fillText(text, cx, F.y + F.h - 6);
+          g.restore();
         }
         return;
       }
       if (law() === 'powpow') {
-        head(`(${A()}${S(m)})${S(n)}`, R.y + 26);
-        const groupW = m * (s + gap) - gap + 16;
-        const totalW = n * groupW + (n - 1) * 10;
-        const scaleFit = Math.min(1, (R.w - 40) / Math.max(1, totalW));
-        const ss = s * scaleFit;
-        const gW = m * (ss + gap * scaleFit) - gap * scaleFit + 16 * scaleFit;
-        const y0 = R.y + R.h * 0.42;
-        const yRes = R.y + R.h * 0.68;
-        const all = n * m;
-        const resW = all * (ss + gap * scaleFit) - gap * scaleFit;
+        const F = lawFrame(g, R, `(${A()}${S(m)})${S(n)}`, ['st_groups', 'st_push', 'st_count'], `(${A()}${S(m)})${S(n)} = ${A()}^(${m}·${n}) = ${A()}${S(m * n)}`);
+        if (!m || !n) return void one(F.y + F.h / 2, 40);
+        // jede Gruppe ist eine Reihe; zusammengeschoben entsteht ein Feld aus n · m Kacheln
+        const s = clamp(Math.min((F.w - 20) / (m * 1.16), (F.h - 40) / (n * 1.45)), 12, 54);
+        const step = s * 1.16;
+        const rowStep = s * (1.45 - 0.29 * tt);
+        const y0 = F.y + 20 + (F.h - 40 - n * rowStep) / 2 + rowStep / 2;
+        const x0 = cx - (m * step - s * 0.16) / 2 + s / 2;
         for (let gi = 0; gi < n; gi++) {
-          const gx = cx - (n * gW + (n - 1) * 10 * scaleFit) / 2 + gi * (gW + 10 * scaleFit);
-          // Klammer um die Gruppe
+          const y = y0 + gi * rowStep;
           g.save();
           g.globalAlpha = 1 - tt;
           g.strokeStyle = withAlpha(t.text, 0.5);
           g.lineWidth = 1.5;
-          roundRect(g, gx, y0 - ss * 0.75, gW, ss * 1.5, 8);
+          roundRect(g, x0 - s / 2 - 6, y - s * 0.66, m * step - s * 0.16 + 12, s * 1.32, 8);
           g.stroke();
           g.restore();
-          for (let i = 0; i < m; i++) {
-            const x0 = gx + 8 * scaleFit + ss / 2 + i * (ss + gap * scaleFit);
-            const x1 = cx - resW / 2 + ss / 2 + (gi * m + i) * (ss + gap * scaleFit);
-            tile(g, lerp(x0, x1, tt), lerp(y0, yRes, tt), ss, A(), gi % 2 ? COL.b() : COL.a());
-          }
+          for (let i = 0; i < m; i++) tile(g, x0 + i * step, y, s, A(), gi % 2 ? COL.b() : COL.a());
         }
-        if (tt < 0.3) segLine(g, [{ s: tr('groups', { n, m }), c: t.muted, w: 600 }], R.x + 18, y0 - ss * 1.4, R.w - 36, 12.5);
-        if (tt > 0.95) segLine(g, [{ s: `= ${A()}${S(m)}·${S(n).replace('⁻', '')} = ${A()}${S(m * n)}`, c: COL.res(), w: 800 }], R.x + 18, yRes + ss * 1.2, R.w - 36, 16);
+        const by = y0 + (n - 1) * rowStep + s / 2 + 10;
+        if (tt < 0.5) {
+          g.save();
+          g.globalAlpha = 1 - tt * 2;
+          g.font = `700 13px ${t.font}`;
+          g.fillStyle = t.muted;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(tr('groups', { n, m }), cx, by + 14, F.w);
+          g.restore();
+        }
+        brace(g, x0 - s / 2, x0 + (m - 1) * step + s / 2, by, 1, `${n} · ${m} = ${factorText(m * n)}`, COL.res(), clamp(tt * 2 - 1, 0, 1));
         return;
       }
-      // (a·b)ⁿ: n Paare → a…a b…b
-      head(`(${A()} · ${B()})${S(n)}`, R.y + 26);
-      const pairW = 2 * (s + gap) + 12;
-      const y0 = R.y + R.h * 0.4;
-      const yA = R.y + R.h * 0.62;
-      const resW = n * (s + gap) - gap;
+      // (a·b)ⁿ: n Paare, dann alle a oben und alle b unten
+      const F = lawFrame(g, R, `(${A()} · ${B()})${S(n)}`, ['st_pairs', 'st_sort', 'st_count'], `(${A()} · ${B()})${S(n)} = ${A()}${S(n)} · ${B()}${S(n)}`);
+      if (!n) return void one(F.y + F.h / 2, 40);
+      const s = clamp(Math.min(F.w / (n * 2 * 1.16 + n * 0.3), F.h * 0.24), 14, 56);
+      const step = s * 1.16;
+      const pairW = 2 * step + s * 0.3;
+      const y = F.y + F.h * 0.46;
+      const sx = cx - (n * pairW - s * 0.46) / 2 + s / 2;
+      const ex = cx - (n * step - s * 0.16) / 2 + s / 2;
       for (let i = 0; i < n; i++) {
-        const px = cx - (n * pairW) / 2 + i * pairW + 6;
+        const px = sx + i * pairW;
         g.save();
-        g.globalAlpha = 1 - tt;
+        g.globalAlpha = clamp(1 - tt * 2, 0, 1);
         g.strokeStyle = withAlpha(t.text, 0.5);
         g.lineWidth = 1.5;
-        roundRect(g, px - 4, y0 - s * 0.72, pairW - 4, s * 1.44, 8);
+        roundRect(g, px - s / 2 - 4, y - s * 0.68, step + s + 8, s * 1.36, 8);
         g.stroke();
         g.restore();
-        const xa0 = px + s / 2;
-        const xb0 = px + s / 2 + s + gap;
-        const xa1 = cx - resW - 10 + s / 2 + i * (s + gap);
-        const xb1 = cx + 10 + s / 2 + i * (s + gap);
-        tile(g, lerp(xa0, xa1, tt), lerp(y0, yA, tt), s, A(), COL.a());
-        tile(g, lerp(xb0, xb1, tt), lerp(y0, yA, tt), s, B(), COL.b());
+        tile(g, lerp(px, ex + i * step, tt), lerp(y, y - s * 0.75, tt), s, A(), COL.a());
+        tile(g, lerp(px + step, ex + i * step, tt), lerp(y, y + s * 0.75, tt), s, B(), COL.b());
       }
-      if (tt > 0.95) segLine(g, [{ s: `= ${A()}${S(n)} · ${B()}${S(n)}`, c: COL.res(), w: 800 }], R.x + 18, yA + s * 1.2, R.w - 36, 16);
-      if (tt > 0.3 && tt < 0.95) segLine(g, [{ s: tr('regroup'), c: t.muted }], R.x + 18, R.y + R.h * 0.9, R.w - 36, 12.5);
+      const done = clamp(tt * 2 - 1, 0, 1);
+      const half = (n * step - s * 0.16) / 2;
+      brace(g, cx - half, cx + half, y - s * 1.25 - 10, -1, factorText(n), COL.a(), done);
+      brace(g, cx - half, cx + half, y + s * 1.25 + 10, 1, factorText(n), COL.b(), done);
     }
 
     /* -------------------------------------------------------------- */
@@ -567,7 +708,14 @@ export default defineSimulation({
         g.restore();
         const col = e === 0 ? COL.res() : e > 0 ? COL.a() : COL.b();
         segLine(g, [{ s: `${a}${S(e)}`, c: col, w: 800 }], x0 + 10, y, 70, Math.min(20, h * 0.5), a1);
-        segLine(g, [{ s: `= ${e < 0 ? `1/${a}${S(-e)} = ` : ''}${qText(val)}`, c: t.text, w: 600 }], x0 + 80, y, stepW - 84, Math.min(17, h * 0.45), a1);
+        // einzeilig: lieber kleiner schreiben als umbrechen
+        const value = `= ${e < 0 ? `1/${a}${S(-e)} = ` : ''}${qText(val)}`;
+        const labelW = measureRich(g, `${a}${S(e)}`, { size: Math.min(20, h * 0.5), family: t.font, weight: 800, color: '' });
+        const vx = x0 + Math.max(10 + labelW + 8, Math.min(80, stepW * 0.34));
+        g.save();
+        g.globalAlpha = a1;
+        richFit(g, value, vx, y, { size: Math.min(17, h * 0.45), family: t.font, weight: 600, color: t.text }, x0 + stepW + 8 - vx, 10);
+        g.restore();
         if (i < rows.length - 1 && reveal > i + 1) {
           // Pfeil „: a“
           const ax = x0 + stepW + 14;
@@ -618,10 +766,22 @@ export default defineSimulation({
         plot.segment([ev, 0], [ev, val], { color: withAlpha(COL.res(), 0.6), width: 1.4, dash: [4, 4] });
         plot.segment([0, val], [ev, val], { color: withAlpha(COL.res(), 0.6), width: 1.4, dash: [4, 4] });
         plot.point(ev, val, { color: COL.res(), radius: 6 });
-        plot.text(ev, val, `${a}^(${qText(e)}) = ${N(val, 4)}`, { color: COL.res(), size: 13, weight: 'bold', offset: [ev >= 0 ? -10 : 10, -14], align: ev >= 0 ? 'right' : 'left', halo: true });
       }
       plot.text(Math.min(xMax * 0.9, Math.log(yMax * 0.9) / Math.log(a)), Math.min(a ** (xMax * 0.9), yMax * 0.9), `y = ${a}ˣ`, { color: COL.a(), size: 13, weight: 'bold', align: 'right', offset: [-6, 0], halo: true, math: true });
       plot.end();
+      if (tt > 0.95 && p.show) {
+        const st = { size: 14, family: t.font, weight: 800, color: COL.res() };
+        const text = `${a}^(${qText(e)}) ${powQ(q(a), e).exact ? '=' : '≈'} ${N(val, 4)}`;
+        const w = measureRich(g, text, st) + 12;
+        const bx = clamp(plot.px(ev) + (ev >= 0 ? -w - 8 : 8), R.x + 8, R.x + R.w - w - 8);
+        const by = clamp(plot.py(val) - 30, plotArea.y + 4, R.y + R.h - 30);
+        g.save();
+        g.fillStyle = t.dark ? '#141b26' : '#ffffff';
+        roundRect(g, bx, by - 3, w, 24, 7);
+        g.fill();
+        g.restore();
+        rich(g, text, bx + 6, by + 10, st);
+      }
       segLine(g, [{ s: tr('graph', { a }), c: t.muted, w: 700 }], R.x + 18, R.y + 18, R.w - 36, 13);
     }
 
@@ -682,65 +842,55 @@ export default defineSimulation({
     }
 
     /* -------------------------------------------------------------- */
-    /* Karte                                                           */
+    /* Karten                                                          */
     /* -------------------------------------------------------------- */
 
-    function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
+    function cards(): Card[] {
       const t = th();
-      drawCard(g, R, t, COL.a());
-      const x = R.x + 16;
-      const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : R.w < 440 ? 14 : 15;
-      let y = R.y + 22;
-      const line = (segs: Seg[], d = 0) => (y += segLine(g, segs, x, y, maxW, size + d));
+      const card = (title: string, rows: Row[], color = COL.a(), optional = false): Card => ({ title: tr(title), rows, color, optional });
       if (p.mode === 'fn') {
         const e = fe();
-        line([{ s: tr('fnT', { e: e.d === 1 ? `x${sup(qText(e).replace('−', '-'))}` : `x^(${qText(e)})` }), c: COL.a(), w: 800 }], 0);
+        const exp = e.d === 1 ? sup(qText(e).replace('−', '-')) : `^(${qText(e)})`;
         const sy = symmetryOf(e.n, e.d);
-        const dm = domainOf(e.n, e.d);
-        line([{ s: `${ctx.t('dom')}: ${ctx.t(`dom_${dm}`)}`, c: t.text, w: 600 }], -1);
-        line([{ s: ctx.t(`sym_${sy}`), c: COL.res(), w: 600 }], -1);
+        const out = [card('c_profile', [{ text: `f(x) = x${exp}`, big: true, color: COL.a() }, { text: `${ctx.t('dom')}: ${ctx.t(`dom_${domainOf(e.n, e.d)}`)}` }, { text: ctx.t(`sym_${sy}`), color: COL.res() }])];
         if (p.show) {
-          const y2 = powReal(p.fx, e.n, e.d);
-          if (y2 !== null) line([{ s: `f(${N(p.fx, 2)}) = ${N(p.fx, 2)}${e.d === 1 ? sup(qText(e).replace('−', '-')) : `^(${qText(e)})`} = ${N(y2, 4)}`, c: t.text }], -1.5);
-          if (e.n !== 0 && e.d === 1 && e.n > 0) line([{ s: `f(−x) = ${e.n % 2 === 0 ? 'f(x)' : '−f(x)'}`, c: t.muted }], -1.5);
+          const y = powReal(p.fx, e.n, e.d);
+          if (y !== null) {
+            const rows: Row[] = [{ text: `f(${N(p.fx, 2)}) = ${N(p.fx, 2)}${exp} = ${N(y, 4)}`, bold: true }];
+            if (e.n > 0 && e.d === 1) rows.push({ text: `f(−x) = ${e.n % 2 === 0 ? 'f(x)' : '−f(x)'}`, muted: true });
+            out.push(card('c_num', rows, COL.res()));
+          }
         }
-        y += 4;
-        line([{ s: ctx.t(e.n < 0 ? 'fnNeg' : 'fnPos'), c: t.muted }], -2);
-        if (p.inv) line([{ s: ctx.t('fnInv'), c: COL.b() }], -2);
-        return;
+        const note: Row[] = [{ text: ctx.t(e.n < 0 ? 'fnNeg' : 'fnPos'), muted: true }];
+        if (p.inv) note.push({ text: ctx.t('fnInv'), color: COL.b() });
+        out.push(card('c_note', note, COL.b(), !p.inv));
+        return out;
       }
       if (p.mode === 'sci') {
         const zv = sciView();
         const W = Math.pow(10, zv);
-        line([{ s: ctx.t('sciT'), c: COL.a(), w: 800 }], 0);
-        line([{ s: tr('sciScale', { k: Math.abs(zv - Math.round(zv)) < 0.05 ? sup(String(Math.round(zv))) : `^${fmt.num(zv, 1)}`, v: (() => {
-          const pr = prefixFor(W);
-          return `${N(W / Math.pow(10, pr.exp), 2)} ${pr.sym}m${pr.de ? ` (${ctx.lang === 'de' ? pr.de : pr.en})` : ''}`;
-        })() }), c: t.text, w: 700 }], -0.5);
+        const pr = prefixFor(W);
+        const pow = Math.abs(zv - Math.round(zv)) < 0.05 ? sup(String(Math.round(zv))) : `^(${fmt.num(zv, 1)})`;
+        const v = `${N(W / Math.pow(10, pr.exp), 2)} ${pr.sym}m${pr.de ? ` (${ctx.lang === 'de' ? pr.de : pr.en})` : ''}`;
+        const out = [card('c_width', [{ text: `10${pow} m`, big: true, color: COL.a() }, { text: `= ${v}` }])];
         const areaW = Math.max(100, regions().main.w - 20);
         const vis = THINGS.filter((o) => (o.size / W) * areaW > 4 && o.size / W < 1.3);
-        if (vis.length) {
-          line([{ s: `${ctx.t('sciIn')}:`, c: t.muted, w: 600 }], -1.5);
-          for (const o of vis.slice(0, 4)) line([{ s: `${ctx.lang === 'de' ? o.de : o.en}: ${lenText(o.size)}`, c: t.text }], -2);
-          if (vis.length >= 2) {
-            const big = vis[vis.length - 1]!;
-            const small = vis[0]!;
-            line([{ s: tr('sciRatio', { a: ctx.lang === 'de' ? big.de : big.en, b: ctx.lang === 'de' ? small.de : small.en, k: orderRatio(big.size, small.size) }).replace('10^', '10').replace(/10(\d+)/, (_, d: string) => `10${sup(d)}`), c: COL.res(), w: 600 }], -1.5);
-          }
+        const name = (o: (typeof THINGS)[number]) => (ctx.lang === 'de' ? o.de : o.en);
+        const rows: Row[] = vis.slice(0, 4).map((o) => ({ text: `${name(o)}: ${lenText(o.size)}` }));
+        if (vis.length >= 2) {
+          const hi = vis[vis.length - 1]!;
+          const lo = vis[0]!;
+          rows.push({ text: tr('sciRatio', { a: name(hi), b: name(lo), k: orderRatio(hi.size, lo.size) }).replace('10^', '10').replace(/10(\d+)/, (_, d: string) => `10${sup(d)}`), color: COL.res(), bold: true, gap: 4 });
         }
-        y += 4;
-        line([{ s: ctx.t('sciG'), c: t.muted }], -2);
-        return;
+        out.push(card('sciIn', rows, COL.res()));
+        out.push(card('c_note', [{ text: ctx.t('sciG'), muted: true }], COL.b(), true));
+        return out;
       }
       if (p.mode === 'drill') {
-        line([{ s: ctx.t('drT'), c: COL.a(), w: 800 }], 0);
-        line([{ s: ctx.t('drHow'), c: t.muted }], -1.5);
-        if (drScore.all) line([{ s: tr('drScore', { k: drScore.right, n: drScore.all, s: drScore.streak }), c: t.text, w: 700 }], -1);
-        if (drRes === false && drTries >= 2) line([{ s: `${ctx.lang === 'de' ? 'Lösung' : 'Solution'}: ? = ${drill.answer}`, c: COL.b(), w: 700 }], -1);
-        y += 4;
-        for (const r of ['mul', 'div', 'powpow', 'neg', 'frac']) line([{ s: ctx.t(`dr_${r}`), c: t.muted }], -2.5);
-        return;
+        const first: Row[] = [{ text: ctx.t('drHow'), muted: true }];
+        if (drScore.all) first.push({ text: tr('drScore', { k: drScore.right, n: drScore.all, s: drScore.streak }), bold: true, gap: 4 });
+        if (drRes === false && drTries >= 2) first.push({ text: `${ctx.lang === 'de' ? 'Lösung' : 'Solution'}: ? = ${drill.answer}`, bold: true, color: COL.b() });
+        return [card('drT', first), card('c_rules', ['mul', 'div', 'powpow', 'neg', 'frac'].map((r) => ({ text: ctx.t(`dr_${r}`), muted: true, gap: 3 })), COL.res(), true)];
       }
       if (p.mode === 'laws') {
         const m = p.m;
@@ -748,107 +898,86 @@ export default defineSimulation({
         const a = p.a;
         const map: Record<LawView, Law> = { mul: 'mulSame', div: 'divSame', powpow: 'powPow', prodpow: 'prodPow' };
         const info = LAWS[map[law()]];
-        line([{ s: info.name[ctx.lang], c: t.muted, w: 700 }], -1);
-        line([{ s: info.formula, c: COL.res(), w: 800 }], 4);
-        y += 6;
+        const rows: Row[] = [];
         if (law() === 'mul') {
-          line([{ s: `${A()}${S(m)} · ${A()}${S(n)} = ${A()}${S(m + n)}`, c: t.text, w: 700 }], 1);
-          if (!p.sym && p.show) line([{ s: `${big(a ** m)} · ${big(a ** n)} = ${big(a ** (m + n))}`, c: t.muted }], -1);
+          rows.push({ text: `${A()}${S(m)} · ${A()}${S(n)} = ${A()}${S(m + n)}`, bold: true });
+          if (!p.sym && p.show) rows.push({ text: `${big(a ** m)} · ${big(a ** n)} = ${big(a ** (m + n))}`, muted: true });
         } else if (law() === 'div') {
           const d = m - n;
-          line([{ s: `${A()}${S(m)} : ${A()}${S(n)} = ${A()}${S(d)}`, c: t.text, w: 700 }], 1);
-          if (d < 0) line([{ s: `${A()}${S(d)} = 1 / ${A()}${S(-d)}`, c: COL.b(), w: 700 }]);
-          if (d === 0) line([{ s: `${A()}⁰ = 1`, c: COL.res(), w: 700 }]);
-          if (!p.sym && p.show) line([{ s: `${big(a ** m)} : ${big(a ** n)} = ${qText(powQ(q(a), q(d)).exact!)}`, c: t.muted }], -1);
+          rows.push({ text: `${A()}${S(m)} : ${A()}${S(n)} = ${A()}${S(d)}`, bold: true });
+          if (d < 0) rows.push({ text: `${A()}${S(d)} = 1 / ${A()}${S(-d)}`, bold: true, color: COL.b() });
+          if (d === 0) rows.push({ text: `${A()}⁰ = 1`, bold: true, color: COL.res() });
+          if (!p.sym && p.show) rows.push({ text: `${big(a ** m)} : ${big(a ** n)} = ${qText(powQ(q(a), q(d)).exact!)}`, muted: true });
         } else if (law() === 'powpow') {
-          line([{ s: `(${A()}${S(m)})${S(n)} = ${A()}${S(m * n)}`, c: t.text, w: 700 }], 1);
-          line([{ s: `= ${Array.from({ length: n }, () => `${A()}${S(m)}`).join(' · ')}`, c: t.muted }], -1.5);
-          if (!p.sym && p.show) line([{ s: `= ${big(a ** (m * n))}`, c: t.muted }], -1);
+          rows.push({ text: `(${A()}${S(m)})${S(n)} = ${A()}${S(m * n)}`, bold: true });
+          if (n > 1) rows.push({ text: `= ${Array.from({ length: n }, () => `${A()}${S(m)}`).join(' · ')}`, muted: true });
+          if (!p.sym && p.show) rows.push({ text: `= ${big(a ** (m * n))}`, muted: true });
         } else {
-          line([{ s: `(${A()} · ${B()})${S(n)} = ${A()}${S(n)} · ${B()}${S(n)}`, c: t.text, w: 700 }], 1);
-          if (!p.sym && p.show) line([{ s: `${big((p.a * p.b) ** n)} = ${big(p.a ** n)} · ${big(p.b ** n)}`, c: t.muted }], -1);
+          rows.push({ text: `(${A()} · ${B()})${S(n)} = ${A()}${S(n)} · ${B()}${S(n)}`, bold: true });
+          if (!p.sym && p.show) rows.push({ text: `${big((p.a * p.b) ** n)} = ${big(p.a ** n)} · ${big(p.b ** n)}`, muted: true });
         }
-        y += 8;
-        line([{ s: ctx.lang === 'de' ? 'Vorsicht, typische Fehler:' : 'Careful, typical mistakes:', c: t.muted, w: 700 }], -2);
-        const traps: Record<LawView, string[]> = {
-          mul: [`${A()}${S(m)} · ${A()}${S(n)} ≠ ${A()}${S(m * n)}`, `${A()}${S(m)} + ${A()}${S(n)} ≠ ${A()}${S(m + n)}`],
-          div: [`${A()}${S(m)} : ${A()}${S(n)} ≠ ${A()}^(${m} : ${n})`, `${A()}⁰ ≠ 0`],
-          powpow: [`(${A()}${S(m)})${S(n)} ≠ ${A()}${S(m + n)}`, `${A()}^(${m}${S(n)}) ≠ (${A()}${S(m)})${S(n)}`],
-          prodpow: [`(${A()} + ${B()})${S(n)} ≠ ${A()}${S(n)} + ${B()}${S(n)}`],
-        };
-        for (const tx of traps[law()]) line([{ s: `✗  ${tx}`, c: COL.warn(), w: 600 }], -1.5);
-        return;
+        const note: Row[] = [{ text: ctx.t(law() === 'prodpow' ? 'dr_prodpow' : `dr_${law()}`) }];
+        for (const text of traps({ law: law(), a: p.a, b: p.b, m, n, sym: p.sym, A: A(), B: B(), S })) note.push({ text: `✗  ${text}`, color: COL.warn(), bold: true, gap: 2 });
+        return [
+          card('c_law', [{ text: info.name[ctx.lang], muted: true }, { text: info.formula, big: true, color: COL.res() }], COL.res()),
+          card(p.sym ? 'c_here' : 'c_num', rows),
+          card('c_note', note, COL.warn(), true),
+        ];
       }
       if (p.mode === 'ladder') {
-        line([{ s: 'a⁰ = 1,   a⁻ⁿ = 1 / aⁿ', c: COL.res(), w: 800 }], 3);
-        y += 4;
-        line([{ s: tr('ladderWhy'), c: t.text }], -1.5);
-        y += 6;
         const a = p.a;
-        line([{ s: `${a}² : ${a}⁵ = ${a}⁻³ = 1/${a ** 3}`, c: t.text, w: 600 }], -1);
-        line([{ s: `${a}³ : ${a}³ = ${a}⁰ = 1`, c: t.text, w: 600 }], -1);
-        line([{ s: `${a}⁻¹ · ${a} = ${a}⁰ = 1`, c: t.text, w: 600 }], -1);
-        return;
+        return [
+          card('c_law', [{ text: 'a⁰ = 1,   a⁻ⁿ = 1 / aⁿ', big: true, color: COL.res() }], COL.res()),
+          card('c_num', [{ text: `${a}² : ${a}⁵ = ${a}⁻³ = 1/${a ** 3}` }, { text: `${a}³ : ${a}³ = ${a}⁰ = 1` }, { text: `${a}⁻¹ · ${a} = ${a}⁰ = 1` }]),
+          card('c_note', [{ text: tr('ladderWhy'), muted: true }], COL.b(), true),
+        ];
       }
       if (p.mode === 'roots') {
         const a = p.a;
         const e = q(p.pm, p.pn);
         const r = powQ(q(a), e);
-        line([{ s: tr('rootTitle'), c: COL.res(), w: 800 }], 1);
-        y += 4;
-        const base = `${a}^(${qText(e)})`;
-        line([{ s: base, c: t.text, w: 800 }], 3);
+        const rows: Row[] = [{ text: `${a}^(${qText(e)})`, big: true }];
         if (e.d > 1) {
           const idx = e.d === 2 ? '√' : `${sup(String(e.d))}√`;
           const m = Math.abs(e.n);
           const inner = m === 1 ? `${idx}${a}` : `${idx}(${a}${S(m)}) = (${idx}${a})${S(m)}`;
-          line([{ s: `= ${e.n < 0 ? `1 / ${m === 1 ? `${idx}${a}` : `(${inner})`}` : inner}`, c: t.text }], -0.5);
+          rows.push({ text: `= ${e.n < 0 ? `1 / ${m === 1 ? `${idx}${a}` : `(${inner})`}` : inner}` });
           const root = powQ(q(a), q(1, e.d));
-          line([{ s: `${idx}${a} = ${root.exact ? qText(root.exact) : `≈ ${N(root.value, 4)}`}`, c: COL.b(), w: 600 }], -1);
+          rows.push({ text: `${idx}${a} ${root.exact ? `= ${qText(root.exact)}` : `≈ ${N(root.value, 4)}`}`, color: COL.b() });
         }
-        if (p.show) line([{ s: r.exact ? `= ${qText(r.exact)}  (${tr('exact')})` : `≈ ${N(r.value, 5)}  (${tr('approx')})`, c: COL.res(), w: 800 }], 2);
-        y += 6;
-        line([{ s: tr('rootWhy'), c: t.muted }], -2);
-        return;
+        if (p.show) rows.push({ text: r.exact ? `= ${qText(r.exact)}  (${tr('exact')})` : `≈ ${N(r.value, 5)}  (${tr('approx')})`, big: true, color: COL.res() });
+        return [card('c_law', [{ text: tr('rootTitle'), bold: true, color: COL.res() }], COL.res()), card('c_num', rows), card('c_note', [{ text: tr('rootWhy'), muted: true }], COL.b(), true)];
       }
       // Terme
-      line([{ s: tr('result'), c: t.muted, w: 700 }], -1);
-      if (!term.ok) return void line([{ s: term.msg, c: COL.warn(), w: 600 }], -1);
-      const revealRes = p.show || !!verdict?.ok;
-      if (revealRes) {
-        line([{ s: monoText(term.mono), c: COL.res(), w: 800 }], 4);
+      const res: Row[] = [];
+      if (!term.ok) return [card('result', [{ text: term.msg, color: COL.warn(), bold: true }], COL.warn())];
+      if (p.show || !!verdict?.ok) {
+        res.push({ text: monoText(term.mono), big: true, color: COL.res() });
         const pf = monoPowerForm(term.mono);
-        if (pf !== monoText(term.mono)) line([{ s: `${tr('powerForm')}: ${pf}`, c: t.muted }], -1.5);
+        if (pf !== monoText(term.mono)) res.push({ text: `${tr('powerForm')}: ${pf}`, muted: true });
         const rf = monoText(term.mono, true);
-        if (rf !== monoText(term.mono)) line([{ s: `${tr('rootForm')}: ${rf}`, c: t.muted }], -1.5);
+        if (rf !== monoText(term.mono)) res.push({ text: `${tr('rootForm')}: ${rf}`, muted: true });
         // Probe mit Zahlen
         const vars = Object.fromEntries([...term.mono.pow.keys()].filter((v) => /[a-z]/.test(v)).map((v, i) => [v, [2, 3, 5][i] ?? 7]));
         const r0 = parseTerm(p.t);
         if (Object.keys(vars).length && r0.ok) {
           const left = monoValue(simplify(r0.node).mono, vars);
-          line([{ s: `${tr('check')} (${Object.entries(vars).map(([kk, v]) => `${kk} = ${v}`).join(', ')}): ${N(left, 4)}`, c: t.muted }], -2);
+          res.push({ text: `${tr('check')} (${Object.entries(vars).map(([kk, v]) => `${kk} = ${v}`).join(', ')}): ${N(left, 4)}`, muted: true, gap: 4 });
         }
-      } else line([{ s: tr('hidden'), c: t.muted }], -1);
-      y += 8;
-      // eigene Vereinfachung
-      line([{ s: tr('yours'), c: t.muted, w: 700 }], -1);
-      if (!p.g.trim()) line([{ s: tr('typeHere'), c: t.muted }], -2);
+      } else res.push({ text: tr('hidden'), muted: true });
+      const own: Row[] = [];
+      let col = t.muted;
+      if (!p.g.trim()) own.push({ text: tr('typeHere'), muted: true });
       else {
         const r = parseTerm(p.g);
-        line([{ s: p.g, c: r.ok ? t.text : COL.warn(), w: 700 }]);
+        col = !r.ok ? COL.warn() : COL.a();
+        own.push({ text: p.g, big: true, color: r.ok ? t.text : COL.warn() });
         if (verdict) {
-          const a = verdictTw.running ? clamp(verdictTw.value, 0, 1) : 1;
-          const col = verdict.ok ? COL.good() : COL.warn();
-          g.save();
-          g.globalAlpha = a;
-          g.fillStyle = withAlpha(col, t.dark ? 0.2 : 0.1);
-          roundRect(g, x - 8, y - size * 0.4, maxW + 16, size * 2.3, 10);
-          g.fill();
-          g.restore();
-          segLine(g, [{ s: verdict.ok ? tr('right') : tr('wrong'), c: col, w: 800 }], x, y + size * 0.75, maxW, size, a);
-          y += size * 2.6;
+          col = verdict.ok ? COL.good() : COL.warn();
+          own.push({ text: verdict.ok ? tr('right') : tr('wrong'), bold: true, color: col });
         }
       }
+      return [card('result', res, COL.res()), card('yours', own, col)];
     }
 
     /* -------------------------------------------------------------- */
@@ -1245,55 +1374,63 @@ export default defineSimulation({
     function drawDrill(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       const cx = R.x + R.w / 2;
-      const cy = R.y + R.h * 0.4;
-      const fs = Math.min(54, R.w / 11);
+      const center = (text: string, y: number, size: number, color: string, weight = 700) =>
+        richFit(g, text, cx, y, { size, family: t.font, weight, color, align: 'center' }, R.w - 48);
+      center(tr('drTask', { n: p.dq }), R.y + 24, 14, t.muted);
+      // Aufgabenkarte, die Lücke farbig
+      const panel: Rect = { x: R.x + 14, y: R.y + 44, w: R.w - 28, h: Math.round((R.h - 110) * 0.55) };
       g.save();
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
+      g.fillStyle = withAlpha(COL.res(), t.dark ? 0.12 : 0.06);
+      g.strokeStyle = withAlpha(COL.res(), 0.35);
+      g.lineWidth = 1.5;
+      roundRect(g, panel.x, panel.y, panel.w, panel.h, 16);
+      g.fill();
+      g.stroke();
       const ans = drRes ? String(drill.answer) : p.da.trim() ? p.da.trim().replace('-', '−') : '?';
-      const filled = drill.task.includes('^?') && ans !== '?' ? drill.task.replace('^?', sup(ans.replace('−', '-'))) : drill.task.replace('?', ans);
-      // Aufgabe groß, die Lücke farbig
-      g.font = `800 ${fs}px ${t.font}`;
-      const parts = filled.split(/(\^?[−\-]?\d+$|\?$)/);
-      let full = g.measureText(filled).width;
-      // Lange Zahlen (z. B. 93.000.000 = 9,3 · 10^?) ragten über den Rand: dann kleiner schreiben
-      if (full > R.w * 0.9) {
-        g.font = `800 ${Math.floor((fs * R.w * 0.9) / full)}px ${t.font}`;
-        full = g.measureText(filled).width;
-      }
-      let x = cx - full / 2;
-      g.textAlign = 'left';
-      const shownAns = drill.task.includes('^?') && ans !== '?' ? sup(ans.replace('−', '-')) : ans;
-      const idx = filled.lastIndexOf(shownAns);
-      const head = filled.slice(0, idx);
-      const tail = filled.slice(idx);
-      g.fillStyle = t.text;
-      g.fillText(head, x, cy);
-      x += g.measureText(head).width;
-      const s2 = drPop.running ? drPop.value : 1;
-      g.save();
-      g.translate(x + g.measureText(tail).width / 2, cy);
-      g.scale(s2, s2);
-      g.fillStyle = drRes === null ? COL.res() : drRes ? COL.good() : COL.b();
-      g.textAlign = 'center';
-      g.fillText(tail, 0, 0);
+      const at = drill.task.lastIndexOf('?');
+      const caret = drill.task[at - 1] === '^';
+      const filled = `${drill.task.slice(0, caret ? at - 1 : at)}${caret ? `^(\u0001${ans}\u0002)` : `\u0001${ans}\u0002`}${drill.task.slice(at + 1)}`;
+      const style = { size: Math.min(58, R.w / 10), family: t.font, weight: 800, color: t.text, highlight: drRes === null ? COL.res() : drRes ? COL.good() : COL.b(), align: 'center' as const };
+      const pop = drPop.running ? drPop.value : 1;
+      g.translate(cx, panel.y + panel.h / 2 + 4);
+      g.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+      richFit(g, filled, 0, 0, style, panel.w - 30);
       g.restore();
-      void parts;
-      // Rückmeldung
-      g.textAlign = 'center';
+      // Rückmeldung oder Hinweis
+      const top = panel.y + panel.h + 10;
+      const boxH = R.y + R.h - 50 - top;
+      const col = drRes === null ? t.muted : drRes ? COL.good() : COL.b();
+      g.save();
+      g.fillStyle = withAlpha(col, t.dark ? 0.16 : 0.08);
+      roundRect(g, panel.x, top, panel.w, boxH, 12);
+      g.fill();
+      g.restore();
+      const lines = drRes === null ? [tr('drHint')] : [ctx.t(`dr_${drill.rule}`)];
+      let y = top + boxH / 2 - (drRes === null ? 8 : 20);
       if (drRes !== null) {
-        g.font = `800 ${Math.round(fs * 0.5)}px ${t.font}`;
-        g.fillStyle = drRes ? COL.good() : COL.b();
-        g.fillText(ctx.t(drRes ? 'drOk' : 'drNo'), cx, cy + fs * 1.3);
-        g.font = `500 ${Math.round(fs * 0.32)}px ${t.font}`;
-        g.fillStyle = t.muted;
-        g.fillText(ctx.t(`dr_${drill.rule}`), cx, cy + fs * 1.95);
+        center(ctx.t(drRes ? 'drOk' : 'drNo'), y, 22, col, 800);
+        y += 28;
       }
-      // Fortschrittspunkte
+      for (const line of lines) {
+        const words = line.split(' ');
+        let cur = '';
+        const style2 = { size: 13.5, family: t.font, weight: 500, color: '' };
+        for (const word of words) {
+          const next = cur ? `${cur} ${word}` : word;
+          if (cur && measureRich(g, next, style2) > panel.w - 28) {
+            center(cur, y, 13.5, drRes === null ? t.muted : t.text, 500);
+            y += 19;
+            cur = word;
+          } else cur = next;
+        }
+        center(cur, y, 13.5, drRes === null ? t.muted : t.text, 500);
+      }
+      // Punktereihe
       const n = Math.min(10, drScore.all);
+      g.save();
       for (let i = 0; i < 10; i++) {
         g.beginPath();
-        g.arc(cx - 90 + i * 20, R.y + R.h - 30, 6, 0, Math.PI * 2);
+        g.arc(cx - 99 + i * 22, R.y + R.h - 24, 7, 0, Math.PI * 2);
         g.fillStyle = i < n ? (i < drScore.right ? COL.good() : COL.b()) : withAlpha(t.muted, 0.25);
         g.fill();
       }
@@ -1304,37 +1441,48 @@ export default defineSimulation({
     /* Ergebnisse und Ablauf                                           */
     /* -------------------------------------------------------------- */
 
+    /** Formel als HTML mit <sup> (Eingaben werden maskiert). */
+    const html = (s: string) => ({
+      html: parseRich(s)
+        .map((piece) => {
+          const text = piece.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<sup>'.repeat(piece.level) + text + '</sup>'.repeat(piece.level);
+        })
+        .join(''),
+    });
+
     function updateReadouts(): void {
       if (p.mode === 'terms') {
-        ctx.readout('term', p.t);
-        ctx.readout('res', term.ok ? monoText(term.mono) : term.msg);
+        const parsed = parseTerm(p.t);
+        ctx.readout('term', parsed.ok ? html(nodeText(parsed.node)) : p.t);
+        ctx.readout('res', term.ok ? html(monoText(term.mono)) : term.msg);
         return;
       }
       if (p.mode === 'fn') {
         const y = powReal(p.fx, fe().n, fe().d);
-        ctx.readout('term', `f(x) = x^(${qText(fe())})`);
+        ctx.readout('term', html(`f(x) = x^(${qText(fe())})`));
         ctx.readout('res', y === null ? '–' : `f(${N(p.fx, 2)}) = ${N(y, 4)}`);
         return;
       }
       if (p.mode === 'drill') {
-        ctx.readout('term', drill.task);
+        ctx.readout('term', html(drill.task));
         ctx.readout('res', drRes ? String(drill.answer) : '–');
         return;
       }
       if (p.mode === 'sci') {
-        ctx.readout('term', `10^${N(p.zx, 1)} m`);
-        ctx.readout('res', lenText(Math.pow(10, p.zx)));
+        ctx.readout('term', html(`10^(${N(p.zx, 1)}) m`));
+        ctx.readout('res', html(lenText(Math.pow(10, p.zx))));
         return;
       }
       if (p.mode === 'roots') {
         const e = q(p.pm, p.pn);
         const r = powQ(q(p.a), e);
-        ctx.readout('term', `${p.a}^(${qText(e)})`);
+        ctx.readout('term', html(`${p.a}^(${qText(e)})`));
         ctx.readout('res', r.exact ? qText(r.exact) : `≈ ${N(r.value, 5)}`);
         return;
       }
       if (p.mode === 'ladder') {
-        ctx.readout('term', `${p.a}⁰, ${p.a}⁻¹, ${p.a}⁻²`);
+        ctx.readout('term', html(`${p.a}⁰, ${p.a}⁻¹, ${p.a}⁻²`));
         ctx.readout('res', `1, 1/${p.a}, 1/${p.a * p.a}`);
         return;
       }
@@ -1346,8 +1494,8 @@ export default defineSimulation({
         powpow: [`(${A()}${S(m)})${S(n)}`, `${A()}${S(m * n)}`],
         prodpow: [`(${A()} · ${B()})${S(n)}`, `${A()}${S(n)} · ${B()}${S(n)}`],
       };
-      ctx.readout('term', txt[law()][0]);
-      ctx.readout('res', txt[law()][1]);
+      ctx.readout('term', html(txt[law()][0]));
+      ctx.readout('res', html(txt[law()][1]));
     }
 
     function runCheck(): void {
@@ -1410,7 +1558,7 @@ export default defineSimulation({
         else if (p.mode === 'sci') drawSci(g, R.main);
         else if (p.mode === 'drill') drawDrill(g, R.main);
         else drawTermSteps(g, R.main);
-        drawCardBody(g, R.card);
+        drawCards(g, th(), R.card, cards(), !wide());
         if (tourTw.running) ctx.requestRender();
         if (anim.running || verdictTw.running || drPop.running) ctx.requestRender();
       },

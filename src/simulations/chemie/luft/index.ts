@@ -58,7 +58,7 @@ export default defineSimulation({
   id: 'luft',
   animated: true,
   animatedIf: (v) => v.mode !== 'ueben',
-  layout: { aspect: 1.65, aspectNarrow: 0.5 },
+  layout: { aspect: 1.5, aspectNarrow: 0.5 },
   params: [
     {
       key: 'mode',
@@ -232,6 +232,8 @@ export default defineSimulation({
   ],
   strings: STRINGS,
   images: {
+    bench: 'labortisch.webp',
+    himmel: 'himmel-huegel.webp',
     kerze: 'kerze.webp',
     holzspan: 'holzspan.webp',
     strohhalm: 'strohhalm.webp',
