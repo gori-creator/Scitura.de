@@ -50,7 +50,7 @@ import {
 } from './model';
 import { competitionLines, curveLines, experimentLines, refineLines, waterLines, type PanelContext } from './panels';
 import { drawButtonRow, drawLinesCard, inRect, plainVolt, type Box, type CanvasButton, type Loc, type PanelLine } from './util';
-import { drawMeter } from '../../../sim-core/chem';
+import { drawLabelPill, drawMeter } from '../../../sim-core/chem';
 
 /**
  * Elektrolyse (Chemie, Schwerpunkt Nr. 6).
@@ -469,7 +469,7 @@ export default defineSimulation({
     }
 
     function devicePlaces(s: Box): DevicePlaces {
-      const base = s.y + s.h - Math.max(34, s.h * 0.1);
+      const base = s.y + s.h - Math.max(46, s.h * 0.11);
       const sw = Math.min(s.w * 0.3, 170);
       const sh = (sw * 251) / 347;
       const mw = Math.min(s.w * 0.22, sh * 1.1, 120);
@@ -486,9 +486,8 @@ export default defineSimulation({
     /** Netzgerät, Strommesser und Kabel zu zwei Elektrodenköpfen; gibt nichts zurück. */
     function drawCircuit(g: CanvasRenderingContext2D, t: ChemTheme, places: DevicePlaces, cathTop: { x: number; y: number }, anTop: { x: number; y: number }, I: number, Imax: number, hideI: boolean) {
       const on = !disconnected;
-      const term: Terminals = drawSupply(g, { ...places.supply, theme: t, image: images().supply, value: on ? `${ctx.fmt.fixed(supplyVoltage(), 1)} V` : '', fraction: supplyVoltage() / (p.mode === 'kurve' ? 4 : 12), on: on && supplyVoltage() > 0, label: de ? 'Netzgerät' : 'Power supply' });
+      const term: Terminals = drawSupply(g, { ...places.supply, theme: t, image: images().supply, value: on ? `${ctx.fmt.fixed(supplyVoltage(), 1)} V` : '', fraction: supplyVoltage() / (p.mode === 'kurve' ? 4 : 12), on: on && supplyVoltage() > 0 });
       const mt = drawNeedleMeter(g, { ...places.meter, theme: t, image: images().meter, value: on ? I : 0, max: Imax, unit: 'A', lang, hideValue: hideI });
-      subText(g, de ? 'Strommesser' : 'Ammeter', places.meter.x + places.meter.w / 2, places.meter.y + places.meter.h + 11, { size: 11, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
       const flowing = on && I > 1e-4;
       const ph = flow % 1;
       if (on) {
@@ -497,7 +496,38 @@ export default defineSimulation({
         drawWire(g, anTop, mt.minus, { color: t.series[1]!, theme: t, sag: -50, electrons: flowing, phase: ph });
         drawWire(g, mt.plus, term.plus, { color: t.series[1]!, theme: t, sag: 40, electrons: flowing, phase: ph });
       }
+      // Gerätenamen unter dem unteren Kabel (dort verläuft nichts)
+      deviceName(g, t, de ? 'Netzgerät' : 'Power supply', places.supply.x + places.supply.w / 2, places.base + 32);
+      deviceName(g, t, de ? 'Strommesser' : 'Ammeter', places.meter.x + places.meter.w / 2, places.base + 32);
     }
+
+    const deviceName = (g: CanvasRenderingContext2D, t: ChemTheme, text: string, x: number, y: number) => drawLabelPill(g, t, text, x, y, t.muted, 11.5);
+
+    /** Polbeschriftung auf einer Plakette um (x, y); bleibt innerhalb von `maxX`. */
+    function poleName(g: CanvasRenderingContext2D, t: ChemTheme, text: string, x: number, y: number, color: string, side: 1 | -1, maxX = Infinity) {
+      g.save();
+      g.font = `700 12px ${t.font}`;
+      const half = g.measureText(text).width / 2 + 9;
+      g.restore();
+      drawLabelPill(g, t, text, Math.min(x + side * half, maxX - half), y, color, 12);
+    }
+
+    /** Pole unter den Schenkeln (dort verläuft kein Kabel); mindestens so weit auseinander, dass nichts überlappt. */
+    function poleRow(g: CanvasRenderingContext2D, t: ChemTheme, left: number, right: number, y: number) {
+      const roles = redoxRoleColors(t);
+      const mid = (left + right) / 2;
+      // schmal: etwas kleiner und enger, damit nichts an die Gerätenamen stößt
+      const small = surface.width < 500;
+      const d = Math.max((right - left) / 2, small ? 37 : 42);
+      drawLabelPill(g, t, de ? '− Kathode' : '− cathode', mid - d, y, roles.red, small ? 11 : 12);
+      drawLabelPill(g, t, de ? '+ Anode' : '+ anode', mid + d, y, roles.ox, small ? 11 : 12);
+    }
+
+    const tubePoles = (g: CanvasRenderingContext2D, t: ChemTheme, places: DevicePlaces) => {
+      if (!p.roles || ctx.isHiddenByTask('prod')) return;
+      const u = uTubeLayout(places.tube);
+      poleRow(g, t, u.left, u.right, places.base + 32);
+    };
 
     /** U-Rohr mit Elektroden, Belag, Bläschen, Schlieren; Lage der Elektrodenköpfe zurück. */
     function drawTubeScene(g: CanvasRenderingContext2D, t: ChemTheme, places: DevicePlaces, res: ReturnType<typeof products>, I: number, hideProducts: boolean): { cath: { x: number; y: number }; an: { x: number; y: number } } {
@@ -531,8 +561,6 @@ export default defineSimulation({
       // Pole beschriften
       if (p.roles && !ctx.isHiddenByTask('prod')) {
         const roles = redoxRoleColors(t);
-        subText(g, de ? '− Kathode' : '− cathode', u.left + ew / 2, top - 16, { size: 11.5, family: t.font, weight: 700, color: roles.red, align: 'right', halo: t.bg, haloWidth: 3 });
-        subText(g, de ? '+ Anode' : '+ anode', u.right - ew / 2, top - 16, { size: 11.5, family: t.font, weight: 700, color: roles.ox, align: 'left', halo: t.bg, haloWidth: 3 });
         if (I > 1e-4 && !disconnected) {
           const y = (u.level + u.bendTop) / 2;
           drawMigrationArrow(g, t, (u.left + u.right) / 2 + 10, u.left + ew, y + u.arm * 0.9, roles.cation, e.cation.text);
@@ -555,9 +583,10 @@ export default defineSimulation({
       const I = pred ? 0 : current();
       const tops = drawTubeScene(g, t, places, res, I, pred);
       drawCircuit(g, t, places, tops.cath, tops.an, I, 2, ctx.isHidden('I'));
+      tubePoles(g, t, places);
       if (disconnected) {
         // Voltmeter an den Elektroden: Gegenspannung
-        const vm = { x: b.scene.x + b.scene.w / 2, y: places.tube.y - 125, w: 104, h: 72 };
+        const vm = { x: b.scene.x + b.scene.w / 2, y: places.tube.y - 135, w: 104, h: 72 };
         const term = drawMeter(g, { x: vm.x, y: Math.max(b.scene.y + 44, vm.y), w: vm.w, h: vm.h, value: ctx.isHidden('Urev') ? '?' : charge > 0 ? ctx.fmt.fixed(res.Urev, 2) : ctx.fmt.fixed(0, 2), unit: 'V', theme: t, label: 'Voltmeter' });
         drawWire(g, term.minus, tops.cath, { color: t.text, theme: t, sag: 30 });
         drawWire(g, term.plus, tops.an, { color: t.series[1]!, theme: t, sag: 30 });
@@ -641,11 +670,7 @@ export default defineSimulation({
       const catTop = { x: hl.left, y: hl.bottom + hl.tube * 0.3 };
       const anTop = { x: hl.right, y: hl.bottom + hl.tube * 0.3 };
       drawCircuit(g, t, { ...places, tube: hbox }, catTop, anTop, I, 1, ctx.isHidden('I'));
-      if (p.roles) {
-        const roles = redoxRoleColors(t);
-        subText(g, de ? '− Kathode' : '− cathode', hl.left, hl.top - hl.tube * 1.5, { size: 11.5, family: t.font, weight: 700, color: roles.red, halo: t.bg, haloWidth: 3 });
-        subText(g, de ? '+ Anode' : '+ anode', hl.right, hl.top - hl.tube * 1.5, { size: 11.5, family: t.font, weight: 700, color: roles.ox, halo: t.bg, haloWidth: 3 });
-      }
+      if (p.roles) poleRow(g, t, hl.left, hl.right, places.base + 32);
       // Gasnachweis
       if (test) {
         const prog = Math.min(1, (time - test.start) / 2.5);
@@ -663,7 +688,7 @@ export default defineSimulation({
             : de
               ? 'Span glüht auf: Sauerstoff'
               : 'Splint relights: oxygen';
-        drawGasTest(g, { x, y: hl.top - hl.tube * 1.1, size: hl.tube * 2.2, kind: test.kind, progress: enough ? prog : 1, theme: t, pal: palette, text });
+        drawGasTest(g, { x, y: hl.top - hl.tube * 1.1, minLabelY: b.scene.y + 16, size: hl.tube * 2.2, kind: test.kind, progress: enough ? prog : 1, theme: t, pal: palette, text });
         if (prog >= 1 && time - test.start > 4) test = null;
       }
       card(g, t, { x: b.top.x, y: b.top.y, w: b.top.w, h: b.card.y + b.card.h - b.top.y }, de ? 'Wasserzerlegung (Hofmann-Apparat)' : 'Splitting water (Hofmann apparatus)', waterLines(panelContext(t), e, res, vH2, vO2, I, ctx.isHidden('amount')));
@@ -690,6 +715,7 @@ export default defineSimulation({
       const I = current();
       const tops = drawTubeScene(g, t, places, res, I, false);
       drawCircuit(g, t, places, tops.cath, tops.an, I, 0.5, ctx.isHidden('I'));
+      tubePoles(g, t, places);
       const fit = fitDecomposition(points);
       const hideFit = ctx.isHidden('Uz');
       const Imax = Math.max(0.05, ...points.map((q) => q.I), currentAt(cell(), 4)) * 1000;
@@ -759,15 +785,16 @@ export default defineSimulation({
       const liquid = aqueousColor('blue', Math.max(0.3, 0.9 + Math.max(-0.5, refine.dCu * 4)), t);
       drawTank(g, k, { theme: t, liquid, anodeScale: 1 - refine.anodeLoss / ANODE_MASS, cathodeScale: 1 + refine.cathodeCu / (ANODE_MASS * 0.4), slime: Math.min(1, slimeMass / 0.5), images: images(), time });
       const supplyBox = { x: b.scene.x + 6, y: places.base - places.supply.h, w: places.supply.w, h: places.supply.h };
-      const term = drawSupply(g, { ...supplyBox, theme: t, image: images().supply, value: `${ctx.fmt.fixed(0.3, 1)} V`, fraction: 0.3 / 12, on: true, label: de ? 'Netzgerät' : 'Power supply' });
+      const term = drawSupply(g, { ...supplyBox, theme: t, image: images().supply, value: `${ctx.fmt.fixed(0.3, 1)} V`, fraction: 0.3 / 12, on: true });
+      deviceName(g, t, de ? 'Netzgerät' : 'Power supply', supplyBox.x + supplyBox.w / 2, places.base + 32);
       const playing = ctx.clock.playing;
       drawWire(g, term.plus, { x: k.anodeX, y: k.plateTop }, { color: t.series[1]!, theme: t, sag: -70, electrons: playing, phase: flow % 1, dir: -1 });
       drawWire(g, term.minus, { x: k.cathodeX, y: k.plateTop }, { color: t.text, theme: t, sag: -110, electrons: playing, phase: flow % 1 });
       const roles = redoxRoleColors(t);
       // Beschriftung neben den Platten (die Kabel kommen von oben links)
-      subText(g, de ? '+ Rohkupfer' : '+ crude copper', k.anodeX - 10, k.plateTop + 16, { size: 11, family: t.font, weight: 700, color: roles.ox, align: 'right', halo: t.bg, haloWidth: 3 });
-      subText(g, de ? '− Reinkupfer' : '− pure copper', k.cathodeX + 10, k.plateTop + 16, { size: 11, family: t.font, weight: 700, color: roles.red, align: 'left', halo: t.bg, haloWidth: 3 });
-      if (slimeMass > 0) subText(g, de ? 'Anodenschlamm' : 'Anode slime', k.anodeX, k.y + k.h + 12, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+      poleName(g, t, de ? '+ Rohkupfer' : '+ crude copper', k.anodeX - 10, k.plateTop + 16, roles.ox, -1);
+      poleName(g, t, de ? '− Reinkupfer' : '− pure copper', k.cathodeX + 10, k.plateTop + 16, roles.red, 1, b.scene.x + b.scene.w - 4);
+      if (slimeMass > 0) deviceName(g, t, de ? 'Anodenschlamm' : 'Anode slime', k.anodeX, Math.min(k.y + k.h + 14, places.base + 32));
       const Ecu = REFINE_METALS.find((m) => m.key === 'cu')!.E0;
       drawRefineLadder(g, b.top, { theme: t, lang, metals: REFINE_METALS, Eanode: Ecu + REFINE_SHIFT, Ecathode: Ecu - REFINE_SHIFT, hide: ctx.isHidden('prod') });
       card(g, t, b.card, de ? 'Kupferraffination' : 'Copper refining', refineLines(panelContext(t), raw, refine, ctx.isHidden('amount')));

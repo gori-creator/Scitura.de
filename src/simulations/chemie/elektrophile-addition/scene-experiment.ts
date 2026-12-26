@@ -8,7 +8,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawMolecule, drawReactionArrow, drawTestTube, fitMolecule, mixColor, type Molecule } from '../../../sim-core/chem';
-import { card, cardTitle, dibromohexane, diatomic, hbar, hexane, hexene, label, loc, paragraph, pill, wrap, type View } from './common';
+import { card, cardTitle, dibromohexane, diatomic, hbar, hexane, hexene, label, loc, measure, paragraph, pill, plate, wrap, type View } from './common';
 import { bromineNumber, FATTY_ACIDS, freeBromine, hbrFormed, SAMPLE_NAME, SAMPLES, type Sample, type TubeState } from './model';
 
 export interface ExperimentView {
@@ -122,7 +122,10 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
     g.fill();
     g.restore();
   }
-  label(v, s.light > 0 ? v.tr('lightOn') : v.tr('lightOff'), mainR.x + 14, mainR.y + 16, { size: 12.5, weight: 650, halo: true });
+  const lightText = s.light > 0 ? v.tr('lightOn') : v.tr('lightOff');
+  plate(v, { x: mainR.x + 8, y: mainR.y + 8, w: measure(v, lightText, 12.5, 650) + 16, h: 26 });
+  label(v, lightText, mainR.x + 16, mainR.y + 21, { size: 12.5, weight: 650 });
+  plate(v, { x: mainR.x + mainR.w - 132, y: mainR.y + 6, w: 122, h: 30 });
   pill(v, 'licht', { x: mainR.x + mainR.w - 130, y: mainR.y + 8, w: 118, h: 26 }, s.light > 0 ? v.tr('switchOff') : v.tr('switchOn'), { size: 11.5 });
 
   // Reagenzgläser
@@ -131,7 +134,7 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
   // Hinweistext ganz zeigen (kein „…“): Höhe vorab messen, Gläser entsprechend niedriger
   const hintW = mainR.w - 28 - (narrow ? 50 : mainR.w * 0.4);
   const hintLines = wrap(v, v.tr('expHint'), hintW, 11.5).length;
-  const hintBottom = mainR.y + 38 + hintLines * 11.5 * 1.38;
+  const hintBottom = mainR.y + 46 + hintLines * 11.5 * 1.38;
   const tubeH = Math.max(40, Math.min(mainR.h * 0.5, slot * 2.6, (mainR.y + mainR.h * 0.84 - hintBottom - 6) / 1.3));
   const tubeW = Math.min(slot * 0.42, tubeH * 0.2);
   const bottomY = mainR.y + mainR.h * 0.84;
@@ -166,8 +169,14 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
       g.restore();
     }
     const nameY = bottomY + 14;
-    label(v, loc(v, SAMPLE_NAME[sample]), x, nameY, { size: narrow ? 11 : 12.5, align: 'center', weight: s.selected === sample ? 700 : 500, halo: true });
-    if (s.numbers) label(v, v.tr('drops', { n: t.added }), x, nameY + 16, { size: 11, align: 'center', color: v.th.muted, halo: true });
+    const name = loc(v, SAMPLE_NAME[sample]);
+    const nameSize = narrow ? 11 : 12.5;
+    const drops = v.tr('drops', { n: t.added });
+    const nameWeight = s.selected === sample ? 700 : 500;
+    const plateW = Math.min(slot - 4, Math.max(measure(v, name, nameSize, nameWeight), s.numbers ? measure(v, drops, 11) : 0) + 12);
+    plate(v, { x: x - plateW / 2, y: nameY - 9, w: plateW, h: s.numbers ? 34 : 18 });
+    label(v, name, x, nameY, { size: nameSize, align: 'center', weight: nameWeight });
+    if (s.numbers) label(v, drops, x, nameY + 16, { size: 11, align: 'center', color: v.th.muted });
     v.hit(`tube-${i}`, { x: x - slot / 2 + 2, y: geo.top - tubeH * 0.3, w: slot - 4, h: bottomY - geo.top + tubeH * 0.3 + 10 }, `${loc(v, SAMPLE_NAME[sample])}: ${v.tr('addDrop')}`);
     if (s.selected === sample) {
       g.save();
@@ -180,7 +189,8 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentView): void {
     }
   });
   drawDropper(v, mainR.x + mainR.w - 34, mainR.y + 42, Math.min(80, mainR.h * 0.16));
-  paragraph(v, v.tr('expHint'), mainR.x + 14, mainR.y + 38, hintW, { size: 11.5, color: v.th.text });
+  plate(v, { x: mainR.x + 8, y: mainR.y + 40, w: hintW + 14, h: hintLines * 11.5 * 1.38 + 10 });
+  paragraph(v, v.tr('expHint'), mainR.x + 15, mainR.y + 45, hintW, { size: 11.5, color: v.th.text });
 
   // Seitenkarte: Teilchen der gewählten Probe
   card(v, sideR);

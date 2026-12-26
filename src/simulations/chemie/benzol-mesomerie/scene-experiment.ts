@@ -232,16 +232,38 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   drawTable(v, right, s);
 }
 
+/** Deckende Plakette hinter Text auf dem Foto. */
+function plaque(v: View, x: number, y: number, w: number, h: number): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(v.g, x, y, w, h, Math.min(9, h / 2));
+  v.g.fill();
+  v.g.restore();
+}
+
+/** Beschriftung auf einer Plakette, mittig um cx. */
+function tag(v: View, s: string, cx: number, cy: number, size: number, weight = 400): void {
+  const w = measure(v, s, size, weight) + 10;
+  plaque(v, cx - w / 2, cy - size * 0.75, w, size * 1.5);
+  label(v, s, cx, cy, { size, weight, align: 'center' });
+}
+
 function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBench(v, c);
   const g = v.g;
-  // Einleitung ganz zeigen (auch der Satz zu Glas 4): Höhe messen, Gläser darunter anpassen
-  const introLines = wrap(v, v.tr('xIntro'), c.w - 28, 12.5).length;
-  const introBottom = c.y + 10 + introLines * 12.5 * 1.38;
-  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, color: v.th.text });
-  // Der Sicherheitshinweis unten muss ganz zu lesen sein: Gestell bei Bedarf höher setzen
-  const noteLines = wrap(v, v.tr('xBenzeneNote'), c.w - 28, 11.5, 600).length;
-  const bench = Math.min(c.y + c.h * 0.84, c.y + c.h - 30 - noteLines * 15.9 - 14 - (v.image('staender') && c.w >= 430 ? 13 : 0));
+  // Einleitung und Hinweis zu Benzol auf deckenden Plaketten; die Gläser stehen dazwischen
+  const textW = c.w - 32;
+  const introH = wrap(v, v.tr('xIntro'), textW, 12.5).length * 12.5 * 1.38 + 12;
+  const introBottom = c.y + 8 + introH;
+  const noteH = wrap(v, v.tr('xBenzeneNote'), textW, 11.5, 600).length * 11.5 * 1.38 + 12;
+  const noteTop = c.y + c.h - 8 - noteH;
+  plaque(v, c.x + 8, c.y + 8, c.w - 16, introH);
+  paragraph(v, v.tr('xIntro'), c.x + 16, c.y + 14, textW, { size: 12.5, color: v.th.text });
+  plaque(v, c.x + 8, noteTop, c.w - 16, noteH);
+  paragraph(v, v.tr('xBenzeneNote'), c.x + 16, noteTop + 6, textW, { size: 11.5, color: v.th.series[1], weight: 600 });
+  const stagger = !!v.image('staender') && c.w >= 430;
+  // Platz unter dem Gestell für die Namen (ein oder zwei Zeilen) bzw. die Wärmeschlangen
+  const bench = Math.min(c.y + c.h * 0.84, noteTop - (c.w >= 430 ? (stagger ? 46 : 28) : 14));
   // mit Foto: Löcher liegen dichter: Gläser stehen in den vier mittleren Löchern, Namen versetzt
   const rackW = v.image('staender') ? Math.min(c.w * 0.85, 440) : Math.min(c.w * 0.72, 470);
   const rackH = rackW * 0.27;
@@ -249,26 +271,20 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   const holes = drawRack(v, rackX, bench, rackW, rackH, false);
   const tubeW = Math.min(34, rackW * 0.085);
   // Nummer und Indikatorpapier brauchen über dem Glas 0,36 · Höhe + 13 px, ohne den Text zu berühren
-  const tubeH = Math.max(50, Math.min(c.h * 0.5, tubeW * 6.2, (bench - rackH * 0.1 - introBottom - 13) / 1.36));
+  const tubeH = Math.max(50, Math.min(c.h * 0.5, tubeW * 6.2, (bench - rackH * 0.1 - introBottom - 18) / 1.36));
   const tubeTop = bench - rackH * 0.1 - tubeH;
   s.bench.tubes.forEach((t, i) => {
     drawTube(v, t, holes[i]!, tubeTop, tubeH, tubeW, { selected: s.selected === i, time: s.time, warm: s.bench.warm });
     v.hit(`tube-${i}`, { x: holes[i]! - tubeW, y: tubeTop - 20, w: tubeW * 2, h: tubeH + 30 }, `${i + 1}: ${loc(v, TUBE_NAMES[t.kind])}`);
   });
   drawRack(v, rackX, bench, rackW, rackH, true);
-  const stagger = !!v.image('staender') && c.w >= 430;
   // Nummern und Namen
   s.bench.tubes.forEach((t, i) => {
     // alle Nummern auf einer Höhe, über dem Indikatorpapier von Glas 4
-    label(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36, { size: 13, weight: 700, align: 'center', halo: true });
-    if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14 + (stagger && i % 2 ? 13 : 0), { size: c.w < 520 ? 10.5 : 11.5, align: 'center', halo: true });
+    tag(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36, 13, 700);
+    if (c.w >= 430) tag(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 15 + (stagger && i % 2 ? 19 : 0), 11);
   });
   drawDropper(v, Math.min(c.x + c.w - 34, rackX + rackW + 40), bench, Math.min(110, c.h * 0.24));
-  // Hinweis Benzol
-  g.save();
-  const note = v.tr('xBenzeneNote');
-  paragraph(v, note, c.x + 14, bench + 30 + (stagger ? 13 : 0), c.w - 28, { size: 11.5, color: v.th.series[1], weight: 600 });
-  g.restore();
 }
 
 /** Beobachtungstext eines Glases. */
@@ -281,14 +297,18 @@ function drawTable(v: View, c: Rect, s: ExperimentState): void {
   card(v, c, accent);
   let y = cardTitle(v, c, v.tr('xTable'), accent);
   const colName = c.x + 16;
-  const colSw = c.x + Math.min(150, c.w * 0.36);
-  const colObs = colSw + 46;
+  const narrow = c.w < 420;
+  const colSw = c.x + (narrow ? 134 : Math.min(150, c.w * 0.36));
+  const colObs = colSw + (narrow ? 40 : 46);
   label(v, v.tr('xGlass'), colName, y + 6, { size: 11.5, color: v.th.muted });
-  label(v, v.tr('xPhases'), colSw, y + 6, { size: 11.5, color: v.th.muted });
+  label(v, v.tr('xPhases'), colSw - (narrow ? 8 : 0), y + 6, { size: 11.5, color: v.th.muted });
   label(v, v.tr('xObs'), colObs, y + 6, { size: 11.5, color: v.th.muted });
   y += 18;
   s.bench.tubes.forEach((t, i) => {
-    const rowH = 44;
+    const obs = observationText(v, t);
+    const obsW = c.x + c.w - 12 - colObs;
+    const lines = Math.min(4, wrap(v, obs, obsW, 11.5).length);
+    const rowH = Math.max(44, lines * 13.5 + 4);
     const sel = s.selected === i;
     if (sel) {
       v.g.save();
@@ -297,22 +317,24 @@ function drawTable(v: View, c: Rect, s: ExperimentState): void {
       v.g.fill();
       v.g.restore();
     }
-    label(v, `${i + 1} ${loc(v, TUBE_NAMES[t.kind])}`, colName, y + rowH / 2 - 1, { size: 12.5, weight: sel ? 650 : 500 });
+    label(v, `${i + 1} ${loc(v, TUBE_NAMES[t.kind])}`, colName, y + rowH / 2 - 1, { size: narrow ? 12 : 12.5, weight: sel ? 650 : 500 });
     const st = phaseStrength(t);
     const sw = (yy: number, col: string) => {
       v.g.save();
       v.g.fillStyle = col;
-      roundRect(v.g, colSw, yy, 30, 14, 3);
+      roundRect(v.g, colSw, yy, narrow ? 26 : 30, 14, 3);
       v.g.fill();
       v.g.strokeStyle = withAlpha(v.th.text, 0.3);
       v.g.stroke();
       v.g.restore();
     };
     if (t.added) {
-      sw(y + 4, bromineColor(v, st.org, true));
-      if (hasWater(t.kind)) sw(y + 22, bromineColor(v, st.aq, false));
+      const swTop = y + rowH / 2 - (hasWater(t.kind) ? 18 : 8);
+      sw(swTop, bromineColor(v, st.org, true));
+      if (hasWater(t.kind)) sw(swTop + 18, bromineColor(v, st.aq, false));
     }
-    paragraph(v, observationText(v, t), colObs, y + 2, c.x + c.w - 12 - colObs, { size: 11.5, maxLines: 3, lineHeight: 14 });
+    // Textblock mittig: eine Zeile steht genau auf der Höhe des Glasnamens
+    paragraph(v, obs, colObs, y + rowH / 2 - 9 - ((lines - 1) * 13.5) / 2, obsW, { size: 11.5, maxLines: 4, lineHeight: 13.5 });
     v.hit(`row-${i}`, { x: c.x + 8, y: y - 2, w: c.w - 16, h: rowH }, `${i + 1}: ${observationText(v, t)}`);
     y += rowH + 2;
   });
