@@ -33,7 +33,7 @@ export default defineSimulation({
   id: 'technische-verfahren',
   animated: true,
   animatedIf: (v) => v.mode === 'gegenstrom',
-  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },
+  layout: { aspect: 1.12, aspectNarrow: 0.42, aspectPhone: 0.42 },
   params: [
     {
       key: 'mode',
@@ -111,6 +111,11 @@ export default defineSimulation({
     kalkofen: 'kalkschachtofen.webp',
     tauscher: 'rohrbuendel-waermetauscher.webp',
     hochofen: 'hochofen.webp',
+    kalkstein: 'kalkstein.webp',
+    branntkalk: 'branntkalk.webp',
+    erz: 'eisenerz.webp',
+    eisen: 'probe-eisen.webp',
+    kupfer: 'probe-kupfer.webp',
   },
   strings: {
     de: {
@@ -131,7 +136,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
-    surface.autoZoom(720, 465);
+    surface.autoZoom(720, 640);
     const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     const p = ctx.params;
     const mode = () => p.mode as Mode;

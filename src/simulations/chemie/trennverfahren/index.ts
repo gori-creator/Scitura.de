@@ -3,6 +3,7 @@ import {
   drawBeaker,
   drawErlenmeyer,
   drawFlame,
+  drawLabBench,
   drawSpiritBurner,
   drawThermometer,
   drawVessel,
@@ -72,9 +73,10 @@ export default defineSimulation({
   id: 'trennverfahren',
   animated: true,
   animatedIf: (v) => v.mode === 'labor',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
   images: {
     burner: 'spiritusbrenner.webp',
+    bench: 'labortisch.webp',
     sieben: 'sieb-kies.webp',
     magnet: 'stabmagnet.webp',
     loesen: 'sand-salz.webp',
@@ -219,6 +221,29 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Beschriftung im Versuchsfoto: Schrift auf hellem bzw. dunklem Schild */
+    function note(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign } = {}): void {
+      const g = surface.g;
+      const size = o.size ?? 12.5;
+      g.save();
+      g.font = `${o.weight ?? 600} ${size}px ${th().font}`;
+      const maxW = scene.w - 16;
+      const tw = Math.min(maxW - size * 1.1, g.measureText(t).width);
+      const w = tw + size * 1.1;
+      let x0 = o.align === 'left' ? x - size * 0.55 : o.align === 'right' ? x + size * 0.55 - w : x - w / 2;
+      x0 = Math.max(scene.x + 8, Math.min(scene.x + scene.w - 8 - w, x0));
+      roundRect(g, x0, y - size * 1.18, w, size * 1.65, size * 0.8);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'alphabetic';
+      g.fillText(t, x0 + size * 0.55, y, tw);
+      g.restore();
+    }
+    /** Bildfläche des Versuchs (Grenzen für Schilder) */
+    let scene: Rect = { x: 0, y: 0, w: 0, h: 0 };
+
     const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
     const seg = (u: number, a: number, b: number) => ease((u - a) / (b - a));
 
@@ -246,47 +271,116 @@ export default defineSimulation({
       const solids = ids.filter((x) => !comp(x).liquid);
       if (!solids.length || x1 <= x0) return;
       const w = x1 - x0;
-      const r0 = Math.max(1.6, 2.2 * scale);
-      const per = Math.max(8, Math.min(160, Math.round((w * h) / (solids.length * (2.6 * r0) ** 2))));
+      const r0 = Math.max(1.5, 2.1 * scale);
+      const per = Math.max(10, Math.min(190, Math.round((w * h) / (solids.length * (1.75 * r0) ** 2))));
       const R = rnd(seed);
-      g.save();
-      g.strokeStyle = withAlpha('#000000', 0.25);
-      g.lineWidth = 0.6;
+      const grains: { id: CompId; x: number; y: number; r: number; a: number; tone: number; turn: number }[] = [];
       for (let k = 0; k < per; k++)
         for (const id of solids) {
           const a = alphaOf ? alphaOf(id) : 1;
-          const u = R();
+          const u = (R() + R() * 0.6 + 0.2) / 1.8;
           const v = R();
+          const tone = R();
           const big = comp(id).coarse;
-          if (big && k % 5) continue;
-          const r = big ? r0 * 2.4 : r0;
-          const px = x0 + r + u * (w - 2 * r);
-          const prof = 1 - Math.pow(Math.abs(u - 0.5) * 2, 2) * 0.7;
-          const py = y - r - v * Math.max(0, h * prof - 2 * r);
+          if (big && k % 6) continue;
+          const r = big ? r0 * (2.4 + tone * 1.4) : r0 * (0.8 + tone * 0.45);
+          const prof = 1 - Math.pow(Math.abs(u - 0.5) * 2, 2) * 0.85;
           if (a <= 0.02) continue;
-          g.globalAlpha = a;
-          g.fillStyle = mixColor(comp(id).color, R() < 0.5 ? '#ffffff' : '#000000', 0.12);
-          g.beginPath();
-          if (id === 'salz') g.rect(px - r, py - r, 2 * r, 2 * r);
-          else g.arc(px, py, r, 0, Math.PI * 2);
-          g.fill();
-          g.stroke();
+          grains.push({ id, x: x0 + r + u * (w - 2 * r), y: y - r - v * Math.max(0, h * prof - 2 * r), r, a, tone, turn: v * 3 });
         }
+      // von hinten (oben) nach vorn (unten)
+      grains.sort((p1, p2) => p1.y - p2.y);
+      g.save();
+      for (const q of grains) {
+        const base = mixColor(comp(q.id).color, q.tone < 0.5 ? '#ffffff' : '#000000', 0.1 + Math.abs(q.tone - 0.5) * 0.3);
+        g.globalAlpha = q.a;
+        g.save();
+        g.translate(q.x, q.y);
+        // Schatten unten rechts, Korn, Glanzpunkt oben links
+        g.rotate(q.turn);
+        const shape = (r: number) => {
+          g.beginPath();
+          if (q.id === 'salz') g.rect(-r * 0.9, -r * 0.9, 1.8 * r, 1.8 * r);
+          else g.ellipse(0, 0, r, r * (comp(q.id).coarse ? 0.72 : 0.88), 0, 0, Math.PI * 2);
+        };
+        g.fillStyle = mixColor(comp(q.id).color, '#000000', q.id === 'salz' ? 0.32 : 0.45);
+        shape(q.r);
+        g.fill();
+        g.rotate(-q.turn);
+        g.translate(-q.r * 0.12, -q.r * 0.16);
+        g.rotate(q.turn);
+        g.fillStyle = base;
+        shape(q.r * 0.86);
+        g.fill();
+        if (q.r > 3) {
+          g.rotate(-q.turn);
+          g.fillStyle = 'rgba(255,255,255,0.28)';
+          g.beginPath();
+          g.ellipse(-q.r * 0.25, -q.r * 0.25, q.r * 0.38, q.r * 0.22, -0.4, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      }
       g.restore();
     }
 
-    /** Uhrglas bzw. Porzellanschale (Profil) */
-    const dishProfile = (w: number, h: number): ProfilePoint[] => roundProfile([[w * 0.18, 0], [w * 0.42, h * 0.55], [w * 0.5, h]], 4);
-
-    function drawDish(x: number, y: number, w: number, porcelain: boolean): void {
+    /** Porzellanteller mit einem Haufen; y ist die Standfläche */
+    function plateWith(ids: readonly CompId[], x: number, y: number, w: number, seed: number): void {
       const g = surface.g;
-      const t = th();
+      const ry = w * 0.13;
+      const cy = y - w * 0.07 - ry * 0.55;
+      g.save();
+      g.fillStyle = 'rgba(0,0,0,0.22)';
+      g.beginPath();
+      g.ellipse(x + w * 0.02, y - w * 0.015, w * 0.36, w * 0.045, 0, 0, Math.PI * 2);
+      g.fill();
+      // Unterseite
+      const under = g.createLinearGradient(0, cy, 0, y);
+      under.addColorStop(0, '#f3f1ec');
+      under.addColorStop(1, '#a9a69f');
+      g.fillStyle = under;
+      g.beginPath();
+      g.moveTo(x - w / 2, cy);
+      g.bezierCurveTo(x - w * 0.46, cy + ry * 1.25, x - w * 0.28, y, x - w * 0.22, y);
+      g.lineTo(x + w * 0.22, y);
+      g.bezierCurveTo(x + w * 0.28, y, x + w * 0.46, cy + ry * 1.25, x + w / 2, cy);
+      g.closePath();
+      g.fill();
+      // Rand und Innenfläche
+      g.fillStyle = '#ffffff';
+      g.strokeStyle = 'rgba(90,95,105,0.45)';
+      g.lineWidth = 1;
+      g.beginPath();
+      g.ellipse(x, cy, w / 2, ry, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      const inner = g.createLinearGradient(x - w * 0.42, 0, x + w * 0.42, 0);
+      inner.addColorStop(0, '#d3d1cb');
+      inner.addColorStop(0.5, '#f1efea');
+      inner.addColorStop(1, '#e2e0da');
+      g.fillStyle = inner;
+      g.beginPath();
+      g.ellipse(x, cy + ry * 0.06, w * 0.43, ry * 0.8, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      drawHeap(ids, x - w * 0.33, x + w * 0.33, cy + ry * 0.62, w * 0.2, seed, w / 150);
+    }
+    /** Höhe der Tellermitte über der Standfläche */
+    const plateMid = (w: number) => w * 0.07 + w * 0.13 * 0.55;
+
+    /** Abdampfschale aus Porzellan (Profil) */
+    function drawDish(x: number, y: number, w: number): void {
+      const g = surface.g;
       const h = w * 0.22;
-      if (porcelain) {
+      {
         g.save();
-        g.fillStyle = t.dark ? '#d9d6cf' : '#f4f2ec';
-        g.strokeStyle = withAlpha(t.text, 0.45);
-        g.lineWidth = 1.4;
+        const body = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+        body.addColorStop(0, '#c9c6bf');
+        body.addColorStop(0.3, '#ffffff');
+        body.addColorStop(1, '#bfbcb5');
+        g.fillStyle = body;
+        g.strokeStyle = 'rgba(70,75,85,0.5)';
+        g.lineWidth = 1.2;
         g.beginPath();
         g.moveTo(x - w / 2, y - h);
         g.quadraticCurveTo(x - w * 0.42, y, x, y);
@@ -295,7 +389,7 @@ export default defineSimulation({
         g.fill();
         g.stroke();
         g.restore();
-      } else drawVessel(g, dishProfile(w, h), { x, y, theme: t, rim: false });
+      }
     }
 
     /** Becherglas mit Inhalt (Flüssigkeit, Schichten, Bodensatz, Schwebeteilchen) */
@@ -331,14 +425,25 @@ export default defineSimulation({
       }
     }
 
+    /** Verlauf einer runden Metallstange */
+    function metalAcross(x0: number, x1: number): CanvasGradient {
+      const m = surface.g.createLinearGradient(x0, 0, x1, 0);
+      m.addColorStop(0, '#6d7683');
+      m.addColorStop(0.35, '#eef1f5');
+      m.addColorStop(1, '#5c6470');
+      return m;
+    }
+
     function stand(x: number, base: number, top: number, S: number): void {
       const g = surface.g;
-      const t = th();
       g.save();
-      g.fillStyle = mixColor(t.muted, t.bg, 0.45);
+      const plate = g.createLinearGradient(0, base - 8 * S, 0, base);
+      plate.addColorStop(0, '#59616c');
+      plate.addColorStop(1, '#23282f');
+      g.fillStyle = plate;
       roundRect(g, x - 40 * S, base - 8 * S, 80 * S, 8 * S, 3);
       g.fill();
-      g.fillStyle = mixColor(t.muted, t.bg, 0.25);
+      g.fillStyle = metalAcross(x - 3 * S, x + 3 * S);
       g.fillRect(x - 3 * S, top, 6 * S, base - 8 * S - top);
       g.restore();
     }
@@ -355,27 +460,26 @@ export default defineSimulation({
     /** Dreifuß mit Drahtnetz; gibt die Höhe der Auflage zurück */
     function tripod(x: number, floor: number, top: number, w: number): void {
       const g = surface.g;
-      const t = th();
       g.save();
-      g.strokeStyle = mixColor(t.text, t.bg, 0.35);
-      g.lineWidth = 2.4;
+      g.strokeStyle = '#4b525c';
+      g.lineWidth = 3.4;
       g.beginPath();
       g.moveTo(x - w * 0.42, floor);
       g.lineTo(x - w * 0.34, top);
       g.moveTo(x + w * 0.42, floor);
       g.lineTo(x + w * 0.34, top);
       g.stroke();
-      g.fillStyle = withAlpha(t.muted, 0.6);
-      g.fillRect(x - w / 2, top - 3, w, 3);
+      g.fillStyle = '#7b838f';
+      g.fillRect(x - w / 2, top - 3.5, w, 4);
       g.restore();
     }
 
-    function steam(x: number, y: number, n: number, time: number, S: number): void {
+    function steam(x: number, y: number, n: number, time: number, S: number, rgb = '255,255,255'): void {
       const g = surface.g;
       g.save();
       for (let i = 0; i < n; i++) {
         const ph = (time * 0.6 + i / n) % 1;
-        g.fillStyle = withAlpha(th().muted, 0.25 * (1 - ph));
+        g.fillStyle = `rgba(${rgb},${(0.55 * (1 - ph)).toFixed(3)})`;
         g.beginPath();
         g.arc(x + Math.sin(ph * 6 + i) * 10 * S + (i - n / 2) * 8 * S, y - ph * 50 * S, (5 + ph * 8) * S, 0, Math.PI * 2);
         g.fill();
@@ -390,41 +494,76 @@ export default defineSimulation({
     function drawScene(r: Rect): void {
       const g = surface.g;
       const t = th();
-      const S = Math.min(r.w / 460, r.h / 290);
-      const floor = r.y + r.h - 22;
+      const box: Rect = { x: r.x + 8, y: r.y + 8, w: r.w - 16, h: r.h - 12 };
+      scene = box;
+      const S = Math.min(box.w / 450, box.h / 290);
+      const floor = box.y + box.h - Math.max(30, box.h * 0.1);
       g.save();
-      g.strokeStyle = withAlpha(t.text, 0.18);
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(r.x + 8, floor);
-      g.lineTo(r.x + r.w - 8, floor);
+      roundRect(g, box.x, box.y, box.w, box.h, 12);
+      g.clip();
+      drawLabBench(g, { ...box, top: floor - box.h * 0.08, theme: t, image: ctx.images.get('bench') as (CanvasImageSource & { width: number; height: number }) | null });
+      drawStage(box, floor, S);
+      g.restore();
+      g.save();
+      roundRect(g, box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1, 12);
+      g.strokeStyle = withAlpha(t.muted, 0.3);
+      g.lineWidth = 1;
       g.stroke();
       g.restore();
+    }
+
+    /** Kärtchen mit dem gewählten Verfahren (Foto, Name, genutzte Eigenschaft) */
+    function drawChosen(b: Rect, m: MethodId): void {
+      const g = surface.g;
+      const t = th();
+      drawCard(g, b, t, t.series[0]!);
+      const photo = ctx.images.get(m) as (CanvasImageSource & { width: number; height: number }) | null;
+      const textH = 40;
+      if (photo && photo.width > 0) {
+        const pr = { x: b.x + 10, y: b.y + 10, w: b.w - 20, h: b.h - textH - 18 };
+        g.save();
+        roundRect(g, pr.x, pr.y, pr.w, pr.h, 8);
+        g.clip();
+        drawImageFit(g, photo, pr, m === 'eindampfen' ? 'cover' : 'contain');
+        g.restore();
+      }
+      g.save();
+      g.textAlign = 'center';
+      g.textBaseline = 'alphabetic';
+      g.fillStyle = t.series[0]!;
+      g.font = `800 14px ${t.font}`;
+      g.fillText(METHOD_NAME[m][lang()], b.x + b.w / 2, b.y + b.h - 27, b.w - 14);
+      g.fillStyle = t.muted;
+      g.font = `600 12px ${t.font}`;
+      const uses = `${tx('nutzt', 'uses')}: ${METHOD_PROPERTY[m][lang()]}`;
+      g.fillText(g.measureText(uses).width > b.w - 14 ? uses.replace(/ \(.*\)$/, '') : uses, b.x + b.w / 2, b.y + b.h - 10, b.w - 14);
+      g.restore();
+    }
+
+    function drawStage(r: Rect, floor: number, S: number): void {
+      const t = th();
       const time = performance.now() / 1000;
       if (!run || !run.result.ok) {
         const first = run && run.before.length ? run.before : (lab.portions.find((x) => !isPure(x)) ?? lab.portions[0]);
-        label(
-          run ? METHOD_NAME[run.method][lang()] : solved(lab) ? tx('Alles getrennt!', 'All separated!') : mixtureById(p.gemisch).name[lang()],
-          r.x + 14,
-          r.y + 20,
-          { align: 'left', color: t.text, weight: 700, size: 13 },
-        );
-        if (run) label(tx('✗ So klappt es nicht – nichts wird getrennt.', '✗ That does not work – nothing is separated.'), r.x + 14, r.y + 40, { align: 'left', color: t.series[3]!, weight: 700, size: 12.5 });
-        if (first) {
-          const cx = r.x + r.w / 2;
-          if (liquidsOf(first).length) beakerWith(first, cx, floor, 150 * S, { settle: 0.3 });
-          else {
-            drawDish(cx, floor, 170 * S, false);
-            drawHeap(first, cx - 60 * S, cx + 60 * S, floor - 6 * S, 22 * S, 5, S);
-          }
-          label(`${list(first)} · ${MIX_KIND_NAME[mixKind(first)][lang()]}`, cx, floor + 16, { size: 11.5 });
+        const done = solved(lab);
+        note(done ? tx('Alles getrennt!', 'All separated!') : run ? METHOD_NAME[run.method][lang()] : mixtureById(p.gemisch).name[lang()], r.x + 16, r.y + 24, { align: 'left', weight: 800, size: 14 });
+        if (run) note(tx('✗ So klappt es nicht – nichts wird getrennt.', '✗ That does not work – nothing is separated.'), r.x + 16, r.y + 50, { align: 'left', color: t.series[3]!, weight: 700 });
+        if (!first) return;
+        const side = !done;
+        const cx = side ? r.x + r.w * 0.33 : r.x + r.w / 2;
+        if (liquidsOf(first).length) beakerWith(first, cx, floor, Math.min(175 * S, floor - r.y - (run ? 66 : 40)), { settle: 0.3 });
+        else plateWith(first, cx, floor, Math.min(r.w * 0.52, 260 * S), 5);
+        if (side) {
+          const cw = Math.min(r.w * 0.34, 190);
+          const ch = Math.min(floor - r.y - (run ? 62 : 24), cw * 1.12);
+          drawChosen({ x: r.x + r.w - cw - 14, y: floor - ch + 1, w: cw, h: ch }, p.verfahren as MethodId);
         }
+        note(`${list(first)} · ${MIX_KIND_NAME[mixKind(first)][lang()]}`, r.x + r.w / 2, r.y + r.h - 9);
         return;
       }
       const u = Math.min(1, run.t / RUN_T);
       const res = run.result;
-      label(`${METHOD_NAME[run.method][lang()]}: ${list(run.before)}`, r.x + 14, r.y + 20, { align: 'left', color: t.text, weight: 700, size: 13 });
-      const area: Rect = { x: r.x, y: r.y + 26, w: r.w, h: floor - r.y - 26 };
+      const area: Rect = { x: r.x, y: r.y + 30, w: r.w, h: floor - r.y - 30 };
       switch (run.method) {
         case 'sieben':
           sceneSieve(area, floor, S, u, res);
@@ -451,15 +590,9 @@ export default defineSimulation({
           sceneDistil(area, floor, S, u, res, time);
           break;
       }
-      if (u >= 1) {
-        const narrow = r.w < 520;
-        label(
-          res.rough ? tx('✓ getrennt, aber nicht ganz sauber', '✓ separated, but not perfectly') : tx('✓ getrennt', '✓ separated'),
-          narrow ? r.x + 14 : r.x + r.w - 14,
-          narrow ? r.y + 40 : r.y + 20,
-          { align: narrow ? 'left' : 'right', color: t.series[2]!, weight: 800, size: 13 },
-        );
-      }
+      note(`${METHOD_NAME[run.method][lang()]}: ${list(run.before)}`, r.x + 16, r.y + 24, { align: 'left', weight: 800, size: r.w < 420 ? 13 : 14 });
+      if (u >= 1)
+        note(res.rough ? tx('✓ getrennt, aber nicht ganz sauber', '✓ separated, but not perfectly') : tx('✓ getrennt', '✓ separated'), r.x + r.w - 16, r.y + r.h - 9, { align: 'right', color: t.series[2]!, weight: 800, size: 13.5 });
     }
 
     function sceneSieve(a: Rect, floor: number, S: number, u: number, res: StepResult): void {
@@ -471,9 +604,9 @@ export default defineSimulation({
         beakerWith(before, cx, floor, 150 * S);
         return;
       }
-      const sw = 170 * S;
-      const sy = a.y + a.h * 0.38;
-      const bh = 120 * S;
+      const sw = 176 * S;
+      const sy = a.y + a.h * 0.36;
+      const bh = 132 * S;
       const fine = res.ok ? res.parts[1]! : before;
       const coarse = res.ok ? res.parts[0]! : [];
       // Becherglas unten
@@ -492,7 +625,7 @@ export default defineSimulation({
         const d = (i / 26) * 0.6;
         const k = Math.max(0, Math.min(1, (u - 0.1 - d) / 0.25));
         if (k <= 0 || k >= 1) continue;
-        const x = cx + (R() - 0.5) * sw * 0.7;
+        const x = cx + (R() - 0.5) * bh * 0.62;
         const y = sy + 6 + k * (floor - 20 - sy);
         g.fillStyle = comp(id).color;
         g.beginPath();
@@ -500,26 +633,49 @@ export default defineSimulation({
         g.fill();
       }
       g.restore();
-      // Sieb: Ring mit Gitter
+      // Laborsieb: Metallring mit Drahtgewebe; der Inhalt liegt hinter dem vorderen Rand
+      const ry = 13 * S;
+      const rim = 26 * S;
       g.save();
-      g.strokeStyle = mixColor(t.text, t.bg, 0.3);
-      g.lineWidth = 2.2;
+      g.fillStyle = '#8a929d';
       g.beginPath();
-      g.ellipse(cx, sy, sw / 2, 10 * S, 0, 0, Math.PI * 2);
-      g.stroke();
-      g.lineWidth = 0.8;
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      for (let k = -6; k <= 6; k++) {
+      g.ellipse(cx, sy - rim, sw / 2, ry, 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#4e5661';
+      g.beginPath();
+      g.ellipse(cx, sy - rim + 2 * S, sw / 2 - 4 * S, ry * 0.8, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      drawHeap(coarse, cx - sw * 0.36, cx + sw * 0.36, sy - rim + 9 * S, 34 * S, 13, S * 1.15);
+      if (u < 0.3) drawHeap(fine, cx - sw * 0.36, cx + sw * 0.36, sy - rim + 9 * S, 24 * S * (1 - u / 0.3), 17, S);
+      g.save();
+      const ring = g.createLinearGradient(cx - sw / 2, 0, cx + sw / 2, 0);
+      ring.addColorStop(0, '#6b7480');
+      ring.addColorStop(0.25, '#f2f4f7');
+      ring.addColorStop(0.55, '#aab2bd');
+      ring.addColorStop(0.8, '#e2e6eb');
+      ring.addColorStop(1, '#666f7b');
+      g.fillStyle = ring;
+      g.beginPath();
+      g.moveTo(cx - sw / 2, sy - rim);
+      g.ellipse(cx, sy - rim, sw / 2, ry, 0, Math.PI, 0, true);
+      g.lineTo(cx + sw / 2, sy);
+      g.ellipse(cx, sy, sw / 2, ry, 0, 0, Math.PI);
+      g.closePath();
+      g.fill();
+      // Drahtgewebe unten
+      g.strokeStyle = 'rgba(40,46,56,0.55)';
+      g.lineWidth = 0.9;
+      for (let k = -11; k <= 11; k++) {
+        const x = cx + (k * sw) / 24;
+        const dy = ry * Math.sqrt(Math.max(0, 1 - ((k / 12) * (k / 12))));
         g.beginPath();
-        g.moveTo(cx + (k * sw) / 14, sy - 8 * S);
-        g.lineTo(cx + (k * sw) / 14, sy + 8 * S);
+        g.moveTo(x, sy + dy - 5 * S);
+        g.lineTo(x, sy + dy);
         g.stroke();
       }
       g.restore();
-      // im Sieb
-      drawHeap(coarse, cx - sw * 0.4, cx + sw * 0.4, sy, 18 * S, 13, S);
-      if (u < 0.15) drawHeap(fine, cx - sw * 0.38, cx + sw * 0.38, sy, 14 * S * (1 - u * 5), 17, S);
-      label(tx('Sieb', 'sieve'), cx + sw / 2 + 8, sy + 4, { align: 'left' });
+      note(tx('Sieb', 'sieve'), cx + sw / 2 + 14, sy - rim / 2 + 4, { align: 'left' });
     }
 
     function sceneMagnet(a: Rect, floor: number, S: number, u: number, res: StepResult): void {
@@ -527,41 +683,37 @@ export default defineSimulation({
       const t = th();
       const cx = a.x + a.w / 2;
       const before = run!.before;
-      const dw = 200 * S;
+      const dw = 250 * S;
+      const bed = floor - plateMid(dw);
       const mag = res.ok ? res.parts[0]! : [];
       const rest = res.ok ? res.parts[1]! : before;
       if (liquidsOf(before).length) beakerWith(rest, cx, floor, 140 * S);
-      else {
-        drawDish(cx, floor, dw, false);
-        drawHeap(rest, cx - dw * 0.34, cx + dw * 0.34, floor - 5 * S, 18 * S, 5, S);
-      }
+      else plateWith(rest, cx, floor, dw, 5);
       // Magnet fährt über die Schale und hebt dann ab
       const pass = seg(u, 0.05, 0.6);
       const lift = seg(u, 0.65, 0.9);
-      const mw = 150 * S;
-      const mh = 22 * S;
+      const mw = 170 * S;
+      const mh = mw * (233 / 1600);
       const mx = cx + dw * 0.55 - pass * dw * 1.1;
-      const my = floor - 34 * S - lift * 70 * S;
+      const my = bed - 44 * S - lift * 62 * S;
       // angezogenes Eisen unter dem Magneten
       if (mag.length) {
         const k = Math.min(1, pass * 1.4);
         drawHeap(mag, mx - mw * 0.35 * k, mx + mw * 0.35 * k + 1, my + mh / 2 + 9 * S * k, 9 * S * k + 1, 19, S);
-        if (pass < 1) drawHeap(mag, cx - dw * 0.34, Math.min(cx + dw * 0.34, mx - mw / 2), floor - 5 * S, 18 * S * (1 - pass), 23, S);
+        if (pass < 1 && mx - mw * 0.2 > cx - dw * 0.12) drawHeap(mag, cx - dw * 0.3, Math.max(cx - dw * 0.28, Math.min(cx + dw * 0.3, mx - mw * 0.2)), bed + 8 * S, 30 * S * (1 - pass * 0.6), 23, S);
       }
-      g.save();
-      g.fillStyle = '#d23b3b';
-      roundRect(g, mx - mw / 2, my - mh / 2, mw / 2, mh, 3);
-      g.fill();
-      g.fillStyle = '#2f9a55';
-      roundRect(g, mx, my - mh / 2, mw / 2, mh, 3);
-      g.fill();
-      g.fillStyle = '#ffffff';
-      g.font = `800 ${mh * 0.6}px ${t.font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText('N', mx - mw * 0.4, my + 1);
-      g.fillText('S', mx + mw * 0.4, my + 1);
-      g.restore();
+      const img = ctx.images.get('magnet') as (CanvasImageSource & { width: number; height: number }) | null;
+      if (img && img.width > 0) g.drawImage(img, mx - mw / 2, my - mh / 2, mw, mh);
+      else {
+        g.save();
+        g.fillStyle = '#0d7a1e';
+        roundRect(g, mx - mw / 2, my - mh / 2, mw / 2, mh, 3);
+        g.fill();
+        g.fillStyle = '#c4161c';
+        roundRect(g, mx, my - mh / 2, mw / 2, mh, 3);
+        g.fill();
+        g.restore();
+      }
     }
 
     function sceneDissolve(a: Rect, floor: number, S: number, u: number): void {
@@ -569,7 +721,7 @@ export default defineSimulation({
       const t = th();
       const cx = a.x + a.w * 0.5;
       const before = run!.before;
-      const h = 160 * S;
+      const h = 180 * S;
       const fill = seg(u, 0.05, 0.4);
       const dis = seg(u, 0.4, 0.9);
       const w = h * 0.78;
@@ -586,7 +738,7 @@ export default defineSimulation({
         g.stroke();
         g.restore();
       }
-      label(tx('Wasser', 'water'), cx - w * 0.9, floor - h * 1.15 - 6, { align: 'left' });
+      note(tx('Wasser', 'water'), cx - w * 0.9, floor - h * 1.15 - 6, { align: 'left' });
     }
 
     /** gekipptes Becherglas: Flüssigkeit bleibt waagrecht (Clip) */
@@ -594,7 +746,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const before = run!.before;
-      const h = 130 * S;
+      const h = 165 * S;
       const w = h * 0.78;
       const x1 = a.x + a.w * 0.5 - h * 0.6;
       const x2 = x1 + h * 1.05;
@@ -715,7 +867,7 @@ export default defineSimulation({
       }
       stand(cx - tw * 0.85, floor, top - 10 * S, S);
       g.save();
-      g.strokeStyle = mixColor(t.text, t.bg, 0.35);
+      g.strokeStyle = '#59616c';
       g.lineWidth = 3 * S;
       g.beginPath();
       g.moveTo(cx - tw * 0.85, top + 40 * S);
@@ -723,8 +875,8 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       if (res.ok) {
-        label(tx('Rückstand', 'residue'), cx + tw * 0.5, top + 30 * S, { align: 'left' });
-        label(tx('Filtrat', 'filtrate'), cx + fh * 0.45, floor - 12 * S, { align: 'left' });
+        note(tx('Rückstand', 'residue'), cx + tw * 0.5, top + 30 * S, { align: 'left' });
+        note(tx('Filtrat', 'filtrate'), cx + fh * 0.45, floor - 12 * S, { align: 'left' });
       }
     }
 
@@ -768,7 +920,7 @@ export default defineSimulation({
       g.restore();
       // Hahn
       g.save();
-      g.fillStyle = mixColor(t.text, t.bg, 0.35);
+      g.fillStyle = '#59616c';
       g.fillRect(cx - 12 * S, bottom - 14 * S, 24 * S, 6 * S);
       g.restore();
       if (drain > 0 && drain < 1) {
@@ -783,15 +935,15 @@ export default defineSimulation({
       }
       stand(cx - 90 * S, floor, bottom - H, S);
       g.save();
-      g.strokeStyle = mixColor(t.text, t.bg, 0.35);
+      g.strokeStyle = '#59616c';
       g.lineWidth = 3 * S;
       g.beginPath();
       g.moveTo(cx - 90 * S, bottom - H * 0.75);
       g.lineTo(cx - 40 * S, bottom - H * 0.75);
       g.stroke();
       g.restore();
-      label(cname('oel'), cx + 50 * S, bottom - 34 * S - heavyH - oilH / 2, { align: 'left' });
-      if (heavyH > 6) label(list(heavy), cx + 50 * S, bottom - 34 * S - heavyH / 2 + 4, { align: 'left' });
+      note(cname('oel'), cx + 50 * S, bottom - 34 * S - heavyH - oilH / 2, { align: 'left' });
+      if (heavyH > 6) note(list(heavy), cx + 50 * S, bottom - 34 * S - heavyH / 2 + 4, { align: 'left' });
     }
 
     function sceneEvaporate(a: Rect, floor: number, S: number, u: number, res: StepResult, time: number): void {
@@ -803,7 +955,7 @@ export default defineSimulation({
         return;
       }
       const left = res.parts[0] ?? [];
-      const dw = 150 * S;
+      const dw = 170 * S;
       const top = floor - 110 * S;
       burner(cx, floor, S, 34 * S, time);
       tripod(cx, floor, top, dw * 0.9);
@@ -811,7 +963,7 @@ export default defineSimulation({
       // Flüssigkeit in der Schale
       const dh = dw * 0.22;
       const lv = (1 - evap) * dh * 0.8;
-      drawDish(cx, top - 3, dw, true);
+      drawDish(cx, top - 3, dw);
       if (lv > 0.5) {
         const g2 = surface.g;
         g2.save();
@@ -829,7 +981,7 @@ export default defineSimulation({
         g.restore();
       }
       if (u < 0.95) steam(cx, top - dh - 6, 5, time, S);
-      if (res.lost.length) label(`${list(res.lost)} ${tx('verdampft', 'evaporates')}`, cx + dw * 0.55, top - dh - 20 * S, { align: 'left' });
+      if (res.lost.length) note(`${list(res.lost)} ${tx('verdampft', 'evaporates')}`, cx + dw * 0.55, top - dh - 20 * S, { align: 'left' });
     }
 
     function sceneDistil(a: Rect, floor: number, S: number, u: number, res: StepResult, time: number): void {
@@ -917,7 +1069,7 @@ export default defineSimulation({
       }
       g.restore();
       // Kühlwasser-Anschlüsse
-      label(tx('Kühler', 'condenser'), (cx0 + cx1) / 2 + 20 * S, (headY + cy1) / 2 + 30 * S, { size: 10.5 });
+      note(tx('Kühler', 'condenser'), (cx0 + cx1) / 2 + 20 * S, (headY + cy1) / 2 + 30 * S);
       // Tropfen in die Vorlage
       if (dist > 0 && u < 0.97) {
         const ph = (time * 1.8) % 1;
@@ -935,8 +1087,8 @@ export default defineSimulation({
       const T = u < 0.1 ? 20 : 20 + (comp(low).bp! - 20) * Math.min(1, (u - 0.1) / 0.2);
       const thTop = Math.max(a.y + 4, headY - 60 * S);
       drawThermometer(g, { x: fx, top: thTop, bottom: headY + 2 * S, theme: t, lang: lang(), value: T, min: 0, max: 120, labelStep: 50, step: 10, scale: false });
-      label(`${Math.round(T)} °C`, fx - 12 * S, thTop + 12, { align: 'right', color: t.text, weight: 700, size: 12 });
-      label(tx('Destillat', 'distillate'), rx, floor + 16, { size: 11 });
+      note(`${Math.round(T)} °C`, fx - 12 * S, thTop + 12, { align: 'right', color: t.text, weight: 700, size: 12 });
+      note(tx('Destillat', 'distillate'), rx, floor + 17);
     }
 
     /* -------------------------------------------------------------- */
@@ -948,37 +1100,46 @@ export default defineSimulation({
       const t = th();
       const box = { x: r.x + 8, y: r.y + 6, w: r.w - 16, h: r.h - 12 };
       drawCard(g, box, t, t.series[0]!);
-      const n = lab.portions.length;
-      const cw = Math.min(150, (box.w - 20) / Math.max(1, n + (lab.lost.length ? 1 : 0)));
-      const vh = Math.min(box.h - 52, cw * 0.62);
-      let x = box.x + 10 + cw / 2;
-      const y = box.y + 14 + vh;
+      const n = lab.portions.length + (lab.lost.length ? 1 : 0);
+      const cw = Math.min(190, (box.w - 20) / Math.max(1, n));
+      const vh = Math.min(box.h - 50, cw * 0.62);
+      let x = box.x + box.w / 2 - (cw * (n - 1)) / 2;
+      const y = box.y + 12 + vh;
       lab.portions.forEach((por, i) => {
         if (liquidsOf(por).length) beakerWith(por, x, y, vh, { level: 0.55 });
-        else {
-          drawDish(x, y, Math.min(cw * 0.85, vh * 1.6), false);
-          drawHeap(por, x - vh * 0.4, x + vh * 0.4, y - 4, vh * 0.25, 50 + i, vh / 120);
-        }
+        else plateWith(por, x, y, Math.min(cw * 0.86, vh * 1.7), 50 + i);
         const pure = isPure(por);
         g.save();
-        g.font = `${pure ? 700 : 600} 11.5px ${t.font}`;
+        g.font = `${pure ? 700 : 600} 12.5px ${t.font}`;
         g.fillStyle = pure ? t.series[2]! : t.text;
         g.textAlign = 'center';
         g.textBaseline = 'top';
-        const nameStr = (pure ? '✓ ' : '') + list(por);
-        wrapText(nameStr, x, y + 6, cw - 8, 13);
+        wrapText((pure ? '✓ ' : '') + list(por), x, y + 6, cw - 8, 14);
         g.restore();
         x += cw;
       });
       if (lab.lost.length) {
+        steam(x, y - vh * 0.1, 6, 0.4, vh / 70, '125,150,180');
         g.save();
-        g.font = `500 11px ${t.font}`;
+        g.font = `600 12.5px ${t.font}`;
         g.fillStyle = t.muted;
         g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        wrapText(`${tx('verdampft', 'evaporated')}: ${list([...new Set(lab.lost)])}`, x, y - vh * 0.4, cw - 8, 13);
+        g.textBaseline = 'top';
+        wrapText(`${tx('verdampft', 'evaporated')}: ${list([...new Set(lab.lost)])}`, x, y + 6, cw - 8, 14);
         g.restore();
       }
+    }
+
+    /** Eigenschaften, an denen man das passende Verfahren erkennt */
+    function traits(id: CompId): string {
+      const c = comp(id);
+      const out: string[] = [];
+      if (c.magnetic) out.push(tx('magnetisch', 'magnetic'));
+      if (c.coarse) out.push(tx('grobe Körner', 'coarse grains'));
+      else if (!c.liquid) out.push(c.soluble ? tx('löst sich in Wasser', 'dissolves in water') : tx('unlöslich in Wasser', 'insoluble in water'));
+      if (c.liquid && !c.miscible) out.push(tx('mischt sich nicht mit Wasser', 'does not mix with water'));
+      if (c.bp !== null) out.push(tx(`siedet bei ${c.bp} °C`, `boils at ${c.bp} °C`));
+      return out.join(', ');
     }
 
     function drawLog(r: Rect): void {
@@ -1001,16 +1162,17 @@ export default defineSimulation({
       };
       const done = solved(lab);
       const okSteps = lab.steps.filter((s) => s.ok).length;
-      line(done ? tx('Geschafft!', 'Done!') : tx('Ziel: jeden Stoff einzeln', 'Goal: every substance on its own'), done ? t.series[2]! : t.series[2]!, 800, 14);
-      y += 2;
+      line(done ? tx('Geschafft!', 'Done!') : tx('Ziel: jeden Stoff einzeln', 'Goal: every substance on its own'), done ? t.series[2]! : t.series[2]!, 800, 16);
+      y += 4;
       if (run) {
-        line(run.result.note[lang()], run.result.ok ? t.text : t.series[3]!, 600, 12);
-        if (run.result.ok) line(`${tx('Genutzt', 'Uses')}: ${METHOD_PROPERTY[run.method][lang()]}`, t.muted, 500, 11.5);
-        y += 6;
+        line(run.result.note[lang()], run.result.ok ? t.text : t.series[3]!, 600, 13);
+        if (run.result.ok) line(`${tx('Genutzt', 'Uses')}: ${METHOD_PROPERTY[run.method][lang()]}`, t.muted, 500, 12.5);
+        y += 8;
       }
       if (lab.steps.length) {
-        line(tx('Bisher:', 'So far:'), t.muted, 700, 11.5);
-        lab.steps.forEach((s, i) => line(`${i + 1}. ${METHOD_NAME[s.method][lang()]}${s.ok ? '' : tx(' (klappt nicht)', ' (does not work)')}`, s.ok ? t.text : t.muted, 500, 11.5));
+        line(tx('Bisher:', 'So far:'), t.muted, 700, 12.5);
+        lab.steps.forEach((s, i) => line(`${i + 1}. ${METHOD_NAME[s.method][lang()]}${s.ok ? '' : tx(' (klappt nicht)', ' (does not work)')}`, s.ok ? t.text : t.muted, 500, 12.5));
+        y += 4;
       }
       if (done && best) {
         y += 4;
@@ -1020,8 +1182,43 @@ export default defineSimulation({
             : tx(`Es geht auch in ${best.length} Schritt${best.length === 1 ? '' : 'en'}: ${best.map((m) => METHOD_NAME[m].de).join(' → ')}`, `It also works in ${best.length} step${best.length === 1 ? '' : 's'}: ${best.map((m) => METHOD_NAME[m].en).join(' → ')}`),
           t.text,
           600,
-          12,
+          12.5,
         );
+        y += 4;
+      }
+      // Stoffe des Gemischs mit ihren Eigenschaften
+      const parts = mixtureById(p.gemisch).start;
+      const rowH = Math.min(58, (box.y + box.h - y - 36) / parts.length);
+      const need = 28 + parts.length * rowH;
+      if (rowH >= 40 && y + 6 + need <= box.y + box.h) {
+        y += 6;
+        line(tx('Eigenschaften der Stoffe', 'Properties of the substances'), t.text, 700, 13);
+        y += 3;
+        for (const id of parts) {
+          const mid = y + (rowH - 6) / 2;
+          roundRect(g, x, y, maxW, rowH - 6, 8);
+          g.fillStyle = withAlpha(t.muted, 0.09);
+          g.fill();
+          const c = comp(id);
+          if (c.liquid) {
+            g.fillStyle = id === 'oel' ? oilColor() : withAlpha(c.color, 0.9);
+            g.beginPath();
+            g.moveTo(x + 19, mid - 14);
+            g.bezierCurveTo(x + 33, mid + 4, x + 27, mid + 13, x + 19, mid + 13);
+            g.bezierCurveTo(x + 11, mid + 13, x + 5, mid + 4, x + 19, mid - 14);
+            g.fill();
+          } else drawHeap([id], x + 5, x + 34, mid + 10, 19, 9, 0.75);
+          g.textAlign = 'left';
+          g.textBaseline = 'alphabetic';
+          g.font = `700 13px ${t.font}`;
+          g.fillStyle = t.text;
+          g.fillText(c.name[lang()], x + 42, mid - 3, maxW - 48);
+          g.font = `500 12px ${t.font}`;
+          g.fillStyle = t.muted;
+          g.fillText(traits(id), x + 42, mid + 12, maxW - 48);
+          g.textBaseline = 'top';
+          y += rowH;
+        }
       }
       g.restore();
     }
@@ -1029,7 +1226,7 @@ export default defineSimulation({
     function labLayout(w: number, h: number): { scene: Rect; shelf: Rect; log: Rect } {
       if (w >= 600 && w / h >= 1.1) {
         const lw = Math.max(250, Math.min(300, Math.round(w * 0.33)));
-        const sh = Math.max(120, Math.round(h * 0.3));
+        const sh = Math.max(120, Math.round(h * 0.27));
         return { scene: { x: 0, y: 0, w: w - lw, h: h - sh }, shelf: { x: 0, y: h - sh, w: w - lw, h: sh }, log: { x: w - lw, y: 0, w: lw, h } };
       }
       const h1 = Math.round(h * 0.42);
@@ -1066,7 +1263,7 @@ export default defineSimulation({
           g.save();
           roundRect(g, x + cw - side - 10, y + (ch - side) / 2, side, side, 8);
           g.clip();
-          drawImageFit(g, photo, { x: x + cw - side - 10, y: y + (ch - side) / 2, w: side, h: side }, 'cover');
+          drawImageFit(g, photo, { x: x + cw - side - 10, y: y + (ch - side) / 2, w: side, h: side }, m === 'eindampfen' ? 'cover' : 'contain');
           g.restore();
         }
         const tw = cw - 24 - (hasPhoto ? side + 6 : 0);
@@ -1078,9 +1275,10 @@ export default defineSimulation({
         g.fillStyle = t.series[0]!;
         yy = wrapText(`${tx('nutzt', 'uses')}: ${METHOD_PROPERTY[m][lang()]}`, x + 12, yy, tw, 15) + 2;
         if (ch > 60) {
-          g.font = `500 11.5px ${t.font}`;
+          g.font = `500 12px ${t.font}`;
           g.fillStyle = t.muted;
-          wrapText(EXAMPLE[m][lang()], x + 12, yy, tw, 14);
+          if (ch < 84) g.fillText(EXAMPLE[m][lang()], x + 12, yy, tw);
+          else wrapText(EXAMPLE[m][lang()], x + 12, yy, tw, 15);
         }
         g.restore();
       });
