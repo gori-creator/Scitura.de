@@ -188,7 +188,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `bedingte-wahrscheinlichkeit` | A | – | – | – | |
 | `besondere-linien` | A | – | – | – | |
 | `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | offen | |
-| `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | offen | |
+| `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | fertig | [939](https://github.com/gori-creator/Scitura.de/pull/939) |
 | `boxplot` | A | – | – | – | |
 | `bruchteile` | A | – | – | – | |
 | `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | offen | |
@@ -225,7 +225,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `konfidenzintervall` | C | Vor der ersten Stichprobe leer, Spiel und Übung fast nur Text | Blasse Beispielintervalle, Umfrage als Bild, Punktekarte im Spiel | offen | |
 | `koordinaten-3d` | A | – | – | – | |
 | `koordinaten-lage` | A | – | – | – | |
-| `kreiszahl-pi` | C | Alle fünf Ansichten ohne Karten, Rad und Pizza klein, Messdiagramm fast leer | Gegenstände groß auf dem Tisch, Rechnung in Karten, blasse Vorschau im Diagramm | offen | |
+| `kreiszahl-pi` | C | Alle fünf Ansichten ohne Karten, Rad und Pizza klein, Messdiagramm fast leer | Gegenstände groß auf dem Tisch, Rechnung in Karten, blasse Vorschau im Diagramm | fertig | [939](https://github.com/gori-creator/Scitura.de/pull/939) |
 | `kugeln` | A | – | – | – | |
 | `kurvendiskussion` | A | – | – | – | |
 | `lage-abstaende` | A | – | – | – | |
