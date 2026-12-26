@@ -279,8 +279,10 @@ export function drawMeasureScene(g: CanvasRenderingContext2D, r: Box, o: Measure
     const minusX = dE < 0 ? L.right : L.left;
     const plusX = dE < 0 ? L.left : L.right;
     const py = L.base - L.beakerH * 1.38;
-    poleBadge(g, t, minusX - L.beakerH * 0.36, py, '−', rc.red);
-    poleBadge(g, t, plusX - L.beakerH * 0.36, py, '+', rc.ox);
+    // Kleines Messgerät: rechts außen, sonst läge das Zeichen auf der Buchse V
+    const dx = (x: number) => L.beakerH * (small && x === L.right ? 0.36 : -0.36);
+    poleBadge(g, t, minusX + dx(minusX), py, '−', rc.red);
+    poleBadge(g, t, plusX + dx(plusX), py, '+', rc.ox);
   }
   // Hinweis zur Anzeige (nur, wenn zwischen Messgerät und Salzbrücke Platz ist)
   const hintY = L.meter.y + L.meter.h + 32;
