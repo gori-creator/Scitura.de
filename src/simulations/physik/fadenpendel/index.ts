@@ -798,8 +798,23 @@ export default defineSimulation({
       return (9 + 6 * Math.cbrt(p.m)) * (small ? 0.85 : 1);
     }
 
+    /** Hinweistext in Zeilen umbrechen, die in die Breite maxW passen. */
+    function wrapHint(str: string, size: number, maxW: number): string[] {
+      const lines: string[] = [];
+      let line = '';
+      for (const word of str.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && richWidth(next, size) + 16 > maxW) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
     /** Zeilen der Anzeigen oben in der Szene (Werte, Legende, Hinweise). */
-    const chipRows = () => 2 + Math.min(2, hints().length);
+    const chipRows = (w: number) => 2 + hints().reduce((sum, h) => sum + 1 + 0.55 * (wrapHint(h.text, w < 520 ? 11 : 12, w - 20).length - 1), 0);
 
     /**
      * Ab 60° Auslenkung hängt der Aufhängepunkt an einem kurzen Haken unter dem
@@ -814,7 +829,7 @@ export default defineSimulation({
       const ex = Math.max(0.42, a >= Math.PI / 2 ? 1 : Math.sin(a));
       const up = a > Math.PI / 2 ? -Math.cos(a) : 0;
       const tableY = r.y + r.h - (small ? 16 : 20);
-      const PT = 8 + chipRows() * (small ? 28 : 29) + 6 + (up > 0 ? R : 0) + armLift(R);
+      const PT = 8 + chipRows(r.w) * (small ? 28 : 29) + 6 + (up > 0 ? R : 0) + armLift(R);
       const PB = r.y + r.h - tableY + R + (small ? 8 : 14);
       const standW = small ? 30 : 46;
       const PS = R + (small ? 12 : 20);
@@ -1341,12 +1356,27 @@ export default defineSimulation({
       else if (p.compare) pill(r.x + 8, y2, `- - ${ctx.t(small ? 'approxShort' : 'approx')}`, C.ghost(), 'left', size);
       else if (meas === null && mode() === 'period' && p.amp !== 0 && ctx.clock.playing && !ctx.isHidden('exact')) pill(r.x + 8, y2, tr('Tmeas', { t: fmt.fixed(Tex(), 2) }), theme.muted, 'left', size);
       // Hinweise
-      hints().forEach((h, i) => {
-        const maxW = r.w - 20;
-        const full = richWidth(h.text, size) + 16;
-        const label = full > maxW ? h.text.slice(0, Math.max(8, Math.floor((h.text.length * maxW) / full) - 2)) + '…' : h.text;
-        pill(r.x + r.w / 2, r.y + 8 + row * (i + 2), label, h.color, 'center', size);
-      });
+      let hy = r.y + 8 + row * 2;
+      for (const h of hints()) {
+        const lines = wrapHint(h.text, size, r.w - 20);
+        if (lines.length === 1) {
+          pill(r.x + r.w / 2, hy, h.text, h.color, 'center', size);
+          hy += row;
+          continue;
+        }
+        const w = Math.max(...lines.map((l) => richWidth(l, size))) + 20;
+        const lh = size + 4;
+        const ph = lines.length * lh + 8;
+        const gx = surface.g;
+        gx.fillStyle = theme.dark ? 'rgba(16,22,31,0.92)' : 'rgba(255,255,255,0.95)';
+        roundRect(gx, r.x + (r.w - w) / 2, hy, w, ph, 10);
+        gx.fill();
+        gx.strokeStyle = withAlpha(h.color, 0.45);
+        gx.lineWidth = 1;
+        gx.stroke();
+        lines.forEach((l, k) => richText(l, r.x + r.w / 2, hy + 4 + lh * (k + 0.5), size, h.color, 'center', false));
+        hy += ph + 6;
+      }
       if (meas && !meas.done && meas.speed > 1) pill(r.x + 8, g0.tableY - 30, tr('speedup', { f: String(meas.speed) }), theme.muted, 'left', size);
     }
 
@@ -1542,6 +1572,25 @@ export default defineSimulation({
       return pts;
     }
 
+    /** Blasse Vorschau nur vor dem Start und nie, wenn Werte verdeckt oder gesperrt sind. */
+    const previewOk = () => !ctx.locked && !ctx.hidden && !ctx.clock.playing && scrub === null && t === 0 && p.amp !== 0;
+
+    /** Verlauf ab dem Loslassen über die Dauer W (aus dem Modell). */
+    function previewRun(W: number): { t: number; s: State }[] {
+      const out: { t: number; s: State }[] = [];
+      let s: State = [amp(), 0];
+      const h = W / 600;
+      for (let k = 0; k <= 600; k++) {
+        out.push({ t: k * h, s });
+        s = step(s, p.l, g(), gam(), h);
+      }
+      return out;
+    }
+
+    function previewMark(x: number, y: number): void {
+      richText(ctx.lang === 'de' ? 'Vorschau' : 'Preview', x, y, 11, ctx.theme.muted, 'center', true, 600);
+    }
+
     function drawPhiChart(plot: Plot, R: Rect): void {
       const theme = ctx.theme;
       const { W, t0 } = windowNow();
@@ -1568,6 +1617,8 @@ export default defineSimulation({
         }
         plot.polyline(pts, { color: C.ghost(), width: 2, dash: [6, 4], alpha: 0.85 });
       }
+      const preview = previewOk();
+      if (preview) plot.polyline(previewRun(W).map((q) => [q.t, toDeg(q.s[0])] as Pt), { color: C.phi(), width: 2, dash: [6, 5], alpha: 0.4 });
       plot.polyline(
         histPts(t0, tEnd, (i) => toDeg(hist.phi[i]!)),
         { color: C.phi(), width: 2.6 },
@@ -1587,6 +1638,7 @@ export default defineSimulation({
       if (p.compare && p.amp !== 0) plot.point(v.t, toDeg(ghostAt(v.t)), { color: C.ghost(), radius: 4, hollow: true });
       plot.point(v.t, toDeg(v.s[0]), { color: C.phi(), radius: 5.5 });
       plot.end();
+      if (preview) previewMark(plot.rect.x + plot.rect.w * 0.5, plot.rect.y + plot.rect.h - 8);
       const right = p.compare ? `- - ${ctx.t('approxShort')}` : returns.length >= 2 && !ctx.isHidden('measured') ? tr('Tmeas', { t: fmt.fixed(returns[returns.length - 1]! - returns[returns.length - 2]!, 3) }) : undefined;
       titleChip(R, ctx.t('tPhi'), C.phi(), right, p.compare ? C.ghost() : theme.text);
     }
@@ -1615,11 +1667,18 @@ export default defineSimulation({
       band((q) => q.a, (q) => q.b, C.kin(), 0.8 * reveal);
       band((q) => q.b, () => E0, C.heat(), 0.55 * reveal);
       plot.hline(E0, { color: theme.text, width: 1.5, dash: [6, 4], alpha: 0.8 });
+      const preview = previewOk();
+      if (preview) {
+        const run = previewRun(W).map((q) => ({ t: q.t, e: energies(q.s, p.l, g(), p.m) }));
+        plot.polyline(run.map((q) => [q.t, q.e.pot] as Pt), { color: C.pot(), width: 2, dash: [6, 5], alpha: 0.45 });
+        plot.polyline(run.map((q) => [q.t, q.e.kin] as Pt), { color: C.kin(), width: 2, dash: [6, 5], alpha: 0.45 });
+      }
       const e = energies(v.s, p.l, g(), p.m);
       plot.vline(v.t, { color: scrub !== null ? C.ghost() : theme.text, width: 1.3, alpha: 0.55 });
       plot.point(v.t, e.pot, { color: C.pot(), radius: 4 });
       plot.point(v.t, e.pot + e.kin, { color: C.kin(), radius: 4 });
       plot.end();
+      if (preview) previewMark(plot.rect.x + plot.rect.w * 0.6, plot.py(E0) - 9);
       titleChip(R, ctx.t('tEt'), theme.text, R.w < 300 ? undefined : `E_{pot} + E_{kin} = ${joule(e.pot + e.kin)} J`, theme.text);
       // Legende
       if (R.h > 140) {
@@ -1628,9 +1687,13 @@ export default defineSimulation({
           ['E_{kin}', C.kin()],
         ];
         if (p.damping > 0) lg.push([ctx.lang === 'de' ? 'W_{R}' : 'W_{f}', C.heat()]);
-        let lx = plot.rect.x + 8;
-        const ly = R.y + 44;
         const gx = surface.g;
+        const lw = lg.reduce((sum, [label]) => sum + 14 + richWidth(label, 11.5) + 12, 0) - 12;
+        let lx = plot.rect.x + plot.rect.w - lw - 10;
+        const ly = R.y + 40;
+        gx.fillStyle = theme.dark ? 'rgba(16,22,31,0.9)' : 'rgba(255,255,255,0.94)';
+        roundRect(gx, lx - 6, ly - 10, lw + 12, 20, 6);
+        gx.fill();
         for (const [label, color] of lg) {
           gx.fillStyle = color;
           roundRect(gx, lx, ly - 5, 10, 10, 2);
@@ -1685,6 +1748,12 @@ export default defineSimulation({
       if (kind === 'tl') {
         titleChip(R, ctx.t('tTl'), theme.text, small ? undefined : ctx.t('tapL'));
         if (!series.length) {
+          const hint = R.w > 280;
+          const bw = Math.min(R.w - 16, Math.max(richWidth(ctx.t('seriesEmpty'), fs, 600), hint ? richWidth(ctx.t('seriesHint'), fs - 0.5, 500) : 0) + 20);
+          const gx = surface.g;
+          gx.fillStyle = theme.dark ? 'rgba(16,22,31,0.94)' : 'rgba(255,255,255,0.95)';
+          roundRect(gx, R.x + (R.w - bw) / 2, R.y + R.h * 0.42 - 13, bw, hint ? 46 : 26, 8);
+          gx.fill();
           richText(ctx.t('seriesEmpty'), R.x + R.w / 2, R.y + R.h * 0.42, fs, theme.muted, 'center', true, 600);
           if (R.w > 280) richText(ctx.t('seriesHint'), R.x + R.w / 2, R.y + R.h * 0.42 + 20, fs - 0.5, theme.muted, 'center', true, 500);
         }
@@ -1813,10 +1882,11 @@ export default defineSimulation({
     function drawPhaseChart(plot: Plot, R: Rect): void {
       const theme = ctx.theme;
       const a0 = Math.min(Math.PI, Math.abs(amp()));
-      const A = Math.min(185, Math.max(5, toDeg(a0)) * 1.18);
+      const A = Math.min(260, Math.max(5, toDeg(a0)) * 1.45);
       const vmax = Math.max(0.05, maxSpeed(a0, p.l, g()));
-      plot.setAxes({ x: { label: ctx.t('axisPhi') } });
-      plot.setRangePadded([-A, A], [-vmax * 1.25, vmax * 1.25], chartPad(R));
+      // Zahlen der φ-Achse stehen unten, damit sie nicht auf den Bahnen liegen
+      plot.setAxes({ x: { label: ctx.t('axisPhi'), numbers: false } });
+      plot.setRangePadded([-A, A], [-vmax * 1.4, vmax * 1.4], chartPad(R));
       plot.begin();
       plot.grid({ minor: false });
       plot.axes();
@@ -1843,6 +1913,13 @@ export default defineSimulation({
       plot.polyline(pts, { color: C.phi(), width: 2.2 });
       plot.point(toDeg(v.s[0]), p.l * v.s[1], { color: C.phi(), radius: 6 });
       plot.end();
+      const perDeg = plot.px(1) - plot.px(0);
+      const tick = [1, 2, 5, 10, 20, 30, 45, 60, 90].find((d) => d * perDeg >= 36) ?? 90;
+      for (let d = -Math.floor(180 / tick) * tick; d <= 180; d += tick) {
+        if (d === 0) continue; // die 0 steht schon am Ursprung
+        const x = plot.px(d);
+        if (x > plot.rect.x + 14 && x < plot.rect.x + plot.rect.w - 14) richText(n(d, 0), x, plot.rect.y + plot.rect.h - 8, 11, theme.muted, 'center', true, 500);
+      }
       const e = energies(v.s, p.l, g(), p.m);
       titleChip(R, ctx.t('tPs'), C.phi(), R.w < 300 ? undefined : `E = ${joule(e.pot + e.kin)} J`, theme.text);
     }

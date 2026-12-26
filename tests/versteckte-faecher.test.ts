@@ -18,8 +18,9 @@ describe('versteckte Fächer', () => {
     expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik', 'chemie']);
   });
 
-  it('Informatik ist (noch) versteckt, öffentlich bleiben Mathematik, Physik und Chemie', () => {
+  it('Informatik und Biologie sind (noch) versteckt, öffentlich bleiben Mathematik, Physik und Chemie', () => {
     expect(isHiddenSubject('informatik')).toBe(true);
+    expect(isHiddenSubject('biologie')).toBe(true);
     expect(PUBLIC_SUBJECTS.map((s) => s.id)).toEqual(['mathematik', 'physik', 'chemie']);
   });
 
