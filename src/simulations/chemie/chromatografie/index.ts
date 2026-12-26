@@ -373,16 +373,20 @@ export default defineSimulation({
     function card(r: Rect, title: string, lines: { text: string; color?: string; bold?: boolean; swatch?: string }[], accent?: string): number {
       const g = surface.g;
       const t = th();
+      // breite Karten in größerer Schrift (Ablesewerte gut lesbar)
+      const big = r.w >= 300 && r.h >= 40 + lines.length * 24;
+      const fs = big ? 14.5 : 12;
+      const lh = big ? 24 : 18;
       // Karte nur so hoch wie nötig
-      const need = 40 + lines.length * 18;
+      const need = 40 + lines.length * lh;
       r = { ...r, h: Math.min(r.h, need) };
       drawCard(g, r, t, accent ?? t.series[4]);
       const pad = 12;
       let y = r.y + pad + 12;
-      label(title, r.x + pad, y, { color: t.text, weight: 700, size: 13 });
+      label(title, r.x + pad, y, { color: t.text, weight: 700, size: big ? 16 : 13 });
       y += 8;
       for (const ln of lines) {
-        y += 18;
+        y += lh;
         if (y > r.y + r.h - 6) break;
         let x = r.x + pad;
         if (ln.swatch) {
@@ -391,9 +395,9 @@ export default defineSimulation({
         }
         // zu lange Zeilen verkleinern statt abschneiden
         const maxW = r.x + r.w - pad - x;
-        const style = { size: 12, family: t.font, color: ln.color ?? t.text, align: 'left' as const, weight: ln.bold ? 700 : 500 };
+        const style = { size: fs, family: t.font, color: ln.color ?? t.text, align: 'left' as const, weight: ln.bold ? 700 : 500 };
         const w = measureSubText(g, ln.text, style);
-        if (w > maxW) style.size = Math.max(9.5, (12 * maxW) / w);
+        if (w > maxW) style.size = Math.max(11, (fs * maxW) / w);
         subText(g, ln.text, x, y - 4, style);
       }
       return y;
@@ -483,8 +487,8 @@ export default defineSimulation({
       drawPaper(g, geo, { theme: t, pal: pl, lanes: lanes(), spots: all, front: PAPER.maxRun, liquid: 0, frontMark: true, numbers: true, selected: sel });
       drawRuler(g, { x: pr.x - 8, y0: geo.y(PAPER.start), s: geo.s, cm: PAPER.maxRun + 0.5, theme: t, lang: lang() });
       // Bezeichnungen
-      label(tx('Front', 'front'), pr.x + pr.w - 6, geo.y(PAPER.start + PAPER.maxRun) - 5, { size: 11, align: 'right' });
-      label(tx('Startlinie', 'start line'), pr.x + pr.w - 6, geo.y(PAPER.start) + 14, { size: 11, align: 'right' });
+      label(tx('Front', 'front'), pr.x + pr.w - 6, geo.y(PAPER.start + PAPER.maxRun) - 5, { size: 11, align: 'right', color: t.dark ? '#4a5260' : t.muted });
+      label(tx('Startlinie', 'start line'), pr.x + pr.w - 6, geo.y(PAPER.start) + 14, { size: 11, align: 'right', color: t.dark ? '#4a5260' : t.muted });
       // Treffer für Antippen
       hits = [];
       all.forEach((spots, i) =>
@@ -572,7 +576,18 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       const ch: Rect = wide ? { x: 20, y: 54, w: W - 40, h: H * 0.48 } : { x: 12, y: 54, w: W - 24, h: H * 0.42 };
       label(tx('Ausschnitt aus dem Papier, stark vergrößert', 'Section of the paper, highly magnified'), ch.x, 22, { color: t.text, weight: 700, size: 13.5 });
-      label(tx('Fließrichtung →', 'flow direction →'), ch.x, 40, { size: 11.5 });
+      const flow = tx('Fließrichtung →', 'flow direction →');
+      label(flow, ch.x, 40, { size: 12 });
+      g.save();
+      g.font = `600 12px ${t.font}`;
+      const lx = ch.x + g.measureText(flow).width + 14;
+      g.fillStyle = withAlpha(t.series[5]!, 0.25);
+      g.strokeStyle = withAlpha(t.series[5]!, 0.7);
+      roundRect(g, lx, 31, 11, 11, 2);
+      g.fill();
+      g.stroke();
+      g.restore();
+      label(tx('Fließmittel (mobile Phase)', 'solvent (mobile phase)'), lx + 16, 40, { size: 12 });
       // Fließmittel (bis zur Front)
       const fx = ch.x + Math.min(1, walkT / WALK_T) * ch.w;
       g.save();
@@ -604,8 +619,7 @@ export default defineSimulation({
         g.stroke();
         g.restore();
       }
-      label(tx('Cellulosefaser (stationäre Phase)', 'cellulose fibre (stationary phase)'), ch.x + 8, ch.y + 13, { size: 10.5, color: mixColor(t.text, fiber, 0.2) });
-      label(tx('Fließmittel (mobile Phase)', 'solvent (mobile phase)'), ch.x + 8, ch.y + ch.h / 2 + 4, { size: 10.5, color: withAlpha(t.text, 0.55) });
+      label(tx('Cellulosefaser (stationäre Phase)', 'cellulose fibre (stationary phase)'), ch.x + 8, ch.y + 14, { size: 12, color: '#4a4234' });
       // Teilchen
       const colA = dyeColor('blau', pl);
       const colB = dyeColor('rot', pl);
@@ -631,18 +645,19 @@ export default defineSimulation({
         { name: tx('blau', 'blue'), k: p.kA, col: colA, m: measuredShare(0) },
         { name: tx('rot', 'red'), k: p.kB, col: colB, m: measuredShare(1) },
       ];
-      const rowH = Math.min(46, box.h / 2.6);
+      const rowH = Math.max(40, Math.min(84, (box.h - 20) / 2));
+      const barH = Math.min(46, rowH - 30);
       const barX = box.x + Math.min(190, box.w * 0.34);
       const barW = box.x + box.w - barX - 10;
       label(tx('Anteil der Zeit, in der ein Teilchen wandert', 'share of time a particle is moving'), box.x, box.y + 2, { size: 11.5, color: t.text, weight: 700 });
       rows.forEach((rw, i) => {
         const y = box.y + 14 + i * rowH;
-        label(`${rw.name}: k = ${num(rw.k, 1)}`, box.x, y + rowH * 0.45, { size: 12, color: t.text });
+        label(`${rw.name}: k = ${num(rw.k, 1)}`, box.x, y + 4 + barH / 2 + 5, { size: 14, color: t.text });
         g.fillStyle = withAlpha(t.muted, 0.15);
-        roundRect(g, barX, y + 4, barW, rowH * 0.5, 4);
+        roundRect(g, barX, y + 4, barW, barH, 5);
         g.fill();
         g.fillStyle = withAlpha(rw.col, 0.85);
-        roundRect(g, barX, y + 4, barW * Math.min(1, rw.m), rowH * 0.5, 4);
+        roundRect(g, barX, y + 4, barW * Math.min(1, rw.m), barH, 5);
         g.fill();
         if (!hidden) {
           const th1 = rfFromK(rw.k);
@@ -650,10 +665,10 @@ export default defineSimulation({
           g.lineWidth = 2;
           g.beginPath();
           g.moveTo(barX + barW * th1, y);
-          g.lineTo(barX + barW * th1, y + rowH * 0.5 + 8);
+          g.lineTo(barX + barW * th1, y + barH + 8);
           g.stroke();
-          label(`${tx('gemessen', 'measured')} ${num(rw.m, 2)} · 1/(1 + k) = ${num(th1, 2)}`, barX, y + rowH * 0.5 + 20, { size: 11 });
-        } else label(`${tx('gemessen', 'measured')} ${num(rw.m, 2)}`, barX, y + rowH * 0.5 + 20, { size: 11 });
+          label(`${tx('gemessen', 'measured')} ${num(rw.m, 2)} · 1/(1 + k) = ${num(th1, 2)}`, barX, y + barH + 21, { size: 12 });
+        } else label(`${tx('gemessen', 'measured')} ${num(rw.m, 2)}`, barX, y + barH + 21, { size: 12 });
       });
     }
 
@@ -757,8 +772,11 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const wide = wideOf(W, H);
-      const dev: Rect = wide ? { x: 14, y: 40, w: W * 0.26, h: H * 0.5 } : { x: 12, y: 34, w: W * 0.34, h: H * 0.24 };
-      gcPlotRect = wide ? { x: W * 0.3, y: 20, w: W * 0.68, h: H - 30 } : { x: 6, y: H * 0.3, w: W - 12, h: H * 0.7 - 8 };
+      // Gerät im Seitenverhältnis des Fotos (ohne leeren Rand)
+      const dw = wide ? W * 0.3 : Math.min(W * 0.48, H * 0.28);
+      const dev: Rect = { x: wide ? 14 : 12, y: wide ? 40 : 34, w: dw, h: Math.min(dw / 1.16, H * 0.6) };
+      const plotY = dev.y + dev.h + 14;
+      gcPlotRect = wide ? { x: W * 0.33, y: 20, w: W * 0.65, h: H - 30 } : { x: 6, y: plotY, w: W - 12, h: H - plotY - 8 };
       const pk = peaks();
       const tMax = gcMax();
       label(tx('Gaschromatograf', 'Gas chromatograph'), dev.x, 22, { color: t.text, weight: 700, size: 13 });
