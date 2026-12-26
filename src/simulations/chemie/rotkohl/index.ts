@@ -222,6 +222,9 @@ export default defineSimulation({
     rotkohl: 'rotkohl.webp',
     wasser: 'wasser.webp',
     laborflasche: 'laborflasche.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
+    rack5: 'staender-5.webp',
   },
 
   mount(ctx) {

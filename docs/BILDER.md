@@ -8294,6 +8294,10 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
 
+- `src/assets/sims/rotkohl/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender-5.webp` – Kopie aus `src/assets/sims/kohlenhydrate/`, Prompt dort.
+
 ## Übernommen statt neu bestellt (25.12.2026)
 
 Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild steht bei der Quelle, Schlüssel und Ersatzgrafik beim Eintrag der Simulation. Der dort genannte Bestellprompt gilt für diese Dateien nicht mehr.

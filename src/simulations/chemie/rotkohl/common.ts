@@ -5,7 +5,7 @@
  * Aufbau wie in `stoffumwandlung/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
+import { drawLabBench, type AtomColors, type ChemTheme, type IndicatorPalette } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -144,6 +144,44 @@ export function paragraph(
   }
   if (o.draw !== false) lines.forEach((ln, i) => label(v, ln, x, y + size * 0.7 + i * lh, { size, color: o.color, weight: o.weight }));
   return lines.length * lh;
+}
+
+/** Labortisch als Hintergrund einer Szene; `floor` ist die Standfläche der Geräte. */
+export function bench(v: View, r: Rect, floor: number): void {
+  const g = v.g;
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 8);
+  g.clip();
+  drawLabBench(g, { ...r, top: floor, theme: v.th, image: v.image('bench'), photoTop: 0.82 });
+  g.restore();
+}
+
+/** Beschriftung auf deckender Plakette (für Text auf dem Foto), eine oder mehrere Zeilen um (cx, cy) der ersten Zeile. */
+export function plate(
+  v: View,
+  lines: string | { s: string; color?: string; weight?: number; size?: number }[],
+  x: number,
+  y: number,
+  o: { size?: number; color?: string; weight?: number; align?: 'left' | 'center' | 'right'; border?: string } = {},
+): void {
+  const list = typeof lines === 'string' ? [{ s: lines }] : lines;
+  const rows = list.map((l) => ({ s: l.s, size: l.size ?? o.size ?? 12.5, weight: l.weight ?? o.weight ?? 600, color: l.color ?? o.color }));
+  const w = Math.max(...rows.map((l) => measure(v, l.s, l.size, l.weight))) + 8;
+  const h = rows.length * 16 + 3;
+  const align = o.align ?? 'center';
+  const left = align === 'center' ? x - w / 2 : align === 'right' ? x - w + 4 : x - 4;
+  const g = v.g;
+  g.save();
+  roundRect(g, left, y - 9.5, w, h, 5);
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  g.fill();
+  if (o.border) {
+    g.strokeStyle = o.border;
+    g.lineWidth = 2;
+    g.stroke();
+  }
+  g.restore();
+  rows.forEach((l, i) => label(v, l.s, left + w / 2, y + i * 16, { size: l.size, weight: l.weight, color: l.color, align: 'center' }));
 }
 
 export function card(v: View, r: Rect, accent?: string): void {
@@ -298,5 +336,5 @@ export function timer(v: View, cx: number, cy: number, rad: number, frac: number
   g.lineTo(cx + Math.cos(a) * (rad - 5), cy + Math.sin(a) * (rad - 5));
   g.stroke();
   g.restore();
-  label(v, text, cx, cy + rad + 12, { size: 12, align: 'center', weight: 600 });
+  if (text) plate(v, text, cx, cy + rad + 12, { size: 12 });
 }

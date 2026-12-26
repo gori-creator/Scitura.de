@@ -4,8 +4,9 @@
  * alkalisch (rechts). „Prüfen“ zeigt richtig und falsch.
  */
 import { roundRect, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
-import { cabbageColor, drawColorScale, drawTube, kindColor, kindWord } from './devices';
+import { drawTestTube, drawTubeRack, mixColor } from '../../../sim-core/chem';
+import { bench, card, cardTitle, label, loc, measure, paragraph, plate, T, type View } from './common';
+import { cabbageColor, drawColorScale, kindColor, kindWord } from './devices';
 import { cabbageHue, HUE_NAME, ROW, rowCorrect, SAMPLE, sampleKind, stripNumber } from './model';
 
 export interface RowState {
@@ -60,7 +61,7 @@ export function drawRowView(v: View, r: Rect, s: RowState): void {
     drawRack(v, { x: pad, y: pad, w: lw, h: r.h - 2 * pad }, s, false);
     drawInfo(v, { x: 2 * pad + lw, y: pad, w: r.w - 3 * pad - lw, h: r.h - 2 * pad }, s);
   } else {
-    const th = Math.round((r.h - 3 * pad) * 0.6);
+    const th = Math.round((r.h - 3 * pad) * 0.7);
     drawRack(v, { x: pad, y: pad, w: r.w - 2 * pad, h: th }, s, true);
     drawInfo(v, { x: pad, y: 2 * pad + th, w: r.w - 2 * pad, h: r.h - 3 * pad - th }, s);
   }
@@ -71,39 +72,74 @@ function drawRack(v: View, r: Rect, s: RowState, narrow: boolean): void {
   card(v, r, accent);
   const y0 = cardTitle(v, r, T(v, 'Sechs Gläser mit Rotkohlsaft', 'Six tubes with red cabbage juice'), accent, T(v, 'Sechs Gläser', 'Six tubes'));
   const scaleH = r.h > 260 ? (s.simple ? 46 : 60) : 0;
-  const rows = narrow ? 2 : 1;
-  const per = 6 / rows;
   const ok = s.checked ? rowCorrect(s.order) : null;
-  const areaH = r.y + r.h - y0 - scaleH - 16;
-  const rowH = areaH / rows;
-  const colW = (r.w - 28) / per;
-  const tubeH = Math.max(50, Math.min(140, rowH - 58, colW * 1.9));
+  // zwei Ständer mit je drei Gläsern: breit nebeneinander, schmal übereinander
+  const area: Rect = { x: r.x + 8, y: y0, w: r.w - 16, h: r.y + r.h - y0 - scaleH - 10 };
+  const rows = narrow ? 2 : 1;
+  const cols = narrow ? 1 : 2;
+  const head = 26;
+  const cellW = area.w / cols;
+  const cellH = (area.h - head) / rows;
+  const lines = ok || s.sel >= 0 ? 2 : 1;
+  const nameH = lines * 16 + 8;
+  const names = s.order.map((idx) => loc(v, SAMPLE[ROW[idx]!].short));
+  // Höhe je Ständer: Gläser (545/640 der Breite), Platznummer darüber, Namen darunter (ggf. versetzt)
+  const fit = (below: number): number => Math.max(60, Math.min(cellW - 10, ((cellH - 22 - below) * 640) / 545));
+  let w = fit(nameH);
+  const stagger = Math.max(...names.map((n) => measure(v, n, 12, 600))) + 12 > (w * 142.7) / 640;
+  if (stagger) w = fit(nameH * 2 - 4);
+  const below = stagger ? nameH * 2 - 4 : nameH;
+  for (let row = 0; row < rows; row++) {
+    const top = row === 0 ? area.y : area.y + head + cellH * row;
+    const bottom = area.y + head + cellH * (row + 1);
+    bench(v, { x: area.x, y: top, w: area.w, h: bottom - top - (row < rows - 1 ? 4 : 0) }, bottom - below - 8);
+  }
   // Pfeil sauer → alkalisch
-  label(v, T(v, '← sauer', '← acidic'), r.x + 16, y0 + 6, { size: 12, weight: 650, color: v.th.series[3] });
-  label(v, T(v, 'alkalisch →', 'alkaline →'), r.x + r.w - 16, y0 + 6, { size: 12, weight: 650, align: 'right', color: v.th.series[0] });
-  s.order.forEach((idx, pos) => {
-    const id = ROW[idx]!;
-    const sm = SAMPLE[id];
-    const row = Math.floor(pos / per);
-    const col = pos % per;
-    const cx = r.x + 14 + colW * (col + 0.5);
-    const base = y0 + 18 + row * rowH + tubeH + 8;
-    const sel = s.sel === pos;
-    const ring = sel ? v.th.series[4] : ok ? (ok[pos] ? v.th.series[2] : v.th.series[1]) : undefined;
-    drawTube(v, cx, base, tubeH, cabbageColor(v, sm.pH), { level: 0.55, cloudy: sm.cloudy, ring });
-    // Platznummer
-    label(v, String(pos + 1), cx - tubeH * 0.2 - 10, base - tubeH + 8, { size: 11, color: v.th.muted, align: 'center' });
-    const name = loc(v, sm.short);
-    let size = 12.5;
-    while (size > 10 && measure(v, name, size, 600) > colW - 4) size -= 0.5;
-    label(v, name, cx, base + 20, { size, align: 'center', weight: 600 });
-    if (ok) {
-      const txt = ok[pos] ? '✓' : '✗';
-      const extra = !s.simple ? `  ${stripNumber(sm.pH)}` : '';
-      label(v, txt + extra, cx, base + 37, { size: 13, align: 'center', weight: 700, color: ok[pos] ? v.th.series[2] : v.th.series[1] });
-    } else if (sel) label(v, T(v, 'gewählt', 'selected'), cx, base + 37, { size: 11.5, align: 'center', color: v.th.series[4] });
-    v.hit(`pos:${pos}`, { x: cx - colW / 2 + 2, y: base - tubeH - 6, w: colW - 4, h: tubeH + 48 }, `${pos + 1}: ${loc(v, sm.name)}, ${loc(v, HUE_NAME[cabbageHue(sm.pH)])}`);
-  });
+  plate(v, T(v, '← sauer', '← acidic'), area.x + 10, area.y + 14, { size: 12, weight: 650, align: 'left', color: v.th.series[3] });
+  plate(v, T(v, 'alkalisch →', 'alkaline →'), area.x + area.w - 10, area.y + 14, { size: 12, weight: 650, align: 'right', color: v.th.series[0] });
+  for (let part = 0; part < 2; part++) {
+    const col = part % cols;
+    const row = narrow ? part : 0;
+    const floor = area.y + head + cellH * (row + 1) - below - 4;
+    const spots = drawTubeRack(v.g, {
+      x: area.x + cellW * (col + 0.5) - w / 2,
+      bottom: floor,
+      w,
+      theme: v.th,
+      image: v.image('rack'),
+      tube: (i, sp) => {
+        const sm = SAMPLE[ROW[s.order[part * 3 + i]!]!];
+        const color = cabbageColor(v, sm.pH);
+        const liquid = sm.cloudy ? mixColor(color, v.th.dark ? '#c9d2dc' : '#ffffff', 0.25) : color;
+        drawTestTube(v.g, { x: sp.x, y: sp.bottom, h: sp.h, w: sp.w, theme: v.th, level: 0.6, liquid });
+      },
+    });
+    spots.forEach((sp, i) => {
+      const pos = part * 3 + i;
+      const sm = SAMPLE[ROW[s.order[pos]!]!];
+      const sel = s.sel === pos;
+      const ring = sel ? v.th.series[4] : ok ? (ok[pos] ? v.th.series[2] : v.th.series[1]) : undefined;
+      const top = sp.bottom - sp.h;
+      if (ring) {
+        const g = v.g;
+        g.save();
+        roundRect(g, sp.x - sp.w / 2 - 4, top - 4, sp.w + 8, sp.h + 8, sp.w / 2 + 4);
+        g.strokeStyle = ring;
+        g.lineWidth = 2.5;
+        g.stroke();
+        g.restore();
+      }
+      // Platznummer
+      plate(v, String(pos + 1), sp.x, top - 12, { size: 11.5, color: v.th.muted });
+      const box: Parameters<typeof plate>[1] = [{ s: names[pos]!, size: 12 }];
+      if (ok) box.push({ s: (ok[pos] ? '✓' : '✗') + (!s.simple ? ` ${stripNumber(sm.pH)}` : ''), color: ok[pos] ? v.th.series[2] : v.th.series[1], weight: 700, size: 13 });
+      else if (sel) box.push({ s: T(v, 'gewählt', 'selected'), color: v.th.series[4], size: 11.5 });
+      const down = stagger && i === 1 ? nameH - 4 : 0;
+      plate(v, box, sp.x, floor + 12 + down, { border: ring });
+      const half = (w * 142.7) / 640 / 2;
+      v.hit(`pos:${pos}`, { x: sp.x - half + 1, y: top - 6, w: 2 * half - 2, h: floor - top + below }, `${pos + 1}: ${loc(v, sm.name)}, ${loc(v, HUE_NAME[cabbageHue(sm.pH)])}`);
+    });
+  }
   if (scaleH) drawColorScale(v, { x: r.x + 18, y: r.y + r.h - scaleH - 4, w: r.w - 36, h: scaleH - 6 }, { pH: null, numbers: !s.simple });
 }
 

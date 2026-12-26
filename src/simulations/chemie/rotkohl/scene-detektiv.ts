@@ -4,8 +4,9 @@
  * zuordnen. „Prüfen“ zeigt richtig und falsch und verrät die Stoffe.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
-import { cabbageColor, drawTube, kindColor, kindWord, waterColor } from './devices';
+import { drawTestTube, drawTubeRack } from '../../../sim-core/chem';
+import { bench, card, cardTitle, label, loc, measure, paragraph, plate, T, type View } from './common';
+import { cabbageColor, kindColor, kindWord, waterColor } from './devices';
 import { BOTTLES, cabbageHue, detCase, detScore, HUE_NAME, KINDS, SAMPLE, sampleKind, type Kind } from './model';
 
 export interface DetState {
@@ -60,25 +61,52 @@ function drawBench(v: View, r: Rect, s: DetState): void {
   card(v, r, accent);
   const y0 = cardTitle(v, r, T(v, `Fall ${s.n}: Welche Flüssigkeit ist was?`, `Case ${s.n}: which liquid is which?`), accent, T(v, `Fall ${s.n}`, `Case ${s.n}`));
   const c = detCase(s.n);
-  const colW = (r.w - 28) / 3;
   const btnH = 30;
-  const btnArea = KINDS.length * (btnH + 5) + 6;
-  const tubeH = Math.max(50, Math.min(150, r.y + r.h - y0 - btnArea - 56));
+  const btnArea = KINDS.length * (btnH + 5) + (s.checked ? 22 : 6);
+  const area: Rect = { x: r.x + 8, y: y0, w: r.w - 16, h: Math.max(110, r.y + r.h - y0 - btnArea - 10) };
+  const floor = area.y + area.h - 28;
+  bench(v, area, floor - 4);
+  // Ständer mit fünf Löchern, die Gläser stehen im ersten, dritten und fünften
+  const w = Math.min(area.w - 8, ((floor - area.y - 8) * 925) / 545);
+  const x = area.x + (area.w - w) / 2;
+  const colW = (w * 285.4) / 925;
+  const spots = drawTubeRack(v.g, {
+    x,
+    bottom: floor,
+    w,
+    holes: 5,
+    theme: v.th,
+    image: v.image('rack5'),
+    tube: (j, sp) => {
+      if (j % 2) return;
+      const i = j / 2;
+      const col = s.tested[i] ? cabbageColor(v, SAMPLE[c[i]!].pH) : waterColor(v);
+      drawTestTube(v.g, { x: sp.x, y: sp.bottom, h: sp.h, w: sp.w, theme: v.th, level: 0.6, liquid: col });
+    },
+  });
   c.forEach((id, i) => {
-    const cx = r.x + 14 + colW * (i + 0.5);
-    const base = y0 + 14 + tubeH;
+    const sp = spots[i * 2]!;
+    const cx = sp.x;
+    const top = sp.bottom - sp.h;
     const tested = s.tested[i]!;
-    const col = tested ? cabbageColor(v, SAMPLE[id].pH) : waterColor(v);
     const ok = s.checked && s.answers[i] ? s.answers[i] === sampleKind(id) : null;
-    drawTube(v, cx, base, tubeH, col, { level: 0.5, ring: ok === null ? undefined : ok ? v.th.series[2] : v.th.series[1] });
-    label(v, BOTTLES[i]!, cx - tubeH * 0.22 - 12, base - tubeH + 12, { size: 16, weight: 800, align: 'center' });
-    const capY = base + 18;
+    const ring = ok === null ? undefined : ok ? v.th.series[2] : v.th.series[1];
+    if (ring) {
+      const g = v.g;
+      g.save();
+      roundRect(g, cx - sp.w / 2 - 4, top - 4, sp.w + 8, sp.h + 8, sp.w / 2 + 4);
+      g.strokeStyle = ring;
+      g.lineWidth = 2.5;
+      g.stroke();
+      g.restore();
+    }
+    plate(v, BOTTLES[i]!, cx - sp.w / 2 - 16, top + 10, { size: 16, weight: 800 });
     const cap = tested ? loc(v, HUE_NAME[cabbageHue(SAMPLE[id].pH)]) : T(v, 'antippen', 'tap');
-    label(v, cap, cx, capY, { size: 12.5, align: 'center', weight: tested ? 700 : 400, color: tested ? v.th.text : v.th.muted });
-    v.hit(`test:${i}`, { x: cx - colW / 2 + 4, y: base - tubeH - 6, w: colW - 8, h: tubeH + 30 }, T(v, `Glas ${BOTTLES[i]} prüfen`, `Test tube ${BOTTLES[i]}`));
+    plate(v, cap, cx, floor + 13, { size: 12.5, weight: tested ? 700 : 400, color: tested ? v.th.text : v.th.muted });
+    v.hit(`test:${i}`, { x: cx - colW / 2 + 4, y: top - 6, w: colW - 8, h: floor - top + 30 }, T(v, `Glas ${BOTTLES[i]} prüfen`, `Test tube ${BOTTLES[i]}`));
     // Zuordnen
-    let y = capY + 14;
-    const bw = Math.min(colW - 10, 140);
+    let y = area.y + area.h + 8;
+    const bw = Math.min(colW - 8, 140);
     for (const k of KINDS) {
       const sel = s.answers[i] === k;
       const right = s.checked && sampleKind(id) === k;
@@ -100,7 +128,7 @@ function drawBench(v: View, r: Rect, s: DetState): void {
       v.hit(`ans:${i}:${k}`, rr, `${BOTTLES[i]}: ${word}`);
       y += btnH + 5;
     }
-    if (s.checked) label(v, loc(v, SAMPLE[id].short), cx, y + 8, { size: 12, align: 'center', color: v.th.muted });
+    if (s.checked) label(v, loc(v, SAMPLE[id].short), cx, y + 7, { size: 12, align: 'center', color: v.th.muted });
   });
 }
 
