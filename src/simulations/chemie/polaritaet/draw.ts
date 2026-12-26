@@ -202,7 +202,7 @@ export function drawENScale(
   // Achse
   g.font = `500 11px ${o.font}`;
   g.fillStyle = t.muted;
-  for (const v of [0, 0.4, 1, 1.7, 2, 3]) g.fillText(o.fmt(v), x(v), barY + barH + 16);
+  for (const v of [0, 0.4, 1, 1.7, 2, 3]) g.fillText(o.fmt(v), x(v), barY + barH + 24);
   // Marke
   if (d !== null) {
     const mx = x(d);
@@ -429,7 +429,12 @@ export function drawGlyph(
     }
   }
   g.restore();
-  if (o.partials && (glyph === 'water' || glyph === 'acetone' || glyph === 'ethanol')) {
+  if (o.partials) drawGlyphPartials(g, x, y, s, glyph, angle, o);
+}
+
+/** δ+ und δ− an den Enden eines Dipolmoleküls der Lupe */
+export function drawGlyphPartials(g: CanvasRenderingContext2D, x: number, y: number, s: number, glyph: Glyph, angle: number, o: { theme: ChemTheme; plus: string; minus: string; font: string }): void {
+  if (glyph === 'water' || glyph === 'acetone' || glyph === 'ethanol') {
     // Beschriftung nicht mitdrehen, damit sie lesbar bleibt
     g.save();
     g.font = `800 ${Math.max(11, s * 0.36)}px ${o.font}`;
@@ -438,9 +443,18 @@ export function drawGlyph(
     const c = Math.cos(angle);
     const si = Math.sin(angle);
     g.fillStyle = o.minus;
-    g.fillText('δ−', x + c * s * 0.95, y + si * s * 0.95);
-    g.fillStyle = o.plus;
-    g.fillText('δ+', x - c * s * 1.0, y - si * s * 1.0);
+    // Hof in Hintergrundfarbe, damit die Zeichen auf Kugeln lesbar bleiben
+    g.lineJoin = 'round';
+    g.lineWidth = 3;
+    g.strokeStyle = o.theme.bg;
+    for (const [text, color, px, py] of [
+      ['δ−', o.minus, x + c * s * 0.95, y + si * s * 0.95],
+      ['δ+', o.plus, x - c * s * 1.0, y - si * s * 1.0],
+    ] as const) {
+      g.strokeText(text, px, py);
+      g.fillStyle = color;
+      g.fillText(text, px, py);
+    }
     g.restore();
   }
 }
