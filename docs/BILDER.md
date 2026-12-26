@@ -366,6 +366,15 @@ Vorhandene Fotos aus anderen Simulationen übernommen, neue in `docs/BILDER-WUNS
 | `tap` | `src/assets/sims/stromwirkungen/wasserhahn.webp` | 512 × 384 | `stromwirkungen`: Verkupfern (Nickel), Üben | gezeichnet (Wasserhahn); Prompt: A shiny nickel-plated kitchen tap, side view, no water (Runde 179) |
 | `immersion` | `src/assets/sims/stromwirkungen/tauchsieder.webp` | 512 × 384 | `stromwirkungen`: Wirkungen (Heizdraht), Üben | gezeichnet (Heizwendel mit Griff); Prompt: A classic electric immersion heater with a metal heating coil and a black handle with a short cable, standing upright (Runde 179) |
 
+## Mathematik: Ansichten „Anfang“ (`quader-volumen`, `zahlengerade`, 26.12.2026)
+
+Kopien vorhandener Fotos (Prompts bei den Vorlagen).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“ (nur breit) | gezeichnete Schachtel |
+| zahlengerade | `lily` | `src/assets/sims/zahlengerade/seerose.webp` (Kopie aus `exponentielles-wachstum/seerose.webp`) | 256 × 256, transparent | Zahlengerade: Seerosenblätter auf dem Teich unter der Geraden (flach gedrückt) | gezeichnete Blätter |
+
 ## So werden Bilder eingebunden
 
 1. Bild mit dem Prompt unten erzeugen (die Prompts sind auf Englisch, weil die meisten Bildgeneratoren damit am besten arbeiten).
@@ -1718,8 +1727,8 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Dose als Alltagsbeispiel in einem Streifen unter der 3D-Szene (höchstens 115 px bzw. 21 % der Höhe) | keine nötig: ohne Foto bleibt die Szene ohne Streifen |
-| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt als Alltagsbeispiel, ebenso | ebenso |
+| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Karte „Im Alltag“ rechts neben dem Körper (nur breit) | gezeichnete Dose |
+| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt in der Karte „Im Alltag“, ebenso | gezeichnetes Dreiecksprisma |
 
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
@@ -1727,8 +1736,10 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
-| koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+| koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Quader: Karte „Im Alltag“ rechts (nur breit) | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Würfel: Karte „Im Alltag“ rechts (nur breit) | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `tent` | `src/assets/sims/koerpernetze/zelt.webp` (Kopie aus `prisma-zylinder/zelt.webp`) | 768 × 512, transparent | Prisma: Karte „Im Alltag“ | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `can` | `src/assets/sims/koerpernetze/dose-seitlich.webp` (Kopie aus `prisma-zylinder/dose-seitlich.webp`) | 512 × 640, transparent | Zylinder: Karte „Im Alltag“ | keine nötig: ohne Foto entfällt die Karte |
 
 ## Mathematik Runde 7: Pyramide, Kegel und Kugel (eingebaut 03.12.2026)
 

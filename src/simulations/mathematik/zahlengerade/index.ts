@@ -1,4 +1,5 @@
-import { defineSimulation, ease, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, tintedSprite, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, offscreenCanvas, prefersReducedMotion, roundRect, scaledSprite, Surface, text, tintedSprite, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawPond } from './pond';
 import { drawFrog, drawPenguin, drawPhotoFigure, drawPiggy, drawSnowflake, drawSun, groundShadow } from './figures';
 import { absolute, change, compute, num, opposite, operand, randomTask, rewrite, story, termText, viewRange, walkPlan, type Lang, type Op, type Scene } from './model';
 
@@ -52,7 +53,7 @@ export default defineSimulation({
   dragHint: true,
   hint: { de: 'Tipp: Zieh die Pfeilspitzen auf der Zahlengerade.', en: 'Tip: Drag the arrow tips on the number line.' },
   layout: { aspect: 1.6, aspectNarrow: 0.72 },
-  images: { sea: 'meer.webp', frog: 'frosch.webp', piggy: 'sparschwein.webp', penguin: 'pinguin.webp', thermo: 'thermometer.webp', iceberg: 'eisberg.webp' },
+  images: { sea: 'meer.webp', frog: 'frosch.webp', piggy: 'sparschwein.webp', penguin: 'pinguin.webp', thermo: 'thermometer.webp', iceberg: 'eisberg.webp', lily: 'seerose.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -116,6 +117,8 @@ export default defineSimulation({
       s2minus: '− heißt: umdrehen',
       s3fwd: '{b} ist positiv: {n} Schritte vorwärts',
       s3back: '{b} ist negativ: {n} Schritte rückwärts',
+      s3fwd1: '{b} ist positiv: 1 Schritt vorwärts',
+      s3back1: '{b} ist negativ: 1 Schritt rückwärts',
       s3zero: '0 Schritte: stehen bleiben',
       walkText: 'Start bei {a}. {s2}. {s3}.',
       debt: 'Schulden',
@@ -141,6 +144,8 @@ export default defineSimulation({
       s2minus: '− means: turn around',
       s3fwd: '{b} is positive: {n} steps forwards',
       s3back: '{b} is negative: {n} steps backwards',
+      s3fwd1: '{b} is positive: 1 step forwards',
+      s3back1: '{b} is negative: 1 step backwards',
       s3zero: '0 steps: stand still',
       walkText: 'Start at {a}. {s2}. {s3}.',
       debt: 'Debt',
@@ -277,7 +282,7 @@ export default defineSimulation({
     /* ---------- Ergebnisse ---------- */
     function steps(): [string, string, string] {
       const plan = walkPlan(op(), p.b);
-      const s3 = p.b === 0 ? tr('s3zero') : tr(plan.backward ? 's3back' : 's3fwd', { b: num(p.b), n: plan.steps });
+      const s3 = p.b === 0 ? tr('s3zero') : tr(`${plan.backward ? 's3back' : 's3fwd'}${plan.steps === 1 ? '1' : ''}`, { b: num(p.b), n: plan.steps });
       return [tr('s1', { a: num(p.a) }), tr(op() === 'plus' ? 's2plus' : 's2minus'), s3];
     }
 
@@ -313,37 +318,32 @@ export default defineSimulation({
     }
 
     interface HLayout {
-      eqY: number;
       eqSize: number;
-      ruleY: number;
       x0: number;
       x1: number;
       lineY: number;
       arrowY: number;
       ghostY: number;
       figH: number;
-      chipsY: number;
     }
 
     function hLayout(): HLayout {
       const W = surface.width;
       const H = surface.height;
       const wide = isWide();
-      const eqSize = wide ? clamp(H * 0.085, 26, 48) : clamp(H * 0.065, 22, 30);
+      const eqSize = wide ? clamp(H * 0.092, 30, 52) : clamp(H * 0.064, 24, 32);
       const figH = wide ? clamp(H * 0.17, 40, 96) : clamp(H * 0.11, 34, 54);
-      const lineY = wide ? H * 0.64 : H * 0.6;
+      // unter der Geraden beginnt der Teich, darüber steht die Rechenkarte
+      const lineY = wide ? H * 0.69 : H * 0.66;
       const arrowY = lineY - figH * 1.75;
       return {
-        eqY: wide ? H * 0.115 : H * 0.085,
         eqSize,
-        ruleY: wide ? H * 0.115 + eqSize * 0.95 : H * 0.085 + eqSize * 1.05,
         x0: wide ? 44 : 22,
         x1: W - (wide ? 52 : 30),
         lineY,
         arrowY,
         ghostY: arrowY - (wide ? 30 : 24),
         figH,
-        chipsY: wide ? H - 30 : H - 70,
       };
     }
 
@@ -496,25 +496,10 @@ export default defineSimulation({
       const a = p.a;
       const showResult = st.phase === 'done';
 
-      drawEquation(surface.width / 2, lay.eqY, lay.eqSize, surface.width - 24, now);
-      if (isKonto) {
-        const s = story('konto', a, op(), p.b, lang);
-        const line = `${s.start} ${s.change}${showResult ? ` ${s.result}` : ''}`;
-        const size = wide ? 15 : 12;
-        const font = `600 ${size}px ${theme.font}`;
-        g.font = font;
-        const rows: string[] = [];
-        let cur = '';
-        for (const w of line.split(' ')) {
-          const next = cur ? `${cur} ${w}` : w;
-          if (g.measureText(next).width > surface.width - 28 && cur) {
-            rows.push(cur);
-            cur = w;
-          } else cur = next;
-        }
-        rows.push(cur);
-        rows.forEach((row, i) => text(g, row, surface.width / 2, lay.ruleY + i * size * 1.35, { font, color: theme.muted }));
-      } else drawRewrite(surface.width / 2, lay.ruleY, wide ? 18 : 14);
+      // Hintergrund: Teich (Zahlengerade) bzw. Flächen für Schulden und Guthaben (Konto)
+      const bandBottom = y + (p.abs ? (wide ? 102 : 88) : wide ? 40 : 36);
+      drawBackdrop(lay, bandBottom, xOf(0), isKonto);
+      drawCalcCard(lay, st, now, isKonto, showResult);
 
       // Bereiche (Konto: Schulden und Guthaben)
       const xz = xOf(0);
@@ -525,9 +510,6 @@ export default defineSimulation({
         g.fillStyle = withAlpha(theme.series[2]!, theme.dark ? 0.16 : 0.1);
         roundRect(g, xz, y - 16, lay.x1 + 14 - xz, 32, 8);
         g.fill();
-        const f = `700 ${wide ? 12 : 10.5}px ${theme.font}`;
-        if (xz - lay.x0 > 70) text(g, ctx.t('debt'), lay.x0 - 6, y - 26, { font: f, color: theme.series[1]!, align: 'left' });
-        if (lay.x1 - xz > 70) text(g, ctx.t('credit'), lay.x1 + 6, y - 26, { font: f, color: theme.series[2]!, align: 'right' });
       }
 
       // Zahlengerade
@@ -642,7 +624,82 @@ export default defineSimulation({
       if (!ctx.locked && !walk && (hover === 'end' || dragging === 'end') && moving) ring(xOf(r), lay.arrowY, colB());
       if (!walk) handleDot(xa, y, colA());
 
-      drawChips(lay, st);
+    }
+
+    /** Szene hinter der Zahlengeraden: Teich bzw. getönte Flächen beim Konto. */
+    function drawBackdrop(lay: HLayout, bandBottom: number, xz: number, isKonto: boolean): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const W = surface.width;
+      const H = surface.height;
+      if (isKonto) {
+        const x = clamp(xz, 0, W);
+        g.fillStyle = withAlpha(theme.series[1]!, theme.dark ? 0.14 : 0.09);
+        g.fillRect(0, bandBottom, x, H - bandBottom);
+        g.fillStyle = withAlpha(theme.series[2]!, theme.dark ? 0.14 : 0.09);
+        g.fillRect(x, bandBottom, W - x, H - bandBottom);
+        const font = `800 ${isWide() ? 22 : 17}px ${theme.font}`;
+        const cy = bandBottom + (H - bandBottom) / 2;
+        // Beschriftung nur, wenn sie ganz in ihre Fläche passt
+        g.font = font;
+        const fits = (key: string, w: number) => g.measureText(ctx.t(key)).width + 12 <= w;
+        if (fits('debt', x)) text(g, ctx.t('debt'), x / 2, cy, { font, color: theme.series[1]! });
+        if (fits('credit', W - x)) text(g, ctx.t('credit'), (x + W) / 2, cy, { font, color: theme.series[2]! });
+        return;
+      }
+      drawPond(g, theme, { x: 0, y: bandBottom, w: W, h: H - bandBottom }, lay.lineY, ctx.images.get('lily'));
+    }
+
+    /** Karte oben: Rechnung, Umformung (bzw. Sachsituation) und die Schritte 1–3. */
+    function drawCalcCard(lay: HLayout, st: WalkState, now: number, isKonto: boolean, showResult: boolean): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const wide = isWide();
+      const W = surface.width;
+      const cardW = Math.min(W - 16, 760);
+      const lines: string[] = [];
+      const size = wide ? 15 : 12;
+      const font = `600 ${size}px ${theme.font}`;
+      if (isKonto) {
+        const s = story('konto', p.a, op(), p.b, lang);
+        const line = `${s.start} ${s.change}${showResult ? ` ${s.result}` : ''}`;
+        g.font = font;
+        let cur = '';
+        for (const w of line.split(' ')) {
+          const next = cur ? `${cur} ${w}` : w;
+          if (g.measureText(next).width > cardW - 28 && cur) {
+            lines.push(cur);
+            cur = w;
+          } else cur = next;
+        }
+        lines.push(cur);
+      }
+      const rw = !isKonto && rewrite(p.a, op(), p.b) !== null;
+      const chipH = wide ? 28 : 22;
+      const stacked = !chipsFitRow();
+      const textH = isKonto ? lines.length * size * 1.35 : rw ? (wide ? 26 : 20) : 0;
+      const chipsH = stacked ? 3 * chipH + 8 : chipH;
+      const eqH = lay.eqSize * 1.15;
+      const h = 8 + eqH + textH + 8 + chipsH + 10;
+      drawCard(g, { x: (W - cardW) / 2, y: 8, w: cardW, h }, theme, colR());
+      const eqY = 8 + 8 + eqH / 2;
+      drawEquation(W / 2, eqY, lay.eqSize, cardW - 24, now);
+      const textY = 8 + 8 + eqH;
+      if (isKonto) lines.forEach((row, i) => text(g, row, W / 2, textY + (i + 0.5) * size * 1.35, { font, color: theme.muted }));
+      else if (rw) drawRewrite(W / 2, textY + textH / 2, wide ? 19 : 14);
+      drawChips(textY + textH + 8 + chipH / 2, st);
+    }
+
+    function chipLabels(): string[] {
+      return steps().map((l, i) => `${'①②③'[i]} ${l}`);
+    }
+
+    /** Passen die drei Schritte nebeneinander in die Karte? */
+    function chipsFitRow(): boolean {
+      const g = surface.g;
+      g.font = `700 ${isWide() ? 13 : 11.5}px ${ctx.theme.font}`;
+      const total = chipLabels().reduce((s, l) => s + g.measureText(l).width + 22, 16);
+      return isWide() && total < Math.min(surface.width - 16, 760) - 12;
     }
 
     function ring(x: number, y: number, color: string): void {
@@ -682,7 +739,11 @@ export default defineSimulation({
         g.lineTo(x1, yy);
         g.lineTo(x1, yy - 6);
         g.stroke();
-        if (label) text(g, label, (x0 + x1) / 2, yy + 11, { font, color });
+        if (!label) return;
+        // kurze Klammer: Schrift nach außen setzen, damit sich Betrag und Gegenzahl nicht überdecken
+        g.font = font;
+        const short = g.measureText(label).width > Math.abs(x1 - x0);
+        text(g, label, short ? x0 + (x1 > x0 ? 4 : -4) : (x0 + x1) / 2, yy + 11, { font, color, align: short ? (x1 > x0 ? 'left' : 'right') : 'center' });
       };
       if (a !== 0) {
         bracket(0, a, by, colA(), tr('absLabel', { v: absolute(a) }));
@@ -703,35 +764,32 @@ export default defineSimulation({
       if (showResult && r !== 0) bracket(0, r, by + (wide ? 26 : 22), colR(), tr('absLabel', { v: absolute(r) }));
     }
 
-    function drawChips(lay: HLayout, st: WalkState): void {
+    /** Schritte 1–3; `y` ist die Mitte des ersten Schilds. */
+    function drawChips(y: number, st: WalkState): void {
       const g = surface.g;
       const theme = ctx.theme;
       const wide = isWide();
-      const labels = steps();
       const active = st.phase === 'intro' ? 0 : st.phase === 'turn' ? 1 : st.phase === 'walk' ? 2 : -1;
       const font = `700 ${wide ? 13 : 11.5}px ${theme.font}`;
+      const items = chipLabels();
       g.font = font;
-      const items = labels.map((l, i) => `${'①②③'[i]} ${l}`);
       const widths = items.map((l) => g.measureText(l).width + 22);
       const h = wide ? 28 : 22;
-      const draw = (i: number, x: number, y: number) => {
+      const draw = (i: number, x: number, cy: number) => {
         const on = active === i || (active < 0 && st.phase === 'done');
         const isOn = active === i;
         g.fillStyle = isOn ? colB() : withAlpha(theme.text, on ? 0.08 : 0.05);
-        roundRect(g, x, y - h / 2, widths[i]!, h, h / 2);
+        roundRect(g, x, cy - h / 2, widths[i]!, h, h / 2);
         g.fill();
-        text(g, items[i]!, x + widths[i]! / 2, y + 0.5, { font, color: isOn ? onColor() : theme.text });
+        text(g, items[i]!, x + widths[i]! / 2, cy + 0.5, { font, color: isOn ? onColor() : theme.text });
       };
-      const total = widths.reduce((s, w) => s + w, 0) + 16;
-      if (wide && total < surface.width - 20) {
-        let x = surface.width / 2 - total / 2;
+      if (chipsFitRow()) {
+        let x = surface.width / 2 - (widths.reduce((s, w) => s + w, 0) + 16) / 2;
         widths.forEach((w, i) => {
-          draw(i, x, lay.chipsY);
+          draw(i, x, y);
           x += w + 8;
         });
-      } else {
-        widths.forEach((w, i) => draw(i, surface.width / 2 - w / 2, lay.chipsY + i * (h + 4) - (h + 4) + 4));
-      }
+      } else widths.forEach((w, i) => draw(i, surface.width / 2 - w / 2, y + i * (h + 4)));
     }
 
     /* ---------- Zeichnen: senkrechte Skala (Thermometer, Meer) ---------- */
