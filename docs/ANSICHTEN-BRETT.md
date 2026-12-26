@@ -42,7 +42,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `elektrophile-addition` | B | Text auf dem Foto, eine Karte leer | Text in eine Karte | offen | |
 | `eliminierung` | B | Kugeln überdecken Text, Text auf dem Foto | Texte freistellen | offen | |
 | `entropie` | C | Nur Diagramme, kein echter Gegenstand · Ü | Echte Vorgänge als Szene neben das Diagramm | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
-| `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig auf `ansicht/erdoel` | |
+| `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | offen | |
 | `farbstoffe` | C | Leere Glasumrisse, keine Karten · Ü | Küvette im Lichtstrahl, Fotos gefärbter Gegenstände | fertig | [937](https://github.com/gori-creator/Scitura.de/pull/937) |
 | `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
@@ -86,7 +86,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | offen | |
 | `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
-| `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig auf `ansicht/erdoel` | |
+| `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | offen | |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | offen | |
 | `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |

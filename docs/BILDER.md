@@ -7888,6 +7888,12 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Oxidation von Alkoholen
+
+- `src/assets/sims/oxidation-alkohole/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/bunsenbrenner.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/silberspiegel.webp` – Kopie aus `src/assets/sims/komplexe/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
 ## Schönere Ansichten: Aggregatzustände und Luft
 
 - `src/assets/sims/aggregatzustaende/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
