@@ -493,12 +493,20 @@ export function drawLewis(g: CanvasRenderingContext2D, s: Species, o: { cx: numb
 }
 
 /** Punkt auf der Kugel (Abstoßung) als Kugel oder Wolke */
-export function drawDomainPoint(g: CanvasRenderingContext2D, c: P2, p: P2, lone: boolean, o: ModelOptions, bondColor: string): void {
+export function drawDomainPoint(g: CanvasRenderingContext2D, c: P2, p: P2, lone: boolean, o: ModelOptions, bondColor: string, hole = 0): void {
+  g.save();
+  if (hole > 0) {
+    // Bindung und Wolke enden am Zentralatom, damit sein Buchstabe frei bleibt
+    g.beginPath();
+    g.rect(-1e4, -1e4, 2e4, 2e4);
+    g.arc(c.x, c.y, hole, 0, Math.PI * 2);
+    g.clip('evenodd');
+  }
   if (lone) {
     drawLobe(g, c, p, { x: (c.x + p.x) / 2, y: (c.y + p.y) / 2, z: p.z }, o);
+    g.restore();
     return;
   }
-  g.save();
   g.strokeStyle = withAlpha(o.theme.text, 0.5);
   g.lineWidth = Math.max(2, o.u * 0.05);
   g.beginPath();
