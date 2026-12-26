@@ -654,11 +654,14 @@ export default defineSimulation({
       g.strokeStyle = on ? c : withAlpha(t.muted, 0.5);
       g.lineWidth = on ? 3 : 1.2;
       g.stroke();
-      const s = Math.min(b.h - 12, b.w * 0.4);
+      const fs = narrow ? 12.5 : 14;
+      // Lange Namen ohne Leerzeichen („Raffineriegas“): Das Foto wird schmaler, damit der Name in 11 px passt
+      g.font = `800 11px ${t.font}`;
+      const longest = Math.max(...f.name[lang()].split(' ').map((q) => g.measureText(q).width));
+      const s = Math.max(28, Math.min(b.h - 12, b.w * 0.4, b.w - longest - 20));
       productPhoto(f.id, { x: b.x + 6, y: b.y + (b.h - s) / 2, w: s, h: s });
       const x = b.x + s + 13;
-      const maxW = b.x + b.w - x - 5;
-      const fs = narrow ? 12.5 : 14;
+      const maxW = b.x + b.w - x - 6;
       // Name bei Bedarf in zwei Zeilen
       const g2 = surface.g;
       g2.font = `800 ${fs}px ${t.font}`;
