@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
+import { withAlpha, roundRect, defineSimulation, drawCard, drawPhotoRow, Surface, TapTarget, subText } from '../../../sim-core';
 import { drawDigitalBalance, drawStopwatch, formulaText, mixColor, type ChemTheme, type TemperatureSample } from '../../../sim-core/chem';
 import {
   drawBench,
@@ -470,9 +470,11 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     /** Zeichnet Tisch, Rührer, Gefäß, Thermometer, Zugabe und Stoppuhr; gibt die Flüssigkeit zurück. */
-    function drawSolutionScene(g: CanvasRenderingContext2D, t: ChemTheme, s: Box, T: number, rg: [number, number], progress: number, showLens: boolean): LiquidZone {
+    function drawSolutionScene(g: CanvasRenderingContext2D, t: ChemTheme, s: Box, T: number, rg: [number, number], progress: number, showLens: boolean, head = 0): LiquidZone {
       const base = s.y + s.h - Math.max(26, s.h * 0.07);
       drawBench(g, t, s, base, img('bench'));
+      // Platz oben für die Vorhersagefrage: Aufbau beginnt darunter
+      if (head) s = { ...s, y: s.y + head, h: s.h - head };
       const r = rx();
       const b = currentBatch();
       const added = elapsed > T_ADD;
@@ -531,19 +533,25 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function renderRun(g: CanvasRenderingContext2D, t: ChemTheme, W: number, H: number, narrow: boolean) {
-      const b = split(W, H, narrow, 0.48, 0.44, 0.36);
+      const b = split(W, H, narrow, 0.48, 0.44, predicting() ? 0.44 : 0.36);
       const s = setup();
       const rg = range();
       const samples = samplesNow();
       const T = predicting() ? s.T0 : temperatureAt(s, elapsed);
       const progress = predicting() ? 0 : progressAt(s, elapsed);
-      drawSolutionScene(g, t, b.scene, T, rg, progress, p.lens && !narrow);
+      drawSolutionScene(g, t, b.scene, T, rg, progress, p.lens && !narrow, predicting() ? 66 : 0);
       // Vorhersage
       if (predicting()) {
         const items = [
           { id: 'pred:warm', label: de ? 'wird wärmer' : 'gets warmer', color: t.series[1] },
           { id: 'pred:cold', label: de ? 'wird kälter' : 'gets colder', color: t.series[0] },
         ];
+        // deckendes Schild: Frage und Knöpfe nicht auf dem Foto
+        g.save();
+        g.fillStyle = withAlpha(t.bg, 0.94);
+        roundRect(g, b.scene.x + 8, b.scene.y + 6, b.scene.w - 16, 62, 10);
+        g.fill();
+        g.restore();
         subText(g, de ? 'Was passiert bei der Zugabe?' : 'What happens on addition?', b.scene.x + b.scene.w / 2, b.scene.y + 18, { size: 13, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
         hits = drawPills(g, t, b.scene.x + b.scene.w * 0.2, b.scene.y + 30, b.scene.w * 0.6, items, null);
       } else if (p.ask && p.pred !== 'none' && elapsed > T_ADD + 30) {
@@ -718,7 +726,7 @@ export default defineSimulation({
       hits = drawEnthalpyBars(g, t, lang, bars, { entries: energyEntries(true), perGram: p.per === 'g', selected: e.key, hide, title: p.per === 'g' ? (de ? 'Δ_{r}H je Gramm' : 'Δ_{r}H per gram') : de ? 'Δ_{r}H je mol Formelumsatz' : 'Δ_{r}H per mole of reaction' });
       // Sofort-Kältekompresse (Ammoniumnitrat löst sich) neben der Karte, nur wenn Platz ist
       let cardBox = card;
-      if (e.key === 'nh4no3' && card.h >= 150 && card.w >= 300) {
+      if (e.key === 'nh4no3' && card.h >= 150 && card.w >= 420) {
         const tw = Math.min(110, card.w * 0.26);
         if (drawPhotoRow(g, [{ img: img('cold'), caption: de ? 'Kältekompresse' : 'Cold pack' }], { x: card.x + card.w - tw, y: card.y, w: tw, h: Math.min(card.h, tw * 1.15) }, { theme: t, maxTile: tw })) cardBox = { ...card, w: card.w - tw - 8 };
       }

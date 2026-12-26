@@ -50,10 +50,15 @@ export function drawEnthalpyPanel(g: CanvasRenderingContext2D, t: ChemTheme, lan
   const envLong = de ? 'Umgebung (Wasser)' : 'Surroundings (water)';
   g.font = `600 11px ${t.font}`;
   subText(g, g.measureText(envLong).width <= side - 8 ? envLong : de ? 'Umgebung' : 'Surroundings', sx + side / 2, sy + 14, { size: 11, family: t.font, weight: 600, color: t.muted });
+  // Wirkung in einer oder zwei Zeilen; der Kasten „System“ liegt darüber
+  const effect = exo ? (de ? 'Wasser wird warm' : 'water warms up') : de ? 'Wasser kühlt ab' : 'water cools down';
+  g.font = `600 11px ${t.font}`;
+  const two = g.measureText(effect).width > side - 6;
+  const textTop = sy + sh - (two ? 38 : 25);
   const bx = sx + side * 0.22;
   const bw = side * 0.56;
-  const by = sy + sh * 0.38;
-  const bh = sh * 0.36;
+  const bh = Math.max(32, Math.min(sh * 0.36, textTop - sy - 48));
+  const by = Math.min(sy + sh * 0.38, textTop - 10 - bh);
   g.fillStyle = t.dark ? mixColor(t.bg, '#ffffff', 0.08) : '#ffffff';
   roundRect(g, bx, by, bw, bh, 8);
   g.fill();
@@ -77,13 +82,10 @@ export function drawEnthalpyPanel(g: CanvasRenderingContext2D, t: ChemTheme, lan
     drawArrowHead(g, b, y, b > a ? 0 : Math.PI, 8, col);
   }
   subText(g, de ? 'Wärme' : 'heat', bx + bw / 2, by - 10, { size: 11, family: t.font, weight: 700, color: col });
-  subText(g, exo ? (de ? 'exotherm:' : 'exothermic:') : de ? 'endotherm:' : 'endothermic:', sx + side / 2, sy + sh - (g.measureText(de ? 'Wasser wird warm' : 'water warms up').width > side - 8 ? 34 : 25), { size: 11, family: t.font, weight: 700, color: col });
-  const effect = exo ? (de ? 'Wasser wird warm' : 'water warms up') : de ? 'Wasser kühlt ab' : 'water cools down';
-  g.font = `600 11px ${t.font}`;
+  subText(g, exo ? (de ? 'exotherm:' : 'exothermic:') : de ? 'endotherm:' : 'endothermic:', sx + side / 2, textTop, { size: 11, family: t.font, weight: 700, color: col });
   const words = effect.split(' ');
-  const two = g.measureText(effect).width > side - 6;
   const lines = two ? [words[0]!, words.slice(1).join(' ')] : [effect];
-  lines.forEach((ln, i) => subText(g, ln, sx + side / 2, sy + sh - 11 + (i - lines.length + 1) * 13 + (two ? 4 : 0), { size: 11, family: t.font, weight: 600, color: col }));
+  lines.forEach((ln, i) => subText(g, ln, sx + side / 2, textTop + 13 * (i + 1), { size: 11, family: t.font, weight: 600, color: col }));
   g.restore();
 }
 
