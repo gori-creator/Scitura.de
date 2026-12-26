@@ -463,7 +463,7 @@ export default defineSimulation({
     function textBox(label: string, x: number, y: number, size: number, align: CanvasTextAlign): Rect {
       const w = richWidth(label, size);
       const left = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
-      return { x: left - 2, y: y - size / 2 - 2, w: w + 4, h: size + 4 };
+      return { x: left - 3, y: y - size * 0.7, w: w + 6, h: size * 1.5 };
     }
 
     /** Abstand eines Rechtecks zu einer Strecke (Näherung über Stützpunkte, Pixel). */
@@ -482,14 +482,14 @@ export default defineSimulation({
 
     /**
      * Beschriftung an die erste freie Stelle setzen (Kandidaten in der Reihenfolge der
-     * Vorliebe): keine Überlappung mit `boxes`, mindestens 3 px Abstand zu `segs`.
+     * Vorliebe): keine Überlappung mit `boxes`, mindestens 5 px Abstand zu `segs`.
      * Gibt die gewählte Stelle samt Rechteck zurück (sonst die erste).
      */
     function freeLabelSpot(label: string, size: number, cands: readonly [number, number, CanvasTextAlign][], boxes: readonly Rect[], segs: readonly (readonly [Pt, Pt])[] = []): { x: number; y: number; align: CanvasTextAlign; box: Rect } {
       for (const [x, y, align] of cands) {
         const box = textBox(label, x, y, size, align);
         if (boxes.some((b) => boxesOverlap(box, b))) continue;
-        if (segs.some((sg) => boxSegDist(box, sg) < 3)) continue;
+        if (segs.some((sg) => boxSegDist(box, sg) < 5)) continue;
         return { x, y, align, box };
       }
       const [x, y, align] = cands[0]!;
@@ -531,8 +531,12 @@ export default defineSimulation({
     function haloText(label: string, x: number, y: number, color: string, size: number, align: CanvasTextAlign = 'center', baseline: CanvasTextBaseline = 'middle'): void {
       const tw = richWidth(label, size);
       const left = align === 'left' ? x : align === 'right' ? x - tw : x - tw / 2;
-      x += Math.max(0, 4 - left) - Math.max(0, left + tw - (surface.width - 4));
-      richDraw(label, x, y, size, align, baseline, ctx.theme.bg, color);
+      const shift = Math.max(0, 7 - left) - Math.max(0, left + tw - (surface.width - 7));
+      // deckende Plakette: die Beschriftung liegt sonst auf Seil, Hilfslinie oder Raster
+      surface.g.fillStyle = withAlpha(ctx.theme.bg, 0.92);
+      roundRect(surface.g, left + shift - 3, y - size * 0.7, tw + 6, size * 1.5, 5);
+      surface.g.fill();
+      richDraw(label, x + shift, y, size, align, baseline, null, color);
     }
 
     function arrowPx(x0: number, y0: number, x1: number, y1: number, color: string, width = 4, head = 15, alpha = 1): void {
@@ -596,18 +600,25 @@ export default defineSimulation({
 
     /** Beschriftung an der Pfeilspitze, etwas nach außen versetzt. */
     /** Lage der Beschriftung an der Pfeilspitze (Pixel, Ausrichtung, Schriftgröße). */
-    function tipLabelAt(from: Vec, v: Vec): { x: number; y: number; align: CanvasTextAlign; size: number } {
+    function tipLabelAt(from: Vec, v: Vec, label: string): { x: number; y: number; align: CanvasTextAlign; size: number } {
       const len = Math.hypot(v[0], v[1]);
       const [px, py] = vp.toPx(from[0] + v[0], from[1] + v[1]);
       const ux = len > 1e-9 ? v[0] / len : 1;
       const uy = len > 1e-9 ? -v[1] / len : 0;
       const off = narrow() ? 16 : 20;
       const align: CanvasTextAlign = ux > 0.35 ? 'left' : ux < -0.35 ? 'right' : 'center';
-      return { x: px + ux * off, y: py + uy * off, align, size: narrow() ? 11.5 : 13.5 };
+      const size = narrow() ? 11.5 : 13.5;
+      const tw = richWidth(label, size);
+      const x = px + ux * off;
+      if ((align === 'left' && x + tw > surface.width - 7) || (align === 'right' && x - tw < 7)) {
+        const right = align === 'left';
+        return { x: right ? surface.width - 7 : 7, y: py + (uy < -0.3 ? -20 : 20), align: right ? 'right' : 'left', size };
+      }
+      return { x, y: py + uy * off, align, size };
     }
 
     function tipLabel(from: Vec, v: Vec, label: string, color: string): void {
-      const t = tipLabelAt(from, v);
+      const t = tipLabelAt(from, v, label);
       haloText(label, t.x, t.y, color, t.size, t.align);
     }
 
@@ -659,30 +670,71 @@ export default defineSimulation({
       pill(r.x + 10, r.y + r.h - 34, tr('grid', { s: fmt.num(step, 0) }), theme.muted, 'left', narrow() ? 10.5 : 11.5);
     }
 
-    /** Ring als gemeinsamer Angriffspunkt. */
+    /** Blasse Seile, die vom Ring in Richtung der Kräfte weiterlaufen (hinter den Pfeilen). */
+    function ropes(dirs: number[]): void {
+      const gx = surface.g;
+      const r = vp.rect;
+      const [cx, cy] = vp.toPx(0, 0);
+      const base = ctx.theme.dark ? '#c9b48f' : '#a07a4c';
+      for (const deg of dirs) {
+        const ux = Math.cos((deg * Math.PI) / 180);
+        const uy = -Math.sin((deg * Math.PI) / 180);
+        const tx = ux > 1e-6 ? (r.x + r.w - cx) / ux : ux < -1e-6 ? (r.x - cx) / ux : Infinity;
+        const ty = uy > 1e-6 ? (r.y + r.h - cy) / uy : uy < -1e-6 ? (r.y - cy) / uy : Infinity;
+        const len = Math.max(20, Math.min(tx, ty));
+        const ex = cx + ux * len;
+        const ey = cy + uy * len;
+        const fade = (color: string, a: number) => {
+          const g = gx.createLinearGradient(cx, cy, ex, ey);
+          g.addColorStop(0, withAlpha(color, a));
+          g.addColorStop(1, withAlpha(color, a * 0.35));
+          return g;
+        };
+        gx.save();
+        gx.lineCap = 'butt';
+        gx.beginPath();
+        gx.moveTo(cx, cy);
+        gx.lineTo(ex, ey);
+        gx.strokeStyle = fade(base, 0.5);
+        gx.lineWidth = narrow() ? 7 : 9;
+        gx.stroke();
+        // Drall der Schnur
+        gx.setLineDash([2, 5]);
+        gx.strokeStyle = fade('#5f4426', 0.45);
+        gx.stroke();
+        gx.restore();
+      }
+    }
+
+    /** Metallring als gemeinsamer Angriffspunkt. */
     function ring(): void {
       const gx = surface.g;
       const [cx, cy] = vp.toPx(0, 0);
-      const r = narrow() ? 7 : 9;
+      const r = narrow() ? 9 : 12;
+      const metal = gx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      metal.addColorStop(0, '#eef1f5');
+      metal.addColorStop(0.45, '#9aa3b0');
+      metal.addColorStop(0.75, '#5d6673');
+      metal.addColorStop(1, '#b9c1cc');
       gx.save();
-      gx.shadowColor = 'rgba(0,0,0,0.3)';
-      gx.shadowBlur = 5;
-      gx.shadowOffsetY = 1.5;
-      gx.strokeStyle = '#8a929e';
-      gx.lineWidth = 4;
+      gx.shadowColor = 'rgba(0,0,0,0.35)';
+      gx.shadowBlur = 6;
+      gx.shadowOffsetY = 2;
+      gx.strokeStyle = metal;
+      gx.lineWidth = narrow() ? 5 : 6;
       gx.beginPath();
       gx.arc(cx, cy, r, 0, Math.PI * 2);
       gx.stroke();
       gx.restore();
-      gx.strokeStyle = '#e3e7ec';
-      gx.lineWidth = 1.4;
+      gx.strokeStyle = 'rgba(255,255,255,0.8)';
+      gx.lineWidth = 1.2;
       gx.beginPath();
-      gx.arc(cx, cy, r, Math.PI * 1.05, Math.PI * 1.6);
+      gx.arc(cx, cy, r + 0.8, Math.PI * 1.05, Math.PI * 1.55);
       gx.stroke();
     }
 
     /** Winkelbogen zwischen zwei Richtungen am Ursprung. */
-    function angleArc(d1: number, d2: number, color: string, radius: number, label: string | null, avoid: number | null = null): void {
+    function angleArc(d1: number, d2: number, color: string, radius: number, label: string | null, arrows: readonly (readonly [Pt, Pt])[] = []): void {
       const gx = surface.g;
       const [cx, cy] = vp.toPx(0, 0);
       let a = d1;
@@ -699,11 +751,19 @@ export default defineSimulation({
       gx.arc(cx, cy, radius, (-a * Math.PI) / 180, (-(a + diff) * Math.PI) / 180, true);
       gx.stroke();
       if (label) {
-        let midDeg = a + diff / 2;
-        // nicht unter die Resultierende schreiben
-        if (avoid !== null && angleBetween(midDeg, avoid) < 22) midDeg = angleBetween(a + diff * 0.2, avoid) > angleBetween(a + diff * 0.8, avoid) ? a + diff * 0.2 : a + diff * 0.8;
-        const mid = (midDeg * Math.PI) / 180;
-        haloText(label, cx + Math.cos(mid) * (radius + 14), cy - Math.sin(mid) * (radius + 14), color, narrow() ? 10.5 : 12);
+        const size = narrow() ? 10.5 : 12;
+        // zwischen den Schenkeln, wo der Name keinen Pfeil berührt
+        const cands: [number, number, CanvasTextAlign][] = [];
+        for (const d of [16, 30, 46, 64])
+          for (const f of [0.5, 0.3, 0.7]) {
+            const t = ((a + diff * f) * Math.PI) / 180;
+            cands.push([cx + Math.cos(t) * (radius + d), cy - Math.sin(t) * (radius + d), 'center']);
+          }
+        // sonst gegenüber, außerhalb des Winkels
+        const back = ((a + diff / 2 + 180) * Math.PI) / 180;
+        cands.push([cx + Math.cos(back) * (radius + 10), cy - Math.sin(back) * (radius + 10), 'center']);
+        const spot = freeLabelSpot(label, size, cands, [], arrows);
+        haloText(label, spot.x, spot.y, color, size, spot.align);
       }
     }
 
@@ -763,6 +823,9 @@ export default defineSimulation({
       const moving = fitView(pts, dt);
       vp.begin();
       paper();
+      const pulls = list.filter((f) => f.F > 1e-9).map((f) => f.deg);
+      if (p.eq && R.F >= 0.05 && !(poly && !anim)) pulls.push(R.deg + 180);
+      ropes(pulls);
       const n = vecs.length;
       // Konstruktion
       if (showRes && !poly) {
@@ -816,7 +879,7 @@ export default defineSimulation({
       });
       if (!poly && n === 2 && list[0]!.F > 0 && list[1]!.F > 0) {
         const g = angleBetween(p.w1, p.w2);
-        if (g > 1 && g < 179) angleArc(p.w1, p.w2, theme.muted, narrow() ? 26 : 34, `γ = ${fmt.num(g, 0)}°`, showRes ? R.deg : null);
+        if (g > 1 && g < 179) angleArc(p.w1, p.w2, theme.muted, narrow() ? 26 : 34, `γ = ${fmt.num(g, 0)}°`, (showRes ? [vecs[0]!, vecs[1]!, Rv] : vecs).map((v) => [vp.toPx(0, 0), vp.toPx(v[0], v[1])] as const));
       }
       // Resultierende
       const kR = phase(t, n === 2 ? (poly ? 0.55 : 0.5) : poly ? 0.7 : 0.73, 1);
@@ -862,6 +925,7 @@ export default defineSimulation({
       const moving = fitView([[0, 0], F, A, B, [e1[0] * 2.5, e1[1] * 2.5], [e2[0] * 2.5, e2[1] * 2.5]], dt);
       vp.begin();
       paper();
+      ropes([p.w]);
       const anim = splitT.running;
       const t = anim ? splitT.t : 1;
       const show = p.res || anim;
@@ -880,7 +944,7 @@ export default defineSimulation({
       }
       if (p.vals) tips.push({ v: F, label: `F = ${N(p.f)} N` });
       const taken: Rect[] = tips.map(({ v, label }) => {
-        const at = tipLabelAt([0, 0], v);
+        const at = tipLabelAt([0, 0], v, label);
         return textBox(label, at.x, at.y, at.size, at.align);
       });
       const o = vp.toPx(0, 0);
@@ -903,6 +967,9 @@ export default defineSimulation({
             [hx + e[0] * 14, hy - e[1] * 14 + 14, 'center'],
             [hx + n2[0] * 22, hy + n2[1] * 22, 'center'],
             [hx - n2[0] * 22, hy - n2[1] * 22, 'center'],
+            [hx + 18, hy, 'left'],
+            [hx - 18, hy, 'right'],
+            [hx + 18, hy - 24, 'left'],
             [hx - e[0] * 40, hy + e[1] * 40 - 12, 'center'],
             [hx + e[0] * 50, hy - e[1] * 50 - 12, 'center'],
           ],
@@ -1209,7 +1276,7 @@ export default defineSimulation({
       gx.arc(A2[0], A2[1], ar, Math.PI, Math.PI - (p.a * Math.PI) / 180, true);
       gx.stroke();
       dashedPx([A2[0] - ar - 14, A2[1]], [A2[0] - 2, A2[1]], withAlpha(theme.series[3]!, 0.7), 1.2, [3, 3]);
-      if (FS > SCALE_MAX) pill(cx, r.y + 4, ctx.t('over'), theme.series[3]!, 'center', small ? 10.5 : 12);
+      if (FS > SCALE_MAX) pill(cx, r.y + r.h - (small ? 24 : 28), ctx.t('over'), theme.series[3]!, 'center', small ? 10.5 : 12);
     }
 
     /** Lampe als Foto; (x, eyeY) = Angriffspunkt der Seile an den Ösen, k = Maßstab. */
@@ -1386,8 +1453,18 @@ export default defineSimulation({
         const [px, py] = chart.toPx(x, y);
         richDraw(label, px + dx, py + dy, 11, align, 'bottom', theme.bg, color);
       };
-      if (!small) lab(88, FG / 2, ctx.t('half'), theme.muted, 'right', 0, -4);
-      lab(72, FG, 'F_G', theme.series[1]!, 'right', 0, -4);
+      // Legende der beiden Vergleichslinien oben rechts (an den Linien selbst ist kein Platz)
+      let lx = chart.rect.x + chart.rect.w - 8;
+      const ly = chart.rect.y + 12;
+      for (const [label, color] of [
+        [ctx.t('half'), theme.muted],
+        ['F_G', theme.series[1]!],
+      ] as const) {
+        const w = richWidth(label, 11);
+        richDraw(label, lx, ly, 11, 'right', 'middle', theme.bg, color);
+        dashedPx([lx - w - 24, ly], [lx - w - 6, ly], color, 1.6, [5, 4]);
+        lx -= w + 36;
+      }
       if (!small) lab(30, FG, ctx.t('equalFG'), theme.series[1]!, 'left', 9, -6);
       const r = chart.rect;
       gx.save();
