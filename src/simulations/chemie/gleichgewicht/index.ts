@@ -577,7 +577,7 @@ export default defineSimulation({
       const cylH = Math.min(r.h - 70, 220);
       const cylW = Math.min(70, r.w * 0.16);
       const base = r.y + 40 + cylH;
-      const centers = [r.x + r.w * 0.3, r.x + r.w * 0.7];
+      const centers = [r.x + r.w * 0.27, r.x + r.w * 0.76];
       const vols = [siphon.vA, siphon.vB];
       const tubes = [p.da, p.db];
       const last = siphon.history[siphon.history.length - 1]!;
