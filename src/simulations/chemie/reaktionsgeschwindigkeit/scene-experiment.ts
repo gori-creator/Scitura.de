@@ -207,7 +207,10 @@ function bubbles(v: View, x: number, y: number, w: number, top: number, rate: nu
 function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, zoomW: number, tall: boolean): void {
   const g = v.g;
   // hohe Fläche: Kolben groß, der Kolbenprober liegt darüber
-  const fh = tall ? Math.min(r.h - 68, (r.w - zoomW) * 0.95, 250) : Math.min(r.h * 0.78, (r.w - zoomW) * 0.5, 210);
+  // niedrige Zeile (zwei Ansätze): Kolbenprober kürzer, damit seine Skala unter der Kopfzeile bleibt
+  const wMax = tall ? Infinity : Math.max(110, r.h * 2);
+  const scaleTop = tall ? 0 : Math.min(wMax, r.w) * 0.07 + 17;
+  const fh = tall ? Math.min(r.h - 68, (r.w - zoomW) * 0.95, 250) : Math.min(r.h * 0.78, r.h - scaleTop, (r.w - zoomW) * 0.5, 210);
   const fx = r.x + fh * 0.48 + 6;
   const fy = r.y + r.h - 4;
   const liquid = mixColor(v.th.series[5]!, v.th.bg, v.th.dark ? 0.35 : 0.6);
@@ -249,9 +252,9 @@ function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, z
   g.fill();
   g.restore();
   const syX = tall ? fx + 22 : fx + fh * 0.55;
-  const syW = Math.max(80, r.x + r.w - syX - 4);
+  const syW = Math.min(wMax, Math.max(80, r.x + r.w - syX - 4));
   const syH = Math.max(16, Math.min(26, fh * 0.18));
-  const syY = Math.max(r.y + syH + 6, neckTop - (tall ? 34 : 18));
+  const syY = Math.max(r.y + (tall ? syH + 6 : scaleTop), neckTop - (tall ? 34 : 18));
   g.save();
   g.strokeStyle = mixColor(v.th.text, v.th.bg, 0.45);
   g.lineWidth = 3;
@@ -318,13 +321,15 @@ function drawSyringe(v: View, x: number, cy: number, w: number, h0: number, vol:
 /** Marmor in Salzsäure auf der Waage */
 function drawMarbleSetup(v: View, r: Rect, s: ExpSetup, dm: number, rate: number): void {
   const g = v.g;
-  const bw = Math.min(r.w * 0.85, (r.h - 10) * 1.5, 280);
+  // hohe Fläche (ein Versuch): Waage und Kolben größer
+  const big = r.h > 215;
+  const bw = big ? Math.min(r.w * 0.85, (r.h - 10) * 1.5, 280) : Math.min(r.w * 0.62, (r.h - 10) * 2.2, 230);
   const bh = bw / 2;
   const bx = r.x + (r.w - bw) / 2;
   const by = r.y + r.h - bh - 4;
   const mass = BALANCE_START - dm;
   const res = drawDigitalBalance(g, { x: bx, y: by, w: bw, h: bh, theme: v.th, image: deviceImage(v, 'balance'), value: `${v.fmt.num(mass, 2)} g` });
-  const fh = Math.min(r.h - bh * 0.85 - 6, bw * 0.8);
+  const fh = Math.min(r.h - bh * 0.85 - 6, bw * (big ? 0.8 : 0.62));
   const fx = res.pan.x;
   const fy = res.pan.y + 2;
   const liquid = mixColor(v.th.series[5]!, v.th.bg, v.th.dark ? 0.35 : 0.6);
@@ -662,7 +667,7 @@ function drawSeriesData(v: View, r: Rect, s: ExpView): void {
     const third = s.series === 'c' ? v.fmt.num(1 / p.t, 4) : i === 0 ? '–' : v.fmt.num(pts[i - 1]!.t / p.t, 2);
     return [first, done ? v.fmt.num(p.t, 1) : '–', done && s.numbers ? third : '–'];
   });
-  const th = table(v, x0, y, Math.min(w, 330), [0, 0.36, 0.66], head, rows, { size: 11.5, rowH: 18, align: ['left', 'right', 'right'] });
+  const th = table(v, x0, y, Math.min(w, 330), [0, 0.26, 0.56], head, rows, { size: 11.5, rowH: 18, align: ['left', 'right', 'right'] });
   y += th + 8;
   const eq = equationText(EXP.thio.equation);
   let sz = 13;
