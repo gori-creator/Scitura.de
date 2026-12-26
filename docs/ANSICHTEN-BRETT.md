@@ -51,7 +51,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | offen | |
 | `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
-| `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig auf `ansicht/kurven` | |
+| `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | offen | |
@@ -67,7 +67,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | offen | |
 | `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
-| `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig auf `ansicht/kurven` | |
+| `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | offen | |
 | `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Vorschaukurve, Gefäße plastisch | offen | |
 | `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | offen | |
@@ -94,7 +94,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | offen | |
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
 | `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
-| `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | fertig auf `ansicht/kurven` | |
+| `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `radioaktivitaet` | A | – | – | bleibt | |
 | `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
@@ -112,7 +112,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `stoffumwandlung` | A | – | – | bleibt | |
 | `technische-verfahren` | C | Ansicht 1 nur Text und Balken, Ofen als Kästchen · Ü | Fotos der Anlagen als Blickfang | fertig | [936](https://github.com/gori-creator/Scitura.de/pull/936) |
 | `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
-| `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | fertig auf `ansicht/kurven` | |
+| `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `verbrennung` | B | Versuche klein auf leerem Weiß, Text überdeckt sich | Labortisch, größere Gegenstände, Text freistellen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
 | `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
