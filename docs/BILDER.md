@@ -366,6 +366,15 @@ Vorhandene Fotos aus anderen Simulationen übernommen, neue in `docs/BILDER-WUNS
 | `tap` | `src/assets/sims/stromwirkungen/wasserhahn.webp` | 512 × 384 | `stromwirkungen`: Verkupfern (Nickel), Üben | gezeichnet (Wasserhahn); Prompt: A shiny nickel-plated kitchen tap, side view, no water (Runde 179) |
 | `immersion` | `src/assets/sims/stromwirkungen/tauchsieder.webp` | 512 × 384 | `stromwirkungen`: Wirkungen (Heizdraht), Üben | gezeichnet (Heizwendel mit Griff); Prompt: A classic electric immersion heater with a metal heating coil and a black handle with a short cable, standing upright (Runde 179) |
 
+## Mathematik: Ansichten „Anfang“ (`quader-volumen`, `zahlengerade`, 26.12.2026)
+
+Kopien vorhandener Fotos (Prompts bei den Vorlagen).
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+| --- | --- | --- | --- | --- | --- |
+| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“ (nur breit) | gezeichnete Schachtel |
+| zahlengerade | `lily` | `src/assets/sims/zahlengerade/seerose.webp` (Kopie aus `exponentielles-wachstum/seerose.webp`) | 256 × 256, transparent | Zahlengerade: Seerosenblätter auf dem Teich unter der Geraden (flach gedrückt) | gezeichnete Blätter |
+
 ## So werden Bilder eingebunden
 
 1. Bild mit dem Prompt unten erzeugen (die Prompts sind auf Englisch, weil die meisten Bildgeneratoren damit am besten arbeiten).
@@ -1718,8 +1727,8 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 7 und 8.
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Dose als Alltagsbeispiel in einem Streifen unter der 3D-Szene (höchstens 115 px bzw. 21 % der Höhe) | keine nötig: ohne Foto bleibt die Szene ohne Streifen |
-| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt als Alltagsbeispiel, ebenso | ebenso |
+| prisma-zylinder | `can` | `src/assets/sims/prisma-zylinder/dose-seitlich.webp` | 512 × 640, transparent | Grundfläche Kreis (Volumen, Oberfläche): Karte „Im Alltag“ rechts neben dem Körper (nur breit) | gezeichnete Dose |
+| prisma-zylinder | `tent` | `src/assets/sims/prisma-zylinder/zelt.webp` | 768 × 512, transparent | Grundfläche Dreieck: Zelt in der Karte „Im Alltag“, ebenso | gezeichnetes Dreiecksprisma |
 
 ## Mathematik Runde 7: Körpernetze (eingebaut 03.12.2026)
 
@@ -1727,8 +1736,10 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 7, Nr. 12 und 13; beim 
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Infokasten oben links beim Quader: Netz einer echten Faltschachtel unter Titel und Faltungsbalken (so breit wie der Kasten, höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
-| koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Infokasten oben links beim Würfel: Spielwürfel als Alltagsbeispiel (höchstens 84 px hoch, ab 44 px) | keine nötig: ohne Foto bleibt der Kasten wie bisher |
+| koerpernetze | `box` | `src/assets/sims/koerpernetze/faltschachtel.webp` | 733 × 358, transparent | Quader: Karte „Im Alltag“ rechts (nur breit) | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `die` | `src/assets/sims/koerpernetze/spielwuerfel.webp` | 435 × 483, transparent | Würfel: Karte „Im Alltag“ rechts (nur breit) | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `tent` | `src/assets/sims/koerpernetze/zelt.webp` (Kopie aus `prisma-zylinder/zelt.webp`) | 768 × 512, transparent | Prisma: Karte „Im Alltag“ | keine nötig: ohne Foto entfällt die Karte |
+| koerpernetze | `can` | `src/assets/sims/koerpernetze/dose-seitlich.webp` (Kopie aus `prisma-zylinder/dose-seitlich.webp`) | 512 × 640, transparent | Zylinder: Karte „Im Alltag“ | keine nötig: ohne Foto entfällt die Karte |
 
 ## Mathematik Runde 7: Pyramide, Kegel und Kugel (eingebaut 03.12.2026)
 
@@ -1837,6 +1848,7 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | ungleichungen | `kinokarten` | `src/assets/sims/ungleichungen/kinokarten.webp` | Runde 172, offen | Alltag „Kinokarten“, Üben | gezeichnete Karten |
 | kreiszahl-pi | `wheel` | `src/assets/sims/kreiszahl-pi/fahrradrad.webp` (8) | 640 × 640, transparent | „Umfang: Rad abrollen“: ersetzt `rad.webp`, Ausschnitt bis zur Reifenkante; Ventil unten an der Startmarke | gezeichnetes Rad |
 | aenderungsrate | `tank` | `src/assets/sims/aenderungsrate/wassertank.webp` (9) | 640 × 512, transparent | „Wassertank“ und „Eigene Zuflussrate“: Tank hinter der gezeichneten Füllhöhe (Wasser halb durchsichtig), Breite des Tanks aus dem Foto; Rohre, Skala und Ventil bleiben gezeichnet | gezeichneter Glastank |
+| ober-untersummen | `tank` | `src/assets/sims/ober-untersummen/wassertank.webp` (aus `aenderungsrate/wassertank.webp`) | 640 × 512, transparent | „Zufluss und Wassermenge“: Becken mit gezeichneter Füllhöhe, Skala und Zu-/Abflusspfeil | gezeichnetes Becken |
 | extremwertprobleme | `beach` | `src/assets/sims/extremwertprobleme/strand-von-oben.webp` (10) | 1600 × 900, deckend | „Rettungsschwimmer“: senkrecht gespiegelt (Sand oben, Meer unten), die Wasserkante (Bildzeile 516) liegt auf der Uferlinie | gezeichneter Sand und Wellen |
 | strahlensaetze | `pond` | `src/assets/sims/strahlensaetze/teich-von-oben.webp` (11) | 1200 × 900, deckend | „Anwendung: Teichbreite“: Wasserfläche (Bildpunkte 195 … 1000) genau zwischen A und B, Rand weich in eine Wiese im Farbton des Fotos ausgeblendet; Messpunkte und Peillinien bleiben gezeichnet | gezeichneter Teich, Gras und Büsche |
 | strahlensaetze | `sky` | `src/assets/sims/strahlensaetze/himmel-huegel.webp` | 1600 × 900, deckend (aus dichte-auftrieb) | „Anwendung: Baumhöhe“: Himmel und Hügel hinter dem Baum, Bildzeile 840 auf dem Boden | gezeichneter Himmel und Hügel |
@@ -8423,3 +8435,13 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/turingmaschine/zaehlwerk.webp` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` |
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
+
+## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
+| `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
+| `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |

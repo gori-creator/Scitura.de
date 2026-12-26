@@ -182,16 +182,16 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `ableitungsfunktion` | A | – | – | – | |
-| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | offen | |
+| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `aenderungsrate` | A | – | – | – | |
 | `baumdiagramm` | A | – | – | – | |
 | `bedingte-wahrscheinlichkeit` | A | – | – | – | |
 | `besondere-linien` | A | – | – | – | |
-| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | offen | |
+| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | fertig | [939](https://github.com/gori-creator/Scitura.de/pull/939) |
 | `boxplot` | A | – | – | – | |
 | `bruchteile` | A | – | – | – | |
-| `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | offen | |
+| `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `brueche-vergleichen` | A | – | – | – | |
 | `cavalieri` | A | – | – | – | |
 | `dezimalbrueche` | A | – | – | – | |
@@ -200,29 +200,29 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `e-funktion` | A | – | – | – | |
 | `einheiten` | A | – | – | – | |
 | `einheitskreis` | C | Kein Kasten mit Werten, Übung halb leer | Wertekarte neben Kreis und Kurve, Riesenrad als Beispiel | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
-| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | offen | |
+| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `extremwert-parabel` | A | – | – | – | |
-| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | offen | |
+| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `flaechen-zerlegen` | A | – | – | – | |
 | `fourier-reihen` | A | – | – | – | |
 | `funktion-zuordnung` | A | – | – | – | |
-| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | offen | |
+| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `funktionsplotter` | A | – | – | – | |
-| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | offen | |
+| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `ganzrationale-funktionen` | A | – | – | – | |
 | `gauss-verfahren` | B | Linke Karte am Anfang zur Hälfte leer | Schritte als blasse Vorschau | offen | |
 | `geburtstagsproblem` | A | – | – | – | |
 | `geraden-ebenen` | A | – | – | – | |
-| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | offen | |
+| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `gleichungen-grafisch` | A | – | – | – | |
 | `grenzverhalten` | A | – | – | – | |
 | `hauptsatz` | A | – | – | – | |
 | `hyperbel` | A | – | – | – | |
-| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | offen | |
+| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `kegelschnitte` | B | Karte bei allgemeiner Gleichung und Übung halb leer | Fallübersicht mit kleinen Kurven | offen | |
-| `koerpernetze` | B | Netz ohne Karte, Kenngrößen fehlen im Bild | Karte mit Oberfläche und Gegenstand | offen | |
+| `koerpernetze` | B | Netz ohne Karte, Kenngrößen fehlen im Bild | Karte mit Oberfläche und Gegenstand | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `komplexe-zahlen` | B | Karten in fünf Ansichten halb leer | Karten passend zum Inhalt, kleine Merkbilder | offen | |
-| `konfidenzintervall` | C | Vor der ersten Stichprobe leer, Spiel und Übung fast nur Text | Blasse Beispielintervalle, Umfrage als Bild, Punktekarte im Spiel | offen | |
+| `konfidenzintervall` | C | Vor der ersten Stichprobe leer, Spiel und Übung fast nur Text | Blasse Beispielintervalle, Umfrage als Bild, Punktekarte im Spiel | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `koordinaten-3d` | A | – | – | – | |
 | `koordinaten-lage` | A | – | – | – | |
 | `kreiszahl-pi` | C | Alle fünf Ansichten ohne Karten, Rad und Pizza klein, Messdiagramm fast leer | Gegenstände groß auf dem Tisch, Rechnung in Karten, blasse Vorschau im Diagramm | fertig | [939](https://github.com/gori-creator/Scitura.de/pull/939) |
@@ -235,24 +235,24 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `massstab` | A | – | – | – | |
 | `matrix-abbildungen` | A | – | – | – | |
 | `mittelsenkrechte` | A | – | – | – | |
-| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | offen | |
+| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `newton-verfahren` | A | – | – | – | |
 | `normalverteilung` | A | – | – | – | |
-| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | offen | |
+| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `parabel-drei-punkte` | A | – | – | – | |
 | `polstellen-asymptoten` | A | – | – | – | |
 | `potenzfunktionen` | A | – | – | – | |
-| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | offen | |
+| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `primfaktoren` | A | – | – | – | |
-| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | offen | |
+| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `proportional` | A | – | – | – | |
 | `prozentstreifen` | A | – | – | – | |
 | `pyramide-kegel-kugel` | A | – | – | – | |
 | `pythagoras` | C | Figur ohne Karten, links und rechts leer; Übung und Anwendung schlicht | Rechnung und Merksatz in Karten, Anwendungen als echte Szene | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
-| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | offen | |
+| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `quadratwurzel` | A | – | – | – | |
-| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | offen | |
+| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `rotationskoerper` | A | – | – | – | |
 | `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | offen | |
 | `signifikanztest` | A | – | – | – | |
@@ -265,7 +265,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `stellenwerte` | A | – | – | – | |
 | `strahlensaetze` | A | – | – | – | |
 | `taylor-polynome` | A | – | – | – | |
-| `termbaum` | B | Viel Fläche rechts und links, keine Karten | Baum größer, Merkkarte zur Reihenfolge | offen | |
+| `termbaum` | B | Viel Fläche rechts und links, keine Karten | Baum größer, Merkkarte zur Reihenfolge | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `thales` | C | Erkunden ohne Karte, in vier Ansichten leere Kartenhälften | Karten passend zum Inhalt, kleine Vorschau der nächsten Schritte | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
 | `transformationen` | A | – | – | – | |
 | `uebergangsmatrizen` | B | Bei der Wählerwanderung überdecken sich die Zahlen an den Pfeilen | Zahlen entzerren | offen | |
@@ -276,11 +276,11 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `vierecke` | A | – | – | – | |
 | `vierfeldertafel` | B | Karten bei „Tafel ergänzen“ halb leer | Tafel größer, Rechenschritte als Vorschau | offen | |
 | `waagemodell` | A | – | – | – | |
-| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | offen | |
+| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `winkel-geradenkreuzung` | A | – | – | – | |
 | `winkel-messen` | A | – | – | – | |
 | `winkelsumme` | A | – | – | – | |
 | `zaehlprinzip` | A | – | – | – | |
-| `zahlengerade` | B | Viel leere Fläche über und unter der Geraden | Szene mit Teich und Boden, Rechnung größer | offen | |
+| `zahlengerade` | B | Viel leere Fläche über und unter der Geraden | Szene mit Teich und Boden, Rechnung größer | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `zehnerpotenzen` | A | – | – | – | |
 | `ziegenproblem` | A | – | – | – | |
