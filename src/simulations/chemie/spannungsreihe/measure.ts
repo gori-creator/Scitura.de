@@ -20,7 +20,7 @@ import {
   type ChemTheme,
 } from '../../../sim-core/chem';
 import { metalSymbolOf, pair, pairForms, spreadPositions, type Measurement, type ReferenceKey, type Tint } from './model';
-import { tintColor, wrapLines, type Box, type Lang } from './util';
+import { plateText, tintColor, wrapLines, type Box, type Lang } from './util';
 
 type Img = HTMLImageElement | null;
 
@@ -102,7 +102,8 @@ function layoutOf(r: Box): {
   right: number;
   meter: Box;
 } {
-  const base = r.y + r.h * (r.w < 500 ? 0.86 : 0.9);
+  // Unter den Gläsern bleibt Platz für die Schilder (schmal bis zu vier Zeilen)
+  const base = r.y + r.h - Math.max(76, r.h * (r.w < 500 ? 0.15 : 0.1));
   const beakerH = Math.min(r.h * 0.36, r.w * 0.28);
   const meterW = Math.min(r.w * 0.3, r.h * 0.3, 210);
   const meterH = meterW * 0.77;
@@ -149,7 +150,7 @@ export function drawBench(g: CanvasRenderingContext2D, r: Box, t: ChemTheme, img
 }
 
 /** Eine Halbzelle: Becherglas mit Lösung und Elektrode. Gibt den Anschlusspunkt oben zurück. */
-function drawHalfCell(g: CanvasRenderingContext2D, o: MeasureOptions, id: string, x: number, base: number, h: number): { terminal: { x: number; y: number }; rect: Box } {
+function drawHalfCell(g: CanvasRenderingContext2D, o: MeasureOptions & { center: number }, id: string, x: number, base: number, h: number): { terminal: { x: number; y: number }; rect: Box } {
   const t = o.theme;
   const tint = halfCellTint(id);
   const strength = id === 'fe3-fe2' || id === 'br2' ? 0.55 : id === 'i2' ? 0.85 : id === 'cl2' ? 0.25 : 0.6;
@@ -168,10 +169,12 @@ function drawHalfCell(g: CanvasRenderingContext2D, o: MeasureOptions, id: string
       w: h * 0.34,
       theme: t,
       color: metalSurfaceColor('Pt', t),
-      gas: id === 'h' ? 'H₂ 1 bar' : 'Cl₂ 1 bar',
       bubbles: 0.9,
       time: o.time,
     });
+    // Gasangabe außen neben der Glocke: oben laufen Kabel und Rohr
+    const outer = x < o.center ? -1 : 1;
+    plateText(g, t, [{ text: id === 'h' ? 'H₂ 1 bar' : 'Cl₂ 1 bar', size: 11 }], x + outer * (h * 0.34 * (outer < 0 ? 0.5 : 0.6) + 30), elTop + (elBottom - elTop) * 0.26);
     return { terminal: res.terminal, rect: { x: x - h * 0.45, y: elTop, w: h * 0.9, h: base - elTop } };
   }
   const plateSym = sym ?? 'Pt';
@@ -180,7 +183,7 @@ function drawHalfCell(g: CanvasRenderingContext2D, o: MeasureOptions, id: string
   else drawElectrode(g, { x, top: elTop, bottom: elBottom, w: plateW, color: metalSurfaceColor(plateSym, t), theme: t });
   subText(g, plateSym, x, elTop + (elBottom - elTop) * 0.2, { size: Math.max(11, Math.min(15, plateW * 0.85)), family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 });
   // Bei Platin: Hinweis, dass das Blech nur Elektronen leitet
-  if (!sym) subText(g, o.lang === 'de' ? 'Platin' : 'platinum', x, liquidTop - 10, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  if (!sym) plateText(g, t, [{ text: o.lang === 'de' ? 'Platin' : 'platinum', size: 11, weight: 600 }], x, liquidTop - 11);
   return { terminal: { x, y: elTop - 4 }, rect: { x: x - h * 0.45, y: elTop, w: h * 0.9, h: base - elTop } };
 }
 
@@ -235,27 +238,37 @@ export function drawMeasureScene(g: CanvasRenderingContext2D, r: Box, o: Measure
     w: bridgeW,
     theme: t,
   });
-  const ref = drawHalfCell(g, o, o.reference, L.left, L.base, L.beakerH);
-  const meas = drawHalfCell(g, o, o.cell, L.right, L.base, L.beakerH);
+  const cells = { ...o, center: r.x + r.w / 2 };
+  const ref = drawHalfCell(g, cells, o.reference, L.left, L.base, L.beakerH);
+  const meas = drawHalfCell(g, cells, o.cell, L.right, L.base, L.beakerH);
   const jacks = drawVoltmeter(g, o, L.meter);
   // Kabel: schwarz (COM) zum Bezug, rot (V) zur Messhalbzelle
   drawCable(g, jacks.com.x, jacks.com.y, ref.terminal.x, ref.terminal.y, t.dark ? mixColor(t.text, t.bg, 0.25) : '#1b2430', 26);
   drawCable(g, jacks.v.x, jacks.v.y, meas.terminal.x, meas.terminal.y, mixColor(t.series[1]!, '#d02020', 0.5), 26);
-  const jackSize = 10.5;
-  subText(g, 'COM', jacks.com.x, jacks.com.y + 16, { size: jackSize, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
-  subText(g, 'V', jacks.v.x, jacks.v.y + 16, { size: jackSize, family: t.font, weight: 700, color: t.series[1]!, halo: t.bg, haloWidth: 3 });
+  // Buchsennamen außen neben den Buchsen (dazwischen ist es schmal)
+  plateText(g, t, [{ text: 'COM', size: 11 }], jacks.com.x - 26, jacks.com.y + 6);
+  plateText(g, t, [{ text: 'V', size: 11, color: t.series[1]! }], jacks.v.x + 18, jacks.v.y + 6);
 
   // Beschriftungen unter den Gläsern
   const labelSize = Math.max(11, Math.min(13.5, r.w / 48));
   const refTitle = o.reference === 'h' ? (de ? 'Bezug: Wasserstoff-Halbzelle' : 'Reference: hydrogen half-cell') : de ? 'Bezug: Kupfer-Halbzelle' : 'Reference: copper half-cell';
   const cellPair = pair(o.cell);
-  const under = L.base + 16;
+  const under = L.base + 17;
+  const maxW = Math.min(L.right - L.left, (L.left - r.x) * 2) - 16;
   for (const [x, title, sub] of [
     [L.left, refTitle, `${pair(o.reference).couple} · ${solutionLabel(o.reference, o.lang)}`],
     [L.right, de ? `Messhalbzelle ${cellPair.couple}` : `Test half-cell ${cellPair.couple}`, solutionLabel(o.cell, o.lang)],
   ] as const) {
-    subText(g, title, x, under, { size: labelSize, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 });
-    subText(g, sub, x, under + labelSize * 1.35, { size: labelSize - 1.5, family: t.font, weight: 500, color: t.muted, halo: t.bg, haloWidth: 4 });
+    const subSize = Math.max(11, labelSize - 1.5);
+    const subFont = `600 ${subSize}px ${t.font}`;
+    const lines = [
+      ...wrapLines(g, title, maxW, `700 ${labelSize}px ${t.font}`).map((text) => ({ text, size: labelSize, weight: 700 })),
+      // Passt Paar und Lösung nicht in eine Zeile, wird am Punkt getrennt
+      ...(wrapLines(g, sub, maxW, subFont).length > 1 ? sub.split(' · ') : [sub])
+        .flatMap((part) => wrapLines(g, part, maxW, subFont))
+        .map((text) => ({ text, size: subSize, weight: 600 })),
+    ];
+    plateText(g, t, lines, x, under);
   }
 
   // Pole: Minuspol ist die Halbzelle mit dem niedrigeren E°
@@ -271,7 +284,7 @@ export function drawMeasureScene(g: CanvasRenderingContext2D, r: Box, o: Measure
   // Hinweis zur Anzeige (nur, wenn zwischen Messgerät und Salzbrücke Platz ist)
   const hintY = L.meter.y + L.meter.h + 32;
   const hint = de ? 'Anzeige = E°(rechts) − E°(Bezug)' : 'Reading = E°(right) − E°(reference)';
-  if (r.w >= 500 && hintY < bridgeTop - 10) subText(g, hint, r.x + r.w / 2, hintY, { size: 11.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 4 });
+  if (r.w >= 500 && hintY < bridgeTop - 10) plateText(g, t, [{ text: hint, size: 11.5, weight: 600 }], r.x + r.w / 2, hintY);
 
   return {
     cellRect: meas.rect,

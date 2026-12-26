@@ -14,7 +14,7 @@ import { drawTestTube, metalSurfaceColor, redoxRoleColors, type ChemTheme } from
 import { drawBench } from './measure';
 import { HALOGENS, productIonTint, type HalogenKey, type HalogenResult, type MetalOption, type SolutionOption, type TubeResult } from './model';
 import { beginLens, drawHalogenLens, drawLensCaption, drawMetalLens, type Point } from './particles';
-import { tintColor, type Box, type Lang } from './util';
+import { plateText, tintColor, type Box, type Lang } from './util';
 
 type Img = HTMLImageElement | null;
 
@@ -289,7 +289,7 @@ export function drawMetalScene(g: CanvasRenderingContext2D, r: Box, o: MetalScen
   drawBottle(g, t, o.images.dropper, L, o.solution.formula, start);
   // Beschriftung über dem Glas
   const title = `${o.metal.symbol} in ${o.solution.formula}(aq)`;
-  subText(g, title, L.tube.x, L.base + (r.y + r.h - L.base) / 2, { size: 14, family: t.font, weight: 800, color: t.text, halo: t.bg, haloWidth: 5, baseline: 'middle' });
+  plateText(g, t, [{ text: title, size: 14, weight: 800 }], L.tube.x, L.base + (r.y + r.h - L.base) / 2);
   if (o.lens) {
     const close = beginLens(g, t, L.lens.c, L.lens.r, L.focus);
     const ion = metalIon(o.metal.symbol);
@@ -412,10 +412,10 @@ export function drawHalogenScene(g: CanvasRenderingContext2D, r: Box, o: Halogen
   const hal = HALOGENS.find((h) => h.key === o.halogen)!;
   drawBottle(g, t, o.images.dropper, L, hal.formula + '(aq)', halogenWater);
   const title = `${hal.formula}(aq) + ${salt.salt}(aq)`;
-  subText(g, title, L.tube.x, L.base + (r.y + r.h - L.base) / 2, { size: 14, family: t.font, weight: 800, color: t.text, halo: t.bg, haloWidth: 5, baseline: 'middle' });
+  plateText(g, t, [{ text: title, size: 14, weight: 800 }], L.tube.x, L.base + (r.y + r.h - L.base) / 2);
   if (o.heptane) {
-    subText(g, de ? 'Heptan' : 'heptane', L.tube.x + L.tube.w * 0.75, (geo.surface + geo.boundary) / 2, { size: 11.5, family: t.font, weight: 700, color: t.muted, align: 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
-    subText(g, de ? 'Wasser' : 'water', L.tube.x + L.tube.w * 0.75, geo.boundary + 18, { size: 11.5, family: t.font, weight: 700, color: t.muted, align: 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+    plateText(g, t, [{ text: de ? 'Heptan' : 'heptane', size: 11.5 }], L.tube.x + L.tube.w * 0.75 + 22, (geo.surface + geo.boundary) / 2);
+    plateText(g, t, [{ text: de ? 'Wasser' : 'water', size: 11.5 }], L.tube.x + L.tube.w * 0.75 + 22, geo.boundary + 18);
   }
   if (o.lens) {
     const close = beginLens(g, t, L.lens.c, L.lens.r, { x: L.tube.x, y: geo.boundary + 14 });
