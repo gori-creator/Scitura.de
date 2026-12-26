@@ -5,7 +5,7 @@
  * Aufbau wie in `verbrennung/common.ts`.
  */
 import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawLabBench, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -147,6 +147,43 @@ export function card(v: View, r: Rect, accent?: string): void {
   drawCard(v.g, r, v.th, accent);
 }
 
+/** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+export function pill(v: View, s: string, x: number, y: number, o: { size?: number; color?: string; align?: 'left' | 'center' | 'right'; weight?: number } = {}): void {
+  const size = o.size ?? 13;
+  const weight = o.weight ?? 650;
+  const w = measure(v, s, size, weight) + size * 1.1;
+  const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+  v.g.save();
+  roundRect(v.g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+  v.g.fillStyle = withAlpha(v.th.dark ? '#0f1624' : '#ffffff', 0.92);
+  v.g.fill();
+  v.g.restore();
+  label(v, s, x0 + size * 0.55, y, { size, weight, color: o.color });
+}
+
+/**
+ * Bühne mit Labortisch (Tischkante bei `edge`) und hellem Streifen ab `strip`
+ * für Beschriftungen; Titel oben links. Gibt die y-Position unter dem Titel zurück.
+ */
+export function benchStage(v: View, r: Rect, title: string, edge: number, strip: number, short?: string): number {
+  const g = v.g;
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 12);
+  g.clip();
+  drawLabBench(g, { ...r, top: edge, theme: v.th, image: v.image('bench') });
+  g.fillStyle = v.th.dark ? '#0f1624' : '#ffffff';
+  g.fillRect(r.x, strip, r.w, r.y + r.h - strip);
+  g.restore();
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 12);
+  g.strokeStyle = withAlpha(v.th.text, 0.14);
+  g.lineWidth = 1;
+  g.stroke();
+  g.restore();
+  pill(v, short && measure(v, title, 15, 650) > r.w - 40 ? short : title, r.x + 10, r.y + 22, { size: 15, align: 'left' });
+  return r.y + 40;
+}
+
 /** Zeichnet den Inhalt einer Karte und schneidet ab, was über die Karte hinausragen würde. */
 export function clipTo<T>(v: View, r: Rect, draw: () => T): T {
   const g = v.g;
@@ -213,21 +250,30 @@ export function bigButton(v: View, r: Rect, text: string, id: string, state: 0 |
 export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (box: Rect) => void, from?: { x: number; y: number }, caption?: string): void {
   const g = v.g;
   if (from) {
+    // Lichtkegel von der Probe zur Lupe
+    const a = Math.atan2(cy - from.y, cx - from.x);
+    const px = Math.cos(a + Math.PI / 2) * rad;
+    const py = Math.sin(a + Math.PI / 2) * rad;
+    const cone = g.createLinearGradient(from.x, from.y, cx, cy);
+    cone.addColorStop(0, withAlpha(v.th.series[0]!, 0.42));
+    cone.addColorStop(1, withAlpha(v.th.series[0]!, 0.1));
     g.save();
-    g.strokeStyle = withAlpha(v.th.muted, 0.6);
-    g.setLineDash([3, 4]);
-    g.lineWidth = 1.2;
+    g.fillStyle = cone;
     g.beginPath();
     g.moveTo(from.x, from.y);
-    const a = Math.atan2(from.y - cy, from.x - cx);
-    g.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
-    g.stroke();
+    g.lineTo(cx + px, cy + py);
+    g.lineTo(cx - px, cy - py);
+    g.closePath();
+    g.fill();
     g.restore();
   }
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.fillStyle = v.th.dark ? '#0d131c' : '#fbfcfe';
+  const back = g.createRadialGradient(cx - rad * 0.3, cy - rad * 0.4, rad * 0.1, cx, cy, rad);
+  back.addColorStop(0, v.th.dark ? '#26364c' : '#ffffff');
+  back.addColorStop(1, v.th.dark ? '#0f1827' : '#dbe7f3');
+  g.fillStyle = back;
   g.fill();
   g.clip();
   draw({ x: cx - rad, y: cy - rad, w: 2 * rad, h: 2 * rad });
@@ -235,11 +281,11 @@ export function zoomCircle(v: View, cx: number, cy: number, rad: number, draw: (
   g.save();
   g.beginPath();
   g.arc(cx, cy, rad, 0, Math.PI * 2);
-  g.strokeStyle = withAlpha(v.th.text, 0.55);
-  g.lineWidth = 2.5;
+  g.strokeStyle = v.th.dark ? '#7d8da3' : '#8794a6';
+  g.lineWidth = 5;
   g.stroke();
   g.restore();
-  if (caption) label(v, caption, cx, cy + rad + 12, { size: 11.5, align: 'center', color: v.th.muted, halo: true });
+  if (caption) pill(v, caption, cx, cy + rad + 4, { size: 12, color: v.th.muted });
 }
 
 /** Kleine Legende: Farbfeld und Text; gibt die Breite zurück */

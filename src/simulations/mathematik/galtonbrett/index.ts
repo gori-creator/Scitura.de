@@ -1,4 +1,5 @@
 import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, seededRandom, softShadow, Surface, text, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, isWide, splitLayout, type Card, type Row } from './cards';
 import { binomialCoefficient, binomialMean, binomialPmf, binomialSd, checkGalton, dropBalls, galtonTask, randomPath, roundedRelation, statsFromCounts, type GaltonTask } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -39,7 +40,7 @@ interface Geometry {
 export default defineSimulation({
   id: 'galtonbrett',
   animated: true,
-  layout: { aspect: 1.25, aspectNarrow: 0.78 },
+  layout: { aspect: 1.25, aspectNarrow: 0.56 },
   groups: [
     { id: 'theory', label: L('Theorie einblenden', 'Show theory') },
     { id: 'anim', label: L('Automatisch', 'Automatic') },
@@ -113,6 +114,20 @@ export default defineSimulation({
       emptyMsg: 'Trag dein Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.',
       wait: 'Deine Antwort fehlt noch.',
       target: 'Fach {k}?',
+      cardNow: 'Gerade gefallen',
+      balls: 'Kugeln:',
+      mean: 'Mittelwert x̄',
+      lastBall: 'Letzte Kugel:',
+      empty: 'Noch keine Kugel. Starte mit „1 Kugel“.',
+      cardCompare: 'Gemessen und erwartet',
+      cardShare: 'Anteil je Fach',
+      measured: 'gemessen',
+      expected: 'erwartet',
+      preview: 'erwartet (Vorschau)',
+      switchHint: 'Vergleich: „Erwartete Anzahl je Fach“ einschalten.',
+      cardNote: 'Merke',
+      noteText: 'Jede Kugel entscheidet {n}-mal: rechts (p = {p}) oder links. Das Fach k zählt die Schritte nach rechts. So entsteht die Binomialverteilung B({n}; {p}).',
+      cardTask: 'Aufgabe {q}',
     },
     en: {
       canvas: 'Galton board with rows of pegs, falling balls and numbered collecting bins; optionally with the number of paths at the pegs, the expected count per bin (horizontal marks) and the bell curve',
@@ -134,6 +149,20 @@ export default defineSimulation({
       emptyMsg: 'Enter your result under “Your answer” and tap “Check”.',
       wait: 'Your answer is still missing.',
       target: 'bin {k}?',
+      cardNow: 'Just fallen',
+      balls: 'Balls:',
+      mean: 'Mean x̄',
+      lastBall: 'Last ball:',
+      empty: 'No ball yet. Start with “1 ball”.',
+      cardCompare: 'Measured and expected',
+      cardShare: 'Share per bin',
+      measured: 'measured',
+      expected: 'expected',
+      preview: 'expected (preview)',
+      switchHint: 'To compare, turn on “Expected count per bin”.',
+      cardNote: 'Remember',
+      noteText: 'Each ball decides {n} times: right (p = {p}) or left. Bin k counts the steps to the right. This produces the binomial distribution B({n}; {p}).',
+      cardTask: 'Task {q}',
     },
   },
 
@@ -233,27 +262,10 @@ export default defineSimulation({
       taskState = null;
     }
 
-    function wrapText(value: string, maxW: number, font: string): string[] {
-      const g = surface.g;
-      g.font = font;
-      const lines: string[] = [];
-      let line = '';
-      for (const w of value.split(' ')) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
-
-    /** Aufgabenkarte oben auf dem Brett und Markierung des gefragten Fachs. */
+    /** Markierung des gefragten Fachs beim Üben (die Frage steht in der Karte). */
     function drawQuiz(geo: Geometry): void {
       const g = surface.g;
       const theme = ctx.theme;
-      // gefragtes Fach
       const x = binX(geo, task.k);
       g.save();
       g.strokeStyle = theme.series[3]!;
@@ -270,31 +282,89 @@ export default defineSimulation({
       roundRect(g, x - tw / 2, geo.bins.y + geo.bins.h * 0.35 - fs * 0.7, tw, fs * 1.4, 6);
       g.fill();
       text(g, label, x, geo.bins.y + geo.bins.h * 0.35, { font: `800 ${fs}px ${theme.font}`, color: theme.series[3]! });
-      // Karte
-      const card: Rect = { x: geo.board.x + 8, y: geo.board.y + 6, w: geo.board.w - 16, h: 0 };
-      const fb = feedback();
-      const size = surface.width < 520 ? 12 : 14;
-      const lines = wrapText(taskText(), card.w - 20, `600 ${size}px ${theme.font}`);
-      const fbLines = fb ? wrapText(fb.text, card.w - 20, `700 ${size}px ${theme.font}`) : [];
-      card.h = (lines.length + fbLines.length) * size * 1.3 + 12;
-      g.fillStyle = withAlpha(theme.bg, 0.94);
-      roundRect(g, card.x, card.y, card.w, card.h, 8);
-      g.fill();
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      let y = card.y + 6;
-      g.font = `600 ${size}px ${theme.font}`;
-      g.fillStyle = theme.text;
-      for (const l of lines) {
-        g.fillText(l, card.x + 10, y);
-        y += size * 1.3;
+    }
+
+    /** Darf die Erwartung (Binomialverteilung) gezeigt werden? Schalter an und nicht verdeckt. */
+    const showExpected = () => p.binomial && !ctx.hidden;
+
+    /** Kleines Säulendiagramm: Anteil je Fach (gefüllt) und erwarteter Anteil (Umriss). */
+    function paintShares(r: Rect): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const n = N();
+      const total = counts.reduce((s, c) => s + c, 0);
+      const pmf = Array.from({ length: n + 1 }, (_, k) => binomialPmf(n, k, Pp()));
+      const exp = showExpected();
+      const max = Math.max(1e-9, ...counts.map((c) => (total ? c / total : 0)), ...(exp ? pmf : []));
+      const axis = r.y + r.h - 18;
+      const hMax = r.h - 22;
+      const step = r.w / (n + 1);
+      for (let k = 0; k <= n; k++) {
+        const x = r.x + k * step;
+        const share = total ? (counts[k] ?? 0) / total : 0;
+        if (share > 0) {
+          g.fillStyle = theme.series[0]!;
+          roundRect(g, x + step * 0.16, axis - (share / max) * hMax, step * 0.68, (share / max) * hMax, 2);
+          g.fill();
+        }
+        if (exp) {
+          g.strokeStyle = theme.series[1]!;
+          g.lineWidth = 2;
+          g.setLineDash(total ? [] : [3, 3]);
+          g.strokeRect(x + step * 0.1, axis - (pmf[k]! / max) * hMax, step * 0.8, (pmf[k]! / max) * hMax);
+          g.setLineDash([]);
+        }
       }
-      g.font = `700 ${size}px ${theme.font}`;
-      g.fillStyle = fb?.color ?? theme.text;
-      for (const l of fbLines) {
-        g.fillText(l, card.x + 10, y);
-        y += size * 1.3;
+      g.strokeStyle = theme.muted;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(r.x, axis + 0.5);
+      g.lineTo(r.x + r.w, axis + 0.5);
+      g.stroke();
+      const every = step >= 17 ? 1 : 2;
+      for (let k = 0; k <= n; k += every) text(g, String(k), r.x + (k + 0.5) * step, axis + 11, { font: `600 12px ${theme.font}`, color: theme.muted });
+    }
+
+    function cards(wide: boolean): Card[] {
+      const theme = ctx.theme;
+      const n = N();
+      const stats = statsFromCounts(counts);
+      if (quiz()) {
+        const fb = feedback();
+        const rows: Row[] = [{ text: taskText().replace(/^[^:]*:\s*/, ''), big: true }];
+        rows.push(fb ? { text: fb.text, color: fb.color, bold: true, gap: 8 } : { text: ctx.t('emptyMsg'), muted: true, gap: 8 });
+        return [{ title: tr('cardTask', { q: p.q }), color: theme.series[3]!, rows }];
       }
+      const now: Row[] = stats.total
+        ? [
+            { label: ctx.t('balls'), text: fmt.num(stats.total, 0), big: true },
+            { label: ctx.t('mean'), text: rel(stats.mean), bold: true },
+          ]
+        : [{ text: ctx.t('empty'), muted: true }];
+      if (stats.total && lastPath) {
+        const path = lastPath.map((v) => ctx.t(v ? 'right' : 'left')).join(' ');
+        now.push({ label: ctx.t('lastBall'), text: tr('pathText', { path, k: lastBin }) });
+      }
+      const exp = showExpected();
+      const chart: Card = {
+        title: ctx.t(exp ? 'cardCompare' : 'cardShare'),
+        color: theme.series[1]!,
+        rows: [],
+        figure: { height: () => 130, paint: paintShares },
+      };
+      if (exp) chart.rows!.push({ text: `■ ${ctx.t('measured')}`, color: theme.series[0]!, bold: true }, { text: `□ ${ctx.t(stats.total ? 'expected' : 'preview')}`, color: theme.series[1]!, bold: true });
+      else if (!p.binomial && !ctx.hidden) chart.rows!.push({ text: ctx.t('switchHint'), muted: true });
+      if (!exp && !stats.total) chart.figure = undefined;
+      // Handy: eine kompakte Karte mit Zahlen und kleinem Diagramm
+      if (!wide) {
+        const rows: Row[] = stats.total ? [{ text: `${ctx.t('balls')} ${fmt.num(stats.total, 0)} · ${ctx.t('mean')} ${rel(stats.mean)}`, bold: true }] : [{ text: ctx.t('empty'), muted: true }];
+        if (exp) rows.push({ text: `■ ${ctx.t('measured')}   □ ${ctx.t(stats.total ? 'expected' : 'preview')}`, muted: true });
+        return [{ title: ctx.t(exp ? 'cardCompare' : 'cardNow'), color: theme.series[0]!, rows, figure: exp || stats.total ? { height: () => 76, paint: paintShares } : undefined }];
+      }
+      const list: Card[] = [{ title: ctx.t('cardNow'), color: theme.series[0]!, rows: now }];
+      if (chart.figure || chart.rows!.length) list.push(chart);
+      list.push({ title: ctx.t('cardNote'), color: theme.series[2]!, rows: [{ text: tr('noteText', { n, p: fmt.num(Pp(), 2) }) }], optional: true });
+      return list;
     }
 
     function updateReadouts(): void {
@@ -315,16 +385,14 @@ export default defineSimulation({
     function geometry(): Geometry {
       const w = surface.width;
       const h = surface.height;
-      const wide = w >= 640;
-      const board: Rect = wide ? { x: w * 0.06, y: 10, w: w * 0.88, h: h - 20 } : { x: 6, y: 6, w: w - 12, h: h - 12 };
+      const { plot } = splitLayout(w, h, 0.64);
+      const board: Rect = { x: plot.x + 4, y: plot.y + 6, w: plot.w - 8, h: plot.h - (isWide(w, h) ? 12 : 6) };
       const n = N();
       const binsH = board.h * 0.36;
-      // beim Üben Platz für die Aufgabenkarte oben lassen
-      const extra = p.mode === 'quiz' ? (w < 520 ? 66 : 44) : 0;
-      const pegArea = board.h - binsH - 56 - extra;
+      const pegArea = board.h - binsH - 56;
       const dx = Math.min((board.w - 24) / (n + 1.6), 64);
       const dy = Math.min(dx * 0.9, pegArea / Math.max(n, 1));
-      const top = board.y + 52 + extra;
+      const top = board.y + 52;
       const bottomPegs = top + (n - 1) * dy;
       const binsTop = bottomPegs + Math.max(18, dy * 0.6);
       const bins: Rect = { x: board.x + 10, y: binsTop, w: board.w - 20, h: board.y + board.h - 10 - binsTop };
@@ -403,6 +471,11 @@ export default defineSimulation({
       const img = ctx.images.get('ball');
       g.save();
       g.globalAlpha = alpha;
+      // Schatten hebt die Kugel vom Holz ab
+      g.fillStyle = 'rgba(40,24,8,0.28)';
+      g.beginPath();
+      g.arc(x + r * 0.22, y + r * 0.3, r * 0.94, 0, Math.PI * 2);
+      g.fill();
       if (img) {
         g.drawImage(img, x - r, y - r, r * 2, r * 2);
       } else {
@@ -604,6 +677,24 @@ export default defineSimulation({
 
       // Theorie: erwartete Anzahl je Fach und Glockenkurve
       const total = counts.reduce((s, c) => s + c, 0);
+      if (total === 0 && showExpected() && !quiz()) {
+        // blasse Umrisse der erwarteten Höhen (nur Form, noch keine Kugeln)
+        const pmf = Array.from({ length: n + 1 }, (_, k) => binomialPmf(n, k, Pp()));
+        const max = Math.max(...pmf);
+        g.save();
+        g.fillStyle = withAlpha(theme.series[1]!, 0.14);
+        g.strokeStyle = withAlpha(theme.series[1]!, 0.75);
+        g.lineWidth = 1.5;
+        g.setLineDash([5, 4]);
+        for (let k = 0; k <= n; k++) {
+          const h = (pmf[k]! / max) * (bins.h - 44);
+          if (h < 1.5) continue;
+          roundRect(g, binX(geo, k) - half * 0.78, bottom - h - 2, half * 1.56, h, 4);
+          g.fill();
+          g.stroke();
+        }
+        g.restore();
+      }
       if (total > 0 && p.binomial) {
         g.strokeStyle = theme.series[1]!;
         g.lineWidth = 3;
@@ -664,7 +755,7 @@ export default defineSimulation({
       }
       // Legende
       const items: [string, string][] = [];
-      if (p.binomial) items.push([tr('binomial', { n, p: fmt.num(Pp(), 2) }), theme.series[1]!]);
+      if (p.binomial) items.push([`${tr('binomial', { n, p: fmt.num(Pp(), 2) })}${total === 0 && showExpected() && !quiz() ? ` · ${ctx.t('preview')}` : ''}`, theme.series[1]!]);
       if (p.normal && n >= 2) items.push(['N(μ; σ²)', theme.series[2]!]);
       items.forEach(([label, color], i) => {
         const x = geo.board.x + 18;
@@ -807,6 +898,8 @@ export default defineSimulation({
         drawBins(geo, now);
         drawFlying(geo);
         if (quiz()) drawQuiz(geo);
+        const lay = splitLayout(surface.width, surface.height, 0.64);
+        drawCards(surface.g, ctx.theme, lay.col, cards(lay.wide));
         if (flying.length || queued > 0 || grow.running || pulse.some((q) => now - q.t < 400)) ctx.requestRender();
       },
 

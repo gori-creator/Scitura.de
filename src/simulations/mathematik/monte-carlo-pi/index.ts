@@ -22,19 +22,26 @@ const MAX_NEEDLES = 4000;
 /** Linienabstand der Nadel-Variante im Einheitsquadrat (vier Streifen). */
 const SPACING = 0.25;
 
-function layout(w: number, h: number): { field: Rect; chart: Rect } {
+/** Höhe der Rechnungskarte unter dem Diagramm. */
+const CARD_H = 92;
+
+function layout(w: number, h: number): { field: Rect; chart: Rect; card: Rect } {
   // Nebeneinander, sobald die Bühne breit genug oder deutlich breiter als hoch ist (iPad, Laptop)
   if (w >= 700 || w > h * 1.25) {
     const side = Math.min(h - 40, w * 0.46);
+    const chart = { x: side + 56, y: 12, w: w - side - 68, h: h - 24 - CARD_H - 8 };
     return {
       field: { x: 24, y: (h - side) / 2, w: side, h: side },
-      chart: { x: side + 56, y: 12, w: w - side - 68, h: h - 24 },
+      chart,
+      card: { x: chart.x, y: chart.y + chart.h + 8, w: chart.w, h: CARD_H },
     };
   }
-  const side = Math.min(w - 48, h * 0.54);
+  const side = Math.min(w - 48, h * 0.44);
+  const chart = { x: 8, y: side + 52, w: w - 16, h: h - side - 60 - CARD_H - 8 };
   return {
     field: { x: (w - side) / 2, y: 30, w: side, h: side },
-    chart: { x: 8, y: side + 52, w: w - 16, h: h - side - 60 },
+    chart,
+    card: { x: 8, y: chart.y + chart.h + 8, w: w - 16, h: CARD_H },
   };
 }
 
@@ -48,7 +55,7 @@ function layout(w: number, h: number): { field: Rect; chart: Rect } {
 export default defineSimulation({
   id: 'monte-carlo-pi',
   animated: true,
-  layout: { aspect: 1.8, aspectNarrow: 0.62 },
+  layout: { aspect: 1.8, aspectNarrow: 0.5 },
   groups: [
     { id: 'view', label: L('Anzeige', 'Display') },
     { id: 'anim', label: L('Automatisch', 'Automatic') },
@@ -117,6 +124,11 @@ export default defineSimulation({
       start: 'Punkte setzen, um zu beginnen',
       ghost: 'Beispielverlauf – deine Punkte ersetzen ihn',
       estimate: 'π ≈ 4 · k/n',
+      calc: 'Rechnung',
+      formula: 'π ≈ 4 · Treffer : alle',
+      formulaNeedle: 'π ≈ 2 · l · alle : Treffer',
+      formulaArea: 'Fläche A ≈ Treffer : alle',
+      preview: 'Vorschau (zählt nicht mit)',
       drawn: 'gezeichnet: die ersten {n} Punkte',
       drawnNeedles: 'gezeichnet: die ersten {n} Nadeln',
       cross: 'kreuzen',
@@ -144,6 +156,11 @@ export default defineSimulation({
       start: 'Add points to start',
       ghost: 'Example run – your points replace it',
       estimate: 'π ≈ 4 · k/n',
+      calc: 'Calculation',
+      formula: 'π ≈ 4 · hits : all',
+      formulaNeedle: 'π ≈ 2 · l · all : hits',
+      formulaArea: 'Area A ≈ hits : all',
+      preview: 'Preview (not counted)',
       drawn: 'drawn: the first {n} points',
       drawnNeedles: 'drawn: the first {n} needles',
       cross: 'cross',
@@ -737,6 +754,85 @@ export default defineSimulation({
       else if (!needle && stored < n) text(g, ctx.t('drawn').replace('{n}', fmt.num(stored, 0)), x + w / 2, y + h + 30, { font: `500 11px ${theme.font}`, color: theme.muted });
     }
 
+    /** Rechnung mit den aktuellen Zahlen: π ≈ 4 · Treffer : alle. */
+    function drawCalc(r: Rect): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      drawCard(g, r, theme, theme.series[0]!);
+      g.fillStyle = theme.series[0]!;
+      g.beginPath();
+      g.arc(r.x + 17, r.y + 18, 4.5, 0, Math.PI * 2);
+      g.fill();
+      const line = (value: string, y: number, size: number, weight: number, color: string, left = r.x + 14) => {
+        let s = size;
+        g.font = `${weight} ${s}px ${theme.font}`;
+        while (s > 12 && g.measureText(value).width > r.x + r.w - left - 12) g.font = `${weight} ${(s -= 0.5)}px ${theme.font}`;
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillStyle = color;
+        g.fillText(value, left, y);
+      };
+      line(ctx.t('calc'), r.y + 18, 13, 750, theme.text, r.x + 27);
+      const needle = p.mode === 'needle';
+      const area = p.mode === 'area';
+      line(ctx.t(needle ? 'formulaNeedle' : area ? 'formulaArea' : 'formula'), r.y + 44, 14, 600, theme.muted);
+      const est = estimateOf(k, n);
+      const kk = n ? fmt.num(k, 0) : '?';
+      const nn = n ? fmt.num(n, 0) : '?';
+      const lead = needle ? `π ≈ 2 · ${fmt.num(p.len, 1)} · ${nn} : ${kk}` : area ? `A ≈ ${kk} : ${nn}` : `π ≈ 4 · ${kk} : ${nn}`;
+      const exact = !needle && !area && n > 0 && estimateIsExact(k, n, 4);
+      const result = Number.isFinite(est) && n ? ` ${exact ? '=' : '≈'} ${exact ? fmt.num(est, 4) : fmt.fixed(est, 4)}` : '';
+      line(`${lead}${result}`, r.y + 70, 18, 750, theme.text);
+    }
+
+    /** Blasse Beispielpunkte bzw. -nadeln vor dem ersten Versuch (zählen nicht mit). */
+    function drawPreview(field: Rect): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const { x, y, w, h } = field;
+      const rnd = seededRandom(23);
+      const needle = p.mode === 'needle';
+      const count = needle ? 45 : 260;
+      const r = pointRadius(w);
+      g.save();
+      g.beginPath();
+      g.rect(x, y, w, h);
+      g.clip();
+      g.globalAlpha = 0.28;
+      for (let i = 0; i < count; i++) {
+        const px = rnd();
+        const py = rnd();
+        const a = rnd() * Math.PI;
+        const inside = hit(px, py, a);
+        const color = inside ? theme.series[0]! : theme.series[1]!;
+        const sx = x + px * w;
+        const sy = y + (1 - py) * h;
+        if (needle) {
+          const [hx, hy] = needleHalf(a, w);
+          g.strokeStyle = color;
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(sx - hx, sy - hy);
+          g.lineTo(sx + hx, sy + hy);
+          g.stroke();
+        } else {
+          g.fillStyle = color;
+          g.beginPath();
+          if (inside) g.arc(sx, sy, r, 0, Math.PI * 2);
+          else g.rect(sx - r * 0.9, sy - r * 0.9, r * 1.8, r * 1.8);
+          g.fill();
+        }
+      }
+      g.restore();
+      const label = ctx.t('preview');
+      g.font = `700 13px ${theme.font}`;
+      const tw = g.measureText(label).width + 20;
+      g.fillStyle = withAlpha(theme.bg, 0.94);
+      roundRect(g, x + (w - tw) / 2, y + h - 38, tw, 26, 13);
+      g.fill();
+      text(g, label, x + w / 2, y + h - 24, { font: `700 13px ${theme.font}`, color: theme.muted });
+    }
+
     function drawChart(): void {
       const theme = ctx.theme;
       const toX = (count: number) => (p.logScale ? Math.log10(count) : count);
@@ -816,13 +912,14 @@ export default defineSimulation({
         const ns = narrowChart ? 11 : 12;
         const hFont = `600 ${hs}px ${theme.font}`;
         const nFont = `normal ${ns}px ${theme.font}`;
-        const hl = wrapLines(hint, hFont);
+        // Im kleinen Diagramm (Handy) nur der kurze Vermerk, damit die Kurve sichtbar bleibt
+        const hl = r.h < 260 ? [] : wrapLines(hint, hFont);
         const nl = wrapLines(note, nFont);
         g.font = hFont;
-        let cw = Math.max(...hl.map((l) => g.measureText(l).width));
+        let cw = Math.max(0, ...hl.map((l) => g.measureText(l).width));
         g.font = nFont;
         cw = Math.max(cw, ...nl.map((l) => g.measureText(l).width)) + 24;
-        const ch = hl.length * hs * 1.3 + 6 + nl.length * ns * 1.35 + 18;
+        const ch = hl.length * hs * 1.3 + (hl.length ? 6 : 0) + nl.length * ns * 1.35 + 18;
         const cx0 = r.x + (r.w - cw) / 2;
         // über der Ziellinie samt ihrer Beschriftung (π, 1/3); ist dort kein Platz, darunter
         const ty0 = plot.py(target());
@@ -837,7 +934,7 @@ export default defineSimulation({
           g.fillText(line, cx0 + cw / 2, ty);
           ty += hs * 1.3;
         }
-        ty += 6;
+        if (hl.length) ty += 6;
         g.font = nFont;
         g.fillStyle = theme.muted;
         for (const line of nl) {
@@ -906,7 +1003,9 @@ export default defineSimulation({
         const { field } = layout(surface.width, surface.height);
         surface.begin();
         drawField(field, now);
+        if (!n) drawPreview(field);
         drawChart();
+        drawCalc(layout(surface.width, surface.height).card);
         if (queue > 0 || rings.length) ctx.requestRender();
       },
 

@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, type Card, type Row } from './cards';
 import {
   betaError,
   checkExercise,
@@ -56,8 +57,13 @@ const MAX_SAMPLES = 400;
  */
 export default defineSimulation({
   id: 'konfidenzintervall',
-  layout: { aspect: 1.6, aspectNarrow: 0.5 },
+  layout: { aspect: 1.6, aspectNarrow: 0.42 },
   dragHint: true,
+  images: {
+    clipboard: 'klemmbrett.webp',
+    jar: 'urne.webp',
+    dice: 'wuerfel.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -217,7 +223,7 @@ export default defineSimulation({
       gameAsk: 'Enthält dein Intervall das geheime p? Drücke „Auflösen“.',
       gameHit: 'Treffer! +{s} Punkte',
       gameMiss: 'Daneben – 0 Punkte. Auch das passiert bei γ manchmal.',
-      gameStats: '{r} Runden, {k} Treffer ({q})',
+      gameStats: 'Runden: {r}, Treffer: {k} ({q})',
       gameScore: '{s} Punkte',
       gameWidth: 'mittlere Intervallbreite {w}',
       testTitle: 'Hypothesentest: Passt die Beobachtung zu H₀?',
@@ -260,6 +266,38 @@ export default defineSimulation({
       k_prog: 'Prognoseintervall',
       k_size: 'Stichprobenumfang',
       k_test: 'Hypothesentest',
+      example: 'Beispiel – noch keine eigene Stichprobe',
+      exampleHidden: 'p ist verdeckt – ziehe Stichproben!',
+      confNote: 'Etwa {g} % der so berechneten Intervalle enthalten p. Ein einzelnes Intervall kann p auch verfehlen.',
+      inBand: '(p | h) liegt in der Ellipse: p ist mit h verträglich.',
+      outBand: '(p | h) liegt außerhalb: p passt nicht zu h.',
+      sData: 'Angaben',
+      sPred: 'Prognoseintervall',
+      sSamples: 'Stichproben',
+      sSigma: 'σ-Regeln',
+      sSample: 'Letzte Stichprobe',
+      sHits: 'Treffer',
+      sRate: 'Trefferquote im Verlauf',
+      sNote: 'Merke',
+      sTest: 'Passt die Beobachtung zu H₀?',
+      sDecision: 'Entscheidung',
+      sErr2: 'Fehler 2. Art',
+      sCoverAt: 'Bei p = {p}',
+      sCoverMean: 'Mittel über alle p',
+      sPoll: 'Deine Umfrage',
+      sScore: 'Punktekarte',
+      sRules: 'Regeln',
+      sEll: 'Konfidenzellipse',
+      sHoriz: 'Waagerecht: p gesucht',
+      sVert: 'Senkrecht: h vorhergesagt',
+      sQuad: 'Rechenweg',
+      sCalc: 'Rechnung',
+      sHalf: 'Halbe Breite',
+      sTable: 'Befragte je Genauigkeit',
+      pollHere: 'Dein Intervall erscheint hier',
+      yes: 'Ja',
+      no: 'Nein',
+      exNone: 'Noch keine Aufgabe geprüft.',
     },
     en: {
       canvas: 'Prediction and confidence intervals: distribution of the relative frequency, many samples with their intervals, the confidence ellipse and the required sample size.',
@@ -306,7 +344,7 @@ export default defineSimulation({
       gameAsk: 'Does your interval contain the secret p? Press “Reveal”.',
       gameHit: 'Hit! +{s} points',
       gameMiss: 'Missed – 0 points. With γ this happens sometimes.',
-      gameStats: '{r} rounds, {k} hits ({q})',
+      gameStats: 'Rounds: {r}, hits: {k} ({q})',
       gameScore: '{s} points',
       gameWidth: 'mean interval width {w}',
       testTitle: 'Hypothesis test: does the observation fit H₀?',
@@ -349,6 +387,38 @@ export default defineSimulation({
       k_prog: 'prediction interval',
       k_size: 'sample size',
       k_test: 'hypothesis test',
+      example: 'Example – no sample of your own yet',
+      exampleHidden: 'p is hidden – draw samples!',
+      confNote: 'About {g} % of the intervals computed this way contain p. A single interval can still miss p.',
+      inBand: '(p | h) lies inside the ellipse: p is compatible with h.',
+      outBand: '(p | h) lies outside: p does not fit h.',
+      sData: 'Data',
+      sPred: 'Prediction interval',
+      sSamples: 'Samples',
+      sSigma: 'σ rules',
+      sSample: 'Last sample',
+      sHits: 'Hits',
+      sRate: 'Hit rate over time',
+      sNote: 'Remember',
+      sTest: 'Does the data fit H₀?',
+      sDecision: 'Decision',
+      sErr2: 'Type II error',
+      sCoverAt: 'At p = {p}',
+      sCoverMean: 'Average over all p',
+      sPoll: 'Your poll',
+      sScore: 'Score card',
+      sRules: 'Rules',
+      sEll: 'Confidence ellipse',
+      sHoriz: 'Horizontal: find p',
+      sVert: 'Vertical: predict h',
+      sQuad: 'Working',
+      sCalc: 'Calculation',
+      sHalf: 'Half width',
+      sTable: 'People needed per accuracy',
+      pollHere: 'Your interval appears here',
+      yes: 'yes',
+      no: 'no',
+      exNone: 'No task checked yet.',
     },
   },
   mount(ctx) {
@@ -475,7 +545,7 @@ export default defineSimulation({
         const mw = Math.round(w * 0.62);
         return { main: { x: pad, y: pad, w: mw - pad, h: h - 2 * pad }, card: { x: mw + pad, y: pad, w: w - mw - 2 * pad, h: h - 2 * pad } };
       }
-      const mh = Math.round(h * 0.56);
+      const mh = Math.round(h * (p.mode === 'ex' ? 0.53 : 0.47));
       return { main: { x: pad, y: pad, w: w - 2 * pad, h: mh }, card: { x: pad, y: mh + 2 * pad, w: w - 2 * pad, h: h - mh - 3 * pad } };
     }
 
@@ -543,8 +613,8 @@ export default defineSimulation({
         g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
         for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
           const w = g.measureText(wd).width;
-          if (cx + w > x + maxW && cx > x + 20) {
-            cx = x + 12;
+          if (cx + w > x + maxW && cx > x + 8) {
+            cx = x;
             cy += s * 1.4;
           }
           g.fillStyle = sg.c ?? th().text;
@@ -587,7 +657,7 @@ export default defineSimulation({
       const stripH = Math.min(90, R.h * 0.26);
       plotArea = { x: R.x + 8, y: R.y + 30, w: R.w - 16, h: R.h - 38 - stripH };
       plot.setAxes({ x: { label: 'h' }, y: { label: 'P' } });
-      plot.setRange([x0, x1], [-ymax * 0.06, ymax * 1.18]);
+      plot.setRange([x0, x1], [-ymax * 0.11, ymax * 1.18]);
       plot.resize();
       plot.begin();
       plot.grid({ minor: false });
@@ -625,7 +695,8 @@ export default defineSimulation({
             ],
             { fill: P_COL(), alpha: t.dark ? 0.06 : 0.045 },
           );
-          plot.text(p.p + k * sdh, 0, `${k}σ`, { color: withAlpha(P_COL(), 0.9), size: 10, weight: '600', offset: [0, -8], halo: true });
+          // Beschriftung nur, wenn die σ-Bereiche breit genug sind (sonst überdecken sie sich)
+          if ((sdh / (x1 - x0)) * plotArea.w > 20) plot.text(p.p + k * sdh, 0, `${k}σ`, { color: withAlpha(P_COL(), 0.9), size: 12, weight: '600', offset: [0, -9], halo: true });
         }
         plot.fn((h) => normalPdf(h * p.n, mu, sd) * grow, { color: t.text, width: 2, alpha: 0.75 });
       }
@@ -633,8 +704,10 @@ export default defineSimulation({
       for (const e of iv) plot.vline(e, { color: BAD(), width: 2, dash: [6, 4] });
       plot.vline(p.p, { color: P_COL(), width: 2 });
       plot.text(p.p, ymax * 1.12, `p = ${N(p.p, 2)}`, { color: P_COL(), size: 12, weight: 'bold', halo: true });
-      plot.text(iv[0], ymax * 1.02, N(iv[0], 3), { color: BAD(), size: 11, weight: 'bold', align: 'right', offset: [-4, 0], halo: true });
-      plot.text(iv[1], ymax * 1.02, N(iv[1], 3), { color: BAD(), size: 11, weight: 'bold', align: 'left', offset: [4, 0], halo: true });
+      // Am linken Rand passt die Zahl nicht links neben die Linie
+      const leftTight = ((iv[0] - x0) / (x1 - x0)) * plotArea.w < 52;
+      if (!leftTight) plot.text(iv[0], ymax * 1.02, N(iv[0], 3), { color: BAD(), size: 12, weight: 'bold', align: 'right', offset: [-4, 0], halo: true });
+      plot.text(iv[1], ymax * 1.02, leftTight ? `[${N(iv[0], 3)}; ${N(iv[1], 3)}]` : N(iv[1], 3), { color: BAD(), size: 12, weight: 'bold', align: 'left', offset: [4, 0], halo: true });
       plot.end();
       // Stichproben als Punkte unterhalb, gestapelt je h
       const pr = plot.rect;
@@ -680,7 +753,7 @@ export default defineSimulation({
       const shown = Math.max(20, Math.min(100, Math.floor(plotArea.h / 4.2)));
       const list = samples.slice(-shown);
       plot.setAxes({ x: { label: 'p' }, y: { label: tr('axisSample') } });
-      plot.setRange([x0 - (x1 - x0) * 0.12, x1], [-shown * 0.06, shown + 1.5]);
+      plot.setRange([x0 - (x1 - x0) * 0.12, x1], [-shown * 0.1, shown + 1.5]);
       plot.resize();
       plot.begin();
       plot.grid({ minor: false });
@@ -689,6 +762,7 @@ export default defineSimulation({
         plot.vline(p.p, { color: P_COL(), width: 2.4 });
         plot.text(p.p, shown + 0.6, `${tr('truth')} = ${N(p.p, 2)}`, { color: P_COL(), size: 12, weight: 'bold', halo: true, offset: [0, -6] });
       }
+      if (!samples.length) drawExample(shown);
       // neueste oben
       list.forEach((s, idx) => {
         const row = shown - (list.length - 1 - idx);
@@ -701,6 +775,7 @@ export default defineSimulation({
         plot.point(s.h, y, { color: col, radius: list.length > 60 ? 1.8 : 2.8 });
       });
       plot.end();
+      if (!samples.length) exampleLabel(g);
       // Kugeln
       const bx = R.x + 14;
       const by = top + 2;
@@ -711,6 +786,45 @@ export default defineSimulation({
         const last = samples[samples.length - 1];
         if (last) segLine(g, [{ s: tr('last', { k: last.k, n: p.n, h: N(last.h, 3) }), c: t.text, w: 600 }], bx, by + bh + 10, bw, 12.5);
       } else segLine(g, [{ s: tr('noSample'), c: t.muted }], bx, by + 18, bw, 13);
+    }
+
+    /** Darf das Bild Beispiele um das wahre p zeichnen? (sonst verriete es, wo p liegt) */
+    const examplesAllowed = () => p.show;
+    /** Feste Abweichungen in Vielfachen von σ (zwei Intervalle verfehlen p). */
+    const EXAMPLE_OFFSETS = [-0.4, 0.9, -1.2, 0.2, 2.4, -0.7, 0.5, -0.1, 1.1, -1.6, 0.6, -2.3];
+
+    function drawExample(shown: number): void {
+      if (!examplesAllowed()) return;
+      const sd = Math.sqrt((p.p * (1 - p.p)) / p.n);
+      EXAMPLE_OFFSETS.forEach((off, i) => {
+        const h = clamp(Math.round((p.p + off * sd) * p.n), 0, p.n) / p.n;
+        const iv = confInterval(method(), h, p.n, z());
+        const col = withAlpha(p.p >= iv[0] && p.p <= iv[1] ? GOOD() : BAD(), 0.32);
+        const y = shown * (0.06 + (0.68 * i) / (EXAMPLE_OFFSETS.length - 1));
+        plot.segment([iv[0], y], [iv[1], y], { color: col, width: 4 });
+        plot.point(h, y, { color: col, radius: 3.4 });
+      });
+    }
+
+    /** Deutlicher Hinweis über dem Diagramm: Das sind nur Beispiele. */
+    function exampleLabel(g: CanvasRenderingContext2D): void {
+      const t = th();
+      const label = ctx.t(examplesAllowed() ? 'example' : 'exampleHidden');
+      g.save();
+      g.font = `700 13px ${t.font}`;
+      const w = g.measureText(label).width + 20;
+      const cx = plotArea.x + plotArea.w / 2;
+      const cy = plotArea.y + plotArea.h * (examplesAllowed() ? 0.14 : 0.45);
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, cx - w / 2, cy - 13, w, 26, 13);
+      g.fill();
+      g.strokeStyle = withAlpha(P_COL(), 0.6);
+      g.stroke();
+      g.fillStyle = P_COL();
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(label, cx, cy + 0.5);
+      g.restore();
     }
 
     /** Kugeln einer Stichprobe in 2 bis 4 Reihen; liefert die Höhe. */
@@ -745,7 +859,7 @@ export default defineSimulation({
       const side = Math.min(R.w - 30, R.h - 50);
       plotArea = { x: R.x + (R.w - side) / 2, y: R.y + 34, w: side, h: side };
       plot.setAxes({ x: { label: 'p' }, y: { label: 'h' } });
-      plot.setRange([-0.06, 1.03], [-0.06, 1.03]);
+      plot.setRange([-0.09, 1.03], [-0.08, 1.03]);
       plot.resize();
       plot.begin();
       plot.grid({ minor: true });
@@ -810,264 +924,457 @@ export default defineSimulation({
     /* Ansicht: Spiel                                                  */
     /* -------------------------------------------------------------- */
 
+    /** Kugel mit Glanzpunkt (Ja = blau, Nein = grau). */
+    function ball(g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string): void {
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.beginPath();
+      g.arc(x - r * 0.32, y - r * 0.34, r * 0.3, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    /** Urne mit den Antworten der Umfrage: höchstens 200 Kugeln, Anteil wie in der Stichprobe. */
+    function drawJar(g: CanvasRenderingContext2D, B: Rect): void {
+      const t = th();
+      const img = ctx.images.get('jar');
+      const count = current ? Math.min(lastDraws.length, 200) : 70;
+      const inner: Rect = { x: B.x + B.w * 0.09, y: B.y + B.h * 0.3, w: B.w * 0.82, h: B.h * 0.62 };
+      const r = clamp(Math.sqrt((inner.w * inner.h) / (count * 4.4)), 2.5, 10);
+      const per = Math.max(1, Math.floor(inner.w / (r * 2.1)));
+      for (let i = 0; i < count; i++) {
+        const row = Math.floor(i / per);
+        const x = inner.x + r + (i % per) * r * 2.1 + (row % 2 ? r * 0.5 : 0);
+        const y = inner.y + inner.h - r - row * r * 1.9;
+        if (y < B.y + B.h * 0.12) break;
+        ball(g, x, y, r, current && lastDraws[i] ? H_COL() : withAlpha(t.muted, 0.65));
+      }
+      if (img) g.drawImage(img, B.x, B.y, B.w, B.h);
+      else {
+        g.strokeStyle = withAlpha(t.text, 0.55);
+        g.lineWidth = 2.5;
+        roundRect(g, B.x + 4, B.y + B.h * 0.1, B.w - 8, B.h * 0.88, 18);
+        g.stroke();
+        roundRect(g, B.x + B.w * 0.15, B.y, B.w * 0.7, B.h * 0.1, 4);
+        g.stroke();
+      }
+    }
+
+    /** Klemmbrett (Foto oder gezeichnet). */
+    function drawClipboard(g: CanvasRenderingContext2D, B: Rect): void {
+      const img = ctx.images.get('clipboard');
+      if (img) {
+        const s = Math.min(B.w / img.width, B.h / img.height);
+        g.drawImage(img, B.x + (B.w - img.width * s) / 2, B.y + (B.h - img.height * s) / 2, img.width * s, img.height * s);
+        return;
+      }
+      const t = th();
+      const w = Math.min(B.w, B.h * 0.75);
+      const x = B.x + (B.w - w) / 2;
+      g.fillStyle = withAlpha(BAR(), 0.35);
+      roundRect(g, x, B.y, w, B.h, 8);
+      g.fill();
+      g.fillStyle = t.bg;
+      roundRect(g, x + w * 0.1, B.y + B.h * 0.12, w * 0.8, B.h * 0.8, 3);
+      g.fill();
+      g.strokeStyle = t.muted;
+      g.lineWidth = 1.5;
+      for (let i = 0; i < 5; i++) {
+        const y = B.y + B.h * (0.22 + i * 0.14);
+        g.strokeRect(x + w * 0.18, y, w * 0.1, w * 0.1);
+        g.beginPath();
+        g.moveTo(x + w * 0.38, y + w * 0.05);
+        g.lineTo(x + w * 0.8, y + w * 0.05);
+        g.stroke();
+      }
+    }
+
     function drawGame(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       const titleH = segLine(g, [{ s: tr('gameTitle'), c: t.muted, w: 700 }], R.x + 14, R.y + 16, R.w - 28, 13);
       const top = R.y + 10 + titleH;
-      // Kugeln der Umfrage
-      const nShow = Math.min(lastDraws.length, 200);
-      const bw = R.w - 28;
-      let y = top;
-      if (nShow) y += drawBalls(g, R.x + 14, y, bw, nShow) + 8;
+      // Szene: Urne mit den Antworten, Klemmbrett, Anzahl der Stimmen
+      const sh = Math.round(clamp(R.h * 0.42, 90, 210));
+      const jw = Math.min(sh * 1.128, R.w * 0.46);
+      const jh = jw / 1.128;
+      drawJar(g, { x: R.x + 16, y: top + (sh - jh), w: jw, h: jh });
+      const restX = R.x + 16 + jw + 14;
+      const restW = R.x + R.w - 14 - restX;
+      const clipH = Math.min(sh * 0.62, restW * 0.75);
+      drawClipboard(g, { x: restX, y: top, w: restW, h: clipH });
+      const ly = top + clipH + 16;
+      g.save();
+      g.font = `700 14px ${t.font}`;
+      g.textBaseline = 'middle';
+      g.textAlign = 'left';
+      const yes = current ? `${current.k}` : '?';
+      const no = current ? `${current.n - current.k}` : '?';
+      let lx = restX + 4;
+      for (const [label, value, col] of [
+        [ctx.t('yes'), yes, H_COL()],
+        [ctx.t('no'), no, withAlpha(t.muted, 0.8)],
+      ] as const) {
+        ball(g, lx + 6, ly, 6, col);
+        g.fillStyle = t.text;
+        const txt = `${label}: ${value}`;
+        g.fillText(txt, lx + 18, ly);
+        lx += g.measureText(txt).width + 34;
+      }
+      g.restore();
       // Zahlenstrahl 0 … 1 mit Intervall und (nach dem Auflösen) geheimem p
-      plotArea = { x: R.x + 8, y: y + 10, w: R.w - 16, h: Math.min(220, R.y + R.h - y - 40) };
+      const y0 = top + sh + 8;
+      plotArea = { x: R.x + 8, y: y0, w: R.w - 16, h: R.y + R.h - y0 - 8 };
       plot.setAxes({ x: { label: 'p' }, y: { label: '' } });
-      plot.setRange([-0.04, 1.02], [-0.5, 2]);
+      plot.setRange([-0.04, 1.02], [-0.55, 2]);
       plot.resize();
       plot.begin();
-      // eigener Zahlenstrahl von 0 bis 1
-      plot.segment([0, 0], [1, 0], { color: th().axis, width: 1.6 });
+      plot.segment([0, 0], [1, 0], { color: th().axis, width: 2.2 });
       for (let k = 0; k <= 10; k++) {
-        plot.segment([k / 10, -0.08], [k / 10, 0.08], { color: th().axis, width: 1.2 });
-        if (k % 2 === 0) plot.text(k / 10, 0, N(k / 10, 1), { color: th().muted, size: 11, offset: [0, 14], halo: false });
+        plot.segment([k / 10, -0.1], [k / 10, 0.1], { color: th().axis, width: 1.4 });
+        if (k % 2 === 0) plot.text(k / 10, 0, N(k / 10, 1), { color: th().muted, size: 13, offset: [0, 18], halo: false });
       }
       if (current) {
         const c = current;
-        plot.segment([c.iv[0], 0.8], [c.iv[1], 0.8], { color: H_COL(), width: 7 });
-        plot.point(c.k / c.n, 0.8, { color: t.text, radius: 4 });
-        plot.text(c.iv[0], 0.8, N(c.iv[0], 3), { color: H_COL(), size: 12, weight: 'bold', offset: [-6, -14], align: 'right', halo: true });
-        plot.text(c.iv[1], 0.8, N(c.iv[1], 3), { color: H_COL(), size: 12, weight: 'bold', offset: [6, -14], align: 'left', halo: true });
+        plot.segment([c.iv[0], 0.75], [c.iv[1], 0.75], { color: H_COL(), width: 14 });
+        for (const e of c.iv) plot.segment([e, 0.45], [e, 1.05], { color: H_COL(), width: 3 });
+        plot.point(c.k / c.n, 0.75, { color: t.text, radius: 5 });
+        plot.text(c.iv[0], 1.05, N(c.iv[0], 3), { color: H_COL(), size: 13, weight: 'bold', offset: [-4, -8], align: 'right', halo: true });
+        plot.text(c.iv[1], 1.05, N(c.iv[1], 3), { color: H_COL(), size: 13, weight: 'bold', offset: [4, -8], align: 'left', halo: true });
         if (c.revealed) {
           const a = revealTw.running ? revealTw.value : 1;
           const col = c.hit ? GOOD() : BAD();
-          plot.segment([c.secret, 1.8 - a], [c.secret, 1.8], { color: col, width: 3 });
-          plot.point(c.secret, 1.8 - a, { color: col, radius: 6 });
-          if (a >= 0.999) plot.text(c.secret, 1.6, `p = ${N(c.secret, 3)}`, { color: col, size: 13, weight: 'bold', offset: [8, 0], align: 'left', halo: true });
-        } else plot.text(0.5, 1.6, '?', { color: P_COL(), size: 22, weight: 'bold', halo: true });
+          plot.segment([c.secret, 0], [c.secret, 1.8 - a * 0.2], { color: col, width: 3, dash: [5, 3] });
+          plot.point(c.secret, 1.8 - a * 0.2, { color: col, radius: 7 });
+          if (a >= 0.999) plot.text(c.secret, 1.6, `p = ${N(c.secret, 3)}`, { color: col, size: 14, weight: 'bold', offset: [12, 0], align: c.secret > 0.7 ? 'right' : 'left', halo: true });
+        } else plot.text(0.5, 1.65, '?', { color: P_COL(), size: 28, weight: 'bold', halo: true });
+      } else {
+        plot.segment([0.3, 0.75], [0.62, 0.75], { color: withAlpha(H_COL(), 0.18), width: 14 });
+        plot.text(0.46, 1.15, ctx.t('pollHere'), { color: th().muted, size: 13, weight: '600', halo: true });
+        plot.text(0.5, 1.6, '?', { color: P_COL(), size: 28, weight: 'bold', halo: true });
       }
       plot.end();
-      // Verlauf der Runden als Leiste
-      const hy = plotArea.y + plotArea.h + 18;
-      const last = rounds.slice(-24);
-      const cell = Math.min(26, (R.w - 28) / 24);
-      last.forEach((r, i) => {
-        g.fillStyle = withAlpha(r.hit ? GOOD() : BAD(), 0.85);
-        roundRect(g, R.x + 14 + i * cell, hy, cell - 3, 12, 3);
-        g.fill();
-      });
     }
 
     /* -------------------------------------------------------------- */
-    /* Karte                                                           */
+    /* Karten                                                          */
     /* -------------------------------------------------------------- */
 
-    function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
-      const t = th();
-      drawCard(g, R, t, BAR());
-      const x = R.x + 16;
-      const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : R.w < 440 ? 14 : 15;
-      let y = R.y + 22;
-      const zz = z();
-      const line = (segs: Seg[], d = 0) => (y += segLine(g, segs, x, y, maxW, size + d));
-      if (p.mode === 'ex') {
-        line([{ s: ctx.t('exTitle'), c: BAR(), w: 800 }], 0);
-        line([{ s: ctx.t('exHow'), c: t.muted }], -2);
-        y += 4;
-        if (exResult) {
-          if (exResult.got.length !== exTask.answer.length) line([{ s: tr('exFormat', { n: exTask.answer.length }), c: BAD(), w: 700 }], -1);
-          else if (exResult.ok) line([{ s: ctx.t('exOk'), c: GOOD(), w: 800 }], 1);
-          else {
-            line([{ s: ctx.t('exNo'), c: BAD(), w: 700 }], -1);
-            line([{ s: ctx.t(`hint_${exTask.kind}`), c: t.muted }], -2);
-          }
-          if (!exResult.ok && exTries >= 2) line([{ s: `${ctx.t('exSol')}: ${exTask.answer.map(fmtAns).join('; ')}`, c: t.text, w: 700 }], -1);
-        }
-        if (exScore.all) line([{ s: tr('exScore', { k: exScore.right, n: exScore.all }), c: t.muted, w: 600 }], -2);
-        return;
+    /** Kleine Tabelle als Kartenzeichnung; `highlight` hinterlegt eine Zeile. */
+    function tableFigure(rows: Seg[][], widths: number[], highlight = -1): NonNullable<Card['figure']> {
+      const rh = 18;
+      return {
+        height: () => rows.length * rh,
+        paint: (r) => {
+          const g = surface.g;
+          rows.forEach((cells, i) => {
+            const cy = r.y + i * rh + rh / 2;
+            if (i === highlight) {
+              g.fillStyle = withAlpha(BAD(), th().dark ? 0.18 : 0.09);
+              g.fillRect(r.x - 4, cy - rh / 2, r.w + 8, rh);
+            }
+            let cx = r.x;
+            cells.forEach((c, j) => {
+              g.font = `${c.w ?? 500} 12.5px ${th().font}`;
+              g.fillStyle = c.c ?? th().text;
+              g.textAlign = 'left';
+              g.textBaseline = 'middle';
+              g.fillText(c.s, cx, cy);
+              cx += r.w * widths[j]!;
+            });
+          });
+        },
+      };
+    }
+
+    /** Punktereihe: ein Kreis je Runde bzw. Aufgabe (grün getroffen, rot daneben). */
+    function dotFigure(list: boolean[]): NonNullable<Card['figure']> {
+      return {
+        height: (w) => Math.max(1, Math.ceil(list.length / Math.floor((w + 4) / 20))) * 20,
+        paint: (r) => {
+          const g = surface.g;
+          const per = Math.floor((r.w + 4) / 20);
+          list.forEach((ok, i) => {
+            const cx = r.x + (i % per) * 20 + 8;
+            const cy = r.y + Math.floor(i / per) * 20 + 10;
+            g.fillStyle = ok ? GOOD() : BAD();
+            g.beginPath();
+            g.arc(cx, cy, 8, 0, Math.PI * 2);
+            g.fill();
+            g.strokeStyle = th().bg;
+            g.lineWidth = 2;
+            g.beginPath();
+            if (ok) {
+              g.moveTo(cx - 3.5, cy);
+              g.lineTo(cx - 1, cy + 3);
+              g.lineTo(cx + 4, cy - 3);
+            } else {
+              g.moveTo(cx - 3, cy - 3);
+              g.lineTo(cx + 3, cy + 3);
+              g.moveTo(cx + 3, cy - 3);
+              g.lineTo(cx - 3, cy + 3);
+            }
+            g.stroke();
+          });
+        },
+      };
+    }
+
+    const laplaceRow = (): Row => {
+      const ok = laplaceOk(p.n, p.p);
+      const s = Math.sqrt(p.n * p.p * (1 - p.p));
+      return ok ? { text: tr('laplaceGood'), muted: true } : { text: tr('laplaceBad', { s: N(s, 2) }), color: BAD(), bold: true };
+    };
+
+    const legendRows = (a: string, b: string): Row[] => [
+      { text: `● ${a}`, color: GOOD(), bold: true },
+      { text: `● ${b}`, color: BAD(), bold: true },
+    ];
+
+    /** Am Handy dürfen nachrangige Karten wegfallen, wenn der Platz nicht reicht. */
+    function cardList(isWideStage: boolean): Card[] {
+      const list = allCards(isWideStage);
+      // Handy, Test: Hypothesen stehen mit in der Entscheidungskarte
+      if (!isWideStage && p.mode === 'test') {
+        const head = list.shift()!;
+        list[0]!.rows!.unshift(...head.rows!);
       }
+      if (!isWideStage) for (let i = p.mode === 'prog' ? 3 : 2; i < list.length; i++) list[i]!.optional = true;
+      return list;
+    }
+
+    function allCards(isWideStage: boolean): Card[] {
+      const zz = z();
+      const basics = `n = ${fmt.num(p.n, 0)},  γ = ${p.level} %,  z = ${N(zz, 2)}`;
+      if (p.mode === 'ex') return exCards();
       if (p.mode === 'test') {
         const k = kObs();
         const op = p.side === 'right' ? '>' : p.side === 'left' ? '<' : '≠';
-        line([{ s: ctx.t('testTitle'), c: BAR(), w: 800 }], 0);
-        line([{ s: `${tr('h0', { p: N(p.p0, 2) })},  ${tr('h1', { op, p: N(p.p0, 2) })},  n = ${p.n},  α = ${p.alpha} %`, c: t.text, w: 700 }], -0.5);
         const parts: string[] = [];
         if (region.lo >= 0) parts.push(`{0, …, ${region.lo}}`);
         if (region.hi <= p.n) parts.push(`{${region.hi}, …, ${p.n}}`);
-        line([{ s: `${ctx.t('region')}: `, c: t.muted }, { s: parts.join(' ∪ ') || '∅', c: BAD(), w: 800 }], -0.5);
-        line([{ s: tr('alphaReal', { a: pct(region.alpha) }), c: region.alpha > alphaNow() + 1e-9 ? BAD() : t.muted, w: region.alpha > alphaNow() + 1e-9 ? 700 : 500 }], -1.5);
-        if (p.own && p.side !== 'two') line([{ s: tr('ownRule', { op: p.side === 'right' ? '≥' : '≤', k: p.side === 'right' ? region.hi : region.lo }), c: BAD(), w: 600 }], -1.5);
-        y += 4;
         const rej = rejects(k, region);
-        line([{ s: tr(rej ? 'reject' : 'keep', { k }), c: rej ? BAD() : BAR(), w: 800 }], 0);
-        line([{ s: tr('pval', { v: pct(pValue(p.n, p.p0, k, p.side as Side)) }), c: t.text, w: 600 }], -1);
-        y += 4;
+        const tooLarge = region.alpha > alphaNow() + 1e-9;
+        const decision: Row[] = [
+          { label: `${ctx.t('region')}:`, text: parts.join(' ∪ ') || '∅', color: BAD(), bold: true },
+          { text: tr('alphaReal', { a: pct(region.alpha) }), muted: !tooLarge, color: tooLarge ? BAD() : undefined, bold: tooLarge },
+        ];
+        if (p.own && p.side !== 'two') decision.push({ text: tr('ownRule', { op: p.side === 'right' ? '≥' : '≤', k: p.side === 'right' ? region.hi : region.lo }), color: BAD() });
+        decision.push({ text: tr(rej ? 'reject' : 'keep', { k }), color: rej ? BAD() : BAR(), bold: true, gap: 4 });
+        decision.push({ text: tr('pval', { v: pct(pValue(p.n, p.p0, k, p.side as Side)) }) });
         const b = betaError(p.n, p.p, region);
-        line([{ s: tr('beta', { p: N(p.p, 2), b: pct(b) }), c: GOOD(), w: 700 }], -1);
-        line([{ s: tr('power', { v: pct(1 - b) }), c: t.muted }], -1.5);
+        const err: Row[] = [{ text: tr('beta', { p: N(p.p, 2), b: pct(b) }), color: GOOD(), bold: true }];
+        if (isWideStage || !simRun) err.push({ text: tr('power', { v: pct(1 - b) }), muted: true });
         if (simRun) {
-          y += 4;
-          line([{ s: tr('simRes', { r: simRun.rej, n: simRun.k.length, p: N(p.p, 2), e: pct(1 - b) }), c: t.text, w: 700 }], -1);
-          line([{ s: ctx.t(Math.abs(p.p - p.p0) < 1e-9 ? 'simAlpha' : 'simPower'), c: t.muted }], -1.5);
+          err.push({ text: tr('simRes', { r: simRun.rej, n: simRun.k.length, p: N(p.p, 2), e: pct(1 - b) }), bold: true, gap: 4 });
+          if (isWideStage) err.push({ text: ctx.t(Math.abs(p.p - p.p0) < 1e-9 ? 'simAlpha' : 'simPower'), muted: true });
         }
-        y += 4;
-        line([{ s: ctx.t(p.own ? 'ownG' : 'testG'), c: t.muted }], -2);
-        return;
+        return [
+          { title: ctx.t('sTest'), color: BAR(), rows: [{ text: `${tr('h0', { p: N(p.p0, 2) })},  ${tr('h1', { op, p: N(p.p0, 2) })}`, bold: true }, { text: `n = ${p.n},  α = ${p.alpha} %`, muted: true }] },
+          { title: ctx.t('sDecision'), color: BAD(), rows: decision },
+          { title: ctx.t('sErr2'), color: GOOD(), rows: err },
+          { title: ctx.t('sNote'), color: P_COL(), rows: [{ text: ctx.t(p.own ? 'ownG' : 'testG'), muted: true }], optional: true },
+        ];
       }
       if (p.mode === 'cover') {
         const c = coverData();
         const at = c.reduce((best, q) => (Math.abs(q.p - p.p) < Math.abs(best.p - p.p) ? q : best), c[0]!);
         const mean = (key: 'wald' | 'wilson') => c.reduce((sum, q) => sum + q[key], 0) / c.length;
-        line([{ s: ctx.t('coverTitle').replace('95', p.level), c: BAR(), w: 800 }], 0);
-        line([{ s: `n = ${fmt.num(p.n, 0)},  γ = ${p.level} %`, c: t.text, w: 700 }], -0.5);
-        line([{ s: tr('coverAt', { p: N(p.p, 2), w: pct(at.wald), e: pct(at.wilson) }), c: t.text, w: 600 }], -1);
-        line([{ s: ctx.lang === 'de' ? `Mittel über alle p: Näherung ${pct(mean('wald'))}, Ellipse ${pct(mean('wilson'))}` : `average over all p: approximation ${pct(mean('wald'))}, ellipse ${pct(mean('wilson'))}`, c: t.muted }], -1.5);
-        y += 4;
-        line([{ s: ctx.t('coverG'), c: t.muted }], -2);
-        return;
+        const de = ctx.lang === 'de';
+        return [
+          {
+            title: tr('sCoverAt', { p: N(p.p, 2) }),
+            color: P_COL(),
+            rows: [
+              { text: `n = ${fmt.num(p.n, 0)},  γ = ${p.level} %`, muted: true },
+              { label: de ? 'Näherung' : 'approximation', text: pct(at.wald), color: BAD(), bold: true, big: true },
+              { label: de ? 'Ellipse' : 'ellipse', text: pct(at.wilson), color: GOOD(), bold: true, big: true },
+            ],
+          },
+          {
+            title: ctx.t('sCoverMean'),
+            color: BAR(),
+            rows: [
+              { label: de ? 'Näherung' : 'approximation', text: pct(mean('wald')), color: BAD(), bold: true },
+              { label: de ? 'Ellipse' : 'ellipse', text: pct(mean('wilson')), color: GOOD(), bold: true },
+            ],
+          },
+          { title: ctx.t('sNote'), color: GOOD(), rows: [{ text: ctx.t('coverG'), muted: true }] },
+        ];
       }
-      line([{ s: `n = ${fmt.num(p.n, 0)},  γ = ${p.level} %,  z = ${N(zz, 2)}`, c: t.text, w: 700 }], 1);
       if (p.mode === 'prog') {
         const s = Math.sqrt((p.p * (1 - p.p)) / p.n);
         const iv = predictionInterval(p.p, p.n, zz);
-        line([{ s: `p = ${N(p.p, 2)}`, c: P_COL(), w: 700 }]);
-        line([{ s: tr('sigma', { s: N(s, 4) }), c: t.text }]);
-        line([{ s: tr('prog', { a: N(iv[0], 3), b: N(iv[1], 3) }), c: BAD(), w: 700 }]);
-        line([{ s: tr('count', { a: N(iv[0] * p.n, 1), b: N(iv[1] * p.n, 1) }), c: t.muted }], -1);
-        y += 6;
         const P = probInside(p.n, p.p, iv, pmf);
-        line([{ s: tr('exactIn', { q: pct(P) }), c: t.text }], -1);
+        const smp: Row[] = [];
         if (samples.length) {
           const k = samples.filter((q) => q.hit).length;
-          line([{ s: tr('inside', { k, n: samples.length, q: pct(k / samples.length) }), c: GOOD(), w: 700 }], -0.5);
-          legend(x, y + 4, maxW, size, tr('inLabel'), tr('outLabel'));
-          y += size * 1.6;
-        }
-        // Sigma-Regeln: exakt gegen Näherung
-        if (p.gauss) {
-          y += 6;
-          const tab = sigmaTable(p.n, p.p, pmf);
-          const cw = [maxW * 0.36, maxW * 0.32, maxW * 0.32];
-          const row = (cells: Seg[]) => {
-            let cx = x;
-            cells.forEach((c, i) => {
-              segLine(g, [c], cx, y, cw[i]! - 4, size - 2);
-              cx += cw[i]!;
-            });
-            y += size * 1.4;
-          };
-          row([{ s: tr('sigmaHead'), c: t.muted, w: 700 }, { s: tr('exactCol'), c: t.muted, w: 700 }, { s: tr('ruleCol'), c: t.muted, w: 700 }]);
-          for (const r of tab) row([{ s: `μ ± ${r.k}σ`, c: P_COL(), w: 700 }, { s: pct(r.exact), c: t.text, w: 600 }, { s: pct(r.approx), c: t.muted }]);
-        }
-        laplace(x, maxW, size);
-        return;
+          smp.push({ text: tr('inside', { k, n: samples.length, q: pct(k / samples.length) }), color: GOOD(), bold: true }, ...(isWideStage ? legendRows(tr('inLabel'), tr('outLabel')) : []));
+        } else smp.push({ text: ctx.t('noSample'), muted: true });
+        const tab = sigmaTable(p.n, p.p, pmf);
+        const list: Card[] = [
+          { title: ctx.t('sData'), color: BAR(), rows: [{ text: basics, bold: true }, { text: `p = ${N(p.p, 2)}`, color: P_COL(), bold: true }, { text: tr('sigma', { s: N(s, 4) }) }, laplaceRow()] },
+          {
+            title: ctx.t('sPred'),
+            color: BAD(),
+            rows: [
+              { text: tr('prog', { a: N(iv[0], 3), b: N(iv[1], 3) }), color: BAD(), bold: true },
+              { text: tr('count', { a: N(iv[0] * p.n, 1), b: N(iv[1] * p.n, 1) }), muted: true },
+              { text: tr('exactIn', { q: pct(P) }) },
+            ],
+          },
+          { title: ctx.t('sSamples'), color: GOOD(), rows: smp },
+        ];
+        if (p.gauss)
+          list.push({
+            title: ctx.t('sSigma'),
+            color: P_COL(),
+            optional: true,
+            figure: tableFigure(
+              [
+                [{ s: tr('sigmaHead'), c: th().muted, w: 700 }, { s: tr('exactCol'), c: th().muted, w: 700 }, { s: tr('ruleCol'), c: th().muted, w: 700 }],
+                ...tab.map((r) => [{ s: `μ ± ${r.k}σ`, c: P_COL(), w: 700 }, { s: pct(r.exact), w: 600 }, { s: pct(r.approx), c: th().muted }]),
+              ],
+              [0.36, 0.32, 0.32],
+            ),
+          });
+        return list;
       }
       if (p.mode === 'conf') {
         const last = samples[samples.length - 1];
+        const lastRows: Row[] = [{ text: basics, bold: true }];
         if (last) {
-          line([{ s: `h = ${N(last.h, 3)}`, c: H_COL(), w: 700 }]);
-          const f = method() === 'wald' ? 'waldF' : 'wilsonF';
-          line([{ s: tr(f, { a: N(last.iv[0], 3), b: N(last.iv[1], 3) }), c: t.text, w: 600 }], -0.5);
-        } else line([{ s: tr('noSample'), c: t.muted }], -1);
-        y += 6;
-        if (!p.show) {
-          line([{ s: tr('hidden'), c: t.muted, w: 600 }], -0.5);
-          return;
+          lastRows.push({ text: `h = ${N(last.h, 3)}`, color: H_COL(), bold: true });
+          lastRows.push({ text: tr(method() === 'wald' ? 'waldF' : 'wilsonF', { a: N(last.iv[0], 3), b: N(last.iv[1], 3) }) });
         }
-        if (samples.length) {
-          const k = samples.filter((q) => q.hit).length;
-          line([{ s: tr('hits', { k, n: samples.length, q: pct(k / samples.length) }), c: GOOD(), w: 700 }]);
-          legend(x, y + 4, maxW, size, tr('hitLabel'), tr('missLabel'));
-          y += size * 1.6;
+        lastRows.push(laplaceRow());
+        const list: Card[] = [{ title: ctx.t(last ? 'sSample' : 'sData'), color: H_COL(), rows: lastRows }];
+        if (!p.show) {
+          list.push({ title: ctx.t('sHits'), color: GOOD(), rows: [{ text: ctx.t('hidden'), muted: true, bold: true }] });
+          return list;
         }
         const cov = coverage(method(), p.n, p.p, zz, pmf);
-        line([{ s: tr('cover', { q: pct(cov) }), c: t.muted }], -1);
-        const bottom = R.y + R.h - size * 2.4;
-        if (samples.length > 1 && bottom - y > 80) drawRate(g, { x: x - 4, y: y + 8, w: maxW + 8, h: Math.min(150, bottom - y - 12) }, cov);
-        laplace(x, maxW, size);
-        return;
+        const hitRows: Row[] = [];
+        if (samples.length) {
+          const k = samples.filter((q) => q.hit).length;
+          hitRows.push({ text: tr('hits', { k, n: samples.length, q: pct(k / samples.length) }), color: GOOD(), bold: true }, ...legendRows(tr('hitLabel'), tr('missLabel')));
+        }
+        hitRows.push({ text: tr('cover', { q: pct(cov) }), muted: true });
+        list.push({ title: ctx.t('sHits'), color: GOOD(), rows: hitRows });
+        if (samples.length > 1 && isWideStage) list.push({ title: ctx.t('sRate'), color: P_COL(), optional: true, figure: { height: () => 76, paint: (r) => drawRate(surface.g, r, cov) } });
+        list.push({ title: ctx.t('sNote'), color: BAR(), rows: [{ text: tr('confNote', { g: p.level }), muted: true }], optional: true });
+        return list;
       }
       if (p.mode === 'game') {
         const total = rounds.reduce((sum, r) => sum + r.score, 0);
         const hits = rounds.filter((r) => r.hit).length;
-        line([{ s: tr('gameRule'), c: t.muted }], -1.5);
-        y += 4;
+        const poll: Row[] = [{ text: basics, muted: true }];
         if (current) {
-          line([{ s: tr('gameResult', { k: current.k, n: current.n, h: N(current.k / current.n, 3) }), c: H_COL(), w: 700 }], -0.5);
-          line([{ s: `[${N(current.iv[0], 3)}; ${N(current.iv[1], 3)}]`, c: H_COL(), w: 800 }], 1);
-          if (current.revealed) {
-            line([{ s: current.hit ? tr('gameHit', { s: current.score }) : tr('gameMiss'), c: current.hit ? GOOD() : BAD(), w: 800 }], 0.5);
-          } else line([{ s: tr('gameAsk'), c: t.muted }], -1.5);
-        } else line([{ s: tr('gameStart'), c: t.muted }], -1);
-        y += 8;
+          poll.push({ text: tr('gameResult', { k: current.k, n: current.n, h: N(current.k / current.n, 3) }), color: H_COL(), bold: true });
+          poll.push({ text: `[${N(current.iv[0], 3)}; ${N(current.iv[1], 3)}]`, color: H_COL(), big: true });
+          if (current.revealed) poll.push({ text: current.hit ? tr('gameHit', { s: current.score }) : tr('gameMiss'), color: current.hit ? GOOD() : BAD(), bold: true });
+          else poll.push({ text: ctx.t('gameAsk'), muted: true });
+        } else poll.push({ text: ctx.t('gameStart'), muted: true });
+        const score: Row[] = [{ text: tr('gameScore', { s: total }), color: P_COL(), big: true }];
         if (rounds.length) {
-          line([{ s: tr('gameStats', { r: rounds.length, k: hits, q: pct(hits / rounds.length) }), c: t.text, w: 600 }], -1);
-          line([{ s: tr('gameScore', { s: total }), c: P_COL(), w: 800 }], 2);
           const avgW = rounds.reduce((sum, r) => sum + (r.iv[1] - r.iv[0]), 0) / rounds.length;
-          line([{ s: tr('gameWidth', { w: N(avgW, 3) }), c: t.muted }], -1.5);
+          score.push({ text: tr('gameStats', { r: rounds.length, k: hits, q: pct(hits / rounds.length) }) });
+          score.push({ text: tr('gameWidth', { w: N(avgW, 3) }), muted: true });
         }
-        return;
+        return [
+          { title: ctx.t('sPoll'), color: H_COL(), rows: poll },
+          { title: ctx.t('sScore'), color: P_COL(), rows: score, figure: rounds.length ? dotFigure(rounds.slice(-24).map((r) => r.hit)) : undefined },
+          { title: ctx.t('sRules'), color: BAR(), rows: [{ text: ctx.t('gameRule'), muted: true }], optional: true },
+        ];
       }
       if (p.mode === 'ellipse') {
-        line([{ s: tr('eqEll'), c: BAR(), w: 700 }]);
-        y += 4;
         const ci = method() === 'wald' ? waldInterval(p.h, p.n, zz) : wilsonInterval(p.h, p.n, zz);
-        line([{ s: tr('ellH', { h: N(p.h, 2) }), c: H_COL(), w: 600 }], -1);
-        line([{ s: `[${N(ci[0], 3)}; ${N(ci[1], 3)}]`, c: H_COL(), w: 800 }]);
-        if (method() === 'wilson') {
-          // Wald zum Vergleich
-          const w = waldInterval(p.h, p.n, zz);
-          line([{ s: `${ctx.lang === 'de' ? 'Näherung' : 'approximation'}: [${N(w[0], 3)}; ${N(w[1], 3)}]`, c: t.muted }], -1.5);
-        }
-        y += 4;
         const pi = predictionInterval(p.p, p.n, zz);
-        line([{ s: tr('ellP', { p: N(p.p, 2) }), c: P_COL(), w: 600 }], -1);
-        line([{ s: `[${N(pi[0], 3)}; ${N(pi[1], 3)}]`, c: P_COL(), w: 800 }]);
-        y += 4;
-        // Rechenweg: quadratische Gleichung in p
         const q = ellipseQuadratic(p.h, p.n, zz);
-        line([{ s: tr('quadHead'), c: t.muted, w: 700 }], -1.5);
-        line([{ s: '(1 + z²/n)·p² − (2h + z²/n)·p + h² = 0', c: t.text }], -2);
-        line([{ s: `${N(q.a, 4)}·p² − ${N(-q.b, 4)}·p + ${N(q.c, 4)} = 0`, c: t.text, w: 600 }], -1.5);
-        if (q.roots) line([{ s: `p₁ = ${N(q.roots[0], 4)},  p₂ = ${N(q.roots[1], 4)}`, c: H_COL(), w: 700 }], -1.5);
-        y += 4;
         const inBand = Math.abs(p.h - p.p) <= zz * Math.sqrt((p.p * (1 - p.p)) / p.n) + 1e-12;
-        line([{ s: inBand ? (ctx.lang === 'de' ? '(p | h) liegt in der Ellipse: p ist mit h verträglich.' : '(p | h) lies inside the ellipse: p is compatible with h.') : ctx.lang === 'de' ? '(p | h) liegt außerhalb: p passt nicht zu h.' : '(p | h) lies outside: p does not fit h.', c: inBand ? GOOD() : BAD(), w: 600 }], -1.5);
-        return;
+        const hRows: Row[] = [{ text: tr('ellH', { h: N(p.h, 2) }), muted: true }, { text: `[${N(ci[0], 3)}; ${N(ci[1], 3)}]`, color: H_COL(), big: true }];
+        if (method() === 'wilson') {
+          const w = waldInterval(p.h, p.n, zz);
+          hRows.push({ text: `${ctx.lang === 'de' ? 'Näherung' : 'approximation'}: [${N(w[0], 3)}; ${N(w[1], 3)}]`, muted: true });
+        }
+        const calc: Row[] = [{ text: '(1 + z²/n)·p² − (2h + z²/n)·p + h² = 0' }, { text: `${N(q.a, 4)}·p² − ${N(-q.b, 4)}·p + ${N(q.c, 4)} = 0`, bold: true }];
+        if (q.roots) calc.push({ text: `p₁ = ${N(q.roots[0], 4)},  p₂ = ${N(q.roots[1], 4)}`, color: H_COL(), bold: true });
+        return [
+          { title: ctx.t('sEll'), color: BAR(), rows: [{ text: basics, muted: true }, { text: tr('eqEll'), color: BAR(), bold: true }, { text: inBand ? ctx.t('inBand') : ctx.t('outBand'), color: inBand ? GOOD() : BAD(), bold: true }] },
+          { title: ctx.t('sHoriz'), color: H_COL(), rows: hRows },
+          { title: ctx.t('sVert'), color: P_COL(), rows: [{ text: tr('ellP', { p: N(p.p, 2) }), muted: true }, { text: `[${N(pi[0], 3)}; ${N(pi[1], 3)}]`, color: P_COL(), big: true }] },
+          { title: ctx.t('sQuad'), color: GOOD(), rows: calc, optional: true },
+        ];
       }
       // Stichprobenumfang
       const pp = p.pre ? p.p : 0.5;
       const need = requiredN(p.eps, zz, pp);
-      line([{ s: p.pre ? tr('sizeF') : tr('sizeF0'), c: t.text, w: 600 }]);
-      line([{ s: `n ≥ ${N(zz, 2)}² · ${N(pp, 2)} · ${N(1 - pp, 2)} / ${N(p.eps, 3)}² = ${N((zz * zz * pp * (1 - pp)) / (p.eps * p.eps), 1)}`, c: t.muted }], -1);
-      line([{ s: tr('sizeN', { n: fmt.num(need, 0) }), c: BAD(), w: 800 }], 3);
-      y += 6;
-      line([{ s: tr('sizeHalf'), c: t.muted }], -1.5);
       const half = requiredN(p.eps / 2, zz, pp);
-      line([{ s: `ε = ${N(p.eps / 2, 3)}  →  n ≥ ${fmt.num(half, 0)}`, c: t.text, w: 600 }], -1);
-      // Tabelle üblicher Genauigkeiten für 90 %, 95 %, 99 %
-      y += 8;
-      const cols = [maxW * 0.25, maxW * 0.25, maxW * 0.25, maxW * 0.25];
       const levels = [90, 95, 99];
-      const row = (cells: Seg[], hl = false) => {
-        if (hl) {
-          g.save();
-          g.fillStyle = withAlpha(BAD(), t.dark ? 0.16 : 0.08);
-          g.fillRect(x - 6, y - size * 0.72, maxW + 12, size * 1.44);
-          g.restore();
-        }
-        let cx = x;
-        cells.forEach((c, i) => {
-          segLine(g, [c], cx, y, cols[i]! - 4, size - 2);
-          cx += cols[i]!;
-        });
-        y += size * 1.42;
-      };
-      row([{ s: '± ε', c: t.muted, w: 700 }, ...levels.map((l) => ({ s: `${l} %`, c: +p.level === l ? BAD() : t.muted, w: 700 }))]);
-      for (const e of [0.01, 0.02, 0.03, 0.05, 0.1]) {
-        if (y > R.y + R.h - size * 1.2) break;
-        row([{ s: pct(e).replace(',0 %', ' %'), c: t.text, w: 600 }, ...levels.map((l) => ({ s: fmt.num(requiredN(e, zFor(l), pp), 0), c: +p.level === l ? t.text : t.muted, w: +p.level === l ? 700 : 500 }))], Math.abs(e - p.eps) < 1e-9);
+      const eps = [0.01, 0.02, 0.03, 0.05, 0.1];
+      const table: Seg[][] = [[{ s: '± ε', c: th().muted, w: 700 }, ...levels.map((l) => ({ s: `${l} %`, c: +p.level === l ? BAD() : th().muted, w: 700 }))]];
+      for (const e of eps) table.push([{ s: pct(e).replace(',0 %', ' %'), w: 600 }, ...levels.map((l) => ({ s: fmt.num(requiredN(e, zFor(l), pp), 0), c: +p.level === l ? th().text : th().muted, w: +p.level === l ? 700 : 500 }))]);
+      return [
+        {
+          title: ctx.t('sCalc'),
+          color: BAR(),
+          rows: [
+            { text: basics, muted: true },
+            { text: p.pre ? tr('sizeF') : tr('sizeF0'), bold: true },
+            { text: `n ≥ ${N(zz, 2)}² · ${N(pp, 2)} · ${N(1 - pp, 2)} / ${N(p.eps, 3)}² = ${N((zz * zz * pp * (1 - pp)) / (p.eps * p.eps), 1)}`, muted: true },
+            { text: tr('sizeN', { n: fmt.num(need, 0) }), color: BAD(), big: true },
+          ],
+        },
+        { title: ctx.t('sHalf'), color: P_COL(), rows: [{ text: ctx.t('sizeHalf'), muted: true }, { text: `ε = ${N(p.eps / 2, 3)}  →  n ≥ ${fmt.num(half, 0)}`, bold: true }] },
+        { title: ctx.t('sTable'), color: GOOD(), optional: true, figure: tableFigure(table, [0.25, 0.25, 0.25, 0.25], eps.findIndex((e) => Math.abs(e - p.eps) < 1e-9) + 1 || -1) },
+      ];
+    }
+
+    /** Zwischenschritte zur Aufgabe, erst nach richtiger Antwort. */
+    function exSteps(): Row[] {
+      const v = exTask.vars;
+      const de = ctx.lang === 'de';
+      const z0 = 1.96;
+      if (exTask.kind === 'conf') {
+        const h = v.k! / v.n!;
+        const r = z0 * Math.sqrt((h * (1 - h)) / v.n!);
+        return [{ text: `h = ${v.k} / ${v.n} = ${N(h, 3)}` }, { text: `1,96·√(h(1 − h)/n) ≈ ${N(r, 4)}`.replace('1,96', N(z0, 2)) }, { text: `[h − ${N(r, 3)}; h + ${N(r, 3)}] = [${N(exTask.answer[0]!, 3)}; ${N(exTask.answer[1]!, 3)}]`, color: GOOD(), bold: true }];
       }
+      if (exTask.kind === 'prog') {
+        const mu = v.n! / 6;
+        const sd = Math.sqrt((v.n! * 5) / 36);
+        return [{ text: `μ = ${v.n} · 1/6 = ${N(mu, 1)}` }, { text: `σ = √(n · 1/6 · 5/6) ≈ ${N(sd, 2)}` }, { text: `μ ± ${N(z0, 2)}·σ ≈ [${N(exTask.answer[0]!, 1)}; ${N(exTask.answer[1]!, 1)}]`, color: GOOD(), bold: true }];
+      }
+      if (exTask.kind === 'size') {
+        const raw = (z0 * z0 * 0.25) / (v.eps! * v.eps!);
+        return [{ text: `n ≥ ${N(z0, 2)}² · 0,5 · 0,5 / ${N(v.eps!, 2)}²`.replace(/0,5/g, N(0.5, 1)) }, { text: `n ≥ ${N(raw, 1)}` }, { text: de ? `Aufrunden: n = ${fmt.num(exTask.answer[0]!, 0)}` : `Round up: n = ${fmt.num(exTask.answer[0]!, 0)}`, color: GOOD(), bold: true }];
+      }
+      const pm = binomialPmf(v.n!, v.p0!);
+      const tail = (k: number) => pm.reduce((s, q, i) => (i >= k ? s + q : s), 0);
+      const k = exTask.answer[0]!;
+      return [{ text: `P(X ≥ ${k}) ≈ ${pct(tail(k))} ≤ 5 %` }, { text: `P(X ≥ ${k - 1}) ≈ ${pct(tail(k - 1))} > 5 %` }, { text: de ? `H₀ wird ab k = ${k} verworfen.` : `H₀ is rejected from k = ${k}.`, color: GOOD(), bold: true }];
+    }
+
+    function exCards(): Card[] {
+      const how: Row[] = [{ text: ctx.t('exHow'), muted: true }];
+      if (exResult) {
+        if (exResult.got.length !== exTask.answer.length) how.push({ text: tr('exFormat', { n: exTask.answer.length }), color: BAD(), bold: true, gap: 6 });
+        else if (exResult.ok) how.push({ text: ctx.t('exOk'), color: GOOD(), big: true, gap: 6 });
+        else {
+          how.push({ text: ctx.t('exNo'), color: BAD(), bold: true, gap: 6 }, { text: ctx.t(`hint_${exTask.kind}`), muted: true });
+          if (exTries >= 2) how.push({ text: `${ctx.t('exSol')}: ${exTask.answer.map(fmtAns).join('; ')}`, bold: true });
+        }
+      }
+      const list: Card[] = [{ title: ctx.t('exTitle'), color: BAR(), rows: how }];
+      if (exResult?.ok) list.push({ title: ctx.t('sQuad'), color: GOOD(), rows: exSteps() });
+      list.push({
+        title: ctx.t('sScore'),
+        color: P_COL(),
+        rows: [{ text: exScore.all ? tr('exScore', { k: exScore.right, n: exScore.all }) : ctx.t('exNone'), muted: true }],
+        figure: exHistory.length ? dotFigure(exHistory.slice(-24)) : undefined,
+      });
+      return list;
     }
 
     /** Verlauf der Trefferquote über die Zahl der Stichproben, mit γ und dem theoretischen Wert. */
@@ -1075,18 +1382,16 @@ export default defineSimulation({
       const t = th();
       const rate = runningRate(samples.map((q) => q.hit));
       const lo = Math.min(0.75, cov - 0.08, ...rate.slice(Math.min(5, rate.length - 1)));
-      const toX = (i: number) => B.x + 26 + (i / Math.max(1, rate.length - 1)) * (B.w - 30);
-      const toY = (v: number) => B.y + 24 + (1 - (v - lo) / (1 - lo)) * (B.h - 32);
+      const toX = (i: number) => B.x + 36 + (i / Math.max(1, rate.length - 1)) * (B.w - 40);
+      const toY = (v: number) => B.y + 10 + (1 - (v - lo) / (1 - lo)) * (B.h - 18);
       g.save();
       g.fillStyle = withAlpha(t.text, t.dark ? 0.06 : 0.035);
       g.fillRect(B.x, B.y, B.w, B.h);
-      g.font = `600 10.5px ${t.font}`;
+      g.font = `600 12px ${t.font}`;
       g.fillStyle = t.muted;
-      g.textBaseline = 'top';
-      g.fillText(tr('rateTitle'), B.x + 6, B.y + 2);
       g.textBaseline = 'middle';
       g.textAlign = 'right';
-      for (const v of [1, (1 + lo) / 2, lo]) g.fillText(pct(v).replace(',0 %', ' %'), B.x + 24, toY(v));
+      for (const v of [1, (1 + lo) / 2, lo]) g.fillText(pct(v).replace(',0 %', ' %'), B.x + 34, toY(v));
       // Sollwert und theoretischer Wert
       g.setLineDash([4, 4]);
       g.strokeStyle = withAlpha(P_COL(), 0.8);
@@ -1108,39 +1413,8 @@ export default defineSimulation({
       g.stroke();
       g.textAlign = 'left';
       g.fillStyle = P_COL();
-      g.fillText(`γ = ${p.level} %`, toX(0) + 4, toY(+p.level / 100) - 8);
+      g.fillText(`γ = ${p.level} %`, toX(0) + 4, toY(+p.level / 100) + 12);
       g.restore();
-    }
-
-    function legend(x: number, y: number, maxW: number, size: number, a: string, b: string): void {
-      const g = surface.g;
-      const t = th();
-      g.save();
-      g.font = `600 ${size - 2}px ${t.font}`;
-      g.textBaseline = 'middle';
-      let cx = x;
-      for (const [label, col] of [
-        [a, GOOD()],
-        [b, BAD()],
-      ] as const) {
-        g.fillStyle = col;
-        g.beginPath();
-        g.arc(cx + 5, y, 5, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = t.text;
-        g.fillText(label, cx + 14, y);
-        cx += g.measureText(label).width + 34;
-        if (cx > x + maxW) break;
-      }
-      g.restore();
-    }
-
-    function laplace(x: number, maxW: number, size: number): void {
-      const g = surface.g;
-      const s = Math.sqrt(p.n * p.p * (1 - p.p));
-      const ok = laplaceOk(p.n, p.p);
-      const R = regions().card;
-      segLine(g, [{ s: ok ? tr('laplaceGood') : tr('laplaceBad', { s: N(s, 2) }), c: ok ? th().muted : BAD(), w: ok ? 500 : 700 }], x, R.y + R.h - size * 1.6, maxW, size - 2);
     }
 
     /* -------------------------------------------------------------- */
@@ -1226,7 +1500,7 @@ export default defineSimulation({
       const pmf1 = binomialPmf(p.n, p.p);
       const top = Math.max(...pmf0.slice(x0, x1 + 1), ...pmf1.slice(x0, x1 + 1)) * 1.18;
       plot.setAxes({ x: { label: 'k' }, y: { label: 'P', numbers: false } });
-      plot.setRange([x0 - (x1 - x0) * 0.04, x1 + 0.5], [-top * 0.08, top]);
+      plot.setRange([x0 - (x1 - x0) * 0.04, x1 + 0.5], [-top * 0.11, top]);
       plot.resize();
       plot.begin();
       plot.grid();
@@ -1304,7 +1578,7 @@ export default defineSimulation({
       if (R.w > 520) item(GOOD(), `${ctx.t('underP')} ${N(p.p, 2)}`, false);
       g.restore();
       // Gütefunktion
-      plotOC.setRange([-0.1, 1], [-0.16, 1.3]);
+      plotOC.setRange([-0.1, 1], [-0.34, 1.3]);
       plotOC.resize();
       plotOC.begin();
       plotOC.grid();
@@ -1372,65 +1646,107 @@ export default defineSimulation({
     let exResult: { ok: boolean; got: number[] } | null = null;
     let exTries = 0;
     let exScore = { right: 0, all: 0 };
+    /** Erster Versuch je Aufgabe (für die Punktereihe). */
+    const exHistory: boolean[] = [];
     const exPop = new Tween(500, ease.outBack);
     function checkEx(): void {
       exResult = checkExercise(exTask, p.ans);
       if (exResult.got.length !== exTask.answer.length) return;
       exTries += 1;
-      if (exTries === 1) exScore = { right: exScore.right + (exResult.ok ? 1 : 0), all: exScore.all + 1 };
+      if (exTries === 1) {
+        exScore = { right: exScore.right + (exResult.ok ? 1 : 0), all: exScore.all + 1 };
+        exHistory.push(exResult.ok);
+      }
       exPop.play();
     }
     function fmtAns(v: number): string {
       return exTask.kind === 'conf' ? N(v, 3) : fmt.num(Math.round(v * 10) / 10, exTask.kind === 'prog' ? 1 : 0);
     }
+    /** Zeilenumbruch ohne Einzug; liefert die Zeilen. */
+    function wrap(g: CanvasRenderingContext2D, value: string, maxW: number): string[] {
+      const lines: string[] = [];
+      let line = '';
+      for (const w of value.split(' ')) {
+        const next = line ? `${line} ${w}` : w;
+        if (line && g.measureText(next).width > maxW) {
+          lines.push(line);
+          line = w;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    /** Bild zur Aufgabe: Würfel, Klemmbrett (Umfrage) oder Klemmbrett (Prüfprotokoll). */
+    function drawExPicture(g: CanvasRenderingContext2D, B: Rect): void {
+      const dice = ctx.images.get('dice');
+      if (exTask.kind !== 'prog') {
+        drawClipboard(g, B);
+        return;
+      }
+      const s = Math.min(B.h * 0.82, B.w / 3.4);
+      const cx = B.x + B.w / 2;
+      for (const [dx, dy, rot] of [
+        [-1.15, 0.12, -0.2],
+        [0, -0.08, 0.12],
+        [1.15, 0.14, 0.32],
+      ]) {
+        g.save();
+        g.translate(cx + dx! * s, B.y + B.h / 2 + dy! * s);
+        g.rotate(rot!);
+        if (dice) g.drawImage(dice, -s / 2, -s / 2, s, s);
+        else {
+          g.fillStyle = th().bg;
+          g.strokeStyle = th().text;
+          g.lineWidth = 2;
+          roundRect(g, -s / 2, -s / 2, s, s, s * 0.18);
+          g.fill();
+          g.stroke();
+          g.fillStyle = th().text;
+          for (const [px, py] of [
+            [-0.22, -0.22],
+            [0, 0],
+            [0.22, 0.22],
+          ]) {
+            g.beginPath();
+            g.arc(px! * s, py! * s, s * 0.08, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+        g.restore();
+      }
+    }
+
     function drawEx(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
-      const x = R.x + 20;
-      const maxW = R.w - 40;
-      let y = R.y + 30;
-      const line = (segs: Seg[], size: number) => (y += segLine(g, segs, x, y, maxW, size));
-      line([{ s: ctx.t(`k_${exTask.kind}`), c: BAR(), w: 800 }], 16);
-      y += 4;
-      line([{ s: ctx.lang === 'de' ? exTask.de : exTask.en, c: t.text, w: 600 }], R.w < 420 ? 14 : 16);
-      y += 12;
-      // kleine Zeichnung zur Aufgabe
-      const icon = Math.min(46, R.h * 0.12);
-      g.save();
-      g.translate(x, y);
-      if (exTask.kind === 'prog') {
-        g.fillStyle = t.dark ? '#e8edf5' : '#ffffff';
-        g.strokeStyle = t.text;
-        g.lineWidth = 2;
-        roundRect(g, 0, 0, icon, icon, 8);
-        g.fill();
-        g.stroke();
-        g.fillStyle = t.text;
-        for (const [dx, dy] of [
-          [0.27, 0.25],
-          [0.27, 0.5],
-          [0.27, 0.75],
-          [0.73, 0.25],
-          [0.73, 0.5],
-          [0.73, 0.75],
-        ]) {
-          g.beginPath();
-          g.arc(dx! * icon, dy! * icon, icon * 0.08, 0, Math.PI * 2);
-          g.fill();
-        }
-      } else {
-        for (let i = 0; i < 10; i++) {
-          const hit = exTask.kind === 'test' ? i < 2 : i < 4;
-          g.fillStyle = hit ? (exTask.kind === 'test' ? BAD() : H_COL()) : withAlpha(t.muted, 0.4);
-          g.beginPath();
-          g.arc(i * icon * 0.38 + icon * 0.2, icon * 0.25, icon * 0.15, 0, Math.PI * 2);
-          g.fill();
-          g.fillRect(i * icon * 0.38 + icon * 0.07, icon * 0.45, icon * 0.26, icon * 0.4);
-        }
+      const x = R.x + 16;
+      const maxW = R.w - 32;
+      let y = R.y + 24;
+      y += segLine(g, [{ s: `${ctx.t(`k_${exTask.kind}`)} · ${ctx.lang === 'de' ? 'Aufgabe' : 'task'} ${p.q}`, c: BAR(), w: 800 }], x, y, maxW, 16);
+      // Frage groß in eigener Karte
+      let size = R.w < 420 ? 14 : 17;
+      const question = ctx.lang === 'de' ? exTask.de : exTask.en;
+      let lines: string[] = [];
+      for (;;) {
+        g.font = `600 ${size}px ${t.font}`;
+        lines = wrap(g, question, maxW - 28);
+        if (lines.length * size * 1.4 < R.h * 0.42 || size <= 12) break;
+        size -= 0.5;
       }
-      g.restore();
-      y += icon + 18;
+      const qh = lines.length * size * 1.4 + 24;
+      drawCard(g, { x, y: y - 2, w: maxW, h: qh }, t, BAR());
+      g.fillStyle = t.text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      lines.forEach((l, i) => g.fillText(l, x + 14, y + 10 + (i + 0.5) * size * 1.4));
+      y += qh + 10;
+      const checked = !!exResult && exResult.got.length === exTask.answer.length;
+      const lineH = checked ? Math.min(100, Math.max(84, (R.y + R.h - y) * 0.5)) : 0;
+      const free = R.y + R.h - y - lineH - 10;
+      if (free > 40) drawExPicture(g, { x, y: y + Math.max(0, (free - 190) / 2), w: maxW, h: Math.min(190, free) });
       // Zahlenstrahl mit Antwort und Lösung nach der Prüfung
-      if (exResult && exResult.got.length === exTask.answer.length) {
+      if (checked && exResult) {
+        const ny = R.y + R.h - lineH + 12;
         const vals = [...exTask.answer, ...exResult.got];
         const lo = Math.min(...vals);
         const hi = Math.max(...vals);
@@ -1443,25 +1759,25 @@ export default defineSimulation({
         g.strokeStyle = t.axis;
         g.lineWidth = 1.4;
         g.beginPath();
-        g.moveTo(x, y + 30);
-        g.lineTo(x + maxW, y + 30);
+        g.moveTo(x, ny + 22);
+        g.lineTo(x + maxW, ny + 22);
         g.stroke();
         const bar = (v: number[], yy: number, col: string, label: string) => {
           g.fillStyle = col;
           if (v.length === 2) {
-            roundRect(g, X(v[0]!), yy - 6, Math.max(3, (X(v[1]!) - X(v[0]!)) * s), 12, 6);
+            roundRect(g, X(v[0]!), yy - 5, Math.max(3, (X(v[1]!) - X(v[0]!)) * s), 10, 5);
             g.fill();
           } else {
             g.beginPath();
-            g.arc(X(v[0]!), yy, 7 * s, 0, Math.PI * 2);
+            g.arc(X(v[0]!), yy, 6 * s, 0, Math.PI * 2);
             g.fill();
           }
-          g.font = `600 12px ${t.font}`;
+          g.font = `600 13px ${t.font}`;
           g.textAlign = 'left';
           g.fillText(`${label}: ${v.map(fmtAns).join(' … ')}`, x, yy - 14);
         };
-        bar(exResult.got, y + 10, exResult.ok ? GOOD() : BAD(), ctx.t('exYours'));
-        if (exResult.ok || exTries >= 2) bar(exTask.answer, y + 58, BAR(), ctx.t('exTrue'));
+        bar(exResult.got, ny + 8, exResult.ok ? GOOD() : BAD(), ctx.t('exYours'));
+        if (exResult.ok || exTries >= 2) bar(exTask.answer, ny + 50, BAR(), ctx.t('exTrue'));
         g.restore();
       }
     }
@@ -1590,7 +1906,7 @@ export default defineSimulation({
         else if (p.mode === 'cover') drawCover(g, R.main);
         else if (p.mode === 'ex') drawEx(g, R.main);
         else drawSize(g, R.main);
-        drawCardBody(g, R.card);
+        drawCards(g, th(), R.card, cardList(wide()));
         const animating = exPop.running || revealTw.running || build.running || samples.some((s) => now - s.t < 500) || (p.auto && (p.mode === 'prog' || p.mode === 'conf'));
         if (animating) ctx.requestRender();
       },
