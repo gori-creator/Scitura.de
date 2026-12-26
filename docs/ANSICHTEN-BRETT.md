@@ -34,9 +34,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `boden` | B | Ionen überdecken sich nach einigen Klicks | Abstände | offen | |
 | `brennstoffzelle` | B | Beschriftung oben angeschnitten, Karte halb leer | Beschriftung und Karte ordnen | offen | |
 | `carbonsaeuren` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
-| `chemische-reaktion` | B | Ansicht 2 und 3 rechts leer, Text auf Fotokacheln · Ü | Platz nutzen, Beschriftung unter die Fotos | offen | |
+| `chemische-reaktion` | B | Ansicht 2 und 3 rechts leer, Text auf Fotokacheln · Ü | Platz nutzen, Beschriftung unter die Fotos | fertig auf `ansicht/rotkohl` | |
 | `chiralitaet` | C | Flache Strichmoleküle ohne Karten · Ü | Plastische Moleküle mit Spiegel in der Mitte | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
-| `chromatografie` | B | Rechts leer, Ansicht 2 und 3 schlicht · Ü | Labortisch, Karten, Platz nutzen | offen | |
+| `chromatografie` | B | Rechts leer, Ansicht 2 und 3 schlicht · Ü | Labortisch, Karten, Platz nutzen | fertig auf `ansicht/rotkohl` | |
 | `elektrolyse` | B | Beschriftung überdeckt Geräte | Texte freistellen | offen | |
 | `elektronenpaarbindung` | C | Sehr leer, Atome klein, Ansicht 3 nur Striche · Ü | Große Atome mit leuchtendem Elektronenpaar, Foto des Stoffs | fertig auf `ansicht/licht` | |
 | `elektrophile-addition` | B | Text auf dem Foto, eine Karte leer | Text in eine Karte | offen | |
@@ -98,11 +98,11 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | offen | |
 | `radioaktivitaet` | A | – | – | bleibt | |
 | `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | offen | |
-| `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | offen | |
+| `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | fertig auf `ansicht/rotkohl` | |
 | `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | offen | |
 | `redoxreihe` | B | Karten unten leer | Platz nutzen | offen | |
 | `redoxtitration` | A | – | – | bleibt | |
-| `rotkohl` | B | Ansicht 3 und 6: untere Hälfte leer | Gläser größer im Ständer | offen | |
+| `rotkohl` | B | Ansicht 3 und 6: untere Hälfte leer | Gläser größer im Ständer | fertig auf `ansicht/rotkohl` | |
 | `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig auf `ansicht/saeuren` | |
 | `saeurestaerke` | C | Ansicht 1: Ionen klein im Leeren; Kapseln statt Teilchen · Ü | Große plastische Moleküle, Proton wandert sichtbar | fertig auf `ansicht/saeuren` | |
 | `schalenmodell` | A | – | – | bleibt | |
