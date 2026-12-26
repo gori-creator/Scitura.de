@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { drawTestTube, liquidColor, mixColor, substanceColor, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
+import { drawBeaker, drawLabBench, drawModelStage, drawMolecule3D, drawTestTube, drawTubeRack, fitMolecule3D, liquidColor, mixColor, ModelView, RACK_ASPECT, readAtomColors, substanceColor, type AtomColors, type ChemTheme, type Molecule3D, type Model3DStyle } from '../../../sim-core/chem';
 import {
   acidById,
   acidFormula,
@@ -20,6 +20,7 @@ import {
   type FatId,
   type FatTask,
 } from './model';
+import { chainDirections, chainPath, fatModel, packModel, type ChainShape, type FatModel } from './shape';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -52,6 +53,10 @@ export default defineSimulation({
     oliven: 'oliven.webp',
     sonnenblume: 'sonnenblume.webp',
     leinsamen: 'leinsamen.webp',
+    // Seife bei der Verseifung; Labortisch und Ständer für die Bromwasser-Probe
+    seife: 'kernseife.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
   },
   params: [
     {
@@ -128,6 +133,8 @@ export default defineSimulation({
     const surface = new Surface(ctx, ctx.t('canvas'));
     const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
+    const view = new ModelView(surface, { yaw: -0.22, pitch: 0.16 });
+    let colors: AtomColors = readAtomColors();
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
     const th = (): ChemTheme => ctx.theme;
@@ -226,51 +233,40 @@ export default defineSimulation({
       return yy;
     }
 
-    /**
-     * Zickzack-Kette ab (x, y) nach rechts. Doppelbindungen (cis) knicken die
-     * Kette; `sat` = Zahl der Doppelbindungen, die schon hydriert sind.
-     */
-    function drawChain(c: number, db: number[], x: number, y: number, b: number, o: { sat?: number; lw?: number; color?: string; angle?: number } = {}): void {
+    /** Kette ab (x, y) nach rechts; Doppelbindungen (cis) knicken sie. `up`: Bogen nach oben oder unten */
+    function drawChain(shape: ChainShape, up: 1 | -1, x: number, y: number, b: number): void {
       const g = surface.g;
-      const t = th();
-      const sat = o.sat ?? 0;
-      let dir = o.angle ?? (db.length > sat ? -0.2 : 0);
-      let px = x;
-      let py = y;
-      let kinks = 0;
+      const pts = chainPath(shape, up).map((q) => ({ x: x + q.x * b, y: y - q.y * b }));
       g.save();
       g.lineCap = 'round';
       g.lineJoin = 'round';
-      // Bindungen C1–C2 … C(c−1)–Cc; C1 ist das Carbonyl-C bei x, y
-      for (let k = 1; k < c; k++) {
-        const zig = k % 2 ? -0.52 : 0.52;
-        const a = dir + zig;
-        const nx = px + b * Math.cos(a);
-        const ny = py + b * Math.sin(a);
-        const dbIdx = db.indexOf(k);
-        const isDb = dbIdx >= 0 && dbIdx >= sat;
-        g.strokeStyle = isDb ? dbCol() : (o.color ?? t.text);
-        g.lineWidth = o.lw ?? 1.8;
+      g.lineWidth = Math.max(1.3, Math.min(2, b * 0.14));
+      for (let k = 1; k < pts.length; k++) {
+        const a = pts[k - 1]!;
+        const c = pts[k]!;
+        const isDb = shape.db.includes(k);
+        g.strokeStyle = isDb ? dbCol() : th().text;
         g.beginPath();
-        g.moveTo(px, py);
-        g.lineTo(nx, ny);
-        g.stroke();
+        g.moveTo(a.x, a.y);
+        g.lineTo(c.x, c.y);
         if (isDb) {
-          // zweite Linie nach innen versetzt
-          const ox = -Math.sin(a) * 4 * (zig > 0 ? -1 : 1);
-          const oy = Math.cos(a) * 4 * (zig > 0 ? -1 : 1);
-          g.beginPath();
-          g.moveTo(px + ox + (nx - px) * 0.15, py + oy + (ny - py) * 0.15);
-          g.lineTo(nx + ox - (nx - px) * 0.15, ny + oy - (ny - py) * 0.15);
-          g.stroke();
-          // cis-Knick; mehrere Knicke wechseln die Richtung, damit die Kette in ihrer Zeile bleibt
-          dir += kinks++ % 2 ? -0.4 : 0.4;
+          // zweite Linie auf der Innenseite, dort liegen auch die Nachbarn
+          const n = pts[k + 1] ?? pts[k - 2]!;
+          const s = Math.sign((c.x - a.x) * (n.y - a.y) - (c.y - a.y) * (n.x - a.x)) || 1;
+          const l = Math.hypot(c.x - a.x, c.y - a.y);
+          const ox = (-(c.y - a.y) / l) * s * Math.max(2.6, b * 0.24);
+          const oy = ((c.x - a.x) / l) * s * Math.max(2.6, b * 0.24);
+          g.moveTo(a.x + ox + (c.x - a.x) * 0.15, a.y + oy + (c.y - a.y) * 0.15);
+          g.lineTo(c.x + ox - (c.x - a.x) * 0.15, c.y + oy - (c.y - a.y) * 0.15);
         }
-        px = nx;
-        py = ny;
+        g.stroke();
       }
       g.restore();
     }
+
+    /** Noch vorhandene Doppelbindungen; beim Härten verschwinden die hinteren zuerst (aus Linolsäure wird Ölsäure) */
+    const openDb = (id: string, sat: number): number[] => acidById(id).db.slice(0, acidById(id).db.length - sat);
+    const shortOf = (q: ChainShape): string => `C${q.c}:${q.db.length}`;
 
     interface TriOpts {
       /** Abspaltung 0–1 (Verseifung) */
@@ -285,15 +281,30 @@ export default defineSimulation({
       const t = th();
       const g = surface.g;
       const fs = o.fs;
-      const rowH = h / 3;
       const split = o.split ?? 0;
       const gw = fs * 3.2;
       const maxC = Math.max(...ids.map((id) => acidById(id).c));
       const shift = split * Math.min(w * 0.18, 120);
-      const b = Math.min((w - gw - fs * 4.2 - shift) / (maxC * 0.87 + 1), rowH / 4.8);
-      ids.forEach((id, i) => {
-        const a = acidById(id);
-        const ry = y + rowH * (i + 0.5);
+      const label = fs * 3.4;
+      const shapes = ids.map((id, i): ChainShape => ({ c: acidById(id).c, db: openDb(id, o.sat?.[i] ?? 0) }));
+      const dirs = chainDirections(shapes.map((q) => q.db.length > 0));
+      const paths = shapes.map((q, i) => chainPath(q, dirs[i]!));
+      // Zeilenabstand: genug für das O darüber und so, dass sich geknickte Ketten nicht berühren
+      const layout = (b: number): { up: number; gaps: number[]; total: number } => {
+        const up = Math.max(fs * 2.1, Math.max(...paths[0]!.map((q) => q.y)) * b + 4);
+        const down = Math.max(fs * 0.7, -Math.min(...paths[2]!.map((q) => q.y)) * b + 4);
+        const gaps = [0, 1].map((i) => Math.max(fs * 2.7, ...paths[i]!.map((q, k) => ((paths[i + 1]![k]?.y ?? -9) - q.y + 1.5) * b)));
+        return { up, gaps, total: up + down + gaps[0]! + gaps[1]! };
+      };
+      let b = Math.min((w - gw - fs * 4.2 - shift - label) / (maxC * 0.87 + 1), 16);
+      while (b > 3 && layout(b).total > h) b -= 0.25;
+      const lay = layout(b);
+      const spare = Math.max(0, h - lay.total);
+      const extra = Math.min(spare / 4, fs * 1.2);
+      const y0 = y + (spare - 2 * extra) / 2 + lay.up;
+      const rowY = [y0, y0 + lay.gaps[0]! + extra, y0 + lay.gaps[0]! + lay.gaps[1]! + 2 * extra];
+      ids.forEach((_, i) => {
+        const ry = rowY[i]!;
         // Glycerin-Teil
         const glyLab = i === 1 ? 'CH' : 'CH₂';
         text(glyLab, x + gw - fs * 0.3, ry, { size: fs, weight: 800, align: 'right', base: 'middle', color: glyCol() });
@@ -303,7 +314,7 @@ export default defineSimulation({
           g.lineWidth = 2;
           g.beginPath();
           g.moveTo(x + gw - fs * 1, ry + fs * 0.7);
-          g.lineTo(x + gw - fs * 1, ry + rowH - fs * 0.7);
+          g.lineTo(x + gw - fs * 1, rowY[i + 1]! - fs * 0.7);
           g.stroke();
           g.restore();
         }
@@ -338,9 +349,124 @@ export default defineSimulation({
           g.stroke();
           g.restore();
         }
-        drawChain(a.c, a.db, cx + 2, ry, b, { sat: o.sat?.[i] ?? 0 });
-        text(shorthand(a), x + w, ry + rowH * 0.32, { size: fs * 0.72, weight: 700, align: 'right', base: 'middle', color: t.muted });
+        drawChain(shapes[i]!, dirs[i]!, cx + 2, ry, b);
+        const end = paths[i]!.at(-1)!;
+        text(shortOf(shapes[i]!), cx + 2 + end.x * b + 7, ry - end.y * b, { size: Math.max(11, fs * 0.82), weight: 700, base: 'middle', color: t.muted });
       });
+    }
+
+    interface Box {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+    type Img = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Img => ctx.images.get(key) as Img;
+    /** Maße: Rand, Abstand, Innenabstand der Karten */
+    const frame = (W: number) => (W < 600 ? { narrow: true, pad: 8, gap: 8, inner: 14 } : { narrow: false, pad: 12, gap: 12, inner: 18 });
+
+    /* -------------------------------------------------------------- */
+    /* Räumliches Modell                                              */
+    /* -------------------------------------------------------------- */
+
+    const cache = new Map<string, FatModel>();
+    function fatOf(ids: string[], sat: number[], split: number): FatModel {
+      // Beim Abspielen ändert sich `split` ständig: nur den letzten Stand merken
+      const key = `${ids.join()}|${sat.join()}|${split.toFixed(3)}`;
+      let m = cache.get(key);
+      if (!m) {
+        if (cache.size > 8) cache.clear();
+        cache.set(key, (m = fatModel(ids.map((id, i) => ({ c: acidById(id).c, db: openDb(id, sat[i]!) })), split)));
+      }
+      return m;
+    }
+
+    /** Bühne mit drehbarem Fettmolekül; rechts Name und Kurzform jeder Fettsäure */
+    function drawFat(r: Box, top: number, ids: string[], o: { sat?: number[]; split?: number; dots?: boolean }): void {
+      const g = surface.g;
+      const t = th();
+      const { narrow, inner } = frame(surface.width);
+      const f = fatOf(ids, o.sat ?? [0, 0, 0], o.split ?? 0);
+      const labelW = narrow ? 48 : 118;
+      const box = { x: r.x + 6, y: top, w: r.w - labelW - inner - 6, h: r.y + r.h - top - (o.dots === false ? 12 : 30) };
+      // Für die Größe zählt der ganze Vorgang, sonst schrumpft das Modell beim Abspielen
+      const ref = o.split === undefined ? f : fatOf(ids, o.sat ?? [0, 0, 0], 1);
+      const bond = fitMolecule3D(ref.model, 'ballstick', box.w, box.h - 8, view.yaw, view.pitch, 40);
+      view.area = box;
+      const S = drawMolecule3D(g, f.model, {
+        cx: box.x + box.w / 2,
+        cy: box.y + box.h / 2 - 2,
+        bond,
+        yaw: view.yaw,
+        pitch: view.pitch,
+        style: 'ballstick',
+        colors,
+        theme: t,
+        floor: true,
+        glow: [
+          { atoms: f.glycerol, color: glyCol(), strength: 0.9 },
+          { atoms: f.ester, color: esterCol(), strength: 0.9 },
+          { atoms: f.doubles, color: dbCol() },
+        ],
+      });
+      // Beschriftung auf Höhe des Kettenendes, mit Mindestabstand
+      const step = narrow ? 18 : 38;
+      const ys = f.ends.map((i) => S[i]!.y);
+      ys[1] = Math.max(ys[1]!, ys[0]! + step);
+      ys[2] = Math.max(ys[2]!, ys[1]! + step);
+      const over = Math.max(0, ys[2]! - (box.y + box.h - 10));
+      const lx = r.x + r.w - inner - labelW + 8;
+      ids.forEach((id, i) => {
+        const a = acidById(id);
+        const y = Math.max(ys[i]! - over, top + 8 + i * step);
+        const e = S[f.ends[i]!]!;
+        const left = openDb(id, o.sat?.[i] ?? 0);
+        const short = shortOf({ c: a.c, db: left });
+        g.save();
+        g.strokeStyle = withAlpha(t.muted, 0.6);
+        g.lineWidth = 1;
+        g.setLineDash([3, 3]);
+        g.beginPath();
+        g.moveTo(Math.min(e.x + e.r + 5, lx - 8), e.y);
+        g.lineTo(lx - 5, y - 1);
+        g.stroke();
+        g.restore();
+        if (narrow) text(short, lx, y, { size: 12.5, weight: 750, base: 'middle' });
+        else {
+          const nm = left.length < a.db.length ? `${tx('aus', 'from')} ${a.name[lang()]}` : a.name[lang()];
+          text(nm, lx, y - 6, { size: fitSize(nm, 13.5, 700, labelW), weight: 700, base: 'middle' });
+          text(short, lx, y + 10, { size: 12.5, weight: 600, base: 'middle', color: t.muted });
+        }
+      });
+      if (o.dots === false) return;
+      let x = r.x + inner;
+      const y = r.y + r.h - 11;
+      const items: [string, string][] = [
+        [glyCol(), tx('Glycerin', 'glycerol')],
+        [esterCol(), (o.split ?? 0) > 0.5 ? tx('Seife (Kopf)', 'soap (head)') : tx('Esterbindung', 'ester bond')],
+        [dbCol(), tx('C=C (cis, Knick)', 'C=C (cis, kink)')],
+      ];
+      for (const [c, label] of items) {
+        g.save();
+        g.fillStyle = c;
+        g.beginPath();
+        g.arc(x + 5, y - 4, 5, 0, Math.PI * 2);
+        g.fill();
+        g.font = `650 12.5px ${t.font}`;
+        const w = g.measureText(label).width;
+        g.restore();
+        text(label, x + 14, y, { size: 12.5, weight: 650 });
+        x += w + (narrow ? 22 : 30);
+      }
+      if (x + 110 < r.x + r.w) view.hint(g, lang(), r.x + r.w - 14, y, 'right', t);
+    }
+
+    /** Karte mit der Strukturformel */
+    function drawFormula(r: Box, ids: string[], o: { sat?: number[]; split?: number }): void {
+      drawCard(surface.g, r, th());
+      const { narrow, inner } = frame(surface.width);
+      drawTri(ids, r.x + inner - 6, r.y + 8, r.w - 2 * inner + 6, r.h - 14, { fs: narrow ? 12 : 13.5, ...o });
     }
 
     /* -------------------------------------------------------------- */
@@ -349,50 +475,48 @@ export default defineSimulation({
 
     function drawBuild(W: number, H: number): void {
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const ids = [p.f1, p.f2, p.f3];
       const tri = triglyceride(ids);
-      const head = `${tx('Triglycerid', 'Triglyceride')} ${tri.formula} · M = ${num(tri.M, 1)} g/mol`;
-      text(head, pad, pad + 14, { size: fitSize(head, narrow ? 15 : 19, 800, W - 2 * pad), weight: 800, color: t.series[0] });
-      const legend = tx('Glycerin · Esterbindung · C=C-Doppelbindung (cis, Knick)', 'glycerol · ester bond · C=C double bond (cis, kink)');
-      const parts = legend.split(' · ');
-      let lx = pad;
-      const lfs = narrow ? 11 : 12.5;
-      [glyCol(), esterCol(), dbCol()].forEach((c, i) => {
-        text(parts[i]!, lx, pad + (narrow ? 34 : 38), { size: lfs, weight: 700, color: c });
-        const g = surface.g;
-        g.save();
-        g.font = `700 ${lfs}px ${t.font}`;
-        lx += g.measureText(parts[i]!).width + 14;
-        g.restore();
-      });
-      const my = pad + (narrow ? 50 : 56);
-      const mh = narrow ? H * 0.3 : H * 0.4;
-      drawTri(ids, pad, my, W - 2 * pad, mh, { fs: narrow ? 12 : 15 });
-      let y = my + mh + (narrow ? 22 : 30) + H * 0.1;
-      const fz = narrow ? 12 : 13.5;
+      const full = W - 2 * pad;
+      const hero: Box = { x: pad, y: pad, w: full, h: narrow ? H * 0.4 : H * 0.57 };
+      drawModelStage(surface.g, hero, t, t.series[0]!);
+      const head = tx('Fettmolekül (Triglycerid)', 'Fat molecule (triglyceride)');
+      text(head, hero.x + inner, hero.y + (narrow ? 26 : 32), { size: fitSize(head, narrow ? 18 : 23, 800, full - 2 * inner), weight: 800, color: t.series[0] });
+      text(`${tri.formula} · M = ${num(tri.M, 1)} g/mol`, hero.x + inner, hero.y + (narrow ? 45 : 54), { size: narrow ? 13 : 14.5, weight: 700 });
+      drawFat(hero, hero.y + (narrow ? 52 : 54), ids, {});
+
+      const top = hero.y + hero.h + gap;
+      const rest = H - pad - top;
+      const f: Box = narrow ? { x: pad, y: top, w: full, h: rest * 0.4 } : { x: pad, y: top, w: full * 0.5, h: rest };
+      drawFormula(f, ids, {});
+      const c: Box = narrow ? { x: pad, y: f.y + f.h + gap, w: full, h: rest - f.h - gap } : { x: f.x + f.w + gap, y: top, w: full - f.w - gap, h: rest };
+      drawCard(surface.g, c, t, t.series[0]!);
+      const fz = 13;
       const sat = tri.acids.filter((a) => a.db.length === 0).length;
-      const lines = [
-        tx(
-          `Iodzahl ${num(tri.iodine, 0)} (${tri.doubleBonds} Doppelbindungen) · Verseifungszahl ${num(tri.saponification, 0)} mg KOH/g`,
-          `Iodine value ${num(tri.iodine, 0)} (${tri.doubleBonds} double bonds) · saponification value ${num(tri.saponification, 0)} mg KOH/g`,
-        ),
-        tri.acids
-          .map((a) => {
-            const om = omega(a);
-            return `${a.name[lang()]} ${acidFormula(a)}, ${tx('Smp.', 'm.p.')} ${num(a.mp, 0)} °C${om ? `, ω-${om}` : ''}`;
-          })
-          .join(' · '),
+      const cw = c.w - 2 * inner;
+      let y = c.y + (narrow ? 24 : 28);
+      const row = (k: string, v: string): void => {
+        text(k, c.x + inner, y, { size: fz, weight: 500, color: t.muted });
+        text(v, c.x + inner + cw * 0.45, y, { size: fitSize(v, fz + 0.5, 750, cw * 0.55), weight: 750 });
+        y += narrow ? 19 : 21;
+      };
+      row(tx('Iodzahl', 'Iodine value'), `${num(tri.iodine, 0)} (${tri.doubleBonds} ${tx(tri.doubleBonds === 1 ? 'Doppelbindung' : 'Doppelbindungen', tri.doubleBonds === 1 ? 'double bond' : 'double bonds')})`);
+      row(tx('Verseifungszahl', 'Saponification value'), `${num(tri.saponification, 0)} mg KOH/g`);
+      const seen = new Set<string>();
+      for (const a of tri.acids) {
+        if (seen.has(a.id)) continue;
+        seen.add(a.id);
+        const om = omega(a);
+        row(a.name[lang()], `${acidFormula(a)}, ${tx('Smp.', 'm.p.')} ${num(a.mp, 0)} °C${om ? `, ω-${om}` : ''}`);
+      }
+      const note =
         sat === 3
           ? tx('Nur gesättigte Fettsäuren: gerade Ketten, dicht gepackt – ein festes Fett.', 'Saturated fatty acids only: straight chains, closely packed – a solid fat.')
           : sat === 0
             ? tx('Nur ungesättigte Fettsäuren: geknickte Ketten, lockere Packung – ein Öl.', 'Unsaturated fatty acids only: kinked chains, loose packing – an oil.')
-            : tx('Gemischt: Je mehr Doppelbindungen, desto niedriger schmilzt das Fett.', 'Mixed: the more double bonds, the lower the melting point of the fat.'),
-      ];
-      y = para(lines[0]!, pad, y, W - 2 * pad, fz + 0.5, { weight: 800 }) + 2;
-      y = para(lines[1]!, pad, y, W - 2 * pad, fz - 0.5, { color: t.muted }) + 2;
-      para(lines[2]!, pad, y, W - 2 * pad, fz);
+            : tx('Gemischt: Je mehr Doppelbindungen, desto niedriger schmilzt das Fett.', 'Mixed: the more double bonds, the lower the melting point of the fat.');
+      para(note, c.x + inner, y + 5, cw, fz);
     }
 
     /* -------------------------------------------------------------- */
@@ -402,127 +526,138 @@ export default defineSimulation({
     /** Herkunftsfoto je Speisefett */
     const FAT_PHOTO: Record<string, string> = { kokos: 'kokosnuss', butter: 'kuh', schmalz: 'schwein', oliven: 'oliven', sonnenblume: 'sonnenblume', lein: 'leinsamen' };
 
+    const PACK: Record<string, Molecule3D> = {};
+    const packOf = (kinked: boolean, rows: number, cols: number): Molecule3D => (PACK[`${kinked}${rows}${cols}`] ??= packModel({ c: 18, db: kinked ? [9] : [] }, rows, cols));
+
     function drawMelt(W: number, H: number): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap } = frame(W);
       const T = p.T;
-      // Packung
+      // Packung der Ketten
       const bh = narrow ? H * 0.26 : H * 0.36;
-      const bw = (W - 3 * pad) / 2;
+      const bw = (W - 2 * pad - gap) / 2;
+      const rows = narrow ? 4 : 5;
+      const cols = narrow ? 1 : 2;
+      const style: Model3DStyle = 'spacefill';
       const boxes = [
-        { x: pad, title: tx('gesättigt: gerade Ketten, dicht gepackt', 'saturated: straight chains, close packing'), short: tx('gesättigt: dicht gepackt', 'saturated: close packing'), kinked: false },
-        { x: pad * 2 + bw, title: tx('ungesättigt: Knicke, lockere Packung', 'unsaturated: kinks, loose packing'), short: tx('ungesättigt: locker', 'unsaturated: loose'), kinked: true },
+        { x: pad, title: tx('gesättigt: gerade, dicht gepackt', 'saturated: straight, closely packed'), short: tx('gesättigt: dicht', 'saturated: close'), kinked: false },
+        { x: pad + bw + gap, title: tx('ungesättigt: Knicke, lockere Packung', 'unsaturated: kinks, loose packing'), short: tx('ungesättigt: locker', 'unsaturated: loose'), kinked: true },
       ];
-      for (const bx of boxes) {
-        g.save();
-        g.fillStyle = withAlpha(t.text, 0.04);
-        g.strokeStyle = withAlpha(t.text, 0.2);
-        roundRect(g, bx.x, pad, bw, bh, 10);
-        g.fill();
-        g.stroke();
-        g.restore();
-        const rows = narrow ? 4 : 5;
-        const b = Math.min(14, (bw - 40) / 15);
-        for (let r = 0; r < rows; r++) {
-          const first = pad + 31 + 1.85 * b;
-          const yy = first + ((pad + bh - 8 - first) * (r + 0.5)) / rows;
-          if (bx.kinked) drawChain(18, [9], bx.x + 14, yy, b);
-          else drawChain(18, [], bx.x + 14, yy, b);
-        }
-        // Titel nach den Ketten, mit Unterlage, und kurz, wenn der lange nicht passt
-        const title = fitSize(bx.title, narrow ? 11.5 : 13, 700, bw - 20) < 11 ? bx.short : bx.title;
-        const tsz = fitSize(title, narrow ? 11.5 : 13, 700, bw - 20);
-        g.save();
-        g.font = `700 ${Math.max(11, tsz)}px ${t.font}`;
-        const tw0 = g.measureText(title).width;
-        g.fillStyle = withAlpha(t.bg, 0.85);
-        g.fillRect(bx.x + 6, pad + 4, Math.min(bw - 12, tw0 + 8), 20);
-        g.restore();
-        text(title, bx.x + 10, pad + 18, { size: tsz, weight: 700, color: bx.kinked ? dbCol() : t.text });
+      const inside = { w: bw - 16, h: bh - 40 };
+      const bond = Math.min(...boxes.map((b) => fitMolecule3D(packOf(b.kinked, b.kinked ? rows - 1 : rows, cols), style, inside.w, inside.h, 0, 0, 20)));
+      for (const b of boxes) {
+        const r = { x: b.x, y: pad, w: bw, h: bh };
+        const accent = b.kinked ? dbCol() : t.series[0]!;
+        drawModelStage(g, r, t, accent);
+        const size = narrow ? 13 : 15;
+        const title = fitSize(b.title, size, 750, bw - 24) < 12.5 ? b.short : b.title;
+        text(title, b.x + 13, pad + 23, { size: fitSize(title, size, 750, bw - 24), weight: 750, color: b.kinked ? dbCol() : t.text });
+        const m = packOf(b.kinked, b.kinked ? rows - 1 : rows, cols);
+        drawMolecule3D(g, m, {
+          cx: b.x + bw / 2,
+          cy: pad + 32 + inside.h / 2,
+          bond,
+          yaw: 0,
+          pitch: 0,
+          style,
+          colors,
+          theme: t,
+          glow: [{ atoms: m.bonds.filter((q) => q.order === 2 && m.atoms[q.b]!.el === 'C').flatMap((q) => [q.a, q.b]), color: dbCol() }],
+        });
       }
       // Speisefette
-      const top = pad * 2 + bh;
-      text(`${tx('Temperatur', 'Temperature')}: ${num(T, 0)} °C`, pad, top + 16, { size: narrow ? 14 : 16, weight: 800, color: t.series[0] });
-      const cols = narrow ? 3 : 6;
-      const cw = (W - 2 * pad) / cols;
-      const ch = narrow ? (H - top - 40) / 2 : H - top - 40;
+      const top = pad + bh + gap;
+      const cc = narrow ? 3 : 6;
+      const sg = narrow ? 6 : 8;
+      const foot = 26;
+      const headH = narrow ? 24 : 28;
+      const cw = (W - 2 * pad - (cc - 1) * sg) / cc;
+      const lines = narrow ? 2 : 1;
+      const ch = (H - top - headH - foot - (lines - 1) * sg) / lines;
+      text(`${tx('Temperatur', 'Temperature')}: ${num(T, 0)} °C`, pad + 4, top + 16, { size: narrow ? 15 : 17, weight: 800, color: t.series[0] });
       FATS.forEach((f, i) => {
         const info = FAT_INFO[f];
-        const cx = pad + cw * (i % cols) + cw / 2;
-        const cy0 = top + 30 + Math.floor(i / cols) * ch;
+        const r = { x: pad + (i % cc) * (cw + sg), y: top + headH + Math.floor(i / cc) * (ch + sg), w: cw, h: ch };
         const st = fatState(f, T);
-        // Glas; darüber (breit) bzw. daneben (schmal) das Herkunftsfoto
-        const jw = Math.min(cw * 0.5, 64);
-        const above = !narrow && ch >= 215;
-        const jh = above ? Math.min(ch * 0.34, 62) : Math.min(ch * 0.42, 80);
-        const photoH = above ? Math.min(cw * 0.62, 72, ch - 105 - jh) : 0;
-        const jx = above ? cx - jw / 2 : cx - cw / 2 + 4;
-        const jy = cy0 + 6 + photoH;
-        const origin = ctx.images.get(FAT_PHOTO[f] ?? '') as (CanvasImageSource & { width: number; height: number }) | null;
-        if (origin && origin.width > 0) {
-          if (above) {
-            if (photoH >= 36) drawImageFit(g, origin, { x: cx - photoH / 2, y: cy0 + 2, w: photoH, h: photoH });
-          } else {
-            const pw = Math.min(cw - 8 - jw - 2, jh + 8);
-            if (pw >= 34) drawImageFit(g, origin, { x: jx + jw + 2, y: jy + jh - pw + 2, w: pw, h: pw });
-          }
-        }
-        g.save();
-        g.strokeStyle = withAlpha(t.text, 0.5);
-        g.lineWidth = 1.6;
-        roundRect(g, jx, jy, jw, jh, 6);
-        g.stroke();
-        const fill = jh * 0.65;
+        const stColor = st === 'fluessig' ? t.series[1]! : st === 'weich' ? t.series[4]! : t.text;
+        drawCard(g, r, t);
+        const cx = r.x + cw / 2;
+        const name = info.name[lang()];
+        text(name, cx, r.y + 19, { size: fitSize(name, narrow ? 12.5 : 13.5, 750, cw - 10), weight: 750, align: 'center' });
+        const textH = 58;
+        const area = { y: r.y + 26, h: r.h - 26 - textH };
         const color = substanceColor(FAT_COLORS[f], t);
-        g.fillStyle = st === 'fluessig' ? withAlpha(color, 0.75) : color;
-        if (st === 'fest') {
-          roundRect(g, jx + 3, jy + jh - fill, jw - 6, fill - 3, 4);
-          g.fill();
-        } else if (st === 'weich') {
+        const origin = image(FAT_PHOTO[f] ?? '');
+        const above = area.h > 120;
+        const gh = above ? area.h * 0.5 : area.h - 4;
+        const gw = Math.min(gh * 0.78, cw * (above ? 0.6 : 0.46));
+        const gx = above ? cx : r.x + 7 + gw / 2;
+        const gy = area.y + area.h;
+        drawBeaker(g, { x: gx, y: gy, h: Math.min(gh, gw / 0.78), theme: t, level: 0.62, liquid: color });
+        // Festes Fett: matter Block mit Kuppe im Glas statt spiegelnder Oberfläche
+        if (st !== 'fluessig') {
+          const hh = Math.min(gh, gw / 0.78);
+          const w = gw * 0.86;
+          const y = gy - hh * 0.525;
+          const bump = hh * (st === 'fest' ? 0.17 : 0.09);
+          g.save();
           g.beginPath();
-          g.moveTo(jx + 3, jy + jh - 3);
-          g.lineTo(jx + 3, jy + jh - fill * 0.85);
-          g.quadraticCurveTo(cx, jy + jh - fill * 1.15, jx + jw - 3, jy + jh - fill * 0.85);
-          g.lineTo(jx + jw - 3, jy + jh - 3);
+          g.moveTo(gx - w / 2, y + 3);
+          if (st === 'fest') {
+            g.lineTo(gx - w * 0.42, y - bump);
+            g.lineTo(gx - w * 0.1, y - bump * 0.7);
+            g.lineTo(gx + w * 0.16, y - bump * 1.1);
+            g.lineTo(gx + w * 0.44, y - bump * 0.6);
+          } else g.bezierCurveTo(gx - w * 0.3, y - bump * 1.6, gx + w * 0.2, y - bump * 1.7, gx + w / 2, y + 3);
+          g.lineTo(gx + w / 2, y + 5);
           g.closePath();
+          g.fillStyle = mixColor(color, '#ffffff', 0.25);
           g.fill();
-        } else {
-          g.fillRect(jx + 3, jy + jh - fill, jw - 6, fill - 3);
+          g.strokeStyle = withAlpha(mixColor(color, '#000000', 0.45), 0.5);
+          g.lineWidth = 1;
+          g.stroke();
+          g.restore();
         }
-        g.restore();
-        const fs = narrow ? 10.5 : 12;
-        text(info.name[lang()], cx, jy + jh + 15, { size: fitSize(info.name[lang()], fs, 700, cw - 4), weight: 700, align: 'center' });
+        if (origin) {
+          if (above) drawImageFit(g, origin, { x: cx - cw * 0.42, y: area.y, w: cw * 0.84, h: area.h - gh - 6 });
+          else drawImageFit(g, origin, { x: gx + gw / 2 + 3, y: area.y, w: r.x + cw - 5 - gx - gw / 2 - 3, h: area.h });
+        }
+        const by = r.y + r.h - textH;
         const stTxt = st === 'fest' ? tx('fest', 'solid') : st === 'weich' ? tx('weich', 'soft') : tx('flüssig', 'liquid');
-        text(stTxt, cx, jy + jh + 30, { size: fs, weight: 800, align: 'center', color: st === 'fluessig' ? t.series[1] : st === 'weich' ? t.series[4] : t.text });
+        text(stTxt, cx, by + 19, { size: 13.5, weight: 800, align: 'center', color: stColor });
         // Zusammensetzung
-        const barW = Math.min(cw - 10, 100);
-        const bx = cx - barW / 2;
-        const by = jy + jh + 38;
+        const barW = Math.min(cw - 14, 110);
+        let sx = cx - barW / 2;
         const segs: [number, string][] = [
           [info.sat, t.text],
           [info.mono, t.series[4]!],
           [info.poly, dbCol()],
         ];
-        let sx = bx;
         for (const [v, c] of segs) {
-          const sw = (barW * v) / 100;
-          g.save();
           g.fillStyle = c;
-          g.fillRect(sx, by, sw, 8);
-          g.restore();
-          sx += sw;
+          g.fillRect(sx, by + 27, (barW * v) / 100, 8);
+          sx += (barW * v) / 100;
         }
-        text(`IZ ${info.iodine}`, cx, by + 21, { size: fs - 0.5, weight: 600, align: 'center', color: t.muted });
+        text(`${tx('Iodzahl', 'iodine v.')} ${info.iodine}`, cx, by + 50, { size: 12, weight: 600, align: 'center', color: t.muted });
       });
-      const leg = tx('Balken: gesättigt · einfach ungesättigt · mehrfach ungesättigt (Richtwerte); IZ = Iodzahl', 'Bar: saturated · monounsaturated · polyunsaturated (typical values); IZ = iodine value');
-      // Legende passt nicht in eine Zeile: auf zwei Zeilen verteilen statt abzuschneiden
-      if (fitSize(leg, narrow ? 10.5 : 12, 600, W - 2 * pad) < 11) {
-        const cut = leg.indexOf(' · ', leg.indexOf(' · ') + 1);
-        text(leg.slice(0, cut + 2), pad, H - 22, { size: 11, weight: 600, color: t.muted });
-        text(leg.slice(cut + 3), pad, H - 8, { size: 11, weight: 600, color: t.muted });
-      } else text(leg, pad, H - 8, { size: fitSize(leg, narrow ? 10.5 : 12, 600, W - 2 * pad), weight: 600, color: t.muted });
+      // Legende der Balken
+      let x = pad + 4;
+      const legend: [string, string, string][] = [
+        [t.text, tx('gesättigt', 'saturated'), tx('gesättigt', 'saturated')],
+        [t.series[4]!, tx('einfach ungesättigt', 'monounsaturated'), tx('einfach', 'mono-')],
+        [dbCol(), tx('mehrfach ungesättigt (Richtwerte)', 'polyunsaturated (typical values)'), tx('mehrfach ungesättigt', 'polyunsaturated')],
+      ];
+      for (const [c, long, short] of legend) {
+        const label = narrow ? short : long;
+        g.fillStyle = c;
+        g.fillRect(x, H - 17, 12, 8);
+        text(label, x + 17, H - 9, { size: 12, weight: 600, color: t.muted });
+        g.save();
+        g.font = `600 12px ${t.font}`;
+        x += g.measureText(label).width + 32;
+        g.restore();
+      }
     }
 
     /* -------------------------------------------------------------- */
@@ -530,42 +665,73 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawSoap(W: number, H: number): void {
+      const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const ids = [p.f1, p.f2, p.f3];
       const tri = triglyceride(ids);
       const u = prog;
+      const full = W - 2 * pad;
+      const hero: Box = { x: pad, y: pad, w: full, h: narrow ? H * 0.36 : H * 0.54 };
+      drawModelStage(g, hero, t, t.series[0]!);
       const head = tx('Fett + 3 NaOH → Glycerin + 3 Seife (R–COO⁻ Na⁺)', 'fat + 3 NaOH → glycerol + 3 soap (R–COO⁻ Na⁺)');
-      text(head, pad, pad + 14, { size: fitSize(head, narrow ? 14 : 18, 800, W - 2 * pad), weight: 800, color: t.series[0] });
-      const my = pad + 34;
-      const mh = narrow ? H * 0.3 : H * 0.4;
-      drawTri(ids, pad, my, W - 2 * pad, mh, { fs: narrow ? 12 : 15, split: u });
-      let y = my + mh + (narrow ? 24 : 32) + H * 0.1;
+      text(head, hero.x + inner, hero.y + (narrow ? 25 : 31), { size: fitSize(head, narrow ? 16 : 20, 800, full - 2 * inner), weight: 800, color: t.series[0] });
+      drawFat(hero, hero.y + (narrow ? 34 : 40), ids, { split: u });
+
       const m = 10;
       const r = saponify(tri, m, u);
-      const fz = narrow ? 12 : 13.5;
-      y = para(
+      const end = saponify(tri, m, 1);
+      const top = hero.y + hero.h + gap;
+      const rest = H - pad - top;
+      const c: Box = { x: pad, y: top, w: narrow ? full : full * 0.54, h: narrow ? rest * 0.46 : rest };
+      drawCard(g, c, t, t.series[0]!);
+      const title = `${tx('Umsatz', 'Conversion')} ${num(u * 100, 0)} % · ${tx('aus', 'from')} ${m} g ${tx('Fett', 'fat')} (${num((m / tri.M) * 1000, 2)} mmol)`;
+      const soap = image('seife');
+      const picW = soap ? (narrow ? 72 : 104) : 0;
+      const cw = c.w - 2 * inner - (picW ? picW + 12 : 0);
+      text(title, c.x + inner, c.y + (narrow ? 24 : 30), { size: fitSize(title, narrow ? 14 : 15.5, 750, c.w - 2 * inner), weight: 750 });
+      const bars: [string, number, string][] = [
+        [tx('NaOH verbraucht', 'NaOH used'), r.nNaOH * 1000, t.series[3]!],
+        [tx('Seife', 'soap'), r.nSoap * 1000, esterCol()],
+        [tx('Glycerin', 'glycerol'), r.nGlycerol * 1000, glyCol()],
+      ];
+      const b0 = c.y + (narrow ? 34 : 42);
+      const step = Math.min(46, (c.y + c.h - 10 - b0) / 3);
+      bars.forEach(([label, v, color], i) => {
+        const y = b0 + i * step;
+        text(label, c.x + inner, y + 13, { size: 13, weight: 550, color: t.muted });
+        text(`${num(v, 2)} mmol`, c.x + inner + cw, y + 13, { size: 13, weight: 750, align: 'right' });
+        g.fillStyle = withAlpha(color, 0.18);
+        roundRect(g, c.x + inner, y + 19, cw, 9, 4.5);
+        g.fill();
+        const w = (cw * v) / (end.nNaOH * 1000);
+        if (w > 1) {
+          g.fillStyle = color;
+          roundRect(g, c.x + inner, y + 19, w, 9, 4.5);
+          g.fill();
+        }
+      });
+      if (soap) {
+        g.save();
+        // Die Seife erscheint, während sie entsteht
+        g.globalAlpha = 0.18 + 0.82 * u;
+        drawImageFit(g, soap, { x: c.x + c.w - inner - picW, y: b0 + 2, w: picW, h: c.y + c.h - b0 - 30 });
+        g.restore();
+        text(tx('Seife', 'soap'), c.x + c.w - inner - picW / 2, c.y + c.h - 13, { size: 12.5, weight: 600, color: t.muted, align: 'center' });
+      }
+      const n: Box = narrow ? { x: pad, y: c.y + c.h + gap, w: full, h: rest - c.h - gap } : { x: c.x + c.w + gap, y: top, w: full - c.w - gap, h: rest };
+      drawCard(g, n, t);
+      const y = para(tx('Die Hydroxid-Ionen spalten jede Esterbindung (alkalische Esterspaltung).', 'The hydroxide ions split each ester bond (alkaline ester hydrolysis).'), n.x + inner, n.y + (narrow ? 24 : 32), n.w - 2 * inner, 13, { weight: 700 }) + 4;
+      paraFit(
         tx(
-          `Umsatz ${num(u * 100, 0)} %: Aus ${m} g Fett (${num((m / tri.M) * 1000, 2)} mmol) sind ${num(r.nSoap * 1000, 2)} mmol Seife und ${num(r.nGlycerol * 1000, 2)} mmol Glycerin entstanden; verbraucht ${num(r.nNaOH * 1000, 2)} mmol NaOH.`,
-          `Conversion ${num(u * 100, 0)} %: from ${m} g fat (${num((m / tri.M) * 1000, 2)} mmol), ${num(r.nSoap * 1000, 2)} mmol soap and ${num(r.nGlycerol * 1000, 2)} mmol glycerol have formed; ${num(r.nNaOH * 1000, 2)} mmol NaOH used.`,
+          `Das Carboxylat-Ion bleibt als Salz zurück – die Reaktion läuft darum vollständig ab. Verseifungszahl: ${num(tri.saponification, 0)} mg KOH je g Fett; je kürzer die Ketten, desto größer.`,
+          `The carboxylate ion remains as a salt – so the reaction goes to completion. Saponification value: ${num(tri.saponification, 0)} mg KOH per g fat; the shorter the chains, the larger it is.`,
         ),
-        pad,
+        n.x + inner,
         y,
-        W - 2 * pad,
-        fz,
-        { weight: 700 },
-      ) + 2;
-      para(
-        tx(
-          `Die Hydroxid-Ionen spalten jede Esterbindung (alkalische Esterspaltung). Das Carboxylat-Ion bleibt als Salz zurück – die Reaktion läuft darum vollständig ab. Verseifungszahl: ${num(tri.saponification, 0)} mg KOH je g Fett; je kürzer die Ketten, desto größer.`,
-          `The hydroxide ions split each ester bond (alkaline ester hydrolysis). The carboxylate ion remains as a salt – so the reaction goes to completion. Saponification value: ${num(tri.saponification, 0)} mg KOH per g fat; the shorter the chains, the larger it is.`,
-        ),
-        pad,
-        y,
-        W - 2 * pad,
-        fz,
-        { color: t.muted },
+        n.w - 2 * inner,
+        13,
+        n.y + n.h - 10,
       );
     }
 
@@ -575,8 +741,7 @@ export default defineSimulation({
 
     function drawHard(W: number, H: number): void {
       const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const { narrow, pad, gap, inner } = frame(W);
       const oil = (OILS.includes(p.ol as FatId) ? p.ol : 'sonnenblume') as FatId;
       const h = p.hg / 100;
       const ids = OIL_TRI[oil]!;
@@ -600,44 +765,82 @@ export default defineSimulation({
       const mp = hardenedMelt(oil, h);
       const cons = mp < 15 ? tx('flüssig (Öl)', 'liquid (oil)') : mp < 38 ? tx('streichfähig (Margarine)', 'spreadable (margarine)') : tx('fest (Hartfett)', 'solid (hard fat)');
       const head = `${FAT_INFO[oil].name[lang()]} + H₂ (Ni) · ${tx('gehärtet', 'hardened')} ${num(p.hg, 0)} %`;
-      text(head, pad, pad + 14, { size: fitSize(head, narrow ? 15 : 18, 800, W - 2 * pad), weight: 800, color: t.series[0] });
-      const mw = narrow ? W - 2 * pad : W * 0.66;
-      const my = pad + 34;
-      const mh = narrow ? H * 0.28 : H * 0.4;
-      drawTri(ids, pad, my, mw, mh, { fs: narrow ? 12 : 14, sat });
-      // Bromwasser
+      const g = surface.g;
+      const full = W - 2 * pad;
+      const hero: Box = { x: pad, y: pad, w: narrow ? full : full * 0.74 - gap / 2, h: narrow ? H * 0.38 : H * 0.55 };
+      drawModelStage(g, hero, t, t.series[0]!);
+      text(head, hero.x + inner, hero.y + (narrow ? 25 : 32), { size: fitSize(head, narrow ? 17 : 21, 800, hero.w - 2 * inner), weight: 800, color: t.series[0] });
+      drawFat(hero, hero.y + (narrow ? 34 : 42), ids, { sat });
+
+      // Bromwasser-Probe im Ständer
       const left = bromineLeft(iz);
-      const tubeH = narrow ? H * 0.2 : H * 0.42;
-      const tbx = narrow ? W - pad - 30 : W - pad - 70;
-      const tby = narrow ? my + mh + tubeH + 30 : my + tubeH + 10;
-      const brCol = mixColor(liquidColor(t), substanceColor('bromineWater', t), left);
-      drawTestTube(surface.g, { x: tbx, y: tby, h: tubeH, theme: t, level: 0.5, liquid: brCol });
-      text(tx('Bromwasser', 'bromine water'), tbx, tby + 16, { size: 11.5, weight: 700, align: 'center' });
-      text(left < 0.05 ? tx('entfärbt', 'decolourised') : left > 0.95 ? tx('bleibt braun', 'stays brown') : tx('teilweise', 'partly'), tbx, tby + 31, { size: 11.5, weight: 800, align: 'center', color: left < 0.05 ? t.series[1] : t.muted });
-      let y = (narrow ? my + mh + 28 : my + mh + 34) + H * 0.1;
-      const fz = narrow ? 12 : 13.5;
-      const tw = narrow ? W - 2 * pad - 70 : W - 2 * pad - 140;
-      y = para(`${tx('Iodzahl', 'Iodine value')} ${num(iz, 0)} · ${tx('Schmelzbereich etwa', 'melting range about')} ${num(mp, 0)} °C · ${tx('bei 20 °C', 'at 20 °C')}: ${cons}`, pad, y, tw, fz + 0.5, { weight: 800 }) + 2;
-      y = para(
+      const brCol = mixColor(mixColor(liquidColor(t), '#ffffff', t.dark ? 0.25 : 0.6), substanceColor('bromineWater', t), left);
+      const test: Box = narrow ? { x: pad, y: hero.y + hero.h + gap, w: full, h: H * 0.17 } : { x: hero.x + hero.w + gap, y: pad, w: full - hero.w - gap, h: hero.h };
+      drawCard(g, test, t);
+      const scene = narrow ? { x: test.x + 1, y: test.y + 1, w: test.w * 0.42, h: test.h - 2 } : { x: test.x + 1, y: test.y + 1, w: test.w - 2, h: test.h - 62 };
+      g.save();
+      roundRect(g, test.x + 1, test.y + 1, test.w - 2, test.h - 2, 12);
+      g.clip();
+      g.beginPath();
+      g.rect(scene.x, scene.y, scene.w, scene.h);
+      g.clip();
+      drawLabBench(g, { ...scene, top: scene.y + scene.h * 0.7, theme: t, image: image('bench') });
+      const bottom = scene.y + scene.h * 0.95;
+      const rackW = Math.min((bottom - scene.y - 8) / (RACK_ASPECT + 0.06), scene.w * 0.88);
+      drawTubeRack(g, {
+        x: scene.x + (scene.w - rackW) / 2,
+        bottom,
+        w: rackW,
+        theme: t,
+        image: image('rack'),
+        tube: (i, s) => i === 1 && drawTestTube(g, { x: s.x, y: s.bottom, h: Math.min(s.h, s.bottom - scene.y - 6), w: s.w, theme: t, level: 0.55, liquid: brCol }),
+      });
+      g.restore();
+      const qx = narrow ? scene.x + scene.w + 14 : test.x + 14;
+      const qy = narrow ? test.y + test.h / 2 - 4 : scene.y + scene.h + 25;
+      const bt = tx('Bromwasser-Probe', 'Bromine water test');
+      text(bt, qx, qy, { size: fitSize(bt, 14.5, 750, test.x + test.w - qx - 10), weight: 750 });
+      text(left < 0.05 ? tx('entfärbt', 'decolourised') : left > 0.95 ? tx('bleibt braun', 'stays brown') : tx('teilweise entfärbt', 'partly decolourised'), qx, qy + 21, { size: 14, weight: 750, color: left < 0.05 ? t.series[2] : left > 0.95 ? t.series[3] : t.muted });
+
+      const top = narrow ? test.y + test.h + gap : hero.y + hero.h + gap;
+      const c: Box = { x: pad, y: top, w: full, h: H - pad - top };
+      drawCard(g, c, t, t.series[0]!);
+      const cw = c.w - 2 * inner;
+      const facts: [string, string][] = [
+        [tx('Iodzahl', 'Iodine value'), num(iz, 0)],
+        [tx('Schmelzbereich', 'Melting range'), `${tx('etwa', 'about')} ${num(mp, 0)} °C`],
+        [tx('bei 20 °C', 'at 20 °C'), cons],
+      ];
+      const fw = narrow ? [0.24, 0.32, 0.44] : [0.22, 0.32, 0.46];
+      let fx = c.x + inner;
+      facts.forEach(([k, v], i) => {
+        const w = cw * fw[i]! - 8;
+        text(k, fx, c.y + 22, { size: fitSize(k, 12.5, 550, w), weight: 550, color: t.muted });
+        text(v, fx, c.y + (narrow ? 42 : 46), { size: fitSize(v, narrow ? 14 : 19, 800, w), weight: 800, color: i === 2 ? t.series[0] : t.text });
+        fx += cw * fw[i]!;
+      });
+      let y = c.y + (narrow ? 62 : 72);
+      y = paraFit(
         tx(
           `Wasserstoff wird mit einem Nickel-Katalysator an die C=C-Doppelbindungen addiert. Die Ketten werden gerade, packen dichter, das Fett wird fester. Vollständig härten braucht ${num(hydrogenFor(FAT_INFO[oil].iodine), 2)} g H₂ je 100 g Öl.`,
           `Hydrogen is added to the C=C double bonds with a nickel catalyst. The chains straighten and pack more closely, so the fat becomes firmer. Hardening completely needs ${num(hydrogenFor(FAT_INFO[oil].iodine), 2)} g H₂ per 100 g oil.`,
         ),
-        pad,
+        c.x + inner,
         y,
-        tw,
-        fz,
-      ) + 2;
+        cw,
+        13,
+        c.y + c.h - 9,
+      ) + 3;
       paraFit(
         tx(
           'Bei teilweiser Härtung können trans-Fettsäuren entstehen; sie gelten als ungesund. Heute werden Margarinen meist ohne Härtung aus Ölen und festen Fetten (z. B. Palm- oder Kokosfett) gemischt.',
           'Partial hardening can form trans fatty acids, which are considered unhealthy. Today margarines are usually blended from oils and solid fats (e.g. palm or coconut fat) without hardening.',
         ),
-        pad,
+        c.x + inner,
         y,
-        tw,
-        fz - 0.5,
-        H - 6,
+        cw,
+        12.5,
+        c.y + c.h - 9,
         { color: t.muted },
       );
     }
@@ -737,7 +940,9 @@ export default defineSimulation({
         const W = surface.width;
         const H = surface.height;
         surface.begin();
+        colors = readAtomColors(surface.canvas);
         if (mode() !== 'ueben') sheet.leave();
+        view.area = null;
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'schmelzen') return drawMelt(W, H);
