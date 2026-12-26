@@ -1,4 +1,5 @@
-import { defineSimulation, ease, mesh3d, mixColor, prefersReducedMotion, roundRect, seededRandom, Surface, vec3, View3D, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawImageFit, ease, mesh3d, mixColor, prefersReducedMotion, roundRect, seededRandom, Surface, text, vec3, View3D, type Rect, type Vec3 } from '../../../sim-core';
+import { drawCards, splitLayout, type Card, type Row } from './cards';
 import {
   checkCuboid,
   convertVolume,
@@ -65,8 +66,8 @@ function cubeFace(p: Vec3, n: Vec3): Vec3[] {
 export default defineSimulation({
   id: 'quader-volumen',
   dragHint: true,
-  layout: { aspect: 1.6, aspectNarrow: 0.82 },
-  images: { wood: 'holz.webp' },
+  layout: { aspect: 1.6, aspectNarrow: 0.76 },
+  images: { wood: 'holz.webp', parcel: 'paket.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -179,6 +180,11 @@ export default defineSimulation({
       noMsg: 'Noch nicht. Tipp: {hint}',
       emptyMsg: 'Trag dein Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.',
       wait: 'Deine Antwort fehlt noch.',
+      volTitle: 'Volumen',
+      taskTitle: 'Aufgabe {q}',
+      fbTitle: 'Rückmeldung',
+      parcel: 'Quader im Alltag',
+      parcelText: 'Ein Paket ist ein Quader.',
     },
     en: {
       canvas: 'Glass cuboid being filled with unit cubes; the view can be rotated',
@@ -217,6 +223,11 @@ export default defineSimulation({
       noMsg: 'Not yet. Tip: {hint}',
       emptyMsg: 'Enter your result under “Your answer” and tap “Check”.',
       wait: 'Your answer is still missing.',
+      volTitle: 'Volume',
+      taskTitle: 'Task {q}',
+      fbTitle: 'Feedback',
+      parcel: 'Cuboids in real life',
+      parcelText: 'A parcel is a cuboid.',
     },
   },
 
@@ -239,7 +250,11 @@ export default defineSimulation({
     const A = () => (quiz() ? task.a : p.a);
     const B = () => (quiz() ? task.b : p.b);
     const C = () => (quiz() ? task.c : p.c);
-    const view: View3D = new View3D(surface, { azimuth: 32, elevation: 28, elevationLimits: [-10, 85] });
+    /** Karten rechts bzw. unten: beim Füllen (mit Zählhilfe) und beim Üben. */
+    const hasCards = () => p.mode === 'quiz' || (p.mode === 'fill' && p.count);
+    const layoutFor = (w: number, h: number) => splitLayout(w, h, 0.62);
+    const stageRect = (w: number, h: number): Rect => (hasCards() ? layoutFor(w, h).plot : { x: 0, y: 0, w, h });
+    const view: View3D = new View3D(surface, { azimuth: 32, elevation: 28, elevationLimits: [-10, 85], region: stageRect });
 
     /** Fertig eingefüllte Würfel (ohne laufende Animation). */
     let count = stageCount(p.fill as Stage, A(), B(), C());
@@ -394,6 +409,7 @@ export default defineSimulation({
       const a = A(), b = B(), c = C();
       const theme = ctx.theme;
       const u = unit();
+      const region = stageRect(surface.width, surface.height);
       const narrow = surface.width < 560;
 
       // laufende Animation: Stand bestimmen, Füllstand mitführen
@@ -425,9 +441,11 @@ export default defineSimulation({
         frame = moving ? next : goal;
       }
       const surfaceMode = p.mode === 'surface';
-      const anchor: [number, number] = surfaceMode ? (narrow ? [0.5, 0.36] : [0.32, 0.56]) : quiz() ? (narrow ? [0.5, 0.6] : [0.62, 0.56]) : [narrow ? 0.5 : 0.56, narrow ? 0.6 : 0.54];
-      view.setScene({ target: frame.target, radius: frame.radius * (surfaceMode && narrow ? 1.25 : surfaceMode ? 1.1 : 1), anchor });
+      const anchor: [number, number] = surfaceMode ? (narrow ? [0.5, 0.36] : [0.29, 0.56]) : [narrow ? 0.5 : 0.51, 0.55];
+      if (view.camera.rect.w !== region.w || view.camera.rect.h !== region.h) view.resize();
+      view.setScene({ target: frame.target, radius: frame.radius * (surfaceMode && narrow ? 1.25 : surfaceMode ? 1.1 : hasCards() && !narrow ? 1.06 : 1), anchor });
 
+      surface.begin();
       view.begin();
       const cam = view.camera.position;
       const facing = (n: Vec3, pt: Vec3) => vec3.dot(n, vec3.sub(cam, pt)) > 0;
@@ -471,8 +489,7 @@ export default defineSimulation({
       if (p.mode === 'fill') drawUnitCube(u);
       view.end();
       if (surfaceMode) drawNet(u, narrow);
-      else if (quiz()) drawTaskCard(narrow);
-      else if (p.count) drawCard(u, narrow);
+      else if (hasCards()) drawSideCards(u);
       if (anim || moving) ctx.requestRender();
     }
 
@@ -724,115 +741,93 @@ export default defineSimulation({
       return { text: tr('noMsg', { hint: ctx.t(hint) }), color: ctx.theme.series[1]! };
     }
 
-    function wrapText(value: string, maxW: number, font: string): string[] {
-      const g = surface.g;
-      g.font = font;
-      const lines: string[] = [];
-      let line = '';
-      for (const w of value.split(' ')) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
+    /* ---------- Karten ---------- */
 
-    function drawTaskCard(narrow: boolean): void {
+    /** Foto eines Pakets, sonst eine gezeichnete Schachtel. */
+    function paintParcel(r: Rect): void {
       const th = ctx.theme;
       const g = surface.g;
-      const boxW = narrow ? surface.width - 80 : Math.min(360, surface.width * 0.38);
-      const size = narrow ? 13 : 15;
-      const fb = feedback();
-      const lines = wrapText(taskText(), boxW - 28, `600 ${size}px ${th.font}`);
-      const fbLines = fb ? wrapText(fb.text, boxW - 28, `700 ${size}px ${th.font}`) : [];
-      const lineH = size * 1.35;
-      const boxH = 20 + (lines.length + fbLines.length) * lineH + (fb ? 8 : 0);
-      g.save();
-      g.fillStyle = th.dark ? 'rgba(15,20,30,0.84)' : 'rgba(255,255,255,0.92)';
-      roundRect(g, 10, 10, boxW, boxH, 12);
-      g.fill();
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      let y = 20;
-      g.font = `600 ${size}px ${th.font}`;
-      g.fillStyle = th.text;
-      for (const l of lines) {
-        g.fillText(l, 24, y);
-        y += lineH;
+      const image = ctx.images.get('parcel');
+      const pic = { x: r.x, y: r.y, w: r.w, h: r.h - 20 };
+      if (image) {
+        drawImageFit(g, image, pic);
+      } else {
+        const w = Math.min(110, pic.w * 0.5);
+        const h = pic.h * 0.55;
+        const d = h * 0.35;
+        const x = pic.x + (pic.w - w - d) / 2;
+        const y = pic.y + d + 2;
+        g.save();
+        g.fillStyle = mixColor(th.series[1]!, th.bg, 0.45);
+        g.strokeStyle = th.series[1]!;
+        g.lineWidth = 1.5;
+        g.fillRect(x, y, w, h);
+        g.strokeRect(x, y, w, h);
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + d, y - d);
+        g.lineTo(x + w + d, y - d);
+        g.lineTo(x + w + d, y + h - d);
+        g.lineTo(x + w, y + h);
+        g.moveTo(x + w, y);
+        g.lineTo(x + w + d, y - d);
+        g.stroke();
+        g.restore();
       }
-      if (fb) {
-        y += 8;
-        g.font = `700 ${size}px ${th.font}`;
-        g.fillStyle = fb.color;
-        for (const l of fbLines) {
-          g.fillText(l, 24, y);
-          y += lineH;
-        }
-      }
-      g.restore();
+      text(g, ctx.t('parcelText'), r.x + r.w / 2, r.y + r.h - 8, { font: `500 12.5px ${th.font}`, color: th.muted, align: 'center', baseline: 'middle' });
     }
 
-    /** Zählhilfe: Reihe → Schicht → alle Schichten → Volumen. */
-    function drawCard(u: string, narrow: boolean): void {
+    /** Zählhilfe: Reihe → Schicht → alle Schichten. */
+    function countRows(): Row[] {
       const th = ctx.theme;
-      const g = surface.g;
       const a = A(), b = B(), c = C();
       const n = currentCount();
       const ab = a * b;
-      const abc = ab * c;
-      const lines: { text: string; color: string; bold?: boolean }[] = [];
-      if (n === 0) lines.push({ text: ctx.t('question'), color: th.muted });
-      if (n >= a && b > 1) lines.push({ text: tr('row', { a }), color: th.series[3]! });
-      if (n >= ab) lines.push({ text: b > 1 ? tr('layer', { a, b, ab }) : tr('row', { a }), color: th.series[0]! });
-      if (n >= abc && c > 1) lines.push({ text: tr('layers', { c, ab, abc }), color: th.series[5]! });
-      if (n >= abc) lines.push({ text: `V = ${a} · ${b} · ${c} ${u}³ = ${big(abc)} ${u}³${u === 'dm' ? ` = ${big(abc)} ${ctx.t(abc === 1 ? 'litre1' : 'litre')}` : ''}`, color: th.text, bold: true });
-      const size = narrow ? 12 : 13;
-      const head = `${n}`;
-      const headLabel = n === 1 ? ctx.t('cube1') : ctx.t('cubes');
-      g.save();
-      g.font = `600 ${size}px ${th.font}`;
-      let w = 0;
-      for (const line of lines) {
-        g.font = `${line.bold ? 800 : 600} ${size}px ${th.font}`;
-        w = Math.max(w, g.measureText(line.text).width + 22);
+      const rows: Row[] = [];
+      if (n === 0) rows.push({ text: ctx.t('question'), muted: true });
+      if (n >= a && b > 1) rows.push({ text: tr('row', { a }), dot: th.series[3]! });
+      if (n >= ab) rows.push({ text: b > 1 ? tr('layer', { a, b, ab }) : tr('row', { a }), dot: th.series[0]! });
+      if (n >= ab * c && c > 1) rows.push({ text: tr('layers', { c, ab, abc: ab * c }), dot: th.series[5]! });
+      return rows;
+    }
+
+    /** Rechnung V = a · b · c; die Zahlen erscheinen erst, wenn der Quader voll ist. */
+    function volumeRows(u: string): Row[] {
+      const a = A(), b = B(), c = C();
+      const abc = a * b * c;
+      const rows: Row[] = [{ text: ctx.t('hV'), muted: true }];
+      if (currentCount() >= abc) {
+        rows.push({ text: `V = ${a} ${u} · ${b} ${u} · ${c} ${u}` });
+        rows.push({ text: `V = ${big(abc)} ${u}³`, big: true });
+        if (u === 'dm') rows.push({ text: `= ${big(abc)} ${ctx.t(abc === 1 ? 'litre1' : 'litre')}` });
       }
-      g.font = `800 ${narrow ? 22 : 26}px ${th.font}`;
-      const hw = g.measureText(head).width;
-      g.font = `600 ${size}px ${th.font}`;
-      w = Math.max(w, hw + 8 + g.measureText(headLabel).width);
-      const lineH = size + 9;
-      const boxW = Math.min(surface.width - 20, w + 28);
-      const boxH = (narrow ? 40 : 46) + lines.length * lineH;
-      g.fillStyle = th.dark ? 'rgba(15,20,30,0.84)' : 'rgba(255,255,255,0.9)';
-      roundRect(g, 10, 10, boxW, boxH, 12);
-      g.fill();
-      g.strokeStyle = th.dark ? 'rgba(255,255,255,0.08)' : 'rgba(16,24,40,0.08)';
-      g.lineWidth = 1;
-      g.stroke();
-      g.textBaseline = 'alphabetic';
-      g.textAlign = 'left';
-      g.fillStyle = th.text;
-      g.font = `800 ${narrow ? 22 : 26}px ${th.font}`;
-      const top = narrow ? 36 : 41;
-      g.fillText(head, 24, top);
-      g.fillStyle = th.muted;
-      g.font = `600 ${size}px ${th.font}`;
-      g.fillText(headLabel, 24 + hw + 8, top);
-      lines.forEach((line, i) => {
-        const y = top + 8 + (i + 1) * lineH - 4;
-        if (!line.bold) {
-          g.fillStyle = line.color;
-          roundRect(g, 24, y - size + 2, 9, 9, 2);
-          g.fill();
-        }
-        g.fillStyle = line.bold ? th.text : th.text;
-        g.font = `${line.bold ? 800 : 600} ${size}px ${th.font}`;
-        g.fillText(line.text, line.bold ? 24 : 40, y);
-      });
-      g.restore();
+      return rows;
+    }
+
+    function drawSideCards(u: string): void {
+      const th = ctx.theme;
+      const { wide, col } = layoutFor(surface.width, surface.height);
+      const n = currentCount();
+      const title = `${n} ${ctx.t(n === 1 ? 'cube1' : 'cubes')}`;
+      const cards: Card[] = [];
+      if (quiz()) {
+        const fb = feedback();
+        cards.push({ title: tr('taskTitle', { q: p.q }), color: th.series[0]!, rows: [{ text: taskText().replace(/^[^:]+:\s*/, ''), bold: true }] });
+        if (fb) cards.push({ title: ctx.t('fbTitle'), color: fb.color, rows: [{ text: fb.text, color: fb.color, bold: true }] });
+      } else if (wide) {
+        cards.push({ title, color: th.series[0]!, rows: countRows() });
+        cards.push({ title: ctx.t('volTitle'), color: th.series[5]!, rows: volumeRows(u) });
+        cards.push({
+          title: ctx.t('parcel'),
+          color: th.series[1]!,
+          optional: true,
+          figure: { height: (w) => Math.min(150, Math.round(w * 0.55)), paint: paintParcel },
+        });
+      } else {
+        // Handy: eine Karte; die Zählzeilen weichen der Rechnung, sobald der Quader voll ist
+        cards.push({ title, color: th.series[0]!, rows: n >= total() ? volumeRows(u).slice(1) : countRows() });
+      }
+      drawCards(surface.g, th, col, cards);
     }
 
     return {
