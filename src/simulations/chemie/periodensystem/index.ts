@@ -1072,10 +1072,9 @@ export default defineSimulation({
       for (const [gr, text] of Object.entries(labels)) {
         const col = Number(gr);
         const firstRow = col === 1 || col === 18 ? 1 : col <= 2 || col >= 13 ? 2 : 4;
-        // Schild in der Zeile über dem obersten Element; bei Gruppe 1 und 18 nicht möglich → in Periode 1 rechts daneben
+        // Schild über der Gruppennummer; bei Gruppe 1 und 18 ist oben kein Platz → unter der Spalte
         const x = geo.x + (col - 0.5) * geo.c;
-        const y = firstRow === 1 ? geo.y - geo.c * (geo.labels ? 0.9 : 0.3) : geo.y + (firstRow - 1.5) * geo.c;
-        if (firstRow === 1 && !geo.labels) continue;
+        const y = firstRow === 1 ? geo.y + geo.c * 7.35 : geo.y + (firstRow - (geo.labels ? 2 : 1.5)) * geo.c;
         const w = geo.c * 0.86;
         roundRect(g, x - w / 2, y - geo.c * 0.3, w, geo.c * 0.6, geo.c * 0.2);
         g.fillStyle = text.startsWith('+') ? withAlpha(th.series[0]!, 0.18) : text === '0' ? withAlpha(th.muted, 0.18) : withAlpha(th.series[1]!, 0.18);
@@ -1087,7 +1086,8 @@ export default defineSimulation({
       g.fillStyle = th.text;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      wrapText(ctx.t('tip4'), gap.x + 4, gap.y + 4, gap.w - 8, Math.max(13, geo.c * 0.4));
+      // Ladung samt Pfeil bleibt in einer Zeile
+      wrapText(ctx.t('tip4').replace(/ → /g, '\u00a0→\u00a0'), gap.x + 4, gap.y + 4, gap.w - 8, Math.max(13, geo.c * 0.4));
       g.restore();
     }
 
@@ -1749,10 +1749,10 @@ export default defineSimulation({
       if (noble) {
         g.fillStyle = th.series[2]!;
         g.font = `700 12px ${th.font}`;
-        // rechts nicht über den Rand: notfalls nach links rücken oder zweizeilig
+        // rechts nicht über den Rand: nach links rücken; zweizeilig nur, wenn die ganze Breite nicht reicht (unten ist wenig Platz)
         const like = tr('ionLike', { s: name(noble) });
         const maxW = Math.min(r.w * 0.6, 2 * (r.x + r.w - x2 - 2));
-        const lines = g.measureText(like).width <= r.w * 0.6 ? [like] : twoLines(like, maxW);
+        const lines = g.measureText(like).width <= r.w - 8 ? [like] : twoLines(like, maxW);
         const lw = Math.max(...lines.map((ln) => g.measureText(ln).width));
         const cx = Math.min(x2, r.x + r.w - lw / 2 - 2);
         lines.forEach((ln, i) => g.fillText(ln, cx, y + R + 26 + i * 15));

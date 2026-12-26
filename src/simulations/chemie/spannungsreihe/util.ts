@@ -35,6 +35,32 @@ export function wrapLines(g: CanvasRenderingContext2D, text: string, maxW: numbe
   return lines;
 }
 
+/**
+ * Textzeilen auf einer deckenden Plakette (lesbar auf Fotos und Linien),
+ * mittig um `x`; `y` ist die Mitte der ersten Zeile.
+ */
+export function plateText(
+  g: CanvasRenderingContext2D,
+  t: ChemTheme,
+  lines: readonly { text: string; size: number; weight?: number; color?: string }[],
+  x: number,
+  y: number,
+): void {
+  if (!lines.length) return;
+  const lh = Math.max(...lines.map((l) => l.size)) * 1.35;
+  g.save();
+  let w = 0;
+  for (const l of lines) {
+    g.font = `${l.weight ?? 700} ${l.size}px ${t.font}`;
+    w = Math.max(w, g.measureText(l.text).width);
+  }
+  g.fillStyle = withAlpha(t.bg, 0.94);
+  roundRect(g, x - w / 2 - 5, y - lh / 2 - 2, w + 10, lines.length * lh + 4, 6);
+  g.fill();
+  g.restore();
+  lines.forEach((l, i) => subText(g, l.text, x, y + i * lh, { size: l.size, family: t.font, weight: l.weight ?? 700, color: l.color ?? t.text, baseline: 'middle' }));
+}
+
 /** Gleichung als Text, wahlweise ohne Zustandsangaben. */
 export function eqText(eq: Equation, states: boolean): string {
   return equationText(eq, { state: states });

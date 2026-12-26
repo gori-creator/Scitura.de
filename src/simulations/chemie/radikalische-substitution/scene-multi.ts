@@ -25,16 +25,18 @@ export function multiColor(v: View, k: number): string {
 }
 
 export function drawMulti(v: View, r: Rect, s: MultiState): void {
-  const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
+  // am Handy zählt jede Zeile: kleinere Ränder
+  const pad = wide ? 12 : 6;
   const dist = substitutionDistribution(s.ratio, s.conversion / 100);
   const frac = productFractions(dist);
   // Karte 1: Balken der Stoffmengen
   const mText = s.ratio < 1 ? v.tr('mLow') : s.ratio > 3 ? v.tr('mHigh') : v.tr('mMid');
   // Texte unter den Balken (Zahlen und Erklärung in 11 px) bestimmen die Höhe der oberen Karte am Handy
   const leftTextH = (s.numbers ? 40 : 0) + wrap(v, mText, (wide ? r.w * 0.5 - pad : r.w - 2 * pad) - 28, 11).length * 15 + 14;
-  const topH = wide ? r.h - 2 * pad : Math.min(r.h * 0.52, Math.max(r.h * 0.4, 40 + 5 * 36 + leftTextH));
+  // Handy: unten braucht das Diagramm mindestens 130 px Zeichenhöhe (mit Titel und Siedetemperaturen 280 px)
+  const topH = wide ? r.h - 2 * pad : Math.min(r.h - 3 * pad - (s.simple ? 200 : 280), 40 + 5 * 36 + leftTextH + 16);
   const left: Rect = { x: r.x + pad, y: r.y + pad, w: wide ? r.w * 0.5 - pad : r.w - 2 * pad, h: topH };
   card(v, left, v.th.series[2]);
   let y = cardTitle(v, left, v.tr('mTitle', { r: v.fmt.num(s.ratio, 2), u: Math.round(s.conversion) }), v.th.series[2]);
@@ -46,8 +48,10 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
     const mol = moleculeById(MOL_IDS[k]!)!;
     const bond = fitMolecule(mol, 'ballstick', molW, rowH - 6, 26);
     drawMolecule(v.g, mol, { style: 'ballstick', cx: x0 + molW / 2, cy: y + rowH / 2, bond, colors: v.colors, theme: v.th });
-    label(v, formulaSub(CHLOROMETHANES[k]!), x0 + molW + 8, y + rowH * 0.3, { size: 13, weight: 650 });
-    label(v, loc(v, CHLOROMETHANE_NAME[k]!), x0 + molW + 8, y + rowH * 0.62, { size: 11.5, color: v.th.muted });
+    // Formel und Name mit festem Abstand, auch in niedrigen Zeilen
+    const half = Math.min(9, Math.max(7.5, rowH * 0.16));
+    label(v, formulaSub(CHLOROMETHANES[k]!), x0 + molW + 8, y + rowH / 2 - half, { size: 13, weight: 650 });
+    label(v, loc(v, CHLOROMETHANE_NAME[k]!), x0 + molW + 8, y + rowH / 2 + half, { size: 11.5, color: v.th.muted });
     const bx = x0 + molW + Math.min(160, w * 0.4);
     hbar(v, bx, y + rowH / 2 - 7, x0 + w - bx, 14, dist[k]!, multiColor(v, k), { value: `${v.fmt.num(dist[k]! * 100, 1)} %` });
     y += rowH;
@@ -75,11 +79,12 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
       color: multiColor(v, k),
       label: formulaSub(CHLOROMETHANES[k]!),
     }));
-    const lg = legend(v, right.x + 14, y + 4, series.map((x) => ({ color: x.color, text: x.label })), right.w - 28);
+    // am Handy ohne Legende: die Balken darüber zeigen dieselben Farben mit Namen
+    const lg = wide ? legend(v, right.x + 14, y + 4, series.map((x) => ({ color: x.color, text: x.label })), right.w - 28) : 0;
     // Destillation unter dem Diagramm braucht Platz für die vier Siedetemperaturen und den Text (11 px, neben dem Bild)
     const dLines = wrap(v, v.tr('dText'), right.w * 0.64 - 36, 11).length;
     const distNeed = 20 + 4 * 22 + dLines * 15 + 20;
-    const plotH = Math.max(100, Math.min((right.h - (y - right.y)) * 0.55, right.h - (y - right.y) - distNeed - 8));
+    const plotH = wide ? Math.max(100, Math.min((right.h - (y - right.y)) * 0.55, right.h - (y - right.y) - distNeed - 8)) : 184;
     miniPlot(v, { x: right.x + 8, y: y + lg + 4, w: right.w - 16, h: plotH - lg }, {
       xMax: 100,
       yMax: 100,
@@ -90,11 +95,25 @@ export function drawMulti(v: View, r: Rect, s: MultiState): void {
       yTicks: [0, 50, 100],
       marker: s.conversion,
     });
-    y += plotH + 8;
+    y += plotH + (wide ? 8 : 2);
   }
   // Destillation: Siedetemperaturen
   if (!s.simple) label(v, v.tr('dTitle'), right.x + 14, y + 6, { size: 13, weight: 650 });
-  y += s.simple ? 4 : 20;
+  y += s.simple ? 4 : wide ? 20 : 15;
+  if (!wide) {
+    // Handy: Siedetemperaturen in zwei Spalten, Text in voller Breite
+    for (let k = 1; k < 5; k++) {
+      const x = right.x + 14 + ((k - 1) % 2) * ((right.w - 28) / 2);
+      const cy = y + 9 + Math.floor((k - 1) / 2) * 19;
+      label(v, formulaSub(CHLOROMETHANES[k]!), x, cy, { size: 12.5, weight: 600, color: multiColor(v, k) });
+      label(v, `${v.fmt.num(BOILING_POINT_C[k]!, 1)}\u00a0°C`, x + 58, cy, { size: 12.5 });
+    }
+    y += 42;
+    // der Text nur, wenn er ganz in die Karte passt (Einstieg, Vollbild)
+    const room = Math.floor((right.y + right.h - y - 6) / 16);
+    if (room >= wrap(v, v.tr('dText'), right.w - 28, 11).length) paragraph(v, v.tr('dText'), right.x + 14, y, right.w - 28, { size: 12, color: v.th.muted, maxLines: room });
+    return;
+  }
   const img = v.image('loesemittel');
   const avail = right.y + right.h - y - 10;
   const imgW = img && avail > 80 ? Math.min(right.w * 0.36, avail * 1.4) : 0;

@@ -153,6 +153,8 @@ export interface Series {
   color: string;
   points: [number, number][];
   dash?: number[];
+  /** Vorschaukurve: ohne Endpunkt */
+  preview?: boolean;
 }
 
 export interface ChartOptions {
@@ -169,6 +171,8 @@ export interface ChartOptions {
   /** senkrechte Markierung (aktuelle Zeit) */
   marker?: number;
   logY?: boolean;
+  /** kleiner Hinweis in der Zeichenfläche oben rechts */
+  note?: string;
 }
 
 function niceStep(range: number, target: number): number {
@@ -197,7 +201,7 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
   g.save();
   g.strokeStyle = withAlpha(t.grid, 0.9);
   g.lineWidth = 1;
-  g.font = `500 10.5px ${t.font}`;
+  g.font = `500 11px ${t.font}`;
   g.fillStyle = t.muted;
   g.textAlign = 'right';
   g.textBaseline = 'middle';
@@ -240,8 +244,8 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
   g.lineTo(right, bottom);
   g.stroke();
   g.restore();
-  subText(g, o.xLabel, right, bottom + 17, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
-  subText(g, o.yLabel, left + 4, top - 8, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
+  subText(g, o.xLabel, right, bottom + 17, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+  subText(g, o.yLabel, left + 4, top - 8, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
   // Kurven
   g.save();
   g.beginPath();
@@ -259,6 +263,7 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
       else g.lineTo(X(x), yy);
     });
     g.stroke();
+    if (s.preview) continue;
     const last = s.points[s.points.length - 1]!;
     g.fillStyle = s.color;
     g.beginPath();
@@ -276,6 +281,7 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
     g.stroke();
     g.restore();
   }
+  if (o.note) subText(g, o.note, right - 2, top - 8, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
   // Legende
   let lx = r.x + r.w - 12;
   for (const s of [...o.series].reverse()) {
@@ -356,7 +362,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
     g.lineTo(r.x + r.w - 12, y);
     g.stroke();
     g.restore();
-    subText(g, o.fmtV(v).replace(' V', ''), ax - 8, y, { size: 10.5, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
+    subText(g, o.fmtV(v).replace(' V', ''), ax - 8, y, { size: 11, family: t.font, weight: 500, color: t.muted, align: 'right', baseline: 'middle' });
   }
   // Nulllinie (SHE)
   g.save();
@@ -367,7 +373,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
   g.lineTo(r.x + r.w - 12, Y(0));
   g.stroke();
   g.restore();
-  subText(g, 'H⁺/H₂', r.x + r.w - 14, Y(0) - 8, { size: 10, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+  subText(g, 'H⁺/H₂', r.x + r.w - 14, Y(0) - 8, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
   // Halbzellen
   const barX = ax + 16;
   const barW = Math.min(90, (r.w - 80) * 0.3);
@@ -382,7 +388,7 @@ export function drawLadder(g: CanvasRenderingContext2D, r: Box, o: LadderOptions
     g.stroke();
     g.restore();
     subText(g, label, barX + barW + 8, y - 7, { size: 12, family: t.font, weight: 700, color, align: 'left', baseline: 'middle' });
-    subText(g, sub, barX + barW + 8, y + 8, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
+    subText(g, sub, barX + barW + 8, y + 8, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'left', baseline: 'middle' });
   };
   const coupleOf = (opt: HalfCellOption) => opt.cell.couple;
   if (o.showStandard) {

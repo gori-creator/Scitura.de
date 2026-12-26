@@ -149,6 +149,8 @@ export default defineSimulation({
   images: {
     wasserpest: 'wasserpest.webp',
     maus: 'maus.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
   },
 
   mount(ctx) {

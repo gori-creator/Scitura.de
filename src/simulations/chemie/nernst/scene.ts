@@ -47,6 +47,8 @@ export interface BeakerSpec {
   detail: string;
   /** Niederschlag am Boden (Löslichkeit). */
   precipitate?: 'white' | 'cream' | 'yellow';
+  /** Zusatzzeile unter Lösung und Konzentration (z. B. „Standard-Wasserstoff-Halbzelle“). */
+  note?: string;
   /** Belag (0–1) bzw. Abtrag (−1–0) der Elektrode im Betrieb. */
   deposit?: number;
 }
@@ -86,8 +88,9 @@ export interface SceneLayout {
  * Lage aller Teile (auch fürs Antippen der Elektroden). Mit Widerstand
  * rückt das Voltmeter nach oben, der Widerstand sitzt darunter.
  */
-export function sceneLayout(o: Box, withResistor = false): SceneLayout {
-  const bottomPad = Math.max(40, o.h * 0.13);
+export function sceneLayout(o: Box, withResistor = false, noteLine = false): SceneLayout {
+  // Platz für die Schilder unter den Bechern (zwei, mit Zusatz drei Zeilen)
+  const bottomPad = Math.max(noteLine ? 62 : 46, o.h * 0.13);
   // Höhe reicht für Elektroden (1,28·bh über dem Tisch), Messgerät (≈ 0,8·bh) und ggf. Widerstand
   const fit = (o.h - bottomPad - (withResistor ? 52 : 14)) / 2.1;
   const bh = Math.max(40, Math.min(o.h * 0.46, o.w * 0.35, fit));
@@ -207,12 +210,29 @@ function drawPrecipitate(g: CanvasRenderingContext2D, b: Box, kind: 'white' | 'c
   g.restore();
 }
 
+/** Textzeilen auf einer deckenden Plakette, mittig um `x`; `y` ist die Mitte der ersten Zeile. */
+function plateText(g: CanvasRenderingContext2D, t: ChemTheme, lines: readonly string[], x: number, y: number, size: number): void {
+  const lh = size * 1.35;
+  g.save();
+  g.font = `700 ${size}px ${t.font}`;
+  const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 10;
+  g.fillStyle = withAlpha(t.bg, 0.94);
+  roundRect(g, x - w / 2, y - lh / 2 - 2, w, lines.length * lh + 4, 6);
+  g.fill();
+  g.restore();
+  lines.forEach((line, i) => subText(g, line, x, y + i * lh, { size, family: t.font, weight: i === 0 ? 700 : 600, color: t.text, baseline: 'middle' }));
+}
+
 /** Elektrode zeichnen (Foto oder Kern-Baustein), Belag oder Abtrag, Symbol. */
 function drawPlate(g: CanvasRenderingContext2D, o: SceneOptions, side: Side, spec: BeakerSpec, r: Box, liquidTop: number): void {
   const t = o.theme;
   const color = metalSurfaceColor(spec.electrode, t);
   if (spec.kind === 'gas') {
-    drawGasElectrode(g, { x: r.x, top: r.y, bottom: r.y + r.h, w: r.w * 2.2, theme: t, color: metalSurfaceColor('Pt', t), gas: 'H₂', bubbles: 0.8, time: o.time });
+    const bellW = r.w * 2.2;
+    drawGasElectrode(g, { x: r.x, top: r.y, bottom: r.y + r.h, w: bellW, theme: t, color: metalSurfaceColor('Pt', t), bubbles: 0.8, time: o.time });
+    // „H₂“ außen neben der Glocke: oben läuft das Kabel
+    const outer = side === 'left' ? -1 : 1;
+    plateText(g, t, ['H₂'], r.x + outer * (bellW * (side === 'left' ? 0.5 : 1.05) + 13), r.y + r.h * 0.3, 11.5);
   } else {
     const dep = spec.deposit ?? 0;
     // Abtrag macht das Blech unter der Flüssigkeit schmaler
@@ -274,11 +294,11 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: SceneOptions, d: Box): { 
     const x = d.x - iw / 2;
     const y = d.y - ih / 2;
     g.drawImage(img, x, y, iw, ih);
-    // Anzeige im oberen Drittel (Bildvorgabe in docs/BILDER.md)
-    const dx = x + iw * 0.16;
-    const dy = y + ih * 0.1;
-    const dw = iw * 0.68;
-    const dh = ih * 0.26;
+    // Lage von Anzeige und Buchsen am Foto ausgemessen
+    const dx = x + iw * 0.1;
+    const dy = y + ih * 0.195;
+    const dw = iw * 0.8;
+    const dh = ih * 0.23;
     const size = Math.min(dh * 0.7, dw / 5.5);
     g.save();
     g.fillStyle = '#1b2430';
@@ -290,7 +310,7 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: SceneOptions, d: Box): { 
     g.font = `600 ${size}px ${t.font}`;
     g.fillText(value, dx + dw - 10 - uw, dy + dh * 0.55);
     g.restore();
-    return { com: { x: x + iw * 0.3, y: y + ih * 0.86 }, v: { x: x + iw * 0.7, y: y + ih * 0.86 } };
+    return { com: { x: x + iw * 0.212, y: y + ih * 0.737 }, v: { x: x + iw * 0.785, y: y + ih * 0.737 } };
   }
   const m = drawMeter(g, { x: d.x, y: d.y, w: d.w, h: d.h, value, unit: 'V', theme: t });
   return { com: m.minus, v: m.plus };
@@ -299,7 +319,7 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: SceneOptions, d: Box): { 
 /** Aufbau zeichnen; gibt die Lage zurück. */
 export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLayout {
   const t = o.theme;
-  const lay = sceneLayout(o, o.resistor !== null);
+  const lay = sceneLayout(o, o.resistor !== null, !!o.left.note);
   const rc = redoxRoleColors(t);
   drawBench(g, { ...o, image: o.images.bench }, lay.beaker.left.y);
 
@@ -331,8 +351,10 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
     g.fill();
     g.restore();
   }
-  subText(g, 'COM', m.com.x, m.com.y + 14, { size: 10, family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
-  subText(g, 'V', m.v.x, m.v.y + 14, { size: 10, family: t.font, weight: 700, color: t.muted, halo: t.bg, haloWidth: 3 });
+  // Buchsenbezeichnungen über den Buchsen (darunter hängen die Kabel), beim kleinen Gerät außen daneben
+  const small = m.v.x - m.com.x < 80;
+  plateText(g, t, ['COM'], m.com.x - (small ? 26 : 0), m.com.y - (small ? 0 : 16), 11);
+  plateText(g, t, ['V'], m.v.x + (small ? 17 : 0), m.v.y - (small ? 0 : 16), 11);
 
   // Widerstand unter dem Messgerät, parallel zu den Elektroden
   if (o.resistor) {
@@ -375,9 +397,13 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
   for (const side of ['left', 'right'] as const) {
     const bk = lay.beaker[side];
     const spec = o[side];
-    const size = Math.max(10.5, Math.min(13, bk.w * 0.11));
-    subText(g, spec.solution, bk.x, bk.y + 14, { size, family: t.font, weight: 700, color: t.text, halo: withAlpha(t.bg, 0.85), haloWidth: 3 });
-    subText(g, spec.detail, bk.x, bk.y + 14 + size * 1.35, { size, family: t.font, weight: 600, color: t.text, halo: withAlpha(t.bg, 0.85), haloWidth: 3 });
+    const size = Math.max(11, Math.min(13, bk.w * 0.11));
+    const lines = spec.note ? [spec.solution, spec.detail, spec.note] : [spec.solution, spec.detail];
+    g.save();
+    g.font = `700 ${size}px ${t.font}`;
+    const half = Math.max(...lines.map((l) => g.measureText(l).width)) / 2 + 5;
+    g.restore();
+    plateText(g, t, lines, Math.min(o.x + o.w - half - 2, Math.max(o.x + half + 2, bk.x)), bk.y + 14, size);
     if (o.showRoles && o.cathode) {
       const isCathode = o.cathode === side;
       const de = o.lang === 'de';
