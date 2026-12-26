@@ -268,7 +268,7 @@ export default defineSimulation({
       xAxis: { label: ctx.t('time') },
       yAxis: { label },
     });
-    const plotS = new Plot(surface, chartOptions('ts', ctx.t('ts')));
+    const plotS = new Plot(surface, chartOptions('ts', ''));
     const plotV = new Plot(surface, chartOptions('tv', ctx.t('tv')));
     const plotA = new Plot(surface, chartOptions('ta', ctx.t('ta')));
     const pad = () => ({ left: narrow() ? 44 : 54, right: narrow() ? 38 : 46, top: 24, bottom: 20 });
@@ -925,7 +925,8 @@ export default defineSimulation({
           g.lineTo(x + 4.5, rulerY);
           g.closePath();
           g.fill();
-          if (Math.abs(x - lastLabel) > (small ? 28 : 32)) {
+          // Bei t = 0 steht das Auto genau auf der Startmarke: „0 s“ läge nur über dem Auto
+          if (t > 1e-6 && Math.abs(x - lastLabel) > (small ? 28 : 32)) {
             lastLabel = x;
             const label = `${fmt.num(k * dt, 1)} s`;
             g.font = `700 ${small ? 10 : 11}px ${theme.font}`;
@@ -1045,13 +1046,64 @@ export default defineSimulation({
       return left <= right ? 'left' : 'right';
     }
 
-    function drawPills(plot: Plot, corner: 'left' | 'right', items: [string, string][]): void {
+    /** Punkte, die ein Hinweis nicht verdecken soll (Graph, Ziehpunkte) in Pixeln, mit Abstand. */
+    function obstacles(plot: Plot, key: Key): [number, number, number][] {
+      const out: [number, number, number][] = [];
+      const to = p.pre ? T : t;
+      for (const part of exactPoints(plot, key, to)) {
+        for (let i = 1; i < part.length; i++) {
+          const [x0, y0] = [plot.px(part[i - 1]![0]), plot.py(part[i - 1]![1])];
+          const [x1, y1] = [plot.px(part[i]![0]), plot.py(part[i]![1])];
+          const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6));
+          for (let k = 0; k <= n; k++) out.push([lerp(x0, x1, k / n), lerp(y0, y1, k / n), 3]);
+        }
+      }
+      const dot = (time: number, value: number, r: number) => out.push([plot.px(time), plot.py(value), r]);
+      dot(t, valueAt(key, t), 8);
+      if (editable()) {
+        if (key === 's') dot(0, p.s0, 13);
+        if (key === 'v') {
+          if (mode() === 'uni') dot(T / 2, p.v, 13);
+          else dot(0, p.v0, 13);
+          if (mode() === 'plan') for (const i of [1, 2, 3]) dot(cum(i), legV(i), 13);
+        }
+      }
+      return out;
+    }
+
+    function drawPills(plot: Plot, key: Key, corner: 'left' | 'right', items: [string, string][]): void {
       const r = plot.rect;
       const size = narrow() ? 11 : 12;
+      const h = size + 11;
+      const blocked = obstacles(plot, key);
+      // Platz für die Achsentitel (werden erst am Ende gezeichnet)
+      const axisY = Math.max(r.y, Math.min(r.y + r.h, plot.py(0)));
+      const taken: Rect[] = [
+        { x: plot.px(0), y: r.y, w: 74, h: 22 },
+        { x: r.x + r.w - 46, y: axisY - 24, w: 46, h: 24 },
+      ];
       let y = r.y + (corner === 'left' ? 26 : 6);
       for (const [label, color] of items) {
-        if (corner === 'left') pill(r.x + pad().left + 12, y, label, color, 'left', size);
-        else pill(r.x + r.w - 10, y, label, color, 'right', size);
+        surface.g.font = `700 ${size}px ${ctx.theme.font}`;
+        const w = surface.g.measureText(label).width + 16;
+        const left = r.x + pad().left + 12;
+        const right = r.x + r.w - 10 - w;
+        const xs = [corner === 'left' ? left : right, corner === 'left' ? right : left, (left + right) / 2];
+        const free = (x0: number, y0: number) => {
+          const box: Rect = { x: x0 - 3, y: y0 - 3, w: w + 6, h: h + 6 };
+          if (x0 < r.x + 4 || x0 + w > r.x + r.w - 4 || !plot.isLabelFree(box)) return false;
+          if (taken.some((q) => q.x < box.x + box.w && q.x + q.w > box.x && q.y < box.y + box.h && q.y + q.h > box.y)) return false;
+          return !blocked.some(([px, py, m]) => px > box.x - m && px < box.x + box.w + m && py > box.y - m && py < box.y + box.h + m);
+        };
+        let spot: Pt | null = null;
+        const top = corner === 'left' ? 26 : 6;
+        for (let dy = top; !spot && dy <= r.h - h - 4; dy += 4) {
+          const x0 = xs.find((x) => free(x, r.y + dy));
+          if (x0 !== undefined) spot = [x0, r.y + dy];
+        }
+        const [x0, y0] = spot ?? [xs[0]!, y];
+        pill(x0, y0, label, color, 'left', size);
+        taken.push({ x: x0, y: y0, w, h });
         y += size + 15;
       }
     }
@@ -1085,7 +1137,14 @@ export default defineSimulation({
         const onAxis = rate >= 0 && Math.abs(plot.py(y0) - plot.py(0)) < 18;
         const below = rate >= 0 && !onAxis;
         const xl = onAxis ? a[0] + 0.62 * dt : (a[0] + b[0]) / 2;
-        plot.text(xl, y0, `Δt = ${fmt.num(dt, 2)} s`, { color: resultColor, size: small, weight: '600', align: 'center', baseline: below ? 'top' : 'bottom', offset: [0, below ? 4 : -4] });
+        const label = `Δt = ${fmt.num(dt, 2)} s`;
+        const style = { color: resultColor, size: small, weight: '600' } as const;
+        surface.g.font = `600 ${small}px ${ctx.theme.font}`;
+        const half = surface.g.measureText(label).width / 2;
+        // Bei flachem Dreieck auf der Achse liefe die Schrift in die Hypotenuse – dann über die obere Ecke
+        const room = ((plot.px(xl) - half - plot.px(a[0])) / (plot.px(b[0]) - plot.px(a[0]))) * Math.abs(plot.py(c[1]) - plot.py(b[1]));
+        if (onAxis && room < small + 7) plot.text(c[0], c[1], label, { ...style, align: 'right', baseline: 'bottom', offset: [-2, -5] });
+        else plot.text(xl, y0, label, { ...style, align: 'center', baseline: below ? 'top' : 'bottom', offset: [0, below ? 4 : -4] });
       }
       if (Math.abs(plot.py(c[1]) - plot.py(b[1])) > 16) {
         // Rechts neben der senkrechten Kathete ist meist Platz (der Graph verläuft dort ober- bzw. unterhalb);
@@ -1197,7 +1256,16 @@ export default defineSimulation({
         g.fill();
       }
       if (key === 'a' && !curves) levelLabels(plot, phases.map((ph) => ph.a));
-      if (pills.length) drawPills(plot, freeCorner(key, range), pills);
+      if (pills.length) drawPills(plot, key, freeCorner(key, range), pills);
+      if (key === 's') {
+        // Achsentitel selbst setzen: Er weicht der Zeitmarke aus, die oben durch das Diagramm wandert
+        const label = ctx.t('ts');
+        g.font = `600 13px ${theme.font}`;
+        const x0 = plot.px(0) + 9;
+        const mark = plot.px(t);
+        const hit = mark + 15 > x0 && mark - 15 < x0 + g.measureText(label).width;
+        plot.textPx(hit ? mark + 17 : x0, plot.rect.y + 4, label, { size: 13, weight: '600', baseline: 'top' });
+      }
       plot.end();
       // Rahmen
       const r = plot.rect;
