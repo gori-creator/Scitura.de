@@ -199,11 +199,11 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: MeasureOptions, d: Box): 
     const x = d.x + (d.w - iw) / 2;
     const y = d.y + (d.h - ih) / 2;
     g.drawImage(img, x, y, iw, ih);
-    // Anzeige im oberen Drittel (Bildvorgabe in docs/BILDER.md, wie Nr. 3)
-    const dx = x + iw * 0.16;
-    const dy = y + ih * 0.1;
-    const dw = iw * 0.68;
-    const dh = ih * 0.26;
+    // Lage von Anzeige und Buchsen am Foto ausgemessen
+    const dx = x + iw * 0.1;
+    const dy = y + ih * 0.195;
+    const dw = iw * 0.8;
+    const dh = ih * 0.23;
     const size = Math.min(dh * 0.7, dw / 5);
     g.save();
     g.fillStyle = '#1b2430';
@@ -215,7 +215,7 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: MeasureOptions, d: Box): 
     g.font = `600 ${size}px ${t.font}`;
     g.fillText(value, dx + dw - 10 - uw, dy + dh * 0.55);
     g.restore();
-    return { com: { x: x + iw * 0.3, y: y + ih * 0.86 }, v: { x: x + iw * 0.7, y: y + ih * 0.86 } };
+    return { com: { x: x + iw * 0.212, y: y + ih * 0.737 }, v: { x: x + iw * 0.785, y: y + ih * 0.737 } };
   }
   const m = drawMeter(g, { x: d.x + d.w / 2, y: d.y + d.h / 2, w: d.w, h: d.h, value, unit: 'V', theme: t });
   return { com: m.minus, v: m.plus };
@@ -245,9 +245,9 @@ export function drawMeasureScene(g: CanvasRenderingContext2D, r: Box, o: Measure
   // Kabel: schwarz (COM) zum Bezug, rot (V) zur Messhalbzelle
   drawCable(g, jacks.com.x, jacks.com.y, ref.terminal.x, ref.terminal.y, t.dark ? mixColor(t.text, t.bg, 0.25) : '#1b2430', 26);
   drawCable(g, jacks.v.x, jacks.v.y, meas.terminal.x, meas.terminal.y, mixColor(t.series[1]!, '#d02020', 0.5), 26);
-  // Buchsennamen außen neben den Buchsen (dazwischen ist es schmal)
-  plateText(g, t, [{ text: 'COM', size: 11 }], jacks.com.x - 26, jacks.com.y + 6);
-  plateText(g, t, [{ text: 'V', size: 11, color: t.series[1]! }], jacks.v.x + 18, jacks.v.y + 6);
+  // Buchsennamen über den Buchsen, das Kabel geht nach unten
+  plateText(g, t, [{ text: 'COM', size: 11 }], jacks.com.x, jacks.com.y - 16);
+  plateText(g, t, [{ text: 'V', size: 11, color: t.series[1]! }], jacks.v.x, jacks.v.y - 16);
 
   // Beschriftungen unter den Gläsern
   const labelSize = Math.max(11, Math.min(13.5, r.w / 48));

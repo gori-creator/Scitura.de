@@ -294,11 +294,11 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: SceneOptions, d: Box): { 
     const x = d.x - iw / 2;
     const y = d.y - ih / 2;
     g.drawImage(img, x, y, iw, ih);
-    // Anzeige im oberen Drittel (Bildvorgabe in docs/BILDER.md)
-    const dx = x + iw * 0.16;
-    const dy = y + ih * 0.1;
-    const dw = iw * 0.68;
-    const dh = ih * 0.26;
+    // Lage von Anzeige und Buchsen am Foto ausgemessen
+    const dx = x + iw * 0.1;
+    const dy = y + ih * 0.195;
+    const dw = iw * 0.8;
+    const dh = ih * 0.23;
     const size = Math.min(dh * 0.7, dw / 5.5);
     g.save();
     g.fillStyle = '#1b2430';
@@ -310,7 +310,7 @@ function drawVoltmeter(g: CanvasRenderingContext2D, o: SceneOptions, d: Box): { 
     g.font = `600 ${size}px ${t.font}`;
     g.fillText(value, dx + dw - 10 - uw, dy + dh * 0.55);
     g.restore();
-    return { com: { x: x + iw * 0.3, y: y + ih * 0.86 }, v: { x: x + iw * 0.7, y: y + ih * 0.86 } };
+    return { com: { x: x + iw * 0.212, y: y + ih * 0.737 }, v: { x: x + iw * 0.785, y: y + ih * 0.737 } };
   }
   const m = drawMeter(g, { x: d.x, y: d.y, w: d.w, h: d.h, value, unit: 'V', theme: t });
   return { com: m.minus, v: m.plus };
@@ -351,9 +351,9 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
     g.fill();
     g.restore();
   }
-  // Buchsenbezeichnungen außen neben den Buchsen (darunter hängen die Kabel)
-  plateText(g, t, ['COM'], m.com.x - 25, m.com.y - 1, 11);
-  plateText(g, t, ['V'], m.v.x + 17, m.v.y - 1, 11);
+  // Buchsenbezeichnungen über den Buchsen (darunter hängen die Kabel)
+  plateText(g, t, ['COM'], m.com.x, m.com.y - 16, 11);
+  plateText(g, t, ['V'], m.v.x, m.v.y - 16, 11);
 
   // Widerstand unter dem Messgerät, parallel zu den Elektroden
   if (o.resistor) {
