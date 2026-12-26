@@ -27,6 +27,7 @@ import {
   type Solution,
   type V3,
 } from './model';
+import { drawPlan, type PlanItem } from './plan';
 
 const L = (de: string, en: string) => ({ de, en });
 
@@ -158,6 +159,11 @@ export default defineSimulation({
       opTarget: 'Links und rechts muss eine andere Zeile stehen.',
       opZero: 'Mit 0 malnehmen oder durch 0 teilen ist verboten – dabei ginge Information verloren.',
       yourOps: 'Deine Umformungen',
+      planT: 'Alle Schritte',
+      planSwap: 'Zeilen {r} und {s} tauschen',
+      planScale: 'Zeile {r} kürzen',
+      planNorm: 'Zeile {r}: führende 1',
+      planZero: 'Zeile {r}: eine 0 in Spalte {v}',
       none0: 'noch keine',
       tip: 'Tipp: {o}',
       tipDone: 'Fertig – jetzt rückwärts einsetzen.',
@@ -206,6 +212,11 @@ export default defineSimulation({
       opTarget: 'The rows on the left and right must differ.',
       opZero: 'Multiplying or dividing by 0 is not allowed – information would be lost.',
       yourOps: 'Your operations',
+      planT: 'All steps',
+      planSwap: 'Swap rows {r} and {s}',
+      planScale: 'Simplify row {r}',
+      planNorm: 'Row {r}: leading 1',
+      planZero: 'Row {r}: a 0 in column {v}',
       none0: 'none yet',
       tip: 'Hint: {o}',
       tipDone: 'Done – now substitute backwards.',
@@ -747,7 +758,14 @@ export default defineSimulation({
       const lines = [tr('rule1'), tr('rule2'), tr('rule3')];
       const h = size * 1.5 * (lines.length + 1) + 14;
       const y = R.y + R.h - h - 10;
-      if (y < yUsed + 10) return;
+      const rules = y >= yUsed + 10;
+      if (p.mode === 'auto' && sys.ok) {
+        // Schrittliste im freien Teil der Karte; hat sie neben den Regeln keinen Platz, nutzt sie den ganzen Rest
+        const top = yUsed + 8;
+        const bottom = rules ? y - 8 : R.y + R.h - 8;
+        drawPlan(g, th(), { x: R.x + 18, y: top, w: R.w - 36, h: bottom - top }, tr('planT'), planItems(), kNow());
+      }
+      if (!rules) return;
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.18);
       g.setLineDash([4, 4]);
@@ -757,6 +775,21 @@ export default defineSimulation({
       let yy = y + size * 1.2;
       yy += segLine(g, [{ s: tr('rules'), c: t.muted, w: 700 }], R.x + 22, yy, R.w - 44, size);
       for (const l of lines) yy += segLine(g, [{ s: `•  ${l}`, c: t.muted }], R.x + 26, yy - 4, R.w - 48, size - 0.5) - 2;
+    }
+
+    /** Alle Schritte: erledigte mit Umformung, kommende nur mit Ziel (ohne Zahlen). */
+    function planItems(): PlanItem[] {
+      if (!sys.ok) return [];
+      const vars = sys.vars;
+      return steps.map((st, i) => {
+        const color = rowColor(st.op.i);
+        if (i < kNow()) return { label: opText(st.op), color };
+        const r = roman(st.op.i);
+        const v = vars[st.pivot[1]] ?? '';
+        const label =
+          st.op.kind === 'swap' ? tr('planSwap', { r, s: roman(st.op.j) }) : st.op.kind === 'scale' ? tr(st.phase === 'normalize' ? 'planNorm' : 'planScale', { r }) : tr('planZero', { r, v });
+        return { label, color };
+      });
     }
 
     function drawInfo(g: CanvasRenderingContext2D, R: Rect, y0: number): number {
@@ -1004,7 +1037,8 @@ export default defineSimulation({
       // Hinweis unten
       const g = surface.g;
       const msg = sol?.kind === 'none' ? tr('contra') : tr('sameSet');
-      segLine(g, [{ s: msg, c: sol?.kind === 'none' ? BAD() : t.muted, w: 600 }], R.x + 12, R.y + 16, R.w - 120, 12);
+      // Am Handy läge der allgemeine Hinweis auf den Beschriftungen der Ebenen
+      if (sol?.kind === 'none' || R.w >= 340) segLine(g, [{ s: msg, c: sol?.kind === 'none' ? BAD() : t.muted, w: 600 }], R.x + 12, R.y + 16, R.w - 120, 12);
     }
 
     function draw2D(): void {

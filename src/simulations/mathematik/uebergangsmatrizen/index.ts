@@ -34,6 +34,7 @@ import {
   type Mat,
   type Vec,
 } from './model';
+import { placeLabels } from './labels';
 
 const L = (de: string, en: string) => ({ de, en });
 type Loc = { de: string; en: string };
@@ -782,7 +783,8 @@ export default defineSimulation({
         const wBase = p.flow ? 1.6 + 11 * clamp(flow, 0, 1) : 1.6 + 5 * clamp(Math.abs(prob), 0, 1);
         const isPick = pickOn && e.to === hi[0] && e.from === hi[1];
         const col = color(e.from);
-        const delay = idx * 0.04;
+        // Versatz so begrenzt, dass auch der letzte Pfeil am Ende fertig ist (bei 16 Pfeilen blieb er sonst halb)
+        const delay = idx * Math.min(0.04, 0.2 / Math.max(1, edges.length - 1));
         const grow = clamp((intro - 0.25 - delay) / 0.55, 0, 1);
         const dim = pickOn && !isPick && p.view !== 'step' ? 0.35 : pickOn && !isPick ? 0.55 : 0.85;
         drawEdge(g, e, col, isPick ? wBase + 2 : wBase, dim, grow, isPick);
@@ -819,21 +821,47 @@ export default defineSimulation({
         }
       }
 
-      // Beschriftungen der Pfeile
+      // Beschriftungen der Pfeile (so verteilt, dass sie sich nicht überdecken)
       if (p.lab) {
+        const fontSize = R.w < 340 ? 11 : 12;
+        g.save();
+        g.font = `700 ${fontSize}px ${t.font}`;
+        const items = edges.map((e) => {
+          const label = probText(m.m[e.to]![e.from]!, 2);
+          const a = bez(e.b, 0);
+          const b = bez(e.b, 1);
+          return {
+            width: g.measureText(label).width + 10,
+            loop: e.loop,
+            length: Math.hypot(b[0] - a[0], b[1] - a[1]),
+            at: (u: number) => {
+              let q = bez(e.b, u);
+              if (e.loop) {
+                const c = nodes[e.from]!.c;
+                const ang = Math.atan2(q[1] - c[1], q[0] - c[0]);
+                q = [q[0] + Math.cos(ang) * 9, q[1] + Math.sin(ang) * 9];
+              }
+              return { x: q[0], y: q[1] };
+            },
+          };
+        });
+        g.font = `600 ${narrowFont}px ${t.font}`;
+        const nameBoxes = nodes.map((nd, i): Rect => {
+          const w = g.measureText(m.names[i]!).width;
+          const [cx, cy] = nd.c;
+          if (m.k === 3 && i === 0) return { x: cx + nd.r + 10, y: cy - 8, w, h: 16 };
+          return { x: cx - w / 2, y: (m.k === 4 && i < 2 ? cy - nd.r - 10 : cy + nd.r + 13) - 8, w, h: 16 };
+        });
+        g.restore();
+        const spots = placeLabels(items, nodes.map((nd) => ({ x: nd.c[0], y: nd.c[1], r: nd.r + 2 })), nameBoxes, { x: R.x + 4, y: gr.y, w: R.w - 8, h: R.y + R.h - gr.y - 4 });
         edges.forEach((e, idx) => {
-          const grow = clamp((intro - 0.45 - idx * 0.03) / 0.4, 0, 1);
+          const grow = clamp((intro - 0.45 - idx * Math.min(0.03, 0.15 / Math.max(1, edges.length - 1))) / 0.4, 0, 1);
           if (grow <= 0) return;
           const prob = m.m[e.to]![e.from]!;
           const isPick = pickOn && e.to === hi[0] && e.from === hi[1];
-          let q = bez(e.b, e.loop ? 0.5 : 0.45);
-          if (e.loop) {
-            const c = nodes[e.from]!.c;
-            const ang = Math.atan2(q[1] - c[1], q[0] - c[0]);
-            q = [q[0] + Math.cos(ang) * 9, q[1] + Math.sin(ang) * 9];
-          }
+          const q = spots[idx]!;
           const s = probText(prob, 2);
-          const font = `${isPick ? 700 : 600} ${R.w < 340 ? 11 : 12}px ${t.font}`;
+          const font = `${isPick ? 700 : 600} ${fontSize}px ${t.font}`;
           g.save();
           g.font = font;
           const tw = g.measureText(s).width + 10;
@@ -841,13 +869,13 @@ export default defineSimulation({
           g.fillStyle = t.dark ? '#141b26' : '#ffffff';
           g.strokeStyle = withAlpha(color(e.from), isPick ? 0.95 : 0.45);
           g.lineWidth = isPick ? 2 : 1;
-          roundRect(g, q[0] - tw / 2, q[1] - 9, tw, 18, 9);
+          roundRect(g, q.x - tw / 2, q.y - 9, tw, 18, 9);
           g.fill();
           g.stroke();
           g.restore();
           g.save();
           g.globalAlpha = grow;
-          text(g, s, q[0], q[1] + 0.5, { font, color: isPick ? color(e.from) : t.text });
+          text(g, s, q.x, q.y + 0.5, { font, color: isPick ? color(e.from) : t.text });
           g.restore();
         });
       }

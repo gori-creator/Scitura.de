@@ -1,5 +1,6 @@
 import { clamp, defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, tintedSprite, Tween, withAlpha } from '../../../sim-core';
 import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
+import { drawSide, type SideBlock } from './side';
 import { differenceQuotient, FUNCTIONS, fitTask, isDifferentiable, isExactAt, slopeAngleError, tangentGap, type FitTask, type FunctionId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -120,6 +121,14 @@ export default defineSimulation({
       fitGood: 'Gut – fast. Deine Steigung {u}, exakt f′({x}) {rel} {m}.',
       fitNo: 'Noch nicht: Deine Gerade schneidet den Graphen. Deine Steigung {u}, exakt f′({x}) {rel} {m}.',
       fitWait: 'Dreh die Gerade, bis sie den Graphen in P nur berührt.',
+      sideDq: 'Differenzenquotient',
+      zeroShort: 'h = 0: nicht definiert (Division durch 0)',
+      sideFit: 'Tangente anlegen',
+      yourSlope: 'Deine Gerade',
+      noteLimit: 'Merke: Geht h gegen 0, nähert sich m der Tangentensteigung f′(x₀).',
+      noteKink: 'Am Knick liefern h > 0 und h < 0 verschiedene Grenzwerte.',
+      noteFit: 'Die Tangente hat in P dieselbe Richtung wie der Graph.',
+      score: 'Treffer: {k} von {n}',
     },
     en: {
       canvas:
@@ -145,6 +154,14 @@ export default defineSimulation({
       fitGood: 'Good – almost. Your slope {u}, exactly f′({x}) {rel} {m}.',
       fitNo: 'Not yet: your line cuts the graph. Your slope {u}, exactly f′({x}) {rel} {m}.',
       fitWait: 'Turn the line until it just touches the graph at P.',
+      sideDq: 'Difference quotient',
+      zeroShort: 'h = 0: undefined (division by 0)',
+      sideFit: 'Place the tangent',
+      yourSlope: 'Your line',
+      noteLimit: 'Remember: as h tends to 0, m approaches the tangent slope f′(x₀).',
+      noteKink: 'At a kink, h > 0 and h < 0 give different limits.',
+      noteFit: 'At P the tangent has the same direction as the graph.',
+      score: 'Hits: {k} of {n}',
     },
   },
 
@@ -159,6 +176,14 @@ export default defineSimulation({
     const fnId = (): FunctionId => (p.mode === 'speed' ? 'car' : p.mode === 'fit' ? task.fn : (p.fn as FunctionId));
     const fn = () => FUNCTIONS[fnId()];
     const range = () => RANGES[fnId()];
+    /** Platz der Karte bei „Sekante“ und „Spiel“: Breite (breit) bzw. Höhe (am Handy). */
+    const sideWide = (w: number, h: number) => w >= 520 && wideStage(w, h);
+    const sideSize = (w: number, h: number) => (sideWide(w, h) ? Math.round(clamp(w * 0.33, 232, 330)) : p.mode === 'fit' ? 82 : 92);
+    const sideRect = () => {
+      const { width: w, height } = surface;
+      const size = sideSize(w, height - band);
+      return sideWide(w, height - band) ? { x: w - size + 2, y: band + 4, w: size - 10, h: height - band - 8 } : { x: 8, y: height - size + 6, w: w - 16, h: size - 10 };
+    };
     /** Straßenstreifen oben (Auto) in Pixeln. */
     const roadH = (h: number) => Math.max(110, Math.min(170, h * 0.3));
     /** Höhe der Kopfzeile (Legende, Aufgabe) über Straße und Koordinatensystem. */
@@ -174,7 +199,8 @@ export default defineSimulation({
           const r = roadH(h);
           return { x: 0, y: y + r, w, h: h - r };
         }
-        return { x: 0, y, w, h };
+        const side = sideSize(w, h);
+        return sideWide(w, h) ? { x: 0, y, w: w - side, h } : { x: 0, y, w, h: h - side };
       },
     });
     const lens = new Plot(surface, {
@@ -675,6 +701,50 @@ export default defineSimulation({
       });
     }
 
+    /* ───────────── Karte neben dem Graphen ───────────── */
+
+    function renderSide(h: number): void {
+      const t = ctx.theme;
+      const wide = sideWide(surface.width, surface.height - band);
+      const blocks: SideBlock[] = [];
+      if (p.mode === 'fit') {
+        const user = t.series[3]!;
+        blocks.push({ kind: 'result', value: `${ctx.t('yourSlope')}: m = ${num(p.mu, 2)}`, color: user });
+        if (wide) {
+          blocks.push({ kind: 'slope', m: p.mu, color: user, right: '1', up: num(p.mu, 2) });
+          blocks.push({ kind: 'text', value: ctx.t('noteFit'), muted: true });
+          if (tries) blocks.push({ kind: 'text', value: tr('score', { k: good, n: tries }), bold: true });
+        }
+        drawSide(surface.g, t, sideRect(), ctx.t('sideFit'), user, blocks);
+        return;
+      }
+      const f = fn();
+      const x0 = p.x0;
+      const accent = color.secant();
+      const diff = isDifferentiable(f, x0);
+      if (Math.abs(h) < 1e-9) {
+        if (wide) blocks.push({ kind: 'frac', lead: 'm =', num: 'f(x₀ + h) − f(x₀)', den: 'h' });
+        blocks.push({ kind: 'text', value: ctx.t(!wide ? 'zeroShort' : diff ? 'zero' : 'zeroKink'), muted: true });
+      } else {
+        // Stellenzahlen und „=“/„≈“ wie bei den Messwerten
+        const dv = Math.abs(h) < 0.01 ? 6 : Math.abs(h) < 0.1 ? 4 : 3;
+        const y1 = f.f(x0 + h);
+        const y0 = f.f(x0);
+        const m = differenceQuotient(f.f, x0, h);
+        const inserted = isExactAt(y1, dv) && isExactAt(y0, dv) && isExactAt(h, 3) ? '=' : '≈';
+        if (wide) {
+          blocks.push({ kind: 'frac', lead: 'm =', num: 'f(x₀ + h) − f(x₀)', den: 'h' });
+          blocks.push({ kind: 'frac', lead: '=', num: `f(${num(x0 + h, 4)}) − f(${num(x0, 2)})`, den: num(h, 3) });
+        }
+        const result = `${eq(m)} ${val(m, 3)}`;
+        // Am Handy stehen Bruch und Ergebnis in einer Zeile (die Karte bleibt kompakt)
+        blocks.push({ kind: 'frac', lead: wide ? inserted : `m ${inserted}`, num: `${val(y1, dv)} − ${paren(y0, dv)}`, den: num(h, 3), tail: wide ? undefined : result });
+        if (wide) blocks.push({ kind: 'result', value: `m ${result}`, color: accent });
+        if (wide) blocks.push({ kind: 'text', value: ctx.t(diff ? 'noteLimit' : 'noteKink'), muted: true });
+      }
+      drawSide(surface.g, t, sideRect(), ctx.t('sideDq'), accent, blocks);
+    }
+
     /* ───────────── Spiel: Tangente anlegen ───────────── */
 
     function renderFit(): void {
@@ -773,7 +843,8 @@ export default defineSimulation({
             ...(checked ? [{ text: ctx.t('tangent'), color: color.tangent(), dash: true }] : []),
           ]);
           plot.resize();
-          return renderFit();
+          renderFit();
+          return renderSide(0);
         }
         const f = fn();
         if (animating && !limit.running) {
@@ -919,6 +990,7 @@ export default defineSimulation({
         plot.end();
         if (p.mode === 'zoom') renderLens();
         if (p.mode === 'speed') renderRoad(h);
+        if (p.mode === 'secant') renderSide(h);
 
         if (zoomTween.running) {
           updateReadouts();
