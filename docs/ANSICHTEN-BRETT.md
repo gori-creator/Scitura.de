@@ -136,20 +136,20 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `elektronenbeugung` | A | – | – | – | |
 | `energieerhaltung` | A | – | – | – | |
 | `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | offen | |
-| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | offen | |
-| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | offen | |
+| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
+| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
-| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, blasse Vorschau | offen | |
+| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, Hinweis freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `gasgesetze` | A | – | – | – | |
 | `hebelgesetz` | A | – | – | – | |
-| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | offen | |
+| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `hr-diagramm` | B | Sternnamen und Radiuslinien überdecken sich | Namen entzerren | offen | |
 | `hubble` | B | Eigene Messreihe startet leer, Beschriftung auf den Galaxien | Teleskop mit Vorschau, Plaketten | offen | |
 | `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | offen | |
 | `interferenz` | A | – | – | – | |
 | `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | offen | |
-| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | offen | |
-| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | offen | |
+| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
+| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `licht-schatten` | A | – | – | – | |
 | `linienspektren` | A | – | – | – | |
 | `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | offen | |
@@ -163,9 +163,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | offen | |
 | `reflexion` | A | – | – | – | |
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
-| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | offen | |
+| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
-| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | offen | |
+| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `schiefer-wurf` | A | – | – | – | |
 | `stehende-wellen` | A | – | – | – | |
 | `stoesse` | A | – | – | – | |
