@@ -831,9 +831,10 @@ export default defineSimulation({
       const up = termById(a, tr.upper);
       const lo = termById(a, tr.lower);
       const specLines: SpecLine[] = a.transitions.map((x) => ({ nm: transitionData(a, x).nm, i: x.strength }));
-      let y = right.y + 14;
+      let y = right.y + 9;
       label(tx('Linien im Spektroskop', 'Lines in the spectroscope'), right.x + 4, y, { size: 12.5, color: t.text, weight: 700 });
-      y += 10;
+      // Platz für den Zeiger über dem Streifen
+      y += 15;
       const strip: Rect = { x: right.x + 4, y, w: right.w - 8, h: wide ? 40 : 30 };
       y = drawSpectrum(g, strip, specLines.map((l) => ({ ...l, i: Math.max(0.25, Math.sqrt(l.i)) })), { from: 380, to: 800, kind: 'emission', axis: true, highlight: d.region === 'vis' ? d.nm : undefined, regionLabels: regionLabels() }, t);
       if (lupe && dbl) {
@@ -888,7 +889,8 @@ export default defineSimulation({
         y += narrow ? 14 : 15;
         label(ln, left + 2, y, { size: narrow ? 11 : 12, color: t.muted, weight: 500 });
       }
-      y += 12;
+      // eigene Zeile für den Tipp, sonst läge er auf der Einleitung
+      y += hint !== null || hintDone ? 28 : 12;
       // unbekanntes Spektrum, mit Markierungen der gewählten Elemente
       const cols = REF_COLORS(t);
       const marks: { nm: number; color: string }[] = [];
