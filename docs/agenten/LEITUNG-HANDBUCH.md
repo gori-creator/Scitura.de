@@ -253,3 +253,14 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 
 - Mit rund 74 Informatik-Simulationen brauchte `astro check` in GitHub mehr als die üblichen 4 GB und brach ab („JavaScript heap out of memory“, Exit 134). Seitdem steht in allen Abläufen (`.github/workflows/`) `NODE_OPTIONS: --max-old-space-size=8192`.
 - Steht dieser Text im Protokoll einer roten Prüfung, liegt der Fehler nicht an der Simulation: `main` in den Zweig übernehmen, dann läuft die Prüfung mit mehr Speicher.
+
+## Schönere Ansichten: Fallen und Ablauf (26.12.2026)
+
+- `plot.begin()` füllt seinen Bereich mit der Hintergrundfarbe. Karten und Fotos, die in diesem Bereich liegen, erst danach zeichnen.
+- Schrift verkleinern allein reicht bei langen Formeln nicht: Unter der Mindestgröße läuft die Formel über den Kartenrand. Dann an „⇔“ oder „−“ in mehrere Zeilen teilen (Funktionenscharen, Extremwertprobleme).
+- Beschriftungen am rechten Rand verschwinden am Handy unter den Zoomknöpfen. Links an der Achse ist meist Platz; ist es schmal, nur den Wert zeigen, die Bezeichnung steht in der Karte.
+- Am Anfang leere Karten mit einer blassen Vorschau füllen (kommende Schritte ohne Zahlen, Beispielkette). Die Vorschau darf mit „Ergebnis zeigen“ aus nichts verraten.
+- „Typische Fehler“ mit den eingestellten Zahlen nachrechnen: 2² · 2² = 2^(2·2) stimmt zufällig. Solche Zeilen weglassen (`potenzgesetze/traps.ts`).
+- Fotos für die Abnahme erst nach dem Ende der Einblendung machen (etwa 7–9 s im Server ohne Grafikkarte). Halb gezeichnete Kurven und leere Karten auf Fotos nach 2–4 s sind meist kein Fehler.
+- `cards.ts` (Karten) und `rich.ts` (Hochzahlen) liegen in mehreren Mathe-Simulationen als Kopie; bei der nächsten größeren Runde in den Kern übernehmen.
+- **Merge-Reihe:** Bilder für mehrere PRs gleichzeitig erneuern lassen, aber nacheinander mergen (`main` in den Zweig, Brett-Zeile, Checks, Merge). Der Commit mit der Brett-Zeile löst die Checks aus, die nach einem Bilder-Commit des Automaten fehlen.
