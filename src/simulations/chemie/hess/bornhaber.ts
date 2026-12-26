@@ -11,7 +11,7 @@ import { drawLevelDiagram, levelLabelWidth, type BornHaberStepId, type EnthalpyA
 import { ionText, revealedSteps, saltCycle, SALTS, species, type Salt } from './model';
 import { drawSpeciesStrip } from './samples';
 import { bornHaberLines, latticeSymbol, stepName } from './texts';
-import { drawPanel, inset, kj, num, splitX, splitY, wrap, type Box, type Lang } from './util';
+import { drawLevelLabels, ownLevels, drawPanel, inset, kj, num, splitX, splitY, wrap, type Box, type Lang } from './util';
 import { textContext, type View } from './view';
 
 export interface BornHaberState {
@@ -299,13 +299,14 @@ export function renderBornHaber(v: View, area: Box, s: BornHaberState): void {
   const res = drawLevelDiagram(g, inner, {
     theme: t,
     lang: v.lang,
-    levels,
+    levels: ownLevels(levels),
     arrows,
     decimals: 1,
     size: narrow ? 10 : undefined,
     minGap: narrow ? 28 : 38,
     scaleNote: v.lang === 'de' ? 'nicht maßstäblich' : 'not to scale',
   });
+  drawLevelLabels(g, t, levels, res, arrows, inner, narrow ? 11 : undefined);
   // Teilchenbild hinter der Beschriftung, solange es nicht in den Gitterpfeil ragt
   const size = narrow ? 10 : Math.max(10.5, Math.min(13.5, inner.w / 46));
   const limit = res.X(0.985) - 12;

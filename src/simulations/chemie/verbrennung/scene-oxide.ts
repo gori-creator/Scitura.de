@@ -6,7 +6,8 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawGasJar, mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, paragraph, statusLine, table, wrap, type View } from './common';
+import { benchBox, drawBench } from './bench';
+import { card, cardTitle, clipTo, label, loc, paragraph, plaque, statusLine, table, wrap, type View } from './common';
 import { formulaText } from './format';
 import { ELEMENT, hash, indicatorColor, oxideBalance, type ElementId } from './model';
 import { atomColor, drawMetal, drawMol, zoomCircle } from './particles';
@@ -55,10 +56,14 @@ function drawJar(v: View, r: Rect, s: OxideView): void {
   const status = s.t <= 0 ? v.tr('oxReady') : burning ? loc(v, e.sight) : v.tr('oxDone', { p: loc(v, e.product) });
   const statusColor = burning ? v.th.series[1] : s.t > 0 ? v.th.series[2] : v.th.muted;
   const bottom = r.y + r.h - 34 - (statusLine(v, r, status, statusColor, false) - 1) * 16;
-  const jh = Math.min(240, (bottom - y0) * 0.86);
+  const base = bottom - 8;
+  drawBench(v, benchBox(r, y0), base);
+  const jh = Math.min(340, (base - y0) * 0.94);
+  const jw = Math.min(jh * 0.52, r.w * 0.34);
   const showWater = s.water && r.w > 260;
-  const jx = r.x + (showWater ? r.w * 0.3 : r.w * 0.36);
-  const jar = drawGasJar(g, { x: jx, y: bottom, h: jh, w: jh * 0.5, theme: v.th, gas: withAlpha(v.th.series[0]!, 0.6), gasAlpha: 0.08, cover: false, level: showWater && p >= 1 ? 0.1 : 0 });
+  const beakerHeight = Math.min(150, (base - y0) * 0.38, r.w * 0.3);
+  const jx = r.x + (showWater ? r.w * 0.29 : r.w * 0.36);
+  const jar = drawGasJar(g, { x: jx, y: base, h: jh, w: jw, theme: v.th, gas: withAlpha(v.th.series[0]!, 0.6), gasAlpha: 0.08, cover: false, level: showWater && p >= 1 ? 0.1 : 0 });
   // Verbrennungslöffel von oben
   const spoonY = jar.top + jh * 0.55;
   g.save();
@@ -70,7 +75,7 @@ function drawJar(v: View, r: Rect, s: OxideView): void {
   g.stroke();
   // Deckscheibe
   g.fillStyle = withAlpha(v.th.text, 0.25);
-  g.fillRect(jx - jh * 0.3, jar.top - 4, jh * 0.6, 4);
+  g.fillRect(jx - jw * 0.6, jar.top - 4, jw * 1.2, 4);
   // Löffel
   g.fillStyle = withAlpha(v.th.text, 0.5);
   g.beginPath();
@@ -128,25 +133,27 @@ function drawJar(v: View, r: Rect, s: OxideView): void {
   }
   // Becherglas mit Wasser und Universalindikator
   if (showWater) {
-    const bx = r.x + r.w * 0.72;
-    const bh = Math.min(110, (bottom - y0) * 0.42);
+    const bx = r.x + r.w * 0.73;
+    const bh = beakerHeight;
     const ph = p >= 1 ? e.ph : 7;
-    drawBeaker(g, { x: bx, y: bottom, h: bh, theme: v.th, level: 0.6, liquid: withAlpha(indicatorColor(ph), 0.75), marks: false });
+    drawBeaker(g, { x: bx, y: base, h: bh, theme: v.th, level: 0.6, liquid: withAlpha(indicatorColor(ph), 0.75), marks: false });
     if (p >= 1 && e.water === 'unloeslich') {
       g.save();
       g.fillStyle = e.oxideColor;
-      for (let i = 0; i < 9; i++) g.fillRect(bx - bh * 0.25 + hash(i) * bh * 0.5, bottom - 6 - hash(i * 3) * 3, 4, 3);
+      for (let i = 0; i < 9; i++) g.fillRect(bx - bh * 0.25 + hash(i) * bh * 0.5, base - 6 - hash(i * 3) * 3, 4, 3);
       g.restore();
     }
     // In schmalen Karten stünde die Beschriftung im Teilchen-Zoom
-    if (r.w > 500) label(v, v.tr('indicator'), bx, bottom - bh - 26, { size: 10.5, align: 'center', color: v.th.muted });
-    label(v, p >= 1 ? v.tr(`water_${e.water}`) : v.tr('waterBefore'), bx, bottom - bh - 10, { size: 11, align: 'center', weight: 600, color: p >= 1 && e.water !== 'unloeslich' ? v.th.text : v.th.muted });
+    if (r.w > 500) plaque(v, v.tr('indicator'), bx, base - bh - 32, { align: 'center', color: v.th.muted });
+    plaque(v, p >= 1 ? v.tr(`water_${e.water}`) : v.tr('waterBefore'), bx, base - bh - 13, { size: 11, align: 'center', weight: 600, color: p >= 1 && e.water !== 'unloeslich' ? v.th.text : v.th.muted });
   }
   // Teilchen-Zoom
-  const zr = Math.min(58, r.w * 0.15, (bottom - y0) * 0.22);
-  if (r.w > 300) {
+  // mit Becherglas endet die Lupe über dessen Beschriftung
+  const free = showWater ? base - beakerHeight - (r.w > 500 ? 44 : 26) - y0 - 4 : (base - y0) * 0.6;
+  const zr = Math.min(80, r.w * 0.19, free / 2);
+  if (r.w > 270) {
     const zx = r.x + r.w - zr - 14;
-    const zy = y0 + zr + 6;
+    const zy = y0 + zr + 2;
     zoomCircle(v, zx, zy, zr, (box) => drawOxideParticles(v, box, s.el, p), { x: jx + 12, y: spoonY - 4 });
   }
   statusLine(v, r, status, statusColor);

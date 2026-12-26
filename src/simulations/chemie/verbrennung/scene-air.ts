@@ -4,11 +4,12 @@
  * Sauerstoff (Teilchen), Kreisdiagramm der Luft, Volumen-Hub-Kurve und
  * Rechnung (Symbol).
  */
+import { benchBox, drawBench } from './bench';
 import { drawSplintPhoto } from './splint-photo';
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawGasBurner, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, polyline, statusLine, table, wrap, type View } from './common';
+import { axes, card, cardTitle, clipTo, dot, label, loc, measure, paragraph, plaque, polyline, statusLine, table, wrap, type View } from './common';
 import { AIR, boundO2, copperFor, CU_MASS, cuoFrom, hash, MAX_HUBS, o2Left, o2Share, O2_AIR, splint, syringeVolume } from './model';
 import { drawMol, zoomCircle, type MolKind } from './particles';
 
@@ -92,7 +93,26 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
   const tubeW = Math.min(110, r.w * 0.24);
   // Zylinder plus herausgezogene Kolbenstange (0,3 · Länge + 8) müssen in die Karte passen
   const sylen = Math.min(150, ((r.w - tubeW) / 2 - 22) / 1.32);
-  const sy = y0 + Math.min(70, (r.h - (y0 - r.y)) * 0.22);
+  const done = s.n >= 8;
+  const status = v.tr(s.n === 0 ? 'airStart' : done ? 'airDone' : 'airRun');
+  const statusColor = done ? v.th.series[2] : v.th.muted;
+  // Standlinie: darunter Platz für die Bildunterschriften und die Statuszeile
+  const base = r.y + r.h - 50 - (statusLine(v, r, status, statusColor, false) - 1) * 16;
+  // Der Brenner steht auf dem Tisch und bestimmt die Höhe des Quarzrohrs
+  const bh = Math.min(150, (base - y0 - 50) / 1.85);
+  const sy = base - 14 - bh * 1.75;
+  drawBench(v, benchBox(r, y0), base);
+  // Stative, die die Kolbenprober halten
+  g.save();
+  g.fillStyle = withAlpha(v.th.text, 0.45);
+  for (const dir of [-1, 1]) {
+    const x = cx + dir * (tubeW / 2 + Math.min(34, sylen * 0.25));
+    g.fillRect(x - 2.5, sy + 8, 5, base - sy - 8);
+    g.fillRect(x - 6, sy + 8, 12, 7);
+    roundRect(g, x - 20, base - 5, 40, 7, 3);
+    g.fill();
+  }
+  g.restore();
   // Gas pendelt zwischen den Kolbenprobern; ganze Hübe enden links
   const phase = s.n % 1;
   const share = phase < 0.5 ? 1 - phase * 2 : (phase - 0.5) * 2;
@@ -116,22 +136,18 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
   }
   g.restore();
   // Brenner unter dem Rohr
-  const bTop = sy + 14;
-  const bh = Math.min(90, (r.y + r.h - 40 - bTop) * 0.55);
-  if (bh > 40) drawGasBurner(g, { x: cx, y: bTop + bh * 1.75, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: 1, image: v.image('bunsenbrenner') });
-  label(v, v.tr('volNow', { v: v.fmt.num(V, 1) }), cx, sy - 26, { size: 12.5, align: 'center', weight: 650 });
+  if (bh > 30) drawGasBurner(g, { x: cx, y: base, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: -1, image: v.image('bunsenbrenner') });
+  plaque(v, v.tr('volNow', { v: v.fmt.num(V, 1) }), cx, sy - 28, { size: 12.5, align: 'center', weight: 650 });
   // Teilchen und Glimmspan
-  const zr = Math.min(60, r.w * 0.15, (r.y + r.h - sy) * 0.24);
-  const done = s.n >= 8;
-  const status = v.tr(s.n === 0 ? 'airStart' : done ? 'airDone' : 'airRun');
-  const statusColor = done ? v.th.series[2] : v.th.muted;
-  const zy = r.y + r.h - zr - 48 - (statusLine(v, r, status, statusColor, false) - 1) * 20;
-  if (r.w > 300 && zr > 30) {
-    const zx = r.x + zr + 18;
+  const zr = Math.min(74, r.w * 0.17, (base - sy - 26) / 2);
+  if (r.w > 270 && zr > 24) {
+    const zx = r.x + zr + 14;
+    const zy = base - zr - 2;
     zoomCircle(v, zx, zy, zr, (box) => drawAirParticles(v, box, s.n));
-    label(v, v.tr('zoomGas'), zx, zy + zr + 12, { size: 10.5, align: 'center', color: v.th.muted });
+    const zt = v.tr('zoomGas');
+    plaque(v, zt, Math.max(zx, r.x + 14 + measure(v, zt, 11) / 2), base + 14, { align: 'center', color: v.th.muted });
   }
-  if (s.splint && r.w > 300) drawSplint(v, r.x + r.w - 70, zy + zr - 4, o2Left(s.n));
+  if (s.splint && r.w > 270) drawSplint(v, r, r.x + r.w - Math.min(70, r.w * 0.16), base, sy + 16, o2Left(s.n));
   statusLine(v, r, status, statusColor);
 }
 
@@ -152,10 +168,15 @@ function drawAirParticles(v: View, b: Rect, n: number): void {
 }
 
 /** Reagenzglas mit Glimmspan */
-function drawSplint(v: View, x: number, y: number, o2: number): void {
+function drawSplint(v: View, r: Rect, x: number, y: number, top: number, o2: number): void {
   const g = v.g;
   const res = splint(o2);
+  // Glas samt Span verkleinern, wenn sie sonst in den Kolbenprober ragen
+  const k = Math.min(1.6, (y - top) / 124);
   g.save();
+  g.translate(x, y);
+  g.scale(k, k);
+  g.translate(-x, -y);
   g.strokeStyle = withAlpha(v.th.text, 0.5);
   g.lineWidth = 1.5;
   roundRect(g, x - 12, y - 80, 24, 80, 10);
@@ -177,7 +198,10 @@ function drawSplint(v: View, x: number, y: number, o2: number): void {
   g.arc(x, y - 40, res === 'auf' ? 6 : 3.5, 0, Math.PI * 2);
   g.fill();
   g.restore();
-  label(v, v.tr(`splint_${res}`), x, y + 12, { size: 10.5, align: 'center', color: v.th.muted });
+  // Beschriftung unter dem Glas; nicht an den Kartenrand stoßen lassen
+  const text = v.tr(`splint_${res}`);
+  const lx = Math.min(x, r.x + r.w - 14 - measure(v, text, 11) / 2);
+  plaque(v, text, lx, y + 14, { align: 'center', color: v.th.muted });
 }
 
 function drawAirSymbols(v: View, r: Rect, s: AirView): void {

@@ -693,7 +693,9 @@ export default defineSimulation({
           const exY = exactAt(p.x1);
           if (exY !== null && Number.isFinite(exY) && p.show) {
             plot.segment([xe, ye], [xe, exY], { color: withAlpha(col, 0.6), width: 1.4, dash: [3, 3] });
-            plot.text(xe, (ye + exY) / 2, `Δ = ${N(Math.abs(exY - ye), 3)}`, { color: col, size: 12, weight: 'bold', offset: [8, 0], align: 'left', halo: true });
+            // rechts zu wenig Platz (Rand, Zoomknöpfe): unter den Punkt nach links
+            const tight = surface.width < 560 && xe > (plot.bounds.xMin + plot.bounds.xMax) / 2;
+            plot.text(xe, tight ? Math.min(ye, exY) : (ye + exY) / 2, `Δ = ${N(Math.abs(exY - ye), 3)}`, { color: col, size: 12, weight: 'bold', offset: tight ? [-2, 54] : [8, 0], align: tight ? 'right' : 'left', halo: true });
           }
         }
       }

@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSphere } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, label, paragraph, polyline, table, ticks, wrap, type View } from './common';
+import { axes, card, cardTitle, clipTo, label, measure, paragraph, polyline, table, ticks, wrap, type View } from './common';
 import { BOX_H, BOX_W, collisionRatio, effectiveFraction, RADIUS, T_BASE, T_HOT, type Reactor, type Scenario } from './particles';
 
 export interface PartView {
@@ -24,8 +24,10 @@ export function drawParticles(v: View, r: Rect, s: PartView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   // gestapelt: die Statistikkarte bekommt, was Tabelle und Erklärung brauchen (Kästen mindestens 32 % der Höhe)
-  const topH = narrow ? Math.min(560, Math.max(Math.round(r.h * 0.32), Math.min(Math.round(r.h * 0.6), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s)))) : Math.round(r.h * 0.47);
-  const boxes: Rect[] = narrow
+  // schmale Fläche (Handy): beide Kästen nebeneinander, sonst wären sie nur fingerhoch
+  const phone = narrow && r.w < 520;
+  const topH = phone ? Math.max(190, Math.min(Math.round(r.h * 0.4), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s))) : narrow ? Math.min(560, Math.max(Math.round(r.h * 0.32), Math.min(Math.round(r.h * 0.6), r.h - 3 * pad - 4 - statsNeed(v, r.w - 2 * pad, s)))) : Math.round(r.h * 0.47);
+  const boxes: Rect[] = narrow && !phone
     ? [
         { x: pad, y: pad, w: r.w - 2 * pad, h: (topH - pad) / 2 },
         { x: pad, y: pad + (topH - pad) / 2 + pad, w: r.w - 2 * pad, h: (topH - pad) / 2 },
@@ -61,8 +63,15 @@ function statsNeed(v: View, cardW: number, s: PartView): number {
 function drawBox(v: View, r: Rect, rx: Reactor, title: string, accent: string): void {
   const g = v.g;
   card(v, r, accent);
-  const y = cardTitle(v, r, title, accent);
-  const area: Rect = { x: r.x + 12, y, w: r.w - 24, h: r.y + r.h - y - 30 };
+  let size = 14;
+  while (size > 11 && measure(v, title, size, 650) > r.w - 28) size -= 0.5;
+  const y = cardTitle(v, r, size === 14 ? title : '', accent);
+  if (size < 14) label(v, title, r.x + 22, r.y + 21, { size, weight: 650 });
+  // Zähler: passt er nicht in eine Zeile, steht jede Angabe für sich
+  const eff = rx.collisions ? (100 * rx.effective) / rx.collisions : 0;
+  const text = v.tr('boxCount', { n: rx.collisions, e: rx.effective, p: v.fmt.num(eff, 0), c: rx.count(2) });
+  const lines = measure(v, text, 12, 600) <= r.w - 16 ? [text] : text.split(' · ');
+  const area: Rect = { x: r.x + 8, y, w: r.w - 16, h: r.y + r.h - y - 16 - lines.length * 14 };
   const k = Math.min(area.w / BOX_W, area.h / BOX_H);
   const bw = BOX_W * k;
   const bh = BOX_H * k;
@@ -103,9 +112,7 @@ function drawBox(v: View, r: Rect, rx: Reactor, title: string, accent: string): 
   }
   g.restore();
   // Zähler unter dem Kasten
-  const eff = rx.collisions ? (100 * rx.effective) / rx.collisions : 0;
-  const text = v.tr('boxCount', { n: rx.collisions, e: rx.effective, p: v.fmt.num(eff, 0), c: rx.count(2) });
-  label(v, text, r.x + r.w / 2, r.y + r.h - 15, { size: 12, align: 'center', weight: 600 });
+  lines.forEach((ln, i) => label(v, ln, r.x + r.w / 2, r.y + r.h - 15 - (lines.length - 1 - i) * 14, { size: lines.length > 1 ? 11 : 12, align: 'center', weight: 600 }));
 }
 
 function drawStats(v: View, r: Rect, s: PartView, narrow: boolean): void {

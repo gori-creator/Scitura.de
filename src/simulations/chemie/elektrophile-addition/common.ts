@@ -489,3 +489,15 @@ export function hexane(): Molecule {
     bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
   });
 }
+
+/** Deckende Plakette hinter Text oder Schaltern auf dem Foto. */
+export function plate(v: View, r: Rect): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  v.g.strokeStyle = withAlpha(v.th.text, 0.14);
+  v.g.lineWidth = 1;
+  roundRect(v.g, r.x, r.y, r.w, r.h, 6);
+  v.g.fill();
+  v.g.stroke();
+  v.g.restore();
+}

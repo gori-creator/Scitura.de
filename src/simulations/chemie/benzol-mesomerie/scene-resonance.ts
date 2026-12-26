@@ -268,7 +268,15 @@ function drawAverage(v: View, c: Rect, sp: Species, s: ResonanceState): void {
     v.hit(`bd-${id}`, { x: m.x - 14, y: m.y - 14, w: 28, h: 28 }, v.tr('bondLabel', { a: sp.atoms[b.a]!.el, b: sp.atoms[b.b]!.el }));
     const ring = avg.length >= sp.atoms.length;
     if (showNum && Math.abs(frac) > 1e-9 && !(compact && ring)) {
-      const off = away(m, centroid(pos.slice(0, sp.atoms.length)), ring ? -bond * 0.3 : bond * 0.24);
+      // Im Ring nach innen; sonst neben der Bindung (nach außen läge die Zahl auf dem Atom)
+      const side = bond * 0.07 + 15;
+      // Drei Bindungen (Carbonat): alle Zahlen im gleichen Drehsinn, sonst die freiere Seite
+      const c = centroid(pos.slice(0, sp.atoms.length));
+      const star = avg.filter((x) => Math.abs(x.order % 1) > 1e-9).length === 3;
+      const turn = (m.x - c.x) * dx + (m.y - c.y) * dy >= 0 ? 1 : -1;
+      const [p, q] = [turn, -turn].map((dir) => ({ x: m.x - (dy / len) * side * dir, y: m.y + (dx / len) * side * dir }));
+      const room = (at: { x: number; y: number }) => Math.min(...pos.slice(0, sp.atoms.length).map((o) => Math.hypot(o.x - at.x, o.y - at.y)));
+      const off = ring ? away(m, c, -bond * 0.3) : star || room(p!) >= room(q!) ? p! : q!;
       label(v, v.fmt.num(b.order, 2), off.x, off.y, { size: 11, align: 'center', color: v.th.muted, halo: true });
     }
   }

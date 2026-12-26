@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, offscreenCanvas, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawCrystalSolid, drawSphere, drawWaterMolecule, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawBeaker, drawCrystalSolid, drawSphere, drawVessel, drawWaterMolecule, glassColors, readAtomColors, roundProfile, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   BOX_H,
   BOX_W,
@@ -336,6 +336,22 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Beschriftung auf deckender Plakette (mittig um x, y). */
+    function plaque(t: string, x: number, y: number, color: string, size = 11): void {
+      const g = surface.g;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(t).width + 10;
+      g.fillStyle = withAlpha(th().bg, 0.94);
+      roundRect(g, x - w / 2, y - size / 2 - 4, w, size + 8, 6);
+      g.fill();
+      g.fillStyle = color;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(t, x, y + 0.5);
+      g.restore();
+    }
+
     /** Diagramm 0 … yMax über der Zeit; Kurven mit Beschriftung. */
     function drawTimePlot(r: Rect, curves: { c: Curve; color: string; ghost?: boolean }[], yLabel: string, ref?: { v: number; text: string }): void {
       const g = surface.g;
@@ -486,10 +502,10 @@ export default defineSimulation({
         if (p.korn === 'stueck') {
           const s0 = bw * 0.34;
           const s = s0 * Math.sqrt(left);
-          lensY = by - 4 - s / 2;
+          lensY = by - 4 - s * 0.7;
           // Zuckerwürfel im Stil „Glossy 3D“ (statt Foto/flachem Quadrat)
           const sz = s * 0.95;
-          drawCrystalSolid(g, { kind: 'sugar', x: bx, y: by - 3 - sz * 0.46, size: sz, theme: t, yaw: 0.5, pitch: 0.38, shadow: false, dpr: 2 });
+          drawCrystalSolid(g, { kind: 'sugar', x: bx, y: by - 3 - sz * 0.74, size: sz, theme: t, yaw: 0.5, pitch: 0.38, shadow: false, dpr: 2 });
         } else {
           const pw = bw * 0.72 * Math.sqrt(left);
           const ph = pw * 0.32;
@@ -633,7 +649,7 @@ export default defineSimulation({
 
       // Stoff-Ebene: zwei Gefäße übereinander, Farbe aus der Verteilung der Teilchen
       const lab = lo.lab;
-      const cw = Math.min(lab.w * 0.42, 70);
+      const cw = Math.min(lab.w * 0.5, 84);
       const ch = Math.min(lab.h - 60, cw * 4.2);
       const cx = lab.x + lab.w / 2;
       const cyTop = lab.y + 26 + (lab.h - 60 - ch) / 2;
@@ -653,14 +669,34 @@ export default defineSimulation({
         let n = 0;
         for (let k = -2; k <= 2; k++) {
           const c = counts[i + k];
-          if (c === undefined) continue;
+          // bei geschlossener Trennwand nicht über die Mitte hinweg glätten
+          if (c === undefined || (!open && i + k < bins / 2 !== i < bins / 2)) continue;
           s += c;
           n++;
         }
         return s / n;
       });
       const liquid = p.med === 'fluessig';
+      const midY = cyTop + ch / 2;
+      // Zwei Glaszylinder, Öffnung an Öffnung (der obere steht kopfüber)
+      const profile = roundProfile([[0, 0], [cw / 2, 0], [cw / 2, ch / 2]], Math.min(12, cw * 0.18));
       g.save();
+      g.fillStyle = withAlpha('#000000', t.dark ? 0.4 : 0.13);
+      g.beginPath();
+      g.ellipse(cx, cyTop + ch + 3, cw * 0.66, 4.5, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      drawVessel(g, profile, { x: cx, y: cyTop + ch, theme: t, shadow: false, rim: false });
+      g.save();
+      g.translate(0, 2 * cyTop);
+      g.scale(1, -1);
+      drawVessel(g, profile, { x: cx, y: cyTop + ch, theme: t, shadow: false, rim: false });
+      g.restore();
+      // Inhalt, mit abgerundeten Böden
+      const rad = Math.min(11, cw * 0.17);
+      g.save();
+      roundRect(g, cx - cw / 2 + 1, cyTop + 1, cw - 2, ch - 2, rad);
+      g.clip();
       for (let i = 0; i < bins; i++) {
         // i = 0 ist unten (links im Modell)
         const a = Math.min(1, smooth[i]! / Math.max(1, full));
@@ -672,33 +708,43 @@ export default defineSimulation({
         g.fillStyle = withAlpha(dc, 0.85 * a);
         g.fillRect(cx - cw / 2, y1, cw, ch / bins + 0.5);
       }
-      // Glaswände
-      g.strokeStyle = withAlpha(t.text, 0.5);
-      g.lineWidth = 2;
-      g.strokeRect(cx - cw / 2, cyTop, cw, ch);
+      // Rundung des Zylinders: Ränder dunkler, Glanzstreifen links
+      const shade = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+      shade.addColorStop(0, withAlpha('#000000', 0.22));
+      shade.addColorStop(0.2, withAlpha('#ffffff', 0.04));
+      shade.addColorStop(0.3, withAlpha('#ffffff', t.dark ? 0.2 : 0.4));
+      shade.addColorStop(0.42, withAlpha('#ffffff', 0));
+      shade.addColorStop(0.72, withAlpha('#000000', 0));
+      shade.addColorStop(1, withAlpha('#000000', 0.26));
+      g.fillStyle = shade;
+      g.fillRect(cx - cw / 2, cyTop, cw, ch);
+      g.restore();
+      // Glaskanten
+      g.save();
+      g.strokeStyle = glassColors(t).edge;
+      g.lineWidth = 1.8;
+      roundRect(g, cx - cw / 2, cyTop, cw, ch, rad + 1);
+      g.stroke();
       // Glasplatte bzw. Trennwand in der Mitte
-      const midY = cyTop + ch / 2;
       if (!open || wallFade < 1) {
         g.globalAlpha = open ? 1 - wallFade : 1;
+        const px = cx - cw / 2 - 10 - (open ? wallFade * cw * 1.4 : 0);
         g.fillStyle = withAlpha(t.text, 0.55);
-        g.fillRect(cx - cw / 2 - 10 - (open ? wallFade * cw * 1.4 : 0), midY - 2, cw + 20, 4);
+        roundRect(g, px, midY - 3, cw + 20, 6, 2);
+        g.fill();
+        g.fillStyle = withAlpha('#ffffff', 0.45);
+        g.fillRect(px + 2, midY - 2, cw + 16, 1.5);
         g.globalAlpha = 1;
       }
       g.restore();
-      label(
-        p.med === 'vakuum' ? tx('Vakuum', 'vacuum') : p.med === 'gas' ? tx('Luft', 'air') : tx('Wasser', 'water'),
-        cx,
-        cyTop + 16,
-        { color: t.text, size: 11 },
-      );
+      plaque(p.med === 'vakuum' ? tx('Vakuum', 'vacuum') : p.med === 'gas' ? tx('Luft', 'air') : tx('Wasser', 'water'), cx, cyTop + 17, t.text);
       // Name passt nicht ins schmale Gefäß: kurz „Brom“
       const gasName = liquid ? tx('Farbstoff', 'dye') : tx('Bromdampf', 'bromine vapour');
-      const g2 = surface.g;
-      g2.save();
-      g2.font = `700 11px ${t.font}`;
-      const gasFits = g2.measureText(gasName).width <= cw - 6;
-      g2.restore();
-      label(gasFits ? gasName : liquid ? gasName : tx('Brom', 'bromine'), cx, cyTop + ch - 8, { color: '#ffffff', size: 11, weight: 700 });
+      g.save();
+      g.font = `700 11px ${t.font}`;
+      const gasFits = g.measureText(gasName).width + 10 <= cw - 4;
+      g.restore();
+      plaque(gasFits || liquid ? gasName : tx('Brom', 'bromine'), cx, cyTop + ch - 14, t.text);
       label(open ? tx('Trennwand entfernt', 'divider removed') : tx('Trennwand', 'divider'), cx, cyTop + ch + 18, { size: 11 });
 
       // Teilchen-Ebene (gedreht: Modell-x nach oben)
@@ -906,7 +952,7 @@ export default defineSimulation({
         const endV = solubility(sdat.id, 100);
         const lx = endV > yMax ? X(saturationTemperature(sdat.id, yMax * 0.94) ?? 90) - 4 : X(100) - 4;
         const lyv = endV > yMax ? yMax * 0.94 : endV;
-        label(sdat.name[ctx.lang], lx, Y(lyv) - 6, { align: 'right', color: cols[sdat.id], weight: on ? 800 : 600, size: on ? 12 : 11 });
+        label(sdat.name[ctx.lang], lx, Y(lyv) - (endV < 5 ? 4 : 6), { align: 'right', color: cols[sdat.id], weight: on ? 800 : 600, size: on ? 12 : 11 });
       }
       // Punkt (T, m)
       if (point) {
@@ -931,7 +977,10 @@ export default defineSimulation({
         if (p.m > yMax) label('↑', px, Y(yMax) + 14, { color: t.text, size: 14, weight: 800 });
         const lab1 = st.saturated ? tx('gesättigt + Bodensatz', 'saturated + solid left') : tx('ungesättigt', 'unsaturated');
         const right = px < x0 + w * 0.6;
-        label(lab1, px + (right ? 12 : -12), Math.max(Y(yMax) + 14, py - 10), { align: right ? 'left' : 'right', color: t.text, weight: 700, size: 11.5 });
+        // Plakette, weil hier oft eine andere Löslichkeitskurve durchläuft
+        g.font = `700 11.5px ${t.font}`;
+        const half = g.measureText(lab1).width / 2 + 5;
+        plaque(lab1, px + (right ? 12 + half : -12 - half), Math.max(Y(yMax) + 14, py - 14), t.text, 11.5);
       }
       g.restore();
       if (point) {

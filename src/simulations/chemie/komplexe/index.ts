@@ -72,7 +72,7 @@ export default defineSimulation({
   },
   animated: true,
   animatedIf: (v) => v.mode === 'aufbau' || v.mode === 'chelat',
-  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },
+  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.46 },
   params: [
     {
       key: 'mode',
@@ -433,13 +433,14 @@ export default defineSimulation({
       const c = complex();
       const wide = wideOf(W, H);
       hits = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.46 };
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * (W < 500 ? 0.52 : 0.46) };
       dragAreas = [area];
       stage(area);
       formula(complexFormula(c), area.x + 14, area.y + 30, { size: 22, maxW: area.w - 28 });
-      label(complexName(c, lang()), area.x + 14, area.y + 50, { size: 12.5 });
+      // Abstand zu den Indizes der Formel darüber
+      label(complexName(c, lang()), area.x + 14, area.y + 57, { size: 12.5 });
       // Modellfeld zwischen Namen (und schmal der Legende) und den Drehknöpfen unten
-      const top = area.y + (wide ? 62 : p.dat ? 84 : 62);
+      const top = area.y + (wide ? 70 : p.dat ? 92 : 70);
       const bot = area.y + area.h - (wide ? 10 : 44);
       const u = (Math.min(area.w, bot - top) / (2 * modelExtent(c))) * 0.95;
       const q = c.ox;
@@ -451,7 +452,7 @@ export default defineSimulation({
         g.lineWidth = 2;
         const lx = area.x + 14;
         // schmal oben unter dem Namen, sonst stößt die Legende an die Drehknöpfe
-        const ly = area.w < 560 ? area.y + 68 : area.y + area.h - 20;
+        const ly = area.w < 560 ? area.y + 76 : area.y + area.h - 20;
         g.beginPath();
         g.moveTo(lx, ly);
         g.lineTo(lx + 22, ly);
@@ -640,7 +641,13 @@ export default defineSimulation({
         g.fill();
       });
       g.restore();
-      label(`${tx('Zugabe', 'Added')}: ${fmt(ratio, 1)}`, X(Math.min(ratio, xmax)) + 6, pr.y + 12, { size: 11.5, color: t.text });
+      // Marke über dem Diagramm (im Bild läge sie auf den Kurven), rechts von „Anteil“
+      const addText = `${tx('Zugabe', 'Added')}: ${fmt(ratio, 1)}`;
+      g.save();
+      g.font = `600 11.5px ${t.font}`;
+      const half = g.measureText(addText).width / 2;
+      g.restore();
+      label(addText, Math.max(pr.x + 62 + half, Math.min(pr.x + pr.w - half, X(Math.min(ratio, xmax)))), pr.y - 8, { size: 11.5, color: t.text, align: 'center' });
 
       // Legende mit Anteilen
       const legend: Rect = wide ? { x: pr.x + pr.w + 18, y: pr.y - 6, w: legendW, h: pr.h } : { x: right.x, y: pr.y + pr.h + 40, w: right.w, h: legendRows * 18 };
@@ -668,7 +675,9 @@ export default defineSimulation({
       const ey = right.y + right.h - eqH + 14;
       formula(overallEquation(sys, false), right.x + 8, ey, { size: 13, maxW: right.w - 16 });
       const lb = lgBeta(sys);
-      const betaText = `lg β${subDigit(n)} = ${sys.lgK.map((k) => (k < 0 ? `(${fmt(k, 2)})` : fmt(k, 2))).join(' + ')} = ${fmt(lb[n]!, 2)}`;
+      // bei nur einer Stufe nicht „2,14 = 2,14“
+      const sum = n > 1 ? `${sys.lgK.map((k) => (k < 0 ? `(${fmt(k, 2)})` : fmt(k, 2))).join(' + ')} = ` : '';
+      const betaText = `lg β${subDigit(n)} = ${sum}${fmt(lb[n]!, 2)}`;
       const freeText = `${tx('freies', 'free')} ${lg.short ?? subDigits(lg.f)}: ${ctx.fmt.sig(sp.L, 2)} mol/L`;
       if (wide) label(`${betaText}   ·   ${freeText}`, right.x + 8, ey + 22, { size: 11.5 });
       else {
@@ -700,20 +709,20 @@ export default defineSimulation({
       const ex = chelateExchange(pair);
       const wide = wideOf(W, H);
       hits = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.42, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.4 };
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.42, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * (W < 500 ? 0.37 : 0.4) };
       dragAreas = [area];
       stage(area);
       const c = COMPLEXES[pair.model];
       formula(complexFormula(c), area.x + 14, area.y + 28, { size: 19, maxW: area.w - 28 });
-      label(complexName(c, lang()), area.x + 14, area.y + 46, { size: 12 });
-      const u = (Math.min(area.w, area.h - 64) / (2 * modelExtent(c))) * 0.95;
-      drawComplex(g, c, modelOpts(area.x + area.w / 2, area.y + area.h / 2 + 18, u, { polyhedron: false }));
-      label(tx('Ring: Metall – N – C – C – N', 'ring: metal – N – C – C – N'), area.x + 14, area.y + 64, { size: 11.5 });
+      label(complexName(c, lang()), area.x + 14, area.y + 52, { size: 12 });
+      const u = (Math.min(area.w, area.h - 100) / (2 * modelExtent(c))) * 0.95;
+      drawComplex(g, c, modelOpts(area.x + area.w / 2, area.y + area.h / 2 + 12, u, { polyhedron: false }));
+      label(tx('Ring: Metall – N – C – C – N', 'ring: metal – N – C – C – N'), area.x + 14, area.y + area.h - 18, { size: 11.5 });
       rotButtons(area);
 
       const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
       // Diagramm: Anteil des freien Metall-Ions (logarithmisch) gegen Donoratome
-      const ph = Math.min(right.h * 0.5, 240);
+      const ph = Math.min(right.h * (W < 500 ? 0.42 : 0.5), 240);
       const pr: Rect = { x: right.x + 52, y: right.y + 26, w: right.w - 70, h: ph - 60 };
       const dmax = 0.12;
       const { X, Y } = axes(
@@ -751,8 +760,17 @@ export default defineSimulation({
         g.stroke();
       }
       g.restore();
+      // Legende rechts unten: links unten fällt die Kurve des Chelatliganden durch
+      const nameW = (name: string) => {
+        g.save();
+        g.font = `600 11.5px ${t.font}`;
+        const w = g.measureText(name.replace(/[_{}]/g, '')).width;
+        g.restore();
+        return w;
+      };
+      const legendX = pr.x + pr.w - Math.max(...sets.map(([, , name]) => nameW(name))) - 24;
       sets.forEach(([, col, name], i) => {
-        const lx = pr.x + 10;
+        const lx = legendX;
         const ly = pr.y + pr.h - 34 + i * 18;
         g.save();
         g.fillStyle = col;
