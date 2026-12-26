@@ -656,7 +656,7 @@ export default defineSimulation({
       drawPouringBeaker(g, t, lang, { restX, base, h: vh * 0.66, target: { x: z.cx - z.hw * 0.3, y: z.rim }, pour, liquid: hot, label: de ? 'warmes Wasser' : 'warm water', done: mixP >= 0.55 }); // Temperatur steht im Schild ϑ₁ (vorher am Rand abgeschnitten)
       if (mixP === 0) drawReading(g, t, lang, restX, base - vh * 0.66 - 20, x.T1, 'ϑ₁', t.series[1]);
       const hide = ctx.isHidden('dH');
-      drawHeatBalance(g, t, lang, b.top, { result: res, hide: hide || (mixP > 0 && mixP < 1), preview: mixP === 0, title: de ? 'Wärmebilanz' : 'Heat balance' });
+      drawHeatBalance(g, t, lang, b.top, { result: res, hide: hide || mixP < 1, preview: mixP === 0, title: de ? 'Wärmebilanz' : 'Heat balance' });
       // Titel mit Gefäß nur, wenn er in die Karte passt (sonst wurde er abgeschnitten)
       const ckTitle = de ? `Kalorimeterkonstante: ${tr(v.name, lang)}` : `Calorimeter constant: ${tr(v.name, lang)}`;
       g.font = `700 14px ${t.font}`;
@@ -708,7 +708,7 @@ export default defineSimulation({
       const by = full.y + used + 8;
       const preview = burnP <= 0;
       const share = preview ? 1 : Math.min(1, burnP);
-      drawBurnBalance(g, t, lang, { x: full.x, y: by, w: full.w, h: full.y + full.h - by }, { released: r.released * share, absorbed: r.absorbed * share, bomb: x.setup === 'bomb', hide: hide || (!preview && burnP < 1), preview, title: de ? 'Wohin geht die Wärme?' : 'Where does the heat go?' });
+      drawBurnBalance(g, t, lang, { x: full.x, y: by, w: full.w, h: full.y + full.h - by }, { released: r.released * share, absorbed: r.absorbed * share, bomb: x.setup === 'bomb', hide: hide || burnP < 1, preview, title: de ? 'Wohin geht die Wärme?' : 'Where does the heat go?' });
     }
 
     /* -------------------------------------------------------------- */
