@@ -99,6 +99,20 @@ describe('Zeigerinstrument', () => {
   });
 });
 
+describe('Zeigerinstrument: Skalenzahlen', () => {
+  it('nennt die Skalenmitte ungerundet', () => {
+    const numbers = (max: number): string[] => {
+      const out: string[] = [];
+      const g = new Proxy(fakeContext(), { get: (t, k) => (k === 'fillText' ? (s: string) => void out.push(s) : Reflect.get(t, k)), set: (t, k, v) => Reflect.set(t, k, v) });
+      drawNeedleMeter(g, { x: 0, y: 0, w: NEEDLE_METER_IMAGE.w, h: NEEDLE_METER_IMAGE.h, theme, value: 0, max, unit: 'V', lang: 'de' });
+      return out;
+    };
+    expect(numbers(0.5)).toEqual(expect.arrayContaining(['0', '0,25', '0,5']));
+    expect(numbers(1)).toEqual(expect.arrayContaining(['0', '0,5', '1']));
+    expect(numbers(10)).toEqual(expect.arrayContaining(['0', '5', '10']));
+  });
+});
+
 describe('Digitalwaage', () => {
   it('Waagschale über dem Anzeigefeld, mittig', () => {
     const r = drawDigitalBalance(fakeContext(), { x: 0, y: 0, w: BALANCE_IMAGE.w, h: BALANCE_IMAGE.h, theme, value: '25,432 g' });

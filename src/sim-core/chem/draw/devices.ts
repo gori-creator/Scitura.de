@@ -190,6 +190,8 @@ export function drawNeedleMeter(
   g.beginPath();
   g.arc(cx, cy, R * 0.78, -Math.PI / 2 - span, -Math.PI / 2 + span);
   g.stroke();
+  // So viele Nachkommastellen, dass die Zahl in der Skalenmitte stimmt (0,25 statt 0,3)
+  const digits = [0, 1, 2].find((d) => Math.abs(Math.round((o.max / 2) * 10 ** d) - (o.max / 2) * 10 ** d) < 1e-6) ?? 3;
   for (let i = 0; i <= 10; i++) {
     const v = (o.max * i) / 10;
     const a = needleAngle(v, o.max);
@@ -198,7 +200,7 @@ export function drawNeedleMeter(
     g.moveTo(cx + Math.cos(a) * R * 0.78, cy + Math.sin(a) * R * 0.78);
     g.lineTo(cx + Math.cos(a) * R * (long ? 0.62 : 0.7), cy + Math.sin(a) * R * (long ? 0.62 : 0.7));
     g.stroke();
-    if (long) subText(g, formatNumber(v, o.lang, { decimals: o.max < 1 ? 1 : 0 }), cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92, { size: Math.max(8, R * 0.15), family: t.font, weight: 600, color: ink, baseline: 'middle' });
+    if (long) subText(g, formatNumber(v, o.lang, { decimals: i === 0 ? 0 : digits }), cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92, { size: Math.max(8, R * 0.15), family: t.font, weight: 600, color: ink, baseline: 'middle' });
   }
   subText(g, o.unit, cx, cy - R * 0.32, { size: Math.max(9, R * 0.2), family: t.font, weight: 700, color: ink, baseline: 'middle' });
   if (o.hideValue) subText(g, '?', cx, cy - R * 0.62, { size: Math.max(10, R * 0.3), family: t.font, weight: 700, color: t.series[1]!, baseline: 'middle' });

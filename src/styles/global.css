@@ -3022,6 +3022,15 @@ em .hat::after {
   font-size: 1.08em;
 }
 
+/* Handy: MathML-Formeln brechen nicht um. Lange Formeln im Fließtext scrollen im eigenen Absatz,
+   sonst wird die ganze Seite breiter als der Bildschirm. */
+@media (max-width: 720px) {
+  .prose :is(p, ul, ol, dd, h2, h3, h4):has(.katex) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
 /* ---------- Simulationsseite ---------- */
 
 .sim-page__material {
