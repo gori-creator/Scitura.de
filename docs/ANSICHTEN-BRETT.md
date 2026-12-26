@@ -175,4 +175,112 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 
 ## Mathematik
 
-Folgt nach der Physik.
+Übernimmt die Leitung (Sitzung A), Zweige `ansicht/mathe-…`. 103 Simulationen: 68 × A, 22 × B, 13 × C
+
+Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft nach Bildern in 1280 px Breite, hell. Handy, dunkles Design und Englisch werden beim Umbau angesehen.
+
+| Simulation | Stufe | Was stört | Geplant | Status | PR |
+| --- | --- | --- | --- | --- | --- |
+| `ableitungsfunktion` | A | – | – | – | |
+| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | offen | |
+| `aenderungsrate` | A | – | – | – | |
+| `baumdiagramm` | A | – | – | – | |
+| `bedingte-wahrscheinlichkeit` | A | – | – | – | |
+| `besondere-linien` | A | – | – | – | |
+| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | offen | |
+| `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | offen | |
+| `boxplot` | A | – | – | – | |
+| `bruchteile` | A | – | – | – | |
+| `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | offen | |
+| `brueche-vergleichen` | A | – | – | – | |
+| `cavalieri` | A | – | – | – | |
+| `dezimalbrueche` | A | – | – | – | |
+| `diagramme` | A | – | – | – | |
+| `dreieckskonstruktion` | A | – | – | – | |
+| `e-funktion` | A | – | – | – | |
+| `einheiten` | A | – | – | – | |
+| `einheitskreis` | C | Kein Kasten mit Werten, Übung halb leer | Wertekarte neben Kreis und Kurve, Riesenrad als Beispiel | offen | |
+| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | offen | |
+| `extremwert-parabel` | A | – | – | – | |
+| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | offen | |
+| `flaechen-zerlegen` | A | – | – | – | |
+| `fourier-reihen` | A | – | – | – | |
+| `funktion-zuordnung` | A | – | – | – | |
+| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | offen | |
+| `funktionsplotter` | A | – | – | – | |
+| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | offen | |
+| `ganzrationale-funktionen` | A | – | – | – | |
+| `gauss-verfahren` | B | Linke Karte am Anfang zur Hälfte leer | Schritte als blasse Vorschau | offen | |
+| `geburtstagsproblem` | A | – | – | – | |
+| `geraden-ebenen` | A | – | – | – | |
+| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | offen | |
+| `gleichungen-grafisch` | A | – | – | – | |
+| `grenzverhalten` | A | – | – | – | |
+| `hauptsatz` | A | – | – | – | |
+| `hyperbel` | A | – | – | – | |
+| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | offen | |
+| `kegelschnitte` | B | Karte bei allgemeiner Gleichung und Übung halb leer | Fallübersicht mit kleinen Kurven | offen | |
+| `koerpernetze` | B | Netz ohne Karte, Kenngrößen fehlen im Bild | Karte mit Oberfläche und Gegenstand | offen | |
+| `komplexe-zahlen` | B | Karten in fünf Ansichten halb leer | Karten passend zum Inhalt, kleine Merkbilder | offen | |
+| `konfidenzintervall` | C | Vor der ersten Stichprobe leer, Spiel und Übung fast nur Text | Blasse Beispielintervalle, Umfrage als Bild, Punktekarte im Spiel | offen | |
+| `koordinaten-3d` | A | – | – | – | |
+| `koordinaten-lage` | A | – | – | – | |
+| `kreiszahl-pi` | C | Alle fünf Ansichten ohne Karten, Rad und Pizza klein, Messdiagramm fast leer | Gegenstände groß auf dem Tisch, Rechnung in Karten, blasse Vorschau im Diagramm | offen | |
+| `kugeln` | A | – | – | – | |
+| `kurvendiskussion` | A | – | – | – | |
+| `lage-abstaende` | A | – | – | – | |
+| `lgs-grafisch` | C | Nur der Graph | Karte mit Rechnung und Probe, Alltagsbeispiel | offen | |
+| `lineare-funktion` | C | Erkunden nur Graph, Karten sonst halb leer | Karte mit Steigung und Achsenabschnitt, Karten passend zum Inhalt | offen | |
+| `logarithmus` | A | – | – | – | |
+| `massstab` | A | – | – | – | |
+| `matrix-abbildungen` | A | – | – | – | |
+| `mittelsenkrechte` | A | – | – | – | |
+| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | offen | |
+| `newton-verfahren` | A | – | – | – | |
+| `normalverteilung` | A | – | – | – | |
+| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | offen | |
+| `parabel-drei-punkte` | A | – | – | – | |
+| `polstellen-asymptoten` | A | – | – | – | |
+| `potenzfunktionen` | A | – | – | – | |
+| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | offen | |
+| `primfaktoren` | A | – | – | – | |
+| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | offen | |
+| `proportional` | A | – | – | – | |
+| `prozentstreifen` | A | – | – | – | |
+| `pyramide-kegel-kugel` | A | – | – | – | |
+| `pythagoras` | C | Figur ohne Karten, links und rechts leer; Übung und Anwendung schlicht | Rechnung und Merksatz in Karten, Anwendungen als echte Szene | offen | |
+| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | offen | |
+| `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | offen | |
+| `quadratwurzel` | A | – | – | – | |
+| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | offen | |
+| `rotationskoerper` | A | – | – | – | |
+| `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | offen | |
+| `signifikanztest` | A | – | – | – | |
+| `sin-cos-tan-dreieck` | A | – | – | – | |
+| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | offen | |
+| `sinussatz-kosinussatz` | A | – | – | – | |
+| `skalar-vektorprodukt` | A | – | – | – | |
+| `spiegelung` | A | – | – | – | |
+| `stammfunktion-grafisch` | A | – | – | – | |
+| `stellenwerte` | A | – | – | – | |
+| `strahlensaetze` | A | – | – | – | |
+| `taylor-polynome` | A | – | – | – | |
+| `termbaum` | B | Viel Fläche rechts und links, keine Karten | Baum größer, Merkkarte zur Reihenfolge | offen | |
+| `thales` | C | Erkunden ohne Karte, in vier Ansichten leere Kartenhälften | Karten passend zum Inhalt, kleine Vorschau der nächsten Schritte | offen | |
+| `transformationen` | A | – | – | – | |
+| `uebergangsmatrizen` | B | Bei der Wählerwanderung überdecken sich die Zahlen an den Pfeilen | Zahlen entzerren | offen | |
+| `umfang-flaeche` | A | – | – | – | |
+| `umkehrfunktion` | A | – | – | – | |
+| `vektoren-3d` | A | – | – | – | |
+| `vergroessern` | A | – | – | – | |
+| `vierecke` | A | – | – | – | |
+| `vierfeldertafel` | B | Karten bei „Tafel ergänzen“ halb leer | Tafel größer, Rechenschritte als Vorschau | offen | |
+| `waagemodell` | A | – | – | – | |
+| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | offen | |
+| `winkel-geradenkreuzung` | A | – | – | – | |
+| `winkel-messen` | A | – | – | – | |
+| `winkelsumme` | A | – | – | – | |
+| `zaehlprinzip` | A | – | – | – | |
+| `zahlengerade` | B | Viel leere Fläche über und unter der Geraden | Szene mit Teich und Boden, Rechnung größer | offen | |
+| `zehnerpotenzen` | A | – | – | – | |
+| `ziegenproblem` | A | – | – | – | |
