@@ -1904,7 +1904,7 @@ export default defineSimulation({
           push(0, mathRow(`T = \\f{s_{${T2('Sand', 'sand')}}}{v₁} + \\f{s_{${T2('Wasser', 'water')}}}{v₂}`, 0, { secret: false }));
           push(1, mathRow(`\\t{Pythagoras}: \\r{20² + x²},  \\r{30² + (60 − x)²}`, 1, { color: th().muted, extra: true }), mathRow(`${z}{T(x) = \\f{\\r{400 + x²}}{${v1}} + \\f{\\r{900 + (60 − x)²}}{${v2}}}`, 1));
           push(2, mathRow(`0 ≤ x ≤ 60`, 2));
-          push(3, mathRow(`T′(x) = \\f{x}{${v1}\\r{400 + x²}} − \\f{60 − x}{${v2}\\r{900 + (60 − x)²}}`, 3), mathRow(`T′(x) = 0 \\t{${T2('nur numerisch lösbar', 'only solvable numerically')}}`, 3), mathRow(`\\t{Newton}: 30 → ${nw.slice(1).map((v) => N(v, 2)).join(' → ')}`, 3, { extra: true }));
+          push(3, mathRow(`T′(x) = \\f{x}{${v1}\\r{400 + x²}}`, 3, { gap: 3 }), mathRow(`\\t{   } − \\f{60 − x}{${v2}\\r{900 + (60 − x)²}}`, 3), mathRow(`T′(x) = 0 \\t{${T2('nur numerisch lösbar', 'only solvable numerically')}}`, 3), mathRow(`\\t{Newton}: 30 → ${nw.slice(1).map((v) => N(v, 2)).join(' → ')}`, 3, { extra: true }));
           push(4, mathRow(`T″(x) > 0 \\t{${T2('überall', 'everywhere')}}  ⇒  \\t{${kindW}}`, 4));
           push(5, mathRow(`T(0) ≈ ${N(lifeTime(l, 0), 2)} ${u('s')},  T(60) ≈ ${N(lifeTime(l, 60), 2)} ${u('s')}`, 5));
           push(6, mathRow(`\\c{o}{\\b{x ≈ ${N(xo, 2)} ${u('m')},  T ≈ ${N(yo, 2)} ${u('s')}}}`, 6, { hl: col.opt() }));
