@@ -10,6 +10,7 @@ import {
   drawENBars,
   drawENScale,
   drawGlyph,
+  drawGlyphPartials,
   drawJet,
   drawLoneLobe,
   drawPairDots,
@@ -796,7 +797,7 @@ export default defineSimulation({
       dragAreas = [box];
       panel(box);
       formula(m.f, box.x + 14, box.y + 28, { size: 20 });
-      label(m.name[lang()], box.x + 14, box.y + 46, { size: 12, color: t.muted });
+      label(m.name[lang()], box.x + 14, box.y + 54, { size: 12, color: t.muted });
       const u = (Math.min(box.w, box.h) / (2 * extent(m))) * 0.85;
       drawMoleculeModel(m, box.x + box.w / 2, box.y + box.h / 2 + 10, u, { arrows: !!p.pf, partials: !!p.tl, lone: !!p.lp, centers: !!p.ls, add: addT });
       rotButtons(box);
@@ -891,7 +892,8 @@ export default defineSimulation({
       const l = liquid();
       const ch = charge();
       const stageW = wide ? W * 0.5 : W - 16;
-      const stageH = wide ? H - 16 : H * 0.5;
+      // schmal niedriger, damit die Erklärkarte unter der Lupe ganz Platz hat
+      const stageH = wide ? H - 16 : H * 0.4;
       const stage: Rect = { x: 8, y: 8, w: stageW, h: stageH };
       const benchTop = drawLabBench(g, { x: stage.x, y: stage.y, w: stage.w, h: stage.h, top: stage.y + stage.h * 0.86, theme: t });
       const jetX = stage.x + stage.w * 0.36;
@@ -941,24 +943,13 @@ export default defineSimulation({
       g.restore();
       // Name des Stabs bleibt im Bild (sonst nach links gerückt)
       const rodName = ch === 'aus' ? tx('Stab ungeladen', 'rod uncharged') : ch === 'plus' ? tx('Glasstab, positiv', 'glass rod, positive') : tx('Kunststoffstab, negativ', 'plastic rod, negative');
-      g.font = `700 12px ${t.font}`;
-      const rodNameW = g.measureText(rodName).width;
-      label(`${ctx.fmt.fixed(p.ab, 0)} cm`, (jetX + rodX) / 2, rodY + 34, { align: 'center', size: 11.5, color: t.muted, weight: 600 });
-      label(
-        rodName,
-        Math.min(rodX + 6, stage.x + stage.w - 6 - rodNameW),
-        rodY - 21,
-        {
-          size: 12,
-          color: t.text,
-          weight: 700,
-        },
-      );
+      // rechts neben dem Maß unter dem Stab, sonst liegt die Zahl auf Becherglas oder Strahl
+      label(`${ctx.fmt.fixed(p.ab, 0)}\u00a0cm`, Math.max(rodX + 6, Math.max(jetX + 6, landX - 4) + beakerH * 0.45 + 4), rodY + 24, { size: 11.5, color: t.muted, weight: 600 });
       label(l.name[lang()], stage.x + 12, stage.y + stage.h - 12, { size: 12.5, color: t.text, weight: 700 });
       // Lupe
       const lupeR = wide ? Math.min(W - stageW - 40, H * 0.5) / 2 - 4 : Math.min(W * 0.2, H * 0.11);
       const lx = wide ? stageW + 24 + lupeR : W - lupeR - 18;
-      const ly = wide ? 14 + lupeR : stage.y + stage.h + 14 + lupeR;
+      const ly = wide ? 26 + lupeR : stage.y + stage.h + 22 + lupeR;
       drawLupe(lx, ly, lupeR);
       // Verbindung Lupe ↔ Strahl
       g.save();
@@ -969,6 +960,16 @@ export default defineSimulation({
       g.lineTo(lx - lupeR * 0.7, ly + lupeR * 0.7);
       g.stroke();
       g.restore();
+      // Stabname nach der Verbindungslinie, auf deckender Plakette
+      g.save();
+      g.font = `700 12px ${t.font}`;
+      const rodNameW = g.measureText(rodName).width;
+      const nameX = Math.min(rodX + 6, stage.x + stage.w - 10 - rodNameW);
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, nameX - 5, rodY - 35, rodNameW + 10, 20, 6);
+      g.fill();
+      g.restore();
+      label(rodName, nameX, rodY - 21, { size: 12, color: t.text, weight: 700 });
       // Karte
       const lines: Line[] = [];
       if (ch === 'aus') lines.push({ text: tx('Ohne Ladung fällt der Strahl senkrecht.', 'Without charge the jet falls straight down.') });
@@ -1027,15 +1028,34 @@ export default defineSimulation({
       // Moleküle
       const target = ch === 'plus' ? 0 : Math.PI;
       const s = Math.max(12, r * 0.15);
+      const spots = jiggle.map((jg) => ({ x: cx - r * 0.75 + jg.x * r * 1.35, y: cy - r * 0.8 + jg.y * r * 1.6 }));
+      // δ-Zeichen nur an Molekülen, wo sie nichts überdecken (feste Auswahl, flackert nicht)
+      const marked: { x: number; y: number }[] = [];
+      const free2 = (i: number): boolean => {
+        const m = spots[i]!;
+        const ends = [m.x - s, m.x + s];
+        if (ends.some((ex) => Math.hypot(ex - cx, m.y - cy) > r - 9 || (ch !== 'aus' && ex > cx + r * 0.72 - 7))) return false;
+        if (marked.some((o) => Math.abs(o.x - m.x) < 2 * s + 16 && Math.abs(o.y - m.y) < 15)) return false;
+        return !spots.some((o, j) => j !== i && ends.some((ex) => Math.hypot(o.x - ex, o.y - m.y) < s * 0.5 + 2));
+      };
+      const withLabels = spots.map((m, i) => {
+        const ok = free2(i);
+        if (ok) marked.push(m);
+        return ok;
+      });
+      // zuerst alle Moleküle, die Zeichen liegen darüber
+      const later: (() => void)[] = [];
       jiggle.forEach((jg, i) => {
-        const x = cx - r * 0.75 + jg.x * r * 1.35;
-        const y = cy - r * 0.8 + jg.y * r * 1.6;
+        const { x, y } = spots[i]!;
         const wobble = Math.sin(time * 2 * jg.f + i) * 0.5;
         const free = jg.a + time * 0.6 * jg.f * (i % 2 ? 1 : -1);
         const aligned = target + wobble * 0.35;
         const a = alignNow > 0 ? lerpAngle(free, aligned, alignNow) : free;
-        drawGlyph(g, x, y, s, l.glyph, a, { colors: colors(), theme: t, plus: plusCol(), minus: minusCol(), partials: !!p.tl && l.dipole > 0, font: t.font });
+        const opts = { colors: colors(), theme: t, plus: plusCol(), minus: minusCol(), font: t.font };
+        drawGlyph(g, x, y, s, l.glyph, a, { ...opts, partials: false });
+        if (!!p.tl && l.dipole > 0 && withLabels[i]) later.push(() => drawGlyphPartials(g, x, y, s, l.glyph, a, opts));
       });
+      for (const f of later) f();
       g.restore();
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.5);

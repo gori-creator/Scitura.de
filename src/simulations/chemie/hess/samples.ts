@@ -4,7 +4,7 @@
  * Gaskolben, Flüssigkeit, Edelstein, Gasflamme oder Lösung. Darunter Formel
  * und Name. Eine Reihe von Karten zeigt Edukte → Produkte (Stoffebene).
  */
-import { drawArrowHead, drawImageFit, roundRect, subText, withAlpha } from '../../../sim-core';
+import { drawArrowHead, drawImageFit, measureSubText, roundRect, subText, withAlpha } from '../../../sim-core';
 import { mixColor, type ChemTheme } from '../../../sim-core/chem';
 import { species, speciesText, type SampleKind, type Side } from './model';
 import { type Box, type Lang } from './util';
@@ -325,8 +325,11 @@ export function drawSpeciesCard(g: CanvasRenderingContext2D, t: ChemTheme, b: Bo
   else drawSampleFallback(g, t, s.kind, s.color, pic);
   const size = Math.max(9.5, Math.min(12.5, b.w / 8.5));
   const formula = `${coef ? `${coef} ` : ''}${speciesText(key, lang, graphite)}`;
+  // lange Formeln (z. B. „C(s, graphite)“) passend verkleinern
+  let fSize = size;
+  while (fSize > 11 && measureSubText(g, formula, { size: fSize, family: t.font, color: t.text, weight: 700 }) > b.w - 6) fSize -= 0.5;
   subText(g, formula, b.x + b.w / 2, b.y + b.h - textH + size * 0.75, {
-    size,
+    size: fSize,
     family: t.font,
     weight: 700,
     color: t.text,

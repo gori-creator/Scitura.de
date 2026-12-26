@@ -1,10 +1,11 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
-import { defineSimulation, drawCard, Plot, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, measureSubText, Plot, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
   drawBeaker,
   drawCable,
   drawChargeBadge,
   drawIon,
+  drawMeter,
   drawPhProbe,
   drawPipette,
   drawSmallCharge,
@@ -48,7 +49,7 @@ type Mode = 'versuch' | 'kurve' | 'verhaeltnis' | 'ueben';
  */
 export default defineSimulation({
   id: 'puffer',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.55, aspectNarrow: 0.47 },
   images: { electrode: 'ph-elektrode.webp' },
   params: [
     {
@@ -188,11 +189,12 @@ export default defineSimulation({
       const cw = Math.max(250, Math.min(290, Math.round(w * 0.37)));
       if (m === 'versuch') {
         if (wide) {
-          const h1 = Math.round(h * 0.62);
+          const h1 = Math.round(h * 0.65);
           return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
         }
-        const h1 = Math.round(h * 0.35);
-        const h2 = Math.round(h * 0.23);
+        const h1 = Math.round(h * 0.37);
+        // der Blutpuffer hat den längsten Kartentext, dort bekommt die Karte mehr Platz
+        const h2 = Math.round(h * (p.buf === 'blood' ? 0.17 : 0.21));
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       if (m === 'kurve' || m === 'verhaeltnis') {
@@ -220,21 +222,30 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, font: { size: number; weight: number; color: string }): number {
       const g = surface.g;
+      // „pK_S“ mit echtem tiefgestelltem Index
+      const style = { ...font, family: th().font, align: 'left' as const, baseline: 'top' as const };
+      const width = (v: string) => (v.includes('_') ? measureSubText(g, v, style) : g.measureText(v).width);
+      const draw = (v: string, ly: number) => {
+        if (!v.includes('_')) return g.fillText(v, x, ly);
+        subText(g, v, x, ly, style);
+        g.font = `${font.weight} ${font.size}px ${th().font}`;
+        g.fillStyle = font.color;
+      };
       for (const raw of t.split('\n')) {
         // Verhältnisse („0,1 : 0,1“) und „pH 7“ nicht auseinanderreißen
         const para = raw.replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/pH (\d)/g, 'pH\u00a0$1');
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+          if (width(next) > maxW && line) {
+            draw(line, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) draw(line, y);
         y += lh;
       }
       return y;
@@ -262,7 +273,7 @@ export default defineSimulation({
           if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          y = wrapText(t, x, y, maxW, size * 1.35, { size, weight, color });
         },
         done() {
           g.restore();
@@ -293,17 +304,14 @@ export default defineSimulation({
       return 2 * br + 7 + w;
     }
 
-    /** Teilchen mittig in (cx, cy): Kugel links, Formel rechts; `color` für Teilchen ohne eigenes Kern-Bild. */
-    function drawChip(label: string, cx: number, cy: number, br: number, size: number, color: string): void {
+    /** Nur die Kugel eines Teilchens. */
+    function drawBall(label: string, bx: number, cy: number, br: number, color: string): void {
       const g = surface.g;
       const t = th();
-      const w = chipWidth(label, br, size);
-      const x0 = cx - w / 2;
-      const bx = x0 + br;
       const p = parseIon(label);
       if (p.ion) {
         const poly = p.ion === 'H3O' || p.ion === 'OH' || p.ion === 'NH4';
-        drawIon(g, { ion: p.ion, charge: p.charge, x: bx, y: cy, radius: poly ? Math.max(8, br * 1.1) : br * (p.ion === 'Cl' ? 1 : 0.9), colors, theme: t, label: false });
+        drawIon(g, { ion: p.ion, charge: p.charge, x: bx, y: cy, radius: poly ? Math.max(Math.min(8, br), br * 1.1) : br * (p.ion === 'Cl' ? 1 : 0.9), colors, theme: t, label: false });
       } else {
         drawSphereShadow(g, bx, cy, br, t.dark);
         drawSphere(g, bx, cy, br, color, { dark: t.dark });
@@ -312,6 +320,16 @@ export default defineSimulation({
           else drawChargeBadge(g, bx + br * 0.72, cy - br * 0.72, p.charge, Math.max(7, Math.min(br * 0.42, 14)), t);
         }
       }
+    }
+
+    /** Teilchen mittig in (cx, cy): Kugel links, Formel rechts; `color` für Teilchen ohne eigenes Kern-Bild. */
+    function drawChip(label: string, cx: number, cy: number, br: number, size: number, color: string): void {
+      const g = surface.g;
+      const t = th();
+      const w = chipWidth(label, br, size);
+      const x0 = cx - w / 2;
+      const bx = x0 + br;
+      drawBall(label, bx, cy, br, color);
       g.save();
       g.font = `700 ${size}px ${t.font}`;
       g.textAlign = 'left';
@@ -325,30 +343,6 @@ export default defineSimulation({
       g.restore();
     }
 
-    function meter(x: number, y: number, w: number, h: number, pH: number): void {
-      const g = surface.g;
-      const t = th();
-      g.save();
-      g.fillStyle = withAlpha(t.text, t.dark ? 0.16 : 0.1);
-      roundRect(g, x, y, w, h, 8);
-      g.fill();
-      g.strokeStyle = withAlpha(t.text, 0.45);
-      g.lineWidth = 1.5;
-      g.stroke();
-      g.fillStyle = t.dark ? '#0d1a14' : '#dfeee2';
-      roundRect(g, x + 6, y + 6, w - 12, h - 12, 5);
-      g.fill();
-      g.fillStyle = t.dark ? '#7cf0a8' : '#123a22';
-      g.font = `700 ${Math.round(h * 0.42)}px ${t.font}`;
-      g.textAlign = 'right';
-      g.textBaseline = 'middle';
-      g.fillText(ph2(pH), x + w - 12, y + h / 2 + 1);
-      g.font = `600 10px ${t.font}`;
-      g.textAlign = 'left';
-      g.fillText('pH', x + 11, y + h / 2 + 1);
-      g.restore();
-    }
-
     /* -------------------------------------------------------------- */
     /* Versuch                                                        */
     /* -------------------------------------------------------------- */
@@ -357,9 +351,8 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       drawBeaker(g, { x: cx, y: by, h: bh, theme: t, level: 0.62, liquid: uniColor(pH), marks: false });
-      const mh = 32;
-      const mx = cx - mw / 2;
-      const my = Math.max(r.y + 40, by - bh - 70);
+      const mh = mw * 0.62;
+      const my = Math.max(r.y + 50, by - bh - mh - 18);
       // Sonde und Pipette beginnen erst unter dem Messgerät (wenig Höhe)
       const below = my + mh + 6;
       // Tropfpipette mit der zugetropften Lösung
@@ -370,17 +363,17 @@ export default defineSimulation({
       const electrode = ctx.images.get('electrode');
       const probeBox = { x: cx + bh * 0.2, top: Math.max(by - bh - 10, below), bottom: by - 10, w: Math.max(8, bh * 0.08), theme: t };
       const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
-      meter(mx, my, mw, mh, pH);
-      drawCable(g, probe.cable.x, probe.cable.y, mx + mw - 10, my + mh, t.text, 14);
+      const sockets = drawMeter(g, { x: cx, y: my + mh / 2, w: mw, h: mh, value: ph2(pH), unit: 'pH', theme: t });
+      drawCable(g, probe.cable.x, probe.cable.y, sockets.plus.x, sockets.plus.y, t.text, 14);
       g.save();
       g.textAlign = 'center';
       g.textBaseline = 'bottom';
       g.fillStyle = t.text;
-      g.font = `700 12px ${t.font}`;
-      g.fillText(title, cx, my - 4);
+      g.font = `700 13px ${t.font}`;
+      g.fillText(title, cx, my - 5);
       g.textBaseline = 'top';
       g.fillStyle = t.muted;
-      g.font = `600 10.5px ${t.font}`;
+      g.font = `600 11px ${t.font}`;
       g.fillText(sub, cx, by + 4);
       g.fillStyle = color;
       g.font = `700 12px ${t.font}`;
@@ -395,21 +388,29 @@ export default defineSimulation({
       const b = buf();
       const pw = waterPH(s.n, b.celsius);
       const pb = bufferPH(s);
-      const bh = Math.min(r.h * 0.48, r.w * 0.26, 150);
+      const mw = Math.min(100, r.w * 0.26);
+      // Becher so groß, wie Höhe und Breite es erlauben (Hinweis, Messgerät und zwei Textzeilen bleiben frei)
+      const bh = Math.max(60, Math.min(r.h - 38 - 50 - mw * 0.62 - 14, r.w * 0.3, 190));
       const by = r.y + r.h - 38;
-      const mw = Math.min(110, r.w * 0.36);
       const dw = pw - waterPH(0, b.celsius);
       const db = pb - bufferPH({ ...s, n: 0 });
       glass(r.x + r.w * 0.27, by, bh, mw, pw, tx('Wasser', 'Water'), tx('100 mL Wasser', '100 mL water'), r, dw, t.series[3]!);
       glass(r.x + r.w * 0.73, by, bh, mw, pb, tx('Puffer', 'Buffer'), `100 mL ${b.acid} / ${b.base}`, r, db, t.series[2]!);
-      // Zugabe
+      // Zugabe als Plakette
       g.save();
       g.textAlign = 'center';
-      g.textBaseline = 'top';
-      g.font = `700 11.5px ${t.font}`;
-      g.fillStyle = p.add === 'hcl' ? t.series[3]! : t.series[0]!;
-      const what = p.add === 'hcl' ? tx('HCl', 'HCl') : 'NaOH';
-      g.fillText(p.n > 0 ? tx(`je ${num(p.n, 1)} mmol ${what} zugetropft`, `${num(p.n, 1)} mmol ${what} added to each`) : tx('noch nichts zugetropft', 'nothing added yet'), r.x + r.w / 2, r.y + 4);
+      g.textBaseline = 'middle';
+      g.font = `700 12px ${t.font}`;
+      const col = p.add === 'hcl' ? t.series[3]! : t.series[0]!;
+      const what = p.add === 'hcl' ? 'HCl' : 'NaOH';
+      const note = p.n > 0 ? tx(`je ${num(p.n, 1)}\u00a0mmol ${what} zugetropft`, `${num(p.n, 1)}\u00a0mmol ${what} added to each`) : tx('noch nichts zugetropft', 'nothing added yet');
+      const nw = g.measureText(note).width + 24;
+      const cx = r.x + r.w / 2;
+      g.fillStyle = withAlpha(col, 0.12);
+      roundRect(g, cx - nw / 2, r.y + 8, nw, 22, 11);
+      g.fill();
+      g.fillStyle = col;
+      g.fillText(note, cx, r.y + 19.5);
       g.restore();
     }
 
@@ -456,22 +457,35 @@ export default defineSimulation({
       const top = box.y + 24;
       const rr = rng(11);
       const order = items.map((_, i) => i).sort(() => rr() - 0.5);
-      let size = 11;
-      let cols = 1;
-      let ch = 0;
-      let br = 8;
-      for (; size >= 7; size -= 0.5) {
-        br = Math.max(8.5, size * 0.9);
-        const chip = Math.max(...items.map((it) => chipWidth(it.label, br, size))) + 8;
-        cols = Math.max(1, Math.floor((box.w - 8) / chip));
-        ch = (box.y + box.h - top) / Math.ceil(items.length / cols);
-        if (ch >= br * 2 + 3) break;
+      const size = 11;
+      const br = size * 0.75;
+      const chip = Math.max(...items.map((it) => chipWidth(it.label, br, size))) + 6;
+      const cols = Math.max(1, Math.floor((box.w - 8) / chip));
+      const ch = (box.y + box.h - top) / Math.ceil(items.length / cols);
+      if (ch >= 15.5) {
+        const cw = (box.w - 8) / cols;
+        order.forEach((idx, slot) => {
+          const it = items[idx]!;
+          drawChip(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, br, size, it.color);
+        });
+      } else {
+        // zu viele Teilchen für Formeln an jeder Kugel: Kugeln dicht setzen, Formeln einmal als Legende darunter
+        const kinds = [...new Map(items.map((it) => [it.label, it])).values()];
+        const legendY = box.y + box.h - 13;
+        const area = legendY - 12 - top;
+        // lieber mehr Kugeln je Reihe als winzige Kugeln
+        const perRow = Math.max(10, Math.ceil(items.length / Math.max(2, Math.floor(area / 18))));
+        const rows = Math.ceil(items.length / perRow);
+        const cw = (box.w - 8) / perRow;
+        const rh = area / rows;
+        const small = Math.min(9, rh / 2 - 1, cw / 2 - 3);
+        order.forEach((idx, slot) => {
+          const it = items[idx]!;
+          drawBall(it.label, box.x + 4 + ((slot % perRow) + 0.5) * cw, top + (Math.floor(slot / perRow) + 0.5) * rh, small, it.color);
+        });
+        const lw = (box.w - 8) / kinds.length;
+        kinds.forEach((it, i) => drawChip(it.label, box.x + 4 + (i + 0.5) * lw, legendY, br, size, it.color));
       }
-      const cw = (box.w - 8) / cols;
-      order.forEach((idx, slot) => {
-        const it = items[idx]!;
-        drawChip(it.label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, br, Math.max(9, size), it.color);
-      });
       g.restore();
     }
 
@@ -530,25 +544,21 @@ export default defineSimulation({
     }
 
     /** Legende rechts mit Hintergrund; top als Anteil der Plothöhe. */
-    function legend(lines: { text: string; color: string }[], top: number): void {
+    function legend(lines: { text: string; color: string }[], top: number, left = false): void {
       const g = surface.g;
       const t = th();
       const r = plot.rect;
       g.save();
       g.font = `700 11px ${t.font}`;
-      const w = Math.max(...lines.map((l) => g.measureText(l.text).width)) + 14;
+      const style = { size: 11, weight: 700, family: t.font, color: t.text };
+      const w = Math.max(...lines.map((l) => measureSubText(g, l.text, style))) + 14;
       const h = lines.length * 15 + 8;
-      const x = r.x + r.w - PAD.right - w - 4;
+      const x = left ? r.x + PAD.left + 8 : r.x + r.w - PAD.right - w - 4;
       const y = r.y + (r.h - h) * top;
       g.fillStyle = withAlpha(t.bg, 0.85);
       roundRect(g, x, y, w, h, 6);
       g.fill();
-      g.textAlign = 'right';
-      g.textBaseline = 'top';
-      lines.forEach((l, k) => {
-        g.fillStyle = l.color;
-        g.fillText(l.text, x + w - 7, y + 5 + k * 15);
-      });
+      lines.forEach((l, k) => subText(g, l.text, left ? x + 7 : x + w - 7, y + 5 + k * 15, { ...style, color: l.color, align: left ? 'left' : 'right', baseline: 'top' }));
       g.restore();
     }
 
@@ -610,7 +620,9 @@ export default defineSimulation({
           { text: tx('Wasser', 'water'), color: t.series[1]! },
           { text: tx(`Pufferbereich ${pKname()} ± 1`, `buffer range ${pKname()} ± 1`), color: t.muted },
         ],
-        plot.rect.w < 420 ? 0.55 : 0.78,
+        // oben links ist bei der Pufferkurve immer frei
+        0.12,
+        true,
       );
     }
 

@@ -197,7 +197,7 @@ function drawStructures(v: View, c: Rect, sub: Substituent, s: DirectingState): 
       g.restore();
     }
     drawSigmaAt(v, x, yy + rr * 0.15, rr, a, sub, st);
-    if (rc) label(v, v.tr(`dRate_${ratings[i]}`), x - cellW * 0.42, area.y + cellH * row + 15, { size: 10.5, align: 'left', color: rc, weight: 600 });
+    if (rc) label(v, v.tr(`dRate_${ratings[i]}`), x - cellW * 0.42, area.y + cellH * row + (cellH < 120 ? cellH - 13 : 15), { size: 10.5, align: 'left', color: rc, weight: 600 });
     if (i < n - 1 && col < cols - 1) drawReactionArrow(g, x + cellW * 0.38, yy, x + cellW * 0.62, yy, { kind: 'resonance', color: v.th.muted, lineWidth: 1.3, head: 6 });
     v.hit(`dgf-${i}`, { x: x - cellW * 0.46, y: area.y + cellH * row + 4, w: cellW * 0.92, h: cellH - 8 }, v.tr(`dRateHit_${ratings[i]}`, { k: i + 1 }));
   });
@@ -279,7 +279,7 @@ function drawEffects(v: View, c: Rect, sub: Substituent, s: DirectingState): voi
     const f = POSITIONS.map((p) => partialRateFactor(sub, p));
     if (f.every((x) => x !== null)) {
       const fmt = (x: number) => (x <= 0 ? '≈ 0' : x >= 0.1 ? v.fmt.num(x, x >= 10 ? 1 : 2) : sci(v, x, 1));
-      const ptxt = v.tr('dPartial', { o: fmt(f[0]!), m: fmt(f[1]!), p: fmt(f[2]!) });
+      const ptxt = v.tr('dPartial', { o: fmt(f[0]!), m: fmt(f[1]!), p: fmt(f[2]!) }).replace(/= ≈/g, '≈');
       // nur zeigen, wenn der Text ganz in die Karte passt (kein „…“)
       const pl = wrap(v, ptxt, w, 11.5).length;
       if (y + pl * 15.9 <= bottom + 4) paragraph(v, ptxt, x0, y, w, { size: 11.5, color: v.th.muted });

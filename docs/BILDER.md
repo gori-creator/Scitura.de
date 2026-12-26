@@ -3459,6 +3459,8 @@ Ablage `src/assets/sims/reaktionsgeschwindigkeit/`. Steckbrief: `docs/chemie/ste
 
 > A horizontal empty laboratory glass gas syringe barrel without plunger, seen exactly from the side, clear glass cylinder with a short narrow nozzle on the left end, open right end, no graduation marks, no numbers, no text, no plunger, isolated on a transparent background, soft studio light, photorealistic
 
+- `src/assets/sims/reaktionsgeschwindigkeit/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+
 **Titelbild** (Datei `src/assets/sims/reaktionsgeschwindigkeit/titelbild.webp`) (1200 × 630, deckend; noch nicht eingebunden, Ersatz ist `thumb.svg`).
 
 > A laboratory bench with three experiments side by side: a conical flask with fizzing magnesium ribbon in clear acid connected by a tube to a horizontal glass gas syringe, a beaker with white marble chips bubbling in acid on a digital balance with a blank display, and a beaker with a cloudy pale yellow liquid standing on white paper with a dark cross drawn on it, a stopwatch with blank face in front, soft daylight, shallow depth of field, calm composition, no text, no labels, no logos, no scale marks, photorealistic
@@ -7903,6 +7905,15 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+
+**Schönere Ansichten, Physik (Kopien):**
+
+- `src/assets/sims/magnete/tischkante.webp` – Kopie aus `src/assets/sims/hebelgesetz/`, Prompt dort. Holztisch in „Anziehen“, „Eisennagel“ und im Sortierspiel; ohne Foto Holzverlauf.
+- `src/assets/sims/magnetfeld-spule/tischkante.webp` – Kopie aus `src/assets/sims/hebelgesetz/`, Prompt dort. Ohne Foto gezeichnet.
+- `src/assets/sims/magnetfeld-spule/relais.webp` – Kopie aus `src/assets/sims/logikgatter/`, Prompt dort. Ohne Foto gezeichnet.
+- `src/assets/sims/magnetfeld-spule/netzgeraet.webp` – Kopie aus `src/assets/sims/ohmsches-gesetz/`, Prompt dort. Ohne Foto gezeichnet.
+- `src/assets/sims/magnetfeld-spule/gluehlampe.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort. Ohne Foto gezeichnet.
+- `src/assets/sims/magnetfeld-spule/batterie.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort. Ohne Foto gezeichnet.
 ## Schönere Ansichten: Oxidation von Alkoholen
 
 - `src/assets/sims/oxidation-alkohole/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
@@ -8390,6 +8401,18 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `dam` | `src/assets/sims/leistung/talsperre.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle | gezeichnet: Mauer mit Wasser |
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
+- `src/assets/sims/kristalle/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/kalk/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/kalk/staender.webp` – Kopie aus `src/assets/sims/tenside/`, Prompt dort.
+- `src/assets/sims/kalk/stativ.webp` – Kopie aus `src/assets/sims/fadenpendel/`, Prompt dort.
+- `src/assets/sims/ionenbindung/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/ionenbindung/gluehlampe.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort.
+
+Messunsicherheit, Ansicht „Am Lineal messen“:
+
+- `src/assets/sims/messunsicherheit/bleistift.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
+- `src/assets/sims/messunsicherheit/lineal.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
+- `src/assets/sims/messunsicherheit/lupe.webp` – Kopie aus `src/assets/sims/laser/`, Prompt dort.
 
 - `src/assets/sims/zellatmung-fotosynthese/labortisch.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
 - `src/assets/sims/zellatmung-fotosynthese/staender.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
@@ -8438,6 +8461,8 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/turingmaschine/zaehlwerk.webp` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` |
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
+
+- `src/assets/sims/verbrennung/labortisch.webp` – Kopie aus `src/assets/sims/oxidation-alkohole/`, Prompt dort.
 
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
 

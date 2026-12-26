@@ -151,3 +151,16 @@ export function drawPills(g: CanvasRenderingContext2D, t: ChemTheme, x: number, 
 export function tag(g: CanvasRenderingContext2D, t: ChemTheme, text: string, x: number, y: number, align: CanvasTextAlign = 'center', color?: string, size = 11): void {
   subText(g, text, x, y, { size, family: t.font, weight: 600, color: color ?? t.muted, align, halo: t.bg, haloWidth: 3 });
 }
+
+/** Beschriftung auf deckendem Schild (Schrift auf Fotos bleibt lesbar). */
+export function plate(g: CanvasRenderingContext2D, t: ChemTheme, text: string, x: number, y: number, align: CanvasTextAlign = 'center', color?: string): void {
+  g.save();
+  g.font = `600 11px ${t.font}`;
+  const w = g.measureText(text).width + 12;
+  const x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w + 6 : x - 6;
+  g.fillStyle = withAlpha(t.bg, 0.94);
+  roundRect(g, x0, y - 9, w, 18, 5);
+  g.fill();
+  g.restore();
+  subText(g, text, x, y, { size: 11, family: t.font, weight: 600, color: color ?? t.muted, align, baseline: 'middle' });
+}
