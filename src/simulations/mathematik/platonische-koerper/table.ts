@@ -43,7 +43,7 @@ export function drawTable(v: View, r: Rect, t: TableSpec): number {
   for (let i = 0; i < n; i++) xs.push(xs[i]! + (widths[i]! / sum) * r.w);
   const extra = (cells: readonly string[]) => (isTall(cells) ? TALL : 0);
   const headH = ROW_H + extra(t.head);
-  const list = visibleRows(t.rows.length, r.h - headH + ROW_H - t.rows.reduce((s, c) => s + extra(c), 0), t.active);
+  const list = visibleRows(t.rows.length, r.h - headH + ROW_H - t.rows.reduce((s, c) => s + extra(c), 0), t.active ?? t.cell?.[0]);
   const rowH = list.map((i) => (i < 0 ? ROW_H : ROW_H + extra(t.rows[i]!)));
   const h = headH + rowH.reduce((s, x) => s + x, 0) + 4;
   g.save();
