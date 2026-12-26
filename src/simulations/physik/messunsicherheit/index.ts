@@ -915,7 +915,7 @@ export default defineSimulation({
         g.setLineDash([]);
       }
       g.restore();
-      label(ctx.t('slider'), at(220) + stretch * s, Y(50) - 10, 12, ctx.theme.muted, 'center');
+      label(ctx.t('slider'), Math.min(at(220) + stretch * s, r.x + r.w - 32), Y(50) - 10, 12, ctx.theme.muted, 'center');
       const readTxt = p.quiz && quizVerdict !== true ? ctx.t('calHidden') : `${ctx.t('calRead')}: ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`;
       label(readTxt, r.x + r.w - 16, r.y + 23, r.w < 350 ? 12 : 14, color(2), 'right', 800);
     }
@@ -1035,7 +1035,7 @@ export default defineSimulation({
         g.setLineDash([]);
       }
       // Beschriftungen
-      label(ctx.t('slider'), sx + sw / 2, sTop - 10, 11, ctx.theme.muted, 'center');
+      label(ctx.t('slider'), Math.min(sx + sw / 2, r.x + r.w - 32), sTop - 10, 11, ctx.theme.muted, 'center');
       const readTxt = p.quiz && quizVerdict !== true ? ctx.t('calHidden') : `${ctx.t('calRead')}: ${fmt.fixed(nr.reading, sc.resolution < 0.1 ? 2 : 1)} mm`;
       label(readTxt, r.x + r.w - 16, r.y + 23, r.w < 350 ? 12 : 14, color(2), 'right', 800);
     }
