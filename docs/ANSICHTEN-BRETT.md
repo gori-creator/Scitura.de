@@ -28,8 +28,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `aromatische-substitution` | B | Ansicht 4: Text liegt auf dem Foto und ist schlecht lesbar | Text in eine Karte neben die Szene | fertig | [961](https://github.com/gori-creator/Scitura.de/pull/961) |
 | `arzneimittel` | B | Karten in Ansicht 2 und 3 halb leer | Inhalt größer, Platz nutzen | offen | |
 | `atombau` | A | – | – | bleibt | |
-| `atomspektren` | B | Rechte Seite in Ansicht 2 und 3 halb leer, eine Beschriftung überdeckt · Ü | Platz nutzen, Text freistellen | offen | |
-| `batterien-akkus` | B | Textkarten halb leer, Diagramm am Anfang leer | Blasse Vorschaukurve, Karten passend zum Inhalt | offen | |
+| `atomspektren` | B | Rechte Seite in Ansicht 2 und 3 halb leer, eine Beschriftung überdeckt · Ü | Platz nutzen, Text freistellen | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
+| `batterien-akkus` | B | Textkarten halb leer, Diagramm am Anfang leer | Blasse Vorschaukurve, Karten passend zum Inhalt | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `benzol-mesomerie` | B | Ansicht 4: Text liegt auf dem Foto | Text in eine Karte | fertig | [961](https://github.com/gori-creator/Scitura.de/pull/961) |
 | `boden` | B | Ionen überdecken sich nach einigen Klicks | Abstände | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
 | `brennstoffzelle` | B | Beschriftung oben angeschnitten, Karte halb leer | Beschriftung und Karte ordnen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
@@ -68,20 +68,20 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
-| `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | offen | |
+| `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Gefäße plastisch, Beschriftung freistellen (Diagramm füllt sich von selbst) | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
 | `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | offen | |
 | `luft` | C | Ansicht 1 und 6 fast leer, Kerzenversuch nur als Rahmen | Luft als Gasglas mit Teilchen, Kerze unter echtem Glas | fertig | [944](https://github.com/gori-creator/Scitura.de/pull/944) |
 | `massenerhaltung` | B | Ansicht 2 schlicht · Ü | Gefäß und Waage wie in Ansicht 1 | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
-| `massenspektrometrie` | B | Ansicht 2 und 4 mit freien Flächen · Ü | Platz nutzen | offen | |
+| `massenspektrometrie` | B | Ansicht 2 und 4 mit freien Flächen · Ü | Platz nutzen | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `metallbindung` | A | – | – | bleibt | |
-| `metallgewinnung` | B | Konverter schlicht, Recycling nur Pfeile · Ü | Konverter plastisch, Fotos im Kreislauf | offen | |
+| `metallgewinnung` | B | Konverter schlicht, Recycling nur Pfeile · Ü | Konverter plastisch, Fotos im Kreislauf | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `molares-volumen` | C | Ballons klein, Karten halb leer · Ü | Größere Ballons vor Himmel, Waage auf dem Labortisch | fertig | [941](https://github.com/gori-creator/Scitura.de/pull/941) |
 | `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | offen | |
 | `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `naehrstoffe` | A | – | – | bleibt | |
-| `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
+| `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
@@ -91,8 +91,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
 | `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
-| `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | offen | |
-| `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
+| `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
+| `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
 | `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
@@ -126,30 +126,30 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
-| `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | offen | |
+| `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Blasse Vorschau, Hinweis freistellen | offen | |
-| `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | offen | |
+| `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | offen | |
 | `doppelspalt` | A | – | – | – | |
 | `doppler-effekt` | A | – | – | – | |
 | `einfacher-stromkreis` | A | – | – | – | |
 | `elektronenbeugung` | A | – | – | – | |
 | `energieerhaltung` | A | – | – | – | |
-| `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | offen | |
-| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | offen | |
-| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | offen | |
+| `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
+| `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
+| `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
-| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, blasse Vorschau | offen | |
+| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, Hinweis freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `gasgesetze` | A | – | – | – | |
 | `hebelgesetz` | A | – | – | – | |
-| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | offen | |
+| `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `hr-diagramm` | B | Sternnamen und Radiuslinien überdecken sich | Namen entzerren | offen | |
 | `hubble` | B | Eigene Messreihe startet leer, Beschriftung auf den Galaxien | Teleskop mit Vorschau, Plaketten | offen | |
 | `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | offen | |
 | `interferenz` | A | – | – | – | |
 | `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | offen | |
-| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | offen | |
-| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | offen | |
+| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
+| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `licht-schatten` | A | – | – | – | |
 | `linienspektren` | A | – | – | – | |
 | `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | offen | |
@@ -160,12 +160,12 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `ohmsches-gesetz` | A | – | – | – | |
 | `photoeffekt` | A | – | – | – | |
 | `planetenbahnen` | B | Diagramme am Anfang leer | Blasse Vorschau wie beim freien Fall | offen | |
-| `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | offen | |
+| `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `reflexion` | A | – | – | – | |
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
-| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | offen | |
+| `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
-| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | offen | |
+| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `schiefer-wurf` | A | – | – | – | |
 | `stehende-wellen` | A | – | – | – | |
 | `stoesse` | A | – | – | – | |

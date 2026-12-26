@@ -8420,6 +8420,12 @@ Messunsicherheit, Ansicht „Am Lineal messen“:
 - `src/assets/sims/zellatmung-fotosynthese/labortisch.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
 - `src/assets/sims/zellatmung-fotosynthese/staender.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
 
+- `src/assets/sims/metallgewinnung/stahlblech.webp` – Kopie aus `src/assets/sims/laser/`, Prompt dort.
+- `src/assets/sims/metallgewinnung/kupferblech.webp` – Kopie aus `src/assets/sims/stromwirkungen/`, Prompt dort.
+- `src/assets/sims/metallgewinnung/schrottplatz.webp` – Kopie aus `src/assets/sims/stromwirkungen/`, Prompt dort.
+- `src/assets/sims/metallgewinnung/alu-schrott.webp` – Kopie aus `src/assets/sims/nachhaltigkeit/`, Prompt dort.
+- `src/assets/sims/metallgewinnung/kupferspule.webp` – Kopie aus `src/assets/sims/stromwirkungen/`, Prompt dort.
+
 ## Übernommen statt neu bestellt (25.12.2026)
 
 Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild steht bei der Quelle, Schlüssel und Ersatzgrafik beim Eintrag der Simulation. Der dort genannte Bestellprompt gilt für diese Dateien nicht mehr.

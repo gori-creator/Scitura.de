@@ -534,6 +534,13 @@ export default defineSimulation({
       });
     }
 
+    /** Deckende Plakette hinter einer Beschriftung. */
+    function plate(b: Rect): void {
+      surface.g.fillStyle = ctx.theme.dark ? 'rgba(16,22,31,0.92)' : 'rgba(255,255,255,0.93)';
+      roundRect(surface.g, b.x - 4, b.y - 1, b.w + 8, b.h + 2, 6);
+      surface.g.fill();
+    }
+
     /** Pfeil in Pixeln. */
     function arrowPx(x0: number, y0: number, x1: number, y1: number, color: string, width: number, head = 11): void {
       const g = surface.g;
@@ -586,8 +593,10 @@ export default defineSimulation({
       const inside = rp > 72;
       const mx = inside ? (cx + x1) / 2 + 12 : x1 - 4;
       const my = inside ? (cy + y1) / 2 - 10 : y1 - 12;
-      const w = richText(label, mx, my, size, color, inside ? 'left' : 'right');
+      const w = richWidth(label, size);
       dimBox = { x: inside ? mx : mx - w, y: my - size / 2 - 2, w, h: size + 4 };
+      plate(dimBox);
+      richText(label, mx, my, size, color, inside ? 'left' : 'right', false);
     }
     /** Lage der Radius-Beschriftung (andere Beschriftungen weichen ihr aus). */
     let dimBox: Rect | null = null;
@@ -604,8 +613,8 @@ export default defineSimulation({
       // Messraster: 10 cm fein, 50 cm kräftig
       const { xMin, xMax, yMin, yMax } = scene.bounds;
       for (const [step, alpha] of [
-        [0.1, dark ? 0.05 : 0.07],
-        [0.5, dark ? 0.12 : 0.16],
+        [0.1, dark ? 0.035 : 0.045],
+        [0.5, dark ? 0.085 : 0.1],
       ] as const) {
         g.strokeStyle = dark ? `rgba(160,180,210,${alpha})` : `rgba(40,60,90,${alpha})`;
         g.lineWidth = 1;
@@ -687,7 +696,7 @@ export default defineSimulation({
       g.setLineDash([]);
       const pos = position();
       const [bx, by] = scene.toPx(pos[0], pos[1]);
-      const ballR = small ? 9 : 12;
+      const ballR = small ? 12 : 15;
       // Spur
       if (p.trace) {
         for (const q of marks) {
@@ -714,9 +723,31 @@ export default defineSimulation({
         }
       }
       dimension(cx, cy, rp, `r = ${n(p.r, 2)} m`, theme.muted);
+      // Schatten von Schnur und Kugel auf dem Tisch (Kugel und Schnur schweben darüber)
+      {
+        const lift = ballR * 0.75;
+        g.save();
+        g.strokeStyle = theme.dark ? 'rgba(0,0,0,0.45)' : 'rgba(30,45,70,0.16)';
+        g.lineWidth = 3;
+        g.lineCap = 'round';
+        if (!broken) {
+          g.beginPath();
+          g.moveTo(cx + 2, cy + 3);
+          g.lineTo(bx + lift * 0.7, by + lift);
+          g.stroke();
+        }
+        const shadow = g.createRadialGradient(bx + lift * 0.7, by + lift, 1, bx + lift * 0.7, by + lift, ballR * 1.25);
+        shadow.addColorStop(0, theme.dark ? 'rgba(0,0,0,0.7)' : 'rgba(30,45,70,0.42)');
+        shadow.addColorStop(1, 'rgba(30,45,70,0)');
+        g.fillStyle = shadow;
+        g.beginPath();
+        g.arc(bx + lift * 0.7, by + lift, ballR * 1.25, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
       // Schnur
       g.strokeStyle = theme.dark ? '#d8c9a8' : '#8a6d3b';
-      g.lineWidth = 2;
+      g.lineWidth = small ? 2.6 : 3;
       g.lineCap = 'round';
       if (!broken) {
         g.beginPath();
@@ -1064,7 +1095,8 @@ export default defineSimulation({
           break;
         }
       }
-      richText(str, box.x + w / 2, box.y + h / 2, size, color, 'center');
+      plate(box);
+      richText(str, box.x + w / 2, box.y + h / 2, size, color, 'center', false);
       return box;
     }
 
@@ -1273,7 +1305,10 @@ export default defineSimulation({
         }
       } else {
         chart.hline(lim, { color: theme.text, width: 2, alpha: 0.85 });
-        chart.text(xMax, lim, ctx.t('breakLine'), { color: theme.text, size: 11, weight: 'bold', align: 'right', baseline: 'bottom', offset: [-4, -3] });
+        // Kreuzt die Kurve die Linie weit rechts, steht der Name links an der Kraftachse
+        const vb = breakingSpeed(p.Fr, p.m, p.r);
+        const left = !byR && chart.px(vb) > chart.px(xMax) - 90;
+        chart.text(left ? 0 : xMax, lim, ctx.t('breakLine'), { color: theme.text, size: 11, weight: 'bold', align: left ? 'left' : 'right', baseline: 'bottom', offset: [left ? 8 : -4, -3] });
       }
       const clip = yMax * 1.5;
       if (!byR) {
@@ -1313,7 +1348,9 @@ export default defineSimulation({
       chart.point(X, Math.min(F, yMax * 1.02), { color: over ? fColor() : theme.text, radius: 6 });
       const label = forceText(F * k);
       const right = chart.px(X) < chart.rect.x + chart.rect.w - 80;
-      if (!ctx.hidden) chart.text(X, Math.min(F, yMax), label, { color: fColor(), size: 12, weight: 'bold', align: right ? 'left' : 'right', baseline: 'top', offset: [right ? 9 : -9, 6] });
+      // Punkt dicht über der Rechtsachse: Wert links darüber (rechts darüber läuft die Kurve)
+      const low = chart.py(0) - chart.py(Math.min(F, yMax)) < 26 && chart.px(X) - chart.rect.x > 95;
+      if (!ctx.hidden) chart.text(X, Math.min(F, yMax), label, { color: fColor(), size: 12, weight: 'bold', align: low || !right ? 'right' : 'left', baseline: low ? 'bottom' : 'top', offset: [low || !right ? -9 : 9, low ? -4 : 6] });
       chart.end();
     }
 

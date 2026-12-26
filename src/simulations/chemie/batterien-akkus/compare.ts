@@ -172,28 +172,55 @@ function drawScatter(g: CanvasRenderingContext2D, t: Theme, r: Box, o: CompareOp
     g.stroke();
     g.restore();
   }
-  // Namen: über, unter, links oder rechts vom Bereich – die erste Lage, die keinen anderen Namen trifft
+  // Namen: Lage rund um den Bereich mit der geringsten Überdeckung (andere Namen zählen am meisten, dann fremde Bereiche)
   const placed: Box[] = [];
-  const overlaps = (a: Box) => placed.some((q) => a.x < q.x + q.w + 3 && q.x < a.x + a.w + 3 && a.y < q.y + q.h && q.y < a.y + a.h);
+  const area = (a: Box, q: Box) => Math.max(0, Math.min(a.x + a.w, q.x + q.w) - Math.max(a.x, q.x)) * Math.max(0, Math.min(a.y + a.h, q.y + q.h) - Math.max(a.y, q.y));
   for (const b of order.slice().reverse()) {
     const c = typeColor(t, b.id);
     const sel = b.id === o.selected;
     const box = boxOf(b);
     const name = SHORT_NAME[b.id][o.lang];
-    const fs = size * (sel ? 1 : 0.92);
+    const fs = Math.max(11, size * (sel ? 1 : 0.92));
     g.save();
     g.font = `${sel ? 800 : 600} ${fs}px ${t.font}`;
     const w = g.measureText(name).width;
     g.restore();
     const h = fs * 1.2;
-    const cx = Math.min(right - w / 2, Math.max(left + w / 2 + 2, box.x + box.w / 2));
-    const cands: Box[] = [
-      { x: cx - w / 2, y: box.y - 8 - h / 2, w, h },
-      { x: cx - w / 2, y: box.y + box.h + 10 - h / 2, w, h },
-      { x: box.x - 6 - w, y: box.y + box.h / 2 - h / 2, w, h },
-      { x: box.x + box.w + 6, y: box.y + box.h / 2 - h / 2, w, h },
-    ].filter((q) => q.x >= left - 2 && q.x + q.w <= right + 2 && q.y >= top - 4 && q.y + q.h <= bottom + 2);
-    const at = cands.find((q) => !overlaps(q)) ?? cands[0] ?? { x: cx - w / 2, y: box.y - 8 - h / 2, w, h };
+    const clampX = (x: number) => Math.min(right - w, Math.max(left + 2, x));
+    const cx = clampX(box.x + box.w / 2 - w / 2);
+    const above = box.y - 4 - h;
+    const below = box.y + box.h + 4;
+    const mid = box.y + box.h / 2 - h / 2;
+    const cands: Box[] = [];
+    for (const [x, y] of [
+      [cx, above],
+      [cx, below],
+      [box.x - 6 - w, mid],
+      [box.x + box.w + 6, mid],
+      [clampX(box.x), above],
+      [clampX(box.x + box.w - w), above],
+      [clampX(box.x), below],
+      [clampX(box.x + box.w - w), below],
+      [box.x - 6 - w, box.y],
+      [box.x + box.w + 6, box.y],
+      [box.x - 6 - w, box.y + box.h - h],
+      [box.x + box.w + 6, box.y + box.h - h],
+      [cx, above - h],
+      [cx, below + h],
+    ] as const)
+      if (x >= left && x + w <= right + 2 && y >= top - 4 && y + h <= bottom - 1) cands.push({ x, y, w, h });
+    const others = BATTERIES.filter((q) => q.id !== b.id).map(boxOf);
+    const score = (q: Box, i: number) =>
+      placed.reduce((sum, p) => sum + area({ x: q.x - 2, y: q.y, w: q.w + 4, h: q.h }, p) * 50, 0) + others.reduce((sum, p) => sum + area(q, p), 0) + i;
+    let at: Box = { x: cx, y: above, w, h };
+    let best = Infinity;
+    cands.forEach((q, i) => {
+      const v = score(q, i);
+      if (v < best) {
+        best = v;
+        at = q;
+      }
+    });
     placed.push(at);
     subText(g, name, at.x, at.y + h / 2, { size: fs, family: t.font, weight: sel ? 800 : 600, color: sel ? t.text : c, align: 'left', halo: cardFill(t), haloWidth: 3 });
   }

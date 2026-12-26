@@ -684,6 +684,38 @@ export default defineSimulation({
     }
 
     /* ---------- Fallturm ---------- */
+    /** Turmschacht mit Tiefe: gewölbte Wand, Geschossfugen und schwach beleuchtete Fenster (keine Maßmarken). */
+    function drawTowerWall(r: Rect): void {
+      const gx = surface.g;
+      const round = gx.createLinearGradient(r.x, 0, r.x + r.w, 0);
+      round.addColorStop(0, 'rgba(0,0,0,0.45)');
+      round.addColorStop(0.22, 'rgba(0,0,0,0)');
+      round.addColorStop(0.5, 'rgba(130,160,220,0.09)');
+      round.addColorStop(0.8, 'rgba(0,0,0,0)');
+      round.addColorStop(1, 'rgba(0,0,0,0.5)');
+      gx.fillStyle = round;
+      gx.fillRect(r.x, r.y, r.w, r.h);
+      const floor = Math.max(56, r.h / 6);
+      const ww = 11;
+      const wx = r.x + r.w * 0.87;
+      for (let y = r.y + floor * 0.7; y < r.y + r.h - 40; y += floor) {
+        gx.fillStyle = 'rgba(0,0,0,0.35)';
+        gx.fillRect(r.x, y, r.w, 2);
+        gx.fillStyle = 'rgba(170,195,240,0.09)';
+        gx.fillRect(r.x, y + 2, r.w, 1);
+        const top = y + floor * 0.3;
+        if (top + 30 > r.y + r.h - 36) continue;
+        gx.fillStyle = 'rgba(0,0,0,0.5)';
+        roundRect(gx, wx - 2, top - 2, ww + 4, 30, 4);
+        gx.fill();
+        gx.fillStyle = 'rgba(255,208,140,0.28)';
+        roundRect(gx, wx, top, ww, 26, 3);
+        gx.fill();
+        gx.fillStyle = 'rgba(0,0,0,0.45)';
+        gx.fillRect(wx + ww / 2 - 0.5, top, 1, 26);
+      }
+    }
+
     function drawTower(r: Rect): void {
       const gx = surface.g;
       const theme = ctx.theme;
@@ -704,8 +736,9 @@ export default defineSimulation({
       glow.addColorStop(1, 'rgba(120,160,255,0)');
       gx.fillStyle = glow;
       gx.fillRect(r.x, r.y, r.w, r.h);
+      drawTowerWall(r);
 
-      const R = small ? 8 : 9;
+      const R = small ? 10 : 12;
       const groundH = 30;
       const y0 = r.y + 56;
       const y1 = r.y + r.h - groundH - R;
@@ -713,7 +746,7 @@ export default defineSimulation({
       sceneMap = { x: fx, y0, y1, h: p.h };
       const yOf = (s: number) => y0 + (s / p.h) * (y1 - y0);
       // Skala
-      verticalScale(r.x + (small ? 38 : 42), y0, y1, p.h, 'rgba(225,232,245,0.85)', ctx.t('scale'), 1);
+      verticalScale(r.x + (small ? 46 : 48), y0, y1, p.h, 'rgba(225,232,245,0.85)', ctx.t('scale'), 1);
       // Boden
       const gy = y1 + R;
       const ground = gx.createLinearGradient(0, gy, 0, r.y + r.h);
@@ -1275,13 +1308,28 @@ export default defineSimulation({
                   : '';
       if (msg) {
         const color = phase === 'caught' ? theme.series[1]! : phase === 'early' || phase === 'missed' ? theme.series[3]! : theme.text;
-        // lange Hinweise auf schmalen Szenen umbrechen
+        // neben dem Lineal (oben und unten sind die Hände): in die freie linke Fläche umbrechen
+        const maxW = rx - r.x - 34;
         gx.font = `700 ${size}px ${theme.font}`;
-        if (gx.measureText(msg).width + 24 > r.w && msg.includes('–')) {
-          const [a, b] = msg.split('–').map((q) => q.trim());
-          pill(r.x + r.w / 2, r.y + 8, a!, color, 'center', size);
-          pill(r.x + r.w / 2, r.y + 8 + size + 15, b!, color, 'center', size);
-        } else pill(r.x + r.w / 2, r.y + 8, msg, color, 'center', size, phase === 'caught');
+        const lines: string[] = [];
+        for (const word of msg.split(' ')) {
+          const next = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+          if (lines.length && gx.measureText(next).width <= maxW) lines[lines.length - 1] = next;
+          else lines.push(word);
+        }
+        const lh = size + 6;
+        const bw = Math.max(...lines.map((l) => gx.measureText(l).width)) + 18;
+        const bh = lines.length * lh + 14;
+        const bx = r.x + Math.max(6, (rx - r.x - bw) / 2);
+        const by = r.y + r.h * 0.47 - bh / 2;
+        const solid = phase === 'caught';
+        gx.fillStyle = solid ? color : theme.dark ? 'rgba(16,22,31,0.93)' : 'rgba(255,255,255,0.95)';
+        roundRect(gx, bx, by, bw, bh, 10);
+        gx.fill();
+        gx.strokeStyle = withAlpha(color, 0.45);
+        gx.lineWidth = 1;
+        gx.stroke();
+        lines.forEach((l, i) => text(gx, l, bx + bw / 2, by + 7 + lh * (i + 0.5), { font: `700 ${size}px ${theme.font}`, color: solid ? textOn(color, theme) : color }));
       }
       gx.restore();
     }
@@ -1489,7 +1537,15 @@ export default defineSimulation({
         cornerPill(plotV, tr('mean', { m: fmt.num(st.mean * 1000, 0) }), theme.text, 0, 'right');
       } else {
         const r = plotV.rect;
-        plotV.textPx(r.x + r.w / 2 + pad().left / 2, r.y + r.h / 2, ctx.t('noAttempts'), { color: theme.muted, size: 13, weight: '600', align: 'center', baseline: 'middle' });
+        const tx = r.x + r.w / 2 + pad().left / 2;
+        const ty = r.y + r.h / 2;
+        const gx = surface.g;
+        gx.font = `600 13px ${theme.font}`;
+        const w = gx.measureText(ctx.t('noAttempts')).width + 18;
+        gx.fillStyle = theme.dark ? 'rgba(16,22,31,0.94)' : 'rgba(255,255,255,0.95)';
+        roundRect(gx, Math.min(tx - w / 2, r.x + r.w - w - 4), ty - 13, w, 26, 8);
+        gx.fill();
+        plotV.textPx(Math.min(tx, r.x + r.w - w / 2 - 4), ty, ctx.t('noAttempts'), { color: theme.muted, size: 13, weight: '600', align: 'center', baseline: 'middle' });
       }
       plotV.end();
       frame(plotV);
