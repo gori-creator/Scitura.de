@@ -7,7 +7,7 @@
  */
 import { drawImageFit, roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawSphere, mixColor, substanceColor } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, paragraph, wrap, type View } from './common';
+import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import {
   bromineAtoms,
   bromineStrength,
@@ -269,21 +269,43 @@ export function drawExperiment(v: View, r: Rect, s: ExperimentState): void {
   const pad = 12;
   // Breit nach Seitenverhältnis (Handbuch): bei 700 px Fenster ≈ 610 × 370, gestapelt würde alles flachgedrückt
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
-  const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.55 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.5, 440) };
+  const left: Rect = wide ? { x: r.x + pad, y: r.y + pad, w: r.w * 0.55 - pad * 1.5, h: r.h - 2 * pad } : { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: Math.min(r.h * 0.47, 440) };
   const right: Rect = wide ? { x: left.x + left.w + pad, y: r.y + pad, w: r.w - left.w - 3 * pad, h: r.h - 2 * pad } : { x: r.x + pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad };
   drawSetup(v, left, s);
   drawTable(v, right, s);
 }
 
+/** Deckende Plakette hinter Text auf dem Foto. */
+function plaque(v: View, x: number, y: number, w: number, h: number): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(v.g, x, y, w, h, Math.min(9, h / 2));
+  v.g.fill();
+  v.g.restore();
+}
+
+/** Beschriftung auf einer Plakette, mittig um cx. */
+function tag(v: View, s: string, cx: number, cy: number, size: number, weight = 400): void {
+  const w = measure(v, s, size, weight) + 10;
+  plaque(v, cx - w / 2, cy - size * 0.75, w, size * 1.5);
+  label(v, s, cx, cy, { size, weight, align: 'center' });
+}
+
 function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   drawBackground(v, c);
-  // Einleitung ganz zeigen; die Gläser mit Papier und Nummer stehen darunter
-  const introLines = wrap(v, v.tr('xIntro'), c.w - 28, 12.5).length;
-  const introBottom = c.y + 10 + introLines * 12.5 * 1.38;
-  paragraph(v, v.tr('xIntro'), c.x + 14, c.y + 10, c.w - 28, { size: 12.5, color: v.th.text, halo: true });
-  // Der Sicherheitshinweis unten muss ganz zu lesen sein: Gestell bei Bedarf höher setzen
-  const noteLines = wrap(v, v.tr('xSafety'), c.w - 28, 11.5, 600).length;
-  const bench = Math.min(c.y + c.h * 0.84, c.y + c.h - 28 - noteLines * 15.9 - 8 - (v.image('staender') && c.w >= 430 ? 13 : 0));
+  // Einleitung und Sicherheitshinweis auf deckenden Plaketten; die Gläser stehen dazwischen
+  const textW = c.w - 32;
+  const introH = wrap(v, v.tr('xIntro'), textW, 12.5).length * 12.5 * 1.38 + 12;
+  const introBottom = c.y + 8 + introH;
+  const noteH = wrap(v, v.tr('xSafety'), textW, 11.5, 600).length * 11.5 * 1.38 + 12;
+  const noteTop = c.y + c.h - 8 - noteH;
+  plaque(v, c.x + 8, c.y + 8, c.w - 16, introH);
+  paragraph(v, v.tr('xIntro'), c.x + 16, c.y + 14, textW, { size: 12.5, color: v.th.text });
+  plaque(v, c.x + 8, noteTop, c.w - 16, noteH);
+  paragraph(v, v.tr('xSafety'), c.x + 16, noteTop + 6, textW, { size: 11.5, color: v.th.series[1], weight: 600 });
+  const stagger = !!v.image('staender') && c.w >= 430;
+  // Platz unter dem Gestell für die Namen (ein oder zwei Zeilen) bzw. die Wärmeschlangen
+  const bench = Math.min(c.y + c.h * 0.84, noteTop - (c.w >= 430 ? (stagger ? 46 : 28) : 14));
   // mit Foto: Löcher liegen dichter: Gläser stehen in den vier mittleren Löchern, Namen versetzt
   const rackW = v.image('staender') ? Math.min(c.w * 0.85, 440) : Math.min(c.w * 0.7, 470);
   const rackH = rackW * 0.27;
@@ -291,23 +313,21 @@ function drawSetup(v: View, c: Rect, s: ExperimentState): void {
   const holes = drawRack(v, rackX, bench, rackW, rackH, false);
   const tubeW = Math.min(34, rackW * 0.085);
   // Papier und Nummer brauchen über dem Glas 0,36 · Höhe + 18 px
-  const tubeH = Math.max(50, Math.min(c.h * 0.46, tubeW * 6, (bench - rackH * 0.1 - introBottom - 18) / 1.36));
+  const tubeH = Math.max(50, Math.min(c.h * 0.46, tubeW * 6, (bench - rackH * 0.1 - introBottom - 20) / 1.36));
   const tubeTop = bench - rackH * 0.1 - tubeH;
   // Lampe links oben vor Glas 3 (Licht von schräg oben)
   const lampH = Math.min(90, c.h * 0.2);
-  drawLamp(v, holes[3]! + (holes[3]! - holes[2]!) * 1.15, Math.max(c.y + 60 + lampH * 0.5, tubeTop - tubeH * 0.45 - lampH * 0.35), lampH, { x: holes[2]!, y: tubeTop + tubeH * 0.6 }, s.bench.light);
+  drawLamp(v, holes[3]! + (holes[3]! - holes[2]!) * 1.15, Math.max(introBottom + lampH * 0.55, tubeTop - tubeH * 0.45 - lampH * 0.35), lampH, { x: holes[2]!, y: tubeTop + tubeH * 0.6 }, s.bench.light);
   s.bench.tubes.forEach((t, i) => {
     drawTube(v, s.bench, t, holes[i]!, tubeTop, tubeH, tubeW, { selected: s.selected === i, time: s.time });
     v.hit(`tube-${i}`, { x: holes[i]! - Math.min(tubeW, (holes[1]! - holes[0]!) / 2), y: tubeTop - tubeH * 0.35, w: Math.min(tubeW * 2, holes[1]! - holes[0]!), h: tubeH * 1.4 }, `${i + 1}: ${loc(v, TUBE_NAMES[t.kind])}`);
   });
   drawRack(v, rackX, bench, rackW, rackH, true);
-  const stagger = !!v.image('staender') && c.w >= 430;
   s.bench.tubes.forEach((t, i) => {
-    label(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36 - 9, { size: 13, weight: 700, align: 'center', halo: true });
-    if (c.w >= 430) label(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 14 + (stagger && i % 2 ? 13 : 0), { size: c.w < 520 ? 10 : 11, align: 'center', halo: true });
+    tag(v, String(i + 1), holes[i]!, tubeTop - tubeH * 0.36 - 9, 13, 700);
+    if (c.w >= 430) tag(v, loc(v, TUBE_NAMES[t.kind]), holes[i]!, bench + 15 + (stagger && i % 2 ? 19 : 0), 11);
   });
   drawDropper(v, Math.min(c.x + c.w - 30, rackX + rackW + 36), bench, Math.min(100, c.h * 0.22));
-  paragraph(v, v.tr('xSafety'), c.x + 14, bench + 28 + (stagger ? 13 : 0), c.w - 28, { size: 11.5, color: v.th.series[1], weight: 600, halo: true });
 }
 
 function drawTable(v: View, c: Rect, s: ExperimentState): void {
@@ -315,13 +335,17 @@ function drawTable(v: View, c: Rect, s: ExperimentState): void {
   card(v, c, accent);
   let y = cardTitle(v, c, v.tr('xTable'), accent);
   const colName = c.x + 16;
-  const colSw = c.x + Math.min(150, c.w * 0.36);
-  const colObs = colSw + 40;
+  const narrow = c.w < 420;
+  const colSw = c.x + (narrow ? 130 : Math.min(150, c.w * 0.36));
+  const colObs = colSw + (narrow ? 28 : 40);
   label(v, v.tr('xGlass'), colName, y + 6, { size: 11.5, color: v.th.muted });
   label(v, v.tr('xObs'), colObs, y + 6, { size: 11.5, color: v.th.muted });
   y += 18;
-  const rowH = c.h < 420 ? 36 : 42;
+  const obsW = c.x + c.w - 12 - colObs;
   s.bench.tubes.forEach((t, i) => {
+    const obs = v.tr(`obs_${observation(s.bench, t)}`);
+    const lines = Math.min(3, wrap(v, obs, obsW, 11.5).length);
+    const rowH = Math.max(c.h < 420 ? 30 : 42, lines * 13.5 + 6);
     const sel = s.selected === i;
     if (sel) {
       v.g.save();
@@ -334,14 +358,15 @@ function drawTable(v: View, c: Rect, s: ExperimentState): void {
     if (t.added > 0) {
       v.g.save();
       v.g.fillStyle = bromineColor(v, bromineStrength(t), t.kind === 'phenol');
-      roundRect(v.g, colSw, y + rowH / 2 - 8, 28, 14, 3);
+      roundRect(v.g, colSw, y + rowH / 2 - 8, narrow ? 22 : 28, 14, 3);
       v.g.fill();
       v.g.strokeStyle = withAlpha(v.th.text, 0.3);
       v.g.stroke();
       v.g.restore();
     }
-    paragraph(v, v.tr(`obs_${observation(s.bench, t)}`), colObs, y + 1, c.x + c.w - 12 - colObs, { size: 11.5, maxLines: 3, lineHeight: 13.5 });
-    v.hit(`row-${i}`, { x: c.x + 8, y: y - 2, w: c.w - 16, h: rowH }, `${i + 1}: ${v.tr(`obs_${observation(s.bench, t)}`)}`);
+    // Textblock mittig: eine Zeile steht genau auf der Höhe des Glasnamens
+    paragraph(v, obs, colObs, y + rowH / 2 - 9 - ((lines - 1) * 13.5) / 2, obsW, { size: 11.5, maxLines: 3, lineHeight: 13.5 });
+    v.hit(`row-${i}`, { x: c.x + 8, y: y - 2, w: c.w - 16, h: rowH }, `${i + 1}: ${obs}`);
     y += rowH + 2;
   });
   y += 6;
