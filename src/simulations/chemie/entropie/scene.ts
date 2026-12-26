@@ -23,12 +23,37 @@ export function drawGasBox(g: CanvasRenderingContext2D, th: Theme, r: Rect, ps: 
   const y = r.y + (r.h - h) / 2;
   const inner = { x, y, w, h };
   g.save();
-  // Innenraum
-  g.fillStyle = withAlpha(th.series[5]!, th.dark ? 0.1 : 0.06);
+  // Glaskasten mit Rückwand und Boden für die Tiefe
+  const dp = Math.min(20, h * 0.09);
+  g.fillStyle = withAlpha('#000000', th.dark ? 0.3 : 0.08);
+  g.beginPath();
+  g.ellipse(x + w / 2, y + h + 7, w * 0.5, 7, 0, 0, 7);
+  g.fill();
+  const lg = g.createLinearGradient(0, y, 0, y + h);
+  lg.addColorStop(0, th.dark ? '#1a2740' : '#f5faff');
+  lg.addColorStop(1, th.dark ? '#101a2b' : '#d3e3f3');
+  g.fillStyle = lg;
   roundRect(g, x, y, w, h, 10);
   g.fill();
+  g.fillStyle = withAlpha(th.dark ? '#ffffff' : '#5b7fa6', th.dark ? 0.05 : 0.1);
+  g.beginPath();
+  g.moveTo(x, y + h);
+  g.lineTo(x + dp, y + h - dp);
+  g.lineTo(x + w - dp, y + h - dp);
+  g.lineTo(x + w, y + h);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = withAlpha(th.muted, 0.3);
+  g.lineWidth = 1;
+  g.strokeRect(x + dp, y + dp, w - 2 * dp, h - 2 * dp);
+  g.beginPath();
+  for (const [ex, ey, sx, sy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]] as const) {
+    g.moveTo(ex + sx * 3, ey + sy * 3);
+    g.lineTo(ex + sx * dp, ey + sy * dp);
+  }
+  g.stroke();
   g.lineWidth = 3;
-  g.strokeStyle = th.axis;
+  g.strokeStyle = th.dark ? '#8797ad' : '#7d8b9e';
   roundRect(g, x, y, w, h, 10);
   g.stroke();
   // Trennwand: geschlossen durchgehend, offen nur oben und unten ein Stummel
@@ -56,16 +81,17 @@ export function drawGasBox(g: CanvasRenderingContext2D, th: Theme, r: Rect, ps: 
     g.setLineDash([]);
   }
   // Teilchen
-  const rad = Math.max(3, Math.min(7, w * 0.012));
+  const rad = Math.max(4, Math.min(10, w * 0.0165));
   const col = th.series[0]!;
   for (const p of ps) {
     const px = x + (p.x / BOX_W) * w;
     const py = y + (p.y / BOX_H) * h;
+    drawSphereShadow(g, px, py, rad, th.dark, 0.5);
     drawSphere(g, px, py, rad, col, { dark: th.dark });
   }
   // Beschriftung der Kammern
-  g.font = font(th, 12, 700);
-  g.fillStyle = th.muted;
+  g.font = font(th, 14, 800);
+  g.fillStyle = th.text;
   g.textBaseline = 'bottom';
   g.textAlign = 'center';
   g.fillText(labels.left, x + w / 4, y - 4);
@@ -203,7 +229,7 @@ export function drawPhaseBox(g: CanvasRenderingContext2D, th: Theme, r: Rect, ph
   g.rect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
   g.clip();
   const col = th.series[0]!;
-  const rad = Math.max(3, Math.min(7, r.w / 16));
+  const rad = Math.max(3, Math.min(9, r.w / 17));
   const amp = Math.min(1, T / 300);
   const dot = (x: number, y: number) => {
     if (phase !== 's') drawSphereShadow(g, x, y, rad, th.dark, 0.6);
@@ -254,6 +280,8 @@ export interface HBar {
   color: string;
   /** Wert verdeckt (Vermuten). */
   hidden?: boolean;
+  /** Bild links neben der Beschriftung (Mitte, Kantenlänge). */
+  icon?: (x: number, y: number, size: number) => void;
 }
 
 /**
@@ -269,21 +297,23 @@ export function drawHBars(
 ): void {
   if (!bars.length) return;
   g.save();
-  const fs = r.w < 380 ? 11 : 13;
+  const fs = r.w < 400 ? 12 : 14;
+  const icons = bars.some((b) => b.icon);
+  const rowH = Math.min(icons ? 74 : 46, r.h / bars.length);
+  const iconS = icons ? Math.min(rowH - 4, r.w * 0.14, 68) : 0;
   g.font = font(th, fs, 700);
   let labelW = 0;
   for (const b of bars) labelW = Math.max(labelW, g.measureText(b.label).width);
-  g.font = font(th, fs - 2, 500);
+  g.font = font(th, fs - 1, 500);
   for (const b of bars) if (b.sub) labelW = Math.max(labelW, g.measureText(b.sub).width);
-  labelW = Math.min(labelW + 12, r.w * 0.45);
+  labelW = Math.min(labelW + 12, r.w * (icons ? 0.42 : 0.45)) + iconS;
   g.font = font(th, fs, 600);
   const valueW = Math.max(46, g.measureText(`${opts.format(opts.max)} ${opts.unit}`).width * 0.6 + 8);
   const x0 = r.x + labelW;
   const x1 = r.x + r.w - valueW;
   const scale = (v: number) => x0 + ((v - opts.min) / (opts.max - opts.min)) * (x1 - x0);
   const zero = scale(Math.max(opts.min, Math.min(opts.max, 0)));
-  const rowH = Math.min(38, r.h / bars.length);
-  const barH = Math.max(8, rowH * 0.56);
+  const barH = Math.max(8, Math.min(rowH * 0.56, 28));
   const top = r.y + (r.h - rowH * bars.length) / 2;
   if (opts.band) {
     const [a, b, text] = opts.band;
@@ -297,16 +327,28 @@ export function drawHBars(
   }
   bars.forEach((b, i) => {
     const cy = top + i * rowH + rowH / 2;
+    b.icon?.(r.x + iconS / 2, cy, iconS);
     g.font = font(th, fs, 700);
     g.fillStyle = th.text;
     g.textAlign = 'right';
     g.textBaseline = b.sub ? 'bottom' : 'middle';
     g.fillText(b.label, x0 - 8, b.sub ? cy + 1 : cy);
     if (b.sub) {
-      g.font = font(th, fs - 2, 500);
+      g.font = font(th, fs - 1, 500);
       g.fillStyle = th.muted;
       g.textBaseline = 'top';
-      g.fillText(b.sub, x0 - 8, cy + 1);
+      // zu lang für den Platz neben dem Bild: am letzten passenden Leerzeichen oder Bindestrich trennen
+      const room = labelW - iconS - 6;
+      let first = b.sub;
+      let rest = '';
+      while (g.measureText(first).width > room) {
+        const cut = Math.max(first.lastIndexOf(' ', first.length - 2), first.lastIndexOf('-', first.length - 2) + 1);
+        if (cut <= 0) break;
+        rest = first.slice(cut) + rest;
+        first = first.slice(0, cut);
+      }
+      g.fillText(first.trim(), x0 - 8, cy + 1);
+      if (rest) g.fillText(rest.trim(), x0 - 8, cy + 1 + fs * 1.1);
     }
     if (b.hidden) {
       g.setLineDash([4, 4]);

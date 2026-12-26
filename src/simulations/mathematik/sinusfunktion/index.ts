@@ -1,4 +1,6 @@
-import { defineSimulation, drawCard, ease, formatPiFraction, Plot, seededRandom, Surface, term, Tween } from '../../../sim-core';
+import { defineSimulation, ease, formatPiFraction, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, term, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawMinis, drawWheel, wheelFits, type Mini } from './scene';
 import { DEFAULT_VIEW, evaluate, firstPeakOffset, fitView, maxDifference, period, PI_TWELFTH, range, stageParams, targetCurve, type SineParams, type TargetCurve } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -18,6 +20,8 @@ const shown = (v: Record<string, unknown>) => v.info !== false;
 export default defineSimulation({
   id: 'sinusfunktion',
   dragHint: true,
+  // Am Handy hochkant: Graph oben, Karten darunter
+  layout: { aspect: 1.6, aspectNarrow: 0.56 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -176,6 +180,12 @@ export default defineSimulation({
       prevStep: 'vorheriger Schritt',
       yourCurve: 'deine Kurve',
       targetCurve: 'Ziel',
+      cardTerm: 'Funktionsterm', cardValues: 'Kenngrößen', cardWheel: 'Beispiel: Riesenrad', cardEffects: 'Was bewirken a, b, c, d?', cardStep: 'Aufbau', cardTask: 'Aufgabe: Kurve {q}', cardDiff: 'Abweichung', cardSolution: 'Lösung',
+      lblAmp: 'Amplitude', lblPeriod: 'Periode', lblShiftX: 'in x-Richtung', lblShiftY: 'in y-Richtung', lblRange: 'Wertemenge', readOff: 'Lies Amplitude, Periode und Verschiebung am Graphen ab.',
+      wheelText: 'Eine Gondel: Nabe in Höhe d = {d}, Radius |a| = {a}. Eine Umdrehung dauert eine Periode.', height: 'Höhe',
+      taskText: 'Stell die Regler so ein, dass deine Kurve auf dem Ziel liegt.', diffNote: 'größte Abweichung',
+      capStretch: 'gestreckt', capSquash: 'gestaucht', capMirror: 'gespiegelt', capA: 'Höhe', capShort: 'Periode kürzer', capLong: 'Periode länger', capB: 'Periodenlänge',
+      capRight: 'nach rechts', capLeft: 'nach links', capC: 'links/rechts', capUp: 'nach oben', capDown: 'nach unten', capD: 'oben/unten',
     },
     en: {
       canvas:
@@ -204,14 +214,20 @@ export default defineSimulation({
       prevStep: 'previous step',
       yourCurve: 'your curve',
       targetCurve: 'target',
+      cardTerm: 'Function term', cardValues: 'Key values', cardWheel: 'Example: Ferris wheel', cardEffects: 'What do a, b, c, d do?', cardStep: 'Build-up', cardTask: 'Task: curve {q}', cardDiff: 'Difference', cardSolution: 'Solution',
+      lblAmp: 'Amplitude', lblPeriod: 'Period', lblShiftX: 'horizontally', lblShiftY: 'vertically', lblRange: 'Range', readOff: 'Read amplitude, period and shift off the graph.',
+      wheelText: 'One cabin: hub at height d = {d}, radius |a| = {a}. One turn takes one period.', height: 'height',
+      taskText: 'Set the sliders so that your curve lies on the target.', diffNote: 'largest difference',
+      capStretch: 'stretched', capSquash: 'compressed', capMirror: 'mirrored', capA: 'height', capShort: 'shorter period', capLong: 'longer period', capB: 'period length',
+      capRight: 'to the right', capLeft: 'to the left', capC: 'left/right', capUp: 'up', capDown: 'down', capD: 'up/down',
     },
   },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
-    /** Höhe der Kopfzeile (Legende, Schritt, Spielstand) über dem Koordinatensystem. */
-    let band = 0;
-    const plot = new Plot(surface, { x: DEFAULT_VIEW.x, y: DEFAULT_VIEW.y, xAxis: { pi: true }, region: (w, h) => ({ x: 0, y: band, w, h: Math.max(1, h - band) }) });
+    /** Graph links, Karten rechts; am Handy Graph oben, Karten darunter. */
+    const regions = () => splitLayout(surface.width, surface.height, 0.48);
+    const plot = new Plot(surface, { x: DEFAULT_VIEW.x, y: DEFAULT_VIEW.y, xAxis: { pi: true }, region: () => regions().plot });
     const p = ctx.params;
     const fmt = ctx.fmt;
     const editable = () => !ctx.locked && p.info && p.mode !== 'build';
@@ -287,106 +303,177 @@ export default defineSimulation({
       return maxDifference(params(), targetParams());
     }
 
-    type Line = { text: string; color?: string; bold?: boolean };
-    type Key = { text: string; color: string; dash?: boolean; wide?: boolean };
+    /* ---------- Karten ---------- */
 
-    /** Bricht Text in Zeilen der Breite `maxW` um. */
-    function wrap(g: CanvasRenderingContext2D, text: string, maxW: number): string[] {
-      const out: string[] = [];
-      let line = '';
-      for (const w of text.split(' ')) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          out.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) out.push(line);
-      return out;
-    }
-
-    /**
-     * Kopfzeile über dem Koordinatensystem: Texte (Schritt, Aufgabe, Spielstand)
-     * und eine Legende der Kurven. Das Koordinatensystem beginnt darunter, damit
-     * nichts über Achsen und Kurven liegt.
-     */
-    function header(lines: Line[], keys: Key[]): void {
-      const g = surface.g;
-      const narrow = surface.width < 520;
-      const size = narrow ? 13 : 15;
-      const keySize = narrow ? 12 : 14;
-      const pad = narrow ? 10 : 14;
-      const x0 = 8;
-      const w = surface.width - 16;
-      const maxW = w - 2 * pad;
-      const font = (bold?: boolean, px = size) => `${bold ? '600' : 'normal'} ${px}px ${ctx.theme.font}`;
-      const rows: Line[] = [];
-      for (const l of lines) {
-        g.font = font(l.bold);
-        for (const t of wrap(g, l.text, maxW)) rows.push({ ...l, text: t });
-      }
-      // Legende: Linienmuster und Text, fließend umgebrochen
-      g.font = font(false, keySize);
-      const sw = narrow ? 18 : 24;
-      const gap = narrow ? 14 : 22;
-      const keyRows: { key: Key; x: number }[][] = [];
-      let row: { key: Key; x: number }[] = [];
-      let kx = 0;
-      for (const key of keys) {
-        const kw = sw + 6 + g.measureText(key.text).width;
-        if (row.length && kx + kw > maxW) {
-          keyRows.push(row);
-          row = [];
-          kx = 0;
-        }
-        row.push({ key, x: kx });
-        kx += kw + gap;
-      }
-      if (row.length) keyRows.push(row);
-      const lh = size * 1.35;
-      const kh = keySize * 1.5;
-      const h = Math.round(pad * 1.4 + rows.length * lh + keyRows.length * kh + (rows.length && keyRows.length ? 4 : 0));
-      if (h + 14 !== band) {
-        band = h + 14;
-        plot.resize();
-      }
-      drawCard(g, { x: x0, y: 8, w, h }, ctx.theme, rows.length ? colorF() : undefined);
-      g.textAlign = 'left';
-      g.textBaseline = 'middle';
-      let y = 8 + pad * 0.7 + lh / 2;
-      for (const r of rows) {
-        g.font = font(r.bold);
-        g.fillStyle = r.color ?? ctx.theme.text;
-        g.fillText(r.text, x0 + pad, y);
-        y += lh;
-      }
-      if (rows.length && keyRows.length) y += 4 - (lh - kh) / 2;
-      else if (keyRows.length) y += (kh - lh) / 2;
-      g.font = font(false, keySize);
-      for (const kr of keyRows) {
-        for (const { key, x } of kr) {
-          const lx = x0 + pad + x;
-          g.save();
-          g.strokeStyle = key.color;
-          g.lineWidth = key.wide ? 7 : 3;
-          g.globalAlpha = key.wide ? 0.5 : 1;
-          g.lineCap = 'round';
-          if (key.dash) g.setLineDash([5, 4]);
-          g.beginPath();
-          g.moveTo(lx + 2, y);
-          g.lineTo(lx + sw - 2, y);
-          g.stroke();
-          g.restore();
-          g.fillStyle = ctx.theme.text;
-          g.fillText(key.text, lx + sw + 6, y);
-        }
-        y += kh;
-      }
-    }
-
-    /** Gleichung als Klartext für die Legende. */
+    /** Gleichung als Klartext. */
     const plain = (html: string) => html.replace(/<[^>]+>/g, '');
+    /** Sind Werte im Bild verdeckt (Aufgabenmodus bzw. Schalter aus)? */
+    const secret = (key: string) => !p.info || ctx.isHidden(key);
+
+    interface Key {
+      text: string;
+      color: string;
+      dash?: boolean;
+      wide?: boolean;
+    }
+    /** Legende: Linienmuster und Name, untereinander. */
+    function legend(keys: Key[]): Card['figure'] {
+      return {
+        height: () => keys.length * 19,
+        paint: (r) => {
+          const g = surface.g;
+          keys.forEach((key, i) => {
+            const y = r.y + 10 + i * 19;
+            g.save();
+            g.strokeStyle = key.color;
+            g.lineWidth = key.wide ? 7 : 3;
+            g.globalAlpha = key.wide ? 0.5 : 1;
+            g.lineCap = 'round';
+            if (key.dash) g.setLineDash([5, 4]);
+            g.beginPath();
+            g.moveTo(r.x + 3, y);
+            g.lineTo(r.x + 23, y);
+            g.stroke();
+            g.restore();
+            g.font = `500 12.5px ${ctx.theme.font}`;
+            g.textAlign = 'left';
+            g.textBaseline = 'middle';
+            g.fillStyle = ctx.theme.text;
+            g.fillText(key.text, r.x + 31, y);
+          });
+        },
+      };
+    }
     const baseKey = (): Key => ({ text: `y = ${p.base} x`, color: ctx.theme.muted, dash: true });
+
+    function periodText(b: number): string {
+      const per = period(b);
+      const perPi = p.piAxis ? formatPiFraction(per) : null;
+      const bRound = Math.round(b * 100) / 100;
+      return `p = 2π ${ctx.lang === 'de' ? ':' : '÷'} ${fmt.num(bRound)} ${perPi ? `= ${perPi} ≈` : '≈'} ${fmt.num(per)}`;
+    }
+
+    /** Die vier Parameter als kleine Bilder; `step` hebt beim schrittweisen Aufbau einen hervor. */
+    function minis(step: number | null): Mini[] {
+      const sp = params();
+      const base: SineParams = { base: sp.base, a: 1, b: 1, c: 0, d: 0 };
+      const on = (i: number, changed: boolean) => (step === null ? changed && p.info && !ctx.hidden : step === i);
+      const actA = on(1, sp.a !== 1);
+      const actB = on(2, Math.abs(sp.b - 1) > 1e-9);
+      const actC = on(3, Math.abs(sp.c) > 1e-9);
+      const actD = on(4, sp.d !== 0);
+      // Ohne Änderung (oder verdeckt): anschauliche Beispielwerte, ohne Aussage über die Richtung
+      const a = actA && sp.a !== 1 ? sp.a : 2;
+      const b = actB && Math.abs(sp.b - 1) > 1e-9 ? sp.b : 2;
+      const c = actC && Math.abs(sp.c) > 1e-9 ? sp.c : Math.PI / 3;
+      const d = actD && sp.d !== 0 ? sp.d : 1;
+      const names = ['a', 'b', 'c', 'd'];
+      return [
+        { name: names[0]!, color: colorAmp(), active: actA, caption: ctx.t(actA && sp.a !== 1 ? (sp.a < 0 ? 'capMirror' : sp.a > 1 ? 'capStretch' : 'capSquash') : 'capA'), sp: { ...base, a } },
+        { name: names[1]!, color: colorPeriod(), active: actB, caption: ctx.t(actB && Math.abs(sp.b - 1) > 1e-9 ? (sp.b > 1 ? 'capShort' : 'capLong') : 'capB'), sp: { ...base, b } },
+        { name: names[2]!, color: colorShift(), active: actC, caption: ctx.t(actC && Math.abs(sp.c) > 1e-9 ? (sp.c > 0 ? 'capRight' : 'capLeft') : 'capC'), sp: { ...base, c } },
+        { name: names[3]!, color: ctx.theme.series[3]!, active: actD, caption: ctx.t(actD && sp.d !== 0 ? (sp.d > 0 ? 'capUp' : 'capDown') : 'capD'), sp: { ...base, d } },
+      ];
+    }
+    const minisCard = (step: number | null): Card => ({
+      title: ctx.t('cardEffects'),
+      color: colorShift(),
+      figure: { height: () => (regions().wide ? 150 : 126), paint: (r) => drawMinis(surface.g, ctx.theme, r, minis(step)) },
+      optional: true,
+    });
+
+    /** Läuft das Riesenrad mit? Nur mit sichtbaren Werten und passenden Parametern, neben dem Graphen. */
+    const wheelShown = () => p.mode === 'free' && !ctx.hidden && p.info && regions().wide && wheelFits(params());
+    /** Ablesestelle, die in etwa 8 s eine Periode durchläuft. */
+    const wheelX = () => {
+      const sp = params();
+      const phase = prefersReducedMotion() ? 0.16 : (performance.now() / 8000) % 1;
+      return sp.c + phase * period(sp.b);
+    };
+
+    function freeCards(x: number): Card[] {
+      const sp = params();
+      const keys: Key[] = [{ text: p.info ? plain(formula()) : 'f(x)', color: colorF() }];
+      if (p.compare) keys.push(baseKey());
+      const rows: Row[] = [];
+      if (!p.info || ctx.hidden) rows.push({ text: ctx.t('readOff'), muted: true });
+      else {
+        const c = sp.c;
+        const dir = (v: number, plus: string, minus: string, t: string) => (v === 0 ? ctx.t('none') : `${ctx.t('by')} ${t} ${ctx.t(v > 0 ? plus : minus)}`);
+        const [lo, hi] = range(p);
+        rows.push({ label: ctx.t('lblAmp'), text: secret('amplitude') ? '?' : keep(`|a| = ${fmt.num(Math.abs(p.a))}`), color: colorAmp() });
+        if (p.a < 0 && !secret('amplitude')) rows.push({ text: ctx.t('reflected'), muted: true });
+        rows.push({ label: ctx.t('lblPeriod'), text: secret('period') ? '?' : keep(periodText(p.b)), color: colorPeriod() });
+        rows.push({ label: ctx.t('lblShiftX'), text: secret('shift') ? '?' : keep(dir(c, 'right', 'left', shiftText(c))), color: colorShift() });
+        rows.push({ label: ctx.t('lblShiftY'), text: secret('shift') ? '?' : keep(dir(p.d, 'up', 'down', fmt.num(Math.abs(p.d)))) });
+        rows.push({ label: ctx.t('lblRange'), text: secret('range') ? '?' : keep(`W = [${fmt.num(lo)}${ctx.t('rangeSep')} ${fmt.num(hi)}]`) });
+      }
+      const cards: Card[] = [
+        { title: ctx.t('cardTerm'), color: colorF(), figure: legend(keys) },
+        { title: ctx.t('cardValues'), color: colorAmp(), rows },
+      ];
+      if (wheelShown()) {
+        const h = evaluate(sp, x);
+        cards.push({
+          title: ctx.t('cardWheel'),
+          color: colorShift(),
+          rows: [{ text: tr('wheelText', { d: keep(fmt.num(sp.d)), a: keep(fmt.num(Math.abs(sp.a))) }), muted: true }],
+          figure: { height: () => 150, paint: (r) => drawWheel(surface.g, ctx.theme, r, sp, x, colorShift(), fmt.fixed(h, 1)) },
+          optional: true,
+        });
+      } else cards.push(minisCard(null));
+      return cards;
+    }
+
+    function buildCards(): Card[] {
+      const k = p.step;
+      const sp = params();
+      const keys: Key[] = [{ text: plain(formulaFor(stageParams(sp, k))), color: colorF() }];
+      if (k > 0) keys.push({ text: ctx.t('prevStep'), color: ctx.theme.muted, dash: true });
+      return [{ title: ctx.t('cardStep'), color: colorF(), rows: [{ text: stageText(k), bold: true }], figure: legend(keys) }, minisCard(k)];
+    }
+
+    function matchCards(): Card[] {
+      const e = matchError();
+      const good = ctx.theme.series[2]!;
+      const goal = ctx.theme.series[3]!;
+      const bar = (r: Rect) => {
+        const g = surface.g;
+        g.fillStyle = withAlpha(ctx.theme.text, 0.1);
+        roundRect(g, r.x, r.y + 2, r.w, 12, 6);
+        g.fill();
+        // logarithmisch, damit auch kleine Abweichungen noch sichtbar schrumpfen
+        const share = solved ? 1 : Math.min(1, Math.log1p(e) / Math.log1p(8));
+        g.fillStyle = solved ? good : goal;
+        roundRect(g, r.x, r.y + 2, Math.max(12, r.w * share), 12, 6);
+        g.fill();
+      };
+      const cards: Card[] = [
+        {
+          title: tr('cardTask', { q: p.q }),
+          color: goal,
+          rows: [{ text: ctx.t('taskText') }],
+          figure: legend([
+            { text: ctx.t('yourCurve'), color: colorF() },
+            { text: ctx.t('targetCurve'), color: goal, wide: true },
+          ]),
+        },
+        {
+          title: ctx.t('cardDiff'),
+          color: solved ? good : colorF(),
+          rows: solved ? [{ text: ctx.t('matchOk'), color: good, big: true }] : [{ text: fmt.num(e, 2), big: true }, { text: ctx.t('diffNote'), muted: true }],
+          figure: { height: () => 16, paint: bar },
+        },
+      ];
+      if (solved || revealed) cards.push({ title: ctx.t('cardSolution'), color: goal, rows: [{ text: keep(plain(formulaFor(targetParams(), true))), bold: true }] });
+      return cards;
+    }
+
+    function drawSide(x: number): void {
+      const { col, wide } = regions();
+      const cards = p.mode === 'build' ? buildCards() : p.mode === 'match' ? matchCards() : freeCards(x);
+      drawCards(surface.g, ctx.theme, col, cards, wide && col.w >= 280 ? 14 : 13);
+    }
 
     /** Kurve mit weichem Schein darunter. */
     function glowCurve(f: (x: number) => number, color: string, width: number): void {
@@ -461,28 +548,7 @@ export default defineSimulation({
         const c = sp.c;
         const per = period(sp.b);
         surface.begin();
-
-        // Kopfzeile: erst messen und zeichnen, dann beginnt das Koordinatensystem darunter
-        if (p.mode === 'build') {
-          const k = p.step;
-          const keys: Key[] = [{ text: plain(formulaFor(stageParams(sp, k))), color: colorF() }];
-          if (k > 0) keys.push({ text: ctx.t('prevStep'), color: ctx.theme.muted, dash: true });
-          header([{ text: stageText(k), bold: true }], keys);
-        } else if (p.mode === 'match') {
-          const lines: Line[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
-          if (solved) lines.push({ text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true });
-          else lines.push({ text: tr('matchClose', { e: fmt.num(matchError(), 2) }), color: ctx.theme.muted });
-          if (solved || revealed) lines.push({ text: tr('matchSol', { f: plain(formulaFor(targetParams(), true)) }), color: ctx.theme.series[3]! });
-          const keys: Key[] = [
-            { text: ctx.t('yourCurve'), color: colorF() },
-            { text: ctx.t('targetCurve'), color: ctx.theme.series[3]!, wide: true },
-          ];
-          header(lines, keys);
-        } else {
-          const keys: Key[] = [{ text: p.info ? plain(formula()) : 'f(x)', color: colorF() }];
-          if (p.compare) keys.push(baseKey());
-          header([], keys);
-        }
+        const x = wheelX();
 
         plot.begin();
         if (p.grid) plot.grid();
@@ -495,6 +561,7 @@ export default defineSimulation({
           const t = stageTween.running ? stageTween.value : 1;
           glowCurve((x) => evaluate(stageParams(sp, k, t), x), colorF(), 3.5);
           plot.end();
+          drawSide(x);
           if (stageTween.running) ctx.requestRender();
           return;
         }
@@ -555,8 +622,16 @@ export default defineSimulation({
           plot.point(c + firstPeakOffset(sp.base, sp.b), sp.d + sp.a, { color: colorAmp(), radius: 5 });
           plot.point(c + per, sp.d, { color: colorPeriod(), radius: 5, hollow: true });
         }
+        // mitlaufende Ablesestelle zum Riesenrad
+        const wheel = wheelShown();
+        if (wheel) {
+          const h = evaluate(sp, x);
+          plot.segment([x, 0], [x, h], { color: colorShift(), width: 1.5, dash: [3, 3] });
+          plot.point(x, h, { color: colorShift(), radius: 6 });
+        }
         plot.end();
-        if (pop.running) ctx.requestRender();
+        drawSide(x);
+        if (pop.running || (wheel && !prefersReducedMotion())) ctx.requestRender();
       },
 
       resetView: () => plot.resetView(),
