@@ -1701,6 +1701,8 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+| kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
+| kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
