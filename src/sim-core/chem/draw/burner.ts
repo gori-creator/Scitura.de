@@ -153,9 +153,12 @@ function drawPhotoBurner(g: CanvasRenderingContext2D, o: GasBurnerOptions, air: 
   const tubeHW = Math.max(2.5, h * (o.imageTube ?? 0.038));
   g.save();
   if (o.hose === 1) {
+    // nur das Foto spiegeln, das Luftloch danach wieder an der echten Stelle zeichnen
+    g.save();
     g.translate(o.x, 0);
     g.scale(-1, 1);
     g.drawImage(img, -w / 2, mouthY, w, h);
+    g.restore();
   } else g.drawImage(img, o.x - w / 2, mouthY, w, h);
   // Luftloch auf der Hülse: umso größer, je mehr Luft
   const [s0, s1] = o.imageSleeve ?? [0.555, 0.68];

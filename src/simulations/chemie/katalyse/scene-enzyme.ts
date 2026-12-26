@@ -5,6 +5,7 @@
  * (Michaelis-Menten), gegen die Temperatur (Optimum) und gegen den pH-Wert.
  */
 import { withAlpha, type Rect } from '../../../sim-core';
+import { mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, label, paragraph, polyline, ticks, type Axes, type View } from './common';
 import { boundFraction, ENZYME, enzymeRate, hash, K0, nativeFraction, optimumTemperature, phFactor } from './model';
 
@@ -59,7 +60,7 @@ function drawPicture(v: View, r: Rect, s: EnzymeView): void {
   const rows = Math.ceil(ENZYMES / cols);
   const cw = area.w / cols;
   const ch = area.h / rows;
-  const R = Math.min(cw, ch) * 0.3;
+  const R = Math.min(cw, ch) * 0.33;
   const enzColor = v.th.series[4]!;
   const subColor = v.th.series[1]!;
   const inhColor = v.th.series[3]!;
@@ -84,10 +85,11 @@ function drawPicture(v: View, r: Rect, s: EnzymeView): void {
       denatured(v, cx, cy, R, enzColor, k);
       continue;
     }
-    enzymeShape(v, cx, cy, R, enzColor);
-    const site = { x: cx, y: cy - R * 0.72 };
-    if (k < nDead + nBound) substrate(v, site.x, site.y + R * 0.06, R * 0.34, subColor, 0);
-    else if (k < nDead + nBound + nInh) inhibitorShape(v, site.x, site.y + R * 0.02, R * 0.3, inhColor);
+    enzymeShape(v, cx, cy, R, enzColor, k);
+    // Spitze des Keils sitzt am Taschenboden, der Hemmstoff etwas höher
+    const floorY = cy - R * POCKET_FLOOR;
+    if (k < nDead + nBound) substrate(v, cx, floorY - R * 0.34 * 1.3, R * 0.34, subColor, 0);
+    else if (k < nDead + nBound + nInh) inhibitorShape(v, cx, floorY - R * 0.3 * 1.9, R * 0.3, inhColor);
   }
   // Legende
   let ly = r.y + r.h - legendH + 4;
@@ -106,59 +108,119 @@ function drawPicture(v: View, r: Rect, s: EnzymeView): void {
   paragraph(v, v.tr('enzCount', { b: nBound, n: ENZYMES, d: nDead }), lx, ly - 6, r.w - 32, { size: 12, weight: 600, maxLines: 2 });
 }
 
-/** Enzym: rundliche Form mit keilförmigem aktiven Zentrum oben */
-function enzymeShape(v: View, x: number, y: number, R: number, color: string): void {
+/** Kugelige Füllung: hell oben links, dunkel am Rand */
+function shade(v: View, x: number, y: number, R: number, color: string): CanvasGradient {
+  const grad = v.g.createRadialGradient(x - R * 0.4, y - R * 0.45, R * 0.08, x, y, R * 1.25);
+  grad.addColorStop(0, mixColor(color, '#ffffff', 0.62));
+  grad.addColorStop(0.5, mixColor(color, '#ffffff', 0.12));
+  grad.addColorStop(1, mixColor(color, '#000000', 0.38));
+  return grad;
+}
+
+/** Halbe Breite und Tiefe der Bindetasche (Anteile von R), passend zum Substratkeil */
+const POCKET_W = 0.43;
+const POCKET_D = 0.74;
+/** Höhe des Taschenbodens über der Enzymmitte (Anteil von R) */
+const POCKET_FLOOR = Math.sqrt(1 - POCKET_W * POCKET_W) - POCKET_D;
+
+/** Umriss: knubbeliges Protein mit keilförmiger Tasche oben */
+function enzymePath(v: View, x: number, y: number, R: number, seed: number): void {
+  const g = v.g;
+  const top = -Math.PI / 2;
+  const half = Math.asin(POCKET_W);
+  const span = Math.PI * 2 - 2 * half;
+  const N = 9;
+  const point = (t: number, k: number): [number, number] => [x + Math.cos(top + half + span * t) * R * k, y + Math.sin(top + half + span * t) * R * k];
+  g.beginPath();
+  g.moveTo(...point(0, 1));
+  for (let i = 0; i < N; i++) {
+    // jede Ausbuchtung ist etwas anders groß, bei jedem Enzym gleich aufgebaut
+    const bulge = 1.13 + (hash(seed * 7 + i) - 0.5) * 0.14;
+    g.quadraticCurveTo(...point((i + 0.5) / N, bulge), ...point((i + 1) / N, i === N - 1 ? 1 : 0.98));
+  }
+  g.lineTo(x, y - R * POCKET_FLOOR);
+  g.closePath();
+}
+
+function enzymeShape(v: View, x: number, y: number, R: number, color: string, seed: number): void {
   const g = v.g;
   g.save();
-  g.fillStyle = withAlpha(color, v.th.dark ? 0.55 : 0.45);
-  g.strokeStyle = color;
-  g.lineWidth = 2;
+  // Schatten unter dem Enzym
+  g.fillStyle = withAlpha('#000000', v.th.dark ? 0.4 : 0.16);
   g.beginPath();
-  const notchW = R * 0.42;
-  const notchD = R * 0.5;
-  const a0 = -Math.PI / 2 + Math.asin(notchW / R);
-  const a1 = -Math.PI / 2 - Math.asin(notchW / R) + Math.PI * 2;
-  g.arc(x, y, R, a0, a1);
-  g.lineTo(x - notchW, y - R * 0.92);
-  g.lineTo(x, y - R + notchD);
-  g.lineTo(x + notchW, y - R * 0.92);
-  g.closePath();
+  g.ellipse(x + R * 0.08, y + R * 1.12, R * 0.85, R * 0.16, 0, 0, Math.PI * 2);
   g.fill();
+  enzymePath(v, x, y, R, seed);
+  g.fillStyle = shade(v, x, y, R, color);
+  g.fill();
+  g.strokeStyle = mixColor(color, '#000000', 0.3);
+  g.lineWidth = 1.2;
+  g.stroke();
+  // Faltungen der Oberfläche
+  g.clip();
+  g.strokeStyle = withAlpha('#ffffff', 0.22);
+  g.lineWidth = Math.max(1.5, R * 0.07);
+  g.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    const px = x + (i - 1) * R * 0.5;
+    const py = y + R * (0.2 + 0.25 * hash(seed + i * 5));
+    g.beginPath();
+    g.arc(px, py, R * 0.28, Math.PI * 1.1, Math.PI * 1.75);
+    g.stroke();
+  }
+  // Schatten in der Bindetasche
+  g.beginPath();
+  g.moveTo(x - R * POCKET_W, y - R * (POCKET_FLOOR + POCKET_D));
+  g.lineTo(x, y - R * POCKET_FLOOR);
+  g.lineTo(x + R * POCKET_W, y - R * (POCKET_FLOOR + POCKET_D));
+  g.strokeStyle = withAlpha('#000000', 0.32);
+  g.lineWidth = R * 0.16;
+  g.lineJoin = 'round';
   g.stroke();
   g.restore();
 }
 
-/** Zerstörtes Enzym: verformte Kette ohne aktives Zentrum */
+/** Zerstörtes Enzym: entfaltete Kette ohne aktives Zentrum */
 function denatured(v: View, x: number, y: number, R: number, color: string, seed: number): void {
   const g = v.g;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 12; i++) pts.push([x - R * 1.1 + (2.2 * R * i) / 12, y + (hash(seed * 17 + i) - 0.5) * R * 1.2]);
   g.save();
-  g.strokeStyle = withAlpha(color, 0.8);
-  g.lineWidth = 2.5;
   g.lineJoin = 'round';
-  g.beginPath();
-  for (let i = 0; i <= 14; i++) {
-    const px = x - R + (2 * R * i) / 14;
-    const py = y + (hash(seed * 17 + i) - 0.5) * R * 1.1;
-    if (i === 0) g.moveTo(px, py);
-    else g.lineTo(px, py);
+  g.lineCap = 'round';
+  // drei Striche übereinander wirken wie ein runder Strang
+  for (const [col, w, dy] of [
+    [mixColor(color, '#000000', 0.35), 0.24, 0],
+    [color, 0.17, -0.02],
+    [mixColor(color, '#ffffff', 0.55), 0.05, -0.06],
+  ] as [string, number, number][]) {
+    g.strokeStyle = col;
+    g.lineWidth = Math.max(1.5, R * w);
+    g.beginPath();
+    g.moveTo(pts[0]![0], pts[0]![1] + R * dy);
+    for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(pts[i]![0], pts[i]![1] + R * dy, (pts[i]![0] + pts[i + 1]![0]) / 2, (pts[i]![1] + pts[i + 1]![1]) / 2 + R * dy);
+    g.stroke();
   }
-  g.stroke();
   g.restore();
 }
 
-/** Substrat: Keil, der ins aktive Zentrum passt */
+/** Substrat: Keil, der genau in die Tasche passt */
 function substrate(v: View, x: number, y: number, a: number, color: string, angle: number): void {
   const g = v.g;
   g.save();
   g.translate(x, y);
   g.rotate(angle);
-  g.fillStyle = color;
   g.beginPath();
   g.moveTo(-a * 1.2, -a * 0.8);
   g.lineTo(a * 1.2, -a * 0.8);
   g.lineTo(0, a * 1.3);
   g.closePath();
+  g.fillStyle = shade(v, 0, 0, a * 1.3, color);
   g.fill();
+  g.strokeStyle = mixColor(color, '#000000', 0.35);
+  g.lineWidth = 1;
+  g.lineJoin = 'round';
+  g.stroke();
   g.restore();
 }
 
@@ -166,14 +228,17 @@ function substrate(v: View, x: number, y: number, a: number, color: string, angl
 function inhibitorShape(v: View, x: number, y: number, a: number, color: string): void {
   const g = v.g;
   g.save();
-  g.fillStyle = color;
   g.beginPath();
   g.moveTo(x - a * 1.3, y - a);
   g.lineTo(x + a * 1.3, y - a);
   g.lineTo(x + a * 0.4, y + a * 1.2);
   g.lineTo(x - a * 0.4, y + a * 1.2);
   g.closePath();
+  g.fillStyle = shade(v, x, y, a * 1.3, color);
   g.fill();
+  g.strokeStyle = mixColor(color, '#000000', 0.35);
+  g.lineWidth = 1;
+  g.stroke();
   g.restore();
 }
 
