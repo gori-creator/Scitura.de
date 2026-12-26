@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawElectronArrow } from '../../../sim-core/chem';
-import { card, cardTitle, label, measure, paragraph, pill, type View } from './common';
+import { card, cardTitle, label, measure, paragraph, pill, wrap, type View } from './common';
 import { configuration, netRotation, PRIORITY, rotationSign, sn1ProductGroups, sn2Geometry, startGroups, umbrella, UMBRELLA_PHI, type Group, type Vec3 } from './model';
 import { add3, Builder, drawModel, drawPlane, scale3, v3, type Camera, type Projected } from './space';
 
@@ -43,22 +43,42 @@ function build(groups: readonly { group: Group; p: Vec3 }[], o: { lgAlpha?: numb
   return b;
 }
 
-function groupLabels(v: View, byId: Record<string, Projected>, groups: readonly { group: Group }[], showPrio: boolean): void {
-  // Beschriftungen, die sich überlappen würden (Handy), nach unten versetzen
-  const placed: { x0: number; x1: number; y: number }[] = [];
+function groupLabels(v: View, byId: Record<string, Projected>, groups: readonly { group: Group }[], showPrio: boolean, balls: readonly Projected[], area: Rect): void {
+  // Jede Beschriftung kommt nach außen neben ihr Atom, dorthin, wo keine Kugel und kein anderer Text liegt
+  const placed: Rect[] = [];
+  const centre = byId.C ?? { x: area.x + area.w / 2, y: area.y + area.h / 2 };
   for (const { group } of groups) {
     const p = byId[group === 'Br' ? 'Br' : group === 'OH' ? 'OH' : group];
     if (!p) continue;
     const txt = showPrio ? `${CIRCLED[PRIORITY[group] - 1]} ${GROUP_TEXT[group]}` : GROUP_TEXT[group];
-    const half = measure(v, txt, 11.5, 600) / 2;
-    let y = p.y + p.r + 11;
-    for (let k = 0; k < 4; k++) {
-      const hit = placed.find((q) => Math.abs(q.y - y) < 13 && p.x - half < q.x1 + 3 && p.x + half > q.x0 - 3);
-      if (!hit) break;
-      y = hit.y + 13;
+    const w = measure(v, txt, 11.5, 600) + 4;
+    const h = 14;
+    const base = Math.atan2(p.y - centre.y, p.x - centre.x);
+    let best: Rect | null = null;
+    let bestCost = Infinity;
+    for (const extra of [0, 10, 20, 32, 46]) {
+      for (const turn of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, Math.PI]) {
+        const a = base + turn;
+        const reach = p.r + extra + 3 + Math.abs(Math.cos(a)) * (w / 2) + Math.abs(Math.sin(a)) * (h / 2);
+        const box: Rect = { x: p.x + Math.cos(a) * reach - w / 2, y: p.y + Math.sin(a) * reach - h / 2, w, h };
+        let cost = extra * 0.5 + Math.abs(turn) * 3;
+        for (const q of balls) {
+          const dx = Math.max(box.x - q.x, 0, q.x - box.x - box.w);
+          const dy = Math.max(box.y - q.y, 0, q.y - box.y - box.h);
+          const over = q.r - Math.hypot(dx, dy);
+          if (q.r > 0 && over > 0) cost += 100 + over * 10;
+        }
+        for (const q of placed) if (box.x < q.x + q.w && box.x + box.w > q.x && box.y < q.y + q.h && box.y + box.h > q.y) cost += 400;
+        if (box.x < area.x || box.x + box.w > area.x + area.w || box.y < area.y || box.y + box.h > area.y + area.h) cost += 250;
+        if (cost < bestCost) {
+          bestCost = cost;
+          best = box;
+        }
+      }
     }
-    placed.push({ x0: p.x - half, x1: p.x + half, y });
-    label(v, txt, p.x, y, { size: 11.5, align: 'center', weight: 600, halo: true, color: v.th.text });
+    if (!best) continue;
+    placed.push(best);
+    label(v, txt, best.x + w / 2, best.y + h / 2, { size: 11.5, align: 'center', weight: 600, halo: true, color: v.th.text });
   }
 }
 
@@ -72,7 +92,7 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const gap = 12;
   const leftW = narrow ? r.w : (r.w - gap) * 0.62;
-  const leftR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.58 } : { x: r.x, y: r.y, w: leftW, h: r.h };
+  const leftR: Rect = narrow ? { x: r.x, y: r.y, w: r.w, h: r.h * 0.55 } : { x: r.x, y: r.y, w: leftW, h: r.h };
   const rightR: Rect = narrow ? { x: r.x, y: r.y + leftR.h + 10, w: r.w, h: r.h - leftR.h - 10 } : { x: r.x + leftW + gap, y: r.y, w: r.w - leftW - gap, h: r.h };
   const g = v.g;
   const p = Math.max(0, Math.min(1, s.progress));
@@ -86,7 +106,9 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
     pill(v, 'side-vorn', { x: leftR.x + 22 + pw, y, w: pw, h: 28 }, v.tr('stFront'), { active: s.side === 'vorn', color: v.th.series[1] });
     y += 36;
   }
-  const area: Rect = { x: leftR.x + 8, y, w: leftR.w - 16, h: leftR.y + leftR.h - y - (narrow ? 70 : 54) };
+  // Platz unten für den längsten Ergebnistext
+  const resultH = 8 + 17.25 * Math.min(narrow ? 5 : 4, Math.max(...['stRes2', 'stFrontNo', 'stRes1'].map((k) => wrap(v, v.tr(k, { a: 'R', b: 'S' }), leftR.w - 28, 12.5).length)));
+  const area: Rect = { x: leftR.x + 8, y, w: leftR.w - 16, h: leftR.y + leftR.h - y - resultH };
   let resultText = '';
   let endCfg: 'R' | 'S' | 'rac' | null = null;
 
@@ -114,8 +136,8 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
           if (t < 0.35 && nuX > -2.6) bb.bond(c, o, 'partial', 0.4);
         },
       });
-      const { byId } = drawModel(v, b.model(), cam);
-      groupLabels(v, byId, [...groups, { group: 'OH' }, ...(t < 0.65 ? [{ group: 'Br' as Group }] : [])], s.numbers);
+      const { byId, pos } = drawModel(v, b.model(), cam);
+      groupLabels(v, byId, [...groups, { group: 'OH' }, ...(t < 0.65 ? [{ group: 'Br' as Group }] : [])], s.numbers, pos, area);
       if (p < 0.3) {
         const o = byId.OH!;
         const c = byId.C!;
@@ -137,8 +159,9 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
           bb.bond(o, h);
         },
       });
-      const { byId } = drawModel(v, b.model(), cam);
-      groupLabels(v, byId, groups, s.numbers);
+      // etwas nach links, damit das abprallende Ion rechts auch auf dem Handy in der Karte bleibt
+      const { byId, pos } = drawModel(v, b.model(), { ...cam, cx: cam.cx - unit * 0.6 });
+      groupLabels(v, byId, groups, s.numbers, pos, area);
       const nu = byId.NU!;
       const br = byId.Br!;
       if (p > 0.35) {
@@ -171,8 +194,8 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
           bb.atoms[c]!.charge = brOut > 0.4 ? 1 : 0;
         },
       });
-      const { byId } = drawModel(v, b.model(), cam);
-      groupLabels(v, byId, groups, false);
+      const { byId, pos } = drawModel(v, b.model(), cam);
+      groupLabels(v, byId, groups, false, pos, area);
       resultText = p < 0.3 ? v.tr('stIonize') : v.tr('stPlanar');
     } else {
       const { left, right } = sn1ProductGroups();
@@ -184,10 +207,10 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
       const a = drawModel(v, bl.model(), camL);
       // Bei zwei Molekülen nebeneinander nur dann beschriften, wenn genug Platz ist
       const roomy = unit >= 44;
-      if (roomy || split < 0.05) groupLabels(v, a.byId, left, s.numbers && split < 0.05);
+      if (roomy || split < 0.05) groupLabels(v, a.byId, left, s.numbers && split < 0.05, a.pos, area);
       if (split > 0.05) {
         const bRes = drawModel(v, br.model(), camR);
-        if (roomy) groupLabels(v, bRes.byId, right, false);
+        if (roomy) groupLabels(v, bRes.byId, right, false, bRes.pos, area);
         const cl = configuration(left);
         const cr = configuration(right);
         label(v, `(${cl})`, camL.cx, area.y + area.h - 6, { size: 15, weight: 700, align: 'center', color: v.th.series[0] });
@@ -198,7 +221,7 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
       resultText = p >= 0.999 ? v.tr('stRes1') : v.tr('stRunning');
     }
   }
-  paragraph(v, resultText, leftR.x + 14, leftR.y + leftR.h - (narrow ? 66 : 50), leftR.w - 28, { size: 12.5, maxLines: narrow ? 4 : 3 });
+  paragraph(v, resultText, leftR.x + 14, leftR.y + leftR.h - resultH + 2, leftR.w - 28, { size: 12.5, maxLines: narrow ? 5 : 4 });
 
   // Polarimeter
   card(v, rightR);
@@ -231,7 +254,8 @@ export function drawStereo(v: View, r: Rect, s: StereoState): void {
   ry = cy + dialR + 46;
   const expl = endCfg === 'rac' ? v.tr('polRac') : endCfg ? v.tr('polInv') : v.tr('polWait');
   ry += paragraph(v, expl, rightR.x + 14, ry, rightR.w - 28, { size: 12, maxLines: narrow ? 3 : 5 }) + 6;
-  if (ry + 30 < rightR.y + rightR.h) paragraph(v, v.tr('polNote'), rightR.x + 14, ry, rightR.w - 28, { size: 11.5, color: v.th.muted, maxLines: 4 });
+  const noteLines = Math.floor((rightR.y + rightR.h - ry - 4) / 15);
+  if (noteLines >= 2) paragraph(v, v.tr('polNote'), rightR.x + 14, ry, rightR.w - 28, { size: 11.5, lineHeight: 15, color: v.th.muted, maxLines: Math.min(5, noteLines) });
 }
 
 /** Skala mit Zeiger: Drehsinn −1 (links), +1 (rechts), 0 (keine Drehung), null (noch nicht gemessen). */
