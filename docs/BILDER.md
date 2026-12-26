@@ -7892,6 +7892,18 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 - `src/assets/sims/oxidation-alkohole/bunsenbrenner.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
 - `src/assets/sims/oxidation-alkohole/silberspiegel.webp` – Kopie aus `src/assets/sims/komplexe/`, Prompt dort.
 - `src/assets/sims/oxidation-alkohole/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
+## Schönere Ansichten: Kohlenstoffkreislauf
+
+- `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+- `src/assets/sims/kohlenstoffkreislauf/windrad.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+
+## Schönere Ansichten: Technische Verfahren
+
+- `src/assets/sims/technische-verfahren/kalkstein.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/branntkalk.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/eisenerz.webp` – Kopie aus `src/assets/sims/metallgewinnung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-eisen.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
 
 ## Tunneleffekt (`tunneleffekt`)
 
