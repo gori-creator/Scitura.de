@@ -1,9 +1,13 @@
-import { defineSimulation, drawImageFit, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
   atomColor,
   drawGhsPictogram,
+  drawLabBench,
+  drawModelStage,
   drawSphere,
   drawTestTube,
+  drawTubeRack,
+  fitTubeRack,
   indicatorFormColor,
   liquidColor,
   mixColor,
@@ -57,7 +61,7 @@ const ORIGIN: Record<string, { de: string; en: string }> = {
  */
 export default defineSimulation({
   id: 'saeuren-laugen',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.58 },
   // Fotos der Flaschen (Runde 18); Laborlösungen teilen sich die Laborflasche. Gezeichnete Flasche bleibt Ersatz.
   images: {
     laborflasche: 'laborflasche.webp',
@@ -68,6 +72,8 @@ export default defineSimulation({
     natron: 'natron.webp',
     seife: 'fluessigseife.webp',
     ammoniak: 'salmiakreiniger.webp',
+    bench: 'labortisch.webp',
+    rack: 'staender-5.webp',
   },
   params: [
     {
@@ -226,6 +232,62 @@ export default defineSimulation({
       return k === 'sauer' ? th().series[3]! : k === 'alkalisch' ? th().series[0]! : th().series[2]!;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' } = {}): void {
+      const g = surface.g;
+      const size = o.size ?? 13;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.2;
+      const x0 = o.align === 'left' ? x : x - w / 2;
+      roundRect(g, x0, y - size * 0.9, w, size * 1.8, size * 0.9);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.6, y + 0.5);
+      g.restore();
+    }
+
+    /** pH-Skala in den Farben des Universalindikators; `pH` null: noch ohne Zeiger */
+    function phScale(r: Rect, pH: number | null): void {
+      const g = surface.g;
+      const t = th();
+      const uni = INDS[0]!;
+      const x0 = r.x + 14;
+      const w = r.w - 28;
+      const h = 20;
+      const y = r.y + r.h - h - 24;
+      const X = (v: number) => x0 + (w * v) / 14;
+      const grad = g.createLinearGradient(x0, 0, x0 + w, 0);
+      for (let i = 0; i <= 56; i++) grad.addColorStop(i / 56, indColor(uni, i / 4));
+      g.save();
+      g.globalAlpha = pH === null ? 0.45 : 1;
+      g.fillStyle = grad;
+      roundRect(g, x0, y, w, h, h / 2);
+      g.fill();
+      g.restore();
+      const step = w < 420 ? 2 : 1;
+      for (let v = 0; v <= 14; v += step) text(String(v), X(v), y + h + 15, { align: 'center', size: 12, color: t.muted });
+      text(tx('sauer', 'acidic'), X(3), y - 8, { align: 'center', size: 13, weight: 750, color: t.series[3] });
+      text('neutral', X(7), y - 8, { align: 'center', size: 13, weight: 750, color: t.series[2] });
+      text(tx('alkalisch', 'alkaline'), X(11), y - 8, { align: 'center', size: 13, weight: 750, color: t.series[0] });
+      if (pH === null) return;
+      g.save();
+      g.fillStyle = indColor(uni, pH);
+      g.strokeStyle = t.dark ? '#ffffff' : '#1b2430';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.arc(X(pH), y + h / 2, h * 0.68, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.restore();
+    }
+
     /** Flasche mit Etikett */
     function drawBottle(s: Sample, x: number, y: number, h: number): void {
       const g = surface.g;
@@ -276,74 +338,80 @@ export default defineSimulation({
       const s = sampleById(p.probe);
       const narrow = W < 600;
       const show = p.zeigen === true;
-      const top = narrow ? 14 : 18;
-      // Flasche
-      const bh = narrow ? 92 : 130;
-      const bx = narrow ? 48 : 70;
-      const by = top + bh + 10;
-      drawBottle(s, bx, by, bh);
-      const nx = bx + bh * 0.3 + 14;
-      text(s.name[lang()], nx, top + 22, { size: fitSize(s.name[lang()], narrow ? 15 : 18, 700, W - nx - 12), weight: 700 });
-      const info = s.corrosive ? (narrow ? tx('Ätzend: Schutzbrille, Handschuhe!', 'Corrosive: goggles, gloves!') : tx('Achtung, ätzend: Schutzbrille und Handschuhe!', 'Caution, corrosive: goggles and gloves!')) : s.lab ? tx('Laborlösung', 'Lab solution') : tx('aus dem Alltag', 'from everyday life');
-      text(info, nx, top + 42, { size: narrow ? 11 : 12.5, weight: 600, color: s.corrosive ? t.series[3] : t.muted });
+      const pad = 8;
+      const gap = 10;
       const k = kindOf(s.pH);
-      const verdictText = show ? `pH ≈ ${num(s.pH)} · ${KIND_NAME[k][lang()]}` : tx('Sauer, neutral oder alkalisch? Schau auf die Farben.', 'Acidic, neutral or alkaline? Look at the colours.');
-      g.save();
-      g.font = `800 ${narrow ? 13 : 16}px ${t.font}`;
-      g.fillStyle = show ? kindColor(s.pH) : t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      wrapText(verdictText, nx, top + (narrow ? 64 : 70), W - nx - 12, narrow ? 17 : 20);
-      g.restore();
+      const foot: Rect = { x: pad, y: H - pad - (narrow ? 112 : 96), w: W - 2 * pad, h: narrow ? 112 : 96 };
+      const stage: Rect = { x: pad, y: pad, w: W - 2 * pad, h: foot.y - gap - pad };
 
-      // Reagenzgläser im Ständer
-      const n = INDS.length;
-      const rackTop = by + (narrow ? 28 : 34);
-      const floor = H - (show ? (narrow ? 62 : 70) : 18);
-      const th1 = Math.min(floor - rackTop - 44, narrow ? 240 : 190);
-      const cw = (W - 24) / n;
-      const ty = rackTop + th1 + 6;
+      // Labortisch mit Flasche und Ständer
       g.save();
-      g.fillStyle = mixColor(t.muted, t.bg, 0.55);
-      g.fillRect(12, rackTop + th1 * 0.55, W - 24, 7);
-      g.fillRect(12, ty - 2, W - 24, 8);
-      g.restore();
-      INDS.forEach((ind, i) => {
-        const x = 12 + cw * (i + 0.5);
-        drawTestTube(g, { x, y: ty, h: th1, w: Math.min(cw * 0.38, th1 * 0.2), theme: t, level: 0.55, liquid: indColor(ind, s.pH) });
-        const nm = (narrow ? SHORT[ind.id]! : ind.name)[lang()];
-        text(nm, x, ty + 22, { align: 'center', size: fitSize(nm, narrow ? 10.5 : 12.5, 700, cw - 4), weight: 700 });
-        const hue = HUE_NAME[mainHue(ind, s.pH)][lang()];
-        text(hue, x, ty + 38, { align: 'center', size: narrow ? 10.5 : 12, weight: 600, color: t.muted });
-      });
-
-      // pH-Skala mit Universalindikatorfarben
-      if (show) {
-        const sy = H - (narrow ? 34 : 38);
-        const sx0 = 24;
-        const sx1 = W - 24;
-        const uni = INDS[0]!;
-        const steps = 56;
-        for (let i = 0; i < steps; i++) {
-          const pH = (14 * (i + 0.5)) / steps;
-          g.fillStyle = indColor(uni, pH);
-          g.fillRect(sx0 + ((sx1 - sx0) * i) / steps, sy, (sx1 - sx0) / steps + 0.5, 12);
-        }
-        for (let v = 0; v <= 14; v += narrow ? 2 : 1) text(String(v), sx0 + ((sx1 - sx0) * v) / 14, sy + 25, { align: 'center', size: 10, color: t.muted });
-        const mx = sx0 + ((sx1 - sx0) * s.pH) / 14;
-        g.save();
-        g.fillStyle = t.text;
-        g.beginPath();
-        g.moveTo(mx, sy - 1);
-        g.lineTo(mx - 6, sy - 10);
-        g.lineTo(mx + 6, sy - 10);
-        g.closePath();
-        g.fill();
-        g.restore();
-        const x7 = sx0 + (sx1 - sx0) / 2;
-        text(tx('sauer', 'acidic'), (sx0 + x7) / 2, sy - 6, { align: 'center', size: 11, weight: 700, color: t.series[3] });
-        text(tx('alkalisch', 'alkaline'), (x7 + sx1) / 2, sy - 6, { align: 'center', size: 11, weight: 700, color: t.series[0] });
+      roundRect(g, stage.x, stage.y, stage.w, stage.h, 12);
+      g.clip();
+      const labels = narrow ? 46 : 44;
+      const floor = stage.y + stage.h - labels;
+      drawLabBench(g, { ...stage, top: floor - stage.h * 0.09, theme: t, image: image('bench') });
+      const head = narrow ? 78 : 62;
+      const bottleH = narrow ? Math.min(stage.h * 0.27, 130) : Math.min(stage.h - head - labels - 24, 210);
+      const rackX = narrow ? stage.x + 6 : stage.x + bottleH * 0.62 + 34;
+      const rackRoom = stage.x + stage.w - (narrow ? 6 : 12) - rackX;
+      const rackH = floor - stage.y - head - (narrow ? bottleH + 14 : 12);
+      const rackW = fitTubeRack(5, rackRoom, rackH);
+      if (narrow) {
+        // Wandbrett für die Flasche
+        const sy = stage.y + head + bottleH - 6;
+        const sx = stage.x + stage.w - bottleH * 0.8;
+        g.fillStyle = 'rgba(20,28,40,0.16)';
+        g.fillRect(sx + 6, sy + 10, bottleH, 9);
+        const wood = g.createLinearGradient(0, sy, 0, sy + 11);
+        wood.addColorStop(0, t.dark ? '#a88058' : '#e2b482');
+        wood.addColorStop(1, t.dark ? '#6d4d30' : '#b98452');
+        g.fillStyle = wood;
+        g.fillRect(sx, sy, bottleH, 11);
       }
+      if (narrow) drawBottle(s, stage.x + stage.w - bottleH * 0.34 - 6, stage.y + head + bottleH - 6, bottleH);
+      else drawBottle(s, stage.x + bottleH * 0.31 + 18, floor, bottleH);
+      const spots = drawTubeRack(g, {
+        x: rackX + (rackRoom - rackW) / 2,
+        bottom: floor + (narrow ? 0 : 2),
+        w: rackW,
+        holes: 5,
+        theme: t,
+        image: image('rack'),
+        tube: (i, q) => {
+          const ind = INDS[i]!;
+          drawTestTube(g, { x: q.x, y: q.bottom, h: Math.min(q.h, q.bottom - stage.y - (narrow ? 8 : 44)), w: q.w, theme: t, level: 0.58, liquid: indColor(ind, s.pH) });
+        },
+      });
+      // Namen und Farben unter den Gläsern auf einem hellen Streifen
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.9);
+      g.fillRect(stage.x, stage.y + stage.h - labels + 4, stage.w, labels);
+      const cw = narrow ? (stage.w - 8) / 5 : (spots[1]?.x ?? 0) - (spots[0]?.x ?? 0);
+      INDS.forEach((ind, i) => {
+        const x = narrow ? stage.x + 4 + cw * (i + 0.5) : spots[i]!.x;
+        const long = ind.name[lang()];
+        const nm = narrow || fitSize(long, 12, 700, cw - 6) < 12 ? SHORT[ind.id]![lang()] : long;
+        const y = stage.y + stage.h - labels + 21;
+        text(nm, x, y, { align: 'center', size: fitSize(nm, narrow ? 12 : 13, 700, cw - 3), weight: 700 });
+        const hue = HUE_NAME[mainHue(ind, s.pH)][lang()];
+        text(hue, x, y + 16, { align: 'center', size: 12, weight: 600, color: t.muted });
+      });
+      g.restore();
+
+      // Name der Probe
+      pill(s.name[lang()], stage.x + 10, stage.y + 22, { size: fitSize(s.name[lang()], narrow ? 16 : 19, 700, stage.w - 40), align: 'left' });
+      const info = s.corrosive ? (narrow ? tx('Ätzend: Schutzbrille, Handschuhe!', 'Corrosive: goggles, gloves!') : tx('Achtung, ätzend: Schutzbrille und Handschuhe!', 'Caution, corrosive: goggles and gloves!')) : s.lab ? tx('Laborlösung', 'Lab solution') : tx('aus dem Alltag', 'from everyday life');
+      g.save();
+      g.font = `700 ${fitSize(s.name[lang()], narrow ? 16 : 19, 700, stage.w - 40)}px ${t.font}`;
+      const after = stage.x + 10 + g.measureText(s.name[lang()]).width + 32;
+      g.restore();
+      pill(info, narrow ? stage.x + 10 : after, stage.y + (narrow ? 50 : 22), { size: 12.5, align: 'left', color: s.corrosive ? t.series[3] : t.muted });
+
+      // Ergebnis mit pH-Skala; vorher blass und mit Frage
+      drawCard(g, foot, t, show ? kindColor(s.pH) : t.series[4]!);
+      const line = show ? `pH ≈ ${num(s.pH)} · ${KIND_NAME[k][lang()]}` : narrow ? tx('Sauer, neutral oder alkalisch?', 'Acidic, neutral or alkaline?') : tx('Sauer, neutral oder alkalisch? Schau auf die Farben.', 'Acidic, neutral or alkaline? Look at the colours.');
+      text(line, foot.x + 14, foot.y + 26, { size: fitSize(line, show ? 19 : 16, 800, foot.w - 28), weight: 800, color: show ? kindColor(s.pH) : t.text });
+      phScale(foot, show ? s.pH : null);
     }
 
     /* -------------------------------------------------------------- */
@@ -355,32 +423,41 @@ export default defineSimulation({
       const t = th();
       const s = sampleById(p.probe);
       const narrow = W < 600;
-      const pad = narrow ? 10 : 20;
+      const card: Rect = { x: 8, y: 8, w: W - 16, h: H - 16 };
+      drawCard(g, card, t, t.series[4]!);
+      const pad = narrow ? 22 : 26;
       const labelW = narrow ? 0 : 150;
       const x0 = pad + labelW;
       const x1 = W - pad;
       const X = (pH: number) => x0 + ((x1 - x0) * pH) / 14;
-      const top = narrow ? 30 : 34;
-      const rowH = Math.min(narrow ? 74 : 62, (H - top - 90) / INDS.length);
-      text(tx('pH-Wert', 'pH value'), x0, top - 14, { size: 11, weight: 700, color: t.muted });
-      for (let v = 0; v <= 14; v++) text(String(v), X(v), top, { align: 'center', size: 10.5, color: t.muted });
+      const top = narrow ? 42 : 50;
+      const bottom = H - (narrow ? 100 : 96);
+      const rowH = (bottom - top - 10) / INDS.length;
+      text(tx('pH-Wert', 'pH value'), narrow ? x0 : pad, narrow ? top - 15 : top, { size: 12.5, weight: 700, color: t.muted });
+      for (let v = 0; v <= 14; v += narrow ? 2 : 1) text(String(v), X(v), top, { align: 'center', size: 12, color: t.muted });
       const bars: [number, number][] = [];
       INDS.forEach((ind, i) => {
         const y = top + 10 + i * rowH;
         const barY = narrow ? y + 16 : y + 4;
-        const barH = rowH - (narrow ? 26 : 16);
+        const barH = rowH - (narrow ? 26 : 14);
         bars.push([barY, barY + barH]);
-        if (narrow) text(ind.name[lang()], pad, y + 12, { size: 12, weight: 700 });
-        else text(ind.name[lang()], x0 - 10, barY + barH / 2, { align: 'right', base: 'middle', size: fitSize(ind.name[lang()], 13, 700, labelW - 12), weight: 700 });
-        const steps = 112;
-        for (let k = 0; k < steps; k++) {
-          const pH = (14 * (k + 0.5)) / steps;
-          g.fillStyle = indColor(ind, pH);
-          g.fillRect(X((14 * k) / steps), barY, (x1 - x0) / steps + 0.6, barH);
-        }
+        if (narrow) text(ind.name[lang()], pad, y + 11, { size: 13, weight: 700 });
+        else text(ind.name[lang()], x0 - 10, barY + barH / 2, { align: 'right', base: 'middle', size: fitSize(ind.name[lang()], 14, 700, labelW - 12), weight: 700 });
+        const grad = g.createLinearGradient(x0, 0, x1, 0);
+        for (let k = 0; k <= 112; k++) grad.addColorStop(k / 112, indColor(ind, k / 8));
         g.save();
-        g.strokeStyle = withAlpha(t.text, 0.3);
-        g.strokeRect(x0, barY, x1 - x0, barH);
+        roundRect(g, x0, barY, x1 - x0, barH, Math.min(10, barH / 3));
+        g.fillStyle = grad;
+        g.fill();
+        // Glanz wie bei einem gefüllten Glasrohr
+        const shine = g.createLinearGradient(0, barY, 0, barY + barH);
+        shine.addColorStop(0, 'rgba(255,255,255,0.32)');
+        shine.addColorStop(0.35, 'rgba(255,255,255,0.05)');
+        shine.addColorStop(1, 'rgba(0,0,0,0.1)');
+        g.fillStyle = shine;
+        g.fill();
+        g.strokeStyle = withAlpha(t.text, 0.28);
+        g.stroke();
         g.restore();
         if (ind.range) {
           g.save();
@@ -418,19 +495,43 @@ export default defineSimulation({
       }
       g.stroke();
       g.restore();
+      // Farbe der Probe in jedem Indikator als Tropfen auf der Linie
+      INDS.forEach((ind, i) => {
+        const [a, b] = bars[i]!;
+        g.save();
+        g.beginPath();
+        g.arc(mx, (a + b) / 2, Math.min(11, (b - a) * 0.3), 0, Math.PI * 2);
+        g.fillStyle = indColor(ind, s.pH);
+        g.fill();
+        g.strokeStyle = t.dark ? '#ffffff' : '#1b2430';
+        g.lineWidth = 2.5;
+        g.stroke();
+        g.restore();
+      });
+      // Bereiche und Probe unten
+      const by = yEnd + 6;
+      const area = (a: number, b: number, color: string, label: string) => {
+        g.save();
+        roundRect(g, X(a) + 1, by, X(b) - X(a) - 2, 22, 8);
+        g.fillStyle = withAlpha(color, t.dark ? 0.26 : 0.15);
+        g.fill();
+        g.restore();
+        text(label, (X(a) + X(b)) / 2, by + 11.5, { align: 'center', base: 'middle', size: 13, weight: 700, color });
+      };
+      area(0, 7, t.series[3]!, tx('sauer', 'acidic'));
+      area(7, 14, t.series[0]!, tx('alkalisch', 'alkaline'));
+      pill('neutral', X(7), by + 11, { size: 12, color: t.series[2] });
       const lbl = `${s.name[lang()]} · pH ≈ ${num(s.pH)}`;
-      text(lbl, Math.min(Math.max(mx, pad + 80), W - pad - 80), yEnd + 16, { align: 'center', size: fitSize(lbl, 12.5, 700, 220), weight: 700 });
-      // Bereiche
-      const by = Math.min(H - 26, yEnd + 56);
+      const ls = fitSize(lbl, narrow ? 14 : 16, 700, W - 2 * pad - 60);
       g.save();
-      g.fillStyle = withAlpha(t.series[3]!, 0.15);
-      g.fillRect(x0, by - 14, X(7) - x0 - 2, 20);
-      g.fillStyle = withAlpha(t.series[0]!, 0.15);
-      g.fillRect(X(7) + 2, by - 14, x1 - X(7) - 2, 20);
+      g.font = `700 ${ls}px ${t.font}`;
+      const lw = g.measureText(lbl).width;
       g.restore();
-      text(tx('sauer', 'acidic'), (x0 + X(7)) / 2, by, { align: 'center', size: 12, weight: 700, color: t.series[3] });
-      text(tx('alkalisch', 'alkaline'), (X(7) + x1) / 2, by, { align: 'center', size: 12, weight: 700, color: t.series[0] });
-      text(tx('neutral', 'neutral'), X(7), by + 16, { align: 'center', size: 10.5, weight: 700, color: t.series[2] });
+      const img = image(s.lab ? 'laborflasche' : s.id);
+      const iw = img ? 34 : 0;
+      const lx = Math.min(Math.max(mx - (lw + iw) / 2, pad), W - pad - lw - iw);
+      if (img) drawImageFit(g, img, { x: lx - 4, y: by + 27, w: 34, h: 44 });
+      text(lbl, lx + iw, by + 50, { base: 'middle', size: ls, weight: 700, color: kindColor(s.pH) });
     }
 
     /* -------------------------------------------------------------- */
@@ -479,18 +580,43 @@ export default defineSimulation({
       const s = sampleById(p.probe);
       const narrow = W < 600;
       const ions = ionCounts(s.pH);
-      const zr = narrow ? Math.min(W * 0.4, H * 0.27) : Math.min(H * 0.42, W * 0.25);
-      const zx = narrow ? W / 2 : W * 0.3;
-      const zy = narrow ? zr + 34 : H / 2 + 8;
+      const pad = 8;
+      const stage: Rect = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: Math.round(H * 0.5) } : { x: pad, y: pad, w: Math.round(W * 0.6) - pad, h: H - 2 * pad };
+      const side: Rect = narrow ? { x: pad, y: stage.y + stage.h + 10, w: W - 2 * pad, h: H - pad - stage.y - stage.h - 10 } : { x: stage.x + stage.w + 12, y: pad, w: W - pad - stage.x - stage.w - 12, h: H - 2 * pad };
+      const tone = kindColor(s.pH);
+      drawModelStage(g, stage, t, tone);
+      const zr = Math.min(stage.h / 2 - 14, stage.w * (narrow ? 0.4 : 0.38));
+      const zx = stage.x + stage.w - zr - 14;
+      const zy = stage.y + stage.h / 2;
+      // Flasche, aus der der Tropfen kommt, mit Blick in die Lupe
+      const bh = narrow ? Math.min(stage.h * 0.44, 120) : Math.min(stage.h * 0.44, 190);
+      const bx = stage.x + Math.max(bh * 0.3, (stage.w - 2 * zr - 14) / 2 + (narrow ? -4 : 4));
+      const by = stage.y + stage.h - (narrow ? 14 : 24);
+      g.save();
+      const cone = g.createLinearGradient(bx, 0, zx, 0);
+      cone.addColorStop(0, withAlpha(tone, 0.35));
+      cone.addColorStop(1, withAlpha(tone, 0.06));
+      g.fillStyle = cone;
+      g.beginPath();
+      g.moveTo(bx, by - bh * 0.32);
+      g.lineTo(zx - zr * 0.5, zy - zr * 0.866);
+      g.lineTo(zx - zr * 0.5, zy + zr * 0.866);
+      g.closePath();
+      g.fill();
+      g.restore();
+      drawBottle(s, bx, by, bh);
       // Lupe
       g.save();
       g.beginPath();
       g.arc(zx, zy, zr, 0, Math.PI * 2);
-      g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
+      const water0 = g.createRadialGradient(zx - zr * 0.3, zy - zr * 0.4, zr * 0.1, zx, zy, zr);
+      water0.addColorStop(0, t.dark ? '#21354e' : '#f4faff');
+      water0.addColorStop(1, t.dark ? '#0f1c2e' : '#cfe4f7');
+      g.fillStyle = water0;
       g.fill();
       g.clip();
       const R = rnd(13);
-      const r = zr * 0.075;
+      const r = zr * 0.08;
       const placed: { x: number; y: number }[] = [];
       const spot = (): { x: number; y: number } => {
         for (let k = 0; k < 40; k++) {
@@ -516,7 +642,7 @@ export default defineSimulation({
       const nWater = 20;
       for (let i = 0; i < nWater; i++) {
         const q = spot();
-        g.globalAlpha = 0.3;
+        g.globalAlpha = 0.42;
         water(q.x, q.y, r, R() * Math.PI * 2);
         g.globalAlpha = 1;
       }
@@ -529,15 +655,16 @@ export default defineSimulation({
       ionSpots.forEach((q, i) => (i < ions.h3o ? oxonium(q.x, q.y, r * 1.35) : hydroxide(q.x, q.y, r * 1.35)));
       g.restore();
       g.save();
-      g.strokeStyle = withAlpha(t.text, 0.55);
-      g.lineWidth = 3;
+      g.strokeStyle = t.dark ? '#7d8da3' : '#8794a6';
+      g.lineWidth = 5;
       g.beginPath();
       g.arc(zx, zy, zr, 0, Math.PI * 2);
       g.stroke();
       g.restore();
 
       // Erklärung
-      const area: Rect = narrow ? { x: 14, y: zy + zr + 20, w: W - 28, h: H - zy - zr - 24 } : { x: W * 0.58, y: 30, w: W * 0.4, h: H - 50 };
+      drawCard(g, side, t, tone);
+      const area: Rect = { x: side.x + 14, y: side.y + 6, w: side.w - 28, h: side.h - 12 };
       let y = area.y + 6;
       text(s.name[lang()], area.x, y + 14, { size: fitSize(s.name[lang()], narrow ? 15 : 18, 700, area.w), weight: 700 });
       y += narrow ? 34 : 42;
@@ -556,10 +683,10 @@ export default defineSimulation({
       ];
       for (const [draw, label] of leg) {
         draw();
-        text(label, area.x + lr * 3.4, y, { size: fitSize(label, narrow ? 11.5 : 13, 600, area.w - lr * 3.4), weight: 600 });
+        text(label, area.x + lr * 3.4, y, { size: fitSize(label, 13, 600, area.w - lr * 3.4), weight: 600 });
         y += narrow ? 22 : 28;
       }
-      g.font = `500 ${narrow ? 11.5 : 12.5}px ${t.font}`;
+      g.font = `500 ${narrow ? 12 : 13}px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';

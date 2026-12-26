@@ -1,5 +1,5 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { atomColorsFor, drawLabBench, drawSpecies, type ChemTheme } from '../../../sim-core/chem';
 import {
   boltzmannEntropy,
   checkTask,
@@ -25,6 +25,7 @@ import {
   REACTIONS,
   reactionData,
   rng,
+  speciesLabel,
   spontaneity,
   stepGas,
   TABLE_REACTION_IDS,
@@ -43,6 +44,7 @@ import {
   type ReactionData,
   type ReactionId,
 } from './model';
+import { bare, copies, drawMol, drawSide, glassBox, SHAPES, type Photo } from './molecules';
 import { drawGasBox, drawHBars, drawPhaseBox, drawSolid, drawTrace, drawVBar } from './scene';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -53,6 +55,10 @@ interface Layout {
   main: Rect | null;
   chart: Rect;
   card: Rect | null;
+  /** Zeitverlauf neben der Bühne (breit); sonst unter der Bühne */
+  trace?: Rect;
+  /** Bild des Vorgangs (System in seiner Umgebung) */
+  scene?: Rect;
 }
 const NONE: Rect = { x: 0, y: 0, w: 1, h: 1 };
 
@@ -61,9 +67,10 @@ function layoutFor(mode: Mode, w: number, h: number, quizSide: boolean): Layout 
   const wide = w >= 600 && w / h >= 1.1;
   if (mode === 'teilchen' || mode === 'energie') {
     if (wide) {
-      const sw = Math.round(w * 0.5);
-      const ch = Math.round(h * 0.56);
-      return { main: { x: 0, y: 0, w: sw, h }, chart: { x: sw, y: 0, w: w - sw, h: ch }, card: { x: sw, y: ch, w: w - sw, h: h - ch } };
+      const sw = Math.round(w * 0.63);
+      const mh = Math.round(h * 0.58);
+      const th = Math.round(h * 0.24);
+      return { main: { x: 0, y: 0, w: sw, h: mh }, chart: { x: 0, y: mh, w: sw, h: h - mh }, card: { x: sw, y: 0, w: w - sw, h: h - th }, trace: { x: sw + 8, y: h - th + 4, w: w - sw - 16, h: th - 12 } };
     }
     const sh = Math.round(h * 0.38);
     const ch = Math.round(h * 0.3);
@@ -71,22 +78,33 @@ function layoutFor(mode: Mode, w: number, h: number, quizSide: boolean): Layout 
   }
   if (mode === 'gesamt') {
     if (wide) {
-      const lw = Math.round(w * 0.38);
-      const bh = Math.round(h * 0.5);
-      return { main: { x: 0, y: 0, w: lw, h: bh }, chart: { x: lw, y: 0, w: w - lw, h }, card: { x: 0, y: bh, w: lw, h: h - bh } };
+      const lw = Math.round(w * 0.42);
+      const bh = Math.round(h * 0.52);
+      return { scene: { x: 0, y: 0, w: lw, h: bh }, main: { x: 0, y: bh, w: lw, h: h - bh }, chart: { x: lw, y: 0, w: w - lw, h: Math.round(h * 0.56) }, card: { x: lw, y: Math.round(h * 0.56), w: w - lw, h: h - Math.round(h * 0.56) } };
     }
-    const bh = Math.round(h * 0.27);
-    const ch = Math.round(h * 0.37);
-    return { main: { x: 0, y: 0, w, h: bh }, chart: { x: 0, y: bh, w, h: ch }, card: { x: 0, y: bh + ch, w, h: h - bh - ch } };
+    const bh = Math.round(h * 0.25);
+    const ch = Math.round(h * 0.33);
+    const sw = Math.round(w * 0.46);
+    return { scene: { x: 0, y: 0, w: sw, h: bh }, main: { x: sw, y: 0, w: w - sw, h: bh }, chart: { x: 0, y: bh, w, h: ch }, card: { x: 0, y: bh + ch, w, h: h - bh - ch } };
+  }
+  if (mode === 'reaktion') {
+    if (wide) {
+      const sw = Math.round(w * 0.64);
+      const mh = Math.round(h * 0.46);
+      return { main: { x: 0, y: 0, w: sw, h: mh }, chart: { x: 0, y: mh, w: sw, h: h - mh }, card: { x: sw, y: 0, w: w - sw, h } };
+    }
+    const mh = Math.round(h * 0.27);
+    const ch = Math.round(h * 0.38);
+    return { main: { x: 0, y: 0, w, h: mh }, chart: { x: 0, y: mh, w, h: ch }, card: { x: 0, y: mh + ch, w, h: h - mh - ch } };
   }
   if (mode === 'ueben') {
     if (!quizSide) return { main: null, chart: NONE, card: null };
     if (wide) return { main: null, chart: { x: Math.round(w * 0.56), y: Math.round(h * 0.08), w: Math.round(w * 0.44), h: Math.round(h * 0.8) }, card: null };
     return { main: null, chart: { x: 0, y: Math.round(h * 0.68), w, h: Math.round(h * 0.3) }, card: null };
   }
-  // temperatur, tabelle, reaktion: Diagramm und Karte
+  // temperatur, tabelle: Diagramm und Karte
   if (wide) {
-    const cw = Math.max(240, Math.min(320, Math.round(w * 0.36)));
+    const cw = Math.max(240, Math.round(w * (mode === 'tabelle' ? 0.34 : 0.37)));
     return { main: null, chart: { x: 0, y: 0, w: w - cw, h }, card: { x: w - cw, y: 0, w: cw, h } };
   }
   const ch = Math.round(h * 0.55);
@@ -106,7 +124,7 @@ export default defineSimulation({
   id: 'entropie',
   animated: true,
   animatedIf: (v) => v.mode === 'teilchen' || v.mode === 'energie' || v.mode === 'temperatur',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.42, aspectNarrow: 0.53 },
   params: [
     {
       key: 'mode',
@@ -168,6 +186,32 @@ export default defineSimulation({
     { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.mode === 'ueben' },
     { id: 'next', label: L('Nächste Aufgabe', 'Next task'), visibleIf: (v) => v.mode === 'ueben' },
   ],
+  images: {
+    bench: 'labortisch.webp',
+    'C(s)': 'graphit.webp',
+    'NaCl(s)': 'kochsalz.webp',
+    'H2O(l)': 'wasser.webp',
+    'C2H5OH(l)': 'ethanol.webp',
+    'Fe(s)': 'eisen.webp',
+    'Cu(s)': 'probe-kupfer.webp',
+    'Ag(s)': 'blech-silber.webp',
+    'Na(s)': 'natrium.webp',
+    'MgO(s)': 'magnesiumoxid.webp',
+    'CaO(s)': 'branntkalk.webp',
+    'CuSO4·5H2O(s)': 'kupfersulfat.webp',
+    'NH4NO3(s)': 'ammoniumnitrat.webp',
+    'CaCO3(s)': 'kalkstein.webp',
+    'Al(s)': 'aluminium.webp',
+    'Fe2O3(s)': 'eisenoxid.webp',
+    'C6H12O6(s)': 'traubenzucker.webp',
+    'H2O(s)': 'eiswuerfel.webp',
+    'pot': 'kochtopf.webp',
+    'cold': 'kaeltekompresse.webp',
+    'kiln': 'kalkschachtofen.webp',
+    'flame': 'gasflamme.webp',
+    'thermite': 'thermit.webp',
+    'reactor': 'reaktor.webp',
+  },
   hint: (v) =>
     v.mode === 'teilchen'
       ? L(
@@ -363,6 +407,7 @@ export default defineSimulation({
       const maxW = box.w - 28;
       let y = box.y + 14;
       const bottom = box.y + box.h - 8;
+      const up = surface.width >= 640 ? 1.5 : 0;
       return {
         get y() {
           return y;
@@ -375,22 +420,23 @@ export default defineSimulation({
         bottom,
         // Absätze ganz oder gar nicht: Passt ein Absatz nicht mehr ganz, entfällt er (und alle folgenden)
         head(t: string, color = th().series[0]!) {
-          g.font = `700 13px ${th().font}`;
-          if (y + (countLines(t, maxW) - 1) * 17 + 15 > bottom) {
+          g.font = `700 ${13 + up}px ${th().font}`;
+          if (y + (countLines(t, maxW) - 1) * (17 + up) + 15 > bottom) {
             y = bottom + 1;
             return;
           }
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, 17) + 2;
+          y = wrapText(t, x, y, maxW, 17 + up) + 2 + up * 2;
         },
-        line(t: string, color = th().text, weight = 500, size = 12) {
+        line(t: string, color = th().text, weight = 500, px = 12) {
+          const size = px + up;
           g.font = `${weight} ${size}px ${th().font}`;
           if (y + (countLines(t, maxW) - 1) * size * 1.35 + size > bottom) {
             y = bottom + 1;
             return;
           }
           g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          y = wrapText(t, x, y, maxW, size * 1.35) + up * 2;
         },
       };
     }
@@ -404,10 +450,99 @@ export default defineSimulation({
       return cardWriter(box);
     }
 
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Bild eines Stoffes: Foto, sonst Teilchen in einer Glaskugel, Ion oder Kristall */
+    function substanceIcon(species: string, x: number, y: number, size: number): void {
+      const g = surface.g;
+      const t = th();
+      const img = image(species);
+      if (img) {
+        drawImageFit(g, img, { x: x - size / 2, y: y - size / 2, w: size, h: size });
+        return;
+      }
+      const state = stateOf(species);
+      const key = bare(species);
+      if (state === 'aq') {
+        const label = reactionLabel(species);
+        g.save();
+        g.fillStyle = withAlpha('#5aa9e0', t.dark ? 0.3 : 0.25);
+        g.beginPath();
+        g.arc(x, y, size / 2, 0, 7);
+        g.fill();
+        g.restore();
+        drawSpecies(g, { label, x, y, radius: size * 0.27, colors: atomColorsFor(t), theme: t, showLabel: size >= 46, shadow: true });
+        return;
+      }
+      if (SHAPES[key]) {
+        g.save();
+        const lg = g.createRadialGradient(x - size * 0.15, y - size * 0.2, 2, x, y, size / 2);
+        lg.addColorStop(0, t.dark ? '#2b3b54' : '#ffffff');
+        lg.addColorStop(1, t.dark ? '#16202f' : '#d5e4f3');
+        g.fillStyle = lg;
+        g.strokeStyle = withAlpha(t.muted, 0.6);
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.arc(x, y, size / 2 - 1, 0, 7);
+        g.fill();
+        g.stroke();
+        g.restore();
+        drawMol(g, key, x, y, size * (key === 'C3H8' || key === 'C2H6' ? 0.11 : 0.135), key.length > 3 ? 0 : -0.4, t);
+        return;
+      }
+      if (state === 'l') {
+        // ohne Foto: Becherglas mit farbloser Flüssigkeit
+        const w = size * 0.56;
+        const h = size * 0.74;
+        g.save();
+        roundRect(g, x - w / 2, y - h / 2, w, h, 4);
+        g.fillStyle = withAlpha(t.dark ? '#ffffff' : '#b8cfe2', t.dark ? 0.08 : 0.25);
+        g.fill();
+        roundRect(g, x - w / 2 + 2, y - h * 0.12, w - 4, h * 0.62 - 2, 3);
+        g.fillStyle = withAlpha('#7fb4d8', t.dark ? 0.5 : 0.45);
+        g.fill();
+        g.strokeStyle = withAlpha(t.muted, 0.9);
+        g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(x - w / 2 - 2, y - h / 2);
+        g.lineTo(x - w / 2, y - h / 2 + 3);
+        g.lineTo(x - w / 2, y + h / 2 - 3);
+        g.quadraticCurveTo(x - w / 2, y + h / 2, x - w / 2 + 3, y + h / 2);
+        g.lineTo(x + w / 2 - 3, y + h / 2);
+        g.quadraticCurveTo(x + w / 2, y + h / 2, x + w / 2, y + h / 2 - 3);
+        g.lineTo(x + w / 2, y - h / 2 + 3);
+        g.lineTo(x + w / 2 + 2, y - h / 2);
+        g.stroke();
+        g.restore();
+        return;
+      }
+      // ohne Foto: Häufchen in passender Farbe
+      const tint: Record<string, string> = { 'CuSO4(s)': '#f2f3f1', 'KCl(s)': '#f7f7f5' };
+      g.save();
+      g.beginPath();
+      g.ellipse(x, y + size * 0.24, size * 0.46, size * 0.14, 0, 0, 7);
+      g.fillStyle = t.dark ? '#41546c' : '#d9e6f0';
+      g.fill();
+      g.strokeStyle = withAlpha(t.muted, 0.5);
+      g.stroke();
+      const lg = g.createLinearGradient(x - size * 0.3, y - size * 0.2, x + size * 0.3, y + size * 0.3);
+      lg.addColorStop(0, tint[species] ?? '#f4f4f2');
+      lg.addColorStop(1, '#b9c0c6');
+      g.fillStyle = lg;
+      g.beginPath();
+      g.moveTo(x - size * 0.34, y + size * 0.26);
+      g.quadraticCurveTo(x - size * 0.12, y - size * 0.24, x, y - size * 0.25);
+      g.quadraticCurveTo(x + size * 0.12, y - size * 0.24, x + size * 0.34, y + size * 0.26);
+      g.quadraticCurveTo(x, y + size * 0.36, x - size * 0.34, y + size * 0.26);
+      g.fill();
+      g.restore();
+    }
+
     const stateColor = (state: string) => {
       const s = th().series;
       return state === 'g' ? s[0]! : state === 'l' ? s[5]! : state === 'aq' ? s[4]! : s[3]!;
     };
+    const reactionLabel = (species: string) => speciesLabel(species).replace(/\(aq\)$/, '');
     const stateOf = (species: string) => {
       const m = /\((s|l|g|aq)\)$/.exec(species);
       return m ? m[1]! : 's';
@@ -477,7 +612,7 @@ export default defineSimulation({
         plot.setRangePadded([0, p.q], [0, niceCeil(top * 1.12)], PAD);
       } else if (m === 'temperatur') {
         plot.setAxes({ x: { label: 'T in K', minStep: 50 }, y: { label: 'S in J/(mol·K)', minStep: 20 } });
-        plot.setRangePadded([0, 500], [0, 220], PAD);
+        plot.setRangePadded([0, 500], [0, 240], PAD);
       } else if (m === 'gesamt') {
         const d = reactionData(p.pr as ReactionId);
         const [x0, x1] = gesamtRange(d);
@@ -527,18 +662,18 @@ export default defineSimulation({
     /* Teilchen verteilen                                             */
     /* -------------------------------------------------------------- */
 
-    function drawGasScene(r: Rect): void {
+    function drawGasScene(r: Rect, side?: Rect): void {
       const g = surface.g;
       const t = th();
       const narrow = r.w < 400;
-      const traceH = Math.min(70, Math.max(44, r.h * 0.2));
-      const boxR = { x: r.x + 14, y: r.y + 24, w: r.w - 28, h: r.h - traceH - 44 };
+      const traceH = side ? 0 : Math.min(70, Math.max(44, r.h * 0.2));
+      const boxR = { x: r.x + 14, y: r.y + 28, w: r.w - 28, h: r.h - traceH - (side ? 44 : 50) };
       const n = countLeft(gas);
       drawGasBox(g, t, boxR, gas, p.open, {
         left: `${tx('links', 'left')}: ${n}`,
         right: `${tx('rechts', 'right')}: ${p.n - n}`,
       });
-      drawTrace(g, t, { x: r.x + 14, y: r.y + r.h - traceH - 8, w: r.w - 28, h: traceH }, gasTrace, p.n, p.n / 2, tx('Teilchen links im Lauf der Zeit', 'Particles on the left over time'), t.series[0]!);
+      drawTrace(g, t, side ?? { x: r.x + 14, y: r.y + r.h - traceH - 8, w: r.w - 28, h: traceH }, gasTrace, p.n, p.n / 2, tx('Teilchen links im Lauf der Zeit', 'Particles on the left over time'), t.series[0]!);
       if (!narrow && !p.open) {
         g.save();
         g.font = `700 12px ${t.font}`;
@@ -630,10 +765,10 @@ export default defineSimulation({
     /* Energie verteilen                                              */
     /* -------------------------------------------------------------- */
 
-    function drawSolidScene(r: Rect): void {
+    function drawSolidScene(r: Rect, side?: Rect): void {
       const g = surface.g;
       const t = th();
-      const traceH = Math.min(64, Math.max(40, r.h * 0.18));
+      const traceH = side ? -12 : Math.min(64, Math.max(40, r.h * 0.18));
       const top = { x: r.x + 10, y: r.y + 10, w: r.w - 20, h: r.h - traceH - 26 };
       const wide = top.w > top.h * 1.1;
       const gap = 26;
@@ -692,7 +827,7 @@ export default defineSimulation({
         g.restore();
       }
       const best = mostProbableQA(p.na, p.nb, p.q);
-      drawTrace(g, t, { x: r.x + 10, y: r.y + r.h - traceH - 8, w: r.w - 20, h: traceH }, oscTrace, p.q, best, tx('Quanten in A im Lauf der Zeit', 'Quanta in A over time'), t.series[0]!);
+      drawTrace(g, t, side ?? { x: r.x + 10, y: r.y + r.h - traceH - 8, w: r.w - 20, h: traceH }, oscTrace, p.q, best, tx('Quanten in A im Lauf der Zeit', 'Quanta in A over time'), t.series[0]!);
     }
 
     function drawSolidChart(): void {
@@ -786,12 +921,12 @@ export default defineSimulation({
           [
             [a, 0],
             [b, 0],
-            [b, 220],
-            [a, 220],
+            [b, 240],
+            [a, 240],
           ],
           { fill: withAlpha(col, t.dark ? 0.08 : 0.05) },
         );
-        plot.text((a + b) / 2, 212, label, { color: col, size: 12, weight: 'bold', align: 'center', baseline: 'top' });
+        plot.text((a + b) / 2, 236, label, { color: col, size: 12, weight: 'bold', align: 'center', baseline: 'top' });
       };
       band(0, WATER.Tm, t.series[3]!, tx('Eis', 'Ice'));
       band(WATER.Tm, WATER.Tb, t.series[5]!, tx('Wasser', 'Water'));
@@ -800,11 +935,11 @@ export default defineSimulation({
       // Sprünge beschriften
       const sm = waterEntropy(WATER.Tm).S;
       const sb = waterEntropy(WATER.Tb).S;
-      plot.text(WATER.Tm, sm + WATER_FUSION_ENTROPY / 2, `+${num(WATER_FUSION_ENTROPY)} ${tx('Schmelzen', 'melting')}`, { color: t.text, size: 11, align: 'left', baseline: 'middle', offset: [6, 0] });
+      plot.text(WATER.Tm, sm, `+${num(WATER_FUSION_ENTROPY)} ${tx('Schmelzen', 'melting')}`, { color: t.text, size: 11, align: 'left', baseline: 'top', offset: [6, -4] });
       plot.text(WATER.Tb, sb + WATER_VAPOUR_ENTROPY / 2, `+${num(WATER_VAPOUR_ENTROPY)} ${tx('Verdampfen', 'boiling')}`, { color: t.text, size: 11, align: 'right', baseline: 'middle', offset: [-6, 0] });
       // Tabellenwert bei 298 K
       plot.point(298.15, 70.0, { color: t.series[2], radius: 4, hollow: true });
-      plot.text(298.15, 70.0, 'S°(298 K) = 70,0', { color: t.series[2], size: 11, align: 'left', baseline: 'top', offset: [6, 4] });
+      plot.text(298.15, 70.0, `S°(298 K) = ${num(70)}`, { color: t.series[2], size: 11, align: 'left', baseline: 'top', offset: [12, 6] });
       // aktueller Punkt
       const cur = waterEntropy(p.tk);
       plot.vline(p.tk, { color: withAlpha(t.muted, 0.7), width: 1.2, dash: [4, 4] });
@@ -820,11 +955,29 @@ export default defineSimulation({
       w.head(`${num(p.tk, 0)} K: ${phaseName(cur.phase)}`);
       w.line(`S = ${num(cur.S)} J/(mol·K)`, t.series[1]!, 800, 14);
       // Teilchenbild
-      const box = { x: w.x, y: w.y + 2, w: Math.min(w.maxW, 150), h: 64 };
-      if (box.y + box.h + 40 < w.bottom) {
-        drawPhaseBox(surface.g, t, box, cur.phase, p.tk, phaseT);
-        w.y = box.y + box.h + 8;
+      const hh = Math.min(170, Math.max(84, r.h * 0.27));
+      const half = (w.maxW - 10) / 2;
+      const g = surface.g;
+      const left: Rect = { x: w.x, y: w.y + 2, w: half, h: hh };
+      g.save();
+      roundRect(g, left.x, left.y, left.w, left.h, 8);
+      g.clip();
+      if (cur.phase === 'g') {
+        const img = image('pot');
+        if (img) {
+          const k = Math.max(left.w / img.width, left.h / img.height);
+          g.drawImage(img, left.x + (left.w - img.width * k) / 2, left.y + (left.h - img.height * k) / 2, img.width * k, img.height * k);
+        } else drawLabBench(g, { ...left, top: left.y + left.h * 0.7, theme: t, image: null });
+      } else {
+        drawLabBench(g, { ...left, top: left.y + left.h * 0.62, theme: t, image: image('bench') });
+        const img = image(cur.phase === 's' ? 'H2O(s)' : 'H2O(l)');
+        if (img) drawImageFit(g, img, { x: left.x + 6, y: left.y + left.h * 0.1, w: left.w - 12, h: left.h * 0.82 });
       }
+      g.restore();
+      drawPhaseBox(g, t, { x: w.x + half + 10, y: left.y, w: half, h: hh }, cur.phase, p.tk, phaseT);
+      g.textAlign = 'left';
+      g.textBaseline = 'top';
+      w.y = left.y + hh + 8;
       w.line(tx('So setzt sich S zusammen:', 'How S builds up:'), t.text, 700);
       const sIce = waterEntropy(Math.min(p.tk, WATER.Tm)).S;
       w.line(tx(`Eis von 0 K an: ${num(sIce)} (davon 3,4 Restentropie)`, `Ice from 0 K: ${num(sIce)} (3.4 of it residual entropy)`), t.series[3]!, 500, 11);
@@ -861,6 +1014,7 @@ export default defineSimulation({
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'top';
+      if (r.w < 420) g.font = `700 11.5px ${t.font}`;
       g.fillText(tx('Verdampfungsentropie ΔS = ΔH / T(Siede) in J/(mol·K)', 'Entropy of vaporisation ΔS = ΔH / T(boil) in J/(mol·K)'), r.x + 14, r.y + 10);
       g.restore();
       drawHBars(g, t, { x: r.x + 10, y: r.y + 48, w: r.w - 20, h: r.h - 60 }, bars, {
@@ -923,7 +1077,7 @@ export default defineSimulation({
         g,
         t,
         { x: r.x + 10, y: r.y + 34, w: r.w - 20, h: r.h - 44 },
-        items.map((i) => ({ label: i.label, sub: i.name[ctx.lang], value: i.S, color: stateColor(stateOf(i.species)), hidden })),
+        items.map((i) => ({ label: i.label, sub: i.name[ctx.lang], value: i.S, color: stateColor(stateOf(i.species)), hidden, icon: (x: number, y: number, size: number) => substanceIcon(i.species, x, y, size) })),
         { min: minS < 0 ? niceCeil(-minS * 1.1) * -1 : 0, max: niceCeil(maxS * 1.15), unit: '', format: (v) => num(v) },
       );
     }
@@ -1094,6 +1248,45 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Teilchen vorher und nachher: Aus der Zahl der Gasteilchen folgt meist das Vorzeichen von ΔrS° */
+    function drawBeforeAfter(r: Rect, d: ReactionData): void {
+      const g = surface.g;
+      const t = th();
+      const arrow = r.w < 420 ? 34 : 56;
+      const bw = (r.w - 16 - arrow) / 2;
+      const m = copies(d.reactants, d.products);
+      const boxes: [Rect, ReactionData['reactants'], string][] = [
+        [{ x: r.x + 8, y: r.y + 30, w: bw, h: r.h - 38 }, d.reactants, tx('vorher', 'before')],
+        [{ x: r.x + 8 + bw + arrow, y: r.y + 30, w: bw, h: r.h - 38 }, d.products, tx('nachher', 'after')],
+      ];
+      for (const [box, list, label] of boxes) {
+        drawSide(g, box, list, m, t, image);
+        const gas = list.filter((x) => x.state === 'g').reduce((s, x) => s + x.coef * m, 0);
+        g.save();
+        g.font = `700 13px ${t.font}`;
+        g.fillStyle = t.text;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(`${label}: ${gas} ${gas === 1 ? tx('Gasteilchen', 'gas particle') : tx('Gasteilchen', 'gas particles')}`, box.x + box.w / 2, r.y + 17);
+        g.restore();
+      }
+      const ax = r.x + 8 + bw;
+      const ay = r.y + 30 + (r.h - 38) / 2;
+      g.save();
+      g.fillStyle = t.series[0]!;
+      g.beginPath();
+      g.moveTo(ax + 7, ay - 5);
+      g.lineTo(ax + arrow - 20, ay - 5);
+      g.lineTo(ax + arrow - 20, ay - 13);
+      g.lineTo(ax + arrow - 6, ay);
+      g.lineTo(ax + arrow - 20, ay + 13);
+      g.lineTo(ax + arrow - 20, ay + 5);
+      g.lineTo(ax + 7, ay + 5);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+
     function drawReactionCard(r: Rect): void {
       const t = th();
       const d = reactionData(p.rx as ReactionId);
@@ -1131,6 +1324,92 @@ export default defineSimulation({
     /* System und Umgebung                                            */
     /* -------------------------------------------------------------- */
 
+    /** Foto des Vorgangs: Vorgang → Bildschlüssel (füllend oder freigestellt) */
+    const PROCESS_PHOTO: Partial<Record<ReactionId, string>> = { nh3: 'reactor', caco3: 'kiln', ch4: 'flame', glucose: 'C6H12O6(s)', nh4no3: 'cold', nacl: 'NaCl(s)', vap: 'pot', cuso4: 'CuSO4·5H2O(s)', thermite: 'thermite', freeze: 'H2O(s)' };
+
+    /** Das System (Bild) in seiner Umgebung; Pfeile zeigen, wohin die Wärme fließt */
+    function drawSurroundings(r: Rect, d: ReactionData): void {
+      const g = surface.g;
+      const t = th();
+      const out = d.dH < 0;
+      const box: Rect = { x: r.x + 8, y: r.y + 8, w: r.w - 16, h: r.h - 16 };
+      const warm = '#e8622c';
+      const cold = '#2f86d6';
+      const heat = out ? warm : cold;
+      const strength = Math.min(1, Math.abs(d.dH) / 60);
+      g.save();
+      roundRect(g, box.x, box.y, box.w, box.h, 12);
+      g.clip();
+      const cx = box.x + box.w / 2;
+      const cy = box.y + box.h / 2 + 8;
+      const rg = g.createRadialGradient(cx, cy, 10, cx, cy, box.w * 0.62);
+      rg.addColorStop(0, withAlpha(heat, 0.18 + 0.4 * strength));
+      rg.addColorStop(1, withAlpha(heat, 0.05));
+      g.fillStyle = t.dark ? '#121a28' : '#f4f7fb';
+      g.fillRect(box.x, box.y, box.w, box.h);
+      g.fillStyle = rg;
+      g.fillRect(box.x, box.y, box.w, box.h);
+      const small = box.w < 240;
+      const side = Math.min(box.w - (small ? 60 : 130), box.h - (small ? 52 : 72));
+      const sys: Rect = { x: cx - side / 2, y: cy - side / 2, w: side, h: side };
+      const key = PROCESS_PHOTO[d.id];
+      const img = key ? image(key) : null;
+      if (img) {
+        g.save();
+        roundRect(g, sys.x, sys.y, sys.w, sys.h, 10);
+        g.clip();
+        if (key === 'pot' || key === 'thermite') {
+          const k = Math.max(sys.w / img.width, sys.h / img.height);
+          g.drawImage(img, cx - (img.width * k) / 2, cy - (img.height * k) / 2, img.width * k, img.height * k);
+        } else {
+          g.fillStyle = key === 'flame' ? '#101622' : t.dark ? '#22304a' : '#ffffff';
+          g.fillRect(sys.x, sys.y, sys.w, sys.h);
+          drawImageFit(g, img, { x: sys.x + 5, y: sys.y + 5, w: sys.w - 10, h: sys.h - 10 });
+        }
+        g.restore();
+      } else {
+        glassBox(g, sys, t);
+        drawSide(g, sys, d.products, copies(d.reactants, d.products), t, image);
+      }
+      g.strokeStyle = t.series[0]!;
+      g.lineWidth = 2.5;
+      roundRect(g, sys.x, sys.y, sys.w, sys.h, 10);
+      g.stroke();
+      // Wärmepfeile: exotherm nach außen, endotherm nach innen
+      const len = Math.min(small ? 20 : 44, (box.w - side) / 2 - 8);
+      const thick = small ? 4 : 5 + 5 * strength;
+      for (const dir of [-1, 1])
+        for (const dy of small ? [0] : [-side * 0.24, side * 0.24]) {
+          const near = cx + dir * (side / 2 + 4);
+          const far = near + dir * len;
+          const [from, to] = out ? [near, far] : [far, near];
+          const sg = Math.sign(to - from);
+          const y = cy + dy;
+          g.fillStyle = heat;
+          g.beginPath();
+          g.moveTo(from, y - thick / 2);
+          g.lineTo(to - sg * thick * 1.6, y - thick / 2);
+          g.lineTo(to - sg * thick * 1.6, y - thick * 1.4);
+          g.lineTo(to, y);
+          g.lineTo(to - sg * thick * 1.6, y + thick * 1.4);
+          g.lineTo(to - sg * thick * 1.6, y + thick / 2);
+          g.lineTo(from, y + thick / 2);
+          g.closePath();
+          g.fill();
+        }
+      const fs = 12;
+      g.font = `700 ${fs}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'top';
+      g.fillStyle = t.dark ? '#ffd0a8' : '#8a4208';
+      g.fillText(tx('Umgebung', 'Surroundings'), cx, box.y + 8);
+      g.fillStyle = t.text;
+      g.textBaseline = 'bottom';
+      if (!small) g.fillText(out ? tx('System gibt Wärme an die Umgebung ab', 'System gives heat to the surroundings') : tx('System nimmt Wärme aus der Umgebung auf', 'System takes heat from the surroundings'), cx, box.y + box.h - 7);
+      else g.fillText(out ? tx('gibt Wärme ab', 'gives off heat') : tx('nimmt Wärme auf', 'takes up heat'), cx, box.y + box.h - 5);
+      g.restore();
+    }
+
     function drawTotalBars(r: Rect): void {
       const g = surface.g;
       const t = th();
@@ -1152,7 +1431,7 @@ export default defineSimulation({
       const gap = (area.w - 3 * bw) / 4;
       const bars: [number, string, string][] = [
         [v.sys, t.series[0]!, tx('System', 'System')],
-        [v.surr, t.series[3]!, tx('Umgebung', 'Surround.')],
+        [v.surr, t.series[3]!, r.w < 230 ? tx('Umgeb.', 'Surr.') : tx('Umgebung', 'Surround.')],
         [v.total, v.total > 0 ? t.series[2]! : t.series[1]!, tx('gesamt', 'total')],
       ];
       g.save();
@@ -1392,11 +1671,11 @@ export default defineSimulation({
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'teilchen') {
-          drawGasScene(lo.main!);
+          drawGasScene(lo.main!, lo.trace);
           drawGasChart();
           if (lo.card) drawGasCard(lo.card);
         } else if (m === 'energie') {
-          drawSolidScene(lo.main!);
+          drawSolidScene(lo.main!, lo.trace);
           drawSolidChart();
           if (lo.card) drawSolidCard(lo.card);
         } else if (m === 'temperatur') {
@@ -1411,9 +1690,11 @@ export default defineSimulation({
           drawTableChart(lo.chart);
           if (lo.card) drawTableCard(lo.card);
         } else if (m === 'reaktion') {
+          drawBeforeAfter(lo.main!, reactionData(p.rx as ReactionId));
           drawStacks(lo.chart, reactionData(p.rx as ReactionId), p.gs && !revealed);
           if (lo.card) drawReactionCard(lo.card);
         } else {
+          drawSurroundings(lo.scene!, reactionData(p.pr as ReactionId));
           drawTotalBars(lo.main!);
           drawTotalChart();
           if (lo.card) drawTotalCard(lo.card);

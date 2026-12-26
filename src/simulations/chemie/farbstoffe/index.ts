@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
+import { drawSphere, type ChemTheme } from '../../../sim-core/chem';
 import {
   absorbance,
   baseFraction,
@@ -34,7 +34,7 @@ type Mode = 'konjugation' | 'farbstoff' | 'indikator' | 'ueben';
  */
 export default defineSimulation({
   id: 'farbstoffe',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
   images: {
     carotin: 'karotten.webp',
     chlorophyll: 'blatt.webp',
@@ -255,32 +255,165 @@ export default defineSimulation({
           else g.lineTo(A.X(l), yy);
         }
         g.strokeStyle = s.color;
-        g.lineWidth = 2.4;
+        g.lineWidth = 2.8;
         g.setLineDash(s.dash ? [6, 4] : []);
         g.stroke();
       }
       g.restore();
     }
 
-    /** Reagenzglas mit Lösung in der wahrgenommenen Farbe */
-    function tube(cx: number, top: number, w: number, h: number, color: [number, number, number]): void {
+    type Box = { x: number; y: number; w: number; h: number };
+
+    /**
+     * Lichtweg: Lampe, weißes Licht, Küvette mit Lösung, durchgelassenes Licht
+     * auf einem Schirm. Darunter je ein Farbband: Was ankommt und was übrig bleibt.
+     */
+    function lightPath(b: Box, bands: Band[]): void {
       const g = surface.g;
-      const t = th();
+      const small = b.w < 480;
+      const col = perceivedColor(bands);
       g.save();
-      g.beginPath();
-      g.moveTo(cx - w / 2, top);
-      g.lineTo(cx - w / 2, top + h - w / 2);
-      g.arc(cx, top + h - w / 2, w / 2, Math.PI, 0, true);
-      g.lineTo(cx + w / 2, top);
-      g.save();
+      roundRect(g, b.x, b.y, b.w, b.h, 12);
       g.clip();
-      g.fillStyle = rgbStr(color);
-      g.fillRect(cx - w / 2, top + h * 0.3, w, h);
-      g.restore();
-      g.strokeStyle = t.text;
-      g.lineWidth = 2;
+      const back = g.createLinearGradient(0, b.y, 0, b.y + b.h);
+      back.addColorStop(0, '#1a2234');
+      back.addColorStop(0.72, '#2b364d');
+      back.addColorStop(0.74, '#141a28');
+      back.addColorStop(1, '#0d121d');
+      g.fillStyle = back;
+      g.fillRect(b.x, b.y, b.w, b.h);
+      const strip = small ? 11 : 15;
+      const stripY = b.y + b.h - strip - 12;
+      const ch = Math.min(stripY - b.y - (small ? 34 : 44), b.w * 0.36);
+      const cw = Math.max(40, Math.min(ch * 0.52, b.w * 0.17));
+      const floor = stripY - (small ? 22 : 28);
+      const cx = b.x + b.w * 0.47;
+      const by = floor - ch * 0.42;
+      const bh = ch * 0.34;
+      const lampX = b.x + (small ? 34 : 58);
+      const screenX = b.x + b.w - (small ? 30 : 48);
+      // Strahl vor der Küvette
+      const inBeam = g.createLinearGradient(lampX, 0, cx - cw / 2, 0);
+      inBeam.addColorStop(0, 'rgba(255,255,255,0.95)');
+      inBeam.addColorStop(1, 'rgba(255,255,255,0.75)');
+      g.fillStyle = inBeam;
+      g.fillRect(lampX, by - bh / 2, cx - cw / 2 - lampX, bh);
+      // Strahl danach
+      const outBeam = g.createLinearGradient(cx + cw / 2, 0, screenX, 0);
+      outBeam.addColorStop(0, rgbStr(col, 0.9));
+      outBeam.addColorStop(1, rgbStr(col, 0.65));
+      g.fillStyle = outBeam;
+      g.fillRect(cx + cw / 2, by - bh / 2, screenX - cx - cw / 2, bh);
+      // Lampe mit Lichtschein dahinter
+      const lh = bh * 1.5;
+      const halo = g.createRadialGradient(lampX, by, 0, lampX, by, lh);
+      halo.addColorStop(0, 'rgba(255,250,225,0.75)');
+      halo.addColorStop(1, 'rgba(255,250,225,0)');
+      g.fillStyle = halo;
+      g.fillRect(lampX - lh, by - lh, lh * 2, lh * 2);
+      const lw = small ? 34 : 54;
+      const metal = g.createLinearGradient(0, by - lh / 2, 0, by + lh / 2);
+      metal.addColorStop(0, '#5d6878');
+      metal.addColorStop(0.3, '#cfd6e0');
+      metal.addColorStop(1, '#3c4553');
+      g.fillStyle = metal;
+      roundRect(g, lampX - lw, by - lh * 0.36, lw, lh * 0.72, 5);
+      g.fill();
+      g.beginPath();
+      g.moveTo(lampX - lw * 0.35, by - lh * 0.36);
+      g.lineTo(lampX, by - lh / 2);
+      g.lineTo(lampX, by + lh / 2);
+      g.lineTo(lampX - lw * 0.35, by + lh * 0.36);
+      g.closePath();
+      g.fill();
+      // Schirm mit Lichtfleck
+      g.fillStyle = '#e9ecf1';
+      roundRect(g, screenX, by - ch * 0.42, small ? 12 : 17, ch * 0.84, 3);
+      g.fill();
+      const spot = g.createRadialGradient(screenX, by, 0, screenX, by, bh);
+      spot.addColorStop(0, rgbStr(col, 0.85));
+      spot.addColorStop(1, rgbStr(col, 0));
+      g.fillStyle = spot;
+      g.fillRect(screenX - bh, by - bh, bh + (small ? 12 : 17), bh * 2);
+      g.fillStyle = rgbStr(col);
+      roundRect(g, screenX, by - bh / 2, small ? 12 : 17, bh, 2);
+      g.fill();
+      // Küvette
+      const top = floor - ch;
+      const liq = top + ch * 0.17;
+      const body = g.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+      const shade = (k: number): string => rgbStr([Math.round(col[0] * k), Math.round(col[1] * k), Math.round(col[2] * k)], 0.94);
+      body.addColorStop(0, shade(0.82));
+      body.addColorStop(0.3, shade(1));
+      body.addColorStop(1, shade(0.86));
+      g.fillStyle = body;
+      g.fillRect(cx - cw / 2, liq, cw, floor - liq);
+      g.fillStyle = 'rgba(255,255,255,0.35)';
+      g.fillRect(cx - cw / 2, liq, cw, 2.5);
+      g.fillStyle = 'rgba(255,255,255,0.12)';
+      g.fillRect(cx - cw / 2, by - bh / 2, cw, bh);
+      g.strokeStyle = 'rgba(214,232,250,0.9)';
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.moveTo(cx - cw / 2, top);
+      g.lineTo(cx - cw / 2, floor);
+      g.lineTo(cx + cw / 2, floor);
+      g.lineTo(cx + cw / 2, top);
       g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.4)';
+      roundRect(g, cx - cw * 0.36, top + ch * 0.08, Math.max(3, cw * 0.07), ch * 0.8, 2);
+      g.fill();
+      // Farbbänder: vorher und nachher
+      const x1 = b.x + 14;
+      const w1 = cx - cw / 2 - 12 - x1;
+      const x2 = cx + cw / 2 + 12;
+      const w2 = b.x + b.w - 14 - x2;
+      const band = (x: number, w: number, keep: (l: number) => number): void => {
+        const f = g.createLinearGradient(x, 0, x + w, 0);
+        for (let l = 380; l <= 750; l += 10) {
+          const [r0, g0, b0] = wavelengthRGB(l);
+          const k = keep(l);
+          f.addColorStop((l - 380) / 370, `rgb(${Math.round(r0 * 255 * k)},${Math.round(g0 * 255 * k)},${Math.round(b0 * 255 * k)})`);
+        }
+        g.fillStyle = f;
+        roundRect(g, x, stripY, w, strip, 4);
+        g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.35)';
+        g.lineWidth = 1;
+        g.stroke();
+      };
+      band(x1, w1, () => 1);
+      band(x2, w2, (l) => 10 ** -absorbance(bands, l));
       g.restore();
+      const fs = small ? 12 : 13;
+      text(tx('weißes Licht', 'white light'), x1, stripY - 6, { size: fs, weight: 700, color: '#ffffff' });
+      text(tx('kommt durch', 'gets through'), b.x + b.w - 14, stripY - 6, { size: fs, weight: 700, color: '#ffffff', align: 'right' });
+    }
+
+    /** Karte mit Überschrift; liefert die Grundlinie der ersten Textzeile */
+    function card(b: Box, color: string, title: string, fs = 15): number {
+      drawCard(surface.g, b, th(), color);
+      return para(title, b.x + 14, b.y + 24, b.w - 28, fs, { weight: 800, color }) + 2;
+    }
+
+    /** Aufteilung: links Lichtweg und Spektrum, rechts (Handy: unten) die Karten */
+    function layout(W: number, H: number, stageH: number, specH: number): { stage: Box; spec: Box; side: Box; pad: number; narrow: boolean } {
+      const narrow = W < 600;
+      const pad = narrow ? 8 : 12;
+      const w = narrow ? W - 2 * pad : Math.round(W * 0.61) - pad;
+      const sh = narrow ? H * stageH : (H - 3 * pad) * 0.5;
+      const stage: Box = { x: pad, y: pad, w, h: sh };
+      const spec: Box = { x: pad, y: 2 * pad + sh, w, h: narrow ? H * specH : H - 3 * pad - sh };
+      const side: Box = narrow
+        ? { x: pad, y: spec.y + spec.h + pad, w, h: H - spec.y - spec.h - 2 * pad }
+        : { x: 2 * pad + w, y: pad, w: W - w - 3 * pad, h: H - 2 * pad };
+      return { stage, spec, side, pad, narrow };
+    }
+
+    function specCard(b: Box, sets: { bands: Band[]; color: string; dash?: boolean }[], legend = 0): void {
+      drawCard(surface.g, b, th(), th().series[0]!);
+      const fs = 12;
+      spectrum(b.x + 34, b.y + 26, b.w - 48, b.h - 26 - 2 * fs - 14 - legend, sets, fs);
     }
 
     function colorText(bands: Band[], x: number, y: number, w: number, fs: number, given?: number, known?: Dye['colors']): number {
@@ -298,107 +431,106 @@ export default defineSimulation({
     /* Konjugation                                                    */
     /* -------------------------------------------------------------- */
 
-    function drawConjugation(W: number, H: number): void {
+    /** Polyenkette mit Kugeln und leuchtender π-Wolke */
+    function chain(n: number, b: Box): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
-      const n = Math.round(p.n);
-      const bands = polyeneBands(n);
-      // Kette
-      const cw = narrow ? W - 32 : W * 0.6;
       const atoms = 2 * n;
-      const step = Math.min(narrow ? 26 : 34, (cw - 20) / Math.max(1, atoms - 1));
-      const x0 = 16 + (cw - step * (atoms - 1)) / 2;
-      const yc = narrow ? 44 : 56;
-      const dy = step * 0.5;
-      const pts = Array.from({ length: atoms }, (_, i) => [x0 + i * step, yc + (i % 2 ? -dy : dy)] as [number, number]);
+      const step = Math.min(44, (b.w - 40) / Math.max(1, atoms - 1), b.h * 1.1);
+      const dy = Math.min(step * 0.3, b.h * 0.19);
+      const x0 = b.x + (b.w - step * (atoms - 1)) / 2;
+      const yc = b.y + b.h / 2;
+      const rad = Math.max(4, Math.min(11, step * 0.27, b.h * 0.13));
+      const pts = Array.from({ length: atoms }, (_, i) => [x0 + i * step, yc + (i % 2 ? -dy : dy)] as const);
       g.save();
-      g.strokeStyle = t.text;
-      g.lineWidth = 2;
+      const cloud = g.createLinearGradient(0, yc - dy - rad * 2.4, 0, yc + dy + rad * 2.4);
+      cloud.addColorStop(0, withAlpha(t.series[0]!, 0.05));
+      cloud.addColorStop(0.5, withAlpha(t.series[0]!, 0.38));
+      cloud.addColorStop(1, withAlpha(t.series[0]!, 0.05));
+      g.fillStyle = cloud;
+      roundRect(g, x0 - rad * 2, yc - dy - rad * 2.2, step * (atoms - 1) + rad * 4, 2 * dy + rad * 4.4, dy + rad * 2.2);
+      g.fill();
       g.lineCap = 'round';
       for (let i = 0; i + 1 < atoms; i++) {
         const [ax, ay] = pts[i]!;
         const [bx, by] = pts[i + 1]!;
-        g.beginPath();
-        g.moveTo(ax, ay);
-        g.lineTo(bx, by);
-        g.stroke();
-        if (i % 2 === 0) {
-          // Doppelbindung: zweite Linie zur Innenseite
-          const len = Math.hypot(bx - ax, by - ay);
-          const nx = (-(by - ay) / len) * 4.5 * (i % 4 === 0 ? 1 : -1);
-          const ny = ((bx - ax) / len) * 4.5 * (i % 4 === 0 ? 1 : -1);
-          g.strokeStyle = t.series[0]!;
+        const len = Math.hypot(bx - ax, by - ay);
+        const dbl = i % 2 === 0;
+        for (const q of dbl ? [-1, 1] : [0]) {
+          const o = q * Math.max(1.8, rad * 0.36);
+          const nx = (-(by - ay) / len) * o;
+          const ny = ((bx - ax) / len) * o;
+          g.strokeStyle = dbl ? t.series[0]! : t.text;
+          g.lineWidth = Math.max(1.6, rad * 0.3);
           g.beginPath();
-          g.moveTo(ax + nx + (bx - ax) * 0.15, ay + ny + (by - ay) * 0.15);
-          g.lineTo(bx + nx - (bx - ax) * 0.15, by + ny - (by - ay) * 0.15);
+          g.moveTo(ax + nx, ay + ny);
+          g.lineTo(bx + nx, by + ny);
           g.stroke();
-          g.strokeStyle = t.text;
         }
       }
-      // π-Wolke
-      g.fillStyle = withAlpha(t.series[0]!, 0.1);
-      roundRect(g, pts[0]![0] - 10, yc - dy - 12, pts[atoms - 1]![0] - pts[0]![0] + 20, 2 * dy + 24, 14);
-      g.fill();
+      for (const [x, y] of pts) drawSphere(g, x, y, rad, t.dark ? '#8b94a3' : '#3d4654', { dark: t.dark });
       g.restore();
-      text(tx(`${n} konjugierte C=C · ${2 * n} π-Elektronen`, `${n} conjugated C=C · ${2 * n} π electrons`), 16 + cw / 2, yc + dy + 30, { size: fs + 1, weight: 700, align: 'center' });
+    }
 
-      // Energieniveaus
-      const lx = narrow ? 18 : W * 0.66;
-      const ly = narrow ? yc + dy + 62 : 44;
-      const lw = narrow ? W * 0.4 : W * 0.2;
-      const lh = narrow ? H * 0.3 : H * 0.48;
+    function drawConjugation(W: number, H: number): void {
+      const g = surface.g;
+      const t = th();
+      const n = Math.round(p.n);
+      const bands = polyeneBands(n);
+      const lm = polyeneLambda(n);
+      const { stage, spec, side, pad, narrow } = layout(W, H, 0.27, 0.27);
+      lightPath(stage, bands);
+      specCard(spec, [{ bands, color: t.series[0]! }]);
+      // Kette
+      const chainH = narrow ? 84 : Math.round(side.h * 0.24);
+      const cb: Box = { ...side, h: chainH };
+      drawCard(g, cb, t, t.series[0]!);
+      text(tx(`${n} konjugierte C=C · ${2 * n} π-Elektronen`, `${n} conjugated C=C · ${2 * n} π electrons`), cb.x + cb.w / 2, cb.y + 22, { size: narrow || n > 9 ? 12.5 : 14, weight: 800, align: 'center' });
+      chain(n, { x: cb.x + 8, y: cb.y + 26, w: cb.w - 16, h: chainH - 30 });
+      // Energieniveaus und Ergebnis
+      const rest = side.h - chainH - pad;
+      const eb: Box = narrow
+        ? { x: side.x, y: cb.y + chainH + pad, w: Math.round(side.w * 0.56), h: rest }
+        : { x: side.x, y: cb.y + chainH + pad, w: side.w, h: Math.round(rest * 0.62) };
+      const rb: Box = narrow
+        ? { x: eb.x + eb.w + pad, y: eb.y, w: side.w - eb.w - pad, h: rest }
+        : { x: side.x, y: eb.y + eb.h + pad, w: side.w, h: rest - eb.h - pad };
+      card(eb, t.series[4]!, tx('Energie der π-Orbitale', 'Energy of π orbitals'), narrow ? 13 : 15);
       const { levels, homo } = boxLevels(n);
       const top = levels[levels.length - 1]!;
       const first = Math.max(0, homo - 3);
       const bottom = levels[first]!;
+      const ly = eb.y + 48;
+      const lh = eb.h - 66;
       const Ly = (e: number) => ly + lh - ((e - bottom) / (top - bottom)) * lh;
-      text(tx('Energie der π-Orbitale', 'energy of π orbitals'), lx, ly - 14, { size: fs, weight: 700 });
+      const lx = eb.x + 58;
+      const lw = eb.w - 58 - (narrow ? 72 : 118);
       g.save();
       levels.forEach((e, k) => {
         if (k < first) return;
         const yy = Ly(e);
-        g.strokeStyle = k === homo || k === homo + 1 ? t.series[0]! : t.muted;
-        g.lineWidth = k === homo || k === homo + 1 ? 2.4 : 1.4;
+        const main = k === homo || k === homo + 1;
+        g.strokeStyle = main ? t.series[0]! : withAlpha(t.muted, 0.7);
+        g.lineWidth = main ? 4 : 2;
+        g.lineCap = 'round';
         g.beginPath();
-        g.moveTo(lx + 42, yy);
-        g.lineTo(lx + lw - 10, yy);
+        g.moveTo(lx, yy);
+        g.lineTo(lx + lw, yy);
         g.stroke();
-        if (k <= homo) {
-          g.fillStyle = t.text;
-          for (const s of [-1, 1]) {
-            g.beginPath();
-            g.arc(lx + 42 + (lw - 52) / 2 + s * 6, yy - 0.5, 2.6, 0, Math.PI * 2);
-            g.fill();
-          }
-        }
+        if (k <= homo) for (const s of [-1, 1]) drawSphere(g, lx + lw / 2 + s * 8, yy - 1, 4.6, t.series[3]!, { dark: t.dark });
       });
       g.restore();
       const yH = Ly(levels[homo]!);
       const yL = Ly(levels[homo + 1]!);
-      const lm = polyeneLambda(n);
-      arrowV(lx + lw - 2, yH, yL, lm >= 380 ? lightRGB(lm) : t.muted);
-      text('HOMO', lx, yH + 4, { size: fs - 1, weight: 700, color: t.series[0] });
-      text('LUMO', lx, yL + 4, { size: fs - 1, weight: 700, color: t.series[0] });
-      text(`ΔE = ${num(photonEV(lm), 2)} eV`, lx + lw + 6, (yH + yL) / 2 + 4, { size: fs, weight: 700 });
-
-      // Spektrum und Glas
-      const sx = narrow ? 44 : 50;
-      const sy = narrow ? ly + lh + 30 : yc + dy + 66;
-      const sw = narrow ? W - sx - 16 : W * 0.6 - sx;
-      const sh = narrow ? H - sy - 2 * fs - 16 : H - sy - 2 * fs - 16;
-      spectrum(sx, sy, sw, sh, [{ bands, color: t.series[0]! }], fs);
-      const col = perceivedColor(bands);
-      const tcx = narrow ? W - 30 : W * 0.7;
-      const tty = narrow ? ly - 10 : ly + lh + 30;
-      const tw = narrow ? 30 : 40;
-      const thh = narrow ? 80 : 100;
-      tube(tcx, tty, tw, thh, col);
+      arrowV(lx + lw + 12, yH, yL, lm >= 380 ? lightRGB(lm) : t.muted);
+      text('HOMO', eb.x + 12, yH + 4, { size: 12, weight: 700, color: t.series[0] });
+      text('LUMO', eb.x + 12, yL + 4, { size: 12, weight: 700, color: t.series[0] });
       if (narrow) {
-        const cx0 = lx + lw + 6;
-        colorText(bands, cx0, (yH + yL) / 2 + 26, tcx - tw / 2 - cx0 - 8, fs - 0.5, lm);
-      } else colorText(bands, tcx + tw / 2 + 12, tty + 14, W - tcx - tw / 2 - 20, fs, lm);
+        text('ΔE =', lx + lw + 20, (yH + yL) / 2 - 4, { size: 12, weight: 700 });
+        text(`${num(photonEV(lm), 2)} eV`, lx + lw + 20, (yH + yL) / 2 + 11, { size: 12, weight: 700 });
+      } else text(`ΔE = ${num(photonEV(lm), 2)} eV`, lx + lw + 24, (yH + yL) / 2 + 4, { size: 13, weight: 700 });
+      drawCard(g, rb, t, t.series[2]!);
+      colorText(bands, rb.x + 12, rb.y + 26, rb.w - 22, narrow ? 13 : 14, lm);
     }
 
     function arrowV(x: number, y1: number, y2: number, color: string): void {
@@ -426,36 +558,26 @@ export default defineSimulation({
 
     function drawDye(W: number, H: number): void {
       const t = th();
-      const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
+      const g = surface.g;
       const d = dyeById(p.fs);
-      const sx = narrow ? 44 : 50;
-      const sy = 30;
-      const sw = narrow ? W - sx - 16 : W * 0.62 - sx;
-      const sh = narrow ? H * 0.5 : H - sy - 2 * fs - 20;
-      spectrum(sx, sy, sw, sh, [{ bands: d.bands, color: t.series[0]! }], fs);
-      const col = perceivedColor(d.bands);
-      const bx = narrow ? 18 : W * 0.68;
-      const by = narrow ? sy + sh + 2 * fs + 28 : 30;
-      const tw = narrow ? 34 : 44;
-      const thh = narrow ? 90 : 120;
-      tube(bx + tw / 2, by, tw, thh, col);
-      const tx0 = bx + tw + 16;
-      const tw2 = W - tx0 - 14;
-      let y = para(d.name[lang()], tx0, by + 14, tw2, fs + 2, { weight: 700 });
-      y = colorText(d.bands, tx0, y + 2, tw2, fs, undefined, d.colors);
-      y = Math.max(y + 6, by + thh + 20);
-      y = para(d.note[lang()], bx, y, narrow ? W - 36 : W - bx - 14, fs + 0.5);
-      if (!narrow) y = para(tx('Die Farbe des Glases ist berechnet: weißes Licht minus das, was laut Spektrum absorbiert wird.', 'The colour of the tube is calculated: white light minus what the spectrum absorbs.'), bx, y + 6, W - bx - 14, fs, { color: t.muted });
-      // Foto: Woher stammt der Farbstoff? Nur wenn unter dem Text Platz bleibt
+      const { stage, spec, side, narrow } = layout(W, H, 0.3, 0.32);
+      lightPath(stage, d.bands);
+      specCard(spec, [{ bands: d.bands, color: t.series[0]! }]);
+      drawCard(g, side, t, t.series[3]!);
+      // Foto: Woher stammt der Farbstoff?
       const src = ctx.images.get(d.id) as (CanvasImageSource & { width: number; height: number }) | null;
-      if (src) {
-        const room = H - y - 10;
-        const ps = Math.min(room, narrow ? W - 36 : W - bx - 14, 130);
-        if (ps >= 44) {
-          drawImageFit(surface.g, src, { x: narrow ? W - 18 - ps : bx + (W - bx - 14 - ps) / 2, y: y + 6 + (room - ps) / 2, w: ps, h: ps });
-        }
-      }
+      const has = !!src && src.width > 0;
+      const pic: Box = narrow
+        ? { x: side.x + side.w - side.w * 0.34 - 8, y: side.y + 10, w: side.w * 0.34, h: Math.min(side.h - 20, 130) }
+        : { x: side.x + 14, y: side.y + 14, w: side.w - 28, h: side.h * 0.42 };
+      if (has) drawImageFit(g, src, pic, 'contain');
+      const x = side.x + 14;
+      const w = narrow && has ? pic.x - x - 8 : side.w - 28;
+      let y = narrow || !has ? side.y + 26 : pic.y + pic.h + 30;
+      y = para(d.name[lang()], x, y, w, narrow ? 15 : 17, { weight: 800 });
+      y = colorText(d.bands, x, y + 1, w, narrow ? 13 : 14, undefined, d.colors);
+      y = para(d.note[lang()], x, y + 4, w, narrow ? 12.5 : 14);
+      if (!narrow && side.y + side.h - y > 62) para(tx('Die Farbe ist berechnet: weißes Licht minus das, was laut Spektrum absorbiert wird.', 'The colour is calculated: white light minus what the spectrum absorbs.'), x, y + 6, w, 12, { color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -465,67 +587,86 @@ export default defineSimulation({
     function drawIndicator(W: number, H: number): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
       const ind = indicatorById(p.ind);
       const f = baseFraction(ind.pKs, p.ph);
       const bands = indicatorBands(ind, p.ph);
-      const sx = narrow ? 44 : 50;
-      const sy = 30;
-      const sw = narrow ? W - sx - 16 : W * 0.62 - sx;
-      const sh = narrow ? H * 0.38 : H * 0.55;
-      spectrum(
-        sx,
-        sy,
-        sw,
-        sh,
+      const { stage, spec, side, pad, narrow } = layout(W, H, 0.215, 0.295);
+      lightPath(stage, bands);
+      const legH = narrow ? 40 : 22;
+      specCard(
+        spec,
         [
-          { bands: ind.acid, color: withAlpha(t.series[3]!, 0.6), dash: true },
-          { bands: ind.base, color: withAlpha(t.series[1]!, 0.6), dash: true },
+          { bands: ind.acid, color: withAlpha(t.series[3]!, 0.75), dash: true },
+          { bands: ind.base, color: withAlpha(t.series[1]!, 0.75), dash: true },
           { bands, color: t.series[0]! },
         ],
-        fs,
+        legH,
       );
-      // Legende
-      let ly = sy + sh + 2 * fs + 22;
+      // Legende unter dem Diagramm
       const items: [string, string][] = [
         [t.series[3]!, `${tx('Säureform', 'acid form')} (${ind.acidName[lang()]})`],
         [t.series[1]!, `${tx('Basenform', 'base form')} (${ind.baseName[lang()]})`],
-        [t.series[0]!, tx('Mischung beim gewählten pH', 'mixture at the chosen pH')],
+        [t.series[0]!, tx('Mischung', 'mixture')],
       ];
-      for (const [c, s] of items) {
-        g.save();
-        g.fillStyle = c;
-        g.fillRect(sx, ly - 8, 20, 4);
-        g.restore();
-        text(s, sx + 28, ly - 3, { size: fs, weight: 500 });
-        ly += fs * 1.5;
-      }
-      // Anteil-Balken
-      const bw = sw;
-      const by = ly + 6;
+      let lx = spec.x + 16;
+      let ly = spec.y + spec.h - legH + 8;
       g.save();
-      g.fillStyle = withAlpha(t.series[3]!, 0.5);
-      g.fillRect(sx, by, bw * (1 - f), 14);
-      g.fillStyle = withAlpha(t.series[1]!, 0.5);
-      g.fillRect(sx + bw * (1 - f), by, bw * f, 14);
+      g.font = `600 12px ${t.font}`;
+      for (const [c, s] of items) {
+        const w = 26 + g.measureText(s).width;
+        if (lx + w > spec.x + spec.w - 8) {
+          lx = spec.x + 16;
+          ly += 18;
+        }
+        g.fillStyle = c;
+        roundRect(g, lx, ly - 6, 18, 4, 2);
+        g.fill();
+        text(s, lx + 24, ly, { size: 12, weight: 600 });
+        lx += w + 14;
+      }
       g.restore();
-      text(`${num((1 - f) * 100, 0)} % HInd`, sx + 4, by + 30, { size: fs, weight: 600 });
-      text(`${num(f * 100, 0)} % Ind⁻`, sx + bw, by + 30, { size: fs, weight: 600, align: 'right' });
-      // Glas
-      const col = perceivedColor(bands);
-      const bx = narrow ? 18 : W * 0.68;
-      const ty = narrow ? by + 48 : 30;
-      const tw = narrow ? 30 : 44;
-      const thh = narrow ? 80 : 120;
-      tube(bx + tw / 2, ty, tw, thh, col);
-      const tx0 = bx + tw + 16;
-      const tw2 = W - tx0 - 14;
-      let y = para(`${ind.name[lang()]} · pH ${num(p.ph, 1)}`, tx0, ty + 14, tw2, fs + 2, { weight: 700 });
-      y = para(`pKs = ${num(ind.pKs, 1)}`, tx0, y, tw2, fs, { color: t.muted, weight: 600 });
-      y = colorText(bands, tx0, y + 2, tw2, fs);
-      y = Math.max(y + 6, ty + thh + 18);
-      para(ind.why[lang()], narrow ? tx0 : bx, y, narrow ? tw2 : W - bx - 14, fs);
+      // Farbe über den ganzen pH-Bereich
+      const upH = narrow ? Math.round(side.h * 0.5) : Math.round(side.h * 0.46);
+      const up: Box = { ...side, h: upH };
+      const low: Box = { ...side, y: side.y + upH + pad, h: side.h - upH - pad };
+      let y = card(up, t.series[2]!, `${ind.name[lang()]} · pH ${num(p.ph, 1)}`, narrow ? 15 : 17);
+      const x = up.x + 16;
+      const w = up.w - 32;
+      const sh = narrow ? 24 : 40;
+      y -= narrow ? 8 : 0;
+      g.save();
+      roundRect(g, x, y, w, sh, 7);
+      g.clip();
+      for (let i = 0; i < 56; i++) {
+        g.fillStyle = rgbStr(perceivedColor(indicatorBands(ind, (i / 55) * 14)));
+        g.fillRect(x + (i / 56) * w, y, w / 56 + 1, sh);
+      }
+      g.restore();
+      const mx = x + (p.ph / 14) * w;
+      g.save();
+      g.strokeStyle = t.text;
+      g.lineWidth = 2.5;
+      roundRect(g, mx - 5, y - 4, 10, sh + 8, 4);
+      g.stroke();
+      g.restore();
+      for (const v of [0, 7, 14]) text(`pH ${v}`, x + (v / 14) * w, y + sh + 17, { size: 12, color: t.muted, align: v === 0 ? 'left' : v === 14 ? 'right' : 'center' });
+      y += sh + (narrow ? 36 : 44);
+      // Anteile beider Formen
+      const bh = narrow ? 14 : 20;
+      g.save();
+      roundRect(g, x, y - bh + 4, w, bh, 6);
+      g.clip();
+      g.fillStyle = withAlpha(t.series[3]!, 0.75);
+      g.fillRect(x, y - bh, w * (1 - f), bh + 6);
+      g.fillStyle = withAlpha(t.series[1]!, 0.75);
+      g.fillRect(x + w * (1 - f), y - bh, w * f, bh + 6);
+      g.restore();
+      text(`${num((1 - f) * 100, 0)} % HInd`, x, y + 20, { size: 13, weight: 700 });
+      text(`pKs = ${num(ind.pKs, 1)}`, x + w / 2, y + 20, { size: 12, color: t.muted, align: 'center' });
+      text(`${num(f * 100, 0)} % Ind⁻`, x + w, y + 20, { size: 13, weight: 700, align: 'right' });
+      drawCard(g, low, t, t.series[0]!);
+      const yy = colorText(bands, low.x + 14, low.y + 25, low.w - 28, narrow ? 13 : 14);
+      para(ind.why[lang()], low.x + 14, yy + (narrow ? 0 : 6), low.w - 28, narrow ? 12 : 14);
     }
 
     /* -------------------------------------------------------------- */

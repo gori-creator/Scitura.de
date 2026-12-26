@@ -28,7 +28,9 @@ export function drawSplint(v: View, x1: number, y1: number, x2: number, y2: numb
   g.translate(x1, y1);
   g.rotate(ang);
   if (img) {
-    drawImageFit(g, img, { x: 0, y: -th * 1.6, w: len, h: th * 3.2 });
+    // Foto der Länge nach auf den ganzen Span strecken (sonst Lücke zur Glut)
+    const hh = Math.max(th * 1.5, Math.min(th * 3.2, (len * img.height) / Math.max(1, img.width)));
+    g.drawImage(img, 0, -hh / 2, len, hh);
   } else {
     // Ersatz: Holzleiste mit Maserung, Spitze verkohlt
     roundRect(g, 0, -th / 2, len, th, th * 0.3);
@@ -133,7 +135,7 @@ export function drawCandle(v: View, x: number, y: number, h: number, flame: numb
     g.beginPath();
     g.moveTo(x, wickY);
     const t = v.still ? 0 : v.time;
-    for (let i = 1; i <= 10; i++) g.lineTo(x + Math.sin(i * 0.8 + t * 2) * 5, wickY - i * 5);
+    for (let i = 1; i <= 10; i++) g.lineTo(x + Math.sin(i * 0.8 + t * 2) * Math.min(5, h * 0.06), wickY - i * Math.min(5, h * 0.045));
     g.stroke();
     g.restore();
   }
@@ -446,7 +448,7 @@ export function oxygenGauge(v: View, cx: number, cy: number, rad: number, o2: nu
   // Beschriftung
   for (const x of [0, 25]) {
     const angx = a(x);
-    label(v, `${x} %`, cx + Math.cos(angx) * rad * 1.35, cy + Math.sin(angx) * rad * 1.35 + 8, { size: 11, align: 'center', color: v.th.muted });
+    label(v, `${x} %`, cx + Math.cos(angx) * Math.max(rad * 1.35, rad + 17), cy + Math.sin(angx) * rad * 1.35 + 8, { size: 11, align: 'center', color: v.th.muted });
   }
   const lAng = a(limit);
   const markX = cx + Math.cos(lAng) * (rad + 4);

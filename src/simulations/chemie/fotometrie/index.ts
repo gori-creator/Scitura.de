@@ -55,7 +55,7 @@ export default defineSimulation({
     mblau: 'methylenblau.webp',
     bonbons: 'gelbe-bonbons.webp',
   },
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
   params: [
     {
       key: 'mode',
@@ -268,23 +268,37 @@ export default defineSimulation({
     }
 
     /** Küvette (Draufsicht von der Seite) mit Lösung */
-    function cuvette(x: number, y: number, w: number, h: number, E: number): void {
+    function cuvette(x: number, y: number, w: number, h: number, E: number, dark = false): void {
       const g = surface.g;
       const t = th();
       const a = Math.min(0.92, 0.1 + 0.85 * (1 - 10 ** -(E * 0.9)));
       g.save();
-      g.fillStyle = withAlpha(dye().color, a);
+      // heller Glaskörper, damit die Farbe auch auf dunklem Grund stimmt
+      g.fillStyle = 'rgba(244,248,253,0.92)';
       g.fillRect(x, y + h * 0.18, w, h * 0.82);
-      g.strokeStyle = t.text;
-      g.lineWidth = 2;
+      const f = g.createLinearGradient(x, 0, x + w, 0);
+      f.addColorStop(0, withAlpha(dye().color, Math.min(1, a * 1.08)));
+      f.addColorStop(0.35, withAlpha(dye().color, a * 0.9));
+      f.addColorStop(1, withAlpha(dye().color, Math.min(1, a * 1.08)));
+      g.fillStyle = f;
+      g.fillRect(x, y + h * 0.18, w, h * 0.82);
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.fillRect(x, y + h * 0.18, w, 2);
+      g.strokeStyle = dark ? 'rgba(214,232,250,0.95)' : mixGlass(t);
+      g.lineWidth = 2.4;
+      g.lineJoin = 'round';
       g.beginPath();
       g.moveTo(x, y);
       g.lineTo(x, y + h);
       g.lineTo(x + w, y + h);
       g.lineTo(x + w, y);
       g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.5)';
+      roundRect(g, x + w * 0.12, y + h * 0.08, Math.max(2, w * 0.07), h * 0.84, 2);
+      g.fill();
       g.restore();
     }
+    const mixGlass = (t: ChemTheme): string => (t.dark ? 'rgba(200,220,242,0.9)' : '#5b7894');
 
     /** Extinktion der Lösung am Maximum (für die Farbe) */
     const eMaxFor = (pct: number, d: number) => extinction(dye().eps, molar(pct), d);
@@ -600,21 +614,26 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
+      const fs = 12;
       const D = dye();
       const cm = molar(p.c);
       const Eat = (l: number) => extinction(epsilon(D, l), cm, 1);
       const Emax = Math.max(0.05, extinction(D.eps, cm, 1));
       const yMax = Math.max(0.5, Math.ceil(Emax * 1.15 * 4) / 4);
-      const px = narrow ? 44 : 52;
-      const pw = narrow ? W - px - 16 : W * 0.6 - px;
-      const ph = narrow ? H * 0.42 : H - 120;
-      const A = axes(px, 34, pw, ph, [380, 750], [0, yMax], [400, 450, 500, 550, 600, 650, 700, 750], ticks(yMax), tx('Wellenlänge λ in nm', 'wavelength λ in nm'), tx('Extinktion E (d = 1 cm)', 'absorbance A (d = 1 cm)'), fs, (v) => num(v, 0), (v) => num(v, yMax <= 1 ? 2 : 1));
+      const m0 = narrow ? 8 : 12;
+      const left: Rect = narrow ? { x: m0, y: m0, w: W - 2 * m0, h: H * 0.5 } : { x: m0, y: m0, w: W * 0.61 - m0, h: H - 2 * m0 };
+      const right: Rect = narrow ? { x: m0, y: left.y + left.h + m0, w: W - 2 * m0, h: H - left.h - 3 * m0 } : { x: left.x + left.w + m0, y: m0, w: W - left.w - 3 * m0, h: H - 2 * m0 };
+      drawCard(g, left, t, t.series[0]!);
+      drawCard(g, right, t, D.color);
+      const px = left.x + 46;
+      const pw = left.w - 62;
+      const ph = left.h - 104;
+      const A = axes(px, left.y + 34, pw, ph, [380, 750], [0, yMax], [400, 450, 500, 550, 600, 650, 700, 750], ticks(yMax), tx('Wellenlänge λ in nm', 'wavelength λ in nm'), tx('Extinktion E (d = 1 cm)', 'absorbance A (d = 1 cm)'), fs, (v) => num(v, 0), (v) => num(v, yMax <= 1 ? 2 : 1));
       // Regenbogenband unter der Achse
       const bandY = A.y0 + A.h + 2 * fs + 14;
       for (let l = 380; l < 750; l += 2) {
         g.fillStyle = rgb(l);
-        g.fillRect(A.X(l), bandY, A.X(l + 2) - A.X(l) + 0.6, 10);
+        g.fillRect(A.X(l), bandY, A.X(l + 2) - A.X(l) + 0.6, 14);
       }
       // Fläche unter dem Spektrum
       g.save();
@@ -662,7 +681,7 @@ export default defineSimulation({
         return w;
       };
       // Beschriftung bleibt im Bild: rechts vom Punkt, sonst links; passt λmax einzeilig nirgends, kommt es in eine zweite Zeile
-      const place = (w: number): CanvasTextAlign | null => (lx + 8 + w <= W - 8 ? 'left' : lx - 8 - w >= 8 ? 'right' : null);
+      const place = (w: number): CanvasTextAlign | null => (lx + 8 + w <= left.x + left.w - 8 ? 'left' : lx - 8 - w >= 8 ? 'right' : null);
       const whole = near ? `${eTxt}  ${lmTxt}` : eTxt;
       const one = place(mw(whole));
       if (one) text(whole, lx + (one === 'left' ? 8 : -8), ly0, { size: fsL, weight: 700, align: one });
@@ -676,19 +695,18 @@ export default defineSimulation({
       if (Math.abs(l - D.lmax) > 25) text(`λmax = ${D.lmax} nm`, A.X(D.lmax), A.Y(Math.min(yMax, Emax)) - 10, { size: fs, weight: 600, color: t.muted, align: 'center' });
 
       // rechte Seite: Küvette und Erklärung
-      const bx = narrow ? 18 : W * 0.64;
-      const by = narrow ? bandY + 30 : 40;
-      const bw = narrow ? W - 36 : W * 0.34;
-      const cw = narrow ? 52 : 64;
-      const ch = narrow ? 70 : 92;
+      const bx = right.x + 14;
+      const bw = right.w - 28;
+      const by = para(D.name[lang()], bx, right.y + 26, bw, narrow ? 16 : 18, { weight: 800 }) - 8;
+      const cw = narrow ? 62 : 84;
+      const ch = narrow ? 74 : 112;
       cuvette(bx, by, cw, ch, Emax);
       const tx0 = bx + cw + 14;
       const tw = bw - cw - 14;
       let y = by + 14;
-      y = para(D.name[lang()], tx0, y, tw, fs + 2, { weight: 700 }) + 2;
-      y = para(`${tx('Konzentration', 'concentration')}: ${cText(p.c)}`, tx0, y, tw, fs, { color: t.muted });
+      y = para(`${tx('Konzentration', 'concentration')}: ${cText(p.c)}`, tx0, y, tw, 13, { color: t.muted });
       y = Math.max(y + 8, by + ch + 22);
-      const fs2 = narrow ? 12.5 : 13.5;
+      const fs2 = narrow ? 13 : 14.5;
       g.save();
       g.font = `600 ${fs2}px ${t.font}`;
       g.fillStyle = t.text;
@@ -696,7 +714,8 @@ export default defineSimulation({
       g.fillText(tx('absorbiert vor allem:', 'absorbs mainly:'), bx, y);
       y += fs2 * 1.4;
       g.fillStyle = rgb(D.lmax);
-      g.fillRect(bx, y - fs2 + 1, 26, fs2);
+      roundRect(g, bx, y - fs2 + 1, 26, fs2 + 1, 4);
+      g.fill();
       g.fillStyle = t.text;
       g.fillText(`${D.absorbs[lang()]} (${D.lmax} nm)`, bx + 34, y);
       y += fs2 * 1.6;
@@ -705,7 +724,8 @@ export default defineSimulation({
       g.fillText(g.measureText(seeLong).width <= bw ? seeLong : tx('man sieht:', 'you see:'), bx, y);
       y += fs2 * 1.4;
       g.fillStyle = D.color;
-      g.fillRect(bx, y - fs2 + 1, 26, fs2);
+      roundRect(g, bx, y - fs2 + 1, 26, fs2 + 1, 4);
+      g.fill();
       g.fillStyle = t.text;
       g.fillText(D.colorName[lang()], bx + 34, y);
       g.restore();
@@ -716,12 +736,12 @@ export default defineSimulation({
           : Math.abs(l - D.lmax) <= 6
             ? tx('Am Maximum ist die Messung am empfindlichsten.', 'The measurement is most sensitive at the maximum.')
             : tx('Gemessen wird meist bei λmax: Dort ist ε am größten.', 'Measurements are usually taken at λmax: ε is largest there.');
-      y = para(note, bx, y, bw, fs, { color: t.muted });
+      y = para(note, bx, y, bw, narrow ? 12.5 : 13.5, { color: t.muted });
       // Foto des festen Ausgangsstoffs (nie der Lösung: deren Farbe wird berechnet), nur wenn Platz bleibt
       const ph0 = DYE_PHOTOS[D.id];
-      const room = H - y - 12;
+      const room = right.y + right.h - y - 10;
       if (ph0 && room >= 76) {
-        const hh = Math.min(room, 104);
+        const hh = Math.min(room, 170);
         drawPhotoRow(g, [{ img: ctx.images.get(ph0.key), caption: ph0.cap[lang()] }], { x: bx, y: y + 4, w: bw, h: hh }, { theme: t, maxTile: hh * 1.5 });
       }
     }
@@ -734,7 +754,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
+      const fs = 12;
       const D = dye();
       const l = lam();
       const eps = epsilon(D, l);
@@ -742,112 +762,148 @@ export default defineSimulation({
       const Em = apparent(Et);
       const T = transmission(Em);
 
-      // Strahlengang
-      const top = narrow ? 14 : 18;
-      const sh = narrow ? H * 0.24 : H * 0.34;
-      const midY = top + sh * 0.5;
-      const lampX = 18;
-      const lampR = narrow ? 13 : 17;
-      const gx = W * 0.2;
-      const cx = W * 0.47;
-      const cw = Math.min(W * 0.16, 26 * p.d + 10);
-      const dx = W - (narrow ? 70 : 110);
-      const beamH = narrow ? 14 : 18;
-      // Lampe
+      // Strahlengang auf dunkler Messbank
+      const m0 = narrow ? 8 : 12;
+      const bench: Rect = { x: m0, y: m0, w: W - 2 * m0, h: narrow ? H * 0.3 : H * 0.42 };
       g.save();
-      g.fillStyle = withAlpha('#ffe9a8', 0.9);
-      g.beginPath();
-      g.arc(lampX + lampR, midY, lampR, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = t.text;
-      g.lineWidth = 1.5;
-      g.stroke();
-      // weißes Licht zum Gitter
-      g.fillStyle = withAlpha(t.text, 0.12);
-      g.fillRect(lampX + 2 * lampR, midY - beamH / 2, gx - lampX - 2 * lampR, beamH);
-      // Monochromator (Prisma)
-      const pr = narrow ? 18 : 24;
+      roundRect(g, bench.x, bench.y, bench.w, bench.h, 12);
+      g.clip();
+      const floor = bench.y + bench.h * 0.8;
+      const back = g.createLinearGradient(0, bench.y, 0, bench.y + bench.h);
+      back.addColorStop(0, '#1a2234');
+      back.addColorStop(0.8, '#2b364d');
+      back.addColorStop(0.805, '#141a28');
+      back.addColorStop(1, '#0d121d');
+      g.fillStyle = back;
+      g.fillRect(bench.x, bench.y, bench.w, bench.h);
+      const ch = bench.h * 0.52;
+      const midY = floor - ch * 0.45;
+      const beamH = narrow ? 18 : 28;
+      const lampX = bench.x + (narrow ? 36 : 74);
+      const gx = bench.x + bench.w * 0.27;
+      const cx = bench.x + bench.w * 0.48;
+      const cw = Math.min(bench.w * 0.2, (narrow ? 26 : 44) * p.d + 8);
+      const dw = narrow ? 66 : 112;
+      const dx = bench.x + bench.w - dw - (narrow ? 8 : 18);
+      const pr = narrow ? 24 : 40;
+      // weißes Licht bis zum Prisma
+      g.fillStyle = 'rgba(255,255,255,0.88)';
+      g.fillRect(lampX, midY - beamH / 2, gx - lampX, beamH);
+      // Farbfächer und ausgewählter Strahl
+      const slit = gx + pr * 1.55;
+      for (let k = 0; k < 24; k++) {
+        // Violett wird am stärksten zur Basis des Prismas hin abgelenkt: liegt unten
+        const l0 = 390 + (23 - k) * 14.5;
+        const y0 = midY - pr * 0.95 + (k * pr * 1.9) / 24;
+        g.fillStyle = rgb(l0, 0.85);
+        g.beginPath();
+        g.moveTo(gx + pr * 0.2, midY - 2);
+        g.lineTo(slit, y0);
+        g.lineTo(slit, y0 + (pr * 1.9) / 24 + 0.7);
+        g.lineTo(gx + pr * 0.2, midY + 2);
+        g.fill();
+      }
+      const body = g.createLinearGradient(gx - pr, midY - pr, gx + pr, midY + pr);
+      body.addColorStop(0, 'rgba(225,238,252,0.75)');
+      body.addColorStop(0.5, 'rgba(170,200,232,0.4)');
+      body.addColorStop(1, 'rgba(225,238,252,0.6)');
       g.beginPath();
       g.moveTo(gx, midY - pr);
-      g.lineTo(gx + pr * 1.1, midY + pr * 0.8);
-      g.lineTo(gx - pr * 1.1, midY + pr * 0.8);
+      g.lineTo(gx + pr, midY + pr * 0.8);
+      g.lineTo(gx - pr, midY + pr * 0.8);
       g.closePath();
-      g.fillStyle = withAlpha(t.series[0]!, 0.12);
+      g.fillStyle = body;
       g.fill();
-      g.strokeStyle = t.text;
+      g.strokeStyle = 'rgba(232,243,255,0.9)';
+      g.lineWidth = 1.6;
       g.stroke();
-      // kleiner Fächer
-      for (let k = 0; k < 7; k++) {
-        const ll = 400 + k * 55;
-        g.strokeStyle = rgb(ll, 0.7);
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(gx + pr * 0.4, midY);
-        g.lineTo(gx + pr * 1.6, midY - pr * 0.9 + k * pr * 0.3);
-        g.stroke();
-      }
-      // einfarbiger Strahl bis Küvette
-      g.fillStyle = rgb(l, 0.85);
-      g.fillRect(gx + pr * 1.6, midY - beamH / 2, cx - gx - pr * 1.6, beamH);
+      // Spalt: lässt nur die gewählte Farbe durch
+      g.fillStyle = '#76808f';
+      g.fillRect(slit, midY - pr * 1.05, narrow ? 4 : 6, pr * 1.05 - beamH / 2);
+      g.fillRect(slit, midY + beamH / 2, narrow ? 4 : 6, pr * 1.05 - beamH / 2);
+      g.fillStyle = rgb(l, 0.95);
+      g.fillRect(slit, midY - beamH / 2, cx - slit, beamH);
       // nach der Küvette abgeschwächt
-      g.fillStyle = rgb(l, 0.85 * Math.max(0.03, T));
+      g.fillStyle = rgb(l, 0.95 * Math.max(0.03, T));
       g.fillRect(cx + cw, midY - beamH / 2, dx - cx - cw, beamH);
-      g.restore();
-      cuvette(cx, midY - sh * 0.38, cw, sh * 0.76, eMaxFor(p.c, p.d));
-      // Schichtdicke
-      g.save();
-      g.strokeStyle = t.muted;
-      g.lineWidth = 1;
-      const dy = midY + sh * 0.38 + 8;
-      g.beginPath();
-      g.moveTo(cx, dy);
-      g.lineTo(cx + cw, dy);
-      g.stroke();
-      g.restore();
-      text(`d = ${num(p.d, 1)} cm`, cx + cw / 2, dy + fs + 3, { size: fs, weight: 600, align: 'center' });
-      // Detektor
-      const dw = narrow ? 52 : 88;
-      g.save();
-      g.fillStyle = withAlpha(t.text, 0.08);
-      roundRect(g, dx, midY - sh * 0.3, dw, sh * 0.6, 6);
+      // Lampe mit Lichtschein dahinter
+      const halo = g.createRadialGradient(lampX, midY, 0, lampX, midY, beamH * 2);
+      halo.addColorStop(0, 'rgba(255,250,225,0.8)');
+      halo.addColorStop(1, 'rgba(255,250,225,0)');
+      g.fillStyle = halo;
+      g.fillRect(lampX - beamH * 2, midY - beamH * 2, beamH * 4, beamH * 4);
+      const metal = g.createLinearGradient(0, midY - beamH, 0, midY + beamH);
+      metal.addColorStop(0, '#5d6878');
+      metal.addColorStop(0.3, '#d3dae3');
+      metal.addColorStop(1, '#3c4553');
+      g.fillStyle = metal;
+      const lw = narrow ? 28 : 56;
+      roundRect(g, lampX - lw, midY - beamH * 0.6, lw, beamH * 1.2, 5);
       g.fill();
-      g.strokeStyle = t.text;
-      g.lineWidth = 1.5;
-      g.stroke();
+      g.beginPath();
+      g.moveTo(lampX - lw * 0.35, midY - beamH * 0.6);
+      g.lineTo(lampX, midY - beamH * 0.95);
+      g.lineTo(lampX, midY + beamH * 0.95);
+      g.lineTo(lampX - lw * 0.35, midY + beamH * 0.6);
+      g.closePath();
+      g.fill();
+      cuvette(cx, floor - ch, cw, ch, eMaxFor(p.c, p.d), true);
+      // Detektor mit Anzeige
+      const dh = ch * 1.05;
+      const box = g.createLinearGradient(0, floor - dh, 0, floor);
+      box.addColorStop(0, '#e6eaf0');
+      box.addColorStop(1, '#aab3c0');
+      g.fillStyle = box;
+      roundRect(g, dx, floor - dh, dw, dh, 8);
+      g.fill();
+      g.fillStyle = '#101724';
+      g.fillRect(dx - 3, midY - beamH * 0.7, 7, beamH * 1.4);
+      const lcd: Rect = { x: dx + 9, y: floor - dh + 9, w: dw - 18, h: Math.min(dh * 0.48, 48) };
+      g.fillStyle = '#0c1f17';
+      roundRect(g, lcd.x, lcd.y, lcd.w, lcd.h, 5);
+      g.fill();
       g.restore();
-      text(tx('Detektor', 'detector'), dx + dw / 2, midY - sh * 0.3 - 6, { size: fs, weight: 600, align: 'center' });
-      text(`${num(T * 100, T < 0.1 ? 1 : 0)} %`, dx + dw / 2, midY + 5, { size: narrow ? 13 : 17, weight: 800, align: 'center' });
-      text(tx('Lampe', 'lamp'), lampX + lampR, midY - lampR - 6, { size: fs, weight: 600, align: 'center' });
-      text(`${l} nm`, gx, midY + pr * 0.8 + fs + 6, { size: fs, weight: 600, align: 'center' });
-      text('I₀', (gx + pr * 1.6 + cx) / 2, midY - beamH / 2 - 6, { size: fs + 1, weight: 700, align: 'center' });
-      text('I', (cx + cw + dx) / 2, midY - beamH / 2 - 6, { size: fs + 1, weight: 700, align: 'center' });
+      const white = '#ffffff';
+      const cap = bench.y + bench.h - bench.h * 0.075;
+      const lab = (s: string, x: number): void => text(s, x, cap, { size: narrow ? 12 : 13, weight: 700, color: white, align: 'center' });
+      text(`${num(T * 100, T < 0.1 ? 1 : 0)} %`, lcd.x + lcd.w / 2, lcd.y + lcd.h / 2 + 1, { size: narrow ? 17 : 25, weight: 800, align: 'center', base: 'middle', color: '#7df0ae' });
+      if (!narrow) lab(tx('Lampe', 'lamp'), lampX - lw / 2 + 6);
+      lab(`${l} nm`, gx);
+      lab(`d = ${num(p.d, 1)} cm`, cx + cw / 2);
+      lab(tx('Detektor', 'detector'), dx + dw / 2);
+      text('I₀', (slit + cx) / 2, midY - beamH / 2 - 8, { size: 15, weight: 800, align: 'center', color: white });
+      text('I', (cx + cw + dx) / 2, midY - beamH / 2 - 8, { size: 15, weight: 800, align: 'center', color: white });
 
       // Rechnung
-      const by = top + sh + (narrow ? 30 : 34);
-      const bx = narrow ? 16 : 24;
-      const bw = narrow ? W - 32 : W * 0.42;
-      const fs2 = narrow ? 12.5 : 14;
-      let y = by;
+      const ry = bench.y + bench.h + m0;
+      const calc: Rect = { x: m0, y: ry, w: narrow ? W - 2 * m0 : W * 0.4, h: narrow ? H * 0.255 : H - ry - m0 };
+      const plot: Rect = narrow ? { x: m0, y: ry + calc.h + m0, w: W - 2 * m0, h: H - ry - calc.h - 2 * m0 } : { x: calc.x + calc.w + m0, y: ry, w: W - calc.w - 3 * m0, h: calc.h };
+      drawCard(g, calc, t, t.series[0]!);
+      drawCard(g, plot, t, t.series[1]!);
+      const bx = calc.x + 14;
+      const bw = calc.w - 28;
+      const fs2 = narrow ? 13 : 14.5;
+      let y = calc.y + (narrow ? 22 : 28);
       y = para(`ε(${l} nm) = ${epsText(eps)}`, bx, y, bw, fs2, { weight: 600 });
       y = para(`c = ${cText(p.c)}`, bx, y, bw, fs2, { weight: 600 });
-      y = para(`E = ε · c · d = ${num(Et, 3)}`, bx, y + 4, bw, fs2 + 1, { weight: 700, color: t.series[0] });
+      y = para(`E = ε · c · d = ${num(Et, 3)}`, bx, y + 4, bw, fs2 + 3, { weight: 800, color: t.series[0] });
       y = para(`T = I/I₀ = 10${tx('⁻ᴱ', '⁻ᴬ')} = ${num(transmission(Et) * 100, 1)} %`, bx, y, bw, fs2, { weight: 600 });
       y += 4;
-      if (Et > 1.5) y = para(tx(`Gemessen: E = ${num(Em, 2)}. Bei so wenig Licht verfälscht Streulicht den Messwert – verdünnen!`, `Measured: A = ${num(Em, 2)}. With so little light, stray light distorts the reading – dilute!`), bx, y, bw, fs, { color: t.series[3], weight: 600 });
-      else if (eps < 0.1 * D.eps) y = para(tx('Die Wellenlänge liegt weit neben dem Maximum: Die Lösung schluckt hier kaum Licht.', 'The wavelength is far from the maximum: the solution hardly absorbs light here.'), bx, y, bw, fs, { color: t.muted });
-      else y = para(tx('E ist proportional zu c und d. T fällt dagegen exponentiell.', 'A is proportional to c and d. T, by contrast, falls exponentially.'), bx, y, bw, fs, { color: t.muted });
+      if (Et > 1.5) y = para(tx(`Gemessen: E = ${num(Em, 2)}. Bei so wenig Licht verfälscht Streulicht den Messwert – verdünnen!`, `Measured: A = ${num(Em, 2)}. With so little light, stray light distorts the reading – dilute!`), bx, y, bw, narrow ? 12 : 13, { color: t.series[3], weight: 600 });
+      else if (eps < 0.1 * D.eps) y = para(tx('Die Wellenlänge liegt weit neben dem Maximum: Die Lösung schluckt hier kaum Licht.', 'The wavelength is far from the maximum: the solution hardly absorbs light here.'), bx, y, bw, narrow ? 12 : 13, { color: t.muted });
+      else y = para(tx('E ist proportional zu c und d. T fällt dagegen exponentiell.', 'A is proportional to c and d. T, by contrast, falls exponentially.'), bx, y, bw, narrow ? 12 : 13, { color: t.muted });
 
       // Diagramm E(c) und T(c)
-      const gx0 = narrow ? 44 : W * 0.53;
-      const gy0 = narrow ? y + 18 : by;
-      const gw = narrow ? W - gx0 - 40 : W - gx0 - 46;
-      const gh = Math.max(60, H - gy0 - 2 * fs - 18);
+      const gx0 = plot.x + 38;
+      const gy0 = plot.y + 28;
+      const gw = plot.w - 38 - 50;
+      const gh = Math.max(60, plot.h - 28 - 2 * fs - 16);
       const eTop = Math.max(1, Math.ceil(extinction(eps, molar(200), p.d) * 2) / 2);
       const A = axes(gx0, gy0, gw, gh, [0, 200], [0, eTop], [0, 50, 100, 150, 200], ticks(eTop), tx('c in % der Stammlösung', 'c in % of stock'), 'E', fs, (v) => num(v, 0), (v) => num(v, 1));
       g.save();
       // T-Achse rechts (0–100 %)
       for (const v of [0, 50, 100]) text(`${v} %`, A.x0 + A.w + 5, A.y0 + A.h - (v / 100) * A.h, { size: fs, weight: 500, color: t.series[1], base: 'middle' });
-      text('T', A.x0 + A.w + 5, A.y0 - 7, { size: fs, weight: 700, color: t.series[1] });
+      text('T', A.x0 + A.w + 5, A.y0 - 13, { size: 13, weight: 800, color: t.series[1] });
       g.beginPath();
       for (let x = 0; x <= 200; x += 2) {
         const tv = transmission(apparent(extinction(eps, molar(x), p.d)));
@@ -902,15 +958,36 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const fs = narrow ? 11 : 12;
+      const fs = 12;
       const { D, xs, ys, fit, Ep, cp, pr } = calibration();
       const xMax = xs[xs.length - 1]!;
       const yMax = Math.max(0.5, Math.ceil(Math.max(...ys, Ep) * 1.1 * 4) / 4);
-      const gx0 = narrow ? 46 : 58;
-      const gw = narrow ? W - gx0 - 18 : W * 0.6 - gx0;
-      const gh = narrow ? H * 0.42 : H - 96;
+      const m0 = narrow ? 8 : 12;
+      const lw = narrow ? W - 2 * m0 : W * 0.61 - m0;
+      // Küvetten der Standards und der Probe
+      const rack: Rect = { x: m0, y: m0, w: lw, h: narrow ? H * 0.19 : H * 0.27 };
+      const plot: Rect = { x: m0, y: rack.y + rack.h + m0, w: lw, h: narrow ? H * 0.42 : H - rack.h - 3 * m0 };
+      const side: Rect = narrow ? { x: m0, y: plot.y + plot.h + m0, w: lw, h: H - plot.y - plot.h - 2 * m0 } : { x: m0 + lw + m0, y: m0, w: W - lw - 3 * m0, h: H - 2 * m0 };
+      drawCard(g, rack, t, D.color);
+      drawCard(g, plot, t, t.series[0]!);
+      drawCard(g, side, t, t.series[3]!);
+      const slots = xs.length + 1;
+      const sw = (rack.w - 16) / (slots + 0.35);
+      const cuvW = Math.min(sw * 0.62, 46);
+      const cuvH = rack.h - 44;
+      xs.forEach((x, k) => {
+        const cxx = rack.x + 8 + sw * (k + 0.5);
+        cuvette(cxx - cuvW / 2, rack.y + 12, cuvW, cuvH, eMaxFor(STANDARDS[k]!, p.d));
+        text(num(x, D.unit === 'mmol/L' ? 2 : 0), cxx, rack.y + rack.h - 12, { size: 12, weight: 700, align: 'center' });
+      });
+      const sxx = rack.x + 8 + sw * (xs.length + 0.85);
+      cuvette(sxx - cuvW / 2, rack.y + 12, cuvW, cuvH, eMaxFor(SAMPLES[pr - 1]!, p.d));
+      text(tx('Probe', 'Sample'), sxx, rack.y + rack.h - 12, { size: 12, weight: 800, align: 'center', color: t.series[3] });
+      const gx0 = plot.x + 42;
+      const gw = plot.w - 60;
+      const gh = plot.h - 30 - 2 * fs - 16;
       const dec = D.unit === 'mmol/L' ? 2 : 0;
-      const A = axes(gx0, 30, gw, gh, [0, xMax * 1.05], [0, yMax], xs.slice(0, xs.length).filter((_, i) => i % (narrow ? 2 : 1) === 0), ticks(yMax), `c in ${D.unit}`, 'E', fs, (v) => num(v, dec), (v) => num(v, yMax <= 1 ? 2 : 1));
+      const A = axes(gx0, plot.y + 30, gw, gh, [0, xMax * 1.05], [0, yMax], xs.slice(0, xs.length).filter((_, i) => i % (narrow ? 2 : 1) === 0), ticks(yMax), `c in ${D.unit}`, 'E', fs, (v) => num(v, dec), (v) => num(v, yMax <= 1 ? 2 : 1));
       g.save();
       // Gerade
       g.strokeStyle = t.series[0]!;
@@ -946,21 +1023,21 @@ export default defineSimulation({
       g.restore();
 
       // Tabelle und Ergebnis
-      const bx = narrow ? 16 : W * 0.64;
-      let y = narrow ? A.y0 + A.h + 2 * fs + 30 : 40;
-      const bw = narrow ? W - 32 : W * 0.34;
-      const fs2 = narrow ? 12 : 13;
+      const bx = side.x + 14;
+      let y = side.y + (narrow ? 22 : 28);
+      const bw = side.w - 28;
+      const fs2 = narrow ? 12.5 : 14;
       const rows = narrow ? 3 : 6;
-      text(tx('Standards', 'Standards'), bx, y, { size: fs2, weight: 700 });
+      text(tx('Standards', 'Standards'), bx, y, { size: fs2 + 2, weight: 800 });
       y += fs2 * 1.5;
       const col = narrow ? bw / 2 : bw;
       for (let i = 0; i < xs.length; i++) {
         const cxx = bx + (narrow ? Math.floor(i / rows) * col : 0);
-        const cyy = y + (i % rows) * fs2 * 1.35;
+        const cyy = y + (i % rows) * fs2 * (narrow ? 1.35 : 1.75);
         text(`${num(xs[i]!, dec)} ${D.unit}`, cxx, cyy, { size: fs2, weight: 500, color: t.muted });
         text(`E = ${num(ys[i]!, 3)}`, cxx + col * 0.95, cyy, { size: fs2, weight: 600, align: 'right' });
       }
-      y += rows * fs2 * 1.35 + 8;
+      y += rows * fs2 * (narrow ? 1.35 : 1.75) + 8;
       y = para(`E = ${num(fit.slope, 4)} · c ${fit.intercept < 0 ? '−' : '+'} ${num(Math.abs(fit.intercept), 3)}   (R² = ${num(fit.r2, 4)})`, bx, y, bw, fs2, { weight: 600, color: t.series[0] });
       y += 4;
       y = para(`${tx('Probe', 'Sample')} ${pr}: E = ${num(Ep, 3)}`, bx, y, bw, fs2 + 1, { weight: 700, color: t.series[3] });

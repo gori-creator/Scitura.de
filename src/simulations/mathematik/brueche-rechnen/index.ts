@@ -457,7 +457,11 @@ export default defineSimulation({
       const T = ctx.theme;
       const geo = malGeo();
       const { wide, area } = geo;
-      const G = gridGeo(area);
+      // Bühnenkarte; breit bleibt unten Platz für den Hinweis direkt unter dem Bild
+      card(area);
+      const hint: MsgLine[] = ctx.locked ? [] : [{ tokens: [{ t: ctx.t('dragTip') }], color: T.muted }];
+      const hintH = hint.length ? messageHeight(area.w - 32, hint, 11.5) : 0;
+      const G = gridGeo(wide && hintH ? { ...area, h: area.h - hintH - 12 } : area);
       const { s, ox, oy, gw, gh, Uw, Uh } = G;
       const b = p.n1;
       const d = p.n2;
@@ -679,12 +683,8 @@ export default defineSimulation({
       if (phA >= 1) handle('hA', ox + disp.a * s, oy, colA());
       if (phC >= 1) handle('hC', ox, oy - disp.c * s, colB());
       lastGrid = G;
-      // schmal: Hinweis zum Ziehen unter dem Bild, wenn Platz ist
-      if (!wide && !ctx.locked) {
-        const hint: MsgLine[] = [{ tokens: [{ t: ctx.t('dragTip') }], color: T.muted }];
-        const hh = messageHeight(area.w - 32, hint, 11.5);
-        if (area.y + area.h - hh - 8 > oy + 78) message({ x: area.x + 16, y: Math.min(area.y + area.h - hh - 8, oy + 92), w: area.w - 32, h: hh }, hint, 11.5, 'center');
-      }
+      // Hinweis zum Ziehen unter dem Bild, wenn Platz ist
+      if (hint.length && area.y + area.h - hintH - 8 > oy + 72) message({ x: area.x + 16, y: Math.min(area.y + area.h - hintH - 8, oy + 82), w: area.w - 32, h: hintH }, hint, 11.5, 'center');
       // Karte
       drawMalCard(geo.card, wide);
       return buildTween.running || moving;
@@ -726,15 +726,12 @@ export default defineSimulation({
       let y = c1.y + hh + 8;
       for (const line of top) y += message({ x: R.x + 16, y, w: tw, h: 0 }, [line], size) + 8;
       // darunter: Merke-Feld
-      const hint: MsgLine[] = ctx.locked ? [] : [{ tokens: [{ t: ctx.t('dragTip') }], color: T.muted }];
       const restH = 30 + rest.reduce((h, l) => h + messageHeight(tw, [l], size) + 8, 0) + 6;
       const c2: Rect = { x: R.x, y: c1.y + c1.h + 12, w: R.w, h: restH };
       panel(c2);
       smallCaps(ctx.t('note'), c2.x + 16, c2.y + 18);
       y = c2.y + 30;
       for (const line of rest) y += message({ x: R.x + 16, y, w: tw, h: 0 }, [line], size) + 8;
-      const hh2 = messageHeight(tw, hint, size - 0.5);
-      if (hint.length && c2.y + c2.h + 14 + hh2 < R.y + R.h) message({ x: R.x + 16, y: R.y + R.h - hh2, w: tw, h: hh2 }, hint, size - 0.5);
     }
 
     /* ================================================================ */

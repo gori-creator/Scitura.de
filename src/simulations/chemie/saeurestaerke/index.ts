@@ -1,5 +1,6 @@
 import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawSphere, drawSphereShadow, mixColor, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawModelStage, drawMolecule3D, drawSphere, readAtomColors, type AtomColors, type ChemTheme, type Molecule3D, type ScreenAtom } from '../../../sim-core/chem';
+import { acidModel } from './molecules';
 import {
   alphaApprox,
   alphaExact,
@@ -40,7 +41,7 @@ export default defineSimulation({
   id: 'saeurestaerke',
   animated: true,
   animatedIf: (v) => v.mode === 'bronsted',
-  layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  layout: { aspect: 1.42, aspectNarrow: 0.54 },
   params: [
     {
       key: 'mode',
@@ -179,23 +180,24 @@ export default defineSimulation({
     let badInput = false;
     let score = { right: 0, all: 0 };
     let time = 0;
+    let colors: AtomColors = readAtomColors();
 
     function layout(w: number, h: number): { a: Rect; b: Rect; c: Rect } {
       const wide = wideOf(w, h);
       const m = mode();
-      const cw = Math.max(250, Math.min(290, Math.round(w * 0.37)));
+      const cw = Math.max(250, Math.min(320, Math.round(w * 0.37)));
       if (m === 'bronsted') {
         if (wide) {
-          const h1 = Math.round(h * 0.6);
+          const h1 = Math.round(h * 0.68);
           return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
         }
-        const h1 = Math.round(h * 0.3);
-        const h2 = Math.round(h * 0.22);
+        const h1 = Math.round(h * 0.4);
+        const h2 = Math.round(h * 0.19);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       if (m === 'leiter') {
         if (wide) return { a: { x: 0, y: 0, w: w - cw, h }, b: { x: 0, y: 0, w: 1, h: 1 }, c: { x: w - cw, y: 0, w: cw, h } };
-        const h1 = Math.round(h * 0.6);
+        const h1 = Math.round(h * 0.56);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: 0, w: 1, h: 1 }, c: { x: 0, y: h1, w, h: h - h1 } };
       }
       if (m === 'gleichgewicht') {
@@ -204,15 +206,17 @@ export default defineSimulation({
           return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
         }
         // Teilchenkästen bekommen genug Höhe für bis zu 20 Plaketten
-        const h1 = Math.round(h * 0.3);
-        const h2 = Math.round(h * 0.28);
+        const h1 = Math.round(h * 0.27);
+        const h2 = Math.round(h * 0.29);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       const r = { x: 0, y: 0, w: 1, h: 1 };
       return { a: r, b: r, c: r };
     }
 
-    const PAD = { left: 50, right: 14, top: 30, bottom: 30 };
+    const PAD = { left: 48, right: 16, top: 34, bottom: 30 };
+    /** Karte innerhalb einer Fläche: überall gleicher Abstand */
+    const inset = (r: Rect): Rect => ({ x: r.x + 6, y: r.y + 6, w: r.w - 12, h: r.h - 12 });
     const hidden = { x: 0, y: 0, w: 1, h: 1 };
     const plot = new Plot(surface, {
       x: [0, 6],
@@ -221,7 +225,7 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (mode() === 'gleichgewicht' ? layout(w, h).a : hidden),
+      region: (w, h) => (mode() === 'gleichgewicht' ? inset(layout(w, h).a) : hidden),
     });
 
     /* -------------------------------------------------------------- */
@@ -248,7 +252,7 @@ export default defineSimulation({
 
     function card(r: Rect, accent: string) {
       const g = surface.g;
-      const box = { x: r.x + 8, y: r.y + 8, w: r.w - 16, h: r.h - 16 };
+      const box = inset(r);
       drawCard(g, box, th(), accent);
       g.save();
       g.textAlign = 'left';
@@ -268,6 +272,7 @@ export default defineSimulation({
           y = v;
         },
         line(t: string, color = th().text, weight = 500, size = 12) {
+          size = Math.max(12, size);
           if (y + size > bottom) return;
           g.font = `${weight} ${size}px ${th().font}`;
           g.fillStyle = color;
@@ -279,42 +284,63 @@ export default defineSimulation({
       };
     }
 
-    /** Teilchen als runde Plakette mit Formel; Säure kräftig, Base heller. */
-    function particle(label: string, x: number, y: number, color: string, acid: boolean, size = 13, maxH = Infinity): number {
+    /** Beschriftung auf heller Plakette */
+    function pill(label: string, x: number, y: number, color: string, size = 12, align: 'left' | 'center' = 'center'): void {
       const g = surface.g;
       const t = th();
       g.save();
       g.font = `700 ${size}px ${t.font}`;
-      // Schrift wird mindestens 11 px groß gezeichnet: Rand danach bemessen
-      const fs = Math.max(11, size);
-      const w = Math.max(fs * 2.6, g.measureText(label).width + Math.max(fs, size * 1.4));
-      const h = Math.min(size * 2.3, maxH);
-      g.fillStyle = acid ? color : mixColor(color, t.bg, 0.55);
-      roundRect(g, x - w / 2, y - h / 2, w, h, h / 2);
+      const w = g.measureText(label).width + size * 1.2;
+      const x0 = align === 'left' ? x : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.88);
       g.fill();
-      g.strokeStyle = color;
-      g.lineWidth = 2;
-      g.stroke();
-      g.fillStyle = acid ? '#ffffff' : t.text;
-      g.textAlign = 'center';
+      g.fillStyle = color;
+      g.textAlign = 'left';
       g.textBaseline = 'middle';
-      g.fillText(label, x, y + 0.5);
+      g.fillText(label, x0 + size * 0.6, y + 0.5);
       g.restore();
-      return w;
     }
 
-    function proton(x: number, y: number, r: number): void {
+    /** Ladung aus der Formel: „Cl⁻“ → −1, „NH₄⁺“ → +1, „CO₃²⁻“ → −2 */
+    function chargeOf(label: string): number {
+      const m = /(²?)([⁺⁻])$/.exec(label);
+      return m ? (m[1] ? 2 : 1) * (m[2] === '⁺' ? 1 : -1) : 0;
+    }
+
+    /** Ladung als kleines Abzeichen */
+    function badge(label: string, x: number, y: number, size: number): void {
+      const q = chargeOf(label);
+      if (!q) return;
       const g = surface.g;
       const t = th();
-      drawSphereShadow(g, x, y, r, t.dark);
-      drawSphere(g, x, y, r, t.series[3]!, { dark: t.dark });
       g.save();
-      g.fillStyle = '#ffffff';
-      g.font = `700 ${Math.round(r * 0.95)}px ${t.font}`;
+      g.beginPath();
+      g.arc(x, y, size * 0.72, 0, Math.PI * 2);
+      g.fillStyle = q > 0 ? t.series[3]! : t.series[0]!;
+      g.fill();
+      g.strokeStyle = t.dark ? '#0f1624' : '#ffffff';
+      g.lineWidth = Math.max(1, size * 0.1);
+      g.stroke();
+      g.fillStyle = t.dark ? '#0f1624' : '#ffffff';
+      g.font = `800 ${size}px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText('H⁺', x, y + 0.5);
+      g.fillText(`${Math.abs(q) > 1 ? Math.abs(q) : ''}${q > 0 ? '+' : '−'}`, x, y + size * 0.05);
       g.restore();
+    }
+
+    /** Ausdehnung eines Modells in Bindungslängen, mit Kugelradius */
+    function extent(m: Molecule3D): { x0: number; x1: number; y0: number; y1: number } {
+      const e = { x0: 0, x1: 0, y0: 0, y1: 0 };
+      for (const a of m.atoms) {
+        const R = a.el === 'H' ? 0.24 : a.el === 'Cl' || a.el === 'S' || a.el === 'P' ? 0.44 : 0.36;
+        e.x0 = Math.min(e.x0, a.pos[0] - R);
+        e.x1 = Math.max(e.x1, a.pos[0] + R);
+        e.y0 = Math.min(e.y0, a.pos[1] - R);
+        e.y1 = Math.max(e.y1, a.pos[1] + R);
+      }
+      return e;
     }
 
     /* -------------------------------------------------------------- */
@@ -323,64 +349,124 @@ export default defineSimulation({
 
     const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
-    function drawTransfer(r: Rect): void {
+    function drawTransfer(area: Rect): void {
       const g = surface.g;
       const t = th();
+      const r = inset(area);
       const rx = reactionById(p.rx);
       const c1 = t.series[0]!;
       const c2 = t.series[1]!;
-      const size = Math.max(11, Math.min(20, r.w / 24, r.h / 9));
-      const cy = r.y + r.h * 0.55;
+      const hot = t.series[3]!;
+      drawModelStage(g, r, t, t.series[4]!);
+      const small = r.w < 420;
+      const fs = small ? 16 : 20;
       const tt = prefersReducedMotion() ? 2.2 : time % CYCLE;
       // Phasen: Annähern 0–1, Übergang 1–1,8, Trennen 1,8–2,8, Halten
       const near = ease(tt) * (1 - ease(tt - 1.8));
       const jump = ease((tt - 1) / 0.8);
       const after = tt >= 1.8;
-      const gap = r.w * (0.32 - 0.13 * near);
-      const xa = r.x + r.w / 2 - gap / 2;
-      const xb = r.x + r.w / 2 + gap / 2;
-      const lift = -r.h * 0.12 * Math.sin(Math.PI * Math.min(1, Math.max(0, jump)));
-      // Teilchen
-      const wa = particle(after ? rx.base1 : rx.acid1, xa, cy, c1, !after, size);
-      const wb = particle(after ? rx.acid2 : rx.base2, xb, cy, c2, after, size);
-      // Proton
-      if (tt < 1.8) {
-        const x0 = xa + wa / 2 - size * 0.2;
-        const x1 = xb - wb / 2 + size * 0.2;
-        proton(x0 + (x1 - x0) * jump, cy - size * 1.1 + lift, size * 0.8);
-      } else proton(xb - wb / 2 + size * 0.2, cy - size * 1.1, size * 0.8);
-      // Beschriftung der Rollen
+
+      // Links das Paar 1 (gibt das Proton ab), rechts das Paar 2 (freies Elektronenpaar zeigt nach links)
+      const A = acidModel(rx.pair1);
+      const B = acidModel(rx.pair2, true);
+      const ea = extent(A.acid);
+      const eb = extent(B.acid);
+      const close = A.protonAt - B.protonAt + 0.5;
+      const far = close + 1.25;
+      const spanX = far - ea.x0 + eb.x1;
+      const yHi = Math.max(ea.y1, eb.y1);
+      const yLo = Math.min(ea.y0, eb.y0);
+      const top = r.y + 44;
+      const bottom = r.y + r.h - fs * 1.4 - (small ? 40 : 34);
+      const bond = Math.min((r.w - 30) / spanX, (bottom - top - 34) / (yHi - yLo), 96);
+      const gap = (far + (close - far) * near) * bond;
+      const mid = r.x + r.w / 2 + ((-ea.x0 - eb.x1) * bond) / 2;
+      const ax = mid - gap / 2;
+      const bx = mid + gap / 2;
+      const cy = (top + bottom) / 2 - 8 + ((yHi + yLo) / 2) * bond;
+      const attachedA = jump <= 0;
+      const attachedB = jump >= 1;
+      const glow = (on: boolean, m: Molecule3D) => (on ? [{ atoms: [m.atoms.length - 1], color: hot }] : undefined);
+      const model = (m: Molecule3D, x: number, on: boolean): ScreenAtom[] =>
+        drawMolecule3D(g, m, { cx: x, cy, bond, yaw: 0, pitch: 0, style: 'ballstick', colors, theme: t, labels: true, floor: true, glow: glow(on, m) });
+      const sa = model(attachedA ? A.acid : A.base, ax, attachedA);
+      const sb = model(attachedB ? B.acid : B.base, bx, attachedB);
+      // Freies Elektronenpaar: erst an der Base, nach dem Übergang am anderen Molekül
+      const pair = (a: ScreenAtom, dir: number, alpha: number): void => {
+        if (alpha <= 0.02) return;
+        g.save();
+        g.globalAlpha = alpha;
+        g.fillStyle = t.series[4]!;
+        const d = Math.max(3, bond * 0.055);
+        for (const k of [-1, 1]) {
+          g.beginPath();
+          g.arc(a.x + dir * (a.r + d * 2.2), a.y + k * d * 1.7, d, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      };
+      pair(sb[0]!, -1, 1 - jump);
+      pair(sa[0]!, 1, jump);
+      // Proton unterwegs
+      const xFrom = ax + A.protonAt * bond;
+      const xTo = bx + B.protonAt * bond;
+      const px = xFrom + (xTo - xFrom) * jump;
+      const py = cy - bond * 0.12 * Math.sin(Math.PI * jump);
+      const pr = Math.max(9, bond * 0.24);
+      if (!attachedA && !attachedB) {
+        const halo = g.createRadialGradient(px, py, pr * 0.5, px, py, pr * 2.2);
+        halo.addColorStop(0, withAlpha(hot, 0.6));
+        halo.addColorStop(1, withAlpha(hot, 0));
+        g.fillStyle = halo;
+        g.beginPath();
+        g.arc(px, py, pr * 2.2, 0, Math.PI * 2);
+        g.fill();
+        drawSphere(g, px, py, pr, atomColor(colors, 'H'), { dark: t.dark });
+      }
+      // „H⁺“ bleibt am wandernden Proton
+      pill('H⁺', px, py + pr + 15, hot, small ? 13 : 15);
+      // Ladungen am Atom, das das Proton abgibt oder aufnimmt
+      const corner = (S: ScreenAtom[], left: boolean): [number, number] => [S[0]!.x + (left ? -1 : 1) * S[0]!.r * 0.95, S[0]!.y + S[0]!.r * 0.95];
+      const la = attachedA ? rx.acid1 : rx.base1;
+      const lb = attachedB ? rx.acid2 : rx.base2;
+      badge(la, ...corner(sa, true), small ? 15 : 19);
+      badge(lb, ...corner(sb, false), small ? 15 : 19);
+
+      // Formel und Rolle unter den Teilchen, ohne sich zu überdecken
+      const middle = r.x + r.w / 2;
+      const xa = (Math.min(...sa.map((s) => s.x)) + Math.max(...sa.map((s) => s.x))) / 2;
+      const xb = (Math.min(...sb.map((s) => s.x)) + Math.max(...sb.map((s) => s.x))) / 2;
       g.save();
-      g.font = `600 ${size - 2}px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      // Beide Rollen nebeneinander, ohne sich zu überdecken: links bis zur Mitte,
-      // rechts ab der Mitte; zu lange Angaben zweizeilig („Säure 1“ / „(Donator)“)
-      const mid = r.x + r.w / 2;
-      const roleY = cy + size * 1.5;
-      const role = (label: string, x: number, color: string, left: boolean) => {
+      const role = (formula: string, label: string, x: number, color: string, left: boolean) => {
         g.fillStyle = color;
-        const room = left ? mid - 6 - (r.x + 4) : r.x + r.w - 4 - (mid + 6);
-        const lines = g.measureText(label).width <= room ? [label] : label.split(' (').map((s, k) => (k ? `(${s}` : s));
-        lines.forEach((ln, k) => {
-          const half = g.measureText(ln).width / 2;
-          const cx = left ? Math.max(r.x + 4 + half, Math.min(x, mid - 6 - half)) : Math.min(r.x + r.w - 4 - half, Math.max(x, mid + 6 + half));
-          g.fillText(ln, cx, roleY + k * (size + 1));
-        });
+        const y0 = bottom + 4;
+        const place = (s: string, y: number, font: string) => {
+          g.font = font;
+          const half = g.measureText(s).width / 2;
+          g.fillText(s, left ? Math.max(r.x + 10 + half, Math.min(x, middle - 6 - half)) : Math.min(r.x + r.w - 10 - half, Math.max(x, middle + 6 + half)), y);
+        };
+        place(formula, y0, `800 ${fs}px ${t.font}`);
+        const rs = small ? 12 : 14;
+        g.font = `650 ${rs}px ${t.font}`;
+        const room = middle - 6 - (r.x + 10);
+        // zu lange Angaben zweizeilig („Säure 1“ / „(Donator)“)
+        const lines = g.measureText(label).width <= room ? [label] : label.split(' (').map((q, k) => (k ? `(${q}` : q));
+        lines.forEach((ln, k) => place(ln, y0 + fs * 1.3 + k * (rs + 2), `650 ${rs}px ${t.font}`));
       };
-      role(after ? tx('Base 1', 'base 1') : tx('Säure 1 (Donator)', 'acid 1 (donor)'), xa, c1, true);
-      role(after ? tx('Säure 2', 'acid 2') : tx('Base 2 (Akzeptor)', 'base 2 (acceptor)'), xb, c2, false);
-      g.fillStyle = t.muted;
-      g.font = `600 11px ${t.font}`;
-      g.textBaseline = 'top';
-      g.fillText(after ? tx('nach dem Protonenübergang', 'after the proton transfer') : tx('vor dem Protonenübergang', 'before the proton transfer'), r.x + r.w / 2, r.y + 8);
+      role(after ? rx.base1 : rx.acid1, after ? tx('Base 1', 'base 1') : tx('Säure 1 (Donator)', 'acid 1 (donor)'), xa, c1, true);
+      role(after ? rx.acid2 : rx.base2, after ? tx('Säure 2', 'acid 2') : tx('Base 2 (Akzeptor)', 'base 2 (acceptor)'), xb, c2, false);
       g.restore();
+      pill(after ? tx('nach dem Protonenübergang', 'after the proton transfer') : tx('vor dem Protonenübergang', 'before the proton transfer'), middle, r.y + 22, t.text, small ? 13 : 14);
     }
 
     /** Gleichung mit Klammern für die beiden Säure-Base-Paare. */
-    function drawEquation(r: Rect): void {
+    function drawEquation(area: Rect): void {
       const g = surface.g;
       const t = th();
+      const r = inset(area);
+      drawCard(g, r, t, t.series[0]!);
       const rx = reactionById(p.rx);
       const s = side(rx);
       const arrow = s === 'right' && lgK(rx) > 4 ? '→' : '⇌';
@@ -395,7 +481,7 @@ export default defineSimulation({
         { text: '+', color: t.text, role: '' },
         { text: rx.acid2 + st(3), color: t.series[1]!, role: tx('Säure 2', 'acid 2') },
       ];
-      let fs = r.w < 420 ? 14 : 17;
+      let fs = r.w < 420 ? 17 : 22;
       g.save();
       g.font = `700 ${fs}px ${t.font}`;
       const gapW = fs * 0.6;
@@ -406,7 +492,9 @@ export default defineSimulation({
         total = parts.reduce((a, q) => a + g.measureText(q.text).width, 0) + gapW * (parts.length - 1);
       }
       let x = r.x + (r.w - total) / 2;
-      const y = r.y + 14;
+      // Höhe des Blocks: Gleichung, Rollen, zwei Klammern
+      const block = fs + 26 + 26 * 2;
+      const y = r.y + Math.max(8, (r.h - block) / 2);
       const centers: number[] = [];
       g.textBaseline = 'top';
       g.textAlign = 'left';
@@ -417,12 +505,12 @@ export default defineSimulation({
         centers.push(x + w / 2);
         x += w + gapW;
       }
-      g.font = `600 ${Math.max(9, fs - 6)}px ${t.font}`;
+      g.font = `600 12px ${t.font}`;
       g.textAlign = 'center';
       parts.forEach((q, i) => {
         if (!q.role) return;
         g.fillStyle = q.color;
-        g.fillText(q.role, centers[i]!, y + fs + 4);
+        g.fillText(q.role, centers[i]!, y + fs + 5);
       });
       // Klammern der Paare
       const bracket = (i: number, j: number, yy: number, color: string, label: string) => {
@@ -435,13 +523,19 @@ export default defineSimulation({
         g.lineTo(centers[j]!, yy - 6);
         g.stroke();
         g.fillStyle = color;
-        g.font = `600 10.5px ${t.font}`;
-        g.textBaseline = 'top';
-        g.fillText(label, (centers[i]! + centers[j]!) / 2, yy + 3);
+        g.font = `650 12px ${t.font}`;
+        g.textBaseline = 'middle';
+        // Beschriftung unterbricht die Klammer
+        const cx = (centers[i]! + centers[j]!) / 2;
+        const w = g.measureText(label).width + 10;
+        g.fillStyle = t.dark ? '#141b26' : '#ffffff';
+        g.fillRect(cx - w / 2, yy - 7, w, 14);
+        g.fillStyle = color;
+        g.fillText(label, cx, yy + 0.5);
       };
-      const yb = y + fs + 24;
+      const yb = y + fs + 31;
       bracket(0, 4, yb, t.series[0]!, tx(`Paar 1: ${pairById(rx.pair1).acid}/${pairById(rx.pair1).base}`, `pair 1: ${pairById(rx.pair1).acid}/${pairById(rx.pair1).base}`));
-      if (yb + 40 < r.y + r.h) bracket(2, 6, yb + 30, t.series[1]!, tx(`Paar 2: ${pairById(rx.pair2).acid}/${pairById(rx.pair2).base}`, `pair 2: ${pairById(rx.pair2).acid}/${pairById(rx.pair2).base}`));
+      bracket(2, 6, yb + 22, t.series[1]!, tx(`Paar 2: ${pairById(rx.pair2).acid}/${pairById(rx.pair2).base}`, `pair 2: ${pairById(rx.pair2).acid}/${pairById(rx.pair2).base}`));
       g.restore();
     }
 
@@ -452,7 +546,8 @@ export default defineSimulation({
       const p2 = pairById(rx.pair2);
       const k = lgK(rx);
       const w = card(r, t.series[0]!);
-      w.line(rx.title[ctx.lang], t.text, 700, 12.5);
+      w.line(rx.title[ctx.lang], t.text, 750, r.w > 270 ? 15 : 13);
+      w.y += 3;
       w.line(rx.note[ctx.lang], t.text, 500, 11.5);
       w.y += 4;
       w.line(tx('Säure = Protonendonator, Base = Protonenakzeptor (Brønsted).', 'Acid = proton donor, base = proton acceptor (Brønsted).'), t.muted, 600, 11);
@@ -473,44 +568,85 @@ export default defineSimulation({
         700,
         11.5,
       );
+      const room = w.bottom - w.y;
+      const barX = w.x;
+      const barW = w.maxW;
+      const barY = Math.min(w.bottom - 34, w.y + 22);
       w.done();
+      if (room > 76) drawBalance(barX, barY, barW, k);
+    }
+
+    /** Wohin das Gleichgewicht neigt: Balken von „links“ bis „rechts“ mit Zeiger bei lg K. */
+    function drawBalance(x: number, y: number, w: number, k: number): void {
+      const g = surface.g;
+      const t = th();
+      const X = (v: number) => x + w / 2 + (Math.max(-18, Math.min(18, v)) / 18) * (w / 2);
+      g.save();
+      g.fillStyle = withAlpha(t.text, 0.09);
+      roundRect(g, x, y, w, 12, 6);
+      g.fill();
+      const a = Math.min(X(0), X(k));
+      const b = Math.max(X(0), X(k));
+      g.fillStyle = t.series[4]!;
+      roundRect(g, a, y, Math.max(3, b - a), 12, Math.min(6, (b - a) / 2));
+      g.fill();
+      g.strokeStyle = withAlpha(t.text, 0.5);
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(X(0), y - 4);
+      g.lineTo(X(0), y + 16);
+      g.stroke();
+      drawSphere(g, X(k), y + 6, 9, t.series[4]!, { dark: t.dark });
+      g.font = `600 12px ${t.font}`;
+      g.fillStyle = t.muted;
+      g.textBaseline = 'top';
+      g.textAlign = 'left';
+      g.fillText(tx('Edukte', 'reactants'), x, y + 19);
+      g.textAlign = 'right';
+      g.fillText(tx('Produkte', 'products'), x + w, y + 19);
+      g.textAlign = 'center';
+      g.fillText('lg K = 0', X(0), y + 19);
+      g.restore();
     }
 
     /* -------------------------------------------------------------- */
     /* pK_S-Leiter                                                    */
     /* -------------------------------------------------------------- */
 
-    function drawLadder(r: Rect): void {
+    function drawLadder(area: Rect): void {
       const g = surface.g;
       const t = th();
+      const r = inset(area);
+      drawCard(g, r, t, t.series[3]!);
       const n = PAIRS.length;
       const top = r.y + 34;
       const bottom = r.y + r.h - 12;
       const rowH = (bottom - top) / n;
-      const fs = Math.max(9.5, Math.min(13, rowH * 0.5));
+      const fs = Math.max(12, Math.min(16, rowH * 0.5));
       const xAcid = r.x + 34 + (r.w - 68) * 0.18;
       const xArrow = r.x + 34 + (r.w - 68) * 0.38;
       const xBase = r.x + 34 + (r.w - 68) * 0.58;
       const xPk = r.x + 34 + (r.w - 68) * 0.84;
       g.save();
       g.textBaseline = 'middle';
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'center';
-      g.fillText(tx('Säure', 'acid'), xAcid, r.y + 14);
-      g.fillText(pKname(), xPk, r.y + 14);
-      g.fillText(tx('korresp. Base', 'conj. base'), xBase, r.y + 14);
+      g.fillText(tx('Säure', 'acid'), xAcid, r.y + 19);
+      g.fillText(pKname(), xPk, r.y + 19);
+      g.fillText(tx('korresp. Base', 'conj. base'), xBase, r.y + 19);
       PAIRS.forEach((pr, i) => {
         const y = top + rowH * (i + 0.5);
         const on = pr.id === p.ac;
         const st = strength(pr.pKa);
         const band = st === 'veryStrong' ? t.series[3]! : st === 'strong' ? t.series[4]! : st === 'weak' ? t.series[0]! : t.series[2]!;
         g.fillStyle = withAlpha(band, on ? 0.3 : i % 2 ? 0.08 : 0.13);
-        g.fillRect(r.x + 34, y - rowH / 2, r.w - 68, rowH);
+        roundRect(g, r.x + 34, y - rowH / 2 + 1, r.w - 68, rowH - 2, 6);
+        g.fill();
         if (on) {
           g.strokeStyle = band;
           g.lineWidth = 2;
-          g.strokeRect(r.x + 34, y - rowH / 2 + 1, r.w - 68, rowH - 2);
+          g.stroke();
         }
         g.font = `${on ? 800 : 600} ${fs}px ${t.font}`;
         g.fillStyle = t.text;
@@ -540,13 +676,13 @@ export default defineSimulation({
         g.save();
         g.translate(x + (x < r.x + r.w / 2 ? -10 : 10), (y1 + y2) / 2);
         g.rotate(-Math.PI / 2);
-        g.font = `700 10.5px ${t.font}`;
+        g.font = `700 12px ${t.font}`;
         g.textAlign = 'center';
         g.fillText(label, 0, 0);
         g.restore();
       };
-      arrow(r.x + 24, bottom - 6, top + 6, t.series[3]!, tx('Säurestärke nimmt zu', 'acid strength increases'));
-      arrow(r.x + r.w - 22, top + 6, bottom - 6, t.series[2]!, tx('Basenstärke nimmt zu', 'base strength increases'));
+      arrow(r.x + 25, bottom - 6, top + 6, t.series[3]!, tx('Säurestärke nimmt zu', 'acid strength increases'));
+      arrow(r.x + r.w - 25, top + 6, bottom - 6, t.series[2]!, tx('Basenstärke nimmt zu', 'base strength increases'));
       g.restore();
     }
 
@@ -556,7 +692,7 @@ export default defineSimulation({
       const w = card(r, t.series[0]!);
       w.line(`${pr.name[ctx.lang]}: ${pr.acid} ⇌ H⁺ + ${pr.base}`, t.text, 700, 12.5);
       w.line(`${pKname()} = ${num(pr.pKa, 2)} · K = ${sci(fromP(pr.pKa))} mol/L`, t.series[0]!, 700, 12);
-      w.line(`${pKbname()}(${pr.base}) = 14 − ${num(pr.pKa, 2)} = ${num(pKb(pr.pKa), 2)}`, t.series[2]!, 700, 12);
+      w.line(`${pKbname()}(${pr.base}) = 14 − ${pr.pKa < 0 ? `(${num(pr.pKa, 2)})` : num(pr.pKa, 2)} = ${num(pKb(pr.pKa), 2)}`, t.series[2]!, 700, 12);
       w.line(tx(`Einordnung (Faustregel): ${STRENGTH_NAME[strength(pr.pKa)].de}`, `Classification (rule of thumb): ${STRENGTH_NAME[strength(pr.pKa)].en}`), t.text, 600, 11.5);
       w.y += 4;
       if (pr.id === 'h3o' || pr.id === 'h2o')
@@ -601,12 +737,49 @@ export default defineSimulation({
         500,
         11,
       );
+      // Säure und korrespondierende Base als Modelle, wenn Platz ist
+      const box = { x: w.x, y: w.y + 4, w: w.maxW, h: w.bottom - w.y - 8 };
       w.done();
+      if (box.h >= 84) drawPairModels(box, pr.id, pr.acid, pr.base);
+    }
+
+    /** Säure (mit leuchtendem Proton) ⇌ korrespondierende Base */
+    function drawPairModels(box: Rect, id: string, acid: string, base: string): void {
+      const g = surface.g;
+      const t = th();
+      const A = acidModel(id);
+      const e = extent(A.acid);
+      const cell = (box.w - 34) / 2;
+      const h = Math.min(box.h, 190);
+      const y0 = box.y + (box.h - h) / 2;
+      const bond = Math.min(cell / (e.x1 - e.x0), (h - 44) / (e.y1 - e.y0), 58);
+      [A.acid, A.base].forEach((m, k) => {
+        const mx = box.x + cell / 2 + k * (cell + 34);
+        const cx = mx - ((e.x0 + e.x1) / 2) * bond;
+        const cy = y0 + (h - 34) / 2 + ((e.y0 + e.y1) / 2) * bond;
+        drawMolecule3D(g, m, { cx, cy, bond, yaw: 0, pitch: 0, style: 'ballstick', colors, theme: t, labels: true, floor: true, glow: k ? undefined : [{ atoms: [m.atoms.length - 1], color: t.series[3]! }] });
+        g.save();
+        g.font = `700 14px ${t.font}`;
+        g.fillStyle = k ? t.series[2]! : t.series[0]!;
+        g.textAlign = 'center';
+        g.textBaseline = 'alphabetic';
+        g.fillText(k ? base : acid, mx, y0 + h - 4);
+        g.restore();
+      });
+      g.save();
+      g.font = `700 20px ${t.font}`;
+      g.fillStyle = t.muted;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('⇌', box.x + box.w / 2, y0 + (h - 34) / 2);
+      g.restore();
     }
 
     /* -------------------------------------------------------------- */
     /* Protolysegleichgewicht                                         */
     /* -------------------------------------------------------------- */
+
+    const plotCard = (): Rect => inset(layout(surface.width, surface.height).a);
 
     function setupEqPlot(): void {
       plot.setAxes({ x: { label: 'lg c₀', minStep: 1, format: (v) => num(v - XOFF, 0) }, y: { label: tx('α in %', 'α in %'), minStep: 20, format: (v) => num(v, 0) } });
@@ -617,6 +790,7 @@ export default defineSimulation({
       const t = th();
       const ids = [p.a1, p.a2];
       const cols = [t.series[3]!, t.series[0]!];
+      drawCard(surface.g, plotCard(), t, t.series[0]!);
       plot.begin();
       plot.grid();
       ids.forEach((id, k) => {
@@ -635,21 +809,29 @@ export default defineSimulation({
       const g = surface.g;
       const r = plot.rect;
       g.save();
-      g.font = `500 11px ${t.font}`;
+      g.font = `500 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'center';
       g.textBaseline = 'top';
       g.fillText(num(-6, 0), ox, oy + 6);
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12.5px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       ids.forEach((id, k) => {
         g.fillStyle = cols[k]!;
-        g.fillText(`${k === 0 ? 'A' : 'B'}: ${pairById(id).acid} (${pKname()} ${num(pairById(id).pKa, 2)})`, r.x + r.w - 6, r.y + r.h * 0.42 + k * 15);
+        const label = `${k === 0 ? 'A' : 'B'}: ${pairById(id).acid}${r.w < 420 ? '' : ` (${pKname()} ${num(pairById(id).pKa, 2)})`}`;
+        const lx = r.x + r.w - 18;
+        const ly = r.y + r.h * 0.36 + k * 20;
+        const lw = g.measureText(label).width;
+        g.fillStyle = withAlpha(t.dark ? '#141b26' : '#ffffff', 0.9);
+        g.fillRect(lx - lw - 5, ly - 3, lw + 10, 20);
+        g.fillStyle = cols[k]!;
+        g.fillText(label, lx, ly);
       });
       g.restore();
     }
 
+    /** 10 gelöste Säureteilchen als Modelle: HA, A⁻ (leuchtet in der Reihenfarbe) und H₃O⁺ */
     function drawPair(box: Rect, id: string, color: string, tag: string): void {
       const g = surface.g;
       const t = th();
@@ -657,44 +839,73 @@ export default defineSimulation({
       const a = alphaExact(pr.pKa, 10 ** p.lc);
       const N = 10;
       const ion = Math.round(a * N);
+      const hot = t.series[4]!;
+      drawCard(g, box, t, color);
       g.save();
-      g.fillStyle = withAlpha(t.text, t.dark ? 0.05 : 0.03);
-      roundRect(g, box.x, box.y, box.w, box.h, 8);
-      g.fill();
-      g.strokeStyle = withAlpha(color, 0.7);
-      g.lineWidth = 1.5;
-      g.stroke();
+      roundRect(g, box.x + 1, box.y + 1, box.w - 2, box.h - 2, 12);
+      g.clip();
+      const water = g.createLinearGradient(0, box.y, 0, box.y + box.h);
+      water.addColorStop(0, withAlpha('#7db4e6', 0));
+      water.addColorStop(1, withAlpha('#7db4e6', t.dark ? 0.26 : 0.3));
+      g.fillStyle = water;
+      g.fillRect(box.x, box.y, box.w, box.h);
       g.fillStyle = color;
-      g.font = `700 11px ${t.font}`;
+      const head = `${tag}: ${box.w < 210 ? '' : `${pr.acid}, `}α = ${num(a * 100, a < 0.01 ? 2 : 1)} %`;
+      g.font = `750 13px ${t.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(`${tag}: ${pr.acid}, α = ${num(a * 100, a < 0.01 ? 2 : 1)} %`, box.x + 8, box.y + 6);
-      const items: string[] = [];
-      for (let k = 0; k < N - ion; k++) items.push(pr.acid);
-      for (let k = 0; k < ion; k++) items.push(pr.base, 'H₃O⁺');
+      g.fillText(head, box.x + 12, box.y + 9);
+      // Zählung: gleiche Farben wie der Hof der Teilchen
+      const parts: [string, string][] = [
+        [`${N - ion} ${pr.acid}`, t.text],
+        [`${ion} ${pr.base}`, color],
+        [`${ion} H₃O⁺`, hot],
+      ];
+      g.font = `650 12px ${t.font}`;
+      let ly = box.y + 27;
+      let lx = box.x + 12;
+      for (const [l, c] of parts) {
+        g.fillStyle = c;
+        const lw = g.measureText(l).width;
+        if (lx + lw > box.x + box.w - 6) {
+          lx = box.x + 12;
+          ly += 16;
+        }
+        g.fillText(l, lx, ly);
+        lx += lw + 11;
+      }
+      const items: { m: Molecule3D; label: string; glow?: string }[] = [];
+      const M = acidModel(pr.id);
+      const O = acidModel('h3o');
+      for (let k = 0; k < N - ion; k++) items.push({ m: M.acid, label: pr.acid });
+      for (let k = 0; k < ion; k++) items.push({ m: M.base, label: pr.base, glow: color }, { m: O.acid, label: 'H₃O⁺', glow: hot });
       const r = rng(5);
       const order = items.map((_, i) => i).sort(() => r() - 0.5);
-      const top = box.y + 24;
-      // Spaltenzahl nach der breitesten Plakette, Schrift notfalls kleiner
-      let size = 10.5;
-      let cols = 3;
-      let rows = 1;
-      let ch = 0;
-      for (; size >= 7; size -= 0.5) {
-        g.font = `700 ${size}px ${t.font}`;
-        const fs = Math.max(11, size);
-        const pill = Math.max(...items.map((it) => Math.max(fs * 2.6, g.measureText(it).width + Math.max(fs, size * 1.4)))) + 5;
-        cols = Math.max(1, Math.floor((box.w - 8) / pill));
-        rows = Math.ceil(items.length / cols);
-        ch = (box.y + box.h - top) / Math.max(1, rows);
-        if (ch >= size * 2.4) break;
-      }
-      const cw = (box.w - 8) / cols;
+      const top = ly + 19;
+      const h = box.y + box.h - 6 - top;
+      const cols = Math.max(2, Math.round(Math.sqrt((items.length * (box.w - 12)) / h)));
+      const rows = Math.ceil(items.length / cols);
+      const cw = (box.w - 12) / cols;
+      const ch = h / rows;
+      const ext = [M.acid, O.acid].map(extent);
+      const bond = Math.min(...ext.map((e) => Math.min((cw - 6) / (e.x1 - e.x0 + 0.5), (ch - 4) / (e.y1 - e.y0 + 0.3))), 26);
       order.forEach((idx, slot) => {
-        const label = items[idx]!;
-        const isAcid = label === pr.acid;
-        const isH = label === 'H₃O⁺';
-        particle(label, box.x + 4 + ((slot % cols) + 0.5) * cw, top + (Math.floor(slot / cols) + 0.5) * ch, isH ? t.series[3]! : color, isAcid || isH, size, Math.max(15, ch - 2));
+        const it = items[idx]!;
+        const e = extent(it.m);
+        const cx = box.x + 6 + ((slot % cols) + 0.5) * cw + (r() - 0.5) * cw * 0.12;
+        const cy = top + (Math.floor(slot / cols) + 0.5) * ch + (r() - 0.5) * ch * 0.1;
+        if (it.glow) {
+          const R = Math.min(cw, ch) * 0.56;
+          const halo = g.createRadialGradient(cx, cy, R * 0.15, cx, cy, R);
+          halo.addColorStop(0, withAlpha(it.glow, t.dark ? 0.55 : 0.42));
+          halo.addColorStop(1, withAlpha(it.glow, 0));
+          g.fillStyle = halo;
+          g.beginPath();
+          g.arc(cx, cy, R, 0, Math.PI * 2);
+          g.fill();
+        }
+        const S = drawMolecule3D(g, it.m, { cx: cx - ((e.x0 + e.x1) / 2) * bond, cy: cy + ((e.y0 + e.y1) / 2) * bond, bond, yaw: 0, pitch: 0, style: 'ballstick', colors, theme: t });
+        badge(it.label, Math.max(...S.map((q) => q.x + q.r)) + 2, Math.min(...S.map((q) => q.y - q.r)) + 1, Math.max(8, Math.min(12, bond * 0.5)));
       });
       g.restore();
     }
@@ -702,8 +913,8 @@ export default defineSimulation({
     function drawEqParticles(r: Rect): void {
       const t = th();
       const half = (r.w - 24) / 2;
-      drawPair({ x: r.x + 8, y: r.y + 6, w: half, h: r.h - 12 }, p.a1, t.series[3]!, 'A');
-      drawPair({ x: r.x + 16 + half, y: r.y + 6, w: half, h: r.h - 12 }, p.a2, t.series[0]!, 'B');
+      drawPair({ x: r.x + 6, y: r.y + 6, w: half, h: r.h - 12 }, p.a1, t.series[3]!, 'A');
+      drawPair({ x: r.x + 18 + half, y: r.y + 6, w: half, h: r.h - 12 }, p.a2, t.series[0]!, 'B');
     }
 
     function drawEqCard(r: Rect): void {
@@ -835,6 +1046,7 @@ export default defineSimulation({
         const H = surface.height;
         const lo = layout(W, H);
         plot.resize();
+        colors = readAtomColors(surface.canvas);
         surface.begin();
         if (mode() !== 'ueben') sheet.leave();
         const m = mode();

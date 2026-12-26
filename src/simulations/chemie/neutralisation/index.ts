@@ -1,9 +1,14 @@
-import { defineSimulation, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, drawLabStand, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
+  beakerProfile,
   drawBurette,
   drawErlenmeyer,
   drawIon,
+  drawLabBench,
+  drawMagneticStirrer,
+  drawSpecies,
   drawThermometer,
+  drawVessel,
   drawWaterMolecule,
   formulaText,
   indicatorFormColor,
@@ -52,7 +57,8 @@ const ROOM = 20;
  */
 export default defineSimulation({
   id: 'neutralisation',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
+  images: { bench: 'labortisch.webp', stand: 'stativ.webp', stirrer: 'magnetruehrer.webp', salz: 'kochsalz.webp' },
   params: [
     {
       key: 'mode',
@@ -189,6 +195,39 @@ export default defineSimulation({
       return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf dem Foto */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right' } = {}): void {
+      const g = surface.g;
+      const size = o.size ?? 13;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in einer abgerundeten Bühne; `strip`: Höhe des hellen Streifens für Beschriftung */
+    function bench(r: Rect, edge: number, strip: number): void {
+      const g = surface.g;
+      const t = th();
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: t, image: image('bench') });
+      if (!strip) return;
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.9);
+      g.fillRect(r.x, r.y + r.h - strip, r.w, strip);
+    }
+
     const fmt = (x: number, d: number) => ctx.fmt.fixed(x, d);
 
     const colorless = (): string => mixColor(th().bg, liquidColor(th()), 0.3);
@@ -213,33 +252,46 @@ export default defineSimulation({
       const v = p.v;
       const ind = p.ind as IndId;
       const pH = mixPH(v);
-      // Aufbau links (schmal: oben)
-      const setupW = narrow ? W : W * 0.46;
-      const setupH = narrow ? H * 0.56 : H;
-      const fx = setupW * 0.45;
-      const floor = setupH - (narrow ? 34 : 40);
-      const fh = Math.min(setupH * 0.36, 150);
-      const bTop = 12;
-      const bH = floor - fh * 0.75 - bTop;
-      drawBurette(g, { x: fx, top: bTop, h: bH, theme: t, lang: lang(), reading: v, capacity: 25, liquid: colorless(), open: false, width: narrow ? 9 : 11 });
-      text(tx('Salzsäure', 'hydrochloric acid'), fx + 16, bTop + 14, { size: narrow ? 11 : 12.5, weight: 700 });
-      text('c = 0,1 mol/L'.replace('0,1', fmt(0.1, 1)), fx + 16, bTop + 30, { size: narrow ? 10.5 : 11.5, color: t.muted });
+      const pad = 8;
+      const stage: Rect = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: Math.round(H * 0.55) } : { x: pad, y: pad, w: Math.round(W * 0.47), h: H - 2 * pad };
+      const card: Rect = narrow ? { x: pad, y: stage.y + stage.h + 10, w: W - 2 * pad, h: H - pad - stage.y - stage.h - 10 } : { x: stage.x + stage.w + 12, y: pad, w: W - pad - stage.x - stage.w - 12, h: H - 2 * pad };
+      const strip = 46;
+      const floor = stage.y + stage.h - strip - 6;
+      g.save();
+      bench(stage, floor - stage.h * 0.09, strip);
+      const fx = stage.x + stage.w * 0.46;
+      const sw = Math.min(stage.w * 0.44, stage.h * 0.32, 170);
+      const top = stage.y + 12;
+      const stirrerH = sw * 0.42;
+      const fh = Math.min((floor - stirrerH - top) * 0.44, 170);
+      const bH = floor - stirrerH - fh * 0.74 - top;
+      const stand = image('stand');
+      if (stand) drawLabStand(g, stand, { rodX: fx - sw * 0.5 - 22, armY: top + bH * 0.88, armTo: fx - 6, floorY: floor + 2, scale: 0.42, dpr: surface.dpr, dark: t.dark });
+      const { plateY } = drawMagneticStirrer(g, { x: fx, y: floor + 2, w: sw, h: stirrerH, theme: t, on: true, image: image('stirrer'), plateTop: 0.17 });
+      drawBurette(g, { x: fx, top, h: plateY - fh * 0.74 - top, theme: t, lang: lang(), reading: v, capacity: 25, liquid: colorless(), open: false, width: narrow ? 11 : 13 });
       const level = Math.min(0.85, 0.35 + (0.4 * v) / V_MAX);
-      drawErlenmeyer(g, { x: fx, y: floor, h: fh, theme: t, level, liquid: indColor(ind, pH), marks: false });
-      const name = IND_NAME[ind][lang()];
-      text(tx('10 mL Natronlauge', '10 mL sodium hydroxide solution'), fx, floor + 18, { align: 'center', size: fitSize(tx('10 mL Natronlauge', '10 mL sodium hydroxide solution'), narrow ? 11 : 12.5, 700, setupW - 70), weight: 700 });
-      text(`+ ${name}: ${HUE_NAME[mainHue(ind, pH)][lang()]}`, fx, floor + 33, { align: 'center', size: fitSize(`+ ${name}: ${HUE_NAME[mainHue(ind, pH)][lang()]}`, narrow ? 10.5 : 12, 600, setupW - 70), color: t.muted });
+      drawErlenmeyer(g, { x: fx, y: plateY, h: fh, theme: t, level, liquid: indColor(ind, pH), marks: false });
       // Thermometer
       const T = ROOM + deltaT(v);
-      const thx = Math.min(setupW - 24, fx + fh * 0.62 + 26);
-      drawThermometer(g, { x: thx, top: floor - fh * 1.55, bottom: floor - 4, theme: t, lang: lang(), value: T, min: 19, max: 22, labelStep: 1, step: 0.5 });
-      text(`${fmt(T, 1)} °C`, thx, floor + 18, { align: 'center', size: narrow ? 11 : 12.5, weight: 700, color: t.series[3] });
+      const thx = stage.x + stage.w - (narrow ? 44 : 40);
+      drawThermometer(g, { x: thx, top: plateY - fh * 1.15, bottom: floor - 14, theme: t, lang: lang(), value: T, min: 19, max: 22, labelStep: 1, step: 0.5 });
+      pill(`${fmt(T, 1)} °C`, thx, plateY - fh * 1.15 - 16, { size: narrow ? 13 : 14, color: t.series[3] });
+      pill(tx('Salzsäure', 'hydrochloric acid'), fx + 20, top + 12, { size: narrow ? 13 : 14, align: 'left' });
+      pill(`c = ${fmt(0.1, 1)} mol/L`, fx + 20, top + 38, { size: 12, align: 'left', color: t.muted });
+      const name = IND_NAME[ind][lang()];
+      const l1 = tx('10 mL Natronlauge', '10 mL sodium hydroxide solution');
+      const l2 = `+ ${name}: ${HUE_NAME[mainHue(ind, pH)][lang()]}`;
+      const mid = stage.x + stage.w / 2;
+      text(l1, mid, stage.y + stage.h - strip + 19, { align: 'center', size: fitSize(l1, 14, 700, stage.w - 20), weight: 700 });
+      text(l2, mid, stage.y + stage.h - strip + 36, { align: 'center', size: fitSize(l2, 12.5, 600, stage.w - 20), color: t.muted });
+      g.restore();
 
       // pH-Kurve rechts (schmal: unten)
-      const gx0 = narrow ? 44 : W * 0.52 + 30;
-      const gx1 = W - 18;
-      const gy0 = narrow ? setupH + 44 : 70;
-      const gy1 = narrow ? H - 30 : H - 60;
+      drawCard(g, card, t, kindColor(pH));
+      const gx0 = card.x + 38;
+      const gx1 = card.x + card.w - 16;
+      const gy0 = card.y + (narrow ? 52 : 64);
+      const gy1 = card.y + card.h - 44;
       const X = (ml: number) => gx0 + ((gx1 - gx0) * ml) / V_MAX;
       const Y = (ph: number) => gy1 - ((gy1 - gy0) * ph) / 14;
       // Hintergrund sauer / alkalisch
@@ -259,13 +311,13 @@ export default defineSimulation({
       g.lineTo(X(10), gy1);
       g.stroke();
       g.restore();
-      for (let k = 0; k <= 14; k += 2) text(String(k), gx0 - 6, Y(k), { align: 'right', base: 'middle', size: 10.5, color: t.muted });
-      for (let k = 0; k <= V_MAX; k += 5) text(String(k), X(k), gy1 + 14, { align: 'center', size: 10.5, color: t.muted });
-      text(tx('pH', 'pH'), gx0 - 6, gy0 - 10, { align: 'right', size: 11, weight: 700, color: t.muted });
-      text(tx('Salzsäure in mL', 'hydrochloric acid in mL'), gx1, gy1 + 28, { align: 'right', size: 11, weight: 700, color: t.muted });
-      text(tx('alkalisch', 'alkaline'), gx1 - 6, Y(13.4), { align: 'right', size: 11, weight: 700, color: t.series[0] });
-      text(tx('sauer', 'acidic'), gx1 - 6, Y(0.6), { align: 'right', size: 11, weight: 700, color: t.series[3] });
-      text(tx('neutral', 'neutral'), gx0 + 6, Y(7) - 5, { size: 11, weight: 700, color: t.series[2] });
+      for (let k = 0; k <= 14; k += 2) text(String(k), gx0 - 6, Y(k), { align: 'right', base: 'middle', size: 12, color: t.muted });
+      for (let k = 0; k <= V_MAX; k += 5) text(String(k), X(k), gy1 + 16, { align: 'center', size: 12, color: t.muted });
+      text(tx('pH', 'pH'), gx0 - 6, gy0 - 12, { align: 'right', size: 12, weight: 700, color: t.muted });
+      text(tx('Salzsäure in mL', 'hydrochloric acid in mL'), gx1, gy1 + 33, { align: 'right', size: 12, weight: 700, color: t.muted });
+      text(tx('alkalisch', 'alkaline'), gx1 - 6, Y(13.4), { align: 'right', size: 12.5, weight: 700, color: t.series[0] });
+      text(tx('sauer', 'acidic'), gx1 - 6, Y(0.6), { align: 'right', size: 12.5, weight: 700, color: t.series[3] });
+      text(tx('neutral', 'neutral'), gx0 + 6, Y(7) - 5, { size: 12.5, weight: 700, color: t.series[2] });
       // Kurve bis zur aktuellen Zugabe kräftig, danach blass
       const curve = (a: number, b: number, color: string, w: number) => {
         g.save();
@@ -282,19 +334,19 @@ export default defineSimulation({
         g.restore();
       };
       curve(0, V_MAX, withAlpha(t.muted, 0.25), 2);
-      if (v > 0) curve(0, v, t.series[4]!, 3);
+      if (v > 0) curve(0, v, t.series[4]!, 4);
       g.save();
       g.fillStyle = indColor(ind, pH);
       g.strokeStyle = t.text;
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(X(v), Y(pH), 7, 0, Math.PI * 2);
+      g.arc(X(v), Y(pH), 9, 0, Math.PI * 2);
       g.fill();
       g.stroke();
       g.restore();
       // Wert
       const head = `pH = ${fmt(pH, 1)} · ${KIND_NAME[kindOf(pH)][lang()]}`;
-      text(head, gx0, gy0 - (narrow ? 24 : 30), { size: fitSize(head, narrow ? 14 : 18, 800, gx1 - gx0), weight: 800, color: kindColor(pH) });
+      text(head, card.x + 14, card.y + (narrow ? 26 : 30), { size: fitSize(head, narrow ? 18 : 21, 800, card.w - 28), weight: 800, color: kindColor(pH) });
     }
 
     /* -------------------------------------------------------------- */
@@ -325,27 +377,33 @@ export default defineSimulation({
       const v = Math.round(p.v);
       const P = particles(v);
       const pH = mixPH(v);
-      // Kasten
-      const bx = narrow ? 10 : 16;
-      const by = narrow ? 40 : 46;
-      const bw = narrow ? W - 20 : W * 0.58;
-      const bh = narrow ? H * 0.5 : H - by - 18;
+      const pad = 8;
+      const box: Rect = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: Math.round(H * 0.55) } : { x: pad, y: pad, w: Math.round(W * 0.6) - pad, h: H - 2 * pad };
+      const side: Rect = narrow ? { x: pad, y: box.y + box.h + 10, w: W - 2 * pad, h: H - pad - box.y - box.h - 10 } : { x: box.x + box.w + 12, y: pad, w: W - pad - box.x - box.w - 12, h: H - 2 * pad };
+      const tone = kindColor(pH);
+      drawCard(g, box, t, tone);
+      // Lösung: Wasserfarbe mit Licht von oben
       g.save();
-      g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
-      g.strokeStyle = withAlpha(t.text, 0.4);
-      g.lineWidth = 2;
-      g.fillRect(bx, by, bw, bh);
-      g.strokeRect(bx, by, bw, bh);
+      roundRect(g, box.x + 1, box.y + 1, box.w - 2, box.h - 2, 12);
+      const water0 = g.createRadialGradient(box.x + box.w * 0.35, box.y + box.h * 0.3, 10, box.x + box.w / 2, box.y + box.h / 2, Math.max(box.w, box.h) * 0.75);
+      water0.addColorStop(0, t.dark ? '#22364f' : '#f5fbff');
+      water0.addColorStop(1, t.dark ? '#0f1c2e' : '#cde3f6');
+      g.fillStyle = water0;
+      g.fill();
       g.restore();
-      const head = `${fmt(v, 0)} mL ${tx('Salzsäure zu 10 mL Natronlauge', 'hydrochloric acid to 10 mL sodium hydroxide solution')}`;
-      text(head, bx, by - 14, { size: fitSize(head, narrow ? 13 : 15, 700, bw), weight: 700 });
+      const head = `${fmt(v, 0)} mL ${tx('Salzsäure zu 10 mL Natronlauge', narrow ? 'HCl solution to 10 mL NaOH solution' : 'hydrochloric acid to 10 mL sodium hydroxide solution')}`;
+      text(head, box.x + 14, box.y + 24, { size: fitSize(head, narrow ? 14 : 15, 700, box.w - 28), weight: 700 });
+      const bx = box.x + 6;
+      const by = box.y + 40;
+      const bw = box.w - 12;
+      const bh = box.h - 46;
       // Raster: feste Plätze, damit nichts überlappt
       const items: string[] = [...Array(P.na).fill('Na'), ...Array(P.cl).fill('Cl'), ...Array(P.oh).fill('OH'), ...Array(P.h3o).fill('H3O'), ...Array(P.water).fill('W')];
-      const cols = narrow ? 7 : 9;
+      const cols = 7;
       const rows = Math.ceil(66 / cols);
       const cw = bw / cols;
       const rh = bh / rows;
-      const r = Math.min(cw, rh) * (narrow ? 0.34 : 0.27);
+      const r = Math.min(cw, rh) * (narrow ? 0.36 : 0.33);
       // gleichmäßig gemischt: Plätze pseudo-zufällig vergeben
       const slots = Array.from({ length: cols * rows }, (_, i) => i);
       let s = 7;
@@ -370,9 +428,10 @@ export default defineSimulation({
       });
 
       // Bilanz
-      const ax = narrow ? 14 : bx + bw + 22;
-      const aw = narrow ? W - 28 : W - ax - 14;
-      let y = narrow ? by + bh + 28 : by + 6;
+      drawCard(g, side, t, tone);
+      const ax = side.x + 14;
+      const aw = side.w - 28;
+      let y = side.y + (narrow ? 20 : 24);
       const eq = 'H₃O⁺ + OH⁻ → 2 H₂O';
       text(eq, ax, y + 8, { size: fitSize(eq, narrow ? 16 : 20, 800, aw), weight: 800, color: t.series[4] });
       y += narrow ? 30 : 42;
@@ -386,15 +445,27 @@ export default defineSimulation({
       ];
       for (const [draw, label, n] of rows2) {
         draw();
-        text(label, ax + lr * 3.2, y, { size: fitSize(label, narrow ? 11.5 : 13, 600, aw - lr * 3.2 - 36), weight: 600 });
+        text(label, ax + lr * 3.2, y, { size: fitSize(label, 13, 600, aw - lr * 3.2 - 30), weight: 600 });
         text(String(n), ax + aw, y, { align: 'right', size: narrow ? 13 : 15, weight: 800 });
-        y += narrow ? 20 : 27;
+        // Balken: Anzahl auf einen Blick
+        const bar = narrow ? 0 : 5;
+        if (bar) {
+          g.fillStyle = withAlpha(t.text, 0.08);
+          roundRect(g, ax + lr * 3.2, y + 6, aw - lr * 3.2, bar, bar / 2);
+          g.fill();
+          if (n > 0) {
+            g.fillStyle = t.series[4]!;
+            roundRect(g, ax + lr * 3.2, y + 6, ((aw - lr * 3.2) * n) / V_MAX, bar, bar / 2);
+            g.fill();
+          }
+        }
+        y += narrow ? 20 : 34;
       }
       y += 6;
       const verdict = `pH ≈ ${fmt(pH, 1)} · ${KIND_NAME[kindOf(pH)][lang()]}`;
       text(verdict, ax, y + 6, { size: narrow ? 14 : 16, weight: 800, color: kindColor(pH) });
       y += narrow ? 22 : 28;
-      g.font = `500 ${narrow ? 11.5 : 12.5}px ${t.font}`;
+      g.font = `500 ${narrow ? 12 : 13}px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
@@ -407,7 +478,7 @@ export default defineSimulation({
         ax,
         y,
         aw,
-        narrow ? 15 : 17,
+        narrow ? 16 : 18,
       );
     }
 
@@ -415,115 +486,162 @@ export default defineSimulation({
     /* Ansicht: Salze                                                  */
     /* -------------------------------------------------------------- */
 
-    function ionChip(label: string, x: number, y: number, color: string, size: number): number {
+    /** Becherglas mit Teilchen; `solid`: diese Teilchen liegen als Bodensatz */
+    function ionBeaker(r: Rect, species: string[], solid: string[] = []): void {
       const g = surface.g;
-      g.save();
-      g.font = `700 ${size}px ${th().font}`;
-      const w = g.measureText(label).width + size * 1.1;
-      const h = size * 1.7;
-      g.fillStyle = withAlpha(color, 0.18);
-      g.strokeStyle = color;
-      g.lineWidth = 1.5;
-      roundRect(g, x, y - h / 2, w, h, h / 2);
-      g.fill();
-      g.stroke();
-      g.fillStyle = th().text;
-      g.textBaseline = 'middle';
-      g.fillText(label, x + size * 0.55, y + 1);
-      g.restore();
-      return w;
+      const t = th();
+      const h = r.h;
+      const w = r.w;
+      const cx = r.x + w / 2;
+      const y = r.y + h;
+      drawVessel(g, beakerProfile(h, w), { x: cx, y, theme: t, fillHeight: h * 0.82, liquid: colorless(), rim: true });
+      const inner: Rect = { x: r.x + w * 0.07, y: r.y + h * 0.23, w: w * 0.86, h: h * 0.73 };
+      const place = (list: string[], a: Rect, seed: number): void => {
+        if (!list.length) return;
+        // Raster, das die Fläche möglichst groß füllt
+        let best = { cols: 1, cell: 0 };
+        for (let c = 1; c <= list.length; c++) {
+          const cell = Math.min(a.w / c, a.h / Math.ceil(list.length / c));
+          if (cell > best.cell) best = { cols: c, cell };
+        }
+        const rows = Math.ceil(list.length / best.cols);
+        const cell = Math.min(best.cell, w * 0.34);
+        const chh = a.h / rows;
+        // gemischt, aber immer gleich
+        const order = list.map((_, i) => i).sort((p1, p2) => ((p1 * 7 + seed) % list.length) - ((p2 * 7 + seed) % list.length) || p1 - p2);
+        order.forEach((idx, k) => {
+          const row = Math.floor(k / best.cols);
+          const inRow = row === rows - 1 ? list.length - row * best.cols : best.cols;
+          const px = a.x + a.w / 2 + ((k % best.cols) - (inRow - 1) / 2) * (a.w / best.cols);
+          const py = a.y + (row + 0.5) * chh + (seed ? (((k * 5 + seed) % 3) - 1) * chh * 0.06 : 0);
+          const lab = list[idx]!;
+          const poly = /[₂₃₄]|OH/.test(lab);
+          drawSpecies(g, { label: lab, x: px, y: py, radius: cell * (lab === 'H₂O' ? 0.27 : poly ? 0.36 : /Cl/.test(lab) ? 0.36 : 0.3), colors, theme: t, showLabel: !poly && cell > 26, angle: k * 1.7 });
+        });
+      };
+      if (solid.length) {
+        const bed = h * 0.3;
+        // Bodensatz: weißer Niederschlag unter den Ionen
+        g.save();
+        const heap = g.createLinearGradient(0, y - bed, 0, y);
+        heap.addColorStop(0, t.dark ? 'rgba(220,228,240,0.35)' : 'rgba(255,255,255,0.95)');
+        heap.addColorStop(1, t.dark ? 'rgba(190,200,215,0.6)' : 'rgba(214,222,232,0.98)');
+        g.fillStyle = heap;
+        g.beginPath();
+        g.moveTo(r.x + w * 0.04, y - 4);
+        g.lineTo(r.x + w * 0.04, y - bed * 0.8);
+        g.quadraticCurveTo(cx, y - bed * 1.25, r.x + w * 0.96, y - bed * 0.8);
+        g.lineTo(r.x + w * 0.96, y - 4);
+        g.closePath();
+        g.fill();
+        g.restore();
+        place(solid, { x: inner.x, y: y - bed * 1.0, w: inner.w, h: bed * 0.92 }, 0);
+        place(species, { ...inner, h: inner.y + inner.h - bed * 1.05 - inner.y }, 1);
+      } else place(species, inner, 1);
     }
 
     function drawSalts(W: number, H: number): void {
+      const g = surface.g;
       const t = th();
       const narrow = W < 600;
       const a = acidById(p.acid);
       const b = baseById(p.base);
       const s = saltOf(a, b);
-      const pad = narrow ? 14 : 28;
-      const maxW = W - 2 * pad;
-      let y = narrow ? 30 : 44;
-      // Wortgleichung
+      const pad = 8;
+      // Gleichung oben
+      const head: Rect = { x: pad, y: pad, w: W - 2 * pad, h: narrow ? 92 : 84 };
+      drawCard(g, head, t, t.series[4]!);
       const word = `${a.name[lang()]} + ${b.name[lang()]} → ${s.name[lang()]} + ${tx('Wasser', 'water')}`;
-      text(word, W / 2, y, { align: 'center', size: fitSize(word, narrow ? 14 : 18, 700, maxW), weight: 700 });
-      y += narrow ? 40 : 58;
-      // Formelgleichung
+      if (narrow) {
+        const [from, to] = word.split(' → ') as [string, string];
+        text(from, W / 2, head.y + 22, { align: 'center', size: fitSize(from, 14, 700, head.w - 20), weight: 700 });
+        text(`→ ${to}`, W / 2, head.y + 41, { align: 'center', size: fitSize(to, 14, 700, head.w - 40), weight: 700 });
+      } else text(word, W / 2, head.y + 25, { align: 'center', size: fitSize(word, 16, 700, head.w - 20), weight: 700 });
       const c = (n: number) => (n > 1 ? `${n} ` : '');
       const eq = `${c(s.coefAcid)}${formulaText(a.formula)} + ${c(s.coefBase)}${formulaText(b.formula)} → ${formulaText(s.formula)} + ${c(s.coefWater)}H₂O`;
-      text(eq, W / 2, y, { align: 'center', size: fitSize(eq, narrow ? 20 : 30, 800, maxW), weight: 800, color: t.series[4] });
-      y += narrow ? 40 : 60;
+      text(eq, W / 2, head.y + (narrow ? 72 : 63), { align: 'center', size: fitSize(eq, narrow ? 22 : 30, 800, head.w - 24), weight: 800, color: t.series[4] });
 
-      // Ionen: links Säure + Lauge, rechts Salz + Wasser
-      const fs = narrow ? 12 : 15;
-      const colA = t.series[3]!;
-      const colB = t.series[0]!;
-      const colW = t.series[2]!;
-      const block = (title: string, x: number, yy: number, chips: [string, string][], w: number): number => {
-        text(title, x, yy, { size: narrow ? 11.5 : 13, weight: 700, color: t.muted });
-        let cx = x;
-        let cy = yy + fs * 1.9;
-        for (const [lab, col] of chips) {
-          surface.g.save();
-          surface.g.font = `700 ${fs}px ${t.font}`;
-          const need = surface.g.measureText(lab).width + fs * 1.1;
-          surface.g.restore();
-          if (cx + need > x + w) {
-            cx = x;
-            cy += fs * 2.2;
-          }
-          cx += ionChip(lab, cx, cy, col, fs) + 6;
-        }
-        return cy + fs * 1.6;
-      };
-      const H3O = 'H₃O⁺';
-      const OH = 'OH⁻';
-      const acidChips: [string, string][] = [];
-      for (let i = 0; i < s.coefAcid; i++) {
-        for (let k = 0; k < a.protons; k++) acidChips.push([H3O, colA]);
-        acidChips.push([plain(a.anion), colA]);
+      // Text unten, mit Foto des Salzes, wenn es eines gibt
+      const foot: Rect = { x: pad, y: H - pad - (narrow ? 98 : 74), w: W - 2 * pad, h: narrow ? 98 : 74 };
+      drawCard(g, foot, t, t.series[2]!);
+      const salt = s.formula === 'NaCl' ? image('salz') : null;
+      const pw = salt ? (narrow ? 84 : 110) : 0;
+      if (salt) {
+        drawImageFit(g, salt, { x: foot.x + foot.w - pw - 6, y: foot.y + 6, w: pw, h: foot.h - 28 });
+        text(tx('Kochsalz', 'table salt'), foot.x + foot.w - pw / 2 - 6, foot.y + foot.h - 9, { align: 'center', size: 12, weight: 650, color: t.muted });
       }
-      const baseChips: [string, string][] = [];
-      for (let i = 0; i < s.coefBase; i++) {
-        baseChips.push([plain(b.cation), colB]);
-        for (let k = 0; k < b.oh; k++) baseChips.push([OH, colB]);
-      }
-      const saltChips: [string, string][] = [...Array(s.nCation).fill([plain(b.cation), colB]), ...Array(s.nAnion).fill([plain(a.anion), colA])];
-      const waterChips: [string, string][] = Array(2 * s.coefWater).fill(['H₂O', colW]);
-      const half = narrow ? maxW : (maxW - 40) / 2;
-      const x2 = narrow ? pad : pad + half + 40;
-      const y1 = block(tx('in der Säure', 'in the acid'), pad, y, acidChips, half);
-      const y2 = block(tx('in der Lauge', 'in the alkali'), narrow ? pad : pad, y1 + 8, baseChips, half);
-      let yr = narrow ? y2 + 14 : y;
-      if (!narrow) {
-        surface.g.save();
-        surface.g.strokeStyle = withAlpha(t.text, 0.4);
-        surface.g.lineWidth = 2;
-        surface.g.beginPath();
-        surface.g.moveTo(pad + half + 8, (y + y2) / 2);
-        surface.g.lineTo(x2 - 10, (y + y2) / 2);
-        surface.g.lineTo(x2 - 18, (y + y2) / 2 - 6);
-        surface.g.moveTo(x2 - 10, (y + y2) / 2);
-        surface.g.lineTo(x2 - 18, (y + y2) / 2 + 6);
-        surface.g.stroke();
-        surface.g.restore();
-      }
-      yr = block(tx('im Salz', 'in the salt') + ` ${formulaText(s.formula)}${s.insoluble ? tx(' (schwer löslich, fällt aus)', ' (barely soluble, precipitates)') : ''}`, x2, yr, saltChips, half);
-      const yw = block(tx('Wasser: je H₃O⁺ + OH⁻ → 2 H₂O', 'water: each H₃O⁺ + OH⁻ → 2 H₂O'), x2, yr + 8, waterChips, half);
-      const bottom = Math.max(yw, y2) + (narrow ? 14 : 24);
-      surface.g.font = `500 ${narrow ? 11.5 : 13}px ${t.font}`;
-      surface.g.fillStyle = t.muted;
-      surface.g.textAlign = 'left';
-      surface.g.textBaseline = 'alphabetic';
+      g.save();
+      g.font = `550 ${narrow ? 12 : 13.5}px ${t.font}`;
+      g.fillStyle = t.text;
+      g.textAlign = 'left';
+      g.textBaseline = 'alphabetic';
       wrapText(
         tx(
-          `${a.name.de} gibt ${a.protons} H⁺ ab, ${b.name.de} liefert ${b.oh} OH⁻ je Formeleinheit. Damit alle H₃O⁺ und OH⁻ zu Wasser reagieren, braucht man ${s.coefAcid} : ${s.coefBase}.`,
-          `${a.name.en} gives off ${a.protons} H⁺, ${b.name.en.toLowerCase()} supplies ${b.oh} OH⁻ per formula unit. For all H₃O⁺ and OH⁻ to react to water, you need ${s.coefAcid} : ${s.coefBase}.`,
+          `${a.name.de} gibt ${a.protons} H⁺ ab, ${b.name.de} liefert ${b.oh} OH⁻ je Formeleinheit. Damit alle H₃O⁺ und OH⁻ zu Wasser reagieren, braucht man ${s.coefAcid} : ${s.coefBase}.${s.insoluble ? ' Das Salz ist schwer löslich.' : ''}`,
+          `${a.name.en} gives off ${a.protons} H⁺, ${b.name.en.toLowerCase()} supplies ${b.oh} OH⁻ per formula unit. For all H₃O⁺ and OH⁻ to react to water, you need ${s.coefAcid} : ${s.coefBase}.${s.insoluble ? ' The salt is barely soluble.' : ''}`,
         ),
-        pad,
-        Math.min(bottom, H - 40),
-        maxW,
-        narrow ? 15 : 18,
+        foot.x + 14,
+        foot.y + (narrow ? 22 : 28),
+        foot.w - 28 - pw,
+        narrow ? 16 : 19,
       );
+      g.restore();
+
+      // Teilchen: links Säure und Lauge, rechts Salzlösung
+      const H3O = 'H₃O⁺';
+      const OH = 'OH⁻';
+      const cat = plain(b.cation);
+      const an = plain(a.anion);
+      const acidIons: string[] = [];
+      for (let i = 0; i < s.coefAcid; i++) acidIons.push(...Array<string>(a.protons).fill(H3O), an);
+      const baseIons: string[] = [];
+      for (let i = 0; i < s.coefBase; i++) baseIons.push(cat, ...Array<string>(b.oh).fill(OH));
+      const saltIons = [...Array<string>(s.nCation).fill(cat), ...Array<string>(s.nAnion).fill(an)];
+      const water = Array<string>(2 * s.coefWater).fill('H₂O');
+
+      const stage: Rect = { x: pad, y: head.y + head.h + 10, w: W - 2 * pad, h: foot.y - head.y - head.h - 20 };
+      g.save();
+      bench(stage, stage.y + stage.h * (narrow ? 0.86 : 0.7), 0);
+      const lh = 26;
+      const symbol = (q: string, x: number, y: number) => pill(q, x, y, { size: 20 });
+      const salted = s.insoluble ? tx(`${formulaText(s.formula)} fällt aus + Wasser`, `${formulaText(s.formula)} precipitates + water`) : `${tx('Salz', 'salt')} ${formulaText(s.formula)} + ${tx('Wasser', 'water')}`;
+      if (narrow) {
+        const bh = (stage.h - 3 * lh - 26) / 2;
+        const bw = Math.min(stage.w * 0.42, bh * 1.05);
+        const yTop = stage.y + 8;
+        const xa = stage.x + stage.w * 0.25;
+        const xb = stage.x + stage.w * 0.75;
+        ionBeaker({ x: xa - bw / 2, y: yTop, w: bw, h: bh }, acidIons);
+        ionBeaker({ x: xb - bw / 2, y: yTop, w: bw, h: bh }, baseIons);
+        symbol('+', stage.x + stage.w / 2, yTop + bh * 0.55);
+        pill(a.name[lang()], xa, yTop + bh + 15, { size: 13, color: t.series[3] });
+        pill(b.name[lang()], xb, yTop + bh + 15, { size: fitSize(b.name[lang()], 13, 700, stage.w / 2 - 20), color: t.series[0] });
+        symbol('↓', stage.x + stage.w / 2, yTop + bh + 42);
+        const y2 = yTop + bh + 58;
+        const bw2 = Math.min(stage.w * 0.62, bh * 1.4);
+        ionBeaker({ x: stage.x + stage.w / 2 - bw2 / 2, y: y2, w: bw2, h: stage.y + stage.h - lh - 6 - y2 }, s.insoluble ? water : [...saltIons, ...water], s.insoluble ? saltIons : []);
+        pill(salted, stage.x + stage.w / 2, stage.y + stage.h - 16, { size: fitSize(salted, 13, 700, stage.w - 30), color: t.series[2] });
+      } else {
+        const bh = stage.h - lh - 26;
+        const y0 = stage.y + 12;
+        const unit = stage.w - 100;
+        const bw = Math.min(unit * 0.29, bh * 1.05);
+        const bw2 = Math.min(unit * 0.37, bh * 1.3);
+        const free = (stage.w - 2 * bw - bw2) / 4;
+        const xa = stage.x + free + bw / 2;
+        const xb = xa + bw + free;
+        const xs = xb + bw / 2 + free + bw2 / 2;
+        ionBeaker({ x: xa - bw / 2, y: y0, w: bw, h: bh }, acidIons);
+        ionBeaker({ x: xb - bw / 2, y: y0, w: bw, h: bh }, baseIons);
+        ionBeaker({ x: xs - bw2 / 2, y: y0, w: bw2, h: bh }, s.insoluble ? water : [...saltIons, ...water], s.insoluble ? saltIons : []);
+        symbol('+', (xa + xb) / 2, y0 + bh * 0.55);
+        symbol('→', (xb + bw / 2 + xs - bw2 / 2) / 2, y0 + bh * 0.55);
+        const ly = stage.y + stage.h - 16;
+        pill(a.name[lang()], xa, ly, { size: fitSize(a.name[lang()], 14, 700, bw + free - 20), color: t.series[3] });
+        pill(b.name[lang()], xb, ly, { size: fitSize(b.name[lang()], 14, 700, bw + free - 20), color: t.series[0] });
+        pill(salted, xs, ly, { size: fitSize(salted, 14, 700, bw2 + 2 * free - 26), color: t.series[2] });
+      }
+      g.restore();
     }
 
     /* -------------------------------------------------------------- */

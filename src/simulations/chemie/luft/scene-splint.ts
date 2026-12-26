@@ -3,8 +3,8 @@
  * wird hineingehalten. Ergebnis: flammt auf, glimmt weiter, glimmt schwächer
  * und erlischt bald, erlischt. Teilchenbild: 30 Teilchen aus dem Zylinder.
  */
-import { type Rect } from '../../../sim-core';
-import { cap, card, cardTitle, clipTo, label, loc, statusLine, T, timer, zoomCircle, type View } from './common';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { benchStage, cap, clipTo, label, loc, measure, pill, statusLine, T, timer, zoomCircle, type View } from './common';
 import { drawGasTiles, drawSplint, gasJar } from './devices';
 import { ease, GAS, GASES, glow, particleCounts, PART_NAME, PARTS, SPLINT_T, SPLINT_WORDS, splint, type GasId, type SplintResult } from './model';
 import { drawParticleGrid, partColor } from './particles';
@@ -83,9 +83,23 @@ export function drawSplintView(v: View, r: Rect, s: SplintState): void {
         colors: ['#ff8a1f', '#ffb347', '#d58b5a', v.th.dark ? '#5d6673' : '#9aa3ad'],
         words: [T(v, 'Flamme', 'flame'), T(v, 'glimmt', 'glows'), T(v, 'schwach', 'weak'), T(v, 'aus', 'out')],
         hit: ['auf', 'glimmt', 'schwach', 'aus'].indexOf(res),
+        icon: (i, b) => splintIcon(v, i, b),
       },
     }),
   );
+}
+
+/** Vergleichsbild: Ende des Spans mit Flamme, Glut, schwacher Glut oder erloschen */
+export function splintIcon(v: View, i: number, b: Rect): void {
+  const x = b.x + b.w / 2;
+  const tip = b.y + b.h * 0.56;
+  const look = [
+    { glow: 1, flame: b.h * 0.42, out: false },
+    { glow: 0.7, flame: 0, out: false },
+    { glow: 0.12, flame: 0, out: false },
+    { glow: 0, flame: 0, out: true },
+  ][i]!;
+  drawSplint(v, x - b.w * 0.1, b.y + b.h + 90, x, tip, look);
 }
 
 /** Glut und Flamme zur Zeit t */
@@ -100,42 +114,43 @@ export function splintLook(res: SplintResult, o2: number, t: number): { glow: nu
 }
 
 function drawExp(v: View, r: Rect, s: SplintState): void {
-  const accent = v.th.series[4]!;
-  card(v, r, accent);
-  const y0 = cardTitle(v, r, T(v, `Glimmspanprobe: ${loc(v, GAS[s.gas].name)}`, `Glowing-splint test: ${loc(v, GAS[s.gas].name)}`), accent, T(v, 'Glimmspanprobe', 'Splint test'));
   const mix = GAS[s.gas].mix;
   const res = splint(mix.o2);
   const started = s.running || s.t > 0;
   const done = splintDone(s.t);
   const st = done ? cap(loc(v, SPLINT_WORDS[res])) : started ? T(v, 'Span im Zylinder …', 'Splint in the jar …') : T(v, 'Der Span glimmt. Gleich geht es in den Zylinder.', 'The splint is glowing. Next it goes into the jar.');
   const stLines = statusLine(v, r, st, undefined, false);
-  const bottom = r.y + r.h - (s.simple ? 50 : 62) - (stLines - 1) * 17;
+  const bottom = r.y + r.h - (s.simple ? 54 : 70) - (stLines - 1) * 17;
+  const long = T(v, `Glimmspanprobe: ${loc(v, GAS[s.gas].name)}`, `Glowing-splint test: ${loc(v, GAS[s.gas].name)}`);
+  const title = measure(v, long, 15, 650) > r.w - 40 ? T(v, 'Glimmspanprobe', 'Splint test') : long;
+  const y0 = benchStage(v, r, title, bottom - r.h * 0.1, bottom + 4);
   const showZoom = s.particles && r.w >= 300;
-  const jarH = Math.max(60, Math.min(bottom - y0 - 36, r.h * 0.62));
-  const jarX = r.x + (showZoom ? r.w * 0.32 : r.w * 0.45);
+  const jarH = Math.max(60, Math.min((bottom - y0) * 0.72, r.h * 0.56));
+  const jarX = r.x + (showZoom ? r.w * 0.27 : r.w * 0.45);
   const jarY = bottom;
   const look0 = splintLook(res, mix.o2, s.t);
   const look = { ...look0, flame: look0.flame * jarH * 0.3 };
   const jar = gasJar(v, s.gas, jarX, jarY, jarH, !started);
   // Span: von rechts oben in den Zylinder
   const p = ease(Math.min(1, s.t / IN_T));
-  const tipOut = { x: jarX + jarH * 0.55, y: jar.top - jarH * 0.18 };
+  const tipOut = { x: jarX, y: jar.top - 16 };
   const tipIn = { x: jarX, y: jar.top + jarH * 0.42 };
   const tipX = tipOut.x + (tipIn.x - tipOut.x) * p;
   const tipY = tipOut.y + (tipIn.y - tipOut.y) * p;
-  const ang = started ? -Math.PI / 2 + 0.25 * (1 - p) : -0.6;
-  // Span bleibt unter der Überschrift
-  const len = Math.max(20, Math.min(jarH * 0.95, r.w * 0.45, (tipY - y0 - 2) / Math.max(0.3, Math.abs(Math.sin(ang)))));
+  const ang = -Math.PI / 2 + 0.12;
+  // der Span kommt von oben ins Bild, hinter der Überschrift hervor
+  const len = Math.max(60, tipY - r.y);
   const baseX = tipX + Math.cos(ang) * len;
   const baseY = tipY + Math.sin(ang) * len;
   drawSplint(v, baseX, baseY, tipX, tipY, look);
-  label(v, loc(v, GAS[s.gas].short), jarX, jarY + 14, { size: 12.5, align: 'center', weight: 600 });
-  if (!s.simple) label(v, T(v, `${v.fmt.num(mix.o2, mix.o2 % 1 ? 1 : 0)} % Sauerstoff`, `${v.fmt.num(mix.o2, mix.o2 % 1 ? 1 : 0)}% oxygen`), jarX, jarY + 28, { size: 11.5, align: 'center', color: v.th.muted });
-  if (started && !splintDone(s.t)) timer(v, r.x + 34, y0 + 26, 16, s.t / SPLINT_T, `${v.fmt.num(Math.min(SPLINT_T, s.t), 1)} s`);
+  pill(v, title, r.x + 10, r.y + 22, { size: 15, align: 'left' });
+  label(v, loc(v, GAS[s.gas].short), jarX, jarY + 17, { size: 13, align: 'center', weight: 600 });
+  if (!s.simple) label(v, T(v, `${v.fmt.num(mix.o2, mix.o2 % 1 ? 1 : 0)} % Sauerstoff`, `${v.fmt.num(mix.o2, mix.o2 % 1 ? 1 : 0)}% oxygen`), jarX, jarY + 33, { size: 12, align: 'center', color: v.th.muted });
+  if (started && !splintDone(s.t)) timer(v, r.x + 34, y0 + 24, 18, s.t / SPLINT_T, `${v.fmt.num(Math.min(SPLINT_T, s.t), 1)} s`);
   if (showZoom) {
-    const zr = Math.max(40, Math.min(84, r.w * 0.17, (bottom - y0) * 0.36));
-    const zx = r.x + r.w - zr - 18;
-    const zy = y0 + zr + 8;
+    const zr = Math.max(40, Math.min(120, r.w * 0.21, (bottom - y0) * 0.36));
+    const zx = r.x + r.w - zr - 14;
+    const zy = y0 + zr + 2;
     zoomCircle(
       v,
       zx,
@@ -148,18 +163,27 @@ function drawExp(v: View, r: Rect, s: SplintState): void {
       { x: jarX + jarH * 0.1, y: jar.top + jarH * 0.3 },
       r.w >= 450 ? T(v, '20 Teilchen aus dem Zylinder', '20 particles from the jar') : T(v, '20 Teilchen', '20 particles'),
     );
-    // Legende unter dem Zoom
-    let ly = zy + zr + 30;
-    for (const part of PARTS) {
-      if (mix[part] < 0.5 || ly > bottom - 4) continue;
+    // Legende unter dem Zoom auf heller Karte
+    const rows = PARTS.filter((part) => mix[part] >= 0.5);
+    const lh = rows.length * 19 + 12;
+    const ly = zy + zr + 26;
+    if (ly + lh < bottom) {
+      const lw = Math.max(...rows.map((part) => measure(v, cap(loc(v, PART_NAME[part])), 13))) + 36;
+      const lx = Math.min(zx - lw / 2, r.x + r.w - lw - 8);
       v.g.save();
-      v.g.fillStyle = partColor(v, part);
-      v.g.beginPath();
-      v.g.arc(zx - zr + 6, ly, 5, 0, Math.PI * 2);
+      roundRect(v.g, lx, ly, lw, lh, 9);
+      v.g.fillStyle = withAlpha(v.th.dark ? '#0f1624' : '#ffffff', 0.92);
       v.g.fill();
       v.g.restore();
-      label(v, cap(loc(v, PART_NAME[part])), zx - zr + 16, ly, { size: 12, color: v.th.muted });
-      ly += 17;
+      rows.forEach((part, i) => {
+        v.g.save();
+        v.g.fillStyle = partColor(v, part);
+        v.g.beginPath();
+        v.g.arc(lx + 15, ly + 15 + i * 19, 5.5, 0, Math.PI * 2);
+        v.g.fill();
+        v.g.restore();
+        label(v, cap(loc(v, PART_NAME[part])), lx + 27, ly + 15.5 + i * 19, { size: 13 });
+      });
     }
   }
   statusLine(v, r, st, done ? (res === 'auf' ? v.th.series[2] : res === 'aus' ? v.th.series[1] : undefined) : v.th.muted);

@@ -1,5 +1,7 @@
 import {
   defineSimulation,
+  drawCard,
+  drawImageFit,
   roundRect,
   Surface, TaskSheet,
   withAlpha,
@@ -8,6 +10,8 @@ import {
   ballRadius,
   bondLength,
   drawAtom,
+  drawModelStage,
+  drawSphere,
   drawWaterMolecule,
   MEAN_BOND_ENTHALPY,
   readAtomColors,
@@ -70,7 +74,8 @@ const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 export default defineSimulation({
   id: "elektronenpaarbindung",
   animated: true,
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.58 },
+  images: { eis: "eiswuerfel.webp", salz: "kochsalz.webp", kupfer: "kupfer.webp" },
   params: [
     {
       key: "mode",
@@ -454,6 +459,33 @@ export default defineSimulation({
         w: rnd() - 0.5,
       });
 
+    type Box = { x: number; y: number; w: number; h: number };
+
+    /** Überschrift einer Karte; liefert die Grundlinie der nächsten Zeile */
+    function heading(t: string, b: Box, color: string): number {
+      text(t, b.x + 14, b.y + 24, { size: 15, weight: 800, color });
+      return b.y + 45;
+    }
+
+    /** Leuchtender Fleck (gemeinsames Elektronenpaar) */
+    function glow(x: number, y: number, rx: number, ry: number, ang: number, alpha: number): void {
+      const g = surface.g;
+      g.save();
+      g.translate(x, y);
+      g.rotate(ang);
+      g.scale(1, ry / rx);
+      const f = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+      const c = th().dark ? "#ffd86b" : "#ffc531";
+      f.addColorStop(0, withAlpha(c, 0.85 * alpha));
+      f.addColorStop(0.55, withAlpha(c, 0.4 * alpha));
+      f.addColorStop(1, withAlpha(c, 0));
+      g.fillStyle = f;
+      g.beginPath();
+      g.arc(0, 0, rx, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
     function wrapText(
       t: string,
       x: number,
@@ -573,6 +605,7 @@ export default defineSimulation({
         y: o.cy + a.y * o.unit,
       }));
       const rs = fs * 0.62;
+      pos.forEach((q, i) => disc(q.x, q.y, fs * 1.15, originColor(i)));
       g.save();
       g.lineCap = "round";
       for (const [i, j, k] of o.bonds) {
@@ -651,13 +684,15 @@ export default defineSimulation({
           const bx = P.x + rs * 1.15;
           const by = P.y + rs * 1.25;
           const label = `${n}`;
-          g.font = `700 ${Math.round(fs * 0.48)}px ${t.font}`;
-          const w = g.measureText(label).width + 10;
-          roundRect(g, bx - w / 2, by - 9, w, 18, 9);
+          const bs = Math.max(12, Math.min(17, Math.round(fs * 0.45)));
+          g.font = `700 ${bs}px ${t.font}`;
+          const bh = bs + 7;
+          const w = Math.max(bh, g.measureText(label).width + 12);
+          roundRect(g, bx - w / 2, by - bh / 2, w, bh, bh / 2);
           g.fillStyle = ok ? t.series[2]! : t.series[3]!;
           g.fill();
           text(label, bx, by + 0.5, {
-            size: Math.round(fs * 0.48),
+            size: bs,
             weight: 700,
             align: "center",
             base: "middle",
@@ -725,27 +760,31 @@ export default defineSimulation({
       const an = Math.max(0, Math.min(1, p.an));
       const a = ease(an);
       const done = an >= 0.98;
-      const sw = narrow ? W : W * 0.6;
-      const sh = narrow ? H * (m.atoms.length > 2 ? 0.6 : 0.5) : H;
+      const pad = narrow ? 8 : 12;
+      const stage: Box = narrow
+        ? { x: pad, y: pad, w: W - 2 * pad, h: H * (m.atoms.length > 2 ? 0.52 : 0.46) }
+        : { x: pad, y: pad, w: W * 0.6 - pad, h: H - 2 * pad };
+      drawModelStage(g, stage, t, t.series[0]!);
       const ext = extent(m);
+      const head = 44;
       const Rs = Math.max(
         18,
         Math.min(
-          narrow ? 62 : 83,
-          (sw - 48) / (ext.w * 2.7 + 2.5),
-          (sh - 70) / (ext.h * 2.7 + 2.6),
+          narrow ? 84 : 128,
+          (stage.w - 28) / (ext.w * 2.55 + 2.1),
+          (stage.h - head - 52) / (ext.h * 2.55 + 2.1),
         ),
       );
-      const d = Rs * 2.7 + (Rs * 1.3 - Rs * 2.7) * a;
-      const cx = sw / 2;
-      const cy = narrow ? sh / 2 + 18 : sh / 2 + 6;
+      const d = Rs * 2.55 + (Rs * 1.3 - Rs * 2.55) * a;
+      const cx = stage.x + stage.w / 2;
+      const cy = stage.y + head + (stage.h - head) / 2;
       const P = m.atoms.map((at) => ({
         x: cx + (at.x - ext.cx) * d,
         y: cy + (at.y - ext.cy) * d,
       }));
-      text(`${m.formula} · ${m.name[lang()]}`, 16, 26, {
-        size: narrow ? 16 : 18,
-        weight: 700,
+      text(`${m.formula} · ${m.name[lang()]}`, stage.x + 14, stage.y + 27, {
+        size: narrow ? 17 : 20,
+        weight: 800,
       });
 
       // Schalen
@@ -754,40 +793,55 @@ export default defineSimulation({
         g.save();
         g.beginPath();
         g.arc(P[i]!.x, P[i]!.y, Rs, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(c, done ? 0.1 : 0.07);
+        const hull = g.createRadialGradient(P[i]!.x, P[i]!.y, Rs * 0.15, P[i]!.x, P[i]!.y, Rs);
+        hull.addColorStop(0, withAlpha(c, 0.42));
+        hull.addColorStop(0.6, withAlpha(c, 0.2));
+        hull.addColorStop(1, withAlpha(c, 0.1));
+        g.fillStyle = hull;
         g.fill();
-        g.strokeStyle = withAlpha(c, 0.55);
-        g.lineWidth = 1.6;
-        g.setLineDash(done ? [] : [5, 4]);
+        g.strokeStyle = withAlpha(c, 0.75);
+        g.lineWidth = 2;
+        g.setLineDash(done ? [] : [6, 5]);
         g.stroke();
         g.restore();
       });
+      // Gemeinsame Paare leuchten; vorher blass angedeutet, wo sie entstehen
+      for (const [i, j, k] of m.bonds) {
+        const A = P[i]!;
+        const B = P[j]!;
+        const ang = Math.atan2(B.y - A.y, B.x - A.x);
+        const mx = (A.x + B.x) / 2;
+        const my = (A.y + B.y) / 2;
+        const ry = Rs * (0.3 + 0.17 * (k - 1));
+        glow(mx, my, Rs * 0.42, ry * 1.25, ang, 0.18 + 0.82 * Math.max(0, (a - 0.5) * 2));
+        if (a < 0.3) {
+          g.save();
+          g.globalAlpha = 0.55 * (1 - a / 0.3);
+          g.setLineDash([3, 4]);
+          g.strokeStyle = t.muted;
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.ellipse(mx, my, Rs * 0.2, ry * 0.8, ang, 0, Math.PI * 2);
+          g.stroke();
+          g.restore();
+        }
+      }
       // Kerne
       m.atoms.forEach((at, i) => {
-        g.save();
-        g.beginPath();
-        g.arc(P[i]!.x, P[i]!.y, Rs * 0.34, 0, Math.PI * 2);
-        g.fillStyle = withAlpha(originColor(i), 0.22);
-        g.fill();
-        g.restore();
+        drawSphere(g, P[i]!.x, P[i]!.y, Rs * 0.32, originColor(i), { dark: t.dark, outline: false });
         text(at.el, P[i]!.x, P[i]!.y + 1, {
-          size: Math.max(13, Rs * 0.42),
-          weight: 700,
+          size: Math.max(13, Rs * 0.34),
+          weight: 800,
           align: "center",
           base: "middle",
+          color: "#fff",
         });
       });
       // Elektronen
       const s = Math.max(0, Math.min(1, (a - 0.35) / 0.65));
-      const er = Math.max(3.2, Math.min(5.5, Rs * 0.09));
+      const er = Math.max(4, Math.min(9, Rs * 0.085));
       const dot = (x: number, y: number, c: string) => {
-        g.beginPath();
-        g.arc(x, y, er, 0, Math.PI * 2);
-        g.fillStyle = c;
-        g.fill();
-        g.lineWidth = 1.2;
-        g.strokeStyle = t.bg;
-        g.stroke();
+        drawSphere(g, x, y, er, c, { dark: t.dark });
       };
       g.save();
       m.atoms.forEach((_, i) => {
@@ -821,7 +875,9 @@ export default defineSimulation({
         }
       });
       g.restore();
-      // Zählung
+      // Zählung (Schilder dürfen sich nicht berühren)
+      const placed: { x: number; y: number; w: number }[] = [];
+      const bfs = narrow ? 12 : 14;
       m.atoms.forEach((at, i) => {
         const n = done ? shellCount(m, i) : VALENCE[at.el]!;
         const ok = done && n === target(at.el);
@@ -832,11 +888,11 @@ export default defineSimulation({
         const oy = at.y - ext.cy;
         const len = Math.hypot(ox, oy);
         let bx = P[i]!.x;
-        let by = P[i]!.y - Rs - 12;
+        let by = P[i]!.y - Rs - er - 14;
         if (len > 0.01 && m.atoms.length > 2) {
           // außen liegende Atome: Schild nach außen
           if (Math.abs(oy) >= Math.abs(ox))
-            by = P[i]!.y + Math.sign(oy) * (Rs + 12);
+            by = P[i]!.y + Math.sign(oy) * (Rs + er + 14);
           else {
             bx = P[i]!.x + Math.sign(ox) * Rs * 0.55;
             by = P[i]!.y + Rs + 12;
@@ -846,20 +902,39 @@ export default defineSimulation({
           bx = P[i]!.x - Rs * 0.95;
           by = P[i]!.y - Rs * 0.95;
         }
+        g.font = `700 ${bfs}px ${t.font}`;
+        const bw = g.measureText(label).width + 12;
+        for (const q of placed) {
+          const over = (bw + q.w) / 2 + 5 - Math.abs(bx - q.x);
+          if (Math.abs(by - q.y) < bfs * 1.7 && over > 0) bx += bx >= q.x ? over : -over;
+        }
+        placed.push({ x: bx, y: by, w: bw });
         badge(
           label,
           bx,
           by,
           ok ? t.series[2]! : withAlpha(t.muted, 0.9),
-          narrow ? 11 : 12,
+          bfs,
         );
       });
 
       // Erklärung
-      const px = narrow ? 16 : sw + 4;
-      let y = narrow ? sh + 14 : 56;
-      const pw = narrow ? W - 32 : W - sw - 20;
+      const side: Box = narrow
+        ? { x: pad, y: stage.y + stage.h + pad, w: W - 2 * pad, h: H - stage.h - 3 * pad }
+        : { x: stage.x + stage.w + pad, y: pad, w: W - stage.w - 3 * pad, h: H - 2 * pad };
+      const infoH = Math.round(side.h * (narrow ? 0.46 : 0.47));
+      const info: Box = { ...side, h: infoH };
+      const low: Box = { ...side, y: side.y + infoH + pad, h: side.h - infoH - pad };
+      drawCard(g, info, t, t.series[done ? 2 : 0]!);
+      drawCard(g, low, t, t.series[4]!);
+      const px = info.x + 14;
+      const pw = info.w - 28;
       const fs = narrow ? 13 : 14;
+      let y = heading(
+        done ? tx("Gemeinsame Elektronenpaare", "Shared electron pairs") : tx("Einzelne Atome", "Separate atoms"),
+        info,
+        t.series[done ? 2 : 0]!,
+      );
       // geschütztes Leerzeichen: „H 1“ nicht umbrechen
       const own = m.atoms.map((at) => `${at.el}\u00a0${VALENCE[at.el]}`).join(", ");
       if (!done) {
@@ -904,44 +979,38 @@ export default defineSimulation({
             { color: t.muted },
           );
       }
-      y += 6;
       if (p.en) {
         const b = m.bonds[0]!;
         const key = bondKey(m.atoms[b[0]]!.el, m.atoms[b[1]]!.el, b[2]);
         if (key)
-          drawEnergy(
-            key,
-            px,
-            y,
-            pw,
-            Math.min(narrow ? H - y - 10 : H - y - 16, 200),
-            d / (Rs * 1.3),
-          );
-      } else if (done && (!narrow || H - y > 90)) {
-        text(
-          p.st
-            ? tx("Valenzstrichformel", "Lewis formula (lines)")
-            : tx("Lewis-Formel", "Lewis formula (dots)"),
-          px,
-          y + 14,
-          { size: fs - 1, weight: 700, color: t.muted },
-        );
-        const area = Math.min(narrow ? H - y - 30 : H - y - 40, 170);
-        const unit = Math.min(
-          70,
-          (pw - 40) / (ext.w + 1.4),
-          area / (ext.h + 1.4),
-        );
-        drawLewis(m, {
-          bonds: m.bonds,
-          lp: m.atoms.map((x) => x.lp),
-          cx: px + pw / 2 - ext.cx * unit,
-          cy: y + 30 + area / 2 - ext.cy * unit,
-          unit,
-          lines: p.st,
-          size: Math.max(16, Math.min(24, unit * 0.36)),
-        });
+          drawEnergy(key, low.x + 14, low.y + 12, low.w - 28, low.h - 18, d / (Rs * 1.3));
+        return;
       }
+      heading(
+        done
+          ? p.st
+            ? tx("Valenzstrichformel", "Lewis formula (lines)")
+            : tx("Lewis-Formel", "Lewis formula (dots)")
+          : tx("Lewis-Symbole der Atome", "Lewis symbols of the atoms"),
+        low,
+        t.series[4]!,
+      );
+      const ly = low.y + 34;
+      const lh = low.h - 44;
+      if (!done) {
+        drawValenceAtoms(m, low.x + low.w / 2, ly + lh / 2 - 8, low.w - 20, 36);
+        return;
+      }
+      const unit = Math.min(120, (low.w - 40) / (ext.w + 1.2), lh / (ext.h + 0.95));
+      drawLewis(m, {
+        bonds: m.bonds,
+        lp: m.atoms.map((x) => x.lp),
+        cx: low.x + low.w / 2 - ext.cx * unit,
+        cy: ly + lh / 2 - ext.cy * unit,
+        unit,
+        lines: p.st,
+        size: Math.max(18, Math.min(38, unit * 0.38)),
+      });
     }
 
     /** Energiekurve E(r) (Modellkurve, Morse-Form) mit Punkt beim Abstand ratio · r_e. */
@@ -973,7 +1042,7 @@ export default defineSimulation({
         ),
         x,
         y + 10,
-        { size: 12, weight: 700, color: t.muted },
+        { size: 13, weight: 800, color: t.series[4]! },
       );
       g.save();
       g.strokeStyle = t.axis;
@@ -1019,12 +1088,12 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       text(`${re} pm`, X(re), Y(0) - 5, {
-        size: 11,
+        size: 12,
         align: "center",
         color: t.muted,
       });
-      text(`−${De} kJ/mol`, X(re) + 6, Y(-De) + 14, {
-        size: 11,
+      text(`−${De} kJ/mol`, X(re) + 6, Y(-De) + 15, {
+        size: 12,
         color: t.muted,
       });
       const r = Math.min(r1, re * ratio);
@@ -1038,16 +1107,30 @@ export default defineSimulation({
     /* Formel                                                         */
     /* -------------------------------------------------------------- */
 
-    function drawValenceAtoms(m: Mol, cx: number, cy: number, w: number): void {
+    /** Weiche farbige Scheibe hinter einem Elementsymbol */
+    function disc(x: number, y: number, rad: number, c: string): void {
+      const g = surface.g;
+      const f = g.createRadialGradient(x, y, 0, x, y, rad);
+      f.addColorStop(0, withAlpha(c, 0.26));
+      f.addColorStop(0.75, withAlpha(c, 0.13));
+      f.addColorStop(1, withAlpha(c, 0));
+      g.fillStyle = f;
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    function drawValenceAtoms(m: Mol, cx: number, cy: number, w: number, big = 48): void {
       const g = surface.g;
       const t = th();
       const n = m.atoms.length;
-      const gap = Math.min(110, w / n);
-      const fs = Math.max(18, Math.min(28, gap * 0.3));
+      const gap = Math.min(170, w / n);
+      const fs = Math.max(16, Math.min(big, gap * 0.32));
       const rs = fs * 0.72;
       m.atoms.forEach((at, i) => {
         const x = cx + (i - (n - 1) / 2) * gap;
         const ve = VALENCE[at.el]!;
+        disc(x, cy, rs * 1.32, originColor(i));
         const dirs = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
         for (let d = 0; d < 4; d++) {
           const cnt = (ve > d ? 1 : 0) + (ve > d + 4 ? 1 : 0);
@@ -1057,16 +1140,7 @@ export default defineSimulation({
           const ey = cy + Math.sin(ang) * rs;
           for (let q = 0; q < cnt; q++) {
             const o = cnt === 2 ? (q ? 1 : -1) * fs * 0.15 : 0;
-            g.beginPath();
-            g.arc(
-              ex - Math.sin(ang) * o,
-              ey + Math.cos(ang) * o,
-              Math.max(2, fs * 0.09),
-              0,
-              Math.PI * 2,
-            );
-            g.fillStyle = originColor(i);
-            g.fill();
+            drawSphere(g, ex - Math.sin(ang) * o, ey + Math.cos(ang) * o, Math.max(2.4, fs * 0.1), originColor(i), { dark: t.dark });
           }
         }
         text(at.el, x, cy + 1, {
@@ -1075,8 +1149,8 @@ export default defineSimulation({
           align: "center",
           base: "middle",
         });
-        text(`${ve}`, x, cy + rs + fs * 0.9, {
-          size: 13,
+        text(`${ve} e⁻`, x, cy + rs * 1.32 + 17, {
+          size: 14,
           weight: 700,
           align: "center",
           color: t.muted,
@@ -1142,78 +1216,77 @@ export default defineSimulation({
       const narrow = W < 600;
       const m = molecule(p.f);
       const step = Math.max(1, Math.min(5, Math.round(p.sc)));
-      text(`${m.formula} · ${m.name[lang()]}`, 16, 26, {
-        size: narrow ? 16 : 18,
-        weight: 700,
+      const pad = narrow ? 8 : 12;
+      const stepsW = narrow ? W - 2 * pad : Math.max(270, W * 0.36);
+      const infoH = narrow ? 122 : Math.max(150, H * 0.34);
+      const steps: Box = narrow
+        ? { x: pad, y: pad, w: stepsW, h: 104 }
+        : { x: pad, y: pad, w: stepsW, h: H - infoH - 3 * pad };
+      const info: Box = { x: pad, y: H - pad - infoH, w: stepsW, h: infoH };
+      const stage: Box = narrow
+        ? { x: pad, y: steps.y + steps.h + pad, w: stepsW, h: info.y - steps.y - steps.h - 2 * pad }
+        : { x: 2 * pad + stepsW, y: pad, w: W - stepsW - 3 * pad, h: H - 2 * pad };
+      drawModelStage(g, stage, t, t.series[0]!);
+      drawCard(g, steps, t, t.series[0]!);
+      drawCard(g, info, t, t.series[step === 5 ? 2 : 0]!);
+      text(`${m.formula} · ${m.name[lang()]}`, stage.x + 14, stage.y + 27, {
+        size: narrow ? 17 : 20,
+        weight: 800,
       });
       // Schrittliste
-      const lx = 16;
-      let ly = 48;
-      const lw = narrow ? W - 32 : W * 0.36;
-      if (narrow) {
-        const gap = Math.min(54, (W - 32) / 5);
-        for (let i = 0; i < 5; i++) {
-          const x = 16 + gap * i + 14;
-          g.beginPath();
-          g.arc(x, ly + 12, 13, 0, Math.PI * 2);
-          g.fillStyle =
-            i + 1 === step
-              ? t.series[0]!
-              : i + 1 < step
-                ? withAlpha(t.series[0]!, 0.35)
-                : withAlpha(t.muted, 0.2);
-          g.fill();
-          text(`${i + 1}`, x, ly + 13, {
-            size: 13,
-            weight: 700,
-            align: "center",
-            base: "middle",
-            color: i + 1 <= step ? "#fff" : t.muted,
-          });
-        }
-        text(STEP_TEXT[step - 1]![lang()], 16, ly + 46, {
-          size: 14,
+      const ring = (x: number, y: number, rad: number, i: number) => {
+        g.beginPath();
+        g.arc(x, y, rad, 0, Math.PI * 2);
+        g.fillStyle = i + 1 === step ? t.series[0]! : i + 1 < step ? withAlpha(t.series[2]!, 0.9) : withAlpha(t.muted, 0.2);
+        g.fill();
+        text(i + 1 < step ? "✓" : `${i + 1}`, x, y + 1, {
+          size: rad + 1,
           weight: 700,
+          align: "center",
+          base: "middle",
+          color: i + 1 <= step ? "#fff" : t.muted,
         });
-        ly += 58;
+      };
+      if (narrow) {
+        const gap = (steps.w - 60) / 4;
+        g.strokeStyle = withAlpha(t.muted, 0.35);
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(steps.x + 30, steps.y + 32);
+        g.lineTo(steps.x + 30 + 4 * gap, steps.y + 32);
+        g.stroke();
+        for (let i = 0; i < 5; i++) ring(steps.x + 30 + gap * i, steps.y + 32, 15, i);
+        text(STEP_TEXT[step - 1]![lang()], steps.x + steps.w / 2, steps.y + 78, {
+          size: 16,
+          weight: 800,
+          align: "center",
+        });
       } else {
+        text(tx("In fünf Schritten", "In five steps"), steps.x + 14, steps.y + 26, { size: 15, weight: 800, color: t.series[0]! });
+        const rowH = Math.min(52, (steps.h - 44) / 5);
         for (let i = 0; i < 5; i++) {
-          const y = ly + i * 32;
-          g.beginPath();
-          g.arc(lx + 12, y + 10, 12, 0, Math.PI * 2);
-          g.fillStyle =
-            i + 1 === step
-              ? t.series[0]!
-              : i + 1 < step
-                ? withAlpha(t.series[0]!, 0.35)
-                : withAlpha(t.muted, 0.2);
-          g.fill();
-          text(`${i + 1}`, lx + 12, y + 11, {
-            size: 12,
-            weight: 700,
-            align: "center",
-            base: "middle",
-            color: i + 1 <= step ? "#fff" : t.muted,
-          });
-          text(STEP_TEXT[i]![lang()], lx + 32, y + 15, {
-            size: 14,
+          const y = steps.y + 38 + rowH * (i + 0.5);
+          if (i + 1 === step) {
+            roundRect(g, steps.x + 8, y - rowH / 2 + 2, steps.w - 16, rowH - 4, 9);
+            g.fillStyle = withAlpha(t.series[0]!, 0.13);
+            g.fill();
+          }
+          ring(steps.x + 30, y, Math.min(14, rowH * 0.36), i);
+          text(STEP_TEXT[i]![lang()], steps.x + 54, y + 1, {
+            size: 14.5,
             weight: i + 1 === step ? 700 : 500,
-            color: i + 1 === step ? t.text : t.muted,
+            color: i + 1 <= step ? t.text : t.muted,
+            base: "middle",
           });
         }
-        ly += 5 * 32 + 10;
       }
       // Erklärung
-      const ex = stepText(m, step);
-      let ey: number;
-      if (narrow) ey = para(ex, 16, H - 92, W - 32, 13);
-      else ey = para(ex, lx, ly + 6, lw - 10, 14);
-      void ey;
+      para(stepText(m, step), info.x + 14, info.y + 26, info.w - 28, narrow ? 13.5 : 14.5);
       // Zeichnung
-      const ax = narrow ? 0 : lw + 20;
-      const aw = narrow ? W : W - ax - 10;
-      const ay = narrow ? ly : 40;
-      const ah = narrow ? H - ly - 104 : H - 60;
+      const ax = stage.x;
+      const aw = stage.w;
+      const ay = stage.y + 36;
+      const ah = stage.h - 72;
       if (step === 1) {
         drawValenceAtoms(m, ax + aw / 2, ay + ah / 2, aw - 30);
         return;
@@ -1221,9 +1294,9 @@ export default defineSimulation({
       const s = formulaState(m, step);
       const ext = extent(m);
       const unit = Math.min(
-        120,
-        (aw - 40) / (ext.w + 1.5),
-        (ah - 30) / (ext.h + 1.5),
+        175,
+        (aw - 30) / (ext.w + 1.3),
+        ah / (ext.h + 1.1),
       );
       drawLewis(m, {
         bonds: s.bonds,
@@ -1232,6 +1305,7 @@ export default defineSimulation({
         cy: ay + ah / 2 - ext.cy * unit,
         unit,
         lines: p.st,
+        size: Math.max(18, Math.min(52, unit * 0.38)),
         counts: step >= 3,
       });
       if (step === 2 || s.left > 0)
@@ -1241,16 +1315,16 @@ export default defineSimulation({
             `still to place: ${s.left} electrons`,
           ),
           ax + aw / 2,
-          ay + ah - 4,
-          { size: 13, weight: 700, align: "center", color: t.series[4]! },
+          stage.y + stage.h - 14,
+          { size: 14, weight: 700, align: "center", color: t.series[4]! },
         );
       if (step === 5)
         badge(
           tx("Formel stimmt", "Formula correct"),
           ax + aw / 2,
-          ay + ah - (narrow ? 22 : 8),
+          stage.y + stage.h - 20,
           t.series[2]!,
-          13,
+          14,
         );
     }
 
@@ -1276,7 +1350,7 @@ export default defineSimulation({
             : tx("Halogene", "Halogens"),
         16,
         26,
-        { size: narrow ? 16 : 18, weight: 700 },
+        { size: narrow ? 16 : 20, weight: 800 },
       );
       const note =
         key === "kohlenstoff"
@@ -1293,49 +1367,42 @@ export default defineSimulation({
                 "Größere Atome: längere und meist schwächere Bindung. Ausnahme: F–F ist schwächer als Cl–Cl, weil sich die freien Paare der kleinen F-Atome abstoßen.",
                 "Larger atoms: longer and mostly weaker bond. Exception: F–F is weaker than Cl–Cl because the lone pairs of the small F atoms repel each other.",
               );
-      const noteH = narrow ? 78 : 50;
-      const top = 44;
-      const rh = (H - top - noteH - 10) / rows.length;
+      const noteH = narrow ? 84 : 58;
+      const top = narrow ? 60 : 44;
+      const rh = (H - top - noteH - (narrow ? 14 : 22)) / rows.length;
       const maxL = 300;
       const maxE = 1000;
       const molW = narrow ? W * 0.5 : W * 0.3;
       const labW = narrow ? 0 : W * 0.13;
-      const scale = (molW - 40) / Math.max(...rows.map((r) => r.length));
-      const barX = narrow ? 16 : labW + molW + 30;
-      const barW = narrow ? W - 32 - 110 : W - barX - 120;
+      const scale = (molW - (narrow ? 62 : 44)) / Math.max(...rows.map((r) => r.length));
+      const barX = narrow ? 20 : labW + molW + 36;
+      const barW = narrow ? W - 40 - 100 : W - barX - 120;
       rows.forEach((r, i) => {
         const y0 = top + i * rh;
-        const cy = y0 + (narrow ? rh * 0.3 : rh / 2);
+        const cy = y0 + (narrow ? rh * 0.29 : (rh - 8) / 2);
         const mm = molecule(r.mol);
         const [e1, e2] = r.key.split(/[-=#]/) as [string, string];
         const order = r.key.includes("#") ? 3 : r.key.includes("=") ? 2 : 1;
-        if (i > 0) {
-          g.save();
-          g.strokeStyle = withAlpha(t.grid, 0.8);
-          g.beginPath();
-          g.moveTo(16, y0);
-          g.lineTo(W - 16, y0);
-          g.stroke();
-          g.restore();
-        }
+        drawCard(g, { x: 8, y: y0, w: W - 16, h: rh - 8 }, t, t.series[0]!);
         // Beschriftung
         const lab = `${mm.formula} ${mm.name[lang()]}`;
-        if (narrow) text(lab, 16, cy + 5, { size: 13, weight: 700 });
+        if (narrow) text(lab, 20, cy + 5, { size: 14, weight: 700 });
         else {
-          text(r.label, 16, cy - 2, { size: 18, weight: 800 });
-          text(lab, 16, cy + 16, { size: 12, color: t.muted });
+          text(r.label, 22, cy - 1, { size: 21, weight: 800 });
+          text(lab, 22, cy + 19, { size: 12.5, color: t.muted });
         }
         // Atome maßstäblich
-        const mx = narrow ? W - 16 - molW / 2 : labW + 20 + molW / 2;
+        const mx = narrow ? W - 12 - molW / 2 : labW + 20 + molW / 2;
         const dpx = r.length * scale;
-        const rad = Math.max(9, Math.min(rh * 0.24, 20, dpx * 0.33));
+        const rad = Math.max(9, Math.min(rh * 0.3, narrow ? 24 : 32, dpx * 0.33));
         const A = { x: mx - dpx / 2, y: cy };
         const B = { x: mx + dpx / 2, y: cy };
         g.save();
+        glow(mx, cy, Math.max(12, dpx / 2 - rad * 0.6), 9 + order * 5, 0, 0.9);
         g.strokeStyle = t.text;
-        g.lineWidth = 2;
+        g.lineWidth = 3;
         for (let q = 0; q < order; q++) {
-          const off = (q - (order - 1) / 2) * 6;
+          const off = (q - (order - 1) / 2) * 8;
           g.beginPath();
           g.moveTo(A.x, A.y + off);
           g.lineTo(B.x, B.y + off);
@@ -1370,8 +1437,8 @@ export default defineSimulation({
         }
         g.restore();
         // Balken
-        const by = narrow ? y0 + rh * 0.55 : cy - 18;
-        const bh = narrow ? Math.min(14, rh * 0.16) : Math.min(16, rh * 0.22);
+        const bh = narrow ? Math.min(15, rh * 0.16) : Math.min(22, rh * 0.22);
+        const by = narrow ? y0 + rh * 0.53 : cy - bh - 3;
         const bar = (
           yy: number,
           v: number,
@@ -1383,7 +1450,7 @@ export default defineSimulation({
           g.fillStyle = c;
           g.fill();
           text(lbl, barX + (barW * v) / max + 6, yy + bh / 2 + 1, {
-            size: 12,
+            size: 13,
             weight: 700,
             base: "middle",
           });
@@ -1397,21 +1464,25 @@ export default defineSimulation({
           `${r.enthalpy} kJ/mol`,
         );
       });
-      // Legende
-      const ly = H - noteH - 4;
-      g.fillStyle = t.series[0]!;
-      g.fillRect(16, ly, 10, 10);
-      text(tx("Bindungslänge", "Bond length"), 30, ly + 9, {
-        size: 12,
-        color: t.muted,
-      });
-      g.fillStyle = t.series[1]!;
-      g.fillRect(140, ly, 10, 10);
-      text(tx("Bindungsenthalpie", "Bond enthalpy"), 154, ly + 9, {
-        size: 12,
-        color: t.muted,
-      });
-      para(note, 16, ly + 30, W - 32, narrow ? 12 : 13);
+      // Legende (oben)
+      const legend = [
+        [t.series[0]!, tx("Bindungslänge", "Bond length")],
+        [t.series[1]!, tx("Bindungsenthalpie", "Bond enthalpy")],
+      ] as const;
+      g.font = `600 13px ${t.font}`;
+      let lx = narrow ? 16 : W - 16 - legend.reduce((sum, e) => sum + 37 + g.measureText(e[1]).width, -18);
+      const lyy = narrow ? 48 : 26;
+      for (const [c, lab] of legend) {
+        roundRect(g, lx, lyy - 11, 13, 13, 3);
+        g.fillStyle = c;
+        g.fill();
+        text(lab, lx + 19, lyy, { size: 13, color: t.muted });
+        g.font = `600 13px ${t.font}`;
+        lx += 19 + g.measureText(lab).width + 18;
+      }
+      const nb: Box = { x: 8, y: H - noteH - 8, w: W - 16, h: noteH };
+      drawCard(g, nb, t, t.series[2]!);
+      para(note, 20, nb.y + 23, W - 40, narrow ? 12.5 : 13.5);
     }
 
     /* -------------------------------------------------------------- */
@@ -1558,22 +1629,24 @@ export default defineSimulation({
           : ph === "fluessig"
             ? tx("flüssig", "liquid")
             : tx("gasförmig", "gaseous");
-      text(`${m.formula} · ${m.name[lang()]}`, 16, 26, {
-        size: narrow ? 16 : 18,
-        weight: 700,
-      });
       // Gefäß
-      const bx = 16;
-      const by = 42;
-      const bw = narrow ? W - 32 - 60 : W * 0.44;
-      const bh = narrow ? H * 0.4 : H - by - 20;
-      roundRect(g, bx, by, bw, bh, 10);
-      g.fillStyle = withAlpha(t.series[0]!, 0.05);
+      const pad = narrow ? 8 : 12;
+      const stage: Box = narrow
+        ? { x: pad, y: pad, w: W - 2 * pad, h: H * 0.4 }
+        : { x: pad, y: pad, w: W * 0.6 - pad, h: H - 2 * pad };
+      drawModelStage(g, stage, t, t.series[0]!);
+      text(`${m.formula} · ${m.name[lang()]}`, stage.x + 14, stage.y + 27, { size: narrow ? 17 : 20, weight: 800 });
+      const bx = stage.x + 14;
+      const by = stage.y + 40;
+      const bw = stage.w - (narrow ? 88 : 146);
+      const bh = stage.h - 54;
+      roundRect(g, bx, by, bw, bh, 12);
+      g.fillStyle = withAlpha(t.dark ? "#000000" : "#ffffff", t.dark ? 0.25 : 0.6);
       g.fill();
-      g.strokeStyle = t.axis;
-      g.lineWidth = 1.5;
+      g.strokeStyle = withAlpha(t.series[0]!, 0.45);
+      g.lineWidth = 2;
       g.stroke();
-      const unit = Math.min(bw, bh) * 0.05;
+      const unit = Math.min(bw, bh) * (narrow ? 0.085 : 0.08);
       parts.forEach((q, i) => {
         const jx = ph === "fest" ? Math.sin(time * 18 + i) * 1.2 : 0;
         drawMini(
@@ -1590,20 +1663,20 @@ export default defineSimulation({
         color: t.series[0]!,
       });
       // Thermometer
-      const tx0 = narrow ? W - 40 : bx + bw + 40;
+      const tx0 = narrow ? bx + bw + 36 : bx + bw + 34;
       const ty0 = by + 14;
-      const th0 = narrow ? bh - 28 : Math.min(bh - 28, 300);
+      const th0 = bh - 36;
       const Ty = (T: number) => ty0 + th0 - ((T + 260) / 460) * th0;
       g.save();
-      roundRect(g, tx0 - 5, ty0, 10, th0, 5);
+      roundRect(g, tx0 - 7, ty0, 14, th0, 7);
       g.fillStyle = withAlpha(t.muted, 0.18);
       g.fill();
-      roundRect(g, tx0 - 5, Ty(p.T), 10, ty0 + th0 - Ty(p.T), 5);
+      roundRect(g, tx0 - 7, Ty(p.T), 14, ty0 + th0 - Ty(p.T), 7);
       g.fillStyle = t.series[3]!;
       g.fill();
       g.restore();
       // Liegen Smp. und Sdp. dicht beieinander (z. B. H₂), Beschriftungen auseinanderschieben
-      const gap = Math.max(0, 13 - (Ty(s.mp) - Ty(s.bp))) / 2;
+      const gap = Math.max(0, 15 - (Ty(s.mp) - Ty(s.bp))) / 2;
       for (const [T, lbl, dy] of [
         [s.mp, tx("Smp.", "m.p."), gap],
         [s.bp, tx("Sdp.", "b.p."), -gap],
@@ -1611,26 +1684,32 @@ export default defineSimulation({
         g.strokeStyle = t.text;
         g.lineWidth = 1.2;
         g.beginPath();
-        g.moveTo(tx0 - 9, Ty(T));
-        g.lineTo(tx0 + 9, Ty(T));
+        g.moveTo(tx0 - 12, Ty(T));
+        g.lineTo(tx0 + 12, Ty(T));
         g.stroke();
         if (!narrow)
           text(
             `${lbl} ${T.toString().replace("-", "−")} °C`,
-            tx0 + 14,
+            tx0 + 16,
             Ty(T) + 4 + dy,
-            { size: 11, color: t.muted },
+            { size: 12, color: t.text },
           );
       }
       text(`${p.T.toString().replace("-", "−")} °C`, tx0, ty0 + th0 + 18, {
-        size: 12,
-        weight: 700,
+        size: 14,
+        weight: 800,
         align: "center",
       });
       // Erklärung und Vergleich
-      const px = narrow ? 16 : tx0 + 100;
-      const pw = narrow ? W - 32 : W - px - 16;
-      let y = narrow ? by + bh + 24 : by + 8;
+      const side: Box = narrow
+        ? { x: pad, y: stage.y + stage.h + pad, w: W - 2 * pad, h: H - stage.h - 3 * pad }
+        : { x: stage.x + stage.w + pad, y: pad, w: W - stage.w - 3 * pad, h: H - 2 * pad };
+      const infoH = Math.round(side.h * (narrow ? 0.48 : 0.42));
+      const info: Box = { ...side, h: infoH };
+      drawCard(g, info, t, t.series[0]!);
+      const px = info.x + 14;
+      const pw = info.w - 28;
+      let y = heading(tx("Die Moleküle bleiben ganz", "The molecules stay whole"), info, t.series[0]!);
       if (narrow)
         y = para(
           tx(
@@ -1645,46 +1724,52 @@ export default defineSimulation({
         );
       y = para(
         tx(
-          "Die Moleküle bleiben ganz: Beim Erwärmen bewegen sie sich schneller und lösen sich voneinander. Die Elektronenpaarbindungen im Molekül sind stark, die Kräfte zwischen den Molekülen schwach.",
-          "The molecules stay whole: when heated they move faster and separate from each other. The covalent bonds inside the molecule are strong, the forces between molecules weak.",
+          "Beim Erwärmen bewegen sie sich schneller und lösen sich voneinander. Die Elektronenpaarbindungen im Molekül sind stark, die Kräfte zwischen den Molekülen schwach.",
+          "When heated they move faster and separate from each other. The covalent bonds inside the molecule are strong, the forces between molecules weak.",
         ),
         px,
-        y + 4,
+        narrow ? y + 1 : y,
         pw,
         narrow ? 13 : 14,
       );
-      y += 8;
-      const cw = narrow ? (pw - 12) / 3 : pw;
-      const ch = narrow ? 136 : 62;
+      // Vergleich dreier Stoffklassen, je mit Foto
+      const top = info.y + info.h + pad;
+      const left = side.y + side.h - top;
+      const cw = narrow ? (side.w - 12) / 3 : side.w;
+      const ch = narrow ? left : (left - 16) / 3;
       COMPARE.forEach((c, i) => {
-        const x = narrow ? px + i * (cw + 6) : px;
-        const yy = narrow ? y : y + i * (ch + 8);
-        if (yy + ch > H - 4) return;
-        roundRect(g, x, yy, cw, ch, 8);
-        g.fillStyle = withAlpha(t.series[[0, 1, 4][i]!]!, 0.1);
-        g.fill();
-        let infoY = yy + 48;
+        const card: Box = narrow
+          ? { x: side.x + i * (cw + 6), y: top, w: cw, h: ch }
+          : { x: side.x, y: top + i * (ch + 8), w: cw, h: ch };
+        const accent = t.series[[0, 1, 4][i]!]!;
+        drawCard(g, card, t, accent);
+        const img = ctx.images.get((["eis", "salz", "kupfer"] as const)[i]!) as
+          | (CanvasImageSource & { width: number; height: number })
+          | null;
+        const pic: Box = narrow
+          ? { x: card.x + 8, y: card.y + 6, w: cw - 16, h: Math.min(44, ch * 0.3) }
+          : { x: card.x + 8, y: card.y + 6, w: 68, h: ch - 12 };
+        if (img && img.width > 0) drawImageFit(g, img, pic, "contain");
+        const x = narrow ? card.x + 7 : card.x + 84;
+        const w = narrow ? cw - 12 : cw - 92;
+        let yy = narrow ? pic.y + pic.h + 15 : card.y + Math.max(17, ch / 2 - 17);
+        const kind = c.kind[lang()];
         if (narrow) {
-          // Kopfzeile bricht um (EN: „molecular substance“), mindestens 11 px
-          const ky = para(c.kind[lang()], x + 5, yy + 16, cw - 8, 11, {
-            weight: 700,
-          });
-          text(c.ex, x + 5, ky, { size: 11, weight: 700 });
-          infoY = ky + 17;
-        } else
-          text(`${c.kind[lang()]} (${c.ex})`, x + 8, yy + 18, {
-            size: 13,
-            weight: 700,
-          });
-        const info = narrow
-          ? `${tx("Smp.", "m.p.")} ${c.mp} °C\n${c.particles[lang()]}\n${c.cond ? tx("leitet", "conducts") : tx("leitet nicht", "no current")}`
-          : `${tx("Smp.", "m.p.")} ${c.mp} °C · ${c.particles[lang()]} · ${c.cond ? tx("leitet als Feststoff", "conducts as a solid") : tx("leitet als Feststoff nicht", "does not conduct as a solid")}`;
+          yy = para(kind, x, yy, w + 4, lang() === "de" ? 11 : 12, { weight: 700, color: accent });
+          text(c.ex, x, yy, { size: 12, weight: 700 });
+          yy += 16;
+        } else {
+          text(`${kind} (${c.ex})`, x, yy, { size: kind.length > 16 ? 12 : 13.5, weight: 800, color: accent });
+          yy += 18;
+        }
         para(
-          info,
-          x + (narrow ? 5 : 8),
-          narrow ? infoY : yy + 38,
-          cw - 12,
-          narrow ? 11 : 12,
+          narrow
+            ? `${tx("Smp.", "m.p.")} ${c.mp} °C\n${c.cond ? tx("leitet", "conducts") : tx("leitet nicht", "no current")}`
+            : `${tx("Smp.", "m.p.")} ${c.mp} °C · ${c.particles[lang()]}\n${c.cond ? tx("leitet als Feststoff", "conducts as a solid") : tx("leitet als Feststoff nicht", "does not conduct as a solid")}`,
+          x,
+          yy,
+          w,
+          12,
           { color: t.muted },
         );
       });
