@@ -43,13 +43,14 @@ export interface TaskSheetState {
 /**
  * Leerzeichen, an denen nicht umgebrochen werden soll, durch geschützte ersetzen:
  * zwischen Zahl und Einheit („108,7 J/(mol·K)“), Zahl und Formel („3 Al₂O₃“) und
- * innerhalb gruppierter Zahlen („37 000“).
+ * innerhalb gruppierter Zahlen („37 000“), dazu kurze Angaben wie „I = 9,00 A“.
  */
 export function keepTogether(value: string): string {
   return value
     .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
     .replace(/(\d) (?=(?:%|‰|°C|K|[kMGmµnp]?(?:g|m|s|L|J|W|V|A|N|Pa|mol|Hz|eV|bar)|min|h|cm|dm|mm|kmol)(?:[²³]|[/·][^ ]*)?(?=[\s.,;:)?!]|$))/g, '$1\u00a0')
-    .replace(/(^|[\s(])(\d{1,2}) (?=(?:[A-Z][a-z]?)+[₀-₉(])/g, '$1$2\u00a0');
+    .replace(/(^|[\s(])(\d{1,2}) (?=(?:[A-Z][a-z]?)+[₀-₉(])/g, '$1$2\u00a0')
+    .replace(/(^|[\s(])(\p{L}[\p{L}₀-₉]{0,2}) ([=≈]) (?=[−-]?\d)/gu, '$1$2\u00a0$3\u00a0');
 }
 
 /** Text an Leerzeichen und Zeilenumbrüchen auf eine Breite umbrechen. */

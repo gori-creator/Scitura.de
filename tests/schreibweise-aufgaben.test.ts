@@ -22,6 +22,8 @@ describe('Schreibweise in Aufgaben', () => {
     expect(show('(0,000 000 001 m)')).toBe('(0,000~000~001~m)');
     expect(show('rund 37 000 Gt')).toBe('rund 37~000 Gt');
     expect(show('in 3 Minuten und 5 Atome')).toBe('in 3 Minuten und 5 Atome');
+    expect(show('mit U = 34,0 V und I = 9,00 A')).toBe('mit U~=~34,0~V und I~=~9,00~A');
+    expect(show('auf 1 cm². Licht mit 808 nm')).toBe('auf 1~cm². Licht mit 808~nm');
     expect(show('nach 10 s 16,7 mL')).toBe('nach 10~s 16,7~mL');
   });
   it('zeigt kleine Toleranzen nie als 0', () => {
