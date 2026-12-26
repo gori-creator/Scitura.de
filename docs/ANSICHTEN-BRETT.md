@@ -54,9 +54,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
-| `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | fertig auf `ansicht/kristalle` | |
+| `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | fertig | [964](https://github.com/gori-creator/Scitura.de/pull/964) |
 | `isomerie` | C | Formeln klein, freie Elektronenpaare am O sehen aus wie „IOI“ · Ü | Kugelmodelle neben der Formel, Paare richtig setzen | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
-| `kalk` | B | Ofen klein, viel Platz | Szene größer | fertig auf `ansicht/kristalle` | |
+| `kalk` | B | Ofen klein, viel Platz | Szene größer | fertig | [964](https://github.com/gori-creator/Scitura.de/pull/964) |
 | `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
@@ -64,7 +64,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | fertig | [961](https://github.com/gori-creator/Scitura.de/pull/961) |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig | [941](https://github.com/gori-creator/Scitura.de/pull/941) |
 | `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
-| `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | fertig auf `ansicht/kristalle` | |
+| `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | fertig | [964](https://github.com/gori-creator/Scitura.de/pull/964) |
 | `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
