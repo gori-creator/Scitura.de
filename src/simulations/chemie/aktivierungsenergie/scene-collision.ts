@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { atomColor, drawSphere } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, table, type View } from './common';
+import { card, cardTitle, clipTo, equationText, label, loc, measure, paragraph, table, wrap, type View } from './common';
 import { climbFraction, collisionFractionAbove, collisionVerdict, effectiveCollision, meanRelativeSpeed, relativeSpeed, type CollisionReaction, type Orientation } from './model';
 import { ballPosition, drawProfile } from './scene-energy';
 
@@ -114,10 +114,14 @@ function drawStage(v: View, r: Rect, s: CollisionView): void {
   card(v, r, v.th.series[1]);
   const y0 = cardTitle(v, r, equationText(s.rx.equation.replace(/\((s|g|l)\)/g, '')), v.th.series[1]);
   const area: Rect = { x: r.x + 12, y: y0, w: r.w - 24, h: r.y + r.h - y0 - 10 };
-  const unit = Math.min(area.h / 4.2, area.w / 11, 34);
-  const cy = area.y + area.h / 2;
-  const cx = area.x + area.w / 2;
   const p = s.phase ?? 0;
+  // Zeile(n) für Hinweis bzw. Ergebnis unten freihalten
+  const note = s.phase === null ? v.tr('fireHint') : p >= 0.55 ? v.tr(`v_${collisionVerdict(s.rx, s.e, s.o)}`) : '';
+  const noteLines = note ? Math.max(1, wrap(v, note, area.w, 13, 700).length) : 1;
+  const molH = area.h - noteLines * 17;
+  const unit = Math.min(molH / 3.4, area.w / 11, 34);
+  const cy = area.y + molH / 2 + 4;
+  const cx = area.x + area.w / 2;
   const eff = effectiveCollision(s.rx, s.e, s.o);
   const mol = molecules(s.rx.id);
   const rot = rotation(s.rx.id, s.o);
@@ -155,23 +159,23 @@ function drawStage(v: View, r: Rect, s: CollisionView): void {
   for (const at of B) drawn.push({ el: at.el, px: at.px, py: at.py });
   // Bei H₂ + I₂ bilden sich zwei HI: oberes Paar und unteres Paar trennen sich senkrecht
   if (s.rx.id === 'h2i2' && after) {
-    const sep = ((p - 0.55) / 0.45) * unit * 1.6;
+    const sep = ((p - 0.55) / 0.45) * Math.max(0, Math.min(unit * 1.6, molH / 2 - unit * 1.1));
     for (const at of drawn) at.py += at.py < cy ? -sep : sep;
   }
   for (const at of drawn) drawSphere(g, at.px, at.py, (RADIUS[at.el] ?? 0.4) * unit, atomColor(v.colors, at.el), { dark: v.th.dark });
   // Geschwindigkeitspfeile vor dem Stoß
   if (s.phase === null || p < 0.45) {
-    const len = Math.min(area.w * 0.18, 18 + Math.sqrt(s.e) * 4);
+    // höchstens so lang, dass sich die beiden Pfeile nicht treffen
+    const len = Math.max(8, Math.min(area.w * 0.18, 18 + Math.sqrt(s.e) * 4, (d / 2 + 1.2) * unit - 14));
     speedArrow(v, cx - (d / 2) * unit - unit * 1.2, area.y + 14, len, 1);
     speedArrow(v, cx + (d / 2) * unit + unit * 1.2, area.y + 14, len, -1);
   }
   // Ergebnis
-  if (s.phase !== null && p >= 0.55) {
-    const verdict = collisionVerdict(s.rx, s.e, s.o);
-    const col = verdict === 'ok' ? v.th.series[2]! : v.th.series[3]!;
-    label(v, v.tr(`v_${verdict}`), cx, area.y + area.h - 8, { size: 13, weight: 700, align: 'center', color: col, halo: true });
-  } else if (s.phase === null) {
-    label(v, v.tr('fireHint'), cx, area.y + area.h - 8, { size: 12, align: 'center', color: v.th.muted });
+  if (note) {
+    const done = s.phase !== null;
+    const col = !done ? v.th.muted : collisionVerdict(s.rx, s.e, s.o) === 'ok' ? v.th.series[2]! : v.th.series[3]!;
+    const size = done ? 13 : 12;
+    wrap(v, note, area.w, 13, 700).forEach((ln, n) => label(v, ln, cx, area.y + area.h - 8 - (noteLines - 1 - n) * 17, { size, weight: done ? 700 : 400, align: 'center', color: col }));
   }
   // Kontaktblitz
   if (s.phase !== null && p >= 0.43 && p <= 0.57) {
