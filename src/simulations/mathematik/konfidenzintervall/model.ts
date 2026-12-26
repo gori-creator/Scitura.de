@@ -323,6 +323,8 @@ export interface Exercise {
   answer: number[];
   /** erlaubte Abweichung je Wert */
   tol: number;
+  /** Zahlen der Aufgabe (für die Zwischenschritte der Anzeige) */
+  vars: Record<string, number>;
 }
 
 /** Aufgabe Nummer n (gleiche Nummer → gleiche Aufgabe), z = 1,96. */
@@ -351,6 +353,7 @@ export function makeExercise(num: number): Exercise {
         en: `In a poll of ${n} people, ${k} answer “yes”. Find the 95 % confidence interval for the proportion p (approximation h ± 1.96·√(h(1 − h)/n)). Answer: two numbers, e.g. 0.35; 0.42`,
         answer: [iv[0], iv[1]],
         tol: 0.006,
+        vars: { n, k },
       };
     }
     case 'prog': {
@@ -364,6 +367,7 @@ export function makeExercise(num: number): Exercise {
         en: `A fair die is thrown ${n} times. In which range does the number of sixes lie with 95 % probability (μ ± 1.96·σ)? Answer: two numbers, e.g. 40; 60`,
         answer: [mu - z * sd, mu + z * sd],
         tol: 1.01,
+        vars: { n },
       };
     }
     case 'size': {
@@ -374,6 +378,7 @@ export function makeExercise(num: number): Exercise {
         en: `How many people must be asked at least so that the 95 % confidence interval is at most ± ${(eps * 100).toFixed(0)} percentage points wide (no prior knowledge, p = 0.5)? Answer: one number`,
         answer: [requiredN(eps, z)],
         tol: 3,
+        vars: { eps },
       };
     }
     default: {
@@ -386,6 +391,7 @@ export function makeExercise(num: number): Exercise {
         en: `A manufacturer claims that at most ${(p0 * 100).toFixed(0)} % of its parts are faulty (H₀: p ≤ ${p0.toFixed(1)}). ${n} parts are checked, α = 5 %. From how many faulty parts is H₀ rejected? Answer: one number`,
         answer: [reg.hi],
         tol: 0,
+        vars: { n, p0 },
       };
     }
   }
