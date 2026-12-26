@@ -165,12 +165,15 @@ export function drawHeatBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang:
   g.fillStyle = withAlpha(t.series[1]!, 0.8 * k);
   roundRect(g, left, y1, W(r.released), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[0]!, 0.8 * k);
-  roundRect(g, left, y2, W(r.absorbed), barH, 4);
+  // Vor dem Versuch ungeteilt: Die Aufteilung ist das Ergebnis
+  g.fillStyle = o.preview ? withAlpha(t.muted, 0.18) : withAlpha(t.series[0]!, 0.8);
+  roundRect(g, left, y2, W(o.preview ? r.released : r.absorbed), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[3]!, 0.85 * k);
-  roundRect(g, left + W(r.absorbed), y2, Math.max(2, W(calo)), barH, 4);
-  g.fill();
+  if (!o.preview) {
+    g.fillStyle = withAlpha(t.series[3]!, 0.85);
+    roundRect(g, left + W(r.absorbed), y2, Math.max(2, W(calo)), barH, 4);
+    g.fill();
+  }
   const fmt = (v: number) => (o.hide ? '?' : `${formatNumber(v, lang, { decimals: 0 })} J`);
   subText(g, `${de ? 'abgegeben (warmes Wasser)' : 'released (warm water)'}: ${fmt(r.released)}`, left + 4, y1 - 9, { size: 11, family: t.font, weight: 600, color: t.series[1]!, align: 'left', baseline: 'middle' });
   subText(g, `${de ? 'kaltes Wasser' : 'cold water'}: ${fmt(r.absorbed)}  ·  ${de ? 'Kalorimeter' : 'calorimeter'}: ${fmt(calo)}`, left + 4, y2 - 9, { size: 11, family: t.font, weight: 600, color: t.text, align: 'left', baseline: 'middle' });
@@ -201,11 +204,12 @@ export function drawBurnBalance(g: CanvasRenderingContext2D, t: ChemTheme, lang:
   g.fillStyle = withAlpha(t.series[1]!, 0.8 * k);
   roundRect(g, left, y1, W(o.released), barH, 4);
   g.fill();
-  g.fillStyle = withAlpha(t.series[0]!, 0.8 * k);
-  roundRect(g, left, y2, W(o.absorbed), barH, 4);
+  // Vor dem Versuch ungeteilt: Die Aufteilung ist das Ergebnis
+  g.fillStyle = o.preview ? withAlpha(t.muted, 0.18) : withAlpha(t.series[0]!, 0.8);
+  roundRect(g, left, y2, W(o.preview ? o.released : o.absorbed), barH, 4);
   g.fill();
-  if (lost > 0.001 * o.released) {
-    g.fillStyle = withAlpha(t.muted, 0.35 * k);
+  if (!o.preview && lost > 0.001 * o.released) {
+    g.fillStyle = withAlpha(t.muted, 0.35);
     roundRect(g, left + W(o.absorbed), y2, W(lost), barH, 4);
     g.fill();
   }
