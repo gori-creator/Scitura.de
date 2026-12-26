@@ -7892,6 +7892,18 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 - `src/assets/sims/aggregatzustaende/heizruehrer.webp` – Kopie aus `src/assets/sims/polymerisation/`, Prompt dort.
 - `src/assets/sims/luft/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
 - `src/assets/sims/luft/himmel-huegel.webp` – Kopie aus `src/assets/sims/dichte-auftrieb/`, Prompt dort.
+## Schönere Ansichten: saure und alkalische Lösungen, Neutralisation
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und Geräte selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/saeuren-laugen/labortisch.webp` | „Lösungen testen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/saeuren-laugen/staender-5.webp` | „Lösungen testen“, Ständer mit fünf Löchern | aus `src/assets/sims/aromatische-substitution/staender.webp` auf fünf Löcher gekürzt, Prompt dort |
+| `bench` | `src/assets/sims/neutralisation/labortisch.webp` | „Versuch“ und „Salze“, Hintergrund | wie oben |
+| `stand` | `src/assets/sims/neutralisation/stativ.webp` | „Versuch“, Halter der Bürette | Kopie aus `src/assets/sims/titration/stativ.webp`, Prompt dort |
+| `stirrer` | `src/assets/sims/neutralisation/magnetruehrer.webp` | „Versuch“, unter dem Kolben | Kopie aus `src/assets/sims/titration/magnetruehrer.webp`, Prompt dort |
+| `salz` | `src/assets/sims/neutralisation/kochsalz.webp` | „Salze“, nur bei Natriumchlorid | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
 ## Schönere Ansichten: Elektronenpaarbindung
 
 Alle Fotos sind optional; fehlt eines, bleibt die Karte mit dem Text stehen.
