@@ -7898,6 +7898,18 @@ Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und G
 | `stand` | `src/assets/sims/neutralisation/stativ.webp` | „Versuch“, Halter der Bürette | Kopie aus `src/assets/sims/titration/stativ.webp`, Prompt dort |
 | `stirrer` | `src/assets/sims/neutralisation/magnetruehrer.webp` | „Versuch“, unter dem Kolben | Kopie aus `src/assets/sims/titration/magnetruehrer.webp`, Prompt dort |
 | `salz` | `src/assets/sims/neutralisation/kochsalz.webp` | „Salze“, nur bei Natriumchlorid | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+## Schönere Ansichten: Kohlenstoffkreislauf
+
+- `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+- `src/assets/sims/kohlenstoffkreislauf/windrad.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+
+## Schönere Ansichten: Technische Verfahren
+
+- `src/assets/sims/technische-verfahren/kalkstein.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/branntkalk.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/eisenerz.webp` – Kopie aus `src/assets/sims/metallgewinnung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-eisen.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
 
 ## Tunneleffekt (`tunneleffekt`)
 
