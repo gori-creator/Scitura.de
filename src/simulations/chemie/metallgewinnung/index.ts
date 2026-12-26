@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPhotoRow, measureSubText, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, drawPhotoTile, measureSubText, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import { drawIon, drawSphere, drawSphereShadow, type ChemTheme } from '../../../sim-core/chem';
 import { AL_ION_R, arrow, atomPalette, drawAlCell, O_ION_R, drawBlastFurnace, drawConverter, drawKiln, glowColor } from './draw';
 import {
@@ -62,11 +62,11 @@ const REACT_TIME = 3.2;
 /** Simulierte Blasminuten je Sekunde */
 const BLOW_SPEED = 1.2;
 
-/** Beispielgegenstand je Metall in der Recycling-Ansicht. */
-const REC_PHOTOS: Record<string, { key: string; de: string; en: string }> = {
-  fe: { key: 'dose-fe', de: 'Konservendose', en: 'Food can' },
-  al: { key: 'dose-al', de: 'Getränkedose', en: 'Drink can' },
-  cu: { key: 'kabel', de: 'Kupferkabel', en: 'Copper cable' },
+/** Fotos im Recycling-Kreislauf je Metall: Erz, Metall, Produkt, Schrott (Kupfererz wird gezeichnet). */
+const REC_PHOTOS: Record<MetalId, [string, string, string, string]> = {
+  fe: ['erz', 'metall-fe', 'dose-fe', 'schrott-fe'],
+  al: ['bauxit', 'aluminium', 'dose-al', 'schrott-al'],
+  cu: ['erz-cu', 'metall-cu', 'kabel', 'schrott-cu'],
 };
 
 export default defineSimulation({
@@ -81,6 +81,11 @@ export default defineSimulation({
     'dose-fe': 'konservendose.webp',
     'dose-al': 'getraenkedose.webp',
     kabel: 'kupferdraht.webp',
+    'metall-fe': 'stahlblech.webp',
+    'metall-cu': 'kupferblech.webp',
+    'schrott-fe': 'schrottplatz.webp',
+    'schrott-al': 'alu-schrott.webp',
+    'schrott-cu': 'kupferspule.webp',
   },
   animated: true,
   animatedIf: (v) => ANIMATED.includes(v.mode as Mode),
@@ -768,7 +773,7 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       label(tx('2 %: darunter Stahl', '2 %: below is steel'), c1.x + c1.w - 4, y2 - 4, { size: 10, align: 'right', color: t.series[1] });
-      label(`${tx('Ziel', 'target')}: ${target.name[lang()]} (${fmt(target.c, 2)} %)`, c1.x + c1.w - 4, yT - 4, { size: 10, align: 'right', color: t.series[2] });
+      label(`${tx('Ziel', 'target')}: ${target.name[lang()]} (${fmt(target.c, 2)} %)`, c1.x + 6, yT - 4, { size: 10, color: t.series[2] });
       const curve = (c: Rect, max: number, f: (m: number) => number, color: string, upto: number) => {
         g.save();
         g.strokeStyle = color;
@@ -806,6 +811,8 @@ export default defineSimulation({
       g.lineWidth = 1.5;
       g.beginPath();
       g.moveTo(X(tb), c1.y);
+      g.lineTo(X(tb), c1.y + c1.h);
+      g.moveTo(X(tb), c2.y);
       g.lineTo(X(tb), c2.y + c2.h);
       g.stroke();
       g.restore();
@@ -956,6 +963,54 @@ export default defineSimulation({
     const metalId = () => (METAL_IDS.includes(p.met as MetalId) ? (p.met as MetalId) : 'al');
     const share = () => Math.min(100, Math.max(0, Number(p.quote) || 0)) / 100;
 
+    /** Ersatz ohne Foto (z. B. Kupfererz): ein Brocken mit Unterschrift */
+    function drawNode(box: Rect, name: string, color: string): void {
+      const g = surface.g;
+      const t = th();
+      g.save();
+      g.strokeStyle = t.grid;
+      g.lineWidth = 1;
+      roundRect(g, box.x, box.y, box.w, box.h, 8);
+      g.stroke();
+      const cx = box.x + box.w / 2;
+      const cy = box.y + (box.h - 19) / 2 + 2;
+      const rad = (box.h - 26) / 2;
+      const chunk = [
+        [-1.2, 0.35],
+        [-0.8, -0.55],
+        [-0.1, -1],
+        [0.75, -0.65],
+        [1.2, 0.15],
+        [0.7, 0.85],
+        [-0.5, 0.9],
+      ];
+      g.beginPath();
+      chunk.forEach(([x, y], k) => (k ? g.lineTo(cx + x! * rad, cy + y! * rad) : g.moveTo(cx + x! * rad, cy + y! * rad)));
+      g.closePath();
+      const grad = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, '#2f2a22');
+      g.fillStyle = grad;
+      g.fill();
+      // Bruchflächen
+      const facet = (a: number, b: number, color: string) => {
+        g.beginPath();
+        g.moveTo(cx - rad * 0.1, cy + rad * 0.05);
+        g.lineTo(cx + chunk[a]![0]! * rad, cy + chunk[a]![1]! * rad);
+        g.lineTo(cx + chunk[b]![0]! * rad, cy + chunk[b]![1]! * rad);
+        g.closePath();
+        g.fillStyle = color;
+        g.fill();
+      };
+      facet(1, 2, withAlpha('#ffffff', 0.28));
+      facet(2, 3, withAlpha('#ffffff', 0.14));
+      facet(4, 5, withAlpha('#000000', 0.28));
+      facet(5, 6, withAlpha('#000000', 0.18));
+      for (let k = 0; k < 7; k++) drawSphere(g, cx + (k % 3 - 1) * rad * 0.5 + (k % 2) * 3, cy + ((k * 5) % 7 - 3) * rad * 0.17, 2.2, k % 3 ? '#3f8f6c' : '#c8a23c', { dark: t.dark });
+      g.restore();
+      label(name, cx, box.y + box.h - 7, { size: 11, align: 'center' });
+    }
+
     function drawRecycling(W: number, H: number): void {
       const t = th();
       const g = surface.g;
@@ -967,64 +1022,96 @@ export default defineSimulation({
       const mix = recycleMix(id, s);
       const area: Rect = wide ? { x: 8, y: 8, w: W * 0.42, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.4 };
       stage(area);
-      // Kreislauf
+      // Kreislauf: vier Foto-Kacheln auf einer Ellipse (Erz oben, Metall rechts, Produkt unten, Schrott links)
       const cx = area.x + area.w / 2;
-      const cy = area.y + area.h * 0.52;
-      const R = Math.min(area.w * 0.3, area.h * 0.32);
-      const nodes: [string, number][] = [
-        [tx('Erz', 'ore'), -Math.PI / 2],
-        [rec.name[lang()], 0],
-        [tx('Produkt', 'product'), Math.PI / 2],
-        [tx('Schrott', 'scrap'), Math.PI],
-      ];
-      const pos = nodes.map(([, a]) => ({ x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }));
-      // Pfeile: Erz → Metall (Primär), Metall → Produkt, Produkt → Schrott, Schrott → Metall (Recycling)
-      const arc = (a0: number, a1: number, w: number, color: string) => {
+      const loopTop = area.y + 28;
+      const loopBot = area.y + area.h - 26;
+      const cy = (loopTop + loopBot) / 2;
+      const th2 = Math.min(wide ? 104 : 74, (loopBot - loopTop) * 0.32);
+      const tw = Math.max(th2, Math.min(96, area.w * 0.25));
+      const Rx = Math.min(area.w / 2 - tw / 2 - 10, wide ? 160 : 135);
+      const Ry = Math.min((loopBot - loopTop - th2) / 2, Rx * 1.15);
+      const names = [tx('Erz', 'ore'), rec.name[lang()], tx('Produkt', 'product'), tx('Schrott', 'scrap')];
+      const pos = names.map((_, i) => ({ x: cx + Rx * Math.cos((i - 1) * (Math.PI / 2)), y: cy + Ry * Math.sin((i - 1) * (Math.PI / 2)) }));
+      const inTile = (x: number, y: number) => pos.some((q) => Math.abs(x - q.x) < tw / 2 + 5 && Math.abs(y - q.y) < th2 / 2 + 5);
+      // Pfeile: Erz → Metall (Primär), Metall → Produkt, Produkt → Schrott; nur zwischen den Kacheln
+      const arc = (i: number, w: number, color: string) => {
+        const pts: { x: number; y: number }[] = [];
+        for (let k = 0; k <= 60; k++) {
+          const a = (i - 1 + k / 60) * (Math.PI / 2);
+          const q = { x: cx + Rx * Math.cos(a), y: cy + Ry * Math.sin(a) };
+          if (!inTile(q.x, q.y)) pts.push(q);
+        }
+        if (pts.length < 3) return;
+        const end = pts[pts.length - 1]!;
+        const before = pts[pts.length - 3]!;
         g.save();
         g.strokeStyle = color;
         g.lineWidth = w;
         g.beginPath();
-        g.arc(cx, cy, R, a0 + 0.32, a1 - 0.32);
+        pts.slice(0, -2).forEach((q, k) => (k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
         g.stroke();
         g.restore();
-        const ea = a1 - 0.32;
-        arrow(g, cx + R * Math.cos(ea - 0.08), cy + R * Math.sin(ea - 0.08), cx + R * Math.cos(ea + 0.02), cy + R * Math.sin(ea + 0.02), color, w, 8 + w);
+        arrow(g, before.x, before.y, end.x, end.y, color, Math.min(w, 4), 8 + w);
       };
-      arc(-Math.PI / 2, 0, 2 + 10 * (1 - s), withAlpha(t.series[1]!, 0.8));
-      arc(0, Math.PI / 2, 6, withAlpha(t.text, 0.5));
-      arc(Math.PI / 2, Math.PI, 6, withAlpha(t.text, 0.5));
-      // Recycling-Pfeil quer über den Kreis: Schrott → Metall
+      arc(0, 2 + 10 * (1 - s), withAlpha(t.series[1]!, 0.8));
+      arc(1, 6, withAlpha(t.text, 0.5));
+      arc(2, 6, withAlpha(t.text, 0.5));
+      // Recycling-Pfeil quer durch den Kreis: Schrott → Metall
+      const from = { x: pos[3]!.x + tw / 2 + 2, y: pos[3]!.y };
+      const to = { x: pos[1]!.x - tw / 2 - 2, y: pos[1]!.y };
+      const ctrl = { x: cx, y: cy - Ry * 0.4 };
       g.save();
       g.strokeStyle = withAlpha(t.series[2]!, 0.85);
       g.lineWidth = 2 + 10 * s;
       g.beginPath();
-      g.moveTo(pos[3]!.x + 30, pos[3]!.y);
-      g.quadraticCurveTo(cx, cy - R * 0.35, pos[1]!.x - 34, pos[1]!.y);
+      g.moveTo(from.x, from.y);
+      g.quadraticCurveTo(ctrl.x, ctrl.y, to.x - 8, to.y - (8 * (to.y - ctrl.y)) / (to.x - ctrl.x));
       g.stroke();
       g.restore();
-      arrow(g, pos[1]!.x - 46, pos[1]!.y - 3, pos[1]!.x - 32, pos[1]!.y, withAlpha(t.series[2]!, 0.85), 2 + 10 * s, 10 + 6 * s);
-      nodes.forEach(([n], i) => {
-        const q = pos[i]!;
-        const w = textW(n, 12, 700) + 18;
+      const dl = Math.hypot(to.x - ctrl.x, to.y - ctrl.y) || 1;
+      arrow(g, to.x - (14 * (to.x - ctrl.x)) / dl, to.y - (14 * (to.y - ctrl.y)) / dl, to.x, to.y, withAlpha(t.series[2]!, 0.85), 2, 10 + 9 * s);
+      pos.forEach((q, i) => {
+        const box = { x: q.x - tw / 2, y: q.y - th2 / 2, w: tw, h: th2 };
         g.save();
-        g.fillStyle = i === 1 ? rec.color : withAlpha(t.bg, 0.95);
-        g.strokeStyle = withAlpha(t.text, 0.4);
-        roundRect(g, q.x - w / 2, q.y - 13, w, 26, 8);
+        g.fillStyle = t.bg;
+        roundRect(g, box.x, box.y, box.w, box.h, 8);
         g.fill();
-        g.stroke();
         g.restore();
-        label(n, q.x, q.y + 4, { size: 12, align: 'center', color: i === 1 ? '#1d1d1f' : t.text, weight: 700 });
+        const key = REC_PHOTOS[id][i]!;
+        if (!drawPhotoTile(g, ctx.images.get(key), box, { theme: t, caption: names[i]! })) drawNode(box, names[i]!, i === 0 ? '#8a7a3a' : rec.color);
+        // Schrottplatz ist ein Querformat: Haufen rechts groß ausschneiden statt als schmaler Streifen
+        const yard = key === 'schrott-fe' ? ctx.images.get(key) : null;
+        if (yard) {
+          const inner = { x: box.x + 4, y: box.y + 4, w: box.w - 8, h: box.h - 23 };
+          const sh = yard.naturalHeight * 0.72;
+          const sw = Math.min(yard.naturalWidth, (sh * inner.w) / inner.h);
+          g.save();
+          roundRect(g, inner.x, inner.y, inner.w, inner.h, 4);
+          g.clip();
+          g.drawImage(yard, yard.naturalWidth - sw, 0, sw, sh, inner.x, inner.y, inner.w, inner.h);
+          if (t.dark) {
+            g.fillStyle = withAlpha(t.bg, 0.3);
+            g.fillRect(inner.x, inner.y, inner.w, inner.h);
+          }
+          g.restore();
+        }
+        if (i === 1) {
+          g.save();
+          g.strokeStyle = t.series[0]!;
+          g.lineWidth = 2.5;
+          roundRect(g, box.x, box.y, box.w, box.h, 8);
+          g.stroke();
+          g.restore();
+        }
       });
-      label(tx(`primär: ${rec.route.primary.de}`, `primary: ${rec.route.primary.en}`), area.x + 12, area.y + 18, { size: 10.5, color: t.series[1] });
-      label(tx(`recycelt: ${rec.route.recycled.de}`, `recycled: ${rec.route.recycled.en}`), area.x + 12, area.y + area.h - 10, { size: 10.5, color: t.series[2] });
-      // Beispielgegenstand (Foto) oben rechts, wenn die Zeile „primär“ nicht darunter liegt
-      const recPhoto = REC_PHOTOS[id]!;
-      const itemImg = ctx.images.get(recPhoto.key);
-      const priW = textW(`primär: ${rec.route.primary.de}`, 10.5) + 30;
-      const ts = Math.min(78, area.h * 0.26);
-      const tw = Math.max(ts, 104);
-      if (itemImg && area.w - priW >= tw + 12 && ts >= 52) drawPhotoRow(g, [{ img: itemImg, caption: tx(recPhoto.de, recPhoto.en) }], { x: area.x + area.w - tw - 8, y: area.y + 8, w: tw, h: ts + 6 }, { theme: t, maxTile: tw });
-      label(`${big(s * 100)} % ${tx('aus Schrott', 'from scrap')}`, cx, cy + R * 0.42, { size: 13, align: 'center', color: t.series[2], weight: 800 });
+      label(tx(`primär: ${rec.route.primary.de}`, `primary: ${rec.route.primary.en}`), area.x + 12, area.y + 18, { size: 11, color: t.series[1] });
+      label(tx(`recycelt: ${rec.route.recycled.de}`, `recycled: ${rec.route.recycled.en}`), area.x + 12, area.y + area.h - 10, { size: 11, color: t.series[2] });
+      // Anteil zwischen Schrott und Metall; passt er nicht in die Lücke, zweizeilig
+      const gap = 2 * Rx - tw - 8;
+      const whole = `${big(s * 100)} % ${tx('aus Schrott', 'from scrap')}`;
+      const rows = textW(whole, 13, 800) <= gap ? [whole] : [`${big(s * 100)} %`, tx('aus Schrott', 'from scrap')];
+      rows.forEach((row, k) => label(row, cx, cy + Ry * 0.3 + k * 16, { size: 13, align: 'center', color: t.series[2], weight: 800 }));
 
       // Balken
       const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 18 };
