@@ -1,4 +1,4 @@
-import { drawCard, heatColor, roundRect, text, textCard, tx, withAlpha, type Row, type V } from './common';
+import { drawCard, heatColor, pill, roundRect, text, textCard, tx, withAlpha, type Row, type V } from './common';
 import { EXAMPLE_INFO, type ExampleId, type ExchangerResult, type FlowMode } from './model';
 
 export interface GegenstromState {
@@ -29,11 +29,12 @@ function tri(g: CanvasRenderingContext2D, x: number, y: number, dir: 1 | -1, col
 function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: number): void {
   const g = v.g;
   const t = v.th;
-  const side = v.W < 600 ? 62 : 66;
+  const side = v.W < 600 ? 76 : 80;
   const x0 = x + side;
   const x1 = x + w - side;
-  const ph = 30;
-  const y1 = y + 38;
+  // Rohre füllen die Karte: oben und unten bleibt Platz für die Namen der Ströme
+  const ph = Math.max(30, Math.min(52, (h - 86) / 2));
+  const y1 = y + (h - 2 * ph - 10) / 2;
   const y2 = y1 + ph + 10;
   const span = Math.max(1, s.thIn - s.tcIn);
   const frac = (temp: number) => (temp - s.tcIn) / span;
@@ -62,6 +63,26 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
   g.strokeRect(x0, y1, L, ph);
   g.strokeRect(x0, y2, L, ph);
   g.restore();
+  // Glanz: Die Rohre wirken rund
+  for (const yy of [y1, y2]) {
+    const shine = g.createLinearGradient(0, yy, 0, yy + ph);
+    shine.addColorStop(0, 'rgba(0, 0, 0, 0.28)');
+    shine.addColorStop(0.28, 'rgba(255, 255, 255, 0.42)');
+    shine.addColorStop(0.55, 'rgba(255, 255, 255, 0.04)');
+    shine.addColorStop(1, 'rgba(0, 0, 0, 0.34)');
+    g.fillStyle = shine;
+    g.fillRect(x0, yy, L, ph);
+    // Flansche an den Enden
+    for (const fx of [x0 - 3, x1 - 5]) {
+      const metal = g.createLinearGradient(0, yy - 4, 0, yy + ph + 4);
+      metal.addColorStop(0, '#5f6873');
+      metal.addColorStop(0.3, '#d5dbe2');
+      metal.addColorStop(1, '#4d5560');
+      g.fillStyle = metal;
+      roundRect(g, fx, yy - 4, 8, ph + 8, 2);
+      g.fill();
+    }
+  }
   // Strömungspunkte
   const dots = 7;
   const speed = 0.16;
@@ -73,10 +94,10 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
     g.save();
     g.fillStyle = withAlpha(t.bg, 0.92);
     g.beginPath();
-    g.arc(hx, y1 + ph / 2, 3.4, 0, Math.PI * 2);
+    g.arc(hx, y1 + ph / 2, 4.2, 0, Math.PI * 2);
     g.fill();
     g.beginPath();
-    g.arc(cx, y2 + ph / 2, 3.4, 0, Math.PI * 2);
+    g.arc(cx, y2 + ph / 2, 4.2, 0, Math.PI * 2);
     g.fill();
     g.restore();
   }
@@ -90,8 +111,8 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
   const tl = (temp: number | null, px: number, py: number, align: CanvasTextAlign, f: number, tag: string) => {
     const col = heatColor(t, f);
     const label = temp === null ? '?' : `${v.fmt.num(temp, 0)} ${unit}`;
-    text(v, label, px, py - 2, { size: label.length > 6 ? 11 : 12, weight: 800, color: t.text, align });
-    text(v, tag, px, py + 11, { size: 11, weight: 600, color: t.muted, align });
+    text(v, label, px, py - 2, { size: label.length > 6 ? 11.5 : 12.5, weight: 800, color: t.text, align });
+    text(v, tag, px, py + 11, { size: 12, weight: 600, color: t.muted, align });
     g.save();
     g.fillStyle = col;
     g.fillRect(align === 'right' ? px - 26 : px, py + 14, 26, 3);
@@ -99,8 +120,8 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
   };
   const ein = tx(v, 'ein', 'in');
   const aus = tx(v, 'aus', 'out');
-  const hy = y1 + 9;
-  const cy = y2 + 9;
+  const hy = y1 + ph / 2 - 6;
+  const cy = y2 + ph / 2 - 6;
   tl(s.thIn, x0 - 30, hy, 'right', 1, ein);
   tl(v.hid ? null : s.res.thOut, x1 + 30, hy, 'left', v.hid ? 0.5 : frac(s.res.thOut), aus);
   if (counter) {
@@ -113,7 +134,6 @@ function pipes(v: V, s: GegenstromState, x: number, y: number, w: number, h: num
   const info = EXAMPLE_INFO[s.ex];
   text(v, info.hot[v.lang], x0, y1 - 12, { size: 12, weight: 800, color: t.series[1] });
   text(v, info.cold[v.lang], x0, y2 + ph + 18, { size: 12, weight: 800, color: t.series[0] });
-  void h;
 }
 
 function niceStep(raw: number): number {
@@ -129,7 +149,7 @@ function diagram(v: V, s: GegenstromState, x: number, y: number, w: number, h: n
   const px0 = x + 50;
   const px1 = x + w - 16;
   const py0 = y + 30;
-  const py1 = y + h - 38;
+  const py1 = y + h - 32;
   const lo = s.tcIn;
   const hi = s.thIn;
   const pad = (hi - lo) * 0.06;
@@ -157,9 +177,9 @@ function diagram(v: V, s: GegenstromState, x: number, y: number, w: number, h: n
   g.stroke();
   g.restore();
   text(v, tx(v, 'Temperatur in °C', 'Temperature in °C'), x + 12, y + 18, { size: 12, weight: 700 });
-  text(v, tx(v, 'Ort im Rohr (Strömungsrichtung des heißen Stroms →)', 'Position in the pipe (flow direction of the hot stream →)'), (px0 + px1) / 2, py1 + 18, { size: 11, weight: 600, color: t.muted, align: 'center' });
-  text(v, tx(v, 'Anfang', 'start'), px0, py1 + 32, { size: 11, weight: 500, color: t.muted, align: 'center' });
-  text(v, tx(v, 'Ende', 'end'), px1, py1 + 32, { size: 11, weight: 500, color: t.muted, align: 'center' });
+  text(v, tx(v, 'Ort im Rohr (heißer Strom →)', 'position in the pipe (hot stream →)'), (px0 + px1) / 2, py1 + 20, { size: 12, weight: 600, color: t.muted, align: 'center' });
+  text(v, tx(v, 'Anfang', 'start'), px0, py1 + 20, { size: 12, weight: 500, color: t.muted, align: 'center' });
+  text(v, tx(v, 'Ende', 'end'), px1 + 8, py1 + 20, { size: 12, weight: 500, color: t.muted, align: 'right' });
   if (v.hid) {
     text(v, tx(v, 'Verlauf verdeckt', 'curve hidden'), (px0 + px1) / 2, (py0 + py1) / 2, { size: 14, weight: 700, color: t.muted, align: 'center' });
     return;
@@ -177,7 +197,6 @@ function diagram(v: V, s: GegenstromState, x: number, y: number, w: number, h: n
     g.lineTo(X(u), Y(b));
     g.stroke();
     g.restore();
-    text(v, `Δ ${v.fmt.num(a - b, 0)} K`, X(u) + (u === 0 ? 6 : -6), Math.abs(Y(a) - Y(b)) < 18 ? Math.min(Y(a), Y(b)) - 10 : (Y(a) + Y(b)) / 2 + 4, { size: 11, weight: 700, align: u === 0 ? 'left' : 'right' });
   }
   const curve = (f: (u: number) => number, col: string) => {
     g.save();
@@ -195,12 +214,20 @@ function diagram(v: V, s: GegenstromState, x: number, y: number, w: number, h: n
   };
   curve(s.res.th, t.series[1]!);
   curve(s.res.tc, t.series[0]!);
+  // Schild mit dem Temperaturunterschied: neben der gestrichelten Linie, auf Plakette über den Kurven
+  const du = 38 / (px1 - px0);
+  for (const u of [0, 1]) {
+    const at = u === 0 ? du : 1 - du;
+    const ya = Y(s.res.th(at));
+    const yb = Y(s.res.tc(at));
+    pill(v, `Δ ${v.fmt.num(s.res.th(u) - s.res.tc(u), 0)} K`, X(at), Math.abs(ya - yb) < 34 ? Math.min(ya, yb) - 20 : (ya + yb) / 2, { size: 12 });
+  }
   const info = EXAMPLE_INFO[s.ex];
   const lx = px1 - 4;
   const hot = info.hot[v.lang];
   const cold = info.cold[v.lang];
-  text(v, hot.split(' (')[0] ?? hot, lx, py0 + 4, { size: 11, weight: 700, color: t.series[1], align: 'right' });
-  text(v, cold.split(' (')[0] ?? cold, lx, py0 + 18, { size: 11, weight: 700, color: t.series[0], align: 'right' });
+  text(v, hot.split(' (')[0] ?? hot, lx, py0 + 4, { size: 12, weight: 700, color: t.series[1], align: 'right' });
+  text(v, cold.split(' (')[0] ?? cold, lx, py0 + 18, { size: 12, weight: 700, color: t.series[0], align: 'right' });
 }
 
 export function drawGegenstrom(v: V, s: GegenstromState): void {
@@ -214,9 +241,9 @@ export function drawGegenstrom(v: V, s: GegenstromState): void {
   const share = (res.tcOut - s.tcIn) / Math.max(1, s.thIn - s.tcIn);
   const rows: Row[] = [
     { t: info.name[v.lang], size: 13, weight: 800, color: t.series[4] },
-    { t: info.note[v.lang], size: 11, color: t.muted },
+    { t: info.note[v.lang], size: 12, color: t.muted },
     { t: `${tx(v, 'Wirksamkeit', 'Effectiveness')}: ${q(`${v.fmt.num(res.effectiveness * 100, 0)} %`)}`, size: 15, weight: 800, color: t.series[2], gap: 8 },
-    { t: tx(v, 'Anteil der größtmöglichen Wärmeübertragung (100 % wäre ein unendlich langer Tauscher).', 'Share of the largest possible heat transfer (100 % would need an infinitely long exchanger).'), size: 11, color: t.muted },
+    { t: tx(v, 'Anteil der größtmöglichen Wärmeübertragung (100 % wäre ein unendlich langer Tauscher).', 'Share of the largest possible heat transfer (100 % would need an infinitely long exchanger).'), size: 12, color: t.muted },
   ];
   if (s.flow === 'gleich') {
     rows.push({ t: tx(v, `Gleichstrom: Die Temperaturen nähern sich an. Das kalte Gut erreicht höchstens die Mischtemperatur (${v.fmt.num(mix, 0)} °C).`, `Cocurrent: the temperatures approach each other. The cold stream reaches at most the mixing temperature (${v.fmt.num(mix, 0)} °C).`), weight: 600, gap: 8 });
@@ -225,16 +252,16 @@ export function drawGegenstrom(v: V, s: GegenstromState): void {
   } else {
     rows.push({ t: tx(v, 'Gegenstrom: Über die ganze Länge bleibt ein Temperaturunterschied, deshalb wird mehr Wärme übertragen.', 'Countercurrent: a temperature difference remains along the whole length, so more heat is transferred.'), weight: 600, gap: 8 });
   }
-  rows.push({ t: narrow ? tx(v, 'Modell: Wärmestrom proportional zum Temperaturunterschied.', 'Model: heat flow proportional to the temperature difference.') : tx(v, 'Modell: gleichbleibende Wärmekapazitäten, der Wärmestrom ist proportional zum Temperaturunterschied. Keine Rohrgeometrie, keine Strömungsrechnung.', 'Model: constant heat capacities, heat flow proportional to the temperature difference. No pipe geometry, no flow calculation.'), size: 11, color: t.muted, gap: 8 });
+  rows.push({ t: narrow ? tx(v, 'Modell: Wärmestrom proportional zum Temperaturunterschied.', 'Model: heat flow proportional to the temperature difference.') : tx(v, 'Modell: gleichbleibende Wärmekapazitäten, der Wärmestrom ist proportional zum Temperaturunterschied. Keine Rohrgeometrie, keine Strömungsrechnung.', 'Model: constant heat capacities, heat flow proportional to the temperature difference. No pipe geometry, no flow calculation.'), size: 12, color: t.muted, gap: 8 });
   const title = tx(v, 'Was man sieht', 'What you see');
   const pk = s.ex === 'kalkofen' ? 'kalkofen' : s.ex === 'hochofen' ? 'hochofen' : 'tauscher';
   const pcap = s.ex === 'kalkofen' ? tx(v, 'Kalkschachtofen (Beispiel)', 'Lime shaft kiln (example)') : s.ex === 'hochofen' ? tx(v, 'Hochofen (Beispiel)', 'Blast furnace (example)') : tx(v, 'Rohrbündel-Wärmetauscher (Beispiel)', 'Shell and tube heat exchanger (example)');
-  const photo = { key: pk, h: pk === 'tauscher' ? (narrow ? 60 : 72) : narrow ? 84 : 104, caption: pcap };
+  const photo = { key: pk, h: pk === 'tauscher' ? (narrow ? 72 : 90) : narrow ? 100 : 150, caption: pcap };
   if (narrow) {
-    const ph = 142;
+    const ph = 160;
     drawCard(v.g, { x: M, y: M, w: v.W - 2 * M, h: ph }, t, t.series[1]);
     pipes(v, s, M, M, v.W - 2 * M, ph);
-    const dh = 214;
+    const dh = 236;
     drawCard(v.g, { x: M, y: M + ph + 10, w: v.W - 2 * M, h: dh }, t, t.series[0]);
     diagram(v, s, M, M + ph + 10, v.W - 2 * M, dh);
     // Foto nur, wenn die Karte damit noch in die Zeichenfläche passt
