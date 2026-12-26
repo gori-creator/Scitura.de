@@ -1623,7 +1623,7 @@ export default defineSimulation({
       // Beschriftungen
       const lblCol = '#e8eefc';
       const small = narrow() ? 11 : 12;
-      tag(g, narrow() || p.lat > 30 ? ex - er * 0.75 : ex, ey - er * 1.42, ctx.t('geoN'), th().text, r, small);
+      tag(g, narrow() || p.lat > 30 ? ex - er * 0.75 : ex, ey - er * (narrow() ? 1.42 : 1.62), ctx.t('geoN'), th().text, r, small);
       tag(g, ex, ey + er * 1.42, ctx.t('geoS'), th().text, r, small);
       const msx = ex + Math.sin(tilt) * er * 1.0;
       const msy = ey - Math.cos(tilt) * er * 1.0;
