@@ -24,7 +24,13 @@ Multipliziert oder dividiert man mit einer **negativen** Zahl, muss man das Rela
 
 $$\begin{aligned} -2x + 4 &\ge 0 && \mid -4 \\ -2x &\ge -4 && \mid :(-2) \quad \text{Zeichen umdrehen!} \\ x &\le 2 \end{aligned}$$
 
-Warum ist das so? Es gilt $1 < 2$. Nimmt man beide Seiten mal $-1$, erhält man $-1$ und $-2$. Am Zahlenstrahl liegt $-1$ rechts von $-2$, also gilt $-1 > -2$. Das Malnehmen mit einer negativen Zahl spiegelt alles an der Null, und dabei kehrt sich die Reihenfolge um.
+Addieren und Subtrahieren verschiebt beide Zahlen um dasselbe Stück, die Reihenfolge bleibt. Auch beim Subtrahieren wird also **nichts** umgedreht.
+
+Warum ist das beim Multiplizieren anders? Es gilt $1 < 2$. Nimmt man beide Seiten mal $-1$, erhält man $-1$ und $-2$. Am Zahlenstrahl liegt $-1$ rechts von $-2$, also gilt $-1 > -2$. Das Malnehmen mit einer negativen Zahl spiegelt alles an der Null, und dabei kehrt sich die Reihenfolge um. Die Ansicht **Zahlenstrahl spiegeln** zeigt das Schritt für Schritt.
+
+### Die Grenze prüfen
+
+Setze drei Zahlen ein: eine unter der Grenze, die Grenze selbst und eine darüber. So sieht man, dass es nicht nur eine Lösung gibt, und was $>$ und $\ge$ unterscheidet: $x > 3$ enthält die $3$ nicht, $x \ge 3$ enthält sie. Die kleinste ganze Zahl mit $x > 3$ ist deshalb $4$, mit $x \ge 3$ ist es $3$.
 
 ### Grafisch lösen
 
@@ -51,6 +57,10 @@ Oft gelten zwei Bedingungen zugleich, zum Beispiel $-2 < x \le 3$. Das heißt: $
 
 Viele Fragen aus dem Alltag sind Ungleichungen: Ab wie vielen Minuten lohnt sich die Flatrate? Wie viele Kisten darf ich in den Aufzug laden? Man stellt die Ungleichung auf, löst sie und rundet passend: Bei „höchstens“ wird abgerundet (22,4 Kisten → 22 Kisten), bei „mindestens“ aufgerundet (18,3 Wochen → 19 Wochen).
 
+Die **sinnvolle** Lösungsmenge ist oft kleiner als die rechnerische: Bei $8x + 6 \le 50$ erfüllen alle Zahlen $x \le 5{,}5$ die Ungleichung. Kinokarten gibt es aber nur ganz und nicht in negativer Anzahl, sinnvoll sind also nur $0, 1, 2, 3, 4, 5$.
+
+Bei der Mindestgröße für die Achterbahn ($128 + 0{,}5x \ge 140$, also nach $24$ Monaten) ist gleichmäßiges Wachstum angenommen. In Wirklichkeit wächst man unregelmäßig.
+
 ### Zwei Variablen: Halbebenen
 
 Eine Ungleichung wie $y < 0{,}5x + 1$ hat unendlich viele Lösungspunkte $(x \mid y)$. Sie liegen alle **unterhalb** der Geraden $y = 0{,}5x + 1$ – eine Halbebene. Bei $<$ und $>$ gehört die Gerade selbst nicht dazu (gestrichelt), bei $\le$ und $\ge$ schon (durchgezogen).
@@ -61,11 +71,17 @@ Eine Ungleichung wie $y < 0{,}5x + 1$ hat unendlich viele Lösungspunkte $(x \mi
 - [−2x + 4 ≥ 0](?a=-2&b=4&rel=ge&c=0&d=0&t=0): Achte auf den Schritt, in dem sich das Zeichen umdreht.
 - [Tarifvergleich](?a=0.5&b=2&rel=lt&c=1&d=0&t=6): Tarif A kostet 2 € Grundgebühr plus 0,50 € pro Stunde, Tarif B kostet 1 € pro Stunde. Ab wann ist A günstiger?
 - [x + 1 > x](?a=1&b=1&rel=gt&c=1&d=0&t=2): Was passiert, wenn die Geraden parallel sind?
+- [Spiegeln](?mode=spiegeln&sa=1&sb=4&so=mal&sk=-1) und [Subtrahieren](?mode=spiegeln&sa=1&sb=4&so=minus&sk=6): Wann dreht sich die Reihenfolge um?
+- [x ≥ 3](?a=1&b=0&rel=ge&c=0&d=3&t=3): Stelle das Zeichen auf > und prüfe die 3 noch einmal.
 - [Waage](?mode=waage&a=2&b=1&rel=lt&c=0&d=7&t=-4): Drücke „Alle Zahlen durchprobieren“.
 - [−2 < x ≤ 3](?mode=doppelt&lo=-2&lr=lt&hi=3&hr=le&op=und) und [x < −3 oder x > 4](?mode=doppelt&lo=4&lr=lt&hi=-3&hr=lt&op=oder): Wie sieht „und“, wie „oder“ aus?
-- [Handytarif](?mode=alltag&sc=handy&mh=60), [Sparen](?mode=alltag&sc=sparen&ws=10), [Aufzug](?mode=alltag&sc=aufzug&kb=10): Ziehe den Punkt bis zur Grenze.
+- [Handytarif](?mode=alltag&sc=handy&mh=60), [Sparen](?mode=alltag&sc=sparen&ws=10), [Aufzug](?mode=alltag&sc=aufzug&kb=10), [Achterbahn](?mode=alltag&sc=groesse&gm=12), [Kinokarten](?mode=alltag&sc=kino&kk=3): Ziehe den Punkt bis zur Grenze.
 - [Halbebene](?mode=halbebene&m=0.5&n=1&rel=lt&px=2&py=1): Welche Punkte erfüllen $y < 0{,}5x + 1$?
-- [Üben](?mode=ueben&qn=1): Sechs Aufgabenarten mit Punktestand.
+- [Üben](?mode=ueben&qn=1): Zwölf Aufgabenarten auf zwei Niveaus mit Punktestand.
+
+## Passt dazu
+
+Gleichungen kannst du [am Waagemodell](../waagemodell/) lösen. Die Geraden auf beiden Seiten sind [lineare Funktionen](../../funktionen/lineare-funktion/). Mehrere Halbebenen zugleich braucht die [lineare Optimierung](../lineare-optimierung/).
 
 ## Aufgaben
 

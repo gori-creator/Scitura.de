@@ -1,0 +1,31 @@
+/** Beschreibungen der Zeichenfläche je Ansicht und Sätze für die Anzeigen. */
+export const STRINGS = {
+  de: {
+    canvas_prisma: 'Lampe mit Spalt, Glasprisma und Schirm mit Farbfächer; Diagramm der Ablenkung oder des Filterdurchlasses und Tabelle',
+    canvas_add: 'Drei farbige Scheinwerfer auf dunkler Wand, Ergebnisfeld, Spektrum und Tabelle der Mischungen',
+    canvas_sub: 'Drei Farbfilter vor weißem Licht, Ergebnisfeld, Durchlass je Wellenlänge und Tabelle der Mischungen',
+    canvas_pixel: 'Bildschirm von Weitem, Bildpunkte unter der Lupe und Anteile von Rot, Grün und Blau',
+    canvas_koerper: 'Sechs Gegenstände unter einer farbigen Lampe, Diagramm und Tabelle von Lampe, Rückstrahlung und ankommendem Licht',
+    canvas_auge: 'Spektralfarbe und Bildschirm-Mischung, Empfindlichkeitskurven der drei Zapfen und ihre Reize',
+    canvas_regen: 'Regentropfen mit gebrochenen und gespiegelten Strahlen, Landschaft mit Regenbogen, Winkelkurve und Tabelle',
+    canvas_himmel: 'Landschaft mit Sonne und Himmel, Durchlass der Luft als Kurve und Tabelle',
+    canvas_ueben: 'Übungsaufgabe zu Farben mit Skizze, Fotos und Rückmeldung',
+    red: 'Rot',
+    green: 'Grün',
+    blue: 'Blau',
+  },
+  en: {
+    canvas_prisma: 'Lamp with slit, glass prism and screen with colour fan; chart of deflection or filter transmission and a table',
+    canvas_add: 'Three coloured spotlights on a dark wall, result field, spectrum and table of mixtures',
+    canvas_sub: 'Three colour filters in front of white light, result field, transmission per wavelength and table of mixtures',
+    canvas_pixel: 'Screen from afar, pixels under a magnifying glass and shares of red, green and blue',
+    canvas_koerper: 'Six objects under a coloured lamp, chart and table of lamp, reflection and arriving light',
+    canvas_auge: 'Spectral colour and screen mix, sensitivity curves of the three cones and their stimuli',
+    canvas_regen: 'Raindrop with refracted and reflected rays, landscape with rainbow, angle chart and table',
+    canvas_himmel: 'Landscape with Sun and sky, transmission of the air as curve and table',
+    canvas_ueben: 'Practice task on colours with sketch, photos and feedback',
+    red: 'red',
+    green: 'green',
+    blue: 'blue',
+  },
+};
