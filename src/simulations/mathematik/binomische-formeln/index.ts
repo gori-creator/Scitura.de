@@ -300,7 +300,7 @@ export default defineSimulation({
       const cx = plot.px(x);
       const cy = plot.py(y);
       const max = Math.round(Math.max(13, Math.min(22, plot.scale.x * 0.55)));
-      const v = value !== null && p.numbers ? fmt.num(value) : null;
+      const v = value !== null && p.numbers && !ctx.isHidden(p.mode === 'area' ? 'numbers' : 'calc') ? fmt.num(value) : null;
       const mathFont = (size: number) => `italic 600 ${size}px ${ctx.theme.mathFont}`;
       const numFont = (size: number) => `600 ${Math.max(12, size - 3)}px ${ctx.theme.font}`;
       const width = (text: string, font: string) => {
@@ -727,7 +727,9 @@ export default defineSimulation({
 
     function mentalCards(): void {
       const wideNow = isWide(surface.width, surface.height);
-      const steps = mentalLines()[0]!.split(' = ');
+      const all = mentalLines()[0]!.split(' = ');
+      // Rechnung verdeckt (Schalter aus oder Aufgaben-Link): nur die Aufgabe zeigen
+      const steps = ctx.isHidden('calc') ? [all[0]!, '?'] : all;
       const lines: Line[] = steps.map((text, i) => ({
         parts: [{ t: (i === 0 ? text : `= ${text}`).replace(/-(?=\d)/g, '−') }],
         size: wideNow ? (i === steps.length - 1 ? 22 : 18) : 14,
@@ -744,7 +746,8 @@ export default defineSimulation({
 
     function completeCards(): void {
       const wideNow = isWide(surface.width, surface.height);
-      const lines: Line[] = completeLines()
+      const full = completeLines();
+      const lines: Line[] = (ctx.isHidden('calc') ? [full[0]!, { text: '= ?' }] : full)
         .filter((l) => wideNow || l.color !== ctx.theme.muted)
         .map((l) => {
           const hint = l.color === ctx.theme.muted;

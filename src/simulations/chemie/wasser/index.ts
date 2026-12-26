@@ -69,7 +69,7 @@ export default defineSimulation({
   id: 'wasser',
   animated: true,
   animatedIf: (v) => v.mode === 'see' || v.mode === 'loesen' || (v.mode === 'dichte' && (v.temp as number) >= 0),
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.55, aspectNarrow: 0.52 },
   // Fotos (Runde 19): Büroklammer und Forelle; alles andere bleibt gezeichnet
   images: {
     klammer: 'bueroklammer.webp',
@@ -264,6 +264,20 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Beschriftung auf einer deckenden Plakette (mittig oder linksbündig) */
+    function tag(text: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: 'left' | 'center' } = {}): void {
+      const g = surface.g;
+      const size = o.size ?? 12;
+      g.save();
+      g.font = `${o.weight ?? 600} ${size}px ${th().font}`;
+      const w = g.measureText(text).width + 12;
+      g.fillStyle = withAlpha(th().bg, 0.94);
+      roundRect(g, o.align === 'center' ? x - w / 2 : x - 6, y - size - 3, w, size + 9, 6);
+      g.fill();
+      g.restore();
+      label(text, x, y, o);
+    }
+
     const idx = (text: string) => text.replace(/_(\d+)/g, '_{$1}');
 
     function splitLines(text: string, maxW: number, font: string): string[] {
@@ -415,7 +429,9 @@ export default defineSimulation({
     function drawPicture(pic: Picture, r: Rect, o: { hb: boolean; partials: boolean; ice: boolean }): number {
       const g = surface.g;
       const t = th();
-      const u = Math.min((r.w - 24) / (pic.w + 2 * R_O + 1.2), (r.h - 24) / (pic.h + 2 * R_O + 1.6));
+      // niedrige Fläche (Handy): weniger Rand, damit die Moleküle größer werden
+      const pad = r.h < 220 ? 4 : 24;
+      const u = Math.min((r.w - pad) / (pic.w + 2 * R_O + 1.2), (r.h - pad) / (pic.h + 2 * R_O + (pad < 24 ? 0.6 : 1.6)));
       const ox = r.x + r.w / 2 - (pic.w / 2) * u;
       const oy = r.y + r.h / 2 - (pic.h / 2) * u;
       g.save();
@@ -461,7 +477,7 @@ export default defineSimulation({
       const temp = p.temp;
       const ice = temp < 0;
       // schmal: Teilchenbild etwas niedriger, damit Lupe und Kennwerte darunter ganz Platz haben
-      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.34 };
+      const left: Rect = wide ? { x: 8, y: 8, w: W * 0.46, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.42 };
       panel(left);
       const title = ice ? tx('Eis', 'Ice') : phaseAt(temp) === 'steam' ? tx('Wasser (siedet)', 'Water (boiling)') : tx('Flüssiges Wasser', 'Liquid water');
       label(`${title} · ${degC(temp)}`, left.x + 14, left.y + 24, { size: 14, color: t.text, weight: 700 });
@@ -565,11 +581,12 @@ export default defineSimulation({
           g.fill();
         }
         g.restore();
-        // läuft „Maximum 4,0 °C“ über den Rand der Lupe, steht dort „Max. 4,0 °C“
-        const maxFull = `${tx('Maximum', 'maximum')} ${degC(tm, 1)}`;
+        // unten in der Lupe ist unter der Kurve frei; passt „Maximum“ nicht, steht dort „Max.“
         g.font = `700 11px ${t.font}`;
-        const maxText = zz.X(tm) + 5 + g.measureText(maxFull).width > zoom.x + zoom.w ? `${tx('Max.', 'max.')} ${degC(tm, 1)}` : maxFull;
-        label(maxText, zz.X(tm) + 5, zoom.y + 14, { size: 11, color: t.series[3], weight: 700 });
+        const maxFull = `${tx('Maximum', 'maximum')} ${degC(tm, 1)}`;
+        const maxText = g.measureText(maxFull).width + 20 > zoom.w ? `${tx('Max.', 'max.')} ${degC(tm, 1)}` : maxFull;
+        const half = g.measureText(maxText).width / 2 + 7;
+        tag(maxText, Math.max(zoom.x + half, zz.X(tm)), zoom.y + zoom.h - 8, { size: 11, color: t.series[3], weight: 700, align: 'center' });
       }
       // Kennwerte neben der Lupe
       const kx = zoom.x + zoom.w + 14;
@@ -634,16 +651,20 @@ export default defineSimulation({
       if (!frozenSolid(lake)) {
         const top = Math.min(LAKE_N - 1, Math.ceil((lake.ice / LAKE_DEPTH) * LAKE_N) + 1);
         const bottom = LAKE_N - 1 - Math.ceil((lake.iceBottom / LAKE_DEPTH) * LAKE_N) - 1;
+        let lastY = -Infinity;
         for (const i of [top, Math.round((top + bottom) / 2), bottom]) {
           if (i < 0 || i >= LAKE_N || i < top || i > bottom) continue;
           const y = lr.y + ((i + 0.5) / LAKE_N) * lr.h;
-          label(degC(lake.t[i]!, 1), lr.x + lr.w * 0.5, y + 4, { align: 'center', size: 12, color: t.text, weight: 700 });
+          // in einer dünnen Wasserschicht nur so viele Angaben, wie sich nicht überdecken
+          if (y - lastY < 24) continue;
+          lastY = y;
+          tag(degC(lake.t[i]!, 1), lr.x + lr.w * 0.5, y + 5, { align: 'center', size: 12, color: t.text, weight: 700 });
         }
       }
       // Tiefenskala
       for (let d = 0; d <= LAKE_DEPTH; d += 2) {
         const y = lr.y + (d / LAKE_DEPTH) * lr.h;
-        label(`${d} m`, lr.x - 4, y + 4, { size: 10, align: 'right' });
+        label(`${d} m`, lr.x - 4, y + 4, { size: 11, align: 'right' });
       }
       const bt = bottomTemp(lake);
       const msg = frozenSolid(lake)
@@ -823,9 +844,9 @@ export default defineSimulation({
       const netLen = Math.hypot(pull.net.x, pull.net.y);
       if (netLen > 0.05) drawArrow(g, ax, ay, ax + pull.net.x * k, ay + pull.net.y * k, t.series[1]!, 5);
       const atTop = sel < SURF_COLS;
-      label(
+      tag(
         atTop ? tx('an der Oberfläche: Zug nach innen', 'at the surface: pulled inwards') : tx('im Inneren: Kräfte heben sich auf', 'inside: forces cancel out'),
-        left.x + 14,
+        left.x + 16,
         left.y + left.h - 12,
         { size: 12, color: atTop ? t.series[1] : t.text, weight: 600 },
       );
@@ -977,6 +998,23 @@ export default defineSimulation({
       }
       // Ionen
       const ir = u * 0.95;
+      // Ist das Lösemittel fort, bleibt viel Fläche leer: den Kristall schrittweise vergrößert in die Mitte holen
+      let zoom = 1;
+      let cx = 0;
+      let cy = 0;
+      let mx = 0;
+      let my = 0;
+      if (solve.evaporating && solve.ions.length) {
+        const xs = solve.ions.map((q) => q.x);
+        const ys = solve.ions.map((q) => q.y);
+        cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+        const fit = Math.min(BOX.w / (Math.max(...xs) - Math.min(...xs) + 4), BOX.h / (Math.max(...ys) - Math.min(...ys) + 3), 1.8);
+        const part = 1 - alpha;
+        zoom = 1 + (Math.max(1, fit) - 1) * part;
+        mx = (BOX.w / 2 - cx) * part;
+        my = (BOX.h / 2 - cy) * part;
+      }
       for (const q of solve.ions) {
         if (q.free && lm === 'wasser') {
           g.save();
@@ -988,7 +1026,9 @@ export default defineSimulation({
           g.stroke();
           g.restore();
         }
-        drawIon(g, ox + q.x * u, oy + q.y * u, q.kind === 'na' ? ir * 0.75 : ir, q.kind, colors(), t, t.font);
+        const x = ox + (cx + mx + (q.x - cx) * zoom) * u;
+        const y = oy + (cy + my + (q.y - cy) * zoom) * u;
+        drawIon(g, x, y, (q.kind === 'na' ? ir * 0.75 : ir) * zoom, q.kind, colors(), t, t.font);
       }
       const n = dissolvedIons(solve);
       label(

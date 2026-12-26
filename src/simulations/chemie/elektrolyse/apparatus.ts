@@ -204,7 +204,7 @@ export function drawNeedleMeter(g: CanvasRenderingContext2D, o: Box & { theme: C
     g.stroke();
     if (long) {
       const v = (o.max * i) / steps;
-      subText(g, formatNumber(v, o.lang, { decimals: o.max < 1 ? 1 : 0 }), cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92, { size: Math.max(8, R * 0.15), family: t.font, weight: 600, color: ink, baseline: 'middle' });
+      subText(g, formatNumber(v, o.lang, { decimals: 2 }), cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92, { size: Math.max(11, R * 0.15), family: t.font, weight: 600, color: ink, baseline: 'middle' });
     }
   }
   subText(g, o.unit, cx, cy - R * 0.32, { size: Math.max(9, R * 0.2), family: t.font, weight: 700, color: ink, baseline: 'middle' });
@@ -602,7 +602,7 @@ export function drawHofmann(
       g.moveTo(x - h.tube / 2 + 1, y);
       g.lineTo(x - h.tube / 2 + (long ? h.tube * 0.45 : h.tube * 0.25), y);
       g.stroke();
-      if (long && x === h.left) subText(g, String(v), x - h.tube / 2 - 4, y, { size: 9.5, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
+      if (long && x === h.left) subText(g, String(v), x - h.tube / 2 - 4, y, { size: 11, family: t.font, weight: 600, color: t.muted, align: 'right', baseline: 'middle' });
     }
     // Hahn
     g.fillStyle = mixColor(t.muted, t.bg, 0.3);
@@ -611,13 +611,14 @@ export function drawHofmann(
     g.fillStyle = c.edge;
     g.fillRect(x - 2.5, h.top - h.tube * 1.15, 5, h.tube * 0.6);
   }
-  subText(g, 'mL', h.left - h.tube / 2 - 4, h.y0 - 12, { size: 9.5, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
+  subText(g, 'mL', h.left - h.tube / 2 - 4, h.y0 - 12, { size: 11, family: t.font, weight: 700, color: t.muted, align: 'right', baseline: 'middle' });
   // Gasvolumen als Zahl neben dem Rohr
   if (!o.hideVolumes && vMax > 0.05) {
     for (const [x, v, side] of [[h.left, o.vLeft, -1], [h.right, o.vRight, 1]] as const) {
       if (v < 0.05) continue;
       const y = (h.y0 + mlY(v)) / 2;
-      subText(g, `${formatNumber(v, o.lang, { decimals: 1, fixed: true })} mL`, x + side * (h.tube / 2 + 8), y, { size: 11, family: t.font, weight: 700, color: t.text, align: side < 0 ? 'right' : 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
+      // links außen neben die Skalenzahlen, rechts neben das Rohr
+      subText(g, `${formatNumber(v, o.lang, { decimals: 1, fixed: true })}\u00a0mL`, x + side * (h.tube / 2 + (side < 0 ? 22 : 8)), y, { size: 11, family: t.font, weight: 700, color: t.text, align: side < 0 ? 'right' : 'left', baseline: 'middle', halo: t.bg, haloWidth: 3 });
     }
   }
   g.restore();
@@ -653,7 +654,7 @@ export function universalColor(pal: IndicatorPalette, pH: number, t: ChemTheme):
 /* ------------------------------------------------------------------ */
 
 /** Kleines Reagenzglas über dem Hahn mit Flamme (Knallgas) oder glühendem Span (Sauerstoff). */
-export function drawGasTest(g: CanvasRenderingContext2D, o: { x: number; y: number; size: number; kind: 'pop' | 'splint'; progress: number; theme: ChemTheme; pal: IndicatorPalette; text: string }): void {
+export function drawGasTest(g: CanvasRenderingContext2D, o: { x: number; y: number; size: number; kind: 'pop' | 'splint'; progress: number; minLabelY?: number; theme: ChemTheme; pal: IndicatorPalette; text: string }): void {
   const t = o.theme;
   const s = o.size;
   const c = glassColors(t);
@@ -703,7 +704,7 @@ export function drawGasTest(g: CanvasRenderingContext2D, o: { x: number; y: numb
       g.fill();
     }
   }
-  drawLabelPill(g, t, o.text, o.x, o.y - s * 1.3, o.kind === 'pop' ? t.series[1]! : t.series[3]!, 12);
+  drawLabelPill(g, t, o.text, o.x, Math.max(o.minLabelY ?? 0, o.y - s * 1.3), o.kind === 'pop' ? t.series[1]! : t.series[3]!, 12);
   g.restore();
 }
 
