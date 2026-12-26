@@ -7904,6 +7904,18 @@ Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Pro
 | `bench` | `src/assets/sims/konzentration/labortisch.webp` | „Lösung ansetzen“ und „Verdünnen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 | `bench` | `src/assets/sims/molares-volumen/labortisch.webp` | „Gas wiegen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 | `sky` | `src/assets/sims/molares-volumen/himmel-huegel.webp` | „1 mol Gas im Ballon“, Hintergrund | Kopie aus `src/assets/sims/dichte-auftrieb/himmel-huegel.webp`, Prompt dort |
+## Schönere Ansichten: Kohlenstoffkreislauf
+
+- `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+- `src/assets/sims/kohlenstoffkreislauf/windrad.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+
+## Schönere Ansichten: Technische Verfahren
+
+- `src/assets/sims/technische-verfahren/kalkstein.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/branntkalk.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/eisenerz.webp` – Kopie aus `src/assets/sims/metallgewinnung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-eisen.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
 
 ## Tunneleffekt (`tunneleffekt`)
 
