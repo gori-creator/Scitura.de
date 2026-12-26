@@ -2227,11 +2227,27 @@ export default defineSimulation({
      * einem Hindernis (Pfeil, Körper), wird es abwechselnd nach unten und oben
      * versetzt; alles bleibt innerhalb der Fläche.
      */
-    function placeLabels(labs: Lab[], obstacles: Rect[], bounds: Rect): void {
+    /** Deckende Plakette hinter Schrift auf Fotos. */
+    function plate(rect: Rect): void {
+      const gx = g();
+      gx.fillStyle = withAlpha(ctx.theme.bg, 0.93);
+      roundRect(gx, rect.x, rect.y, rect.w, rect.h, Math.min(8, rect.h / 2));
+      gx.fill();
+    }
+    /** Beschriftung wie `label`, aber auf einer Plakette (für Himmel und Wiese). */
+    function plateLabel(str: string, x: number, y: number, size: number, color: string, bounds: Rect): void {
+      const w = subW(str, size) + 10;
+      const h = size + 7;
+      const left = clamp(x - 5, bounds.x + 3, bounds.x + bounds.w - 3 - w);
+      const top = clamp(y - h / 2, bounds.y + 2, bounds.y + bounds.h - h - 2);
+      plate({ x: left, y: top, w, h });
+      sub(str, left + 5, top + h / 2, size, color, 'left', 700);
+    }
+    function placeLabels(labs: Lab[], obstacles: Rect[], bounds: Rect, plated = false): void {
       const placed = [...obstacles];
       for (const lb of labs) {
-        const w = subW(lb.text, lb.size);
-        const h = lb.size + 5;
+        const w = subW(lb.text, lb.size) + (plated ? 10 : 0);
+        const h = lb.size + (plated ? 7 : 5);
         let rect: Rect = { x: 0, y: 0, w, h };
         for (let kTry = 0; kTry < 16; kTry++) {
           const dy = kTry === 0 ? 0 : (kTry % 2 === 1 ? 1 : -1) * Math.ceil(kTry / 2) * (h * 0.6);
@@ -2241,7 +2257,10 @@ export default defineSimulation({
           if (!placed.some((q) => overlaps(q, rect))) break;
         }
         placed.push(rect);
-        sub(lb.text, rect.x, rect.y + h / 2, lb.size, lb.color, 'left', 700, ctx.theme.bg);
+        if (plated) {
+          plate(rect);
+          sub(lb.text, rect.x + 5, rect.y + h / 2, lb.size, lb.color, 'left', 700);
+        } else sub(lb.text, rect.x, rect.y + h / 2, lb.size, lb.color, 'left', 700, ctx.theme.bg);
       }
     }
 
@@ -2416,12 +2435,20 @@ export default defineSimulation({
         id: id as MaterialId,
         y: yOf(MATERIAL_DENSITY[id]),
       }));
-      const my = spread(
-        mats.map((q) => q.y),
-        gap,
-        top,
-        bottom,
-      );
+      // Die Flüssigkeitslinie bekommt eine freie Lücke (sofern oben und unten genug Platz ist)
+      const lighter = mats.filter((q) => q.y < yF).map((q) => q.y);
+      const heavier = mats.filter((q) => q.y >= yF).map((q) => q.y);
+      const hiTop = yF - gap * 0.55;
+      const loBottom = yF + gap * 0.55;
+      const room = (hiTop - top) / gap + 1 >= lighter.length && (bottom - loBottom) / gap + 1 >= heavier.length;
+      const my = room
+        ? [...spread(lighter, gap, top, hiTop), ...spread(heavier, gap, loBottom, bottom)]
+        : spread(
+            mats.map((q) => q.y),
+            gap,
+            top,
+            bottom,
+          );
       const curMat = obj() === 'block' ? bodyMat() : null;
       mats.forEach((q, i) => {
         const cur = q.id === curMat;
@@ -2925,10 +2952,10 @@ export default defineSimulation({
       const size = sm ? 11 : 12.5;
       const lx = mcx + meterW / 2 + 10;
       pill(lx, (housingTop + housingBottom) / 2 - (size + 11) / 2, `F = ${fN(shownF)} N`, green(), 'left', size, false, r);
-      sub(tr('range', { r: n(range, 1) }), lx + 4, (housingTop + housingBottom) / 2 + size + 4, sm ? 10 : 11, theme.muted, 'left', 600, theme.bg);
+      sub(tr('range', { r: n(range, 1) }), lx + 4, (housingTop + housingBottom) / 2 + (size + 11) / 2 + 9, sm ? 10 : 11, theme.muted, 'left', 600, theme.bg);
       if (st.slack) pill(r.x + 10, r.y + (sm ? 40 : 44), ctx.t('slack'), orange(), 'left', sm ? 10.5 : 11.5, false, r);
       label(tr('displaced', { v: n(ov.caught * 1e6, 1) }), bcx, BY(BEAKER.H) - 12, sm ? 10.5 : 11.5, blue(), 'center', r);
-      sub(ctx.t('tare'), bcx, floorY + (sm ? 12 : 16), sm ? 10 : 10.5, theme.muted, 'center', 600);
+      pill(bcx, floorY + (sm ? 2 : 3), ctx.t('tare'), theme.muted, 'center', 11, false, r);
       // Kraftpfeile am Körper
       if (p.arrows) {
         const scl = (sm ? 55 : 80) / Math.max(st.FG, buoyancy(toSI(liqRho()), body.shape.volume), 1e-6);
@@ -3015,15 +3042,18 @@ export default defineSimulation({
       const s = st.depth * 100;
       chart.point(s, st.FA, { color: blue(), radius: 5 });
       chart.point(s, shownF, { color: green(), radius: 5.5 });
-      if (sFloat !== null)
+      if (sFloat !== null) {
+        // Rechts vom Schwimmpunkt verläuft keine Linie; nur wenn dort kein Platz ist, links daneben
+        const fits = chart.px(sFloat) + 66 < chart.rect.x + chart.rect.w;
         chart.text(sFloat, 0, ctx.t('float'), {
           color: orange(),
           size: 11,
           weight: 'bold',
-          align: 'right',
+          align: fits ? 'left' : 'right',
           baseline: 'bottom',
-          offset: [-6, -18],
+          offset: [fits ? 6 : -6, -6],
         });
+      }
       chart.end();
       // Legende
       if (lay.side) {
@@ -3738,7 +3768,7 @@ export default defineSimulation({
         gx.lineTo(r.x + r.w - 10, y);
         gx.stroke();
         gx.setLineDash([]);
-        if (heq <= view) ballLabs.push({ text: tr('hoverLine', { h: fmt.num(Math.round(heq / 10) * 10, 0) }), x: axX + 8, y: y - 10, align: 'left', color: purple(), size: sm ? 10.5 : 11.5 });
+        if (heq <= view) ballLabs.push({ text: tr('hoverLine', { h: fmt.num(Math.round(heq / 10) * 10, 0) }), x: axX + 8, y: y - 11, align: 'left', color: purple(), size: sm ? 10.5 : 11.5 });
       }
       gx.globalAlpha = appear;
       // Ballon
@@ -3863,20 +3893,20 @@ export default defineSimulation({
         ballLabs.push({ text: ctx.t('vent'), x: bx, y: cy - R * 1.12 - 12, align: 'center', color: blue(), size: sm ? 10 : 10.5 });
       }
       // Schwebehöhe, Brenner und Ventil dürfen sich nicht überdecken
-      placeLabels(ballLabs, [{ x: bx - R * 1.05, y: cy - R, w: R * 2.1, h: R * 2.1 }], r);
+      placeLabels(ballLabs, [{ x: bx - R * 1.05, y: cy - R, w: R * 2.1, h: R * 2.1 }], r, true);
       // Kraftpfeile
       if (p.arrows) {
         const fo = balloonForces(p.Vb, TOut, bm.TIn, p.ml, bm.h);
         const scl = (R * 1.5) / Math.max(fo.FA, 1);
         const ax = bx + R * 1.3;
         arrowPx(ax, cy + R * 0.2, ax, cy + R * 0.2 - fo.FA * scl, blue(), sm ? 2.6 : 3.2);
-        label(de ? 'F_A' : 'F_B', ax + 8, cy + R * 0.2 - fo.FA * scl * 0.75, size, blue(), 'left', r);
+        plateLabel(de ? 'F_A' : 'F_B', ax + 8, cy + R * 0.2 - fo.FA * scl * 0.75, size, blue(), r);
         const air = fo.FAir * scl;
         const load = fo.FLoad * scl;
         arrowPx(ax + 16, cy + R * 0.2, ax + 16, cy + R * 0.2 + air, orange(), sm ? 2.4 : 2.8, 9);
-        label(de ? 'F_G,Luft' : 'F_G,air', ax + 24, cy + R * 0.2 + air * 0.55, size, orange(), 'left', r);
+        plateLabel(de ? 'F_G,Luft' : 'F_G,air', ax + 26, cy + R * 0.2 + air * 0.55, size, orange(), r);
         arrowPx(bx, basketBottom, bx, basketBottom + load, red(), sm ? 2.4 : 2.8, 9);
-        label('F_G', bx + 8, basketBottom + Math.min(load, groundH) * 0.6 + 4, size, red(), 'left', r);
+        plateLabel('F_G', bx + 11, basketBottom + Math.min(load, groundH) * 0.6 + 4, size, red(), r);
       }
       // Kopfzeile
       const fo0 = balloonForces(p.Vb, TOut, bm.TIn, p.ml, bm.h);
@@ -3886,7 +3916,7 @@ export default defineSimulation({
       pill(left.x + left.w + 8, r.y + 10, `h = ${fmt.num(Math.round(bm.h), 0)} m`, theme.text, 'left', sm ? 11 : 12.5, false, r);
       const outP = pill(r.x + r.w - 10, r.y + (sm ? 40 : 10), tr('outside', { t: n(p.Ta, 0) }), theme.text, 'right', sm ? 11 : 12.5, false, r);
       pill(r.x + r.w - 10, outP.y + outP.h + 6, tr('inside', { t: n(bm.TIn - KELVIN, 0) }), orange(), 'right', sm ? 11 : 12.5, false, r);
-      sub(ctx.t('lapse'), r.x + r.w - 12, r.y + r.h - 12, sm ? 10 : 11, dark ? 'rgba(230,240,230,0.85)' : 'rgba(20,50,20,0.8)', 'right', 600);
+      plateLabel(ctx.t('lapse'), r.x + 13, r.y + r.h - 14, 11, theme.text, r);
       gx.restore();
     }
 
@@ -3950,7 +3980,7 @@ export default defineSimulation({
       y += sm ? 2 : 8;
       // Verlauf der Höhe
       const chartH = pr.y + pr.h - y - 14;
-      if (chartH > 60) {
+      if (chartH > (sm ? 46 : 60)) {
         text(gx, ctx.t('historyT'), x, y, {
           font: `600 11px ${theme.font}`,
           color: theme.muted,
@@ -3965,6 +3995,24 @@ export default defineSimulation({
         const span = 120;
         const t1 = Math.max(simT, span);
         const hmax = Math.max(100, ...history.map((q) => q.h), equilibriumAltitude(p.Vb, TOut, KELVIN + p.Ti, p.ml)) * 1.1;
+        // Vorschau nur, wenn sie nichts verrät (keine Aufgabe, nichts gesperrt oder versteckt)
+        if (simT < span && !ctx.locked && !ctx.hidden && !ctx.isHidden('eq') && !ctx.isHidden('lift')) {
+          let q = bm;
+          gx.save();
+          gx.strokeStyle = withAlpha(green(), 0.35);
+          gx.lineWidth = 2;
+          gx.setLineDash([5, 4]);
+          gx.beginPath();
+          for (let time = simT; time <= span; time++) {
+            const px = cr.x + (time / span) * cr.w;
+            const py = cr.y + cr.h - (q.h / hmax) * (cr.h - 6) - 3;
+            if (time === simT) gx.moveTo(px, py);
+            else gx.lineTo(px, py);
+            for (let k = 0; k < 20; k++) q = stepBalloon(q, p.Vb, TOut, KELVIN + p.Ti, p.ml, 0.05);
+          }
+          gx.stroke();
+          gx.restore();
+        }
         gx.strokeStyle = green();
         gx.lineWidth = 2;
         gx.beginPath();
