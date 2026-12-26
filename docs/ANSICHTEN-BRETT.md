@@ -114,9 +114,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | offen | |
 | `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
-| `verbrennung` | B | Text überdeckt sich in Ansicht 2 | Text freistellen | offen | |
-| `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | offen | |
-| `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | offen | |
+| `verbrennung` | B | Text überdeckt sich in Ansicht 2 | Text freistellen | fertig auf `ansicht/verbrennung` | |
+| `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | fertig auf `ansicht/verbrennung` | |
+| `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | fertig auf `ansicht/verbrennung` | |
 | `zellatmung-fotosynthese` | B | Ansicht 4: Gläser ohne Ständer, Karten halb leer | Ständer und Labortisch | offen | |
 | `zwischenmolekulare-kraefte` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 
