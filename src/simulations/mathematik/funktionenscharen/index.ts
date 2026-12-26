@@ -1458,7 +1458,14 @@ export default defineSimulation({
         g.font = kf;
         const kw = Math.max(...inf.cases.map((c) => g.measureText(c.k).width)) + 10;
         const maxW = R.w - 2 * padX - kw - 8;
-        const condBox = compact ? null : fit(`\\c{x}{f_k′(x) = 0}  ⇔  ${S(lang === 'de' ? inf.cond : inf.cond.replace('\\t{oder}', '\\t{or}'))}`, R.w - 2 * padX - 4, fs(13, 12));
+        // Passt die Kette von Äquivalenzen nicht in eine Zeile, steht jede Umformung in einer eigenen
+        const cond = `\\c{x}{f_k′(x) = 0}  ⇔  ${S(lang === 'de' ? inf.cond : inf.cond.replace('\\t{oder}', '\\t{or}'))}`;
+        const condW = R.w - 2 * padX - 4;
+        const condSize = fs(13, 12);
+        const parts = cond.split('  ⇔  ');
+        const condSrc = fx(cond, condSize, theme.text, 600).w <= condW ? [cond] : parts.map((s, i) => (i ? `⇔  ${s}` : s));
+        const condBoxes = compact ? [] : condSrc.map((s) => fit(s, condW, condSize));
+        const condH = condBoxes.reduce((s, b) => s + rowH(b) + 5, 0) + (condBoxes.length ? 5 : 0);
         const lines = inf.cases.map((c) => {
           const open = show();
           const txt = open ? TX(compact ? c.short : c.res) : T2('Art und Lage der Extrempunkte?', 'type and position of the extrema?');
@@ -1466,19 +1473,21 @@ export default defineSimulation({
         });
         const lh = size * 1.32;
         const rowsH = lines.map((l) => l.length * lh + (compact ? 4 : 8));
-        const h = 38 + (condBox ? rowH(condBox) + 10 : 0) + rowsH.reduce((s, v) => s + v + 4, 0) + 4;
+        const h = 38 + condH + rowsH.reduce((s, v) => s + v + 4, 0) + 4;
         if (measure) return h;
         card(R, col.ext());
         cardTitle(R, T2('Fallunterscheidung nach k', 'Case analysis by k'), col.ext());
         const st = stagger(I);
         let y = R.y + 38;
-        if (condBox) {
-          g.save();
-          g.globalAlpha *= ease.outCubic(clamp01(st * 4));
-          condBox.draw(g, R.x + padX, y + condBox.asc);
-          g.restore();
-          y += rowH(condBox) + 10;
+        g.save();
+        g.globalAlpha *= ease.outCubic(clamp01(st * 4));
+        let cy = y;
+        for (const b of condBoxes) {
+          b.draw(g, R.x + padX, cy + b.asc);
+          cy += rowH(b) + 5;
         }
+        g.restore();
+        y += condH;
         const tops: number[] = [];
         let yy = y;
         rowsH.forEach((rh) => {
