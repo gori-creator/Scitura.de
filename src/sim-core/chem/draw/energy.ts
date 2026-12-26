@@ -256,11 +256,22 @@ export function drawEnergyDiagram(g: CanvasRenderingContext2D, rect: Box, o: Ene
     const below = { x: px, y: py + size * 1.05, align: 'center' as const };
     place(s.label[L], s.kind === 'ts' ? [above] : [below, above], style(t.text, 'center'));
   });
-  const sideCandidates = (x: number, ya: number, yb: number) =>
-    [0.5, 0.35, 0.65, 0.2, 0.8].flatMap((f) => [
-      { x: x + 6, y: ya + (yb - ya) * f, align: 'left' as const },
-      { x: x - 6, y: ya + (yb - ya) * f, align: 'right' as const },
-    ]);
+  // zuerst neben dem Pfeil; läuft dort eine Kurve durch, über der Spitze oder unter dem Fuß
+  const sideCandidates = (x: number, ya: number, yb: number) => {
+    const out = Math.sign(yb - ya) || -1;
+    return [
+      ...[0.5, 0.35, 0.65, 0.2, 0.8].flatMap((f) => [
+        { x: x + 6, y: ya + (yb - ya) * f, align: 'left' as const },
+        { x: x - 6, y: ya + (yb - ya) * f, align: 'right' as const },
+      ]),
+      ...[yb + out * size * 1.1, ya - out * size * 1.1].flatMap((y) => [
+        { x, y, align: 'center' as const },
+        { x: x + size * 0.6, y, align: 'right' as const },
+        { x: x + size * 1.3, y, align: 'right' as const },
+        { x: x - size * 0.6, y, align: 'left' as const },
+      ]),
+    ];
+  };
   if (showEa) {
     place(`E_A${fmtValue(diagramActivationEnergy(o.stages))}`, sideCandidates(xs, yStart, yTop), style(t.text));
     if (o.catalyzed) {
