@@ -52,6 +52,7 @@ import {
   type RectWave,
   type SwitchOp,
 } from './model';
+import { battery9V, diodePart, elkoPart, generatorBox, ldrPart, ledSide, pushButton, resistorPart, symbolTag, to92, trimmerPart } from './parts';
 import { drawGardenLamp, drawLedPhoto } from './art';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -157,11 +158,11 @@ const DIODE_LABEL: Record<DiodeId, { de: string; en: string }> = {
  */
 export default defineSimulation({
   id: 'diode-transistor',
-  images: { led: 'led.webp', lamp: 'gartenleuchte.webp' },
+  images: { led: 'led.webp', lamp: 'gartenleuchte.webp', bulb: 'gluehlampe.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'diode' || v.mode === 'pn' || v.mode === 'led' || v.mode === 'rect' || v.mode === 'amp',
   dragHint: true,
-  layout: { aspect: 1.6, aspectNarrow: 0.54 },
+  layout: { aspect: 1.6, aspectNarrow: 0.5 },
   hint: (v: { readonly mode?: unknown; readonly bs?: unknown }) =>
     v.mode === 'diode'
       ? L('Tipp: Den Arbeitspunkt im Diagramm ziehen, die Diode im Bild antippen (umdrehen).', 'Tip: Drag the operating point in the graph, tap the diode in the picture (turn it round).')
@@ -443,8 +444,8 @@ export default defineSimulation({
         const ch = Math.round(h * 0.6);
         return { wide, scene: { x: 0, y: 0, w: sw, h }, chart: { x, y: 0, w: w - x, h: ch }, card: { x, y: ch + 12, w: w - x, h: h - ch - 12 } };
       }
-      const sh = Math.round(h * 0.42);
-      const ch = Math.round(h * 0.33);
+      const sh = Math.round(h * 0.44);
+      const ch = Math.round(h * 0.31);
       return { wide, scene: { x: 0, y: 0, w, h: sh }, chart: { x: 0, y: sh + 10, w, h: ch }, card: { x: 0, y: sh + ch + 20, w, h: h - sh - ch - 20 } };
     }
     let lay = computeLayout();
@@ -492,6 +493,8 @@ export default defineSimulation({
       rich(str, r.x + 14, r.y + (sm ? 16 : 20), sm ? 12 : 13.5, color, 'left', false, 750);
     }
     const wireCol = () => (ctx.theme.dark ? '#c9d2df' : '#3b4656');
+    /** Strichstärke der Leitungen in den Schaltbildern. */
+    const WW = 3.2;
     function line(pts: Pt[], color: string, width: number, dash: number[] = []): void {
       const gg = surface.g;
       gg.save();
@@ -557,34 +560,6 @@ export default defineSimulation({
     const elecCol = () => (ctx.theme.dark ? '#9cc7ff' : mixColor(ctx.theme.series[0]!, '#000000', 0.15));
 
     /* ---------- Schaltzeichen ---------- */
-    /** Diode: Dreieck in Richtung `a` (technische Stromrichtung), Querstrich am Ende. */
-    function diodeSym(cx: number, cy: number, s: number, a: number, color: string, fill: string, hot = 0): void {
-      const gg = surface.g;
-      gg.save();
-      gg.translate(cx, cy);
-      gg.rotate(a);
-      if (hot > 0.01) {
-        gg.shadowColor = withAlpha(orange(), 0.8 * hot);
-        gg.shadowBlur = 12 * hot;
-      }
-      gg.fillStyle = fill;
-      gg.strokeStyle = color;
-      gg.lineWidth = Math.max(1.8, s * 0.09);
-      gg.lineJoin = 'round';
-      gg.beginPath();
-      gg.moveTo(-s / 2, -s / 2);
-      gg.lineTo(-s / 2, s / 2);
-      gg.lineTo(s / 2, 0);
-      gg.closePath();
-      gg.fill();
-      gg.stroke();
-      gg.lineCap = 'round';
-      gg.beginPath();
-      gg.moveTo(s / 2, -s / 2);
-      gg.lineTo(s / 2, s / 2);
-      gg.stroke();
-      gg.restore();
-    }
     /** Zwei Pfeile für das ausgesandte Licht einer LED. */
     function ledArrows(cx: number, cy: number, s: number, a: number, color: string): void {
       for (const k of [-0.15, 0.35]) {
@@ -594,24 +569,12 @@ export default defineSimulation({
         arrowPx(bx, by, bx + Math.cos(d) * s * 0.55, by + Math.sin(d) * s * 0.55, color, 1.6, 5);
       }
     }
-    function resistor(cx: number, cy: number, len: number, th: number, vertical: boolean, heat = 0): Rect {
-      const gg = surface.g;
-      const w = vertical ? th : len;
-      const h = vertical ? len : th;
-      const r = { x: cx - w / 2, y: cy - h / 2, w, h };
-      gg.fillStyle = ctx.theme.bg;
-      roundRect(gg, r.x, r.y, w, h, 2);
-      gg.fill();
-      if (heat > 0.01) {
-        gg.fillStyle = withAlpha(orange(), 0.5 * heat);
-        roundRect(gg, r.x + 2, r.y + 2, w - 4, h - 4, 1);
-        gg.fill();
-      }
-      gg.strokeStyle = wireCol();
-      gg.lineWidth = 2.2;
-      roundRect(gg, r.x, r.y, w, h, 2);
-      gg.stroke();
-      return r;
+    /** Widerstand mit Farbringen (Wert `ohm` in Ω). */
+    function resistor(cx: number, cy: number, len: number, th: number, vertical: boolean, ohm: number, heat = 0): void {
+      resistorPart(surface.g, cx, cy, len, th, vertical, ohm, ctx.theme.dark, heat, `${n(ohm, 0)}\u00a0Ω`);
+    }
+    function tag(cx: number, cy: number, kind: Parameters<typeof symbolTag>[3], a = 0, closed = false): void {
+      symbolTag(surface.g, cx, cy, kind, ctx.theme, a, closed);
     }
     function meterSym(cx: number, cy: number, r: number, letter: string): void {
       const gg = surface.g;
@@ -642,94 +605,6 @@ export default defineSimulation({
       gg.beginPath();
       gg.moveTo(-s * 0.5, sign * s * 0.28);
       gg.lineTo(s * 0.5, sign * s * 0.28);
-      gg.stroke();
-      gg.restore();
-    }
-    function lampSym(cx: number, cy: number, r: number, k: number): void {
-      const gg = surface.g;
-      glow(cx, cy, r * (2.2 + 2.4 * k), '#ffd36b', k);
-      gg.fillStyle = k > 0.02 ? mixColor(ctx.theme.dark ? '#141b26' : '#ffffff', '#fff2b8', clamp(k * 1.2, 0, 1)) : ctx.theme.dark ? '#141b26' : '#ffffff';
-      gg.strokeStyle = wireCol();
-      gg.lineWidth = 2.2;
-      gg.beginPath();
-      gg.arc(cx, cy, r, 0, TAU);
-      gg.fill();
-      gg.stroke();
-      const q = r * Math.SQRT1_2;
-      line(
-        [
-          [cx - q, cy - q],
-          [cx + q, cy + q],
-        ],
-        k > 0.3 ? '#c77700' : wireCol(),
-        2,
-      );
-      line(
-        [
-          [cx + q, cy - q],
-          [cx - q, cy + q],
-        ],
-        k > 0.3 ? '#c77700' : wireCol(),
-        2,
-      );
-    }
-    /** npn-Transistor: Basis links, Kollektor oben rechts, Emitter unten rechts. Gibt die Anschlüsse zurück. */
-    function npn(cx: number, cy: number, s: number, on: number): { b: Pt; c: Pt; e: Pt } {
-      const gg = surface.g;
-      const wc = wireCol();
-      glow(cx, cy, s * 1.6, orange(), 0.35 * on);
-      gg.fillStyle = ctx.theme.dark ? '#141b26' : '#ffffff';
-      gg.strokeStyle = wc;
-      gg.lineWidth = 2.2;
-      gg.beginPath();
-      gg.arc(cx, cy, s, 0, TAU);
-      gg.fill();
-      gg.stroke();
-      const bx = cx - s * 0.28;
-      line(
-        [
-          [bx, cy - s * 0.5],
-          [bx, cy + s * 0.5],
-        ],
-        wc,
-        4,
-      );
-      const c: Pt = [cx + s * 0.42, cy - s * 0.92];
-      const e: Pt = [cx + s * 0.42, cy + s * 0.92];
-      line([[bx, cy - s * 0.2], [cx + s * 0.42, cy - s * 0.62], c], wc, 2.2);
-      line([[bx, cy + s * 0.2], [cx + s * 0.42, cy + s * 0.62], e], wc, 2.2);
-      // Pfeil am Emitter (nach außen)
-      const ax = bx + (cx + s * 0.42 - bx) * 0.78;
-      const ay = cy + s * 0.2 + (s * 0.42) * 0.78;
-      arrowPx(bx + (ax - bx) * 0.4, cy + s * 0.2 + (ay - cy - s * 0.2) * 0.4, ax, ay, wc, 2.2, 8);
-      line(
-        [
-          [cx - s * 1.25, cy],
-          [bx, cy],
-        ],
-        wc,
-        2.2,
-      );
-      return { b: [cx - s * 1.25, cy], c, e };
-    }
-    function capSym(cx: number, cy: number, w: number, gap: number, vertical: boolean, color: string): void {
-      const gg = surface.g;
-      gg.save();
-      gg.strokeStyle = color;
-      gg.lineCap = 'butt';
-      gg.lineWidth = 4;
-      gg.beginPath();
-      if (vertical) {
-        gg.moveTo(cx - w / 2, cy - gap / 2);
-        gg.lineTo(cx + w / 2, cy - gap / 2);
-        gg.moveTo(cx - w / 2, cy + gap / 2);
-        gg.lineTo(cx + w / 2, cy + gap / 2);
-      } else {
-        gg.moveTo(cx - gap / 2, cy - w / 2);
-        gg.lineTo(cx - gap / 2, cy + w / 2);
-        gg.moveTo(cx + gap / 2, cy - w / 2);
-        gg.lineTo(cx + gap / 2, cy + w / 2);
-      }
       gg.stroke();
       gg.restore();
     }
@@ -771,7 +646,7 @@ export default defineSimulation({
         dot(q[0] - 1, q[1], 5, c);
         dot(q[0] - 1, q[1], 2.2, '#0d0f12');
       }
-      rich(T('Netzgerät', 'Supply'), cx - w / 2 + 8, cy + h / 2 - 10, sm ? 9.5 : 10.5, 'rgba(235,240,248,0.8)', 'left', false, 650);
+      rich(T('Netzgerät', 'Supply'), cx, cy + h / 2 + 12, sm ? 11 : 12, ctx.theme.muted, 'center', true, 650);
       return { plus, minus };
     }
     /** 5-mm-Leuchtdiode als Gegenstand: Kuppel, Beinchen; `k` = Helligkeit 0 … 1. */
@@ -1045,7 +920,7 @@ export default defineSimulation({
       const bh = sm ? 66 : 96;
       const xS = r.x + pad + bw / 2;
       const yT = r.y + (sm ? 44 : 62);
-      const yB = r.y + r.h - (sm ? 30 : 44);
+      const yB = r.y + r.h - (sm ? 48 : 58);
       const yM = (yT + yB) / 2;
       const S = supplyBox(xS, yM, bw, bh, p.U, sm);
       const xR = r.x + r.w - (sm ? 70 : 104);
@@ -1054,15 +929,9 @@ export default defineSimulation({
       const s = sm ? 28 : 44;
       // Leitungen
       const loop: Pt[] = [S.plus, [S.plus[0] + 14, S.plus[1]], [S.plus[0] + 14, yT], [xR, yT], [xR, yB], [S.minus[0] + 14, yB], [S.minus[0] + 14, S.minus[1]], S.minus];
-      line(loop, wc, 2.4);
-      // Vorwiderstand oben
-      const heat = clamp((op.I * op.I * p.R) / 0.25, 0, 1);
-      resistor(xRes, yT, sm ? 46 : 60, sm ? 14 : 18, false, heat);
-      rich(`R = ${n(p.R, 0)} Ω`, xRes, yT - (sm ? 18 : 22), sm ? 11 : 12, th.text, 'center', true, 700);
-      // Amperemeter unten
-      meterSym(xA, yB, sm ? 12 : 18, 'A');
-      // Diode rechts senkrecht; vorwärts zeigt das Dreieck nach unten (Strom von + nach −)
-      // vorwärts zeigt das Dreieck nach unten; beim Umdrehen dreht sich das Schaltzeichen weich
+      line(loop, wc, WW);
+      // Diode rechts senkrecht; vorwärts leitet sie nach unten (Strom von + nach −),
+      // beim Umdrehen dreht sie sich weich
       const fk = flipTw.running ? flipTw.value : 1;
       const ang = (p.flip ? -Math.PI / 2 : Math.PI / 2) - Math.PI * (1 - fk);
       const cond = level(op.I);
@@ -1070,10 +939,6 @@ export default defineSimulation({
       if (led) glow(xR, yM, s * (1.3 + 2.2 * cond), LED_LIGHT[d]!, cond * (op.I > 1e-4 ? 1 : 0));
       const dr = { x: xR - s, y: yM - s, w: 2 * s, h: 2 * s };
       hotRing(dr, 'diode');
-      g().fillStyle = th.bg;
-      g().fillRect(xR - 3, yM - s * 0.62, 6, s * 1.24);
-      diodeSym(xR, yM, s, ang, wc, led ? withAlpha(LED_LIGHT[d]!, 0.25 + 0.65 * cond) : withAlpha(diodeColor(d), 0.18 + 0.5 * cond), 0);
-      if (led) ledArrows(xR, yM, s, ang, op.I > 1e-4 ? LED_LIGHT[d]! : withAlpha(wc, 0.5));
       addHit({ id: 'diode', label: T('Diode umdrehen', 'Turn the diode round'), r: dr, act: doFlip });
       // Voltmeter parallel zur Diode
       const xV = xR + (sm ? 38 : 52);
@@ -1087,28 +952,42 @@ export default defineSimulation({
           [xR, yv2],
         ],
         wc,
-        2,
+        2.4,
       );
-      dot(xR, yv1, 3, wc);
-      dot(xR, yv2, 3, wc);
-      g().fillStyle = th.bg;
-      meterSym(xV, yM, sm ? 12 : 18, 'V');
+      dot(xR, yv1, 3.4, wc);
+      dot(xR, yv2, 3.4, wc);
       // Ladungsträger (Elektronen gegen die technische Stromrichtung)
       const path = new Path([[S.plus[0] + 14, S.plus[1]], [S.plus[0] + 14, yT], [xR, yT], [xR, yB], [S.minus[0] + 14, yB], [S.minus[0] + 14, S.minus[1]]]);
       carriers(path, 'diode', sm ? 16 : 20, sm ? 2.3 : 2.8, elecCol());
+      // Bauteile liegen über den Leitungen
+      const heat = clamp((op.I * op.I * p.R) / 0.25, 0, 1);
+      resistor(xRes, yT, sm ? 48 : 66, sm ? 14 : 18, false, p.R, heat);
+      rich(`R = ${n(p.R, 0)}\u00a0Ω`, xRes, yT - (sm ? 18 : 22), sm ? 11 : 12, th.text, 'center', true, 700);
+      tag(xRes + (yB - yT > 260 ? 54 : 0), yT + (sm ? 24 : 28), 'resistor');
+      meterSym(xA, yB, sm ? 13 : 18, 'A');
+      if (led) {
+        ledSide(g(), xR, yM, s * 1.15, LED_LIGHT[d]!, op.I > 1e-4 ? cond : 0, Math.sin(ang) > 0, th.dark);
+      } else {
+        // Drahtstück unterbrechen, damit keine Punkte durch das Gehäuse scheinen
+        diodePart(g(), xR, yM, s * 1.3, s * 0.52, ang, d === 'ge' ? 'glass' : 'black', th.dark, 0.5 * cond);
+      }
+      meterSym(xV, yM, sm ? 12 : 18, 'V');
+      const xTag = xR - (led ? s * 1.9 : s);
+      tag(xTag, yM, led ? 'led' : 'diode', ang);
       // Beschriftung der Diode
       const lab = DIODE_LABEL[d][ctx.lang];
-      rich(lab, xR - s - 8, yM - s * 0.2, sm ? 10.5 : 12, diodeColor(d), 'right', true, 750);
-      rich(p.flip ? T('Sperrrichtung', 'reverse') : T('Durchlassrichtung', 'forward'), xR - s - 8, yM + (sm ? 12 : 15), sm ? 10 : 11, p.flip ? red() : green(), 'right', true, 650);
-      if (!sm && !ctx.locked) rich(`(${T('antippen: umdrehen', 'tap: turn round')})`, xR - s - 8, yM + 30, 10, th.muted, 'right', true, 600);
+      const xLab = xTag - 20;
+      rich(lab, xLab, yM - s * 0.2, sm ? 11 : 12, diodeColor(d), 'right', true, 750);
+      rich(p.flip ? T('Sperrrichtung', 'reverse') : T('Durchlassrichtung', 'forward'), xLab, yM + (sm ? 12 : 15), 11, p.flip ? red() : green(), 'right', true, 650);
+      if (!sm && !ctx.locked) rich(`(${T('antippen: umdrehen', 'tap: turn round')})`, xLab, yM + 30, 11, th.muted, 'right', true, 600);
       // Messwerte
       if (showVal()) {
-        pill(xA, yB + (sm ? 22 : 28), `I = ${amp(shown.I)}`, blue(), 'center', sm ? 10.5 : 12, r);
+        pill(xA, yB + (sm ? 28 : 34), `I = ${amp(shown.I)}`, blue(), 'center', sm ? 11 : 12, r);
         pill(xV + (sm ? 2 : 4), yM - s * 1.15 - (sm ? 16 : 20), `U_D = ${volt(shown.Ud, 3)}`, orange(), 'right', sm ? 10.5 : 12, r);
       }
       // Bauteil in Vergrößerung (nur bei genug Platz): Ring bzw. kurzes Bein = Kathode
-      const free = xR - s - 20 - (S.plus[0] + 30);
-      if (free > 56 && yB - yT > 260) drawPart((S.plus[0] + xR - s) / 2 + 2, yT + (yB - yT) * 0.22, clamp(free / 120, 0.6, 1.2), ang, d, cond);
+      const free = xTag - 14 - (S.plus[0] + 30);
+      if (free > 56 && yB - yT > 260) drawPart((S.plus[0] + xTag) / 2, yT + (yB - yT) * 0.22, clamp(free / 120, 0.6, 1.2), ang, d, cond);
       // Legende Elektronen
       const ly = r.y + r.h - (sm ? 11 : 15);
       const lw = rich(T('Elektronen', 'electrons'), r.x + r.w - 14, ly, sm ? 10 : 10.5, th.muted, 'right', false, 600);
@@ -1628,8 +1507,8 @@ export default defineSimulation({
       const S = supplyBox(xS, (yT + yB) / 2, bw, bh, p.U, sm);
       const xa = S.plus[0] + (sm ? 26 : 40);
       const xb = r.x + r.w - (sm ? 22 : 34);
-      line([S.plus, [S.plus[0] + 12, S.plus[1]], [S.plus[0] + 12, yT], [xb, yT]], wc, 2.4);
-      line([S.minus, [S.minus[0] + 12, S.minus[1]], [S.minus[0] + 12, yB], [xb, yB]], wc, 2.4);
+      line([S.plus, [S.plus[0] + 12, S.plus[1]], [S.plus[0] + 12, yT], [xb, yT]], wc, WW);
+      line([S.minus, [S.minus[0] + 12, S.minus[1]], [S.minus[0] + 12, yB], [xb, yB]], wc, WW);
       const nL = LED_IDS.length;
       const s = sm ? 20 : 28;
       LED_IDS.forEach((id, i) => {
@@ -1643,17 +1522,14 @@ export default defineSimulation({
             [x, yB],
           ],
           wc,
-          2.2,
+          WW,
         );
-        dot(x, yT, 3, wc);
-        dot(x, yB, 3, wc);
-        resistor(x, yRes, sm ? 30 : 40, sm ? 11 : 14, true, 0);
+        dot(x, yT, 3.6, wc);
+        dot(x, yB, 3.6, wc);
         const k = clamp(o.I / 0.02, 0, 1.2);
         const sel = dio() === id;
         const cr = { x: x - s * 0.95, y: yLed - s * 1.35, w: s * 1.9, h: s * 2.6 };
         hotRing(cr, `led-${id}`, LED_LIGHT[id]!);
-        g().fillStyle = th.bg;
-        g().fillRect(x - 3, yLed - s * 0.9, 6, s * 2);
         addHit({ id: `led-${id}`, label: DIODE_LABEL[id][ctx.lang], r: cr, act: () => ctx.set({ d: id }) });
         const lam = DIODES[id].lambda!;
         rich(`${n(lam, 0)} nm`, x, yB + (sm ? 12 : 14), sm ? 10 : 11, sel ? diodeColor(id) : th.muted, 'center', true, sel ? 800 : 600);
@@ -1666,10 +1542,13 @@ export default defineSimulation({
         flows.set(`led-${id}`, flowOf(`led-${id}`));
         carriers(path, `led-${id}`, sm ? 15 : 18, sm ? 2 : 2.4, elecCol(), 0.75);
         // Bauteil nach den Ladungsträgern zeichnen, damit sie hinter dem Gehäuse laufen
+        resistor(x, yRes, sm ? 32 : 44, sm ? 11 : 15, true, p.R);
         ledBody(x, yLed, s, LED_LIGHT[id]!, Math.min(1, k), sel);
+        tag(x + (sm ? 14 : 20), yLed + s * (sm ? 2.3 : 2.1), 'led', Math.PI / 2);
+        if (i === 0) tag(x - (sm ? 19 : 24), yRes, 'resistor', Math.PI / 2);
         if (valueAt !== null) pill(x, valueAt, amp(o.I, 2).replace(' ', '\u00a0'), diodeColor(id), 'center', 11);
       });
-      rich(`R = ${n(p.R, 0)} Ω ${T('je Zweig', 'each')}`, xa - 4, yT + (yB - yT) * 0.24, sm ? 10 : 11, th.muted, 'right', true, 650);
+      rich(`R = ${n(p.R, 0)}\u00a0Ω ${T('je Zweig', 'each')}`, r.x + 14, r.y + (sm ? 32 : 40), sm ? 11 : 12, th.muted, 'left', true, 650);
     }
 
     function drawLedChart(R: Rect): void {
@@ -1755,7 +1634,8 @@ export default defineSimulation({
       const yB = r.y + r.h - (sm ? 34 : 48);
       const yM = (yT + yB) / 2;
       const xS = r.x + pad + (sm ? 16 : 22);
-      const rs = sm ? 15 : 20;
+      const bw = sm ? 42 : 56;
+      const rs = sm ? 30 : 39;
       // rechts Platz für die Beschriftung des Lastwiderstands
       const xL = r.x + r.w - (sm ? 74 : 92);
       const xC = xL - (sm ? 48 : 64);
@@ -1764,6 +1644,7 @@ export default defineSimulation({
       const IL = wave.uout[bi]! / (p.RL * 1e3);
       // Quelle (Wechselspannung)
       const pathFwd: Pt[][] = [];
+      const top: (() => void)[] = [];
       if (!bridge) {
         const xD = (xS + xC) / 2;
         line(
@@ -1776,15 +1657,16 @@ export default defineSimulation({
             [xS, yM + rs],
           ],
           wc,
-          2.4,
+          WW,
         );
         const on = conducting;
         const dr = { x: xD - s * 1.2, y: yT - s * 1.1, w: s * 2.4, h: s * 2.2 };
         hotRing(dr, 'kind');
-        g().fillStyle = th.bg;
-        g().fillRect(xD - s * 0.6, yT - 3, s * 1.2, 6);
-        diodeSym(xD, yT, s, 0, on ? act : wc, on ? withAlpha(orange(), 0.4) : th.bg, on ? 0.6 : 0);
-        rich('D', xD, yT - s * 0.95, sm ? 10.5 : 12, th.text, 'center', true, 750);
+        top.push(() => {
+          diodePart(g(), xD, yT, s * 1.8, s * 0.68, 0, 'black', th.dark, on ? 0.9 : 0);
+          rich('D', xD, yT - s * 0.95, sm ? 11 : 12, th.text, 'center', true, 750);
+          tag(xD, yT + (sm ? 28 : 36), 'diode', 0);
+        });
         addHit({ id: 'kind', label: T('Brückengleichrichter', 'Bridge rectifier'), r: dr, act: () => ctx.set({ rc: 'bridge' }) });
         if (on) {
           pathFwd.push([
@@ -1797,7 +1679,7 @@ export default defineSimulation({
           ]);
         }
       } else {
-        // Brücke: Raute; Wechselspannung an oben/unten? Hier: links (L) und rechts (R), Gleichspannung oben (+) und unten (−)
+        // Brücke als Raute: Wechselspannung links und rechts, Gleichspannung oben (+) und unten (−)
         const xc = (xS + xC) / 2;
         const rd = Math.min((yB - yT) * 0.34, (xC - xS) * 0.32);
         const Lc: Pt = [xc - rd, yM];
@@ -1807,16 +1689,17 @@ export default defineSimulation({
         const yUp = yT - 0;
         const yDn = yB - (sm ? 14 : 18);
         const yRet = yB;
+        const yAc = Math.min(yM - rs - 4, yM - rd - 6);
         // Wechselspannung: oben an L, unten an R
-        line([[xS, yM - rs], [xS, yM - rd * 0.9], [Lc[0] - 0.001, yM - rd * 0.9], Lc], wc, 2.4);
-        line([[xS, yM + rs], [xS, yDn], [Rc[0], yDn], Rc], wc, 2.4);
+        line([[xS, yM - rs], [xS, yAc], [Lc[0], yAc], Lc], wc, WW);
+        line([[xS, yM + rs], [xS, yDn], [Rc[0], yDn], Rc], wc, WW);
         // Gleichspannung: + oben, − unten
-        line([Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc + 9, yRet]], wc, 2.4);
-        line([Bc, [xc, yDn - 9]], wc, 2.4);
+        line([Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc + 9, yRet]], wc, WW);
+        line([Bc, [xc, yDn - 9]], wc, WW);
         // Sprung über die Leitung bei yDn
         const gg = g();
         gg.strokeStyle = wc;
-        gg.lineWidth = 2.4;
+        gg.lineWidth = WW;
         gg.beginPath();
         gg.arc(xc, yDn, 9, -Math.PI / 2, Math.PI / 2, false);
         gg.stroke();
@@ -1827,7 +1710,7 @@ export default defineSimulation({
             [xc + 9, yRet],
           ],
           wc,
-          2.4,
+          WW,
         );
         // Dioden: D1 L→T, D2 R→T, D3 B→R, D4 B→L
         const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -1842,69 +1725,57 @@ export default defineSimulation({
         hotRing(br, 'kind');
         addHit({ id: 'kind', label: T('Einweggleichrichter', 'Half-wave rectifier'), r: br, act: () => ctx.set({ rc: 'half' }) });
         for (const q of ds) {
-          line([q.a, q.b], q.on ? act : wc, q.on ? 3 : 2.4);
+          line([q.a, q.b], q.on ? act : wc, q.on ? WW + 0.8 : WW);
         }
-        for (const q of ds) {
-          const m = mid(q.a, q.b);
-          diodeSym(m[0], m[1], s * 0.8, angle(q.a, q.b), q.on ? act : wc, q.on ? withAlpha(orange(), 0.4) : th.bg, q.on ? 0.6 : 0);
-          const off = q.name === 'D1' || q.name === 'D4' ? -1 : 1;
-          rich(q.name, m[0] + off * (sm ? 14 : 18), m[1] + (q.name === 'D1' || q.name === 'D2' ? -10 : 10), sm ? 9.5 : 10.5, q.on ? orange() : th.muted, 'center', true, 750);
-        }
-        for (const c of [Lc, Rc, Tc, Bc]) dot(c[0], c[1], 3.2, wc);
+        top.push(() => {
+          for (const q of ds) {
+            const m = mid(q.a, q.b);
+            const a = angle(q.a, q.b);
+            diodePart(g(), m[0], m[1], Math.min(s * 1.5, rd * 0.56), s * 0.6, a, 'black', th.dark, q.on ? 0.9 : 0);
+            // Schaltzeichen innen in der Raute, Name außen
+            tag(m[0] + (xc - m[0]) * 0.45, m[1] + (yM - m[1]) * 0.45, 'diode', a);
+            const off = q.name === 'D1' || q.name === 'D4' ? -1 : 1;
+            rich(q.name, m[0] + off * (sm ? 19 : 24), m[1] + (q.name === 'D1' || q.name === 'D2' ? -11 : 11), 11, q.on ? orange() : th.muted, 'center', true, 750);
+          }
+          for (const c of [Lc, Rc, Tc, Bc]) dot(c[0], c[1], 3.8, wc);
+          rich('+', xc + 12, yUp + 13, 14, red(), 'center', false, 800);
+          rich('−', xc + 20, yRet - 11, 14, blue(), 'center', false, 800);
+        });
         if (conducting) {
           if (pos) {
-            pathFwd.push([[xS, yM - rs], [xS, yM - rd * 0.9], [Lc[0], yM - rd * 0.9], Lc, Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc, yRet], Bc, Rc, [Rc[0], yDn], [xS, yDn], [xS, yM + rs]]);
+            pathFwd.push([[xS, yM - rs], [xS, yAc], [Lc[0], yAc], Lc, Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc, yRet], Bc, Rc, [Rc[0], yDn], [xS, yDn], [xS, yM + rs]]);
           } else {
-            pathFwd.push([[xS, yM + rs], [xS, yDn], [Rc[0], yDn], Rc, Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc, yRet], Bc, Lc, [Lc[0], yM - rd * 0.9], [xS, yM - rd * 0.9], [xS, yM - rs]]);
+            pathFwd.push([[xS, yM + rs], [xS, yDn], [Rc[0], yDn], Rc, Tc, [xc, yUp], [xL, yUp], [xL, yRet], [xc, yRet], Bc, Lc, [Lc[0], yAc], [xS, yAc], [xS, yM - rs]]);
           }
         }
-        rich('+', xc + 12, yUp + 12, 13, red(), 'center', false, 800);
-        rich('−', xc + 20, yRet - 10, 13, blue(), 'center', false, 800);
       }
-      // Quelle
-      const gg = g();
-      gg.fillStyle = th.dark ? '#141b26' : '#ffffff';
-      gg.strokeStyle = wc;
-      gg.lineWidth = 2.2;
-      gg.beginPath();
-      gg.arc(xS, yM, rs, 0, TAU);
-      gg.fill();
-      gg.stroke();
-      const sine: Pt[] = [];
-      for (let i = 0; i <= 24; i++) sine.push([xS - rs * 0.6 + (1.2 * rs * i) / 24, yM - Math.sin((i / 24) * TAU) * rs * 0.35]);
-      line(sine, ctx.theme.text, 1.8);
       rich('u_ein', Math.max(r.x + 6 + textW('u_ein', sm ? 11 : 12, 750), xS - 5), yM - rs - 12, sm ? 11 : 12, CH1(), 'right', true, 750);
       // Last und Kondensator
-      const yTop = bridge ? yT : yT;
-      resistor(xL, yM, sm ? 40 : 54, sm ? 13 : 16, true, 0);
-      rich(`R_L = ${n(p.RL, 1)}\u00a0kΩ`, xL + (sm ? 11 : 13), yM, sm ? 11 : 12, th.text, 'left', true, 650);
       const cOn = p.cap;
-      const capCol = cOn ? purple() : withAlpha(wc, 0.4);
+      const eh = sm ? 46 : 60;
       line(
         [
-          [xC, yTop],
-          [xC, yM - 6],
+          [xC, yT],
+          [xC, yM - eh / 2],
         ],
         cOn ? wc : withAlpha(wc, 0.35),
-        2.2,
+        cOn ? WW : 2.2,
         cOn ? [] : [4, 4],
       );
       line(
         [
-          [xC, yM + 6],
+          [xC, yM + eh / 2],
           [xC, yB],
         ],
         cOn ? wc : withAlpha(wc, 0.35),
-        2.2,
+        cOn ? WW : 2.2,
         cOn ? [] : [4, 4],
       );
       if (cOn) {
-        dot(xC, yTop, 3, wc);
-        dot(xC, yB, 3, wc);
+        dot(xC, yT, 3.6, wc);
+        dot(xC, yB, 3.6, wc);
       }
-      g().fillStyle = th.bg;
-      capSym(xC, yM, sm ? 24 : 30, sm ? 9 : 12, true, capCol);
-      const cr = { x: xC - 24, y: yM - 30, w: 48, h: 60 };
+      const cr = { x: xC - 24, y: yM - eh / 2 - 8, w: 48, h: eh + 16 };
       hotRing(cr, 'cap', purple());
       addHit({ id: 'cap', label: T('Glättungskondensator', 'Smoothing capacitor'), r: cr, act: () => ctx.set({ cap: !p.cap }) });
       // über der oberen Leitung: links vom Kondensator liegt die Brücke
@@ -1917,12 +1788,12 @@ export default defineSimulation({
         // der Kondensator speist die Last allein
         carriers(
           new Path([
-            [xC, yM - 6],
+            [xC, yM - eh / 2],
             [xC, yT],
             [xL, yT],
             [xL, yB],
             [xC, yB],
-            [xC, yM + 6],
+            [xC, yM + eh / 2],
           ]),
           'rectC',
           sm ? 15 : 18,
@@ -1930,8 +1801,17 @@ export default defineSimulation({
           withAlpha(purple(), 0.9),
         );
       }
+      // Bauteile liegen über den Leitungen
+      top.forEach((f) => f());
+      generatorBox(g(), xS, yM, bw, rs * 2, th.dark, 'ac');
+      resistor(xL, yM, sm ? 46 : 62, sm ? 13 : 17, true, p.RL * 1e3);
+      rich(`R_L = ${n(p.RL, 1)}\u00a0kΩ`, xL + (sm ? 12 : 15), yM, sm ? 11 : 12, th.text, 'left', true, 650);
+      tag(xL + (sm ? 26 : 34), yM + (sm ? 30 : 38), 'resistor', Math.PI / 2);
+      elkoPart(g(), xC, yM, sm ? 22 : 30, eh, th.dark, !cOn);
+      if (cOn) rich('+', xC - (sm ? 10 : 12), yM - eh / 2 - 9, 14, red(), 'center', true, 800);
+      tag(xC + (sm ? 26 : 34), yM + (sm ? 30 : 38), 'capacitor', Math.PI / 2);
       if (showVal()) {
-        pill(xS + rs + 6, yB + (sm ? 16 : 22), `u_ein = ${volt(uin, 1)}`, CH1(), 'left', sm ? 10 : 11.5, r);
+        pill(r.x + 14, yB + (sm ? 16 : 22), `u_ein = ${volt(uin, 1)}`, CH1(), 'left', sm ? 10 : 11.5, r);
         pill(xL + 6, yB + (sm ? 16 : 22), `u_aus = ${volt(wave.uout[bi]!, 1)}`, CH2(), 'right', sm ? 10 : 11.5, r);
       }
       if (!sm && !ctx.locked) rich(T('(Gleichrichter antippen: umschalten)', '(tap the rectifier to switch)'), r.x + r.w / 2 - 20, r.y + (sm ? 36 : 44), 10, th.muted, 'center', true, 600);
@@ -2067,143 +1947,129 @@ export default defineSimulation({
       const ldr = p.bs === 'ldr';
       title(r, ldr ? T('Dämmerungsschalter', 'Twilight switch') : T('Transistor als Schalter', 'Transistor as a switch'), sm);
       const wc = wireCol();
-      const pad = sm ? 14 : 22;
       const yT = r.y + (sm ? 44 : 58);
       const yB = r.y + r.h - (sm ? 22 : 30);
-      const xBat = r.x + pad + (sm ? 10 : 14);
-      const xRight = r.x + r.w - (sm ? 40 : 60);
-      const qs = sm ? 21 : 34;
-      const xQ = xRight - qs * 0.42;
+      const yM = (yT + yB) / 2;
+      // 9-V-Block links, Pluspol rechts zur oberen Schiene
+      const bw = sm ? 34 : 48;
+      const bh = sm ? 58 : 80;
+      const xBat = r.x + (sm ? 34 : 52);
+      const tY = yM - bh / 2 - 5;
+      const xp = xBat + bw * 0.24;
+      const xm = xBat - bw * 0.24;
+      const xOut = xBat - bw / 2 - (sm ? 8 : 11);
+      // Transistor rechts (Gehäuse rechts vom Kollektor-/Emitterzweig)
+      const tw = sm ? 30 : 44;
+      const th2 = sm ? 44 : 62;
+      const off = sm ? 12 : 18;
+      const xC = r.x + r.w - off - tw - (sm ? 9 : 16);
+      const x0 = xC + off;
       const yQ = yT + (yB - yT) * 0.64;
+      const yc = yQ - th2 * 0.3;
+      const ye = yQ + th2 * 0.3;
+      const bx = xC - (sm ? 20 : 30);
       const xK = r.x + r.w * (ldr ? 0.5 : 0.44);
+      // Lampe im Kollektorzweig
+      const lw = sm ? 58 : 82;
+      const lh = lw * 1.4;
       const lampY = yT + (yB - yT) * 0.26;
+      const lt = lampY - lh / 2;
+      const jl = xC - lw * 0.23;
+      const jr = xC + lw * 0.23;
+      const jy = lt + lh * 0.825;
+      const ly2 = lt + lh + 4;
       const kLamp = ease2('lamp', clamp(sw.IC / (U_B / LAMP_R), 0, 1), 6);
-      // Schienen
+      // Anschlussleitungen der Batterie und Schienen
+      const lead: Pt[] = [
+        [xm, tY],
+        [xm, tY - 8],
+        [xOut, tY - 8],
+        [xOut, yB],
+      ];
       line(
         [
-          [xBat, yT],
-          [xRight, yT],
+          [xp, tY],
+          [xp, yT],
+          [jl, yT],
+          [jl, jy],
         ],
         wc,
-        2.4,
+        WW,
+      );
+      line([...lead, [xC, yB]], wc, WW);
+      // Kollektorzweig: Lampe → C, E → untere Schiene
+      line(
+        [
+          [jr, jy],
+          [jr, ly2],
+          [xC, ly2],
+          [xC, yc],
+          [x0, yc],
+        ],
+        wc,
+        WW,
       );
       line(
         [
-          [xBat, yB],
-          [xRight, yB],
+          [x0, ye],
+          [xC, ye],
+          [xC, yB],
         ],
         wc,
-        2.4,
+        WW,
       );
       line(
         [
-          [xBat, yT],
-          [xBat, (yT + yB) / 2 - 8],
+          [bx, yQ],
+          [x0, yQ],
         ],
         wc,
-        2.4,
+        WW,
       );
-      line(
-        [
-          [xBat, (yT + yB) / 2 + 8],
-          [xBat, yB],
-        ],
-        wc,
-        2.4,
-      );
-      g().fillStyle = th.bg;
-      battery(xBat, (yT + yB) / 2, sm ? 12 : 15, true, true);
-      rich('9 V', xBat + (sm ? 18 : 22), (yT + yB) / 2, sm ? 11 : 12, th.text, 'left', true, 750);
-      rich('+', xBat - (sm ? 14 : 18), (yT + yB) / 2 - 10, 12, red(), 'center', false, 800);
-      // Kollektorkreis: Lampe
-      const T0 = npn(xQ, yQ, qs, clamp(sw.IC / 0.04, 0, 1));
-      line(
-        [
-          [xRight, yT],
-          [xRight, lampY - (sm ? 14 : 18)],
-        ],
-        wc,
-        2.4,
-      );
-      line(
-        [
-          [xRight, lampY + (sm ? 14 : 18)],
-          [xRight, T0.c[1]],
-          T0.c,
-        ],
-        wc,
-        2.4,
-      );
-      line([T0.e, [xRight, T0.e[1]], [xRight, yB]], wc, 2.4);
-      dot(xRight, yT, 3, wc);
-      lampSym(xRight, lampY, sm ? 14 : 18, kLamp);
-      rich(T('Lampe', 'lamp'), xRight - (sm ? 20 : 26), lampY - (sm ? 8 : 10), sm ? 10 : 11, th.muted, 'right', true, 650);
-      rich('C', T0.c[0] + 8, T0.c[1] + 4, sm ? 10 : 11, th.muted, 'left', true, 700);
-      rich('E', T0.e[0] + 8, T0.e[1] - 4, sm ? 10 : 11, th.muted, 'left', true, 700);
-      rich('B', T0.b[0] + 4, T0.b[1] - 10, sm ? 10 : 11, th.muted, 'center', true, 700);
+      const back: Pt[] = [[xOut, yB], [xOut, tY - 8], [xm, tY - 8], [xm, tY]];
+      const top: (() => void)[] = [];
       // Basiskreis
       const paths: { p: Path; key: string; r: number; col: string }[] = [];
       if (!ldr) {
         const yKey = yT + (yB - yT) * 0.3;
+        const ks = sm ? 24 : 32;
         line(
           [
             [xK, yT],
-            [xK, yKey - 10],
+            [xK, yKey - ks * 0.72],
           ],
           wc,
-          2.4,
+          WW,
         );
         line(
           [
-            [xK, yKey + 10],
+            [xK, yKey + ks * 0.72],
             [xK, yQ],
-            [T0.b[0], yQ],
+            [bx, yQ],
           ],
           wc,
-          2.4,
+          WW,
         );
-        dot(xK, yT, 3, wc);
+        dot(xK, yT, 3.8, wc);
         // Taster
         const pr = ease2('press', p.on ? 1 : 0, 14);
-        const kr = { x: xK - 30, y: yKey - 24, w: 60, h: 48 };
+        const kr = { x: xK - 36, y: yKey - 26, w: 60, h: 52 };
         hotRing(kr, 'key');
-        dot(xK, yKey - 10, 3.2, wc);
-        dot(xK, yKey + 10, 3.2, wc);
-        const bx = xK - 8 + pr * 6;
-        line(
-          [
-            [bx, yKey - 14],
-            [bx, yKey + 14],
-          ],
-          p.on ? orange() : wc,
-          3,
-        );
-        line(
-          [
-            [bx, yKey],
-            [bx - 14, yKey],
-          ],
-          p.on ? orange() : wc,
-          2.4,
-        );
-        line(
-          [
-            [bx - 14, yKey - 7],
-            [bx - 14, yKey + 7],
-          ],
-          p.on ? orange() : wc,
-          2.4,
-        );
         addHit({ id: 'key', label: T('Taster', 'Push button'), r: kr, act: () => ctx.set({ on: !p.on }) });
-        rich(T('Taster', 'button'), xK - 22, yKey - (sm ? 18 : 22), sm ? 10 : 11, p.on ? orange() : th.muted, 'right', true, 700);
-        if (!sm && !ctx.locked) rich(`(${T('antippen', 'tap')})`, xK - 22, yKey + 18, 10, th.muted, 'right', true, 600);
-        const xRB = (xK + T0.b[0]) / 2;
-        resistor(xRB, yQ, sm ? 34 : 46, sm ? 11 : 14, false, 0);
-        rich(`R_B = ${n(RB_KEY / 1000, 1)} kΩ`, xRB, yQ - (sm ? 16 : 20), sm ? 10 : 11, th.text, 'center', true, 650);
-        if (sw.IB > 0) paths.push({ p: new Path([[xBat, yT], [xK, yT], [xK, yQ], [T0.b[0], yQ], T0.b, [xQ, yQ], T0.e, [xRight, T0.e[1]], [xRight, yB], [xBat, yB]]), key: 'base', r: sm ? 1.8 : 2.1, col: withAlpha(elecCol(), 0.8) });
+        const xRB = (xK + bx) / 2;
+        top.push(() => {
+          pushButton(g(), xK, yKey, ks, pr, th.dark);
+          tag(xK + ks, yKey, 'button', Math.PI / 2, p.on);
+          rich(T('Taster', 'button'), xK - ks * 1.5, yKey - (sm ? 6 : 8), sm ? 11 : 12, p.on ? orange() : th.muted, 'right', true, 700);
+          rich(p.on ? T('zu', 'closed') : T('offen', 'open'), xK - ks * 1.5, yKey + (sm ? 8 : 10), 11, p.on ? orange() : th.muted, 'right', true, 600);
+          resistor(xRB, yQ, sm ? 46 : 62, sm ? 13 : 17, false, RB_KEY);
+          rich(`R_B = ${n(RB_KEY / 1000, 1)}\u00a0kΩ`, xRB, yQ - (sm ? 17 : 22), 11, th.text, 'center', true, 650);
+          tag(xK + (sm ? 20 : 28), yQ - (sm ? 36 : 46), 'resistor');
+        });
+        if (sw.IB > 0) paths.push({ p: new Path([[xp, tY], [xp, yT], [xK, yT], [xK, yQ], [x0, yQ], [x0, ye], [xC, ye], [xC, yB], ...back]), key: 'base', r: sm ? 1.8 : 2.1, col: withAlpha(elecCol(), 0.8) });
       } else {
         // Spannungsteiler: R1 oben, LDR unten
-        const yR1 = yT + (yB - yT) * 0.42;
+        const yR1 = yT + (yB - yT) * 0.32;
         const yLdr = yT + (yB - yT) * 0.82;
         line(
           [
@@ -2211,55 +2077,94 @@ export default defineSimulation({
             [xK, yB],
           ],
           wc,
-          2.4,
+          WW,
         );
-        dot(xK, yT, 3, wc);
-        dot(xK, yB, 3, wc);
-        dot(xK, yQ, 3, wc);
+        dot(xK, yT, 3.8, wc);
+        dot(xK, yB, 3.8, wc);
         line(
           [
             [xK, yQ],
-            [T0.b[0], yQ],
+            [bx, yQ],
           ],
           wc,
-          2.4,
+          WW,
         );
-        resistor(xK, yR1, sm ? 32 : 42, sm ? 12 : 15, true, 0);
-        // Pfeil durch R1 (einstellbar)
-        arrowPx(xK - 14, yR1 + 14, xK + 14, yR1 - 14, wc, 1.6, 6);
-        rich(sm ? 'R₁' : `R₁ = ${n(p.R1, 0)} kΩ`, xK + (sm ? 12 : 16), yR1, sm ? 10 : 11, th.text, 'left', true, 650);
-        const rl = resistor(xK, yLdr, sm ? 28 : 36, sm ? 12 : 15, true, 0);
-        g().strokeStyle = wc;
-        g().lineWidth = 1.6;
-        g().beginPath();
-        g().arc(xK, yLdr, sm ? 18 : 23, 0, TAU);
-        g().stroke();
-        void rl;
-        rich('LDR', xK + (sm ? 22 : 28), yLdr, sm ? 10 : 11, th.text, 'left', true, 700);
-        const xRB = (xK + T0.b[0]) / 2;
-        resistor(xRB, yQ, sm ? 30 : 40, sm ? 11 : 14, false, 0);
-        rich(`${n(RB_DIV / 1000, 0)} kΩ`, xRB, yQ - (sm ? 15 : 19), sm ? 10 : 11, th.muted, 'center', true, 650);
         // Himmel (ziehen: Helligkeit)
-        const skyX = xBat + (sm ? 40 : 52);
-        const skyR: Rect = { x: skyX, y: yT + (sm ? 14 : 20), w: xK - skyX - (sm ? 28 : 40), h: yB - yT - (sm ? 28 : 40) };
+        const skyX = xBat + bw / 2 + (sm ? 12 : 22);
+        const skyR: Rect = { x: skyX, y: yT + (sm ? 14 : 20), w: xK - skyX - (sm ? 30 : 42), h: yB - yT - (sm ? 28 : 40) };
         drawSky(skyR, sm, kLamp);
         dragZones.push({ kind: 'sky', r: skyR, handle: null, toValue: (_qx, qy) => !ctx.locked && ctx.set({ E: Math.round(clamp(100 * (1 - (qy - skyR.y) / skyR.h), 0, 100)) }) });
         // Lichtstrahlen zum LDR
         const k = p.E / 100;
         for (let i = -1; i <= 1; i++) {
-          arrowPx(skyR.x + skyR.w + 4, yLdr + i * 8 - 10, xK - (sm ? 20 : 26), yLdr + i * 5, withAlpha('#f2b705', 0.25 + 0.7 * k), 1.6, 6);
+          arrowPx(skyR.x + skyR.w + 4, yLdr + i * 8 - 10, xK - (sm ? 18 : 24), yLdr + i * 5, withAlpha('#f2b705', 0.25 + 0.7 * k), 1.6, 6);
         }
+        const xRB = (xK + bx) / 2;
+        top.push(() => {
+          dot(xK, yQ, 3.8, wc);
+          trimmerPart(g(), xK, yR1, sm ? 22 : 30, (p.R1 - 10) / 210, th.dark);
+          const r1 = sm ? 'R₁' : `R₁ = ${n(p.R1, 0)}\u00a0kΩ`;
+          rich(r1, xK + (sm ? 15 : 20), yR1, sm ? 11 : 12, th.text, 'left', true, 650);
+          tag(xK + (sm ? 46 : 118), yR1, 'variable', Math.PI / 2);
+          ldrPart(g(), xK, yLdr, sm ? 13 : 18, th.dark);
+          rich('LDR', xK + (sm ? 17 : 23), yLdr, 11, th.text, 'left', true, 700);
+          tag(xK + (sm ? 58 : 76), yLdr, 'ldr', Math.PI / 2);
+          resistor(xRB, yQ, sm ? 34 : 50, sm ? 12 : 16, false, RB_DIV);
+          rich(`${n(RB_DIV / 1000, 0)}\u00a0kΩ`, xRB, yQ - (sm ? 16 : 21), 11, th.muted, 'center', true, 650);
+        });
         const div = sw.Udiv ?? 0;
         const Iq = U_B / (p.R1 * 1e3 + (sw.Rldr ?? 1e6));
-        if (Iq > 1e-7) paths.push({ p: new Path([[xBat, yT], [xK, yT], [xK, yB], [xBat, yB]]), key: 'div', r: sm ? 1.6 : 1.9, col: withAlpha(elecCol(), 0.55) });
-        if (sw.IB > 1e-7) paths.push({ p: new Path([[xK, yQ], [T0.b[0], yQ], T0.b, [xQ, yQ], T0.e, [xRight, T0.e[1]], [xRight, yB], [xK, yB]]), key: 'base', r: sm ? 1.8 : 2.1, col: withAlpha(elecCol(), 0.8) });
-        if (showVal()) pill(xK + 8, yQ + (sm ? 16 : 20), `U = ${volt(div, 2)}`, orange(), 'left', sm ? 10 : 11, r);
+        if (Iq > 1e-7) paths.push({ p: new Path([[xp, tY], [xp, yT], [xK, yT], [xK, yB], ...back]), key: 'div', r: sm ? 1.6 : 1.9, col: withAlpha(elecCol(), 0.55) });
+        if (sw.IB > 1e-7) paths.push({ p: new Path([[xK, yQ], [x0, yQ], [x0, ye], [xC, ye], [xC, yB], [xK, yB]]), key: 'base', r: sm ? 1.8 : 2.1, col: withAlpha(elecCol(), 0.8) });
+        if (showVal()) top.push(() => pill(xK + 8, yQ + (sm ? 16 : 22), `U = ${volt(div, 2)}`, orange(), 'left', 11, r));
       }
-      if (sw.IC > 1e-7) paths.push({ p: new Path([[xBat, yT], [xRight, yT], [xRight, T0.c[1]], T0.c, [xQ, yQ], T0.e, [xRight, T0.e[1]], [xRight, yB], [xBat, yB]]), key: 'coll', r: sm ? 2.5 : 3, col: elecCol() });
+      if (sw.IC > 1e-7) paths.push({ p: new Path([[xp, tY], [xp, yT], [jl, yT], [jl, jy], [jr, jy], [jr, ly2], [xC, ly2], [xC, yc], [x0, yc], [x0, ye], [xC, ye], [xC, yB], ...back]), key: 'coll', r: sm ? 2.5 : 3, col: elecCol() });
       for (const q of paths) carriers(q.p, q.key, sm ? 14 : 18, q.r, q.col);
+      // Bauteile liegen über den Leitungen
+      battery9V(g(), xBat, yM, bw, bh, true, th.dark, th.font);
+      tag(xBat, yM + bh / 2 + (sm ? 18 : 22), 'battery', -Math.PI / 2);
+      drawBulb(xC, lt, lw, lh, kLamp);
+      rich(T('Lampe', 'lamp'), xC - lw / 2 - 2, lampY - (sm ? 12 : 16), sm ? 11 : 12, th.muted, 'right', true, 650);
+      tag(xC - lw / 2 - (sm ? 14 : 20), lampY + (sm ? 8 : 8), 'lamp', Math.PI / 2);
+      to92(g(), x0, yQ, tw, th2, th.dark, 0.6 * clamp(sw.IC / 0.04, 0, 1));
+      rich('C', x0 - off / 2 + 1, yc - 10, sm ? 11 : 12, th.text, 'center', true, 800);
+      rich('E', x0 - off / 2 + 1, ye + 11, sm ? 11 : 12, th.text, 'center', true, 800);
+      rich('B', bx + 5, yQ - 9, sm ? 11 : 12, th.text, 'center', true, 800);
+      tag(x0 + tw / 2 - 2, yQ + th2 / 2 + (sm ? 22 : 26), 'npn');
+      top.forEach((f) => f());
       if (showVal()) {
-        pill(T0.b[0] - 2, yQ + (sm ? 16 : 20) + (ldr ? (sm ? 22 : 26) : 0), `I_B = ${amp(sw.IB, 3)}`, blue(), 'right', sm ? 10 : 11.5, r);
-        pill(xRight + 4, lampY + (sm ? 30 : 38), `I_C = ${amp(sw.IC, 2)}`, red(), 'right', sm ? 10 : 11.5, r);
+        if (ldr) pill((xK + bx) / 2 + 6, yQ - (sm ? 36 : 44), `I_B = ${amp(sw.IB, 3)}`, blue(), 'center', sm ? 11 : 11.5, r);
+        else pill(bx - 2, yQ + (sm ? 17 : 22), `I_B = ${amp(sw.IB, 3)}`, blue(), 'right', sm ? 11 : 11.5, r);
+        pill(xC - lw / 2 - 2, lampY - (sm ? 33 : 42), `I_C = ${amp(sw.IC, 2)}`, red(), 'right', sm ? 11 : 11.5, r);
+      }
+    }
+
+    /** Glühlampe auf Sockel (Foto, sonst gezeichnet); `k` = Helligkeit 0 … 1. */
+    function drawBulb(cx: number, top: number, w: number, h: number, k: number): void {
+      const gg = g();
+      const by = top + h * 0.18;
+      glow(cx, by, w * (0.6 + 0.6 * k), '#ffd36b', k);
+      const img = ctx.images.get('bulb');
+      if (img) gg.drawImage(img, cx - w / 2, top, w, h);
+      else {
+        gg.fillStyle = ctx.theme.dark ? '#4b5566' : '#8b939f';
+        roundRect(gg, cx - w / 2, top + h * 0.6, w, h * 0.4, 6);
+        gg.fill();
+        gg.fillStyle = 'rgba(200,210,225,0.55)';
+        gg.beginPath();
+        gg.arc(cx, by, w * 0.19, 0, TAU);
+        gg.fill();
+        gg.fillStyle = '#9aa0a9';
+        gg.fillRect(cx - w * 0.12, by + w * 0.16, w * 0.24, h * 0.32);
+      }
+      if (k > 0.01) {
+        const r = w * 0.3;
+        const gr = gg.createRadialGradient(cx, by, 0, cx, by, r);
+        gr.addColorStop(0, `rgba(255,250,215,${0.98 * k})`);
+        gr.addColorStop(0.5, `rgba(255,190,40,${0.75 * k})`);
+        gr.addColorStop(1, 'rgba(255,190,40,0)');
+        gg.fillStyle = gr;
+        gg.fillRect(cx - r, by - r, 2 * r, 2 * r);
       }
     }
 
@@ -2452,98 +2357,92 @@ export default defineSimulation({
       const pad = sm ? 14 : 22;
       const yT = r.y + (sm ? 44 : 58);
       const yB = r.y + r.h - (sm ? 22 : 30);
-      const xBat = r.x + r.w - pad - (sm ? 12 : 16);
-      const qs = sm ? 21 : 34;
-      const xC = r.x + r.w * 0.6;
-      const xQ = xC - qs * 0.42;
+      const yM = (yT + yB) / 2;
+      // 9-V-Block rechts, Pluspol links zur oberen Schiene
+      const bw = sm ? 34 : 48;
+      const bh = sm ? 58 : 80;
+      const xBat = r.x + r.w - (sm ? 34 : 52);
+      const tY = yM - bh / 2 - 5;
+      const xp = xBat - bw * 0.24;
+      const xm = xBat + bw * 0.24;
+      const xOut = xBat + bw / 2 + (sm ? 8 : 11);
+      const tw = sm ? 30 : 44;
+      const th2 = sm ? 44 : 62;
+      const off = sm ? 12 : 18;
+      const xC = r.x + r.w * 0.55;
+      const x0 = xC + off;
       const yQ = yT + (yB - yT) * 0.6;
+      const yc = yQ - th2 * 0.3;
+      const ye = yQ + th2 * 0.3;
+      const bx = xC - (sm ? 20 : 30);
       const xSrc = r.x + pad + (sm ? 22 : 30);
+      const sw2 = sm ? 42 : 56;
+      const rs = sm ? 29 : 38;
+      const yW = yQ - rs - (sm ? 14 : 18);
+      const xK = bx - (sm ? 18 : 26);
       const phase = clockT * TAU * 0.5;
       const ib = p.ac ? signalBase(p.IB * 1e-3, p.ib * 1e-3, phase) : p.IB * 1e-3;
       const opNow = transistor(ib, p.B, p.RC);
+      const back: Pt[] = [[xOut, yB], [xOut, tY - 8], [xm, tY - 8], [xm, tY]];
       line(
         [
+          [xp, tY],
+          [xp, yT],
           [xC, yT],
-          [xBat, yT],
-          [xBat, (yT + yB) / 2 - 8],
+          [xC, yc],
+          [x0, yc],
         ],
         wc,
-        2.4,
+        WW,
       );
-      line(
-        [
-          [xBat, (yT + yB) / 2 + 8],
-          [xBat, yB],
-          [xSrc, yB],
-        ],
-        wc,
-        2.4,
-      );
-      g().fillStyle = th.bg;
-      battery(xBat, (yT + yB) / 2, sm ? 12 : 15, true, true);
-      rich(`U_B = ${n(U_B, 0)} V`, xBat - (sm ? 18 : 22), (yT + yB) / 2, sm ? 10.5 : 12, th.text, 'right', true, 750);
-      const T0 = npn(xQ, yQ, qs, clamp(opNow.IC / collectorLimit(p.RC), 0, 1));
-      const yRc = yT + (yB - yT) * 0.24;
-      line(
-        [
-          [xC, yT],
-          [xC, T0.c[1]],
-          T0.c,
-        ],
-        wc,
-        2.4,
-      );
-      line([T0.e, [xC, T0.e[1]], [xC, yB]], wc, 2.4);
-      dot(xC, yB, 3, wc);
-      resistor(xC, yRc, sm ? 34 : 46, sm ? 12 : 15, true, clamp((opNow.IC * opNow.IC * p.RC) / 0.15, 0, 1));
-      rich(`R_C = ${n(p.RC, 0)} Ω`, xC + (sm ? 12 : 16), yRc, sm ? 10 : 11, th.text, 'left', true, 650);
+      line([[x0, ye], [xC, ye], [xC, yB]], wc, WW);
+      line([[xSrc, yB], ...back], wc, WW);
+      dot(xC, yB, 3.8, wc);
       // Basis: Signalquelle mit Gleichanteil
       line(
         [
           [xSrc, yB],
-          [xSrc, yQ + (sm ? 16 : 20)],
+          [xSrc, yQ + rs],
         ],
         wc,
-        2.4,
+        WW,
       );
       line(
         [
-          [xSrc, yQ - (sm ? 16 : 20)],
-          [xSrc, yQ - (sm ? 30 : 40)],
-          [T0.b[0] - (sm ? 18 : 24), yQ - (sm ? 30 : 40)],
-          [T0.b[0] - (sm ? 18 : 24), yQ],
-          T0.b,
+          [xSrc, yQ - rs],
+          [xSrc, yW],
+          [xK, yW],
+          [xK, yQ],
+          [x0, yQ],
         ],
         wc,
-        2.4,
+        WW,
       );
-      const gg = g();
-      gg.fillStyle = th.dark ? '#141b26' : '#ffffff';
-      gg.strokeStyle = wc;
-      gg.lineWidth = 2.2;
-      gg.beginPath();
-      gg.arc(xSrc, yQ, sm ? 16 : 20, 0, TAU);
-      gg.fill();
-      gg.stroke();
-      arrowPx(xSrc, yQ + (sm ? 10 : 12), xSrc, yQ - (sm ? 10 : 12), wc, 2, 6);
-      if (p.ac) {
-        const sine: Pt[] = [];
-        for (let i = 0; i <= 16; i++) sine.push([xSrc + (sm ? 4 : 5) + (i / 16) * (sm ? 8 : 10) - 6, yQ + Math.sin((i / 16) * TAU) * 3]);
-        line(sine, green(), 1.6);
-      }
-      rich(p.ac ? 'I_B + î_B · sin ωt' : 'I_B', xSrc + (sm ? 22 : 28), yQ + (sm ? 26 : 32), sm ? 10 : 11, green(), 'left', true, 700);
-      rich('C', T0.c[0] + 8, T0.c[1] + 4, sm ? 10 : 11, th.muted, 'left', true, 700);
-      rich('E', T0.e[0] + 8, T0.e[1] - 4, sm ? 10 : 11, th.muted, 'left', true, 700);
       // Ladungsträger
-      carriers(new Path([[xBat, yT], [xC, yT], [xC, T0.c[1]], T0.c, [xQ, yQ], T0.e, [xC, T0.e[1]], [xC, yB], [xBat, yB]]), 'coll', sm ? 14 : 18, sm ? 2.5 : 3, elecCol());
-      carriers(new Path([[xSrc, yQ - (sm ? 30 : 40)], [T0.b[0] - (sm ? 18 : 24), yQ - (sm ? 30 : 40)], [T0.b[0] - (sm ? 18 : 24), yQ], T0.b, [xQ, yQ], T0.e, [xC, T0.e[1]], [xC, yB], [xSrc, yB]]), 'base', sm ? 14 : 18, sm ? 1.8 : 2.1, withAlpha(elecCol(), 0.8));
+      carriers(new Path([[xp, tY], [xp, yT], [xC, yT], [xC, yc], [x0, yc], [x0, ye], [xC, ye], [xC, yB], ...back]), 'coll', sm ? 14 : 18, sm ? 2.5 : 3, elecCol());
+      carriers(new Path([[xSrc, yQ - rs], [xSrc, yW], [xK, yW], [xK, yQ], [x0, yQ], [x0, ye], [xC, ye], [xC, yB], [xSrc, yB], [xSrc, yQ + rs]]), 'base', sm ? 14 : 18, sm ? 1.8 : 2.1, withAlpha(elecCol(), 0.8));
+      // Bauteile liegen über den Leitungen
+      generatorBox(g(), xSrc, yQ, sw2, rs * 2, th.dark, 'current');
+      battery9V(g(), xBat, yM, bw, bh, false, th.dark, th.font);
+      tag(xBat, yM + bh / 2 + (sm ? 18 : 22), 'battery', -Math.PI / 2);
+      rich('U_B', xBat - bw / 2 - 5, yM, sm ? 11 : 12, th.text, 'right', true, 750);
+      const yRc = yT + (yB - yT) * 0.24;
+      resistor(xC, yRc, sm ? 46 : 62, sm ? 13 : 17, true, p.RC, clamp((opNow.IC * opNow.IC * p.RC) / 0.15, 0, 1));
+      rich(`R_C = ${n(p.RC, 0)}\u00a0Ω`, xC + (sm ? 12 : 16), yRc, sm ? 11 : 12, th.text, 'left', true, 650);
+      tag(xC - (sm ? 24 : 32), yRc + (sm ? 8 : 10), 'resistor', Math.PI / 2);
+      to92(g(), x0, yQ, tw, th2, th.dark, 0.6 * clamp(opNow.IC / collectorLimit(p.RC), 0, 1));
+      rich('C', x0 - off / 2 + 1, yc - 10, sm ? 11 : 12, th.text, 'center', true, 800);
+      rich('E', x0 - off / 2 + 1, ye + 11, sm ? 11 : 12, th.text, 'center', true, 800);
+      rich('B', bx + 5, yQ - 9, sm ? 11 : 12, th.text, 'center', true, 800);
+      tag(x0 + tw + (sm ? 22 : 28), yQ, 'npn');
+      rich(p.ac ? 'I_B + î_B · sin ωt' : 'I_B', r.x + pad - 4, yQ + rs + (sm ? 16 : 20), 11, green(), 'left', true, 700);
       if (showVal()) {
-        pill(xC - 8, yRc - (sm ? 24 : 30), `i_C = ${amp(opNow.IC, 3)}`, red(), 'right', sm ? 10 : 11.5, r);
-        pill(T0.b[0] - (sm ? 22 : 28), yQ - (sm ? 46 : 58), `i_B = ${amp(ib, 3)}`, green(), 'left', sm ? 10 : 11.5, r);
-        pill(xC + 18, T0.e[1] + (sm ? 12 : 14), `U_CE = ${volt(opNow.UCE, 2)}`, orange(), 'left', sm ? 10 : 11.5, r);
+        pill(xC - 10, yRc - (sm ? 22 : 30), `i_C = ${amp(opNow.IC, 3)}`, red(), 'right', sm ? 11 : 11.5, r);
+        pill(r.x + pad - 4, yW - (sm ? 16 : 20), `i_B = ${amp(ib, 3)}`, green(), 'left', sm ? 11 : 11.5, r);
+        pill(xC + 10, yQ + th2 / 2 + (sm ? 18 : 22), `U_CE = ${volt(opNow.UCE, 2)}`, orange(), 'left', sm ? 11 : 11.5, r);
       }
-      if (opNow.saturated) rich(T('gesättigt', 'saturated'), xQ, yQ + qs + (sm ? 12 : 16), sm ? 10 : 11, red(), 'center', true, 750);
-      else if (opNow.IC < 1e-7) rich(T('gesperrt', 'cut off'), xQ, yQ + qs + (sm ? 12 : 16), sm ? 10 : 11, th.muted, 'center', true, 750);
+      const state = opNow.saturated ? T('gesättigt', 'saturated') : opNow.IC < 1e-7 ? T('gesperrt', 'cut off') : '';
+      if (state) rich(state, xC - 8, yQ + th2 / 2 + (sm ? 18 : 22), 11, opNow.saturated ? red() : th.muted, 'right', true, 750);
     }
 
     function drawAmpCard(R: Rect): void {
