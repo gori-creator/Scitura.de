@@ -611,7 +611,8 @@ export default defineSimulation({
         richText('+', xx, yM - gap - (sm ? 7 : 9), sm ? 10 : 12, red(), 'center', 800);
         richText('−', xx, yM + gap + (sm ? 8 : 10), sm ? 10 : 12, blue(), 'center', 800);
       }
-      richText(`C = ${n(p.C, 0)} µF`, xR - plate - 8, yM - gap - (sm ? 12 : 15), sm ? 10.5 : 12, theme.text, 'right', 750, haloCol());
+      // schmal: unter der Spannungsanzeige, damit weder Strom- noch Schalterbeschriftung berührt werden
+      richText(`C = ${n(p.C, 0)}\u00a0µF`, xR - plate - 8, sm ? yM + 40 : yM - gap - 15, sm ? 11 : 12, theme.text, 'right', 750, haloCol());
 
       // Elektronen (laufen gegen die technische Stromrichtung)
       const loop = loopFor(G, ch);
@@ -660,7 +661,7 @@ export default defineSimulation({
       // Messwerte
       if (!ctx.hidden) {
         const s = sm ? 10.5 : 12;
-        pill(xR - plate - 6, yM + (sm ? 2 : 4), `U_C = ${fx(u, 2)} V`, blue(), 'right', s);
+        pill(xR - plate - 6, yM + (sm ? 6 : 4), `U_C = ${fx(u, 2)} V`, blue(), 'right', s);
         pill((G.resX0 + G.resX1) / 2, yT + G.resH / 2 + 8, `I = ${fmtI(I)}`, red(), 'center', s);
       }
       // technische Stromrichtung
@@ -811,7 +812,10 @@ export default defineSimulation({
         richText(lab, X(tc) + 6, A.y + 9, fs, orange(), 'left', 750, haloCol());
         if (!ctx.hidden && showPct && Math.abs(v0 - vEnd) > 1e-12) {
           const pctLab = `${n(Math.round(pct * 100), 0)} %`;
-          if (p.half) {
+          if (kind === 'I') {
+            // in die freie Diagrammhälfte jenseits der Nulllinie, rechts neben die Tangente
+            richText(pctLab, Math.max(X(tc) + 8, X(tc * 1.25) + 6), Y(0) + (v0 > 0 ? 11 : -8), fs, orange(), 'left', 750, haloCol());
+          } else if (p.half) {
             // Mit Halbwertszeit-Linien: rechts neben die Linie bei 2 t½ und auf die Seite,
             // von der sich die Kurve wegbewegt (dort ist das Feld frei)
             const xh = Math.max(X(tc) + 8, X(2 * halfLife(tc)) + 6);
