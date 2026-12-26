@@ -55,7 +55,7 @@ function drawBurnerScene(v: View, r: Rect, s: SplitView): void {
   const status = v.tr(`beh_${beh}`);
   const statusColor = beh === 'gluehen' ? v.th.muted : beh === 'verpuffung' || beh === 'funken' ? v.th.series[1] : v.th.series[2];
   const bottom = r.y + r.h - 34 - (statusLine(v, r, status, statusColor, false) - 1) * 16;
-  const bh = Math.min(130, (bottom - y0) * 0.42);
+  const bh = Math.min(130, (bottom - y0) * 0.5);
   const bx = r.x + r.w * 0.42;
   const geo = drawGasBurner(g, { x: bx, y: bottom - 4, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: -1, image: v.image('bunsenbrenner') });
   const hot = { x: bx, y: geo.hottest };
@@ -112,7 +112,6 @@ function drawBurnerScene(v: View, r: Rect, s: SplitView): void {
         g.fill();
       }
     }
-    if (done) label(v, v.tr('leftover'), hot.x, hot.y + size * 0.5, { size: 10.5, align: 'center', color: v.th.muted });
   } else {
     // Pulver bzw. Staub wird in die Flamme gestreut
     for (let i = 0; i < 40; i++) {
@@ -127,6 +126,19 @@ function drawBurnerScene(v: View, r: Rect, s: SplitView): void {
   }
   g.restore();
   drawEffect(v, hot, beh, s, size);
+  if (done && s.a >= 0.01 && s.a < 0.1) {
+    // links neben der Probe auf einer Plakette, damit das Wort nicht auf dem Brenner liegt
+    const text = v.tr('leftover');
+    const w = measure(v, text, 11) + 12;
+    const x = Math.max(r.x + 8, hot.x - size * 0.75 - w);
+    const y = hot.y + size * 0.2;
+    g.save();
+    g.fillStyle = withAlpha(v.th.bg, 0.94);
+    roundRect(g, x, y, w, 18, 6);
+    g.fill();
+    g.restore();
+    label(v, text, x + 6, y + 9, { size: 11, color: v.th.muted });
+  }
   // Teilchen-Zoom: Querschnitt eines Stücks
   const zr = Math.min(62, r.w * 0.16, (bottom - y0) * 0.22);
   if (r.w > 300) {

@@ -118,7 +118,7 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
   // Brenner unter dem Rohr
   const bTop = sy + 14;
   const bh = Math.min(90, (r.y + r.h - 40 - bTop) * 0.55);
-  if (bh > 40) drawGasBurner(g, { x: cx, y: bTop + bh * 1.75, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: 1, image: v.image('bunsenbrenner') });
+  if (bh > 40) drawGasBurner(g, { x: cx, y: bTop + bh * 1.75, h: bh, theme: v.th, air: 1, flame: bh * 0.7, time: v.time, hose: -1, image: v.image('bunsenbrenner') });
   label(v, v.tr('volNow', { v: v.fmt.num(V, 1) }), cx, sy - 26, { size: 12.5, align: 'center', weight: 650 });
   // Teilchen und Glimmspan
   const zr = Math.min(60, r.w * 0.15, (r.y + r.h - sy) * 0.24);
@@ -131,7 +131,7 @@ function drawSyringes(v: View, r: Rect, s: AirView): void {
     zoomCircle(v, zx, zy, zr, (box) => drawAirParticles(v, box, s.n));
     label(v, v.tr('zoomGas'), zx, zy + zr + 12, { size: 10.5, align: 'center', color: v.th.muted });
   }
-  if (s.splint && r.w > 300) drawSplint(v, r.x + r.w - 70, zy + zr - 4, o2Left(s.n));
+  if (s.splint && r.w > 300) drawSplint(v, r, r.x + r.w - 70, zy + zr - 4, sy + 20, o2Left(s.n));
   statusLine(v, r, status, statusColor);
 }
 
@@ -152,10 +152,15 @@ function drawAirParticles(v: View, b: Rect, n: number): void {
 }
 
 /** Reagenzglas mit Glimmspan */
-function drawSplint(v: View, x: number, y: number, o2: number): void {
+function drawSplint(v: View, r: Rect, x: number, y: number, top: number, o2: number): void {
   const g = v.g;
   const res = splint(o2);
+  // Glas samt Span verkleinern, wenn sie sonst in den Kolbenprober ragen
+  const k = Math.min(1, (y - top) / 122);
   g.save();
+  g.translate(x, y);
+  g.scale(k, k);
+  g.translate(-x, -y);
   g.strokeStyle = withAlpha(v.th.text, 0.5);
   g.lineWidth = 1.5;
   roundRect(g, x - 12, y - 80, 24, 80, 10);
@@ -177,7 +182,10 @@ function drawSplint(v: View, x: number, y: number, o2: number): void {
   g.arc(x, y - 40, res === 'auf' ? 6 : 3.5, 0, Math.PI * 2);
   g.fill();
   g.restore();
-  label(v, v.tr(`splint_${res}`), x, y + 12, { size: 10.5, align: 'center', color: v.th.muted });
+  // Beschriftung unter dem Glas; nicht an den Kartenrand stoßen lassen
+  const text = v.tr(`splint_${res}`);
+  const lx = Math.min(x, r.x + r.w - 12 - measure(v, text, 11) / 2);
+  label(v, text, lx, y + 12, { size: 11, align: 'center', color: v.th.muted });
 }
 
 function drawAirSymbols(v: View, r: Rect, s: AirView): void {

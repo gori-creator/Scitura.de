@@ -139,8 +139,8 @@ function drawJar(v: View, r: Rect, s: OxideView): void {
       g.restore();
     }
     // In schmalen Karten stünde die Beschriftung im Teilchen-Zoom
-    if (r.w > 500) label(v, v.tr('indicator'), bx, bottom - bh - 26, { size: 10.5, align: 'center', color: v.th.muted });
-    label(v, p >= 1 ? v.tr(`water_${e.water}`) : v.tr('waterBefore'), bx, bottom - bh - 10, { size: 11, align: 'center', weight: 600, color: p >= 1 && e.water !== 'unloeslich' ? v.th.text : v.th.muted });
+    if (r.w > 500) label(v, v.tr('indicator'), bx, bottom - bh - 30, { size: 10.5, align: 'center', color: v.th.muted });
+    label(v, p >= 1 ? v.tr(`water_${e.water}`) : v.tr('waterBefore'), bx, bottom - bh - 14, { size: 11, align: 'center', weight: 600, color: p >= 1 && e.water !== 'unloeslich' ? v.th.text : v.th.muted });
   }
   // Teilchen-Zoom
   const zr = Math.min(58, r.w * 0.15, (bottom - y0) * 0.22);
