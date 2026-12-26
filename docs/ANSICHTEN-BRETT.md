@@ -85,7 +85,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
-| `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
+| `orbitalmodell` | B | Handy: Karten abgeschnitten, Winkel auf dem Modell, MO-Schema eng; Übungsansicht · Ü | Karten ganz sichtbar, Winkel als Plakette, größere Orbitale, Aufgabenkarte | fertig | |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | offen | |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
