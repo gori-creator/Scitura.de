@@ -37,7 +37,7 @@ export function drawCompetition(v: View, r: Rect, s: CompState): void {
   card(v, left);
   let y = cardTitle(v, left, v.tr('compTitle'), v.th.series[1]);
   // Ausgangslage in einer Zeile
-  const line = `${loc(v, sub.name)}  +  ${loc(v, REAGENT[s.reagent].name)}  ·  ${v.fmt.num(s.temp, 0)} °C`;
+  const line = `${loc(v, sub.name)}  +  ${loc(v, REAGENT[s.reagent].name)}  ·  ${v.fmt.num(s.temp, 0)}\u00a0°C`;
   y += paragraph(v, line, left.x + 14, y, left.w - 28, { size: 13.5, weight: 600, maxLines: 2 }) + 8;
   label(v, sub.formula, left.x + 14, y + 6, { size: 12.5, color: v.th.muted });
   y += 22;

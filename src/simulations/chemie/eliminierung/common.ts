@@ -88,7 +88,8 @@ export function measure(v: View, s: string, size = 13, weight: number | string =
 
 /** Text umbrechen (Wortgrenzen) – liefert die Zeilen. */
 export function wrap(v: View, s: string, width: number, size = 13, weight: number | string = 400): string[] {
-  const words = s.split(/\s+/);
+  // am geschützten Leerzeichen nicht umbrechen
+  const words = s.split(/[^\S\u00a0]+/);
   const lines: string[] = [];
   let line = '';
   for (const w of words) {
