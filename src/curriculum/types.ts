@@ -1,6 +1,6 @@
 import type { Localized } from '../i18n/config';
 
-export type SubjectId = 'mathematik' | 'physik' | 'chemie' | 'informatik';
+export type SubjectId = 'mathematik' | 'physik' | 'chemie' | 'informatik' | 'biologie';
 
 /** "ready" = umgesetzt und spielbar, "planned" = im Lehrplan eingetragen, noch nicht gebaut. */
 export type SimStatus = 'ready' | 'planned';

@@ -171,6 +171,7 @@ export default defineSimulation({
       zs_near: 'Lupe',
       zs_div: 'Brille (kurzsichtig)',
       imgHere: 'hier entsteht das Bild',
+      imgShort: 'Bild',
       lensSam: 'Sammellinse',
       lensZer: 'Zerstreuungslinse',
       lensText: '{kind} mit f = {f} cm · Brechkraft D = 1/f {eq} {D} dpt',
@@ -237,6 +238,7 @@ export default defineSimulation({
       zs_near: 'magnifier',
       zs_div: 'glasses (short sight)',
       imgHere: 'the image forms here',
+      imgShort: 'image',
       lensSam: 'Converging lens',
       lensZer: 'Diverging lens',
       lensText: '{kind} with f = {f} cm · power D = 1/f {eq} {D} dpt',
@@ -796,7 +798,6 @@ export default defineSimulation({
       g.moveTo(scene.x, ly);
       g.lineTo(scene.x + scene.w, ly);
       g.stroke();
-      label(ctx.t('axis'), scene.x + scene.w - 8, ly - 10, { size: 11, color: theme.muted, align: 'right', weight: 600 });
       g.save();
       g.strokeStyle = withAlpha(theme.text, 0.4);
       g.setLineDash([5, 5]);
@@ -811,7 +812,6 @@ export default defineSimulation({
       const [, lTop] = P(0, lensH);
       const [, lBot] = P(0, -lensH);
       lensBody(lx, lTop, lBot, lensForm, f, s);
-      label(ctx.t(f > 0 ? 'lensSam' : 'lensZer'), lx, lTop - 12, { size: 12, color: theme.muted });
       // Brennpunkte F und 2F (Punkte und Beschriftungen merken: Bildbeschriftungen weichen aus)
       const marks: Rect[] = [];
       const fa = Math.abs(f);
@@ -882,6 +882,18 @@ export default defineSimulation({
       if (ox0 > scene.x + 22) label('G', ox0 - 12, (oy0 + oy1) / 2, { size: 14, color: theme.series[2]!, italic: true, align: 'right' });
       else if (ox0 >= scene.x + 2) label('G', ox0 + 12, (oy0 + oy1) / 2, { size: 14, color: theme.series[2]!, italic: true, align: 'left' });
       else pill(`← ${tr('objOut', { g: fmt.num(gg, 1) })}`, scene.x + 8, ly - 26, theme.series[2]!, { size: 11, align: 'left' });
+      // Achse und Linse über den Strahlen beschriften
+      g.font = `600 11px ${theme.font}`;
+      const axisW = g.measureText(ctx.t('axis')).width;
+      g.fillStyle = withAlpha(theme.bg, 0.94);
+      roundRect(g, scene.x + scene.w - 12 - axisW, ly - 18, axisW + 8, 16, 5);
+      g.fill();
+      label(ctx.t('axis'), scene.x + scene.w - 8, ly - 10, { size: 11, color: theme.muted, align: 'right', weight: 600 });
+      const lensName = ctx.t(f > 0 ? 'lensSam' : 'lensZer');
+      g.font = `700 12px ${theme.font}`;
+      // ragt der Gegenstandspfeil in den Namen, rückt dieser rechts neben die Linse
+      const nameHit = Math.abs(ox0 - lx) < g.measureText(lensName).width / 2 + 12 && oy1 < lTop;
+      label(lensName, nameHit ? lx + 16 : lx, nameHit ? lTop + 6 : lTop - 12, { size: 12, color: theme.muted, align: nameHit ? 'left' : 'center' });
       // Bild
       if (show && info.b !== null && info.B !== null) {
         const [ix, iy0] = P(info.b, 0);
@@ -915,7 +927,12 @@ export default defineSimulation({
             for (const off of [h < 34 ? 30 : 14, 22, 38, 50]) for (const dx of [0, -wV / 3, wV / 3]) candV.push([ix + dx, iy1 + up * off]);
             const posV = freeSpot(candV, wV + 6, 15, segs, [...marks, boxB], yLo, yHi, 6);
             label(ctx.t('virt'), posV[0], posV[1], { size: 11, color: theme.series[1]!, weight: 600 });
-          } else label('B', ix + (right ? 12 : -12), midY, { size: 14, color: theme.series[1]!, italic: true, align: right ? 'left' : 'right' });
+          } else {
+            const bX = ix + (right ? 12 : -12);
+            const x0 = right ? bX : bX - 12;
+            const onMark = marks.some((m) => x0 < m.x + m.w && x0 + 12 > m.x && midY - 9 < m.y + m.h && midY + 9 > m.y);
+            label('B', bX, onMark ? ly + 36 : midY, { size: 14, color: theme.series[1]!, italic: true, align: right ? 'left' : 'right' });
+          }
         } else {
           const str = tr(info.b > 0 ? 'outRight' : 'outLeft', { b: fmt.num(info.b, 0) });
           if (info.b > 0) pill(`${str} →`, scene.x + scene.w - 8, ly + 26, theme.series[1]!, { size: 11, align: 'right' });
@@ -1048,8 +1065,10 @@ export default defineSimulation({
       const w = Math.max(...items.map((id) => g.measureText(ctx.t(id)).width)) + 44;
       const lh = small ? 17 : 19;
       const h = items.length * lh + 12;
-      const x = scene.x + 10;
       const y = scene.y + 10;
+      // ragt der Gegenstand in die linke Ecke, steht die Legende rechts
+      const [ox, oy] = conPlot.toPx(-p.g, p.gs);
+      const x = ox < scene.x + w + 24 && oy < y + h + 14 ? scene.x + scene.w - w - 10 : scene.x + 10;
       g.save();
       g.fillStyle = theme.dark ? 'rgba(21,28,39,0.88)' : 'rgba(255,255,255,0.9)';
       softShadow(g, theme.dark, 8, 2);
@@ -1102,17 +1121,20 @@ export default defineSimulation({
         }
         g.restore();
         if (!sg.str) continue;
+        let str = sg.str;
         const font = `${sg.on ? 700 : 600} ${small ? 10.5 : 11.5}px ${theme.font}`;
         g.font = font;
-        const tw = g.measureText(sg.str).width;
+        // passt „hier entsteht das Bild“ nicht in das Feld, reicht „Bild“
+        if (!sg.icons.length && g.measureText(str).width + 10 >= b - a) str = ctx.t('imgShort');
+        const tw = g.measureText(str).width;
         const iw = sg.icons.length * 24;
         const col = sg.on ? sg.color : withAlpha(theme.muted, 0.95);
         if (b - a > tw + iw + 14) {
           const x0 = (a + b) / 2 - (tw + iw) / 2;
           sg.icons.forEach((ic, i) => icon(ic, x0 + 10 + i * 24, y + h / 2, col));
-          text(g, sg.str, x0 + iw, y + h / 2 + 0.5, { font, color: col, align: 'left' });
+          text(g, str, x0 + iw, y + h / 2 + 0.5, { font, color: col, align: 'left' });
         } else if (b - a > tw + 10) {
-          text(g, sg.str, (a + b) / 2, y + h / 2 + 0.5, { font, color: col });
+          text(g, str, (a + b) / 2, y + h / 2 + 0.5, { font, color: col });
         } else if (b - a > iw + 6 && iw) {
           sg.icons.forEach((ic, i) => icon(ic, (a + b) / 2 - iw / 2 + 12 + i * 24, y + h / 2, col));
         }
@@ -1399,7 +1421,7 @@ export default defineSimulation({
       for (const [xx, str] of names) {
         const [px] = B(xx, 0);
         const w = g.measureText(str).width;
-        const cxp = Math.max(px, lastRight + w / 2 + 6);
+        const cxp = clamp(Math.max(px, lastRight + w / 2 + 6), scene.x + w / 2 + 5, scene.x + scene.w - w / 2 - 5);
         text(g, str, cxp, ly, { font: `700 12px ${theme.font}`, color: 'rgba(235,240,248,0.92)' });
         lastRight = cxp + w / 2;
       }
