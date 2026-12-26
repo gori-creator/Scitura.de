@@ -221,7 +221,7 @@ export function drawLimeView(v: View, r: Rect, s: LimeState): void {
   const pad = 12;
   const inner: Rect = { x: r.x + pad, y: r.y + pad, w: r.w - 2 * pad, h: r.h - 2 * pad };
   const wide = r.w >= 640;
-  const main: Rect = wide ? { x: inner.x, y: inner.y, w: Math.round(inner.w * 0.6), h: inner.h } : { x: inner.x, y: inner.y, w: inner.w, h: Math.round(inner.h * (s.particles ? 0.66 : 0.6)) };
+  const main: Rect = wide ? { x: inner.x, y: inner.y, w: Math.round(inner.w * 0.6), h: inner.h } : { x: inner.x, y: inner.y, w: inner.w, h: Math.round(inner.h * (s.particles ? (s.deep ? 0.61 : 0.66) : 0.6)) };
   const side: Rect = wide ? { x: main.x + main.w + pad, y: inner.y, w: inner.w - main.w - pad, h: inner.h } : { x: inner.x, y: main.y + main.h + pad, w: inner.w, h: inner.h - main.h - pad };
   const accent = v.th.series[1]!;
   card(v, main, accent);
