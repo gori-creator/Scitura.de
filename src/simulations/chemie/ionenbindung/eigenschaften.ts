@@ -215,7 +215,9 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
   g.stroke();
   g.restore();
   const glassY = o.bulb ? wy - lampH * (1 - 118 / 445) : wy;
-  if (on) {
+  // Ohne Lösungen verrät die Lampe nichts: dunkel mit Fragezeichen
+  const lit = on && !o.hide;
+  if (lit) {
     const R = o.bulb ? lampW * 1.2 : 46;
     const glow = g.createRadialGradient(lampX, glassY, 2, lampX, glassY, R);
     glow.addColorStop(0, withAlpha(SUBSTANCE_COLORS.lamp, 0.85));
@@ -228,10 +230,10 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.restore();
   }
   if (o.bulb) {
-    drawBulbPhoto(g, o.bulb, { x: lampX - lampW / 2, y: wy - lampH + 3, w: lampW, h: lampH, dpr: o.dpr, glow: on ? 1 : 0, shadow: withAlpha(t.text, 0.25) });
+    drawBulbPhoto(g, o.bulb, { x: lampX - lampW / 2, y: wy - lampH + 3, w: lampW, h: lampH, dpr: o.dpr, glow: lit ? 1 : 0, shadow: withAlpha(t.text, 0.25) });
   } else {
     g.save();
-    g.fillStyle = on ? SUBSTANCE_COLORS.lamp : withAlpha(t.bg, 0.9);
+    g.fillStyle = lit ? SUBSTANCE_COLORS.lamp : withAlpha(t.bg, 0.9);
     g.strokeStyle = t.text;
     g.lineWidth = 2;
     g.beginPath();
@@ -246,6 +248,7 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     g.stroke();
     g.restore();
   }
+  if (o.hide) subText(g, '?', lampX, glassY, { size: 18, family: t.font, weight: 800, color: t.text });
   // Foto der Schmelze, falls vorhanden: links neben der Lampe
   if (o.phase === 'schmelze' && o.photo) {
     const img = o.photo as unknown as { width: number; height: number };

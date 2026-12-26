@@ -54,8 +54,8 @@ export function loesExplain(v: View, id: SubstanceId, temp: number, simple: bool
     const sp = SUBSTANCE[id].spoon;
     t += T(
       v,
-      ` Bei ${temp} °C lösen sich ${v.fmt.num(max, max < 100 ? 1 : 0)} g in 100 g Wasser. Ein Löffel sind ${sp} g, also passen ${Math.floor(max / sp + 1e-9)} volle Löffel.`,
-      ` At ${temp} °C, ${v.fmt.num(max, max < 100 ? 1 : 0)} g dissolve in 100 g of water. One spoon is ${sp} g, so ${Math.floor(max / sp + 1e-9)} full spoons fit.`,
+      ` Bei ${temp} °C lösen sich ${v.fmt.num(max, max < 100 ? 1 : 0)} g in 100 g Wasser. Ein Löffel sind ${sp} g, also ${Math.floor(max / sp + 1e-9) === 1 ? 'passt 1 voller' : `passen ${Math.floor(max / sp + 1e-9)} volle`} Löffel.`,
+      ` At ${temp} °C, ${v.fmt.num(max, max < 100 ? 1 : 0)} g dissolve in 100 g of water. One spoon is ${sp} g, so ${Math.floor(max / sp + 1e-9) === 1 ? '1 full spoon fits' : `${Math.floor(max / sp + 1e-9)} full spoons fit`}.`,
     );
   }
   return t;

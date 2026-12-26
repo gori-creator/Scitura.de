@@ -54,9 +54,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | offen | |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | offen | |
-| `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | offen | |
+| `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | fertig auf `ansicht/kristalle` | |
 | `isomerie` | C | Formeln klein, freie Elektronenpaare am O sehen aus wie „IOI“ · Ü | Kugelmodelle neben der Formel, Paare richtig setzen | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
-| `kalk` | B | Ofen klein, viel Platz | Szene größer | offen | |
+| `kalk` | B | Ofen klein, viel Platz | Szene größer | fertig auf `ansicht/kristalle` | |
 | `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | offen | |
 | `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | offen | |
 | `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
@@ -64,7 +64,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
 | `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | offen | |
-| `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | offen | |
+| `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | fertig auf `ansicht/kristalle` | |
 | `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig auf `ansicht/gleichgewicht` | |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | offen | |
