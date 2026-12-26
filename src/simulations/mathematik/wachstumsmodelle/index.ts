@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
 import { checkTask, cobweb, logisticBehaviour, makeTask, stepFn, type Task, compound, continuousCompound, coolingTemp, coolingTime, doseCurve, exactDoubling, keepFraction, peakAfter, rule72, rumor, simpleInterest, steadyPeak, steadyTrough, classify, DATASETS, doublingTime, fit, growthFactor, halfGapTime, inflection, parseData, puzzle, rate, recursive, sse, table, timeTo, value, type Dataset, type ModelKind, type Params } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -454,9 +455,34 @@ export default defineSimulation({
 
     let topRect: Rect = { x: 0, y: 0, w: 100, h: 100 };
     let botRect: Rect = { x: -100, y: -100, w: 10, h: 10 };
-    const inset = (R: Rect) => ({ x: R.x + 4, y: R.y + 4, w: R.w - 8, h: R.h - 8 });
-    const plot = new Plot(surface, { x: [0, 14], y: [0, 110], equalAspect: false, region: () => inset(topRect), xAxis: { label: 't' }, yAxis: { label: 'B' } });
-    const ratePlot = new Plot(surface, { x: [0, 110], y: [0, 15], equalAspect: false, zoom: false, pan: false, controls: false, region: () => inset(botRect), xAxis: { label: 'B' }, yAxis: { label: 'B′' } });
+    /** `head`: freier Streifen über dem Diagramm für Überschrift bzw. Legende. */
+    const inset = (R: Rect, head = 0) => ({ x: R.x + 4, y: R.y + 4 + head, w: R.w - 8, h: R.h - 8 - head });
+    /** Legende im Vergleich: Position jedes Eintrags (bricht bei Platzmangel um). */
+    function legend(R: Rect): { kd: ModelKind; x: number; y: number }[] {
+      const g = surface.g;
+      g.save();
+      g.font = `700 12px ${th().font}`;
+      let x = R.x + 14;
+      let y = R.y + 17;
+      const out = KINDS.map((kd) => {
+        const w = g.measureText(NAMES[kd][ctx.lang]).width + 36;
+        if (x + w - 15 > R.x + R.w - 10 && x > R.x + 14) {
+          x = R.x + 14;
+          y += 17;
+        }
+        const at = { kd, x, y };
+        x += w;
+        return at;
+      });
+      g.restore();
+      return out;
+    }
+    function headHeight(): number {
+      if (p.mode === 'compare') return legend(topRect).at(-1)!.y - topRect.y + 6;
+      return p.mode === 'puzzle' || p.mode === 'data' ? 26 : 0;
+    }
+    const plot = new Plot(surface, { x: [0, 14], y: [0, 110], equalAspect: false, region: () => inset(topRect, headHeight()), xAxis: { label: 't' }, yAxis: { label: 'B' } });
+    const ratePlot = new Plot(surface, { x: [0, 110], y: [0, 15], equalAspect: false, zoom: false, pan: false, controls: false, region: () => inset(botRect, p.mode === 'cobweb' ? 0 : 22), xAxis: { label: 'B' }, yAxis: { label: 'B′' } });
 
     /* -------------------------------------------------------------- */
     /* Bereiche                                                        */
@@ -557,7 +583,7 @@ export default defineSimulation({
         if (pzVerdict !== null) plot.fn((x) => value(kd, pz.p, x), { color: COLS[kd](), width: 2.4, alpha: 0.85 });
         pz.values.forEach((v, i) => plot.point(i, v, { color: t.text, radius: 4.5 }));
         plot.end();
-        textAt(g, tr('puzzleTitle'), R.x + 70, R.y + 18, t.muted);
+        textAt(g, tr('puzzleTitle'), R.x + 14, R.y + 17, t.muted);
         return;
       }
       if (p.mode === 'data') {
@@ -572,13 +598,13 @@ export default defineSimulation({
         for (const d of ds.data) plot.point(d.t, d.B, { color: t.text, radius: 4.5 });
         plot.end();
         const tl = ds.unit[ctx.lang] ? `${ds.name[ctx.lang]} (${ds.unit[ctx.lang]} · ${ds.time[ctx.lang]})` : ds.name[ctx.lang];
-        textAt(g, tl, R.x + 70, R.y + 18, t.muted);
+        textAt(g, tl, R.x + 14, R.y + 17, t.muted);
         return;
       }
       // Sättigungsgrenze
       if (kindsShown().some((k) => k === 'bounded' || k === 'logistic')) {
         plot.hline(pr.S, { color: withAlpha(t.text, 0.4), width: 1.2, dash: [6, 5] });
-        plot.text(plot.bounds.xMax, pr.S, `S = ${N(pr.S, 1)}`, { color: t.muted, size: 11, weight: '600', align: 'right', offset: [-6, -9], halo: true });
+        plot.text(Math.max(0, plot.bounds.xMin), pr.S, `S = ${N(pr.S, 1)}`, { color: t.muted, size: 11, weight: '600', align: 'left', offset: [8, 11], halo: true });
       }
       for (const kd of kindsShown()) {
         plot.fn((x) => value(kd, pr, x), { color: COLS[kd](), width: p.mode === 'compare' ? 2.4 : 2.8, to: reach });
@@ -608,7 +634,9 @@ export default defineSimulation({
           if (w && w.t < plot.bounds.xMax) {
             plot.point(w.t, w.B, { color: COLS.logistic(), radius: 6 });
             plot.segment([w.t, 0], [w.t, w.B], { color: withAlpha(COLS.logistic(), 0.5), width: 1.2, dash: [4, 4] });
-            plot.text(w.t, w.B, `${tr('infl')}: t = ${N(w.t, 3)}`, { color: COLS.logistic(), size: 12, weight: 'bold', offset: [10, 12], align: 'left', halo: true });
+            // schmal: nur der Wert, die Bezeichnung steht in der Karte
+            const room = plot.toPx(plot.bounds.xMax, 0)[0] - plot.toPx(w.t, 0)[0];
+            plot.text(w.t, w.B, room > 225 ? `${tr('infl')}: t = ${N(w.t, 3)}` : `t = ${N(w.t, 3)}`, { color: COLS.logistic(), size: 12, weight: 'bold', offset: [10, 12], align: 'left', halo: true });
             // Wendetangente
             plot.line([w.t, w.B], [w.t + 1, w.B + w.rate], { color: withAlpha(COLS.logistic(), 0.45), width: 1.4, dash: [6, 4] });
           }
@@ -633,24 +661,17 @@ export default defineSimulation({
         }
       }
       plot.end();
-      // Legende (Vergleich)
+      // Legende (Vergleich) über dem Diagramm
       if (p.mode === 'compare') {
         const gg = surface.g;
-        let lx = R.x + 70;
-        let ly = R.y + 18;
         gg.save();
         gg.font = `700 12px ${t.font}`;
+        gg.textAlign = 'left';
         gg.textBaseline = 'middle';
-        for (const kd of KINDS) {
-          const w = gg.measureText(NAMES[kd][ctx.lang]).width + 36;
-          if (lx + w > R.x + R.w - 60 && lx > R.x + 70) {
-            lx = R.x + 70;
-            ly += 16;
-          }
+        for (const { kd, x, y } of legend(R)) {
           gg.fillStyle = COLS[kd]();
-          gg.fillRect(lx, ly - 2, 16, 4);
-          gg.fillText(NAMES[kd][ctx.lang], lx + 21, ly);
-          lx += gg.measureText(NAMES[kd][ctx.lang]).width + 36;
+          gg.fillRect(x, y - 2, 16, 4);
+          gg.fillText(NAMES[kd][ctx.lang], x + 21, y);
         }
         gg.restore();
       }
@@ -673,13 +694,13 @@ export default defineSimulation({
         if (Number.isFinite(B)) ratePlot.point(B, rate(kind(), pr, B), { color: COLS[kind()](), radius: 5 });
       }
       ratePlot.end();
-      textAt(g, tr('rateTitle'), R.x + 70, R.y + 16, t.muted);
+      textAt(g, tr('rateTitle'), R.x + 14, R.y + 16, t.muted);
     }
 
     function textAt(g: CanvasRenderingContext2D, s: string, x: number, y: number, col: string): void {
       g.save();
       // Platz bis zu den Zoom-Knöpfen rechts
-      const maxW = Math.max(60, surface.width - x - 90);
+      const maxW = Math.max(60, surface.width - x - 16);
       let size = 12;
       g.font = `700 ${size}px ${th().font}`;
       while (size > 9 && g.measureText(s).width > maxW) {
@@ -708,10 +729,7 @@ export default defineSimulation({
     function segLine(g: CanvasRenderingContext2D, segs: Seg[], x: number, y: number, maxW: number, size: number, alpha = 1): number {
       let s = size;
       const width = (z: number) =>
-        segs.reduce((sum, sg) => {
-          g.font = `${sg.w ?? 500} ${z}px ${th().font}`;
-          return sum + g.measureText(sg.s).width;
-        }, 0);
+        raiseSplit(segs).reduce((sum, sg) => sum + measureRich(g, sg.up ? `^(${sg.s})` : sg.s, { size: z, family: th().font, weight: sg.w ?? 500, color: '' }), 0);
       while (s > 10.5 && width(s) > maxW) s -= 0.5;
       g.save();
       g.globalAlpha *= alpha;
@@ -719,17 +737,17 @@ export default defineSimulation({
       g.textAlign = 'left';
       let cx = x;
       let cy = y;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
-        for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
-          const ww = g.measureText(wd).width;
-          if (cx + ww > x + maxW && cx > x + 20) {
+      for (const sg of raiseSplit(segs)) {
+        const style = { size: s, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text };
+        const lift = (t: string) => (sg.up ? `^(${t})` : t);
+        for (const wd of measureRich(g, lift(sg.s), style) > maxW * 0.5 ? protectRaised(sg.s).match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
+          const w = measureRich(g, lift(wd), style);
+          if (cx + w > x + maxW && cx > x + 20) {
             cx = x + 12;
             cy += s * 1.4;
           }
-          g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
-          cx += ww;
+          rich(g, lift(wd), cx, cy, style);
+          cx += w;
         }
       }
       g.restore();
@@ -1455,6 +1473,9 @@ export default defineSimulation({
     /* Ergebnisse und Ablauf                                           */
     /* -------------------------------------------------------------- */
 
+    /** Formel-Messwert mit echten Hochzahlen. */
+    const formulaOut = (key: string, value: string) => ctx.readout(key, { html: htmlRich(value) });
+
     function updateReadouts(): void {
       if (p.mode === 'puzzle') {
         ['formula', 'rec', 'dgl', 'key'].forEach((k) => ctx.readout(k, null));
@@ -1462,25 +1483,25 @@ export default defineSimulation({
       }
       if (p.mode === 'apps') {
         if (p.sc === 'interest') {
-          ctx.readout('formula', `K(n) = ${NUMS(p.K0, 0)} · ${NUMS(1 + p.pz / 100, 4)}ⁿ`);
-          ctx.readout('rec', `Kₙ₊₁ = ${NUMS(1 + p.pz / 100, 4)} · Kₙ`);
+          formulaOut('formula', `K(n) = ${NUMS(p.K0, 0)} · ${NUMS(1 + p.pz / 100, 4)}ⁿ`);
+          formulaOut('rec', `Kₙ₊₁ = ${NUMS(1 + p.pz / 100, 4)} · Kₙ`);
           ctx.readout('dgl', null);
           ctx.readout('key', `K(${p.yrs}) = ${NUMS(compound(p.K0, p.pz, p.yrs), 2)} €`);
         } else if (p.sc === 'drug') {
           ctx.readout('formula', null);
-          ctx.readout('rec', `Bₙ₊₁ = ${NUMS(keepFraction(p.hl, p.tau), 3)} · Bₙ + ${NUMS(p.dose, 0)}`);
+          formulaOut('rec', `Bₙ₊₁ = ${NUMS(keepFraction(p.hl, p.tau), 3)} · Bₙ + ${NUMS(p.dose, 0)}`);
           ctx.readout('dgl', null);
           ctx.readout('key', `${NUMS(steadyTrough(p.dose, p.hl, p.tau), 0)} … ${NUMS(steadyPeak(p.dose, p.hl, p.tau), 0)} mg`);
         } else if (p.sc === 'rumor') {
           ctx.readout('formula', null);
-          ctx.readout('rec', `Iₙ₊₁ = Iₙ + ${NUMS(p.kr, 2)} · Iₙ · (N − Iₙ)/N`);
+          formulaOut('rec', `Iₙ₊₁ = Iₙ + ${NUMS(p.kr, 2)} · Iₙ · (N − Iₙ)/N`);
           ctx.readout('dgl', null);
           const r = rumor(p.N, 2, p.kr, 200);
           ctx.readout('key', `${ctx.t('rumHalf')} ${r.findIndex((v) => v >= p.N / 2)} ${ctx.t('days')}`);
         } else {
-          ctx.readout('formula', `T(t) = ${NUMS(p.Tr, 0)} + ${NUMS(p.T0 - p.Tr, 0)} · e^(−${NUMS(p.kc, 3)}·t)`);
+          formulaOut('formula', `T(t) = ${NUMS(p.Tr, 0)} + ${NUMS(p.T0 - p.Tr, 0)} · e^(−${NUMS(p.kc, 3)}·t)`);
           ctx.readout('rec', null);
-          ctx.readout('dgl', `T′ = −${NUMS(p.kc, 3)} · (T − ${NUMS(p.Tr, 0)})`);
+          formulaOut('dgl', `T′ = −${NUMS(p.kc, 3)} · (T − ${NUMS(p.Tr, 0)})`);
           const reach = coolingTime(p.T0, p.Tr, p.kc, p.Tt);
           ctx.readout('key', reach === null ? ctx.t('never') : `${ctx.t('coolReach')} ${NUMS(reach, 1)} min`);
         }
@@ -1489,9 +1510,9 @@ export default defineSimulation({
       const pr = params();
       const kd = p.mode === 'compare' ? 'logistic' : kind();
       const f = formulas(kd, pr);
-      ctx.readout('formula', f.ex);
-      ctx.readout('rec', f.rec);
-      ctx.readout('dgl', f.dgl);
+      formulaOut('formula', f.ex);
+      formulaOut('rec', f.rec);
+      formulaOut('dgl', f.dgl);
       const kv = keyValues(kd, pr)[0];
       ctx.readout('key', kv ? `${kv.label}: ${kv.value}` : '–');
     }
