@@ -288,7 +288,7 @@ export const MOLECULES: Readonly<Record<MoleculeId, Molecule>> = {
     lone: [unit([0, 0.55, 0.8]), unit([0, 0.55, -0.8])],
     dipole: 1.85,
     shape: L('gewinkelt', 'bent'),
-    note: L('Gewinkelt: Die beiden O–H-Dipole zeigen schräg nach oben, ihre Summe heben sich nicht auf.', 'Bent: the two O–H dipoles point obliquely upwards; they do not cancel.'),
+    note: L('Gewinkelt: Die beiden O–H-Dipole zeigen schräg nach oben, ihre Summe hebt sich nicht auf.', 'Bent: the two O–H dipoles point obliquely upwards; they do not cancel.'),
   },
   nh3: {
     id: 'nh3',
