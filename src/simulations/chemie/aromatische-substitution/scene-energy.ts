@@ -76,7 +76,17 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     if (it.id !== 'sub') v.hit(`ep-${it.id}`, { x: lx - 4, y: ly - 4, w: w, h: 24 }, it.text);
     lx += w + 10;
   });
-  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 48 };
+  // Namen in einer eigenen Zeile unterhalb der Achse; passt einer nicht in seine Spalte,
+  // wird er auf zwei Zeilen verteilt (Handy, Englisch) und das Diagramm etwas niedriger
+  const states = main.filter((stage) => stage.kind === 'state' && stage.label);
+  const step = (c.w - 62) / states.length;
+  const names = states.map((stage) => {
+    const name = loc(v, stage.label!);
+    const size = measure(v, name, 12, 500) <= step - 5 ? 12 : 11;
+    return { size, lines: wrap(v, name, step - 5, size, 500) };
+  });
+  const extra = 13 * (Math.max(...names.map((n) => n.lines.length)) - 1);
+  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 48 - extra };
   const at = drawProfile(v, pr, {
     stages: main,
     second: second ?? undefined,
@@ -87,15 +97,9 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     hitPrefix: 'pf',
     selected: s.selectedSecond ? null : s.selected,
   });
-  // Namen in einer eigenen Zeile unterhalb der Achse.
-  const states = main.filter((stage) => stage.kind === 'state' && stage.label);
   const xStart = pr.x + 30;
-  const step = (pr.w - 46) / states.length;
-  states.forEach((stage, i) => {
-    const name = loc(v, stage.label!);
-    // passt der Name nicht in seine Spalte, wird er auf zwei Zeilen verteilt (Handy, Englisch)
-    const size = measure(v, name, 12, 500) <= step - 5 ? 12 : 11;
-    wrap(v, name, step - 5, size, 500).forEach((ln, k) => label(v, ln, xStart + step * (i + 0.5), pr.y + pr.h + 3 + k * 13, { size, align: 'center', color: v.th.text }));
+  names.forEach(({ size, lines }, i) => {
+    lines.forEach((ln, k) => label(v, ln, xStart + step * (i + 0.5), pr.y + pr.h + 3 + k * 13, { size, align: 'center', color: v.th.text }));
   });
   // Tippflächen für den zweiten Weg (nur dort, wo er abweicht)
   if (second) {
