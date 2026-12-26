@@ -291,7 +291,7 @@ export default defineSimulation({
     let lay = computeLayout();
     const HIDDEN: Rect = { x: -10, y: -10, w: 1, h: 1 };
     const plotOpts = { equalAspect: false, pan: false, zoom: false, controls: false } as const;
-    const plotT = new Plot(surface, { ...plotOpts, x: [0, 10], y: [-10, 10], region: () => lay.time, xAxis: { label: ctx.t('axisT') }, yAxis: { label: '', numbers: false } });
+    const plotT = new Plot(surface, { ...plotOpts, x: [0, 10], y: [-10, 10], region: () => lay.time, xAxis: { label: ctx.t('axisT'), numbers: false }, yAxis: { label: '', numbers: false } });
     const plotR = new Plot(surface, { ...plotOpts, x: [0, F_MAX], y: [0, 40], region: () => lay.res, xAxis: { label: ctx.t('axisF') }, yAxis: { label: '', numbers: false } });
     const plotP = new Plot(surface, { ...plotOpts, x: [0, F_MAX], y: [0, 180], region: () => lay.phase ?? HIDDEN, xAxis: { label: ctx.t('axisF') }, yAxis: { label: '', numbers: false } });
 
@@ -599,7 +599,11 @@ export default defineSimulation({
       const my = Math.min(cy + Rs + (sm ? 46 : 60) + re, r.y + r.h - re - (sm ? 26 : 34));
       const cardTop = cy + Rs + (sm ? 26 : 34);
       const cardRight = mx - re - (sm ? 30 : 40);
-      const card: Rect = { x: r.x + pad, y: cardTop, w: Math.max(80, cardRight - r.x - pad), h: Math.max(60, r.y + r.h - pad - cardTop) };
+      let card: Rect = { x: r.x + pad, y: cardTop, w: Math.max(80, cardRight - r.x - pad), h: Math.max(60, r.y + r.h - pad - cardTop) };
+      // Handy: rechts neben Motor und Erreger ist viel Platz, unter dem Rad fast keiner
+      const sideX = mx + Math.max((re * 2 + 18) / 2, 30) + 10;
+      const sideW = r.x + r.w - pad - sideX;
+      if (lay.tall && sideW >= 110) card = { x: sideX, y: top + 8, w: sideW, h: Math.min(r.y + r.h - pad - top - 8, sideW * 1.3) };
       return { r, small: sm, cx, cy, Rs, Rw: Rs - (sm ? 22 : 26), lever, mx, my, re, card };
     }
 
@@ -978,7 +982,7 @@ export default defineSimulation({
       roundRect(g, g0.mx - box / 2, g0.my - box / 2, box, box, 8);
       g.fill();
       g.restore();
-      text(g, ctx.t('motor'), g0.mx, g0.my + box / 2 + (sm ? 9 : 11), { font: `600 ${sm ? 10 : 11}px ${theme.font}`, color: theme.muted });
+      text(g, ctx.t('motor'), g0.mx, g0.my + box / 2 + (sm ? 9 : 11), { font: `600 11px ${theme.font}`, color: theme.muted });
       // Exzenterscheibe (dreht)
       const dr = g0.re + (sm ? 7 : 9);
       const disk = g.createRadialGradient(g0.mx - dr * 0.3, g0.my - dr * 0.3, 2, g0.mx, g0.my, dr);
@@ -1026,7 +1030,7 @@ export default defineSimulation({
       g.beginPath();
       g.arc(lx, ly, sm ? 4 : 5, 0, TAU);
       g.fill();
-      richText(ctx.t('erreger'), lx + 2, ly - (sm ? 12 : 14), sm ? 10.5 : 11.5, eColor(), 'center');
+      richText(ctx.t('erreger'), lx + 2, ly - (sm ? 12 : 14), sm ? 11 : 11.5, eColor(), 'center');
     }
 
     function drawPhasor(g0: Geo): void {
@@ -1088,7 +1092,7 @@ export default defineSimulation({
       g.fill();
       // Beschriftungen an den Spitzen
       const lab = (a: number, len: number, str: string, color: string) => {
-        const fsz = sm ? 10.5 : 11.5;
+        const fsz = sm ? 11 : 11.5;
         // kurzer Zeiger (kleine Amplitude): Schrift mindestens so weit hinaus, dass sie Mitte und Achse freilässt
         const hw = richWidth(str, fsz) / 2;
         const dist = Math.max(len + 12, hw * Math.abs(Math.cos(a)) + (fsz / 2 + 2) * Math.abs(Math.sin(a)) + 10);
@@ -1097,7 +1101,7 @@ export default defineSimulation({
         // kurzer, fast waagerechter Zeiger: Schrift über bzw. unter die Achse statt auf sie
         const off = fsz / 2 + 4;
         if (len < R * 0.3 && Math.abs(ly - cy) < off) ly = cy + (Math.sin(a) >= 0 ? -off : off);
-        richText(str, clamp(lx, R0.x + 22, R0.x + R0.w - 22), clamp(ly, R0.y + 26, R0.y + R0.h - footer), fsz, color, 'center');
+        richText(str, clamp(lx, R0.x + hw + 5, R0.x + R0.w - hw - 5), clamp(ly, R0.y + 26, R0.y + R0.h - footer), fsz, color, 'center');
       };
       lab(aE, lenE, ctx.t('erreger'), eColor());
       if (live) lab(aR, lenR, ctx.t('rad'), radColor());
@@ -1173,6 +1177,19 @@ export default defineSimulation({
       for (const v of ticks) plot.textPx(gutter - 6, plot.py(v), `${fmt.num(v, dec)}${suffix}`, { color: theme.muted, size: 12, align: 'right', baseline: 'middle' });
     }
 
+    /** Verlauf aus der Ruhe über die Dauer W (nur für die blasse Vorschau). */
+    function previewRun(W: number): { t: number; phi: number }[] {
+      const d = drive();
+      const out: { t: number; phi: number }[] = [];
+      let q: State = [0, 0];
+      const h = W / 1200;
+      for (let k = 0; k <= 1200; k++) {
+        out.push({ t: k * h, phi: q[0] });
+        q = step(d, k * h, q, h);
+      }
+      return out;
+    }
+
     function drawTime(R0: Rect, dt: number): void {
       const plot = plotT;
       const theme = ctx.theme;
@@ -1183,26 +1200,39 @@ export default defineSimulation({
       let mx = p.amp;
       const i0 = hist.t.findIndex((tt) => tt >= t0 - 0.2);
       for (let i = Math.max(0, i0); i < hist.phi.length; i++) mx = Math.max(mx, Math.abs(hist.phi[i]!) / DEG);
+      const preview = !ctx.locked && !ctx.hidden && p.theory && !ctx.clock.playing && t === 0 && !broken && !auto ? previewRun(W) : null;
+      if (preview) for (const q of preview) mx = Math.max(mx, Math.abs(q.phi) / DEG);
       // nach einem Zeitsprung ist der Verlauf noch kurz: die eingeschwungene Amplitude gleich mit einplanen
       mx = Math.max(mx, Math.abs(s[0]) / DEG, steady ? liveAmp / DEG : 0);
       const target = Math.max(6, Math.min(140, mx * 1.2));
-      rangeT = prefersReducedMotion() ? target : rangeT + (target - rangeT) * Math.min(1, dt * 4);
+      rangeT = preview || prefersReducedMotion() ? target : rangeT + (target - rangeT) * Math.min(1, dt * 4);
       if (Math.abs(rangeT - target) < 0.05) rangeT = target;
-      plot.setRangePadded([t0, t0 + W], [-rangeT, rangeT], { left: sm ? 38 : 44, right: 10, top: 8, bottom: 6 });
+      plot.setRangePadded([t0, t0 + W], [-rangeT, rangeT], { left: sm ? 38 : 44, right: 10, top: 8, bottom: 18 });
       const g = plot.begin();
       plot.grid({ minor: false });
       const p10 = 10 ** Math.floor(Math.log10(rangeT / 1.2));
       const stepY = [5, 2, 1].map((f) => f * p10).find((v) => v <= rangeT / 1.2) ?? p10;
       const ticks = [-2, -1, 1, 2].map((k) => k * stepY).filter((v) => Math.abs(v) < rangeT * 0.95);
       const gutter = plot.px(t0);
-      // läuft das Fenster mit, steht am linken Rand die „0“ der y-Achse: die t-Zahl dort weglassen
-      plot.axes(t0 > 0 ? { blocked: [{ x: gutter - 2, y: plot.py(0), w: 14, h: 22 }] } : undefined);
+      plot.axes();
       if (t0 > 0) plot.vline(t0, { color: theme.axis, width: 1.5 });
       yTicks(plot, gutter, t0 > 0 ? [...ticks, 0] : ticks, 0);
       // Belastungsgrenze
       if (rangeT > 100) for (const sg of [-1, 1]) plot.hline(sg * 120, { color: red(), width: 1.4, dash: [6, 4], alpha: 0.8 });
       // Kurven
       const r = plot.rect;
+      // Blasse Vorschau nur vor dem Start und nie, wenn Werte verdeckt oder gesperrt sind
+      if (preview) {
+        const d = drive();
+        const pe: [number, number][] = [];
+        const pr: [number, number][] = [];
+        for (const q of preview) {
+          pe.push([q.t, driveAngle(d, q.t) / DEG]);
+          pr.push([q.t, q.phi / DEG]);
+        }
+        plot.polyline(pe, { color: eColor(), width: 1.6, dash: [3, 5], alpha: 0.4 });
+        plot.polyline(pr, { color: radColor(), width: 2, dash: [7, 5], alpha: 0.4 });
+      }
       const start = Math.max(0, i0);
       const count = hist.t.length - start;
       const stride = Math.max(1, Math.floor(count / (r.w * 1.5)));
@@ -1245,10 +1275,23 @@ export default defineSimulation({
       g.stroke();
       g.setLineDash([]);
       text(g, ctx.t('erreger'), lx + 18, ly + 0.5, { font: `700 ${fs}px ${theme.font}`, color: eColor(), align: 'left' });
-      // Zustand
-      const st = broken ? null : steady ? ctx.t('steady') : ctx.t('settling');
-      if (st && r.w > 300) richText(st, r.x + r.w - 10, r.y + r.h - 12, fs, steady ? theme.series[2]! : theme.muted, 'right', true, 700);
+      // Zustand (oben rechts neben der Legende, sonst unten)
+      // vor dem Start läuft noch nichts ein: an der Stelle steht „Vorschau“
+      const st = broken ? null : preview ? (ctx.lang === 'de' ? 'Vorschau' : 'Preview') : steady ? ctx.t('steady') : ctx.t('settling');
+      if (st && (r.w > 300 || preview)) {
+        const top = lx + g.measureText(ctx.t('erreger')).width + 40 + richWidth(st, fs) < r.x + r.w;
+        // „Vorschau“ direkt hinter der Legende, rechts oben weicht „t in s“ hin
+        if (preview) richText(st, lx + 18 + richWidth(ctx.t('erreger'), fs) + 14, ly, fs, theme.muted, 'left', true, 600);
+        else richText(st, r.x + r.w - 10, top ? ly : r.y + r.h - 8, fs, steady ? theme.series[2]! : theme.muted, 'right', true, 700);
+      }
       plot.end();
+      // Zeit-Zahlen unter den Kurven
+      const perS = plot.px(1) - plot.px(0);
+      const tStep = [0.5, 1, 2, 5, 10, 20, 50].find((v) => v * perS >= 40) ?? 100;
+      for (let v = Math.ceil(t0 / tStep) * tStep; v <= t0 + W; v += tStep) {
+        const x = plot.px(v);
+        if (x > r.x + 10 && x < r.x + r.w - 10) text(g, fmt.num(v, 1), x, plot.py(-rangeT) + 9, { font: `500 11px ${theme.font}`, color: theme.muted });
+      }
       frame(R0);
     }
 
@@ -1301,6 +1344,11 @@ export default defineSimulation({
       const r = plot.rect;
       chip(r, plot.px(0) + 6, ctx.t('chipAmp'), radColor());
       if (!points.length && !showAmpTheory()) {
+        const g = surface.g;
+        const bw = Math.min(r.w - 8, Math.max(richWidth(ctx.t('empty'), 13, 600), richWidth(ctx.t('emptyHint'), 12, 400)) + 20);
+        g.fillStyle = theme.dark ? 'rgba(16,22,31,0.94)' : 'rgba(255,255,255,0.95)';
+        roundRect(g, Math.min(r.x + r.w - bw - 4, r.x + r.w / 2 + 16 - bw / 2), r.y + r.h * 0.45 - 17, bw, 44, 8);
+        g.fill();
         plot.textPx(r.x + r.w / 2 + 16, r.y + r.h * 0.45, ctx.t('empty'), { color: theme.muted, size: 13, weight: '600', align: 'center' });
         plot.textPx(r.x + r.w / 2 + 16, r.y + r.h * 0.45 + 18, ctx.t('emptyHint'), { color: theme.muted, size: 12, align: 'center' });
       }
