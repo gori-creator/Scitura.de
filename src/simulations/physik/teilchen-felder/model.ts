@@ -1,12 +1,66 @@
 /**
  * Geladene Teilchen in Feldern: Beschleunigung im Längsfeld, Ablenkung im
- * Querfeld, Millikan-Versuch, Zyklotron und Hall-Effekt.
+ * Querfeld, Millikan-Versuch, Zyklotron, Hall-Effekt, Massenspektrometer,
+ * Schraubenbahn, Fadenstrahlrohr und Oszilloskop.
+ *
+ * Konstanten: CODATA 2018 (e exakt nach der SI-Definition). Alle Rechnungen
+ * sind nichtrelativistisch, sofern nicht anders gesagt.
  */
+import { seededRandom } from '../../../sim-core';
 
 export const E = 1.602176634e-19;
 export const ME = 9.1093837e-31;
 export const MP = 1.67262192e-27;
 export const G = 9.81;
+/** Lichtgeschwindigkeit im Vakuum (exakt). */
+export const C = 299792458;
+/** Masse des Alphateilchens (CODATA 2018). */
+export const MA = 6.6446573e-27;
+
+export type ParticleId = 'e' | 'p' | 'a';
+
+export interface Particle {
+  id: ParticleId;
+  /** Ladung mit Vorzeichen in C */
+  q: number;
+  /** Masse in kg */
+  m: number;
+}
+
+export const PARTICLES: Record<ParticleId, Particle> = {
+  e: { id: 'e', q: -E, m: ME },
+  p: { id: 'p', q: E, m: MP },
+  a: { id: 'a', q: 2 * E, m: MA },
+};
+
+export const particleOf = (id: string): Particle => PARTICLES[id === 'p' || id === 'a' ? id : 'e'];
+
+/* ------------------------------------------------------------------ */
+/* Beschleunigung: klassisch und relativistisch                        */
+/* ------------------------------------------------------------------ */
+
+/** Relativistische Endgeschwindigkeit nach der Spannung U: γ = 1 + qU/(mc²). */
+export function speedRelativistic(U: number, q = E, m = ME): number {
+  const gamma = 1 + (Math.abs(q) * U) / (m * C * C);
+  return C * Math.sqrt(1 - 1 / (gamma * gamma));
+}
+
+/** Um welchen Anteil ist die klassische Geschwindigkeit zu groß? */
+export function classicalError(U: number, q = E, m = ME): number {
+  return speedAfter(U, Math.abs(q), m) / speedRelativistic(U, q, m) - 1;
+}
+
+/** Spannung, ab der die klassische Formel um mehr als `limit` zu große Werte liefert (Bisektion). */
+export function voltageForError(limit: number, q = E, m = ME): number {
+  let lo = 1;
+  let hi = 1e9;
+  for (let i = 0; i < 80; i++) {
+    const mid = Math.sqrt(lo * hi);
+    if (classicalError(mid, q, m) > limit) hi = mid;
+    else lo = mid;
+  }
+  return lo;
+}
 
 /** Geschwindigkeit nach Durchlaufen der Spannung U aus der Ruhe: ½ m v² = q U. */
 export function speedAfter(U: number, q = E, m = ME): number {
@@ -21,6 +75,19 @@ export function speedAfter(U: number, q = E, m = ME): number {
 export function deflection(Ud: number, d: number, l: number, v0: number, q = E, m = ME): { yEnd: number; angle: number; k: number } {
   const k = (q * Ud) / (2 * m * d * v0 * v0);
   return { k, yEnd: k * l * l, angle: Math.atan(2 * k * l) };
+}
+
+/**
+ * Ablenkung am Schirm, der `D` hinter dem Ende der Platten steht: Nach den Platten
+ * fliegt das Teilchen geradeaus weiter. Vorzeichen: positiv = zur oberen Platte.
+ * Die obere Platte ist bei Ud > 0 positiv.
+ */
+export function screenDeflection(Ud: number, d: number, l: number, D: number, U: number, q: number): { atEnd: number; atScreen: number } {
+  // Elektronen (q < 0) werden zur positiven Platte gezogen; die Kanone ist für
+  // positive Teilchen umgepolt, die Beschleunigung nutzt den Betrag von q.
+  const s = q < 0 ? 1 : -1;
+  const atEnd = (s * Ud * l * l) / (4 * d * U);
+  return { atEnd, atScreen: atEnd * (1 + (2 * D) / l) };
 }
 
 /** Öltröpfchen (Radius r, Dichte ρ) schwebt bei U: q · U / d = m · g. Liefert die Ladung. */
@@ -38,6 +105,56 @@ export function floatVoltage(r: number, rho: number, n: number, d: number, g = G
 /** Zyklotron: Bahnradius r = m v / (q B), Umlauffrequenz f = q B / (2π m) – unabhängig von v. */
 export function cyclotron(B: number, v: number, q = E, m = MP): { r: number; f: number } {
   return { r: (m * v) / (q * B), f: (q * B) / (2 * Math.PI * m) };
+}
+
+export interface Droplet {
+  /** Zahl der Elementarladungen (die man im Versuch erst bestimmen will) */
+  n: number;
+  /** gemessene Ladung in C, mit Messfehlern */
+  q: number;
+}
+
+/**
+ * Messreihe mit vielen Tröpfchen (Modelldaten, reproduzierbar): jede Ladung ist
+ * ein Vielfaches von e mit einem Messfehler von höchstens 4 %, aber höchstens
+ * 0,2 e (sonst wären benachbarte Stufen nicht mehr zu unterscheiden).
+ */
+export function dropletSeries(count: number, seed = 7): Droplet[] {
+  const r = seededRandom(seed);
+  return Array.from({ length: count }, () => {
+    const n = 1 + Math.floor(r() * 6);
+    const err = (r() - 0.5) * 2 * Math.min(0.04, 0.2 / n);
+    return { n, q: n * E * (1 + err) };
+  });
+}
+
+/** Zyklotron: Energie nach `turns` Umläufen (zwei Spaltdurchgänge je Umlauf). */
+export function cyclotronEnergy(turns: number, Uz: number, q = E): number {
+  return 2 * turns * q * Uz;
+}
+
+/** Größte Energie am Duantenrand mit Radius R: E = (qBR)² / 2m (nichtrelativistisch). */
+export function cyclotronMaxEnergy(B: number, R: number, q = E, m = MP): number {
+  return (q * B * R) ** 2 / (2 * m);
+}
+
+/** Faktor γ = 1 + E_kin/(mc²): um ihn sinkt die Umlauffrequenz bei schnellen Teilchen. */
+export function gammaOf(Ekin: number, m = MP): number {
+  return 1 + Ekin / (m * C * C);
+}
+
+/** Driftgeschwindigkeit der Ladungsträger: v = I / (n·q·b·d). */
+export function driftSpeed(I: number, n: number, b: number, d: number, q = E): number {
+  return I / (n * q * b * d);
+}
+
+/**
+ * Vorzeichen der Hall-Spannung (oben gegen unten), Strom nach rechts, B in die
+ * Ebene: Elektronen und Löcher werden beide nach oben abgelenkt, deshalb wird
+ * die Oberseite bei Elektronen negativ (−1) und bei Löchern positiv (+1).
+ */
+export function hallSign(carrier: 'n' | 'p'): 1 | -1 {
+  return carrier === 'p' ? 1 : -1;
 }
 
 /** Hall-Spannung U_H = B · I / (n · e · d) (d: Dicke des Plättchens in Feldrichtung). */
@@ -110,6 +227,17 @@ export function spectrometerRadius(A: number, v: number, B: number, charge = 1):
   return (A * U_MASS * v) / (charge * E * B);
 }
 
+/** Kraftrichtung im Wien-Filter: Ionen, die schneller als v₀ sind, biegt das Magnetfeld ab, langsamere das elektrische. */
+export function filterFate(v: number, v0: number): 'mag' | 'pass' | 'el' {
+  if (Math.abs(v - v0) <= 1e-9 * v0) return 'pass';
+  return v > v0 ? 'mag' : 'el';
+}
+
+/** Abstand der Auftreffpunkte zweier einfach geladener Isotope (m). */
+export function isotopeGap(A1: number, A2: number, v: number, B: number): number {
+  return Math.abs(2 * (spectrometerRadius(A2, v, B) - spectrometerRadius(A1, v, B)));
+}
+
 /* ------------------------------------------------------------------ */
 /* Schraubenbahn (Polarlicht)                                          */
 /* ------------------------------------------------------------------ */
@@ -120,240 +248,10 @@ export function spectrometerRadius(A: number, v: number, B: number, charge = 1):
  */
 export function helix(v: number, alphaDeg: number, B: number, q = E, m = ME): { r: number; pitch: number; T: number } {
   const a = (alphaDeg * Math.PI) / 180;
+  // cos 90° ist in Gleitkommazahlen nicht genau 0: sonst entstünde eine winzige Ganghöhe
+  const along = alphaDeg === 90 ? 0 : Math.cos(a);
   const T = (2 * Math.PI * m) / (q * B);
-  return { r: (m * v * Math.sin(a)) / (q * B), pitch: v * Math.cos(a) * T, T };
-}
-
-/* ------------------------------------------------------------------ */
-/* Übung                                                               */
-/* ------------------------------------------------------------------ */
-
-export type Loc = { de: string; en: string };
-export type TaskKind = 'speed' | 'force' | 'millikan' | 'radius' | 'hall' | 'direction' | 'em' | 'circle';
-
-export interface FieldTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  /** zulässige relative Abweichung (0 = genau) */
-  tol: number;
-  choices: Loc[] | null;
-  solution: Loc;
-}
-
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Zahl mit Dezimalkomma (de) bzw. Punkt (en). */
-export function numText(x: number, lang: 'de' | 'en', d = 2): string {
-  const s = String(Math.round(x * 10 ** d) / 10 ** d);
-  return lang === 'de' ? s.replace('.', ',') : s;
-}
-
-/** Übungsaufgabe Nummer n (gleiche Nummer → gleiche Aufgabe). */
-export function makeTask(n: number): FieldTask {
-  const r = rng(n * 43 + 11);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['speed', 'direction', 'force', 'millikan', 'radius', 'hall', 'em', 'circle'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  const nt = numText;
-  if (kind === 'speed') {
-    const U = pick([100, 250, 500, 1000, 2000]);
-    const v = speedAfter(U) / 1e6;
-    return {
-      kind,
-      text: {
-        de: `Ein Elektron wird mit U = ${U} V beschleunigt. Wie schnell ist es danach, in 1000 km/s (also 10⁶ m/s)?`,
-        en: `An electron is accelerated through U = ${U} V. How fast is it afterwards, in 1000 km/s (i.e. 10⁶ m/s)?`,
-      },
-      answer: v,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `v = √(2eU/m) ≈ ${nt(v, 'de', 1)} · 10⁶ m/s`, en: `v = √(2eU/m) ≈ ${nt(v, 'en', 1)} · 10⁶ m/s` },
-    };
-  }
-  if (kind === 'direction') {
-    const items: [Loc, number, Loc][] = [
-      [
-        {
-          de: 'Ein Elektron fliegt zwischen zwei Platten; oben ist die Plus-Platte. Wohin wird es abgelenkt?',
-          en: 'An electron flies between two plates; the top plate is positive. Where is it deflected?',
-        },
-        1,
-        { de: 'Elektronen sind negativ und werden von der Plus-Platte angezogen.', en: 'Electrons are negative and are attracted by the positive plate.' },
-      ],
-      [
-        {
-          de: 'Ein Proton fliegt zwischen zwei Platten; oben ist die Plus-Platte. Wohin wird es abgelenkt?',
-          en: 'A proton flies between two plates; the top plate is positive. Where is it deflected?',
-        },
-        2,
-        { de: 'Protonen sind positiv und werden von der Plus-Platte abgestoßen.', en: 'Protons are positive and are repelled by the positive plate.' },
-      ],
-      [
-        {
-          de: 'Ein Neutron fliegt zwischen zwei Platten; oben ist die Plus-Platte. Wohin wird es abgelenkt?',
-          en: 'A neutron flies between two plates; the top plate is positive. Where is it deflected?',
-        },
-        3,
-        { de: 'Neutronen sind ungeladen – das Feld wirkt nicht auf sie.', en: 'Neutrons have no charge – the field does not act on them.' },
-      ],
-    ];
-    const [t, a, sol] = pick(items);
-    return {
-      kind,
-      text: t,
-      answer: a,
-      tol: 0,
-      choices: [
-        { de: 'nach oben', en: 'upwards' },
-        { de: 'nach unten', en: 'downwards' },
-        { de: 'gar nicht', en: 'not at all' },
-      ],
-      solution: sol,
-    };
-  }
-  if (kind === 'force') {
-    const B = pick([0.1, 0.2, 0.5]);
-    const v6 = pick([1, 2, 5]);
-    const F = (E * v6 * 1e6 * B) / 1e-14;
-    return {
-      kind,
-      text: {
-        de: `Ein Elektron fliegt mit ${v6} · 10⁶ m/s senkrecht durch ein Magnetfeld mit B = ${nt(B, 'de')} T. Wie groß ist die Lorentzkraft in 10⁻¹⁴ N?`,
-        en: `An electron flies at ${v6} · 10⁶ m/s perpendicular through a magnetic field with B = ${nt(B, 'en')} T. What is the Lorentz force in 10⁻¹⁴ N?`,
-      },
-      answer: F,
-      tol: 0.02,
-      choices: null,
-      solution: { de: `F = e·v·B ≈ ${nt(F, 'de', 2)} · 10⁻¹⁴ N`, en: `F = e·v·B ≈ ${nt(F, 'en', 2)} · 10⁻¹⁴ N` },
-    };
-  }
-  if (kind === 'millikan') {
-    const k = pick([2, 3, 4, 5]);
-    const q = k * 1.6;
-    return {
-      kind,
-      text: {
-        de: `Im Millikan-Versuch misst man für ein Tröpfchen die Ladung q = ${nt(q, 'de', 1)} · 10⁻¹⁹ C. Wie viele Elementarladungen trägt es? (e = 1,6 · 10⁻¹⁹ C)`,
-        en: `In the Millikan experiment a droplet has the charge q = ${nt(q, 'en', 1)} · 10⁻¹⁹ C. How many elementary charges does it carry? (e = 1.6 · 10⁻¹⁹ C)`,
-      },
-      answer: k,
-      tol: 0,
-      choices: null,
-      solution: { de: `${nt(q, 'de', 1)} : 1,6 = ${k}. Ladung tritt nur in ganzen Vielfachen von e auf.`, en: `${nt(q, 'en', 1)} / 1.6 = ${k}. Charge only occurs in whole multiples of e.` },
-    };
-  }
-  if (kind === 'radius') {
-    const B = pick([0.5, 1]);
-    const v6 = pick([1, 2, 4]);
-    const rcm = ((MP * v6 * 1e6) / (E * B)) * 100;
-    return {
-      kind,
-      text: {
-        de: `Ein Proton fliegt mit ${v6} · 10⁶ m/s senkrecht in ein Magnetfeld mit B = ${nt(B, 'de')} T. Wie groß ist der Bahnradius in cm? (r = m·v / (e·B))`,
-        en: `A proton enters a magnetic field with B = ${nt(B, 'en')} T perpendicularly at ${v6} · 10⁶ m/s. What is the radius of its path in cm? (r = m·v / (e·B))`,
-      },
-      answer: rcm,
-      tol: 0.03,
-      choices: null,
-      solution: {
-        de: `r = 1,67 · 10⁻²⁷ kg · ${v6} · 10⁶ m/s : (1,6 · 10⁻¹⁹ C · ${nt(B, 'de')} T) ≈ ${nt(rcm, 'de', 1)} cm`,
-        en: `r = 1.67 · 10⁻²⁷ kg · ${v6} · 10⁶ m/s / (1.6 · 10⁻¹⁹ C · ${nt(B, 'en')} T) ≈ ${nt(rcm, 'en', 1)} cm`,
-      },
-    };
-  }
-  if (kind === 'em') {
-    const U = pick([150, 200, 250]);
-    const Bm = pick([1, 1.2, 1.5]);
-    const r = fadenRadius(U, Bm * 1e-3);
-    const rc = Math.round(r * 1000) / 10;
-    const em = (2 * U) / ((Bm * 1e-3) ** 2 * (rc / 100) ** 2) / 1e11;
-    return {
-      kind,
-      text: {
-        de: `Im Fadenstrahlrohr kreisen Elektronen (U = ${U} V, B = ${nt(Bm, 'de', 1)} mT) auf einer Bahn mit r = ${nt(rc, 'de', 1)} cm. Wie groß ist e/m in 10¹¹ C/kg? (e/m = 2U / (B² r²))`,
-        en: `In the fine-beam tube electrons circle (U = ${U} V, B = ${nt(Bm, 'en', 1)} mT) on a path with r = ${nt(rc, 'en', 1)} cm. What is e/m in 10¹¹ C/kg? (e/m = 2U / (B² r²))`,
-      },
-      answer: em,
-      tol: 0.03,
-      choices: null,
-      solution: {
-        de: `e/m = 2 · ${U} V : ((${nt(Bm, 'de', 1)} · 10⁻³ T)² · (${nt(rc / 100, 'de', 3)} m)²) ≈ ${nt(em, 'de', 2)} · 10¹¹ C/kg`,
-        en: `e/m = 2 · ${U} V / ((${nt(Bm, 'en', 1)} · 10⁻³ T)² · (${nt(rc / 100, 'en', 3)} m)²) ≈ ${nt(em, 'en', 2)} · 10¹¹ C/kg`,
-      },
-    };
-  }
-  if (kind === 'circle') {
-    const q = pick([
-      [
-        {
-          de: 'Im Fadenstrahlrohr wird die Beschleunigungsspannung erhöht. Wie ändert sich der Kreis?',
-          en: 'In the fine-beam tube the accelerating voltage is increased. How does the circle change?',
-        },
-        1,
-      ],
-      [
-        {
-          de: 'Im Fadenstrahlrohr wird der Spulenstrom (also B) erhöht. Wie ändert sich der Kreis?',
-          en: 'In the fine-beam tube the coil current (and so B) is increased. How does the circle change?',
-        },
-        2,
-      ],
-    ] as [Loc, number][]);
-    return {
-      kind,
-      text: q[0],
-      answer: q[1],
-      tol: 0,
-      choices: [
-        { de: 'größer', en: 'larger' },
-        { de: 'kleiner', en: 'smaller' },
-        { de: 'gleich', en: 'the same' },
-      ],
-      solution: {
-        de: 'r = m·v / (e·B): Schnellere Elektronen (mehr Spannung) fliegen größere Kreise, ein stärkeres Feld zwingt sie auf kleinere.',
-        en: 'r = m·v / (e·B): faster electrons (more voltage) fly larger circles, a stronger field forces them onto smaller ones.',
-      },
-    };
-  }
-  return {
-    kind: 'hall',
-    text: {
-      de: `Wo ist die Hall-Spannung bei gleichem Strom und Magnetfeld größer: in einem Kupferplättchen oder in einem Halbleiterplättchen?`,
-      en: 'Where is the Hall voltage larger for the same current and magnetic field: in a copper plate or in a semiconductor plate?',
-    },
-    answer: 2,
-    tol: 0,
-    choices: [
-      { de: 'Kupfer', en: 'copper' },
-      { de: 'Halbleiter', en: 'semiconductor' },
-    ],
-    solution: {
-      de: `U_H = I·B / (n·e·d): Im Halbleiter gibt es viel weniger Ladungsträger (kleines n), sie müssen schneller fließen – die Hall-Spannung ist viel größer.`,
-      en: 'U_H = I·B / (n·e·d): a semiconductor has far fewer charge carriers (small n), they have to move faster – the Hall voltage is much larger.',
-    },
-  };
-}
-
-/** Antwort prüfen: null bei unlesbarer Eingabe. */
-export function checkTask(task: FieldTask, input: string): boolean | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .replace(/[a-zA-Z]+$/, '');
-  if (!/^\d*\.?\d+$/.test(s)) return null;
-  const x = Number(s);
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
+  return { r: (m * v * Math.sin(a)) / (q * B), pitch: v * along * T, T };
 }
 
 /* ------------------------------------------------------------------ */
@@ -366,6 +264,11 @@ export const HELMHOLTZ_K = (0.715 * 4e-7 * Math.PI * 130) / 0.15;
 /** Bahnradius (m) von Elektronen nach der Spannung U im Feld B: r = √(2mU/e) / B. */
 export function fadenRadius(U: number, B: number): number {
   return Math.sqrt((2 * ME * U) / E) / B;
+}
+
+/** Steigung der Geraden r² über U: 2·m / (e·B²). */
+export function fadenSlope(B: number): number {
+  return (2 * ME) / (E * B * B);
 }
 
 /** Spezifische Ladung aus Messwerten: e/m = 2U / (B² r²). */
@@ -387,3 +290,5 @@ export function screenSpot(t: number, saw: boolean, ratio: number, phaseDeg: num
   const y = ay * Math.sin(2 * Math.PI * ratio * t + (phaseDeg * Math.PI) / 180);
   return [x, y];
 }
+
+export { checkTask, makeTask, numText, type FieldTask, type Loc, type TaskKind } from './tasks';

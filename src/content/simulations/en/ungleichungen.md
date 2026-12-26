@@ -24,7 +24,13 @@ If you multiply or divide by a **negative** number, you have to **reverse** the 
 
 $$\begin{aligned} -2x + 4 &\ge 0 && \mid -4 \\ -2x &\ge -4 && \mid :(-2) \quad \text{reverse the sign!} \\ x &\le 2 \end{aligned}$$
 
-Why is that? We know $1 < 2$. Multiplying both sides by $-1$ gives $-1$ and $-2$. On the number line $-1$ lies to the right of $-2$, so $-1 > -2$. Multiplying by a negative number reflects everything at zero, and that reverses the order.
+Adding and subtracting shifts both numbers by the same amount, so the order stays. Subtracting therefore does **not** reverse anything.
+
+Why is multiplying different? We know $1 < 2$. Multiplying both sides by $-1$ gives $-1$ and $-2$. On the number line $-1$ lies to the right of $-2$, so $-1 > -2$. Multiplying by a negative number reflects everything at zero, and that reverses the order. The view **Mirror the number line** shows this step by step.
+
+### Checking the boundary
+
+Substitute three numbers: one below the boundary, the boundary itself and one above. This shows that there is more than one solution, and what separates $>$ from $\ge$: $x > 3$ does not contain $3$, $x \ge 3$ does. So the smallest integer with $x > 3$ is $4$, with $x \ge 3$ it is $3$.
 
 ### Solving graphically
 
@@ -51,6 +57,10 @@ Often two conditions hold at once, for example $-2 < x \le 3$. That means $x > -
 
 Many everyday questions are inequalities: from how many minutes is a flat rate worth it? How many boxes may I load into the lift? Set up the inequality, solve it and round sensibly: for “at most” round down, for “at least” round up (18.3 weeks → 19 weeks).
 
+The **sensible** solution set is often smaller than the calculated one: in $8x + 6 \le 50$ all numbers $x \le 5.5$ satisfy the inequality. But cinema tickets come only whole and not in negative numbers, so only $0, 1, 2, 3, 4, 5$ make sense.
+
+The minimum height for the roller coaster ($128 + 0.5x \ge 140$, so after $24$ months) assumes steady growth. In reality people grow unevenly.
+
 ### Two variables: half-planes
 
 An inequality like $y < 0.5x + 1$ has infinitely many solution points $(x \mid y)$. They all lie **below** the line $y = 0.5x + 1$ – a half-plane. With $<$ and $>$ the line itself is not included (dashed), with $\le$ and $\ge$ it is (solid).
@@ -61,11 +71,17 @@ An inequality like $y < 0.5x + 1$ has infinitely many solution points $(x \mid y
 - [−2x + 4 ≥ 0](?a=-2&b=4&rel=ge&c=0&d=0&t=0): Look for the step where the sign reverses.
 - [Comparing tariffs](?a=0.5&b=2&rel=lt&c=1&d=0&t=6): Tariff A costs €2 plus €0.50 per hour, tariff B costs €1 per hour. From when on is A cheaper?
 - [x + 1 > x](?a=1&b=1&rel=gt&c=1&d=0&t=2): What happens when the lines are parallel?
+- [Mirroring](?mode=spiegeln&sa=1&sb=4&so=mal&sk=-1) and [subtracting](?mode=spiegeln&sa=1&sb=4&so=minus&sk=6): When does the order reverse?
+- [x ≥ 3](?a=1&b=0&rel=ge&c=0&d=3&t=3): Set the sign to > and check 3 again.
 - [Balance](?mode=waage&a=2&b=1&rel=lt&c=0&d=7&t=-4): Press “Try all numbers”.
 - [−2 < x ≤ 3](?mode=doppelt&lo=-2&lr=lt&hi=3&hr=le&op=und) and [x < −3 or x > 4](?mode=doppelt&lo=4&lr=lt&hi=-3&hr=lt&op=oder): What do “and” and “or” look like?
-- [Phone plan](?mode=alltag&sc=handy&mh=60), [saving](?mode=alltag&sc=sparen&ws=10), [lift](?mode=alltag&sc=aufzug&kb=10): Drag the point to the boundary.
+- [Phone plan](?mode=alltag&sc=handy&mh=60), [saving](?mode=alltag&sc=sparen&ws=10), [lift](?mode=alltag&sc=aufzug&kb=10), [roller coaster](?mode=alltag&sc=groesse&gm=12), [cinema tickets](?mode=alltag&sc=kino&kk=3): Drag the point to the boundary.
 - [Half-plane](?mode=halbebene&m=0.5&n=1&rel=lt&px=2&py=1): Which points satisfy $y < 0.5x + 1$?
-- [Practice](?mode=ueben&qn=1): Six kinds of tasks with a score.
+- [Practice](?mode=ueben&qn=1): Twelve kinds of tasks on two levels with a score.
+
+## Related
+
+You can solve equations [on the balance model](../balance-model/). The lines on both sides are [linear functions](../../functions/linear-function/). Several half-planes at once are needed in [linear programming](../linear-programming/).
 
 ## Exercises
 
