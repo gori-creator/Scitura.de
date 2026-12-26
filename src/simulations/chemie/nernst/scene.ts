@@ -351,9 +351,10 @@ export function drawScene(g: CanvasRenderingContext2D, o: SceneOptions): SceneLa
     g.fill();
     g.restore();
   }
-  // Buchsenbezeichnungen über den Buchsen (darunter hängen die Kabel)
-  plateText(g, t, ['COM'], m.com.x, m.com.y - 16, 11);
-  plateText(g, t, ['V'], m.v.x, m.v.y - 16, 11);
+  // Buchsenbezeichnungen über den Buchsen (darunter hängen die Kabel), beim kleinen Gerät außen daneben
+  const small = m.v.x - m.com.x < 80;
+  plateText(g, t, ['COM'], m.com.x - (small ? 26 : 0), m.com.y - (small ? 0 : 16), 11);
+  plateText(g, t, ['V'], m.v.x + (small ? 17 : 0), m.v.y - (small ? 0 : 16), 11);
 
   // Widerstand unter dem Messgerät, parallel zu den Elektroden
   if (o.resistor) {

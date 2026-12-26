@@ -245,9 +245,10 @@ export function drawMeasureScene(g: CanvasRenderingContext2D, r: Box, o: Measure
   // Kabel: schwarz (COM) zum Bezug, rot (V) zur Messhalbzelle
   drawCable(g, jacks.com.x, jacks.com.y, ref.terminal.x, ref.terminal.y, t.dark ? mixColor(t.text, t.bg, 0.25) : '#1b2430', 26);
   drawCable(g, jacks.v.x, jacks.v.y, meas.terminal.x, meas.terminal.y, mixColor(t.series[1]!, '#d02020', 0.5), 26);
-  // Buchsennamen über den Buchsen, das Kabel geht nach unten
-  plateText(g, t, [{ text: 'COM', size: 11 }], jacks.com.x, jacks.com.y - 16);
-  plateText(g, t, [{ text: 'V', size: 11, color: t.series[1]! }], jacks.v.x, jacks.v.y - 16);
+  // Buchsennamen über den Buchsen, das Kabel geht nach unten; beim kleinen Gerät außen daneben
+  const small = jacks.v.x - jacks.com.x < 80;
+  plateText(g, t, [{ text: 'COM', size: 11 }], jacks.com.x - (small ? 26 : 0), jacks.com.y - (small ? 0 : 16));
+  plateText(g, t, [{ text: 'V', size: 11, color: t.series[1]! }], jacks.v.x + (small ? 17 : 0), jacks.v.y - (small ? 0 : 16));
 
   // Beschriftungen unter den Gläsern
   const labelSize = Math.max(11, Math.min(13.5, r.w / 48));
