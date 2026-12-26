@@ -182,9 +182,9 @@ function drawDiagram(v: View, r: Rect, accent: string, s: KinState): void {
   }
   // vor dem Einnehmen: Tablette und Wasserglas groß (keine Kurve, sie würde die Vermutung verraten)
   if (!s.taken && s.anim === null) {
-    const h = Math.min(Y(MEC) - (Y(MTC) + Y(MEC)) / 2 - 20 + plot.h * 0.1, plot.h * 0.3, 90);
+    const h = Math.min(Y(MEC) - (Y(MTC) + Y(MEC)) / 2 - 30 + plot.h * 0.1, plot.h * 0.3, 90);
     if (h >= 30) {
-      const gy = (Y(MTC) + Y(MEC)) / 2 + 20;
+      const gy = (Y(MTC) + Y(MEC)) / 2 + 30;
       const gw = h * 0.62;
       const cx = plot.x + plot.w / 2;
       drawVessel(g, beakerProfile(h, gw), { x: cx + gw * 0.7, y: gy + h, theme: v.th, fillHeight: h * 0.65, liquid: withAlpha(v.th.series[0]!, 0.3) });

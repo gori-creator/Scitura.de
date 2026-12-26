@@ -58,7 +58,7 @@ function drawLab(v: View, r: Rect, s: SortView): void {
   // Block mittig, wenn die Karte höher ist als nötig
   const top = inner.y + Math.max(0, (inner.h - bh - below - legend) / 2);
   const floor = top + bh + 6;
-  const benchH = floor + below - inner.y + 4;
+  const benchH = floor + below - inner.y + 10;
   // Tisch größer zeichnen als sichtbar, damit die Arbeitsplatte auch unter den Schalen liegt
   g.save();
   g.beginPath();
