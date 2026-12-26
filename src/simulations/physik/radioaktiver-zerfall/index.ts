@@ -1321,8 +1321,21 @@ export default defineSimulation({
         g.fillRect(-1.5, -tr * 0.7, 1.4, tr * 0.6);
       }
       // Beschriftung auf dem Rohr
-      const fs = G.sm ? 10.5 : 11.5;
-      if (len > textW(ctx.t('tube'), `700 ${fs}px ${ctx.theme.font}`) + 14) text(g, ctx.t('tube'), len * 0.33, 0.5, { font: `700 ${fs}px ${ctx.theme.font}`, color: dark ? '#1a1f26' : '#2c333d' });
+      const fs = G.sm ? 11 : 11.5;
+      const tubeFont = `700 ${fs}px ${ctx.theme.font}`;
+      if (len > textW(ctx.t('tube'), tubeFont) + 14) {
+        if (photo) {
+          // heller Text mit dunklem Rand, auf dem Metall des Fotos gut lesbar
+          g.font = tubeFont;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.lineJoin = 'round';
+          g.lineWidth = 3;
+          g.strokeStyle = 'rgba(15,18,24,0.85)';
+          g.strokeText(ctx.t('tube'), len * 0.33, 0.5);
+        }
+        text(g, ctx.t('tube'), len * 0.33, 0.5, { font: tubeFont, color: photo ? '#ffffff' : dark ? '#1a1f26' : '#2c333d' });
+      }
       g.restore();
     }
 
