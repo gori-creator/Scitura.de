@@ -45,7 +45,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig auf `ansicht/erdoel` | |
 | `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | offen | |
 | `farbstoffe` | C | Leere Glasumrisse, keine Karten · Ü | Küvette im Lichtstrahl, Fotos gefärbter Gegenstände | fertig auf `ansicht/licht` | |
-| `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig auf `ansicht/naturstoffe` | |
+| `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig auf `ansicht/licht` | |
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | offen | |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | offen | |
@@ -59,7 +59,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `kalk` | B | Ofen klein, viel Platz | Szene größer | offen | |
 | `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | offen | |
 | `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | offen | |
-| `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig auf `ansicht/naturstoffe` | |
+| `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `kohlenstoffkreislauf` | C | Kästchen mit Pfeilen statt Landschaft · Ü | Landschaft mit vorhandenen Fotos der Speicher | fertig auf `ansicht/kreislauf` | |
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
@@ -79,7 +79,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `molares-volumen` | C | Ballons klein, Karten halb leer · Ü | Größere Ballons vor Himmel, Waage auf dem Labortisch | fertig auf `ansicht/stoffmenge` | |
 | `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | offen | |
-| `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig auf `ansicht/labor` | |
+| `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | offen | |
@@ -93,7 +93,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | offen | |
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | offen | |
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
-| `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig auf `ansicht/naturstoffe` | |
+| `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | offen | |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | offen | |
 | `radioaktivitaet` | A | – | – | bleibt | |
@@ -107,13 +107,13 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `saeurestaerke` | C | Ansicht 1: Ionen klein im Leeren; Kapseln statt Teilchen · Ü | Große plastische Moleküle, Proton wandert sichtbar | fertig auf `ansicht/saeuren` | |
 | `schalenmodell` | A | – | – | bleibt | |
 | `spannungsreihe` | B | Beschriftung der Halbzellen überdeckt sich | Texte freistellen | offen | |
-| `stoffeigenschaften` | C | Probe winzig, zwei Drittel leer · Ü | Untersuchungstisch mit Probe, Geräten und Steckbrief | fertig auf `ansicht/labor` | |
+| `stoffeigenschaften` | C | Probe winzig, zwei Drittel leer · Ü | Untersuchungstisch mit Probe, Geräten und Steckbrief | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `stoffmenge` | C | Würfel klein, Ansicht 3 nur Tabelle · Ü | Größere Würfel und Molekül als Blickfang | fertig auf `ansicht/stoffmenge` | |
 | `stoffumwandlung` | A | – | – | bleibt | |
 | `technische-verfahren` | C | Ansicht 1 nur Text und Balken, Ofen als Kästchen · Ü | Fotos der Anlagen als Blickfang | fertig auf `ansicht/kreislauf` | |
-| `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig auf `ansicht/naturstoffe` | |
+| `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | offen | |
-| `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig auf `ansicht/labor` | |
+| `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
 | `verbrennung` | B | Text überdeckt sich in Ansicht 2 | Text freistellen | offen | |
 | `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | offen | |
 | `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | offen | |
