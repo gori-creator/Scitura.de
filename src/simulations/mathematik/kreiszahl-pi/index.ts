@@ -944,7 +944,7 @@ export default defineSimulation({
       }
       if (u > 0.999) {
         plot.point(o.u, 0, { color: theme.series[1], radius: 5 });
-        pill(g, tr('measured', { u: fmt.num(o.u, 1) }), Math.min(plot.px(o.u) + 6, plot.rect.x + plot.rect.w - 8), plot.py(0) - 20, theme, theme.series[1]!, 'right');
+        pill(g, tr('measured', { u: ctx.isHidden('formula') ? '?' : fmt.num(o.u, 1) }), Math.min(plot.px(o.u) + 6, plot.rect.x + plot.rect.w - 8), plot.py(0) - 20, theme, theme.series[1]!, 'right');
       }
       // Name des Gegenstands
       const rect = plot.rect;
@@ -1013,7 +1013,7 @@ export default defineSimulation({
       if (pts.length > 1) {
         const k = slopeThroughOrigin(pts);
         chart.segment([0, 0], [33, 33 * k], { color: theme.series[2], width: 2.5 });
-        chart.text(20, 20 * k, tr('fitLabel', { k: fmt.num(k, 2) }), { color: theme.series[2], size: 14, weight: 'bold', align: 'left', offset: [12, 14], halo: true });
+        chart.text(20, 20 * k, tr('fitLabel', { k: ctx.isHidden('formula') ? '?' : fmt.num(k, 2) }), { color: theme.series[2], size: 14, weight: 'bold', align: 'left', offset: [12, 14], halo: true });
       }
       for (const pt of pts) {
         const cur = pt.id === o.id;
