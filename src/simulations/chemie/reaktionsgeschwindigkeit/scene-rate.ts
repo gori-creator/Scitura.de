@@ -40,7 +40,7 @@ export function drawRate(v: View, r: Rect, s: RateView): Axes {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const plotW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.58);
-  const plotCard: Rect = { x: pad, y: pad, w: plotW, h: narrow ? Math.min(380, Math.round(r.h * 0.58)) : r.h - 2 * pad };
+  const plotCard: Rect = { x: pad, y: pad, w: plotW, h: narrow ? Math.min(380, Math.round(r.h * 0.5)) : r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: plotCard.y + plotCard.h + pad, w: r.w - 2 * pad, h: r.h - plotCard.h - 3 * pad } : { x: plotCard.x + plotCard.w + pad, y: pad, w: r.w - plotW - 3 * pad, h: r.h - 2 * pad };
   const ax = clipTo(v, plotCard, () => drawPlot(v, plotCard, s));
   clipTo(v, side, () => drawSide(v, side, s));
@@ -89,8 +89,16 @@ function drawPlot(v: View, r: Rect, s: RateView): Axes {
     const tb = Math.min(s.window, Math.max(t1, t2) + ext);
     polyline(v, ax, [[ta, c1 + slope * (ta - t1)], [tb, c1 + slope * (tb - t1)]], accent, { width: 1.8 });
     triangle(v, ax, t1, c1, t2, c2, s.numbers);
-    handle(v, ax, ax.X(t1), ax.Y(c1), 't₁', s.drag === 't1');
-    handle(v, ax, ax.X(t2), ax.Y(c2), 't₂', s.drag === 't2');
+    // steigende Kurve: Namen oben, fallende: unten; liegen die Punkte dicht, gehen sie auseinander
+    const rising = slope > 0;
+    const close = Math.abs(ax.X(t2) - ax.X(t1)) < 36;
+    const first = t1 <= t2;
+    if (Math.abs(ax.X(t2) - ax.X(t1)) < 2) {
+      handle(v, ax, ax.X(t1), ax.Y(c1), 't₁ = t₂', s.drag !== null, rising);
+    } else {
+      handle(v, ax, ax.X(t1), ax.Y(c1), 't₁', s.drag === 't1', rising, close && !first ? 1 : -1);
+      handle(v, ax, ax.X(t2), ax.Y(c2), 't₂', s.drag === 't2', rising, close && first ? 1 : -1);
+    }
   } else {
     const slope = instantRate(s.rx, s.curve, i, t1);
     const dt = s.window * 0.2;
@@ -99,7 +107,7 @@ function drawPlot(v: View, r: Rect, s: RateView): Axes {
     polyline(v, ax, [[ta, c1 + slope * (ta - t1)], [tb, c1 + slope * (tb - t1)]], accent, { width: 1.8 });
     const t2 = Math.min(s.window, t1 + dt);
     triangle(v, ax, t1, c1, t2, c1 + slope * (t2 - t1), s.numbers);
-    handle(v, ax, ax.X(t1), ax.Y(c1), 't₁', s.drag === 't1');
+    handle(v, ax, ax.X(t1), ax.Y(c1), 't₁', s.drag === 't1', slope > 0);
   }
   // Legende
   let lx = r.x + 16;
@@ -159,12 +167,25 @@ function triangle(v: View, ax: Axes, t1: number, c1: number, t2: number, c2: num
   const dc = c2 - c1;
   const dtText = numbers ? `Δt = ${v.fmt.num(dt, 1)} min` : 'Δt';
   const dcText = numbers ? `Δc = ${v.fmt.num(dc, Math.abs(dc) < 0.1 ? 4 : 3)} mol/L` : 'Δc';
-  label(v, dtText, (x1 + x2) / 2, y1 + (y2 > y1 ? -10 : 12), { size: 11.5, align: 'center', weight: 600, color: v.th.series[3], halo: true });
-  const right = x2 + 6 + measure(v, dcText, 11.5, 600) < ax.right;
-  label(v, dcText, right ? x2 + 6 : x2 - 6, (y1 + y2) / 2, { size: 11.5, align: right ? 'left' : 'right', weight: 600, color: v.th.series[3], halo: true });
+  // bei Δt = 0 gibt es kein Dreieck und keine Beschriftung
+  if (Math.abs(x2 - x1) < 2) return;
+  const half = measure(v, dtText, 11.5, 600) / 2;
+  const lx = Math.max(ax.left + half + 6, Math.min(ax.right - half, (x1 + x2) / 2));
+  // liegt das Dreieck dicht über der Zeitachse, stehen beide Angaben darüber
+  if (Math.max(y1, y2) > ax.bottom - 30) {
+    const wc = measure(v, dcText, 11.5, 600) / 2;
+    const cx = Math.max(ax.left + wc + 6, Math.min(ax.right - wc, (x1 + x2) / 2));
+    const top = Math.min(y1, y2);
+    label(v, dtText, lx, top - 45, { size: 11.5, align: 'center', weight: 600, color: v.th.series[3], halo: true });
+    label(v, dcText, cx, top - 30, { size: 11.5, align: 'center', weight: 600, color: v.th.series[3], halo: true });
+    return;
+  }
+  label(v, dtText, lx, y2 > y1 ? y1 - 17 : y1 + 19, { size: 11.5, align: 'center', weight: 600, color: v.th.series[3], halo: true });
+  const right = x2 + 11 + measure(v, dcText, 11.5, 600) < ax.right;
+  label(v, dcText, right ? x2 + 11 : x2 - 11, (y1 + y2) / 2, { size: 11.5, align: right ? 'left' : 'right', weight: 600, color: v.th.series[3], halo: true });
 }
 
-function handle(v: View, ax: Axes, x: number, y: number, text: string, active: boolean): void {
+function handle(v: View, ax: Axes, x: number, y: number, text: string, active: boolean, rising: boolean, side: -1 | 1 = -1): void {
   const g = v.g;
   // Lot auf die Zeitachse mit Beschriftung t₁ bzw. t₂
   g.save();
@@ -176,7 +197,6 @@ function handle(v: View, ax: Axes, x: number, y: number, text: string, active: b
   g.lineTo(x, ax.bottom);
   g.stroke();
   g.restore();
-  label(v, text, x + 5, ax.bottom - 9, { size: 12, weight: 700, halo: true });
   g.save();
   g.beginPath();
   g.arc(x, y, active ? 9 : 7, 0, Math.PI * 2);
@@ -187,6 +207,11 @@ function handle(v: View, ax: Axes, x: number, y: number, text: string, active: b
   g.stroke();
   g.restore();
   dot(v, x, y, v.th.text, 3);
+  // Name neben dem Punkt, auf der Seite ohne Kurve und Dreieck
+  // am rechten Rand links vom Punkt, dicht über der Zeitachse darüber
+  const left = (side < 0 || x + 32 > ax.right) && x - 24 > ax.left;
+  const up = rising || y > ax.bottom - 30;
+  label(v, text, left ? x - 7 : x + 7, up ? y - 13 : y + 15, { size: 12, weight: 700, align: left ? 'right' : 'left', halo: true });
 }
 
 function drawSide(v: View, r: Rect, s: RateView): void {
@@ -229,7 +254,9 @@ function drawSide(v: View, r: Rect, s: RateView): void {
       return [equationText(spk.f), s.numbers ? rateText(v.fmt, rk) : '…', String(spk.nu).replace('-', '−'), s.numbers ? rateText(v.fmt, rk / spk.nu) : '…'];
     });
     y += table(v, x0, y, w, [0, 0.3, 0.6, 0.72], ['', 'Δc/Δt', 'ν', '(1/ν)·Δc/Δt'], rows, { size: 12, rowH: 19, highlight: i, align: ['left', 'right', 'right', 'right'] }) + 4;
-    y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, lineHeight: 15, maxLines: Math.max(wrap(v, v.tr('sameRate'), w, 11).length, Math.floor((r.y + r.h - y - 6) / 15)), whole: true }) + 6;
+    // der Satz nur, wenn er ganz auf die Karte passt
+    const need = wrap(v, v.tr('sameRate'), w, 11.5).length;
+    if (y + need * 15 <= r.y + r.h - 6) y += paragraph(v, v.tr('sameRate'), x0, y, w, { size: 11.5, color: v.th.muted, lineHeight: 15, maxLines: need }) + 6;
   }
   // Abschnitte gleicher Länge
   const parts = 5;

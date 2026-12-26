@@ -6,7 +6,7 @@
  */
 import { drawArrowHead, withAlpha, type Rect } from '../../../sim-core';
 import { profileEnergy, type EnergyStage } from '../../../sim-core/chem';
-import { label, type View } from './common';
+import { label, measure, type View } from './common';
 import { collisionProfile } from './model';
 
 export interface ProfileView {
@@ -77,15 +77,17 @@ export function drawProfile(v: View, r: Rect, s: ProfileView): (e: number) => nu
     g.lineTo(X(0.62), Y(s.level.e));
     g.stroke();
     g.restore();
-    label(v, s.level.text, X(0.02), Y(s.level.e) - 9, { size: 11, color: s.level.color, weight: 600 });
+    label(v, s.level.text, X(0) + 12, Y(s.level.e) - 9, { size: 11, color: s.level.color, weight: 600 });
   }
-  // Pfeil E_A (vom Edukt-Niveau senkrecht unter den Gipfel), Beschriftung links
-  // davon in der Mulde unter dem Anstieg
+  // Pfeil E_A (vom Edukt-Niveau senkrecht unter den Gipfel); die Beschriftung
+  // steht unter der Grundlinie – dort läuft keine Kurve
   const xa = X(0.5);
   arrow(v, xa, Y(0), xa, Y(s.ea), v.th.series[3]!);
-  const ym = (Y(0) + Y(s.ea)) / 2;
-  label(v, 'E_A', xa - 7, s.numbers ? ym - 8 : ym, { size: 12, color: v.th.series[3], weight: 650, align: 'right', halo: true });
-  if (s.numbers) label(v, `${v.fmt.num(s.ea, 0)} kJ/mol`, xa - 7, ym + 8, { size: 11, color: v.th.series[3], weight: 600, align: 'right', halo: true });
+  const eaText = s.numbers ? `E_A = ${v.fmt.num(s.ea, 0)} kJ/mol` : 'E_A';
+  const eaW = measure(v, eaText, 11.5, 650);
+  const eduRight = Math.max(left + 3 + measure(v, v.tr('reactants'), 11), X(0.07) + measure(v, v.tr('reactants'), 11) / 2);
+  const eaX = Math.max(eduRight + 6 + eaW / 2, Math.min(xa, s.reverse ? X(0.64) - 6 - eaW / 2 : xa));
+  label(v, eaText, eaX, Y(0) + 13, { size: 11.5, color: v.th.series[3], weight: 650, align: 'center', halo: true });
   // Pfeil Δ_rH (rechts neben der Kurve)
   const xh = right + 14;
   guide(v, X(0.15), Y(0), xh + 6);
@@ -97,10 +99,12 @@ export function drawProfile(v: View, r: Rect, s: ProfileView): (e: number) => nu
   if (s.reverse) {
     const xr = X(0.64);
     arrow(v, xr, Y(s.dH), xr, Y(s.ea), withAlpha(v.th.series[4]!, 0.85), [5, 4]);
-    label(v, s.numbers ? `E_A(${v.tr('back')}) = ${v.fmt.num(s.ea - s.dH, 0)} kJ/mol` : `E_A(${v.tr('back')})`, xr + 7, Y((s.ea + s.dH) / 2) + 14, { size: 11, color: v.th.series[4], weight: 600, halo: true });
+    label(v, s.numbers ? `E_A(${v.tr('back')}) = ${v.fmt.num(s.ea - s.dH, 0)} kJ/mol` : `E_A(${v.tr('back')})`, xr + 8, Y(s.ea) + 2, { size: 11, color: v.th.series[4], weight: 600, halo: true });
   }
   // Beschriftung der Stufen
-  label(v, v.tr('reactants'), X(0.07), Y(0) + 13, { size: 11, color: v.th.muted, align: 'center' });
+  const eduW = measure(v, v.tr('reactants'), 11);
+  const eduX = Math.max(left + 3 + eduW / 2, X(0.07));
+  label(v, v.tr('reactants'), eduX, Y(0) + 13, { size: 11, color: v.th.muted, align: 'center' });
   label(v, v.tr('products'), X(0.93), Y(s.dH) + 13, { size: 11, color: v.th.muted, align: 'center' });
   // Kugel
   if (s.ball !== undefined) {
