@@ -414,7 +414,7 @@ describe('Eigenschaften', () => {
 
   it('Szene: Umschalter und Balken antippbar', () => {
     const r = recorder();
-    const hits = drawPropertyScene(r.g, { box, theme, lang: 'de', narrow: false, phase: 'schmelze', salt: 'MgO', time: 1, hide: false, adv: true, photo: null });
+    const hits = drawPropertyScene(r.g, { box, theme, lang: 'de', narrow: false, phase: 'schmelze', salt: 'MgO', time: 1, hide: false, adv: true, photo: null, bench: null, bulb: null, dpr: 1 });
     expect(hits.phases).toHaveLength(3);
     expect(hits.bars).toHaveLength(15);
     expect(r.joined()).toContain('Lampe leuchtet');
@@ -422,7 +422,7 @@ describe('Eigenschaften', () => {
     const p = hits.phases[0]!.box;
     expect(propertyAt(hits, p.x + 2, p.y + 2)).toBe('phase:fest');
     const s = recorder();
-    drawPropertyScene(s.g, { box: narrowBox, theme, lang: 'en', narrow: true, phase: 'fest', salt: 'NaCl', time: 0, hide: true, adv: false, photo: null });
+    drawPropertyScene(s.g, { box: narrowBox, theme, lang: 'en', narrow: true, phase: 'fest', salt: 'NaCl', time: 0, hide: true, adv: false, photo: null, bench: null, bulb: null, dpr: 1 });
     expect(s.joined()).toContain('Lamp: ?');
   });
 });
