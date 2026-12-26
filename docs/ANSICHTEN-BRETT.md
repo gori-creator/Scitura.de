@@ -35,7 +35,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `brennstoffzelle` | B | Beschriftung oben angeschnitten, Karte halb leer | Beschriftung und Karte ordnen | offen | |
 | `carbonsaeuren` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `chemische-reaktion` | B | Ansicht 2 und 3 rechts leer, Text auf Fotokacheln · Ü | Platz nutzen, Beschriftung unter die Fotos | offen | |
-| `chiralitaet` | C | Flache Strichmoleküle ohne Karten · Ü | Plastische Moleküle mit Spiegel in der Mitte | fertig auf `ansicht/isomere` | |
+| `chiralitaet` | C | Flache Strichmoleküle ohne Karten · Ü | Plastische Moleküle mit Spiegel in der Mitte | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
 | `chromatografie` | B | Rechts leer, Ansicht 2 und 3 schlicht · Ü | Labortisch, Karten, Platz nutzen | offen | |
 | `elektrolyse` | B | Beschriftung überdeckt Geräte | Texte freistellen | offen | |
 | `elektronenpaarbindung` | C | Sehr leer, Atome klein, Ansicht 3 nur Striche · Ü | Große Atome mit leuchtendem Elektronenpaar, Foto des Stoffs | fertig auf `ansicht/licht` | |
@@ -45,7 +45,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig auf `ansicht/erdoel` | |
 | `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | offen | |
 | `farbstoffe` | C | Leere Glasumrisse, keine Karten · Ü | Küvette im Lichtstrahl, Fotos gefärbter Gegenstände | fertig auf `ansicht/licht` | |
-| `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig auf `ansicht/naturstoffe` | |
+| `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig auf `ansicht/licht` | |
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | offen | |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | offen | |
@@ -55,11 +55,11 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | offen | |
 | `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | offen | |
-| `isomerie` | C | Formeln klein, freie Elektronenpaare am O sehen aus wie „IOI“ · Ü | Kugelmodelle neben der Formel, Paare richtig setzen | fertig auf `ansicht/isomere` | |
+| `isomerie` | C | Formeln klein, freie Elektronenpaare am O sehen aus wie „IOI“ · Ü | Kugelmodelle neben der Formel, Paare richtig setzen | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
 | `kalk` | B | Ofen klein, viel Platz | Szene größer | offen | |
 | `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | offen | |
 | `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | offen | |
-| `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig auf `ansicht/naturstoffe` | |
+| `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `kohlenstoffkreislauf` | C | Kästchen mit Pfeilen statt Landschaft · Ü | Landschaft mit vorhandenen Fotos der Speicher | fertig auf `ansicht/kreislauf` | |
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
@@ -93,7 +93,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | offen | |
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | offen | |
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
-| `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig auf `ansicht/naturstoffe` | |
+| `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | offen | |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | offen | |
 | `radioaktivitaet` | A | – | – | bleibt | |
@@ -111,7 +111,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `stoffmenge` | C | Würfel klein, Ansicht 3 nur Tabelle · Ü | Größere Würfel und Molekül als Blickfang | fertig auf `ansicht/stoffmenge` | |
 | `stoffumwandlung` | A | – | – | bleibt | |
 | `technische-verfahren` | C | Ansicht 1 nur Text und Balken, Ofen als Kästchen · Ü | Fotos der Anlagen als Blickfang | fertig auf `ansicht/kreislauf` | |
-| `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig auf `ansicht/naturstoffe` | |
+| `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | offen | |
 | `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig auf `ansicht/labor` | |
 | `verbrennung` | B | Text überdeckt sich in Ansicht 2 | Text freistellen | offen | |
@@ -175,4 +175,112 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 
 ## Mathematik
 
-Folgt nach der Physik.
+Übernimmt die Leitung (Sitzung A), Zweige `ansicht/mathe-…`. 103 Simulationen: 68 × A, 22 × B, 13 × C
+
+Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft nach Bildern in 1280 px Breite, hell. Handy, dunkles Design und Englisch werden beim Umbau angesehen.
+
+| Simulation | Stufe | Was stört | Geplant | Status | PR |
+| --- | --- | --- | --- | --- | --- |
+| `ableitungsfunktion` | A | – | – | – | |
+| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | offen | |
+| `aenderungsrate` | A | – | – | – | |
+| `baumdiagramm` | A | – | – | – | |
+| `bedingte-wahrscheinlichkeit` | A | – | – | – | |
+| `besondere-linien` | A | – | – | – | |
+| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | offen | |
+| `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | offen | |
+| `boxplot` | A | – | – | – | |
+| `bruchteile` | A | – | – | – | |
+| `brueche-rechnen` | B | Rechteck ohne Rahmen, Hinweis weit unten | Bühne in eine Karte, Hinweis unter das Bild | offen | |
+| `brueche-vergleichen` | A | – | – | – | |
+| `cavalieri` | A | – | – | – | |
+| `dezimalbrueche` | A | – | – | – | |
+| `diagramme` | A | – | – | – | |
+| `dreieckskonstruktion` | A | – | – | – | |
+| `e-funktion` | A | – | – | – | |
+| `einheiten` | A | – | – | – | |
+| `einheitskreis` | C | Kein Kasten mit Werten, Übung halb leer | Wertekarte neben Kreis und Kurve, Riesenrad als Beispiel | offen | |
+| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | offen | |
+| `extremwert-parabel` | A | – | – | – | |
+| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | offen | |
+| `flaechen-zerlegen` | A | – | – | – | |
+| `fourier-reihen` | A | – | – | – | |
+| `funktion-zuordnung` | A | – | – | – | |
+| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | offen | |
+| `funktionsplotter` | A | – | – | – | |
+| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | offen | |
+| `ganzrationale-funktionen` | A | – | – | – | |
+| `gauss-verfahren` | B | Linke Karte am Anfang zur Hälfte leer | Schritte als blasse Vorschau | offen | |
+| `geburtstagsproblem` | A | – | – | – | |
+| `geraden-ebenen` | A | – | – | – | |
+| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | offen | |
+| `gleichungen-grafisch` | A | – | – | – | |
+| `grenzverhalten` | A | – | – | – | |
+| `hauptsatz` | A | – | – | – | |
+| `hyperbel` | A | – | – | – | |
+| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | offen | |
+| `kegelschnitte` | B | Karte bei allgemeiner Gleichung und Übung halb leer | Fallübersicht mit kleinen Kurven | offen | |
+| `koerpernetze` | B | Netz ohne Karte, Kenngrößen fehlen im Bild | Karte mit Oberfläche und Gegenstand | offen | |
+| `komplexe-zahlen` | B | Karten in fünf Ansichten halb leer | Karten passend zum Inhalt, kleine Merkbilder | offen | |
+| `konfidenzintervall` | C | Vor der ersten Stichprobe leer, Spiel und Übung fast nur Text | Blasse Beispielintervalle, Umfrage als Bild, Punktekarte im Spiel | offen | |
+| `koordinaten-3d` | A | – | – | – | |
+| `koordinaten-lage` | A | – | – | – | |
+| `kreiszahl-pi` | C | Alle fünf Ansichten ohne Karten, Rad und Pizza klein, Messdiagramm fast leer | Gegenstände groß auf dem Tisch, Rechnung in Karten, blasse Vorschau im Diagramm | offen | |
+| `kugeln` | A | – | – | – | |
+| `kurvendiskussion` | A | – | – | – | |
+| `lage-abstaende` | A | – | – | – | |
+| `lgs-grafisch` | C | Nur der Graph | Karte mit Rechnung und Probe, Alltagsbeispiel | offen | |
+| `lineare-funktion` | C | Erkunden nur Graph, Karten sonst halb leer | Karte mit Steigung und Achsenabschnitt, Karten passend zum Inhalt | offen | |
+| `logarithmus` | A | – | – | – | |
+| `massstab` | A | – | – | – | |
+| `matrix-abbildungen` | A | – | – | – | |
+| `mittelsenkrechte` | A | – | – | – | |
+| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | offen | |
+| `newton-verfahren` | A | – | – | – | |
+| `normalverteilung` | A | – | – | – | |
+| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | offen | |
+| `parabel-drei-punkte` | A | – | – | – | |
+| `polstellen-asymptoten` | A | – | – | – | |
+| `potenzfunktionen` | A | – | – | – | |
+| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | offen | |
+| `primfaktoren` | A | – | – | – | |
+| `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | offen | |
+| `proportional` | A | – | – | – | |
+| `prozentstreifen` | A | – | – | – | |
+| `pyramide-kegel-kugel` | A | – | – | – | |
+| `pythagoras` | C | Figur ohne Karten, links und rechts leer; Übung und Anwendung schlicht | Rechnung und Merksatz in Karten, Anwendungen als echte Szene | offen | |
+| `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | offen | |
+| `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | offen | |
+| `quadratwurzel` | A | – | – | – | |
+| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | offen | |
+| `rotationskoerper` | A | – | – | – | |
+| `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | offen | |
+| `signifikanztest` | A | – | – | – | |
+| `sin-cos-tan-dreieck` | A | – | – | – | |
+| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | offen | |
+| `sinussatz-kosinussatz` | A | – | – | – | |
+| `skalar-vektorprodukt` | A | – | – | – | |
+| `spiegelung` | A | – | – | – | |
+| `stammfunktion-grafisch` | A | – | – | – | |
+| `stellenwerte` | A | – | – | – | |
+| `strahlensaetze` | A | – | – | – | |
+| `taylor-polynome` | A | – | – | – | |
+| `termbaum` | B | Viel Fläche rechts und links, keine Karten | Baum größer, Merkkarte zur Reihenfolge | offen | |
+| `thales` | C | Erkunden ohne Karte, in vier Ansichten leere Kartenhälften | Karten passend zum Inhalt, kleine Vorschau der nächsten Schritte | offen | |
+| `transformationen` | A | – | – | – | |
+| `uebergangsmatrizen` | B | Bei der Wählerwanderung überdecken sich die Zahlen an den Pfeilen | Zahlen entzerren | offen | |
+| `umfang-flaeche` | A | – | – | – | |
+| `umkehrfunktion` | A | – | – | – | |
+| `vektoren-3d` | A | – | – | – | |
+| `vergroessern` | A | – | – | – | |
+| `vierecke` | A | – | – | – | |
+| `vierfeldertafel` | B | Karten bei „Tafel ergänzen“ halb leer | Tafel größer, Rechenschritte als Vorschau | offen | |
+| `waagemodell` | A | – | – | – | |
+| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | offen | |
+| `winkel-geradenkreuzung` | A | – | – | – | |
+| `winkel-messen` | A | – | – | – | |
+| `winkelsumme` | A | – | – | – | |
+| `zaehlprinzip` | A | – | – | – | |
+| `zahlengerade` | B | Viel leere Fläche über und unter der Geraden | Szene mit Teich und Boden, Rechnung größer | offen | |
+| `zehnerpotenzen` | A | – | – | – | |
+| `ziegenproblem` | A | – | – | – | |
