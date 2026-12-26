@@ -201,6 +201,23 @@ export function migratingIons(id: BatteryId): { cation: string; anion: string | 
   }
 }
 
+/** Hinweis zu den Ionen in Laufrichtung: Beim Laden wandern sie umgekehrt. */
+export function ionMoveNote(id: BatteryId, dir: Direction): Localized {
+  if (dir === 'discharge') return migratingIons(id).note;
+  switch (id) {
+    case 'zinc-carbon':
+      return L('NH₄⁺ wandert zum Zink, Cl⁻ zum Braunstein', 'NH₄⁺ moves to the zinc, Cl⁻ to the MnO₂');
+    case 'alkaline':
+      return L('OH⁻ entsteht am Zink und wandert zum Braunstein', 'OH⁻ forms at the zinc and moves to the MnO₂');
+    case 'lead-acid':
+      return L('Schwefelsäure entsteht an beiden Platten: Die Säure wird stärker', 'sulfuric acid forms at both plates: the acid gets stronger');
+    case 'nimh':
+      return L('OH⁻ wandert zum Pluspol, H₂O entsteht dort und wird am Minuspol verbraucht', 'OH⁻ moves to the positive electrode; water forms there and is used at the negative one');
+    default:
+      return L('Li⁺ wandert aus dem Metalloxid zurück in den Grafit („Schaukelstuhl“)', 'Li⁺ moves from the metal oxide back into the graphite (“rocking chair”)');
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Last und Strom                                                      */
 /* ------------------------------------------------------------------ */

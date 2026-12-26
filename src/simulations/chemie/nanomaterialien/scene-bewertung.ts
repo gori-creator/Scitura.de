@@ -184,15 +184,22 @@ function drawExperiment(v: View, r: Rect, s: RiskViewState): void {
     const pad = 14;
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };
     const done = s.rated && s.anim === null;
-    const iconS = Math.min(110, area.h * 0.36, area.w * 0.28);
-    productIcon(v, s.id, { x: area.x, y: area.y, w: iconS, h: iconS });
+    const iconS = Math.min(190, area.h * 0.4, area.w * (done ? (area.w < 400 ? 0.2 : 0.25) : 0.3));
+    // Foto wie in der Kachel, sonst die gezeichnete Ersatzgrafik (etwas größer, sie füllt ihr Feld nicht aus)
+    const img = d.image ? v.image(d.image) : null;
+    if (img) {
+      const k = Math.min(iconS / Number(img.width), iconS / Number(img.height));
+      const w = Number(img.width) * k;
+      const h = Number(img.height) * k;
+      v.g.drawImage(img, area.x + (iconS - w) / 2, area.y + (iconS - h) / 2, w, h);
+    } else productIcon(v, s.id, { x: area.x, y: area.y, w: iconS * 1.2, h: iconS * 1.2 });
     const tx = area.x + iconS + 14;
     const tw = area.x + area.w - tx - (done ? 44 : 0);
     let y = area.y;
     const row = (head: string, text: string, color?: string) => {
       label(v, head, tx, y + 8, { size: 11.5, weight: 700, color: color ?? v.th.muted });
-      y += 16;
-      y += paragraph(v, text, tx, y, tw, { size: 12.5, maxH: 36 }) + 4;
+      y += area.w < 400 && done ? 15 : 16;
+      y += paragraph(v, text, tx, y, tw, { size: 12.5, maxH: 52 }) + (area.w < 400 && done ? 0 : 4);
     };
     row(T(v, 'Nano-Stoff', 'Nanomaterial'), loc(v, d.nano));
     row(T(v, 'Nutzen (Chance)', 'Benefit (opportunity)'), loc(v, d.benefit), v.th.series[2]);
@@ -200,7 +207,9 @@ function drawExperiment(v: View, r: Rect, s: RiskViewState): void {
     if (done) drawAmpel(v, area.x + area.w - 18, area.y + 2, Math.min(90, iconS), RISK_INDEX[riskRight(s.id)]);
     // Weg in Körper und Umwelt
     const py = Math.max(y + 4, area.y + iconS + 8);
-    const pathH = Math.min(70, area.y + area.h - py - (s.simple ? 0 : 76));
+    // Platz für die Faktoren nur freihalten, wenn der Weg dann noch hineinpasst
+    const room = area.y + area.h - py;
+    const pathH = Math.min(70, room - (!s.simple && room - 76 > 40 ? 76 : 0));
     if (pathH > 40) drawPath(v, { x: area.x, y: py, w: area.w, h: pathH }, s);
     if (!s.simple && area.y + area.h - (py + Math.max(pathH, 0)) > 70) drawFactors(v, { x: area.x, y: area.y + area.h - 72, w: area.w, h: 72 }, s, done);
   });
@@ -219,8 +228,11 @@ function drawPath(v: View, r: Rect, s: RiskViewState): void {
   const n = routes.length;
   const gap = 8;
   const bw = (r.w - gap * (n - 1)) / n;
+  // Ohne Weg braucht der Hinweis darunter Platz: Felder dann etwas niedriger, wenn es eng ist
+  const none = !routes.some((ro) => ro.on);
+  const bh = r.h - 20 - (none && r.h < 60 ? 9 : 0);
   routes.forEach((ro, i) => {
-    const b: Rect = { x: r.x + i * (bw + gap), y: r.y + 18, w: bw, h: r.h - 20 };
+    const b: Rect = { x: r.x + i * (bw + gap), y: r.y + 18, w: bw, h: bh };
     g.save();
     roundRect(g, b.x, b.y, b.w, b.h, 8);
     g.fillStyle = ro.on ? withAlpha(v.th.series[1]!, v.th.dark ? 0.25 : 0.12) : withAlpha(v.th.text, 0.03);
@@ -232,7 +244,7 @@ function drawPath(v: View, r: Rect, s: RiskViewState): void {
     label(v, ro.text, b.x + b.w / 2, b.y + b.h / 2 - (ro.on ? 6 : 0), { size: 12.5, align: 'center', weight: ro.on ? 700 : 500, color: ro.on ? v.th.text : v.th.muted });
     if (ro.on) label(v, T(v, 'möglich', 'possible'), b.x + b.w / 2, b.y + b.h / 2 + 10, { size: 11, align: 'center', color: v.th.series[1] });
   });
-  if (!routes.some((ro) => ro.on)) label(v, T(v, 'kaum ein Weg: fest gebunden', 'hardly any route: firmly bound'), r.x + r.w / 2, r.y + r.h + 2, { size: 11, align: 'center', color: v.th.series[2], weight: 650 });
+  if (none) label(v, T(v, 'kaum ein Weg: fest gebunden', 'hardly any route: firmly bound'), r.x + r.w / 2, r.y + 18 + bh + 8, { size: 11, align: 'center', color: v.th.series[2], weight: 650 });
 }
 
 /** drei Faktoren als Balken (vertieft) */

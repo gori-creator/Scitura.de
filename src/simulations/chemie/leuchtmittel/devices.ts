@@ -158,7 +158,7 @@ function halo(v: View, cx: number, cy: number, rad: number, strength: number): v
 }
 
 /** birnenförmiger Glaskörper: Kugel oben, Hals zum Sockel */
-function pearPath(g: CanvasRenderingContext2D, cx: number, top: number, w: number, h: number, neck: number): void {
+export function pearPath(g: CanvasRenderingContext2D, cx: number, top: number, w: number, h: number, neck: number): void {
   const r = w / 2;
   const cy = top + r;
   const nb = neck / 2;

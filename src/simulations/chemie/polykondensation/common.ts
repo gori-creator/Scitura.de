@@ -275,3 +275,28 @@ export function table(v: View, x: number, y: number, w: number, cols: readonly n
   });
   return ry - y;
 }
+
+/** Tischplatte unter den Geräten (Oberkante bei `y`) */
+export function benchTop(v: View, x0: number, x1: number, y: number): void {
+  const g = v.g;
+  g.save();
+  const grad = g.createLinearGradient(0, y, 0, y + 9);
+  grad.addColorStop(0, withAlpha(v.th.text, v.th.dark ? 0.34 : 0.3));
+  grad.addColorStop(0.25, withAlpha(v.th.text, v.th.dark ? 0.2 : 0.16));
+  grad.addColorStop(1, withAlpha(v.th.text, v.th.dark ? 0.1 : 0.07));
+  g.fillStyle = grad;
+  roundRect(g, x0, y, x1 - x0, 9, 3);
+  g.fill();
+  g.restore();
+}
+
+/** Weicher Schatten eines Geräts auf der Tischplatte */
+export function footShadow(v: View, x: number, y: number, rx: number): void {
+  const g = v.g;
+  g.save();
+  g.fillStyle = withAlpha('#000000', v.th.dark ? 0.45 : 0.16);
+  g.beginPath();
+  g.ellipse(x, y + 1.5, rx, Math.max(2, rx * 0.08), 0, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}

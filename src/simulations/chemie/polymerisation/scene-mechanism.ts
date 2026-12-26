@@ -50,7 +50,9 @@ function drawStep(v: View, r: Rect, s: MechView): void {
   const textH = Math.max(s.simple ? 56 : 74, textLines * 12.5 * 1.38 + eqLine + 10);
   const avail = r.y + r.h - y - textH - 8;
   const rowH = avail / 2;
-  const size = Math.max(11, Math.min(15, rowH * 0.12));
+  // Schrift wächst mit der Bindungslänge; Edukte und Produkt gleich groß
+  const bond = Math.min(fitStructure(st.atoms, x0, y, w, rowH - 14, 72).s, fitStructure(productOf(st).atoms, x0, y, w, rowH - 14, 72).s);
+  const size = Math.max(11, Math.min(21, bond * 0.42));
   // Edukte mit Halbpfeilen
   label(v, v.tr('educts'), x0, y + 4, { size: 11.5, color: v.th.muted });
   const tm = mechTiming(s.phase);

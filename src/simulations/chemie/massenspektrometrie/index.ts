@@ -565,9 +565,20 @@ export default defineSimulation({
       if (found.size === 0 && trace.length === 0) {
         g.save();
         g.font = `600 12px ${t.font}`;
+        const msg = tx('Noch leer: Ionen in den Detektor lenken', 'Still empty: guide ions into the detector');
+        const mx = right.x + right.w / 2;
+        const my = right.y + specH / 2;
+        const mw = g.measureText(msg).width + 16;
+        // deckende Plakette, sonst läuft der gestrichelte Zeiger durch die Schrift
+        g.globalAlpha = 0.94;
+        g.fillStyle = t.bg;
+        roundRect(g, mx - mw / 2, my - 11, mw, 22, 7);
+        g.fill();
+        g.globalAlpha = 1;
         g.fillStyle = t.muted;
         g.textAlign = 'center';
-        g.fillText(tx('Noch leer: Ionen in den Detektor lenken', 'Still empty: guide ions into the detector'), right.x + right.w / 2, right.y + specH / 2);
+        g.textBaseline = 'middle';
+        g.fillText(msg, mx, my);
         g.restore();
       }
       // Erklärung
