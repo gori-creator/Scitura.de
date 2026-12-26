@@ -37,4 +37,11 @@ describe('Kontrast (WCAG)', () => {
     expect(contrastRatio('#5fd0e0', '#10303a')!).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#5fd0e0', '#0d1218')!).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('Fachfarbe Biologie: Text auf der weichen Fläche (Badge) und auf dem Seitengrund lesbar', () => {
+    expect(contrastRatio('#2f7a34', '#e7f5e6')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#2f7a34', '#ffffff')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#7fd481', '#16331a')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#7fd481', '#0d1218')!).toBeGreaterThanOrEqual(4.5);
+  });
 });

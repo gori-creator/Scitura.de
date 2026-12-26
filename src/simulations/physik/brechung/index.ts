@@ -1080,7 +1080,9 @@ export default defineSimulation({
       g.lineTo(cx, cy + R * 1.1);
       g.stroke();
       g.restore();
-      richText(ctx.t('normal'), cx + 8, cy - s * R * 1.12, 12, theme.muted, 'left', true, 600);
+      // schmal steht rechts oben bzw. unten die Stoffangabe: dann links vom Lot beschriften
+      const lotLeft = cx + 8 + richWidth(ctx.t('normal'), 12, 600) > r.x + r.w - 20 - richWidth(ctx.t('thinner'), small ? 11 : 12, 600);
+      richText(ctx.t('normal'), cx + (lotLeft ? -8 : 8), cy - s * R * 1.12, 12, theme.muted, lotLeft ? 'right' : 'left', true, 600);
       // Grenzwinkel
       const c = criticalAngle(n1, n2);
       if (p.critical && c !== null && !meas && !ctx.isHidden('critical')) {
@@ -1096,7 +1098,11 @@ export default defineSimulation({
         }
         g.restore();
         const [qx, qy] = [cx + Math.sin(toRad(c)) * R * 1.03, cy - s * Math.cos(toRad(c)) * R * 1.03];
-        richText(`α_{G} = ${deg1(c)}°`, Math.min(qx + 6, r.x + r.w - 6 - richWidth(`α_{G} = ${deg1(c)}°`, 12)), qy - s * 10, 12, C.crit(), 'left', true, 700);
+        const gw = richWidth(`α_{G} = ${deg1(c)}°`, 12);
+        const gx = Math.min(qx + 6, r.x + r.w - 6 - gw);
+        // rechts oben bzw. unten stehen die Stoffnamen: darunter bzw. darüber bleiben
+        const gy = gx + gw > r.x + r.w - 140 ? clamp(qy - s * 10, r.y + 58, r.y + r.h - 58) : qy - s * 10;
+        richText(`α_{G} = ${deg1(c)}°`, gx, gy, 12, C.crit(), 'left', true, 700);
       }
       // Wellenfronten (Huygens)
       if (p.wave && mode() === 'ray') drawWaves(cx, cy, R, inDir, refl, refr, n1, n2, s, f.R);
@@ -2311,7 +2317,8 @@ export default defineSimulation({
       const small = R.w < 300;
       const { n1, n2 } = { n1: shown.n1, n2: shown.n2 };
       plot.setAxes({ x: { label: 'α in °', minStep: 15 }, y: { label: '', minStep: 20 } });
-      plot.setRangePadded([0, 90], [0, 100], chartPad(R));
+      // rechts etwas Luft, damit „α in °“ neben den Kurven steht
+      plot.setRangePadded([0, 99], [0, 100], chartPad(R));
       plot.begin();
       plot.grid({ minor: false });
       plot.axes();
@@ -2331,10 +2338,14 @@ export default defineSimulation({
         const bA = brewsterAngle(n1, n2);
         if (c === null || bA < c) {
           plot.point(bA, 0, { color: C.p(), radius: 4, hollow: true });
-          if (!small) plot.text(bA, 0, ctx.t('brewster'), { color: C.p(), size: 11, weight: 'bold', align: 'center', offset: [0, -12] });
+          if (!small) plot.segment([bA, 3], [bA, 24], { color: C.p(), width: 1, dash: [2, 3] });
         }
       }
       plot.end();
+      if (!small && Math.abs(n1 - n2) > 1e-6) {
+        const bA = brewsterAngle(n1, n2);
+        if (c === null || bA < c) pill(plot.px(bA), plot.py(24) - 20, ctx.t('brewster'), C.p(), 'center', 11);
+      }
       const fs = small ? 11 : 11.5;
       if (R.h > 150) {
         const lg: [string, string, boolean][] = [
@@ -2373,13 +2384,9 @@ export default defineSimulation({
       const c = criticalAngle(n1, n2);
       if (c !== null) {
         plot.polygon([[c, 0], [90, 0], [90, 90], [c, 90]], { fill: withAlpha(C.crit(), 0.12) });
-        plot.text((c + 90) / 2, 45, ctx.t('totalZone'), { color: C.crit(), size: small ? 11 : 12, weight: 'bold', align: 'center' });
+        plot.text((c + 90) / 2, 24, ctx.t('totalZone'), { color: C.crit(), size: small ? 11 : 12, weight: 'bold', align: 'center' });
       }
       plot.segment([0, 0], [90, 90], { color: theme.muted, width: 1.4, dash: [5, 5] });
-      if (!small && (c === null || c > 70)) {
-        const xs = Math.min(c ?? 90, 90) * 0.6;
-        plot.text(xs, xs, ctx.t('same'), { color: theme.muted, size: 11, align: 'left', offset: [8, 12] });
-      }
       for (const q of chartCurve((a) => refractionAngle(n1, n2, a), 0, c ?? 90, 240)) plot.polyline(q, { color: C.b(), width: 2.8 });
       if (c !== null) {
         plot.point(c, 90, { color: C.crit(), radius: 5 });
@@ -2393,6 +2400,11 @@ export default defineSimulation({
         plot.point(a, b, { color: C.b(), radius: 6 });
       }
       plot.end();
+      if (!small && (c === null || c > 70) && Math.abs(n1 - n2) > 1e-6) {
+        // auf die freie Seite der Geraden: die Kurve liegt bei n2 > n1 darunter, sonst darüber
+        const xs = n2 > n1 ? 56 : 50;
+        pill(plot.px(xs) + (n2 > n1 ? -8 : 8), plot.py(xs) + (n2 > n1 ? -22 : 4), ctx.t('same'), theme.muted, n2 > n1 ? 'right' : 'left', 11);
+      }
       if (c !== null) richText(ctx.isHidden('critical') ? 'α_{G} = ?' : `α_{G} = ${deg1(c)}°`, plot.px(c) + (c > 60 ? -8 : 8), plot.py(90) + 12, small ? 11 : 12, C.crit(), c > 60 ? 'right' : 'left', true, 700);
       titleChip(R, ctx.t('tBeta'), theme.text, small ? undefined : b === null ? ctx.t('totalZone') : ctx.isHidden('angles') ? 'β = ?' : `β = ${deg1(b)}°`, b === null ? C.crit() : C.b());
     }
@@ -2416,14 +2428,14 @@ export default defineSimulation({
       plot.segment([x0, k * x0], [x1, k * x0], { color: theme.text, width: 1.3, alpha: 0.7 });
       plot.segment([x1, k * x0], [x1, k * x1], { color: theme.text, width: 1.3, alpha: 0.7 });
       const slopeTxt = tr('slopeLbl', { k: ctx.isHidden('slope') ? '?' : fmt.fixed(k, 3) });
-      const slopePos: Pt = [plot.px(x1) + 8, plot.py((k * x0 + k * x1) / 2)];
       const a = shown.alpha;
       const sa = Math.sin(toRad(a));
       plot.vline(sa, { color: C.a(), width: 1.4, alpha: 0.55 });
       if (k * sa <= 1 + 1e-9) plot.point(sa, k * sa, { color: C.b(), radius: 6 });
       plot.end();
-      const sw = richWidth(slopeTxt, small ? 11 : 12);
-      richText(slopeTxt, Math.min(slopePos[0], plot.rect.x + plot.rect.w - sw - 6), slopePos[1], small ? 11 : 12, theme.text, 'left', true, 700);
+      // flache Gerade: oben links ist frei; steile Gerade: unten rechts
+      if (k <= 1.1) pill(plot.px(0) + 8, R.y + 30, slopeTxt, theme.text, 'left', small ? 11 : 12);
+      else pill(plot.rect.x + plot.rect.w - 6, plot.py(0.3), slopeTxt, theme.text, 'right', small ? 11 : 12);
       titleChip(R, ctx.t('tSin'), theme.text, small ? undefined : `sin α = ${fmt.fixed(sa, 3)}`, C.a());
     }
 
@@ -2448,7 +2460,8 @@ export default defineSimulation({
       plot.end();
       titleChip(R, ctx.t('tFit'), theme.text);
       if (!rows.length) {
-        richText(ctx.t('emptyFit'), R.x + R.w / 2, R.y + R.h * 0.45, fs, theme.muted, 'center', true, 600);
+        const x = plot.px(0) + 8;
+        pill(x, R.y + 30, ctx.t('emptyFit'), theme.muted, 'left', fs);
         return;
       }
       if (nn !== null && rows.length >= 2 && !ctx.isHidden('fit')) {
@@ -2471,7 +2484,7 @@ export default defineSimulation({
       const theme = ctx.theme;
       const small = R.w < 300;
       plot.setAxes({ x: { label: 'R in mm', minStep: 2 }, y: { label: '', minStep: 20 } });
-      plot.setRangePadded([1, 15], [0, 100], chartPad(R));
+      plot.setRangePadded([0, 15], [0, 100], chartPad(R));
       plot.begin();
       plot.grid({ minor: false });
       plot.axes();
