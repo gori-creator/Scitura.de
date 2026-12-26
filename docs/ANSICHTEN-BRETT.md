@@ -16,7 +16,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 
 ## Chemie
 
-99 Simulationen: 8 × A, 61 × B, 30 × C
+99 Simulationen: 21 × A, 48 × B, 30 × C
 
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `alkene-alkine` | C | Kleine Gläser, viel weiße Fläche, keine Karten · Ü | Wie alkane; Bromwasser-Probe auf dem Labortisch | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkohole` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `aromatische-substitution` | B | Ansicht 4: Text liegt auf dem Foto und ist schlecht lesbar | Text in eine Karte neben die Szene | offen | |
-| `arzneimittel` | B | Karten in Ansicht 2 und 3 halb leer | Inhalt größer, Platz nutzen | offen | |
+| `arzneimittel` | A | Karten in Ansicht 2 und 3 halb leer | nichts, nur etwas freier Platz | bleibt | |
 | `atombau` | A | – | – | bleibt | |
 | `atomspektren` | B | Rechte Seite in Ansicht 2 und 3 halb leer, eine Beschriftung überdeckt · Ü | Platz nutzen, Text freistellen | offen | |
 | `batterien-akkus` | B | Textkarten halb leer, Diagramm am Anfang leer | Blasse Vorschaukurve, Karten passend zum Inhalt | offen | |
@@ -49,8 +49,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig auf `ansicht/licht` | |
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | offen | |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | offen | |
-| `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | offen | |
-| `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
+| `gefahrstoffe` | A | Ansicht 3 unten leer | nichts, nur etwas freier Platz | bleibt | |
+| `gleichgewicht` | A | Karten in Ansicht 1 und 4 halb leer · Ü | nichts, nur etwas freier Platz | bleibt | |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | offen | |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
 | `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | offen | |
@@ -65,31 +65,31 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
 | `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | offen | |
 | `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | offen | |
-| `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | offen | |
+| `kunststoffe` | A | Ansicht 4 halb leer | nichts, nur etwas freier Platz | bleibt | |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig auf `ansicht/gleichgewicht` | |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | offen | |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | offen | |
 | `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Vorschaukurve, Gefäße plastisch | offen | |
-| `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | offen | |
+| `loeslichkeitsprodukt` | A | Karten halb leer · Ü | nichts, nur etwas freier Platz | bleibt | |
 | `luft` | C | Ansicht 1 und 6 fast leer, Kerzenversuch nur als Rahmen | Luft als Gasglas mit Teilchen, Kerze unter echtem Glas | fertig auf `ansicht/aggregat` | |
 | `massenerhaltung` | B | Ansicht 2 schlicht · Ü | Gefäß und Waage wie in Ansicht 1 | offen | |
 | `massenspektrometrie` | B | Ansicht 2 und 4 mit freien Flächen · Ü | Platz nutzen | offen | |
 | `metallbindung` | A | – | – | bleibt | |
 | `metallgewinnung` | B | Konverter schlicht, Recycling nur Pfeile · Ü | Konverter plastisch, Fotos im Kreislauf | offen | |
 | `molares-volumen` | C | Ballons klein, Karten halb leer · Ü | Größere Ballons vor Himmel, Waage auf dem Labortisch | fertig auf `ansicht/stoffmenge` | |
-| `molekuelgeometrie` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
-| `nachhaltigkeit` | B | Ansicht 1 unten leer | Platz nutzen | offen | |
+| `molekuelgeometrie` | A | Nur die Übungsansicht · Ü | – | erledigt (Aufgabenkarte, PR 908) | |
+| `nachhaltigkeit` | A | Ansicht 1 unten leer | nichts, nur etwas freier Platz | bleibt | |
 | `nachweise` | C | Dünnes Glas auf leerer Fläche · Ü | Laborszene mit Ständer, Flaschen und Brenner | fertig auf `ansicht/labor` | |
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | offen | |
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig auf `ansicht/saeuren` | |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | offen | |
-| `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
+| `orbitalmodell` | A | Nur die Übungsansicht · Ü | – | erledigt (Aufgabenkarte, PR 908) | |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig auf `ansicht/erdoel` | |
-| `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | offen | |
+| `oxidationszahlen` | A | Karten in Ansicht 1 und 4 halb leer | nichts, nur etwas freier Platz | bleibt | |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | offen | |
-| `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
+| `ph-wert` | A | Nur die Übungsansicht · Ü | – | erledigt (Aufgabenkarte, PR 908) | |
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | offen | |
 | `polykondensation` | B | Ansicht 3: Kolben nur als Umriss | Glasgeräte plastisch | offen | |
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
@@ -99,8 +99,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `radioaktivitaet` | A | – | – | bleibt | |
 | `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | offen | |
 | `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | offen | |
-| `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | offen | |
-| `redoxreihe` | B | Karten unten leer | Platz nutzen | offen | |
+| `redox-elektronen` | A | Karten halb leer · Ü | nichts, nur etwas freier Platz | bleibt | |
+| `redoxreihe` | A | Karten unten leer | nichts, nur etwas freier Platz | bleibt | |
 | `redoxtitration` | A | – | – | bleibt | |
 | `rotkohl` | B | Ansicht 3 und 6: untere Hälfte leer | Gläser größer im Ständer | offen | |
 | `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig auf `ansicht/saeuren` | |
@@ -118,7 +118,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | offen | |
 | `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | offen | |
 | `zellatmung-fotosynthese` | B | Ansicht 4: Gläser ohne Ständer, Karten halb leer | Ständer und Labortisch | offen | |
-| `zwischenmolekulare-kraefte` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
+| `zwischenmolekulare-kraefte` | A | Nur die Übungsansicht · Ü | – | erledigt (Aufgabenkarte, PR 908) | |
 
 ## Physik
 
