@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPerson, drawPersonPhoto, ease, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPerson, drawPersonPhoto, ease, measureSubText, offscreenCanvas, Plot, prefersReducedMotion, roundRect, scaledSprite, softShadow, subText, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { drawCliff, drawForkOnBox, drawMonochord, drawPipe, drawSpeaker, drawSpeakerBox, drawStopwatch, drawValleyPhoto } from './art';
 import {
   addLevels,
@@ -312,13 +312,15 @@ export default defineSimulation({
         const ch = Math.round((H - 3 * pad) * 0.47);
         return { scene: { x: pad, y: pad, w: sw - pad, h: H - 2 * pad }, chart: { x: sw + pad, y: pad, w: W - sw - 2 * pad, h: ch }, card: { x: sw + pad, y: 2 * pad + ch, w: W - sw - 2 * pad, h: H - ch - 3 * pad } };
       }
-      const sh = Math.round(H * 0.42);
-      const ch = Math.round(H * 0.24);
+      // schmal: Platz für die Erklärung darunter lassen
+      const sh = Math.round(H * 0.39);
+      const ch = Math.round(H * 0.22);
       return { scene: { x: pad, y: pad, w: W - 2 * pad, h: sh }, chart: { x: pad, y: sh + 2 * pad, w: W - 2 * pad, h: ch }, card: { x: pad, y: sh + ch + 3 * pad, w: W - 2 * pad, h: H - sh - ch - 4 * pad } };
     }
     let lay: Lay = layout();
     const inner = (r: Rect, m = 6): Rect => ({ x: r.x + m, y: r.y + m, w: r.w - 2 * m, h: r.h - 2 * m });
 
+    let titleExtra = 0;
     const plotC = new Plot(surface, {
       x: [0, 1],
       y: [-1, 1],
@@ -328,27 +330,42 @@ export default defineSimulation({
       controls: false,
       region: () => {
         const r = inner(lay.chart, 8);
-        return { x: r.x, y: r.y + 20, w: r.w, h: r.h - 20 };
+        return { x: r.x, y: r.y + 20 + titleExtra, w: r.w, h: r.h - 20 - titleExtra };
       },
     });
-    function chartTitle(g: CanvasRenderingContext2D, R: Rect, s: string): void {
-      g.save();
-      // Schrift verkleinern, bis der Titel in die Karte passt; sonst kürzen
+    /** Zeilen des Diagrammtitels (höchstens zwei) für die Kartenbreite; merkt sich den zusätzlichen Platz. */
+    function titleLines(g2: CanvasRenderingContext2D, R: Rect, s: string): string[] {
+      g2.save();
+      g2.font = `700 11.5px ${th().font}`;
       const room = R.w - 28;
-      let size = 12;
-      g.font = `700 ${size}px ${th().font}`;
-      while (size > 10.5 && g.measureText(s).width > room) {
-        size -= 0.5;
-        g.font = `700 ${size}px ${th().font}`;
+      const lines: string[] = [];
+      let cur = '';
+      for (const word of s.split(' ')) {
+        const next = cur ? `${cur} ${word}` : word;
+        if (cur && g2.measureText(next).width > room) {
+          lines.push(cur);
+          cur = word;
+        } else cur = next;
       }
-      let txt = s;
-      while (txt.length > 6 && g.measureText(txt).width > room) txt = `${txt.slice(0, -2).trimEnd()}…`;
+      lines.push(cur);
+      g2.restore();
+      titleExtra = (lines.length - 1) * 14;
+      return lines;
+    }
+    function chartTitle(g: CanvasRenderingContext2D, R: Rect, lines: string[]): void {
+      g.save();
+      g.font = `700 11.5px ${th().font}`;
       g.fillStyle = th().muted;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      g.fillText(txt, R.x + 14, R.y + 20);
+      lines.forEach((l, i) => g.fillText(l, R.x + 14, R.y + 19 + i * 14));
       g.restore();
     }
+    /** Untere Grenze der y-Achse, damit die Zahlen unter der x-Achse Platz haben. */
+    const yLow = (yMax: number, px = 22) => {
+      const h = Math.max(60, lay.chart.h - 36 - titleExtra);
+      return (-yMax * px) / (h - px);
+    };
 
     /** Schallgeschwindigkeit im gewählten Stoff (Luft temperaturabhängig). */
     const cNow = () => (p.med === 'air' ? soundSpeedAir(p.temp) : medium(p.med).c);
@@ -706,9 +723,10 @@ export default defineSimulation({
 
     function drawSpectrum(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.t('spectrum'));
       const h = harmonics(p.tim as Timbre, 10);
       const fMax = p.f * 10.8;
-      plotC.setRange([-fMax * 0.08, fMax], [-0.12, 1.15]);
+      plotC.setRange([-fMax * 0.08, fMax], [Math.min(-0.12, yLow(1.15)), 1.15]);
       plotC.setAxes({ x: { label: ctx.t('fAx') }, y: { label: '', numbers: false } });
       plotC.resize();
       plotC.begin();
@@ -727,7 +745,7 @@ export default defineSimulation({
         if (k < 4 && p.val) plotC.text(f, a * amp, k === 0 ? 'f' : `${k + 1}f`, { color: th().muted, size: 11, weight: 'bold', offset: [0, -10], halo: true });
       });
       plotC.end();
-      chartTitle(g, R, ctx.t('spectrum'));
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -741,7 +759,7 @@ export default defineSimulation({
     const lamMed = () => cNow() / p.f;
     const viewLen = () => 3.2 * lamAir();
     function waveGeo(R: Rect) {
-      const spW = narrow() ? 52 : 80;
+      const spW = narrow() ? 60 : 96;
       const x0 = R.x + spW + 14;
       const x1 = R.x + R.w - 14;
       return { spW, x0, x1, top: R.y + 46, bottom: R.y + R.h - 28 };
@@ -754,7 +772,7 @@ export default defineSimulation({
       const amp = p.amp / 100;
       const phase = F_VIS * simT;
       const shift = Math.sin(phase * TAU) * amp * (narrow() ? 4 : 6);
-      speaker(g, R.x + G.spW * 0.42, (G.top + G.bottom) / 2, Math.min(G.spW * 1.2, (G.bottom - G.top) * 0.5), shift);
+      drawSpeakerBox(g, t, R.x + 8 + G.spW / 2, (G.top + G.bottom) / 2, G.spW, Math.min(G.spW * 1.45, G.bottom - G.top), shift / 6, ctx.images.get('box'));
       const Lv = viewLen();
       const toX = (m: number) => G.x0 + (m / Lv) * (G.x1 - G.x0);
       const lam = lamMed();
@@ -786,13 +804,19 @@ export default defineSimulation({
             const pr = on ? pressureDev(m, phase / p.f, p.f, lam) * amp : 0;
             g.fillStyle = pr > 0 ? withAlpha(COL.red(), 0.45 + 0.5 * pr) : withAlpha(COL.blue(), 0.45 - 0.4 * pr);
             g.beginPath();
-            g.arc(xr + s, yr, med.phase === 'solid' ? 2.8 : 2.4, 0, TAU);
+            const rad = med.phase === 'solid' ? 3.1 : med.phase === 'liquid' ? (narrow() ? 3.2 : 3.6) : narrow() ? 3.2 : 4;
+            g.arc(xr + s, yr, rad, 0, TAU);
+            g.fill();
+            // Glanzpunkt
+            g.fillStyle = 'rgba(255,255,255,0.55)';
+            g.beginPath();
+            g.arc(xr + s - rad * 0.3, yr - rad * 0.3, rad * 0.32, 0, TAU);
             g.fill();
             if (i === Math.round(cols * 0.35) && j === Math.floor(rows / 2)) {
               g.strokeStyle = COL.orange();
               g.lineWidth = 2;
               g.beginPath();
-              g.arc(xr + s, yr, 6, 0, TAU);
+              g.arc(xr + s, yr, 7, 0, TAU);
               g.stroke();
             }
           }
@@ -832,6 +856,7 @@ export default defineSimulation({
     }
     function drawWaveChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.lang === 'de' ? 'Druck entlang der Welle (rot = Verdichtung)' : 'pressure along the wave (red = compression)');
       const Lv = viewLen();
       plotC.setRange([-Lv * 0.09, Lv], [-1.3, 1.3]);
       plotC.setAxes({ x: { label: ctx.t('xAx') }, y: { label: ctx.t('pressure'), numbers: false } });
@@ -845,7 +870,7 @@ export default defineSimulation({
       const amp = p.amp / 100;
       plotC.fn((x) => (x <= front ? amp * pressureDev(x, phase / p.f, p.f, lam) : 0), { color: COL.red(), width: 2.4 });
       plotC.end();
-      chartTitle(g, R, ctx.lang === 'de' ? 'Druck entlang der Welle (rot = Verdichtung)' : 'pressure along the wave (red = compression)');
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -856,7 +881,7 @@ export default defineSimulation({
     const R_MIN = 1;
     const R_MAX = 200;
     function levelGeo(R: Rect) {
-      const barW = Math.min(175, R.w * 0.36);
+      const barW = narrow() ? Math.min(142, R.w * 0.41) : Math.min(195, R.w * 0.4);
       const x0 = R.x + (narrow() ? 74 : 100);
       const x1 = R.x + R.w - barW - 40;
       const ground = R.y + R.h - 44;
@@ -1026,10 +1051,20 @@ export default defineSimulation({
         lastY = y;
         g.fillStyle = t.muted;
         g.fillRect(G.barX + 13, y, 5, 1);
-        let label = `${nz.L} ${ctx.lang === 'de' ? nz.de : nz.en}`;
-        const room = R.x + R.w - (G.barX + 20) - 8;
-        while (label.length > 4 && g.measureText(label).width > room) label = `${label.slice(0, -2)}…`;
-        g.fillText(label, G.barX + 20, y);
+        // Zahl und Einheit nicht trennen
+        const label = `${nz.L} ${ctx.lang === 'de' ? nz.de : nz.en}`.replace(/ (\d+) m$/, ' $1\u00a0m');
+        const room = R.x + R.w - (G.barX + 20) - 6;
+        if (g.measureText(label).width <= room) g.fillText(label, G.barX + 20, y);
+        else {
+          // zu lang: in zwei Zeilen
+          let cut = label.lastIndexOf(' ');
+          while (cut > 0 && g.measureText(label.slice(0, cut)).width > room) cut = label.lastIndexOf(' ', cut - 1);
+          if (cut > 0) {
+            g.fillText(label.slice(0, cut), G.barX + 20, y - 7);
+            g.fillText(label.slice(cut + 1), G.barX + 20, y + 4);
+            lastY = y + 2;
+          } else g.fillText(label, G.barX + 20, y, room);
+        }
       }
       const my = Y(Lr);
       g.fillStyle = t.text;
@@ -1069,8 +1104,9 @@ export default defineSimulation({
     });
     function drawLevelChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.lang === 'de' ? 'Pegel über der Entfernung: −6 dB je Verdopplung' : 'Level against distance: −6 dB per doubling');
       const lr = Math.log10(R_MAX);
-      plotC.setRange([-lr * 0.22, lr], [-14, 140]);
+      plotC.setRange([-lr * 0.22, lr], [Math.min(-14, yLow(140)), 140]);
       plotC.setAxes({ x: { label: ctx.t('rAx'), format: (v) => fmt.num(Math.pow(10, v), v < 1 ? 1 : 0) }, y: { label: ctx.t('lAx') } });
       plotC.resize();
       plotC.begin();
@@ -1086,7 +1122,7 @@ export default defineSimulation({
       plotC.fn((u) => levelAt(Math.pow(10, u)), { color: COL.blue(), width: 2.4, from: 0 });
       plotC.point(Math.log10(p.r), levelAt(p.r), { color: COL.purple(), radius: 6 });
       plotC.end();
-      chartTitle(g, R, ctx.lang === 'de' ? 'Pegel über der Entfernung: −6 dB je Verdopplung' : 'Level against distance: −6 dB per doubling');
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -1213,7 +1249,9 @@ export default defineSimulation({
     }
     function drawThreshold(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
-      plotC.setRange([Math.log10(16), Math.log10(22_000)], [-15, 130]);
+      const title = titleLines(g, R, `${ctx.t('threshold')} (${ctx.lang === 'de' ? 'grün: hörbar' : 'green: audible'})`);
+      // rechts Platz, damit „f in Hz“ nicht auf der Kurve liegt
+      plotC.setRange([Math.log10(16), Math.log10(110_000)], [Math.min(-15, yLow(130)), 130]);
       plotC.setAxes({ x: { label: ctx.t('fAx'), format: (v) => (Math.pow(10, v) >= 1000 ? `${fmt.num(Math.pow(10, v) / 1000, 0)}k` : fmt.num(Math.pow(10, v), 0)), minStep: 1 }, y: { label: ctx.t('lAx') } });
       plotC.resize();
       plotC.begin();
@@ -1224,7 +1262,7 @@ export default defineSimulation({
       const f = fRange();
       if (f >= 16 && f <= 22_000) plotC.point(Math.log10(f), p.L1, { color: audible(f, p.L1) ? COL.green() : COL.red(), radius: 6 });
       plotC.end();
-      chartTitle(g, R, `${ctx.t('threshold')} (${ctx.lang === 'de' ? 'grün: hörbar' : 'green: audible'})`);
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -1400,9 +1438,10 @@ export default defineSimulation({
     });
     function drawEchoChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.lang === 'de' ? 'd = c · t / 2 (orange: Nachhall, kein getrenntes Echo)' : 'd = c · t / 2 (orange: reverberation, no separate echo)');
       const c = Math.max(cNow(), 1);
       const tMax = Math.max(1, echoTime(600, c)) * 1.05;
-      plotC.setRange([-tMax * 0.2, tMax], [-60, 640]);
+      plotC.setRange([-tMax * 0.2, tMax], [Math.min(-60, yLow(640)), 640]);
       plotC.setAxes({ x: { label: 't in s' }, y: { label: 'd in m' } });
       plotC.resize();
       plotC.begin();
@@ -1415,7 +1454,7 @@ export default defineSimulation({
       plotC.fn((tt) => (c * tt) / 2, { color: COL.blue(), width: 2.4, from: 0 });
       plotC.point(echoTime(p.d, c), p.d, { color: COL.purple(), radius: 6 });
       plotC.end();
-      chartTitle(g, R, ctx.lang === 'de' ? 'd = c · t / 2 (orange: Nachhall, kein getrenntes Echo)' : 'd = c · t / 2 (orange: reverberation, no separate echo)');
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -1452,21 +1491,31 @@ export default defineSimulation({
     }
     function drawBeatChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.lang === 'de' ? 'Lautstärke (an- und abschwellend)' : 'loudness (swelling and fading)');
       const span = 2;
-      plotC.setRange([-0.1, span], [-0.15, 1.38]);
+      plotC.setRange([-0.1, span], [Math.min(-0.15, yLow(1.38)), 1.38]);
       plotC.setAxes({ x: { label: 't in s' }, y: { label: '', numbers: false } });
       plotC.resize();
       plotC.begin();
       plotC.grid();
       plotC.axes();
+      let tsLabel: { x: number; y: number; s: string } | null = null;
       plotC.fn((tt) => Math.pow(Math.cos(Math.PI * p.df * tt), 2), { color: COL.orange(), width: 2.4, from: 0 });
       if (p.df > 0 && 1 / p.df < span) {
         const Ts = 1 / p.df;
         plotC.segment([0, 1.08], [Ts, 1.08], { color: COL.purple(), width: 2 });
-        plotC.text(Ts / 2, 1.08, `T_S = ${N(Ts, 2)} s`, { color: COL.purple(), size: 11, weight: 'bold', offset: [0, -10], halo: true });
+        // links beginnend, damit die Achse nicht durch die Schrift läuft
+        const [tx, ty] = plotC.toPx(0, 1.08);
+        tsLabel = { x: tx + 6, y: ty - 10, s: `T_{S} = ${N(Ts, 2)} s` };
       }
       plotC.end();
-      chartTitle(g, R, ctx.lang === 'de' ? 'Lautstärke (an- und abschwellend)' : 'loudness (swelling and fading)');
+      if (tsLabel) {
+        const l = tsLabel as { x: number; y: number; s: string };
+        g.save();
+        subText(g, l.s, l.x, l.y, { size: 11, family: th().font, weight: 700, color: COL.purple(), align: 'left', halo: th().bg });
+        g.restore();
+      }
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -1483,15 +1532,18 @@ export default defineSimulation({
       const fullW = R.w - (p.src === 'string' ? 102 : 86);
       const len = fullW * (p.sl / 100);
       const x1 = x0 + len;
-      const cy = R.y + 36 + (R.h - 70) / 2;
-      const amp = clamp((R.h - 150) / 2, 22, 70);
+      const string = p.src === 'string';
+      // Saite: Kasten füllt die Karte (Seitenwand darunter)
+      const depth = string ? clamp(R.h * 0.07, 18, 34) : 0;
+      const cy = R.y + 36 + (R.h - 70 - depth) / 2;
+      const amp = string ? clamp((R.h - 150 - depth) / 2, 22, 110) : clamp((R.h - 150) / 2, 22, 70);
       const ph = Math.cos(simT * TAU * 1.1);
       let rulerY: number;
       if (p.src === 'string') {
         // Monochord von oben: Saite schwingt zwischen den Stegen
         const bh = 2 * amp + 40;
-        drawMonochord(g, t, x0, x1, x0 + fullW, cy, bh, ctx.images.get('monochord'));
-        rulerY = cy + bh / 2 + 18;
+        drawMonochord(g, t, x0, x1, x0 + fullW, cy, bh, depth, ctx.images.get('monochord'));
+        rulerY = cy + bh / 2 + depth + 20;
         g.save();
         g.strokeStyle = withAlpha(t.dark ? '#ffffff' : '#1b2330', 0.35);
         g.setLineDash([4, 4]);
@@ -1587,7 +1639,7 @@ export default defineSimulation({
       g.save();
       g.strokeStyle = t.muted;
       g.lineWidth = 1.2;
-      const ly = Math.min(rulerY, R.y + R.h - 26);
+      const ly = Math.min(rulerY, R.y + R.h - 22);
       g.beginPath();
       g.moveTo(x0, ly);
       g.lineTo(x1, ly);
@@ -1609,10 +1661,12 @@ export default defineSimulation({
     }
     function drawSourceChart(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
+      const title = titleLines(g, R, ctx.lang === 'de' ? 'Frequenz über der Länge: f ∼ 1/L' : 'frequency against length: f ∝ 1/L');
       const fMax = Math.max(srcFreq(10, 1), srcFreq()) * 1.1;
       const yMax = Math.min(fMax, srcFreq(20, p.hn) * 1.1);
-      plotC.setRange([-24, 105], [-yMax * 0.1, yMax]);
-      plotC.setAxes({ x: { label: ctx.t('lenAx') }, y: { label: 'f in Hz' } });
+      // rechts Platz für die Achsenbeschriftung, oben für „f in Hz“ links der Achse
+      plotC.setRange([-30, 130], [Math.min(-yMax * 0.1, yLow(yMax * 1.15)), yMax * 1.15]);
+      plotC.setAxes({ x: { label: ctx.t('lenAx') }, y: { label: '' } });
       plotC.resize();
       plotC.begin();
       plotC.grid();
@@ -1620,7 +1674,14 @@ export default defineSimulation({
       for (let k = 1; k <= 4; k++) plotC.fn((Lc) => srcFreq(Lc, k), { color: k === p.hn ? COL.purple() : withAlpha(th().muted, 0.35), width: k === p.hn ? 2.4 : 1.2, from: 10, to: 100 });
       plotC.point(p.sl, srcFreq(), { color: COL.orange(), radius: 6 });
       plotC.end();
-      chartTitle(g, R, ctx.lang === 'de' ? 'Frequenz über der Länge: f ∼ 1/L' : 'frequency against length: f ∝ 1/L');
+      g.save();
+      g.font = `600 11px ${th().font}`;
+      g.fillStyle = th().muted;
+      g.textAlign = 'right';
+      g.textBaseline = 'middle';
+      g.fillText('f in Hz', plotC.toPx(0, 0)[0] - 6, plotC.rect.y + 7);
+      g.restore();
+      chartTitle(g, R, title);
     }
 
     /* -------------------------------------------------------------- */
@@ -1641,13 +1702,20 @@ export default defineSimulation({
       for (const sg of segs) {
         g.font = `${sg.w ?? 500} ${size}px ${th().font}`;
         for (const wd of sg.s.match(/[^ ]+ *| +/g) ?? []) {
-          const ww = g.measureText(wd).width;
+          const sub = wd.includes('_{');
+          const st = { size, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text, align: 'left' as const, subShift: 0.3 };
+          const ww = sub ? measureSubText(g, wd, st) : g.measureText(wd).width;
           if (cx + ww > x + maxW && cx > x + 4) {
             cx = x;
             cy += size * 1.35;
           }
           g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          if (sub) {
+            subText(g, wd, cx, cy, st);
+            g.textBaseline = 'middle';
+            g.textAlign = 'left';
+            g.font = `${sg.w ?? 500} ${size}px ${th().font}`;
+          } else g.fillText(wd, cx, cy);
           cx += ww;
         }
       }
@@ -1659,7 +1727,7 @@ export default defineSimulation({
       drawCard(g, R, t, COL.blue());
       const x = R.x + 16;
       const maxW = R.w - 32;
-      const size = R.w < 330 ? 13 : 14;
+      const size = R.w < 400 ? 12.5 : 14;
       let y = R.y + 22;
       const bottom = R.y + R.h - 6;
       const line = (segs: Seg[], d = 0) => {
@@ -1739,7 +1807,7 @@ export default defineSimulation({
           if (p.src === 'string') {
             line([{ s: `f = n / (2L) · √(F / μ)`, w: 700 }], 0);
             if (p.val) line([{ s: `= ${p.hn} / (2 · ${N(p.sl / 100, 2)} m) · √(${N(p.ten, 0)} N / ${N(muNow() * 1000, 1)} g/m) = `, c: t.text }, { s: `${N(f, 1)} Hz`, c: COL.purple(), w: 800 }], -1.5);
-            if (p.val) line([{ s: `c_Saite = √(F/μ) = ${N(stringSpeed(p.ten, muNow()), 0)} m/s`, c: t.muted }], -1.5);
+            if (p.val) line([{ s: `c_{${ctx.lang === 'de' ? 'Saite' : 'string'}} = √(F/μ) = ${N(stringSpeed(p.ten, muNow()), 0)} m/s`, c: t.muted }], -1.5);
           } else {
             line([{ s: p.src === 'open' ? 'f = n · c / (2L)' : 'f = (2n − 1) · c / (4L)', w: 700 }], 0);
             if (p.val) line([{ s: `= ${N(f, 1)} Hz  (c = 343 m/s)`, c: COL.purple(), w: 800 }], -1);
@@ -1751,8 +1819,8 @@ export default defineSimulation({
         case 'beat':
           line([{ s: ctx.t('beatT'), c: COL.blue(), w: 800 }]);
           if (p.val) {
-            line([{ s: `f_S = |f₂ − f₁| = ${N(beatFreq(p.f, p.f + p.df), 1)} Hz`, c: COL.purple(), w: 800 }], 0);
-            if (p.df > 0) line([{ s: `T_S = 1 / f_S = ${N(1 / p.df, 3)} s`, w: 600 }], -1);
+            line([{ s: `f_{S} = |f₂ − f₁| = ${N(beatFreq(p.f, p.f + p.df), 1)} Hz`, c: COL.purple(), w: 800 }], 0);
+            if (p.df > 0) line([{ s: `T_{S} = 1 / f_{S} = ${N(1 / p.df, 3)} s`, w: 600 }], -1);
           }
           y += 4;
           muted(ctx.t('beatG'));
@@ -1797,9 +1865,9 @@ export default defineSimulation({
           ctx.readout('extra', ctx.lang === 'de' ? noteOf(srcFreq()).de : noteOf(srcFreq()).en);
           break;
         case 'beat':
-          ctx.readout('main', `f_S = ${N(p.df, 1)} Hz`);
-          ctx.readout('formula', 'f_S = |f₂ − f₁|');
-          ctx.readout('extra', p.df > 0 ? `T_S = ${N(1 / p.df, 3)} s` : '–');
+          ctx.readout('main', { html: `<var>f</var><sub>S</sub> = ${N(p.df, 1)} Hz` });
+          ctx.readout('formula', { html: '<var>f</var><sub>S</sub> = |<var>f</var><sub>2</sub> − <var>f</var><sub>1</sub>|' });
+          ctx.readout('extra', p.df > 0 ? { html: `<var>T</var><sub>S</sub> = ${N(1 / p.df, 3)} s` } : '–');
           break;
       }
     }
