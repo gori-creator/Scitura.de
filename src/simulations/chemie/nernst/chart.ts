@@ -221,19 +221,38 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
     const vis = s.points.filter(([x, y]) => x >= o.xMin && x <= o.xMax && y >= o.yMin && y <= o.yMax);
     const last = vis[vis.length - 1];
     if (!last) continue;
-    const yy = freeY(Y(last[1]) - 9);
-    subText(g, s.endLabel, Math.min(right - 2, X(last[0])), yy, { size: 11, family: t.font, weight: 700, color: s.color, align: 'right', halo: t.bg, haloWidth: 3, baseline: 'middle' });
+    // Bei fallenden Linien liegt die Linie links vom Ende höher: Beschriftung darüber setzen
+    g.save();
+    g.font = `700 11px ${t.font}`;
+    const lw = g.measureText(s.endLabel).width;
+    g.restore();
+    const end = Math.min(right - 2, X(last[0]));
+    const prev = vis[vis.length - 2];
+    const rise = prev && X(last[0]) !== X(prev[0]) ? (Y(last[1]) - Y(prev[1])) / (X(last[0]) - X(prev[0])) : 0;
+    const yy = freeY(Y(last[1]) - 9 - Math.max(0, rise * lw));
+    subText(g, s.endLabel, end, yy, { size: 11, family: t.font, weight: 700, color: s.color, align: 'right', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
   for (const m of o.hMarks ?? []) {
     if (!m.label || m.value < o.yMin || m.value > o.yMax) continue;
-    const yy = freeY(Y(m.value) - 9);
+    // ganz oben läge die Beschriftung auf der Achsenbezeichnung: dann unter die Linie
+    const yy = freeY(Y(m.value) - 9 < top + 6 ? Y(m.value) + 10 : Y(m.value) - 9);
     subText(g, m.label, left + 6, yy, { size: 11, family: t.font, weight: 700, color: m.color, align: 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
   for (const m of o.vMarks ?? []) {
     if (!m.label || m.value < o.xMin || m.value > o.xMax) continue;
     const xx = X(m.value);
     const alignRight = xx > (left + right) / 2;
-    subText(g, m.label, xx + (alignRight ? -5 : 5), bottom - 12, { size: 11, family: t.font, weight: 700, color: m.color, align: alignRight ? 'right' : 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
+    // Höhe wählen, an der keine Kurve durch die Beschriftung läuft
+    const crossing = o.series.flatMap((s) => {
+      for (let i = 1; i < s.points.length; i++) {
+        const [x0, y0] = s.points[i - 1]!;
+        const [x1, y1] = s.points[i]!;
+        if (m.value >= x0 && m.value <= x1 && x1 > x0) return [Y(y0 + ((y1 - y0) * (m.value - x0)) / (x1 - x0))];
+      }
+      return [];
+    });
+    const ly = [bottom - 12, bottom - 30, top + 28, (top + bottom) / 2].find((y) => crossing.every((c) => Math.abs(c - y) > 16)) ?? bottom - 12;
+    subText(g, m.label, xx + (alignRight ? -5 : 5), ly, { size: 11, family: t.font, weight: 700, color: m.color, align: alignRight ? 'right' : 'left', halo: t.bg, haloWidth: 3, baseline: 'middle' });
   }
 
   // Punkte; Beschriftungen weichen einander aus (erst oben, sonst unten)
@@ -267,9 +286,12 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
       g.restore();
       const x0 = alignR ? lx - lw : lx;
       const hits = (yy: number) => placed.some((q) => Math.abs(q.y - yy) < 14 && x0 < q.x + q.w + 4 && q.x < x0 + lw + 4);
-      let above = py > top + 24;
+      // steigende Gerade durch den Punkt: rechts davon läuft sie oben, die Beschriftung gehört darunter
+      const rising = o.series.some((s) => s.points.length > 1 && s.points[s.points.length - 1]![1] > s.points[0]![1]);
+      let above = py > top + 24 && !(rising && !alignR && py + 22 < bottom);
       if (hits(py + (above ? -14 : 14)) && !hits(py + (above ? 14 : -14))) above = !above;
-      const ly = py + (above ? -14 : 14);
+      // ganz oben rechts: links neben den Punkt (unter ihm läuft die steigende Gerade)
+      const ly = !above && alignR && py <= top + 24 ? py - 2 : py + (above ? -14 : 14);
       placed.push({ x: x0, y: ly, w: lw });
       subText(g, p.label, lx, ly, {
         size: 11.5,

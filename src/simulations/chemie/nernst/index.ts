@@ -501,7 +501,7 @@ export default defineSimulation({
         ...b.scene,
         theme: t,
         lang,
-        left: speBeaker(),
+        left: { ...speBeaker(), note: de ? 'Standard-Wasserstoff-Halbzelle' : 'Standard hydrogen half-cell' },
         right: { kind: o.electrode === 'Pt' ? 'pt' : 'metal', electrode: o.electrode, tint: o.tint, strength: tintStrength(c.ox), solution: solutionText(o), detail },
         meterText: hideE ? '?' : ctx.fmt.fixed(E, 3),
         cathode: null,
@@ -513,14 +513,6 @@ export default defineSimulation({
         highlight: null,
         time,
       });
-      if (layout.beaker.left.y + 50 < b.scene.y + b.scene.h) {
-        // nach innen schieben, damit die Beschriftung nicht am linken Rand abgeschnitten wird
-        const shText = de ? 'Standard-Wasserstoff-Halbzelle' : 'Standard hydrogen half-cell';
-        g.font = `600 11px ${t.font}`;
-        const shX = Math.max(layout.beaker.left.x, b.scene.x + g.measureText(shText).width / 2 + 6);
-        subText(g, shText, shX, layout.beaker.left.y + 44, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
-      }
-
       if (p.lens) {
         drawLensBox(g, t, b.chart, o, Math.log10(c.ox), 0, 0, de ? `Lupe: ${o.electrode === 'Pt' ? 'Platin' : o.electrode}-Oberfläche` : `Lens: ${o.electrode === 'Pt' ? 'platinum' : o.electrode} surface`);
       } else {

@@ -194,7 +194,7 @@ export function drawElectrodeLens(g: CanvasRenderingContext2D, o: LensOptions): 
     g.stroke();
     g.restore();
     drawArrowHead(g, to, yy, toRight ? 0 : Math.PI, head, color);
-    subText(g, label, (x1 + x2) / 2, yy - 6 - w, { size: Math.max(10, r * 0.085), family: t.font, weight: 700, color, halo: t.bg, haloWidth: 3 });
+    subText(g, label, (x1 + x2) / 2, yy - 6 - w, { size: Math.max(11, r * 0.085), family: t.font, weight: 700, color, halo: t.bg, haloWidth: 3 });
   };
   arrow(y - r * 0.52, true, 1.5 + 5 * rates.dissolve, rc.ox, de ? 'Auflösen' : 'dissolving');
   arrow(y + r * 0.12, false, 1.5 + 5 * rates.deposit, rc.red, de ? 'Abscheiden' : 'depositing');

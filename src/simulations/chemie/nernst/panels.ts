@@ -279,7 +279,7 @@ export function drawPotentialScale(
     g.lineTo(x1, y0);
     g.stroke();
     g.restore();
-    subText(g, `E° ${formatNumber(e.h.opt.cell.E0, o.lang, { decimals: 2, fixed: true, signed: true })}`, x1, y0 - 8, { size: 10.5, family: t.font, weight: 600, color: t.muted, align: e.side === 'left' ? 'left' : 'right', baseline: 'middle' });
+    subText(g, `E° ${formatNumber(e.h.opt.cell.E0, o.lang, { decimals: 2, fixed: true, signed: true })}`, x1, y0 - 8, { size: 11, family: t.font, weight: 600, color: t.muted, align: e.side === 'left' ? 'left' : 'right', baseline: 'middle' });
     if (!o.hide) {
       const y1 = Y(e.E);
       const isCat = a.cathode === e.side;
