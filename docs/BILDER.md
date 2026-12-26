@@ -1701,6 +1701,8 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+| kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
+| kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
@@ -7886,6 +7888,12 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Aggregatzustände und Luft
+
+- `src/assets/sims/aggregatzustaende/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/aggregatzustaende/heizruehrer.webp` – Kopie aus `src/assets/sims/polymerisation/`, Prompt dort.
+- `src/assets/sims/luft/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/luft/himmel-huegel.webp` – Kopie aus `src/assets/sims/dichte-auftrieb/`, Prompt dort.
 ## Schönere Ansichten: Prinzip von Le Chatelier und Entropie
 
 - `src/assets/sims/le-chatelier/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
