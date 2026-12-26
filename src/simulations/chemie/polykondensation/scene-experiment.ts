@@ -4,9 +4,9 @@
  * entsteht Polyamid 6,6, das als Faden herausgezogen und auf einen Glasstab
  * gewickelt wird. Rechts Ausbeute-Zeit-Kurve und Bilanz.
  */
-import { withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawBeaker, drawSphere, drawWaterMolecule, mixColor } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, paragraph, polyline, ticks, type View } from './common';
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { atomColor, drawBeaker, drawSphere, drawWaterMolecule, glassColors, mixColor } from '../../../sim-core/chem';
+import { axes, benchTop, card, cardTitle, clipTo, dot, footShadow, label, paragraph, polyline, ticks, type View } from './common';
 import { chlorideMmol, hash, hclMmol, NYLON, NYLON_EQUATION, nylonMax, nylonYield } from './model';
 import { formulaText } from './structure';
 
@@ -38,20 +38,14 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   card(v, r, v.th.series[2]);
   const y0 = cardTitle(v, r, v.tr('nylonTitle'), v.th.series[2]);
   const inner: Rect = { x: r.x + 12, y: y0 + 4, w: r.w - 24, h: r.y + r.h - y0 - 34 };
-  const floor = inner.y + inner.h;
-  g.save();
-  g.strokeStyle = withAlpha(v.th.axis, 0.6);
-  g.lineWidth = 2;
-  g.beginPath();
-  g.moveTo(inner.x, floor);
-  g.lineTo(inner.x + inner.w, floor);
-  g.stroke();
-  g.restore();
+  const floor = inner.y + inner.h - 5;
+  benchTop(v, inner.x, inner.x + inner.w, floor);
   // Becherglas mit zwei Phasen
   const bh = Math.min(inner.h * 0.5, inner.w * 0.5, 200);
   const bx = inner.x + bh * 0.45 + 10;
   const water = mixColor(v.th.series[0]!, v.th.bg, v.th.dark ? 0.6 : 0.82);
   const heptane = mixColor(v.th.series[3]!, v.th.bg, 0.7);
+  footShadow(v, bx, floor, bh * 0.48);
   drawBeaker(g, { x: bx, y: floor - 1, h: bh, theme: v.th, level: 0.85, liquid: water, marks: false });
   const full = bh * 0.8 * 0.85;
   const hw = bh * 0.39 - 3;
@@ -61,6 +55,21 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   g.globalAlpha = v.th.dark ? 0.7 : 0.75;
   g.fillStyle = heptane;
   g.fillRect(bx - hw, surface, 2 * hw, boundary - surface);
+  g.restore();
+  // Oberfläche und Glaskante als Ellipsen: der Becher wirkt räumlich
+  const glass = glassColors(v.th);
+  g.save();
+  g.fillStyle = withAlpha(heptane, 0.85);
+  g.strokeStyle = glass.edge;
+  g.lineWidth = 1;
+  g.beginPath();
+  g.ellipse(bx, surface, hw + 1, Math.max(3, hw * 0.09), 0, 0, Math.PI * 2);
+  g.fill();
+  g.stroke();
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.ellipse(bx, floor - 1 - bh, hw + 3, Math.max(3.5, hw * 0.11), 0, 0, Math.PI * 2);
+  g.stroke();
   g.restore();
   // Nylonhaut an der Grenzfläche
   const y = nylonYield(s.t, s.pull, s.naoh);
@@ -82,12 +91,15 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
   const rodX0 = bx - bh * 0.35;
   const rodX1 = bx + bh * 0.55;
   g.save();
-  g.strokeStyle = withAlpha(v.th.axis, 0.9);
-  g.lineWidth = 5;
-  g.lineCap = 'round';
-  g.beginPath();
-  g.moveTo(rodX0, rodY);
-  g.lineTo(rodX1, rodY);
+  const rod = g.createLinearGradient(0, rodY - 4.5, 0, rodY + 4.5);
+  rod.addColorStop(0, mixColor(v.th.axis, v.th.bg, 0.35));
+  rod.addColorStop(0.3, mixColor(v.th.series[5] ?? v.th.axis, '#ffffff', 0.75));
+  rod.addColorStop(1, mixColor(v.th.axis, v.th.bg, 0.1));
+  g.fillStyle = rod;
+  roundRect(g, rodX0, rodY - 4.5, rodX1 - rodX0, 9, 4.5);
+  g.fill();
+  g.strokeStyle = glass.edge;
+  g.lineWidth = 1;
   g.stroke();
   g.restore();
   // aufgewickelter Faden: Wicklungen nach Masse
@@ -240,6 +252,11 @@ function drawData(v: View, r: Rect, s: ExpView): void {
   label(v, v.tr('maxLine', { m: v.fmt.fixed(maxM, 2) }), ax.left + 6, ax.Y(maxM) - 8, { size: 11, color: v.th.muted, halo: true });
   // Vergleich: jeweils die andere Natronlauge-Einstellung
   if (!s.simple) polyline(v, ax, curve(s.pull, !s.naoh, NYLON.duration), withAlpha(v.th.series[1]!, 0.8), { width: 1.8, dash: [7, 5] });
+  // vor dem Start: blasse Vorschau des Verlaufs
+  if (s.t <= 0) {
+    polyline(v, ax, curve(s.pull, s.naoh, NYLON.duration), withAlpha(v.th.series[0]!, 0.3), { width: 2.2 });
+    label(v, v.lang === 'de' ? 'Vorschau' : 'Preview', (ax.left + ax.right) / 2, ax.top + 14, { size: 11.5, color: v.th.muted, align: 'center' });
+  }
   polyline(v, ax, curve(s.pull, s.naoh, s.t), v.th.series[0]!, { width: 2.6 });
   const mNow = maxM * nylonYield(s.t, s.pull, s.naoh);
   dot(v, ax.X(Math.min(NYLON.duration, s.t)), ax.Y(mNow), v.th.series[0]!, 4, true);
