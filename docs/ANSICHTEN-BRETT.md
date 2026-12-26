@@ -139,7 +139,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | offen | |
 | `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | offen | |
 | `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
-| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, blasse Vorschau | offen | |
+| `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, blasse Vorschau | fertig auf `ansicht/kraefte` | |
 | `gasgesetze` | A | – | – | – | |
 | `hebelgesetz` | A | – | – | – | |
 | `hookesches-gesetz` | B | Diagramm am Anfang leer | Blasse Vorschau | offen | |
@@ -148,8 +148,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `induktion` | B | Spannungsdiagramm am Anfang leer, Magnet klein | Blasse Vorschaukurve, Magnet und Spule größer | offen | |
 | `interferenz` | A | – | – | – | |
 | `kondensator` | B | Schaltung nur als dünner Plan, echte Bauteile winzig | Echte Bauteile in den Kreis setzen | offen | |
-| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | offen | |
-| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | offen | |
+| `kraefteaddition` | B | Kräfteparallelogramm nur als Vektoren auf leerem Raster | Gegenstand am Angriffspunkt, Namen freistellen | fertig auf `ansicht/kraefte` | |
+| `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | fertig auf `ansicht/kraefte` | |
 | `licht-schatten` | A | – | – | – | |
 | `linienspektren` | A | – | – | – | |
 | `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | offen | |
@@ -165,7 +165,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
 | `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | offen | |
 | `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
-| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | offen | |
+| `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | fertig auf `ansicht/kraefte` | |
 | `schiefer-wurf` | A | – | – | – | |
 | `stehende-wellen` | A | – | – | – | |
 | `stoesse` | A | – | – | – | |
