@@ -1386,7 +1386,7 @@ export default defineSimulation({
           y += lh - 3;
         }
         y += 3;
-        row(x, y, w, `η = P_ab / P_zu`, show() ? `${fmt.num(st.pout, st.pin < 100 ? 1 : 0)} / ${fmt.num(st.pin, st.pin < 100 ? 1 : 0)} = ${pct(st.stage.eta, 0)}` : '?', S(0), fs);
+        row(x, y, w, tx('η = P_ab / P_zu', 'η = P_out / P_in'), show() ? `${fmt.num(st.pout, st.pin < 100 ? 1 : 0)} / ${fmt.num(st.pin, st.pin < 100 ? 1 : 0)} = ${pct(st.stage.eta, 0)}` : '?', S(0), fs);
         y += lh;
         row(x, y, w, `${tx('Verlust', 'Loss')}: ${loc(st.stage.loss)}`.slice(0, 60), show() ? un(st.loss, st.loss < 10 ? 1 : 0, 'MW') : '?', COL.loss(), fs);
         y += lh;
@@ -1524,12 +1524,13 @@ export default defineSimulation({
       const k = srcTw.running ? srcTw.value : 1;
       const idNow = srcTw.running && k < 0.5 ? prevSrc : src();
       const chainNow = plantChain(idNow, p.pin, p.chp);
+      const pinName = tx('P_zu', 'P_in');
       const head = show()
-        ? `P_zu = ${un(chainNow.pin, 0, 'MW')}  →  P_el = ${un(chainNow.pel, 0, 'MW')}   η = ${pct(chainNow.eta, 1)}`
-        : `P_zu = ${un(chainNow.pin, 0, 'MW')}  →  P_el = ?`;
+        ? `${pinName} = ${un(chainNow.pin, 0, 'MW')}  →  P_el = ${un(chainNow.pel, 0, 'MW')}   η = ${pct(chainNow.eta, 1)}`
+        : `${pinName} = ${un(chainNow.pin, 0, 'MW')}  →  P_el = ?`;
       const headF = font(small() ? 11.5 : 13, 700);
       const headLines = wrap(head, inner.w, headF, 2);
-      headLines.forEach((ln, j) => subText(g, ln.replace('P_zu', 'P_zu').replace('P_el', 'P_el'), inner.x, inner.y + 9 + j * 17, { size: small() ? 11.5 : 13, family: theme.font, weight: 700, color: theme.text, align: 'left' }));
+      headLines.forEach((ln, j) => subText(g, ln, inner.x, inner.y + 9 + j * 17, { size: small() ? 11.5 : 13, family: theme.font, weight: 700, color: theme.text, align: 'left' }));
       const subLine = `${loc(PLANTS[idNow].primary)} → ${tx('elektrische Energie', 'electrical energy')}`;
       const subLines = wrap(subLine, inner.w, font(11.5, 600), 1);
       text(g, subLines[0]!, inner.x, inner.y + 9 + headLines.length * 17, { font: font(11.5, 600), color: theme.muted, align: 'left' });

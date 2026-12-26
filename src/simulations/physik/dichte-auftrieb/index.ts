@@ -3994,7 +3994,9 @@ export default defineSimulation({
         gx.stroke();
         const span = 120;
         const t1 = Math.max(simT, span);
-        const hmax = Math.max(100, ...history.map((q) => q.h), equilibriumAltitude(p.Vb, TOut, KELVIN + p.Ti, p.ml)) * 1.1;
+        // Achsenende auf 500 m gerundet; ist die Schwebehöhe versteckt, richtet es sich nur nach dem bisherigen Flug
+        const known = ctx.isHidden('eq') ? 0 : equilibriumAltitude(p.Vb, TOut, KELVIN + p.Ti, p.ml);
+        const hmax = Math.ceil((Math.max(100, ...history.map((q) => q.h), known) * 1.05) / 500) * 500;
         // Vorschau nur, wenn sie nichts verrät (keine Aufgabe, nichts gesperrt oder versteckt)
         if (simT < span && !ctx.locked && !ctx.hidden && !ctx.isHidden('eq') && !ctx.isHidden('lift')) {
           let q = bm;
@@ -4026,7 +4028,7 @@ export default defineSimulation({
           first = false;
         }
         gx.stroke();
-        text(gx, `${fmt.num(Math.round(hmax / 10) * 10, 0)} m`, cr.x + 4, cr.y + 9, { font: `600 10px ${theme.font}`, color: theme.muted, align: 'left' });
+        text(gx, `${fmt.num(hmax, 0)} m`, cr.x + 4, cr.y + 9, { font: `600 11px ${theme.font}`, color: theme.muted, align: 'left' });
       }
       gx.restore();
     }

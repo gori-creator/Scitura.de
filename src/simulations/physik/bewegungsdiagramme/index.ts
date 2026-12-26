@@ -1109,7 +1109,7 @@ export default defineSimulation({
     }
 
     function slopeTriangle(plot: Plot, key: 's' | 'v', resultColor: string): { d: number; dt: number; rate: number } | null {
-      const dt = slopeStep();
+      let dt = slopeStep();
       if (!(dt > 0) || T <= 0) return null;
       const st = stateAt(phases, t);
       const value = key === 's' ? st.s : st.v;
@@ -1119,7 +1119,13 @@ export default defineSimulation({
       // Dreieck möglichst ganz im aktuellen Abschnitt (dort ist die Steigung konstant bzw. die Tangente sinnvoll)
       const ph = phases[Math.max(0, phaseIndexAt(phases, t))]!;
       const fits = (from: number) => from >= ph.t0 - 1e-9 && from + dt <= ph.t1 + 1e-9;
-      const forward = fits(t) || (!fits(t - dt) && t + dt <= T + 1e-9);
+      if (!fits(t) && !fits(t - dt)) {
+        // Kurzer Abschnitt: kleineres Dreieck, sonst ragt es über den Knick und aus dem Diagramm
+        const room = Math.max(ph.t1 - t, t - ph.t0);
+        dt = room >= 0.2 ? Math.floor(room * 10 + 1e-6) / 10 : room;
+        if (!(dt > 1e-6)) return null;
+      }
+      const forward = fits(t);
       const t0 = forward ? t : t - dt;
       const y0 = forward ? value : value - rate * dt;
       const a: Pt = [t0, y0];
