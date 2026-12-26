@@ -1539,15 +1539,6 @@ export default defineSimulation({
         const r = plotV.rect;
         const tx = r.x + r.w / 2 + pad().left / 2;
         const ty = r.y + r.h / 2;
-        // blasse, gestrichelte Säulen als Vorschau (ohne Werte)
-        if (!ctx.locked) {
-          [0.55, 0.68, 0.5, 0.62, 0.46, 0.58].forEach((f, i) => {
-            const x = i + 1;
-            const h = niceTop(top) * f;
-            plotV.polygon([[x - 0.32, 0], [x - 0.32, h], [x + 0.32, h], [x + 0.32, 0]], { fill: pink, alpha: 0.08 });
-            plotV.polyline([[x - 0.32, 0], [x - 0.32, h], [x + 0.32, h], [x + 0.32, 0]], { color: pink, width: 1.2, dash: [4, 4], alpha: 0.35 });
-          });
-        }
         const gx = surface.g;
         gx.font = `600 13px ${theme.font}`;
         const w = gx.measureText(ctx.t('noAttempts')).width + 18;
