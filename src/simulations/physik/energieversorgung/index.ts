@@ -449,6 +449,21 @@ export default defineSimulation({
     let lay: Layout = computeLayout(mode());
 
     /* ---------- Zeichenhilfen ---------- */
+    /** Schrift auf einer deckenden Plakette (lesbar auf Foto, Linien und Flächen). */
+    function plateText(s: string, x: number, y: number, f: string, color: string, align: CanvasTextAlign = 'center'): void {
+      g.save();
+      g.font = f;
+      const w = g.measureText(s).width + 10;
+      const left = align === 'left' ? x - 5 : align === 'right' ? x - w + 5 : x - w / 2;
+      g.fillStyle = withA(th().bg, 0.93);
+      roundRect(g, left, y - 9.5, w, 19, 7);
+      g.fill();
+      g.fillStyle = color;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, left + 5, y + 0.5);
+      g.restore();
+    }
     const font = (size: number, weight = 600) => `${weight} ${size}px ${th().font}`;
     const small = () => surface.width < 520;
     function pill(x: number, y: number, label: string, color: string, align: 'left' | 'right' | 'center', size = 12, bounds?: Rect): Rect {
@@ -1114,6 +1129,7 @@ export default defineSimulation({
       });
 
       // Hauptband (Abschnitte mit der Farbe der Energieform)
+      const bandLabels: (() => void)[] = [];
       let kind: FormKind = kIn;
       let x0 = sk.xIn;
       for (let i = 0; i <= n; i++) {
@@ -1133,14 +1149,20 @@ export default defineSimulation({
         g.fillRect(x0, sk.top, x1 - x0 + 0.6, Math.min(4, h * 0.25));
         // Beschriftung im Band
         const label = i === 0 ? loc(PLANTS[id].primary) : loc(i === n ? L('elektrische Energie', 'electrical energy') : steps[i - 1]!.stage.to);
-        const fsz = narrowS ? 10 : 11.5;
+        const fsz = narrowS ? 11 : 11.5;
         const lf = font(fsz, 700);
         const avail = x1 - x0 - (i === n ? 4 : sk.r0 + 6);
         const lines = h >= 15 && avail > 34 ? wrap(label, avail - 8, lf, h >= 30 ? 2 : 1) : [];
         if (lines.length && lines.every((ln) => textW(ln, lf) <= avail - 6) && !lines.some((ln) => ln.endsWith('…'))) {
           const lh = fsz + 2;
           const y0 = sk.top + Math.min(h, 60) / 2 - ((lines.length - 1) * lh) / 2;
-          lines.forEach((ln, j) => text(g, ln, x0 + 6, y0 + j * lh, { font: lf, color: textOn(col, theme), align: 'left' }));
+          const left = x0;
+          bandLabels.push(() => {
+            g.fillStyle = withA(col, 0.94);
+            roundRect(g, left + 3, y0 - lh / 2 - 1, Math.max(...lines.map((ln) => textW(ln, lf))) + 7, lines.length * lh + 2, 5);
+            g.fill();
+            lines.forEach((ln, j) => text(g, ln, left + 6, y0 + j * lh, { font: lf, color: textOn(col, theme), align: 'left' }));
+          });
         }
         x0 = x1;
       }
@@ -1172,6 +1194,8 @@ export default defineSimulation({
           }
         }
       }
+
+      for (const draw of bandLabels) draw();
 
       // Stufen: Markierung im Band und Schild darüber
       const chipF = font(narrowS ? 10.5 : 11.5, 700);
@@ -1512,7 +1536,7 @@ export default defineSimulation({
       const top = inner.y + headLines.length * 17 + 22;
       const art = inner.w >= 440;
       const artW = art ? Math.round(clamp(inner.w * 0.2, 90, 160)) : 0;
-      const lossH = small() ? 26 : 40;
+      const lossH = small() ? 38 : 40;
       const spEst = (inner.w - artW - 22) / (chainNow.steps.length + 0.1);
       const stagger = spEst < 118;
       const chipBlock = (small() ? 50 : 58) * (stagger ? 2 : 1) + (stagger ? 8 : 0);
@@ -2232,14 +2256,14 @@ export default defineSimulation({
         g.fill();
       }
       const hLabel = `h = ${fmt.num(hS, 0)} m`;
-      haloText(hLabel, ar - 6, (yLow + yHigh) / 2, font(small() ? 11.5 : 13, 800), S(0), 'right');
+      plateText(hLabel, ar - 6, (yLow + yHigh) / 2, font(small() ? 11.5 : 13, 800), S(0), 'right');
       // Höhenskala links
       g.fillStyle = theme.muted;
       const stepM = niceStep(pumpMax / 4);
       for (let m = stepM; m <= pumpMax * 1.3; m += stepM) {
         const yy = geo.base - m * geo.k;
         if (yy < r.y + 44) continue;
-        text(g, `${m} m`, r.x + 6, yy - 7, { font: font(10.5, 600), color: withA(theme.text, 0.55), align: 'left' });
+        plateText(`${m} m`, r.x + 9, yy - 8, font(11, 600), theme.text, 'left');
       }
       g.restore();
       g.strokeStyle = withA(theme.text, theme.dark ? 0.14 : 0.1);
@@ -2512,8 +2536,9 @@ export default defineSimulation({
       g.fill();
       g.restore();
       if (show() && plotR.w > 200) {
-        haloText(tx('laden', 'charge'), ax.px(n.tc * 0.82) - 8, ax.py(n.e * 0.82) - 2, font(11, 700), S(4), 'right');
-        haloText(tx('entladen', 'discharge'), ax.px(n.td * 0.8) + 8, ax.py(n.e * 0.2) - 6, font(11, 700), S(2), 'left');
+        // Jeweils an der höchsten Stelle der Linie unter dem Wort ansetzen, damit nichts auf ihr liegt
+        haloText(tx('laden', 'charge'), ax.px(n.tc * 0.94), ax.py(n.e * 0.94) - 5, font(11, 700), S(4), 'right', 'bottom');
+        haloText(tx('entladen', 'discharge'), ax.px(n.td * 0.82) + 2, ax.py(n.e * 0.18) - 4, font(11, 700), S(2), 'left', 'bottom');
       }
     }
 
@@ -2679,7 +2704,7 @@ export default defineSimulation({
         g.fill();
       }
       // Maßpfeil für die Länge
-      const yDim = ground + (r.y + r.h - ground) * 0.45;
+      const yDim = ground + (r.y + r.h - ground) * (small() ? 0.68 : 0.45);
       g.strokeStyle = theme.muted;
       g.fillStyle = theme.muted;
       g.lineWidth = 1.2;
@@ -2698,7 +2723,7 @@ export default defineSimulation({
         g.closePath();
         g.fill();
       }
-      haloText(`${fmt.num(p.len, 0)} km · R = ${fmt.num(tr.r, 1)} Ω`, (xA + xB) / 2, yDim, font(small() ? 11 : 12, 700), theme.text);
+      plateText(`${fmt.num(p.len, 0)} km · R = ${fmt.num(tr.r, 1)} Ω`, (xA + xB) / 2, yDim, font(small() ? 11 : 12, 700), theme.text);
       g.restore();
       g.strokeStyle = withA(theme.text, theme.dark ? 0.14 : 0.1);
       g.lineWidth = 1;
@@ -2714,8 +2739,8 @@ export default defineSimulation({
         if (r.w - (w1.w + w2.w + 40) > textW(lossS, font(sizeP, 700)) + 20) pill(r.x + r.w - 10, r.y + 10, lossS, S(1), 'right', sizeP);
         else pill(r.x + 10, r.y + 16 + sizeP + 10, lossS, S(1), 'left', sizeP);
       }
-      haloText(`${tx('Generator', 'Generator')} ${U_GEN} kV`, Math.max(r.x + 6, px0), ground + 12, font(10.5, 700), theme.muted, 'left');
-      haloText(`1 : ${fmt.num(ratio, ratio < 10 ? 1 : 0)}`, t1x, ty + ts * 0.65, font(11, 800), S(0));
+      plateText(`${tx('Generator', 'Generator')} ${U_GEN} kV`, Math.max(r.x + 11, px0 + 4), ground + 13, font(11, 700), theme.text, 'left');
+      plateText(`1 : ${fmt.num(ratio, ratio < 10 ? 1 : 0)}`, t1x, ty - ts * 0.85, font(11, 800), S(0));
     }
 
     function drawGridChart(r: Rect, uS: number): void {
