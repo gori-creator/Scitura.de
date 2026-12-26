@@ -126,16 +126,16 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
-| `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | fertig auf `ansicht/bewegung` | |
+| `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Blasse Vorschau, Hinweis freistellen | offen | |
-| `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | fertig auf `ansicht/bewegung` | |
+| `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | offen | |
 | `doppelspalt` | A | – | – | – | |
 | `doppler-effekt` | A | – | – | – | |
 | `einfacher-stromkreis` | A | – | – | – | |
 | `elektronenbeugung` | A | – | – | – | |
 | `energieerhaltung` | A | – | – | – | |
-| `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | fertig auf `ansicht/bewegung` | |
+| `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
@@ -160,7 +160,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `ohmsches-gesetz` | A | – | – | – | |
 | `photoeffekt` | A | – | – | – | |
 | `planetenbahnen` | B | Diagramme am Anfang leer | Blasse Vorschau wie beim freien Fall | offen | |
-| `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | fertig auf `ansicht/bewegung` | |
+| `radioaktiver-zerfall` | B | Hinweis liegt auf der Kurve | Hinweis freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `reflexion` | A | – | – | – | |
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
 | `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
