@@ -458,6 +458,8 @@ export default defineSimulation({
       const taken: number[] = [];
       for (const e of [...ends].sort((u, v) => Number(v.on) - Number(u.on) || v.pr - u.pr)) {
         const py = plot.py(e.y);
+        // zu dicht an der Achse: Die Linie liefe durch die Schrift
+        if (!e.on && plot.py(0) - py < 9) continue;
         if (taken.some((q) => Math.abs(q - py) < 12)) continue;
         taken.push(py);
         plot.text(700, e.y, `${num(e.pr, 0)}\u00a0bar`, { color: withAlpha(t.series[0]!, e.on ? 1 : 0.75), size: 11, weight: e.on ? 'bold' : '600', align: 'left', baseline: 'middle', offset: [6, 0] });
