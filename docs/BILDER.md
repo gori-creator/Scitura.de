@@ -7898,6 +7898,15 @@ Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und G
 | `stand` | `src/assets/sims/neutralisation/stativ.webp` | „Versuch“, Halter der Bürette | Kopie aus `src/assets/sims/titration/stativ.webp`, Prompt dort |
 | `stirrer` | `src/assets/sims/neutralisation/magnetruehrer.webp` | „Versuch“, unter dem Kolben | Kopie aus `src/assets/sims/titration/magnetruehrer.webp`, Prompt dort |
 | `salz` | `src/assets/sims/neutralisation/kochsalz.webp` | „Salze“, nur bei Natriumchlorid | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+## Schönere Ansichten: Elektronenpaarbindung
+
+Alle Fotos sind optional; fehlt eines, bleibt die Karte mit dem Text stehen.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `eis` | `src/assets/sims/elektronenpaarbindung/eiswuerfel.webp` | Ansicht „Stoffe“, Karte Molekülsubstanz | Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp`, Prompt dort |
+| `salz` | `src/assets/sims/elektronenpaarbindung/kochsalz.webp` | Karte Salz | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/elektronenpaarbindung/kupfer.webp` | Karte Metall | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
 ## Schönere Ansichten: Kohlenstoffkreislauf
 
 - `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
