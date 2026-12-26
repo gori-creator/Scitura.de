@@ -832,8 +832,8 @@ export default defineSimulation({
         const perAtom = id === 'fo' ? re.a : re.k * re.b;
         const head =
           id === 'fo'
-            ? tx(`${f} · ${perAtom} = ${n} Elektronen abgegeben`, `${f} · ${perAtom} = ${n} electrons given off`)
-            : tx(`${f} · ${perAtom} = ${n} Elektronen aufgenommen`, `${f} · ${perAtom} = ${n} electrons taken up`);
+            ? tx(`${f} · ${perAtom} = ${n} ${n === 1 ? 'Elektron' : 'Elektronen'} abgegeben`, `${f} · ${perAtom} = ${n} ${n === 1 ? 'electron' : 'electrons'} given off`)
+            : tx(`${f} · ${perAtom} = ${n} ${n === 1 ? 'Elektron' : 'Elektronen'} aufgenommen`, `${f} · ${perAtom} = ${n} ${n === 1 ? 'electron' : 'electrons'} taken up`);
         const hy = narrow ? sy + s + 22 : box.y + 22;
         const hx = narrow ? box.x + 12 : ex;
         label(head, hx, hy, { size: narrow ? 11.5 : 12.5, color: col, weight: 700 });
