@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, Plot, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import type { ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
@@ -42,7 +42,7 @@ export default defineSimulation({
   id: 'haber-bosch',
   animated: true,
   animatedIf: (v) => v.mode === 'anlage',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.55, aspectNarrow: 0.55 },
   // Fotos der Anlagenteile (Runde 18) im Schema „Anlage und Kreislauf“; gezeichnete Kästen bleiben Ersatz
   images: {
     comp: 'verdichter.webp',
@@ -202,8 +202,8 @@ export default defineSimulation({
           const lw = Math.round(w * 0.5);
           return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w: lw, h: h - h1 }, c: { x: lw, y: h1, w: w - lw, h: h - h1 } };
         }
-        const h1 = Math.round(h * (m === 'verfahren' ? 0.38 : 0.36));
-        const h2 = Math.round(h * (m === 'verfahren' ? 0.24 : 0.26));
+        const h1 = Math.round(h * 0.36);
+        const h2 = Math.round(h * (m === 'verfahren' ? 0.25 : 0.26));
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       return { a: { x: 0, y: 0, w: 1, h: 1 }, b: { x: 0, y: 0, w: 1, h: 1 }, c: null };
@@ -225,6 +225,17 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
+    /** Eine Zeile zeichnen; „K_p“, „x_GG“ usw. mit echtem tiefgestelltem Index. */
+    function put(line: string, x: number, y: number): void {
+      const g = surface.g;
+      const v = line.replace(/\u00a0/g, ' ');
+      const font = /^(?:(\S+) )?([\d.]+)px (.*)$/.exec(g.font);
+      if (!v.includes('_') || !font) return g.fillText(v, x, y);
+      const saved = g.font;
+      subText(g, v, x, y, { size: Number(font[2]), weight: font[1] ?? 400, family: font[3]!, color: String(g.fillStyle), align: 'left', baseline: 'top' });
+      g.font = saved;
+    }
+
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
       // Zahl und Einheit („36,4 %“, „450 °C“) nicht trennen
@@ -234,12 +245,12 @@ export default defineSimulation({
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
           if (g.measureText(next).width > maxW && line) {
-            g.fillText(line.replace(/\u00a0/g, ' '), x, y);
+            put(line, x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line.replace(/\u00a0/g, ' '), x, y);
+        if (line) put(line, x, y);
         y += lh;
       }
       return y;
@@ -313,7 +324,7 @@ export default defineSimulation({
       g.fillStyle = th().muted;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(text, r.x + 34, r.y + 4);
+      g.fillText(text, r.x + 34, r.y + 8);
       g.restore();
     }
 
@@ -415,34 +426,57 @@ export default defineSimulation({
     /* Lage                                                           */
     /* -------------------------------------------------------------- */
 
+    const narrowLage = () => layout(surface.width, surface.height).a.w < 430;
+
     function setupLagePlot(): void {
-      plot.setAxes({ x: { label: 'ϑ in °C', minStep: 50 }, y: { minStep: 10, format: (v) => num(v, 0) } });
-      plot.setRangePadded([150, 700], [0, 100], PAD);
+      const narrow = narrowLage();
+      // schmal steht „ϑ in °C“ als eigene Zeile darunter (an der Achse läge es auf den Druckangaben)
+      plot.setAxes({ x: { label: narrow ? '' : 'ϑ in °C', minStep: 50 }, y: { minStep: 10, format: (v) => num(v, 0) } });
+      // rechts neben den Kurvenenden Platz für die Druckangaben
+      plot.setRangePadded([150, 850], [0, 100], { ...PAD, top: 34, bottom: narrow ? 42 : PAD.bottom });
     }
 
     function drawLagePlot(): void {
       const t = th();
       plot.begin();
       plot.grid();
+      const ends: { pr: number; y: number; on: boolean }[] = [];
       for (const pr of PRESSURES) {
         const pts: [number, number][] = [];
         for (let c = 200; c <= 700; c += 5) pts.push([c, 100 * nh3Fraction(c + 273.15, pr, p.ra, p.ig / 100)]);
         const on = Math.abs(pr - p.pb) < 1e-9;
         plot.polyline(pts, { color: withAlpha(t.series[0]!, on ? 1 : 0.3), width: on ? 3 : 1.4 });
-        const last = pts.find((q) => q[0] >= 330)!;
-        if (plot.rect.w < 420 && !on && pr !== 50 && pr !== 400) continue;
-        plot.text(last[0], last[1], `${pr} bar`, { color: withAlpha(t.series[0]!, on ? 1 : 0.6), size: 10, weight: '600', align: 'left', baseline: 'bottom', offset: [6, -3] });
+        ends.push({ pr, y: pts[pts.length - 1]![1], on });
       }
       if (!PRESSURES.includes(p.pb)) {
         const pts: [number, number][] = [];
         for (let c = 200; c <= 700; c += 5) pts.push([c, 100 * nh3Fraction(c + 273.15, p.pb, p.ra, p.ig / 100)]);
         plot.polyline(pts, { color: t.series[0], width: 3 });
       }
+      if (!PRESSURES.includes(p.pb)) ends.push({ pr: p.pb, y: 100 * nh3Fraction(973.15, p.pb, p.ra, p.ig / 100), on: true });
+      // Druck am rechten Kurvenende; der gewählte zuerst, weitere nur mit genug Abstand
+      const taken: number[] = [];
+      for (const e of [...ends].sort((u, v) => Number(v.on) - Number(u.on) || v.pr - u.pr)) {
+        const py = plot.py(e.y);
+        if (taken.some((q) => Math.abs(q - py) < 12)) continue;
+        taken.push(py);
+        plot.text(700, e.y, `${num(e.pr, 0)}\u00a0bar`, { color: withAlpha(t.series[0]!, e.on ? 1 : 0.75), size: 11, weight: e.on ? 'bold' : '600', align: 'left', baseline: 'middle', offset: [6, 0] });
+      }
       const xNow = 100 * nh3Fraction(T(), p.pb, p.ra, p.ig / 100);
       plot.vline(p.tc, { color: withAlpha(t.muted, 0.5), width: 1, dash: [4, 4] });
       plot.point(p.tc, xNow, { color: t.series[4], radius: 6 });
       plot.axes();
       plot.end();
+      if (narrowLage()) {
+        const g = surface.g;
+        g.save();
+        g.font = `600 11px ${t.font}`;
+        g.fillStyle = t.muted;
+        g.textAlign = 'right';
+        g.textBaseline = 'bottom';
+        g.fillText('ϑ in °C', plot.rect.x + plot.rect.w - 8, plot.rect.y + plot.rect.h - 4);
+        g.restore();
+      }
       yLabel(tx('NH₃ im Gas in %', 'NH₃ in the gas in %'));
       legendRight([
         { text: tx(`kräftig: ${num(p.pb, 0)} bar`, `bold: ${num(p.pb, 0)} bar`), color: t.series[0]! },
@@ -604,7 +638,7 @@ export default defineSimulation({
       const photos = wide && !!ctx.images.get('comp');
       const bh = Math.min(photos ? 124 : 70, (yLoop - yTop) * 0.62);
       const yMid = yTop + bh / 2 + 4;
-      const fs = wide ? 11 : 9.5;
+      const fs = 11;
       // Stationen
       const st = [
         { k: 'feed', label: tx('N₂ + 3 H₂', 'N₂ + 3 H₂'), sub: tx('Luft, Erdgas', 'air, natural gas') },
@@ -657,6 +691,10 @@ export default defineSimulation({
       // Kästen
       st.forEach((s, i) => {
         const bx = cx(i) - boxW / 2;
+        // zuerst deckend, sonst läuft die Leitung durch die Beschriftung
+        g.fillStyle = t.bg;
+        roundRect(g, bx, yTop, boxW, bh, 8);
+        g.fill();
         g.fillStyle = i === 2 ? withAlpha(t.series[1]!, t.dark ? 0.25 : 0.14) : i === 3 ? withAlpha(t.series[5]!, t.dark ? 0.25 : 0.14) : withAlpha(t.text, t.dark ? 0.08 : 0.05);
         roundRect(g, bx, yTop, boxW, bh, 8);
         g.fill();
@@ -667,7 +705,7 @@ export default defineSimulation({
         g.font = `700 ${fs}px ${t.font}`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
         // Zusatz zu breit für den Kasten: in zwei Zeilen („Luft,“ / „Erdgas“)
         const cut = s.sub.indexOf(' ');
         const twoRows = g.measureText(s.sub).width > boxW - 8 && cut > 0;
@@ -677,14 +715,14 @@ export default defineSimulation({
           g.font = `700 ${fs}px ${t.font}`;
           g.fillStyle = t.text;
           g.fillText(s.label, cx(i), yTop + 12);
-          g.font = `500 ${fs - 1}px ${t.font}`;
+          g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
           g.fillStyle = t.muted;
           g.fillText(s.sub, cx(i), yTop + bh - 11);
           return;
         }
         g.font = `700 ${fs}px ${t.font}`;
         g.fillText(s.label, cx(i), yTop + bh * (twoRows ? 0.28 : 0.36));
-        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
         g.fillStyle = t.muted;
         if (twoRows) {
           g.fillText(s.sub.slice(0, cut), cx(i), yTop + bh * 0.56);
@@ -861,7 +899,7 @@ export default defineSimulation({
       g.textBaseline = 'middle';
       g.fillText(label, x + w / 2, y + h * (sub ? 0.37 : 0.5));
       if (sub) {
-        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
         g.fillStyle = t.muted;
         g.fillText(sub, x + w / 2, y + h * 0.7);
       }
@@ -873,7 +911,7 @@ export default defineSimulation({
       const t = th();
       const pr = proc();
       const wide = r.w > 560;
-      const fs = wide ? 11 : 9.5;
+      const fs = 11;
       const pad = 14;
       const x0 = r.x + pad;
       const W = r.w - 2 * pad;
@@ -893,8 +931,8 @@ export default defineSimulation({
       const e0 = x0 + W * (wide ? 0.24 : 0.275);
       const e1 = x0 + W * (wide ? 0.56 : 0.6);
       const cHeat = x0 + W * (wide ? 0.68 : 0.725);
-      const rw = wide ? Math.min(52, W * 0.1) : W * 0.13;
-      const cReac = x0 + W - rw / 2 - 2;
+      const rw = wide ? Math.min(52, W * 0.1) : Math.max(52, W * 0.14);
+      const cReac = x0 + W - rw / 2 - 6;
       const heatOn = pr.qHeater > 1e-6;
 
       g.save();
@@ -977,7 +1015,7 @@ export default defineSimulation({
       // Kästen
       box(cComp - bw / 2, y1 - bh / 2, bw, bh, withAlpha(t.text, t.dark ? 0.08 : 0.05), tx('Verdichter', 'compressor'), `${num(p.pb, 0)} bar`, fs);
       box(cComp - bw / 2, y2 - bh / 2, bw, bh, withAlpha(t.series[5]!, t.dark ? 0.25 : 0.14), tx('Kühler', 'cooler'), tx('NH₃ flüssig', 'NH₃ liquid'), fs);
-      box(cHeat - bw * 0.35, y1 - bh / 2, bw * 0.7, bh, heatOn ? withAlpha(t.series[1]!, t.dark ? 0.35 : 0.2) : withAlpha(t.text, t.dark ? 0.05 : 0.03), tx('Heizung', 'heater'), heatOn ? tx('an', 'on') : tx('aus', 'off'), fs);
+      box(cHeat - bw * 0.39, y1 - bh / 2, bw * 0.78, bh, heatOn ? withAlpha(t.series[1]!, t.dark ? 0.35 : 0.2) : withAlpha(t.text, t.dark ? 0.05 : 0.03), tx('Heizung', 'heater'), heatOn ? tx('an', 'on') : tx('aus', 'off'), fs);
       // Reaktor (stehender Behälter mit Katalysatorschichten)
       g.save();
       const ry0 = y1 - bh * 0.1;
@@ -1002,7 +1040,7 @@ export default defineSimulation({
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText(tx('Reaktor', 'reactor'), cReac, ry0 + (ry1 - ry0) * 0.425);
-      g.font = `500 ${fs - 1}px ${t.font}`;
+      g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
       g.fillStyle = t.muted;
       g.fillText('Fe', cReac, ry0 + (ry1 - ry0) * 0.675);
       g.restore();
@@ -1044,11 +1082,15 @@ export default defineSimulation({
       tag(counter ? mid1 : e1 + 14 + 30, counter ? y2 : yLow - 9, deg(pr.tHotOut), withAlpha(hot, 0.9), fs, !counter);
     }
 
+    /** Schmal steht die Weg-Achse als eigene Zeile unter dem Diagramm (sonst liegt sie auf den Kurven). */
+    const narrowProfile = () => layout(surface.width, surface.height).b.w < 430;
+
     function setupProfilePlot(): void {
       const pr = proc();
       const yMax = Math.max(400, Math.ceil((pr.tOut + 60) / 100) * 100);
-      plot.setAxes({ x: { label: tx('Weg durch den Wärmetauscher in %', 'path through the heat exchanger in %'), minStep: 25, format: (v) => num(v, 0) }, y: { label: 'ϑ in °C', minStep: 100, format: (v) => num(v, 0) } });
-      plot.setRangePadded([0, 100], [0, yMax], PAD);
+      plot.setAxes({ x: { label: narrowProfile() ? '' : tx('Weg durch den Wärmetauscher in %', 'path through the heat exchanger in %'), minStep: 25, format: (v) => num(v, 0) }, y: { label: 'ϑ in °C', minStep: 100, format: (v) => num(v, 0) } });
+      // oben Platz für die Legende
+      plot.setRangePadded([0, 100], [0, yMax], { ...PAD, top: 52, bottom: narrowProfile() ? 38 : PAD.bottom });
     }
 
     function drawProfilePlot(): void {
@@ -1084,6 +1126,16 @@ export default defineSimulation({
         { text: tx('kaltes Gas zum Reaktor', 'cold gas to the reactor'), color: t.series[0]! },
         { text: tx(`gestrichelt: nötig ${deg(pr.tIn)}`, `dashed: needed ${deg(pr.tIn)}`), color: t.series[2]! },
       ], 4);
+      if (narrowProfile()) {
+        const g = surface.g;
+        g.save();
+        g.font = `600 11px ${t.font}`;
+        g.fillStyle = t.muted;
+        g.textAlign = 'center';
+        g.textBaseline = 'bottom';
+        g.fillText(tx('Weg durch den Wärmetauscher in %', 'path through the heat exchanger in %'), plot.rect.x + plot.rect.w / 2, plot.rect.y + plot.rect.h - 2);
+        g.restore();
+      }
     }
 
     function drawProcessCard(r: Rect): void {
@@ -1141,7 +1193,7 @@ export default defineSimulation({
       }
       if (y + fs < bottom) {
         g.save();
-        g.font = `500 ${fs - 1}px ${t.font}`;
+        g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
         g.textAlign = 'left';
         g.textBaseline = 'top';
         g.fillStyle = t.series[0]!;
@@ -1276,6 +1328,8 @@ export default defineSimulation({
         const H = surface.height;
         const lo = layout(W, H);
         plot.resize();
+        // Ränder hängen von der Breite ab
+        setupPlot();
         surface.begin();
         if (mode() !== 'ueben') sheet.leave();
         const m = mode();
