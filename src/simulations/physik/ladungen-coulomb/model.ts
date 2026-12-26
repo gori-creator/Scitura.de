@@ -132,283 +132,6 @@ export function electricToGravity(): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Übung                                                               */
-/* ------------------------------------------------------------------ */
-
-export type Loc = { de: string; en: string };
-export type TaskKind = 'F' | 'r2' | 'sign' | 'count' | 'q3' | 'rub' | 'Fr' | 'ratio' | 'balloon' | 'storm';
-
-export interface ChargeTask {
-  kind: TaskKind;
-  text: Loc;
-  answer: number;
-  unit: string;
-  tol: number;
-  solution: Loc;
-}
-
-function rng(seed: number): () => number {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(s ^ (s >>> 15), 1 | s);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const round = (x: number, d: number) => Math.round(x * 10 ** d) / 10 ** d;
-const de = (x: number, d = 2) => round(x, d).toString().replace('.', ',').replace('-', '−');
-const en = (x: number, d = 2) => round(x, d).toString().replace('-', '−');
-
-const RUB_NAMES: Record<Material, Loc> = {
-  hair: { de: 'Haare', en: 'hair' },
-  glass: { de: 'Glas', en: 'glass' },
-  wool: { de: 'Wolle', en: 'wool' },
-  silk: { de: 'Seide', en: 'silk' },
-  paper: { de: 'Papier', en: 'paper' },
-  wood: { de: 'Holz', en: 'wood' },
-  amber: { de: 'Bernstein', en: 'amber' },
-  rubber: { de: 'Gummi', en: 'rubber' },
-  pvc: { de: 'Kunststoff', en: 'plastic' },
-};
-
-/** Übungsaufgabe Nummer n; die Arten wechseln reihum, Zahlen zufällig, aber fest je Nummer. */
-export function makeTask(n: number): ChargeTask {
-  const r = rng(n * 157 + 3);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const kinds: TaskKind[] = ['sign', 'F', 'r2', 'count', 'rub', 'q3', 'Fr', 'ratio', 'balloon', 'storm'];
-  const kind = kinds[(n - 1) % kinds.length]!;
-  if (kind === 'sign') {
-    const s1 = pick([1, -1]);
-    const s2 = pick([1, -1]);
-    const a = s1 * s2 > 0 ? 1 : 2;
-    const w = (s: number, l: 'de' | 'en') => (s > 0 ? (l === 'de' ? 'positiv' : 'positive') : l === 'de' ? 'negativ' : 'negative');
-    return {
-      kind,
-      text: {
-        de: `Eine Kugel ist ${w(s1, 'de')}, die andere ${w(s2, 'de')} geladen. Stoßen sie sich ab (1) oder ziehen sie sich an (2)?`,
-        en: `One sphere is charged ${w(s1, 'en')}, the other ${w(s2, 'en')}. Do they repel (1) or attract (2)?`,
-      },
-      answer: a,
-      unit: '',
-      tol: 0,
-      solution: { de: a === 1 ? 'Gleichnamige Ladungen stoßen sich ab.' : 'Ungleichnamige Ladungen ziehen sich an.', en: a === 1 ? 'Like charges repel.' : 'Unlike charges attract.' },
-    };
-  }
-  if (kind === 'F') {
-    const q1 = pick([1, 2, 3]);
-    const q2 = pick([1, 2, 4]);
-    const rc = pick([10, 20, 30]);
-    const F = (K * q1 * 1e-6 * q2 * 1e-6) / (rc / 100) ** 2;
-    return {
-      kind,
-      text: {
-        de: `Zwei Ladungen mit ${de(q1)} µC und ${de(q2)} µC sind ${de(rc)} cm voneinander entfernt. Wie groß ist die Kraft in N? (k ≈ 9 · 10⁹ N m²/C²)`,
-        en: `Two charges of ${en(q1)} µC and ${en(q2)} µC are ${en(rc)} cm apart. How large is the force in N? (k ≈ 9 · 10⁹ N m²/C²)`,
-      },
-      answer: F,
-      unit: 'N',
-      tol: 0.02,
-      solution: {
-        de: `F = k · Q₁ · Q₂ : r² = 8,99 · 10⁹ · ${de(q1)} · 10⁻⁶ · ${de(q2)} · 10⁻⁶ : (${de(rc / 100)})² ≈ ${de(F, 2)} N`,
-        en: `F = k · Q₁ · Q₂ / r² = 8.99 · 10⁹ · ${en(q1)} · 10⁻⁶ · ${en(q2)} · 10⁻⁶ / (${en(rc / 100)})² ≈ ${en(F, 2)} N`,
-      },
-    };
-  }
-  if (kind === 'r2') {
-    const f = pick([2, 3, 4]);
-    const F0 = pick([8, 9, 16, 36]);
-    const F = F0 / (f * f);
-    return {
-      kind,
-      text: {
-        de: `Zwei Ladungen stoßen sich mit ${de(F0)} N ab. Der Abstand wird ${f === 2 ? 'verdoppelt' : f === 3 ? 'verdreifacht' : 'vervierfacht'}. Wie groß ist die Kraft jetzt in N?`,
-        en: `Two charges repel with ${en(F0)} N. The distance is ${f === 2 ? 'doubled' : f === 3 ? 'tripled' : 'quadrupled'}. How large is the force now in N?`,
-      },
-      answer: F,
-      unit: 'N',
-      tol: 0.01,
-      solution: {
-        de: `F ~ 1/r²: ${f}-facher Abstand → Kraft durch ${f * f}: ${de(F0)} N : ${f * f} = ${de(F, 2)} N`,
-        en: `F ∝ 1/r²: ${f} times the distance → force divided by ${f * f}: ${en(F0)} N / ${f * f} = ${en(F, 2)} N`,
-      },
-    };
-  }
-  if (kind === 'count') {
-    const nE = pick([1, 2, 5]);
-    const exp = pick([10, 12]);
-    const Q = nE * 10 ** exp * E_CHARGE;
-    return {
-      kind,
-      text: {
-        de: `Ein Stab hat ${de(nE)} · 10^${exp} Elektronen zu viel. Wie groß ist seine Ladung in nC? (e = 1,6 · 10⁻¹⁹ C)`,
-        en: `A rod has ${en(nE)} · 10^${exp} excess electrons. What is its charge in nC? (e = 1.6 · 10⁻¹⁹ C)`,
-      },
-      answer: Q * 1e9,
-      unit: 'nC',
-      tol: 0.02,
-      solution: { de: `Q = N · e = ${de(nE)} · 10^${exp} · 1,6 · 10⁻¹⁹ C ≈ ${de(Q * 1e9, 3)} nC (negativ)`, en: `Q = N · e = ${en(nE)} · 10^${exp} · 1.6 · 10⁻¹⁹ C ≈ ${en(Q * 1e9, 3)} nC (negative)` },
-    };
-  }
-  if (kind === 'rub') {
-    const pairs: [Material, Material][] = [
-      ['pvc', 'wool'],
-      ['glass', 'silk'],
-      ['rubber', 'hair'],
-      ['amber', 'wool'],
-    ];
-    const [a, b] = pick(pairs);
-    const c = rubCharge(a, b, 1);
-    const ans = c.a < 0 ? 1 : 2;
-    return {
-      kind,
-      text: {
-        de: `Ein Stab aus ${RUB_NAMES[a].de} wird mit ${RUB_NAMES[b].de} gerieben. Wird der Stab negativ (1) oder positiv (2)?`,
-        en: `A ${RUB_NAMES[a].en} rod is rubbed with ${RUB_NAMES[b].en}. Does the rod become negative (1) or positive (2)?`,
-      },
-      answer: ans,
-      unit: '',
-      tol: 0,
-      solution: {
-        de: ans === 1 ? `Der Stab nimmt Elektronen auf und wird negativ, ${RUB_NAMES[b].de} wird positiv.` : `Der Stab gibt Elektronen ab und wird positiv, ${RUB_NAMES[b].de} wird negativ.`,
-        en:
-          ans === 1
-            ? `The rod takes electrons and becomes negative, the ${RUB_NAMES[b].en} becomes positive.`
-            : `The rod gives off electrons and becomes positive, the ${RUB_NAMES[b].en} becomes negative.`,
-      },
-    };
-  }
-  if (kind === 'q3') {
-    const f1 = pick([2, 3]);
-    const f2 = pick([1, 2]);
-    const F0 = pick([2, 4, 5]);
-    const F = F0 * f1 * f2;
-    return {
-      kind,
-      text: {
-        de: `Zwei Ladungen ziehen sich mit ${de(F0)} N an. Q₁ wird ${f1}-mal so groß${f2 > 1 ? `, Q₂ ${f2}-mal so groß` : ''}, der Abstand bleibt gleich. Wie groß ist die Kraft jetzt in N?`,
-        en: `Two charges attract with ${en(F0)} N. Q₁ becomes ${f1} times as large${f2 > 1 ? `, Q₂ ${f2} times as large` : ''}, the distance stays the same. How large is the force now in N?`,
-      },
-      answer: F,
-      unit: 'N',
-      tol: 0.01,
-      solution: { de: `F ~ Q₁ · Q₂: ${de(F0)} N · ${f1} · ${f2} = ${de(F)} N`, en: `F ∝ Q₁ · Q₂: ${en(F0)} N · ${f1} · ${f2} = ${en(F)} N` },
-    };
-  }
-  if (kind === 'Fr') {
-    const q = pick([2, 3, 5]);
-    const F = pick([0.9, 3.6, 8.1]);
-    const rr = Math.sqrt((K * (q * 1e-6) ** 2) / F);
-    return {
-      kind,
-      text: {
-        de: `Zwei gleiche Ladungen von je ${de(q)} µC stoßen sich mit ${de(F)} N ab. Wie weit sind sie voneinander entfernt, in cm? (k ≈ 9 · 10⁹ N m²/C²)`,
-        en: `Two equal charges of ${en(q)} µC each repel with ${en(F)} N. How far apart are they, in cm? (k ≈ 9 · 10⁹ N m²/C²)`,
-      },
-      answer: rr * 100,
-      unit: 'cm',
-      tol: 0.02,
-      solution: {
-        de: `r = √(k · Q² : F) = √(8,99 · 10⁹ · (${de(q)} · 10⁻⁶)² : ${de(F)}) m ≈ ${de(rr * 100, 1)} cm`,
-        en: `r = √(k · Q² / F) = √(8.99 · 10⁹ · (${en(q)} · 10⁻⁶)² / ${en(F)}) m ≈ ${en(rr * 100, 1)} cm`,
-      },
-    };
-  }
-  if (kind === 'balloon') {
-    const q = pick([
-      [
-        {
-          de: 'Ein geriebener Luftballon bleibt an der (ungeladenen) Wand kleben. Warum? (1) Die Wand ist entgegengesetzt geladen. (2) Der Ballon verschiebt die Ladungen in den Molekülen der Wand ein wenig, die zugewandte Seite wird entgegengesetzt geladen. (3) Der Ballon ist magnetisch.',
-          en: 'A rubbed balloon sticks to the (uncharged) wall. Why? (1) The wall has the opposite charge. (2) The balloon shifts the charges in the wall’s molecules slightly; the near side gets the opposite charge. (3) The balloon is magnetic.',
-        },
-        2,
-      ],
-      [
-        {
-          de: 'Ein geladener Kamm zieht Papierschnipsel an. Was passiert, wenn man ihn näher heranbringt? (1) Die Anziehung wird stärker. (2) Sie bleibt gleich. (3) Sie wird schwächer.',
-          en: 'A charged comb attracts scraps of paper. What happens if you bring it closer? (1) The attraction gets stronger. (2) It stays the same. (3) It gets weaker.',
-        },
-        1,
-      ],
-    ] as [Loc, number][]);
-    return {
-      kind,
-      text: q[0],
-      answer: q[1],
-      unit: '',
-      tol: 0,
-      solution: {
-        de: 'Im Isolator können sich die Elektronen nicht frei bewegen, aber in jedem Molekül ein wenig verschieben (Polarisation). Die dem Ballon zugewandte Seite ist entgegengesetzt geladen und näher – die Anziehung überwiegt und wächst stark, je näher man kommt.',
-        en: 'In an insulator the electrons cannot move freely but can shift slightly within each molecule (polarisation). The side facing the balloon has the opposite charge and is closer – attraction wins and grows strongly the closer you get.',
-      },
-    };
-  }
-  if (kind === 'storm') {
-    const q = pick([
-      [
-        {
-          de: 'Wo bist du bei Gewitter am sichersten? (1) unter einem einzelnen Baum (2) auf einem freien Feld (3) im Auto mit geschlossenen Türen',
-          en: 'Where are you safest in a thunderstorm? (1) under a single tree (2) in an open field (3) in a car with the doors closed',
-        },
-        3,
-      ],
-      [
-        {
-          de: 'Wozu dient ein Blitzableiter? (1) Er zieht den Blitz an und leitet den Strom sicher in die Erde. (2) Er verhindert, dass es blitzt. (3) Er lädt die Wolke auf.',
-          en: 'What is a lightning rod for? (1) It attracts the lightning and conducts the current safely to earth. (2) It prevents lightning. (3) It charges the cloud.',
-        },
-        1,
-      ],
-    ] as [Loc, number][]);
-    return {
-      kind,
-      text: q[0],
-      answer: q[1],
-      unit: '',
-      tol: 0,
-      solution: {
-        de: 'An Spitzen ist das elektrische Feld besonders stark – dort schlägt der Blitz bevorzugt ein. Ein Blitzableiter bietet diese Spitze und leitet den Strom über dicke Drähte in die Erde. Die Metallhülle eines Autos wirkt als Faraday’scher Käfig: Der Strom fließt außen herum.',
-        en: 'The electric field is especially strong at points – that is where lightning prefers to strike. A lightning rod provides such a point and conducts the current through thick wires to earth. The metal body of a car acts as a Faraday cage: the current flows around the outside.',
-      },
-    };
-  }
-  const exp = Math.round(Math.log10(electricToGravity()));
-  return {
-    kind: 'ratio',
-    text: {
-      de: 'Im Wasserstoffatom: Die elektrische Kraft zwischen Elektron und Proton ist etwa 10^x-mal so groß wie die Gravitation. Wie groß ist x?',
-      en: 'In a hydrogen atom the electric force between electron and proton is about 10^x times the gravitational force. What is x?',
-    },
-    answer: exp,
-    unit: '',
-    tol: 0.03,
-    solution: {
-      de: `F_el : F_G = k · e² : (G · m_e · m_p) ≈ 2,3 · 10³⁹ – also x ≈ ${exp}. Gravitation spielt im Atom keine Rolle.`,
-      en: `F_el / F_G = k · e² / (G · m_e · m_p) ≈ 2.3 · 10³⁹ – so x ≈ ${exp}. Gravity plays no role in the atom.`,
-    },
-  };
-}
-
-export function parseAnswer(input: string): number | null {
-  const s = input
-    .trim()
-    .replace(/\s/g, '')
-    .replace('−', '-')
-    .replace(',', '.')
-    .replace(/[a-zA-Zµ/²³°]+$/, '');
-  if (!s || !/^-?\d*\.?\d+(e-?\d+)?$/.test(s)) return null;
-  return Number(s);
-}
-
-export function checkTask(task: ChargeTask, input: string): boolean | null {
-  const x = parseAnswer(input);
-  if (x === null) return null;
-  if (task.tol === 0) return x === task.answer;
-  return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;
-}
-
-/* ------------------------------------------------------------------ */
 /* Luftballon und Papierschnipsel                                      */
 /* ------------------------------------------------------------------ */
 
@@ -454,3 +177,199 @@ export function strike(Q: number, h: number, rod: boolean): { target: Tip | null
   const field = E * TIP_FACTOR[best];
   return { target: field >= BREAKDOWN ? best : null, field };
 }
+
+/* ------------------------------------------------------------------ */
+/* Ladungsbuchhaltung: Reiben, Berühren, Erden                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Überschussladung von Stab, Tuch, Elektroskop und Erde in Ladungszeichen
+ * (jedes steht für sehr viele Elementarladungen). Die Summe ist immer null:
+ * Ladung wird getrennt und verschoben, nie erzeugt.
+ */
+export interface Ledger {
+  rod: number;
+  cloth: number;
+  scope: number;
+  earth: number;
+}
+
+export const EMPTY_LEDGER: Ledger = { rod: 0, cloth: 0, scope: 0, earth: 0 };
+/** Elektronen (Zeichen) je Reiben und größte Ladung des Stabs. */
+export const PER_RUB = 3;
+export const MAX_ROD = 18;
+
+/** Einmal reiben: Elektronen wechseln zwischen Stab und Tuch (Richtung nach der Reihe). */
+export function rubLedger(l: Ledger, rod: Material, cloth: Material): Ledger {
+  const c = rubCharge(rod, cloth, PER_RUB);
+  if (c.a === 0) return l;
+  // Nur so viel, dass der Stab höchstens MAX_ROD trägt
+  const step = Math.max(0, Math.min(PER_RUB, MAX_ROD - Math.sign(c.a) * l.rod));
+  const d = Math.sign(c.a) * step;
+  return { ...l, rod: l.rod + d, cloth: l.cloth - d };
+}
+
+/** Stab berührt das Elektroskop: etwa die Hälfte seiner Ladung geht über. */
+export function touchLedger(l: Ledger): Ledger {
+  const d = Math.sign(l.rod) * Math.floor(Math.abs(l.rod) / 2);
+  return { ...l, rod: l.rod - d, scope: l.scope + d };
+}
+
+/** Alles erden: Die Ladungen fließen zur Erde (bzw. Elektronen von dort zurück). */
+export function groundLedger(l: Ledger): Ledger {
+  return { rod: 0, cloth: 0, scope: 0, earth: l.earth + l.rod + l.cloth + l.scope };
+}
+
+export const ledgerSum = (l: Ledger): number => l.rod + l.cloth + l.scope + l.earth;
+
+/**
+ * Elektroskop: Verteilung zwischen Kugel oben und Blättchen. Ein Stab in der
+ * Nähe (ohne Berührung) drängt gleichnamige Ladung in die Blättchen und zieht
+ * ungleichnamige in die Kugel (Influenz). Kugel + Blättchen = Gesamtladung.
+ */
+export function scopeParts(scope: number, nearRod: number): { knob: number; leaves: number } {
+  const own = Math.trunc(scope / 2);
+  const ind = Math.sign(nearRod) * Math.round(Math.abs(nearRod) / 2);
+  return { leaves: own + ind, knob: scope - own - ind };
+}
+
+/* ------------------------------------------------------------------ */
+/* Influenz: Teilchenbild                                              */
+/* ------------------------------------------------------------------ */
+
+/** Zahl der Atomrümpfe (und Elektronen der neutralen Kugel) im Teilchenbild. */
+export const SITES = 10;
+
+/**
+ * Zustände: 0 Stab da · 1 geerdet, Stab da · 2 Stab weg nach dem Erden ·
+ * 3 Stab weg ohne Erden.
+ */
+export type InductionState = 0 | 1 | 2 | 3;
+
+/**
+ * Elektronen je Rumpf, von der Stabseite (Index 0) zur abgewandten Seite.
+ * `sign` ist das Vorzeichen des Stabs, `n` die Zahl verschobener Zeichen.
+ * Die Rümpfe (je eine positive Ladung) bewegen sich nie.
+ */
+export function inductionSites(sign: 1 | -1, n: number, state: InductionState): number[] {
+  const e = new Array<number>(SITES).fill(1);
+  const k = Math.max(0, Math.min(SITES / 2, Math.round(n)));
+  if (state === 0) {
+    for (let i = 0; i < k; i++) {
+      // negativer Stab: nah fehlen Elektronen, fern sind zusätzliche; positiv umgekehrt
+      e[i] = sign < 0 ? 0 : 2;
+      e[SITES - 1 - i] = sign < 0 ? 2 : 0;
+    }
+  } else if (state === 1) {
+    // Die abgewandte Seite wird über die Erde neutral, die nahe Seite bleibt
+    for (let i = 0; i < k; i++) e[i] = sign < 0 ? 0 : 2;
+  } else if (state === 2) {
+    // gleichmäßig verteilt
+    for (let j = 0; j < k; j++) e[Math.floor(((j + 0.5) * SITES) / k)] = sign < 0 ? 0 : 2;
+  }
+  return e;
+}
+
+/** Überschussladung der Kugel in Zeichen (Rümpfe minus Elektronen). */
+export const sphereNet = (sites: readonly number[]): number => sites.length - sites.reduce((a, b) => a + b, 0);
+
+/* ------------------------------------------------------------------ */
+/* Coulomb: Vergleich                                                  */
+/* ------------------------------------------------------------------ */
+
+export interface Variant {
+  id: 'now' | 'q' | 'r' | 'qq';
+  f1: number;
+  f2: number;
+  fr: number;
+}
+
+/** Vergleichsfälle: jetzt, Q₁ verdoppelt, r verdoppelt, beide Ladungen verdoppelt. */
+export const VARIANTS: readonly Variant[] = [
+  { id: 'now', f1: 1, f2: 1, fr: 1 },
+  { id: 'q', f1: 2, f2: 1, fr: 1 },
+  { id: 'r', f1: 1, f2: 1, fr: 2 },
+  { id: 'qq', f1: 2, f2: 2, fr: 1 },
+];
+
+/** Betrag der Kraft in N für einen Vergleichsfall (q in µC, r in cm). */
+export function variantForce(q1: number, q2: number, rCm: number, v: Variant): number {
+  return Math.abs(coulomb(q1 * v.f1 * 1e-6, q2 * v.f2 * 1e-6, (rCm * v.fr) / 100));
+}
+
+/* ------------------------------------------------------------------ */
+/* Feld auf der Verbindungslinie, Feldlinien-Start                     */
+/* ------------------------------------------------------------------ */
+
+/** Abstand der beiden Ladungen in der Feld-Ansicht (cm), für Zahlenwerte. */
+export const FIELD_D = 20;
+
+/** Betrag der Feldstärke in V/m im Abstand x (cm) von Q₁ auf der Strecke zu Q₂ (q in µC). */
+export function axisField(q1: number, q2: number, x: number, d = FIELD_D): number {
+  const a = x / 100;
+  const b = (d - x) / 100;
+  return Math.abs((K * q1 * 1e-6) / (a * a) - (K * q2 * 1e-6) / (b * b));
+}
+
+/**
+ * Ort auf der Geraden durch beide Ladungen, an dem das Feld null ist (cm ab
+ * Q₁, Q₂ bei d). Gleiche Vorzeichen: dazwischen; ungleiche: außerhalb, auf
+ * der Seite der kleineren Ladung. null, wenn es keinen gibt.
+ */
+export function neutralPoint(q1: number, q2: number, d = FIELD_D): number | null {
+  if (q1 === 0 || q2 === 0) return null;
+  const a = Math.sqrt(Math.abs(q1));
+  const b = Math.sqrt(Math.abs(q2));
+  if (q1 * q2 > 0) return (d * a) / (a + b);
+  if (a === b) return null;
+  return (d * a) / (a - b);
+}
+
+/** Feldlinien je µC im Bild. */
+export const LINES_PER_UC = 4;
+
+export interface Seed {
+  /** Index der Ladung (0 oder 1). */
+  c: 0 | 1;
+  angle: number;
+  /** +1: in Feldrichtung (von Plus aus), −1: rückwärts (von Minus aus). */
+  dir: 1 | -1;
+}
+
+/**
+ * Startpunkte der Feldlinien. Die Zahl ist zum Betrag der Ladung proportional.
+ * Bei ungleichen Vorzeichen starten die Linien an der betragsmäßig größeren
+ * Ladung (die übrigen laufen ins Unendliche), bei gleichen an beiden.
+ */
+export function fieldSeeds(q1: number, q2: number): Seed[] {
+  const qs = [q1, q2] as const;
+  const opposite = q1 * q2 < 0;
+  const big = Math.abs(q2) > Math.abs(q1) ? 1 : 0;
+  const out: Seed[] = [];
+  qs.forEach((q, i) => {
+    if (q === 0 || (opposite && i !== big)) return;
+    const n = Math.max(1, Math.round(Math.abs(q) * LINES_PER_UC));
+    for (let k = 0; k < n; k++) out.push({ c: i as 0 | 1, angle: (k / n) * Math.PI * 2 + 0.1, dir: q > 0 ? 1 : -1 });
+  });
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Atom und Donner                                                     */
+/* ------------------------------------------------------------------ */
+
+/** Ladungsradius des Protons in m (CODATA, etwa 0,84 fm). */
+export const R_PROTON = 0.84e-15;
+/** Bohr’scher Radius in pm (nur als Richtwert für den Abstand im Wasserstoffatom). */
+export const A0_PM = 52.9;
+
+/** Elektrische Kraft zwischen Elektron und Proton im Abstand r (pm), Betrag in N. */
+export const atomElectric = (rPm: number): number => coulomb(E_CHARGE, E_CHARGE, rPm * 1e-12);
+export const atomGravity = (rPm: number): number => gravity(M_E, M_P, rPm * 1e-12);
+
+/** Schallgeschwindigkeit in Luft bei etwa 20 °C in m/s. */
+export const SOUND = 343;
+/** Entfernung eines Gewitters in km aus der Zeit zwischen Blitz und Donner. */
+export const stormDistance = (seconds: number): number => (SOUND * seconds) / 1000;
+
+export { checkTask, KINDS, makeTask, parseAnswer, type ChargeTask, type TaskKind } from './tasks';
