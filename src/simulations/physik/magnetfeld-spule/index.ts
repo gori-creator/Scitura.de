@@ -212,7 +212,7 @@ export default defineSimulation({
       motorNoComm: 'Ohne Stromwender bremst die Kraft nach dem Totpunkt die Drehung: Die Spule pendelt und bleibt stehen.',
       dead: 'Totpunkt',
       torque: 'Drehmoment',
-      phiAx: 'Drehwinkel in °',
+      phiAx: 'φ in °',
       mAx: 'M in mN·m',
       rpm: 'Drehzahl',
       measT: 'Messreihe an einer Spule',
@@ -269,7 +269,7 @@ export default defineSimulation({
       motorNoComm: 'Without a commutator the force brakes the rotation after the dead centre: the coil rocks and stops.',
       dead: 'dead centre',
       torque: 'torque',
-      phiAx: 'angle of rotation in °',
+      phiAx: 'φ in °',
       mAx: 'M in mN·m',
       rpm: 'speed',
       measT: 'Measurements on a coil',
@@ -332,8 +332,8 @@ export default defineSimulation({
         const ch = Math.round((H - 3 * pad) * 0.47);
         return { scene: { x: pad, y: pad, w: sw - pad, h: H - 2 * pad }, chart: { x: sw + pad, y: pad, w: W - sw - 2 * pad, h: ch }, card: { x: sw + pad, y: 2 * pad + ch, w: W - sw - 2 * pad, h: H - ch - 3 * pad } };
       }
-      const sh = Math.round(H * 0.44);
-      const ch = Math.round(H * 0.22);
+      const sh = Math.round(H * 0.395);
+      const ch = Math.round(H * 0.225);
       return { scene: { x: pad, y: pad, w: W - 2 * pad, h: sh }, chart: { x: pad, y: sh + 2 * pad, w: W - 2 * pad, h: ch }, card: { x: pad, y: sh + ch + 3 * pad, w: W - 2 * pad, h: H - sh - ch - 4 * pad } };
     }
     let lay: Lay = layout();
@@ -704,7 +704,10 @@ export default defineSimulation({
         const w = g.measureText(txt).width + 14;
         const r = plotS.rect;
         const lx = p.mode === 'coil' ? r.x + r.w - w - 8 : clamp(cx + 16, r.x + 4, r.x + r.w - w - 4);
-        const ly = p.mode === 'coil' ? r.y + 29 : clamp(cy - 34, r.y + 4, r.y + r.h - 26);
+        // Achsentitel „x in cm“ steht rechts über der Achse: Plakette dann höher setzen
+        const above = plotS.toPx(0, 0)[1] - cy;
+        const nearAxisTitle = lx + w > r.x + r.w - 62 && above > -34 && above < 24;
+        const ly = p.mode === 'coil' ? r.y + 29 : clamp(cy - (nearAxisTitle ? 58 : 34), r.y + 4, r.y + r.h - 26);
         g.fillStyle = th().dark ? 'rgba(20,27,38,0.92)' : 'rgba(255,255,255,0.94)';
         roundRect(g, lx, ly, w, 22, 6);
         g.fill();
@@ -1906,7 +1909,7 @@ export default defineSimulation({
           }
           if (p.earth && p.w2 === 'none' && p.val) {
             const ang = (compassAngle(...field(p.px, p.py)) * 180) / Math.PI;
-            line([{ s: `B_Erde ≈ 20 µT → ${ctx.lang === 'de' ? 'Nadel an der Sonde' : 'needle at the probe'}: ${N(Math.abs(ang), 0)}°`, c: t.muted, w: 600 }], -1.5);
+            line([{ s: `B_${ctx.lang === 'de' ? 'Erde' : 'Earth'} ≈ 20 µT → ${ctx.lang === 'de' ? 'Nadel an der Sonde' : 'needle at the probe'}: ${N(Math.abs(ang), 0)}°`, c: t.muted, w: 600 }], -1.5);
           }
           y += 4;
           if (p.w2 === 'anti') muted(ctx.t('wireAnti'));
@@ -1930,7 +1933,7 @@ export default defineSimulation({
           line([{ s: ctx.t('coilT'), c: COL.blue(), w: 800 }]);
           line([{ s: `B = μ₀ · ${p.core === 'iron' ? 'μ_r · ' : ''}N · I / l`, w: 700 }], 0.5);
           if (p.val) {
-            line([{ s: `= ${p.core === 'iron' ? `${MU_IRON} · ` : ''}1,257·10⁻⁶ · ${N(p.N, 0)} · ${N(Math.abs(p.I), 1)} A / ${N(p.len / 100, 2)} m = `, c: t.text }, { s: Bstr(Bi), c: COL.orange(), w: 800 }], -1);
+            line([{ s: `= ${p.core === 'iron' ? `${MU_IRON} · ` : ''}${N(1.257, 3)}·10⁻⁶ · ${N(p.N, 0)} · ${N(Math.abs(p.I), 1)} A / ${N(p.len / 100, 2)} m = `, c: t.text }, { s: Bstr(Bi), c: COL.orange(), w: 800 }], -1);
             line([{ s: `${ctx.t('probe')}: `, c: t.text }, { s: `B = ${Bstr(Bp)}`, c: COL.purple(), w: 800 }], -1);
           }
           y += 4;
