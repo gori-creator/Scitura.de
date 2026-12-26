@@ -2,7 +2,7 @@
  * Übungsaufgaben: 12 Arten, die ersten sechs auf dem Grundniveau, die anderen
  * auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer (reproduzierbar).
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from './data';
 import type { Cls } from './model';
 
@@ -355,6 +355,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 /** Prüft die Eingabe: bei Auswahl die Nummer ab 1, sonst eine Zahl. */
 export function checkTask(task: Task, input: string): Verdict {
+  input = joinThousands(input, task.answer);
   const t = input.trim().replace(/−/g, '-').replace(',', '.');
   if (!/^-?\d{1,6}(\.\d{1,8})?$/.test(t)) return 'invalid';
   const x = Number(t);

@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Fälle wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell bzw. dem Netz-Baustein.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { longestMatch } from '../../../sim-core/info';
 import { HEADER_BYTES, HOST_AT, hostTable, LINES, linked, pathMs, routeBetween, ROUTERS, traceOwn, txt, type HostId, type NodeId, type RouterId, type Txt } from './model';
 
@@ -372,6 +372,7 @@ export function makeTask(n: number): RouteTask {
 }
 
 export function checkTask(task: RouteTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const s = input.trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);
