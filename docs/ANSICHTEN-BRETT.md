@@ -69,7 +69,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | offen | |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | offen | |
-| `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Vorschaukurve, Gefäße plastisch | fertig auf `ansicht/loesen` | |
+| `loesen-diffusion` | B | Diagramm am Anfang leer, Zylinder flach · Ü | Gefäße plastisch, Beschriftung freistellen (Diagramm füllt sich von selbst) | fertig auf `ansicht/loesen` | |
 | `loeslichkeitsprodukt` | B | Karten halb leer · Ü | Karten passend zum Inhalt | offen | |
 | `luft` | C | Ansicht 1 und 6 fast leer, Kerzenversuch nur als Rahmen | Luft als Gasglas mit Teilchen, Kerze unter echtem Glas | fertig | [944](https://github.com/gori-creator/Scitura.de/pull/944) |
 | `massenerhaltung` | B | Ansicht 2 schlicht · Ü | Gefäß und Waage wie in Ansicht 1 | fertig auf `ansicht/loesen` | |

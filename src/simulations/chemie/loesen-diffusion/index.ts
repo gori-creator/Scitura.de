@@ -353,7 +353,7 @@ export default defineSimulation({
     }
 
     /** Diagramm 0 … yMax über der Zeit; Kurven mit Beschriftung. */
-    function drawTimePlot(r: Rect, curves: { c: Curve; color: string; ghost?: boolean }[], yLabel: string, previewTo: number, ref?: { v: number; text: string }): void {
+    function drawTimePlot(r: Rect, curves: { c: Curve; color: string; ghost?: boolean }[], yLabel: string, ref?: { v: number; text: string }): void {
       const g = surface.g;
       const t = th();
       const pl = 40;
@@ -407,24 +407,6 @@ export default defineSimulation({
         g.stroke();
         g.setLineDash([]);
         label(ref.text, x0 + w - 4, Y(ref.v) - 5, { align: 'right', size: 10.5 });
-      }
-      // Am Anfang: blasse, rein schematische Kurve (keine Messwerte), damit die Achsen nicht leer stehen
-      const only = curves.length === 1 ? curves[0]!.c : null;
-      const last = only?.pts[only.pts.length - 1];
-      if (only && last && last.t < 2) {
-        const f = (s: number) => previewTo * 0.92 * (1 - Math.exp(-s / (tMax * 0.24)));
-        g.strokeStyle = withAlpha(curves[0]!.color, t.dark ? 0.65 : 0.42);
-        g.lineWidth = 2;
-        g.setLineDash([3, 5]);
-        g.beginPath();
-        for (let i = 0; i <= 40; i++) {
-          const s = (i / 40) * tMax;
-          if (i) g.lineTo(X(s), Y(f(s)));
-          else g.moveTo(X(s), Y(f(s)));
-        }
-        g.stroke();
-        g.setLineDash([]);
-        plaque(tx('Vorschau', 'preview'), X(tMax * 0.55), Y(f(tMax * 0.55)) + 13, t.muted, 11);
       }
       for (const k of curves) {
         const pts = k.c.pts;
@@ -520,10 +502,10 @@ export default defineSimulation({
         if (p.korn === 'stueck') {
           const s0 = bw * 0.34;
           const s = s0 * Math.sqrt(left);
-          lensY = by - 4 - s / 2;
+          lensY = by - 4 - s * 0.7;
           // Zuckerwürfel im Stil „Glossy 3D“ (statt Foto/flachem Quadrat)
           const sz = s * 0.95;
-          drawCrystalSolid(g, { kind: 'sugar', x: bx, y: by - 3 - sz * 0.46, size: sz, theme: t, yaw: 0.5, pitch: 0.38, shadow: false, dpr: 2 });
+          drawCrystalSolid(g, { kind: 'sugar', x: bx, y: by - 3 - sz * 0.74, size: sz, theme: t, yaw: 0.5, pitch: 0.38, shadow: false, dpr: 2 });
         } else {
           const pw = bw * 0.72 * Math.sqrt(left);
           const ph = pw * 0.32;
@@ -611,7 +593,7 @@ export default defineSimulation({
       // Diagramm
       const curves = [{ c: solveCurve, color: accent }];
       if (solveGhost) curves.unshift({ c: solveGhost, color: accent, ghost: true } as { c: Curve; color: string; ghost?: boolean });
-      drawTimePlot(lo.plot, curves, tx('Gelöster Anteil', 'Dissolved fraction'), 100);
+      drawTimePlot(lo.plot, curves, tx('Gelöster Anteil', 'Dissolved fraction'));
 
       // Karte
       const w = card(lo.card, accent);
@@ -827,7 +809,7 @@ export default defineSimulation({
       const curves: { c: Curve; color: string; ghost?: boolean }[] = [];
       if (diffGhost) curves.push({ c: diffGhost, color: dc, ghost: true });
       curves.push({ c: diffCurve, color: dc });
-      drawTimePlot(lo.plot, curves, liquid ? tx('Farbstoff in der oberen Hälfte', 'Dye in the upper half') : tx('Brom in der oberen Hälfte', 'Bromine in the upper half'), 50, { v: 50, text: tx('gleichmäßig verteilt', 'evenly spread') });
+      drawTimePlot(lo.plot, curves, liquid ? tx('Farbstoff in der oberen Hälfte', 'Dye in the upper half') : tx('Brom in der oberen Hälfte', 'Bromine in the upper half'), { v: 50, text: tx('gleichmäßig verteilt', 'evenly spread') });
 
       // Karte
       const share = diffBox.fractionRight(KIND_DYE) * 100;
@@ -970,7 +952,7 @@ export default defineSimulation({
         const endV = solubility(sdat.id, 100);
         const lx = endV > yMax ? X(saturationTemperature(sdat.id, yMax * 0.94) ?? 90) - 4 : X(100) - 4;
         const lyv = endV > yMax ? yMax * 0.94 : endV;
-        label(sdat.name[ctx.lang], lx, Y(lyv) - 6, { align: 'right', color: cols[sdat.id], weight: on ? 800 : 600, size: on ? 12 : 11 });
+        label(sdat.name[ctx.lang], lx, Y(lyv) - (endV < 5 ? 4 : 6), { align: 'right', color: cols[sdat.id], weight: on ? 800 : 600, size: on ? 12 : 11 });
       }
       // Punkt (T, m)
       if (point) {
@@ -995,7 +977,10 @@ export default defineSimulation({
         if (p.m > yMax) label('↑', px, Y(yMax) + 14, { color: t.text, size: 14, weight: 800 });
         const lab1 = st.saturated ? tx('gesättigt + Bodensatz', 'saturated + solid left') : tx('ungesättigt', 'unsaturated');
         const right = px < x0 + w * 0.6;
-        label(lab1, px + (right ? 12 : -12), Math.max(Y(yMax) + 14, py - 10), { align: right ? 'left' : 'right', color: t.text, weight: 700, size: 11.5 });
+        // Plakette, weil hier oft eine andere Löslichkeitskurve durchläuft
+        g.font = `700 11.5px ${t.font}`;
+        const half = g.measureText(lab1).width / 2 + 5;
+        plaque(lab1, px + (right ? 12 + half : -12 - half), Math.max(Y(yMax) + 14, py - 14), t.text, 11.5);
       }
       g.restore();
       if (point) {
