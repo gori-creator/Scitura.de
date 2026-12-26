@@ -544,13 +544,20 @@ export default defineSimulation({
 
     function setupPlot(): void {
       const mode = p.mode as Mode;
-      let xmax = axisMax(params());
+      let xmax = mode === 'labor' ? labMax() : axisMax(params());
       if (mode === 'vergleich') xmax = axisMax({ ...params(), sample: p.cmp === 'conc' ? sampleId() : 'hcl' });
       if (mode === 'ueben') xmax = axisMax(task.setup);
       plot.setAxes({ x: { label: mode === 'ueben' ? ctx.t(SAMPLES[task.setup.sample].kind === 'acid' ? 'xAcid' : 'xBase') : xLabel(), minStep: 1 }, y: { label: ctx.t('yPh'), minStep: 1 } });
       plot.setRangePadded([0, xmax], [0, 14], { left: 40, right: 16, top: 32, bottom: 26 });
-      dist.setAxes({ x: { label: xLabel(), minStep: 1 }, y: { label: ctx.t('yFrac'), minStep: 25 } });
-      dist.setRangePadded([0, xmax], [0, 100], { left: 40, right: 16, top: 30, bottom: 26 });
+      // die Achsenbeschriftung steht schon im oberen Diagramm (unten läge sie auf den Kurven)
+      dist.setAxes({ x: { label: '', minStep: 1 }, y: { label: ctx.t('yFrac'), minStep: 25 } });
+      // oben Platz für den Titel über der Beschriftung der Teilchensorten
+      dist.setRangePadded([0, xmax], [0, 100], { left: 40, right: 16, top: 44, bottom: 26 });
+    }
+
+    /** Labor: die Achse reicht auch bis zum zugegebenen Volumen, damit der Messpunkt nicht über den Rand läuft. */
+    function labMax(): number {
+      return Math.max(axisMax(params()), Math.min(CAPACITY, p.v));
     }
 
     /* -------------------------------------------------------------- */
@@ -632,7 +639,7 @@ export default defineSimulation({
       }
     }
 
-    function drawScene(r: Rect, withLens: boolean): { textX: number; textY: number; textW: number } {
+    function drawScene(r: Rect, withLens: boolean, cxShare = withLens ? 0.36 : 0.42): { textX: number; textY: number; textW: number } {
       const g = surface.g;
       const th = chem();
       const tp = params();
@@ -643,7 +650,7 @@ export default defineSimulation({
       const sc = Math.max(0.55, Math.min(r.w / 330, r.h / 380, 1.5));
       const narrow = r.w < 330;
       // Rührer und Becherglas
-      const cx = r.x + r.w * (withLens ? 0.36 : 0.42);
+      const cx = r.x + r.w * cxShare;
       const baseY = r.y + r.h - 10 * sc;
       {
         // Stativ (hinten): links neben dem Rührer, Ausleger bis zur Bürette
@@ -707,17 +714,28 @@ export default defineSimulation({
       const electrode = ctx.images.get('electrode');
       const probeBox = { x: px, top: plateY - bh - 34 * sc, bottom: plateY - 8 * sc, w: 9 * sc, theme: th };
       const probe = electrode ? drawPhElectrodePhoto(g, electrode, probeBox.x, probeBox.top, probeBox.bottom) : drawPhProbe(g, probeBox);
-      const mw = Math.min(96 * sc, r.w * 0.3);
+      const mw = Math.max(84, Math.min(96 * sc, r.w * 0.3));
       const mh = mw * 0.72;
       const mx = Math.min(r.x + r.w - mw / 2 - 6, px + bw * 0.55 + mw / 2 + 12 * sc);
-      const my = r.y + mh / 2 + 10 * sc;
-      const sockets = drawMeter(g, { x: mx, y: my, w: mw, h: mh, value: num(pH), unit: 'pH', theme: th, label: ctx.t('meter') });
+      const my = r.y + mh / 2 + 24;
+      const sockets = drawMeter(g, { x: mx, y: my, w: mw, h: mh, value: num(pH), unit: 'pH', theme: th });
+      // Name über dem Gerät (im Gerät läge er bei kleinen Geräten auf der Anzeige)
+      g.save();
+      g.font = `600 12px ${th.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = th.text;
+      g.fillText(ctx.t('meter'), mx, my - mh / 2 - 11);
+      g.restore();
       drawCable(g, probe.cable.x, probe.cable.y, sockets.minus.x, sockets.minus.y, th.text, 26 * sc);
       // Teilchen-Lupe
       if (withLens) {
-        const lr = Math.min(r.w * 0.19, r.h * 0.2, 92 * sc);
-        const lx = r.x + r.w - lr - 8 * sc;
-        const ly = my + mh / 2 + lr + 18 * sc;
+        // Platz für die Legende darunter freihalten (bis zu vier Sorten und zwei Zeilen Hinweis)
+        const legend = 11 * 1.1 + 4 * 11 * 1.35 + 2 * 11 * 1.3 + 4;
+        const free = r.y + r.h - (my + mh / 2 + 12 * sc) - legend;
+        const lr = Math.min(r.w * 0.19, r.h * 0.2, 92 * sc, Math.max(34, free / 2));
+        const lx = r.x + r.w - Math.max(lr, 66) - 8 * sc;
+        const ly = my + mh / 2 + lr + 12 * sc;
         if (ly + lr < r.y + r.h - 4) drawLens(lx, ly, lr, v, sol, cx + bw * 0.1, plateY - level * bh * 0.4);
       }
       // Hinweis, wenn der Äquivalenzpunkt nicht in die Bürette passt
@@ -847,7 +865,7 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       // Legende unter der Lupe
-      const fs = Math.max(10, Math.min(13, r * 0.15));
+      const fs = Math.max(11, Math.min(13, r * 0.15));
       let y = cy + r + fs * 1.1;
       g.save();
       g.font = `600 ${fs}px ${th.font}`;
@@ -861,9 +879,9 @@ export default defineSimulation({
         g.fillText(`${it.label}  ${it.count}`, lx + fs * 1.1, y);
         y += fs * 1.35;
       }
-      g.font = `500 ${Math.max(9, fs - 2)}px ${th.font}`;
+      g.font = `500 ${Math.max(11, fs - 2)}px ${th.font}`;
       g.fillStyle = th.muted;
-      wrapText(ctx.t('lensNote'), lx, y, Math.max(2 * r, 120), Math.max(9, fs - 2) * 1.3);
+      wrapText(ctx.t('lensNote'), lx, y, Math.max(2 * r, 120), Math.max(11, fs - 2) * 1.3);
       g.restore();
     }
 
@@ -883,11 +901,11 @@ export default defineSimulation({
     /* Diagramme                                                      */
     /* -------------------------------------------------------------- */
 
-    function baseChart(): void {
+    function baseChart(labelLeft = false): void {
       plot.begin();
       plot.grid();
       plot.hline(7, { color: ctx.theme.muted, width: 1.2, dash: [5, 5] });
-      plot.text(plot_xmax() * 0.98, 7, ctx.t('neutral'), { color: ctx.theme.muted, size: 11, align: 'right', baseline: 'bottom', offset: [0, -3] });
+      plot.text(labelLeft ? 0 : plot_xmax() * 0.98, 7, ctx.t('neutral'), { color: ctx.theme.muted, size: 11, align: labelLeft ? 'left' : 'right', baseline: 'bottom', offset: [labelLeft ? 6 : 0, -3] });
     }
     const plot_xmax = () => plot.toWorld(plot.rect.x + plot.rect.w - 16, 0)[0];
 
@@ -904,12 +922,15 @@ export default defineSimulation({
         const label = !visible ? ctx.t('noJump') : all.length > 1 ? tr('ep2', { n: s.allEq[i]! }) : ctx.t('ep');
         const g = surface.g;
         g.font = `700 12px ${ctx.theme.font}`;
-        const tw = g.measureText(`${label}: ${num(v, 1)} mL · pH ${num(pH)}`).width;
-        const roomLeft = plot.px(v) - 12 - tw > plot.rect.x + 4;
-        const roomRight = plot.px(v) + 12 + tw < plot.rect.x + plot.rect.w - 4;
-        const leftSide = roomLeft && (s.kind === 'acid' || !roomRight);
-        const textLabel = roomLeft || roomRight ? `${label}: ${num(v, 1)} mL · pH ${num(pH)}` : `${label}: ${num(v, 1)} mL`;
-        plot.text(v, pH, textLabel, { color, size: 12, weight: 'bold', align: leftSide ? 'right' : 'left', offset: leftSide ? [-9, s.kind === 'acid' ? -10 : 12] : [9, -10] });
+        const full = `${label}: ${num(v, 1)} mL · pH ${num(pH)}`;
+        const short = `${label}: ${num(v, 1)} mL`;
+        const acid = s.kind === 'acid';
+        // links zählt erst rechts von der pH-Achse als Platz
+        const fits = (text: string, left: boolean) => (left ? plot.px(v) - 12 - g.measureText(text).width > plot.px(0) + 4 : plot.px(v) + 12 + g.measureText(text).width < plot.rect.x + plot.rect.w - 4);
+        // erst mit pH-Wert, dann ohne; Säuren zuerst links, Basen zuerst rechts (dort liegt die Kurve nicht)
+        const [textLabel, leftSide] = ([full, short].flatMap((t) => [[t, acid], [t, !acid]]) as [string, boolean][]).find(([t, left]) => fits(t, left)) ?? [short, false];
+        const dy = leftSide ? (acid ? -10 : 12) : acid ? 12 : -10;
+        plot.text(v, pH, textLabel, { color, size: 12, weight: 'bold', align: leftSide ? 'right' : 'left', offset: [leftSide ? -9 : 9, dy] });
       });
     }
 
@@ -1091,7 +1112,7 @@ export default defineSimulation({
     function drawLabChart(): void {
       const th = ctx.theme;
       const tp = params();
-      const xmax = axisMax(tp);
+      const xmax = labMax();
       baseChart();
       const ind = indicator();
       if (ind) {
@@ -1168,24 +1189,33 @@ export default defineSimulation({
       g.save();
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.font = `700 ${fs}px ${th.font}`;
-      g.fillStyle = th.series[0]!;
-      let y = wrapText(tr('unkTask', { n: p.un, s: sample().name[ctx.lang], v: num(p.vs, 0) }), x, r.y + 36, maxW, fs * 1.35);
-      if (unkResult === 'bad') {
-        g.fillStyle = th.series[3]!;
-        g.font = `600 ${fs}px ${th.font}`;
-        wrapText(ctx.t('qBad'), x, y + 2, maxW, fs * 1.35);
-      } else if (unkResult) {
-        const c = params().cs;
-        g.font = `800 ${fs + 3}px ${th.font}`;
-        g.fillStyle = unkResult.ok ? th.series[2]! : th.series[3]!;
-        y = wrapText(ctx.t(unkResult.ok ? 'qOk' : unkResult.off > 0 ? 'unkHigh' : 'unkLow'), x, y + 4, maxW, (fs + 3) * 1.3);
-        if (unkResult.ok) {
+      const text = (): number => {
+        g.font = `700 ${fs}px ${th.font}`;
+        g.fillStyle = th.series[0]!;
+        let y = wrapText(tr('unkTask', { n: p.un, s: sample().name[ctx.lang], v: num(p.vs, 0) }), x, r.y + 36, maxW, fs * 1.35);
+        if (unkResult === 'bad') {
+          g.fillStyle = th.series[3]!;
           g.font = `600 ${fs}px ${th.font}`;
-          g.fillStyle = th.text;
-          wrapText(tr('unkSolution', { c: num(c, 3) }), x, y, maxW, fs * 1.35);
+          y = wrapText(ctx.t('qBad'), x, y + 2, maxW, fs * 1.35);
+        } else if (unkResult) {
+          const c = params().cs;
+          g.font = `800 ${fs + 3}px ${th.font}`;
+          g.fillStyle = unkResult.ok ? th.series[2]! : th.series[3]!;
+          y = wrapText(ctx.t(unkResult.ok ? 'qOk' : unkResult.off > 0 ? 'unkHigh' : 'unkLow'), x, y + 4, maxW, (fs + 3) * 1.3);
+          if (unkResult.ok) {
+            g.font = `600 ${fs}px ${th.font}`;
+            g.fillStyle = th.text;
+            y = wrapText(tr('unkSolution', { c: num(c, 3) }), x, y, maxW, fs * 1.35);
+          }
         }
-      }
+        return y;
+      };
+      // zuerst unsichtbar messen, dann eine deckende Karte unterlegen (sonst liegt der Text auf Kurve und Raster)
+      g.globalAlpha = 0;
+      const end = text();
+      g.globalAlpha = 1;
+      drawCard(g, { x: x - 8, y: r.y + 28, w: maxW + 16, h: end - r.y - 24 }, th, th.series[0]);
+      text();
       g.restore();
     }
 
@@ -1315,41 +1345,52 @@ export default defineSimulation({
     }
 
     function drawIndicatorScene(r: Rect): void {
-      const spot = drawScene(r, false);
-      // Ergebnis unter dem pH-Meter
+      const spot = drawScene(r, false, 0.36);
+      // Ergebnis auf einer Karte neben dem Becherglas
       const g = surface.g;
       const th = ctx.theme;
       const tp = params();
       const ind = indicator();
       const fs = r.w < 300 ? 12 : 13;
+      const x = spot.textX + 4;
+      const boxW = Math.min(240, Math.max(110, r.x + r.w - x - 4));
+      const maxW = boxW - 20;
+      const rows: { text: string; color: string; weight: number }[] = [];
+      if (!ind) rows.push({ text: ctx.t('indNone'), color: th.muted, weight: 600 });
+      else {
+        const res = indicatorResult(tp, ind, axisMax(tp));
+        rows.push({ text: ind.name[ctx.lang], color: th.text, weight: 700 });
+        if (res.vChange === null || res.errorPct === null) rows.push({ text: ctx.t('indNever'), color: th.series[3]!, weight: 500 });
+        else {
+          rows.push({ text: tr('indChange', { v: num(res.vChange) }), color: th.text, weight: 500 });
+          rows.push({ text: tr('indError', { e: fmt.signed(res.errorPct, 1) }), color: th.text, weight: 500 });
+          rows.push({ text: ctx.t(res.suitable ? 'indGood' : 'indBad'), color: res.suitable ? th.series[2]! : th.series[3]!, weight: 700 });
+        }
+      }
       g.save();
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      let y = spot.textY;
-      const x = spot.textX;
-      const maxW = Math.max(90, spot.textW);
-      if (!ind) {
-        g.font = `600 ${fs}px ${th.font}`;
-        g.fillStyle = th.muted;
-        wrapText(ctx.t('indNone'), x, y, maxW, fs * 1.3);
-      } else {
-        const res = indicatorResult(tp, ind, axisMax(tp));
-        g.font = `700 ${fs}px ${th.font}`;
-        g.fillStyle = th.text;
-        y = wrapText(ind.name[ctx.lang], x, y, maxW, fs * 1.3);
-        g.font = `500 ${fs}px ${th.font}`;
-        if (res.vChange === null || res.errorPct === null) {
-          g.fillStyle = th.series[3]!;
-          y = wrapText(ctx.t('indNever'), x, y, maxW, fs * 1.3);
-        } else {
-          g.fillStyle = th.text;
-          y = wrapText(tr('indChange', { v: num(res.vChange) }), x, y, maxW, fs * 1.3);
-          y = wrapText(tr('indError', { e: fmt.signed(res.errorPct, 1) }), x, y, maxW, fs * 1.3);
-          g.font = `700 ${fs}px ${th.font}`;
-          g.fillStyle = res.suitable ? th.series[2]! : th.series[3]!;
-          y = wrapText(ctx.t(res.suitable ? 'indGood' : 'indBad'), x, y, maxW, fs * 1.3);
+      // Zeilen umbrechen, damit die Karte genau so hoch wie der Text wird
+      const lines: { text: string; color: string; weight: number }[] = [];
+      for (const row of rows) {
+        g.font = `${row.weight} ${fs}px ${th.font}`;
+        let line = '';
+        for (const word of row.text.split(' ')) {
+          const next = line ? `${line} ${word}` : word;
+          if (g.measureText(next).width > maxW && line) {
+            lines.push({ ...row, text: line });
+            line = word;
+          } else line = next;
         }
+        lines.push({ ...row, text: line });
       }
+      const lh = fs * 1.35;
+      drawCard(g, { x, y: spot.textY, w: boxW, h: lines.length * lh + 16 }, th, th.series[0]);
+      lines.forEach((l, i) => {
+        g.font = `${l.weight} ${fs}px ${th.font}`;
+        g.fillStyle = l.color;
+        g.fillText(l.text, x + 11, spot.textY + 9 + i * lh);
+      });
       g.restore();
     }
 
@@ -1426,7 +1467,7 @@ export default defineSimulation({
       const s = sample();
       const xmax = axisMax(tp);
       const pts = curve(tp, xmax, 500);
-      baseChart();
+      baseChart(true);
       plot.polyline(pts, { color: th.series[0], width: 3 });
       eqMarkers(tp, th.series[1]!, true);
       // Halbäquivalenzpunkte der Stufen (pH ≈ pKs)
@@ -1449,6 +1490,8 @@ export default defineSimulation({
       const N = 300;
       const rows: number[][] = [];
       for (let i = 0; i <= N; i++) rows.push(fractionsAt(tp, (xmax * i) / N));
+      // Äquivalenzlinien zuerst, damit sie die Namen der Teilchen nicht durchstreichen
+      for (const v of eqVolumes(tp)) if (v <= xmax) dist.vline(v, { color: th.series[1], width: 1.2, dash: [4, 4] });
       names.forEach((nm, j) => {
         const line = rows.map((f, i) => [(xmax * i) / N, f[j]! * 100] as [number, number]);
         plot_fillUnder(line, colors[j]!);
@@ -1460,7 +1503,6 @@ export default defineSimulation({
           dist.text(top[0], top[1], nm, { color: colors[j], size: 12, weight: 'bold', baseline: 'bottom', align: edge, offset: [edge === 'right' ? -4 : edge === 'left' ? 4 : 0, -3] });
         }
       });
-      for (const v of eqVolumes(tp)) if (v <= xmax) dist.vline(v, { color: th.series[1], width: 1.2, dash: [4, 4] });
       dist.axes();
       dist.end();
       const g = surface.g;

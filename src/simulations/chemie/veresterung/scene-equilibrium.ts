@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { card, cardTitle, hbar, label, legend, measure, miniPlot, paragraph, type MiniSeries, type View } from './common';
 import { isoColor } from './formula';
-import { equilibriumAmounts, equilibriumExtent, K_EST, quotient, rates, rateConstant, yieldOf, type Amounts, type EqRun, type Sample } from './model';
+import { baseAmounts, equilibriumAmounts, equilibriumExtent, K_EST, quotient, rates, rateConstant, yieldOf, type Amounts, type EqRun, type Sample } from './model';
 
 export interface EqView {
   run: EqRun;
@@ -68,7 +68,10 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   if (e.run.events.length === 0) series.unshift({ points: [[0, eqA.ester], [e.window, eqA.ester]], color: withAlpha(v.th.text, 0.35), dash: [2, 5], width: 1.4 });
   const legendH = 40;
   const pr: Rect = { x: plotR.x + 8, y: y + 4, w: plotR.w - 16, h: plotR.y + plotR.h - y - 12 - legendH };
-  const xt = [0, e.window / 4, e.window / 2, (3 * e.window) / 4, e.window];
+  // runde Zeitmarken (höchstens sechs Schritte), damit die Zahlen an der richtigen Stelle stehen
+  const xStep = [0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 10, 20].filter((q) => e.window / q <= 6)[0] ?? 25;
+  const xt: number[] = [];
+  for (let q = 0; q <= e.window + 1e-9; q += xStep) xt.push(q);
   const yt: number[] = [];
   for (let q = 0; q <= yMax + 1e-9; q += yMax <= 1 ? 0.25 : yMax <= 3 ? 0.5 : 1) yt.push(q);
   miniPlot(v, pr, {
@@ -79,7 +82,7 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
     series,
     xTicks: xt,
     yTicks: yt,
-    xFmt: (x) => v.fmt.num(x, e.window < 10 ? 1 : 0),
+    xFmt: (x) => v.fmt.num(x, Number.isInteger(x) ? 0 : Number.isInteger(x * 2) ? 1 : 2),
     yFmt: (q) => v.fmt.num(q, yMax <= 1 ? 2 : 1),
     marker: tEnd > 0 && tEnd < e.window ? tEnd : undefined,
   });
@@ -87,10 +90,32 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   const left = pr.x + 34;
   const right = pr.x + pr.w - 10;
   const top = pr.y + 14;
+  // gleiche Eingriffe kurz hintereinander zusammenfassen („+Alk. ×2“), verschiedene untereinander setzen
+  const marks: { x: number; text: string; count: number }[] = [];
   for (const ev of e.run.events) {
     if (ev.t > tEnd) continue;
     const x = left + (ev.t / e.window) * (right - left);
-    label(v, { water: '−H₂O', ester: '−Ester', alcohol: '+Alk.', cat: 'Kat.' }[ev.kind].replace('Ester', v.tr('esterShort')).replace('Alk.', v.tr('alcShort')), x + 3, top + 4, { size: 11, weight: 650, color: v.th.series[3] });
+    const text = { water: '−H₂O', ester: '−Ester', alcohol: '+Alk.', cat: 'Kat.' }[ev.kind].replace('Ester', v.tr('esterShort')).replace('Alk.', v.tr('alcShort'));
+    const same = marks.filter((m) => m.text === text && Math.abs(m.x - x) < 40)[0];
+    if (same) same.count++;
+    else marks.push({ x, text, count: 1 });
+  }
+  const rows: number[] = [];
+  for (const m of marks) {
+    const text = m.count > 1 ? `${m.text} ×${m.count}` : m.text;
+    const tw = measure(v, text, 11, 650);
+    // am rechten Rand steht die Marke links von der Linie
+    const tx = m.x + 3 + tw > right ? m.x - 3 - tw : m.x + 3;
+    let row = 0;
+    while (row < rows.length && tx < rows[row]! + 4) row++;
+    rows[row] = tx + tw;
+    const x = m.x;
+    g.save();
+    g.fillStyle = withAlpha(v.th.bg, 0.94);
+    roundRect(g, tx - 2, top - 3 + row * 14, tw + 4, 14, 4);
+    g.fill();
+    g.restore();
+    label(v, text, tx, top + 4 + row * 14, { size: 11, weight: 650, color: v.th.series[3] });
     g.save();
     g.strokeStyle = withAlpha(v.th.series[3]!, 0.7);
     g.setLineDash([2, 3]);
@@ -167,14 +192,24 @@ export function drawEquilibrium(v: View, r: Rect, e: EqView): void {
   // Rechnung (vertieft)
   const bottom = side.y + side.h - 10;
   if (e.numbers && !e.simple && sy < bottom - 60) {
-    sy = drawCalculation(v, sx, sy, sw, e.run.n0, bottom);
+    const base = calculationBase(e.run, e.now.t);
+    sy = drawCalculation(v, sx, sy, sw, base.n, bottom, base.changed);
   } else if (sy < bottom - 40) {
     paragraph(v, v.tr('eqSimpleNote'), sx, sy, sw, { size: 12.5, color: v.th.muted, maxLines: Math.floor((bottom - sy) / 17), whole: true });
   }
 }
 
-/** MWG mit quadratischer Gleichung für die Startwerte; gibt die neue y-Position zurück. */
-function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, bottom: number): number {
+let baseCache: { key: string; value: ReturnType<typeof baseAmounts> } | null = null;
+
+/** Ausgangsmengen der Rechnung, nur bei einem neuen Eingriff neu bestimmt. */
+function calculationBase(run: EqRun, t: number): ReturnType<typeof baseAmounts> {
+  const key = JSON.stringify([run.n0, run.cat, run.warm, run.events.filter((e) => e.t <= t)]);
+  if (baseCache?.key !== key) baseCache = { key, value: baseAmounts(run, t) };
+  return baseCache.value;
+}
+
+/** MWG mit quadratischer Gleichung ab den Mengen n0 (Start oder nach dem letzten Eingriff); gibt die neue y-Position zurück. */
+function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, bottom: number, changed: boolean): number {
   const g = v.g;
   g.save();
   roundRect(g, x - 4, y, w + 8, Math.min(bottom - y, 118), 8);
@@ -184,7 +219,7 @@ function drawCalculation(v: View, x: number, y: number, w: number, n0: Amounts, 
   const xe = equilibriumExtent(n0);
   const f = (q: number) => v.fmt.num(q, 2);
   const lines: string[] = [
-    v.tr('calcK'),
+    v.tr(changed ? 'calcKNew' : 'calcK'),
     `(${f(n0.ester)} + x)(${f(n0.water)} + x) / ((${f(n0.acid)} − x)(${f(n0.alc)} − x)) = 4`,
     v.tr('calcX', { x: v.fmt.num(xe, 3) }),
     v.tr('calcEq', { s: f(n0.acid - xe), a: f(n0.alc - xe), e: f(n0.ester + xe), w: f(n0.water + xe) }),

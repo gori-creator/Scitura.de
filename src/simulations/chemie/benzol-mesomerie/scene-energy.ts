@@ -39,7 +39,11 @@ function drawDiagram(v: View, c: Rect, s: EnergyState): void {
   const ids: HydId[] = s.simple ? ['cyclohexen', 'trien', 'benzol'] : [...HYD_IDS];
   // Schmale Spalten: unten Platz für die Namens-Legende (drei Zeilen)
   const legendRoom = (c.w - 150) / ids.length < 64 ? 28 : 0;
-  const plot: Rect = { x: c.x + 46, y: top + 26, w: c.w - 150, h: c.y + c.h - top - 84 - legendRoom };
+  // Rechts Platz für „Cyclohexan“ und das längste Wort der Mesomerieenergie neben dem Pfeil
+  const resText = v.tr('eResonance', { e: v.fmt.num(resonanceEnergy(), 0) });
+  const longest = Math.max(...resText.split(' ').map((word) => measure(v, word, 11.5, 650)));
+  const rightRoom = Math.max(104, longest + 20 - (0.18 * (c.w - 150)) / ids.length);
+  const plot: Rect = { x: c.x + 46, y: top + 26, w: c.w - 46 - rightRoom, h: c.y + c.h - top - 84 - legendRoom };
   const g = v.g;
   const maxE = 380;
   const Y = (e: number) => plot.y + plot.h - (e / maxE) * plot.h;
@@ -112,7 +116,9 @@ function drawDiagram(v: View, c: Rect, s: EnergyState): void {
     g.fill();
     g.restore();
     tops[id] = { x: ax, y: yl };
-    if (s.numbers || s.simple) label(v, `${v.fmt.num(h.dH, 0)}`, ax + 10, (yl + y0) / 2, { size: 11.5, color: col, weight: 600, halo: true });
+    // In schmalen Spalten steht der Wert auf dem Pfeil, abwechselnd höher und tiefer
+    const tight = cw < 56;
+    if (s.numbers || s.simple) label(v, `${v.fmt.num(h.dH, 0)}`, tight ? ax : ax + 10, (yl + y0) / 2 + (tight ? (i % 2 ? 10 : -10) : 0), { size: 11.5, color: col, weight: 600, halo: true, align: tight ? 'center' : 'left' });
     // kleine Formel über dem Niveau
     const rr = Math.min(cw * 0.2, 18);
     drawRing(v, ax, yl - rr - 8, rr, { doubles: HYD_DOUBLES[id], circle: id === 'benzol', lineWidth: 1.5, color: h.hypothetical ? v.th.muted : v.th.text });
@@ -141,7 +147,7 @@ function drawDiagram(v: View, c: Rect, s: EnergyState): void {
     g.lineTo(x + 6, t.y);
     g.stroke();
     g.restore();
-    paragraph(v, v.tr('eResonance', { e: v.fmt.num(resonanceEnergy(), 0) }), x + 10, (t.y + b.y) / 2 - 24, c.x + c.w - x - 18, { size: 11.5, weight: 650, color: v.th.series[1], maxLines: 3, lineHeight: 15 });
+    paragraph(v, resText, x + 10, (t.y + b.y) / 2 - 24, c.x + c.w - x - 14, { size: 11.5, weight: 650, color: v.th.series[1], maxLines: 3, lineHeight: 15 });
   }
   const d4 = tops.dien14;
   const d3 = tops.dien13;

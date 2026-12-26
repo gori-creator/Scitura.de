@@ -50,6 +50,23 @@ function drawBackground(v: View, r: Rect): void {
   g.restore();
 }
 
+/** Deckende Plakette hinter Text, der auf dem Foto liegt. */
+function plate(v: View, x: number, y: number, w: number, h: number): void {
+  const g = v.g;
+  g.save();
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(g, x, y, w, h, 7);
+  g.fill();
+  g.restore();
+}
+
+/** Beschriftung (mittig oder linksbündig) auf einer Plakette. */
+function tag(v: View, text: string, x: number, y: number, o: { size: number; weight?: number; align?: 'left' | 'center'; color?: string }): void {
+  const w = measure(v, text, o.size, o.weight ?? 400) + 12;
+  plate(v, o.align === 'center' ? x - w / 2 : x - 6, y - o.size / 2 - 4, w, o.size + 8);
+  label(v, text, x, y, o);
+}
+
 /** Reagenzglas mit Füllung. */
 function drawTube(v: View, x: number, top: number, w: number, h: number, level: number, liquid: string, selected: boolean): void {
   const g = v.g;
@@ -255,7 +272,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   const lab: Rect = narrow ? { x: pad, y: pad, w: r.w - 2 * pad, h: Math.max(330, r.h * 0.4) } : { x: pad, y: pad, w: r.w - sideW - 3 * pad, h: r.h - 2 * pad };
   const side: Rect = narrow ? { x: pad, y: lab.y + lab.h + pad, w: sideW, h: r.h - lab.h - 3 * pad } : { x: lab.x + lab.w + pad, y: pad, w: sideW, h: r.h - 2 * pad };
   drawBackground(v, lab);
-  label(v, v.tr('benchTime', { t: v.fmt.num(e.bench.minutes, 0) }), lab.x + 14, lab.y + 18, { size: 13, weight: 650, halo: true });
+  tag(v, v.tr('benchTime', { t: v.fmt.num(e.bench.minutes, 0) }), lab.x + 14, lab.y + 18, { size: 13, weight: 650 });
 
   // Wasserbad mit drei Gläsern
   const bathW = Math.min(lab.w * 0.62, 420);
@@ -300,7 +317,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
       const x = bx + bathW * (0.3 + i * 0.2) - bkW / 2;
       drawBeaker(v, x, bkY, bkW, bkH, t, e.pouredAt[i] ?? 99);
     });
-    label(v, v.tr('beakerLabel'), bx + bathW * 0.5, bkY + bkH + 14, { size: 11.5, align: 'center', halo: true, color: v.th.muted });
+    tag(v, v.tr('beakerLabel'), bx + bathW * 0.5, bkY + bkH + 14, { size: 11.5, align: 'center' });
   }
 
   // Tropfflasche (konz. Schwefelsäure)
@@ -321,7 +338,7 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     g.fill();
     g.restore();
   }
-  label(v, 'H₂SO₄', dx + dh * 0.2, dBase + 12, { size: 11.5, weight: 650, align: 'center', halo: true });
+  tag(v, 'H₂SO₄', dx + dh * 0.2, dBase + 12, { size: 11.5, weight: 650, align: 'center' });
 
   // Teilchen-Zoom
   const zr = Math.min(70, (lab.x + lab.w - (bx + bathW) - 28) / 2, lab.h * 0.17);
@@ -330,17 +347,25 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   const sel = e.bench.tubes[e.selected]!;
   if (zr >= 30) {
     drawZoom(v, zx, zy, zr, sel);
-    label(v, v.tr('zoomTitle', { n: e.selected + 1 }), zx, zy + zr + 14, { size: 11.5, weight: 650, align: 'center', halo: true });
     const items: ['acid' | 'alc' | 'ester' | 'water', string][] = [
       ['acid', v.tr('spAcid')],
       ['alc', v.tr('spAlc')],
       ['ester', v.tr('spEster')],
       ['water', v.tr('spWater')],
     ];
+    const title = v.tr('zoomTitle', { n: e.selected + 1 });
+    // Legende so weit nach links, dass der längste Name in die Fläche passt; die Plakette umfasst Titel und Legende
+    const itemW = 17 + Math.max(...items.map(([, txt]) => measure(v, txt, 11)));
+    const itemX = Math.min(zx - zr, lab.x + lab.w - 12 - itemW);
+    const titleW = measure(v, title, 11.5, 650);
+    const titleX = Math.min(zx, lab.x + lab.w - 12 - titleW / 2);
+    const left = Math.min(itemX - 2, titleX - titleW / 2) - 6;
+    plate(v, left, zy + zr + 5, Math.max(itemX + itemW, titleX + titleW / 2) + 6 - left, 80);
+    label(v, title, titleX, zy + zr + 14, { size: 11.5, weight: 650, align: 'center' });
     items.forEach(([k, txt], j) => {
       const ly = zy + zr + 30 + j * 15;
-      drawParticle(v, k, zx - zr + 5, ly, 3.6, speciesColor(v, k));
-      label(v, txt, zx - zr + 17, ly, { size: 11, halo: true });
+      drawParticle(v, k, itemX + 5, ly, 3.6, speciesColor(v, k));
+      label(v, txt, itemX + 17, ly, { size: 11 });
     });
   }
 
@@ -356,7 +381,11 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
   // letzte Spalte rechtsbündig, damit „Esterphase“ nicht aus der Karte ragt
   label(v, v.tr('colLayer'), x0 + w, y + 6, { size: 11.5, weight: 650, color: v.th.muted, align: 'right' });
   y += 16;
+  // Niedrige Karte (Handy) mit eingeschalteter Titration: nur das gewählte Glas und keine Gleichungen,
+  // sonst fehlte die Titration ganz (die anderen Gläser lassen sich im Bild antippen)
+  const onlyTitration = e.titration && !e.simple && side.h < 340;
   e.bench.tubes.forEach((t, i) => {
+    if (onlyTitration && i !== e.selected) return;
     const rh = 34;
     const rr = { x: x0 - 6, y, w: w + 12, h: rh - 2 };
     if (i === e.selected) {
@@ -385,22 +414,24 @@ export function drawExperiment(v: View, r: Rect, e: ExpView): void {
     label(v, ok ? '✓' : '✗', x0 + w, y + 6 + (lines.length - 1) * 15, { size: 12, weight: 700, align: 'right', color: v.th.series[2] });
     y += 18 + (lines.length - 1) * 15;
   };
-  const eq1 = overallEquation('ver');
-  eqRow(equationText(eq1), equationBalanced(eq1), 600, 12.5);
-  eqRow(equationText(CARBONATE_EQUATION), equationBalanced(CARBONATE_EQUATION), 500, 12);
-  y += 2;
-  if (e.numbers && !e.simple) {
+  if (!onlyTitration) {
+    const eq1 = overallEquation('ver');
+    eqRow(equationText(eq1), equationBalanced(eq1), 600, 12.5);
+    eqRow(equationText(CARBONATE_EQUATION), equationBalanced(CARBONATE_EQUATION), 500, 12);
+    y += 2;
+  }
+  if (e.numbers && !e.simple && !onlyTitration) {
     y += paragraph(v, v.tr('esterAmount', { n: e.selected + 1, x: v.fmt.num(tubeEster(sel) * 1000, 1), y: v.fmt.num(sel.sample.n.ester * 100, 0) }), x0, y, w, { size: 12, lineHeight: 15 }) + 4;
   }
   const bottom = side.y + side.h - 10;
   if (e.titration && !e.simple) {
-    drawTitration(v, { x: x0 - 4, y: y + 2, w: w + 8, h: bottom - y - 2 }, sel, e.selected);
+    drawTitration(v, { x: x0 - 4, y: y + 2, w: w + 8, h: bottom - y - 2 }, sel, e.selected, onlyTitration);
   } else if (y < bottom - 30) {
     paragraph(v, v.tr(e.simple ? 'expNoteSimple' : 'expNote'), x0, y + 2, w, { size: 12, color: v.th.muted, maxLines: Math.floor((bottom - y) / 16.5), whole: true });
   }
 }
 
-function drawTitration(v: View, r: Rect, t: Tube, i: number): void {
+function drawTitration(v: View, r: Rect, t: Tube, i: number, compact: boolean): void {
   const g = v.g;
   if (r.h < 80) return;
   g.save();
@@ -410,7 +441,28 @@ function drawTitration(v: View, r: Rect, t: Tube, i: number): void {
   g.restore();
   const tt = titrate(t);
   label(v, v.tr('titTitle', { n: i + 1 }), r.x + 10, r.y + 14, { size: 12.5, weight: 650 });
-  // Bürette am Stativ (Stativ als Foto oder gezeichnet)
+  // Niedrige Karte (Handy): ohne Bürettenbild, damit die ganze Rechnung Platz hat
+  if (!compact) drawBurette(v, r, tt.volume);
+  // Rechnung
+  const tx = compact ? r.x + 10 : r.x + 82;
+  const tw = r.x + r.w - tx - 8;
+  let y = r.y + 30;
+  const line = (s: string, bold = false) => {
+    if (y > r.y + r.h - 8) return;
+    y += paragraph(v, s, tx, y, tw, { size: 11.5, weight: bold ? 650 : 400, maxLines: 2, lineHeight: 14.5 });
+  };
+  const f = (x: number, d = 2) => v.fmt.num(x, d);
+  line(v.tr('titRead', { v: f(tt.volume), c: f(C_NAOH, 1) }), true);
+  if (tt.blank > 0) line(v.tr('titBlank', { b: f(tt.blank) }));
+  line(v.tr('titAcid', { n: f(tt.nAcid, 4), s: f(SCALE, 1) }));
+  line(v.tr('titEster', { e: f(tt.nEster, 4), a: f(tt.nAlc, 4) }));
+  const q = Number.isFinite(tt.q) ? f(tt.q, 2) : '–';
+  line(v.tr('titQ', { q }), true);
+}
+
+/** Bürette am Stativ (Stativ als Foto oder gezeichnet) mit Erlenmeyerkolben. */
+function drawBurette(v: View, r: Rect, vol: number): void {
+  const g = v.g;
   const sx = r.x + 14;
   const sh = Math.min(r.h - 30, 150);
   const sy = r.y + 24;
@@ -428,7 +480,6 @@ function drawTitration(v: View, r: Rect, t: Tube, i: number): void {
   const bx = sx + 26;
   const bTop = sy + 6;
   const bH = sh * 0.6;
-  const vol = tt.volume;
   const cap = 25;
   g.save();
   g.strokeStyle = withAlpha(v.th.text, 0.7);
@@ -462,19 +513,4 @@ function drawTitration(v: View, r: Rect, t: Tube, i: number): void {
     g.stroke();
   }
   g.restore();
-  // Rechnung
-  const tx = bx + 42;
-  const tw = r.x + r.w - tx - 8;
-  let y = r.y + 30;
-  const line = (s: string, bold = false) => {
-    if (y > r.y + r.h - 8) return;
-    y += paragraph(v, s, tx, y, tw, { size: 11.5, weight: bold ? 650 : 400, maxLines: 2, lineHeight: 14.5 });
-  };
-  const f = (x: number, d = 2) => v.fmt.num(x, d);
-  line(v.tr('titRead', { v: f(tt.volume), c: f(C_NAOH, 1) }), true);
-  if (tt.blank > 0) line(v.tr('titBlank', { b: f(tt.blank) }));
-  line(v.tr('titAcid', { n: f(tt.nAcid, 4), s: f(SCALE, 1) }));
-  line(v.tr('titEster', { e: f(tt.nEster, 4), a: f(tt.nAlc, 4) }));
-  const q = Number.isFinite(tt.q) ? f(tt.q, 2) : '–';
-  line(v.tr('titQ', { q }), true);
 }
