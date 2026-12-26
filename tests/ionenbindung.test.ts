@@ -500,10 +500,10 @@ describe('Definition und Lernmaterial', () => {
 
   it('Bilder (Szenen und Salz-Fotos), alle .webp, und jedes wird benutzt', () => {
     const images = def.images ?? {};
-    expect(Object.keys(images).sort()).toEqual(['aluminiumoxid', 'branntkalk', 'crystal', 'fluorit', 'magnesiumchlorid', 'melt', 'reaction']);
+    expect(Object.keys(images).sort()).toEqual(['aluminiumoxid', 'bench', 'branntkalk', 'bulb', 'crystal', 'fluorit', 'magnesiumchlorid', 'melt', 'reaction']);
     for (const f of Object.values(images)) expect(f).toMatch(/\.webp$/);
     const src = readFileSync('src/simulations/chemie/ionenbindung/index.ts', 'utf8');
-    for (const k of ['crystal', 'melt']) expect(src).toContain(`img('${k}')`);
+    for (const k of ['crystal', 'melt', 'bench', 'bulb']) expect(src).toContain(`img('${k}')`);
     // Salz-Fotos der Bildung: Schlüssel stehen in der Zuordnung (bildung.ts), index.ts wählt sie je Salz
     const formation = readFileSync('src/simulations/chemie/ionenbindung/bildung.ts', 'utf8');
     for (const k of ['reaction', 'fluorit', 'magnesiumchlorid', 'aluminiumoxid', 'branntkalk']) expect(formation).toContain(`key: '${k}'`);

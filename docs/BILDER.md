@@ -8297,6 +8297,8 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 - `src/assets/sims/kalk/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
 - `src/assets/sims/kalk/staender.webp` – Kopie aus `src/assets/sims/tenside/`, Prompt dort.
 - `src/assets/sims/kalk/stativ.webp` – Kopie aus `src/assets/sims/fadenpendel/`, Prompt dort.
+- `src/assets/sims/ionenbindung/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/ionenbindung/gluehlampe.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort.
 
 ## Übernommen statt neu bestellt (25.12.2026)
 

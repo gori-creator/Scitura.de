@@ -4,10 +4,10 @@
  * Schmelztemperaturen im Vergleich mit Ladung und Ionenabstand.
  */
 
-import { drawSphere, drawSphereShadow, labelColorOn, mixColor } from '../../../sim-core/chem';
-import { formatNumber, roundRect, seededRandom, subText, withAlpha } from '../../../sim-core';
+import { drawLabBench, drawSphere, drawSphereShadow, drawVessel, labelColorOn, mixColor, roundProfile } from '../../../sim-core/chem';
+import { drawBulbPhoto, formatNumber, roundRect, seededRandom, subText, withAlpha } from '../../../sim-core';
 import { chargeSup, conducts, SALT_POINTS, saltPoint, SUBSTANCE_COLORS, subscript, type Phase, type SaltPoint } from './model';
-import { card, drawLines, ionColors, linesCard, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
+import { card, drawLines, ionColors, linesCard, pillWidth, roleColors, solidPill, type Box, type CardLine, type Lang, type Theme } from './util';
 
 export interface PropertySceneOptions {
   box: Box;
@@ -22,6 +22,10 @@ export interface PropertySceneOptions {
   adv: boolean;
   /** Foto einer Salzschmelze (optional) */
   photo: CanvasImageSource | null;
+  /** Fotos Labortisch und Glühlampe (optional) */
+  bench: (CanvasImageSource & { width: number; height: number }) | null | undefined;
+  bulb: (CanvasImageSource & { width: number; height: number }) | null | undefined;
+  dpr: number;
 }
 
 export interface PropertyHits {
@@ -74,7 +78,8 @@ export function drawPropertyScene(g: CanvasRenderingContext2D, o: PropertySceneO
   const b = o.box;
   const hits: PropertyHits = { bars: [], phases: [] };
   if (o.narrow) {
-    const th = b.h * 0.42;
+    // vertieft stehen 16 Salze im Diagramm: dafür etwas mehr Höhe
+    const th = b.h * (o.adv ? 0.35 : 0.42);
     drawTester(g, { x: b.x, y: b.y, w: b.w, h: th }, o, hits);
     drawChart(g, { x: b.x, y: b.y + th + 10, w: b.w, h: b.h - th - 10 }, o, hits);
   } else {
@@ -117,34 +122,48 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
 
   // Gefäß, Elektroden, Stromkreis
   const on = conducts(o.phase);
-  const infoH = o.narrow ? 0 : Math.min(150, b.h * 0.27);
-  const area: Box = { x: b.x + 16, y: b.y + 78, w: b.w - 32, h: b.h - 90 - infoH };
-  const vessel: Box = { x: area.x + area.w * 0.14, y: area.y + area.h * 0.38, w: area.w * 0.72, h: area.h * 0.58 };
-  const fill = o.phase === 'fest' ? SUBSTANCE_COLORS.salt : o.phase === 'schmelze' ? SUBSTANCE_COLORS.melt : SUBSTANCE_COLORS.water;
+  const infoH = o.narrow ? 0 : Math.min(120, b.h * 0.24);
+  const area: Box = { x: b.x + 16, y: b.y + 76, w: b.w - 32, h: b.h - 86 - infoH };
+  // Labortisch hinter dem Aufbau
+  const below = Math.max(18, area.h * 0.1);
+  const tableTop = area.y + area.h - below;
   g.save();
+  roundRect(g, area.x - 8, area.y - 4, area.w + 16, area.h + 6, 8);
+  g.clip();
+  drawLabBench(g, { x: area.x - 8, y: area.y - 4, w: area.w + 16, h: area.h + 6, top: tableTop, theme: t, image: o.bench });
+  g.restore();
+  const table = tableTop + below * 0.6;
+  // Lampe oben in der Mitte, darunter die Leitung, dann der Becher
+  const lampH = Math.min(118, area.h * 0.3);
+  const lampW = (lampH * 250) / 445;
+  const lampX = area.x + area.w / 2;
+  const wy = area.y + lampH + 2;
+  const vessel: Box = { x: area.x + area.w * 0.12, y: wy + area.h * 0.09, w: area.w * 0.76, h: 0 };
+  vessel.h = table - vessel.y;
+  const fill = o.phase === 'fest' ? SUBSTANCE_COLORS.salt : o.phase === 'schmelze' ? SUBSTANCE_COLORS.melt : SUBSTANCE_COLORS.water;
+  // Becherglas
+  const profile = roundProfile(
+    [
+      [0, 0],
+      [vessel.w / 2, 0],
+      [vessel.w / 2, vessel.h],
+    ],
+    10,
+  );
+  drawVessel(g, profile, { x: vessel.x + vessel.w / 2, y: table, theme: t });
   // Inhalt
   const level = o.phase === 'fest' ? 0.55 : 0.75;
   const top = vessel.y + vessel.h * (1 - level);
-  g.fillStyle = withAlpha(fill, o.phase === 'fest' ? (t.dark ? 0.35 : 0.7) : o.phase === 'schmelze' ? 0.55 + 0.08 * Math.sin(o.time * 3) : 0.45);
-  roundRect(g, vessel.x + 3, top, vessel.w - 6, vessel.y + vessel.h - top - 3, 6);
+  g.save();
+  g.fillStyle = withAlpha(fill, o.phase === 'fest' ? (t.dark ? 0.35 : 0.85) : o.phase === 'schmelze' ? 0.55 + 0.08 * Math.sin(o.time * 3) : 0.45);
+  roundRect(g, vessel.x + 3, top, vessel.w - 6, vessel.y + vessel.h - top - 3, 8);
   g.fill();
-  // Gefäßwand
-  g.strokeStyle = withAlpha(t.text, 0.7);
-  g.lineWidth = 2.5;
-  g.beginPath();
-  g.moveTo(vessel.x, vessel.y);
-  g.lineTo(vessel.x, vessel.y + vessel.h - 8);
-  g.quadraticCurveTo(vessel.x, vessel.y + vessel.h, vessel.x + 8, vessel.y + vessel.h);
-  g.lineTo(vessel.x + vessel.w - 8, vessel.y + vessel.h);
-  g.quadraticCurveTo(vessel.x + vessel.w, vessel.y + vessel.h, vessel.x + vessel.w, vessel.y + vessel.h - 8);
-  g.lineTo(vessel.x + vessel.w, vessel.y);
-  g.stroke();
   g.restore();
 
   // Ionen
   const ionBox: Box = { x: vessel.x + vessel.w * 0.16, y: top + 4, w: vessel.w * 0.68, h: vessel.y + vessel.h - top - 10 };
   const pts = ionPositions(o.phase, ionBox, o.time, o.narrow ? 18 : 24);
-  const ir = Math.max(4, Math.min(9, ionBox.w / 22));
+  const ir = Math.max(4, Math.min(13, ionBox.w / 20, ionBox.h / (o.narrow ? 6 : 8)));
   for (const p of pts) {
     // Kugeln im Stil „Glossy 3D“ (Kation kleiner als Anion), Vorzeichen mittig
     const pr = (p.q > 0 ? ir * 0.75 : ir) * 0.85;
@@ -153,73 +172,107 @@ function drawTester(g: CanvasRenderingContext2D, b: Box, o: PropertySceneOptions
     if (ir >= 6) subText(g, p.q > 0 ? '+' : '−', p.x, p.y + 1, { size: ir * 1.25, family: t.font, weight: 800, color: labelColorOn(p.q > 0 ? ic.cation : ic.anion, t) });
   }
 
-  // Elektroden
+  // Elektroden (Graphitstäbe)
   const ex = [vessel.x + vessel.w * 0.1, vessel.x + vessel.w * 0.9];
+  const rodTop = wy + area.h * 0.03;
   g.save();
-  g.fillStyle = withAlpha(t.text, 0.65);
-  for (const x of ex) g.fillRect(x - 4, area.y + area.h * 0.18, 8, vessel.y + vessel.h * 0.92 - (area.y + area.h * 0.18));
+  for (const x of ex) {
+    const grad = g.createLinearGradient(x - 4, 0, x + 4, 0);
+    grad.addColorStop(0, '#30353d');
+    grad.addColorStop(0.4, '#8a919c');
+    grad.addColorStop(1, '#353a42');
+    g.fillStyle = grad;
+    roundRect(g, x - 4, rodTop, 8, vessel.y + vessel.h * 0.92 - rodTop, 3);
+    g.fill();
+  }
   g.restore();
-  subText(g, '−', ex[0]! - 14, vessel.y - 6, { size: 16, family: t.font, weight: 800, color: t.text });
-  subText(g, '+', ex[1]! + 14, vessel.y - 6, { size: 16, family: t.font, weight: 800, color: t.text });
+  // Pole auf kleinen Plaketten neben den Stäben
+  for (const [x, sign] of [
+    [ex[0]! - 18, '−'],
+    [ex[1]! + 18, '+'],
+  ] as const) {
+    g.save();
+    g.fillStyle = withAlpha(t.bg, 0.94);
+    g.beginPath();
+    g.arc(x, vessel.y - 8, 10, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    subText(g, sign, x, vessel.y - 7, { size: 16, family: t.font, weight: 800, color: t.text });
+  }
 
-  // Leitung mit Batterie und Lampe
-  const wy = area.y + area.h * 0.12;
-  const lampX = area.x + area.w / 2;
+  // Leitung und Lampe
+  const half = o.bulb ? lampW * 0.22 : 14;
   g.save();
-  g.strokeStyle = withAlpha(t.text, 0.7);
-  g.lineWidth = 2;
+  g.strokeStyle = withAlpha(t.text, 0.75);
+  g.lineWidth = 2.5;
   g.beginPath();
-  g.moveTo(ex[0]!, area.y + area.h * 0.18);
+  g.moveTo(ex[0]!, rodTop);
   g.lineTo(ex[0]!, wy);
-  g.lineTo(lampX - 14, wy);
-  g.moveTo(lampX + 14, wy);
+  g.lineTo(lampX - half, wy);
+  g.moveTo(lampX + half, wy);
   g.lineTo(ex[1]!, wy);
-  g.lineTo(ex[1]!, area.y + area.h * 0.18);
+  g.lineTo(ex[1]!, rodTop);
   g.stroke();
   g.restore();
-  // Lampe
+  const glassY = o.bulb ? wy - lampH * (1 - 118 / 445) : wy;
   if (on) {
-    const glow = g.createRadialGradient(lampX, wy, 2, lampX, wy, 46);
+    const R = o.bulb ? lampW * 1.2 : 46;
+    const glow = g.createRadialGradient(lampX, glassY, 2, lampX, glassY, R);
     glow.addColorStop(0, withAlpha(SUBSTANCE_COLORS.lamp, 0.85));
     glow.addColorStop(1, withAlpha(SUBSTANCE_COLORS.lamp, 0));
     g.save();
     g.fillStyle = glow;
     g.beginPath();
-    g.arc(lampX, wy, 46, 0, Math.PI * 2);
+    g.arc(lampX, glassY, R, 0, Math.PI * 2);
     g.fill();
     g.restore();
   }
-  g.save();
-  g.fillStyle = on ? SUBSTANCE_COLORS.lamp : withAlpha(t.bg, 0.9);
-  g.strokeStyle = t.text;
-  g.lineWidth = 2;
-  g.beginPath();
-  g.arc(lampX, wy, 14, 0, Math.PI * 2);
-  g.fill();
-  g.stroke();
-  g.beginPath();
-  g.moveTo(lampX - 10, wy - 10);
-  g.lineTo(lampX + 10, wy + 10);
-  g.moveTo(lampX + 10, wy - 10);
-  g.lineTo(lampX - 10, wy + 10);
-  g.stroke();
-  g.restore();
-  // Photo der Schmelze, falls vorhanden
+  if (o.bulb) {
+    drawBulbPhoto(g, o.bulb, { x: lampX - lampW / 2, y: wy - lampH + 3, w: lampW, h: lampH, dpr: o.dpr, glow: on ? 1 : 0, shadow: withAlpha(t.text, 0.25) });
+  } else {
+    g.save();
+    g.fillStyle = on ? SUBSTANCE_COLORS.lamp : withAlpha(t.bg, 0.9);
+    g.strokeStyle = t.text;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.arc(lampX, wy, 14, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.moveTo(lampX - 10, wy - 10);
+    g.lineTo(lampX + 10, wy + 10);
+    g.moveTo(lampX + 10, wy - 10);
+    g.lineTo(lampX - 10, wy + 10);
+    g.stroke();
+    g.restore();
+  }
+  // Foto der Schmelze, falls vorhanden: links neben der Lampe
   if (o.phase === 'schmelze' && o.photo) {
     const img = o.photo as unknown as { width: number; height: number };
-    const w = Math.min(area.w * 0.32, 120);
-    const h = (w * img.height) / img.width;
-    const x = area.x + area.w - w;
-    const y = area.y + area.h * 0.2;
+    let w = Math.min(area.w * 0.28, 120);
+    let h = (w * img.height) / img.width;
+    const maxH = wy - area.y - 8;
+    if (h > maxH) {
+      w *= maxH / h;
+      h = maxH;
+    }
     g.save();
-    roundRect(g, x, y, w, h, 6);
+    roundRect(g, area.x, area.y, w, h, 6);
     g.clip();
-    g.drawImage(o.photo, x, y, w, h);
+    g.drawImage(o.photo, area.x, area.y, w, h);
     g.restore();
   }
   const status = o.hide ? (de ? 'Lampe: ?' : 'Lamp: ?') : on ? (de ? 'Lampe leuchtet' : 'Lamp lights up') : de ? 'Lampe bleibt aus' : 'Lamp stays off';
-  // über der Lampe nur, wenn dort Platz bis zu den Zustands-Knöpfen ist
-  solidPill(g, t, status, lampX, o.narrow || wy - 42 < area.y ? wy + 30 : wy - 30, o.hide ? t.muted : on ? rc.ok : rc.warn, 12);
+  // Plakette rechts neben der Lampe (schmal nötigenfalls in zwei Zeilen)
+  const px = lampX + Math.max(lampW / 2, 16) + 8;
+  const room = area.x + area.w - px;
+  const stateColor = o.hide ? t.muted : on ? rc.ok : rc.warn;
+  const py = wy - lampH * 0.62;
+  const fits = pillWidth(g, t, status, 12) <= room;
+  const parts = fits ? [status] : status.replace(/^(\S+) /, '$1\n').split('\n');
+  parts.forEach((p, i) => {
+    solidPill(g, t, p, px + pillWidth(g, t, p, 12) / 2, py + (i - (parts.length - 1) / 2) * 23, stateColor, 12);
+  });
 
   if (infoH > 0) {
     const lines: CardLine[] = [];

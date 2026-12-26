@@ -39,12 +39,12 @@ export function ionDrawRadius(ion: IonOption, unit: number): number {
 }
 
 /** Positionen von n Kugeln in einem Feld (Reihen zu höchstens 3). */
-export function particleGrid(b: Box, n: number, r: number): { x: number; y: number }[] {
+export function particleGrid(b: Box, n: number, r: number, spaceY = r * 2.5): { x: number; y: number }[] {
   const perRow = Math.min(3, Math.max(1, n));
   const rows = Math.ceil(n / perRow);
   const out: { x: number; y: number }[] = [];
   const gapX = Math.min(r * 2.5, b.w / perRow);
-  const gapY = Math.min(r * 2.5, b.h / Math.max(1, rows));
+  const gapY = Math.min(spaceY, b.h / Math.max(1, rows));
   const y0 = b.y + b.h / 2 - ((rows - 1) * gapY) / 2;
   for (let i = 0; i < n; i++) {
     const row = Math.floor(i / perRow);
@@ -62,7 +62,7 @@ export function drawFormulaScene(g: CanvasRenderingContext2D, o: FormulaSceneOpt
   if (o.narrow) {
     const ph = b.h * 0.42;
     // zwei Leistenzeilen plus bis zu zwei Textzeilen müssen hineinpassen
-    const bh = Math.max(b.h * 0.17, 114);
+    const bh = Math.max(b.h * 0.18, 126);
     drawParticles(g, { x: b.x, y: b.y, w: b.w, h: ph }, o, hits);
     drawBalance(g, { x: b.x, y: b.y + ph + 10, w: b.w, h: bh }, o);
     drawResult(g, { x: b.x, y: b.y + ph + bh + 20, w: b.w, h: b.h - ph - bh - 20 }, o);
@@ -96,13 +96,26 @@ function drawParticles(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptio
   g.stroke();
   g.restore();
   const btn = o.narrow ? 34 : 38;
+  const fieldW = half - 12;
+  const fieldH = b.h - 60 - btn - 8;
+  // Ionen so groß wie möglich; beide Seiten im selben Maßstab
+  const unit = Math.min(
+    o.narrow ? 36 : 52,
+    ...sides.map((s) => {
+      const n = Math.max(1, s.n);
+      const rows = Math.ceil(n / 3);
+      // zusammengesetzte Ionen tragen ein Schild darunter
+      const rMax = Math.min(fieldW / (Math.min(3, n) * 2.3), s.ion.poly ? (fieldH / rows - 26) / 2.1 : fieldH / (rows * 2.4));
+      return Math.max(8, rMax) / ionDrawRadius(s.ion, 1);
+    }),
+  );
   for (const s of sides) {
     subText(g, `${s.title}: ${ionText(s.ion.formula, s.ion.charge)}`, s.x + 10, b.y + 22, { size: o.narrow ? 13 : 14.5, family: t.font, weight: 800, color: s.col, align: 'left' });
     subText(g, s.ion.name[o.lang], s.x + 10, b.y + 40, { size: 11.5, family: t.font, weight: 600, color: t.muted, align: 'left' });
     const field: Box = { x: s.x + 6, y: b.y + 50, w: half - 12, h: b.h - 60 - btn - 8 };
-    const unit = Math.min(field.w / 7.5, field.h / 5.2, 28);
     const r = ionDrawRadius(s.ion, unit);
-    const pts = particleGrid(field, Math.max(1, s.n), r);
+    // unter zusammengesetzten Ionen braucht das Schild Platz bis zur nächsten Reihe
+    const pts = particleGrid(field, Math.max(1, s.n), r, s.ion.poly ? r * 2.1 + 26 : r * 2.5);
     pts.forEach((p, i) => {
       if (i >= s.n) return;
       const last = i === s.n - 1 && o.arriving && o.arriving.side === s.side;
@@ -128,7 +141,7 @@ function drawParticles(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptio
       g.restore();
       const label = ionText(s.ion.formula, s.ion.charge);
       if (s.ion.poly) solidPill(g, t, label, p.x, py + r + 12, s.col, Math.max(10, Math.min(13, r * 0.55)));
-      else subText(g, label, p.x, py + 1, { size: Math.max(9, Math.min(15, r * 0.62)), family: t.font, weight: 800, color: labelColorOn(s.col, t) });
+      else subText(g, label, p.x, py + 1, { size: Math.max(11, Math.min(20, r * 0.55)), family: t.font, weight: 800, color: labelColorOn(s.col, t) });
     });
     // Knöpfe
     const by = b.y + b.h - btn - 10;
@@ -153,8 +166,8 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
   const neg = o.na * -o.anion.charge;
   const max = Math.max(pos, neg, 6);
   const x0 = b.x + (o.narrow ? 74 : 96);
-  const cell = Math.min(26, (b.w - (x0 - b.x) - 90) / max);
-  const rowH = Math.min(o.narrow ? 24 : 30, (b.h - 30) / 2.6);
+  const cell = Math.min(40, (b.w - (x0 - b.x) - 14) / max);
+  const rowH = Math.min(o.narrow ? 30 : 40, (b.h - 30) / 2.6);
   const y1 = b.y + 14;
   const y2 = y1 + rowH + 6;
   const row = (y: number, n: number, col: string, sign: string, label: string) => {
@@ -168,7 +181,7 @@ function drawBalance(g: CanvasRenderingContext2D, b: Box, o: FormulaSceneOptions
       g.strokeStyle = withAlpha(col, 0.8);
       g.stroke();
       g.restore();
-      if (cell > 14) subText(g, sign, x + cell / 2, y + rowH / 2 + 1, { size: Math.min(14, cell * 0.6), family: t.font, weight: 800, color: t.text });
+      if (cell > 14) subText(g, sign, x + cell / 2, y + rowH / 2 + 1, { size: Math.min(18, cell * 0.6), family: t.font, weight: 800, color: t.text });
     }
   };
   row(y1, pos, ic.cation, '+', de ? `plus ${pos}` : `plus ${pos}`);
