@@ -1,5 +1,5 @@
-import { defineSimulation, drawImageFit, subText, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { buildMolecule, drawMolecule, drawTestTube, fitMolecule, mixColor, moleculeLayout, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, roundRect, subText, Surface, TaskSheet, withAlpha, wrapLines } from '../../../sim-core';
+import { buildMolecule, drawLabBench, drawModelStage, drawMolecule, drawTestTube, drawTubeRack, drawValueRows, fitMolecule, liquidColor, mixColor, ModelView, moleculeLayout, RACK_ASPECT, readAtomColors, readIndicatorColors, type AtomColors, type ChemTheme, type Model3DStyle, type Molecule, type MoleculeStyle } from '../../../sim-core/chem';
 import {
   acid,
   acidFrame,
@@ -49,6 +49,9 @@ export default defineSimulation({
     brot: 'brot.webp',
     butter: 'butter.webp',
     kokosfett: 'kokosfett.webp',
+    // Labortisch und Reagenzglasständer für den Mischversuch
+    bench: 'labortisch.webp',
+    rack: 'staender.webp',
   },
   params: [
     {
@@ -126,6 +129,7 @@ export default defineSimulation({
     const surface = new Surface(ctx, ctx.t('canvas'));
     const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
+    const view = new ModelView(surface);
     const p = ctx.params;
     const tx = (de: string, en: string) => (ctx.lang === 'de' ? de : en);
     const th = (): ChemTheme => ctx.theme;
@@ -148,62 +152,13 @@ export default defineSimulation({
     /* Zeichenhilfen                                                  */
     /* -------------------------------------------------------------- */
 
-    // bottom: unterste erlaubte Grundlinie – passt der Text nicht, fallen ganze Sätze vom Ende her weg (nie mitten im Satz)
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom?: number): number {
-      const g = surface.g;
-      if (bottom !== undefined) {
-        const count = (s: string): number => {
-          let n = 0;
-          for (const para of s.split('\n')) {
-            let line = '';
-            for (const word of para.split(' ')) {
-              const next = line ? `${line} ${word}` : word;
-              if (g.measureText(next).width > maxW && line) {
-                n++;
-                line = word;
-              } else line = next;
-            }
-            n++;
-          }
-          return n;
-        };
-        const sentences: string[] = [];
-        const re = /[.!?]\s+(?=[A-ZÄÖÜ])/g;
-        let start = 0;
-        for (let m = re.exec(t); m; m = re.exec(t)) {
-          sentences.push(t.slice(start, m.index + 1));
-          start = m.index + m[0].length;
-        }
-        sentences.push(t.slice(start));
-        let k = sentences.length;
-        while (k > 0 && y + (count(sentences.slice(0, k).join(' ')) - 1) * lh > bottom) k--;
-        if (k === 0) return y;
-        t = sentences.slice(0, k).join(' ');
-      }
-      for (const para of t.split('\n')) {
-        let line = '';
-        for (const word of para.split(' ')) {
-          const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
-            y += lh;
-            line = word;
-          } else line = next;
-        }
-        if (line) g.fillText(line, x, y);
-        y += lh;
-      }
-      return y;
-    }
-
-    const g0 = () => surface.g;
     function text(t: string, x: number, y: number, o: { color?: string; size?: number; weight?: number; align?: CanvasTextAlign; base?: CanvasTextBaseline } = {}): void {
       // „pK_S“ als echter Index (K mit tiefgestelltem S)
       if (t.includes('_')) {
-        subText(g0(), t, x, y, { size: Math.max(11, o.size ?? 12), family: th().font, weight: o.weight ?? 600, color: o.color ?? th().text, align: o.align ?? 'left', baseline: o.base ?? 'alphabetic' });
+        subText(surface.g, t, x, y, { size: Math.max(11, o.size ?? 12), family: th().font, weight: o.weight ?? 600, color: o.color ?? th().text, align: o.align ?? 'left', baseline: o.base ?? 'alphabetic' });
         return;
       }
-      const g = g0();
+      const g = surface.g;
       g.save();
       g.font = `${o.weight ?? 600} ${Math.max(11, o.size ?? 12)}px ${th().font}`;
       g.fillStyle = o.color ?? th().text;
@@ -275,8 +230,115 @@ export default defineSimulation({
       return { gx, gy, bond, right };
     }
 
-    const water = () => mixColor(th().bg, th().dark ? '#9fb4c8' : '#a9c4dc', 0.35);
-    const organic = () => mixColor(th().bg, '#e2cf86', 0.5);
+    type Img = (CanvasImageSource & { width: number; height: number }) | null;
+    interface Box {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+    const image = (key: string): Img => ctx.images.get(key) as Img;
+    const is3D = (sty: Sty): boolean => sty === 'kugel' || sty === 'kalotte';
+    const style3D = (sty: Sty): Model3DStyle => (sty === 'kalotte' ? 'spacefill' : 'ballstick');
+
+    /** Drehbares Modell; die Carboxygruppe leuchtet */
+    const modelOptions = (key: string, f: Frame, style: Model3DStyle, box: Box, max?: number) => ({ key, build: () => toMolecule(f, 'kugel'), style, box, max });
+    function drawModel(key: string, f: Frame, style: Model3DStyle, box: Box, max?: number): void {
+      view.draw(surface.g, {
+        ...modelOptions(key, f, style, box, max),
+        colors,
+        theme: th(),
+        glow: (m) => {
+          const o = m.atoms.flatMap((a, i) => (a.el === 'O' ? [i] : []));
+          const near = m.bonds.flatMap((b) => (o.includes(b.a) ? [b.b] : o.includes(b.b) ? [b.a] : []));
+          return [{ atoms: [...new Set([...o, ...near])], color: th().series[0]! }];
+        },
+      });
+    }
+
+    /** H₂O und H₃O⁺ für die Protolysegleichung */
+    const SMALL = {
+      h2o: buildMolecule({ id: 'h2o', name: L('Wasser', 'water'), formula: 'H₂O', atoms: [['O', 0, 0, { hAngles: [38, 142] }]], bonds: [] }),
+      h3o: buildMolecule({ id: 'h3o', name: L('Oxonium-Ion', 'oxonium ion'), formula: 'H₃O⁺', atoms: [['O', 0, 0, { hAngles: [-30, 90, 210], charge: 1 }]], bonds: [] }),
+    };
+    function drawSmall(id: 'h2o' | 'h3o', box: Box, max: number): void {
+      view.draw(surface.g, { key: id, build: () => SMALL[id], style: 'ballstick', box, max, colors, theme: th() });
+    }
+
+    // Auf dem Foto des Labortisches: helle, durchsichtig wirkende Flüssigkeiten in beiden Farbschemas
+    const water = () => mixColor(liquidColor(th()), '#ffffff', 0.35);
+    const organic = () => '#ecdca0';
+
+    /** Mischversuch auf dem Labortisch: Gläser im Ständer (Loch 0–2), daneben oder darunter das Ergebnis */
+    function drawMixTest(r: Box, title: string, tubes: { hole: number; name: string; result: string; mixed: boolean; lower: string; upper: string }[]): void {
+      const g = surface.g;
+      const t = th();
+      const row = r.w > r.h * 1.7;
+      drawCard(g, r, t);
+      const scene = row ? { x: r.x + 1, y: r.y + 1, w: r.w * 0.42, h: r.h - 2 } : { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 46 - tubes.length * 21 };
+      g.save();
+      roundRect(g, r.x + 1, r.y + 1, r.w - 2, r.h - 2, 12);
+      g.clip();
+      g.beginPath();
+      g.rect(scene.x, scene.y, scene.w, scene.h);
+      g.clip();
+      drawLabBench(g, { ...scene, top: scene.y + scene.h * 0.7, theme: t, image: image('bench') });
+      const bottom = scene.y + scene.h * 0.95;
+      const rackW = Math.min((bottom - scene.y - 8) / (RACK_ASPECT + 0.06), scene.w * 0.86);
+      drawTubeRack(g, {
+        x: scene.x + (scene.w - rackW) / 2,
+        bottom,
+        w: rackW,
+        theme: t,
+        image: image('rack'),
+        tube: (i, s) => {
+          const q = tubes.find((u) => u.hole === i);
+          if (!q) return;
+          const base = { x: s.x, y: s.bottom, h: Math.min(s.h, s.bottom - scene.y - 6), w: s.w, theme: t };
+          if (q.mixed) drawTestTube(g, { ...base, level: 0.6, liquid: q.lower });
+          else drawTestTube(g, { ...base, level: 0.32, liquid: q.lower, upper: { level: 0.28, color: q.upper } });
+        },
+      });
+      g.restore();
+      const x = row ? scene.x + scene.w + 14 : r.x + 14;
+      const w = r.x + r.w - x - 14;
+      const y0 = row ? r.y + (r.h - 24 - tubes.length * 23) / 2 + 13 : scene.y + scene.h + 23;
+      text(title, x, y0, { size: fitSize(title, 14, 750, w), weight: 750 });
+      tubes.forEach((q, k) => {
+        const y = y0 + 23 + k * (row ? 23 : 21);
+        text(q.name, x, y, { size: 13, weight: 550, color: t.muted });
+        text(q.result, x + w, y, { size: fitSize(q.result, 13, 750, w - 78), weight: 750, align: 'right', color: q.mixed ? t.series[2] : t.series[3] });
+      });
+    }
+
+    /** Zeilen „Größe – Wert“ in einer Karte; gibt die Grundlinie der letzten Zeile zurück */
+    function drawRows(x: number, y: number, w: number, rows: [string, string][], fs: number, step: number): number {
+      const keyW = w * 0.5;
+      for (const [k, v] of rows) {
+        text(k, x, y, { size: fitSize(k, fs - 0.5, 500, keyW - 6), weight: 500, color: th().muted });
+        text(v, x + keyW, y, { size: fitSize(v, fs, 700, w - keyW), weight: 700 });
+        y += step;
+      }
+      return y - step;
+    }
+
+    /** Farbpunkte mit Beschriftung nebeneinander; gibt den rechten Rand zurück */
+    function drawKeyDots(x: number, y: number, items: [string, string][]): number {
+      const g = surface.g;
+      for (const [color, label] of items) {
+        g.save();
+        g.fillStyle = color;
+        g.beginPath();
+        g.arc(x + 5, y - 4, 5, 0, Math.PI * 2);
+        g.fill();
+        g.font = `650 12.5px ${th().font}`;
+        const w = g.measureText(label).width;
+        g.restore();
+        text(label, x + 15, y, { size: 12.5, weight: 650 });
+        x += w + 29;
+      }
+      return x;
+    }
 
     /* -------------------------------------------------------------- */
     /* Homologe Reihe                                                 */
@@ -294,81 +356,81 @@ export default defineSimulation({
 
     function drawSeries(W: number, H: number): void {
       const t = th();
+      const g = surface.g;
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const pad = narrow ? 8 : 12;
+      const gap = narrow ? 8 : 12;
       const n = nSel();
       const a = acid(n);
-      const molH = narrow ? H * 0.24 : H * 0.36;
-      const m = drawFrame(acidFrame(n), p.sty as Sty, { x: pad, y: pad + 6, w: W - 2 * pad, h: molH }, { max: 50 });
-      text(tx('Carboxygruppe', 'carboxy group'), m.gx + m.bond * 0.67, Math.min(pad + molH + 6, m.gy + m.bond * 1.5), { size: narrow ? 11 : 12.5, weight: 800, color: t.series[0], align: 'center' });
-      const top = pad + molH + (narrow ? 16 : 22);
-      const cardW = narrow ? W - 2 * pad : W * 0.4;
-      const fs = narrow ? 12.5 : 14;
-      const title = a.trivial ? `${a.name[lang()]} (${a.trivial[lang()]})` : a.name[lang()];
-      text(title, pad, top + fs * 1.3, { size: fitSize(title, narrow ? 19 : 22, 800, cardW), weight: 800, color: t.series[0] });
+      const fr = acidFrame(n);
+      const sty = p.sty as Sty;
+      const full = W - 2 * pad;
+      const hero: Box = { x: pad, y: pad, w: narrow ? full : full * 0.7 - gap / 2, h: narrow ? H * 0.29 : H * 0.5 };
+      drawModelStage(g, hero, t, t.series[0]!);
       const pic = SERIES_PHOTO[n];
-      if (pic) {
-        // Alltagsfoto oben rechts, rechts neben dem Molekül (nur wenn dort Platz bleibt)
-        const img = ctx.images.get(pic.key) as (CanvasImageSource & { width: number; height: number }) | null;
-        const px0 = m.right + 12;
-        const ph = Math.min(narrow ? 66 : 150, W - pad - px0, molH - 4);
-        if (img && img.width > 0 && ph >= (narrow ? 44 : 60)) {
-          const px = W - pad - ph;
-          drawImageFit(surface.g, img, { x: px, y: pad + 2, w: ph, h: ph });
-          text(pic.cap[lang()], px + ph / 2, pad + 2 + ph + 11, { size: fs - 1.5, weight: 600, color: t.muted, align: 'center' });
-        }
+      const img = pic ? image(pic.key) : null;
+      const picW = pic && img ? (narrow ? 76 : 128) : 0;
+      const title = a.trivial ? `${a.name[lang()]} (${a.trivial[lang()]})` : a.name[lang()];
+      const nameSize = narrow ? 20 : 25;
+      text(title, hero.x + 16, hero.y + nameSize + 6, { size: fitSize(title, nameSize, 800, hero.w - 30 - (picW ? picW + 14 : 0)), weight: 800, color: t.series[0] });
+      text(formula(n), hero.x + 16, hero.y + nameSize + (narrow ? 23 : 30), { size: narrow ? 13 : 15, weight: 700 });
+      if (pic && img) {
+        const h = narrow ? 70 : 112;
+        drawImageFit(g, img, { x: hero.x + hero.w - picW - 12, y: hero.y + 10, w: picW, h });
+        text(pic.cap[lang()], hero.x + hero.w - 12 - picW / 2, hero.y + h + 26, { size: 12.5, weight: 600, color: t.muted, align: 'center' });
       }
+      const y0 = hero.y + nameSize + (narrow ? 28 : 32);
+      const free: Box = { x: hero.x + 12, y: y0, w: hero.w - 24 - (picW ? picW + 8 : 0), h: hero.y + hero.h - y0 - 26 };
+      if (is3D(sty)) drawModel(`s${n}`, fr, style3D(sty), free);
+      else if (n <= (narrow && !picW ? 5 : 3)) {
+        drawModel(`s${n}`, fr, 'ballstick', { ...free, w: free.w * 0.54 });
+        drawFrame(fr, sty, { x: free.x + free.w * 0.56, y: free.y, w: free.w * 0.44, h: free.h }, { max: 46 });
+      } else {
+        const fh = sty === 'voll' ? free.h * (narrow ? 0.52 : 0.46) : free.h * 0.32;
+        drawModel(`s${n}`, fr, 'ballstick', { ...free, h: free.h - fh });
+        // Formel darf unter dem Foto die volle Breite nutzen
+        drawFrame(fr, sty, { x: free.x, y: free.y + free.h - fh, w: free.w, h: fh }, { max: 40 });
+      }
+      drawKeyDots(hero.x + 16, hero.y + hero.h - 11, [[t.series[0]!, tx('Carboxygruppe', 'carboxy group')]]);
+      view.hint(g, lang(), hero.x + hero.w - 14, hero.y + hero.h - 11, 'right', t);
+
+      const mix = miscible(a);
+      // endliche Löslichkeit (Pentansäure, 40 g/L) ist nicht „beliebig mischbar“
+      const result = mix ? (Number.isFinite(a.sol) ? tx('begrenzt löslich', 'partly soluble') : tx('mischt sich', 'mixes')) : tx('zwei Schichten', 'two layers');
+      const test: Box = narrow ? { x: pad, y: hero.y + hero.h + gap, w: full, h: H * 0.14 } : { x: hero.x + hero.w + gap, y: pad, w: full - hero.w - gap, h: hero.h };
+      drawMixTest(test, tx('Gemischt mit', 'Mixed with'), [{ hole: 1, name: tx('Wasser', 'water'), result, mixed: mix, lower: mix ? mixColor(water(), organic(), 0.2) : water(), upper: organic() }]);
+
       const rows: [string, string][] = [
-        [tx('Formel', 'Formula'), formula(n)],
         [tx('Molare Masse', 'Molar mass'), `${fmt(molarMass(n), 2)} g/mol`],
         [tx('Siedetemperatur', 'Boiling point'), `${fmt(a.bp, 1)} °C`],
         [tx('Schmelztemperatur', 'Melting point'), `${fmt(a.mp, 1)} °C (${a.mp > 20 ? tx('bei 20 °C fest', 'solid at 20 °C') : tx('bei 20 °C flüssig', 'liquid at 20 °C')})`],
         [tx('Löslichkeit in Wasser', 'Solubility in water'), solText(a.sol)],
         [tx('pK_S-Wert', 'pK_a'), fmt(a.pKa, 2)],
       ];
-      let y = top + fs * 2.9;
-      const keyW = cardW * 0.44;
-      for (const [k, v] of rows) {
-        text(k, pad, y, { size: fitSize(k, fs - 1, 500, keyW - 6), weight: 500, color: t.muted });
-        text(v, pad + keyW, y, { size: fitSize(v, fs, 700, cardW - keyW), weight: 700 });
-        y += fs * 1.42;
-      }
-      const g = surface.g;
-      g.font = `500 ${fs - 1}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      y = wrapText(a.info[lang()], pad, y + 2, cardW, (fs - 1) * 1.35);
-      if (narrow) {
-        const th2 = Math.min(90, H - y - pad - 40);
-        tube(pad + 30, y + 6 + th2, th2, n);
-        drawChart({ x: pad + 74, y: y, w: W - 2 * pad - 74, h: H - y - pad }, n);
-      } else {
-        const tx0 = pad + cardW + 30;
-        const tubeH = Math.min(110, H - top - 60);
-        tube(tx0 + 24, top + 10 + tubeH, tubeH, n);
-        drawChart({ x: tx0 + 70, y: top, w: W - pad - tx0 - 70, h: H - top - pad }, n);
-      }
-    }
-
-    /** Reagenzglas: Säure mit Wasser; zwei Schichten, wenn kaum löslich */
-    function tube(x: number, bottom: number, h: number, n: number): void {
-      const t = th();
-      const a = acid(n);
-      const mix = miscible(a);
-      if (mix) drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.6, liquid: mixColor(water(), organic(), 0.2) });
-      else drawTestTube(surface.g, { x, y: bottom, h, theme: t, level: 0.32, liquid: water(), upper: { level: 0.28, color: organic() } });
-      text(tx('+ Wasser', '+ water'), x, bottom + 14, { size: 11, weight: 600, color: t.muted, align: 'center' });
-      // endliche Löslichkeit (Pentansäure, 40 g/L) ist nicht „beliebig mischbar“
-      const st = (mix ? (Number.isFinite(a.sol) ? tx('begrenzt löslich', 'partly soluble') : tx('mischt sich', 'mixes')) : tx('zwei Schichten', 'two layers')).split(' ');
-      st.forEach((w, k) => text(w, x, bottom + 28 + k * 13, { size: 11, weight: 700, color: mix ? t.series[2] : t.series[3], align: 'center' }));
+      const fs = 13;
+      const step = narrow ? 18.5 : 21;
+      const inner = narrow ? 14 : 18;
+      const top = narrow ? test.y + test.h + gap : hero.y + hero.h + gap;
+      const cardW = narrow ? full : full * 0.5;
+      g.save();
+      g.font = `500 ${fs}px ${t.font}`;
+      const lines = wrapLines(a.info[lang()], cardW - 2 * inner, (v) => g.measureText(v).width);
+      g.restore();
+      const need = rows.length * step + lines.length * 17.5 + 26;
+      const card: Box = { x: pad, y: top, w: cardW, h: narrow ? need : H - pad - top };
+      drawCard(g, card, t, t.series[0]!);
+      const y = drawRows(card.x + inner, card.y + (card.h - need) / 2 + 10 + fs, card.w - 2 * inner, rows, fs, step);
+      lines.forEach((l, i) => text(l, card.x + inner, y + 6 + 17.5 * (i + 1), { size: fs, weight: 500 }));
+      const chart: Box = narrow ? { x: pad, y: card.y + card.h + gap, w: full, h: H - pad - card.y - card.h - gap } : { x: card.x + card.w + gap, y: top, w: full - card.w - gap, h: card.h };
+      drawCard(g, chart, t);
+      drawChart({ x: chart.x + inner, y: chart.y + 9, w: chart.w - 2 * inner, h: chart.h - 28 }, n);
     }
 
     function drawChart(r0: { x: number; y: number; w: number; h: number }, n: number): void {
       let r = r0;
       const g = surface.g;
       const t = th();
-      const fs = 11.5;
+      const fs = 12;
       text(tx('Siedetemperatur in °C', 'Boiling point in °C'), r.x, r.y + fs, { size: fs + 1, weight: 700 });
       const lg = r.x + r.w;
       r = { ...r, y: r.y + fs * 1.4, h: r.h - fs * 1.4 };
@@ -432,60 +494,101 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
+      const pad = narrow ? 8 : 12;
+      const gap = narrow ? 8 : 12;
+      const inner = narrow ? 14 : 18;
+      const full = W - 2 * pad;
       const s = strengthById(p.sr);
       const c = conc();
       const pH = acidPH(s.pKa, c);
       const alpha = protolysis(s.pKa, pH);
-      // Gleichung mit Strukturformeln
-      const eqH = narrow ? H * 0.47 : H * 0.4;
-      text(tx('Protolyse in Wasser', 'Protolysis in water'), pad, pad + 12, { size: narrow ? 12 : 13, weight: 600, color: t.muted });
-      const fsE = narrow ? 13 : 15;
+      // Gleichung mit Modellen und Strukturformeln
+      const hero: Box = { x: pad, y: pad, w: full, h: narrow ? H * 0.44 : H * 0.44 };
+      drawModelStage(g, hero, t, t.series[0]!);
+      const head = tx('Protolyse in Wasser', 'Protolysis in water');
+      text(head, hero.x + inner, hero.y + (narrow ? 22 : 27), { size: narrow ? 14 : 16, weight: 750 });
+      const acidF = s.frame();
+      const anionF = s.anion();
+      const sign = (v: string, x: number, y: number, size: number): void => text(v, x, y, { size, weight: 700, align: 'center', base: 'middle' });
+      const labels = { h2o: 'H₂O', h3o: 'H₃O⁺' } as const;
       if (narrow) {
-        const h2 = (eqH - 36) / 2;
-        drawFrame(s.frame(), 'voll', { x: pad, y: pad + 18, w: W * 0.69, h: h2 }, { max: 52 });
-        text('+ H₂O', W - pad - 40, pad + 18 + h2 / 2 + 5, { size: fsE, weight: 700, align: 'center' });
-        text('⇌', W / 2, pad + 18 + h2 + 14, { size: fsE + 4, weight: 700, align: 'center' });
-        drawFrame(s.anion(), 'voll', { x: pad, y: pad + 22 + h2 + 14, w: W * 0.69, h: h2 }, { max: 52 });
-        text('+ H₃O⁺', W - pad - 40, pad + 36 + h2 * 1.5 + 5, { size: fsE, weight: 700, align: 'center' });
+        const y1 = hero.y + 30;
+        const h2 = (hero.h - 30 - 30) / 2;
+        const mW = full * 0.36;
+        const fW = full * 0.38;
+        const bond = Math.min(view.fit(modelOptions(`a${s.id}`, acidF, 'ballstick', { x: 0, y: 0, w: mW, h: h2 }, 50)), view.fit(modelOptions(`b${s.id}`, anionF, 'ballstick', { x: 0, y: 0, w: mW, h: h2 }, 50)));
+        [
+          { y: y1, key: `a${s.id}`, f: acidF, small: 'h2o' as const },
+          { y: y1 + h2 + 24, key: `b${s.id}`, f: anionF, small: 'h3o' as const },
+        ].forEach((r) => {
+          drawModel(r.key, r.f, 'ballstick', { x: hero.x + 6, y: r.y, w: mW, h: h2 }, bond);
+          drawFrame(r.f, 'voll', { x: hero.x + 8 + mW, y: r.y, w: fW - 6, h: h2 }, { max: 46 });
+          const sx = hero.x + 8 + mW + fW;
+          sign('+', sx + 4, r.y + h2 / 2, 18);
+          const box = { x: sx + 14, y: r.y + h2 / 2 - 34, w: hero.x + hero.w - sx - 20, h: 52 };
+          drawSmall(r.small, box, bond);
+          text(labels[r.small], box.x + box.w / 2, r.y + h2 / 2 + 34, { size: 13, weight: 700, align: 'center' });
+        });
+        sign('⇌', hero.x + hero.w / 2, y1 + h2 + 12, 22);
       } else {
-        const bw = (W - 2 * pad - 210) / 2;
-        const y0 = pad + 22;
-        const cy = y0 + (eqH - 22) / 2;
-        drawFrame(s.frame(), 'voll', { x: pad, y: y0, w: bw, h: eqH - 22 }, { max: 44 });
-        text('+ H₂O', pad + bw + 32, cy + 5, { size: fsE, weight: 700, align: 'center' });
-        text('⇌', pad + bw + 105, cy + 7, { size: fsE + 8, weight: 700, align: 'center' });
-        drawFrame(s.anion(), 'voll', { x: pad + bw + 140, y: y0, w: bw, h: eqH - 22 }, { max: 44 });
-        text('+ H₃O⁺', W - pad - 30, cy + 5, { size: fsE, weight: 700, align: 'center' });
+        const y1 = hero.y + 34;
+        const h = hero.h - 34 - 12;
+        const mH = h * 0.52;
+        const bw = (full - 24 - 2 * 118 - 46) / 2;
+        const bond = Math.min(view.fit(modelOptions(`a${s.id}`, acidF, 'ballstick', { x: 0, y: 0, w: bw, h: mH }, 56)), view.fit(modelOptions(`b${s.id}`, anionF, 'ballstick', { x: 0, y: 0, w: bw, h: mH }, 56)));
+        [
+          { x: hero.x + 12, key: `a${s.id}`, f: acidF, small: 'h2o' as const },
+          { x: hero.x + 12 + bw + 118 + 46, key: `b${s.id}`, f: anionF, small: 'h3o' as const },
+        ].forEach((r) => {
+          drawModel(r.key, r.f, 'ballstick', { x: r.x, y: y1, w: bw, h: mH }, bond);
+          drawFrame(r.f, 'voll', { x: r.x, y: y1 + mH, w: bw, h: h - mH }, { max: 40 });
+          sign('+', r.x + bw + 12, y1 + mH / 2, 24);
+          drawSmall(r.small, { x: r.x + bw + 26, y: y1, w: 88, h: mH }, bond);
+          text(labels[r.small], r.x + bw + 70, y1 + mH + (h - mH) / 2 + 5, { size: 16, weight: 700, align: 'center' });
+        });
+        sign('⇌', hero.x + 12 + bw + 118 + 23, y1 + mH / 2, 32);
       }
+      view.area = hero;
+      view.hint(g, lang(), hero.x + hero.w - 14, hero.y + (narrow ? 22 : 27), 'right', t);
+
       // Kennzahlen und pH-Skala
-      let y = pad + eqH + (narrow ? 10 : 18);
-      const colW = narrow ? W - 2 * pad : W * 0.46;
-      const fs = narrow ? 12.5 : 14;
-      text(`${s.name[lang()]} · ${s.formula}`, pad, y + fs, { size: fitSize(`${s.name[lang()]} · ${s.formula}`, narrow ? 17 : 20, 800, colW), weight: 800, color: t.series[0] });
-      y += fs * 2.6;
+      const top = hero.y + hero.h + gap;
+      const fs = narrow ? 13 : 13.5;
+      const step = narrow ? 19 : 20;
+      const colW = narrow ? full : full * 0.55;
+      const note = s.id.startsWith('cl')
+        ? tx('Chlor zieht Elektronen von der Carboxygruppe ab. Das Proton löst sich leichter, das Anion ist stabiler: Jedes weitere Cl-Atom macht die Säure stärker.', 'Chlorine draws electrons away from the carboxy group. The proton is released more easily and the anion is more stable: each additional Cl atom makes the acid stronger.')
+        : tx('Im Anion verteilt sich die negative Ladung auf beide O-Atome. Trotzdem gibt nur ein kleiner Teil der Moleküle das Proton ab: Carbonsäuren sind schwache Säuren.', 'In the anion the negative charge is spread over both O atoms. Still, only a small fraction of the molecules releases the proton: carboxylic acids are weak acids.');
       const rows: [string, string][] = [
         [tx('pK_S-Wert', 'pK_a'), fmt(s.pKa, 2)],
         [tx('Konzentration', 'Concentration'), `${ctx.fmt.num(c, c < 0.01 ? 3 : c < 0.1 ? 2 : 1)} mol/L`],
         [tx('pH-Wert der Lösung', 'pH of the solution'), fmt(pH, 2)],
         [tx('Protolysegrad α', 'Degree of protolysis α'), `${ctx.fmt.num(alpha * 100, alpha < 0.1 ? 2 : 1)} %`],
       ];
-      for (const [k, v] of rows) {
-        text(k, pad, y, { size: fitSize(k, fs - 1, 500, colW * 0.55 - 6), weight: 500, color: t.muted });
-        text(v, pad + colW * 0.55, y, { size: fs, weight: 700 });
-        y += fs * 1.45;
+      const card: Box = { x: pad, y: top, w: colW, h: narrow ? 26 + rows.length * step + 58 : H - pad - top };
+      drawCard(g, card, t, t.series[0]!);
+      const name = `${s.name[lang()]} · ${s.formula}`;
+      const cw = colW - 2 * inner;
+      const cx = card.x + inner;
+      text(name, cx, card.y + (narrow ? 23 : 28), { size: fitSize(name, narrow ? 16 : 19, 800, cw), weight: 800, color: t.series[0] });
+      let y = drawRows(cx, card.y + (narrow ? 43 : 49), cw, rows, fs, step);
+      y = drawPhScale({ x: cx, y: y + 20, w: cw }, pH);
+      if (!narrow) {
+        g.save();
+        g.font = `500 12.5px ${t.font}`;
+        const lines = wrapLines(note, cw, (v) => g.measureText(v).width);
+        g.restore();
+        lines.forEach((l, i) => text(l, cx, y + 16 + i * 16.5, { size: 12.5, weight: 500 }));
       }
-      y = drawPhScale({ x: pad, y: y + 4, w: colW }, pH) + 6;
-      g.font = `500 ${fs - 1}px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      const note = s.id.startsWith('cl')
-        ? tx('Chlor zieht Elektronen von der Carboxygruppe ab. Das Proton löst sich leichter, das Anion ist stabiler: Jedes weitere Cl-Atom macht die Säure stärker.', 'Chlorine draws electrons away from the carboxy group. The proton is released more easily and the anion is more stable: each additional Cl atom makes the acid stronger.')
-        : tx('Im Anion verteilt sich die negative Ladung auf beide O-Atome. Trotzdem gibt nur ein kleiner Teil der Moleküle das Proton ab: Carbonsäuren sind schwache Säuren.', 'In the anion the negative charge is spread over both O atoms. Still, only a small fraction of the molecules releases the proton: carboxylic acids are weak acids.');
-      if (!narrow) wrapText(note, pad, y + fs, colW, (fs - 1) * 1.35, H - 6);
-      const chart = narrow ? { x: pad, y: y + 4, w: W - 2 * pad, h: H - y - 4 - pad } : { x: pad + colW + 30, y: pad + eqH + 18, w: W - 2 * pad - colW - 30, h: H - pad - (pad + eqH + 18) };
-      drawPkaChart(chart, s.id);
+      const chart: Box = narrow ? { x: pad, y: card.y + card.h + gap, w: full, h: H - pad - card.y - card.h - gap } : { x: pad + colW + gap, y: top, w: full - colW - gap, h: H - pad - top };
+      drawCard(g, chart, t);
+      drawValueRows(g, { x: chart.x + inner, y: chart.y + 10, w: chart.w - 2 * inner, h: chart.h - 18 }, {
+        theme: t,
+        title: tx('pKₛ-Werte: je kleiner, desto stärker', 'pKₐ values: the smaller, the stronger'),
+        rows: STRENGTH.map((q) => ({ name: q.name[lang()], value: q.pKa })),
+        selected: STRENGTH.findIndex((q) => q.id === s.id),
+        format: (v) => fmt(v, 2),
+      });
     }
 
     /** pH-Skala 0–14 in Indikatorfarben mit Marke; gibt die Unterkante zurück */
@@ -500,7 +603,7 @@ export default defineSimulation({
       g.save();
       g.fillStyle = lg;
       g.fillRect(r.x, r.y, r.w, h);
-      g.font = `500 11px ${t.font}`;
+      g.font = `500 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'center';
       g.textBaseline = 'top';
@@ -515,38 +618,6 @@ export default defineSimulation({
       g.fill();
       g.restore();
       return r.y + h + 16;
-    }
-
-    function drawPkaChart(r: { x: number; y: number; w: number; h: number }, sel: string): void {
-      const g = surface.g;
-      const t = th();
-      const fs = r.w < 300 ? 11 : 12;
-      text(tx('pK_S-Werte: je kleiner, desto stärker', 'pK_a values: the smaller, the stronger'), r.x, r.y + fs, { size: fitSize(tx('pK_S-Werte: je kleiner, desto stärker', 'pK_a values: the smaller, the stronger'), fs + 1, 700, r.w), weight: 700 });
-      g.save();
-      g.font = `600 ${fs}px ${t.font}`;
-      const names = STRENGTH.map((s) => s.name[lang()]);
-      const nameW = Math.min(Math.max(...names.map((s) => g.measureText(s).width)) + 8, r.w * 0.5);
-      const top = r.y + fs * 2;
-      const rowH = Math.min(28, (r.h - fs * 2.2) / STRENGTH.length);
-      const bx = r.x + nameW;
-      const bw = r.w - nameW - 36;
-      STRENGTH.forEach((s, k) => {
-        const y = top + k * rowH;
-        const on = s.id === sel;
-        g.font = `${on ? 800 : 500} ${fitSize(names[k]!, fs, on ? 800 : 500, nameW - 6)}px ${t.font}`;
-        g.fillStyle = on ? t.text : t.muted;
-        g.textAlign = 'right';
-        g.textBaseline = 'middle';
-        g.fillText(names[k]!, bx - 6, y + rowH / 2);
-        g.fillStyle = on ? t.series[0]! : withAlpha(t.series[0]!, 0.3);
-        const w = (s.pKa / 5) * bw;
-        g.fillRect(bx, y + rowH * 0.2, w, rowH * 0.6);
-        g.font = `${on ? 800 : 500} ${fs}px ${t.font}`;
-        g.fillStyle = on ? t.text : t.muted;
-        g.textAlign = 'left';
-        g.fillText(fmt(s.pKa, 2), bx + w + 4, y + rowH / 2);
-      });
-      g.restore();
     }
 
     /* -------------------------------------------------------------- */
@@ -644,6 +715,7 @@ export default defineSimulation({
         colors = readAtomColors(surface.canvas);
         surface.begin();
         if (mode() !== 'ueben') sheet.leave();
+        view.area = null;
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'staerke') return drawStrength(W, H);

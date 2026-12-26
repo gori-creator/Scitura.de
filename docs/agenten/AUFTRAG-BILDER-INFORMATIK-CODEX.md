@@ -10,6 +10,7 @@ Von der Leitung. **33 Fotos und 4 Titelbilder** für `binaerzahlen`, `sortieren`
 - Fotorealistisch, weiches Licht, keine Schrift, keine Zahlen, keine Logos, keine Marken, keine Menschen, keine Hände, keine Bildschirme; LEDs und Anzeigen aus.
 - **Serien:** die Kacheln einer Simulation nacheinander im selben Lauf erzeugen, das erste Bild als Vorlage (gleicher Blickwinkel, gleiches Licht, ähnlicher Maßstab).
 - **Titelbilder** im gemeinsamen Stil aus `docs/VORSCHAUBILDER.md` (nur `<MOTIV>` ersetzt), 1280 × 720, deckend.
+- **Nur Zeilen mit Stand „offen“ erzeugen.** „Kopie von …“, „übernommen aus …“ und „geliefert“ auslassen; Kopien verteilt nach dem Einbau `node scripts/bilder-kopien.mjs`.
 - Wichtigste zuerst: Priorität „hoch“ (22-1, 22-8, 22-9, 23-1, 23-2, 23-5, 24-1, 24-4, 24-7, 24-8). Wenn die Zeit knapp ist, diese zuerst als PR, Rest nachschieben.
 
 Danach kurze Nachricht an Louis: „Bilder Informatik R22–24 liegen in PR …“.
