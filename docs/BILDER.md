@@ -7915,6 +7915,24 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 - `src/assets/sims/entropie/aluminium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
 - `src/assets/sims/entropie/eisenoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
 - `src/assets/sims/entropie/reaktor.webp` – Kopie aus `src/assets/sims/haber-bosch/`, Prompt dort.
+## Schönere Ansichten: Stoffmenge, Konzentration, molares Volumen
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Proben selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/stoffmenge/labortisch.webp` | „Wiegen statt Zählen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `eisen` | `src/assets/sims/stoffmenge/probe-eisen.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-eisen.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/stoffmenge/probe-kupfer.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
+| `aluminium` | `src/assets/sims/stoffmenge/probe-aluminium.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-aluminium.webp`, Prompt dort |
+| `gold` | `src/assets/sims/stoffmenge/probe-gold.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-gold.webp`, Prompt dort |
+| `kohlenstoff` | `src/assets/sims/stoffmenge/probe-graphit.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-graphit.webp`, Prompt dort |
+| `schwefel` | `src/assets/sims/stoffmenge/probe-schwefel.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-schwefel.webp`, Prompt dort |
+| `kochsalz` | `src/assets/sims/stoffmenge/probe-kochsalz.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `zucker` | `src/assets/sims/stoffmenge/probe-zucker.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-zucker.webp`, Prompt dort |
+| `bench` | `src/assets/sims/konzentration/labortisch.webp` | „Lösung ansetzen“ und „Verdünnen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/molares-volumen/labortisch.webp` | „Gas wiegen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `sky` | `src/assets/sims/molares-volumen/himmel-huegel.webp` | „1 mol Gas im Ballon“, Hintergrund | Kopie aus `src/assets/sims/dichte-auftrieb/himmel-huegel.webp`, Prompt dort |
 ## Schönere Ansichten: saure und alkalische Lösungen, Neutralisation
 
 Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und Geräte selbst.
