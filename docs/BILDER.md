@@ -8449,6 +8449,9 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 
 - `src/assets/sims/redox-elektronen/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
 - `src/assets/sims/redox-elektronen/natrium-chlor.webp` – Kopie aus `src/assets/sims/ionenbindung/`, Prompt dort.
+- `src/assets/sims/redoxreihe/labortisch.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
+- `src/assets/sims/redoxreihe/staender.webp` – Kopie aus `src/assets/sims/korrosion/`, Prompt dort.
+- `src/assets/sims/redoxreihe/stativ.webp` – Kopie aus `src/assets/sims/neutralisation/`, Prompt dort.
 
 ## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
 
