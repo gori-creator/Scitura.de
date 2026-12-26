@@ -1,4 +1,4 @@
-import { drawCard, roundRect, text, textCard, tx, withAlpha, type Row, type V } from './common';
+import { floorCard, pill, roundRect, stand, text, textCard, tx, withAlpha, type Row, type V } from './common';
 import { COAL_HEATING_VALUE, type EnergyResult } from './model';
 
 export interface EnergieState {
@@ -44,17 +44,22 @@ function sankey(v: V, s: EnergieState, x: number, y: number, w: number, h: numbe
   const cRec = t.series[5]!;
   const narrow = v.W < 600;
   const total = res.input + res.recovered;
-  const scale = hid ? 0 : Math.min(h * 0.5, 230) / 8.2;
+  // Der Ofen (Foto) steht auf dem Boden der Karte und verdeckt die Enden der Bänder
+  const floor = y + h - (narrow ? 14 : 22);
+  const kilnH = Math.min(h - (narrow ? 26 : 40), w * (narrow ? 1.12 : 1.24));
+  const kilnW = kilnH * (156 / 461);
+  const scale = hid ? 0 : (kilnH * 0.56) / 8.2;
   const hFuel = hid ? 22 : res.input * scale;
   const hRec = hid ? 0 : res.recovered * scale;
   const hUse = hid ? 22 : res.useful * scale;
   const hWall = hid ? 12 : res.wall * scale;
   const hExh = hid ? 22 : res.exhaust * scale;
   const hAll = hid ? 66 : total * scale;
-  const boxL = x + w * 0.27;
-  const boxR = boxL + w * 0.15;
-  const xEnd = x + w * (narrow ? 0.56 : 0.62);
-  const yc = y + h * (narrow ? 0.4 : 0.38);
+  const boxC = x + w * 0.38;
+  const boxL = boxC - kilnW * 0.3;
+  const boxR = boxC + kilnW * 0.3;
+  const xEnd = x + w * (narrow ? 0.64 : 0.67);
+  const yc = floor - kilnH * 0.56;
   const yTop = yc - hAll / 2;
 
   // Bänder links
@@ -81,9 +86,9 @@ function sankey(v: V, s: EnergieState, x: number, y: number, w: number, h: numbe
   const yLoop = yTop + hAll + 22 + hRec / 2;
   if (hRec > 0.5) {
     const yIn = yTop + hFuel + hRec / 2;
-    const rad = Math.min(hRec * 0.5 + 8, (yLoop - yRec) / 2, (yLoop - yIn) / 2);
-    const xr = boxR + rad + 10;
-    const xl = boxL - rad - 10;
+    const rad = Math.min(hRec * 0.5 + 8, kilnW * 0.12 + hRec / 2, (yLoop - yRec) / 2, (yLoop - yIn) / 2);
+    const xr = boxC + kilnW * 0.42 + hRec / 2;
+    const xl = boxC - kilnW * 0.42 - hRec / 2;
     g.save();
     g.strokeStyle = withAlpha(cRec, 0.6);
     g.lineWidth = hRec;
@@ -102,22 +107,25 @@ function sankey(v: V, s: EnergieState, x: number, y: number, w: number, h: numbe
     g.stroke();
     g.restore();
   }
-  // Ofen
-  const bh = hAll + 20;
-  const by = yTop - 10;
-  g.save();
-  const grad = g.createLinearGradient(boxL, by, boxL, by + bh);
-  grad.addColorStop(0, withAlpha(cWall, t.dark ? 0.32 : 0.2));
-  grad.addColorStop(1, withAlpha(cExh, t.dark ? 0.4 : 0.26));
-  g.fillStyle = grad;
-  g.strokeStyle = withAlpha(t.text, 0.55);
-  g.lineWidth = 2.5;
-  roundRect(g, boxL, by, boxR - boxL, bh, 10);
-  g.fill();
-  g.stroke();
-  g.restore();
-  flame(g, (boxL + boxR) / 2, by + bh - 8, 18, Math.min(40, bh * 0.4), withAlpha(cWall, 0.9));
-  text(v, tx(v, 'Ofen', 'Kiln'), (boxL + boxR) / 2, by + 20, { size: 13, weight: 800, align: 'center' });
+  // Ofen: Foto, sonst gezeichneter Schacht
+  if (!stand(v, 'kalkofen', boxC, floor, kilnW, kilnH)) {
+    const by = yTop - 10;
+    const bh = floor - by;
+    g.save();
+    const grad = g.createLinearGradient(boxL, 0, boxR, 0);
+    grad.addColorStop(0, '#8f4a33');
+    grad.addColorStop(0.4, '#c98062');
+    grad.addColorStop(1, '#7a3d2a');
+    g.fillStyle = grad;
+    g.strokeStyle = '#4b5563';
+    g.lineWidth = 2.5;
+    roundRect(g, boxL, by, boxR - boxL, bh, 10);
+    g.fill();
+    g.stroke();
+    g.restore();
+    flame(g, boxC, floor - 8, 18, Math.min(40, bh * 0.4), withAlpha(cWall, 0.9));
+  }
+  pill(v, tx(v, 'Kalkofen', 'Lime kiln'), boxC, floor - 4, { size: 12 });
 
   // Beschriftungen
   const fx = x + 4;
@@ -131,11 +139,11 @@ function sankey(v: V, s: EnergieState, x: number, y: number, w: number, h: numbe
   lab(tx(v, 'Nutzenergie', 'Useful energy'), q(share(res.useful)), labX, slot0, cUse);
   lab(tx(v, 'Wandverlust', 'Wall loss'), q(share(res.wall)), labX, slot1, cWall);
   lab(tx(v, 'Abgas (verloren)', 'Exhaust (lost)'), q(share(res.exhaust)), labX, slot2, cExh);
-  lab(tx(v, 'zugeführt (Brennstoff)', 'supplied (fuel)'), q(`${v.fmt.num(res.input, 1)} MJ/kg`), fx, Math.max(y + 22, yTop - 22), cFuel);
+  lab(tx(v, 'Brennstoff', 'Fuel'), q(`${v.fmt.num(res.input, 1)} MJ/kg`), fx, Math.max(y + 22, yTop - 22), cFuel);
   if (hRec > 0.5) {
-    text(v, `${tx(v, 'zurückgewonnen', 'recovered')} ${q(`${v.fmt.num(res.recovered, 1)} MJ/kg`)}`, boxL + (boxR - boxL) / 2 - 20, Math.min(y + h - 6, yLoop + hRec / 2 + 18), { size: 12, weight: 800, color: cRec, align: 'center' });
+    pill(v, `${tx(v, 'zurückgewonnen', 'recovered')} ${q(`${v.fmt.num(res.recovered, 1)} MJ/kg`)}`, Math.min(boxR + kilnW * 0.24 + (narrow ? 88 : 110), x + w - (narrow ? 88 : 110)), Math.min(y + h - 30, yLoop + hRec / 2 + 16), { size: 12, color: cRec });
   } else {
-    text(v, tx(v, 'Nichts wird zurückgewonnen.', 'Nothing is recovered.'), x + 8, Math.min(y + h - 8, yLoop + 12), { size: 12, weight: 600, color: t.muted });
+    text(v, tx(v, 'keine Rückgewinnung', 'no heat recovery'), x + w - 8, Math.min(y + h - 40, yLoop + 24), { size: 12, weight: 600, color: t.muted, align: 'right' });
   }
 }
 
@@ -147,28 +155,24 @@ export function drawEnergie(v: V, s: EnergieState): void {
   const q = (x: string) => (v.hid ? '?' : x);
   const rows: Row[] = [
     { t: `${tx(v, 'Wirkungsgrad', 'Efficiency')}: ${q(`${v.fmt.num(res.efficiency * 100, 0)} %`)}`, size: 15, weight: 800, color: t.series[2] },
-    { t: tx(v, 'Wirkungsgrad = Nutzenergie ÷ zugeführte Energie.', 'Efficiency = useful energy ÷ energy supplied.'), size: 11, color: t.muted },
+    { t: tx(v, 'Wirkungsgrad = Nutzenergie ÷ zugeführte Energie.', 'Efficiency = useful energy ÷ energy supplied.'), size: 12, color: t.muted },
     { t: `${tx(v, 'Energie bleibt erhalten', 'Energy is conserved')}: ${q(`${v.fmt.num(res.input, 1)} = ${v.fmt.num(res.useful, 1)} + ${v.fmt.num(res.wall, 1)} + ${v.fmt.num(res.exhaust, 1)} MJ/kg`)}`, weight: 600, gap: 6 },
-    { t: tx(v, 'zugeführt = Nutzenergie + Wandverlust + verlorene Abgaswärme', 'supplied = useful energy + wall loss + lost exhaust heat'), size: 11, color: t.muted },
+    { t: tx(v, 'zugeführt = Nutzenergie + Wandverlust + verlorene Abgaswärme', 'supplied = useful energy + wall loss + lost exhaust heat'), size: 12, color: t.muted },
     { t: `${tx(v, 'Brennstoff', 'Fuel')}: ${q(`${v.fmt.num(res.coalPerTon, 0)} kg ${tx(v, 'Steinkohle je Tonne Branntkalk', 'hard coal per tonne of quicklime')}`)}`, weight: 600, gap: 6 },
-    { t: tx(v, `Heizwert Steinkohle etwa ${COAL_HEATING_VALUE} MJ/kg (Richtwert).`, `Heating value of hard coal about ${COAL_HEATING_VALUE} MJ/kg (typical value).`), size: 11, color: t.muted },
+    { t: tx(v, `Heizwert Steinkohle etwa ${COAL_HEATING_VALUE} MJ/kg (Richtwert).`, `Heating value of hard coal about ${COAL_HEATING_VALUE} MJ/kg (typical value).`), size: 12, color: t.muted },
   ];
   if (s.recovery > 0) rows.push({ t: `${tx(v, 'Ersparnis durch Rückgewinnung', 'Saving from recovery')}: ${q(`${v.fmt.num(res.saving * 100, 0)} %`)}`, weight: 700, color: t.series[5], gap: 6 });
-  rows.push({ t: narrow ? tx(v, 'Modell mit Richtwerten, keine Messwerte.', 'Model with typical values, not measurements.') : tx(v, 'Modell: Die Werte sind Richtwerte in der Größenordnung moderner Kalköfen, keine Messwerte. Die Reaktionswärme (3,2 MJ je kg) folgt aus den Bildungsenthalpien.', 'Model: the values are typical magnitudes of modern lime kilns, not measurements. The reaction heat (3.2 MJ per kg) follows from the enthalpies of formation.'), size: 11, color: t.muted, gap: 6 });
+  rows.push({ t: narrow ? tx(v, 'Modell mit Richtwerten, keine Messwerte.', 'Model with typical values, not measurements.') : tx(v, 'Modell: Die Werte sind Richtwerte in der Größenordnung moderner Kalköfen, keine Messwerte. Die Reaktionswärme (3,2 MJ je kg) folgt aus den Bildungsenthalpien.', 'Model: the values are typical magnitudes of modern lime kilns, not measurements. The reaction heat (3.2 MJ per kg) follows from the enthalpies of formation.'), size: 12, color: t.muted, gap: 6 });
   const title = tx(v, 'Bilanz je kg Branntkalk', 'Balance per kg of quicklime');
-  const photo = { key: 'kalkofen', h: narrow ? 84 : 110, caption: tx(v, 'Kalkschachtofen (Beispiel)', 'Lime shaft kiln (example)') };
   if (narrow) {
-    const sh = Math.min(v.H * 0.54, 370);
-    drawCard(v.g, { x: M, y: M, w: v.W - 2 * M, h: sh }, t, t.series[3]);
+    const sh = Math.min(v.H * 0.52, 460);
+    floorCard(v, M, M, v.W - 2 * M, sh, M + sh - 34, t.series[3]);
     sankey(v, s, M + 4, M + 6, v.W - 2 * M - 8, sh - 12);
-    // Foto nur, wenn die Karte damit noch in die Zeichenfläche passt
-    const ok = M + sh + 10 + textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2], false, photo) <= v.H;
-    textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2], true, ok ? photo : undefined);
+    textCard(v, M, M + sh + 10, v.W - 2 * M, title, rows, t.series[2]);
   } else {
     const sw = Math.floor((v.W - 3 * M) * 0.64);
-    drawCard(v.g, { x: M, y: M, w: sw, h: v.H - 2 * M }, t, t.series[3]);
+    floorCard(v, M, M, sw, v.H - 2 * M, v.H - M - 48, t.series[3]);
     sankey(v, s, M + 6, M + 10, sw - 12, v.H - 2 * M - 20);
-    const ok = M + textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2], false, photo) <= v.H;
-    textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2], true, ok ? photo : undefined);
+    textCard(v, 2 * M + sw, M, v.W - 3 * M - sw, title, rows, t.series[2]);
   }
 }
