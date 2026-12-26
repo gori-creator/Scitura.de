@@ -1,5 +1,7 @@
-import { defineSimulation, degToRad, drawCard, ease, mod, offscreenCanvas, Plot, radToDeg, scaledSprite, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, degToRad, ease, mod, offscreenCanvas, Plot, radToDeg, roundRect, scaledSprite, Surface, TapTarget, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { angleAt, angleKind, lineIntersection, positionToCircle, quizPoint, rightTriangle, setSquareChord, tangentPoints, type AngleKind, type Point } from './model';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { drawStepList, STEP_ROW, type StepKind } from './thumbs';
 
 const L = (de: string, en: string) => ({ de, en });
 const R = 3;
@@ -14,11 +16,11 @@ const M: Point = [0, 0];
  */
 export default defineSimulation({
   id: 'thales',
-  images: { square: 'geodreieck.webp' },
+  images: { square: 'geodreieck.webp', plate: 'teller.webp' },
   animated: true,
   animatedIf: (v) => v.mode === 'explore' && !v.free,
   dragHint: true,
-  layout: { aspect: 1.6, aspectNarrow: 0.62 },
+  layout: { aspect: 1.6, aspectNarrow: 0.58 },
   hint: { de: 'Tipp: Zieh den Punkt C auf dem Kreis – der Winkel bei C bleibt 90°.', en: 'Tip: Drag point C on the circle – the angle at C stays 90°.' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
@@ -120,6 +122,9 @@ export default defineSimulation({
       coNo: 'a muss kürzer sein als c – sonst trifft der Kreis um B den Thaleskreis nicht. Die Hypotenuse ist immer die längste Seite.',
       ceT: 'Wo ist die Mitte?', ce1: 'Lege die rechte Ecke des Geodreiecks auf den Rand. Wo die Schenkel den Rand treffen, sind die Enden eines Durchmessers – das ist Thales rückwärts.',
       ce2: 'Mach das ein zweites Mal an einer anderen Stelle. Die beiden Durchmesser schneiden sich im Mittelpunkt.', ceHow: 'Zieh die Ecken und die Schenkel-Punkte am Rand.', ceSame: 'Beide Durchmesser liegen aufeinander – leg das zweite Geodreieck woanders an.',
+      angleTitle: 'Winkel bei C', posTitle: 'Lage von C', posText: 'C liegt {pos}.', lawTitle: 'Satz und Umkehrung',
+      law: 'Liegt C auf dem Kreis über [AB] (C ≠ A, B), so ist γ = 90°.', converse: 'Umkehrung: Ist γ = 90°, so liegt C auf diesem Kreis.',
+      proofTitle: 'Beweisidee', squareTitle: 'Geodreieck', allSteps: 'Alle Schritte', feedback: 'Rückmeldung', optAcute: 'spitz (< 90°)', optRight: 'ein rechter (= 90°)', optObtuse: 'stumpf (> 90°)',
       qT: 'Wie groß ist der Winkel bei C?', qHow: 'Schau, wo C im Vergleich zum Thaleskreis liegt. Wähle die Antwort und tippe auf „Prüfen“.', qOk: 'Richtig!', qNo: 'Leider nicht.', qWhy: 'C liegt {pos} – also ist γ {kind}.', qScore: '{k} von {n} richtig',
 
     },
@@ -152,6 +157,9 @@ export default defineSimulation({
       coNo: 'a must be shorter than c – otherwise the circle around B does not meet the Thales circle. The hypotenuse is always the longest side.',
       ceT: 'Where is the centre?', ce1: 'Put the right-angled corner of a set square on the edge. Where the legs meet the edge are the ends of a diameter – Thales in reverse.',
       ce2: 'Do it a second time somewhere else. The two diameters cross at the centre.', ceHow: 'Drag the corners and the leg points on the edge.', ceSame: 'Both diameters coincide – place the second set square somewhere else.',
+      angleTitle: 'Angle at C', posTitle: 'Position of C', posText: 'C lies {pos}.', lawTitle: 'Theorem and converse',
+      law: 'If C lies on the circle over [AB] (C ≠ A, B), then γ = 90°.', converse: 'Converse: if γ = 90°, then C lies on this circle.',
+      proofTitle: 'Proof idea', squareTitle: 'Set square', allSteps: 'All steps', feedback: 'Feedback', optAcute: 'acute (< 90°)', optRight: 'right (= 90°)', optObtuse: 'obtuse (> 90°)',
       qT: 'How big is the angle at C?', qHow: 'Look where C lies compared with the Thales circle. Choose your answer and tap “Check”.', qOk: 'Correct!', qNo: 'Not quite.', qWhy: 'C lies {pos} – so γ is {kind}.', qScore: '{k} of {n} correct',
 
     },
@@ -297,7 +305,34 @@ export default defineSimulation({
         }
       }
 
-    function drawExplore(): void {
+    function exploreCards(col: Rect, c: Point, kind: AngleKind, color: string): void {
+      const t = th();
+      const gamma = angleAt(c, A, B);
+      const position = positionToCircle(c, M, R, 1e-9);
+      const angle: Row[] =
+        kind === 'degenerate'
+          ? [{ text: ctx.t('degenerate') }]
+          : p.val
+            ? [
+                { text: kind === 'right' ? 'γ = 90°' : `γ ≈ ${fmt.num(gamma, 1)}°`, big: true, color },
+                { text: ctx.t(kind), bold: true, color },
+              ]
+            : [{ text: 'γ = ?', big: true }];
+      const showProof = p.val && p.proof && position === 'on' && kind !== 'degenerate';
+      const list: Card[] = [{ title: ctx.t('angleTitle'), color, rows: angle }];
+      // Am Handy weicht die Lage der Beweisidee
+      if (regions().wide || !showProof) list.push({ title: ctx.t('posTitle'), color: t.series[4]!, rows: [{ text: tr('posText', { pos: ctx.t(position) }) }] });
+      // Beweisidee und Satz nur, wenn die Ergebnisse sichtbar sind
+      if (showProof) {
+        const alpha = angleAt(A, B, c);
+        const beta = angleAt(B, A, c);
+        list.push({ title: ctx.t('proofTitle'), color: t.series[1]!, rows: [{ text: `α ≈ ${fmt.num(alpha, 1)}°, β ≈ ${fmt.num(beta, 1)}°`, bold: true }, { text: ctx.t('proofText') }] });
+      }
+      if (p.val) list.push({ title: ctx.t('lawTitle'), color: t.series[2]!, rows: [{ text: ctx.t('law') }, { text: ctx.t('converse'), gap: 4 }], optional: true });
+      cards(col, list);
+    }
+
+    function drawExplore(col: Rect): void {
         const c = pointC();
         const theme = ctx.theme;
         const gamma = angleAt(c, A, B);
@@ -345,7 +380,11 @@ export default defineSimulation({
           const dy = centre[1] - c[1];
           const len = Math.hypot(dx, dy) || 1;
           const label = p.val ? `γ = ${fmt.num(gamma, kind === 'right' ? 0 : 1)}°` : 'γ';
-          plot.textPx(plot.px(c[0]) + (dx / len) * 62, plot.py(c[1]) - (dy / len) * 62, label, {
+          // Flaches Dreieck: Beschriftung neben C statt auf der Strecke AB
+          const flat = Math.abs(c[1]) * plot.scale.y < 90;
+          const lx = flat ? plot.px(c[0]) + (c[0] > 0 ? -78 : 78) : plot.px(c[0]) + (dx / len) * 62;
+          const ly = flat ? plot.py(c[1]) - (c[1] >= 0 ? 10 : -10) : plot.py(c[1]) - (dy / len) * 62;
+          plot.textPx(lx, ly, label, {
             color,
             weight: 'bold',
             size: 15,
@@ -365,6 +404,7 @@ export default defineSimulation({
         plot.point(c[0], c[1], { color, radius: 7 });
         vertexLabel(c, 'C', centre, color);
         plot.end();
+        exploreCards(col, c, kind, color);
       }
 
     /* -------------------------------------------------------------- */
@@ -373,20 +413,15 @@ export default defineSimulation({
 
     const th = () => ctx.theme;
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
-    const wide = () => surface.width >= 600 && surface.width >= surface.height * 1.2;
-    function regions(): { card: Rect; plot: Rect } {
+    /** Karten links neben der Zeichnung, am Handy darunter. */
+    function regions(): { wide: boolean; plot: Rect; col: Rect } {
       const w = surface.width;
       const h = surface.height;
-      const pad = 10;
-      if (wide()) {
-        const cw = Math.round(w * 0.38);
-        return { card: { x: pad, y: pad, w: cw - pad, h: h - 2 * pad }, plot: { x: cw + pad, y: pad, w: w - cw - 2 * pad, h: h - 2 * pad } };
-      }
-      const ch = Math.round(h * 0.4);
-      return { card: { x: pad, y: pad, w: w - 2 * pad, h: ch }, plot: { x: pad, y: ch + 2 * pad, w: w - 2 * pad, h: h - ch - 3 * pad } };
+      const lay = splitLayout(w, h, p.mode === 'quiz' ? 0.48 : p.mode === 'explore' && p.proof ? 0.48 : 0.54);
+      if (!lay.wide) return lay;
+      return { wide: true, col: { x: 6, y: lay.col.y, w: lay.col.w, h: lay.col.h }, plot: { x: lay.col.w + 10, y: 0, w: w - lay.col.w - 10, h } };
     }
     function plotRegion(): Rect {
-      if (p.mode === 'explore') return { x: 0, y: 0, w: surface.width, h: surface.height };
       const r = regions().plot;
       return { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 8 };
     }
@@ -406,101 +441,56 @@ export default defineSimulation({
     }
     let fitKey = '';
     function fitView(): void {
-      fitKey = `${surface.width}x${surface.height}|${p.mode}|${p.hc}`;
-      if (p.mode === 'explore') return fitBox(-5, 5, -3.6, 4.4);
-      if (p.mode === 'proof' || p.mode === 'quiz') return fitBox(-3.6, 3.6, -3.4, 4.2);
+      fitKey = `${surface.width}x${surface.height}|${p.mode}|${p.hc}|${p.free}`;
+      if (p.mode === 'explore') return p.free ? fitBox(-5.35, 5.35, -4.3, 4.4) : fitBox(-3.8, 3.8, -3.4, 3.9);
+      if (p.mode === 'proof' || p.mode === 'quiz') return p.mode === 'quiz' ? fitBox(-3.6, 3.6, -3.3, 4.9) : fitBox(-3.6, 3.6, -3.4, 4.2);
       if (p.mode === 'tangent') return fitBox(-3.4, 6.4, -4.2, 4.2);
       if (p.mode === 'centre') return fitBox(-3.8, 3.8, -3.8, 3.8);
       const c = p.hc;
       return fitBox(-c / 2 - 0.8, c / 2 + 0.8, -c * 0.12 - 0.5, c / 2 + 0.9);
     }
 
-    /* -------------------------------------------------------------- */
-    /* Text in der Karte                                               */
-    /* -------------------------------------------------------------- */
-
-    function writer(g: CanvasRenderingContext2D, R0: Rect) {
-      const x = R0.x + 18;
-      const maxW = R0.w - 36;
-      const size = Math.max(13, Math.min(17, R0.w / 25));
-      let y = R0.y + 26;
-      const font = (w: number, fs: number) => `${w} ${fs}px ${th().font}`;
-      return {
-        para(text: string, c: string, d = 0, w = 500): void {
-          const fs = Math.max(11, size + d);
-          g.save();
-          g.font = font(w, fs);
-          g.fillStyle = c;
-          g.textBaseline = 'middle';
-          g.textAlign = 'left';
-          let cur = '';
-          const flush = () => {
-            g.fillText(cur, x, y);
-            y += fs * 1.38;
-            cur = '';
-          };
-          for (const word of text.split(' ')) {
-            const next = cur ? `${cur} ${word}` : word;
-            if (cur && g.measureText(next).width > maxW) {
-              flush();
-              cur = word;
-            } else cur = next;
-          }
-          if (cur) flush();
-          y += fs * 0.2;
-          g.restore();
-        },
-        gap(h = 6): void {
-          y += h;
-        },
-        /** Aktuelle Schreibhöhe (Unterkante des bisherigen Textes). */
-        get y(): number {
-          return y;
-        },
-        /** Punkte für die Schritte (●●○○) */
-        dots(k: number, n: number, c: string): void {
-          for (let i = 0; i < n; i++) {
-            g.beginPath();
-            g.arc(x + 6 + i * 18, y, 5.5, 0, Math.PI * 2);
-            g.fillStyle = i < k ? c : withAlpha(th().text, 0.15);
-            g.fill();
-          }
-          g.save();
-          g.font = font(600, size - 3);
-          g.fillStyle = th().muted;
-          g.textBaseline = 'middle';
-          g.fillText(tr('stepOf', { k, n }), x + n * 18 + 8, y);
-          g.restore();
-          y += size * 1.5;
-        },
-      };
-    }
     const maxStep = () => (p.mode === 'proof' ? 5 : 4);
     const step = () => Math.max(1, Math.min(maxStep(), p.st));
     const stepTw = new Tween(450, ease.outCubic);
     /** Einblenden des neuen Schritts */
     const fade = (k: number) => (step() === k && stepTw.running ? stepTw.value : 1);
 
+    const cards = (col: Rect, list: Card[]) => drawCards(surface.g, th(), col, list);
+
+    /** Schrittkarte und darunter die Liste aller Schritte. */
+    function stepCards(col: Rect, kind: StepKind, prefix: string, color: string, extra: Row[], body: Row): void {
+      const k = step();
+      const n = maxStep();
+      const titles = Array.from({ length: n }, (_, i) => ctx.t(`${prefix}${i + 1}T`));
+      const list: Card = {
+        title: ctx.t('allSteps'),
+        color: th().muted,
+        optional: true,
+        figure: { height: () => n * STEP_ROW, paint: (r) => drawStepList(surface.g, th(), r, kind, titles, k, color, kind !== 'tangent') },
+      };
+      cards(col, [{ title: titles[k - 1]!, color, rows: [{ text: tr('stepOf', { k, n }), muted: true }, body, ...extra] }, list]);
+    }
+
     /* -------------------------------------------------------------- */
     /* Beweis Schritt für Schritt                                      */
     /* -------------------------------------------------------------- */
 
-    function drawProof(g: CanvasRenderingContext2D, card: Rect): void {
+    function drawProof(col: Rect): void {
       const t = th();
       const k = step();
-      const W = writer(g, card);
-      W.dots(k, 5, t.series[4]!);
-      W.para(ctx.t(`pr${k}T`), t.series[4]!, 1, 800);
-      W.para(ctx.t(`pr${k}`), t.text, -1.5);
       const c = pointC();
       const kind = angleKind(c, A, B);
       const alpha = angleAt(A, B, c);
       const beta = angleAt(B, A, c);
-      if (kind !== 'degenerate' && k >= 4) {
-        W.gap(4);
-        W.para(`α ≈ ${fmt.num(alpha, 1)}°   β ≈ ${fmt.num(beta, 1)}°`, t.text, -1, 700);
-        W.para(`γ = α + β ≈ ${fmt.num(alpha + beta, 1)}°`, t.series[2]!, -1, 700);
-      }
+      const extra: Row[] =
+        kind !== 'degenerate' && k >= 4
+          ? [
+              { text: keep(`α ≈ ${fmt.num(alpha, 1)}°   β ≈ ${fmt.num(beta, 1)}°`), bold: true, gap: 4 },
+              { text: keep(`γ = α + β ≈ ${fmt.num(alpha + beta, 1)}°`), bold: true, color: t.series[2]! },
+            ]
+          : [];
+      stepCards(col, 'proof', 'pr', t.series[4]!, extra, { text: ctx.t(`pr${k}`) });
 
       plot.begin();
       plot.circle(0, 0, R, { fill: t.series[4]!, alpha: 0.05 });
@@ -566,7 +556,7 @@ export default defineSimulation({
       enabled: () => !ctx.locked && p.mode === 'tangent',
       color: () => ctx.theme.series[3]!,
     });
-    function drawTangent(g: CanvasRenderingContext2D, card: Rect): void {
+    function drawTangent(col: Rect): void {
       const t = th();
       const k = step();
       const O: Point = [0, 0];
@@ -575,16 +565,14 @@ export default defineSimulation({
       const d = Math.hypot(P[0], P[1]);
       const Mm: Point = [P[0] / 2, P[1] / 2];
       const ts = tangentPoints(O, r, P);
-      const W = writer(g, card);
-      W.dots(k, 4, t.series[3]!);
-      W.para(ctx.t(`tg${k}T`), t.series[3]!, 1, 800);
-      if (d < r - 1e-9) W.para(ctx.t('tgIn'), t.series[1]!, -1.5, 600);
-      else if (ts.length === 1) W.para(ctx.t('tgOn'), t.series[1]!, -1.5, 600);
-      else W.para(ctx.t(`tg${k}`), t.text, -1.5);
-      if (k === 4 && ts.length === 2) {
-        W.gap(4);
-        W.para(tr('tgLen', { d: fmt.num(d, 2), r: fmt.num(r, 1), t: fmt.num(Math.sqrt(d * d - r * r), 2) }), t.series[3]!, -1.5, 700);
-      }
+      const body: Row =
+        d < r - 1e-9
+          ? { text: ctx.t('tgIn'), color: t.series[1]!, bold: true }
+          : ts.length === 1
+            ? { text: ctx.t('tgOn'), color: t.series[1]!, bold: true }
+            : { text: ctx.t(`tg${k}`) };
+      const extra: Row[] = k === 4 && ts.length === 2 ? [{ text: tr('tgLen', { d: fmt.num(d, 2), r: fmt.num(r, 1), t: fmt.num(Math.sqrt(d * d - r * r), 2) }), color: t.series[3]!, bold: true, gap: 4 }] : [];
+      stepCards(col, 'tangent', 'tg', t.series[3]!, extra, body);
 
       plot.begin();
       plot.grid();
@@ -626,7 +614,7 @@ export default defineSimulation({
     /* Rechtwinkliges Dreieck konstruieren                             */
     /* -------------------------------------------------------------- */
 
-    function drawConstruct(g: CanvasRenderingContext2D, card: Rect): void {
+    function drawConstruct(col: Rect): void {
       const t = th();
       const k = step();
       const c = p.hc;
@@ -634,23 +622,20 @@ export default defineSimulation({
       const tri = rightTriangle(c, a);
       const Ac: Point = [-c / 2, 0];
       const Bc: Point = [c / 2, 0];
-      const W = writer(g, card);
-      W.dots(k, 4, t.series[2]!);
-      W.para(ctx.t(`co${k}T`), t.series[2]!, 1, 800);
-      if (!tri && k >= 3) W.para(ctx.t('coNo'), t.series[1]!, -1.5, 600);
-      else
-        W.para(
-          tr(`co${k}`, {
-            c: fmt.num(c, 1),
-            r: fmt.num(c / 2, 2),
-            a: fmt.num(a, 1),
-            b: tri ? fmt.num(tri.b, 2) : '–',
-            al: tri ? fmt.num(tri.alpha, 1) : '–',
-            be: tri ? fmt.num(tri.beta, 1) : '–',
-          }),
-          t.text,
-          -1.5,
-        );
+      const body: Row =
+        !tri && k >= 3
+          ? { text: ctx.t('coNo'), color: t.series[1]!, bold: true }
+          : {
+              text: tr(`co${k}`, {
+                c: fmt.num(c, 1),
+                r: fmt.num(c / 2, 2),
+                a: fmt.num(a, 1),
+                b: tri ? fmt.num(tri.b, 2) : '–',
+                al: tri ? fmt.num(tri.alpha, 1) : '–',
+                be: tri ? fmt.num(tri.beta, 1) : '–',
+              }),
+            };
+      stepCards(col, 'construct', 'co', t.series[2]!, [], body);
 
       plot.begin();
       plot.grid();
@@ -722,18 +707,19 @@ export default defineSimulation({
     }
     let shadedSquare: { base: HTMLCanvasElement; shade: string; canvas: HTMLCanvasElement } | undefined;
 
-    /**
-     * Foto eines Geodreiecks im freien Teil der Karte unter dem Text, so breit
-     * wie die Karte (höchstens 150 px hoch). Nur, wenn mindestens 48 px frei sind.
-     */
-    function drawSetSquare(g: CanvasRenderingContext2D, card: Rect, top: number): void {
+    /** Höhe des Geodreieck-Fotos in der Karte (höchstens 150 px). */
+    const setSquareHeight = (w: number) => {
+      const img = ctx.images.get('square');
+      return img ? Math.min(150, (w * img.naturalHeight) / img.naturalWidth) : 0;
+    };
+
+    /** Foto eines Geodreiecks in der eigenen Karte. */
+    function drawSetSquare(r: Rect): void {
       const img = ctx.images.get('square');
       if (!img) return;
       const t = th();
-      const free = card.y + card.h - 14 - top;
-      const w0 = card.w - 36;
-      const h = Math.min(150, free, (w0 * img.naturalHeight) / img.naturalWidth);
-      if (h < 48) return;
+      const g = surface.g;
+      const h = r.h;
       const w = (h * img.naturalWidth) / img.naturalHeight;
       let sprite = scaledSprite(img, w, h, surface.dpr);
       if (t.dark) {
@@ -748,7 +734,25 @@ export default defineSimulation({
         }
         sprite = shadedSquare.canvas;
       }
-      g.drawImage(sprite, card.x + (card.w - w) / 2, top + (free - h) / 2, w, h);
+      g.drawImage(sprite, r.x + (r.w - w) / 2, r.y, w, h);
+    }
+
+    /** Teller als Kreis (Foto, sonst Holzscheibe). */
+    function drawPlate(): void {
+      const t = th();
+      const g = surface.g;
+      const img = ctx.images.get('plate');
+      if (!img) {
+        plot.circle(0, 0, R, { fill: t.dark ? '#6b4a2b' : '#e8cfa6', alpha: t.dark ? 0.45 : 0.6 });
+        plot.circle(0, 0, R, { stroke: t.dark ? '#c79a62' : '#9a6b33', width: 3 });
+        return;
+      }
+      // Der Tellerrand im Foto reicht bis auf gut 1 % an die Bildkante
+      const d = (2 * R * plot.scale.x) / 0.987;
+      const sprite = scaledSprite(img, d, d, surface.dpr);
+      g.drawImage(sprite, plot.px(0) - d / 2, plot.py(0) - d / 2, d, d);
+      if (t.dark) plot.circle(0, 0, R, { fill: t.bg, alpha: 0.55 });
+      plot.circle(0, 0, R, { stroke: withAlpha(t.text, 0.45), width: 1.5 });
     }
 
     /**
@@ -777,23 +781,28 @@ export default defineSimulation({
       g.restore();
     }
 
-    function drawCentre(g: CanvasRenderingContext2D, card: Rect): void {
+    function drawCentre(col: Rect): void {
+      const g = surface.g;
       const t = th();
-      const W = writer(g, card);
       const s1 = square(p.v1, p.w1);
       const s2 = square(p.v2, p.w2);
       const m = lineIntersection(s1.P, s1.Q, s2.P, s2.Q);
-      W.para(ctx.t('ceT'), t.series[2]!, 1, 800);
-      W.para(ctx.t('ce1'), t.text, -1.5);
-      W.para(ctx.t('ce2'), t.text, -1.5);
-      W.gap(2);
-      W.para(m ? ctx.t('ceHow') : ctx.t('ceSame'), m ? t.muted : t.series[1]!, -2.5, m ? 500 : 600);
-      drawSetSquare(g, card, W.y + 8);
+      const list: Card[] = [
+        {
+          title: ctx.t('ceT'),
+          color: t.series[2]!,
+          rows: [
+            { text: ctx.t('ce1') },
+            { text: ctx.t('ce2'), gap: 4 },
+            { text: m ? ctx.t('ceHow') : ctx.t('ceSame'), color: m ? t.muted : t.series[1]!, bold: !m, gap: 6 },
+          ],
+        },
+      ];
+      if (ctx.images.get('square')) list.push({ title: ctx.t('squareTitle'), color: t.muted, figure: { height: setSquareHeight, paint: drawSetSquare }, optional: true });
+      cards(col, list);
 
       plot.begin();
-      // Holzscheibe
-      plot.circle(0, 0, R, { fill: t.dark ? '#6b4a2b' : '#e8cfa6', alpha: t.dark ? 0.45 : 0.6 });
-      plot.circle(0, 0, R, { stroke: t.dark ? '#c79a62' : '#9a6b33', width: 3 });
+      drawPlate();
       const cols = [t.series[0]!, t.series[1]!];
       const photo = !!ctx.images.get('square');
       if (photo) [s1, s2].forEach((sq) => drawSetSquareOn(g, sq.V, sq.P, sq.Q));
@@ -822,11 +831,13 @@ export default defineSimulation({
     let quiz = quizPoint(p.qn, R);
     let verdict: boolean | null = null;
     let score = { right: 0, all: 0 };
+    let history: boolean[] = [];
     const verdictTw = new Tween(450, ease.outCubic);
     function check(): void {
       if (verdict !== null) return;
       verdict = p.qa === quiz.kind;
       score = { right: score.right + (verdict ? 1 : 0), all: score.all + 1 };
+      history = [...history, verdict].slice(-10);
       ctx.announce(verdict ? ctx.t('qOk') : `${ctx.t('qNo')} ${whyText()}`);
       verdictTw.play();
       ctx.requestRender();
@@ -836,30 +847,107 @@ export default defineSimulation({
       const kind = ctx.t(quiz.kind).split(' (')[0]!;
       return tr('qWhy', { pos: ctx.t(pos), kind });
     };
-    function drawQuiz(g: CanvasRenderingContext2D, card: Rect): void {
+    /* Antworten als Kacheln: Antippen wählt die Antwort (Parameter „qa“), geprüft wird mit „Prüfen“. */
+    const OPTIONS = [
+      ['acute', 'optAcute'],
+      ['right', 'optRight'],
+      ['obtuse', 'optObtuse'],
+    ] as const;
+    const TILE_H = 34;
+    let tiles: { id: (typeof OPTIONS)[number][0]; r: Rect }[] = [];
+    let hover: string | null = null;
+    let keysActive = false;
+    const choose = (id: string) => {
+      if (ctx.locked || p.mode !== 'quiz' || verdict !== null) return;
+      ctx.set({ qa: id as (typeof OPTIONS)[number][0] });
+      ctx.requestRender();
+    };
+    new TapTarget(surface, {
+      hit: (px, py) => {
+        if (p.mode !== 'quiz' || ctx.locked || verdict !== null) return null;
+        return tiles.find((q) => px >= q.r.x && px <= q.r.x + q.r.w && py >= q.r.y && py <= q.r.y + q.r.h)?.id ?? null;
+      },
+      onTap: choose,
+      onHover: (id) => {
+        hover = id;
+        surface.setCursor(id === null ? '' : 'pointer');
+        ctx.requestRender();
+      },
+    });
+
+    function drawTiles(r: Rect): void {
       const t = th();
-      const W = writer(g, card);
-      W.para(ctx.t('qT'), t.series[4]!, 1, 800);
-      if (verdict === null) W.para(ctx.t('qHow'), t.muted, -1.5);
+      const g = surface.g;
+      tiles = OPTIONS.map(([id], i) => ({ id, r: { x: r.x, y: r.y + i * (TILE_H + 6), w: r.w, h: TILE_H } }));
+      tiles.forEach(({ id, r: q }, i) => {
+        const chosen = p.qa === id;
+        const good = verdict !== null && quiz.kind === id;
+        const bad = verdict === false && chosen;
+        const c = good ? t.series[2]! : bad ? t.series[1]! : t.series[4]!;
+        g.save();
+        roundRect(g, q.x, q.y, q.w, q.h, 8);
+        g.fillStyle = good || bad || chosen ? withAlpha(c, t.dark ? 0.28 : 0.15) : hover === id || ctx.keyFocus === id ? withAlpha(t.text, 0.08) : t.bg;
+        g.fill();
+        g.strokeStyle = good || bad || chosen ? c : t.grid;
+        g.lineWidth = good || chosen ? 2 : 1;
+        g.stroke();
+        g.fillStyle = t.text;
+        g.font = `${chosen || good ? 700 : 500} 14px ${t.font}`;
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText(ctx.t(OPTIONS[i]![1]), q.x + 12, q.y + q.h / 2 + 0.5);
+        if (good || bad) {
+          g.fillStyle = c;
+          g.textAlign = 'right';
+          g.font = `700 16px ${t.font}`;
+          g.fillText(good ? '✓' : '✗', q.x + q.w - 12, q.y + q.h / 2 + 0.5);
+        }
+        g.restore();
+      });
+      keysActive = true;
+      ctx.setKeyTargets(
+        tiles.map(({ id, r: q }, i) => ({ id, label: ctx.t(OPTIONS[i]![1]), rect: q, disabled: verdict !== null || ctx.locked, activate: () => choose(id) })),
+      );
+    }
+
+    /** Punktereihe der letzten Antworten. */
+    function drawScore(r: Rect): void {
+      const t = th();
+      const g = surface.g;
+      history.forEach((ok, i) => {
+        g.beginPath();
+        g.arc(r.x + 7 + i * 18, r.y + 8, 6, 0, Math.PI * 2);
+        g.fillStyle = ok ? t.series[2]! : withAlpha(t.series[1]!, 0.85);
+        g.fill();
+      });
+    }
+
+    function drawQuiz(col: Rect): void {
+      const t = th();
+      const list: Card[] = [{ title: ctx.t('qT'), color: t.series[4]!, figure: { height: () => 3 * TILE_H + 12, paint: drawTiles } }];
+      if (verdict === null) list.push({ title: ctx.t('feedback'), color: t.muted, rows: [{ text: ctx.t('qHow'), muted: true }], optional: true });
       else {
-        const big = verdictTw.running ? 1 + 0.25 * (1 - verdictTw.value) : 1;
-        W.para(verdict ? ctx.t('qOk') : ctx.t('qNo'), verdict ? t.series[2]! : t.series[1]!, 3 * big, 800);
-        W.para(whyText(), t.text, -1.5, 600);
-        W.para(`γ ≈ ${fmt.num(angleAt(quiz.C, A, B), 1)}°`, t.text, -1, 700);
+        const c = verdict ? t.series[2]! : t.series[1]!;
+        list.push({
+          title: verdict ? ctx.t('qOk') : ctx.t('qNo'),
+          color: c,
+          rows: [{ text: whyText() }, { text: `γ ≈ ${fmt.num(angleAt(quiz.C, A, B), 1)}°`, bold: true }],
+        });
       }
-      if (score.all) W.para(tr('qScore', { k: score.right, n: score.all }), t.muted, -2.5, 600);
+      if (score.all) list.push({ title: tr('qScore', { k: score.right, n: score.all }), color: t.muted, figure: { height: () => 16, paint: drawScore }, optional: true });
+      cards(col, list);
 
       const c = quiz.C;
       const centre: Point = [(A[0] + B[0] + c[0]) / 3, (A[1] + B[1] + c[1]) / 3];
-      const col = verdict === null ? t.series[4]! : quiz.kind === 'right' ? t.series[2]! : quiz.kind === 'obtuse' ? t.series[3]! : t.series[0]!;
+      const tint = verdict === null ? t.series[4]! : quiz.kind === 'right' ? t.series[2]! : quiz.kind === 'obtuse' ? t.series[3]! : t.series[0]!;
       plot.begin();
       plot.circle(0, 0, R, { fill: t.series[4]!, alpha: 0.05 });
       plot.circle(0, 0, R, { stroke: withAlpha(t.series[4]!, 0.85), width: 2, dash: [7, 6] });
-      plot.polygon([A, B, c], { fill: col, alpha: 0.12 });
+      plot.polygon([A, B, c], { fill: tint, alpha: 0.12 });
       plot.polygon([A, B, c], { stroke: t.text, width: 2.5 });
       plot.segment(A, B, { color: t.text, width: 3.5 });
-      if (verdict !== null && quiz.kind === 'right') rightAngleMark(c, A, B, 16, col);
-      else angleArc(c, A, B, 26, col);
+      if (verdict !== null && quiz.kind === 'right') rightAngleMark(c, A, B, 16, tint);
+      else angleArc(c, A, B, 26, tint);
       if (verdict !== null) plot.segment(M, c, { color: withAlpha(t.series[4]!, 0.7), width: 1.6, dash: [4, 4] });
       plot.point(M[0], M[1], { color: t.series[4], radius: 4 });
       plot.text(M[0], M[1], 'M', { math: true, size: 16, color: t.series[4], align: 'center', offset: [0, 20] });
@@ -867,8 +955,8 @@ export default defineSimulation({
       plot.point(B[0], B[1], { color: t.text, radius: 5 });
       vertexLabel(A, 'A', centre);
       vertexLabel(B, 'B', centre);
-      plot.point(c[0], c[1], { color: col, radius: 7 });
-      vertexLabel(c, 'C', centre, col);
+      plot.point(c[0], c[1], { color: tint, radius: 7 });
+      vertexLabel(c, 'C', centre, tint);
       plot.end();
     }
 
@@ -910,18 +998,19 @@ export default defineSimulation({
       },
 
       render() {
-        const g = surface.begin();
-        if (fitKey !== `${surface.width}x${surface.height}|${p.mode}|${p.hc}`) fitView();
-        if (p.mode === 'explore') drawExplore();
-        else {
-          const Rg = regions();
-          drawCard(g, Rg.card, th());
-          if (p.mode === 'proof') drawProof(g, Rg.card);
-          else if (p.mode === 'tangent') drawTangent(g, Rg.card);
-          else if (p.mode === 'construct') drawConstruct(g, Rg.card);
-          else if (p.mode === 'centre') drawCentre(g, Rg.card);
-          else drawQuiz(g, Rg.card);
+        surface.begin();
+        if (fitKey !== `${surface.width}x${surface.height}|${p.mode}|${p.hc}|${p.free}`) fitView();
+        const { col } = regions();
+        if (p.mode !== 'quiz' && keysActive) {
+          keysActive = false;
+          ctx.setKeyTargets([]);
         }
+        if (p.mode === 'explore') drawExplore(col);
+        else if (p.mode === 'proof') drawProof(col);
+        else if (p.mode === 'tangent') drawTangent(col);
+        else if (p.mode === 'construct') drawConstruct(col);
+        else if (p.mode === 'centre') drawCentre(col);
+        else drawQuiz(col);
         if (stepTw.running || verdictTw.running) ctx.requestRender();
       },
 

@@ -1,4 +1,5 @@
-import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, term, Tween, ease, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, offscreenCanvas, Plot, roundRect, scaledSprite, Surface, term, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
 import { clean, CONTEXTS, contextReach, contextValue, hits, isRounded, lineRelation, lineThrough, slopeAngleDeg, tableRows, targetLine, zeroOf, type ContextId } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -133,6 +134,13 @@ export default defineSimulation({
       perpendicular: 'senkrecht zueinander (m · m₂ = −1), Schnittpunkt',
       intersect: 'Schnittpunkt',
       intercept: 't',
+      cardEq: 'Funktionsgleichung', cardSlope: 'Steigung m', cardAxes: 'Achsenschnittpunkte', cardPos: 'Lage der Geraden',
+      slopeUp: '1 nach rechts, {m} nach oben', slopeDown: '1 nach rechts, {m} nach unten', slopeFlat: '1 nach rechts, weder hoch noch runter', lblAngle: 'Steigungswinkel',
+      lblY: 'y-Achse', lblX: 'x-Achse', zeroNone: 'kein Schnittpunkt', zeroAll: 'alle Punkte',
+      cardCheck: 'Probe durch Einsetzen', cardTask: 'Aufgabe {n}', cardSteps: 'So gehst du vor', cardScore: 'Deine Treffer', scoreNone: 'Stelle ein und tippe auf „Prüfen“.',
+      stepRead1: '1. Lies t am Schnittpunkt mit der y-Achse ab und stelle t ein.', stepRead2: '2. Geh von dort 1 nach rechts: So viel nach oben oder unten ist m.',
+      stepDraw1: '1. Setze den ersten Punkt auf der y-Achse bei t.', stepDraw2: '2. Geh von dort 1 nach rechts und m nach oben (bei m < 0 nach unten).',
+      tabCard: 'Was die Tabelle zeigt',
       ptsT: 'Gerade durch zwei Punkte', ptsHow: 'Zieh P und Q. Die Steigung ist „Δy durch Δx“ – wie weit es nach oben geht, wenn man nach rechts geht.',
       ptsM: 'm = Δy : Δx = {dy} : {dx} = {m}', ptsT2: 't = y₁ − m · x₁ = {y1} − {m} · {x1} = {t}', ptsVert: 'Δx = 0: Die Gerade ist senkrecht (x = {x}). Sie ist keine Funktion, denn zu einem x gehören viele y.', ptsSame: 'P und Q liegen aufeinander – durch einen Punkt gehen unendlich viele Geraden.',
       tabT: 'Wertetabelle', tabHow: 'Gehst du in der Tabelle eine Zeile weiter (x + 1), ändert sich y immer um denselben Wert: um m.', tabStep: 'jeweils {m}', tabStart: 'Bei x = 0 steht der y-Achsenabschnitt: f(0) = {t}',
@@ -156,6 +164,13 @@ export default defineSimulation({
       perpendicular: 'perpendicular (m · m₂ = −1), intersection',
       intersect: 'Intersection',
       intercept: 'c',
+      cardEq: 'Equation', cardSlope: 'Slope m', cardAxes: 'Intercepts', cardPos: 'Relative position',
+      slopeUp: '1 to the right, {m} up', slopeDown: '1 to the right, {m} down', slopeFlat: '1 to the right, neither up nor down', lblAngle: 'Angle of inclination',
+      lblY: 'y-axis', lblX: 'x-axis', zeroNone: 'no intersection', zeroAll: 'every point',
+      cardCheck: 'Check by substituting', cardTask: 'Task {n}', cardSteps: 'How to proceed', cardScore: 'Your hits', scoreNone: 'Set your line and tap “Check”.',
+      stepRead1: '1. Read c where the line crosses the y-axis and set c.', stepRead2: '2. From there go 1 to the right: how far up or down is m.',
+      stepDraw1: '1. Put the first point on the y-axis at c.', stepDraw2: '2. From there go 1 to the right and m up (down if m < 0).',
+      tabCard: 'What the table shows',
       ptsT: 'Line through two points', ptsHow: 'Drag P and Q. The slope is “Δy over Δx” – how far you go up when you go to the right.',
       ptsM: 'm = Δy ÷ Δx = {dy} ÷ {dx} = {m}', ptsT2: 'c = y₁ − m · x₁ = {y1} − {m} · {x1} = {t}', ptsVert: 'Δx = 0: the line is vertical (x = {x}). It is not a function, because one x has many y.', ptsSame: 'P and Q coincide – infinitely many lines pass through a single point.',
       tabT: 'Table of values', tabHow: 'Moving one row down (x + 1), y always changes by the same amount: by m.', tabStep: 'each {m}', tabStart: 'At x = 0 you find the y-intercept: f(0) = {t}',
@@ -310,31 +325,68 @@ export default defineSimulation({
       }
 
     /* -------------------------------------------------------------- */
+    /* Karten                                                          */
+    /* -------------------------------------------------------------- */
+
+    function drawSide(cards: Card[]): void {
+      const R = regions();
+      drawCards(surface.g, ctx.theme, R.card, cards, R.wide && R.card.w >= 280 ? 14 : 13);
+    }
+
+    function exploreCards(): Card[] {
+      const hidden = ctx.isHidden('f');
+      const eqRows: Row[] = [{ text: hidden ? 'f(x) = ?' : keep(eqText('f', p.m, p.b)), color: color.f(), big: true }];
+      if (p.second) eqRows.push({ text: ctx.isHidden('g') ? 'g(x) = ?' : keep(eqText('g', p.m2, p.b2)), color: color.g(), big: true });
+
+      const slope: Row[] = [{ text: hidden ? '?' : tr(p.m > 0 ? 'slopeUp' : p.m < 0 ? 'slopeDown' : 'slopeFlat', { m: fmt.num(Math.abs(p.m), 2) }) }];
+      const alpha = slopeAngleDeg(p.m);
+      slope.push({ label: ctx.t('lblAngle'), text: ctx.isHidden('angle') ? '?' : keep(`α ${relSign(alpha, 1)} ${fmt.num(alpha, 1)}°`) });
+
+      const axes: Row[] = [{ label: ctx.t('lblY'), text: hidden ? '?' : keep(fmt.point(0, p.b)), color: color.f() }];
+      if (p.zero) {
+        const x0 = zeroOf(p.m, p.b);
+        const secret = ctx.isHidden('zero');
+        const value = typeof x0 === 'number' ? `N${fmt.point(x0, 0)}` : ctx.t(x0 === 'all' ? 'zeroAll' : 'zeroNone');
+        axes.push({ label: ctx.t('lblX'), text: secret ? '?' : keep(value), color: color.zero() });
+        // Rechenweg nur, wenn die Karten neben dem Graphen Platz haben
+        if (typeof x0 === 'number' && !secret && !hidden && regions().wide) {
+          axes.push({ text: keep(`0 = ${eqText('f', p.m, p.b).slice(7)}`), muted: true });
+          axes.push({ text: keep(`x_0 ${relSign(x0, 2)} ${fmt.num(x0)}`), muted: true });
+        }
+      }
+
+      const cards: Card[] = [
+        { title: ctx.t('cardEq'), color: color.f(), rows: eqRows },
+        { title: ctx.t('cardSlope'), color: color.triangle(), rows: slope, optional: p.second && !regions().wide },
+        { title: ctx.t('cardAxes'), color: color.zero(), rows: axes },
+      ];
+      if (p.second) {
+        const rel = lineRelation(p.m, p.b, p.m2, p.b2);
+        const value =
+          rel.kind === 'identical'
+            ? ctx.t('identical')
+            : rel.kind === 'parallel'
+              ? ctx.t('parallel')
+              : `${ctx.t(rel.perpendicular ? 'perpendicular' : 'intersect')} S${keep(fmt.point(rel.x, rel.y))}`;
+        cards.push({ title: ctx.t('cardPos'), color: color.g(), rows: [{ text: ctx.isHidden('relation') ? '?' : value }] });
+      }
+      return cards;
+    }
+
+    /* -------------------------------------------------------------- */
     /* Aufteilung: Karte + Koordinatensystem                           */
     /* -------------------------------------------------------------- */
 
     const th = () => ctx.theme;
     const tr = (key: string, vars: Record<string, string | number> = {}) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
     const OFF: Rect = { x: -2000, y: -2000, w: 10, h: 10 };
-    const wide = () => surface.width >= 600 && surface.width >= surface.height * 1.2;
-    function regions(): { card: Rect; plot: Rect } {
-      const w = surface.width;
-      const h = surface.height;
-      const pad = 10;
-      if (wide()) {
-        const cw = Math.round(w * 0.4);
-        return { card: { x: pad, y: pad, w: cw - pad, h: h - 2 * pad }, plot: { x: cw + pad, y: pad, w: w - cw - 2 * pad, h: h - 2 * pad } };
-      }
-      const ratio = p.mode === 'table' ? 0.52 : p.mode === 'context' ? 0.52 : p.mode === 'points' ? 0.46 : 0.36;
-      const ch = Math.round(h * ratio);
-      return { card: { x: pad, y: pad, w: w - 2 * pad, h: ch }, plot: { x: pad, y: ch + 2 * pad, w: w - 2 * pad, h: h - ch - 3 * pad } };
+    /** Graph links, Karten rechts; am Handy Graph oben, Karten darunter. */
+    function regions(): { card: Rect; plot: Rect; wide: boolean } {
+      const share = p.mode === 'context' ? 0.46 : p.mode === 'points' ? 0.5 : p.mode === 'table' ? 0.55 : p.mode === 'quiz' ? 0.52 : p.second ? 0.46 : 0.5;
+      const r = splitLayout(surface.width, surface.height, share);
+      return { card: r.col, plot: r.plot, wide: r.wide };
     }
-    const mainRegion = (): Rect => {
-      if (p.mode === 'explore') return { x: 0, y: 0, w: surface.width, h: surface.height };
-      if (p.mode === 'context') return OFF;
-      const r = regions().plot;
-      return { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 8 };
-    };
+    const mainRegion = (): Rect => (p.mode === 'context' ? OFF : regions().plot);
     // Sachsituation: eigenes Koordinatensystem mit Einheiten
     const plotC = new Plot(surface, {
       x: [0, 16],
@@ -342,8 +394,7 @@ export default defineSimulation({
       equalAspect: false,
       region: () => {
         if (p.mode !== 'context') return OFF;
-        const r = regions().plot;
-        return { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 8 };
+        return regions().plot;
       },
     });
     layoutReady = true;
@@ -458,37 +509,45 @@ export default defineSimulation({
     /* Gerade durch zwei Punkte                                        */
     /* -------------------------------------------------------------- */
 
-    function drawPoints(g: CanvasRenderingContext2D, R: Rect): void {
-      const t = th();
-      const W = writer(g, R);
+    function pointsCards(dx: number, dy: number): Card[] {
+      const { px1: x1, py1: y1, px2: x2, py2: y2 } = p;
+      const ln = lineThrough(x1, y1, x2, y2);
+      const sign = (v: number) => (isRounded(v, 2) ? '≈' : '=');
+      const rows: Row[] = [
+        { text: `${keep(`P${fmt.point(x1, y1)}`)}   ${keep(`Q${fmt.point(x2, y2)}`)}`, bold: true },
+        { text: keep(`Δx = ${fmt.num(x2)} − ${paren(x1)} = ${fmt.num(dx)}`), color: color.zero() },
+        { text: keep(`Δy = ${fmt.num(y2)} − ${paren(y1)} = ${fmt.num(dy)}`), color: color.g() },
+      ];
+      const cards: Card[] = [{ title: ctx.t('ptsT'), color: color.f(), rows }];
+      if (dx === 0 && dy === 0) rows.push({ text: ctx.t('ptsSame'), muted: true, gap: 4 });
+      else if (!ln) rows.push({ text: tr('ptsVert', { x: fmt.num(x1) }), color: color.g(), gap: 4 });
+      else {
+        const m = clean(ln.m);
+        const t = clean(ln.t);
+        const mText = fmt.num(m, 2);
+        // „= ≈ 0,14“ zu „≈ 0,14“ zusammenfassen
+        const once = (v: string) => v.replace('= ≈ ', '≈ ');
+        rows.push({ text: keep(once(tr('ptsM', { dy: fmt.num(dy), dx: fmt.num(dx), m: `${isRounded(m, 2) ? '≈ ' : ''}${mText}` }))), gap: 4 });
+        rows.push({ text: keep(once(tr('ptsT2', { y1: fmt.num(y1), m: paren(m), x1: paren(x1), t: `${isRounded(t, 2) ? '≈ ' : ''}${fmt.num(t, 2)}` }))) });
+        rows.push({ text: keep(eqText('f', clean(Math.round(m * 100) / 100), clean(Math.round(t * 100) / 100))), color: color.f(), big: true, gap: 4 });
+        const check = (name: string, x: number, y: number): Row => {
+          // „≈“, sobald mit gerundeten Werten gerechnet wird
+          const exact = !isRounded(m, 2) && !isRounded(t, 2);
+          const term_ = m === 0 ? fmt.num(t, 2) : `${fmt.num(m, 2)} · ${paren(x)}${t === 0 ? '' : ` ${t < 0 ? '−' : '+'} ${fmt.num(Math.abs(t), 2)}`}`;
+          return { label: `${name}:`, text: keep(`${term_} ${exact ? '=' : sign(1 / 3)} ${fmt.num(y)} ✓`) };
+        };
+        cards.push({ title: ctx.t('cardCheck'), color: color.triangle(), rows: [check('P', x1, y1), check('Q', x2, y2)], optional: true });
+      }
+      rows.push({ text: ctx.t('ptsHow'), muted: true, gap: 4 });
+      return cards;
+    }
+
+    function drawPoints(): void {
       const { px1: x1, py1: y1, px2: x2, py2: y2 } = p;
       const dx = clean(x2 - x1);
       const dy = clean(y2 - y1);
       const ln = lineThrough(x1, y1, x2, y2);
-      W.line([{ s: ctx.t('ptsT'), c: color.f(), w: 800 }], 1);
-      W.line([
-        { s: `P${fmt.point(x1, y1)}`, c: color.f(), w: 700 },
-        { s: '   ' },
-        { s: `Q${fmt.point(x2, y2)}`, c: color.triangle(), w: 700 },
-      ]);
-      W.gap(2);
-      W.line([
-        { s: `Δx = ${fmt.num(x2)} − ${paren(x1)} = ${fmt.num(dx)}`, c: color.zero(), w: 600 },
-      ], -1);
-      W.line([{ s: `Δy = ${fmt.num(y2)} − ${paren(y1)} = ${fmt.num(dy)}`, c: color.g(), w: 600 }], -1);
-      W.gap(4);
-      if (dx === 0 && dy === 0) W.para(ctx.t('ptsSame'), t.muted, -1.5);
-      else if (!ln) W.para(tr('ptsVert', { x: fmt.num(x1) }), color.g(), -1.5, 600);
-      else {
-        const m = clean(ln.m);
-        const tt = clean(ln.t);
-        W.line([{ s: tr('ptsM', { dy: fmt.num(dy), dx: fmt.num(dx), m: `${isRounded(m, 2) ? '≈ ' : ''}${fmt.num(m, 2)}` }), c: t.text, w: 600 }], -1);
-        W.line([{ s: tr('ptsT2', { y1: fmt.num(y1), m: paren(m), x1: paren(x1), t: `${isRounded(tt, 2) ? '≈ ' : ''}${fmt.num(tt, 2)}` }), c: t.text, w: 600 }], -1);
-        W.gap(4);
-        W.line([{ s: eqText('f', clean(Math.round(m * 100) / 100), clean(Math.round(tt * 100) / 100)), c: color.f(), w: 800 }], 2);
-      }
-      W.gap(6);
-      W.para(ctx.t('ptsHow'), t.muted, -2.5);
+      drawSide(pointsCards(dx, dy));
 
       // Koordinatensystem
       plot.resize();
@@ -519,108 +578,95 @@ export default defineSimulation({
     /* Wertetabelle                                                    */
     /* -------------------------------------------------------------- */
 
-    function drawTable(g: CanvasRenderingContext2D, R: Rect): void {
+    /** Wertetabelle als Zeichnung: senkrecht in der Spalte, waagerecht am Handy. */
+    function paintTable(R: Rect, rows: { x: number; y: number }[], horiz: boolean): void {
+      const g = surface.g;
       const t = th();
-      const W = writer(g, R);
-      const rows = tableRows(p.m, p.b, -2, 6);
-      W.line([{ s: ctx.t('tabT'), c: color.f(), w: 800 }, { s: '   ' }, { s: eqText('f', p.m, p.b), c: color.f(), w: 700 }], 0);
-      W.gap(2);
-      // Tabelle: waagerecht, wenn die Karte breit ist, sonst senkrecht
-      const horiz = R.w > R.h * 1.25;
-      const fs = W.size;
+      const fs = 13.5;
+      const step = `${p.m >= 0 ? '+' : '−'}${fmt.num(Math.abs(p.m), 2)}`;
       g.save();
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      if (horiz) {
-        const colW = Math.min(64, (W.maxW - 50) / rows.length);
-        const rowH = fs * 2;
-        const x0 = W.x + 50;
-        const y0 = W.y;
-        g.fillStyle = withAlpha(color.f(), 0.08);
-        g.fillRect(W.x, y0, 50 + colW * rows.length, rowH * 2);
-        g.strokeStyle = withAlpha(t.text, 0.25);
-        g.lineWidth = 1;
-        g.strokeRect(W.x, y0, 50 + colW * rows.length, rowH * 2);
-        g.beginPath();
-        g.moveTo(W.x, y0 + rowH);
-        g.lineTo(W.x + 50 + colW * rows.length, y0 + rowH);
-        for (let i = 0; i <= rows.length; i++) {
-          g.moveTo(x0 + i * colW, y0);
-          g.lineTo(x0 + i * colW, y0 + 2 * rowH);
-        }
-        g.stroke();
-        g.font = `700 ${fs}px ${t.font}`;
-        g.fillStyle = t.text;
-        g.fillText('x', W.x + 25, y0 + rowH / 2);
-        g.fillStyle = color.f();
-        g.fillText('f(x)', W.x + 25, y0 + rowH * 1.5);
-        rows.forEach((r, i) => {
-          g.font = `600 ${fs}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(fmt.num(r.x), x0 + (i + 0.5) * colW, y0 + rowH / 2);
-          g.fillStyle = r.x === 0 ? color.f() : t.text;
-          g.font = `${r.x === 0 ? 800 : 600} ${fs}px ${t.font}`;
-          g.fillText(fmt.num(r.y, 2), x0 + (i + 0.5) * colW, y0 + rowH * 1.5);
-        });
-        // Schritte unter der Tabelle
-        g.font = `700 ${fs - 2}px ${t.font}`;
-        for (let i = 1; i < rows.length; i++) {
-          const cx = x0 + i * colW;
-          const cy = y0 + rowH * 2 + fs * 0.9;
-          g.fillStyle = color.triangle();
-          g.fillText(`${p.m >= 0 ? '+' : '−'}${fmt.num(Math.abs(p.m), 2)}`, cx, cy);
-        }
-        g.fillStyle = t.muted;
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        for (let i = 1; i < rows.length; i++) g.fillText('+1', x0 + i * colW, y0 - fs * 0.7);
-        W.y = y0 + rowH * 2 + fs * 2.2;
-      } else {
-        const rowH = Math.min(fs * 1.75, (R.h - 140) / (rows.length + 1));
-        const colW = Math.min(90, W.maxW / 3.2);
-        const x0 = W.x + 30;
-        const y0 = W.y;
-        g.fillStyle = withAlpha(color.f(), 0.08);
-        g.fillRect(x0, y0, colW * 2, rowH * (rows.length + 1));
-        g.strokeStyle = withAlpha(t.text, 0.25);
-        g.lineWidth = 1;
-        g.strokeRect(x0, y0, colW * 2, rowH * (rows.length + 1));
-        g.beginPath();
-        g.moveTo(x0 + colW, y0);
-        g.lineTo(x0 + colW, y0 + rowH * (rows.length + 1));
-        for (let i = 1; i <= rows.length; i++) {
-          g.moveTo(x0, y0 + i * rowH);
-          g.lineTo(x0 + 2 * colW, y0 + i * rowH);
-        }
-        g.stroke();
-        g.font = `700 ${fs}px ${t.font}`;
-        g.fillStyle = t.text;
-        g.fillText('x', x0 + colW / 2, y0 + rowH / 2);
-        g.fillStyle = color.f();
-        g.fillText('f(x)', x0 + colW * 1.5, y0 + rowH / 2);
-        rows.forEach((r, i) => {
-          const cy = y0 + (i + 1.5) * rowH;
-          g.font = `600 ${fs}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(fmt.num(r.x), x0 + colW / 2, cy);
-          g.fillStyle = r.x === 0 ? color.f() : t.text;
-          g.font = `${r.x === 0 ? 800 : 600} ${fs}px ${t.font}`;
-          g.fillText(fmt.num(r.y, 2), x0 + colW * 1.5, cy);
-          if (i > 0) {
-            g.font = `700 ${fs - 2}px ${t.font}`;
-            g.textAlign = 'left';
-            g.fillStyle = color.triangle();
-            g.fillText(`${p.m >= 0 ? '+' : '−'}${fmt.num(Math.abs(p.m), 2)}`, x0 + colW * 2 + 10, cy - rowH / 2);
-            g.textAlign = 'right';
-            g.fillStyle = t.muted;
-            g.fillText('+1', x0 - 6, cy - rowH / 2);
-            g.textAlign = 'center';
-          }
-        });
-        W.y = y0 + rowH * (rows.length + 1) + fs;
+      const cell = (value: string, x: number, y: number, c: string, weight = 600) => {
+        g.font = `${weight} ${fs}px ${t.font}`;
+        g.fillStyle = c;
+        g.fillText(value, x, y);
+      };
+      const nCols = horiz ? rows.length : 2;
+      const nRows = horiz ? 2 : rows.length + 1;
+      const head = horiz ? 40 : 0;
+      const colW = horiz ? Math.min(62, (R.w - head) / rows.length) : Math.min(84, (R.w - 80) / 2);
+      const rowH = horiz ? 26 : 23;
+      const x0 = horiz ? R.x + (R.w - head - colW * nCols) / 2 + head : R.x + (R.w - colW * 2) / 2;
+      const y0 = horiz ? R.y + 16 : R.y + 2;
+      const left = x0 - head;
+      const width = head + colW * nCols;
+      g.fillStyle = withAlpha(color.f(), 0.08);
+      g.fillRect(left, y0, width, rowH * nRows);
+      g.strokeStyle = withAlpha(t.text, 0.22);
+      g.lineWidth = 1;
+      g.strokeRect(left, y0, width, rowH * nRows);
+      g.beginPath();
+      for (let i = 1; i < nRows; i++) {
+        g.moveTo(left, y0 + i * rowH);
+        g.lineTo(left + width, y0 + i * rowH);
       }
+      for (let i = horiz ? 0 : 1; i < nCols; i++) {
+        g.moveTo(x0 + i * colW, y0);
+        g.lineTo(x0 + i * colW, y0 + nRows * rowH);
+      }
+      g.stroke();
+      if (horiz) {
+        cell('x', left + head / 2, y0 + rowH / 2, t.text, 700);
+        cell('f(x)', left + head / 2, y0 + rowH * 1.5, color.f(), 700);
+      } else {
+        cell('x', x0 + colW / 2, y0 + rowH / 2, t.text, 700);
+        cell('f(x)', x0 + colW * 1.5, y0 + rowH / 2, color.f(), 700);
+      }
+      rows.forEach((r, i) => {
+        const zero = r.x === 0;
+        const c = zero ? color.f() : t.text;
+        if (horiz) {
+          const cx = x0 + (i + 0.5) * colW;
+          cell(fmt.num(r.x), cx, y0 + rowH / 2, t.text);
+          cell(fmt.num(r.y, 2), cx, y0 + rowH * 1.5, c, zero ? 800 : 600);
+          if (i > 0) {
+            cell('+1', x0 + i * colW, y0 - 8, t.muted);
+            cell(step, x0 + i * colW, y0 + rowH * 2 + 11, color.triangle(), 700);
+          }
+        } else {
+          const cy = y0 + (i + 1.5) * rowH;
+          cell(fmt.num(r.x), x0 + colW / 2, cy, t.text);
+          cell(fmt.num(r.y, 2), x0 + colW * 1.5, cy, c, zero ? 800 : 600);
+          if (i > 0) {
+            cell('+1', x0 - 18, cy - rowH / 2, t.muted);
+            cell(step, x0 + colW * 2 + 22, cy - rowH / 2, color.triangle(), 700);
+          }
+        }
+      });
       g.restore();
-      W.para(tr('tabStart', { t: fmt.num(p.b, 2) }), color.f(), -1.5, 600);
-      W.para(ctx.t('tabHow'), t.muted, -2);
+    }
+
+    function drawTable(): void {
+      const t = th();
+      const rows = tableRows(p.m, p.b, -2, 6);
+      const horiz = !regions().wide;
+      drawSide([
+        {
+          title: `${ctx.t('tabT')}: ${eqText('f', p.m, p.b)}`,
+          color: color.f(),
+          figure: { height: () => (horiz ? 88 : (rows.length + 1) * 23 + 4), paint: (r) => paintTable(r, rows, horiz) },
+        },
+        {
+          title: ctx.t('tabCard'),
+          color: color.triangle(),
+          rows: [
+            { text: tr('tabStart', { t: fmt.num(p.b, 2) }), color: color.f() },
+            { text: ctx.t('tabHow'), muted: true, gap: 4 },
+          ],
+          optional: true,
+        },
+      ]);
 
       plot.resize();
       plot.begin();
@@ -653,17 +699,17 @@ export default defineSimulation({
       const sy = c.y[1] - c.y[0];
       plotC.setRange([c.x[0] - 0.09 * sx, c.x[1] + 0.03 * sx], [c.y[0] - 0.1 * sy, c.y[1] + 0.05 * sy]);
     }
-    function drawContext(g: CanvasRenderingContext2D, R: Rect): void {
+    function drawContext(g: CanvasRenderingContext2D, R: Rect, wide: boolean): void {
       const t = th();
       const c = ctxOf();
       const k = CKEY[c.id];
       const xs = csClamped();
       const y0 = contextValue(c, c.lines[0]!, xs);
       const val = (v: number) => (c.yDec === 2 ? fmt.fixed(v, 2) : fmt.num(v, c.yDec));
-      // Platz rechts für das kleine Bild
-      const narrow = !wide();
-      const picW = Math.min(narrow ? 96 : 130, R.w * 0.3);
-      const textR: Rect = { x: R.x, y: R.y, w: R.w - picW - 6, h: R.h };
+      const narrow = !wide;
+      // Rechts: Text oben, das Bild darunter füllt den Rest. Am Handy: Bild neben dem Text.
+      const picW = narrow ? Math.min(96, R.w * 0.3) : 0;
+      const textR: Rect = { x: R.x, y: R.y, w: narrow ? R.w - picW - 6 : R.w, h: R.h };
       const W2 = writer(g, textR);
       W2.line([{ s: ctx.t(k), c: color.f(), w: 800 }], 1);
       if (!narrow) W2.para(ctx.t(`${k}D`), t.text, -1.5);
@@ -680,8 +726,22 @@ export default defineSimulation({
         W2.para(tr(`${k}R`, { x: fmt.num(xs, 1), y: val(y0) }), color.zero(), -1.5, 700);
         if (c.id === 'candle') W2.para(tr('cCandleZ', { z: fmt.num(contextReach(c.lines[0]!, 0)!, 1) }), t.muted, -2.5);
       }
-      drawPicture(g, { x: R.x + R.w - picW - 12, y: R.y + 14, w: picW, h: Math.min(R.h - 28, narrow ? 130 : 170) }, xs);
-      if (c.id === 'taxi') drawTaxi(g, { x: R.x + 14, y: W2.y + 6, w: R.w - 28, h: R.y + R.h - 12 - (W2.y + 6) }, xs / c.x[1]);
+      const bottom = R.y + R.h - 12;
+      if (narrow) {
+        drawPicture(g, { x: R.x + R.w - picW - 12, y: R.y + 14, w: picW, h: Math.min(R.h - 28, 130) }, xs);
+        if (c.id === 'taxi') drawTaxi(g, { x: R.x + 14, y: W2.y + 6, w: R.w - 28, h: bottom - (W2.y + 6) }, xs / c.x[1]);
+      } else if (c.id === 'taxi') {
+        // Taxameter, darunter die Straße mit großem Foto
+        const top = W2.y + 4;
+        const meterH = 86;
+        drawPicture(g, { x: R.x + 14, y: top, w: R.w - 28, h: meterH }, xs);
+        drawTaxi(g, { x: R.x + 14, y: top + meterH + 10, w: R.w - 28, h: bottom - (top + meterH + 10) }, xs / c.x[1]);
+      } else if (c.id === 'tariff') {
+        drawPicture(g, { x: R.x + 14, y: W2.y + 4, w: R.w - 28, h: Math.min(130, bottom - W2.y - 4) }, xs);
+      } else {
+        const h = Math.min(260, bottom - (W2.y + 4));
+        drawPicture(g, { x: R.x + 14, y: bottom - h, w: R.w - 28, h }, xs);
+      }
 
       syncContextAxes();
       plotC.resize();
@@ -772,11 +832,12 @@ export default defineSimulation({
       const img = ctx.images.get('taxi');
       if (!img || area.h < 30) return;
       const crop: Rect = { x: 32, y: 52, w: 702, h: 278 };
-      const w = Math.round(Math.min(area.w * 0.6, (area.h - 6) * (crop.w / crop.h), 240));
+      const w = Math.round(Math.min(area.w * 0.82, (area.h - 6) * (crop.w / crop.h), 290));
       const h = Math.round((w * crop.h) / crop.w);
       if (w < 70) return;
       const t = th();
-      const ground = area.y + area.h - 4;
+      // Straße unter dem Wagen; mittig, wenn die Fläche viel höher als das Foto ist
+      const ground = area.h > h + 30 ? area.y + (area.h + h) / 2 : area.y + area.h - 4;
       g.save();
       g.strokeStyle = withAlpha(t.text, 0.18);
       g.lineWidth = 2;
@@ -913,29 +974,84 @@ export default defineSimulation({
     let target = targetLine(p.qn);
     let verdict: boolean | null = null;
     let score = { right: 0, all: 0 };
-    const verdictTw = new Tween(500, ease.outCubic);
+    const history: boolean[] = [];
     function check(): void {
       if (verdict !== null) return;
       verdict = hits(p.m, p.b, target);
       score = { right: score.right + (verdict ? 1 : 0), all: score.all + 1 };
+      history.push(verdict);
       ctx.announce(verdict ? ctx.t('quizOk') : tr('quizNo', { eq: eqText('f', target.m, target.t) }));
-      verdictTw.play();
       ctx.requestRender();
     }
-    function drawQuiz(g: CanvasRenderingContext2D, R: Rect): void {
+    /** Punktereihe der letzten Versuche. */
+    function paintDots(R: Rect): void {
+      const g = surface.g;
       const t = th();
-      const W = writer(g, R);
-      const read = p.qt === 'read';
-      W.para(ctx.t(read ? 'quizRead' : 'quizDraw'), color.f(), 1, 800);
-      if (!read) W.line([{ s: eqText('f', target.m, target.t), c: t.text, w: 800 }], 5);
-      W.gap(2);
-      if (verdict === null) W.para(ctx.t(read ? 'quizReadHow' : 'quizDrawHow'), t.muted, -2);
-      else {
-        const k = verdictTw.running ? 1 + 0.25 * (1 - verdictTw.value) : 1;
-        W.line([{ s: verdict ? ctx.t('quizOk') : tr('quizNo', { eq: eqText('f', target.m, target.t) }), c: verdict ? color.triangle() : color.g(), w: 800 }], 2 * k);
-        W.line([{ s: tr('quizYours', { eq: eqText('f', p.m, p.b) }), c: t.muted, w: 600 }], -2);
+      const n = 10;
+      const d = Math.min(20, (R.w - 9 * 4) / n);
+      const last = history.slice(-n);
+      for (let i = 0; i < n; i++) {
+        const x = R.x + d / 2 + i * (d + 4);
+        const y = R.y + d / 2 + 2;
+        g.beginPath();
+        g.arc(x, y, d / 2 - 1, 0, Math.PI * 2);
+        const ok = last[i];
+        if (ok === undefined) {
+          g.strokeStyle = withAlpha(t.text, 0.25);
+          g.lineWidth = 1.5;
+          g.stroke();
+          continue;
+        }
+        g.fillStyle = ok ? color.triangle() : color.g();
+        g.fill();
+        g.strokeStyle = t.bg;
+        g.lineWidth = 2;
+        g.lineCap = 'round';
+        g.beginPath();
+        const k = d * 0.18;
+        if (ok) {
+          g.moveTo(x - k, y);
+          g.lineTo(x - k * 0.2, y + k * 0.8);
+          g.lineTo(x + k * 1.1, y - k * 0.8);
+        } else {
+          g.moveTo(x - k, y - k);
+          g.lineTo(x + k, y + k);
+          g.moveTo(x + k, y - k);
+          g.lineTo(x - k, y + k);
+        }
+        g.stroke();
       }
-      if (score.all) W.line([{ s: tr('quizScore', { k: score.right, n: score.all }), c: t.muted, w: 600 }], -2);
+    }
+
+    function quizCards(): Card[] {
+      const read = p.qt === 'read';
+      const task: Row[] = [{ text: ctx.t(read ? 'quizRead' : 'quizDraw'), bold: true, big: read }];
+      if (!read) task.push({ text: keep(eqText('f', target.m, target.t)), color: color.f(), big: true, gap: 2 });
+      if (verdict !== null) {
+        task.push({ text: verdict ? ctx.t('quizOk') : tr('quizNo', { eq: keep(eqText('f', target.m, target.t)) }), color: verdict ? color.triangle() : color.g(), bold: true, big: verdict, gap: 6 });
+        task.push({ text: tr('quizYours', { eq: keep(eqText('f', p.m, p.b)) }), muted: true });
+      }
+      return [
+        { title: tr('cardTask', { n: p.qn }), color: color.f(), rows: task },
+        {
+          title: ctx.t('cardSteps'),
+          color: color.triangle(),
+          rows: [{ text: ctx.t(read ? 'stepRead1' : 'stepDraw1') }, { text: ctx.t(read ? 'stepRead2' : 'stepDraw2'), gap: 4 }],
+          optional: true,
+        },
+        {
+          title: ctx.t('cardScore'),
+          color: color.zero(),
+          rows: [{ text: score.all ? tr('quizScore', { k: score.right, n: score.all }) : ctx.t('scoreNone'), muted: true }],
+          figure: { height: () => 24, paint: paintDots },
+        },
+      ];
+    }
+
+    function drawQuiz(): void {
+      const t = th();
+      const read = p.qt === 'read';
+      drawSide(quizCards());
 
       plot.resize();
       plot.begin();
@@ -968,7 +1084,9 @@ export default defineSimulation({
       if (p.mode === 'context') return;
       if (p.mode === 'explore') return plot.setRange([-10, 10], [-7, 7]);
       // gewünschter Bereich; bei gleichen Einheiten bestimmt die knappere Richtung den Maßstab
-      const [xr, yr] = p.mode === 'points' ? [9.5, 6.8] : p.mode === 'table' ? [4.5, 4.5] : [6.5, 5.5];
+      // Wertetabelle: alle Punkte der Tabelle ins Bild nehmen
+      const tableY = p.mode === 'table' ? Math.max(4.5, ...tableRows(p.m, p.b, -2, 6).map((r) => Math.abs(r.y) + 0.6)) : 0;
+      const [xr, yr] = p.mode === 'points' ? [9.5, 6.8] : p.mode === 'table' ? [4.5, tableY] : [6.5, 5.5];
       const reg = mainRegion();
       const k = Math.min(reg.w / (2 * xr), reg.h / (2 * yr));
       const hx = reg.w / (2 * k);
@@ -1011,15 +1129,14 @@ export default defineSimulation({
         if (p.mode === 'explore') {
           plot.resize();
           drawExplore();
-        } else {
+          drawSide(exploreCards());
+        } else if (p.mode === 'context') {
           const R = regions();
           drawCard(g, R.card, th());
-          if (p.mode === 'points') drawPoints(g, R.card);
-          else if (p.mode === 'table') drawTable(g, R.card);
-          else if (p.mode === 'context') drawContext(g, R.card);
-          else drawQuiz(g, R.card);
-        }
-        if (verdictTw.running) ctx.requestRender();
+          drawContext(g, R.card, R.wide);
+        } else if (p.mode === 'points') drawPoints();
+        else if (p.mode === 'table') drawTable();
+        else drawQuiz();
       },
 
       resetView: () => {
