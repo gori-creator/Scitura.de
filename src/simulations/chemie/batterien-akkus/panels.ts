@@ -80,6 +80,8 @@ export interface DischargeChartOptions {
   lang: Lang;
   fmt: (v: number, d: number) => string;
   hideEnd: boolean;
+  /** Erwarteter Verlauf als blasse Vorschau (nur am Anfang, nicht bei Aufgaben). */
+  preview?: [number, number][];
 }
 
 /** Entladekurve U(Q) mit Entladeschluss, Ruhespannung und gemerkten Kurven. */
@@ -127,6 +129,7 @@ export function drawDischargeChart(g: CanvasRenderingContext2D, t: Theme, r: Box
     fmtX: (v) => o.fmt(v, xMax < 3 ? 1 : 0),
     fmtY: (v) => o.fmt(v, top - yMin < 1 ? 2 : 1),
     hLines: [{ y: b.cutoff, label: de ? 'Entladeschluss' : 'cut-off', color: t.series[1]! }],
+    preview: o.preview ? { points: o.preview, color: t.series[0]!, label: de ? 'Vorschau' : 'preview' } : undefined,
     head: last ? { x: last[0], y: last[1], color: t.series[0]! } : undefined,
   });
   if (o.run.done && !o.hideEnd) {
@@ -220,12 +223,17 @@ export function drawChargeChart(g: CanvasRenderingContext2D, t: Theme, r: Box, o
           : de
             ? 'voll – Ladegerät schaltet ab'
             : 'full – charger switches off';
-  subText(g, phase, r.x + r.w - 16, r.y + h1 + gap + 16, {
+  // Passt der Text nicht neben den Diagrammtitel (Handy), steht er unten links neben der Zeitachse
+  g.save();
+  g.font = `700 11.5px ${t.font}`;
+  const beside = g.measureText(phase).width < r.w - 150;
+  g.restore();
+  subText(g, phase, beside ? r.x + r.w - 16 : r.x + 14, beside ? r.y + h1 + gap + 16 : r.y + r.h - 9, {
     size: 11.5,
     family: t.font,
     weight: 700,
     color: o.state.phase === 'gas' ? t.series[1]! : t.text,
-    align: 'right',
+    align: beside ? 'right' : 'left',
     halo: cardFill(t),
     haloWidth: 3,
   });
