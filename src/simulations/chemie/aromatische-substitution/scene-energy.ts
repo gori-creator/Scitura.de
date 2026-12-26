@@ -76,7 +76,17 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     if (it.id !== 'sub') v.hit(`ep-${it.id}`, { x: lx - 4, y: ly - 4, w: w, h: 24 }, it.text);
     lx += w + 10;
   });
-  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 48 };
+  // Namen in einer eigenen Zeile unterhalb der Achse; passt einer nicht in seine Spalte,
+  // wird er auf zwei Zeilen verteilt (Handy, Englisch) und das Diagramm etwas niedriger
+  const states = main.filter((stage) => stage.kind === 'state' && stage.label);
+  const step = (c.w - 62) / states.length;
+  const names = states.map((stage) => {
+    const name = loc(v, stage.label!);
+    const size = measure(v, name, 12, 500) <= step - 5 ? 12 : 11;
+    return { size, lines: wrap(v, name, step - 5, size, 500) };
+  });
+  const extra = 13 * (Math.max(...names.map((n) => n.lines.length)) - 1);
+  const pr: Rect = { x: c.x + 8, y: ly + 26, w: c.w - 16, h: c.y + c.h - ly - 48 - extra };
   const at = drawProfile(v, pr, {
     stages: main,
     second: second ?? undefined,
@@ -87,14 +97,9 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
     hitPrefix: 'pf',
     selected: s.selectedSecond ? null : s.selected,
   });
-  // Namen in einer eigenen Zeile unterhalb der Achse.
-  const states = main.filter((stage) => stage.kind === 'state' && stage.label);
   const xStart = pr.x + 30;
-  const step = (pr.w - 46) / states.length;
-  states.forEach((stage, i) => {
-    const name = loc(v, stage.label!);
-    const size = Math.max(10, Math.min(12, 12 * (step - 5) / measure(v, name, 12, 500)));
-    label(v, name, xStart + step * (i + 0.5), pr.y + pr.h + 4, { size, align: 'center', color: v.th.text });
+  names.forEach(({ size, lines }, i) => {
+    lines.forEach((ln, k) => label(v, ln, xStart + step * (i + 0.5), pr.y + pr.h + 3 + k * 13, { size, align: 'center', color: v.th.text }));
   });
   // Tippflächen für den zweiten Weg (nur dort, wo er abweicht)
   if (second) {
@@ -127,7 +132,9 @@ function drawProfileCard(v: View, c: Rect, s: EnergyState): void {
   if (s.numbers && !s.simple && pr.w >= 420) {
     const ea = activationEnergy(main);
     const p = at(1);
-    label(v, v.tr('eEa', { e: v.fmt.num(ea, 0) }), p.x - 14, p.y - 2, { size: 11.5, align: 'right', color: v.th.series[0], halo: true });
+    // über dem Maximum (samt ‡): links davon läge die Schrift auf der ansteigenden Kurve
+    const eaText = v.tr('eEa', { e: v.fmt.num(ea, 0) });
+    label(v, eaText, Math.max(p.x, pr.x + 40 + measure(v, eaText, 11.5) / 2), p.y - 24, { size: 11.5, align: 'center', color: v.th.series[0], halo: true });
     if (second && s.path === 'kat') {
       const q = at(1, true);
       label(v, v.tr('eEa', { e: v.fmt.num(activationEnergy(second), 0) }), q.x + 14, q.y - 4, { size: 11.5, color: v.th.series[4], halo: true });
