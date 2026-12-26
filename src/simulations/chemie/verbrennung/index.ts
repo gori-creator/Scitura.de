@@ -39,6 +39,7 @@ export default defineSimulation({
   layout: { aspect: 1.65, aspectNarrow: 0.5 },
   // Foto des Bunsenbrenners (Runde 18); das Luftloch und die Flamme bleiben gezeichnet
   images: {
+    bench: 'labortisch.webp',
     bunsenbrenner: 'bunsenbrenner.webp',
     kerze: 'kerze.webp',
     syringe: 'kolbenprober.webp',
