@@ -625,7 +625,10 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
     if (measure(v, head, 11.5) + measure(v, bal, 11.5) + 12 > w) y += 16;
     label(v, bal, x0 + w, y + 6, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[3] });
     y += 20;
-    y += paragraph(v, equationText(eq), x0, y, w, { size: 13, weight: 600, maxLines: 2 }) + 6;
+    // Umlagerung (π- → σ-Komplex): links und rechts dieselben Teilchen, dann nur einmal nennen
+    const sides = eq.split('->').map((side) => side.trim());
+    const shown = sides.length === 2 && sides[0] === sides[1] ? sides[0]! : eq;
+    y += paragraph(v, equationText(shown), x0, y, w, { size: 13, weight: 600, maxLines: 2 }) + 6;
   }
   if (!s.simple && y < c.y + c.h - 50) {
     label(v, loc(v, rx.conditions), x0, y + 6, { size: 11.5, color: v.th.muted });

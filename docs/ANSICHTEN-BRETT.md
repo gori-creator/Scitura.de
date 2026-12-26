@@ -25,12 +25,12 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `alkane` | C | Molekül klein auf weißer Fläche, keine Karten · Ü | Großes Kugelmodell als Blickfang, Steckbrief und Diagramm in Karten, Alltagsfotos | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkene-alkine` | C | Kleine Gläser, viel weiße Fläche, keine Karten · Ü | Wie alkane; Bromwasser-Probe auf dem Labortisch | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkohole` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
-| `aromatische-substitution` | B | Ansicht 4: Text liegt auf dem Foto und ist schlecht lesbar | Text in eine Karte neben die Szene | offen | |
+| `aromatische-substitution` | B | Ansicht 4: Text liegt auf dem Foto und ist schlecht lesbar | Text in eine Karte neben die Szene | fertig auf `ansicht/aromaten` | |
 | `arzneimittel` | B | Karten in Ansicht 2 und 3 halb leer | Inhalt größer, Platz nutzen | offen | |
 | `atombau` | A | – | – | bleibt | |
 | `atomspektren` | B | Rechte Seite in Ansicht 2 und 3 halb leer, eine Beschriftung überdeckt · Ü | Platz nutzen, Text freistellen | offen | |
 | `batterien-akkus` | B | Textkarten halb leer, Diagramm am Anfang leer | Blasse Vorschaukurve, Karten passend zum Inhalt | offen | |
-| `benzol-mesomerie` | B | Ansicht 4: Text liegt auf dem Foto | Text in eine Karte | offen | |
+| `benzol-mesomerie` | B | Ansicht 4: Text liegt auf dem Foto | Text in eine Karte | fertig auf `ansicht/aromaten` | |
 | `boden` | B | Ionen überdecken sich nach einigen Klicks | Abstände | offen | |
 | `brennstoffzelle` | B | Beschriftung oben angeschnitten, Karte halb leer | Beschriftung und Karte ordnen | offen | |
 | `carbonsaeuren` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
@@ -61,7 +61,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | offen | |
 | `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `kohlenstoffkreislauf` | C | Kästchen mit Pfeilen statt Landschaft · Ü | Landschaft mit vorhandenen Fotos der Speicher | fertig auf `ansicht/kreislauf` | |
-| `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
+| `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | fertig auf `ansicht/aromaten` | |
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig auf `ansicht/stoffmenge` | |
 | `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | offen | |
 | `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | offen | |
