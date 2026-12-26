@@ -39,7 +39,9 @@ export function text(v: V, s: string, x: number, y: number, o: { color?: string;
 /** Zeilen umbrechen (Schrift muss gesetzt sein) */
 export function wrapLines(g: CanvasRenderingContext2D, t: string, maxW: number): string[] {
   const out: string[] = [];
-  for (const pa of t.split('\n')) {
+  // Zahl und Einheit bleiben zusammen
+  const tied = t.replace(/(\d) (%|°C|kmol|kg|g\/mol|MJ)/g, '$1\u00a0$2');
+  for (const pa of tied.split('\n')) {
     let line = '';
     for (const word of pa.split(' ')) {
       const next = line ? `${line} ${word}` : word;
@@ -66,6 +68,70 @@ export interface Row {
 }
 
 const PAD = 14;
+
+/** Ausschnitt der freigestellten Fotos ohne den leeren Rand (Bildpixel: x, y, Breite, Höhe) */
+const CUT: Record<string, [number, number, number, number]> = {
+  kalkofen: [178, 25, 156, 461],
+  hochofen: [41, 25, 302, 461],
+  tauscher: [32, 41, 576, 237],
+  kalkstein: [64, 77, 384, 357],
+  branntkalk: [11, 73, 489, 366],
+  erz: [8, 53, 367, 278],
+  eisen: [9, 84, 382, 131],
+  kupfer: [9, 82, 382, 136],
+};
+
+/** Stellt ein Foto mit der Unterkante auf `base`, höchstens `maxW` × `maxH` groß; liefert die Größe oder null ohne Foto */
+export function stand(v: V, key: string, cx: number, base: number, maxW: number, maxH: number): { w: number; h: number } | null {
+  const img = v.image(key);
+  const c = CUT[key];
+  if (!img || !c) return null;
+  const k = Math.min(maxW / c[2], maxH / c[3]);
+  const w = c[2] * k;
+  const h = c[3] * k;
+  const g = v.g;
+  g.save();
+  // weicher Schatten auf dem Boden
+  g.fillStyle = withAlpha('#0b1220', v.th.dark ? 0.45 : 0.16);
+  g.beginPath();
+  g.ellipse(cx, base - 1, w * 0.54, Math.max(4, w * 0.045), 0, 0, Math.PI * 2);
+  g.fill();
+  g.drawImage(img, c[0], c[1], c[2], c[3], cx - w / 2, base - h, w, h);
+  g.restore();
+  return { w, h };
+}
+
+/** Beschriftung auf Plakette */
+export function pill(v: V, s: string, cx: number, cy: number, o: { color?: string; size?: number } = {}): void {
+  const g = v.g;
+  const size = o.size ?? 13;
+  g.save();
+  g.font = font(v, size, 700);
+  const w = g.measureText(s).width + size * 1.2;
+  roundRect(g, cx - w / 2, cy - size * 0.85, w, size * 1.7, size * 0.85);
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  g.fill();
+  g.strokeStyle = withAlpha(v.th.text, 0.15);
+  g.lineWidth = 1;
+  g.stroke();
+  g.restore();
+  text(v, s, cx, cy + 0.5, { size, weight: 700, color: o.color, align: 'center', base: 'middle' });
+}
+
+/** Karte mit Hallenboden, auf dem Anlagen und Stoffe stehen */
+export function floorCard(v: V, x: number, y: number, w: number, h: number, floor: number, accent?: string): void {
+  const g = v.g;
+  drawCard(g, { x, y, w, h }, v.th, accent);
+  g.save();
+  roundRect(g, x, y, w, h, 12);
+  g.clip();
+  const grad = g.createLinearGradient(0, floor, 0, y + h);
+  grad.addColorStop(0, v.th.dark ? '#2b3646' : '#d5dce5');
+  grad.addColorStop(1, v.th.dark ? '#1a2230' : '#eef2f6');
+  g.fillStyle = grad;
+  g.fillRect(x + 1, floor, w - 2, y + h - floor - 1);
+  g.restore();
+}
 
 /** Zierfoto unter dem Titel einer Textkarte (nur Anschauung, nie eine berechnete Größe) */
 export interface CardPhoto {
