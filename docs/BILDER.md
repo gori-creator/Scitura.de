@@ -7897,6 +7897,36 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Stoffmenge, Konzentration, molares Volumen
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Proben selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/stoffmenge/labortisch.webp` | „Wiegen statt Zählen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `eisen` | `src/assets/sims/stoffmenge/probe-eisen.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-eisen.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/stoffmenge/probe-kupfer.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
+| `aluminium` | `src/assets/sims/stoffmenge/probe-aluminium.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-aluminium.webp`, Prompt dort |
+| `gold` | `src/assets/sims/stoffmenge/probe-gold.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-gold.webp`, Prompt dort |
+| `kohlenstoff` | `src/assets/sims/stoffmenge/probe-graphit.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-graphit.webp`, Prompt dort |
+| `schwefel` | `src/assets/sims/stoffmenge/probe-schwefel.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-schwefel.webp`, Prompt dort |
+| `kochsalz` | `src/assets/sims/stoffmenge/probe-kochsalz.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `zucker` | `src/assets/sims/stoffmenge/probe-zucker.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-zucker.webp`, Prompt dort |
+| `bench` | `src/assets/sims/konzentration/labortisch.webp` | „Lösung ansetzen“ und „Verdünnen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/molares-volumen/labortisch.webp` | „Gas wiegen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `sky` | `src/assets/sims/molares-volumen/himmel-huegel.webp` | „1 mol Gas im Ballon“, Hintergrund | Kopie aus `src/assets/sims/dichte-auftrieb/himmel-huegel.webp`, Prompt dort |
+## Schönere Ansichten: saure und alkalische Lösungen, Neutralisation
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und Geräte selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/saeuren-laugen/labortisch.webp` | „Lösungen testen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/saeuren-laugen/staender-5.webp` | „Lösungen testen“, Ständer mit fünf Löchern | aus `src/assets/sims/aromatische-substitution/staender.webp` auf fünf Löcher gekürzt, Prompt dort |
+| `bench` | `src/assets/sims/neutralisation/labortisch.webp` | „Versuch“ und „Salze“, Hintergrund | wie oben |
+| `stand` | `src/assets/sims/neutralisation/stativ.webp` | „Versuch“, Halter der Bürette | Kopie aus `src/assets/sims/titration/stativ.webp`, Prompt dort |
+| `stirrer` | `src/assets/sims/neutralisation/magnetruehrer.webp` | „Versuch“, unter dem Kolben | Kopie aus `src/assets/sims/titration/magnetruehrer.webp`, Prompt dort |
+| `salz` | `src/assets/sims/neutralisation/kochsalz.webp` | „Salze“, nur bei Natriumchlorid | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
 ## Schönere Ansichten: Elektronenpaarbindung
 
 Alle Fotos sind optional; fehlt eines, bleibt die Karte mit dem Text stehen.
