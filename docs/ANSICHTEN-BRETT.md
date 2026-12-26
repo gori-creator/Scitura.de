@@ -229,8 +229,8 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `kugeln` | A | – | – | – | |
 | `kurvendiskussion` | A | – | – | – | |
 | `lage-abstaende` | A | – | – | – | |
-| `lgs-grafisch` | C | Nur der Graph | Karte mit Rechnung und Probe, Alltagsbeispiel | offen | |
-| `lineare-funktion` | C | Erkunden nur Graph, Karten sonst halb leer | Karte mit Steigung und Achsenabschnitt, Karten passend zum Inhalt | offen | |
+| `lgs-grafisch` | C | Nur der Graph | Karte mit Rechnung und Probe, Alltagsbeispiel | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
+| `lineare-funktion` | C | Erkunden nur Graph, Karten sonst halb leer | Karte mit Steigung und Achsenabschnitt, Karten passend zum Inhalt | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `logarithmus` | A | – | – | – | |
 | `massstab` | A | – | – | – | |
 | `matrix-abbildungen` | A | – | – | – | |
@@ -250,14 +250,14 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `pyramide-kegel-kugel` | A | – | – | – | |
 | `pythagoras` | C | Figur ohne Karten, links und rechts leer; Übung und Anwendung schlicht | Rechnung und Merksatz in Karten, Anwendungen als echte Szene | offen | |
 | `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | offen | |
-| `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | offen | |
+| `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `quadratwurzel` | A | – | – | – | |
 | `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | offen | |
 | `rotationskoerper` | A | – | – | – | |
 | `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | offen | |
 | `signifikanztest` | A | – | – | – | |
 | `sin-cos-tan-dreieck` | A | – | – | – | |
-| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | offen | |
+| `sinusfunktion` | C | Nur der Graph | Karte mit Kenngrößen und ein echtes Beispiel (Riesenrad, Ton) | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `sinussatz-kosinussatz` | A | – | – | – | |
 | `skalar-vektorprodukt` | A | – | – | – | |
 | `spiegelung` | A | – | – | – | |
