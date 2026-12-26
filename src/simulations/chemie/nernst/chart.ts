@@ -293,6 +293,11 @@ export function drawChart(g: CanvasRenderingContext2D, r: Box, o: ChartOptions):
       // ganz oben rechts: links neben den Punkt (unter ihm läuft die steigende Gerade)
       const ly = !above && alignR && py <= top + 24 ? py - 2 : py + (above ? -14 : 14);
       placed.push({ x: x0, y: ly, w: lw });
+      // Plakette: Geraden und Marken laufen nicht durch den Text
+      g.save();
+      g.fillStyle = withAlpha(t.bg, 0.92);
+      g.fillRect(x0 - 3, ly - 8, lw + 6, 16);
+      g.restore();
       subText(g, p.label, lx, ly, {
         size: 11.5,
         family: t.font,

@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, drawCard, Surface, TapTarget, subText } from '../../../sim-core';
 import { formatSci, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawChart, type ChartPoint, type ChartSeries } from './chart';
 import {
@@ -549,10 +549,22 @@ export default defineSimulation({
       card(g, t, b.card, de ? 'Nernst-Gleichung' : 'Nernst equation', halfCellLines(panelContext(t), o, c, E, hideE, fitLine(allPoints()), ctx.isHidden('z')));
     }
 
+    /** Karte über die ganze Fläche der Lupe (nicht nur um die Überschrift). */
+    function lensCard(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, r: number) {
+      drawCard(g, box, t);
+      if (r < 60) {
+        const rc = redoxRoleColors(t);
+        const style = { size: 11.5, family: t.font, weight: 700, align: 'left' as const, baseline: 'middle' as const };
+        const w = subText(g, de ? '→ Auflösen' : '→ dissolving', box.x + 14, box.y + 37, { ...style, color: rc.ox });
+        subText(g, de ? '← Abscheiden' : '← depositing', box.x + 30 + w, box.y + 37, { ...style, color: rc.red });
+      }
+      subText(g, de ? 'Teilchen-Lupe (Modell)' : 'Particle lens (model)', box.x + 14, box.y + 18, { size: 13, family: t.font, weight: 700, color: t.text, align: 'left', baseline: 'middle' });
+    }
+
     /** Lupe(n) in einer Karte zeichnen; Unterschriften darunter. */
     function drawLensBox(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, o: PairOption, logC: number, logRef: number, net: number, title: string) {
-      drawLinesCard(g, t, box, de ? 'Teilchen-Lupe (Modell)' : 'Particle lens (model)', []);
       const r = Math.max(30, Math.min(box.w * 0.32, (box.h - 104) / 2));
+      lensCard(g, t, box, r);
       const cx = box.x + box.w / 2;
       const cy = box.y + 48 + r + 16;
       const cap = drawElectrodeLens(g, { x: cx, y: cy, r, theme: t, lang, symbol: o.electrode === 'Pt' ? 'Pt' : o.red.text, ionText: o.ox.text, z: o.cell.z, logC, logCRef: logRef, net, time, title });
@@ -608,8 +620,8 @@ export default defineSimulation({
       });
 
       if (p.lens) {
-        drawLinesCard(g, t, b.chart, de ? 'Teilchen-Lupe (Modell)' : 'Particle lens (model)', []);
         const r = Math.max(26, Math.min(b.chart.w * 0.21, (b.chart.h - 120) / 2));
+        lensCard(g, t, b.chart, r);
         const running = concRunning() && concRun.ne > 0;
         for (const side of ['left', 'right'] as const) {
           const cx = b.chart.x + b.chart.w * (side === 'left' ? 0.27 : 0.73);

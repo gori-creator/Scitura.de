@@ -7,7 +7,7 @@
  * Daraus folgt: Je verdünnter die Lösung, desto mehr Elektronen bleiben
  * zurück, desto negativer die Elektrode.
  */
-import { drawArrowHead, mixColor, subText, withAlpha } from '../../../sim-core';
+import { drawArrowHead, mixColor, roundRect, subText, withAlpha } from '../../../sim-core';
 import { atomColorsFor, drawSpecies, drawSphere, drawSphereShadow, metalSurfaceColor, redoxRoleColors, type ChemTheme } from '../../../sim-core/chem';
 import type { Lang } from './util';
 
@@ -194,7 +194,18 @@ export function drawElectrodeLens(g: CanvasRenderingContext2D, o: LensOptions): 
     g.stroke();
     g.restore();
     drawArrowHead(g, to, yy, toRight ? 0 : Math.PI, head, color);
-    subText(g, label, (x1 + x2) / 2, yy - 6 - w, { size: Math.max(11, r * 0.085), family: t.font, weight: 700, color, halo: t.bg, haloWidth: 3 });
+    // Kleine Lupe: die Namen stehen als Legende auf der Karte (sonst verdecken sie die Teilchen)
+    if (r < 60) return;
+    // Plakette, damit die Beschriftung nicht auf den Teilchen steht
+    const size = Math.max(11, r * 0.085);
+    g.save();
+    g.font = `700 ${size}px ${t.font}`;
+    const lw = g.measureText(label).width + 10;
+    g.fillStyle = withAlpha(t.bg, 0.94);
+    roundRect(g, (x1 + x2) / 2 - lw / 2, yy - 6 - w - size / 2 - 3, lw, size + 6, 6);
+    g.fill();
+    g.restore();
+    subText(g, label, (x1 + x2) / 2, yy - 6 - w, { size, family: t.font, weight: 700, color, baseline: 'middle' });
   };
   arrow(y - r * 0.52, true, 1.5 + 5 * rates.dissolve, rc.ox, de ? 'Auflösen' : 'dissolving');
   arrow(y + r * 0.12, false, 1.5 + 5 * rates.deposit, rc.red, de ? 'Abscheiden' : 'depositing');
