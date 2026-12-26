@@ -7892,6 +7892,15 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 - `src/assets/sims/aggregatzustaende/heizruehrer.webp` – Kopie aus `src/assets/sims/polymerisation/`, Prompt dort.
 - `src/assets/sims/luft/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
 - `src/assets/sims/luft/himmel-huegel.webp` – Kopie aus `src/assets/sims/dichte-auftrieb/`, Prompt dort.
+## Schönere Ansichten: Elektronenpaarbindung
+
+Alle Fotos sind optional; fehlt eines, bleibt die Karte mit dem Text stehen.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `eis` | `src/assets/sims/elektronenpaarbindung/eiswuerfel.webp` | Ansicht „Stoffe“, Karte Molekülsubstanz | Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp`, Prompt dort |
+| `salz` | `src/assets/sims/elektronenpaarbindung/kochsalz.webp` | Karte Salz | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/elektronenpaarbindung/kupfer.webp` | Karte Metall | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
 ## Schönere Ansichten: Kohlenstoffkreislauf
 
 - `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
