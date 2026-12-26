@@ -114,7 +114,7 @@ function chart(v: BioView, r: Rect, sticks: Stick[], s: PotatoState): void {
     g.arc(X(fit.zero), Y(0), 5, 0, Math.PI * 2);
     g.fill();
     const name = T(v, `isotonisch ≈ ${v.fmt.num(fit.zero, 2)} mol/L`, `isotonic ≈ ${v.fmt.num(fit.zero, 2)} mol/L`);
-    label(v, name, Math.min(X(fit.zero) + 8, p.x + p.w - measure(v, name, 12.5, 700)), Y(9), { size: 12.5, weight: 700, color: th.series[4], halo: true });
+    label(v, name, Math.min(X(fit.zero) + 8, p.x + p.w - 14 - measure(v, name, 12.5, 700)), Y(9), { size: 12.5, weight: 700, color: th.series[4], halo: true });
   }
 }
 

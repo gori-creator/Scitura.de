@@ -203,10 +203,11 @@ function explain(v: BioView, r: Rect, s: ParticleState): void {
           T(v, `Auf der verdünnten Seite (${lower}) treffen mehr Wasserteilchen die Poren. Netto wandert Wasser zur höheren Konzentration.`, `On the dilute side (${lower}) more water particles hit the pores. On balance water moves to the higher concentration.`),
           T(v, 'Die gelösten Teilchen kommen nicht durch.', 'The dissolved particles cannot pass.'),
         ];
-  const need = textCardHeight(v, r.w, body) + (same ? 0 : 30);
+  const need = textCardHeight(v, r.w, body) + (same || settled ? 0 : 30);
   const box = { ...r, h: Math.min(r.h, need) };
   textCard(v, box, T(v, 'Was passiert?', 'What happens?'), body, th.series[5]!);
-  if (box.h >= need && !same) {
+  // Im Gleichgewicht gibt es kein Netto, also auch keinen Netto-Pfeil.
+  if (box.h >= need && !same && !settled) {
     const y = box.y + box.h - 20;
     const dir = ch.cr > ch.cl ? 1 : -1;
     arrow(v, r.x + r.w / 2 - 40 * dir, y, r.x + r.w / 2 + 40 * dir, y, bioColors(th).water, 5);
