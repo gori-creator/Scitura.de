@@ -1701,6 +1701,8 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+| kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
+| kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
@@ -7886,6 +7888,59 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Aggregatzustände und Luft
+
+- `src/assets/sims/aggregatzustaende/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/aggregatzustaende/heizruehrer.webp` – Kopie aus `src/assets/sims/polymerisation/`, Prompt dort.
+- `src/assets/sims/luft/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/luft/himmel-huegel.webp` – Kopie aus `src/assets/sims/dichte-auftrieb/`, Prompt dort.
+## Schönere Ansichten: Prinzip von Le Chatelier und Entropie
+
+- `src/assets/sims/le-chatelier/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/le-chatelier/kolbenprober.webp` – Kopie aus `src/assets/sims/katalyse/`, Prompt dort.
+- `src/assets/sims/le-chatelier/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
+- `src/assets/sims/entropie/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/entropie/graphit.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kochsalz.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/wasser.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/ethanol.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eisen.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/blech-silber.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/natrium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/magnesiumoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/branntkalk.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kupfersulfat.webp` – Kopie aus `src/assets/sims/fotometrie/`, Prompt dort.
+- `src/assets/sims/entropie/ammoniumnitrat.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kaeltekompresse.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kochtopf.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eiswuerfel.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/kalkschachtofen.webp` – Kopie aus `src/assets/sims/technische-verfahren/`, Prompt dort.
+- `src/assets/sims/entropie/gasflamme.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/traubenzucker.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/thermit.webp` – Kopie aus `src/assets/sims/reaktionsgleichung/`, Prompt dort.
+- `src/assets/sims/entropie/kalkstein.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/aluminium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/eisenoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/reaktor.webp` – Kopie aus `src/assets/sims/haber-bosch/`, Prompt dort.
+## Schönere Ansichten: Stoffmenge, Konzentration, molares Volumen
+
+Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Proben selbst.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `bench` | `src/assets/sims/stoffmenge/labortisch.webp` | „Wiegen statt Zählen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `eisen` | `src/assets/sims/stoffmenge/probe-eisen.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-eisen.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/stoffmenge/probe-kupfer.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
+| `aluminium` | `src/assets/sims/stoffmenge/probe-aluminium.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-aluminium.webp`, Prompt dort |
+| `gold` | `src/assets/sims/stoffmenge/probe-gold.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-gold.webp`, Prompt dort |
+| `kohlenstoff` | `src/assets/sims/stoffmenge/probe-graphit.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-graphit.webp`, Prompt dort |
+| `schwefel` | `src/assets/sims/stoffmenge/probe-schwefel.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-schwefel.webp`, Prompt dort |
+| `kochsalz` | `src/assets/sims/stoffmenge/probe-kochsalz.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `zucker` | `src/assets/sims/stoffmenge/probe-zucker.webp` | „Wiegen statt Zählen“, Probe auf der Waage | Kopie aus `src/assets/sims/stoffeigenschaften/probe-zucker.webp`, Prompt dort |
+| `bench` | `src/assets/sims/konzentration/labortisch.webp` | „Lösung ansetzen“ und „Verdünnen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/molares-volumen/labortisch.webp` | „Gas wiegen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `sky` | `src/assets/sims/molares-volumen/himmel-huegel.webp` | „1 mol Gas im Ballon“, Hintergrund | Kopie aus `src/assets/sims/dichte-auftrieb/himmel-huegel.webp`, Prompt dort |
 ## Schönere Ansichten: saure und alkalische Lösungen, Neutralisation
 
 Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Ständer und Geräte selbst.

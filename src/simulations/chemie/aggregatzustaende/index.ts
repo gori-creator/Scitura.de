@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawSphere, ParticleBox, type ChemTheme } from '../../../sim-core/chem';
+import { beakerProfile, drawCrystalSolid, drawLabBench, drawMagneticStirrer, drawModelStage, drawSphere, drawVessel, ParticleBox, type ChemTheme } from '../../../sim-core/chem';
 import {
   atTransition,
   checkTask,
@@ -28,12 +28,12 @@ type Mode = 'stoff' | 'vergleich' | 'uebergaenge' | 'ueben';
 
 /** Teilchenkasten in Modelleinheiten */
 const W0 = 300;
-const H0 = 200;
-const R = 9;
+const H0 = 170;
+const R = 10;
 const N = 36;
 const COLS = 9;
 const GAP = 2 * R + 1;
-const LIQ_H = 58;
+const LIQ_H = 64;
 
 /**
  * Teilchenmodell und Aggregatzustände: Stoff erwärmen und abkühlen, Stoffe vergleichen,
@@ -43,9 +43,11 @@ export default defineSimulation({
   id: 'aggregatzustaende',
   animated: true,
   animatedIf: (v) => v.mode === 'stoff' || v.mode === 'uebergaenge',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.54 },
   // Fotos (Runde 20): Stoff im Alltag in der Stoffkarte, Beispiel zum Übergang in der Übergangskarte
   images: {
+    bench: 'labortisch.webp',
+    plate: 'heizruehrer.webp',
     wasser: 'wasser.webp',
     ethanol: 'ethanol.webp',
     gasflasche: 'gasflasche-klein.webp',
@@ -166,6 +168,45 @@ export default defineSimulation({
     const wideOf = (w: number, h: number) => w >= 600 && w / h >= 1.1;
     const stateColor = (s: State) => (s === 'solid' ? th().series[0]! : s === 'liquid' ? th().series[2]! : th().series[3]!);
 
+    /** Schriftgröße, bei der die Zeile in maxW passt (mindestens 11 px) */
+    function fitText(s: string, size: number, maxW: number): number {
+      const g = surface.g;
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      g.restore();
+      return w > maxW ? Math.max(11, (size * maxW) / w) : size;
+    }
+
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? fitText(s, o.size ?? 13, o.maxW) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
     /* -------------------------------------------------------------- */
     /* Teilchen                                                       */
     /* -------------------------------------------------------------- */
@@ -215,19 +256,16 @@ export default defineSimulation({
       const ox = r.x + (r.w - W0 * s) / 2;
       const oy = r.y + (r.h - H0 * s) / 2;
       if (vessel) {
+        const b: Rect = { x: ox - 9, y: oy - 9, w: W0 * s + 18, h: H0 * s + 18 };
         g.save();
-        g.fillStyle = withAlpha(t.series[5] ?? t.muted, t.dark ? 0.08 : 0.05);
-        roundRect(g, ox - 6, oy - 6, W0 * s + 12, H0 * s + 12, 10);
+        roundRect(g, b.x, b.y, b.w, b.h, 14);
+        const back = g.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+        back.addColorStop(0, t.dark ? '#22324a' : '#ffffff');
+        back.addColorStop(1, t.dark ? '#111b2b' : '#dbe7f3');
+        g.fillStyle = back;
         g.fill();
-        g.strokeStyle = withAlpha(t.text, 0.45);
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(ox - 6, oy - 6);
-        g.lineTo(ox - 6, oy + H0 * s + 6 - 10);
-        g.quadraticCurveTo(ox - 6, oy + H0 * s + 6, ox + 4, oy + H0 * s + 6);
-        g.lineTo(ox + W0 * s - 4, oy + H0 * s + 6);
-        g.quadraticCurveTo(ox + W0 * s + 6, oy + H0 * s + 6, ox + W0 * s + 6, oy + H0 * s + 6 - 10);
-        g.lineTo(ox + W0 * s + 6, oy - 6);
+        g.strokeStyle = t.dark ? '#7d8da3' : '#8794a6';
+        g.lineWidth = 5;
         g.stroke();
         g.restore();
       }
@@ -246,29 +284,38 @@ export default defineSimulation({
 
     function layout(w: number, h: number): { a: Rect; b: Rect; c: Rect } {
       const wide = wideOf(w, h);
-      const cw = Math.max(250, Math.min(290, Math.round(w * 0.36)));
+      const pad = 8;
+      const gap = 12;
+      const none: Rect = { x: 0, y: 0, w: 1, h: 1 };
+      const H = h - 2 * pad;
+      const Wi = w - 2 * pad;
       if (mode() === 'vergleich') {
-        if (wide) return { a: { x: 0, y: 0, w: w - cw, h }, b: { x: 0, y: 0, w: 1, h: 1 }, c: { x: w - cw, y: 0, w: cw, h } };
-        const h1 = Math.round(h * 0.6);
-        return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: 0, w: 1, h: 1 }, c: { x: 0, y: h1, w, h: h - h1 } };
+        if (wide) {
+          const cw = Math.round(Wi * 0.33);
+          return { a: { x: pad, y: pad, w: Wi - cw - gap, h: H }, b: none, c: { x: w - pad - cw, y: pad, w: cw, h: H } };
+        }
+        const h1 = Math.round(H * 0.6);
+        return { a: { x: pad, y: pad, w: Wi, h: h1 }, b: none, c: { x: pad, y: pad + h1 + gap, w: Wi, h: H - h1 - gap } };
       }
       if (mode() === 'uebergaenge') {
         if (wide) {
-          const ah = Math.round(h * 0.64);
-          return { a: { x: 0, y: 0, w: w - cw, h: ah }, b: { x: 0, y: ah, w: w - cw, h: h - ah }, c: { x: w - cw, y: 0, w: cw, h } };
+          const aw = Math.round(Wi * 0.46);
+          const bh = Math.round(H * 0.45);
+          const x = pad + aw + gap;
+          return { a: { x: pad, y: pad, w: aw, h: H }, b: { x, y: pad, w: Wi - aw - gap, h: bh }, c: { x, y: pad + bh + gap, w: Wi - aw - gap, h: H - bh - gap } };
         }
-        const h1 = Math.round(h * 0.42);
-        const h2 = Math.round(h * 0.2);
-        return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
+        const h1 = Math.round(H * 0.45);
+        const h2 = Math.round(H * 0.24);
+        return { a: { x: pad, y: pad, w: Wi, h: h1 }, b: { x: pad, y: pad + h1 + 10, w: Wi, h: h2 }, c: { x: pad, y: pad + h1 + h2 + 20, w: Wi, h: H - h1 - h2 - 20 } };
       }
       // stoff
       if (wide) {
-        const sw = 140;
-        return { a: { x: 0, y: 0, w: w - cw - sw, h }, b: { x: w - cw - sw, y: 0, w: sw, h }, c: { x: w - cw, y: 0, w: cw, h } };
+        const cw = Math.round(Wi * 0.36);
+        const aw = Wi - cw - gap;
+        return { a: { x: pad, y: pad, w: aw, h: H }, b: { x: pad + aw - 118, y: pad + 10, w: 108, h: H - 20 }, c: { x: pad + aw + gap, y: pad, w: cw, h: H } };
       }
-      const h1 = Math.round(h * 0.42);
-      const sw = 104;
-      return { a: { x: 0, y: 0, w: w - sw, h: h1 }, b: { x: w - sw, y: 0, w: sw, h: h1 }, c: { x: 0, y: h1, w, h: h - h1 } };
+      const h1 = Math.round(H * 0.5);
+      return { a: { x: pad, y: pad, w: Wi, h: h1 }, b: { x: pad + Wi - 98, y: pad + 46, w: 90, h: h1 - 54 }, c: { x: pad, y: pad + h1 + gap, w: Wi, h: H - h1 - gap } };
     }
 
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
@@ -293,7 +340,7 @@ export default defineSimulation({
 
     function card(r: Rect, accent: string) {
       const g = surface.g;
-      const box = { x: r.x + 8, y: r.y + 8, w: r.w - 16, h: r.h - 16 };
+      const box = r;
       drawCard(g, box, th(), accent);
       g.save();
       g.textAlign = 'left';
@@ -342,22 +389,22 @@ export default defineSimulation({
         /** Foto mit Unterschrift in der freien Fläche unter dem Text (entfällt, wenn der Platz zu klein ist) */
         photo(key: string, cap: string, sub?: string): void {
           const img = ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null;
-          const h = Math.min(bottom - y - 4, 112);
+          const h = Math.min(bottom - y - 4, 150);
           if (!img || img.width <= 0 || h < 52) return;
-          const size = Math.min(h, maxW * 0.4);
+          const size = Math.min(h, maxW * (maxW < 280 ? 0.56 : 0.4));
           const py = bottom - 2 - size;
           g.save();
           drawImageFit(g, img, { x, y: py, w: size, h: size });
           g.restore();
           const tx0 = x + size + 12;
           const capW = maxW - size - 12;
-          g.font = `700 11.5px ${th().font}`;
+          g.font = `700 13px ${th().font}`;
           g.fillStyle = th().text;
-          let ty = wrapText(cap, tx0, py + size / 2 - (sub ? 16 : 8), capW, 15);
+          let ty = wrapText(cap, tx0, py + size / 2 - (sub ? 18 : 8), capW, 17);
           if (sub) {
-            g.font = `500 11px ${th().font}`;
+            g.font = `500 12px ${th().font}`;
             g.fillStyle = th().muted;
-            wrapText(sub, tx0, ty, capW, 14);
+            wrapText(sub, tx0, ty, capW, 15);
           }
         },
         done() {
@@ -398,31 +445,153 @@ export default defineSimulation({
       const st = stateAt(s, p.T);
       const pos = currentPositions();
       last = pos;
-      const top = 44;
-      drawParticles({ x: lo.a.x + 8, y: lo.a.y + top, w: lo.a.w - 16, h: lo.a.h - top - 8 }, pos, s.color);
-      g.save();
-      g.textAlign = 'center';
-      g.textBaseline = 'top';
-      g.font = `700 14px ${t.font}`;
-      g.fillStyle = t.text;
-      g.fillText(`${s.name[ctx.lang]} (${s.formula}) · ${deg(p.T)}`, lo.a.x + lo.a.w / 2, lo.a.y + 6);
-      g.font = `800 13px ${t.font}`;
-      g.fillStyle = stateColor(st);
       const at = atTransition(s, p.T);
-      g.fillText(
+      const wide = lo.b.w > 100;
+      const stateText =
         at === 'mp'
           ? s.sublimes
-            ? tx('Sublimationstemperatur: fest und gasförmig nebeneinander', 'Sublimation point: solid and gas side by side')
-            : tx('Schmelztemperatur: fest und flüssig nebeneinander', 'Melting point: solid and liquid side by side')
+            ? tx('sublimiert: fest und gasförmig', 'sublimes: solid and gas')
+            : tx('schmilzt: fest und flüssig', 'melts: solid and liquid')
           : at === 'bp'
-            ? tx('Siedetemperatur: flüssig und gasförmig nebeneinander', 'Boiling point: liquid and gas side by side')
-            : STATE_NAME[st][ctx.lang],
-        lo.a.x + lo.a.w / 2,
-        lo.a.y + 24,
-      );
+            ? tx('siedet: flüssig und gasförmig', 'boils: liquid and gas')
+            : STATE_NAME[st][ctx.lang];
+      const a = lo.a;
+      const inner: Rect = { x: a.x + 10, y: a.y + 10, w: lo.b.x - a.x - 20, h: a.h - 20 };
+      g.save();
+      const pw = Math.min(inner.w * (wide ? 0.62 : 0.6), 230);
+      const floor = a.y + a.h - (wide ? 16 : 10);
+      bench(a, floor - pw * 0.16);
+
+      // Teilchenfenster: starke Vergrößerung der Probe darunter
+      const boxW = inner.w;
+      const boxH = Math.min(((boxW - 18) / W0) * H0 + 18, a.h * 0.52);
+      const boxY = a.y + (wide ? 84 : 46);
+      const sx = inner.x + inner.w / 2;
+      const plate = drawMagneticStirrer(g, { x: sx, y: floor, w: pw, h: pw * 0.39, theme: t, on: true, image: image('plate'), plateTop: 0.05 });
+      const room = plate.plateY - (boxY + boxH) - 14;
+      const vh = Math.max(24, Math.min(pw * 0.6, room));
+      const vw = Math.min(vh * 1.15, pw * 0.62);
+      const cone = g.createLinearGradient(0, boxY + boxH, 0, plate.plateY);
+      cone.addColorStop(0, withAlpha(t.series[0]!, 0.12));
+      cone.addColorStop(1, withAlpha(t.series[0]!, 0.42));
+      g.fillStyle = cone;
+      g.beginPath();
+      g.moveTo(inner.x + 14, boxY + boxH - 4);
+      g.lineTo(inner.x + inner.w - 14, boxY + boxH - 4);
+      g.lineTo(sx + 5, plate.plateY - vh * 0.2);
+      g.lineTo(sx - 5, plate.plateY - vh * 0.2);
+      g.closePath();
+      g.fill();
+      drawProbe(s, st, sx, plate.plateY + 1, vw, vh);
+      drawParticles({ x: inner.x, y: boxY, w: boxW, h: boxH }, pos, s.color);
+      const title = `${s.name[ctx.lang].replace(/ \(.*\)$/, '')} (${s.formula}) · ${deg(p.T)}`;
+      if (wide) {
+        pill(title, inner.x, a.y + 26, { align: 'left', size: 17, maxW: inner.w });
+        pill(stateText, inner.x, a.y + 58, { align: 'left', size: 14, color: stateColor(st), maxW: inner.w });
+      } else {
+        pill(title, inner.x - 2, a.y + 22, { align: 'left', size: 14, maxW: a.w * 0.6 });
+        const short = at === 'mp' ? (s.sublimes ? tx('sublimiert', 'sublimes') : tx('schmilzt', 'melts')) : at === 'bp' ? tx('siedet', 'boils') : stateText;
+        pill(short, a.x + a.w - 8, a.y + 22, { align: 'right', size: 13, color: stateColor(st), maxW: a.w * 0.36 });
+      }
       g.restore();
       drawScale(lo.b, s);
       drawStoffCard(lo.c, s, st);
+    }
+
+    /** Wirkliches Aussehen: Flüssigkeit (bei hohen Temperaturen glühend) und Gas; ohne Gasfarbe ist es unsichtbar */
+    const LOOK: Record<string, { liquid: string; gas?: string }> = {
+      wasser: { liquid: '#8cc2ee' },
+      ethanol: { liquid: '#cfe3f0' },
+      sauerstoff: { liquid: '#a5cdf0' },
+      stickstoff: { liquid: '#dbe8f2' },
+      co2: { liquid: '#dbe8f2' },
+      butan: { liquid: '#e3ecf2' },
+      brom: { liquid: '#7a2314', gas: '#b0502c' },
+      quecksilber: { liquid: '#a9b2bc' },
+      iod: { liquid: '#34203f', gas: '#8a3fb0' },
+      schwefel: { liquid: '#d99a1f', gas: '#e0b84a' },
+      kochsalz: { liquid: '#ffcf8a' },
+      gold: { liquid: '#ffb545' },
+      eisen: { liquid: '#ff9a3c' },
+    };
+
+    /** Die Probe auf der Platte: fest, flüssig oder gasförmig im Becherglas; (x, y) = Mitte der Standfläche */
+    function drawProbe(s: Substance, st: State, x: number, y: number, w: number, h: number): void {
+      const g = surface.g;
+      const t = th();
+      const look = LOOK[s.id] ?? { liquid: s.color };
+      // Glühen bei hohen, Kältehauch bei tiefen Temperaturen
+      const heat = Math.max(0, Math.min(1, (p.T - 500) / 1000));
+      const cold = Math.max(0, Math.min(1, -p.T / 120));
+      const halo = (color: string, k: number, ry: number) => {
+        if (k <= 0) return;
+        g.save();
+        g.translate(x, y - h * 0.25);
+        g.scale(1, ry);
+        const q = g.createRadialGradient(0, 0, 0, 0, 0, w);
+        q.addColorStop(0, withAlpha(color, k));
+        q.addColorStop(1, withAlpha(color, 0));
+        g.fillStyle = q;
+        g.fillRect(-w, -w, 2 * w, 2 * w);
+        g.restore();
+      };
+      halo('#ff7a1c', heat * 0.75, 0.8);
+      halo('#dff1ff', cold * 0.8, 0.5);
+      const top = h * 0.9;
+      // Genau bei der Übergangstemperatur liegen zwei Zustände nebeneinander vor
+      const at = atTransition(s, p.T);
+      const solid = st === 'solid' || at === 'mp';
+      const fluid = st === 'liquid' || at === 'bp';
+      if (st === 'gas' && look.gas) {
+        g.save();
+        const q = g.createLinearGradient(0, y - h * 1.2, 0, y);
+        q.addColorStop(0, withAlpha(look.gas, 0));
+        q.addColorStop(0.4, withAlpha(look.gas, 0.55));
+        q.addColorStop(1, withAlpha(look.gas, 0.75));
+        g.fillStyle = q;
+        g.fillRect(x - w / 2 + 2, y - h * 1.2, w - 4, h * 1.2 - 3);
+        g.restore();
+      }
+      if (solid) {
+        const key = s.id === 'wasser' ? 'eiswuerfel' : s.id === 'co2' ? 'trockeneis' : (STOFF_PHOTO[s.id]?.key ?? '');
+        const img = key.startsWith('probe') || key === 'eiswuerfel' || key === 'trockeneis' ? image(key) : null;
+        const iw = w * 0.78;
+        if (img) {
+          const cutBottom = key === 'eiswuerfel' ? 0.125 : key === 'trockeneis' ? 0.115 : key === 'probe-gold' ? 0.34 : 0.275;
+          const k = key === 'eiswuerfel' ? Math.min(iw, h * 0.95) / img.width : key === 'trockeneis' ? iw / img.width : (iw * 1.04) / img.width;
+          g.drawImage(img, x - (img.width * k) / 2, y - 4 - img.height * k * (1 - cutBottom), img.width * k, img.height * k);
+          if (heat > 0) {
+            g.save();
+            g.globalCompositeOperation = 'lighter';
+            g.fillStyle = withAlpha('#ff5a14', heat * 0.3);
+            g.fillRect(x - iw / 2, y - 4 - h * 0.3, iw, h * 0.3);
+            g.restore();
+          }
+        } else {
+          const color = s.id === 'brom' ? '#6b1f12' : s.id === 'iod' ? '#4a3a5c' : s.id === 'quecksilber' ? '#aab3bd' : '#e6eef5';
+          const a = Math.min(w * 0.3, h * 0.42);
+          for (const [dx, yaw, k] of [[-0.24, 0.3, 0.85], [0.24, 0.9, 0.9], [0, 0.6, 1.05]] as const) {
+            drawCrystalSolid(g, { kind: 'cube', x: x + dx * w, y: y - 4 - a * k * 0.7, size: a * k, theme: t, color, shadow: false, yaw });
+          }
+        }
+      }
+      drawVessel(g, beakerProfile(top, w), { x, y, theme: t, fillHeight: fluid ? h * (at === 'mp' ? 0.26 : 0.45) : 0, liquid: look.liquid, shadow: false });
+      if (st === 'gas' && !look.gas) {
+        // farbloses Gas: aufsteigende helle Schlieren
+        g.save();
+        g.strokeStyle = t.dark ? 'rgba(220,232,245,0.6)' : 'rgba(255,255,255,0.95)';
+        g.lineWidth = 3;
+        g.lineCap = 'round';
+        for (const k of [-0.25, 0, 0.25]) {
+          g.beginPath();
+          const y0 = y - h * (fluid ? 0.52 : 0.2);
+          const y1 = y - h * (fluid ? 1.15 : 0.95);
+          g.moveTo(x + k * w, y0);
+          g.bezierCurveTo(x + k * w + 9, y0 + (y1 - y0) / 3, x + k * w - 9, y0 + ((y1 - y0) * 2) / 3, x + k * w, y1);
+          g.stroke();
+        }
+        g.restore();
+      }
     }
 
     /** Senkrechte Temperaturskala mit den drei Bereichen des Stoffes. */
@@ -437,18 +606,21 @@ export default defineSimulation({
       const step = niceStep(hi - lo, 5);
       lo = Math.max(T_MIN, Math.floor(lo / step) * step);
       hi = Math.ceil(hi / step) * step;
-      const y0 = r.y + r.h - 24;
-      const y1 = r.y + 30;
+      const y0 = r.y + r.h - 18;
+      const y1 = r.y + 34;
       const Y = (v: number) => y0 + ((v - lo) / (hi - lo)) * (y1 - y0);
-      const compact = r.w < 120;
-      const bx = r.x + (compact ? 40 : 46);
-      const bw = 14;
+      const compact = r.w < 100;
+      const bx = r.x + (compact ? 44 : 52);
+      const bw = compact ? 14 : 18;
       g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
       const seg = (a: number, b: number, st: State) => {
         const ya = Y(Math.max(lo, Math.min(hi, a)));
         const yb = Y(Math.max(lo, Math.min(hi, b)));
         if (Math.abs(ya - yb) < 0.5) return;
-        g.fillStyle = withAlpha(stateColor(st), t.dark ? 0.55 : 0.45);
+        g.fillStyle = withAlpha(stateColor(st), t.dark ? 0.8 : 0.7);
         g.fillRect(bx - bw / 2, Math.min(ya, yb), bw, Math.abs(ya - yb));
       };
       seg(lo, s.mp, 'solid');
@@ -458,7 +630,7 @@ export default defineSimulation({
       g.lineWidth = 1;
       g.strokeRect(bx - bw / 2, Y(hi), bw, Y(lo) - Y(hi));
       // Striche
-      g.font = `500 10px ${t.font}`;
+      g.font = `500 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'right';
       g.textBaseline = 'middle';
@@ -472,7 +644,7 @@ export default defineSimulation({
       }
       // Smp/Sdp rechts
       g.textAlign = 'left';
-      g.font = `700 10px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       const mark = (v: number, txt: string) => {
         const y = Y(v);
         g.strokeStyle = t.text;
@@ -483,7 +655,7 @@ export default defineSimulation({
         g.fillStyle = t.text;
         g.fillText(txt, bx + bw / 2 + 6, y);
       };
-      const v = (x: number) => (compact ? '' : ` ${deg(x)}`);
+      const v = (_x: number) => '';
       if (s.sublimes) mark(s.mp, `${tx('Subl.', 'subl.')}${v(s.mp)}`);
       else {
         const ym = Y(s.mp);
@@ -491,7 +663,7 @@ export default defineSimulation({
         const close = Math.abs(ym - yb) < 14;
         mark(s.mp, `${tx('Smp.', 'm.p.')}${v(s.mp)}`);
         g.save();
-        if (close) g.translate(0, -12);
+        if (close) g.translate(0, -14);
         mark(s.bp, `${tx('Sdp.', 'b.p.')}${v(s.bp)}`);
         g.restore();
       }
@@ -512,9 +684,9 @@ export default defineSimulation({
       g.stroke();
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      g.font = `600 10px ${t.font}`;
+      g.font = `600 12px ${t.font}`;
       g.fillStyle = t.muted;
-      g.fillText('°C', bx, r.y + 12);
+      g.fillText('°C', bx, r.y + 9);
       g.restore();
     }
 
@@ -552,13 +724,14 @@ export default defineSimulation({
       w.line(
         s.sublimes
           ? tx(`Sublimationstemperatur: ${deg(s.mp)}`, `Sublimation point: ${deg(s.mp)}`)
-          : tx(`Schmelztemperatur: ${deg(s.mp)} · Siedetemperatur: ${deg(s.bp)}`, `Melting point: ${deg(s.mp)} · boiling point: ${deg(s.bp)}`),
+          : tx(`Schmelztemperatur: ${deg(s.mp)}`, `Melting point: ${deg(s.mp)}`),
         t.muted,
         600,
-        11.5,
+        12.5,
       );
+      if (!s.sublimes) w.line(tx(`Siedetemperatur: ${deg(s.bp)}`, `Boiling point: ${deg(s.bp)}`), t.muted, 600, 12.5);
       w.y += 4;
-      w.line(PARTICLE_TEXT[st][ctx.lang], t.text, 500, 12);
+      w.line(PARTICLE_TEXT[st][ctx.lang], t.text, 500, 13);
       w.y += 4;
       w.line(
         tx(
@@ -567,10 +740,10 @@ export default defineSimulation({
         ),
         t.muted,
         500,
-        11.5,
+        12.5,
       );
-      if (s.note) w.line(s.note[ctx.lang], t.series[4]!, 600, 11.5);
-      w.line(tx(`Bei Raumtemperatur (20 °C): ${STATE_NAME[stateAt(s, ROOM)].de}`, `At room temperature (20 °C): ${STATE_NAME[stateAt(s, ROOM)].en}`), t.muted, 600, 11);
+      if (s.note) w.line(s.note[ctx.lang], t.series[4]!, 600, 12.5);
+      w.line(tx(`Bei Raumtemperatur (20 °C): ${STATE_NAME[stateAt(s, ROOM)].de}`, `At room temperature (20 °C): ${STATE_NAME[stateAt(s, ROOM)].en}`), t.muted, 600, 12);
       const ph = STOFF_PHOTO[s.id];
       if (ph) w.photo(ph.key, ph.cap[ctx.lang], ph.sub?.[ctx.lang]);
       w.done();
@@ -587,19 +760,20 @@ export default defineSimulation({
       const big = p.zoom === 'gross';
       const tmin = big ? -273 : -250;
       const tmax = big ? 3000 : 500;
-      const narrow = r.w < 480;
-      const labelW = narrow ? 92 : 150;
-      const x0 = r.x + labelW + 8;
-      const x1 = r.x + r.w - 16;
+      drawCard(g, r, t, t.series[0]);
+      const narrow = r.w < 440;
+      const labelW = narrow ? 86 : 148;
+      const x0 = r.x + labelW + 12;
+      const x1 = r.x + r.w - 18;
       const X = (v: number) => x0 + ((Math.max(tmin, Math.min(tmax, v)) - tmin) / (tmax - tmin)) * (x1 - x0);
-      const top = r.y + 44;
-      const bottom = r.y + r.h - 30;
+      const top = r.y + 62;
+      const bottom = r.y + r.h - 28;
       const rh = (bottom - top) / SUBSTANCES.length;
-      const bh = Math.min(16, rh * 0.62);
+      const bh = Math.min(20, rh * 0.66);
       g.save();
       // Raster
       const step = big ? 500 : 100;
-      g.font = `500 10px ${t.font}`;
+      g.font = `500 12px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'top';
       for (let v = Math.ceil(tmin / step) * step; v <= tmax; v += step) {
@@ -610,32 +784,51 @@ export default defineSimulation({
         g.lineTo(X(v), bottom);
         g.stroke();
         g.fillStyle = t.muted;
-        g.fillText(`${v < 0 ? '−' : ''}${Math.abs(v)}`, X(v), bottom + 4);
+        if (v !== tmax && narrow && !big && v % 200 !== 0) continue;
+        g.fillText(v === tmax ? '°C' : `${v < 0 ? '−' : ''}${Math.abs(v)}`, X(v), bottom + 6);
       }
-      g.fillText('°C', x1, bottom + 16);
       // Zeilen
       SUBSTANCES.forEach((s, i) => {
         const y = top + rh * (i + 0.5);
         const sel = s.id === p.sub;
         if (sel) {
           g.fillStyle = withAlpha(t.series[4]!, 0.1);
-          g.fillRect(r.x + 4, y - rh / 2, r.w - 8, rh);
+          roundRect(g, r.x + 5, y - rh / 2, r.w - 10, rh, 7);
+          g.fill();
         }
-        g.textAlign = 'right';
+        // Kleines Foto des Stoffes, daneben Name bzw. Formel
+        const ph = image(STOFF_PHOTO[s.id]?.key ?? '');
+        const ps = Math.min(rh - 3, 32);
+        if (ph) drawImageFit(g, ph, { x: r.x + 8, y: y - ps / 2, w: 34, h: ps });
+        g.textAlign = 'left';
         g.textBaseline = 'middle';
-        g.font = `${sel ? 800 : 600} ${narrow ? 10 : 11}px ${t.font}`;
+        const name = narrow ? s.formula : s.name[ctx.lang].replace(/ \(.*\)$/, '');
+        g.font = `${sel ? 800 : 600} 13px ${t.font}`;
+        const nw = g.measureText(name).width;
+        const room = x0 - r.x - 46 - 6;
+        if (nw > room) g.font = `${sel ? 800 : 600} ${Math.max(10.5, (13 * room) / nw)}px ${t.font}`;
         g.fillStyle = t.text;
-        g.fillText(narrow ? s.formula : `${s.name[ctx.lang].replace(/ \(.*\)$/, '')} ${s.formula}`, x0 - 8, y);
+        g.fillText(name, r.x + 46, y);
+        g.save();
+        roundRect(g, x0, y - bh / 2, x1 - x0, bh, bh / 2);
+        g.clip();
         const seg = (a: number, b: number, st: State) => {
           const xa = X(a);
           const xb = X(b);
           if (xb - xa < 0.5) return;
-          g.fillStyle = withAlpha(stateColor(st), t.dark ? 0.7 : 0.6);
+          g.fillStyle = withAlpha(stateColor(st), t.dark ? 0.85 : 0.75);
           g.fillRect(xa, y - bh / 2, xb - xa, bh);
         };
         seg(tmin, s.mp, 'solid');
         if (!s.sublimes) seg(s.mp, s.bp, 'liquid');
         seg(s.sublimes ? s.mp : s.bp, tmax, 'gas');
+        const shine = g.createLinearGradient(0, y - bh / 2, 0, y + bh / 2);
+        shine.addColorStop(0, 'rgba(255,255,255,0.32)');
+        shine.addColorStop(0.5, 'rgba(255,255,255,0)');
+        shine.addColorStop(1, 'rgba(0,0,0,0.12)');
+        g.fillStyle = shine;
+        g.fillRect(x0, y - bh / 2, x1 - x0, bh);
+        g.restore();
         const st = stateAt(s, p.T);
         g.beginPath();
         g.arc(X(p.T), y, bh * 0.42, 0, Math.PI * 2);
@@ -655,35 +848,52 @@ export default defineSimulation({
       g.lineTo(xt, bottom);
       g.stroke();
       g.setLineDash([]);
-      g.textAlign = 'center';
-      g.textBaseline = 'bottom';
-      g.font = `700 12px ${t.font}`;
-      g.fillStyle = t.text;
-      const lx = Math.max(x0 + 30, Math.min(x1 - 30, xt));
-      g.fillText(deg(p.T), lx, top - 10);
+      pill(deg(p.T), Math.max(x0 + 30, Math.min(x1 - 30, xt)), top - 18, { size: 14 });
       // Legende
       g.textAlign = 'left';
       g.textBaseline = 'middle';
-      g.font = `600 11px ${t.font}`;
-      let lgx = r.x + 10;
+      g.font = `600 13px ${t.font}`;
+      let lgx = r.x + 14;
       for (const st of STATES) {
         g.fillStyle = withAlpha(stateColor(st), 0.65);
-        g.fillRect(lgx, r.y + 10, 14, 10);
+        roundRect(g, lgx, r.y + 14, 16, 12, 4);
+        g.fill();
         g.fillStyle = t.text;
-        g.fillText(STATE_NAME[st][ctx.lang], lgx + 18, r.y + 15);
-        lgx += 18 + g.measureText(STATE_NAME[st][ctx.lang]).width + 14;
+        g.fillText(STATE_NAME[st][ctx.lang], lgx + 21, r.y + 20.5);
+        lgx += 21 + g.measureText(STATE_NAME[st][ctx.lang]).width + 14;
       }
       g.restore();
       drawCompareCard(lo.c);
     }
 
     function drawCompareCard(r: Rect): void {
+      const g = surface.g;
       const t = th();
       const w = card(r, t.series[4]!);
-      w.line(tx(`Bei ${deg(p.T)} sind`, `At ${deg(p.T)} these are`), t.text, 700, 13);
+      w.line(tx(`Bei ${deg(p.T)} sind`, `At ${deg(p.T)} these are`), t.text, 700, 15);
+      w.y += 4;
+      const narrow = r.h < 330;
       for (const st of STATES) {
-        const list = SUBSTANCES.filter((s) => stateAt(s, p.T) === st).map((s) => s.name[ctx.lang].replace(/ \(.*\)$/, ''));
-        w.line(`${STATE_NAME[st][ctx.lang]}: ${list.length ? list.join(', ') : '–'}`, stateColor(st), 700, 11.5);
+        const list = SUBSTANCES.filter((s) => stateAt(s, p.T) === st);
+        const names = list.map((s) => s.name[ctx.lang].replace(/ \(.*\)$/, '')).join(', ');
+        const y0 = w.y;
+        // Fotos der Stoffe als kleine Reihe, darunter die Namen
+        const bw = r.w - 28;
+        const step = Math.min(38, (bw - 90) / Math.max(1, list.length));
+        const rowH = narrow ? 26 : 34;
+        g.save();
+        g.font = `800 14px ${t.font}`;
+        g.fillStyle = stateColor(st);
+        g.textBaseline = 'middle';
+        g.fillText(STATE_NAME[st][ctx.lang], r.x + 14, y0 + rowH / 2);
+        list.forEach((s, i) => {
+          const img = image(STOFF_PHOTO[s.id]?.key ?? '');
+          if (img) drawImageFit(g, img, { x: r.x + 14 + 78 + i * step, y: y0 + 1, w: Math.min(34, step), h: rowH - 2 });
+        });
+        g.restore();
+        w.y = y0 + rowH + 2;
+        w.line(names || tx('keiner dieser Stoffe', 'none of these'), t.text, 500, 12.5);
+        w.y += narrow ? 2 : 7;
       }
       w.y += 4;
       w.line(
@@ -693,7 +903,7 @@ export default defineSimulation({
         ),
         t.muted,
         500,
-        11.5,
+        12.5,
       );
       const s = sub();
       w.line(
@@ -702,7 +912,7 @@ export default defineSimulation({
           : tx(`${s.name.de}: Smp. ${deg(s.mp)}, Sdp. ${deg(s.bp)}`, `${s.name.en}: m.p. ${deg(s.mp)}, b.p. ${deg(s.bp)}`),
         t.series[4]!,
         700,
-        11.5,
+        13,
       );
       w.done();
     }
@@ -717,15 +927,15 @@ export default defineSimulation({
       g.save();
       drawCard(g, r, t, highlight ? stateColor(st) : undefined);
       g.restore();
-      const inner = { x: r.x + 6, y: r.y + 18, w: r.w - 12, h: r.h - 22 };
+      const inner = { x: r.x + 4, y: r.y + 20, w: r.w - 8, h: r.h - 22 };
       const pos = Array.from({ length: N }, (_, i) => statePos(st, i, 1, prefersReducedMotion() ? 0 : time));
       drawParticles(inner, pos, stateColor(st), false);
       g.save();
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      g.font = `800 12px ${t.font}`;
+      g.font = `800 14px ${t.font}`;
       g.fillStyle = stateColor(st);
-      g.fillText(STATE_NAME[st][ctx.lang], r.x + r.w / 2, r.y + 4);
+      g.fillText(STATE_NAME[st][ctx.lang], r.x + r.w / 2, r.y + 6);
       g.restore();
     }
 
@@ -734,78 +944,75 @@ export default defineSimulation({
       const t = th();
       const r = lo.a;
       const sel = p.tr as Transition;
-      const iw = Math.min(r.w * 0.3, (r.h - 20) * 0.62, 170);
-      const ih = iw * 0.72;
-      const nodes: Record<State, { x: number; y: number }> = {
-        gas: { x: r.x + r.w / 2, y: r.y + 10 + ih / 2 },
-        solid: { x: r.x + 10 + iw / 2, y: r.y + r.h - 10 - ih / 2 },
-        liquid: { x: r.x + r.w - 10 - iw / 2, y: r.y + r.h - 10 - ih / 2 },
-      };
-      // Pfeile zuerst; Beschriftungen weichen einander entlang ihres Pfeils aus
-      const placed: { x: number; y: number; w: number; h: number }[] = [];
+      drawCard(g, r, t, t.series[3]);
+      const narrow = r.h < 400;
+      // Von unten nach oben: fest, flüssig, gasförmig – nach oben wird Energie zugeführt
+      const iw = Math.min(r.w * (narrow ? 0.4 : 0.42), 170);
+      const gap = narrow ? 40 : 58;
+      const ih = (r.h - 24 - 2 * gap) / 3;
+      const cx = r.x + r.w / 2;
+      const yOf: Record<State, number> = { gas: r.y + 12, liquid: r.y + 12 + ih + gap, solid: r.y + 12 + 2 * (ih + gap) };
+      const labels: { s: string; x: number; y: number; color: string; on: boolean; align: 'left' | 'center' | 'right'; maxW: number }[] = [];
       for (const tr of TRANSITIONS) {
         const info = TRANSITION_INFO[tr];
-        const a = nodes[info.from];
-        const b = nodes[info.to];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const len = Math.hypot(dx, dy);
-        const ux = dx / len;
-        const uy = dy / len;
-        // seitlich versetzt, damit Hin- und Rückweg getrennt sind
-        const off = 12;
-        const nx = -uy * off;
-        const ny = ux * off;
-        const shrink = Math.min(iw, ih) * 0.62;
-        const sx = a.x + ux * shrink + nx;
-        const sy = a.y + uy * shrink + ny;
-        const ex = b.x - ux * shrink + nx;
-        const ey = b.y - uy * shrink + ny;
         const on = tr === sel;
         const col = info.absorbs ? t.series[3]! : t.series[0]!;
+        const up = info.absorbs;
+        const side = up ? -1 : 1;
         g.save();
-        g.strokeStyle = on ? col : withAlpha(col, 0.45);
+        g.strokeStyle = on ? col : withAlpha(col, 0.42);
         g.fillStyle = g.strokeStyle;
-        g.lineWidth = on ? 4 : 2;
+        g.lineWidth = on ? 7 : 3.5;
+        g.lineCap = 'butt';
+        const head = on ? 15 : 10;
+        const far = tr === 'sublimieren' || tr === 'resublimieren';
+        let hx: number;
+        let hy: number;
+        let dir: number;
         g.beginPath();
-        g.moveTo(sx, sy);
-        g.lineTo(ex - ux * 8, ey - uy * 8);
+        if (far) {
+          // Bogen an der Mitte vorbei
+          const x = cx + side * (iw / 2);
+          const ox = cx + side * (r.w / 2 - 16);
+          const yg = yOf.gas + ih * 0.5;
+          const ys = yOf.solid + ih * 0.5;
+          const [y1, y2] = up ? [ys, yg] : [yg, ys];
+          const q = up ? -1 : 1;
+          g.moveTo(x, y1);
+          g.lineTo(ox - side * 18, y1);
+          g.quadraticCurveTo(ox, y1, ox, y1 + q * 18);
+          g.lineTo(ox, y2 - q * 18);
+          g.quadraticCurveTo(ox, y2, ox - side * 18, y2);
+          g.lineTo(x + side * head, y2);
+          hx = x;
+          hy = y2;
+          dir = side > 0 ? Math.PI : 0;
+          labels.push({ s: info.name[ctx.lang], x: cx + side * (r.w / 2 - 8), y: yOf.liquid + ih / 2, color: col, on, align: side < 0 ? 'left' : 'right', maxW: (r.w - iw) / 2 - 12 });
+        } else {
+          const low = info.from === 'solid' || info.to === 'solid' ? yOf.solid : yOf.liquid;
+          const x = cx + side * iw * 0.16;
+          const [y1, y2] = up ? [low, low - gap] : [low - gap, low];
+          g.moveTo(x, y1);
+          g.lineTo(x, y2 + (up ? head : -head));
+          hx = x;
+          hy = y2;
+          dir = up ? -Math.PI / 2 : Math.PI / 2;
+          labels.push({ s: info.name[ctx.lang], x: x + side * 13, y: low - gap / 2, color: col, on, align: up ? 'right' : 'left', maxW: 140 });
+        }
         g.stroke();
+        g.translate(hx, hy);
+        g.rotate(dir);
         g.beginPath();
-        g.moveTo(ex, ey);
-        g.lineTo(ex - ux * 12 + uy * 6, ey - uy * 12 - ux * 6);
-        g.lineTo(ex - ux * 12 - uy * 6, ey - uy * 12 + ux * 6);
+        g.moveTo(0, 0);
+        g.lineTo(-head, -head * 0.62);
+        g.lineTo(-head, head * 0.62);
         g.closePath();
         g.fill();
-        // Beschriftung neben dem Pfeil, nahe am Anfang (Hin- und Rückweg getrennt)
-        const f0 = tr === 'sublimieren' || tr === 'kondensieren' ? 0.64 : 0.5;
-        g.font = `${on ? 800 : 600} ${on ? 12 : 11}px ${t.font}`;
-        g.textAlign = nx > 1 ? 'left' : nx < -1 ? 'right' : 'center';
-        g.textBaseline = ny > 1 ? 'top' : ny < -1 ? 'bottom' : 'middle';
-        const label = info.name[ctx.lang];
-        const tw = g.measureText(label).width;
-        const boxAt = (f: number) => {
-          const mx = sx + (ex - sx) * f + nx * 1.3;
-          const my = sy + (ey - sy) * f + ny * 1.3;
-          const bx = g.textAlign === 'left' ? mx : g.textAlign === 'right' ? mx - tw : mx - tw / 2;
-          const by = g.textBaseline === 'top' ? my : g.textBaseline === 'bottom' ? my - 14 : my - 7;
-          return { mx, my, bx, by };
-        };
-        const hits = (b: { bx: number; by: number }) => placed.some((q) => b.bx - 3 < q.x + q.w && b.bx + tw + 3 > q.x && b.by - 1 < q.y + q.h && b.by + 15 > q.y);
-        const fBest = [f0, f0 - 0.15, f0 + 0.15, f0 - 0.28, f0 + 0.28].find((f) => !hits(boxAt(f))) ?? f0;
-        const { mx, my, bx, by } = boxAt(fBest);
-        placed.push({ x: bx - 3, y: by - 1, w: tw + 6, h: 16 });
-        g.fillStyle = withAlpha(t.bg, 0.85);
-        g.fillRect(bx - 3, by - 1, tw + 6, 16);
-        g.fillStyle = on ? col : t.muted;
-        g.fillText(label, mx, my);
         g.restore();
       }
-      for (const st of STATES) {
-        const n = nodes[st];
-        const info = TRANSITION_INFO[sel];
-        stateIcon({ x: n.x - iw / 2, y: n.y - ih / 2, w: iw, h: ih }, st, st === info.from || st === info.to);
-      }
+      const now = TRANSITION_INFO[sel];
+      for (const st of STATES) stateIcon({ x: cx - iw / 2, y: yOf[st], w: iw, h: ih }, st, st === now.from || st === now.to);
+      for (const l of labels) pill(l.s, l.x, l.y, { size: l.on ? 14 : 12.5, color: l.on ? l.color : t.muted, align: l.align, maxW: l.maxW });
       drawMorph(lo.b, sel);
       drawTrCard(lo.c, sel);
     }
@@ -830,17 +1037,29 @@ export default defineSimulation({
         return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
       });
       const col = info.absorbs ? t.series[3]! : t.series[0]!;
-      const labelH = 36;
-      drawParticles({ x: r.x + 6, y: r.y + labelH, w: r.w - 12, h: r.h - labelH - 6 }, pos, stateColor(e < 0.5 ? info.from : info.to));
+      drawModelStage(g, r, t, col);
+      const labelH = 46;
+      // Foto zum Übergang links neben dem Teilchenbild
+      const pic = image(TR_PHOTO[tr].key);
+      const ps = pic ? Math.min(r.h - labelH - 14, r.w * 0.28) : 0;
+      if (pic) {
+        const pr: Rect = { x: r.x + 12, y: r.y + labelH + (r.h - labelH - 10 - ps) / 2, w: ps, h: ps };
+        g.save();
+        roundRect(g, pr.x, pr.y, pr.w, pr.h, 9);
+        g.clip();
+        drawImageFit(g, pic, pr);
+        g.restore();
+      }
+      drawParticles({ x: r.x + ps + (ps ? 22 : 12), y: r.y + labelH + 4, w: r.w - ps - (ps ? 36 : 24), h: r.h - labelH - 16 }, pos, stateColor(e < 0.5 ? info.from : info.to));
       g.save();
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      g.font = `800 13px ${t.font}`;
+      g.font = `800 15px ${t.font}`;
       g.fillStyle = col;
-      g.fillText(`${info.name[ctx.lang]}: ${STATE_NAME[info.from][ctx.lang]} → ${STATE_NAME[info.to][ctx.lang]}`, r.x + r.w / 2, r.y + 4);
-      g.font = `600 11px ${t.font}`;
+      g.fillText(`${info.name[ctx.lang]}: ${STATE_NAME[info.from][ctx.lang]} → ${STATE_NAME[info.to][ctx.lang]}`, r.x + r.w / 2, r.y + 9);
+      g.font = `600 13px ${t.font}`;
       g.fillStyle = t.muted;
-      g.fillText(info.absorbs ? tx('Energie wird zugeführt', 'energy is supplied') : tx('Energie wird abgegeben', 'energy is released'), r.x + r.w / 2, r.y + 20);
+      g.fillText(info.absorbs ? tx('Energie wird zugeführt', 'energy is supplied') : tx('Energie wird abgegeben', 'energy is released'), r.x + r.w / 2, r.y + 28);
       g.restore();
     }
 
@@ -857,17 +1076,17 @@ export default defineSimulation({
           : tx('Energie wird abgegeben: Die Teilchen werden langsamer und rücken zusammen.', 'Energy is released: the particles slow down and move closer together.'),
         t.text,
         500,
-        12,
+        13,
       );
       w.y += 4;
-      w.line(tx(`Beispiel: ${info.example.de}`, `Example: ${info.example.en}`), t.muted, 500, 11.5);
-      if (tr === 'resublimieren') w.line(tx('Andere Namen: Desublimieren, Deponieren.', 'Also called deposition.'), t.muted, 500, 11);
+      w.line(tx(`Beispiel: ${info.example.de}`, `Example: ${info.example.en}`), t.muted, 500, 12.5);
+      if (tr === 'resublimieren') w.line(tx('Andere Namen: Desublimieren, Deponieren.', 'Also called deposition.'), t.muted, 500, 12);
       if (tr === 'verdampfen')
         w.line(
           tx('Sieden: bei der Siedetemperatur, im ganzen Gefäß (Blasen). Verdunsten: schon darunter, nur an der Oberfläche.', 'Boiling: at the boiling point, throughout the liquid (bubbles). Evaporation: below it, only at the surface.'),
           t.muted,
           500,
-          11,
+          12,
         );
       w.y += 4;
       w.line(
@@ -877,9 +1096,8 @@ export default defineSimulation({
         ),
         t.series[4]!,
         600,
-        11.5,
+        12.5,
       );
-      w.photo(TR_PHOTO[tr].key, TR_PHOTO[tr].cap[ctx.lang], tx('Beispiel aus dem Alltag', 'example from everyday life'));
       w.done();
     }
 

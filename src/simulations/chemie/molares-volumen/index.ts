@@ -1,6 +1,6 @@
-import { defineSimulation, drawCard, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import { drawSyringePhoto } from './syringe-photo';
-import { atomColor, drawDigitalBalance, drawSphere, formulaText, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawDigitalBalance, drawLabBench, drawSphere, formulaText, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { buoyancy, checkTask, gasAmount, gasById, GASES, makeTask, molarMassOf, num, P_NORM, smart, vm, type Gas, type GasTask } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -24,8 +24,8 @@ export default defineSimulation({
   id: 'molares-volumen',
   animated: true,
   animatedIf: (v) => v.mode === 'avogadro',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
-  images: { balance: 'digitalwaage.webp', syringe: 'kolbenprober.webp' },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
+  images: { balance: 'digitalwaage.webp', syringe: 'kolbenprober.webp', bench: 'labortisch.webp', sky: 'himmel-huegel.webp' },
   params: [
     {
       key: 'mode',
@@ -181,6 +181,46 @@ export default defineSimulation({
       return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? Math.max(11, fitSize(s, o.size ?? 13, 700, o.maxW)) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
+    /** Bühne links (schmal: oben) und Rechenkarte daneben */
+    function split(W: number, H: number, wide: number, tall: number): { lab: Rect; card: Rect } {
+      const pad = 8;
+      if (W < 600) {
+        const h = Math.round(H * tall) - pad;
+        return { lab: { x: pad, y: pad, w: W - 2 * pad, h }, card: { x: pad, y: pad + h + 10, w: W - 2 * pad, h: H - h - 10 - 2 * pad } };
+      }
+      const w = Math.round(W * wide) - pad;
+      return { lab: { x: pad, y: pad, w, h: H - 2 * pad }, card: { x: pad + w + 12, y: pad, w: W - w - 12 - 2 * pad, h: H - 2 * pad } };
+    }
+
     const fText = (g: Gas) => (g.id === 'luft' ? tx('N₂ + O₂', 'N₂ + O₂') : formulaText(g.formula));
 
     /** Ein Gasteilchen als kleines Kugelmodell */
@@ -225,8 +265,8 @@ export default defineSimulation({
       const ry = rx * 1.18;
       if (stringTo !== null) {
         g.save();
-        g.strokeStyle = withAlpha(t.text, 0.5);
-        g.lineWidth = 1;
+        g.strokeStyle = t.dark ? '#e6ebf2' : '#5b6675';
+        g.lineWidth = 1.4;
         g.beginPath();
         g.moveTo(x, y + ry + 4);
         g.bezierCurveTo(x + 8, y + ry + (stringTo - y - ry) * 0.35, x - 8, y + ry + (stringTo - y - ry) * 0.7, x, stringTo);
@@ -262,24 +302,48 @@ export default defineSimulation({
       const t = th();
       const narrow = W < 600;
       const Vm = vm(p.t, p.p);
+      // Himmel über einer Wiese (Foto oder Verlauf)
+      const scene: Rect = { x: 8, y: 8, w: W - 16, h: H - 16 };
+      g.save();
+      roundRect(g, scene.x, scene.y, scene.w, scene.h, 12);
+      g.clip();
+      const sky = image('sky');
+      if (sky) drawImageFit(g, sky, scene, 'cover');
+      else {
+        const air = g.createLinearGradient(0, scene.y, 0, scene.y + scene.h);
+        air.addColorStop(0, '#5aa4e0');
+        air.addColorStop(0.8, '#d6ecfb');
+        air.addColorStop(0.81, '#8fbf6b');
+        air.addColorStop(1, '#6a9e4a');
+        g.fillStyle = air;
+        g.fillRect(scene.x, scene.y, scene.w, scene.h);
+      }
+      if (t.dark) {
+        g.fillStyle = 'rgba(12,18,30,0.5)';
+        g.fillRect(scene.x, scene.y, scene.w, scene.h);
+      }
+      g.restore();
       const title = tx(`Je 1 mol Gas: V = ${num('de', Vm, 1)} L`, `1 mol of gas each: V = ${num('en', Vm, 1)} L`);
-      text(title, W / 2, narrow ? 24 : 28, { align: 'center', size: fitSize(title, narrow ? 16 : 19, 700, W - 24), weight: 700 });
-      const cond = tx(`bei ${num('de', p.t, 0)} °C und ${num('de', p.p, 0)} hPa – gleich groß, aber verschieden schwer`, `at ${num('en', p.t, 0)} °C and ${num('en', p.p, 0)} hPa – same size, but different weight`);
-      text(cond, W / 2, narrow ? 43 : 50, { align: 'center', size: fitSize(cond, narrow ? 11 : 12.5, 500, W - 24), weight: 500, color: t.muted });
+      pill(title, W / 2, narrow ? 30 : 34, { size: narrow ? 17 : 21, maxW: W - 60 });
+      const cond = tx(`${num('de', p.t, 0)} °C, ${num('de', p.p, 0)} hPa: gleich groß, verschieden schwer`, `${num('en', p.t, 0)} °C, ${num('en', p.p, 0)} hPa: same size, different weight`);
+      pill(cond, W / 2, narrow ? 57 : 66, { size: 13, maxW: W - 46, color: t.muted });
 
       const cols = narrow ? 4 : 8;
       const rows = Math.ceil(GASES.length / cols);
-      const top = narrow ? 56 : 66;
+      const top = narrow ? 74 : 84;
       const floor = H - 14;
       const cw = (W - 24) / cols;
       // Ballongröße ∝ V_m^(1/3), bei 20 °C und Normaldruck Referenz
       const scale = Math.cbrt(Vm / vm(20, P_NORM));
-      const rx = Math.min(cw * 0.3, narrow ? 24 : 32) * scale;
+      const rx = Math.min(cw * 0.4, (cw / 2 - 3) / scale, 52) * scale;
       const bandH = (floor - top) / rows;
-      // Tisch
+      // Heller Streifen je Reihe, damit die Angaben auf dem Foto lesbar sind
+      const stripH = 66;
       g.save();
-      g.fillStyle = mixColor(t.muted, t.bg, 0.75);
-      g.fillRect(0, floor, W, 14);
+      roundRect(g, scene.x, scene.y, scene.w, scene.h, 12);
+      g.clip();
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.88);
+      for (let k = 1; k <= rows; k++) g.fillRect(scene.x, top + k * bandH - stripH + 2, scene.w, stripH + (k === rows ? 14 : 0));
       g.restore();
       GASES.forEach((gas, i) => {
         const col = i % cols;
@@ -290,25 +354,24 @@ export default defineSimulation({
         const b = buoyancy(gas);
         const M = molarMassOf(gas);
         const nm = gas.name[lang()];
-        const nameSize = narrow ? 11.5 : 12.5;
+        const nameSize = narrow ? 12 : 13;
         // zu langer Name („Kohlenstoffdioxid“): in zwei Zeilen statt überlappend
         const nameLines = fitSize(nm, nameSize, 700, cw - 4) < 11 && nm.includes('stoff') ? [nm.slice(0, nm.indexOf('stoff') + 5) + '-', nm.slice(nm.indexOf('stoff') + 5)] : [nm];
         const extra = (nameLines.length - 1) * 13;
-        const labelH = 46 + extra;
+        const labelH = stripH - 2;
         const cy = b === 1 ? y0 + rx * 1.3 + 6 : b === 0 ? y0 + (bandH - labelH) * 0.5 : yb - labelH - rx * 1.18 - 8;
         // Gewicht (Faden nach unten zum Gewichtchen) für schwebende Ballons
         const stringTo = b === 1 ? Math.min(yb - labelH - 4, cy + rx * 1.18 + 60) : b === 0 ? Math.min(yb - labelH - 4, cy + rx * 1.18 + 30) : null;
         drawBalloon(x, cy, rx, balloonColor(gas, i), stringTo);
         // Pfeil
-        const ay = cy - rx * 1.18 - 6;
-        if (b !== 0) text(b === 1 ? '↑' : '↓', x + rx + 8, b === 1 ? ay + 16 : cy, { align: 'center', size: 16, weight: 800, color: b === 1 ? t.series[2]! : t.series[3]! });
-        nameLines.forEach((l, k) => text(l, x, yb - labelH + 14 + k * 13, { align: 'center', size: fitSize(l, nameSize, 700, cw - 4), weight: 700 }));
+        if (b !== 0) text(b === 1 ? '↑' : '↓', x, b === 1 ? cy + 1 : cy + 1, { align: 'center', base: 'middle', size: Math.round(rx * 0.75), weight: 800, color: 'rgba(255,255,255,0.92)' });
+        nameLines.forEach((l, k) => text(l, x, yb - labelH + 16 + k * 13 - extra * 0.15, { align: 'center', size: fitSize(l, nameSize, 700, cw - 4), weight: 700 }));
         const l2 = `${fText(gas)} · ${num(lang(), M, 1)} g`;
-        text(l2, x, yb - labelH + 28 + extra, { align: 'center', size: fitSize(l2, narrow ? 10.5 : 11.5, 600, cw - 4), weight: 600 });
+        text(l2, x, yb - labelH + 32 + extra, { align: 'center', size: fitSize(l2, 12.5, 600, cw - 4), weight: 600 });
         // Dichte: ohne „ρ =“, wenn die Spalte zu schmal ist
         let l3 = `ρ = ${smart(lang(), M / Vm)} g/L`;
         if (fitSize(l3, 11, 500, cw - 6) < 11) l3 = `${smart(lang(), M / Vm)} g/L`;
-        text(l3, x, yb - labelH + 41 + extra, { align: 'center', size: fitSize(l3, narrow ? 10.5 : 11, 500, cw - 4), weight: 500, color: t.muted });
+        text(l3, x, yb - labelH + 47 + extra, { align: 'center', size: fitSize(l3, 12, 500, cw - 2), weight: 500, color: t.muted });
       });
     }
 
@@ -350,9 +413,9 @@ export default defineSimulation({
         g.stroke();
       }
       g.restore();
-      text('0', x, y - h / 2 - 4, { align: 'center', size: 10, color: t.muted });
-      text('50', x + w / 2, y - h / 2 - 4, { align: 'center', size: 10, color: t.muted });
-      text('100 mL', x + w, y - h / 2 - 4, { align: 'center', size: 10, color: t.muted });
+      pill('0', x, y - h / 2 - 12, { size: 11 });
+      pill('50', x + w / 2, y - h / 2 - 12, { size: 11 });
+      pill('100 mL', x + w, y - h / 2 - 12, { size: 11 });
       // Kolben und Stange
       g.save();
       g.fillStyle = mixColor(t.muted, t.bg, 0.3);
@@ -385,21 +448,20 @@ export default defineSimulation({
       const gas = gasById(p.gas);
       const a = gasAmount(gas, p.V, p.t, p.p);
       const narrow = W < 600;
-      const lab: Rect = narrow ? { x: 0, y: 0, w: W, h: H * 0.44 } : { x: 0, y: 0, w: W * 0.47, h: H };
-      const card: Rect = narrow ? { x: 12, y: H * 0.44 + 4, w: W - 24, h: H * 0.56 - 14 } : { x: W * 0.47 + 6, y: 16, w: W * 0.53 - 22, h: H - 32 };
-      const floor = lab.y + lab.h - 26;
-
-      text(`${gas.name[lang()]} (${fText(gas)})`, narrow ? lab.x + 14 : lab.x + lab.w / 2, lab.y + (narrow ? 20 : 26), { align: narrow ? 'left' : 'center', size: narrow ? 14 : 16, weight: 700 });
+      const { lab, card } = split(W, H, 0.5, 0.46);
+      g.save();
+      const floor = lab.y + lab.h - 14;
+      bench(lab, floor - lab.h * 0.16);
+      pill(`${gas.name[lang()]} (${fText(gas)})`, lab.x + 10, lab.y + 22, { align: 'left', size: narrow ? 14 : 16, maxW: lab.w - 40 });
       // Kolbenprober oben
-      const sw = Math.min(lab.w * 0.58, 230);
-      const sx = lab.x + (narrow ? 34 : 40);
-      const sy = lab.y + (narrow ? 58 : 84);
+      const sw = Math.min(lab.w * 0.62, 280);
+      const sx = lab.x + (narrow ? 40 : 46);
+      const sy = lab.y + (narrow ? 74 : 92);
       drawSyringe(sx, sy, sw, p.V / 100, gas);
-      text(`V = ${num(lang(), p.V, 0)} mL`, sx + sw * 0.5, sy + sw * 0.19 / 2 + 14, { align: 'center', size: 12, weight: 700 });
       // Schlauch zur Kugel
-      const bw = Math.min(lab.w * 0.6, narrow ? 180 : 240);
+      const bw = Math.min(lab.w * (narrow ? 0.46 : 0.74), 300);
       const bh = bw * 0.5;
-      const bx = narrow ? lab.x + lab.w * 0.62 : lab.x + lab.w * 0.5;
+      const bx = narrow ? lab.x + lab.w * 0.66 : lab.x + lab.w * 0.56;
       const bal = drawDigitalBalance(g, {
         x: bx - bw / 2,
         y: floor - bh,
@@ -408,9 +470,8 @@ export default defineSimulation({
         theme: t,
         image: ctx.images.get('balance'),
         value: `${num(lang(), a.m, a.m < 1 ? 3 : 2)} g`,
-        label: tx('tariert', 'tared'),
       });
-      const R = Math.min(bal.panWidth * 0.36, narrow ? 30 : 40);
+      const R = Math.min(bal.panWidth * 0.36, (floor - bh - sy - sw * 0.1 - (narrow ? 14 : 40)) / 2, 62);
       const kx = bal.pan.x;
       const ky = bal.pan.y - R - 4;
       g.save();
@@ -441,11 +502,15 @@ export default defineSimulation({
         drawMolecule(gas, kx + Math.cos(ang) * d, ky + Math.sin(ang) * d, Math.min(5, R * 0.13), ang, i);
       }
 
+      pill(`V = ${num(lang(), p.V, 0)} mL`, sx + sw * 0.5, sy + sw * 0.19 / 2 + 15, { size: 13 });
+      pill(tx('tariert', 'tared'), lab.x + 10, floor - 8, { size: 12, align: 'left', color: t.muted });
+      g.restore();
+
       // Rechenkarte
       drawCard(g, card, t, t.series[0]);
-      const pad = narrow ? 12 : 18;
-      const fs = narrow ? 12.5 : 14;
-      const lh = narrow ? 18 : 21;
+      const pad = narrow ? 13 : 16;
+      const fs = narrow ? 13 : 14;
+      const lh = Math.min(36, Math.max(17, (card.h - 2 * pad - 50) / 11));
       const maxW = card.w - 2 * pad;
       let y = card.y + pad + fs;
       const T = p.t + 273.15;
@@ -495,31 +560,43 @@ export default defineSimulation({
       const narrow = W < 600;
       const gases = [gasById(p.gas), gasById(p.gas2)];
       const title = tx('Gleiches Volumen → gleich viele Teilchen', 'Same volume → same number of particles');
-      text(title, W / 2, narrow ? 24 : 28, { align: 'center', size: fitSize(title, narrow ? 16 : 19, 700, W - 24), weight: 700 });
+      drawCard(g, { x: 8, y: 8, w: W - 16, h: H - 16 }, t, t.series[0]);
+      text(title, W / 2, narrow ? 32 : 36, { align: 'center', size: fitSize(title, narrow ? 17 : 20, 700, W - 40), weight: 700 });
       const sub = tx(`gleiche Temperatur (${num('de', p.t, 0)} °C) und gleicher Druck`, `same temperature (${num('en', p.t, 0)} °C) and same pressure`);
-      text(sub, W / 2, narrow ? 43 : 50, { align: 'center', size: fitSize(sub, narrow ? 11 : 12.5, 500, W - 24), weight: 500, color: t.muted });
-      const top = narrow ? 60 : 70;
-      const labelH = narrow ? 54 : 60;
-      const gap = narrow ? 14 : 40;
-      const side = narrow ? Math.min((H - top - 2 * labelH - gap) / 2, W - 40) : Math.min((W - 3 * gap) / 2, H - top - labelH - 10);
+      text(sub, W / 2, narrow ? 51 : 57, { align: 'center', size: fitSize(sub, 13, 500, W - 40), weight: 500, color: t.muted });
+      const top = narrow ? 64 : 74;
+      const labelH = 48;
+      const gap = narrow ? 8 : 16;
+      const inner: Rect = { x: 20, y: top, w: W - 40, h: H - 20 - top };
+      const bw = narrow ? inner.w : (inner.w - gap) / 2;
+      const bh = narrow ? (inner.h - gap) / 2 - labelH : inner.h - labelH;
       gases.forEach((gas, i) => {
-        const bx = narrow ? (W - side) / 2 : gap + i * (side + gap) + (W - 2 * side - 3 * gap) / 2;
-        const by = narrow ? top + i * (side + labelH + gap / 2) : top;
+        const bx = narrow ? inner.x : inner.x + i * (bw + gap);
+        const by = narrow ? top + i * (bh + labelH + gap) : top;
+        // Glaskasten: Rückwand mit Verlauf, Rahmen, Lichtkante
         g.save();
-        g.fillStyle = gas.tint ? withAlpha(gas.tint, 0.18) : withAlpha(t.series[i]!, 0.05);
-        g.strokeStyle = withAlpha(t.text, 0.5);
-        g.lineWidth = 2;
-        roundRect(g, bx, by, side, side, 8);
+        roundRect(g, bx, by, bw, bh, 12);
+        const back = g.createLinearGradient(bx, by, bx + bw, by + bh);
+        const tone = gas.tint ?? t.series[i]!;
+        back.addColorStop(0, withAlpha(tone, t.dark ? 0.1 : 0.04));
+        back.addColorStop(1, withAlpha(tone, gas.tint ? 0.36 : t.dark ? 0.26 : 0.17));
+        g.fillStyle = back;
         g.fill();
+        g.strokeStyle = t.dark ? '#7d8da3' : '#8794a6';
+        g.lineWidth = 4;
+        g.stroke();
+        g.strokeStyle = 'rgba(255,255,255,0.55)';
+        g.lineWidth = 1.5;
+        roundRect(g, bx + 4, by + 4, bw - 8, bh - 8, 9);
         g.stroke();
         g.restore();
-        const r = side * 0.03;
-        boxes[i]!.forEach((b, k) => drawMolecule(gas, bx + r * 2 + b.x * (side - r * 4), by + r * 2 + b.y * (side - r * 4), r, b.a, k));
+        const r = Math.min(bw, bh) * 0.052;
+        boxes[i]!.forEach((b, k) => drawMolecule(gas, bx + r * 2 + b.x * (bw - r * 4), by + r * 2 + b.y * (bh - r * 4), r, b.a, k));
         const M = molarMassOf(gas);
         const l1 = `${gas.name[lang()]} (${fText(gas)})`;
-        text(l1, bx + side / 2, by + side + 20, { align: 'center', size: fitSize(l1, narrow ? 13 : 14, 700, side), weight: 700 });
+        text(l1, bx + bw / 2, by + bh + 22, { align: 'center', size: fitSize(l1, 15, 700, bw), weight: 700 });
         const l2 = tx(`${COUNT} Teilchen · je ${num('de', M, 1)} u · zusammen ${num('de', COUNT * M, 0)} u`, `${COUNT} particles · ${num('en', M, 1)} u each · ${num('en', COUNT * M, 0)} u in total`);
-        text(l2, bx + side / 2, by + side + 38, { align: 'center', size: fitSize(l2, narrow ? 11 : 12, 500, side + gap), weight: 500, color: t.muted });
+        text(l2, bx + bw / 2, by + bh + 40, { align: 'center', size: fitSize(l2, 13, 500, bw), weight: 500, color: t.muted });
       });
     }
 
