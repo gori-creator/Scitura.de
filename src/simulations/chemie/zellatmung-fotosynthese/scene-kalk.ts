@@ -198,9 +198,12 @@ function explain(v: View, r: Rect, s: LimeState): void {
     T(v, `Ausatemluft enthält etwa ${v.fmt.num(CO2_EXHALED / CO2_ROOM, 0)}-mal so viel Kohlenstoffdioxid wie Zimmerluft. Deshalb trübt sie das Kalkwasser viel schneller.`, `Exhaled air contains about ${v.fmt.num(CO2_EXHALED / CO2_ROOM, 0)} times as much carbon dioxide as room air. That is why it clouds the limewater much faster.`),
   ];
   if (s.deep) texts.push('Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O');
-  texts.push(T(v, 'Sicherheit: Kalkwasser reizt die Augen (Schutzbrille). Nur ausatmen, nicht einatmen!', 'Safety: limewater irritates the eyes (goggles). Only breathe out, never in!'));
+  const safety = T(v, 'Sicherheit: Kalkwasser reizt die Augen (Schutzbrille). Nur ausatmen, nicht einatmen!', 'Safety: limewater irritates the eyes (goggles). Only breathe out, never in!');
   let y = y0 + 4;
-  const bottom = r.y + r.h - 8;
+  // Der Sicherheitshinweis hat festen Platz unten und fällt auch am Handy nie weg
+  const w = r.w - 32;
+  const safetyH = Math.ceil((measure(v, safety, 13) * 1.08) / w) * 17;
+  const bottom = r.y + r.h - 8 - safetyH - 6;
   texts.forEach((t, i) => {
     const eq = s.deep && i === 3;
     if (bottom - y < 24) return;
@@ -208,9 +211,10 @@ function explain(v: View, r: Rect, s: LimeState): void {
       label(v, t, r.x + 16, y + 8, { size: 14, weight: 700 });
       y += 26;
     } else {
-      y += paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: bottom - y, lineHeight: 17, color: i === texts.length - 1 ? v.th.muted : undefined }) + 8;
+      y += paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: bottom - y, lineHeight: 17 }) + 8;
     }
   });
+  paragraph(v, safety, r.x + 16, Math.min(y, bottom + 6), w, { size: 13, maxH: safetyH + 4, lineHeight: 17, color: v.th.muted });
 }
 
 export function drawLimeView(v: View, r: Rect, s: LimeState): void {
