@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawSmallCharge, drawSphere } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, noteBox, paragraph, split, T, wrap, type View } from './common';
+import { card, cardTitle, clipTo, label, measure, noteBox, paragraph, split, T, wrap, type View } from './common';
 import { drawAssBall, drawEnzyme, drawMembraneView, drawSiteIcon, drawSubstrate, drawTimeline, type TimelineItem } from './devices';
 import { activeEnzyme, CANDIDATES_PER_DRUG, ENZYME_BLOCKED, ENZYME_RENEW_HALF, PKS_ASS, SITES, STAGES, TOTAL_YEARS, unchargedCount, unchargedFraction, type Site } from './model';
 
@@ -152,7 +152,14 @@ function drawEnzymeSide(v: View, r: Rect, s: WirkState, accent: string): void {
       v.g.fill();
     }
     v.g.restore();
-    label(v, s.hide ? '?' : `${v.fmt.num(frac * 100, 0)} %`, x0 + 8, y + bh / 2, { size: 12.5, weight: 700, halo: true });
+    const pct = s.hide ? '?' : `${v.fmt.num(frac * 100, 0)} %`;
+    // deckende Plakette, damit die Zahl auf dem farbigen Balken lesbar bleibt
+    v.g.save();
+    roundRect(v.g, x0 + 4, y + 3, measure(v, pct, 12.5, 700) + 10, bh - 6, 5);
+    v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+    v.g.fill();
+    v.g.restore();
+    label(v, pct, x0 + 9, y + bh / 2, { size: 12.5, weight: 700 });
     y += bh + 12;
   }
   const lines = [
