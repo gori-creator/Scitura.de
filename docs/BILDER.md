@@ -8293,6 +8293,7 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `dam` | `src/assets/sims/leistung/talsperre.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle | gezeichnet: Mauer mit Wasser |
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
+- `src/assets/sims/kristalle/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
 
 ## Übernommen statt neu bestellt (25.12.2026)
 

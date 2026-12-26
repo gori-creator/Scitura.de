@@ -6,7 +6,7 @@
  */
 import { type Rect } from '../../../sim-core';
 import { card, cardTitle, label, loc, statusLine, T, timer, type View } from './common';
-import { crystalColor, drawCrystal, drawDish, drawGlass, drawPencilThread, drawSubstanceTiles, drawSun, drawTemp, drawVapour, glassHalfWidth, solutionColor } from './devices';
+import { crystalColor, drawBench, drawContactShadow, drawCrystal, drawDish, drawGlass, drawPencilThread, drawSubstanceTiles, drawSun, drawTemp, drawVapour, glassHalfWidth, plate, solutionColor } from './devices';
 import {
   AMOUNT_NAME,
   AMOUNTS,
@@ -161,28 +161,31 @@ function drawGrowCard(v: View, r: Rect, s: WachsState): void {
   const sizes = crystalSizes(st.crystals, n, refMass(s.id));
   const col = crystalColor(v, s.id);
   const shape = SUBSTANCE[s.id].shape;
+  const table = drawBench(v, { x: r.x + 8, y: y0 + 2, w: r.w - 16, h: bottom - y0 - 2 });
   if (s.method === 'verdunsten') {
-    const dw = Math.min(sc.w * 0.8, sc.h * 2.6, 380);
-    const cx = sc.x + sc.w * 0.48;
-    const base = sc.y + sc.h - 8;
+    const dw = Math.min(sc.w * 0.84, sc.h * 2.1, 460);
+    const cx = sc.x + sc.w * 0.5;
     const fill = 0.15 + 0.85 * (st.water / 100);
-    const d = drawDish(v, cx, base, dw, solutionColor(v, s.id, 1 + (1 - st.water / 100)), fill);
-    // Kristalle am Boden der Schale, außen am Rand zuerst
-    const unit = dw * 0.11;
-    sizes.forEach((e, i) => {
-      if (e <= 0.02) return;
-      const spread = d.inner * 1.5;
-      const px = cx + (hash(i * 3.7 + n) - 0.5) * spread;
-      const py = base - 4 - e * unit * 0.6 - hash(i * 1.9) * 3;
-      drawCrystal(v, shape, px, py, e * unit, col, (hash(i * 5.1) - 0.5) * 0.6);
+    const unit = dw * 0.1;
+    const d = drawDish(v, cx, table, dw, solutionColor(v, s.id, 1 + (1 - st.water / 100)), fill, (floor, halfW, halfH) => {
+      // Kristalle am Boden der Schale
+      sizes.forEach((e, i) => {
+        if (e <= 0.02) return;
+        const a = hash(i * 3.7 + n) - 0.5;
+        const px = cx + a * halfW * 1.6;
+        const py = floor + (hash(i * 1.9) - 0.5) * halfH * 1.4 * (1 - Math.abs(a)) - e * unit * 0.35;
+        drawCrystal(v, shape, px, py, e * unit, col, (hash(i * 5.1) - 0.5) * 0.6);
+      });
     });
     if (!v.still && s.running) drawVapour(v, cx, d.surface - 8, dw * 0.6, 1 - st.f * 0.5, v.time);
-    if (sc.w > 240) drawSun(v, sc.x + sc.w - 26, sc.y + 26, 12);
-    if (!s.simple && sc.h > 120) label(v, T(v, `Wasser: ${v.fmt.num(st.water, 0)} g`, `Water: ${v.fmt.num(st.water, 0)} g`), cx, base - dw * 0.22 - 14, { size: 12.5, align: 'center', color: v.th.muted, halo: true });
+    const sr = Math.min(22, sc.h * 0.1);
+    if (sc.w > 240) drawSun(v, sc.x + sc.w - sr * 1.8, sc.y + sr * 1.7, sr);
+    if (!s.simple && sc.h > 120) plate(v, T(v, `Wasser: ${v.fmt.num(st.water, 0)} g`, `Water: ${v.fmt.num(st.water, 0)} g`), cx, Math.max(sc.y + 12, d.rim - dw * 0.085 - 16));
   } else {
-    const gh = Math.min(sc.h * 0.86, 210);
-    const cx = sc.x + sc.w * 0.52;
-    const base = sc.y + sc.h - 4;
+    const gh = Math.min((table - sc.y) * 0.88, sc.w * 0.6, 250);
+    const cx = sc.x + sc.w * 0.5;
+    const base = table;
+    drawContactShadow(v, cx, base, gh * 0.42);
     const surf = drawGlass(v, cx, base, gh, solutionColor(v, s.id), 0.82);
     const hw = glassHalfWidth(gh);
     // Faden mit Impfkristall

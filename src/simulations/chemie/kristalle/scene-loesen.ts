@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, label, loc, measure, statusLine, T, type View } from './common';
-import { crystalColor, drawFalling, drawGlass, drawSediment, drawSolubilityBars, drawSpoon, drawSubstanceTiles, drawTemp, glassHalfWidth, solutionColor } from './devices';
+import { crystalColor, drawBench, drawContactShadow, drawFalling, drawGlass, drawSediment, drawSolubilityBars, drawSpoon, drawSubstanceTiles, drawTemp, glassHalfWidth, solutionColor } from './devices';
 import { dissolveState, dissolvedMax, LOES_RIGHT, solubility, SUBSTANCE, SUBSTANCES, TEMPS, type SubstanceId } from './model';
 import { drawSide, testLayout, type GuessOption } from './scene-side';
 
@@ -125,11 +125,12 @@ function drawLoesCard(v: View, r: Rect, s: LoesState): void {
   });
   const top = chipsInTitle ? y0 + 4 : y0 + chipH + 8;
   const sc: Rect = { x: r.x + 14, y: top, w: r.w - 28, h: Math.max(60, bottom - top - 6) };
-  const gh = Math.min(sc.h * 0.78, 190);
-  const cx = sc.x + sc.w * 0.46;
-  const base = sc.y + sc.h - 4;
+  const base = drawBench(v, { x: r.x + 8, y: top - 2, w: r.w - 16, h: bottom - top });
+  const gh = Math.min((base - sc.y) * 0.8, sc.w * 0.55, 230);
+  const cx = sc.x + sc.w * 0.48;
   // Lösung wird mit mehr gelöstem Stoff etwas kräftiger (Zucker gelblich)
   const strength = Math.min(1, st.dissolved / Math.max(1, solubility(s.id, 80)));
+  drawContactShadow(v, cx, base, gh * 0.42);
   const surf = drawGlass(v, cx, base, gh, solutionColor(v, s.id, 0.5 + strength), 0.72);
   const hw = glassHalfWidth(gh);
   drawSediment(v, cx, base, hw, st.rest, crystalColor(v, s.id));
@@ -140,9 +141,15 @@ function drawLoesCard(v: View, r: Rect, s: LoesState): void {
   if (sc.w > 220) drawTemp(v, cx + hw + 34, base - gh * 0.95, base - 6, s.temp);
   // Löffelzähler links
   if (sc.w > 260) {
-    label(v, T(v, 'Löffel', 'Spoons'), sc.x + 4, sc.y + 14, { size: 12.5, color: v.th.muted });
-    label(v, String(s.spoons), sc.x + 4, sc.y + 38, { size: 26, weight: 700 });
-    if (!s.simple) label(v, `${f(st.added)} g`, sc.x + 4, sc.y + 62, { size: 13, color: v.th.muted });
+    const pw = Math.max(56, measure(v, T(v, 'Löffel', 'Spoons'), 12.5) + 20);
+    v.g.save();
+    roundRect(v.g, sc.x, sc.y + 2, pw, s.simple ? 54 : 74, 8);
+    v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+    v.g.fill();
+    v.g.restore();
+    label(v, T(v, 'Löffel', 'Spoons'), sc.x + 10, sc.y + 14, { size: 12.5, color: v.th.muted });
+    label(v, String(s.spoons), sc.x + 10, sc.y + 38, { size: 26, weight: 700 });
+    if (!s.simple) label(v, `${f(st.added)} g`, sc.x + 10, sc.y + 62, { size: 13, color: v.th.muted });
   }
   if (chartH) drawSolubilityBars(v, { x: r.x + 14, y: bottom + 2, w: r.w - 28, h: chartH - 6 }, s.id, TEMPS, s.temp, st.added);
   statusLine(v, r, status, st.saturated ? v.th.series[0] : v.th.muted);
