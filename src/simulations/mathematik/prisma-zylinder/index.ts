@@ -1,4 +1,5 @@
-import { defineSimulation, drawImageFit, ease, mesh3d, mixColor, roundRect, seededRandom, Surface, text, Tween, vec3, View3D, withAlpha, type Mesh3D, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawImageFit, ease, mesh3d, mixColor, seededRandom, Surface, text, Tween, vec3, View3D, withAlpha, type Mesh3D, type Rect, type Vec3 } from '../../../sim-core';
+import { drawCards, splitLayout, type Card, type Row } from './cards';
 import { checkSolid, circleBase, polygonBase, regularPolygon, rollCircle, rollPolygon, slices, solid, solidTask, triangleBase, type BaseShape, type Pt, type SolidTask } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -16,7 +17,7 @@ const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 export default defineSimulation({
   id: 'prisma-zylinder',
   images: { can: 'dose-seitlich.webp', tent: 'zelt.webp' },
-  layout: { aspect: 1.6, aspectNarrow: 0.82 },
+  layout: { aspect: 1.6, aspectNarrow: 0.76 },
   groups: [
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -133,6 +134,11 @@ export default defineSimulation({
       noMsg: 'Noch nicht. Tipp: {hint}',
       emptyMsg: 'Trag dein Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.',
       wait: 'Deine Antwort fehlt noch.',
+      volTitle: 'Volumen',
+      surfTitle: 'Oberfläche',
+      exampleTitle: 'Im Alltag',
+      taskTitle: 'Aufgabe {q}',
+      fbTitle: 'Rückmeldung',
       layers1: '1 Schicht',
       layersN: '{n} Schichten',
       baseArea: 'Grundfläche G',
@@ -162,12 +168,17 @@ export default defineSimulation({
       qCan: 'Task {q}: A can with radius {r} cm is to hold {v} ml. How high must it be inside (in cm, one decimal place)?',
       hPrismV: 'V = B · h with B = ½ · g · h_g.',
       hCylV: 'V = π · r² · h',
-      hCylO: 'S = 2 · π · r² + 2 · π · r · h (two circles and the curved surface).',
+      hCylO: 'O = 2 · π · r² + 2 · π · r · h (two circles and the curved surface).',
       hCan: '1 ml = 1 cm³; h = V : (π · r²).',
       okMsg: 'Correct! {calc}',
       noMsg: 'Not yet. Tip: {hint}',
       emptyMsg: 'Enter your result under “Your answer” and tap “Check”.',
       wait: 'Your answer is still missing.',
+      volTitle: 'Volume',
+      surfTitle: 'Surface area',
+      exampleTitle: 'In real life',
+      taskTitle: 'Task {q}',
+      fbTitle: 'Feedback',
       layers1: '1 layer',
       layersN: '{n} layers',
       baseArea: 'Base area G',
@@ -199,7 +210,11 @@ export default defineSimulation({
     const cm3 = (v: number, d = 2) => `${fmt.num(v, d)} cm³`;
 
     const VIEWS = { volumen: { azimuth: 30, elevation: 22 }, oberflaeche: { azimuth: 22, elevation: 38 } } as const;
-    const view = new View3D(surface, { ...VIEWS.volumen, elevationLimits: [-20, 88], region: (w, h) => ({ x: 0, y: 0, w, h: h - exampleHeight(h) }) });
+    /** Karten rechts bzw. unten: Rechnung, Aufgabe oder das Alltagsbeispiel. */
+    const hasCards = (w: number, h: number) => p.mode === 'quiz' || p.calc || (splitLayout(w, h).wide && (p.base === 'kreis' || p.base === 'dreieck'));
+    const layoutFor = (w: number, h: number) => splitLayout(w, h, 0.62);
+    const stageRect = (w: number, h: number): Rect => (hasCards(w, h) ? layoutFor(w, h).plot : { x: 0, y: 0, w, h });
+    const view = new View3D(surface, { ...VIEWS.volumen, elevationLimits: [-20, 88], region: stageRect });
 
     // Üben: Maße der Aufgabe
     let task: SolidTask = solidTask(1, seededRandom(1));
@@ -242,7 +257,7 @@ export default defineSimulation({
       const t = task;
       if (t.kind === 'prismV') return `V = ½ · ${fmt.num(t.g, 1)} · ${fmt.num(t.hg, 1)} · ${fmt.num(t.h, 1)} = ${fmt.num(t.answer, 2)} cm³`;
       if (t.kind === 'cylV') return `V = π · ${fmt.num(t.r, 1)}² · ${fmt.num(t.h, 1)} ≈ ${fmt.num(t.answer, 1)} cm³`;
-      if (t.kind === 'cylO') return `${ctx.lang === 'de' ? 'O' : 'S'} = 2π · ${fmt.num(t.r, 1)}² + 2π · ${fmt.num(t.r, 1)} · ${fmt.num(t.h, 1)} ≈ ${fmt.num(t.answer, 1)} cm²`;
+      if (t.kind === 'cylO') return `O = 2π · ${fmt.num(t.r, 1)}² + 2π · ${fmt.num(t.r, 1)} · ${fmt.num(t.h, 1)} ≈ ${fmt.num(t.answer, 1)} cm²`;
       return `h = ${t.volume} : (π · ${fmt.num(t.r, 1)}²) ≈ ${fmt.num(t.answer, 1)} cm`;
     }
 
@@ -252,57 +267,6 @@ export default defineSimulation({
       if (taskState.ok) return { text: tr('okMsg', { calc: calcText() }), color: ctx.theme.series[2]! };
       const hint = task.kind === 'prismV' ? 'hPrismV' : task.kind === 'cylV' ? 'hCylV' : task.kind === 'cylO' ? 'hCylO' : 'hCan';
       return { text: tr('noMsg', { hint: ctx.t(hint) }), color: ctx.theme.series[1]! };
-    }
-
-    function wrapText(value: string, maxW: number, font: string): string[] {
-      const g = surface.g;
-      g.font = font;
-      const lines: string[] = [];
-      let line = '';
-      for (const w of value.split(' ')) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
-
-    function drawTaskCard(narrow: boolean): void {
-      const th = ctx.theme;
-      const g = surface.g;
-      const boxW = narrow ? surface.width - 80 : Math.min(380, surface.width * 0.4);
-      const size = narrow ? 13 : 15;
-      const fb = feedback();
-      const lines = wrapText(taskText(), boxW - 28, `600 ${size}px ${th.font}`);
-      const fbLines = fb ? wrapText(fb.text, boxW - 28, `700 ${size}px ${th.font}`) : [];
-      const lineH = size * 1.35;
-      const boxH = 20 + (lines.length + fbLines.length) * lineH + (fb ? 8 : 0);
-      g.save();
-      g.fillStyle = th.dark ? 'rgba(15,20,30,0.84)' : 'rgba(255,255,255,0.92)';
-      roundRect(g, 10, 10, boxW, boxH, 12);
-      g.fill();
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      let y = 20;
-      g.font = `600 ${size}px ${th.font}`;
-      g.fillStyle = th.text;
-      for (const l of lines) {
-        g.fillText(l, 24, y);
-        y += lineH;
-      }
-      if (fb) {
-        y += 8;
-        g.font = `700 ${size}px ${th.font}`;
-        g.fillStyle = fb.color;
-        for (const l of fbLines) {
-          g.fillText(l, 24, y);
-          y += lineH;
-        }
-      }
-      g.restore();
     }
 
     function updateReadouts(): void {
@@ -356,38 +320,50 @@ export default defineSimulation({
 
     /* ---------- Zeichnen ---------- */
 
-    /** Foto als Alltagsbeispiel; auf schmaler Bühne (Handy) fehlt der Platz dafür. */
-    function exampleImage(): HTMLImageElement | null {
-      if (p.mode === 'quiz' || surface.width < 560) return null;
-      if (p.base === 'kreis') return ctx.images.get('can');
-      if (p.base === 'dreieck') return ctx.images.get('tent');
-      return null;
-    }
-
-    function exampleHeight(h: number): number {
-      return exampleImage() ? Math.min(115, Math.round(h * 0.21)) : 0;
-    }
-
-    function drawExample(image: HTMLImageElement): void {
+    /** Foto als Alltagsbeispiel (Dose bzw. Zelt); die gezeichnete Form ersetzt es, wenn es fehlt. */
+    function paintExample(r: Rect): void {
       const t = ctx.theme;
       const g = surface.g;
-      const h = exampleHeight(surface.height);
-      const y = surface.height - h;
-      const w = surface.width;
-      const picW = Math.min(146, w * 0.40);
-      const pic = { x: w / 2 - picW, y: y + 6, w: picW, h: h - 12 };
-      g.fillStyle = t.bg;
-      g.fillRect(0, y, w, h);
-      drawImageFit(g, image, pic);
-      if (t.dark) {
-        g.fillStyle = withAlpha(t.bg, 0.45);
-        g.fillRect(pic.x, pic.y, pic.w, pic.h);
+      const can = p.base === 'kreis';
+      const image = ctx.images.get(can ? 'can' : 'tent');
+      const pic = { x: r.x, y: r.y, w: r.w, h: r.h - 20 };
+      if (image) {
+        drawImageFit(g, image, pic);
+        if (t.dark) {
+          g.fillStyle = withAlpha(t.bg, 0.25);
+          const s = Math.min(pic.w / image.width, pic.h / image.height);
+          g.fillRect(pic.x + (pic.w - image.width * s) / 2, pic.y + (pic.h - image.height * s) / 2, image.width * s, image.height * s);
+        }
+      } else {
+        const cx = pic.x + pic.w / 2;
+        const h = pic.h - 8;
+        const w = Math.min(pic.w * 0.6, h * (can ? 0.75 : 1.5));
+        const top = pic.y + 4;
+        g.save();
+        g.fillStyle = mixColor(t.series[0]!, t.bg, 0.5);
+        g.strokeStyle = t.series[0]!;
+        g.lineWidth = 1.5;
+        g.beginPath();
+        if (can) {
+          g.ellipse(cx, top + h - 8, w / 2, 8, 0, 0, Math.PI);
+          g.lineTo(cx - w / 2, top + 8);
+          g.ellipse(cx, top + 8, w / 2, 8, 0, Math.PI, 3 * Math.PI);
+          g.lineTo(cx + w / 2, top + h - 8);
+        } else {
+          g.moveTo(cx - w / 2, top + h);
+          g.lineTo(cx - w / 6, top);
+          g.lineTo(cx + w / 6, top + h);
+          g.closePath();
+          g.moveTo(cx - w / 6, top);
+          g.lineTo(cx + w / 3, top);
+          g.lineTo(cx + w / 2, top + h);
+          g.lineTo(cx + w / 6, top + h);
+        }
+        g.fill();
+        g.stroke();
+        g.restore();
       }
-      g.fillStyle = t.grid;
-      g.fillRect(12, y, w - 24, 1);
-      text(g, ctx.t(p.base === 'kreis' ? 'exampleCan' : 'exampleTent'), w / 2 + 9, y + h / 2, {
-        font: `650 14px ${t.font}`, color: t.text, align: 'left',
-      });
+      text(g, ctx.t(can ? 'exampleCan' : 'exampleTent'), r.x + r.w / 2, r.y + r.h - 8, { font: `500 12.5px ${t.font}`, color: t.muted, align: 'center', baseline: 'middle' });
     }
 
     function render(): void {
@@ -415,18 +391,19 @@ export default defineSimulation({
       frame = { target: vec3.lerp(frame.target, goal.target, k), radius: frame.radius + (goal.radius - frame.radius) * k };
       const settling = vec3.distance(frame.target, goal.target) > 0.005 || Math.abs(frame.radius - goal.radius) > 0.005;
       // schmal: Abdruck etwas nach rechts (links steht h); beim Stapeln etwas nach links (rechts steht „h = … cm“)
-      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.6 : 0.42) : 0.57;
-      const image = exampleImage();
-      if (view.camera.rect.h !== surface.height - exampleHeight(surface.height)) view.resize();
-      view.setScene({ target: frame.target, radius: frame.radius, anchor: [ax, narrow ? 0.6 : 0.53] });
+      const ax = narrow ? (p.mode === 'oberflaeche' ? 0.57 : 0.42) : p.mode === 'oberflaeche' ? 0.51 : 0.45;
+      const region = stageRect(surface.width, surface.height);
+      if (view.camera.rect.w !== region.w || view.camera.rect.h !== region.h) view.resize();
+      // im schmaleren Bildbereich etwas Abstand, damit „h = … cm“ nicht abgeschnitten wird
+      const room = p.mode !== 'oberflaeche' && region.w < surface.width ? 1.12 : 1;
+      view.setScene({ target: frame.target, radius: frame.radius * room, anchor: [ax, 0.53] });
 
+      surface.begin();
       view.begin();
       if (p.mode !== 'oberflaeche') drawVolume();
       else drawSurface();
       view.end();
-      if (image) drawExample(image);
-      if (quiz()) drawTaskCard(narrow);
-      else if (p.calc) drawCard(narrow);
+      if (hasCards(surface.width, surface.height)) drawSideCards();
       if (animating || settling) ctx.requestRender();
     }
 
@@ -443,7 +420,7 @@ export default defineSimulation({
       const P = base.perimeter;
       const R = baseRadius();
       const narrow = surface.width < 560;
-      return { target: [0, 0.12 * R, 0.3 * R], radius: 0.5 * Math.hypot(P + 2 * R, HEIGHT() + 4 * R) * (narrow ? 0.74 : 0.66) + 0.4 };
+      return { target: [0, 0.12 * R, 0.3 * R], radius: 0.5 * Math.hypot(P + 2 * R, HEIGHT() + 4 * R) * (narrow ? 0.62 : 0.66) + 0.4 };
     }
 
     /* ---------- Volumen: Schichten ---------- */
@@ -677,72 +654,71 @@ export default defineSimulation({
       view.label(vec3.lerp(ha, hb, 0.5), `h = ${cm(HEIGHT(), 1)}`, { color: th.text, size: 13, weight: '700', align: 'right', baseline: 'middle', offset: [-12, 0] });
     }
 
-    /* ---------- Rechnung im Bild ---------- */
+    /* ---------- Karten ---------- */
 
-    function drawCard(narrow: boolean): void {
+    function volumeCards(wide: boolean): Card[] {
       const th = ctx.theme;
-      const g = surface.g;
       const sld = solid(base, HEIGHT());
-      const lines: { text: string; color?: string; bold?: boolean }[] = [];
-      let head = '';
-      if (p.mode !== 'oberflaeche') {
-        const parts = slices(HEIGHT());
-        const t = stackAnim && stackStart !== null ? (performance.now() - stackStart) / 1000 : Infinity;
-        const shown = Math.min(parts.length, Math.max(0, Math.floor((t - 0.55) / 0.42) + 1));
-        const count = stackAnim ? shown : parts.length;
-        const layersText = fmt.num(Math.min(count, HEIGHT()), 1);
-        head = count === 1 ? ctx.t('layers1') : tr('layersN', { n: layersText });
-        lines.push({ text: `${ctx.t('baseArea')} ≈ ${cm2(base.area)}`, color: th.series[0]! });
-        if (count >= 1) lines.push({ text: `${ctx.t('oneLayer')} ≈ ${cm3(base.area)}`, color: th.series[5]! });
-        if (count >= parts.length) lines.push({ text: `${tr('allLayers', { n: fmt.num(HEIGHT(), 1) })} ≈ ${cm3(sld.volume)}`, bold: true });
-        if (p.ghost && BASE() === 'neck') lines.push({ text: `${ctx.t('cylinder')} ≈ ${cm3(Math.PI * RAD() * RAD() * HEIGHT())}`, color: th.series[4]! });
+      const parts = slices(HEIGHT());
+      const t = stackAnim && stackStart !== null ? (performance.now() - stackStart) / 1000 : Infinity;
+      const shown = Math.min(parts.length, Math.max(0, Math.floor((t - 0.55) / 0.42) + 1));
+      const count = stackAnim ? shown : parts.length;
+      const title = count === 1 ? ctx.t('layers1') : tr('layersN', { n: fmt.num(Math.min(count, HEIGHT()), 1) });
+      const full = count >= parts.length;
+      const layers: Row[] = [{ text: `${ctx.t('baseArea')} ≈ ${cm2(base.area)}`, dot: th.series[0]! }];
+      if (count >= 1) layers.push({ text: `${ctx.t('oneLayer')} ≈ ${cm3(base.area)}`, dot: th.series[5]! });
+      const volume: Row[] = [{ text: 'V = G · h', muted: true }];
+      if (full) {
+        volume.push({ text: `V ≈ ${cm2(base.area)} · ${cm(HEIGHT(), 1)}` });
+        volume.push({ text: `V ≈ ${cm3(sld.volume)}`, big: true });
+      }
+      if (p.ghost && BASE() === 'neck') volume.push({ text: `${ctx.t('cylinder')} ≈ ${cm3(Math.PI * RAD() * RAD() * HEIGHT())}`, dot: th.series[4]!, gap: 4 });
+      // Handy: eine Karte; die Schicht-Zeilen weichen der Rechnung, sobald alles gestapelt ist
+      if (!wide) return [{ title, color: th.series[0]!, rows: full ? volume : layers }];
+      return [
+        { title, color: th.series[0]!, rows: layers },
+        { title: ctx.t('volTitle'), color: th.series[5]!, rows: volume },
+      ];
+    }
+
+    function surfaceCards(wide: boolean): Card[] {
+      const th = ctx.theme;
+      const sld = solid(base, HEIGHT());
+      const theta = 2 * Math.PI * smooth(clamp01(rollShown / ROLL_END));
+      const printed = BASE() === 'kreis' ? rollCircle(RAD(), theta).printed : rollPolygon(crossSection(), theta).printed;
+      const complete = printed >= base.perimeter - 1e-6;
+      const folded = rollShown >= 0.999;
+      const title = folded ? ctx.t('net') : `${ctx.t('rolled')}: ${cm(rollShown > 0 ? printed : 0, 1)}`;
+      const parts: Row[] = [];
+      // Schmale Bühne: Erklärung der Formelzeichen weglassen (steht in den Ergebnissen)
+      if (complete) parts.push({ text: `${ctx.t(wide ? 'mantle' : 'mantleShort')} ≈ ${cm(base.perimeter)} · ${cm(HEIGHT(), 1)} ≈ ${cm2(sld.mantle)}`, dot: th.series[0]! });
+      if (folded) parts.push({ text: `${ctx.t('bases')} ≈ ${cm2(2 * base.area)}`, dot: th.series[3]! });
+      const total: Row[] = folded ? [{ text: `${ctx.t(wide ? 'surface' : 'surfaceShort')} ≈ ${cm2(sld.surface)}`, big: true }] : [];
+      if (!wide) return [{ title, color: th.series[0]!, rows: [...parts, ...total] }];
+      const cards: Card[] = [{ title, color: th.series[0]!, rows: parts }];
+      if (total.length) cards.push({ title: ctx.t('surfTitle'), color: th.series[3]!, rows: total });
+      return cards;
+    }
+
+    function drawSideCards(): void {
+      const th = ctx.theme;
+      const { wide, col } = layoutFor(surface.width, surface.height);
+      let cards: Card[] = [];
+      if (quiz()) {
+        const fb = feedback();
+        cards.push({ title: tr('taskTitle', { q: p.q }), color: th.series[0]!, rows: [{ text: taskText().replace(/^[^:]+:\s*/, ''), bold: true }] });
+        if (fb) cards.push({ title: ctx.t('fbTitle'), color: fb.color, rows: [{ text: fb.text, color: fb.color, bold: true }] });
       } else {
-        const theta = 2 * Math.PI * smooth(clamp01(rollShown / ROLL_END));
-        const printed = BASE() === 'kreis' ? rollCircle(RAD(), theta).printed : rollPolygon(crossSection(), theta).printed;
-        const complete = printed >= base.perimeter - 1e-6;
-        const folded = rollShown >= 0.999;
-        head = folded ? ctx.t('net') : `${ctx.t('rolled')}: ${cm(rollShown > 0 ? printed : 0, 1)}`;
-        // Schmale Bühne: Erklärung der Formelzeichen weglassen (steht in den Ergebnissen)
-        if (complete) lines.push({ text: `${ctx.t(narrow ? 'mantleShort' : 'mantle')} ≈ ${cm(base.perimeter)} · ${cm(HEIGHT(), 1)} ≈ ${cm2(sld.mantle)}`, color: th.series[0]! });
-        if (folded) lines.push({ text: `${ctx.t('bases')} ≈ ${cm2(2 * base.area)}`, color: th.series[3]! });
-        if (folded) lines.push({ text: `${ctx.t(narrow ? 'surfaceShort' : 'surface')} ≈ ${cm2(sld.surface)}`, bold: true });
+        if (p.calc) cards = p.mode === 'oberflaeche' ? surfaceCards(wide) : volumeCards(wide);
+        if (wide && (p.base === 'kreis' || p.base === 'dreieck'))
+          cards.push({
+            title: ctx.t('exampleTitle'),
+            color: th.series[1]!,
+            optional: true,
+            figure: { height: (w) => Math.min(150, Math.round(w * 0.55)), paint: paintExample },
+          });
       }
-      const size = narrow ? 12 : 13;
-      g.save();
-      let w = 0;
-      for (const line of lines) {
-        g.font = `${line.bold ? 800 : 600} ${size}px ${th.font}`;
-        w = Math.max(w, g.measureText(line.text).width + (line.bold ? 0 : 16));
-      }
-      g.font = `800 ${narrow ? 17 : 19}px ${th.font}`;
-      w = Math.max(w, g.measureText(head).width);
-      const lineH = size + 9;
-      const boxW = Math.min(surface.width - 20, w + 30);
-      const boxH = (narrow ? 38 : 42) + lines.length * lineH;
-      g.fillStyle = th.dark ? 'rgba(15,20,30,0.84)' : 'rgba(255,255,255,0.9)';
-      roundRect(g, 10, 10, boxW, boxH, 12);
-      g.fill();
-      g.strokeStyle = th.dark ? 'rgba(255,255,255,0.08)' : 'rgba(16,24,40,0.08)';
-      g.lineWidth = 1;
-      g.stroke();
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      g.fillStyle = th.text;
-      g.font = `800 ${narrow ? 17 : 19}px ${th.font}`;
-      const top = narrow ? 34 : 37;
-      g.fillText(head, 24, top);
-      lines.forEach((line, i) => {
-        const y = top + 6 + (i + 1) * lineH - 4;
-        if (line.color) {
-          g.fillStyle = line.color;
-          roundRect(g, 24, y - size + 2, 9, 9, 2);
-          g.fill();
-        }
-        g.fillStyle = th.text;
-        g.font = `${line.bold ? 800 : 600} ${size}px ${th.font}`;
-        g.fillText(line.text, line.color ? 40 : 24, y);
-      });
-      g.restore();
+      drawCards(surface.g, th, col, cards);
     }
 
     rebuild();

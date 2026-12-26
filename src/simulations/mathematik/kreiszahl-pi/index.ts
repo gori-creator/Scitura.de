@@ -1,4 +1,5 @@
-import { defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawLine, fillRounded, pill, textCard, woodTable, type Line } from './cards';
 import {
   checkCircleAnswer,
   circleTask,
@@ -83,6 +84,8 @@ export default defineSimulation({
     cd: 'cd.webp',
     teller: 'teller.webp',
     uhr: 'wanduhr.webp',
+    holz: 'holz.webp',
+    asphalt: 'asphalt.webp',
   },
   readouts: [
     { key: 'task', label: L('Aufgabe', 'Task') },
@@ -103,14 +106,30 @@ export default defineSimulation({
   strings: {
     de: {
       canvas: 'Kreis, dessen Umfang abgerollt, dessen Fläche umgelegt oder der zwischen zwei Vielecke eingeschlossen wird',
+      cUmfang: 'Umfang',
+      cRatio: 'Verhältnis',
+      cRolled: 'Abgerollt',
+      cArea: 'Flächeninhalt',
+      cShape: 'Umgelegt',
+      shapeHint: 'Sektoren abwechselnd legen',
+      shapeDone: 'Breite ≈ π · r, Höhe r',
+      cBounds: 'π liegt dazwischen',
+      corners: 'Ecken je Vieleck: m = {m}',
+      lowerB: 'untere Schranke (innen)',
+      upperB: 'obere Schranke (außen)',
+      gap: 'Abstand der Schranken: {v}',
+      cLadder: 'Je mehr Ecken, desto enger',
+      cTable: 'Messungen in cm',
+      cObject: 'Gegenstand',
+      preview: 'Vorschau: Liegen die nächsten Punkte auf dieser Geraden?',
+      previewShort: 'Vorschau',
+      cTask: 'Aufgabe',
+      cWay: 'Lösungsweg',
       roll: 'Abrollen',
       back: 'Zurück',
       arrange: 'Umlegen',
       undo: 'Zurücklegen',
       halfU: '≈ π · r (halber Umfang)',
-      circumference: 'U = π · d ≈ {u} cm',
-      inscribed: 'einbeschrieben',
-      circumscribed: 'umbeschrieben',
       unwind: 'Maßband abwickeln',
       rewind: 'Aufwickeln',
       knopf: 'Knopf',
@@ -147,14 +166,30 @@ export default defineSimulation({
     },
     en: {
       canvas: 'A circle whose circumference is rolled out, whose area is rearranged or which is trapped between two polygons',
+      cUmfang: 'Circumference',
+      cRatio: 'Ratio',
+      cRolled: 'Rolled out',
+      cArea: 'Area',
+      cShape: 'Rearranged',
+      shapeHint: 'Alternate the sectors',
+      shapeDone: 'Width ≈ π · r, height r',
+      cBounds: 'π lies in between',
+      corners: 'Corners per polygon: m = {m}',
+      lowerB: 'lower bound (inside)',
+      upperB: 'upper bound (outside)',
+      gap: 'Gap between the bounds: {v}',
+      cLadder: 'More corners, narrower range',
+      cTable: 'Measurements in cm',
+      cObject: 'Object',
+      preview: 'Preview: will the next points lie on this line?',
+      previewShort: 'Preview',
+      cTask: 'Task',
+      cWay: 'Solution',
       roll: 'Roll',
       back: 'Back',
       arrange: 'Rearrange',
       undo: 'Put back',
       halfU: '≈ π · r (half the circumference)',
-      circumference: 'C = π · d ≈ {u} cm',
-      inscribed: 'inscribed',
-      circumscribed: 'circumscribed',
       unwind: 'Unwind the tape',
       rewind: 'Wind up',
       knopf: 'Button',
@@ -196,21 +231,46 @@ export default defineSimulation({
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
-    /** Höhe der Aufgabenkarte über der Zeichnung (nur beim Üben). */
-    const stripH = () => (p.mode === 'ueben' ? (surface.width < 520 ? 108 : 84) : 0);
-    /** Höhe des oberen Teils (Gegenstand mit Maßband) beim Messen; darunter das Diagramm. */
-    const topH = (h: number) => Math.round(h * (surface.width < 520 ? 0.38 : 0.44));
+    const isWide = (w: number) => w >= 600;
+    let taskState: { ok: boolean; got: number | null } | null = null;
+    /** Höhe der Aufgabenkarte über der Zeichnung (nur beim Üben, schmal). */
+    const stripH = (w: number) => (isWide(w) ? 0 : 108);
+    /** Bühne der Ansicht (Zeichnung); die Karten liegen daneben bzw. darunter. */
+    function stageRect(w: number, h: number): Rect {
+      const wd = isWide(w);
+      if (p.mode === 'messen') return { x: 6, y: 6, w: w - 12, h: Math.round(h * (wd ? 0.53 : 0.44)) };
+      if (p.mode === 'archimedes') return wd ? { x: 8, y: 8, w: Math.min(h - 16, Math.round(w * 0.56)), h: h - 16 } : { x: 6, y: 6, w: w - 12, h: Math.round(h * 0.6) };
+      if (p.mode === 'ueben') {
+        if (wd) return { x: 8, y: 8, w: Math.round(w * 0.55), h: h - 16 };
+        // schmal: nach der richtigen Lösung kommt darunter die Karte mit dem Lösungsweg
+        const s = stripH(w);
+        return { x: 6, y: s + 4, w: w - 12, h: h - s - 10 - (taskState?.ok ? 54 : 0) };
+      }
+      const card = wd ? 90 : 92;
+      return { x: 6, y: 6, w: w - 12, h: h - card - 18 };
+    }
+    /** Platz für die Karten rechts bzw. unter der Bühne. */
+    function cardRect(): Rect {
+      const { width: w, height: h } = surface;
+      const st = stageRect(w, h);
+      if (isWide(w) && (p.mode === 'archimedes' || p.mode === 'ueben')) {
+        const x = st.x + st.w + 10;
+        return { x, y: st.y, w: w - x - 8, h: st.h };
+      }
+      const y = st.y + st.h + 6;
+      return { x: st.x, y, w: st.w, h: h - y - 6 };
+    }
+    const inner = (w: number, h: number): Rect => {
+      const r = stageRect(w, h);
+      return { x: r.x + 2, y: r.y + 2, w: r.w - 4, h: r.h - 4 };
+    };
     const plot = new Plot(surface, {
       x: [-1, 8],
       y: [-1.5, 3],
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => {
-        if (p.mode === 'messen') return { x: 0, y: 0, w, h: topH(h) };
-        const s = stripH();
-        return { x: 0, y: s, w, h: h - s };
-      },
+      region: inner,
     });
     const U_NAME = ctx.lang === 'de' ? 'U' : 'C';
     const chart = new Plot(surface, {
@@ -223,12 +283,13 @@ export default defineSimulation({
       xAxis: { label: 'd in cm' },
       yAxis: { label: `${U_NAME} in cm` },
       region: (w, h) => {
-        const t = topH(h);
-        return { x: 0, y: t, w, h: h - t };
+        const st = stageRect(w, h);
+        const y = st.y + st.h + 4;
+        const x = isWide(w) ? 306 : 0;
+        return { x, y, w: w - x, h: h - y };
       },
     });
     let task: CircleTask = circleTask(1, seededRandom(1));
-    let taskState: { ok: boolean; got: number | null } | null = null;
     const pop = new Tween(450, ease.outBack);
 
     const tween = new Tween(3600, ease.inOutCubic);
@@ -238,24 +299,40 @@ export default defineSimulation({
     let prevM = p.m;
     const morph = new Tween(900, ease.outCubic);
 
-    const wide = () => surface.width / Math.max(1, surface.height) > 1.25;
+    const wide = () => isWide(surface.width);
     const r = () => p.d / 2;
+
+    /** Bereich so wählen, dass der Inhalt samt Beschriftung (Ränder in Pixeln) in die Bühne passt. */
+    function frame(x0: number, x1: number, y0: number, y1: number, left: number, right: number, bottom: number, top: number): void {
+      const st = inner(surface.width, surface.height);
+      const scale = Math.max(0.1, Math.min((st.w - left - right) / (x1 - x0), (st.h - bottom - top) / (y1 - y0)));
+      plot.setRange([x0 - left / scale, x1 + right / scale], [y0 - bottom / scale, y1 + top / scale]);
+    }
 
     function fit(): void {
       const rr = r();
       if (p.mode === 'umfang') {
-        plot.setRange([-rr - 0.4, Math.PI * p.d + rr + 0.4], [-1.2 * rr - 0.4, p.d + 0.4]);
+        // Fahrbahn und Band stehen unter dem Rad (in Vielfachen von d)
+        frame(-rr, Math.PI * p.d + rr, -0.62 * p.d, p.d, 12, 12, 24, 10);
       } else if (p.mode === 'flaeche') {
         const width = rearrangedWidth(p.n, rr) + 2 * rr * Math.sin(Math.PI / p.n);
-        if (wide()) plot.setRange([-2.7 * rr, width + 0.4 * rr], [-0.9 * rr, 1.6 * rr]);
-        else plot.setRange([-0.55 * rr, width + 0.3 * rr], [-0.9 * rr, 3.4 * rr]);
+        // am Ende rückt der Ausschnitt an das „Rechteck“ heran (erst, wenn die Sektoren fast liegen)
+        const t = Math.min(1, Math.max(0, (progress() - 0.85) / 0.15));
+        const x0 = (-2.75 + 2.25 * t * t * (3 - 2 * t)) * rr;
+        if (wide()) frame(x0, Math.max(width, Math.PI * rr), -0.45 * rr, 1.5 * rr, 10, 12, 16, 10);
+        else frame(-0.1 * rr, Math.max(width, Math.PI * rr), -0.3 * rr, 3.35 * rr, 24, 10, 24, 6);
       } else if (p.mode === 'messen') {
         const o = current();
-        plot.setRange([-0.62 * o.d, o.u + 0.12 * o.d], [-0.34 * o.d, 1.14 * o.d]);
+        frame(-o.d / 2, o.u, 0, o.d, 12, 20, wide() ? 40 : 34, 10);
       } else if (p.mode === 'ueben') {
-        plot.setRange([-1.5, 1.5], [-1.3, 1.3]);
+        frame(-1, 1, -1, 1, 26, 26, 22, 22);
       } else {
-        plot.setRange([-1.35 * rr, 1.35 * rr], [-1.25 * rr, 1.25 * rr]);
+        // Ausschnitt nach dem äußeren Vieleck, damit auch das Dreieck ganz zu sehen ist
+        const outerR = rr / Math.cos(Math.PI / p.m);
+        const pts = Array.from({ length: p.m }, (_, k) => Math.PI / 2 + (2 * Math.PI * k) / p.m).map((a) => [outerR * Math.cos(a), outerR * Math.sin(a)]);
+        const xs = pts.map((q) => q[0]!);
+        const ys = pts.map((q) => q[1]!);
+        frame(Math.min(-rr, ...xs), Math.max(rr, ...xs), Math.min(-rr, ...ys), Math.max(rr, ...ys), 14, 14, 14, 14);
       }
     }
 
@@ -325,7 +402,7 @@ export default defineSimulation({
       const base = scaledSprite(img, s, s, surface.dpr, { crop: WHEEL_CROP });
       const theme = ctx.theme;
       if (!theme.dark) return base;
-      const shade = withAlpha(theme.bg, 0.45);
+      const shade = withAlpha(theme.bg, 0.15);
       if (wheelDark && wheelDark.base === base && wheelDark.shade === shade) return wheelDark.canvas;
       const { canvas, g } = offscreenCanvas(s, s, surface.dpr);
       g.drawImage(base, 0, 0, s, s);
@@ -343,22 +420,72 @@ export default defineSimulation({
       const U = Math.PI * p.d;
       const xc = U * u;
       const theta = 2 * Math.PI * u;
-      // Boden und abgerollter Umfang
-      plot.segment([-0.6 * rr, 0], [U + 0.5, 0], { color: theme.axis, width: 2 });
+      // Fahrbahn mit Tiefe über die ganze Bühne
+      const st = stageRect(surface.width, surface.height);
+      const top = plot.py(0);
+      const depth = Math.max(18, 0.22 * p.d * plot.scale.y);
+      const road: Rect = { x: st.x + 2, y: top, w: st.w - 4, h: depth };
+      fillRounded(
+        g,
+        road,
+        2,
+        ctx.images.get('asphalt'),
+        160,
+        () => {
+          g.fillStyle = withAlpha(theme.muted, 0.55);
+          g.fillRect(road.x, road.y, road.w, road.h);
+        },
+        theme.dark ? withAlpha(theme.bg, 0.4) : null,
+      );
+      const shade = g.createLinearGradient(0, top, 0, top + depth);
+      shade.addColorStop(0, 'rgba(255,255,255,0.22)');
+      shade.addColorStop(0.18, 'rgba(0,0,0,0)');
+      shade.addColorStop(1, 'rgba(0,0,0,0.4)');
+      g.fillStyle = shade;
+      g.fillRect(road.x, road.y, road.w, road.h);
+      // abgerollter Umfang als Spur auf der Fahrbahn
       if (u > 0) plot.segment([0, 0], [xc, 0], { color: theme.series[1], width: 6 });
-      // Durchmesser-Maßstäbe unter dem Boden
-      for (let k = 0; k < 3; k++) {
-        const y = -0.35 * rr - 0.15;
-        plot.segment([k * p.d, y], [(k + 1) * p.d, y], { color: k % 2 ? theme.series[0] : withAlpha(theme.series[0]!, 0.55), width: 8 });
-        plot.text((k + 0.5) * p.d, y, 'd', { color: theme.series[0], size: 14, math: true, weight: 'bold', offset: [0, 16] });
+      // Band aus d + d + d + 0,14 d: blass ganz, kräftig so weit abgerollt
+      const by = -0.42 * p.d;
+      const py = plot.py(by);
+      const th = Math.max(10, Math.min(18, 0.11 * p.d * plot.scale.y));
+      const parts: [number, number, string][] = [
+        [0, p.d, theme.series[0]!],
+        [p.d, 2 * p.d, theme.series[5]!],
+        [2 * p.d, 3 * p.d, theme.series[0]!],
+        [3 * p.d, U, theme.series[3]!],
+      ];
+      for (const [a, b, c] of parts) {
+        g.fillStyle = withAlpha(c, 0.25);
+        g.fillRect(plot.px(a), py - th / 2, plot.px(b) - plot.px(a), th);
+        if (xc > a) {
+          g.fillStyle = c;
+          g.fillRect(plot.px(a), py - th / 2, plot.px(Math.min(b, xc)) - plot.px(a), th);
+        }
+        g.strokeStyle = c;
+        g.lineWidth = 1.5;
+        g.strokeRect(plot.px(a), py - th / 2, plot.px(b) - plot.px(a), th);
       }
-      const y2 = -0.35 * rr - 0.15;
-      plot.segment([3 * p.d, y2], [U, y2], { color: theme.series[3], width: 8 });
-      plot.text(3 * p.d + (U - 3 * p.d) / 2, y2, `${fmt.num(Math.PI - 3, 2)} d`, { color: theme.series[3], size: 12, weight: 'bold', offset: [0, 16] });
+      const label = (x: number, value: string, c: string) => {
+        g.font = `italic 600 14px ${theme.mathFont}`;
+        g.fillStyle = c;
+        g.textAlign = 'center';
+        g.textBaseline = 'top';
+        g.fillText(value, plot.px(x), py + th / 2 + 4);
+      };
+      for (let k = 0; k < 3; k++) label((k + 0.5) * p.d, 'd', theme.series[0]!);
+      label(3 * p.d + (U - 3 * p.d) / 2, `${fmt.num(Math.PI - 3, 2)} d`, theme.series[3]!);
       // Rad
       const [cx, cy] = plot.toPx(xc, rr);
       const rp = rr * plot.scale.x;
       const img = ctx.images.get('wheel');
+      // dunkel: heller Schein hinter dem Rad, sonst verschwindet der schwarze Reifen
+      if (theme.dark) {
+        g.beginPath();
+        g.arc(cx, cy, rp * 1.04, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(theme.text, 0.16);
+        g.fill();
+      }
       g.save();
       g.translate(cx, cy);
       g.rotate(theta);
@@ -399,7 +526,39 @@ export default defineSimulation({
         plot.segment([xc - rr, rr], [xc + rr, rr], { color: theme.series[0], width: 3 });
         plot.text(xc, rr, 'd', { color: theme.series[0], size: 16, math: true, weight: 'bold', offset: [0, -14] });
       }
-      if (u > 0.999) plot.text(U / 2, 0, ctx.t('circumference').replace('{u}', fmt.num(U, 2)), { color: theme.series[1], size: 15, weight: 'bold', offset: [0, -16] });
+    }
+
+    /** Kartenzeile darunter: nebeneinander (breit) bzw. untereinander. */
+    function factCards(facts: { title: string; line: Line; accent: string }[]): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const area = cardRect();
+      if (wide()) {
+        const gap = 10;
+        const cw = (area.w - gap * (facts.length - 1)) / facts.length;
+        facts.forEach((f, i) => textCard(g, { x: area.x + i * (cw + gap), y: area.y, w: cw, h: area.h }, theme, f.title, [f.line], f.accent, true));
+        return;
+      }
+      drawCard(g, area, theme);
+      const rh = (area.h - 8) / facts.length;
+      facts.forEach((f, i) => drawLine(g, f.line, area.x + 12, area.y + 4 + rh * (i + 0.5), area.w - 24, theme));
+    }
+
+    function wheelFacts(u: number): void {
+      const theme = ctx.theme;
+      const U = Math.PI * p.d;
+      const value = !ctx.isHidden('value');
+      const q = '?';
+      const size = wide() ? 17 : 14;
+      factCards([
+        { title: ctx.t('cUmfang'), line: { parts: [{ t: `${U_NAME} = π · d ≈ ` }, { t: value ? `${fmt.num(U, 2)} cm` : q, c: theme.series[1] }], size, bold: true }, accent: theme.series[1]! },
+        { title: ctx.t('cRatio'), line: { parts: [{ t: `${U_NAME} : d = π ≈ ${fmt.num(Math.PI, 5)}…` }], size, bold: true }, accent: theme.series[0]! },
+        {
+          title: ctx.t('cRolled'),
+          line: { parts: [{ t: `${ctx.t('cRolled')}: ` }, { t: value ? `${fmt.num(U * u, 2)} cm = ${fmt.num(Math.PI * u, 2)} d` : q, c: theme.series[1] }], size, bold: true },
+          accent: theme.series[3]!,
+        },
+      ].map((f, i) => (wide() && i === 2 ? { ...f, line: { ...f.line, parts: f.line.parts.slice(1) } } : f)));
     }
 
     /* ---------- Fläche ---------- */
@@ -409,12 +568,18 @@ export default defineSimulation({
       const rr = r();
       const n = p.n;
       const delta = (2 * Math.PI) / n;
-      const isWide = wide();
-      const center: Point = isWide ? [-1.45 * rr, 0.35 * rr] : [rearrangedWidth(n, rr) / 2, 2.3 * rr];
+      const isW = wide();
+      const center: Point = isW ? [-1.75 * rr, 0.5 * rr] : [rearrangedWidth(n, rr) / 2, 2.3 * rr];
       const origin: Point = [rr * Math.sin(delta / 2), 0];
       const img = ctx.images.get('pizza');
-      // Ziel-Umriss (Rechteck π·r × r) als Hilfe
+      // Ziel-Umriss (Rechteck π·r × r) als Hilfe, vorher blass mit Pfeil vom Kreis her
       const w = rearrangedWidth(n, rr);
+      if (u < 0.02) {
+        plot.polygon([[0, 0], [Math.PI * rr, 0], [Math.PI * rr, rr], [0, rr]], { stroke: theme.muted, width: 1.5, dash: [6, 5], fill: theme.muted, alpha: 0.05 });
+        plot.polygon([[0, 0], [Math.PI * rr, 0], [Math.PI * rr, rr], [0, rr]], { stroke: theme.muted, width: 1.5, dash: [6, 5] });
+        plot.text((Math.PI * rr) / 2, rr / 2, '?', { color: theme.muted, size: 28, weight: 'bold' });
+        if (isW) plot.arrow([-0.62 * rr, 0.5 * rr], [-0.14 * rr, 0.5 * rr], { color: theme.muted, width: 2.5 });
+      }
       if (u > 0.98) {
         plot.polygon(
           [
@@ -464,13 +629,25 @@ export default defineSimulation({
       if (u > 0.98) {
         const x0 = origin[0] - rr * Math.sin(delta / 2);
         plot.segment([x0, -0.22 * rr], [x0 + w, -0.22 * rr], { color: theme.series[1], width: 2.5 });
-        plot.text(x0 + w / 2, -0.22 * rr, ctx.t('halfU'), { color: theme.series[1], size: 14, weight: 'bold', offset: [0, 16] });
+        plot.text(x0 + w / 2, -0.22 * rr, wide() ? ctx.t('halfU') : '≈ π · r', { color: theme.series[1], size: 14, weight: 'bold', offset: [0, 16] });
         plot.segment([x0 - 0.12 * rr, 0], [x0 - 0.12 * rr, rr], { color: theme.series[2], width: 2.5 });
         plot.text(x0 - 0.12 * rr, rr / 2, 'r', { color: theme.series[2], size: 16, math: true, weight: 'bold', offset: [-12, 0], align: 'right' });
       } else if (u < 0.02) {
         plot.segment(center, [center[0] + rr, center[1]], { color: theme.series[2], width: 2.5 });
         plot.text(center[0] + rr / 2, center[1], 'r', { color: theme.series[2], size: 16, math: true, weight: 'bold', offset: [0, -12] });
       }
+    }
+
+    function areaFacts(u: number): void {
+      const theme = ctx.theme;
+      const rr = r();
+      const value = !ctx.isHidden('value');
+      const size = wide() ? 17 : 14;
+      factCards([
+        { title: ctx.t('cArea'), line: { parts: [{ t: 'A = π · r² ≈ ' }, { t: value ? `${fmt.num(Math.PI * rr * rr, 2)} cm²` : '?', c: theme.series[2] }], size, bold: true }, accent: theme.series[2]! },
+        { title: 'Radius', line: { parts: [{ t: `r = ${fmt.num(rr, 2)} cm` }, ...(wide() ? [] : [{ t: `,  n = ${p.n}` }])], size, bold: true }, accent: theme.series[0]! },
+        { title: ctx.t('cShape'), line: { parts: [{ t: ctx.t(u > 0.98 ? 'shapeDone' : 'shapeHint') }], size: wide() ? 15 : 13 }, accent: theme.series[1]! },
+      ]);
     }
 
     /* ---------- Archimedes ---------- */
@@ -501,11 +678,93 @@ export default defineSimulation({
       plot.polygon(inner, { stroke: theme.series[0], width: 2.5 });
       plot.segment([0, 0], [0, rr], { color: theme.muted, width: 1.5, dash: [4, 4] });
       plot.text(0, rr / 2, 'r', { color: theme.muted, size: 14, math: true, offset: [8, 0], align: 'left' });
+    }
+
+    /** Intervall [untere; obere Schranke] auf der festen Skala 3 … 3,5. */
+    function intervalBar(x: number, y: number, w: number, m: number, strong: boolean): void {
+      const g = surface.g;
+      const theme = ctx.theme;
       const b = polygonBounds(m);
-      const rect = plot.rect;
-      plot.textPx(rect.x + 14, rect.y + 22, `${ctx.t('inscribed')}: ${fmt.num(b.lower, 4)}`, { color: theme.series[0], size: 14, weight: 'bold', align: 'left' });
-      plot.textPx(rect.x + 14, rect.y + 44, `${ctx.t('circumscribed')}: ${fmt.num(b.upper, 4)}`, { color: theme.series[1], size: 14, weight: 'bold', align: 'left' });
-      plot.textPx(rect.x + 14, rect.y + 66, `π ≈ ${fmt.num(Math.PI, 4)}`, { color: theme.text, size: 14, weight: 'bold', align: 'left' });
+      const X = (v: number) => x + ((Math.min(3.5, Math.max(3, v)) - 3) / 0.5) * w;
+      g.fillStyle = withAlpha(theme.text, 0.1);
+      g.fillRect(x, y - 1, w, 2);
+      g.fillStyle = withAlpha(theme.series[5]!, strong ? 0.8 : 0.4);
+      const h = strong ? 10 : 6;
+      g.fillRect(X(b.lower), y - h / 2, Math.max(2, X(b.upper) - X(b.lower)), h);
+      // Schranken außerhalb der Skala: Pfeil am Rand
+      g.fillStyle = theme.series[1]!;
+      if (b.upper > 3.5) {
+        g.beginPath();
+        g.moveTo(x + w + 7, y);
+        g.lineTo(x + w, y - h / 2 - 1);
+        g.lineTo(x + w, y + h / 2 + 1);
+        g.fill();
+      }
+      if (b.lower < 2.999) {
+        g.fillStyle = theme.series[0]!;
+        g.beginPath();
+        g.moveTo(x - 7, y);
+        g.lineTo(x, y - h / 2 - 1);
+        g.lineTo(x, y + h / 2 + 1);
+        g.fill();
+      }
+      g.fillStyle = theme.text;
+      g.fillRect(X(Math.PI) - 1, y - h / 2 - 3, 2, h + 6);
+    }
+
+    function boundsCards(): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const area = cardRect();
+      const b = polygonBounds(p.m);
+      const show = !ctx.isHidden('value');
+      const lo = show ? fmt.num(b.lower, 5) : '?';
+      const hi = show ? fmt.num(b.upper, 5) : '?';
+      const lower: Line = { parts: [{ t: lo, c: theme.series[0] }, { t: ' < π < ' }, { t: hi, c: theme.series[1] }], size: wide() ? 22 : 17, bold: true };
+      if (!wide()) {
+        drawCard(g, area, theme, theme.series[5]!);
+        drawLine(g, { parts: [{ t: tr('corners', { m: p.m }) }], size: 13, color: theme.muted }, area.x + 12, area.y + 16, area.w - 24, theme);
+        drawLine(g, lower, area.x + 12, area.y + 42, area.w - 24, theme);
+        if (show) intervalBar(area.x + 20, area.y + area.h - 22, area.w - 40, p.m, true);
+        return;
+      }
+      const lines: Line[] = [
+        { parts: [{ t: tr('corners', { m: p.m }) }], size: 14, color: theme.muted },
+        lower,
+        { parts: [{ t: `${ctx.t('lowerB')}: ` }, { t: lo, c: theme.series[0] }], size: 13 },
+        { parts: [{ t: `${ctx.t('upperB')}: ` }, { t: hi, c: theme.series[1] }], size: 13 },
+        { parts: [{ t: tr('gap', { v: show ? fmt.num(b.upper - b.lower, 4) : '?' }) }], size: 13 },
+      ];
+      const used = textCard(g, area, theme, ctx.t('cBounds'), lines, theme.series[5]!);
+      if (!show) return;
+      const top = area.y + used + 10;
+      const rest = area.y + area.h - top;
+      const rows = [...new Set([6, 12, 24, 48, 96, p.m])].sort((a, c) => a - c);
+      const rh = Math.min(30, (rest - 62) / rows.length);
+      if (rh < 14) return;
+      const h = 34 + rows.length * rh + 28;
+      drawCard(g, { x: area.x, y: top, w: area.w, h }, theme);
+      drawLine(g, { parts: [{ t: ctx.t('cLadder') }], size: 12, bold: true, color: theme.muted }, area.x + 14, top + 20, area.w - 28, theme);
+      const x = area.x + 56;
+      const w = area.w - 76;
+      rows.forEach((m, i) => {
+        const y = top + 34 + rh * (i + 0.5);
+        g.font = `${m === p.m ? '600 ' : ''}12px ${theme.font}`;
+        g.fillStyle = m === p.m ? theme.text : theme.muted;
+        g.textAlign = 'right';
+        g.textBaseline = 'middle';
+        g.fillText(`m = ${m}`, x - 12, y);
+        intervalBar(x, y, w, m, m === p.m);
+      });
+      const ay = top + 34 + rows.length * rh + 12;
+      g.font = `12px ${theme.font}`;
+      g.fillStyle = theme.muted;
+      g.textBaseline = 'middle';
+      g.textAlign = 'center';
+      g.fillText(fmt.num(3, 0), x, ay);
+      g.fillText(fmt.num(3.5, 1), x + w, ay);
+      g.fillStyle = theme.text;
+      g.fillText('π', x + ((Math.PI - 3) / 0.5) * w, ay);
     }
 
     /* ---------- Messen im Alltag ---------- */
@@ -625,26 +884,41 @@ export default defineSimulation({
       const [cx, cy] = plot.toPx(0, rr);
       const rp = rr * plot.scale.x;
       const band = Math.max(6, Math.min(12, rp * 0.14));
+      g.save();
+      softShadow(g, theme.dark, 14, 6);
+      g.beginPath();
+      g.arc(cx, cy, rp * 0.97, 0, Math.PI * 2);
+      g.fillStyle = theme.bg;
+      g.fill();
+      g.restore();
       drawObject(o.id, cx, cy, rp);
       // Durchmesser
       plot.segment([-rr, rr], [rr, rr], { color: theme.series[0], width: 2.5 });
       // Beschriftung rechts neben dem Gegenstand, nicht auf dem Bild
-      plot.text(rr, rr, `d = ${fmt.num(o.d, 1)} cm`, { color: theme.series[0], size: 14, weight: 'bold', align: 'left', offset: [band + 10, 0], halo: true });
+      pill(g, `d = ${fmt.num(o.d, 1)} cm`, cx + rp + band + 8, cy, theme, theme.series[0]!);
       // noch aufgewickelter Teil des Maßbands (am Rand), abgewickelter Teil gerade nach rechts
-      if (u < 1) plot.arc(0, rr, rr + band / 2 / plot.scale.x, -Math.PI / 2 - 2 * Math.PI * (1 - u), -Math.PI / 2, { stroke: tape, width: band });
+      if (u < 1) {
+        const rad = rr + band / 2 / plot.scale.x;
+        const start = -Math.PI / 2 - 2 * Math.PI * (1 - u);
+        plot.arc(0, rr, rad, start, -Math.PI / 2, { stroke: tape, width: band });
+        plot.arc(0, rr, rad, start, -Math.PI / 2, { stroke: theme.bg, width: band - 4 });
+      }
       const len = o.u * u;
       if (len > 0) {
         const y = plot.py(0) + band / 2;
         const x0 = plot.px(0);
         const x1 = plot.px(len);
         g.save();
-        g.fillStyle = tape;
+        g.fillStyle = theme.bg;
         g.fillRect(x0, y - band / 2, x1 - x0, band);
+        g.strokeStyle = tape;
+        g.lineWidth = 2;
+        g.strokeRect(x0, y - band / 2, x1 - x0, band);
         // Zentimeter-Striche, beschriftet alle 5 bzw. 10 cm
         const pxPerCm = plot.scale.x;
         const tick = pxPerCm >= 5 ? 1 : 5;
         const labelEvery = pxPerCm * 5 >= 26 ? 5 : 10;
-        g.strokeStyle = withAlpha(theme.dark ? theme.bg : theme.text, 0.6);
+        g.strokeStyle = withAlpha(theme.text, 0.6);
         g.fillStyle = theme.text;
         g.font = `600 11px ${theme.font}`;
         g.textAlign = 'center';
@@ -657,17 +931,70 @@ export default defineSimulation({
           g.moveTo(x, y - band / 2);
           g.lineTo(x, y - band / 2 + band * (major ? 0.8 : 0.45));
           g.stroke();
-          if (major) g.fillText(fmt.num(c, 0), x, y + band / 2 + 3);
+          if (major) {
+            g.lineWidth = 3;
+            g.strokeStyle = withAlpha(theme.bg, 0.85);
+            g.lineJoin = 'round';
+            g.strokeText(fmt.num(c, 0), x, y + band / 2 + 3);
+            g.fillText(fmt.num(c, 0), x, y + band / 2 + 3);
+            g.strokeStyle = withAlpha(theme.text, 0.6);
+          }
         }
         g.restore();
       }
       if (u > 0.999) {
         plot.point(o.u, 0, { color: theme.series[1], radius: 5 });
-        plot.text(o.u, 0, tr('measured', { u: fmt.num(o.u, 1) }), { color: theme.series[1], size: 14, weight: 'bold', align: 'right', offset: [0, -16], halo: true });
+        pill(g, tr('measured', { u: fmt.num(o.u, 1) }), Math.min(plot.px(o.u) + 6, plot.rect.x + plot.rect.w - 8), plot.py(0) - 20, theme, theme.series[1]!, 'right');
       }
       // Name des Gegenstands
       const rect = plot.rect;
-      plot.textPx(rect.x + rect.w - 12, rect.y + 20, ctx.t(o.id), { color: theme.text, size: 15, weight: 'bold', align: 'right' });
+      pill(g, ctx.t(o.id), rect.x + rect.w - 10, rect.y + 20, theme, theme.text, 'right', 15);
+    }
+
+    /** Messtabelle: gemessene Gegenstände mit Werten, die übrigen nur als blasses Bild. */
+    function measureTable(): void {
+      const g = surface.g;
+      const theme = ctx.theme;
+      const st = stageRect(surface.width, surface.height);
+      const area: Rect = { x: 6, y: st.y + st.h + 6, w: 298, h: surface.height - st.y - st.h - 12 };
+      drawCard(g, area, theme);
+      const done = measuredSoFar().length;
+      const hideU = ctx.isHidden('formula');
+      const cols = [area.x + 46, area.x + 160, area.x + 216, area.x + area.w - 12];
+      const head = 22;
+      const rh = Math.min(30, (area.h - head - 10) / OBJECTS.length);
+      g.textBaseline = 'middle';
+      g.font = `600 12px ${theme.font}`;
+      g.fillStyle = theme.muted;
+      g.textAlign = 'left';
+      g.fillText(ctx.t('cTable'), area.x + 12, area.y + 14);
+      g.textAlign = 'right';
+      ['d', U_NAME, `${U_NAME} : d`].forEach((t, i) => g.fillText(t, cols[i + 1]!, area.y + 14));
+      OBJECTS.forEach((o, i) => {
+        const y = area.y + head + 4 + rh * (i + 0.5);
+        const cur = o.id === current().id;
+        const known = i < done;
+        if (cur) {
+          roundRect(g, area.x + 5, y - rh / 2, area.w - 10, rh, 6);
+          g.fillStyle = withAlpha(theme.series[1]!, 0.12);
+          g.fill();
+        }
+        g.save();
+        g.globalAlpha = known ? 1 : 0.35;
+        drawObject(o.id, area.x + 26, y, Math.min(12, rh / 2 - 2));
+        g.restore();
+        g.textBaseline = 'middle';
+        g.textAlign = 'left';
+        g.font = `${cur ? '600 ' : ''}12px ${theme.font}`;
+        g.fillStyle = known ? theme.text : withAlpha(theme.muted, 0.7);
+        g.fillText(ctx.t(o.id), cols[0]!, y);
+        if (!known) return;
+        g.textAlign = 'right';
+        g.fillStyle = theme.text;
+        g.fillText(fmt.num(o.d, 1), cols[1]!, y);
+        g.fillText(hideU ? '?' : fmt.num(o.u, 1), cols[2]!, y);
+        g.fillText(hideU ? '?' : fmt.num(o.u / o.d, 2), cols[3]!, y);
+      });
     }
 
     function drawChart(): void {
@@ -676,6 +1003,13 @@ export default defineSimulation({
       const o = current();
       chart.grid();
       chart.axes();
+      if (pts.length === 1) {
+        // Vorschau nur aus der ersten Messung, blass und gestrichelt
+        const k = pts[0]!.u / pts[0]!.d;
+        chart.segment([0, 0], [32, 32 * k], { color: withAlpha(theme.series[2]!, 0.45), width: 2, dash: [7, 6] });
+        const label = ctx.t(wide() ? 'preview' : 'previewShort');
+        chart.textPx(chart.rect.x + chart.rect.w - 10, chart.rect.y + 10, label, { color: theme.series[2], size: 12, align: 'right', baseline: 'top' });
+      }
       if (pts.length > 1) {
         const k = slopeThroughOrigin(pts);
         chart.segment([0, 0], [33, 33 * k], { color: theme.series[2], width: 2.5 });
@@ -722,48 +1056,72 @@ export default defineSimulation({
       return lines;
     }
 
-    function drawTaskCard(): void {
+    /** Frage (und Rückmeldung) als Karte; `area.h` ist die verfügbare Höhe. */
+    function drawTaskCard(area: Rect, big: boolean): number {
       const g = surface.g;
       const theme = ctx.theme;
-      const r: Rect = { x: 8, y: 8, w: surface.width - 16, h: stripH() - 14 };
-      g.save();
-      softShadow(g, theme.dark, 10, 2);
-      roundRect(g, r.x, r.y, r.w, r.h, 10);
-      g.fillStyle = theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, r.x, r.y, r.w, r.h, 10);
-      g.strokeStyle = theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
       const fb = feedback();
-      // so viele Zeilen, wie (neben der Rückmeldung) in die Karte passen
-      const fits = (sz: number) => Math.floor((r.h - 16) / (sz * 1.3)) - (fb ? 1 : 0);
-      let size = 15;
-      let lines = wrapText(taskText(), r.w - 24, `normal ${size}px ${theme.font}`);
-      while (lines.length > fits(size) && size > 11) {
-        size--;
-        lines = wrapText(taskText(), r.w - 24, `normal ${size}px ${theme.font}`);
-      }
-      const maxLines = Math.max(1, fits(size));
-      lines = lines.slice(0, maxLines);
+      const font = (size: number) => `normal ${size}px ${theme.font}`;
+      const layout = (size: number) => ({
+        task: wrapText(taskText(), area.w - 28, font(size)),
+        fb: fb ? wrapText(fb.text, area.w - 28, `600 ${size}px ${theme.font}`) : [],
+      });
+      const head = big ? 24 : 0;
+      let size = big ? 17 : 15;
+      let l = layout(size);
+      const need = () => head + (l.task.length + l.fb.length) * size * 1.35 + 22;
+      while (need() > area.h && size > 12) l = layout(--size);
+      const h = big ? Math.min(area.h, need()) : area.h;
+      drawCard(g, { ...area, h }, theme, theme.series[0]!);
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.font = `normal ${size}px ${theme.font}`;
-      g.fillStyle = theme.text;
-      let y = r.y + 10;
-      for (const l of lines) {
-        g.fillText(l, r.x + 12, y);
-        y += size * 1.3;
+      let y = area.y + 11;
+      if (big) {
+        g.font = `600 12px ${theme.font}`;
+        g.fillStyle = theme.muted;
+        g.fillText(ctx.t('cTask'), area.x + 14, y);
+        y += head;
       }
-      if (fb) {
-        g.font = `600 ${size}px ${theme.font}`;
-        g.fillStyle = fb.color;
-        g.fillText(wrapText(fb.text, r.w - 24, g.font)[0] ?? '', r.x + 12, y + 2);
-      }
+      const write = (rows: string[], f: string, color: string) => {
+        g.font = f;
+        g.fillStyle = color;
+        for (const row of rows) {
+          if (y + size > area.y + h - 4) return;
+          g.fillText(row, area.x + 14, y);
+          y += size * 1.35;
+        }
+      };
+      write(l.task, font(size), theme.text);
+      if (fb) write(l.fb, `600 ${size}px ${theme.font}`, fb.color);
+      return h;
+    }
+
+    /** Rechenweg mit den Zahlen der Aufgabe (erst nach richtiger Lösung). */
+    function solutionLines(): Line[] {
+      const v = fmt.num(task.value, 1);
+      const x = `${fmt.num(task.answer, 2)} ${unitOf(task.find)}`;
+      const k = `${task.given}${task.find}`;
+      const C = U_NAME;
+      const steps: Record<string, string[]> = {
+        dU: [`${C} = π · d`, `= π · ${v} cm`],
+        rU: [`${C} = 2 · π · r`, `= 2 · π · ${v} cm`],
+        rA: ['A = π · r²', `= π · (${v} cm)²`],
+        dA: [`r = d : 2 = ${fmt.num(task.value / 2, 2)} cm`, `A = π · r² = π · (${fmt.num(task.value / 2, 2)} cm)²`],
+        Ud: [`d = ${C} : π`, `= ${v} cm : π`],
+        Ar: ['r = √(A : π)', `= √(${v} cm² : π)`],
+      };
+      return [...(steps[k] ?? []).map((t) => ({ parts: [{ t }], size: 16 })), { parts: [{ t: `≈ ${x}` }], size: 20, bold: true, color: ctx.theme.series[2] }];
+    }
+
+    /** Gegenstand zum Kreis: beim Vorwärtsrechnen nach der Größe, sonst immer die Pizza (verrät nichts). */
+    function taskObject(): ObjectId | 'pizza' {
+      if (task.given !== 'd' && task.given !== 'r') return 'pizza';
+      const d = task.given === 'd' ? task.value : 2 * task.value;
+      return d <= 3 ? 'knopf' : d <= 7 ? 'dose' : d <= 10 ? 'tasse' : d <= 15 ? 'cd' : d <= 27 ? 'teller' : 'uhr';
     }
 
     function drawQuiz(): void {
+      const g = surface.g;
       const theme = ctx.theme;
       const solved = taskState?.ok === true;
       const known = (q: CircleQuantity) => q === task.given || solved;
@@ -771,25 +1129,85 @@ export default defineSimulation({
       const label = (q: CircleQuantity) => (known(q) ? `${qName(q)} ${q === task.given ? '=' : '≈'} ${value(q)} ${unitOf(q)}` : `${qName(q)} = ?`);
       const s = solved && pop.running ? 1 + 0.2 * Math.sin(Math.PI * Math.min(1, pop.value)) : 1;
       const show = (q: CircleQuantity) => q === task.given || q === task.find;
-      // Fläche
-      plot.circle(0, 0, 1, { fill: show('A') ? theme.series[0] : theme.text, alpha: show('A') ? (known('A') ? 0.28 : 0.12) : 0.05 });
-      // Umfang
+      const [cx, cy] = plot.toPx(0, 0);
+      const rp = plot.scale.x;
+      const id = taskObject();
+      if (id === 'pizza') {
+        const img = ctx.images.get('pizza');
+        if (img) g.drawImage(img, cx - rp, cy - rp, rp * 2, rp * 2);
+        else plot.circle(0, 0, 1, { fill: theme.series[3], alpha: 0.2 });
+      } else drawObject(id, cx, cy, rp);
+      if (theme.dark) {
+        g.beginPath();
+        g.arc(cx, cy, rp, 0, Math.PI * 2);
+        g.fillStyle = withAlpha(theme.bg, 0.35);
+        g.fill();
+      }
+      // Fläche und Umfang
+      if (show('A')) plot.circle(0, 0, 1, { fill: theme.series[0], alpha: known('A') ? 0.34 : 0.2 });
+      plot.circle(0, 0, 1, { stroke: theme.bg, width: show('U') ? 9 : 4 });
       plot.circle(0, 0, 1, {
         stroke: show('U') ? theme.series[1] : theme.text,
-        width: show('U') ? 5 : 2,
+        width: show('U') ? 5 : 1.5,
         dash: show('U') && !known('U') ? [10, 7] : undefined,
       });
+      const line = (to: [number, number], q: CircleQuantity, from: [number, number]) => {
+        plot.segment(from, to, { color: theme.bg, width: 7 });
+        plot.segment(from, to, { color: theme.series[2], width: 3.5, dash: known(q) ? undefined : [8, 6] });
+      };
+      const tag = (q: CircleQuantity, x: number, y: number, c: string, align: 'left' | 'right' | 'center') => {
+        const size = Math.round(15 * s);
+        g.font = `600 ${size}px ${theme.font}`;
+        const w = g.measureText(label(q)).width + 14;
+        // Schild immer ganz in der Bühne
+        const off = align === 'left' ? 0 : align === 'right' ? w : w / 2;
+        const left = Math.max(plot.rect.x + 4, Math.min(x - off, plot.rect.x + plot.rect.w - w - 4));
+        pill(g, label(q), left, y, theme, c, 'left', size);
+      };
       plot.point(0, 0, { color: theme.text, radius: 3 });
+      const small = rp < 60; // kleiner Kreis (Handy): Schilder daneben statt darauf
       if (show('d')) {
-        plot.segment([-1, 0], [1, 0], { color: theme.series[2], width: 3.5, dash: known('d') ? undefined : [8, 6] });
-        plot.text(0, 0, label('d'), { color: theme.series[2], size: Math.round(16 * s), weight: 'bold', align: 'center', offset: [0, -16], halo: true });
+        line([1, 0], 'd', [-1, 0]);
+        if (small) tag('d', cx + rp + 10, cy - 14, theme.series[2]!, 'left');
+        else tag('d', cx, cy - 18, theme.series[2]!, 'center');
       }
       if (show('r')) {
-        plot.segment([0, 0], [Math.cos(-0.7), Math.sin(-0.7)], { color: theme.series[2], width: 3.5, dash: known('r') ? undefined : [8, 6] });
-        plot.text(Math.cos(-0.7) / 2, Math.sin(-0.7) / 2, label('r'), { color: theme.series[2], size: Math.round(16 * s), weight: 'bold', align: 'left', offset: [12, 6], halo: true });
+        line([Math.cos(-0.7), Math.sin(-0.7)], 'r', [0, 0]);
+        const [mx, my] = plot.toPx(Math.cos(-0.7) / 2, Math.sin(-0.7) / 2);
+        if (small) tag('r', cx + rp + 10, cy - 14, theme.series[2]!, 'left');
+        else tag('r', mx + 8, my + 6, theme.series[2]!, 'left');
       }
-      if (show('U')) plot.text(Math.cos(2.3) * 1.04, Math.sin(2.3) * 1.04, label('U'), { color: theme.series[1], size: Math.round(16 * s), weight: 'bold', align: 'right', offset: [-6, -6], halo: true });
-      if (show('A')) plot.text(0, 0.45, label('A'), { color: theme.series[0], size: Math.round(16 * s), weight: 'bold', align: 'center', halo: true });
+      if (show('U')) {
+        const [x, y] = plot.toPx(Math.cos(2.3), Math.sin(2.3));
+        if (small) tag('U', cx - rp - 10, cy, theme.series[1]!, 'right');
+        else tag('U', Math.max(plot.rect.x + 4, x - 70), y - 14, theme.series[1]!, 'left');
+      }
+      if (show('A')) {
+        if (small) tag('A', cx + rp + 10, cy + 16, theme.series[0]!, 'left');
+        else tag('A', cx, cy + rp * 0.45, theme.series[0]!, 'center');
+      }
+    }
+
+    /** Karten beim Üben: Frage (schmal oben), Lösungsweg nach richtiger Antwort. */
+    function quizCards(): void {
+      const g = surface.g;
+      if (!wide()) {
+        drawTaskCard({ x: 8, y: 6, w: surface.width - 16, h: stripH(surface.width) - 6 }, false);
+        if (!taskState?.ok) return;
+        // zwei kurze Zeilen: Ansatz, dann Einsetzen und Ergebnis
+        const lines = solutionLines().map((l) => l.parts[0]!.t);
+        const result = lines.pop()!;
+        const first = task.given === 'd' && task.find === 'A' ? lines.shift()! : null;
+        const rows: Line[] = first ? [{ parts: [{ t: first }], size: 13 }] : [{ parts: [{ t: lines.shift()! }], size: 13 }];
+        rows.push({ parts: [{ t: `${lines.join(' ')} ` }, { t: result, c: ctx.theme.series[2] }], size: 13, bold: true });
+        const area = cardRect();
+        drawCard(g, area, ctx.theme, ctx.theme.series[2]);
+        rows.forEach((l, i) => drawLine(g, l, area.x + 12, area.y + 13 + i * 19, area.w - 24, ctx.theme));
+        return;
+      }
+      const area = cardRect();
+      const used = drawTaskCard(area, true) + 10;
+      if (taskState?.ok) textCard(g, { x: area.x, y: area.y + used, w: area.w, h: area.h - used }, ctx.theme, ctx.t('cWay'), solutionLines(), ctx.theme.series[2]);
     }
 
     function newTask(): void {
@@ -854,8 +1272,14 @@ export default defineSimulation({
         chart.resize();
         fit();
         const u = progress();
-        surface.begin();
+        const g = surface.begin();
+        const stage = stageRect(surface.width, surface.height);
+        // plot.begin() füllt seinen Bereich mit der Hintergrundfarbe: Karte bzw. Tisch davor (Rand
+        // und Schatten) und noch einmal darin zeichnen
+        const backdrop = () => (p.mode === 'messen' ? woodTable(g, stage, ctx.theme, ctx.images.get('holz') ?? null) : drawCard(g, stage, ctx.theme));
+        backdrop();
         plot.begin();
+        backdrop();
         if (p.mode === 'umfang') drawWheel(u);
         else if (p.mode === 'flaeche') drawSectors(u);
         else if (p.mode === 'messen') drawMeasure(u);
@@ -866,8 +1290,12 @@ export default defineSimulation({
           chart.begin();
           drawChart();
           chart.end();
+          if (wide()) measureTable();
         }
-        if (p.mode === 'ueben') drawTaskCard();
+        if (p.mode === 'umfang') wheelFacts(u);
+        else if (p.mode === 'flaeche') areaFacts(u);
+        else if (p.mode === 'archimedes') boundsCards();
+        else if (p.mode === 'ueben') quizCards();
         if (tween.running || morph.running || pop.running) ctx.requestRender();
       },
 

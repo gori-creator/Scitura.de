@@ -668,6 +668,7 @@ export default defineSimulation({
         }
       }
       // Werte über den Balken (genug Platz)
+      let muGap: [number, number] | null = null;
       if (p.show && unit >= 38 && k.labels > 0.5) {
         for (let i = 0; i <= n; i++) {
           const val = lerp(pmf[i]!, F(i), v);
@@ -676,7 +677,9 @@ export default defineSimulation({
           const b = fit(fmt.fixed(val, unit >= 52 ? 4 : 3), unit - 4, size - 2, hl[i]! > 0.5 ? c.ev : th().muted, 700, 9);
           g.save();
           g.globalAlpha = clamp01((k.labels - 0.5) * 2);
+          // Läuft die μ-Linie durch die Zahl, spart sie diese Stelle aus
           b.draw(g, X(i) - b.w / 2, y - 6);
+          if (Math.abs(X(muS) - X(i)) < b.w / 2 + 3) muGap = [y - 8 - b.asc, y - 2 + b.desc];
           g.restore();
         }
       }
@@ -686,7 +689,7 @@ export default defineSimulation({
       // relative Häufigkeiten als Umriss
       drawFreq(now);
       // μ-Linie über allem
-      if (sa > 0.01) drawMu(sa);
+      if (sa > 0.01) drawMu(sa, muGap);
       // Grenzen und Griffe
       drawBounds(now, k);
       // k-Achse
@@ -751,7 +754,7 @@ export default defineSimulation({
       void now;
     }
 
-    function drawMu(a: number): void {
+    function drawMu(a: number, gap: [number, number] | null): void {
       const g = surface.g;
       const r = inner();
       const c = C();
@@ -764,6 +767,10 @@ export default defineSimulation({
       g.shadowBlur = 6;
       g.beginPath();
       g.moveTo(x, r.y + 4);
+      if (gap && gap[0] > r.y + 4) {
+        g.lineTo(x, gap[0]);
+        g.moveTo(x, gap[1]);
+      }
       g.lineTo(x, r.y + r.h);
       g.stroke();
       g.restore();
@@ -1226,6 +1233,9 @@ export default defineSimulation({
       const gridH = reqTop - 6 - statusH - freqH - top;
       const gridW = r.w - 2 * pad;
       let chain: boolean[] | null = lastChain && lastChain.length === n ? lastChain : null;
+      // Noch keine Kette gezogen: eine blasse Beispielkette zeigt, was gemeint ist (zählt nicht mit)
+      const example = !chain && !run;
+      if (example) chain = bernoulliChain(n, p.p, seededRandom(4201 + n));
       let shownCount = chain ? chain.length : 0;
       let runInfo: string | null = null;
       if (run) {
@@ -1237,6 +1247,8 @@ export default defineSimulation({
       }
       let hitsSoFar = 0;
       if (gridH > 12) {
+        g.save();
+        if (example) g.globalAlpha = alpha * 0.5;
         const cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt((n * gridW) / Math.max(1, gridH)))));
         const rowsN = Math.ceil(n / cols);
         const cell = Math.min(34, gridW / cols, gridH / rowsN);
@@ -1293,6 +1305,7 @@ export default defineSimulation({
             g.stroke();
           }
         }
+        g.restore();
       }
       // Status
       const sy = reqTop - 6 - freqH - statusH / 2;
@@ -1316,13 +1329,14 @@ export default defineSimulation({
         fb.draw(g, r.x + pad + 28, fy + (fb.asc - fb.desc) / 2);
       }
       let status: string;
-      if (!chain) status = tt('Hier erscheinen die n Versuche einer Kette.', 'The n trials of a chain appear here.');
+      if (!chain) status = '';
+      else if (example) status = `${tt('Beispiel', 'Example')}: X = ${hitsSoFar} ${tt('Treffer', hitsSoFar === 1 ? 'success' : 'successes')}`;
       else {
         const hits = run ? chain.filter(Boolean).length : hitsSoFar;
         const done = !chainAnim || chainAnim.added || run;
         status = `${runInfo ? `${runInfo}:  ` : ''}X = \\c{hit}{${hits}} ${tt(hits === 1 ? 'Treffer' : 'Treffer', hits === 1 ? 'success' : 'successes')}${done ? '' : ' …'}`;
       }
-      const sb = fit(status, r.w - 2 * pad, chain ? size + 1 : size - 1, chain ? th().text : th().muted, chain ? 750 : 600, 9);
+      const sb = fit(status, r.w - 2 * pad, example ? size - 1 : size + 1, example ? th().muted : th().text, example ? 600 : 750, 9);
       sb.draw(g, r.x + pad, sy + (sb.asc - sb.desc) / 2);
       // Fortschritt beim Experiment
       if (run) {
