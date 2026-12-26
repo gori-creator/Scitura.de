@@ -65,7 +65,7 @@ describe('Heben, Energie, Wasserkraft', () => {
 describe('Übung', () => {
   it('ist reproduzierbar und wechselt die Aufgabenarten', () => {
     expect(makeTask(3)).toEqual(makeTask(3));
-    expect(new Set(Array.from({ length: 16 }, (_, i) => makeTask(i + 1).kind)).size).toBe(8);
+    expect(new Set(Array.from({ length: 16 }, (_, i) => makeTask(i + 1).kind)).size).toBe(12);
   });
   it('erkennt die hinterlegte Antwort, auch mit Komma und Einheit', () => {
     for (let i = 1; i <= 120; i++) {
@@ -79,7 +79,7 @@ describe('Übung', () => {
     expect(checkTask(makeTask(2), `${makeTask(2).answer} W`)).toBe(true);
   });
   it('Vergleichsaufgaben sind eindeutig', () => {
-    for (let i = 6; i <= 800; i += 8) {
+    for (let i = 7; i <= 800; i += 12) {
       const t = makeTask(i);
       expect(t.kind).toBe('compare');
       expect([1, 2]).toContain(t.answer);
