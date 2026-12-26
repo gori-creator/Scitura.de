@@ -206,12 +206,12 @@ function explain(v: View, r: Rect, s: LimeState): void {
   const bottom = r.y + r.h - 8 - safetyH - 6;
   texts.forEach((t, i) => {
     const eq = s.deep && i === 3;
-    if (bottom - y < 24) return;
+    if (bottom - y < (s.deep && !eq ? 46 : 20)) return;
     if (eq) {
       label(v, t, r.x + 16, y + 8, { size: 14, weight: 700 });
       y += 26;
     } else {
-      y += paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: bottom - y, lineHeight: 17 }) + 8;
+      y += paragraph(v, t, r.x + 16, y, r.w - 32, { size: 13, maxH: bottom - y - (s.deep ? 28 : 0), lineHeight: 17 }) + 8;
     }
   });
   paragraph(v, safety, r.x + 16, Math.min(y, bottom + 6), w, { size: 13, maxH: safetyH + 4, lineHeight: 17, color: v.th.muted });
