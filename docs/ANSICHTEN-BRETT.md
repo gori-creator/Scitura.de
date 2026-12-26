@@ -21,7 +21,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `aggregatzustaende` | C | Behälter halb leer und flach, Balkenansichten kahl · Ü | Becher auf der Heizplatte mit Thermometer, große Teilchenlupe, Kreislauf mit echten Gegenständen | fertig auf `ansicht/aggregat` | |
-| `aktivierungsenergie` | B | Beschriftung liegt auf der Kurve | Texte freistellen | offen | |
+| `aktivierungsenergie` | B | Beschriftung liegt auf der Kurve | Texte freistellen | fertig auf `ansicht/energie` | |
 | `alkane` | C | Molekül klein auf weißer Fläche, keine Karten · Ü | Großes Kugelmodell als Blickfang, Steckbrief und Diagramm in Karten, Alltagsfotos | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkene-alkine` | C | Kleine Gläser, viel weiße Fläche, keine Karten · Ü | Wie alkane; Bromwasser-Probe auf dem Labortisch | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkohole` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
@@ -47,18 +47,18 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `farbstoffe` | C | Leere Glasumrisse, keine Karten · Ü | Küvette im Lichtstrahl, Fotos gefärbter Gegenstände | fertig auf `ansicht/licht` | |
 | `fette` | C | Dünne Formeln, untere Hälfte leer · Ü | Plastisches Fettmolekül, Fotos von Butter und Öl | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig auf `ansicht/licht` | |
-| `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | offen | |
+| `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | fertig auf `ansicht/energie` | |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | offen | |
 | `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | offen | |
 | `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | offen | |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
-| `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | offen | |
+| `hess` | B | Stoffnamen liegen auf den Linien, Ansicht 2 rechts leer | Namen über die Linien setzen | fertig auf `ansicht/energie` | |
 | `ionenbindung` | B | Ansicht 2 und 4 etwas schlicht | Größere Ionen, Becher auf dem Labortisch | offen | |
 | `isomerie` | C | Formeln klein, freie Elektronenpaare am O sehen aus wie „IOI“ · Ü | Kugelmodelle neben der Formel, Paare richtig setzen | fertig | [932](https://github.com/gori-creator/Scitura.de/pull/932) |
 | `kalk` | B | Ofen klein, viel Platz | Szene größer | offen | |
-| `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | offen | |
-| `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | offen | |
+| `kalorimetrie` | B | Ansicht 3 und 4: Karten vor dem Start leer | Vorschauwerte, Karten ordnen | fertig auf `ansicht/energie` | |
+| `katalyse` | B | Ansicht 4: Enzyme flach | Enzyme plastisch zeichnen | fertig auf `ansicht/energie` | |
 | `kohlenhydrate` | C | Formeln ohne Karten, Zucker-Foto winzig, Proben ohne Labor · Ü | Karten, größere Fotos, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `kohlenstoffkreislauf` | C | Kästchen mit Pfeilen statt Landschaft · Ü | Landschaft mit vorhandenen Fotos der Speicher | fertig auf `ansicht/kreislauf` | |
 | `komplexe` | B | Name liegt auf der Formel; Zahlen auf der Kurve · Ü | Texte freistellen | offen | |
@@ -97,7 +97,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | offen | |
 | `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | offen | |
 | `radioaktivitaet` | A | – | – | bleibt | |
-| `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | offen | |
+| `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | fertig auf `ansicht/energie` | |
 | `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | offen | |
 | `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | offen | |
 | `redoxreihe` | B | Karten unten leer | Platz nutzen | offen | |
