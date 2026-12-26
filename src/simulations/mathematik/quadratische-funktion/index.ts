@@ -1,5 +1,5 @@
 import { defineSimulation, drawPerson, ease, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, term, Tween, withAlpha } from '../../../sim-core';
-import { drawHeader, type HeaderKey, type HeaderLine } from './kopfzeile';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
 import {
   clampVertexForGeneral,
   lineIntersections,
@@ -27,6 +27,8 @@ export default defineSimulation({
   id: 'quadratische-funktion',
   images: { field: 'sportplatz.webp', ball: 'ball.webp', thrower: 'person-wirft.webp' },
   dragHint: true,
+  // Am Handy hochkant: Graph oben, Karten darunter
+  layout: { aspect: 1.6, aspectNarrow: 0.58 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -197,6 +199,39 @@ export default defineSimulation({
       matchSol: 'Lösung: f(x) = {f}',
       yourParabola: 'deine Parabel',
       targetParabola: 'Ziel',
+      cardTerm: 'Funktionsterm',
+      cardProps: 'Eigenschaften',
+      cardStretch: 'Streckfaktor a',
+      lblGeneral: 'Normalform',
+      lblVertexForm: 'Scheitelform',
+      lblFactored: 'Linearfaktoren',
+      lblVertex: 'Scheitel',
+      lblZeros: 'Nullstellen',
+      lblOpening: 'Öffnung',
+      lblMono: 'Monotonie',
+      lblAxis: 'Symmetrieachse',
+      monoUp: 'fällt für x\u00a0≤\u00a0{d}, steigt für x\u00a0≥\u00a0{d}',
+      monoDown: 'steigt für x\u00a0≤\u00a0{d}, fällt für x\u00a0≥\u00a0{d}',
+      narrower: '|a| > 1: enger als die Normalparabel',
+      wider: '|a| < 1: weiter als die Normalparabel',
+      same: '|a| = 1: so weit wie die Normalparabel',
+      flat: 'a = 0: eine Gerade, keine Parabel',
+      cardIntersect: 'Gleichsetzen',
+      cardDisc: 'Diskriminante',
+      cardPoints: 'Schnittpunkte',
+      linearCase: 'a = 0: lineare Gleichung, keine Diskriminante',
+      lineSame: 'unendlich viele gemeinsame Punkte – die Graphen sind gleich',
+      lineOne: 'ein Schnittpunkt',
+      lineNone: 'kein gemeinsamer Punkt',
+      cardTask: 'Aufgabe: Parabel {q}',
+      taskText: 'Stell a, d und e so ein, dass deine Parabel auf dem Ziel liegt.',
+      cardDiff: 'Abweichung',
+      diffNote: 'größte Abweichung zwischen x = −6 und x = 6',
+      cardSolution: 'Lösung',
+      cardThrow: 'Wurf',
+      lblRelease: 'Abwurfhöhe',
+      lblHeight: 'höchster Punkt',
+      lblWidth: 'Wurfweite',
     },
     en: {
       canvas:
@@ -232,14 +267,51 @@ export default defineSimulation({
       matchSol: 'Solution: f(x) = {f}',
       yourParabola: 'your parabola',
       targetParabola: 'target',
+      cardTerm: 'Function term',
+      cardProps: 'Properties',
+      cardStretch: 'Stretch factor a',
+      lblGeneral: 'Standard form',
+      lblVertexForm: 'Vertex form',
+      lblFactored: 'Factored form',
+      lblVertex: 'Vertex',
+      lblZeros: 'Zeros',
+      lblOpening: 'Opening',
+      lblMono: 'Monotonicity',
+      lblAxis: 'Axis of symmetry',
+      monoUp: 'decreasing for x\u00a0≤\u00a0{d}, increasing for x\u00a0≥\u00a0{d}',
+      monoDown: 'increasing for x\u00a0≤\u00a0{d}, decreasing for x\u00a0≥\u00a0{d}',
+      narrower: '|a| > 1: narrower than the standard parabola',
+      wider: '|a| < 1: wider than the standard parabola',
+      same: '|a| = 1: as wide as the standard parabola',
+      flat: 'a = 0: a straight line, not a parabola',
+      cardIntersect: 'Setting equal',
+      cardDisc: 'Discriminant',
+      cardPoints: 'Intersection points',
+      linearCase: 'a = 0: linear equation, no discriminant',
+      lineSame: 'infinitely many common points – the graphs are identical',
+      lineOne: 'one intersection point',
+      lineNone: 'no common point',
+      cardTask: 'Task: parabola {q}',
+      taskText: 'Set a, d and e so that your parabola lies on the target.',
+      cardDiff: 'Difference',
+      diffNote: 'largest difference between x = −6 and x = 6',
+      cardSolution: 'Solution',
+      cardThrow: 'Throw',
+      lblRelease: 'Release height',
+      lblHeight: 'highest point',
+      lblWidth: 'distance',
     },
   },
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
-    /** Höhe der Kopfzeile (Spiel, Parabel und Gerade) über dem Koordinatensystem. */
-    let band = 0;
-    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8], region: (w, h) => ({ x: 0, y: band, w, h: Math.max(1, h - band) }) });
+    /** Aufteilung: Graph und Karten; die Wurfparabel nutzt am Rechner die ganze Breite (Foto). */
+    function regions() {
+      const r = splitLayout(surface.width, surface.height, ctx.params.mode === 'throw' ? 0.62 : 0.56);
+      if (ctx.params.mode === 'throw' && r.wide) r.plot = { x: 0, y: 0, w: surface.width, h: surface.height };
+      return r;
+    }
+    const plot = new Plot(surface, { x: [-8, 8], y: [-6, 8], region: () => regions().plot });
     const p = ctx.params;
     const fmt = ctx.fmt;
     const editable = () => !ctx.locked;
@@ -343,15 +415,6 @@ export default defineSimulation({
     let revealed = false;
     const pop = new Tween(500, ease.outBack);
     const targetCoef = () => vertexToGeneral(target.a, target.d, target.e);
-
-    /** Kopfzeile zeichnen (oder entfernen) und das Koordinatensystem darunter beginnen lassen. */
-    function header(lines: HeaderLine[], keys: HeaderKey[]): void {
-      const h = lines.length || keys.length ? drawHeader(surface.g, ctx.theme, surface.width, lines, keys, colorF()) : 0;
-      if (h !== band) {
-        band = h;
-        plot.resize();
-      }
-    }
 
     /** HTML einer Formel als Klartext (Hochzahlen als ², ³). */
     const plain = (html: string) =>
@@ -655,6 +718,220 @@ export default defineSimulation({
       drawBall(bx, by, rad, 1, prog * end * 1.4);
     }
 
+    /* ---------- Karten ---------- */
+
+    const nb = (s: string) => keep(s);
+    const pointText = (x: number, y: number) => nb(fmt.point(x, y));
+    const eqSign = (...values: number[]) => (values.some((v) => isRounded(v)) ? '≈' : '=');
+    const vertexTermText = (d: number, e: number, a: number) => {
+      const inner = term.shifted(d, fmt);
+      const factor = inner === term.x ? term.x : `(${inner})`;
+      return plain(term.sum([{ coef: a, body: `${factor}${sq}` }, { coef: e, body: '' }], fmt));
+    };
+
+    /** Kleines Bild: a·x² neben der Normalparabel. */
+    function stretchFigure(r: { x: number; y: number; w: number; h: number }, a: number): void {
+      const g = surface.g;
+      const w = Math.min(r.w, 190);
+      const cx = r.x + r.w / 2;
+      const zero = a < 0 ? r.y + r.h / 2 : r.y + r.h - 6;
+      const unit = a < 0 ? (r.h - 8) / 2 / 4 : (r.h - 10) / 4;
+      const xu = Math.min(unit * 1.6, w / 6);
+      g.save();
+      g.beginPath();
+      g.rect(r.x, r.y, r.w, r.h);
+      g.clip();
+      g.strokeStyle = withAlpha(ctx.theme.text, 0.25);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(cx - w / 2, zero);
+      g.lineTo(cx + w / 2, zero);
+      g.moveTo(cx, r.y);
+      g.lineTo(cx, r.y + r.h);
+      g.stroke();
+      const curve = (k: number, color: string, width: number, dash: number[]) => {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.setLineDash(dash);
+        g.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const x = -3 + i / 10;
+          const px = cx + x * xu;
+          const py = zero - k * x * x * unit;
+          if (i) g.lineTo(px, py);
+          else g.moveTo(px, py);
+        }
+        g.stroke();
+      };
+      curve(1, ctx.theme.muted, 1.5, [5, 4]);
+      if (a !== 0) curve(a, colorStep(), 2.8, []);
+      g.restore();
+    }
+
+    function exploreCards(s: Coefficients & { vertex: { d: number; e: number } | null }): Card[] {
+      const hide = (k: string) => ctx.isHidden(k);
+      const zs = roots(s);
+      const terms: Row[] = [{ label: ctx.t('lblGeneral'), text: hide('generalForm') ? '?' : nb(`f(x) ${eqSign(s.a, s.b, s.c)} ${plain(term.polynomial([s.a, s.b, s.c], fmt))}`), color: colorF() }];
+      if (s.vertex) {
+        const { d, e } = s.vertex;
+        terms.push({ label: ctx.t('lblVertexForm'), text: hide('vertexForm') ? '?' : nb(`f(x) ${eqSign(s.a, d, e)} ${vertexTermText(d, e, s.a)}`), color: colorF() });
+      }
+      if (s.a !== 0 && zs.length && p.zeros) {
+        const factor = (z: number) => {
+          const inner = term.shifted(z, fmt);
+          return inner === term.x ? term.x : `(${inner})`;
+        };
+        const body = zs.length === 2 ? zs.map(factor).join('') : `${factor(zs[0]!)}${sq}`;
+        terms.push({ label: ctx.t('lblFactored'), text: hide('factored') ? '?' : nb(`f(x) ${eqSign(s.a, ...zs)} ${plain(term.sum([{ coef: s.a, body }], fmt))}`), color: colorF() });
+      }
+
+      const props: Row[] = [];
+      if (s.vertex) {
+        const { d, e } = s.vertex;
+        props.push({ label: ctx.t('lblVertex'), text: hide('vertex') ? '?' : `S${pointText(d, e)}`, color: colorVertex() });
+        if (p.axis) props.push({ label: ctx.t('lblAxis'), text: hide('vertex') ? '?' : nb(`x ${eqSign(d)} ${fmt.num(d)}`) });
+      }
+      if (p.zeros) {
+        const allZero = s.a === 0 && Math.abs(s.b) < 1e-12 && Math.abs(s.c) < 1e-12;
+        const value = allZero
+          ? ctx.t('allZeros')
+          : zs.length === 2
+            ? `${nb(`x_1 ${eqSign(zs[0]!)} ${fmt.num(zs[0]!)}`)}, ${nb(`x_2 ${eqSign(zs[1]!)} ${fmt.num(zs[1]!)}`)}`
+            : zs.length === 1
+              ? `${nb(`x_0 ${eqSign(zs[0]!)} ${fmt.num(zs[0]!)}`)}${s.a !== 0 ? ` (${ctx.t('double')})` : ''}`
+              : ctx.t('none');
+        props.push({ label: ctx.t('lblZeros'), text: hide('zeros') ? '?' : value, color: colorZero() });
+      }
+      if (s.a !== 0) {
+        props.push({ label: ctx.t('lblOpening'), text: ctx.t(s.a > 0 ? 'up' : 'down') });
+        if (s.vertex) props.push({ label: ctx.t('lblMono'), text: hide('vertex') ? '?' : tr(s.a > 0 ? 'monoUp' : 'monoDown', { d: nb(fmt.num(s.vertex.d)) }) });
+      } else props.push({ text: ctx.t('noParabola') });
+
+      const shape = shapeOf(s.a);
+      return [
+        { title: ctx.t('cardTerm'), color: colorF(), rows: terms },
+        { title: ctx.t('cardProps'), color: colorVertex(), rows: props },
+        {
+          title: `${ctx.t('cardStretch')} = ${fmt.num(s.a, 1)}`,
+          color: colorStep(),
+          rows: [{ text: ctx.t(shape === 'none' ? 'flat' : shape === 'stretched' ? 'narrower' : shape === 'compressed' ? 'wider' : 'same'), muted: true }],
+          figure: { height: () => 76, paint: (r) => stretchFigure(r, s.a) },
+          optional: true,
+        },
+      ];
+    }
+
+    function lineCards(s: Coefficients): Card[] {
+      const hidden = ctx.isHidden('line');
+      const lhs = plain(term.polynomial([s.a, s.b, s.c], fmt));
+      const rhs = plain(term.polynomial([0, p.m, p.n], fmt));
+      const [b, c] = [s.b - p.m, s.c - p.n];
+      const diff = plain(term.polynomial([s.a, b, c], fmt));
+      const { xs, disc } = lineIntersections(s, p.m, p.n);
+      const paren = (v: number) => (v < 0 ? `(${fmt.num(v)})` : fmt.num(v));
+      const equate: Row[] = [
+        { label: 'f(x) =', text: nb(lhs), color: colorF() },
+        { label: 'g(x) =', text: nb(rhs), color: colorLine() },
+        { text: hidden ? '?' : nb(`${lhs} = ${rhs}`), gap: 4 },
+        { text: hidden ? '?' : nb(`⇔ ${diff} = 0`), bold: true },
+      ];
+      const cards: Card[] = [{ title: ctx.t('cardIntersect'), color: colorF(), rows: equate }];
+      const same = s.a === 0 && Math.abs(b) < 1e-12 && Math.abs(c) < 1e-12;
+      const verdict = same ? ctx.t('lineSame') : s.a === 0 ? ctx.t(xs.length ? 'lineOne' : 'lineNone') : ctx.t(xs.length === 2 ? 'secant' : xs.length === 1 ? 'tangent' : 'passant');
+      if (s.a !== 0) {
+        const sign = disc > 1e-9 ? '> 0' : disc < -1e-9 ? '< 0' : '= 0';
+        cards.push({
+          title: ctx.t('cardDisc'),
+          color: colorStep(),
+          rows: [
+            { text: nb(`D = b² − 4ac`), muted: true },
+            { text: hidden ? '?' : nb(`D ${eqSign(b, c, s.a)} ${paren(b)}² − 4 · ${paren(s.a)} · ${paren(c)}`) },
+            { text: hidden ? '?' : nb(`D ${eqSign(disc)} ${fmt.num(disc)}${sign === '= 0' ? '' : ` ${sign}`}`), bold: true },
+          ],
+          optional: true,
+        });
+      } else cards.push({ title: ctx.t('cardDisc'), color: colorStep(), rows: [{ text: ctx.t('linearCase'), muted: true }], optional: true });
+      const points: Row[] = [{ text: hidden ? '?' : verdict, bold: true, color: colorLine() }];
+      if (!hidden) {
+        xs.forEach((x, i) => points.push({ text: `S${xs.length > 1 ? `_${i + 1}` : ''}${pointText(x, p.m * x + p.n)}` }));
+      }
+      cards.push({ title: ctx.t('cardPoints'), color: colorLine(), rows: points });
+      return cards;
+    }
+
+    function matchCards(s: Coefficients): Card[] {
+      const e = maxDifference(s, targetCoef());
+      const good = ctx.theme.series[2]!;
+      const goal = ctx.theme.series[3]!;
+      const legend = (r: { x: number; y: number; w: number; h: number }) => {
+        const g = surface.g;
+        let x = r.x;
+        const items: [string, string, number, number][] = [
+          [ctx.t('yourParabola'), colorF(), 3, 1],
+          [ctx.t('targetParabola'), goal, 8, 0.45],
+        ];
+        for (const [label, color, width, alpha] of items) {
+          g.save();
+          g.globalAlpha = alpha;
+          g.strokeStyle = color;
+          g.lineWidth = width;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(x + 4, r.y + r.h / 2);
+          g.lineTo(x + 24, r.y + r.h / 2);
+          g.stroke();
+          g.restore();
+          g.font = `500 12.5px ${ctx.theme.font}`;
+          g.textAlign = 'left';
+          g.textBaseline = 'middle';
+          g.fillStyle = ctx.theme.text;
+          g.fillText(label, x + 34, r.y + r.h / 2);
+          x += 48 + g.measureText(label).width;
+        }
+      };
+      const bar = (r: { x: number; y: number; w: number; h: number }) => {
+        const g = surface.g;
+        g.fillStyle = withAlpha(ctx.theme.text, 0.1);
+        roundRect(g, r.x, r.y + 2, r.w, 12, 6);
+        g.fill();
+        // logarithmisch, damit auch kleine Abweichungen noch sichtbar schrumpfen
+        const share = solved ? 1 : Math.min(1, Math.log1p(e) / Math.log1p(40));
+        g.fillStyle = solved ? good : goal;
+        roundRect(g, r.x, r.y + 2, Math.max(12, r.w * share), 12, 6);
+        g.fill();
+      };
+      const cards: Card[] = [
+        { title: tr('cardTask', { q: p.q }), color: goal, rows: [{ text: ctx.t('taskText') }], figure: { height: () => 16, paint: legend } },
+        {
+          title: ctx.t('cardDiff'),
+          color: solved ? good : colorF(),
+          rows: solved ? [{ text: ctx.t('matchOk'), color: good, big: true }] : [{ text: nb(fmt.num(e, 2)), big: true }, { text: ctx.t('diffNote'), muted: true }],
+          figure: { height: () => 16, paint: bar },
+        },
+      ];
+      if (solved || revealed) cards.push({ title: ctx.t('cardSolution'), color: goal, rows: [{ text: nb(`f(x) = ${targetText()}`), big: true }] });
+      return cards;
+    }
+
+    function throwCards(): Card[] {
+      const t = throwInfo(p.a, vertexX(), p.e);
+      const hidden = ctx.isHidden('throwInfo');
+      const rows: Row[] = [{ label: ctx.t('lblRelease'), text: nb(`${fmt.num(t.start)} m`) }];
+      if (p.a < 0 && t.land !== null) {
+        rows.push({ label: ctx.t('lblHeight'), text: hidden ? '?' : nb(`${fmt.num(t.top.y)} m (x ${eqSign(t.top.x)} ${fmt.num(t.top.x)} m)`), color: colorVertex() });
+        rows.push({ label: ctx.t('lblWidth'), text: hidden ? '?' : nb(`${fmt.num(t.land)} m`), color: colorZero() });
+      } else rows.push({ text: ctx.t('throwNoLand'), muted: true });
+      return [{ title: ctx.t('cardThrow'), color: colorF(), rows }];
+    }
+
+    function drawSide(): void {
+      const { col, wide } = regions();
+      if (p.mode === 'throw' && wide) return;
+      const s = state();
+      const cards = p.mode === 'line' ? lineCards(s) : p.mode === 'match' ? matchCards(s) : p.mode === 'throw' ? throwCards() : exploreCards(s);
+      drawCards(surface.g, ctx.theme, col, cards, wide && col.w >= 280 ? 14 : 13);
+    }
+
     return {
       update(changed, source) {
         // Beim Wechsel der Darstellung umrechnen, damit die Parabel gleich bleibt – nur
@@ -684,6 +961,7 @@ export default defineSimulation({
         // echten Wurf beginnen (wie im Beispiel). Links und Beispiele bringen ihre Werte mit.
         if (changed.has('mode') && source === 'input' && p.mode === 'throw' && p.a >= 0) ctx.set({ a: -0.1, d: 6, e: 5 });
         if (changed.has('mode')) {
+          plot.resize();
           range = '';
           fitRange();
           flown = false;
@@ -763,26 +1041,11 @@ export default defineSimulation({
         const s = state();
         const f = (x: number) => s.a * x * x + s.b * x + s.c;
         surface.begin();
-        if (p.mode === 'match') {
-          const lines: HeaderLine[] = [{ text: tr('matchTask', { q: p.q }), bold: true }];
-          const e = maxDifference(s, targetCoef());
-          lines.push(solved ? { text: ctx.t('matchOk'), color: ctx.theme.series[2]!, bold: true } : { text: tr('matchClose', { e: fmt.num(e, 2) }), color: ctx.theme.muted });
-          if (solved || revealed) lines.push({ text: tr('matchSol', { f: targetText() }), color: ctx.theme.series[3]! });
-          header(lines, [
-            { text: ctx.t('yourParabola'), color: colorF() },
-            { text: ctx.t('targetParabola'), color: ctx.theme.series[3]!, wide: true },
-          ]);
-        } else if (p.mode === 'line') {
-          const { xs } = lineIntersections(s, p.m, p.n);
-          header([{ text: ctx.t(xs.length === 2 ? 'secant' : xs.length === 1 ? 'tangent' : 'passant'), bold: true, color: colorLine() }], [
-            { text: `f(x) = ${plain(term.polynomial([s.a, s.b, s.c], fmt))}`, color: colorF() },
-            { text: `g(x) = ${plain(term.polynomial([0, p.m, p.n], fmt))}`, color: colorLine() },
-          ]);
-        } else header([], []);
         plot.begin();
         if (p.mode === 'throw') {
           drawThrow();
           plot.end();
+          drawSide();
           if (flight.running) ctx.requestRender();
           return;
         }
@@ -860,6 +1123,7 @@ export default defineSimulation({
         }
         if (xLabel > xMin) plot.text(xLabel, f(xLabel), 'f', { color: colorF(), math: true, size: 18, offset: [10, 4] });
         plot.end();
+        drawSide();
         if (pop.running) ctx.requestRender();
       },
 

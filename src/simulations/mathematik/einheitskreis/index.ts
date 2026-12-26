@@ -1,24 +1,25 @@
 import { defineSimulation, degToRad, drawCard, ease, formatPiFraction, mod, Plot, radToDeg, seededRandom, Surface, TapTarget, Tween, withAlpha, type Rect } from '../../../sim-core';
 import { angleTask, checkAngle, exactTrig, quadrant, relatedAngle, solveTrig, SPECIAL_ANGLES, tanDefined, type AngleTask, type Relation } from './model';
+import { drawCards, keep, type Card, type Row } from './cards';
 
 const L = (de: string, en: string) => ({ de, en });
 const TAU = Math.PI * 2;
 const ROMAN = ['', 'I', 'II', 'III', 'IV'];
 
-/** Nebeneinander (breit) oder untereinander (schmal)? */
+/** Kreis und Graph nebeneinander (breit) oder untereinander (schmal)? */
 const isWide = (w: number) => w >= 600;
-const circleSize = (w: number, h: number) => Math.min(h, w * 0.42);
+/** Höhe der Kartenreihe unter Kreis und Graph. */
+const cardsHeight = (w: number, h: number) => Math.round(isWide(w) ? Math.min(166, Math.max(148, h * 0.22)) : Math.min(176, h * 0.27));
+const circleSize = (w: number, h: number) => Math.min(h - cardsHeight(w, h), w * 0.44);
 
-const circleRegion = (w: number, h: number): Rect => {
-  if (!isWide(w)) return { x: 0, y: 0, w, h: h * 0.56 };
-  const size = circleSize(w, h);
-  return { x: 0, y: (h - size) / 2, w: size, h: size };
-};
-
-const graphRegion = (w: number, h: number): Rect => {
-  if (!isWide(w)) return { x: 0, y: h * 0.56, w, h: h * 0.44 };
-  const size = circleSize(w, h);
-  return { x: size, y: 0, w: w - size, h };
+/** Aufteilung beim Üben: großer Kreis, Aufgabenkarte daneben bzw. darunter. */
+const quizRegions = (w: number, h: number): { circle: Rect; card: Rect } => {
+  if (!isWide(w)) {
+    const s = Math.min(w, h * 0.58);
+    return { circle: { x: (w - s) / 2, y: 0, w: s, h: s }, card: { x: 0, y: s, w, h: h - s } };
+  }
+  const s = Math.min(h, w * 0.56);
+  return { circle: { x: 0, y: (h - s) / 2, w: s, h: s }, card: { x: s, y: 0, w: w - s, h } };
 };
 
 /**
@@ -31,7 +32,7 @@ export default defineSimulation({
   animated: true,
   animatedIf: (v) => v.mode === 'explore' || v.mode === 'symm',
   dragHint: true,
-  layout: { aspect: 2.25, aspectNarrow: 0.78 },
+  layout: { aspect: 1.65, aspectNarrow: 0.56 },
   groups: [
     { id: 'show', label: L('Anzeige', 'Display') },
     { id: 'anim', label: L('Animation', 'Animation') },
@@ -144,6 +145,10 @@ export default defineSimulation({
       score: '{r} von {n} richtig',
       point: 'Punkt bei {a}',
       solveLine: 'c',
+      angleTitle: 'Winkel', valuesTitle: 'Werte am Punkt', pointTitle: 'Punkt auf dem Kreis',
+      eqTitle: 'Gleichung', solTitle: 'Lösungen', ruleTitle: 'Regel',
+      meanSin: 'Gesucht: Winkel, bei denen P die Höhe c hat.', meanCos: 'Gesucht: Winkel, bei denen P die x-Koordinate c hat.',
+      ruleWrap: 'Ist α₂ negativ, {f} addieren.', ruleAll: 'Alle Lösungen: + k · {f}', ruleOne: 'Hier fallen beide Lösungen zusammen.',
     },
     en: {
       canvas:
@@ -165,6 +170,10 @@ export default defineSimulation({
       score: '{r} of {n} correct',
       point: 'Point at {a}',
       solveLine: 'c',
+      angleTitle: 'Angle', valuesTitle: 'Values at the point', pointTitle: 'Point on the circle',
+      eqTitle: 'Equation', solTitle: 'Solutions', ruleTitle: 'Rule',
+      meanSin: 'Wanted: angles where P has height c.', meanCos: 'Wanted: angles where P has x-coordinate c.',
+      ruleWrap: 'If α₂ is negative, add {f}.', ruleAll: 'All solutions: + k · {f}', ruleOne: 'Here both solutions coincide.',
     },
   },
 
@@ -173,7 +182,13 @@ export default defineSimulation({
     const circle = new Plot(surface, {
       x: [-1.35, 1.35],
       y: [-1.35, 1.35],
-      region: circleRegion,
+      region: (w, h) => {
+        if (ctx.params.mode === 'quiz') return quizRegions(w, h).circle;
+        const top = h - cardsHeight(w, h);
+        if (!isWide(w)) return { x: 0, y: 0, w, h: top * 0.6 };
+        const size = circleSize(w, h);
+        return { x: 0, y: (top - size) / 2, w: size, h: size };
+      },
       pan: false,
       zoom: false,
     });
@@ -181,7 +196,12 @@ export default defineSimulation({
       x: [-0.35, TAU + 0.35],
       y: [-1.5, 1.5],
       equalAspect: false,
-      region: graphRegion,
+      region: (w, h) => {
+        const top = h - cardsHeight(w, h);
+        if (!isWide(w)) return { x: 0, y: top * 0.6, w, h: top * 0.4 };
+        const size = circleSize(w, h);
+        return { x: size, y: 0, w: w - size, h: top };
+      },
       pan: false,
       zoom: false,
       xAxis: { degrees: true, label: 'α' },
@@ -316,11 +336,13 @@ export default defineSimulation({
     }
 
     function layout(): void {
+      circle.resize();
+      graph.resize();
       const key = `${surface.width}x${surface.height}`;
       if (key === lastSize) return;
       lastSize = key;
       const { width: w, height: h } = surface;
-      const k = isWide(w) ? (1.35 * h) / circleSize(w, h) : 1.5;
+      const k = isWide(w) ? (1.35 * (h - cardsHeight(w, h))) / circleSize(w, h) : 1.5;
       graph.setRange([-0.35, TAU + 0.35], [-k, k]);
     }
 
@@ -364,8 +386,65 @@ export default defineSimulation({
       g.lineWidth = 1;
       g.beginPath();
       g.moveTo(r.x + 0.5, 0);
-      g.lineTo(r.x + 0.5, surface.height);
+      g.lineTo(r.x + 0.5, r.y + r.h);
       g.stroke();
+    }
+
+    /* ───────────── Karten unter Kreis und Graph ───────────── */
+
+    const HIDDEN = '?';
+    /** Wert für die Karten; bei verborgenen Ergebnissen „?“. */
+    const value = (fn: 'sin' | 'cos' | 'tan', deg: number, v: number, name = 'α') =>
+      keep(p.show ? trigText(fn, deg, v).replace('α', name) : `${fn} ${name} = ${HIDDEN}`);
+    /** Gradmaß und Bogenmaß, die gewählte Einheit zuerst. */
+    const bothUnits = (deg: number) => {
+      const rad = degToRad(deg);
+      const piText = formatPiFraction(rad);
+      const radText = piText ?? fmt.num(rad, 3);
+      return p.unit === 'deg' ? { main: `${fmt.num(deg, 1)}°`, other: radText } : { main: radText, other: `${fmt.num(deg, 1)}°` };
+    };
+    const quadrantText = (deg: number) => {
+      const q = quadrant(deg);
+      return q === 0 ? ctx.t('onAxis') : ctx.lang === 'de' ? `${ROMAN[q]}. Quadrant` : `Quadrant ${ROMAN[q]}`;
+    };
+
+    function drawRow(cards: Card[], compact: Card): void {
+      const { width: w, height: h } = surface;
+      const ch = cardsHeight(w, h);
+      const y = h - ch;
+      if (!isWide(w)) {
+        drawCards(surface.g, ctx.theme, { x: 4, y: y + 4, w: w - 8, h: ch - 8 }, [{ ...compact, fill: true }], 14);
+        return;
+      }
+      const gap = 10;
+      const cw = (w - gap * (cards.length + 1)) / cards.length;
+      cards.forEach((card, i) => drawCards(surface.g, ctx.theme, { x: gap + i * (cw + gap), y: y + 4, w: cw, h: ch - 10 }, [{ ...card, fill: true }], 15));
+    }
+
+    function exploreCards(deg: number): void {
+      const rad = degToRad(deg);
+      const s = Math.sin(rad);
+      const c = Math.cos(rad);
+      const u = bothUnits(deg);
+      const q = quadrant(deg);
+      const sign = (v: number) => (v > 0 ? '> 0' : '< 0');
+      const angleRows: Row[] = [{ text: keep(`α = ${u.main} ≙ ${u.other}`), big: true }, { text: quadrantText(deg), bold: true }];
+      if (q !== 0) angleRows.push({ text: keep(`sin α ${sign(s)}, cos α ${sign(c)}`), muted: true });
+      const values: Row[] = [
+        { text: value('sin', deg, s), color: color.sin(), bold: true },
+        { text: value('cos', deg, c), color: color.cos(), bold: true },
+      ];
+      if (p.tan) values.push({ text: tanDefined(deg) ? value('tan', deg, s / c) : `tan α: ${ctx.t('undefined')}`, color: color.tan(), bold: true });
+      const point: Row[] = [{ text: keep('P = (cos α | sin α)'), big: true }, { text: keep('sin²α + cos²α = 1') }];
+      if (p.show) point.push({ text: keep(`${fmt.num(s * s, 3)} + ${fmt.num(c * c, 3)} = 1`), muted: true });
+      drawRow(
+        [
+          { title: ctx.t('angleTitle'), color: color.angle(), rows: angleRows },
+          { title: ctx.t('valuesTitle'), color: color.sin(), rows: values },
+          { title: ctx.t('pointTitle'), color: ctx.theme.muted, rows: point },
+        ],
+        { title: keep(`α = ${u.main} ≙ ${u.other}`), color: color.angle(), rows: [...values, { text: quadrantText(deg), muted: true }] },
+      );
     }
 
     function angleArc(deg: number, radiusPx: number, col: string, label: string): void {
@@ -463,6 +542,58 @@ export default defineSimulation({
       graph.text(rad2, top, 'α′', { math: true, size: 15, color: second, align: 'center', baseline: 'top', offset: [x2 - graph.px(rad2), 6] });
       graph.end();
       separator();
+      symmCards(phi, rel);
+    }
+
+    function symmCards(deg: number, rel: Relation): void {
+      const rule = { y: '180° − α', o: '180° + α', x: '360° − α' }[rel];
+      const shown = Math.round(deg * 2) / 2;
+      const shown2 = relatedAngle(shown, rel);
+      const u = bothUnits(shown);
+      const u2 = bothUnits(shown2);
+      const rows = (fn: 'sin' | 'cos'): Row[] => {
+        const f = fn === 'sin' ? Math.sin : Math.cos;
+        return [
+          { text: value(fn, shown, f(degToRad(shown))), color: color[fn](), bold: true },
+          { text: value(fn, shown2, f(degToRad(shown2)), 'α′'), color: color[fn]() },
+        ];
+      };
+      const values = [...(p.sin ? rows('sin') : []), ...(p.cos ? rows('cos') : [])];
+      const [axis, identity] = ctx.t(rel === 'y' ? 'relY' : rel === 'o' ? 'relO' : 'relX').split(': ');
+      const angles: Row[] = [{ text: keep(`α = ${u.main}`), big: true }, { text: keep(`α′ = ${rule} = ${u2.main}`), big: true, color: ctx.theme.series[4]! }];
+      const idRows: Row[] = identity!.split(/, (?=sin|cos)/).map((line) => ({ text: keep(line), bold: true }));
+      drawRow(
+        [
+          { title: ctx.t('angleTitle'), color: color.angle(), rows: angles },
+          { title: ctx.t('valuesTitle'), color: color.sin(), rows: values },
+          { title: axis!, color: ctx.theme.series[4]!, rows: idRows },
+        ],
+        { title: axis!, color: ctx.theme.series[4]!, rows: [{ text: keep(`α = ${u.main}, α′ = ${u2.main}`) }, ...idRows] },
+      );
+    }
+
+    function solveCards(sols: number[], solCols: string[]): void {
+      const fnCol = p.fn === 'sin' ? color.sin() : color.cos();
+      const half = p.unit === 'rad' ? 'π' : '180°';
+      const full = p.unit === 'rad' ? '2π' : '360°';
+      const eq = keep(`${p.fn} α = ${fmt.num(p.cv)}`);
+      const solutions: Row[] = p.show
+        ? sols.map((d, i) => ({ text: keep(`${sols.length === 1 ? 'α' : i === 0 ? 'α₁' : 'α₂'} ${fmt.rel(d, 1)} ${angleText(d)}`), big: true, color: solCols[i]! }))
+        : [{ text: `α = ${HIDDEN}`, big: true }];
+      const rule: Row[] = [
+        { text: keep(p.fn === 'sin' ? `α₂ = ${half} − α₁` : `α₂ = ${full} − α₁`), big: true },
+        ...(p.show && sols.length === 1 ? [{ text: ctx.t('ruleOne'), muted: true }] : p.fn === 'sin' ? [{ text: ctx.t('ruleWrap').replace('{f}', full), muted: true }] : []),
+        { text: ctx.t('ruleAll').replace('{f}', full), gap: 4 },
+      ];
+      const equation: Row[] = [{ text: eq, big: true, color: fnCol }, { text: ctx.t(p.fn === 'sin' ? 'meanSin' : 'meanCos'), muted: true }];
+      drawRow(
+        [
+          { title: ctx.t('eqTitle'), color: fnCol, rows: equation },
+          { title: ctx.t('solTitle'), color: ctx.theme.series[3]!, rows: solutions },
+          { title: ctx.t('ruleTitle'), color: ctx.theme.muted, rows: rule },
+        ],
+        { title: eq, color: fnCol, rows: [...solutions, rule[0]!] },
+      );
     }
 
     /* ───────────── Gleichung lösen ───────────── */
@@ -507,6 +638,7 @@ export default defineSimulation({
       }
       graph.end();
       separator();
+      solveCards(sols, solCols);
     }
 
     /* ───────────── Üben: Winkel finden ───────────── */
@@ -539,10 +671,10 @@ export default defineSimulation({
       }
       circle.end();
 
-      // Aufgabenkarte im Bereich des Graphen: so hoch wie ihr Inhalt, senkrecht mittig
-      const area = graph.rect;
+      // Aufgabenkarte neben (am Handy unter) dem Kreis: so hoch wie ihr Inhalt
+      const area = quizRegions(surface.width, surface.height).card;
       const narrow = !isWide(surface.width);
-      const pad = narrow ? 10 : 18;
+      const pad = narrow ? 8 : 18;
       const inner = narrow ? 14 : 22;
       const w = Math.min(area.w - 2 * pad, 460);
       const size = narrow ? 15 : 19;
@@ -591,7 +723,6 @@ export default defineSimulation({
         g.textBaseline = 'middle';
         g.fillText(tr('score', { r: right, n: tries }), box.x + inner + shown * 16 + 8, y + 8);
       }
-      separator();
 
       // Tastatur: die 16 Punkte als Ziele
       keysActive = true;
@@ -737,6 +868,7 @@ export default defineSimulation({
         if (p.cos) graph.text(Math.PI, -1, 'cos α', { ...curveLabel, color: color.cos(), align: 'center', baseline: 'top', offset: [0, 8] });
         if (p.tan) graph.text((5 * Math.PI) / 4, 1, 'tan α', { ...curveLabel, color: color.tan(), align: 'left', baseline: 'middle', offset: [10, 0] });
         graph.end();
+        exploreCards(Math.round(phi * 2) / 2);
 
         /* ---- Verbindungslinie und Trennlinie (nur nebeneinander) ---- */
         if (isWide(surface.width)) {
@@ -745,7 +877,7 @@ export default defineSimulation({
           g.lineWidth = 1;
           g.beginPath();
           g.moveTo(r.x + 0.5, 0);
-          g.lineTo(r.x + 0.5, surface.height);
+          g.lineTo(r.x + 0.5, r.y + r.h);
           g.stroke();
           if (p.sin) {
             const [x1, y1] = circle.toPx(c, s);
