@@ -5,7 +5,8 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawFlame } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, polyline, statusLine, table, wrap, type View } from './common';
+import { benchBox, drawBench } from './bench';
+import { axes, card, cardTitle, clipTo, dot, label, loc, paragraph, plaque, polyline, statusLine, table, wrap, type View } from './common';
 import { formulaText } from './format';
 import { burnTime, FUEL, fireDuration, fireState, fuelEquation, hash, O2_AIR, O2_MIN, type FireState, type FuelId, type Measure, type Triangle } from './model';
 import { drawMol, zoomCircle, type MolKind } from './particles';
@@ -49,18 +50,13 @@ function drawLab(v: View, r: Rect, s: FireView, st: FireState): void {
   const status = v.tr(fireText(s, st));
   const statusColor = st.danger ? v.th.series[1] : st.burning ? v.th.series[2] : v.th.muted;
   const bottom = r.y + r.h - 34 - (statusLine(v, r, status, statusColor, false) - 1) * 16;
-  const bench = bottom - 8;
-  const h = bench - y0;
-  const zoomR = Math.min(74, r.w * 0.17, h * 0.28);
-  const cx = r.x + Math.min(r.w * 0.38, r.w - 2 * zoomR - 40);
-  // Tischplatte
-  g.save();
-  g.fillStyle = withAlpha(v.th.text, v.th.dark ? 0.12 : 0.07);
-  g.fillRect(r.x + 1, bench, r.w - 2, 10);
-  g.restore();
+  const base = bottom - 12;
+  const h = base - y0;
+  const zoomR = Math.min(92, r.w * 0.2, h * 0.3);
+  const cx = r.x + Math.min(r.w * 0.34, r.w - 2 * zoomR - 40);
+  drawBench(v, benchBox(r, y0), base);
   // Brennstoff
-  const unit = Math.min(1.25, h / 260);
-  const base = bench;
+  const unit = Math.min(2.3, h / 190, r.w / 180);
   let flameY = base - 40 * unit;
   if (s.fuel === 'kerze') {
     const cw = 26 * unit;
@@ -163,8 +159,10 @@ function drawLab(v: View, r: Rect, s: FireView, st: FireState): void {
   // Glas über dem Brennstoff
   if (s.measure === 'deckel') {
     const vol = s.V > 0 ? s.V : 0.25;
-    const gh = Math.min(h - 10, (120 + 70 * Math.log2(vol / 0.25)) * unit);
-    const gw = Math.min(r.w * 0.34, (90 + 22 * Math.log2(vol / 0.25)) * unit);
+    // Höhe nach Volumen: auch das kleinste Glas passt über Brennstoff und Flamme, das größte unter den Titel
+    const step = Math.log2(vol / 0.25) / 3;
+    const gh = (h - 8) * (0.66 + 0.34 * step);
+    const gw = Math.min(r.w * 0.36, (h - 8) * (0.4 + 0.2 * step));
     const top = base - gh;
     g.save();
     g.fillStyle = withAlpha(v.th.series[0]!, v.th.dark ? 0.1 : 0.06);
@@ -183,7 +181,7 @@ function drawLab(v: View, r: Rect, s: FireView, st: FireState): void {
     g.fillStyle = withAlpha(v.th.muted, Math.min(0.25, s.t / 60));
     g.fillRect(cx - gw / 2 + 2, top + 2, gw - 4, gh * 0.25);
     g.restore();
-    label(v, `${v.fmt.num(vol, 2)} L`, cx + gw / 2 + 6, top + 14, { size: 11, color: v.th.muted });
+    plaque(v, `${v.fmt.num(vol, 2)}\u00a0L`, cx - gw / 2 - 8, top + 16, { size: 11.5, color: v.th.muted, align: 'right' });
   }
   // Wasser aus dem Becherglas
   if (s.measure === 'wasser' && s.t < 1.5) {
@@ -213,7 +211,7 @@ function drawLab(v: View, r: Rect, s: FireView, st: FireState): void {
   const zy = y0 + zoomR + 6;
   if (r.w > 300) {
     zoomCircle(v, zx, zy, zoomR, (box) => drawFlameParticles(v, box, s, st), { x: cx + 10, y: flameY - 20 * unit });
-    label(v, v.tr(st.burning ? 'zoomFlame' : 'zoomAir'), zx, zy + zoomR + 12, { size: 10.5, align: 'center', color: v.th.muted });
+    plaque(v, v.tr(st.burning ? 'zoomFlame' : 'zoomAir'), zx, zy + zoomR + 14, { align: 'center', color: v.th.muted });
   }
   statusLine(v, r, status, statusColor);
 }
