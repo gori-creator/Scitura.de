@@ -24,7 +24,7 @@ export function drawDistribution(v: View, r: Rect, s: DistView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const plotW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.62);
-  const plotH = narrow ? Math.round(r.h * 0.5) : r.h - 2 * pad;
+  const plotH = narrow ? Math.round(r.h * 0.4) : r.h - 2 * pad;
   const plot: Rect = { x: pad, y: pad, w: plotW, h: plotH };
   const side: Rect = narrow ? { x: pad, y: plot.y + plot.h + pad, w: r.w - 2 * pad, h: r.h - plot.h - 3 * pad } : { x: pad + plotW + pad, y: pad, w: r.w - plotW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, plot, () => drawPlot(v, plot, s));
@@ -160,10 +160,10 @@ function inset(v: View, b: Rect, s: DistView, zoom: number, xMax: number): void 
   const ax: Axes = {
     left: b.x + 6,
     right: b.x + b.w - 6,
-    top: b.y + 18,
+    top: b.y + 22,
     bottom: b.y + b.h - 6,
     X: (e: number) => b.x + 6 + ((e - x0) / (xMax - x0)) * (b.w - 12),
-    Y: (d: number) => b.y + b.h - 6 - (d / top) * (b.h - 26),
+    Y: (d: number) => b.y + b.h - 6 - (d / top) * (b.h - 30),
     invX: (px: number) => x0 + ((px - b.x - 6) / (b.w - 12)) * (xMax - x0),
   };
   g.save();
@@ -179,7 +179,7 @@ function inset(v: View, b: Rect, s: DistView, zoom: number, xMax: number): void 
     g.beginPath();
     for (let k = 0; k <= 100; k++) {
       const e = x0 + ((xMax - x0) * k) / 100;
-      const py = Math.max(ax.top - 10, ax.Y(mbDensity(e, T) * zoom));
+      const py = Math.max(ax.top, ax.Y(mbDensity(e, T) * zoom));
       if (k === 0) g.moveTo(ax.X(e), py);
       else g.lineTo(ax.X(e), py);
     }
@@ -190,7 +190,7 @@ function inset(v: View, b: Rect, s: DistView, zoom: number, xMax: number): void 
   g.lineWidth = 1.5;
   g.beginPath();
   g.moveTo(ax.X(s.ea), ax.bottom);
-  g.lineTo(ax.X(s.ea), ax.top - 10);
+  g.lineTo(ax.X(s.ea), ax.top);
   g.stroke();
   g.restore();
   const k = Math.round(Math.log10(zoom));
