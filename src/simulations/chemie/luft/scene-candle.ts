@@ -85,8 +85,10 @@ export function drawCandleView(v: View, r: Rect, s: CandleViewState): void {
         // unter 16 % brennt die Kerze nicht mehr
         icon: (i, b) => {
           const w = Math.min(b.w * 0.76, b.h * 0.7);
-          drawCandle(v, b.x + b.w / 2, b.y + b.h - 5, b.h * 0.5, i === 3 ? 1 : 0, false);
+          drawCandle(v, b.x + b.w / 2, b.y + b.h - 5, b.h * 0.5, !done || i === 3 ? 1 : 0, false);
           drawBell(v, b.x + b.w / 2, b.y + 8, w, b.h - 13, 0);
+          // Vor dem Ergebnis nicht verraten, bei welchem Anteil die Flamme ausgeht
+          if (!done && i < 3) pill(v, '?', b.x + b.w / 2, b.y + 24, { size: 14, color: v.th.text, weight: 800 });
         },
       },
     }),
