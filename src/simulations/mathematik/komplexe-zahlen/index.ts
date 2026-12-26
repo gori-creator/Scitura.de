@@ -1439,7 +1439,8 @@ export default defineSimulation({
         }
         y += 4;
         if (realCoeffs(cs) && roots.some((q) => Math.abs(q.im) > 1e-9)) line([{ s: ctx.t('polyConj'), c: COL.good(), w: 600 }], -1.5);
-        line([{ s: ctx.t('polyG'), c: t.muted }], -2);
+        // Am Handy reicht der Platz nur für einen der beiden Texte
+        if (!p.dc || surface.width >= 560) line([{ s: ctx.t('polyG'), c: t.muted }], -2);
         if (p.dc) line([{ s: ctx.t('polyDc'), c: t.muted }], -2);
         return;
       }
