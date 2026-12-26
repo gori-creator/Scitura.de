@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawPhotoRow, Plot, prefersReducedMotion, roundRect, Surface, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import { drawBeaker, drawCrystalSolid, drawIon, drawTestTube, ionRadiusPm, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   boundaryLgAnion,
@@ -136,6 +136,7 @@ export default defineSimulation({
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    const sheet = new TaskSheet(ctx, surface, (i) => ctx.set({ qa: String(i + 1) }));
     surface.autoZoom(720, 460);
     const p = ctx.params;
     const num = (x: number, d = 2) => ctx.fmt.num(x, d);
@@ -762,60 +763,20 @@ export default defineSimulation({
     /* -------------------------------------------------------------- */
 
     function drawQuiz(W: number, H: number): void {
-      const g = surface.g;
-      const t = th();
-      const narrow = W < 600;
-      const pad = narrow ? 18 : 32;
-      const maxW = Math.min(W - 2 * pad, 760);
-      let y = pad;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.series[0]!;
-      g.fillText(`${tx('Aufgabe', 'Task')} ${p.qn} · ${task.level === 1 ? tx('Grundniveau', 'Basic level') : tx('erhöhtes Niveau', 'Advanced level')}`, pad, y);
-      y += narrow ? 24 : 30;
-      const fs = narrow ? 15 : 17;
-      g.font = `600 ${fs}px ${t.font}`;
-      g.fillStyle = t.text;
-      y = wrapText(task.text[ctx.lang], pad, y, maxW, fs * 1.35) + 4;
-      if (task.choices) {
-        g.font = `600 ${fs - 2}px ${t.font}`;
-        task.choices.forEach((c, i) => {
-          g.fillStyle = t.series[4]!;
-          y = wrapText(`(${i + 1})  ${c[ctx.lang]}`, pad + 10, y, maxW - 10, (fs - 2) * 1.4);
-        });
-        y += 4;
-      }
-      g.font = `500 ${narrow ? 13 : 15}px ${t.font}`;
-      g.fillStyle = t.muted;
-      const ans = p.qa.trim();
-      y = wrapText(ans ? `${tx('Deine Antwort', 'Your answer')}: ${ans}${task.unit ? ` ${task.unit}` : ''}` : tx('Gib deine Antwort unten ein und tippe auf „Prüfen“. Zehnerpotenzen z. B. als 1,3e-5.', 'Enter your answer below and tap “Check”. Powers of ten e.g. as 1.3e-5.'), pad, y, maxW, (narrow ? 13 : 15) * 1.35) + 6;
-      if (badInput) {
-        g.fillStyle = t.series[3]!;
-        g.fillText(tx('Bitte eine Zahl eingeben.', 'Please enter a number.'), pad, y);
-        y += 24;
-      }
-      if (verdict !== null) {
-        g.font = `800 ${narrow ? 19 : 23}px ${t.font}`;
-        g.fillStyle = verdict ? t.series[2]! : t.series[3]!;
-        y = wrapText(verdict ? tx('Richtig!', 'Correct!') : tx('Noch nicht. Versuch es noch einmal.', 'Not yet. Try again.'), pad, y, maxW, narrow ? 24 : 30) + 4;
-        if (verdict || tries >= 2) {
-          g.font = `700 ${narrow ? 13 : 15}px ${t.font}`;
-          g.fillStyle = t.text;
-          g.fillText(`${tx('Lösung', 'Solution')}:`, pad, y);
-          y += 20;
-          g.font = `500 ${narrow ? 13 : 14}px ${t.font}`;
-          wrapText(task.solution[ctx.lang], pad, y, maxW, (narrow ? 13 : 14) * 1.4);
-        }
-      }
-      const n = Math.min(10, score.all);
-      const sx = W / 2 - 90;
-      for (let i = 0; i < 10; i++) {
-        g.beginPath();
-        g.arc(sx + i * 20, H - 20, 6, 0, Math.PI * 2);
-        g.fillStyle = i < n ? (i < score.right ? t.series[2]! : t.series[3]!) : withAlpha(t.muted, 0.25);
-        g.fill();
-      }
+      sheet.draw(W, H, {
+        n: p.qn,
+        advanced: task.level !== 1,
+        question: task.text[ctx.lang],
+        choices: task.choices?.map((c) => c[ctx.lang]),
+        unit: task.unit,
+        how: task.choices ? undefined : tx('Gib deine Antwort unten ein, dann „Prüfen“. Zehnerpotenzen z. B. als 1,3e-5.', 'Enter your answer below, then “Check”. Powers of ten e.g. as 1.3e-5.'),
+        answer: p.qa,
+        badInput,
+        verdict,
+        tries,
+        solution: task.solution[ctx.lang],
+        score,
+      });
     }
 
     function runCheck(): void {
@@ -893,6 +854,7 @@ export default defineSimulation({
         setupPlot();
         refreshColors();
         surface.begin();
+        if (mode() !== 'ueben') sheet.leave();
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'loesen') {
