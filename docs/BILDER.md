@@ -8417,6 +8417,9 @@ Messunsicherheit, Ansicht „Am Lineal messen“:
 - `src/assets/sims/messunsicherheit/lineal.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
 - `src/assets/sims/messunsicherheit/lupe.webp` – Kopie aus `src/assets/sims/laser/`, Prompt dort.
 
+- `src/assets/sims/zellatmung-fotosynthese/labortisch.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
+- `src/assets/sims/zellatmung-fotosynthese/staender.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
+
 ## Übernommen statt neu bestellt (25.12.2026)
 
 Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild steht bei der Quelle, Schlüssel und Ersatzgrafik beim Eintrag der Simulation. Der dort genannte Bestellprompt gilt für diese Dateien nicht mehr.
