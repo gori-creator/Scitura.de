@@ -56,4 +56,45 @@ describe('Chemie-Kern: Gasbrenner', () => {
     expect(geo.flameTop).toBe(50);
     expect(geo.hottest).toBe(50);
   });
+
+  it('gespiegeltes Foto (Schlauch rechts): das Luftloch liegt weiter auf dem Brenner', () => {
+    // Kontext mit Verschiebung und Spiegelung, der die echte Lage gefüllter Flächen merkt
+    let m = { sx: 1, tx: 0 };
+    const stack: typeof m[] = [];
+    let pts: number[] = [];
+    const fills: number[][] = [];
+    const grad = { addColorStop: () => undefined };
+    const at = (x: number) => pts.push(m.sx * x + m.tx);
+    const known: Record<string, unknown> = {
+      save: () => stack.push({ ...m }),
+      restore: () => (m = stack.pop()!),
+      translate: (x: number) => (m = { sx: m.sx, tx: m.tx + m.sx * x }),
+      scale: (x: number) => (m = { sx: m.sx * x, tx: m.tx }),
+      beginPath: () => (pts = []),
+      moveTo: at,
+      lineTo: at,
+      arcTo: (x1: number, _y1: number, x2: number) => {
+        at(x1);
+        at(x2);
+      },
+      quadraticCurveTo: (_cx: number, _cy: number, x: number) => at(x),
+      rect: (x: number, _y: number, w: number) => {
+        at(x);
+        at(x + w);
+      },
+      roundRect: (x: number, _y: number, w: number) => {
+        at(x);
+        at(x + w);
+      },
+      fill: () => fills.push(pts),
+      createLinearGradient: () => grad,
+      createRadialGradient: () => grad,
+    };
+    const g = new Proxy(known, { get: (o, k: string) => (k in o ? o[k] : () => undefined), set: () => true }) as unknown as CanvasRenderingContext2D;
+    const image = { width: 100, height: 200 } as unknown as HTMLImageElement;
+    drawGasBurner(g, { x: 300, y: 400, h: 100, theme, air: 1, flame: 0, hose: 1, image });
+    expect(fills.length).toBe(1);
+    expect(fills[0]!.length).toBeGreaterThan(1);
+    for (const x of fills[0]!) expect(Math.abs(x - 300)).toBeLessThan(10);
+  });
 });
