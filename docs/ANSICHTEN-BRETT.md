@@ -187,7 +187,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `baumdiagramm` | A | – | – | – | |
 | `bedingte-wahrscheinlichkeit` | A | – | – | – | |
 | `besondere-linien` | A | – | – | – | |
-| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | offen | |
+| `binomialverteilung` | B | Bernoulli-Kette am Anfang leer | Blasse Beispielkette | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `binomische-formeln` | C | Fläche allein auf weißem Grund, rechts leer, Übung nur Text | Fläche groß mit Karten für Term und Rechnung, Fliesen-Beispiel, Aufgabenkarte | fertig | [939](https://github.com/gori-creator/Scitura.de/pull/939) |
 | `boxplot` | A | – | – | – | |
 | `bruchteile` | A | – | – | – | |
@@ -200,13 +200,13 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `e-funktion` | A | – | – | – | |
 | `einheiten` | A | – | – | – | |
 | `einheitskreis` | C | Kein Kasten mit Werten, Übung halb leer | Wertekarte neben Kreis und Kurve, Riesenrad als Beispiel | fertig | [943](https://github.com/gori-creator/Scitura.de/pull/943) |
-| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | offen | |
+| `exponentielles-wachstum` | B | „Teich voll“ liegt auf der Kurve, die Faktoren liegen auf der Achse | Beschriftung freistellen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `extremwert-parabel` | A | – | – | – | |
-| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | offen | |
+| `extremwertprobleme` | B | Formel beim Rettungsschwimmer am Kartenrand abgeschnitten | Formel verkleinern oder umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `flaechen-zerlegen` | A | – | – | – | |
 | `fourier-reihen` | A | – | – | – | |
 | `funktion-zuordnung` | A | – | – | – | |
-| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | offen | |
+| `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `funktionsplotter` | A | – | – | – | |
 | `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `ganzrationale-funktionen` | A | – | – | – | |
