@@ -6,7 +6,7 @@
  */
 import { type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, statusLine, T, timer, type View } from './common';
+import { bench, card, cardTitle, label, loc, plate, statusLine, T, timer, type View } from './common';
 import { cabbageColor, drawColorScale, drawGlass, drawSampleTiles, drawStrip, drawTube, kindColor, kindWord, stripColor, testColor, waterColor } from './devices';
 import { cabbageHue, dilutedPH, DILUTION_NAME, ease, HUE_NAME, kindOf, RUN_T, SAMPLE, SAMPLES, stripHue, stripNumber, type Dilution, type SampleId } from './model';
 import { kindOptions } from './scene-pruefen';
@@ -100,20 +100,21 @@ function drawStripCard(v: View, r: Rect, s: StripState): void {
   const base = sc.y + sc.h - 28;
   // Teststreifen ragt vor dem Eintauchen 0,3 · tubeH über das Glas; er soll unter der Überschrift bleiben
   const tubeH = Math.min(sc.h * 0.72, 150, (sc.h - 34) / 1.3);
+  bench(v, { x: r.x + 8, y: y0 + 2, w: r.w - 16, h: sc.y + sc.h - 2 - y0 }, base + 8);
   // Wasser zum Verdünnen
   const water = waterColor(v);
   if (s.dil > 0) {
     const gh = Math.min(tubeH * 0.7, 90);
     drawGlass(v, sc.x + sc.w * 0.12, base, gh, water, 0.55);
-    label(v, T(v, 'Wasser', 'Water'), sc.x + sc.w * 0.12, base + 14, { size: 12, align: 'center', color: v.th.muted });
-    label(v, s.dil === 1 ? '1 : 10' : '1 : 100', sc.x + sc.w * 0.12, base - gh - 10, { size: 13, align: 'center', weight: 700 });
+    plate(v, T(v, 'Wasser', 'Water'), sc.x + sc.w * 0.12, base + 18, { size: 12, color: v.th.muted });
+    plate(v, s.dil === 1 ? '1 : 10' : '1 : 100', sc.x + sc.w * 0.12, base - gh - 10, { size: 13, weight: 700 });
   }
   // Reagenzglas mit Rotkohlsaft
   const tx = sc.x + sc.w * 0.42;
   const strength = started ? (done ? 1 : p) : 0;
   const own = sm.tint === 'colorless' ? water : mixColor(testColor(v, s.id, pH, 0), water, s.dil * 0.4);
   drawTube(v, tx, base, tubeH, strength > 0 ? mixColor(own, cabbageColor(v, pH), strength) : own, { level: 0.5, cloudy: sm.cloudy && s.dil === 0 });
-  label(v, T(v, 'Rotkohlsaft', 'Red cabbage'), tx, base + 18, { size: 12, align: 'center', weight: 600 });
+  plate(v, T(v, 'Rotkohlsaft', 'Red cabbage'), tx, base + 18, { size: 12 });
   // Teststreifen: vor dem Start oben, dann ins Glas daneben getaucht
   const sx = sc.x + sc.w * 0.74;
   drawTube(v, sx, base, tubeH, own, { level: 0.5, cloudy: sm.cloudy && s.dil === 0 });
@@ -121,7 +122,7 @@ function drawStripCard(v: View, r: Rect, s: StripState): void {
   const down = started ? (done ? 1 : Math.min(1, p * 2)) : 0;
   const top = base - tubeH - stripH * 0.35 + down * stripH * 0.3;
   drawStrip(v, sx, top, stripH, done || (started && p > 0.5) ? pH : null, done && !s.simple);
-  label(v, T(v, 'Teststreifen', 'Test strip'), sx, base + 18, { size: 12, align: 'center', weight: 600 });
+  plate(v, T(v, 'Teststreifen', 'Test strip'), sx, base + 18, { size: 12 });
   if (started && r.w >= 360) timer(v, r.x + 34, y0 + 26, 16, Math.min(1, s.t / RUN_T), '');
   if (scaleH) {
     const sy = r.y + r.h - 22 - stLines * 17 - scaleH * 2;

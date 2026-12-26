@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, statusLine, T, type View } from './common';
+import { bench, card, cardTitle, label, loc, plate, statusLine, T, type View } from './common';
 import { bubbles, cabbageColor, drawBottle, drawDropper, drawGlass, hueColorText, waterColor } from './devices';
 import { cabbageHue, fizzing, gasMl, HUE_NAME, mixPH, NATRON_G, NATRON_PER_ML, VINEGAR_MAX, vinegarToUseUp, type MixGuess } from './model';
 import { drawSide, testLayout, type GuessOption } from './scene-side';
@@ -90,11 +90,12 @@ function drawMixCard(v: View, r: Rect, s: MixState): void {
   const graphH = !s.simple && r.h > 320 ? 74 : 0;
   const bottom = r.y + r.h - 22 - stLines * 17 - graphH;
   const sc: Rect = { x: r.x + 14, y: y0 + 4, w: r.w - 28, h: Math.max(60, bottom - y0 - 8) };
-  const base = sc.y + sc.h - 18;
+  const base = sc.y + sc.h - 22;
   // Pipette (etwa 0,45 · gh lang) soll unter der Überschrift bleiben
   const gh = Math.min(sc.h * 0.7, 160, (sc.h - 26) / 1.45);
   const gx = sc.x + sc.w * 0.55;
   const level = Math.min(0.95, 0.5 + s.ml / 200);
+  bench(v, { x: r.x + 8, y: y0 + 2, w: r.w - 16, h: sc.y + sc.h + 2 - y0 - 2 }, base + 4);
   const col = cabbageColor(v, pH);
   const top = drawGlass(v, gx, base, gh, col, level);
   if (fz && !v.still) {
@@ -107,17 +108,17 @@ function drawMixCard(v: View, r: Rect, s: MixState): void {
     g.fillStyle = withAlpha(mixColor(col, '#ffffff', 0.6), 0.8);
     g.fill();
     g.restore();
-  } else if (fz) label(v, T(v, 'sprudelt', 'fizzing'), gx, top - 12, { size: 12, align: 'center', color: v.th.muted });
+  } else if (fz) plate(v, T(v, 'sprudelt', 'fizzing'), gx, top - 12, { size: 12, color: v.th.muted });
   // Essigflasche und Pipette
   const bw = Math.min(sc.w * 0.2, gh * 0.5);
   drawBottle(v, 'essig', { x: sc.x + sc.w * 0.16 - bw / 2, y: base - gh * 0.95, w: bw, h: gh * 0.95 });
-  label(v, T(v, 'Essig', 'Vinegar'), sc.x + sc.w * 0.16, base + 12, { size: 12, align: 'center', weight: 600 });
+  plate(v, T(v, 'Essig', 'Vinegar'), sc.x + sc.w * 0.16, base + 12, { size: 12 });
   const frac = s.running ? (v.time * 2.5) % 1 : null;
   drawDropper(v, gx, base - gh - 6, Math.min(60, gh * 0.4), waterColor(v), frac);
   // Anzeige Menge
-  label(v, `${T(v, 'Essig', 'Vinegar')}: ${mlText}`, sc.x + sc.w - 4, sc.y + 10, { size: 14, weight: 700, align: 'right' });
+  plate(v, `${T(v, 'Essig', 'Vinegar')}: ${mlText}`, sc.x + sc.w - 4, sc.y + 12, { size: 14, weight: 700, align: 'right' });
   if (!s.simple) {
-    label(v, T(v, `Gas: ${v.fmt.num(gasMl(s.ml), 0)} mL`, `Gas: ${v.fmt.num(gasMl(s.ml), 0)} mL`), sc.x + sc.w - 4, sc.y + 30, { size: 12.5, align: 'right', color: v.th.muted });
+    plate(v, T(v, `Gas: ${v.fmt.num(gasMl(s.ml), 0)} mL`, `Gas: ${v.fmt.num(gasMl(s.ml), 0)} mL`), sc.x + sc.w - 4, sc.y + 33, { size: 12.5, align: 'right', color: v.th.muted });
   }
   if (graphH) drawMixGraph(v, { x: r.x + 18, y: bottom + 4, w: r.w - 36, h: graphH - 8 }, s.ml);
   statusLine(v, r, st, s.ml > 0 ? hueColorText(v, hue) : v.th.muted);

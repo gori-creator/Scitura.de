@@ -22,6 +22,10 @@ export function formulaText(eq: string): string {
 }
 
 export interface Placement {
+  /** passt nicht in die Breite */
+  /** senkrechte Bindungslänge (px) */
+  sy?: number;
+  over?: boolean;
   /** linke Kante der Zeichnung (px) für x = x0 */
   x: number;
   /** Mitte (px) für y = 0 */
@@ -96,9 +100,11 @@ export function fitStructure(v: View, atoms: readonly MAtom[], x: number, y: num
   }
   const s = hi;
   const px = layout(s);
-  console.debug('FIT', atoms.length, 'room', Math.round(room), 'need', Math.round(px[px.length - 1]!), 's', s.toFixed(1), 'cols', cols.length);
   const width = px[px.length - 1]!;
-  return { x: x + (w - width) / 2, y: y + h / 2 - ((e.maxY + e.minY) / 2) * s, s, x0: e.minX, cols: cols.map((c, i) => ({ x: c.x, px: px[i]! })) };
+  // over: selbst mit kleinster Bindungslänge breiter als der Platz (dann umbrechen)
+  // senkrechte Bindungen (C=O) nicht kürzer als die Schrift, auch wenn die Breite die Bindungslänge drückt
+  const sy = Math.max(s, Math.min(size * 1.45, h / (e.maxY - e.minY + 1.2)));
+  return { over: width > room + 2, x: x + (w - width) / 2, y: y + h / 2 - ((e.maxY + e.minY) / 2) * sy, s, sy, x0: e.minX, cols: cols.map((c, i) => ({ x: c.x, px: px[i]! })) };
 }
 
 /** Lage einer x-Koordinate (Bindungslängen) in px; zwischen den Spalten wird gleichmäßig verteilt */
@@ -113,7 +119,7 @@ export function xPos(p: Placement, ax: number): number {
 }
 
 export function atomPos(p: Placement, a: MAtom): { x: number; y: number } {
-  return { x: xPos(p, a.x), y: p.y + a.y * p.s };
+  return { x: xPos(p, a.x), y: p.y + a.y * (p.sy ?? p.s) };
 }
 
 /** Abstand vom Atommittelpunkt, an dem eine Bindung endet (Richtung ux, uy) */
@@ -230,8 +236,8 @@ export function drawBrackets(v: View, atoms: readonly MAtom[], p: Placement, siz
   const e = structureExtent(atoms);
   const left = atomPos(p, atoms[ends[0]!]!).x + p.s * 0.45;
   const right = atomPos(p, atoms[ends[1]!]!).x - p.s * 0.45;
-  const top = p.y + (e.minY - 0.55) * p.s;
-  const bot = p.y + (e.maxY + 0.55) * p.s;
+  const top = p.y + (e.minY - 0.55) * (p.sy ?? p.s);
+  const bot = p.y + (e.maxY + 0.55) * (p.sy ?? p.s);
   const g = v.g;
   g.save();
   g.strokeStyle = v.th.text;

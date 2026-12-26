@@ -493,10 +493,11 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       // rechte Spalte mindestens 320 px breit, damit die Eigenschaften-Tabelle lesbar bleibt
       const sceneW = Math.min(W * 0.54, W - 320);
-      const scene: Rect = wide ? { x: 0, y: 0, w: sceneW, h: H } : { x: 0, y: 0, w: W, h: H * 0.4 };
+      const scene: Rect = wide ? { x: 0, y: 0, w: sceneW, h: H } : { x: 0, y: 0, w: W, h: H * 0.37 };
       const floor = scene.y + scene.h - Math.max(24, scene.h * 0.09);
       drawLabBench(g, { ...scene, top: floor, theme: t, image: ctx.images.get('bench') });
-      const S = Math.min(scene.h, scene.w * 1.25);
+      // Platz für die Überschrift, damit Klammer und Glas sie nicht verdecken
+      const S = Math.min(scene.h - 44, scene.w * 1.25);
       const bh = S * 0.26;
       const cx = scene.x + scene.w * 0.48;
       // Brenner: unter dem Glas (pos 0) oder links daneben (pos 1)
@@ -532,7 +533,7 @@ export default defineSimulation({
         // Gas entweicht
         if (r.gas) drawGasWisps(g, cx, tg.top - 6, Math.min(1, run.rate / 0.06), time, t);
         if (r.gas && run.rate > 0.02) {
-          label(sub(r.gas).formula.replace('_', ''), cx + tubeW * 0.9, tg.top - 18, { color: t.muted, size: 12 });
+          label(sub(r.gas).formula.replace(/_(\d)/g, (_m, d: string) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]!), cx + tubeW * 0.9, tg.top - 18, { color: t.muted, size: 12 });
         }
         if (p.mg) {
           drawMagnet(g, cx + tg.halfWidth + 4, bottom - fillH * 0.55, Math.max(34, S * 0.13), t);
@@ -569,9 +570,9 @@ export default defineSimulation({
       }
 
       // Karten
-      const info: Rect = wide ? { x: sceneW + 8, y: 10, w: W - sceneW - 18, h: H - 20 } : { x: 10, y: H * 0.4 + 8, w: W - 20, h: H * 0.6 - 16 };
+      const info: Rect = wide ? { x: sceneW + 8, y: 10, w: W - sceneW - 18, h: H - 20 } : { x: 10, y: H * 0.37 + 4, w: W - 20, h: H * 0.63 - 8 };
       let y = propertyTable({ ...info }, r);
-      y = card({ x: info.x, y: y + 8, w: info.w, h: info.y + info.h - y - 8 }, tx('Beobachtung', 'Observation'), observationLines(r));
+      y = card({ x: info.x, y: y + 6, w: info.w, h: info.y + info.h - y - 6 }, tx('Beobachtung', 'Observation'), observationLines(r));
     }
 
     /** Eigenschaften vorher/nachher; Produktspalte erst nach der Reaktion. Gibt die Unterkante zurück. */
@@ -759,8 +760,16 @@ export default defineSimulation({
       g.stroke();
       g.restore();
       fitLabel(r.word[lang()], area.x + 4, area.y + 16, area.w - 8, { color: t.text, weight: 700, size: wide ? 13.5 : 12 });
-      const rad = U * 0.034;
-      const P = (x: number, y: number) => ({ x: bx + x * U, y: by + bh / 2 + (y - 0.5) * U });
+      // Ausschnitt so vergrößern, dass alle Teilchen (vorher und nachher) den Kasten füllen
+      const xs = scene.atoms.flatMap((a) => [a.x0, a.x1]);
+      const ys = scene.atoms.flatMap((a) => [a.y0, a.y1]).concat([...scene.labels0, ...scene.labels1].map((l) => l.y - 0.02));
+      const x0 = Math.min(...xs) - 0.06;
+      const x1 = Math.max(...xs) + 0.06;
+      const y0 = Math.min(...ys) - 0.04;
+      const y1 = Math.max(...ys) + 0.07;
+      const zoom = Math.max(1, Math.min(1.7, 0.96 / (x1 - x0), 0.86 / (y1 - y0)));
+      const rad = U * 0.034 * zoom;
+      const P = (x: number, y: number) => ({ x: bx + bw / 2 + (x - (x0 + x1) / 2) * U * zoom, y: by + bh / 2 + (y - (y0 + y1) / 2) * U * zoom });
       // Wackeln beim Erwärmen (bis 0,25) und in der Flüssigkeit
       const shake = (i: number) => {
         const amp = pg < 0.25 ? (pg / 0.25) * rad * 0.25 : r.chemical ? rad * 0.08 : rad * 0.2 * pg;
@@ -797,10 +806,15 @@ export default defineSimulation({
         if (alpha < 0.05) return;
         g.save();
         g.globalAlpha = alpha;
-        for (const l of list) {
-          const q = P(l.x, l.y);
-          subText(g, l.text[lang()], q.x, q.y, { size: Math.max(10.5, Math.min(13, bw / 52)), family: t.font, color: t.text, align: 'center', weight: 600, halo: t.bg });
-        }
+        const style = { size: Math.max(11, Math.min(14, bw / 40)), family: t.font, color: t.text, align: 'center' as const, weight: 600, halo: t.bg };
+        // Beschriftungen nicht über den Kastenrand und nicht ineinander laufen lassen
+        const items = list.map((l) => ({ q: P(l.x, l.y), text: l.text[lang()], w: measureSubText(g, l.text[lang()], style) }));
+        items.forEach((it) => (it.q.x = Math.max(bx + it.w / 2 + 6, Math.min(bx + bw - it.w / 2 - 6, it.q.x))));
+        items.forEach((it, i) => {
+          const prev = items[i - 1];
+          if (prev && Math.abs(prev.q.y - it.q.y) < style.size + 4 && Math.abs(prev.q.x - it.q.x) < (prev.w + it.w) / 2 + 6) it.q.y -= style.size + 6;
+          subText(g, it.text, it.q.x, it.q.y, style);
+        });
         g.restore();
       };
       lab(scene.labels0, 1 - u);
@@ -822,7 +836,7 @@ export default defineSimulation({
       lines.push({ text: r.chemical ? tx('Neue Anordnung = neuer Stoff mit neuen Eigenschaften.', 'New arrangement = new substance with new properties.') : tx('Gleiche Teilchen (S₈-Ringe), nur ungeordnet: kein neuer Stoff.', 'Same particles (S₈ rings), only disordered: no new substance.'), bold: true });
       lines.push({ text: tx('Keine Atome verschwinden, keine kommen hinzu.', 'No atoms disappear, none are added.') });
       if (r.gas) lines.push({ text: tx(`Das Gas ${sub(r.gas).formula} entweicht – die Atome sind trotzdem noch da.`, `The gas ${sub(r.gas).formula} escapes – its atoms still exist.`), color: t.muted });
-      if (r.chemical) lines.push({ text: `${tx('Formelgleichung', 'Equation')}: ${r.formula}`, color: t.muted });
+      if (r.chemical) lines.push({ text: `${tx('Formelgleichung', 'Equation')}: ${r.formula.replace(/_(\d+)/g, '_{$1}')}`, color: t.muted });
       card(info, tx('Atome zählen', 'Counting atoms'), lines);
     }
 
@@ -1048,13 +1062,15 @@ export default defineSimulation({
         g.font = `600 ${fs}px ${t.font}`;
         const ls = splitLines(pr.name[lang()], rect.w - 8, g.font).slice(0, 3);
         g.restore();
-        const iconS = Math.max(14, Math.min(rect.h * 0.55, rect.w * 0.55, rect.h - 18 - (ls.length - 1) * (fs + 2)));
-        drawProcessIcon(g, pr.id, rect.x + rect.w / 2, rect.y + 6 + iconS / 2, iconS, t, done !== undefined, ctx.images.get(pr.id));
+        const iconS = Math.max(14, Math.min(rect.h * 0.6, rect.w * 0.66, rect.h - 10 - ls.length * (fs + 2)));
+        // Bild und Name als Block mittig in der Kachel, der Name unter dem Bild
+        const top = rect.y + Math.max(4, (rect.h - (iconS + 3 + ls.length * (fs + 2))) / 2);
+        drawProcessIcon(g, pr.id, rect.x + rect.w / 2, top + iconS / 2, iconS, t, done !== undefined, ctx.images.get(pr.id));
         g.save();
         g.font = `600 ${fs}px ${t.font}`;
         g.fillStyle = t.text;
         g.textAlign = 'center';
-        ls.forEach((l, k) => g.fillText(l, rect.x + rect.w / 2, rect.y + iconS + 14 + k * (fs + 2)));
+        ls.forEach((l, k) => g.fillText(l, rect.x + rect.w / 2, top + iconS + 3 + fs + k * (fs + 2) - 1));
         g.restore();
         if (right !== null) label(right ? '✓' : '✗', rect.x + rect.w - 8, rect.y + 16, { align: 'right', color: right ? t.series[2] : t.series[1], weight: 800, size: 14 });
         sortHits.push({ id: `pr:${i + 1}`, rect, label: pr.name[lang()] });

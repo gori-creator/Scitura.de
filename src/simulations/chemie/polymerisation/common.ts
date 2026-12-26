@@ -162,7 +162,11 @@ export function cardTitle(v: View, r: Rect, title: string, accent?: string): num
     roundRect(v.g, r.x + 12, r.y + 12, 4, size + 2, 2);
     v.g.fill();
   }
-  label(v, title, r.x + (accent ? 22 : 14), r.y + 13 + size / 2 + 1, { size, weight: 650 });
+  // lange Titel (Englisch, Handy) kleiner statt über den Kartenrand
+  const tx = r.x + (accent ? 22 : 14);
+  let fs = size;
+  while (fs > 11 && measure(v, title, fs, 650) > r.x + r.w - 8 - tx) fs -= 0.5;
+  label(v, title, tx, r.y + 13 + size / 2 + 1, { size: fs, weight: 650 });
   return r.y + 13 + size + 10;
 }
 
