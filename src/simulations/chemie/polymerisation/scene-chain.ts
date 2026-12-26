@@ -201,12 +201,15 @@ function drawStats(v: View, r: Rect, s: ChainView): void {
   const explainLines = Math.min(5, wrap(v, explain, r.w - 32, 11.5).length);
   const infoH = Math.max(s.simple ? 80 : 104, 44 + explainLines * 11.5 * 1.38 + 8);
   const all = [...st.dead, ...st.growing].filter((x) => x > 0);
-  const maxLen = Math.max(20, ...all);
+  const preview = s.numbers && all.length === 0;
+  const end = preview ? chainStateAt(s.run, s.level, Number.MAX_SAFE_INTEGER).dead.filter((x) => x > 0) : [];
+  const maxLen = Math.max(20, ...all, ...end);
   const binW = Math.max(2, Math.ceil(maxLen / 12 / 5) * 5);
   const bins = Math.ceil(maxLen / binW);
   const hDead = histogram(st.dead, binW, bins);
   const hGrow = histogram(st.growing, binW, bins);
-  const yMax = Math.max(4, ...hDead.map((h, i) => h + hGrow[i]!));
+  const endHist = histogram(end, binW, bins);
+  const yMax = Math.max(4, ...hDead.map((h, i) => h + hGrow[i]!), ...endHist);
   const ax = axes(v, { x: r.x + 6, y, w: r.w - 18, h: r.y + r.h - y - infoH }, { x1: bins * binW, y1: yMax, xTicks: ticks(bins * binW, 5), yTicks: ticks(yMax, 4).filter((t) => Number.isInteger(t)), xLabel: v.tr('axisLen'), yLabel: v.tr('axisCount'), xFmt: (x) => v.fmt.num(x, 0), yFmt: (n) => v.fmt.num(n, 0), padLeft: 34 });
   for (let i = 0; i < bins; i++) {
     const x1 = ax.X(i * binW) + 1.5;
@@ -219,6 +222,22 @@ function drawStats(v: View, r: Rect, s: ChainView): void {
     g.fillStyle = withAlpha(v.th.series[0]!, 0.75);
     g.fillRect(x1, ax.Y(d + gr), x2 - x1, ax.Y(d) - ax.Y(d + gr));
     g.restore();
+  }
+  // vor dem Start: blasse Vorschau der Verteilung am Ende (nicht, wenn die Zahlenwerte ausgeblendet sind)
+  if (preview) {
+    g.save();
+    g.fillStyle = withAlpha(v.th.series[4]!, 0.22);
+    g.strokeStyle = withAlpha(v.th.series[4]!, 0.55);
+    g.setLineDash([3, 3]);
+    for (let i = 0; i < bins; i++) {
+      const x1 = ax.X(i * binW) + 1.5;
+      const x2 = ax.X((i + 1) * binW) - 1.5;
+      if (!endHist[i]) continue;
+      g.fillRect(x1, ax.Y(endHist[i]!), x2 - x1, ax.Y(0) - ax.Y(endHist[i]!));
+      g.strokeRect(x1, ax.Y(endHist[i]!), x2 - x1, ax.Y(0) - ax.Y(endHist[i]!));
+    }
+    g.restore();
+    label(v, v.lang === 'de' ? 'Vorschau' : 'Preview', ax.right - 4, ax.top + 6, { size: 11.5, color: v.th.muted, align: 'right', halo: true });
   }
   const mean = meanLength(st);
   if (mean > 0 && s.numbers) {

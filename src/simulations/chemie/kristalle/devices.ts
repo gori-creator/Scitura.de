@@ -6,7 +6,7 @@
  * Farben nur aus dem Theme.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { beakerProfile, drawBeaker, drawCrystalSolid, drawThermometer, drawVessel, mixColor, roundProfile } from '../../../sim-core/chem';
+import { beakerProfile, drawBeaker, drawCrystalSolid, drawLabBench, drawThermometer, mixColor } from '../../../sim-core/chem';
 import { label, loc, measure, T, type View } from './common';
 import { hash, SHAPE_NAME, solubility, SUBSTANCE, type Shape, type SubstanceId } from './model';
 
@@ -123,21 +123,145 @@ export function drawGlass(v: View, cx: number, base: number, h: number, color: s
 /** halbe Innenbreite des Becherglases */
 export const glassHalfWidth = (h: number): number => (h * 0.78) / 2 - 3;
 
-/** flache Verdunstungsschale; fill 0…1; gibt Oberfläche und Breite zurück */
-export function drawDish(v: View, cx: number, base: number, w: number, color: string, fill: number): { surface: number; inner: number } {
-  const h = w * 0.22;
-  const profile = roundProfile(
-    [
-      [0, 0],
-      [w * 0.3, 0],
-      [w * 0.46, h * 0.55],
-      [w * 0.5, h],
-    ],
-    Math.min(10, h * 0.4),
-  );
+/**
+ * Labortisch hinter dem Versuch (Foto `bench`, sonst gezeichnet) im Bereich
+ * `area` einer Karte. Gibt die Höhe zurück, auf der Gefäße stehen.
+ */
+export function drawBench(v: View, area: Rect): number {
+  const below = Math.max(40, Math.min(96, area.h * 0.24));
+  const top = area.y + area.h - below;
+  const g = v.g;
+  g.save();
+  roundRect(g, area.x, area.y, area.w, area.h, 8);
+  g.clip();
+  drawLabBench(g, { ...area, top, theme: v.th, image: v.image('bench') });
+  g.restore();
+  return top + below * 0.55;
+}
+
+/** weicher Schatten unter einem Gefäß auf dem Tisch */
+export function drawContactShadow(v: View, cx: number, base: number, halfW: number): void {
+  const g = v.g;
+  g.save();
+  g.translate(cx, base);
+  g.scale(1, 0.12);
+  const grad = g.createRadialGradient(0, 0, halfW * 0.5, 0, 0, halfW * 1.25);
+  const dark = v.th.dark ? 0.45 : 0.2;
+  grad.addColorStop(0, `rgba(0, 0, 0, ${dark})`);
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  g.fillStyle = grad;
+  g.beginPath();
+  g.arc(0, 0, halfW * 1.25, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
+
+/** Text auf deckender Plakette (mittig um cx, cy), damit er nicht auf dem Foto steht */
+export function plate(v: View, text: string, cx: number, cy: number, size = 12.5): void {
+  const w = measure(v, text, size, 600) + 16;
+  const g = v.g;
+  g.save();
+  roundRect(g, cx - w / 2, cy - 11, w, 22, 7);
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  g.fill();
+  g.restore();
+  label(v, text, cx, cy + 0.5, { size, align: 'center', weight: 600 });
+}
+
+/**
+ * Flache Verdunstungsschale aus Glas, schräg von oben gesehen; `base` ist die
+ * Standfläche (Mitte des Bodens), fill 0…1. `content` zeichnet die Kristalle auf
+ * den Boden. Gibt Oberfläche, Bodenmitte und halbe Bodenmaße zurück.
+ */
+export function drawDish(
+  v: View,
+  cx: number,
+  base: number,
+  w: number,
+  color: string,
+  fill: number,
+  content: (floor: number, halfW: number, halfH: number) => void,
+): { surface: number; rim: number } {
+  const g = v.g;
+  const th = v.th;
+  const h = w * 0.2;
+  const top = w / 2;
+  const bot = w * 0.39;
+  const ryTop = w * 0.085;
+  const ryBot = w * 0.066;
+  const floor = base - ryBot;
+  const rim = floor - h;
   const fh = Math.max(0, Math.min(1, fill)) * h * 0.8;
-  drawVessel(v.g, profile, { x: cx, y: base, theme: v.th, fillHeight: fh, liquid: color });
-  return { surface: base - fh, inner: w * 0.3 + (w * 0.16 * fh) / (h * 0.55) };
+  const at = (k: number) => ({ y: floor - h * k, rx: bot + (top - bot) * k, ry: ryBot + (ryTop - ryBot) * k });
+  const body = (k: number) => {
+    const s = at(k);
+    g.beginPath();
+    g.moveTo(cx - s.rx, s.y);
+    g.lineTo(cx - bot, floor);
+    g.ellipse(cx, floor, bot, ryBot, 0, Math.PI, 0, true);
+    g.lineTo(cx + s.rx, s.y);
+  };
+  const ring = (y: number, rx: number, ry: number, from = 0, to = Math.PI * 2) => {
+    g.beginPath();
+    g.ellipse(cx, y, rx, ry, 0, from, to);
+  };
+  const glass = mixColor(th.series[0]!, th.bg, 0.75);
+  const edge = withAlpha(mixColor(th.series[0]!, th.text, 0.55), 0.75);
+  drawContactShadow(v, cx, base - ryBot * 0.3, top * 0.92);
+  g.save();
+  // Glaswand
+  body(1);
+  g.ellipse(cx, rim, top, ryTop, 0, 0, Math.PI, true);
+  g.fillStyle = withAlpha(glass, th.dark ? 0.3 : 0.45);
+  g.fill();
+  // hinterer Rand
+  g.strokeStyle = edge;
+  g.lineWidth = 1.4;
+  ring(rim, top, ryTop, Math.PI, Math.PI * 2);
+  g.stroke();
+  // Lösung: Körper und Oberfläche
+  const s = at(fh / h);
+  if (fh > 0.5) {
+    body(fh / h);
+    g.ellipse(cx, s.y, s.rx, s.ry, 0, 0, Math.PI, true);
+    g.fillStyle = withAlpha(color, 0.85);
+    g.fill();
+    ring(s.y, s.rx, s.ry);
+    g.fillStyle = withAlpha(color, 0.6);
+    g.fill();
+    g.strokeStyle = withAlpha(edge, 0.55);
+    g.lineWidth = 1;
+    g.stroke();
+  }
+  g.restore();
+  content(floor, bot, ryBot);
+  // Vorderwand: Rand, Boden und Glanzlichter
+  g.save();
+  g.strokeStyle = edge;
+  g.lineWidth = 1.6;
+  ring(floor, bot, ryBot, 0, Math.PI);
+  g.stroke();
+  g.beginPath();
+  g.moveTo(cx - top, rim);
+  g.lineTo(cx - bot, floor);
+  g.moveTo(cx + top, rim);
+  g.lineTo(cx + bot, floor);
+  g.stroke();
+  g.lineWidth = 3;
+  ring(rim, top, ryTop, 0, Math.PI);
+  g.stroke();
+  g.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+  g.lineCap = 'round';
+  g.lineWidth = Math.max(3, w * 0.014);
+  g.beginPath();
+  g.moveTo(cx - top * 0.86, rim + ryTop + h * 0.1);
+  g.lineTo(cx - bot * 0.84, floor + ryBot * 0.3);
+  g.stroke();
+  g.lineWidth = 1.2;
+  ring(rim, top - 1, ryTop - 1.5, 0.15 * Math.PI, 0.85 * Math.PI);
+  g.stroke();
+  g.restore();
+  return { surface: fh > 0.5 ? s.y : floor, rim };
 }
 
 /** Bleistift quer über dem Glas mit einem Faden nach unten */
@@ -291,11 +415,18 @@ export function drawVapour(v: View, cx: number, y: number, w: number, strength: 
   g.restore();
 }
 
-/** Sonne bzw. warmer Ort für das Verdunsten (gezeichnet, klein) */
+/** Sonne bzw. warmer Ort für das Verdunsten (gezeichnet) */
 export function drawSun(v: View, cx: number, cy: number, r: number): void {
   const g = v.g;
-  const c = mixColor(v.th.series[3]!, v.th.bg, 0.2);
+  const c = mixColor(v.th.series[3]!, v.th.bg, 0.12);
   g.save();
+  const glow = g.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.6);
+  glow.addColorStop(0, withAlpha(c, 0.3));
+  glow.addColorStop(1, withAlpha(c, 0));
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(cx, cy, r * 2.6, 0, Math.PI * 2);
+  g.fill();
   g.fillStyle = c;
   g.beginPath();
   g.arc(cx, cy, r, 0, Math.PI * 2);
@@ -342,9 +473,15 @@ export function drawSubstanceTiles(v: View, r: Rect, ids: SubstanceId[], selecte
   if (extra) items.push(...extra);
   const gap = 8;
   const n = items.length;
-  const tw = (r.w - gap * (n - 1)) / n;
+  // am Handy stehen die beiden Weg-Kacheln in einer eigenen Zeile, damit die Wörter passen
+  const two = !!extra && r.w < 560;
+  const wayH = two ? 40 : 0;
   items.forEach((it, i) => {
-    const t: Rect = { x: r.x + i * (tw + gap), y: r.y, w: tw, h: r.h };
+    const way = two && !it.sub;
+    const per = two ? (way ? n - ids.length : ids.length) : n;
+    const col = way ? i - ids.length : i;
+    const tw = (r.w - gap * (per - 1)) / per;
+    const t: Rect = { x: r.x + col * (tw + gap), y: way ? r.y + r.h - wayH : r.y, w: tw, h: way ? wayH : r.h - (two ? wayH + gap : 0) };
     g.save();
     roundRect(g, t.x, t.y, t.w, t.h, 10);
     g.fillStyle = it.sel ? withAlpha(v.th.series[0]!, v.th.dark ? 0.26 : 0.12) : v.th.dark ? '#141b26' : '#ffffff';
@@ -416,7 +553,8 @@ export function drawSolubilityBars(v: View, r: Rect, id: SubstanceId, temps: rea
     // Beschriftung rechts neben den Balken (sonst stößt sie an die Balkenzahlen)
     const txt = T(v, `zugegeben: ${v.fmt.num(added, 0)} g`, `added: ${v.fmt.num(added, 0)} g`);
     const right = r.x + r.w - (x0 + total + 10) >= measure(v, txt, 11, 600);
-    label(v, txt, right ? x0 + total + 10 : x0 - 6, right ? y : Math.max(top - 6, y - 22), { size: 11, align: 'left', color: th.series[3], weight: 600, halo: true });
+    // sonst rechtsbündig in die Kopfzeile, neben „g je 100 g Wasser“
+    label(v, txt, right ? x0 + total + 10 : r.x + r.w - 4, right ? y : r.y + 6, { size: 11, align: right ? 'left' : 'right', color: th.series[3], weight: 600, halo: true });
   }
 }
 

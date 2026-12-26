@@ -33,6 +33,7 @@ import {
   leadAcidState,
   material,
   MATERIALS,
+  ionMoveNote,
   migratingIons,
   OX_CHANGES,
   oxText,
@@ -107,6 +108,10 @@ describe('Reaktionen und Rollen', () => {
     expect(migratingIons('lfp').cation).toBe('Li⁺');
     expect(migratingIons('lead-acid').anion).toBe('SO₄²⁻');
     for (const id of ids) expect(migratingIons(id).note.de.length).toBeGreaterThan(10);
+    // Beim Laden wandern die Ionen umgekehrt
+    for (const id of ids) expect(ionMoveNote(id, 'charge').de).not.toBe(ionMoveNote(id, 'discharge').de);
+    expect(ionMoveNote('alkaline', 'charge').de).toContain('entsteht am Zink');
+    expect(ionMoveNote('li-ion', 'charge').de).toContain('zurück in den Grafit');
   });
 
   it('alle Bauteile haben Name und Text in beiden Sprachen', () => {

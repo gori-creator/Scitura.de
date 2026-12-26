@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawCircledCharge, drawElectronArrow, drawGlow, drawGrowingArrow, drawProcessThread, drawReactionArrow, mechTiming } from '../../../sim-core/chem';
-import { card, cardTitle, equationText, label, loc, measure, paragraph, type View } from './common';
+import { card, cardTitle, equationText, label, loc, measure, paragraph, wrap, type View } from './common';
 import {
   attackedHybrid,
   equationBalanced,
@@ -389,7 +389,7 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
     return;
   }
 
-  const R = Math.max(28, Math.min(body.w * 0.13, body.h * 0.2, 74));
+  const R = Math.max(28, Math.min(body.w * (body.w < 420 ? 0.15 : 0.13), body.h * 0.2, 74));
   const size = Math.max(13, Math.min(22, R * 0.38));
   // Der Ring bleibt beim Schrittwechsel stehen und gleitet an seinen neuen Platz
   const fx = (k: number) => (k === 3 ? 0.5 : 0.3);
@@ -460,7 +460,11 @@ function drawStage(v: View, c: Rect, rx: Reaction, s: MechState): void {
     g.lineTo(cx + R * 0.15, cy - R * 0.4);
     g.stroke();
     g.restore();
-    label(v, v.tr('mPiNote'), cx, cy + R * 1.45, { size: 11.5, align: 'center', color: v.th.muted });
+    // umbrochen und in der Karte gehalten (am Handy ist die Zeile breiter als der Platz um den Ring)
+    const noteW = Math.min(body.w - 16, 300);
+    const half = noteW / 2;
+    const noteX = Math.max(body.x + 8 + half, Math.min(body.x + body.w - 8 - half, cx));
+    wrap(v, v.tr('mPiNote'), noteW, 11.5).forEach((ln, i) => label(v, ln, noteX, cy + R * 1.45 + i * 16, { size: 11.5, align: 'center', color: v.th.muted }));
     const sp = spectatorText(rx.id, stage);
     if (sp) label(v, sp, Math.min(body.x + body.w - 10 - measure(v, sp, size * 0.8), ex + w / 2 + 14), ey, { size: size * 0.8, color: v.th.muted });
   } else if (stage === 3) {
@@ -621,7 +625,10 @@ function drawSide(v: View, c: Rect, rx: Reaction, s: MechState): void {
     if (measure(v, head, 11.5) + measure(v, bal, 11.5) + 12 > w) y += 16;
     label(v, bal, x0 + w, y + 6, { size: 11.5, align: 'right', color: ok ? v.th.series[2] : v.th.series[3] });
     y += 20;
-    y += paragraph(v, equationText(eq), x0, y, w, { size: 13, weight: 600, maxLines: 2 }) + 6;
+    // Umlagerung (π- → σ-Komplex): links und rechts dieselben Teilchen, dann nur einmal nennen
+    const sides = eq.split('->').map((side) => side.trim());
+    const shown = sides.length === 2 && sides[0] === sides[1] ? sides[0]! : eq;
+    y += paragraph(v, equationText(shown), x0, y, w, { size: 13, weight: 600, maxLines: 2 }) + 6;
   }
   if (!s.simple && y < c.y + c.h - 50) {
     label(v, loc(v, rx.conditions), x0, y + 6, { size: 11.5, color: v.th.muted });
