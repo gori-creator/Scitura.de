@@ -102,7 +102,7 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
     splint(v, syX + syW * 0.62, syY + syH * 0.5 + 22, Math.min(1, rate * 40));
     // Beschriftung bleibt innerhalb der Fläche
     const sx = Math.min(syX + syW * 0.62 + 42, inner.x + inner.w - 4 - measure(v, v.tr('splint'), 10.5));
-    label(v, v.tr('splint'), sx, syY + syH * 0.5 + 44, { size: 10.5, color: v.th.muted });
+    label(v, v.tr('splint'), sx, syY + syH * 0.5 + 44, { size: 11, color: v.th.muted, halo: true });
   }
   // Waage für den Braunstein (vorher/nachher gleich)
   if (c.mass !== undefined) {
