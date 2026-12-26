@@ -7886,6 +7886,19 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Kohlenstoffkreislauf
+
+- `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+- `src/assets/sims/kohlenstoffkreislauf/windrad.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
+
+## Schönere Ansichten: Technische Verfahren
+
+- `src/assets/sims/technische-verfahren/kalkstein.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/branntkalk.webp` – Kopie aus `src/assets/sims/kalk/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/eisenerz.webp` – Kopie aus `src/assets/sims/metallgewinnung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-eisen.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/technische-verfahren/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+
 ## Tunneleffekt (`tunneleffekt`)
 
 Steckbrief: `docs/steckbriefe/tunneleffekt.md`. 25 Fotos aus anderen Simulationen, 12 neue in Runde 158. Fotos zeigen nur Gegenstände; Barrieren, Wellen und Messkurven zeichnet die Simulation.
@@ -8014,6 +8027,21 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 | `gekocht` | `src/assets/sims/proteine/ei-gekocht.webp` | 384 × 384 | Denaturierung durch Hitze | Kopie aus `src/assets/sims/chemische-reaktion/ei-gekocht.webp`, Prompt dort |
 | `bench` | `src/assets/sims/tenside/labortisch.webp` | 1600 × 1000 | Seife und hartes Wasser | wie bei `fette` |
 | `rack` | `src/assets/sims/tenside/staender.webp` | 640 × 443 | Seife und hartes Wasser | wie bei `fette` |
+
+## Schönere Ansichten: Nachweise, Stoffeigenschaften, Trennverfahren
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation das Gerät selbst.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `bench` | `src/assets/sims/nachweise/labortisch.webp` | 1600 × 1000 | Hintergrund aller Nachweise (bei der Flammenfärbung abgedunkelt) | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/nachweise/staender.webp` | 640 × 443 | Glimmspan, Kalkwasser, Silbernitrat, Bariumchlorid | Kopie aus `src/assets/sims/alkene-alkine/staender.webp` |
+| `pipette` | `src/assets/sims/nachweise/pipette.webp` | 216 × 1423 | Silbernitrat, Bariumchlorid, Wassernachweis | Kopie aus `src/assets/sims/teilchenmodell/pipette.webp`, Prompt dort |
+| `flasche` | `src/assets/sims/nachweise/tropfflasche.webp` | 220 × 420 | Silbernitrat, Bariumchlorid (Reagenz) | Kopie aus `src/assets/sims/alkene-alkine/tropfflasche.webp`, Prompt dort |
+| `salz` | `src/assets/sims/nachweise/kupfersulfat.webp` | 384 × 384 | Wassernachweis; das weiße Kupfersulfat entsteht im Programm aus demselben Foto ohne Farbe | Kopie aus `src/assets/sims/elektrolyse/kupfersulfat.webp`, Prompt dort |
+| `gas` | `src/assets/sims/nachweise/gasflasche-klein.webp` | 256 × 640 | Kalkwasserprobe, Wassernachweis mit Gas | Kopie aus `src/assets/sims/aggregatzustaende/gasflasche-klein.webp`, Prompt dort |
+| `bench` | `src/assets/sims/stoffeigenschaften/labortisch.webp` | 1600 × 1000 | Hintergrund aller Untersuchungen | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/trennverfahren/labortisch.webp` | 1600 × 1000 | Hintergrund aller Trennversuche | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 ## Schönere Ansichten: Isomerie, Chiralität
 
 Beide Fotos sind optional. Fehlt eines, zeichnet die Simulation einen einfachen Schuhabdruck bzw. eine Tasse.
