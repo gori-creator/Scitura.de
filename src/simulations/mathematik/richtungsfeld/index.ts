@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
 import { derivation, detectModel, eulerTable, exact, exactText, fineCurve, parseTerm, solveIVP, system, type Fn3, type Method, type Model, type Sys,
   fallSpeed,
   herdImmunity,
@@ -743,10 +744,7 @@ export default defineSimulation({
     function segLine(g: CanvasRenderingContext2D, segs: Seg[], x: number, y: number, maxW: number, size: number, alpha = 1): number {
       let s = size;
       const width = (z: number) =>
-        segs.reduce((sum, sg) => {
-          g.font = `${sg.w ?? 500} ${z}px ${th().font}`;
-          return sum + g.measureText(sg.s).width;
-        }, 0);
+        raiseSplit(segs).reduce((sum, sg) => sum + measureRich(g, sg.up ? `^(${sg.s})` : sg.s, { size: z, family: th().font, weight: sg.w ?? 500, color: '' }), 0);
       while (s > 10.5 && width(s) > maxW) s -= 0.5;
       g.save();
       g.globalAlpha *= alpha;
@@ -754,16 +752,16 @@ export default defineSimulation({
       g.textAlign = 'left';
       let cx = x;
       let cy = y;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
-        for (const wd of g.measureText(sg.s).width > maxW * 0.5 ? sg.s.match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
-          const w = g.measureText(wd).width;
+      for (const sg of raiseSplit(segs)) {
+        const style = { size: s, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text };
+        const lift = (t: string) => (sg.up ? `^(${t})` : t);
+        for (const wd of measureRich(g, lift(sg.s), style) > maxW * 0.5 ? protectRaised(sg.s).match(/[^ ]+ *| +/g) ?? [] : [sg.s]) {
+          const w = measureRich(g, lift(wd), style);
           if (cx + w > x + maxW && cx > x + 20) {
             cx = x + 12;
             cy += s * 1.4;
           }
-          g.fillStyle = sg.c ?? th().text;
-          g.fillText(wd, cx, cy);
+          rich(g, lift(wd), cx, cy, style);
           cx += w;
         }
       }
@@ -1029,7 +1027,7 @@ export default defineSimulation({
         ['sol', 'num', 'err'].forEach((k) => ctx.readout(k, null));
         return;
       }
-      ctx.readout('sol', eq.model ? exactText(eq.model, p.x0, p.y0, (v) => N(v, 3), p.v0) : tr('none'));
+      ctx.readout('sol', eq.model ? { html: htmlRich(exactText(eq.model, p.x0, p.y0, (v) => N(v, 3), p.v0)) } : tr('none'));
       const m = method();
       const ex = exactAt(p.x1);
       if (!m) {
@@ -1265,16 +1263,13 @@ export default defineSimulation({
         g.fillStyle = chosen ? th().series[0]! : t.text;
         g.fillText('ABCD'[k2]!, bx + 10, by + 22);
         if (quizVerdict !== null) {
-          g.font = `600 12px ${t.font}`;
-          g.fillStyle = t.muted;
-          g.textAlign = 'right';
           const lbl = `y′ = ${src.replace(/\./g, ',').replace(/-/g, '−')}`;
-          const lw = g.measureText(lbl).width;
+          const style = { size: 13, family: t.font, weight: 600, color: t.muted, align: 'right' as const };
+          const lw = measureRich(g, lbl, style);
           g.fillStyle = t.dark ? '#0f141c' : '#f7f9fc';
           roundRect(g, bx + cw - lw - 16, by + 8, lw + 10, 22, 5);
           g.fill();
-          g.fillStyle = t.muted;
-          g.fillText(`y′ = ${src.replace(/\./g, ',').replace(/-/g, '−')}`, bx + cw - 10, by + 20);
+          rich(g, lbl, bx + cw - 11, by + 20, style);
         }
         g.restore();
       });

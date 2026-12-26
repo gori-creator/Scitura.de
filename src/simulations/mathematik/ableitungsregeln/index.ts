@@ -1,4 +1,5 @@
 import { defineSimulation, drawCard, ease, Plot, prefersReducedMotion, roundRect, Surface, TapTarget, text, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { htmlRich, measureRich, protectRaised, raiseSplit, rich } from './rich';
 import { matchRound, ruleQuiz, stationaryPoints, type RuleChoice, derive, evaluate, hasX, mainStep, NotSupported, numericSlope, parse, sameFunction, simplify, substitute, toText, type Expr, type Part, type RuleId, type Step } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -26,6 +27,9 @@ const RULES: Record<RuleId, { name: Loc; formula: string }> = {
   abs: { name: L('Ableitung von |x|', 'Derivative of |x|'), formula: '(|x|)′ = x / |x|' },
   expA: { name: L('Ableitung von aˣ', 'Derivative of aˣ'), formula: '(aˣ)′ = aˣ · ln a' },
 };
+
+/** Regeln in der Übersicht der Übungsansichten. */
+const RULE_ROWS: RuleId[] = ['power', 'factor', 'sum', 'product', 'quotient', 'chain'];
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -143,6 +147,11 @@ export default defineSimulation({
   ],
   strings: {
     de: {
+      rulesT: 'Die Regeln zum Nachschlagen',
+      lookT: 'So liest man den Graphen',
+      lookUp: 'f steigt',
+      lookDown: 'f fällt',
+      lookFlat: 'waagerechte Tangente',
       graphT: 'Vom Graphen von f zum Graphen von f′',
       graphG: 'Die Steigung der Tangente an f ist der Wert von f′. Steigt f, ist f′ positiv; fällt f, ist f′ negativ.',
       graphAt: 'bei x = {x}: Steigung {m}',
@@ -187,6 +196,11 @@ export default defineSimulation({
       gLabel: 'deine',
     },
     en: {
+      rulesT: 'The rules at a glance',
+      lookT: 'Reading the graph',
+      lookUp: 'f rises',
+      lookDown: 'f falls',
+      lookFlat: 'horizontal tangent',
       graphT: 'From the graph of f to the graph of f′',
       graphG: 'The slope of the tangent to f is the value of f′. Where f rises, f′ is positive; where f falls, f′ is negative.',
       graphAt: 'at x = {x}: slope {m}',
@@ -457,10 +471,7 @@ export default defineSimulation({
 
     function segWidth(g: CanvasRenderingContext2D, segs: Seg[], size: number): number {
       let w = 0;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${size}px ${th().font}`;
-        w += g.measureText(sg.s).width;
-      }
+      for (const sg of raiseSplit(segs)) w += measureRich(g, sg.up ? `^(${sg.s})` : sg.s, { size, family: th().font, weight: sg.w ?? 500, color: '' });
       return w;
     }
     /** Zeile aus Teilen; zu breit → Schrift kleiner, notfalls Umbruch an Teilen. Liefert die Höhe. */
@@ -473,16 +484,21 @@ export default defineSimulation({
       g.textAlign = 'left';
       let cx = x;
       let cy = y;
-      for (const sg of segs) {
-        g.font = `${sg.w ?? 500} ${s}px ${th().font}`;
-        const w = g.measureText(sg.s).width;
-        if (cx + w > x + maxW && cx > x + 20) {
-          cx = x + 18;
-          cy += s * 1.4;
+      for (const sg of raiseSplit(segs)) {
+        const style = { size: s, family: th().font, weight: sg.w ?? 500, color: sg.c ?? th().text };
+        const lift = (t: string) => (sg.up ? `^(${t})` : t);
+        // sehr lange Teile an Leerzeichen aufteilen
+        const long = measureRich(g, lift(sg.s), style) > maxW * 0.6;
+        const words = long ? protectRaised(sg.s).match(/[^ ]+ *| +/g) ?? [] : [sg.s];
+        for (const wd of words) {
+          const w = measureRich(g, lift(wd), style);
+          if (cx + w > x + maxW && cx > x + 20) {
+            cx = x + 18;
+            cy += s * 1.4;
+          }
+          rich(g, lift(wd), cx, cy, style);
+          cx += w;
         }
-        g.fillStyle = sg.c ?? th().text;
-        g.fillText(sg.s, cx, cy);
-        cx += w;
       }
       g.restore();
       return cy - y + s * 1.45;
@@ -595,6 +611,46 @@ export default defineSimulation({
       return w;
     }
 
+    /**
+     * Übersicht zum Nachschlagen: Name links, Formel rechts (bzw. darunter).
+     * Gezeichnet werden nur so viele Zeilen, wie bis `bottom` passen.
+     */
+    function ruleSheet(g: CanvasRenderingContext2D, x: number, y: number, maxW: number, bottom: number, title: string, rows: { name: string; formula: string; on: boolean }[]): void {
+      const t = th();
+      const name = { size: 12.5, family: t.font, weight: 700, color: t.text };
+      const formula = { size: 13, family: t.font, weight: 500, color: t.muted };
+      const col = Math.max(...rows.map((r) => measureRich(g, r.name, name))) + 14;
+      const oneLine = rows.every((r) => col + measureRich(g, r.formula, formula) <= maxW - 8);
+      const lh = oneLine ? 25 : 33;
+      const room = Math.floor((bottom - y - 26) / lh);
+      if (room < Math.min(3, rows.length)) return;
+      // Die markierte Regel steht vorn, falls nicht alle Zeilen passen
+      const list = room < rows.length ? [...rows].sort((a, b) => Number(b.on) - Number(a.on)) : rows;
+      const shown = list.slice(0, room);
+      g.save();
+      g.strokeStyle = withAlpha(t.text, 0.14);
+      g.fillStyle = withAlpha(t.text, t.dark ? 0.04 : 0.025);
+      roundRect(g, x - 8, y, maxW + 16, 26 + shown.length * lh + 4, 10);
+      g.fill();
+      g.stroke();
+      g.restore();
+      rich(g, title, x, y + 15, { ...name, color: t.muted });
+      shown.forEach((r, i) => {
+        const top = y + 28 + i * lh;
+        if (r.on) {
+          g.save();
+          g.fillStyle = withAlpha(COL.u(), t.dark ? 0.24 : 0.13);
+          roundRect(g, x - 5, top, maxW + 10, lh - 2, 6);
+          g.fill();
+          g.restore();
+        }
+        const cy = top + (oneLine ? lh / 2 : 10);
+        rich(g, r.name, x, cy, { ...name, color: r.on ? COL.u() : t.text });
+        const size = Math.min(13, (13 * (maxW - (oneLine ? col : 0))) / measureRich(g, r.formula, formula));
+        rich(g, r.formula, oneLine ? x + col : x, oneLine ? cy : top + 24, { ...formula, size });
+      });
+    }
+
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       drawCard(g, R, t, COL.f());
@@ -632,14 +688,15 @@ export default defineSimulation({
         g.textBaseline = 'middle';
         g.textAlign = 'left';
         let cur = '';
+        const style = { size: fs, family: t.font, weight: w, color: c };
         const flush = () => {
-          g.fillText(cur, x, y);
+          rich(g, cur, x, y, style);
           y += fs * 1.4;
           cur = '';
         };
-        for (const word of text.split(' ')) {
+        for (const word of protectRaised(text).split(' ')) {
           const next = cur ? `${cur} ${word}` : word;
-          if (cur && g.measureText(next).width > maxW) {
+          if (cur && measureRich(g, next, style) > maxW) {
             flush();
             cur = word;
           } else cur = next;
@@ -678,6 +735,7 @@ export default defineSimulation({
           line([{ s: `${tr('deriv')} `, c: t.muted, w: 600 }, { s: T(simplify(s.d)), c: COL.fp(), w: 700 }], -1);
         }
         if (score.all) line([{ s: tr('quizScore', { k: score.right, n: score.all }), c: t.muted, w: 600 }], -2);
+        ruleSheet(g, x, y + 6, maxW, R.y + R.h - 14, ctx.t('rulesT'), RULE_ROWS.map((r) => ({ name: RULES[r].name[ctx.lang], formula: RULES[r].formula, on: quizVerdict !== null && quiz.answer === r })));
         return;
       }
       if (p.mode === 'match') {
@@ -692,6 +750,11 @@ export default defineSimulation({
           line([{ s: `${tr('deriv')} `, c: t.muted, w: 600 }, { s: T(simplify(s.d)), c: COL.fp(), w: 700 }], -1);
         }
         if (score.all) line([{ s: tr('quizScore', { k: score.right, n: score.all }), c: t.muted, w: 600 }], -2);
+        ruleSheet(g, x, y + 6, maxW, R.y + R.h - 14, ctx.t('lookT'), [
+          { name: ctx.t('lookUp'), formula: 'f′ > 0', on: false },
+          { name: ctx.t('lookDown'), formula: 'f′ < 0', on: false },
+          { name: ctx.t('lookFlat'), formula: 'f′ = 0', on: false },
+        ]);
         return;
       }
       const top = mainStep(s.steps);
@@ -804,9 +867,12 @@ export default defineSimulation({
         }
         if (!ok) {
           y += segLine(g, [{ s: tr('hint', { rule: `${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}` }), c: t.muted }], x, y, maxW, size - 1.5);
-          segLine(g, [{ s: tr('wrongGraph'), c: t.muted }], x, y + 2, maxW, size - 1.5);
+          y += segLine(g, [{ s: tr('wrongGraph'), c: t.muted }], x, y + 2, maxW, size - 1.5);
         }
       }
+      // Platz bis zum Ergebnisfeld: die Regeln zum Nachschlagen
+      const bottom = R.y + R.h - (p.show ? size * 4.8 : 14);
+      ruleSheet(g, x, y + 16, maxW, bottom, ctx.t('rulesT'), RULE_ROWS.map((r) => ({ name: RULES[r].name[ctx.lang], formula: RULES[r].formula, on: verdict?.ok === false && top.rule === r })));
       if (p.show) drawResult(g, R, x, R.y + R.h - size * 3.6, maxW, size, 1);
     }
 
@@ -1069,16 +1135,13 @@ export default defineSimulation({
         ['rule', 'fp', 'at'].forEach((k) => ctx.readout(k, null));
         return;
       }
-      ctx.readout('f', { html: `<var>f</var>(<var>x</var>) = ${esc(T(st.fs))}` });
+      ctx.readout('f', { html: `<var>f</var>(<var>x</var>) = ${htmlRich(T(st.fs))}` });
       const top = mainStep(st.steps);
-      ctx.readout('rule', top ? `${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}` : tr('noX'));
-      ctx.readout('fp', { html: `<var>f</var>′(<var>x</var>) = ${esc(T(st.d))}` });
+      ctx.readout('rule', top ? { html: htmlRich(`${RULES[top.rule].name[ctx.lang]}: ${RULES[top.rule].formula}`) } : tr('noX'));
+      ctx.readout('fp', { html: `<var>f</var>′(<var>x</var>) = ${htmlRich(T(st.d))}` });
       const m = evaluate(st.d, p.x0);
       const n = numericSlope(st.f, p.x0);
       ctx.readout('at', Number.isFinite(m) ? `${tr('at', { x: fmt.num(p.x0, 2), m: fmt.num(m, 4) })} (${tr('check', { m: Number.isFinite(n) ? fmt.num(n, 4) : '–' })})` : '–');
-    }
-    function esc(s: string): string {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function runCheck(): void {

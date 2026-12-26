@@ -182,7 +182,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `ableitungsfunktion` | A | – | – | – | |
-| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | offen | |
+| `ableitungsregeln` | B | Karten in Zuordnen, Prüfen und Üben halb leer | Karten passend zum Inhalt | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `aenderungsrate` | A | – | – | – | |
 | `baumdiagramm` | A | – | – | – | |
 | `bedingte-wahrscheinlichkeit` | A | – | – | – | |
@@ -218,7 +218,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `grenzverhalten` | A | – | – | – | |
 | `hauptsatz` | A | – | – | – | |
 | `hyperbel` | A | – | – | – | |
-| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | offen | |
+| `integrationsregeln` | B | Exponenten als „e^x“ geschrieben, Karte beim Prüfen halb leer | Hochzahlen richtig setzen, Karte füllen | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `kegelschnitte` | B | Karte bei allgemeiner Gleichung und Übung halb leer | Fallübersicht mit kleinen Kurven | offen | |
 | `koerpernetze` | B | Netz ohne Karte, Kenngrößen fehlen im Bild | Karte mit Oberfläche und Gegenstand | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `komplexe-zahlen` | B | Karten in fünf Ansichten halb leer | Karten passend zum Inhalt, kleine Merkbilder | offen | |
@@ -238,11 +238,11 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
 | `newton-verfahren` | A | – | – | – | |
 | `normalverteilung` | A | – | – | – | |
-| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | offen | |
+| `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `parabel-drei-punkte` | A | – | – | – | |
 | `polstellen-asymptoten` | A | – | – | – | |
 | `potenzfunktionen` | A | – | – | – | |
-| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | offen | |
+| `potenzgesetze` | C | Kärtchen klein in leerer Fläche, Exponenten als „a^(m/n)“ geschrieben | Kärtchen groß mit Ablauf, Hochzahlen richtig setzen, Aufgabenkarte | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `primfaktoren` | A | – | – | – | |
 | `prisma-zylinder` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Alltagsgegenstand | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `proportional` | A | – | – | – | |
@@ -252,7 +252,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `quader-volumen` | B | Kleine Karte, viel leere Fläche | Rechnung in eine Karte rechts, Gegenstand größer | fertig | [947](https://github.com/gori-creator/Scitura.de/pull/947) |
 | `quadratische-funktion` | C | Erkunden, Gerade und Zuordnen nur Graph | Karte mit Scheitelform und Eigenschaften wie bei Potenzfunktionen | fertig | [940](https://github.com/gori-creator/Scitura.de/pull/940) |
 | `quadratwurzel` | A | – | – | – | |
-| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | offen | |
+| `richtungsfeld` | B | „e^(0,5·x)“ statt Hochzahl, Karte teils halb leer | Hochzahl richtig setzen, Beispiel in die Karte | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `rotationskoerper` | A | – | – | – | |
 | `sekante-tangente` | B | Sekante und Tangente anlegen ohne Karte | Karte mit Rechnung zum Differenzenquotienten | offen | |
 | `signifikanztest` | A | – | – | – | |
@@ -276,7 +276,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `vierecke` | A | – | – | – | |
 | `vierfeldertafel` | B | Karten bei „Tafel ergänzen“ halb leer | Tafel größer, Rechenschritte als Vorschau | offen | |
 | `waagemodell` | A | – | – | – | |
-| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | offen | |
+| `wachstumsmodelle` | B | Legende und Überschrift liegen auf den Kurven, „e^(…)“ statt Hochzahl | Legende über das Diagramm, Hochzahlen richtig setzen | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
 | `winkel-geradenkreuzung` | A | – | – | – | |
 | `winkel-messen` | A | – | – | – | |
 | `winkelsumme` | A | – | – | – | |

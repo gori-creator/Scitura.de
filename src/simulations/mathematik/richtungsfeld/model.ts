@@ -324,6 +324,8 @@ export function exact(m: Model, x0: number, y0: number, v0 = 0): (x: number) => 
 /** Formel der exakten Lösung als Text (deutsche Zahlen über `num`). */
 export function exactText(m: Model, x0: number, y0: number, num: (v: number) => string, v0 = 0): string {
   const sh = x0 === 0 ? 'x' : `(x ${x0 > 0 ? '−' : '+'} ${num(Math.abs(x0))})`;
+  // Start im Gleichgewicht: Die Lösung ist konstant
+  if ((m.kind === 'bounded' && y0 === m.S) || (m.kind === 'logistic' && (y0 === 0 || y0 === m.S)) || (m.kind === 'exp' && y0 === 0)) return `y = ${num(y0)}`;
   switch (m.kind) {
     case 'exp':
       return `y = ${num(y0)} · e^(${num(m.k)}·${sh})`;
