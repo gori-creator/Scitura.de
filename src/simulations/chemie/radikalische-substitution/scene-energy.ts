@@ -6,7 +6,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { drawEnergyDiagram, type EnergyStage } from '../../../sim-core/chem';
-import { card, cardTitle, formulaUnicode, hbar, L, label, loc, paragraph, pill, type View } from './common';
+import { card, cardTitle, formulaUnicode, hbar, L, label, loc, measure, paragraph, pill, wrap, type View } from './common';
 import { bondLimits, chainEnergetics, chainProfile, HALOGENS, reactivity, spectralRegion, type Halogen } from './model';
 
 export interface EnergyState {
@@ -45,9 +45,19 @@ function drawChainEnergy(v: View, r: Rect, s: EnergyState): void {
   const diag: Rect = wide ? { x: r.x, y: r.y, w: r.w * 0.58, h: r.h } : { x: r.x, y: r.y, w: r.w, h: r.h * 0.45 };
   card(v, diag, v.th.series[0]);
   const ty = cardTitle(v, diag, v.tr(s.path === 'a' ? 'eTitleA' : 'eTitleB', { x: s.x }), v.th.series[0]);
+  // Die Beschriftung der Edukte steht sonst auf der Achse: mit geschützten Leerzeichen davor nach rechts schieben
+  const size = Math.max(11, Math.min(14, (diag.w - 16) / 40));
+  const space = measure(v, '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0', size) / 10;
+  const shifted = (stages: EnergyStage[]) => {
+    const first = stages[0]!;
+    if (!first.label) return stages;
+    const n = Math.max(0, Math.ceil((2 * (measure(v, first.label[v.lang], size) / 2 - size * 1.2 + 6)) / space));
+    const pad = '\u00a0'.repeat(n);
+    return [{ ...first, label: { de: pad + first.label.de, en: pad + first.label.en } }, ...stages.slice(1)];
+  };
   drawEnergyDiagram(v.g, { x: diag.x + 8, y: ty, w: diag.w - 16, h: diag.y + diag.h - ty - 8 }, {
-    stages: stagesFor(s.x, s.path, v.lang),
-    catalyzed: s.path === 'b' ? stagesFor(s.x, 'a', v.lang) : undefined,
+    stages: shifted(stagesFor(s.x, s.path, v.lang)),
+    catalyzed: s.path === 'b' ? shifted(stagesFor(s.x, 'a', v.lang)) : undefined,
     theme: v.th,
     lang: v.lang,
     showEa: false,
@@ -85,8 +95,13 @@ function drawChainEnergy(v: View, r: Rect, s: EnergyState): void {
         ];
   for (const ln of lines) {
     const size = ln.startsWith('   ') ? 12.5 : 13;
-    label(v, ln.trimStart(), x0 + (ln.startsWith('   ') ? 14 : 0), y + 8, { size, weight: ln.startsWith('Σ') ? 700 : 400, color: ln.startsWith('   ') ? v.th.muted : v.th.text });
-    y += size * 1.6;
+    const indent = ln.startsWith('   ') ? 14 : 0;
+    const weight = ln.startsWith('Σ') ? 700 : 400;
+    const color = indent ? v.th.muted : v.th.text;
+    // zu lange Zeilen umbrechen statt aus der Karte laufen
+    const parts = measure(v, ln.trimStart(), size, weight) > w - indent ? wrap(v, ln.trimStart(), w - indent, size, weight) : [ln.trimStart()];
+    parts.forEach((part, i) => label(v, part, x0 + indent, y + 8 + i * size * 1.3, { size, weight, color }));
+    y += size * 1.6 + (parts.length - 1) * size * 1.3;
     if (y > side.y + side.h - 40) break;
   }
   y += 4;
@@ -152,7 +167,9 @@ function drawLight(v: View, r: Rect, s: EnergyState): void {
   // Achse 200 … 800 nm
   const nmMin = 200;
   const nmMax = 800;
-  const X = (nm: number) => x0 + ((nm - nmMin) / (nmMax - nmMin)) * w;
+  // rechts eine eigene Spalte für „wird gespalten“, damit keine Grenzmarke durch die Wörter läuft
+  const statusW = w < 560 ? 20 : Math.max(measure(v, v.tr('splits'), 12, 650), measure(v, v.tr('notSplits'), 12, 650)) + 14;
+  const X = (nm: number) => x0 + ((nm - nmMin) / (nmMax - nmMin)) * (w - statusW);
   const axisY = y + 34;
   const g = v.g;
   // Spektrum
@@ -185,7 +202,9 @@ function drawLight(v: View, r: Rect, s: EnergyState): void {
   g.moveTo(lx, axisY - 26);
   g.lineTo(lx, axisY + 2);
   g.stroke();
-  label(v, v.tr('lamp', { nm: Math.round(s.nm) }), lx, axisY - 34, { size: 12, align: 'center', weight: 650, color: v.th.series[3], halo: true });
+  const lampText = v.tr('lamp', { nm: Math.round(s.nm) });
+  const half = measure(v, lampText, 12, 650) / 2;
+  label(v, lampText, Math.max(x0 + half, Math.min(x0 + w - half, lx)), axisY - 34, { size: 12, align: 'center', weight: 650, color: v.th.series[3], halo: true });
   y = axisY + 40;
   // Bindungen mit Grenzwellenlänge
   const rows = bondLimits();
@@ -198,8 +217,13 @@ function drawLight(v: View, r: Rect, s: EnergyState): void {
     g.fillStyle = color;
     g.fillRect(X(Math.min(nmMax, b.nm)) - 1.5, y + 2, 3, rowH - 6);
     const narrow = w < 560;
-    const txt = narrow ? `${b.bond}: λ ≤ ${Math.round(b.nm)} nm` : `${b.bond}: ${v.fmt.num(b.dH, 1)} kJ/mol → λ ≤ ${Math.round(b.nm)} nm (${loc(v, spectralRegion(b.nm))})`;
-    label(v, txt, x0 + 4, y + rowH / 2, { size: 12, halo: true });
+    // nur die Ziffer tiefstellen („H_3C“ setzte sonst auch das C tief)
+    const bond = b.bond.replace(/_(\d)/g, '_{$1}');
+    const txt = narrow ? `${bond}: λ ≤ ${Math.round(b.nm)} nm` : `${bond}: ${v.fmt.num(b.dH, 1)} kJ/mol → λ ≤ ${Math.round(b.nm)} nm (${loc(v, spectralRegion(b.nm))})`;
+    // liegt die Grenzmarke im Bereich der Schrift, steht die Schrift rechts daneben
+    const mark = X(Math.min(nmMax, b.nm));
+    const tx = mark < x0 + 4 + measure(v, txt, 12) + 6 ? mark + 8 : x0 + 4;
+    label(v, txt, tx, y + rowH / 2, { size: 12, halo: true });
     label(v, narrow ? (ok ? '✓' : '✗') : ok ? v.tr('splits') : v.tr('notSplits'), x0 + w, y + rowH / 2, { size: narrow ? 15 : 12, align: 'right', weight: 650, color, halo: true });
     y += rowH;
   }

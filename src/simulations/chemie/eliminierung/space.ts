@@ -155,6 +155,22 @@ export function project(cam: Camera, p: Vec3): { x: number; y: number; d: number
   return { x: cam.cx + x1 * cam.unit * s, y: cam.cy - y2 * cam.unit * s, d: z2, s };
 }
 
+/** Umriss des sichtbaren Modells in Bindungslängen (Bildschirmrichtung, y nach unten). */
+export function modelBounds(m: Model3, yaw: number, pitch: number, style: ModelStyle = 'ballstick'): { minX: number; maxX: number; minY: number; maxY: number } {
+  const b = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+  for (const a of m.atoms) {
+    if ((a.alpha ?? 1) < 0.5) continue;
+    const q = project({ cx: 0, cy: 0, unit: 1, yaw, pitch }, a.p);
+    const base = RADIUS[a.el] ?? 0.3;
+    const r = (style === 'spacefill' ? base * 1.85 : style === 'struct' ? (a.el === 'H' ? 0.16 : 0.2) : base) * q.s;
+    b.minX = Math.min(b.minX, q.x - r);
+    b.maxX = Math.max(b.maxX, q.x + r);
+    b.minY = Math.min(b.minY, q.y - r);
+    b.maxY = Math.max(b.maxY, q.y + r);
+  }
+  return b;
+}
+
 /**
  * Zeichnet das Modell nach Tiefe sortiert; gibt die Bildschirmlagen aller
  * Atome zurück (Index wie in `model.atoms`) und die benannten Atome.

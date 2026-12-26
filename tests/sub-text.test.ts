@@ -64,4 +64,14 @@ describe('Text mit tiefgestelltem Index', () => {
     expect(calls[1]!.y).toBeGreaterThan(50);
     expect(calls[1]!.font).toContain('15px');
   });
+
+  it('stellt in Summenformeln nur die Zahl tief', () => {
+    const lese = (t: string) => parseSubText(t).map((q) => (q.sub ? `[${q.text}]` : q.text)).join('');
+    expect(lese('Fe_2O_3')).toBe('Fe[2]O[3]');
+    expect(lese('C_12H_22O_11')).toBe('C[12]H[22]O[11]');
+    expect(lese('|M_1M_2|')).toBe('|M[1]M[2]|');
+    // Kleinbuchstaben und Wörter bleiben im Index
+    expect(lese('v_1x')).toBe('v[1x]');
+    expect(lese('F_Nmax')).toBe('F[Nmax]');
+  });
 });
