@@ -1,4 +1,6 @@
 import { defineSimulation, ease, offscreenCanvas, Plot, roundRect, scaledSprite, seededRandom, softShadow, Surface, textOn, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { fieldScene, ladderScene, screenScene } from './scene';
 import {
   arrangementAB,
   arrangementC,
@@ -36,7 +38,8 @@ const TRIPLE_N = 24;
 export default defineSimulation({
   id: 'pythagoras',
   dragHint: true,
-  images: { ladder: 'leiter.webp', bricks: 'ziegelwand.webp', monitor: 'monitor.webp' },
+  layout: { aspect: 1.6, aspectNarrow: 0.6 },
+  images: { ladder: 'leiter.webp', bricks: 'ziegelwand.webp', monitor: 'monitor.webp', sky: 'himmel-huegel.webp', desk: 'tischkante.webp' },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -77,7 +80,7 @@ export default defineSimulation({
     { key: 'numbers', type: 'boolean', group: 'view', label: L('Werte im Bild', 'Values in the picture'), default: true },
   ],
   hint: (v) => {
-    if (v.mode === 'angle') return L('Tipp: Zieh die Ecke B – der Winkel γ ändert sich, und die Balken oben vergleichen c² mit a² + b².', 'Tip: Drag corner B – the angle γ changes, and the bars at the top compare c² with a² + b².');
+    if (v.mode === 'angle') return L('Tipp: Zieh die Ecke B – der Winkel γ ändert sich, und die Balken in der Karte vergleichen c² mit a² + b².', 'Tip: Drag corner B – the angle γ changes, and the bars in the card compare c² with a² + b².');
     if (v.mode === 'triples') return L('Tipp: Zieh den Punkt P auf einen markierten Gitterpunkt – dort ist die Hypotenuse ganzzahlig.', 'Tip: Drag the point P onto a marked grid point – there the hypotenuse is a whole number.');
     if (v.mode === 'quiz') return L('Tipp: Rechne mit Stift und Taschenrechner, trag das Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.', 'Tip: Work it out with pen and calculator, enter the result under “Your answer” and tap “Check”.');
     if (v.mode === 'apply') return L('Tipp: Ändere die beiden Katheten mit den Reglern – wo steckt im Bild das rechtwinklige Dreieck?', 'Tip: Change the two legs with the sliders – where is the right triangle hidden in the picture?');
@@ -153,6 +156,28 @@ export default defineSimulation({
       hintHyp: 'c = √(a² + b²)',
       hintLeg: 'b = √(c² − a²) – die Hypotenuse ist die längste Seite.',
       wait: 'Deine Antwort fehlt noch.',
+      calcTitle: 'Rechnung',
+      theoremTitle: 'Satz des Pythagoras',
+      converseTitle: 'Umkehrung',
+      theorem: 'Im rechtwinkligen Dreieck haben die Quadrate über den Katheten zusammen denselben Flächeninhalt wie das Quadrat über der Hypotenuse.',
+      compareTitle: 'Vergleich',
+      kindTitle: 'Winkelart',
+      stepsTitle: 'Der Beweis in drei Schritten',
+      step1: 'Vier Dreiecke im Quadrat mit der Seite a + b: frei bleibt c².',
+      step2: 'Die Dreiecke umlegen. Ihre Fläche ändert sich nicht.',
+      step3: 'Jetzt bleiben a² und b² frei.',
+      eqTitle: 'Gleichung',
+      taskTitle: 'Aufgabe',
+      workTitle: 'Rechenweg',
+      tripleTitle: 'Gewähltes Tripel',
+      listTitle: 'Grundlegende Tripel',
+      isTriple: 'pythagoreisches Tripel',
+      noTriple: 'kein pythagoreisches Tripel',
+      multipleOf: '{k}-faches von {t}',
+      legendPoint: 'Gitterpunkt: c ist ganzzahlig',
+      quizTitle: 'Aufgabe {q}',
+      tipTitle: 'Rückmeldung',
+      solutionTitle: 'Lösungsweg',
     },
     en: {
       canvas: 'Right triangle with squares on its sides, puzzle proof, triangle with an adjustable angle, application examples, grid of Pythagorean triples or a practice task',
@@ -198,6 +223,28 @@ export default defineSimulation({
       hintHyp: 'c = √(a² + b²)',
       hintLeg: 'b = √(c² − a²) – the hypotenuse is the longest side.',
       wait: 'Your answer is still missing.',
+      calcTitle: 'Calculation',
+      theoremTitle: 'Pythagorean theorem',
+      converseTitle: 'Converse',
+      theorem: 'In a right triangle, the squares on the legs together have the same area as the square on the hypotenuse.',
+      compareTitle: 'Comparison',
+      kindTitle: 'Type of angle',
+      stepsTitle: 'The proof in three steps',
+      step1: 'Four triangles in a square with side a + b: c² stays uncovered.',
+      step2: 'Rearrange the triangles. Their area does not change.',
+      step3: 'Now a² and b² stay uncovered.',
+      eqTitle: 'Equation',
+      taskTitle: 'Task',
+      workTitle: 'Working',
+      tripleTitle: 'Selected triple',
+      listTitle: 'Primitive triples',
+      isTriple: 'Pythagorean triple',
+      noTriple: 'not a Pythagorean triple',
+      multipleOf: '{k} times {t}',
+      legendPoint: 'Grid point: c is a whole number',
+      quizTitle: 'Task {q}',
+      tipTitle: 'Feedback',
+      solutionTitle: 'Working',
     },
   },
 
@@ -206,20 +253,14 @@ export default defineSimulation({
     const p = ctx.params;
     const fmt = ctx.fmt;
     const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
-    /** Höhe des Kartenstreifens über der Zeichnung (Umkehrung, Anwendungen, Üben). */
-    const stripH = () => {
-      if (p.mode !== 'angle' && p.mode !== 'apply' && p.mode !== 'quiz') return 0;
-      return surface.width < 520 ? 100 : 88;
-    };
+    /** Bühne links, Karten rechts (am Handy Zeichnung oben, Karten darunter). */
+    const split = (w: number, h: number) => splitLayout(w, h, p.mode === 'triples' ? 0.6 : p.mode === 'quiz' ? 0.45 : p.mode === 'apply' ? 0.52 : p.mode === 'angle' ? 0.56 : 0.58);
     const plot = new Plot(surface, {
       x: [-4, 8],
       y: [-5, 8],
       pan: false,
       zoom: false,
-      region: (w, h) => {
-        const s = stripH();
-        return { x: 0, y: s, w, h: h - s };
-      },
+      region: (w, h) => split(w, h).plot,
     });
     const tween = new Tween(2200, ease.linear);
     const pop = new Tween(450, ease.outBack);
@@ -245,6 +286,7 @@ export default defineSimulation({
     }
 
     function fitRange(): void {
+      plot.resize();
       const key = `${p.mode}:${p.a}:${p.b}:${p.gam}:${p.ex}:${quiz.a}:${quiz.b}:${surface.width}:${surface.height}`;
       if (key === rangeKey) return;
       rangeKey = key;
@@ -261,14 +303,16 @@ export default defineSimulation({
         plot.setRange([Math.min(...xs) - m, Math.max(...xs) + m], [Math.min(...ys) - m, Math.max(...ys) + m]);
       } else if (p.mode === 'apply') {
         if (p.ex === 'ladder') plot.setRange([-1.6, b + 1.6], [-0.9, a + 1.1]);
-        else if (p.ex === 'screen') plot.setRange([-1.4, b + 1.4], [-1.5, a + 0.9]);
+        else if (p.ex === 'screen') plot.setRange([-2.4, b + 2.4], [-1.5, a + 0.9]);
         else if (p.ex === 'coord') plot.setRange([-0.9, b + 2.2], [-0.9, a + 2.2]);
-        else plot.setRange([-1.4, b + 1.4], [-1.1, a + 1.1]);
+        else plot.setRange([-1.4, b + 1.9], [-1.1, a + 1.1]);
       } else if (p.mode === 'triples') {
-        plot.setRange([-1.8, TRIPLE_N + 1.2], [-2.6, TRIPLE_N + 6]);
+        plot.setRange([-1.8, TRIPLE_N + 1], [-2.6, TRIPLE_N + 1]);
       } else if (p.mode === 'quiz') {
-        const m = Math.max(quiz.a, quiz.b) * 0.22 + 0.4;
-        plot.setRange([-1.9 * m, quiz.b + m], [-m, quiz.a + m]);
+        // Ränder in Pixeln für die Beschriftungen, der Rest gehört dem Dreieck
+        const reg = split(surface.width, surface.height).plot;
+        const k = Math.max(1, Math.min((reg.w - 130) / quiz.b, (reg.h - 80) / quiz.a));
+        plot.setRange([-95 / k, quiz.b + 35 / k], [-42 / k, quiz.a + 30 / k]);
       } else {
         plot.setRange([-a - 0.9, b + a + 0.9], [-b - 0.9, a + b + 0.9]);
       }
@@ -431,67 +475,6 @@ export default defineSimulation({
     }
 
 
-    /* ───────────── Hilfen für Karten im Streifen über der Zeichnung ───────────── */
-
-    function cardBox(r: Rect): void {
-      const g = surface.g;
-      g.save();
-      softShadow(g, ctx.theme.dark, 10, 2);
-      roundRect(g, r.x, r.y, r.w, r.h, 10);
-      g.fillStyle = ctx.theme.bg;
-      g.fill();
-      g.restore();
-      roundRect(g, r.x, r.y, r.w, r.h, 10);
-      g.strokeStyle = ctx.theme.grid;
-      g.lineWidth = 1;
-      g.stroke();
-    }
-
-    /** Zerlegt einen Text in Zeilen, die höchstens maxW Pixel breit sind. */
-    function wrap(textValue: string, maxW: number, font: string): string[] {
-      const g = surface.g;
-      g.font = font;
-      const words = textValue.split(' ');
-      const lines: string[] = [];
-      let line = '';
-      for (const w of words) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      return lines;
-    }
-
-    function stripRect(): Rect {
-      const s = stripH();
-      return { x: 8, y: 8, w: surface.width - 16, h: s - 14 };
-    }
-
-    /** Text (mehrzeilig) in eine Karte schreiben; gibt die y-Position nach der letzten Zeile zurück. */
-    function cardText(r: Rect, lines: string[], y: number, size: number, color: string, weight = 'normal'): number {
-      const g = surface.g;
-      g.font = `${weight} ${size}px ${ctx.theme.font}`;
-      g.fillStyle = color;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      for (const l of lines) {
-        g.fillText(l.replace(/-(?=\d)/g, '−'), r.x + 12, y);
-        y += size * 1.3;
-      }
-      return y;
-    }
-
-    function fitText(r: Rect, textValue: string, maxLines: number): { lines: string[]; size: number } {
-      for (let size = 15; size >= 11; size--) {
-        const lines = wrap(textValue, r.w - 24, `normal ${size}px ${ctx.theme.font}`);
-        if (lines.length <= maxLines) return { lines, size };
-      }
-      return { lines: wrap(textValue, r.w - 24, `normal 11px ${ctx.theme.font}`).slice(0, maxLines), size: 11 };
-    }
-
     function rightAngle(at: Point, u: Point, v: Point): void {
       const s = 13 / plot.scale.x;
       const lu = Math.hypot(u[0], u[1]);
@@ -542,33 +525,26 @@ export default defineSimulation({
       plot.text(B[0], B[1], 'B', { math: true, size: 15, color: ctx.theme.muted, align: 'right', baseline: 'bottom', offset: [-8, -6] });
     }
 
-    function drawAngleStrip(): void {
-      const r = stripRect();
-      cardBox(r);
+    /** Balkenvergleich a² + b² gegen c². */
+    function balance(r: Rect, c2: number): void {
       const g = surface.g;
       const col = colors();
-      const c = thirdSide(p.a, p.b, p.gam);
       const sum = p.a * p.a + p.b * p.b;
-      const c2 = c * c;
-      const kind = classify(p.a, p.b, c, 1e-6);
       const pk = pop.running ? pop.value : 1;
-      const labelW = 54;
-      const verdictW = Math.min(300, r.w * 0.36);
-      const narrowStrip = r.w < 520;
-      const barX = r.x + 12 + labelW;
-      const barMax = narrowStrip ? r.w - labelW - 24 : r.w - labelW - verdictW - 36;
+      const labelW = 56;
+      const barX = r.x + labelW;
+      const barMax = r.w - labelW - 2;
       const maxV = Math.max(sum, c2, 1);
-      const bh = 14;
-      const y1 = r.y + 12;
+      const bh = 20;
+      const y1 = r.y + 4;
       const y2 = y1 + bh + 8;
+      g.save();
       g.font = `italic 600 15px ${ctx.theme.mathFont}`;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
       g.fillStyle = ctx.theme.text;
-      g.fillText('a² + b²', r.x + 12, y1 + bh / 2);
-      g.fillText('c²', r.x + 12, y2 + bh / 2);
-      g.font = `600 12px ${ctx.theme.font}`;
-      g.fillStyle = ctx.theme.muted;
+      g.fillText('a² + b²', r.x, y1 + bh / 2);
+      g.fillText('c²', r.x, y2 + bh / 2);
       const wa = (p.a * p.a * barMax) / maxV;
       const wb = (p.b * p.b * barMax) / maxV;
       const wc = (c2 * barMax * pk) / maxV;
@@ -587,34 +563,25 @@ export default defineSimulation({
       g.setLineDash([]);
       if (p.numbers) {
         g.font = `600 12px ${ctx.theme.font}`;
+        g.textAlign = 'center';
         const put = (v: number, x: number, y: number, w: number, fill: string) => {
           const s = fmt.num(v);
-          const tw = g.measureText(s).width;
-          if (w > tw + 8) {
-            g.fillStyle = textOn(fill, ctx.theme);
-            g.textAlign = 'center';
-            g.fillText(s, x + w / 2, y + bh / 2 + 0.5);
-          }
+          if (w <= g.measureText(s).width + 8) return;
+          g.fillStyle = textOn(fill, ctx.theme);
+          g.fillText(s, x + w / 2, y + bh / 2 + 0.5);
         };
         put(p.a * p.a, barX, y1, wa, col.a);
         put(p.b * p.b, barX + wa, y1, wb, col.b);
         put(c2, barX, y2, wc, col.c);
       }
-      const verdict = `γ = ${fmt.num(p.gam, 0)}° · ${ctx.t(kind)}`;
-      const vColor = kind === 'right' ? col.ok : ctx.theme.text;
-      if (narrowStrip) {
-        cardText(r, [verdict], y2 + bh + 8, 12, vColor, kind === 'right' ? '600' : 'normal');
-      } else {
-        const lines = wrap(verdict, verdictW, `600 14px ${ctx.theme.font}`);
-        const vx = r.x + r.w - verdictW - 12;
-        g.font = `600 14px ${ctx.theme.font}`;
-        g.fillStyle = vColor;
-        g.textAlign = 'left';
-        g.textBaseline = 'middle';
-        const top = r.y + r.h / 2 - ((lines.length - 1) * 18) / 2;
-        lines.forEach((l, i) => g.fillText(l, vx, top + i * 18));
-      }
+      g.restore();
     }
+    const balanceCard = (title: string, c2: number, rows: Row[], color: string): Card => ({
+      title,
+      color,
+      rows,
+      figure: { height: () => 58, paint: (r) => balance(r, c2) },
+    });
 
     /* ───────────── Anwendungen ───────────── */
 
@@ -674,7 +641,7 @@ export default defineSimulation({
       }
       const c = monitorCache!;
       g.save();
-      softShadow(g, ctx.theme.dark, 16, 5);
+      softShadow(g, ctx.theme.dark, 6, 3);
       g.drawImage(c.canvas, x0 - c.ox, y0 - c.oy, c.w, c.h);
       g.restore();
       return true;
@@ -743,6 +710,8 @@ export default defineSimulation({
       return true;
     }
 
+    const sx = (v: number) => plot.px(v);
+
     function drawApply(): void {
       const { a, b } = p;
       const c = Math.hypot(a, b);
@@ -753,15 +722,17 @@ export default defineSimulation({
       const g = surface.g;
       if (p.ex === 'ladder') {
         const bd = plot.bounds;
-        plot.polygon([[bd.xMin, 0], [bd.xMax, 0], [bd.xMax, bd.yMin], [bd.xMin, bd.yMin]], { fill: ctx.theme.muted, alpha: 0.16 });
-        plot.segment([bd.xMin, 0], [bd.xMax, 0], { color: ctx.theme.muted, width: 2 });
-        // Wand: Ziegelfoto, sonst gezeichnet mit Fugen
-        if (!drawBrickWall(-0.55, bd.yMax)) {
-          plot.polygon([[-0.55, 0], [0, 0], [0, bd.yMax], [-0.55, bd.yMax]], { fill: ctx.theme.dark ? '#7a4a3a' : '#c98b6b', alpha: 0.75 });
-          for (let y = BRICK_UNITS; y < bd.yMax; y += BRICK_UNITS) plot.segment([-0.55, y], [0, y], { color: ctx.theme.bg, width: 1, alpha: 0.6 });
+        // Himmel und Wiese, dann die Hauswand links (Ziegelfoto, sonst gezeichnet mit Fugen)
+        ladderScene(g, ctx.theme, plot.rect, plot.py(0), ctx.images.get('sky'));
+        const wallTop = Math.min(bd.yMax - 0.25, a + 0.6);
+        if (!drawBrickWall(bd.xMin, wallTop)) {
+          plot.polygon([[bd.xMin, 0], [0, 0], [0, wallTop], [bd.xMin, wallTop]], { fill: ctx.theme.dark ? '#7a4a3a' : '#c98b6b', alpha: 1 });
+          for (let y = BRICK_UNITS; y < wallTop; y += BRICK_UNITS) plot.segment([bd.xMin, y], [0, y], { color: ctx.theme.bg, width: 1, alpha: 0.6 });
         }
-        plot.segment([0, 0], [0, bd.yMax], { color: ctx.theme.text, width: 1.5 });
-        plot.polygon([[0, 0], [b, 0], [0, a]], { fill: col.tri, alpha: 0.12 });
+        // Dachkante
+        plot.polygon([[bd.xMin, wallTop], [0.14, wallTop], [0.14, wallTop + 0.16], [bd.xMin, wallTop + 0.16]], { fill: ctx.theme.dark ? '#3a4252' : '#59627a', alpha: 1 });
+        plot.segment([0, 0], [0, wallTop], { color: ctx.theme.text, width: 1.5 });
+        plot.polygon([[0, 0], [b, 0], [0, a]], { fill: col.tri, alpha: 0.2 });
         // Leiter: zwei Holme und Sprossen
         const len = c;
         const ux = -b / len;
@@ -780,7 +751,7 @@ export default defineSimulation({
           }
         }
         rightAngle([0, 0], [1, 0], [0, 1]);
-        plot.text(-0.55, a / 2, `a = ${lenLabel(a, unit)}`, { size: 14, weight: '600', color: col.a, align: 'right', baseline: 'middle', offset: [-8, 0] });
+        plot.text(0, a / 2, `a = ${lenLabel(a, unit)}`, { size: 14, weight: '600', color: col.a, align: 'right', baseline: 'middle', offset: [-10, 0] });
         plot.text(b / 2, 0, `b = ${lenLabel(b, unit)}`, { size: 14, weight: '600', color: col.b, align: 'center', baseline: 'top', offset: [0, 8] });
         plot.text(b / 2, a / 2, cText, { size: 15, weight: 'bold', color: col.c, align: 'left', baseline: 'bottom', offset: [26, -10] });
         plot.segment([0, 0], [0, a], { color: col.a, width: 3 });
@@ -791,6 +762,10 @@ export default defineSimulation({
         const sx1 = plot.px(b);
         const sy1 = plot.py(0);
         const monitorImg = ctx.images.get('monitor');
+        // Schreibtisch vor der Wand: Tischkante dort, wo der Monitorfuß steht
+        const tw = sx1 - sx0;
+        const foot = sy1 + 15 * Math.max(0.9, Math.min(1.6, (tw / 713) * 1.4)) + 142 * Math.min(tw / 713, Math.max(0, plot.py(-1.4) - sy1 - 14) / 142);
+        screenScene(g, ctx.theme, plot.rect, monitorImg ? foot : plot.py(-1.08), ctx.images.get('desk'));
         // Foto: Bildfläche genau auf dem Rechteck b × a, Rahmen außen herum, Fuß darunter
         const framed = !!monitorImg && drawMonitor(g, monitorImg, sx0, sy0, sx1, sy1, plot.py(-1.4) - sy1);
         if (!framed) {
@@ -819,13 +794,13 @@ export default defineSimulation({
         plot.segment([0, 0], [b, 0], { color: col.b, width: 3 });
         plot.segment([b, 0], [b, a], { color: col.a, width: 3 });
         rightAngle([b, 0], [-1, 0], [0, 1]);
-        const inch = (c * k) / 2.54;
-        // Oben links in der leeren Bildhälfte über der Diagonale, zweizeilig (passt auch auf schmalen Bildschirmen in den Monitor)
-        const cText = { size: 15, weight: 'bold', color: '#ffffff', align: 'left', baseline: 'top', halo: false } as const;
-        if (p.numbers) {
-          plot.text(0, a, `c ${fmt.approx(c * k, 1)} cm`, { ...cText, offset: [10, 10] });
-          plot.text(0, a, `${fmt.approx(inch, 1)} ${ctx.t('inch')}`, { ...cText, offset: [10, 30] });
-        } else plot.text(0, a, 'c = ?', { ...cText, offset: [10, 10] });
+        // Oben links in der leeren Bildhälfte über der Diagonale (Zoll und Rechenweg stehen in der Karte)
+        const onScreen = { size: 15, weight: 'bold', color: '#ffffff', align: 'left', baseline: 'top', halo: false, offset: [10, 10] } as const;
+        const label = p.numbers ? `c ${fmt.approx(c * k, 1)} cm` : 'c = ?';
+        g.font = `bold 15px ${ctx.theme.font}`;
+        // Sehr schmaler Bildschirm: Beschriftung links daneben statt über den Rand hinaus
+        if (g.measureText(label).width + 16 < sx1 - sx0) plot.text(0, a, label, onScreen);
+        else plot.text(0, a / 2, label, { size: 15, weight: 'bold', color: col.c, align: 'right', baseline: 'middle', offset: [-20, 0] });
         plot.text(b * 0.2, -0.25, `b = ${fmt.num(b * k)} cm`, { size: 14, weight: '600', color: col.b, align: 'center', baseline: 'top', offset: [0, 6] });
         plot.text(b + 0.25, a / 2, `a = ${fmt.num(a * k)} cm`, { size: 14, weight: '600', color: col.a, align: 'left', baseline: 'middle', offset: [6, 0] });
       } else if (p.ex === 'coord') {
@@ -847,7 +822,8 @@ export default defineSimulation({
         plot.text(R[0], (R[1] + Q[1]) / 2, `Δy = ${fmt.num(a)}`, { size: 13, weight: '600', color: col.a, align: 'left', baseline: 'middle', offset: [8, 0] });
         plot.text((P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2, p.numbers ? `d ${fmt.approx(c)}` : 'd = ?', { size: 15, weight: 'bold', color: col.c, align: 'right', baseline: 'bottom', offset: [-10, -6] });
       } else {
-        // Wiese mit Mähstreifen
+        // Wiese von oben mit Bäumen ringsum und Mähstreifen
+        fieldScene(g, ctx.theme, plot.rect, { x: sx(0), y: plot.py(a), w: sx(b) - sx(0), h: plot.py(0) - plot.py(a) });
         const grass = ctx.theme.dark ? '#2f5a35' : '#7cc47f';
         plot.polygon([[0, 0], [b, 0], [b, a], [0, a]], { fill: grass, alpha: 0.85 });
         for (let x = 0.5; x < b; x += 0.5) plot.segment([x, 0], [x, a], { color: ctx.theme.dark ? '#3c6b42' : '#91d093', width: 6, alpha: 0.5 });
@@ -863,18 +839,7 @@ export default defineSimulation({
         plot.text(b, a / 2, `a = ${fmt.num(a * k)} m`, { size: 14, weight: '600', color: col.a, align: 'left', baseline: 'middle', offset: [10, 0] });
         const cc = c * k;
         plot.text(b / 2, a / 2, p.numbers ? `c ${fmt.approx(cc, 1)} m` : 'c = ?', { size: 15, weight: 'bold', color: col.c, align: 'right', baseline: 'bottom', offset: [-16, -14] });
-        if (p.numbers) {
-          plot.text(b / 2, a, `${ctx.t('saving')}: ${fmt.num((a + b) * k)} m − ${fmt.num(cc, 1)} m ${fmt.approx((a + b) * k - cc, 1)} m`, { size: 13, weight: '600', color: ctx.theme.text, align: 'center', baseline: 'bottom', offset: [0, -8] });
-        }
       }
-    }
-
-    function drawApplyStrip(): void {
-      const r = stripRect();
-      cardBox(r);
-      const { lines, size } = fitText(r, applyQuestion(), 3);
-      const total = lines.length * size * 1.3;
-      cardText(r, lines, r.y + (r.h - total) / 2, size, ctx.theme.text);
     }
 
     /* ───────────── Pythagoreische Tripel ───────────── */
@@ -914,35 +879,30 @@ export default defineSimulation({
         plot.text(a / 2, 0, `a = ${fmt.num(a)}`, { size: 13, weight: '600', color: col.a, align: 'center', baseline: 'top', offset: [0, 18] });
         plot.text(a, Math.min(b / 2, 3), `b = ${fmt.num(b)}`, { size: 13, weight: '600', color: col.b, align: 'left', baseline: 'middle', offset: [8, 0] });
       }
-      // Legende oben links
-      const lx = plot.px(0) + 10;
-      const ly = Math.max(plot.rect.y + 4, plot.py(N) - 58);
+    }
+
+    /** Legende der Gitterpunkte (in der Karte). */
+    function legend(r: Rect): void {
       const g = surface.g;
+      const col = colors();
       g.save();
-      g.font = `600 12px ${ctx.theme.font}`;
-      const showTitle = g.measureText(ctx.t('legend')).width + 30 < surface.width - lx;
-      const w = Math.max(showTitle ? g.measureText(ctx.t('legend')).width : 0, 170) + 20;
-      const lh = showTitle ? 50 : 30;
-      const ly2 = showTitle ? ly : ly + 20;
-      cardBox({ x: lx, y: ly2, w, h: lh });
-      g.fillStyle = ctx.theme.text;
+      g.font = `500 12px ${ctx.theme.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
-      if (showTitle) g.fillText(ctx.t('legend'), lx + 10, ly + 14);
-      g.font = `normal 12px ${ctx.theme.font}`;
+      const y = r.y + r.h / 2;
       g.fillStyle = col.ok;
       g.beginPath();
-      g.arc(lx + 16, ly + 35, 4.5, 0, Math.PI * 2);
+      g.arc(r.x + 5, y, 4.5, 0, Math.PI * 2);
       g.fill();
       g.fillStyle = ctx.theme.text;
-      g.fillText(ctx.t('primitive'), lx + 26, ly + 35);
-      const x2 = lx + 36 + g.measureText(ctx.t('primitive')).width + 14;
+      g.fillText(ctx.t('primitive'), r.x + 15, y);
+      const x2 = r.x + 15 + g.measureText(ctx.t('primitive')).width + 18;
       g.strokeStyle = col.c;
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(x2, ly + 35, 4, 0, Math.PI * 2);
+      g.arc(x2, y, 4, 0, Math.PI * 2);
       g.stroke();
-      g.fillText(ctx.t('multiple'), x2 + 10, ly + 35);
+      g.fillText(ctx.t('multiple'), x2 + 10, y);
       g.restore();
     }
 
@@ -995,14 +955,129 @@ export default defineSimulation({
       });
     }
 
-    function drawQuizStrip(): void {
-      const r = stripRect();
-      cardBox(r);
+    /* ───────────── Karten je Darstellung ───────────── */
+
+    function cards(narrow: boolean): Card[] {
+      const col = colors();
+      const { a, b } = p;
+      const show = p.numbers;
+      const n2 = (v: number) => fmt.num(v);
+      const accent = col.c;
+
+      if (p.mode === 'squares') {
+        const c = Math.hypot(a, b);
+        const rows: Row[] = [{ text: keep('a² + b² = c²'), big: true }];
+        if (show) {
+          rows.push({ text: keep(`${n2(a)}² + ${n2(b)}² = ${n2(a * a)} + ${n2(b * b)} = ${n2(a * a + b * b)}`) });
+          rows.push({ text: keep(`c = √${n2(a * a + b * b)} ${fmt.approx(c)}`), bold: true, color: col.c });
+        } else rows.push({ text: 'c = √(a² + b²) = ?', color: col.c });
+        return [balanceCard(ctx.t('calcTitle'), c * c, rows, accent), { title: ctx.t('theoremTitle'), color: col.tri, rows: [{ text: ctx.t('theorem') }], optional: true }];
+      }
+
+      if (p.mode === 'angle') {
+        const c = thirdSide(a, b, p.gam);
+        const kind = classify(a, b, c, 1e-6);
+        const rows: Row[] = show
+          ? [
+              { label: 'a² + b²', text: keep(`= ${n2(a * a + b * b)}`) },
+              { label: 'c²', text: keep(fmt.approx(c * c)), color: col.c, bold: true },
+            ]
+          : [];
+        const kindCard: Card = {
+          title: ctx.t('kindTitle'),
+          color: kind === 'right' ? col.ok : col.tri,
+          rows: [
+            { text: `γ = ${fmt.num(p.gam, 0)}°`, big: true },
+            { text: ctx.t(kind), bold: true, color: kind === 'right' ? col.ok : ctx.theme.text },
+          ],
+        };
+        return [balanceCard(ctx.t('compareTitle'), c * c, rows, accent), kindCard, ...(narrow ? [] : [{ title: ctx.t('converseTitle'), color: col.b, rows: [{ text: ctx.t('proofAngle').replace(/^[^:]*: (.)/, (_, first: string) => first.toUpperCase()) }], optional: true }])];
+      }
+
+      if (p.mode === 'puzzle') {
+        const t = progress();
+        const now = t < 0.02 ? 0 : t > 0.98 ? 2 : 1;
+        const steps: Row[] = [1, 2, 3].map((i) => ({
+          label: `${i}.`,
+          text: ctx.t(`step${i}`),
+          muted: i - 1 !== now,
+          bold: i - 1 === now,
+          gap: i > 1 ? 4 : 0,
+        }));
+        const rows: Row[] = [
+          { text: keep('(a + b)² = 4 · ½ab + c²'), muted: now === 2 },
+          { text: keep('(a + b)² = 4 · ½ab + a² + b²'), muted: now !== 2 },
+          { text: keep('c² = a² + b²'), big: true, color: col.c, gap: 4 },
+        ];
+        if (show) rows.push({ text: keep(`${n2((a + b) ** 2)} = ${n2(2 * a * b)} + ${n2(a * a + b * b)}`), muted: true });
+        const eq: Card = { title: ctx.t('eqTitle'), color: col.c, rows };
+        const list: Card = { title: ctx.t('stepsTitle'), color: col.tri, rows: narrow ? [steps[now]!] : steps };
+        return [list, eq];
+      }
+
+      if (p.mode === 'apply') {
+        const k = scaleOf();
+        const unit = unitOf();
+        const u = unit ? ` ${unit}` : '';
+        const A = a * k;
+        const B = b * k;
+        const c = Math.hypot(A, B);
+        const name = p.ex === 'coord' ? 'd' : 'c';
+        const rows: Row[] = [{ text: keep(`${name}² = a² + b²`) }];
+        if (show) {
+          rows.push({ text: keep(`${name}² = ${n2(A)}² + ${n2(B)}² = ${n2(A * A + B * B)}`) });
+          rows.push({ text: keep(`${name} = √${n2(A * A + B * B)} ${fmt.approx(c)}${u}`), big: true, color: col.c });
+          if (p.ex === 'screen') rows.push({ text: keep(`${fmt.approx(c / 2.54, 1)} ${ctx.t('inch')}`), color: col.c, bold: true });
+          if (p.ex === 'field') rows.push({ label: `${ctx.t('saving')}:`, text: keep(`${n2(A + B)} m − ${fmt.num(c, 1)} m ${fmt.approx(A + B - c, 1)} m`), gap: 4 });
+        } else rows.push({ text: `${name} = √(a² + b²) = ?`, big: true, color: col.c });
+        return [
+          { title: ctx.t('taskTitle'), color: col.tri, rows: [{ text: applyQuestion() }] },
+          { title: ctx.t('workTitle'), color: col.c, rows },
+        ];
+      }
+
+      if (p.mode === 'triples') {
+        const A = p.ta;
+        const B = p.tb;
+        const s = A * A + B * B;
+        const cInt = integerHypotenuse(A, B);
+        const rows: Row[] = [{ label: 'P', text: keep(`(${n2(A)} | ${n2(B)})`), bold: true }];
+        let div = 1;
+        for (let x = A, y = B; y; ) [x, y] = [y, x % y], (div = x);
+        if (A === B) div = A;
+        if (show) {
+          rows.push({ text: keep(`${n2(A)}² + ${n2(B)}² = ${n2(s)}`) });
+          rows.push({ text: keep(cInt !== null ? `c = √${n2(s)} = ${n2(cInt)}` : `c = √${n2(s)} ${fmt.approx(Math.sqrt(s))}`), big: true, color: col.c });
+          rows.push({ text: ctx.t(cInt !== null ? 'isTriple' : 'noTriple'), bold: true, color: cInt !== null ? col.ok : ctx.theme.muted });
+          if (cInt !== null) rows.push({ text: div === 1 ? ctx.t('primitive') : tr('multipleOf', { k: div, t: keep(`(${A / div} | ${B / div} | ${cInt / div})`) }), muted: true });
+        } else rows.push({ text: 'c = √(a² + b²) = ?', color: col.c });
+        const list: Card = { title: ctx.t('listTitle'), color: col.ok, rows: [], optional: true };
+        if (show) {
+          const lo = cInt !== null ? [A / div, B / div].sort((x, y) => x - y).join('|') : '';
+          for (const q of triples.filter((q) => q.primitive && q.a < q.b)) {
+            const hit = `${q.a}|${q.b}` === lo;
+            list.rows!.push({ text: keep(`(${q.a} | ${q.b} | ${q.c})`), bold: hit, color: hit ? col.ok : undefined });
+          }
+        }
+        const points: Card = { title: ctx.t('legendPoint'), color: col.c, figure: { height: () => 18, paint: legend }, optional: true };
+        return [{ title: ctx.t('tripleTitle'), color: col.c, rows }, ...(show ? [list] : []), points];
+      }
+
       const fb = quizFeedback();
-      const { lines, size } = fitText(r, quizText(), fb ? 2 : 3);
-      let y = r.y + 10;
-      y = cardText(r, lines, y, size, ctx.theme.text);
-      if (fb) cardText(r, wrap(fb.text, r.w - 24, `600 ${size}px ${ctx.theme.font}`).slice(0, 1), y + 2, size, fb.color, '600');
+      const task: Card = { title: tr('quizTitle', { q: p.q }), color: col.c, rows: [{ text: quizText().replace(/^[^:]*: /, ''), big: true }] };
+      const out: Card[] = [task];
+      if (fb) out.push({ title: ctx.t('tipTitle'), color: fb.color, rows: [{ text: fb.text, color: fb.color, bold: true }] });
+      else out.push({ title: ctx.t('tipTitle'), color: ctx.theme.muted, rows: [{ text: ctx.t('emptyMsg'), muted: true }], optional: true });
+      if (quizState?.ok && show) {
+        const { a: qa, b: qb, c: qc } = quiz;
+        const f2 = (v: number) => fmt.num(v, 2);
+        const rows: Row[] =
+          quiz.find === 'c'
+            ? [{ text: 'c² = a² + b²' }, { text: keep(`c² = ${f2(qa)}² + ${f2(qb)}² = ${f2(qa * qa + qb * qb)}`) }, { text: keep(`c ${fmt.approx(qc)} cm`), bold: true, color: col.c }]
+            : [{ text: 'b² = c² − a²' }, { text: keep(`b² = ${f2(qc)}² − ${f2(qa)}² = ${f2(qc * qc - qa * qa)}`) }, { text: keep(`b ${fmt.approx(qb)} cm`), bold: true, color: col.b }];
+        out.push({ title: ctx.t('solutionTitle'), color: col.ok, rows });
+      }
+      return out;
     }
 
     function newQuiz(): void {
@@ -1106,9 +1181,8 @@ export default defineSimulation({
         else if (p.mode === 'quiz') drawQuiz();
         else drawSquares();
         plot.end();
-        if (p.mode === 'angle') drawAngleStrip();
-        else if (p.mode === 'apply') drawApplyStrip();
-        else if (p.mode === 'quiz') drawQuizStrip();
+        const lay = split(surface.width, surface.height);
+        drawCards(surface.g, ctx.theme, lay.col, cards(!lay.wide));
         if (tween.running || pop.running) ctx.requestRender();
       },
 

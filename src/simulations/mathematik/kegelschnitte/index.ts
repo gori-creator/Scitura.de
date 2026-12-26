@@ -40,6 +40,7 @@ import {
   type Kind,
   type Pt,
 } from './model';
+import { drawCases } from './cases';
 
 const L = (de: string, en: string) => ({ de, en });
 type Loc = { de: string; en: string };
@@ -1187,6 +1188,21 @@ export default defineSimulation({
       capLines.forEach((ln, i) => text(g, ln, R.x + R.w / 2, y + h + 12 + i * (capSize + 4), { font: `500 ${capSize}px ${t.font}`, color: t.muted }));
     }
 
+    /** Fallübersicht unter dem Text: bei der allgemeinen Gleichung und in der Übung. */
+    function drawOverview(g: CanvasRenderingContext2D, R: Rect): void {
+      if (p.mode !== 'general' && p.mode !== 'quiz') return;
+      const names = { circle: KIND_NAMES.circle[ctx.lang], ellipse: KIND_NAMES.ellipse[ctx.lang], parabola: KIND_NAMES.parabola[ctx.lang], hyperbola: KIND_NAMES.hyperbola[ctx.lang] };
+      let active: Kind | null;
+      if (p.mode === 'quiz') active = task.kind; // die Art steht auch in den Messwerten, die Brennpunkte bleiben offen
+      else {
+        const k = classifyGeneral(gen()).kind;
+        active = k === 'circle' || k === 'ellipse' || k === 'parabola' || k === 'hyperbola' ? k : null;
+      }
+      const notes = p.mode === 'general' ? { circle: 'B² − 4AC < 0', ellipse: 'B² − 4AC < 0', parabola: 'B² − 4AC = 0', hyperbola: 'B² − 4AC > 0' } : undefined;
+      const top = cardEnd + 6;
+      drawCases(g, th(), { x: R.x + 12, y: top, w: R.w - 24, h: R.y + R.h - 12 - top }, { names, notes, active, color: COL.curve() });
+    }
+
     function drawCardBody(g: CanvasRenderingContext2D, R: Rect): void {
       const t = th();
       drawCard(g, R, t, COL.curve());
@@ -1494,6 +1510,7 @@ export default defineSimulation({
         }
         drawCardBody(g, R.card);
         drawEveryday(g, R.card);
+        drawOverview(g, R.card);
         if (trace.running || (p.mode === 'orbit' && !reduced)) ctx.requestRender();
       },
       destroy: () => surface.destroy(),
