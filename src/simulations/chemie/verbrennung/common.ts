@@ -124,8 +124,35 @@ export function paragraph(v: View, s: string, x: number, y: number, width: numbe
  */
 export function statusLine(v: View, r: Rect, s: string, color: string | undefined, draw = true): number {
   const lines = wrap(v, s, r.w - 28, 12.5, 650).slice(0, 2);
-  if (draw) lines.forEach((ln, i) => label(v, ln, r.x + 14, r.y + r.h - 16 - (lines.length - 1 - i) * 16, { size: 12.5, weight: 650, color }));
+  if (draw) {
+    const w = Math.max(...lines.map((ln) => measure(v, ln, 12.5, 650)));
+    const h = lines.length * 16 + 6;
+    backing(v, { x: r.x + 8, y: r.y + r.h - 16 - (lines.length - 1) * 16 - 11, w: w + 12, h });
+    lines.forEach((ln, i) => label(v, ln, r.x + 14, r.y + r.h - 16 - (lines.length - 1 - i) * 16, { size: 12.5, weight: 650, color }));
+  }
   return lines.length;
+}
+
+/** Deckender Grund für Schrift auf dem Foto */
+export function backing(v: View, r: Rect): void {
+  const g = v.g;
+  g.save();
+  roundRect(g, r.x, r.y, r.w, r.h, 7);
+  g.fillStyle = withAlpha(v.th.bg, 0.94);
+  g.fill();
+  g.strokeStyle = withAlpha(v.th.text, 0.14);
+  g.lineWidth = 1;
+  g.stroke();
+  g.restore();
+}
+
+/** Beschriftung auf einer Plakette, mittig um `y` */
+export function plaque(v: View, s: string, x: number, y: number, o: { size?: number; color?: string; align?: CanvasTextAlign; weight?: number | string } = {}): void {
+  const size = o.size ?? 11;
+  const w = measure(v, s, size, o.weight) + 12;
+  const left = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w + 6 : x - 6;
+  backing(v, { x: left, y: y - size / 2 - 4, w, h: size + 8 });
+  label(v, s, x, y, { ...o, size });
 }
 
 export function card(v: View, r: Rect, accent?: string): void {
