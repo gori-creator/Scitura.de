@@ -434,13 +434,33 @@ export function drawStopwatch(g: CanvasRenderingContext2D, t: ArtTheme, cx: numb
  * verschiebbarer Steg bei `x1`, Saite weiter bis zum Stimmwirbel am rechten Ende.
  * `bh` ist die Brettbreite (Höhe im Bild). Die schwingende Saite zeichnet der Aufrufer.
  */
-export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, xEnd: number, cy: number, bh: number, photo?: HTMLImageElement | null): void {
+export function drawMonochord(g: CanvasRenderingContext2D, t: ArtTheme, x0: number, x1: number, xEnd: number, cy: number, bh: number, depth: number, photo?: HTMLImageElement | null): void {
   const left = x0 - 26;
   const right = xEnd + 34;
   const top = cy - bh / 2;
+  monochordSide(g, t, left, right, top + bh, depth);
   if (photo) monochordPhoto(g, t, photo, left, right, top, bh);
   else monochordDrawn(g, t, x0, xEnd, cy, left, right, top, bh);
   monochordFittings(g, t, x0, x1, xEnd, cy, bh);
+}
+
+/** Seitenwand und Füße unter der Decke: macht aus dem Brett einen Holzkasten. */
+function monochordSide(g: CanvasRenderingContext2D, t: ArtTheme, left: number, right: number, y: number, depth: number): void {
+  g.save();
+  softShadow(g, t.dark, 18, 8);
+  g.fillStyle = t.dark ? '#3c2918' : '#6e4a27';
+  for (const fx of [left + 18, right - 46]) {
+    roundRect(g, fx, y + depth - 6, 28, 14, 4);
+    g.fill();
+  }
+  const side = g.createLinearGradient(0, y, 0, y + depth);
+  side.addColorStop(0, t.dark ? '#7a5533' : '#b9854c');
+  side.addColorStop(0.25, t.dark ? '#64442a' : '#a06c39');
+  side.addColorStop(1, t.dark ? '#46301d' : '#80552d');
+  g.fillStyle = side;
+  roundRect(g, left, y - 16, right - left, depth + 16, 10);
+  g.fill();
+  g.restore();
 }
 
 /**
