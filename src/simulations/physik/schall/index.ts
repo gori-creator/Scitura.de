@@ -1461,6 +1461,28 @@ export default defineSimulation({
     /* Ansicht 6: Schwebung                                            */
     /* -------------------------------------------------------------- */
 
+    /** Sehr dichte Schwingung: je halbe Pixelspalte vom kleinsten bis zum größten Wert. */
+    function traceBand(g: CanvasRenderingContext2D, r: Rect, fn: (t: number) => number, span: number, color: string): void {
+      const step = 0.5;
+      const sub = 16;
+      g.save();
+      g.fillStyle = color;
+      g.globalAlpha = 0.85;
+      for (let x = 0; x < r.w; x += step) {
+        let lo = Infinity;
+        let hi = -Infinity;
+        // Fenster von 2,5 px: Bei sehr dichten Tönen enthält jede Spalte eine ganze Schwingung
+        for (let k = 0; k <= sub; k++) {
+          const v = fn(((x + (k / sub - 0.5) * 2.5) / r.w) * span);
+          lo = Math.min(lo, v);
+          hi = Math.max(hi, v);
+        }
+        const mid = r.y + r.h / 2;
+        g.fillRect(r.x + x, mid - hi * r.h * 0.42, step, Math.max(1.2, (hi - lo) * r.h * 0.42));
+      }
+      g.restore();
+    }
+
     function drawBeat(g: CanvasRenderingContext2D, R: Rect): void {
       drawCard(g, R, th());
       const t = th();
@@ -1476,7 +1498,11 @@ export default defineSimulation({
       const span = p.df > 0 ? clamp(2.5 / p.df, 0.05, 1.5) : 0.25;
       // verschoben, damit die Kurve wandert
       const off = (simT * 0.25) % (p.df > 0 ? 1 / p.df : 1);
-      trace(g, bot, (tt) => 0.95 * twoTones(f1, f2, tt + off), span, '#7dffa0', 1.2);
+      const both = (tt: number) => 0.95 * twoTones(f1, f2, tt + off);
+      // Weniger als 8 px je Schwingung: Eine Linie würde durch das Abtasten falsche Muster zeigen,
+      // deshalb je Spalte die ganze Spanne füllen (wie auf einem echten Oszilloskop)
+      if (bot.w / (span * f2) < 8) traceBand(g, bot, both, span, '#7dffa0');
+      else trace(g, bot, both, span, '#7dffa0', 1.2);
       if (p.df > 0) {
         trace(g, bot, (tt) => 0.95 * Math.abs(Math.cos(Math.PI * p.df * (tt + off))), span, 'rgba(255,210,122,0.9)', 2, [6, 4]);
         trace(g, bot, (tt) => -0.95 * Math.abs(Math.cos(Math.PI * p.df * (tt + off))), span, 'rgba(255,210,122,0.9)', 2, [6, 4]);
