@@ -1,5 +1,6 @@
 import {
   defineSimulation,
+  drawCard,
   seededRandom,
   drawImageFit,
   ease,
@@ -173,6 +174,8 @@ export default defineSimulation({
       times: '{k}-mal „{event}“',
       unknown: 'unbekannt (einblendbar unter „Anzeige“)',
       bars: 'Relative Häufigkeiten',
+      previewBars: 'blass: erwartet (Vorschau)',
+      noThrows: 'noch keine Würfe',
       chartY: 'h',
       // Zeilenumbruch nur bei schmaler Fläche, sonst Leerzeichen
       start: 'Werfen,\num zu beginnen',
@@ -201,6 +204,8 @@ export default defineSimulation({
       times: '“{event}” {k} times',
       unknown: 'unknown (can be shown under “Display”)',
       bars: 'Relative frequencies',
+      previewBars: 'pale: expected (preview)',
+      noThrows: 'no throws yet',
       chartY: 'h',
       start: 'Throw\nto start',
       ghost: 'Example run – your throws replace it',
@@ -568,7 +573,8 @@ export default defineSimulation({
       }
     }
 
-    function drawObject(r: Rect): void {
+    /** Tischplatte als Unterlage, liefert ihre Fläche. */
+    function drawTable(r: Rect): Rect {
       const g = surface.g;
       const inset = 10;
       const box: Rect = { x: r.x + inset, y: r.y + inset, w: r.w - inset * 2, h: r.h - inset * 2 };
@@ -590,7 +596,23 @@ export default defineSimulation({
         g.fillRect(box.x, box.y, box.w, box.h);
       }
       g.restore();
+      return box;
+    }
 
+    /** Übung: Gegenstand der Aufgabe auf dem Tisch. */
+    function drawQuizObject(r: Rect): void {
+      const box = drawTable(r);
+      const cx = box.x + box.w / 2;
+      const cy = box.y + box.h / 2;
+      const size = Math.min(box.w, box.h) * 0.5;
+      if (task.exp === 'die') drawDie(cx, cy, size, task.face, 0, false);
+      else if (task.exp === 'coin') drawCoin(cx, cy, size, 1, 1, false);
+      else drawTack(cx, cy, size, 0, 0, false);
+    }
+
+    function drawObject(r: Rect): void {
+      const g = surface.g;
+      const box = drawTable(r);
       const cx = box.x + box.w / 2;
       const cy = box.y + box.h / 2;
       const size = Math.min(box.w, box.h) * 0.5;
@@ -635,10 +657,20 @@ export default defineSimulation({
       const labels = outcomeLabels();
       const pr = probs();
       const rel = counts.map((c) => (n ? c / n : 0));
-      const top = r.y + 46;
-      const bottom = r.y + r.h - 30;
+      // Karte mit Überschrift (farbiger Punkt) und aktuellem Stand
+      const card: Rect = { x: r.x + 6, y: r.y + 2, w: r.w - 12, h: r.h - 8 };
+      drawCard(g, card, theme, theme.series[0]!);
+      const top = r.y + 58;
+      const bottom = r.y + r.h - 32;
+      const preview = !n && p.showP && !ctx.hidden;
       const maxValue = Math.min(1, Math.max(0.25, ...rel, ...(p.showP ? pr : [0])) * 1.2);
-      text(g, ctx.t('bars'), r.x + r.w / 2, r.y + 14, { font: `700 12px ${theme.font}`, color: theme.muted });
+      g.fillStyle = theme.series[0]!;
+      g.beginPath();
+      g.arc(card.x + 15, card.y + 16, 4.5, 0, Math.PI * 2);
+      g.fill();
+      text(g, ctx.t('bars'), card.x + 25, card.y + 16, { font: `700 13px ${theme.font}`, color: theme.text, align: 'left' });
+      const state = n ? `n = ${fmt.num(n, 0)} · h = ${fmt.num(k / n, 3)}` : ctx.t(preview ? 'previewBars' : 'noThrows');
+      text(g, state, card.x + 25, card.y + 34, { font: `500 12px ${theme.font}`, color: theme.muted, align: 'left' });
       const slot = (r.w - 24) / labels.length;
       // Prozentangaben bei schmalen Balken kleiner setzen, damit sie sich nicht überlappen
       const pctSize = Math.max(8, Math.min(11, slot / 3.2));
@@ -650,6 +682,19 @@ export default defineSimulation({
         g.fillStyle = isEvent ? theme.series[0]! : withAlpha(theme.muted, 0.45);
         roundRect(g, x, bottom - h, w, Math.max(h, 0.5), 4);
         g.fill();
+        if (preview) {
+          // blasse Vorschau der erwarteten Häufigkeit
+          const ph = ((bottom - top) * pr[i]!) / maxValue;
+          g.save();
+          g.fillStyle = withAlpha(theme.series[2]!, 0.16);
+          g.strokeStyle = withAlpha(theme.series[2]!, 0.7);
+          g.lineWidth = 1.2;
+          g.setLineDash([3, 3]);
+          roundRect(g, x, bottom - ph, w, ph, 4);
+          g.fill();
+          g.stroke();
+          g.restore();
+        }
         if (p.showP) {
           const py = bottom - ((bottom - top) * pr[i]!) / maxValue;
           g.strokeStyle = theme.series[2]!;
@@ -708,9 +753,16 @@ export default defineSimulation({
       const pv = eventProb();
       const hs = n ? runK.map((kk) => kk / n) : [];
       const narrow = surface.width < 700;
+      for (const part of [obj, bars]) drawCard(g, { x: part.x + 6, y: part.y + 4, w: part.w - 12, h: part.h - 10 }, theme, theme.series[0]!);
       text(g, narrow ? eventName() : `${ctx.t('runs')}: ${eventName()}`, obj.x + obj.w / 2, obj.y + 24, { font: `700 ${narrow ? 13 : 14}px ${theme.font}`, color: theme.text });
       text(g, `n = ${fmt.num(n, 0)}`, obj.x + obj.w / 2, obj.y + obj.h * 0.45, { font: `800 ${Math.min(34, obj.w * 0.14)}px ${theme.font}`, color: theme.series[0]! });
-      if (n && p.showP) text(g, tr('inFunnel', { k: insideFunnel(hs, pv, n) }), obj.x + obj.w / 2, obj.y + obj.h * 0.68, { font: `600 13px ${theme.font}`, color: theme.series[2]! });
+      if (n && p.showP) {
+        // Am Handy zweizeilig („19 von 20“ / „im Trichter“), sonst stößt der Text an den Rand
+        const label = tr('inFunnel', { k: insideFunnel(hs, pv, n) });
+        const cut = label.lastIndexOf('20') + 2;
+        const lines = narrow ? [label.slice(0, cut), label.slice(cut).trim()] : [label];
+        lines.forEach((line, i) => text(g, line, obj.x + obj.w / 2, obj.y + obj.h * 0.68 + i * 17, { font: `600 13px ${theme.font}`, color: theme.series[2]! }));
+      }
       // Punktstreifen 0 … 1
       const x0 = bars.x + 20;
       const x1 = bars.x + bars.w - 20;
@@ -755,6 +807,7 @@ export default defineSimulation({
       const g = surface.g;
       const theme = ctx.theme;
       const fb = feedback();
+      drawCard(g, { x: r.x + 6, y: r.y + 6, w: r.w - 12, h: r.h - 14 }, theme, theme.series[3]!);
       let size = 16;
       const measure = () => {
         const a = wrapText(taskText(), r.w - 32, `600 ${size}px ${theme.font}`);
@@ -953,8 +1006,10 @@ export default defineSimulation({
         const { obj, bars } = layout(surface.width, surface.height);
         surface.begin();
         if (mode() === 'quiz') {
-          const left: Rect = surface.width >= 700 ? { x: obj.x, y: obj.y, w: obj.w, h: obj.h + bars.h } : { x: 0, y: 0, w: surface.width, h: obj.h };
-          drawQuizCard(left);
+          if (surface.width >= 700) {
+            drawQuizObject(obj);
+            drawQuizCard(bars);
+          } else drawQuizCard({ x: 0, y: 0, w: surface.width, h: obj.h });
           drawQuizChart();
           return;
         }
