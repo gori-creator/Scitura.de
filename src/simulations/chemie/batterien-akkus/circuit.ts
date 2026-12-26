@@ -114,7 +114,17 @@ export function drawCharger(g: CanvasRenderingContext2D, o: Box & { theme: Theme
   g.arc(lx, ly, Math.max(4, h * 0.06), 0, Math.PI * 2);
   g.fill();
   g.restore();
-  subText(g, o.lang === 'de' ? 'Ladegerät' : 'Charger', x + w / 2, y + h * 0.62, { size: Math.max(10, h * 0.09), family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+  const name = o.lang === 'de' ? 'Ladegerät' : 'Charger';
+  const ns = Math.max(11, h * 0.09);
+  g.save();
+  g.font = `700 ${ns}px ${t.font}`;
+  const nw = g.measureText(name).width + 14;
+  g.globalAlpha = 0.94;
+  g.fillStyle = t.bg;
+  roundRect(g, x + w / 2 - nw / 2, y + h * 0.62 - ns * 0.8, nw, ns * 1.6, 6);
+  g.fill();
+  g.restore();
+  subText(g, name, x + w / 2, y + h * 0.62, { size: ns, family: t.font, weight: 700, color: t.text });
   // Buchsen
   const by = y + h * 0.84;
   const plus = { x: x + w * 0.3, y: by };
@@ -380,8 +390,13 @@ export function drawCircuitScene(g: CanvasRenderingContext2D, o: SceneOptions): 
     const ih = img.height * s;
     g.drawImage(img, cx - iw / 2, cy - ih / 2, iw, ih);
     const R = 116 * s;
-    const lw = R * 1.5;
-    const lh = R * 0.7;
+    // Anzeige mindestens so groß, dass Wert und Einheit mit 11 px hineinpassen
+    let size = Math.max(11, Math.min(R * 0.45, (R * 1.5 - 8) / Math.max(3.4, value.length + unit.length * 0.7) * 1.45));
+    g.save();
+    g.font = `700 ${size}px ${t.font}`;
+    const lw = Math.max(R * 1.5, g.measureText(`${value} ${unit}`).width + 8);
+    g.restore();
+    const lh = Math.max(R * 0.7, size + 6);
     g.save();
     g.fillStyle = mixColor(t.series[2]!, '#ffffff', 0.82);
     roundRect(g, cx - lw / 2, cy - lh / 2, lw, lh, 4);
@@ -390,9 +405,8 @@ export function drawCircuitScene(g: CanvasRenderingContext2D, o: SceneOptions): 
     g.lineWidth = 1;
     g.stroke();
     g.restore();
-    const size = Math.min(lh * 0.62, (lw - 8) / Math.max(3.4, value.length + unit.length * 0.7) * 1.45);
     subText(g, `${value} ${unit}`, cx, cy + 1, { size, family: t.font, weight: 700, color: '#1c2530', baseline: 'middle' });
-    subText(g, label, cx, cy - ih / 2 - 8, { size: Math.max(10, ih * 0.1), family: t.font, weight: 600, color: t.text, baseline: 'middle', halo: t.bg, haloWidth: 3 });
+    subText(g, label, cx, cy - ih / 2 - 8, { size: Math.max(11, ih * 0.1), family: t.font, weight: 600, color: t.text, baseline: 'middle', halo: t.bg, haloWidth: 3 });
   }
   if (o.hydrometer) {
     drawHydrometer(g, {

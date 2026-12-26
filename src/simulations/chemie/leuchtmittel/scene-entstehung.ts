@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { formulaText, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wavelengthColor, zoomCircle, hash, type View } from './common';
-import { drawAtom, drawElectron, drawPhoton, drawTiles, glassEdge, glowColor, lightColor } from './devices';
+import { drawAtom, drawElectron, drawPhoton, drawTiles, glassEdge, pearPath, glowColor, lightColor } from './devices';
 import { colorName, filamentKelvin, HALOGEN_EQ, glowStage, HC, LED_MATERIALS, ledWavelength, phosphorLoss, photonEnergy, TUNGSTEN_MELT, VIS_MAX, VIS_MIN, wienPeak, type Localized } from './model';
 import { thermalStats } from './scene-spektrum';
 
@@ -140,18 +140,71 @@ function drawExperiment(v: View, r: Rect, s: EntstehungState): void {
 /** Temperatur in °C */
 const celsius = (k: number): number => k - 273.15;
 
-function drawWire(v: View, A: Rect, s: EntstehungState): void {
+/** Foto-Schlüssel der Glühlampe */
+const PART_PHOTO = 'gluehlampe';
+
+/**
+ * Foto der Glühlampe vor dunklem Glas. Die im Foto feste Farbe der Wendel wird
+ * entfärbt und mit der Glühfarbe neu getönt. Maße in Foto-Pixeln (512 × 640).
+ * Gibt das rechte Ende der Wendel zurück (Start der Lupenlinie).
+ */
+function drawPhotoBulb(v: View, img: CanvasImageSource & { width: number; height: number }, at: { x: number; y: number; h: number }, col: string, glow: number): { x: number; y: number } {
   const g = v.g;
-  const K = filamentKelvin(s.cu);
-  const col = glowColor(v, K);
-  const glow = Math.max(0, Math.min(1, (K - 700) / 2200));
-  const scaleH = 46;
-  const H = A.h - scaleH;
-  const narrow = A.w < 400;
-  const bulbR = Math.max(34, Math.min(A.w * (narrow ? 0.2 : 0.17), H * 0.36));
-  const bx = A.x + (narrow ? A.w * 0.26 : A.w * 0.27);
-  const by = A.y + H * 0.46;
-  // Glaskolben
+  const s = at.h / 640;
+  const x0 = at.x - 256 * s;
+  const y0 = at.y - 320 * s;
+  const px = (x: number) => x0 + x * s;
+  const py = (y: number) => y0 + y * s;
+  const coil = { x: px(255), y: py(178) };
+  g.save();
+  // Lichtschein um die Lampe
+  if (glow > 0) radialGlow(g, coil.x, coil.y, 300 * s, col, 0.55 * glow);
+  pearPath(g, px(255), py(16), 342 * s, 428 * s, 140 * s);
+  g.fillStyle = mixColor(v.th.bg, '#000000', 0.78);
+  g.fill();
+  g.drawImage(img, x0, y0, img.width * s * (512 / img.width), img.height * s * (640 / img.height));
+  // Foto-Glühen entfärben, dann in der Glühfarbe tönen
+  pearPath(g, px(255), py(16), 342 * s, 428 * s, 140 * s);
+  g.clip();
+  g.globalCompositeOperation = 'saturation';
+  g.fillStyle = '#808080';
+  g.fill();
+  g.globalCompositeOperation = 'multiply';
+  g.fillStyle = col;
+  g.fill();
+  g.globalCompositeOperation = 'source-over';
+  if (glow > 0) radialGlow(g, coil.x, coil.y, 170 * s, col, 0.45 * glow);
+  // Wendel
+  g.strokeStyle = col;
+  g.lineWidth = Math.max(2.5, 8 * s);
+  g.lineJoin = 'round';
+  g.shadowColor = glow > 0 ? col : 'transparent';
+  g.shadowBlur = 16 * glow;
+  g.beginPath();
+  for (let i = 0; i <= 14; i++) {
+    const x = px(194 + (122 * i) / 14);
+    const y = py(178 + (i % 2 ? -12 : 12));
+    if (i === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  g.stroke();
+  g.restore();
+  return { x: px(318), y: coil.y };
+}
+
+function radialGlow(g: CanvasRenderingContext2D, x: number, y: number, rad: number, col: string, alpha: number): void {
+  const grad = g.createRadialGradient(x, y, rad * 0.05, x, y, rad);
+  grad.addColorStop(0, withAlpha(col, alpha));
+  grad.addColorStop(1, withAlpha(col, 0));
+  g.fillStyle = grad;
+  g.beginPath();
+  g.arc(x, y, rad, 0, Math.PI * 2);
+  g.fill();
+}
+
+/** Ersatzgrafik ohne Foto */
+function drawDrawnBulb(v: View, bx: number, by: number, bulbR: number, col: string, glow: number): { x: number; y: number } {
+  const g = v.g;
   g.save();
   if (glow > 0) {
     const hg = g.createRadialGradient(bx, by, bulbR * 0.1, bx, by, bulbR * 1.6);
@@ -208,6 +261,23 @@ function drawWire(v: View, A: Rect, s: EntstehungState): void {
   }
   g.stroke();
   g.restore();
+  return { x: bx + (bulbR * 1.05) / 2, y: by - 6 };
+}
+
+function drawWire(v: View, A: Rect, s: EntstehungState): void {
+  const g = v.g;
+  const K = filamentKelvin(s.cu);
+  const col = glowColor(v, K);
+  const glow = Math.max(0, Math.min(1, (K - 700) / 2200));
+  const scaleH = 46;
+  const H = A.h - scaleH;
+  const narrow = A.w < 400;
+  const bulbR = Math.max(34, Math.min(A.w * (narrow ? 0.2 : 0.17), H * 0.36));
+  const bx = A.x + (narrow ? A.w * 0.26 : A.w * 0.27);
+  const by = A.y + H * 0.46;
+  // Glühlampe: Foto mit Glühfarbe, sonst gezeichneter Kolben
+  const img = v.image(PART_PHOTO);
+  const tip = img && img.width > 0 ? drawPhotoBulb(v, img, { x: bx, y: by, h: Math.min(H - 4, (A.w * (narrow ? 0.5 : 0.42)) / 0.8) }, col, glow) : drawDrawnBulb(v, bx, by, bulbR, col, glow);
   // Zoom: schwingende Atome
   const zr = Math.max(34, Math.min(A.w * 0.2, H * 0.44, 96));
   const zx = A.x + A.w - zr - (narrow ? 4 : A.w * 0.1);
@@ -235,7 +305,7 @@ function drawWire(v: View, A: Rect, s: EntstehungState): void {
         }
       }
     },
-    { x: bx + wl / 2, y: by - 6 },
+    tip,
     T(v, 'Wolframatome im Draht', 'tungsten atoms in the wire'),
   );
   // Temperaturleiste
@@ -284,8 +354,26 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
   const visCol = wavelengthColor(VIS_EX) ?? th.series[2]!;
   // Glasrohr mit Leuchtstoffschicht
   g.save();
+  // Metallkappen mit Kontaktstiften
+  for (const [x, dir] of [[tx0, -1], [tx1, 1]] as [number, number][]) {
+    const cap = g.createLinearGradient(0, ty + tubeH * 0.22, 0, ty + tubeH * 0.78);
+    cap.addColorStop(0, mixColor(th.muted, th.bg, 0.55));
+    cap.addColorStop(0.35, mixColor(th.muted, th.bg, 0.2));
+    cap.addColorStop(1, mixColor(th.muted, '#000000', 0.25));
+    g.fillStyle = cap;
+    roundRect(g, x - 5, ty + tubeH * 0.22, 10, tubeH * 0.56, 3);
+    g.fill();
+    g.fillRect(x + (dir < 0 ? -9 : 5), ty + tubeH * 0.46, 4, tubeH * 0.08);
+  }
   roundRect(g, tx0, ty, tx1 - tx0, tubeH, tubeH / 2.4);
   g.fillStyle = withAlpha(th.series[5]!, th.dark ? 0.1 : 0.06);
+  g.fill();
+  const bulge = g.createLinearGradient(0, ty, 0, ty + tubeH);
+  bulge.addColorStop(0, withAlpha(th.muted, 0.22));
+  bulge.addColorStop(0.18, 'rgba(255, 255, 255, 0)');
+  bulge.addColorStop(0.72, 'rgba(255, 255, 255, 0)');
+  bulge.addColorStop(1, withAlpha(th.muted, 0.3));
+  g.fillStyle = bulge;
   g.fill();
   g.strokeStyle = glassEdge(v);
   g.lineWidth = 2;
@@ -297,6 +385,9 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
   roundRect(g, tx0 + 22, ty + 4, tx1 - tx0 - 44, wallH, 3);
   g.fill();
   roundRect(g, tx0 + 22, ty + tubeH - 4 - wallH, tx1 - tx0 - 44, wallH, 3);
+  g.fill();
+  roundRect(g, tx0 + tubeH * 0.3, ty + tubeH * 0.14, tx1 - tx0 - tubeH * 0.6, Math.max(4, tubeH * 0.06), 3);
+  g.fillStyle = `rgba(255, 255, 255, ${th.dark ? 0.12 : 0.75})`;
   g.fill();
   g.restore();
   label(v, T(v, 'Glas', 'glass'), tx0 + 6, ty - 9, { size: 11.5, color: th.muted });
@@ -331,7 +422,8 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
   const active = 1;
   hgX.forEach((f, i) => {
     const x = tx0 + (tx1 - tx0) * f;
-    const y = cy + (i % 2 ? 14 : -10) * (tubeH / 100);
+    // drittes Atom tief, damit die UV-Beschriftung darüber Platz hat
+    const y = cy + [-10, 14, 20, -4][i]! * (tubeH / 100);
     const isActive = i === active;
     drawAtom(v, x, y, hgR, th.muted, 'Hg', isActive && (step === 2 || step === 3) ? 1 : 0);
   });
@@ -353,7 +445,8 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
     ex = ax - 30 - 6 * Math.sin(t * 2);
     ey = ay - 30;
   } else {
-    ex = ax - 50;
+    // zwischen dem ersten und dem aktiven Atom, damit es keines verdeckt
+    ex = tx0 + (tx1 - tx0) * ((hgX[0]! + hgX[active]!) / 2);
     ey = ay - 36;
   }
   drawElectron(v, ex, ey, 6.5);
@@ -369,7 +462,7 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
       g.stroke();
     }
     g.restore();
-    label(v, T(v, 'Stoß', 'collision'), eHit + 4, ay - 18, { size: 12, weight: 700, color: th.series[1], halo: true, align: 'center' });
+    label(v, T(v, 'Stoß', 'collision'), eHit + 4, ay - 23, { size: 12, weight: 700, color: th.series[1], halo: true, align: 'center' });
   }
   // UV-Photon vom Atom zur oberen Wand
   const wallTop = ty + 4 + wallH;
@@ -395,7 +488,7 @@ function drawTube(v: View, A: Rect, s: EntstehungState): void {
       g.stroke();
     }
     g.restore();
-    label(v, T(v, 'Wärme', 'heat'), px + 70, wallTop + 40, { size: 11.5, weight: 700, color: th.series[1], halo: true });
+    label(v, T(v, 'Wärme', 'heat'), Math.min(px + 70, tx1 - 22 - measure(v, T(v, 'Wärme', 'heat'), 11.5, 700)), wallTop + 40, { size: 11.5, weight: 700, color: th.series[1], halo: true });
   }
   // Energiestufen
   const ly = ty + tubeH + 28;
@@ -590,6 +683,14 @@ function drawLed(v: View, A: Rect, s: EntstehungState): void {
   g.beginPath();
   g.arc(px, yMid, pr, 0, Math.PI * 2);
   g.fillStyle = visible ? col : withAlpha(th.series[4]!, 0.4);
+  g.fill();
+  // Glanzlicht: Linse wirkt gewölbt
+  const gl = g.createRadialGradient(px - pr * 0.35, yMid - pr * 0.4, 1, px, yMid, pr);
+  gl.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+  gl.addColorStop(0.35, 'rgba(255, 255, 255, 0.15)');
+  gl.addColorStop(0.7, 'rgba(0, 0, 0, 0)');
+  gl.addColorStop(1, 'rgba(0, 0, 0, 0.28)');
+  g.fillStyle = gl;
   g.fill();
   g.strokeStyle = withAlpha(th.text, 0.5);
   g.lineWidth = 1.2;

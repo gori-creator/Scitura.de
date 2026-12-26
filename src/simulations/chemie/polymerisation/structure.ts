@@ -98,6 +98,11 @@ function gap(v: View, a: MAtom, size: number): number {
   return Math.max(size * 0.45, Math.min(w / 2 + 3, size * 0.75));
 }
 
+function atomLabel(v: View, a: MAtom, P: { x: number; y: number }, size: number): void {
+  const isC = a.label === 'C';
+  label(v, subDigits(a.label), P.x, P.y, { size: isC ? size : size * 0.86, weight: isC ? 650 : 500, align: 'center', color: a.label === 'H' ? v.th.muted : v.th.text, halo: true });
+}
+
 export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly MBond[], arrows: readonly MArrow[], p: Placement, st: StructureStyle): void {
   const g = v.g;
   const model = st.model ?? 'struct';
@@ -194,7 +199,7 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
     const isC = a.label === 'C';
     const R = radius(i);
     if (model === 'struct') {
-      label(v, subDigits(a.label), P.x, P.y, { size: isC ? st.size : st.size * 0.86, weight: isC ? 650 : 500, align: 'center', color: a.label === 'H' ? v.th.muted : v.th.text, halo: true });
+      atomLabel(v, a, P, st.size);
     } else {
       const el = mainElement(a.label);
       if (el === 'R') {
@@ -235,4 +240,9 @@ export function drawStructure(v: View, atoms: readonly MAtom[], bonds: readonly 
     if (st.flow !== undefined && st.flow > 0 && st.flow < 1) drawGlow(g, to.x, to.y, st.size * 2, st.accent, Math.sin(Math.PI * st.flow), st.time ?? 0);
     drawGrowingArrow(g, { halo: v.th.bg, from: point(ar.from), to, kind: 'single', bend: ar.bend, color: st.accent, lineWidth: 1.8, head: 9, grow: local, flow: st.flow, glow: st.flow !== undefined ? 0.7 : 0 });
   });
+  // Buchstaben noch einmal obenauf, damit kein Halbpfeil sie durchstreicht
+  if (model === 'struct')
+    atoms.forEach((a, i) => {
+      if (a.label !== '~') atomLabel(v, a, pos[i]!, st.size);
+    });
 }

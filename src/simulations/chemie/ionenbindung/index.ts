@@ -63,6 +63,8 @@ export default defineSimulation({
   animated: true,
   layout: { aspect: 16 / 10, aspectNarrow: 0.5 },
   images: {
+    bench: 'labortisch.webp',
+    bulb: 'gluehlampe.webp',
     crystal: 'steinsalz.webp',
     reaction: 'natrium-chlor.webp',
     melt: 'salzschmelze.webp',
@@ -531,7 +533,7 @@ export default defineSimulation({
           break;
         }
         case 'eigenschaften':
-          propertyHits = drawPropertyScene(g, { box, theme: t, lang, narrow, phase: phase(), salt: String(p.sz), time, hide, adv, photo: img('melt') });
+          propertyHits = drawPropertyScene(g, { box, theme: t, lang, narrow, phase: phase(), salt: String(p.sz), time, hide, adv, photo: img('melt'), bench: img('bench'), bulb: img('bulb'), dpr: surface.dpr });
           break;
         case 'uebung':
           quizHits = drawQuizScene(g, { box, theme: t, lang, narrow, task: quizTask(p.q, level()), given, right, total, streak, since: time - answeredAt });

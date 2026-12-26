@@ -333,14 +333,21 @@ export function drawGcDevice(g: CanvasRenderingContext2D, r: Rect, o: { theme: C
   const t = o.theme;
   const inlet = { x: r.x + r.w * 0.3, y: r.y + r.h * 0.06 };
   const outlet = { x: r.x + r.w * 0.72, y: r.y + r.h * 0.06 };
+  // Lage der Ofentür (Anteile von r), ohne Foto die gezeichnete Fläche
+  let win = { x: r.x + r.w * 0.12, y: r.y + r.h * 0.26, w: r.w * 0.76, h: r.h * 0.56 };
   if (o.image) {
-    const sc = Math.min(r.w / o.image.width, r.h / o.image.height);
-    const iw = o.image.width * sc;
-    const ih = o.image.height * sc;
+    // Rand ohne Gerät abschneiden (Gerät im Foto 900 × 600 bei x 117–783, y 13–586)
+    const kx = o.image.width / 900;
+    const ky = o.image.height / 600;
+    const sc = Math.min(r.w / 666, r.h / 573);
+    const ix = r.x + (r.w - 666 * sc) / 2;
+    const iy = r.y + r.h - 573 * sc;
     g.save();
     if (t.dark) g.globalAlpha = 0.85;
-    g.drawImage(o.image, r.x + (r.w - iw) / 2, r.y + r.h - ih, iw, ih);
+    g.drawImage(o.image, 117 * kx, 13 * ky, 666 * kx, 573 * ky, ix, iy, 666 * sc, 573 * sc);
     g.restore();
+    // Fenster in die Ofentür (im Foto x 176–616, y 176–541)
+    win = { x: ix + (195 - 117) * sc, y: iy + (196 - 13) * sc, w: 402 * sc, h: 326 * sc };
   } else {
     g.save();
     softShadow(g, t.dark, 10, 3);
@@ -358,7 +365,6 @@ export function drawGcDevice(g: CanvasRenderingContext2D, r: Rect, o: { theme: C
     g.fillRect(outlet.x - 10, r.y + r.h * 0.04, 20, r.h * 0.09);
   }
   // Ofenfenster mit Säulenwendel (immer gezeichnet: Wärme und Fluss ändern sich)
-  const win = { x: r.x + r.w * 0.12, y: r.y + r.h * 0.26, w: r.w * 0.76, h: r.h * 0.56 };
   const hot = Math.max(0, Math.min(1, (o.tempC - 60) / 140));
   g.save();
   g.fillStyle = mixColor(t.dark ? '#1d1a18' : '#2a2522', '#a33a12', hot * 0.55);

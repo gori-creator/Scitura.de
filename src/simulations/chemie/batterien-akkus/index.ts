@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, TapTarget, subText, type KeyTarget } from '../../../sim-core';
+import { defineSimulation, roundRect, Surface, TapTarget, subText, type KeyTarget } from '../../../sim-core';
 import type { ChargeStep, ChemTheme } from '../../../sim-core/chem';
 import { drawLens } from './cell';
 import { drawCircuitScene, type SceneLayout } from './circuit';
@@ -365,12 +365,15 @@ export default defineSimulation({
     let compareLayout: CompareLayout | null = null;
     let capLayout: CapacityLayout | null = null;
     let refRun: DischargeRun | null = null;
+    /** Ganze Entladung vorab, als blasse Vorschau im leeren Diagramm. */
+    let preRun: DischargeRun | null = null;
 
     const I = () => currentFromRate(cellId(), p.rate);
     const Ic = () => battery(p.cell).capacity * p.crate;
 
     const resetDischarge = () => {
       run = startDischarge(cellId(), I());
+      preRun = fullDischarge(cellId(), I());
       refRun = p.ref !== 'none' ? fullDischarge(battery(p.ref).id, I()) : null;
     };
     const resetCharge = () => {
@@ -502,8 +505,21 @@ export default defineSimulation({
 
     /** Hinweiszeile oben in einer Box. */
     function banner(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, text: string, color: string) {
-      const lines = wrapLines(g, text, box.w - 24, `700 13px ${t.font}`);
-      lines.forEach((line, i) => subText(g, line, box.x + box.w / 2, box.y + 12 + i * 17, { size: 13, family: t.font, weight: 700, color, halo: t.bg, haloWidth: 4 }));
+      const lines = wrapLines(g, text, box.w - 40, `700 13px ${t.font}`);
+      g.save();
+      g.font = `700 13px ${t.font}`;
+      const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 24;
+      g.globalAlpha = 0.94;
+      g.fillStyle = t.bg;
+      roundRect(g, box.x + (box.w - w) / 2, box.y + 6, w, lines.length * 17 + 10, 8);
+      g.fill();
+      g.restore();
+      lines.forEach((line, i) => subText(g, line, box.x + box.w / 2, box.y + 20 + i * 17, { size: 13, family: t.font, weight: 700, color }));
+    }
+
+    /** Höhe, die die Hinweisplakette über der Schaltung braucht. */
+    function bannerHeight(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, text: string): number {
+      return wrapLines(g, text, box.w - 40, `700 13px ${t.font}`).length * 17 + 16;
     }
 
     function benchBackground(g: CanvasRenderingContext2D, box: Box) {
@@ -527,8 +543,15 @@ export default defineSimulation({
       const panel: Box = narrow ? { x: 10, y: H * split + 6, w: W - 20, h: H * (1 - split) - 16 } : { x: W * 0.56 + 6, y: 10, w: W * 0.44 - 16, h: H - 20 };
       benchBackground(g, sceneBox);
       const flowing = !(dir === 'discharge' ? aSoc <= 0 : aSoc >= 1);
+      const note =
+        p.dir === 'chg' && !battery(id).rechargeable
+          ? { text: de ? 'Primärzelle: nicht wiederaufladbar' : 'Primary cell: not rechargeable', color: t.series[1]! }
+          : !flowing
+            ? { text: dir === 'discharge' ? (de ? 'Entladen – „Neue Zelle“ startet neu' : 'Discharged – “New cell” starts again') : de ? 'Voll geladen' : 'Fully charged', color: t.series[3]! }
+            : null;
+      const head = note ? bannerHeight(g, t, sceneBox, note.text) : 0;
       scene = drawCircuitScene(g, {
-        box: { x: sceneBox.x + 8, y: sceneBox.y + 6, w: sceneBox.w - 16, h: sceneBox.h - 12 },
+        box: { x: sceneBox.x + 8, y: sceneBox.y + 6 + head, w: sceneBox.w - 16, h: sceneBox.h - 12 - head },
         theme: t,
         lang,
         cell: { id, soc: aSoc, dir, time: animTime, flowing, highlight, roles: !hideRoles(), gas: 0 },
@@ -583,9 +606,7 @@ export default defineSimulation({
         maxW: lensW,
         from: { x: c.plusZone.x + c.plusZone.w / 2, y: c.plusZone.y + c.plusZone.h / 2 },
       });
-      if (p.dir === 'chg' && !battery(id).rechargeable) banner(g, t, sceneBox, de ? 'Primärzelle: nicht wiederaufladbar' : 'Primary cell: not rechargeable', t.series[1]!);
-      else if (!flowing && (dir === 'discharge' ? aSoc <= 0 : aSoc >= 1))
-        banner(g, t, sceneBox, dir === 'discharge' ? (de ? 'Entladen – „Neue Zelle“ startet neu' : 'Discharged – “New cell” starts again') : de ? 'Voll geladen' : 'Fully charged', t.series[3]!);
+      if (note) banner(g, t, sceneBox, note.text, note.color);
       drawReactionCard(g, t, panel, { id, dir, lang, hideRoles: hideRoles(), ox: p.ox || isAdv(p), part: highlight });
     }
 
@@ -619,7 +640,10 @@ export default defineSimulation({
       if (run.done && !b.rechargeable) collectHint(g, t, sceneBox);
       const curves = [...kept];
       if (refRun) curves.unshift({ label: SHORT_NAME[battery(p.ref).id][lang], points: refRun.points });
-      drawDischargeChart(g, t, panel, { id, run, kept: curves, showRest: isAdv(p), current: i, lang, fmt: fixed, hideEnd: false });
+      drawDischargeChart(g, t, panel, { id, run, kept: curves, showRest: isAdv(p), current: i, lang, fmt: fixed, hideEnd: false,
+        // Vorschau nur, solange noch kaum etwas entladen ist, und nie bei gesperrten oder verdeckten Werten
+        preview: !ctx.locked && !['U', 'q', 't', 'soc'].some((k) => ctx.isHidden(k)) && run.q < b.capacity * 0.05 ? preRun?.points : undefined,
+      });
     }
 
     /** Sammelbox-Hinweis nach dem Entladen einer Primärzelle (Foto oder gezeichnet). */
@@ -658,8 +682,10 @@ export default defineSimulation({
       const panel: Box = narrow ? { x: 10, y: H * split + 6, w: W - 20, h: H * (1 - split) - 16 } : { x: W * 0.55 + 6, y: 10, w: W * 0.45 - 16, h: H - 20 };
       benchBackground(g, sceneBox);
       if (!b.rechargeable || !chgState) {
+        const warn = de ? 'Primärzelle: nicht laden!' : 'Primary cell: do not charge!';
+        const head = bannerHeight(g, t, sceneBox, warn);
         scene = drawCircuitScene(g, {
-          box: { x: sceneBox.x + 8, y: sceneBox.y + 6, w: sceneBox.w - 16, h: sceneBox.h - 12 },
+          box: { x: sceneBox.x + 8, y: sceneBox.y + 6 + head, w: sceneBox.w - 16, h: sceneBox.h - 12 - head },
           theme: t,
           lang,
           cell: { id, soc: p.soc, dir: 'charge', time: animTime, flowing: false, highlight: null, roles: false },
@@ -672,17 +698,20 @@ export default defineSimulation({
           phase,
           meterU: fixed(restVoltage(id, p.soc), 2),
           meterI: fixed(0, 2),
+          photos: { meter: ctx.images.get('meter') },
           charger: { text: de ? 'Fehler' : 'Error', led: 'warn', image: ctx.images.get('charger') },
         });
-        banner(g, t, sceneBox, de ? 'Primärzelle: nicht laden!' : 'Primary cell: do not charge!', t.series[1]!);
+        banner(g, t, sceneBox, warn, t.series[1]!);
         drawReactionCard(g, t, panel, { id, dir: 'charge', lang, hideRoles: hideRoles(), ox: isAdv(p), part: null });
         return;
       }
       const s = chgState;
       const flowing = s.current > 0;
       const gasAmount = s.phase === 'gas' ? 1 : id === 'lead-acid' && s.u >= 2.35 ? 0.35 : 0;
+      const gasText = de ? 'Gasen: Wasserstoff und Sauerstoff (Knallgas!) – lüften, keine Funken' : 'Gassing: hydrogen and oxygen (explosive mixture!) – ventilate, no sparks';
+      const head = s.phase === 'gas' ? bannerHeight(g, t, sceneBox, gasText) : 0;
       scene = drawCircuitScene(g, {
-        box: { x: sceneBox.x + 8, y: sceneBox.y + 6, w: sceneBox.w - 16, h: sceneBox.h - 12 },
+        box: { x: sceneBox.x + 8, y: sceneBox.y + 6 + head, w: sceneBox.w - 16, h: sceneBox.h - 12 - head },
         theme: t,
         lang,
         cell: { id, soc: s.soc, dir: 'charge', time: animTime, flowing, highlight: null, roles: !hideRoles(), gas: gasAmount },
@@ -695,6 +724,7 @@ export default defineSimulation({
         phase,
         meterU: hideU() ? '?' : fixed(s.u, 2),
         meterI: fixed(s.current, s.current < 1 ? 3 : 2),
+        photos: { meter: ctx.images.get('meter') },
         charger: {
           text: s.phase === 'full' ? (de ? 'voll' : 'full') : `${fixed(s.u, 2)} V`,
           led: s.phase === 'full' ? 'full' : s.phase === 'gas' ? 'warn' : 'charging',
@@ -702,8 +732,7 @@ export default defineSimulation({
         },
         hydrometer: id === 'lead-acid' ? { density: leadAcidState(s.soc).density, hide: ctx.isHidden('rho'), image: ctx.images.get('hydrometer'), fmt: (v) => fixed(v, 2) } : undefined,
       });
-      if (s.phase === 'gas')
-        banner(g, t, sceneBox, de ? 'Gasen: Wasserstoff und Sauerstoff (Knallgas!) – lüften, keine Funken' : 'Gassing: hydrogen and oxygen (explosive mixture!) – ventilate, no sparks', t.series[1]!);
+      if (s.phase === 'gas') banner(g, t, sceneBox, gasText, t.series[1]!);
       const top = narrow ? 0 : Math.min(130, panel.h * 0.27);
       if (top > 0) drawReactionCard(g, t, { x: panel.x, y: panel.y, w: panel.w, h: top }, { id, dir: 'charge', lang, hideRoles: hideRoles(), ox: false, part: null, compact: true });
       drawChargeChart(

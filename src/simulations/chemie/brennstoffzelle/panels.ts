@@ -145,20 +145,17 @@ export function drawEnergyView(g: CanvasRenderingContext2D, t: Theme, r: Box, o:
   const eb = o.eb;
   card(g, t, r);
   const fuelName = fuelCell(o.id).fuel === 'CH3OH(l)' ? 'CH₃OH' : 'H₂';
-  subText(g, de ? `Energie je Mol ${fuelName}` : `Energy per mole of ${fuelName}`, r.x + 14, r.y + 20, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
-  subText(
-    g,
-    eb.waterGas ? (de ? 'Wasser gasförmig (Heizwert)' : 'water as gas (lower heating value)') : de ? 'Wasser flüssig (Brennwert)' : 'liquid water (higher heating value)',
-    r.x + r.w - 14,
-    r.y + 20,
-    {
-      size: 11.5,
-      family: t.font,
-      weight: 600,
-      color: t.muted,
-      align: 'right',
-    },
-  );
+  const title = de ? `Energie je Mol ${fuelName}` : `Energy per mole of ${fuelName}`;
+  const basis = eb.waterGas ? (de ? 'Wasser gasförmig (Heizwert)' : 'water as gas (lower heating value)') : de ? 'Wasser flüssig (Brennwert)' : 'liquid water (higher heating value)';
+  subText(g, title, r.x + 14, r.y + 20, { size: 13.5, family: t.font, weight: 700, color: t.text, align: 'left' });
+  // passt der Zusatz nicht neben die Überschrift (schmal, englisch), steht er darunter
+  g.save();
+  g.font = `700 13.5px ${t.font}`;
+  const titleW = g.measureText(title).width;
+  g.font = `600 11.5px ${t.font}`;
+  const beside = titleW + g.measureText(basis).width + 40 <= r.w;
+  g.restore();
+  subText(g, basis, beside ? r.x + r.w - 14 : r.x + 14, r.y + (beside ? 20 : 36), { size: 11.5, family: t.font, weight: 600, color: t.muted, align: beside ? 'right' : 'left' });
   const top = r.y + 56;
   const bottom = r.y + r.h - 20;
   const colW = Math.min(70, r.w * 0.13);
@@ -238,10 +235,14 @@ export function drawEnergyView(g: CanvasRenderingContext2D, t: Theme, r: Box, o:
   for (const [i, line] of elLines.entries())
     subText(g, line, sx + 8, yIn + eH / 2 + (i - (elLines.length - 1) / 2) * (sz + 3), { size: sz, family: t.font, weight: 700, color: t.text, align: 'left', halo: t.bg, haloWidth: 3 });
   const heatText = o.hide ? (de ? 'Wärme: ?' : 'heat: ?') : `${de ? 'Wärme' : 'heat'}: ${k(eb.heat)} (${pct(1 - eb.eta)})`;
-  // Wärme-Beschriftung mitten im senkrechten Teil des Wärmepfeils
-  const heatLines = wrapLines(g, heatText, Math.max(56, hH - 6), `700 ${sz}px ${t.font}`);
-  const hy = (cy + yEnd) / 2 - ((heatLines.length - 1) * (sz + 3)) / 2;
-  for (const [i, line] of heatLines.entries()) subText(g, line, cx + r0 + hH / 2, hy + i * (sz + 3), { size: sz, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 3 });
+  // Wärme-Beschriftung mitten im senkrechten Teil des Wärmepfeils; ist er dafür zu kurz (schmal),
+  // steht sie links daneben unter dem Pfeil
+  let heatLines = wrapLines(g, heatText, Math.max(56, hH - 6), `700 ${sz}px ${t.font}`);
+  const inside = heatLines.length * (sz + 3) <= yEnd - cy + 4;
+  if (!inside) heatLines = wrapLines(g, heatText, cx - sx + 2, `700 ${sz}px ${t.font}`);
+  const hy = inside ? (cy + yEnd) / 2 - ((heatLines.length - 1) * (sz + 3)) / 2 : cy + sz / 2 + 2;
+  for (const [i, line] of heatLines.entries())
+    subText(g, line, inside ? cx + r0 + hH / 2 : cx + r0 - 6, hy + i * (sz + 3), { size: sz, family: t.font, weight: 700, color: t.text, align: inside ? 'center' : 'right', halo: t.bg, haloWidth: 3 });
   subText(g, `max. ${pct(eb.etaMax)} = |ΔG|/|ΔH|`, sx, yIn - 14 - sz, { size: sz - 1, family: t.font, weight: 600, color: t.muted, align: 'left' });
 }
 
