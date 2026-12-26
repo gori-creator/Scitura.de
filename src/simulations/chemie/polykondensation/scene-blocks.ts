@@ -37,12 +37,12 @@ export function drawBlocks(v: View, r: Rect, s: BlocksView): void {
   // schmal: die Karte unten (ohne Bild) bekommt nur, was Tabelle und Merksatz brauchen; der Rest geht an die Formeln
   const p = POLYMER[s.id];
   const tableRows = p.monomers.length + (p.water ? 1 : 0) + 1 + (s.simple ? 0 : p.monomers.length === 2 ? 3 : 2);
-  const plasticNeed = 44 + (tableRows + 1) * 21 + 10 + 2 * 12 * 1.38 + 14;
+  const plasticNeed = 44 + (tableRows + 1) * 19 + 10 + 2 * 12 * 1.38;
   const leftNarrowH = Math.round(Math.max(r.h * 0.5, Math.min(r.h * 0.62, r.h - 3 * pad - plasticNeed)));
   const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? leftNarrowH : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawLink(v, left, s, narrow));
-  clipTo(v, right, () => drawPlastic(v, right, s));
+  clipTo(v, right, () => drawPlastic(v, right, s, narrow ? 19 : 21));
 }
 
 /** Wassermolekül (Atome mit tag „leave“) rechts neben die übrige Struktur setzen */
@@ -75,41 +75,72 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   const step = linkStep(s.id);
   // Platz für die Erklärung nach ihrer Zeilenzahl (schmal braucht sie eine Zeile mehr)
   const txt = s.simple ? v.tr(p.kind === 'kond' ? 'explainKondSimple' : 'explainAddSimple') : `${v.tr(`explain_${p.link}`)} ${v.tr(p.kind === 'kond' ? 'explainKond' : 'explainAdd')}`;
-  const textLines = Math.min(7, wrap(v, txt, w, 12).length);
-  const textH = Math.max(60, textLines * 12 * 1.38 + 10);
+  // am Handy etwas kleiner, damit den Formeln mehr Höhe bleibt
+  const textSize = narrowRows ? 11 : 12;
+  const textLines = Math.min(7, wrap(v, txt, w, textSize).length);
+  const textH = Math.max(narrowRows ? 46 : 60, textLines * textSize * 1.38 + (narrowRows ? 4 : 10));
   const avail = r.y + r.h - y - textH - 10;
-  const rowH = avail / 3;
-  const prodH = rowH;
-  const size = Math.max(10.5, Math.min(14, rowH * 0.13));
+  const third = avail / 3;
+  const size = Math.max(11, Math.min(14, third * 0.13));
   const st = structureStyle(v, size);
+  // passen die Edukte nicht nebeneinander (Handy), stehen die Monomere untereinander
+  const stack = fitStructure(v, step.educts.atoms, x0, y, w, third - 12, 44, size).over === true;
+  // ohne Atome ober- oder unterhalb der Kette (Diisocyanat + Diol) brauchen die Edukte weniger Höhe
+  const flat = step.educts.atoms.every((a) => Math.abs(a.y) < 0.1);
+  const eductH = stack ? avail * (flat ? 0.34 : 0.42) : third;
+  const prodH = stack ? avail * 0.32 : third;
+  const rowH = avail - eductH - prodH;
   // Edukte
   label(v, s.phase < 0.5 ? v.tr('educts') : v.tr('eductsBreak'), x0, y + 4, { size: 11.5, color: v.th.muted });
-  const pe = fitStructure(v, step.educts.atoms, x0, y + 10, w, rowH - 12, 44, size);
   const shownEducts = s.phase >= 0.25 ? step.educts.bonds : step.educts.bonds.map((b) => ({ ...b, state: undefined }));
-  drawStructure(v, step.educts.atoms, shownEducts, pe, st);
-  // Namen unter den Monomeren
   const names = p.monomers.length === 2 ? p.monomers.map((m) => loc(v, m.name)) : [loc(v, p.monomers[0]!.name), loc(v, p.monomers[0]!.name)];
-  const centre = (pick: (x: number) => boolean) => {
-    const xs = step.educts.atoms.filter((a) => pick(a.x)).map((a) => a.x);
-    return (xPos(pe, Math.min(...xs)) + xPos(pe, Math.max(...xs))) / 2;
-  };
-  // Namen dürfen sich nicht überlappen: erst kleiner, dann ohne Klammerzusatz („Adipinsäure (Hexandisäure)“)
-  const cx = [centre((x) => x < step.split), centre((x) => x > step.split)];
-  const room = [2 * Math.min(cx[0]! - x0, (cx[1]! - cx[0]!) / 2) - 6, 2 * Math.min(x0 + w - cx[1]!, (cx[1]! - cx[0]!) / 2) - 6];
-  g.save();
-  const fit = (name: string, k: number): [string, number] => {
-    for (const nm of [name, name.replace(/\s*\(.*\)\s*$/, '')]) {
-      for (let fs = 11; fs >= 9; fs -= 0.5) {
+  /** Name, der in `room` passt: erst kleiner, dann ohne Klammerzusatz („Adipinsäure (Hexandisäure)“) */
+  const fit = (name: string, room: number): [string, number] => {
+    g.save();
+    let out: [string, number] = [name.replace(/\s*\(.*\)\s*$/, ''), 11];
+    search: for (const nm of [name, name.replace(/\s*\(.*\)\s*$/, '')]) {
+      for (let fs = 11; fs >= 10; fs -= 0.5) {
         g.font = `600 ${fs}px ${v.th.font}`;
-        if (g.measureText(nm).width <= room[k]!) return [nm, fs];
+        if (g.measureText(nm).width <= room) {
+          out = [nm, fs];
+          break search;
+        }
       }
     }
-    return [name.replace(/\s*\(.*\)\s*$/, ''), 9];
+    g.restore();
+    return out;
   };
-  const fitted = names.map((nm, k) => fit(nm, k));
-  g.restore();
-  fitted.forEach(([nm, fs], k) => label(v, nm, cx[k]!, y + rowH - 2, { size: fs, color: k === 0 ? v.th.series[0] : v.th.series[1], align: 'center', weight: 600 }));
-  y += rowH;
+  const nameColor = [v.th.series[0]!, v.th.series[1]!];
+  if (stack) {
+    // beide Namen in einer Zeile darunter, damit die Formeln Platz haben
+    const half = (eductH - 34) / 2;
+    [false, true].forEach((second, k) => {
+      const pick = step.educts.atoms.map((a, i) => ({ a, i })).filter((o) => o.a.x > step.split === second);
+      const atoms = pick.map((o) => o.a);
+      const index = new Map(pick.map((o, n) => [o.i, n]));
+      const bonds = shownEducts.filter((b) => index.has(b.a) && index.has(b.b)).map((b) => ({ ...b, a: index.get(b.a)!, b: index.get(b.b)! }));
+      drawStructure(v, atoms, bonds, fitStructure(v, atoms, x0, y + 18 + k * half, w, half, 44, size), st);
+    });
+    names.slice(0, 2).forEach((name, k) => {
+      const [nm, fs] = fit(name, w / 2 - 6);
+      label(v, nm, x0 + w * (k === 0 ? 0.27 : 0.73), y + eductH - 7, { size: fs, color: nameColor[k], align: 'center', weight: 600 });
+    });
+  } else {
+    const pe = fitStructure(v, step.educts.atoms, x0, y + 10, w, eductH - 12, 44, size);
+    drawStructure(v, step.educts.atoms, shownEducts, pe, st);
+    // Namen unter den Monomeren
+    const centre = (pick: (x: number) => boolean) => {
+      const xs = step.educts.atoms.filter((a) => pick(a.x)).map((a) => a.x);
+      return (xPos(pe, Math.min(...xs)) + xPos(pe, Math.max(...xs))) / 2;
+    };
+    const cx = [centre((x) => x < step.split), centre((x) => x > step.split)];
+    const room = [2 * Math.min(cx[0]! - x0, (cx[1]! - cx[0]!) / 2) - 6, 2 * Math.min(x0 + w - cx[1]!, (cx[1]! - cx[0]!) / 2) - 6];
+    names.slice(0, 2).forEach((name, k) => {
+      const [nm, fs] = fit(name, room[k]!);
+      label(v, nm, cx[k]!, y + eductH - 2, { size: fs, color: nameColor[k], align: 'center', weight: 600 });
+    });
+  }
+  y += eductH;
   // Reaktionspfeil
   const ay = y + 4;
   g.save();
@@ -137,10 +168,26 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
     // Höhe den Maßstab und die Atomsymbole rücken zusammen)
     const prodAtoms = narrowRows && step.byproduct ? waterBeside(step.product.atoms) : step.product.atoms;
     const pp = fitStructure(v, prodAtoms, x0, y + 22, w, narrowRows ? prodH - 20 : prodH - 6, 44, size);
-    drawStructure(v, prodAtoms, step.product.bonds, pp, st);
-    if (prodAtoms !== step.product.atoms) {
-      const plusX = Math.max(...step.product.atoms.filter((a) => a.tag !== 'leave').map((a) => a.x)) + 0.85;
-      label(v, '+', xPos(pp, plusX), pp.y, { size: size + 2, weight: 700, align: 'center' });
+    if (pp.over && step.byproduct) {
+      // zu breit: Produkt oben, abgespaltenes Wasser mit „+“ darunter
+      const part = (leave: boolean) => {
+        const pick = step.product.atoms.map((a, i) => ({ a, i })).filter((o) => (o.a.tag === 'leave') === leave);
+        const index = new Map(pick.map((o, n) => [o.i, n]));
+        return { atoms: pick.map((o) => o.a), bonds: step.product.bonds.filter((b) => index.has(b.a) && index.has(b.b)).map((b) => ({ ...b, a: index.get(b.a)!, b: index.get(b.b)! })) };
+      };
+      const main = part(false);
+      const water = part(true);
+      const mainH = (prodH - 26) * 0.62;
+      drawStructure(v, main.atoms, main.bonds, fitStructure(v, main.atoms, x0, y + 26, w, mainH, 44, size), st);
+      const pw = fitStructure(v, water.atoms, x0, y + 30 + mainH, w, prodH - 30 - mainH, 26, size);
+      drawStructure(v, water.atoms, water.bonds, pw, st);
+      label(v, '+', xPos(pw, Math.min(...water.atoms.map((a) => a.x))) - 22, y + 30 + mainH + (prodH - 30 - mainH) / 2, { size: size + 2, weight: 700, align: 'center' });
+    } else {
+      drawStructure(v, prodAtoms, step.product.bonds, pp, st);
+      if (prodAtoms !== step.product.atoms) {
+        const plusX = Math.max(...step.product.atoms.filter((a) => a.tag !== 'leave').map((a) => a.x)) + 0.85;
+        label(v, '+', xPos(pp, plusX), pp.y, { size: size + 2, weight: 700, align: 'center' });
+      }
     }
     g.restore();
   } else label(v, v.tr('pressLink'), x0 + w / 2, y + prodH / 2 + 10, { size: 12, color: v.th.muted, align: 'center' });
@@ -153,10 +200,10 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
   drawBrackets(v, rep.atoms, pr, size);
   y += rowH;
   // Erklärung
-  paragraph(v, txt, x0, y + 2, w, { size: 12, maxLines: textLines });
+  paragraph(v, txt, x0, y + 2, w, { size: textSize, maxLines: textLines });
 }
 
-function drawPlastic(v: View, r: Rect, s: BlocksView): void {
+function drawPlastic(v: View, r: Rect, s: BlocksView, rowPx: number): void {
   const p = POLYMER[s.id];
   card(v, r, v.th.series[4]);
   let y = cardTitle(v, r, `${loc(v, p.name)} (${p.short})`, v.th.series[4]);
@@ -179,7 +226,7 @@ function drawPlastic(v: View, r: Rect, s: BlocksView): void {
     rows.push([v.tr('rowUnits'), v.fmt.num(repeatUnits(s.id, s.mPolymer), 0)]);
     if (p.monomers.length === 2) rows.push([v.tr(p.kind === 'kond' ? 'rowDegree' : 'rowDegreeAdd'), v.fmt.num(degreeOfPolymerization(s.id, s.mPolymer), 0)]);
   }
-  y += table(v, x0, y, w, [0, 0.6], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: 21, align: ['left', 'right'] }) + 10;
+  y += table(v, x0, y, w, [0, 0.6], [v.tr('colQty'), v.tr('colVal')], rows, { size: 12, rowH: rowPx, align: ['left', 'right'] }) + 10;
   if (!s.simple && r.y + r.h - y > 130) y += paragraph(v, polymerEquation(s.id), x0, y, w, { size: 11.5, maxLines: 3 }) + 6;
   if (s.numbers && !s.simple && r.y + r.h - y > 80) {
     const sum = p.monomers.map((m) => v.fmt.fixed(molarMass(m.formula), 2)).join(' + ');
