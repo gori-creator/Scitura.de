@@ -74,14 +74,6 @@ export function edgeLabel(v: View, s: CubeStep): string {
   return `${v.fmt.num(e.value, 0)} ${e.unit}`;
 }
 
-/** Länge in Metern lesbar (für die Größenleiter) */
-function lengthText(v: View, m: number): string {
-  if (m >= 1e-2) return `${v.fmt.num(m * 100, 0)} cm`;
-  if (m >= 1e-3) return `${v.fmt.num(m * 1000, 0)} mm`;
-  if (m >= 1e-6) return `${v.fmt.num(m * 1e6, 0)} µm`;
-  return `${v.fmt.num(m * 1e9, 0)} nm`;
-}
-
 /** sichtbarer Schritt (während des Teilens noch der alte) */
 const shownStep = (s: CubeViewState): CubeStep => s.step;
 
@@ -151,7 +143,7 @@ function drawExperiment(v: View, r: Rect, s: CubeViewState, narrow: boolean): vo
     const area: Rect = { x: r.x + pad, y: y0, w: r.w - 2 * pad, h: r.y + r.h - y0 - 10 };
     const noteH = area.h > 330 ? 30 : 0;
     const chartH = Math.min(110, Math.max(78, area.h * 0.28));
-    const ladderW = area.w < 360 ? 0 : Math.min(190, Math.max(130, area.w * 0.33));
+    const ladderW = area.w < 360 ? 0 : Math.min(190, Math.max(145, area.w * 0.33));
     const top: Rect = { x: area.x, y: area.y, w: area.w - ladderW - (ladderW ? 10 : 0), h: area.h - chartH - noteH - 8 };
     drawCubeScene(v, top, s, narrow);
     if (ladderW) drawLadder(v, { x: area.x + area.w - ladderW, y: area.y, w: ladderW, h: top.h }, shownStep(s), s.simple);
@@ -253,7 +245,8 @@ function drawCubeScene(v: View, r: Rect, s: CubeViewState, narrow: boolean): voi
   const n = st >= 1 || p !== null ? 10 : 1;
   const gridA = st >= 1 ? 1 : p ?? 0;
   drawIsoCube(v, cx, cy, side, { color: col, n, alpha: gridA, fine: st >= 2 || (st === 1 && p !== null) ? (st >= 2 ? 50 : 50 * (p ?? 0)) : 0 });
-  label(v, T(v, 'das ganze Material: 1 cm³', 'all the material: 1 cm³'), cx, cy + 12, { size: 12, align: 'center', color: v.th.muted });
+  const all = T(v, 'das ganze Material: 1 cm³', 'all the material: 1 cm³');
+  label(v, all, Math.max(cx, r.x + measure(v, all, 12) / 2), cy + 12, { size: 12, align: 'center', color: v.th.muted });
   // Zoom: ein einzelner der kleinen Würfel
   const zr = Math.max(26, Math.min(r.h * 0.3, (r.w - (cx + side * 0.9 - r.x)) * 0.4, 78));
   const zx = Math.min(r.x + r.w - zr - 6, cx + side * 0.87 + zr + 18);
@@ -306,7 +299,7 @@ function drawAtomCube(v: View, box: Rect, n: number): void {
       }
   pts.sort((p, q) => p.d - q.d);
   for (const p of pts) drawSphere(v.g, p.x, p.y, a * 0.55, surf, { dark: v.th.dark });
-  if (n > k) label(v, `${n} × ${n} × ${n}`, cx, box.y + box.h * 0.12, { size: 11, align: 'center', weight: 650, halo: true });
+  if (n > k) label(v, `${n} × ${n} × ${n}`, cx, box.y + box.h * 0.16, { size: 11, align: 'center', weight: 650, halo: true });
 }
 
 /** senkrechte Größenleiter (log), Nanobereich und Lichtmikroskop */
@@ -354,7 +347,7 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
     if (Math.abs(y - lastY) >= 13 && Math.abs(y - yL) > 8) {
       let s = 11;
       const t = loc(v, it.name);
-      while (s > 9 && measure(v, t, s) > r.w - 16) s -= 0.5;
+      while (s > 11 && measure(v, t, s) > r.w - 16) s -= 0.5;
       label(v, t, ax + 8, y, { size: s, color: v.th.muted });
       lastY = y;
     }
@@ -370,7 +363,6 @@ function drawLadder(v: View, r: Rect, st: CubeStep, simple: boolean): void {
   g.closePath();
   g.fill();
   g.restore();
-  label(v, lengthText(v, cubeEdge(st)), ax - 16, yC, { size: 11, align: 'right', weight: 700, color: v.th.series[0] });
 }
 
 /** Balken der Gesamtoberfläche je Schritt (jeder Balken ×10) */
@@ -381,15 +373,17 @@ function drawAreaChart(v: View, r: Rect, s: CubeViewState): void {
   const gap = 5;
   const labH = 30;
   const bw = (r.w - gap * (n - 1)) / n;
-  const hMax = r.h - labH - 16;
+  const hMax = r.h - labH - 30;
   // Vermutung offen: weder steigende Platzhalter noch „× 10“ zeigen, das würde die Antwort verraten
   const veil = s.ask && s.guess === 'offen';
   const show = (i: number) => i <= st || (s.anim !== null && i === st + 1);
   label(v, veil ? T(v, 'Oberfläche aller Würfel', 'surface of all cubes') : T(v, 'Oberfläche aller Würfel (jeder Schritt × 10)', 'surface of all cubes (each step × 10)'), r.x, r.y + 6, { size: 11.5, color: v.th.muted, weight: 600 });
+  // Kantenlängen abwechselnd in zwei Zeilen, wenn sie nebeneinander zu eng stehen (Handy)
+  const tight = Array.from({ length: n }, (_, i) => measure(v, edgeLabel(v, i as CubeStep), 11)).some((w) => w > bw + gap - 4);
   for (let i = 0; i < n; i++) {
     const x = r.x + i * (bw + gap);
     const h = veil ? hMax * 0.5 : 6 + ((hMax - 6) * i) / (n - 1);
-    const y = r.y + 14 + hMax - h;
+    const y = r.y + 28 + hMax - h;
     g.save();
     roundRect(g, x, y, bw, h, 3);
     if (show(i)) {
@@ -403,9 +397,7 @@ function drawAreaChart(v: View, r: Rect, s: CubeViewState): void {
     }
     g.restore();
     const e = edgeLabel(v, i as CubeStep);
-    let sz = 11;
-    while (sz > 11 && measure(v, e, sz) > bw + gap - 1) sz -= 0.5;
-    label(v, e, x + bw / 2, r.y + 14 + hMax + 9, { size: sz, align: 'center', color: i === st ? v.th.text : v.th.muted, weight: i === st ? 700 : 400 });
+    label(v, e, x + bw / 2, r.y + 28 + hMax + 9 + (tight && i % 2 ? 13 : 0), { size: 11, align: 'center', color: i === st ? v.th.text : v.th.muted, weight: i === st ? 700 : 400 });
     if (show(i) && i === st) {
       const t = areaText(v, cubeArea(i as CubeStep));
       label(v, t, Math.min(r.x + r.w - measure(v, t, 11.5, 700) / 2, Math.max(r.x + measure(v, t, 11.5, 700) / 2, x + bw / 2)), y - 8, { size: 11.5, align: 'center', weight: 700 });
