@@ -114,9 +114,9 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `tenside` | C | Flach, ohne Karten; Fett als Halbkreis · Ü | Karten, plastischer Fetttropfen auf Stoff | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `titration` | B | Texte ragen bei hohen Reglerwerten heraus · Ü | Texte freistellen | offen | |
 | `trennverfahren` | C | Schale winzig, Karten leer · Ü | Echte Geräte groß auf dem Labortisch | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
-| `verbrennung` | B | Versuche klein auf leerem Weiß, Text überdeckt sich | Labortisch, größere Gegenstände, Text freistellen | fertig auf `ansicht/verbrennung` | |
-| `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | fertig auf `ansicht/verbrennung` | |
-| `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | fertig auf `ansicht/verbrennung` | |
+| `verbrennung` | B | Versuche klein auf leerem Weiß, Text überdeckt sich | Labortisch, größere Gegenstände, Text freistellen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
+| `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
+| `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
 | `zellatmung-fotosynthese` | B | Ansicht 4: Gläser ohne Ständer, Karten halb leer | Ständer und Labortisch | offen | |
 | `zwischenmolekulare-kraefte` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 
