@@ -103,7 +103,7 @@ A drinks can has an inner radius of $3.3\,\text{cm}$ and is to hold $330\,\text{
 <details>
 <summary>Show solution</summary>
 
-$330\,\text{ml} = 330\,\text{cm}^3$. $h = \frac{V}{\pi r^2} = \frac{330}{\pi \cdot 3.3^2} \approx \frac{330}{34.21} \approx 9.6\,\text{cm}$. Sheet metal: $S = 2\pi r^2 + 2\pi r h \approx 68.4 + 200.0 \approx 268\,\text{cm}^2$. [Practice](?mode=quiz&q=4)
+$330\,\text{ml} = 330\,\text{cm}^3$. $h = \frac{V}{\pi r^2} = \frac{330}{\pi \cdot 3.3^2} \approx \frac{330}{34.21} \approx 9.6\,\text{cm}$. Sheet metal: $O = 2\pi r^2 + 2\pi r h \approx 68.4 + 200.0 \approx 268\,\text{cm}^2$. [Practice](?mode=quiz&q=4)
 
 </details>
 
