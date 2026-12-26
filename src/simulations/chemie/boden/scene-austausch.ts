@@ -76,9 +76,10 @@ function geometry(_v: View, c: Rect): Geo {
   const topY = area.y + r + 12;
   const plate: Rect = { x: area.x + 8, y: topY + r + 3, w: plateW, h: 36 };
   const botY = plate.y + plate.h + r + 13;
-  const solTop = botY + r + 10;
+  // bei versetzter Unterreihe (schmales Plättchen) reicht diese um 1,1 r tiefer
+  const solTop = botY + (plateW / 12 < 2.6 * r ? 2.1 * r : r) + 8;
   const pipe: Rect = { x: area.x, y: area.y + area.h - pipeH, w: area.w, h: pipeH };
-  const sol: Rect = { x: area.x, y: solTop, w: area.w, h: Math.min(8 * r, Math.max(30, pipe.y - 8 - solTop)) };
+  const sol: Rect = { x: area.x, y: solTop, w: area.w, h: Math.max(30, pipe.y - 8 - solTop) };
   return { card: c, area, r, plate, topY, botY, sol, pipe };
 }
 
@@ -136,16 +137,62 @@ function platePositions(g: Geo, s: ExchangeState): Map<string, Pt> {
   return out;
 }
 
-/** feste, gleichmäßig verteilte Stelle in der Bodenlösung (nur vom Index abhängig) plus leichtes Treiben */
-function solPosition(g: Geo, v: View, id: IonId, j: number): Pt {
+interface SolLayout {
+  /** Platz je Teilchen (Schlüssel `Ion#Nummer`) */
+  pos: Map<string, Pt>;
+  /** Kugelradius in der Lösung (kleiner, wenn es eng wird) */
+  r: number;
+}
+
+/**
+ * Plätze in der Bodenlösung: Raster, in dem jedes Teilchen die freie Zelle
+ * nimmt, die seiner festen Wunschstelle am nächsten liegt. So überdecken sich
+ * die Kugeln nicht, und vorhandene Teilchen bleiben möglichst an ihrem Platz.
+ */
+function solLayout(g: Geo, s: ExchangeState): SolLayout {
+  const list: { id: IonId; j: number }[] = [];
+  const max = Math.max(0, ...SOL_IDS.map((id) => solN(s, id)));
+  for (let j = 0; j < max; j++) for (const id of SOL_IDS) if (j < solN(s, id)) list.push({ id, j });
+  // unten bleibt ein Streifen für die Beschriftung „Bodenlösung“ frei
+  const w = g.sol.w - 8;
+  const h = Math.max(20, g.sol.h - 20);
+  let cell = 2.6 * g.r;
+  while (cell > 12 && Math.floor(w / cell) * Math.floor(h / cell) < list.length) cell -= 1;
+  const cols = Math.max(1, Math.floor(w / cell));
+  const rows = Math.max(1, Math.floor(h / cell));
+  const cw = w / cols;
+  const ch = h / rows;
+  const r = Math.max(5, Math.min(g.r, (Math.min(cw, ch) - 5) / 2));
+  const used = new Array<number>(cols * rows).fill(0);
+  const pos = new Map<string, Pt>();
+  for (const { id, j } of list) {
+    const k = SOL_IDS.indexOf(id) * 23 + j + 1;
+    const fx = ((k * 0.7548776662) % 1) * cols - 0.5;
+    const fy = ((k * 0.5698402909) % 1) * rows - 0.5;
+    let best = 0;
+    let bestD = Infinity;
+    for (let c = 0; c < used.length; c++) {
+      const d = used[c]! * 1e6 + ((c % cols) - fx) ** 2 + (Math.floor(c / cols) - fy) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = c;
+      }
+    }
+    used[best]!++;
+    // jede zweite Zeile leicht versetzt, damit es nicht wie ein Gitter aussieht
+    const row = Math.floor(best / cols);
+    const shift = (row % 2 === 0 ? -1 : 1) * Math.max(0, Math.min(cw / 2 - r - 2, cw * 0.16));
+    pos.set(`${id}#${j}`, { x: g.sol.x + 4 + ((best % cols) + 0.5) * cw + shift, y: g.sol.y + (row + 0.5) * ch });
+  }
+  return { pos, r };
+}
+
+/** Platz aus dem Raster plus leichtes Treiben */
+function solPosition(layout: SolLayout, v: View, id: IonId, j: number): Pt {
   const k = SOL_IDS.indexOf(id) * 23 + j + 1;
-  const fx = (k * 0.7548776662) % 1;
-  const fy = (k * 0.5698402909) % 1;
-  const m = g.r + 4;
-  const x = g.sol.x + m + fx * Math.max(1, g.sol.w - 2 * m);
-  const y = g.sol.y + g.r + 2 + fy * Math.max(1, g.sol.h - 2 * g.r - 4);
+  const p = layout.pos.get(`${id}#${j}`) ?? { x: 0, y: 0 };
   const t = v.still ? 0 : v.time;
-  return { x: x + 3.5 * Math.sin(t * 0.9 + k * 1.7), y: y + 2.5 * Math.cos(t * 0.7 + k * 2.3) };
+  return { x: p.x + 1.8 * Math.sin(t * 0.9 + k * 1.7), y: p.y + 1.5 * Math.cos(t * 0.7 + k * 2.3) };
 }
 
 const smooth = (t: number): number => {
@@ -159,6 +206,8 @@ interface Item {
   y: number;
   alpha: number;
   ring?: boolean;
+  /** abweichender Radius (Teilchen in der Lösung) */
+  r?: number;
 }
 
 /** alle Teilchen zum Zeitpunkt t (0…1) der Bewegung vom Zustand `a` zum Zustand `b` */
@@ -168,6 +217,8 @@ function items(g: Geo, v: View, a: ExchangeState | null, b: ExchangeState, t: nu
   const plateA = a ? platePositions(g, a) : plateB;
   const pipeFall = (id: IonId, j: number): Pt => ({ x: g.pipe.x + 24 + ((j * 53 + SOL_IDS.indexOf(id) * 29) % Math.max(40, g.pipe.w - 60)), y: g.pipe.y + 8 });
   const ids: readonly IonId[] = SOL_IDS;
+  const solB = solLayout(g, b);
+  const solA = a ? solLayout(g, a) : solB;
   const ringOf = (id: IonId) => id === 'NO3';
   const leachedMore = (id: IonId) => (a ? b.leached[id] - a.leached[id] > 1e-6 : false);
   for (const id of ids) {
@@ -184,8 +235,10 @@ function items(g: Geo, v: View, a: ExchangeState | null, b: ExchangeState, t: nu
     }
     // Lösung
     for (let j = 0; j < Math.min(nsA, nsB); j++) {
-      const p = solPosition(g, v, id, j);
-      out.push({ id, x: p.x, y: p.y, alpha: 1, ring: ringOf(id) });
+      const pa = solPosition(solA, v, id, j);
+      const pb = solPosition(solB, v, id, j);
+      const e = smooth(t);
+      out.push({ id, x: pa.x + (pb.x - pa.x) * e, y: pa.y + (pb.y - pa.y) * e, r: solA.r + (solB.r - solA.r) * e, alpha: 1, ring: ringOf(id) });
     }
     if (!a) continue;
     // verlassen das Tonteilchen
@@ -195,8 +248,8 @@ function items(g: Geo, v: View, a: ExchangeState | null, b: ExchangeState, t: nu
       const pa = plateA.get(`${id}#${nbB + k}`)!;
       const e = smooth((t - 0.04 * k) / (1 - 0.04 * k));
       if (k < fromPlateToSol) {
-        const ps = solPosition(g, v, id, nsA + k);
-        out.push({ id, x: pa.x + (ps.x - pa.x) * e, y: pa.y + (ps.y - pa.y) * e, alpha: 1, ring: ringOf(id) });
+        const ps = solPosition(solB, v, id, nsA + k);
+        out.push({ id, x: pa.x + (ps.x - pa.x) * e, y: pa.y + (ps.y - pa.y) * e, r: g.r + (solB.r - g.r) * e, alpha: 1, ring: ringOf(id) });
       } else out.push({ id, x: pa.x, y: pa.y - 14 * e, alpha: 1 - e });
     }
     // kommen aufs Tonteilchen
@@ -206,26 +259,26 @@ function items(g: Geo, v: View, a: ExchangeState | null, b: ExchangeState, t: nu
       const pb = plateB.get(`${id}#${nbA + k}`)!;
       const e = smooth((t - 0.04 * k) / (1 - 0.04 * k));
       if (k < fromSol) {
-        const ps = solPosition(g, v, id, nsA - 1 - k);
-        out.push({ id, x: ps.x + (pb.x - ps.x) * e, y: ps.y + (pb.y - ps.y) * e, alpha: 1 });
+        const ps = solPosition(solA, v, id, nsA - 1 - k);
+        out.push({ id, x: ps.x + (pb.x - ps.x) * e, y: ps.y + (pb.y - ps.y) * e, r: solA.r + (g.r - solA.r) * e, alpha: 1 });
       } else out.push({ id, x: pb.x, y: pb.y - (1 - e) * 14, alpha: e });
     }
     // verlassen die Lösung (ausgewaschen, aufgenommen oder verbraucht)
     const leaveSol = Math.max(0, nsA - nsB) - fromSol;
     for (let k = 0; k < leaveSol; k++) {
-      const ps = solPosition(g, v, id, nsB + k);
+      const ps = solPosition(solA, v, id, nsB + k);
       const e = smooth((t - 0.03 * k) / (1 - 0.03 * k));
       if (leachedMore(id)) {
         const pp = pipeFall(id, k);
-        out.push({ id, x: ps.x + (pp.x - ps.x) * e, y: ps.y + (pp.y - ps.y) * e, alpha: 1 - 0.4 * e, ring: ringOf(id) });
-      } else out.push({ id, x: ps.x, y: ps.y, alpha: 1 - e });
+        out.push({ id, x: ps.x + (pp.x - ps.x) * e, y: ps.y + (pp.y - ps.y) * e, r: solA.r, alpha: 1 - 0.4 * e, ring: ringOf(id) });
+      } else out.push({ id, x: ps.x, y: ps.y, r: solA.r, alpha: 1 - e });
     }
     // kommen in die Lösung (Dünger von oben)
     const enterSol = Math.max(0, nsB - nsA) - fromPlateToSol;
     for (let k = 0; k < enterSol; k++) {
-      const ps = solPosition(g, v, id, nsA + fromPlateToSol + k);
+      const ps = solPosition(solB, v, id, nsA + fromPlateToSol + k);
       const e = smooth((t - 0.03 * k) / (1 - 0.03 * k));
-      out.push({ id, x: ps.x, y: g.area.y + (ps.y - g.area.y) * e, alpha: e, ring: ringOf(id) });
+      out.push({ id, x: ps.x, y: g.area.y + (ps.y - g.area.y) * e, r: solB.r, alpha: e, ring: ringOf(id) });
     }
   }
   return out;
@@ -277,13 +330,13 @@ function drawScene(v: View, c: Rect, s: AusViewState): void {
       label(v, '−', x, pl.y + pl.h - 9, { size: 15, weight: 800, align: 'center', color: v.th.series[0] });
     }
     label(v, T(v, '24 negative Ladungen', '24 negative charges'), pl.x + pl.w / 2, pl.y + pl.h / 2, { size: 12, weight: 700, align: 'center', color: darkTone(v) });
-    label(v, T(v, 'Bodenlösung', 'soil solution'), geo.sol.x + geo.sol.w - 8, geo.sol.y + geo.sol.h - 8, { size: 12, align: 'right', color: v.th.muted, weight: 600, halo: true });
+    label(v, T(v, 'Bodenlösung', 'soil solution'), geo.sol.x + geo.sol.w - 8, geo.sol.y + geo.sol.h - 7, { size: 12, align: 'right', color: v.th.muted, weight: 600, halo: true });
     // Ionen
     const t = s.prev ? s.t : 1;
     const list = items(geo, v, s.prev, s.cur, t);
     // Nitrat zuletzt, damit es oben liegt
     list.sort((a, b) => Number(a.id === 'NO3') - Number(b.id === 'NO3'));
-    for (const it of list) drawIon(v, it.id, it.x, it.y, geo.r, { alpha: it.alpha, ring: it.ring });
+    for (const it of list) drawIon(v, it.id, it.x, it.y, it.r ?? geo.r, { alpha: it.alpha, ring: it.ring });
     drawPipe(v, geo, s);
   });
 }
