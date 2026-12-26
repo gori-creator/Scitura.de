@@ -1,5 +1,5 @@
-import { defineSimulation, drawCard, drawPhotoRow, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker, drawCrystalSolid, drawIon, drawTestTube, ionRadiusPm, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, Plot, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
+import { drawBeaker, drawCrystalSolid, drawIon, drawLabBench, drawTestTube, ionRadiusPm, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   boundaryLgAnion,
   checkTask,
@@ -47,6 +47,7 @@ export default defineSimulation({
     gips: 'gips.webp',
     kalkstein: 'kalkstein.webp',
     loeschkalk: 'loeschkalk.webp',
+    bench: 'labortisch.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'loesen',
@@ -232,7 +233,8 @@ export default defineSimulation({
       const s = salt();
       const sw = solubility(s);
       const lo = Math.log10(solubilityWith(s, p.ion === 'kat' ? 1 : 0, p.ion === 'kat' ? 0 : 1));
-      yMin = Math.floor(lo) - 0;
+      // eine Zehnerpotenz Luft unten, damit die Kurve die Achsenbeschriftung nicht trifft
+      yMin = Math.floor(lo) - 1;
       yMax = Math.ceil(Math.log10(sw) + 0.4);
       if (yMax - yMin < 3) yMin = yMax - 3;
       xMin = -7;
@@ -255,7 +257,7 @@ export default defineSimulation({
           x: { label: tx('lg c(Kation)', 'lg c(cation)'), minStep: 2, format: (v) => num(v + LG_MIN, 0) },
           y: { label: tx('lg c(Anion)', 'lg c(anion)'), minStep: 2, format: (v) => num(v + LG_MIN, 0) },
         });
-        plot.setRangePadded([0, -LG_MIN], [0, -LG_MIN], PAD);
+        plot.setRangePadded([0, -LG_MIN], [0, -LG_MIN], { ...PAD, top: 46 });
       }
     }
 
@@ -282,22 +284,49 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
-    function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
+    /** Zahl, Zehnerpotenz und Einheit beim Umbrechen zusammenhalten. */
+    const glue = (t: string) => t.replace(/ · 10/g, '\u00a0·\u00a010').replace(/(\d|[⁰¹²³⁴⁵⁶⁷⁸⁹]) (?=(mol|mg|mL|g)([^a-zäöü]|$))/g, '$1\u00a0');
+
+    /** Text umbrechen; Indizes wie in „K_L“ werden tiefgestellt. */
+    function wrapText(t: string, x: number, y: number, maxW: number, lh: number, style: SubTextStyle): number {
       const g = surface.g;
-      for (const para of t.split('\n')) {
+      const put = (line: string) => subText(g, line, x, y, style);
+      for (const para of glue(t).split('\n')) {
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+          if (measureSubText(g, next, style) > maxW && line) {
+            put(line);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) put(line);
         y += lh;
       }
       return y;
+    }
+
+    /** Text auf deckender Plakette (für Beschriftungen auf dem Foto). */
+    function plaque(value: string, x: number, y: number, size: number, weight: number, color: string, align: 'left' | 'center' = 'center'): void {
+      const g = surface.g;
+      const t = th();
+      const style: SubTextStyle = { size, family: t.font, weight, color, align, baseline: 'middle' };
+      const w = measureSubText(g, value, style);
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, (align === 'left' ? x : x - w / 2) - 6, y - size * 0.75, w + 12, size * 1.5, 5);
+      g.fill();
+      subText(g, value, x, y, style);
+    }
+
+    /** Labortisch als Hintergrund eines Teilbereichs (abgerundet). */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 10);
+      g.clip();
+      drawLabBench(g, { x: r.x, y: r.y, w: r.w, h: r.h, top: edge, theme: th(), image: ctx.images.get('bench') });
+      g.restore();
     }
 
     /** Foto des festen Salzes unter der Karte (nur wo Platz ist); gibt die verkleinerte Kartenfläche zurück. */
@@ -330,9 +359,7 @@ export default defineSimulation({
         },
         line(t: string, color = th().text, weight = 500, size = 12) {
           if (y + size > bottom) return;
-          g.font = `${weight} ${size}px ${th().font}`;
-          g.fillStyle = color;
-          y = wrapText(t, x, y, maxW, size * 1.35);
+          y = wrapText(t, x, y, maxW, size * 1.35, { size, family: th().font, weight, color, align: 'left', baseline: 'top' });
         },
         done() {
           g.restore();
@@ -379,11 +406,15 @@ export default defineSimulation({
       const d = dissolve(s, mg);
       const sw = solubility(s);
       // Becher endet unter den beiden Titelzeilen
-      const bh = Math.min(r.h * 0.78, r.w * 0.62, 300, r.h - 56);
+      // links bleibt Platz für die Legende
+      g.font = `600 11px ${t.font}`;
+      const legW = 36 + Math.max(g.measureText(s.cation).width, g.measureText(s.anion).width);
+      const bh = Math.min(r.h * 0.78, r.w * 0.62, 300, r.h - 62, (r.w - legW - 32) / 0.78);
       const bw = bh * 0.78;
-      const cx = Math.max(r.x + r.w * 0.5, r.x + 78 + bw / 2);
+      const cx = Math.max(r.x + r.w * 0.5, r.x + legW + 16 + bw / 2);
       const by = r.y + r.h - 14;
       const level = 0.95;
+      bench({ x: r.x + 4, y: r.y + 2, w: r.w - 8, h: r.h - 4 }, by - 10);
       drawBeaker(g, { x: cx, y: by, h: bh, theme: t, level, liquid: withAlpha(t.series[0]!, t.dark ? 0.16 : 0.1), marks: false });
       // Innenraum der Flüssigkeit (Näherung an das Becherprofil)
       const left = cx - bw * 0.42;
@@ -440,29 +471,21 @@ export default defineSimulation({
       });
       // Beschriftung
       g.save();
-      g.textAlign = 'center';
-      g.textBaseline = 'top';
-      g.font = `700 12px ${t.font}`;
-      g.fillStyle = t.text;
-      g.fillText(tx(`${mgText(mg)} ${s.formula} in 100 mL Wasser`, `${mgText(mg)} ${s.formula} in 100 mL water`), cx, r.y + 6);
-      g.font = `600 11px ${t.font}`;
-      g.fillStyle = d.saturated ? t.series[2]! : t.muted;
-      g.fillText(
-        d.saturated ? tx('gesättigt – mit Bodenkörper', 'saturated – with solid') : tx('ungesättigt – alles gelöst', 'unsaturated – everything dissolved'),
-        cx,
-        r.y + 22,
-      );
+      plaque(tx(`${mgText(mg)} ${s.formula} in 100 mL Wasser`, `${mgText(mg)} ${s.formula} in 100 mL water`), cx, r.y + 15, 12, 700, t.text);
+      plaque(d.saturated ? tx('gesättigt – mit Bodenkörper', 'saturated – with solid') : tx('ungesättigt – alles gelöst', 'unsaturated – everything dissolved'), cx, r.y + 33, 11, 600, d.saturated ? t.series[2]! : t.muted);
       // Legende
+      const lx = r.x + 12;
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, lx - 4, r.y + 46, legW + 4, 44, 7);
+      g.fill();
+      ion(lx + 8, r.y + 58, 6, cSpec);
+      ion(lx + 8, r.y + 78, 6, aSpec);
       g.textAlign = 'left';
       g.textBaseline = 'middle';
-      const lx = r.x + 12;
-      ion(lx + 8, r.y + 48, 6, cSpec);
-      ion(lx + 8, r.y + 68, 6, aSpec);
-      g.textAlign = 'left';
       g.fillStyle = t.text;
       g.font = `600 11px ${t.font}`;
-      g.fillText(s.cation, lx + 24, r.y + 48);
-      g.fillText(s.anion, lx + 24, r.y + 68);
+      g.fillText(s.cation, lx + 24, r.y + 58);
+      g.fillText(s.anion, lx + 24, r.y + 78);
       g.restore();
     }
 
@@ -586,17 +609,16 @@ export default defineSimulation({
       g.textBaseline = 'bottom';
       g.fillStyle = t.muted;
       const yPure = plot.py(Y(Math.log10(sw)));
-      g.fillText(tx('in reinem Wasser', 'in pure water'), plot.px(0) + 6, yPure - 3);
+      plaque(tx('in reinem Wasser', 'in pure water'), plot.px(0) + 12, yPure - 12, 11, 700, t.muted, 'left');
       // Legende links unten in die freie Fläche, wenn sie oben rechts auf der Linie „in reinem Wasser“ läge
       const low = r.y + 66 > yPure - 16;
-      const legX = low ? plot.px(0) + 6 : r.x + r.w - 22;
+      const legX = low ? plot.px(0) + 12 : r.x + r.w - 22;
       const legY = low ? r.y + r.h * 0.6 : r.y + 36;
-      g.textAlign = low ? 'left' : 'right';
-      g.textBaseline = 'top';
-      g.fillStyle = t.series[0]!;
-      g.fillText(tx('genau', 'exact'), legX, legY);
-      g.fillStyle = t.series[4]!;
-      g.fillText(tx('Näherung (Zusatz überwiegt)', 'approximation (added ion dominates)'), legX, legY + 15);
+      g.font = `700 11px ${t.font}`;
+      const names = [tx('genau', 'exact'), tx('Näherung (Zusatz überwiegt)', 'approximation (added ion dominates)')];
+      const x0 = low ? legX : legX - Math.max(...names.map((n) => g.measureText(n).width));
+      plaque(names[0]!, x0, legY + 6, 11, 700, t.series[0]!, 'left');
+      plaque(names[1]!, x0, legY + 23, 11, 700, t.series[4]!, 'left');
       g.restore();
     }
 
@@ -679,15 +701,9 @@ export default defineSimulation({
       const g = surface.g;
       const r = plot.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
-      g.textAlign = 'right';
-      g.textBaseline = 'top';
-      g.fillStyle = t.series[3]!;
-      g.fillText(tx(`Q > ${KL()}: Niederschlag`, `Q > ${KL()}: precipitate`), r.x + r.w - 22, r.y + 36);
-      g.textAlign = 'left';
-      g.textBaseline = 'bottom';
-      g.fillStyle = t.series[2]!;
-      g.fillText(tx(`Q < ${KL()}: klare Lösung`, `Q < ${KL()}: clear solution`), plot.px(0) + 8, plot.py(0) - 8);
+      const st = { size: 11, family: t.font, weight: 700, halo: t.bg };
+      subText(g, tx(`Q > ${KL()}: Niederschlag`, `Q > ${KL()}: precipitate`), r.x + r.w - 8, r.y + 32, { ...st, color: t.series[3]!, align: 'right' });
+      subText(g, tx(`Q < ${KL()}: klare Lösung`, `Q < ${KL()}: clear solution`), plot.px(0) + 8, plot.py(0) - 36, { ...st, color: t.series[2]!, align: 'left' });
       g.restore();
     }
 
@@ -701,6 +717,20 @@ export default defineSimulation({
       const y = r.y + r.h * 0.5 + h / 2;
       const amt = pr.precipitates ? Math.min(1, Math.max(0.08, (Math.log10(pr.x) + 7) / 6)) : 0;
       const liquid = pr.precipitates ? withAlpha(mixColor(s.color, t.bg, 0.15), 0.25 + 0.45 * amt) : withAlpha(t.series[0]!, 0.12);
+      // Holzständer auf dem Labortisch: Pfosten und Fußbrett hinten, Querleiste vor dem Glas
+      bench({ x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 8 }, y + 2);
+      const rw = Math.min(r.w - 22, h * 0.55);
+      const wood = t.dark ? '#8a6238' : '#d9a066';
+      const edge = mixColor(wood, '#000000', 0.25);
+      const board = (bx: number, byy: number, bw: number, bhh: number, col = wood) => {
+        g.fillStyle = col;
+        roundRect(g, bx, byy, bw, bhh, 3);
+        g.fill();
+      };
+      const railY = y - h * 0.78;
+      board(x - rw / 2 + 3, railY, 7, y - railY + 6);
+      board(x + rw / 2 - 10, railY, 7, y - railY + 6);
+      board(x - rw / 2, y - 3, rw, 13, edge);
       const geo = drawTestTube(g, { x, y, h, theme: t, level: 0.55, liquid });
       if (pr.precipitates) {
         const rr = rng(9);
@@ -711,13 +741,10 @@ export default defineSimulation({
           grain(x + (rr() - 0.5) * 2 * hw * (fy > 0.92 ? 0.7 : 1), geo.surface + (y - geo.surface - 8) * fy, 6 + rr() * 3, s.color, i);
         }
       }
-      g.save();
-      g.textAlign = 'center';
-      g.textBaseline = 'top';
-      g.font = `700 12px ${t.font}`;
-      g.fillStyle = pr.precipitates ? t.series[3]! : t.series[2]!;
-      g.fillText(pr.precipitates ? tx('Niederschlag', 'precipitate') : tx('klar', 'clear'), x, y + 8);
-      g.restore();
+      board(x - rw / 2, y + 2, rw, 10);
+      board(x - rw / 2, railY, rw, 5);
+      board(x - rw / 2, railY + 5, rw, 4, edge);
+      plaque(pr.precipitates ? tx('Niederschlag', 'precipitate') : tx('klar', 'clear'), x, y + 27, 12, 700, pr.precipitates ? t.series[3]! : t.series[2]!);
     }
 
     function drawPrecCard(r: Rect): void {
