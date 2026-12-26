@@ -8423,3 +8423,13 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/turingmaschine/zaehlwerk.webp` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` |
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
+
+## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
+| `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
+| `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
