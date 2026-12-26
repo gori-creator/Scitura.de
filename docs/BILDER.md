@@ -8027,6 +8027,46 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+## Schönere Ansichten: Fette, Kohlenhydrate, Proteine, Tenside
+
+Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer und Gläser selbst oder lässt das Alltagsfoto weg.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `bench` | `src/assets/sims/fette/labortisch.webp` | 1600 × 1000 | Härtung, Bromwasser-Probe | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/fette/staender.webp` | 640 × 443 | Härtung, Bromwasser-Probe | Kopie aus `src/assets/sims/alkene-alkine/staender.webp` |
+| `seife` | `src/assets/sims/fette/kernseife.webp` | 384 × 384 | Verseifung | Kopie aus `src/assets/sims/tenside/kernseife.webp`, Prompt dort |
+| `bench` | `src/assets/sims/kohlenhydrate/labortisch.webp` | 1600 × 1000 | Nachweise | wie bei `fette` |
+| `rack` | `src/assets/sims/kohlenhydrate/staender-5.webp` | 925 × 443 | Nachweise | aus `src/assets/sims/aromatische-substitution/staender.webp` auf fünf Löcher gekürzt; die Gläser zeichnet die Simulation in die Löcher |
+| `milch` | `src/assets/sims/kohlenhydrate/milch.webp` | 384 × 384 | Disaccharide, Lactose | Kopie aus `src/assets/sims/chemische-reaktion/milch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/proteine/labortisch.webp` | 1600 × 1000 | Nachweise | wie bei `fette` |
+| `rack` | `src/assets/sims/proteine/staender-5.webp` | 925 × 443 | Nachweise | wie bei `kohlenhydrate` |
+| `gekocht` | `src/assets/sims/proteine/ei-gekocht.webp` | 384 × 384 | Denaturierung durch Hitze | Kopie aus `src/assets/sims/chemische-reaktion/ei-gekocht.webp`, Prompt dort |
+| `bench` | `src/assets/sims/tenside/labortisch.webp` | 1600 × 1000 | Seife und hartes Wasser | wie bei `fette` |
+| `rack` | `src/assets/sims/tenside/staender.webp` | 640 × 443 | Seife und hartes Wasser | wie bei `fette` |
+
+## Schönere Ansichten: Nachweise, Stoffeigenschaften, Trennverfahren
+
+Alle Fotos sind optional; fehlt eines, zeichnet die Simulation das Gerät selbst.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `bench` | `src/assets/sims/nachweise/labortisch.webp` | 1600 × 1000 | Hintergrund aller Nachweise (bei der Flammenfärbung abgedunkelt) | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `rack` | `src/assets/sims/nachweise/staender.webp` | 640 × 443 | Glimmspan, Kalkwasser, Silbernitrat, Bariumchlorid | Kopie aus `src/assets/sims/alkene-alkine/staender.webp` |
+| `pipette` | `src/assets/sims/nachweise/pipette.webp` | 216 × 1423 | Silbernitrat, Bariumchlorid, Wassernachweis | Kopie aus `src/assets/sims/teilchenmodell/pipette.webp`, Prompt dort |
+| `flasche` | `src/assets/sims/nachweise/tropfflasche.webp` | 220 × 420 | Silbernitrat, Bariumchlorid (Reagenz) | Kopie aus `src/assets/sims/alkene-alkine/tropfflasche.webp`, Prompt dort |
+| `salz` | `src/assets/sims/nachweise/kupfersulfat.webp` | 384 × 384 | Wassernachweis; das weiße Kupfersulfat entsteht im Programm aus demselben Foto ohne Farbe | Kopie aus `src/assets/sims/elektrolyse/kupfersulfat.webp`, Prompt dort |
+| `gas` | `src/assets/sims/nachweise/gasflasche-klein.webp` | 256 × 640 | Kalkwasserprobe, Wassernachweis mit Gas | Kopie aus `src/assets/sims/aggregatzustaende/gasflasche-klein.webp`, Prompt dort |
+| `bench` | `src/assets/sims/stoffeigenschaften/labortisch.webp` | 1600 × 1000 | Hintergrund aller Untersuchungen | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+| `bench` | `src/assets/sims/trennverfahren/labortisch.webp` | 1600 × 1000 | Hintergrund aller Trennversuche | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
+## Schönere Ansichten: Isomerie, Chiralität
+
+Beide Fotos sind optional. Fehlt eines, zeichnet die Simulation einen einfachen Schuhabdruck bzw. eine Tasse.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `schuh` | `src/assets/sims/chiralitaet/turnschuh.webp` | 768 × 512 | Bild und Spiegelbild, chirale Moleküle (Schuh und gespiegelter Schuh) | Kopie aus `src/assets/sims/druck/turnschuh.webp`, Prompt dort |
+| `tasse` | `src/assets/sims/chiralitaet/kaffeetasse.webp` | 384 × 384 | Bild und Spiegelbild, achirale Moleküle | Kopie aus `src/assets/sims/binaerzahlen/kaffeetasse.webp`, Prompt dort |
 ## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
 
 Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
