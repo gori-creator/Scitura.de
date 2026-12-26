@@ -325,15 +325,23 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const pad = 12;
-      const rows: (Line & { indent: boolean; lh: number; first: boolean; block: number })[] = [];
-      for (const ln of lines) {
-        const size = ln.size ?? 12;
-        const font = `${ln.bold ? 700 : 500} ${size}px ${t.font}`;
-        const maxW = r.w - 2 * pad - (ln.swatch ? 18 : 0);
-        const parts = splitLines(ln.text, maxW, font);
-        parts.forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch, lh: size + 5, first: i === 0, block: parts.length * (size + 5) }));
+      type Row = Line & { indent: boolean; lh: number; first: boolean; block: number };
+      let rows: Row[] = [];
+      const build = (gap: number, max: number): Row[] =>
+        lines.flatMap((ln) => {
+          const size = Math.min(max, ln.size ?? 12);
+          const font = `${ln.bold ? 700 : 500} ${size}px ${t.font}`;
+          const maxW = r.w - 2 * pad - (ln.swatch ? 18 : 0);
+          const parts = splitLines(ln.text, maxW, font);
+          return parts.map((part, i) => ({ ...ln, size, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch, lh: size + gap, first: i === 0, block: parts.length * (size + gap) }));
+        });
+      let need = 0;
+      // Reicht der Platz nicht, erst engere Zeilen, dann 11 px, damit kein Absatz wegfällt
+      for (const [gap, max] of [[5, 99], [3, 99], [2, 11]] as const) {
+        rows = build(gap, max);
+        need = 38 + rows.reduce((s, x) => s + x.lh, 0);
+        if (need <= r.h + 3) break;
       }
-      const need = 38 + rows.reduce((s, x) => s + x.lh, 0);
       r = { ...r, h: Math.min(r.h, need) };
       if (r.h < 40) return r.y;
       drawCard(g, r, t, accent ?? t.series[0]);
