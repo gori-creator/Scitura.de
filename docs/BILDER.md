@@ -7997,6 +7997,14 @@ Alle Fotos sind optional. Fehlt eines, zeichnet die Simulation Tisch, Ständer u
 
 Prompt `petroleumlampe.webp` (transparent): An old kerosene lamp with a clear glass chimney and a brass base, small steady yellow flame, front view, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels
 
+## Schönere Ansichten: Isomerie, Chiralität
+
+Beide Fotos sind optional. Fehlt eines, zeichnet die Simulation einen einfachen Schuhabdruck bzw. eine Tasse.
+
+| Schlüssel | Datei | Größe | Wo | Herkunft und Prompt |
+|---|---|---|---|---|
+| `schuh` | `src/assets/sims/chiralitaet/turnschuh.webp` | 768 × 512 | Bild und Spiegelbild, chirale Moleküle (Schuh und gespiegelter Schuh) | Kopie aus `src/assets/sims/druck/turnschuh.webp`, Prompt dort |
+| `tasse` | `src/assets/sims/chiralitaet/kaffeetasse.webp` | 384 × 384 | Bild und Spiegelbild, achirale Moleküle | Kopie aus `src/assets/sims/binaerzahlen/kaffeetasse.webp`, Prompt dort |
 ## Physik: Newton’sche Gesetze, Ausbau (Runde 170)
 
 Alle Fotos sind optional; fehlt eines, zeichnet die Simulation selbst.
