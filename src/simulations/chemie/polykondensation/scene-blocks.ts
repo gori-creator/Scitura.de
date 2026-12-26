@@ -179,9 +179,9 @@ function drawLink(v: View, r: Rect, s: BlocksView, narrowRows: boolean): void {
       const water = part(true);
       const mainH = (prodH - 26) * 0.62;
       drawStructure(v, main.atoms, main.bonds, fitStructure(v, main.atoms, x0, y + 26, w, mainH, 44, size), st);
-      const pw = fitStructure(v, water.atoms, x0, y + 30 + mainH, w, prodH - 30 - mainH, 26, size);
+      const pw = fitStructure(v, water.atoms, x0, y + 35 + mainH, w, prodH - 30 - mainH, 26, size);
       drawStructure(v, water.atoms, water.bonds, pw, st);
-      label(v, '+', xPos(pw, Math.min(...water.atoms.map((a) => a.x))) - 22, y + 30 + mainH + (prodH - 30 - mainH) / 2, { size: size + 2, weight: 700, align: 'center' });
+      label(v, '+', xPos(pw, Math.min(...water.atoms.map((a) => a.x))) - 22, y + 35 + mainH + (prodH - 30 - mainH) / 2, { size: size + 2, weight: 700, align: 'center' });
     } else {
       drawStructure(v, prodAtoms, step.product.bonds, pp, st);
       if (prodAtoms !== step.product.atoms) {

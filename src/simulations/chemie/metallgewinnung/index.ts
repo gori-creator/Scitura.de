@@ -336,11 +336,22 @@ export default defineSimulation({
           return parts.map((part, i) => ({ ...ln, size, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch, lh: size + gap, first: i === 0, block: parts.length * (size + gap) }));
         });
       let need = 0;
-      // Reicht der Platz nicht, erst engere Zeilen, dann 11 px, damit kein Absatz wegfällt
-      for (const [gap, max] of [[5, 99], [3, 99], [2, 11]] as const) {
-        rows = build(gap, max);
-        need = 38 + rows.reduce((s, x) => s + x.lh, 0);
-        if (need <= r.h + 3) break;
+      let best = -1;
+      // Reicht der Platz nicht, engere Zeilen oder 11 px – aber nur, wenn dadurch wirklich mehr Absätze passen
+      for (const [gap, max] of [[5, 99], [3, 99], [3, 11]] as const) {
+        const tryRows = build(gap, max);
+        let used = 18;
+        let shown = 0;
+        for (const row of tryRows) {
+          if (row.first && used + row.block > r.h - 3 - pad) break;
+          used += row.lh;
+          shown++;
+        }
+        const blocks = tryRows.slice(0, shown).filter((x) => x.first).length;
+        if (blocks <= best) continue;
+        best = blocks;
+        rows = tryRows;
+        need = 38 + tryRows.reduce((s, x) => s + x.lh, 0);
       }
       r = { ...r, h: Math.min(r.h, need) };
       if (r.h < 40) return r.y;

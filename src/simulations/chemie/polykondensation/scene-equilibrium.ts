@@ -169,7 +169,8 @@ function drawFlask(v: View, r: Rect, s: EqView): void {
   roundRect(g, tx - 8, tBot + 5, 16, 5, 2);
   g.fill();
   g.restore();
-  label(v, v.tr('trap'), tx + nw + 6, (tTop + tBot) / 2, { size: 10.5, color: v.th.muted });
+  // rechts neben der Stativstange, sonst liefe sie durch das Wort
+  label(v, v.tr('trap'), Math.max(tx + nw, tx + R * 0.34 + 2.5) + 6, (tTop + tBot) / 2, { size: 11, color: v.th.muted });
   label(v, v.tr('melt'), fx, fy + R * 0.45, { size: 10.5, color: v.th.text, align: 'center', halo: true });
   // Teilchen-Zoom oben rechts neben dem Kühler: Ketten aus Bausteinen, Wassermoleküle
   const zR = Math.min(64, (inner.x + inner.w - (tx + nw * 1.3 + 10)) / 2 - 2, (tTop + tBot) / 2 - inner.y - 24);
