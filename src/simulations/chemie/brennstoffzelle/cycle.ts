@@ -279,20 +279,13 @@ export function drawCycleView(g: CanvasRenderingContext2D, o: CycleViewOptions):
   });
   // Elektrolyseur
   const elBox: Box = { x: inner.x + colW * 1.15, y: midY - inner.h * 0.12, w: colW * 0.7, h: inner.h * 0.26 };
-  const el = drawCellBlock(g, t, elBox, de ? 'Elektrolyseur' : 'electrolyser', storing && flowing, o.kitImg, o.time, true);
   // Speicher
   const stH = inner.h * 0.62;
   const stW = Math.min(colW * 0.42, 46);
   const h2Box: Box = { x: inner.x + colW * 2.5 - stW / 2, y: inner.y + inner.h * 0.16, w: stW, h: stH };
   const o2Box: Box = { x: inner.x + colW * 3.5 - stW / 2, y: inner.y + inner.h * 0.16, w: stW, h: stH };
-  drawStore(g, t, h2Box, s.h2, 'H₂', SUBSTANCE_COLORS.hydrogen, o.fmt, o.hide);
-  drawStore(g, t, o2Box, s.o2, 'O₂', SUBSTANCE_COLORS.oxygen, o.fmt, o.hide);
-  // Brennstoffzelle und Ventilator
   const fcBox: Box = { x: inner.x + colW * 4.12, y: midY + inner.h * 0.06, w: colW * 0.76, h: inner.h * 0.22 };
-  const fc = drawCellBlock(g, t, fcBox, de ? 'Brennstoffzelle' : 'fuel cell', !storing && flowing, o.kitImg, o.time, false);
-  const fanBox: Box = { x: inner.x + colW * 4.15, y: inner.y, w: colW * 0.7, h: inner.h * 0.36 };
-  const fan = drawFan(g, t, fanBox, o.fanAngle, o.fanImg);
-  // Gasleitungen: Elektrolyseur → Speicher → Brennstoffzelle
+  // Gasleitungen (vor den Geräten, damit sie deren Namen nicht durchkreuzen)
   g.save();
   g.strokeStyle = withAlpha(t.text, 0.35);
   g.lineWidth = 3;
@@ -316,6 +309,13 @@ export function drawCycleView(g: CanvasRenderingContext2D, o: CycleViewOptions):
   g.lineTo(fcBox.x + fcBox.w * 0.75, fcBox.y);
   g.stroke();
   g.restore();
+  const el = drawCellBlock(g, t, elBox, de ? 'Elektrolyseur' : 'electrolyser', storing && flowing, o.kitImg, o.time, true);
+  drawStore(g, t, h2Box, s.h2, 'H₂', SUBSTANCE_COLORS.hydrogen, o.fmt, o.hide);
+  drawStore(g, t, o2Box, s.o2, 'O₂', SUBSTANCE_COLORS.oxygen, o.fmt, o.hide);
+  // Brennstoffzelle und Ventilator
+  const fc = drawCellBlock(g, t, fcBox, de ? 'Brennstoffzelle' : 'fuel cell', !storing && flowing, o.kitImg, o.time, false);
+  const fanBox: Box = { x: inner.x + colW * 4.15, y: inner.y, w: colW * 0.7, h: inner.h * 0.36 };
+  const fan = drawFan(g, t, fanBox, o.fanAngle, o.fanImg);
   // Stromkreise
   wireWithElectrons(g, t, [solar.minus, { x: solar.minus.x, y: elBox.y - 18 }, { x: el.minus.x, y: elBox.y - 18 }, el.minus], storing && flowing, o.time);
   wireWithElectrons(g, t, [el.plus, { x: el.plus.x, y: elBox.y - 30 }, { x: solar.plus.x, y: elBox.y - 30 }, solar.plus], storing && flowing, o.time);
@@ -331,12 +331,16 @@ export function drawCycleView(g: CanvasRenderingContext2D, o: CycleViewOptions):
         ? de
           ? 'Speicher voll'
           : 'store full'
+        : o.sun > 0
+          ? '' // Sonne scheint, der Ablauf läuft nur noch nicht: nichts behaupten
+          : de
+            ? 'keine Sonne'
+            : 'no sun'
+      : s.h2 > 1e-6 && s.o2 > 1e-6
+        ? '' // Gas ist da, der Ablauf läuft nur noch nicht
         : de
-          ? 'keine Sonne'
-          : 'no sun'
-      : de
-        ? 'Speicher leer'
-        : 'store empty';
+          ? 'Speicher leer'
+          : 'store empty';
   const ix = storing ? elBox.x + elBox.w / 2 : fcBox.x + fcBox.w / 2;
   subText(g, info, Math.min(ix, box.x + box.w - 90), inner.y + inner.h + 10, { size: 12.5, family: t.font, weight: 700, color: flowing ? t.text : t.series[1]!, halo: t.bg, haloWidth: 3 });
   // Richtung des Energieflusses
