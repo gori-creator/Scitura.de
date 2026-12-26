@@ -127,7 +127,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | offen | |
-| `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Blasse Vorschau, Hinweis freistellen | fertig auf `ansicht/optik-schall` | |
+| `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Hinweis freistellen | fertig auf `ansicht/optik-schall` | |
 | `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | offen | |
 | `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | offen | |
 | `doppelspalt` | A | – | – | – | |

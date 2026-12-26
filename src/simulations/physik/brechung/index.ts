@@ -347,7 +347,6 @@ export default defineSimulation({
       thNo: 'Nr.',
       emptyRows: 'Laser einstellen und „Messwert aufnehmen“ drücken.',
       emptyFit: 'Hier erscheinen die Messpunkte.',
-      demoFit: 'blass: nur ein Beispiel',
       fitResult: 'n = 1/k ≈ {n}',
       fitReveal: 'Tabelle: {name} ({n})',
       fitMore: 'Noch {k} Messung(en) bis zur Auflösung',
@@ -444,7 +443,6 @@ export default defineSimulation({
       thNo: 'No.',
       emptyRows: 'Set the laser and press “Record measurement”.',
       emptyFit: 'The measured points appear here.',
-      demoFit: 'faint: just an example',
       fitResult: 'n = 1/k ≈ {n}',
       fitReveal: 'Table: {name} ({n})',
       fitMore: '{k} more measurement(s) to reveal',
@@ -2451,13 +2449,6 @@ export default defineSimulation({
       plot.grid({ minor: false });
       plot.axes();
       const nn = indexFromSeries(rows);
-      // Beispielreihe mit n = 1,2 (keine der Proben, verrät also nichts)
-      const demo = !rows.length && !ctx.locked && !ctx.isHidden('fit') && !ctx.isHidden('angles');
-      if (demo) {
-        const col = withAlpha(theme.muted, 0.55);
-        plot.segment([0, 0], [0.62, 0.62 / 1.2], { color: col, width: 1.5, dash: [3, 5] });
-        for (const x of [0.15, 0.3, 0.45, 0.57]) plot.point(x, x / 1.2, { color: col, radius: 4.5 });
-      }
       if (nn !== null && rows.length >= 2 && !ctx.isHidden('fit')) plot.segment([0, 0], [1, 1 / nn], { color: C.r(), width: 2, dash: [6, 4] });
       rows.forEach(([aa, bb], i) => {
         const u = i === rows.length - 1 && rowPop.running ? rowPop.value : 1;
@@ -2471,7 +2462,6 @@ export default defineSimulation({
       if (!rows.length) {
         const x = plot.px(0) + 8;
         pill(x, R.y + 30, ctx.t('emptyFit'), theme.muted, 'left', fs);
-        if (demo) pill(x, R.y + 34 + fs + 11, ctx.t('demoFit'), theme.muted, 'left', 11);
         return;
       }
       if (nn !== null && rows.length >= 2 && !ctx.isHidden('fit')) {
