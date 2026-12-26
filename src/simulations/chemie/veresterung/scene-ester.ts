@@ -25,10 +25,9 @@ function stageAtomText(e: Ester): string {
 }
 
 /** Gerüst des Esters als Formel (R–C(=O)–O–R'). */
-function esterStage(e: Ester): Stage {
+function esterStage(e: Ester, wide: number): Stage {
   const rAcid = e.acid.c === 1 ? 'H' : formulaSub(e.acid.rcoo.replace(/COO$/, '')).replace('CH_{3}', 'H_{3}C').replace('C_{2}H_{5}', 'H_{5}C_{2}').replace('C_{3}H_{7}', 'H_{7}C_{3}');
   const rAlc = e.alcohol.id === 'iso' ? 'CH_{2}CH_{2}CH(CH_{3})_{2}' : formulaSub(e.alcohol.r);
-  const wide = rAlc.length > 12 ? 1.9 : 1.25;
   return {
     id: 'ester',
     name: e.iupac,
@@ -221,19 +220,23 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   my += 16;
 
   // Formel mit Herkunft
-  const stage = esterStage(e);
   const formH = narrow ? 120 : Math.min(170, main.h * 0.32);
   const fr: Rect = { x: mx, y: my, w: narrow ? mw : mw * 0.6, h: formH };
-  const span = e.alcohol.id === 'iso' ? 4.6 : 4.0;
-  let unit = Math.min(fr.w / (span + 1.2), fr.h / 2.6, 64);
-  // lange Alkylreste: so lange verkleinern, bis die Beschriftung hineinpasst
+  let unit = Math.min(fr.w / 5.2, fr.h / 2.6, 64);
+  // Abstand des Alkylrests nach seiner Breite; so lange verkleinern, bis alles hineinpasst
   const raText = formulaSub(stageAtomText(e));
-  for (let k = 0; k < 6; k++) {
+  let raW = 0;
+  let wide = 1.25;
+  for (let k = 0; k < 8; k++) {
     const size = Math.max(11, Math.min(22, unit * 0.42));
-    const right = fr.x + (fr.w - span * unit) / 2 + 1.25 * unit + (1.15 + (e.alcohol.id === 'iso' ? 1.9 : 1.25)) * unit + measure(v, raText, size, 600) / 2;
-    if (right <= fr.x + fr.w - 10) break;
-    unit *= 0.88;
+    raW = measure(v, raText, size, 600);
+    wide = Math.max(1.25, (raW / 2 + size * 0.75) / unit);
+    if ((1.25 + 0.6 + 1.15 + wide) * unit + raW / 2 <= fr.w - 8) break;
+    unit *= 0.9;
   }
+  const stage = esterStage(e, wide);
+  // Breite von der Mitte des Säurerests bis zum Ende des Alkylrests
+  const span = 1.25 + 1.15 + wide + raW / 2 / unit;
   const ox = fr.x + (fr.w - span * unit) / 2 + 1.25 * unit;
   const oy = fr.y + fr.h * 0.6;
   // farbige Unterlegung: Säure-Teil und Alkohol-Teil
@@ -241,7 +244,7 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   roundRect(g, ox - 1.95 * unit, oy - 1.55 * unit, 2.45 * unit, 2.0 * unit, 10);
   g.fillStyle = withAlpha(acidColor, v.th.dark ? 0.14 : 0.08);
   g.fill();
-  roundRect(g, ox + 0.62 * unit, oy - 1.55 * unit, (span - 1.0) * unit, 2.0 * unit, 10);
+  roundRect(g, ox + 0.62 * unit, oy - 1.55 * unit, (span - 1.25 - 0.62) * unit + 8, 2.0 * unit, 10);
   g.fillStyle = withAlpha(alcColor, v.th.dark ? 0.14 : 0.08);
   g.fill();
   g.restore();
@@ -301,29 +304,34 @@ export function drawEsterBuilder(v: View, r: Rect, s: EsterView): void {
   const bmax = 220;
   const noteLines = wrap(v, v.tr('bpNote'), bpR.w, 11).length;
   const noteNeed = noteLines * 15 + 6;
-  const rowH = Math.max(22, Math.min(34, (bpR.h - 40 - noteNeed) / rows.length));
+  const rowH = Math.max(s.simple ? 22 : 29, Math.min(36, (bpR.h - 40 - noteNeed) / rows.length));
+  // mit dem Hinweis zu den Wasserstoffbrücken wird der Balken schmaler, damit die Zeile darunter frei bleibt
+  const barH = s.simple ? rowH * 0.6 : Math.min(rowH * 0.6, rowH - 17);
   const nameW = Math.min(140, bpR.w * 0.42);
   let by = bpR.y + 28;
   const rowName: Record<string, string> = { acid: loc(v, e.acid.name), alcohol: loc(v, e.alcohol.name), ester: loc(v, e.iupac), water: v.tr('spWater') };
   const colorOf: Record<string, string> = { acid: acidColor, alcohol: alcColor, ester: v.th.series[2]!, water: v.th.series[5]! };
   for (const row of rows) {
     const nm = rowName[row.id]!;
-    const fit = measure(v, nm, 12) > nameW - 6 ? nm.slice(0, Math.max(6, Math.floor(nm.length * ((nameW - 10) / measure(v, nm, 12))))) + '…' : nm;
-    label(v, fit, bpR.x, by + rowH * 0.4, { size: 12, weight: row.id === 'ester' ? 650 : 400 });
+    const wt = row.id === 'ester' ? 650 : 400;
+    const nSize = measure(v, nm, 12, wt) > nameW - 6 ? 11 : 12;
+    let fit = nm;
+    while (fit.length > 6 && measure(v, fit === nm ? nm : `${fit}…`, nSize, wt) > nameW - 6) fit = fit.slice(0, -1);
+    label(v, fit === nm ? nm : `${fit}…`, bpR.x, by + 2 + barH / 2, { size: nSize, weight: wt });
     const bx = bpR.x + nameW;
     const bw = bpR.w - nameW - 60;
     g.save();
     g.fillStyle = withAlpha(v.th.text, 0.06);
-    roundRect(g, bx, by + 2, bw, rowH * 0.6, 3);
+    roundRect(g, bx, by + 2, bw, barH, 3);
     g.fill();
     if (row.bp !== null) {
       g.fillStyle = colorOf[row.id]!;
-      roundRect(g, bx, by + 2, Math.max(2, (row.bp / bmax) * bw), rowH * 0.6, 3);
+      roundRect(g, bx, by + 2, Math.max(2, (row.bp / bmax) * bw), barH, 3);
       g.fill();
     }
     g.restore();
-    label(v, row.bp !== null ? `${v.fmt.num(row.bp, 0)} °C` : '–', bx + bw + 6, by + 2 + rowH * 0.3, { size: 12, weight: 600 });
-    if (!s.simple) label(v, row.hbond ? v.tr('hbond') : v.tr('noHbond'), bx, by + rowH * 0.6 + 9, { size: 10, weight: 600, color: row.hbond ? colorOf[row.id] : v.th.muted });
+    label(v, row.bp !== null ? `${v.fmt.num(row.bp, 0)} °C` : '–', bx + bw + 6, by + 2 + barH / 2, { size: 12, weight: 600 });
+    if (!s.simple) label(v, row.hbond ? v.tr('hbond') : v.tr('noHbond'), bx, by + 2 + barH + 8, { size: 11, weight: 600, color: row.hbond ? colorOf[row.id] : v.th.muted });
     by += rowH;
   }
   paragraph(v, v.tr('bpNote'), bpR.x, by + 2, bpR.w, { size: 11, lineHeight: 15, color: v.th.muted, maxLines: noteLines });

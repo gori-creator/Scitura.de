@@ -112,7 +112,8 @@ function drawArrows(
     const cm = electronArrowPoint(from, to, 0.5, bend);
     const chord = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
     const dl = Math.hypot(cm.x - chord.x, cm.y - chord.y) || 1;
-    const mid = { x: cm.x + ((cm.x - chord.x) / dl) * 11, y: cm.y + ((cm.y - chord.y) / dl) * 11 };
+    const out = unit < 40 ? 16 : 11;
+    const mid = { x: cm.x + ((cm.x - chord.x) / dl) * out, y: cm.y + ((cm.y - chord.y) / dl) * out };
     mids.push(mid);
     if (list.length > 1) {
       // Nummer am Pfeil
