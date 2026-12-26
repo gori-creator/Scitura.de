@@ -59,7 +59,7 @@ function drawTokens(v: View, tokens: readonly Token[], x: number, y: number, max
     g.font = `600 ${sz}px ${t.font}`;
     return tokens.reduce((w, tk) => w + g.measureText(tk.text).width, 0);
   };
-  while (measure(size) > maxW && size > 9) size -= 0.5;
+  while (measure(size) > maxW && size > 11) size -= 0.5;
   let cx = x;
   for (const tk of tokens) cx += strikeText(g, t, tk.text, cx, y, size, color, tk.strike);
   return cx - x;
@@ -75,14 +75,14 @@ export function renderCombine(v: View, area: Box, s: CombineState): void {
   const { g, t } = v;
   const de = v.lang === 'de';
   const narrow = area.w / area.h < 1.2;
-  const [main, side] = narrow ? splitY(area, 0.72) : splitX(area, 0.62, 10);
+  const [main, side] = narrow ? splitY(area, Math.min(0.72, (s.state.used ? 420 : 304) / area.h)) : splitX(area, 0.62, 10);
   const pz = s.puzzle;
   // Kommt Diamant im Rätsel vor, heißt Kohlenstoff überall „Graphit“
   const gr = [pz.target, ...pz.given].some((e) => 'Cdia' in e.species);
   const colors = [t.series[0]!, t.series[3]!, t.series[5] ?? t.series[2]!];
 
   // Ziel
-  const rowH = narrow ? 78 : Math.max(50, Math.min(76, main.h / 6.2));
+  const rowH = narrow ? 74 : Math.max(50, Math.min(76, main.h / 6.2));
   const target: Box = {
     x: main.x,
     y: main.y,
@@ -151,8 +151,9 @@ export function renderCombine(v: View, area: Box, s: CombineState): void {
       if (f === 0 || yy > sumBox.y + sumBox.h - lh * 2) return;
       const sc = scaleEquation(eq, f);
       const w = badge(g, t, factorLabel(f, v.lang), sumBox.x + 10, yy, colors[i]!, 10.5);
-      drawTokens(v, equationTokens(sc, v.lang, s.state.sum.cancelled, gr), sumBox.x + 16 + w, yy, sumBox.w - w - 130, 12.5, t.text);
-      subText(g, kj(sc.dH, v.lang), sumBox.x + sumBox.w - 12, yy, {
+      drawTokens(v, equationTokens(sc, v.lang, s.state.sum.cancelled, gr), sumBox.x + 16 + w, yy, sumBox.w - w - (narrow ? 74 : 130), 12.5, t.text);
+      // schmal ohne Einheit (sie steht in der Summenzeile), sonst läuft die Gleichung hinein
+      subText(g, narrow ? kj(sc.dH, v.lang, 1, '').trim() : kj(sc.dH, v.lang), sumBox.x + sumBox.w - 12, yy, {
         size: 12,
         family: t.font,
         weight: 600,
@@ -204,9 +205,12 @@ export function renderCombine(v: View, area: Box, s: CombineState): void {
   }
 
   // Rechts: Rechenweg und ΔH-Bilanz
-  const [card, bars] = splitY(side, narrow ? 0.62 : 0.58);
-  drawPanel(g, t, card, tr2(pz.title, v.lang), combineLines(textContext(v), pz, s.state, s.factors), v.colors.accent, v.compact);
-  if (bars.h > 70) drawBalanceBars(v, bars, s, colors);
+  // Die Bilanz beginnt direkt unter der Rechenkarte und nutzt den ganzen Rest
+  const [card] = splitY(side, narrow ? 0.62 : 0.58);
+  const used = drawPanel(g, t, card, tr2(pz.title, v.lang), combineLines(textContext(v), pz, s.state, s.factors), v.colors.accent, v.compact);
+  const by = side.y + used + 10;
+  const bars: Box = { x: side.x, y: by, w: side.w, h: side.y + side.h - by };
+  if (bars.h >= 96) drawBalanceBars(v, bars, s, colors);
 }
 
 const tr2 = (l: { de: string; en: string }, lang: Lang) => l[lang];
@@ -229,6 +233,8 @@ function drawBalanceBars(v: View, b: Box, s: CombineState, colors: readonly stri
     value: (s.factors[i] ?? 0) * eq.dH,
     color: colors[i]!,
     used: (s.factors[i] ?? 0) !== 0,
+    // blasse Vorschau: die Gleichung, wie sie dasteht (Faktor 1)
+    base: eq.dH,
   }));
   const sum = s.state.sum.dH;
   const rows = [
@@ -238,14 +244,19 @@ function drawBalanceBars(v: View, b: Box, s: CombineState, colors: readonly stri
       value: sum,
       color: s.state.solved ? v.colors.accent : t.text,
       used: s.state.used > 0,
+      base: 0,
     },
   ];
-  const max = Math.max(1, ...rows.map((r) => Math.abs(r.value)));
+  const preview = items.some((r) => !r.used);
+  const max = Math.max(1, ...rows.map((r) => Math.abs(r.value)), ...rows.map((r) => (r.used ? 0 : Math.abs(r.base))));
   // Platz links für Beschriftung und negative Werte, rechts für positive
   const x0 = b.x + b.w * 0.56;
   const half = Math.max(10, Math.min(x0 - b.x - 40 - 50, b.x + b.w - x0 - 56));
   const top = b.y + 34;
-  const rh = Math.min(26, (b.h - 44) / rows.length);
+  const noteH = preview && b.h > 140 ? 20 : 0;
+  const rh = Math.min(52, (b.h - 44 - noteH) / rows.length);
+  const barH = Math.min(30, rh * 0.6);
+  const by = (rh - barH) / 2;
   g.strokeStyle = withAlpha(t.muted, 0.5);
   g.lineWidth = 1;
   g.beginPath();
@@ -262,12 +273,34 @@ function drawBalanceBars(v: View, b: Box, s: CombineState, colors: readonly stri
       align: 'left',
       baseline: 'middle',
     });
-    if (!r.used) return;
+    if (!r.used) {
+      if (!r.base) return;
+      const pw = (Math.abs(r.base) / max) * half;
+      const px = r.base < 0 ? x0 - pw : x0;
+      g.save();
+      g.fillStyle = withAlpha(r.color, 0.12);
+      g.fillRect(px, y + by, pw, barH);
+      g.strokeStyle = withAlpha(r.color, 0.45);
+      g.setLineDash([4, 3]);
+      g.lineWidth = 1;
+      g.strokeRect(px, y + by, pw, barH);
+      g.restore();
+      if (noteH && rh > 15)
+        subText(g, kj(r.base, v.lang, 1, ''), r.base < 0 ? px - 4 : px + pw + 4, y + rh / 2, {
+          size: 11,
+          family: t.font,
+          weight: 500,
+          color: t.muted,
+          align: r.base < 0 ? 'right' : 'left',
+          baseline: 'middle',
+        });
+      return;
+    }
     const hidden = v.hide && s.state.solved && r.label === 'Σ';
     const w = (Math.abs(r.value) / max) * half;
     g.fillStyle = withAlpha(r.color, hidden ? 0.2 : 0.75);
-    if (r.value < 0) g.fillRect(x0 - w, y + rh * 0.2, w, rh * 0.6);
-    else g.fillRect(x0, y + rh * 0.2, w, rh * 0.6);
+    if (r.value < 0) g.fillRect(x0 - w, y + by, w, barH);
+    else g.fillRect(x0, y + by, w, barH);
     if (!hidden && rh > 15) {
       const tx = r.value < 0 ? x0 - w - 4 : x0 + w + 4;
       subText(g, kj(r.value, v.lang, 1, ''), tx, y + rh / 2, {
@@ -281,4 +314,13 @@ function drawBalanceBars(v: View, b: Box, s: CombineState, colors: readonly stri
       });
     }
   });
+  if (noteH)
+    subText(g, de ? 'blass: Vorschau mit Faktor 1' : 'faint: preview with factor 1', b.x + 12, top + rh * rows.length + 14, {
+      size: 11.5,
+      family: t.font,
+      weight: 500,
+      color: t.muted,
+      align: 'left',
+      baseline: 'middle',
+    });
 }

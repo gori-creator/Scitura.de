@@ -1,4 +1,4 @@
-import { defineSimulation, Surface, TapTarget, subText } from '../../../sim-core';
+import { defineSimulation, Surface, TapTarget, subText, withAlpha } from '../../../sim-core';
 import { readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   advance,
@@ -31,7 +31,7 @@ import {
 import { drawChart, drawLadder, drawLinesCard, drawSetupPanel, energyLines, eqText, wrapLines, type Box } from './panels';
 import { drawDoubleLayerView, drawParticleView } from './particles';
 import { drawScene, sceneLayout, type HalfView, type SceneImages } from './scene';
-import { concText, L, sci } from './util';
+import { concText, L, plate, sci } from './util';
 
 /**
  * Galvanische Zelle (Chemie, Schwerpunkt Nr. 3).
@@ -440,9 +440,34 @@ export default defineSimulation({
     /** Hinweis oben in der Szene, bei Bedarf mehrzeilig (schmale Fenster). */
     let statusLines = 0;
     function drawStatus(g: CanvasRenderingContext2D, t: ChemTheme, box: Box, text: string, color: string) {
-      const lines = wrapLines(g, text, box.w - 24, `700 13px ${t.font}`);
+      const font = `700 13px ${t.font}`;
+      const lines = wrapLines(g, text, box.w - 36, font);
       statusLines = lines.length;
-      lines.forEach((line, i) => subText(g, line, box.x + box.w / 2, box.y + 14 + i * 17, { size: 13, family: t.font, weight: 700, color, halo: t.bg, haloWidth: 4 }));
+      g.save();
+      g.font = font;
+      const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 20;
+      g.restore();
+      plate(g, t.bg, box.x + box.w / 2, box.y + 4, w, lines.length * 17 + 4);
+      lines.forEach((line, i) => subText(g, line, box.x + box.w / 2, box.y + 14 + i * 17, { size: 13, family: t.font, weight: 700, color }));
+    }
+
+    /** Hinweis oben in der Szene (Vorhersage, Aufforderung oder Grund, warum kein Strom fließt). */
+    function statusText(t: ChemTheme, width: number): { text: string; color: string } | null {
+      const a = analysis();
+      const predicted = p.ask && p.pred !== 'none' && p.mode === 'aufbau' ? (p.pred as Side) : null;
+      // Rückmeldung zur Vorhersage
+      if (predicted && active()) {
+        const right = predicted === a.anode;
+        return {
+          text: right ? (de ? 'Richtig: Dort wird oxidiert, dort entstehen die Elektronen.' : 'Correct: oxidation happens there, electrons are released.') : de ? 'Nicht ganz: Minuspol ist die Elektrode, an der oxidiert wird.' : 'Not quite: the negative pole is where oxidation happens.',
+          color: right ? t.series[2]! : t.series[1]!,
+        };
+      }
+      if (p.ask && p.pred === 'none' && p.mode === 'aufbau') return { text: de ? 'Wo ist der Minuspol? Tippe auf eine Elektrode.' : 'Where is the negative pole? Tap an electrode.', color: t.series[3]! };
+      const reason = p.mode === 'betrieb' || p.load !== 'meter' ? stopReason() : !p.bridge ? stopReason() : null;
+      // Schmal: kurzer Hinweis in einer Zeile, damit die Anzeige des Messgeräts frei bleibt
+      const short = width < 420 && p.load === 'meter' && p.bridge ? (de ? 'Messgerät: fast kein Strom.' : 'Voltmeter: almost no current.') : null;
+      return reason ? { text: short ?? reason, color: t.series[3]! } : null;
     }
 
     function renderScene(g: CanvasRenderingContext2D, t: ChemTheme, box: Box) {
@@ -452,8 +477,13 @@ export default defineSimulation({
       const I = currentAt(cell, run.ne, R);
       const P = I * I * R;
       const predicted = p.ask && p.pred !== 'none' && p.mode === 'aufbau' ? (p.pred as Side) : null;
+      const status = statusText(t, box.w);
+      // Schmal bekommt der Hinweis einen eigenen Streifen über der Szene, sonst deckt er das Messgerät ab
+      const strip = status && box.w < 420 ? wrapLines(g, status.text, box.w - 36, `700 13px ${t.font}`).length * 17 + 10 : 0;
       layout = drawScene(g, {
         ...box,
+        y: box.y + strip,
+        h: box.h - strip,
         theme: t,
         lang,
         left: halfView('left'),
@@ -474,24 +504,24 @@ export default defineSimulation({
         predicted,
         time: animTime,
       });
-      // Rückmeldung zur Vorhersage
-      if (predicted && active()) {
-        const right = predicted === a.anode;
-        drawStatus(
-          g,
-          t,
-          box,
-          right ? (de ? 'Richtig: Dort wird oxidiert, dort entstehen die Elektronen.' : 'Correct: oxidation happens there, electrons are released.') : de ? 'Nicht ganz: Minuspol ist die Elektrode, an der oxidiert wird.' : 'Not quite: the negative pole is where oxidation happens.',
-          right ? t.series[2]! : t.series[1]!,
-        );
-      } else if (p.ask && p.pred === 'none' && p.mode === 'aufbau') {
-        drawStatus(g, t, box, de ? 'Wo ist der Minuspol? Tippe auf eine Elektrode.' : 'Where is the negative pole? Tap an electrode.', t.series[3]!);
-      } else {
-        const reason = p.mode === 'betrieb' || p.load !== 'meter' ? stopReason() : !p.bridge ? stopReason() : null;
-        // Schmal: kurzer Hinweis in einer Zeile, damit die Anzeige des Messgeräts frei bleibt
-        const short = box.w < 420 && p.load === 'meter' && p.bridge ? (de ? 'Messgerät: fast kein Strom.' : 'Voltmeter: almost no current.') : null;
-        if (reason) drawStatus(g, t, box, short ?? reason, t.series[3]!);
+      if (status) drawStatus(g, t, box, status.text, status.color);
+    }
+
+    /** Verlauf vorausgerechnet (nur solange noch nichts gelaufen ist): blasse Vorschaukurven. */
+    function previewRun(tMax: number, R: number): typeof history {
+      if (run.t > 0 || !p.bridge) return [];
+      const ionL = cell.setup.left.option.ions[0]!;
+      const ionR = cell.setup.right.option.ions[0]!;
+      let r = initialRun();
+      const out: typeof history = [];
+      for (let i = 0; i <= 80; i++) {
+        if (i > 0) r = advance(cell, r, tMax / 80, R);
+        const cs = compartmentsAt(cell, r.ne);
+        const cLeft = concentrations(cs.left, cell.setup.left.V)[ionL] ?? 0;
+        const cRight = concentrations(cs.right, cell.setup.right.V)[ionR] ?? 0;
+        out.push({ t: (tMax * i) / 80, U0: voltageAt(cell, r.ne), U: terminalVoltage(cell, r.ne, R), I: currentAt(cell, r.ne, R), cL: cLeft, cR: cRight });
       }
+      return out;
     }
 
     function renderBetriebCharts(g: CanvasRenderingContext2D, t: ChemTheme, box: Box) {
@@ -505,6 +535,9 @@ export default defineSimulation({
       const tMax = Math.max(run.t * 1.05, Math.min(est * 1.15, 100 * 3600), 3600);
       const hours = tMax / 3600;
       const pts = (fn: (h: (typeof history)[number]) => number): [number, number][] => history.map((h) => [h.t / 3600, fn(h)]);
+      const ahead = previewRun(tMax, R);
+      const pre = (fn: (h: (typeof history)[number]) => number, color: string) => (ahead.length ? [{ label: '', color: withAlpha(color, 0.35), points: ahead.map((h): [number, number] => [h.t / 3600, fn(h)]), dash: [2, 5], preview: true }] : []);
+      const note = ahead.length ? (de ? 'Vorschau (gepunktet)' : 'preview (dotted)') : undefined;
       const gap = 8;
       // Schmal: Strom nur als Messwert, zwei Diagramme
       const showI = box.h >= 420;
@@ -520,18 +553,20 @@ export default defineSimulation({
         yMin: 0,
         yMax: U0,
         series: [
+          ...pre((h) => h.U, t.series[0]!),
           { label: de ? 'Leerlauf' : 'open circuit', color: t.series[5]!, points: pts((h) => h.U0), dash: [5, 3] },
           { label: de ? 'Klemme' : 'terminal', color: t.series[0]!, points: pts((h) => h.U) },
         ],
         fmtX: (v) => ctx.fmt.num(v, 0),
         fmtY: (v) => ctx.fmt.num(v, 1),
         marker: run.t / 3600,
+        note,
       });
       if (run.done !== 'running') {
         const end = run.done === 'equilibrium' ? (de ? 'Gleichgewicht: U = 0' : 'equilibrium: U = 0') : de ? 'Anode aufgelöst' : 'anode dissolved';
         subText(g, end, box.x + box.w - 16, box.y + ch * 0.45, { size: 11.5, family: t.font, weight: 700, color: t.series[3]!, align: 'right', halo: t.bg, haloWidth: 3 });
       }
-      const Imax = Math.max(1, ...history.map((h) => h.I * 1000)) * 1.15;
+      const Imax = Math.max(1, ...history.map((h) => h.I * 1000), ...ahead.map((h) => h.I * 1000)) * 1.15;
       if (showI) drawChart(g, { x: box.x, y: box.y + ch + gap, w: box.w, h: ch }, {
         theme: t,
         title: de ? 'Stromstärke' : 'Current',
@@ -540,14 +575,14 @@ export default defineSimulation({
         xMax: hours,
         yMin: 0,
         yMax: Imax,
-        series: [{ label: 'I', color: t.series[1]!, points: pts((h) => h.I * 1000) }],
+        series: [...pre((h) => h.I * 1000, t.series[1]!), { label: 'I', color: t.series[1]!, points: pts((h) => h.I * 1000) }],
         fmtX: (v) => ctx.fmt.num(v, 0),
-        fmtY: (v) => ctx.fmt.num(v, 0),
+        fmtY: (v) => ctx.fmt.num(v, Imax < 4 ? 1 : 0),
         marker: run.t / 3600,
       });
       const ionL = cell.setup.left.option.ions[0]!;
       const ionR = cell.setup.right.option.ions[0]!;
-      const cMax = Math.max(0.1, ...history.map((h) => Math.max(h.cL, h.cR))) * 1.15;
+      const cMax = Math.max(0.1, ...[...history, ...ahead].map((h) => Math.max(h.cL, h.cR))) * 1.15;
       drawChart(g, { x: box.x, y: box.y + (n - 1) * (ch + gap), w: box.w, h: ch }, {
         theme: t,
         title: de ? 'Konzentrationen' : 'Concentrations',
@@ -557,6 +592,8 @@ export default defineSimulation({
         yMin: 0,
         yMax: cMax,
         series: [
+          ...pre((h) => h.cL, t.series[4]!),
+          ...pre((h) => h.cR, t.series[2]!),
           { label: ionLabelOf(ionL), color: t.series[4]!, points: pts((h) => h.cL) },
           { label: ionLabelOf(ionR), color: t.series[2]!, points: pts((h) => h.cR) },
         ],
@@ -737,7 +774,14 @@ export default defineSimulation({
             const isAnode = highlight === a.anode;
             const eq = isAnode ? a.reaction.oxidation : a.reaction.reduction;
             const txt = `${tr((highlight === 'left' ? cell.setup.left : cell.setup.right).option.name)}: ${rolesHidden() ? '?' : eqText(eq, p.states)}`;
-            subText(g, txt, sceneBox.x + sceneBox.w / 2, sceneBox.y + 16 + statusLines * 17 + (statusLines ? 6 : 0), { size: 13, family: t.font, weight: 700, color: t.text, halo: t.bg, haloWidth: 4 });
+            const y = sceneBox.y + 16 + statusLines * 17 + (statusLines ? 6 : 0);
+            const lines = wrapLines(g, txt, sceneBox.w - 36, `700 13px ${t.font}`);
+            g.save();
+            g.font = `700 13px ${t.font}`;
+            const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 20;
+            g.restore();
+            plate(g, t.bg, sceneBox.x + sceneBox.w / 2, y - 10, w, lines.length * 17 + 4);
+            lines.forEach((line, i) => subText(g, line, sceneBox.x + sceneBox.w / 2, y + i * 17, { size: 13, family: t.font, weight: 700, color: t.text }));
           }
         }
         keyTargets();

@@ -151,14 +151,14 @@ function drawEquationRow(
   // Breite in Bindungslängen
   const extW = (m: Molecule) => {
     const e = moleculeExtent(m, style);
-    return e.maxX - e.minX + (style === 'lewis' ? 1.0 : 0.3);
+    return e.maxX - e.minX + (style === 'lewis' ? 0.6 : 0.3);
   };
   const extH = (m: Molecule) => {
     const e = moleculeExtent(m, style);
-    return e.maxY - e.minY + (style === 'lewis' ? 1.0 : 0.3);
+    return e.maxY - e.minY + (style === 'lewis' ? 0.6 : 0.3);
   };
-  const plusW = 34;
-  const arrowW = 70;
+  const plusW = 26;
+  const arrowW = 58;
   const coefW = 18;
   let units = 0;
   let fixed = 0;
@@ -170,10 +170,30 @@ function drawEquationRow(
       if (it.n > 1) fixed += coefW;
     } else fixed += 'plus' in it ? plusW : arrowW;
   }
-  const bond = Math.max(14, Math.min(72, (r.w - fixed - 10) / units, (r.h - 8) / maxH));
-  const total = fixed + units * bond;
-  let cx = r.x + (r.w - total) / 2;
-  const cy = r.y + r.h / 2;
+  const rowBond = Math.min(96, (r.w - fixed - 10) / units, (r.h - 8) / maxH);
+  // Gestapelt: Edukte oben, Pfeil nach unten, Produkte darunter – nur wenn die Formeln dadurch deutlich größer werden
+  const arrowH = 48;
+  const sizeOf = (list: Item[]) => {
+    let u = 0;
+    let f = 0;
+    for (const it of list) {
+      if ('mol' in it) {
+        u += extW(it.mol);
+        if (it.n > 1) f += coefW;
+      } else f += plusW;
+    }
+    return { u, f };
+  };
+  const at = items.findIndex((it) => 'arrow' in it);
+  const rows = [sizeOf(items.slice(0, at)), sizeOf(items.slice(at + 1))];
+  const stackBond = Math.min(72, ...rows.map((row) => (r.w - row.f - 10) / row.u), (r.h - arrowH - 8) / 2 / maxH);
+  const stacked = stackBond > rowBond * 1.25;
+  const bond = Math.max(14, stacked ? stackBond : rowBond);
+  const widthOf = (row: { u: number; f: number }) => row.f + row.u * bond;
+  const rowH = maxH * bond + 4;
+  const blockY = r.y + (r.h - 2 * rowH - arrowH) / 2;
+  let cx = r.x + (r.w - (stacked ? widthOf(rows[0]!) : fixed + units * bond)) / 2;
+  let cy = stacked ? blockY + rowH / 2 : r.y + r.h / 2;
   const placed: Placed[] = [];
   let leftSide = true;
   // Übergang: linke Seite gleitet herein, Reaktionspfeil und rechte Seite erscheinen nach dem Elektronenfluss
@@ -190,11 +210,22 @@ function drawEquationRow(
       cx += plusW;
     } else if ('arrow' in it) {
       g.globalAlpha = base * Math.max(enter * 0.4, Math.min(1, reveal * 2));
-      drawReactionArrow(g, cx + 8, cy, cx + arrowW - 8, cy, { color: v.th.text, lineWidth: 1.8, head: 11, above: o.arrowAbove ?? (s.light ? 'hν' : undefined), theme: v.th });
-      cx += arrowW;
+      const above = o.arrowAbove ?? (s.light ? 'hν' : undefined);
       leftSide = false;
-      // Produkte gleiten aus dem Pfeil heraus
-      cx -= (1 - reveal) * 24;
+      if (stacked) {
+        const ax = r.x + r.w / 2;
+        const top = blockY + rowH;
+        drawReactionArrow(g, ax, top + 6, ax, top + arrowH - 6, { color: v.th.text, lineWidth: 1.8, head: 11, theme: v.th });
+        if (above) label(v, above, ax + 14, top + arrowH / 2, { size: 15 });
+        cx = r.x + (r.w - widthOf(rows[1]!)) / 2;
+        // Produkte gleiten aus dem Pfeil heraus
+        cy = blockY + rowH + arrowH + rowH / 2 - (1 - reveal) * 24;
+      } else {
+        drawReactionArrow(g, cx + 8, cy, cx + arrowW - 8, cy, { color: v.th.text, lineWidth: 1.8, head: 11, above, theme: v.th });
+        cx += arrowW;
+        // Produkte gleiten aus dem Pfeil heraus
+        cx -= (1 - reveal) * 24;
+      }
     } else {
       if (it.n > 1) {
         label(v, String(it.n), cx + coefW / 2, cy, { size: 18, align: 'center', weight: 600 });
@@ -319,7 +350,8 @@ function drawCycle(v: View, r: Rect, s: MechanismState): void {
   const g = v.g;
   const cx = r.x + r.w / 2;
   const cy = r.y + r.h / 2 + 6;
-  const rad = Math.max(30, Math.min(r.w, r.h) / 2 - 30);
+  // seitlich Platz für „CH₃·“ neben dem Kreis
+  const rad = Math.max(30, Math.min(r.w / 2 - 46, r.h / 2 - 30));
   const step = STEPS[s.step]!;
   const c1 = v.th.series[0]!;
   const c2 = v.th.series[2]!;
@@ -420,7 +452,7 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
     cx += ww + 6;
   });
   const top = cy + chipH + 10;
-  const cycleW = wide ? Math.min(250, r.w * 0.28) : 0;
+  const cycleW = wide ? Math.min(215, r.w * 0.26) : 0;
   const main: Rect = { x: r.x + pad, y: top, w: r.w - 2 * pad - (cycleW ? cycleW + pad : 0), h: r.y + r.h - top - pad };
   card(v, main, v.th.series[0]);
   const phase = stepPhase(step);
@@ -429,7 +461,8 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
   const inner = { x: main.x + 14, w: main.w - 28 };
   const expText = formulaUnicode((s.path === 'b' && (step === 'chain1' || step === 'chain2') ? loc(v, WRONG_TEXT) : loc(v, STEP_TEXT[step])).replace(/X/g, x));
   // Erklärtext mindestens in 11 px ganz zeigen: Höhe nach Zeilenzahl (Standard 92 px)
-  const textH = Math.max(92, wrap(v, expText, inner.w, 11).length * 15 + 8);
+  // am Handy (hohe Zeichenfläche) gleich in 13 px rechnen
+  const textH = inner.w < 520 ? Math.max(92, wrap(v, expText, inner.w, 13).length * 18 + 8) : Math.max(92, wrap(v, expText, inner.w, 11).length * 15 + 8);
   const rowsAvail = main.y + main.h - y - textH - 10;
   if (step === 'sum') {
     // Zwei Kettenschritte untereinander, gekürzte Teilchen durchgestrichen
@@ -479,7 +512,7 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
     v.g.stroke();
     v.g.restore();
     label(v, `Σ`, inner.x - 2, y + rowH * 2.9, { size: 16, weight: 700, color: v.th.series[4] });
-    const rowRect = { x: inner.x + 14, y: y + rowH * 2.3, w: inner.w - 14, h: Math.max(40, rowsAvail - rowH * 2.3) };
+    const rowRect = { x: inner.x + 14, y: y + rowH * 2.3, w: inner.w - 14, h: Math.max(40, rowsAvail - rowH * 2.3 - 24) };
     drawEquationRow(v, rowRect, sides('sum', 'a'), x, s.style, { enter: mechTiming(s.progress).enter, reveal: mechTiming(s.progress).move });
     y = rowRect.y + rowRect.h;
     if (s.path === 'b') label(v, v.tr('sumB'), inner.x, y + 4, { size: 12, color: v.th.series[1] });
@@ -488,7 +521,7 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
   } else {
     const showHet = s.hetero && step === 'start' && !s.simple;
     const rowH = showHet ? rowsAvail * 0.52 : rowsAvail;
-    const rowRect = { x: inner.x, y, w: inner.w, h: Math.max(50, rowH - 20) };
+    const rowRect = { x: inner.x, y, w: inner.w, h: Math.max(50, rowH - (inner.w < 520 ? 38 : 20)) };
     const tm = mechTiming(s.progress);
     const placed = drawEquationRow(v, rowRect, sides(step, s.path), x, s.style, { enter: tm.enter, reveal: tm.move });
     drawElectronFlow(v, step, s.path, placed, s.progress, s.time);
@@ -511,8 +544,8 @@ export function drawMechanism(v: View, r: Rect, s: MechanismState): void {
       roundRect(v.g, hr.x, hr.y, hr.w, hr.h, 10);
       v.g.stroke();
       v.g.restore();
-      label(v, v.tr('hetero'), hr.x + 10, hr.y + 12, { size: 12, color: v.th.muted, weight: 600 });
-      const placedH = drawEquationRow(v, { x: hr.x, y: hr.y + 18, w: hr.w, h: hr.h - 22 }, { left: { items: [{ key: 'X2' }] }, right: { items: [{ key: 'Xplus' }, { key: 'Xminus' }] } }, x, s.style, { arrowAbove: '', dim: true });
+      const headH = paragraph(v, v.tr('hetero'), hr.x + 10, hr.y + 6, hr.w - 20, { size: 12, color: v.th.muted, weight: 600, maxLines: 3 });
+      const placedH = drawEquationRow(v, { x: hr.x, y: hr.y + 8 + headH, w: hr.w, h: hr.h - 12 - headH }, { left: { items: [{ key: 'X2' }] }, right: { items: [{ key: 'Xplus' }, { key: 'Xminus' }] } }, x, s.style, { arrowAbove: '', dim: true });
       if (placedH[0]) {
         const a = placedH[0].pos[0]!;
         const b = placedH[0].pos[1]!;
