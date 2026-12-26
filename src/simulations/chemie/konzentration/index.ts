@@ -5,6 +5,7 @@ import {
   drawCrystalSolid,
   drawDigitalBalance,
   drawIon,
+  drawLabBench,
   drawPipette,
   drawSphere,
   drawVolumetricFlask,
@@ -38,8 +39,9 @@ const PARTS: Record<string, { cation: { ion: string; charge: number }; anion: { 
  */
 export default defineSimulation({
   id: 'konzentration',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
   images: {
+    bench: 'labortisch.webp',
     balance: 'digitalwaage.webp',
     infusion: 'infusionsbeutel.webp',
     meer: 'kreislauf-meer.webp',
@@ -179,6 +181,46 @@ export default defineSimulation({
       return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? Math.max(11, fitSize(s, o.size ?? 13, 700, o.maxW)) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
+    /** Bühne links (schmal: oben) und Rechenkarte daneben */
+    function split(W: number, H: number, wide: number, tall: number): { lab: Rect; card: Rect } {
+      const pad = 8;
+      if (W < 600) {
+        const h = Math.round(H * tall) - pad;
+        return { lab: { x: pad, y: pad, w: W - 2 * pad, h }, card: { x: pad, y: pad + h + 10, w: W - 2 * pad, h: H - h - 10 - 2 * pad } };
+      }
+      const w = Math.round(W * wide) - pad;
+      return { lab: { x: pad, y: pad, w, h: H - 2 * pad }, card: { x: pad + w + 12, y: pad, w: W - w - 12 - 2 * pad, h: H - 2 * pad } };
+    }
+
     const sub = (f: string) => {
       try {
         return formulaText(f);
@@ -212,7 +254,10 @@ export default defineSimulation({
       g.save();
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
-      g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
+      const back = g.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R);
+      back.addColorStop(0, t.dark ? '#26364c' : '#ffffff');
+      back.addColorStop(1, t.dark ? '#0f1827' : '#dbe7f3');
+      g.fillStyle = back;
       g.fill();
       g.fillStyle = liquidOf(s, c);
       g.globalAlpha = 0.6;
@@ -264,13 +309,13 @@ export default defineSimulation({
       }
       g.restore();
       g.save();
-      g.strokeStyle = withAlpha(t.text, 0.55);
-      g.lineWidth = 2.5;
+      g.strokeStyle = t.dark ? '#7d8da3' : '#8794a6';
+      g.lineWidth = 5;
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
       g.stroke();
       g.restore();
-      text(title, cx, cy - R - 7, { align: 'center', size: 11, color: t.muted });
+      pill(title, cx, cy + R + 2, { size: 12.5, color: t.muted });
     }
 
     /** Haufen kleiner Kristalle auf der Waagschale (Salz: klare Würfel, Zucker: gekörnte Würfel) */
@@ -303,9 +348,9 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       g.save();
-      g.strokeStyle = withAlpha(t.muted, 0.8);
-      g.fillStyle = withAlpha(t.muted, 0.8);
-      g.lineWidth = 2;
+      g.strokeStyle = t.series[0]!;
+      g.fillStyle = t.series[0]!;
+      g.lineWidth = 3;
       g.beginPath();
       g.moveTo(x1, y1);
       g.lineTo(x2 - 8, y2);
@@ -317,12 +362,7 @@ export default defineSimulation({
       g.closePath();
       g.fill();
       g.restore();
-      if (label) {
-        // Beschriftung endet vor der Pfeilspitze (sonst liegt sie auf dem Ziel)
-        g.font = `600 11px ${t.font}`;
-        const half = g.measureText(label).width / 2;
-        text(label, Math.min((x1 + x2) / 2, x2 - 4 - half), y1 - 8, { align: 'center', size: 11, color: t.muted });
-      }
+      if (label) pill(label, (x1 + x2) / 2, y1 - 15, { size: 12.5 });
     }
 
     /** Rechenkarte mit Zeilen (Überschrift + Formelzeile) */
@@ -330,10 +370,10 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       drawCard(g, card, t, t.series[0]);
-      const narrow = card.w < 330;
-      const pad = narrow ? 12 : 18;
-      const fs = narrow ? 12.5 : 14;
-      const lh = narrow ? 18 : 21;
+      const narrow = card.w < 400;
+      const pad = narrow ? 13 : 16;
+      const fs = narrow ? 13 : 14;
+      const lh = Math.min(36, Math.max(17, (card.h - 2 * pad - (note ? 50 : 0)) / (rows.length * 2.2)));
       const maxW = card.w - 2 * pad;
       let y = card.y + pad + fs;
       for (const r of rows) {
@@ -361,20 +401,21 @@ export default defineSimulation({
       const s = soluteById(p.stoff);
       const sol = solution(s, p.m, p.V);
       const narrow = W < 600;
-      const lab: Rect = narrow ? { x: 0, y: 0, w: W, h: H * 0.44 } : { x: 0, y: 0, w: W * 0.5, h: H };
-      const card: Rect = narrow ? { x: 12, y: H * 0.44 + 4, w: W - 24, h: H * 0.56 - 14 } : { x: W * 0.5 + 6, y: 16, w: W * 0.5 - 22, h: H - 32 };
-      const floor = lab.y + lab.h - 14;
+      const { lab, card } = split(W, H, 0.53, 0.46);
+      g.save();
+      const floor = lab.y + lab.h - 16;
+      bench(lab, floor - lab.h * 0.13);
 
       // Waage
-      const bw = Math.min(lab.w * 0.42, 200);
+      const bw = Math.min(lab.w * 0.46, 220);
       const bh = bw * 0.5;
-      const bx = lab.x + 14 + bw / 2;
+      const bx = lab.x + 10 + bw / 2;
       const bal = drawDigitalBalance(g, { x: bx - bw / 2, y: floor - bh, w: bw, h: bh, theme: t, image: ctx.images.get('balance'), value: `${num(lang(), p.m, 1)} g` });
       drawGrains(s, bal.pan.x, bal.pan.y, bal.panWidth * 0.9, Math.min(1, Math.log10(1 + p.m) / Math.log10(201)));
 
       // Messkolben
-      const fh = Math.min(lab.h - 40, narrow ? 150 : 250) * (0.75 + 0.25 * Math.sqrt(p.V / 1000));
-      const fx = lab.x + lab.w - (narrow ? lab.w * 0.42 : lab.w * 0.3);
+      const fh = Math.min(lab.h - (narrow ? 56 : 60), (lab.w * 0.42) / 0.62) * (0.75 + 0.25 * Math.sqrt(p.V / 1000));
+      const fx = lab.x + lab.w - lab.w * 0.23;
       drawVolumetricFlask(g, { x: fx, y: floor, h: fh, theme: t, level: 1, liquid: liquidOf(s, sol.c), volume: p.V, lang: lang() });
       if (sol.tooMuch) {
         // Bodensatz
@@ -395,20 +436,26 @@ export default defineSimulation({
         }
         g.restore();
       }
-      arrow(bx + bw / 2 + 4, floor - bh * 1.2, fx - fh * 0.3, floor - bh * 1.2, tx('lösen, auffüllen', 'dissolve, fill up'));
-
-      // Lupe
-      // am Handy endet die Lupe über der Pfeilbeschriftung „lösen, auffüllen“ (sonst verdeckt sie den Text)
-      const zrNarrow = Math.max(30, Math.min(lab.h * 0.26, 54, (floor - bh * 1.2 - 22 - (lab.y + 26)) / 2));
-      const zr = narrow ? zrNarrow : Math.min(lab.w * 0.17, 64);
-      const zx = narrow ? lab.x + lab.w * 0.2 : lab.x + lab.w * 0.3;
-      const zy = narrow ? lab.y + zr + 26 : lab.y + zr + 60;
+      // Lupe über der Waage, blickt in den Kolben
+      const free = floor - bh * 1.22 - 30 - lab.y - 44;
+      const zr = Math.min(lab.w * 0.23, free / 2);
+      const zx = lab.x + Math.max(14 + zr, narrow ? 64 : 0);
+      const zy = lab.y + 44 + zr;
+      const cone = g.createLinearGradient(fx, 0, zx, 0);
+      cone.addColorStop(0, withAlpha(t.series[0]!, 0.35));
+      cone.addColorStop(1, withAlpha(t.series[0]!, 0.08));
+      g.fillStyle = cone;
+      g.beginPath();
+      g.moveTo(fx - fh * 0.1, floor - fh * 0.24);
+      g.lineTo(zx + zr * 0.4, zy - zr * 0.92);
+      g.lineTo(zx + zr * 0.4, zy + zr * 0.92);
+      g.closePath();
+      g.fill();
       drawZoom(s, sol.c, zx, zy, zr, tx('stark vergrößert', 'hugely magnified'));
-      text(`${s.name[lang()]} (${sub(s.formula)})`, narrow ? lab.x + lab.w - 10 : lab.x + lab.w / 2, narrow ? lab.y + 18 : lab.y + 24, {
-        align: narrow ? 'right' : 'center',
-        size: narrow ? 13 : 15,
-        weight: 700,
-      });
+      arrow(bx + bw * 0.44, floor - 5, fx - fh * 0.27, floor - 5);
+      pill(tx('lösen, auffüllen', 'dissolve, fill up'), bx + bw * 0.52, floor - bh * 1.02 - 6, { size: 12, align: 'left' });
+      pill(`${s.name[lang()]} (${sub(s.formula)})`, lab.x + 10, lab.y + 22, { align: 'left', size: narrow ? 14 : 16, maxW: lab.w * 0.62 });
+      g.restore();
 
       const L1 = num(lang(), p.V / 1000, 3);
       drawSteps(
@@ -444,34 +491,38 @@ export default defineSimulation({
       const s = soluteById(p.stoff);
       const d = dilute(p.c1, p.v1, p.v2);
       const narrow = W < 600;
-      const lab: Rect = narrow ? { x: 0, y: 0, w: W, h: H * 0.5 } : { x: 0, y: 0, w: W * 0.55, h: H };
-      const card: Rect = narrow ? { x: 12, y: H * 0.5 + 4, w: W - 24, h: H * 0.5 - 14 } : { x: W * 0.55 + 6, y: 16, w: W * 0.45 - 22, h: H - 32 };
-      const floor = lab.y + lab.h - 14;
+      const { lab, card } = split(W, H, 0.56, 0.54);
+      g.save();
+      const floor = lab.y + lab.h - 40;
+      bench(lab, floor - lab.h * 0.08);
 
-      // Ausgangslösung im Becherglas
-      const bh = Math.min(lab.h * 0.36, 120);
-      const bx = lab.x + 16 + bh * 0.39;
-      drawBeaker(g, { x: bx, y: floor, h: bh, theme: t, level: 0.7, liquid: liquidOf(s, d.c1), marks: false });
-      text(`c₁ = ${smart(lang(), d.c1)} mol/L`, bx, floor - bh - 8, { align: 'center', size: narrow ? 11 : 12, weight: 700 });
-
-      // Pipette
-      const ph = narrow ? lab.h * 0.42 : Math.min(lab.h * 0.6, 210);
-      const px = bx + bh * 0.39 + (narrow ? 26 : 40);
-      drawPipette(g, { x: px, top: floor - ph - 10, h: ph, theme: t, level: Math.min(1, 0.3 + 0.7 * (p.v1 / 100)), liquid: liquidOf(s, d.c1) });
-      text(`V₁ = ${num(lang(), p.v1, 0)} mL`, px, floor - ph - 18, { align: 'center', size: narrow ? 11 : 12, weight: 700 });
+      // Lupen vorher / nachher über den Gefäßen
+      const zr = narrow ? Math.min(lab.h * 0.17, lab.w * 0.17) : Math.min(lab.w * 0.17, lab.h * 0.18);
+      const zy = lab.y + zr + 10;
+      const lowTop = zy + zr + 34;
 
       // Messkolben mit verdünnter Lösung
-      const fh = Math.min(lab.h - 40, narrow ? 160 : 260) * (0.7 + 0.3 * Math.sqrt(p.v2 / 1000));
-      const fx = lab.x + lab.w - fh * 0.32 - 12;
-      arrow(px + 10, floor - fh * 0.35, fx - fh * 0.3, floor - fh * 0.35, tx('+ Wasser', '+ water'));
-      drawVolumetricFlask(g, { x: fx, y: floor, h: fh, theme: t, level: 1, liquid: liquidOf(s, d.c2), volume: d.V2, lang: lang() });
-      text(`c₂ = ${smart(lang(), d.c2)} mol/L`, fx, floor - fh - 8, { align: 'center', size: narrow ? 11 : 12, weight: 700 });
+      const fh = Math.min(floor - lowTop, (lab.w * 0.4) / 0.62) * (0.72 + 0.28 * Math.sqrt(p.v2 / 1000));
+      const fx = lab.x + lab.w * 0.79;
+      // Ausgangslösung im Becherglas
+      const bh = Math.min((floor - lowTop) * 0.6, 150);
+      const bx = lab.x + 14 + bh * 0.39;
+      drawBeaker(g, { x: bx, y: floor, h: bh, theme: t, level: 0.7, liquid: liquidOf(s, d.c1), marks: false });
 
-      // Lupen vorher / nachher
-      const zr = narrow ? Math.min(lab.h * 0.2, 44) : Math.min(lab.w * 0.125, 56);
-      const zy = lab.y + zr + 24;
-      drawZoom(s, d.c1, lab.x + lab.w * 0.18 + (narrow ? 10 : 0), zy, zr, tx('vorher', 'before'));
-      drawZoom(s, d.c2, lab.x + lab.w * 0.5, zy, zr, tx('nachher', 'after'));
+      // Pipette
+      const ph = Math.min(floor - lowTop, 260);
+      const px = (bx + bh * 0.39 + fx - fh * 0.26) / 2;
+      drawPipette(g, { x: px, top: floor - ph - 4, h: ph, theme: t, level: Math.min(1, 0.3 + 0.7 * (p.v1 / 100)), liquid: liquidOf(s, d.c1) });
+      drawVolumetricFlask(g, { x: fx, y: floor, h: fh, theme: t, level: 1, liquid: liquidOf(s, d.c2), volume: d.V2, lang: lang() });
+      drawZoom(s, d.c1, Math.max(lab.x + zr + 10, bx), zy, zr, tx('vorher', 'before'));
+      drawZoom(s, d.c2, Math.min(lab.x + lab.w - zr - 10, fx), zy, zr, tx('nachher', 'after'));
+      arrow(Math.max(lab.x + zr + 10, bx) + zr + 12, zy, Math.min(lab.x + lab.w - zr - 10, fx) - zr - 12, zy, tx('+ Wasser', '+ water'));
+      const ly = lab.y + lab.h - 19;
+      const ps = narrow ? 12 : 13.5;
+      pill(`c₁ = ${smart(lang(), d.c1)} mol/L`, lab.x + 8, ly, { size: ps, align: 'left', maxW: lab.w * 0.3 });
+      pill(`V₁ = ${num(lang(), p.v1, 0)} mL`, px, ly, { size: ps, maxW: lab.w * 0.22 });
+      pill(`c₂ = ${smart(lang(), d.c2)} mol/L`, lab.x + lab.w - 8, ly, { size: ps, align: 'right', maxW: lab.w * 0.32 });
+      g.restore();
 
       const cname = s.name[lang()];
       drawSteps(
@@ -500,11 +551,12 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 12 : 24;
+      drawCard(g, { x: 8, y: 8, w: W - 16, h: H - 16 }, t, t.series[0]);
+      const pad = narrow ? 20 : 26;
       const title = tx('Wie viel Gramm stecken in einem Liter?', 'How many grams are in one litre?');
-      text(title, pad, pad + 16, { size: fitSize(title, narrow ? 15 : 18, 700, W - 2 * pad), weight: 700 });
-      const top = pad + (narrow ? 38 : 46);
-      const bottom = H - 34;
+      text(title, pad, pad + 16, { size: fitSize(title, narrow ? 17 : 20, 700, W - 2 * pad), weight: 700 });
+      const top = pad + (narrow ? 30 : 34);
+      const bottom = H - 42;
       const rowH = (bottom - top) / EVERYDAY.length;
       const labelW = narrow ? 0 : Math.min(260, W * 0.34);
       const x0 = pad + labelW + (narrow ? 14 : 0);
@@ -522,17 +574,17 @@ export default defineSimulation({
         g.lineTo(x, bottom);
         g.stroke();
         g.restore();
-        text(`${num(lang(), 10 ** e, 1)} g/L`, x, bottom + 16, { align: 'center', size: 11, color: t.muted });
+        text(`${num(lang(), 10 ** e, 1)} g/L`, x, bottom + 17, { align: 'center', size: 12, color: t.muted });
       }
       EVERYDAY.forEach((e, i) => {
         const y = top + i * rowH;
-        const bh = Math.min(26, rowH * (narrow ? 0.38 : 0.55));
+        const bh = Math.min(32, rowH * (narrow ? 0.38 : 0.55));
         const by = narrow ? y + rowH * 0.5 : y + (rowH - bh) / 2;
         // Foto zur Zeile: schmal rechts über dem Balken, breit links neben dem Namen
         const photo = ctx.images.get(e.id) as (CanvasImageSource & { width: number; height: number }) | null;
-        const ts = photo ? (narrow ? Math.min(rowH * 0.42, 40) : Math.min(rowH - 6, 54)) : 0;
+        const ts = photo ? (narrow ? Math.min(rowH * 0.46, 56) : Math.min(rowH - 6, 60)) : 0;
         if (photo) {
-          if (narrow) drawImageFit(g, photo, { x: W - pad - ts * 1.4, y: y + rowH * 0.46 - ts, w: ts * 1.4, h: ts });
+          if (narrow) drawImageFit(g, photo, { x: W - pad - ts * 1.4, y: y + 1, w: ts * 1.4, h: ts });
           else {
             g.save();
             roundRect(g, pad, y + (rowH - ts) / 2, ts * 1.4, ts, 6);
@@ -541,22 +593,32 @@ export default defineSimulation({
             g.restore();
           }
         }
-        if (narrow) text(`${e.name[lang()]} · ${e.what[lang()]}`, pad, y + rowH * 0.42, { size: fitSize(`${e.name[lang()]} · ${e.what[lang()]}`, 12, 700, W - 2 * pad - ts * 1.4 - 6), weight: 700 });
+        if (narrow) {
+          const maxW = W - 2 * pad - ts * 1.4 - 6;
+          const full = `${e.name[lang()]} · ${e.what[lang()]}`;
+          const line = fitSize(full, 13, 700, maxW) < 12 ? `${e.name[lang()].split(' (')[0]!} · ${e.what[lang()]}` : full;
+          text(line, pad, y + rowH * 0.42, { size: fitSize(line, 13, 700, maxW), weight: 700 });
+        }
         else {
           // Klammerzusatz weglassen, wenn der Name sonst nicht in die Spalte passt
           const full = e.name[lang()];
           const name = fitSize(full, 13, 700, labelW - 16 - ts * 1.4) < 11 && full.includes(' (') ? full.split(' (')[0]! : full;
           text(name, x0 - 12, by + bh / 2 - 1, { align: 'right', size: fitSize(name, 13, 700, labelW - 16 - ts * 1.4), weight: 700 });
-          text(e.what[lang()], x0 - 12, by + bh / 2 + 13, { align: 'right', size: 11, color: t.muted });
+          text(e.what[lang()], x0 - 12, by + bh / 2 + 13, { align: 'right', size: 12, color: t.muted });
         }
         const w = X(e.beta) - x0;
         g.save();
-        g.fillStyle = withAlpha(t.series[i % 2 ? 1 : 0]!, 0.85);
-        g.fillRect(x0, by, w, bh);
+        const col = t.series[i % 2 ? 1 : 0]!;
+        const fill = g.createLinearGradient(x0, 0, x0 + w, 0);
+        fill.addColorStop(0, withAlpha(col, 0.55));
+        fill.addColorStop(1, col);
+        g.fillStyle = fill;
+        roundRect(g, x0, by, w, bh, Math.min(8, bh / 2));
+        g.fill();
         g.restore();
         const lbl = `${num(lang(), e.beta, e.beta < 10 ? 1 : 0)} g/L · ${smart(lang(), e.beta / e.M)} mol/L`;
-        const inside = w > 170;
-        text(lbl, inside ? x0 + w - 8 : x0 + w + 6, by + bh / 2 + 1, { align: inside ? 'right' : 'left', base: 'middle', size: narrow ? 11 : 12, weight: 700, color: inside ? '#ffffff' : t.text });
+        const inside = w > (narrow ? 148 : 170);
+        text(lbl, inside ? x0 + w - 8 : x0 + w + 6, by + bh / 2 + 1, { align: inside ? 'right' : 'left', base: 'middle', size: narrow ? 12 : 13, weight: 700, color: inside ? (t.dark ? t.bg : '#ffffff') : t.text });
       });
     }
 
