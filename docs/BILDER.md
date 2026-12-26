@@ -7904,6 +7904,15 @@ Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Pro
 | `bench` | `src/assets/sims/konzentration/labortisch.webp` | „Lösung ansetzen“ und „Verdünnen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 | `bench` | `src/assets/sims/molares-volumen/labortisch.webp` | „Gas wiegen“, Hintergrund | Kopie aus `src/assets/sims/galvanische-zelle/labortisch.webp`, Prompt dort |
 | `sky` | `src/assets/sims/molares-volumen/himmel-huegel.webp` | „1 mol Gas im Ballon“, Hintergrund | Kopie aus `src/assets/sims/dichte-auftrieb/himmel-huegel.webp`, Prompt dort |
+## Schönere Ansichten: Elektronenpaarbindung
+
+Alle Fotos sind optional; fehlt eines, bleibt die Karte mit dem Text stehen.
+
+| Schlüssel | Datei | Wo | Herkunft und Prompt |
+|---|---|---|---|
+| `eis` | `src/assets/sims/elektronenpaarbindung/eiswuerfel.webp` | Ansicht „Stoffe“, Karte Molekülsubstanz | Kopie aus `src/assets/sims/aggregatzustaende/eiswuerfel.webp`, Prompt dort |
+| `salz` | `src/assets/sims/elektronenpaarbindung/kochsalz.webp` | Karte Salz | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kochsalz.webp`, Prompt dort |
+| `kupfer` | `src/assets/sims/elektronenpaarbindung/kupfer.webp` | Karte Metall | Kopie aus `src/assets/sims/stoffeigenschaften/probe-kupfer.webp`, Prompt dort |
 ## Schönere Ansichten: Kohlenstoffkreislauf
 
 - `src/assets/sims/kohlenstoffkreislauf/kohlekraftwerk.webp` – Kopie aus `src/assets/sims/treibhauseffekt/`, Prompt dort.
