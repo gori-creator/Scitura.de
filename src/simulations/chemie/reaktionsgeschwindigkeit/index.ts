@@ -63,6 +63,7 @@ export default defineSimulation({
     balance: 'digitalwaage.webp',
     stopwatch: 'stoppuhr.webp',
     syringe: 'kolbenprober.webp',
+    bench: 'labortisch.webp',
   },
   animated: true,
   animatedIf: (v) => v.mode === 'versuch' || v.mode === 'teilchen',

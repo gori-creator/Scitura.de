@@ -6,7 +6,7 @@
  */
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawDigitalBalance, drawErlenmeyer, drawSphere, drawStopwatch, mixColor } from '../../../sim-core/chem';
+import { atomColor, drawDigitalBalance, drawLabBench, drawErlenmeyer, drawSphere, drawStopwatch, mixColor } from '../../../sim-core/chem';
 import { axes, card, cardTitle, clipTo, dot, equationText, label, loc, measure, paragraph, polyline, table, ticks, wrap, type View } from './common';
 import {
   controlledFactors,
@@ -49,6 +49,15 @@ function deviceImage(v: View, key: string): HTMLImageElement | null {
   return v.image(key) as HTMLImageElement | null;
 }
 
+/** Deckendes Schild hinter Schrift auf dem Labortisch */
+function plate(v: View, x: number, y: number, w: number, h: number): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(v.g, x, y, w, h, 5);
+  v.g.fill();
+  v.g.restore();
+}
+
 /** Pseudozufall aus einer Zahl (für feste Teilchenlagen) */
 function hash(n: number): number {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -78,7 +87,7 @@ export function drawExperiment(v: View, r: Rect, s: ExpView): void {
   // gestapelt: die Datenkarte bekommt, was Tabelle und Texte brauchen; reicht die Höhe nicht für Labor (mindestens 220)
   // und ein Diagramm von 80, entfällt am Handy das Diagramm (die Messwerte stehen in der Tabelle)
   const below = s.a.exp === 'thio' ? 0 : curveInfo(v, r.w - 2 * pad, s).belowH;
-  const cap = Math.min(s.a.exp === 'thio' ? 330 : s.b ? 420 : 280, Math.round(r.h * (s.b ? 0.55 : 0.46)));
+  const cap = Math.min(s.a.exp === 'thio' ? 330 : s.b ? 420 : 250, Math.round(r.h * (s.b ? 0.55 : 0.46)));
   const withPlot = r.h - 3 * pad - (40 + 80 + 8 + below);
   const labH = narrow ? (s.a.exp === 'thio' ? cap : withPlot >= 220 || !below ? Math.max(150, Math.min(cap, withPlot)) : Math.max(150, Math.min(cap, r.h - 3 * pad - (40 + below)))) : r.h - 2 * pad;
   const labW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.5);
@@ -93,19 +102,35 @@ export function drawExperiment(v: View, r: Rect, s: ExpView): void {
 function drawLab(v: View, r: Rect, s: ExpView): void {
   const g = v.g;
   card(v, r, v.th.series[3]);
-  const y0 = cardTitle(v, r, `${loc(v, EXP[s.a.exp].name)}`, v.th.series[3]);
-  // Stoppuhr oben rechts
-  const sw = Math.min(58, r.w * 0.12);
-  drawStopwatch(g, { x: r.x + r.w - sw - 12, y: r.y + 8, w: sw, h: sw * 1.17, theme: v.th, image: deviceImage(v, 'stopwatch'), seconds: s.t, running: s.running, time: v.time });
+  // lange Namen werden kleiner, damit die Stoppuhr sie nicht verdeckt
+  const title = loc(v, EXP[s.a.exp].name);
+  const room = r.w - 22 - Math.min(58, r.w * 0.12) - 18;
+  let size = 14;
+  while (size > 11 && measure(v, title, size, 650) > room) size -= 0.5;
+  const y0 = cardTitle(v, r, size === 14 ? title : '', v.th.series[3]);
+  if (size < 14) label(v, title, r.x + 22, r.y + 21, { size, weight: 650 });
   const inner: Rect = { x: r.x + 10, y: y0 + 4, w: r.w - 20, h: r.y + r.h - y0 - 14 };
   if (s.a.exp === 'thio') {
+    // Stoppuhr oben rechts
+    const sw = Math.min(58, r.w * 0.12);
+    drawStopwatch(g, { x: r.x + r.w - sw - 12, y: r.y + 8, w: sw, h: sw * 1.17, theme: v.th, image: deviceImage(v, 'stopwatch'), seconds: s.t, running: s.running, time: v.time });
     drawCrossRow(v, inner, s);
     return;
   }
   const rows = s.b ? [s.a, s.b] : [s.a];
-  // ein Ansatz: nicht höher als nötig, senkrecht mittig
-  const rowH = rows.length === 1 ? Math.min(inner.h, 330) : inner.h / rows.length;
-  const top = rows.length === 1 ? inner.y + (inner.h - rowH) / 2 : inner.y;
+  const rowH = inner.h / rows.length;
+  const top = inner.y;
+  // Labortisch hinter dem Aufbau (ein Ansatz); die Tischkante liegt unter den Geräten
+  if (rows.length === 1) {
+    g.save();
+    roundRect(g, r.x + 1, inner.y - 4, r.w - 2, r.y + r.h - inner.y + 3, 9);
+    g.clip();
+    drawLabBench(g, { x: r.x + 1, y: inner.y - 4, w: r.w - 2, h: r.y + r.h - inner.y + 4, top: r.y + r.h - 30, theme: v.th, image: deviceImage(v, 'bench') });
+    g.restore();
+  }
+  // Stoppuhr oben rechts
+  const sw = Math.min(58, r.w * 0.12);
+  drawStopwatch(g, { x: r.x + r.w - sw - 12, y: r.y + 8, w: sw, h: sw * 1.17, theme: v.th, image: deviceImage(v, 'stopwatch'), seconds: s.t, running: s.running, time: v.time });
   rows.forEach((setup, i) => {
     const rr: Rect = { x: inner.x, y: top + i * rowH, w: inner.w, h: rowH };
     const curve = i === 0 ? s.curveA : s.curveB!;
@@ -119,15 +144,17 @@ function drawLab(v: View, r: Rect, s: ExpView): void {
     g.fill();
     g.restore();
     label(v, i === 0 ? 'A' : 'B', rr.x + 11, rr.y + 11.5, { size: 12, weight: 700, align: 'center', color: v.th.dark ? '#0b1018' : '#ffffff' });
+    plate(v, rr.x + 26, rr.y + 2, measure(v, setupText(v, setup), 12, 600) + 8, 18);
     label(v, setupText(v, setup), rr.x + 30, rr.y + 11.5, { size: 12, weight: 600 });
-    const body: Rect = { x: rr.x, y: rr.y + 24, w: rr.w, h: rr.h - 28 };
-    const zoomR = Math.min(body.h * 0.42, body.w * 0.15, 62);
+    const body: Rect = { x: rr.x, y: rr.y + 24, w: rr.w, h: rr.h - (rows.length === 1 ? 46 : 28) };
+    const tall = rows.length === 1 && body.h > 215;
+    const zoomR = Math.min(body.h * (rows.length === 1 && !tall ? 0.29 : 0.42), body.w * (tall ? 0.17 : 0.15), 62);
     const rate = rateNow(curve, s.t, s.window);
     const solid = setup.exp === 'mg' ? Math.max(0, 1 - x / Math.max(1e-9, finalValue(setup))) : 1;
     if (setup.exp === 'mg') {
       // Kolbenprober oben über die ganze Breite, Zoom unten rechts
-      drawMgSetup(v, body, setup, x, rate, 2 * zoomR + 16);
-      drawZoom(v, body.x + body.w - zoomR - 6, body.y + body.h - zoomR - 14, zoomR, setup, c, rate, i, solid);
+      drawMgSetup(v, body, setup, x, rate, 2 * zoomR + 16, tall);
+      drawZoom(v, body.x + body.w - zoomR - 6, body.y + body.h - zoomR - (rows.length === 1 ? 24 : 14), zoomR, setup, c, rate, i, solid);
     } else {
       drawMarbleSetup(v, { x: body.x, y: body.y, w: body.w - 2 * zoomR - 16, h: body.h }, setup, x, rate);
       drawZoom(v, body.x + body.w - zoomR - 6, body.y + body.h / 2, zoomR, setup, c, rate, i, solid);
@@ -177,9 +204,10 @@ function bubbles(v: View, x: number, y: number, w: number, top: number, rate: nu
 }
 
 /** Magnesium in Salzsäure, Gas in den Kolbenprober */
-function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, zoomW: number): void {
+function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, zoomW: number, tall: boolean): void {
   const g = v.g;
-  const fh = Math.min(r.h * 0.78, (r.w - zoomW) * 0.5, 210);
+  // hohe Fläche: Kolben groß, der Kolbenprober liegt darüber
+  const fh = tall ? Math.min(r.h - 68, (r.w - zoomW) * 0.95, 250) : Math.min(r.h * 0.78, (r.w - zoomW) * 0.5, 210);
   const fx = r.x + fh * 0.48 + 6;
   const fy = r.y + r.h - 4;
   const liquid = mixColor(v.th.series[5]!, v.th.bg, v.th.dark ? 0.35 : 0.6);
@@ -220,10 +248,10 @@ function drawMgSetup(v: View, r: Rect, s: ExpSetup, vol: number, rate: number, z
   roundRect(g, fx - stopperW * 0.9, neckTop - 6, stopperW * 1.8, 14, 3);
   g.fill();
   g.restore();
-  const syX = fx + fh * 0.55;
+  const syX = tall ? fx + 22 : fx + fh * 0.55;
   const syW = Math.max(80, r.x + r.w - syX - 4);
   const syH = Math.max(16, Math.min(26, fh * 0.18));
-  const syY = Math.max(r.y + syH, neckTop - 18);
+  const syY = Math.max(r.y + syH + 6, neckTop - (tall ? 34 : 18));
   g.save();
   g.strokeStyle = mixColor(v.th.text, v.th.bg, 0.45);
   g.lineWidth = 3;
@@ -282,6 +310,7 @@ function drawSyringe(v: View, x: number, cy: number, w: number, h0: number, vol:
     g.stroke();
   }
   g.restore();
+  plate(v, x - 6, top - 16, cylW + 28, 15);
   for (let k = 0; k <= 100; k += 20) label(v, String(k), x + 3 + ((cylW - 6) * k) / 100, top - 8, { size: 11, align: 'center', color: v.th.muted });
   label(v, 'mL', x + cylW + 4, top - 8, { size: 11, color: v.th.muted });
 }
@@ -289,13 +318,13 @@ function drawSyringe(v: View, x: number, cy: number, w: number, h0: number, vol:
 /** Marmor in Salzsäure auf der Waage */
 function drawMarbleSetup(v: View, r: Rect, s: ExpSetup, dm: number, rate: number): void {
   const g = v.g;
-  const bw = Math.min(r.w * 0.62, (r.h - 10) * 2.2, 230);
+  const bw = Math.min(r.w * 0.85, (r.h - 10) * 1.5, 280);
   const bh = bw / 2;
   const bx = r.x + (r.w - bw) / 2;
   const by = r.y + r.h - bh - 4;
   const mass = BALANCE_START - dm;
   const res = drawDigitalBalance(g, { x: bx, y: by, w: bw, h: bh, theme: v.th, image: deviceImage(v, 'balance'), value: `${v.fmt.num(mass, 2)} g` });
-  const fh = Math.min(r.h - bh * 0.85 - 6, bw * 0.62);
+  const fh = Math.min(r.h - bh * 0.85 - 6, bw * 0.8);
   const fx = res.pan.x;
   const fy = res.pan.y + 2;
   const liquid = mixColor(v.th.series[5]!, v.th.bg, v.th.dark ? 0.35 : 0.6);
@@ -397,7 +426,10 @@ function drawZoom(v: View, cx: number, cy: number, R: number, s: ExpSetup, c: nu
   g.restore();
   // Beschriftung nicht über den rechten Rand der Karte hinausschieben
   const zoomText = v.tr('zoomAcid', { n: acid });
-  label(v, zoomText, Math.min(cx, cx + R + 6 - measure(v, zoomText, 11) / 2), cy + R + 10, { size: 11, align: 'center', color: v.th.muted });
+  const zw = measure(v, zoomText, 11);
+  const zx = Math.min(cx, cx + R + 6 - zw / 2);
+  plate(v, zx - zw / 2 - 5, cy + R + 2, zw + 10, 16);
+  label(v, zoomText, zx, cy + R + 10, { size: 11, align: 'center', color: v.th.muted });
 }
 
 /** Kreuz-Versuch: fünf Bechergläser von oben über einem Kreuz (Messreihe) */

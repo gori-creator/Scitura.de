@@ -56,7 +56,7 @@ export function drawLaw(v: View, r: Rect, s: LawView): void {
   // Nebeneinander nur bei breiter Fläche (Seitenverhältnis), sonst gestapelt
   const narrow = r.w < 520 || r.w / r.h < 1.1;
   const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.47);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.min(400, Math.round(r.h * 0.56)) : r.h - 2 * pad };
+  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.min(400, Math.max(300, Math.min(Math.round(r.h * 0.56), r.h - 3 * pad - (s.show ? 236 : 258)))) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawInitial(v, left, s));
   clipTo(v, right, () => drawLinear(v, right, s));
@@ -74,7 +74,9 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
   while (sz > 10 && measure(v, eq, sz, 600) > w) sz -= 0.5;
   label(v, eq, x0, y + 8, { size: sz, weight: 600 });
   y += 20;
-  y += paragraph(v, `${loc(v, s.rx.note)} · T = ${v.fmt.num(s.rx.T0 + s.dT, 0)} °C`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 6;
+  // knappe Karte (Handy): ohne die Bedingungszeile und mit engeren Tabellenzeilen
+  const tight = r.h < 340;
+  if (!tight) y += paragraph(v, `${loc(v, s.rx.note)} · T = ${v.fmt.num(s.rx.T0 + s.dT, 0)} °C`, x0, y, w, { size: 11.5, color: v.th.muted, maxLines: 2, whole: true }) + 6;
   const idx = reactantIndices(s.rx);
   const names = idx.map((i) => equationText(s.rx.species[i]!.f));
   const runs = initialRuns(s.rx, s.c0, s.k);
@@ -89,7 +91,7 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
     const extra = Math.max(0, w - total) / need.length;
     cols = need.map((_, i) => need.slice(0, i).reduce((a, b) => a + b + extra, 0) / w);
   }
-  y += table(v, x0, y, w, cols, head, rows, { size: 12, rowH: 21, align: idx.length === 1 ? ['left', 'right', 'right'] : ['left', 'right', 'right', 'right'] }) + 4;
+  y += table(v, x0, y, w, cols, head, rows, { size: 12, rowH: tight ? 18 : 21, align: idx.length === 1 ? ['left', 'right', 'right'] : ['left', 'right', 'right', 'right'] }) + 4;
   label(v, v.tr('unitsLine'), x0, y + 6, { size: 11.5, color: v.th.muted });
   y += 20;
   // Vergleiche: Welcher Faktor ändert sich?
@@ -100,7 +102,7 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
     const fv = runs[b!]!.v / runs[a!]!.v;
     const text = v.tr('cmpLine', { a: a! + 1, b: b! + 1, f: names[j!]!, fc: v.fmt.num(fc, 0), fv: v.fmt.num(fv, 2) });
     const ord = s.show ? `  →  ${v.tr('orderIs', { n: v.fmt.num(Math.round(orders[j!]!), 0) })}` : '';
-    y += paragraph(v, text + ord, x0, y, w, { size: 12.5, weight: s.show ? 600 : 500, color: s.show ? v.th.series[4] : v.th.text, maxLines: 2 }) + 4;
+    y += paragraph(v, text + ord, x0, y, w, { size: tight ? 11 : 12.5, weight: s.show ? 600 : 500, color: s.show ? v.th.series[4] : v.th.text, maxLines: 2 }) + (tight ? 1 : 4);
   }
   y += 6;
   // Geschwindigkeitsgesetz
@@ -112,8 +114,8 @@ function drawInitial(v: View, r: Rect, s: LawView): void {
   if (s.show) {
     const n = totalOrder(s.rx);
     const kCalc = kFromRun(runs[0]!, orders);
-    y += paragraph(v, v.tr('totalOrder', { n: v.fmt.num(n, 0) }), x0, y, w, { size: 12.5 }) + 2;
-    if (s.numbers) y += paragraph(v, `k = v₀ / (${names.map((nm, j) => (Math.round(orders[j]!) === 0 ? '' : `c(${nm})${Math.round(orders[j]!) > 1 ? '²' : ''}`)).filter(Boolean).join(' · ') || '1'}) = ${sci(v, kCalc)} ${kUnit(n, v.lang)}`, x0, y, w, { size: 12.5, weight: 600, maxLines: 2 }) + 2;
+    y += paragraph(v, v.tr('totalOrder', { n: v.fmt.num(n, 0) }), x0, y, w, { size: tight ? 11 : 12.5 }) + 2;
+    if (s.numbers) y += paragraph(v, `k = v₀ / (${names.map((nm, j) => (Math.round(orders[j]!) === 0 ? '' : `c(${nm})${Math.round(orders[j]!) > 1 ? '²' : ''}`)).filter(Boolean).join(' · ') || '1'}) = ${sci(v, kCalc)} ${kUnit(n, v.lang)}`, x0, y, w, { size: tight ? 11 : 12.5, weight: 600, maxLines: 2 }) + 2;
   } else {
     y += paragraph(v, v.tr('showHint'), x0, y, w, { size: 12, color: v.th.muted, maxLines: 2, whole: true }) + 2;
   }
