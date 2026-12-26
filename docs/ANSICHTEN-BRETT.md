@@ -127,7 +127,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | Simulation | Stufe | Was stört | Geplant | Status | PR |
 | --- | --- | --- | --- | --- | --- |
 | `bewegungsdiagramme` | B | Steigungstext liegt auf der Kurve und auf Achsenzahlen | Text auf Plakette neben die Kurve | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
-| `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Blasse Vorschau, Hinweis freistellen | offen | |
+| `brechung` | B | Messreihe am Anfang leer, Hinweis liegt auf dem Messpunkt | Hinweis freistellen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `dichte-auftrieb` | B | Stoffnamen an der Dichteachse überdecken sich, Ballontexte auf dem Bild | Namen entzerren, Plaketten | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `diode-transistor` | B | Schaltungen sehr dünn und klein, Gleichrichter und Emitterschaltung ohne echte Bauteile | Bauteile größer und plastisch, vorhandene Fotos nutzen | offen | |
 | `doppelspalt` | A | – | – | – | |
@@ -138,7 +138,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `energieversorgung` | B | Beschriftung im Sankey und am Stausee schwer lesbar | Texte freistellen | fertig | [972](https://github.com/gori-creator/Scitura.de/pull/972) |
 | `fadenpendel` | B | Diagramme am Anfang leer | Blasse Vorschaukurven | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
 | `federpendel` | B | Diagramme am Anfang leer, viel Fläche rechts neben der Feder | Blasse Vorschaukurven, Szene größer | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
-| `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | offen | |
+| `feldlinien` | B | Rechte Karte halb leer, Plattenkondensator klein auf leerer Fläche | Kondensator groß und plastisch, Karte füllen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `freier-fall` | B | Fallturm fast leer, Reaktionsdiagramm leer | Hintergrund mit Tiefe, Hinweis freistellen | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `gasgesetze` | A | – | – | – | |
 | `hebelgesetz` | A | – | – | – | |
@@ -152,7 +152,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `kreisbewegung` | B | Kugel an der Schnur klein auf leerer Fläche | Szene größer mit Boden und Tiefe | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `licht-schatten` | A | – | – | – | |
 | `linienspektren` | A | – | – | – | |
-| `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | offen | |
+| `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `lorentzkraft` | A | – | – | – | |
 | `magnete` | C | Eisennagel, Magnetfeld und Zuordnung klein auf weißer Fläche, Karten halb leer | Echte Gegenstände groß auf dem Tisch, Nagel plastisch mit Elementarmagneten | fertig | [955](https://github.com/gori-creator/Scitura.de/pull/955) |
 | `magnetfeld-spule` | C | Relais, Motor und Messreihe sind Umrisse auf weißer Fläche | Relais, Motor und Messplatz plastisch, vorhandene Fotos groß | fertig | [955](https://github.com/gori-creator/Scitura.de/pull/955) |
@@ -164,7 +164,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `reflexion` | A | – | – | – | |
 | `reihe-parallel` | B | Schaltung ohne Karten, rechts und unten freie Fläche | Bauteile größer, Messwerte in eine Karte | offen | |
 | `resonanz` | B | Zeitdiagramm am Anfang leer | Blasse Vorschau | fertig | [969](https://github.com/gori-creator/Scitura.de/pull/969) |
-| `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | offen | |
+| `schall` | B | Monochord und Teilchenansicht flach, Karten halb leer | Klangkörper plastisch, Platz nutzen | fertig | [971](https://github.com/gori-creator/Scitura.de/pull/971) |
 | `schiefe-ebene` | B | Rampe klein, ein Drittel der Szene ist Tischfläche | Rampe größer, Kraftnamen auf Plaketten | fertig | [970](https://github.com/gori-creator/Scitura.de/pull/970) |
 | `schiefer-wurf` | A | – | – | – | |
 | `stehende-wellen` | A | – | – | – | |
