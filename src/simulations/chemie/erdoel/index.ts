@@ -1,13 +1,15 @@
-import { defineSimulation, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha } from '../../../sim-core';
-import { type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, drawImageFit, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { atomColorsFor, drawAtom, drawSphere, mixColor, type ChemTheme } from '../../../sim-core/chem';
 import {
   alkaneBp,
   cf,
+  columnT,
   checkTask,
   condenseHeight,
   crackEquation,
   FRACTIONS,
   fracById,
+  fractionOfBp,
   landsIn,
   makeTask,
   rng,
@@ -15,6 +17,7 @@ import {
   supplyAfterCracking,
   T_TOP,
   type FracId,
+  type Fraction,
   type OilTask,
 } from './model';
 
@@ -45,7 +48,7 @@ interface Mol {
  */
 export default defineSimulation({
   id: 'erdoel',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
+  layout: { aspect: 1.42, aspectNarrow: 0.55 },
   animated: true,
   animatedIf: (v) => v.mode === 'kolonne',
   images: {
@@ -140,6 +143,7 @@ export default defineSimulation({
     let mols: Mol[] = [];
     let counts: Record<FracId, number> = { gas: 0, benzin: 0, kerosin: 0, diesel: 0, rest: 0 };
     let spawnAcc = 0;
+    let flicker = 0;
     const rand = rng(20261208);
 
     function resetColumn(): void {
@@ -266,27 +270,87 @@ export default defineSimulation({
     /* Kolonne                                                        */
     /* -------------------------------------------------------------- */
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
     interface ColGeo {
+      stage: Rect;
+      card: Rect;
       x: number;
       w: number;
       top: number;
       bottom: number;
       Y: (h: number) => number;
+      /** Kachel der Fraktion rechts neben dem Turm */
+      tile: (i: number) => Rect;
     }
 
     function colGeo(W: number, H: number): ColGeo {
       const narrow = W < 600;
-      const pad = narrow ? 12 : 20;
-      const x = narrow ? 64 : 120;
-      const w = narrow ? 64 : 92;
-      const top = pad + 30;
-      const bottom = H - (narrow ? H * 0.42 : pad + 26);
-      const Y = (h: number) => bottom - 14 - h * (bottom - top - 28);
-      return { x, w, top, bottom, Y };
+      const pad = 8;
+      const stage: Rect = narrow ? { x: pad, y: pad, w: W - 2 * pad, h: Math.round(H * 0.6) - pad } : { x: pad, y: pad, w: Math.round(W * 0.62) - pad, h: H - 2 * pad };
+      const card: Rect = narrow ? { x: pad, y: stage.y + stage.h + 10, w: W - 2 * pad, h: H - stage.h - 3 * pad - 2 } : { x: stage.x + stage.w + 12, y: pad, w: W - stage.w - 12 - 2 * pad, h: H - 2 * pad };
+      const x = stage.x + (narrow ? 95 : Math.round(stage.w * 0.29));
+      const w = narrow ? 62 : Math.round(stage.w * 0.23);
+      const top = stage.y + (narrow ? 34 : 44);
+      const bottom = stage.y + stage.h - (narrow ? 52 : 64);
+      const Y = (h: number) => bottom - 16 - h * (bottom - top - 36);
+      const tx0 = x + w + (narrow ? 22 : 40);
+      const th0 = (stage.h - 16 - 4 * 6) / 5;
+      const tile = (i: number): Rect => ({ x: tx0, y: stage.y + 8 + i * (th0 + 6), w: stage.x + stage.w - 8 - tx0, h: th0 });
+      return { stage, card, x, w, top, bottom, Y, tile };
+    }
+
+    /** Leitung einer Fraktion vom Turm zur Kachel */
+    function pipePath(G: ColGeo, id: FracId): [number, number][] {
+      const i = FRACTIONS.findIndex((f) => f.id === id);
+      const ti = G.tile(i);
+      const ty = ti.y + ti.h / 2;
+      const cx = G.x + G.w / 2;
+      const mid = G.x + G.w + (ti.x - G.x - G.w) * 0.5;
+      if (id === 'gas') return [[cx, G.top], [cx, G.top - 18], [mid, G.top - 18], [mid, ty], [ti.x, ty]];
+      if (id === 'rest') return [[cx, G.bottom], [cx, G.bottom + 20], [mid, G.bottom + 20], [mid, ty], [ti.x, ty]];
+      const y = G.Y(drawHeight(id));
+      return [[G.x + G.w, y], [mid, y], [mid, ty], [ti.x, ty]];
+    }
+
+    function along(path: [number, number][], f: number): [number, number] {
+      let total = 0;
+      for (let i = 1; i < path.length; i++) total += Math.hypot(path[i]![0] - path[i - 1]![0], path[i]![1] - path[i - 1]![1]);
+      let d = Math.max(0, Math.min(1, f)) * total;
+      for (let i = 1; i < path.length; i++) {
+        const [ax, ay] = path[i - 1]!;
+        const [bx, by] = path[i]!;
+        const l = Math.hypot(bx - ax, by - ay);
+        if (d <= l || i === path.length - 1) return [ax + ((bx - ax) * d) / (l || 1), ay + ((by - ay) * d) / (l || 1)];
+        d -= l;
+      }
+      return path[0]!;
+    }
+
+    function steelPipe(path: [number, number][], width: number, tint?: string): void {
+      const g = surface.g;
+      const dark = th().dark;
+      g.save();
+      g.lineJoin = 'round';
+      g.lineCap = 'butt';
+      const draw = (c: string, w: number) => {
+        g.strokeStyle = c;
+        g.lineWidth = w;
+        g.beginPath();
+        path.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+      };
+      draw(dark ? '#4b5768' : '#76828f', width);
+      draw(dark ? '#8793a3' : '#c6ced6', width * 0.62);
+      if (tint) draw(withAlpha(tint, 0.75), width * 0.5);
+      else draw(dark ? '#a9b4c1' : '#eef2f5', width * 0.22);
+      g.restore();
     }
 
     function step(dt: number): void {
       const tf = p.tf;
+      flicker += dt;
       spawnAcc += dt * 22;
       while (spawnAcc >= 1) {
         spawnAcc -= 1;
@@ -319,175 +383,315 @@ export default defineSimulation({
       const t = th();
       const narrow = W < 600;
       const G = colGeo(W, H);
+      const st = G.stage;
       const sel = p.fr as FracId;
       const tf = p.tf;
-      // Temperaturverlauf als Hintergrund im Turm
-      const grad = g.createLinearGradient(0, G.bottom, 0, G.top);
-      grad.addColorStop(0, withAlpha(t.series[3]!, 0.28));
-      grad.addColorStop(1, withAlpha(t.series[0]!, 0.12));
-      g.fillStyle = grad;
-      g.fillRect(G.x, G.top, G.w, G.bottom - G.top);
-      g.strokeStyle = t.text;
-      g.lineWidth = 2.5;
-      g.strokeRect(G.x, G.top, G.w, G.bottom - G.top);
-      // Böden
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      g.lineWidth = 1.5;
-      for (let k = 1; k < 9; k++) {
-        const y = G.top + ((G.bottom - G.top) * k) / 9;
-        g.beginPath();
-        g.moveTo(G.x + (k % 2 ? 0 : G.w * 0.25), y);
-        g.lineTo(G.x + G.w - (k % 2 ? G.w * 0.25 : 0), y);
-        g.stroke();
-      }
-      // Ofen und Zuleitung
-      const fy = G.Y(0);
-      const ow = narrow ? 40 : 70;
-      const ox = G.x - ow - (narrow ? 10 : 30);
-      const oh = narrow ? 36 : 50;
-      g.fillStyle = withAlpha(t.text, 0.08);
-      g.strokeStyle = t.text;
-      g.lineWidth = 2;
-      g.fillRect(ox, fy - oh / 2, ow, oh);
-      g.strokeRect(ox, fy - oh / 2, ow, oh);
-      // Flammen
+      const pw = narrow ? 9 : 12;
+      g.save();
+      roundRect(g, st.x, st.y, st.w, st.h, 12);
+      g.clip();
+      // Himmel und Werksboden
+      const ground = G.bottom + (narrow ? 34 : 42);
+      const sky = g.createLinearGradient(0, st.y, 0, ground);
+      sky.addColorStop(0, t.dark ? '#131d2e' : '#c4dcf0');
+      sky.addColorStop(1, t.dark ? '#27344a' : '#f3f6f8');
+      g.fillStyle = sky;
+      g.fillRect(st.x, st.y, st.w, st.h);
+      const soil = g.createLinearGradient(0, ground, 0, st.y + st.h);
+      soil.addColorStop(0, t.dark ? '#39414d' : '#bfc5ca');
+      soil.addColorStop(1, t.dark ? '#262c36' : '#a2a9b0');
+      g.fillStyle = soil;
+      g.fillRect(st.x, ground, st.w, st.y + st.h - ground);
+      // Leitungen
+      for (const f of FRACTIONS) steelPipe(pipePath(G, f.id), pw, f.id === sel ? fracColor(f.id) : undefined);
+      // Turm: Standfuß, Stahlmantel mit Hauben, aufgeschnitten
+      const wall = narrow ? 5 : 7;
+      g.fillStyle = t.dark ? '#5a6678' : '#8d98a5';
+      for (const fx of [G.x + 4, G.x + G.w - 12]) g.fillRect(fx, G.bottom - 4, 8, ground - G.bottom + 6);
+      const steel = g.createLinearGradient(G.x - wall, 0, G.x + G.w + wall, 0);
+      const [s0, s1, s2] = t.dark ? ['#4a5668', '#98a5b5', '#3f4a5a'] : ['#8995a2', '#f0f3f6', '#76828f'];
+      steel.addColorStop(0, s0!);
+      steel.addColorStop(0.3, s1!);
+      steel.addColorStop(1, s2!);
+      g.fillStyle = steel;
+      const cap = narrow ? 14 : 20;
+      g.beginPath();
+      g.moveTo(G.x - wall, G.top + cap);
+      g.quadraticCurveTo(G.x - wall, G.top - wall, G.x + G.w / 2, G.top - wall);
+      g.quadraticCurveTo(G.x + G.w + wall, G.top - wall, G.x + G.w + wall, G.top + cap);
+      g.lineTo(G.x + G.w + wall, G.bottom - cap);
+      g.quadraticCurveTo(G.x + G.w + wall, G.bottom + wall, G.x + G.w / 2, G.bottom + wall);
+      g.quadraticCurveTo(G.x - wall, G.bottom + wall, G.x - wall, G.bottom - cap);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = t.dark ? '#c3ccd6' : '#5d6874';
+      g.lineWidth = 1.2;
+      g.stroke();
+      g.save();
+      g.beginPath();
+      g.moveTo(G.x, G.top + cap);
+      g.quadraticCurveTo(G.x, G.top, G.x + G.w / 2, G.top);
+      g.quadraticCurveTo(G.x + G.w, G.top, G.x + G.w, G.top + cap);
+      g.lineTo(G.x + G.w, G.bottom - cap);
+      g.quadraticCurveTo(G.x + G.w, G.bottom, G.x + G.w / 2, G.bottom);
+      g.quadraticCurveTo(G.x, G.bottom, G.x, G.bottom - cap);
+      g.closePath();
+      g.clip();
+      // unten heiß, oben kühl
+      const inner = g.createLinearGradient(0, G.bottom, 0, G.top);
       const heat = Math.max(0, Math.min(1, (tf - 250) / 200));
-      for (let i = 0; i < 3; i++) {
-        const cx = ox + ow * (0.25 + i * 0.25);
-        const fh = 8 + heat * 10;
-        g.fillStyle = withAlpha(t.series[3]!, 0.85);
-        g.beginPath();
-        g.moveTo(cx - 5, fy + oh / 2 - 3);
-        g.quadraticCurveTo(cx - 4, fy + oh / 2 - 3 - fh * 0.6, cx, fy + oh / 2 - 3 - fh);
-        g.quadraticCurveTo(cx + 4, fy + oh / 2 - 3 - fh * 0.6, cx + 5, fy + oh / 2 - 3);
+      inner.addColorStop(0, mixColor(t.dark ? '#4a2a18' : '#ffd9b0', t.dark ? '#8a3a12' : '#ff9d55', heat));
+      inner.addColorStop(0.45, t.dark ? '#3a3038' : '#fff0dd');
+      inner.addColorStop(1, t.dark ? '#1b2a44' : '#dcebfa');
+      g.fillStyle = inner;
+      g.fillRect(G.x, G.top, G.w, G.bottom - G.top);
+      // Dampfschwaden
+      for (let i = 0; i < 7; i++) {
+        const vy = G.bottom - ((i * 0.147 + 0.05) % 1) * (G.bottom - G.top);
+        const vx = G.x + G.w * (0.3 + 0.4 * ((i * 0.37) % 1));
+        const vr = G.w * 0.42;
+        const vg = g.createRadialGradient(vx, vy, 1, vx, vy, vr);
+        vg.addColorStop(0, withAlpha('#ffffff', t.dark ? 0.09 : 0.5));
+        vg.addColorStop(1, withAlpha('#ffffff', 0));
+        g.fillStyle = vg;
+        g.fillRect(vx - vr, vy - vr, vr * 2, vr * 2);
+      }
+      // Sumpf: zähflüssiger Rückstand
+      g.fillStyle = t.dark ? '#120d0a' : '#33251c';
+      g.fillRect(G.x, G.bottom - (narrow ? 13 : 17), G.w, 40);
+      // Glockenböden: Blech, dünne Flüssigkeitsschicht in der Farbe der Fraktion, Glocken
+      for (let k = 1; k < 9; k++) {
+        const y = G.Y(k / 9);
+        const left = k % 2 === 1;
+        const x0 = left ? G.x : G.x + G.w * 0.24;
+        const x1 = left ? G.x + G.w * 0.76 : G.x + G.w;
+        const liquid = fracColor(fractionOfBp(columnT(k / 9, tf)));
+        g.fillStyle = withAlpha(liquid, 0.45);
+        g.fillRect(x0, y - 5, x1 - x0, 5);
+        g.fillStyle = t.dark ? '#aab5c2' : '#6a7683';
+        g.fillRect(x0, y, x1 - x0, 2.5);
+        // Überlauf
+        const wx = left ? x1 - 2 : x0;
+        g.fillRect(wx, y - 7, 2, narrow ? 15 : 20);
+        const bells = 3;
+        for (let b = 0; b < bells; b++) {
+          const bx = x0 + ((x1 - x0) * (b + 0.5)) / bells;
+          const bw = narrow ? 5 : 7;
+          g.fillStyle = t.dark ? '#c5ced8' : '#8b97a4';
+          g.beginPath();
+          g.moveTo(bx - bw, y - 2);
+          g.lineTo(bx - bw, y - 5);
+          g.quadraticCurveTo(bx, y - (narrow ? 11 : 14), bx + bw, y - 5);
+          g.lineTo(bx + bw, y - 2);
+          g.closePath();
+          g.fill();
+        }
+      }
+      g.restore();
+      // Röhrenofen links, Rohöl kommt von oben
+      const fy = G.Y(0);
+      const ow = narrow ? 50 : Math.min(86, G.x - st.x - 34);
+      const ox = st.x + (narrow ? 6 : 12);
+      const oTop = fy - (narrow ? 34 : 48);
+      const oh = ground - oTop;
+      // Rohöl-Probe im Glas über dem Ofen
+      const ps = narrow ? 40 : 54;
+      const cx = ox + ow / 2;
+      // Glas etwas nach links, damit die Temperaturskala frei bleibt
+      const jx = st.x + ps / 2 + (narrow ? 0 : 4);
+      const jarY = oTop - ps - (narrow ? 22 : 26);
+      steelPipe([[jx, jarY + ps - 6], [jx, oTop + 8]], pw);
+      const probe = image('probe');
+      if (probe) drawImageFit(g, probe, { x: jx - ps / 2, y: jarY, w: ps, h: ps });
+      else {
+        g.fillStyle = '#1d130c';
+        roundRect(g, jx - ps * 0.3, jarY + ps * 0.25, ps * 0.6, ps * 0.7, 5);
         g.fill();
       }
-      text(tx('Ofen', 'Furnace'), ox + ow / 2, fy - oh / 2 - 6, { size: narrow ? 10.5 : 12, weight: 700, align: 'center' });
-      text(`${tf} °C`, ox + ow / 2, fy - 4, { size: narrow ? 10.5 : 12, weight: 800, align: 'center', color: t.series[3] });
-      g.strokeStyle = t.text;
-      g.lineWidth = 6;
+      text(tx('Rohöl', 'Crude oil'), st.x + 8, jarY - 6, { size: narrow ? 11 : 13, weight: 700 });
+      steelPipe([[ox + ow - 4, fy], [G.x + 1, fy]], pw, '#e07a2c');
+      // Schornstein und Ziegelmauer
+      const bg = g.createLinearGradient(ox, 0, ox + ow, 0);
+      bg.addColorStop(0, t.dark ? '#7d4433' : '#c0715a');
+      bg.addColorStop(1, t.dark ? '#5a2f23' : '#96503d');
+      g.fillStyle = bg;
+      roundRect(g, ox, oTop, ow, oh, 4);
+      g.fill();
+      g.strokeStyle = withAlpha('#f4e3d8', t.dark ? 0.2 : 0.4);
+      g.lineWidth = 1;
       g.beginPath();
-      g.moveTo(ox + ow, fy);
-      g.lineTo(G.x, fy);
-      g.stroke();
-      // Rohöl-Probe im Glas unter dem Ofen (Foto; sonst nur das Wort)
-      const probe = ctx.images.get('probe') as (CanvasImageSource & { width: number; height: number }) | null;
-      const ps = probe ? (narrow ? 30 : 38) : 0;
-      if (probe && narrow) {
-        // schmal: Glas links, Wort rechts daneben (unter dem Turm ist dort Platz)
-        drawImageFit(g, probe, { x: ox, y: fy + oh / 2 + 4, w: ps, h: ps });
-        text(tx('Rohöl', 'crude oil'), ox + ps + 4, fy + oh / 2 + 4 + ps * 0.6, { size: 10, weight: 600, color: t.muted, align: 'left' });
-      } else {
-        text(tx('Rohöl', 'crude oil'), probe ? ox : ox + ow / 2, fy + oh / 2 + (probe ? 18 : 14), { size: narrow ? 10 : 11.5, weight: 600, color: t.muted, align: probe ? 'left' : 'center' });
-        if (probe) drawImageFit(g, probe, { x: ox + ow - ps, y: fy + oh / 2 + 4, w: ps, h: ps });
+      const br = narrow ? 7 : 9;
+      for (let row = 0; oTop + row * br < ground; row++) {
+        const y = oTop + row * br;
+        g.moveTo(ox, y);
+        g.lineTo(ox + ow, y);
+        for (let bx = ox + (row % 2 ? br : br * 2); bx < ox + ow; bx += br * 2) {
+          g.moveTo(bx, y);
+          g.lineTo(bx, Math.min(ground, y + br));
+        }
       }
+      g.stroke();
+      // Feuerraum mit Flammen
+      const fr: Rect = { x: ox + ow * 0.14, y: oTop + oh * 0.36, w: ow * 0.72, h: oh * 0.5 };
+      roundRect(g, fr.x, fr.y, fr.w, fr.h, 5);
+      g.fillStyle = '#1c0f0a';
+      g.fill();
+      g.save();
+      g.clip();
+      const glow = g.createRadialGradient(cx, fr.y + fr.h, 2, cx, fr.y + fr.h, fr.w * 0.7);
+      glow.addColorStop(0, withAlpha('#ff9a2e', 0.5 + 0.4 * heat));
+      glow.addColorStop(1, withAlpha('#ff5a00', 0));
+      g.fillStyle = glow;
+      g.fillRect(fr.x, fr.y, fr.w, fr.h);
+      for (let i = 0; i < 4; i++) {
+        const x = fr.x + fr.w * (0.14 + i * 0.24);
+        const base = fr.y + fr.h;
+        const fh = fr.h * (0.5 + heat * 0.42) * (0.86 + 0.14 * Math.sin(flicker * 7 + i * 2));
+        for (const [c, k] of [['#ff7a1a', 1], ['#ffd257', 0.6]] as const) {
+          g.fillStyle = c;
+          g.beginPath();
+          g.moveTo(x - fr.w * 0.12 * k, base);
+          g.quadraticCurveTo(x - fr.w * 0.12 * k, base - fh * 0.5 * k, x, base - fh * k);
+          g.quadraticCurveTo(x + fr.w * 0.12 * k, base - fh * 0.5 * k, x + fr.w * 0.12 * k, base);
+          g.fill();
+        }
+      }
+      g.restore();
+      // Temperatur des Ofens auf Plakette
+      const lab = `${tf} °C`;
+      const ls = narrow ? 11 : 13;
+      g.font = `800 ${ls}px ${t.font}`;
+      const lw = Math.min(ow - 2, g.measureText(lab).width + 10);
+      roundRect(g, cx - lw / 2, oTop + 4, lw, ls + 6, 5);
+      g.fillStyle = withAlpha('#ffffff', 0.94);
+      g.fill();
+      text(lab, cx, oTop + 4 + (ls + 6) / 2 + 0.5, { size: ls, weight: 800, align: 'center', base: 'middle', color: '#a33c07' });
+      text(tx('Ofen', 'Furnace'), cx, ground + (narrow ? 13 : 16), { size: narrow ? 11 : 13, weight: 700, align: 'center' });
       // Temperaturskala links am Turm
+      const skew = oTop - (narrow ? 4 : 8);
       for (const T of [T_TOP, 100, 200, 300, 400]) {
         if (T > tf) continue;
-        const h = condenseHeight(T, tf);
-        const y = G.Y(h);
-        g.strokeStyle = t.muted;
-        g.lineWidth = 1;
+        const y = G.Y(condenseHeight(T, tf));
+        g.strokeStyle = t.text;
+        g.lineWidth = 1.5;
         g.beginPath();
-        g.moveTo(G.x - 5, y);
-        g.lineTo(G.x, y);
+        g.moveTo(G.x - wall - 5, y);
+        g.lineTo(G.x - wall, y);
         g.stroke();
-        if (Math.abs(y - fy) > 14) text(`${T} °C`, G.x - 8, y, { size: narrow ? 9.5 : 11, weight: 600, color: t.muted, align: 'right', base: 'middle' });
-      }
-      // Entnahmen rechts
-      const lx = G.x + G.w;
-      const labelX = lx + (narrow ? 22 : 34);
-      for (const f of FRACTIONS) {
-        const h = drawHeight(f.id);
-        const y = f.id === 'gas' ? G.top - 14 : f.id === 'rest' ? G.bottom + 10 : G.Y(h);
-        const on = f.id === sel;
-        g.strokeStyle = on ? fracColor(f.id) : withAlpha(t.text, 0.6);
-        g.lineWidth = on ? 6 : 4;
-        g.beginPath();
-        if (f.id === 'gas') {
-          g.moveTo(G.x + G.w / 2, G.top);
-          g.lineTo(G.x + G.w / 2, y);
-          g.lineTo(labelX - 6, y);
-        } else if (f.id === 'rest') {
-          g.moveTo(G.x + G.w / 2, G.bottom);
-          g.lineTo(G.x + G.w / 2, y);
-          g.lineTo(labelX - 6, y);
-        } else {
-          g.moveTo(lx, y);
-          g.lineTo(labelX - 6, y);
-        }
-        g.stroke();
-        const fs = narrow ? 11 : 13;
-        text(f.name[lang()], labelX, y - (narrow ? 2 : 3), { size: fitSize(f.name[lang()], fs, on ? 800 : 700, narrow ? W - labelX - 8 : 150), weight: on ? 800 : 700, color: on ? fracColor(f.id) : t.text, base: 'alphabetic' });
-        const sub = `C${f.c[0]}–C${f.c[1]}${f.id === 'rest' ? '+' : ''} · ${f.bp[0] === null ? '< ' + f.bp[1] : f.bp[1] === null ? '> ' + f.bp[0] : f.bp[0] + '–' + f.bp[1]} °C`;
-        text(sub, labelX, y + (narrow ? 11 : 13), { size: narrow ? 9.5 : 11, weight: 500, color: t.muted, base: 'alphabetic' });
+        if (y < skew || !narrow) if (Math.abs(y - fy) > 14) text(`${T} °C`, G.x - wall - 8, y, { size: narrow ? 11 : 12, weight: 700, align: 'right', base: 'middle' });
       }
       // Moleküle
       for (const m of mols) {
-        let x: number;
-        let y: number;
-        if (m.phase === 0 || m.out === 0) {
-          x = G.x + G.w * m.x;
-          y = G.Y(m.h);
-        } else if (m.frac === 'gas') {
-          const cx = G.x + G.w / 2;
-          const yt = G.top - 14;
-          const len = G.top - yt + (labelX - cx);
-          const d = m.out * len;
-          if (d < G.top - yt + (G.Y(1) - G.top)) {
-            x = cx + (G.x + G.w * m.x - cx) * (1 - m.out * 3);
-            y = G.Y(1) - d;
-          } else {
-            x = cx + (d - (G.top - yt));
-            y = yt;
-          }
-        } else if (m.frac === 'rest') {
-          const cx = G.x + G.w / 2;
-          x = G.x + G.w * m.x + (cx - G.x - G.w * m.x) * Math.min(1, m.out * 3);
-          y = G.Y(0) + Math.min(1, m.out * 3) * (G.bottom + 10 - G.Y(0));
-          if (m.out > 0.33) x = cx + ((m.out - 0.33) / 0.67) * (labelX - cx);
-        } else {
-          const y0 = G.Y(m.target);
-          const sx = G.x + G.w * m.x;
-          x = sx + m.out * (labelX - 6 - sx);
-          y = y0;
+        let x = G.x + G.w * m.x;
+        let y = m.phase === 0 || m.out === 0 ? G.Y(m.h) : G.Y(m.target);
+        if (m.phase === 1 && m.out > 0) {
+          const path = pipePath(G, m.frac);
+          const [ex, ey] = path[0]!;
+          if (m.out < 0.35) {
+            x += (ex - x) * (m.out / 0.35);
+            y += (ey - y) * (m.out / 0.35);
+          } else [x, y] = along(path, (m.out - 0.35) / 0.65);
         }
         const len = Math.min(5, Math.max(1, Math.round(m.n / 4)));
         const c = fracColor(m.frac);
-        if (m.n <= 4) {
-          g.fillStyle = c;
-          g.beginPath();
-          g.arc(x, y, narrow ? 2.2 : 2.8, 0, Math.PI * 2);
-          g.fill();
-        } else zigzag(x - len * 2, y, len + 1, narrow ? 4.5 : 5.5, c, { width: narrow ? 1.6 : 2 });
+        if (m.n <= 4) drawSphere(g, x, y, narrow ? 3 : 3.8, c, { dark: t.dark });
+        else {
+          const sz = narrow ? 4.5 : 6;
+          const x0 = x - (len * sz * 0.866) / 2;
+          zigzag(x0, y, len + 1, sz, t.dark ? '#0b111c' : '#ffffff', { width: narrow ? 3.6 : 4.6 });
+          zigzag(x0, y, len + 1, sz, c, { width: narrow ? 2 : 2.6 });
+        }
       }
-      drawInfo(W, H, G);
+      // Kacheln der Fraktionen mit Foto
+      FRACTIONS.forEach((f, i) => drawTile(G.tile(i), f, f.id === sel, narrow));
+      g.restore();
+      drawInfo(G.card, narrow);
     }
 
-    function drawInfo(W: number, H: number, G: ColGeo): void {
+    /** Foto in ein Feld einpassen: breite Fotos und Fotos mit Hintergrund füllen das Feld */
+    function productPhoto(id: FracId, b: Rect): void {
+      const g = surface.g;
+      const img = image(id);
+      if (!img) {
+        // Ersatz: Tropfen in der Farbe der Fraktion
+        const cx = b.x + b.w / 2;
+        const s = Math.min(b.w, b.h) * 0.36;
+        g.fillStyle = fracColor(id);
+        g.beginPath();
+        g.moveTo(cx, b.y + b.h / 2 - s);
+        g.bezierCurveTo(cx + s * 1.2, b.y + b.h / 2 + s * 0.4, cx + s * 0.6, b.y + b.h / 2 + s, cx, b.y + b.h / 2 + s);
+        g.bezierCurveTo(cx - s * 0.6, b.y + b.h / 2 + s, cx - s * 1.2, b.y + b.h / 2 + s * 0.4, cx, b.y + b.h / 2 - s);
+        g.fill();
+        return;
+      }
+      g.save();
+      roundRect(g, b.x, b.y, b.w, b.h, 6);
+      g.clip();
+      if (id === 'rest' || id === 'diesel') {
+        const k = Math.max(b.w / img.width, b.h / img.height);
+        g.drawImage(img, b.x + (b.w - img.width * k) / 2, b.y + (b.h - img.height * k) * 0.6, img.width * k, img.height * k);
+      } else {
+        g.fillStyle = th().dark ? '#33435a' : '#e6eef6';
+        g.fillRect(b.x, b.y, b.w, b.h);
+        drawImageFit(g, img, { x: b.x + 3, y: b.y + 3, w: b.w - 6, h: b.h - 6 });
+      }
+      g.restore();
+    }
+
+    const bpText = (f: Fraction) => (f.bp[0] === null ? `< ${f.bp[1]} °C` : f.bp[1] === null ? `> ${f.bp[0]} °C` : `${f.bp[0]}–${f.bp[1]} °C`);
+
+    function drawTile(b: Rect, f: Fraction, on: boolean, narrow: boolean): void {
       const g = surface.g;
       const t = th();
-      const narrow = W < 600;
-      const f = fracById(p.fr);
-      const r = narrow ? { x: 12, y: G.bottom + 34, w: W - 24, h: H - G.bottom - 40 } : { x: Math.max(W * 0.5, G.x + G.w + 220), y: 20, w: W - Math.max(W * 0.5, G.x + G.w + 220) - 20, h: H - 40 };
-      const fs = narrow ? 12 : 13.5;
-      let y = r.y + fs;
-      // Foto zur Verwendung: schmale Bilder rechts neben der Überschrift, breite als Streifen darunter
-      const useImg = ctx.images.get(f.id) as (CanvasImageSource & { width: number; height: number }) | null;
-      const wideImg = !!useImg && useImg.width / useImg.height > 2;
-      const side = useImg && (!wideImg || narrow) ? (wideImg ? 90 : narrow ? 44 : 64) : 0;
-      text(f.name[lang()], r.x, y + 4, { size: fitSize(f.name[lang()], narrow ? 17 : 21, 800, r.w - side - (side ? 8 : 0)), weight: 800, color: fracColor(f.id) });
-      if (useImg && side) drawImageFit(g, useImg, { x: r.x + r.w - side, y: r.y, w: side, h: wideImg ? side / (useImg.width / useImg.height) + 4 : side * 1.15 });
-      y += narrow ? 22 : 30;
-      if (useImg && wideImg && !narrow) {
-        const sh = Math.min(54, r.w / (useImg.width / useImg.height));
-        g.save();
-        roundRect(g, r.x, y - 8, r.w, sh, 8);
-        g.clip();
-        drawImageFit(g, useImg, { x: r.x, y: y - 8, w: r.w, h: sh }, 'cover');
-        g.restore();
-        y += sh + 4;
+      const c = fracColor(f.id);
+      roundRect(g, b.x, b.y, b.w, b.h, 9);
+      g.fillStyle = t.dark ? '#1a2434' : '#ffffff';
+      g.fill();
+      if (on) {
+        g.fillStyle = withAlpha(c, t.dark ? 0.22 : 0.1);
+        g.fill();
       }
+      g.strokeStyle = on ? c : withAlpha(t.muted, 0.5);
+      g.lineWidth = on ? 3 : 1.2;
+      g.stroke();
+      const fs = narrow ? 12.5 : 14;
+      // Lange Namen ohne Leerzeichen („Raffineriegas“): Das Foto wird schmaler, damit der Name in 11 px passt
+      g.font = `800 11px ${t.font}`;
+      const longest = Math.max(...f.name[lang()].split(' ').map((q) => g.measureText(q).width));
+      const s = Math.max(28, Math.min(b.h - 12, b.w * 0.4, b.w - longest - 20));
+      productPhoto(f.id, { x: b.x + 6, y: b.y + (b.h - s) / 2, w: s, h: s });
+      const x = b.x + s + 13;
+      const maxW = b.x + b.w - x - 6;
+      // Name bei Bedarf in zwei Zeilen
+      const g2 = surface.g;
+      g2.font = `800 ${fs}px ${t.font}`;
+      const name = f.name[lang()];
+      let lines = [name];
+      if (g2.measureText(name).width > maxW) {
+        const sp = name.indexOf(' ');
+        if (sp > 0) lines = [name.slice(0, sp), name.slice(sp + 1)];
+      }
+      const lh = fs * 1.18;
+      const total = lines.length + 2;
+      let y = b.y + b.h / 2 - ((total - 1) * lh) / 2;
+      for (const l of lines) {
+        text(l, x, y, { size: fitSize(l, fs, 800, maxW), weight: 800, color: on ? c : t.text, base: 'middle' });
+        y += lh;
+      }
+      text(`C${f.c[0]}–C${f.c[1]}${f.id === 'rest' ? '+' : ''}`, x, y, { size: fs - 1.5, weight: 600, base: 'middle' });
+      text(bpText(f), x, y + lh, { size: fs - 1.5, weight: 600, color: t.muted, base: 'middle' });
+    }
+
+    function drawInfo(box: Rect, narrow: boolean): void {
+      const g = surface.g;
+      const t = th();
+      const f = fracById(p.fr);
+      drawCard(g, box, t, fracColor(f.id));
+      const r = { x: box.x + 12, y: box.y + 10, w: box.w - 24, h: box.h - 18 };
+      const fs = narrow ? 12.5 : 13.5;
+      let y = r.y + fs;
+      text(f.name[lang()], r.x, y + 4, { size: fitSize(f.name[lang()], narrow ? 17 : 21, 800, r.w), weight: 800, color: fracColor(f.id) });
+      y += narrow ? 26 : 34;
       const rows: [string, string][] = [
         [tx('C-Atome', 'Carbon atoms'), `${f.c[0]} ${tx('bis', 'to')} ${f.c[1]}${f.id === 'rest' ? tx(' und mehr', ' and more') : ''}`],
         [tx('Siedebereich', 'Boiling range'), f.bp[0] === null ? `${tx('unter', 'below')} ${f.bp[1]} °C` : f.bp[1] === null ? `${tx('über', 'above')} ${f.bp[0]} °C` : `${f.bp[0]}–${f.bp[1]} °C`],
@@ -566,55 +770,153 @@ export default defineSimulation({
     /* Cracken                                                        */
     /* -------------------------------------------------------------- */
 
+    /** Kette als Kugel-Stab-Modell: C-Atome im Zickzack mit H-Atomen; am Anfang optional eine Doppelbindung */
+    function ballChain(x: number, y: number, n: number, st: number, o: { double?: boolean } = {}): number {
+      const g = surface.g;
+      const t = th();
+      const colors = atomColorsFor(t);
+      const dx = st * 0.866;
+      const dy = st * 0.5;
+      const rc = st * 0.27;
+      const rh = st * 0.17;
+      const at = (i: number): [number, number] => [x + i * dx, y + (i % 2 === 0 ? dy / 2 : -dy / 2)];
+      const hs: [number, number, number, number][] = [];
+      for (let i = 0; i < n; i++) {
+        const [cx, cy] = at(i);
+        const s = i % 2 === 0 ? 1 : -1;
+        // die ersten zwei C-Atome der Doppelbindung tragen je ein H weniger
+        const pair = o.double && i < 2 ? [0] : [-1, 1];
+        for (const k of pair) hs.push([cx, cy, cx + k * st * 0.22, cy + s * st * 0.56]);
+        if (i === 0) hs.push([cx, cy, cx - st * 0.55, cy - s * st * 0.16]);
+        if (i === n - 1) hs.push([cx, cy, cx + st * 0.55, cy - s * st * 0.16]);
+      }
+      g.save();
+      g.lineCap = 'round';
+      g.strokeStyle = t.dark ? '#8d99a8' : '#8b95a1';
+      g.lineWidth = Math.max(1.5, st * 0.09);
+      g.beginPath();
+      for (const [ax, ay, bx, by] of hs) {
+        g.moveTo(ax, ay);
+        g.lineTo(bx, by);
+      }
+      g.stroke();
+      g.lineWidth = Math.max(2, st * 0.12);
+      g.beginPath();
+      for (let i = 1; i < n; i++) {
+        const [ax, ay] = at(i - 1);
+        const [bx, by] = at(i);
+        if (i === 1 && o.double) {
+          const nx = (-(by - ay) / st) * st * 0.12;
+          const ny = ((bx - ax) / st) * st * 0.12;
+          for (const k of [-1, 1]) {
+            g.moveTo(ax + nx * k, ay + ny * k);
+            g.lineTo(bx + nx * k, by + ny * k);
+          }
+        } else {
+          g.moveTo(ax, ay);
+          g.lineTo(bx, by);
+        }
+      }
+      g.stroke();
+      g.restore();
+      for (const [, , bx, by] of hs) drawAtom(g, { symbol: 'H', x: bx, y: by, radius: rh, scale: 1, colors, theme: t, label: false });
+      for (let i = 0; i < n; i++) {
+        const [cx, cy] = at(i);
+        drawAtom(g, { symbol: 'C', x: cx, y: cy, radius: rc, scale: 1, colors, theme: t, label: false });
+      }
+      return (n - 1) * dx;
+    }
+
     function drawCrack(W: number, H: number): void {
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 14 : 24;
       const n = Math.round(p.cn);
       const k = Math.max(2, Math.min(n - 2, Math.round(p.ck)));
       const e = crackEquation(n, k);
       const fs = narrow ? 13 : 15;
-      text(tx('Spaltung eines langen Moleküls', 'Splitting a long molecule'), pad, pad + fs, { size: fs + 1, weight: 800 });
+      const box: Rect = { x: 8, y: 8, w: W - 16, h: Math.round(H * (narrow ? 0.5 : 0.54)) - 8 };
+      // heißer Reaktor
+      g.save();
+      roundRect(g, box.x, box.y, box.w, box.h, 12);
+      g.clip();
+      const bg = g.createLinearGradient(0, box.y, 0, box.y + box.h);
+      bg.addColorStop(0, t.dark ? '#1c2434' : '#fdf6ee');
+      bg.addColorStop(0.5, t.dark ? '#5a2c14' : '#ffd2a1');
+      bg.addColorStop(1, t.dark ? '#1c2434' : '#fdf6ee');
+      g.fillStyle = bg;
+      g.fillRect(box.x, box.y, box.w, box.h);
+      const step = Math.min(narrow ? 24 : 34, (box.w - 56) / ((n - 1) * 0.866 + 1.2));
+      const full = (n - 1) * step * 0.866;
+      const startX = box.x + (box.w - full) / 2;
+      const y1 = box.y + box.h * (narrow ? 0.25 : 0.27);
+      const yc = box.y + box.h * 0.5;
+      const y2 = box.y + box.h * (narrow ? 0.71 : 0.72);
+      // Schicht aus Katalysatorkörnern
+      const gr = narrow ? 5 : 7;
+      for (let row = 0; row < 3; row++)
+        for (let x = box.x + (row % 2 ? gr : 0); x < box.x + box.w + gr; x += gr * 2) drawSphere(g, x, yc + (row - 1) * gr * 1.7, gr, t.dark ? '#b59a72' : '#d9c29a', { dark: t.dark });
+      const heatLab = tx('Hitze und Katalysator', 'heat and catalyst');
+      g.font = `700 ${fs}px ${t.font}`;
+      const hw = g.measureText(heatLab).width + 24;
+      roundRect(g, box.x + box.w / 2 - hw / 2, yc - fs * 0.9, hw, fs * 1.8, fs * 0.9);
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.94);
+      g.fill();
+      text(heatLab, box.x + box.w / 2, yc + 0.5, { size: fs, weight: 700, align: 'center', base: 'middle', color: t.series[3] });
+      text(tx('Spaltung eines langen Moleküls', 'Splitting a long molecule'), box.x + 14, box.y + 8 + fs, { size: fs + 1, weight: 800 });
       // Ausgangsstoff
-      const step = Math.min(narrow ? 18 : 26, (W - 2 * pad - 20) / ((n - 1) * 0.866));
-      let y = pad + fs + (narrow ? 34 : 44);
-      const startX = pad + 6;
-      zigzag(startX, y, n, step, t.text, { width: 2.6 });
+      ballChain(startX, y1, n, step);
+      text(cf(n, 2 * n + 2), box.x + box.w - 14, box.y + 8 + fs, { size: fs + 1, weight: 800, align: 'right' });
       // Schnittstelle
       const cutX = startX + (k - 0.5) * step * 0.866;
       g.save();
-      g.setLineDash([4, 4]);
-      g.strokeStyle = t.series[3]!;
-      g.lineWidth = 2;
+      g.setLineDash([5, 4]);
+      g.strokeStyle = t.series[1]!;
+      g.lineWidth = 2.5;
       g.beginPath();
-      g.moveTo(cutX, y - step * 0.7);
-      g.lineTo(cutX, y + step * 0.7);
+      g.moveTo(cutX, y1 - step * 1.05);
+      g.lineTo(cutX, y1 + step * 1.05);
       g.stroke();
       g.restore();
-      text(cf(n, 2 * n + 2), startX + (n - 1) * step * 0.866 + 8, y + 5, { size: fs, weight: 700, color: t.muted });
-      y += narrow ? 38 : 52;
-      text('↓  ' + tx('Hitze, Katalysator', 'heat, catalyst'), pad, y, { size: fs - 1, weight: 600, color: t.muted });
-      y += narrow ? 34 : 44;
-      const w1 = zigzag(startX, y, k, step, t.series[0]!, { width: 2.6 });
-      const x2 = startX + w1 + step * 1.6;
-      zigzag(x2, y, n - k, step, t.series[4]!, { width: 2.6, double: true });
-      y += narrow ? 34 : 42;
-      const eq = `${cf(n, 2 * n + 2)}  →  ${cf(e.alkane[0], e.alkane[1])}  +  ${cf(e.alkene[0], e.alkene[1])}`;
-      text(eq, pad, y, { size: fitSize(eq, fs + 3, 800, W - 2 * pad), weight: 800 });
-      y += narrow ? 20 : 24;
-      const sub = tx(`Alkan (${fracById(landsIn(e.alkane[0], 999)).name.de}) + Alken mit Doppelbindung (entfärbt Bromwasser)`, `alkane (${fracById(landsIn(e.alkane[0], 999)).name.en.toLowerCase()}) + alkene with a double bond (decolourises bromine water)`);
-      g.font = `500 ${Math.max(11, fs - 1)}px ${t.font}`;
-      g.fillStyle = t.muted;
+      // Produkte: Alkan links, Alken rechts
+      const gap = step * 1.5;
+      const x1 = startX - gap / 2;
+      const w1 = ballChain(x1, y2, k, step);
+      const x2 = startX + k * step * 0.866 + gap / 2;
+      const w2 = ballChain(x2, y2, n - k, step, { double: true });
+      const ly = y2 + step * 0.9 + fs + 2;
+      const name1 = `${tx('Alkan', 'alkane')} ${cf(e.alkane[0], e.alkane[1])}`;
+      const name2 = `${tx('Alken', 'alkene')} ${cf(e.alkene[0], e.alkene[1])}`;
+      g.font = `800 ${fs}px ${t.font}`;
+      const half1 = g.measureText(name1).width / 2;
+      const half2 = g.measureText(name2).width / 2;
+      let c1 = Math.max(box.x + 12 + half1, x1 + w1 / 2);
+      let c2 = Math.min(box.x + box.w - 12 - half2, x2 + w2 / 2);
+      const lack = c1 + half1 + 14 - (c2 - half2);
+      if (lack > 0) {
+        const down = Math.min(lack, c1 - half1 - box.x - 12);
+        c1 -= down;
+        c2 += lack - down;
+      }
+      text(name1, c1, ly, { size: fs, weight: 800, align: 'center', color: t.series[0] });
+      text(name2, c2, ly, { size: fs, weight: 800, align: 'center', color: t.series[4] });
+      const sub = tx(`Alkan: Fraktion ${fracById(landsIn(e.alkane[0], 999)).name.de} · Alken: Doppelbindung, entfärbt Bromwasser`, `Alkane: ${fracById(landsIn(e.alkane[0], 999)).name.en.toLowerCase()} fraction · alkene: double bond, decolourises bromine water`);
+      g.font = `600 12px ${t.font}`;
+      g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'alphabetic';
-      y = wrapText(sub, pad, y, W - 2 * pad, (fs - 1) * 1.35) + (narrow ? 10 : 16);
+      const one = g.measureText(sub).width <= box.w - 28;
+      wrapText(sub, box.x + 14, box.y + box.h - (one ? 10 : 25), box.w - 28, 15);
+      g.restore();
+      let y = box.y + box.h + (narrow ? 20 : 22);
+      const pad = 14;
       // Angebot und Bedarf
       const supply = supplyAfterCracking(p.x);
       const chart = { x: pad, y, w: W - 2 * pad, h: H - y - pad };
       text(tx('Angebot aus Rohöl und Bedarf in %', 'Supply from crude oil and demand in %'), chart.x, chart.y + 4, { size: fs - 1, weight: 700 });
       const top = chart.y + (narrow ? 34 : 18);
-      const base = chart.y + chart.h - 22;
+      const icon = Math.min(narrow ? 44 : 56, chart.w / FRACTIONS.length - 10);
+      const base = chart.y + chart.h - icon - 16;
       const vMax = 45;
       const Y = (v: number) => base - (v / vMax) * (base - top);
       const gw = chart.w / FRACTIONS.length;
@@ -635,12 +937,13 @@ export default defineSimulation({
         g.setLineDash([4, 3]);
         g.strokeRect(gx + gw * 0.15 + bw + 3, Y(f.demand), bw, base - Y(f.demand));
         g.setLineDash([]);
-        text(ctx.fmt.num(a, 0), gx + gw * 0.15 + bw / 2, Y(a) - 4, { size: narrow ? 10 : 11.5, weight: 700, align: 'center' });
-        text(ctx.fmt.num(f.demand, 0), gx + gw * 0.15 + bw * 1.5 + 3, Y(f.demand) - 4, { size: narrow ? 10 : 11.5, weight: 500, color: t.muted, align: 'center' });
+        text(ctx.fmt.num(a, 0), gx + gw * 0.15 + bw / 2, Y(a) - 4, { size: narrow ? 11 : 12.5, weight: 700, align: 'center' });
+        text(ctx.fmt.num(f.demand, 0), gx + gw * 0.15 + bw * 1.5 + 3, Y(f.demand) - 4, { size: narrow ? 11 : 12.5, weight: 600, color: t.muted, align: 'center' });
         const nm = f.name[lang()].split(' ')[0]!;
-        text(nm, gx + gw / 2, base + 15, { size: fitSize(nm, narrow ? 10 : 12, 600, gw - 4), weight: 600, align: 'center' });
+        text(nm, gx + gw / 2, base + 15, { size: fitSize(nm, narrow ? 11 : 13, 700, gw - 4), weight: 700, align: 'center' });
+        productPhoto(f.id, { x: gx + gw / 2 - icon * 0.65, y: base + 21, w: icon * 1.3, h: icon });
       });
-      text(tx('farbig: Angebot · gestrichelt: Bedarf (Beispielwerte)', 'coloured: supply · dashed: demand (example values)'), chart.x + chart.w, chart.y + (narrow ? 18 : 4), { size: narrow ? 9.5 : 11, weight: 500, color: t.muted, align: 'right' });
+      text(tx('farbig: Angebot · gestrichelt: Bedarf (Beispielwerte)', 'coloured: supply · dashed: demand (example values)'), chart.x + chart.w, chart.y + (narrow ? 18 : 4), { size: narrow ? 11 : 12, weight: 500, color: t.muted, align: 'right' });
     }
 
     /* -------------------------------------------------------------- */

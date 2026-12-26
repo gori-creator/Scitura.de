@@ -1710,6 +1710,8 @@ Prompts in `docs/BILDER-WUNSCHLISTE.md`, Runde 5, Nr. 1–6. Beim Einbau so zuge
 | kreiszahl-pi | `cd` | `src/assets/sims/kreiszahl-pi/cd.webp` | 482 × 482, transparent | CD von oben (Rand 0,991) | gezeichnete CD |
 | kreiszahl-pi | `teller` | `src/assets/sims/kreiszahl-pi/teller.webp` | 482 × 482, transparent | Teller von oben (Rand 0,992) | gezeichneter Teller |
 | kreiszahl-pi | `uhr` | `src/assets/sims/kreiszahl-pi/wanduhr.webp` | 480 × 480, transparent | Wanduhr von vorn (Rand 0,99) | gezeichnete Uhr |
+| kreiszahl-pi | `holz` | `src/assets/sims/kreiszahl-pi/holz.webp` (aus `quader-volumen/holz.webp`) | 512 × 512 | „Messen im Alltag“: Tischplatte unter Gegenstand und Maßband (gekachelt) | gezeichnete Bretter |
+| kreiszahl-pi | `asphalt` | `src/assets/sims/kreiszahl-pi/asphalt.webp` (aus `kreisbewegung/asphalt.webp`) | 768 × 768 | „Umfang: Rad abrollen“: Fahrbahn (gekachelt) | graue Fläche |
 
 ## Mathematik Runde 7: Innenwinkelsumme (eingebaut 03.12.2026)
 
@@ -2206,6 +2208,9 @@ Erzeugt mit ChatGPT (OpenAI), Prompts wörtlich in [BILDER-WUNSCHLISTE.md](BILDE
 | `src/assets/sims/leistung/turbinenrad.webp` | Wasserkraftwerk: Pelton-Rad dreht sich | – |
 | `src/assets/sims/teilchen-felder/oszilloskop.webp` (Kopie von `schall/oszilloskop.webp`) | „Oszilloskop“: Gehäuse ohne Bedienfeld wie in „Schall“ (Ausschnitt x 17–508 plus rechter Rand x 732–750, y 50–432, einmal zusammengesetzt); der gezeichnete Schirm mit Raster und Elektronenstrahl liegt genau im Schirmfeld (x 48–500, y 96–368). Zeitablenkung über die ganze Breite, Lissajous-Figuren in einem Quadrat in der Mitte | gezeichnetes quadratisches Gerät |
 | `src/assets/sims/pythagoras/monitor.webp` (Kopie von `farben/monitor.webp`) | Anwenden, „Bildschirmdiagonale“: Bildfläche (x 27–739, y 45–447) genau auf dem Rechteck b × a; der Rahmen liegt außen herum und wird in neun Teilen gezeichnet (Ecken fest, Ränder gestreckt), damit jedes Seitenverhältnis passt; der Fuß (x 232–535, y 463–604) unverzerrt darunter. Diagonale, rechter Winkel und Maße bleiben gezeichnet | gezeichneter Rahmen und Fuß |
+| `src/assets/sims/pythagoras/himmel-huegel.webp` (Kopie von `waermeausdehnung/himmel-huegel.webp`) | Anwenden, „Leiter an der Wand“: Himmel und Hügel hinter der Hauswand (füllend, unten bündig auf der Bodenlinie), im Dunkelmodus mit Schleier | gezeichneter Himmelsverlauf |
+| `src/assets/sims/pythagoras/tischkante.webp` (Kopie von `stoesse/tischkante.webp`) | Anwenden, „Bildschirmdiagonale“: Schreibtisch unter dem Monitorfuß | braune Fläche |
+| `src/assets/sims/thales/teller.webp` (Kopie von `synchronisation/teller.webp`) | „Alltag: Kreismitte mit dem Geodreieck finden“: Teller als Kreis (Rand genau auf dem Kreis, Geodreiecke darüber), im Dunkelmodus abgedunkelt | gezeichnete Holzscheibe |
 | `src/assets/sims/wachstumsmodelle/thermometer.webp` (Kopie von `vorzeichenregeln/thermometer.webp`) | Anwendungen, „Tee kühlt ab“: Außenthermometer statt der gezeichneten Röhre. Das Foto hat keine gedruckten Zahlen; ein Hauptstrich sind 10 °C, der unterste 10 °C unter der auf Zehner abgerundeten Raumtemperatur (höchstens 0 °C). Säule aus dem Foto gestreckt (wie in „Vorzeichenregeln“), Trinktemperatur gestrichelt, „0 °C“ am passenden Strich | gezeichnetes Thermometer |
 
 **Nicht eingebaut (Dateien aus `incoming/` entfernt, in der Git-Geschichte erhalten):**
@@ -7897,6 +7902,47 @@ Steckbrief: `docs/steckbriefe/zahlensysteme.md`. 16 Fotos sind aus anderen Simul
 | `flaschenkasten` | `src/assets/sims/zahlensysteme/flaschenkasten.webp` | 512 × 384 | Bündeln zu je 12, Üben | gezeichnete Ersatzgrafik: Kasten mit Flaschen; Prompt Runde 159 Nr. 10 |
 | `mayapyramide` | `src/assets/sims/zahlensysteme/maya-pyramide.webp` | 512 × 384 | Maya | gezeichnete Ersatzgrafik: Stufenpyramide; Prompt Runde 159 Nr. 11 |
 | `steintafel` | `src/assets/sims/zahlensysteme/steintafel.webp` | 512 × 384 | Römische Zahlen lesen, Jahreszahl, Üben | gezeichnete Ersatzgrafik: Tafel mit Rahmen; Prompt Runde 159 Nr. 12 |
+## Schönere Ansichten: Oxidation von Alkoholen
+
+- `src/assets/sims/oxidation-alkohole/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/bunsenbrenner.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/silberspiegel.webp` – Kopie aus `src/assets/sims/komplexe/`, Prompt dort.
+- `src/assets/sims/oxidation-alkohole/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
+## Schönere Ansichten: Aggregatzustände und Luft
+
+- `src/assets/sims/aggregatzustaende/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/aggregatzustaende/heizruehrer.webp` – Kopie aus `src/assets/sims/polymerisation/`, Prompt dort.
+- `src/assets/sims/luft/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/luft/himmel-huegel.webp` – Kopie aus `src/assets/sims/dichte-auftrieb/`, Prompt dort.
+## Schönere Ansichten: Prinzip von Le Chatelier und Entropie
+
+- `src/assets/sims/le-chatelier/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/le-chatelier/kolbenprober.webp` – Kopie aus `src/assets/sims/katalyse/`, Prompt dort.
+- `src/assets/sims/le-chatelier/wasserbad.webp` – Kopie aus `src/assets/sims/veresterung/`, Prompt dort.
+- `src/assets/sims/entropie/labortisch.webp` – Kopie aus `src/assets/sims/galvanische-zelle/`, Prompt dort.
+- `src/assets/sims/entropie/graphit.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kochsalz.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/wasser.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/ethanol.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eisen.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/probe-kupfer.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/blech-silber.webp` – Kopie aus `src/assets/sims/metallbindung/`, Prompt dort.
+- `src/assets/sims/entropie/natrium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/magnesiumoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/branntkalk.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/kupfersulfat.webp` – Kopie aus `src/assets/sims/fotometrie/`, Prompt dort.
+- `src/assets/sims/entropie/ammoniumnitrat.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kaeltekompresse.webp` – Kopie aus `src/assets/sims/kalorimetrie/`, Prompt dort.
+- `src/assets/sims/entropie/kochtopf.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/eiswuerfel.webp` – Kopie aus `src/assets/sims/aggregatzustaende/`, Prompt dort.
+- `src/assets/sims/entropie/kalkschachtofen.webp` – Kopie aus `src/assets/sims/technische-verfahren/`, Prompt dort.
+- `src/assets/sims/entropie/gasflamme.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/traubenzucker.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/thermit.webp` – Kopie aus `src/assets/sims/reaktionsgleichung/`, Prompt dort.
+- `src/assets/sims/entropie/kalkstein.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/aluminium.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/eisenoxid.webp` – Kopie aus `src/assets/sims/hess/`, Prompt dort.
+- `src/assets/sims/entropie/reaktor.webp` – Kopie aus `src/assets/sims/haber-bosch/`, Prompt dort.
 ## Schönere Ansichten: Stoffmenge, Konzentration, molares Volumen
 
 Alle Fotos sind optional; ohne sie zeichnet die Simulation Tisch, Himmel und Proben selbst.
@@ -8388,3 +8434,13 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/turingmaschine/zaehlwerk.webp` | `src/assets/sims/zahlensysteme/zaehlwerk.webp` |
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
+
+## Konfidenzintervall: Szene „Umfrage“ und Übungsbild (26.12.2026)
+
+Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
+| `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
+| `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
