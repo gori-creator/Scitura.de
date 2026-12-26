@@ -189,6 +189,9 @@ export default defineSimulation({
   ],
   strings: STRINGS,
   images: {
+    bench: 'labortisch.webp',
+    staender: 'staender.webp',
+    stativ: 'stativ.webp',
     kalkstein: 'kalkstein.webp',
     eierschale: 'eierschale.webp',
     kesselstein: 'kesselstein.webp',
@@ -496,6 +499,7 @@ export default defineSimulation({
           image: (key) => ctx.images.get(key) as (CanvasImageSource & { width: number; height: number }) | null,
           time,
           still: still(),
+          dpr: surfaceEl.dpr,
         };
         const mode = p.mode as Mode;
         const w = time < warnUntil;

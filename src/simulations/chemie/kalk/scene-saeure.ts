@@ -5,10 +5,10 @@
  * Trübung zeigen Carbonat bzw. Hydrogencarbonat. Vertieft mit Gasvolumen,
  * Säuremenge und Formelgleichung.
  */
-import { type Rect } from '../../../sim-core';
-import { drawGasBurner, drawTestTube, mixColor } from '../../../sim-core/chem';
+import { drawLabStand, type Rect } from '../../../sim-core';
+import { drawGasBurner, drawTubeRack, drawTestTube, mixColor } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, paragraph, T, type View } from './common';
-import { bar, drawBottle, drawBubbles, drawFlameIcon, drawLimeTube, drawPowder, drawShell, drawStone, drawTiles, limeWaterColor, safetyNote, safetyNoteH, sandColor, stoneColor, waterColor, whiteColor } from './devices';
+import { bar, drawBench, drawBottle, drawBubbles, drawFlameIcon, drawLimeTube, drawPowder, drawShell, plate, drawStone, drawTiles, limeWaterColor, safetyNote, safetyNoteH, sandColor, stoneColor, waterColor, whiteColor } from './devices';
 import {
   ACID_MAX,
   ACID_PORTION,
@@ -179,67 +179,117 @@ function drawExperiment(v: View, r: Rect, s: AcidViewState, st: FizzState): void
     const heat = s.treat === 'heat';
     const noteText = heat ? T(v, 'Reagenzglas schräg halten, Öffnung von Personen weg.', 'Hold the test tube at an angle, opening away from people.') : s.treat === 'hcl' ? T(v, 'Salzsäure: Schutzbrille. Das Rohr nicht verstopfen.', 'Hydrochloric acid: goggles. Do not block the tube.') : T(v, 'Schutzbrille. Das Rohr nicht verstopfen.', 'Goggles. Do not block the tube.');
     const noteH = area.h > 300 ? safetyNoteH(v, area.w, noteText) + 6 : 0;
-    const scene: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - infoH - noteH };
-    const burnerH = heat ? Math.min(70, scene.h * 0.26) : 0;
-    const th = Math.min(scene.h - burnerH - 40, 200);
-    const base1 = scene.y + scene.h - burnerH - (heat ? 26 : 22);
-    const x1 = scene.x + Math.min(scene.w * 0.22, 110);
-    const x2 = scene.x + Math.min(scene.w * 0.62, x1 + 230);
+    const scene: Rect = { x: area.x, y: area.y, w: area.w, h: area.h - infoH - noteH - (noteH && !infoH ? 4 : 0) };
+    const table = drawBench(v, scene);
+    const room = table - scene.y;
+    // Höhe des Ständerfotos samt überstehender Gläser: 545 je 640 Breite
+    const rackW = Math.max(120, Math.min(scene.w * (heat ? 0.56 : 0.74), ((room - 36) * 640) / 545, heat ? 300 : 410));
+    const rackX = scene.x + (heat ? scene.w * 0.33 : Math.min(18, scene.w * 0.03));
+    const k = rackW / 640;
+    const burnerH = heat ? Math.min(100, room * 0.34) : 0;
+    const th1 = heat ? Math.max(60, Math.min(room - burnerH - 34, 210)) : 487 * k;
+    const x1 = heat ? scene.x + Math.max(64, scene.w * 0.2) : rackX + 178 * k;
+    const base1 = heat ? table - burnerH - 6 : table - 57.6 * k;
+    const x2 = rackX + (heat ? 320.7 : 463.4) * k;
+    const tube2H = 487 * k;
+    const base2 = table - 57.6 * k;
+    const tubeW = heat ? th1 * 0.16 : 75.5 * k;
     const rate = s.bubble !== null ? Math.sin(Math.PI * Math.min(1, s.bubble)) : 0;
     const fizz = st.fizz && rate > 0 ? rate * (s.treat === 'heat' ? 0.5 : TREAT[s.treat].speed) * (SAMPLE[s.id].lump ? 0.7 : 1) : 0;
-    // Reagenzglas 1 mit Probe und Säure
-    const level = heat ? 0 : Math.min(0.75, 0.06 + (0.62 * s.presses) / ACID_MAX);
-    const acidCol = s.treat === 'hcl' ? mixColor(waterColor(v), v.th.series[1]!, 0.08) : mixColor(waterColor(v), v.th.series[3]!, 0.18);
-    const geo1 = drawTestTube(v.g, { x: x1, y: base1, h: th, theme: v.th, level, liquid: acidCol });
-    // Probe am Boden (wird kleiner)
-    const left = 1 - st.used;
-    const sr = geo1.halfWidth * 0.8;
-    if (left > 0.02) {
-      if (SAMPLE[s.id].lump) {
-        if (s.id === 'marmor') drawStone(v, x1, base1 - sr * 1.1, sr * (0.5 + 0.5 * left), stoneColor(v), 4);
-        else drawShell(v, x1, base1 - sr * 1.1, sr * (0.5 + 0.5 * left));
-      } else drawPowder(v, x1, base1 - 3, geo1.halfWidth * 1.7 * Math.sqrt(left), sr * 1.2 * Math.sqrt(left), s.id === 'sand' ? sandColor(v) : whiteColor(v), s.id !== 'salz');
-    }
-    if (fizz > 0) {
-      const top = heat ? base1 - th * 0.5 : geo1.surface + 2;
-      drawBubbles(v, { x: x1 - geo1.halfWidth + 2, y: top, w: geo1.halfWidth * 2 - 4, h: base1 - top - 4 }, fizz, v.time, 3, v.still);
-    }
-    if (heat) {
-      drawGasBurner(v.g, { x: x1, y: scene.y + scene.h - 2, h: burnerH, theme: v.th, air: 0.8, flame: s.bubble !== null || s.presses > 0 ? 22 : 0, time: v.time, hose: -1, image: v.image('brenner') });
-    }
-    // Stopfen und Rohr zum Reagenzglas 2
     const g = v.g;
-    const tube2H = Math.min(th, 170);
-    const base2 = scene.y + scene.h - 6;
-    g.save();
-    g.fillStyle = mixColor(v.th.series[1]!, v.th.text, 0.35);
-    g.fillRect(x1 - geo1.halfWidth - 1, geo1.top - 2, geo1.halfWidth * 2 + 2, 12);
-    g.strokeStyle = mixColor(v.th.text, v.th.bg, 0.4);
-    g.lineWidth = 3;
-    g.beginPath();
-    const ty = Math.max(scene.y + 10, geo1.top - 24);
-    g.moveTo(x1, geo1.top + 4);
-    g.lineTo(x1, ty);
-    g.lineTo(x2 + geo1.halfWidth * 0.35, ty);
-    g.lineTo(x2 + geo1.halfWidth * 0.35, base2 - tube2H + 4);
-    g.stroke();
-    g.restore();
     const turb = receiverTurbid(st.ml);
-    drawLimeTube(v, x2, base2, tube2H, turb, fizz > 0 ? Math.min(1, fizz * 1.5) : 0, v.time);
-    label(v, loc(v, SAMPLE[s.id].name), x1 - geo1.halfWidth - 6, base1 - 10, { size: 12, align: 'right', weight: 650, halo: true });
-    label(v, T(v, 'Kalkwasser', 'limewater'), x2, base2 - tube2H - 30, { size: 12, align: 'center', weight: 650, halo: true });
+    const topY = base1 - th1;
+    // Reagenzglas 1 mit Probe und Säure, Stopfen
+    const sampleTube = (): void => {
+      const level = heat ? 0 : Math.min(0.75, 0.06 + (0.62 * s.presses) / ACID_MAX);
+      const acidCol = s.treat === 'hcl' ? mixColor(waterColor(v), v.th.series[1]!, 0.08) : mixColor(waterColor(v), v.th.series[3]!, 0.18);
+      const geo1 = drawTestTube(g, { x: x1, y: base1, h: th1, w: tubeW, theme: v.th, level, liquid: acidCol });
+      // Probe am Boden (wird kleiner)
+      const left = 1 - st.used;
+      const sr = geo1.halfWidth * 0.8;
+      if (left > 0.02) {
+        if (SAMPLE[s.id].lump) {
+          if (s.id === 'marmor') drawStone(v, x1, base1 - sr * 1.1, sr * (0.5 + 0.5 * left), stoneColor(v), 4);
+          else drawShell(v, x1, base1 - sr * 1.1, sr * (0.5 + 0.5 * left));
+        } else drawPowder(v, x1, base1 - 3, geo1.halfWidth * 1.7 * Math.sqrt(left), sr * 1.2 * Math.sqrt(left), s.id === 'sand' ? sandColor(v) : whiteColor(v), s.id !== 'salz');
+      }
+      if (fizz > 0) {
+        const top = heat ? base1 - th1 * 0.5 : geo1.surface + 2;
+        drawBubbles(v, { x: x1 - geo1.halfWidth + 2, y: top, w: geo1.halfWidth * 2 - 4, h: base1 - top - 4 }, fizz, v.time, 3, v.still);
+      }
+      g.save();
+      g.fillStyle = mixColor(v.th.series[1]!, v.th.text, 0.35);
+      g.fillRect(x1 - geo1.halfWidth - 1, geo1.top - 2, geo1.halfWidth * 2 + 2, 12);
+      g.restore();
+    };
+    // Rohr und Reagenzglas 2 mit Kalkwasser
+    const limeTube = (): void => {
+      drawLimeTube(v, x2, base2, tube2H, turb, fizz > 0 ? Math.min(1, fizz * 1.5) : 0, v.time);
+      g.save();
+      g.strokeStyle = mixColor(v.th.text, v.th.bg, 0.4);
+      g.lineWidth = 3;
+      g.beginPath();
+      const ty = Math.max(scene.y + 8, Math.min(topY, base2 - tube2H) - 20);
+      g.moveTo(x1, topY + 4);
+      g.lineTo(x1, ty);
+      g.lineTo(x2 + tubeW * 0.18, ty);
+      g.lineTo(x2 + tubeW * 0.18, base2 - tube2H + 4);
+      g.stroke();
+      g.restore();
+    };
+    if (heat) {
+      const rodX = x1 - Math.max(28, th1 * 0.2);
+      const stand = v.image('stativ');
+      const armY = base1 - th1 * 0.72;
+      const sc = Math.max(0.28, Math.min(0.55, (table - armY) / 420));
+      if (!stand || !drawLabStand(g, stand, { rodX, armY, armTo: x1 - tubeW / 2, floorY: table, scale: sc, dpr: v.dpr, dark: v.th.dark })) {
+        g.save();
+        g.strokeStyle = v.th.muted;
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(rodX, table);
+        g.lineTo(rodX, armY);
+        g.lineTo(x1, armY);
+        g.stroke();
+        g.restore();
+      }
+      sampleTube();
+      // Klemme um das Glas
+      g.save();
+      g.fillStyle = mixColor(v.th.muted, v.th.text, 0.3);
+      g.fillRect(x1 - tubeW / 2 - 3, armY - 4, tubeW + 6, 8);
+      g.restore();
+      drawGasBurner(g, { x: x1, y: table, h: burnerH, theme: v.th, air: 0.8, flame: s.bubble !== null || s.presses > 0 ? burnerH * 0.3 : 0, time: v.time, hose: -1, image: v.image('brenner') });
+    }
+    drawTubeRack(g, {
+      x: rackX,
+      bottom: table,
+      w: rackW,
+      theme: v.th,
+      image: v.image('staender'),
+      tube: (i) => {
+        if (!heat && i === 0) sampleTube();
+        if (i === (heat ? 1 : 2)) limeTube();
+      },
+    });
+    // Beschriftungen als Schilder auf dem Sockel bzw. auf dem Tisch
+    const tagY = table - Math.max(24, 46 * k);
+    plate(v, loc(v, SAMPLE[s.id].name), x1, tagY, 130, { size: 12, weight: 650, align: 'center' });
+    plate(v, T(v, 'Kalkwasser', 'limewater'), x2, tagY, 130, { size: 12, weight: 650, align: 'center' });
     // Zähler rechts
-    const cx = Math.min(scene.x + scene.w - 8, x2 + 60);
+    const cx = Math.max(rackX + rackW + 4, x2 + tubeW / 2 + 10);
+    const free = scene.x + scene.w - cx - 4;
     // schmal: nur die Zahl, sonst bricht der Stoffname mitten im Wort um („Salzsä-ure“)
-    const short = scene.x + scene.w - cx < 96;
+    const short = free < 96;
     const cnt = heat
       ? short
-        ? `${Math.min(s.presses, HEAT_STEPS)}/${HEAT_STEPS} min`
+        ? `${Math.min(s.presses, HEAT_STEPS)}/${HEAT_STEPS}\u00a0min`
         : T(v, `${Math.min(s.presses, HEAT_STEPS)} von ${HEAT_STEPS} Minuten erhitzt`, `heated ${Math.min(s.presses, HEAT_STEPS)} of ${HEAT_STEPS} minutes`)
       : short
         ? `${s.presses * ACID_PORTION} mL`
         : T(v, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short)}`, `${s.presses * ACID_PORTION} mL ${loc(v, TREAT[s.treat].short).toLowerCase()}`);
-    if (cx + 10 < scene.x + scene.w) paragraph(v, cnt, cx, scene.y + scene.h * 0.45, scene.x + scene.w - cx, { size: 12.5, weight: 650, maxH: 60 });
+    if (free >= 84) plate(v, cnt, cx, scene.y + scene.h * 0.3, free, { weight: 650 });
+    else plate(v, cnt, scene.x + scene.w - 6, scene.y + 6, 90, { weight: 650, align: 'right' });
     if (infoH) {
       const iy = scene.y + scene.h + 6;
       const max = gasMl(co2Max(s.id, s.treat));

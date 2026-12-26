@@ -299,8 +299,9 @@ export function drawCellScene(g: CanvasRenderingContext2D, o: CellSceneOptions):
   tag('e⁻', wire[1]!.x + 60, wy - 6, 'left', rc.electron);
   // Pole und Rollen
   const poleY = box.y + box.h - 8;
-  subText(g, '−', plateA.x + plateA.w / 2, plateA.y - 10, { size: 18, family: t.font, weight: 800, color: rc.ox });
-  subText(g, '+', plateC.x + plateC.w / 2, plateC.y - 10, { size: 18, family: t.font, weight: 800, color: rc.red });
+  // Vorzeichen neben dem Draht, nicht darauf
+  subText(g, '−', plateA.x + plateA.w / 2 + 12, plateA.y - 10, { size: 18, family: t.font, weight: 800, color: rc.ox });
+  subText(g, '+', plateC.x + plateC.w / 2 - 12, plateC.y - 10, { size: 18, family: t.font, weight: 800, color: rc.red });
   const pole = (text: string, x: number, align: CanvasTextAlign, color: string) => {
     const lines = oneLine ? [text] : text.split(': ').map((l, i, a) => (i < a.length - 1 ? `${l}:` : l));
     const size = oneLine || Math.max(9, Math.min(12, ...lines.map((l) => fitFont(g, l, halfW, 12, t.font, 700, 9) || 9)));

@@ -9,7 +9,7 @@ import {
   withAlpha,
   type Rect,
 } from '../../../sim-core';
-import { atomColor, drawAtom, drawDigitalBalance, drawGasBurner, drawLabBench, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, drawAtom, drawDigitalBalance, drawGasBurner, drawLabBench, drawVessel, readAtomColors, roundProfile, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import { drawBalloon, drawBellJar, drawClampStand, drawClosedSteelFlask, drawCopperSulfurTube, drawFizzBottle, drawMatchFlask, drawPrecipitation, drawSmoke, drawSteelWoolDish, drawTeaLight, materialColor } from './draw';
 import {
   atomMass,
@@ -741,12 +741,17 @@ export default defineSimulation({
       const area: Rect = wide ? { x: 12, y: 10, w: W * 0.6 - 18, h: H - 20 } : { x: 8, y: 8, w: W - 16, h: H * 0.6 - 10 };
       fitLabel(r.word[lang()], area.x + 4, area.y + 16, area.w - 8, { color: t.text, weight: 700, size: 13 });
       // Bereiche: Luft oben, Gefäß, Waage
-      const airH = (area.h - 30) * 0.3;
-      const air: Rect = { x: area.x + area.w * 0.08, y: area.y + 26, w: area.w * 0.84, h: airH };
-      const box: Rect = { x: area.x + area.w * 0.14, y: air.y + airH + 6, w: area.w * 0.72, h: (area.h - 30) * 0.48 };
+      const inner = area.h - 30;
+      const boxW = area.w * (wide ? 0.66 : 0.76);
+      // Waage (Foto, 2 : 1); die Schale liegt bei etwa einem Fünftel der Höhe
+      const balH = Math.min(boxW * 0.5, inner * (wide ? 0.3 : 0.27));
+      const airH = inner * 0.26;
+      const air: Rect = { x: area.x + area.w * 0.06, y: area.y + 26, w: area.w * 0.88, h: airH };
+      const boxY = air.y + airH + 6;
+      const box: Rect = { x: area.x + (area.w - boxW) / 2, y: boxY, w: boxW, h: area.y + area.h - boxY - balH * 0.8 - 2 };
       const balY = box.y + box.h;
       const U = Math.min(box.w, box.h * 1.6);
-      const rad = Math.max(6, Math.min(20, U * 0.05));
+      const rad = Math.max(6, Math.min(20, U * 0.053, box.w / 21));
       // Luft
       g.save();
       g.fillStyle = withAlpha(t.series[5]!, t.dark ? 0.08 : 0.06);
@@ -754,46 +759,44 @@ export default defineSimulation({
       g.fill();
       g.restore();
       label(open ? tx('Luft – nicht auf der Waage', 'air – not on the balance') : tx('außerhalb: nichts kommt hinein oder hinaus', 'outside: nothing gets in or out'), air.x + 8, air.y + 15, { size: 11 });
-      // Gefäß
-      g.save();
-      g.fillStyle = withAlpha(t.text, t.dark ? 0.05 : 0.03);
-      g.fillRect(box.x, box.y, box.w, box.h);
-      g.strokeStyle = withAlpha(t.text, 0.55);
-      g.lineWidth = 2.2;
-      g.beginPath();
-      g.moveTo(box.x, box.y);
-      g.lineTo(box.x, box.y + box.h);
-      g.lineTo(box.x + box.w, box.y + box.h);
-      g.lineTo(box.x + box.w, box.y);
-      if (!open) g.closePath();
-      g.stroke();
-      if (!open) {
-        g.fillStyle = withAlpha(t.text, 0.35);
-        g.fillRect(box.x - 4, box.y - 5, box.w + 8, 6);
-      }
-      g.restore();
-      label(open ? tx('offenes Gefäß', 'open vessel') : tx('geschlossenes Gefäß', 'closed vessel'), box.x + box.w - 6, box.y + 14, { size: 11, align: 'right' });
-      // Waage unter dem Gefäß
       const pg = pgView();
       const units = r.units;
       const lp = (u: number) => Math.max(0, Math.min(1, (pg - (u / units) * 0.5) / 0.5));
       const done = Array.from({ length: units }, (_, u) => (lp(u) >= 0.5 ? 1 : 0) as number).reduce((a, b) => a + b, 0);
       const ms = daltonMasses(r, done / units, open);
+      // Waage wie bei den Versuchen (Foto), darauf das Glasgefäß
+      const bw = balH * 2;
+      const cxBox = box.x + box.w / 2;
+      const panTop = balY - balH * (BALANCE_PAN_Y - 0.02);
+      const bal = drawDigitalBalance(g, { x: cxBox - bw / 2, y: panTop, w: bw, h: balH, theme: t, image: ctx.images.get('balance'), value: `${num(ms.balance, 2)} u` });
+      label(tx('Waage', 'balance'), cxBox - bw / 2 - 2, panTop + balH * 0.66, { align: 'right', size: 11 });
+      const profile = roundProfile([[0, 0], [box.w / 2, 0], [box.w / 2, box.h]], 14);
+      drawVessel(g, profile, { x: cxBox, y: Math.min(balY, bal.pan.y), theme: t, rim: open, shadow: false });
+      if (!open) {
+        // Deckel
+        g.save();
+        g.fillStyle = mixPlate(t);
+        roundRect(g, box.x - 6, box.y - 7, box.w + 12, 10, 4);
+        g.fill();
+        g.strokeStyle = withAlpha(t.text, 0.45);
+        g.lineWidth = 1;
+        g.stroke();
+        g.restore();
+      }
+      const vesselName = open ? tx('offenes Gefäß', 'open vessel') : tx('geschlossenes Gefäß', 'closed vessel');
       g.save();
-      g.fillStyle = mixPlate(t);
-      roundRect(g, box.x - 10, balY + 4, box.w + 20, 12, 4);
-      g.fill();
-      g.fillStyle = withAlpha(t.text, t.dark ? 0.2 : 0.12);
-      roundRect(g, box.x + box.w * 0.25, balY + 16, box.w * 0.5, Math.min(34, area.y + area.h - balY - 22), 6);
+      g.font = `600 11px ${t.font}`;
+      const vw = g.measureText(vesselName).width + 12;
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, box.x + box.w - vw - 8, box.y + 7, vw, 19, 6);
       g.fill();
       g.restore();
-      const dispY = balY + 16 + Math.min(34, area.y + area.h - balY - 22) / 2 + 5;
-      label(`${num(ms.balance, 2)} u`, box.x + box.w / 2, dispY, { align: 'center', size: 14, weight: 800, color: t.text });
-      label(tx('Waage', 'balance'), box.x + box.w * 0.25 - 8, dispY, { align: 'right', size: 11 });
+      label(vesselName, box.x + box.w - 14, box.y + 20, { size: 11, align: 'right' });
       // Molekül-Plätze: Feststoffe unten im Gefäß, Gase oben (offen: in der Luft)
       const solidRect: Rect = { x: box.x + rad * 1.6, y: box.y + box.h * 0.55, w: box.w - rad * 3.2, h: box.h * 0.42 };
-      const gasInside: Rect = { x: box.x + rad * 1.6, y: box.y + rad * 1.8, w: box.w - rad * 3.2, h: box.h * 0.45 - rad };
-      const gasAir: Rect = { x: air.x + rad * 1.6, y: air.y + 20 + rad, w: air.w - rad * 3.2, h: air.h - 24 - rad * 2 };
+      // unter der Plakette mit dem Gefäßnamen
+      const gasInside: Rect = { x: box.x + 8, y: box.y + 30, w: box.w - 16, h: box.h * 0.62 - 30 };
+      const gasAir: Rect = { x: air.x + 6, y: air.y + 20, w: air.w - 12, h: air.h - 22 };
       const place = (list: typeof r.reactants) => {
         const spots: { x: number; y: number }[][] = list.map(() => []);
         const solids: [number, number][] = [];
@@ -806,7 +809,23 @@ export default defineSimulation({
           solidRect,
           rad,
         );
-        const gSpots = gridSpots(gases.length, open ? gasAir : gasInside, 1.2);
+        // so wenige Spalten, dass zwischen zwei Molekülen ein deutlicher Abstand bleibt
+        const gasRect = open ? gasAir : gasInside;
+        const molW = Math.max(
+          0,
+          ...gases.map(([si]) => {
+            const xs = shapeOffsets(list[si]!.shape).map((q) => q.x);
+            return (Math.max(...xs) - Math.min(...xs)) * rad * 1.75 + rad * 2;
+          }),
+        );
+        const fit = Math.max(1, Math.floor(gasRect.w / (molW + rad * 0.6)));
+        const rows = Math.max(1, Math.ceil(gases.length / fit));
+        const cols = Math.max(1, Math.ceil(gases.length / rows));
+        const gSpots = gases.map((_, i) => {
+          const row = Math.floor(i / cols);
+          const inRow = row === rows - 1 ? gases.length - row * cols : cols;
+          return { x: gasRect.x + (((i % cols) + (cols - inRow) / 2 + 0.5) / cols) * gasRect.w, y: gasRect.y + ((row + 0.5) / rows) * gasRect.h };
+        });
         solids.forEach(([si, k], i) => (spots[si]![k] = sSpots[i]!));
         gases.forEach(([si, k], i) => (spots[si]![k] = gSpots[i]!));
         return spots;
@@ -889,6 +908,8 @@ export default defineSimulation({
       card(info, tx('Atome zählen, Massen addieren', 'Count atoms, add masses'), lines, t.series[2]);
     }
 
+    /** Lage der Schalenmitte im Waagenfoto (Anteil der Höhe) */
+    const BALANCE_PAN_Y = 0.2;
     const mixPlate = (t: ChemTheme) => withAlpha(t.muted, t.dark ? 0.55 : 0.4);
 
     /* -------------------------------------------------------------- */
