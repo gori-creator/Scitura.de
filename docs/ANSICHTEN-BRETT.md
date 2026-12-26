@@ -83,7 +83,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `naehrstoffe` | A | – | – | bleibt | |
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | offen | |
-| `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig auf `ansicht/saeuren` | |
+| `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | offen | |
 | `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig auf `ansicht/erdoel` | |
@@ -103,8 +103,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `redoxreihe` | B | Karten unten leer | Platz nutzen | offen | |
 | `redoxtitration` | A | – | – | bleibt | |
 | `rotkohl` | B | Ansicht 3 und 6: untere Hälfte leer | Gläser größer im Ständer | fertig auf `ansicht/rotkohl` | |
-| `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig auf `ansicht/saeuren` | |
-| `saeurestaerke` | C | Ansicht 1: Ionen klein im Leeren; Kapseln statt Teilchen · Ü | Große plastische Moleküle, Proton wandert sichtbar | fertig auf `ansicht/saeuren` | |
+| `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
+| `saeurestaerke` | C | Ansicht 1: Ionen klein im Leeren; Kapseln statt Teilchen · Ü | Große plastische Moleküle, Proton wandert sichtbar | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
 | `schalenmodell` | A | – | – | bleibt | |
 | `spannungsreihe` | B | Beschriftung der Halbzellen überdeckt sich | Texte freistellen | offen | |
 | `stoffeigenschaften` | C | Probe winzig, zwei Drittel leer · Ü | Untersuchungstisch mit Probe, Geräten und Steckbrief | fertig | [934](https://github.com/gori-creator/Scitura.de/pull/934) |
