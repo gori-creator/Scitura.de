@@ -1,4 +1,4 @@
-import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawLabStand, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
 import {
   buretteY,
   drawBeaker,
@@ -521,10 +521,12 @@ export default defineSimulation({
           const sp = { ...cp, sys: id, c2: id === 'mix-naoh' ? cp.cs : 0 };
           top = Math.max(top, yTop(sp, lastEq(sp) * 2, false));
         }
-        plot.setRangePadded([0, 2], [0, top], { left: 44, right: 14, top: 30, bottom: 28 });
+        // oben Platz für die Legende, damit sie nicht auf den Kurven liegt
+        plot.setRangePadded([0, 2], [0, top], { left: 44, right: 14, top: 112, bottom: 28 });
         return;
       }
-      const xm = axisMax(cp);
+      // im Labor reicht die Achse auch bis zum zugegebenen Volumen
+      const xm = mode === 'labor' ? Math.max(axisMax(cp), Math.min(CAPACITY, p.v)) : axisMax(cp);
       const corr = p.corr && (mode === 'labor' || mode === 'kurve');
       plot.setAxes({ x: { label: ctx.t('xLabel'), minStep: 0.5 }, y: { label: yLabel() } });
       plot.setRangePadded([0, xm], [0, yTop(cp, xm, corr)], { left: 44, right: 14, top: 30, bottom: 28 });
@@ -684,38 +686,36 @@ export default defineSimulation({
       // Messzelle und Messgerät
       const px = cx + bw * 0.24;
       const cell = drawConductivityCell(g, { x: px, top: plateY - bh - 30 * sc, bottom: plateY - 10 * sc, w: 15 * sc, theme: th, active: true });
-      const mw = Math.max(Math.min(104 * sc, r.w * 0.32), Math.min(96, r.w * 0.3));
+      // groß genug, dass der Messwert in der Anzeige des Fotos lesbar bleibt
+      const mw = Math.max(Math.min(140 * sc, r.w * 0.36), Math.min(132, r.w * 0.36));
       const meterImg = ctx.images.get('meter');
       // Foto des Messgeräts (640 × 384) ist flacher als die gezeichnete Ersatzgrafik
       const mh = mw * (meterImg ? 384 / 640 : 0.72);
       const mx = Math.min(r.x + r.w - mw / 2 - 6, px + bw * 0.5 + mw / 2 + 10 * sc);
-      const my = r.y + mh / 2 + 10 * sc;
+      const my = r.y + mh / 2 + 24;
       const k = measuredKappa(cp, v, p.sc, p.corr);
       const value = current() ? num(shown(k), 1) : num(k, k < 10 ? 2 : 1);
       const unit = current() ? 'mA' : 'mS/cm';
       const label = ctx.t(current() ? 'meterI' : 'meter');
-      const sockets = meterImg ? drawMeterPhoto(meterImg, mx, my, mw, mh, value, unit, label) : drawMeter(g, { x: mx, y: my, w: mw, h: mh, value, unit, theme: th, label });
+      const sockets = meterImg ? drawMeterPhoto(meterImg, mx, my, mw, mh, value, unit) : drawMeter(g, { x: mx, y: my, w: mw, h: mh, value, unit, theme: th });
+      // Name der Messgröße über dem Gerät (darunter verlaufen die Kabel)
+      g.save();
+      g.font = `600 12px ${th.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = th.text;
+      g.fillText(label, mx, my - mh / 2 - 11);
+      g.restore();
       drawCable(g, cell.cable.x - 2, cell.cable.y, sockets.minus.x, sockets.minus.y, th.text, 24 * sc);
       drawCable(g, cell.cable.x + 2, cell.cable.y, sockets.plus.x, sockets.plus.y, th.series[1]!, 30 * sc);
-      if (meterImg && narrow) {
-        g.save();
-        g.font = `700 13px ${th.font}`;
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.lineWidth = 3;
-        g.strokeStyle = th.bg;
-        g.fillStyle = th.text;
-        const reading = `${value} ${unit}`;
-        const captionY = my + mh / 2 + 11;
-        g.strokeText(reading, mx, captionY);
-        g.fillText(reading, mx, captionY);
-        g.restore();
-      }
       // Teilchen-Lupe
       if (withLens) {
-        const lr = Math.min(r.w * 0.17, r.h * 0.17, 80 * sc);
-        const lx = r.x + r.w - lr - 14 * sc;
-        const ly = my + mh / 2 + lr + 26 * sc;
+        // Platz für Titel und bis zu fünf Legendenzeilen darunter freihalten
+        const legend = 12 * 0.9 + 12 * 1.9 + 5 * 12 * 1.4;
+        const free = r.y + r.h - (my + mh / 2 + 18 * sc) - legend;
+        const lr = Math.min(r.w * 0.17, r.h * 0.17, 80 * sc, Math.max(34, free / 2));
+        const lx = r.x + r.w - Math.max(lr, 55) - 14 * sc;
+        const ly = my + mh / 2 + lr + 18 * sc;
         if (ly + lr < r.y + r.h - 4) {
           const items = lensItems(cp, v, 12);
           g.save();
@@ -728,9 +728,11 @@ export default defineSimulation({
           g.stroke();
           g.restore();
           drawIonLens(g, { cx: lx, cy: ly, r: lr, items, theme: th, phase, moving: !prefersReducedMotion(), tint: sol, labels: { field: ctx.t('lensTitle') } });
-          const fs = Math.max(10, Math.min(12, lr * 0.15));
+          const fs = Math.max(11, Math.min(12, lr * 0.15));
           const legendW = Math.min(r.w * 0.5, lr * 2.6);
-          const lgX = Math.max(r.x + 4, lx + lr - legendW);
+          g.font = `700 ${fs}px ${th.font}`;
+          // die Überschrift darf nicht über den Rand laufen
+          const lgX = Math.max(r.x + 4, Math.min(lx + lr - legendW, r.x + r.w - g.measureText(ctx.t('lensTitle')).width - 6));
           const titleY = ly + lr + fs * 0.9;
           g.save();
           g.font = `700 ${fs}px ${th.font}`;
@@ -743,11 +745,11 @@ export default defineSimulation({
           const hgt = drawLensLegend(g, { x: lgX, y: legY, w: legendW, items, theme: th, fs, fmt: num });
           if (r.w >= 400 && legY + hgt + fs * 4.2 < r.y + r.h) {
             g.save();
-            g.font = `500 ${Math.max(9, fs - 1)}px ${th.font}`;
+            g.font = `500 ${Math.max(11, fs - 1)}px ${th.font}`;
             g.fillStyle = th.muted;
             g.textAlign = 'left';
             g.textBaseline = 'top';
-            wrapText(ctx.t('lensNote'), lgX, legY + hgt + 2, legendW, Math.max(9, fs - 1) * 1.3);
+            wrapText(ctx.t('lensNote'), lgX, legY + hgt + 2, legendW, Math.max(11, fs - 1) * 1.3);
             g.restore();
           }
         }
@@ -765,7 +767,7 @@ export default defineSimulation({
     }
 
     /** Foto des Leitfähigkeitsmessgeräts: Messwert in die leere Anzeige, Kabel an die Buchse rechts. */
-    function drawMeterPhoto(img: CanvasImageSource, x: number, y: number, w: number, h: number, value: string, unit: string, label: string): { minus: { x: number; y: number }; plus: { x: number; y: number } } {
+    function drawMeterPhoto(img: CanvasImageSource, x: number, y: number, w: number, h: number, value: string, unit: string): { minus: { x: number; y: number }; plus: { x: number; y: number } } {
       const g = surface.g;
       const left = x - w / 2;
       const top = y - h / 2;
@@ -780,25 +782,23 @@ export default defineSimulation({
       g.textBaseline = 'middle';
       g.textAlign = 'right';
       // Messwert und Einheit in einer Zeile (rechtsbündig): beide Größen schrumpfen gemeinsam, bis die Zeile in die Anzeige passt
-      let vs = dh * 0.5;
-      let us = Math.max(5.5, vs * 0.72);
+      let vs = dh * 0.6;
+      let us = Math.max(8, vs * 0.72);
       const wid = () => {
         g.font = `600 ${vs}px ${ctx.theme.font}`;
         const wv = g.measureText(value).width;
         g.font = `500 ${us}px ${ctx.theme.font}`;
         return { wv, wu: g.measureText(unit).width };
       };
-      while (vs > 6 && wid().wv + wid().wu + vs * 0.4 > dw - 10) {
+      while (vs > 6 && wid().wv + wid().wu + vs * 0.4 > dw - 20) {
         vs -= 0.5;
-        us = Math.max(5.5, vs * 0.72);
+        us = Math.max(8, vs * 0.72);
       }
       const { wu } = wid();
-      g.fillText(unit, dx + dw - 6, dy + dh * 0.52);
+      g.fillText(unit, dx + dw - 10, dy + dh * 0.52);
       g.font = `600 ${vs}px ${ctx.theme.font}`;
-      g.fillText(value, dx + dw - 6 - wu - vs * 0.4, dy + dh * 0.5);
+      g.fillText(value, dx + dw - 10 - wu - vs * 0.4, dy + dh * 0.5);
       g.restore();
-      // Name der Messgröße unter dem Gerät
-      subText(g, label, left + w * 0.3, top + h + 9, { size: Math.max(9, h * 0.13), family: ctx.theme.font, weight: 600, color: ctx.theme.text, halo: ctx.theme.bg, haloWidth: 3 });
       // Buchse rechts unten im Foto
       const sock = { x: left + w * (548 / 640), y: top + h * (255 / 384) };
       return { minus: { x: sock.x - 2, y: sock.y }, plus: { x: sock.x + 2, y: sock.y } };
@@ -850,7 +850,7 @@ export default defineSimulation({
     function drawLabChart(): void {
       const th = ctx.theme;
       const cp = params();
-      const xm = axisMax(cp);
+      const xm = Math.max(axisMax(cp), Math.min(CAPACITY, p.v));
       plot.begin();
       plot.grid();
       const list = labPoints();
@@ -912,23 +912,32 @@ export default defineSimulation({
       g.save();
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.font = `700 ${fs}px ${th.font}`;
-      g.fillStyle = th.series[0]!;
-      let y = wrapText(tr('unkTask', { n: p.un, s: sys().sample[ctx.lang], v: num(p.vs, 0) }), x, r.y + 36, maxW, fs * 1.35);
-      if (unkResult === 'bad') {
-        g.fillStyle = th.series[3]!;
-        g.font = `600 ${fs}px ${th.font}`;
-        wrapText(ctx.t('qBad'), x, y + 2, maxW, fs * 1.35);
-      } else if (unkResult) {
-        g.font = `800 ${fs + 3}px ${th.font}`;
-        g.fillStyle = unkResult.ok ? th.series[2]! : th.series[3]!;
-        y = wrapText(ctx.t(unkResult.ok ? 'qOk' : unkResult.off > 0 ? 'unkHigh' : 'unkLow'), x, y + 4, maxW, (fs + 3) * 1.3);
-        if (unkResult.ok) {
+      const text = (): number => {
+        g.font = `700 ${fs}px ${th.font}`;
+        g.fillStyle = th.series[0]!;
+        let y = wrapText(tr('unkTask', { n: p.un, s: sys().sample[ctx.lang], v: num(p.vs, 0) }), x, r.y + 36, maxW, fs * 1.35);
+        if (unkResult === 'bad') {
+          g.fillStyle = th.series[3]!;
           g.font = `600 ${fs}px ${th.font}`;
-          g.fillStyle = th.text;
-          wrapText(tr('unkSolution', { c: num(params().cs, 3) }), x, y, maxW, fs * 1.35);
+          y = wrapText(ctx.t('qBad'), x, y + 2, maxW, fs * 1.35);
+        } else if (unkResult) {
+          g.font = `800 ${fs + 3}px ${th.font}`;
+          g.fillStyle = unkResult.ok ? th.series[2]! : th.series[3]!;
+          y = wrapText(ctx.t(unkResult.ok ? 'qOk' : unkResult.off > 0 ? 'unkHigh' : 'unkLow'), x, y + 4, maxW, (fs + 3) * 1.3);
+          if (unkResult.ok) {
+            g.font = `600 ${fs}px ${th.font}`;
+            g.fillStyle = th.text;
+            y = wrapText(tr('unkSolution', { c: num(params().cs, 3) }), x, y, maxW, fs * 1.35);
+          }
         }
-      }
+        return y;
+      };
+      // zuerst unsichtbar messen, dann eine deckende Karte unterlegen
+      g.globalAlpha = 0;
+      const end = text();
+      g.globalAlpha = 1;
+      drawCard(g, { x: x - 8, y: r.y + 28, w: maxW + 16, h: end - r.y - 24 }, th, th.series[0]);
+      text();
       g.restore();
     }
 
@@ -975,7 +984,8 @@ export default defineSimulation({
       eqs.forEach((e, i) => {
         if (e > xm) return;
         plot.vline(e, { color: withAlpha(th.series[1]!, 0.5), width: 1.2, dash: [4, 4] });
-        plot.text(e, 0, eqs.length > 1 ? tr('ep2', { n: i + 1 }) : ctx.t('ep'), { color: th.series[1], size: 11, weight: 'bold', align: 'left', baseline: 'bottom', offset: [4, -4] });
+        // oben statt an der Achse: dort liegen Achsenname und Zahlen
+        plot.text(e, plot.toWorld(0, plot.rect.y)[1], eqs.length > 1 ? tr('ep2', { n: i + 1 }) : ctx.t('ep'), { color: th.series[1], size: 12, weight: 'bold', align: 'left', baseline: 'top', offset: [4, 6] });
       });
       if (p.fit) {
         const fit = fitBranches(pts, eqs, xm, cp.sys);
@@ -1216,7 +1226,9 @@ export default defineSimulation({
         plot.point(x, lam, { color: col, radius: 5.5 });
         // Name am rechten Ende der Kurve (schwache: oben am Anfang)
         const end = weak ? pts[Math.round(pts.length * 0.35)]! : pts[pts.length - 1]!;
-        plot.text(end[0], end[1], ELECTROLYTES[id].name[ctx.lang], { color: col, size: 12, weight: 'bold', align: weak ? 'left' : 'right', baseline: 'bottom', offset: weak ? [6, -4] : [-2, -6] });
+        // die Linien von KCl und NaCl liegen dicht: KCl darüber, NaCl darunter beschriften
+        const below = id === 'nacl';
+        plot.text(end[0], end[1], ELECTROLYTES[id].name[ctx.lang], { color: col, size: 12, weight: 'bold', align: weak ? 'left' : 'right', baseline: below ? 'top' : 'bottom', offset: weak ? [6, -4] : [-2, below ? 6 : -6] });
       });
       plot.vline(x, { color: withAlpha(th.muted, 0.7), width: 1.2, dash: [4, 4] });
       plot.axes();
@@ -1267,7 +1279,10 @@ export default defineSimulation({
         // Titel rechts oben; schmal ohne „Leitfähigkeit ·“, damit er die Achsenbeschriftung nicht überdeckt
         const kTitle = `${ctx.t('cmpK')} · ${sys().name[ctx.lang]}`;
         surface.g.font = `bold 12px ${th.font}`;
-        plot.text(xm, plot.toWorld(0, plot.rect.y)[1], surface.g.measureText(kTitle).width < plot.rect.w - 130 ? kTitle : sys().name[ctx.lang], { color: th.series[0], size: 12, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, 4] });
+        // passt er nicht neben die Achsenbeschriftung, rückt er eine Zeile tiefer
+        const room = plot.rect.w - 140;
+        const fitting = [kTitle, sys().name[ctx.lang]].find((t) => surface.g.measureText(t).width < room);
+        plot.text(xm, plot.toWorld(0, plot.rect.y)[1], fitting ?? sys().name[ctx.lang], { color: th.series[0], size: 12, weight: 'bold', align: 'right', baseline: 'top', offset: [-6, fitting ? 4 : 22] });
         plot.axes();
         plot.end();
         const n = cp.sys === 'baoh-h2so4' ? 120 : 240;
@@ -1307,8 +1322,10 @@ export default defineSimulation({
       g.font = `700 12px ${th.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
+      // lange Namen umbrechen, damit die Legende im Bild bleibt
+      const maxW = r.w - 90;
+      let y = r.y + 34;
       set.forEach((id, i) => {
-        const y = r.y + 34 + i * 18;
         g.strokeStyle = colors[i]!;
         g.lineWidth = 3;
         g.beginPath();
@@ -1316,7 +1333,17 @@ export default defineSimulation({
         g.lineTo(r.x + 76, y);
         g.stroke();
         g.fillStyle = colors[i]!;
-        g.fillText(SYSTEMS[id].name[ctx.lang], r.x + 82, y);
+        let line = '';
+        for (const word of SYSTEMS[id].name[ctx.lang].split(' ')) {
+          const next = line ? `${line} ${word}` : word;
+          if (g.measureText(next).width > maxW && line) {
+            g.fillText(line, r.x + 82, y);
+            y += 15;
+            line = word;
+          } else line = next;
+        }
+        g.fillText(line, r.x + 82, y);
+        y += 18;
       });
       g.restore();
     }
