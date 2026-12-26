@@ -1,5 +1,5 @@
-import { defineSimulation, drawCard, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { atomColor, drawCrystalSolid, drawDigitalBalance, drawSphere, formulaText, mixColor, parseFormula, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { atomColor, drawCrystalSolid, drawDigitalBalance, drawLabBench, drawModelStage, drawSphere, drawSphereLabel, formulaText, labelColorOn, mixColor, parseFormula, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import {
   amount,
   breakdown,
@@ -30,8 +30,19 @@ const UNIVERSE_YEARS = 1.38e10;
  */
 export default defineSimulation({
   id: 'stoffmenge',
-  layout: { aspect: 1.55, aspectNarrow: 0.62 },
-  images: { balance: 'digitalwaage.webp' },
+  layout: { aspect: 1.42, aspectNarrow: 0.56 },
+  images: {
+    balance: 'digitalwaage.webp',
+    bench: 'labortisch.webp',
+    eisen: 'probe-eisen.webp',
+    kupfer: 'probe-kupfer.webp',
+    aluminium: 'probe-aluminium.webp',
+    gold: 'probe-gold.webp',
+    kohlenstoff: 'probe-graphit.webp',
+    schwefel: 'probe-schwefel.webp',
+    kochsalz: 'probe-kochsalz.webp',
+    zucker: 'probe-zucker.webp',
+  },
   params: [
     {
       key: 'mode',
@@ -176,6 +187,46 @@ export default defineSimulation({
       return w > maxW ? Math.max(8, Math.floor((size * maxW) / w)) : size;
     }
 
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? Math.max(11, fitSize(s, o.size ?? 13, 700, o.maxW)) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
+    /** Bühne links (schmal: oben) und Rechenkarte daneben */
+    function split(W: number, H: number, wide: number, tall: number): { lab: Rect; card: Rect } {
+      const pad = 8;
+      if (W < 600) {
+        const h = Math.round(H * tall) - pad;
+        return { lab: { x: pad, y: pad, w: W - 2 * pad, h }, card: { x: pad, y: pad + h + 10, w: W - 2 * pad, h: H - h - 10 - 2 * pad } };
+      }
+      const w = Math.round(W * wide) - pad;
+      return { lab: { x: pad, y: pad, w, h: H - 2 * pad }, card: { x: pad + w + 12, y: pad, w: W - w - 12 - 2 * pad, h: H - 2 * pad } };
+    }
+
     const fText = (f: string) => {
       try {
         return formulaText(f);
@@ -241,7 +292,10 @@ export default defineSimulation({
       g.save();
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
-      g.fillStyle = t.dark ? '#0f1520' : '#f7f9fc';
+      const back = g.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R);
+      back.addColorStop(0, t.dark ? '#26364c' : '#ffffff');
+      back.addColorStop(1, t.dark ? '#0f1827' : '#d7e4f2');
+      g.fillStyle = back;
       g.fill();
       g.clip();
       const rand = rnd(5);
@@ -276,8 +330,8 @@ export default defineSimulation({
       }
       g.restore();
       g.save();
-      g.strokeStyle = withAlpha(t.text, 0.55);
-      g.lineWidth = 3;
+      g.strokeStyle = t.dark ? '#7d8da3' : '#8794a6';
+      g.lineWidth = 5;
       g.beginPath();
       g.arc(cx, cy, R, 0, Math.PI * 2);
       g.stroke();
@@ -306,6 +360,15 @@ export default defineSimulation({
         g.lineTo(x + w / 2, y - h);
         g.stroke();
         g.restore();
+        return;
+      }
+      const img = image(s.id);
+      if (img) {
+        // Foto der Probe: Kantenlänge wächst mit der dritten Wurzel der Masse
+        const iw = maxW * (0.3 + 0.7 * frac);
+        const ih = (iw * img.height) / img.width;
+        // Die Dateien haben unten etwas Rand
+        g.drawImage(img, x - iw / 2, y - ih * 0.8, iw, ih);
         return;
       }
       // Haufen aus Körnern (bzw. Kristallen)
@@ -343,14 +406,32 @@ export default defineSimulation({
       const s = substanceById(p.stoff);
       const a = amount(s, p.m);
       const narrow = W < 600;
-      const lab: Rect = narrow ? { x: 0, y: 0, w: W, h: H * 0.42 } : { x: 0, y: 0, w: W * 0.45, h: H };
-      const card: Rect = narrow ? { x: 12, y: H * 0.42 + 4, w: W - 24, h: H * 0.58 - 14 } : { x: W * 0.45 + 6, y: 16, w: W * 0.55 - 22, h: H - 32 };
+      const { lab, card } = split(W, H, 0.48, 0.45);
+      const title = `${s.name[lang()]} (${fText(s.formula)})`;
 
-      // Waage mit Probe
-      const bw = Math.min(lab.w * 0.8, narrow ? 190 : 250);
+      // Waage mit Probe auf dem Labortisch
+      g.save();
+      const bw = Math.min(lab.w * (narrow ? 0.56 : 0.78), 300);
       const bh = bw * 0.5;
-      const floor = lab.y + lab.h - 12;
-      const bx = narrow ? lab.x + lab.w * 0.3 : lab.x + lab.w / 2;
+      const floor = lab.y + lab.h - 14;
+      bench(lab, floor - bh * 0.42);
+      const bx = narrow ? lab.x + bw / 2 + 10 : lab.x + lab.w * 0.46;
+      // Lupe hinter der Waage
+      const zr = narrow ? Math.min(lab.h * 0.32, lab.w * 0.22) : Math.min(lab.w * 0.3, (lab.h - bh - 70) / 2);
+      const zx = narrow ? lab.x + lab.w - zr - 12 : lab.x + lab.w - zr - 16;
+      const zy = narrow ? lab.y + lab.h * 0.44 : lab.y + zr + 20;
+      const pan = { x: bx, y: floor - bh * 0.84 };
+      const cone = g.createLinearGradient(pan.x, pan.y, zx, zy);
+      cone.addColorStop(0, withAlpha(t.series[0]!, 0.4));
+      cone.addColorStop(1, withAlpha(t.series[0]!, 0.1));
+      g.fillStyle = cone;
+      const dir = Math.atan2(zy - pan.y, zx - pan.x);
+      g.beginPath();
+      g.moveTo(pan.x, pan.y - 6);
+      g.lineTo(zx + Math.cos(dir + Math.PI / 2) * zr, zy + Math.sin(dir + Math.PI / 2) * zr);
+      g.lineTo(zx + Math.cos(dir - Math.PI / 2) * zr, zy + Math.sin(dir - Math.PI / 2) * zr);
+      g.closePath();
+      g.fill();
       const bal = drawDigitalBalance(g, {
         x: bx - bw / 2,
         y: floor - bh,
@@ -360,34 +441,18 @@ export default defineSimulation({
         image: ctx.images.get('balance'),
         value: `${num(lang(), p.m, p.m < 100 ? 2 : 1)} g`,
       });
-      const frac = Math.min(1, Math.log10(1 + p.m) / Math.log10(501));
-      drawSample(s, bal.pan.x, bal.pan.y, bal.panWidth * 0.95, frac);
-
-      // Lupe
-      const zr = narrow ? Math.min(lab.h * 0.3, 62) : Math.min(lab.w * 0.24, 78);
-      const zx = narrow ? lab.x + lab.w * 0.76 : bx + bw * 0.22;
-      const zy = narrow ? lab.y + lab.h * 0.45 : floor - bh - zr - 58;
-      g.save();
-      g.strokeStyle = withAlpha(t.muted, 0.6);
-      g.setLineDash([4, 4]);
-      g.beginPath();
-      g.moveTo(bal.pan.x, bal.pan.y - 10);
-      g.lineTo(zx - zr * 0.5, zy + zr * 0.87);
-      g.stroke();
-      g.restore();
+      const frac = Math.cbrt(Math.min(1, p.m / 500));
+      drawSample(s, bal.pan.x, bal.pan.y + 3, bal.panWidth * 0.9, frac);
       drawZoom(s, zx, zy, zr);
-      text(tx('stark vergrößert', 'hugely magnified'), zx, zy - zr - 8, { align: 'center', size: 11, color: t.muted });
-      text(`${s.name[lang()]} (${fText(s.formula)})`, narrow ? lab.x + 14 : lab.x + lab.w / 2, narrow ? lab.y + 20 : lab.y + 28, {
-        align: narrow ? 'left' : 'center',
-        size: narrow ? 14 : 16,
-        weight: 700,
-      });
+      pill(tx('stark vergrößert', 'hugely magnified'), zx, zy + zr + (narrow ? 14 : 4), { size: 12, color: t.muted });
+      pill(title, lab.x + 10, lab.y + 22, { size: narrow ? 15 : 17, align: 'left', maxW: narrow ? lab.w - 30 : lab.w - 2 * zr - 50 });
+      g.restore();
 
       // Rechenkarte
       drawCard(g, card, t, t.series[0]);
-      const pad = narrow ? 12 : 18;
-      const fs = narrow ? 12.5 : 14;
-      const lh = narrow ? 19 : 22;
+      const pad = narrow ? 14 : 18;
+      const fs = narrow ? 13 : 14;
+      const lh = Math.min(34, Math.max(19, card.h / (narrow ? 17 : 14.5)));
       const maxW = card.w - 2 * pad;
       let y = card.y + pad + fs;
       const pn = PARTICLE_NAME[s.kind][lang()];
@@ -410,7 +475,8 @@ export default defineSimulation({
         text(r.head, card.x + pad, y, { size: fs - 1, weight: 700, color: r.color });
         y += lh * 0.95;
         const size = fitSize(r.body, fs + 1, 600, maxW);
-        text(r.body, card.x + pad, y, { size, weight: 600 });
+        // Formelzeile mit echtem Index (N_A)
+        subText(g, r.body, card.x + pad, y, { size, family: t.font, weight: 600, color: t.text, align: 'left' });
         y += lh * 1.25;
       }
       // Einordnung
@@ -444,84 +510,105 @@ export default defineSimulation({
     /* Ansicht: 1 mol im Vergleich                                     */
     /* -------------------------------------------------------------- */
 
-    function drawCube(x: number, y: number, a: number, color: string, liquid: boolean, sel: boolean, id: string): void {
+    function drawCube(x: number, y: number, a: number, color: string, liquid: boolean, id: string): void {
       const g = surface.g;
       const t = th();
       // Körper im Stil „Glossy 3D“; Kantenlänge a bleibt das Maß für das Volumen
       const kind = id === 'kochsalz' || id === 'nacl' ? 'salt' : id === 'zucker' ? 'sugar' : 'cube';
       g.save();
       g.globalAlpha = liquid ? 0.8 : 1;
-      drawCrystalSolid(g, { kind, x, y: y - a * 0.7, size: a, theme: t, color, shadow: true, seed: 4 + id.length });
+      drawCrystalSolid(g, { kind, x, y: y - a * 0.7, size: a, theme: t, color, shadow: false, seed: 4 + id.length });
       g.restore();
-      if (sel) {
-        g.save();
-        g.strokeStyle = t.series[0]!;
-        g.lineWidth = 2;
-        roundRect(g, x - a * 0.78, y - a * 1.42, a * 1.56, a * 1.5, 6);
-        g.stroke();
-        g.restore();
-      }
     }
 
     function drawOneMol(W: number, H: number): void {
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const cols = narrow ? 2 : 5;
-      const rowsN = Math.ceil(SUBSTANCES.length / cols);
-      const top = narrow ? 52 : 58;
-      const foot = 30;
-      const tw = (W - 24) / cols;
+      const card: Rect = { x: 8, y: 8, w: W - 16, h: H - 16 };
+      drawCard(g, card, t, t.series[0]);
       const title = tx('Je 1 mol = 6,022 · 10²³ Teilchen', 'Each 1 mol = 6.022 · 10²³ particles');
-      text(title, W / 2, narrow ? 24 : 28, { align: 'center', size: fitSize(title, narrow ? 15 : 18, 700, W - 24), weight: 700 });
+      text(title, W / 2, narrow ? 32 : 36, { align: 'center', size: fitSize(title, narrow ? 17 : 20, 700, W - 40), weight: 700 });
       const sub = narrow
         ? tx('gleiche Teilchenzahl, andere Masse und Größe', 'same number of particles, different mass and size')
         : tx('gleiche Teilchenzahl – aber verschiedene Masse und verschiedenes Volumen', 'same number of particles – but different mass and volume');
-      text(sub, W / 2, narrow ? 43 : 48, { align: 'center', size: fitSize(sub, narrow ? 11 : 12.5, 500, W - 24), weight: 500, color: t.muted });
-      const labelH = narrow ? 44 : 48;
+      text(sub, W / 2, narrow ? 51 : 56, { align: 'center', size: fitSize(sub, narrow ? 12 : 13, 500, W - 32), weight: 500, color: t.muted });
       const sideOf = (s: Substance) => Math.cbrt(molarMassOf(s) / s.density);
-      const rowMax = Array.from({ length: rowsN }, (_, r) => Math.max(...SUBSTANCES.slice(r * cols, r * cols + cols).map(sideOf)));
-      const maxSide = Math.max(...rowMax);
-      const avail = H - top - foot - rowsN * (labelH + 14);
-      const pxPerCm = Math.min((tw * 0.8) / 1.35 / maxSide, avail / (1.3 * rowMax.reduce((a, b) => a + b, 0)));
-      const rowY: number[] = [];
-      let yy = top + Math.max(0, (avail - 1.3 * pxPerCm * rowMax.reduce((a, b) => a + b, 0)) / 2);
-      for (const m of rowMax) {
-        rowY.push(yy);
-        yy += m * pxPerCm * 1.3 + labelH + 14;
-      }
-      SUBSTANCES.forEach((s, i) => {
-        const cx = 12 + (i % cols) * tw + tw / 2;
-        const ri = Math.floor(i / cols);
-        const y0 = rowY[ri]!;
-        const rh = rowMax[ri]! * pxPerCm * 1.3 + labelH + 14;
-        const base = y0 + rh - labelH;
-        const M = molarMassOf(s);
-        const V = M / s.density;
-        const a = Math.cbrt(V) * pxPerCm;
-        const sel = s.id === p.stoff;
-        if (sel) {
-          g.save();
-          g.fillStyle = withAlpha(t.series[0]!, t.dark ? 0.16 : 0.08);
-          roundRect(g, cx - tw / 2 + 3, y0 + 2, tw - 6, rh - 4, 10);
-          g.fill();
-          g.restore();
-        }
-        drawCube(cx, base, a, s.color, s.liquid, sel, s.id);
-        const nm = `${s.name[lang()].replace(/ \(.*\)$/, '')} ${fText(s.formula)}`;
-        text(nm, cx, base + 16, { align: 'center', size: fitSize(nm, narrow ? 12 : 12.5, 700, tw - 8), weight: 700 });
-        const core = `${num(lang(), M, 1)} g · ${num(lang(), V, V < 10 ? 1 : 0)} cm³`;
-        const liq = s.liquid ? tx('(flüssig)', '(liquid)') : '';
-        // „(flüssig)“ in eine eigene Zeile, wenn es sonst in den Nachbarn läuft
-        const oneLine = liq ? `${core} ${liq}` : core;
-        const split = liq !== '' && fitSize(oneLine, 11, 500, tw - 8) < 11;
-        const l2 = split ? core : oneLine;
-        text(l2, cx, base + 32, { align: 'center', size: fitSize(l2, narrow ? 11 : 11.5, 500, tw - 8), weight: 500, color: t.muted });
-        if (split) text(liq, cx, base + 46, { align: 'center', size: 11, weight: 500, color: t.muted });
+      // Reihen unterschiedlich voll: So bleibt für den großen Zuckerwürfel Platz und der Maßstab wird größer
+      const rows = (narrow ? [5, 4, 1] : [5, 5]).map((n, k, all) => {
+        const from = all.slice(0, k).reduce((q, v) => q + v, 0);
+        return SUBSTANCES.slice(from, from + n);
+      });
+      const left = card.x + 8;
+      const width = card.w - 16;
+      const top = narrow ? 62 : 70;
+      const labelH = 52;
+      const boardH = 9;
+      const minW = narrow ? Math.min(62, width / 5.3) : 92;
+      const avail = card.y + card.h - 12 - top - rows.length * (labelH + boardH);
+      const tall = rows.map((row) => Math.max(...row.map(sideOf)));
+      /** Breiten einer Reihe beim Maßstab k: mindestens so breit wie die Beschriftung */
+      const widths = (row: Substance[], k: number) => row.map((s) => Math.max(minW, sideOf(s) * 1.5 * k));
+      let pxPerCm = avail / (1.38 * tall.reduce((q, v) => q + v, 0));
+      while (pxPerCm > 6 && rows.some((row) => widths(row, pxPerCm).reduce((q, v) => q + v, 0) > width)) pxPerCm -= 0.25;
+      const spare = Math.max(0, avail - 1.38 * pxPerCm * tall.reduce((q, v) => q + v, 0)) / rows.length;
+      let yy = top;
+      rows.forEach((row, ri) => {
+        const base = yy + spare + tall[ri]! * pxPerCm * 1.38;
+        // Regalbrett
+        const wood = g.createLinearGradient(0, base - 2, 0, base + boardH);
+        wood.addColorStop(0, t.dark ? '#a88058' : '#e2b482');
+        wood.addColorStop(1, t.dark ? '#6d4d30' : '#b98452');
+        g.save();
+        g.fillStyle = withAlpha('#000000', t.dark ? 0.35 : 0.1);
+        g.fillRect(left + 4, base + boardH - 1, width - 8, 5);
+        g.fillStyle = wood;
+        roundRect(g, left, base - 2, width, boardH, 3);
+        g.fill();
+        g.restore();
+        const ws = widths(row, pxPerCm);
+        const add = (width - ws.reduce((q, v) => q + v, 0)) / row.length;
+        let x = left;
+        row.forEach((s, i) => {
+          const tw = ws[i]! + add;
+          const cx = x + tw / 2;
+          x += tw;
+          const M = molarMassOf(s);
+          const V = M / s.density;
+          const a = Math.cbrt(V) * pxPerCm;
+          if (s.id === p.stoff) {
+            g.save();
+            g.fillStyle = withAlpha(t.series[0]!, t.dark ? 0.2 : 0.1);
+            const sw = Math.min(tw - 4, Math.max(tw > 116 ? 136 : minW, a * 1.7));
+            const sy = base + 2 - a * 1.5 - 6;
+            roundRect(g, cx - sw / 2, sy, sw, base + boardH + labelH - 4 - sy, 10);
+            g.fill();
+            g.strokeStyle = t.series[0]!;
+            g.lineWidth = 2;
+            g.stroke();
+            g.restore();
+          }
+          drawCube(cx, base - a * 0.05, a, s.color, s.liquid, s.id);
+          const name = s.name[lang()].replace(/ \(.*\)$/, '');
+          const f = fText(s.formula);
+          const one = `${name} ${f}`;
+          const mass = `${num(lang(), M, 1)} g`;
+          const vol = `${num(lang(), V, V < 10 ? 1 : 0)} cm³${s.liquid ? tx(' (fl.)', ' (liq.)') : ''}`;
+          const y1 = base + boardH + 15;
+          const wide = tw > 116;
+          text(wide ? one : name, cx, y1, { align: 'center', size: fitSize(wide ? one : name, 13, 700, tw - 4), weight: 700 });
+          if (wide) {
+            text(`${mass} · ${vol}`, cx, y1 + 16, { align: 'center', size: fitSize(`${mass} · ${vol}`, 12.5, 500, tw - 4), weight: 500, color: t.muted });
+          } else {
+            text(mass, cx, y1 + 15, { align: 'center', size: 12, weight: 600 });
+            text(vol, cx, y1 + 29, { align: 'center', size: fitSize(vol, 12, 500, tw - 2), weight: 500, color: t.muted });
+          }
+        });
+        yy = base + boardH + labelH;
       });
       // Maßstab 1 cm
-      const sx = 16;
-      const sy = H - 12;
+      const sx = card.x + 16;
+      const sy = narrow ? yy - labelH - boardH - 10 : card.y + 28;
       g.save();
       g.strokeStyle = t.text;
       g.lineWidth = 1.5;
@@ -532,7 +619,7 @@ export default defineSimulation({
       g.lineTo(sx + pxPerCm, sy - 4);
       g.stroke();
       g.restore();
-      text('1 cm', sx + pxPerCm + 6, sy, { size: 11, color: t.muted });
+      text('1 cm', sx + pxPerCm + 6, sy, { size: 12, color: t.muted });
     }
 
     /* -------------------------------------------------------------- */
@@ -543,9 +630,10 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const narrow = W < 600;
-      const pad = narrow ? 14 : 28;
       const b = breakdown(p.f);
       if (!b.ok) {
+        const pad = narrow ? 24 : 36;
+        drawCard(g, { x: 8, y: 8, w: W - 16, h: H - 16 }, t, t.series[3]);
         g.font = `600 ${narrow ? 14 : 16}px ${t.font}`;
         g.fillStyle = t.series[3]!;
         g.textAlign = 'left';
@@ -554,108 +642,130 @@ export default defineSimulation({
         return;
       }
       const f = fText(p.f.trim());
+      const gap = 10;
+      const barCard: Rect = { x: 8, y: H - 8 - 92, w: W - 16, h: 92 };
+      const stage: Rect = narrow ? { x: 8, y: 8, w: W - 16, h: Math.round(H * 0.4) } : { x: 8, y: 8, w: Math.round(W * 0.42), h: barCard.y - gap - 8 };
+      const card: Rect = narrow ? { x: 8, y: stage.y + stage.h + gap, w: W - 16, h: barCard.y - 2 * gap - stage.y - stage.h } : { x: stage.x + stage.w + 12, y: 8, w: W - stage.x - stage.w - 20, h: stage.h };
+
+      // Bühne: alle Atome eines Teilchens (einer Formeleinheit) als große Kugeln, nach Element sortiert
+      drawModelStage(g, stage, t, t.series[0]!);
       const head = `M(${f}) = ${num(lang(), b.M, 2)} g/mol`;
-      text(head, pad, pad + 22, { size: fitSize(head, narrow ? 20 : 26, 800, W - 2 * pad), weight: 800, color: t.series[0] });
+      text(head, stage.x + stage.w / 2, stage.y + 34, { align: 'center', size: fitSize(head, narrow ? 21 : 23, 800, stage.w - 28), weight: 800, color: t.series[0] });
+      const total = b.rows.reduce((q, r) => q + r.count, 0);
+      const list: { sym: string; k: number }[] = [];
+      for (const r of b.rows) for (let k = 0; k < Math.min(r.count, 80); k++) list.push({ sym: r.symbol, k: r.symbol === 'H' ? 0.72 : 1 });
+      const area: Rect = { x: stage.x + 16, y: stage.y + 50, w: stage.w - 32, h: stage.h - 86 };
+      let cell = 0;
+      let cols = 1;
+      for (let c = 1; c <= Math.min(list.length, 16); c++) {
+        const q = Math.min(area.w / c, area.h / Math.ceil(list.length / c), 92);
+        if (q > cell) {
+          cell = q;
+          cols = c;
+        }
+      }
+      if (total <= 80) {
+        const n = Math.ceil(list.length / cols);
+        const y0 = area.y + (area.h - n * cell) / 2;
+        list.forEach((it, i) => {
+          const row = Math.floor(i / cols);
+          const inRow = row === n - 1 ? list.length - row * cols : cols;
+          const x = area.x + area.w / 2 + ((i % cols) - (inRow - 1) / 2) * cell;
+          const y = y0 + (row + 0.5) * cell;
+          const rr = cell * 0.44 * it.k;
+          const c = atomColor(colors, it.sym);
+          drawSphere(g, x, y, rr, c, { dark: t.dark });
+          if (rr >= 11) drawSphereLabel(g, it.sym, x, y, rr, c, t);
+        });
+      }
+      const cap = total <= 80 ? tx('Atome in einem Teilchen', 'atoms in one particle') : tx(`${total} Atome in einem Teilchen`, `${total} atoms in one particle`);
+      text(cap, stage.x + stage.w / 2, stage.y + stage.h - 14, { align: 'center', size: 13, weight: 600, color: t.muted });
 
       // Tabelle
-      const top = pad + 48;
-      const tw = Math.min(W - 2 * pad, narrow ? W : 520);
-      const colX = narrow ? [0, 0.2, 0.36, 0.64].map((c) => pad + c * tw) : [0, 0.32, 0.47, 0.72].map((c) => pad + c * tw);
-      const lh = narrow ? 22 : 26;
-      const fs = narrow ? 12 : 14;
-      const heads = [tx('Element', 'Element'), tx('Anzahl', 'Count'), tx('Atommasse', 'Atomic mass'), tx('Anteil an M', 'Share of M')];
-      heads.forEach((h, i) => text(h, i === 3 ? pad + tw : colX[i]!, top, { size: fs - 1, weight: 700, color: t.muted, align: i === 3 ? 'right' : 'left' }));
-      g.save();
-      g.strokeStyle = withAlpha(t.muted, 0.35);
-      g.beginPath();
-      g.moveTo(pad, top + 7);
-      g.lineTo(pad + tw, top + 7);
-      g.stroke();
-      g.restore();
-      let y = top + lh;
+      drawCard(g, card, t, t.series[2]);
+      const pad = card.x + 14;
+      const tw = card.w - 28;
       const rows = b.rows.slice(0, 8);
+      const lines = rows.length + (b.rows.length > rows.length ? 1 : 0);
+      const lh = Math.max(19, Math.min(narrow ? 46 : 74, (card.h - 40) / (lines + 1.2)));
+      const top = card.y + 24;
+      const colX = (narrow ? [0, 0.18, 0.35] : [0, 0.36, 0.5]).map((c) => pad + c * tw);
+      const fs = narrow ? 13 : 14;
+      const heads = [tx('Element', 'Element'), tx('Anzahl', 'Count'), tx('Atommasse', 'Atomic mass'), narrow ? tx('Anteil', 'Share') : tx('Anteil an M', 'Share of M')];
+      heads.forEach((h, i) => text(h, i === 3 ? pad + tw : colX[i]!, top, { size: 12.5, weight: 700, color: t.muted, align: i === 3 ? 'right' : 'left' }));
+      const rule = (x: number, y: number, a: number) => {
+        g.save();
+        g.strokeStyle = withAlpha(t.text, a);
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(pad + tw, y);
+        g.stroke();
+        g.restore();
+      };
+      rule(pad, top + 8, 0.2);
+      let y = top + 8 + lh * 0.7;
       for (const r of rows) {
         const c = atomColor(colors, r.symbol);
-        drawSphere(g, colX[0]! + 7, y - fs * 0.35, 7, c, { dark: t.dark });
+        const br = Math.min(narrow ? 13 : 17, lh * 0.38);
+        drawSphere(g, colX[0]! + br, y - fs * 0.35, br, c, { dark: t.dark });
         const nm = narrow ? r.symbol : `${r.symbol}  ${r.name[lang()]}`;
-        text(nm, colX[0]! + 20, y, { size: fs, weight: 700 });
+        text(nm, colX[0]! + br * 2 + 6, y, { size: fitSize(nm, fs, 700, colX[1]! - colX[0]! - br * 2 - 10), weight: 700 });
         text(`${r.count}`, colX[1]!, y, { size: fs });
         text(`${num(lang(), r.M, 2)} u`, colX[2]!, y, { size: fs });
         const prod = `${r.count} · ${num(lang(), r.M, 2)} = ${num(lang(), r.total, 2)}`;
-        text(prod, pad + tw, y, { align: 'right', size: fitSize(prod, fs, 600, pad + tw - colX[3]! + 10) });
+        text(prod, pad + tw, y, { align: 'right', size: fitSize(prod, fs, 600, pad + tw - colX[2]! - 62) });
         y += lh;
       }
       if (b.rows.length > rows.length) {
         text('…', colX[0]!, y, { size: fs, color: t.muted });
         y += lh;
       }
-      g.save();
-      g.strokeStyle = withAlpha(t.text, 0.5);
-      g.beginPath();
-      g.moveTo(pad + tw * 0.55, y - lh + 8);
-      g.lineTo(pad + tw, y - lh + 8);
-      g.stroke();
-      g.restore();
+      rule(pad + tw * 0.45, y - lh * 0.6, 0.5);
       const sum = `${tx('Summe', 'Sum')}: ${num(lang(), b.M, 2)} g/mol`;
-      text(sum, pad + tw, y, { align: 'right', size: fitSize(sum, fs, 800, tw * 0.6), weight: 800 });
-      y += lh * 1.1;
+      text(sum, pad + tw, y + 2, { align: 'right', size: fitSize(sum, fs + 1, 800, tw * 0.8), weight: 800 });
 
       // Massenanteile als Balken
-      const barW = Math.min(W - 2 * pad, 640);
-      const barH = narrow ? 26 : 30;
-      text(tx('Massenanteile', 'Mass fractions'), pad, y, { size: fs - 1, weight: 700, color: t.muted });
-      y += 8;
-      let x = pad;
+      drawCard(g, barCard, t, t.series[4]);
+      text(tx('Massenanteile', 'Mass fractions'), barCard.x + 14, barCard.y + 21, { size: 13, weight: 700, color: t.muted });
+      const bx = barCard.x + 14;
+      const barW = barCard.w - 28;
+      const by = barCard.y + 31;
+      const barH = 34;
+      let x = bx;
       const small: { x: number; t: string }[] = [];
+      g.save();
+      roundRect(g, bx, by, barW, barH, 9);
+      g.clip();
       for (const r of b.rows) {
         const w = (r.total / b.M) * barW;
-        g.save();
-        g.fillStyle = atomColor(colors, r.symbol);
-        g.fillRect(x, y, w, barH);
-        g.strokeStyle = t.bg;
-        g.lineWidth = 1.5;
-        g.strokeRect(x, y, w, barH);
-        g.restore();
-        const pct = `${r.symbol} ${num(lang(), (100 * r.total) / b.M, 1)} %`;
-        if (w > 64) {
-          const light = ['H', 'Na', 'Cl', 'S', 'F', 'Al', 'Mg', 'Ca'].includes(r.symbol);
-          text(pct, x + w / 2, y + barH / 2 + 1, { align: 'center', base: 'middle', size: narrow ? 11 : 12, weight: 700, color: light && !t.dark ? '#1b1f24' : '#ffffff' });
-        } else if (w > 2) {
-          small.push({ x: x + w / 2, t: pct });
+        const c = atomColor(colors, r.symbol);
+        g.fillStyle = c;
+        g.fillRect(x, by, w, barH);
+        const shine = g.createLinearGradient(0, by, 0, by + barH);
+        shine.addColorStop(0, 'rgba(255,255,255,0.3)');
+        shine.addColorStop(0.45, 'rgba(255,255,255,0)');
+        shine.addColorStop(1, 'rgba(0,0,0,0.14)');
+        g.fillStyle = shine;
+        g.fillRect(x, by, w, barH);
+        if (x > bx) {
+          g.fillStyle = t.dark ? '#141b26' : '#ffffff';
+          g.fillRect(x - 1, by, 2, barH);
         }
+        const pct = `${r.symbol} ${num(lang(), (100 * r.total) / b.M, 1)} %`;
+        if (w > 72) text(pct, x + w / 2, by + barH / 2 + 1, { align: 'center', base: 'middle', size: 13.5, weight: 750, color: labelColorOn(c, t) });
+        else if (w > 2) small.push({ x: x + w / 2, t: pct });
         x += w;
       }
+      g.restore();
       // schmale Anteile unter dem Balken beschriften
       let lastEnd = -Infinity;
-      let row = 0;
       for (const q of small) {
-        g.font = `600 11px ${t.font}`;
+        g.font = `650 12px ${t.font}`;
         const w = g.measureText(q.t).width;
-        q.x = Math.min(W - pad - w / 2, Math.max(pad + w / 2, q.x));
-        row = q.x - w / 2 < lastEnd + 6 ? row + 1 : 0;
-        text(q.t, q.x, y + barH + 14 + row * 13, { align: 'center', size: 11, weight: 600, color: t.muted });
-        lastEnd = q.x + w / 2;
-      }
-      y += barH + 22 + (small.length ? 14 + row * 13 : 0);
-
-      // Ein Teilchen: die Atome einzeln
-      const total = b.rows.reduce((s, r) => s + r.count, 0);
-      if (y < H - 30 && total <= 60) {
-        text(tx('Atome in einem Teilchen:', 'Atoms in one particle:'), pad, y, { size: fs - 1, weight: 700, color: t.muted });
-        y += 16;
-        const r0 = Math.max(7, Math.min(11, (W - 2 * pad) / (total * 2.4 + 2)));
-        let ax = pad + r0;
-        let ay = y + r0;
-        for (const r of b.rows)
-          for (let k = 0; k < r.count; k++) {
-            if (ax > W - pad - r0) {
-              ax = pad + r0;
-              ay += r0 * 2.4;
-            }
-            if (ay > H - r0) break;
-            drawSphere(g, ax, ay, r.symbol === 'H' ? r0 * 0.75 : r0, atomColor(colors, r.symbol), { dark: t.dark });
-            ax += r0 * 2.3;
-          }
+        const cx = Math.max(lastEnd + 8 + w / 2, Math.min(bx + barW - w / 2, Math.max(bx + w / 2, q.x)));
+        if (cx + w / 2 > bx + barW + 4) break;
+        text(q.t, cx, by + barH + 17, { align: 'center', size: 12, weight: 650, color: t.muted });
+        lastEnd = cx + w / 2;
       }
     }
 

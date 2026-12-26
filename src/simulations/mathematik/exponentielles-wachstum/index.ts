@@ -743,8 +743,9 @@ export default defineSimulation({
       plot.axes();
       const span = S();
       if (scenario() === 'seerosen') {
-        plot.hline(Y(POND), { color: theme.series[2], width: 1.5, dash: [6, 5] });
-        plot.text(span, Y(POND), ctx.t('full'), { color: theme.series[2], size: 12, align: 'right', offset: [-6, -10], weight: '600' });
+        // Linie und Beschriftung beginnen an der Achse: links ist die Kurve noch weit darunter
+        plot.segment([0, Y(POND)], [span, Y(POND)], { color: theme.series[2], width: 1.5, dash: [6, 5] });
+        plot.text(0, Y(POND), `${ctx.t('full')} (${fmt.num(POND, 0)} m²)`, { color: theme.series[2], size: 12, align: 'left', offset: [10, -11], weight: '600' });
       }
       // Verdopplungs- bzw. Halbwertszeit als Treppe
       const tc = characteristicTime(P());
@@ -755,7 +756,9 @@ export default defineSimulation({
           const v1 = v0 * factor;
           plot.segment([k * tc, Y(v0)], [(k + 1) * tc, Y(v0)], { color: theme.series[4], width: 1.5, dash: [4, 4] });
           plot.segment([(k + 1) * tc, Y(v0)], [(k + 1) * tc, Y(v1)], { color: theme.series[4], width: 1.5, dash: [4, 4] });
-          if (k < 4) plot.text((k + 1) * tc, (Y(v0) + Y(v1)) / 2, ctx.t(P() > 0 ? 'times2' : 'half2'), { color: theme.series[4], size: 12, offset: [6, 0], align: 'left', weight: '600' });
+          // „· 2“ nur an Stufen, die hoch genug für die Schrift sind und nicht am rechten Rand liegen
+          const rise = Math.abs(plot.toPx(0, Y(v0))[1] - plot.toPx(0, Y(v1))[1]);
+          if (rise > 16 && (P() > 0 || k < 4) && (k + 1) * tc < span * 0.97) plot.text((k + 1) * tc, (Y(v0) + Y(v1)) / 2, ctx.t(P() > 0 ? 'times2' : 'half2'), { color: theme.series[4], size: 12, offset: [6, 0], align: 'left', weight: '600' });
         }
       }
       if (p.linear) {

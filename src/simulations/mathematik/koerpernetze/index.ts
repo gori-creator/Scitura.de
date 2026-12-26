@@ -1,4 +1,5 @@
-import { defineSimulation, ease, foldNet, mixColor, roundRect, scaledSprite, Surface, Tween, vec3, View3D, type Vec2, type Vec3 } from '../../../sim-core';
+import { defineSimulation, drawImageFit, ease, foldNet, mixColor, roundRect, Surface, text, Tween, vec3, View3D, type Rect, type Vec2, type Vec3 } from '../../../sim-core';
+import { drawCards, splitLayout, type Card, type Row } from './cards';
 import { buildNet, checkCubeNet, CUBE_NETS, CYLINDER_STRIPS, mapNetPoint, type BodyFace, type BodyId, type BodyNet, type CubeCheck } from './model';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -48,8 +49,8 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
  */
 export default defineSimulation({
   id: 'koerpernetze',
-  layout: { aspect: 1.6, aspectNarrow: 0.86 },
-  images: { box: 'faltschachtel.webp', die: 'spielwuerfel.webp' },
+  layout: { aspect: 1.6, aspectNarrow: 0.74 },
+  images: { box: 'faltschachtel.webp', die: 'spielwuerfel.webp', tent: 'zelt.webp', can: 'dose-seitlich.webp' },
   groups: [
     { id: 'size', label: L('Maße in cm', 'Dimensions in cm') },
     { id: 'view', label: L('Anzeige', 'Display') },
@@ -152,6 +153,12 @@ export default defineSimulation({
       open: 'offen',
       overlap: 'doppelt',
       tap: 'Tippe auf eine Fläche.',
+      surfTitle: 'Oberfläche',
+      exampleTitle: 'Im Alltag',
+      ex_wuerfel: 'Spielwürfel: Würfel',
+      ex_quader: 'Faltschachtel',
+      ex_prisma: 'Zelt: Dreiecksprisma',
+      ex_zylinder: 'Dose: Zylinder',
       yes: 'Ja – eines der 11 Würfelnetze.',
       no: 'Nein – beim Falten liegen Flächen doppelt, dafür bleibt eine Seite offen.',
       square: 'Quadrat',
@@ -181,6 +188,12 @@ export default defineSimulation({
       open: 'open',
       overlap: 'twice',
       tap: 'Tap a face.',
+      surfTitle: 'Surface area',
+      exampleTitle: 'In real life',
+      ex_wuerfel: 'Game die: cube',
+      ex_quader: 'Folding box',
+      ex_prisma: 'Tent: triangular prism',
+      ex_zylinder: 'Can: cylinder',
       yes: 'Yes – one of the 11 cube nets.',
       no: 'No – when folded, faces overlap and one side stays open.',
       square: 'Square',
@@ -207,7 +220,9 @@ export default defineSimulation({
     const cm2 = (v: number, d = 2) => `${fmt.num(v, d)}\u00a0cm²`;
 
     let selected: string | null = null;
+    const layoutFor = (w: number, h: number) => splitLayout(w, h, 0.66);
     const view: View3D = new View3D(surface, {
+      region: (w, h) => layoutFor(w, h).plot,
       azimuth: 28,
       elevation: 38,
       elevationLimits: [6, 88],
@@ -409,9 +424,14 @@ export default defineSimulation({
       let radius = 0;
       for (const q of all) radius = Math.max(radius, vec3.distance(q, center));
       const narrow = surface.width < 560;
-      const fit = (narrow ? 1.02 : 0.82) + (narrow ? 0.4 : 0.6) * smooth(s);
+      const region = layoutFor(surface.width, surface.height).plot;
+      if (view.camera.rect.w !== region.w || view.camera.rect.h !== region.h) view.resize();
+      // hoher Bildbereich (neben den Karten oder am Handy): mehr Abstand, damit das Netz ganz zu sehen ist
+      const tall = narrow || region.w < region.h * 1.3;
+      const fit = (tall ? 1.02 : 0.82) + (tall ? 0.4 : 0.6) * smooth(s);
       view.setScene({ target: center, radius: radius * fit, anchor: [0.5, 0.53] });
 
+      surface.begin();
       view.begin();
       // Zentimeter-Gitter unter dem ebenen Netz
       const flatAll = flat.flat();
@@ -542,61 +562,106 @@ export default defineSimulation({
       }
 
       view.end();
-      drawInfo(s, narrow);
+      drawSideCards(s);
 
       if (anim) ctx.requestRender();
     }
 
-    /** Infokasten oben links: Körper, Netznummer und Fortschritt der Faltung. */
-    function drawInfo(s: number, narrow: boolean): void {
-      const theme = ctx.theme;
-      const g = surface.g;
-      const title = ctx.t(p.body as string) + (p.body === 'wuerfel' ? ` · ${tr('netNo', { n: p.net, m: CUBE_NETS.length })}` : '');
-      const sub = tr('folded', { p: Math.round(s * 100) });
-      const titleFont = `700 ${narrow ? 13 : 14}px ${theme.font}`;
-      const subFont = `500 12px ${theme.font}`;
-      g.save();
-      g.font = titleFont;
-      const w1 = g.measureText(title).width;
-      g.font = subFont;
-      const w2 = g.measureText(sub).width;
-      const boxW = Math.max(w1 + 24, w2 + 110);
-      const photo = infoPhoto(boxW);
-      g.fillStyle = theme.dark ? 'rgba(15,20,30,0.82)' : 'rgba(255,255,255,0.88)';
-      roundRect(g, 10, 10, boxW, photo ? 46 + photo.h + 10 : 46, 10);
-      g.fill();
-      if (photo) g.drawImage(scaledSprite(photo.img, photo.w, photo.h, surface.dpr), 10 + (boxW - photo.w) / 2, 56, photo.w, photo.h);
-      g.fillStyle = theme.text;
-      g.font = titleFont;
-      g.textAlign = 'left';
-      g.textBaseline = 'alphabetic';
-      g.fillText(title, 22, 29);
-      // Fortschrittsbalken der Faltung
-      const barW = boxW - 24 - w2 - 10;
-      g.fillStyle = mixColor(theme.muted, theme.bg, 0.75);
-      roundRect(g, 22, 40, barW, 5, 2.5);
-      g.fill();
-      g.fillStyle = theme.series[0]!;
-      roundRect(g, 22, 40, Math.max(5, barW * s), 5, 2.5);
-      g.fill();
-      g.fillStyle = theme.muted;
-      g.font = subFont;
-      g.textAlign = 'right';
-      g.fillText(sub, 10 + boxW - 12, 47);
-      g.restore();
+    /* ---------- Karten ---------- */
+
+    /** Fortschritt der Faltung: Balken mit Prozentangabe. */
+    function paintProgress(s: number) {
+      return (r: Rect) => {
+        const theme = ctx.theme;
+        const g = surface.g;
+        const label = tr('folded', { p: Math.round(s * 100) });
+        g.save();
+        g.font = `600 12.5px ${theme.font}`;
+        const barW = r.w - g.measureText(label).width - 10;
+        const y = r.y + r.h / 2;
+        g.fillStyle = mixColor(theme.muted, theme.bg, 0.75);
+        roundRect(g, r.x, y - 3, barW, 6, 3);
+        g.fill();
+        g.fillStyle = theme.series[0]!;
+        roundRect(g, r.x, y - 3, Math.max(6, barW * s), 6, 3);
+        g.fill();
+        g.restore();
+        text(g, label, r.x + r.w, y, { font: `600 12.5px ${theme.font}`, color: theme.muted, align: 'right', baseline: 'middle' });
+      };
     }
 
-    /**
-     * Foto unter dem Text des Infokastens: Netz einer echten Faltschachtel
-     * (Quader) bzw. ein Spielwürfel (Würfel). Entfällt ohne Bild, bei
-     * anderen Körpern und wenn die Zeichenfläche zu niedrig ist.
-     */
-    function infoPhoto(boxW: number): { img: HTMLImageElement; w: number; h: number } | null {
-      const img = p.body === 'quader' ? ctx.images.get('box') : p.body === 'wuerfel' ? ctx.images.get('die') : null;
-      if (!img) return null;
-      const k = Math.min(Math.min(84, surface.height * 0.16) / img.height, (boxW - 24) / img.width);
-      const h = img.height * k;
-      return h < 44 ? null : { img, w: img.width * k, h };
+    /** Oberfläche als Summe der Teilflächen (mit den aktuellen Maßen). */
+    function surfaceRows(wide: boolean): Row[] {
+      const q = params();
+      const a = q.a;
+      const sum = net.surface;
+      const n = (v: number) => fmt.num(v, 2);
+      const S = ctx.lang === 'de' ? 'O' : 'S';
+      let general = '';
+      let terms = '';
+      let exact = true;
+      switch (p.body as BodyId) {
+        case 'wuerfel':
+          general = `${S} = 6 · a²`;
+          terms = `6 · ${cm2(a * a)}`;
+          break;
+        case 'quader':
+          general = `${S} = 2 · (a·b + a·c + b·c)`;
+          terms = `2 · (${n(a * q.b)} + ${n(a * q.c)} + ${n(q.b * q.c)}) cm²`;
+          break;
+        case 'prisma':
+          general = `${S} = 2 · G + 3 · a · h`;
+          terms = `2 · ${cm2((Math.sqrt(3) / 4) * a * a)} + 3 · ${cm2(a * q.h)}`;
+          exact = false;
+          break;
+        case 'pyramide':
+          general = `${S} = a² + 4 · ½ · a · h_a`;
+          terms = `${cm2(a * a)} + 4 · ${cm2((a * q.ha) / 2)}`;
+          break;
+        case 'zylinder':
+          general = `${S} = 2 · π·r² + 2 · π·r · h`;
+          terms = `${cm2(2 * Math.PI * q.r * q.r)} + ${cm2(2 * Math.PI * q.r * q.h)}`;
+          exact = false;
+          break;
+      }
+      const eq = exact ? '=' : '≈';
+      const total: Row = { text: `${S} ${eq} ${cm2(sum)}`, big: true };
+      if (!wide) return [{ text: general, muted: true }, total];
+      return [{ text: general, muted: true }, { text: `${S} ${eq} ${terms}` }, total];
+    }
+
+    /** Alltagsgegenstand zum Körper (nur wo ein Foto passt). */
+    const examples: Partial<Record<BodyId, string>> = { wuerfel: 'die', quader: 'box', prisma: 'tent', zylinder: 'can' };
+
+    function drawSideCards(s: number): void {
+      const theme = ctx.theme;
+      const { wide, col } = layoutFor(surface.width, surface.height);
+      const body = p.body as BodyId;
+      const info: Row[] = [];
+      if (body === 'wuerfel') info.push({ text: tr('netNo', { n: p.net, m: CUBE_NETS.length }) });
+      const cards: Card[] = [{ title: ctx.t(body), color: theme.series[0]!, rows: info, figure: { height: () => 16, paint: paintProgress(s) } }];
+      if (wide) {
+        if (p.areas) cards.push({ title: ctx.t('surfTitle'), color: theme.series[3]!, rows: surfaceRows(true) });
+        const key = examples[body];
+        const image = key ? ctx.images.get(key) : null;
+        // Ohne Foto bleibt die Karte weg: Das Netz selbst zeigt die Form.
+        if (image)
+          cards.push({
+            title: ctx.t('exampleTitle'),
+            color: theme.series[2]!,
+            optional: true,
+            figure: {
+              height: (w) => Math.min(170, Math.round(w * 0.6)),
+              paint: (r) => {
+                drawImageFit(surface.g, image, { x: r.x, y: r.y, w: r.w, h: r.h - 20 });
+                text(surface.g, ctx.t(`ex_${body}`), r.x + r.w / 2, r.y + r.h - 8, { font: `500 12.5px ${theme.font}`, color: theme.muted, align: 'center', baseline: 'middle' });
+              },
+            },
+          });
+      } else if (p.areas) {
+        cards[0]!.rows = [...info, ...surfaceRows(false)];
+      }
+      drawCards(surface.g, theme, col, cards);
     }
 
     /** Zeigt eine Fläche des geschlossenen Körpers zur Kamera? */

@@ -1,5 +1,5 @@
 import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { atomColorsFor, drawAtom, drawSphere, drawTestTube, drawThermometer, type ChemTheme } from '../../../sim-core/chem';
+import { atomColorsFor, drawAtom, drawErlenmeyer, drawLabBench, drawSphere, drawTestTube, drawThermometer, type ChemTheme } from '../../../sim-core/chem';
 import {
   checkTask,
   CONC,
@@ -34,6 +34,9 @@ import {
   type TimePoint,
 } from './model';
 
+import { drawBathPhoto } from './bath-photo';
+import { drawSyringePhoto } from './syringe-photo';
+
 const L = (de: string, en: string) => ({ de, en });
 
 /** Aufbau der Gasteilchen im Kolbenprober aus Atomkugeln (Abstände in Atomradien; Atomfarben des Kerns) */
@@ -41,6 +44,8 @@ const GAS_MOLECULES: Record<string, readonly (readonly [string, number, number, 
   // N₂O₄: zwei N-Atome, an jedem zwei O-Atome (Symbol, dx, dy, Radiusfaktor)
   'N₂O₄': [['N', -0.75, 0, 1], ['N', 0.75, 0, 1], ['O', -1.6, -1.2, 1], ['O', -1.6, 1.2, 1], ['O', 1.6, -1.2, 1], ['O', 1.6, 1.2, 1]],
   'NO₂': [['N', 0, -0.5, 1], ['O', -1.05, 0.75, 1], ['O', 1.05, 0.75, 1]],
+  'N₂': [['N', -0.65, 0, 1], ['N', 0.65, 0, 1]],
+  'NH₃': [['H', -0.95, 0.55, 0.72], ['H', 0.95, 0.55, 0.72], ['N', 0, -0.1, 1.05], ['H', 0, 1, 0.72]],
   'H₂': [['H', -0.55, 0, 0.8], ['H', 0.55, 0, 0.8]],
   'I₂': [['I', -0.9, 0, 1.25], ['I', 0.9, 0, 1.25]],
   'HI': [['H', -0.85, 0, 0.8], ['I', 0.85, 0, 1.25]],
@@ -79,7 +84,8 @@ export default defineSimulation({
   id: 'le-chatelier',
   animated: true,
   animatedIf: (v) => v.mode === 'konz' || v.mode === 'druck',
-  layout: { aspect: 1.55, aspectNarrow: 0.58 },
+  layout: { aspect: 1.42, aspectNarrow: 0.53 },
+  images: { bench: 'labortisch.webp', syringe: 'kolbenprober.webp', bath: 'wasserbad.webp' },
   params: [
     {
       key: 'mode',
@@ -277,39 +283,45 @@ export default defineSimulation({
     /* Aufteilung                                                     */
     /* -------------------------------------------------------------- */
 
-    function layout(w: number, h: number): { a: Rect; b: Rect; c: Rect | null } {
+    /** a = Bühne mit dem Versuch, b/c = Diagramme, card = Text */
+    function layout(w: number, h: number): { a: Rect; b: Rect; c: Rect; card: Rect } {
       const wide = wideOf(w, h);
       const m = mode();
-      if (m === 'konz') {
-        if (wide) {
-          const cw = Math.max(250, Math.min(300, Math.round(w * 0.36)));
-          const h1 = Math.round(h * 0.58);
-          return { a: { x: 0, y: 0, w: w - cw, h: h1 }, b: { x: 0, y: h1, w: w - cw, h: h - h1 }, c: { x: w - cw, y: 0, w: cw, h } };
-        }
-        const h1 = Math.round(h * 0.3);
-        const h2 = Math.round(h * 0.2);
-        return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
-      }
+      const off: Rect = { x: 0, y: 0, w: 1, h: 1 };
+      const pad = 8;
       if (m === 'druck') {
         if (wide) {
-          const lw = Math.round(w * 0.52);
-          const h1 = Math.round(h * 0.56);
-          return { a: { x: 0, y: 0, w: lw, h: h1 }, b: { x: lw, y: 0, w: w - lw, h: h1 }, c: { x: 0, y: h1, w, h: h - h1 } };
+          const h1 = Math.round(h * 0.54);
+          const lw = Math.round(w * 0.55);
+          return { a: { x: pad, y: pad, w: w - 2 * pad, h: h1 - pad }, card: { x: 0, y: h1, w: lw, h: h - h1 }, b: { x: lw, y: h1 + 4, w: w - lw, h: h - h1 - 4 }, c: off };
         }
-        const h1 = Math.round(h * 0.3);
-        const h2 = Math.round(h * 0.28);
-        return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
+        const h1 = Math.round(h * 0.31);
+        const h2 = Math.round(h * 0.26);
+        return { a: { x: pad, y: pad, w: w - 2 * pad, h: h1 - pad }, b: { x: 0, y: h1 + 4, w, h: h2 }, c: off, card: { x: 0, y: h1 + h2 + 4, w, h: h - h1 - h2 - 4 } };
+      }
+      if (m === 'konz') {
+        if (wide) {
+          const lw = Math.round(w * 0.47);
+          const h1 = Math.round(h * 0.52);
+          const p1 = Math.round(h * 0.57);
+          return { a: { x: pad, y: pad, w: lw - pad, h: h1 - pad }, card: { x: 0, y: h1, w: lw + 8, h: h - h1 }, b: { x: lw + 4, y: 0, w: w - lw - 4, h: p1 }, c: { x: lw + 4, y: p1, w: w - lw - 4, h: h - p1 } };
+        }
+        const h1 = Math.round(h * 0.25);
+        const h2 = Math.round(h * 0.225);
+        const h3 = Math.round(h * 0.16);
+        return { a: { x: pad, y: pad, w: w - 2 * pad, h: h1 - pad }, b: { x: 0, y: h1 + 4, w, h: h2 }, c: { x: 0, y: h1 + h2 + 4, w, h: h3 }, card: { x: 0, y: h1 + h2 + h3 + 4, w, h: h - h1 - h2 - h3 - 4 } };
       }
       if (m === 'temp') {
         if (wide) {
-          const lw = Math.round(w * 0.42);
-          const h1 = Math.round(h * 0.5);
-          return { a: { x: 0, y: 0, w: lw, h }, b: { x: lw, y: 0, w: w - lw, h: h1 }, c: { x: lw, y: h1, w: w - lw, h: h - h1 } };
+          const lw = Math.round(w * 0.47);
+          const h1 = Math.round(h * 0.7);
+          return { a: { x: pad, y: pad, w: lw - pad, h: h1 - pad }, card: { x: 0, y: h1, w: lw + 8, h: h - h1 }, b: { x: lw + 4, y: 0, w: w - lw - 4, h: Math.round(h * 0.52) }, c: { x: lw + 4, y: Math.round(h * 0.52), w: w - lw - 4, h: h - Math.round(h * 0.52) } };
         }
-        const h1 = Math.round(h * 0.56);
-        return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h - h1 }, c: null };
+        const h1 = Math.round(h * 0.4);
+        const h2 = Math.round(h * 0.23);
+        return { a: { x: pad, y: pad, w: w - 2 * pad, h: h1 - pad }, card: { x: 0, y: h1, w, h: h2 }, b: { x: 0, y: h1 + h2, w, h: h - h1 - h2 }, c: off };
       }
-      return { a: { x: 0, y: 0, w: 1, h: 1 }, b: { x: 0, y: 0, w: 1, h: 1 }, c: null };
+      return { a: off, b: off, c: off, card: off };
     }
 
     const PAD = { left: 54, right: 14, top: 30, bottom: 30 };
@@ -321,7 +333,7 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (mode() === 'konz' ? layout(w, h).a : mode() === 'druck' || mode() === 'temp' ? layout(w, h).b : hidden),
+      region: (w, h) => (mode() === 'ueben' ? hidden : layout(w, h).b),
     });
     const plotB = new Plot(surface, {
       x: [0, 10],
@@ -330,7 +342,7 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => (mode() === 'konz' ? layout(w, h).b : mode() === 'temp' && wideOf(w, h) ? layout(w, h).c! : hidden),
+      region: (w, h) => (mode() === 'ueben' ? hidden : layout(w, h).c),
     });
 
     /* -------------------------------------------------------------- */
@@ -387,6 +399,61 @@ export default defineSimulation({
           g.restore();
         },
       };
+    }
+
+    type Photo = (CanvasImageSource & { width: number; height: number }) | null;
+    const image = (key: string): Photo => ctx.images.get(key) as Photo;
+
+    /** Beschriftung auf heller Plakette, lesbar auf jedem Hintergrund */
+    function pill(s: string, x: number, y: number, o: { color?: string; size?: number; align?: 'left' | 'center' | 'right'; maxW?: number } = {}): void {
+      const g = surface.g;
+      const size = o.maxW ? Math.max(11, fitSize(s, o.size ?? 13, o.maxW)) : (o.size ?? 13);
+      g.save();
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      const x0 = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2;
+      roundRect(g, x0, y - size * 0.85, w, size * 1.7, size * 0.85);
+      g.fillStyle = withAlpha(th().dark ? '#0f1624' : '#ffffff', 0.92);
+      g.fill();
+      g.fillStyle = o.color ?? th().text;
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText(s, x0 + size * 0.55, y + 0.5);
+      g.restore();
+    }
+
+    /** Labortisch in abgerundeter Bühne; schneidet auf die Bühne zu (Aufrufer: save/restore) */
+    function bench(r: Rect, edge: number): void {
+      const g = surface.g;
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.clip();
+      drawLabBench(g, { ...r, top: edge, theme: th(), image: image('bench') });
+    }
+
+    function fitSize(s: string, size: number, maxW: number): number {
+      const g = surface.g;
+      g.font = `700 ${size}px ${th().font}`;
+      const w = g.measureText(s).width + size * 1.1;
+      return w > maxW ? (size * maxW) / w : size;
+    }
+
+    /** Bühne mit Labortisch, Tischkante bei `edge`, und heller Streifen ab `strip` */
+    function stage(r: Rect, edge: number, strip: number): void {
+      const g = surface.g;
+      const t = th();
+      g.save();
+      bench(r, edge);
+      if (strip < r.y + r.h) {
+        g.fillStyle = t.dark ? '#0f1624' : '#ffffff';
+        g.fillRect(r.x, strip, r.w, r.y + r.h - strip);
+      }
+      g.restore();
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 12);
+      g.strokeStyle = withAlpha(t.text, 0.14);
+      g.lineWidth = 1;
+      g.stroke();
+      g.restore();
     }
 
     const shiftText = (s: -1 | 0 | 1) => (s === 1 ? tx('nach rechts (zu den Produkten)', 'to the right (towards the products)') : s === -1 ? tx('nach links (zu den Edukten)', 'to the left (towards the reactants)') : tx('keine Verschiebung', 'no shift'));
@@ -497,7 +564,7 @@ export default defineSimulation({
       plotA.end();
       const r = plotA.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       groups.forEach((gr, k) => {
@@ -510,7 +577,7 @@ export default defineSimulation({
       steps.forEach((st, k) => {
         if (st.t > shownT) return;
         const px = plotA.px(st.t);
-        g.fillText(`${'①②③④⑤'[k]}`, px, r.y + 4);
+        g.fillText(`${'①②③④⑤'[k]}`, px, r.y + r.h - 48);
       });
       g.restore();
 
@@ -528,7 +595,7 @@ export default defineSimulation({
       plotB.end();
       const rb = plotB.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[2]!;
@@ -548,6 +615,111 @@ export default defineSimulation({
       return add
         ? tx(`Zugabe von ${sp.label}${src}`, `Adding ${sp.label}${src}`)
         : tx(`${num(amount * 100, 0)} % ${sp.label} entzogen`, `${num(amount * 100, 0)} % of ${sp.label} removed`);
+    }
+
+    /** Versuch: Vergleichslösung und Lösung jetzt; farblose Systeme mit Kolben und Säulen */
+    function drawConcStage(r: Rect): void {
+      const g = surface.g;
+      const t = th();
+      const s = sys();
+      const cur = concAt(shownT);
+      const last = steps[steps.length - 1];
+      const strip = r.y + r.h - 28;
+      stage(r, strip - r.h * 0.16, strip);
+      const cap = (txt: string, x: number, color = t.text) => {
+        g.save();
+        g.font = `700 12.5px ${t.font}`;
+        g.fillStyle = color;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(txt, x, strip + 14);
+        g.restore();
+      };
+      const adding = last && (last.d === 'addR' || last.d === 'addP');
+      const what = last ? (last.d === 'dil' ? tx('+ Wasser', '+ water') : `${adding ? '+' : '−'} ${s.species[disturbedIndex(s.species, last.d)]!.label}`) : '';
+      if (s.colored >= 0) {
+        const ref = start[s.colored]!;
+        const tubeH = strip - r.y - 34;
+        const tubeW = Math.min(tubeH * 0.3, r.w * 0.14);
+        const xs = [r.x + r.w * 0.2, r.x + r.w * 0.52];
+        [ref, cur.c[s.colored]!].forEach((c, k) => {
+          const x = xs[k]!;
+          // weißer Karton dahinter: Farben lassen sich besser vergleichen
+          g.save();
+          roundRect(g, x - tubeW * 0.95, r.y + 12, tubeW * 1.9, strip - r.y - 14, 6);
+          g.fillStyle = t.dark ? '#cfd6de' : '#ffffff';
+          g.fill();
+          g.strokeStyle = withAlpha('#5a6675', 0.35);
+          g.lineWidth = 1;
+          g.stroke();
+          g.restore();
+          const col = withAlpha(TINT.red, 0.08 + 0.85 * Math.min(1, c / (2.2 * ref)));
+          drawTestTube(g, { x, y: strip - 6, h: tubeH, w: tubeW, theme: { ...t, dark: false }, level: 0.66, liquid: col });
+          cap(k === 0 ? tx('Vergleich', 'reference') : tx('jetzt', 'now'), x);
+        });
+        const right = r.x + r.w - 10;
+        pill(`${sig(cur.c[s.colored]! * 1000, 3)} mmol/L`, right, r.y + 26, { align: 'right', color: speciesColor(s.colored), size: 14 });
+        if (what) pill(what, right, r.y + 58, { align: 'right', size: 14 });
+        else pill('Q = K', right, r.y + 58, { align: 'right', size: 14 });
+        return;
+      }
+      // farblose Stoffe: Kolben mit dem Gemisch und Säulen vor heller Karte
+      const fh = Math.min(strip - r.y - 34, r.w * 0.48);
+      const fx = r.x + Math.min(r.w * 0.22, fh * 0.42 + 12);
+      drawErlenmeyer(g, { x: fx, y: strip - 6, h: fh * 0.9, theme: t, level: 0.5, liquid: withAlpha(t.dark ? '#6fa3cf' : '#a9d2ef', 0.75) });
+      cap(tx('Gemisch', 'mixture'), fx);
+      if (what) pill(what, fx, r.y + 24, { size: 13 });
+      const bx = r.x + r.w * 0.44;
+      const box: Rect = { x: bx, y: r.y + 12, w: r.x + r.w - bx - 10, h: strip - r.y - 20 };
+      g.save();
+      roundRect(g, box.x, box.y, box.w, box.h, 8);
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.94);
+      g.fill();
+      const n = s.species.length;
+      const top = Math.max(...start, ...cur.c) * 1.05;
+      const slot = (box.w - 12) / n;
+      const bw = Math.min(46, slot - 8);
+      const y0 = box.y + box.h - (n > 2 ? 38 : 24);
+      const hMax = y0 - box.y - 24;
+      s.species.forEach((sp, i) => {
+        const x = box.x + 6 + slot * (i + 0.5);
+        const h0 = (start[i]! / top) * hMax;
+        const h1 = (cur.c[i]! / top) * hMax;
+        const col = speciesColor(i);
+        roundRect(g, x - bw / 2, y0 - Math.max(1.5, h1), bw, Math.max(1.5, h1), 4);
+        const lg = g.createLinearGradient(x - bw / 2, 0, x + bw / 2, 0);
+        lg.addColorStop(0, col);
+        lg.addColorStop(0.45, withAlpha(col, 0.72));
+        lg.addColorStop(1, col);
+        g.fillStyle = lg;
+        g.fill();
+        // Strich: Stand am Anfang
+        g.strokeStyle = t.text;
+        g.lineWidth = 1.6;
+        g.setLineDash([4, 3]);
+        g.beginPath();
+        g.moveTo(x - bw / 2 - 3, y0 - h0);
+        g.lineTo(x + bw / 2 + 3, y0 - h0);
+        g.stroke();
+        g.setLineDash([]);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = t.text;
+        // lange Formeln in zwei versetzten Zeilen
+        g.font = `700 11.5px ${t.font}`;
+        const half = g.measureText(sp.label).width / 2 + 3;
+        g.fillText(sp.label, Math.max(box.x + half, Math.min(box.x + box.w - half, x)), y0 + (n > 2 && i % 2 ? 26 : 11));
+        g.font = `600 11px ${t.font}`;
+        g.fillText(sig(cur.c[i]! * concScale(), 2), x, y0 - (h1 < h0 - 18 ? h1 : Math.max(h0, h1)) - 9);
+      });
+      g.restore();
+      g.save();
+      g.font = `600 12px ${t.font}`;
+      g.fillStyle = t.muted;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(tx(`c in ${concUnit()} · Strich: Start`, `c in ${concUnit()} · dashed: start`), box.x + box.w / 2, strip + 14);
+      g.restore();
     }
 
     function drawConcCard(r: Rect): void {
@@ -574,65 +746,8 @@ export default defineSimulation({
         const done = shownT >= concEnd() - 1e-9;
         w.line(done ? tx('Neues Gleichgewicht erreicht. K ist gleich geblieben.', 'New equilibrium reached. K has stayed the same.') : tx('Das System reagiert …', 'The system is reacting …'), done ? t.series[2]! : t.muted, 600, 11.5);
       }
-      w.y += 4;
-      // Stoffebene: Reagenzgläser oder Balken
-      if (s.colored >= 0 && w.room(110)) {
-        const g = surface.g;
-        const ref = start[s.colored]!;
-        const amount = (c: number) => Math.min(1, c / (2.2 * ref));
-        const tubeH = Math.min(100, w.bottom - w.y - 18);
-        const y0 = w.y + tubeH;
-        const drawTube = (x: number, c: number, label: string) => {
-          const a = amount(c);
-          const col = withAlpha(TINT.red, 0.08 + 0.85 * a);
-          drawTestTube(g, { x, y: y0, h: tubeH, theme: t, level: 0.62, liquid: col });
-          g.font = `600 10.5px ${t.font}`;
-          g.fillStyle = t.muted;
-          g.textAlign = 'center';
-          g.textBaseline = 'top';
-          g.fillText(label, x, y0 + 4);
-        };
-        drawTube(w.x + 30, ref, tx('Vergleich', 'reference'));
-        drawTube(w.x + 100, cur.c[s.colored]!, tx('jetzt', 'now'));
-        g.textAlign = 'left';
-        g.textBaseline = 'top';
-        g.font = `600 11px ${t.font}`;
-        g.fillStyle = t.text;
-        const ty = wrapText(`c([Fe(SCN)]²⁺) = ${sig(cur.c[s.colored]! * 1000, 3)} mmol/L`, w.x + 140, w.y + 10, w.maxW - 140, 15);
-        let ey = ty;
-        if (w.maxW - 140 >= 120) {
-          g.fillStyle = t.muted;
-          g.font = `500 10.5px ${t.font}`;
-          ey = wrapText(tx('Vergleich: dieselbe Lösung vor der ersten Störung', 'Reference: the same solution before the first disturbance'), w.x + 140, ty + 6, w.maxW - 140, 14);
-        }
-        w.y = Math.max(y0 + 20, ey + 4);
-      } else if (w.room(80)) {
-        const g = surface.g;
-        const n = s.species.length;
-        const bw = Math.min(40, (w.maxW - 10) / n - 10);
-        const top = Math.max(...start, ...cur.c) * 1.1;
-        const hMax = Math.min(70, w.bottom - w.y - 34);
-        const y0 = w.y + hMax + 12;
-        s.species.forEach((sp, i) => {
-          const x = w.x + i * (bw + 12);
-          const h0 = (start[i]! / top) * hMax;
-          const h1 = (cur.c[i]! / top) * hMax;
-          g.fillStyle = withAlpha(speciesColor(i), 0.22);
-          g.fillRect(x, y0 - h0, bw, h0);
-          g.fillStyle = speciesColor(i);
-          g.fillRect(x + bw * 0.2, y0 - h1, bw * 0.6, Math.max(1, h1));
-          g.font = `600 10px ${t.font}`;
-          g.textAlign = 'center';
-          g.textBaseline = 'top';
-          g.fillStyle = t.text;
-          g.fillText(sp.label.length > 6 ? sp.label.slice(0, 6) + '…' : sp.label, x + bw / 2, y0 + 3);
-        });
-        g.textAlign = 'left';
-        g.fillStyle = t.muted;
-        g.fillText(tx('hell: Start · kräftig: jetzt', 'light: start · strong: now'), w.x, y0 + 17);
-        w.y = y0 + 34;
-      }
-      w.line(s.note[ctx.lang], t.muted, 500, 10.5);
+      w.y += 2;
+      w.line(s.note[ctx.lang], t.muted, 500, 11.5);
       w.done();
     }
 
@@ -670,59 +785,59 @@ export default defineSimulation({
       const sysG = gas();
       const n = gasNow();
       const V = p.vol;
-      const pad = 18;
-      const barrelX = r.x + pad + 16;
-      const maxLen = r.w - 2 * pad - 70;
-      const barrelH = Math.min(r.h * 0.42, 92);
-      const cy = r.y + r.h * 0.5;
-      const top = cy - barrelH / 2;
+      const strip = r.y + r.h - 46;
+      stage(r, r.y + r.h * 0.6, strip);
+      const pad = 14;
+      // Glaskörper: Platz für die Düse links und den Griff rechts
+      const maxLen = Math.min((r.w - 2 * pad) * 0.72, (strip - r.y - 58) * 5.4);
+      const total = maxLen * 1.36;
+      const barrelX = r.x + (r.w - total) / 2 + maxLen * 0.13;
+      const barrelH = (maxLen * 130) / 710;
+      const cy = r.y + 30 + (strip - r.y - 48) * 0.5;
       const len = (V / 100) * maxLen;
+      const top = cy - barrelH / 2 + 3;
+      const inH = barrelH - 6;
+      const right = r.x + r.w - pad;
+      const handleX = Math.min(right - 14, barrelX + len + maxLen * 0.22);
       g.save();
-      g.font = `700 12px ${t.font}`;
-      g.fillStyle = t.text;
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.fillText(tx('Kolbenprober (verschlossen)', 'Gas syringe (sealed)'), r.x + pad, r.y + 8);
+      // Schatten auf dem Tisch und zwei Ständer
+      g.fillStyle = 'rgba(20,28,38,0.22)';
+      g.beginPath();
+      g.ellipse(barrelX + maxLen * 0.5, strip - 6, maxLen * 0.56, 6, 0, 0, Math.PI * 2);
+      g.fill();
+      for (const f of [0.14, 0.86]) {
+        const sx = barrelX + maxLen * f;
+        const lg = g.createLinearGradient(sx - 14, 0, sx + 14, 0);
+        lg.addColorStop(0, '#6b7685');
+        lg.addColorStop(0.5, '#aab4c0');
+        lg.addColorStop(1, '#596372');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.moveTo(sx - 9, cy + barrelH * 0.42);
+        g.lineTo(sx + 9, cy + barrelH * 0.42);
+        g.lineTo(sx + 15, strip - 6);
+        g.lineTo(sx - 15, strip - 6);
+        g.closePath();
+        g.fill();
+      }
+      // Foto des leeren Glaszylinders; Gas, Kolben und Skala liegen darüber
+      const glass = image('syringe');
+      if (glass) drawSyringePhoto(g, glass, barrelX, cy, maxLen);
+      else {
+        roundRect(g, barrelX - 6, cy - barrelH / 2, maxLen + 10, barrelH, 8);
+        g.fillStyle = withAlpha(t.dark ? '#d5dde6' : '#ffffff', 0.85);
+        g.fill();
+        g.strokeStyle = withAlpha(t.text, 0.55);
+        g.lineWidth = 2;
+        g.stroke();
+      }
       // Gasraum mit Farbe
       const ci = sysG.colored;
       const ref = gasEquilibrium(sysG, 100)[ci]! / 0.1;
       const cCol = n[ci]! / (V / 1000);
       const a = Math.min(1, cCol / (4 * ref));
+      roundRect(g, barrelX, top, len, inH, 5);
       g.fillStyle = withAlpha(TINT[sysG.tint], 0.05 + 0.75 * a);
-      g.fillRect(barrelX, top, len, barrelH);
-      // Glaszylinder
-      g.strokeStyle = withAlpha(t.text, 0.55);
-      g.lineWidth = 2;
-      roundRect(g, barrelX - 14, top - 4, maxLen + 22, barrelH + 8, 6);
-      g.stroke();
-      // Spitze, verschlossen
-      g.fillStyle = withAlpha(t.muted, 0.8);
-      roundRect(g, barrelX - 26, cy - 7, 14, 14, 3);
-      g.fill();
-      // Skala
-      g.fillStyle = t.muted;
-      g.strokeStyle = withAlpha(t.text, 0.35);
-      g.lineWidth = 1;
-      g.font = `500 9.5px ${t.font}`;
-      g.textAlign = 'center';
-      g.textBaseline = 'top';
-      for (let v = 0; v <= 100; v += 10) {
-        const x = barrelX + (v / 100) * maxLen;
-        g.beginPath();
-        g.moveTo(x, top - 4);
-        g.lineTo(x, top + (v % 50 === 0 ? 8 : 4));
-        g.stroke();
-        if (v % 20 === 0) g.fillText(String(v), x, top + barrelH + 8);
-      }
-      g.fillText('mL', barrelX + maxLen + 18, top + barrelH + 8);
-      // Kolben
-      const px = barrelX + len;
-      g.fillStyle = t.dark ? '#5b6676' : '#9aa5b4';
-      g.fillRect(px, top + 2, 10, barrelH - 4);
-      g.fillStyle = withAlpha(t.muted, 0.55);
-      g.fillRect(px + 10, cy - 5, r.x + r.w - pad - px - 20, 10);
-      g.fillStyle = t.dark ? '#5b6676' : '#9aa5b4';
-      roundRect(g, r.x + r.w - pad - 12, cy - barrelH * 0.35, 10, barrelH * 0.7, 3);
       g.fill();
       // Teilchen (Teilchenebene): Plätze fest, Sorten nach Anzahl
       const counts = n.map((v) => Math.round(v / SLOT));
@@ -731,10 +846,10 @@ export default defineSimulation({
         return x - Math.floor(x);
       };
       let slot = 0;
-      const rad = Math.max(3.2, Math.min(5.5, barrelH / 16)) * 0.9;
+      const rad = Math.max(2.4, Math.min(6.4, barrelH / 15 - (barrelH < 70 ? 0.8 : 0)));
       g.save();
       g.beginPath();
-      g.rect(barrelX + 2, top + 2, len - 4, barrelH - 4);
+      g.rect(barrelX + 2, top + 1, len - 4, inH - 2);
       g.clip();
       counts.forEach((cnt, i) => {
         const nuAbs = Math.abs(sysG.species[i]!.nu);
@@ -743,31 +858,80 @@ export default defineSimulation({
           const u = rnd(slot * 2 + 1);
           const v = rnd(slot * 2 + 2);
           const ph = rnd(slot * 3 + 7) * 6.28;
-          const x = barrelX + 6 + u * (len - 12) + Math.sin(jiggle * 2.1 + ph) * 2.5;
-          const y = top + 6 + v * (barrelH - 12) + Math.cos(jiggle * 1.7 + ph) * 2.5;
+          const x = barrelX + 9 + u * (len - 18) + Math.sin(jiggle * 2.1 + ph) * 2.5;
+          const y = top + 9 + v * (inH - 18) + Math.cos(jiggle * 1.7 + ph) * 2.5;
           const col = i === sysG.colored ? TINT[sysG.tint] : speciesColor(i);
           // Atomkugeln im Kern-Stil; NO₂ ist braun (Hinweis im Text), die Atome behalten die Atomfarben
           if (!drawGasMolecule(g, sysG.species[i]!.label, x, y, rad, ph, t)) drawSphere(g, x, y, Math.max(0, rad * 1.05), col, { dark: t.dark });
         }
       });
       g.restore();
+      // Kolben aus Glas mit Griff
+      const px = barrelX + len;
+      const rod = g.createLinearGradient(0, top, 0, top + inH);
+      rod.addColorStop(0, '#8b98a8');
+      rod.addColorStop(0.3, '#eef3f8');
+      rod.addColorStop(0.7, '#b4c0cd');
+      rod.addColorStop(1, '#76828f');
+      g.fillStyle = withAlpha('#b9c6d4', 0.55);
+      g.fillRect(px + 8, top + inH * 0.12, handleX - px - 8, inH * 0.76);
+      g.strokeStyle = withAlpha('#5f6c7b', 0.7);
+      g.lineWidth = 1.2;
+      g.strokeRect(px + 8, top + inH * 0.12, handleX - px - 8, inH * 0.76);
+      g.fillStyle = rod;
+      g.fillRect(px, top, 10, inH);
+      roundRect(g, handleX, cy - barrelH * 0.72, 11, barrelH * 1.44, 5);
+      g.fill();
+      g.strokeStyle = withAlpha('#4f5b69', 0.7);
+      g.stroke();
+      // Glanz auf dem Glas
+      const gloss = g.createLinearGradient(0, top, 0, top + inH);
+      gloss.addColorStop(0, 'rgba(255,255,255,0.5)');
+      gloss.addColorStop(0.16, 'rgba(255,255,255,0.28)');
+      gloss.addColorStop(0.24, 'rgba(255,255,255,0)');
+      gloss.addColorStop(0.85, 'rgba(255,255,255,0)');
+      gloss.addColorStop(1, 'rgba(50,70,95,0.22)');
+      g.fillStyle = gloss;
+      g.fillRect(barrelX, top, maxLen, inH);
+      // Spitze, mit einem Stopfen verschlossen
+      g.fillStyle = '#4a5563';
+      roundRect(g, barrelX - maxLen * 0.155 - 6, cy - 8, 14, 16, 4);
+      g.fill();
+      // Skala auf dem Glas
+      g.strokeStyle = 'rgba(30,40,54,0.7)';
+      g.fillStyle = '#1e2836';
+      g.lineWidth = 1.2;
+      g.font = `700 ${maxLen > 330 ? 13 : 11.5}px ${t.font}`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      for (let v = 0; v <= 100; v += 10) {
+        const x = barrelX + (v / 100) * maxLen;
+        g.beginPath();
+        g.moveTo(x, top + inH);
+        g.lineTo(x, top + inH - (v % 20 === 0 ? 10 : 6));
+        g.stroke();
+      }
+      for (let v = 0; v <= 100; v += 20) pill(String(v), barrelX + (v / 100) * maxLen, cy + barrelH / 2 + 13, { size: 11.5 });
+      pill(r.w < 480 ? tx('Kolbenprober', 'Gas syringe') : tx('Kolbenprober (verschlossen)', 'Gas syringe (sealed)'), r.x + 10, r.y + 20, { align: 'left', size: 14 });
+      pill(`${num(V, 0)} mL · ${sig(gasPressure(sysG, n, V), 3)} bar`, r.x + r.w - 10, r.y + 20, { align: 'right', size: r.w < 420 ? 13 : 14, color: t.series[0] });
       // Legende
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'left';
       g.textBaseline = 'top';
+      g.font = `700 13px ${t.font}`;
       let lx = r.x + pad;
-      const ly = top + barrelH + 24;
+      const ly = strip + 7;
       sysG.species.forEach((sp, i) => {
         // kleines Abbild des Teilchens statt eines farbigen Punkts (gleiche Atomkugeln wie im Zylinder)
-        if (!drawGasMolecule(g, sp.label, lx + 9, ly + 6, 3.4, 0, t)) drawSphere(g, lx + 9, ly + 6, 4, i === sysG.colored ? TINT[sysG.tint] : speciesColor(i), { dark: t.dark });
+        if (!drawGasMolecule(g, sp.label, lx + 9, ly + 6, 4, 0, t)) drawSphere(g, lx + 9, ly + 6, 4, i === sysG.colored ? TINT[sysG.tint] : speciesColor(i), { dark: t.dark });
         g.fillStyle = t.text;
         const label = `${sp.label}: ${counts[i]}`;
         g.fillText(label, lx + 22, ly);
-        lx += 22 + g.measureText(label).width + 12;
+        lx += 24 + g.measureText(label).width + 16;
       });
       g.fillStyle = t.muted;
-      g.font = `500 10px ${t.font}`;
-      g.fillText(tx('1 Teilchen im Bild = 0,1 mmol', '1 particle in the picture = 0.1 mmol'), r.x + pad, ly + 15);
+      g.font = `500 12px ${t.font}`;
+      g.fillText(tx('1 Teilchen im Bild = 0,1 mmol', '1 particle in the picture = 0.1 mmol'), r.x + pad, ly + 20);
       g.restore();
     }
 
@@ -792,7 +956,7 @@ export default defineSimulation({
       const g = surface.g;
       const r = plotA.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[0]!;
@@ -843,7 +1007,7 @@ export default defineSimulation({
       }
       w.line(moving ? tx('Das Gleichgewicht stellt sich ein …', 'Equilibrium is being established …') : tx('K_c bleibt gleich – nur die Lage hat sich verändert.', 'K_c stays the same – only the position has changed.'), moving ? t.muted : t.series[2]!, 600, 11.5);
       w.y += 2;
-      w.line(sysG.note[ctx.lang], t.muted, 500, 10.5);
+      w.line(sysG.note[ctx.lang], t.muted, 500, 11.5);
       w.done();
     }
 
@@ -892,7 +1056,7 @@ export default defineSimulation({
       const g = surface.g;
       const r = plotA.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[0]!;
@@ -907,7 +1071,7 @@ export default defineSimulation({
       plotB.end();
       const rb = plotB.rect;
       g.save();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 12px ${t.font}`;
       g.textAlign = 'right';
       g.textBaseline = 'top';
       g.fillStyle = t.series[5]!;
@@ -916,8 +1080,259 @@ export default defineSimulation({
       g.restore();
     }
 
-    function drawBath(r: Rect): void {
+    /** Rundkolben mit Stopfen, Kugelmitte (x, y), Radius `rad`; `fill` = Gasfarbe */
+    function roundFlask(x: number, y: number, rad: number, fill: string, inside?: () => void): void {
       const g = surface.g;
+      const neckW = rad * 0.5;
+      const gap = Math.asin(neckW / 2 / rad);
+      const neckTop = y - rad * 1.85;
+      const outline = () => {
+        g.beginPath();
+        g.arc(x, y, rad, -Math.PI / 2 + gap, (3 * Math.PI) / 2 - gap);
+        g.lineTo(x - neckW / 2, neckTop);
+        g.lineTo(x + neckW / 2, neckTop);
+        g.closePath();
+      };
+      g.save();
+      outline();
+      g.fillStyle = withAlpha(th().dark ? '#dfe6ee' : '#ffffff', 0.86);
+      g.fill();
+      g.fillStyle = fill;
+      g.fill();
+      if (inside) {
+        g.save();
+        g.clip();
+        inside();
+        g.restore();
+      }
+      const shine = g.createRadialGradient(x - rad * 0.35, y - rad * 0.4, 0, x, y, rad);
+      shine.addColorStop(0, 'rgba(255,255,255,0.55)');
+      shine.addColorStop(0.35, 'rgba(255,255,255,0.06)');
+      shine.addColorStop(1, 'rgba(60,85,110,0.2)');
+      outline();
+      g.fillStyle = shine;
+      g.fill();
+      g.strokeStyle = 'rgba(70,95,120,0.75)';
+      g.lineWidth = 2;
+      g.stroke();
+      const cork = g.createLinearGradient(x - neckW / 2, 0, x + neckW / 2, 0);
+      cork.addColorStop(0, '#8a5a34');
+      cork.addColorStop(0.45, '#c08a58');
+      cork.addColorStop(1, '#7a4c2a');
+      g.fillStyle = cork;
+      roundRect(g, x - neckW * 0.56, neckTop - rad * 0.2, neckW * 1.12, rad * 0.36, 3);
+      g.fill();
+      g.restore();
+    }
+
+    /** Farbe des Gases im Kolben nach c(NO₂) */
+    const no2Fill = (frac: number) => withAlpha(TINT.brown, 0.05 + 0.85 * Math.min(1, (2 * frac * 3e-3) / 0.1 / 0.05));
+
+    /** Teilchen in einem Kreis verteilen (feste Plätze) */
+    function scatter(cx: number, cy: number, R: number, kinds: string[], rad: number): void {
+      const g = surface.g;
+      const t = th();
+      const n = kinds.length;
+      kinds.forEach((k, i) => {
+        // Sonnenblumen-Muster: gleichmäßig, ohne Überlappung
+        const q = Math.sqrt((i + 0.5) / n) * (R - rad * 2.4);
+        const a = i * 2.39996;
+        const x = cx + q * Math.cos(a);
+        const y = cy + q * Math.sin(a);
+        if (!drawGasMolecule(g, k, x, y, rad, a * 1.7, t)) drawSphere(g, x, y, rad * 1.6, speciesColor(k === 'B' ? 1 : 0), { dark: t.dark });
+      });
+    }
+
+    /** Stoffanteil auf Teilchen verteilen und mischen (feste Reihenfolge) */
+    function mixKinds(counts: [string, number][]): string[] {
+      const all = counts.flatMap(([k, n]) => Array<string>(Math.max(0, n)).fill(k));
+      return all.map((k, i) => ({ k, o: (i * 0.618034 * 7.3 + 0.37) % 1 })).sort((a, b) => a.o - b.o).map((e) => e.k);
+    }
+
+    /** Kolben im Bad oder Druckreaktor, dazu Thermometer */
+    function drawTempStage(r: Rect): void {
+      const g = surface.g;
+      const t = th();
+      const id = tId();
+      const T = tempK0();
+      const c = T - 273.15;
+      const frac = tempFraction(id, T, p.dh, p.pb);
+      const floor = r.y + r.h - 8;
+      stage(r, r.y + r.h * 0.74, r.y + r.h);
+      const thX = r.x + r.w - 46;
+      // helle Karte hinter dem Thermometer
+      g.save();
+      roundRect(g, thX - 18, r.y + 12, 56, r.h - 24, 10);
+      g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.9);
+      g.fill();
+      g.restore();
+      const [tmin, tmax] = id === 'nh3' ? [0, 700] : [-20, 100];
+      drawThermometer(g, { x: thX, top: r.y + 24, bottom: r.y + r.h - 24, theme: t, lang: ctx.lang, value: c, min: tmin, max: tmax, labelStep: id === 'nh3' ? 200 : 20, step: id === 'nh3' ? 50 : 10 });
+      const room = thX - 26 - r.x;
+      if (id === 'nh3') {
+        // Stahlreaktor mit Sichtfenster
+        const rh = Math.min(r.h - 56, room * 1.05);
+        const rw = Math.min(room - 24, rh * 0.78);
+        const cx = r.x + room / 2 + 4;
+        const y0 = floor - rh;
+        g.save();
+        const steel = g.createLinearGradient(cx - rw / 2, 0, cx + rw / 2, 0);
+        steel.addColorStop(0, '#4e5967');
+        steel.addColorStop(0.22, '#c3ccd6');
+        steel.addColorStop(0.5, '#8d99a7');
+        steel.addColorStop(0.85, '#5d6875');
+        steel.addColorStop(1, '#39434f');
+        g.fillStyle = steel;
+        // Rohre
+        g.fillRect(cx - rw / 2 - 26, y0 + rh * 0.24, 32, 12);
+        g.fillRect(cx + rw / 2 - 6, y0 + rh * 0.7, 32, 12);
+        roundRect(g, cx - rw / 2, y0, rw, rh, rw * 0.2);
+        g.fill();
+        // Flansche mit Schrauben
+        for (const fy of [y0 + rh * 0.1, y0 + rh * 0.86]) {
+          g.fillStyle = steel;
+          roundRect(g, cx - rw / 2 - 7, fy, rw + 14, 13, 4);
+          g.fill();
+          g.strokeStyle = 'rgba(20,28,38,0.45)';
+          g.stroke();
+          g.fillStyle = '#39434f';
+          for (let k = 0; k < 7; k++) {
+            g.beginPath();
+            g.arc(cx - rw / 2 + 4 + (k * (rw - 8)) / 6, fy + 6.5, 2.4, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+        const R = Math.min(rw * 0.41, rh * 0.33);
+        const wy = y0 + rh * 0.52;
+        const hot = Math.max(0, Math.min(1, (c - 350) / 350));
+        g.beginPath();
+        g.arc(cx, wy, R, 0, Math.PI * 2);
+        const back = g.createRadialGradient(cx, wy, R * 0.1, cx, wy, R);
+        back.addColorStop(0, t.dark ? '#2b3a50' : '#ffffff');
+        back.addColorStop(1, t.dark ? '#17202e' : '#dfe8f2');
+        g.fillStyle = back;
+        g.fill();
+        g.fillStyle = withAlpha('#ff7a2e', 0.3 * hot);
+        g.fill();
+        g.save();
+        g.clip();
+        const nAll = 32;
+        const nNH3 = Math.round(frac * nAll);
+        const nN2 = Math.round((nAll - nNH3) / 4);
+        scatter(cx, wy, R, mixKinds([['N₂', nN2], ['H₂', nAll - nNH3 - nN2], ['NH₃', nNH3]]), Math.max(3, R * 0.062));
+        g.restore();
+        g.beginPath();
+        g.arc(cx, wy, R, 0, Math.PI * 2);
+        g.strokeStyle = '#2f3843';
+        g.lineWidth = 6;
+        g.stroke();
+        g.restore();
+        pill(tx(`${num(frac * 100, 1)} % NH₃ · ${num(p.pb, 0)} bar`, `${num(frac * 100, 1)}% NH₃ · ${num(p.pb, 0)} bar`), r.x + 10, r.y + 22, { align: 'left', size: 14 });
+        return;
+      }
+      // Wasserbad auf der Heizplatte (Foto), Kolben darin
+      const cold = c <= 5;
+      const bh = Math.min(r.h * 0.62, room * 0.78);
+      const bw = Math.min(room - 10, bh * 1.32);
+      const bx = r.x + 8 + (room - 8 - bw) / 2;
+      const by = floor - bh;
+      const rad = bh * 0.25;
+      const fx = bx + bw * 0.5;
+      const fy = by + bh * 0.5 - rad;
+      const fill = id === 'no2' ? no2Fill(frac) : withAlpha(speciesColor(0), 0.06);
+      const img = image('bath');
+      const geo = img ? drawBathPhoto(g, img, bx, by, bw, bh, 'rgba(0,0,0,0)') : null;
+      if (!geo) {
+        g.save();
+        g.strokeStyle = withAlpha(t.text, 0.5);
+        g.lineWidth = 2;
+        g.strokeRect(bx + bw * 0.12, by + bh * 0.08, bw * 0.76, bh * 0.45);
+        g.fillStyle = t.dark ? '#3a3f47' : '#e4e8ec';
+        roundRect(g, bx, by + bh * 0.56, bw, bh * 0.42, 8);
+        g.fill();
+        g.restore();
+      }
+      roundFlask(fx, fy, rad, fill, () => {
+        if (id === 'no2') {
+          // 10 Teilchen N₂O₄ am Anfang; jedes zerfallene gibt zwei NO₂
+          const d = Math.round(frac * 10);
+          scatter(fx, fy, rad, mixKinds([['N₂O₄', 10 - d], ['NO₂', 2 * d]]), Math.max(2.6, rad * 0.075));
+        } else {
+          const nB = Math.round(frac * 20);
+          scatter(fx, fy, rad, mixKinds([['A', 20 - nB], ['B', nB]]), Math.max(3, rad * 0.07));
+        }
+      });
+      // Wasser vor dem Kolben
+      const wl = geo ? geo.X(188) : bx + bw * 0.12;
+      const wr = geo ? geo.X(714) : bx + bw * 0.88;
+      const wt = by + bh * 0.17;
+      const wb = by + bh * 0.52;
+      g.save();
+      roundRect(g, wl, wt, wr - wl, wb - wt, bh * 0.04);
+      const wg = g.createLinearGradient(0, wt, 0, wb);
+      wg.addColorStop(0, withAlpha(cold ? '#bfe6f6' : '#8fc4ec', 0.34));
+      wg.addColorStop(1, withAlpha(cold ? '#86bfdd' : '#5b9fd6', 0.42));
+      g.fillStyle = wg;
+      g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.8)';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.moveTo(wl + 2, wt);
+      g.lineTo(wr - 2, wt);
+      g.stroke();
+      g.restore();
+      const wy = by + bh * 0.17;
+      if (cold) {
+        // Eiswürfel schwimmen im Bad
+        for (let k = 0; k < 7; k++) {
+          const s0 = bh * 0.075;
+          const x = bx + bw * (0.2 + 0.095 * k + (k > 2 ? 0.02 : 0));
+          if (Math.abs(x + s0 / 2 - fx) < rad * 0.75) continue;
+          g.save();
+          g.translate(x, wy + ((k * 5) % 7) - 2);
+          g.rotate((k % 3) * 0.25 - 0.2);
+          roundRect(g, -s0 / 2, -s0 / 2, s0, s0, 3);
+          g.fillStyle = 'rgba(236,248,255,0.9)';
+          g.fill();
+          g.strokeStyle = 'rgba(110,160,195,0.8)';
+          g.lineWidth = 1.2;
+          g.stroke();
+          g.restore();
+        }
+      } else if (c >= 60) {
+        // Dampf über dem heißen Wasser
+        g.save();
+        g.strokeStyle = 'rgba(255,255,255,0.55)';
+        g.lineWidth = 5;
+        g.lineCap = 'round';
+        for (const f of [0.2, 0.3, 0.72, 0.82]) {
+          const x = bx + bw * f;
+          g.beginPath();
+          g.moveTo(x, wy - 6);
+          g.bezierCurveTo(x - 9, wy - bh * 0.1, x + 9, wy - bh * 0.16, x, wy - bh * 0.26);
+          g.stroke();
+        }
+        g.restore();
+      }
+      pill(cold ? tx('Eisbad', 'ice bath') : c >= 60 ? tx('heißes Wasser', 'hot water') : tx('Wasserbad', 'water bath'), r.x + 10, r.y + 22, { align: 'left', size: 14 });
+      if (id === 'no2') {
+        // derselbe Kolben bei 25 °C zum Vergleich
+        const cr = Math.max(15, Math.min(rad * 0.5, (bx + bw * 0.13 - r.x) * 0.9, 30));
+        const x = thX - 26 - cr - 8;
+        const y = r.y + cr * 2.25 + 14;
+        if (x - cr > fx + rad * 0.5) {
+          g.save();
+          roundRect(g, x - cr - 9, r.y + 12, 2 * cr + 18, y + cr + 24 - r.y - 12, 9);
+          g.fillStyle = withAlpha(t.dark ? '#0f1624' : '#ffffff', 0.9);
+          g.fill();
+          g.restore();
+          roundFlask(x, y, cr, no2Fill(tempFraction('no2', 298.15, 0, p.pb)));
+          pill('25 °C', x, y + cr + 12, { size: 12 });
+        }
+      } else pill(`${num(frac * 100, 0)} % B`, thX - 28, r.y + 22, { align: 'right', size: 14, color: speciesColor(1) });
+    }
+
+    function drawTempCard(r: Rect): void {
       const t = th();
       const T = tempK0();
       const c = T - 273.15;
@@ -944,81 +1359,6 @@ export default defineSimulation({
         500,
         11.5,
       );
-      // Wasserbad mit Kolben und Thermometer (Stoffebene)
-      const g2 = g;
-      const space = w.bottom - w.y - 8;
-      if (space > 90) {
-        const bathH = Math.min(150, space);
-        const bathW = Math.min(170, w.maxW - 50);
-        const bx = w.x + 4;
-        const by = w.bottom - bathH;
-        const cold = c <= 5;
-        const hot = c >= 60 && id !== 'nh3';
-        g2.save();
-        g2.fillStyle = withAlpha(cold ? t.series[5]! : hot ? t.series[1]! : t.series[0]!, t.dark ? 0.22 : 0.14);
-        roundRect(g2, bx, by + bathH * 0.3, bathW, bathH * 0.7, 6);
-        g2.fill();
-        g2.strokeStyle = withAlpha(t.text, 0.45);
-        g2.lineWidth = 1.5;
-        g2.beginPath();
-        g2.moveTo(bx, by + bathH * 0.22);
-        g2.lineTo(bx, by + bathH);
-        g2.lineTo(bx + bathW, by + bathH);
-        g2.lineTo(bx + bathW, by + bathH * 0.22);
-        g2.stroke();
-        if (cold) {
-          g2.fillStyle = withAlpha(t.text, 0.25);
-          for (let k = 0; k < 5; k++) {
-            roundRect(g2, bx + 8 + k * (bathW / 5.5), by + bathH * 0.34 + (k % 2) * 6, 14, 11, 3);
-            g2.fill();
-          }
-        }
-        // Kolben
-        const fr = bathH * 0.26;
-        const fx = bx + bathW * 0.45;
-        const fcy = by + bathH - fr - 8;
-        const neckW = fr * 0.5;
-        const gap = Math.asin(neckW / 2 / fr);
-        const neckTop = fcy - fr * Math.cos(gap) - fr * 0.9;
-        g2.beginPath();
-        g2.arc(fx, fcy, fr, -Math.PI / 2 + gap, (3 * Math.PI) / 2 - gap);
-        g2.lineTo(fx - neckW / 2, neckTop);
-        g2.lineTo(fx + neckW / 2, neckTop);
-        g2.closePath();
-        if (id === 'no2') {
-          // Farbe nach c(NO₂) im Kolben
-          const cNO2 = (2 * frac * 3e-3) / 0.1;
-          g2.fillStyle = withAlpha(TINT.brown, 0.05 + 0.85 * Math.min(1, cNO2 / 0.05));
-        } else if (id === 'model') {
-          g2.fillStyle = withAlpha(frac > 0.5 ? speciesColor(1) : speciesColor(0), 0.15 + 0.6 * Math.abs(frac - 0.5) * 2);
-        } else {
-          g2.fillStyle = withAlpha(t.muted, 0.08);
-        }
-        g2.fill();
-        g2.strokeStyle = withAlpha(t.text, 0.6);
-        g2.lineWidth = 2;
-        g2.stroke();
-        g2.fillStyle = withAlpha(t.muted, 0.85);
-        roundRect(g2, fx - neckW / 2 - 2, neckTop - 8, neckW + 4, 10, 2);
-        g2.fill();
-        if (id !== 'no2') {
-          // Anteile als Kreisausschnitt im Kolben
-          g2.beginPath();
-          g2.moveTo(fx, fcy);
-          g2.arc(fx, fcy, fr * 0.6, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
-          g2.closePath();
-          g2.fillStyle = speciesColor(id === 'nh3' ? 2 : 1);
-          g2.fill();
-          g2.font = `700 10px ${t.font}`;
-          g2.fillStyle = t.text;
-          g2.textAlign = 'center';
-          g2.textBaseline = 'top';
-          g2.fillText(id === 'nh3' ? 'NH₃' : 'B', fx, fcy + fr * 0.62);
-        }
-        g2.restore();
-        const [tmin, tmax] = id === 'nh3' ? [0, 700] : [-20, 100];
-        drawThermometer(g2, { x: bx + bathW + 22, top: by - 8, bottom: by + bathH, theme: t, lang: ctx.lang, value: c, min: tmin, max: tmax, labelStep: id === 'nh3' ? 200 : 20, step: id === 'nh3' ? 50 : 10 });
-      }
       w.done();
     }
 
@@ -1164,16 +1504,18 @@ export default defineSimulation({
         const m = mode();
         if (m === 'ueben') return drawQuiz(W, H);
         if (m === 'konz') {
+          drawConcStage(lo.a);
           drawConcPlots();
-          if (lo.c) drawConcCard(lo.c);
+          drawConcCard(lo.card);
         } else if (m === 'druck') {
           drawSyringe(lo.a);
           drawGasPlot();
-          if (lo.c) drawGasCard(lo.c);
+          drawGasCard(lo.card);
         } else {
           const wide = wideOf(W, H);
           drawTempPlots(wide);
-          drawBath(lo.a);
+          drawTempStage(lo.a);
+          drawTempCard(lo.card);
         }
       },
       destroy: () => surface.destroy(),
