@@ -39,8 +39,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `chromatografie` | B | Rechts leer, Ansicht 2 und 3 schlicht · Ü | Labortisch, Karten, Platz nutzen | offen | |
 | `elektrolyse` | B | Beschriftung überdeckt Geräte | Texte freistellen | offen | |
 | `elektronenpaarbindung` | C | Sehr leer, Atome klein, Ansicht 3 nur Striche · Ü | Große Atome mit leuchtendem Elektronenpaar, Foto des Stoffs | fertig | [937](https://github.com/gori-creator/Scitura.de/pull/937) |
-| `elektrophile-addition` | B | Text auf dem Foto, eine Karte leer | Text in eine Karte | offen | |
-| `eliminierung` | B | Kugeln überdecken Text, Text auf dem Foto | Texte freistellen | offen | |
+| `elektrophile-addition` | B | Text auf dem Foto, eine Karte leer | Text in eine Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
+| `eliminierung` | B | Kugeln überdecken Text, Text auf dem Foto | Texte freistellen | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `entropie` | C | Nur Diagramme, kein echter Gegenstand · Ü | Echte Vorgänge als Szene neben das Diagramm | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
 | `erdoel` | C | Turm klein, Ofen unten abgeschnitten, Cracken nur Text · Ü | Großer Turm mit Böden und Dampf, Fotos der Produkte | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `faraday` | B | Beschriftung überdeckt sich auf dem Foto | Texte freistellen | offen | |
@@ -84,7 +84,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `nanomaterialien` | B | Ansicht 4 und 5 mit freien Flächen, Skala überdeckt | Skala entzerren, Flasche größer | offen | |
 | `nernst` | B | Beschriftung am unteren Rand überdeckt sich | Texte freistellen | offen | |
 | `neutralisation` | C | Ansicht 3 nur Gleichung, Ansicht 1 ohne Labor · Ü | Labortisch, Ionen als Kugeln in der Gleichung | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
-| `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | offen | |
+| `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
 | `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | offen | |
@@ -95,7 +95,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `polymerisation` | B | Ansicht 1 und 2: Formeln klein, Platz leer | Formeln größer, Fotos der Produkte | offen | |
 | `proteine` | C | Formeln und Kreise ohne Karten · Ü | Plastische Kette, Karten, Reagenzgläser im Ständer | fertig | [933](https://github.com/gori-creator/Scitura.de/pull/933) |
 | `puffer` | B | Hinweis am oberen Rand knapp · Ü | Hinweis versetzen | offen | |
-| `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | offen | |
+| `radikalische-substitution` | B | Text auf dem Foto, freie Flächen in Ansicht 1 | Text in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `radioaktivitaet` | A | – | – | bleibt | |
 | `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | offen | |
 | `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | offen | |
@@ -154,8 +154,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `linienspektren` | A | – | – | – | |
 | `linsen` | B | Beschriftung an Brennpunkten und Bild überdeckt sich bei Endwerten | Texte freistellen | offen | |
 | `lorentzkraft` | A | – | – | – | |
-| `magnete` | C | Eisennagel, Magnetfeld und Zuordnung klein auf weißer Fläche, Karten halb leer | Echte Gegenstände groß auf dem Tisch, Nagel plastisch mit Elementarmagneten | offen | |
-| `magnetfeld-spule` | C | Relais, Motor und Messreihe sind Umrisse auf weißer Fläche | Relais, Motor und Messplatz plastisch, vorhandene Fotos groß | offen | |
+| `magnete` | C | Eisennagel, Magnetfeld und Zuordnung klein auf weißer Fläche, Karten halb leer | Echte Gegenstände groß auf dem Tisch, Nagel plastisch mit Elementarmagneten | fertig | [955](https://github.com/gori-creator/Scitura.de/pull/955) |
+| `magnetfeld-spule` | C | Relais, Motor und Messreihe sind Umrisse auf weißer Fläche | Relais, Motor und Messplatz plastisch, vorhandene Fotos groß | fertig | [955](https://github.com/gori-creator/Scitura.de/pull/955) |
 | `messunsicherheit` | C | Messreihen starten leer, Gegenstand ist ein blauer Balken | Echter Messgegenstand mit Lineal, blasse Beispielreihe | offen | |
 | `ohmsches-gesetz` | A | – | – | – | |
 | `photoeffekt` | A | – | – | – | |
