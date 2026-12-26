@@ -133,3 +133,12 @@ export function roleColors(t: Theme): { ox: string; red: string; electron: strin
 export function faint(color: string, a: number): string {
   return withAlpha(color, a);
 }
+
+/** Deckende Plakette hinter einer oder mehreren Textzeilen (Text auf Fotos bleibt lesbar). */
+export function plate(g: CanvasRenderingContext2D, bg: string, cx: number, top: number, w: number, h: number): void {
+  g.save();
+  g.fillStyle = withAlpha(bg, 0.94);
+  roundRect(g, cx - w / 2, top, w, h, 8);
+  g.fill();
+  g.restore();
+}

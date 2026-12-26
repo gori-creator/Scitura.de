@@ -28,7 +28,7 @@ import {
   type CupInterior,
 } from '../../../sim-core/chem';
 import type { VesselKey } from './model';
-import type { Box, Lang } from './util';
+import { plate, type Box, type Lang } from './util';
 
 export type Img = HTMLImageElement | null;
 
@@ -318,7 +318,7 @@ export function drawPouringBeaker(
     g.stroke();
     g.restore();
   }
-  if (!active) subText(g, o.label, x, o.base + 13, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  if (!active) plate(g, t, o.label, x, o.base + 13);
 }
 
 /**
@@ -376,7 +376,7 @@ export function drawWatchGlass(
     }
   }
   g.restore();
-  subText(g, o.label, o.x, o.y + 15, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  plate(g, t, o.label, o.x, o.y + 15);
 }
 
 /** Pulver am Boden (Kupfer aus Zn + Cu²⁺, ungelöster Rest). */
@@ -410,7 +410,7 @@ export function drawRibbon(g: CanvasRenderingContext2D, t: ChemTheme, z: LiquidZ
       g.lineTo(o.restX + 22, o.restY - 6);
       g.stroke();
     }
-    subText(g, o.label, o.restX, o.restY + 14, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+    plate(g, t, o.label, o.restX, o.restY + 14);
   } else if (o.remaining > 0.02) {
     const len = 30 * o.remaining;
     g.lineWidth = 4;
@@ -603,5 +603,5 @@ export function drawBombCalorimeter(
     g.fill();
   }
   g.restore();
-  subText(g, o.label, o.cx, o.bottom + 13, { size: 10.5, family: t.font, weight: 600, color: t.muted, halo: t.bg, haloWidth: 3 });
+  plate(g, t, o.label, o.cx, o.bottom + 13);
 }

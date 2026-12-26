@@ -2,8 +2,8 @@
  * Hilfen der Zeichenteile: Rechtecke, Zahlen mit Einheit, Textumbruch,
  * Rechenkarte mit Zeilen und Knöpfe (Faktoren, Auswahl) auf der Zeichenfläche.
  */
-import { drawCard, formatNumber, roundRect, subText, withAlpha } from '../../../sim-core';
-import type { ChemTheme } from '../../../sim-core/chem';
+import { drawCard, formatNumber, measureSubText, roundRect, subText, withAlpha } from '../../../sim-core';
+import type { ChemTheme, EnthalpyArrow, EnthalpyLevel, LevelDiagramResult } from '../../../sim-core/chem';
 import type { Localized } from './model';
 
 export type Lang = 'de' | 'en';
@@ -261,4 +261,68 @@ export function strikeText(g: CanvasRenderingContext2D, t: ChemTheme, text: stri
     g.stroke();
   }
   return w;
+}
+
+/** Niveaus, deren Beschriftung die Sim selbst setzt (der Kern schriebe sie auf die Linie). */
+export function ownLevels(levels: readonly EnthalpyLevel[]): EnthalpyLevel[] {
+  return levels.map((l) => (l.labelLeft || l.labelRight ? l : { ...l, label: '' }));
+}
+
+/**
+ * Stoffnamen knapp über (notfalls unter) die Niveaulinie setzen – dort, wo weder
+ * ein Pfeil noch eine andere Linie durch die Schrift liefe.
+ */
+export function drawLevelLabels(
+  g: CanvasRenderingContext2D,
+  t: ChemTheme,
+  levels: readonly EnthalpyLevel[],
+  res: LevelDiagramResult,
+  arrows: readonly EnthalpyArrow[],
+  rect: Box,
+  size = Math.max(11, Math.min(13.5, rect.w / 46)),
+): void {
+  for (const l of levels) {
+    if (l.labelLeft || l.labelRight || l.hidden) continue;
+    const hit = res.levels.find((h) => h.id === l.id);
+    if (!hit) continue;
+    const opts = { size, family: t.font, weight: l.strong ? 600 : 400, color: l.color ?? t.text };
+    const w = measureSubText(g, l.label, opts);
+    const off = size * 0.95 + 2;
+    const free = (cx: number, cy: number): number => {
+      const x0 = cx - w / 2 - 3;
+      const x1 = cx + w / 2 + 3;
+      const y0 = cy - size * 0.62;
+      const y1 = cy + size * 0.68;
+      let n = 0;
+      for (const a of res.arrows) if (a.x > x0 && a.x < x1 && a.y1 > y0 && a.y0 < y1) n += 2;
+      for (const o of res.levels) if (o.id !== l.id && o.y > y0 && o.y < y1 && o.x0 < x1 && o.x1 > x0) n += 2;
+      // Pfeilbeschriftungen (Mitte des Pfeils, links oder rechts davon) möglichst freilassen
+      for (const a of arrows) {
+        const h = res.arrows.find((r) => r.id === a.id);
+        if (!h) continue;
+        const short = h.y1 - h.y0 < size * 4;
+        const lw = size * (short ? 12 : 7.5);
+        const my = (h.y0 + h.y1) / 2;
+        const half = size * (short ? 0.7 : 1.3);
+        const ax0 = a.labelLeft ? h.x - lw : h.x;
+        if (ax0 < x1 && ax0 + lw > x0 && my - half < y1 && my + half > y0) n += 1;
+      }
+      return n;
+    };
+    // Mitte, dann die Lücken zwischen den Pfeilen, dann die Enden der Linie
+    const lo = hit.x0;
+    const hi = hit.x1;
+    const stops = [lo, ...res.arrows.map((a) => a.x).filter((x) => x > lo && x < hi), hi].sort((a, b) => a - b);
+    const gaps = stops.slice(1).map((x, i) => (x + stops[i]!) / 2);
+    const clamp = (x: number) => Math.max(rect.x + w / 2 + 2, Math.min(rect.x + rect.w - w / 2 - 2, x));
+    const xs = [(lo + hi) / 2, ...gaps, lo + w / 2, hi - w / 2].map(clamp);
+    const ys = l.labelBelow ? [hit.y + off, hit.y - off] : [hit.y - off, hit.y + off];
+    let best = { x: xs[0]!, y: ys[0]!, n: Infinity };
+    for (const y of ys)
+      for (const x of xs) {
+        const n = free(x, y);
+        if (n < best.n) best = { x, y, n };
+      }
+    subText(g, l.label, best.x, best.y, { ...opts, align: 'center', baseline: 'middle', halo: t.bg });
+  }
 }

@@ -10,7 +10,7 @@ import { drawLevelDiagram, parseFormula, type EnthalpyArrow, type EnthalpyLevel 
 import { coefText, formationProducts, formationResult, species, speciesText, type FormationReaction, type Side } from './model';
 import { drawSpeciesStrip } from './samples';
 import { formationLines } from './texts';
-import { drawPanel, inset, num, splitX, splitY, type Box, type Lang } from './util';
+import { drawLevelLabels, ownLevels, drawPanel, inset, num, splitX, splitY, type Box, type Lang } from './util';
 import { textContext, type View } from './view';
 
 export interface FormationState {
@@ -275,16 +275,21 @@ export function renderFormation(v: View, area: Box, s: FormationState): void {
     w: diagram.w - 12,
     h: diagram.h - 38,
   };
-  const { levels, arrows } = formationDiagram(v, s);
+  const diag = formationDiagram(v, s);
+  // Sind die Edukte selbst Elemente, gibt es nichts zu zerlegen: kein Pfeil der Länge null, Name nur einmal
+  const zero = Math.abs(formationResult(s.reaction, s.water).sumE) < 0.05;
+  const levels = zero ? diag.levels.filter((l) => l.id !== 'el').concat(diag.levels.filter((l) => l.id === 'el').map((l) => ({ ...l, label: '' }))) : diag.levels;
+  const arrows = zero ? diag.arrows.filter((a) => a.id !== 'E') : diag.arrows;
   const res = drawLevelDiagram(g, inner, {
     theme: t,
     lang: v.lang,
-    levels,
+    levels: ownLevels(levels),
     arrows,
     zeroLabel: '',
     minGap: 40,
     scaleNote: v.lang === 'de' ? 'nicht maßstäblich' : 'not to scale',
   });
+  drawLevelLabels(g, t, levels, res, arrows, inner);
   for (const a of res.arrows) {
     const label = a.id === 'E' ? (v.lang === 'de' ? 'Edukte zerlegen' : 'decompose reactants') : a.id === 'P' ? (v.lang === 'de' ? 'Produkte bilden' : 'form products') : 'Δ_rH°';
     v.hits.push({
