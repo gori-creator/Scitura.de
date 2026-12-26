@@ -207,6 +207,7 @@ export default defineSimulation({
   ],
   strings: STRINGS,
   images: {
+    bench: 'labortisch.webp',
     salzkristall: 'salzkristall.webp',
     alaunkristall: 'alaunkristall.webp',
     kandis: 'kandis.webp',

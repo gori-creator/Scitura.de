@@ -327,8 +327,8 @@ export const SAMPLE: Record<SampleId, Sample> = {
     hazard: L('Ätzend! Nur die Lehrkraft, mit Schutzbrille.', 'Corrosive! Teacher only, with safety goggles.'),
     where: L('Labor (Nachweis von Kohlenstoffdioxid)', 'Lab (test for carbon dioxide)'),
     explain: L(
-      'Kalkwasser ist stark alkalisch. Rotkohlsaft wird gelbgrün bis gelb. Kalkwasser ist ätzend: Nur die Lehrkraft benutzt es.',
-      'Limewater is strongly alkaline. Red cabbage juice turns yellow-green to yellow. Limewater is corrosive: only the teacher uses it.',
+      'Kalkwasser ist stark alkalisch. Rotkohlsaft wird gelbgrün bis gelb. Kalkwasser ist ätzend.',
+      'Limewater is strongly alkaline. Red cabbage juice turns yellow-green to yellow. Limewater is corrosive.',
     ),
   },
 };

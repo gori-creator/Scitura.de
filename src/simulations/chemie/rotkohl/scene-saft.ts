@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { mixColor } from '../../../sim-core/chem';
-import { card, cardTitle, label, loc, measure, paragraph, statusLine, T, timer, type View } from './common';
+import { bench, card, cardTitle, label, loc, measure, paragraph, plate, statusLine, T, timer, type View } from './common';
 import { cabbageColor, drawCabbage, drawGlass, drawKettle, drawKnife, drawSieve, safetyNote, steam, waterColor } from './devices';
 import { ease, extractAt, RUN_T, SAFT, SAFT_STEPS, type SaftGuess } from './model';
 import { drawSide, testLayout, type GuessOption } from './scene-side';
@@ -120,6 +120,7 @@ function drawStepCard(v: View, r: Rect, s: SaftState): void {
   const safeH = st.safety ? 34 : 0;
   const bottom = r.y + r.h - 22 - stLines * 17 - safeH;
   const sc: Rect = { x: r.x + 14, y: y0 + 4, w: r.w - 28, h: Math.max(60, bottom - y0 - 8) };
+  bench(v, { x: r.x + 8, y: y0 + 2, w: r.w - 16, h: sc.y + sc.h + 2 - y0 - 2 }, sc.y + sc.h - 14);
   drawStepScene(v, sc, step, s);
   if (step === 3 && r.w >= 360) timer(v, r.x + 34, y0 + 26, 16, Math.min(1, s.t / RUN_T), `${Math.round((s.t / RUN_T) * 10)} min`);
   if (st.safety) {
@@ -137,7 +138,7 @@ function drawStepCard(v: View, r: Rect, s: SaftState): void {
 }
 
 function drawStepScene(v: View, sc: Rect, step: number, s: SaftState): void {
-  const base = sc.y + sc.h - 6;
+  const base = sc.y + sc.h - 18;
   const size = Math.min(sc.h * 0.62, sc.w * 0.36, 160);
   const water = waterColor(v);
   const juice = cabbageColor(v, 7.4);
@@ -145,7 +146,7 @@ function drawStepScene(v: View, sc: Rect, step: number, s: SaftState): void {
   if (step === 0) {
     drawCabbage(v, sc.x + sc.w * 0.32, base - size / 2 - 4, size, 0);
     drawGlass(v, sc.x + sc.w * 0.74, base, glassH, water, 0);
-    label(v, T(v, '100 g', '100 g'), sc.x + sc.w * 0.32, base + 2, { size: 12, align: 'center', color: v.th.muted });
+    plate(v, T(v, '100 g', '100 g'), sc.x + sc.w * 0.32, base + 6, { size: 12, color: v.th.muted });
     return;
   }
   if (step === 1) {
@@ -154,7 +155,7 @@ function drawStepScene(v: View, sc: Rect, step: number, s: SaftState): void {
     drawKnife(v, sc.x + sc.w * 0.7, base - size * 0.65, size * 0.75, 2.6 + sway);
     return;
   }
-  const gx = sc.x + sc.w * (step === 4 ? 0.26 : 0.58);
+  const gx = sc.x + sc.w * (step === 4 ? 0.26 : 0.5);
   const pieces = (lv: number) => {
     // Stücke im Glas
     const g = v.g;
@@ -201,8 +202,8 @@ function drawStepScene(v: View, sc: Rect, step: number, s: SaftState): void {
   drawGlass(v, jx, base, glassH, juice, 0.62);
   drawSieve(v, jx, base - glassH * 0.95, glassH * 0.55);
   if (jx + glassH * 0.5 + tw + 4 <= sc.x + sc.w) {
-    label(v, name, jx + glassH * 0.5, base - glassH * 0.45, { size: 13, align: 'left', weight: 700, color: v.th.series[4] });
+    plate(v, name, jx + glassH * 0.5, base - glassH * 0.45, { size: 13, align: 'left', weight: 700, color: v.th.series[4] });
   } else {
-    label(v, name, jx, base - glassH * 1.12, { size: 12, align: 'center', weight: 700, color: v.th.series[4] });
+    plate(v, name, jx, base - glassH * 1.12, { size: 12, weight: 700, color: v.th.series[4] });
   }
 }

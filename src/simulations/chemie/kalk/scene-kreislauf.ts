@@ -7,7 +7,7 @@
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { drawDigitalBalance, drawThermometer } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, loc, measure, paragraph, T, wrap, type View } from './common';
-import { drawDish, drawKiln, drawPowder, drawSteam, drawStone, drawWall, gasArrow, safetyNote, safetyNoteH, stoneColor, waterColor, whiteColor } from './devices';
+import { drawBench, drawDish, drawKiln, drawPowder, drawSteam, drawStone, drawWall, gasArrow, plate, safetyNote, safetyNoteH, stoneColor, waterColor, whiteColor } from './devices';
 import {
   cycleState,
   ease,
@@ -283,22 +283,18 @@ function drawChain(v: View, r: Rect, s: KreisState): void {
 function drawStage(v: View, r: Rect, s: KreisState): void {
   if (r.h < 60) return;
   const { target, p } = stageOf(s);
-  const balW = Math.min(r.w * 0.36, 190);
-  const scene: Rect = { x: r.x, y: r.y, w: r.w - balW - 10, h: r.h };
-  const bal: Rect = { x: r.x + r.w - balW, y: r.y, w: balW, h: r.h };
-  const g = v.g;
-  g.save();
-  g.fillStyle = withAlpha(v.th.text, 0.025);
-  roundRect(g, scene.x, scene.y, scene.w, scene.h, 8);
-  g.fill();
-  g.restore();
+  const balW = Math.min(r.w * 0.37, 200);
+  // alles steht auf dem Labortisch
+  const table = drawBench(v, r);
+  const scene: Rect = { x: r.x, y: r.y, w: r.w - balW - 10, h: table - r.y };
+  const bal: Rect = { x: r.x + r.w - balW - 4, y: r.y, w: balW, h: table - r.y };
   if (target === 1) drawBurn(v, scene, p);
   else if (target === 2) drawSlake(v, scene, p, s.simple);
   else drawSet(v, scene, p);
   // Waage: Masse des Feststoffs
   const mass = shownMass(s.step, s.anim);
   const bh = Math.min(bal.h * 0.5, bal.w * 0.72);
-  const bx: Rect = { x: bal.x, y: bal.y + bal.h - bh - 16, w: bal.w, h: bh };
+  const bx: Rect = { x: bal.x, y: table - bh, w: bal.w, h: bh };
   const geo = drawDigitalBalance(v.g, { ...bx, theme: v.th, value: `${v.fmt.num(mass, 1)} g`, image: (v.image('waage') as HTMLImageElement | null) ?? undefined });
   const solidStep = (s.anim !== null && ease(s.anim) > 0.5 ? s.step + 1 : s.step) as CycleStep;
   const lumpR = Math.min(geo.panWidth * 0.28, 20);
@@ -309,18 +305,18 @@ function drawStage(v: View, r: Rect, s: KreisState): void {
     drawStone(v, geo.pan.x - lumpR * 0.6, geo.pan.y - lumpR * 0.55, lumpR * 0.9, whiteColor(v), 3);
     drawStone(v, geo.pan.x + lumpR * 0.75, geo.pan.y - lumpR * 0.5, lumpR * 0.72, whiteColor(v), 5);
   } else drawPowder(v, geo.pan.x, geo.pan.y, geo.panWidth * 0.8, lumpR * 1.3, whiteColor(v));
-  label(v, T(v, 'Waage: nur der Kalk', 'Balance: only the lime'), bal.x + bal.w / 2, bx.y - 10, { size: 11.5, align: 'center', color: v.th.muted });
+  plate(v, T(v, 'Waage: nur der Kalk', 'Balance: only the lime'), bal.x + bal.w / 2, bx.y - 2, bal.w, { size: 11.5, color: v.th.muted, align: 'center', up: true });
   if (!s.simple) {
     const n = cycleState(solidStep);
-    label(v, `${loc(v, STEP_SOLID[solidStep]).replace(/ \(.*\)$/, '')}: ${v.fmt.num(n.solid, 1)} g`, bal.x + bal.w / 2, bx.y - 28, { size: 12, align: 'center', weight: 650 });
+    plate(v, `${loc(v, STEP_SOLID[solidStep]).replace(/ \(.*\)$/, '')}: ${v.fmt.num(n.solid, 1)}\u00a0g`, bal.x + bal.w / 2, bx.y - 40, bal.w, { size: 12, weight: 650, align: 'center', up: true });
   }
 }
 
 function drawBurn(v: View, r: Rect, p: number): void {
-  const kw = Math.min(r.w * 0.5, r.h * 0.75);
+  const kw = Math.min(r.w * 0.66, r.h * 0.75);
   const kh = Math.min(r.h - 40, kw * 1.25);
-  const cx = r.x + r.w * 0.42;
-  const base = r.y + r.h - 10;
+  const cx = r.x + r.w * 0.44;
+  const base = r.y + r.h;
   const heat = p <= 0 ? 0 : Math.min(1, p * 3) * (p >= 1 ? 0.35 : 1);
   const inner = drawKiln(v, cx, base, kw, kh, heat, v.time);
   // Steine im Ofen, werden weiß
@@ -333,16 +329,16 @@ function drawBurn(v: View, r: Rect, p: number): void {
   }
   // Temperatur
   const t = Math.round(20 + (KILN_T - 20) * Math.min(1, p * 3) * (p >= 1 ? 0 : 1));
-  label(v, p > 0 && p < 1 ? `${t} °C` : p >= 1 ? T(v, 'fertig gebrannt', 'burnt') : T(v, 'kalt', 'cold'), cx + kw * 0.42 - 12, base - kh - 12, { size: 13, align: 'right', weight: 700, color: p > 0 && p < 1 ? v.th.series[3] : v.th.muted, halo: true });
+  plate(v, p > 0 && p < 1 ? `${t}\u00a0°C` : p >= 1 ? T(v, 'fertig gebrannt', 'burnt') : T(v, 'kalt', 'cold'), cx + kw * 0.42 - 8, base - kh - 28, r.w, { size: 13, weight: 700, color: p > 0 && p < 1 ? v.th.series[3] : v.th.muted, align: 'right' });
   const gasName = T(v, 'Kohlenstoffdioxid', 'carbon dioxide');
   const gasFits = cx + kw * 0.42 + 12 + measure(v, gasName, 12.5, 650) < r.x + r.w + 40;
   if (p > 0.15) gasArrow(v, cx + kw * 0.42, base - kh + 10, Math.min(40, r.h * 0.18), true, gasFits ? gasName : 'CO₂', v.th.series[4]!);
 }
 
 function drawSlake(v: View, r: Rect, p: number, simple: boolean): void {
-  const dw = Math.min(r.w * 0.6, r.h * 1.4, 260);
+  const dw = Math.min(r.w * 0.72, r.h * 1.6, 300);
   const cx = r.x + r.w * 0.45;
-  const base = r.y + r.h - 16;
+  const base = r.y + r.h;
   const water = p <= 0 ? 0 : Math.min(1, p * 2.5) * (1 - ease(Math.max(0, (p - 0.4) / 0.6)) * 0.85);
   const dish = drawDish(v, cx, base, dw, waterColor(v), water * 0.7);
   // Brocken zerfallen zu Pulver
@@ -365,20 +361,20 @@ function drawSlake(v: View, r: Rect, p: number, simple: boolean): void {
     g.quadraticCurveTo(cx - dw * 0.3, base - 40, cx - dw * 0.15, base - 10);
     g.stroke();
     g.restore();
-    label(v, T(v, 'Wasser', 'water'), cx - dw * 0.38, r.y + 14, { size: 12, weight: 650, color: v.th.series[0] });
+    plate(v, T(v, 'Wasser', 'water'), cx - dw * 0.35, r.y + 4, r.w, { size: 12, weight: 650, color: v.th.series[0], align: 'center' });
   }
   const temp = p <= 0 ? 20 : slakeTemp(p);
   drawSteam(v, cx, base - 18, dw * 0.6, temp > 90 ? (temp - 90) / 10 : 0, v.time);
   // Thermometer
   const tx = r.x + r.w - 26;
   drawThermometer(v.g, { x: tx, top: r.y + 18, bottom: r.y + r.h - 10, theme: v.th, lang: v.lang, value: temp, min: 0, max: 120, labelStep: 40, step: 10, scale: !simple || r.h > 160 });
-  label(v, `${v.fmt.num(temp, 0)} °C`, tx - 18, r.y + 12, { size: 12.5, weight: 700, align: 'right', color: temp > 60 ? v.th.series[1] : v.th.text, halo: true });
+  plate(v, `${v.fmt.num(temp, 0)}\u00a0°C`, tx - 14, r.y + 4, r.w, { weight: 700, align: 'right', color: temp > 60 ? v.th.series[1] : v.th.text });
 }
 
 function drawSet(v: View, r: Rect, p: number): void {
   const ww = Math.min(r.w * 0.62, 300);
   const wh = Math.min(r.h - 50, ww * 0.6);
-  const wall: Rect = { x: r.x + 16, y: r.y + r.h - wh - 10, w: ww, h: wh };
+  const wall: Rect = { x: r.x + 16, y: r.y + r.h - wh, w: ww, h: wh };
   drawWall(v, wall, p);
   if (p > 0.02 && p < 1) {
     for (let i = 0; i < 3; i++) {
@@ -389,6 +385,6 @@ function drawSet(v: View, r: Rect, p: number): void {
   }
   if (p > 0.3) gasArrow(v, wall.x + wall.w + 18, wall.y + wall.h * 0.5, Math.min(36, wall.h * 0.4), true, T(v, 'Wasser', 'water'), v.th.series[0]!);
   const days = p >= 1 ? T(v, 'nach Wochen: fest', 'after weeks: hard') : p > 0 ? T(v, 'Mörtel bindet ab …', 'mortar is setting …') : T(v, 'frischer Mörtel', 'fresh mortar');
-  label(v, days, wall.x, r.y + 12, { size: 13, weight: 700, color: p >= 1 ? v.th.series[2] : v.th.muted });
-  if (wall.x + ww + 20 < r.x + r.w - 60 && r.h > 120) paragraph(v, T(v, 'Mörtel = Löschkalk + Sand + Wasser', 'mortar = slaked lime + sand + water'), wall.x + ww + 36, wall.y + wall.h - 40, r.x + r.w - (wall.x + ww + 44), { size: 11.5, color: v.th.muted, maxH: 44 });
+  plate(v, days, wall.x, r.y + 6, r.w - 24, { size: 13, weight: 700, color: p >= 1 ? v.th.series[2] : v.th.muted });
+  if (wall.x + ww + 20 < r.x + r.w - 60 && r.h > 120) plate(v, T(v, 'Mörtel = Löschkalk + Sand + Wasser', 'mortar = slaked lime + sand + water'), wall.x + ww + 36, wall.y + wall.h - 52, r.x + r.w - (wall.x + ww + 44), { size: 11.5, color: v.th.muted });
 }

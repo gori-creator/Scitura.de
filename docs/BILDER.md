@@ -8401,12 +8401,24 @@ Vorhandene Fotos aus anderen Simulationen (Kopien, Prompts dort) und Runde 180 (
 | `dam` | `src/assets/sims/leistung/talsperre.webp` | 512 × 384, deckend | Wasserkraft (Kachel) | Runde 180: A large concrete dam with a reservoir behind it in a green mountain valley, seen from below at an angle | gezeichnet: Mauer mit Wasser |
 | `ergometer` | `src/assets/sims/leistung/fahrradergometer.webp` | 512 × 384, transparent | Treppe und Fahrrad (Kacheln), Wirkungsgrad: Muskeln | Runde 180: A stationary exercise bicycle ergometer with a small blank display, side view, nobody on it | gezeichnet: Ergometer |
 | `escalator` | `src/assets/sims/leistung/rolltreppe.webp` | 512 × 384, deckend | Heben (Kachel) | Runde 180: An empty escalator in a bright station hall, seen from below at a slight angle | gezeichnet: Rolltreppe |
+- `src/assets/sims/kristalle/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/kalk/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/kalk/staender.webp` – Kopie aus `src/assets/sims/tenside/`, Prompt dort.
+- `src/assets/sims/kalk/stativ.webp` – Kopie aus `src/assets/sims/fadenpendel/`, Prompt dort.
+- `src/assets/sims/ionenbindung/labortisch.webp` – Kopie aus `src/assets/sims/massenerhaltung/`, Prompt dort.
+- `src/assets/sims/ionenbindung/gluehlampe.webp` – Kopie aus `src/assets/sims/einfacher-stromkreis/`, Prompt dort.
 
+- `src/assets/sims/rotkohl/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/rotkohl/staender-5.webp` – Kopie aus `src/assets/sims/kohlenhydrate/`, Prompt dort.
 Messunsicherheit, Ansicht „Am Lineal messen“:
 
 - `src/assets/sims/messunsicherheit/bleistift.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
 - `src/assets/sims/messunsicherheit/lineal.webp` – Kopie aus `src/assets/sims/goldener-schnitt/`, Prompt dort.
 - `src/assets/sims/messunsicherheit/lupe.webp` – Kopie aus `src/assets/sims/laser/`, Prompt dort.
+
+- `src/assets/sims/zellatmung-fotosynthese/labortisch.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
+- `src/assets/sims/zellatmung-fotosynthese/staender.webp` – Kopie aus `src/assets/sims/alkene-alkine/`, Prompt dort.
 
 ## Übernommen statt neu bestellt (25.12.2026)
 

@@ -16,6 +16,8 @@ export interface View {
   colors: AtomColors;
   lang: Lang;
   fmt: Formatter;
+  /** Gerätepixel je CSS-Pixel (für vorgerenderte Fotos) */
+  dpr: number;
   /** Text aus `strings` mit Platzhaltern {name} */
   tr: (key: string, vars?: Record<string, string | number>) => string;
   /** Tippfläche anmelden (Rechteck in logischen Koordinaten) */
