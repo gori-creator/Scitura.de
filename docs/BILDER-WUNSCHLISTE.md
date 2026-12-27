@@ -2,6 +2,39 @@
 
 **Stand-Spalte:** Nur Zeilen mit **offen** erzeugen. „übernommen aus …“ und „geliefert“ sind erledigt. „Kopie von …“ heißt: Das Motiv ist an anderer Stelle bestellt; nicht neu erzeugen, nach der Lieferung kopiert `node scripts/bilder-kopien.mjs` die Datei in den Ordner. Vor neuen Bestellungen prüfen, ob es das Motiv schon gibt oder schon bestellt ist.
 
+## Runde 195 · Biologie: Bilder für `mendel` · offen (27.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r195-<lauf>`.
+
+Die Simulation zeichnet Erbsenpflanzen, Blüten, Samen, Kreuzungsschema, Zahlen und Stammbäume selbst. Die Fotos ersetzen später Blüten, Samen und den Schauplatz; die gezeichnete Grafik bleibt als Ersatz. Steckbrief: `docs/biologie/steckbriefe/mendel.md`. Die Bilder sind noch nicht in der Simulation deklariert.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`, Größe 512 × 384 (Garten 1280 × 720, deckend). **An jeden transparenten Prompt anhängen:** „centred, filling about 90 % of the image, format 4 : 3, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no labels“. Keine Menschen, keine Hände.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `erbsenbluete-lila.webp` | 512 × 384 | transparent | mendel | hoch | offen |
+| 2 | `erbsenbluete-weiss.webp` | 512 × 384 | transparent | mendel | hoch | offen |
+| 3 | `erbse-gelb-rund.webp` | 512 × 384 | transparent | mendel | hoch | offen |
+| 4 | `erbse-gruen-rund.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 5 | `erbse-gelb-kantig.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 6 | `erbse-gruen-kantig.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 7 | `wunderblume-rot.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 8 | `wunderblume-rosa.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 9 | `wunderblume-weiss.webp` | 512 × 384 | transparent | mendel | mittel | offen |
+| 10 | `klostergarten.webp` | 1280 × 720 | voll | mendel | niedrig | offen |
+
+### Prompts
+
+1. > A single purple pea flower (Pisum sativum), front view, clearly showing the large upper petal, two wing petals and the keel, with a short green calyx
+2. > A single white pea flower (Pisum sativum), front view, same pose and size as the purple one, short green calyx
+3. > A single smooth round yellow dried pea seed, close-up
+4. > A single smooth round green dried pea seed, same size and pose as the yellow one
+5. > A single wrinkled angular yellow pea seed with deep folds, close-up
+6. > A single wrinkled angular green pea seed with deep folds, same pose as the yellow wrinkled one
+7. > A single red four o'clock flower (Mirabilis jalapa), front view, with two green leaves
+8. > A single pink four o'clock flower (Mirabilis jalapa), same pose as the red one
+9. > A single white four o'clock flower (Mirabilis jalapa), same pose as the red one
+10. > A quiet 19th century monastery garden with raised beds of pea plants on wooden stakes, soft morning light, calm and empty centre, no people, no text
 ## Runde 191 · Biologie: Bilder für `zelle-mikroskop` · offen (26.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r191-<lauf>`.
@@ -11243,3 +11276,36 @@ Zweig `bilder/r197-<lauf>`, Steckbrief `docs/biologie/steckbriefe/proteinbiosynt
 
 **Titelbild** `proteinbiosynthese.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large two-part ribosome sliding along a thin purple strand, small adapter molecules docking, a chain of colourful beads rising out of it
 
+## Runde 196 · Biologie: Bilder für `dna-replikation` · offen (27.12.2026)
+
+Zweig `bilder/r196-<lauf>`, Steckbrief `docs/biologie/steckbriefe/dna-replikation.md`. Helix, Stränge, Enzyme, Röhrchen mit Banden und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `erdbeer-dna.webp` | 384 × 512 | transparent | Lernmaterial/Doppelhelix, echte DNA-Fäden | gezeichnete Helix |
+| 2 | `zentrifuge.webp` | 512 × 384 | transparent | Meselson und Stahl, neben den Röhrchen | gezeichnete Röhrchen |
+
+**Prompts**
+
+1. > A glass test tube with reddish strawberry pulp liquid at the bottom, a clear alcohol layer on top and whitish stringy DNA threads floating at the boundary, two fresh strawberries beside the tube
+2. > A laboratory benchtop centrifuge with the lid open, showing the rotor with empty tube holders
+
+**Titelbild** `dna-replikation.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large right-handed DNA double helix opening into two strands at one end, each strand being completed with a new strand in a second colour
+
+## Runde 194 · Biologie: Bild für `meiose` · offen (27.12.2026)
+
+Zweig `bilder/r194-<lauf>`, Steckbrief `docs/biologie/steckbriefe/meiose.md`. Zellen, Chromosomen, Spindel und alle Zahlen zeichnet die Simulation selbst; höchstens ein Foto.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `lilienbluete.webp` | 512 × 384 | deckend | Lernmaterial bzw. Ansicht „Ablauf“: klassisches Präparat (Staubbeutel) | keine (Ansicht ist vollständig gezeichnet) |
+
+**Prompts**
+
+1. > Close-up of an open lily flower showing six stamens with large pollen-covered anthers and the pistil, blurred green background
+
+**Titelbild** `meiose.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: one large translucent cell dividing into four smaller cells, each containing small blue and magenta chromosomes with swapped segments

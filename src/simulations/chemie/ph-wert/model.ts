@@ -9,6 +9,7 @@
  * - Universalindikator als Farbverlauf, Alltagsstoffe als Richtwerte.
  * - Aufgaben auf zwei Niveaus.
  */
+import { joinThousands } from '../../../sim-core';
 import { acidById, pKw, solvePH, speciesFractions, type SolutionSpec } from '../../../sim-core/chem';
 
 export type Loc = { de: string; en: string };
@@ -570,6 +571,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: PhTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.absTol !== undefined) return Math.abs(x - task.answer) <= task.absTol + 1e-12;

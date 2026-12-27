@@ -121,15 +121,57 @@ export const biologie: Subject = {
             ),
           },
           // Nr. 7
-          planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
+          {
+            id: 'meiose',
+            slug: L('meiose', 'meiosis'),
+            title: L('Meiose', 'Meiosis'),
+            summary: L(
+              'Wie aus einer Zelle vier Keimzellen mit halbem Chromosomensatz werden: beide Reifeteilungen, Neukombination, Crossing-over und Fehlverteilung.',
+              'How one cell becomes four gametes with half the chromosomes: both meiotic divisions, recombination, crossing over and nondisjunction.',
+            ),
+            status: 'ready',
+            grades: [9, 12],
+            keywords: L(
+              ['Meiose', 'Reifeteilung', 'Keimzellen', 'Spermien', 'Eizelle', 'Polkörperchen', 'Crossing-over', 'Rekombination', 'homologe Chromosomen', 'Chromatiden', 'diploid', 'haploid', 'Trisomie 21', 'Fehlverteilung'],
+              ['meiosis', 'meiotic division', 'gametes', 'sperm', 'egg cell', 'polar body', 'crossing over', 'recombination', 'homologous chromosomes', 'chromatids', 'diploid', 'haploid', 'trisomy 21', 'nondisjunction'],
+            ),
+          },
         ]),
         topic('vererbung', L('Vererbung', 'Heredity'), [
           // Nr. 8
-          planned('mendel', L('Mendelsche Regeln', 'Mendel’s laws'), [9, 12]),
+          {
+            id: 'mendel',
+            status: 'ready',
+            title: L('Mendelsche Regeln', 'Mendel’s laws'),
+            summary: L(
+              'Erbsen kreuzen, Keimzellen ins Schema ziehen, Nachkommen ziehen: dominant und rezessiv, 3 : 1, Rückkreuzung, zwei Merkmale und Stammbaum.',
+              'Cross peas, drag gametes into the square, draw offspring: dominant and recessive, 3 : 1, test cross, two traits and pedigrees.',
+            ),
+            slug: L('mendelsche-regeln', 'mendels-laws'),
+            grades: [9, 12],
+            keywords: L(
+              ['Mendel', 'Vererbung', 'Kreuzungsschema', 'Genotyp', 'Phänotyp', 'dominant', 'rezessiv', 'Rückkreuzung', 'Stammbaum', 'Blutgruppen', 'Erbse'],
+              ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
-          planned('dna-replikation', L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'), [9, 12]),
+          {
+            id: 'dna-replikation',
+            status: 'ready',
+            slug: L('dna-replikation', 'dna-replication'),
+            title: L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'),
+            summary: L(
+              'Drehbare Doppelhelix, Basen paaren, laufende Replikationsgabel mit Leit- und Folgestrang, Meselson-Stahl-Versuch, Größen der DNA und Aufgaben.',
+              'Rotatable double helix, pairing bases, a running replication fork with leading and lagging strand, the Meselson–Stahl experiment, sizes of DNA and tasks.',
+            ),
+            keywords: L(
+              ['DNA', 'Doppelhelix', 'Basenpaarung', 'Nukleotid', 'Replikation', 'semikonservativ', 'Okazaki', 'Polymerase', 'Meselson-Stahl', 'Chargaff', 'Chromosom'],
+              ['DNA', 'double helix', 'base pairing', 'nucleotide', 'replication', 'semiconservative', 'Okazaki', 'polymerase', 'Meselson–Stahl', 'Chargaff', 'chromosome'],
+            ),
+            grades: [9, 12],
+          },
           // Nr. 10
           {
             id: 'proteinbiosynthese',

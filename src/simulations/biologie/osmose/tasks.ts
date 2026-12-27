@@ -2,7 +2,7 @@
  * Übungsaufgaben „Osmose“: 11 Arten, die ersten sechs grundlegend, die
  * anderen vertieft (rechnen). Zahlen wechseln mit der Aufgabennummer.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import type { BiText } from '../../../sim-core/bio';
 import { naclMolar, osmoticPressure, protoplastVolume } from './model';
 
@@ -149,7 +149,7 @@ export function makeTask(n: number): QuizTask {
 }
 
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
-  let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
+  let s = joinThousands(raw, task.answer).trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit.replace(/\s+/g, ''), '');
   if (!s) return 'invalid';
   const v = Number(s);

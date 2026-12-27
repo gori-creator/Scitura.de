@@ -3,7 +3,7 @@
  * (1–6 Grundlagen, 7–10 vertieft). Zahlen und Reihenfolgen hängen
  * reproduzierbar von der Aufgabennummer ab.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { CELL_NAMES, CELL_TYPES, SIZES, cellSizeFromField, fieldDiameterMm, imageScale, part, totalMagnification, type CellType, type DetailId, type Localized, type Objective } from './model';
 
 export const TASK_COUNT = 10;
@@ -172,7 +172,7 @@ export function makeTask(n: number): QuizTask {
 }
 
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
-  let s = raw.trim().replace(/\s+/g, '').replace('−', '-');
+  let s = joinThousands(raw, task.answer).trim().replace(/\s+/g, '').replace('−', '-');
   s = s.replace(/(µm|um|mm|×|x|:1)$/i, '');
   // Tausenderpunkt in Eingaben wie „2.000“ oder „2,000“ entfernen
   s = s.replace(/^(\d{1,3})[.,](\d{3})$/, '$1$2').replace(',', '.');
