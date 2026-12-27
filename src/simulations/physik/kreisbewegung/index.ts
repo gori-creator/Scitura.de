@@ -1288,11 +1288,45 @@ export default defineSimulation({
       const textWidth = (s: string, size: number, weight: number) => measureSubText(g, s, { size, family: theme.font, weight, color: theme.text });
       const blocked: Rect[] = [];
       const curve: [number, number][] = [];
-      const lineYs: number[] = [];
       const hitCount = (b: Rect) => {
         const area = blocked.reduce((sum, q) => sum + Math.max(0, Math.min(b.x + b.w, q.x + q.w) - Math.max(b.x, q.x)) * Math.max(0, Math.min(b.y + b.h, q.y + q.h) - Math.max(b.y, q.y)), 0);
         const onCurve = curve.filter(([x, y]) => x > b.x - 3 && x < b.x + b.w + 3 && y > b.y - 3 && y < b.y + b.h + 3).length;
         return area + onCurve * 20;
+      };
+      // Name der Grenzmarke (v_max, r_min): neben der senkrechten Linie, möglichst auf der kurvenfreien Seite
+      // (v: rechts, r: links)
+      const findMark = (name: string, at: number, side: 1 | -1): Rect | null => {
+        const w = textWidth(name, 11, 600);
+        const x = chart.px(at);
+        const y0 = chart.py(0);
+        const h = y0 - chart.py(lim);
+        let spot: Rect | null = null;
+        let best = Infinity;
+        [side, -side].forEach((dir, i) => {
+          [0.5, 0.65, 0.35, 0.8, 0.2, 1.3, 1.6, 2, 2.6].forEach((f, j) => {
+            const box: Rect = { x: dir > 0 ? x + 5 : x - 5 - w, y: y0 - Math.max(9, h * f) - 7, w, h: 14 };
+            if (box.x < chart.rect.x + 2 || box.x + box.w > chart.rect.x + chart.rect.w - 2 || box.y < chart.rect.y + 16 || box.y + box.h > y0 - 2) return;
+            const onLine = [...ROAD_ORDER.map((id) => chart.py(maxFriction(ROADS[id], p.mc) / k)), chart.py(lim)].some((ly) => ly > box.y - 1 && ly < box.y + box.h + 1);
+            const s = hitCount({ x: box.x - (dir > 0 ? 0 : 4), y: box.y, w: box.w + 4, h: box.h }) + (onLine ? 8 : 0) + i * 3 + j * 0.1 + (f > 1 ? 6 : 0);
+            if (s < best) {
+              best = s;
+              spot = box;
+            }
+          });
+        });
+        return spot;
+      };
+      let markSpot: Rect | null = null;
+      // … gezeichnet nach der Kurve, mit Untergrund
+      const markName = (name: string) => {
+        if (!markSpot) return;
+        const b = markSpot as Rect;
+        g.save();
+        g.fillStyle = withAlpha(theme.bg, 0.92);
+        roundRect(g, b.x - 2, b.y, b.w + 4, b.h, 4);
+        g.fill();
+        g.restore();
+        chart.textPx(b.x, b.y + 7, name, { color: theme.muted, size: 11, weight: '600', align: 'left', baseline: 'middle', halo: false });
       };
       // Grenzlinien
       if (car) {
@@ -1306,6 +1340,10 @@ export default defineSimulation({
           curve.push(q);
           last = q;
         }
+        // auch die senkrechte Grenzmarke (v_max bzw. r_min) bleibt frei von Namen
+        const mark = byR ? minRadius(mu(), v) : maxCornerSpeed(mu(), r);
+        const hasMark = mark <= xMax && !ctx.hidden;
+        if (hasMark) for (let y = chart.py(lim); y < chart.py(0); y += 4) curve.push([chart.px(mark), y]);
         // ausgewählte Fahrbahn zuerst beschriften, andere nur, wenn Platz ist
         const taken: number[] = [];
         const order = [p.road as RoadId, ...ROAD_ORDER.filter((id) => id !== p.road)];
@@ -1324,12 +1362,15 @@ export default defineSimulation({
           const ly = chart.py(Math.min(F, yMax)) + (low ? -4 - 14 : 6);
           blocked.push({ x: lx, y: ly, w: lw, h: 15 });
         }
+        if (hasMark) {
+          markSpot = findMark(byR ? 'r_min' : 'v_max', mark, byR ? -1 : 1);
+          if (markSpot) blocked.push(markSpot);
+        }
         for (const id of order) {
           const fl = maxFriction(ROADS[id], p.mc) / k;
           const sel = id === p.road;
           chart.hline(fl, { color: sel ? theme.text : theme.muted, width: sel ? 2 : 1, dash: sel ? [] : [4, 4], alpha: sel ? 0.9 : 0.6 });
           const py = chart.py(fl);
-          lineYs.push(py);
           if (taken.some((q) => Math.abs(q - py) < 14)) continue;
           // Name rechts auf der Linie; ist dort schon etwas, weiter links auf derselben Linie
           const w = textWidth(ctx.t(id), 11, sel ? 700 : 600);
@@ -1360,35 +1401,6 @@ export default defineSimulation({
         chart.text(left ? 0 : xMax, lim, ctx.t('breakLine'), { color: theme.text, size: 11, weight: 'bold', align: left ? 'left' : 'right', baseline: 'bottom', offset: [left ? 8 : -4, -3] });
       }
       const clip = yMax * 1.5;
-      // Name der Grenzmarke: neben der senkrechten Linie, auf der kurvenfreien Seite (v: rechts, r: links), mit Untergrund
-      const markName = (name: string, at: number, side: 1 | -1) => {
-        const w = textWidth(name, 11, 600);
-        const x = chart.px(at);
-        const y0 = chart.py(0);
-        const h = y0 - chart.py(lim);
-        let spot: Rect | null = null;
-        let best = Infinity;
-        [side, -side].forEach((dir, i) => {
-          [0.5, 0.65, 0.35, 0.8, 0.2, 1.3, 1.6, 2, 2.6].forEach((f, j) => {
-            const box: Rect = { x: dir > 0 ? x + 5 : x - 5 - w, y: y0 - Math.max(9, h * f) - 7, w, h: 14 };
-            if (box.x < chart.rect.x + 2 || box.x + box.w > chart.rect.x + chart.rect.w - 2 || box.y < chart.rect.y + 16 || box.y + box.h > y0 - 2) return;
-            const onLine = [...lineYs, chart.py(lim)].some((ly) => ly > box.y - 1 && ly < box.y + box.h + 1);
-            const s = hitCount(box) + (onLine ? 8 : 0) + i * 3 + j * 0.1;
-            if (s < best) {
-              best = s;
-              spot = box;
-            }
-          });
-        });
-        if (!spot) return;
-        const b = spot as Rect;
-        g.save();
-        g.fillStyle = withAlpha(theme.bg, 0.92);
-        roundRect(g, b.x - 2, b.y, b.w + 4, b.h, 4);
-        g.fill();
-        g.restore();
-        chart.textPx(b.x, b.y + 7, name, { color: theme.muted, size: 11, weight: '600', align: 'left', baseline: 'middle', halo: false });
-      };
       if (!byR) {
         chart.fn((x) => Math.min(clip, (m * x * x) / r / k), { color: fColor(), width: 3, from: 0, to: xMax });
         // Grenzgeschwindigkeit
@@ -1396,7 +1408,7 @@ export default defineSimulation({
         // Grenzmarke im Aufgabenmodus ausgeblendet (Lösung von Aufgabe 2 und 3)
         if (vb <= xMax && !ctx.hidden) {
           chart.segment([vb, 0], [vb, lim], { color: theme.muted, width: 1.4, dash: [4, 4] });
-          if (car) markName('v_max', vb, 1);
+          if (car) markName('v_max');
         }
       } else {
         // F_Z(r) bei fester Geschwindigkeit (Hyperbel)
@@ -1414,7 +1426,7 @@ export default defineSimulation({
           const rmin = minRadius(mu(), v);
           if (rmin <= xMax && !ctx.hidden) {
             chart.segment([rmin, 0], [rmin, lim], { color: theme.muted, width: 1.4, dash: [4, 4] });
-            markName('r_min', rmin, -1);
+            markName('r_min');
           }
         }
       }

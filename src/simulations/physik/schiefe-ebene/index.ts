@@ -779,9 +779,10 @@ export default defineSimulation({
     /* ---------- Freie Plätze für Beschriftungen ---------- */
     type Box = { x: number; y: number; w: number; h: number };
     /** Was in der Szene schon steht: Felder (Beschriftungen), Strecken (Pfeile, Maßlinien; mit Breite), Vielecke (Körper). */
-    const obst = { boxes: [] as Box[], segs: [] as { a: Pt; b: Pt; w: number }[], polys: [] as Pt[][], scene: null as Rect | null };
+    const obst = { boxes: [] as Box[], segs: [] as { a: Pt; b: Pt; w: number }[], polys: [] as Pt[][], scene: null as Rect | null, top: null as Box | null, dim: null as Box | null };
     function resetObstacles(r: Rect): void {
       obst.boxes = [];
+      obst.dim = null;
       obst.segs = [];
       obst.polys = [];
       obst.scene = r;
@@ -1055,6 +1056,7 @@ export default defineSimulation({
         const lw = Math.max(48, 52 * Math.abs(Math.cos(a)) + 18 * Math.abs(Math.sin(a)));
         const lh = Math.max(24, 52 * Math.abs(Math.sin(a)) + 18 * Math.abs(Math.cos(a)));
         obst.boxes.push({ x: A1[0] + (A2[0] - A1[0]) * 0.78 + n[0] * 10 - lw / 2, y: A1[1] + (A2[1] - A1[1]) * 0.78 + n[1] * 10 - lh / 2, w: lw, h: lh });
+        obst.dim = obst.boxes[obst.boxes.length - 1]!;
         gx.save();
         // Beschriftung im oberen Teil, damit sie nicht mit den Kräften am Körper kollidiert
         gx.translate(A1[0] + (A2[0] - A1[0]) * 0.78 + n[0] * 10, A1[1] + (A2[1] - A1[1]) * 0.78 + n[1] * 10);
@@ -1072,6 +1074,8 @@ export default defineSimulation({
         const rows = 1 + (p.parts ? 2 : 0) + (p.body === 'block' ? 1 : 0) + (p.km ? 1 : 0);
         obst.boxes.push({ x: legendRight ? r.x + r.w - 240 : r.x + 10, y: r.y + 10, w: 230, h: rows * 21 + 40 });
       }
+      // Legende bzw. Plakette liegt über allem: der Kraftmesser-Wert darf nicht darunter geraten
+      obst.top = obst.boxes[obst.boxes.length - 1]!;
       // Kraftmesser
       obst.boxes.push({ x: T[0] - 11, y: T[1] - 11, w: 22, h: 22 });
       const meterLabel = p.km ? drawMeter(g0) : null;
@@ -1365,11 +1369,19 @@ export default defineSimulation({
         // zuerst über dem Gehäuse, sonst unter der Ebene bzw. weiter zum Körper hin
         let best: Box | null = null;
         let bestN = Infinity;
-        for (const [along, d] of [[0, 22], [-40, 22], [0, -34], [-50, -34], [-90, 30], [30, -40], [-70, 44], [0, -54], [-40, -54], [-70, -60]] as Pt[]) {
+        // auch der Körper selbst bleibt möglichst frei
+        const c = bodyCenter(g0, state.s);
+        const half = bodySize(g0).bw / 2;
+        const body: Box = { x: c[0] - half, y: c[1] - half, w: 2 * half, h: 2 * half };
+        for (const [along, d] of [[0, 22], [-40, 22], [0, -34], [-50, -34], [-90, 30], [30, -40], [-70, 44], [0, -54], [-40, -54], [-70, -60], [0, -84], [-40, -84], [-100, -52], [-130, -52], [0, 64], [-50, 64], [-90, 56]] as Pt[]) {
           const cx = mg.start[0] + mg.u[0] * (mid + along) - Math.sin(a) * d;
           const cy = mg.start[1] + mg.u[1] * (mid + along) - Math.cos(a) * d;
           const b = { x: Math.max(4, Math.min(surface.width - 4 - bw, cx - bw / 2)), y: cy - 11, w: bw, h: size + 11 };
-          const n = collisions(b, 1);
+          // den Ring (Griff) möglichst nie verdecken
+          const onRing = b.x < mg.ring[0] + 11 && b.x + b.w > mg.ring[0] - 11 && b.y < mg.ring[1] + 11 && b.y + b.h > mg.ring[1] - 11;
+          const top = obst.top;
+          const over = (o: Box | null) => !!o && b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y;
+          const n = collisions(b, 1) + (onRing ? 10 : 0) + (over(top) ? 20 : 0) + (over(obst.dim) ? 4 : 0) + (over(body) ? 5 : 0);
           if (n < bestN) {
             best = b;
             bestN = n;
