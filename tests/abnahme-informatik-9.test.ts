@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { fill } from '../src/sim-core/info';
 import { timeMessage, timeView } from '../src/simulations/informatik/datenmengen/scene-time';
 import { STRINGS as SIZE } from '../src/simulations/informatik/datenmengen/strings';
-import { readNumber } from '../src/simulations/informatik/datenmengen/tasks';
+import { checkTask as checkData, makeTask as dataTask, readNumber } from '../src/simulations/informatik/datenmengen/tasks';
 import { STRINGS as RLE } from '../src/simulations/informatik/lauflaengencodierung/strings';
 import { checkTask as rleCheck, makeTask as rleTask } from '../src/simulations/informatik/lauflaengencodierung/tasks';
 import { readSpots } from '../src/simulations/informatik/paritaet-hamming/parity';
@@ -51,6 +51,12 @@ describe('datenmengen', () => {
   it('nimmt alle gefragten Einheiten an', () => {
     for (const s of ['2 TB', '2 KiB', '2 MiB', '2 GiB', '2 Sekunden', '2 seconds', '2 bytes', '2 s', '2']) expect(readNumber(s), s).toBe(2);
     expect(readNumber('2 Hunde')).toBeNull();
+  });
+  it('eine andere Einheit als die gefragte ist falsch', () => {
+    const task = Array.from({ length: 200 }, (_, i) => dataTask(i + 1)).find((t) => /How many kB are/.test(t.question.en))!;
+    expect(checkData(task, `${task.answer} kB`)).toBe('ok');
+    expect(checkData(task, `${task.answer} MB`)).toBe('wrong');
+    expect(checkData(task, String(task.answer))).toBe('ok');
   });
 });
 

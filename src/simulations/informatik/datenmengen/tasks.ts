@@ -424,11 +424,21 @@ export function readNumber(raw: string): number | null {
     .replace(',', '.');
   return /^\d{1,9}(\.\d{1,3})?$/.test(s) ? Number(s) : null;
 }
+/** Einheit in einer Schreibweise: „Sekunden“ wie „s“, „bytes“ wie „Byte“. */
+const unitOf = (raw: string): string => raw.toLowerCase().replace(/^(sekunden|seconds|sek)$/, 's').replace(/^(byte|bit)s$/, '$1');
+/** Steht hinter der Zahl eine andere Einheit als die gefragte? „2000 MB“ sind nicht 2000 kB. */
+function wrongUnit(task: Task, raw: string): boolean {
+  const typed = raw.match(/\d\s*([a-z]+)\s*$/i)?.[1];
+  const asked = task.question.en.match(/how many ([a-z]+)/i)?.[1];
+  if (!typed || !asked) return false;
+  return unitOf(typed) !== unitOf(asked) && /^([kmgt]i?b|byte|bit|s)$/.test(unitOf(asked));
+}
 /** Prüft die Eingabe: Nummer der Antwort oder eine Zahl. */
 export function checkTask(task: Task, raw: string): Verdict {
   raw = joinThousands(raw, task.answer);
   const k = readNumber(raw);
   if (k === null) return 'invalid';
+  if (!task.options && wrongUnit(task, raw)) return 'wrong';
   if (!task.options) return Math.abs(k - task.answer) < 1e-6 ? 'ok' : 'wrong';
   if (!Number.isInteger(k) || k < 1 || k > task.options.length) return 'invalid';
   return k - 1 === task.answer ? 'ok' : 'wrong';
