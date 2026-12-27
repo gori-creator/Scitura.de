@@ -34,7 +34,10 @@ export function fairMessage(v: Tv, s: FairState): string {
     const w = metrics(run).waiting[SLOW]!;
     const vars = { s: run.first[SLOW]!, w, n: s.hn, a: s.aging };
     if (s.hs === 'sjf') return v.tr('huSjf', vars);
-    return v.tr(s.aging > 0 ? 'huAging' : 'huPrio', vars);
+    if (!s.aging) return v.tr('huPrio', vars);
+    // Zu langsames Altern hilft nicht: X beginnt dann so spät wie ohne
+    const helps = run.first[SLOW]! < hungerRun({ ...s, aging: 0 }).first[SLOW]!;
+    return v.tr(helps ? 'huAging' : 'huAgingNone', vars);
   }
   if (s.topic === 'illusion') {
     const run = illusionRun(s.procs);
@@ -130,7 +133,7 @@ function cores(v: View, x: number, y: number, w: number, bottom: number, s: Fair
     y += 17;
     y += drawGantt(v, x, y, w, { segments, procs: s.procs }, { end, barH: 24, veil: s.hidden }) + 4;
   });
-  if (y + 70 < bottom) y += banner(v, x, y, w, v.tr('coreNote')) + 8;
+  if (!s.hidden && y + 70 < bottom) y += banner(v, x, y, w, v.tr('coreNote')) + 8;
   photos(v, x, y, w, bottom, [
     { key: 'kasse', caption: 'pTills' },
     { key: 'prozessor', caption: 'pCores' },

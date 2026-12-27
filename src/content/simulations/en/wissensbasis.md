@@ -82,7 +82,7 @@ The rules only tell apart the five animals of this knowledge base. A fox can bar
 | Good when | all conclusions are needed | a specific question is asked |
 | Drawback | derives things nobody needs | without a goal it must try many options |
 
-The simulation counts how often a rule is **checked**. Forward counts every rule in every round. Backward counts every rule tried for a goal.
+The simulation counts how often a rule is **checked**. Forward counts every rule in every round; rules with `\+` only count once nothing else new follows. Backward counts every rule tried for a goal.
 
 [Is it a penguin?](?mode=wege&fr=pin) · [Which animal is it?](?mode=wege&fr=welches&tier=hund)
 
@@ -184,7 +184,7 @@ Write each fact on a card and each rule on a sheet. One group plays “forward�
 
 ## Limits of the model
 
-* The animal rules only tell apart the six animals of this example. They are not enough in nature: whales also nurse their young and live only in water.
+* The animal rules only tell apart the five animals of this example. They are not enough in nature: whales also nurse their young and live only in water.
 * There are only positive facts. “Not” always means “not provable”.
 * No lists, no arithmetic, no probabilities.
 * Forward chaining evaluates rules with `\+` only when the other rules give nothing new.

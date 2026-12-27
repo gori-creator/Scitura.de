@@ -138,6 +138,8 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT: number | null = null;
+    /** Gesperrter Schritt im verdeckten Zustand: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
     let task: Task = makeTask(1);
     let verdict: Verdict | null = null;
     let tries = 0;
@@ -208,9 +210,14 @@ export default defineSimulation({
     }
     function refresh(): void {
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas_${mode()}`));
-      ctx.readout('info', message());
+      ctx.readout('info', blocked && veiled() ? tr('locked') : message());
       ctx.readout('res', result());
       ctx.requestRender();
+    }
+    /** Verdeckt würde der Ablauf die Lösung zeigen: ansagen statt wortlos nichts zu tun. */
+    function lock(): void {
+      blocked = true;
+      ctx.announce(tr('locked'));
     }
     function halt(): void {
       ctx.clock.pause();
@@ -222,6 +229,7 @@ export default defineSimulation({
       const cut = id.indexOf('-');
       const kind = id.slice(0, cut);
       const a = id.slice(cut + 1);
+      blocked = false;
       if (ctx.locked) return;
       if (kind === 'off') {
         const off = offSet();
@@ -264,6 +272,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -279,6 +288,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           if (any('q', 'off', 'gr', 'ro', 'tg') && !changed.has('st')) ctx.set({ st: '' });
@@ -297,11 +307,13 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
-        } else if (!veiled()) {
+        } else if (veiled()) lock();
+        else {
           halt();
           const { at, last } = position();
           if (id === 'sol') {
@@ -316,6 +328,10 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(p) || veiled()) {
           ctx.clock.pause();
+          if (hasSteps(p)) {
+            lock();
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -334,10 +350,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
-        if (hasSteps(p)) goTo(0);
+        blocked = false;
+        if (hasSteps(p) && !veiled()) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

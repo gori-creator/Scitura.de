@@ -48,7 +48,7 @@ export function forecastMessage(v: Tv, s: ForecastState): Message {
   const y = predict(bestLine(s.set.points), s.xv);
   const [a, b] = dataRange(s.set.points);
   const vars = { a: f.num(a), b: f.num(b), u: t(v, s.set.xUnit) };
-  if (y < 0) return { text: v.tr('negative', { y: f.num(y, 0), u: t(v, s.set.yUnit) }), tone: 'no' };
+  if (Math.round(y) < 0) return { text: v.tr('negative', { y: f.num(y, 0), u: t(v, s.set.yUnit) }), tone: 'no' };
   return s.xv >= a && s.xv <= b ? { text: v.tr('inside', vars), tone: 'ok' } : { text: v.tr('outside', vars), tone: 'no' };
 }
 

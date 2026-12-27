@@ -1,15 +1,15 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import { fill } from '../../../sim-core/info';
 import { big, type Lang, type View } from './common';
-import { CURVES, curveOf, SETS, setOf } from './data';
-import { bestLine, MAX_DEGREE, MAX_STEPS, mse, predict, type Point } from './model';
+import { CURVES, curveOf, icePairs, SETS, setOf } from './data';
+import { bestDegree, bestLine, correlation, degreeErrors, MAX_DEGREE, MAX_STEPS, mse, predict, type Point } from './model';
 import { PRESETS } from './presets';
 import { curveMessage, drawCurve, type CurveState } from './scene-curve';
 import { descentData, descentMessage, drawDescent, type DescentData, type DescentState } from './scene-descent';
 import { drawError, errorMessage, type ErrorState } from './scene-error';
-import { drawForecast, forecastMessage, type Case, type ForecastState } from './scene-forecast';
+import { drawForecast, forecastMessage, outlierPoints, partialCorrelation, type Case, type ForecastState } from './scene-forecast';
 import { drawQuiz, showSolution } from './scene-quiz';
-import { drawRate, rateMessage, rateRuns, type RateRun, type RateState } from './scene-rate';
+import { drawRate, rateMessage, rateRuns, VERDICT_KEY, type RateRun, type RateState } from './scene-rate';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
 import { IMAGES } from './tiles';
@@ -138,6 +138,8 @@ export default defineSimulation({
     let hits: { id: string; r: Rect; label?: string }[] = [];
     let keySig = '';
     let clockT: number | null = null;
+    /** Gesperrter Knopf im verdeckten Zustand: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
     let pointer = { x: 0, y: 0 };
     let tapPlot: Plot | null = null;
     let task: Task = makeTask(1);
@@ -180,7 +182,7 @@ export default defineSimulation({
     };
     const errorState = (): ErrorState => ({ set: set(), line: { m: Number(p.m), b: Number(p.b) }, squares: Boolean(p.sq), showBest: Boolean(p.best), hidden: veiled() });
     const outlier = (): Point => [Number(p.ox), Number(p.oy)];
-    const forecastState = (): ForecastState => ({ fall: p.fall as Case, set: set(), xv: Number(p.xv), outlier: outlier(), withOutlier: Boolean(p.mit), cause: Boolean(p.gem), hidden: veiled() });
+    const forecastState = (): ForecastState => ({ fall: p.fall as Case, set: set(), xv: Number(p.xv), outlier: outlier(), withOutlier: Boolean(p.mit), cause: Boolean(p.gem) && !veiled(), hidden: veiled() });
     const curveState = (): CurveState => ({ set: curveOf(String(p.kd)), high: Number(p.hg), showTest: Boolean(p.test), hidden: veiled() });
 
     function message(): string {
@@ -205,11 +207,24 @@ export default defineSimulation({
         return tr('nowValues', { w: big(tv, d.trace[k]!.w), c: big(tv, d.trace[k]!.c), e: big(tv, d.trace[k]!.loss) });
       }
       if (m === 'vorhersage' && p.fall === 'bereich') return tr('forecastValue', { y: f.num(predict(bestLine(set().points), Number(p.xv)), 0), u: set().yUnit[lang] });
+      if (m === 'rate') return rateData().map((x) => `η = ${f.num(x.rate, 2)} (${tr(VERDICT_KEY[x.verdict])})`).join(' · ');
+      if (m === 'vorhersage' && p.fall === 'ausreisser') {
+        const s = forecastState();
+        const a = f.num(bestLine(s.set.points).m, 2);
+        return s.withOutlier ? tr('rOut', { a, b: f.num(bestLine(outlierPoints(s)).m, 2) }) : tr('rOutOff', { a });
+      }
+      if (m === 'vorhersage') return tr('rCause', { r: f.num(correlation(icePairs), 2), p: f.num(partialCorrelation(), 2) });
+      if (m === 'kurve') {
+        const s = curveState();
+        const list = degreeErrors(s.set.train, s.set.test);
+        const g = bestDegree(list);
+        return s.showTest ? tr('rCurve', { g, e: big(tv, list[g - 1]!.test) }) : tr('rCurveTrain', { d: s.high, e: big(tv, list[s.high - 1]!.train, 2) });
+      }
       return null;
     }
     function refresh(): void {
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas_${mode()}`));
-      ctx.readout('info', message());
+      ctx.readout('info', blocked && veiled() ? tr('locked') : message());
       ctx.readout('res', result());
       ctx.setAction('own', { label: ctx.t(p.best ? 'bestOff' : 'bestOn') });
       ctx.requestRender();
@@ -219,7 +234,16 @@ export default defineSimulation({
       clockT = null;
     }
     const lastStep = () => (mode() === 'abstieg' ? data().trace.length - 1 : MAX_STEPS);
+    /** Verdeckt wäre das die Lösung: ansagen statt wortlos nichts zu tun. */
+    function lock(): void {
+      blocked = true;
+      ctx.announce(tr('locked'));
+    }
     function goTo(n: number): void {
+      if (veiled() && (mode() === 'rate' || n > intOf(p.st, 0, MAX_STEPS))) {
+        lock();
+        return;
+      }
       const next = String(Math.max(0, Math.min(lastStep(), n)));
       if (String(p.st) !== next) ctx.set({ st: next });
       ctx.announce(message());
@@ -239,6 +263,7 @@ export default defineSimulation({
     }
     function tap(id: string): void {
       const [kind = '', a = ''] = id.split('-');
+      blocked = false;
       if (kind === 'chart') tapChart();
       else if (kind === 'hg') ctx.set({ hg: Number(a) });
       else if (kind === 'opt') ctx.set({ qa: a });
@@ -260,6 +285,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -275,6 +301,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           if (changed.has('ds')) {
@@ -294,18 +321,22 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
         } else if (id === 'own') {
-          ctx.set({ best: !p.best });
-          return;
+          if (!veiled() || p.best) {
+            ctx.set({ best: !p.best });
+            return;
+          }
+          lock();
         } else {
           halt();
           const at = intOf(p.st, 0, MAX_STEPS);
           if (id === 'first') {
-            if (mode() === 'rate') clockT = 0;
+            if (mode() === 'rate' && !veiled()) clockT = 0;
             goTo(0);
           } else if (id === 'last') goTo(mode() === 'rate' ? 0 : lastStep());
           else goTo(at + (id === 'prev' ? -1 : id === 'ten' ? 10 : 1));
@@ -316,6 +347,10 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!is('abstieg', 'rate')(p) || veiled()) {
           ctx.clock.pause();
+          if (is('abstieg', 'rate')(p)) {
+            lock();
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -334,10 +369,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
-        goTo(0);
+        blocked = false;
+        if (!veiled() || mode() !== 'rate') goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

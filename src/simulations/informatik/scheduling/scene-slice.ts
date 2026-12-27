@@ -114,7 +114,7 @@ export function drawSlice(v: View, r: Rect, s: SliceState): void {
     rows: [
       [v.tr('hSwitches'), cell(run.switches)],
       [v.tr('hLost'), cell(m.lost)],
-      [v.tr('hUtil'), cell(`${v.fmt.num(m.utilisation * 100, 0)} %`)],
+      [v.tr('hUtil'), cell(`${v.fmt.num(m.utilisation * 100, 0)}${v.lang === 'de' ? ' %' : '%'}`)],
       [v.tr('hWaitMean'), cell(v.fmt.num(m.meanWaiting, 2))],
       [v.tr('hRespMean'), cell(v.fmt.num(m.meanResponse, 2))],
     ],

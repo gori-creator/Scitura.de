@@ -72,7 +72,7 @@ function evidence(v: View, x: number, y: number, w: number, i: number): number {
   return yy - y;
 }
 
-export function drawMyths(v: View, r: Rect, ir: number): void {
+export function drawMyths(v: View, r: Rect, ir: number, hidden = false): void {
   const x = 8;
   const w = r.w - 16;
   const bottom = r.h - 8;
@@ -91,6 +91,11 @@ export function drawMyths(v: View, r: Rect, ir: number): void {
   box(v, { x, y, w, h }, { fill: withAlpha(v.th.series[1]!, 0.08), stroke: v.th.series[1]!, width: 1.5 });
   paragraph(v, t.claim, x + 12, y + 7, w - 24, { size, weight: 700 });
   y += h + 8;
+  if (hidden) {
+    y += banner(v, x, y, w, v.tr('guess'), 'info') + 8;
+    drawTiles(v, { x, y, w, h: bottom - y }, PHOTOS[i]!, 200);
+    return;
+  }
   y += banner(v, x, y, w, v.tr('mWrong'), 'bad') + 8;
   const wide = w >= 560;
   if (wide) {

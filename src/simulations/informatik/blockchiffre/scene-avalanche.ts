@@ -12,12 +12,15 @@ export interface AvalancheState {
   bit: number;
   where: Where;
   hidden: boolean;
+  notice: string;
 }
 
 export function avalancheMessage(v: Tv, s: AvalancheState): Message {
-  if (s.hidden) return { text: v.tr('aHidden'), tone: 'info' };
+  const lead = s.notice ? `${s.notice} ` : '';
+  const tone = s.notice ? 'no' : 'info';
+  if (s.hidden) return { text: lead + v.tr('aHidden'), tone };
   const a = avalanche(s.block, s.key, s.rounds, s.bit, s.where);
-  return { text: v.tr('aMsg', { n: a.counts[a.counts.length - 1]!, r: s.rounds, m: v.fmt.num(meanChange(s.rounds, s.where), 1) }), tone: 'info' };
+  return { text: lead + v.tr('aMsg', { n: a.counts[a.counts.length - 1]!, r: s.rounds, m: v.fmt.num(meanChange(s.rounds, s.where), 1) }), tone };
 }
 
 /** Beschriftung der Zeilen: Start, Runde 1 … r, Schluss. */

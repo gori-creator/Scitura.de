@@ -82,7 +82,7 @@ Die Regeln unterscheiden nur die fünf Tiere dieser Wissensbasis. Auch ein Fuchs
 | Gut, wenn | man alle Folgerungen braucht | eine bestimmte Frage gestellt ist |
 | Nachteil | leitet auch Unnötiges ab | muss ohne Ziel viele Möglichkeiten probieren |
 
-Die Simulation zählt, wie oft eine Regel **geprüft** wird. Vorwärts zählt jede Regel in jeder Runde. Rückwärts zählt jede Regel, die für ein Ziel versucht wird.
+Die Simulation zählt, wie oft eine Regel **geprüft** wird. Vorwärts zählt jede Regel in jeder Runde; Regeln mit `\+` zählen erst, wenn sonst nichts Neues mehr folgt. Rückwärts zählt jede Regel, die für ein Ziel versucht wird.
 
 [Ist es ein Pinguin?](?mode=wege&fr=pin) · [Welches Tier ist es?](?mode=wege&fr=welches&tier=hund)
 
@@ -184,7 +184,7 @@ Schreibt jeden Fakt auf eine Karte und jede Regel auf ein Blatt. Eine Gruppe spi
 
 ## Grenzen des Modells
 
-* Die Tierregeln unterscheiden nur die sechs Tiere dieses Beispiels. In der Natur reichen sie nicht aus: Auch Wale säugen ihre Jungen und leben nur im Wasser.
+* Die Tierregeln unterscheiden nur die fünf Tiere dieses Beispiels. In der Natur reichen sie nicht aus: Auch Wale säugen ihre Jungen und leben nur im Wasser.
 * Es gibt nur positive Fakten. „Nicht“ bedeutet immer „nicht beweisbar“.
 * Keine Listen, keine Rechnungen, keine Wahrscheinlichkeiten.
 * Regeln mit `\+` werden vorwärts erst ausgewertet, wenn die übrigen Regeln nichts Neues mehr liefern.

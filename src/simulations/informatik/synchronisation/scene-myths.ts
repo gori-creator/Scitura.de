@@ -56,6 +56,8 @@ const PHOTOS: Record<number, { key: ImageKey; caption: string }[]> = {
 /** Inhalt zur Behauptung; gibt die Höhe zurück. */
 function evidence(v: View, x: number, y: number, w: number, s: MythState): number {
   const f = mythFacts();
+  // Diese drei Gegenbeispiele sind selbst schon die Lösung
+  if (s.hidden && [1, 5, 6].includes(s.which)) return paragraph(v, v.tr('think'), x, y, w, { size: 14, weight: 700 }) + 6;
   if (s.which === 1) {
     const half = (w - 8) / 2;
     const h = 30 + 3 * CODE_LINE + 6;
@@ -64,12 +66,13 @@ function evidence(v: View, x: number, y: number, w: number, s: MythState): numbe
     const account = v.tr('account');
     box(v, { x, y, w: half, h });
     line(v, v.tr('mThought'), x + 8, y + 19, half - 14, { size: 13, weight: 700 });
-    codePanel(v, x + 4, y + 28, half - 8, lines([`${account} = ${account} + 10`]), mainColor(v));
+    // Auf dem Handy bricht die Zeile um, statt über den Kasten zu laufen
+    paragraph(v, `${account} = ${account} + 10`, x + 10, y + 30, half - 18, { size: 12.5, mono: true });
     box(v, { x: x + half + 8, y, w: half, h }, { stroke: threadColor(v, 0) });
     line(v, v.tr('mReally'), x + half + 16, y + 19, half - 14, { size: 13, weight: 700 });
     codePanel(v, x + half + 12, y + 28, half - 8, lines([`${old} = ${account}`, `${old} = ${old} + 10`, `${account} = ${old}`]), mainColor(v));
     let dy = h + 6;
-    dy += paragraph(v, v.tr('mOrder', { x: s.hidden ? '?' : v.fmt.num(f.result), r: v.fmt.num(f.expected) }), x, y + dy, w, { size: 13 }) + 2;
+    dy += paragraph(v, v.tr('mOrder', { x: v.fmt.num(f.result), r: v.fmt.num(f.expected) }), x, y + dy, w, { size: 13 }) + 2;
     return dy;
   }
   if (s.which === 2) {
@@ -99,8 +102,8 @@ function evidence(v: View, x: number, y: number, w: number, s: MythState): numbe
     const graph: Rect = { x, y, w: gw, h: 190 };
     const m = deadlockMachine('keine');
     box(v, graph);
-    drawGraph(v, graph, resourceGraph(m, runSchedule(m, 'ab').state), !s.hidden, s.hidden);
-    const text5 = v.tr('mMoves', { n: s.hidden ? '?' : f.moves, k: s.hidden ? '?' : f.stuck });
+    drawGraph(v, graph, resourceGraph(m, runSchedule(m, 'ab').state), true, false);
+    const text5 = v.tr('mMoves', { n: f.moves, k: f.stuck });
     if (w - gw > 180) {
       paragraph(v, text5, x + gw + 12, y + 8, w - gw - 12, { size: 13.5 });
       return 196;

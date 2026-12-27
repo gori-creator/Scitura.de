@@ -51,6 +51,9 @@ function choice(items: readonly Txt[], rand: Rand): { options: Txt[]; answer: nu
   return { options, answer: options.indexOf(items[0]!) };
 }
 
+/** Geteiltzeichen der Sprache. */
+const colon = (l: 'de' | 'en'): string => (l === 'de' ? ':' : '÷');
+
 type Body = Omit<Task, 'n' | 'kind' | 'level'>;
 
 /** Gerade als Text, Minus und Komma sprachrichtig. */
@@ -164,7 +167,7 @@ function slope(rand: Rand, n: number): Body {
   const s = SLOPES[Math.floor(n / TASK_COUNT) % SLOPES.length]!;
   const m = int(rand, 2, 8) * s.sign;
   const a = Math.abs(m);
-  const more = s.sign > 0 ? txt('mehr', 'more') : txt('weniger', 'fewer');
+  const more = s.sign > 0 ? txt('mehr', 'more') : txt('weniger', 'less');
   const good = both((l) => (l === 'de' ? `${s.dx.de} sagt das Modell im Mittel ${a} ${s.dy.de} ${more.de} vorher.` : `${s.dx.en} the model predicts on average ${a} ${s.dy.en} ${more.en}.`));
   const wrong1 = both((l) => (l === 'de' ? `Bei x = 0 ist y genau ${num(m).de}.` : `At x = 0, y is exactly ${num(m).en}.`));
   const wrong2 = both((l) => (l === 'de' ? `Jeder Punkt weicht höchstens ${a} ${s.dy.de} von der Geraden ab.` : `Every point deviates at most ${a} ${s.dy.en} from the line.`));
@@ -178,10 +181,10 @@ function slope(rand: Rand, n: number): Body {
 }
 
 const CAUSES = [
-  { a: txt('verkaufte Sonnenbrillen', 'sunglasses sold'), b: txt('verkaufte Eiskugeln', 'ice cream scoops sold'), c: txt('Das warme, sonnige Wetter erhöht beides.', 'Warm, sunny weather raises both.'), photo: 'sonnenbrille' },
-  { a: txt('die Schuhgröße von Kindern', 'children’s shoe size'), b: txt('ihre Lesegeschwindigkeit', 'their reading speed'), c: txt('Das Alter: Ältere Kinder haben größere Füße und lesen schneller.', 'Age: older children have bigger feet and read faster.'), photo: 'turnschuh' },
-  { a: txt('die Heizkosten', 'heating costs'), b: txt('der Verkauf von Handschuhen', 'glove sales'), c: txt('Kalte Tage erhöhen beides.', 'Cold days raise both.'), photo: 'heizkoerper' },
-  { a: txt('verkaufte Sonnenschirme', 'parasols sold'), b: txt('der Wasserverbrauch im Garten', 'water use in the garden'), c: txt('Trockenes, heißes Wetter erhöht beides.', 'Dry, hot weather raises both.'), photo: 'giesskanne' },
+  { s: txt('Je mehr Sonnenbrillen verkauft werden, desto mehr Eiskugeln werden verkauft.', 'the more sunglasses are sold, the more scoops of ice cream are sold.'), c: txt('Das warme, sonnige Wetter erhöht beides.', 'Warm, sunny weather raises both.'), photo: 'sonnenbrille' },
+  { s: txt('Je größer die Schuhe von Kindern sind, desto schneller lesen sie.', 'the bigger children’s shoes are, the faster they read.'), c: txt('Das Alter: Ältere Kinder haben größere Füße und lesen schneller.', 'Age: older children have bigger feet and read faster.'), photo: 'turnschuh' },
+  { s: txt('Je höher die Heizkosten sind, desto mehr Handschuhe werden verkauft.', 'the higher the heating costs are, the more gloves are sold.'), c: txt('Kalte Tage erhöhen beides.', 'Cold days raise both.'), photo: 'heizkoerper' },
+  { s: txt('Je mehr Sonnenschirme verkauft werden, desto mehr Wasser wird im Garten verbraucht.', 'the more parasols are sold, the more water is used in gardens.'), c: txt('Trockenes, heißes Wetter erhöht beides.', 'Dry, hot weather raises both.'), photo: 'giesskanne' },
 ] as const;
 
 /* 6: Datenbereich oder Ursache */
@@ -205,7 +208,7 @@ function limits(rand: Rand, n: number): Body {
   const wrong1 = both((l) => (l === 'de' ? 'Das eine verursacht sicher das andere.' : 'One certainly causes the other.'));
   const wrong2 = both((l) => (l === 'de' ? 'Ein Zusammenhang ohne Ursache kann nur ein Rechenfehler sein.' : 'A relation without cause can only be a calculation error.'));
   return {
-    question: both((l) => (l === 'de' ? `In den Daten gilt: Je größer ${c.a.de}, desto größer ${c.b.de}. Was ist die beste Erklärung?` : `In the data: the higher ${c.a.en}, the higher ${c.b.en}. What is the best explanation?`)),
+    question: both((l) => (l === 'de' ? `In den Daten gilt: ${c.s.de} Was ist die beste Erklärung?` : `In the data: ${c.s.en} What is the best explanation?`)),
     table: null,
     ...choice([c.c, wrong1, wrong2], rand),
     solution: both((l) => (l === 'de' ? `${c.c.de} Zusammenhang ist nicht Ursache.` : `${c.c.en} Correlation is not causation.`)),
@@ -226,7 +229,7 @@ function meanSquare(rand: Rand): Body {
     table: pointTable(rows, xyHead()),
     options: null,
     answer: sum / 4,
-    solution: both((l) => `MSE = (${d.map((q) => num(q * q)[l]).join(' + ')}) : 4 = ${num(sum)[l]} : 4 = ${num(sum / 4)[l]}`),
+    solution: both((l) => `MSE = (${d.map((q) => num(q * q)[l]).join(' + ')}) ${colon(l)} 4 = ${num(sum)[l]} ${colon(l)} 4 = ${num(sum / 4)[l]}`),
     photo: 'taschenrechner',
   };
 }
@@ -238,11 +241,11 @@ function gradientC(rand: Rand): Body {
   while (d.reduce((s, q) => s + q, 0) === 0);
   const sum = d.reduce((s, q) => s + q, 0);
   return {
-    question: both((l) => (l === 'de' ? 'Für vier Punkte stehen die Werte ŷ − y in der Tabelle. Berechne den Anstieg g in c: g = 2 : n · Summe(ŷ − y).' : 'For four points the values ŷ − y are in the table. Calculate the rise g in c: g = 2 : n · sum(ŷ − y).')),
+    question: both((l) => (l === 'de' ? 'Für vier Punkte stehen die Werte ŷ − y in der Tabelle. Berechne den Anstieg g in c: g = 2 : n · Summe(ŷ − y).' : 'For four points the values ŷ − y are in the table. Calculate the rise g in c: g = 2 ÷ n · sum(ŷ − y).')),
     table: pointTable(d.map((q, i) => [i + 1, q]), [txt('Punkt', 'point'), txt('ŷ − y', 'ŷ − y')]),
     options: null,
     answer: sum / 2,
-    solution: both((l) => `g = 2 : 4 · (${sumText(d, l)}) = 0${l === 'de' ? ',' : '.'}5 · ${paren(sum, l)} = ${num(sum / 2)[l]}`),
+    solution: both((l) => `g = 2 ${colon(l)} 4 · (${sumText(d, l)}) = 0${l === 'de' ? ',' : '.'}5 · ${paren(sum, l)} = ${num(sum / 2)[l]}`),
     photo: 'berg',
   };
 }
@@ -276,7 +279,7 @@ function bestSlope(rand: Rand): Body {
   const my = (y1 + y2 + y3) / 3;
   const m = rise / d;
   return {
-    question: both((l) => (l === 'de' ? 'Berechne die Steigung der besten Geraden: m = Summe((x − x̄) · (y − ȳ)) : Summe((x − x̄)²).' : 'Calculate the slope of the best line: m = sum((x − x̄) · (y − ȳ)) : sum((x − x̄)²).')),
+    question: both((l) => (l === 'de' ? 'Berechne die Steigung der besten Geraden: m = Summe((x − x̄) · (y − ȳ)) : Summe((x − x̄)²).' : 'Calculate the slope of the best line: m = sum((x − x̄) · (y − ȳ)) ÷ sum((x − x̄)²).')),
     table: pointTable(x.map((v, i) => [v, y[i]!]), xyHead()),
     options: null,
     answer: m,
@@ -326,7 +329,7 @@ function rates(rand: Rand): Body {
 function degree(rand: Rand): Body {
   const best = int(rand, 2, 4);
   const train: number[] = [];
-  let t = int(rand, 30, 40);
+  let t = int(rand, 34, 44); // bleibt immer über 0, damit der Trainingsfehler wirklich sinkt
   for (let d = 1; d <= 5; d++) {
     train.push(t);
     t = Math.max(0, t - (d === 1 ? int(rand, 18, 24) : int(rand, 1, 3)));
@@ -364,8 +367,8 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 export function parseNumber(s: string): number | null {
-  const t = s.trim().replace(/[−–]/g, '-').replace(',', '.');
-  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+  const t = s.trim().replace(/[−–]/g, '-').replace(',', '.').replace(/^([+-])\s+/, '$1');
+  return /^[+-]?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
 }
 
 export function checkTask(task: Task, answer: string): Verdict {
