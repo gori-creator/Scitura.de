@@ -3,7 +3,7 @@
  * Bildaufgaben zeigen Zellen (`pictures`: Zeitpunkte der Zellansicht), beim
  * Ordnen wird die Reihenfolge als Ziffernfolge geantwortet.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import type { BiText } from '../../../sim-core/bio';
 import { counts, cellsAfter, mitosisDuration } from './model';
 
@@ -156,7 +156,7 @@ function buildTask(n: number): QuizTask {
 }
 
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
-  let s = raw.trim().replace(/\s+/g, '').replace(/−/g, '-').replace(',', '.');
+  let s = joinThousands(raw, task.answer).trim().replace(/\s+/g, '').replace(/−/g, '-').replace(',', '.');
   if (task.order) {
     if (!/^[1-9]+$/.test(s) || s.length !== task.order.length || new Set(s).size !== s.length) return 'invalid';
     return s === task.order ? 'ok' : 'wrong';
