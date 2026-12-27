@@ -213,7 +213,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `gauss-verfahren` | B | Linke Karte am Anfang zur Hälfte leer | Schritte als blasse Vorschau | fertig | [950](https://github.com/gori-creator/Scitura.de/pull/950) |
 | `geburtstagsproblem` | A | – | – | – | |
 | `geraden-ebenen` | A | – | – | – | |
-| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
+| `gesetz-grosse-zahlen` | B | Balken am Anfang leer, Teile ohne Karten | Karten, blasse Vorschau der Häufigkeiten | fertig | [995](https://github.com/gori-creator/Scitura.de/pull/995) |
 | `gleichungen-grafisch` | A | – | – | – | |
 | `grenzverhalten` | A | – | – | – | |
 | `hauptsatz` | A | – | – | – | |
