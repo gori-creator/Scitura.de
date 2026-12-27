@@ -372,7 +372,7 @@ Kopien vorhandener Fotos (Prompts bei den Vorlagen).
 
 | Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
 | --- | --- | --- | --- | --- | --- |
-| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“ (nur breit) | gezeichnete Schachtel |
+| quader-volumen | `parcel` | `src/assets/sims/quader-volumen/paket.webp` (Kopie aus `hashwert-signatur/paket.webp`) | 512 × 384, transparent | Füllen: Karte „Quader im Alltag“; Im Alltag → Paket packen: Karte „Im Alltag“ (beide nur breit) | gezeichnete Schachtel |
 | zahlengerade | `lily` | `src/assets/sims/zahlengerade/seerose.webp` (Kopie aus `exponentielles-wachstum/seerose.webp`) | 256 × 256, transparent | Zahlengerade: Seerosenblätter auf dem Teich unter der Geraden (flach gedrückt) | gezeichnete Blätter |
 
 ## So werden Bilder eingebunden
@@ -1530,15 +1530,6 @@ Prompts wörtlich in `docs/BILDER-WUNSCHLISTE.md`, Runde 9 (Nummern in Klammern)
 | kernspaltung | `pellets` | `src/assets/sims/kernspaltung/uran-pellets.webp` (19) | 384 × 256, transparent | „Kraftwerk: Uran oder Kohle?“: Brennstoff-Pellets statt des Würfels, mit der Masse etwas größer | gezeichneter Würfel |
 | kernspaltung | `wagon` | `src/assets/sims/kernspaltung/kohlewaggon.webp` (20) | 640 × 320, transparent | dieselbe Ansicht: Kohlewagen auf einem Gleis statt der kleinen gezeichneten Wagen; ein angefangener Wagen ist bis auf den gefüllten Anteil blass | kleine gezeichnete Wagen |
 | schwingkreis | `radio` | `src/assets/sims/schwingkreis/radio.webp` (49) | 768 × 512, transparent | „Radio abstimmen (Resonanz)“: Radio neben dem Diagramm, ein roter Zeiger auf der Skala (400 bis 1600 kHz) steht bei der Eigenfrequenz | gezeichnetes Radio |
-
-## Kondensator (Runde 7)
-
-Erzeugt mit ChatGPT (OpenAI). Die Prompts stehen in [BILDER-WUNSCHLISTE.md](BILDER-WUNSCHLISTE.md), Runde 7 Nr. 29–30. Beide Bauteilbeispiele haben gezeichnete Ersatzgrafiken.
-
-| Datei | Größe | Hintergrund | Verwendung |
-| --- | --- | --- | --- |
-| `src/assets/sims/kondensator/kondensator.webp` | 384 × 640 | transparent | Bauform des Kondensators unter dem Schaltplan |
-| `src/assets/sims/kondensator/widerstand.webp` | 640 × 256 | transparent | Bauform eines Widerstands unter dem Schaltplan |
 
 ## Kernspaltung (Runde 7)
 
@@ -8489,6 +8480,10 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/loeslichkeitsprodukt/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+
+- `src/assets/sims/ph-wert/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+- `src/assets/sims/diode-transistor/gluehlampe.webp` – Kopie aus `src/assets/sims/mikrocontroller/`, Prompt dort.
 - `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
 - `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
 - `src/assets/sims/gefahrstoffe/kochsalz.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
