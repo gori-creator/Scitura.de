@@ -96,11 +96,20 @@ const CONDITIONS: { right: Txt; wrong: [Txt, Txt, Txt]; why: Txt }[] = [
 ];
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'G', 'H', 'K', 'M', 'N', 'O', 'R', 'S', 'T', 'U', 'W'];
-const PAIRS = [
-  ['JA', 'NEIN'],
-  ['DU', 'ER'],
-  ['AB', 'OK'],
-] as const;
+/** Nachricht und gewünschte Nachricht je Sprache (zwei Zeichen). */
+const PAIRS: readonly Record<Lang, readonly [string, string]>[] = [
+  { de: ['JA', 'NE'], en: ['GO', 'NO'] },
+  { de: ['DU', 'ER'], en: ['WE', 'HE'] },
+  { de: ['AB', 'OK'], en: ['UP', 'OK'] },
+];
+
+/** Vermutetes Wort und das Wort im anderen Text. */
+const WORDS: readonly Record<Lang, readonly [string, string]>[] = [
+  { de: ['AM', 'DU'], en: ['AM', 'IN'] },
+  { de: ['ER', 'IN'], en: ['HE', 'AT'] },
+  { de: ['ES', 'AN'], en: ['IT', 'ON'] },
+  { de: ['UM', 'JA'], en: ['UP', 'NO'] },
+];
 
 /** Aufgabe Nummer n (nach 12 beginnt die Reihe mit neuen Zahlen von vorn). */
 export function makeTask(n: number): OtpTask {
@@ -210,23 +219,27 @@ export function makeTask(n: number): OtpTask {
     }
     case 7: {
       const pair = PAIRS[round % PAIRS.length]!;
-      const plain = bytesOf(pair[0]);
-      const want = bytesOf(pair[1].slice(0, 2));
       const k = [int(16, 239), int(16, 239)];
-      const c = xorBytes(plain, k);
-      const good = xorBytes(want, c);
       const h = (b: number[]) => b.map(hex).join(' ');
+      const side = (l: Lang) => {
+        const plain = bytesOf(pair[l][0]);
+        const want = bytesOf(pair[l][1]);
+        const c = xorBytes(plain, k);
+        const good = xorBytes(want, c);
+        return { c: h(c), want: h(want), good: h(good), list: [good, k, xorBytes(want, plain), c].map(h) };
+      };
+      const [de, en] = [side('de'), side('en')];
       return {
         ...base,
-        ...choice([good, k, xorBytes(want, plain), c].map((b) => same(h(b))), rand),
+        ...choice(de.list.map((s, i) => txt(s, en.list[i]!)), rand),
         mono: true,
         question: txt(
-          `Der Geheimtext ist ${h(c)} (hexadezimal). Welcher Schlüssel macht daraus „${pair[1].slice(0, 2)}“?`,
-          `The ciphertext is ${h(c)} (hexadecimal). Which key turns it into “${pair[1].slice(0, 2)}”?`,
+          `Der Geheimtext ist ${de.c} (hexadezimal). Welcher Schlüssel macht daraus „${pair.de[1]}“?`,
+          `The ciphertext is ${en.c} (hexadecimal). Which key turns it into “${pair.en[1]}”?`,
         ),
         solution: txt(
-          `Schlüssel = Geheimtext ⊕ gewünschter Klartext = ${h(c)} ⊕ ${h(want)} = ${h(good)}. So passt jede Nachricht zu einem Schlüssel.`,
-          `key = ciphertext ⊕ wanted plaintext = ${h(c)} ⊕ ${h(want)} = ${h(good)}. This way every message fits some key.`,
+          `Schlüssel = Geheimtext ⊕ gewünschter Klartext = ${de.c} ⊕ ${de.want} = ${de.good}. So passt jede Nachricht zu einem Schlüssel.`,
+          `key = ciphertext ⊕ wanted plaintext = ${en.c} ⊕ ${en.want} = ${en.good}. This way every message fits some key.`,
         ),
       };
     }
@@ -278,27 +291,21 @@ export function makeTask(n: number): OtpTask {
       };
     }
     case 10: {
-      const WORDS = [
-        ['AM', 'DU'],
-        ['ER', 'IN'],
-        ['ES', 'AN'],
-        ['UM', 'JA'],
-      ] as const;
-      const [crib, other] = WORDS[round % WORDS.length]!;
-      const x = xorBytes(bytesOf(crib), bytesOf(other));
-      const h = x.map(hex).join(' ');
-      const wrong: string[] = [...WORDS.map((w): string => w[1]).filter((w) => w !== other), crib];
+      const pair = WORDS[round % WORDS.length]!;
+      const [crib, other] = [0, 1].map((i) => txt(pair.de[i]!, pair.en[i]!)) as [Txt, Txt];
+      const h = both((l) => xorBytes(bytesOf(crib[l]), bytesOf(other[l])).map(hex).join(' '));
+      const wrong = [...WORDS.filter((w) => w !== pair).map((w) => txt(w.de[1], w.en[1])), crib];
       return {
         ...base,
-        ...choice([other, ...wrong].map(same), rand),
+        ...choice([other, ...wrong], rand),
         mono: true,
         question: txt(
-          `An einer Stelle ist c₁ ⊕ c₂ = ${h} (hexadezimal). Du vermutest, dass Text 1 dort „${crib}“ lautet. Was steht dann in Text 2?`,
-          `At one place c₁ ⊕ c₂ = ${h} (hexadecimal). You guess that text 1 says “${crib}” there. What does text 2 say?`,
+          `An einer Stelle ist c₁ ⊕ c₂ = ${h.de} (hexadezimal). Du vermutest, dass Text 1 dort „${crib.de}“ lautet. Was steht dann in Text 2?`,
+          `At one place c₁ ⊕ c₂ = ${h.en} (hexadecimal). You guess that text 1 says “${crib.en}” there. What does text 2 say?`,
         ),
         solution: txt(
-          `(c₁ ⊕ c₂) ⊕ „${crib}“ = „${other}“, denn c₁ ⊕ c₂ = p₁ ⊕ p₂.`,
-          `(c₁ ⊕ c₂) ⊕ “${crib}” = “${other}”, because c₁ ⊕ c₂ = p₁ ⊕ p₂.`,
+          `(c₁ ⊕ c₂) ⊕ „${crib.de}“ = „${other.de}“, denn c₁ ⊕ c₂ = p₁ ⊕ p₂.`,
+          `(c₁ ⊕ c₂) ⊕ “${crib.en}” = “${other.en}”, because c₁ ⊕ c₂ = p₁ ⊕ p₂.`,
         ),
       };
     }

@@ -74,13 +74,13 @@ The simulation can encrypt a short word letter by letter (A = 1 to Z = 26). This
 
 For 103 these are 6 squares and 4 multiplications, **10 operations instead of 102**. The intermediate results stay small.
 
-[Follow exponent 103](?mode=potenz&ex=d&st=1) or [exponent 9999](?mode=potenz&p=61&q=53&e=17&m=65&ex=frei&x=9999)
+[Follow exponent 103](?mode=potenz&m=48&ex=d&st=1) or [exponent 9999](?mode=potenz&p=61&q=53&e=17&m=65&ex=frei&x=9999)
 
 ## Signing
 
 The keys can also be used the other way round. Alice computes s = mᵈ mod n with **her private** key. Anyone can use Alice’s **public** key to check whether sᵉ mod n = m. If it does, the signature comes from someone who has the private key, and the number has not been changed.
 
-A signature does **not** make the message secret. Real systems do not sign the message itself but its **hash value**, with a fixed padding scheme. More in “Hash values and digital signature”.
+A signature does **not** make the message secret. Real systems do not sign the message itself but its **hash value**, with a fixed padding scheme. More in “Hash values and digital signatures”.
 
 [Alice signs, Bob checks](?mode=signieren&m=42&an=keiner&st=1) · [Eve changes the message](?mode=signieren&m=42&an=text) · [Eve “signs” with e](?mode=signieren&m=2&an=e)
 

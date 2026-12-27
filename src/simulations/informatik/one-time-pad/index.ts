@@ -7,7 +7,7 @@ import { bildMessage, drawBild, type BildState } from './scene-bild';
 import { cribMessage, cribResult, drawCrib, type CribState } from './scene-crib';
 import { drawPad, padMessage, padResult, type PadState } from './scene-pad';
 import { drawQuiz } from './scene-quiz';
-import { CONDITION_IDS, drawSafe, safeMessage, safeResult, type Condition, type SafeState, type Topic, type Volume } from './scene-safe';
+import { candidates, CONDITION_IDS, drawSafe, safeMessage, safeResult, type Condition, type SafeState, type Topic, type Volume } from './scene-safe';
 import { drawXor, xorMessage, xorResult, type XorState } from './scene-xor';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type OtpTask } from './tasks';
@@ -87,7 +87,7 @@ export default defineSimulation({
       visibleIf: (v) => v.mode === 'sicher',
     },
     { key: 'ca', type: 'number', label: L('Nachricht Nr.', 'Message no.'), min: 1, max: 7, step: 1, default: 1, visibleIf: (v) => v.mode === 'sicher' && v.th === 'alle' },
-    { key: 'ow', type: 'text', label: L('Eigene Nachricht (genau 10 Zeichen)', 'Your own message (exactly 10 characters)'), default: '', maxLength: 10, placeholder: L('z. B. LAUF SOFOR', 'e.g. RUN NOW NOW'), visibleIf: (v) => v.mode === 'sicher' && v.th === 'alle' },
+    { key: 'ow', type: 'text', label: L('Eigene Nachricht (genau 10 Zeichen)', 'Your own message (exactly 10 characters)'), default: '', maxLength: 10, placeholder: L('z. B. BIS MORGEN', 'e.g. CALL ME UP'), visibleIf: (v) => v.mode === 'sicher' && v.th === 'alle' },
     { key: 'bd', type: 'text', label: L('Bedingung', 'Condition'), default: 'zufall', maxLength: 9, control: false },
     {
       key: 'vl',
@@ -184,6 +184,9 @@ export default defineSimulation({
     /** Ausgewählte Bitspalte (XOR) bzw. Zeile (Pad). */
     let sel = 7;
 
+    /** Verdeckt weitergeklickt: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
+
     // Üben
     let task: OtpTask = makeTask(1);
     let qVerdict: 'ok' | 'wrong' | 'invalid' | null = null;
@@ -218,7 +221,16 @@ export default defineSimulation({
     /** Beim Öffnen ist alles zu sehen, im Aufgabenlink noch nichts. */
     const startPos = () => (veiled() ? 0 : last());
 
+    /** Gesperrt, solange das Ergebnis verdeckt ist: Jeder Schritt würde es zeigen. */
+    function lock(): boolean {
+      if (!veiled()) return false;
+      blocked = true;
+      ctx.clock.pause();
+      ctx.announce(tr('locked'));
+      return true;
+    }
     function goTo(n: number): void {
+      if (n > pos && lock()) return;
       const next = Math.max(0, Math.min(last(), n));
       if (next === pos) return;
       pos = next;
@@ -233,6 +245,7 @@ export default defineSimulation({
       ctx.announce(cribMessage(tv, cribState()));
     }
     function findWord(): void {
+      if (lock()) return;
       const s = cribState();
       const found = readablePositions(s.data.x, s.crib);
       const next = found.find((q) => q > s.pos) ?? found[0];
@@ -248,6 +261,7 @@ export default defineSimulation({
     }
 
     function tap(id: string): void {
+      blocked = false;
       const num = Number(id.replace(/^\D+/, ''));
       if (/^[ab]\d$/.test(id)) toggleBit(id[0] as 'a' | 'b', num);
       else if (id.startsWith('col')) {
@@ -291,6 +305,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -321,7 +336,7 @@ export default defineSimulation({
       } else if (m === 'bild') {
         const s = bildState();
         ctx.readout('info', bildMessage(tv, s));
-        ctx.readout('res', null);
+        ctx.readout('res', tr(s.same ? 'bResSame' : 'bResNew'));
       } else if (m === 'wieder') {
         const s = cribState();
         ctx.readout('info', cribMessage(tv, s));
@@ -330,6 +345,7 @@ export default defineSimulation({
         ctx.readout('info', tr('qScore', { k: score.right, n: score.total, s: score.streak }));
         ctx.readout('res', null);
       }
+      if (blocked && veiled()) ctx.readout('info', tr('locked'));
     }
     function refresh(): void {
       const k = { xor: 'canvasXor', pad: 'canvasPad', sicher: 'canvasSafe', bild: 'canvasBild', wieder: 'canvasCrib', ueben: 'canvasQuiz' }[mode()];
@@ -342,6 +358,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (fresh || changed.has('mode')) {
@@ -364,9 +381,10 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'prev' || id === 'next') {
           ctx.clock.pause();
-          if (id === 'next' && pos >= last()) goTo(0);
+          if (id === 'next' && pos >= last() && !veiled()) goTo(0);
           else goTo(pos + (id === 'next' ? 1 : -1));
         } else if (id === 'newkey') {
           if (mode() === 'xor') {
@@ -377,7 +395,7 @@ export default defineSimulation({
         } else if (id === 'unflip') ctx.set({ fl: 0 });
         else if (id === 'cnext') {
           ctx.clock.pause();
-          const n = safeState().own.length === 10 ? 7 : 6;
+          const n = candidates(safeState()).length;
           ctx.set({ ca: (Number(p.ca) % n) + 1 });
           ctx.announce(safeMessage(tv, safeState()));
         } else if (id === 'wprev' || id === 'wnext') {
@@ -395,6 +413,11 @@ export default defineSimulation({
       },
       tick(dt) {
         const m = mode();
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (m !== 'ueben' && lock()) {
+          refresh();
+          return;
+        }
         const step = STEP[m];
         if (step === undefined || (m === 'sicher' && p.th !== 'alle')) {
           ctx.clock.pause();
@@ -406,7 +429,7 @@ export default defineSimulation({
         clockT -= step;
         let done = false;
         if (m === 'sicher') {
-          const n = safeState().own.length === 10 ? 7 : 6;
+          const n = candidates(safeState()).length;
           ctx.set({ ca: (Number(p.ca) % n) + 1 });
           done = Number(p.ca) >= n;
         } else if (m === 'wieder') {
@@ -425,6 +448,7 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = 0;
         if (mode() === 'wieder') ctx.set({ po: 1 });
         else if (mode() === 'sicher') ctx.set({ ca: 1 });
@@ -432,6 +456,7 @@ export default defineSimulation({
         refresh();
       },
       hiddenChange() {
+        blocked = false;
         pos = startPos();
         refresh();
       },

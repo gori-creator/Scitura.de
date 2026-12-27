@@ -48,6 +48,7 @@ export function mythLines(v: Tr, s: MythState): string[] {
 }
 
 export function mythMessage(v: Tr, s: MythState): string {
+  if (s.hidden) return `${v.tr(`myth${s.which}`)} ${v.tr('guess')}`;
   return `${v.tr(`myth${s.which}`)} ${v.tr('yWrong')} ${v.tr(`truth${s.which}`)}`;
 }
 
@@ -104,6 +105,6 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     y += paragraph(v, line, x + 22, y, w - 22, { size: v.compact ? 13.5 : 14 }) + 6;
   });
   y += 2;
-  y += banner(v, x, y, w, v.tr(`truth${s.which}`), 'ok') + 8;
+  y += (s.hidden ? banner(v, x, y, w, v.tr('guess'), 'info') : banner(v, x, y, w, v.tr(`truth${s.which}`), 'ok')) + 8;
   photos(v, x, y, w, r.h - 4, PHOTOS[s.which]!);
 }

@@ -109,7 +109,8 @@ export function drawPad(v: View, r: Rect, s: PadState): void {
     text(v, v.tr('pFlipHow'), x0, y + 14, { size: 12, color: th.muted });
     y += 24;
   }
-  const sent = textOf(p.plain);
+  // Verdeckt wäre die gesendete Nachricht schon die Lösung des Empfängers
+  const sent = s.hidden && dir === 'ent' && !p.flipped ? '?' : textOf(p.plain);
   const got = s.hidden ? '?' : textOf(p.decrypted.slice(0, s.pos));
   const cipherText = s.hidden ? '?' : p.cipher.slice(0, s.pos).map(hex).join(' ') || '…';
   if (wide) {

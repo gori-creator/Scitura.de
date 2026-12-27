@@ -14,6 +14,7 @@ export const STRINGS = {
     canvasQuiz: 'Übungsaufgabe zu sicheren Passwörtern',
     stepOf: 'Schritt {i} von {n}',
     possibilities: 'Möglichkeiten',
+    thinkFirst: 'Überlege zuerst selbst.',
 
     lockTitle: '{x}: {set} ({n})',
     lockFormula: '{f} bei Länge {len}',
@@ -36,7 +37,7 @@ export const STRINGS = {
     meanHidden: 'Im Mittel: ?',
     worst: 'Höchstens (alles probiert): {t}',
     timeMsg: 'Im Mittel dauert das Ausprobieren {t} (Annahme: {rate}).',
-    timeUniverse: 'Das ist mindestens {u}-mal das Alter des Weltalls.',
+    timeUniverse: 'Das ist rund {u}-mal das Alter des Weltalls.',
     timeHidden: 'Schätze zuerst, wie lange das Ausprobieren dauert. Dann tippe auf „Aufdecken“.',
     axisTitle: 'Zeitstrahl (jeder Abstand: mal 10)',
     axisHere: 'im Mittel',
@@ -74,7 +75,7 @@ export const STRINGS = {
     charsLike: 'So viele wie {c} zufällige Zeichen aus 94.',
     charsWait: 'Erst alle Wörter würfeln.',
     phraseDone: '{n} Möglichkeiten: {w} {w|Wort|Wörter} aus einer Liste mit {l} Wörtern.',
-    phraseHidden: 'Rechne selbst: Listenlänge hoch Anzahl der Wörter.',
+    phraseHidden: 'Rechne selbst: Wie viele Möglichkeiten gibt es? Dann tippe auf „Aufdecken“.',
     madeUp: 'Selbst ausgedacht ist nicht gewürfelt: Lieblingssätze, Liedzeilen und Zitate stehen in Listen. Ihre Stärke lässt sich nicht ausrechnen.',
 
     merkIntro: 'Aus jedem Wort den ersten Buchstaben, Zahlen ganz, Satzzeichen am Ende',
@@ -181,6 +182,7 @@ export const STRINGS = {
     canvasQuiz: 'Practice task about secure passwords',
     stepOf: 'Step {i} of {n}',
     possibilities: 'possibilities',
+    thinkFirst: 'Think first.',
 
     lockTitle: '{x}: {set} ({n})',
     lockFormula: '{f} at length {len}',
@@ -203,7 +205,7 @@ export const STRINGS = {
     meanHidden: 'On average: ?',
     worst: 'At most (all tried): {t}',
     timeMsg: 'On average trying out takes {t} (assumption: {rate}).',
-    timeUniverse: 'That is at least {u} times the age of the universe.',
+    timeUniverse: 'That is about {u} times the age of the universe.',
     timeHidden: 'First estimate how long trying out takes. Then tap “Reveal”.',
     axisTitle: 'Time line (each step: times 10)',
     axisHere: 'average',
@@ -241,7 +243,7 @@ export const STRINGS = {
     charsLike: 'As many as {c} random characters out of 94.',
     charsWait: 'Throw all the words first.',
     phraseDone: '{n} possibilities: {w} {w|word|words} from a list of {l} words.',
-    phraseHidden: 'Work it out: list length to the power of the number of words.',
+    phraseHidden: 'Work it out: how many possibilities are there? Then tap “Reveal”.',
     madeUp: 'Made up is not thrown: favourite sentences, song lines and quotes are on lists. Their strength cannot be calculated.',
 
     merkIntro: 'First letter of each word, numbers whole, punctuation at the end',

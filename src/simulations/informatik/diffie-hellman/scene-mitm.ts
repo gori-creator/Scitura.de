@@ -20,7 +20,8 @@ export interface MitmState {
 export function mitmMessage(v: Pick<View, 'tr'>, s: MitmState): { text: string; tone: Tone } {
   const { m, step } = s;
   if (s.hidden && step >= 5) return { text: v.tr('mitmHidden'), tone: 'info' };
-  const vars = { A: m.A, B: m.B, x: step === 2 ? m.toBob : m.toAlice, ka: m.alice, kb: m.bob, y: m.toBob };
+  const q = (n: number) => (s.hidden ? '?' : n);
+  const vars = { A: q(m.A), B: q(m.B), x: q(step === 2 ? m.toBob : m.toAlice), ka: m.alice, kb: m.bob, y: m.toBob };
   if (step === 5) return { text: v.tr(m.alice === m.bob ? 'mitm5same' : 'mitm5', vars), tone: 'no' };
   if (step === 6) {
     if (!s.check) return { text: v.tr('mitm6', vars), tone: 'no' };
@@ -43,7 +44,7 @@ export function mitmRows(v: Pick<View, 'tr'>, s: MitmState, who: 'alice' | 'mall
   if (who === 'alice')
     return [
       { s: `a = ${m.a}` },
-      { s: `${v.tr('sends')} A = ${s.hidden ? '?' : m.A}`, strong: step === 1 },
+      { s: `${v.tr('sends')} A = ${q(m.A)}`, strong: step === 1 },
       { s: step >= 4 ? `${v.tr('gets')} ${q(m.toAlice)}` : `${v.tr('gets')} ${dash}`, strong: step === 4 },
       { s: step >= 5 ? (s.hidden ? 'K = ?' : `K = ${power(m.toAlice, m.a, m.p)}`) : dash },
       { s: step >= 5 ? `K = ${q(m.alice)}` : '', strong: true },

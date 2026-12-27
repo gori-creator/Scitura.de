@@ -155,12 +155,12 @@ Encryption can be undone with the key. A hash value has no key and is much short
 
 </details>
 
-**4.** Eve swaps a file on a download server and changes the hash shown next to it. Does Bob notice? What would have to be different? [Check](?mode=integritaet&an=faelscher&wo=mit&st=2&_hide=1)
+**4.** Mallory swaps a file on a download server and changes the hash shown next to it. Does Bob notice? What would have to be different? [Check](?mode=integritaet&an=faelscher&wo=mit&st=2&_hide=1)
 
 <details>
 <summary>Solution</summary>
 
-No, because he compares with the forged value. The hash must come on a path Eve cannot change, or it must be **signed**.
+No, because he compares with the forged value. The hash must come on a path Mallory cannot change, or it must be **signed**.
 
 </details>
 
