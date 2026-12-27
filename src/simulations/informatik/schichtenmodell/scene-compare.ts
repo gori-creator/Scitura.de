@@ -75,7 +75,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
   const w = r.w - 2 * pad;
   let y = 6;
   y += paragraph(v, `${v.tr('cTitle')}: ${s.use.name[v.lang]}`, x, y, w, { size: v.compact ? 14.5 : 16, weight: 700 }) + 2;
-  y += paragraph(v, v.tr('cSame', { p: s.percent, s: s.seed, l: s.hidden ? '?' : s.result.lost.length ? s.result.lost.join(', ') : v.tr('none') }), x, y, w, { size: 12.5, color: v.th.muted }) + 8;
+  y += paragraph(v, v.tr('cSame', { p: s.percent, s: s.seed, l: s.hidden ? '?' : s.result.lost.length ? v.tr('lostList', { k: s.result.lost.length, l: s.result.lost.join(', ') }) : v.tr('none') }), x, y, w, { size: 12.5, color: v.th.muted }) + 8;
   const maxEnd = Math.max(s.result.tcp.end, s.result.udp.end);
   if (v.compact) {
     y += runBlock(v, x, y, w, s, 'tcp', maxEnd) + 10;
@@ -86,7 +86,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     const b = runBlock(v, x + half + 24, y, half, s, 'udp', maxEnd);
     y += Math.max(a, b) + 14;
   }
-  if (s.use.deadline !== null) y += paragraph(v, v.tr('cDeadline', { d: s.use.deadline }), x, y, w, { size: 12.5, color: v.th.muted }) + 8;
+  if (s.use.deadline !== null && !s.hidden) y += paragraph(v, v.tr('cDeadline', { d: s.use.deadline }), x, y, w, { size: 12.5, color: v.th.muted }) + 8;
   text(v, v.tr('cChoose'), x, y + 14, { size: 13.5, weight: 700 });
   y += 20;
   const cw = Math.min(150, (w - 10) / 2);
@@ -100,5 +100,5 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
   const m = compareMessage(v, s);
   y += banner(v, x, y, w, m.text, m.tone) + 10;
   const room = r.h - y - 8;
-  if (room > 70) maybeTile(v, { x: x + (w - Math.min(w, 260)) / 2, y, w: Math.min(w, 260), h: Math.min(150, room) }, USE_IMAGE[s.use.id]!, v.tr(`cap_${s.use.id}`), 90);
+  if (room > 70) maybeTile(v, { x: x + (w - Math.min(w, 260)) / 2, y, w: Math.min(w, 260), h: Math.min(150, room) }, USE_IMAGE[s.use.id]!, s.hidden ? '' : v.tr(`cap_${s.use.id}`), 90);
 }

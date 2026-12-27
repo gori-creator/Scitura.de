@@ -143,7 +143,7 @@ export function drawSquare(v: View, r: Rect, s: SquareState): void {
     y += 70;
   }
   y += banner(v, px, y, pw, squareMessage(v, s), 'info') + 8;
-  const sum = s.hidden ? v.tr('qSumHidden') : s.dir === 'ver' ? `${s.col} → ${resultLetter(s)}: ${sumText(s.col, ri, 'ver')}` : `${resultLetter(s)} → ${s.col}: ${sumText(resultLetter(s), ri, 'ent')}`;
+  const sum = s.hidden ? v.tr(s.dir === 'ver' ? 'qSumHidden' : 'qDiffHidden') : s.dir === 'ver' ? `${s.col} → ${resultLetter(s)}: ${sumText(s.col, ri, 'ver')}` : `${resultLetter(s)} → ${s.col}: ${sumText(resultLetter(s), ri, 'ent')}`;
   y += paragraph(v, sum, px, y, pw, { size: 13.5, weight: 700, maxLines: 2 }) + 6;
   y += paragraph(v, v.tr(s.dir === 'ver' ? 'qWhyEnc' : 'qWhyDec'), px, y, pw, { size: 12.5, color: v.th.muted, maxLines: 4 }) + 8;
   drawTiles(v, { x: px, y, w: pw, h: r.h - y - 8 }, [['lupe', v.tr('capLens')]], 60, 150);

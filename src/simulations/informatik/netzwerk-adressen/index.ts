@@ -167,7 +167,7 @@ export default defineSimulation({
       spoiler: true,
       label: L('Fall', 'Case'),
       options: [
-        { value: 'ok', label: L('Drucker im eigenen Netz', 'printer in own network') },
+        { value: 'ok', label: L('Drucker im eigenen Netz', 'printer in the same network') },
         { value: 'far', label: L('Server im Internet', 'server on the internet') },
         { value: 'off', label: L('Drucker ist aus', 'printer is off') },
         { value: 'firewall', label: L('Drucker blockiert Ping', 'printer blocks ping') },
@@ -230,8 +230,11 @@ export default defineSimulation({
     const p = ctx.params;
     const all = p as unknown as Values;
     const mode = () => p.mode as Mode;
+    /** Verdeckt: „Weiter“ oder Abspielen wurde versucht und ist gesperrt. */
+    let blocked = false;
     const tr = (key: string, vars: Record<string, string | number> = {}) =>
-      ctx.t(key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
+      // Gesperrt steht an der Stelle des Denkanstoßes, wie es weitergeht
+      ctx.t(blocked && key === 'guess' ? 'locked' : key).replace(/\{(\w+)\}/g, (m: string, k: string) => (k in vars ? String(vars[k]) : m));
     const tv = { tr, lang: ctx.lang, fmt: ctx.fmt };
 
     let hits: { id: string; r: Rect; label?: string }[] = [];
@@ -335,12 +338,19 @@ export default defineSimulation({
 
     function goTo(k: number): void {
       const next = Math.max(1, Math.min(length(), k));
+      // Verdeckt nicht weiter: Sonst fehlt nach dem Aufdecken der Anfang
+      if (veiled() && next > step()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       if (String(p.st) !== String(next)) ctx.set({ st: String(next) });
       ctx.announce(veiled() ? message() : `${tr('stepOf', { i: next, n: length() })}: ${message()}`);
     }
 
     function tap(id: string): void {
       const rest = id.slice(id.indexOf('-') + 1);
+      blocked = false;
       if (id.startsWith('dev-')) ctx.set({ ge: String(Number(rest) + 1) });
       else if (id.startsWith('bit-')) ctx.set({ pf: clampPrefix(rest) });
       else if (id.startsWith('opt')) {
@@ -366,6 +376,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -382,6 +393,7 @@ export default defineSimulation({
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
+        blocked = false;
         const flow = ['mode', 'ma', 'an', 'pz', 'na'];
         // Andere Ansicht oder anderer Fall: Der Ablauf beginnt von vorn
         if (source === 'input' && any(...flow)) ctx.set({ st: '1' });
@@ -398,6 +410,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           clockT = null;
@@ -426,6 +439,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(all) || veiled()) {
           ctx.clock.pause();
+          if (hasSteps(all)) {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -446,10 +464,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
+        blocked = false;
         if (hasSteps(all)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

@@ -191,7 +191,7 @@ B→B, A→B, N→P, A→A, N→O, E→G: **BBPAOG**. Die beiden N werden zu P u
 
 </details>
 
-**8. Spaltenanalyse.** In einer Spalte ist R der häufigste Buchstabe. Welcher Schlüsselbuchstabe gehört wahrscheinlich dazu? [Zur Kontrolle](?mode=quadrat&sb=N&bu=E&_hide=1)
+**8. Spaltenanalyse.** In einer Spalte ist R der häufigste Buchstabe. Welcher Schlüsselbuchstabe gehört wahrscheinlich dazu? [Im Quadrat ausprobieren](?mode=quadrat&sb=A&bu=E)
 
 <details>
 <summary>Lösung</summary>

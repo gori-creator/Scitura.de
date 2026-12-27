@@ -156,7 +156,8 @@ export function drawSkytale(v: View, r: Rect, s: SkytaleState): void {
   v.hit('turn', { x, y, w: left, h: stickH }, v.tr('aTurn'));
   y += stickH + 4;
   const back = backRows(s.u, s.rot);
-  const caption = v.tr('kRows', { a: frontRows(s.u, s.rot).join(', '), b: back.join(', ') || '–' });
+  const front = frontRows(s.u, s.rot);
+  const caption = v.tr('kRows', { n: front.length, m: Math.max(1, back.length), a: front.join(', '), b: back.join(', ') || '–' });
   y += paragraph(v, caption, x, y, left, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 6;
 
   // Tabelle

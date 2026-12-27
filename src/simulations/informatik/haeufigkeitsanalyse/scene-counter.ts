@@ -45,7 +45,7 @@ export function drawCounter(v: View, r: Rect, s: CounterState): void {
   const plain = shares(s.text)
     .filter((n) => n > 0)
     .sort((a, b) => b - a);
-  const max = Math.ceil(Math.max(plain[0] ?? 5, res.shares[0] ?? 5) / 5) * 5;
+  const max = Math.ceil(Math.max(plain[0] ?? 5, (s.hidden ? 0 : res.shares[0]) ?? 5) / 5) * 5;
   const rest = r.h - y;
   const chartH = Math.max(90, Math.min(190, rest * (v.compact ? 0.2 : 0.29)));
   const wide = !v.compact && w >= 640;
@@ -56,11 +56,12 @@ export function drawCounter(v: View, r: Rect, s: CounterState): void {
     const all = [...values, ...new Array<number>(n - values.length).fill(0)];
     barChart(v, { x, y, w: left, h: chartH }, { values: all, labels: new Array<string>(n).fill(''), color, max });
     y += chartH + 2;
-    text(v, v.tr('hMax', { p: v.fmt.num(values[0] ?? 0, 1) }), x, y + 12, { size: 12.5, color: v.th.muted });
+    text(v, v.tr('hMax', { p: values.length ? v.fmt.num(values[0]!, 1) : '?' }), x, y + 12, { size: 12.5, color: v.th.muted });
     y += 20;
   };
   chart(v.tr('hPlain'), plain, textColor(v));
-  chart(v.tr(`hAfter_${s.mode}`), res.shares, cipherColor(v));
+  // Verdeckt bleibt das zweite Diagramm leer: Wie es aussieht, ist die Frage
+  chart(v.tr(s.hidden ? 'hHidden' : `hAfter_${s.mode}`), s.hidden ? [] : res.shares, cipherColor(v));
   y += 2;
   text(v, v.tr('hSymbols'), x, y + 10, { size: 12, color: v.th.muted });
   y += 18;
@@ -73,11 +74,11 @@ export function drawCounter(v: View, r: Rect, s: CounterState): void {
   sy += textBlock(v, sx, sy, sw, res.cipher.slice(0, 220), cipherColor(v), { size: 13, maxLines: v.compact ? 4 : 6 }) + 6;
   const notes: string[] = [];
   if (res.eCodes.length) notes.push(v.tr('hE', { n: res.eCodes.length, list: res.eCodes.slice(0, 8).join(' ') + (res.eCodes.length > 8 ? ' …' : '') }));
-  notes.push(res.words3 ? v.tr('hWords', { n: res.words3 }) : v.tr(s.mode === 'keins' || s.mode === 'leer' ? 'hNoWords' : 'hPairs'));
+  notes.push(s.mode === 'keins' ? v.tr('hWords', { n: res.words3 }) : v.tr(s.mode === 'leer' ? 'hNoWords' : 'hPairs'));
   if (s.mode !== 'keins') notes.push(v.tr('hPairs'));
   notes.push(v.tr('hVigenere'));
   const seen = new Set<string>();
-  for (const n of notes) {
+  for (const n of s.hidden ? [] : notes) {
     if (seen.has(n) || sy > r.h - 18) continue;
     seen.add(n);
     const room = Math.floor((r.h - sy - 4) / 17);

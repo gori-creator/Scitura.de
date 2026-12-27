@@ -15,13 +15,13 @@ This simulation complements two others: [How a web page reaches you](../how-a-we
 | **Application** | says what the message means | HTTP, DNS, SMTP | none (this is the message) |
 | **Transport** | finds the right program, checks the order | TCP, UDP | ports, with TCP a sequence number |
 | **Internet** | finds the destination computer across many networks | IP | source and destination IP, TTL |
-| **Network access** | brings the data to the next device in the same network | Ethernet, Wi-Fi | MAC addresses, check sum |
+| **Network access** | brings the data to the next device in the same network | Ethernet, Wi-Fi | MAC addresses, checksum |
 
 These four layers form the **TCP/IP model**.
 
 ## Wrapping and unwrapping
 
-At the sender the message passes the layers from top to bottom. Each puts a **header** in front. The lowest also appends a **check sum**. This gives a **frame**. The wrapping is called **encapsulation**. [Request a web page](?mode=packen&an=web&ro=1&st=1)
+At the sender the message passes the layers from top to bottom. Each puts a **header** in front. The lowest also appends a **checksum**. This gives a **frame**. The wrapping is called **encapsulation**. [Request a web page](?mode=packen&an=web&ro=1&st=1)
 
 At the receiver it works the other way round: each layer removes its header again. In the end there is exactly the message the sender wrote.
 
@@ -78,13 +78,13 @@ By the way, HTTP/3 transfers web pages over QUIC, which builds on UDP and takes 
 
 ## Overhead: what headers cost
 
-Headers and check sum need room. Typical: Ethernet 14 B header and 4 B check sum, IPv4 20 B, TCP 20 B, UDP 8 B. A frame holds at most 1500 B from the IP header on, that is 1460 B of payload with TCP and 1472 B with UDP.
+Headers and checksum need room. Typical: Ethernet 14 B header and 4 B checksum, IPv4 20 B, TCP 20 B, UDP 8 B. A frame holds at most 1500 B from the IP header on, that is 1460 B of payload with TCP and 1472 B with UDP.
 
 | Payload | Transport | sent | share of headers and padding |
 |---|---|---|---|
-| 1 B | UDP | 64 B | 98.4 % |
-| 100 B | TCP | 158 B | 36.7 % |
-| 4000 B | TCP | 4174 B | 4.2 % |
+| 1 B | UDP | 64 B | 98.4% |
+| 100 B | TCP | 158 B | 36.7% |
+| 4000 B | TCP | 4174 B | 4.2% |
 
 Very small frames are **padded** to 64 B. [1 byte](?mode=overhead&nl=1&tr=udp), [100 bytes](?mode=overhead&nl=100&tr=tcp), [50,000 bytes](?mode=overhead&nl=50000&tr=tcp)
 
@@ -122,7 +122,7 @@ Think or calculate first. Then open the link and check. With hidden results tap 
 <details>
 <summary>Solution</summary>
 
-At the sender: transport header, IP header, frame header with check sum. At the receiver the other way round: frame, IP header, transport header.
+At the sender: transport header, IP header, frame header with checksum. At the receiver the other way round: frame, IP header, transport header.
 </details>
 
 **2. The right choice.** Which method would you use for a video call, which for downloading a program? Explain. [Comparison](?mode=vergleich&au=anruf&sw=8&pv=20&_hide=1)
@@ -148,7 +148,7 @@ Both times **ACK 2**, because packet 2 is still missing. After the retransmissio
 <details>
 <summary>Solution</summary>
 
-100 + 20 + 20 + 14 + 4 = **158 B**. Share: 58 : 158 ≈ **36.7 %**.
+100 + 20 + 20 + 14 + 4 = **158 B**. Share: 58 ÷ 158 ≈ **36.7%**.
 </details>
 
 **5. Big file.** 4000 B are sent over TCP. How many frames are needed, how many bytes go over the cable in total? [Check](?mode=overhead&nl=4000&tr=tcp&_hide=1)

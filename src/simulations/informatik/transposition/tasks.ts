@@ -148,7 +148,7 @@ export function makeTask(n: number): TransTask {
         tile: 'holz',
         picture: { a: { de: skytale(len, u), en: skytale(len, u) }, plain: { de: word, en: word } },
         question: txt(
-          `Eine Nachricht hat ${len} Buchstaben. Auf dem Stab passen ${u} Buchstaben um den Umfang. Wie viele Buchstaben stehen in der längsten Zeile längs des Stabs?`,
+          `Eine Nachricht hat ${len} Buchstaben. Um den Stab passen ${u} Buchstaben. Wie viele Buchstaben stehen in der längsten Zeile längs des Stabs?`,
           `A message has ${len} letters. ${u} letters fit around the stick. How many letters are in the longest row along the stick?`,
         ),
         solution: txt(
@@ -331,7 +331,7 @@ export function makeTask(n: number): TransTask {
           `A text of ${len} letters is encrypted with stick thickness ${u}. The ciphertext is encrypted again. With which second thickness (2 to 9) does the plaintext appear again?`,
         ),
         solution: txt(
-          `${u} · ${len / u} = ${len}: Die erste Skytale macht aus ${u} Zeilen ${len / u} Spalten, die zweite tauscht zurück. Zweimal verschlüsseln kann also gar nichts schützen.`,
+          `${u} · ${len / u} = ${len}: Die erste Skytale macht aus ${u} Zeilen ${len / u} Spalten, die zweite tauscht zurück. Zweimal verschlüsseln kann also wirkungslos sein.`,
           `${u} · ${len / u} = ${len}: the first scytale turns ${u} rows into ${len / u} columns, the second swaps them back. So encrypting twice may protect nothing at all.`,
         ),
       };

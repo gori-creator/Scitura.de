@@ -9,7 +9,7 @@ At home laptop, phone, printer and TV are connected. Each device needs an **addr
 There are two kinds of addresses:
 
 - The **IP address** says **where** in a network something should go. It depends on the network. Usually the router assigns it.
-- The **MAC address** belongs to the network card. It only counts in the own network.
+- The **MAC address** belongs to the network card. It only counts within its own network.
 
 | Term | Meaning |
 |---|---|
@@ -28,7 +28,7 @@ There are two kinds of addresses:
 
 **Switch and router are not the same.** A switch reads MAC addresses, a router reads IP addresses. Many home routers contain both in one box.
 
-How messages are wrapped into packets belongs to the topic “protocols and layer model”. How routers choose the route is shown in [Data packets and routing](../data-packets-and-routing/). Here it is about the own network.
+How messages are wrapped into packets belongs to the topic “protocols and layer model”. How routers choose the route is shown in [Data packets and routing](../data-packets-and-routing/). Here it is about a single network.
 
 ## Building a home network
 
@@ -96,7 +96,7 @@ Ping sends a request (**echo request**). The destination answers (**echo reply**
 
 Proceed in this order:
 
-1. **Ping itself:** is the own network card right?
+1. **Ping itself:** is your own network card working?
 2. **Ping the router:** is the connection at home right?
 3. **Ping outside:** is the gateway right?
 
@@ -115,7 +115,7 @@ Three ranges are reserved for private networks: **10.x.x.x**, **172.16.x.x to 17
 
 **Not every device has a unique IP address on the internet.** [Two flats](?mode=nat&na=home)
 
-The home router has a **public** address. When sending, it replaces the private address by its public one and remembers the entry. When the answer arrives it knows where it belongs. This is **NAT**. [Follow NAT](?mode=nat&na=nat&st=1)
+The home router has a **public** address. When sending, it replaces the private address with its public one and remembers the entry. When the answer arrives it knows where it belongs. This is **NAT**. [Follow NAT](?mode=nat&na=nat&st=1)
 
 The example addresses 192.0.2.x, 198.51.100.x and 203.0.113.x are reserved for textbooks.
 
@@ -236,7 +236,7 @@ Network address **192.168.1.64**, broadcast **192.168.1.127**, **62 devices**.
 Network address **10.20.16.0**, broadcast **10.20.31.255**, 4094 devices. 10.20.33.1 is **not** in it (its network is 10.20.32.0).
 </details>
 
-**9. Plan a network.** A network needs room for 50 devices. What is the smallest mask that works?
+**9. Plan a network.** A network needs room for 50 devices. Which mask belongs to the smallest network that is big enough?
 
 <details>
 <summary>Solution</summary>

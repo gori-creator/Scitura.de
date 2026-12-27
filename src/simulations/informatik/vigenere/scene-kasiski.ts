@@ -58,6 +58,8 @@ export interface KasiskiState {
   col: number;
   shift: number;
   hidden: boolean;
+  /** Verdeckt: „Weiter“ wurde versucht und ist gesperrt. */
+  blocked?: boolean;
 }
 
 type Tr = Pick<View, 'tr' | 'lang' | 'fmt'>;
@@ -88,7 +90,7 @@ export function kasiskiMessage(v: Tr, s: KasiskiState): { text: string; tone: To
   const { a } = s;
   const n = a.reps.length;
   if (a.cipher.length < 2) return { text: v.tr('tEmpty'), tone: 'info' };
-  if (s.hidden && s.step >= 3) return { text: v.tr('guess'), tone: 'info' };
+  if (s.hidden && s.step >= 2) return { text: v.tr(s.blocked ? 'locked' : 'guess'), tone: 'info' };
   if (s.step === 1) return n ? { text: v.tr('k1', { n }), tone: 'info' } : { text: v.tr('kNone'), tone: 'no' };
   if (s.step === 2) {
     if (!n) return { text: v.tr('kNone'), tone: 'no' };
@@ -101,7 +103,10 @@ export function kasiskiMessage(v: Tr, s: KasiskiState): { text: string; tone: To
     const max = Math.max(...a.reps.map((r) => r.dist));
     const sc = a.scores[a.suggested - 2]!;
     const chance = a.reps.filter((r) => !fits(r, a.suggested!)).length;
-    return { text: v.tr('k3', { k: a.suggested, c: sc.count, n, m: max, z: chance }), tone: 'ok' };
+    const parts = [v.tr('k3', { k: a.suggested, c: sc.count, n })];
+    if (chance) parts.push(v.tr('k3rest', { z: chance }));
+    if (max > MAX_LENGTH) parts.push(v.tr('k3max', { m: max }));
+    return { text: parts.join(' '), tone: 'ok' };
   }
   const L = lengthOf(s);
   if (s.step === 4) {

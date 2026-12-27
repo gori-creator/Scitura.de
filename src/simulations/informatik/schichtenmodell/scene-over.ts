@@ -61,7 +61,7 @@ function chart(v: View, r: Rect, s: OverState): void {
   const Y = (share: number) => bottom - (bottom - top) * share;
   for (const p of [0, 0.5, 1]) {
     line(v, left, Y(p), right, Y(p), withAlpha(v.th.text, 0.15), 1);
-    text(v, `${p * 100} %`, left - 6, Y(p), { size: 12, align: 'right', base: 'middle', color: v.th.muted });
+    text(v, `${p * 100}${v.lang === 'en' ? '%' : ' %'}`, left - 6, Y(p), { size: 12, align: 'right', base: 'middle', color: v.th.muted });
   }
   for (const b of [1, 10, 100, 1000, 10000, 100000]) {
     line(v, X(b), bottom, X(b), bottom + 4, v.th.muted, 1);
@@ -123,7 +123,7 @@ export function drawOver(v: View, r: Rect, s: OverState): void {
     [v.tr('oSumFrames'), v.fmt.num(o.count)],
     [v.tr('oSumHead'), `${v.fmt.num(o.overhead)} B`],
     [v.tr('oSumTotal'), `${v.fmt.num(o.total)} B`],
-    [v.tr('oSumShare'), `${v.fmt.num(Math.round(o.share * 1000) / 10)} %`],
+    [v.tr('oSumShare'), `${v.fmt.num(Math.round(o.share * 1000) / 10)}${v.lang === 'en' ? '%' : ' %'}`],
   ];
   box(v, { x: sx, y: sy, w: colW, h: rows.length * 22 + 12 }, {});
   rows.forEach(([k, val], i) => {

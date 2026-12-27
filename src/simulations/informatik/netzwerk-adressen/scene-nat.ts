@@ -32,7 +32,7 @@ export function natMessage(v: Tv, s: NatState): string {
   const st = natSteps()[s.step - 1]!;
   const c = NAT_CLIENTS[st.client]!;
   const e = st.table.find((x) => x.inside === c.ip);
-  return v.tr(`nat_${st.kind}`, { a: `${c.ip}:${c.port}`, s: `${SERVER_IP}:${NAT_SERVER_PORT}`, p: `${WAN_IP}:${e?.publicPort ?? '?'}`, o: e?.publicPort ?? '?', d: v.tr(st.client === 0 ? 'dLaptop' : 'dPhone') });
+  return v.tr(`nat_${st.kind}`, { a: `${c.ip}:${c.port}`, s: `${SERVER_IP}:${NAT_SERVER_PORT}`, p: `${WAN_IP}:${e?.publicPort ?? '?'}`, o: e?.publicPort ?? '?', d: v.tr(st.client === 0 ? 'dLaptopObj' : 'dPhoneObj'), e: v.tr(st.client === 0 ? 'dLaptopSub' : 'dPhoneSub') });
 }
 
 function box(v: View, r: Rect, lines: [string, boolean][], accent: string): void {
@@ -121,7 +121,7 @@ function drawNatFlow(v: View, r: Rect, s: NatState): void {
   y += bh + 10;
   const bottom = r.y + r.h - pad;
   if (s.hidden) {
-    if (bottom - y > 100) drawTile(v, { x: r.x + pad, y, w: Math.min(360, pw), h: Math.min(200, bottom - y) }, 'telefonbuch', v.tr('tBook'));
+    if (bottom - y > 100) drawTile(v, { x: r.x + pad, y, w: Math.min(360, pw), h: Math.min(200, bottom - y) }, 'telefonbuch');
     return;
   }
   if (bottom - y < 70) return;
@@ -169,7 +169,7 @@ function drawHomes(v: View, r: Rect, s: NatState): void {
     y += table(v, r.x + pad, y, pw, [{ head: v.tr('hmFrom'), w: 1.3, mono: true }, { head: v.tr('hmBelongs'), w: 1 }], HOMES.map((h) => [h.pub, v.tr('hmRouter', { h: h.name[v.lang] })]), { rowH: 22, size: 12.5 });
   }
   y += paragraph(v, natMessage(v, s), x, y + 2, pw - 8, { size: 13.5, weight: 700, maxLines: 6 }) + 8;
-  if (bottom - y > 80) drawTile(v, { x: r.x + pad, y, w: wide ? 320 : pw, h: Math.min(wide ? 170 : 130, bottom - y) }, 'klingelschild', bottom - y > 120 ? v.tr('tFlats') : '');
+  if (bottom - y > 80) drawTile(v, { x: r.x + pad, y, w: wide ? 320 : pw, h: Math.min(wide ? 170 : 130, bottom - y) }, 'klingelschild', bottom - y > 120 && !s.hidden ? v.tr('tFlats') : '');
 }
 
 function drawV6(v: View, r: Rect, s: NatState): void {

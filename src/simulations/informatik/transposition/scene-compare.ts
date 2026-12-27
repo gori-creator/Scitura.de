@@ -100,8 +100,8 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     const n = v.compact ? 2 : 3;
     const w = (full - (n - 1) * 10) / n;
     const h = Math.min(130, bottom - y);
-    drawTile(v, { x, y, w, h }, 'karten', h > 90 ? v.tr('capCards') : '');
-    drawTile(v, { x: x + w + 10, y, w, h }, 'steine', h > 90 ? v.tr('capTiles') : '');
-    if (n === 3) drawTile(v, { x: x + 2 * (w + 10), y, w, h }, 'lupe', h > 90 ? v.tr('capLens') : '');
+    drawTile(v, { x, y, w, h }, 'karten', h > 90 && !s.hidden ? v.tr('capCards') : '');
+    drawTile(v, { x: x + w + 10, y, w, h }, 'steine', h > 90 && !s.hidden ? v.tr('capTiles') : '');
+    if (n === 3) drawTile(v, { x: x + 2 * (w + 10), y, w, h }, 'lupe', h > 90 && !s.hidden ? v.tr('capLens') : '');
   }
 }

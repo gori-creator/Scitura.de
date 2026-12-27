@@ -222,7 +222,7 @@ export function drawSwitch(v: View, r: Rect, s: SwitchState): void {
   }
   if (bottom - y > 92) {
     const key = s.mode === 'arp' ? 'typenschild' : s.step >= 2 && phase(s.step).forward ? 'steckdose' : 'briefkaesten';
-    const cap = v.tr(s.mode === 'arp' ? 'tSerial' : key === 'steckdose' ? 'tStrip' : 'tMailbox');
+    const cap = s.hidden ? '' : v.tr(s.mode === 'arp' ? 'tSerial' : key === 'steckdose' ? 'tStrip' : 'tMailbox');
     drawTile(v, { x, y: y + 6, w, h: Math.min(wide ? 170 : 130, bottom - y - 8) }, key, cap);
   }
 }
