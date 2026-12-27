@@ -6,6 +6,7 @@ import { withAlpha, type Rect } from '../../../sim-core';
 import { banner, card, paragraph, text, type View } from './common';
 import type { Pair } from './judge';
 import { stateName, type Config, type Machine } from './model';
+import { onesText } from './scene-learn';
 import { drawTape } from './tape';
 import { drawTile } from './tiles';
 
@@ -60,7 +61,7 @@ function chart(v: View, r: Rect, s: CompareView): void {
   g.fillRect(X(s.n) - 10, r.y + 14, 20, bottom - r.y - 14);
   for (const q of s.rows) {
     text(v, String(q.n), X(q.n), bottom + 13, { size: 11, align: 'center', color: q.n === s.n ? th.text : th.muted, weight: q.n === s.n ? 700 : 400 });
-    v.hit(`num${q.n}`, { x: X(q.n) - w / (s.rows.length - 1) / 2, y: r.y, w: w / (s.rows.length - 1), h: r.h }, v.tr('cmpPick', { n: q.n }));
+    v.hit(`num${q.n}`, { x: X(q.n) - w / (s.rows.length - 1) / 2, y: r.y, w: w / (s.rows.length - 1), h: r.h }, v.tr('cmpPick', { n: onesText(v, q.n) }));
   }
   (['a', 'b'] as const).forEach((key, i) => {
     const color = th.series[i ? 3 : 0]!;
@@ -97,7 +98,7 @@ export function drawCompare(v: View, r: Rect, s: CompareView): void {
   const done = s.a.k >= s.a.last && s.b.k >= s.b.last;
   const note = s.pair.note[v.lang];
   let y = r.y + 4;
-  text(v, v.tr('cmpTitle', { t: s.pair.title[v.lang], n: s.n }), x, y + 16, { size: v.compact ? 15 : 17, weight: 700 });
+  text(v, v.tr('cmpTitle', { t: s.pair.title[v.lang], n: onesText(v, s.n) }), x, y + 16, { size: v.compact ? 15 : 17, weight: 700 });
   y += 24;
   const mh = v.compact ? 108 : 96;
   machineRow(v, { x, y, w, h: mh }, a, s.pair.a.machine, s.a, v.th.series[0]!);

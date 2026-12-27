@@ -20,6 +20,8 @@ export interface SubsetViewState {
   /** Rückmeldung zum letzten Versuch. */
   feedback: { ok: boolean; missing: number; extra: number } | null;
   hidden: boolean;
+  /** Gesperrtes „Weiter“ angetippt (nur verdeckt). */
+  blocked?: boolean;
 }
 
 /** Zustand des DEA ansagen: „B = {q0, q1}“. */
@@ -178,7 +180,7 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
       ? { i: step.i, k: step.k, j: step.j, ask: false }
       : null;
   const msg: { text: string; tone: Tone } = s.hidden
-    ? { text: v.tr('sHidden'), tone: 'plain' }
+    ? { text: v.tr(s.blocked ? 'locked' : 'sHidden'), tone: 'plain' }
     : asking
       ? s.feedback && !s.feedback.ok
         ? { text: `${feedbackText(v, s.feedback)} ${askText(v, ex, next)}`, tone: 'no' }
@@ -204,7 +206,8 @@ export function drawSubset(v: View, r: Rect, s: SubsetViewState): void {
       });
   };
   const head = info.done && !s.hidden ? v.tr('sDea', { n: data.sets.length }) : v.tr('sDeaGrow', { n: info.known });
-  const progress = v.tr('sProgress', { k: at + 1, n: steps.length });
+  // Die Zahl der Schritte verrät die Zahl der DEA-Zustände
+  const progress = s.hidden ? '' : v.tr('sProgress', { k: at + 1, n: steps.length });
 
   const pad = 8;
   const x = r.x + pad;

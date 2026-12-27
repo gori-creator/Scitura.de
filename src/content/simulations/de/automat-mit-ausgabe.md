@@ -94,7 +94,7 @@ Dein Automat steht vollständig im Link. So kannst du ihn weitergeben.
 
 <details><summary>Lösung anzeigen</summary>
 
-Nach 1 €: Ausgabe ε, Guthaben 1 €. Nach 2 €: Getränk und 1,50 € Rückgeld, Guthaben 0 ct. Kontrolle: 3 € = 1,50 € + 1,50 € + 0 €.
+Nach 1 €: Ausgabe ε, Zustand z2 (Guthaben 1 €). Nach 2 €: Getränk und 1,50 € Rückgeld, Zustand z0 (Guthaben 0 ct). Kontrolle: 3 € = 1,50 € + 1,50 € + 0 €.
 
 </details>
 

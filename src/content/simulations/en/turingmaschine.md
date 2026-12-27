@@ -121,7 +121,7 @@ The **Church–Turing thesis** says: everything that can be computed by any meth
 6. [aⁿbⁿ with aab](?mode=lauf&m=anbn&w=aab): in which state does it get stuck?
 7. [Palindrome](?mode=verstehen&m=pal&w=abba): follow how the word gets shorter from both ends.
 8. [Pendulum](?mode=lauf&m=pendel&w=0010&lim=200): also try a word without a 1.
-9. [Beaver with 3 states](?mode=biber&bm=3t): predict the number of steps.
+9. [Beaver with 3 states](?mode=biber&bm=3t&_hide=1): predict the number of steps.
 10. [Own machine: append a 1](?mode=eigen&zl=append&w=111): two rules are enough.
 
 ## Exercises

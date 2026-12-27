@@ -94,7 +94,7 @@ Your machine is stored completely in the link, so you can pass it on.
 
 <details><summary>Show solution</summary>
 
-After €1: output ε, credit €1. After €2: a drink and €1.50 change, credit 0 ct. Check: €3 = €1.50 + €1.50 + €0.
+After €1: output ε, state z2 (credit €1). After €2: a drink and €1.50 change, state z0 (credit 0 ct). Check: €3 = €1.50 + €1.50 + €0.
 
 </details>
 
