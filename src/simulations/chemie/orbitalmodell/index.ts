@@ -1,7 +1,7 @@
 import { defineSimulation, drawCard, measureSubText, roundRect, subText, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
-import { atomColor, elementByZ, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { atomColor, elementByZ, mixColor, readAtomColors, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 import type { SurfacePointer } from '../../../sim-core/surface';
-import { axes, drawBoxes, Scene, type View } from './draw';
+import { axes, drawBoxes, project, Scene, type View } from './draw';
 import {
   angularMesh,
   boxOffset,
@@ -13,6 +13,7 @@ import {
   decodeBoxes,
   DIATOMIC_IDS,
   DIATOMICS,
+  dot as dot3,
   encodeBoxes,
   groundBoxes,
   HYBRID_ANGLE,
@@ -57,6 +58,7 @@ import {
   stepInfo,
   stepText,
   TOTAL_BOXES,
+  unit as unit3,
   unpairedCount,
   valenceBoxes,
   valenceText,
@@ -92,7 +94,7 @@ export default defineSimulation({
   id: 'orbitalmodell',
   animated: true,
   animatedIf: (v) => ANIMATED.includes(v.mode as Mode),
-  layout: { aspect: 1.55, aspectNarrow: 0.6 },
+  layout: { aspect: 1.55, aspectNarrow: 0.56 },
   params: [
     {
       key: 'mode',
@@ -362,41 +364,56 @@ export default defineSimulation({
       return out;
     }
 
+    type Row = Line & { indent: boolean; lh: number; px: number };
+
+    /** Zeilen für eine Kartenbreite umbrechen; `k` vergrößert Schrift und Abstände */
+    function cardRows(w: number, lines: Line[], k: number): Row[] {
+      const t = th();
+      const rows: Row[] = [];
+      for (const ln of lines) {
+        const px = (ln.size ?? 12) * k;
+        const font = `${ln.bold ? 700 : 500} ${px}px ${t.font}`;
+        const maxW = w - 24 - (ln.swatch ? 18 * k : 0);
+        splitLines(ln.text, maxW, font).forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch, px, lh: px + 5 * k }));
+      }
+      return rows;
+    }
+
+    /** Höhe, die eine Karte braucht (unten so viel Luft wie an den Seiten) */
+    const cardNeed = (w: number, lines: Line[], k = 1) => 24 + 18 * k + cardRows(w, lines, k).reduce((s, x) => s + x.lh, 0);
+
+    /** Größte Schrift (maßvoll), bei der alle Karten mit 10 px Abstand in die Höhe passen */
+    const cardScale = (w: number, h: number, cards: Line[][]) =>
+      [1.3, 1.2, 1.1].find((k) => cards.reduce((s, c) => s + cardNeed(w, c, k) + 10, -10) <= h) ?? 1;
+
     /** Karte mit Titel und Zeilen; gibt die Unterkante zurück */
-    function card(r: Rect, title: string, lines: Line[], accent?: string): number {
+    function card(r: Rect, title: string, lines: Line[], accent?: string, k = 1): number {
       const g = surface.g;
       const t = th();
       const pad = 12;
-      const rows: (Line & { indent: boolean; lh: number })[] = [];
-      for (const ln of lines) {
-        const size = ln.size ?? 12;
-        const font = `${ln.bold ? 700 : 500} ${size}px ${t.font}`;
-        const maxW = r.w - 2 * pad - (ln.swatch ? 18 : 0);
-        splitLines(ln.text, maxW, font).forEach((part, i) => rows.push({ ...ln, text: part, swatch: i === 0 ? ln.swatch : undefined, indent: !!ln.swatch, lh: size + 5 }));
-      }
-      const need = 38 + rows.reduce((s, x) => s + x.lh, 0);
-      r = { ...r, h: Math.min(r.h, need) };
+      const rows = cardRows(r.w, lines, k);
+      r = { ...r, h: Math.min(r.h, cardNeed(r.w, lines, k)) };
       if (r.h < 40) return r.y;
       drawCard(g, r, t, accent ?? t.series[0]);
-      let y = r.y + pad + 12;
-      label(title, r.x + pad, y, { color: t.text, weight: 700, size: 13 });
-      y += 6;
+      let y = r.y + pad + 12 * k;
+      label(title, r.x + pad, y, { color: t.text, weight: 700, size: 13 * k });
+      y += 6 * k;
       for (const ln of rows) {
         y += ln.lh;
-        if (y > r.y + r.h - 3) break;
+        if (y > r.y + r.h - 6) break;
         let x = r.x + pad;
         if (ln.swatch) {
           g.save();
           g.fillStyle = ln.swatch;
           g.strokeStyle = withAlpha(t.text, 0.35);
           g.beginPath();
-          g.arc(x + 6, y - 4, 6, 0, Math.PI * 2);
+          g.arc(x + 6 * k, y - 4 * k, 6 * k, 0, Math.PI * 2);
           g.fill();
           g.stroke();
           g.restore();
         }
-        if (ln.indent) x += 18;
-        subText(g, idx(ln.text), x, y - 4, { size: ln.size ?? 12, family: t.font, color: ln.color ?? t.text, align: 'left', weight: ln.bold ? 700 : 500 });
+        if (ln.indent) x += 18 * k;
+        subText(g, idx(ln.text), x, y - 4 * k, { size: ln.px, family: t.font, color: ln.color ?? t.text, align: 'left', weight: ln.bold ? 700 : 500 });
       }
       return r.y + r.h;
     }
@@ -535,8 +552,12 @@ export default defineSimulation({
     function drawOrbital3D(area: Rect, o: Orbital, cloud: boolean, nodes: boolean): void {
       const g = surface.g;
       const t = th();
-      const u = Math.min(area.w, area.h - 40) * 0.34;
-      const v = view(area.x + area.w / 2, area.y + area.h / 2 + 10, u);
+      // Achsen samt Buchstaben reichen bei jeder Drehung höchstens 1,35 Einheiten weit:
+      // so bleiben sie unter der Unterzeile und im Bild.
+      const top = area.y + 70;
+      const bottom = area.y + area.h - 4;
+      const u = Math.min(area.w / 2 - 10, (bottom - top) / 2 - 8) / 1.35;
+      const v = view(area.x + area.w / 2, (top + bottom) / 2, u);
       const s = new Scene(g, v, t);
       axes(s, 1.25, withAlpha(t.text, 0.45));
       if (cloud) {
@@ -579,7 +600,8 @@ export default defineSimulation({
         vals.push(v);
         ymax = Math.max(ymax, v);
       }
-      ymax *= 1.15;
+      // mindestens 24 px über dem Maximum, damit dessen Beschriftung nicht am Titel klebt
+      ymax *= Math.max(1.15, r.h / (r.h - 24));
       const X = (x: number) => r.x + (x / R) * r.w;
       const Y = (y: number) => r.y + r.h - (y / ymax) * r.h;
       const r90 = radiusFor(o.n, o.l, 0.9);
@@ -659,22 +681,6 @@ export default defineSimulation({
       const o = orbital();
       const wide = wideOf(W, H);
       hits = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.5, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.48 };
-      dragAreas = [area];
-      stage(area);
-      const cloud = p.dar === 'wolke';
-      drawOrbital3D(area, o, cloud, !!p.kn);
-      formula(o.label, area.x + 14, area.y + 30, { size: 22 });
-      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 60, {
-        size: 11.5,
-      });
-      signLegend(area.x + 14, area.y + area.h - 16);
-      rotButtons(area);
-
-      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
-      const plotH = Math.min(wide ? right.h * 0.42 : right.h * 0.4, 220);
-      const pr: Rect = { x: right.x + 12, y: right.y + 24, w: right.w - 24, h: plotH - 24 };
-      drawRadialPlot(pr, o);
       const rm = mostProbableRadius(o.n, o.l);
       const lines: Line[] = [
         { text: tx(`Hauptquantenzahl n = ${o.n}, Typ ${'spd'[o.l]} (Nebenquantenzahl l = ${o.l})`, `principal quantum number n = ${o.n}, type ${'spd'[o.l]} (l = ${o.l})`), bold: true },
@@ -691,7 +697,27 @@ export default defineSimulation({
         },
         { text: tx(`Energie im H-Atom: ${fmt(hydrogenEnergy(o.n), 2)} eV`, `Energy in the H atom: ${fmt(hydrogenEnergy(o.n), 2)} eV`) },
       ];
-      card({ x: right.x, y: pr.y + pr.h + 44, w: right.w, h: right.y + right.h - (pr.y + pr.h + 44) }, tx('Steckbrief des Orbitals', 'Orbital profile'), lines, posColor());
+      // Handy: Die Steckbrief-Karte soll ganz zu sehen sein, das Diagramm bekommt den Rest.
+      const need = cardNeed(W - 16, lines);
+      const areaH = wide ? H - 16 : Math.min(H * 0.46, H - 26 - need - 40 - 100);
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.5, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: areaH };
+      dragAreas = [area];
+      stage(area);
+      const cloud = p.dar === 'wolke';
+      drawOrbital3D(area, o, cloud, !!p.kn);
+      formula(o.label, area.x + 14, area.y + 30, { size: 22 });
+      label(cloud ? tx('Punktwolke: jeder Punkt ein möglicher Aufenthaltsort', 'dot cloud: each dot a possible position') : tx('Grenzfläche: Form des Orbitals (Richtungsanteil)', 'boundary surface: shape of the orbital (angular part)'), area.x + 14, area.y + 60, {
+        size: 11.5,
+      });
+      signLegend(area.x + 14, area.y + area.h - 16);
+      rotButtons(area);
+
+      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
+      const plotH = Math.min(wide ? right.h * 0.42 : right.h - need - 40, 220);
+      const pr: Rect = { x: right.x + 12, y: right.y + 24, w: right.w - 24, h: plotH - 24 };
+      drawRadialPlot(pr, o);
+      const cardY = pr.y + pr.h + (wide ? 44 : 40);
+      card({ x: right.x, y: cardY, w: right.w, h: right.y + right.h - cardY }, tx('Steckbrief des Orbitals', 'Orbital profile'), lines, posColor());
     }
 
     /* -------------------------------------------------------------- */
@@ -784,17 +810,7 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       hits = [];
       dragAreas = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.56 };
-      stage(area);
-      const states = groundBoxes(z, q);
       const info = stepInfo(z);
-      drawLevels(area, states, { highlight: q === 0 ? info.box : undefined });
-      const el = elementByZ(z);
-      // Teilchen unten rechts: dort ist neben 1s/2s immer Platz (oben liegen 3d und 4p)
-      formula(`${particleName(z, q)}`, area.x + area.w - 14, area.y + area.h - 34, { size: 22, align: 'right' });
-      label(`${el?.name[lang()] ?? ''}${q !== 0 ? tx('-Ion', ' ion') : ''} · Z = ${z}`, area.x + area.w - 14, area.y + area.h - 14, { size: 12, align: 'right' });
-
-      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
       const c = ionCounts(z, q);
       const lines: Line[] = [
         { text: configText(c), bold: true, size: 13 },
@@ -802,7 +818,6 @@ export default defineSimulation({
         { text: tx(`Ungepaarte Elektronen: ${unpairedCount(z, q)}`, `Unpaired electrons: ${unpairedCount(z, q)}`), swatch: t.series[3] },
       ];
       if (q === 0) lines.push({ text: `${tx('Valenzelektronen', 'Valence electrons')}: ${valenceText(z)[lang()]}` });
-      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h * 0.46 }, tx('Elektronenkonfiguration', 'Electron configuration'), lines, t.series[0]);
       const second: Line[] =
         q === 0
           ? [{ text: `${RULE_NAME[info.rule]![lang()]}`, bold: true, swatch: info.rule === 'ausnahme' ? t.series[1] : t.series[3] }, { text: info.text[lang()] }]
@@ -832,7 +847,22 @@ export default defineSimulation({
                   ),
                 },
               ];
-      card({ x: right.x, y: b1 + 10, w: right.w, h: right.y + right.h - b1 - 10 }, q === 0 ? tx(`Das ${z}. Elektron`, `Electron no. ${z}`) : tx('Ion', 'Ion'), second, t.series[3]);
+      // Am PC größere Schrift, am Handy gibt das Schema so viel Höhe ab, wie die Karten brauchen.
+      const need = cardNeed(W - 16, lines) + 10 + cardNeed(W - 16, second);
+      const areaH = wide ? H - 16 : Math.max(H * 0.45, Math.min(H * 0.56, H - 26 - need));
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: areaH };
+      stage(area);
+      const states = groundBoxes(z, q);
+      drawLevels(area, states, { highlight: q === 0 ? info.box : undefined });
+      const el = elementByZ(z);
+      // Teilchen unten rechts: dort ist neben 1s/2s immer Platz (oben liegen 3d und 4p)
+      formula(`${particleName(z, q)}`, area.x + area.w - 14, area.y + area.h - 34, { size: 22, align: 'right' });
+      label(`${el?.name[lang()] ?? ''}${q !== 0 ? tx('-Ion', ' ion') : ''} · Z = ${z}`, area.x + area.w - 14, area.y + area.h - 14, { size: 12, align: 'right' });
+
+      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
+      const k = wide ? cardScale(right.w, right.h, [lines, second]) : 1;
+      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h }, tx('Elektronenkonfiguration', 'Electron configuration'), lines, t.series[0], k);
+      card({ x: right.x, y: b1 + 10, w: right.w, h: right.y + right.h - b1 - 10 }, q === 0 ? tx(`Das ${z}. Elektron`, `Electron no. ${z}`) : tx('Ion', 'Ion'), second, t.series[3], k);
     }
 
     /* Selbst besetzen */
@@ -849,13 +879,31 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       hits = [];
       dragAreas = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.56 };
-      stage(area);
       const st = selfState();
-      drawLevels(area, st, { interactive: true, issues: issues ?? [] });
-      formula(particleName(z, q), area.x + area.w - 14, area.y + area.h - 34, { size: 22, align: 'right' });
+      const el = elementByZ(z);
       const total = ionCounts(z, q);
       const want = LEVELS.reduce((s, l) => s + total[l.id], 0);
+      const intro: Line[] = [
+        { text: tx(`Trage die Elektronen von ${el?.name.de ?? ''}${q !== 0 ? `-Ion ${particleName(z, q)}` : ''} ein (${want} Elektronen).`, `Enter the electrons of ${el?.name.en ?? ''}${q !== 0 ? ` ion ${particleName(z, q)}` : ''} (${want} electrons).`), bold: true },
+        { text: tx('Tippe ein Kästchen: leer → ↑ → ↑↓ → ↓ → leer.', 'Tap a box: empty → ↑ → ↑↓ → ↓ → empty.') },
+        { text: tx('Zwei Pfeile in dieselbe Richtung in einem Kästchen gibt es nicht (Pauli-Prinzip).', 'Two arrows in the same direction in one box do not exist (Pauli principle).'), swatch: t.series[4] },
+      ];
+      const ok = issues !== null && issues.length === 0;
+      const result: Line[] | null = !issues
+        ? null
+        : ok
+          ? [
+              { text: tx('Richtig! Alle Regeln sind erfüllt.', 'Correct! All rules are satisfied.'), bold: true, swatch: t.series[2] },
+              { text: `${configText(ionCounts(z, q))}` },
+            ]
+          : issues.map((i) => ({ text: i.text[lang()], swatch: i.id === 'ausnahme' ? t.series[3] : t.series[1] }));
+      const cards = result ? [intro, result] : [intro];
+      const need = cards.reduce((s, c) => s + cardNeed(W - 16, c) + 10, -10);
+      const areaH = wide ? H - 16 : Math.max(H * 0.45, Math.min(H * 0.56, H - 26 - need));
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: areaH };
+      stage(area);
+      drawLevels(area, st, { interactive: true, issues: issues ?? [] });
+      formula(particleName(z, q), area.x + area.w - 14, area.y + area.h - 34, { size: 22, align: 'right' });
       const have = LEVELS.reduce((s, l) => s + levelCounts(st)[l.id], 0);
       label(tx(`${have} von ${want} Elektronen eingetragen`, `${have} of ${want} electrons entered`), area.x + area.w - 14, area.y + area.h - 14, {
         size: 12,
@@ -864,23 +912,9 @@ export default defineSimulation({
       });
 
       const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
-      const el = elementByZ(z);
-      const intro: Line[] = [
-        { text: tx(`Trage die Elektronen von ${el?.name.de ?? ''}${q !== 0 ? `-Ion ${particleName(z, q)}` : ''} ein (${want} Elektronen).`, `Enter the electrons of ${el?.name.en ?? ''}${q !== 0 ? ` ion ${particleName(z, q)}` : ''} (${want} electrons).`), bold: true },
-        { text: tx('Tippe ein Kästchen: leer → ↑ → ↑↓ → ↓ → leer.', 'Tap a box: empty → ↑ → ↑↓ → ↓ → empty.') },
-        { text: tx('Zwei Pfeile in dieselbe Richtung in einem Kästchen gibt es nicht (Pauli-Prinzip).', 'Two arrows in the same direction in one box do not exist (Pauli principle).'), swatch: t.series[4] },
-      ];
-      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h * 0.45 }, tx('Aufgabe', 'Task'), intro, t.series[0]);
-      if (issues) {
-        const ok = issues.length === 0;
-        const lines: Line[] = ok
-          ? [
-              { text: tx('Richtig! Alle Regeln sind erfüllt.', 'Correct! All rules are satisfied.'), bold: true, swatch: t.series[2] },
-              { text: `${configText(ionCounts(z, q))}` },
-            ]
-          : issues.map((i) => ({ text: i.text[lang()], swatch: i.id === 'ausnahme' ? t.series[3] : t.series[1] }));
-        card({ x: right.x, y: b1 + 10, w: right.w, h: right.y + right.h - b1 - 10 }, ok ? tx('Ergebnis', 'Result') : tx('Noch nicht richtig', 'Not right yet'), lines, ok ? t.series[2] : t.series[1]);
-      }
+      const k = wide ? cardScale(right.w, right.h, cards) : 1;
+      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h }, tx('Aufgabe', 'Task'), intro, t.series[0], k);
+      if (result) card({ x: right.x, y: b1 + 10, w: right.w, h: right.y + right.h - b1 - 10 }, ok ? tx('Ergebnis', 'Result') : tx('Noch nicht richtig', 'Not right yet'), result, ok ? t.series[2] : t.series[1], k);
     }
 
     /* -------------------------------------------------------------- */
@@ -1012,6 +1046,7 @@ export default defineSimulation({
         return;
       }
       const dirs = hybridDirections(m.type);
+      let mark: V3 | null = null;
       const lone = m.partners.map((x, i) => (x === null ? i : -1)).filter((i) => i >= 0);
       const nRest = 4 - HYBRID_COUNT[m.type];
       const restDirs: V3[] = nRest === 1 ? [[0, 0, 1]] : nRest === 2 ? [[0, 1, 0], [0, 0, 1]] : [];
@@ -1026,7 +1061,7 @@ export default defineSimulation({
             s.line([0, 0, 0], pos, withAlpha(t.text, 0.55), 2.2);
             s.atom(pos, partner === 'H' ? 10 : 13, atomColor(atomCols, partner), partner);
           });
-          angleMark(s, dirs, m);
+          mark = angleMark(s, dirs, m);
         }
       } else {
         // zwei C-Atome auf der x-Achse
@@ -1056,28 +1091,64 @@ export default defineSimulation({
         }
       }
       s.flush();
+      // Atome reichen höchstens 1,35 Einheiten weit: die Plakette liegt schräg oben rechts außerhalb
+      if (mark) angleBadge(area, v, mark, `${fmt(m.angle, m.angle % 1 ? 1 : 0)}°`);
     }
 
-    /** Winkel zwischen zwei Bindungen markieren */
-    function angleMark(s: Scene, dirs: V3[], m: HybridMolecule): void {
+    /** Plakette mit dem Bindungswinkel, mit feiner Linie zum Winkelbogen */
+    function angleBadge(area: Rect, v: View, mark: V3, text: string): void {
+      const g = surface.g;
+      const t = th();
+      const from = project(mark, v);
+      g.save();
+      g.font = `700 13px ${t.font}`;
+      const w = g.measureText(text).width + 14;
+      const h = 22;
+      const R = v.u * 1.35 + 32;
+      const x = Math.min(area.x + area.w - w / 2 - 8, v.cx + R * 0.77);
+      const y = Math.max(area.y + 58 + h / 2, v.cy - R * 0.64);
+      g.strokeStyle = withAlpha(t.series[3]!, 0.7);
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(from.x, from.y);
+      g.lineTo(x, y);
+      g.stroke();
+      g.fillStyle = t.bg;
+      g.strokeStyle = t.series[3]!;
+      roundRect(g, x - w / 2, y - h / 2, w, h, 8);
+      g.fill();
+      g.stroke();
+      g.fillStyle = t.text;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(text, x, y + 0.5);
+      g.restore();
+    }
+
+    /** Winkel zwischen zwei Bindungen markieren; gibt die Mitte des Bogens zurück */
+    function angleMark(s: Scene, dirs: V3[], m: HybridMolecule): V3 | null {
       const t = th();
       const bonded = dirs.filter((_, i) => m.partners[i] !== null);
-      if (bonded.length < 2) return;
+      if (bonded.length < 2) return null;
       const a = bonded[0]!;
       const b = bonded[1]!;
+      // gestreckt (180°): Halbbogen quer zur Achse, sonst fiele der Bogen mit der Bindung zusammen
+      const straight = dot3(a, b) < -0.999;
+      const side: V3 = unit3(Math.abs(a[2]) > 0.9 ? [a[2], 0, -a[0]] : [-a[0] * a[2], -a[1] * a[2], 1 - a[2] * a[2]]);
       const N = 14;
       let prev: V3 | null = null;
       for (let k = 0; k <= N; k++) {
         const w = k / N;
-        const v: V3 = [a[0] * (1 - w) + b[0] * w, a[1] * (1 - w) + b[1] * w, a[2] * (1 - w) + b[2] * w];
+        const [c0, c1] = straight ? [Math.cos(Math.PI * w), Math.sin(Math.PI * w)] : [1 - w, w];
+        const e = straight ? side : b;
+        const v: V3 = [a[0] * c0 + e[0] * c1, a[1] * c0 + e[1] * c1, a[2] * c0 + e[2] * c1];
         const l = Math.hypot(...v) || 1;
         const q: V3 = [(v[0] / l) * 0.55, (v[1] / l) * 0.55, (v[2] / l) * 0.55];
         if (prev) s.line(prev, q, t.series[3]!, 2, undefined, -0.3);
         prev = q;
       }
-      const mid: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
-      const ml = Math.hypot(...mid) || 1;
-      s.text([(mid[0] / ml) * 0.78, (mid[1] / ml) * 0.78, (mid[2] / ml) * 0.78], `${fmt(m.angle, m.angle % 1 ? 1 : 0)}°`, t.series[3]!, 12.5);
+      const mid = unit3(straight ? side : [a[0] + b[0], a[1] + b[1], a[2] + b[2]]);
+      return [mid[0] * 0.55, mid[1] * 0.55, mid[2] * 0.55];
     }
 
     function drawHybrid(W: number, H: number): void {
@@ -1177,7 +1248,7 @@ export default defineSimulation({
       const g = surface.g;
       const t = th();
       const oc = overlapCase();
-      const u = Math.min(area.w, area.h - 50) * 0.24;
+      const u = Math.min(area.w, area.h - 50) * (area.w > area.h ? 0.28 : 0.24);
       const v = view(area.x + area.w / 2, area.y + area.h / 2 + 14, u);
       const s = new Scene(g, v, t);
       const tw = twist();
@@ -1254,7 +1325,18 @@ export default defineSimulation({
       const oc = overlapCase();
       const wide = wideOf(W, H);
       hits = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.48 };
+      const lines: Line[] = [{ text: oc.text[lang()] }];
+      const twistable = oc.id === 'pppi' || oc.id === 'ethen';
+      const extra = twistable || oc.id === 'ss';
+      // Handy: Die Zeichnung gibt so viel Höhe ab, dass Text, Balken und Tabelle passen.
+      // Zeile zum π-Anteil: lieber am Gedankenstrich umbrechen als die Rechnung weglassen
+      const shareText = tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol (612 − 348) – schwächer als\u00a0σ`, `π share ≈ ${piEnergy(2)} kJ/mol (612 − 348) – weaker than σ`);
+      const shareW = (wide ? W - W * 0.56 - 30 : W - 16) - 24;
+      const share = splitLines(shareText, shareW, `600 11.5px ${t.font}`).length > 1 ? shareText.split(/ (?=–)/) : [shareText];
+      const tableH = 122 + (share.length - 1) * 15;
+      const need = cardNeed(W - 16, lines) + 56 + (extra ? 22 : 0) + 12 + tableH;
+      const areaH = wide ? H - 16 : Math.max(H * 0.38, Math.min(H * 0.48, H - 26 - need));
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: areaH };
       dragAreas = [area];
       stage(area);
       bondScene(area);
@@ -1264,8 +1346,7 @@ export default defineSimulation({
       rotButtons(area);
 
       const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
-      const lines: Line[] = [{ text: oc.text[lang()] }];
-      const b1 = card({ x: right.x, y: right.y, w: right.w, h: right.h * 0.5 }, oc.kind === 'pi' ? tx('π-Bindung', 'π bond') : oc.kind === 'sigma' ? tx('σ-Bindung', 'σ bond') : tx('σ- und π-Bindung', 'σ and π bonds'), lines, oc.kind === 'pi' ? t.series[3] : t.series[0]);
+      const b1 = card({ x: right.x, y: right.y, w: right.w, h: wide ? right.h * 0.5 : right.h }, oc.kind === 'pi' ? tx('π-Bindung', 'π bond') : oc.kind === 'sigma' ? tx('σ-Bindung', 'σ bond') : tx('σ- und π-Bindung', 'σ and π bonds'), lines, oc.kind === 'pi' ? t.series[3] : t.series[0]);
       // Balken: Überlappung
       let y = b1 + 22;
       const ov = overlapValue();
@@ -1281,53 +1362,51 @@ export default defineSimulation({
         g.fill();
       }
       g.restore();
-      y += 30;
-      if (oc.id === 'pppi' || oc.id === 'ethen') {
+      y += 14; // Unterkante des Balkens
+      if (twistable) {
+        y += 22;
         label(
           twist() >= 89.5
             ? tx('Bei 90° überlappen die p-Orbitale nicht mehr: Die π-Bindung ist gebrochen.', 'At 90° the p orbitals no longer overlap: the π bond is broken.')
             : tx(`Verdrillt um ${Math.round(twist())}°: Überlappung ∝ cos φ`, `Twisted by ${Math.round(twist())}°: overlap ∝ cos φ`),
           right.x + 4,
-          y - 6,
-          { size: 11.5, color: twist() >= 89.5 ? t.series[1] : t.muted },
+          y,
+          { size: 11.5, color: twist() >= 89.5 ? t.series[1] : t.muted, maxW: right.w - 8, alt: [tx('90°: π-Bindung gebrochen', '90°: π bond broken')] },
         );
-        y += 10;
       } else if (oc.id === 'ss') {
-        label(tx(`Überlappungsintegral 1s–1s bei 74 pm (1,4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap integral 1s–1s at 74 pm (1.4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`), right.x + 4, y - 6, {
+        y += 22;
+        label(tx(`Überlappungsintegral 1s–1s bei 74 pm (1,4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap integral 1s–1s at 74 pm (1.4 a₀): S ≈ ${fmt(overlap1s(1.4), 2)}`), right.x + 4, y, {
           size: 11.5,
           maxW: right.w - 8,
           alt: [tx(`Überlappung 1s–1s bei 74 pm: S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap 1s–1s at 74 pm: S ≈ ${fmt(overlap1s(1.4), 2)}`), tx(`Überlappung S ≈ ${fmt(overlap1s(1.4), 2)}`, `Overlap S ≈ ${fmt(overlap1s(1.4), 2)}`)],
         });
-        y += 10;
       }
       // Tabelle C–C, C=C, C≡C
-      if (right.y + right.h - y > 90) {
+      y += 12;
+      if (right.y + right.h - y >= tableH) {
         const rows: [string, 1 | 2 | 3][] = [
           ['C–C', 1],
           ['C=C', 2],
           ['C≡C', 3],
         ];
-        const cw = (right.w - 8) / 4;
+        drawCard(g, { x: right.x, y, w: right.w, h: tableH }, t);
+        const x = right.x + 12;
+        const cw = (right.w - 24) / 4;
+        y += 24;
         const heads = [tx('Bindung', 'Bond'), tx('Länge', 'Length'), tx('Enthalpie', 'Enthalpy'), 'σ + π'];
-        heads.forEach((h, i) => label(h, right.x + 4 + i * cw, y, { size: 11.5, color: t.muted, weight: 700 }));
-        y += 18;
+        heads.forEach((h, i) => label(h, x + i * cw, y, { size: 11.5, color: t.muted, weight: 700 }));
+        y += 20;
         for (const [name, order] of rows) {
           const b = carbonBond(order);
           const hl = (oc.id === 'ethen' && order === 2) || (oc.id === 'ethin' && order === 3);
           const col = hl ? t.text : t.muted;
-          label(name, right.x + 4, y, { size: 12, color: col, weight: hl ? 700 : 500 });
-          label(`${b.length} pm`, right.x + 4 + cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
-          label(`${b.enthalpy} kJ/mol`, right.x + 4 + 2 * cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
-          label(order === 1 ? '1 σ' : order === 2 ? '1 σ + 1 π' : '1 σ + 2 π', right.x + 4 + 3 * cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
-          y += 18;
+          label(name, x, y, { size: 12, color: col, weight: hl ? 700 : 500 });
+          label(`${b.length} pm`, x + cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
+          label(`${b.enthalpy} kJ/mol`, x + 2 * cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
+          label(order === 1 ? '1 σ' : order === 2 ? '1 σ + 1 π' : '1 σ + 2 π', x + 3 * cw, y, { size: 12, color: col, weight: hl ? 700 : 500 });
+          y += 19;
         }
-        if (right.y + right.h - y > 20)
-          label(tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol (612 − 348) – schwächer als σ`, `π share ≈ ${piEnergy(2)} kJ/mol (612 − 348) – weaker than σ`), right.x + 4, y + 4, {
-            size: 11.5,
-            color: t.series[3],
-            maxW: right.w - 8,
-            alt: [tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol – schwächer als σ`, `π share ≈ ${piEnergy(2)} kJ/mol – weaker than σ`), tx(`π-Anteil ≈ ${piEnergy(2)} kJ/mol`, `π share ≈ ${piEnergy(2)} kJ/mol`)],
-          });
+        share.forEach((part, i) => label(part, x, y + 5 + i * 15, { size: 11.5, color: t.series[3] }));
       }
     }
 
@@ -1358,9 +1437,11 @@ export default defineSimulation({
       const bottom = r.y + r.h - 26;
       const Y = (e: number) => bottom - ((e - es[0]!) / (es[1]! - es[0]!)) * (bottom - top);
       const size = Math.max(18, Math.min(28, r.w / 16, (bottom - top) / 10));
-      const xA = r.x + r.w * 0.14;
+      // Atomspalten: am schmalen Bild so weit innen, dass „2p“ neben den Kästchen ganz zu sehen ist
+      const inset = Math.max(r.w * 0.14, (n1 ? 0.5 : 1.5) * size + 36);
+      const xA = r.x + inset;
       const xM = r.x + r.w * 0.5;
-      const xB = r.x + r.w * 0.86;
+      const xB = r.x + r.w - inset;
       label(tx(`Atom ${d.element}`, `atom ${d.element}`), xA, r.y + 18, { size: 12, align: 'center', color: t.text, weight: 700 });
       label(tx('Molekül', 'molecule'), xM, r.y + 18, { size: 12, align: 'center', color: t.text, weight: 700 });
       label(tx(`Atom ${d.element}`, `atom ${d.element}`), xB, r.y + 18, { size: 12, align: 'center', color: t.text, weight: 700 });
@@ -1377,6 +1458,15 @@ export default defineSimulation({
         const deg = MO_DEF[f.id].degeneracy;
         const w = deg * size;
         moPos.set(f.id, { x: xM - w / 2, y: Y(moEnergy(f.id, late)) - size / 2, w });
+      }
+      // Mindestabstand: eng benachbarte Niveaus (π2p und σ2p) auseinanderrücken, Reihenfolge bleibt
+      const stack = [...moPos.values()].sort((a, b) => a.y - b.y);
+      for (let i = 1; i < stack.length; i++) {
+        const lack = size + 4 - (stack[i]!.y - stack[i - 1]!.y);
+        if (lack > 0) {
+          stack[i - 1]!.y -= lack / 2;
+          stack[i]!.y += lack / 2;
+        }
       }
       // Verbindungslinien AO → MO
       g.save();
@@ -1398,6 +1488,22 @@ export default defineSimulation({
         }
       }
       g.restore();
+      // Farbe der Bühne, damit die gestrichelten Linien unter Kästchen und Beschriftungen enden
+      const ground = mixColor(t.bg, t.text, t.dark ? 0.04 : 0.025);
+      const cover = (x: number, y: number, w: number, h: number) => {
+        g.save();
+        g.fillStyle = ground;
+        g.fillRect(x, y, w, h);
+        g.restore();
+      };
+      const tagged = (text: string, x: number, y: number, o: { size: number; color: string; align?: CanvasTextAlign }) => {
+        g.save();
+        g.font = `700 ${o.size}px ${t.font}`;
+        const w = g.measureText(text).width;
+        g.restore();
+        cover((o.align === 'right' ? x - w : x) - 3, y - o.size, w + 6, o.size + 4);
+        label(text, x, y, { ...o, weight: 700 });
+      };
       const style = { size, theme: t, arrow: t.text };
       for (const ao of aoLevels) {
         const wA = ao.boxes.length * size;
@@ -1409,12 +1515,13 @@ export default defineSimulation({
       for (const f of fill) {
         const mp = moPos.get(f.id)!;
         const def = MO_DEF[f.id];
+        cover(mp.x, mp.y, mp.w, size);
         drawBoxes(g, mp.x, mp.y, f.boxes, { ...style, fill: def.bonding ? withAlpha(posColor(), t.dark ? 0.16 : 0.08) : withAlpha(negColor(), t.dark ? 0.16 : 0.08) });
-        label(def.label, mp.x - 8, mp.y + size / 2 + 4, { size: 12, align: 'right', color: def.bonding ? posColor() : negColor(), weight: 700 });
+        tagged(def.label, mp.x - 8, mp.y + size / 2 + 4, { size: 12, align: 'right', color: def.bonding ? posColor() : negColor() });
         const tags: string[] = [];
         if (sum.homo === f.id) tags.push('HOMO');
         if (sum.lumo === f.id) tags.push('LUMO');
-        if (tags.length) label(tags.join(' / '), mp.x + mp.w + 8, mp.y + size / 2 + 4, { size: 11, color: t.series[3], weight: 700 });
+        if (tags.length) tagged(tags.join(' / '), mp.x + mp.w + 8, mp.y + size / 2 + 4, { size: 11, color: t.series[3]! });
       }
       label(tx('E', 'E'), r.x + 8, top - 6, { size: 11.5 });
       g.save();
@@ -1493,7 +1600,18 @@ export default defineSimulation({
           g.fill();
           g.restore();
         }
-        if (sg === -1) label(tx('Knotenebene', 'nodal plane'), X(0) + 5, top + 10, { size: 12, color: t.muted });
+        if (sg === -1) {
+          // Knotenebene als Strich; Beschriftung links unter der Grundlinie, wo nichts gezeichnet ist
+          g.save();
+          g.strokeStyle = withAlpha(t.text, 0.55);
+          g.setLineDash([4, 3]);
+          g.beginPath();
+          g.moveTo(X(0), base - ph * 0.3);
+          g.lineTo(X(0), base + ph * 0.42);
+          g.stroke();
+          g.restore();
+          label(tx('Knotenebene', 'nodal plane'), X(0) - 6, base + ph * 0.42, { size: 12, color: t.muted, align: 'right' });
+        }
         formula(name, r.x, top - 5, { size: 11, weight: 600, color: col });
       });
     }
@@ -1505,10 +1623,6 @@ export default defineSimulation({
       const wide = wideOf(W, H);
       hits = [];
       dragAreas = [];
-      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: H * 0.5 };
-      stage(area);
-      drawMoDiagram({ x: area.x + 4, y: area.y + 4, w: area.w - 8, h: area.h - 8 });
-      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
       const lines: Line[] = [
         {
           text: tx(
@@ -1530,6 +1644,11 @@ export default defineSimulation({
       ];
       if (d.length) lines.push({ text: `${tx('Bindungslänge', 'Bond length')}: ${d.length} pm${d.enthalpy ? ` · ${tx('Bindungsenthalpie', 'bond enthalpy')}: ${d.enthalpy} kJ/mol` : ''}` });
       lines.push({ text: d.note[lang()], color: t.muted });
+      const areaH = wide ? H - 16 : Math.max(H * 0.48, Math.min(H * 0.56, H - 26 - cardNeed(W - 16, lines)));
+      const area: Rect = wide ? { x: 8, y: 8, w: W * 0.56, h: H - 16 } : { x: 8, y: 8, w: W - 16, h: areaH };
+      stage(area);
+      drawMoDiagram({ x: area.x + 4, y: area.y + 4, w: area.w - 8, h: area.h - 8 });
+      const right: Rect = wide ? { x: area.x + area.w + 14, y: 8, w: W - area.w - 30, h: H - 16 } : { x: 8, y: area.y + area.h + 10, w: W - 16, h: H - area.h - 26 };
       const b1 = card({ x: right.x, y: right.y, w: right.w, h: wide ? right.h * 0.6 : right.h }, `${plain(d.formula)} · ${tx('Molekülorbitale', 'molecular orbitals')}`, lines, t.series[0]);
       const rest = right.y + right.h - b1 - 10;
       if (rest > 110) {
