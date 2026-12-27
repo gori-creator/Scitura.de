@@ -127,12 +127,14 @@ export default defineSimulation({
     let task: Task = makeTask(1);
     let qVerdict: Verdict | null = null;
     let qTries = 0;
+    /** „Nächster Schritt“ im verdeckten Zustand versucht. */
+    let held = false;
     const score = { right: 0, total: 0, streak: 0 };
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
-    const tank = () => tankState(Number(p.b0), Number(p.zu), p.af as OutMode, Number(p.ab), Number(p.n), veiled());
-    const loop = () => loopState(p.sy as SystemId, Number(p.rt), Number(p.rn), veiled());
+    const tank = () => ({ ...tankState(Number(p.b0), Number(p.zu), p.af as OutMode, Number(p.ab), Number(p.n), veiled()), held });
+    const loop = () => ({ ...loopState(p.sy as SystemId, Number(p.rt), Number(p.rn), veiled()), held });
     const step = () => stepState(p.es as EulerId, Number(p.dt), veiled());
     const growth = () => growthState(p.wm as Growth, Number(p.w0), Number(p.wr), Number(p.wk), p.wv as Variant, veiled());
     const build = () => buildState(p.bd, p.bz as InKind, p.bo as OutKind, veiled());
@@ -157,6 +159,7 @@ export default defineSimulation({
 
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
+      held = false;
       const n = Number(id.replace(/^\D+/, ''));
       switch (mode()) {
         case 'bestand': {
@@ -219,7 +222,7 @@ export default defineSimulation({
         }
         case 'rueck': {
           const s = loop();
-          return tr('resRueck', { n: s.n, b: showValue(tv, s, s.list[s.n]!) });
+          return tr(s.n === 1 ? 'resRueck1' : 'resRueck', { n: s.n, b: showValue(tv, s, s.list[s.n]!) });
         }
         case 'schritt': {
           const s = step();
@@ -248,6 +251,7 @@ export default defineSimulation({
     return {
       update(changed, src) {
         const first = src === 'init' || src === 'replace';
+        held = false;
         if (src === 'input') {
           if (changed.has('sy') && !changed.has('rn')) ctx.set({ rn: 0 });
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
@@ -269,12 +273,17 @@ export default defineSimulation({
           const key = mode() === 'bestand' ? 'n' : 'rn';
           const max = key === 'n' ? MAX_MIN : MAX_ROUND;
           const now = Number(p[key]);
-          ctx.set({ [key]: id === 'restart' ? 0 : id === 'all' ? max : Math.min(max, now + (id === 'five' ? 5 : 1)) });
+          // Verdeckt nicht weiter: Jeder Schritt ändert, was beim Aufdecken steht
+          held = id !== 'restart' && veiled();
+          if (!held) ctx.set({ [key]: id === 'restart' ? 0 : id === 'all' ? max : Math.min(max, now + (id === 'five' ? 5 : 1)) });
           ctx.announce(message());
         }
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        held = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

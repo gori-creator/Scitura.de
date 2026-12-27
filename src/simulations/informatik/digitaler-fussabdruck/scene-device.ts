@@ -1,6 +1,6 @@
 /** Ansicht „Herstellung und Nutzung“: Summe der Emissionen über zwölf Jahre für zwei Nutzungsdauern. */
 import { type Rect } from '../../../sim-core';
-import { text, type View } from './common';
+import { measure, text, type View } from './common';
 import { DEVICES } from './data';
 import { SPAN, stairs, type DeviceView, type Plan } from './model';
 import { badColor, footer, kgText, mainColor, stepper, titleRow, valueTag, type Message, type Tv } from './parts';
@@ -16,7 +16,7 @@ export function deviceMessage(v: Tv, s: DeviceState): Message {
   if (s.hidden) return { text: v.tr('dAsk', { a: years(v, s.a.years), b: years(v, s.b.years) }), tone: 'info' };
   const diff = s.a.total - s.b.total;
   const p = v.fmt.num(s.share, 0);
-  if (Math.abs(diff) < 0.05) return { text: v.tr(s.a.years === s.b.years ? 'dSame' : 'dEqual', { p, n: s.a.bought }), tone: 'info' };
+  if (Math.abs(diff) < 0.05) return { text: v.tr(s.a.years === s.b.years ? (s.a.bought === 1 ? 'dSame1' : 'dSame') : 'dEqual', { p, n: s.a.bought }), tone: 'info' };
   const [longer, shorter] = s.a.years > s.b.years ? [s.a, s.b] : [s.b, s.a];
   const fresh = shorter.bought - longer.bought;
   return { text: v.tr('dSave', { l: years(v, longer.years), s: years(v, shorter.years), k: kgText(v, Math.abs(diff)), n: fresh === 1 ? v.tr('dNew1') : v.tr('dNews', { n: fresh }), p }), tone: 'ok' };
@@ -74,7 +74,13 @@ function drawChart(v: View, r: Rect, s: DeviceState): void {
   drawLine(v, a, stairs(made, s.b), mainColor(v), same ? 6 : 3);
   drawLine(v, a, stairs(made, s.a), badColor(v), 2.6, [7, 4]);
   // Endwerte mit Hintergrund, deutlich unter der Linie
-  const label = (p: Plan, color: string) => valueTag(v, kgText(v, p.total), a.area.x + a.area.w - 4, a.py(p.total) + 36, color);
+  const label = (p: Plan, color: string) => {
+    // Nur wenn rechts der letzten Stufe Platz ist, sonst läge das Schild auf der Linie (die Tabelle nennt den Wert auch)
+    const lastStep = Math.floor((SPAN - 1e-9) / p.years) * p.years;
+    const room = a.px(SPAN) - a.px(lastStep) - 8;
+    if (measure(v, kgText(v, p.total), 13, 700) + 10 > room) return;
+    valueTag(v, kgText(v, p.total), a.area.x + a.area.w - 4, a.py(p.total) + 36, color);
+  };
   if (!same) label(s.a, badColor(v));
   label(s.b, mainColor(v));
 }

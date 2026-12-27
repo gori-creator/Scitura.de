@@ -21,7 +21,7 @@ export function timeMessage(v: Tv, s: TimeState): Message {
   if (s.hidden) return { text: v.tr('zAsk', { n: e.name[v.lang] }), tone: 'info' };
   const gap = yearsBefore(s.index);
   if (gap === null) return { text: v.tr('zFirst', { n: e.name[v.lang] }), tone: 'info' };
-  return { text: v.tr('zGap', { n: e.name[v.lang], w: e.when[v.lang], k: v.fmt.num(gap, 0), p: EVENTS[s.index - 1]!.name[v.lang] }), tone: 'info' };
+  return { text: v.tr(gap === 1 ? 'zGap1' : 'zGap', { n: e.name[v.lang], w: e.when[v.lang], k: v.fmt.num(gap > 1000 ? Math.round(gap / 100) * 100 : gap, 0), p: EVENTS[s.index - 1]!.name[v.lang] }), tone: 'info' };
 }
 const eraColor = (v: View, e: Era): string => [warmColor(v), mainColor(v), okColor(v), badColor(v)][ERAS.indexOf(e)]!;
 

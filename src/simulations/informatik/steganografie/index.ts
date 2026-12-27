@@ -242,7 +242,7 @@ export default defineSimulation({
       const m = mode();
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas${cap(m)}`));
       ctx.readout('info', message());
-      ctx.readout('key', veiled() || m === 'ueben' ? null : tr(`k${cap(m)}`));
+      ctx.readout('key', veiled() || m === 'ueben' ? null : tr(m === 'verstecken' && Number(p.kb) > 1 ? 'kMehrBits' : `k${cap(m)}`));
       ctx.readout('res', result());
       ctx.requestRender();
     }

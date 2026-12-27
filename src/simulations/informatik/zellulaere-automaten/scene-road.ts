@@ -15,6 +15,8 @@ export interface RoadState {
   /** Fahrende Autos in diesem Takt. */
   go: number;
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ oder „Abspielen“ versucht. */
+  held?: boolean;
 }
 export const DENSITIES = [10, 20, 30, 40, 50, 60, 70, 80, 90] as const;
 export function roadState(density: number, n: number, hidden = false): RoadState {
@@ -22,9 +24,13 @@ export function roadState(density: number, n: number, hidden = false): RoadState
   const rows = runLine(roadStart(density), TRAFFIC, MAX_ROAD);
   return { density, cars: carsFor(density), n: k, rows, go: moving(rows[k]!), hidden };
 }
+const stops = (v: Tv, n: number): string => v.tr(n === 1 ? 'vStop1' : 'vStop', { n });
+/** „12 von 20 Autos fahren“ */
+export const roadResult = (v: Tv, s: RoadState): string => v.tr(s.go === 1 ? 'resStau1' : 'resStau', { g: s.go, c: s.cars });
 export function roadMessage(v: Tv, s: RoadState): Message {
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || s.n === 0) return { text: v.tr('vAsk', { c: s.cars, f: ROAD }), tone: 'info' };
-  const head = v.tr('vLine', { n: s.n, g: s.go, c: s.cars, s: s.cars - s.go });
+  const head = v.tr('vLine', { n: s.n, go: roadResult(v, s), stop: stops(v, s.cars - s.go) });
   if (s.go === s.cars) return { text: `${head} ${v.tr('vFree')}`, tone: 'ok' };
   const most = Math.min(s.cars, ROAD - s.cars);
   return { text: `${head} ${v.tr(s.go === most ? 'vJam' : 'vMix')}`, tone: s.go === most ? 'no' : 'info' };
@@ -67,14 +73,15 @@ function drawRoad(v: View, r: Rect, row: readonly number[], plain: boolean): voi
 export function drawRoadView(v: View, r: Rect, s: RoadState): void {
   const wide = !v.compact;
   const n = s.hidden ? 0 : s.n;
+  const go = moving(s.rows[n]!);
   titleRow(v, v.tr('vTitle'), r.w, s.hidden ? '' : v.tr('vTick', { n }));
   const end = footer(v, r, roadMessage(v, s));
-  stepper(v, { x: 8, y: 30, w: wide ? 190 : 150, h: 44 }, v.tr('vDensity'), `${s.density} %`, 'd');
+  stepper(v, { x: 8, y: 30, w: wide ? 190 : 150, h: 44 }, v.tr('vDensity'), `${s.density}${v.lang === 'de' ? ' %' : '%'}`, 'd');
   const tx = wide ? 212 : 168;
   text(v, v.tr('vCars', { c: s.cars, f: ROAD }), tx, 48, { size: 13, weight: 600 });
   if (!s.hidden) {
-    text(v, `▶ ${v.tr('vGo', { n: moving(s.rows[n]!) })}`, tx, 68, { size: 13, color: okColor(v), weight: 600 });
-    text(v, `❙ ${v.tr('vStop', { n: s.cars - moving(s.rows[n]!) })}`, wide ? 330 : tx + 76, 68, { size: 13, color: badColor(v), weight: 600 });
+    text(v, `▶ ${v.tr(go === 1 ? 'vGo1' : 'vGo', { n: go })}`, tx, 68, { size: 13, color: okColor(v), weight: 600 });
+    text(v, `❙ ${stops(v, s.cars - go)}`, wide ? 330 : tx + 76, 68, { size: 13, color: badColor(v), weight: 600 });
   }
   drawRoad(v, { x: 8, y: 84, w: r.w - 16, h: wide ? 30 : 24 }, s.rows[n]!, s.hidden);
   let y = wide ? 126 : 118;

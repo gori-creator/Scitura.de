@@ -11,6 +11,8 @@ export interface LineState {
   n: number;
   rows: readonly (readonly number[])[];
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ oder „Abspielen“ versucht. */
+  held?: boolean;
 }
 export function lineState(rule: number, start: LineStart, n: number, hidden = false): LineState {
   const r = Math.min(255, Math.max(0, Math.round(rule)));
@@ -25,11 +27,12 @@ export function toGrid(rows: readonly (readonly number[])[], n: number, h: numbe
   return g;
 }
 export function lineMessage(v: Tv, s: LineState): Message {
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || s.n === 0) return { text: v.tr('eAsk', { r: s.rule }), tone: 'info' };
   const known = (KNOWN as readonly number[]).includes(s.rule);
   const k = s.rows[s.n]!.reduce((a, b) => a + b, 0);
   // Bei zufälligem Start sehen einige Regeln anders aus als mit einer Startzelle
-  const own = known ? v.tr(`e_${s.rule}${s.start === 'zufall' ? 'z' : ''}`) : v.tr('eCount', { n: s.n, k, w: LINE_W });
+  const own = known ? v.tr(`e_${s.rule}${s.start === 'zufall' ? 'z' : ''}`) : v.tr(k === 1 ? 'eCount1' : 'eCount', { n: s.n, k, w: LINE_W });
   return { text: `${v.tr('eName', { r: s.rule, b: ruleBits(s.rule) })} ${own}`, tone: known ? 'ok' : 'info' };
 }
 export function drawLine(v: View, r: Rect, s: LineState): void {

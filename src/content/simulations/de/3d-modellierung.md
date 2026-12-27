@@ -41,11 +41,11 @@ Der erste Körper wird immer hinzugefügt. Der Würfel mit Loch zeigt das: Ein Q
 | Schritt | Was passiert | Rauminhalt danach |
 |---|---|---|
 | 1: + Zylinder (44 mm breit, 50 mm hoch) | der Becher, noch massiv | 76,0 cm³ |
-| 2: + Quader | der Henkel wird angebaut | 80,1 cm³ |
-| 3: − Quader | das Loch im Henkel | 78,8 cm³ |
-| 4: − Zylinder (36 mm breit, ab z = 4) | der Becher wird ausgehöhlt | 32,0 cm³ |
+| 2: + Quader | der Henkel wird angebaut | 79,9 cm³ |
+| 3: − Quader | das Loch im Henkel | 78,6 cm³ |
+| 4: − Zylinder (36 mm breit, ab z = 4) | der Becher wird ausgehöhlt | 31,8 cm³ |
 
-Der Henkel reicht ein Stück in den Becher hinein. Weil das Aushöhlen **zuletzt** kommt, wird dieses Stück mit weggenommen. Kommt der Henkel erst danach, ragt er in die Tasse. Die Simulation zeigt das mit einem längeren Henkel: In der falschen Reihenfolge bleiben 35,9 cm³, in der richtigen 32,0 cm³.
+Der Henkel reicht ein Stück in den Becher hinein. Weil das Aushöhlen **zuletzt** kommt, wird dieses Stück mit weggenommen. Kommt der Henkel erst danach, ragt er in die Tasse. Die Simulation zeigt das mit einem längeren Henkel: In der falschen Reihenfolge bleiben 35,6 cm³, in der richtigen 31,8 cm³.
 
 [Tasse Schritt für Schritt](?mode=bauen&bm=tasse&bs=1&bh=1) · [Falsche Reihenfolge](?mode=bauen&bm=tasse&bd=z%2B0,0,0,44,44,50;z-0,0,4,36,36,48;q%2B20,0,10,36,8,30;q-27,0,17,10,12,16&bs=3&va=20&vh=55) · [Spielwürfel abrunden](?mode=bauen&bm=spielwuerfel&bs=2&bh=1)
 

@@ -11,6 +11,8 @@ export interface DrawState {
   list: readonly ReadonlySet<number>[];
   fate: Fate;
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ oder „Abspielen“ versucht. */
+  held?: boolean;
 }
 let memo: { key: string; list: Set<number>[]; fate: Fate } | null = null;
 export function drawState(code: string, n: number, hidden = false): DrawState {
@@ -30,6 +32,7 @@ export function fateText(v: Tv, f: Fate): string {
 }
 export function drawMessage(v: Tv, s: DrawState): Message {
   if (s.fate.kind === 'leer') return { text: v.tr('f_leer'), tone: 'info' };
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden || s.n === 0) return { text: v.tr('zAsk'), tone: 'info' };
   const k = s.list[s.n]!.size;
   return { text: `${v.tr(k === 1 ? 'gLineOne' : 'gLine', { n: s.n, k })} ${fateText(v, s.fate)}`, tone: s.fate.kind === 'offen' ? 'info' : 'ok' };

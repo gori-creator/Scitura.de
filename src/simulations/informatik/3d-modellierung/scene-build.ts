@@ -5,7 +5,7 @@ import { chip, heading, text, type View } from './common';
 import { MODELS, modelTitle, type ModelId } from './models';
 import { badColor, footer, titleRow, type Message, type Tv } from './parts';
 import { bed, drawLines, outline, rgb, type Layer, type Rgb } from './render';
-import { bounds, FIELDS, LIMITS, measureModel, type Body, type Box, type Field, type Vec } from './solids';
+import { bounds, FIELDS, LIMITS, measureModel, volumeOf, type Body, type Box, type Field, type Vec } from './solids';
 import { drawTile, type ImageKey } from './tiles';
 
 export interface BuildView {
@@ -36,7 +36,7 @@ export function buildView(model: ModelId, bodies: Body[], sel: number, until: bo
   // Ein Schritt ist wirkungslos, wenn das Modell ohne ihn gleich groß ist
   const q = shown[s];
   const same = q && s > 0 ? Math.abs(measureModel(shown.filter((_, i) => i !== s)).volume - volume) < 1 : false;
-  return { model, bodies, sel: s, until, shown, volume: volume / 1000, size: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], idle: same ? 1 : 0, below: shown.some((b, i) => (i === 0 || b.op === '+') && b.z < 0) };
+  return { model, bodies, sel: s, until, shown, volume: volumeOf(shown) / 1000, size: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], idle: same ? 1 : 0, below: shown.some((b, i) => (i === 0 || b.op === '+') && b.z < 0) };
 }
 export const kindName = (v: Tv, q: Body): string => v.tr(`kind_${q.k}`);
 export const opSign = (q: Body, i: number): string => (i === 0 || q.op === '+' ? '+' : q.op === '-' ? '−' : '∩');

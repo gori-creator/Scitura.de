@@ -131,7 +131,7 @@ function kindNext(rand: Rand): Draft {
     question: txt('Lebensspiel: Wie viele Zellen leben eine Generation später? Außerhalb ist alles tot.', 'Game of Life: how many cells are alive one generation later? Outside, everything is dead.'),
     grid: { g, mark: null },
     answer: stay + born,
-    solution: txt(`Es überleben ${stay}, neu geboren werden ${born}. Zusammen ${stay + born}.`, `${stay} survive, ${born} are born. Together ${stay + born}.`),
+    solution: txt(`Überlebende: ${stay}, neu geboren: ${born}. Zusammen ${stay + born}.`, `Survivors: ${stay}, births: ${born}. Together ${stay + born}.`),
   };
 }
 const PARTS: readonly Fact[] = [
@@ -225,7 +225,7 @@ function kindGlider(rand: Rand, round: number): Draft {
           `After 4 generations a glider is one cell further right and one further down. How many cells further right is it after ${n} generations?`,
         ),
     answer: d,
-    solution: txt(`${n} : 4 = ${n / 4} Durchgänge, je ${ship ? '2 Zellen' : 'eine Zelle'}: ${d}.`, `${n} : 4 = ${n / 4} rounds, ${ship ? '2 cells' : 'one cell'} each: ${d}.`),
+    solution: txt(`${n} : 4 = ${n / 4} Durchgänge, je ${ship ? '2 Zellen' : 'eine Zelle'}: ${d}.`, `${n} ÷ 4 = ${n / 4} rounds, ${ship ? '2 cells' : 'one cell'} each: ${d}.`),
   };
 }
 /** Zustand eines Oszillators mit Division mit Rest. */
@@ -244,7 +244,7 @@ function kindPeriod(rand: Rand, round: number): Draft {
       `A ${en} repeats every ${p} generations. In which of the generations 0 to ${p - 1} did it look exactly as in generation ${n}?`,
     ),
     answer: n % p,
-    solution: txt(`${n} : ${p} = ${Math.floor(n / p)} Rest ${n % p}. Der Rest ist die gesuchte Generation.`, `${n} : ${p} = ${Math.floor(n / p)} remainder ${n % p}. The remainder is the generation.`),
+    solution: txt(`${n} : ${p} = ${Math.floor(n / p)} Rest ${n % p}. Der Rest ist die gesuchte Generation.`, `${n} ÷ ${p} = ${Math.floor(n / p)} remainder ${n % p}. The remainder is the generation.`),
   };
 }
 const THEORY: readonly Fact[] = [

@@ -17,6 +17,8 @@ export interface RuleState {
   n: number;
   list: readonly Grid[];
   hidden: boolean;
+  /** Verdeckt wurde „Nächster Schritt“ oder „Abspielen“ versucht. */
+  held?: boolean;
 }
 export const START_CELLS = '010110010';
 let memo: { key: string; list: Grid[] } = { key: '', list: [] };
@@ -39,6 +41,7 @@ export const toggleDigit = (list: readonly number[], d: number): string => (list
 
 export function ruleMessage(v: Tv, s: RuleState): Message {
   const who = v.tr(s.on ? 'rOn' : 'rOff', { n: v.tr(s.count === 1 ? 'rNbOne' : 'rNb', { n: s.count }) });
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: `${who} ${v.tr('rAsk')}`, tone: 'info' };
   return { text: `${who} ${v.tr(s.on ? (s.next ? 'rStay' : 'rDie') : s.next ? 'rBirth' : 'rNone')}`, tone: s.next ? 'ok' : 'info' };
 }
@@ -115,6 +118,6 @@ export function drawRule(v: View, r: Rect, s: RuleState): void {
     area = { x: 8, y: y + 17, w: r.w - 16, h: end - y - 17 };
   }
   const n = s.hidden ? 0 : s.n;
-  heading(v, v.tr('rTry', { n, k: alive(s.list[n]!) }), area.x, area.y - 6);
+  heading(v, v.tr(alive(s.list[n]!) === 1 ? 'rTry1' : 'rTry', { n, k: alive(s.list[n]!) }), area.x, area.y - 6);
   drawCells(v, area, s.list[n]!);
 }

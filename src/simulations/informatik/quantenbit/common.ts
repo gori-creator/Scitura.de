@@ -37,7 +37,7 @@ export interface Message {
 /** Amplitude mit höchstens drei Nachkommastellen. */
 export const amp = (t: Pick<Tv, 'fmt'>, x: number): string => t.fmt.num(x, 3);
 /** Wahrscheinlichkeit als Prozent. */
-export const pct = (t: Pick<Tv, 'fmt'>, p: number): string => `${t.fmt.num(p * 100, 1)} %`;
+export const pct = (t: Pick<Tv, 'fmt' | 'lang'>, p: number): string => `${t.fmt.num(p * 100, 1)}${t.lang === 'de' ? ' %' : '%'}`;
 
 /** Zustand als „0,866·|0⟩ + 0,5·|1⟩“; Summanden mit 0 entfallen. */
 export function stateText(t: Pick<Tv, 'fmt'>, s: readonly number[], labels: readonly string[] = ['0', '1']): string {
@@ -226,7 +226,7 @@ export function table(v: View, x: number, y: number, w: number, head: readonly s
     let cx = x;
     row.forEach((c, i) => {
       const cw = (w * widths[i]!) / total;
-      line(v, c, i ? cx + cw / 2 : cx + 8, y + k * rowH + rowH - 6, cw - (i ? 4 : 12), {
+      line(v, c, i ? cx + cw / 2 : cx + 8, y + k * rowH + Math.floor(rowH / 2) + 5, cw - (i ? 4 : 12), {
         size: k ? 13 : 12,
         weight: k ? 500 : 700,
         color: k ? v.th.text : v.th.muted,

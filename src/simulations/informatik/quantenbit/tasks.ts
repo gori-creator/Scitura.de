@@ -60,7 +60,7 @@ function angleTask(rand: Rand): Body {
         : `The arrow of a qubit is at ${nf(deg, 0, l)}° to the |0⟩ direction. With which probability (in percent) does a measurement give 1?`,
     ),
     answer: p,
-    solution: both((l) => (l === 'de' ? `b = sin ${nf(deg, 0, l)}° = ${nf(q[1], 3, l)}; b² = ${nf(p, 1, l)} %.` : `b = sin ${nf(deg, 0, l)}° = ${nf(q[1], 3, l)}; b² = ${nf(p, 1, l)} %.`)),
+    solution: both((l) => (l === 'de' ? `b = sin ${nf(deg, 0, l)}° = ${nf(q[1], 3, l)}; b² = ${nf(p, 1, l)} %.` : `b = sin ${nf(deg, 0, l)}° = ${nf(q[1], 3, l)}; b² = ${nf(p, 1, l)}%.`)),
     photo: 'kompass',
     figure: { type: 'arrow', state: q },
   };
@@ -89,7 +89,7 @@ function amplitudeTask(rand: Rand, round: number): Body {
     ),
     answer: p,
     solution: both((l) =>
-      l === 'de' ? `Quadrat der Amplitude von |${bit}⟩: ${nf(Math.abs(value), 2, l)}² = ${nf(p, 2, l)} %. Das Vorzeichen spielt dabei keine Rolle.` : `Square of the amplitude of |${bit}⟩: ${nf(Math.abs(value), 2, l)}² = ${nf(p, 2, l)} %. The sign does not matter here.`,
+      l === 'de' ? `Quadrat der Amplitude von |${bit}⟩: ${nf(Math.abs(value), 2, l)}² = ${nf(p, 2, l)} %. Das Vorzeichen spielt dabei keine Rolle.` : `Square of the amplitude of |${bit}⟩: ${nf(Math.abs(value), 2, l)}² = ${nf(p, 2, l)}%. The sign does not matter here.`,
     ),
     photo: 'muenze',
     figure: { type: 'arrow', state: [a, b] },
@@ -132,7 +132,7 @@ function againTask(rand: Rand): Body {
     question: txt(`Ein Qubit im Zustand ${state} wird gemessen, das Ergebnis ist ${bit}. Was liefert eine zweite Messung sofort danach?`, `A qubit in the state ${state} is measured and gives ${bit}. What does a second measurement immediately afterwards give?`),
     ...choice(
       correct,
-      [txt(`Sicher ${1 - bit}`, `${1 - bit} for certain`), txt('Wieder zu je 50 % 0 oder 1', 'Again 0 or 1 with 50 % each'), txt('0 und 1 zugleich', '0 and 1 at once')],
+      [txt(`Sicher ${1 - bit}`, `${1 - bit} for certain`), txt('Wieder zu je 50 % 0 oder 1', 'Again 0 or 1 with 50% each'), txt('0 und 1 zugleich', '0 and 1 at once')],
       rand,
     ),
     solution: txt(`Die erste Messung macht den Zustand zu |${bit}⟩. Darum ist die zweite Messung sicher ${bit}.`, `The first measurement turns the state into |${bit}⟩. So the second measurement gives ${bit} for certain.`),
@@ -148,7 +148,7 @@ function countTask(rand: Rand, round: number): Body {
     question: both((l) =>
       l === 'de'
         ? `${nf(n, 0, l)} gleich vorbereitete Qubits liefern jeweils mit ${nf(pc, 0, l)} % Wahrscheinlichkeit die 1. Wie viele Einsen erwartet man ungefähr?`
-        : `${nf(n, 0, l)} identically prepared qubits each give 1 with a probability of ${nf(pc, 0, l)} %. About how many ones do you expect?`,
+        : `${nf(n, 0, l)} identically prepared qubits each give 1 with a probability of ${nf(pc, 0, l)}%. About how many ones do you expect?`,
     ),
     answer: Math.round(n * p),
     solution: both((l) => (l === 'de' ? `${nf(n, 0, l)} · ${nf(p, 2, l)} = ${nf(n * p, 0, l)}. Tatsächlich schwankt die Zahl etwas um diesen Wert.` : `${nf(n, 0, l)} · ${nf(p, 2, l)} = ${nf(n * p, 0, l)}. The actual number varies a little around it.`)),
@@ -174,7 +174,7 @@ export const CONCEPTS: Concept[] = [
     q: txt('Welche Bedingung erfüllen die Amplituden a und b eines Qubits?', 'Which condition do the amplitudes a and b of a qubit satisfy?'),
     right: txt('a² + b² = 1', 'a² + b² = 1'),
     wrong: [txt('a + b = 1', 'a + b = 1'), txt('a · b = 1', 'a · b = 1'), txt('a² − b² = 0', 'a² − b² = 0')],
-    why: txt('a² und b² sind Wahrscheinlichkeiten, zusammen 100 %. Die Amplituden selbst dürfen negativ sein.', 'a² and b² are probabilities that add up to 100 %. The amplitudes themselves may be negative.'),
+    why: txt('a² und b² sind Wahrscheinlichkeiten, zusammen 100 %. Die Amplituden selbst dürfen negativ sein.', 'a² and b² are probabilities that add up to 100%. The amplitudes themselves may be negative.'),
   },
   {
     q: txt('Was passiert bei zwei H-Gattern hintereinander auf |0⟩?', 'What happens with two H gates in a row on |0⟩?'),
@@ -223,7 +223,7 @@ function circuitTask(rand: Rand, round: number): Body {
         q = applyGate(g, q);
         return `${g}: (${nf(q[0], 3, l)} | ${nf(q[1], 3, l)})`;
       });
-      return l === 'de' ? `Schritt für Schritt (Amplitude a | b): ${steps.join(', ')}. Also P(1) = ${nf(p, 1, l)} %.` : `Step by step (amplitude a | b): ${steps.join(', ')}. So P(1) = ${nf(p, 1, l)} %.`;
+      return l === 'de' ? `Schritt für Schritt (Amplitude a | b): ${steps.join(', ')}. Also P(1) = ${nf(p, 1, l)} %.` : `Step by step (amplitude a | b): ${steps.join(', ')}. So P(1) = ${nf(p, 1, l)}%.`;
     }),
     photo: 'filter',
     figure: { type: 'gates', start: start.name, gates },
@@ -249,7 +249,7 @@ function middleTask(rand: Rand, round: number): Body {
     answer: p,
     solution: measure
       ? txt('Die Messung in der Mitte macht den Zustand zu |0⟩ oder |1⟩. Das zweite H verteilt dann wieder 50:50.', 'The measurement in the middle turns the state into |0⟩ or |1⟩. The second H then splits 50:50 again.')
-      : txt(`Die beiden H heben sich auf, der Zustand ist wieder |${start}⟩${flip ? `, X macht daraus |${1 - start}⟩` : ''}. Also ${p} % für 0.`, `The two H cancel, the state is |${start}⟩ again${flip ? `, X turns it into |${1 - start}⟩` : ''}. So ${p} % for 0.`),
+      : txt(`Die beiden H heben sich auf, der Zustand ist wieder |${start}⟩${flip ? `, X macht daraus |${1 - start}⟩` : ''}. Also ${p} % für 0.`, `The two H cancel, the state is |${start}⟩ again${flip ? `, X turns it into |${1 - start}⟩` : ''}. So ${p}% for 0.`),
     photo: 'luft',
   };
 }
@@ -329,7 +329,7 @@ function bobTask(rand: Rand, round: number): Body {
     ),
     answer: p,
     solution: both((l) =>
-      l === 'de' ? `Bobs Wahrscheinlichkeit für 1 ist c01² + c11² = ${nf(p, 1, l)} %, egal was Alice tut.` : `Bob’s probability for 1 is c01² + c11² = ${nf(p, 1, l)} %, whatever Alice does.`,
+      l === 'de' ? `Bobs Wahrscheinlichkeit für 1 ist c01² + c11² = ${nf(p, 1, l)} %, egal was Alice tut.` : `Bob’s probability for 1 is c01² + c11² = ${nf(p, 1, l)}%, whatever Alice does.`,
     ),
     photo: 'brief',
   };
