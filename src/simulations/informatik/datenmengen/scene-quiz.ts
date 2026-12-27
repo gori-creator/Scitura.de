@@ -118,8 +118,10 @@ function drawPlain(v: View, r: Rect, s: QuizState, solution: boolean, accent: st
   }
   // Schmal: Das Bild steht unten, wenn neben der Rückmeldung noch Platz ist
   let end = bottom;
-  if (!wide && bottom - y > 250) {
-    const h = Math.min(170, bottom - y - 120);
+  // Der Platz für die Lösung bleibt immer frei, damit das Bild beim Prüfen nicht springt
+  const need = wrap(v, task.solution[v.lang], r.w, 13.5, 400).length * 19 + (task.options || s.answer.trim() ? 44 : 70);
+  const h = Math.min(300, bottom - y - need);
+  if (!wide && h > 90) {
     drawTile(v, { x, y: bottom - h, w: r.w, h }, tile);
     end -= h + 8;
   }
