@@ -64,8 +64,9 @@ export function drawQuizScene(g: CanvasRenderingContext2D, o: QuizSceneOptions):
   let size = Math.min(50, (top.h - 66) * 0.5);
   while (size > 18 && formulaWidth(g, item.formula, size, t.font) > top.w - 40) size -= 1;
   const fw = formulaWidth(g, item.formula, size, t.font);
+  // Grundlinie so hoch, dass auch die Tiefzahlen frei über dem Kartenrand stehen
   const pulse = answered ? 0 : 0.5 + 0.5 * Math.sin(o.time * 3);
-  drawFormula(g, t, item.formula, top.x + (top.w - fw) / 2, top.y + top.h - 16, {
+  drawFormula(g, t, item.formula, top.x + (top.w - fw) / 2, top.y + top.h - Math.max(16, size * 0.24 + 14), {
     size,
     family: t.font,
     color: t.text,

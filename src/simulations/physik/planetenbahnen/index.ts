@@ -5,6 +5,10 @@ import {
   energies,
   escapeSpeed,
   GM_SUN,
+  leapfrogStep,
+  mu,
+  stepFor,
+  toKms,
   keplerConstant,
   keplerPeriod,
   keplerRatio,
@@ -803,7 +807,11 @@ export default defineSimulation({
         }
       }
       box ??= first!;
-      rich(str, box.x + w / 2, box.y + h / 2, size, color);
+      // Plakette: Beschriftungen liegen sonst auf Achsen, Ringen und der Bahn
+      g.fillStyle = 'rgba(9,13,26,0.84)';
+      roundRect(g, box.x - 4, box.y - 1, box.w + 8, box.h + 2, 6);
+      g.fill();
+      rich(str, box.x + w / 2, box.y + h / 2, size, color, 'center', null);
       placed.push(box);
       return box;
     }
@@ -1307,7 +1315,11 @@ export default defineSimulation({
         const R = starRadius();
         const star = { x: wx(0) - R - 2, y: wy(0) - R - 2, w: 2 * R + 4, h: 2 * R + 4 };
         if (name === 'P') placed.push(star);
-        labelAt(small ? name : word, qx, qy, sux * out, suy * out, geo, fs, 8);
+        // Am Bildrand würde das Wort auf die Achse zurückgeschoben: dann über den Punkt
+        const sc = regions(surface.width, surface.height).scene;
+        const reach = qx + sux * out * (richWidth(small ? name : word, fs) + 14);
+        const up = Math.abs(suy) < 0.5 && (reach < sc.x || reach > sc.x + sc.w);
+        labelAt(small ? name : word, qx, qy, up ? 0 : sux * out, up ? -1 : suy * out, geo, fs, 8);
         if (name === 'P') placed.splice(placed.indexOf(star), 1);
         if (near || !p.vec) continue;
         // Geschwindigkeit im Perihel bzw. Aphel (tangential); vor dem Start nur als Text
@@ -1392,8 +1404,11 @@ export default defineSimulation({
         g.arc(px, py, v * k, 0, Math.PI * 2);
         g.stroke();
         g.setLineDash([]);
-        // Beschriftung unten am Ring (innerhalb der Szene)
-        labelAt(label, px, py + v * k, 0, 1, ink, fs, 3);
+      }
+      // Beschriftungen erst nach beiden Ringen, damit kein Ring durch die Schrift läuft
+      for (const [v, , ink, label] of rings) {
+        // unten am Ring (innerhalb der Szene)
+        if (v * k > 0) labelAt(label, px, py + v * k, 0, 1, ink, fs, 3);
       }
       // Zielmarke „Kreisbahn“: v_K senkrecht zum Fahrstrahl
       const mx = px;
@@ -1434,6 +1449,7 @@ export default defineSimulation({
       // nicht über den rechten Rand der Szene hinaus
       const alX = Math.min(px + Math.cos(a / 2) * (ar + 14) + 6, sc.x + sc.w - richWidth(alStr, fs) - 6);
       rich(alStr, alX, py - Math.sin(a / 2) * (ar + 14), fs, INK, 'left');
+      placed.push({ x: alX, y: py - Math.sin(a / 2) * (ar + 14) - fs / 2 - 2, w: richWidth(alStr, fs), h: fs + 4 });
       // Startpfeil
       const tx = px + Math.cos(a) * p.v0 * k;
       const ty = py - Math.sin(a) * p.v0 * k;
@@ -1670,6 +1686,26 @@ export default defineSimulation({
       return { tf, xMax: niceCeil(Math.max(exitTime, run.t) * 1.04 * tf) };
     }
 
+    /** Vorschau v(t) vor dem Start: blass, aus derselben Bahnrechnung (Leapfrog). */
+    let previewKey = '';
+    let previewPts: [number, number][] = [];
+    function preview(tEnd: number): [number, number][] {
+      const key = `${p.r0}|${p.v0}|${p.al}|${p.M}|${tEnd}|${run.n}`;
+      if (key === previewKey) return previewPts;
+      previewKey = key;
+      previewPts = [];
+      const m = mu(p.M);
+      const st0 = startState(p.r0, p.v0, p.al);
+      const h = Math.max(tEnd / 200000, Math.min(stepFor(run.orbit, m, run.dtSector), tEnd / 600));
+      const steps = Math.ceil(tEnd / h);
+      const every = Math.max(1, Math.floor(steps / 600));
+      for (let i = 0; i <= steps; i++) {
+        if (i % every === 0) previewPts.push([i * h, toKms(Math.hypot(st0.vx, st0.vy))]);
+        leapfrogStep(st0, h, m);
+      }
+      return previewPts;
+    }
+
     function drawSpeedChart(R: Rect, titleY: number): void {
       const theme = ctx.theme;
       const small = narrow() || R.w < 360;
@@ -1733,6 +1769,13 @@ export default defineSimulation({
         }
       } else {
         const cr = chart.rect;
+        // Nur wenn nichts gesperrt oder verdeckt ist: sonst verriete die Kurve Ergebnisse
+        if (!ctx.locked && !ctx.hidden && !o.hitsStar) {
+          chart.polyline(
+            preview(xMax / tf).map((q) => [q[0] * tf, q[1]] as [number, number]),
+            { color: withAlpha(theme.series[0]!, theme.dark ? 0.45 : 0.35), width: 2, dash: [6, 5] },
+          );
+        }
         emptyNote(cr.x + cr.w / 2 + 14, cr.y + cr.h * 0.4, ctx.t('chartEmpty'));
       }
       chart.end();

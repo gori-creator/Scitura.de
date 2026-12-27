@@ -108,3 +108,53 @@ export function checkAngle(task: AngleTask, deg: number): boolean {
   const a = (task.answer * Math.PI) / 180;
   return Math.abs(Math.sin(r) - Math.sin(a)) < 1e-9 && Math.abs(Math.cos(r) - Math.cos(a)) < 1e-9;
 }
+
+// ───────────────────────── Bogenmaß, Umdrehungen, Steigung ─────────────────────────
+
+/** Winkel auf [0°; 360°) zurückführen. */
+export function normDeg(deg: number): number {
+  const a = ((deg % 360) + 360) % 360;
+  return Math.abs(a - 360) < 1e-9 ? 0 : a;
+}
+
+/** α = base + k · 360° mit base in [0°; 360°). */
+export function coterminal(deg: number): { base: number; k: number } {
+  const base = normDeg(deg);
+  return { base, k: Math.round((deg - base) / 360) };
+}
+
+/** Bogenlänge auf ein Vielfaches von π/12 einrasten, wenn sie sehr nahe liegt (Regler mit Hundertsteln). */
+export function snapRad(x: number): number {
+  const k = Math.round(x / (Math.PI / 12));
+  const s = (k * Math.PI) / 12;
+  return Math.abs(x - s) < 0.006 ? s : x;
+}
+
+/** Steigung in Prozent → Steigungswinkel in Grad (100 % ≙ 45°). */
+export const slopeToDeg = (percent: number): number => (Math.atan(percent / 100) * 180) / Math.PI;
+
+/** Steigungswinkel in Grad → Steigung in Prozent. */
+export const degToSlope = (deg: number): number => Math.tan((deg * Math.PI) / 180) * 100;
+
+/** Spitzer Bezugswinkel zur x-Achse (0° … 90°). */
+export function refAngle(deg: number): number {
+  const a = normDeg(deg);
+  if (a <= 90) return a;
+  if (a <= 180) return 180 - a;
+  if (a <= 270) return a - 180;
+  return 360 - a;
+}
+
+/** Besonderer Winkel, der am nächsten liegt (für Regler mit 15°-Schritten). */
+export function nearestSpecial(deg: number): number {
+  const a = normDeg(deg);
+  let best = 0;
+  let dist = 1e9;
+  for (const s of [...SPECIAL_ANGLES, 360]) {
+    if (Math.abs(a - s) < dist) {
+      dist = Math.abs(a - s);
+      best = s % 360;
+    }
+  }
+  return best;
+}

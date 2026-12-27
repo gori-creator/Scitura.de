@@ -1,5 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
-import { seededRandom } from '../../../sim-core';
+import { seededRandom, joinThousands } from '../../../sim-core';
 import { chain, CHANNELS, coalEquivalent, massDefect, measuredAt, U_MEV, uraniumHeat, WASTE } from './model';
 import type { ImageKey } from './tiles';
 
@@ -360,6 +360,7 @@ export function makeTask(n: number): NuclearTask {
 
 /** Antwort prüfen: null bei unlesbarer Eingabe. */
 export function checkTask(task: NuclearTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const s = input
     .trim()
     .replace(/\s/g, '')

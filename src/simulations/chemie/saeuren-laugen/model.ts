@@ -3,6 +3,7 @@
  * Lösungen aus Alltag und Labor, Indikatorfarben, Einordnung sauer /
  * neutral / alkalisch, Teilchenbild (H₃O⁺, OH⁻), Aufgaben.
  */
+import { joinThousands } from '../../../sim-core';
 import { INDICATORS, indicatorBaseFraction } from '../../../sim-core/chem';
 
 const L = (de: string, en: string) => ({ de, en });
@@ -396,6 +397,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: AcidTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   if (task.choices) return Math.round(x) === task.answer;

@@ -3,6 +3,7 @@
  * auf grundlegendem, die anderen auf erhöhtem Niveau. Stoffe und Zahlen wechseln
  * mit der Aufgabennummer (reproduzierbar).
  */
+import { joinThousands } from '../../../sim-core';
 import { GHS_INFO, type GhsCode } from '../../../sim-core/chem';
 import { airbagGas, dust, energyJ, FUELS, powerW, rng, scaledDoseMg, substance, tox, type Localized, type SubstanceId, type ToxId } from './model';
 
@@ -232,6 +233,7 @@ export function makeTask(n: number): QuizTask {
 }
 
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit, '');
   if (!s) return 'invalid';
