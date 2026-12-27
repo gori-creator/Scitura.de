@@ -15,16 +15,21 @@ export interface TableState {
   /** Zahl der gelesenen Zeichen. */
   pos: number;
   selected: { state: number; sym: number } | null;
+  /** Ausgabewort verdeckt (Aufgaben-Links): Lesen gesperrt. */
+  hidden?: boolean;
+  /** Gesperrtes Lesen angetippt: Hinweis statt wortlos nichts. */
+  blocked?: boolean;
 }
 
 export const machineLabels = (x: Machine, lang: 'de' | 'en'): Labels => ({ inputs: x.inputs, outputs: x.outputs, states: x.states.map((s) => s[lang]) });
 
 /** Der aktuelle Schritt als Satz. */
-export function readText(v: Pick<View, 'tr'>, s: Pick<TableState, 'machine' | 'word' | 'pos'>): string {
+export function readText(v: Pick<View, 'tr'>, s: Pick<TableState, 'machine' | 'word' | 'pos' | 'hidden' | 'blocked'>): string {
   const { machine, word, pos } = s;
   const run = runMealy(machine.m, word);
   if (!word) return v.tr('tEmpty');
-  if (pos === 0) return v.tr('tStart', { z: zName(run.path[0]!) });
+  if (s.hidden && s.blocked) return v.tr('locked');
+  if (pos === 0) return v.tr(s.hidden ? 'tStartHidden' : 'tStart', { z: zName(run.path[0]!) });
   const o = run.outs[pos - 1];
   const step = v.tr('tStep', {
     k: pos,

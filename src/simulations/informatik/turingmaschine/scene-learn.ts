@@ -22,6 +22,10 @@ export interface LearnView {
   hidden: boolean;
 }
 
+/** „1 Schritt“ oder „5 Schritte“, „1 Eins“ oder „4 Einsen“ („?“, solange verdeckt). */
+export const stepsText = (v: Pick<View, 'tr'>, n: number | '?'): string => v.tr(n === 1 ? 'oneStep' : 'nSteps', { n });
+export const onesText = (v: Pick<View, 'tr'>, n: number | '?'): string => v.tr(n === 1 ? 'oneOne' : 'nOnes', { n });
+
 /** Kurzes Ergebnis eines Laufs. */
 export function outcome(v: Pick<View, 'tr'>, example: Pick<Example, 'kind'> | null, r: Result): { text: string; ok: boolean | null } {
   if (!r.halted) return { text: v.tr('resLimit', { k: r.count }), ok: null };
@@ -35,13 +39,13 @@ export function rulesOf(v: Pick<View, 'tr'>, m: Machine, q: number): string[] {
   return list.length ? list : [v.tr('noRule')];
 }
 
-/** Liste der Zustände mit ihrer Aufgabe; gibt die Höhe zurück. */
+/** Liste der Zustände mit ihrer Aufgabe (verdeckt mit ihren Regeln); gibt die Höhe zurück. */
 function roles(v: View, x: number, y: number, w: number, h: number, s: LearnView): number {
   const g = v.g;
   const n = s.m.rules.length;
   const textW = w - 44;
   let size = v.compact ? 12.5 : 13;
-  const lines = () => s.m.rules.map((_, q) => wrap(v, s.example ? s.example.roles[q]![v.lang] : rulesOf(v, s.m, q).join(',  '), textW, size).slice(0, 2));
+  const lines = () => s.m.rules.map((_, q) => wrap(v, s.example && !s.hidden ? s.example.roles[q]![v.lang] : rulesOf(v, s.m, q).join(',  '), textW, size).slice(0, 2));
   let all = lines();
   const height = () => all.reduce((sum, l) => sum + Math.max(v.compact ? 24 : 28, l.length * size * 1.3 + 8), 0) + (n - 1) * 3;
   while (height() > h && size > 11) {
@@ -102,7 +106,7 @@ export function drawLearn(v: View, r: Rect, s: LearnView): void {
   const task = s.example ? s.example.task[v.lang] : v.tr('ownTask');
   const history = s.run.steps.map((st) => st.state);
   const out = outcome(v, s.example, s.run.result);
-  const summary = `${s.word || 'ε'}: ${s.run.result.count} ${v.tr('steps')}, ${s.hidden ? '?' : out.text}`;
+  const summary = `${s.word || 'ε'}: ${stepsText(v, s.run.result.count)}, ${s.hidden ? '?' : out.text}`;
   const rules = `${stateName(s.m, s.state)}: ${rulesOf(v, s.m, s.state).join(',   ')}`;
 
   if (v.compact) {

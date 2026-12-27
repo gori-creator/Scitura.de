@@ -74,7 +74,9 @@ export function drawRules(v: View, x: number, y: number, w: number, h: number, r
   if (!rules.length) return 0;
   const g = v.g;
   const th = v.th;
-  const { cols, rowH, size } = tableLayout(v, rules, w, h);
+  const { cols, rowH: fitH, size } = tableLayout(v, rules, w, h);
+  // Der Rahmen um die nächste Regel braucht auf dem Handy etwas Luft
+  const rowH = v.compact && (o.next || o.used) ? Math.max(fitH, 22) : fitH;
   const rows = Math.ceil(rules.length / cols);
   const colW = w / cols;
   // Ohne Hervorhebung braucht es keinen Platz für die Marke „▶“

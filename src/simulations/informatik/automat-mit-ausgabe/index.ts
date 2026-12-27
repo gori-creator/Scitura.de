@@ -156,7 +156,7 @@ export default defineSimulation({
             : L('Aufgabe lesen, Antwort antippen oder Zahl eingeben, dann „Prüfen“.', 'Read the task, tap an answer or enter the number, then “Check”.'),
   readouts: [
     { key: 'info', label: L('Stand', 'Status') },
-    { key: 'state', label: L('Zustand', 'State') },
+    { key: 'state', label: L('Zustand', 'State'), spoiler: true },
     { key: 'out', label: L('Ausgabewort', 'Output word'), spoiler: true },
     { key: 'money', label: L('Kassenbuch', 'Account'), spoiler: true },
   ],
@@ -177,6 +177,11 @@ export default defineSimulation({
     let keySig = '';
     let note = '';
     let clockT = 0;
+    /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
+    const drinkVeiled = () => ctx.isHidden('money');
+    const veiled = () => ctx.isHidden('out');
+    /** Gesperrtes „Zeichen lesen“ angetippt: Meldung statt wortlos nichts. */
+    let blocked = false;
     const coinTween = new Tween(450, ease.inOutCubic).finish();
 
     // Tafel
@@ -209,7 +214,7 @@ export default defineSimulation({
       w += DRINK_KEYS[i]!;
       ctx.set({ ev: w });
       coinTween.play();
-      ctx.announce(drinkText(tv, a, w));
+      ctx.announce(drinkText(tv, a, w, drinkVeiled()));
     }
     function lightInput(c: string): void {
       let w = lights();
@@ -226,12 +231,15 @@ export default defineSimulation({
     /* ---------------- Tafel ---------------- */
     const example = () => machineById(String(p.bm));
     const word = () => cleanWord(String(p.w), example().m.d.alphabet, MAX_WORD);
+    const tableState = () => ({ machine: example(), word: word(), pos: Math.min(pos, word().length), selected, hidden: veiled(), blocked });
     function goTo(k: number): void {
       const next = Math.max(0, Math.min(word().length, k));
       selected = null;
+      // Verdeckt nicht weiterlesen: Jeder Schritt zeigt mehr von der Lösung
+      blocked = veiled() && next > pos;
       if (next === pos) return;
-      pos = next;
-      ctx.announce(readText(tv, { machine: example(), word: word(), pos }));
+      if (!blocked) pos = next;
+      ctx.announce(readText(tv, tableState()));
     }
 
     /* ---------------- Eigener Automat ---------------- */
@@ -305,6 +313,7 @@ export default defineSimulation({
       ctx.clock.pause();
     }
     function tap(id: string): void {
+      blocked = false;
       const num = Number(id.replace(/^\D+/, ''));
       if (id.startsWith('coin')) insert(num);
       else if (id.startsWith('light')) lightInput('TZ'[num]!);
@@ -375,7 +384,7 @@ export default defineSimulation({
         const w = coins();
         const l = ledger(a, w);
         const names = drinkLabels(a, lang, ctx.fmt).outputs;
-        info = note || drinkText(tv, a, w);
+        info = note || drinkText(tv, a, w, drinkVeiled());
         state = `z${l.state}: ${money(l.credit, ctx.fmt)}`;
         out = outputWord(runMealy(a.m, w).outs, names, ' · ');
         cash = tr('gLedger', { in: money(l.paid, ctx.fmt), n: l.drinks, p: money(a.price, ctx.fmt), r: money(l.change, ctx.fmt), s: money(l.credit, ctx.fmt) });
@@ -388,7 +397,7 @@ export default defineSimulation({
         const x = example();
         const w = word();
         const run = runMealy(x.m, w);
-        info = `${x.title[lang]}: ${readText(tv, { machine: x, word: w, pos })}`;
+        info = `${x.title[lang]}: ${readText(tv, tableState())}`;
         state = zName(run.path[pos]!);
         out = pos ? outputWord(run.outs.slice(0, pos), x.outputs) : '…';
       } else if (m === 'bauen') {
@@ -412,6 +421,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
@@ -447,6 +457,7 @@ export default defineSimulation({
       },
       action(id) {
         note = '';
+        blocked = false;
         const drink = mode() === 'getraenk';
         if (id === 'eback') ctx.set(drink ? { ev: coins().slice(0, -1) } : { ae: lights().slice(0, -1) });
         else if (id === 'ereset') ctx.set(drink ? { ev: '' } : { ae: '' });
@@ -494,6 +505,13 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde das Ausgabewort zeigen
+        if (m === 'tafel' && veiled()) {
+          ctx.clock.pause();
+          goTo(pos + 1);
+          refresh();
+          return;
+        }
         // Am Ende gedrückt: noch einmal von vorn
         if (m === 'tafel' && pos >= word().length && clockT === 0) pos = 0;
         clockT += Math.min(dt, 0.2);
@@ -527,6 +545,13 @@ export default defineSimulation({
         pos = 0;
         clockT = 0;
         test = null;
+        blocked = false;
+        refresh();
+      },
+      // Jedes Ergebnis lässt sich einzeln aufdecken
+      spoilerChange() {
+        blocked = false;
+        if (veiled()) pos = 0;
         refresh();
       },
       hiddenChange: refresh,
@@ -547,10 +572,10 @@ export default defineSimulation({
         const m = mode();
         let keys: KeyTarget[] = [];
         if (m === 'getraenk') {
-          drawDrink(v, r, { a: machine(), word: coins(), t: coinTween.value, hidden: ctx.isHidden('money') });
+          drawDrink(v, r, { a: machine(), word: coins(), t: coinTween.value, hidden: drinkVeiled() });
           if (coinTween.running) ctx.requestRender();
         } else if (m === 'ampel') drawLight(v, r, { word: lights(), moore: p.mr });
-        else if (m === 'tafel') drawTableView(v, r, { machine: example(), word: word(), pos: Math.min(pos, word().length), selected });
+        else if (m === 'tafel') drawTableView(v, r, tableState());
         else if (m === 'bauen') {
           editor.setDfa(own.d);
           drawBuild(v, r, { editor, m: own, labels: labels(), goal: goal(), verdict: verdict(), test, note });

@@ -105,7 +105,7 @@ Ein **regulärer Ausdruck** beschreibt eine Sprache in einer Zeile:
 
 Die Simulation liest das Wort, ohne zurückzuspringen: Sie merkt sich nach jedem Zeichen **alle** Stellen im Ausdruck, an denen sie sein könnte. So arbeitet ein nichtdeterministischer Automat. Die Schreibweisen in Programmiersprachen haben oft mehr Zeichen und manche Erweiterungen, die über reguläre Sprachen hinausgehen. Hier gibt es nur die oben genannten.
 
-**Mit regulären Ausdrücken geht nicht alles.** Ein Ausdruck für „erst a, dann gleich viele b“ gibt es nicht. `a*b*` passt auch auf aab. `(ab)*` passt auf abab. Ein regulärer Ausdruck, wie ein endlicher Automat, kann nicht beliebig weit zählen. Wähle in der Ansicht das Ziel aⁿbⁿ: Zu jedem deiner Versuche zeigt die Simulation ein Gegenbeispiel.
+**Mit regulären Ausdrücken geht nicht alles.** Einen Ausdruck für „erst a, dann gleich viele b“ gibt es nicht. `a*b*` passt auch auf aab. `(ab)*` passt auf abab. Ein regulärer Ausdruck, wie ein endlicher Automat, kann nicht beliebig weit zählen. Wähle in der Ansicht das Ziel aⁿbⁿ: Zu jedem deiner Versuche zeigt die Simulation ein Gegenbeispiel.
 
 ## Chomsky-Hierarchie
 
@@ -136,15 +136,15 @@ Jeder Typ 3 ist auch Typ 2 und so weiter, aber nicht umgekehrt. Bei Typ 1 gilt d
 ## Ausprobieren
 
 1. [Leite aaabbb ab](?mode=ableiten&gr=anbn). Wie viele Schritte brauchst du? Warum geht es nicht schneller?
-2. [Klammern ableiten](?mode=ableiten&gr=klammern): Erzeuge (()()). Welche Regel brauchst du zweimal?
+2. [Klammern ableiten](?mode=ableiten&gr=klammern): Erzeuge (()()). Wie oft brauchst du jede der beiden Regeln?
 3. [Sackgasse ansehen](?mode=ableiten&gr=anbn&d=0011): Aus ab wird nie mehr aaabbb. Geh zurück und wähle anders.
-4. [Sätze bauen](?mode=ableiten&gr=satz): Welche Sätze sind grammatisch richtig, aber unsinnig?
+4. [Sätze bauen](?mode=ableiten&gr=satz): Bilde andere Sätze. Wie viele verschiedene erlaubt die Grammatik?
 5. [Zwei Bäume vergleichen](?mode=baum&tv=zwei&ex=a%2Ba%2Aa&va=2): Wo genau unterscheiden sich die Bäume?
 6. [Bezeichner prüfen](?mode=diagramm&dg=name&w=max_wert): Probiere auch `2x` und `_x`.
 7. [Grammatik und Automat](?mode=regulaer&rg=endet-ab&w=baab): Zu welcher Regel gehört der Pfeil zurück zum Start?
 8. [Reicht a\*b\* für aⁿbⁿ?](?mode=regex&rx=a%2Ab%2A&zl=anbn&w=aab): Suche einen besseren Ausdruck und sieh dir die Gegenbeispiele an.
 9. [Grammatiktyp und Sprachtyp](?mode=chomsky&cl=astarbstar&gv=2&w=aabbb): Wechsle zwischen den beiden Grammatiken.
-10. [Eigene Grammatik](?mode=ableiten&gr=eigen&eg=S%3EaS%7CaSb%7Ca&z=aaab): Wörter mit mehr a als b. Finde eine Ableitung für aaab.
+10. [Eigene Grammatik](?mode=ableiten&gr=eigen&eg=S%3EaS%7CaSb%7Ca&z=aaab): erst a, dann weniger b. Finde eine Ableitung für aaab.
 
 ## Aufgaben
 

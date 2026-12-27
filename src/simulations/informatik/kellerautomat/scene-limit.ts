@@ -103,7 +103,8 @@ export function drawDea(v: View, r: Rect, s: DeaView): void {
     buttonRow(v, x + kw + 12, y, w - kw - 12, strategyButtons(v, s.strategy), 130);
     y += kh + 10;
   }
-  if (!compact) y += paragraph(v, v.tr('deaBoxes', { m: s.k + 1, k: s.k }), x, y, w, { size: 13, maxLines: 3 }) + 6;
+  // Verdeckt ohne diesen Satz: Er nennt die Zahl der Wörter
+  if (!compact && !s.hidden) y += paragraph(v, v.tr('deaBoxes', { m: s.k + 1, k: s.k }), x, y, w, { size: 13, maxLines: 3 }) + 6;
   const boxH = compact ? 108 : 112;
   boxes(v, { x, y, w, h: boxH }, s);
   y += boxH + 8;
@@ -152,7 +153,7 @@ export function drawAbc(v: View, r: Rect, s: AbcView): void {
   const m: Pda = s.attempt.machine;
   const say = (ok: boolean) => v.tr(ok ? 'accepted' : 'rejected');
   const c = s.counter;
-  const counter = c && !s.hidden ? v.tr(compact ? 'abcCounterShort' : 'abcCounter', { w: c.word, r: say(c.expected), a: say(!c.expected) }) : v.tr('abcText');
+  const counter = c && !s.hidden ? v.tr(compact ? 'abcCounterShort' : 'abcCounter', { w: c.word, r: say(c.expected), a: say(!c.expected) }) : v.tr(s.hidden ? 'abcVeiled' : 'abcText');
   const next = nextRule(m, s.word, s.config);
   let y = r.y + (compact ? 4 : pad);
   y += paragraph(v, v.tr('abcTitle'), x, y, w, { size: compact ? 15 : 17, weight: 700, maxLines: 2 }) + 6;

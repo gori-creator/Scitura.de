@@ -117,7 +117,7 @@ Die Sprache aⁿbⁿcⁿ braucht zwei Vergleiche. Beim Vergleich von a und b wir
 4. [Spiegelwort aacaa](?mode=lauf&m=spiegel&w=aacaa): Warum ist das c wichtig?
 5. [Gleich viele: bbaa](?mode=lauf&m=gleich&w=bbaa): Was liegt jetzt im Keller?
 6. [Auftrag aⁿb²ⁿ](?mode=eigen&zl=anb2n): Wie kommt man auf „doppelt so viele“?
-7. [Auftrag Klammern](?mode=eigen&zl=klammer): Drei bis vier Regeln genügen.
+7. [Auftrag Klammern](?mode=eigen&zl=klammer): Vier Regeln genügen.
 
 ## Aufgaben
 
@@ -208,7 +208,7 @@ Je a **zwei** A ablegen, je b ein A wegnehmen: (q0, a, #) → (q1, AA#), (q1, a,
 
 </details>
 
-**10. Zustände zählen.** Wie viele Zustände braucht ein vollständiger endlicher Automat mindestens, um genau aⁿbⁿ mit n ≤ 3 zu erkennen? [Zur Kontrolle](?mode=grenze&gz=dea&zk=8&_hide=1)
+**10. Zustände zählen.** Wie viele Zustände braucht ein vollständiger endlicher Automat mindestens, um genau aⁿbⁿ mit n ≤ 3 zu erkennen? [Zur Kontrolle: k erhöhen](?mode=grenze&gz=dea&zk=4&_hide=1)
 
 <details>
 <summary>Lösung</summary>

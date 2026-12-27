@@ -117,7 +117,7 @@ The language aⁿbⁿcⁿ needs two comparisons. While comparing a and b the sta
 4. [Mirrored word aacaa](?mode=lauf&m=spiegel&w=aacaa): why is the c important?
 5. [As many a as b: bbaa](?mode=lauf&m=gleich&w=bbaa): what is on the stack now?
 6. [Task aⁿb²ⁿ](?mode=eigen&zl=anb2n): how do you get “twice as many”?
-7. [Task brackets](?mode=eigen&zl=klammer): three or four rules are enough.
+7. [Task brackets](?mode=eigen&zl=klammer): four rules are enough.
 
 ## Exercises
 
@@ -208,7 +208,7 @@ Put down **two** A per a and take one away per b: (q0, a, #) → (q1, AA#), (q1,
 
 </details>
 
-**10. Count states.** How many states does a complete finite automaton need at least to recognise exactly aⁿbⁿ with n ≤ 3? [Check](?mode=grenze&gz=dea&zk=8&_hide=1)
+**10. Count states.** How many states does a complete finite automaton need at least to recognise exactly aⁿbⁿ with n ≤ 3? [Check: raise k](?mode=grenze&gz=dea&zk=4&_hide=1)
 
 <details>
 <summary>Solution</summary>

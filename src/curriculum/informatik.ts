@@ -751,7 +751,7 @@ export const informatik: Subject = {
             slug: L('nichtdeterministische-automaten', 'nondeterministic-automata'),
             title: L('Nichtdeterministische Automaten', 'Nondeterministic automata'),
             summary: L(
-              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Teilmengenkonstruktion Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
+              'Sehen, wie ein NEA alle Wege gleichzeitig verfolgt, mit der Powerset Construction Schritt für Schritt den DEA bauen und die Zahl der Zustände vergleichen. Eigene Automaten und Aufgaben.',
               'See how an NFA follows all paths at once, build the DFA step by step with the powerset construction and compare the numbers of states. With your own automata and tasks.',
             ),
             grades: [12, 13],

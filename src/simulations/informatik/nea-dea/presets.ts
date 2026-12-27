@@ -8,7 +8,7 @@ export const PRESETS = [
   { id: 'contains-aba', label: L('Textsuche: enthält aba', 'Text search: contains aba'), values: val({ mode: 'lauf', bm: 'aba', w: 'babab', k: '5', gs: false, gp: '' }) },
   { id: 'guess-fail', label: L('Falsch geraten: trotzdem akzeptiert', 'Wrong guess: accepted anyway'), values: val({ mode: 'lauf', bm: 'ab', w: 'aab', k: '0', gs: true, gp: '0000' }) },
   { id: 'two-dogs', label: L('Zwei Suchhunde: aa oder bb', 'Two search dogs: aa or bb'), values: val({ mode: 'lauf', bm: 'paar', w: 'abba', k: '3', gs: false, gp: '' }) },
-  { id: 'construct', label: L('Teilmengen: endet auf ab', 'Powerset: ends with ab'), values: val({ mode: 'menge', bm: 'ab', k: '3', sm: false }) },
+  { id: 'construct', label: L('Powerset: endet auf ab', 'Powerset: ends with ab'), values: val({ mode: 'menge', bm: 'ab', k: '3', sm: false }) },
   { id: 'trap', label: L('Fangzustand: die leere Menge', 'Trap state: the empty set'), values: val({ mode: 'menge', bm: 'rand', k: '2', sm: false }) },
   { id: 'epsilon', label: L('ε-Übergänge und ε-Hülle', 'ε-transitions and ε-closure'), values: val({ mode: 'menge', bm: 'oder', k: '2', sm: false }) },
   { id: 'do-it', label: L('Teilmengen selbst machen', 'Do the construction yourself'), values: val({ mode: 'menge', bm: 'paar', k: '0', sm: true }) },
