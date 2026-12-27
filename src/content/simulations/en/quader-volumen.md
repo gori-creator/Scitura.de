@@ -1,5 +1,5 @@
 ---
-description: Interactive 3D simulation of the volume of cuboids – unit cubes fill a cuboid row by row and layer by layer; with cm³, dm³, litres and m³.
+description: Interactive simulation on the volume of cuboids with unit cubes, surface area, units of volume, composite solids, everyday examples and practice tasks.
 ---
 
 ## What is it about?
@@ -37,89 +37,119 @@ Surface area is measured in units of area ($\text{cm}^2$), volume in units of vo
 ## Try it
 
 1. Press **Fill** and count along: first one row cube by cube, then whole rows, then whole layers.
-2. Drag the marked corners of the glass box to change the length, width and height. How does the counting aid change?
-3. Double the height $c$. What happens to the volume? Then double the length $a$ as well.
-4. One litre: fill a cube with edge length $10\,\text{cm}$. [1 litre = 1000 cm³](?a=10&b=10&c=10&fill=voll)
-5. Compare a flat and a tall cuboid. [Just one layer](?a=8&b=5&c=1&fill=voll) · [Tall tower](?a=2&b=2&c=9&fill=voll)
-6. **Surface area and net:** the three pairs of faces are coloured, and the unfolded net is shown next to them. Drag the corners: which faces change when only the height grows? [Surface area](?mode=surface)
-7. **Practice:** calculate volume, surface area, a missing height or litres and have it checked. [Practice](?mode=quiz&q=1)
+2. Drag the marked corners of the glass box to change length, width and height.
+3. One litre: [cube with 10 cm edges](?a=10&b=10&c=10&fill=voll)
+4. **Surface area and net:** [look at the six faces](?mode=surface). More about nets: [nets of solids](../nets-of-solids/).
+5. **Same number of cubes:** [24 cubes, six cuboids](?mode=gleich). Tap a cuboid. Which one needs the least paper? [48 cubes](?mode=gleich&sn=48&sk=9)
+6. **Solids made of cuboids:** [split the L shape](?mode=teile) or [fill the hole](?mode=teile&tk=loch&tw=erg).
+7. **Units:** [cm³ in 1 dm³](?mode=einheit) and [dm³ in 1 m³](?mode=einheit&ez=dm&es=voll).
+8. **Doubling edges:** [one edge](?mode=mal) or [all three](?mode=mal&fa=2&fb=2&fc=2).
+9. **In real life:** [fish tank](?mode=alltag), [packing a parcel](?mode=alltag&al=paket), [sandpit](?mode=alltag&al=sand), [swimming pool](?mode=alltag&al=becken).
+10. **Practise:** [classics](?mode=quiz&q=1), [basics](?mode=quiz&nv=1&q=1), [advanced](?mode=quiz&nv=2&q=1). Prisms and round solids come later: [prism and cylinder](../prism-and-cylinder/).
+
+## How to use it
+
+- Choose the view under “Topic”.
+- “Counting aid and results” shows or hides the results. Guess first, then check.
+- The buttons below the picture start a movement: fill, pull apart, build, pack.
+- When practising, enter your number under “Your answer” and tap “Check”. For “Is that right?” tap an answer.
+
+## Limits of the model
+
+- All edges are whole numbers (except the sandpit and some practice tasks).
+- The walls of tank, carton and pool are drawn thin. Real walls take up space too.
+- All boxes are packed the same way round. Mixing directions may fit more boxes.
+- The sizes of die, milk carton and table are approximate.
+- “About 6 bathtubs” is an estimate: bathtubs differ in size.
 
 ## Tasks
 
-### Task 1: Counting systematically
+### Task 1: Counting cleverly
 
-How many unit cubes fit into a cuboid with $a = 6\,\text{cm}$, $b = 4\,\text{cm}$ and $c = 3\,\text{cm}$? Describe how you count. [Load task](?a=6&b=4&c=3&fill=reihe&count=0&_hide=1)
-
-<details>
-<summary>Show solution</summary>
-
-One row has 6 cubes, one layer $4 \cdot 6 = 24$ cubes, three layers $3 \cdot 24 = 72$ cubes. So $V = 6 \cdot 4 \cdot 3\,\text{cm}^3 = 72\,\text{cm}^3$. [Show solution](?a=6&b=4&c=3&fill=voll)
-
-</details>
-
-### Task 2: Same volume, different shape
-
-Find as many different cuboids as possible made of exactly $24$ unit cubes. The edge lengths should be whole numbers up to $10$; a rotated cuboid does not count as new.
+How many unit cubes fit into a cuboid with $a = 6\,\text{cm}$, $b = 4\,\text{cm}$ and $c = 3\,\text{cm}$? Describe how you count. [Load the task](?a=6&b=4&c=3&fill=reihe&count=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-There are four: $1 \cdot 3 \cdot 8$, $1 \cdot 4 \cdot 6$, $2 \cdot 2 \cdot 6$ and $2 \cdot 3 \cdot 4$. With longer edges, $1 \cdot 2 \cdot 12$ and $1 \cdot 1 \cdot 24$ would be added. All of them have the same volume but look very different. [Example 4 × 3 × 2](?a=4&b=3&c=2&fill=voll) · [Example 8 × 3 × 1](?a=8&b=3&c=1&fill=voll)
+One row has 6 cubes, one layer $4 \cdot 6 = 24$ cubes, three layers $3 \cdot 24 = 72$ cubes. So $V = 72\,\text{cm}^3$. [Show solution](?a=6&b=4&c=3&fill=voll)
 
 </details>
 
-### Task 3: Doubling the height
+### Task 2: Same volume, different paper
 
-A cuboid has a volume of $60\,\text{cm}^3$. What is the volume if you (a) double the height, (b) double the length and the height, (c) double all three edges?
+You have 36 cubes with 1 cm edges. Build all possible cuboids. Which one needs the least paper? [Load the task](?mode=gleich&sn=36&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-(a) $120\,\text{cm}^3$ – twice as many layers. (b) $240\,\text{cm}^3$ – factor $2 \cdot 2 = 4$. (c) $480\,\text{cm}^3$ – factor $2 \cdot 2 \cdot 2 = 8$. [Original cuboid 5 × 3 × 4](?a=5&b=3&c=4&fill=voll) · [all edges doubled](?a=10&b=6&c=8&fill=voll)
+There are eight cuboids. $4 \cdot 3 \cdot 3$ needs the least paper: $S = 2 \cdot (12 + 12 + 9)\,\text{cm}^2 = 66\,\text{cm}^2$. The more the cuboid looks like a cube, the less paper it needs. [Show solution](?mode=gleich&sn=36&sk=8)
 
 </details>
 
-### Task 4: The fish tank
+### Task 3: The L shape
 
-A fish tank is $60\,\text{cm}$ long, $30\,\text{cm}$ wide and $40\,\text{cm}$ high on the inside. How many litres of water does it hold? Tip: calculate in decimetres. [Load task](?a=6&b=3&c=4&unit=dm&fill=leer&_hide=1)
+Work out the volume of the L shape in two ways. [Load the task](?mode=teile&tz=0&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-$60\,\text{cm} = 6\,\text{dm}$, $30\,\text{cm} = 3\,\text{dm}$, $40\,\text{cm} = 4\,\text{dm}$. $V = 6 \cdot 3 \cdot 4\,\text{dm}^3 = 72\,\text{dm}^3 = 72\,\text{l}$.
+Split up: $8 \cdot 3 \cdot 2 + 3 \cdot 3 \cdot 4 = 48 + 36 = 84\,\text{cm}^3$. Fill the gap: $8 \cdot 3 \cdot 6 - 5 \cdot 3 \cdot 4 = 144 - 60 = 84\,\text{cm}^3$. [Show solution](?mode=teile&tw=erg)
 
 </details>
 
-### Task 5: Converting units
+### Task 4: Why 1000?
 
-Give in the other unit: (a) $3\,\text{dm}^3$ in $\text{cm}^3$, (b) $2500\,\text{cm}^3$ in litres, (c) $0.5\,\text{m}^3$ in litres.
+How many cubes with 1 cm edges fit into a cube with 10 cm edges? Explain with row and layer. [Load the task](?mode=einheit&es=reihe&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-(a) $3000\,\text{cm}^3$ (b) $2.5\,\text{l}$ (c) $500\,\text{l}$ – the conversion factor is always $1000$, because a large cube holds $10 \cdot 10 \cdot 10$ small ones.
+One row: 10. One layer: $10 \cdot 10 = 100$. Ten layers: $10 \cdot 100 = 1000$. So $1\,\text{dm}^3 = 1000\,\text{cm}^3$. [Show solution](?mode=einheit&es=voll)
 
 </details>
 
-### Task 6: Wrapping paper
+### Task 5: All edges doubled
 
-A gift box is $30\,\text{cm}$ long, $20\,\text{cm}$ wide and $10\,\text{cm}$ high. At least how much paper do you need to wrap it (without overlap)? What is its volume?
+A cuboid is 5 cm long, 3 cm wide and 4 cm high. All edges are doubled. How often does the old cuboid fit into the new one? What happens to the surface area? [Load the task](?mode=mal&fa=2&fb=2&fc=2&_hide=1)
 
 <details>
 <summary>Show solution</summary>
 
-$S = 2 \cdot (30 \cdot 20 + 30 \cdot 10 + 20 \cdot 10) = 2 \cdot (600 + 300 + 200) = 2200\,\text{cm}^2$. $V = 30 \cdot 20 \cdot 10 = 6000\,\text{cm}^3 = 6$ litres. [See the surface area](?mode=surface&a=3&b=2&c=1&unit=dm)
+It fits $2 \cdot 2 \cdot 2 = 8$ times: $60\,\text{cm}^3$ become $480\,\text{cm}^3$. The surface area only becomes 4 times as big: $94\,\text{cm}^2$ become $376\,\text{cm}^2$. [Show solution](?mode=mal&fa=2&fb=2&fc=2)
 
 </details>
 
-## Ideas for the classroom
+### Task 6: The fish tank
 
-- **Use:** About grade 5/6 (volume): volume of cuboids via unit cubes, units of volume including litres.
-- **Didactic core:** The formula $V = a \cdot b \cdot c$ grows out of structured counting (row → layer → layers). You can switch off the counting aid (`count=0`) so that students describe the structure themselves.
-- **Surface area:** have students cut out and fold a paper net, then compare it with the net in the simulation. Other nets are possible too (a cube has 11 different nets).
-- **Practice:** the tasks are numbered; the same number means the same task. The types take turns: volume, surface area, missing height, litres.
-- **Common stumbling blocks:**
-  - Volume and surface area are confused (“counting outside” instead of “filling inside”).
-  - The conversion factor 1000 is mixed up with 100 (units of area) or 10 (units of length). The cube with $10\,\text{cm}$ edges shows clearly why $1\,\text{dm}^3 = 1000\,\text{cm}^3$.
-  - When all edges are doubled, students expect twice the volume instead of eight times.
-- **Operation:** You can also drag the edges directly at the marked corners; “Fill level” jumps with an animation to empty, one row, one layer or full.
+A fish tank is 60 cm long and 30 cm wide. The water is 25 cm high. How many litres is that? How long does filling take at 10 l per minute? [Load the task](?mode=alltag&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+$V = 6 \cdot 3 \cdot 2.5\,\text{dm}^3 = 45\,\text{dm}^3 = 45\,\text{l}$. $45 \div 10 = 4.5$ minutes, that is 4 minutes and 30 seconds. [Show solution](?mode=alltag)
+
+</details>
+
+### Task 7: Packing a parcel
+
+Boxes of 12 cm × 8 cm × 6 cm go into a carton (40 cm × 30 cm × 20 cm). How many fit? What changes if you turn the boxes? [Load the task](?mode=alltag&al=paket&_hide=1)
+
+<details>
+<summary>Show solution</summary>
+
+This way round: $3 \cdot 3 \cdot 3 = 27$ boxes. Turned (8 cm along the length, 12 cm along the width): $5 \cdot 2 \cdot 3 = 30$ boxes. [Show turned boxes](?mode=alltag&al=paket&pd=1)
+
+</details>
+
+## Ideas for teaching
+
+- **Use:** around years 5/6: volume with unit cubes, surface area, units of volume including litres.
+- **Act first, then calculate:** hand out 24 linking cubes and let pupils build all cuboids. Then compare with “Same number of cubes”.
+- **Build a feeling for size:** make a metre cube from sticks. How many milk cartons fit in?
+- **Task mode:** with `&_hide=1` all results disappear. The class guesses first.
+- **Common misconceptions:**
+  - “1 m³ is 100 dm³” (as with areas or lengths). The cube inside the cube shows 10 · 10 · 10.
+  - “Double edges, double volume.” The eight copies disprove it.
+  - “Same volume means same surface area.” The 24 cubes disprove it.
+  - Hidden cubes are forgotten when counting in a picture.
+  - Volume and surface area get mixed up (counting outside instead of filling inside).
