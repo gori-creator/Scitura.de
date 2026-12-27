@@ -324,7 +324,7 @@ Bei 1 Bit: 2 073 600 : 8 = 259 200 Byte = **259,2 kB**. Bei 24 Bit: 6 220 800 By
 | Speicher | Auflösung, Farbtiefe, Einheiten | „Full HD“, Aufgaben 8, 11 bis 13 |
 | Vertiefung | nötige Bit, Kompression ansprechen | Aufgabe 9, Zuruf-Spiel |
 
-**Differenzierung:** Das Grundniveau (Aufgaben 1 bis 6) arbeitet mit Zählen, Zeichnen und einfachen Rechnungen. Schnelle Lernende lösen Aufgaben 7 bis 13, vergleichen Formate und entwerfen eigene Pixelbilder mit passender Bitfolge. Zur Unterstützung dienen die Zahlen in den Pixeln, die Ansicht „Zeile für Zeile“ und der Rechenweg beim Speicher.
+**Differenzierung:** Das Grundniveau (Aufgaben 1 bis 6) arbeitet mit Zählen, Zeichnen und einfachen Rechnungen. Schnelle Lernende lösen Aufgaben 7 bis 13, vergleichen Formate und entwerfen eigene Pixelbilder mit passender Bitfolge. Zur Unterstützung dienen die Zahlen in den Pixeln, der Knopf „Zeile für Zeile zeichnen“ und der Rechenweg beim Speicher.
 
 **Immer zuerst vorhersagen:** Erst schätzen oder rechnen, dann nachsehen. So fallen Fehlvorstellungen schnell auf, etwa „doppelte Breite, doppelter Speicher“.
 

@@ -41,7 +41,7 @@ export function drawProps(v: View, r: Rect, s: PropsState): void {
   text(v, v.tr('propTitle'), r.x + pad, r.y + pad + 14, { size: wide ? 16 : 14.5, weight: 700 });
   if (s.quiz) text(v, v.tr('propCount', { k: s.solved.filter(Boolean).length, n: s.solved.length }), r.x + r.w - pad, r.y + pad + 14, { size: 12.5, color: v.th.muted, align: 'right' });
   const x0 = r.x + pad;
-  const nameW = wide ? 150 : 74;
+  const nameW = wide ? 150 : 82;
   const cw = (r.w - 2 * pad - nameW) / PROPS.length;
   let y = r.y + pad + 24;
   const headH = wide ? 36 : 26;

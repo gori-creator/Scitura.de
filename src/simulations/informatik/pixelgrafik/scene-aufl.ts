@@ -28,11 +28,21 @@ function depthName(v: View, d: number): string {
   return isColorDepth(d) ? v.tr('depthColor', { d }) : d === 1 ? v.tr('depthBW') : v.tr('depthGray', { d });
 }
 
+/** Einheiten auf Englisch klein und im Plural („768 pixels“, „24 bits“). */
+export function units(v: View): { px: string; bit: string; byte: string } {
+  return v.lang === 'de' ? { px: 'Pixel', bit: 'Bit', byte: 'Byte' } : { px: 'pixels', bit: 'bits', byte: 'bytes' };
+}
+
+/** Tiefe als Beschriftung („1 bit“, „8 bits“). */
+export function bitLabel(v: View, d: number): string {
+  return `${d} ${v.lang === 'de' ? 'Bit' : d === 1 ? 'bit' : 'bits'}`;
+}
+
 /** Byte-Angabe mit passender Einheit. */
 export function sizeText(v: View, bytes: number): string {
   const u = bestUnit(bytes);
   const dec = u.unit === 'Byte' ? 3 : u.value >= 100 ? 1 : 2;
-  return `${v.fmt.num(u.value, dec)} ${u.unit === 'Byte' ? 'Byte' : u.unit}`;
+  return `${v.fmt.num(u.value, dec)} ${u.unit === 'Byte' ? units(v).byte : u.unit}`;
 }
 
 function drawImage(v: View, area: Rect, s: AuflState): GridGeom {
@@ -140,11 +150,13 @@ function drawOriginal(v: View, r: Rect, s: AuflState): void {
 
 /** Rechenweg des Speicherbedarfs. */
 export function calcLines(v: View, w: number, h: number, d: number): string[] {
+  const e = units(v);
+  if (v.hideSize) return [`${v.fmt.num(w, 0)} × ${v.fmt.num(h, 0)} = ? ${e.px}`, `? × ${bitLabel(v, d)} = ? ${e.bit}`, `? ${e.bit} : 8 = ? ${e.byte}`];
   const st = storage(w, h, d);
   const n = (x: number, dec = 3) => v.fmt.num(x, dec);
   const u = bestUnit(st.bytes);
   const b = binaryUnit(st.bytes);
-  const lines = [`${n(w, 0)} × ${n(h, 0)} = ${n(st.pixels, 0)} Pixel`, `${n(st.pixels, 0)} × ${d} Bit = ${n(st.bits, 0)} Bit`, `${n(st.bits, 0)} Bit : 8 = ${n(st.bytes)} Byte`];
+  const lines = [`${n(w, 0)} × ${n(h, 0)} = ${n(st.pixels, 0)} ${e.px}`, `${n(st.pixels, 0)} × ${bitLabel(v, d)} = ${n(st.bits, 0)} ${e.bit}`, `${n(st.bits, 0)} ${e.bit} : 8 = ${n(st.bytes)} ${e.byte}`];
   if (u.unit !== 'Byte') lines.push(`≈ ${sizeText(v, st.bytes)} (${n(b.value, 2)} ${b.unit})`);
   return lines;
 }
@@ -177,9 +189,9 @@ function drawCompare(v: View, r: Rect, s: AuflState, rowH = 26): number {
       g.fill();
       g.restore();
     }
-    text(v, `${d} Bit`, r.x + 2, y + rowH / 2, { size: 12.5, base: 'middle', weight: active ? 700 : 400 });
-    text(v, sizeText(v, storage(w, h, d).bytes), c1, y + rowH / 2, { size: 12.5, base: 'middle', align: 'right', mono: true });
-    text(v, sizeText(v, storage(2 * w, 2 * h, d).bytes), c2, y + rowH / 2, { size: 12.5, base: 'middle', align: 'right', mono: true });
+    text(v, bitLabel(v, d), r.x + 2, y + rowH / 2, { size: 12.5, base: 'middle', weight: active ? 700 : 400 });
+    text(v, v.hideSize ? '?' : sizeText(v, storage(w, h, d).bytes), c1, y + rowH / 2, { size: 12.5, base: 'middle', align: 'right', mono: true });
+    text(v, v.hideSize ? '?' : sizeText(v, storage(2 * w, 2 * h, d).bytes), c2, y + rowH / 2, { size: 12.5, base: 'middle', align: 'right', mono: true });
   });
   const bottom = r.y + 40 + depths.length * rowH;
   text(v, v.tr('cmpNote'), r.x, bottom + 14, { size: 12, color: v.th.muted });
@@ -216,13 +228,13 @@ export function drawAufl(v: View, r: Rect, s: AuflState): GridGeom {
   const R = s.raster;
   const d = R.depth;
   const wide = !v.compact;
-  const head = `${s.imageTitle} · ${R.w} × ${R.h} Pixel · ${depthName(v, d)}`;
+  const head = `${s.imageTitle} · ${R.w} × ${R.h} ${units(v).px} · ${depthName(v, d)}`;
   const st = storage(s.calc.w, s.calc.h, d);
   const stats = [
-    { label: v.tr('sPixels'), value: `${v.fmt.num(st.pixels, 0)}` },
+    { label: v.tr('sPixels'), value: v.hideSize ? '?' : `${v.fmt.num(st.pixels, 0)}` },
     { label: v.tr('sColors'), value: `2${superscript(d)} = ${v.fmt.num(colorCount(d), 0)}` },
     { label: v.tr('sUsedColors'), value: v.fmt.num(R.used, 0) },
-    { label: v.tr('sStorage'), value: sizeText(v, st.bytes), accent: v.th.series[0] },
+    { label: v.tr('sStorage'), value: v.hideSize ? '?' : sizeText(v, st.bytes), accent: v.th.series[0] },
   ];
   const calcTitle = s.calc.label ? v.tr('calcFor', { f: s.calc.label }) : v.tr('calcTitle');
   if (wide) {

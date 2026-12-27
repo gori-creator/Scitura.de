@@ -122,11 +122,11 @@ step(2)
 step(3)
 ```
 
-Beim Aufruf `step(2)` springt der Ablauf in den Befehl hinein, `h` hat dabei den Wert 2; danach kehrt er hinter den Aufruf zurück. Der **Aufrufstapel** zeigt, wo man gerade ist, zum Beispiel „step(2) ← Hauptprogramm“. Eigene Befehle machen ein Programm kürzer und lesbarer; der Roboter führt trotzdem alle Einzelbefehle aus.
+Beim Aufruf `step(2)` springt der Ablauf in den Befehl hinein, `h` hat dabei den Wert 2; danach kehrt er hinter den Aufruf zurück. Der **Aufrufstapel** zeigt, wo man gerade ist, zum Beispiel „step (aufgerufen in Zeile 9)“ über „Hauptprogramm“. Eigene Befehle machen ein Programm kürzer und lesbarer; der Roboter führt trotzdem alle Einzelbefehle aus.
 
 ## Testen: In welchen Welten klappt es?
 
-Ein Programm, das in **einer** Welt funktioniert, ist noch nicht richtig. Ab Level 5 gibt es mehrere **Testwelten** (verschiedene Gänge, Münzen an anderen Stellen). Das Programm `for i in range(5): move()` besteht den Gang mit 5 freien Feldern und scheitert an den anderen: im kürzeren Gang stößt der Roboter an die Wand, im längeren bleibt er vor dem Ziel stehen. Erst `while front_is_clear():` passt zu jeder Länge. Gutes Testen heißt: **verschiedene und besondere Fälle** ausprobieren (kurzer Gang, langer Gang, keine Münze, viele Münzen).
+Ein Programm, das in **einer** Welt funktioniert, ist noch nicht richtig. In vielen Leveln ab Level 5 gibt es mehrere **Testwelten** (verschiedene Gänge, Münzen an anderen Stellen). Das Programm `for i in range(5): move()` besteht den Gang mit 5 freien Feldern und scheitert an den anderen: im kürzeren Gang stößt der Roboter an die Wand, im längeren bleibt er vor dem Ziel stehen. Erst `while front_is_clear():` passt zu jeder Länge. Gutes Testen heißt: **verschiedene und besondere Fälle** ausprobieren (kurzer Gang, langer Gang, keine Münze, viele Münzen).
 
 ## Fehlermeldungen lesen
 
