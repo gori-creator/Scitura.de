@@ -8480,6 +8480,9 @@ Beim Aufräumen der Wunschliste kopierte Fotos. Der Prompt zum gezeigten Bild st
 | `src/assets/sims/nea-dea/zahlenschloss.webp` | `src/assets/sims/blockchiffre/zahlenschloss.webp` |
 | `src/assets/sims/steganografie/heuhaufen.webp` | `src/assets/sims/suchen/heuhaufen.webp` |
 
+- `src/assets/sims/loeslichkeitsprodukt/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
+
+- `src/assets/sims/ph-wert/labortisch.webp` – Kopie aus `src/assets/sims/nachweise/`, Prompt dort.
 - `src/assets/sims/diode-transistor/gluehlampe.webp` – Kopie aus `src/assets/sims/mikrocontroller/`, Prompt dort.
 - `src/assets/sims/zwischenmolekulare-kraefte/labortisch.webp` – Kopie aus `src/assets/sims/entropie/`, Prompt dort.
 - `src/assets/sims/zwischenmolekulare-kraefte/heizplatte.webp` – Kopie aus `src/assets/sims/teilchenmodell/`, Prompt dort.
