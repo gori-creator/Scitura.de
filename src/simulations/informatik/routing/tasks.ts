@@ -92,9 +92,9 @@ const PACKET_FACTS: { q: Txt; right: Txt; wrong: [Txt, Txt]; why: Txt }[] = [
 const ROUTER_FACTS: typeof PACKET_FACTS = [
   {
     q: txt('Was weiß ein Router über den Weg eines Pakets?', 'What does a router know about the route of a packet?'),
-    right: txt('Nur die nächste Station für jedes Ziel', 'Only the next station for each goal'),
+    right: txt('Nur die nächste Station für jedes Ziel', 'Only the next station for each destination'),
     wrong: [txt('Jede Station bis zum Ziel', 'Every station up to the goal'), txt('Nichts, er schickt es irgendwohin', 'Nothing, it sends it anywhere')],
-    why: txt('Eine Zeile der Tabelle heißt „Ziel → nächste Station“. Den Rest erledigt der nächste Router.', 'A row of the table says “goal → next station”. The next router does the rest.'),
+    why: txt('Eine Zeile der Tabelle heißt „Ziel → nächste Station“. Den Rest erledigt der nächste Router.', 'A row of the table says “destination → next station”. The next router does the rest.'),
   },
   {
     q: txt('Eine Leitung fällt aus. Wer sorgt für den Umweg?', 'A line fails. Who arranges the detour?'),
@@ -228,7 +228,7 @@ export function makeTask(n: number): RouteTask {
         ),
         question: txt(
           `Tabelle von ${U(r)}, Ziel → nächste Station:\n${rows}\nEin Paket für Rechner ${U(h)} ist bei ${U(r)}. Wohin geht es als Nächstes?`,
-          `Table of ${U(r)}, goal → next station:\n${rows}\nA packet for computer ${U(h)} is at ${U(r)}. Where does it go next?`,
+          `Table of ${U(r)}, destination → next station:\n${rows}\nA packet for computer ${U(h)} is at ${U(r)}. Where does it go next?`,
         ),
         solution: txt(`In der Zeile für ${U(h)} steht ${U(right)}. Mehr muss ${U(r)} nicht wissen.`, `The row for ${U(h)} says ${U(right)}. That is all ${U(r)} needs to know.`),
       };
@@ -326,7 +326,7 @@ export function makeTask(n: number): RouteTask {
         answer: best,
         question: txt(
           `R1 hat drei Nachbarn. Jeder meldet seine Entfernung zum Ziel Z:\n${list(0)}\nWelche Entfernung zu Z trägt R1 ein (in ms)?`,
-          `R1 has three neighbours. Each reports its distance to the goal Z:\n${list(1)}\nWhich distance to Z does R1 enter (in ms)?`,
+          `R1 has three neighbours. Each reports its distance to the destination Z:\n${list(1)}\nWhich distance to Z does R1 enter (in ms)?`,
         ),
         solution: txt(`Leitung + Meldung: ${calc}. Das Kleinste ist ${best} ms.`, `Line + report: ${calc}. The smallest is ${best} ms.`),
       };
@@ -364,7 +364,7 @@ export function makeTask(n: number): RouteTask {
         ),
         solution: txt(
           `${len} : ${size} = ${count} Pakete. ${len} + ${count} · ${HEADER_BYTES} = ${sum} Byte. Kleinere Pakete bedeuten mehr Köpfe.`,
-          `${len} : ${size} = ${count} packets. ${len} + ${count} · ${HEADER_BYTES} = ${sum} bytes. Smaller packets mean more headers.`,
+          `${len} ÷ ${size} = ${count} packets. ${len} + ${count} · ${HEADER_BYTES} = ${sum} bytes. Smaller packets mean more headers.`,
         ),
       };
     }

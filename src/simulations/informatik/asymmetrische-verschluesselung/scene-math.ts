@@ -73,7 +73,13 @@ export function mathMessage(v: Tr, s: MathState): { text: string; tone: Tone } {
   const st = at.now!;
   const base = at.half === 1 ? run.m : run.c;
   const exp = at.half === 1 ? run.first : run.second;
-  const calc = st.turns ? v.tr(st.turns === 1 ? 'mCalc1' : 'mCalc', { b: st.before, m: base, p: st.product, t: st.turns, n, r: st.after }) : v.tr('mCalc0', { b: st.before, m: base, p: st.product, n });
+  // Zweite Hälfte verdeckt: Jede ihrer Zahlen verriete das Ergebnis der ersten
+  const calc =
+    s.hidden && at.half === 2
+      ? v.tr('mCalc', { b: '?', m: '?', p: '?', t: '?', n, r: '?' })
+      : st.turns
+        ? v.tr(st.turns === 1 ? 'mCalc1' : 'mCalc', { b: st.before, m: base, p: st.product, t: st.turns, n, r: st.after })
+        : v.tr('mCalc0', { b: st.before, m: base, p: st.product, n });
   if (at.done < exp) return { text: calc, tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   if (at.half === 1) return { text: `${calc} ${v.tr(ver ? 'mDoneVer' : 'mDoneSig', { c: run.c })}`, tone: 'info' };
@@ -118,7 +124,7 @@ export function drawMath(v: View, r: Rect, s: MathState): void {
   const rad = v.compact ? 112 : 150;
   const cx = v.compact ? r.w / 2 : x + rad + 6;
   const cy = y + rad + 4;
-  drawClock(v, cx, cy, rad, run, at);
+  drawClock(v, cx, cy, rad, run, at, s.hidden);
   const px = v.compact ? x : cx + rad + 26;
   const pw = v.compact ? w : r.w - 8 - px;
   let py = v.compact ? cy + rad + 10 : y;
@@ -126,7 +132,7 @@ export function drawMath(v: View, r: Rect, s: MathState): void {
   const ver = s.way === 'ver';
   const rows: { label: string; sum: string; res: number; half: 1 | 2; exp: number }[] = [
     { label: v.tr(ver ? 'mEnc' : 'mSign'), sum: `${run.m}^${run.first} mod ${key.n}`, res: run.c, half: 1, exp: run.first },
-    { label: v.tr(ver ? 'mDec' : 'mVerify'), sum: `${at.half === 2 || (at.half === 1 && at.done === run.first && !s.hidden) ? run.c : '?'}^${run.second} mod ${key.n}`, res: run.back, half: 2, exp: run.second },
+    { label: v.tr(ver ? 'mDec' : 'mVerify'), sum: `${!s.hidden && (at.half === 2 || (at.half === 1 && at.done === run.first)) ? run.c : '?'}^${run.second} mod ${key.n}`, res: run.back, half: 2, exp: run.second },
   ];
   for (const row of rows) {
     const finished = at.half > row.half || (at.half === row.half && at.done === row.exp);
@@ -146,7 +152,8 @@ export function drawMath(v: View, r: Rect, s: MathState): void {
       const now = from + i === at.done - 1;
       const last = st.exp === (at.half === 1 ? run.first : run.second);
       text(v, `${st.exp}.`, px + 20, py + 14, { size: 12.5, align: 'right', color: v.th.muted });
-      text(v, `${st.before} · ${base} = ${st.product} → ${last && s.hidden ? '?' : st.after}`, px + 28, py + 14, { size: 13.5, weight: now ? 700 : 400, mono: true, color: now ? v.th.text : v.th.muted });
+      const sum = s.hidden && at.half === 2 ? '? · ? = ? → ?' : `${st.before} · ${base} = ${st.product} → ${last && s.hidden ? '?' : st.after}`;
+      text(v, sum, px + 28, py + 14, { size: 13.5, weight: now ? 700 : 400, mono: true, color: now ? v.th.text : v.th.muted });
       py += 19;
     });
   } else py += paragraph(v, v.tr('mWhat'), px, py + 4, pw, { size: v.compact ? 13 : 13.5, maxLines: 7 });
@@ -162,7 +169,7 @@ export function drawMath(v: View, r: Rect, s: MathState): void {
 }
 
 /** Uhr mit n Stunden: Start-, Zwischen- und Zielwert. */
-function drawClock(v: View, cx: number, cy: number, rad: number, run: MathRun, at: ReturnType<typeof mathAt>): void {
+function drawClock(v: View, cx: number, cy: number, rad: number, run: MathRun, at: ReturnType<typeof mathAt>, hidden: boolean): void {
   const g = v.g;
   const { n } = run.key;
   const pos = (k: number, q: number) => {
@@ -189,7 +196,9 @@ function drawClock(v: View, cx: number, cy: number, rad: number, run: MathRun, a
   }
   g.restore();
   const now = at.now;
-  const marks = new Set(now ? [now.before, now.after] : [run.m]);
+  // Letzter Schritt der ersten Hälfte: Der Rest ist die gesuchte Zahl
+  const secret = hidden && at.half === 1 && at.done === run.first;
+  const marks = new Set(!now ? [run.m] : hidden && at.half === 2 ? [] : secret ? [now.before] : [now.before, now.after]);
   for (let k = 0; k < n; k++) {
     if (k % every && !marks.has(k)) continue;
     const near = !marks.has(k) && [...marks].some((q) => Math.min(Math.abs(q - k), n - Math.abs(q - k)) * ((2 * Math.PI * (rad - 19)) / n) < 17);
@@ -216,19 +225,27 @@ function drawClock(v: View, cx: number, cy: number, rad: number, run: MathRun, a
     text(v, v.tr('mClock2', { k: n - 1 }), cx, cy + 12, { size: 12, align: 'center', color: v.th.muted });
     return;
   }
+  if (hidden && at.half === 2) {
+    // Weder Punkte noch Weg: Schon die Lage verriete das Zwischenergebnis
+    text(v, `? mod ${n} = ?`, cx, cy, { size: 13.5, weight: 700, mono: true, align: 'center', base: 'middle' });
+    return;
+  }
   // Volle Runden als Spirale andeuten, dann bis zum Rest
   const [a, b] = [pos(now.before, inner), pos(now.after, inner)];
-  g.save();
-  g.strokeStyle = col;
-  g.lineWidth = 2.5;
-  g.beginPath();
-  g.moveTo(a.x, a.y);
-  g.quadraticCurveTo(cx + (a.x + b.x - 2 * cx) * 0.12, cy + (a.y + b.y - 2 * cy) * 0.12, b.x, b.y);
-  g.stroke();
-  g.restore();
+  if (!secret) {
+    g.save();
+    g.strokeStyle = col;
+    g.lineWidth = 2.5;
+    g.beginPath();
+    g.moveTo(a.x, a.y);
+    g.quadraticCurveTo(cx + (a.x + b.x - 2 * cx) * 0.12, cy + (a.y + b.y - 2 * cy) * 0.12, b.x, b.y);
+    g.stroke();
+    g.restore();
+  }
   dot(now.before, col, false);
-  dot(now.after, col, true);
-  const lab = `${v.fmt.num(now.product, 0)} = ${now.turns} · ${n} + ${now.after}`;
+  if (!secret) dot(now.after, col, true);
+  // Verdeckt ohne Rundenzahl: Aus ihr ließe sich der Rest einfach abziehen
+  const lab = secret ? `${v.fmt.num(now.product, 0)} mod ${n} = ?` : `${v.fmt.num(now.product, 0)} = ${now.turns} · ${n} + ${now.after}`;
   const size = rad < 130 ? 12 : 13.5;
   const lw = measure(v, lab, size, 700, true);
   g.save();

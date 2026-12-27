@@ -141,7 +141,7 @@ m = (0 + 14) // 2 = **7**. It holds **20**.
 
 </details>
 
-**3. One guess.** You guess a [number from 1 to 100](?mode=raten&rw=du&rn=100&sd=6&_hide=1). You say 40 and hear "too small". Which numbers are still possible?
+**3. One guess.** You guess a [number from 1 to 100](?mode=raten&rw=du&rn=100&sd=1&_hide=1). You say 40 and hear "too small". Which numbers are still possible?
 
 <details>
 <summary>Solution</summary>

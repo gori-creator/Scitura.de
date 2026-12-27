@@ -41,8 +41,8 @@ export function partMessage(v: T, u: UrlParts, id: UrlPartId): string {
 export function urlMessage(v: T, s: UrlState): { text: string; tone: Tone } {
   const u = splitUrl(s.url);
   if ('error' in u) return { text: v.tr(`uErr_${u.error}`), tone: 'no' };
-  if (s.part) return { text: partMessage(v, u, s.part), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.part) return { text: partMessage(v, u, s.part), tone: 'info' };
   const h = hostParts(u.host);
   return { text: h ? v.tr('uOwner', { d: h.domain }) : v.tr('uHostIp', { h: u.host }), tone: 'info' };
 }

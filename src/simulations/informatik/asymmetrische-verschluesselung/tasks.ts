@@ -166,7 +166,7 @@ function build(n: number): KeyTask {
       };
     }
     case 4: {
-      const m = 4 + ((round * 3) % 9);
+      const m = 4 + ((round * 4) % 9);
       return {
         ...base,
         answer: symmetricKeys(m),
@@ -247,7 +247,7 @@ function build(n: number): KeyTask {
           rand,
         ),
         question: txt(
-          `Bob berechnet aus der Nachricht die Prüfzahl ${got}. Die Signatur ist ${s}. Alices öffentlicher Schlüssel ist n = 33, e = 3. Passt die Signatur zur Nachricht?`,
+          `Bob berechnet aus der Nachricht die Prüfzahl ${got}. Die Signatur ist ${s}. Alice’ öffentlicher Schlüssel ist n = 33, e = 3. Passt die Signatur zur Nachricht?`,
           `Bob calculates the check number ${got} from the message. The signature is ${s}. Alice’s public key is n = 33, e = 3. Does the signature match the message?`,
         ),
         solution: txt(
