@@ -166,8 +166,8 @@ export default defineSimulation({
   readouts: [
     { key: 'info', label: L('Stand', 'Status') },
     { key: 'lamp', label: L('Lampe X', 'Lamp X') },
-    { key: 'formula', label: L('Formel', 'Formula') },
-    { key: 'gates', label: L('Gatter', 'Gates') },
+    { key: 'formula', label: L('Formel', 'Formula'), spoiler: true },
+    { key: 'gates', label: L('Gatter', 'Gates'), spoiler: true },
   ],
   presets: PRESETS,
   strings: STRINGS,

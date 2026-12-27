@@ -487,6 +487,6 @@ export function testVerdict(run: TestRun, fn: string): Txt {
   if (run.syntaxText) return run.syntaxText;
   const n = run.results.length;
   if (run.missing) return txt(`Im Programm fehlt die Funktion ${fn}. Lege sie mit def ${fn}(…): an.`, `The function ${fn} is missing. Define it with def ${fn}(…):.`);
-  if (run.passed === n) return txt(`Alle ${n} Testfälle bestanden. Das zeigt Fehler, beweist aber nicht, dass das Programm immer stimmt.`, `All ${n} test cases passed. Tests show errors but do not prove that the program is always right.`);
+  if (run.passed === n) return txt(`Alle ${n} Testfälle bestanden. Tests zeigen Fehler, beweisen aber nicht, dass das Programm immer stimmt.`, `All ${n} test cases passed. Tests show errors but do not prove that the program is always right.`);
   return txt(`${run.passed} von ${n} Testfällen bestanden.`, `${run.passed} of ${n} test cases passed.`);
 }

@@ -162,7 +162,7 @@ export function drawHex(env: Env, s: HexState): void {
       const by = sy + 48;
       drawHexBox(env, bx, by, boxW, boxH, nib, focus.kind === 'nib' && focus.index === k);
       env.hits.push({ id: `nib:${k}`, x: bx - 2, y: by - 2, w: boxW + 4, h: boxH + 4 });
-      if (nib.value >= 10) {
+      if (nib.value >= 10 && !env.hidden) {
         label(env, hexDigitNote(nib.hex, env.lang), x + cardW / 2, by + boxH + 6, { size: 12, color: theme.series[3]!, align: 'center' });
       }
     });
@@ -171,7 +171,8 @@ export function drawHex(env: Env, s: HexState): void {
 
   // Merktabelle 0 … F
   const table = hexTable();
-  const used = new Set(infos.map((i) => i.value));
+  // Aufgabenmodus: keine Markierung, kein Hinweisband, kein Programmtext (sonst steht die Lösung im Bild)
+  const used = new Set(env.hidden ? [] : infos.map((i) => i.value));
   const cols = narrow ? 8 : 16;
   const tw = usableW / cols;
   label(env, env.tx('Merktabelle: Hex-Ziffer, vier Bits, Wert', 'Lookup table: hex digit, four bits, value'), pad, y, { size: 12 });
@@ -199,11 +200,11 @@ export function drawHex(env: Env, s: HexState): void {
   // Hinweis und Code, soweit Platz ist
   const left = H - y - pad;
   let extra = 0;
-  if (hasLetter && left >= bannerH + 4) {
+  if (hasLetter && !env.hidden && left >= bannerH + 4) {
     drawBanner(env, 'compare', bannerText, pad, y, usableW, narrow ? 12 : 13);
     extra = bannerH + 8;
   }
-  if (!narrow && left - extra >= 96) {
+  if (!narrow && !env.hidden && left - extra >= 96) {
     const lines = codeSnippet(s.n, s.width, env.lang);
     drawCodePanel(g, theme, { x: pad, y: y + extra, w: usableW, h: Math.min(104, left - extra), lines, active: 0, title: env.tx('Im Programm (Python-nahe Schreibweise)', 'In a program (Python-like notation)'), size: 14, numbers: false });
     extra += Math.min(104, left - extra) + 6;

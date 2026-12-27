@@ -21,6 +21,8 @@ export interface View {
   hit: (id: string, r: Rect, label?: string) => void;
   /** Bewegung reduzieren. */
   still: boolean;
+  /** Aufgabenmodus: Speicherbedarf im Bild verdecken (bis zum Aufdecken). */
+  hideSize: boolean;
   /** Schmale Bühne (Handy hochkant). */
   compact: boolean;
   /** Bild aus `images` oder `null` (dann zeichnet die Ansicht die Ersatzgrafik). */

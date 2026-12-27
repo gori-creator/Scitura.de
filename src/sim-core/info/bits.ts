@@ -398,7 +398,16 @@ export function drawBitLamps(g: CanvasRenderingContext2D, theme: Theme, o: BitLa
       g.stroke();
       g.setLineDash([]);
     }
+    // Glaskolben: Licht von links oben, leuchtende Lampe mit weichem Schein
+    const glass = g.createRadialGradient(r.cx - r.r * 0.35, r.cy - r.r * 0.4, r.r * 0.08, r.cx, r.cy, r.r);
     if (bit) {
+      const halo = g.createRadialGradient(r.cx, r.cy, r.r * 0.9, r.cx, r.cy, r.r * 1.5);
+      halo.addColorStop(0, withAlpha(on, theme.dark ? 0.45 : 0.32));
+      halo.addColorStop(1, withAlpha(on, 0));
+      g.fillStyle = halo;
+      g.beginPath();
+      g.arc(r.cx, r.cy, r.r * 1.5, 0, Math.PI * 2);
+      g.fill();
       // Strahlen
       g.strokeStyle = withAlpha(on, 0.7);
       g.lineWidth = 2;
@@ -413,12 +422,23 @@ export function drawBitLamps(g: CanvasRenderingContext2D, theme: Theme, o: BitLa
       g.beginPath();
       g.arc(r.cx, r.cy, r.r, 0, Math.PI * 2);
       g.fill();
+      glass.addColorStop(0, 'rgba(255,255,255,0.5)');
+      glass.addColorStop(0.35, 'rgba(255,255,255,0.1)');
+      glass.addColorStop(0.75, 'rgba(255,255,255,0)');
+      glass.addColorStop(1, 'rgba(0,0,0,0.14)');
     } else {
       g.fillStyle = theme.bg;
       g.beginPath();
       g.arc(r.cx, r.cy, r.r, 0, Math.PI * 2);
       g.fill();
+      glass.addColorStop(0, withAlpha(theme.text, 0.01));
+      glass.addColorStop(0.6, withAlpha(theme.text, 0.05));
+      glass.addColorStop(1, withAlpha(theme.text, theme.dark ? 0.2 : 0.17));
     }
+    g.fillStyle = glass;
+    g.beginPath();
+    g.arc(r.cx, r.cy, r.r, 0, Math.PI * 2);
+    g.fill();
     g.strokeStyle = error ? theme.series[1]! : bit ? on : theme.muted;
     g.lineWidth = error ? 3 : 2;
     g.beginPath();
