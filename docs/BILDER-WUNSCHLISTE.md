@@ -35,6 +35,35 @@ Die Simulation zeichnet Erbsenpflanzen, Blüten, Samen, Kreuzungsschema, Zahlen 
 8. > A single pink four o'clock flower (Mirabilis jalapa), same pose as the red one
 9. > A single white four o'clock flower (Mirabilis jalapa), same pose as the red one
 10. > A quiet 19th century monastery garden with raised beds of pea plants on wooden stakes, soft morning light, calm and empty centre, no people, no text
+## Runde 191 · Biologie: Bilder für `zelle-mikroskop` · offen (26.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r191-<lauf>`.
+
+Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; jede Stelle hat eine gezeichnete Ersatzgrafik. Die Bilder sind noch nicht in `images` deklariert; beim Einbau die Sehfelder nur übernehmen, wenn die Größenverhältnisse (Spalte „Ausschnitt“) stimmen. Vorhanden und mitbenutzt: `wasserpest.webp`.
+
+**Regeln:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. Kein Text, keine Zahlen, keine Logos, keine Menschen. Bei freigestellten Motiven anhängen: „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no labels“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | offen |
+| 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 5 | `sehfeld-bakterien.webp` | 1024 × 1024 | deckend | zelle-mikroskop | niedrig | offen |
+| 6 | `kuechenzwiebel.webp` | 512 × 512 | transparent | zelle-mikroskop | mittel | offen |
+| 7 | `wattestaebchen.webp` | 512 × 512 | transparent | zelle-mikroskop | niedrig | offen |
+| 8 | `petrischale-kolonien.webp` | 512 × 384 | transparent | zelle-mikroskop | niedrig | offen |
+
+### Prompts
+
+1. > A classic school light microscope seen exactly from the side, eyepiece tube tilted to the upper left, revolving nosepiece with three objectives, flat stage with a glass slide, condenser and lamp below, focus knobs on the arm at the right, light grey metal with dark parts, filling about 90 % of the image height
+2. > Light micrograph of onion epidermis stained with iodine, about 0.45 mm wide field, only one to two elongated brick-like cells lengthwise, thin yellow-brown cell walls, one oval nucleus per cell, evenly lit, shallow depth of field, square, no circular frame, no scale bar
+3. > Light micrograph of a living waterweed (Elodea) leaf, about 0.45 mm wide field, rectangular cells about a quarter of the width long, many small green oval chloroplasts along the cell walls, evenly lit, shallow depth of field, square, no frame, no scale bar
+4. > Light micrograph of human cheek epithelial cells stained with methylene blue, about 0.45 mm wide field, flat irregular pale blue cells each about one eighth of the width, small dark blue nucleus, a few tiny bacteria as dots, square, no frame, no scale bar
+5. > Light micrograph of a stained bacterial smear at 400x, about 0.45 mm wide field, very many tiny violet rods and dots, barely resolved, pale background, square, no frame, no scale bar
+6. > A single brown kitchen onion cut in half, one half showing the layers, filling about 85 % of the image, square format
+7. > A single clean cotton swab lying diagonally, filling about 85 % of the image, square format
+8. > A petri dish with light yellow agar and several round bacterial colonies, seen from above at an angle, filling about 90 % of the image
 
 ## Runde 181 · Physik: Bilder für `em-spektrum` (Ausbau) · offen (25.12.2026)
 
@@ -11045,6 +11074,28 @@ Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zei
 9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
 10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside
 
+## Runde 193 · Biologie: Bilder für `mitose` · offen (26.12.2026)
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`, PR nach `main`. Keine Menschen, keine Hände, kein Text im Bild. Chromosomen, Zellen und Spindel zeichnet die Simulation selbst; bis die Fotos da sind, ist alles gezeichnet. Ein Mikroskop wird mit Runde 191 geliefert und kann mitgenutzt werden.
+
+| Nr. | Datei | Größe | Stelle | Ersatz bis dahin |
+|---|---|---|---|---|
+| 1 | `zwiebelwurzel-praeparat.webp` | 768 × 576, deckend | `mitose`, Wurzelspitze (kleines Vergleichsbild zum gezeichneten Präparat) | gezeichnetes Zellfeld |
+| 2 | `zwiebel-wurzeln-glas.webp` | 512 × 640, transparent | `mitose`, Wurzelspitze (Herkunft des Präparats) | nur Überschrift |
+
+1. > Light micrograph of a stained onion root tip squash: rows of small rectangular plant cells with dark purple nuclei, some cells showing condensed chromosomes in different stages of mitosis, evenly lit, no text, no scale bar, no arrows
+2. > An onion sitting on top of a clear glass jar filled with water, many white roots hanging down into the water, soft even studio light, isolated on a fully transparent background, photorealistic, no text, no labels
+## Runde 192 · Biologie: Bilder für `osmose` · offen (26.12.2026)
+
+Alle Ansichten sind ohne diese Bilder fertig (Ersatz gezeichnet). Format 512 × 512, freigestellt (transparent), Ordner `src/assets/sims/osmose/`.
+
+| Nr. | Datei | Stelle | Ersatzgrafik | Prompt |
+|---|---|---|---|---|
+| 1 | `kirsche.webp` | Alltag: Kirschen im Regen (unverletzt) | gezeichnete Kirsche | A single ripe dark red sweet cherry with a long green stem and one small leaf, a few water droplets on the skin, front view, isolated on a fully transparent background, photorealistic, no text |
+| 2 | `kirsche-geplatzt.webp` | Alltag: Kirschen im Regen (gerissen) | gezeichneter Riss | The same single ripe dark red sweet cherry with a long green stem, the skin split open with one vertical crack showing the juicy flesh, a few water droplets, front view, isolated on a fully transparent background, photorealistic, no text |
+| 3 | `salat-frisch.webp` | Alltag: Salat vorher | gezeichnete Blätter | A white bowl of very fresh crisp green lettuce leaves, front view slightly from above, isolated on a fully transparent background, photorealistic, no text |
+| 4 | `salat-schlaff.webp` | Alltag: Salat nach dem Dressing | gezeichnete hängende Blätter | The same white bowl of green lettuce leaves, now limp and wilted with glossy dressing, front view slightly from above, isolated on a fully transparent background, photorealistic, no text |
+| 5 | `zwiebel-rot.webp` | Pflanzenzelle: Herkunft der Zellen (kleines Bild) | keines (entfällt) | A red onion cut in half next to one thin peeled red skin piece, front view, isolated on a fully transparent background, photorealistic, no text |
 ## Runde 202 · Biologie: Bilder für `enzyme` · offen (27.12.2026)
 
 Zweig `bilder/r202-<lauf>`, Steckbrief `docs/biologie/steckbriefe/enzyme.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.

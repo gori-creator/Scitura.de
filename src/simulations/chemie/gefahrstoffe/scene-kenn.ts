@@ -18,6 +18,19 @@ export interface KennState {
 
 const SIGNALS: Signal[] = ['none', 'warning', 'danger'];
 
+/** Foto des Stoffs bzw. seines Gefäßes neben dem Etikett (nur wo eines passt) */
+const PHOTO: Partial<Record<SubstanceId, string>> = {
+  kochsalz: 'kochsalz',
+  essig: 'essig',
+  spiritus: 'ethanol',
+  propan: 'propan',
+  aceton: 'laborflasche',
+  hcl37: 'laborflasche',
+  'h2o2-3': 'tropfflasche',
+  'h2o2-30': 'laborflasche',
+  methanol: 'laborflasche',
+};
+
 export function drawKennView(v: View, r: Rect, s: KennState): void {
   const wide = r.w >= 600 && r.w / r.h >= 1.1;
   const gap = 10;
@@ -58,8 +71,18 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
   const tailNeed = s.solved && check ? 20 + needRight + needHz + 8 : needHint + 6;
   // Etikett-Fläche
   const sigH = narrow ? (s.solved ? 30 : 34) : 38;
-  const labelH = Math.max(narrow && s.solved ? 48 : 64, leftRect.y + leftRect.h - y - 12 - tailNeed - sigH - 12);
-  const lab: Rect = { x: lx, y: y + 4, w: lw, h: labelH };
+  const labelH = Math.max(narrow && s.solved ? 48 : 64, leftRect.y + leftRect.h - y - 34 - tailNeed - sigH);
+  // Foto links neben dem Etikett, wenn genug Höhe da ist
+  const key = PHOTO[s.id];
+  const photo = key && labelH >= 90 ? v.image(key) : null;
+  const picW = photo && photo.width > 0 ? Math.min(Math.round(lw * 0.3), Math.round((labelH * photo.width) / photo.height)) : 0;
+  if (photo && picW) {
+    const k = Math.min(picW / photo.width, labelH / photo.height);
+    const iw = photo.width * k;
+    const ih = photo.height * k;
+    v.g.drawImage(photo, lx + (picW - iw) / 2, y + 4 + labelH - ih - Math.max(0, (labelH - ih) / 2), iw, ih);
+  }
+  const lab: Rect = { x: lx + (picW ? picW + 10 : 0), y: y + 4, w: lw - (picW ? picW + 10 : 0), h: labelH };
   v.g.save();
   roundRect(v.g, lab.x, lab.y, lab.w, lab.h, 8);
   v.g.fillStyle = v.th.dark ? '#e8ecf2' : '#fbfcfe';
@@ -96,7 +119,7 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
       v.hit(`pic:${GHS_CODES.indexOf(c) + 1}`, { x: cx - size / 2, y: cy - size / 2, w: size, h: size }, `${loc(v, GHS_INFO[c].symbol)}: ${T(v, 'entfernen', 'remove')}`);
     });
   }
-  label(v, T(v, 'Signalwort auf dem Etikett:', 'Signal word on the label:'), lab.x, lab.y + lab.h + 14, { size: 12, color: v.th.muted });
+  label(v, T(v, 'Signalwort auf dem Etikett:', 'Signal word on the label:'), lx, lab.y + lab.h + 14, { size: 12, color: v.th.muted });
   // Signalwort-Knöpfe
   const sy = lab.y + lab.h + 22;
   const sw = (lw - 12) / 3;
@@ -110,7 +133,8 @@ export function drawKennView(v: View, r: Rect, s: KennState): void {
     const fb = check.perfect
       ? T(v, 'Alles richtig!', 'All correct!')
       : T(v, `${check.hit.length} richtig, ${check.wrong.length} falsch, ${check.missed.length} ${check.missed.length === 1 ? 'fehlt' : 'fehlen'}${check.signalOk ? '' : '; Signalwort falsch'}`, `${check.hit.length} right, ${check.wrong.length} wrong, ${check.missed.length} missing${check.signalOk ? '' : '; signal word wrong'}`);
-    label(v, fb, lx, ty + 8, { size: 13.5, weight: 700, color: check.perfect ? v.th.series[2] : v.th.series[1] });
+    const fbSize = Math.max(11, 13.5 * Math.min(1, lw / measure(v, fb, 13.5, 700)));
+    label(v, fb, lx, ty + 8, { size: fbSize, weight: 700, color: check.perfect ? v.th.series[2] : v.th.series[1] });
     ty += 20;
     ty += paragraph(v, rightText, lx, ty, lw, { size: 12.5, weight: 600, maxH: Math.max(needRight, 0) > room - 20 ? Math.max(30, (room - 20) * 0.4) : needRight });
     if (hz) paragraph(v, hz, lx, ty + 2, lw, { size: 12, color: v.th.muted, maxH: Math.max(18, leftRect.y + leftRect.h - 8 - ty - 2) });

@@ -2,7 +2,7 @@
  * Zeichnen für „Zwischenmolekulare Kräfte“: Moleküle in 2D (Kugeln mit Bindungen),
  * Elektronenwolke mit kurzzeitiger Verschiebung, Teilladungen, Linien für
  * Wasserstoffbrücken und Dipol-Anziehung, Stärke-Balken (logarithmisch), Kraft-
- * Kennzeichen und das Gefäß für Verdunsten und Sieden.
+ * Kennzeichen.
  */
 import { roundRect, withAlpha } from '../../../sim-core';
 import { atomColor, drawSphere, labelColorOn, mixColor, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
@@ -91,12 +91,18 @@ export function drawMolecule(g: CanvasRenderingContext2D, l: Layout, p: Placed, 
     g.textBaseline = 'middle';
     const m = P[l.minus]!;
     const rm = ballR(l.atoms[l.minus]!.el, o.u, radius(l.atoms[l.minus]!.el));
+    // Saum in Hintergrundfarbe, damit δ+ und δ− auf Linien lesbar bleiben
+    g.strokeStyle = withAlpha(t.bg, 0.92);
+    g.lineWidth = 3;
+    g.lineJoin = 'round';
     g.fillStyle = o.partials.minus;
+    g.strokeText('δ−', m.x, m.y - rm - 9);
     g.fillText('δ−', m.x, m.y - rm - 9);
     for (const i of l.plus) {
       const q = P[i]!;
       const rp = ballR(l.atoms[i]!.el, o.u, radius(l.atoms[i]!.el));
       g.fillStyle = o.partials.plus;
+      g.strokeText('δ+', q.x, q.y + rp + 10);
       g.fillText('δ+', q.x, q.y + rp + 10);
     }
   }
@@ -189,7 +195,9 @@ export function drawStrengthBars(
   o: { theme: ChemTheme; font: string; fmt: (v: number) => string; unit: string },
 ): void {
   const t = o.theme;
-  const labelW = Math.min(150, r.w * 0.42);
+  // Spalte der Namen so breit wie der längste Name
+  g.font = `700 12px ${o.font}`;
+  const labelW = Math.min(r.w * 0.55, Math.max(...rows.map((row) => g.measureText(row.name).width)) + 12);
   const x0 = r.x + labelW;
   const w = r.w - labelW - 6;
   const rowH = (r.h - 20) / rows.length;
@@ -229,32 +237,6 @@ export function drawStrengthBars(
   }
   g.textAlign = 'right';
   g.fillText(o.unit, x0 + w, ay + 5 + 12);
-  g.restore();
-}
-
-/** Becherglas für die Verdampfen-Ansicht (Innenmaße), mit Heizplatte */
-export function drawPot(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, t: ChemTheme, heat: number): void {
-  g.save();
-  // Heizplatte
-  const hpH = Math.max(10, h * 0.08);
-  const glow = Math.max(0, Math.min(1, heat));
-  g.fillStyle = mixColor(t.text, t.bg, 0.7);
-  roundRect(g, x - 10, y + h + 4, w + 20, hpH, 4);
-  g.fill();
-  g.fillStyle = withAlpha(t.series[1]!, 0.15 + 0.6 * glow);
-  roundRect(g, x - 4, y + h + 4, w + 8, 4, 2);
-  g.fill();
-  // Glas
-  g.strokeStyle = withAlpha(t.text, 0.45);
-  g.lineWidth = 2.5;
-  g.beginPath();
-  g.moveTo(x, y);
-  g.lineTo(x, y + h - 8);
-  g.quadraticCurveTo(x, y + h, x + 8, y + h);
-  g.lineTo(x + w - 8, y + h);
-  g.quadraticCurveTo(x + w, y + h, x + w, y + h - 8);
-  g.lineTo(x + w, y);
-  g.stroke();
   g.restore();
 }
 
