@@ -1,5 +1,6 @@
 import { clamp, defineSimulation, drawCard, ease, measureSubText, mixColor, prefersReducedMotion, roundRect, subText, Surface, Tween, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
 import { currentAt, energy, halfLife, voltageAt } from './model';
+import { batteryPart, elkoPart, resistorPart, symbolTag } from './parts';
 
 const L = (de: string, en: string) => ({ de, en });
 const TAU = 2 * Math.PI;
@@ -62,7 +63,6 @@ function timeFactor(tau: number): number {
  */
 export default defineSimulation({
   id: 'kondensator',
-  images: { capacitor: 'kondensator.webp', resistor: 'widerstand.webp' },
   animated: true,
   dragHint: false,
   layout: { aspect: 1.5, aspectNarrow: 0.48 },
@@ -109,7 +109,6 @@ export default defineSimulation({
       canvas:
         'Stromkreis mit Spannungsquelle, Umschalter, Widerstand und Kondensator. In Stellung 1 wird der Kondensator geladen, in Stellung 2 über den Widerstand entladen. Kleine Punkte zeigen die fließenden Elektronen, Plus- und Minuszeichen die Ladung auf den Platten. Daneben die Diagramme der Kondensatorspannung und der Stromstärke über der Zeit, mit Tangente, Zeitkonstante τ und Halbwertszeit. Der Schalter lässt sich antippen.',
       circuit: 'RC-Kreis',
-      partExamples: 'Bauteilbeispiele',
       c1: '1 Laden',
       c2: '2 Entladen',
       tapHint: 'antippen',
@@ -135,7 +134,6 @@ export default defineSimulation({
       canvas:
         'Circuit with voltage source, two-way switch, resistor and capacitor. In position 1 the capacitor charges, in position 2 it discharges through the resistor. Small dots show the moving electrons, plus and minus signs the charge on the plates. Next to it the graphs of capacitor voltage and current over time, with tangent, time constant τ and half-life. The switch can be tapped.',
       circuit: 'RC circuit',
-      partExamples: 'Example components',
       c1: '1 charge',
       c2: '2 discharge',
       tapHint: 'tap',
@@ -232,16 +230,13 @@ export default defineSimulation({
     const flash = new Tween(600, ease.outCubic);
 
     /* ---------- Aufteilung ---------- */
-    const partsHeight = (h: number) => clamp(Math.round(h * 0.1), 42, 64);
     function computeLayout(): Lay {
       const w = surface.width;
       const h = surface.height;
-      const shelf = partsHeight(h);
-      const drawingH = h - shelf;
       const side = w >= 640 || w >= h * 1.3;
       if (side) {
         const lw = Math.round(w * 0.52);
-        const sh = Math.round(drawingH * 0.6) + shelf;
+        const sh = Math.round(h * 0.63);
         const ch = Math.round((h - 10) / 2);
         return {
           side,
@@ -251,10 +246,10 @@ export default defineSimulation({
           chartI: { x: lw + 12, y: ch + 10, w: w - lw - 12, h: h - ch - 10 },
         };
       }
-      const sh = Math.round(drawingH * 0.36) + shelf;
+      const sh = Math.round(h * 0.42);
       // Die Rechnung (5 Zeilen) braucht mindestens ~112 px; bei flacheren Formaten
       // (Handy hochkant) werden dafür die beiden Diagramme etwas niedriger.
-      const ch = Math.round(Math.max(80, Math.min(drawingH * 0.22, (h - sh - 30 - 112) / 2)));
+      const ch = Math.round(Math.max(80, Math.min(h * 0.2, (h - sh - 30 - 112) / 2)));
       const ih = h - sh - 2 * ch - 30;
       return {
         side,
@@ -356,6 +351,9 @@ export default defineSimulation({
       resH: number;
       batTop: number;
       batBot: number;
+      /** Halbe Höhe und Breite des Elkos. */
+      eh: number;
+      ew: number;
     }
     function geo(r: Rect): Geo {
       const sm = r.w < 440;
@@ -363,7 +361,8 @@ export default defineSimulation({
       const lw = richWidth(u0Label(), sm ? 10.5 : 12, 750);
       const xL = r.x + 18 + lw + (sm ? 16 : 22);
       const plate0 = sm ? 26 : 34;
-      const xR = r.x + r.w - plate0 - (sm ? 14 : 22);
+      // rechts Platz für das Schaltzeichen neben dem Elko
+      const xR = r.x + r.w - (sm ? 50 : 66);
       const yT = r.y + (sm ? 46 : 64);
       const yB = r.y + r.h - (sm ? 26 : 38);
       const yM = (yT + yB) / 2;
@@ -374,8 +373,8 @@ export default defineSimulation({
       const plate = plate0;
       const resX0 = xP + (xR - xP) * 0.24;
       const resX1 = xP + (xR - xP) * 0.76;
-      const bat = sm ? 6 : 8;
-      return { r, sm, xL, xC, xP, xR, yT, yB, y2, yM, gap, plate, resX0, resX1, resH: sm ? 14 : 18, batTop: yM - bat, batBot: yM + bat };
+      const bat = sm ? 24 : 34;
+      return { r, sm, xL, xC, xP, xR, yT, yB, y2, yM, gap, plate, resX0, resX1, resH: sm ? 14 : 18, batTop: yM - bat, batBot: yM + bat, eh: sm ? 26 : 36, ew: sm ? 24 : 32 };
     }
 
     const u0Label = () => `U_0 = ${n(p.U, 1)} V`;
@@ -395,7 +394,7 @@ export default defineSimulation({
      * Beim Entladen ist I negativ – die Punkte laufen dann rückwärts.
      */
     function loopFor(G: Geo, charge: boolean): Loop {
-      const { xL, xC, xP, xR, yT, yB, y2, yM, gap } = G;
+      const { xL, xC, xP, xR, yT, yB, y2, yM, eh } = G;
       if (charge) {
         return makeLoop(
           [
@@ -404,8 +403,8 @@ export default defineSimulation({
             [xC, yT],
             [xP, yT],
             [xR, yT],
-            [xR, yM - gap],
-            [xR, yM + gap],
+            [xR, yM - eh],
+            [xR, yM + eh],
             [xR, yB],
             [xL, yB],
             [xL, G.batBot],
@@ -419,8 +418,8 @@ export default defineSimulation({
           [xC, y2],
           [xP, yT],
           [xR, yT],
-          [xR, yM - gap],
-          [xR, yM + gap],
+          [xR, yM - eh],
+          [xR, yM + eh],
           [xR, yB],
           [xC, yB],
           [xC, y2],
@@ -465,47 +464,10 @@ export default defineSimulation({
       g.fill();
     }
 
-    function drawParts(r: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const cy = r.y + r.h / 2;
-      wire([[r.x + 12, r.y], [r.x + r.w - 12, r.y]], theme.grid, 1);
-      richText(ctx.t('partExamples'), r.x + 14, cy, r.w < 360 ? 10 : 12, theme.muted, 'left', 700);
-      const rw = Math.min(105, r.w * 0.29);
-      const rh = (rw * 97) / 614;
-      const rx = r.x + r.w * 0.57 - rw / 2;
-      const resistor = ctx.images.get('resistor');
-      if (resistor) g.drawImage(resistor, 13, 79, 614, 97, rx, cy - rh / 2, rw, rh);
-      else {
-        wire([[rx, cy], [rx + rw, cy]], theme.muted, 2);
-        roundRect(g, rx + rw * 0.27, cy - rh / 2, rw * 0.46, rh, rh * 0.3);
-        const body = g.createLinearGradient(0, cy - rh / 2, 0, cy + rh / 2);
-        body.addColorStop(0, withAlpha(orange(), 0.5));
-        body.addColorStop(1, orange());
-        g.fillStyle = body;
-        g.fill();
-      }
-      const ch = r.h - 13;
-      const cw = (ch * 244) / 611;
-      const cx = r.x + r.w * 0.86 - cw / 2;
-      const capacitor = ctx.images.get('capacitor');
-      if (capacitor) g.drawImage(capacitor, 70, 15, 244, 611, cx, cy - ch / 2, cw, ch);
-      else {
-        const y = cy - ch / 2;
-        const top = y + ch * 0.7;
-        g.fillStyle = blue();
-        roundRect(g, cx, y, cw, ch * 0.72, Math.min(4, cw * 0.25));
-        g.fill();
-        wire([[cx + cw * 0.30, top], [cx + cw * 0.30, y + ch]], theme.muted, 1.5);
-        wire([[cx + cw * 0.70, top], [cx + cw * 0.70, y + ch]], theme.muted, 1.5);
-      }
-    }
-
     function drawScene(R: Rect, ik: number): void {
       const g = surface.g;
       const theme = ctx.theme;
-      const shelf = partsHeight(surface.height);
-      const r: Rect = { ...R, h: R.h - shelf };
+      const r = R;
       if (r.w < 120 || r.h < 90) return;
       const G = geo(r);
       lastGeo = G;
@@ -523,73 +485,61 @@ export default defineSimulation({
 
       const wc = theme.dark ? '#c9d2df' : '#3b4656';
       const wm = withAlpha(wc, 0.35);
-      const ww = sm ? 2 : 2.4;
+      const ww = sm ? 3 : 3.4;
       const ch = charging();
       const { xL, xC, xP, xR, yT, yB, y2, yM, gap, plate } = G;
       // Leitungen: aktiver Kreis kräftig, der andere blass
       wire([[xL, G.batTop], [xL, yT], [xC, yT]], ch ? wc : wm, ww);
       wire([[xL, G.batBot], [xL, yB], [xC, yB]], ch ? wc : wm, ww);
       wire([[xC, y2], [xC, yB]], ch ? wm : wc, ww);
-      wire([[xC, yB], [xR, yB], [xR, yM + gap]], wc, ww);
-      wire([[xP, yT], [G.resX0, yT]], wc, ww);
-      wire([[G.resX1, yT], [xR, yT], [xR, yM - gap]], wc, ww);
+      wire([[xC, yB], [xR, yB], [xR, yM + G.eh]], wc, ww);
+      wire([[xP, yT], [G.resX1, yT]], wc, ww);
+      wire([[G.resX1, yT], [xR, yT], [xR, yM - G.eh]], wc, ww);
       node(xC, yB, wc);
 
-      // Quelle
-      const bw = sm ? 16 : 22;
-      g.strokeStyle = wc;
-      g.lineCap = 'butt';
-      g.lineWidth = sm ? 2 : 2.4;
-      g.beginPath();
-      g.moveTo(xL - bw, G.batTop);
-      g.lineTo(xL + bw, G.batTop);
-      g.stroke();
-      g.lineWidth = sm ? 5 : 6;
-      g.beginPath();
-      g.moveTo(xL - bw * 0.5, G.batBot);
-      g.lineTo(xL + bw * 0.5, G.batBot);
-      g.stroke();
-      richText('+', xL + bw + 6, G.batTop - 6, sm ? 12 : 14, red(), 'left', 800);
-      richText('−', xL + bw * 0.5 + 6, G.batBot + 7, sm ? 12 : 14, blue(), 'left', 800);
-      richText(u0Label(), xL - bw - 6, yM, sm ? 10.5 : 12, theme.text, 'right', 750, haloCol());
+      // Quelle (Batterie, Pluspol oben) mit Schaltzeichen
+      const bw = sm ? 12 : 16;
+      batteryPart(g, xL, yM, bw * 2, G.batBot - G.batTop, theme.dark);
+      symbolTag(g, xL + bw + (sm ? 16 : 20), yM, 'battery', theme, -Math.PI / 2);
+      richText('+', xL + bw + 6, G.batTop - 2, sm ? 13 : 14, red(), 'left', 800);
+      richText('−', xL + bw + 6, G.batBot + 4, sm ? 13 : 14, blue(), 'left', 800);
+      richText(u0Label(), xL - bw - 6, yM, sm ? 11 : 12, theme.text, 'right', 750, haloCol());
 
-      // Widerstand
-      const resistorBody = g.createLinearGradient(0, yT - G.resH / 2, 0, yT + G.resH / 2);
-      resistorBody.addColorStop(0, theme.bg);
-      resistorBody.addColorStop(1, withAlpha(wc, 0.18));
-      g.fillStyle = resistorBody;
-      g.strokeStyle = wc;
-      g.lineWidth = ww;
-      roundRect(g, G.resX0, yT - G.resH / 2, G.resX1 - G.resX0, G.resH, 3);
-      g.fill();
-      g.stroke();
-      // Wärme im Widerstand ∝ I²
       const I = Inow();
       const I0max = p.U / Rsi();
       const heat = clamp((I / I0max) ** 2, 0, 1);
-      if (heat > 0.01) {
-        g.fillStyle = withAlpha(orange(), 0.55 * heat);
-        roundRect(g, G.resX0 + 2, yT - G.resH / 2 + 2, G.resX1 - G.resX0 - 4, G.resH - 4, 1);
-        g.fill();
-      }
-      richText(`R = ${n(p.R, 0)} kΩ`, (G.resX0 + G.resX1) / 2, yT - G.resH / 2 - (sm ? 9 : 11), sm ? 10.5 : 12, theme.text, 'center', 750, haloCol());
 
-      // Kondensator
+      // Lupe: Modell der beiden Platten, links neben dem Elko
       const u = Uc();
       const qFrac = clamp(u / U_MAX, 0, 1);
+      const lensX1 = xR - G.ew / 2 - (sm ? 10 : 22);
+      const lensW = Math.min(sm ? 96 : 140, lensX1 - xC - 8);
+      const lensH = sm ? 64 : 92;
+      const lens: Rect = { x: lensX1 - lensW, y: yM - lensH / 2, w: lensW, h: lensH };
+      const mx = lens.x + lens.w / 2;
+      const half = lens.w / 2 - 8;
+      const lg = sm ? 9 : 14;
+      wire([[lens.x + lens.w, lens.y + 6], [xR - G.ew / 2, yM - G.eh + 8]], withAlpha(theme.muted, 0.7), 1);
+      wire([[lens.x + lens.w, lens.y + lens.h - 6], [xR - G.ew / 2, yM + G.eh - 8]], withAlpha(theme.muted, 0.7), 1);
+      g.fillStyle = theme.bg;
+      roundRect(g, lens.x, lens.y, lens.w, lens.h, 10);
+      g.fill();
+      g.strokeStyle = withAlpha(theme.muted, 0.6);
+      g.lineWidth = 1.2;
+      g.stroke();
       g.save();
       if (qFrac > 0.02) {
         g.shadowColor = withAlpha(blue(), 0.6 * qFrac);
         g.shadowBlur = 14 * qFrac;
       }
       const thickness = sm ? 4 : 6;
-      for (const [y, polarity] of [[yM - gap, red()], [yM + gap, blue()]] as const) {
+      for (const [y, polarity] of [[yM - lg, red()], [yM + lg, blue()]] as const) {
         const color = mixColor(wc, polarity, clamp(qFrac * 1.4, 0, 1));
         const metal = g.createLinearGradient(0, y - thickness / 2, 0, y + thickness / 2);
         metal.addColorStop(0, mixColor(color, theme.bg, 0.36));
         metal.addColorStop(1, color);
         g.fillStyle = metal;
-        roundRect(g, xR - plate, y - thickness / 2, plate * 2, thickness, 1.5);
+        roundRect(g, mx - half, y - thickness / 2, half * 2, thickness, 1.5);
         g.fill();
       }
       g.restore();
@@ -599,19 +549,19 @@ export default defineSimulation({
         g.lineWidth = 1;
         g.beginPath();
         for (let i = -2; i <= 2; i++) {
-          g.moveTo(xR + (i * plate) / 2.6, yM - gap + 3);
-          g.lineTo(xR + (i * plate) / 2.6, yM + gap - 3);
+          g.moveTo(mx + (i * half) / 2.6, yM - lg + 3);
+          g.lineTo(mx + (i * half) / 2.6, yM + lg - 3);
         }
         g.stroke();
       }
       // Ladungen auf den Platten (Anzahl ∝ U_C)
       const nq = Math.round(7 * qFrac);
       for (let i = 0; i < nq; i++) {
-        const xx = xR - plate + ((i + 0.5) * 2 * plate) / 7;
-        richText('+', xx, yM - gap - (sm ? 7 : 9), sm ? 10 : 12, red(), 'center', 800);
-        richText('−', xx, yM + gap + (sm ? 8 : 10), sm ? 10 : 12, blue(), 'center', 800);
+        const xx = mx - half + ((i + 0.5) * 2 * half) / 7;
+        richText('+', xx, yM - lg - (sm ? 10 : 14), sm ? 11 : 13, red(), 'center', 800);
+        richText('−', xx, yM + lg + (sm ? 11 : 15), sm ? 11 : 13, blue(), 'center', 800);
       }
-      richText(`C = ${n(p.C, 0)} µF`, xR - plate - 8, yM - gap - (sm ? 12 : 15), sm ? 10.5 : 12, theme.text, 'right', 750, haloCol());
+      richText(`C = ${n(p.C, 0)}\u00a0µF`, mx, lens.y + lens.h + (sm ? 11 : 14), sm ? 11 : 12, theme.text, 'center', 750, haloCol());
 
       // Elektronen (laufen gegen die technische Stromrichtung)
       const loop = loopFor(G, ch);
@@ -627,6 +577,15 @@ export default defineSimulation({
         g.arc(q.x, q.y, sm ? 2.4 : 2.9, 0, TAU);
         g.fill();
       }
+
+      // Bauteile liegen über den Leitungen und Ladungsträgern
+      const xRm = (G.resX0 + G.resX1) / 2;
+      resistorPart(g, xRm, yT, G.resX1 - G.resX0, sm ? 14 : 18, false, p.R * 1000, theme.dark, heat, `${n(p.R, 0)}\u00a0kΩ`);
+      richText(`R = ${n(p.R, 0)}\u00a0kΩ`, xRm, yT - G.resH / 2 - (sm ? 10 : 12), sm ? 11 : 12, theme.text, 'center', 750, haloCol());
+      symbolTag(g, xRm, yT + (sm ? 24 : 30), 'resistor', theme);
+      elkoPart(g, xR, yM, G.ew, G.eh * 2, theme.dark);
+      richText('+', xR - G.ew / 2 - 2, yM - G.eh - (sm ? 7 : 9), sm ? 13 : 14, red(), 'right', 800);
+      symbolTag(g, xR + G.ew / 2 + (sm ? 19 : 24), yM, 'capacitor', theme, Math.PI / 2);
 
       // Schalter
       const blade = ease2('blade', ch ? 0 : 1, 9);
@@ -654,14 +613,14 @@ export default defineSimulation({
       const c2s = sm ? 10 : 11;
       const c2Left = xC - 8 - richWidth(ctx.t('c2'), c2s, 750) >= xL + 8;
       if (c2Left) richText(ctx.t('c2'), xC - 8, y2, c2s, ch ? theme.muted : orange(), 'right', 750, haloCol());
-      else richText(ctx.t('c2'), xC + 7, y2 + (sm ? 12 : 14), c2s, ch ? theme.muted : orange(), 'left', 750, haloCol());
-      if (!sm && !ctx.locked) richText(`(${ctx.t('tapHint')})`, (xC + xP) / 2, y2 + (c2Left ? 16 : 30), 10, theme.muted, 'center', 600, haloCol());
+      else richText(ctx.t('c2'), xC + 7, yB - (sm ? 12 : 16), c2s, ch ? theme.muted : orange(), 'left', 750, haloCol());
+      if (!sm && !ctx.locked) richText(`(${ctx.t('tapHint')})`, (xC + xP) / 2, y2 + 16, 10, theme.muted, 'center', 600, haloCol());
 
       // Messwerte
       if (!ctx.hidden) {
         const s = sm ? 10.5 : 12;
-        pill(xR - plate - 6, yM + (sm ? 2 : 4), `U_C = ${fx(u, 2)} V`, blue(), 'right', s);
-        pill((G.resX0 + G.resX1) / 2, yT + G.resH / 2 + 8, `I = ${fmtI(I)}`, red(), 'center', s);
+        pill(mx, lens.y + lens.h + (sm ? 21 : 26), `U_C = ${fx(u, 2)} V`, blue(), 'center', s);
+        pill(xRm, yT + (sm ? 39 : 48), `I = ${fmtI(I)}`, red(), 'center', s);
       }
       // technische Stromrichtung
       if (Math.abs(I) > I0max * 0.02) {
@@ -675,7 +634,6 @@ export default defineSimulation({
         const lw2 = richText(ctx.t('electrons'), r.x + r.w - 14, ly, sm ? 10 : 10.5, theme.muted, 'right', 600);
         node(r.x + r.w - 22 - lw2, ly, ec, sm ? 2.4 : 2.9);
       }
-      drawParts({ x: R.x, y: r.y + r.h, w: R.w, h: shelf });
       g.restore();
     }
 
@@ -811,7 +769,10 @@ export default defineSimulation({
         richText(lab, X(tc) + 6, A.y + 9, fs, orange(), 'left', 750, haloCol());
         if (!ctx.hidden && showPct && Math.abs(v0 - vEnd) > 1e-12) {
           const pctLab = `${n(Math.round(pct * 100), 0)} %`;
-          if (p.half) {
+          if (kind === 'I') {
+            // in die freie Diagrammhälfte jenseits der Nulllinie, rechts neben die Tangente
+            richText(pctLab, Math.max(X(tc) + 8, X(tc * 1.25) + 6), Y(0) + (v0 > 0 ? 11 : -8), fs, orange(), 'left', 750, haloCol());
+          } else if (p.half) {
             // Mit Halbwertszeit-Linien: rechts neben die Linie bei 2 t½ und auf die Seite,
             // von der sich die Kurve wegbewegt (dort ist das Feld frei)
             const xh = Math.max(X(tc) + 8, X(2 * halfLife(tc)) + 6);

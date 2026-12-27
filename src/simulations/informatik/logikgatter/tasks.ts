@@ -374,7 +374,7 @@ export function makeTask(n: number): GateTask {
         material: { type: 'formula', lines: [gateInfo(g.id).formula] },
         options: null,
         answer: k,
-        solution: T(`${g.steps.map((x) => x.de).join(' ')}. ${g.why.de} Das sind ${k} NAND.`, `${g.steps.map((x) => x.en).join(' ')}. ${g.why.en} That makes ${k} NAND.`),
+        solution: T(`${g.steps.map((x) => x.de).join('; ')}. ${g.why.de} Das sind ${k} NAND.`, `${g.steps.map((x) => x.en).join('; ')}. ${g.why.en} That makes ${k} NAND.`),
       };
     }
   }
