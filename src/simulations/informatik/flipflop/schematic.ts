@@ -121,8 +121,11 @@ export function drawLatch(v: View, r: Rect, d: LatchDrawing): void {
 
   // Beschriftungen abseits der Leitungen
   const word = (name: string) => v.tr(name === 'S' || name === SN ? 'wordSet' : 'wordReset');
-  text(v, word(names.upper), P(2, 26).x, P(2, 26).y, { size: 12, color: th.muted });
-  text(v, word(names.lower), P(2, 214).x, P(2, 214).y, { size: 12, color: th.muted });
+  // Verdeckt ohne Wirkung: Oft ist gerade danach gefragt
+  if (!veil) {
+    text(v, word(names.upper), P(2, 26).x, P(2, 26).y, { size: 12, color: th.muted });
+    text(v, word(names.lower), P(2, 214).x, P(2, 214).y, { size: 12, color: th.muted });
+  }
   const [du, dl] = delaysOf(d.speed ?? 'gleich');
   const delay = (k: number) => v.tr(k === 1 ? 'delayOne' : 'delayTwo');
   text(v, delay(du), P(172, 26).x, P(172, 26).y, { size: 11.5, color: th.muted, align: 'center', weight: du === 2 ? 700 : 400 });

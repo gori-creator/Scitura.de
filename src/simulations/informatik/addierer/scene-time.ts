@@ -117,10 +117,10 @@ function drawBars(v: View, r: Rect, s: TimeState): void {
     const d = longestPath(width, first);
     const active = width === n;
     const w = ((r.w - labelW - valueW) * d) / max;
-    text(v, `${width} Bit`, r.x + labelW - 8, y + rh / 2 + 1, { size: 12, weight: active ? 700 : 400, align: 'right', base: 'middle' });
+    text(v, `${width} ${v.lang === 'de' ? 'Bit' : 'bit'}`, r.x + labelW - 8, y + rh / 2 + 1, { size: 12, weight: active ? 700 : 400, align: 'right', base: 'middle' });
     g.fillStyle = withAlpha(v.th.series[active ? 4 : 0]!, active ? 0.85 : 0.45);
     g.fillRect(r.x + labelW, y + 3, w, rh - 6);
-    text(v, String(d), r.x + labelW + w + 6, y + rh / 2 + 1, { size: 12, mono: true, weight: active ? 700 : 400, base: 'middle' });
+    text(v, v.hidden ? '?' : String(d), r.x + labelW + w + 6, y + rh / 2 + 1, { size: 12, mono: true, weight: active ? 700 : 400, base: 'middle' });
   });
 }
 
@@ -129,8 +129,9 @@ export function drawTimeView(v: View, r: Rect, s: TimeState): void {
   const { spec } = s.tl.net;
   const depth = depthOf(spec);
   const done = settleTime(s.tl);
-  const nowText = v.hidden ? v.tr('timeAsk') : v.tr('settle', { t: done, max: depth.max });
-  const why = v.tr(spec.first === 'halb' ? 'pathHalf' : 'pathFull', { n: spec.n, m: depth.max });
+  const nowText = v.hidden ? v.tr(v.blocked ? 'locked' : 'timeAsk') : v.tr('settle', { t: done, max: depth.max });
+  // Verdeckt nennt weder die Begründung noch der Balken den längsten Weg
+  const why = v.hidden ? v.tr('pathAsk') : v.tr(spec.first === 'halb' ? 'pathHalf' : 'pathFull', { n: spec.n, m: depth.max });
 
   if (v.compact) {
     const w = r.w - 2 * pad;

@@ -177,7 +177,7 @@ function drawFlagTable(v: View, r: Rect, s: OverState, f: Flags): number {
   const labelW = 62;
   const cw = (r.w - labelW) / 2;
   const h = 30;
-  text(v, v.tr(s.n <= 5 ? 'tableHead' : 'tableHeadHex'), r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
+  text(v, v.tr(v.hidden ? 'tableHeadAsk' : s.n <= 5 ? 'tableHead' : 'tableHeadHex'), r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
   const y0 = r.y + 18;
   text(v, 'Overflow 0', r.x + labelW + cw / 2, y0 + 12, { size: 12, weight: 700, align: 'center' });
   text(v, 'Overflow 1', r.x + labelW + cw * 1.5, y0 + 12, { size: 12, weight: 700, align: 'center' });
@@ -188,9 +188,10 @@ function drawFlagTable(v: View, r: Rect, s: OverState, f: Flags): number {
       const ex = flagExample(c, o, s.n);
       const br = { x: r.x + labelW + col * cw + 2, y, w: cw - 4, h };
       const hex = (x: number) => x.toString(16).toUpperCase().padStart(Math.ceil(s.n / 4), '0');
-      const label = s.n <= 5 ? `${bits(ex.a, s.n)} + ${bits(ex.b, s.n)}` : `${hex(ex.a)} + ${hex(ex.b)}`;
+      // Verdeckt: Die Beispiele sind oft genau die gefragte Rechnung
+      const label = v.hidden ? '?' : s.n <= 5 ? `${bits(ex.a, s.n)} + ${bits(ex.b, s.n)}` : `${hex(ex.a)} + ${hex(ex.b)}`;
       chip(v, br, label, { active: !v.hidden && f.carry === c && f.overflow === o, mono: true, size: 12.5 });
-      v.hit(`f${Number(c)}${Number(o)}`, br, v.tr('kExample', { c: Number(c), o: Number(o) }));
+      if (!v.hidden) v.hit(`f${Number(c)}${Number(o)}`, br, v.tr('kExample', { c: Number(c), o: Number(o) }));
     });
   });
   return 18 + 18 + 2 * (h + 4);
@@ -215,7 +216,7 @@ export function drawOverView(v: View, r: Rect, s: OverState): void {
   py += drawColumnGrid(v, { x: px, y: py, w: pw, h: 200 }, f.add, s.n, { signed: s.signed, current: false }) + 4;
   drawFlagChips(v, { x: px, y: py, w: pw, h: 32 }, f);
   py += 40;
-  if (v.hidden) py += paragraph(v, v.tr('overHidden'), px, py, pw, { size: 13.5, maxLines: 3 }) + 8;
+  if (v.hidden) py += paragraph(v, v.tr(v.blocked ? 'locked' : 'overHidden'), px, py, pw, { size: 13.5, maxLines: 3 }) + 8;
   else {
     const order = s.signed ? [true, false] : [false, true];
     order.forEach((signed, i) => {

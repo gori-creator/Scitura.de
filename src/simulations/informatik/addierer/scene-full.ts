@@ -196,7 +196,8 @@ export function drawFullView(v: View, r: Rect, s: FullState): void {
   const steps = v.hidden
     ? v.tr('fullAsk')
     : v.tr('fullSteps', { a, b, s1: res.first.s, c1: res.first.c, cin, s: res.s, c2: res.second.c, c: res.c, n1: c1, n2: c2, in: carrySym(v.lang, 'in'), out: carrySym(v.lang, 'out'), S: sumSym(v.lang) });
-  const tip = v.tr('neverBoth', { n1: c1, n2: c2 });
+  // Der Merksatz beantwortet, was verdeckt gefragt ist
+  const tip = v.hidden ? '' : v.tr('neverBoth', { n1: c1, n2: c2 });
 
   if (v.compact) {
     const w = r.w - 2 * pad;
@@ -211,7 +212,7 @@ export function drawFullView(v: View, r: Rect, s: FullState): void {
     y += drawTable(v, { x, y, w, h: 9 * 22 }, table(v), rowOf([a, b, cin]), rowLabel) + 6;
     y += paragraph(v, steps, x, y, w, { size: 12.5, maxLines: 5 }) + 4;
     const free = r.y + r.h - pad - y;
-    if (free > 36) paragraph(v, tip, x, y, w, { size: 12, color: v.th.muted, maxLines: Math.floor(free / 16) });
+    if (tip && free > 36) paragraph(v, tip, x, y, w, { size: 12, color: v.th.muted, maxLines: Math.floor(free / 16) });
     return;
   }
 
@@ -229,7 +230,7 @@ export function drawFullView(v: View, r: Rect, s: FullState): void {
   text(v, eq, lx + lw / 2, y + 22, { size: 23, mono: true, weight: 700, align: 'center' });
   y += 34;
   y += paragraph(v, steps, lx, y, lw, { size: 13, maxLines: 3, align: 'center' }) + 2;
-  paragraph(v, tip, lx, y, lw, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - y) / 16)), align: 'center' });
+  if (tip) paragraph(v, tip, lx, y, lw, { size: 12, color: v.th.muted, maxLines: Math.max(1, Math.floor((bottom - y) / 16)), align: 'center' });
 
   const rx = right.x + 12;
   const rw = right.w - 24;

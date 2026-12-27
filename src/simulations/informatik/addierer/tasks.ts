@@ -178,7 +178,7 @@ function overflow(r: Rand) {
   const y = wantOver ? int(r, max - x + 1, max) : int(r, 0, max - x);
   const res = ripple({ n, first: 'voll' }, { x, y, cin: 0 });
   return {
-    question: T(`Passt die Summe in ein ${n}-Bit-Ergebnis?`, `Does the sum fit into a ${n}-bit result?`),
+    question: T(`Passt die Summe in ein ${n}-Bit-Ergebnis?`, `Does the sum fit into ${n === 8 ? 'an' : 'a'} ${n}-bit result?`),
     material: { type: 'sum' as const, n, x, y },
     options: [T('Ja, ohne Überlauf', 'Yes, no overflow'), T('Nein, Überlauf', 'No, overflow')],
     answer: res.overflow ? 1 : 0,
@@ -196,7 +196,7 @@ function gates(r: Rand) {
   return {
     question: T(
       `Ein ${n}-Bit-Addierwerk hat ${first === 'halb' ? 'an Stelle 0 einen Halbaddierer und sonst Volladdierer' : 'nur Volladdierer'}. Halbaddierer: 2 Gatter, Volladdierer: 5 Gatter. Wie viele Gatter sind es?`,
-      `An ${n}-bit adder has ${first === 'halb' ? 'a half adder at position 0 and full adders elsewhere' : 'full adders only'}. Half adder: 2 gates, full adder: 5 gates. How many gates are there?`,
+      `${n === 8 ? 'An' : 'A'} ${n}-bit adder has ${first === 'halb' ? 'a half adder at position 0 and full adders elsewhere' : 'full adders only'}. Half adder: 2 gates, full adder: 5 gates. How many gates are there?`,
     ),
     material: { type: 'chain' as const, n, first },
     options: null,

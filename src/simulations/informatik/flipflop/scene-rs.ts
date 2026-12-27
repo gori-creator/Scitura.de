@@ -27,9 +27,9 @@ export function rsTime(res: Settled, t: number): number {
 }
 
 /** Satz zum augenblicklichen Zustand (auch für Bildschirmleser). */
-export function rsSentence(v: Pick<View, 'tr' | 'hidden'>, s: RsState): string {
+export function rsSentence(v: Pick<View, 'tr' | 'hidden' | 'blocked'>, s: RsState): string {
   if (!s.power) return v.tr('rsOff');
-  if (v.hidden) return v.tr('rsAsk');
+  if (v.hidden) return v.tr(v.blocked ? 'locked' : 'rsAsk');
   const res = rsResult(s);
   if (res.unknown) return v.tr('rsUnknown');
   const t = rsTime(res, s.t);
@@ -112,7 +112,7 @@ export function drawRsView(v: View, r: Rect, s: RsState): void {
   const pad = 8;
   const res = rsResult(s);
   const t = rsTime(res, s.t);
-  const last = res.osc ? res.trace.length - 1 : Math.max(res.t, 2);
+  const last = v.hidden ? 2 : res.osc ? res.trace.length - 1 : Math.max(res.t, 2);
   const kinds = (cr: Rect) =>
     chipRow(v, cr, [
       { id: 'g-nor', label: v.tr('norName'), active: s.kind === 'nor' },

@@ -240,6 +240,8 @@ export default defineSimulation({
     let keySig = '';
     let playing = false;
     let acc = 0;
+    /** Verdeckt weitergehen wollen: Die Ansicht sagt, warum nichts passiert. */
+    let blocked = false;
     let history: number[] = [];
     let powerUps = 0;
 
@@ -291,6 +293,15 @@ export default defineSimulation({
       playing = false;
       ctx.clock.pause();
     }
+    /** Verdeckt laufen keine Schritte: anhalten und sagen, warum. */
+    function lock(): boolean {
+      if (!ctx.hidden) return false;
+      stop();
+      blocked = true;
+      ctx.announce(tr('locked'));
+      refresh();
+      return true;
+    }
     function play(): void {
       if (prefersReducedMotion()) {
         setTime(endTime());
@@ -323,7 +334,11 @@ export default defineSimulation({
       } else if ((changed.has('s') || changed.has('r')) && !changed.has('a')) {
         if (p.v) {
           ctx.set({ a: nextBefore(prev.g, prev.a, prev.s, prev.r) });
-          if (mode() === 'rs' && !changed.has('t')) play();
+          if (mode() === 'rs' && !changed.has('t')) {
+            // Verdeckt nichts abspielen, gleich ans Ende
+            if (ctx.hidden) ctx.set({ t: 40 });
+            else play();
+          }
         }
       }
       last = snap();
@@ -352,6 +367,8 @@ export default defineSimulation({
     }
 
     function tap(id: string): void {
+      if (/^t\d+$/.test(id) && lock()) return;
+      blocked = false;
       const [head, arg] = [id.split('-')[0]!, id.slice(id.indexOf('-') + 1)];
       if (id === 'sw-s') input({ s: !p.s });
       else if (id === 'sw-r') input({ r: !p.r });
@@ -405,6 +422,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -419,7 +437,7 @@ export default defineSimulation({
 
     /* ---------------- Anzeige ---------------- */
     function sentence(): string {
-      const v = { tr, hidden: ctx.hidden };
+      const v = { tr, hidden: ctx.hidden, blocked };
       const m = mode();
       if (m === 'rs') return rsSentence(v, rsState());
       if (m === 'verb') return forbiddenSentence(v, forbiddenState());
@@ -453,7 +471,7 @@ export default defineSimulation({
       ctx.readout('q', outputText());
       ctx.readout('note', m === 'ueben' ? null : sentence());
       const bits = m === 'reg' ? regWidth(p.n) : m === 'zahl' ? counterState().stages : m === 'ueben' ? 0 : m === 'takt' && p.ff !== 'rs' ? 0 : 1;
-      ctx.readout('count', bits ? `${bits} Bit` : null);
+      ctx.readout('count', bits ? tr('bits', { n: bits }) : null);
       ctx.readout('score', m === 'ueben' ? tr('rdTask', { k: score.right, n: score.total, s: score.streak }) : null);
     }
     function canvasLabel(): void {
@@ -476,6 +494,7 @@ export default defineSimulation({
         hit: (id, r, label) => hits.push({ id, r, label }),
         compact: surface.width < 560,
         hidden: ctx.hidden,
+        blocked,
         style: style(),
         image: (key) => ctx.images.get(key) ?? null,
       };
@@ -484,6 +503,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (source !== 'sim') blocked = false;
         if (source === 'input') {
           if (changed.has('n')) {
             const n = regWidth(p.n);
@@ -508,6 +528,8 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        if (['run', 'step', 'back', 'end'].includes(id) && lock()) return;
+        blocked = false;
         if (id === 'clk') {
           clockPulse();
         } else if (id === 'run') play();
@@ -537,6 +559,7 @@ export default defineSimulation({
           stop();
           return;
         }
+        if (lock()) return;
         if (!playing) {
           // Abspiel-Knopf der Seite: am Ende wieder von vorn
           playing = true;
@@ -556,7 +579,12 @@ export default defineSimulation({
           if (mode() === 'takt') ctx.announce(sentence());
         }
       },
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       resetTime() {
+        blocked = false;
         stop();
         setTime(0);
       },
