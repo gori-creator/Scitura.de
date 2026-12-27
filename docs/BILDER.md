@@ -8525,3 +8525,19 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 | `osmose` | `cucumber` | `src/assets/sims/osmose/gurke.webp` (aus `naehrstoffe/gurke.webp`) | 384 × 384 | Alltag: Gurkenscheiben mit Salz | gezeichnete Scheiben |
 | `osmose` | `bag` | `src/assets/sims/osmose/infusionsbeutel.webp` (aus `konzentration/infusionsbeutel.webp`) | 384 × 640 | Alltag: Infusion | gezeichneter Beutel |
 | `osmose` | `sea` | `src/assets/sims/osmose/meer.webp` (aus `treibhauseffekt/meer.webp`) | 480 × 320 | Alltag: Meerwasser (Hintergrund) | einfarbiger Hintergrund |
+
+## Biologie: Enzyme (`enzyme`, 27.12.2026)
+
+Übernommen aus vorhandenen Bildern (Prompts dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 202. Enzyme, Substrat, Wasserbad, Tüpfelplatte, Körperumriss und Kurven zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `enzyme` | `bench` | `src/assets/sims/enzyme/labortisch.webp` (aus `zellatmung-fotosynthese/labortisch.webp`) | 1600 × 1000 | Temperatur und Versuch: Hintergrund | gezeichneter Labortisch |
+| `enzyme` | `rack` | `src/assets/sims/enzyme/staender.webp` (aus `zellatmung-fotosynthese/staender.webp`) | 640 × 443 | Versuch: Reagenzglasständer | gezeichneter Ständer |
+| `enzyme` | `potato` | `src/assets/sims/enzyme/kartoffel.webp` (aus `naehrstoffe/kartoffel.webp`) | 384 × 384 | Versuch: Lebensmittel mit Stärke | gezeichnete Kartoffel |
+| `enzyme` | `bread` | `src/assets/sims/enzyme/brot.webp` (aus `naehrstoffe/brot.webp`) | 384 × 384 | Versuch: Lebensmittel mit Stärke | gezeichnete Brotscheibe |
+| `enzyme` | `milk` | `src/assets/sims/enzyme/milch.webp` (aus `kohlenhydrate/milch.webp`) | 384 × 384 | Schlüssel und Schloss: Milchzucker | gezeichnetes Glas Milch |
+| `enzyme` | `malt` | `src/assets/sims/enzyme/malz.webp` (aus `kohlenhydrate/malz.webp`) | 384 × 384 | Schlüssel und Schloss: Malzzucker | gezeichnete Körner |
+| `enzyme` | `sugar` | `src/assets/sims/enzyme/zuckerwuerfel.webp` (aus `kohlenhydrate/zuckerwuerfel.webp`) | 400 × 400 | Schlüssel und Schloss: Haushaltszucker | gezeichneter Würfel |
+| `enzyme` | `eggRaw` | `src/assets/sims/enzyme/eiklar.webp` (aus `proteine/eiklar.webp`) | 384 × 384 | Temperatur: Eiklar roh | gezeichnetes rohes Ei |
+| `enzyme` | `eggSet` | `src/assets/sims/enzyme/ei-gekocht.webp` (aus `proteine/ei-gekocht.webp`) | 384 × 384 | Temperatur: Eiklar gestockt | gezeichnetes gestocktes Ei |

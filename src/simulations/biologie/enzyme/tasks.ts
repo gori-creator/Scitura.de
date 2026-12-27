@@ -171,9 +171,9 @@ export function makeTask(n: number, level: Level): EnzTask {
     }
     case 'rgt': {
       const from = pick(r, [5, 10, 15, 20] as const);
-      const steps = from >= 20 ? pick(r, [1, 2] as const) : pick(r, [1, 2, 3] as const);
-      const to = Math.min(40, from + 10 * steps);
-      const k = (to - from) / 10;
+      const steps = from >= 15 ? pick(r, [1, 2] as const) : pick(r, [1, 2, 3] as const);
+      const to = from + 10 * steps;
+      const k: number = steps;
       const v0 = pick(r, [2, 3, 4, 5, 6, 8, 12, 15] as const);
       const down = r() < 0.35;
       const v1 = v0 * Math.pow(2, k);
@@ -181,7 +181,7 @@ export function makeTask(n: number, level: Level): EnzTask {
         ? L(`Ein Enzym setzt bei ${to} °C in einer Minute ${v1} mg Substrat um. Wie viel ist es etwa bei ${from} °C? Rechne mit der RGT-Regel: je 10 °C doppelt so schnell.`, `At ${to} °C an enzyme converts ${v1} mg of substrate per minute. About how much is it at ${from} °C? Use the rule of thumb: twice as fast per 10 °C.`)
         : L(`Ein Enzym setzt bei ${from} °C in einer Minute ${v0} mg Substrat um. Wie viel ist es etwa bei ${to} °C? Rechne mit der RGT-Regel: je 10 °C doppelt so schnell.`, `At ${from} °C an enzyme converts ${v0} mg of substrate per minute. About how much is it at ${to} °C? Use the rule of thumb: twice as fast per 10 °C.`);
       const f = Math.pow(2, k);
-      return numeric(q, down ? v0 : v1, 0.01, 'mg', down ? L(`${to - from} °C kälter: ${k}-mal halbieren, also durch ${f} teilen. ${v1} mg : ${f} = ${v0} mg.`, `${to - from} °C colder: halve ${k === 1 ? 'once' : k === 2 ? 'twice' : 'three times'}, i.e. divide by ${f}. ${v1} mg ÷ ${f} = ${v0} mg.`) : L(`${to - from} °C wärmer: ${k}-mal verdoppeln, also mal ${f}. ${v0} mg · ${f} = ${v1} mg. Das gilt nur, solange das Enzym gefaltet bleibt.`, `${to - from} °C warmer: double ${k === 1 ? 'once' : k === 2 ? 'twice' : 'three times'}, i.e. times ${f}. ${v0} mg · ${f} = ${v1} mg. This only holds as long as the enzyme stays folded.`), { from, to, v0, v1, down: down ? 1 : 0 });
+      return numeric(q, down ? v0 : v1, 0.01, 'mg', down ? L(`${to - from} °C kälter: ${k === 1 ? 'einmal' : `${k}-mal`} halbieren, also durch ${f} teilen. ${v1} mg : ${f} = ${v0} mg.`, `${to - from} °C colder: halve ${k === 1 ? 'once' : k === 2 ? 'twice' : 'three times'}, i.e. divide by ${f}. ${v1} mg ÷ ${f} = ${v0} mg.`) : L(`${to - from} °C wärmer: ${k === 1 ? 'einmal' : `${k}-mal`} verdoppeln, also mal ${f}. ${v0} mg · ${f} = ${v1} mg. Das gilt nur, solange das Enzym gefaltet bleibt.`, `${to - from} °C warmer: double ${k === 1 ? 'once' : k === 2 ? 'twice' : 'three times'}, i.e. times ${f}. ${v0} mg · ${f} = ${v1} mg. This only holds as long as the enzyme stays folded.`), { from, to, v0, v1, down: down ? 1 : 0 });
     }
     case 'vorher': {
       const hot = r() < 0.5;

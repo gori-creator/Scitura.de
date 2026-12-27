@@ -3,7 +3,7 @@
  * gefalteten und entfalteten Enzymen, Temperaturkurve mit ziehbarem Punkt.
  */
 import { roundRect, type Rect } from '../../../sim-core';
-import { bioColors, card, cardTitle, clipTo, label, paragraph } from '../../../sim-core/bio';
+import { bioColors, card, cardTitle, clipTo, label, measure, paragraph } from '../../../sim-core/bio';
 import { drawLabBench, drawTestTube, drawThermometer, mixColor } from '../../../sim-core/chem';
 import { chart, curve, frame, handle, legend, lineIcon, veil, type EnzView } from './common';
 import { drawEgg, drawWaterBath } from './lab';
@@ -108,13 +108,14 @@ export function drawTemp(v: EnzView, r: Rect, s: TempState): void {
     const w = info.w - 2 * inner - 2 * eggR - 14;
     const head = v.hide ? v.tr('tHeadHidden', { T: v.fmt.num(s.T, 0) }) : v.tr('tHead', { T: v.fmt.num(s.T, 0), p: v.fmt.num(percent, 0) });
     const y = cardTitle(v, { ...info, w: info.w - 2 * eggR - 10 }, head, v.th.series[1]!);
-    const extra = v.hide || s.pre === 'heiss' ? '' : ` ${v.tr('tFactor', { f: v.fmt.num(tempFactor(s.T, s.pre), 1) })}`;
+    const extra = v.hide || s.pre === 'heiss' || s.T === 20 ? '' : ` ${v.tr('tFactor', { f: v.fmt.num(tempFactor(s.T, s.pre), 1) })}`;
     paragraph(v, v.hide ? v.tr('tHidden') : tempWords(v, s) + extra, info.x + inner, y, w, { size: 13.5, maxH: info.y + info.h - y - 6 });
     const cooked = folded < 0.5;
     if (!v.hide) {
+      const ey = info.y + (info.h - 18) / 2 + 2;
       const cap = v.tr(cooked ? 'eggCooked' : 'eggRaw');
-      drawEgg(v, ex, info.y + (info.h - 18) / 2 + 2, eggR, cooked);
-      label(v, cap, info.x + info.w - 10, info.y + info.h - 13, { size: 12, align: 'right', color: v.th.muted });
+      drawEgg(v, ex, ey, eggR, cooked);
+      label(v, cap, Math.min(ex, info.x + info.w - 12 - measure(v, cap, 12) / 2), Math.min(info.y + info.h - 12, ey + eggR + 13), { size: 12, align: 'center', color: v.th.muted });
     }
   });
 }

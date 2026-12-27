@@ -153,7 +153,7 @@ export function drawTest(v: EnzView, r: Rect, s: TestState): void {
       const px = info.x + info.w - inner - 2 * picS - 8;
       food(v, 'potato', px, info.y + (info.h - 18 - picS) / 2 + 2, picS);
       food(v, 'bread', px + picS + 8, info.y + (info.h - 18 - picS) / 2 + 2, picS);
-      label(v, v.tr('vFood'), px + picS + 4, info.y + info.h - 14, { size: 12, align: 'center', color: v.th.muted });
+      label(v, v.tr('vFood'), px + picS + 4, info.y + (info.h - 18 + picS) / 2 + 12, { size: 12, align: 'center', color: v.th.muted });
     }
   });
 }

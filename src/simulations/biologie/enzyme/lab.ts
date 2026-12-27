@@ -179,10 +179,10 @@ export function drawSpotPlate(v: EnzView, r: Rect, cols: number, colors: readonl
   const cw = r.w / cols;
   const ch = r.h / rows;
   // unter jeder Mulde bleibt Platz für die Uhrzeit
-  const rad = Math.min(cw * 0.36, (ch - 17) * 0.44);
+  const rad = Math.min(cw * 0.36, (ch - 21) * 0.46);
   return colors.map((c, i) => {
     const x = r.x + cw * ((i % cols) + 0.5);
-    const y = r.y + ch * Math.floor(i / cols) + rad + 6;
+    const y = r.y + ch * Math.floor(i / cols) + rad + 4;
     const well = g.createRadialGradient(x - rad * 0.25, y - rad * 0.3, rad * 0.1, x, y, rad);
     well.addColorStop(0, mixColor(china, '#000000', 0.2));
     well.addColorStop(0.75, mixColor(china, '#000000', 0.1));
@@ -246,6 +246,19 @@ export function drawEgg(v: EnzView, x: number, y: number, R: number, cooked: boo
   const g = v.g;
   const dark = v.th.dark;
   const yolk = v.th.dark ? '#f0b440' : '#f2a91e';
+  // Foto: rohes Eiklar freigestellt, gekochtes Ei rund ausgeschnitten
+  const img = v.image(cooked ? 'eggSet' : 'eggRaw');
+  if (img && img.width > 0) {
+    g.save();
+    if (cooked) {
+      g.beginPath();
+      g.arc(x, y, R, 0, Math.PI * 2);
+      g.clip();
+    }
+    g.drawImage(img, x - R, y - R, 2 * R, 2 * R);
+    g.restore();
+    return;
+  }
   g.save();
   g.translate(x, y);
   if (cooked) {
@@ -290,5 +303,56 @@ export function drawEgg(v: EnzView, x: number, y: number, R: number, cooked: boo
   g.beginPath();
   g.ellipse(R * 0.05, -R * 0.02, yr, yr * 0.8, 0, 0, Math.PI * 2);
   g.fill();
+  g.restore();
+}
+
+/** Lebensmittel, in dem der Zucker vorkommt: Foto oder Zeichnung (Quadrat mit Kante s) */
+export function drawSource(v: EnzView, sub: 'lactose' | 'maltose' | 'saccharose', x: number, y: number, s: number): void {
+  const g = v.g;
+  const img = v.image(sub === 'lactose' ? 'milk' : sub === 'maltose' ? 'malt' : 'sugar');
+  if (img && img.width > 0) {
+    const k = Math.min(s / img.width, s / img.height);
+    g.drawImage(img, x + (s - img.width * k) / 2, y + (s - img.height * k) / 2, img.width * k, img.height * k);
+    return;
+  }
+  g.save();
+  g.strokeStyle = v.th.muted;
+  g.lineWidth = 1.5;
+  if (sub === 'lactose') {
+    // Glas Milch
+    const at = (t: number): number => s * (0.24 + 0.05 * t);
+    g.fillStyle = '#fbfaf5';
+    g.beginPath();
+    g.moveTo(x + at(0.25), y + s * 0.27);
+    g.lineTo(x + s - at(0.25), y + s * 0.27);
+    g.lineTo(x + s - at(1), y + s * 0.92);
+    g.lineTo(x + at(1), y + s * 0.92);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(x + at(0), y + s * 0.08);
+    g.lineTo(x + at(1), y + s * 0.94);
+    g.lineTo(x + s - at(1), y + s * 0.94);
+    g.lineTo(x + s - at(0), y + s * 0.08);
+    g.stroke();
+  } else if (sub === 'maltose') {
+    // Malzkörner
+    for (const [a, b, rot] of [[0.3, 0.72, 0.3], [0.52, 0.76, -0.4], [0.72, 0.7, 0.6], [0.42, 0.55, -0.2], [0.62, 0.52, 0.5], [0.52, 0.36, 0.1]] as const) {
+      const cx = x + a * s;
+      const cy = y + b * s;
+      const gr = g.createRadialGradient(cx - s * 0.03, cy - s * 0.03, 0, cx, cy, s * 0.15);
+      gr.addColorStop(0, '#edc988');
+      gr.addColorStop(1, '#a8732f');
+      g.fillStyle = gr;
+      g.beginPath();
+      g.ellipse(cx, cy, s * 0.15, s * 0.08, rot, 0, Math.PI * 2);
+      g.fill();
+    }
+  } else {
+    g.fillStyle = '#f6f7f9';
+    roundRect(g, x + s * 0.18, y + s * 0.18, s * 0.64, s * 0.64, s * 0.06);
+    g.fill();
+    g.stroke();
+  }
   g.restore();
 }

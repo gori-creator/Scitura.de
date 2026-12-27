@@ -6,6 +6,7 @@ import type { Rect } from '../../../sim-core';
 import { card, cardTitle, label, paragraph } from '../../../sim-core/bio';
 import { chip, fit, fluidCard, frame, legend, type EnzView, type LegendItem } from './common';
 import { fits, POCKET, STEP_AT, stepOf, SUBSTRATES, type SubstrateId } from './model';
+import { drawSource } from './lab';
 import { drawEnzyme, drawSubstrate, drawUnit, drawWater, pocketAt, pocketColor, UNIT } from './shapes';
 
 export interface ModelState {
@@ -134,7 +135,15 @@ export function drawModel(v: EnzView, r: Rect, s: ModelState): void {
   const box: Rect = { x: x0, y: side.y + side.h - inner - boxH, w, h: boxH };
   const text = v.hide ? v.tr('mHidden') : v.tr(ok ? `fit${step}${s.induced ? 'i' : ''}` : `no${step === 3 ? 3 : step ? 1 : 0}`);
   y += paragraph(v, text, x0, y, w, { size: 14, maxH: Math.max(40, box.y - y - (f.narrow ? 6 : 64)) }) + 8;
-  if (!f.narrow) paragraph(v, v.tr('mScale'), x0, y, w, { size: 12.5, color: v.th.muted, maxH: box.y - y - 6 });
+  if (!f.narrow) y += paragraph(v, v.tr('mScale'), x0, y, w, { size: 12.5, color: v.th.muted, maxH: box.y - y - 6 }) + 8;
+  // Wo der Zucker vorkommt
+  const pic = Math.min(f.narrow ? 54 : 96, box.y - y - 10);
+  if (pic >= 34) {
+    const py = box.y - pic - 6;
+    drawSource(v, s.sub, x0 + 2, py, pic);
+    const capH = f.narrow ? 18 : 36;
+    paragraph(v, v.tr(`src_${s.sub}`), x0 + pic + 14, py + (pic - capH) / 2, w - pic - 16, { size: 12.5, color: v.th.muted, maxH: pic, lineHeight: 17 });
+  }
   v.g.save();
   chip(v, box, '', false, v.th.series[2]!);
   v.g.restore();
