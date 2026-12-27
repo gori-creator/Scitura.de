@@ -69,7 +69,7 @@ function drawCopies(v: View, x: number, y: number, w: number, s: BackupState, ru
     const ph = h - 68;
     drawTile(v, { x: cell.x + (cw - Math.min(cw - 12, ph * 1.4)) / 2, y: cell.y + 6, w: Math.min(cw - 12, ph * 1.4), h: ph }, COPY_PHOTO[c.id]);
     fitted(v, v.t(COPY_NAME[c.id]), cell.x + cw / 2, cell.y + h - 50, cw - 8, { size: 14, weight: 700, align: 'center' });
-    const files = hit ? v.t(L('✗ weg', '✗ gone')) : v.t(L('{n} {n|Datei|Dateien}', '{n} {n|file|files}'), { n: c.files.length });
+    const files = hit ? v.t(L('✗ weg', '✗ gone')) : v.t(L('{n} {n|Datei|Dateien}', '{n} {n|file|files}'), { n: s.hidden && c.id !== 'laptop' ? '?' : c.files.length });
     fitted(v, files, cell.x + cw / 2, cell.y + h - 31, cw - 8, { size: 13, weight: 700, align: 'center', color: hit ? col : v.th.text });
     const where = c.id === 'online' ? v.t(L('außer Haus', 'off site')) : c.id === 'laptop' ? v.t(L('Original', 'original')) : c.connected ? v.t(L('angeschlossen', 'connected')) : v.t(L('abgezogen', 'unplugged'));
     fitted(v, where, cell.x + cw / 2, cell.y + h - 13, cw - 8, { size: 12, align: 'center', color: v.th.muted });

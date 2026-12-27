@@ -1,6 +1,6 @@
 import { defineSimulation, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import { type View } from './common';
-import { ADDRESSES, INCIDENTS, MALWARE, MESSAGES, PROVIDERS, SENDERS, SITUATIONS } from './data';
+import { ADDRESSES, GOALS, INCIDENTS, MALWARE, MESSAGES, PROVIDERS, SENDERS, SITUATIONS } from './data';
 import { backupRun, clampInt, DAYS, EVENT_IDS, parseAddress, parseGoals, parseMarks, STRATEGY_IDS, txt as L, type EventId, type GoalId, type Judgement, type StrategyId } from './model';
 import { fill } from '../../../sim-core/info';
 import { PRESETS } from './presets';
@@ -231,13 +231,13 @@ export default defineSimulation({
         }
         const c = ADDRESSES[s.index - 1]!;
         const domain = parseAddress(c.url).domain;
-        return `${domain} (${t(domain === PROVIDERS[c.provider].domain ? L('passt', 'matches') : L('fremd', 'foreign'))})`;
+        return `${domain} (${t(domain === PROVIDERS[c.provider].domain ? L('passt', 'matches') : L('fremd', 'does not match'))})`;
       }
       if (m === 'nachricht') {
         const msg = MESSAGES[message() - 1]!;
         return messageState().judgement || p.au || veiled() ? t(msg.fraud ? L('Betrug', 'fraud') : L('echt', 'genuine')) : null;
       }
-      if (m === 'ziele') return p.pr === '1' || veiled() ? INCIDENTS[goalState().index - 1]!.yes.map((g: GoalId) => g.toUpperCase()).join(', ') : null;
+      if (m === 'ziele') return p.pr === '1' || veiled() ? INCIDENTS[goalState().index - 1]!.yes.map((g: GoalId) => t(GOALS[g].name)).join(', ') : null;
       if (m === 'backup' && p.bx === 'sicher') {
         const s = backupState();
         if (s.step < BACKUP_STEPS && !veiled()) return null;
@@ -390,7 +390,13 @@ export default defineSimulation({
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange(hidden) {
+        // Aufgedeckt: die Auflösung zeigen, sonst fehlt das Ergebnis noch
+        if (!hidden && mode() === 'nachricht') ctx.set({ au: true });
+        if (!hidden && mode() === 'ziele') ctx.set({ pr: '1' });
+        if (!hidden && hasSteps(p)) ctx.set({ st: String(length()) });
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

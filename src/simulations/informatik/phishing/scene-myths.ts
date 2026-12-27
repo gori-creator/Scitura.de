@@ -55,7 +55,7 @@ export function mythExamples(v: Pick<View, 't'>, which: number): MythExample[] {
       const bad = 'https://musterbank.example.konto-pruefen.test/';
       return [
         { title: v.t(L('Mit Schloss und richtiger Domain', 'With padlock and right domain')), body: `${good}\n${v.t(L('Domain', 'Domain'))}: ${parseAddress(good).domain}`, ok: parseAddress(good).domain === bank, mono: true },
-        { title: v.t(L('Mit Schloss und fremder Domain', 'With padlock and foreign domain')), body: `${bad}\n${v.t(L('Domain', 'Domain'))}: ${parseAddress(bad).domain}`, ok: parseAddress(bad).domain === bank, mono: true },
+        { title: v.t(L('Mit Schloss und fremder Domain', 'With padlock and wrong domain')), body: `${bad}\n${v.t(L('Domain', 'Domain'))}: ${parseAddress(bad).domain}`, ok: parseAddress(bad).domain === bank, mono: true },
       ];
     }
     case 3:
@@ -135,7 +135,7 @@ export function drawMyths(v: View, r: Rect, which: number, hidden = false): void
     v.hit(`ir${i}`, cell, v.t(MYTH_CLAIMS[i - 1]!));
   }
   y += Math.ceil(MYTHS / cols) * (ch + 6) + 4;
-  y += banner(v, x, y, w, `${v.t(L('Behauptung', 'Claim'))}: ${v.t(MYTH_CLAIMS[which - 1]!)}`, 'bad') + 8;
+  y += banner(v, x, y, w, `${v.t(L('Behauptung', 'Claim'))}: ${v.t(MYTH_CLAIMS[which - 1]!)}`, hidden ? 'info' : 'bad') + 8;
 
   const list = mythExamples(v, which);
   const ew = wide ? (w - 8) / 2 : w;

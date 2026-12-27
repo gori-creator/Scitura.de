@@ -156,7 +156,7 @@ export function drawXor(v: View, r: Rect, s: XorState): void {
     const add = addRows(s.a, s.b);
     rows.push(
       { label: v.tr('xCarry'), note: v.tr('xCarryNote'), bits: add.carry, accent: th.series[1]!, hidden: s.hidden, dim: true },
-      { label: v.tr('xSum'), note: s.hidden ? v.tr('xLater') : fill(v.tr('xSumNote'), { a: s.a, b: s.b, s: add.total, x: c }), bits: add.sum, accent: th.series[1]!, hidden: s.hidden, dim: true },
+      { label: v.tr('xSum'), note: s.hidden ? v.tr('xLater') : fill(v.tr(add.total > 255 ? 'xSumOver' : 'xSumNote'), { a: s.a, b: s.b, s: add.total, x: c }), bits: add.sum, accent: th.series[1]!, hidden: s.hidden, dim: true },
     );
   }
 
@@ -191,7 +191,7 @@ export function drawXor(v: View, r: Rect, s: XorState): void {
     lamp(v, { x, y: r.y + pad + 30 + th1, w, h: lh }, a, b, lampC);
     const ty = r.y + pad + 40 + th1 + lh;
     const th2 = r.y + r.h - pad - ty;
-    if (th2 > 90) drawTile(v, { x, y: ty, w, h: th2 }, 'schalter', v.tr('xPhoto'));
+    if (th2 > 90) drawTile(v, { x, y: ty, w, h: th2 }, 'schalter', s.hidden ? '' : v.tr('xPhoto'));
   } else {
     const y = left.y + rows.length * rowH + 8;
     heading(v, column, left.x, y + 10);
@@ -201,8 +201,8 @@ export function drawXor(v: View, r: Rect, s: XorState): void {
     lamp(v, { x: left.x + half + 8, y: y + 16, w: half, h }, a, b, lampC);
     const ty = y + 16 + h + 8;
     const th2 = r.y + r.h - pad - ty;
-    if (th2 > 90) drawTile(v, { x: left.x, y: ty, w: left.w, h: th2 }, 'schalter', v.tr('xPhoto'));
-    else if (th2 > 30) paragraph(v, v.tr('xPhoto'), left.x, ty, left.w, { size: 12, color: th.muted, maxLines: 2 });
+    if (th2 > 90) drawTile(v, { x: left.x, y: ty, w: left.w, h: th2 }, 'schalter', s.hidden ? '' : v.tr('xPhoto'));
+    else if (th2 > 30 && !s.hidden) paragraph(v, v.tr('xPhoto'), left.x, ty, left.w, { size: 12, color: th.muted, maxLines: 2 });
   }
 }
 

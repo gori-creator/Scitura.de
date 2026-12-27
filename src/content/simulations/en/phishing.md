@@ -138,7 +138,7 @@ The part before the `@` is only user information. The computer is `konto-hilfe.t
 
 <details><summary>Show solution</summary>
 
-Foreign mobile number, money demand, time pressure and a link to `sonnenp0st.example` with a zero. It is fraud. The typo in the German original stands out but proves nothing alone.
+Unknown mobile number, money demand, time pressure and a link to `sonnenp0st.example` with a zero. It is fraud. The typo “handeling” stands out but proves nothing alone.
 
 </details>
 
@@ -158,7 +158,7 @@ On the morning of day 12 there are 11 files. The last backup was on Sunday, day 
 
 </details>
 
-**Task 6.** You entered your password on a foreign page. Order: change the password, tell an adult, wait.
+**Task 6.** You entered your password on a fake page. Order: change the password, tell an adult, wait.
 
 <details><summary>Show solution</summary>
 

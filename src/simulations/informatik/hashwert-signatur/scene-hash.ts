@@ -17,20 +17,26 @@ export interface HashState {
   hidden: boolean;
 }
 
-export function hashMessage(v: Pick<View, 'tr' | 'lang'>, s: HashState): { text: string; tone: Tone } {
+/** Unterscheiden sich die Texte in genau einem Zeichen? */
+export function oneCharApart(a: string, b: string): boolean {
+  const [x, y] = [[...a], [...b]];
+  return x.length === y.length && x.filter((c, i) => c !== y[i]).length === 1;
+}
+
+export function hashMessage(v: Pick<View, 'tr' | 'lang' | 'fmt'>, s: HashState): { text: string; tone: Tone } {
   if (s.part === 'weg') return { text: v.tr('hWayMsg', { n: hashTrace(s.a).steps.length, k: s.bits }), tone: 'info' };
   if (s.part === 'rueck') {
-    if (!s.tried) return { text: v.tr('hRevAsk'), tone: 'info' };
+    if (!s.tried) return { text: v.tr(s.hidden ? 'hRevAskHidden' : 'hRevAsk'), tone: 'info' };
     if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
     const r = reverse(s.a, 16);
-    return { text: v.tr('hRevDone', { n: r.tries, f: r.found }), tone: 'no' };
+    return { text: v.tr('hRevDone', { n: v.fmt.num(r.tries), f: r.found }), tone: 'no' };
   }
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const x = toyHash(s.a, s.bits);
   const y = toyHash(s.b, s.bits);
   if (s.a === s.b) return { text: v.tr('hSame'), tone: 'info' };
   const n = flipped(x, y, s.bits).length;
-  return n ? { text: v.tr('hFlips', { n, k: s.bits }), tone: 'ok' } : { text: v.tr('hCollide'), tone: 'no' };
+  return n ? { text: v.tr(oneCharApart(s.a, s.b) ? 'hFlips' : 'hDiffer', { n, k: s.bits }), tone: 'ok' } : { text: v.tr('hCollide'), tone: 'no' };
 }
 
 /** Ein Block: Beschriftung, Text, Hashwert in Hex und Bits. Gibt die Höhe zurück. */
@@ -145,7 +151,7 @@ function drawReverse(v: View, r: Rect, s: HashState): void {
   text(v, v.tr('hRevUnknown'), x + w - 14, y + 54, { size: 16, weight: 700, align: 'right', color: v.th.muted });
   y += 90;
   if (!s.tried) {
-    y += banner(v, x, y, w, v.tr('hRevAsk'), 'info') + 10;
+    y += banner(v, x, y, w, hashMessage(v, s).text, 'info') + 10;
   } else {
     const res = reverse(s.a, 16);
     text(v, v.tr('hRevTries'), x, y + 13, { size: 13, weight: 700, color: v.th.muted });
@@ -169,8 +175,8 @@ function drawReverse(v: View, r: Rect, s: HashState): void {
     y += banner(v, x, y, w, m.text, m.tone) + 8;
     if (!s.hidden) y += paragraph(v, v.tr('hRevOrig', { t: s.a }), x, y, w, { size: 13, color: v.th.muted, maxLines: 3 }) + 6;
   }
-  if (wide) drawTile(v, { x: r.w - 8 - side, y: 40, w: side, h: r.h - 48 }, 'mixer', v.tr('tileMixerBack'));
-  else if (r.h - y > 90) drawTile(v, { x, y, w, h: Math.min(200, r.h - y - 6) }, 'mixer', v.tr('tileMixerBack'));
+  if (wide) drawTile(v, { x: r.w - 8 - side, y: 40, w: side, h: r.h - 48 }, 'mixer', v.tr(s.hidden ? 'tileMixer' : 'tileMixerBack'));
+  else if (r.h - y > 90) drawTile(v, { x, y, w, h: Math.min(200, r.h - y - 6) }, 'mixer', v.tr(s.hidden ? 'tileMixer' : 'tileMixerBack'));
 }
 
 export function drawHash(v: View, r: Rect, s: HashState): void {

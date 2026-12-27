@@ -33,7 +33,7 @@ export const TRICKS: Record<TrickId, { title: Txt; why: Txt }> = {
   unterdomain: { title: L('Bekannter Name als Unterdomain', 'Known name as subdomain'), why: L('Der bekannte Name steht links. Unterdomains darf jeder selbst vergeben. Es zählt, was rechts direkt vor dem ersten Schrägstrich steht.', 'The familiar name is on the left. Anyone may name subdomains freely. What counts is what stands on the right, just before the first slash.') },
   pfad: { title: L('Bekannter Name im Pfad', 'Known name in the path'), why: L('Alles hinter dem ersten einzelnen Schrägstrich ist nur ein Pfad auf dem Rechner. Der Name dort beweist nichts.', 'Everything after the first single slash is only a path on the computer. A name there proves nothing.') },
   aehnlich: { title: L('Ähnliche Zeichen', 'Look-alike characters'), why: L('Zwei Zeichen sehen fast wie eines aus oder eine Ziffer wie ein Buchstabe, etwa „rn“ statt „m“ oder „0“ statt „o“. Lies Buchstabe für Buchstabe.', 'Two characters look like one, or a digit like a letter, such as “rn” for “m” or “0” for “o”. Read character by character.') },
-  strich: { title: L('Name mit Bindestrich und Zusatz', 'Name with hyphen and addition'), why: L('Mit Bindestrich entsteht eine ganz neue Domain. „musterbank-sicherheit“ ist nicht „musterbank“.', 'A hyphen makes a completely new domain. “musterbank-security” is not “musterbank”.') },
+  strich: { title: L('Name mit Bindestrich und Zusatz', 'Name with hyphen and addition'), why: L('Mit Bindestrich entsteht eine ganz neue Domain. „musterbank-sicherheit“ ist nicht „musterbank“.', 'A hyphen makes a completely new domain. “musterbank-sicherheit” is not “musterbank”.') },
   at: { title: L('Zeichen @ in der Adresse', 'An @ in the address'), why: L('Alles vor dem @ ist nur eine Angabe zum Benutzer. Der Rechner steht erst hinter dem @.', 'Everything before the @ is just user information. The computer name comes after the @.') },
   endung: { title: L('Andere Endung', 'Different ending'), why: L('Gleicher Name, andere Endung: Das ist eine andere Domain mit womöglich anderem Besitzer.', 'Same name, different ending: that is a different domain, possibly with a different owner.') },
   zahl: { title: L('Nur Zahlen statt Name', 'Numbers instead of a name'), why: L('Statt eines Namens steht eine Zahlenadresse da. Sie sagt nicht, wem der Rechner gehört. Große Anbieter schreiben so nicht.', 'Instead of a name there is a numeric address. It does not say who owns the computer. Large providers do not write like this.') },
@@ -72,7 +72,7 @@ export interface SenderCase {
 }
 
 export const SENDERS: SenderCase[] = [
-  { display: L('Musterbank Service', 'Sample Bank service'), address: 'service@konto-hilfe.test', provider: 'bank', why: L('Der Anzeigename ist frei wählbar. Die Adresse dahinter gehört zu einer fremden Domain.', 'The display name can be chosen freely. The address behind it belongs to a foreign domain.') },
+  { display: L('Musterbank Service', 'Sample Bank service'), address: 'service@konto-hilfe.test', provider: 'bank', why: L('Der Anzeigename ist frei wählbar. Die Adresse dahinter gehört zu einer fremden Domain.', 'The display name can be chosen freely. The address behind it belongs to a different domain.') },
   { display: L('Musterbank Service', 'Sample Bank service'), address: 'service@musterbank.example', provider: 'bank', why: L('Die Domain passt. Trotzdem beweist auch das nichts allein, weil sich Absender fälschen lassen. Bei Geld oder Passwort selbst prüfen.', 'The domain matches. Even so this proves nothing alone, because senders can be forged. With money or passwords, check yourself.') },
   { display: L('Schulleitung', 'Head teacher'), address: 'schulleitung.schulportal@freipost.test', provider: 'schule', why: L('Der Name des Schulportals steht vor dem @. Entscheidend ist, was hinter dem @ steht: ein freier Mailanbieter.', 'The school portal’s name is before the @. What counts is what follows the @: a free mail provider.') },
   { display: L('service@musterbank.example', 'service@musterbank.example'), address: 'info@post-liste.test', provider: 'bank', why: L('Sogar der Anzeigename kann wie eine Adresse aussehen. Die echte Adresse steht in den spitzen Klammern bzw. im Detailfeld.', 'Even the display name can look like an address. The real address is in the angle brackets or the details field.') },
@@ -117,7 +117,7 @@ export const MESSAGES: Message[] = [
       { role: 'text', text: L('Handeln Sie innerhalb von 2 Stunden.', 'Act within 2 hours.'), sign: 'druck', why: ok('Eine sehr kurze Frist soll verhindern, dass du nachfragst.', 'A very short deadline is meant to stop you from asking.') },
       { role: 'link', text: L('„Konto entsperren“', '“Unlock account”'), target: 'https://musterbank.example.konto-pruefen.test/login', sign: 'link', why: ok('Der Link führt zur Domain konto-pruefen.test.', 'The link leads to the domain konto-pruefen.test.') },
     ],
-    verdict: L('Betrug: fremde Domain bei Absender und Link, dazu Drohung und Zeitdruck. Ohne Rechtschreibfehler!', 'Fraud: foreign domain in sender and link, plus threat and time pressure. No spelling mistakes!'),
+    verdict: L('Betrug: fremde Domain bei Absender und Link, dazu Drohung und Zeitdruck. Ohne Rechtschreibfehler!', 'Fraud: wrong domain in sender and link, plus threat and time pressure. No spelling mistakes!'),
   },
   {
     id: 'paket',
@@ -128,11 +128,11 @@ export const MESSAGES: Message[] = [
     typos: true,
     parts: [
       { role: 'absender', text: L('Unbekannte Handynummer', 'Unknown mobile number'), sign: 'absender', why: ok('Ein Paketdienst schreibt nicht von einer beliebigen Privatnummer.', 'A parcel service does not text from a random private number.') },
-      { role: 'text', text: L('Ihr Paket wartet. Zahlen Sie 1,99 Euro Gebür.', 'Your parcel is waiting. Pay a 1.99 euro fee.'), sign: 'geld', why: ok('Kleine Beträge sollen harmlos wirken. Der Fehler „Gebür“ fällt auf, ist aber nicht der Beweis.', 'Small amounts are meant to look harmless. The typo stands out but is not the proof.') },
+      { role: 'text', text: L('Ihr Paket wartet. Zahlen Sie 1,99 Euro Gebür.', 'Your parcel is waiting. Pay a 1.99 euro handeling fee.'), sign: 'geld', why: ok('Kleine Beträge sollen harmlos wirken. Der Fehler „Gebür“ fällt auf, ist aber nicht der Beweis.', 'Small amounts are meant to look harmless. The typo “handeling” stands out but is not the proof.') },
       { role: 'text', text: L('Sonst geht es morgen zurück.', 'Otherwise it goes back tomorrow.'), sign: 'druck', why: ok('Frist und Verlust sollen zum schnellen Tippen verleiten.', 'A deadline and a loss tempt you to tap quickly.') },
       { role: 'link', text: L('„Gebühr bezahlen“', '“Pay fee”'), target: 'https://sonnenp0st.example/paket', sign: 'link', why: ok('Die Adresse hat eine Null statt eines o.', 'The address has a zero instead of an o.') },
     ],
-    verdict: L('Betrug: fremde Nummer, Geldforderung, Zeitdruck und ein Link mit ähnlichen Zeichen.', 'Fraud: foreign number, money demand, time pressure and a look-alike link.'),
+    verdict: L('Betrug: fremde Nummer, Geldforderung, Zeitdruck und ein Link mit ähnlichen Zeichen.', 'Fraud: unknown number, money demand, time pressure and a look-alike link.'),
   },
   {
     id: 'nummer',
@@ -192,7 +192,7 @@ export const MESSAGES: Message[] = [
       { role: 'text', text: L('Bitte heute bezahlen, sonst folgt das Inkasso.', 'Please pay today or debt collection follows.'), sign: 'drohung', why: ok('Drohung mit Kosten und Ärger.', 'A threat with costs and trouble.') },
       { role: 'anhang', text: L('Rechnung.pdf.exe', 'Invoice.pdf.exe'), sign: 'anhang', why: ok('Die Endung „exe“ ist ein Programm, das beim Öffnen ausgeführt würde. „pdf“ davor täuscht.', 'The ending “exe” is a program that would run when opened. The “pdf” before it misleads.') },
     ],
-    verdict: L('Betrug: fremde Domain, Drohung und ein Programm als „Rechnung“ getarnt.', 'Fraud: foreign domain, threat and a program disguised as an “invoice”.'),
+    verdict: L('Betrug: fremde Domain, Drohung und ein Programm als „Rechnung“ getarnt.', 'Fraud: wrong domain, threat and a program disguised as an “invoice”.'),
   },
   {
     id: 'gewinn',

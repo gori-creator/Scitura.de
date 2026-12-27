@@ -5,7 +5,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { bruteForce, caesar, fill } from '../../../sim-core/info';
-import { card, chip, heading, measure, paragraph, text, valueBox, type Lang, type View } from './common';
+import { card, chip, heading, measure, paragraph, quoted, text, valueBox, type Lang, type View } from './common';
 import { CANDIDATES, CAND_LENGTH, bytesOf, grouped, hex, keyCount, keyFor, secretCipher, textOf, toAscii, xorBytes } from './model';
 import { drawTile, type ImageKey } from './tiles';
 
@@ -86,7 +86,7 @@ function drawAll(v: View, r: Rect, s: SafeState): void {
     const active = i === c.index;
     chip(v, rect, '', { active });
     const key = keyFor(c.cipher, bytesOf(m)).map(hex).join('');
-    const label = `„${m}“`;
+    const label = quoted(v.lang, m);
     text(v, label, rect.x + 8, rect.y + (wide ? 18 : rect.h / 2), { size: 13, weight: 700, mono: true, base: wide ? 'alphabetic' : 'middle' });
     const keyText = s.hidden ? '?' : `${v.tr('sKeyShort')} ${key}`;
     if (wide) text(v, keyText, rect.x + 8, rect.y + 36, { size: 12, mono: true, color: th.muted });
@@ -152,7 +152,7 @@ function drawCaesar(v: View, r: Rect, s: SafeState): void {
   yy += 20;
   const shown = wide ? CANDIDATES[s.lang] : CANDIDATES[s.lang].slice(0, 5);
   shown.forEach((m) => {
-    text(v, `„${m}“`, x0 + 14, yy + 13, { size: 13, mono: true });
+    text(v, quoted(v.lang, m), x0 + 14, yy + 13, { size: 13, mono: true });
     text(v, v.tr('sFitsShort'), x0 + leftW - 12, yy + 13, { size: 12, color: th.series[2]!, align: 'right', weight: 700 });
     yy += wide ? 24 : 20;
   });

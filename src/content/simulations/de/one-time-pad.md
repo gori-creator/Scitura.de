@@ -66,7 +66,7 @@ Ein Angreifer fängt den Geheimtext ab. Zu **jeder** Nachricht gleicher Länge g
 
 $$k = c \oplus p$$
 
-Probiert ein Rechner alle Schlüssel durch, bekommt er alle Nachrichten dieser Länge: „KOMM HEUTE“ ebenso wie „KOMM NICHT“. Keine ist wahrscheinlicher. Auch beliebig viel Rechenleistung hilft nicht. [Jede Nachricht passt](?mode=sicher&ca=2)
+Probiert ein Rechner alle Schlüssel durch, bekommt er alle Nachrichten dieser Länge: „KOMM HEUTE“ ebenso wie „KOMM NICHT“. Keine wird dadurch wahrscheinlicher. Auch beliebig viel Rechenleistung hilft nicht. [Jede Nachricht passt](?mode=sicher&ca=2)
 
 Bei der Caesar-Verschlüsselung ist das anders: Von 25 Schlüsseln ergibt meist nur einer einen sinnvollen Text. [Vergleich mit Caesar](?mode=sicher&th=caesar)
 

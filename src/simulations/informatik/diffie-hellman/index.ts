@@ -71,7 +71,7 @@ export default defineSimulation({
       help: L('g muss größer als 1 und kleiner als p sein.', 'g has to be greater than 1 and less than p.'),
       visibleIf: (v) => v.mode === 'rechnen' || v.mode === 'kreis' || v.mode === 'mitm' || (v.mode === 'angriff' && v.ap === 'eigen'),
     },
-    { key: 'a', type: 'number', label: L('Alices Geheimzahl a', 'Alice’s secret a'), min: 1, max: 95, step: 1, default: 6, visibleIf: (v) => v.mode === 'rechnen' || v.mode === 'mitm' || (v.mode === 'angriff' && v.ap === 'eigen') },
+    { key: 'a', type: 'number', label: L('Alices Geheimzahl a', 'Alice’s secret a'), min: 1, max: 95, step: 1, default: 6, spoiler: true, visibleIf: (v) => v.mode === 'rechnen' || v.mode === 'mitm' || (v.mode === 'angriff' && v.ap === 'eigen') },
     { key: 'b', type: 'number', label: L('Bobs Geheimzahl b', 'Bob’s secret b'), min: 1, max: 95, step: 1, default: 15, visibleIf: (v) => v.mode === 'rechnen' || v.mode === 'mitm' || (v.mode === 'angriff' && v.ap === 'eigen') },
     {
       key: 'ap',
@@ -227,6 +227,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -340,7 +341,11 @@ export default defineSimulation({
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange(hidden) {
+        // Aufgedeckt: das Ende zeigen, sonst fehlt das Ergebnis noch
+        if (!hidden && hasSteps(p)) ctx.set({ st: String(length()) });
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

@@ -84,7 +84,8 @@ function growth(v: View, r: Rect, s: AttackState): number {
       v.g.fillRect(r.x - 4, y + 1, r.w + 8, rowH - 2);
     }
     text(v, label(v, q), r.x, y + 16, { size: 12.5, weight: active ? 700 : 400, max: labelW - 4 });
-    const hide = s.hidden && active;
+    // Auch die eigenen Zahlen: Nach der Wahl einer anderen Größe stünde hier sonst das gesuchte x
+    const hide = s.hidden && (active || q.size === 'eigen');
     if (!hide) {
       v.g.fillStyle = withAlpha(v.th.series[1]!, active ? 0.85 : 0.5);
       v.g.fillRect(r.x + labelW, y + 6, barW * barShare(q.x), rowH - 11);

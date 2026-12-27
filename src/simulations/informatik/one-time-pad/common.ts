@@ -40,6 +40,9 @@ export function font(v: View, size: number, weight: number | string = 400): stri
   return `${weight} ${size}px ${v.th.font}`;
 }
 
+/** Text in Anführungszeichen der Sprache. */
+export const quoted = (lang: Lang, s: string): string => (lang === 'en' ? `“${s}”` : `„${s}“`);
+
 export function text(v: View, s: string, x: number, y: number, o: TextOptions = {}): void {
   const g = v.g;
   g.save();
