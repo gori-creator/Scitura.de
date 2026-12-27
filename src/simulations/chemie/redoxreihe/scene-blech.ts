@@ -6,7 +6,7 @@
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawBeaker, drawDigitalBalance, mixColor, redoxRoleColors } from '../../../sim-core/chem';
-import { card, cardTitle, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
+import { bench, card, cardTitle, plate, clipTo, label, loc, measure, paragraph, statusLine, type View } from './common';
 import { AL_DELAY, hash, METAL, reacts, saltBalance, saltEquations, saltProgress, SALT_T_MAX, type MetalId } from './model';
 import { atom, atomCol, cap, electron, equations, facts, ion, ladder, nameOf, tx, zoomCircle } from './parts';
 
@@ -82,10 +82,12 @@ function drawStage(v: View, r: Rect, s: BlechView): void {
   const lines = statusLine(v, r, status, u > 0 ? v.th.series[2] : v.th.muted, false);
   const bottom = r.y + r.h - 34 - (lines - 1) * 16;
   const showBalance = s.numbers && r.w > 300;
-  const bh = Math.max(60, Math.min(230, (bottom - y0 - 34) * 0.9, (showBalance ? r.w * 0.6 : r.w * 0.8) / 0.78));
+  const bh = Math.max(60, Math.min(270, (bottom - y0 - 34) * 0.9, (showBalance ? r.w * 0.6 : r.w * 0.8) / 0.78));
   const cx = r.x + (showBalance ? r.w * 0.36 : r.w * 0.5);
   const formed = b.nIon > 0 ? (b.e / M.z) / b.nIon : 0;
   const liquid = solutionColor(v, s, s.m === s.n ? 1 : b.ionLeft, formed);
+  const benchY = Math.max(y0 + (tBelow ? 16 : 0), bottom - bh - 60);
+  bench(v, { x: r.x + 8, y: benchY, w: r.w - 16, h: bottom + 10 - benchY }, bottom - 4);
   drawBeaker(g, { x: cx, y: bottom, h: bh, theme: v.th, level: 0.75, liquid, marks: false });
   const surface = bottom - bh * 0.6;
   // Halter und Blech
@@ -180,7 +182,8 @@ function drawStage(v: View, r: Rect, s: BlechView): void {
         g.fill();
       }
       g.restore();
-      paragraph(v, tx(v, 'Blech, abgespült und getrocknet', 'plate, rinsed and dried'), bx, bottom - bw * 0.5 - 40, bw, { size: 11, color: v.th.muted, maxLines: 2 });
+      plate(v, bx - 4, bottom - bw * 0.5 - 45, bw + 8, 36);
+      paragraph(v, tx(v, 'Blech, abgespült und getrocknet', 'plate, rinsed and dried'), bx, bottom - bw * 0.5 - 42, bw, { size: 11, color: v.th.text, maxLines: 2 });
     }
   }
   statusLine(v, r, status, u > 0 ? v.th.series[2] : v.th.muted);

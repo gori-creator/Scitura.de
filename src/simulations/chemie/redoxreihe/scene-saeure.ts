@@ -7,7 +7,7 @@
 import { drawSyringePhoto } from './syringe-photo';
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { aqueousColor, drawTestTube, redoxRoleColors } from '../../../sim-core/chem';
-import { axes, card, cardTitle, clipTo, label, paragraph, polyline, statusLine, type View } from './common';
+import { axes, bench, card, cardTitle, clipTo, label, paragraph, polyline, statusLine, type View } from './common';
 import { acidEquations, acidProgress, acidRate, ACID_T_MAX, AL_ACID_DELAY, hash, hydrogenVolume, METAL, METALS, reactsWithAcid, SYRINGE_CAP, type MetalId } from './model';
 import { atomCol, cap, equations, ladder, nameOf, tx } from './parts';
 
@@ -47,22 +47,41 @@ function drawTubes(v: View, r: Rect, s: SaeureView): void {
   const y0 = cardTitle(v, r, tx(v, 'Metalle in Salzsäure', 'Metals in hydrochloric acid'), v.th.series[0]);
   label(v, `t = ${v.fmt.num(s.t, 0)} s`, r.x + r.w - 14, r.y + 21, { size: 12.5, align: 'right', color: v.th.muted, weight: 650 });
   const status = acidStatus(v, s);
-  const bottom = r.y + r.h - 60 - (statusLine(v, r, status, v.th.muted, false) - 1) * 16;
-  const n = METALS.length;
-  const step = (r.w - 28) / n;
-  const th = Math.max(60, Math.min(200, bottom - y0 - 30, step * 4.2));
-  const tw = Math.min(step * 0.62, th * 0.22);
+  const lines = statusLine(v, r, status, v.th.muted, false);
+  // Unterkante des Ständers; darunter die Symbole und die Statuszeile
+  const floor = r.y + r.h - 56 - (lines - 1) * 16;
+  // Ständerfoto (1400 × 600): Löcher, Lochrand, Fuß in Bildpunkten
+  const rack = v.image('rack');
+  const k = Math.min((r.w - 24) / 1340, (floor - y0 - 6) / 640);
+  const rx0 = r.x + r.w / 2 - 699 * k;
+  const ry0 = floor - 576 * k;
+  const step = 178.4 * k;
+  const bottom = ry0 + 462 * k;
+  const th = Math.min(720 * k, bottom - y0 - 6);
+  const tw = 104 * k;
   const acid = aqueousColor('none', 0, v.th);
-  // Gestell
-  g.save();
-  g.fillStyle = withAlpha(v.th.text, 0.18);
-  g.fillRect(r.x + 10, bottom - th * 0.45, r.w - 20, 5);
-  g.fillRect(r.x + 10, bottom + 4, r.w - 20, 5);
-  g.restore();
+  bench(v, { x: r.x + 8, y: y0, w: r.w - 16, h: floor + 8 - y0 }, floor - 5);
+  const paintRack = (): void => {
+    if (rack) {
+      g.drawImage(rack, rx0, ry0, 1400 * k, 600 * k);
+      if (v.th.dark) {
+        g.save();
+        g.globalCompositeOperation = 'multiply';
+        g.globalAlpha = 0.45;
+        g.drawImage(rack, rx0, ry0, 1400 * k, 600 * k);
+        g.restore();
+      }
+    } else {
+      g.fillStyle = withAlpha(v.th.text, 0.18);
+      g.fillRect(rx0 + 60 * k, ry0 + 125 * k, 1280 * k, 55 * k);
+      g.fillRect(rx0 + 35 * k, ry0 + 465 * k, 1330 * k, 105 * k);
+    }
+  };
+  const holeX = (i: number) => rx0 + (254 + 178.4 * i) * k;
+  paintRack();
   METALS.forEach((m, i) => {
-    const cx = r.x + 14 + step * (i + 0.5);
-    const sel = m === s.sel;
-    const geo = drawTestTube(g, { x: cx, y: bottom, h: th, w: tw, theme: v.th, level: 0.45, liquid: acid });
+    const cx = holeX(i);
+    const geo = drawTestTube(g, { x: cx, y: bottom, h: th, w: tw, theme: v.th, level: 0.36, liquid: acid });
     const u = acidProgress(m, s.t);
     // Metallstück am Boden, wird kleiner
     const pr = tw * 0.32 * Math.sqrt(Math.max(0, 1 - 0.95 * u));
@@ -75,12 +94,12 @@ function drawTubes(v: View, r: Rect, s: SaeureView): void {
     }
     // Bläschen
     const rate = s.t > 0 && s.t < ACID_T_MAX ? acidRate(m, s.t) : 0;
-    const k = rate > 0.005 ? Math.max(3, Math.round(rate * 30)) : 0;
+    const count = rate > 0.005 ? Math.max(3, Math.round(rate * 30)) : 0;
     const H = bottom - geo.surface - tw * 0.3;
     g.save();
-    g.strokeStyle = withAlpha(v.th.text, 0.6);
-    g.lineWidth = 1;
-    for (let b = 0; b < k; b++) {
+    g.strokeStyle = withAlpha(v.th.text, 0.7);
+    g.lineWidth = 1.2;
+    for (let b = 0; b < count; b++) {
       const ph = v.still ? hash(b + i * 7) : (v.time * (0.5 + rate) + hash(b + i * 7)) % 1;
       const bx = cx + (hash(b * 3 + i) - 0.5) * geo.halfWidth * 1.3;
       g.beginPath();
@@ -88,17 +107,33 @@ function drawTubes(v: View, r: Rect, s: SaeureView): void {
       g.stroke();
     }
     g.restore();
-    // Auswahl
+  });
+  // Lochrand noch einmal vor die Gläser setzen, vordere Lochhälfte frei
+  g.save();
+  g.beginPath();
+  g.rect(rx0, ry0 + 112 * k, 1400 * k, 70 * k);
+  METALS.forEach((_, i) => {
+    g.moveTo(holeX(i) + 64 * k, ry0 + 112 * k);
+    g.ellipse(holeX(i), ry0 + 112 * k, 64 * k, 19 * k, 0, 0, Math.PI);
+    g.closePath();
+  });
+  g.clip('evenodd');
+  paintRack();
+  g.restore();
+  METALS.forEach((m, i) => {
+    const cx = holeX(i);
+    const sel = m === s.sel;
+    const top = bottom - th - 6;
     if (sel) {
       g.save();
       g.strokeStyle = v.th.series[4]!;
       g.lineWidth = 2;
-      roundRect(g, cx - step / 2 + 3, geo.top - 8, step - 6, bottom - geo.top + 34, 8);
+      roundRect(g, cx - step / 2 + 1, top, step - 2, floor + 26 - top, 8);
       g.stroke();
       g.restore();
     }
-    label(v, METAL[m].symbol, cx, bottom + 18, { size: 13, weight: sel ? 700 : 600, align: 'center' });
-    v.hit(`a_${m}`, { x: cx - step / 2, y: geo.top - 8, w: step, h: bottom - geo.top + 34 }, tx(v, `${cap(nameOf(v, m))} auswählen`, `select ${nameOf(v, m)}`));
+    label(v, METAL[m].symbol, cx, floor + 17, { size: 13, weight: sel ? 700 : 600, align: 'center' });
+    v.hit(`a_${m}`, { x: cx - step / 2, y: top, w: step, h: floor + 26 - top }, tx(v, `${cap(nameOf(v, m))} auswählen`, `select ${nameOf(v, m)}`));
   });
   statusLine(v, r, status, reactsWithAcid(s.sel) && s.t > 0 ? v.th.series[2] : v.th.muted);
 }
@@ -191,7 +226,7 @@ function drawGas(v: View, r: Rect, s: SaeureView): void {
   ends.sort((p, q) => p.y - q.y);
   ends.forEach((e, i) => {
     if (i > 0 && e.y - ends[i - 1]!.y < 12) e.y = ends[i - 1]!.y + 12;
-    label(v, METAL[e.id].symbol, a.right - 2, e.y, { size: 10.5, align: 'right', color: v.th.muted });
+    label(v, METAL[e.id].symbol, a.right - 2, e.y, { size: 11, align: 'right', color: v.th.muted, halo: true });
   });
   if (reactsWithAcid(m)) polyline(v, a, curve(m, s.t), v.th.series[0]!, { width: 2.6 });
   y += gh + 6;
