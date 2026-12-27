@@ -11010,3 +11010,165 @@ Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zei
 8. > A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support
 9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
 10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside
+
+## Runde 202 · Biologie: Bilder für `enzyme` · offen (27.12.2026)
+
+Zweig `bilder/r202-<lauf>`, Steckbrief `docs/biologie/steckbriefe/enzyme.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `verdauung-ei.webp` | 512 × 384 | transparent | pH-Wert, Pepsin | Eiweißwürfel im Glas |
+| 2 | `spiegelei.webp` | 384 × 384 | transparent | Temperatur, Denaturierung | weiße Fläche mit gelbem Kreis |
+| 3 | `rohes-ei.webp` | 384 × 384 | transparent | Temperatur, vor dem Erhitzen | Schale mit klarem Rand und gelbem Kreis |
+| 4 | `wasserbad.webp` | 512 × 384 | transparent | Temperatur, Versuch Stärkeabbau | Wanne mit Wasserlinie |
+| 5 | `iodloesung.webp` | 384 × 384 | transparent | Versuch Stärkeabbau | braune Tropfflasche |
+| 6 | `tuepfelplatte.webp` | 512 × 384 | transparent | Versuch Stärkeabbau (Farben zeichnet die Simulation) | weiße Platte mit zwölf Mulden |
+
+**Prompts**
+
+1. > A small glass beaker of clear liquid with a few white cubes of boiled egg white, their edges slightly dissolved
+2. > A freshly fried egg with set white and yellow yolk, seen from slightly above
+3. > A raw egg in a small clear glass bowl, transparent egg white and round yolk, seen from slightly above
+4. > A laboratory water bath, rectangular stainless steel basin filled with clear water, blank dark display, exact front view
+5. > A small brown glass dropper bottle with black rubber bulb, no label, front view
+6. > An empty white porcelain spot plate with twelve round wells in three rows of four, exact top view
+
+**Titelbild** `enzyme.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a large rounded enzyme shape with a clearly shaped pocket and a matching smaller substrate piece just about to fit into it
+
+## Runde 203 · Biologie: Bilder für `fotosynthese-faktoren` · offen (27.12.2026)
+
+Zweig `bilder/r203-<lauf>`, Steckbrief `docs/biologie/steckbriefe/fotosynthese-faktoren.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `pflanzenlampe.webp` | 512 × 384 | transparent | Versuch Wasserpest | Lampe mit Schirm |
+| 2 | `sonnenblatt.webp` | 512 × 384 | transparent | Licht | kleines, dickes Blatt |
+| 3 | `schattenblatt.webp` | 512 × 384 | transparent | Licht | großes, dünnes Blatt |
+| 4 | `gewaechshaus.webp` | 1024 × 512 | deckend | Gewächshaus, Hintergrund | Glashaus mit Pflanzenreihen |
+| 5 | `tomatenpflanze.webp` | 384 × 512 | transparent | Gewächshaus, Ertrag | Pflanze mit roten Kreisen |
+
+**Prompts**
+
+1. > A simple desk lamp with a metal shade pointing horizontally to the left, switched off, exact side view
+2. > A single small thick glossy beech leaf from the sunny crown, medium green, flat, exact top view
+3. > A single large thin beech leaf from deep shade, darker green, flat, exact top view, same species and angle as the sun leaf
+4. > Interior of a tidy greenhouse with rows of young tomato plants, glass roof, central aisle
+5. > A healthy tomato plant in a plain pot with several ripe red tomatoes, front view
+
+**Titelbild** `fotosynthese-faktoren.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a green leaf under a lamp with three neat control knobs beside it and small oxygen bubbles rising in a glass of water
+
+## Runde 204 · Biologie: Bilder für `herz-kreislauf` · offen (27.12.2026)
+
+Zweig `bilder/r204-<lauf>`, Steckbrief `docs/biologie/steckbriefe/herz-kreislauf.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `stethoskop.webp` | 384 × 384 | transparent | Herzschlag, Herztöne | Schlauch mit Bruststück |
+| 2 | `blutdruckmessgeraet.webp` | 512 × 384 | transparent | Druck und Volumen | Manschette mit Anzeige |
+| 3 | `pulsuhr.webp` | 384 × 384 | transparent | Belastung | Uhr mit leerem Bildschirm |
+| 4 | `fahrradergometer.webp` | 512 × 512 | transparent | Belastung | Rad mit Ständer |
+
+**Prompts**
+
+1. > A modern black stethoscope lying in a loose loop, seen from above
+2. > An upper arm blood pressure monitor with grey cuff and a blank dark display
+3. > A plain black sports watch with a blank dark screen, front view
+4. > A stationary exercise bike, unbranded, exact side view
+
+**Titelbild** `herz-kreislauf.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a schematic human heart in lengthwise section with four chambers, two in cobalt blue and two in raspberry red, and curved arrows for the two circuits
+
+## Runde 205 · Biologie: Bilder für `aktionspotenzial` · offen (27.12.2026)
+
+Zweig `bilder/r205-<lauf>`, Steckbrief `docs/biologie/steckbriefe/aktionspotenzial.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `oszilloskop.webp` | 512 × 384 | transparent | Schwelle, Refraktärzeit (Kurve zeichnet die Simulation) | Gerät mit dunklem Bildschirm |
+| 2 | `mikroelektrode.webp` | 512 × 256 | transparent | Aktionspotenzial, Messung | spitzes Glasrohr mit Halter |
+| 3 | `kalmar.webp` | 512 × 384 | transparent | Infokarte zum Modell | Umriss mit Armen und Flosse |
+
+**Prompts**
+
+1. > A modern laboratory oscilloscope with a completely blank dark screen, unlabeled knobs, exact front view
+2. > A fine pulled glass microelectrode in a small metal holder, pointing to the lower left, side view
+3. > A live common squid swimming, exact side view, full body, natural colours
+
+**Titelbild** `aktionspotenzial.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a nerve cell with a long axon wrapped in myelin segments and a single clean spike-shaped curve above it
+
+## Runde 206 · Biologie: Bilder für `synapse` · offen (27.12.2026)
+
+Zweig `bilder/r206-<lauf>`, Steckbrief `docs/biologie/steckbriefe/synapse.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `muskelmodell.webp` | 512 × 384 | transparent | Übertragung, Beispiel motorische Endplatte | Arm mit gezeichnetem Muskel |
+| 2 | `tollkirsche.webp` | 384 × 384 | transparent | Gifte, Atropin | Zweig mit schwarzen Beeren |
+| 3 | `tabakblatt.webp` | 384 × 384 | transparent | Gifte, Nikotin | großes grünes Blatt |
+| 4 | `curare-liane.webp` | 384 × 384 | transparent | Gifte, Curare | Ranke mit herzförmigen Blättern |
+
+**Prompts**
+
+1. > A plain anatomical teaching model of a human upper arm muscle on a small stand, plastic, no labels
+2. > A twig of deadly nightshade with green leaves and one shiny black berry
+3. > A single large green tobacco leaf, flat, top view
+4. > A section of a tropical woody vine with large heart-shaped leaves
+
+**Titelbild** `synapse.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: two rounded nerve endings facing each other across a narrow gap, small round vesicles on one side and matching receptors on the other
+
+## Runde 207 · Biologie: Bilder für `selektion` · offen (27.12.2026)
+
+Zweig `bilder/r207-<lauf>`, Steckbrief `docs/biologie/steckbriefe/selektion.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `birkenspanner-hell.webp` | 512 × 384 | transparent | Räuber spielen, Generationen | heller Falter mit Punkten |
+| 2 | `birkenspanner-dunkel.webp` | 512 × 384 | transparent | Räuber spielen, Generationen | dunkler Falter |
+| 3 | `birkenrinde-hell.webp` | 1024 × 768 | deckend | Räuber spielen, Hintergrund | helle Fläche mit Flechtenflecken |
+| 4 | `birkenrinde-dunkel.webp` | 1024 × 768 | deckend | Räuber spielen, Hintergrund | dunkle, rußige Fläche |
+| 5 | `grundfink.webp` | 512 × 384 | transparent | Formen der Selektion | Vogel mit kräftigem Schnabel |
+| 6 | `kohlmeise.webp` | 384 × 384 | transparent | Räuber spielen | Vogel mit schwarzer Kappe |
+
+**Prompts**
+
+1. > A light peppered moth, white wings with fine black speckles, wings spread flat, exact top view, full insect
+2. > A dark melanic peppered moth, almost black wings, wings spread flat, exact top view, same pose and size as the light moth
+3. > Light tree bark covered with pale grey lichens, evenly lit texture, straight front view, no insects
+4. > Dark sooty tree bark without lichens, evenly lit texture, straight front view, no insects
+5. > A medium ground finch from the Galapagos islands with a strong short beak, standing, exact side view
+6. > A great tit perched, side view, looking to the left
+
+**Titelbild** `selektion.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: three light and one dark moth resting on a dark tree trunk, one light moth clearly standing out
+
+## Runde 208 · Biologie: Bilder für `raeuber-beute` · offen (27.12.2026)
+
+Zweig `bilder/r208-<lauf>`, Steckbrief `docs/biologie/steckbriefe/raeuber-beute.md`. Bewegtes, Teilchen, Kurven und Zahlen zeichnet die Simulation selbst.
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. **An die Prompts mit „transparent“ anhängen:** „centred, filling about 90 % of the image, isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no brand marks, no labels, no people, no hands“. **An die Prompts mit „deckend“ anhängen:** „photorealistic, natural soft daylight, no text, no numbers, no logos, no people“.
+
+| Nr. | Datei | Größe | Hintergrund | Stelle | Ersatzgrafik |
+|---|---|---|---|---|---|
+| 1 | `fuchs.webp` | 512 × 384 | transparent | Lebensraum, Räuber | Tier mit spitzer Schnauze und buschigem Schwanz |
+| 2 | `feldhase.webp` | 512 × 384 | transparent | Lebensraum, Beute | Tier mit langen Ohren |
+| 3 | `verstecke-hecke.webp` | 512 × 384 | transparent | Lebensraum, Verstecke | dichter Busch |
+| 4 | `kontorbuch.webp` | 384 × 384 | transparent | Modell und Wirklichkeit, Datenquelle | Buch mit leeren Zeilen |
+
+**Prompts**
+
+1. > A red fox walking to the left, exact side view, full body
+2. > A European brown hare sitting alert, exact side view, full body
+3. > A dense low hedge with green leaves, front view
+4. > An old open leather-bound ledger with blank yellowed pages
+
+**Titelbild** `raeuber-beute.png` (Stil und Ablage nach `docs/VORSCHAUBILDER.md`), Motiv: a fox and a hare on a meadow, above them two smooth wave-shaped curves, the second one shifted to the right
