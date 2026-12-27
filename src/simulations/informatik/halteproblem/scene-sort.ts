@@ -90,5 +90,5 @@ export function drawSort(v: View, r: Rect, s: SortView): void {
   sy += paragraph(v, c.text[v.lang], sx, sy, sw, { size: 14.5, weight: 700, maxLines: 4 }) + 8;
   sy += buttonRow(v, sx, sy, sw, bins(), 1) + 8;
   sy += banner(v, sx, sy, sw, msg.text, msg.tone, 110) + 8;
-  tileIfRoom(v, { x: sx, y: sy, w: sw, h: r.y + r.h - pad - sy }, c.kind === 'b' && s.checked ? 'stoppuhr' : 'laptop', '', 150);
+  tileIfRoom(v, { x: sx, y: sy, w: sw, h: r.y + r.h - pad - sy }, c.kind === 'b' && s.checked && !s.hidden ? 'stoppuhr' : 'laptop', '', 150);
 }

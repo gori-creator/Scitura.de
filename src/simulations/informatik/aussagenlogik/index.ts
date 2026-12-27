@@ -145,13 +145,15 @@ export default defineSimulation({
     let qTries = 0;
     const score = { right: 0, total: 0, streak: 0 };
     let mixes = 1;
+    /** Verdeckt weitergehen wollen: Die Ansicht sagt, warum nichts passiert. */
+    let blocked = false;
 
     /* ---------------- Stand der Ansichten ---------------- */
     const hidden = () => ctx.isHidden('res');
     const linkView = (): LinkView => ({ scene: sceneById(String(p.sc)), op: p.op as OpId, a: p.a ? 1 : 0, b: p.b ? 1 : 0, symbols: Boolean(p.sym), hidden: hidden() });
     const condView = (): CondView => {
       const scene = condById(String(p.cs));
-      return { scene, source: String(p.ce), values: decodeValues(String(p.vv), scene), k: player?.index ?? Number(p.k), hidden: hidden() };
+      return { scene, source: String(p.ce), values: decodeValues(String(p.vv), scene), k: player?.index ?? Number(p.k), hidden: hidden(), blocked };
     };
     const compareView = (): CompareView => ({ kind: p.um === 'vergleich' ? 'vergleich' : 'regel', rule: p.rl as RuleId, left: String(p.l1), right: String(p.l2), hidden: hidden() });
     const kvView = (): KvView => {
@@ -186,7 +188,7 @@ export default defineSimulation({
     function sentence(): string {
       const m = mode();
       if (m === 'bed') {
-        if (hidden()) return tr('hidSteps');
+        if (hidden()) return tr(blocked ? 'locked' : 'hidSteps');
         const s = condView();
         const d = condData(s);
         if ('error' in d) return condMessage(tv, d.error, s.scene);
@@ -194,7 +196,7 @@ export default defineSimulation({
         return s.k ? stepText(tv, d.run.steps[s.k - 1]!) : tr('pressStep');
       }
       if (m === 'umform') {
-        if (hidden()) return tr('hidSteps');
+        if (hidden()) return tr(blocked ? 'locked' : 'hidSteps');
         const list = stepsData(String(p.us));
         return Array.isArray(list) ? derivationSentence(tv, list, player.index) : parseMessage(tv, list);
       }
@@ -205,6 +207,7 @@ export default defineSimulation({
       ctx.clock.pause();
       // Verdeckt: Erst nach dem Aufdecken laufen die Schritte
       const max = hidden() ? 0 : player.length - 1;
+      blocked = hidden() && k > max;
       if (player.goto(Math.max(0, Math.min(max, k)))) ctx.set({ k: player.atEnd ? ALL : player.index });
       ctx.announce(sentence());
       refresh();
@@ -234,6 +237,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -247,6 +251,7 @@ export default defineSimulation({
     }
 
     function tap(id: string): void {
+      blocked = false;
       const rest = (prefix: string) => id.slice(prefix.length);
       if (id === 'tga' || id === 'tgb') {
         ctx.set(id === 'tga' ? { a: !p.a } : { b: !p.b });
@@ -309,9 +314,10 @@ export default defineSimulation({
 
     /* ---------------- Anzeige ---------------- */
     function updateReadouts(): void {
-      const set = (info: string | null, res: string | null) => {
+      const set = (info: string | null, res: string | null, failed = false) => {
         ctx.readout('info', info);
-        ctx.readout('res', res);
+        // Ohne eigenes Ergebnis braucht es verdeckt trotzdem eine Zeile zum Aufdecken
+        ctx.readout('res', res ?? (hidden() && !failed ? tr('hidResult') : null));
       };
       const m = mode();
       if (m === 'verkn') {
@@ -320,7 +326,7 @@ export default defineSimulation({
       }
       if (m === 'tafel') {
         const s = exprState();
-        if (!s.table) return set(parseMessage(tv, s.error), null);
+        if (!s.table) return set(parseMessage(tv, s.error), null, true);
         const last = s.table.cols[s.table.cols.length - 1]!;
         return set(`X = ${last.text}`, p.sm ? null : tr('onesRows', { k: last.values.filter(Boolean).length, n: last.values.length }));
       }
@@ -332,11 +338,11 @@ export default defineSimulation({
       if (m === 'umform') {
         if (p.um === 'schritte') {
           const list = stepsData(String(p.us));
-          if (!Array.isArray(list)) return set(parseMessage(tv, list), null);
+          if (!Array.isArray(list)) return set(parseMessage(tv, list), null, true);
           return set(sentence(), list[list.length - 1]!.text);
         }
         const sides = sidesOf(compareView());
-        if ('code' in sides) return set(parseMessage(tv, sides), null);
+        if ('code' in sides) return set(parseMessage(tv, sides), null, true);
         return set(null, verdictText(tv, sides).text);
       }
       if (m === 'kv') {
@@ -346,7 +352,7 @@ export default defineSimulation({
         const formula = s.solution ? blocksFormula(s) : own.minimal ? blocksFormula({ ...s, solution: false }) : null;
         return set(s.blocks.length || (s.solution && !s.hidden) ? `${blocksFormula(s)}. ${kvMessage(tv, s).text}` : kvMessage(tv, s).text, s.hidden && s.solution ? blocksFormula({ ...s, hidden: false }) : formula);
       }
-      set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null);
+      set(hidden() ? tr('qTitle', { n: Number(p.qn) }) : tr('qScore', { k: score.right, n: score.total, s: score.streak }), null);
     }
     function refresh(): void {
       const m = mode();
@@ -367,6 +373,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (source !== 'sim') blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           if (any('cs')) ctx.set({ vv: '', ce: '', k: ALL });
@@ -413,7 +420,13 @@ export default defineSimulation({
         refresh();
       },
       tick(dt) {
-        if (!stepping(p) || hidden()) return ctx.clock.pause();
+        if (!stepping(p)) return ctx.clock.pause();
+        if (hidden()) {
+          ctx.clock.pause();
+          blocked = true;
+          ctx.announce(sentence());
+          return refresh();
+        }
         const speed = STEP_SPEEDS[Number(p.sp) - 1] ?? 2;
         // Am Ende gedrückt: noch einmal von vorn
         if (player.atEnd) player.goto(0);
@@ -426,11 +439,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         player.goto(0);
         ctx.set({ k: 0 });
         refresh();
       },
       hiddenChange() {
+        blocked = false;
+        // KV-Diagramm ohne eigene Blöcke: Aufdecken zeigt die kürzeste Formel
+        if (mode() === 'kv' && !hidden() && !String(p.bl)) ctx.set({ lo: true });
         rebuild();
         refresh();
       },
@@ -453,7 +470,7 @@ export default defineSimulation({
         else if (m === 'tafel') drawExpr(v, r, { source: String(p.ex), inter: Boolean(p.zw), self: Boolean(p.sm), fill: String(p.fl), checked: Boolean(p.ck), hidden: hidden() });
         else if (m === 'bed') drawCond(v, r, condView());
         else if (m === 'umform') {
-          if (p.um === 'schritte') drawSteps(v, r, { source: String(p.us), k: player.index, hidden: hidden() });
+          if (p.um === 'schritte') drawSteps(v, r, { source: String(p.us), k: player.index, hidden: hidden(), blocked });
           else drawCompare(v, r, compareView());
         } else if (m === 'kv') drawKvView(v, r, kvView());
         else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score, hidden: hidden() });

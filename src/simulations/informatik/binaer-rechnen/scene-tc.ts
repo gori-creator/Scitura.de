@@ -64,7 +64,7 @@ function negationRows(v: View, r: Rect, neg: Negation, ts: number, name: string,
 }
 
 function negSentence(v: View, neg: Negation, ts: number): string {
-  if (v.hidden) return v.tr('tcHidden');
+  if (v.hidden) return v.tr(v.blocked ? 'locked' : 'tcHidden');
   if (ts <= 0) return v.tr('negStep0', { x: num(neg.value), b: bits(neg.pattern, neg.n) });
   if (ts === 1) return v.tr('negStep1', { s: num(readSigned(neg.inverted, neg.n)) });
   if (neg.isMin) return v.tr('negMin', { x: num(neg.value), min: num(neg.value), max: twosRange(neg.n).max });
@@ -126,7 +126,7 @@ function drawSub(v: View, left: Rect, right: Rect, s: TcState, bottom: number): 
   const px = v.compact ? left.x : right.x;
   const pw = v.compact ? left.w : right.w;
   let py = v.compact ? y : right.y;
-  if (v.hidden) py += paragraph(v, v.tr('tcHidden'), px, py, pw, { size: 14, weight: 600, maxLines: 4 }) + 8;
+  if (v.hidden) py += paragraph(v, v.tr(v.blocked ? 'locked' : 'tcHidden'), px, py, pw, { size: 14, weight: 600, maxLines: 4 }) + 8;
   else if (s.ts >= 3) {
     py += verdict(v, !sub.overflow, v.tr(sub.overflow ? 'subNo' : 'subOk', { e: num(sub.exact), s: num(sub.stored) }), px, py, pw, { size: 14, maxLines: 4 }) + 6;
     if (sub.add.carry) py += paragraph(v, v.tr('subCarry'), px, py, pw, { size: 13, color: v.th.muted, maxLines: 3 }) + 6;
@@ -135,7 +135,7 @@ function drawSub(v: View, left: Rect, right: Rect, s: TcState, bottom: number): 
 }
 
 /** Zahlenstrahl mit Marke; `lo` und `hi` sind die Enden. */
-function numberLine(v: View, r: Rect, lo: number, hi: number, value: number, label: string, color: string): void {
+function numberLine(v: View, r: Rect, lo: number, hi: number, value: number | null, label: string, color: string): void {
   const g = v.g;
   text(v, label, r.x, r.y + 12, { size: 12.5, weight: 700, color: v.th.muted });
   const y = r.y + 34;
@@ -155,10 +155,12 @@ function numberLine(v: View, r: Rect, lo: number, hi: number, value: number, lab
     g.lineTo(xOf(t), y + 5);
     g.stroke();
   }
-  g.fillStyle = color;
-  g.beginPath();
-  g.arc(xOf(value), y, 7, 0, Math.PI * 2);
-  g.fill();
+  if (value !== null) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(xOf(value), y, 7, 0, Math.PI * 2);
+    g.fill();
+  }
   g.restore();
   text(v, num(lo), x0, y + 20, { size: 12, mono: true, color: v.th.muted });
   if (lo < 0) text(v, '0', xOf(0), y + 20, { size: 12, mono: true, color: v.th.muted, align: 'center' });
@@ -186,7 +188,7 @@ function drawValue(v: View, left: Rect, right: Rect, s: TcState, bottom: number)
   bitsArr(p, n).forEach((bit, i) => {
     const w = Math.min(cols.cw - 3, 44);
     bitBox(v, { x: cols.cx[i]! - w / 2, y, w, h }, bit, { color: i === n - 1 ? v.th.series[1] : v.th.series[0] });
-    v.hit(`bp${i}`, { x: cols.cx[i]! - cols.cw / 2, y: y - 4, w: cols.cw, h: h + 8 }, v.tr('kBit', { n: '', i, v: bit }));
+    v.hit(`bp${i}`, { x: cols.cx[i]! - cols.cw / 2, y: y - 4, w: cols.cw, h: h + 8 }, v.tr('kBitPlain', { i, v: bit }));
   });
   y += h + 10;
   y += paragraph(v, v.tr('tapBits'), left.x, y, left.w, { size: 12.5, color: v.th.muted, maxLines: 2 }) + 8;
@@ -207,9 +209,9 @@ function drawValue(v: View, left: Rect, right: Rect, s: TcState, bottom: number)
   const pw = v.compact ? left.w : right.w;
   let py = v.compact ? y : right.y;
   const r = twosRange(n);
-  numberLine(v, { x: px, y: py, w: pw, h: 60 }, 0, 2 ** n - 1, v.hidden ? 0 : uns, v.tr('lineUnsigned'), v.th.series[0]!);
+  numberLine(v, { x: px, y: py, w: pw, h: 60 }, 0, 2 ** n - 1, v.hidden ? null : uns, v.tr('lineUnsigned'), v.th.series[0]!);
   py += 62;
-  numberLine(v, { x: px, y: py, w: pw, h: 60 }, r.min, r.max, v.hidden ? 0 : sig, v.tr('lineSigned'), v.th.series[1]!);
+  numberLine(v, { x: px, y: py, w: pw, h: 60 }, r.min, r.max, v.hidden ? null : sig, v.tr('lineSigned'), v.th.series[1]!);
   py += 66;
   py += paragraph(v, v.tr('rangeNote', { n, min: num(r.min), max: r.max }), px, py, pw, { size: 13, color: v.th.muted, maxLines: 4 }) + 8;
   tileBelow(v, { x: px, y: py, w: pw, h: bottom - py }, 'thermo', 'capThermo');

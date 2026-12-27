@@ -96,7 +96,7 @@ function drawMaterial(v: View, r: Rect, t: FlipFlopTask): void {
     text(v, 'C →', x0, y + 25, { size: 14, weight: 700, base: 'middle' });
     for (let k = 0; k < m.stages; k++) {
       const x = x0 + w * 0.5 + k * w;
-      chip(v, { x: x + 3, y, w: w - 10, h: 50 }, ':2', { size: 15, mono: true });
+      chip(v, { x: x + 3, y, w: w - 10, h: 50 }, v.lang === 'de' ? ':2' : '÷2', { size: 15, mono: true });
     }
   } else {
     const items = [t.kind, t.kind + 7].map((kind) => tileFor({ kind: kind % 12 })).map((x) => ({ key: x.key, caption: v.tr(x.caption) }));
@@ -155,7 +155,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (!v.hidden && (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2))) {
       const room = Math.max(36, inner.y + inner.h - qy);
       paragraph(v, t.solution[v.lang], qx, qy, qw, { size: wide ? 13.5 : 12.5, color: v.th.muted, maxLines: Math.max(2, Math.floor(room / 17)) });
-    } else if (s.verdict === 'wrong') paragraph(v, v.tr('qAgain'), qx, qy, qw, { size: 13, color: v.th.muted, maxLines: 2 });
+    } else if (s.verdict === 'wrong') paragraph(v, v.tr(v.hidden ? 'qRetry' : 'qAgain'), qx, qy, qw, { size: 13, color: v.th.muted, maxLines: 2 });
   }
   // unten Bild, solange dort noch kein Lösungsweg steht
   const free = inner.y + inner.h - verdictAt;

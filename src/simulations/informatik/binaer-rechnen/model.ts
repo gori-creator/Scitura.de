@@ -295,7 +295,7 @@ export function parseBits(input: string): number | null {
 
 /** Ganze Zahl mit Minus (auch „−“); `null` bei allem anderen. */
 export function parseSigned(input: string): number | null {
-  const s = input.trim().replace(/−/g, '-');
+  const s = input.replace(/\s/g, '').replace(/[−–]/g, '-');
   if (!/^-?\d{1,9}$/.test(s)) return null;
   return Number(s) + 0;
 }

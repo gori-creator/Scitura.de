@@ -126,6 +126,8 @@ export default defineSimulation({
     let qTries = 0;
     const score = { right: 0, total: 0, streak: 0 };
     let mixes = 1;
+    /** Verdeckt weitergehen wollen: Die Ansicht sagt, warum nichts passiert. */
+    let blocked = false;
 
     /* ---------------- Stand der Ansichten ---------------- */
     const guess = () => p.an as Guess;
@@ -135,7 +137,7 @@ export default defineSimulation({
     const sorted = () => decodeSort(String(p.zu) || emptySort());
     const tested = () => PROGRAMS.map((_, i) => String(p.gt)[i] === '1');
 
-    const haltView = (): HaltView => ({ def: programById(String(p.pg)), trace: traced, k: player.index, limit: clampLimit(Number(p.lim)), guess: p.gs as Prediction, why: Boolean(p.wy), hidden: ctx.isHidden('res') });
+    const haltView = (): HaltView => ({ def: programById(String(p.pg)), trace: traced, k: player.index, limit: clampLimit(Number(p.lim)), guess: p.gs as Prediction, why: Boolean(p.wy), hidden: ctx.isHidden('res'), blocked });
     const checkView = (): CheckView => ({ checker: p.pc as CheckerId, k: Number(p.kb), tested: tested(), current: Number(p.cp), hidden: ctx.isHidden('res') });
 
     /** Letzter Schritt der laufenden Ansicht. */
@@ -167,6 +169,7 @@ export default defineSimulation({
     function sentence(): string {
       const m = mode();
       if (m === 'halt') return haltMessage(tv, haltView()).text;
+      if (blocked && ctx.isHidden('res')) return tr('locked');
       if (m === 'collatz') {
         if (ctx.isHidden('res')) return tr('hidCollatz');
         return player.atEnd ? tr('cDone', { s: big(seq.start), n: seq.steps }) : `${tr('chartSteps', { k: player.index, n: seq.steps })}: ${big(seq.seq[player.index]!)}`;
@@ -179,6 +182,7 @@ export default defineSimulation({
       // Verdeckt: Programme und Folgen laufen erst nach dem Aufdecken
       let max = lastStep();
       if (ctx.isHidden('res')) max = mode() === 'widerspruch' ? Math.min(max, HIDDEN_END) : 0;
+      blocked = ctx.isHidden('res') && k > max;
       if (player.goto(Math.max(0, Math.min(max, k)))) {
         ctx.set(savedStep());
         ctx.announce(sentence());
@@ -190,6 +194,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -209,6 +214,7 @@ export default defineSimulation({
     }
 
     function tap(id: string): void {
+      blocked = false;
       const rest = (prefix: string) => id.slice(prefix.length);
       if (id.startsWith('gs') && (PREDICTIONS as readonly string[]).includes(rest('gs'))) {
         ctx.set({ gs: rest('gs') as Prediction });
@@ -262,10 +268,12 @@ export default defineSimulation({
     /* ---------------- Anzeige ---------------- */
     function updateReadouts(): void {
       const m = mode();
+      const hidden = ctx.isHidden('res');
       const set = (info: string | null, count: string | null, res: string | null) => {
         ctx.readout('info', info);
         ctx.readout('count', count);
-        ctx.readout('res', res);
+        // Ansichten ohne eigenes Ergebnis: Verdeckt braucht es trotzdem eine Zeile zum Aufdecken
+        ctx.readout('res', res ?? (hidden ? '…' : null));
       };
       if (m === 'halt') {
         const s = haltView();
@@ -278,7 +286,7 @@ export default defineSimulation({
       if (m === 'widerspruch') return set(sentence(), ctx.fmt.num(player.index + 1), null);
       if (m === 'pruefer') return set(summary(tv, checkView(), testAll(p.pc as CheckerId, Number(p.kb))).text, null, null);
       if (m === 'klassen') return set(sortMessage(tv, { list: sorted(), current: Number(p.kt), checked: Boolean(p.chk), hidden: ctx.isHidden('res') }).text, null, null);
-      set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null, null);
+      set(hidden ? tr('qTitle', { n: Number(p.qn) }) : tr('qScore', { k: score.right, n: score.total, s: score.streak }), null, null);
     }
     function refresh(): void {
       const key = { halt: 'canvasHalt', collatz: 'canvasCollatz', widerspruch: p.tl === 'tabelle' ? 'canvasDiag' : 'canvasProof', pruefer: 'canvasCheck', klassen: 'canvasSort', ueben: 'canvasQuiz' }[mode()];
@@ -292,6 +300,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (source !== 'sim') blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           if (any('pg')) ctx.set({ k: 0, gs: 'offen', wy: false });
@@ -342,7 +351,13 @@ export default defineSimulation({
         refresh();
       },
       tick(dt) {
-        if (!stepping(p) || ctx.isHidden('res')) return ctx.clock.pause();
+        if (!stepping(p)) return ctx.clock.pause();
+        if (ctx.isHidden('res')) {
+          ctx.clock.pause();
+          blocked = true;
+          ctx.announce(sentence());
+          return refresh();
+        }
         const speed = STEP_SPEEDS[Number(p.sp) - 1] ?? 2;
         // Am Ende gedrückt: noch einmal von vorn
         if (player.atEnd) player.goto(0);
@@ -357,11 +372,13 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         player.goto(0);
         ctx.set(savedStep());
         refresh();
       },
       hiddenChange() {
+        blocked = false;
         rebuild();
         refresh();
       },
@@ -382,9 +399,9 @@ export default defineSimulation({
         const m = mode();
         const hidden = ctx.isHidden('res');
         if (m === 'halt') drawHalt(v, r, haltView());
-        else if (m === 'collatz') drawCollatz(v, r, { c: seq, k: player.index, log: Boolean(p.lg), hidden });
+        else if (m === 'collatz') drawCollatz(v, r, { c: seq, k: player.index, log: Boolean(p.lg), hidden, blocked });
         else if (m === 'widerspruch' && p.tl === 'tabelle') drawDiagonal(v, r, { table: table(), row: Math.min(Number(p.zr), size()), hidden });
-        else if (m === 'widerspruch') drawProof(v, r, { guess: guess(), k: player.index, hidden: proofHidden() });
+        else if (m === 'widerspruch') drawProof(v, r, { guess: guess(), k: player.index, hidden: proofHidden(), blocked });
         else if (m === 'pruefer') drawCheck(v, r, checkView(), testAll(p.pc as CheckerId, Number(p.kb)));
         else if (m === 'klassen') drawSort(v, r, { list: sorted(), current: Number(p.kt), checked: Boolean(p.chk), hidden });
         else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score, hidden });

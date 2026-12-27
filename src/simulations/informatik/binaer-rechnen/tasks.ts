@@ -111,7 +111,7 @@ function carryCount(r: Rand): Body {
     options: null,
     answer: count,
     solution: count
-      ? T(`Übertrag entsteht in Stelle ${places.join(', ')} (rechts ist Stelle 0): ${count} Spalte${count === 1 ? '' : 'n'}.`, `A carry arises in place ${places.join(', ')} (the rightmost is place 0): ${count} column${count === 1 ? '' : 's'}.`)
+      ? T(`Ein Übertrag entsteht in ${count === 1 ? 'Stelle' : 'den Stellen'} ${places.join(', ')} (rechts ist Stelle 0): ${count} Spalte${count === 1 ? '' : 'n'}.`, `A carry arises in ${count === 1 ? 'place' : 'places'} ${places.join(', ')} (the rightmost is place 0): ${count} column${count === 1 ? '' : 's'}.`)
       : T('In keiner Spalte stehen zwei Einsen oder drei: kein Übertrag.', 'No column holds two or three ones: no carry.'),
   };
 }
@@ -139,7 +139,7 @@ function shiftTask(r: Rand): Body {
   const res = shiftLeft(a, k, 8);
   return {
     type: 'number',
-    question: T(`Schiebe ${nb(a, 8)}₂ um ${k} Stelle${k === 1 ? '' : 'n'} nach links (8 Bit, rechts kommen Nullen nach). Welche Dezimalzahl entsteht?`, `Shift ${nb(a, 8)}₂ left by ${k} place${k === 1 ? '' : 's'} (8 bit, zeros enter on the right). Which decimal number results?`),
+    question: T(`Schiebe ${nb(a, 8)}₂ um ${k} Stelle${k === 1 ? '' : 'n'} nach links (8 Bit, rechts kommen Nullen nach). Welche Dezimalzahl entsteht?`, `Shift ${nb(a, 8)}₂ left by ${k} place${k === 1 ? '' : 's'} (8 bits, zeros enter on the right). Which decimal number results?`),
     material: { type: 'row', pattern: a, n: 8 },
     options: null,
     answer: res.after,
@@ -276,7 +276,7 @@ function sarTask(r: Rand): Body {
     answer: res.signed.after,
     solution: T(
       `−${x} : ${2 ** k} ist keine ganze Zahl. Der arithmetische Shift rundet nach unten (Richtung −∞): ${signed(res.signed.after)}.`,
-      `−${x} : ${2 ** k} is not a whole number. The arithmetic shift rounds down (towards −∞): ${signed(res.signed.after)}.`,
+      `−${x} ÷ ${2 ** k} is not a whole number. The arithmetic shift rounds down (towards −∞): ${signed(res.signed.after)}.`,
     ),
   };
 }

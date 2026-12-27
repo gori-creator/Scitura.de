@@ -34,9 +34,10 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const full = c.w - (wide ? 28 : 20);
   let y = c.y + 10;
   text(v, `${v.tr('qTitle', { n: s.n })} · ${v.tr(task.level === 'basic' ? 'qBasic' : 'qAdvanced')}`, x, y + 14, { size: wide ? 16 : 14.5, weight: 700, color: accent });
-  const score = v.tr('qScore', { k: s.score.right, n: s.score.total, s: s.score.streak });
+  // Verdeckt: Der Stand würde verraten, ob die Antwort stimmt
+  const score = s.hidden ? '' : v.tr('qScore', { k: s.score.right, n: s.score.total, s: s.score.streak });
   if (wide) text(v, score, c.x + c.w - 14, y + 14, { size: 12.5, color: v.th.muted, align: 'right' });
-  else {
+  else if (score) {
     y += 19;
     text(v, score, x, y + 14, { size: 12.5, color: v.th.muted });
   }

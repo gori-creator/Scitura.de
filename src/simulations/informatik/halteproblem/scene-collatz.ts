@@ -13,6 +13,8 @@ export interface CollatzView {
   k: number;
   log: boolean;
   hidden: boolean;
+  /** Weitergehen war gesperrt, weil die Lösung verdeckt ist. */
+  blocked?: boolean;
 }
 
 /** Große ganze Zahl mit Dreiergruppen wie überall auf der Seite. */
@@ -32,7 +34,7 @@ function chart(v: View, r: Rect, s: CollatzView): void {
   box(v, r);
   const g = v.g;
   if (s.hidden) {
-    paragraph(v, v.tr('hidCollatz'), r.x + 12, r.y + 12, r.w - 24, { size: 13.5, maxLines: 4 });
+    paragraph(v, v.tr(s.blocked ? 'locked' : 'hidCollatz'), r.x + 12, r.y + 12, r.w - 24, { size: 13.5, maxLines: 4 });
     tileIfRoom(v, { x: r.x + 12, y: r.y + 90, w: r.w - 24, h: r.h - 100 }, 'lupe', '', 260);
     return;
   }
@@ -112,7 +114,7 @@ export function drawCollatz(v: View, r: Rect, s: CollatzView): void {
   const x = r.x + pad;
   const w = r.w - 2 * pad;
   const done = !s.hidden && s.k >= s.c.steps;
-  const msg = s.hidden ? v.tr('hidCollatz') : done ? v.tr('cDone', { s: big(s.c.start), n: s.c.steps }) : v.tr('cRunning', { k: s.k });
+  const msg = s.hidden ? v.tr(s.blocked ? 'locked' : 'hidCollatz') : done ? v.tr('cDone', { s: big(s.c.start), n: s.c.steps }) : v.tr('cRunning', { k: s.k });
   const seq = (sx: number, sy: number, sw: number, max: number): number => {
     heading(v, v.tr('cSeq'), sx, sy);
     const lines = sequenceLines(v, s, sw, max);

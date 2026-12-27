@@ -177,6 +177,8 @@ export default defineSimulation({
     let keySig = '';
     let playing = false;
     let acc = 0;
+    /** Verdeckt weitergehen wollen: Die Ansicht sagt, warum nichts passiert. */
+    let blocked = false;
     let progress = 1;
 
     let task: BinTask = makeTask(1);
@@ -198,6 +200,16 @@ export default defineSimulation({
       playing = false;
       progress = 1;
       ctx.clock.pause();
+    }
+
+    /** Verdeckt laufen keine Schritte: anhalten und sagen, warum. */
+    function lock(): boolean {
+      if (!ctx.hidden) return false;
+      stop();
+      blocked = true;
+      ctx.announce(tr('locked'));
+      refresh();
+      return true;
     }
 
     /* ---------------- Schritte ---------------- */
@@ -232,6 +244,7 @@ export default defineSimulation({
       const n = addWidth();
       const k = columns();
       if (!p.tr || k >= n) return;
+      if (lock()) return;
       const col = addColumns(addX(), addY(), n).columns[k]!;
       const res = judge(col, p.dz, p.cz);
       if (res === 'ok') {
@@ -245,6 +258,8 @@ export default defineSimulation({
       return value ^ (1 << i);
     }
     function tap(id: string): void {
+      if (id.startsWith('sum') && lock()) return;
+      blocked = false;
       if (id.startsWith('xa') || id.startsWith('yb')) {
         stop();
         const key = id.startsWith('xa') ? 'x' : 'y';
@@ -292,6 +307,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -305,6 +321,8 @@ export default defineSimulation({
     }
 
     /* ---------------- Anzeige ---------------- */
+    /** Schrittweise Rechnung ist sichtbar, aber noch nicht am Ende. */
+    const unfinished = () => !ctx.hidden && stepPos().at < stepPos().end;
     function updateReadouts(): void {
       const m = mode();
       ctx.readout('calc', null);
@@ -313,7 +331,8 @@ export default defineSimulation({
       if (m === 'add') {
         const n = addWidth();
         const r = addColumns(addX(), addY(), n);
-        ctx.readout('calc', `${r.a} + ${r.b} = ${r.total} = ${bitString(r.total, r.carry ? n + 1 : n)}₂`);
+        // Noch nicht fertig gerechnet: Die Summe steht erst am Ende da
+        ctx.readout('calc', `${r.a} + ${r.b} = ${unfinished() ? '?' : `${r.total} = ${bitString(r.total, r.carry ? n + 1 : n)}₂`}`);
       } else if (m === 'over') {
         const n = width();
         const f = flags(patternOf(overP(), n), patternOf(overQ(), n), n);
@@ -324,11 +343,11 @@ export default defineSimulation({
         const n = width();
         if (p.tv === 'neg') {
           const neg = negate(p.v, n);
-          ctx.readout('calc', `${num(neg.value)} → ${num(readSigned(neg.negated, n))}: ${bitString(neg.negated, n)}₂`);
+          ctx.readout('calc', `${num(neg.value)} → ${unfinished() ? '?' : `${num(readSigned(neg.negated, n))}: ${bitString(neg.negated, n)}₂`}`);
         } else if (p.tv === 'sub') {
           const s = subtract(p.a, p.b, n);
-          ctx.readout('calc', `${num(s.a)} − ${paren(s.b)} → ${num(s.stored)}: ${bitString(s.result, n)}₂`);
-          ctx.readout('flags', `Carry = ${s.add.carry}, Overflow = ${Number(s.overflow)}`);
+          ctx.readout('calc', `${num(s.a)} − ${paren(s.b)} → ${unfinished() ? '?' : `${num(s.stored)}: ${bitString(s.result, n)}₂`}`);
+          ctx.readout('flags', unfinished() ? null : `Carry = ${s.add.carry}, Overflow = ${Number(s.overflow)}`);
         } else {
           const pat = mask(p.bp, n);
           ctx.readout('calc', `${bitString(pat, n)}₂ = ${pat} / ${num(readSigned(pat, n))}`);
@@ -336,7 +355,7 @@ export default defineSimulation({
       } else if (m === 'shift') {
         if (p.sv === 'mal') {
           const r = multiply(p.mx, p.my);
-          ctx.readout('calc', `${r.a} · ${r.b} = ${r.product} = ${bitString(r.product, bitLength(r.product))}₂`);
+          ctx.readout('calc', `${r.a} · ${r.b} = ${unfinished() ? '?' : `${r.product} = ${bitString(r.product, bitLength(r.product))}₂`}`);
         } else {
           const n = width();
           const sh = p.sv === 'links' ? shiftLeft(p.z, p.k, n) : shiftRight(p.z, p.k, n, p.ar);
@@ -367,6 +386,7 @@ export default defineSimulation({
         hit: (id, r, label) => hits.push({ id, r, label }),
         compact: surface.width < 560,
         hidden: ctx.hidden,
+        blocked,
         image: (key) => ctx.images.get(key) ?? null,
       };
     }
@@ -391,6 +411,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        if (source !== 'sim') blocked = false;
         if (source === 'input') {
           fitInputs(changed);
           if (changed.has('tr')) ctx.set({ st: p.tr ? 0 : 16, dz: '', cz: '' });
@@ -409,6 +430,8 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        if (['run', 'step', 'back', 'end'].includes(id) && lock()) return;
+        blocked = false;
         if (id === 'run') {
           acc = 0;
           playing = true;
@@ -442,6 +465,7 @@ export default defineSimulation({
           stop();
           return;
         }
+        if (lock()) return;
         const step = Math.min(dt, 0.2);
         if (moving(p)) {
           if (!playing) {
@@ -466,7 +490,12 @@ export default defineSimulation({
         ctx.announce(stepSentence());
         if (stepPos().at >= stepPos().end) stop();
       },
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       resetTime() {
+        blocked = false;
         stop();
         if (playable(p)) {
           if (moving(p)) {
