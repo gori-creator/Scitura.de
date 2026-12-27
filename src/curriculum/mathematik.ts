@@ -1421,14 +1421,14 @@ export const mathematik: Subject = {
             slug: L('monte-carlo-pi', 'monte-carlo-pi'),
             title: L('Monte-Carlo-Methode: π mit Zufall bestimmen', 'Monte Carlo method: estimating π by chance'),
             summary: L(
-              'Zufällige Punkte fallen auf ein Quadrat mit einem Kreis darin. Aus dem Anteil im Kreis lässt sich π schätzen. Auch fallende Nadeln (Buffon) verraten π, und die Fläche unter einer Parabel lässt sich genauso schätzen.',
-              'Random points fall on a square with a circle inside. From the share inside the circle you can estimate π. Falling needles (Buffon) also reveal π, and the area under a parabola can be estimated the same way.',
+              'Zufällige Punkte fallen auf ein Quadrat mit einem Kreis darin. Aus dem Anteil im Kreis lässt sich π schätzen. Auch fallende Nadeln (Buffon) verraten π, ein Teich wird mit Punkten ausgemessen, und 200 Versuche zeigen, wie genau eine Schätzung ist. Mit Übungsaufgaben.',
+              'Random points fall on a square with a circle inside. From the share inside the circle you can estimate π. Falling needles (Buffon) also reveal π, a pond is measured with points, and 200 trials show how accurate an estimate is. With practice tasks.',
             ),
             grades: [7, 10],
             kmk: ['M-L5', 'M-L2', 'M-K3'],
             keywords: L(
-              ['Monte-Carlo', 'Kreiszahl', 'Pi', 'Simulation', 'Zufallszahlen', 'Flächenverhältnis', 'Kreisfläche'],
-              ['Monte Carlo', 'pi', 'simulation', 'random numbers', 'area ratio', 'circle area'],
+              ['Monte-Carlo', 'Kreiszahl', 'Pi', 'Simulation', 'Zufallszahlen', 'Flächenverhältnis', 'Kreisfläche', 'Buffon', 'Nadelproblem', 'Flächen schätzen', 'Genauigkeit', 'Zufallspunkte'],
+              ['Monte Carlo', 'pi', 'simulation', 'random numbers', 'area ratio', 'circle area', 'Buffon', 'needle problem', 'estimating areas', 'accuracy', 'random points'],
             ),
             thumb: 'monte-carlo',
           },
