@@ -13,7 +13,7 @@ Die Simulation hat vier Ansichten:
 - **Testen:** Eine Übung mit Aufgabe, Funktionskopf und Testfällen (Aufruf → erwartet). Jeder Fall zeigt ✓ oder ✗ und den erhaltenen Wert; ein fehlschlagender Fall lässt sich im Ablauf ansehen.
 - **Üben:** Vorhersageaufgaben auf zwei Niveaus; die Zahlen wechseln mit der Aufgabennummer, der Lösungsweg steht dabei.
 
-Ein Programm kann in jeder Ansicht verändert werden; der **Aufruf nach dem Programm** (z. B. `max_value([3, 7, 2])`) wird danach ausgewertet, und sein Wert erscheint als „→ 7“.
+Ändern kannst du ein Programm in „Programm schreiben“ und „Testen“; der **Aufruf nach dem Programm** (z. B. `max_value([3, 7, 2])`) wird danach ausgewertet, und sein Wert erscheint als „→ 7“.
 
 ## Die Sprache
 
@@ -331,7 +331,7 @@ Testfälle **zeigen Fehler, beweisen aber nicht die Richtigkeit**: Auch wenn all
 2. [Tracetabelle: Summe Schritt für Schritt](?mode=ablauf&ex=summe&_hide=1): Gehe mit „Vor“ durch alle Schritte und vergleiche mit der Tabelle oben. Wann wird `s` geändert, wann `i`?
 3. [Zuweisung ist keine Gleichung (Tausch)](?mode=ablauf&ex=variablen&_hide=1): Beobachte, dass `b` nach `a = 10` bei 4 bleibt, und wie der Tausch mit `temp` gelingt.
 4. [range(1, 6): die 6 gehört nicht dazu](?mode=ablauf&ex=quadrate&_hide=1): Zähle die Durchläufe und lies die Werte von `i`.
-5. [if, elif, else: nur ein Zweig läuft](?mode=ablauf&ex=noten&_hide=1): Welche Bedingungen werden geprüft? Ändere `points` auf 38 und auf 29.
+5. [if, elif, else: nur ein Zweig läuft](?mode=ablauf&ex=noten&_hide=1): Welche Bedingungen werden geprüft? Wechsle dann zu „Programm schreiben“ und ändere `points` auf 38 und auf 29.
 6. [Zeichenkette: Vokale zählen](?mode=ablauf&ex=vokale&_hide=1): Beobachte `count` und welches Zeichen gerade `ch` ist; die Ausgabe nennt auch erstes und letztes Zeichen.
 7. [Funktionen: Aufrufstapel mit 3 Ebenen](?mode=ablauf&ex=funktion&_hide=1): Achte darauf, wie `area` auf den Stapel kommt und wieder verschwindet, und auf die Variablen jeder Ebene.
 8. [Rekursion: factorial(4) mit 5 Ebenen](?mode=ablauf&ex=rekursion&_hide=1): Beobachte, wie der Stapel wächst und mit den Rückgabewerten 1, 2, 6, 24 abgebaut wird.
@@ -564,8 +564,8 @@ Erhalten: 6, 0, 0, 45. Nur `sum_to(0)` besteht. Bei `n = 4` fehlt die 4 (1 + 2 +
 **Menschen spielen den Aufrufstapel.**
 
 1. Jede Person ist eine **Ebene** (ein Aufruf). Eine Person spielt das Hauptprogramm, ihr Zettel: `print(factorial(4))`.
-2. Das Hauptprogramm ruft `factorial(4)`: Es bekommt eine **neue Person** zugeteilt, die einen Zettel mit `n = 4` und der Funktion in die Hand nimmt und sich **vor** das Hauptprogramm stellt. Sie ruft `factorial(3)`, die nächste Person stellt sich dahinter, und so weiter bis `factorial(1)`.
-3. Die letzte Person kennt den Abbruchfall und ruft laut „**1**“. Sie setzt sich, die Person davor rechnet („2 mal 1“) und ruft „**2**“, dann „6“, dann „24“.
+2. Das Hauptprogramm ruft `factorial(4)`: Es bekommt eine **neue Person** zugeteilt, die einen Zettel mit `n = 4` und der Funktion in die Hand nimmt und sich **vor** das Hauptprogramm stellt. Sie ruft `factorial(3)`, die nächste Person stellt sich wieder davor, und so weiter bis `factorial(1)`.
+3. Die letzte Person kennt den Abbruchfall und ruft laut „**1**“. Sie setzt sich, die Person dahinter rechnet („2 mal 1“) und ruft „**2**“, dann „6“, dann „24“.
 4. Fragen: Wie viele Personen stehen gleichzeitig da (5)? Wer hat welches `n`? Was passiert, wenn niemand den Abbruchfall kennt (der Stapel wird zu hoch)?
 
 Wichtig ist, dass jede Person **nur ihre eigenen Variablen** kennt: So wird greifbar, was „lokale Variable“ bedeutet.
