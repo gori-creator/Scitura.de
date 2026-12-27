@@ -370,7 +370,7 @@ export default defineSimulation({
       const k = clampInt(p.k, 1, 25, 3);
       const s = stage();
       const message = veiled() && s !== 'klar' ? tr('vStageHidden') : tr(s === 'klar' ? 'vStageKlar' : s === 'trans' ? 'vStageTrans' : 'vStageCaesar', { k });
-      return { stage: s, plain, trans: encrypt(plain, a), caesar: caesar(plain, k), transName: byWord ? tr('vCols', { w: word() }) : tr('vSky', { u: stickA() }), shift: k, hidden: veiled(), message, tone: s === 'trans' ? 'ok' : 'info' };
+      return { stage: s, plain, trans: encrypt(plain, a), caesar: caesar(plain, k), transName: byWord ? tr('vCols', { w: word() }) : tr('vSky', { u: stickA() }), shift: k, hidden: veiled(), message, tone: s === 'trans' && !veiled() ? 'ok' : 'info' };
     }
     function doubleState(): DoubleState {
       const plain = msg().text;
