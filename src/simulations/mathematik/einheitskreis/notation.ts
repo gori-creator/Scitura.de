@@ -35,4 +35,4 @@ export function holdFormulas(s: string, max = 24): string {
 }
 
 /** Wie `holdFormulas`, dazu bleiben „sin α“, „cos 60°“ und „tan⁻¹(…)“ beisammen. */
-export const holdTrig = (s: string): string => holdFormulas(s.replace(/(sin|cos|tan)(²?) (?=[α−\d(])/g, '$1$2\u00a0'));
+export const holdTrig = (s: string): string => holdFormulas(s.replace(/(sin|cos|tan)(²?) (?=[α−\d(])/g, '$1$2\u00a0').replace(/([\dπ]) (?=(cm|m|rad|%)(?![a-zäöü]))/g, '$1\u00a0'));

@@ -18,6 +18,8 @@ export function drawSketch(v: View, box: Rect, s: Sketch): void {
   let cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   if (zoomTan) cx -= R * 0.12;
+  // Handy: lange Beschriftung oben links braucht Platz neben dem Kreis
+  if (small && s.kind === 'ray' && s.label.length > 7) cx += Math.max(0, Math.min(34, box.w / 2 - R - 24));
   if (s.kind === 'point') {
     // Gitter in Fünftelschritten zum Ablesen
     for (let i = -5; i <= 5; i++) {

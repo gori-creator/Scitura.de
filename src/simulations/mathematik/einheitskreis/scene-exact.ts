@@ -165,16 +165,16 @@ export function drawExact(v: View, W: number, H: number, s: ExactState): Spot[] 
   const th = v.th;
   if (s.kind === 'all') {
     const spots = drawWreath(v, scene, s);
-    const t = (fn: 'sin' | 'cos' | 'tan') => (s.secret ? '?' : fn === 'tan' && !tanDefined(s.deg) ? v.say('nicht definiert', 'undefined') : exactTrig(s.deg, fn)!);
+    const t = (fn: 'sin' | 'cos' | 'tan') => (s.secret ? '= ?' : fn === 'tan' && !tanDefined(s.deg) ? v.say('ist nicht definiert', 'is undefined') : `= ${exactTrig(s.deg, fn)!}`);
     const rad = formatPiFraction((s.deg * Math.PI) / 180)!;
     cards(v, side, [
       {
         title: `α = ${s.deg}° ≙ ${s.secret ? '?' : rad}`,
         accent: th.series[3]!,
         rows: [
-          { text: `cos α = ${t('cos')}`, color: th.series[0]!, bold: true, big: true },
-          { text: `sin α = ${t('sin')}`, color: th.series[1]!, bold: true, big: true },
-          { text: `tan α = ${t('tan')}`, color: th.series[2]!, bold: true },
+          { text: `cos α ${t('cos')}`, color: th.series[0]!, bold: true, big: true },
+          { text: `sin α ${t('sin')}`, color: th.series[1]!, bold: true, big: true },
+          { text: `tan α ${t('tan')}`, color: th.series[2]!, bold: true },
         ],
       },
       {
