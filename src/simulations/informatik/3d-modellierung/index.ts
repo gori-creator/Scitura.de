@@ -228,7 +228,7 @@ export default defineSimulation({
       switch (mode()) {
         case 'bauen': {
           const s = building();
-          return tr('resBauen', { v: ctx.fmt.num(s.volume, 1), n: s.shown.length });
+          return tr(s.shown.length === 1 ? 'resBauen1' : 'resBauen', { v: ctx.fmt.num(s.volume, 1), n: s.shown.length });
         }
         case 'netz': {
           const s = meshing();
@@ -278,8 +278,8 @@ export default defineSimulation({
           const { bodies: list, sel } = building();
           if (id === 'restore') ctx.set({ bd: '', bs: 1 });
           else if (id === 'add') {
-            if (list.length >= MAX_BODIES) ctx.announce(tr('bFull', { n: MAX_BODIES }));
-            else store([...list, FRESH], list.length + 1);
+            if (list.length >= MAX_BODIES) return ctx.announce(tr('bFull', { n: MAX_BODIES }));
+            store([...list, FRESH], list.length + 1);
           } else if (id === 'remove') {
             if (list.length > 1) store(list.filter((_, i) => i !== sel));
           } else if (id === 'swap' && sel + 1 < list.length) {

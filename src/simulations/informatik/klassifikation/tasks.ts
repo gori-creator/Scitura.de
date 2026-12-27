@@ -63,9 +63,9 @@ export function makeTask(nr: number): KlTask {
       const m = usable - k;
       return {
         ...base,
-        question: txt(`Es gibt ${usable} Beispiele. ${train} % werden zum Trainieren genommen, der Rest zum Testen. Wie viele Testbeispiele sind das?`, `There are ${usable} examples. ${train} % are used for training, the rest for testing. How many test examples are that?`),
+        question: txt(`Es gibt ${usable} Beispiele. ${train} % werden zum Trainieren genommen, der Rest zum Testen. Wie viele Testbeispiele sind das?`, `There are ${usable} examples. ${train}% are used for training, the rest for testing. How many test examples are that?`),
         answer: m,
-        solution: txt(`Training: ${usable} · ${train} : 100 = ${k}. Test: ${usable} − ${k} = ${m}.`, `Training: ${usable} · ${train} : 100 = ${k}. Test: ${usable} − ${k} = ${m}.`),
+        solution: txt(`Training: ${usable} · ${train} : 100 = ${k}. Test: ${usable} − ${k} = ${m}.`, `Training: ${usable} · ${train} ÷ 100 = ${k}. Test: ${usable} − ${k} = ${m}.`),
       };
     }
     case 2: {
@@ -101,7 +101,7 @@ export function makeTask(nr: number): KlTask {
         percent: true,
         question: txt(`Ein Modell wurde mit ${total} Beispielen getestet: richtig positiv ${tp}, falsch positiv ${fp}, falsch negativ ${fn}, richtig negativ ${tn}. Wie groß ist die Genauigkeit in Prozent?`, `A model was tested with ${total} examples: true positive ${tp}, false positive ${fp}, false negative ${fn}, true negative ${tn}. What is the accuracy in percent?`),
         answer: acc,
-        solution: txt(`Richtig sind ${tp} + ${tn} = ${tp + tn} von ${total}. Genauigkeit: ${tp + tn} : ${total} = ${acc} %.`, `Correct are ${tp} + ${tn} = ${tp + tn} of ${total}. Accuracy: ${tp + tn} : ${total} = ${acc} %.`),
+        solution: txt(`Richtig sind ${tp} + ${tn} = ${tp + tn} von ${total}. Genauigkeit: ${tp + tn} : ${total} = ${acc} %.`, `Correct are ${tp} + ${tn} = ${tp + tn} of ${total}. Accuracy: ${tp + tn} ÷ ${total} = ${acc}%.`),
       };
     }
     case 4: {
@@ -123,17 +123,17 @@ export function makeTask(nr: number): KlTask {
       const testPct = pick([48, 50, 55, 60, 62]);
       return {
         ...base,
-        question: txt(`Ein Modell ordnet alle Trainingsbeispiele richtig ein (100 %), aber nur ${testPct} % der neuen Testbeispiele. Was zeigt das?`, `A model classifies all training examples correctly (100 %), but only ${testPct} % of new test examples. What does this show?`),
+        question: txt(`Ein Modell ordnet alle Trainingsbeispiele richtig ein (100 %), aber nur ${testPct} % der neuen Testbeispiele. Was zeigt das?`, `A model classifies all training examples correctly (100%), but only ${testPct}% of new test examples. What does this show?`),
         ...choice(
           [
             txt('Es hat die Trainingsbeispiele auswendig gelernt und verallgemeinert schlecht.', 'It has learned the training examples by heart and generalises badly.'),
             txt('Es ist perfekt, die Testbeispiele sind fehlerhaft.', 'It is perfect, the test examples must be faulty.'),
-            txt('Es braucht gar keine Testdaten, 100 % genügt.', 'It needs no test data at all, 100 % is enough.'),
+            txt('Es braucht gar keine Testdaten, 100 % genügt.', 'It needs no test data at all, 100% is enough.'),
             txt('Es versteht die Dinge genau, nur anders als wir.', 'It understands the things exactly, only differently from us.'),
           ],
           rand,
         ),
-        solution: txt(`100 % auf Bekanntem sagt nichts über Neues. Der große Abstand zu ${testPct} % heißt: Das Modell hat sich Einzelfälle gemerkt (Überanpassung).`, `100 % on known cases says nothing about new ones. The large gap to ${testPct} % means the model has memorised single cases (overfitting).`),
+        solution: txt(`100 % auf Bekanntem sagt nichts über Neues. Der große Abstand zu ${testPct} % heißt: Das Modell hat sich Einzelfälle gemerkt (Überanpassung).`, `100% on known cases says nothing about new ones. The large gap to ${testPct}% means the model has memorised single cases (overfitting).`),
       };
     }
     case 6: {
@@ -163,7 +163,7 @@ export function makeTask(nr: number): KlTask {
         percent: true,
         question: txt(`Beim Test: richtig positiv ${tp}, falsch negativ ${fn}, falsch positiv ${fp}. Wie groß ist die Trefferquote (Recall) in Prozent?`, `In the test: true positive ${tp}, false negative ${fn}, false positive ${fp}. What is the recall in percent?`),
         answer: rec,
-        solution: txt(`Alle wirklich positiven: ${tp} + ${fn} = ${pos}. Trefferquote: ${tp} : ${pos} = ${rec} %. Die falsch positiven zählen hier nicht.`, `All real positives: ${tp} + ${fn} = ${pos}. Recall: ${tp} : ${pos} = ${rec} %. False positives do not count here.`),
+        solution: txt(`Alle wirklich positiven: ${tp} + ${fn} = ${pos}. Trefferquote: ${tp} : ${pos} = ${rec} %. Die falsch positiven zählen hier nicht.`, `All real positives: ${tp} + ${fn} = ${pos}. Recall: ${tp} ÷ ${pos} = ${rec}%. False positives do not count here.`),
       };
     }
     case 8: {
@@ -177,7 +177,7 @@ export function makeTask(nr: number): KlTask {
         percent: true,
         question: txt(`Beim Test: richtig positiv ${tp}, falsch positiv ${fp}, falsch negativ ${fn}. Wie groß ist die Präzision in Prozent?`, `In the test: true positive ${tp}, false positive ${fp}, false negative ${fn}. What is the precision in percent?`),
         answer: pre,
-        solution: txt(`Alle als positiv gemeldeten: ${tp} + ${fp} = ${said}. Präzision: ${tp} : ${said} = ${pre} %. Die falsch negativen zählen hier nicht.`, `All reported as positive: ${tp} + ${fp} = ${said}. Precision: ${tp} : ${said} = ${pre} %. False negatives do not count here.`),
+        solution: txt(`Alle als positiv gemeldeten: ${tp} + ${fp} = ${said}. Präzision: ${tp} : ${said} = ${pre} %. Die falsch negativen zählen hier nicht.`, `All reported as positive: ${tp} + ${fp} = ${said}. Precision: ${tp} ÷ ${said} = ${pre}%. False negatives do not count here.`),
       };
     }
     case 9: {
@@ -190,9 +190,9 @@ export function makeTask(nr: number): KlTask {
       return {
         ...base,
         percent: true,
-        question: txt(`Von ${total} Teilen sind ${k} defekt. Ein „Modell“ sagt immer „in Ordnung“. Wie groß ist seine Genauigkeit in Prozent?`, `Of ${total} parts ${k} are defective. A “model” always says “fine”. What is its accuracy in percent?`),
+        question: txt(`Von ${total} Teilen ${k === 1 ? 'ist' : 'sind'} ${k} defekt. Ein „Modell“ sagt immer „in Ordnung“. Wie groß ist seine Genauigkeit in Prozent?`, `Of ${total} parts ${k} ${k === 1 ? 'is' : 'are'} defective. A “model” always says “fine”. What is its accuracy in percent?`),
         answer: acc,
-        solution: txt(`Richtig sind alle ${total - k} guten Teile, falsch die ${k} defekten. ${total - k} : ${total} = ${acc} %. Die Trefferquote ist 0 %: Es findet kein defektes Teil.`, `All ${total - k} good parts are right, the ${k} defective ones wrong. ${total - k} : ${total} = ${acc} %. Recall is 0 %: it finds no defective part.`),
+        solution: txt(`Richtig sind alle ${total - k} guten Teile, falsch ${k === 1 ? 'ist das eine defekte' : `die ${k} defekten`}. ${total - k} : ${total} = ${acc} %. Die Trefferquote ist 0 %: Es findet kein defektes Teil.`, `All ${total - k} good parts are right, the ${k === 1 ? 'one defective part is' : `${k} defective ones`} wrong. ${total - k} ÷ ${total} = ${acc}%. Recall is 0%: it finds no defective part.`),
       };
     }
     case 10: {

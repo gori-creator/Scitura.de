@@ -17,6 +17,8 @@ export interface TextState {
   /** Gleiche Geheimbuchstaben markieren. */
   same: boolean;
   hidden: boolean;
+  /** Verdeckt: „Weiter“ wurde versucht und ist gesperrt. */
+  blocked?: boolean;
 }
 
 type Tr = Pick<View, 'tr'>;
@@ -71,6 +73,7 @@ export function plainsBehind(s: TextState, cipher: string): string[] {
 export function textMessage(v: Tr, s: TextState): string {
   const t = s.msg.text;
   if (!t || !stepsOf(s).some((x) => x.index >= 0)) return v.tr('tEmpty');
+  if (s.hidden && s.blocked) return v.tr('locked');
   if (s.pos === 0) return v.tr(s.dir === 'ver' ? 'tStartEnc' : 'tStartDec', { k: s.key });
   if (s.pos >= t.length) return v.tr(s.dir === 'ver' ? 'tDoneEnc' : 'tDoneDec', { r: resultOf(s) });
   const x = stepsOf(s)[s.pos - 1]!;
@@ -80,6 +83,8 @@ export function textMessage(v: Tr, s: TextState): string {
 
 /** Warnung zum Schlüssel oder zu gleichen Geheimbuchstaben. */
 export function keyWarning(v: Tr, s: TextState): { text: string; tone: Tone } | null {
+  // Verdeckt ist die Wirkung des Schlüssels selbst die Frage
+  if (s.hidden) return null;
   const p = period(s.key);
   if ([...s.key].every((c) => c === 'A')) return { text: v.tr('wZero', { k: s.key }), tone: 'no' };
   if (p.length < s.key.length) return { text: v.tr('wPeriod', { k: s.key, p, n: p.length, m: s.key.length }), tone: 'no' };
@@ -201,7 +206,7 @@ export function drawTextView(v: View, r: Rect, s: TextState): void {
     if (cw >= 20) text(v, String(letterIndex(c)), tx + i * cw + cw / 2, y + 40, { size: 12, align: 'center', color: v.th.muted });
   });
   y += 50;
-  y += paragraph(v, ref && cur ? `${ref.from} → ${ref.to}: ${sumText(ref.from, shift, s.dir)}` : v.tr('tHowSum'), tx, y, tw, { size: wide ? 14 : 13, weight: 700, maxLines: 4 }) + 8;
+  y += paragraph(v, ref && cur ? `${ref.from} → ${ref.to}: ${sumText(ref.from, shift, s.dir)}` : v.tr(s.dir === 'ver' ? 'tHowSum' : 'tHowDiff'), tx, y, tw, { size: wide ? 14 : 13, weight: 700, maxLines: 4 }) + 8;
   if (wide) {
     y += banner(v, tx, y, tw, textMessage(v, s), s.pos >= s.msg.text.length && s.msg.text ? 'ok' : 'info') + 8;
     const warn = keyWarning(v, s);

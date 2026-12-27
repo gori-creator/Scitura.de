@@ -124,7 +124,8 @@ export function drawFreq(v: View, r: Rect, s: FreqState): void {
   const poss = possibleImages(s.letter, s.key).length;
   const p = period(s.key);
   const note = v.tr(p.length < s.key.length ? 'fPeriod' : 'fAlphabets', { n: p.length, p, k: s.key, a: poss });
-  y += paragraph(v, note, x, y, w, { size: 13, color: v.th.muted, maxLines: 3 }) + 4;
+  // Verdeckt ist die Zahl der Alphabete selbst die Frage
+  if (!s.hidden) y += paragraph(v, note, x, y, w, { size: 13, color: v.th.muted, maxLines: 3 }) + 4;
   y += paragraph(v, v.tr('fIc', { l: v.fmt.fixed(IC_LANGUAGE[v.lang], 3), r: v.fmt.fixed(IC_RANDOM, 3) }), x, y, w, { size: 12.5, color: v.th.muted, maxLines: 4 }) + 6;
   drawTiles(v, { x, y, w, h: r.h - y - 6 }, [
     ['lupe', v.tr('capLens')],

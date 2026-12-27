@@ -172,7 +172,7 @@ export function drawHome(v: View, r: Rect, s: HomeState): void {
     const panelH = Math.min(r.h - 2 * pad, Math.max(230, r.h * 0.6));
     diagnosisPanel(v, { x: px, y: r.y + pad, w: pw, h: panelH }, s, list);
     const rest = r.h - 2 * pad - panelH - 10;
-    if (rest > 80) drawTile(v, { x: px, y: r.y + pad + panelH + 10, w: pw, h: rest }, 'klingelschild', v.tr('tDoorbell'));
+    if (rest > 80) drawTile(v, { x: px, y: r.y + pad + panelH + 10, w: pw, h: rest }, 'klingelschild', s.hidden ? '' : v.tr('tDoorbell'));
   } else {
     const diagH = Math.min(r.h - 130, Math.max(330, r.h * 0.66));
     diagram(v, { x: r.x + pad, y: r.y + 4, w: r.w - 2 * pad, h: diagH }, s, list);
@@ -181,7 +181,7 @@ export function drawHome(v: View, r: Rect, s: HomeState): void {
     const used = diagnosisPanel(v, { x: r.x + pad, y, w: r.w - 2 * pad, h }, s, list);
     // Freien Platz im Feld mit dem Alltagsbild füllen
     const rest = h - used - 10;
-    if (rest > 54) drawTile(v, { x: r.x + pad + 8, y: y + used + 2, w: r.w - 2 * pad - 16, h: rest }, 'klingelschild', rest > 100 ? v.tr('tDoorbell') : undefined);
+    if (rest > 54) drawTile(v, { x: r.x + pad + 8, y: y + used + 2, w: r.w - 2 * pad - 16, h: rest }, 'klingelschild', rest > 100 && !s.hidden ? v.tr('tDoorbell') : undefined);
   }
 }
 

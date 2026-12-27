@@ -9,7 +9,7 @@ import { renderModel, type Rgb } from '../src/simulations/informatik/3d-modellie
 import { buildMessage, buildView, type BuildState } from '../src/simulations/informatik/3d-modellierung/scene-build';
 import { meshMessage } from '../src/simulations/informatik/3d-modellierung/scene-mesh';
 import { printMessage, printView } from '../src/simulations/informatik/3d-modellierung/scene-print';
-import { bounds, castRay, changed, decodeBodies, encodeBodies, inModel, LIMITS, MAX_BODIES, measureModel, normalAt, type Body, type Vec } from '../src/simulations/informatik/3d-modellierung/solids';
+import { bounds, castRay, changed, decodeBodies, encodeBodies, inModel, LIMITS, MAX_BODIES, measureModel, volumeOf, normalAt, type Body, type Vec } from '../src/simulations/informatik/3d-modellierung/solids';
 import { STRINGS } from '../src/simulations/informatik/3d-modellierung/strings';
 import { BASIC, checkTask, makeTask, TASK_COUNT } from '../src/simulations/informatik/3d-modellierung/tasks';
 import { IMAGES } from '../src/simulations/informatik/3d-modellierung/tiles';
@@ -323,5 +323,20 @@ describe('Aufgaben', () => {
       const n = Number(/\d+/.exec(t.question.de)![0]);
       expect(makeMesh('zylinder', n).tris).toHaveLength(t.answer);
     }
+  });
+});
+
+describe('Rauminhalt für die Anzeige', () => {
+  const steps = (id: 'wuerfel' | 'tasse' | 'bruecke') => modelBodies(id).map((_, i, all) => volumeOf(all.slice(0, i + 1)) / 1000);
+
+  it('rechnet Quader genau', () => {
+    expect(steps('wuerfel')[0]).toBeCloseTo(64, 9);
+    expect(steps('wuerfel')[1]).toBeCloseTo(48, 9);
+    expect(steps('bruecke')[1]).toBeCloseTo(50.4 - 17.28, 6);
+  });
+
+  it('rechnet die Tasse auf eine Nachkommastelle genau wie im Lernmaterial', () => {
+    expect(Math.abs(steps('tasse')[0]! - (Math.PI * 22 ** 2 * 50) / 1000)).toBeLessThan(0.01);
+    expect(steps('tasse').map((v) => v.toFixed(1))).toEqual(['76.0', '79.9', '78.6', '31.8']);
   });
 });

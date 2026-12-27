@@ -7,12 +7,19 @@ import {
   cleanSchedule,
   completeSchedule,
   deadlockMachine,
+  findCycle,
   finished,
   LOCK_MODES,
   lockMachine,
   raceMachine,
   REMEDIES,
+  resourceGraph,
   runSchedule,
+  simulateBuffer,
+  simulatePark,
+  simulateTable,
+  tableCycle,
+  tableStuck,
   type LockMode,
   type Machine,
   type Remedy,
@@ -205,6 +212,8 @@ export default defineSimulation({
     let clock: number | null = null;
     /** Abspielstand der Zeitleiste; −1 zeigt alles. */
     let cursor = -1;
+    /** Abspielen im verdeckten Zustand versucht: Die Meldung sagt, wie es weitergeht. */
+    let blocked = false;
     let task: Task = makeTask(1);
     let verdict: Verdict | null = null;
     let tries = 0;
@@ -257,14 +266,31 @@ export default defineSimulation({
       if (m === 'wettlauf' || m === 'sperre' || graph(values())) {
         const s = stepper()!;
         const state = runSchedule(s.machine, s.schedule).state;
-        return m === 'verklemmung' ? null : `${tr('account')} = ${ctx.fmt.num(state.shared)}`;
+        if (m === 'verklemmung') return tr(findCycle(resourceGraph(s.machine, state)) ? 'rDead' : 'rNoDead');
+        return `${tr('account')} = ${ctx.fmt.num(state.shared)}`;
+      }
+      if (m === 'semaphor' && p.sa === 'puffer') {
+        const s = bufferState();
+        const b = simulateBuffer(s.size, s.events, s.sem);
+        return s.sem ? tr('rBuffer', { f: b.free, u: b.used }) : tr('rBufferNo', { n: b.items.length, e: b.errors });
+      }
+      if (m === 'semaphor') {
+        const s = parkState();
+        const park = simulatePark(s.places, s.events, s.sem);
+        return s.sem ? tr('rPark', { v: park.value, q: park.queue.length }) : tr('rParkNo', { n: park.inside.length, c: park.clash });
+      }
+      if (m === 'verklemmung') {
+        const s = tableState();
+        const t = simulateTable(s.n, s.events, s.ordered);
+        return tableStuck(t, s.ordered) || tableCycle(t, s.ordered) ? tr('rDead') : tr('rEat', { n: t.stage.filter((x) => x === 2).length });
       }
       if (m === 'vergleich') return tr('timeEnd', { t: timeline(compareState()).total });
+      if (m === 'irrtum') return tr('mWrong');
       return null;
     }
     function refresh(): void {
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas_${mode()}`));
-      ctx.readout('info', message());
+      ctx.readout('info', blocked && veiled() ? tr('locked') : message());
       ctx.readout('res', result());
       ctx.requestRender();
     }
@@ -305,6 +331,7 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
       const [kind = '', a = ''] = id.split('-');
+      blocked = false;
       if (kind === 'run') doStep(a === 'b' ? 1 : 0);
       else if (kind === 'sq') {
         halt();
@@ -340,6 +367,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -349,12 +377,13 @@ export default defineSimulation({
           score.streak++;
         }
       } else score.streak = 0;
-      ctx.announce(`${tr(res === 'ok' ? 'qOk' : 'qNo')} ${showSolution({ verdict, tries, hidden: veiled() }) ? task.solution[lang] : ''}`.trim());
+      ctx.announce(`${tr(res === 'ok' ? 'qOk' : 'qNo')} ${showSolution({ verdict, tries }) ? task.solution[lang] : ''}`.trim());
     }
 
     return {
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
+        blocked = false;
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           // Neue Einstellungen beginnen neu, außer wenn der Ablauf selbst mitkommt
@@ -374,6 +403,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'check') runCheck();
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
@@ -401,6 +431,11 @@ export default defineSimulation({
         const s = stepper();
         if (veiled() || (!s && mode() !== 'vergleich')) {
           ctx.clock.pause();
+          if (s || mode() === 'vergleich') {
+            blocked = true;
+            ctx.announce(tr('locked'));
+            refresh();
+          }
           return;
         }
         const first = clock === null;
@@ -434,11 +469,15 @@ export default defineSimulation({
       },
       resetTime() {
         halt();
+        blocked = false;
         const s = stepper();
         if (s && !ctx.locked) ctx.set({ [s.key]: '' });
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];
@@ -460,7 +499,7 @@ export default defineSimulation({
         else if (m === 'verklemmung') (p.va === 'tisch' ? () => drawTableScene(v, r, tableState()) : () => drawDead(v, r, deadState()))();
         else if (m === 'vergleich') drawCompare(v, r, compareState());
         else if (m === 'irrtum') drawMyths(v, r, mythState());
-        else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict, tries, score, hidden: veiled() });
+        else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict, tries, score, hidden: false });
         const all: KeyTarget[] = hits.filter((h) => h.label).map((h) => ({ id: h.id, label: h.label!, rect: h.r, activate: () => tap(h.id) }));
         const sig = all.map((k) => `${k.id}:${k.label}:${k.rect ? `${Math.round(k.rect.x)},${Math.round(k.rect.y)}` : ''}`).join('|');
         if (sig !== keySig) {

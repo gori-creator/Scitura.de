@@ -446,7 +446,7 @@ export interface Account {
 
 export const ACCOUNTS: Account[] = [
   { name: 'Mia', password: 'sonne123', salt: 'k7q2' },
-  { name: 'Can', password: 'qwertz', salt: '9fme' },
+  { name: 'Cem', password: 'qwertz', salt: '9fme' },
   { name: 'Lea', password: 'sonne123', salt: 'b4xa' },
   { name: 'Emil', password: 'Tisch!Wolke9', salt: 'r0tu' },
 ];

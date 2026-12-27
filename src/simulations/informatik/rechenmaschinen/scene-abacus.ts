@@ -14,14 +14,17 @@ export interface AbacusState {
   /** Zahl, die der Abakus gerade zeigt. */
   value: number;
   hidden: boolean;
+  /** Verdeckt wurde „Nächste Stelle addieren“ versucht. */
+  held?: boolean;
 }
-export function abacusState(start: number, add: number, step: number): Omit<AbacusState, 'hidden'> {
+export function abacusState(start: number, add: number, step: number): Omit<AbacusState, 'hidden' | 'held'> {
   const steps = add > 0 ? addSteps(start, add) : [];
   const at = Math.min(steps.length, Math.max(0, Math.floor(step)));
   return { start, add, step: at, steps, value: at ? steps[at - 1]!.value : start };
 }
 export const placeName = (v: Pick<Tv, 'tr'>, place: number): string => v.tr(`place${place}`);
 export function abacusMessage(v: Tv, s: AbacusState): Message {
+  if (s.hidden && s.held) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr(s.step ? 'aAskSum' : 'aAsk', { a: s.add }), tone: 'info' };
   const last = s.steps[s.step - 1];
   if (!last) return { text: v.tr(s.value ? 'aShows' : 'aEmpty', { n: v.fmt.num(s.value, 0), k: beadsUsed(s.value) }), tone: 'info' };

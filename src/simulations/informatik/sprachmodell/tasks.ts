@@ -94,8 +94,9 @@ function words(lang: Lang) {
   const t = (de: string, en: string) => (lang === 'de' ? de : en);
   const q = (w: string) => t(`„${w}“`, `“${w}”`);
   const name = (w: string) => (w === END ? t('Satzende', 'end of sentence') : w);
-  const pct = (p: number) => `${String(Math.round(p * 1000) / 10).replace('.', lang === 'de' ? ',' : '.')} %`;
-  return { t, q, name, pct };
+  const pct = (p: number) => `${String(Math.round(p * 1000) / 10).replace('.', lang === 'de' ? ',' : '.')}${lang === 'de' ? ' ' : ''}%`;
+  const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+  return { t, q, name, pct, times };
 }
 
 /* ------------------------------------------------------------------ */
@@ -103,7 +104,7 @@ function words(lang: Lang) {
 /* ------------------------------------------------------------------ */
 
 function taskCount(lang: Lang, rand: Rand): Body {
-  const { t, q } = words(lang);
+  const { t, q, times } = words(lang);
   const c = pick(
     cachedPool(lang, 1, 3).filter((x) => x.cands.some((y) => y.word !== END)),
     rand,
@@ -117,7 +118,7 @@ function taskCount(lang: Lang, rand: Rand): Body {
     answer: follower.count,
     tol: 0,
     percent: false,
-    solution: t(`Jede Stelle mit ${q(ctx)} suchen und das nächste Wort notieren. ${q(follower.word)} steht ${follower.count}-mal dahinter, insgesamt gibt es ${total(c.cands)} Fundstellen.`, `Find every place with ${q(ctx)} and note the next word. ${q(follower.word)} comes after it ${follower.count} times; there are ${total(c.cands)} matches in total.`),
+    solution: t(`Jede Stelle mit ${q(ctx)} suchen und das nächste Wort notieren. ${q(follower.word)} steht ${follower.count}-mal dahinter, insgesamt gibt es ${total(c.cands)} Fundstellen.`, `Find every place with ${q(ctx)} and note the next word. ${q(follower.word)} comes after it ${times(follower.count)}; there are ${total(c.cands)} matches in total.`),
   };
 }
 
@@ -146,7 +147,7 @@ function taskMost(lang: Lang, rand: Rand): Body {
 }
 
 function taskPercent(lang: Lang, rand: Rand): Body {
-  const { t, q, name, pct } = words(lang);
+  const { t, q, pct, times } = words(lang);
   const c = pick(cachedPool(lang, 1, 3).filter((x) => x.cands.length >= 2), rand);
   const f = pick(c.cands, rand);
   const all = total(c.cands);
@@ -159,7 +160,7 @@ function taskPercent(lang: Lang, rand: Rand): Body {
     answer: Math.round(exact),
     tol: 0.5,
     percent: true,
-    solution: t(`${q(ctx)} kommt ${all}-mal vor, danach folgt ${name(f.word)} ${f.count}-mal: ${f.count} : ${all} = ${pct(f.count / all)}.`, `${q(ctx)} occurs ${all} times, ${name(f.word)} follows ${f.count} times: ${f.count} : ${all} = ${pct(f.count / all)}.`),
+    solution: t(`${q(ctx)} kommt ${all}-mal vor, danach folgt ${f.count}-mal ${f.word === END ? 'das Satzende' : q(f.word)}: ${f.count} : ${all} = ${pct(f.count / all)}.`, `${q(ctx)} occurs ${times(all)}, followed ${times(f.count)} by ${f.word === END ? 'the end of the sentence' : q(f.word)}: ${f.count} ÷ ${all} = ${pct(f.count / all)}.`),
   };
 }
 
@@ -339,7 +340,7 @@ const PAIRS: readonly [string, string][] = [['Suppe', 'Form'], ['Sonne', 'Wind']
 const PAIRS_EN: readonly [string, string][] = [['soup', 'tin'], ['sun', 'wind'], ['king', 'dragon'], ['rain', 'snow']];
 
 function taskTemperature(lang: Lang, rand: Rand): Body {
-  const { t, q, pct } = words(lang);
+  const { t, q, pct, times } = words(lang);
   const [a, b] = pick(lang === 'de' ? PAIRS : PAIRS_EN, rand);
   const [ca, cb, temp] = pick([[3, 1, 0.5], [2, 1, 0.5], [4, 1, 0.5], [4, 2, 0.5], [3, 2, 0.5], [9, 1, 2], [4, 1, 2], [9, 4, 2], [16, 1, 2], [16, 9, 2]] as const, rand);
   const ps = temperature([ca / (ca + cb), cb / (ca + cb)], temp);
@@ -347,7 +348,7 @@ function taskTemperature(lang: Lang, rand: Rand): Body {
   const shown = (x: number) => String(Math.round(x * 100) / 100).replace('.', lang === 'de' ? ',' : '.');
   const temperatureText = shown(temp);
   return {
-    question: t(`Auf einen Kontext folgte ${ca}-mal ${q(a)} und ${cb}-mal ${q(b)}. Wie wahrscheinlich ist ${q(a)} bei Temperatur T = ${temperatureText}? (in Prozent, gerundet)`, `A context was followed ${ca} times by ${q(a)} and ${cb} times by ${q(b)}. How likely is ${q(a)} at temperature T = ${temperatureText}? (in percent, rounded)`),
+    question: t(`Auf einen Kontext folgte ${ca}-mal ${q(a)} und ${cb}-mal ${q(b)}. Wie wahrscheinlich ist ${q(a)} bei Temperatur T = ${temperatureText}? (in Prozent, gerundet)`, `A context was followed ${times(ca)} by ${q(a)} and ${times(cb)} by ${q(b)}. How likely is ${q(a)} at temperature T = ${temperatureText}? (in percent, rounded)`),
     lines: [],
     options: null,
     answer: Math.round(ps[0]! * 100),
@@ -355,7 +356,7 @@ function taskTemperature(lang: Lang, rand: Rand): Body {
     percent: true,
     solution: t(
       `Jeder Anteil wird mit 1 : T = ${shown(1 / temp)} potenziert, das entspricht hier ${temp === 0.5 ? 'dem Quadrat' : 'der Wurzel'} der Anzahlen: ${shown(ps2[0]!)} und ${shown(ps2[1]!)}. ${shown(ps2[0]!)} : (${shown(ps2[0]!)} + ${shown(ps2[1]!)}) = ${pct(ps[0]!)}.`,
-      `Each share is raised to the power 1 : T = ${shown(1 / temp)}, which here is ${temp === 0.5 ? 'the square' : 'the square root'} of the counts: ${shown(ps2[0]!)} and ${shown(ps2[1]!)}. ${shown(ps2[0]!)} : (${shown(ps2[0]!)} + ${shown(ps2[1]!)}) = ${pct(ps[0]!)}.`,
+      `Each share is raised to the power 1 ÷ T = ${shown(1 / temp)}, which here is ${temp === 0.5 ? 'the square' : 'the square root'} of the counts: ${shown(ps2[0]!)} and ${shown(ps2[1]!)}. ${shown(ps2[0]!)} ÷ (${shown(ps2[0]!)} + ${shown(ps2[1]!)}) = ${pct(ps[0]!)}.`,
     ),
   };
 }
@@ -374,10 +375,11 @@ function taskTopK(lang: Lang, rand: Rand): Body {
     question: t(`Folgewörter (häufigste zuerst): ${list}. Gewählt wird nur unter den besten ${k}. Wie wahrscheinlich ist dann ${q(names[which]!)}? (in Prozent, gerundet)`, `Next words (most frequent first): ${list}. Only the best ${k} are chosen from. How likely is ${q(names[which]!)} then? (in percent, rounded)`),
     lines: [],
     options: null,
-    answer: Math.round(ps[which]! * 100),
+    // 3 : 8 = 37,5 % wird aufgerundet; der Anteil als Kommazahl läge knapp darunter
+    answer: Math.round((100 * counts[which]!) / kept),
     tol: 0.5,
     percent: true,
-    solution: t(`Die besten ${k} haben zusammen ${kept} von ${all}. Neu gerechnet: ${counts[which]} : ${kept} = ${pct(ps[which]!)}.`, `The best ${k} have ${kept} of ${all} together. Recalculated: ${counts[which]} : ${kept} = ${pct(ps[which]!)}.`),
+    solution: t(`Die besten ${k} haben zusammen ${kept} von ${all}. Neu gerechnet: ${counts[which]} : ${kept} = ${pct(ps[which]!)}.`, `The best ${k} have ${kept} of ${all} together. Recalculated: ${counts[which]} ÷ ${kept} = ${pct(ps[which]!)}.`),
   };
 }
 
@@ -479,10 +481,10 @@ function taskSentence(lang: Lang, rand: Rand): Body {
     factors.push(`${cands.find((c) => c.word === all[i])!.count}/${total(cands)}`);
   }
   return {
-    question: t(`Ein Modell mit einem Wort Gedächtnis hat nur diese Sätze gelernt. Wie wahrscheinlich erzeugt es genau den Satz „${sentence(found)}“ und dann das Ende? (in Prozent, gerundet)`, `A model with one word of memory has learned only these sentences. How likely does it generate exactly the sentence “${sentence(found)}” and then the end? (in percent, rounded)`),
+    question: t(`Ein Modell mit einem Wort Gedächtnis hat nur diese Sätze gelernt. Wie wahrscheinlich erzeugt es genau den Satz „${sentence(found)}“ und dann das Ende? (in Prozent, gerundet)`, `A model with one word of memory has learned only these sentences. How likely is it to generate exactly the sentence “${sentence(found)}” and then the end? (in percent, rounded)`),
     lines,
     options: null,
-    answer: Math.round(p * 100),
+    answer: Math.round(p * 100 + 1e-9),
     tol: 0.5,
     percent: true,
     solution: t(`Für jeden Schritt die Anzahl des nächsten Worts durch alle Fundstellen teilen (auch Satzanfang und Satzende) und multiplizieren: ${factors.join(' · ')} = ${pct(p)}.`, `For each step divide the count of the next word by all matches (including start and end) and multiply: ${factors.join(' · ')} = ${pct(p)}.`),

@@ -236,7 +236,7 @@ Netzadresse **192.168.1.64**, Broadcast **192.168.1.127**, **62 Geräte**.
 Netzadresse **10.20.16.0**, Broadcast **10.20.31.255**, 4094 Geräte. 10.20.33.1 liegt **nicht** darin (sein Netz ist 10.20.32.0).
 </details>
 
-**9. Netz planen.** In einem Netz sollen 50 Geräte Platz haben. Welches ist die kleinste Maske, mit der das geht?
+**9. Netz planen.** In einem Netz sollen 50 Geräte Platz haben. Welche Maske gehört zum kleinsten Netz, das ausreicht?
 
 <details>
 <summary>Lösung</summary>

@@ -37,7 +37,7 @@ export function errorsMessage(v: Words, s: ErrorState): Message {
 export function metricLines(v: Words, m: Matrix): { name: string; value: string; hint: string }[] {
   const x = metrics(m);
   const n = m.tp + m.fp + m.fn + m.tn;
-  const line = (part: number, whole: number, p: number | null) => (p === null ? `${part} : ${whole} → ${percentText(null, v.lang)}` : v.tr('fraction', { a: part, b: whole, p: percentText(p, v.lang) }));
+  const line = (part: number, whole: number, p: number | null) => (p === null ? `${part} ${v.lang === 'de' ? ':' : '÷'} ${whole} → ${percentText(null, v.lang)}` : v.tr('fraction', { a: part, b: whole, p: percentText(p, v.lang) }));
   return [
     { name: v.tr('accuracy'), value: line(m.tp + m.tn, n, x.accuracy), hint: v.tr('accuracyHint') },
     { name: v.tr('recall'), value: line(m.tp, m.tp + m.fn, x.recall), hint: v.tr('recallHint') },

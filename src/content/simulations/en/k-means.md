@@ -142,7 +142,7 @@ distance² to A: 2² + 3² = 13. distance² to B: 4² + 3² = 25. The point join
 
 <details><summary>Show solution</summary>
 
-x = (1 + 3 + 5) : 3 = 3, y = (2 + 2 + 8) : 3 = 4. New centre (3 | 4).
+x = (1 + 3 + 5) ÷ 3 = 3, y = (2 + 2 + 8) ÷ 3 = 4. New centre (3 | 4).
 
 </details>
 

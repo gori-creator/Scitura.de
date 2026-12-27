@@ -41,8 +41,8 @@ export function signalsOf(s: ClockState): ClockSignals {
 const levelText = (x: Level): string => (x === 'x' ? '?' : x === 'v' ? '0' : String(x));
 
 /** Satz zur aktuellen Zeit (auch für Bildschirmleser). */
-export function clockSentence(v: Pick<View, 'tr' | 'hidden'>, s: ClockState): string {
-  if (v.hidden) return v.tr(s.type === 'd' ? 'ckAsk' : 'ckAskRs');
+export function clockSentence(v: Pick<View, 'tr' | 'hidden' | 'blocked'>, s: ClockState): string {
+  if (v.hidden) return v.tr(v.blocked ? 'locked' : s.type === 'd' ? 'ckAsk' : 'ckAskRs');
   const sig = signalsOf(s);
   const t = clockTime(s.t);
   const c = sig.c[t]!;

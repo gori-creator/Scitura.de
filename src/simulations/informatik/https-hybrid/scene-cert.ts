@@ -4,7 +4,7 @@
  */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { box, card, chip, drawLock, fitted, paragraph, paragraphHeight, text, title, type View } from './common';
-import { checkCert, type CertInput } from './model';
+import { checkCert, FAKE, SHOP, type CertInput } from './model';
 import { drawTile, drawTiles } from './tiles';
 
 export interface CertState {
@@ -13,11 +13,14 @@ export interface CertState {
   hidden: boolean;
 }
 
+/** Erfundene Adresse in der Sprache der Seite. */
+const hostName = (v: Pick<View, 'tr'>, host: string): string => (host === SHOP ? SHOP : v.tr(host === FAKE ? 'hostFake' : 'hostOld'));
+
 export function certLines(v: Pick<View, 'tr'>, s: CertState): string[] {
   const res = checkCert(s.input, s.fraud);
   return [
-    v.tr('cFor', { name: res.certName }),
-    v.tr('cUntil', { d: s.input.valid ? '31.12.2027' : '31.03.2027' }),
+    v.tr('cFor', { name: hostName(v, res.certName) }),
+    v.tr('cUntil', { d: v.tr(s.input.valid ? 'dateLater' : 'dateOver') }),
     v.tr('cBy', { a: v.tr(s.input.issuer ? 'issuerKnown' : 'issuerUnknown') }),
     v.tr('cKey'),
   ];
@@ -25,14 +28,14 @@ export function certLines(v: Pick<View, 'tr'>, s: CertState): string[] {
 
 export function warnLines(v: Pick<View, 'tr'>, s: CertState): string[] {
   const res = checkCert(s.input, s.fraud);
-  return res.reasons.map((x) => v.tr(x === 'name' ? 'warnName' : x === 'expired' ? 'warnExpired' : 'warnIssuer', { name: res.certName }));
+  return res.reasons.map((x) => v.tr(x === 'name' ? 'warnName' : x === 'expired' ? 'warnExpired' : 'warnIssuer', { name: hostName(v, res.certName) }));
 }
 
 export function certMessage(v: Pick<View, 'tr'>, s: CertState): string {
   if (s.hidden) return v.tr('cHidden');
   const res = checkCert(s.input, s.fraud);
   if (!res.ok) return `${v.tr('warnHead')}. ${warnLines(v, s).join(' ')}`;
-  return `${v.tr('okHead')}. ${v.tr(s.fraud ? 'fraudNote' : 'okShop', { name: res.certName })}`;
+  return `${v.tr('okHead')}. ${v.tr(s.fraud ? 'fraudNote' : 'okShop', { name: hostName(v, res.certName) })}`;
 }
 
 function browser(v: View, x: number, y: number, w: number, s: CertState): number {
@@ -46,7 +49,7 @@ function browser(v: View, x: number, y: number, w: number, s: CertState): number
   else if (res.ok) {
     lines.push({ s: v.tr('okHead'), weight: 700 });
     lines.push({ s: s.fraud ? v.tr('okFraud') : v.tr('okShop') });
-    lines.push({ s: v.tr(s.fraud ? 'fraudNote' : 'safeNote', { name: res.certName }), color: s.fraud ? undefined : v.th.muted });
+    lines.push({ s: v.tr(s.fraud ? 'fraudNote' : 'safeNote', { name: hostName(v, res.certName) }), color: s.fraud ? undefined : v.th.muted });
   } else {
     lines.push({ s: v.tr('warnHead'), weight: 700 });
     for (const l of warnLines(v, s)) lines.push({ s: `✗ ${l}` });
@@ -58,7 +61,7 @@ function browser(v: View, x: number, y: number, w: number, s: CertState): number
   box(v, { x: x + 6, y: y + 6, w: w - 12, h: 26 }, { radius: 6 });
   if (known && res.ok) drawLock(v, x + 20, y + 21, 20, col, false);
   else text(v, known ? '⚠' : '?', x + 20, y + 19, { size: 14, weight: 700, color: col, align: 'center', base: 'middle' });
-  fitted(v, `https://${res.asked}`, x + 36, y + 19, w - 48, { size: 13, mono: true, weight: 700, base: 'middle' });
+  fitted(v, `https://${hostName(v, res.asked)}`, x + 36, y + 19, w - 48, { size: 13, mono: true, weight: 700, base: 'middle' });
   let yy = y + 38;
   for (const l of lines) yy += paragraph(v, l.s, x + 12, yy, inner, { size, weight: l.weight, color: l.color }) + 4;
   return h;
@@ -73,7 +76,7 @@ export function drawCert(v: View, r: Rect, s: CertState): void {
   const lw = wide ? Math.round(w * 0.44) : w;
   const res = checkCert(s.input, s.fraud);
 
-  y += paragraph(v, `${v.tr('asked', { host: res.asked })} · ${v.tr('today')}`, x, y - 4, w, { size: 12.5, color: v.th.muted }) + 4;
+  y += paragraph(v, `${v.tr('asked', { host: hostName(v, res.asked) })} · ${v.tr('today')}`, x, y - 4, w, { size: 12.5, color: v.th.muted }) + 4;
   const top = y;
   const lines = certLines(v, s);
   const h = 34 + lines.length * 20 + 6;

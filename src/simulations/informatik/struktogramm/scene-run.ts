@@ -18,6 +18,8 @@ export interface RunView {
   step: number;
   diagram: Diagram;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function runView(algo: Algo, lang: 'de' | 'en', values: readonly number[], step: number, diagram: Diagram): Omit<RunView, 'hidden'> {
   const source = sourceOf(algo, lang);
@@ -33,6 +35,7 @@ export function counts(s: Pick<RunView, 'trace' | 'step'>): { rounds: number; ch
 export const outputList = (out: readonly string[]): string => out.join(', ');
 
 export function runMessage(v: Tv, s: RunView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const t = currentStep(s);
   if (!t) return { text: v.tr('aStart'), tone: 'info' };
@@ -75,6 +78,17 @@ function drawTable(v: View, r: Rect, s: RunView): void {
     g.fillStyle = withAlpha(i === shown.length - 1 ? mainColor(v) : v.th.text, i === shown.length - 1 ? 0.12 : i % 2 ? 0.02 : 0.05);
     g.fillRect(r.x, r.y + rowH * (i + 1), r.w, rowH - 1);
   });
+  // Leere Zeilen andeuten: Hier wächst die Tabelle mit jedem Schritt
+  g.strokeStyle = withAlpha(v.th.text, 0.1);
+  g.lineWidth = 1;
+  g.setLineDash([3, 4]);
+  for (let i = shown.length + 1; i <= max; i++) {
+    const y = r.y + rowH * (i + 1) - 0.5;
+    g.beginPath();
+    g.moveTo(r.x, y);
+    g.lineTo(r.x + r.w, y);
+    g.stroke();
+  }
   g.restore();
   const cell = (label: string, col: number, row: number, bold = false, mono = true, color?: string) => {
     let size = v.compact ? 12 : 13;

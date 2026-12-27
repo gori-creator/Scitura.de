@@ -201,6 +201,8 @@ export default defineSimulation({
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
+    /** „Weiter“ im verdeckten Zustand angetippt: Meldung statt wortlos nichts. */
+    let blocked = false;
     const intOf = (s: unknown, lo: number, hi: number) => Math.max(lo, Math.min(hi, /^\d+$/.test(String(s)) ? Number(s) : lo));
     const ds = (): DataSet => (p.mode === 'tiefe' ? dataSet('obst') : dataSet(String(p.ds)));
     const without = (): number | null => (p.ds === 'tiere' && p.oh !== '-' ? Number(p.oh) : null);
@@ -231,7 +233,7 @@ export default defineSimulation({
     const learnState = (): LearnState => {
       const { phases } = learning();
       const f = /^\d$/.test(String(p.fr)) ? Number(p.fr) : null;
-      return { phases, at: intOf(p.st, 0, phases.length - 1), mix: p.mx as MixKind, feature: f, without: without(), hidden: veiled() };
+      return { phases, at: intOf(p.st, 0, phases.length - 1), mix: p.mx as MixKind, feature: f, without: without(), hidden: veiled(), blocked };
     };
     const testState = (): TestState => {
       const own = p.bq === 'eigen';
@@ -256,6 +258,12 @@ export default defineSimulation({
     }
     function goTo(k: number): void {
       const next = Math.max(0, Math.min(last(), k));
+      // Verdeckt nicht weiter lernen: Der nächste Schritt setzt die gesuchte Frage ein
+      if (veiled() && mode() === 'lernen' && next > step()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       if (String(p.st) !== String(next)) ctx.set({ st: String(next), fr: '' });
       ctx.announce(message());
     }
@@ -380,6 +388,7 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         const flow = ['mode', 'ds', 'da', 'dt', 'bq', 'mx', 'mt', 'oh'];
@@ -404,6 +413,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last' || id === 'skip') {
           ctx.clock.pause();
           clockT = null;
@@ -424,6 +434,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(p) || veiled()) {
           ctx.clock.pause();
+          if (veiled() && mode() === 'lernen') {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         if (clockT === null) {
@@ -442,11 +457,15 @@ export default defineSimulation({
         refresh();
       },
       resetTime() {
+        blocked = false;
         clockT = null;
         if (hasSteps(p)) goTo(0);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

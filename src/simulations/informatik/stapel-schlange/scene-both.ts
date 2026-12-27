@@ -69,7 +69,7 @@ export function drawBoth(v: View, r: Rect, s: BothView): void {
     text(v, v.tr('gBack'), x + w, 197, { size: 12, align: 'right', color: v.th.muted });
     out('gOutQ', b.fromQueue, x, 208, w, warmColor(v));
     drawTile(v, { x, y: 272, w: 170, h: bottom - 278 }, 'kassenband');
-    paragraph(v, v.tr('gStory'), x + 184, 272, w - 184, { size: 13, maxLines: Math.floor((bottom - 272) / 18) });
+    paragraph(v, v.tr(s.hidden ? 'thinkFirst' : 'gStory'), x + 184, 272, w - 184, { size: 13, maxLines: Math.floor((bottom - 272) / 18) });
     return;
   }
   put({ x: 8, y: 30, w: r.w - 16, h: 50 });

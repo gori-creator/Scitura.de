@@ -112,18 +112,21 @@ export function drawLinks(v: View, r: Rect, s: LinksView): void {
   if (wide) {
     const x = 530;
     const w = r.w - x - 8;
-    heading(v, v.tr('lRules'), x, top + 10);
-    let y = top + 18;
+    // Verdeckt fehlen Regeln und Erklärung: Sie beantworten die Frage schon
+    let y = s.hidden ? top : top + 18;
+    if (!s.hidden) heading(v, v.tr('lRules'), x, top + 10);
     const rule = (from: string, range: Range, to: string) => {
       y += paragraph(v, v.tr('lRule', { a: say(from, v.lang), w: rangeWords(v, range), b: say(to, v.lang) }), x, y, w, { size: 13, weight: 600 }) + 4;
     };
-    rule(rel.a, rel.perA, rel.b);
-    rule(rel.b, rel.perB, rel.a);
-    y += paragraph(v, rel.about[v.lang], x, y + 2, w, { size: 13, color: v.th.muted }) + 12;
+    if (!s.hidden) {
+      rule(rel.a, rel.perA, rel.b);
+      rule(rel.b, rel.perB, rel.a);
+      y += paragraph(v, rel.about[v.lang], x, y + 2, w, { size: 13, color: v.th.muted }) + 12;
+    }
     if (bottom - y > 90) drawTile(v, { x, y, w, h: bottom - y }, LINK_TILE[rel.key]!);
     return;
   }
   let y = oy + total + 12;
-  y += paragraph(v, rel.about[v.lang], 8, y, r.w - 16, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 8;
+  if (!s.hidden) y += paragraph(v, rel.about[v.lang], 8, y, r.w - 16, { size: 12.5, color: v.th.muted, maxLines: 5 }) + 8;
   if (bottom - y > 60) drawTile(v, { x: 8, y, w: r.w - 16, h: bottom - y }, LINK_TILE[rel.key]!);
 }

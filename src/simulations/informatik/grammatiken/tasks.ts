@@ -113,7 +113,8 @@ function nonWords(has: (w: string) => boolean, alphabet: string, near: string, r
   const out: string[] = [];
   const letters = [...alphabet];
   for (let i = 0; i < 400 && out.length < n; i++) {
-    const chars = [...near];
+    // Reicht eine Änderung nicht für genug falsche Wörter, wird ein falsches weiter abgewandelt
+    const chars = [...(i >= 200 && out.length ? pick(out, rand) : near)];
     const at = Math.floor(rand() * (chars.length + 1));
     const change = Math.floor(rand() * 3);
     if (change === 0 && chars.length) chars.splice(Math.min(at, chars.length - 1), 1);
@@ -348,12 +349,14 @@ export function makeTask(n: number): GrTask {
       const o = regularById(i);
       return rulesText(grammarFromAutomaton(automatonOf(o.grammar, o.at))).join('; ');
     });
+    // Der Zusatzzustand E hat kein Nichtterminal: Der Pfeil dorthin beendet das Wort
+    const end = a.names.includes('E') ? txt(' Führt der Pfeil in den Endzustand E, aus dem nichts weitergeht, bleibt nur A → x.', ' If the arrow leads into the accepting state E, which has no way on, only A → x remains.') : same('');
     return make({
       question: txt('Welche Grammatik gehört zu diesem Automaten? (S ist q0, die weiteren Zustände stehen unter dem Kreis.)', 'Which grammar belongs to this automaton? (S is q0, the other names are under the circles.)'),
       ...choice([right, ...wrong].map(same), rand),
       mono: true,
       show: { automaton: a },
-      solution: txt(`${right}. Jeder Pfeil A –x→ B wird zur Regel A → xB, jeder Endzustand A zur Regel A → ε.`, `${right}. Each arrow A –x→ B becomes the rule A → xB, each accepting state A the rule A → ε.`),
+      solution: txt(`${right}. Jeder Pfeil A –x→ B wird zur Regel A → xB, jeder Endzustand A zur Regel A → ε.${end.de}`, `${right}. Each arrow A –x→ B becomes the rule A → xB, each accepting state A the rule A → ε.${end.en}`),
       picture: 'weiche',
     });
   }

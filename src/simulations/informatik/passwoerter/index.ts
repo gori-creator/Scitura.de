@@ -268,6 +268,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -386,7 +387,11 @@ export default defineSimulation({
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange(hidden) {
+        // Aufgedeckt: das Ende zeigen, sonst fehlt das Ergebnis noch
+        if (!hidden && hasSteps(p)) ctx.set({ st: String(length()) });
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

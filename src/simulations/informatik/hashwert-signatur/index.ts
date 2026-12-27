@@ -258,7 +258,8 @@ export default defineSimulation({
     function goTo(k: number): void {
       const next = Math.max(1, Math.min(length(), k));
       if (Number(p.st) !== next) ctx.set({ st: String(next) });
-      ctx.announce(`${tr('stepOf', { i: next, n: length() })}: ${message()}`);
+      // Bei der Suche verrät die Zahl der Schritte schon das Ergebnis
+      ctx.announce(mode() === 'kollision' ? message() : `${tr('stepOf', { i: next, n: length() })}: ${message()}`);
     }
 
     function tap(id: string): void {
@@ -283,6 +284,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -298,28 +300,30 @@ export default defineSimulation({
     /** Ergebniszeile unter der Bühne (wird bei Aufgabenlinks verdeckt). */
     function result(): string | null {
       const m = mode();
+      // Verdeckt gibt es das Ergebnis immer, sonst fehlt der Knopf „Aufdecken“
+      const atEnd = veiled() || step() >= length();
       if (m === 'hash') {
         const bitsN = Number(p.hb);
-        if (p.hp === 'rueck') return p.rv === '1' ? message() : null;
+        if (p.hp === 'rueck') return p.rv === '1' || veiled() ? message() : null;
         const a = toyHash(String(p.t1), bitsN);
         if (p.hp === 'weg') return hex(a, bitsN);
         const b = toyHash(String(p.t2), bitsN);
-        return `${hex(a, bitsN)} → ${hex(b, bitsN)} (${flipCount(a, b, bitsN)} Bit)`;
+        return `${hex(a, bitsN)} → ${hex(b, bitsN)} (${tr('hBits', { n: flipCount(a, b, bitsN) })})`;
       }
       if (m === 'kollision') {
         const r = search(kind(), bits(), Number(p.se));
-        return step() >= r.tries ? `${r.a} = ${r.b} → ${hex(r.hash, bits())}` : null;
+        return atEnd ? `${r.a} = ${r.b} → ${hex(r.hash, bits())}` : null;
       }
       if (m === 'integritaet') {
         const t = transfer(p.an as Fault, p.wo as Channel, ctx.lang);
-        return step() === INTEGRITY_STEPS ? `${hex(t.computed, 16)} ${t.equal ? '=' : '≠'} ${hex(t.reference, 16)}` : null;
+        return atEnd ? `${hex(t.computed, 16)} ${t.equal ? '=' : '≠'} ${hex(t.reference, 16)}` : null;
       }
       if (m === 'signatur') {
         const c = signRun(p.sa as SigCase, Number(p.nm), ctx.lang);
-        return step() === SIGN_STEPS ? `${c.opened} ${c.valid ? '=' : '≠'} ${c.computed}` : null;
+        return atEnd ? `${c.opened} ${c.valid ? '=' : '≠'} ${c.computed}` : null;
       }
       if (m === 'zertifikat') {
-        if (step() < CERT_STEPS) return null;
+        if (!atEnd) return null;
         const res = checkChain(visit(p.zf as CertFault));
         return res.cause ? '✗' : '✓';
       }
@@ -408,7 +412,12 @@ export default defineSimulation({
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange(hidden) {
+        // Aufgedeckt: das Ende zeigen, sonst fehlt das Ergebnis noch
+        if (!hidden && hasSteps(p)) ctx.set({ st: String(length()) });
+        if (!hidden && mode() === 'hash' && p.hp === 'rueck') ctx.set({ rv: '1' });
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

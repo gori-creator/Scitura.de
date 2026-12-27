@@ -14,11 +14,14 @@ export interface CompareState {
   loop: LoopTrace;
   at: number;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 /** Schritte bis beide Programme fertig sind. */
 export const compareLength = (s: Pick<CompareState, 'trace' | 'loop'>): number => Math.max(stackHeights(s.trace).length - 1, s.loop.rows.length - 1);
 
 export function compareMessage(v: Tv, s: CompareState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const loopDone = s.at >= s.loop.rows.length - 1;
   const recDone = s.at >= stackHeights(s.trace).length - 1;

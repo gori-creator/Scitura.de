@@ -170,16 +170,16 @@ export default defineSimulation({
 
     const veiled = () => ctx.isHidden('res');
     /** Hinweise zu unlesbaren Eingaben. */
-    const notice = (...keys: ('t' | 'k' | 'iv')[]) =>
+    const notice = (...keys: ('t' | 'k' | 'iv' | 'u' | 'w')[]) =>
       keys
         .filter((k) => parseWord(String(p[k])) === null)
-        .map((k) => tr(k === 't' ? 'badT' : k === 'k' ? 'badK' : 'badIv', { x: hex4(FALLBACK[k]) }))
+        .map((k) => tr({ t: 'badT', k: 'badK', iv: 'badIv', u: 'badU', w: 'badW' }[k], { x: hex4(FALLBACK[k]) }))
         .join(' ');
     const roundState = (): RoundState => {
       const base = { block: wordOf(p.t, 't'), key: wordOf(p.k, 'k'), rounds: Number(p.r), decrypt: p.d === 'dec' };
       return { ...base, at: intOf(p.st, 0, stepsOf(base).length - 1), hidden: veiled(), notice: notice('t', 'k') };
     };
-    const avalancheState = (): AvalancheState => ({ block: wordOf(p.t, 't'), key: wordOf(p.k, 'k'), rounds: Number(p.r), bit: Number(p.fl), where: p.fw as Where, hidden: veiled() });
+    const avalancheState = (): AvalancheState => ({ block: wordOf(p.t, 't'), key: wordOf(p.k, 'k'), rounds: Number(p.r), bit: Number(p.fl), where: p.fw as Where, hidden: veiled(), notice: notice('t', 'k') });
     const mixState = (): MixState => ({
       variant: (VARIANTS.includes(p.v as Variant) ? p.v : 'full') as Variant,
       a: wordOf(p.t, 't'),
@@ -189,7 +189,7 @@ export default defineSimulation({
       rounds: Number(p.r),
       bit: Number(p.fl),
       hidden: veiled(),
-      notice: notice('t', 'k'),
+      notice: notice('t', 'u', 'w', 'k'),
     });
     const modeState = (): ModeState => ({ picture: p.bild as PictureId, mode: p.bm as BlockMode, key: wordOf(p.k, 'k'), rounds: Number(p.r), iv: wordOf(p.iv, 'iv'), tamper: Number(p.bk), hidden: veiled(), notice: notice('k', 'iv') });
     const keyState = (): KeyState => ({ bits: Number(p.n), speed: Number(p.sp), hidden: veiled() });
@@ -226,6 +226,7 @@ export default defineSimulation({
         return tr('rBlocks', { c: x.distinctCipher, n: x.wrongBits });
       }
       if (m === 'laenge') return timeText(tv, Number(p.n), Number(p.sp));
+      if (m === 'irrtum') return tr('iWrong');
       return null;
     }
     function refresh(): void {
@@ -280,6 +281,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = verdict === 'ok';
       verdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       tries++;
       if (tries === 1) score.total++;
@@ -325,8 +327,8 @@ export default defineSimulation({
         refresh();
       },
       tick(dt) {
-        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
-        if (mode() !== 'runde' || veiled()) {
+        // Auch verdeckt erlaubt: Der Ablauf zeigt nicht mehr als „Weiter“, das Ergebnis bleibt „?“
+        if (mode() !== 'runde') {
           ctx.clock.pause();
           return;
         }

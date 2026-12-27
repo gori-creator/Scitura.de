@@ -24,6 +24,13 @@ export function windowAt(cx: number, cy: number, factor: number): Window {
   const put = (c: number, size: number, all: number) => Math.min(all - size, Math.max(0, c - size / 2));
   return { x: put(cx, w, WIDTH), y: put(cy, h, HEIGHT), w, h };
 }
+/** Mitte des nächsten Ausschnitts (Tastatur): nach rechts, dann eine Reihe tiefer, zuletzt von vorn. */
+export function nextCentre(w: Window): string {
+  const last = w.x + w.w >= WIDTH - 0.5;
+  const x = last ? w.w / 2 : Math.min(WIDTH - w.w / 2, w.x + 1.5 * w.w);
+  const y = !last ? w.y + w.h / 2 : w.y + w.h >= HEIGHT - 0.5 ? w.h / 2 : Math.min(HEIGHT - w.h / 2, w.y + 1.5 * w.h);
+  return [x, y].map((c) => Math.round(c).toString(36)).join('');
+}
 export function zoomView(shapes: readonly Shape[], cols: number, factor: number, cx: number, cy: number): Omit<ZoomView, 'hidden'> {
   return { shapes, cols, factor, window: windowAt(cx, cy, factor), vector: svgText(shapes).length, raster: rasterBytes(cols, (cols * 3) / 4) };
 }

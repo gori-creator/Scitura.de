@@ -83,6 +83,12 @@ export function drawQuizScene(g: CanvasRenderingContext2D, o: QuizSceneOptions):
   const gap = 6;
   const bw = (btnArea.w - gap * (perRow - 1)) / perRow;
   const bh = (btnArea.h - gap * (rows - 1)) / rows;
+  // eine Schriftgröße für alle Knöpfe, nach der breitesten Zahl
+  g.save();
+  g.font = `700 100px ${t.font}`;
+  const widest = Math.max(...values.map((v) => g.measureText(oxidationText(v, o.style)).width)) / 100;
+  g.restore();
+  const fs = Math.max(11, Math.min(18, (bw - 8) / widest, bh * 0.42));
   values.forEach((v, i) => {
     const r = Math.floor(i / perRow);
     const c = i % perRow;
@@ -99,8 +105,7 @@ export function drawQuizScene(g: CanvasRenderingContext2D, o: QuizSceneOptions):
     g.stroke();
     g.restore();
     const label = oxidationText(v, o.style);
-    const fs = Math.max(10, Math.min(18, bw / (label.length * 0.62 + 0.8), bh * 0.42));
-    subText(g, label, b.x + b.w / 2, b.y + b.h / 2 + fs * 0.36, { size: fs, family: t.font, weight: 700, color: color ?? t.text });
+    subText(g, label, b.x + b.w / 2, b.y + b.h / 2 + 0.5, { size: fs, family: t.font, weight: 700, color: color ?? t.text });
     hits.buttons.push({ value: v, box: b });
   });
 

@@ -15,7 +15,7 @@ A **language model** guesses which word comes next. The smallest model of this k
 | **Probability** | count of the next word divided by all matches |
 | **Markov chain** | the next step depends only on the current state, here the context |
 
-The **start** (▸) and **end** (■) of a sentence count as signs of their own. That way the model knows how a sentence may begin and when it may stop. Capital letters matter: “The” and “the” are two different words for the model.
+The **start** (▸) and **end** (■) of a sentence count as signs of their own. That way the model also counts how sentences begin and what they end after. Capital letters matter: “The” and “the” are two different words for the model.
 
 ```
 def next_words(text, context):
@@ -30,7 +30,7 @@ def next_words(text, context):
 
 ## Try it
 
-**Counting.** Tap a word in the text or step through the matches with “Next step”. See [counting the weather report](?mode=zaehlen&tx=wetter&n=1&w=0&st=99) and [step by step](?mode=zaehlen&tx=wetter&n=1&w=0&st=0).
+**Counting.** Tap a word in the text or step through the matches with “Next step”. In the weather report “is” occurs twelve times. It is followed by “shining” three times, by “cold” and “warm” twice each and by five other words once each, so “shining” is most likely with $3 \div 12 = 25\%$. The table: [counting the weather report](?mode=zaehlen&tx=wetter&n=1&w=0&st=99) and [step by step](?mode=zaehlen&tx=wetter&n=1&w=0&st=0).
 
 **Generating text.** The wheel of fortune has one field per next word; larger fields stand for more frequent words. A random number $r$ between 0 and 1 picks the field. The same **seed** always gives the same sentence. [A sentence from the weather report](?mode=erzeugen&tx=wetter&n=1&sd=2&st=2)
 
@@ -43,7 +43,7 @@ def next_words(text, context):
 $$p'_i = \frac{p_i^{1/T}}{\sum_j p_j^{1/T}}$$
 
 With $T = 1$ nothing changes. [T = 0.3](?mode=strategie&tx=wetter&n=1&w=0&str=temp&tp=0.3&k=2&sd=1) and [T = 2](?mode=strategie&tx=wetter&n=1&w=0&str=temp&tp=2&k=2&sd=1)
-- **Only the best k:** rare words are dropped and the rest scaled up to 100 %. [Best 2](?mode=strategie&tx=wetter&n=1&w=0&str=top&tp=1&k=2&sd=1)
+- **Only the best k:** rare words are dropped and the rest scaled up to 100%. [Best 2](?mode=strategie&tx=wetter&n=1&w=0&str=top&tp=1&k=2&sd=1)
 
 **Memory.** With one word of context much that is new appears, often muddled. With three words it sounds better, but with so little text it mostly just **copies**. [1 word](?mode=gedaechtnis&tx=wetter&n=1&bs=1&an=&sd=29) against [3 words](?mode=gedaechtnis&tx=wetter&n=3&bs=1&an=&sd=29). If the start does not occur, the model uses fewer words. [Unknown start](?mode=gedaechtnis&tx=wetter&n=3&bs=4&an=&sd=3)
 
@@ -56,7 +56,7 @@ With $T = 1$ nothing changes. [T = 0.3](?mode=strategie&tx=wetter&n=1&w=0&str=te
 
 ## Limits
 
-**Fluent but false.** The animal text contains only true sentences (simplified zoology: true means the habitat is right). Still the model with one word of memory produces sentences like “Carp live in forests”. It joins pieces that each occurred often enough. Over all possible sentences about three out of four are false. [Animal world](?mode=grenzen&gf=tiere&n=1&mx=0&sd=1) A false sentence often has a similar probability as a true one: **sounding sure does not mean being right.**
+**Fluent but false.** The animal text contains only true sentences (simplified zoology: true means the habitat is right). Still the model with one word of memory produces sentences like “Carp live in forests”. It joins pieces that each occurred often enough. Over all possible sentences about three out of four are false. [Animal world](?mode=grenzen&gf=tiere&n=1&mx=0&sd=1) A false sentence often has a similar probability to a true one: **sounding sure does not mean being right.**
 
 More true sentences hardly help: [add more sentences](?mode=grenzen&gf=tiere&n=1&mx=1&sd=1). With three words of memory the false sentences disappear, but then the model can almost only copy. [3 words](?mode=grenzen&gf=tiere&n=3&mx=0&sd=1)
 
@@ -70,7 +70,7 @@ More true sentences hardly help: [add more sentences](?mode=grenzen&gf=tiere&n=1
 
 <details><summary>Show solution</summary>
 
-$4 : 6 = 66.7\,\%$, rounded 67 %.
+$4 \div 6 = 66.7\%$, rounded 67%.
 
 </details>
 
@@ -78,7 +78,7 @@ $4 : 6 = 66.7\,\%$, rounded 67 %.
 
 <details><summary>Show solution</summary>
 
-At $T = 0.5$ we have $1/T = 2$, so the counts are squared: $9 : (9 + 1) = 90\,\%$.
+At $T = 0.5$ we have $1/T = 2$, so the counts are squared: $9 \div (9 + 1) = 90\%$.
 
 </details>
 
@@ -86,7 +86,7 @@ At $T = 0.5$ we have $1/T = 2$, so the counts are squared: $9 : (9 + 1) = 90\,\%
 
 <details><summary>Show solution</summary>
 
-$1/T = 0.5$, so square roots: $3 : (3 + 1) = 75\,\%$. The distribution is flatter than before (90 %).
+$1/T = 0.5$, so square roots: $3 \div (3 + 1) = 75\%$. The distribution is flatter than before (90%).
 
 </details>
 

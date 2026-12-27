@@ -22,7 +22,7 @@ export function trainMessage(v: Tv, s: TrainState): Message {
   const base = v.tr(k === n ? 'tAll' : 'tSome', vars);
   if (k === n) return { text: base, tone: 'ok' };
   const err = s.course.train[s.epoch]!;
-  const why = s.epoch < 100 ? '' : c.n1 === 0 ? 'tLine' : c.rate >= 30 && err > 0.05 ? 'tJump' : c.rate <= 0.01 ? 'tSlow' : c.n1 + c.n2 < 3 ? 'tFew' : '';
+  const why = s.epoch < 100 ? '' : c.rate <= 0.01 ? 'tSlow' : c.n1 === 0 ? 'tLine' : c.rate >= 30 && err > 0.05 ? 'tJump' : c.n1 + c.n2 < 3 ? 'tFew' : '';
   return { text: why ? `${base} ${v.tr(why)}` : base, tone: why ? 'no' : 'info' };
 }
 /** Rechtes Ende der Fehlerkurve: der nächste runde Halt. */

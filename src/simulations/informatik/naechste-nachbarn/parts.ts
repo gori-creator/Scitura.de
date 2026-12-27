@@ -122,9 +122,9 @@ export function freeSpot(x: number, y: number, w: number, h: number, taken: read
 export function leaderSpot(x: number, y: number, w: number, h: number, taken: readonly Box[], inside: Box): { box: Box; line: [number, number, number, number] } | null {
   // Eigener Punkt zählt für die Führungslinie nicht als Hindernis
   const obstacles = taken.filter((t) => !(x > t.x && x < t.x + t.w && y > t.y && y < t.y + t.h));
-  for (const radius of [28, 40, 54, 70])
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2 - Math.PI / 4;
+  for (const radius of [24, 28, 34, 40, 47, 54, 62, 70])
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2 - Math.PI / 4;
       const cx = x + radius * Math.cos(a);
       const cy = y + radius * Math.sin(a);
       const box = { x: cx - w / 2, y: cy - h / 2, w, h };
@@ -337,7 +337,11 @@ export function drawPlot(v: View, r: Rect, look: PlotLook): Frame {
   });
   if (q) queryMark(v, f.px(q.x), f.py(q.y), look.mini ? 6 : 9);
   if (look.names?.length) {
-    const taken: Box[] = look.points.map((n) => ({ x: f.px(n.x) - size - 1, y: f.py(n.y) - size - 1, w: 2 * size + 2, h: 2 * size + 2 }));
+    // Mit Ring braucht ein Punkt mehr Platz: Der Buchstabe soll neben dem Ring stehen, nicht darauf
+    const taken: Box[] = look.points.map((n, i) => {
+      const d = look.rings?.includes(i) ? size + 5 : size + 1;
+      return { x: f.px(n.x) - d, y: f.py(n.y) - d, w: 2 * d, h: 2 * d };
+    });
     if (q) {
       taken.push({ x: f.px(q.x) - 14, y: f.py(q.y) - 14, w: 28, h: 28 });
       for (const i of look.lines ?? []) taken.push(...lineBoxes(f.px(q.x), f.py(q.y), f.px(look.points[i]!.x), f.py(look.points[i]!.y)));

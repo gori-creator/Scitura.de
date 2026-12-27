@@ -312,5 +312,5 @@ export const percent = (p: number): number => Math.round(p * 100);
 export function percentText(p: number, lang: Lang, digits = 0): string {
   const v = p * 100;
   const s = v > 0 && v < 1 && digits === 0 ? v.toFixed(1) : v.toFixed(digits);
-  return `${lang === 'de' ? s.replace('.', ',') : s} %`;
+  return `${lang === 'de' ? `${s.replace('.', ',')} ` : s}%`;
 }

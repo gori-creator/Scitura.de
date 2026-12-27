@@ -61,7 +61,9 @@ export function gridMessage(tv: Tv, s: GridView): Message {
   if (s.verdict.kind === 'ok') return { text: tr('gMissed', { n }), tone: 'no' };
   if (s.verdict.kind === 'lost') return { text: tr('gLost', { n }), tone: 'no' };
   const vars = { r: s.rows[0]! + 1, c: s.cols[0]! + 1, n };
-  return s.spots.includes(s.verdict.at) && n === 1 ? { text: tr('gSpot', vars), tone: 'ok' } : { text: tr('gFalse', vars), tone: 'no' };
+  if (n === 1) return { text: tr('gSpot', vars), tone: 'ok' };
+  // Ab fünf Fehlern kann die gefundene Stelle wirklich falsch sein, die anderen bleiben trotzdem
+  return { text: tr(s.spots.includes(s.verdict.at) ? 'gPart' : 'gFalse', vars), tone: 'no' };
 }
 export function drawGrid(v: View, r: Rect, s: GridView): void {
   const { tr } = v;

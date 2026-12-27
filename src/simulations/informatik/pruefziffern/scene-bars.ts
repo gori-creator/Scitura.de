@@ -65,11 +65,13 @@ export function drawBars(v: View, r: Rect, s: BarsView): void {
     if (!long) v.hit(`s-${p.index}`, { x, y: top, w: 7 * step, h: bh });
   }
   // Ziffern mit ihrem Satz
+  // Verdeckt bleibt auch die Prüfziffer ein „?“, egal welche Stelle gewählt ist
+  const covered = (i: number) => s.hidden && (i === s.index || i === 12);
   const cells = s.digits.map((d, i) => ({
-    big: s.hidden && i === s.index ? '?' : String(d),
+    big: covered(i) ? '?' : String(d),
     small: setAt(s.digits, i) ?? '–',
     id: `s-${i}`,
-    label: v.tr('bPick', { n: i + 1, d: s.hidden && i === s.index ? '?' : d }),
+    label: v.tr('bPick', { n: i + 1, d: covered(i) ? '?' : d }),
     strong: i === s.index,
     color: i === s.index ? warmColor(v) : undefined,
   }));

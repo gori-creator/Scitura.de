@@ -8,7 +8,7 @@ In einer Klasse sind manche befreundet, andere nicht. Du malst für jede Person 
 
 So ein Bild aus Punkten und Strichen ist ein **Graph**. Auch ein Netz aus Straßen, die Stationen einer U-Bahn, Webseiten mit Links oder Kabel zwischen Rechnern lassen sich so beschreiben. Der Graph merkt sich nur, **was mit was verbunden ist**. Farben, Entfernungen auf dem Papier und die Form der Linien lässt er weg.
 
-[Freundschaften](?mode=modell&mk=freunde) · [Wer folgt wem?](?mode=modell&mk=folgen) · [Straßen](?mode=modell&mk=strassen)
+[Freundschaften](?mode=modell&mk=freunde) · [Wer folgt wem?](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) · [Straßen](?mode=modell&mk=strassen&me=AB4+AF7+BC3+BF2+CD6+EF3)
 
 ## Die Fachwörter
 
@@ -49,7 +49,7 @@ Manchmal trägt jede Kante eine Zahl, zum Beispiel die Länge in Kilometern oder
 
 Im Beispiel „Straßen“ ist A–F 7 km lang. Der Umweg A–B–F hat 4 + 2 = 6 km. Er nutzt zwei Kanten statt einer und ist trotzdem kürzer. **Wenigste Kanten** und **kürzeste Strecke** sind also nicht dasselbe.
 
-[Pfeile: „folgt“](?mode=modell&mk=folgen) · [B folgt C zusätzlich](?mode=modell&mk=folgen&me=AB+BA+CB+BC+DC+DE+FA) · [Straßenkarte](?mode=modell&mk=strassen) · [Neue Straße, 2 km](?mode=modell&mk=strassen&mg=2)
+[Pfeile: „folgt“](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) · [B folgt C zusätzlich](?mode=modell&mk=folgen&me=AB+BA+CB+BC+DC+DE+FA) · [Straßenkarte](?mode=modell&mk=strassen&me=AB4+AF7+BC3+BF2+CD6+EF3) · [Neue Straße, 2 km](?mode=modell&mk=strassen&mg=2&me=AB4+AF7+BC3+BF2+CD6+EF3)
 
 ## Matrix und Liste
 
@@ -290,7 +290,7 @@ Die BFS zählt Kanten. Haben die Kanten Gewichte, etwa Kilometer, braucht man ei
 
 Wähle oben bei **Ansicht** eines von sechs Themen.
 
-- **Modellieren:** Wähle die „Situation“. Tippe zwei Knoten an, um eine Kante zu ziehen oder zu löschen. Matrix und Liste ändern sich mit. Bei Straßen stellst du die „Länge der nächsten Straße“ ein. [Ausprobieren](?mode=modell&mk=strassen&mg=9)
+- **Modellieren:** Wähle die „Situation“. Tippe zwei Knoten an, um eine Kante zu ziehen oder zu löschen. Matrix und Liste ändern sich mit. Bei Straßen stellst du die „Länge der nächsten Straße“ ein. [Ausprobieren](?mode=modell&mk=strassen&mg=9&me=AB4+AF7+BC3+BF2+CD6+EF3)
 - **Matrix und Liste:** Fülle die Matrix zum Graphen aus oder zeichne den Graphen zur Matrix. „Neuer Graph“ gibt ein anderes Beispiel. [Ausprobieren](?mode=matrix&mz=7)
 - **Durchsuchen:** Wähle Verfahren, Graph und Start. Tippe den Knoten an, der als Nächstes entdeckt wird, oder den Knopf für einen fertigen Knoten. „Abspielen“ zeigt den ganzen Ablauf. [Ausprobieren](?mode=suche&sa=tiefe&sg=netz&sv=E)
 - **Spannbaum:** Wähle Kruskal oder Prim. Tippe die Zahl an der Kante an, die das Verfahren als Nächstes nimmt. [Ausprobieren](?mode=spannbaum&pa=kruskal&pz=5)
@@ -304,7 +304,7 @@ Wähle oben bei **Ansicht** eines von sechs Themen.
 | Vorstellung | Richtig ist | Widerlegt in |
 |---|---|---|
 | „Die Zeichnung ist der Graph.“ | Wichtig ist nur, was verbunden ist. Matrix und Liste beschreiben denselben Graphen. | [Aus der Matrix](?mode=matrix&mr=graph&mz=2) |
-| „Jede Beziehung gilt in beide Richtungen.“ | Ein Pfeil gibt nur einen Eintrag, eine Freundschaft zwei. | [„folgt“](?mode=modell&mk=folgen) |
+| „Jede Beziehung gilt in beide Richtungen.“ | Ein Pfeil gibt nur einen Eintrag, eine Freundschaft zwei. | [„folgt“](?mode=modell&mk=folgen&me=AB+BA+CB+DC+DE+FA) |
 | „Die DFS findet auch den Weg mit den wenigsten Kanten.“ | Das garantiert sie nicht. Nach H sind es 6 statt 3 Kanten. | [DFS](?mode=suche&sa=tiefe&sg=netz&ss=15) |
 | „Für den Spannbaum nimmt man einfach die billigsten Kanten.“ | Kanten, die einen Kreis schließen, werden übersprungen. | [Kruskal](?mode=spannbaum&pa=kruskal&pz=1&ps=5) |
 | „Prim und Kruskal liefern verschiedene Netze.“ | Bei verschiedenen Gewichten derselbe Baum, andere Reihenfolge. | [Prim](?mode=spannbaum&pa=prim&pz=1&ps=7) |

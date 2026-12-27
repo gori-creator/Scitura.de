@@ -88,7 +88,7 @@ export function drawPrefix(v: View, r: Rect, s: PrefixState): void {
   y += 20;
   const same = bits ? commonBits(bits, k.bits) : 32;
   const diff = s.hidden || same >= k.length ? -1 : same;
-  const lw = v.compact ? 0 : 60;
+  const lw = v.compact ? 0 : 80;
   const line = (label: string, b: string) => {
     if (v.compact) {
       text(v, label, pad + 2, y + 11, { size: 11.5, color: v.th.muted });

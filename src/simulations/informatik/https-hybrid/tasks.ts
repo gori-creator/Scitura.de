@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { joinThousands, seededRandom } from '../../../sim-core';
+import { groupThousands, joinThousands, seededRandom } from '../../../sim-core';
 import { certReasons, fromBytes, keyPair, keystream, PAIR_IDS, symmetricKeys, asymmetricKeys, times, txt, unwrapKey, wrapKey, type CertReason, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -80,7 +80,7 @@ const Q2: Question[] = [
 ];
 
 const Q4: { wrong: CertReason; q: Txt }[] = [
-  { wrong: 'name', q: txt('Du rufst shop.example auf, das Zertifikat ist aber für alt-server.example ausgestellt. Es ist gültig und der Aussteller bekannt.', 'You open shop.example, but the certificate is issued for alt-server.example. It is still valid and the issuer is known.') },
+  { wrong: 'name', q: txt('Du rufst shop.example auf, das Zertifikat ist aber für alt-server.example ausgestellt. Es ist gültig und der Aussteller bekannt.', 'You open shop.example, but the certificate is issued for old-server.example. It is still valid and the issuer is known.') },
   { wrong: 'expired', q: txt('Du rufst shop.example auf. Der Name stimmt und der Aussteller ist bekannt, das Zertifikat ist aber seit März abgelaufen.', 'You open shop.example. The name is right and the issuer known, but the certificate expired in March.') },
   { wrong: 'issuer', q: txt('Du rufst shop.example auf. Name und Datum stimmen, den Aussteller kennt dein Browser aber nicht.', 'You open shop.example. Name and date are fine, but your browser does not know the issuer.') },
 ];
@@ -190,7 +190,7 @@ export function makeTask(n: number): HtTask {
           ? txt(`${persons} Personen wollen paarweise geheim schreiben, nur mit symmetrischen Schlüsseln. Wie viele Schlüssel braucht man?`, `${persons} people want to write secretly in pairs, using symmetric keys only. How many keys are needed?`)
           : txt(`${persons} Personen nutzen asymmetrische Verschlüsselung (jede Person ein Paar). Wie viele einzelne Schlüssel sind das?`, `${persons} people use asymmetric encryption (one pair each). How many single keys is that?`),
         sym
-          ? txt(`Jedes Paar einen Schlüssel: ${persons} · ${persons - 1} : 2 = ${ans}.`, `One key per pair: ${persons} · ${persons - 1} : 2 = ${ans}.`)
+          ? txt(`Jedes Paar einen Schlüssel: ${persons} · ${persons - 1} : 2 = ${ans}.`, `One key per pair: ${persons} · ${persons - 1} ÷ 2 = ${ans}.`)
           : txt(`Je Person ein öffentlicher und ein privater Schlüssel: 2 · ${persons} = ${ans}.`, `A public and a private key per person: 2 · ${persons} = ${ans}.`),
       );
     }
@@ -239,7 +239,7 @@ export function makeTask(n: number): HtTask {
       return num(
         ms,
         txt(`Annahme: symmetrisch 100 MB/s, Verpacken des Schlüssels 1 ms. Wie viele Millisekunden braucht das hybride Verfahren für ${mb} MB?`, `Assumption: symmetric 100 MB/s, wrapping the key 1 ms. How many milliseconds does the hybrid method need for ${mb} MB?`),
-        txt(`Verpacken 1 ms, Daten ${mb} MB : 100 MB/s = ${mb / 100} s = ${mb * 10} ms. Zusammen ${ms} ms.`, `Wrapping 1 ms, data ${mb} MB : 100 MB/s = ${mb / 100} s = ${mb * 10} ms. Together ${ms} ms.`),
+        txt(`Verpacken 1 ms, Daten ${mb} MB : 100 MB/s = ${mb / 100} s = ${mb * 10} ms. Zusammen ${ms} ms.`, `Wrapping 1 ms, data ${mb} MB ÷ 100 MB/s = ${mb / 100} s = ${mb * 10} ms. Together ${ms} ms.`),
       );
     }
     case 10: {
@@ -249,7 +249,7 @@ export function makeTask(n: number): HtTask {
       return num(
         sec,
         txt(`Annahme: nur asymmetrisch schafft 100 kB pro Sekunde. Wie viele Sekunden braucht es für ${mb === 0.5 ? '0,5' : mb} MB?`, `Assumption: asymmetric only manages 100 kB per second. How many seconds does it need for ${mb} MB?`),
-        txt(`${bytes / 1000} kB : 100 kB/s = ${sec} s.`, `${bytes / 1000} kB : 100 kB/s = ${sec} s.`),
+        txt(`${groupThousands(String(bytes / 1000))} kB : 100 kB/s = ${sec} s.`, `${groupThousands(String(bytes / 1000))} kB ÷ 100 kB/s = ${sec} s.`),
       );
     }
     case 11: {

@@ -77,7 +77,7 @@ Large and small values move at different speeds:
 - A **large** value wins comparison after comparison. It can travel many positions to the back in one pass.
 - A **small** value moves forward by **at most one position** per pass. After that the comparison moves on past it to the right.
 
-Some people call the large values “hares” and the small ones “turtles”.
+Some people call the large values “rabbits” and the small ones “turtles”.
 
 [The path of the largest value](?mode=lauf&inp=eigene&ew=9+4+7+2+8+5+3+1&ab=0&fo=0) · [The path of the smallest value](?mode=lauf&inp=eigene&ew=2+3+4+5+6+7+8+1&ab=0&fo=7)
 

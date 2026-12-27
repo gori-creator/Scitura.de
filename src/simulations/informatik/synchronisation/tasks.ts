@@ -371,7 +371,11 @@ function body(kind: number, rand: Rand, round: number): Body {
         options,
         answer,
         solution: both((l) =>
-          l === 'de'
+          answer === 2 && item.remedy === 'keine'
+            ? l === 'de'
+              ? 'Thread A hält schon beide Sperren. Er wird fertig und gibt beide frei, danach läuft B allein durch.'
+              : 'Thread A already holds both locks. It finishes and releases both, then B runs through on its own.'
+            : l === 'de'
             ? [
                 'Jeder Thread hält eine Sperre und wartet auf die des anderen: ein Kreis, kein Thread kann weiter.',
                 'Es gibt Fortsetzungen, in denen beide je eine Sperre halten und auf die andere warten; andere laufen durch.',
@@ -442,7 +446,7 @@ function body(kind: number, rand: Rand, round: number): Body {
         options: null,
         answer,
         solution: askMax
-          ? both((l) => (l === 'de' ? `Jeder Essende belegt 2 der ${n} Gabeln: ${n} : 2, abgerundet ${answer}.` : `Each eater occupies 2 of the ${n} forks: ${n} : 2, rounded down ${answer}.`))
+          ? both((l) => (l === 'de' ? `Jeder Essende belegt 2 der ${n} Gabeln: ${n} : 2, abgerundet ${answer}.` : `Each eater occupies 2 of the ${n} forks: ${n} ÷ 2, rounded down ${answer}.`))
           : both((l) =>
               l === 'de'
                 ? `Mit k = ${answer} bleibt immer mindestens eine Gabel übrig, die einem Sitzenden als zweite dient. Erst wenn alle ${n} je eine Gabel halten, ist der Kreis möglich.`
@@ -468,7 +472,7 @@ function body(kind: number, rand: Rand, round: number): Body {
         solution: both((l) =>
           l === 'de'
             ? `${serial} + (${total} − ${serial}) : ${cores} = ${serial} + ${(total - serial) / cores} = ${answer} s. Verwaltung kostet in Wirklichkeit noch mehr.`
-            : `${serial} + (${total} − ${serial}) : ${cores} = ${serial} + ${(total - serial) / cores} = ${answer} s. Real overhead costs even more.`,
+            : `${serial} + (${total} − ${serial}) ÷ ${cores} = ${serial} + ${(total - serial) / cores} = ${answer} s. Real overhead costs even more.`,
         ),
         photo: 'uhr',
       };

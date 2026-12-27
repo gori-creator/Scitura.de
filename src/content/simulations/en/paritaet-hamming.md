@@ -82,16 +82,16 @@ On the channel you send 100 **blocks** of 4 data bits. Every bit sent flips with
 | every bit three times | 12 | let the majority decide |
 | Hamming code | 7 | repair one error |
 
-At **5 %** noise, this many blocks arrive correctly in the long run:
+At **5%** noise, this many blocks arrive correctly in the long run:
 
 | Method | correct |
 |---|---|
-| unprotected | 81.5 % |
-| parity bit | 77.4 % |
-| every bit three times | 97.1 % |
-| Hamming code | 95.6 % |
+| unprotected | 81.5% |
+| parity bit | 77.4% |
+| every bit three times | 97.1% |
+| Hamming code | 95.6% |
 
-The parity bit is below “unprotected”. It sends 5 bits instead of 4, so more can flip. In return only 2.1 % of the blocks are wrong **without notice** instead of 18.5 %. For another 20.5 % the receiver asks for the block again.
+The parity bit is below “unprotected”. It sends 5 bits instead of 4, so more can flip. In return only 2.1% of the blocks are wrong **without notice** instead of 18.5%. For another 20.5% the receiver asks for the block again.
 
 [Without protection](?mode=kanal&km=ohne&kp=5&ks=1) · [With the Hamming code](?mode=kanal&km=hamming&kp=5&ks=1) · [Heavy noise](?mode=kanal&km=hamming&kp=25&ks=1)
 
@@ -205,11 +205,11 @@ Think or calculate first. Then open the link. If the results are covered, tap �
 
 </details>
 
-**6. Predict first.** At 5 % noise: do more or fewer blocks arrive correctly with a parity bit than unprotected? Think, then reveal and compare the bars. [Go to the task](?mode=kanal&km=paritaet&kp=5&ks=1&_hide=1)
+**6. Predict first.** At 5% noise: do more or fewer blocks arrive correctly with a parity bit than unprotected? Think, then reveal and compare the bars. [Go to the task](?mode=kanal&km=paritaet&kp=5&ks=1&_hide=1)
 
 <details><summary>Solution</summary>
 
-**Fewer.** In the long run it is 77.4 % instead of 81.5 %. One more bit is sent, so more can flip. But most errors are noticed.
+**Fewer.** In the long run it is 77.4% instead of 81.5%. One more bit is sent, so more can flip. But most errors are noticed.
 
 </details>
 
@@ -247,11 +247,11 @@ It **asks again**. Groups 1 and 4 are odd, but all 8 bits together have 4 ones, 
 
 </details>
 
-**11. Calculate.** The line flips every bit with 10 %. What is the probability that an unprotected block of 4 bits arrives correctly? [Go to the task](?mode=kanal&km=ohne&kp=10&ks=1&_hide=1)
+**11. Calculate.** The line flips every bit with a probability of 10%. What is the probability that an unprotected block of 4 bits arrives correctly? [Go to the task](?mode=kanal&km=ohne&kp=10&ks=1&_hide=1)
 
 <details><summary>Solution</summary>
 
-Each bit stays correct with 0.9. All four: 0.9 · 0.9 · 0.9 · 0.9 = 0.6561, so about **65.6 %**.
+Each bit stays correct with 0.9. All four: 0.9 · 0.9 · 0.9 · 0.9 = 0.6561, so about **65.6%**.
 
 </details>
 

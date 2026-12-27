@@ -704,8 +704,11 @@ export default defineSimulation({
           g.lineTo(x1, y + 5);
           g.stroke();
           g.font = `700 12px ${t.font}`;
-          g.textAlign = 'center';
-          g.fillText(`T = ${N(T * 1000, 2)} ms`, (x0 + x1) / 2, y + 16);
+          // Neben die Marke, wenn rechts Platz ist: darunter läge die Schrift am Handy auf der Kurve
+          const lab = `T = ${N(T * 1000, 2)} ms`;
+          const beside = x1 + 10 + g.measureText(lab).width < sr.x + sr.w - 6;
+          g.textAlign = beside ? 'left' : 'center';
+          g.fillText(lab, beside ? x1 + 10 : (x0 + x1) / 2, beside ? y + 4 : y + 16);
           g.restore();
         }
       }

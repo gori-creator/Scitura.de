@@ -142,9 +142,9 @@ function kindPercent(rand: Rand): Draft {
   const b = between(rand, 2, 9) * 100;
   const f = (b * p) / 100;
   return {
-    question: txt(`${b} Kaninchen, der Zuwachs ist jedes Jahr ${p} % vom Bestand. Wie viele sind es nach einem Jahr?`, `${b} rabbits, the increase is ${p} % of the stock every year. How many are there after one year?`),
+    question: txt(`${b} Kaninchen, der Zuwachs ist jedes Jahr ${p} % vom Bestand. Wie viele sind es nach einem Jahr?`, `${b} rabbits, the increase is ${p}% of the stock every year. How many are there after one year?`),
     answer: b + f,
-    solution: txt(`Zuwachs: ${p} % von ${b} = ${f}. ${b} + ${f} = ${b + f}.`, `Increase: ${p} % of ${b} = ${f}. ${b} + ${f} = ${b + f}.`),
+    solution: txt(`Zuwachs: ${p} % von ${b} = ${f}. ${b} + ${f} = ${b + f}.`, `Increase: ${p}% of ${b} = ${f}. ${b} + ${f} = ${b + f}.`),
   };
 }
 const LOOPS: readonly Fact[] = [
@@ -184,10 +184,10 @@ function kindBalance(rand: Rand): Draft {
   return {
     question: txt(
       `Zufluss ${zu} l/min. Je Minute fließen ${p} % vom Bestand ab. Bei wie vielen Litern bleibt der Bestand gleich?`,
-      `Inflow ${zu} l/min. Every minute ${p} % of the stock flows out. At how many litres does the stock stay the same?`,
+      `Inflow ${zu} l/min. Every minute ${p}% of the stock flows out. At how many litres does the stock stay the same?`,
     ),
     answer: b,
-    solution: txt(`Abfluss = Zufluss: ${p} % von ${b} l sind ${zu} l.`, `Outflow = inflow: ${p} % of ${b} l is ${zu} l.`),
+    solution: txt(`Abfluss = Zufluss: ${p} % von ${b} l sind ${zu} l.`, `Outflow = inflow: ${p}% of ${b} l is ${zu} l.`),
   };
 }
 /** Zwei Euler-Schritte von Hand. */
@@ -208,12 +208,12 @@ function kindEuler(rand: Rand): Draft {
   return {
     question: txt(
       `Tee: ${20 + gap} °C, Raum: 20 °C. Je Minute sinkt der Tee um ${k} % vom Abstand zum Raum. Rechne zwei Euler-Schritte mit Δt = ${dt} min. Welche Temperatur ergibt sich?`,
-      `Tea: ${20 + gap} °C, room: 20 °C. Every minute the tea drops by ${k} % of the gap to the room. Do two Euler steps with Δt = ${dt} min. Which temperature results?`,
+      `Tea: ${20 + gap} °C, room: 20 °C. Every minute the tea drops by ${k}% of the gap to the room. Do two Euler steps with Δt = ${dt} min. Which temperature results?`,
     ),
     answer: 20 + b,
     solution: txt(
       `Je Schritt sinkt der Abstand um ${k} % · ${dt} = ${k * dt} %: ${gap} → ${a} → ${b}. Mit den 20 °C des Raums: ${20 + b} °C.`,
-      `Each step the gap drops by ${k} % · ${dt} = ${k * dt} %: ${gap} → ${a} → ${b}. Plus 20 °C: ${20 + b} °C.`,
+      `Each step the gap drops by ${k}% · ${dt} = ${k * dt}%: ${gap} → ${a} → ${b}. Plus 20 °C: ${20 + b} °C.`,
     ),
   };
 }
@@ -283,10 +283,10 @@ function kindLogistic(rand: Rand): Draft {
   return {
     question: txt(
       `Teich mit Platz für ${k} Fische, darin sind ${b}. Zuwachs je Monat: ${p} % vom Bestand mal freier Anteil. Wie viele Fische kommen im nächsten Monat dazu?`,
-      `A pond has room for ${k} fish and holds ${b}. Increase per month: ${p} % of the stock times the free share. How many fish are added in the next month?`,
+      `A pond has room for ${k} fish and holds ${b}. Increase per month: ${p}% of the stock times the free share. How many fish are added in the next month?`,
     ),
     answer: f,
-    solution: txt(`${p} % von ${b} = ${(p * b) / 100}. Frei sind ${free} %. ${(p * b) / 100} · ${free} % = ${f}.`, `${p} % of ${b} = ${(p * b) / 100}. Free: ${free} %. ${(p * b) / 100} · ${free} % = ${f}.`),
+    solution: txt(`${p} % von ${b} = ${(p * b) / 100}. Frei sind ${free} %. ${(p * b) / 100} · ${free} % = ${f}.`, `${p}% of ${b} = ${(p * b) / 100}. Free: ${free}%. ${(p * b) / 100} · ${free}% = ${f}.`),
   };
 }
 const MODELS: readonly Fact[] = [

@@ -85,10 +85,13 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     line(v, v.tr(p.caption), x, y + 12, w, { size: 13, weight: 700 });
     y += 18;
     y += drawGantt(v, x, y, w, p.run, { end, barH: 28, focus: p.focus, veil });
-    const vars = Object.fromEntries(Object.entries(p.vars).map(([k, n]) => [k, veil ? '?' : v.fmt.num(n, 2)]));
-    line(v, v.tr(p.fact, vars), x, y + 12, w, { size: 12.5, color: v.th.muted });
-    y += 26;
+    // Verdeckt: Schon die Zahlen zum ersten Zeitstrahl würden die Behauptung widerlegen
+    if (!s.hidden) {
+      const vars = Object.fromEntries(Object.entries(p.vars).map(([k, n]) => [k, v.fmt.num(n, 2)]));
+      line(v, v.tr(p.fact, vars), x, y + 12, w, { size: 12.5, color: v.th.muted });
+    }
+    y += s.hidden ? 8 : 26;
   });
-  if (!s.hidden) y += banner(v, x, y, w, v.tr(`truth${s.which}`), 'ok') + 8;
+  y += (s.hidden ? banner(v, x, y, w, v.tr('guess')) : banner(v, x, y, w, v.tr(`truth${s.which}`), 'ok')) + 8;
   photos(v, x, y, w, r.h - 6, PHOTOS[s.which]!, 170);
 }

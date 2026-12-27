@@ -39,13 +39,16 @@ function timeline(v: View, r: Rect, s: TimeState): void {
   g.moveTo(ax, top);
   g.lineTo(ax, top + h);
   g.stroke();
+  // Auf dem Handy liegen Stunde und Tag eng beieinander: Beschriftungen mit Mindestabstand
+  let labelY = -Infinity;
   for (const m of MARKS) {
     const y = top + axisPos(m.s) * h;
     g.beginPath();
     g.moveTo(ax - 4, y);
     g.lineTo(ax + 8, y);
     g.stroke();
-    text(v, m.name[v.lang], ax + 14, y + 1, { size: 12.5, base: 'middle', max: r.x + r.w - ax - 14 });
+    labelY = Math.max(y + 1, labelY + 14);
+    text(v, m.name[v.lang], ax + 14, labelY, { size: 12.5, base: 'middle', max: r.x + r.w - ax - 14 });
   }
   g.restore();
   if (s.hidden) {

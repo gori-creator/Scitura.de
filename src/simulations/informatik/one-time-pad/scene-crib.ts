@@ -54,7 +54,7 @@ export function drawCrib(v: View, r: Rect, s: CribState): void {
     { name: v.tr('cC2'), cell: (i) => hex(s.data.c2[i]!), color: th.series[4]! },
     { name: v.tr('cXor'), cell: (i) => hex(s.data.x[i]!), bold: true },
     { name: v.tr('cWord'), cell: (i) => (inCrib(i) ? charOf(s.crib.charCodeAt(at(i))) : ''), color: th.series[3]!, bold: true },
-    { name: v.tr('cOther'), cell: (i) => (inCrib(i) ? (s.hidden ? '?' : charOf(out[at(i)]!)) : ''), color: ok ? th.series[2]! : th.series[1]!, bold: true },
+    { name: v.tr('cOther'), cell: (i) => (inCrib(i) ? (s.hidden ? '?' : charOf(out[at(i)]!)) : ''), color: s.hidden ? th.muted : ok ? th.series[2]! : th.series[1]!, bold: true },
   ];
   if (s.show && !s.hidden)
     rows.push(
@@ -85,7 +85,7 @@ export function drawCrib(v: View, r: Rect, s: CribState): void {
   y = top + height + 8;
 
   const found = s.hidden ? [] : readablePositions(s.data.x, s.crib);
-  heading(v, fill(v.tr('cFound'), { n: found.length }), x0, y + 12);
+  heading(v, fill(v.tr('cFound'), { n: s.hidden ? '?' : found.length }), x0, y + 12);
   y += 20;
   const chipW = 44;
   const perRow = Math.max(1, Math.floor((full + 6) / (chipW + 6)));

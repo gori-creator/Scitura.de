@@ -133,7 +133,7 @@ function buildTask(n: number): PdaTask {
       const c = afterReading(e, w, k);
       const s = c.stack;
       const top = [...new Set(m.rules.flatMap((r) => [...r.push]))].filter((x) => x !== '#');
-      const others = [s.slice(1), `${s[0]}${s}`, [...s.slice(0, -1)].reverse().join('') + '#', ...top.map((x) => x + s), '#'].filter((x) => x.endsWith('#') && x !== s);
+      const others = [s.slice(1), `${s[0]}${s}`, [...s.slice(0, -1)].reverse().join('') + '#', ...top.map((x) => x + s), '#', `${top[0]}${top[0]}${s}`].filter((x) => x.endsWith('#') && x !== s);
       return {
         ...base,
         ...choice([s, ...shuffle(others, rand)].map((x) => same(x)), rand),
@@ -171,7 +171,7 @@ function buildTask(n: number): PdaTask {
       const c = run(m, w).steps.find((x) => x.pos === k)!;
       const show = (q: number, s: string) => `(${stateName(q)}, ${s})`;
       const states = [...Array(m.states).keys()];
-      const others = [...states.map((q) => show(q, c.stack)), show(c.q, c.stack.slice(1) || `${c.stack[0]}#`), show(c.q, `${c.stack[0]}${c.stack}`), show(0, '#')].filter((x) => x !== show(c.q, c.stack));
+      const others = [...states.map((q) => show(q, c.stack)), show(c.q, c.stack.slice(1) || `${c.stack[0]}#`), show(c.q, `${c.stack[0]}${c.stack}`), show(0, '#'), show(c.q, `${m.rules[0]!.push[0]}${c.stack}`)].filter((x) => x !== show(c.q, c.stack));
       return {
         ...base,
         ...choice([show(c.q, c.stack), ...shuffle(others, rand)].map(same), rand),

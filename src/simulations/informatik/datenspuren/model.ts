@@ -33,8 +33,8 @@ export const BIRTH_LEVELS: readonly BirthLevel[] = ['d', 'j', 'a', '0'];
 
 export const plzText = (plz: string, level: PlzLevel): string => (level === '5' ? plz : level === '2' ? `${plz.slice(0, 2)}…` : '–');
 
-export function birthText(b: Person['born'], level: BirthLevel): string {
-  if (level === 'd') return `${String(b.d).padStart(2, '0')}.${String(b.m).padStart(2, '0')}.${b.y}`;
+export function birthText(b: Person['born'], level: BirthLevel, lang: 'de' | 'en' = 'de'): string {
+  if (level === 'd') return [String(b.d).padStart(2, '0'), String(b.m).padStart(2, '0'), b.y].join(lang === 'de' ? '.' : '/');
   if (level === 'j') return String(b.y);
   if (level === 'a') {
     const from = Math.floor(b.y / 10) * 10;
@@ -43,7 +43,8 @@ export function birthText(b: Person['born'], level: BirthLevel): string {
   return '–';
 }
 
-export const sexText = (s: Person['sex'], on: boolean): string => (on ? s : '–');
+/** Abkürzung in der Sprache der Seite: w/m, englisch f/m. */
+export const sexText = (s: Person['sex'], on: boolean, lang: 'de' | 'en' = 'de'): string => (!on ? '–' : s === 'w' && lang === 'en' ? 'f' : s);
 
 /** Vergröberter Schlüssel: Zeilen mit gleichem Schlüssel sehen gleich aus. */
 export const groupKey = (p: Pick<Person, 'plz' | 'born' | 'sex'>, l: Levels): string => `${plzText(p.plz, l.plz)}|${birthText(p.born, l.birth)}|${sexText(p.sex, l.sex)}`;

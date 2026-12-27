@@ -124,7 +124,7 @@ Fünf Philosophen sitzen um einen Tisch, zwischen zwei Tellern liegt eine Gabel.
 
 Auch nebenläufige Threads auf einem Kern brauchen Schutz, denn der Wechsel kann mitten in einer Änderung kommen.
 
-In der Ansicht „Vergleich“ teilen sich die Threads 24 Zeiteinheiten Arbeit. Jeder Thread kostet 2 Einheiten Verwaltung. Ein Teil der Arbeit liegt im kritischen Abschnitt. Mehr Threads sind deshalb nicht immer schneller, und bei 100 % gesperrt arbeiten alle nacheinander. Liegt ein Anteil s der Arbeit im kritischen Abschnitt, kann die Zeit auch mit beliebig vielen Kernen nicht unter s sinken (Gesetz von Amdahl).
+In der Ansicht „Vergleich“ teilen sich die Threads 24 Zeiteinheiten Arbeit. Jeder Thread kostet 2 Einheiten Verwaltung. Ein Teil der Arbeit liegt im kritischen Abschnitt. Mehr Threads sind deshalb nicht immer schneller, und bei 100 % gesperrt arbeiten alle nacheinander. Liegt ein Anteil s der Arbeit im kritischen Abschnitt, kann die Zeit auch mit beliebig vielen Kernen nicht unter diesen Anteil der Zeit eines einzelnen Threads sinken (Gesetz von Amdahl).
 
 [Viele Threads](?mode=vergleich&th=8&co=4&sh=25) · [Alles gesperrt](?mode=vergleich&th=4&co=4&sh=100) · [Sperre weggelassen](?mode=vergleich&th=4&co=4&sh=50&ns=1)
 

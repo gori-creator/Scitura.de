@@ -146,7 +146,7 @@ function drawAll(v: View, r: Rect, rowH: number, s: MotifView): number {
       g.fillStyle = withAlpha(p > 100 ? badColor(v) : okColor(v), on ? 0.9 : 0.5);
       g.fillRect(r.x + left, y + 4, Math.max(2, (w * p) / max), rowH - 9);
     }
-    text(v, s.hidden ? '?' : `${v.fmt.num(p, 0)} %`, r.x + r.w, y + rowH / 2, { size: 13, weight: 700, align: 'right', base: 'middle' });
+    text(v, s.hidden ? '?' : `${v.fmt.num(p, 0)}${v.lang === 'de' ? '\u00a0' : ''}%`, r.x + r.w, y + rowH / 2, { size: 13, weight: 700, align: 'right', base: 'middle' });
   });
   const end = y0 + list.length * rowH;
   const x = r.x + left + (w * 100) / max;

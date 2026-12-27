@@ -306,9 +306,9 @@ export function makeTask(n: number): Task {
       return {
         kind,
         level: 'advanced',
-        question: both(
-          L('Jeden Tag entsteht eine neue Datei, gesichert wird abends. Sicherung: {s}. Am Morgen von Tag {d}: {e}. Wie viele Dateien sind noch da (vorher: {m})?', 'One new file is created every day, backup runs in the evening. Backup: {s}. On the morning of day {d}: {e}. How many files are left (before: {m})?'),
-          { s: STRATEGY_TEXT[s].de, d: day, e: EVENT_TEXT[e].de, m: day - 1 },
+        question: L(
+          fill('Jeden Tag entsteht eine neue Datei, gesichert wird abends. Sicherung: {s}. Am Morgen von Tag {d}: {e}. Wie viele Dateien sind noch da (vorher: {m})?', { s: STRATEGY_TEXT[s].de, d: day, e: EVENT_TEXT[e].de, m: day - 1 }),
+          fill('One new file is created every day, backup runs in the evening. Backup: {s}. On the morning of day {d}: {e}. How many files are left (before: {m})?', { s: STRATEGY_TEXT[s].en, d: day, e: EVENT_TEXT[e].en, m: day - 1 }),
         ),
         answer: run.kept.length,
         solution: both(L('Noch da: {k}. Getroffen werden alle Kopien, die der Vorfall erreicht; die Dateien in den übrigen Kopien zählen.', 'Left: {k}. All copies the incident reaches are lost; files in the other copies count.'), { k: run.kept.length }),

@@ -1,7 +1,7 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import { fill } from '../../../sim-core/info';
 import type { Lang, View } from './common';
-import { show, TABLES, tableId, toggleCol, PEOPLE } from './data';
+import { readInput, show, TABLES, tableId, toggleCol, PEOPLE } from './data';
 import { PRESETS } from './presets';
 import { cardMessage, cardView, drawCardView, termOf } from './scene-card';
 import { changeSpot, doubleMessage, doubleView, drawDouble } from './scene-double';
@@ -280,6 +280,11 @@ export default defineSimulation({
       if (s.table.cols[c]!.type === 'bool') patch[op] = 'eq';
       ctx.set(patch);
     }
+    /** „ja“ und „yes“ gelten in beiden Sprachen; im Feld steht das Wort der eigenen Sprache. */
+    function ownYes(value: 'fw' | 'fx'): void {
+      const s = String(p[value]).trim();
+      if (/^(ja|nein|yes|no)$/i.test(s)) ctx.set({ [value]: show(readInput(s, 'bool') === true, lang, ctx.fmt) });
+    }
     function tap(id: string): void {
       const m = mode();
       const n = Number(id.slice(1));
@@ -381,7 +386,10 @@ export default defineSimulation({
           if (changed.has('rb') || changed.has('rt')) ctx.set({ rc: '' });
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
         }
-        // Der Startwert „ja“ steht im Link nicht und heißt auf Englisch „yes“; beide werden verstanden
+        if (mode() === 'suche' && (first || changed.has('mode') || changed.has('fv'))) {
+          ownYes('fw');
+          if (p.fv !== 'aus') ownYes('fx');
+        }
         if (first || changed.has('qn')) {
           task = makeTask(Number(p.qn));
           qVerdict = null;

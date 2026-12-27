@@ -1,7 +1,7 @@
 import { defineSimulation, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
 import { fill } from '../../../sim-core/info';
 import type { View } from './common';
-import { cleanText, DEFAULT_TEXT, E2E_MODES, E2E_STEPS, factorOf, FLOW_STEPS, HYBRID_STEPS, hybrid, MAX_TEXT, MYTHS, OBSERVERS, PAIR_IDS, PAIR_INPUT, pairId, PROTOCOLS, sizeAt, SIZES, type E2eMode, type Exchange, type Observer, type Protocol } from './model';
+import { cleanText, DEFAULT_TEXT, E2E_MODES, E2E_STEPS, factorOf, FLOW_STEPS, HYBRID_STEPS, hybrid, MAX_TEXT, MYTHS, OBSERVERS, PAIR_IDS, PAIR_INPUT, pairId, PROTOCOLS, sizeAt, SIZES, times, visibility, ITEMS, PLACES, readableAt, type E2eMode, type Exchange, type Observer, type Protocol } from './model';
 import { PRESETS } from './presets';
 import { certMessage, drawCert, type CertState } from './scene-cert';
 import { drawE2e, e2eMessage, type E2eState } from './scene-e2e';
@@ -10,7 +10,7 @@ import { drawHybrid, hybridMessage, type HybridState } from './scene-hybrid';
 import { drawMyths, mythIndex, mythText } from './scene-myths';
 import { drawQuiz } from './scene-quiz';
 import { drawSee, seeMessage, type SeeState } from './scene-see';
-import { drawWhy, whyMessage, type WhyState } from './scene-why';
+import { drawWhy, duration, whyMessage, type WhyState } from './scene-why';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type HtTask } from './tasks';
 import { IMAGES } from './tiles';
@@ -212,7 +212,7 @@ export default defineSimulation({
           return e2eMessage(tv, e2eState());
         case 'irrtum': {
           const t = mythText(tv, mythIndex(p.ir));
-          return `${t.claim} ${tr('mWrong')} ${t.why}`;
+          return veiled() ? t.claim : `${t.claim} ${tr('mWrong')} ${t.why}`;
         }
         default:
           return tr('qScore', { k: score.right, n: score.total, s: score.streak });
@@ -257,6 +257,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -272,19 +273,26 @@ export default defineSimulation({
     /** Ergebnis für die Anzeige „Ergebnisse“ (verdeckt: „?“). */
     function result(): string | null {
       const m = mode();
-      if (m === 'irrtum' || m === 'ueben' || m === 'ablauf') return null;
+      if (m === 'ueben' || m === 'ablauf') return null;
       if (veiled()) return '?';
       if (m === 'prinzip') {
         const h = hybridState().h;
-        return step() >= 6 ? `K = ${h.kBob}, c = ${h.wrapped}` : null;
+        return step() >= 3 ? `K = ${h.k}, c = ${h.wrapped}` : `K = ${h.k}`;
       }
       if (m === 'warum') {
         const s = whyState();
         if (s.part === 'anzahl') return `${(s.persons * (s.persons - 1)) / 2} / ${2 * s.persons}`;
-        return null;
+        const t = times(s.bytes, s.factor);
+        return tr('rTimes', { a: duration(tv, t.asym), h: duration(tv, t.hybrid) });
       }
       if (m === 'zertifikat') return certMessage(tv, certState());
-      return null;
+      if (m === 'sicht') {
+        const s = seeState();
+        const shut = ITEMS.filter((it) => visibility(s.pr, s.ob, it) === 'no');
+        return shut.length ? tr('rShut', { x: shut.map((it) => tr(`it_${it}`)).join(', ') }) : tr('rAllOpen');
+      }
+      if (m === 'e2e') return tr('rReadable', { x: PLACES.filter((x) => readableAt(e2eState().mode, x)).map((x) => tr(`pl_${x}`)).join(', ') });
+      return tr('mWrong');
     }
     function refresh(): void {
       const keys: Record<Mode, string> = { prinzip: 'canvasHybrid', warum: 'canvasWhy', ablauf: 'canvasFlow', zertifikat: 'canvasCert', sicht: 'canvasSee', e2e: 'canvasE2e', irrtum: 'canvasMyths', ueben: 'canvasQuiz' };
@@ -390,7 +398,7 @@ export default defineSimulation({
             drawE2e(v, r, e2eState());
             break;
           case 'irrtum':
-            drawMyths(v, r, Number(p.ir));
+            drawMyths(v, r, Number(p.ir), veiled());
             break;
           default:
             drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score });

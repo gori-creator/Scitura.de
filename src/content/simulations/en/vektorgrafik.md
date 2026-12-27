@@ -63,7 +63,7 @@ A screen can only show pixels. So a vector graphic has to be converted into pixe
 
 For the circle in 8 × 8 pixels, 32 pixels are coloured. The area of the circle is about 35.5 boxes.
 
-**With anti-aliasing** the computer checks each pixel at 16 sample points. If 8 of them lie inside the figure, the pixel gets 50 % colour. A **mixed colour** of blue and white appears. The steps are then less noticeable. The picture does not get sharper. [Circle with anti-aliasing](?mode=raster&rf=kreis&rn=8&ra=1&rx=2&ry=2)
+**With anti-aliasing** the computer checks each pixel at 16 sample points. If 8 of them lie inside the figure, the pixel gets 50% colour. A **mixed colour** of blue and white appears. The steps are then less noticeable. The picture does not get sharper. [Circle with anti-aliasing](?mode=raster&rf=kreis&rn=8&ra=1&rx=2&ry=2)
 
 The slanted bar shows the steps especially well. [Bar without smoothing](?mode=raster&rf=balken&rn=16&rx=8&ry=10) · [Bar with smoothing](?mode=raster&rf=balken&rn=16&ra=1&rx=8&ry=10)
 
@@ -240,7 +240,7 @@ Now the **raster graphic** is smaller: 2.25 MB against 50 MB. A photo would need
 
 <details><summary>Solution</summary>
 
-Without smoothing it stays **white**, because its centre lies outside. With smoothing 4 of 16 sample points lie inside the circle. It gets **25 %** colour.
+Without smoothing it stays **white**, because its centre lies outside. With smoothing 4 of 16 sample points lie inside the circle. It gets **25%** colour.
 
 </details>
 
@@ -266,7 +266,7 @@ Logos, signs, fonts and maps are often drawn as vector graphics. Then one file f
 
 ## For teachers
 
-**Use:** Intended for years 5 to 10. Objects, attributes and magnifying suit year 5 and up. Rasterisation with anti-aliasing and storage calculations fit better from year 7. The Python program suits older groups.
+**Use:** Intended for grades 5 to 10. Objects, attributes and magnifying suit grade 5 and up. Rasterisation with anti-aliasing and storage calculations fit better from grade 7. The Python program suits older groups.
 
 **Learning goals:**
 

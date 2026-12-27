@@ -362,7 +362,12 @@ export function drinks(price: number): Drinks {
   return { price, payouts, m: { d: { alphabet: [...DRINK_KEYS], states, start: 0, delta }, lambda } };
 }
 
-export const money = (cents: number, fmt: Formatter): string => (cents < 100 ? `${fmt.num(cents)} ct` : `${cents % 100 ? fmt.fixed(cents / 100, 2) : fmt.num(cents / 100)} €`);
+/** Geldbetrag: DE „1,50 €“, EN “€1.50”, unter 1 € in Cent. */
+export const money = (cents: number, fmt: Formatter): string => {
+  if (cents < 100) return `${fmt.num(cents)} ct`;
+  const n = cents % 100 ? fmt.fixed(cents / 100, 2) : fmt.num(cents / 100);
+  return fmt.lang === 'en' ? `€${n}` : `${n} €`;
+};
 
 export function drinkLabels(a: Drinks, lang: Lang, fmt: Formatter): Labels {
   return {

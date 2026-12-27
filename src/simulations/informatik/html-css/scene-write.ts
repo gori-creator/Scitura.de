@@ -143,4 +143,5 @@ export function drawWrite(v: View, r: Rect, s: WriteState): void {
   if (wide && end - y > 100) drawTile(v, { x: 8, y: y + 10, w, h: Math.min(190, end - y - 10) }, 'buchstabensteine', v.tr('cap_buchstabensteine'));
   const box: Rect = wide ? { x: 376, y: 38, w: r.w - 384, h: end - 38 } : { x: 8, y: y + 6, w: r.w - 16, h: Math.max(60, end - y - 6) };
   drawPage(v, box, s.dom.root, [], { title: titleOf(s.dom.root), address: v.tr('wAddress') });
+  if (!s.source) wrap(v, v.tr('wPage'), box.w - 48, 13.5, 400).forEach((ln, i) => text(v, ln, box.x + box.w / 2, box.y + box.h / 2 + i * 19, { size: 13.5, color: v.th.muted, align: 'center' }));
 }

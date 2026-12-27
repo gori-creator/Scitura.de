@@ -27,8 +27,12 @@ type Trv = Pick<View, 'tr' | 'lang'>;
 
 const paintName = (v: Trv, id: PaintId): string => PAINTS.find((x) => x.id === id)!.name[v.lang];
 
+/** Drei gleiche Farben: Auch Eves Mischung ergibt dann die Endfarbe. */
+const allSame = (s: PaintState): boolean => s.common === s.alice && s.common === s.bob;
+
 export function paintMessage(v: Trv, s: PaintState): Message {
   if (s.hidden && s.step >= 5) return { text: v.tr('guess'), tone: 'info' };
+  if (s.step === PAINT_STEPS && allSame(s)) return { text: v.tr('paint6same'), tone: 'no' };
   const vars = { c: paintName(v, s.common), a: paintName(v, s.alice), b: paintName(v, s.bob) };
   return { text: v.tr(`paint${s.step}`, vars), tone: s.step === PAINT_STEPS ? 'ok' : 'info' };
 }
@@ -140,7 +144,7 @@ export function drawPaint(v: View, r: Rect, s: PaintState): void {
   const showKey = known(5) && !s.hidden;
   const done = known(PAINT_STEPS) && !s.hidden;
   cell(0, 2, `${v.tr('keyColorName')}${done ? ' ✓' : ''}`, [showKey ? KEY_ALICE : null]);
-  cell(1, 2, done ? `${v.tr('eveTry')} ✗` : v.tr('eveTry'), [done ? EVE_TRY : null]);
+  cell(1, 2, done ? `${v.tr('eveTry')} ${allSame(s) ? '✓' : '✗'}` : v.tr('eveTry'), [done ? EVE_TRY : null]);
   cell(2, 2, `${v.tr('keyColorName')}${done ? ' ✓' : ''}`, [showKey ? KEY_BOB : null]);
 
   if (done) {

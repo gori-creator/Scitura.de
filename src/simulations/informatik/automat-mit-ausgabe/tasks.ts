@@ -87,6 +87,15 @@ function coins(rand: () => number, len: number): string {
 }
 const coinList = (w: string, price: number, lang: Lang, fmt: Formatter) => [...w].map((c) => drinkLabels(drinks(price), lang, fmt).inputs[DRINK_KEYS.indexOf(c)]).join(', ');
 
+/** Einwürfe mit ihren Ausgaben: 50 ct / ε → 2 € / G + R 1 €. */
+function coinSteps(w: string, price: number, lang: Lang, fmt: Formatter): string {
+  const a = drinks(price);
+  const l = drinkLabels(a, lang, fmt);
+  return runMealy(a.m, w)
+    .outs.map((o, i) => `${l.inputs[DRINK_KEYS.indexOf(w[i]!)]} / ${o === null ? EPS : l.outputs[o]}`)
+    .join(' → ');
+}
+
 /** Aussagen zu Mealy und Moore; die erste ist jeweils richtig. */
 const THEORY: { q: Txt; a: [Txt, Txt, Txt, Txt]; why: Txt }[] = [
   {
@@ -102,7 +111,7 @@ const THEORY: { q: Txt; a: [Txt, Txt, Txt, Txt]; why: Txt }[] = [
   {
     q: txt('Welche Aussage gilt für die Endzustände eines Mealy-Automaten?', 'Which statement is true about the accepting states of a Mealy machine?'),
     a: [txt('Er hat keine.', 'It has none.'), txt('Er hat genau einen.', 'It has exactly one.'), txt('Der Startzustand ist immer Endzustand.', 'The start state is always accepting.'), txt('Jeder Zustand mit Ausgabe ist Endzustand.', 'Every state with output is accepting.')],
-    why: txt('Ein Mealy-Automat nimmt kein Wort an oder lehnt es ab. Er übersetzt eine Eingabe in eine Ausgabe.', 'A Mealy machine does not accept or reject words. It translates an input into an output.'),
+    why: txt('Ein Mealy-Automat nimmt keine Wörter an und lehnt keine ab. Er übersetzt eine Eingabe in eine Ausgabe.', 'A Mealy machine does not accept or reject words. It translates an input into an output.'),
   },
   {
     q: txt('Was weiß ein endlicher Automat über die bisherigen Eingaben?', 'What does a finite automaton know about the inputs so far?'),
@@ -149,8 +158,8 @@ export function makeTask(n: number): MealyTask {
         ),
         solution: both((lang, fmt) =>
           lang === 'de'
-            ? `Eingeworfen ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} Rückgeld + ${money(l.credit, fmt)} Guthaben.`
-            : `Inserted ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} change + ${money(l.credit, fmt)} credit.`,
+            ? `${coinSteps(w, price, lang, fmt)}. Kontrolle: eingeworfen ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} Rückgeld + ${money(l.credit, fmt)} Guthaben.`
+            : `${coinSteps(w, price, lang, fmt)}. Check: inserted ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} change + ${money(l.credit, fmt)} credit.`,
         ),
       };
     }
@@ -214,8 +223,8 @@ export function makeTask(n: number): MealyTask {
         ),
         solution: both((lang, fmt) =>
           lang === 'de'
-            ? `${money(l.paid, fmt)} eingeworfen − ${l.drinks} × ${money(price, fmt)} − ${money(l.credit, fmt)} Guthaben = ${money(l.change, fmt)} = ${l.change} ct.`
-            : `${money(l.paid, fmt)} inserted − ${l.drinks} × ${money(price, fmt)} − ${money(l.credit, fmt)} credit = ${money(l.change, fmt)} = ${l.change} ct.`,
+            ? `${money(l.paid, fmt)} eingeworfen − ${l.drinks} × ${money(price, fmt)} − ${money(l.credit, fmt)} Guthaben = ${money(l.change, fmt)}${l.change < 100 ? '' : ` = ${l.change} ct`}.`
+            : `${money(l.paid, fmt)} inserted − ${l.drinks} × ${money(price, fmt)} − ${money(l.credit, fmt)} credit = ${money(l.change, fmt)}${l.change < 100 ? '' : ` = ${l.change} ct`}.`,
         ),
       };
     }
@@ -283,8 +292,8 @@ export function makeTask(n: number): MealyTask {
         ),
         solution: both((lang, fmt) =>
           lang === 'de'
-            ? `${l.drinks}. Kontrolle: ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} + ${money(l.credit, fmt)}.`
-            : `${l.drinks}. Check: ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} + ${money(l.credit, fmt)}.`,
+            ? `${l.drinks}. Kontrolle: ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} Rückgeld + ${money(l.credit, fmt)} Guthaben.`
+            : `${l.drinks}. Check: ${money(l.paid, fmt)} = ${l.drinks} × ${money(price, fmt)} + ${money(l.change, fmt)} change + ${money(l.credit, fmt)} credit.`,
         ),
       };
     }

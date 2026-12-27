@@ -26,7 +26,7 @@ export function drawNet(v: View, r: Rect, s: NetState): void {
   titleRow(v, v.tr('zTitle', { s: v.tr(s.net.id === 'xor' ? 'zXor' : 'zSame') }), r.w);
   const m = netMessage(v, s);
   const set = netSet(s.net);
-  const look = { selected: s.x[0]! * 2 + s.x[1]!, tap: true, hidden: s.hidden, predict: (x: readonly number[]) => runNet(s.net, x).out, lines: s.net.hidden };
+  const look = { selected: s.x[0]! * 2 + s.x[1]!, tap: true, hidden: s.hidden, noTarget: s.hidden, predict: (x: readonly number[]) => runNet(s.net, x).out, lines: s.net.hidden };
   if (!v.compact) {
     const bh = banner(v, 8, r.h - 58, r.w - 16, m, 50);
     paragraph(v, v.tr(s.net.id === 'xor' ? 'zGoalXor' : 'zGoalSame'), 8, 29, 430, { size: 13, color: v.th.muted, maxLines: 2 });

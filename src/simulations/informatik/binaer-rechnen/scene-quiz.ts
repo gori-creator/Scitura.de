@@ -135,7 +135,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     if (s.verdict === 'ok' || (s.verdict === 'wrong' && s.tries >= 2 && !v.hidden)) {
       const room = Math.max(36, inner.y + inner.h - qy);
       qy += paragraph(v, t.solution[v.lang], qx, qy, qw, { size: 13.5, color: v.th.muted, maxLines: Math.max(2, Math.floor(room / 19)) });
-    } else if (s.verdict === 'wrong') qy += paragraph(v, v.tr('qAgain'), qx, qy, qw, { size: 13, color: v.th.muted, maxLines: 2 });
+    } else if (s.verdict === 'wrong') qy += paragraph(v, v.tr(v.hidden ? 'qRetry' : 'qAgain'), qx, qy, qw, { size: 13, color: v.th.muted, maxLines: 2 });
   }
   const tile = tileFor(t);
   const caption = v.tr(tile.caption);

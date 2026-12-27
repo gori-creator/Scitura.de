@@ -23,8 +23,8 @@ export const forbiddenTime = (t: number): number => Math.max(0, Math.min(Math.fl
 export const runOf = (s: ForbiddenState): ForbiddenRun => forbiddenRun(s.kind, s.before, s.release, s.speed);
 
 /** Satz zur aktuellen Zeit (auch für Bildschirmleser). */
-export function forbiddenSentence(v: Pick<View, 'tr' | 'hidden'>, s: ForbiddenState): string {
-  if (v.hidden) return v.tr('fbAsk');
+export function forbiddenSentence(v: Pick<View, 'tr' | 'hidden' | 'blocked'>, s: ForbiddenState): string {
+  if (v.hidden) return v.tr(v.blocked ? 'locked' : 'fbAsk');
   const run = runOf(s);
   const t = forbiddenTime(s.t);
   const x = forbiddenOut(s.kind);
@@ -33,7 +33,7 @@ export function forbiddenSentence(v: Pick<View, 'tr' | 'hidden'>, s: ForbiddenSt
   if (t < FORBIDDEN_STEPS) return v.tr('fbReleasing');
   if (run.osc) return v.tr('fbOsc');
   const q = run.end.q;
-  if (s.release !== 'beide') return v.tr(s.release === 's' ? 'fbLastR' : 'fbLastS', { q });
+  if (s.release !== 'beide') return v.tr(s.release === 's' ? 'fbLastR' : 'fbLastS', { q, s: s.kind === 'nand' ? SN : 'S', r: s.kind === 'nand' ? RN : 'R' });
   return v.tr(s.speed === 'oben' ? 'fbFastUp' : 'fbFastDown', { q });
 }
 

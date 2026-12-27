@@ -13,6 +13,8 @@ export interface LearnState {
   at: number;
   rate: number;
   hidden: boolean;
+  /** „Weiter“ wurde im verdeckten Zustand angetippt. */
+  blocked?: boolean;
 }
 const phaseOf = (s: LearnState): Phase => s.course.phases[s.at]!;
 
@@ -22,6 +24,7 @@ export function learnMessage(v: Tv, s: LearnState): Message {
   const row = s.set.rows[step.index]!;
   const f = v.fmt;
   const point = `(${f.num(row.x[0]!, 2)} | ${f.num(row.x[1]!, 2)})`;
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden && p.kind !== 'look') return { text: v.tr('guess'), tone: 'info' };
   if (p.kind === 'done') return { text: v.tr('lDone', { n: s.course.run.mistakes.length }), tone: 'ok' };
   if (p.kind === 'stuck') {

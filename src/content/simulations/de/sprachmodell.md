@@ -15,7 +15,7 @@ Ein **Sprachmodell** rät, welches Wort als Nächstes kommt. Das kleinste Modell
 | **Wahrscheinlichkeit** | Anzahl des Folgeworts durch Anzahl aller Fundstellen |
 | **Markov-Kette** | nächster Schritt hängt nur vom aktuellen Zustand ab, hier vom Kontext |
 
-**Satzanfang** (▸) und **Satzende** (■) zählen wie eigene Zeichen. So weiß das Modell, womit ein Satz beginnen und wann er enden darf. Groß- und Kleinschreibung zählt: „Die“ und „die“ sind für das Modell zwei verschiedene Wörter.
+**Satzanfang** (▸) und **Satzende** (■) zählen wie eigene Zeichen. So zählt das Modell auch, womit Sätze beginnen und wonach sie enden. Groß- und Kleinschreibung zählt: „Die“ und „die“ sind für das Modell zwei verschiedene Wörter.
 
 ```
 def next_words(text, context):

@@ -73,6 +73,18 @@ const NOTES: readonly Note[] = [
     o: [txt('BAHN', 'SHOP'), txt('BADEN', 'SWIM'), txt('MONTAG', 'MONDAY'), txt('SONNE', 'TOWEL')],
     rule: txt('Anfangsbuchstaben der Zeilen', 'first letters of the lines'),
   },
+  {
+    de: ['Papa kocht heute Suppe.', 'Am Abend spielen wir Karten.', 'Robin kommt auch mit.', 'Kannst du Brot kaufen?'],
+    en: ['Breakfast was late today.', 'Our cat is asleep.', 'After lunch it rained.', 'Tom is reading a book.'],
+    o: [txt('PARK', 'BOAT'), txt('SUPPE', 'LUNCH'), txt('KARTEN', 'BOOK'), txt('BROT', 'RAIN')],
+    rule: txt('Anfangsbuchstaben der Zeilen', 'first letters of the lines'),
+  },
+  {
+    de: ['Karla hat Geburtstag.', 'Ihre Torte war lecker.', 'Nachher gab es Musik.', 'Onkel Ben hat getanzt.'],
+    en: ['Carla has a birthday.', 'Lots of guests came.', 'Uncle Ben danced.', 'Balloons were everywhere.'],
+    o: [txt('KINO', 'CLUB'), txt('TORTE', 'CAKE'), txt('MUSIK', 'MUSIC'), txt('ONKEL', 'UNCLE')],
+    rule: txt('Anfangsbuchstaben der Zeilen', 'first letters of the lines'),
+  },
 ];
 /** Botschaft im Text. */
 function kindNote(rand: Rand, round: number): Draft {

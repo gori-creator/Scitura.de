@@ -1,5 +1,5 @@
 /** Schichten für den 3D-Druck: Schnitt, Zahl der Schichten, Stützen, Material und Zeit. */
-import { castRay, measureModel, supports, type Body, type Measured } from './solids';
+import { castRay, measureModel, volumeOf, supports, type Body, type Measured } from './solids';
 
 /** Schichthöhen in mm: echte (bis 0,3) und grobe, an denen man die Stufen sieht. */
 export const HEIGHTS = [0.1, 0.2, 0.3, 1, 2, 4] as const;
@@ -28,7 +28,7 @@ export function printJob(list: readonly Body[], height: number, fill: number): P
   const h = (HEIGHTS as readonly number[]).includes(height) ? height : 0.2;
   const f = (FILLS as readonly number[]).includes(fill) ? fill : 20;
   const model = measureModel(list);
-  const plastic = (model.volume * f) / 100;
+  const plastic = (volumeOf(list) * f) / 100;
   const support = (model.support * SUPPORT_FILL) / 100;
   return { height: h, fill: f, layers: layerCount(model.hi, h), model, plastic: plastic / 1000, support: support / 1000, minutes: printMinutes(plastic + support, h) };
 }

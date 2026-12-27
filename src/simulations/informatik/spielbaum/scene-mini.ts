@@ -14,12 +14,18 @@ export interface MiniState {
   /** Gezeigte Schritte. */
   step: number;
   hidden: boolean;
+  /** „Weiter“ wurde verdeckt gedrückt. */
+  blocked?: boolean;
+  /** Eigene Blattwerte sind eingetragen, passen aber nicht. */
+  badLeaves?: boolean;
 }
 export const stepsOf = (s: Pick<MiniState, 'tree' | 'prune'>): MiniStep[] => miniSteps(s.tree, s.prune);
 export const clampStep = (s: Pick<MiniState, 'tree' | 'prune' | 'step'>): number => Math.max(0, Math.min(stepsOf(s).length, Math.round(s.step)));
 export const leavesTotal = (s: Pick<MiniState, 'width' | 'depth'>): number => s.width ** s.depth;
 
 export function miniMessage(v: Tv, s: MiniState): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
+  if (s.badLeaves && (s.hidden || clampStep(s) === 0)) return { text: v.tr('miniLeavesBad', { n: leavesTotal(s) }), tone: 'no' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   const steps = stepsOf(s);
   const i = clampStep(s);

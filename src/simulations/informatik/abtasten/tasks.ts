@@ -87,10 +87,10 @@ const kindFacts = fact([
       txt('Ein Zeiger, der ohne Sprünge läuft.', 'A clock hand that moves without jumps.'),
       txt('Die Säule in einem Flüssigkeitsthermometer.', 'The column in a liquid thermometer.'),
     ],
-    s: txt('Digital heißt: Es gibt nur einzelne Werte. Die anderen drei ändern sich stufenlos, sie sind analog.', 'Digital means: there are only separate values. The other three change without steps, they are analog.'),
+    s: txt('Digital heißt: Es gibt nur einzelne Werte. Die anderen drei ändern sich stufenlos, sie sind analog.', 'Digital means: there are only separate values. The other three change without steps, they are analogue.'),
   },
   {
-    q: txt('Was ist analog?', 'Which one is analog?'),
+    q: txt('Was ist analog?', 'Which one is analogue?'),
     o: [
       txt('Die Höhe der Flüssigkeit in einem Thermometer.', 'The height of the liquid in a thermometer.'),
       txt('Die Ziffern auf einem Kassenzettel.', 'The digits on a receipt.'),
@@ -100,7 +100,7 @@ const kindFacts = fact([
     s: txt('Die Höhe kann jeden Zwischenwert annehmen. Bei den anderen gibt es nur einzelne Werte.', 'The height can take any value in between. The others only have separate values.'),
   },
   {
-    q: txt('Wo sind die Töne analog gespeichert?', 'Where is sound stored in analog form?'),
+    q: txt('Wo sind die Töne analog gespeichert?', 'Where is sound stored in analogue form?'),
     o: [txt('In der Rille einer Schallplatte.', 'In the groove of a vinyl record.'), txt('Auf einer CD.', 'On a CD.'), txt('In einer MP3-Datei.', 'In an MP3 file.'), txt('Beim Streaming im Internet.', 'In streaming on the internet.')],
     s: txt('Die Rille ist so gewellt wie der Schall. CD, MP3 und Streaming speichern oder senden Zahlen.', 'The groove is wavy like the sound itself. CD, MP3 and streaming store or send numbers.'),
   },
@@ -135,12 +135,12 @@ const kindFacts = fact([
     s: txt('Er kann nur vermuten, zum Beispiel dass der letzte Wert weiter gilt.', 'It can only guess, for example that the last value still holds.'),
   },
   {
-    q: txt('Was stimmt über analog und digital?', 'What is true about analog and digital?'),
+    q: txt('Was stimmt über analog und digital?', 'What is true about analogue and digital?'),
     o: [
       txt('Digital geht auch ohne Strom, zum Beispiel beim Würfel.', 'Digital also works without electricity, for example with a die.'),
       txt('Digital ist alles, was Strom braucht.', 'Digital is everything that needs electricity.'),
-      txt('Analog ist alles, was alt ist.', 'Analog is everything that is old.'),
-      txt('Analog heißt ungenau.', 'Analog means inaccurate.'),
+      txt('Analog ist alles, was alt ist.', 'Analogue is everything that is old.'),
+      txt('Analog heißt ungenau.', 'Analogue means inaccurate.'),
     ],
     s: txt('Es kommt nur darauf an, ob es Zwischenwerte gibt. Ein Würfel zeigt nie 3,5.', 'All that matters is whether there are values in between. A die never shows 3.5.'),
   },
@@ -179,7 +179,7 @@ function kindSensor(rand: Rand): Draft {
   return {
     question: txt(`Eine Wetterstation speichert alle ${m} Minuten die Temperatur. Wie viele Werte sind das in ${h} Stunden?`, `A weather station stores the temperature every ${m} minutes. How many values is that in ${h} hours?`),
     answer: n,
-    solution: txt(`In einer Stunde sind es 60 : ${m} = ${60 / m} Werte, in ${h} Stunden ${60 / m} · ${h} = ${n}.`, `In one hour there are 60 : ${m} = ${60 / m} values, in ${h} hours ${60 / m} · ${h} = ${n}.`),
+    solution: txt(`In einer Stunde sind es 60 : ${m} = ${60 / m} Werte, in ${h} Stunden ${60 / m} · ${h} = ${n}.`, `In one hour there are 60 ÷ ${m} = ${60 / m} values, in ${h} hours ${60 / m} · ${h} = ${n}.`),
   };
 }
 const kindChoose = fact([
@@ -206,12 +206,12 @@ const kindChoose = fact([
   {
     q: txt('Welches Gerät macht aus Zahlen wieder Schall?', 'Which device turns numbers back into sound?'),
     o: [
-      txt('Digital-Analog-Wandler und Lautsprecher', 'Digital-to-analog converter and loudspeaker'),
-      txt('Mikrofon und Analog-Digital-Wandler', 'Microphone and analog-to-digital converter'),
+      txt('Digital-Analog-Wandler und Lautsprecher', 'Digital-to-analogue converter and loudspeaker'),
+      txt('Mikrofon und Analog-Digital-Wandler', 'Microphone and analogue-to-digital converter'),
       txt('Tastatur und Maus', 'Keyboard and mouse'),
       txt('Drucker und Scanner', 'Printer and scanner'),
     ],
-    s: txt('Bei der Aufnahme ist es umgekehrt: Mikrofon und Analog-Digital-Wandler machen aus Schall Zahlen.', 'When recording it is the other way round: microphone and analog-to-digital converter turn sound into numbers.'),
+    s: txt('Bei der Aufnahme ist es umgekehrt: Mikrofon und Analog-Digital-Wandler machen aus Schall Zahlen.', 'When recording it is the other way round: microphone and analogue-to-digital converter turn sound into numbers.'),
   },
   {
     q: txt('Was ist ein Vorteil digitaler Aufnahmen?', 'What is an advantage of digital recordings?'),
@@ -304,7 +304,7 @@ function kindError(rand: Rand): Draft {
     answer: step / 2,
     solution: txt(
       `${levels(b)} Stufen haben ${levels(b) - 1} Abstände: ${top} : ${levels(b) - 1} = ${step}. Am weitesten weg ist man genau in der Mitte: ${step} : 2 = ${step / 2}.`,
-      `${levels(b)} levels have ${levels(b) - 1} gaps: ${top} : ${levels(b) - 1} = ${step}. You are furthest away exactly in the middle: ${step} : 2 = ${step / 2}.`,
+      `${levels(b)} levels have ${levels(b) - 1} gaps: ${top} ÷ ${levels(b) - 1} = ${step}. You are furthest away exactly in the middle: ${step} ÷ 2 = ${step / 2}.`,
     ),
   };
 }

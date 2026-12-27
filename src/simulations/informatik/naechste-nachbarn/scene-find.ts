@@ -37,7 +37,7 @@ export const voteText = (v: Tv, set: DataSet, r: Vote): string =>
 export function findMessage(v: Tv, s: FindState): Message {
   const { near, vote: r } = findResult(s);
   const vars = { k: r.k, i: s.step, n: FIND_STEPS };
-  if (s.hidden && s.step >= 7) return { text: v.tr('guess'), tone: 'info' };
+  if (s.hidden && s.step >= 6) return { text: v.tr('guess'), tone: 'info' };
   if (s.step <= 6) return { text: v.tr(`fStep${s.step}`, { ...vars, p: pointName(SHOWN[Math.max(0, s.step - 2)] ?? 0) }), tone: 'info' };
   if (s.step === 7) return { text: v.tr('fStep7', vars), tone: 'info' };
   const winner = s.set.classes[r.winner][v.lang];
@@ -51,8 +51,9 @@ export function findMessage(v: Tv, s: FindState): Message {
 export function scaleLine(v: Tv, set: DataSet, axis: 0 | 1, i: number): string {
   const x = v.fmt.num(value(set.features[axis], i), set.features[axis].digits);
   const u = v.fmt.num(i * 0.2, 1);
-  if (set.id === 'obst') return axis === 0 ? `u = (${x} − 50) : 25 = ${u}` : `v = (${x} − 4) · 2 = ${u}`;
-  return axis === 0 ? `u = (${x} − 10) : 2 = ${u}` : `v = ${x} : 60 = ${u}`;
+  const by = v.lang === 'de' ? ':' : '÷';
+  if (set.id === 'obst') return axis === 0 ? `u = (${x} − 50) ${by} 25 = ${u}` : `v = (${x} − 4) · 2 = ${u}`;
+  return axis === 0 ? `u = (${x} − 10) ${by} 2 = ${u}` : `v = ${x} ${by} 60 = ${u}`;
 }
 /** Abstand zu einem Punkt als Rechnung. */
 export function distanceLines(v: Tv, s: Pick<FindState, 'set' | 'q' | 'metric'>, i: number): string[] {
@@ -61,7 +62,8 @@ export function distanceLines(v: Tv, s: Pick<FindState, 'set' | 'q' | 'metric'>,
   const dv = Math.abs(p.y - s.q.y) * 0.2;
   const f = (n: number) => v.fmt.num(n, 2);
   const d = s.metric === 'e' ? Math.sqrt(du * du + dv * dv) : du + dv;
-  const last = s.metric === 'e' ? [`d = √(${f(du)}² + ${f(dv)}²)`, `d = √${f(du * du + dv * dv)} ≈ ${f(d)}`] : [`d = ${f(du)} + ${f(dv)} = ${f(d)}`];
+  const sign = Math.abs(d * 100 - Math.round(d * 100)) < 1e-6 ? '=' : '≈';
+  const last = s.metric === 'e' ? [`d = √(${f(du)}² + ${f(dv)}²)`, `d = √${f(du * du + dv * dv)} ${sign} ${f(d)}`] : [`d = ${f(du)} + ${f(dv)} = ${f(d)}`];
   return [`Δu = |${f(p.x * 0.2)} − ${f(s.q.x * 0.2)}| = ${f(du)}`, `Δv = |${f(p.y * 0.2)} − ${f(s.q.y * 0.2)}| = ${f(dv)}`, ...last];
 }
 
@@ -132,8 +134,13 @@ function panelContent(v: View, r: Rect, s: FindState): void {
   }
   if (s.step <= 7) {
     head(s.step === 5 ? 'fHead5' : s.step === 6 ? 'fHead6' : 'fHead7', { k: r0.k, n: set.train.length });
+    // Verdeckt würde schon die Reihenfolge die Nachbarn verraten
+    if (s.hidden && s.step >= 6) {
+      line('?', 20);
+      return;
+    }
     const rows: TableRow[] = s.step === 5 ? set.train.map((p, i) => ({ i, c: p.c, d: near.find((n) => n.i === i)!.d })) : near.map((n) => ({ i: n.i, c: n.c, d: n.d }));
-    distanceTable(v, { x, y, w: r.w, h: bottom - y }, rows, { ranked: s.step >= 6, marked: s.step === 7 && !s.hidden ? r0.k : 0, hide: s.hidden });
+    distanceTable(v, { x, y, w: r.w, h: bottom - y }, rows, { ranked: s.step >= 6, marked: s.step === 7 ? r0.k : 0, hide: s.hidden });
     return;
   }
   head('fHead8', { k: r0.k });

@@ -357,6 +357,8 @@ export default defineSimulation({
         }
         // Geteilte Links nennen nur Zelle und Änderungen, das Eingabefeld folgt daraus
         if (first && mode() === 'tabelle') choose(String(p.tz));
+        // Ebenso zeigt der Regler im Diagramm den Wert der gewählten Zeile
+        if (first && mode() === 'diagramm') pickRow(Number(p.di));
         if (first || changed.has('qn')) {
           task = makeTask(Number(p.qn));
           qVerdict = null;
@@ -407,7 +409,8 @@ export default defineSimulation({
         else if (m === 'fluss') drawFlow(v, r, flow());
         else if (m === 'diagramm') drawChart(v, r, chart());
         else drawQuiz(v, r, { n: Number(p.qn), task, answer: String(p.qa), verdict: qVerdict, tries: qTries, score });
-        const all: KeyTarget[] = hits.filter((h) => h.label).map((h) => ({ id: h.id, label: h.label!, rect: h.r, activate: () => tap(h.id) }));
+        // Eine Zeile besteht aus mehreren Feldern; für die Tastatur zählt sie nur einmal
+        const all: KeyTarget[] = hits.filter((h, i) => h.label && hits.findIndex((o) => o.label === h.label) === i).map((h) => ({ id: h.id, label: h.label!, rect: h.r, activate: () => tap(h.id) }));
         const sig = all.map((k) => `${k.id}:${k.label}:${k.rect ? `${Math.round(k.rect.x)},${Math.round(k.rect.y)}` : ''}`).join('|');
         if (sig !== keySig) {
           keySig = sig;

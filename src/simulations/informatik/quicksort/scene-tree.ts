@@ -76,7 +76,7 @@ function drawCalls(v: View, r: Rect, s: TreeState): void {
     const label = s.hidden ? '?' : String(c.no);
     text(v, label, tight ? x - 4 : right ? x + w - inset : x + inset, tight ? y(c.depth) + ch / 2 + 4 : y(c.depth) - 3, { size: 11, weight: 700, align: tight || right ? 'right' : 'left', color: chosen ? mainColor(v) : v.th.muted });
     const tw = Math.max(44, w);
-    v.hit(`call-${c.no}`, { x: x + w / 2 - tw / 2, y: y(c.depth) - 14, w: tw, h: Math.max(44, ch + 16) }, v.tr('cAria', { k: c.no, a: c.lo, b: c.hi }));
+    v.hit(`call-${c.no}`, { x: x + w / 2 - tw / 2, y: y(c.depth) - 14, w: tw, h: Math.max(44, ch + 16) }, v.tr(s.hidden ? 'cNoHidden' : 'cAria', { k: c.no, a: c.lo, b: c.hi }));
   }
 }
 

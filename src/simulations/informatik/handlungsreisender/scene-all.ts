@@ -10,16 +10,19 @@ export interface AllView {
   m: Matrix;
   scan: Scan;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function allView(cities: City[], step: number): Omit<AllView, 'hidden'> {
   const m = matrixOf(cities);
   return { cities, m, scan: scanTours(m, step) };
 }
 export function allMessage(v: Tv, s: AllView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const { step, total, current, best, bestLength } = s.scan;
   const vars = { n: s.cities.length, k: v.fmt.num(step, 0), t: v.fmt.num(total, 0), b: bestLength };
-  if (!step) return { text: v.tr('aStart', { ...vars, f: `(${s.cities.length} − 1)! : 2` }), tone: 'info' };
+  if (!step) return { text: v.tr('aStart', { ...vars, f: `(${s.cities.length} − 1)! ${v.lang === 'de' ? ':' : '÷'} 2` }), tone: 'info' };
   if (step >= total) return { text: v.tr('aEnd', { ...vars, a: roundName(best!) }), tone: 'ok' };
   const len = tourLength(s.m, current!);
   return { text: v.tr(current === best ? 'aBetter' : 'aGo', { ...vars, a: roundName(current!), d: len }), tone: 'info' };

@@ -152,13 +152,17 @@ export default defineSimulation({
     let task: Task = makeTask(1);
     let qVerdict: Verdict | null = null;
     let qTries = 0;
+    /** Verdeckt getippt: Die Meldung sagt, warum es nicht weitergeht. */
+    let locked = false;
+    /** Gewähltes Wort im Index; sein Platz ändert sich, wenn Seiten dazukommen. */
+    let word = '';
     const score = { right: 0, total: 0, streak: 0 };
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
     const stage = (): Rect => ({ x: 0, y: 0, w: surface.width, h: surface.height });
     const narrow = () => surface.width < 560;
-    const crawler = () => ({ ...crawlView(String(p.cn), Number(p.cs), Number(p.ck), Number(p.cb), String(p.cw)), hidden: veiled() });
+    const crawler = () => ({ ...crawlView(String(p.cn), Number(p.cs), Number(p.ck), Number(p.cb), String(p.cw)), hidden: veiled(), locked });
     const index = () => ({ ...indexView(String(p.in), Number(p.ik), Number(p.iw), Boolean(p.is), lang), hidden: veiled() });
     /** Ohne Eingabe steht ein Beispiel im Suchfeld. */
     const query = () => String(p.sq).trim() || ctx.t(`example_${netId(String(p.sn))}`);
@@ -197,6 +201,11 @@ export default defineSimulation({
       else if (key) ctx.set({ [key]: Number(id.slice(1)) });
       if (m !== 'ueben') ctx.announce(message());
       refresh();
+    }
+    /** Nach neuen Seiten bleibt dasselbe Wort gewählt. */
+    function keepWord(): void {
+      const at = index().entries.findIndex((e) => e.word === word);
+      if (at >= 0) ctx.set({ iw: at + 1 });
     }
     const hitAt = (px: number, py: number): string | null => hits.find(({ r }) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h)?.id ?? null;
     new TapTarget(surface, { hit: hitAt, onTap: tap });
@@ -250,6 +259,8 @@ export default defineSimulation({
     const cap = (m: Mode) => m[0]!.toUpperCase() + m.slice(1);
     function refresh(): void {
       const m = mode();
+      const s = index();
+      word = s.entries[s.sel]?.word ?? word;
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas${cap(m)}`));
       ctx.readout('info', message());
       // Die Idee würde bei verdeckten Aufgaben oft schon die Antwort verraten
@@ -260,10 +271,12 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const first = source === 'init' || source === 'replace';
+        locked = false;
         if (source === 'input') {
           // Anderes Web oder anderer Start: von vorn beginnen
           if ((changed.has('cn') || changed.has('cs') || changed.has('cb') || changed.has('cw')) && !changed.has('ck')) ctx.set({ ck: 0 });
           if (changed.has('in')) ctx.set({ ik: 1, iw: 1 });
+          else if ((changed.has('ik') || changed.has('is')) && !changed.has('iw')) keepWord();
           if (changed.has('sn')) ctx.set({ sq: '' });
           if (changed.has('rn')) ctx.set({ rq: '' });
           if (changed.has('pn')) ctx.set({ pk: 0 });
@@ -282,14 +295,23 @@ export default defineSimulation({
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
-        } else if (id === 'step') ctx.set({ ck: Math.min(crawler().total, Number(p.ck) + 1) });
-        else if (id === 'read') ctx.set({ ik: Math.min(indexed(netId(String(p.in))).length, Number(p.ik) + 1) });
+        } else if (id === 'step') {
+          // Verdeckte Aufgabe: Schon die Zahl der Schritte würde etwas verraten
+          if (veiled()) locked = true;
+          else ctx.set({ ck: Math.min(crawler().total, Number(p.ck) + 1) });
+        } else if (id === 'read') {
+          ctx.set({ ik: Math.min(indexed(netId(String(p.in))).length, Number(p.ik) + 1) });
+          keepWord();
+        }
         else if (id === 'round') ctx.set({ pk: Math.min(MAX_ROUNDS, Number(p.pk) + 1) });
         else if (id === 'restart') ctx.set(mode() === 'crawler' ? { ck: 0 } : mode() === 'index' ? { ik: 0 } : { pk: 0 });
         if (id !== 'check') ctx.announce(message());
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        locked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

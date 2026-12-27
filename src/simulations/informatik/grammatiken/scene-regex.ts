@@ -60,8 +60,8 @@ export function compareText(v: View, s: RegexState): { text: string; tone: 'ok' 
   return {
     tone: 'no',
     text: c.tooMuch
-      ? t(v, `✗ Gegenbeispiel „${w}“: Der Ausdruck passt, das Wort ist aber nicht „${goal}“.${proof}`, `✗ Counterexample “${w}”: the expression matches but the word is not “${goal}”.${proof}`)
-      : t(v, `✗ Gegenbeispiel „${w}“: Das Wort ist „${goal}“, der Ausdruck passt aber nicht.${proof}`, `✗ Counterexample “${w}”: the word is “${goal}” but the expression does not match.${proof}`),
+      ? t(v, `✗ Gegenbeispiel „${w}“: Der Ausdruck passt, das Wort gehört aber nicht zu „${goal}“.${proof}`, `✗ Counterexample “${w}”: the expression matches but the word is not in “${goal}”.${proof}`)
+      : t(v, `✗ Gegenbeispiel „${w}“: Das Wort gehört zu „${goal}“, der Ausdruck passt aber nicht.${proof}`, `✗ Counterexample “${w}”: the word is in “${goal}” but the expression does not match.${proof}`),
   };
 }
 

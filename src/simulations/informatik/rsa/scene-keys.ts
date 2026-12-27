@@ -40,7 +40,7 @@ export function problemText(v: Tr, c: KeyCheck): string {
 export function keysMessage(v: Tr, s: KeysState): { text: string; tone: Tone } {
   const c = s.check;
   if (c.problem) return { text: problemText(v, c), tone: 'bad' };
-  const vars = { p: c.p, q: c.q, n: c.n, phi: c.phi, e: c.e, d: c.key!.d, p1: c.p - 1, q1: c.q - 1 };
+  const vars = { p: c.p, q: c.q, n: s.hidden ? '?' : c.n, phi: c.phi, e: c.e, d: c.key!.d, p1: c.p - 1, q1: c.q - 1 };
   if (s.step === 1) return { text: v.tr('kStep1', vars), tone: 'info' };
   if (s.step === 2) return { text: v.tr('kStep2', vars), tone: 'info' };
   if (s.step === 3) return { text: v.tr(s.hidden ? 'kStep3h' : 'kStep3', vars), tone: 'info' };

@@ -16,6 +16,8 @@ export interface CondView {
   values: number[];
   k: number;
   hidden: boolean;
+  /** Weitergehen war gesperrt, weil die Lösung verdeckt ist. */
+  blocked?: boolean;
 }
 
 export type CondData = { source: string; node: CNode; run: CondRun } | { source: string; error: CondError };
@@ -95,7 +97,7 @@ function stepList(v: View, r: Rect, s: CondView, run: CondRun): void {
   const room = Math.max(1, Math.floor(r.h / rowH));
   const from = Math.max(0, Math.min(k - room, run.steps.length - room));
   if (s.hidden) {
-    paragraph(v, v.tr('hidSteps'), r.x, r.y, r.w, { size: 13.5, color: v.th.muted, maxLines: 3 });
+    paragraph(v, v.tr(s.blocked ? 'locked' : 'hidSteps'), r.x, r.y, r.w, { size: 13.5, color: v.th.muted, maxLines: 3 });
     return;
   }
   if (!k) {

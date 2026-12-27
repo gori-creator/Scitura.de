@@ -126,7 +126,7 @@ function drawWeb(v: View, r: Rect, s: AddressState): void {
   const none = v.t(L('keine', 'none'));
   const rows: [string, string, { accent?: string; mono?: boolean; dim?: boolean }][] = [[v.t(L('Protokoll', 'Protocol')), q(2, a.scheme || none), { mono: true }]];
   if (a.userInfo) rows.push([v.t(L('Vor dem @', 'Before the @')), q(3, a.userInfo), { mono: true }]);
-  rows.push([v.t(L('Rechnername', 'Computer name')), q(2, a.host), { mono: true }]);
+  rows.push([v.t(L('Rechnername', 'Computer name')), q(2, s.hidden ? '?' : a.host), { mono: true }]);
   if (a.port) rows.push([v.t(L('Port', 'Port')), q(3, a.port), { mono: true }]);
   rows.push([v.t(L('Unterdomain', 'Subdomain')), q(4, s.hidden && s.step >= 4 ? '?' : a.subdomain || none), { mono: true }]);
   if (!a.ip) rows.push([v.t(L('Endung', 'Ending')), q(4, s.hidden ? '?' : `.${a.tld}`), { mono: true }]);
@@ -144,7 +144,7 @@ function drawWeb(v: View, r: Rect, s: AddressState): void {
         ? v.t(L('Die Bewertung ist verdeckt. Entscheide selbst.', 'The verdict is hidden. Decide yourself.'))
         : ok
           ? `${v.t(TRICKS[c.trick].title)}. ${v.t(TRICKS[c.trick].why)}`
-          : `${v.t(TRICKS[c.trick].title)}. ${v.t(L('Fremde Domain: nicht anmelden.', 'Foreign domain: do not sign in.'))} ${v.t(TRICKS[c.trick].why)}`;
+          : `${v.t(TRICKS[c.trick].title)}. ${v.t(L('Fremde Domain: nicht anmelden.', 'Wrong domain: do not sign in.'))} ${v.t(TRICKS[c.trick].why)}`;
   const tail = paragraphHeight(v, official, w, 13) + 6 + (verdict ? paragraphHeight(v, verdict, w - 46, v.compact ? 13 : 13.5, 600) + 26 : 0);
   if (s.step >= 4 && !s.hidden && !a.ip) {
     const read = `${v.t(L('Von rechts gelesen', 'Read from the right'))}: ${readFromRight(c.url).join(' · ')}`;

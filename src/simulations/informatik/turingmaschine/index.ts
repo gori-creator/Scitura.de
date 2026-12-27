@@ -7,8 +7,8 @@ import { compareSteps, GOALS, goalById, judge, PAIR_IDS, PAIRS, pairById, scoreB
 import { PRESETS } from './presets';
 import { beaverMessage, drawBeaver, onesOf, ownText } from './scene-beaver';
 import { drawCompare, type Side } from './scene-compare';
-import { drawEdit, verdictText } from './scene-edit';
-import { drawLearn, outcome } from './scene-learn';
+import { drawEdit, veiled, verdictText } from './scene-edit';
+import { drawLearn, onesText, outcome, rulesOf, stepsText } from './scene-learn';
 import { drawQuiz } from './scene-quiz';
 import { drawRun, inputAlphabet, SAMPLES } from './scene-run';
 import { STRINGS } from './strings';
@@ -142,7 +142,7 @@ export default defineSimulation({
       note = '';
       verdict = judge(own, goal());
       ctx.set({ tm: encodeMachine(own) });
-      if (verdict.kind === 'ok' && before !== 'ok') ctx.announce(verdictText(tv, verdict, goal()).text);
+      if (verdict.kind === 'ok' && before !== 'ok' && !ctx.isHidden('res')) ctx.announce(verdictText(tv, verdict, goal()).text);
       rebuild();
       refresh();
     }
@@ -308,12 +308,12 @@ export default defineSimulation({
       const q = stateName(machine(), c.q);
       if (m === 'biber') {
         const last = run.result.last;
-        const res = run.result.halted ? `${run.result.count} ${tr('steps')}, ${onesOf(last)} ${tr('ones')}` : tr('resLimit', { k: run.result.count });
-        return set(beaver() ? sentence() : `${sentence()} ${ownText(tv, scoreBeaver(own, limit())).join(' ')}`, q, ctx.fmt.num(player.index), res);
+        const res = run.result.halted ? `${stepsText(tv, run.result.count)}, ${onesText(tv, onesOf(last))}` : tr('resLimit', { k: run.result.count });
+        return set(beaver() ? sentence() : `${sentence()} ${ownText(tv, scoreBeaver(own, limit()), ctx.isHidden('res')).join(' ')}`, q, ctx.fmt.num(player.index), res);
       }
       const res = outcome(tv, m === 'eigen' ? { kind: goal().kind } : example(), run.result).text;
-      if (m === 'eigen') return set(note || (badCode ? tr('badCode') : verdictText(tv, verdict, goal()).text), null, ctx.fmt.num(run.result.count), res);
-      if (m === 'verstehen') return set(`${stateName(machine(), verstehenState)}: ${example()?.roles[verstehenState]![ctx.lang] ?? ''}`, null, ctx.fmt.num(run.result.count), res);
+      if (m === 'eigen') return set(note || (badCode ? tr('badCode') : veiled(ctx.isHidden('res'), verdict) ? tr('vHidden') : verdictText(tv, verdict, goal()).text), null, ctx.fmt.num(run.result.count), res);
+      if (m === 'verstehen') return set(`${stateName(machine(), verstehenState)}: ${(ctx.isHidden('res') ? null : example()?.roles[verstehenState]![ctx.lang]) ?? rulesOf(tv, machine(), verstehenState).join(', ')}`, null, ctx.fmt.num(run.result.count), res);
       set(sentence(), q, ctx.fmt.num(player.index), res);
     }
     function refresh(): void {
@@ -409,7 +409,7 @@ export default defineSimulation({
           if (s) {
             sel = null;
             store(s);
-            note = tr('built') + ' ' + verdictText(tv, verdict, goal()).text;
+            note = ctx.isHidden('res') ? tr('built') : `${tr('built')} ${verdictText(tv, verdict, goal()).text}`;
             ctx.announce(note);
           }
         } else if (id === 'check') runCheck();
@@ -484,6 +484,7 @@ export default defineSimulation({
               headAt: at,
               centre,
               history: run.steps.map((st) => st.state),
+              hidden,
             });
           }
         } else if (m === 'verstehen') drawLearn(v, r, { m: machine(), example: example(), word: word(), run, state: Math.min(verstehenState, machine().rules.length - 1), limit: limit(), hidden });

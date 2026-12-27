@@ -28,7 +28,7 @@ This is a **teaching model** with real numbers. In full quantum mechanics the am
 - Afterwards the state is the measured one. Measuring again at once gives **the same**.
 - Probabilities show only when you measure **many identically prepared** qubits. The relative frequency then usually approaches $a^2$ and $b^2$.
 
-[Measure once](?mode=messen&w=45&mk=1&sn=3) · [10,000 measurements at 25 %](?mode=messen&w=30&n=10000)
+[Measure once](?mode=messen&w=45&mk=1&sn=3) · [10,000 measurements at 25%](?mode=messen&w=30&n=10000)
 
 ## Gates
 
@@ -52,7 +52,7 @@ H on Alice’s qubit followed by **CNOT** (Bob’s qubit is flipped if Alice’s
 
 $$\tfrac{1}{\sqrt2}\,\bigl(|00\rangle + |11\rangle\bigr)$$
 
-This state is **entangled**: it cannot be made from two separate arrows. You can tell by $ad - bc \neq 0$ (a, b, c, d being the amplitudes of 00, 01, 10, 11). Measuring both always gives equal results. Each one on its own is 1 with 50 %, **whatever the other person does**. So **no message** can be sent this way.
+This state is **entangled**: it cannot be made from two separate arrows. You can tell by $ad - bc \neq 0$ (a, b, c, d being the amplitudes of 00, 01, 10, 11). Measuring both always gives equal results. Each one on its own is 1 with 50%, **whatever the other person does**. So **no message** can be sent this way.
 
 [Entanglement](?mode=zwei&zs=HC&zc=1) · [For comparison: without CNOT](?mode=zwei&zs=Hh&zc=1)
 
@@ -80,7 +80,7 @@ This state is **entangled**: it cannot be made from two separate arrows. You can
 
 <details><summary>Show solution</summary>
 
-$0.6^2 = 0.36$ and $(-0.8)^2 = 0.64$, so 36 % for 0 and 64 % for 1. The minus sign does not matter for the probability.
+$0.6^2 = 0.36$ and $(-0.8)^2 = 0.64$, so 36% for 0 and 64% for 1. The minus sign does not matter for the probability.
 
 </details>
 
@@ -96,7 +96,7 @@ H: $(0.707 \mid 0.707)$. Z: $(0.707 \mid -0.707)$. H: $(0 \mid 1)$. The result i
 
 <details><summary>Show solution</summary>
 
-After the first measurement the state is $|1\rangle$. H turns it into $(0.707 \mid -0.707)$, so 50 % for 0. Without the measurement in between the result would be 0 for certain.
+After the first measurement the state is $|1\rangle$. H turns it into $(0.707 \mid -0.707)$, so 50% for 0. Without the measurement in between the result would be 0 for certain.
 
 </details>
 
@@ -120,13 +120,13 @@ $2^{20} = 1{,}048{,}576$ amplitudes, but only 20 bits.
 
 <details><summary>Show solution</summary>
 
-Still 50 %. Bob’s probability does not depend on what Alice does.
+Still 50%. Bob’s probability does not depend on what Alice does.
 
 </details>
 
 ## Ideas for lessons
 
 - **Typical misconceptions** are taken up in the “Misconceptions” view: “0 and 1 at once”, “just unknown”, “tries everything at once”, “entangled qubits send messages”, “faster at everything”, “measuring changes nothing”. Let the class vote before revealing. [Misconceptions](?mode=irrtum&ir=2)
-- **Without a device:** put a cardboard arrow on a circle; perform H as “reflecting in the 22.5° line” with a mirror.
+- **Without a device:** put a cardboard arrow on a circle; perform H as “reflecting in the 22.5° line” with a mirror. Find the probabilities with a ruler, as squares of the side lengths.
 - **Links:** polarisation of light and interference at the double slit give physical examples; see the simulations [Polarisation and refraction in the wave model](../../../physics/optics/polarisation-huygens-refraction/) and [Double slit and grating](../../../physics/optics/double-slit-grating/). Classical gates are in [Logic gates and switching circuits](../../computer-engineering/logic-gates-circuits/).
 - **Discussion:** why is “faster at special tasks” not the same as “faster”?

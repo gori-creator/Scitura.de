@@ -80,7 +80,7 @@ export default defineSimulation({
       type: 'choice',
       label: L('Quelle für Netz und Rechenzentrum', 'Source for network and data centre'),
       options: [
-        { value: 'uba', label: L('Umweltbundesamt', 'Environment Agency') },
+        { value: 'uba', label: L('Umweltbundesamt', 'German Environment Agency') },
         { value: 'oeko', label: L('Öko-Institut', 'Öko-Institut') },
       ],
       default: 'uba',
@@ -229,7 +229,7 @@ export default defineSimulation({
       switch (mode()) {
         case 'stunde': {
           const s = hour();
-          return tr('resStunde', { g: gText(tv, s.total), n: tr(`r_${s.biggest}`) });
+          return tr(s.total > 0 ? 'resStunde' : 'resStunde0', { g: gText(tv, s.total), n: tr(`r_${s.biggest}`) });
         }
         case 'geraet': {
           const s = device();

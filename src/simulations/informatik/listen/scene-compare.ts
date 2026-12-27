@@ -128,7 +128,7 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     drawBars(v, { x, y: 112, w, h: 96 }, s);
     const ty = 218;
     drawTile(v, { x, y: ty, w: 130, h: bottom - ty }, TILE[s.job]);
-    paragraph(v, v.tr(`vStory_${s.job}`), x + 142, ty, w - 142, { size: 13, maxLines: 10 });
+    paragraph(v, v.tr(s.guesses[s.job] && !s.hidden ? `vStory_${s.job}` : 'thinkFirst'), x + 142, ty, w - 142, { size: 13, maxLines: 10 });
     return;
   }
   drawTable(v, { x: 8, y: 28, w: r.w - 16, h: 7.55 * 46 }, s);

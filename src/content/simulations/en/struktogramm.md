@@ -379,7 +379,7 @@ The teaching language is a small subset of Python. It has no post-test loop and 
 
 ## For teachers
 
-**Use:** intended for school years 6 to 13. In the lower years sequence, selection and one loop are enough. In higher years trace tables, test cases and the comparison of the representations are added.
+**Use:** intended for grades 6 to 13. In the lower grades sequence, selection and one loop are enough. In higher grades trace tables, test cases and the comparison of the representations are added.
 
 **Lesson plan:** start with the view “Three representations” and the ticket. Then learners predict (task 1) and check in “Running”. After that they keep a trace table (tasks 3, 4, 9). Finally they build and test (6, 7, 10, 11) and transfer to paper (12 to 15).
 

@@ -31,7 +31,7 @@ export function drawLine(v: View, r: Rect, s: LineState): void {
   if (!v.compact) {
     const bh = banner(v, 8, r.h - 58, r.w - 16, m, 50);
     setLegend(v, s.set, 8, 40);
-    drawPlane(v, { x: 6, y: 52, w: 440, h: r.h - bh - 66 }, s.set, s.n, { selected: s.at, tap: true, hidden: s.hidden });
+    drawPlane(v, { x: 6, y: 52, w: 440, h: r.h - bh - 66 }, s.set, s.n, { selected: s.at, tap: true, hidden: s.hidden, bare: s.hidden });
     drawSide(v, { x: 460, y: 34, w: r.w - 468, h: r.h - bh - 50 }, s);
     return;
   }
@@ -39,7 +39,7 @@ export function drawLine(v: View, r: Rect, s: LineState): void {
   setLegend(v, s.set, 8, 38);
   const sideH = 150;
   const y1 = r.h - bh - 14 - sideH;
-  drawPlane(v, { x: 4, y: 48, w: r.w - 8, h: y1 - 56 }, s.set, s.n, { selected: s.at, tap: true, hidden: s.hidden });
+  drawPlane(v, { x: 4, y: 48, w: r.w - 8, h: y1 - 56 }, s.set, s.n, { selected: s.at, tap: true, hidden: s.hidden, bare: s.hidden });
   drawSide(v, { x: 8, y: y1, w: r.w - 16, h: sideH }, s);
 }
 

@@ -78,10 +78,10 @@ function dice(v: View, r: Rect, s: PhraseState): void {
   card(v, { x, y, w, h }, v.th.series[2]!);
   const n = phraseCount(s.list, s.words);
   const done = s.step > s.words;
-  text(v, v.tr('listCalc', { l: groupDigits(BigInt(s.list), v.lang), w: s.words, f: powerText(s.list, s.words) }), x + 12, y + 21, { size: 13, max: w - 24 });
+  text(v, v.tr('listCalc', { l: groupDigits(BigInt(s.list), v.lang), w: s.words, f: s.hidden ? '?' : powerText(s.list, s.words) }), x + 12, y + 21, { size: 13, max: w - 24 });
   text(v, done && !s.hidden ? bigWords(n, v.lang) + ' ' + v.tr('possibilities') : '? ' + v.tr('possibilities'), x + 12, y + 44, { size: 18, weight: 700, max: w - 24 });
   text(v, done && !s.hidden ? exactOrScientific(n, v.lang, 19) : '', x + 12, y + 63, { size: 12.5, color: v.th.muted, mono: true, max: w - 24 });
-  text(v, done && !s.hidden ? v.tr('charsLike', { c: String(charsEquivalent(n)).replace('.', v.lang === 'de' ? ',' : '.') }) : v.tr('charsWait'), x + 12, y + 82, { size: 12.5, max: w - 24 });
+  text(v, done && !s.hidden ? v.tr('charsLike', { c: String(charsEquivalent(n)).replace('.', v.lang === 'de' ? ',' : '.') }) : v.tr(done ? 'thinkFirst' : 'charsWait'), x + 12, y + 82, { size: 12.5, max: w - 24 });
   y += h + 6;
   const msg = phraseMessage(v, s).text;
   y += banner(v, x, y, w, msg, done && !s.hidden ? 'ok' : 'info') + 6;

@@ -171,7 +171,7 @@ function drawResult(v: View, r: Rect, s: AdderState, snap: Snapshot): void {
   };
   const parts = `${s.op.x} + ${s.op.y}${s.op.cin ? ' + 1' : ''}`;
   line(v.tr('decimal', { t: parts, v: v.hidden ? '?' : total }), { weight: 700, size: size + 1.5 });
-  if (v.hidden) line(v.tr('adderAsk'), { color: v.th.muted });
+  if (v.hidden) line(v.tr(v.blocked ? 'locked' : 'adderAsk'), { color: v.th.muted });
   else {
     line(v.tr(snap.done ? 'shownDone' : 'shownNow', { b: bits(shown, shown > (1 << n) - 1 ? n + 1 : n), v: shown }), { color: snap.done ? v.th.series[2]! : v.th.series[4]!, weight: 700 });
     if (total > (1 << n) - 1) line(v.tr('overLong', { n, m: (1 << n) - 1, c: carrySym(v.lang, n), r: total % (1 << n) }), { color: v.th.series[1]! });

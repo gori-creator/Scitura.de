@@ -60,7 +60,7 @@ export function drawDict(v: View, r: Rect, s: DictState): void {
   const tw = w - tile - 28;
   text(v, v.tr('dictExample'), x + 12, y + 18, { size: 12.5, color: v.th.muted, max: tw });
   text(v, e.word, x + 12, y + 43, { size: 22, weight: 700, mono: true, max: tw });
-  paragraph(v, e.note[v.lang], x + 12, y + 46, tw, { size: 12, color: v.th.muted });
+  paragraph(v, s.hidden ? v.tr('thinkFirst') : e.note[v.lang], x + 12, y + 50, tw, { size: 12, color: v.th.muted });
   y += 92;
   const msg = dictMessage(v, s);
   STAGES.forEach((stage, i) => {

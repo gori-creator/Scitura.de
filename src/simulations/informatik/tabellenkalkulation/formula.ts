@@ -329,7 +329,7 @@ function call(fn: Fn, args: readonly Expr[], cell: (c: number, r: number) => Val
     const n = number(evaluate(args[1]!, cell));
     if (failed(x)) return x;
     if (failed(n)) return n;
-    const f = 10 ** Math.max(0, Math.min(6, Math.trunc(n)));
+    const f = 10 ** Math.max(-6, Math.min(6, Math.trunc(n)));
     return tidy((Math.sign(x) * Math.round(tidy(Math.abs(x) * f))) / f);
   }
   const list: number[] = [];

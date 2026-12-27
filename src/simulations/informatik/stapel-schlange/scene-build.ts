@@ -152,7 +152,7 @@ export function drawBuild(v: View, r: Rect, s: BuildView): void {
     const w = r.w - x - 8;
     const th = Math.min(120, bottom - y - 70);
     drawTile(v, { x, y, w: 160, h: th + 60 }, TILE[b.id]);
-    paragraph(v, v.tr(`iStory_${b.id}`), x + 172, y, w - 172, { size: 13, maxLines: Math.floor((bottom - y) / 18) });
+    paragraph(v, v.tr(s.hidden ? 'thinkFirst' : `iStory_${b.id}`), x + 172, y, w - 172, { size: 13, maxLines: Math.floor((bottom - y) / 18) });
     return;
   }
   const ty = cy + 62;

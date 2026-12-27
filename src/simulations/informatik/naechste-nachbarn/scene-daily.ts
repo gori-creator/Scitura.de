@@ -85,11 +85,12 @@ export interface TipState {
 }
 export function tipResult(s: TipState) {
   const k = Math.max(1, Math.min(PROFILES.length, s.k));
-  return { near: nearestProfiles(s.mine, PROFILES), tips: recommend(s.mine, PROFILES, k), k };
+  return { near: nearestProfiles(s.mine, PROFILES), tips: s.mine.some((x) => x) ? recommend(s.mine, PROFILES, k) : [], k };
 }
 export function tipMessage(v: Tv, s: TipState): Message {
   const { near, tips, k } = tipResult(s);
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  if (s.mine.every((x) => !x)) return { text: v.tr('tipEmpty'), tone: 'info' };
   if (!tips.length) return { text: v.tr(s.mine.every((x) => x) ? 'tipSeen' : 'tipNone'), tone: 'info' };
   const names = near.slice(0, k).map((n) => n.p.name).join(', ');
   return { text: v.tr('tipMsg', { names, f: FILMS[tips[0]!.item]![v.lang], m: v.fmt.num(tips[0]!.mean, 1), k }), tone: 'ok' };
@@ -102,7 +103,9 @@ export function drawTips(v: View, r: Rect, s: TipState): void {
   const bottom = r.h - bh - 14;
   const wide = !v.compact;
   const lw = wide ? r.w * 0.54 : r.w - 16;
-  const { near, tips, k } = tipResult(s);
+  const { near: sorted, tips, k } = tipResult(s);
+  // Verdeckt in fester Reihenfolge, sonst verrät die Liste die ähnlichsten Profile
+  const near = s.hidden ? [...sorted].sort((a, b) => a.i - b.i) : sorted;
   let y = 32;
   text(v, v.tr('tipMine'), 8, y + 12, { size: 13.5, weight: 700 });
   y += 18;
@@ -128,7 +131,7 @@ export function drawTips(v: View, r: Rect, s: TipState): void {
   near.forEach((n, i) => {
     const x = list.x + Math.floor(i / per) * (list.w / cols);
     const yy = ly + (i % per) * lh;
-    const chosen = i < k && !s.hidden;
+    const chosen = i < k && !s.hidden && s.mine.some((x) => x);
     if (chosen) {
       v.g.save();
       v.g.fillStyle = withAlpha(mainColor(v), v.th.dark ? 0.24 : 0.12);

@@ -45,7 +45,7 @@ export function linkMessage(v: Tr, s: LinkState): string {
 
 /** Zeilen mit vergröberten Werten. */
 function cells(v: View, r: Row, l: Levels): Cell[] {
-  return [{ text: plzText(r.plz, l.plz) }, { text: birthText(r.born, l.birth) }, { text: sexText(r.sex, l.sex) }, { text: v.tr('lHours', { h: r.screen }) }, { text: yn(v, r.appointment) }];
+  return [{ text: plzText(r.plz, l.plz) }, { text: birthText(r.born, l.birth, v.lang) }, { text: sexText(r.sex, l.sex, v.lang) }, { text: v.tr('lHours', { h: r.screen }) }, { text: yn(v, r.appointment) }];
 }
 
 const head = (v: View) => [v.tr('lColPlz'), v.tr('lColBirth'), v.tr('lColSex'), v.tr('lColScreen'), v.tr(v.compact ? 'lColDocShort' : 'lColDoc')];
@@ -58,8 +58,8 @@ function chips(v: View, x: number, y: number, w: number, s: LinkState): number {
   const t = s.target;
   const list: [string, string, string, boolean][] = [
     ['cplz', v.tr('lPlz'), l.plz === '0' ? v.tr('lOff') : plzText(t.plz, l.plz), l.plz !== '0'],
-    ['cbirth', v.tr('lBirth'), l.birth === '0' ? v.tr('lOff') : birthText(t.born, l.birth), l.birth !== '0'],
-    ['csex', v.tr('lSex'), l.sex ? t.sex : v.tr('lOff'), l.sex],
+    ['cbirth', v.tr('lBirth'), l.birth === '0' ? v.tr('lOff') : birthText(t.born, l.birth, v.lang), l.birth !== '0'],
+    ['csex', v.tr('lSex'), l.sex ? sexText(t.sex, true, v.lang) : v.tr('lOff'), l.sex],
   ];
   list.forEach(([id, label, value, on], i) => {
     const r: Rect = { x: x + i * (cw + 6), y, w: cw, h: 46 };
@@ -114,10 +114,11 @@ export function drawLink(v: View, r: Rect, s: LinkState): void {
   const t = s.target;
   box(v, { x, y, w: lw, h: 46 });
   text(v, v.tr('lTarget'), x + 10, y + 17, { size: 12, color: v.th.muted });
-  fitted(v, `${t.name}: ${t.plz} · ${birthText(t.born, 'd')} · ${t.sex}`, x + 10, y + 37, lw - 20, { size: 14, weight: 700 });
+  fitted(v, `${t.name}: ${t.plz} · ${birthText(t.born, 'd', v.lang)} · ${sexText(t.sex, true, v.lang)}`, x + 10, y + 37, lw - 20, { size: 14, weight: 700 });
   y += 52;
   y += chips(v, x, y, lw, s) + 8;
-  y += counter(v, x, y, lw, s) + 6;
+  // Verdeckt sagt der Zähler nichts; auf dem Handy bekommt die ganze Tabelle den Platz
+  if (wide || !s.hidden) y += counter(v, x, y, lw, s) + 6;
   const verdict = linkVerdict(v, s);
   y += banner(v, x, y, lw, verdict.text, verdict.tone) + 6;
   if (!s.hidden) y += paragraph(v, kLine(v, s), x, y, lw, { size: 13, color: v.th.muted }) + 8;
@@ -149,12 +150,13 @@ export function drawLink(v: View, r: Rect, s: LinkState): void {
     return;
   }
 
-  // Schmal: nur die passenden Zeilen (höchstens fünf); verdeckt: die ersten Zeilen ohne Hervorhebung.
+  // Schmal: nur die passenden Zeilen (höchstens fünf); verdeckt: alle Zeilen ohne Hervorhebung zum Zählen.
   text(v, v.tr(s.hidden ? 'lSurvey' : 'lMatches'), x, y + 12, { size: 12.5, weight: 700, color: v.th.muted });
   y += 20;
-  const shown = (s.hidden ? [...ROWS] : rows).slice(0, 5);
-  y += grid(v, x, y, w, head(v), SHARES, shown.map((q) => cells(v, q, s.levels)), { rowH: 22, size: 12 }) + 4;
-  const more = (s.hidden ? ROWS.length : rows.length) - shown.length;
+  const shown = s.hidden ? ROWS : rows.slice(0, 5);
+  const rowH = s.hidden ? Math.max(14, Math.min(22, (r.h - y - 30) / ROWS.length)) : 22;
+  y += grid(v, x, y, w, head(v), SHARES, shown.map((q) => cells(v, q, s.levels)), { rowH, size: 12 }) + 4;
+  const more = rows.length - shown.length;
   if (more > 0 && !s.hidden) {
     text(v, v.tr('lMore', { n: more }), x, y + 12, { size: 12.5, color: v.th.muted });
     y += 18;

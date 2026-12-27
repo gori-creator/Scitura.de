@@ -128,8 +128,8 @@ export function drawLink(v: View, r: Rect, s: LinkView): void {
     tileIfRoom(v, { x, y: ly, w: lw, h: bottom - ly }, s.scene.image, s.scene.title[v.lang], 240);
     let ry = y;
     ry += truthRows(v, { x: rx, y: ry, w: rw, h: 240 }, s, 46) + 14;
-    if (!s.hidden) ry += paragraph(v, linkNote(v, s), rx, ry, rw, { size: 13.5, weight: 600, maxLines: 5 }) + 8;
-    paragraph(v, fit, rx, ry, rw, { size: 13, color: v.th.muted, maxLines: Math.floor((bottom - ry) / 18) });
+    ry += paragraph(v, s.hidden ? v.tr('thinkFirst') : linkNote(v, s), rx, ry, rw, { size: 13.5, weight: 600, maxLines: 5 }) + 8;
+    if (fit) paragraph(v, fit, rx, ry, rw, { size: 13, color: v.th.muted, maxLines: Math.floor((bottom - ry) / 18) });
     return;
   }
   let y = c.y + 8;

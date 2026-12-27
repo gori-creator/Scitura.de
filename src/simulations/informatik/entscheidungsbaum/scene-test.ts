@@ -24,7 +24,7 @@ export interface TestState {
 export function finished(s: Pick<TestState, 'stops' | 'at'>): TestStop[] {
   return s.stops.slice(0, s.at + 1).filter((t) => t.result !== null);
 }
-const percent = (v: Tv, k: number, n: number): string => (n ? `${v.fmt.num((100 * k) / n, 0)} %` : '–');
+const percent = (v: Tv, k: number, n: number): string => (n ? `${v.fmt.num((100 * k) / n, 0)}${v.lang === 'de' ? ' %' : '%'}` : '–');
 
 export function testMessage(v: Tv, ds: DataSet, s: TestState): Message {
   const stop = s.stops[s.at];
@@ -54,7 +54,7 @@ export function drawTest(v: View, r: Rect, ds: DataSet, s: TestState): void {
   const stop = s.stops[s.at];
   const trail = stop ? stop.node.path : null;
   const row = s.rows[stop?.example ?? s.rows.length - 1]!;
-  const look = { trail, hidden: s.hidden && !stop ? true : false, plain: true };
+  const look = { trail, hidden: s.hidden, plain: true };
   if (!v.compact) {
     const pw = 300;
     const tx = r.w - pw - 8;

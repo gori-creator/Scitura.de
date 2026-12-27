@@ -15,8 +15,8 @@ export interface DrumState extends Drum {
 export function drumMessage(v: Tv, s: DrumState): Message {
   if (s.blocked) return { text: v.tr('dBlocked'), tone: 'no' };
   const vars = { a: s.setting, z: s.counter, p: v.fmt.num(s.result, 0) };
-  if (s.hidden) return { text: v.tr('dAsk', vars), tone: 'info' };
   if (s.counter === 0 && s.result === 0) return { text: v.tr('dReady', { a: s.setting }), tone: 'info' };
+  if (s.hidden) return { text: v.tr('dAsk', vars), tone: 'info' };
   if (s.result === s.setting * s.counter) return { text: v.tr('dProduct', vars), tone: 'ok' };
   return { text: v.tr('dMixed', vars), tone: 'info' };
 }

@@ -90,7 +90,7 @@ function drawCells(v: View, r: Rect, s: RegisterState): void {
     const serialBox: Rect = { x: left ? x0 + total + 8 : x0 - side + 2, y: top + bh / 2 - 17, w: side - 10, h: 34 };
     const outBox: Rect = { x: left ? x0 - side + 2 : x0 + total + 8, y: serialBox.y, w: side - 10, h: 34 };
     bitBox(v, serialBox, s.serial, { color: th.series[3]! });
-    v.hit('si', serialBox, v.tr('kInput', { n: v.tr('serialIn'), v: s.serial }));
+    v.hit('si', serialBox, v.tr('kSerial', { v: s.serial }));
     text(v, v.tr('serialIn'), serialBox.x + serialBox.w / 2, serialBox.y - 8, { size: 11.5, align: 'center', color: th.muted });
     const out = shiftRegister(s.value, s.serial, s.dir, s.n).out;
     bitBox(v, outBox, v.hidden || !s.power ? null : out, { color: th.series[1]!, dashed: true });

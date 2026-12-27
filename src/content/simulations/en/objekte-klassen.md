@@ -424,7 +424,7 @@ The programs are written in a small subset of Python. They are only shown, and t
 
 ## For teachers
 
-**Use:** intended for school years 6 to 13. In lower years the view “Objects” and the start of “Classes” are enough. Middle years continue with relationships and references, upper years with inheritance and polymorphism.
+**Use:** intended for grades 6 to 13. In lower grades the view “Objects” and the start of “Classes” are enough. Middle grades continue with relationships and references, upper grades with inheritance and polymorphism.
 
 **Sequence:** start with the picture and one job. Then let the class predict exercises 1 and 2, then move on to “Classes”. Before every step in “References” have them sketch the arrows. Finish with inheritance and the question “Where is the method found?”.
 

@@ -266,7 +266,9 @@ export default defineSimulation({
         case 'gehen': {
           const { tree: t, quest, state } = walked();
           const best = quest.kind === 'abs' ? absolutePath(t, quest.to, lang) : relativePath(t, quest.from, quest.to, lang);
-          return state === 'ok' ? tr('resOk', { p: best }) : tr('resOpen', { n: best.split('/').filter(Boolean).length });
+          if (state === 'ok') return tr('resOk', { p: best });
+          if (state === 'kind') return tr('resKind', { k: quest.kind === 'abs' ? 1 : 0 });
+          return tr(state === 'long' ? 'resLong' : 'resOpen', { n: best.split('/').filter(Boolean).length });
         }
         case 'verschieben': {
           const s = moved();
@@ -317,6 +319,7 @@ export default defineSimulation({
         else if (id === 'swap') ctx.set({ ps: folderOf(tree(), String(p.pz)) });
         else if (id === 'card') ctx.set({ yi: nextOpen(typed().answers, typed().i) });
         else if (id === 'clear') ctx.set({ ya: '', yi: 1 });
+        if (id !== 'check') ctx.announce(message());
         refresh();
       },
       hiddenChange: refresh,

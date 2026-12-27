@@ -122,7 +122,7 @@ export function drawColumnGrid(v: View, r: Rect, add: Addition, st: number, o: {
     // Ergebnis: Stelle n ist der Übertrag aus der höchsten Stelle
     const solved = i < n ? i < st : done;
     const value = i < n ? col!.sum : add.carry;
-    if (i === n && done && !add.carry) continue;
+    if (i === n && done && !add.carry && !v.hidden) continue;
     bitBox(v, cell(i, 3), solved && !v.hidden ? value : null, { color: i === n ? v.th.series[1] : v.th.series[3] });
     if (o.tap) v.hit(`sum${i}`, { x: cols.cx[i]! - cols.cw / 2, y: y(3), w: cols.cw, h: h + 4 }, v.tr('kColumn', { i }));
   }
@@ -184,7 +184,7 @@ function drawProbe(v: View, r: Rect, s: AddState, add: Addition): number {
     y += paragraph(v, line, r.x + 22, y, r.w - 22, { size: 13.5, maxLines: 3 }) + 2;
   }
   if (done) y += verdict(v, true, v.tr('probeOk', { a: add.a, b: add.b, s: add.total }), r.x, y + 2, r.w, { size: 13.5, maxLines: 2 }) + 6;
-  else y += paragraph(v, v.tr('probeOpen'), r.x, y + 2, r.w, { size: 13, color: v.th.muted, maxLines: 2 }) + 6;
+  else y += paragraph(v, v.tr(v.hidden ? 'probeHidden' : 'probeOpen'), r.x, y + 2, r.w, { size: 13, color: v.th.muted, maxLines: 2 }) + 6;
   if (w === 8 && done) {
     y += paragraph(v, v.tr('hexLine', { a: formatHex(add.a, 2), b: formatHex(add.b, 2), s: formatHex(add.total, add.carry ? 3 : 2) }), r.x, y, r.w, { size: 13, color: v.th.muted, maxLines: 3 }) + 4;
   }
@@ -206,7 +206,7 @@ export function drawAddView(v: View, r: Rect, s: AddState): void {
   else {
     // Erklärung zur zuletzt gerechneten Spalte
     let line: string;
-    if (v.hidden) line = v.tr('addHidden');
+    if (v.hidden) line = v.tr(v.blocked ? 'locked' : 'addHidden');
     else if (s.st <= 0) line = v.tr('addStart');
     else line = columnSentence(v, add.columns[Math.min(s.st, add.n) - 1]!);
     y += paragraph(v, line, inner.x, y, leftW, { size: 14.5, weight: 600, maxLines: 4 }) + 6;

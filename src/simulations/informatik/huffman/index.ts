@@ -124,7 +124,7 @@ export default defineSimulation({
     const p = ctx.params;
     const lang = ctx.lang as Lang;
     const mode = () => p.mode as Mode;
-    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key), vars);
+    const tr = (key: string, vars: Record<string, string | number> = {}) => fill(ctx.t(key === 'hiddenMsg' && blocked ? 'locked' : key), vars);
     const tv = { tr, lang, fmt: ctx.fmt };
 
     /* ---------------- Zustand ---------------- */
@@ -133,6 +133,8 @@ export default defineSimulation({
     /** Angetippter Baum und zuletzt abgelehntes Paar. */
     let selected: number | null = null;
     let refused: readonly [number, number] | null = null;
+    /** Verdeckt wurde versucht weiterzugehen: Die Meldung nennt den Weg über „Aufdecken“. */
+    let blocked = false;
     let task: Task = makeTask(1);
     let qVerdict: Verdict | null = null;
     let qTries = 0;
@@ -187,6 +189,8 @@ export default defineSimulation({
     /** Ein Schritt weiter in der aktuellen Ansicht; `ALL` macht alle. */
     function advance(by: number): void {
       selected = refused = null;
+      blocked = veiled();
+      if (blocked) return;
       if (mode() === 'baum') {
         const s = tree();
         if (s.error) return;
@@ -266,6 +270,7 @@ export default defineSimulation({
     return {
       update(changed, source) {
         const first = source === 'init' || source === 'replace';
+        blocked = false;
         if (source === 'input') {
           // Neuer Text: Die Schritte gehörten zum alten
           if (changed.has('tx')) ctx.set({ bm: '', cs: '0' });
@@ -293,13 +298,17 @@ export default defineSimulation({
           else if (id === 'all') advance(ALL);
           else {
             selected = refused = null;
+            blocked = false;
             ctx.set(mode() === 'baum' ? { bm: '' } : mode() === 'code' ? { cs: '0' } : { ls: '0' });
           }
           ctx.announce(message());
         }
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

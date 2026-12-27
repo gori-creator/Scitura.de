@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Fälle wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { joinThousands, seededRandom } from '../../../sim-core';
+import { formatNumber, joinThousands, seededRandom } from '../../../sim-core';
 import {
   broadcastInt,
   DEVICES,
@@ -88,7 +88,7 @@ const FACTS: { q: Txt; right: Txt; wrong: [Txt, Txt]; why: Txt; image: ImageKey 
     q: txt('Wozu dient ARP?', 'What is ARP for?'),
     right: txt('Zu einer IP-Adresse die MAC-Adresse finden', 'Finding the MAC address for an IP address'),
     wrong: [txt('Zu einem Namen die IP-Adresse finden', 'Finding the IP address for a name'), txt('Pakete zwischen Netzen weiterleiten', 'Forwarding packets between networks')],
-    why: txt('ARP fragt im eigenen Netz: „Wer hat diese IP-Adresse?“ Namen löst DNS auf, zwischen Netzen arbeitet der Router.', 'ARP asks in the own network: “Who has this IP address?” Names are resolved by DNS, routers work between networks.'),
+    why: txt('ARP fragt im eigenen Netz: „Wer hat diese IP-Adresse?“ Namen löst DNS auf, zwischen Netzen arbeitet der Router.', 'ARP asks within its own network: “Who has this IP address?” Names are resolved by DNS, routers work between networks.'),
     image: 'telefonbuch',
   },
   {
@@ -100,7 +100,7 @@ const FACTS: { q: Txt; right: Txt; wrong: [Txt, Txt]; why: Txt; image: ImageKey 
   },
   {
     q: txt('Zwei Wohnungen benutzen beide die Adresse 192.168.1.20. Ist das ein Problem?', 'Two flats both use the address 192.168.1.20. Is that a problem?'),
-    right: txt('Nein, private Adressen gelten nur im eigenen Netz.', 'No, private addresses only count in the own network.'),
+    right: txt('Nein, private Adressen gelten nur im eigenen Netz.', 'No, private addresses only count within their own network.'),
     wrong: [txt('Ja, jede IP-Adresse ist im Internet einmalig.', 'Yes, every IP address is unique on the internet.'), txt('Ja, dann kann nur eine Wohnung ins Internet.', 'Yes, then only one flat can use the internet.')],
     why: txt('Nach außen erscheint nur die öffentliche Adresse des Routers. Der Router übersetzt (NAT).', 'To the outside only the router’s public address appears. The router translates (NAT).'),
     image: 'hausnummern',
@@ -145,6 +145,9 @@ const PORT_LABEL = (ports: number[]): Txt =>
       ? txt(`nur an Anschluss ${ports[0]}`, `only to port ${ports[0]}`)
       : txt(`an die Anschlüsse ${ports.join(', ')}`, `to ports ${ports.join(', ')}`);
 
+/** Große Zahlen in Gruppen wie in den Ansichten. */
+const big = (x: number, l: 'de' | 'en'): string => formatNumber(x, l);
+
 const NETS_ADV = ['10', '172.16', '192.168'];
 
 export function makeTask(n: number): NetTask {
@@ -158,6 +161,11 @@ export function makeTask(n: number): NetTask {
   const address = (): string => {
     const head = pick(NETS_ADV);
     return head === '10' ? `10.${int(0, 250)}.${int(0, 250)}.${int(1, 250)}` : `${head}.${int(0, 250)}.${int(1, 250)}`;
+  };
+  /** Wie `address`, aber weder Netz- noch Broadcast-Adresse bei /p. */
+  const device = (p: number): string => {
+    const x = ipToInt(address())!;
+    return intToIp(x === networkInt(x, p) ? x + 1 : x === broadcastInt(x, p) ? x - 1 : x);
   };
   switch (kind) {
     case 1: {
@@ -181,7 +189,7 @@ export function makeTask(n: number): NetTask {
         answer: hostCount(p),
         question: txt(`Ein Netz hat die Maske /${p}. Wie viele Geräteadressen gibt es darin (ohne Netzadresse und Broadcast)?`, `A network has the mask /${p}. How many device addresses does it have (without network address and broadcast)?`),
         solution: txt(
-          `Der Hostteil hat 32 − ${p} = ${32 - p} Bit, also ${2 ** (32 - p)} Adressen. Netzadresse und Broadcast zählen nicht: ${hostCount(p)}.`,
+          `Der Hostteil hat 32 − ${p} = ${32 - p} Bit, also ${big(2 ** (32 - p), 'de')} Adressen. Netzadresse und Broadcast zählen nicht: ${hostCount(p)}.`,
           `The host part has 32 − ${p} = ${32 - p} bits, so ${2 ** (32 - p)} addresses. Network address and broadcast do not count: ${hostCount(p)}.`,
         ),
         image: 'hausnummern',
@@ -261,7 +269,7 @@ export function makeTask(n: number): NetTask {
     case 7:
     case 8: {
       const p = pick([18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29]);
-      const ip = address();
+      const ip = device(p);
       const num = ipToInt(ip)!;
       const net = intToIp(networkInt(num, p));
       const bc = intToIp(broadcastInt(num, p));
@@ -278,8 +286,8 @@ export function makeTask(n: number): NetTask {
             : txt(`${ip}/${p}: Wie lautet die Broadcast-Adresse?`, `${ip}/${p}: what is the broadcast address?`),
         solution:
           kind === 7
-            ? txt(`Maske /${p} = ${maskText(p)}. Adresse UND Maske ergibt ${net} (Blöcke von ${block} Adressen).`, `Mask /${p} = ${maskText(p)}. Address AND mask gives ${net} (blocks of ${block} addresses).`)
-            : txt(`Netzadresse ${net}. Alle Hostbit auf 1 gesetzt ergibt ${bc} (Block mit ${block} Adressen).`, `Network address ${net}. Setting all host bits to 1 gives ${bc} (block of ${block} addresses).`),
+            ? txt(`Maske /${p} = ${maskText(p)}. Adresse UND Maske ergibt ${net} (Blöcke von ${big(block, 'de')} Adressen).`, `Mask /${p} = ${maskText(p)}. Address AND mask gives ${net} (blocks of ${big(block, 'en')} addresses).`)
+            : txt(`Netzadresse ${net}. Alle Hostbit auf 1 gesetzt ergibt ${bc} (Block mit ${big(block, 'de')} Adressen).`, `Network address ${net}. Setting all host bits to 1 gives ${bc} (block of ${big(block, 'en')} addresses).`),
         image: 'umschlag',
       };
     }
@@ -289,13 +297,13 @@ export function makeTask(n: number): NetTask {
         ...base,
         answer: hostCount(p),
         question: txt(`Wie viele Geräteadressen hat ein Netz mit /${p} (Maske ${maskText(p)})?`, `How many device addresses does a network with /${p} (mask ${maskText(p)}) have?`),
-        solution: txt(`2^${32 - p} − 2 = ${2 ** (32 - p)} − 2 = ${hostCount(p)}.`, `2^${32 - p} − 2 = ${2 ** (32 - p)} − 2 = ${hostCount(p)}.`),
+        solution: txt(`2^${32 - p} − 2 = ${big(2 ** (32 - p), 'de')} − 2 = ${big(hostCount(p), 'de')}.`, `2^${32 - p} − 2 = ${big(2 ** (32 - p), 'en')} − 2 = ${big(hostCount(p), 'en')}.`),
         image: 'server',
       };
     }
     case 10: {
       const p = pick([17, 18, 20, 22, 25, 26, 27]);
-      const a = address();
+      const a = device(p);
       const an = ipToInt(a)!;
       const inside = rand() < 0.5;
       // Gleiches Netz: B im Block von A; sonst im Nachbarblock
@@ -320,11 +328,12 @@ export function makeTask(n: number): NetTask {
     }
     case 11: {
       const p = int(18, 28);
-      const a = address();
+      const a = device(p);
       const an = ipToInt(a)!;
       // B stimmt in genau p Bit überein
       const flip = (1 << (31 - p)) >>> 0;
-      const low = Math.floor(rand() * (2 ** (31 - p)));
+      // nicht ganz am Rand: sonst wäre B eine Netz- oder Broadcast-Adresse
+      const low = Math.max(1, Math.min(2 ** (31 - p) - 2, Math.floor(rand() * 2 ** (31 - p))));
       let bn = ((((an ^ flip) & ~(flip - 1)) >>> 0) + low) >>> 0;
       // keine Endung .0 oder .255
       if ((bn & 255) === 0 || (bn & 255) === 255) bn = (bn ^ 1) >>> 0;

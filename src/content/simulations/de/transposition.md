@@ -55,13 +55,13 @@ Beim **Rail Fence**, auf Deutsch Gartenzaun-Verfahren, schreibst du im Zickzack 
 
 Wer den Schlüssel nicht kennt, probiert ihn aus. Bei der Skytale und beim Zaun gibt es nur **wenige Schlüssel**: höchstens so viele wie Buchstaben. Das ist in Minuten erledigt.
 
-Bei Spalten mit n verschiedenen Spalten gibt es **n!** Reihenfolgen (n Fakultät, also n · (n − 1) · … · 1):
+Bei n Spalten gibt es **n!** Reihenfolgen (n Fakultät, also n · (n − 1) · … · 1):
 
 | Spalten | 3 | 5 | 7 | 10 |
 |---|---|---|---|---|
 | Reihenfolgen | 6 | 120 | 5040 | 3 628 800 |
 
-Für Hand-Arbeit ist das viel, für einen Rechner wenig. Außerdem kann man beim Knacken geschickt vorgehen: Spalten tauschen, bis Silben wie „EN“ oder „CH“ entstehen. Füllzeichen wie X verraten zusätzlich etwas über die Zahl der Spalten.
+Für Handarbeit ist das viel, für einen Rechner wenig. Außerdem kann man beim Knacken geschickt vorgehen: Spalten tauschen, bis Silben wie „EN“ oder „CH“ entstehen. Füllzeichen wie X verraten zusätzlich etwas über die Zahl der Spalten.
 
 [Stabdicken probieren](?mode=knacken&ka=skytale&rn=1) · [Alle auf einmal](?mode=knacken&ka=skytale&rn=4&al=1) · [Spalten tauschen](?mode=knacken&ka=spalten&rn=3&cn=5)
 

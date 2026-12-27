@@ -61,7 +61,7 @@ export default defineSimulation({
     // Abakus: Die eingestellte Zahl hat keinen Regler, sonst stünde sie beim Ablesen schon da
     { key: 'aa', type: 'text', label: L('Eingestellte Zahl', 'Number set'), default: '358', maxLength: 6, control: false },
     num('ab', L('Diese Zahl addieren', 'Add this number'), 0, SUMMAND_MAX, 467, 'abakus'),
-    num('at', L('Addierte Stellen', 'Places added'), 0, 4, 0, 'abakus'),
+    { ...num('at', L('Addierte Stellen', 'Places added'), 0, 4, 0, 'abakus'), spoiler: true },
     // Rechenstäbchen
     num('nm', L('Zahl auf den Stäbchen', 'Number on the rods'), 1, NAPIER_MAX, 425, 'staebchen'),
     num('nf', L('Mal', 'Times'), 1, 99, 6, 'staebchen'),
@@ -126,10 +126,12 @@ export default defineSimulation({
     /** Laufende Umdrehung: Bis sie fertig ist, zeigt die Maschine den Stand davor. */
     let spin: { before: Drum; start: number; dir: 1 | -1 } | null = null;
     let blocked = false;
+    /** Abakus: Weiterzählen im verdeckten Zustand versucht. */
+    let held = false;
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
-    const abacus = () => ({ ...abacusState(readNumber(p.aa, ABACUS_MAX), Number(p.ab), Number(p.at)), hidden: veiled() });
+    const abacus = () => ({ ...abacusState(readNumber(p.aa, ABACUS_MAX), Number(p.ab), Number(p.at)), hidden: veiled(), held });
     const napier = () => ({ ...napierOf(Number(p.nm), Number(p.nf)), hidden: veiled() });
     const drumNow = (): Drum => ({ setting: Number(p.wd), shift: Number(p.wv), result: readNumber(p.wr, RESULT_MAX), counter: readNumber(p.wz, COUNT_MAX) });
     const drum = (): DrumState => {
@@ -188,6 +190,7 @@ export default defineSimulation({
       }
     }
     function tap(id: string): void {
+      held = false;
       const n = Number(id.replace(/^\D+/, ''));
       switch (mode()) {
         case 'abakus': {
@@ -240,8 +243,10 @@ export default defineSimulation({
     function result(): string | null {
       const n = (x: number) => ctx.fmt.num(x, 0);
       switch (mode()) {
-        case 'abakus':
-          return tr('resAbakus', { n: n(abacus().value) });
+        case 'abakus': {
+          const { value, steps, start, add } = abacus();
+          return tr(add ? 'resSumme' : 'resAbakus', { n: n(value), a: n(start), b: n(add), s: n(start + add), k: steps.filter((x) => x.carry).length });
+        }
         case 'staebchen': {
           const s = napier();
           return tr('resStaebchen', { n: n(s.n), f: s.factor, p: n(s.product) });
@@ -275,6 +280,7 @@ export default defineSimulation({
       update(changed, src) {
         const first = src === 'init' || src === 'replace';
         if (first) spin = null;
+        held = false;
         if (src === 'input') {
           if (changed.has('ab') && !changed.has('at')) ctx.set({ at: 0 });
           if (changed.has('qn') && !changed.has('qa')) ctx.set({ qa: '' });
@@ -297,8 +303,11 @@ export default defineSimulation({
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
         } else {
-          if (id === 'step') ctx.set({ at: Math.min(abacus().steps.length, abacus().step + 1) });
-          else if (id === 'restart') ctx.set({ at: 0 });
+          // Verdeckt nicht weiter: Jede Stelle zeigt am Abakus mehr von der Summe
+          held = id === 'step' && veiled();
+          if (id === 'step') {
+            if (!held) ctx.set({ at: Math.min(abacus().steps.length, abacus().step + 1) });
+          } else if (id === 'restart') ctx.set({ at: 0 });
           else if (id === 'zero') ctx.set({ aa: '0', at: 0 });
           else {
             spin = null;
@@ -309,7 +318,10 @@ export default defineSimulation({
         }
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        held = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

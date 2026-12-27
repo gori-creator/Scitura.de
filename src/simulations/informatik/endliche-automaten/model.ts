@@ -337,7 +337,7 @@ export const LANGUAGES: readonly Language[] = [
       ],
     ),
     has: (w) => count(w, 'a') % 2 === 0 && count(w, 'b') % 2 === 1,
-    memory: [txt('a ger., b ger.', 'a even, b even'), txt('a unger., b ger.', 'a odd, b even'), txt('a ger., b unger.', 'a even, b odd'), txt('a unger., b unger.', 'a odd, b odd')],
+    memory: [txt('a gerade, b gerade', 'a even, b even'), txt('a ungerade, b gerade', 'a odd, b even'), txt('a gerade, b ungerade', 'a even, b odd'), txt('a ungerade, b ungerade', 'a odd, b odd')],
     hint: txt('Zwei Dinge gleichzeitig merken: 2 · 2 = 4 Zustände.', 'Remember two things at once: 2 · 2 = 4 states.'),
   },
 ];

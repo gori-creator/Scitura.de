@@ -16,6 +16,9 @@ export interface CertState {
   hidden: boolean;
 }
 
+/** Name der Stelle in der Sprache der Oberfläche (unterschrieben ist der deutsche Name). */
+export const certName = (name: string, lang: 'de' | 'en'): string => (lang === 'de' ? name : name.replace('Wurzelstelle', 'Root authority').replace('Zwischenstelle', 'Intermediate authority'));
+
 export const dateText = (iso: string, lang: 'de' | 'en'): string => (lang === 'de' ? iso.split('-').reverse().join('.') : iso);
 
 export function certMessage(v: Pick<View, 'tr' | 'lang'>, s: CertState): { text: string; tone: Tone } {
@@ -109,9 +112,9 @@ export function drawCert(v: View, r: Rect, s: CertState): void {
     const rr: Rect = { x, y, w, h };
     if (slot.cert) {
       card(v, rr, active ? v.th.series[0] : undefined);
-      text(v, `${v.tr(slot.role)}: ${slot.cert.subject}`, x + 12, y + 20, { size: 13.5, weight: 700 });
-      paragraph(v, v.tr('zMeta', { i: slot.cert.issuer, d: dateText(slot.cert.to, v.lang) }), x + 12, y + 24, w - 24, { size: 12, color: v.th.muted, maxLines: 1 });
-      marks(v, x + 12, y + 44, w - 24, active ? slot.result!.checks : null, slot.names, s.hidden && s.step === CERT_STEPS);
+      text(v, `${v.tr(slot.role)}: ${certName(slot.cert.subject, v.lang)}`, x + 12, y + 20, { size: 13.5, weight: 700 });
+      paragraph(v, v.tr('zMeta', { i: certName(slot.cert.issuer, v.lang), d: dateText(slot.cert.to, v.lang) }), x + 12, y + 24, w - 24, { size: 12, color: v.th.muted, maxLines: 1 });
+      marks(v, x + 12, y + 44, w - 24, active ? slot.result!.checks : null, slot.names, s.hidden);
     } else {
       g.save();
       roundRect(g, x + 1, y + 1, w - 2, h - 2, 12);
@@ -131,7 +134,7 @@ export function drawCert(v: View, r: Rect, s: CertState): void {
   });
   y += 8;
   y += banner(v, x, y, w, msg.text, msg.tone, wide ? 110 : 130) + 8;
-  const trusted = v.tr('zTrusted', { r: ROOT_NAME, t: dateText(TODAY, v.lang) });
+  const trusted = v.tr('zTrusted', { r: certName(ROOT_NAME, v.lang), t: dateText(TODAY, v.lang) });
   if (wide) {
     drawTile(v, { x: r.w - 8 - side, y: 40, w: side, h: 190 }, 'urkunde', v.tr('tileCert'));
     drawTile(v, { x: r.w - 8 - side, y: 236, w: side, h: Math.max(80, r.h - 300) }, 'ausweis', v.tr('tileId'));

@@ -22,10 +22,10 @@ export function signMessage(v: Tr, s: SignState): { text: string; tone: Tone } {
   const c = signRun(s.kind, s.nr, v.lang);
   const vars = { n: KEYS.alice.n, e: KEYS.alice.e, h: c.hash, s: c.signature };
   if (s.step === 1) return { text: v.tr('sStep1', vars), tone: 'info' };
-  if (s.step === 2) return { text: v.tr(s.kind === 'faelscher' ? 'sStep2_faelscher' : s.kind === 'oeffentlich' ? 'sStep2_oeffentlich' : 'sStep2', vars), tone: s.kind === 'faelscher' || s.kind === 'oeffentlich' ? 'no' : 'info' };
+  if (s.step === 2) return { text: v.tr(s.kind === 'faelscher' ? 'sStep2_faelscher' : s.kind === 'oeffentlich' ? 'sStep2_oeffentlich' : s.hidden ? 'sStep2Hidden' : 'sStep2', vars), tone: s.kind === 'faelscher' || s.kind === 'oeffentlich' ? 'no' : 'info' };
   if (s.step === 3) {
     const attacked = s.kind === 'text' || s.kind === 'sig' || s.kind === 'kopiert' || s.kind === 'kollision';
-    return { text: v.tr(attacked ? `sStep3_${s.kind}` : 'sStep3', vars), tone: attacked ? 'no' : 'info' };
+    return { text: v.tr(attacked ? `sStep3_${s.kind}` : s.hidden ? 'sStep3Hidden' : 'sStep3', vars), tone: attacked ? 'no' : 'info' };
   }
   if (s.step === 4) return { text: v.tr(s.kind === 'schluessel' ? 'sStep4_schluessel' : 'sStep4', vars), tone: s.kind === 'schluessel' ? 'no' : 'info' };
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
@@ -49,7 +49,7 @@ export function signScene(v: View, s: SignState): Scene {
       role: v.tr(s.kind === 'faelscher' ? 'sAsAlice' : 'sSigns'),
       color: v.th.series[c.signer === 'alice' ? 0 : 1]!,
       rows: [
-        { label: v.tr('sMsg'), value: c.message },
+        { label: v.tr(s.hidden ? 'sMsgHidden' : 'sMsg'), value: c.message },
         { label: v.tr('sHash'), value: at(1) ? String(c.hash) : null, mono: true },
         { label: signLabel, value: at(2) ? String(c.signature) : null, mono: true, changed: at(2) && (s.kind === 'oeffentlich' || s.kind === 'faelscher') },
       ],
@@ -60,12 +60,12 @@ export function signScene(v: View, s: SignState): Scene {
       color: v.th.series[3]!,
       rows: [
         { label: v.tr('sGot'), value: at(3) ? c.got : null, changed: at(3) && !c.unchanged },
-        { label: v.tr('sHashGot'), value: at(4) ? (s.hidden && at(5) ? '?' : String(c.computed)) : null, mono: true },
-        { label: v.tr('sOpen', { p: keyName }), value: at(4) ? (s.hidden && at(5) ? '?' : String(c.opened)) : null, mono: true, changed: at(4) && c.checkKey !== 'alice' },
+        { label: v.tr('sHashGot'), value: at(4) ? (s.hidden ? '?' : String(c.computed)) : null, mono: true },
+        { label: v.tr('sOpen', { p: keyName }), value: at(4) ? (s.hidden ? '?' : String(c.opened)) : null, mono: true, changed: at(4) && c.checkKey !== 'alice' },
       ],
     },
     lanes: [
-      { label: v.tr('sLaneMsg'), value: v.tr(at(3) && !c.unchanged ? 'changedWord' : 'sameWord'), active: at(3), changed: at(3) && !c.unchanged },
+      { label: v.tr(s.hidden ? 'sMsgHidden' : 'sLaneMsg'), value: v.tr(at(3) && !c.unchanged ? 'changedWord' : 'sameWord'), active: at(3), changed: at(3) && !c.unchanged },
       { label: v.tr('sLaneSig'), value: String(at(3) ? c.gotSignature : c.signature), active: at(3), changed: at(3) && c.gotSignature !== c.signature },
     ],
     attacker: (s.kind === 'text' || s.kind === 'sig' || s.kind === 'kopiert' || s.kind === 'kollision') && at(3) ? 'Mallory' : undefined,

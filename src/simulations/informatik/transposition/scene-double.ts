@@ -79,8 +79,8 @@ export function drawDouble(v: View, r: Rect, s: DoubleState): void {
     if (bottom - y >= 80) {
       const w = (left - 10) / 2;
       const h = Math.min(150, bottom - y);
-      drawTile(v, { x, y, w, h }, 'brief', v.tr('capTwice'));
-      drawTile(v, { x: x + w + 10, y, w, h }, 'geschenk', v.tr('capGift'));
+      drawTile(v, { x, y, w, h }, 'brief', s.hidden ? '' : v.tr('capTwice'));
+      drawTile(v, { x: x + w + 10, y, w, h }, 'geschenk', s.hidden ? '' : v.tr('capGift'));
     }
     return;
   }

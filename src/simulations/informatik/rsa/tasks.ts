@@ -107,7 +107,7 @@ const JUDGE: { q: Txt; items: Txt[]; why: Txt }[] = [
     q: txt('Mia sagt: „Mit dem öffentlichen Schlüssel kann man auch entschlüsseln.“ Was stimmt?', 'Mia says: “You can also decrypt with the public key.” What is true?'),
     items: [
       txt('Nein. cᵉ mod n ergibt im Allgemeinen nicht m. Man braucht d.', 'No. In general cᵉ mod n does not give m. You need d.'),
-      txt('Ja, e und d sind austauschbar.', 'Yes, e and d are interchangeable.'),
+      txt('Ja, e und d leisten dasselbe.', 'Yes, e and d do the same job.'),
       txt('Ja, wenn man n kennt.', 'Yes, if you know n.'),
     ],
     why: txt('Sonst könnte jede Person mitlesen, denn e und n sind öffentlich.', 'Otherwise anyone could read, because e and n are public.'),
@@ -230,7 +230,7 @@ export function makeTask(n: number): RsaTask {
   if (kind === 7) {
     const key = pickKey(int, 40);
     const run = euclidTable(key.e, key.phi);
-    const chainText = run.rows.slice(2, -1).map((z) => `${z.r} = ${z.t < 0 ? `−${-z.t}` : z.t} · ${key.e} (mod ${key.phi})`);
+    const chainText = run.rows.slice(2, -1).map((z) => `${z.r} ≡ ${z.t < 0 ? `−${-z.t}` : z.t} · ${key.e} (mod ${key.phi})`);
     return {
       ...base,
       question: txt(`φ(n) = ${key.phi} und e = ${key.e}. Bestimme d mit e · d ≡ 1 (mod φ(n)), 0 < d < φ(n).`, `φ(n) = ${key.phi} and e = ${key.e}. Find d with e · d ≡ 1 (mod φ(n)), 0 < d < φ(n).`),

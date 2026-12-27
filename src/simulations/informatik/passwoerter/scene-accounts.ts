@@ -28,8 +28,8 @@ export function accountMessage(v: Words, s: AccountState): { text: string; tone:
   const name = SERVICES.find((x) => x.id === s.leaked)!.name[v.lang];
   if (s.step === 1) return { text: v.tr('acc1'), tone: 'info' };
   if (s.step === 2) return { text: v.tr('acc2', { d: name }), tone: 'no' };
-  if (s.step === 3) return { text: v.tr('acc3_' + s.strategy), tone: 'no' };
   if (s.hidden) return { text: v.tr('accHidden'), tone: 'info' };
+  if (s.step === 3) return { text: v.tr('acc3_' + s.strategy), tone: 'no' };
   const list = accountsOf(s);
   const n = affectedCount(list);
   const key = n === list.length ? 'acc4all' : n === 1 ? 'acc4one' : 'acc4some';

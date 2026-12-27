@@ -104,6 +104,7 @@ export function makeTask(n: number): TmTask {
             ...others,
             ruleText(e.machine, { ...rule, move: rule.move === 'L' ? 'R' : 'L' }),
             ruleText(e.machine, { ...rule, next: (rule.next + 1) % e.machine.rules.length }),
+            ruleText(e.machine, { ...rule, move: rule.move === 'N' ? 'R' : 'N' }),
           ].map(same),
           rand,
         ),
@@ -119,7 +120,7 @@ export function makeTask(n: number): TmTask {
       const e = exampleById(pick<ExampleId>(['flip', 'anbn', 'add', 'pal']));
       const w = e.id === 'flip' ? word(e.input, 4) : e.word;
       const steps = runMachine(e.machine, w, 500).steps;
-      const k = e.id === 'add' ? 4 : e.id === 'anbn' ? 5 : 2;
+      const k = (e.id === 'add' ? 4 : e.id === 'anbn' ? 5 : 2) + (Math.floor(round / 4) % 3);
       const after = steps[Math.min(k, steps.length - 1)]!.state;
       const right = showTape(after.tape);
       const wrong = [steps[0]!.state.tape, steps[k - 1]!.state.tape, steps[steps.length - 1]!.state.tape, `${after.tape}${e.input[0]}`, after.tape.slice(1)].map(showTape);
@@ -139,7 +140,7 @@ export function makeTask(n: number): TmTask {
       return {
         ...base,
         machine: e.machine,
-        ...choice([right, w + '1', increment(right), right.slice(0, -1) + '0', '1' + w].map(same), rand),
+        ...choice([right, w + '1', increment(right), right.slice(0, -1) + '0', '1' + w, `${right}0`].map(same), rand),
         question: txt(`Auf dem Band steht ${w}. Was steht dort, wenn die Maschine gehalten hat?`, `The tape holds ${w}. What does it hold when the machine has halted?`),
         solution: txt(`Die Maschine zählt 1 dazu: ${w}₂ + 1 = ${right}₂.`, `The machine adds 1: ${w}₂ + 1 = ${right}₂.`),
       };
@@ -181,7 +182,7 @@ export function makeTask(n: number): TmTask {
         ...base,
         answer: total,
         question: txt(
-          `Eine Maschine hat ${states} Zustände. Auf dem Band stehen neben dem Leerzeichen ${syms === 1 ? '1 weiteres' : `${syms} weitere`} Zeichen. Wie viele Felder hat die Regeltabelle?`,
+          `Eine Maschine hat ${states} Zustände. Auf dem Band ${syms === 1 ? 'steht neben dem Leerzeichen 1 weiteres' : `stehen neben dem Leerzeichen ${syms} weitere`} Zeichen. Wie viele Felder hat die Regeltabelle?`,
           `A machine has ${states} states. Besides the blank, the tape uses ${syms} further symbol${syms === 1 ? '' : 's'}. How many cells does its rule table have?`,
         ),
         solution: txt(
@@ -248,7 +249,7 @@ export function makeTask(n: number): TmTask {
         config: runMachine(m, '', 40).steps[0]!.state,
         answer: ones,
         question: txt('Die Maschine startet in A auf leerem Band. Wie viele Einsen stehen auf dem Band, wenn sie in H hält?', 'The machine starts in A on a blank tape. How many ones are on the tape when it halts in H?'),
-        solution: txt(`Nach ${r.count} Schritten hält sie in H. Band: ${showTape(r.last.tape)}, also ${ones} Einsen.`, `It halts in H after ${r.count} steps. Tape: ${showTape(r.last.tape)}, so ${ones} ones.`),
+        solution: txt(`Nach ${r.count} Schritten hält sie in H. Band: ${showTape(r.last.tape)}, also ${ones} ${ones === 1 ? 'Eins' : 'Einsen'}.`, `It halts in H after ${r.count} steps. Tape: ${showTape(r.last.tape)}, so ${ones} ${ones === 1 ? 'one' : 'ones'}.`),
       };
     }
     case 10: {

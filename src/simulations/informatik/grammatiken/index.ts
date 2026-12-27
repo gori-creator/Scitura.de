@@ -401,7 +401,8 @@ export default defineSimulation({
       if (m === 'ueben') return set(tr('qScore', { k: score.right, n: score.total, s: score.streak }), null, null);
       if (m === 'baum' && p.tv === 'zwei') {
         const a = ambiguity();
-        return set(de(`${a.expr}: ${a.trees.length} Bäume`, `${a.expr}: ${a.trees.length} trees`), de(a.trees.length > 1 ? 'mehrdeutig' : 'ein Baum', a.trees.length > 1 ? 'ambiguous' : 'one tree'), null);
+        // Verdeckt: Die Zahl der Bäume wäre schon die Antwort
+        return set(a.hidden ? a.expr : de(`${a.expr}: ${a.trees.length} Bäume`, `${a.expr}: ${a.trees.length} trees`), de(a.trees.length > 1 ? 'mehrdeutig' : 'ein Baum', a.trees.length > 1 ? 'ambiguous' : 'one tree'), null);
       }
       if (m === 'ableiten' || m === 'baum') {
         const s = deriveState();

@@ -121,7 +121,7 @@ Die **Church-Turing-These** sagt: Alles, was man überhaupt mit einem Verfahren 
 6. [aⁿbⁿ mit aab](?mode=lauf&m=anbn&w=aab): In welchem Zustand bleibt sie stecken?
 7. [Palindrom](?mode=verstehen&m=pal&w=abba): Verfolge im Band-Zeit-Bild, wie das Wort von beiden Enden kürzer wird.
 8. [Pendel](?mode=lauf&m=pendel&w=0010&lim=200): Probiere auch ein Wort ohne 1.
-9. [Biber mit 3 Zuständen](?mode=biber&bm=3t): Sage die Zahl der Schritte vorher.
+9. [Biber mit 3 Zuständen](?mode=biber&bm=3t&_hide=1): Sage die Zahl der Schritte vorher.
 10. [Eigene Maschine: eine 1 anhängen](?mode=eigen&zl=append&w=111): Zwei Regeln genügen.
 
 ## Aufgaben
