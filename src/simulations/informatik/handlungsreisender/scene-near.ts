@@ -21,6 +21,8 @@ export interface NearView {
   swap: Swap | null;
   wrong: number | null;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function nearView(cities: City[], startAt: number, raw: string, wanted: number): Omit<NearView, 'wrong' | 'hidden'> {
   const m = matrixOf(cities);
@@ -38,6 +40,7 @@ export function nearView(cities: City[], startAt: number, raw: string, wanted: n
   return { cities, m, start, path, tour, fixes, swap };
 }
 export function nearMessage(v: Tv, s: NearView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const here = s.path[s.path.length - 1]!;
   if (!s.tour) {

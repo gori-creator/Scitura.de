@@ -259,7 +259,7 @@ const kindPercent: Maker = (_rand, round) => {
     answer: p,
     solution: txt(
       `Unterschied: ${len - best} km. ${len - best} : ${best} = ${num(p / 100, 2).de}, also ${p} %. Bezugsgröße ist die kürzeste Rundreise.`,
-      `Difference: ${len - best} km. ${len - best} ÷ ${best} = ${num(p / 100, 2).en}, so ${p} %. The reference is the shortest round trip.`,
+      `Difference: ${len - best} km. ${len - best} ÷ ${best} = ${num(p / 100, 2).en}, so ${p}%. The reference is the shortest round trip.`,
     ),
   };
 };

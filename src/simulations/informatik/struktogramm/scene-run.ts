@@ -18,6 +18,8 @@ export interface RunView {
   step: number;
   diagram: Diagram;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function runView(algo: Algo, lang: 'de' | 'en', values: readonly number[], step: number, diagram: Diagram): Omit<RunView, 'hidden'> {
   const source = sourceOf(algo, lang);
@@ -33,6 +35,7 @@ export function counts(s: Pick<RunView, 'trace' | 'step'>): { rounds: number; ch
 export const outputList = (out: readonly string[]): string => out.join(', ');
 
 export function runMessage(v: Tv, s: RunView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const t = currentStep(s);
   if (!t) return { text: v.tr('aStart'), tone: 'info' };

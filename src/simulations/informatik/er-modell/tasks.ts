@@ -454,7 +454,7 @@ function kindTight(rand: Rand, round: number): Draft {
         `Links ${manyB(want) ? 'hat jemand' : 'hat niemand'} mehrere Partner, rechts ${manyA(want) ? 'auch jemand' : 'niemand'}: ${cardText(want)}. Ob ${x(p.a)} und ${x(p.b)} immer so zusammengehören, sagt erst die Regel.`.replace(
           'niemand mehrere Partner, rechts auch jemand',
           'niemand mehrere Partner, rechts aber schon',
-        ),
+        ).replace('niemand mehrere Partner, rechts niemand', 'niemand mehrere Partner, rechts auch niemand'),
       (x) =>
         `On the left ${manyB(want) ? 'someone has' : 'no one has'} several partners, on the right ${manyA(want) ? 'someone does' : 'no one does'}: ${cardText(want)}. Whether ${x(p.a)} and ${x(p.b)} always belong together like this is decided by the rule.`,
     ),
@@ -511,10 +511,13 @@ export function makeTask(n: number): Task {
   const rand = seededRandom(n * 6791 + 29);
   return { n, kind, level: kind <= BASIC ? 'basic' : 'advanced', figure: null, options: null, ...MAKERS[kind - 1]!(rand, round) };
 }
+/** Ganze Zahl; Tausender nur in Dreiergruppen (Leerzeichen, DE Punkt, EN Komma). */
+const WHOLE = { de: /^(\d+|[1-9]\d{0,2}([.\s]\d{3})+)$/, en: /^(\d+|[1-9]\d{0,2}([,\s]\d{3})+)$/ };
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 /** Prüft die Eingabe: Nummer der Antwort oder eine ganze Zahl. */
-export function checkTask(task: Task, raw: string): Verdict {
-  const s = raw.trim().replace(/[\s.\u202f\u00a0]/g, '');
+export function checkTask(task: Task, raw: string, lang: Lang = 'de'): Verdict {
+  const t = raw.trim();
+  const s = WHOLE[lang].test(t) ? t.replace(/\D/g, '') : '';
   if (!/^\d{1,8}$/.test(s)) return 'invalid';
   const k = Number(s);
   if (!task.options) return k === task.answer ? 'ok' : 'wrong';
