@@ -11010,3 +11010,15 @@ Schemata, Kerne, Kurven und Zahlen zeichnet die Simulation selbst; die Fotos zei
 8. > A single large twisted non-planar magnet coil of a stellarator fusion device standing on a support
 9. > A tidy generic power plant control room desk with blank dark screens and rows of unlabeled buttons, no people
 10. > A cutaway industrial steam condenser: a horizontal steel drum with many thin tubes inside
+
+## Runde 193 · Biologie: Bilder für `mitose` · offen (26.12.2026)
+
+**Regeln:** wie Runde 134. WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`, PR nach `main`. Keine Menschen, keine Hände, kein Text im Bild. Chromosomen, Zellen und Spindel zeichnet die Simulation selbst; bis die Fotos da sind, ist alles gezeichnet. Ein Mikroskop wird mit Runde 191 geliefert und kann mitgenutzt werden.
+
+| Nr. | Datei | Größe | Stelle | Ersatz bis dahin |
+|---|---|---|---|---|
+| 1 | `zwiebelwurzel-praeparat.webp` | 768 × 576, deckend | `mitose`, Wurzelspitze (kleines Vergleichsbild zum gezeichneten Präparat) | gezeichnetes Zellfeld |
+| 2 | `zwiebel-wurzeln-glas.webp` | 512 × 640, transparent | `mitose`, Wurzelspitze (Herkunft des Präparats) | nur Überschrift |
+
+1. > Light micrograph of a stained onion root tip squash: rows of small rectangular plant cells with dark purple nuclei, some cells showing condensed chromosomes in different stages of mitosis, evenly lit, no text, no scale bar, no arrows
+2. > An onion sitting on top of a clear glass jar filled with water, many white roots hanging down into the water, soft even studio light, isolated on a fully transparent background, photorealistic, no text, no labels
