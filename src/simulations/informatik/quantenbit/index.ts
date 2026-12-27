@@ -1,9 +1,9 @@
 import { defineSimulation, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
-import type { Lang, View } from './common';
+import { pct, type Lang, type View } from './common';
 import { fromAngle, formatPairCircuit, parseCircuit, parsePairCircuit, probabilities, MAX_GATES, MAX_PAIR_OPS, MAX_QUBITS, type PairOp } from './model';
 import { PRESETS } from './presets';
 import { bitMessage, drawBit, type BitState } from './scene-bit';
-import { canMessage, countText, drawCan, ERRORS, searchNumbers, TOPICS, type CanState, type Topic } from './scene-can';
+import { canMessage, countText, drawCan, ERRORS, noiseLine, searchNumbers, taskRows, TOPICS, type CanState, type Topic } from './scene-can';
 import { drawGates, gateMessage, gateStates, type GateState } from './scene-gates';
 import { COUNTS, drawMeasure, manyResult, MAX_REPEAT, measureMessage, singleResults, type MeasureState } from './scene-measure';
 import { drawMyths, mythMessage, MYTHS, type MythState } from './scene-myths';
@@ -83,7 +83,7 @@ export default defineSimulation({
     { key: 'kt', type: 'choice', label: L('Thema', 'Topic'), options: TOPICS.map((t) => ({ value: t, label: L(STRINGS.de[`k_${t}`], STRINGS.en[`k_${t}`]) })), default: 'amp', visibleIf: is('kann') },
     { key: 'nq', type: 'number', label: L('Zahl der Qubits', 'Number of qubits'), min: 1, max: MAX_QUBITS, step: 1, default: 10, visibleIf: topicIs('amp') },
     { key: 'ne', type: 'number', label: L('Einträge: 10 hoch', 'Entries: 10 to the power'), min: 1, max: 12, step: 1, default: 6, visibleIf: topicIs('such') },
-    { key: 'sp', type: 'choice', label: L('Fehler je Gatter', 'Error per gate'), options: ERRORS.map((e) => ({ value: e, label: L(`${e.replace('.', ',')} %`, `${e} %`) })), default: '1', visibleIf: topicIs('stoer') },
+    { key: 'sp', type: 'choice', label: L('Fehler je Gatter', 'Error per gate'), options: ERRORS.map((e) => ({ value: e, label: L(`${e.replace('.', ',')} %`, `${e}%`) })), default: '1', visibleIf: topicIs('stoer') },
     { key: 'sm', type: 'number', label: L('Zahl der Gatter', 'Number of gates'), min: 1, max: 1000, step: 1, default: 100, visibleIf: topicIs('stoer') },
     { key: 'ir', type: 'number', label: L('Behauptung Nr.', 'Claim no.'), min: 1, max: MYTHS, step: 1, default: 1, visibleIf: is('irrtum') },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: is('ueben') },
@@ -174,7 +174,7 @@ export default defineSimulation({
     function result(): string | null {
       const m = mode();
       const f = ctx.fmt;
-      const percent = (x: number) => `${f.num(x * 100, 1)} %`;
+      const percent = (x: number) => pct(tv, x);
       if (m === 'bit' || m === 'messen') {
         const [p0, p1] = probabilities(fromAngle(Number(p.w)));
         if (m === 'bit') return `P(0) = ${percent(p0)}, P(1) = ${percent(p1)}`;
@@ -197,9 +197,10 @@ export default defineSimulation({
         const s = canState();
         if (s.topic === 'amp') return countText(tv, s.qubits);
         if (s.topic === 'such') return `${tr('kGrover')}: ${f.num(searchNumbers(s.exp).grover, 0)}`;
-        return null;
+        if (s.topic === 'stoer') return noiseLine(tv, s);
+        return taskRows(tv, false).map(([t, x]) => `${t}: ${x}`).join('; ');
       }
-      return null;
+      return m === 'irrtum' ? tr('iWrong') : null;
     }
     function refresh(): void {
       surface.canvas.setAttribute('aria-label', ctx.t(`canvas_${mode()}`));
@@ -309,6 +310,10 @@ export default defineSimulation({
         else if (id === 'qnext') {
           ctx.set({ qn: Number(p.qn) >= 999 ? 1 : Number(p.qn) + 1, qa: '' });
           return;
+        } else if (veiled() && ['measure', 'zmeasure', 'zmany', 'next'].includes(id)) {
+          // Verdeckt: Die Meldung verweist auf „Aufdecken“, sonst würde die Ansage das Ergebnis nennen
+          halt();
+          ctx.announce(message());
         } else if (id === 'measure') {
           halt();
           ctx.set({ mk: Math.min(MAX_REPEAT, Number(p.mk) + 1) });
@@ -333,6 +338,7 @@ export default defineSimulation({
         const m = mode();
         if ((m !== 'messen' && m !== 'gatter') || veiled()) {
           ctx.clock.pause();
+          if (veiled()) ctx.announce(message());
           return;
         }
         const step = Math.min(dt, 0.2) / (prefersReducedMotion() ? 1.5 : 1);

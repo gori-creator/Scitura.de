@@ -7,7 +7,7 @@ import { drawDraw, drawMessage, drawState } from './scene-draw';
 import { drawLife, lifeMessage, lifeState } from './scene-life';
 import { drawLine, LINE_CHIPS, lineMessage, lineState } from './scene-line';
 import { drawQuiz } from './scene-quiz';
-import { DENSITIES, drawRoadView, roadMessage, roadState } from './scene-road';
+import { DENSITIES, drawRoadView, roadMessage, roadResult, roadState } from './scene-road';
 import { drawRule, ruleMessage, ruleState, START_CELLS, toggleCell, toggleDigit } from './scene-rule';
 import { STRINGS } from './strings';
 import { checkTask, makeTask, type Task, type Verdict } from './tasks';
@@ -158,15 +158,17 @@ export default defineSimulation({
     let qTries = 0;
     /** Zeit seit dem letzten Schritt beim Abspielen. */
     let wait = 0;
+    /** Weiter oder Abspielen im verdeckten Zustand versucht. */
+    let held = false;
     const score = { right: 0, total: 0, streak: 0 };
 
     /** Aufgabenlink (`_hide=1`): Ergebnisse erst nach „Aufdecken“ zeigen. */
     const veiled = () => ctx.isHidden('res');
-    const life = () => lifeState(p.mu as PatternId, p.ra as Edge, Number(p.n), veiled());
-    const rule = () => ruleState(p.nb, p.gb, p.gs, Number(p.rn), veiled());
-    const own = () => drawState(p.mz, Number(p.zn), veiled());
-    const line = () => lineState(Number(p.rr), p.ls as LineStart, Number(p.ln), veiled());
-    const road = () => roadState(Number(p.sd), Number(p.st), veiled());
+    const life = () => ({ ...lifeState(p.mu as PatternId, p.ra as Edge, Number(p.n), veiled()), held });
+    const rule = () => ({ ...ruleState(p.nb, p.gb, p.gs, Number(p.rn), veiled()), held });
+    const own = () => ({ ...drawState(p.mz, Number(p.zn), veiled()), held });
+    const line = () => ({ ...lineState(Number(p.rr), p.ls as LineStart, Number(p.ln), veiled()), held });
+    const road = () => ({ ...roadState(Number(p.sd), Number(p.st), veiled()), held });
 
     /** Meldung der aktuellen Ansicht (auch für Bildschirmleser). */
     function message(): string {
@@ -188,6 +190,7 @@ export default defineSimulation({
 
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
+      held = false;
       const n = Number(id.replace(/^\D+/, ''));
       switch (mode()) {
         case 'leben':
@@ -255,21 +258,24 @@ export default defineSimulation({
       switch (mode()) {
         case 'leben': {
           const s = life();
-          return tr('resLeben', { n: s.n, k: alive(s.list[s.n]!) });
+          const k = alive(s.list[s.n]!);
+          return tr(k === 1 ? 'resLeben1' : 'resLeben', { n: s.n, k });
         }
         case 'regel':
           return tr('resRegel', { s: tr(rule().next ? 'on' : 'off') });
         case 'zeichnen': {
           const s = own();
-          return tr('resLeben', { n: s.n, k: s.list[s.n]!.size });
+          const k = s.list[s.n]!.size;
+          return tr(k === 1 ? 'resLeben1' : 'resLeben', { n: s.n, k });
         }
         case 'reihe': {
           const s = line();
-          return tr('resReihe', { n: s.n, k: s.rows[s.n]!.reduce((a, b) => a + b, 0) });
+          const k = s.rows[s.n]!.reduce((a, b) => a + b, 0);
+          return tr(k === 1 ? 'resReihe1' : 'resReihe', { n: s.n, k });
         }
         case 'stau': {
           const s = road();
-          return tr('resStau', { g: s.go, c: s.cars });
+          return roadResult(tv, s);
         }
         default:
           return null;
@@ -287,6 +293,7 @@ export default defineSimulation({
     return {
       update(changed, src) {
         const first = src === 'init' || src === 'replace';
+        held = false;
         if (src === 'input') {
           if (changed.has('mu') && !changed.has('n')) ctx.set({ n: 0 });
           if (changed.has('sd') && !changed.has('st')) ctx.set({ st: 0 });
@@ -310,15 +317,26 @@ export default defineSimulation({
           ctx.set({ mz: '0'.repeat(14), zn: 0 });
         } else {
           ctx.clock.pause();
-          forward(id === 'restart' ? 0 : id === 'five' ? 5 : 1);
+          // Verdeckt nicht weiter: Jeder Schritt ändert, was beim Aufdecken steht
+          held = id !== 'restart' && veiled();
+          if (!held) forward(id === 'restart' ? 0 : id === 'five' ? 5 : 1);
           ctx.announce(message());
         }
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        held = false;
+        refresh();
+      },
       tick(dt) {
         const c = COUNTER[mode()];
         if (!c) return ctx.clock.pause();
+        if (veiled()) {
+          held = true;
+          ctx.clock.pause();
+          ctx.announce(message());
+          return refresh();
+        }
         // Am Ende beginnt „Abspielen“ von vorn
         if (Number(p[c.key]) >= c.max && wait === 0) forward(0);
         wait += Math.min(dt, 0.3);

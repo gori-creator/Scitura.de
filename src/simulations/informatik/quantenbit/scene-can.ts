@@ -45,6 +45,9 @@ export function searchNumbers(exp: number): { n: number; average: number; worst:
   return { n, average: classicalAverage(n), worst: n, grover: groverCalls(n) };
 }
 
+/** „Nach 100 Gattern: 36,6 % der Durchläufe ohne Fehler.“ */
+export const noiseLine = (v: Tv, s: CanState): string => v.tr('kNoiseAt', { m: s.gates, s: pct(v, cleanShare(s.error / 100, s.gates)) });
+
 export function canMessage(v: Tv, s: CanState): Message {
   if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
   if (s.topic === 'amp') return { text: `${v.tr('kAmpText', { c: countText(v, s.qubits) })} ${v.tr('kBitText', { n: s.qubits })}`, tone: 'info' };
@@ -171,7 +174,7 @@ function drawNoise(v: View, r: Rect, y: number, s: CanState): number {
   }
   y += h + 6;
   if (!s.hidden) {
-    y += paragraph(v, v.tr('kNoiseAt', { m: s.gates, s: pct(v, cleanShare(p, s.gates)) }), 10, y, bw - 4, { size: 14, weight: 700 });
+    y += paragraph(v, noiseLine(v, s), 10, y, bw - 4, { size: 14, weight: 700 });
     y += paragraph(v, v.tr('kNoiseHalf', { h: v.fmt.num(halfLife(p), 0) }), 10, y, bw - 4, { size: 13 }) + 6;
   }
   return y;

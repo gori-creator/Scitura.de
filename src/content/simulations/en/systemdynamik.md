@@ -41,7 +41,7 @@ After 5 minutes there are 45 l. You can also calculate: 20 + 5 · (8 − 3) = 45
 
 **Inflow equal to outflow** does not mean that nothing flows. With 100 l, 12 l/min inflow and 12 l/min outflow, water streams through all the time. Still the level stays at 100 l. This is called a **steady state**.
 
-**Outflow as a share.** The outflow can also depend on the stock, for example 10 % per minute. The fuller the tank, the more runs out. With 20 l and 8 l/min inflow you calculate: 20 + 8 − 2 = 26, then 26 + 8 − 2.6 = 31.4, then 31.4 + 8 − 3.14 = 36.26 litres. The level rises more and more slowly. At 80 l the outflow is 10 % of 80, exactly 8 l/min. There it stops.
+**Outflow as a share.** The outflow can also depend on the stock, for example 10% per minute. The fuller the tank, the more runs out. With 20 l and 8 l/min inflow you calculate: 20 + 8 − 2 = 26, then 26 + 8 − 2.6 = 31.4, then 31.4 + 8 − 3.14 = 36.26 litres. The level rises more and more slowly. At 80 l the outflow is 10% of 80, exactly 8 l/min. There it stops.
 
 The tank holds 200 litres. It cannot get emptier than empty, and above 200 litres it overflows.
 
@@ -61,11 +61,11 @@ The simulation shows three systems. For each you can set the share per step.
 | Tea | share of the gap to 20 °C | balancing | 90 °C |
 | Rumour | share of the stock times the free share | first reinforcing, then balancing | 10 of 500 people |
 
-With 20 % per year, 100 rabbits become 120, 144, 172.8, 207.36. The steps get bigger and bigger. After 20 years there would be about 3834. The comparison curve without feedback, only 20 more every year, reaches 500. The display rounds to whole rabbits, the calculation keeps the decimals.
+With 20% per year, 100 rabbits become 120, 144, 172.8, 207.36. The steps get bigger and bigger. After 20 years there would be about 3834. The comparison curve without feedback, only 20 more every year, reaches 500. The display rounds to whole rabbits, the calculation keeps the decimals.
 
-For tea with 20 % per minute: 90, 76, 64.8, 55.8. The steps get smaller and smaller, the tea approaches 20 °C. Without feedback it would lose 14 °C every minute. After 20 minutes that would be −190 °C. That is impossible.
+For tea with 20% per minute: 90, 76, 64.8, 55.8. The steps get smaller and smaller, the tea approaches 20 °C. Without feedback it would lose 14 °C every minute. After 20 minutes that would be −190 °C. That is impossible.
 
-For the rumour with 50 % per day, the increase is largest from day 9 to day 10 (from about 249 to 311 people). After that it gets slower, because fewer and fewer people have not heard it yet.
+For the rumour with 50% per day, the increase is largest from day 9 to day 10 (from about 249 to 311 people). After that it gets slower, because fewer and fewer people have not heard it yet.
 
 [Rabbits](?mode=rueck&sy=kaninchen&rt=20&rn=10) · [Tea](?mode=rueck&sy=tee&rt=20&rn=10) · [Rumour](?mode=rueck&sy=geruecht&rt=50&rn=14)
 
@@ -73,14 +73,14 @@ For the rumour with 50 % per day, the increase is largest from day 9 to day 10 (
 
 A computer cannot let time flow. It calculates in steps. In the **Euler method**, each step uses the flow from the beginning of the step, even though it really changes during the step.
 
-For tea, the temperature drops every minute by 15 % of the gap to 20 °C. With Δt = 5 minutes you calculate like this:
+For tea, the temperature drops every minute by 15% of the gap to 20 °C. With Δt = 5 minutes you calculate like this:
 
 | Step | gap | flow per minute | change in 5 min | temperature after |
 |---|---|---|---|---|
 | Start | 70 | | | 90 |
-| 1 | 70 | 15 % of 70 = 10.5 | −52.5 | 37.5 |
-| 2 | 17.5 | 15 % of 17.5 = 2.625 | −13.125 | 24.4 |
-| 3 | 4.375 | 15 % of 4.375 ≈ 0.66 | −3.28 | 21.1 |
+| 1 | 70 | 15% of 70 = 10.5 | −52.5 | 37.5 |
+| 2 | 17.5 | 15% of 17.5 = 2.625 | −13.125 | 24.4 |
+| 3 | 4.375 | 15% of 4.375 ≈ 0.66 | −3.28 | 21.1 |
 
 But the exact value after 5 minutes is about 53.1 °C. The computer is off by about 15.6 °C, because for 5 minutes it pretends the tea is still very hot.
 
@@ -99,7 +99,7 @@ With 10 minutes the tea is colder than the room. With 15 minutes it is hotter th
 
 Smaller steps are more exact but need more calculations. For 60 minutes there are 120 steps with Δt = 0.5, but only 4 with Δt = 15.
 
-In this view you can also choose bacteria. They grow by 5 % per minute. After 30 minutes there are exactly 448. With Δt = 15 minutes the computer only gets 306.
+In this view you can also choose bacteria. They grow by 5% per minute. After 30 minutes there are exactly 448. With Δt = 15 minutes the computer only gets 306.
 
 [Δt = 1](?mode=schritt&es=tee&dt=1) · [Δt = 5](?mode=schritt&es=tee&dt=5) · [Δt = 15](?mode=schritt&es=tee&dt=15) · [Bacteria](?mode=schritt&es=bakterien&dt=15)
 
@@ -114,7 +114,7 @@ The formula of the flow determines the shape of the curve. B is the stock, r the
 | limited | r · (L − B) | steep at first, then flatter up to L | a drink warming up in a warm room | 592 |
 | logistic | r · B · (1 − B/L) | S-shaped | fish in a pond | 497 |
 
-The last column is for start 50, r = 10 (or 10 %) and L = 600. The start has doubled in year 5 (linear), year 8 (exponential) and year 9 (logistic). In limited growth this already happens in the first year.
+The last column is for start 50, r = 10 (or 10%) and L = 600. The start has doubled in year 5 (linear), year 8 (exponential) and year 9 (logistic). In limited growth this already happens in the first year.
 
 In logistic growth the increase is largest in year 26, at a stock of about 306. That is close to half the limit. In the view you see the bars “increase per year” below. You can also double the start, the rate or the limit and compare both curves.
 
@@ -126,7 +126,7 @@ The simulation calculates all four kinds step by step, year by year. The maths s
 
 The view shows measured data for tub, tea, bacteria, fish or reservoir. The numbers for each kind are fixed. You only decide on the **kind** of flow: **none**, **fixed** (always the same amount) or **share** (a part of the stock). For the outflow there are also **gap** (a part of the gap to a fixed value, such as room temperature) and **crowding** (share · stock² / limit). Share as inflow and crowding as outflow give logistic growth.
 
-This is how you proceed: look at the shape of the data. Think about which flows fit the situation. Try it out and read the **deviation**. It is the mean distance, measured against the range of the data. Up to 4 % the model counts as fitting.
+This is how you proceed: look at the shape of the data. Think about which flows fit the situation. Try it out and read the **deviation**. It is the mean distance, measured against the range of the data. Up to 4% the model counts as fitting.
 
 A model can almost fit and still be built wrongly. And a fitting model is **not proven**. It only explains the measured time well. Outside it, it can fail.
 
@@ -208,7 +208,7 @@ The level stays at **100 l**. Still, 60 l flow through in 5 minutes.
 
 </details>
 
-**4. Rabbits.** 100 rabbits, 20 % increase every year. About how many are there after 5 years? And without feedback? [Go to the task](?mode=rueck&sy=kaninchen&rt=20&rn=5&_hide=1)
+**4. Rabbits.** 100 rabbits, 20% increase every year. About how many are there after 5 years? And without feedback? [Go to the task](?mode=rueck&sy=kaninchen&rt=20&rn=5&_hide=1)
 
 <details><summary>Solution</summary>
 
@@ -216,7 +216,7 @@ The level stays at **100 l**. Still, 60 l flow through in 5 minutes.
 
 </details>
 
-**5. Guess first, then reveal.** The tea has 90 °C and drops every minute by 20 % of the gap to 20 °C. How warm is it after 5 minutes? Which feedback is this? [Go to the task](?mode=rueck&sy=tee&rt=20&rn=5&_hide=1)
+**5. Guess first, then reveal.** The tea has 90 °C and drops every minute by 20% of the gap to 20 °C. How warm is it after 5 minutes? Which feedback is this? [Go to the task](?mode=rueck&sy=tee&rt=20&rn=5&_hide=1)
 
 <details><summary>Solution</summary>
 
@@ -226,7 +226,7 @@ The gap is 70 · 0.8⁵ ≈ 22.9. The tea has about **42.9 °C**. The feedback i
 
 **Advanced level**
 
-**6. Two Euler steps.** Tea at 90 °C, room 20 °C, 15 % per minute, Δt = 5 minutes. Calculate two steps by hand. Compare with the exact value after 10 minutes (35.6 °C). [Go to the task](?mode=schritt&es=tee&dt=5&_hide=1)
+**6. Two Euler steps.** Tea at 90 °C, room 20 °C, 15% per minute, Δt = 5 minutes. Calculate two steps by hand. Compare with the exact value after 10 minutes (35.6 °C). [Go to the task](?mode=schritt&es=tee&dt=5&_hide=1)
 
 <details><summary>Solution</summary>
 
@@ -242,11 +242,11 @@ The first step: 90 − 0.15 · 70 · 15 = −67.5 °C. The second: −67.5 + 0.1
 
 </details>
 
-**8. Balance.** Inflow 9 l/min, every minute 15 % of the stock flows out. At how many litres does the level stay the same? [Go to the task](?mode=bestand&b0=0&zu=9&af=anteil&ab=15&n=30&_hide=1)
+**8. Balance.** Inflow 9 l/min, every minute 15% of the stock flows out. At how many litres does the level stay the same? [Go to the task](?mode=bestand&b0=0&zu=9&af=anteil&ab=15&n=30&_hide=1)
 
 <details><summary>Solution</summary>
 
-Outflow = inflow: 15 % of B is 9 l, so B = 9 ÷ 0.15 = **60 l**. After 30 minutes the level is already almost there (about 59.5 l).
+Outflow = inflow: 15% of B is 9 l, so B = 9 ÷ 0.15 = **60 l**. After 30 minutes the level is already almost there (about 59.5 l).
 
 </details>
 
@@ -254,11 +254,11 @@ Outflow = inflow: 15 % of B is 9 l, so B = 9 ÷ 0.15 = **60 l**. After 30 minute
 
 <details><summary>Solution</summary>
 
-**No inflow, outflow by gap** to 20 °C. The deviation is about 0.6 %. A fixed outflow would give a straight line and is off by about 13 %.
+**No inflow, outflow by gap** to 20 °C. The deviation is about 0.6%. A fixed outflow would give a straight line and is off by about 13%.
 
 </details>
 
-**10. Limit or rate?** Logistic growth with start 20, rate 25 % and limit 600. What changes after 40 years if the limit is doubled? And if the rate is doubled instead? [Limit doubled](?mode=wachstum&wm=logi&w0=20&wr=25&wk=600&wv=grenze&_hide=1) · [Rate doubled](?mode=wachstum&wm=logi&w0=20&wr=25&wk=600&wv=rate&_hide=1)
+**10. Limit or rate?** Logistic growth with start 20, rate 25% and limit 600. What changes after 40 years if the limit is doubled? And if the rate is doubled instead? [Limit doubled](?mode=wachstum&wm=logi&w0=20&wr=25&wk=600&wv=grenze&_hide=1) · [Rate doubled](?mode=wachstum&wm=logi&w0=20&wr=25&wk=600&wv=rate&_hide=1)
 
 <details><summary>Solution</summary>
 

@@ -9,6 +9,11 @@ export interface Message {
   text: string;
   tone: Tone;
 }
+/** „=“, oder „≈“, wenn die gerundeten Zahlen einer Rechnung nicht genau aufgehen. */
+export function equals(parts: readonly number[], sum: number, digits: number): string {
+  const round = (x: number) => Math.round(x * 10 ** digits);
+  return parts.reduce((n, x) => n + Math.sign(x) * round(Math.abs(x)), 0) === round(sum) ? '=' : '≈';
+}
 type HasTheme = Pick<View, 'th'>;
 export const mainColor = (v: HasTheme): string => v.th.series[0]!;
 export const badColor = (v: HasTheme): string => v.th.series[1]!;

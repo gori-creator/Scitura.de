@@ -14,6 +14,7 @@ export interface HourState extends Hour {
 export function hourMessage(v: Tv, s: HourState): Message {
   if (s.hidden) return { text: v.tr('hAsk'), tone: 'info' };
   if (s.parts.net === null) return { text: v.tr('hNoValue'), tone: 'no' };
+  if (s.total === 0) return { text: v.tr('hZero'), tone: 'info' };
   const p = v.fmt.num((100 * (s.parts[s.biggest] ?? 0)) / s.total, 0);
   const vars = { p, g: gText(v, s.total) };
   if (s.net === 'g3' && s.biggest === 'net') return { text: v.tr('hOld', vars), tone: 'no' };

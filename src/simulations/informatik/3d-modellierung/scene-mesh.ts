@@ -15,7 +15,7 @@ export interface MeshState extends MeshInfo {
 }
 export const meshView = meshInfo;
 /** Dateigröße mit passender Einheit. */
-export const bytesText = (v: Tv, n: number): string => (n < 1000 ? `${v.fmt.num(n, 0)} Byte` : `${v.fmt.num(n / 1000, 1)} kB`);
+export const bytesText = (v: Tv, n: number): string => (n < 1000 ? v.tr('nBytes', { n: v.fmt.num(n, 0) }) : `${v.fmt.num(n / 1000, 1)} kB`);
 export function meshMessage(v: Tv, s: MeshState): Message {
   if (s.hidden) return { text: v.tr(s.kind === 'quader' ? 'nAskBox' : 'nAsk', { n: s.n }), tone: 'info' };
   if (s.open.length) return { text: v.tr('nOpen', { n: s.open.length }), tone: 'no' };
@@ -44,7 +44,7 @@ export function drawMesh(v: View, r: Rect, s: MeshState): Rect {
     [v.tr('nCorners'), q(v.fmt.num(s.corners, 0))],
     [v.tr('nVolume'), q(`${v.fmt.num(s.volume / 1000, 1)} cm³`)],
     [v.tr('nReal'), `${v.fmt.num(s.real / 1000, 1)} cm³`],
-    [v.tr('nMissing'), q(`${v.fmt.num(s.missing, 1)} %`)],
+    [v.tr('nMissing'), q(`${v.fmt.num(s.missing, 1)}${v.lang === 'de' ? ' %' : '%'}`)],
     [v.tr('nFile'), q(bytesText(v, s.bytes))],
   ];
   const p: Rect = wide ? { x: r.w - 286, y: top + 6, w: 278, h: 0 } : { x: 12, y: box.y + box.h + 6, w: r.w - 24, h: 0 };

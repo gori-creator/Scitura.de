@@ -257,12 +257,12 @@ function kindScale(rand: Rand, round: number): Draft {
   const v = between(rand, 2, 12);
   if (round % 2 === 0)
     return {
-      question: txt(`Ein Modell braucht ${v} cm³ Kunststoff. Du vergrößerst alle Maße auf das ${k}-Fache. Wie viele cm³ sind es dann?`, `A model needs ${v} cm³ of plastic. You enlarge all sizes ${k} times. How many cm³ is it then?`),
+      question: txt(`Ein Modell braucht ${v} cm³ Kunststoff. Du vergrößerst alle Maße auf das ${k}-Fache. Wie viele cm³ sind es dann?`, `A model needs ${v} cm³ of plastic. You enlarge all sizes by a factor of ${k}. How many cm³ is it then?`),
       answer: v * k ** 3,
       solution: txt(`${k} · ${k} · ${k} = ${k ** 3}, also ${v} · ${k ** 3} = ${v * k ** 3} cm³`, `${k} · ${k} · ${k} = ${k ** 3}, so ${v} · ${k ** 3} = ${v * k ** 3} cm³`),
     };
   return {
-    question: txt(`Nur die Höhe eines Quaders wird auf das ${k}-Fache gestreckt. Er hatte ${v * 5} cm³. Wie viele cm³ hat er jetzt?`, `Only the height of a box is stretched ${k} times. It had ${v * 5} cm³. How many cm³ does it have now?`),
+    question: txt(`Nur die Höhe eines Quaders wird auf das ${k}-Fache gestreckt. Er hatte ${v * 5} cm³. Wie viele cm³ hat er jetzt?`, `Only the height of a box is stretched by a factor of ${k}. It had ${v * 5} cm³. How many cm³ does it have now?`),
     answer: v * 5 * k,
     solution: txt(`Nur eine Richtung ändert sich: ${v * 5} · ${k} = ${v * 5 * k} cm³`, `Only one direction changes: ${v * 5} · ${k} = ${v * 5 * k} cm³`),
   };

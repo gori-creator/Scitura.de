@@ -29,7 +29,7 @@ With the slider **Electricity mix** you calculate with 344 g (estimate for 2025)
 
 ## One hour of streaming
 
-The data pass up to four stations: data centre, data network, Wi-Fi router and your device. On the mobile network you need no router.
+The data pass through up to four stations: data centre, data network, Wi-Fi router and your device. On the mobile network you need no router.
 
 Here is a film on the television over VDSL in HD (2 GB per hour). Network and data centre come from the German Environment Agency (UBA), the electricity mix is 344 g:
 
@@ -111,7 +111,7 @@ The largest item of the average is the television: 223 kg a year at 344 g. In co
 | cutting mobile internet from 5 to 2 GB a month | 3 kg |
 | deleting 10 GB in the cloud | 0.9 kg |
 
-So: use things longer, repair them, buy used and get fewer devices. This does far more than deleting e-mails. Nobody needs to feel guilty. It helps to know where an effort pays off. Manufacturers, politics and power producers decide a lot too.
+So: use things longer, repair them, buy used and get fewer devices. This does far more than deleting e-mails. Nobody needs to feel guilty. It helps to know where an effort pays off. Manufacturers, politicians and power producers decide a lot too.
 
 [Average of the study](?mode=jahr&mx=468&jw=tv) · [Intensive use](?mode=jahr&jd=tv1,4,6;dt1,4,5;lt1,4,5;tb1,1,4;hy1,24,1.5;ko1,2,5;sa1,1,3;ro1,24,7;la10,0,5;io5,0,2;st4;vk2;mu2;mo15;cl250&jw=st&mx=468) · [Few devices, used for long](?mode=jahr&jd=lt1,2,8;hy1,24,5;ro1,24,10;fn60;mo2;cl10&jw=hy)
 
@@ -133,7 +133,7 @@ Ask about every number:
 3. **How** was it calculated, and what is only assumed?
 4. **Who** published it, and why?
 
-[Environment Agency](?mode=stunde&hd=tv&hn=vdsl&hs=uba&mx=468) · [Öko-Institut](?mode=stunde&hd=tv&hn=vdsl&hs=oeko&mx=468) · [Öko-Institut with 5G](?mode=stunde&hd=tv&hn=g5&hs=oeko)
+[German Environment Agency](?mode=stunde&hd=tv&hn=vdsl&hs=uba&mx=468) · [Öko-Institut](?mode=stunde&hd=tv&hn=vdsl&hs=oeko&mx=468) · [Öko-Institut with 5G](?mode=stunde&hd=tv&hn=g5&hs=oeko)
 
 ## Limits and going further
 
