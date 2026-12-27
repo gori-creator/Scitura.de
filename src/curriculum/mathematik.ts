@@ -1168,14 +1168,14 @@ export const mathematik: Subject = {
             slug: L('sinusfunktion', 'sine-function'),
             title: L('Allgemeine Sinusfunktion', 'General sine function'),
             summary: L(
-              'Verändere Amplitude, Periode und Verschiebung einer Sinuskurve mit Reglern oder durch Ziehen, bau sie Schritt für Schritt aus sin x auf und triff vorgegebene Kurven im Spiel.',
-              'Change the amplitude, period and shift of a sine curve with sliders or by dragging, build it step by step from sin x and match given curves in a game.',
+              'Amplitude, Periode und Verschiebung einer Sinuskurve verändern und anwenden: Riesenrad, Tageslänge, Ebbe und Flut, Term aus dem Graphen, Gleichungen lösen und Übungen.',
+              'Change amplitude, period and shift of a sine curve and apply it: Ferris wheel, day length, tides, finding the term from a graph, solving equations and practice.',
             ),
             grades: [10, 11],
             kmk: ['M-L3', 'M-K3', 'M-K4'],
             keywords: L(
-              ['Sinus', 'Kosinus', 'Amplitude', 'Periode', 'Phasenverschiebung', 'Schwingung', 'Bogenmaß'],
-              ['sine', 'cosine', 'amplitude', 'period', 'phase shift', 'oscillation', 'radians'],
+              ['Sinus', 'Kosinus', 'Amplitude', 'Periode', 'Phasenverschiebung', 'Schwingung', 'Bogenmaß', 'Riesenrad', 'Tageslänge', 'Gezeiten', 'Ebbe und Flut', 'trigonometrische Gleichung'],
+              ['sine', 'cosine', 'amplitude', 'period', 'phase shift', 'oscillation', 'radians', 'Ferris wheel', 'day length', 'tides', 'trigonometric equation'],
             ),
             thumb: 'sine',
           },

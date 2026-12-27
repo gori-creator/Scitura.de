@@ -1,14 +1,35 @@
-import { defineSimulation, ease, formatPiFraction, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, term, Tween, withAlpha, type Rect } from '../../../sim-core';
-import { drawCards, keep, splitLayout, type Card, type Row } from './cards';
+import { defineSimulation, ease, formatPiFraction, Plot, prefersReducedMotion, roundRect, seededRandom, Surface, TaskSheet, term, Tween, withAlpha, type Rect } from '../../../sim-core';
+import { drawCards, isWide, keep, splitLayout, type Card, type Row } from './cards';
 import { drawMinis, drawWheel, wheelFits, type Mini } from './scene';
-import { DEFAULT_VIEW, evaluate, firstPeakOffset, fitView, maxDifference, period, PI_TWELFTH, range, stageParams, targetCurve, type SineParams, type TargetCurve } from './model';
+import {
+  clockText, dayFit, dayLength, DEFAULT_VIEW, evaluate, firstPeakOffset, fitView, maxDifference, period, PI_TWELFTH, range, readCurve, solveSine, stageParams, targetCurve,
+  tideParams, tideWindows, wheelParams, YEAR, type Entry, type SineParams, type TargetCurve,
+} from './model';
+import { dateText, drawDayView, fitTerm } from './scene-day';
+import { drawSketch } from './scene-quiz';
+import { angle, drawSolveView } from './scene-solve';
+import { drawReadView, readTerm } from './scene-read';
+import { drawTideView, tideTerm } from './scene-tide';
+import { drawWheelView, wheelTerm } from './scene-wheel';
+import { SIM_STRINGS } from './strings';
+import { checkTask, makeTask, type Task, type Verdict } from './tasks';
+import { times, type View } from './ui';
 
 const L = (de: string, en: string) => ({ de, en });
 
 const piDisplay = (twelfths: number) => formatPiFraction(twelfths * PI_TWELFTH) ?? '';
 
+type Values = Record<string, unknown>;
+/** Die drei Ansichten mit dem großen Koordinatensystem. */
+const isClassic = (v: Values) => v.mode === 'free' || v.mode === 'build' || v.mode === 'match';
+const is = (mode: string) => (v: Values) => v.mode === mode;
 /** Werte sichtbar? Im Aufgabenmodus (`info=0`) sind die Regler ausgeblendet, sonst wäre die Lösung ablesbar. */
-const shown = (v: Record<string, unknown>) => v.info !== false;
+const shown = (v: Values) => isClassic(v) && v.info !== false;
+const SOLVE_RANGE: Record<string, [number, number]> = { '0': [0, 2 * Math.PI], sym: [-2 * Math.PI, 2 * Math.PI], '4': [0, 4 * Math.PI] };
+/** Abspielgeschwindigkeit: Tage bzw. Stunden je Sekunde; das Rad dreht sich in 12 s einmal. */
+const DAYS_PER_SECOND = 30;
+const HOURS_PER_SECOND = 1.5;
+const TURN_SECONDS = 12;
 
 /**
  * Allgemeine Sinusfunktion f(x) = a · sin(b(x − c)) + d (oder mit Kosinus).
@@ -20,6 +41,8 @@ const shown = (v: Record<string, unknown>) => v.info !== false;
 export default defineSimulation({
   id: 'sinusfunktion',
   dragHint: true,
+  animated: true,
+  animatedIf: (v) => v.mode === 'wheel' || v.mode === 'day' || v.mode === 'tide',
   // Am Handy hochkant: Graph oben, Karten darunter
   layout: { aspect: 1.6, aspectNarrow: 0.56 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
@@ -32,6 +55,12 @@ export default defineSimulation({
         { value: 'free', label: L('Frei einstellen', 'Free adjustment') },
         { value: 'build', label: L('Schritt für Schritt aufbauen', 'Build up step by step') },
         { value: 'match', label: L('Spiel: Kurve treffen', 'Game: match the curve') },
+        { value: 'wheel', label: L('Riesenrad', 'Ferris wheel') },
+        { value: 'day', label: L('Tageslänge', 'Day length') },
+        { value: 'tide', label: L('Ebbe und Flut', 'High and low tide') },
+        { value: 'read', label: L('Term aus dem Graphen', 'Term from the graph') },
+        { value: 'solve', label: L('Gleichung lösen', 'Solve an equation') },
+        { value: 'quiz', label: L('Üben', 'Practice') },
       ],
       default: 'free',
     },
@@ -46,6 +75,7 @@ export default defineSimulation({
         { value: 'cos', label: L('Kosinus', 'Cosine') },
       ],
       default: 'sin',
+      visibleIf: isClassic,
     },
     {
       key: 'a',
@@ -94,6 +124,7 @@ export default defineSimulation({
       key: 'notation',
       type: 'choice',
       group: 'view',
+      visibleIf: isClassic,
       label: L('Schreibweise', 'Notation'),
       options: [
         { value: 'minus', label: L('a · sin(b(x − c)) + d', 'a · sin(b(x − c)) + d') },
@@ -105,30 +136,117 @@ export default defineSimulation({
         'With “x + c”, a positive c shifts the graph to the left.',
       ),
     },
-    { key: 'piAxis', type: 'boolean', group: 'view', label: L('x-Achse in Vielfachen von π', 'x-axis in multiples of π'), default: true },
-    { key: 'compare', type: 'boolean', group: 'view', label: L('Grundfunktion zum Vergleich', 'Base function for comparison'), default: true },
-    { key: 'period', type: 'boolean', group: 'view', label: L('Periode markieren', 'Mark the period'), default: true },
-    { key: 'midline', type: 'boolean', group: 'view', label: L('Mittellinie und Amplitude', 'Midline and amplitude'), default: true },
-    { key: 'grid', type: 'boolean', group: 'view', label: L('Gitternetz', 'Grid'), default: true },
+    { key: 'piAxis', type: 'boolean', group: 'view', visibleIf: isClassic, label: L('x-Achse in Vielfachen von π', 'x-axis in multiples of π'), default: true },
+    { key: 'compare', type: 'boolean', group: 'view', visibleIf: isClassic, label: L('Grundfunktion zum Vergleich', 'Base function for comparison'), default: true },
+    { key: 'period', type: 'boolean', group: 'view', visibleIf: isClassic, label: L('Periode markieren', 'Mark the period'), default: true },
+    { key: 'midline', type: 'boolean', group: 'view', visibleIf: isClassic, label: L('Mittellinie und Amplitude', 'Midline and amplitude'), default: true },
+    { key: 'grid', type: 'boolean', group: 'view', visibleIf: isClassic, label: L('Gitternetz', 'Grid'), default: true },
     {
       key: 'info',
       type: 'boolean',
       group: 'view',
       label: L('Werte und Hilfslinien zeigen', 'Show values and guides'),
+      visibleIf: (v) => v.mode !== 'quiz',
       help: L(
         'Aus: Aufgabenmodus – Regler, Hilfslinien und Ergebnisse sind verdeckt, die Parameter werden am Graphen abgelesen.',
         'Off: exercise mode – sliders, guides and results are hidden; read the parameters off the graph.',
       ),
       default: true,
     },
+    { key: 'wr', type: 'number', label: L('Radius in m', 'Radius in m'), min: 5, max: 60, step: 1, default: 20, visibleIf: is('wheel') },
+    { key: 'wh', type: 'number', label: L('Nabenhöhe in m', 'Hub height in m'), min: 5, max: 70, step: 1, default: 22, visibleIf: is('wheel') },
+    { key: 'wp', type: 'number', label: L('Dauer einer Umdrehung in s', 'Time for one turn in s'), min: 30, max: 1800, step: 10, default: 120, visibleIf: is('wheel') },
+    {
+      key: 'wst',
+      type: 'choice',
+      label: L('Einstiegsstelle', 'Starting point'),
+      options: [
+        { value: 'b', label: L('unten', 'bottom') },
+        { value: 'r', label: L('rechts (aufwärts)', 'right (going up)') },
+        { value: 't', label: L('oben', 'top') },
+        { value: 'l', label: L('links (abwärts)', 'left (going down)') },
+      ],
+      default: 'b',
+      visibleIf: is('wheel'),
+    },
+    { key: 'wt', type: 'number', label: L('Zeit t in s', 'Time t in s'), min: 0, max: 3600, step: 1, default: 50, visibleIf: is('wheel') },
+    {
+      key: 'lat',
+      type: 'choice',
+      label: L('Geografische Breite', 'Latitude'),
+      options: [
+        { value: '0', label: L('0° (Äquator)', '0° (equator)') },
+        { value: '35', label: L('35° (wie Kreta)', '35° (like Crete)') },
+        { value: '48', label: L('48° (wie München)', '48° (like Munich)') },
+        { value: '54', label: L('54° (wie Kiel)', '54° (like Kiel)') },
+        { value: '65', label: L('65° (wie Nordisland)', '65° (like northern Iceland)') },
+      ],
+      default: '48',
+      visibleIf: is('day'),
+    },
+    { key: 'dy', type: 'number', label: L('Tag im Jahr', 'Day of the year'), min: 1, max: 365, step: 1, default: 172, visibleIf: is('day') },
+    { key: 'sf', type: 'boolean', label: L('Sinuskurve dazu', 'Add the sine curve'), default: true, visibleIf: is('day') },
+    { key: 'tm', type: 'number', label: L('Mittlere Wassertiefe in m', 'Mean water depth in m'), min: 3.5, max: 7, step: 0.5, default: 4.5, visibleIf: is('tide') },
+    { key: 'ta', type: 'number', label: L('Schwankung (Amplitude) in m', 'Variation (amplitude) in m'), min: 0.5, max: 3, step: 0.1, default: 2, visibleIf: is('tide') },
+    { key: 'tk', type: 'number', label: L('Nötige Tiefe in m', 'Depth needed in m'), min: 1, max: 9, step: 0.1, default: 5, visibleIf: is('tide') },
+    { key: 'tc', type: 'number', label: L('Ein Hochwasser um (Uhr)', 'A high water at (hour)'), min: 0, max: 12, step: 0.5, default: 4, visibleIf: is('tide') },
+    { key: 'tt', type: 'number', label: L('Uhrzeit', 'Time of day'), min: 0, max: 24, step: 0.1, default: 9, display: (v) => clockText(v), visibleIf: is('tide') },
+    { key: 'rk', type: 'number', label: L('Kurve Nr.', 'Curve no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: is('read') },
+    { key: 'rs', type: 'number', label: L('Schritt', 'Step'), min: 0, max: 5, step: 1, default: 0, visibleIf: is('read') },
+    { key: 'sk', type: 'number', label: L('Zahl k in sin x = k', 'Number k in sin x = k'), min: -1.2, max: 1.2, step: 0.05, default: 0.5, visibleIf: is('solve') },
+    {
+      key: 'iv',
+      type: 'choice',
+      label: L('Intervall', 'Interval'),
+      options: [
+        { value: '0', label: L('[0; 2π]', '[0, 2π]') },
+        { value: 'sym', label: L('[−2π; 2π]', '[−2π, 2π]') },
+        { value: '4', label: L('[0; 4π]', '[0, 4π]') },
+      ],
+      default: '0',
+      visibleIf: is('solve'),
+    },
+    { key: 'ss', type: 'number', label: L('Schritt', 'Step'), min: 0, max: 3, step: 1, default: 3, visibleIf: is('solve') },
+    {
+      key: 'nv',
+      type: 'choice',
+      label: L('Aufgaben', 'Tasks'),
+      options: [
+        { value: '1', label: L('Grundlagen', 'Basics') },
+        { value: '2', label: L('Erweitert', 'Advanced') },
+      ],
+      default: '1',
+      visibleIf: is('quiz'),
+    },
+    { key: 'an', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: is('quiz') },
+    { key: 'ans', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 30, placeholder: L('z. B. 2π/3 oder 2,09', 'e.g. 2π/3 or 2.09'), visibleIf: is('quiz') },
   ],
   hint: (v) => {
     if (v.mode === 'build') return L('Tipp: „Nächster Schritt“ zeigt nacheinander, was a, b, c und d mit dem Graphen machen.', 'Tip: “Next step” shows one after the other what a, b, c and d do to the graph.');
     if (v.mode === 'match') return L('Tipp: Lies Mittellinie, Amplitude, Periode und Verschiebung an der orangen Kurve ab und stell die Regler ein – oder zieh die Punkte.', 'Tip: Read the midline, amplitude, period and shift off the orange curve and set the sliders – or drag the points.');
-    return L('Tipp: Zieh den Hochpunkt, den Beginn oder das Ende der Periode.', 'Tip: Drag the maximum, the start or the end of the period.');
+    switch (v.mode) {
+      case 'wheel':
+        return L('Tipp: Drück „Abspielen“ und beobachte, wie die Kurve zur Gondel entsteht.', 'Tip: Press play and watch the curve grow with the cabin.');
+      case 'day':
+        return L('Tipp: Drück „Abspielen“. Bei welcher Breite passt die Sinuskurve am schlechtesten?', 'Tip: Press play. At which latitude does the sine curve fit worst?');
+      case 'tide':
+        return L('Tipp: Drück „Abspielen“ oder ändere die nötige Tiefe.', 'Tip: Press play or change the depth needed.');
+      case 'read':
+        return L('Tipp: Erst selbst rechnen, dann mit „Weiter“ vergleichen.', 'Tip: Work it out first, then compare using “Next”.');
+      case 'solve':
+        return L('Tipp: Schieb k auf 1, auf 0 und auf 1,2. Wie ändert sich die Anzahl der Lösungen?', 'Tip: Move k to 1, 0 and 1.2. How does the number of solutions change?');
+      case 'quiz':
+        return L('Tipp: Antworte per Antippen oder unter „Deine Antwort“ (π ist erlaubt) und tippe auf „Prüfen“.', 'Tip: Tap an answer or type it under “Your answer” (π is allowed), then tap “Check”.');
+      default:
+        return L('Tipp: Zieh den Hochpunkt, den Beginn oder das Ende der Periode.', 'Tip: Drag the maximum, the start or the end of the period.');
+    }
   },
   actions: [
-    { id: 'next', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'build' },
+    { id: 'back', label: L('Zurück', 'Back'), visibleIf: (v) => v.mode === 'read' || v.mode === 'solve' },
+    { id: 'next', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: (v) => v.mode === 'build' || v.mode === 'read' || v.mode === 'solve' },
+    { id: 'newr', label: L('Neue Kurve', 'New curve'), visibleIf: is('read') },
+    { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: is('quiz') },
+    { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: is('quiz') },
     { id: 'newc', label: L('Neue Kurve', 'New curve'), primary: true, visibleIf: (v) => v.mode === 'match' },
     { id: 'reveal', label: L('Lösung zeigen', 'Show solution'), visibleIf: (v) => v.mode === 'match' },
   ],
@@ -141,6 +259,9 @@ export default defineSimulation({
     { key: 'range', label: L('Wertemenge', 'Range'), spoiler: true },
     { key: 'stage', label: L('Schritt', 'Step') },
     { key: 'game', label: L('Spiel', 'Game') },
+    { key: 'res', label: L('Ergebnis', 'Result'), spoiler: true },
+    { key: 'task', label: L('Aufgabe', 'Task') },
+    { key: 'verdict', label: L('Rückmeldung', 'Feedback') },
   ],
   presets: [
     { id: 'base', label: L('Sinusfunktion', 'Sine function'), values: {} },
@@ -151,83 +272,31 @@ export default defineSimulation({
     { id: 'model', label: L('Modell: Tageslänge', 'Model: day length'), values: { piAxis: false, a: 3.8, b: 0.52, c: 2.7, d: 0.2, compare: false } },
     { id: 'build', label: L('Schritt für Schritt: 2 · sin(2(x − π/4)) + 1', 'Step by step: 2 · sin(2(x − π/4)) + 1'), values: { mode: 'build', step: 0, a: 2, b: 2, cPi: 3, d: 1 } },
     { id: 'match', label: L('Spiel: Kurve treffen', 'Game: match the curve'), values: { mode: 'match', q: 1 } },
+    { id: 'wheel', label: L('Riesenrad', 'Ferris wheel'), values: { mode: 'wheel' } },
+    { id: 'bigwheel', label: L('Großes Riesenrad (Start oben)', 'Big Ferris wheel (start at the top)'), values: { mode: 'wheel', wr: 60, wh: 68, wp: 600, wst: 't', wt: 180 } },
+    { id: 'day48', label: L('Tageslänge bei 48°', 'Day length at 48°'), values: { mode: 'day' } },
+    { id: 'day65', label: L('Tageslänge bei 65°', 'Day length at 65°'), values: { mode: 'day', lat: '65' } },
+    { id: 'day0', label: L('Tageslänge am Äquator', 'Day length at the equator'), values: { mode: 'day', lat: '0' } },
+    { id: 'tide', label: L('Ebbe und Flut im Hafen', 'Tides in the harbour'), values: { mode: 'tide' } },
+    { id: 'tidelow', label: L('Niedrigwasser: Boot sitzt auf', 'Low water: boat aground'), values: { mode: 'tide', tt: 10.2 } },
+    { id: 'read', label: L('Term aus dem Graphen', 'Term from the graph'), values: { mode: 'read' } },
+    { id: 'solve', label: L('sin x = 0,5 lösen', 'Solve sin x = 0.5'), values: { mode: 'solve' } },
+    { id: 'solve4', label: L('sin x = −0,8 in [−2π; 2π]', 'sin x = −0.8 on [−2π, 2π]'), values: { mode: 'solve', sk: -0.8, iv: 'sym' } },
+    { id: 'solvenone', label: L('Keine Lösung: sin x = 1,2', 'No solution: sin x = 1.2'), values: { mode: 'solve', sk: 1.2 } },
+    { id: 'quiz', label: L('Üben: Grundlagen', 'Practice: basics'), values: { mode: 'quiz', nv: '1', an: 1 } },
   ],
-  strings: {
-    de: {
-      canvas:
-        'Koordinatensystem mit dem Graphen von f(x) = a · sin(b(x − c)) + d (durchgezogen) und der Grundfunktion zum Vergleich (gestrichelt). Hilfslinien: Mittellinie y = d, senkrechte Strecke für die Amplitude |a| am Hochpunkt, Klammer für die Periode p. Ziehbare Punkte: Beginn der Periode (c | d), Hochpunkt und Ende der Periode.',
-      rangeSep: ';',
-      reflected: 'an der Mittellinie gespiegelt (a < 0)',
-      right: 'nach rechts',
-      left: 'nach links',
-      up: 'nach oben',
-      down: 'nach unten',
-      none: 'keine',
-      by: 'um',
-      xShift: 'in x-Richtung',
-      yShift: 'in y-Richtung',
-      st0: 'Schritt 0: die Grundfunktion',
-      st1: 'Schritt 1: Streckung in y-Richtung mit dem Faktor a = {a}',
-      st1neg: ' und Spiegelung an der x-Achse',
-      st2: 'Schritt 2: Streckung in x-Richtung – die Periode wird 2π / {b} = {p}',
-      st3: 'Schritt 3: Verschiebung in x-Richtung um {c} {dir}',
-      st4: 'Schritt 4: Verschiebung in y-Richtung um {d} {dir}',
-      stNone: ' – hier ändert sich nichts',
-      matchTask: 'Kurve {q}: Stell die Regler so ein, dass deine blaue Kurve auf der orangen liegt.',
-      matchClose: 'Noch {e} daneben (größte Abweichung).',
-      matchOk: 'Getroffen! Die Kurven liegen aufeinander.',
-      matchSol: 'Lösung: {f}',
-      prevStep: 'vorheriger Schritt',
-      yourCurve: 'deine Kurve',
-      targetCurve: 'Ziel',
-      cardTerm: 'Funktionsterm', cardValues: 'Kenngrößen', cardWheel: 'Beispiel: Riesenrad', cardEffects: 'Was bewirken a, b, c, d?', cardStep: 'Aufbau', cardTask: 'Aufgabe: Kurve {q}', cardDiff: 'Abweichung', cardSolution: 'Lösung',
-      lblAmp: 'Amplitude', lblPeriod: 'Periode', lblShiftX: 'in x-Richtung', lblShiftY: 'in y-Richtung', lblRange: 'Wertemenge', readOff: 'Lies Amplitude, Periode und Verschiebung am Graphen ab.',
-      wheelText: 'Eine Gondel: Nabe in Höhe d = {d}, Radius |a| = {a}. Eine Umdrehung dauert eine Periode.', height: 'Höhe',
-      taskText: 'Stell die Regler so ein, dass deine Kurve auf dem Ziel liegt.', diffNote: 'größte Abweichung',
-      capStretch: 'gestreckt', capSquash: 'gestaucht', capMirror: 'gespiegelt', capA: 'Höhe', capShort: 'Periode kürzer', capLong: 'Periode länger', capB: 'Periodenlänge',
-      capRight: 'nach rechts', capLeft: 'nach links', capC: 'links/rechts', capUp: 'nach oben', capDown: 'nach unten', capD: 'oben/unten',
-    },
-    en: {
-      canvas:
-        'Coordinate system with the graph of f(x) = a · sin(b(x − c)) + d (solid) and the base function for comparison (dashed). Guides: midline y = d, vertical segment for the amplitude |a| at the maximum, bracket for the period p. Draggable points: start of the period (c, d), maximum and end of the period.',
-      rangeSep: ',',
-      reflected: 'reflected in the midline (a < 0)',
-      right: 'to the right',
-      left: 'to the left',
-      up: 'up',
-      down: 'down',
-      none: 'none',
-      by: 'by',
-      xShift: 'horizontally',
-      yShift: 'vertically',
-      st0: 'Step 0: the base function',
-      st1: 'Step 1: vertical stretch by the factor a = {a}',
-      st1neg: ' and reflection in the x-axis',
-      st2: 'Step 2: horizontal stretch – the period becomes 2π / {b} = {p}',
-      st3: 'Step 3: horizontal shift by {c} {dir}',
-      st4: 'Step 4: vertical shift by {d} {dir}',
-      stNone: ' – nothing changes here',
-      matchTask: 'Curve {q}: set the sliders so that your blue curve lies on the orange one.',
-      matchClose: 'Still {e} off (largest difference).',
-      matchOk: 'Got it! The curves lie on top of each other.',
-      matchSol: 'Solution: {f}',
-      prevStep: 'previous step',
-      yourCurve: 'your curve',
-      targetCurve: 'target',
-      cardTerm: 'Function term', cardValues: 'Key values', cardWheel: 'Example: Ferris wheel', cardEffects: 'What do a, b, c, d do?', cardStep: 'Build-up', cardTask: 'Task: curve {q}', cardDiff: 'Difference', cardSolution: 'Solution',
-      lblAmp: 'Amplitude', lblPeriod: 'Period', lblShiftX: 'horizontally', lblShiftY: 'vertically', lblRange: 'Range', readOff: 'Read amplitude, period and shift off the graph.',
-      wheelText: 'One cabin: hub at height d = {d}, radius |a| = {a}. One turn takes one period.', height: 'height',
-      taskText: 'Set the sliders so that your curve lies on the target.', diffNote: 'largest difference',
-      capStretch: 'stretched', capSquash: 'compressed', capMirror: 'mirrored', capA: 'height', capShort: 'shorter period', capLong: 'longer period', capB: 'period length',
-      capRight: 'to the right', capLeft: 'to the left', capC: 'left/right', capUp: 'up', capDown: 'down', capD: 'up/down',
-    },
-  },
+  strings: SIM_STRINGS,
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
     /** Graph links, Karten rechts; am Handy Graph oben, Karten darunter. */
     const regions = () => splitLayout(surface.width, surface.height, 0.48);
-    const plot = new Plot(surface, { x: DEFAULT_VIEW.x, y: DEFAULT_VIEW.y, xAxis: { pi: true }, region: () => regions().plot });
+    const plot = new Plot(surface, {
+      x: DEFAULT_VIEW.x,
+      y: DEFAULT_VIEW.y,
+      xAxis: { pi: true },
+      region: () => (isClassic(ctx.params) ? regions().plot : { x: -40, y: -40, w: 1, h: 1 }),
+    });
     const p = ctx.params;
     const fmt = ctx.fmt;
     const editable = () => !ctx.locked && p.info && p.mode !== 'build';
@@ -481,8 +550,171 @@ export default defineSimulation({
       plot.fn(f, { color, width });
     }
 
+    /* ---------- Neue Ansichten ---------- */
+
+    const lang = ctx.lang as 'de' | 'en';
+    const say = (de: string, en: string) => (lang === 'en' ? en : de);
+    /** Ist die Lösung verdeckt (Aufgabenmodus oder Werte ausgeschaltet)? */
+    const hiddenNow = () => ctx.hidden || !p.info;
+    /** Uhrstand, ab dem die Zeit seit dem letzten Einstellen zählt. */
+    let base = 0;
+    const elapsed = () => ctx.clock.time - base;
+    const wheelSp = () => wheelParams(p.wr, p.wh, p.wp, p.wst as Entry);
+    const wheelTime = () => {
+      const t = p.wt + (elapsed() * p.wp) / TURN_SECONDS;
+      return t <= 2 * p.wp + 1e-9 ? t : t % (2 * p.wp);
+    };
+    const dayNow = () => ((Math.floor(p.dy - 1 + elapsed() * DAYS_PER_SECOND) % YEAR) + YEAR) % YEAR + 1;
+    const tideSp = () => tideParams(p.tm, p.ta, p.tc);
+    const tideTime = () => {
+      const t = p.tt + elapsed() * HOURS_PER_SECOND;
+      return t <= 24 ? t : t % 24;
+    };
+
+    // ── Üben ──
+    let task: Task = makeTask(1, 1);
+    let verdict: Verdict | null = null;
+    let tries = 0;
+    const score = { right: 0, all: 0 };
+    const sheet = new TaskSheet(ctx, surface, (i) => {
+      ctx.set({ ans: String(i + 1) });
+      verdict = null;
+      updateReadouts();
+      ctx.requestRender();
+    });
+    function newTask(): void {
+      task = makeTask(p.an, p.nv === '2' ? 2 : 1);
+      verdict = null;
+      tries = 0;
+    }
+    function feedback(): string {
+      if (!verdict) return say('Antworte und tippe auf „Prüfen“.', 'Answer and tap “Check”.');
+      if (verdict.got === null) return say('Deine Antwort fehlt oder ist keine Zahl.', 'Your answer is missing or not a number.');
+      return verdict.ok ? say('Richtig!', 'Correct!') : say(`Noch nicht. Tipp: ${task.hint.de}`, `Not yet. Hint: ${task.hint.en}`);
+    }
+    function check(): void {
+      const solved = verdict?.ok === true;
+      verdict = checkTask(task, String(p.ans));
+      if (verdict.got !== null && !solved) {
+        // Punkte zählt nur der erste Versuch je Aufgabe
+        if (tries === 0 && score.all < 10) {
+          score.all++;
+          if (verdict.ok) score.right++;
+        }
+        tries++;
+      }
+      updateReadouts();
+      ctx.announce(feedback());
+      ctx.requestRender();
+    }
+
+    function updateReadouts(): void {
+      const mode = p.mode;
+      for (const key of ['res', 'task', 'verdict']) ctx.readout(key, null);
+      if (isClassic(p)) return;
+      for (const key of ['f', 'amplitude', 'period', 'shift', 'range', 'stage', 'game']) ctx.readout(key, null);
+      if (mode === 'wheel') {
+        const sp = wheelSp();
+        ctx.readout('f', times(wheelTerm(ctx, sp, p.wp), lang));
+        ctx.readout('res', `t = ${fmt.num(wheelTime(), 0)} s: h ≈ ${fmt.fixed(evaluate(sp, wheelTime()), 1)} m`);
+      } else if (mode === 'day') {
+        const lat = Number(p.lat);
+        ctx.readout('f', times(fitTerm(ctx, lat), lang));
+        const fit = dayFit(lat);
+        ctx.readout('res', `${dateText(lang, dayNow())}: ≈ ${fmt.fixed(dayLength(lat, dayNow()), 1)} h (${say('Sinuskurve', 'sine curve')}: ≈ ${fmt.fixed(evaluate(fit, dayNow()), 1)} h)`);
+      } else if (mode === 'tide') {
+        ctx.readout('f', times(tideTerm(ctx, tideSp()), lang));
+        const win = tideWindows(p.tm, p.ta, p.tc, p.tk);
+        const list = !win.length ? say('nie', 'never') : win.map(([a, b]) => `${clockText(a)}–${clockText(b)}`).join(', ');
+        ctx.readout('res', `${say('tief genug', 'deep enough')}: ${list}`);
+      } else if (mode === 'read') {
+        const c = readCurve(p.rk, seededRandom(p.rk * 911 + 17));
+        ctx.readout('f', times(readTerm(ctx, c), lang));
+      } else if (mode === 'solve') {
+        const [lo, hi] = SOLVE_RANGE[p.iv]!;
+        const list = solveSine(p.sk, lo, hi).map((x) => angle(ctx, x, p.sk));
+        ctx.readout('res', list.length ? `x: ${list.map((a) => (a.eq === '≈' ? `≈ ${a.text}` : a.text)).join(say('; ', ', '))}` : say('keine Lösung', 'no solution'));
+      } else if (mode === 'quiz') {
+        ctx.readout('task', task.question[lang]);
+        ctx.readout('verdict', feedback());
+      }
+    }
+
+    function drawNewView(): void {
+      const W = surface.width;
+      const H = surface.height;
+      if (p.mode === 'quiz') {
+        const v = view(true);
+        sheet.draw(W, H, {
+          n: p.an,
+          advanced: p.nv === '2',
+          question: task.question[lang],
+          choices: task.choices?.map((c) => c[lang]) ?? null,
+          unit: task.unit[lang],
+          answer: String(p.ans),
+          badInput: verdict?.got === null && String(p.ans).trim() !== '',
+          verdict: verdict && verdict.got !== null ? verdict.ok : null,
+          tries,
+          solution: task.solution[lang],
+          score,
+          figure: (r) => drawSketch(v, r, task.sketch),
+        });
+        return;
+      }
+      sheet.leave();
+      const v = view(!isWide(W, H));
+      const secret = hiddenNow();
+      if (p.mode === 'wheel') drawWheelView(v, W, H, { sp: wheelSp(), turn: p.wp, entry: p.wst as Entry, t: wheelTime(), secret });
+      else if (p.mode === 'day') drawDayView(v, W, H, { lat: Number(p.lat), day: dayNow(), fit: p.sf, secret });
+      else if (p.mode === 'tide') drawTideView(v, W, H, { sp: tideSp(), high: p.tc, need: p.tk, t: tideTime(), secret });
+      else if (p.mode === 'read') drawReadView(v, W, H, { curve: readCurve(p.rk, seededRandom(p.rk * 911 + 17)), q: p.rk, step: p.rs, secret });
+      else {
+        const [lo, hi] = SOLVE_RANGE[p.iv]!;
+        drawSolveView(v, W, H, { k: p.sk, lo, hi, step: p.ss, secret });
+      }
+    }
+    const view = (compact: boolean): View => ({ g: surface.g, th: ctx.theme, lang, fmt, say, compact });
+
+    /** Pfeiltasten und Plus/Minus für das große Koordinatensystem (wie beim Plot selbst). */
+    const plotKeys = {
+      hint: say('Pfeiltasten verschieben das Koordinatensystem, Plus und Minus zoomen.', 'Arrow keys move the coordinate system, plus and minus zoom.'),
+      move: (dx: number, dy: number) => {
+        const b = plot.bounds;
+        const mx = dx * (b.xMax - b.xMin) * 0.1;
+        const my = -dy * (b.yMax - b.yMin) * 0.1;
+        plot.setRange([b.xMin + mx, b.xMax + mx], [b.yMin + my, b.yMax + my]);
+        ctx.requestRender();
+      },
+      zoom: (factor: number) => plot.zoomBy(factor),
+    };
+
     return {
+      resetTime() {
+        base = 0;
+        updateReadouts();
+      },
+
+      hiddenChange() {
+        ctx.requestRender();
+      },
+
+      tick() {
+        updateReadouts();
+      },
+
       update(changed, source) {
+        if (['mode', 'wt', 'wp', 'dy', 'tt'].some((key) => changed.has(key))) base = ctx.clock.time;
+        if (changed.has('mode')) {
+          if (source !== 'init') ctx.clock.pause();
+          plot.resize();
+          if (!isClassic(p)) ctx.setViewKeys(null);
+          else if (source !== 'init') ctx.setViewKeys(plotKeys);
+        }
+        // Radius nie größer als die Nabenhöhe
+        if (source === 'input' && p.wr > p.wh) ctx.set(changed.has('wh') ? { wr: p.wh } : { wh: p.wr });
+        if (source === 'input' && (changed.has('an') || changed.has('nv')) && !changed.has('ans')) ctx.set({ ans: '' });
+        if (source === 'init' || source === 'replace' || changed.has('an') || changed.has('nv')) newTask();
+        if (changed.has('ans') && verdict && !verdict.ok) verdict = null;
         if (changed.has('q') || source === 'init' || source === 'replace') {
           target = targetCurve(p.q, seededRandom(p.q * 6151 + 3));
           solved = false;
@@ -528,11 +760,17 @@ export default defineSimulation({
           } else if (e >= 0.06) solved = false;
           ctx.readout('game', solved ? ctx.t('matchOk') : tr('matchClose', { e: fmt.num(e, 2) }));
         } else ctx.readout('game', null);
+        updateReadouts();
       },
 
       action(id) {
+        if (id === 'check') return check();
         if (ctx.locked) return;
-        if (id === 'next') {
+        if (id === 'newq') ctx.set({ an: p.an >= 999 ? 1 : p.an + 1, ans: '' });
+        else if (id === 'newr') ctx.set({ rk: p.rk >= 999 ? 1 : p.rk + 1, rs: 0 });
+        else if (p.mode === 'read') ctx.set({ rs: id === 'back' ? (p.rs <= 0 ? 5 : p.rs - 1) : p.rs >= 5 ? 0 : p.rs + 1 });
+        else if (p.mode === 'solve') ctx.set({ ss: id === 'back' ? (p.ss <= 0 ? 3 : p.ss - 1) : p.ss >= 3 ? 0 : p.ss + 1 });
+        else if (id === 'next') {
           ctx.set({ step: p.step >= 4 ? 0 : p.step + 1 });
           stageTween.play();
         } else if (id === 'newc') {
@@ -540,10 +778,18 @@ export default defineSimulation({
         } else if (id === 'reveal') {
           revealed = true;
         }
+        if (id === 'newq') newTask();
+        updateReadouts();
         ctx.requestRender();
       },
 
       render() {
+        if (!isClassic(p)) {
+          surface.begin();
+          drawNewView();
+          return;
+        }
+        sheet.leave();
         const sp = params();
         const c = sp.c;
         const per = period(sp.b);
