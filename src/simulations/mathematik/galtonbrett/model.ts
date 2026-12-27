@@ -1,4 +1,5 @@
 /** Rechenlogik „Galtonbrett“: Binomialverteilung B(n; p). */
+import { joinThousands } from '../../../sim-core';
 
 export function binomialCoefficient(n: number, k: number): number {
   if (k < 0 || k > n) return 0;
@@ -99,7 +100,7 @@ export function parseNumber(text: string): number | null {
 
 /** Wege: genau; Wahrscheinlichkeit: höchstens 0,06 Prozentpunkte bzw. 1 % daneben (Runden auf eine Stelle). */
 export function checkGalton(task: GaltonTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   if (got === null) return { ok: false, got };
   if (task.kind === 'paths') return { ok: got === task.answer, got };
   return { ok: Math.abs(got - task.answer) <= Math.max(0.06, 0.01 * task.answer), got };

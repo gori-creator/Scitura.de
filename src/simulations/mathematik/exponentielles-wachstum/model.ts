@@ -1,4 +1,5 @@
 /** Rechenlogik „Exponentielles Wachstum und Zerfall“: f(t) = a · bᵗ mit b = 1 + p/100. */
+import { joinThousands } from '../../../sim-core';
 
 export function growthFactor(percent: number): number {
   return 1 + percent / 100;
@@ -146,6 +147,6 @@ export function parseNumber(text: string): number | null {
 
 /** Richtig bei höchstens 0,5 % bzw. 0,011 Abweichung (Runden auf zwei Stellen ist erlaubt). */
 export function checkGrowth(task: GrowthTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= Math.max(0.011, 0.005 * Math.abs(task.answer)), got };
 }
