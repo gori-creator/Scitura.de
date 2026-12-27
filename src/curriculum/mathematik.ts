@@ -797,14 +797,14 @@ export const mathematik: Subject = {
             slug: L('prisma-und-zylinder', 'prism-and-cylinder'),
             title: L('Prisma und Zylinder: Oberfläche und Volumen', 'Prism and cylinder: surface area and volume'),
             summary: L(
-              'Schicht auf Schicht wächst ein Prisma in die Höhe, und der Mantel eines Zylinders rollt sich zum Rechteck aus. Übungsaufgaben reichen bis zur Getränkedose.',
-              'Layer by layer a prism grows upwards, and the curved surface of a cylinder unrolls into a rectangle. Practice tasks go all the way to a drinks can.',
+              'Prismen wachsen Schicht für Schicht, Netze klappen auf, und Rohr, Dose und Futtertrog rechnen sich aus Grundfläche mal Höhe. Mit Übungsaufgaben in drei Reihen.',
+              'Prisms grow layer by layer, nets unfold, and tubes, cans and troughs follow from base area times height. With three series of practice tasks.',
             ),
             grades: [6, 11],
             kmk: ['M-L2', 'M-L4', 'M-K1', 'M-K4'],
             keywords: L(
-              ['Prisma', 'Zylinder', 'Volumen', 'Oberfläche', 'Mantel', 'Grundfläche', 'Netz', 'Abwicklung', 'Vieleck', 'Kreis'],
-              ['prism', 'cylinder', 'volume', 'surface area', 'lateral surface', 'base area', 'net', 'development', 'polygon', 'circle'],
+              ['Prisma', 'Zylinder', 'Volumen', 'Oberfläche', 'Mantel', 'Grundfläche', 'Netz', 'Abwicklung', 'Vieleck', 'Kreis', 'Trapez', 'Hohlzylinder', 'Rohr', 'Liter', 'Dose'],
+              ['prism', 'cylinder', 'volume', 'surface area', 'lateral surface', 'base area', 'net', 'development', 'polygon', 'circle', 'trapezium', 'hollow cylinder', 'tube', 'litre', 'can'],
             ),
           },
           {
