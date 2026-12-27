@@ -298,7 +298,21 @@ export const biologie: Subject = {
       topics: [
         topic('evolutionsfaktoren', L('Evolutionsfaktoren', 'Evolutionary factors'), [
           // Nr. 13
-          planned('selektion', L('Natürliche Selektion', 'Natural selection'), [9, 13]),
+          {
+            id: 'selektion',
+            status: 'ready',
+            slug: L('natuerliche-selektion', 'natural-selection'),
+            title: L('Natürliche Selektion', 'Natural selection'),
+            summary: L(
+              'Jage als Vogel helle und dunkle Falter und verfolge ihre Anteile über viele Generationen. Mit Antibiotikum, Formen der Selektion, Gendrift und Aufgaben.',
+              'Hunt light and dark moths as a bird and follow their shares over many generations. With an antibiotic, forms of selection, genetic drift and tasks.',
+            ),
+            grades: [9, 13],
+            keywords: L(
+              ['Selektion', 'Evolution', 'natürliche Auslese', 'Birkenspanner', 'Industriemelanismus', 'Tarnung', 'Allelhäufigkeit', 'Hardy-Weinberg', 'Antibiotikaresistenz', 'Bakterien', 'Gendrift', 'Darwinfinken', 'Mutation', 'Population', 'Darwin', 'Fitness'],
+              ['selection', 'evolution', 'natural selection', 'peppered moth', 'industrial melanism', 'camouflage', 'allele frequency', 'Hardy-Weinberg', 'antibiotic resistance', 'bacteria', 'genetic drift', "Darwin's finches", 'mutation', 'population', 'Darwin', 'fitness'],
+            ),
+          },
         ]),
       ],
     }),

@@ -8573,3 +8573,11 @@ Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/s
 ## Biologie: Synapse (`synapse`, 27.12.2026)
 
 Noch ohne Bilddateien; Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 206. Synapse, Teilchen, Muskel, Auge und Nervenzelle zeichnet die Simulation selbst.
+
+## Biologie: Natürliche Selektion (`selektion`, 27.12.2026)
+
+Übernommen aus einem vorhandenen Bild (Prompt dort); neue Wünsche in `docs/BILDER-WUNSCHLISTE.md`, Runde 207. Falter, Rinde, Finken, Bakterien, Inseln und Käfer zeichnet die Simulation selbst.
+
+| Simulation | Schlüssel | Datei | Größe | Verwendung | Ersatzgrafik |
+|---|---|---|---|---|---|
+| `selektion` | `dish` | `src/assets/sims/selektion/petrischale.webp` (aus `exponentielles-wachstum/petrischale.webp`) | 485 × 413 | Antibiotikum: Schale unter der Lupe | gezeichnete Schale |
