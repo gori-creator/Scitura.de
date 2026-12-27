@@ -13,7 +13,7 @@ The simulation has four views:
 - **Testing:** an exercise with task, function header and test cases (call → expected). Each case shows ✓ or ✗ and the value received; a failing case can be viewed step by step.
 - **Practice:** prediction tasks on two levels; the numbers change with the task number and the solution path is shown.
 
-A program can be changed in every view; the **call after the program** (e.g. `max_value([3, 7, 2])`) is evaluated afterwards and its value appears as “→ 7”.
+You can change a program in “Write a program” and “Testing”; the **call after the program** (e.g. `max_value([3, 7, 2])`) is evaluated afterwards and its value appears as “→ 7”.
 
 ## The language
 
@@ -331,7 +331,7 @@ Test cases **reveal errors but do not prove correctness**: even if all cases pas
 2. [Trace table: sum step by step](?mode=ablauf&ex=summe&_hide=1): Go through all steps with “Next” and compare with the table above. When is `s` changed, when `i`?
 3. [Assignment is not an equation (swap)](?mode=ablauf&ex=variablen&_hide=1): Watch `b` stay 4 after `a = 10`, and how the swap with `temp` works.
 4. [range(1, 6): 6 is not included](?mode=ablauf&ex=quadrate&_hide=1): Count the passes and read the values of `i`.
-5. [if, elif, else: only one branch runs](?mode=ablauf&ex=noten&_hide=1): Which conditions are checked? Change `points` to 38 and to 29.
+5. [if, elif, else: only one branch runs](?mode=ablauf&ex=noten&_hide=1): Which conditions are checked? Then switch to “Write a program” and change `points` to 38 and to 29.
 6. [String: counting vowels](?mode=ablauf&ex=vokale&_hide=1): Watch `count` and which character `ch` is right now; the output also names the first and last character.
 7. [Functions: call stack with 3 levels](?mode=ablauf&ex=funktion&_hide=1): Watch how `area` is put on the stack and removed again, and the variables of every level.
 8. [Recursion: factorial(4) with 5 levels](?mode=ablauf&ex=rekursion&_hide=1): Watch how the stack grows and is unwound with the return values 1, 2, 6, 24.
@@ -564,8 +564,8 @@ Received: 6, 0, 0, 45. Only `sum_to(0)` passes. For `n = 4` the 4 is missing (1 
 **People play the call stack.**
 
 1. Every person is a **level** (one call). One person plays the main program, their slip says: `print(factorial(4))`.
-2. The main program calls `factorial(4)`: it gets a **new person** who takes a slip with `n = 4` and the function and stands **in front of** the main program. This person calls `factorial(3)`, the next person stands behind, and so on up to `factorial(1)`.
-3. The last person knows the base case and calls out “**1**”. They sit down, the person in front calculates (“2 times 1”) and calls out “**2**”, then “6”, then “24”.
+2. The main program calls `factorial(4)`: it gets a **new person** who takes a slip with `n = 4` and the function and stands **in front of** the main program. This person calls `factorial(3)`, the next person again stands in front, and so on up to `factorial(1)`.
+3. The last person knows the base case and calls out “**1**”. They sit down, the person behind calculates (“2 times 1”) and calls out “**2**”, then “6”, then “24”.
 4. Questions: How many people stand there at the same time (5)? Who has which `n`? What happens if nobody knows the base case (the stack gets too high)?
 
 What matters is that every person knows **only their own variables**: this makes “local variable” tangible.

@@ -337,7 +337,7 @@ describe('Übungen mit Testfällen', () => {
 
   it('alle bestanden: Satz sagt, dass Tests nichts beweisen', () => {
     const ex = exerciseById('is_even');
-    expect(testVerdict(runTests(ex.solution, ex), ex.fn).de).toContain('beweist aber nicht');
+    expect(testVerdict(runTests(ex.solution, ex), ex.fn).de).toContain('beweisen aber nicht');
   });
 });
 

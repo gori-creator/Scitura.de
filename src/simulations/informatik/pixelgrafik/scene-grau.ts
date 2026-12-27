@@ -71,7 +71,7 @@ function drawDepthCompare(v: View, r: Rect, current: number): void {
   GRAY_DEPTHS.forEach((b, i) => {
     const y = r.y + 20 + i * rowH;
     const active = b === current;
-    text(v, `${b} Bit`, r.x, y + rowH / 2 + 0.5, { size: 12, base: 'middle', weight: active ? 700 : 400, color: active ? v.th.series[0]! : v.th.text });
+    text(v, `${b} ${v.lang === 'de' ? 'Bit' : b === 1 ? 'bit' : 'bits'}`, r.x, y + rowH / 2 + 0.5, { size: 12, base: 'middle', weight: active ? 700 : 400, color: active ? v.th.series[0]! : v.th.text });
     const x0 = r.x + labelW;
     const w = r.w - labelW;
     // Eine Fläche mit harten Stufen (8 Bit: fließend), damit keine Nähte entstehen
@@ -124,8 +124,8 @@ export function drawGrau(v: View, r: Rect, s: GrayState): GridGeom {
   const stats = [
     { label: v.tr('sLevels'), value: `2${superscript(s.bits)} = ${v.fmt.num(L, 0)}` },
     { label: v.tr('sUsed'), value: String(usedLevels(g, s.bits)) },
-    { label: v.tr('sBits'), value: `${g.w * g.h} × ${s.bits} = ${v.fmt.num(st.bits, 0)}` },
-    { label: v.tr('sBytes'), value: v.fmt.num(st.bytes, 3) },
+    { label: v.tr('sBits'), value: `${g.w * g.h} × ${s.bits} = ${v.hideSize ? '?' : v.fmt.num(st.bits, 0)}` },
+    { label: v.tr('sBytes'), value: v.hideSize ? '?' : v.fmt.num(st.bytes, 3) },
   ];
   const pgm = pgmText(g, s.bits).split('\n');
   if (wide) {
