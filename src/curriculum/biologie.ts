@@ -105,13 +105,55 @@ export const biologie: Subject = {
       topics: [
         topic('zellteilung', L('Zellteilung', 'Cell division'), [
           // Nr. 6
-          planned('mitose', L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'), [9, 12]),
+          {
+            id: 'mitose',
+            status: 'ready',
+            slug: L('mitose', 'mitosis'),
+            title: L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'),
+            summary: L(
+              'Eine Zelle teilt sich stufenlos vom Zellkern bis zu zwei Tochterzellen: Chromosomen und Chromatiden zählen, Uhr des Zellzyklus, Zwiebelwurzel auszählen, Tier- und Pflanzenzelle vergleichen. Mit Aufgaben.',
+              'A cell divides step by step from one nucleus to two daughter cells: count chromosomes and chromatids, clock of the cell cycle, count an onion root, compare animal and plant cells. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Mitose', 'Zellteilung', 'Zellzyklus', 'Chromosom', 'Chromatid', 'Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Spindel', 'Centriolen', 'Zellplatte', 'DNA-Gehalt', 'S-Phase', 'Kontrollpunkt', 'Zwiebelwurzel'],
+              ['mitosis', 'cell division', 'cell cycle', 'chromosome', 'chromatid', 'interphase', 'prophase', 'metaphase', 'anaphase', 'telophase', 'spindle', 'centrioles', 'cell plate', 'DNA content', 'S phase', 'checkpoint', 'onion root tip'],
+            ),
+          },
           // Nr. 7
-          planned('meiose', L('Meiose', 'Meiosis'), [9, 12]),
+          {
+            id: 'meiose',
+            slug: L('meiose', 'meiosis'),
+            title: L('Meiose', 'Meiosis'),
+            summary: L(
+              'Wie aus einer Zelle vier Keimzellen mit halbem Chromosomensatz werden: beide Reifeteilungen, Neukombination, Crossing-over und Fehlverteilung.',
+              'How one cell becomes four gametes with half the chromosomes: both meiotic divisions, recombination, crossing over and nondisjunction.',
+            ),
+            status: 'ready',
+            grades: [9, 12],
+            keywords: L(
+              ['Meiose', 'Reifeteilung', 'Keimzellen', 'Spermien', 'Eizelle', 'Polkörperchen', 'Crossing-over', 'Rekombination', 'homologe Chromosomen', 'Chromatiden', 'diploid', 'haploid', 'Trisomie 21', 'Fehlverteilung'],
+              ['meiosis', 'meiotic division', 'gametes', 'sperm', 'egg cell', 'polar body', 'crossing over', 'recombination', 'homologous chromosomes', 'chromatids', 'diploid', 'haploid', 'trisomy 21', 'nondisjunction'],
+            ),
+          },
         ]),
         topic('vererbung', L('Vererbung', 'Heredity'), [
           // Nr. 8
-          planned('mendel', L('Mendelsche Regeln', 'Mendel’s laws'), [9, 12]),
+          {
+            id: 'mendel',
+            status: 'ready',
+            title: L('Mendelsche Regeln', 'Mendel’s laws'),
+            summary: L(
+              'Erbsen kreuzen, Keimzellen ins Schema ziehen, Nachkommen ziehen: dominant und rezessiv, 3 : 1, Rückkreuzung, zwei Merkmale und Stammbaum.',
+              'Cross peas, drag gametes into the square, draw offspring: dominant and recessive, 3 : 1, test cross, two traits and pedigrees.',
+            ),
+            slug: L('mendelsche-regeln', 'mendels-laws'),
+            grades: [9, 12],
+            keywords: L(
+              ['Mendel', 'Vererbung', 'Kreuzungsschema', 'Genotyp', 'Phänotyp', 'dominant', 'rezessiv', 'Rückkreuzung', 'Stammbaum', 'Blutgruppen', 'Erbse'],
+              ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
