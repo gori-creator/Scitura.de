@@ -78,6 +78,17 @@ function drawTable(v: View, r: Rect, s: RunView): void {
     g.fillStyle = withAlpha(i === shown.length - 1 ? mainColor(v) : v.th.text, i === shown.length - 1 ? 0.12 : i % 2 ? 0.02 : 0.05);
     g.fillRect(r.x, r.y + rowH * (i + 1), r.w, rowH - 1);
   });
+  // Leere Zeilen andeuten: Hier wächst die Tabelle mit jedem Schritt
+  g.strokeStyle = withAlpha(v.th.text, 0.1);
+  g.lineWidth = 1;
+  g.setLineDash([3, 4]);
+  for (let i = shown.length + 1; i <= max; i++) {
+    const y = r.y + rowH * (i + 1) - 0.5;
+    g.beginPath();
+    g.moveTo(r.x, y);
+    g.lineTo(r.x + r.w, y);
+    g.stroke();
+  }
   g.restore();
   const cell = (label: string, col: number, row: number, bold = false, mono = true, color?: string) => {
     let size = v.compact ? 12 : 13;

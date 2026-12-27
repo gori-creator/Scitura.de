@@ -94,8 +94,19 @@ function drawMemory(v: View, r: Rect, s: RefsView): number {
   heading(v, v.tr('rVars'), r.x, r.y + 11);
   heading(v, v.tr('rObjs'), ox, r.y + 11);
   if (!t) {
-    text(v, s.hidden ? '?' : '–', r.x + 6, r.y + 38, { size: 14, color: v.th.muted });
-    text(v, s.hidden ? '?' : '–', ox + 6, r.y + 38, { size: 14, color: v.th.muted });
+    // Vor dem ersten Schritt: je ein leerer Platz zeigt, wo Variable und Objekt gleich stehen
+    const ghost = (q: Rect) => {
+      v.g.save();
+      v.g.strokeStyle = withAlpha(v.th.text, 0.35);
+      v.g.lineWidth = 1.4;
+      v.g.setLineDash([5, 4]);
+      v.g.strokeRect(q.x, q.y, q.w, q.h);
+      v.g.restore();
+      text(v, '?', q.x + q.w / 2, q.y + q.h / 2, { size: 16, weight: 700, align: 'center', base: 'middle', color: v.th.muted });
+    };
+    const oh = objectH(1, line);
+    ghost({ x: r.x, y: top + oh / 2 - 17, w: vw, h: 34 });
+    ghost({ x: ox, y: top, w: ow, h: oh });
     return bound;
   }
   const alive = reachable(t);
