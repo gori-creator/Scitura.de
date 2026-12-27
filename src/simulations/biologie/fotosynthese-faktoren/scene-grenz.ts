@@ -96,8 +96,8 @@ export function drawLimit(v: PanelView, r: Rect, s: TripleState): void {
   list.forEach((q, i) => {
     const row: Rect = { x: box.x + 16, y: y0 + i * rowH + 2, w: box.w - 32, h: rowH - 4 };
     track(v, row, q.factor, s, !v.hide && lim === q.factor);
-    const by = row.y + 60;
-    if (by > row.y + row.h - 4) return;
+    const by = Math.min(row.y + 60, row.y + row.h - 11);
+    if (by < row.y + 50) return;
     const step = q.factor === 'T' ? `${v.fmt.num(q.value, 0)} °C` : s.easy ? v.tr('gMore') : valueText(v, q.factor, q.value, false);
     const t = v.tr('gTry', { x: step });
     const tz = 12.5;
