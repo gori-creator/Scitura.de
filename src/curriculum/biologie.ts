@@ -29,7 +29,22 @@ export const biologie: Subject = {
       topics: [
         topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
           // Nr. 1
-          planned('zelle-mikroskop', L('Zellen unter dem Mikroskop', 'Cells under the microscope'), [5, 11]),
+          {
+            id: 'zelle-mikroskop',
+            status: 'ready',
+            slug: L('zellen-mikroskop', 'cells-microscope'),
+            title: L('Zellen unter dem Mikroskop', 'Cells under the microscope'),
+            summary: L(
+              'Mikroskopiere Zwiebelhaut, Wasserpest, Mundschleimhaut und Bakterien, vergleiche Zellen und ordne Größen.',
+              'Look at onion skin, waterweed, cheek cells and bacteria, compare cells and order sizes.',
+            ),
+            keywords: L(
+              ['Mikroskop', 'Zelle', 'Zellorganellen', 'Zellkern', 'Pflanzenzelle', 'Tierzelle', 'Bakterium', 'Vergrößerung', 'Sehfeld'],
+              ['microscope', 'cell', 'organelles', 'nucleus', 'plant cell', 'animal cell', 'bacterium', 'magnification', 'field of view'],
+            ),
+            grades: [5, 11],
+            kmk: [],
+          },
         ]),
         topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
           // Nr. 2

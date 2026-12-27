@@ -8482,3 +8482,9 @@ Kopien vorhandener Fotos, keine neuen Bilder. Prompts wie beim Original.
 | `konfidenzintervall` | `jar` | `src/assets/sims/konfidenzintervall/urne.webp` (aus `baumdiagramm/urne.webp`) | 1000 × 886 | Spiel: Urne mit den Ja-/Nein-Antworten | gezeichnetes Glas |
 | `konfidenzintervall` | `clipboard` | `src/assets/sims/konfidenzintervall/klemmbrett.webp` (aus `pseudocode-werkstatt/klemmbrett.webp`) | 512 × 384 | Spiel und Üben (Umfrage, Prüfung) | gezeichnetes Klemmbrett |
 | `konfidenzintervall` | `dice` | `src/assets/sims/konfidenzintervall/wuerfel.webp` (aus `verteilungen/wuerfel.webp`) | wie dort | Üben: Würfelaufgabe | gezeichnete Würfel |
+
+### Zellen unter dem Mikroskop (zelle-mikroskop)
+
+Steckbrief: `docs/biologie/steckbriefe/zelle-mikroskop.md`. Ablage `src/assets/sims/zelle-mikroskop/`. Mikroskop, Sehfelder, Zellen und Organellen zeichnet die Simulation selbst. Weitere Bilder sind in Runde 191 bestellt (`docs/BILDER-WUNSCHLISTE.md`).
+
+- `src/assets/sims/zelle-mikroskop/wasserpest.webp` – Kopie aus `src/assets/sims/zellatmung-fotosynthese/`, Prompt dort (Schlüssel `wasserpest`; kleines Bild in der Karte zum Präparat Wasserpest-Blatt; Ersatz: gezeichneter Spross).
