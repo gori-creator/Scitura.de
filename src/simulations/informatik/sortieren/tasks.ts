@@ -99,6 +99,8 @@ export function makeTask(n: number): SortTask {
   const nn = Math.max(1, Math.round(Number.isFinite(n) ? n : 1));
   const kind = ((nn - 1) % TASK_COUNT) + 1;
   const round = Math.floor((nn - 1) / TASK_COUNT);
+  // Auswahl innerhalb einer Aufgabenart: `nn % 3` wäre bei 18 Arten in jeder Runde gleich
+  const vary = kind + round;
   const rand = seededRandom(nn * 37 + kind * 101 + 5);
   const level: 'basic' | 'advanced' = isBasic(kind) ? 'basic' : 'advanced';
   const base = { n: nn, kind, level };
@@ -137,7 +139,7 @@ export function makeTask(n: number): SortTask {
     case 2: {
       // Vergleiche bei Selection Sort
       const size = 5 + (nn % 5);
-      const input = makeInput(['random', 'sorted', 'reversed'][nn % 3] as 'random', size, nn);
+      const input = makeInput(['random', 'sorted', 'reversed'][vary % 3] as 'random', size, nn);
       const run = runSort('selection', input);
       const c = run.counters.comparisons!;
       return {
@@ -159,7 +161,7 @@ export function makeTask(n: number): SortTask {
     }
     case 3: {
       // Bubble Sort mit Abbruch auf sortierter Eingabe
-      const size = 6 + (nn % 6);
+      const size = 6 + (vary % 6);
       const input = makeInput('sorted', size);
       const run = runSort('bubblestop', input);
       const c = run.counters.comparisons!;
@@ -215,7 +217,7 @@ export function makeTask(n: number): SortTask {
         const keys = [arr(input), arr(passes.bubble), arr(passes.selection), arr(passes.insertion)];
         if (new Set(keys).size === 4) break;
       }
-      const which: Algo = (['bubble', 'selection', 'insertion'] as const)[nn % 3]!;
+      const which: Algo = (['bubble', 'selection', 'insertion'] as const)[vary % 3]!;
       const algos: Algo[] = ['bubble', 'selection', 'insertion'];
       const opts = algos.map((a) => ALGO_SHORT[a]);
       const s = shuffled(opts, algos.indexOf(which), rand);
@@ -267,7 +269,7 @@ export function makeTask(n: number): SortTask {
     }
     case 7: {
       // Verschiebungen beim Einfügen
-      const size = 6 + (nn % 3);
+      const size = 6 + (vary % 3);
       const input = unsortedInput(size, nn * 11);
       const run = runSort('insertion', input);
       const sh = run.counters.shifts!;
@@ -300,8 +302,8 @@ export function makeTask(n: number): SortTask {
         answer: pairs(2 * a),
         unit: txt('Vergleiche', 'comparisons'),
         solution: txt(
-          `n(n−1)/2 mit n = ${2 * a}: ${2 * a} · ${2 * a - 1} / 2 = ${pairs(2 * a)}. Doppelt so viele Elemente bedeuten etwa viermal so viele Vergleiche (${pairs(2 * a)} : ${ca} ≈ ${(pairs(2 * a) / ca).toFixed(2).replace('.', ',')}), nicht doppelt so viele.`,
-          `n(n−1)/2 with n = ${2 * a}: ${2 * a} · ${2 * a - 1} / 2 = ${pairs(2 * a)}. Twice as many elements means about four times as many comparisons (${pairs(2 * a)} : ${ca} ≈ ${(pairs(2 * a) / ca).toFixed(2)}), not twice as many.`,
+          `n · (n − 1)/2 mit n = ${2 * a}: ${2 * a} · ${2 * a - 1} / 2 = ${pairs(2 * a)}. Doppelt so viele Elemente bedeuten etwa viermal so viele Vergleiche (${pairs(2 * a)} : ${ca} ≈ ${(pairs(2 * a) / ca).toFixed(2).replace('.', ',')}), nicht doppelt so viele.`,
+          `n · (n − 1)/2 with n = ${2 * a}: ${2 * a} · ${2 * a - 1} / 2 = ${pairs(2 * a)}. Twice as many elements means about four times as many comparisons (${pairs(2 * a)} : ${ca} ≈ ${(pairs(2 * a) / ca).toFixed(2)}), not twice as many.`,
         ),
         show: [],
         showLabel: txt('', ''),
@@ -309,8 +311,8 @@ export function makeTask(n: number): SortTask {
     }
     case 9: {
       // Stabilität
-      const wanted = ['selection', 'insertion', 'bubble'][nn % 3] as Algo;
-      const v = 2 + (nn % 3);
+      const wanted = ['selection', 'insertion', 'bubble'][vary % 3] as Algo;
+      const v = 2 + (vary % 3);
       // [v_a, v_b, 1]: gleiche Werte vorn, der kleinste ganz hinten
       const input = [v, v, 1];
       const run = runSort(
@@ -353,7 +355,7 @@ export function makeTask(n: number): SortTask {
       // Zustand nach dem 2. Durchlauf
       const size = 6;
       const input = unsortedInput(size, nn * 13);
-      const algo: Algo = nn % 2 === 0 ? 'insertion' : 'bubble';
+      const algo: Algo = vary % 2 === 0 ? 'insertion' : 'bubble';
       const run = runSort(algo, input);
       const correct = run.passes[1]!;
       const pool = [run.passes[0]!, run.passes[2] ?? run.result, runSort(algo === 'bubble' ? 'insertion' : 'bubble', input).passes[1]!, run.result];
@@ -372,7 +374,7 @@ export function makeTask(n: number): SortTask {
     }
     case 11: {
       // günstigster Fall
-      const algo = (['insertion', 'bubblestop', 'selection'] as const)[nn % 3]!;
+      const algo = (['insertion', 'bubblestop', 'selection'] as const)[vary % 3]!;
       const optsDe = ['schon sortiert', 'umgekehrt sortiert', 'zufällig', 'bei allen Eingaben gleich viele'];
       const optsEn = ['already sorted', 'sorted in reverse', 'random', 'the same for every input'];
       const correct = algo === 'selection' ? 3 : 0;
@@ -389,15 +391,15 @@ export function makeTask(n: number): SortTask {
         answer: s.answer,
         solution: txt(
           algo === 'selection'
-            ? `Selection Sort sucht in jedem Durchlauf den ganzen Rest ab: immer n(n−1)/2 Vergleiche. Vorsortierte Daten helfen nicht.`
+            ? `Selection Sort sucht in jedem Durchlauf den ganzen Rest ab: immer n · (n − 1)/2 Vergleiche. Vorsortierte Daten helfen nicht.`
             : algo === 'insertion'
-              ? `Bei sortierter Eingabe genügt je Element ein Vergleich: n−1 Vergleiche statt n(n−1)/2.`
-              : `Bei sortierter Eingabe sieht der erste Durchlauf keinen Tausch und das Verfahren hört auf: n−1 Vergleiche.`,
+              ? `Bei sortierter Eingabe genügt je Element ein Vergleich: n − 1 Vergleiche statt n · (n − 1)/2.`
+              : `Bei sortierter Eingabe sieht der erste Durchlauf keinen Tausch und das Verfahren hört auf: n − 1 Vergleiche.`,
           algo === 'selection'
-            ? `Selection Sort scans the whole rest in every pass: always n(n−1)/2 comparisons. Presorted data does not help.`
+            ? `Selection Sort scans the whole rest in every pass: always n · (n − 1)/2 comparisons. Presorted data does not help.`
             : algo === 'insertion'
-              ? `With sorted input one comparison per element is enough: n−1 comparisons instead of n(n−1)/2.`
-              : `With sorted input the first pass sees no swap and the method stops: n−1 comparisons.`,
+              ? `With sorted input one comparison per element is enough: n − 1 comparisons instead of n · (n − 1)/2.`
+              : `With sorted input the first pass sees no swap and the method stops: n − 1 comparisons.`,
         ),
         show: [],
         showLabel: txt('', ''),
@@ -476,7 +478,7 @@ export function makeTask(n: number): SortTask {
         {
           q: txt('Welches Verfahren macht für jede Eingabe der Länge n gleich viele Vergleiche?', 'Which algorithm makes the same number of comparisons for every input of length n?'),
           algos: ['selection', 'bubblestop', 'insertion', 'quick'],
-          sol: txt('Selection Sort sucht immer den ganzen Rest ab: n(n−1)/2 Vergleiche, egal wie die Werte liegen.', 'Selection Sort always searches the whole rest: n(n−1)/2 comparisons, however the values are arranged.'),
+          sol: txt('Selection Sort sucht immer den ganzen Rest ab: n · (n − 1)/2 Vergleiche, egal wie die Werte liegen.', 'Selection Sort always searches the whole rest: n · (n − 1)/2 comparisons, however the values are arranged.'),
         },
       ];
       const t = qs[round % 3]!;

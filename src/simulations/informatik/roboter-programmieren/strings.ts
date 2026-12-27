@@ -106,7 +106,7 @@ export const STRINGS = {
     t_wall: 'Wall',
     t_coin: 'Coin',
     t_goal: 'Goal',
-    t_target: 'Paint square',
+    t_target: 'Paint',
     t_robot: 'Robot',
     t_erase: 'Clear',
     th_wall: 'Set or remove a wall.',
