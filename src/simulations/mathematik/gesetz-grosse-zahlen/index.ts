@@ -172,7 +172,12 @@ export default defineSimulation({
       key: 'gn',
       type: 'choice',
       label: L('Länge der Reihe', 'Length of the series'),
-      options: ['100', '1000', '10000', '100000'].map((x) => ({ value: x, label: L(x.replace(/(\d)(?=(\d{3})+$)/g, '$1.'), x.replace(/(\d)(?=(\d{3})+$)/g, '$1,')) })),
+      options: [
+        { value: '100', label: L('100', '100') },
+        { value: '1000', label: L('1000', '1000') },
+        { value: '10000', label: L('10.000', '10,000') },
+        { value: '100000', label: L('100.000', '100,000') },
+      ],
       default: '1000',
       visibleIf: inModes('gap'),
     },
@@ -371,6 +376,7 @@ export default defineSimulation({
     let pair: Pair = fakePair(1);
     let die: SecretDie = secretDie(1, 'm');
     let shown = 0;
+    let ended = false;
     /* ---------- Üben ---------- */
     let task: Task = makeTask(1, 0);
     let verdict: Verdict | null = null;
@@ -435,6 +441,8 @@ export default defineSimulation({
       else if (mode() === 'fake') pair = fakePair(p.g);
       else if (mode() === 'fair') die = secretDie(p.g, p.gz as Strength);
       shown = total();
+      ended = false;
+      carry = 0;
     }
 
     function fitRange(force = false): void {
@@ -808,21 +816,27 @@ export default defineSimulation({
         if (REVEALING.includes(m)) {
           const all = total();
           if (shown >= all) {
-            // am Ende: erneutes Abspielen beginnt von vorn
-            if (carry < 0) {
-              carry = 0;
+            // am Ende angehalten; erneutes Abspielen beginnt von vorn
+            if (ended) {
+              ended = false;
               ctx.clock.pause();
               return;
             }
             shown = 0;
+            carry = 0;
           }
-          shown = Math.min(all, shown + Math.max(1, Math.round((all * dt) / 9)));
-          carry = shown >= all ? -1 : 0;
+          // die ganze Reihe in etwa 9 s, auch wenn sie nur 30 Würfe hat
+          carry += (all * dt) / 9;
+          const step = Math.floor(carry);
+          carry -= step;
+          if (step < 1) return;
+          shown = Math.min(all, shown + step);
+          ended = shown >= all;
           updateReadouts();
           return;
         }
         if (!THROWING.includes(m)) return;
-        carry = Math.max(0, carry) + dt * (m === 'many' ? Math.min(p.speed, 100) : p.speed);
+        carry += dt * (m === 'many' ? Math.min(p.speed, 100) : p.speed);
         const count = Math.min(5000, Math.floor(carry));
         carry -= count;
         if (count > 0) {
@@ -832,6 +846,7 @@ export default defineSimulation({
       },
 
       resetTime() {
+        ended = false;
         if (REVEALING.includes(mode())) shown = total();
         else if (mode() === 'sum') resetSum(0);
         else reset();

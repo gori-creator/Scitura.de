@@ -285,7 +285,7 @@ const builders: Record<Exclude<TaskType, 'classic'>, (r: Rnd) => Built> = {
     return {
       question: T(`Faustregel für die Münze: Etwa 95 % aller Reihen liegen in 0,5 ± 1 : √n. Wie groß ist die Abweichung nach oben bei n = ${formatNumber(n, 'de')}? (Dezimalzahl oder Prozent)`, `Rule of thumb for a coin: about 95 % of all series lie in 0.5 ± 1 ÷ √n. How large is the deviation upwards for n = ${formatNumber(n, 'en')}? (decimal or percent)`),
       ...prob(half, 0.0005),
-      solution: T(`1 : √${n} = 1 : ${Math.sqrt(n)} = ${num2(half).de}. Also etwa von ${pct(0.5 - half).de} bis ${pct(0.5 + half).de}.`, `1 ÷ √${n} = 1 ÷ ${Math.sqrt(n)} = ${num2(half).en}. So from about ${pct(0.5 - half).en} to ${pct(0.5 + half).en}.`),
+      solution: T(`1 : √${formatNumber(n, 'de')} = 1 : ${Math.sqrt(n)} = ${num2(half).de}. Also etwa von ${pct(0.5 - half).de} bis ${pct(0.5 + half).de}.`, `1 ÷ √${formatNumber(n, 'en')} = 1 ÷ ${Math.sqrt(n)} = ${num2(half).en}. So from about ${pct(0.5 - half).en} to ${pct(0.5 + half).en}.`),
       figure: { kind: 'funnel', n, half, ask: 'half' },
     };
   },

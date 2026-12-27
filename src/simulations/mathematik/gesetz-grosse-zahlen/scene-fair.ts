@@ -1,6 +1,7 @@
 /** „Fair oder gezinkt?“: Säulen der sechs Augenzahlen mit erwarteter Linie. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { detectChance, faceCounts, funnelHalfWidth, LOADED_SIX, type SecretDie, type Strength } from './model';
+import { drawStill } from './scene-table';
 import { box, card, chart, chip, drawDie, glue, label, line, para, type View } from './ui';
 
 export interface FairState {
@@ -62,7 +63,8 @@ export function drawFair(v: View, w: number, h: number, s: FairState): void {
   chip(v, { x: p.x + bw + 8, y, w: bw, h: 36 }, v.say('Gezinkt', 'Loaded'), th.series[0]!, { active: s.guess === 'z', id: 'die:z' });
   y += 46;
   if (!reveal) {
-    para(v, v.say('Entscheide nach 30 Würfen, dann nach 300 und 3000. Änderst du deine Meinung?', 'Decide after 30 throws, then after 300 and 3000. Do you change your mind?'), p.x, y, p.w, { size: 13, color: th.muted, maxH: p.y + p.h - y });
+    y += para(v, v.say('Entscheide nach 30 Würfen, dann nach 300 und 3000. Änderst du deine Meinung?', 'Decide after 30 throws, then after 300 and 3000. Do you change your mind?'), p.x, y, p.w, { size: 13, color: th.muted, maxH: p.y + p.h - y }) + 14;
+    drawStill(v, { x: p.x, y, w: p.w, h: Math.min(190, p.y + p.h - y) }, { exp: 'die', outcomes: [5] }, v.say('Fair oder gezinkt?', 'Fair or loaded?'));
     return;
   }
   const right = (s.guess === 'z') === s.die.loaded;
@@ -77,4 +79,5 @@ export function drawFair(v: View, w: number, h: number, s: FairState): void {
     label(v, glue(`${v.fmt.num(m, 0)} ${v.say('Würfe', 'throws')}: ${pct}`), p.x + 8, y + 14.5, p.w - 12, { size: 12.5, weight: 700 });
     y += 24;
   }
+  drawStill(v, { x: p.x, y: y + 10, w: p.w, h: Math.min(150, p.y + p.h - y - 10) }, { exp: 'die', outcomes: [5] }, s.die.loaded ? v.say('Dieser war gezinkt.', 'This one was loaded.') : v.say('Dieser war fair.', 'This one was fair.'));
 }

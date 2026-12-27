@@ -1404,14 +1404,14 @@ export const mathematik: Subject = {
             slug: L('gesetz-der-grossen-zahlen', 'law-of-large-numbers'),
             title: L('Gesetz der großen Zahlen', 'Law of large numbers'),
             summary: L(
-              'Wirf eine Münze, einen Würfel oder einen Reißnagel tausendmal: Je öfter du wirfst, desto näher kommt die relative Häufigkeit der Wahrscheinlichkeit. 20 Versuchsreihen zeigen, wie eine ganze Klasse wirft, und Übungsaufgaben trainieren Erwarten und Schätzen.',
-              'Toss a coin, a die or a drawing pin a thousand times: the more often you throw, the closer the relative frequency gets to the probability. 20 runs show a whole class throwing, and practice tasks train expecting and estimating.',
+              'Wirf eine Münze, einen Würfel oder einen Reißnagel tausendmal: Die relative Häufigkeit pendelt sich bei der Wahrscheinlichkeit ein. Prüfe, ob die Münze ein Gedächtnis hat, ob eine Folge echt ist oder ein Würfel gezinkt, und übe in zwei Niveaus.',
+              'Toss a coin, a die or a drawing pin a thousand times: the relative frequency settles down at the probability. Test whether the coin has a memory, whether a sequence is real or a die loaded, and practise at two levels.',
             ),
             grades: [6, 13],
             kmk: ['M-L5', 'M-K3', 'M-K4'],
             keywords: L(
-              ['relative Häufigkeit', 'absolute Häufigkeit', 'Wahrscheinlichkeit', 'Zufallsexperiment', 'Würfel', 'Münze', 'Reißnagel', 'empirisches Gesetz der großen Zahlen'],
-              ['relative frequency', 'absolute frequency', 'probability', 'random experiment', 'die', 'coin', 'drawing pin', 'law of large numbers'],
+              ['relative Häufigkeit', 'absolute Häufigkeit', 'Wahrscheinlichkeit', 'Zufallsexperiment', 'Würfel', 'Münze', 'Reißnagel', 'empirisches Gesetz der großen Zahlen', 'Spielerfehlschluss', 'Augensumme', 'gezinkter Würfel'],
+              ['relative frequency', 'absolute frequency', 'probability', 'random experiment', 'die', 'coin', 'drawing pin', 'law of large numbers', 'gambler’s fallacy', 'sum of two dice', 'loaded die'],
             ),
             thumb: 'frequency',
           },

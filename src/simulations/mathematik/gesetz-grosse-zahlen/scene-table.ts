@@ -130,7 +130,7 @@ export function drawTable(v: View, r: Rect, s: TableState): boolean {
   const foot = 24;
   const cw = (b.w - 16) / cols;
   const ch = (b.h - foot - 8) / rows;
-  const size = Math.max(4, Math.min(cw, ch) * 0.68);
+  const size = Math.max(4, Math.min(cw, ch) * 0.76);
   let moving = false;
   for (const piece of s.pieces) {
     const slot = (piece.nr - 1) % PIECES;
@@ -162,7 +162,8 @@ export function drawTable(v: View, r: Rect, s: TableState): boolean {
   }
   const last = s.pieces[s.pieces.length - 1]!;
   const count = s.total > s.pieces.length ? v.say(`die letzten ${s.pieces.length} Würfe`, `the last ${s.pieces.length} throws`) : v.say('alle Würfe', 'all throws');
-  const text = `${count} · ${v.say('zuletzt', 'latest')}: ${s.names[last.outcome]} · ◯ = ${v.say('Treffer', 'hit')}`;
+  const latest = b.w < 330 ? '' : ` · ${v.say('zuletzt', 'latest')}: ${s.names[last.outcome]}`;
+  const text = `${count}${latest} · ◯ = ${v.say('Treffer', 'hit')}`;
   box(v, { x: b.x + 8, y: b.y + b.h - foot - 2, w: b.w - 16, h: foot - 2 }, 9, 'rgba(0,0,0,0.6)');
   label(v, text, b.x + b.w / 2, b.y + b.h - 9, b.w - 24, { size: 12, weight: 600, color: '#ffffff', align: 'center' });
   return moving;
@@ -247,4 +248,24 @@ export function drawBars(v: View, r: Rect, s: BarState): void {
   g.lineTo(b.x + b.w - 8, bottom + 0.5);
   g.stroke();
   g.restore();
+}
+
+/** Tisch mit einigen Münzen (oder einem Würfel) und einer Zeile darunter; füllt freie Flächen neben den Ergebnissen. */
+export function drawStill(v: View, r: Rect, items: { exp: ExperimentId; outcomes: readonly number[] }, caption: string): void {
+  if (r.h < 80 || r.w < 100) return;
+  const b = drawTableTop(v, { x: r.x - 6, y: r.y - 4, w: r.w + 12, h: r.h + 10 });
+  const n = items.outcomes.length;
+  const cols = n > 4 ? Math.ceil(n / 2) : n;
+  const rows = Math.ceil(n / cols);
+  const foot = 24;
+  const cw = (b.w - 12) / cols;
+  const ch = (b.h - foot - 8) / rows;
+  const size = Math.max(4, Math.min(cw * 0.82, ch * 0.82, 120));
+  items.outcomes.forEach((outcome, i) => {
+    const rnd = seededRandom(i * 97 + 5);
+    rnd();
+    drawPiece(v, items.exp, b.x + 6 + (i % cols) * cw + cw / 2, b.y + 4 + Math.floor(i / cols) * ch + ch / 2, size, outcome, (rnd() - 0.5) * (items.exp === 'coin' ? 0.5 : 0.7));
+  });
+  box(v, { x: b.x + 6, y: b.y + b.h - foot - 2, w: b.w - 12, h: foot - 2 }, 9, 'rgba(0,0,0,0.6)');
+  label(v, caption, b.x + b.w / 2, b.y + b.h - 9, b.w - 20, { size: 12, weight: 600, color: '#ffffff', align: 'center' });
 }

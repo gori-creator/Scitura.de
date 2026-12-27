@@ -1,6 +1,7 @@
 /** „Hat die Münze ein Gedächtnis?“: Würfe nach einer Kopf-Serie auszählen. */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
 import { afterStreak } from './model';
+import { drawStill } from './scene-table';
 import { box, card, chip, coinMark, label, para, type View } from './ui';
 
 export interface MemoryState {
@@ -67,7 +68,10 @@ export function drawMemory(v: View, w: number, h: number, s: MemoryState): void 
       g.restore();
     }
   }
-  label(v, v.say(`Gezeigt: die ersten ${v.fmt.num(count, 0)} von ${v.fmt.num(total, 0)} Würfen · eingerahmt: nach ${s.len}-mal Kopf`, `Shown: the first ${v.fmt.num(count, 0)} of ${v.fmt.num(total, 0)} tosses · framed: after ${s.len} heads`), inner.x + inner.w / 2, inner.y + inner.h - 4, inner.w, { size: 12, color: th.muted, align: 'center' });
+  const foot = narrow
+    ? v.say(`Erste ${v.fmt.num(count, 0)} von ${v.fmt.num(total, 0)} · Rahmen: nach ${s.len}-mal Kopf`, `First ${v.fmt.num(count, 0)} of ${v.fmt.num(total, 0)} · framed: after ${s.len} heads`)
+    : v.say(`Gezeigt: die ersten ${v.fmt.num(count, 0)} von ${v.fmt.num(total, 0)} Würfen · eingerahmt: nach ${s.len}-mal Kopf`, `Shown: the first ${v.fmt.num(count, 0)} of ${v.fmt.num(total, 0)} tosses · framed: after ${s.len} heads`);
+  label(v, foot, inner.x + inner.w / 2, inner.y + inner.h - 4, inner.w, { size: 12, color: th.muted, align: 'center' });
 
   const p = card(v, panel, known ? v.say('Ausgezählt', 'Counted') : v.say('Erst tippen!', 'Guess first!'), th.series[2]!);
   let y = p.y;
@@ -90,7 +94,9 @@ export function drawMemory(v: View, w: number, h: number, s: MemoryState): void 
     y += 8;
   }
   if (!known) {
-    para(v, v.say('Die „?“ stehen direkt nach einer Kopf-Serie. Tippe, dann wird ausgezählt.', 'The “?” come right after a run of heads. Guess, then they are counted.'), p.x, y, p.w, { size: 13, color: th.muted, maxH: p.y + p.h - y });
+    y += para(v, v.say('Die „?“ stehen direkt nach einer Kopf-Serie. Tippe, dann wird ausgezählt.', 'The “?” come right after a run of heads. Guess, then they are counted.'), p.x, y, p.w, { size: 13, color: th.muted, maxH: p.y + p.h - y }) + 12;
+    const coins = [...Array.from({ length: s.len }, () => 0)];
+    drawStill(v, { x: p.x, y, w: p.w, h: Math.min(150, p.y + p.h - y) }, { exp: 'coin', outcomes: coins }, v.say(`${s.len}-mal Kopf. Und jetzt?`, `${s.len} heads. What next?`));
     return;
   }
   const n = stats.positions.length;
@@ -111,5 +117,6 @@ export function drawMemory(v: View, w: number, h: number, s: MemoryState): void 
     y += 30;
   }
   if (!s.veiled && y < p.y + p.h - 20)
-    para(v, v.say('Das Ergebnis pendelt um 50 %. Die Münze weiß nicht, was vorher kam. Bei wenigen Stellen schwankt es stark.', 'The result hovers around 50 %. The coin does not know what came before. With few places it varies a lot.'), p.x, y + 4, p.w, { size: 13, weight: 500, maxH: p.y + p.h - y - 4 });
+    y += para(v, v.say('Das Ergebnis pendelt um 50 %. Die Münze weiß nicht, was vorher kam. Bei wenigen Stellen schwankt es stark.', 'The result hovers around 50 %. The coin does not know what came before. With few places it varies a lot.'), p.x, y + 4, p.w, { size: 13, weight: 500, maxH: p.y + p.h - y - 4 }) + 16;
+  drawStill(v, { x: p.x, y, w: p.w, h: Math.min(150, p.y + p.h - y) }, { exp: 'coin', outcomes: Array.from({ length: s.len }, () => 0) }, v.say(`${s.len}-mal Kopf. Und jetzt?`, `${s.len} heads. What next?`));
 }

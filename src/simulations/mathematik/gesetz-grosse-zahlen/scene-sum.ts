@@ -26,7 +26,7 @@ export function drawSum(v: View, w: number, h: number, s: SumState): void {
   const rel = s.counts.map((c) => (s.n ? c / s.n : 0));
   const max = Math.min(1, Math.max(0.2, Math.ceil(Math.max(...rel) * 10 + 0.5) / 10));
   const area: Rect = { x: inner.x, y: inner.y + 18, w: inner.w, h: inner.h - 20 };
-  const a = chart(v, area, { x: [1.5, 12.5], y: [0, max], xTicks: [], yTicks: [0, 0.05, 0.1, 0.15, 0.2, 0.4, 0.6, 0.8, 1].filter((t) => t <= max + 1e-9 && (max <= 0.3 || Math.round(t * 20) % 4 === 0)), yFmt: (y) => `${v.fmt.num(y * 100, 0)} %`, left: 40 });
+  const a = chart(v, area, { x: [1.5, 12.5], y: [0, max], xTicks: [], yTicks: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.6, 0.8, 1].filter((t) => t <= max + 1e-9 && (max <= 0.3 || Math.round(t * 20) % 4 === 0)), yFmt: (y) => `${v.fmt.num(y * 100, 0)} %`, left: 40 });
   const slot = a.plot.w / 11;
   for (let sum = 2; sum <= 12; sum++) {
     const x = a.X(sum) - slot * 0.34;

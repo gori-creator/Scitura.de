@@ -1,6 +1,7 @@
 /** „Absolut oder relativ?“: Abstand der Anzahl wächst, Abstand der relativen Häufigkeit schrumpft. */
 import { withAlpha, type Rect } from '../../../sim-core';
 import { gaps } from './model';
+import { drawStill } from './scene-table';
 import { card, chart, glue, label, line, para, ticks, type View } from './ui';
 
 export interface GapState {
@@ -71,12 +72,12 @@ export function drawGap(v: View, w: number, h: number, s: GapState): void {
 
   // Zahlen an festen Stellen derselben Reihe
   const side_: Rect = narrow ? { x: 6, y: h - cardH - 2, w: w - 12, h: cardH - 4 } : { x: w - side, y: 6, w: side - 6, h: h - 12 };
-  const inner = card(v, side_, v.say(`Münzreihe Nr. ${s.nr}`, `Coin series no. ${s.nr}`), th.series[2]!);
+  const inner = card(v, side_, v.say(`Abstände, Reihe Nr. ${s.nr}`, `Gaps, series no. ${s.nr}`), th.series[2]!);
   const marks = [10, 100, 1000, 10000, 100000].filter((n) => n <= total);
   const cols = [0.02, 0.36, 0.69];
-  const head = [v.say('Würfe n', 'throws n'), v.say('Anzahl-Abstand', 'count gap'), v.say('h-Abstand', 'h gap')];
+  const head = [v.say('Würfe n', 'throws n'), v.say('Anzahl', 'count'), v.say('relativ', 'relative')];
   head.forEach((t, i) => label(v, t, inner.x + cols[i]! * inner.w, inner.y + 12, inner.w * 0.32, { size: 11.5, weight: 700, color: th.muted }));
-  const rh = Math.min(30, (inner.h - 20) / (marks.length + (narrow ? 0 : 0)) );
+  const rh = Math.min(28, (inner.h - 20) / marks.length);
   marks.forEach((n, i) => {
     const y = inner.y + 18 + i * rh + rh * 0.6;
     const done = shown >= n;
@@ -90,6 +91,8 @@ export function drawGap(v: View, w: number, h: number, s: GapState): void {
   if (!narrow && rest > 60) {
     let y = after + 6;
     y += para(v, v.say('Grau: andere Münzreihen. Grün gestrichelt: hier liegen etwa 95 % aller Reihen.', 'Grey: other coin series. Green dashed: about 95 % of all series lie inside.'), inner.x, y, inner.w, { size: 12.5, color: th.muted }) + 10;
-    para(v, glue(v.say('Oben wird der Trichter breiter (etwa wie √n), unten enger (etwa wie 1 : √n). Nichts „gleicht sich aus“: Ein Vorsprung bleibt, er fällt nur weniger ins Gewicht.', 'At the top the funnel widens (roughly like √n), at the bottom it narrows (roughly like 1 ÷ √n). Nothing “evens out”: a lead remains, it just matters less.')), inner.x, y, inner.w, { size: 13.5, weight: 600, maxH: inner.y + inner.h - y });
+    y += para(v, glue(v.say('Oben wird der Trichter breiter (etwa wie √n), unten enger (etwa wie 1 : √n). Nichts „gleicht sich aus“: Ein Vorsprung bleibt, er fällt nur weniger ins Gewicht.', 'At the top the funnel widens (roughly like √n), at the bottom it narrows (roughly like 1 ÷ √n). Nothing “evens out”: a lead remains, it just matters less.')), inner.x, y, inner.w, { size: 13.5, weight: 600, maxH: inner.y + inner.h - y }) + 12;
+    const last = Array.from({ length: 6 }, (_, i) => (shown - 6 + i >= 0 ? (s.main[shown - 6 + i]! - (s.main[shown - 7 + i] ?? 0) ? 0 : 1) : 0));
+    if (shown >= 6) drawStill(v, { x: inner.x, y, w: inner.w, h: Math.min(170, inner.y + inner.h - y) }, { exp: 'coin', outcomes: last }, v.say('die letzten 6 Würfe', 'the last 6 tosses'));
   }
 }
