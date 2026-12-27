@@ -81,6 +81,7 @@ export function biasCount(lang: Lang, id: 'einseitig' | 'gemischt'): { a: number
 export function limitMessage(v: Words, s: LimitState): Message {
   if (s.fall === 'gross') return { text: v.tr('limBigMsg'), tone: 'info' };
   if (s.fall === 'sport') {
+    if (s.hidden) return { text: v.tr('reveal'), tone: 'info' };
     const c = biasCount(v.lang, 'einseitig');
     return { text: v.tr('limSport', { w: BIAS_WORD[v.lang], a: c.a, b: c.b }), tone: 'no' };
   }
@@ -162,10 +163,10 @@ function drawSport(v: View, x: number, y: number, w: number, bottom: number, s: 
     }
     ty += 18;
     for (const sample of limitSamples(v.lang, m, s.seed, wide ? 5 : 3)) {
-      const line = sentence(sample.words);
+      const line = s.hidden ? '?' : sentence(sample.words);
       const h = paragraphHeight(v, line, cw - 14, 13) + 6;
       if (ty + h > bottom) break;
-      const has = sample.words.includes(word);
+      const has = !s.hidden && sample.words.includes(word);
       box(v, { x: bx, y: ty, w: cw, h }, v.th.series[has ? 1 : 0]!, { alpha: v.th.dark ? 0.12 : 0.06, width: has ? 1.5 : 1, radius: 6 });
       paragraph(v, line, bx + 7, ty + 3, cw - 14, { size: 13 });
       ty += h + 4;
@@ -223,7 +224,7 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
   const w = r.w - 16;
   const bottom = bottomBanner(v, r, limitMessage(v, s)) - 6;
   const wide = !v.compact && w >= 620;
-  const title = s.fall === 'tiere' ? 'limTierTitle' : s.fall === 'sport' ? 'limSportTitle' : 'limBigTitle';
+  const title = s.fall === 'tiere' ? 'limTierTitle' : s.fall === 'sport' ? (s.hidden ? 'limSportAsk' : 'limSportTitle') : 'limBigTitle';
   text(v, v.tr(title), x, 20, { size: 15, weight: 700, max: w });
   if (s.fall === 'tiere') drawAnimals(v, x, 28, w, bottom, s, wide);
   else if (s.fall === 'sport') drawSport(v, x, 28, w, bottom, s, wide);

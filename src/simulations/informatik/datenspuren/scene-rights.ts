@@ -50,7 +50,7 @@ function overview(v: View, r: Rect, y: number): void {
       const cx = x + c * (cw + 8);
       box(v, { x: cx, y: ry, w: cw, h: h - 4 });
       fitted(v, p.name[v.lang], cx + 8, ry + 17, cw - 100, { size: 13.5, weight: 700 });
-      text(v, p.where, cx + cw - 8, ry + 17, { size: 12, color: v.th.muted, align: 'right' });
+      text(v, v.lang === 'de' ? p.where : p.where.replace('DSGVO', 'GDPR'), cx + cw - 8, ry + 17, { size: 12, color: v.th.muted, align: 'right' });
       paragraph(v, p.plain[v.lang], cx + 8, ry + 22, cw - 16, { size });
     }
     ry += h;
@@ -81,7 +81,7 @@ export function drawRights(v: View, r: Rect, s: RightsState): void {
   const verdict = rightsVerdict(s);
   opt.options.forEach((id, i) => {
     const p = principle(id);
-    const selected = s.answer === String(i + 1) && !s.hidden;
+    const selected = s.answer === String(i + 1);
     const correct = verdict === 'ok' && i === opt.answer;
     const wrong = verdict === 'wrong' && selected;
     const col = correct ? v.th.series[2]! : wrong ? v.th.series[1]! : v.th.series[0]!;

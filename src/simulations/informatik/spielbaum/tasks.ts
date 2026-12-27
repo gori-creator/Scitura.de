@@ -200,11 +200,11 @@ const MAKERS: readonly ((rand: () => number) => Draft)[] = [
     const cell = winningCells(b, toMove(b))[0]! + 1;
     const me = toMove(b).toUpperCase();
     return {
-      question: txt(`${me} ist am Zug. Auf welches Feld muss ${me} setzen, um sofort zu gewinnen? Gib die Feldnummer an.`, `It is ${me}’s turn. Which field wins immediately? Enter the field number.`),
+      question: txt(`${me} ist am Zug. Auf welches Feld muss ${me} setzen, um sofort zu gewinnen? Gib die Feldnummer an.`, `It is ${me}’s turn. Which square wins immediately? Enter its number.`),
       figure: { type: 'board', board: b },
       options: null,
       answer: cell,
-      solution: txt(`Feld ${cell} macht drei in einer Reihe.`, `Field ${cell} completes three in a row.`),
+      solution: txt(`Feld ${cell} macht drei in einer Reihe.`, `Square ${cell} completes three in a row.`),
     };
   },
   (rand) => {
@@ -213,11 +213,11 @@ const MAKERS: readonly ((rand: () => number) => Draft)[] = [
     const cell = winningCells(b, other(me))[0]! + 1;
     const [a, c] = [me.toUpperCase(), other(me).toUpperCase()];
     return {
-      question: txt(`${a} ist am Zug und kann nicht sofort gewinnen. Auf welches Feld muss ${a} setzen, damit ${c} nicht im nächsten Zug gewinnt?`, `It is ${a}’s turn and ${a} cannot win at once. Which field stops ${c} from winning next turn?`),
+      question: txt(`${a} ist am Zug und kann nicht sofort gewinnen. Auf welches Feld muss ${a} setzen, damit ${c} nicht im nächsten Zug gewinnt?`, `It is ${a}’s turn and ${a} cannot win at once. Which square stops ${c} from winning next turn?`),
       figure: { type: 'board', board: b },
       options: null,
       answer: cell,
-      solution: txt(`${c} droht auf Feld ${cell}. Dort muss ${a} setzen.`, `${c} threatens field ${cell}. ${a} has to take it.`),
+      solution: txt(`${c} droht auf Feld ${cell}. Dort muss ${a} setzen.`, `${c} threatens square ${cell}. ${a} has to take it.`),
     };
   },
   (rand) => {
@@ -266,10 +266,14 @@ const MAKERS: readonly ((rand: () => number) => Draft)[] = [
     const total = leafCount(width!, depth!);
     let leaves: number[];
     let seen: number;
+    let tie: boolean;
     do {
       leaves = leafValues(total, int(rand, 1, 99999));
-      seen = leavesSeen(miniSteps(miniTree(width!, depth!, leaves), true));
-    } while (seen === total);
+      const steps = miniSteps(miniTree(width!, depth!, leaves), true);
+      seen = leavesSeen(steps);
+      // Bei Gleichstand schneidet nicht jede Fassung ab: Die Anzahl wäre nicht eindeutig
+      tie = steps.some((s) => s.kind === 'cut' && s.have === s.bound);
+    } while (seen === total || tie);
     return {
       question: txt('Oben ist MAX am Zug. Wie viele Blätter wertet Alpha-Beta aus, wenn es von links nach rechts geht?', 'MAX moves at the top. How many leaves does alpha-beta evaluate, going from left to right?'),
       figure: { type: 'tree', width: width!, depth: depth!, leaves },

@@ -39,7 +39,8 @@ export function duration(v: Tv, seconds: number): string {
 export const gameSeconds = (i: number, speed: number): number => (GAMES[i]!.factor * 10 ** GAMES[i]!.power) / speed;
 
 export function menschMessage(v: Tv, s: MenschState): Message {
-  if (s.hidden) return { text: v.tr('guess'), tone: 'info' };
+  // Beim Turing-Test ist nichts verdeckt
+  if (s.hidden && s.topic !== 'turing') return { text: v.tr('guess'), tone: 'info' };
   if (s.topic === 'zahlen') {
     const c = tttCensus();
     return { text: v.tr('numMessage', { p: v.fmt.num(c.positions), g: v.fmt.num(c.games) }), tone: 'ok' };

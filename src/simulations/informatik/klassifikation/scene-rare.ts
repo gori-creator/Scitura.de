@@ -21,7 +21,7 @@ export function rareMessage(v: Words, s: RareState): Message {
   const m = rareMatrix(parts, s.rule, s.t);
   if (s.hidden) return { text: v.tr('rareHidden'), tone: 'info' };
   const a = percentText(metrics(m).accuracy, v.lang);
-  if (s.rule === 'immer') return { text: v.tr('rareImmer', { a, d: s.d }), tone: 'no' };
+  if (s.rule === 'immer') return { text: `${v.tr('rareImmer', { a })}${s.d <= 20 ? ` ${v.tr('rareFools')}` : ''}`, tone: 'no' };
   if (s.rule === 'alles') return { text: v.tr('rareAlles', { s: m.tp + m.fp, tp: m.tp }), tone: 'no' };
   return { text: v.tr('rarePruef', { tp: m.tp, d: s.d, fp: m.fp, a }), tone: m.fn === 0 && m.fp <= m.tp ? 'ok' : 'info' };
 }

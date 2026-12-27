@@ -28,6 +28,8 @@ export function amountMessage(v: Words, s: AmountState): Message {
   if (s.cfg.fit === 'einseitig') return { text: v.tr('amountOneSided', { a: pct(last), b: pct(ref[ref.length - 1]!) }), tone: 'no' };
   if (s.cfg.noise > 0) {
     const r = percentText(s.cfg.noise, v.lang);
+    const clean = ref[ref.length - 1]!;
+    if (s.cfg.method === 'mittel' && last > clean + 3) return { text: v.tr('amountNoiseMuch', { r, a: pct(last), b: pct(clean) }), tone: 'no' };
     return s.cfg.method === 'nachbar'
       ? { text: v.tr('amountNoiseNear', { r, a: pct(last) }), tone: 'no' }
       : { text: v.tr('amountNoiseMeans', { r, a: pct(last), b: pct(first) }), tone: 'info' };
@@ -39,13 +41,13 @@ export function curveRows(v: Words, s: AmountState, narrow: boolean): string[][]
   const curve = learningCurve(s.cfg);
   const sizes = CURVE_SIZES.map((n) => String(n));
   const errs = curve.map((e) => (s.hidden ? '?' : `${Math.round(e)}`));
-  if (!narrow) return [[v.tr('curveRow'), ...sizes], [`${v.tr('curveRowE')} %`, ...errs]];
+  if (!narrow) return [[v.tr('curveRow'), ...sizes], [`${v.tr('curveRowE')} in %`, ...errs]];
   const half = 5;
   return [
     [v.tr('curveRow'), ...sizes.slice(0, half)],
-    [`${v.tr('curveRowE')} %`, ...errs.slice(0, half)],
+    [`${v.tr('curveRowE')} in %`, ...errs.slice(0, half)],
     [v.tr('curveRow'), ...sizes.slice(half), ''],
-    [`${v.tr('curveRowE')} %`, ...errs.slice(half), ''],
+    [`${v.tr('curveRowE')} in %`, ...errs.slice(half), ''],
   ];
 }
 
@@ -146,7 +148,7 @@ export function drawAmount(v: View, r: Rect, s: AmountState): void {
   const sampleItems: LegendItem[] = [
     { label: v.lang === 'de' ? 'Äpfel' : 'apples', draw: (w, x, y) => mark(w, x, y, { shape: 'circle', color: w.th.series[0]! }) },
     { label: v.lang === 'de' ? 'Birnen' : 'pears', draw: (w, x, y) => mark(w, x, y, { shape: 'square', color: w.th.series[3]! }) },
-    ...(s.cfg.noise > 0 ? [{ label: v.tr('sampleWrong'), draw: (w: View, x: number, y: number) => mark(w, x, y, { shape: 'circle', color: w.th.muted, wrong: true }) }] : []),
+    ...(s.cfg.noise > 0 && !s.hidden ? [{ label: v.tr('sampleWrong'), draw: (w: View, x: number, y: number) => mark(w, x, y, { shape: 'circle', color: w.th.muted, wrong: true }) }] : []),
   ];
   if (!v.compact) {
     const lw = Math.round(r.w * 0.56);

@@ -1545,7 +1545,7 @@ export const informatik: Subject = {
             slug: L('sprachmodell-naechstes-wort', 'language-model-next-word'),
             title: L('Sprachmodell: das nächste Wort', 'Language model: the next word'),
             summary: L(
-              'Folgewörter in kleinen Texten zählen, Satz für Satz würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
+              'Folgewörter in kleinen Texten zählen, Sätze Wort für Wort würfeln und Temperatur ausprobieren. Sieh, warum aus wahren Sätzen falsche entstehen. Mit Aufgaben.',
               'Count next words in small texts, roll sentences word by word and try the temperature. See why true sentences can turn into false ones. With tasks.',
             ),
             grades: [8, 13],

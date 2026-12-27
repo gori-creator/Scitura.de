@@ -21,7 +21,7 @@ Der Rechner hat drei Stufen:
 | Stufe | So zieht er |
 | --- | --- |
 | Zufall | irgendeine erlaubte Zahl |
-| denkt begrenzt voraus | gewinnt sofort, wenn er kann, und lässt dir keinen sofortigen Sieg |
+| denkt begrenzt voraus | gewinnt sofort, wenn er kann, und vermeidet, wenn es geht, dass du sofort gewinnen kannst |
 | perfekt | immer in eine Verluststellung für dich, wenn es eine gibt |
 
 [15 Hölzer spielen](?mode=nim&n=15) · [gegen den perfekten Rechner mit Tipp](?mode=nim&n=12&st=p&hi=1) · [das letzte Holz verliert](?mode=nim&n=13&rv=l) · [der Rechner fängt an](?mode=nim&n=10&fs=c)
@@ -59,7 +59,7 @@ Der Baum wächst viel schneller als die Zahl der Stellungen, weil dieselbe Stell
 
 Zu jedem freien Feld steht, wie das Spiel nach diesem Zug endet, wenn danach beide Seiten perfekt spielen: **gewinnt**, **remis** (unentschieden) oder **verliert**. Die leere Stellung hat den Wert remis. **Unentschieden heißt also nicht schlecht gespielt.**
 
-[Von vorn](?mode=ttt) · [O am Zug: welcher Zug verliert?](?mode=ttt&tb=x...o...x&ts=o) · [gegen Zufall](?mode=ttt&lv=z)
+[Von vorn](?mode=ttt) · [O am Zug: welche Züge verlieren?](?mode=ttt&tb=x...o...x&ts=o) · [gegen Zufall](?mode=ttt&lv=z)
 
 ## Minimax (Vertiefung)
 
@@ -67,7 +67,7 @@ An den Blättern stehen Zahlen, je größer, desto besser für die erste Seite (
 
 Beispiel mit den Blättern 3, 5, 2, 9: MIN wählt links 3 und rechts 2, MAX wählt darüber 3.
 
-**Ausblick Alpha-Beta:** Man muss nicht jeden Baum ganz durchrechnen. Im Beispiel reicht nach der 2 rechts schon fest: Dort bekommt MAX höchstens 2, also weniger als die 3 links. Das Blatt 9 wird nicht mehr gebraucht. Der Wert der Wurzel bleibt derselbe.
+**Ausblick Alpha-Beta:** Man muss nicht jeden Baum ganz durchrechnen. Im Beispiel steht nach der 2 rechts schon fest: Dort bekommt MAX höchstens 2, also weniger als die 3 links. Das Blatt 9 wird nicht mehr gebraucht. Der Wert der Wurzel bleibt derselbe.
 
 [Vier Blätter](?mode=minimax&md=2&lb=3%2C5%2C2%2C9) · [dasselbe mit Alpha-Beta](?mode=minimax&md=2&lb=3%2C5%2C2%2C9&ab=1) · [Baum mit 16 Blättern](?mode=minimax&md=4&ms=7&ab=1)
 
@@ -108,7 +108,7 @@ Verluststellungen sind 1, 5, 9, 13. Von 11 nimmt man 2 und lässt 9 liegen.
 
 </details>
 
-3. Zeichne den Spielbaum für 3 Hölzer (je 1 oder 2) und bewerte ihn. [Aufgabe laden](?mode=baum&tn=3&tl=6&_hide=1)
+3. Zeichne den Spielbaum für 3 Hölzer (je 1 oder 2) und bewerte ihn. Klappe danach zum Vergleich die Knoten auf. [Aufgabe laden](?mode=baum&tn=3&tl=0&_hide=1)
 
 <details><summary>Lösung anzeigen</summary>
 

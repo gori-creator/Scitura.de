@@ -51,7 +51,7 @@ function token(v: View, cx: number, cy: number, r: number, id: string | null, hi
   g.fill();
   g.lineWidth = 2;
   g.strokeStyle = col;
-  if (!id) g.setLineDash([4, 3]);
+  if (!id && !hidden) g.setLineDash([4, 3]);
   g.stroke();
   g.beginPath();
   g.arc(cx, cy - r * 0.62, r * 0.1, 0, Math.PI * 2);
@@ -128,10 +128,10 @@ export function drawTrack(v: View, r: Rect, s: TrackState): void {
   y += toggles(v, x, y, lw, s) + 6;
   y += siteCard(v, x, y, lw, s) + 8;
   const sum = summary(visitsUpTo(s));
-  const guess = sum.seen === 0 ? v.tr('vGuessNone') : v.tr('vGuess', { ip: IP });
+  const guess = s.hidden ? v.tr('think') : sum.seen === 0 ? v.tr('vGuessNone') : v.tr('vGuess', { ip: IP });
 
   if (wide) {
-    y += banner(v, x, y, lw, trackSummary(v, s), sum.seen > 0 ? 'info' : 'ok') + 6;
+    y += banner(v, x, y, lw, trackSummary(v, s), s.hidden || sum.seen > 0 ? 'info' : 'ok') + 6;
     y += paragraph(v, v.tr('vCloak'), x, y, lw, { size: 12.5, color: v.th.muted }) + 8;
     const h = r.h - y - 6;
     if (h > 80) drawTile(v, { x, y, w: lw, h }, 'marke', v.tr('pCloak'));
@@ -148,7 +148,7 @@ export function drawTrack(v: View, r: Rect, s: TrackState): void {
     return;
   }
   y += visitTable(v, x, y, w, s, 20) + 8;
-  y += banner(v, x, y, w, trackSummary(v, s), sum.seen > 0 ? 'info' : 'ok') + 6;
+  y += banner(v, x, y, w, trackSummary(v, s), s.hidden || sum.seen > 0 ? 'info' : 'ok') + 6;
   y += paragraph(v, guess, x, y, w, { size: 12.5, color: v.th.muted }) + 8;
   if (r.h - y > 100) y += whoTable(v, x, y, w, s) + 8;
   photos(v, x, y, w, r.h - 4, [{ key: 'marke', caption: 'pCloak' }]);

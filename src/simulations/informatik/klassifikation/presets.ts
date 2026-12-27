@@ -11,14 +11,14 @@ const amount = { mode: 'menge', mth: 'mittel', rs: 0, pas: 'passend', r: 20, mn:
 
 /** Jedes Beispiel setzt alle Werte, die es zeigt (kein Rest aus dem vorigen Zustand). */
 export const PRESETS = [
-  { id: 'split', label: L('Äpfel und Birnen: 70 % Training', 'Apples and pears: 70 % training'), values: val({ ...split }) },
-  { id: 'memo', label: L('Auswendiglerner: 100 % im Training', 'Memoriser: 100 % in training'), values: val({ ...split, lern: 'merken' }) },
-  { id: 'few', label: L('Nur 20 % zum Lernen', 'Only 20 % for learning'), values: val({ ...split, ant: 20, s: 2 }) },
+  { id: 'split', label: L('Äpfel und Birnen: 70 % Training', 'Apples and pears: 70% training'), values: val({ ...split }) },
+  { id: 'memo', label: L('Auswendiglerner: 100 % im Training', 'Memoriser: 100% in training'), values: val({ ...split, lern: 'merken' }) },
+  { id: 'few', label: L('Nur 20 % zum Lernen', 'Only 20% for learning'), values: val({ ...split, ant: 20, s: 2 }) },
   { id: 'cats', label: L('Katzen und Hunde aufteilen', 'Splitting cats and dogs'), values: val({ ...split, ds: 'tiere', st: 2 }) },
   { id: 'spam', label: L('Spamfilter: echte Post nicht verlieren', 'Spam filter: do not lose real mail'), values: val({ ...err }) },
   { id: 'smoke', label: L('Rauchmelder: keinen Brand übersehen', 'Smoke detector: miss no fire'), values: val({ ...err, fall: 'rauch', t: 40, kn: 20, kp: 1 }) },
   { id: 'all-alarm', label: L('Schwellenwert 0: alles wird gemeldet', 'Threshold 0: everything is reported'), values: val({ ...err, fall: 'rauch', t: 0, kn: 20, kp: 1 }) },
-  { id: 'always-ok', label: L('„Immer in Ordnung“: 95 %', '“Always fine”: 95 %'), values: val({ ...rare }) },
+  { id: 'always-ok', label: L('„Immer in Ordnung“: 95 %', '“Always fine”: 95%'), values: val({ ...rare }) },
   { id: 'device', label: L('Prüfgerät statt Raten', 'Testing device instead of guessing'), values: val({ ...rare, reg: 'pruef', pt: 40 }) },
   { id: 'red-apples', label: L('Rote Äpfel fehlen', 'Red apples are missing'), values: val({ ...bias }) },
   { id: 'red-fixed', label: L('Rote Äpfel ergänzt', 'Red apples added'), values: val({ ...bias, erg: 8 }) },

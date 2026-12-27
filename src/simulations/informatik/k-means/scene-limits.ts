@@ -74,6 +74,6 @@ export function drawLimits(v: View, r: Rect, s: LimitState): void {
   drawMap(v, { x: 20 + half, y, w: half, h: mh }, { ...base, labels: s.hidden ? null : res.labels, centers: s.hidden ? null : res.centers });
   y += mh + 8;
   if (unit) y += lines(v, [v.tr(s.normed ? 'lNormed' : 'lRaw')], 8, y, bw, { weight: 700 }) + 2;
-  if (!s.hidden) y += lines(v, [v.tr(`lWhy_${c.id}`)], 8, y, bw, { size: v.compact ? 13 : 14 }) + 6;
+  if (!s.hidden) y += lines(v, [v.tr(unit && s.normed ? 'lWhy_umgerechnet' : `lWhy_${c.id}`)], 8, y, bw, { size: v.compact ? 13 : 14 }) + 6;
   photos(v, 8, y, bw, bottom, PHOTOS[c.id]!, 170);
 }

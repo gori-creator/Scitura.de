@@ -3,7 +3,7 @@
  * Kontext bei unbekanntem Anfang und der Vergleich der drei Modelle.
  */
 import { type Rect } from '../../../sim-core';
-import { bottomBanner, box, chips, distTable, heading, paragraph, paragraphHeight, text, type Chip, type DistRow, type Message, type View, type Words } from './common';
+import { bottomBanner, box, chips, distTable, heading, paragraph, paragraphHeight, text, veiledOrder, type Chip, type DistRow, type Message, type View, type Words } from './common';
 import { type CorpusId } from './corpora';
 import { START, copyShare, generate, isCopy, lookup, modelOf, percentText, sentence, total, type Lookup, type Model } from './model';
 import { drawTiles } from './tiles';
@@ -52,15 +52,21 @@ export function memMessage(v: Words, s: MemState): Message {
 /** Kontextzeilen: erst die unbekannten, dann der benutzte Kontext. */
 export function ladder(v: Words, s: MemState, hidden: boolean): { context: string[]; note: string; used: boolean }[] {
   const { look } = memData(v.lang, s);
-  const rows = look.missed.map((context) => ({ context, note: hidden ? '?' : v.tr('memMissed'), used: false }));
+  if (hidden) {
+    // Alle Stufen gleich zeigen, sonst sieht man, welcher Kontext benutzt wird
+    const full = look.missed[0] ?? look.context;
+    return Array.from({ length: full.length + 1 }, (_, i) => ({ context: full.slice(i), note: '?', used: false }));
+  }
+  const rows = look.missed.map((context) => ({ context, note: v.tr('memMissed'), used: false }));
   const note = look.order === 0 ? v.tr('memUsedZero', { k: look.cands.length }) : v.tr('memUsed', { k: look.cands.length });
-  rows.push({ context: look.context, note: hidden ? '?' : note, used: true });
+  rows.push({ context: look.context, note, used: true });
   return rows;
 }
 
 export function memRows(v: Words, look: Lookup, hidden: boolean): DistRow[] {
   const t = total(look.cands);
-  return look.cands.map((c) => ({ word: c.word, count: hidden ? '?' : String(c.count), share: hidden ? '?' : percentText(c.count / t, v.lang), p: hidden ? 0 : c.count / t }));
+  const rows = look.cands.map((c) => ({ word: c.word, count: hidden ? '?' : String(c.count), share: hidden ? '?' : percentText(c.count / t, v.lang), p: hidden ? 0 : c.count / t }));
+  return veiledOrder(rows, hidden);
 }
 
 const chipsFor = (context: readonly string[], used: boolean): Chip[] =>
@@ -72,7 +78,7 @@ export function drawMemory(v: View, r: Rect, s: MemState): void {
   const w = r.w - 16;
   const bottom = bottomBanner(v, r, memMessage(v, s)) - 6;
   const wide = !v.compact && w >= 620;
-  text(v, v.tr('memTitle', { n: s.order }), x, 20, { size: 15, weight: 700, max: w });
+  text(v, v.tr(s.order === 1 ? 'memTitle1' : 'memTitle', { n: s.order }), x, 20, { size: 15, weight: 700, max: w });
   let y = 28;
   heading(v, v.tr('memGiven'), x, y + 12);
   y += 18;

@@ -47,7 +47,7 @@ Viele Seiten binden Inhalte von anderen Anbietern ein, zum Beispiel Werbung. Hie
 | Cookies löschen | neue Marke danach | Adresse und Merkmale, damit lässt sich vermutlich zusammenführen |
 | Werbeblocker | der Dienst wird nicht geladen | die besuchten Seiten selbst |
 
-Dass Adresse und Merkmale reichen, um jemanden wiederzuerkennen, ist **nicht sicher**. Eine Adresse gehört auch nicht zu einer Person: Im selben Haushalt teilen sich mehrere sie.
+Dass Adresse und Merkmale reichen, um jemanden wiederzuerkennen, ist **nicht sicher**. Eine Adresse gehört auch nicht zu einer Person: In einem Haushalt teilen sich oft mehrere Menschen dieselbe Adresse.
 
 [Ohne Schutz verfolgen](?mode=verfolgen&ck=1&pv=0&cl=0&bl=0&st=1) · [privates Fenster](?mode=verfolgen&pv=1) · [mit Blocker](?mode=verfolgen&bl=1)
 
@@ -127,12 +127,12 @@ Rechne oder entscheide zuerst selbst, dann prüfe mit der Simulation. In der Ans
 
 </details>
 
-**3. Die Marke.** Was ist ein Cookie beim Werbedienst wie eine Garderobenmarke?
+**3. Die Marke.** Was hat ein Cookie des Werbedienstes mit einer Garderobenmarke gemeinsam?
 
 <details>
 <summary>Lösung</summary>
 
-Eine Nummer, die der Dienst beim ersten Besuch ausgibt und bei späteren Besuchen wiedererkennt.
+Es enthält eine Nummer, die der Dienst beim ersten Besuch ausgibt und bei späteren Besuchen wiedererkennt.
 
 </details>
 

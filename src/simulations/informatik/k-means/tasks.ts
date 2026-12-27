@@ -230,7 +230,7 @@ function body(kind: number, rand: Rand, round: number): Body {
         question: both((l) => (l === 'de' ? `Diese Punkte bilden eine Gruppe. Welchen ${axis}-Wert bekommt ihr neues Zentrum?` : `These points form a group. Which ${axis} value does its new centre get?`)),
         table: pointTable(points),
         answer: mean,
-        solution: both((l) => `${axis} = (${sumText(values, l)}) : ${values.length} = ${num(mean)[l]}`),
+        solution: both((l) => `${axis} = (${sumText(values, l)}) ${l === 'de' ? ':' : '÷'} ${values.length} = ${num(mean)[l]}`),
         photo: pick<ImageKey>(['obstkorb', 'obstschale'], rand),
       };
     }
@@ -270,7 +270,7 @@ function body(kind: number, rand: Rand, round: number): Body {
           question: both((l) => (l === 'de' ? `Zentrum A liegt bei ${at(g.centers[0]!, l)}, Zentrum B bei ${at(g.centers[1]!, l)}. Ordne die Punkte zu und verschiebe die Zentren. Welchen ${axis}-Wert hat das neue Zentrum ${'AB'[which]}?` : `Centre A is at ${at(g.centers[0]!, l)}, centre B at ${at(g.centers[1]!, l)}. Assign the points and move the centres. Which ${axis} value does the new centre ${'AB'[which]} have?`)),
           table: pointTable(g.points),
           answer: mean,
-          solution: both((l) => `${l === 'de' ? 'Zu' : 'To'} ${'AB'[which]}: ${members.map((p) => at(p, l)).join(', ')}. ${axis} = (${sumText(values, l)}) : ${values.length} = ${num(mean)[l]}`),
+          solution: both((l) => `${l === 'de' ? 'Zu' : 'To'} ${'AB'[which]}: ${members.map((p) => at(p, l)).join(', ')}. ${axis} = (${sumText(values, l)}) ${l === 'de' ? ':' : '÷'} ${values.length} = ${num(mean)[l]}`),
           photo: 'stadtplan',
         };
       }
@@ -295,7 +295,9 @@ function body(kind: number, rand: Rand, round: number): Body {
       let e = int(rand, 30, 40) * 10;
       for (let k = 1; k <= 5; k++) {
         values.push(e);
-        e -= k < knee ? Math.round(e * (0.55 + rand() * 0.08)) : Math.max(1, Math.round(e * (0.08 + rand() * 0.05)));
+        // Der letzte Abfall vor dem Knick ist auch in der Kurve der deutlichste
+    const drop = k === knee - 1 ? 0.82 : k === 1 ? 0.42 : 0.48;
+    e -= k < knee ? Math.round(e * (drop + rand() * 0.04)) : Math.max(1, Math.round(e * (0.08 + rand() * 0.05)));
       }
       const others = [1, 2, 3, 4, 5].filter((k) => k !== knee);
       const wrong = shuffle(others.filter((k) => k !== 5), rand).slice(0, 1);
