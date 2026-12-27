@@ -4,7 +4,7 @@
  * (reproduzierbar, `seededRandom`); jede Lösung kommt aus den Funktionen
  * des Modells.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { BIT_PATTERNS } from './patterns';
 import { bitsForColors, colorCount, grayLevel, levelGray, levels, nearestColor, rgb, storage, superscript, toHex, type RGB } from './model';
 
@@ -382,6 +382,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: PixTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const v = parseAnswer(input);
   if (v === null) return 'invalid';
   if (task.options) {

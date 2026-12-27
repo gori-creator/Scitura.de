@@ -3,6 +3,7 @@
  * die anderen auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar).
  */
+import { joinThousands } from '../../../sim-core';
 import { MEAN_BOND_ENTHALPY } from '../../../sim-core/chem';
 import { bondEnthalpyEstimate, MONOMER, monomerMass, MONOMERS, rng, type Localized, type MonomerId } from './model';
 
@@ -226,6 +227,7 @@ export function makeTask(n: number): PolyTask {
 
 /** Antwort prüfen: Auswahl als Nummer (1, 2, …), Zahl mit Komma oder Punkt, Einheit erlaubt */
 export function checkTask(task: PolyTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit.replace(/\s+/g, ''), '');
   s = s.replace(/(kJ|g\/mol|g|%)$/i, '');

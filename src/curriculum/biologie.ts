@@ -1,0 +1,236 @@
+import { L, area, planned, topic } from './helpers';
+import type { Subject } from './types';
+
+/**
+ * Biologie: im Aufbau, nur per Link erreichbar (hidden), mit noindex.
+ * Auftrag und Aufteilung: docs/agenten/AUFTRAG-BIOLOGIE-SITZUNG.md (Welle 1, 14 Simulationen).
+ * Entwurf (26.12.2026): Die Lehrpläne sind noch nicht ausgewertet, Klassenstufen sind geschätzt.
+ * Wer eine Simulation fertig baut, ersetzt nur ihren `planned(...)`-Eintrag durch den
+ * vollständigen Eintrag (status 'ready', slug, summary, keywords); Bereiche und Themen
+ * bleiben, damit parallel nichts kollidiert.
+ */
+export const biologie: Subject = {
+  id: 'biologie',
+  slug: L('biologie', 'biology'),
+  title: L('Biologie', 'Biology'),
+  description: L(
+    'Zellen, Vererbung, Körper und Lebensräume: Biologie zum Ausprobieren, Schritt für Schritt.',
+    'Cells, heredity, the body and habitats: biology to try out, step by step.',
+  ),
+  status: 'active',
+  hidden: true,
+  areas: [
+    area({
+      id: 'zelle',
+      slug: L('zelle', 'cell'),
+      title: L('Zelle', 'Cell'),
+      description: L('Aufbau der Zelle, Membran und Stofftransport.', 'Cell structure, membranes and transport.'),
+      kmk: [],
+      topics: [
+        topic('zellaufbau', L('Aufbau der Zelle', 'Cell structure'), [
+          // Nr. 1
+          {
+            id: 'zelle-mikroskop',
+            status: 'ready',
+            slug: L('zellen-mikroskop', 'cells-microscope'),
+            title: L('Zellen unter dem Mikroskop', 'Cells under the microscope'),
+            summary: L(
+              'Mikroskopiere Zwiebelhaut, Wasserpest, Mundschleimhaut und Bakterien, vergleiche Zellen und ordne Größen.',
+              'Look at onion skin, waterweed, cheek cells and bacteria, compare cells and order sizes.',
+            ),
+            keywords: L(
+              ['Mikroskop', 'Zelle', 'Zellorganellen', 'Zellkern', 'Pflanzenzelle', 'Tierzelle', 'Bakterium', 'Vergrößerung', 'Sehfeld'],
+              ['microscope', 'cell', 'organelles', 'nucleus', 'plant cell', 'animal cell', 'bacterium', 'magnification', 'field of view'],
+            ),
+            grades: [5, 11],
+            kmk: [],
+          },
+        ]),
+        topic('stofftransport', L('Membran und Stofftransport', 'Membranes and transport'), [
+          // Nr. 2
+          {
+            id: 'osmose',
+            status: 'ready',
+            slug: L('osmose', 'osmosis'),
+            title: L('Osmose: Wasser wandert durch die Membran', 'Osmosis: water moves through the membrane'),
+            summary: L(
+              'Wasserteilchen gehen durch eine teildurchlässige Membran in beide Richtungen. Zwiebelzelle in Zuckerlösung (Plasmolyse), rote Blutkörperchen in Salzlösung, Kartoffel-Versuch mit isotonischer Konzentration, Beispiele aus dem Alltag und Aufgaben.',
+              'Water particles cross a partially permeable membrane in both directions. Onion cell in sugar solution (plasmolysis), red blood cells in salt solution, potato experiment with the isotonic concentration, everyday examples and tasks.',
+            ),
+            keywords: L(
+              ['Osmose', 'Diffusion', 'Membran', 'Plasmolyse', 'Turgor', 'Hämolyse', 'isotonisch', 'osmotischer Druck', 'Kartoffel'],
+              ['osmosis', 'diffusion', 'membrane', 'plasmolysis', 'turgor', 'haemolysis', 'isotonic', 'osmotic pressure', 'potato'],
+            ),
+            grades: [9, 12],
+          },
+        ]),
+      ],
+    }),
+    area({
+      id: 'stoffwechsel',
+      slug: L('stoffwechsel', 'metabolism'),
+      title: L('Stoffwechsel', 'Metabolism'),
+      description: L('Fotosynthese, Enzyme und Energie in Lebewesen.', 'Photosynthesis, enzymes and energy in living things.'),
+      kmk: [],
+      topics: [
+        topic('fotosynthese', L('Fotosynthese', 'Photosynthesis'), [
+          // Nr. 4
+          planned('fotosynthese-faktoren', L('Fotosynthese: Licht, CO₂ und Temperatur', 'Photosynthesis: light, CO₂ and temperature'), [7, 12]),
+        ]),
+        topic('enzyme', L('Enzyme', 'Enzymes'), [
+          // Nr. 3
+          planned('enzyme', L('Enzyme', 'Enzymes'), [9, 12]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'koerper-des-menschen',
+      slug: L('koerper-des-menschen', 'human-body'),
+      title: L('Körper des Menschen', 'Human body'),
+      description: L('Organe und wie sie zusammenarbeiten.', 'Organs and how they work together.'),
+      kmk: [],
+      topics: [
+        topic('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and circulation'), [
+          // Nr. 5
+          planned('herz-kreislauf', L('Herz und Blutkreislauf', 'Heart and blood circulation'), [5, 10]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'genetik',
+      slug: L('genetik', 'genetics'),
+      title: L('Genetik', 'Genetics'),
+      description: L('Zellteilung, Vererbung, DNA und der Weg vom Gen zum Protein.', 'Cell division, heredity, DNA and the path from gene to protein.'),
+      kmk: [],
+      topics: [
+        topic('zellteilung', L('Zellteilung', 'Cell division'), [
+          // Nr. 6
+          {
+            id: 'mitose',
+            status: 'ready',
+            slug: L('mitose', 'mitosis'),
+            title: L('Mitose und Zellzyklus', 'Mitosis and the cell cycle'),
+            summary: L(
+              'Eine Zelle teilt sich stufenlos vom Zellkern bis zu zwei Tochterzellen: Chromosomen und Chromatiden zählen, Uhr des Zellzyklus, Zwiebelwurzel auszählen, Tier- und Pflanzenzelle vergleichen. Mit Aufgaben.',
+              'A cell divides step by step from one nucleus to two daughter cells: count chromosomes and chromatids, clock of the cell cycle, count an onion root, compare animal and plant cells. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Mitose', 'Zellteilung', 'Zellzyklus', 'Chromosom', 'Chromatid', 'Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Spindel', 'Centriolen', 'Zellplatte', 'DNA-Gehalt', 'S-Phase', 'Kontrollpunkt', 'Zwiebelwurzel'],
+              ['mitosis', 'cell division', 'cell cycle', 'chromosome', 'chromatid', 'interphase', 'prophase', 'metaphase', 'anaphase', 'telophase', 'spindle', 'centrioles', 'cell plate', 'DNA content', 'S phase', 'checkpoint', 'onion root tip'],
+            ),
+          },
+          // Nr. 7
+          {
+            id: 'meiose',
+            slug: L('meiose', 'meiosis'),
+            title: L('Meiose', 'Meiosis'),
+            summary: L(
+              'Wie aus einer Zelle vier Keimzellen mit halbem Chromosomensatz werden: beide Reifeteilungen, Neukombination, Crossing-over und Fehlverteilung.',
+              'How one cell becomes four gametes with half the chromosomes: both meiotic divisions, recombination, crossing over and nondisjunction.',
+            ),
+            status: 'ready',
+            grades: [9, 12],
+            keywords: L(
+              ['Meiose', 'Reifeteilung', 'Keimzellen', 'Spermien', 'Eizelle', 'Polkörperchen', 'Crossing-over', 'Rekombination', 'homologe Chromosomen', 'Chromatiden', 'diploid', 'haploid', 'Trisomie 21', 'Fehlverteilung'],
+              ['meiosis', 'meiotic division', 'gametes', 'sperm', 'egg cell', 'polar body', 'crossing over', 'recombination', 'homologous chromosomes', 'chromatids', 'diploid', 'haploid', 'trisomy 21', 'nondisjunction'],
+            ),
+          },
+        ]),
+        topic('vererbung', L('Vererbung', 'Heredity'), [
+          // Nr. 8
+          {
+            id: 'mendel',
+            status: 'ready',
+            title: L('Mendelsche Regeln', 'Mendel’s laws'),
+            summary: L(
+              'Erbsen kreuzen, Keimzellen ins Schema ziehen, Nachkommen ziehen: dominant und rezessiv, 3 : 1, Rückkreuzung, zwei Merkmale und Stammbaum.',
+              'Cross peas, drag gametes into the square, draw offspring: dominant and recessive, 3 : 1, test cross, two traits and pedigrees.',
+            ),
+            slug: L('mendelsche-regeln', 'mendels-laws'),
+            grades: [9, 12],
+            keywords: L(
+              ['Mendel', 'Vererbung', 'Kreuzungsschema', 'Genotyp', 'Phänotyp', 'dominant', 'rezessiv', 'Rückkreuzung', 'Stammbaum', 'Blutgruppen', 'Erbse'],
+              ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
+            ),
+          },
+        ]),
+        topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
+          // Nr. 9
+          {
+            id: 'dna-replikation',
+            status: 'ready',
+            slug: L('dna-replikation', 'dna-replication'),
+            title: L('DNA: Aufbau und Verdopplung', 'DNA: structure and replication'),
+            summary: L(
+              'Drehbare Doppelhelix, Basen paaren, laufende Replikationsgabel mit Leit- und Folgestrang, Meselson-Stahl-Versuch, Größen der DNA und Aufgaben.',
+              'Rotatable double helix, pairing bases, a running replication fork with leading and lagging strand, the Meselson–Stahl experiment, sizes of DNA and tasks.',
+            ),
+            keywords: L(
+              ['DNA', 'Doppelhelix', 'Basenpaarung', 'Nukleotid', 'Replikation', 'semikonservativ', 'Okazaki', 'Polymerase', 'Meselson-Stahl', 'Chargaff', 'Chromosom'],
+              ['DNA', 'double helix', 'base pairing', 'nucleotide', 'replication', 'semiconservative', 'Okazaki', 'polymerase', 'Meselson–Stahl', 'Chargaff', 'chromosome'],
+            ),
+            grades: [9, 12],
+          },
+          // Nr. 10
+          {
+            id: 'proteinbiosynthese',
+            status: 'ready',
+            slug: L('proteinbiosynthese', 'protein-synthesis'),
+            title: L('Vom Gen zum Protein', 'From gene to protein'),
+            summary: L(
+              'Transkription und Translation in Bewegung: mRNA selbst ergänzen, am Ribosom zusehen, mit der Code-Sonne übersetzen, Mutationen ausprobieren und Spleißen ansehen. Mit Aufgaben.',
+              'Transcription and translation in motion: complete the mRNA, watch the ribosome, translate with the codon wheel, try out mutations and see splicing. With tasks.',
+            ),
+            grades: [9, 12],
+            keywords: L(
+              ['Proteinbiosynthese', 'Transkription', 'Translation', 'mRNA', 'tRNA', 'Ribosom', 'Codon', 'Anticodon', 'Code-Sonne', 'genetischer Code', 'Mutation', 'Leserasterverschiebung', 'Sichelzelle', 'Spleißen', 'Intron', 'Exon', 'codogener Strang', 'RNA-Polymerase'],
+              ['protein synthesis', 'transcription', 'translation', 'mRNA', 'tRNA', 'ribosome', 'codon', 'anticodon', 'codon wheel', 'genetic code', 'mutation', 'frameshift', 'sickle cell', 'splicing', 'intron', 'exon', 'template strand', 'RNA polymerase'],
+            ),
+          },
+        ]),
+      ],
+    }),
+    area({
+      id: 'neurobiologie',
+      slug: L('neurobiologie', 'neurobiology'),
+      title: L('Neurobiologie', 'Neurobiology'),
+      description: L('Nervenzellen, elektrische Signale und Synapsen.', 'Nerve cells, electrical signals and synapses.'),
+      kmk: [],
+      topics: [
+        topic('erregungsleitung', L('Erregung und Übertragung', 'Excitation and transmission'), [
+          // Nr. 12
+          planned('synapse', L('Synapse', 'Synapse'), [9, 13]),
+          // Nr. 11
+          planned('aktionspotenzial', L('Nervenzelle: Ruhe- und Aktionspotenzial', 'Nerve cell: resting and action potential'), [11, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'oekologie',
+      slug: L('oekologie', 'ecology'),
+      title: L('Ökologie', 'Ecology'),
+      description: L('Lebewesen und ihre Beziehungen im Lebensraum.', 'Living things and their relationships in a habitat.'),
+      kmk: [],
+      topics: [
+        topic('populationen', L('Populationen', 'Populations'), [
+          // Nr. 14
+          planned('raeuber-beute', L('Räuber und Beute', 'Predators and prey'), [7, 13]),
+        ]),
+      ],
+    }),
+    area({
+      id: 'evolution',
+      slug: L('evolution', 'evolution'),
+      title: L('Evolution', 'Evolution'),
+      description: L('Wie sich Lebewesen über Generationen verändern.', 'How living things change over generations.'),
+      kmk: [],
+      topics: [
+        topic('evolutionsfaktoren', L('Evolutionsfaktoren', 'Evolutionary factors'), [
+          // Nr. 13
+          planned('selektion', L('Natürliche Selektion', 'Natural selection'), [9, 13]),
+        ]),
+      ],
+    }),
+  ],
+};

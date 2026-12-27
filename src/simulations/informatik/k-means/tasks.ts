@@ -3,7 +3,7 @@
  * Niveau. Die Werte wechseln mit der Aufgabennummer (reproduzierbar); alle
  * Lösungen werden aus den gezeigten Werten berechnet.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { txt, type Txt } from './data';
 import { BITS_PER_COLOR, indexBits, storage } from './image';
 import { assign, countsOf, dist2, means, sse, type Pt } from './model';
@@ -352,6 +352,7 @@ export function makeTask(n: number): Task {
 export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 export function checkTask(task: Task, answer: string): Verdict {
+  answer = joinThousands(answer, task.answer);
   const s = String(answer).trim();
   if (task.options) {
     const i = /^\d$/.test(s) ? Number(s) - 1 : -1;

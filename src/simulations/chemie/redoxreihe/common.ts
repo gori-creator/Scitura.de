@@ -3,7 +3,7 @@
  * Balken, kleines Diagramm, Tippflächen.
  */
 import { drawCard, keepTogether, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
-import { type AtomColors, type ChemTheme } from '../../../sim-core/chem';
+import { drawLabBench, type AtomColors, type ChemTheme } from '../../../sim-core/chem';
 /** Zweisprachiger Text (lokal, Simulationen importieren nicht aus i18n). */
 export type Localized = { de: string; en: string };
 export type Lang = 'de' | 'en';
@@ -121,6 +121,24 @@ export function statusLine(v: View, r: Rect, s: string, color: string | undefine
   const lines = wrap(v, s, r.w - 28, 12.5, 650).slice(0, 2);
   if (draw) lines.forEach((ln, i) => label(v, ln, r.x + 14, r.y + r.h - 16 - (lines.length - 1 - i) * 16, { size: 12.5, weight: 650, color }));
   return lines.length;
+}
+
+/** Deckende Plakette hinter Text, der auf einem Foto steht */
+export function plate(v: View, x: number, y: number, w: number, h: number): void {
+  v.g.save();
+  v.g.fillStyle = withAlpha(v.th.bg, 0.94);
+  roundRect(v.g, x, y, w, h, 8);
+  v.g.fill();
+  v.g.restore();
+}
+
+/** Labortisch hinter einem Versuch: Fläche `r`, Gegenstände stehen auf `top` */
+export function bench(v: View, r: Rect, top: number): void {
+  v.g.save();
+  roundRect(v.g, r.x, r.y, r.w, r.h, 10);
+  v.g.clip();
+  drawLabBench(v.g, { ...r, top, theme: v.th, image: v.image('bench') });
+  v.g.restore();
 }
 
 export function card(v: View, r: Rect, accent?: string): void {

@@ -37,6 +37,7 @@ export { onThemeChange, readTheme } from './theme';
 export { Plot, type AxesOptions, type Handle, type PlotOptions } from './plot';
 export { Clock, FixedStepper } from './clock';
 export { bindUnits, Formatter, formatNumber, formatPiFraction, formatSig, groupThousands, MINUS, NBSP, NNBSP, roundHalfUp, sigDecimals, toleranceDigits, withUnit } from './format';
+export { joinThousands } from './answer';
 export * as term from './formula';
 /** Bewegungssystem für Reaktionsanimationen (Kurven, drei Effekte, Zeitleiste auf anime.js), siehe docs/BEWEGUNG.md */
 export * as motion from './motion';
