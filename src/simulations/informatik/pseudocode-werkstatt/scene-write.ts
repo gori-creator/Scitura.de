@@ -60,7 +60,12 @@ export function drawStatus(v: View, r: Rect, status: Status, maxLines = 3): void
   g.stroke();
   g.restore();
   const mark = status.kind === 'ok' ? '✓ ' : status.kind === 'error' ? '⚠ ' : status.kind === 'fail' ? '✗ ' : '';
-  paragraph(v, mark + status.text, r.x + 10, r.y + 6, r.w - 20, {
+  // einzeilige Meldung in der Höhe mittig setzen
+  g.save();
+  g.font = `${plain ? 400 : 600} 13px ${v.th.font}`;
+  const single = g.measureText(mark + status.text).width <= r.w - 24;
+  g.restore();
+  paragraph(v, mark + status.text, r.x + 10, single ? r.y + Math.max(6, (r.h - 18) / 2) : r.y + 6, r.w - 20, {
     size: 13,
     weight: plain ? 400 : 600,
     color: plain ? v.th.text : col,
