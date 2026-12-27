@@ -37,11 +37,22 @@ export function drawFigure(v: View, r: Rect, f: Figure, solved: boolean): void {
     return;
   }
   if (f.kind === 'rows') {
-    const rh = Math.min(58, (r.h - 4) / f.rows.length);
+    // Hohe Fläche: Name und Zahlen oben, darunter ein breiter Balken
+    const tall = (r.h - 4) / f.rows.length >= 90;
+    const rh = tall ? Math.min(118, (r.h - 4) / f.rows.length) : Math.min(58, (r.h - 4) / f.rows.length);
     const y0 = r.y + (r.h - rh * f.rows.length) / 2;
     f.rows.forEach((row, i) => {
       const y = y0 + i * rh;
       box(v, { x: r.x, y: y + 3, w: r.w, h: rh - 6 }, 9, th.bg, withAlpha(th.text, 0.16));
+      if (tall) {
+        const bar: Rect = { x: r.x + 12, y: y + rh * 0.54, w: r.w - 24, h: rh * 0.26 };
+        label(v, row.name[v.lang], bar.x, y + rh * 0.36, r.w * 0.44, { size: 15, weight: 700 });
+        label(v, `${row.k === null ? '?' : v.fmt.num(row.k, 0)} ${v.say('von', 'of')} ${v.fmt.num(row.n, 0)}`, bar.x + bar.w, y + rh * 0.36, r.w * 0.5, { size: 17, weight: 800, align: 'right' });
+        box(v, bar, 8, withAlpha(th.muted, 0.2));
+        if (row.k !== null) box(v, { ...bar, w: (bar.w * row.k) / row.n }, 8, th.series[0]!);
+        else label(v, '?', bar.x + bar.w / 2, bar.y + bar.h / 2 + 6, bar.w, { size: 17, weight: 800, align: 'center' });
+        return;
+      }
       const mid = y + rh / 2 + 4.5;
       label(v, row.name[v.lang], r.x + 10, mid, r.w * 0.28, { size: 13, weight: 700 });
       const text = `${row.k === null ? '?' : v.fmt.num(row.k, 0)} ${v.say('von', 'of')} ${v.fmt.num(row.n, 0)}`;
@@ -56,14 +67,19 @@ export function drawFigure(v: View, r: Rect, f: Figure, solved: boolean): void {
   }
   if (f.kind === 'coins') {
     const n = f.seq.length + 1;
-    const rad = Math.min(22, (r.w - 6) / n / 2.25, r.h / 3);
+    // Hohe Fläche: mehrere Zeilen, dafür größere Münzen
+    const cols = r.h > r.w * 0.9 && n > 6 ? Math.ceil(n / Math.ceil(n / 4)) : n;
+    const lines = Math.ceil(n / cols);
+    const rad = Math.min(24, (r.w - 6) / cols / 2.25, r.h / (lines * 2.3 + 1));
     const step = rad * 2.25;
-    const x0 = cx - (step * n) / 2 + step / 2;
-    const y = r.y + r.h / 2 - 8;
-    f.seq.forEach((c, i) => coinMark(v, x0 + i * step, y, rad, c === 1));
-    box(v, { x: x0 + f.seq.length * step - rad, y: y - rad, w: rad * 2, h: rad * 2 }, rad, th.bg, th.text, 2);
-    label(v, '?', x0 + f.seq.length * step, y + rad * 0.4, rad * 2, { size: Math.max(12, rad), weight: 800, align: 'center' });
-    label(v, v.say('K = Kopf, Z = Zahl', 'H = heads, T = tails'), cx, y + rad + 22, r.w, { size: 12, color: th.muted, align: 'center' });
+    const x0 = cx - (step * cols) / 2 + step / 2;
+    const y0 = r.y + r.h / 2 - 8 - ((lines - 1) * step) / 2;
+    const at = (i: number): [number, number] => [x0 + (i % cols) * step, y0 + Math.floor(i / cols) * step];
+    f.seq.forEach((c, i) => coinMark(v, ...at(i), rad, c === 1));
+    const [qx, qy] = at(n - 1);
+    box(v, { x: qx - rad, y: qy - rad, w: rad * 2, h: rad * 2 }, rad, th.bg, th.text, 2);
+    label(v, '?', qx, qy + rad * 0.4, rad * 2, { size: Math.max(12, rad), weight: 800, align: 'center' });
+    label(v, v.say('K = Kopf, Z = Zahl', 'H = heads, T = tails'), cx, y0 + (lines - 1) * step + rad + 22, r.w, { size: 12, color: th.muted, align: 'center' });
     return;
   }
   if (f.kind === 'bars') {

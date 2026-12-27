@@ -167,6 +167,18 @@ const builders: Record<Exclude<TaskType, 'classic'>, (r: Rnd) => Built> = {
         wrong: [T('Richtig: Das Gesetz gilt für jede Anzahl.', 'True: the law holds for any number.'), T('Richtig, sonst ist der Würfel gezinkt.', 'True, otherwise the die is loaded.')],
         n: 10,
       },
+      {
+        q: T('„Bei 10 Würfen mit einem fairen Würfel kann die Sechs ganz fehlen.“', '“In 10 rolls of a fair die the six may not appear at all.”'),
+        right: T('Richtig: Das passiert bei etwa 16 % solcher Reihen.', 'True: this happens in about 16 % of such series.'),
+        wrong: [T('Falsch: Nach spätestens 6 Würfen kommt eine Sechs.', 'False: a six comes after 6 rolls at the latest.'), T('Falsch: Dann ist der Würfel sicher gezinkt.', 'False: then the die is certainly loaded.')],
+        n: 10,
+      },
+      {
+        q: T('„1040 Sechsen bei 6000 Würfen passen zu einem fairen Würfel.“', '“1040 sixes in 6000 rolls fit a fair die.”'),
+        right: T('Richtig: 40 mehr als erwartet ist hier übliche Schwankung.', 'True: 40 more than expected is usual variation here.'),
+        wrong: [T('Falsch: Es müssten genau 1000 sein.', 'False: there would have to be exactly 1000.'), T('Falsch: 40 zu viel ist immer verdächtig.', 'False: 40 too many is always suspicious.')],
+        n: 6000,
+      },
     ]);
     return {
       question: T(`Was stimmt? ${item.q.de}`, `What is correct? ${item.q.en}`),
