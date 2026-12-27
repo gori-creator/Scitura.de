@@ -28,7 +28,7 @@ export function factorSummary(v: Pick<View, 'fmt' | 'say'>, s: FactorState): { f
       ? `${b1} ${v.say('·', '×')} ${v.fmt.num(growthFactor(s.p2), 4)} = ${v.fmt.num(growthFactor(s.p1) * growthFactor(s.p2), 4)}`
       : `${b1}${superscript(s.steps)} ≈ ${v.fmt.num(growthFactor(s.p1) ** s.steps, 4)}`;
   const naive = s.mode === 'zwei' ? s.p1 + s.p2 : s.p1 * s.steps;
-  const wrong = s.mode === 'zwei' ? `${pc(s.p1, 0)} ${pc(s.p2, 0)} = ${pc(naive, 0)}` : `${s.steps} ${v.say('·', '×')} ${pc(s.p1, 0)} = ${pc(naive, 0)}`;
+  const wrong = s.mode === 'zwei' ? `${pc(s.p1, 0)} ${pc(s.p2, 0)} = ${pc(naive, 0)}` : `${s.steps} ${v.say('·', '×')} ${s.p1 < 0 ? `(${pc(s.p1, 0)})` : pc(s.p1, 0).replace('+', '')} = ${pc(naive, 0)}`;
   return {
     factor,
     total: pc(total),

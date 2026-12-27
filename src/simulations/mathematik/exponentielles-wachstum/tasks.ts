@@ -6,7 +6,7 @@
  */
 import { formatNumber, joinThousands, seededRandom } from '../../../sim-core';
 import { characteristicTime, exponential, fromTwoPoints, growthFactor, growthTask, parseNumber, solveTarget, totalChange, type SequenceKind } from './model';
-import { SITUATIONS } from './situations';
+import { SITUATIONS, type PictureId } from './situations';
 
 export interface Txt {
   de: string;
@@ -51,6 +51,10 @@ export interface Task {
   hint: Txt;
   graph?: GraphSpec;
   table?: { x: Txt; y: Txt; values: readonly number[] };
+  /** Bild zur Situation */
+  picture?: PictureId;
+  /** Skizze „vorher → nachher“ aus den Angaben der Aufgabe; „?“ steht für das Gesuchte. */
+  sketch?: { from: Txt; to: Txt; over: Txt; dir: 1 | 0 | -1 };
 }
 
 const T = (de: string, en: string): Txt => ({ de, en });
@@ -71,6 +75,10 @@ function choices(r: Rnd, right: Txt, wrong: readonly Txt[]) {
   }
   return { options: all, answer: all.indexOf(right) + 1, tolerance: 0, unit: T('', '') };
 }
+
+const Q = T('?', '?');
+const HUNDRED = T('100 %', '100 %');
+const dirOf = (p: number): 1 | -1 => (p > 0 ? 1 : -1);
 
 type Built = Omit<Task, 'type' | 'level'>;
 type Builder = (r: Rnd) => Built;
@@ -93,6 +101,7 @@ const builders: Record<TaskType, Builder> = {
         p > 0 ? T(`b = 1 + ${p1.de}/100`, `b = 1 + ${p1.en}/100`) : T(`b = 1 − ${p1.de}/100`, `b = 1 − ${p1.en}/100`),
         T(`b = ${b1.de}`, `b = ${b1.en}`),
       ],
+      sketch: { from: HUNDRED, to: Q, over: signedPct(p), dir: dirOf(p) },
       hint: T('Es bleiben 100 % plus bzw. minus die Änderung.', 'What remains is 100 % plus or minus the change.'),
     };
   },
@@ -106,6 +115,7 @@ const builders: Record<TaskType, Builder> = {
       tolerance: 0.05,
       unit: T('%', '%'),
       solution: [T(`p = (b − 1) · 100 %`, `p = (b − 1) × 100 %`), T(`p = (${bt.de} − 1) · 100 % = ${signedPct(p, 1).de}`, `p = (${bt.en} − 1) × 100 % = ${signedPct(p, 1).en}`)],
+      sketch: { from: HUNDRED, to: Q, over: T(`· ${bt.de}`, `× ${bt.en}`), dir: dirOf(p) },
       hint: T('Zieh von b die 1 ab und rechne in Prozent um.', 'Subtract 1 from b and convert to percent.'),
     };
   },
@@ -121,6 +131,7 @@ const builders: Record<TaskType, Builder> = {
       tolerance: Math.max(0.011, 0.0005 * v),
       unit: T('', ''),
       solution: [T(`b = ${b.de}`, `b = ${b.en}`), T(`f(${t}) = ${n2(a).de} · ${b.de}^${t}`, `f(${t}) = ${n2(a).en} × ${b.en}^${t}`), T(`f(${t}) ≈ ${n2(v).de}`, `f(${t}) ≈ ${n2(v).en}`)],
+      sketch: { from: n2(a), to: Q, over: T(`${t} Jahre, je ${signedPct(p).de}`, `${t} years, ${signedPct(p).en} each`), dir: dirOf(p) },
       hint: T('f(t) = a · bᵗ: erst b bestimmen, dann t-mal multiplizieren.', 'f(t) = a × bᵗ: find b first, then multiply t times.'),
     };
   },
@@ -143,6 +154,7 @@ const builders: Record<TaskType, Builder> = {
       solution: [why, T(`Also: ${options[order.indexOf(s.kind)]!.de}.`, `So: ${options[order.indexOf(s.kind)]!.en}.`)],
       hint: T('Vergleiche Differenzen und Quotienten benachbarter Werte.', 'Compare differences and quotients of neighbouring values.'),
       table: { x: s.x, y: s.y, values: s.values },
+      picture: s.picture,
     };
   },
   chain: (r) => {
@@ -162,6 +174,7 @@ const builders: Record<TaskType, Builder> = {
         T(`= ${n2(growthFactor(p1) * growthFactor(p2), 4).de}`, `= ${n2(growthFactor(p1) * growthFactor(p2), 4).en}`),
         T(`Änderung: ${signedPct(total).de}`, `change: ${signedPct(total).en}`),
       ],
+      sketch: { from: HUNDRED, to: Q, over: T(`erst ${signedPct(p1).de}, dann ${signedPct(p2).de}`, `first ${signedPct(p1).en}, then ${signedPct(p2).en}`), dir: 0 },
       hint: T('Multipliziere die beiden Faktoren. Prozentsätze darf man nicht addieren.', 'Multiply the two factors. You must not add the percentages.'),
     };
   },
@@ -179,6 +192,7 @@ const builders: Record<TaskType, Builder> = {
         T(`${k * half} h sind ${k} Halbwertszeiten.`, `${k * half} h are ${k} half-lives.`),
         T(`${n2(a).de} · (1/2)^${k} = ${n2(v).de} mg`, `${n2(a).en} × (1/2)^${k} = ${n2(v).en} mg`),
       ],
+      sketch: { from: T(`${n2(a).de} mg`, `${n2(a).en} mg`), to: Q, over: T(`${k * half} h`, `${k * half} h`), dir: -1 },
       hint: T('Wie oft passt die Halbwertszeit in die Zeit? So oft wird halbiert.', 'How often does the half-life fit into the time? That is how often you halve.'),
     };
   },
@@ -226,6 +240,7 @@ const builders: Record<TaskType, Builder> = {
       tolerance: 0.6,
       unit: T('', ''),
       solution: [T(`a · ${b.de}^${t} = ${n2(v).de}`, `a × ${b.en}^${t} = ${n2(v).en}`), T(`a = ${n2(v).de} : ${b.de}^${t}`, `a = ${n2(v).en} : ${b.en}^${t}`), T(`a ≈ ${n2(got, 0).de}`, `a ≈ ${n2(got, 0).en}`)],
+      sketch: { from: Q, to: n2(v), over: T(`${t} Jahre, je ${signedPct(p).de}`, `${t} years, ${signedPct(p).en} each`), dir: dirOf(p) },
       hint: T('Teile durch bᵗ. Die Prozente nicht wieder abziehen.', 'Divide by bᵗ. Do not just subtract the percentages again.'),
     };
   },
@@ -246,6 +261,7 @@ const builders: Record<TaskType, Builder> = {
         T(`T = lg ${two} : lg ${b.de}`, `T = lg ${two.replace(',', '.')} : lg ${b.en}`),
         T(`T ≈ ${n2(t).de} Jahre`, `T ≈ ${n2(t).en} years`),
       ],
+      sketch: { from: HUNDRED, to: p > 0 ? T('200 %', '200 %') : T('50 %', '50 %'), over: T(`? Jahre, je ${signedPct(p).de}`, `? years, ${signedPct(p).en} each`), dir: dirOf(p) },
       hint: T('Löse bᵀ = 2 bzw. bᵀ = 0,5 mit dem Logarithmus.', 'Solve bᵀ = 2 or bᵀ = 0.5 with the logarithm.'),
     };
   },
@@ -267,6 +283,7 @@ const builders: Record<TaskType, Builder> = {
         T(`${b.de}^t = ${q.de}`, `${b.en}^t = ${q.en}`),
         T(`t = lg ${q.de} : lg ${b.de} ≈ ${n2(s.t).de}`, `t = lg ${q.en} : lg ${b.en} ≈ ${n2(s.t).en}`),
       ],
+      sketch: { from: n2(a), to: n2(z), over: T(`? Jahre, je ${signedPct(p).de}`, `? years, ${signedPct(p).en} each`), dir: dirOf(p) },
       hint: T('Erst durch a teilen, dann beide Seiten logarithmieren.', 'First divide by a, then take the logarithm of both sides.'),
     };
   },
@@ -289,6 +306,7 @@ const builders: Record<TaskType, Builder> = {
         T(`b ≈ ${n2(got.b, 3).de}, a = f(0) ≈ ${n2(got.a).de}`, `b ≈ ${n2(got.b, 3).en}, a = f(0) ≈ ${n2(got.a).en}`),
         T(`p = (b − 1) · 100 % ≈ ${signedPct(got.p, 1).de}`, `p = (b − 1) × 100 % ≈ ${signedPct(got.p, 1).en}`),
       ],
+      sketch: { from: x1, to: x2, over: T(`${t2 - t1} Schritte, je ? %`, `${t2 - t1} steps, ? % each`), dir: dirOf(p) },
       hint: T('Quotient der Werte bilden und die Wurzel mit dem Zeitabstand ziehen.', 'Form the quotient of the values and take the root of the time difference.'),
     };
   },
@@ -329,7 +347,7 @@ const builders: Record<TaskType, Builder> = {
     return {
       question: m.q,
       ...choices(r, m.right, m.wrong),
-      solution: [T(`Richtig ist: ${m.right.de}.`, `Correct: ${m.right.en}.`)],
+      solution: [T(`Die passende Antwort ist: „${m.right.de}“`, `The right answer is: “${m.right.en}”`)],
       hint: m.hint,
     };
   },
@@ -349,6 +367,7 @@ const builders: Record<TaskType, Builder> = {
         T(`b = (${n2(v / a, 4).de})^(1/${n}) ≈ ${n2(1 + got / 100, 4).de}`, `b = (${n2(v / a, 4).en})^(1/${n}) ≈ ${n2(1 + got / 100, 4).en}`),
         T(`p ≈ ${signedPct(got, 1).de}`, `p ≈ ${signedPct(got, 1).en}`),
       ],
+      sketch: { from: n2(a), to: n2(v), over: T(`${n} Jahre, je ? %`, `${n} years, ? % each`), dir: dirOf(p) },
       hint: T('Nicht die Gesamtänderung durch die Jahre teilen: Zieh die n-te Wurzel.', 'Do not divide the total change by the years: take the n-th root.'),
     };
   },
@@ -360,17 +379,17 @@ const builders: Record<TaskType, Builder> = {
     const got = (growthFactor(p) ** k - 1) * 100;
     const b = n2(growthFactor(p), 4);
     return {
-      question: T(`Pro ${unit.de} ändert sich ein Bestand um ${signedPct(p).de}. Wie viel Prozent sind es pro ${long.de} (${k} mal)? (auf eine Stelle)`, `Per ${unit.en} a quantity changes by ${signedPct(p).en}. What percentage is it per ${long.en} (${k} times)? (one decimal)`),
+      question: T(`Pro ${unit.de} ändert sich ein Bestand um ${signedPct(p).de}. Wie viel Prozent sind es pro ${long.de} (${k}-mal)? (auf eine Stelle)`, `Per ${unit.en} a quantity changes by ${signedPct(p).en}. What percentage is it per ${long.en} (${k} times)? (one decimal)`),
       answer: Math.round(got * 10) / 10,
       tolerance: Math.max(0.11, Math.abs(got) * 0.001),
       unit: T('%', '%'),
       solution: [T(`Faktor pro ${long.de}: ${b.de}^${k}`, `factor per ${long.en}: ${b.en}^${k}`), T(`≈ ${n2(growthFactor(p) ** k, 4).de}`, `≈ ${n2(growthFactor(p) ** k, 4).en}`), T(`also ${signedPct(got, 1).de}`, `so ${signedPct(got, 1).en}`)],
+      sketch: { from: HUNDRED, to: Q, over: T(`${k}-mal ${signedPct(p).de}`, `${k} times ${signedPct(p).en}`), dir: dirOf(p) },
       hint: T(`Potenziere den Faktor mit ${k}.`, `Raise the factor to the power of ${k}.`),
     };
   },
 };
 
-/** Aufgabe Nr. q der Stufe 1 oder 2. */
 /** „b^10“, „b^t“ als echte Hochzahlen schreiben. */
 const raise = (s: string): string => s.replace(/\^t/g, 'ᵗ').replace(/\^T/g, 'ᵀ').replace(/\^(\d+)/g, (_, d: string) => [...d].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join(''));
 const pretty = (t: Txt): Txt => T(raise(t.de), raise(t.en));
@@ -378,6 +397,7 @@ function tidy<X extends Task>(task: X): X {
   return { ...task, question: pretty(task.question), solution: task.solution.map(pretty), hint: pretty(task.hint), options: task.options?.map(pretty) };
 }
 
+/** Aufgabe Nr. q der Stufe 1 oder 2. */
 export function makeTask(q: number, level: 1 | 2): Task {
   const nr = Math.max(1, Math.min(999, Math.round(q) || 1));
   const list = level === 1 ? BASIC_TYPES : ADVANCED_TYPES;

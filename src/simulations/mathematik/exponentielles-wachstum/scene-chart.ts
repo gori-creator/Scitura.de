@@ -90,7 +90,9 @@ export function drawChart(plot: Plot, view: View, s: ChartState): void {
     if (rise > 18 && (k + 1) * tc < s.span * 0.95) {
       plot.text((k + 1) * tc, (Y(v0) + Y(v1)) / 2, s.p > 0 ? view.say('· 2', '× 2') : view.say(': 2', '÷ 2'), { color: th.series[4], size: 13, offset: [6, 0], align: 'left', weight: 'bold' });
     }
-    if (s.marks && x1 - x0 > 34 && (k + 1) * tc < s.span * 0.8) plot.text((k + 0.5) * tc, lo, x1 - x0 > 76 ? `T = ${view.fmt.num(tc, 2)}` : 'T', { color: th.series[4], size: 12, offset: [0, -9], align: 'center', weight: 'bold' });
+    // „T“ nur, wo unter der Kurve Platz ist (logarithmisch stehen dort die Zahlen der t-Achse)
+    const room = Math.abs(plot.toPx(0, lo)[1] - plot.toPx(0, Y(Math.min(v0, v1)))[1]);
+    if (s.marks && !s.log && room > 24 && x1 - x0 > 34 && (k + 1) * tc < s.span * 0.8) plot.text((k + 0.5) * tc, lo, x1 - x0 > 76 ? `T = ${view.fmt.num(tc, 2)}` : 'T', { color: th.series[4], size: 12, offset: [0, -9], align: 'center', weight: 'bold' });
   }
   if (s.linear) {
     plot.fn((x) => Y(lin(x)), { color: th.series[1], width: 2.5, dash: [9, 5], from: 0, to: s.span });

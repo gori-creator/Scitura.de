@@ -1,24 +1,8 @@
 /** „Üben“: Aufgabenkarte mit Auswahl oder Zahl, Skizze (Graph, Tabelle) und Lösungsweg. */
-import { withAlpha, type Rect } from '../../../sim-core';
-import { card, chip, label, para, photo, wrap, type View } from './ui';
-import type { GraphSpec, Task, TaskType } from './tasks';
-
-const PICTURES: Record<TaskType, string> = {
-  factor: 'coins',
-  percent: 'pig',
-  value: 'coins',
-  kind: 'taxi',
-  chain: 'car',
-  halving: 'pills',
-  graph: 'book',
-  start: 'pig',
-  logtime: 'dish',
-  target: 'dish',
-  points: 'tea',
-  error: 'coins',
-  rate: 'house',
-  period: 'dish',
-};
+import { roundRect, withAlpha, type Rect } from '../../../sim-core';
+import { picture } from './scene-kind';
+import { box3d, card, chip, label, para, wrap, type View } from './ui';
+import type { GraphSpec, Task } from './tasks';
 
 export interface QuizState {
   q: number;
@@ -99,6 +83,62 @@ function tableSketch(v: View, r: Rect, t: NonNullable<Task['table']>): number {
   return 70;
 }
 
+/** „Vorher → nachher“: zwei Säulen mit den Angaben, das Gesuchte gestrichelt mit „?“. */
+function beforeAfter(v: View, r: Rect, k: NonNullable<Task['sketch']>): void {
+  const g = v.g;
+  const th = v.th;
+  const total = Math.min(r.w, 470);
+  const x0 = r.x + (r.w - total) / 2;
+  const floor = r.y + r.h - 12;
+  const top = r.y + 58;
+  const full = floor - top;
+  const bw = Math.min(96, total * 0.24);
+  const d = 14;
+  const [h1, h2] = k.dir > 0 ? [full * 0.55, full] : k.dir < 0 ? [full, full * 0.55] : [full * 0.8, full * 0.8];
+  box3d(v, x0, floor, total - d, 6, d, th.muted);
+  const bar = (x: number, h: number, text: string, color: string) => {
+    if (text === '?') {
+      g.save();
+      roundRect(g, x, floor - h, bw, h - 2, 4);
+      g.fillStyle = withAlpha(color, 0.12);
+      g.fill();
+      g.strokeStyle = color;
+      g.lineWidth = 2;
+      g.setLineDash([6, 5]);
+      g.stroke();
+      g.restore();
+      label(v, '?', x + bw / 2, floor - h / 2 + 10, bw, { size: 28, weight: 700, align: 'center', color });
+      return;
+    }
+    box3d(v, x, floor - h, bw, h, d, color);
+    label(v, text, x + (bw + d) / 2, floor - h - d * 0.6 - 7, bw + 40, { size: 15, weight: 700, align: 'center' });
+  };
+  const xa = x0 + total * 0.08;
+  const xb = x0 + total * 0.92 - bw - d;
+  bar(xa, h1, k.from[v.lang], th.series[0]!);
+  bar(xb, h2, k.to[v.lang], th.series[4]!);
+  // Pfeil mit der Angabe zwischen den Säulen
+  const ax = xa + bw + d + 14;
+  const bx = xb - 12;
+  const ay = floor - full * 0.32;
+  g.save();
+  g.strokeStyle = th.series[3]!;
+  g.fillStyle = th.series[3]!;
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(ax, ay);
+  g.lineTo(bx - 8, ay);
+  g.stroke();
+  g.beginPath();
+  g.moveTo(bx, ay);
+  g.lineTo(bx - 12, ay - 7);
+  g.lineTo(bx - 12, ay + 7);
+  g.fill();
+  g.restore();
+  const lines = wrap(v, k.over[v.lang], bx - ax, 14, 700);
+  lines.forEach((ln, i) => label(v, ln, (ax + bx) / 2, ay - 12 - (lines.length - 1 - i) * 18, bx - ax, { size: 14, weight: 700, align: 'center', color: th.series[3]! }));
+}
+
 export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   const { task } = s;
   const th = v.th;
@@ -114,9 +154,9 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
   y += para(v, task.question[v.lang], x, y, w, { size: v.compact ? 14.5 : 16, weight: 500, maxLines: 8 }) + 10;
   if (task.table) y += tableSketch(v, { x, y, w, h: 62 }, task.table);
   if (task.graph) {
-    if (wide) graphs(v, { x: x + w + 14, y: inner.y, w: sideW, h: Math.min(inner.h * 0.7, 260) }, task.graph);
+    if (wide) graphs(v, { x: x + w + 14, y: inner.y, w: sideW, h: Math.min(inner.h * 0.9, 420) }, task.graph);
     else {
-      const h = Math.min(v.compact ? 200 : 230, (bottom - y) * 0.45);
+      const h = Math.min(v.compact ? 220 : 280, (bottom - y) * 0.55);
       graphs(v, { x, y, w, h }, task.graph);
       y += h + 10;
     }
@@ -148,11 +188,13 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
     label(v, `${v.say('Deine Antwort', 'Your answer')}: ${s.answer === '' ? '…' : s.answer} ${unit}`, x + 12, y + 25, rect.w - 20, { size: 14, weight: 700 });
     y += 48;
   }
-  // Passendes Foto in die freie Fläche darunter (nur solange kein Lösungsweg Platz braucht)
-  const free = bottom - y - 46;
-  if (!shownSolution && !task.graph && free > 90) {
-    const h = Math.min(free, 190);
-    photo(v, PICTURES[task.type], { x, y: bottom - h, w, h });
+  // Skizze bzw. Bild zur Aufgabe in die freie Fläche darunter (nur solange kein Lösungsweg Platz braucht)
+  const free = bottom - y - 70;
+  if (!shownSolution && free > 110) {
+    const h = Math.min(free, v.compact ? 230 : 270);
+    const area: Rect = { x, y: y + 60 + (free - h) / 2, w, h };
+    if (task.sketch) beforeAfter(v, area, task.sketch);
+    else if (task.picture) picture(v, task.picture, { ...area, x: x + w * 0.2, w: w * 0.6, h: Math.min(h, 200) });
   }
   if (!s.verdict) {
     para(v, task.options ? v.say('Antwort antippen, dann „Prüfen“.', 'Tap an answer, then “Check”.') : v.say('Zahl unter der Bühne eintragen, dann „Prüfen“.', 'Enter the number below, then “Check”.'), x, y, w, { size: 13, color: th.muted });

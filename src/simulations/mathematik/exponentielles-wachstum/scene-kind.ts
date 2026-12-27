@@ -30,7 +30,7 @@ const PHOTO: Partial<Record<PictureId, string>> = {
 };
 
 /** Gezeichnetes Bild zur Situation (auch Ersatz für die Fotos). */
-function picture(v: View, id: PictureId, r: Rect): void {
+export function picture(v: View, id: PictureId, r: Rect): void {
   const key = PHOTO[id];
   if (key && photo(v, key, r)) return;
   const g = v.g;
@@ -51,8 +51,8 @@ function picture(v: View, id: PictureId, r: Rect): void {
       g.lineWidth = 2;
       for (const dx of [-0.08, 0, 0.08]) {
         g.beginPath();
-        g.moveTo(cx + dx * s, r.y + r.h * 0.52);
-        g.lineTo(cx + dx * s, r.y + r.h * 0.72);
+        g.moveTo(cx + dx * s, r.y + r.h * 0.02);
+        g.lineTo(cx + dx * s, r.y + r.h * 0.2);
         g.stroke();
       }
     }

@@ -159,7 +159,7 @@ export function drawCoins(v: View, r: Rect, s: StageState): void {
   const colW = (inner.w - 12) / stacks.length;
   const coinW = Math.min(84, colW * 0.66);
   const coinH = coinW * 0.3;
-  const baseY = inner.y + inner.h - 78;
+  const baseY = inner.y + inner.h - coinH - 70;
   const step = Math.min(coinH * 0.5, (baseY - inner.y - 30) / most);
   box3d(v, inner.x + 4, baseY + coinH * 0.6, inner.w - 18, 8, 10, tone(gold, -0.45));
   stacks.forEach((st, i) => {

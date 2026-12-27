@@ -216,7 +216,7 @@ export function drawFold(v: View, r: Rect, s: { n: number; flap: number }): void
   label(v, v.say(`Dicke: 0,1 mm · 2${superscript(s.n)} = ${thick}`, `Thickness: 0.1 mm × 2${superscript(s.n)} = ${thick}`), inner.x, inner.y + 62, tw, { size: 14, weight: 700 });
   paper(v, left, s.n, s.flap);
   ladder(v, right, s.n);
-  const note = v.say('In Wirklichkeit gelingen meist nur etwa 7 Faltungen.', 'In reality you can usually fold only about 7 times.');
+  const note = v.say('Stapel nicht maßstäblich. In Wirklichkeit gelingen meist nur etwa 7 Faltungen.', 'Stack not to scale. In reality you can usually fold only about 7 times.');
   para(v, note, inner.x, inner.y + inner.h - 32, narrow ? inner.w : inner.w * 0.5 - 8, { size: 12, color: th.muted });
 }
 
