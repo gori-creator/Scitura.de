@@ -208,7 +208,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `funktion-zuordnung` | A | – | – | – | |
 | `funktionenscharen` | B | Bruch bei der Schar 4. Grades am Kartenrand abgeschnitten | Formel umbrechen | fertig | [948](https://github.com/gori-creator/Scitura.de/pull/948) |
 | `funktionsplotter` | A | – | – | – | |
-| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
+| `galtonbrett` | C | Vor dem Start leeres Brett, links und rechts leer | Brett breiter, blasse Erwartung in den Fächern, Karte mit Vergleich | fertig | [999](https://github.com/gori-creator/Scitura.de/pull/999) |
 | `ganzrationale-funktionen` | A | – | – | – | |
 | `gauss-verfahren` | B | Linke Karte am Anfang zur Hälfte leer | Schritte als blasse Vorschau | fertig | [950](https://github.com/gori-creator/Scitura.de/pull/950) |
 | `geburtstagsproblem` | A | – | – | – | |
