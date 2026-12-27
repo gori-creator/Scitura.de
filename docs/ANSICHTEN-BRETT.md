@@ -235,7 +235,7 @@ Die 15 ausgebauten Simulationen vom Ausbau-Brett sind ausgenommen. Eingestuft na
 | `massstab` | A | – | – | – | |
 | `matrix-abbildungen` | A | – | – | – | |
 | `mittelsenkrechte` | A | – | – | – | |
-| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | fertig | [942](https://github.com/gori-creator/Scitura.de/pull/942) |
+| `monte-carlo-pi` | B | Quadrat am Anfang leer, keine Karten | Blasse Beispielpunkte, Rechnung in eine Karte | fertig | [994](https://github.com/gori-creator/Scitura.de/pull/994) |
 | `newton-verfahren` | A | – | – | – | |
 | `normalverteilung` | A | – | – | – | |
 | `ober-untersummen` | C | Nur der Graph, keine Zahlen im Bild | Karte mit Unter-, Obersumme und Abstand, Verlauf über n | fertig | [949](https://github.com/gori-creator/Scitura.de/pull/949) |
