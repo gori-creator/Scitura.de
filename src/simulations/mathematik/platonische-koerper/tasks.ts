@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen und Fragen wechseln mit der Aufgabennummer
  * (reproduzierbar).
  */
-import { formatNumber, seededRandom } from '../../../sim-core';
+import { formatNumber, seededRandom, joinThousands } from '../../../sim-core';
 import { L, type Lang, type Txt } from './common';
 import { counts, DUAL_OF, faceKinds, measures, PLATONIC_IDS, platonic, SCHLAEFLI, solid, interiorAngle, type ArchId, type PlatonicId, type SolidId } from './model';
 import { ARCH_NAMES, NAMES, POLYGON } from './names';
@@ -346,6 +346,7 @@ export function parseNumber(input: string): number | null {
 }
 
 export function checkTask(task: Task, input: string): Verdict {
+  input = joinThousands(input, task.answer);
   const x = parseNumber(input);
   if (x === null) return 'invalid';
   if (task.options) return Number.isInteger(x) && x >= 1 && x <= task.options.length ? (x - 1 === task.answer ? 'ok' : 'wrong') : 'invalid';

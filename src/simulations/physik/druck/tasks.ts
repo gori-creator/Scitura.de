@@ -1,4 +1,5 @@
 /** Zwölf Aufgabenarten auf zwei Niveaus, aus der Aufgabennummer reproduzierbar erzeugt. */
+import { joinThousands } from '../../../sim-core';
 import { barometerHeight, BLOOD_RHO, bloodPressureAt, G, hemisphereForce, MMHG, strawHeight } from './physics';
 import type { ImageKey } from './tiles';
 
@@ -456,6 +457,7 @@ export function parseAnswer(input: string): number | null {
 }
 
 export function checkTask(task: PressureTask, input: string): boolean | null {
+  input = joinThousands(input, task.answer);
   const x = parseAnswer(input);
   if (x === null) return null;
   return Math.abs(x - task.answer) <= task.tol * Math.abs(task.answer) + 1e-9;

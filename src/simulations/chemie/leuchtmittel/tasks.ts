@@ -3,6 +3,7 @@
  * grundlegendem, die anderen auf erhöhtem Niveau. Zahlen wechseln mit der
  * Aufgabennummer (reproduzierbar). Lösungen aus dem Modell.
  */
+import { joinThousands } from '../../../sim-core';
 import { rng } from './common';
 import { co2PerYear, efficacy, energyPerYear, HC, LAMPS, LAMP_IDS, ledWavelength, phosphorLoss, photonEnergy, wienPeak, type LampId, type Localized } from './model';
 
@@ -208,6 +209,7 @@ export function makeTask(n: number): QuizTask {
 
 /** Antwort prüfen: Auswahl als Nummer, Zahl mit Toleranz */
 export function checkTask(task: QuizTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   let s = raw.trim().replace(/\s+/g, '').replace('−', '-').replace(',', '.');
   if (task.unit) s = s.replace(task.unit, '');
   s = s.replace(/(lm\/W|kWh|kg|nm|eV)$/i, '');

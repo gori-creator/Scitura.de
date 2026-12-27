@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Adressen und Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell bzw. dem Netz-Baustein.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { hostParts } from '../../../sim-core/info';
 import { DEVICES, dnsSteps, edgeMs, HTTP, loadSum, nodeOf, PUBLIC_IP, routeTo, sendTime, SETUP_TRIPS, txt, type NodeId, type SiteId, type Txt } from './model';
 
@@ -331,6 +331,7 @@ export function makeTask(n: number): NetTask {
 }
 
 export function checkTask(task: NetTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const s = input.trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);

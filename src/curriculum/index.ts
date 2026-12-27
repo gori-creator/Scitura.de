@@ -1,3 +1,4 @@
+import { biologie } from './biologie';
 import { chemie } from './chemie';
 import { informatik } from './informatik';
 import { mathematik } from './mathematik';
@@ -7,7 +8,7 @@ import type { Area, GradeSpan, SimulationEntry, Subject, SubjectId, Topic } from
 export type * from './types';
 
 /** Reihenfolge der Fächer in Navigation und Übersichten. */
-export const SUBJECTS: Subject[] = [mathematik, physik, chemie, informatik];
+export const SUBJECTS: Subject[] = [mathematik, physik, chemie, informatik, biologie];
 
 /** Öffentliche Fächer (ohne `hidden`) – für alles, was auf der Seite verlinkt oder gezählt wird. */
 export const PUBLIC_SUBJECTS: Subject[] = SUBJECTS.filter((s) => !s.hidden);

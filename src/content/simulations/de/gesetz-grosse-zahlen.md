@@ -19,6 +19,33 @@ Umgekehrt nutzt man das, um unbekannte Wahrscheinlichkeiten zu **schätzen**: Be
 
 Der grüne Trichter zeigt den Bereich $p \pm 1{,}96 \cdot \sqrt{\dfrac{p(1-p)}{n}}$. In ihm liegt die relative Häufigkeit nach $n$ Würfen bei etwa 95 % aller Versuchsreihen. Er wird mit wachsendem $n$ immer enger – für viermal so viele Würfe halb so breit.
 
+### Erfahrung und Satz (für Ältere)
+
+Das **empirische** Gesetz ist eine Beobachtung: Häufigkeiten stabilisieren sich. Der **mathematische** Satz (Bernoulli) sagt genauer: Die Wahrscheinlichkeit, dass $h_n$ um mehr als einen festen Abstand von $p$ abweicht, geht für $n \to \infty$ gegen $0$. Er sagt nicht, dass jeder weitere Wurf näher heranführt.
+
+## Bedienung
+
+- **Thema** wählt die Ansicht. Bei Versuchsreihen wirfst du mit den Knöpfen oder drückst **Abspielen**.
+- **Reihe Nr.** liefert immer dieselbe Zufallsfolge, ein geteilter Link zeigt also dasselbe.
+- Auf dem Tisch liegen die letzten Würfe; Treffer sind gelb eingekreist.
+
+## Die Ansichten
+
+- **Eine Versuchsreihe** und **20 Versuchsreihen:** relative Häufigkeit über der Anzahl der Würfe.
+- **Absolut oder relativ?** Der Abstand der Anzahl von $\frac n2$ wächst typischerweise etwa wie $\sqrt n$, der Abstand der relativen Häufigkeit von $0{,}5$ schrumpft etwa wie $\frac{1}{\sqrt n}$.
+- **Hat die Münze ein Gedächtnis?** Gezählt wird, was nach 2 bis 5 Mal Kopf kommt. Erst tippen, dann auszählen.
+- **Echt oder ausgedacht?** Zwei Folgen von 50 Würfen. Echter Zufall hat überraschend lange Serien.
+- **Fair oder gezinkt?** Ein Würfel ist fair oder zugunsten der Sechs gezinkt. Entscheide nach 30, 300 und 3000 Würfen.
+- **Augensumme:** Summen zweier Würfel mit $\frac1{36}$ bis $\frac6{36}$.
+- **Üben:** „Anzahl und Schätzen“, „Grundlagen“ und „Erweitert“.
+
+## Modellgrenzen
+
+- Die Simulation nutzt Pseudozufall und ideale Gegenstände. Beim Reißnagel ist $p$ eine frei gewählte Modellzahl.
+- Die „ausgedachte“ Folge ist ein Modell: Sie wechselt mit 65 % und hat nie mehr als drei Gleiche. Echte Menschen schreiben nicht alle so, und ein einzelnes Paar kann täuschen.
+- Beim gezinkten Würfel ist nur die Sechs häufiger (und die Eins seltener). Ein Urteil nach Augenmaß ist kein Beweis; in höheren Klassen lernt man dafür den Hypothesentest. Bei sechs Säulen liegt auch beim fairen Würfel manchmal eine außerhalb der grauen Schwankung.
+- Beim Krankenhaus gilt vereinfacht: Jedes Kind ist zu 50 % ein Junge (in Wirklichkeit etwa 51 %).
+
 ## Ausprobieren
 
 1. Wirf den Würfel einzeln und beobachte, wie stark die Kurve am Anfang springt. Warum ist das so?
@@ -27,7 +54,12 @@ Der grüne Trichter zeigt den Bereich $p \pm 1{,}96 \cdot \sqrt{\dfrac{p(1-p)}{n
 4. Schätze die Wahrscheinlichkeit beim Reißnagel, ohne sie vorher anzuzeigen. [Reißnagel](?exp=tack&showP=0)
 5. Schalte die logarithmische Achse aus. Was siehst du dann besser, was schlechter? [Lineare Achse](?logScale=0)
 6. **20 Versuchsreihen:** Wie in einer Klasse werfen 20 Personen gleichzeitig. Am Anfang liegen die Kurven weit auseinander, mit wachsendem n rücken sie zusammen. Wie viele bleiben im Trichter? [Münze](?mode=many&exp=coin) · [Würfel](?mode=many&exp=die)
-7. **Üben:** Wie oft erwartest du ein Ergebnis? Wie groß ist die Wahrscheinlichkeit beim Reißnagel ungefähr? [Üben](?mode=quiz&q=1)
+7. **Absolut oder relativ?** Welche Kurve wird ruhiger? [Absolut oder relativ?](?mode=gap)
+8. **Gedächtnis:** Tippe und zähle dann aus. [Nach 3-mal Kopf](?mode=memory)
+9. **Echt oder ausgedacht?** [Welche Folge ist echt?](?mode=fake)
+10. **Fair oder gezinkt?** [Würfel prüfen](?mode=fair)
+11. **Augensumme:** [Zwei Würfel](?mode=sum)
+12. **Üben:** Wie oft erwartest du ein Ergebnis? Wie groß ist die Wahrscheinlichkeit beim Reißnagel ungefähr? [Anzahl und Schätzen](?mode=quiz&q=1) · [Grundlagen](?mode=quiz&nv=1&q=1) · [Erweitert](?mode=quiz&nv=2&q=1)
 
 ## Aufgaben
 
@@ -44,7 +76,7 @@ Erwartet sind etwa $600 \cdot \frac{1}{6} = 100$ Sechsen. $92$ Sechsen sind **ni
 
 ### Aufgabe 2: Reißnagel schätzen
 
-Wirf den Reißnagel 1000-mal, ohne die Wahrscheinlichkeit einzublenden. Gib einen Schätzwert für $p$ („Spitze oben“) an und vergleiche dann mit dem eingestellten Wert (schalte dazu „Wahrscheinlichkeit p einzeichnen“ ein). [Aufgabe laden](?exp=tack&showP=0&pTack=0.6&_hide=1)
+Wirf den Reißnagel 1000-mal, ohne die Wahrscheinlichkeit einzublenden. Gib einen Schätzwert für $p$ („Spitze oben“) an und vergleiche dann mit dem eingestellten Wert (tippe dazu auf „Aufdecken“ und schalte „Wahrscheinlichkeit p einzeichnen“ ein). [Aufgabe laden](?exp=tack&showP=0&pTack=0.6&_hide=1)
 
 <details>
 <summary>Lösung anzeigen</summary>
@@ -86,14 +118,54 @@ Erwartet: $n \cdot p = 600 \cdot \frac{1}{6} = 100$. Meist ist es nicht genau $1
 
 </details>
 
+### Aufgabe 6: Gedächtnis
+
+Zähle in der Münzreihe aus, was nach 3-mal Kopf kommt. [Aufgabe laden](?mode=memory&mt=g&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Kopf und Zahl kommen jeweils etwa gleich oft, also je etwa 50 %. Die Würfe sind unabhängig.
+
+</details>
+
+### Aufgabe 7: Zwei Folgen
+
+Welche der beiden Folgen wurde wirklich geworfen? Begründe. [Aufgabe laden](?mode=fake&g=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Folge A. Sie hat eine Serie von sechs Gleichen, Folge B höchstens drei und wechselt sehr oft. Lange Serien sind bei echtem Zufall normal.
+
+</details>
+
+### Aufgabe 8: Fair oder gezinkt?
+
+Prüfe den Würfel mit 30 und mit 3000 Würfen. [Aufgabe laden](?mode=fair&g=1&_hide=1)
+
+<details>
+<summary>Lösung anzeigen</summary>
+
+Der Würfel ist gezinkt (Sechs mit 24 %). Nach 30 Würfen kann man das kaum erkennen, nach 3000 Würfen liegt die Sechs deutlich über der üblichen Schwankung.
+
+</details>
+
+## Verwandte Simulationen
+
+[Monte-Carlo-Methode](../monte-carlo-pi/) · [Ziegenproblem](../ziegenproblem/) · [Galtonbrett](../galtonbrett/) · [Baumdiagramm](../baumdiagramm-pfadregeln/)
+
 ## Ideen für den Unterricht
 
 - **Einsatz:** Etwa Klasse 6 bis 8 (Laplace-Experimente: relative Häufigkeit und empirisches Gesetz der großen Zahlen). Der Reißnagel ist das klassische Beispiel für eine Wahrscheinlichkeit, die man nur experimentell bestimmen kann.
 - **Bilder:** Würfel, Münze, Reißnagel und Tisch werden als Fotos gezeigt; fehlt ein Bild, zeichnet die Simulation eine Ersatzgrafik.
 - **Ganze Klasse:** Der Teil „20 Versuchsreihen“ zeigt, was passiert, wenn jede Person in der Klasse eine eigene Reihe wirft. Gut für die Frage, warum einzelne Ergebnisse stark streuen, der Durchschnitt aber nicht.
-- **Üben:** Ungerade Aufgaben fragen die erwartete Anzahl $n \cdot p$, gerade das Schätzen einer Wahrscheinlichkeit aus einer Versuchsreihe (der Verlauf ist dazu eingezeichnet).
+- **Üben:** In „Anzahl und Schätzen“ fragen ungerade Aufgaben die erwartete Anzahl $n \cdot p$, gerade das Schätzen aus einer Versuchsreihe. „Grundlagen“ und „Erweitert“ enthalten je acht weitere Aufgabenarten.
 - **Häufige Stolpersteine:**
   - Spielerfehlschluss („jetzt ist die Sechs dran“).
   - „Bei 600 Würfen kommen genau 100 Sechsen.“
   - Die Wahrscheinlichkeit wird mit der relativen Häufigkeit einer kurzen Versuchsreihe gleichgesetzt.
+  - „Die Unterschiede gleichen sich aus.“
+  - „Bei kleinen Reihen gilt das Gesetz genauso.“
+  - „Je mehr Würfe, desto sicherer genau $\frac16$.“
 - **Trichter:** Die Grenzen beruhen auf der Normalverteilungsnäherung und sind für kleine $n$ nur grob – in der Unterstufe genügt die Deutung „fast alle Versuchsreihen liegen darin“.

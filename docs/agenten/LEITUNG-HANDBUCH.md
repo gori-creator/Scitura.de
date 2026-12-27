@@ -265,3 +265,9 @@ Neues Wissen kommt **in diese Datei** (ergänzen statt neu schreiben), mit Datum
 - `cards.ts` (Karten) und `rich.ts` (Hochzahlen) liegen in mehreren Mathe-Simulationen als Kopie; bei der nächsten größeren Runde in den Kern übernehmen.
 - **Merge-Reihe:** Bilder für mehrere PRs gleichzeitig erneuern lassen, aber nacheinander mergen (`main` in den Zweig, Brett-Zeile, Checks, Merge). Der Commit mit der Brett-Zeile löst die Checks aus, die nach einem Bilder-Commit des Automaten fehlen.
 - Rote Bildtests trotz `[bilder erneuern]`: Der Auslöser zählt nur im **letzten** Commit des Pushs. Danach passen die Referenzbilder nicht mehr, sobald noch etwas geändert wird. Im Protokoll nachsehen, ob nur die gewollten Simulationen abweichen, dann den Ablauf „Bildtests“ auf dem Zweig von Hand mit „erneuern“ starten und danach einen Commit mit echtem Inhalt pushen (sonst fehlen die Checks).
+
+## Fallen aus Aufgaben und Biologie (27.12.2026)
+
+- **Tausendertrennung in Antworten:** Bei Lösungen ab 1000 tippen viele „28.800“ oder „28 800“; daraus wurde 28,8. Neue `checkTask`-Funktionen rufen zuerst `joinThousands(eingabe, task.answer)` aus dem Kern auf. `tests/tausendertrennung.test.ts` prüft alle Simulationen.
+- **Beispiele, Aufgaben und Lernmaterial:** Texte auf der Bühne müssen zu jedem Zustand passen, auch am Anfang, im Gleichgewicht und bei ausgeblendeter Lösung (Hervorhebung darf die Antwort nicht verraten).
+- **Zellteilung ungleich:** Ein Polkörperchen wächst als kleine Knospe aus der Eizelle; beide Hälften gleich groß zu beginnen und eine schrumpfen zu lassen sieht falsch aus.
