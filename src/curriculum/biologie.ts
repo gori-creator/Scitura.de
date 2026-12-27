@@ -125,7 +125,21 @@ export const biologie: Subject = {
         ]),
         topic('vererbung', L('Vererbung', 'Heredity'), [
           // Nr. 8
-          planned('mendel', L('Mendelsche Regeln', 'Mendel’s laws'), [9, 12]),
+          {
+            id: 'mendel',
+            status: 'ready',
+            title: L('Mendelsche Regeln', 'Mendel’s laws'),
+            summary: L(
+              'Erbsen kreuzen, Keimzellen ins Schema ziehen, Nachkommen ziehen: dominant und rezessiv, 3 : 1, Rückkreuzung, zwei Merkmale und Stammbaum.',
+              'Cross peas, drag gametes into the square, draw offspring: dominant and recessive, 3 : 1, test cross, two traits and pedigrees.',
+            ),
+            slug: L('mendelsche-regeln', 'mendels-laws'),
+            grades: [9, 12],
+            keywords: L(
+              ['Mendel', 'Vererbung', 'Kreuzungsschema', 'Genotyp', 'Phänotyp', 'dominant', 'rezessiv', 'Rückkreuzung', 'Stammbaum', 'Blutgruppen', 'Erbse'],
+              ['Mendel', 'heredity', 'Punnett square', 'genotype', 'phenotype', 'dominant', 'recessive', 'test cross', 'pedigree', 'blood groups', 'pea'],
+            ),
+          },
         ]),
         topic('molekulargenetik', L('Molekulargenetik', 'Molecular genetics'), [
           // Nr. 9
