@@ -5,7 +5,7 @@
 import { roundRect, type Rect } from '../../../sim-core';
 import { bioColors, card, cardTitle, clipTo, label, measure, paragraph } from '../../../sim-core/bio';
 import { drawLabBench, drawTestTube, drawThermometer, mixColor } from '../../../sim-core/chem';
-import { chart, curve, frame, handle, legend, lineIcon, veil, type EnzView } from './common';
+import { chart, curve, frame, handle, legend, lineIcon, veil, veilField, type EnzView } from './common';
 import { drawEgg, drawWaterBath } from './lab';
 import { distribute, foldedShare, tempFactor, tempPercent, type Pretreat } from './model';
 import { drawFieldZoom, type EnzymeState } from './shapes';
@@ -72,6 +72,7 @@ export function drawTemp(v: EnzView, r: Rect, s: TempState): void {
     const busy = Math.min(ok, Math.round(ok * 0.7));
     const states: EnzymeState[] = [...Array<EnzymeState>(busy).fill('working'), ...Array<EnzymeState>(ok - busy).fill('free'), ...Array<EnzymeState>(un).fill('unfolded')];
     drawFieldZoom(v, zx, zy, rad, { states, speed: ok && !v.hide ? 0.12 + 2.1 * (percent / 100) : 0.12, substrate: 9, hide: v.hide }, { x: tubeX, y: floor - bh * 0.5 });
+    if (v.hide) veilField(v, zx, zy, rad * 0.62);
   });
 
   const c = v.th.series[0]!;
@@ -88,8 +89,8 @@ export function drawTemp(v: EnzView, r: Rect, s: TempState): void {
     extraTop: s.pre === 'heiss' && !v.hide ? 20 : 0,
   });
   if (v.hide) {
-    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
     handle(v, a, s.T, null, v.th.series[1]!);
+    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
   } else {
     if (s.pre === 'heiss') {
       legend(v, [{ text: v.tr('tLegend1'), icon: lineIcon(v, c, [5, 4]) }, { text: v.tr('tLegend2'), icon: lineIcon(v, v.th.series[1]!) }], plot.x + inner, plot.y + 38, plot.w - 2 * inner);
@@ -108,7 +109,7 @@ export function drawTemp(v: EnzView, r: Rect, s: TempState): void {
     const w = info.w - 2 * inner - 2 * eggR - 14;
     const head = v.hide ? v.tr('tHeadHidden', { T: v.fmt.num(s.T, 0) }) : v.tr('tHead', { T: v.fmt.num(s.T, 0), p: v.fmt.num(percent, 0) });
     const y = cardTitle(v, { ...info, w: info.w - 2 * eggR - 10 }, head, v.th.series[1]!);
-    const extra = v.hide || s.pre === 'heiss' || s.T === 20 ? '' : ` ${v.tr('tFactor', { f: v.fmt.num(tempFactor(s.T, s.pre), 1) })}`;
+    const extra = v.hide || s.pre === 'heiss' || s.T === 20 || tempFactor(s.T, s.pre) < 0.05 ? '' : ` ${v.tr('tFactor', { f: v.fmt.num(tempFactor(s.T, s.pre), 1) })}`;
     paragraph(v, v.hide ? v.tr('tHidden') : tempWords(v, s) + extra, info.x + inner, y, w, { size: 13.5, maxH: info.y + info.h - y - 6 });
     const cooked = folded < 0.5;
     if (!v.hide) {

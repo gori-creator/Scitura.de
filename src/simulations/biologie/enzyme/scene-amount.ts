@@ -4,7 +4,7 @@
  */
 import type { Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, label, paragraph } from '../../../sim-core/bio';
-import { chart, curve, fluidCard, frame, handle, legend, veil, type EnzView } from './common';
+import { chart, curve, fluidCard, frame, handle, legend, veil, veilField, type EnzView } from './common';
 import { distribute, E_REF, KM, rateAt, saturation } from './model';
 import { siteIcon } from './scene-model';
 import { drawEnzyme, drawField, drawSubstrate, pocketAt, UNIT, type EnzymeState } from './shapes';
@@ -46,7 +46,10 @@ export function drawAmount(v: EnzView, r: Rect, s: AmountState): void {
     const lh = legend(v, items, left.x + inner, left.y + 8, left.w - 2 * inner);
     const area: Rect = { x: left.x + 8, y: left.y + lh + 10, w: left.w - 16, h: left.h - lh - barH - 16 };
     drawField(v, area, { states, speed: v.hide ? 0 : 0.15 + (1.6 * share * s.E) / E_REF, substrate: Math.min(particles(s.S), Math.round((area.w * area.h) / 1500)), hide: v.hide });
-    if (v.hide) return;
+    if (v.hide) {
+      veilField(v, area.x + area.w / 2, area.y + area.h / 2, Math.min(70, area.h * 0.3));
+      return;
+    }
     const by = left.y + left.h - barH + 4;
     label(v, v.tr('aBusy', { k: v.fmt.num(share * s.E, 1), n: s.E }), left.x + left.w / 2, by + 6, { size: 14, weight: 680, align: 'center' });
     for (let i = 0; i < s.E; i++) {
@@ -75,8 +78,8 @@ export function drawAmount(v: EnzView, r: Rect, s: AmountState): void {
     yLabel: v.tr('axVmax'),
   });
   if (v.hide) {
-    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
     handle(v, a, s.S, null, v.th.series[3]!);
+    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
   } else {
     const g = v.g;
     // v_max und K_M als Hilfslinien
@@ -94,8 +97,8 @@ export function drawAmount(v: EnzView, r: Rect, s: AmountState): void {
     curve(v, a, S_MAX, (x) => rateAt(x, s.E), c, { fill: true, width: 3 });
     // Beschriftung auf freiem Grund: v_max über der Linie rechts, K_M neben dem Lot
     label(v, 'v_max', a.right - 4, a.Y(vmax) - 9, { size: 13, weight: 650, align: 'right', color: v.th.muted });
-    if (Math.abs(a.X(s.S) - a.X(KM)) > 6 || s.S === KM) label(v, `K_M = ${v.fmt.num(KM, 0)}`, a.X(KM) + 8, a.bottom - 10, { size: 13, weight: 650, color: v.th.series[4], halo: true });
     handle(v, a, s.S, rateAt(s.S, s.E), v.th.series[3]!);
+    if (Math.abs(a.X(s.S) - a.X(KM)) > 6 || s.S === KM) label(v, `K_M = ${v.fmt.num(KM, 0)}`, a.X(KM) + 8, a.bottom - 10, { size: 13, weight: 650, color: v.th.series[4], halo: true });
   }
   v.grab('kurve', { x: a.left - 8, y: a.top - 8, w: a.right - a.left + 16, h: a.bottom - a.top + 26 }, (px) => s.setS(a.invX(px)));
 

@@ -335,7 +335,7 @@ export default defineSimulation({
       ctx.readout(
         'v',
         m === 'temp'
-          ? tr('rdTemp', { p: pct(tempPercent(p.T, pre())), f: fmt.num(tempFactor(p.T, pre()), 2) })
+          ? tr(tempFactor(p.T, pre()) < 0.01 ? 'rdTempLow' : 'rdTemp', { p: pct(tempPercent(p.T, pre())), f: fmt.num(tempFactor(p.T, pre()), 2) })
           : m === 'ph'
             ? tr('rdOwn', { p: pct(phPercent(enzyme(), p.pH)) })
             : m === 'menge'

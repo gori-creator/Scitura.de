@@ -4,7 +4,7 @@
  */
 import type { Rect } from '../../../sim-core';
 import { card, cardTitle, clipTo, paragraph } from '../../../sim-core/bio';
-import { chart, curve, fluidCard, frame, handle, legend, lineIcon, veil, type EnzView } from './common';
+import { chart, curve, fluidCard, frame, handle, legend, lineIcon, veil, veilField, type EnzView } from './common';
 import { apparentKm, apparentVmax, distribute, E_REF, enzymeShares, inhibitedRate, KM, rateAt, type InhibitorKind } from './model';
 import { particles, S_MAX } from './scene-amount';
 import { siteIcon } from './scene-model';
@@ -43,6 +43,7 @@ export function drawInhibit(v: EnzView, r: Rect, s: InhibitState): void {
     const area: Rect = { x: left.x + 8, y: left.y + lh + 10, w: left.w - 16, h: left.h - lh - 18 };
     const max = Math.round((area.w * area.h) / 1900);
     drawField(v, area, { states, speed: v.hide ? 0 : 0.15 + 1.6 * q.working, substrate: Math.min(particles(s.S), max), inhibitor: on ? Math.min(Math.round(particles(s.I) * 1.6), Math.round(max * 0.5)) : 0, kind: s.kind, hide: v.hide });
+    if (v.hide) veilField(v, area.x + area.w / 2, area.y + area.h / 2, Math.min(70, area.h * 0.3));
   });
 
   const rate = inhibitedRate(s.S, s.kind, s.I);
@@ -65,8 +66,8 @@ export function drawInhibit(v: EnzView, r: Rect, s: InhibitState): void {
   });
   legend(v, items, plot.x + inner, plot.y + 38, plot.w - 2 * inner);
   if (v.hide) {
-    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
     handle(v, a, s.S, null, red);
+    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
   } else {
     curve(v, a, S_MAX, (x) => rateAt(x), blue, { dash: [7, 5], width: 2.2 });
     curve(v, a, S_MAX, (x) => inhibitedRate(x, s.kind, s.I), on ? red : blue, { width: 3, fill: true });

@@ -211,6 +211,22 @@ export function veil(v: EnzView, r: Rect, text: string): void {
   if (r.h > 60) label(v, text, r.x + r.w / 2, r.y + r.h / 2 - 8 + big * 0.5 + 12, { size: fit(v, text, 13, r.w - 16), align: 'center', color: v.th.muted });
 }
 
+/** Teilchenbild im Aufgabenmodus: Schleier mit Fragezeichen, der Zustand der Enzyme bleibt offen */
+export function veilField(v: EnzView, x: number, y: number, size: number): void {
+  const g = v.g;
+  g.save();
+  const glow = g.createRadialGradient(x, y, size * 0.3, x, y, size);
+  const base = v.th.dark ? '#1a2331' : '#f7f9fd';
+  glow.addColorStop(0, withAlpha(base, 0.95));
+  glow.addColorStop(1, withAlpha(base, 0));
+  g.fillStyle = glow;
+  g.beginPath();
+  g.arc(x, y, size, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+  label(v, '?', x, y, { size: size * 0.95, weight: 750, align: 'center', color: v.th.series[4] });
+}
+
 /** größte Schrift (höchstens `size`, mindestens 11), mit der der Text in die Breite passt */
 export function fit(v: EnzView, s: string, size: number, width: number, weight: number | string = 400): number {
   let k = size;

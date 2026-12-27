@@ -5,7 +5,7 @@
 import { withAlpha, type Rect } from '../../../sim-core';
 import { bioColors, card, cardTitle, clipTo, label, paragraph } from '../../../sim-core/bio';
 import { mixColor } from '../../../sim-core/chem';
-import { chart, chip, curve, fit, frame, handle, legend, lineIcon, veil, type EnzView } from './common';
+import { chart, chip, curve, fit, frame, handle, legend, lineIcon, veil, veilField, type EnzView } from './common';
 import { ENZYMES, phPercent, type EnzymeId } from './model';
 import { drawFieldZoom, type EnzymeState } from './shapes';
 
@@ -238,8 +238,8 @@ export function drawPh(v: EnzView, r: Rect, s: PhState): void {
   const neutral = a.X(7);
   label(v, v.tr('neutral'), neutral, ly, { size: 12, align: 'center', color: v.th.muted });
   if (v.hide) {
-    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
     handle(v, a, s.pH, null, color);
+    veil(v, { x: a.left + 6, y: a.top, w: a.right - a.left - 12, h: a.bottom - a.top - 16 }, v.tr('hiddenCurve'));
   } else {
     for (const id of ENZYMES) if (id !== s.enzyme) curve(v, a, PH_MAX, (x) => phPercent(id, x), withAlpha(enzymeColor(v, id), 0.55), { width: 2 });
     curve(v, a, PH_MAX, (x) => phPercent(s.enzyme, x), color, { width: 3, fill: true });
@@ -262,5 +262,6 @@ export function drawPh(v: EnzView, r: Rect, s: PhState): void {
     const states: EnzymeState[] = [...Array<EnzymeState>(3 - un).fill('free'), ...Array<EnzymeState>(un).fill('unfolded')];
     if (p > 25) states[0] = 'working';
     drawFieldZoom(v, info.x + info.w - rad - 10, info.y + info.h / 2, rad, { states, speed: v.hide ? 0.1 : (0.9 * p) / 100, substrate: 3, hide: v.hide });
+    if (v.hide) veilField(v, info.x + info.w - rad - 10, info.y + info.h / 2, rad * 0.8);
   });
 }
