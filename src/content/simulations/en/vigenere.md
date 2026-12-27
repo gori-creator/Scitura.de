@@ -191,7 +191,7 @@ B→B, A→B, N→P, A→A, N→O, A→C: **BBPAOC**. The two N become P and O: 
 
 </details>
 
-**8. Column analysis.** In one column R is the most frequent letter. Which key letter probably belongs to it? [Check](?mode=quadrat&sb=N&bu=E&_hide=1)
+**8. Column analysis.** In one column R is the most frequent letter. Which key letter probably belongs to it? [Try it in the square](?mode=quadrat&sb=A&bu=E)
 
 <details>
 <summary>Solution</summary>

@@ -360,7 +360,7 @@ describe('Zuordnen', () => {
 
 /* ------------------------------------------------------------------ */
 
-const numbers = (s: string): number[] => (s.match(/\d+(\.\d{3})?/g) ?? []).map((x) => Number(x.replace('.', '')));
+const numbers = (s: string): number[] => (s.replace(/(\d)\u202f(?=\d)/g, '$1').match(/\d+(\.\d{3})?/g) ?? []).map((x) => Number(x.replace('.', '')));
 
 describe('Aufgaben 1 bis 999', () => {
   const tasks = Array.from({ length: 999 }, (_, i) => makeTask(i + 1));

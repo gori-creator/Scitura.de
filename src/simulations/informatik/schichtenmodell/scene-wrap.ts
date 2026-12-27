@@ -15,6 +15,8 @@ export interface WrapState {
   /** Gewählter Teil; leer: der gerade bearbeitete. */
   part: HeaderId | '';
   hidden: boolean;
+  /** Verdeckt: „Weiter“ wurde versucht und ist gesperrt. */
+  blocked?: boolean;
 }
 
 export const current = (s: WrapState): WrapStep => s.steps[s.step - 1]!;
@@ -30,6 +32,8 @@ export function partName(v: Pick<View, 'tr'>, part: HeaderId, p: Packet): string
 
 /** Satz zum aktuellen Schritt. */
 export function wrapMessage(v: Pick<View, 'tr' | 'lang'>, s: WrapState): string {
+  if (s.hidden && s.blocked) return v.tr('locked');
+  if (s.hidden && s.step > 1) return v.tr('think');
   const step = current(s);
   const way = path(s.routers);
   const here = way[step.at]!.name[v.lang];
@@ -151,7 +155,7 @@ function sectionRows(v: View, x: number, y: number, w: number, s: WrapState, tig
   const now = current(s).section;
   y += paragraph(v, v.tr('addrTitle'), x, y, w, { size: 13.5, weight: 700 }) + 4;
   const first = sections(s.routers)[0]!;
-  text(v, `IP ${first.srcIp} → ${first.dstIp}`, x, y + 12, { size: 12, mono: true, weight: 700 });
+  text(v, `IP ${s.hidden ? '?' : first.srcIp} → ${s.hidden ? '?' : first.dstIp}`, x, y + 12, { size: 12, mono: true, weight: 700 });
   y += 19;
   const q = (m: string) => (s.hidden ? '?' : m.slice(-8));
   for (const sec of sections(s.routers)) {
@@ -193,14 +197,14 @@ export function drawWrapView(v: View, r: Rect, s: WrapState): void {
   if (v.compact) {
     y += drawDetails(v, x, y, w, s) + 10;
     y += sectionRows(v, x, y, w, s, tight) + 2;
-    if (r.h - y > 60) y += paragraph(v, v.tr('macShort'), x, y, w, { size: 12, color: v.th.muted }) + 8;
+    if (!s.hidden && r.h - y > 60) y += paragraph(v, v.tr('macShort'), x, y, w, { size: 12, color: v.th.muted }) + 8;
     maybeTile(v, { x, y, w, h: Math.min(130, r.h - y - 8) }, key, '', 70);
   } else {
     const half = (w - 18) / 2;
     const hd = drawDetails(v, x, y, half, s);
     sectionRows(v, x + half + 18, y, half, s, tight);
     if (tight) return;
-    const note = paragraph(v, v.tr('macShort'), x, y + hd + 6, half, { size: 12, color: v.th.muted }) + 8;
+    const note = s.hidden ? 0 : paragraph(v, v.tr('macShort'), x, y + hd + 6, half, { size: 12, color: v.th.muted }) + 8;
     maybeTile(v, { x, y: y + hd + 6 + note, w: half, h: Math.min(130, r.h - y - hd - note - 14) }, step.packet.parts.has('l') ? 'matroschka' : 'umschlag', '', 70);
   }
 }

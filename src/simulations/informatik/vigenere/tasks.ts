@@ -202,7 +202,7 @@ function build(n: number): VigTask {
         image: 'perlen',
         answer: len,
         question: txt(
-          `Wie viele verschiedene Caesar-Alphabete wirken beim Schlüsselwort ${k} wirklich hintereinander (wirksame Schlüssellänge)?`,
+          `Wie viele Caesar-Alphabete wirken beim Schlüsselwort ${k} wirklich nacheinander, bevor es von vorn losgeht (wirksame Schlüssellänge)?`,
           `How many Caesar alphabets really follow one another with the keyword ${k} (effective key length)?`,
         ),
         solution: txt(

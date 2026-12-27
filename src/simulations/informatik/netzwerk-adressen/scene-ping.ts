@@ -182,6 +182,6 @@ export function drawPing(v: View, r: Rect, s: PingState): void {
     });
   }
   const free = bottom - Math.max(y, wide ? ty : ty);
-  if (free > 70) drawTile(v, { x: wide ? tx : x, y: Math.max(y, ty) + 4, w: wide ? Math.min(tw, 220) : Math.min(full, 260), h: Math.min(130, free - 6) }, 'umschlag', free > 100 ? v.tr('tLetter') : '');
+  if (free > 70) drawTile(v, { x: wide ? tx : x, y: Math.max(y, ty) + 4, w: wide ? Math.min(tw, 220) : Math.min(full, 260), h: Math.min(130, free - 6) }, 'umschlag', free > 100 && !s.hidden ? v.tr('tLetter') : '');
 }
 

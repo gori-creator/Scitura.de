@@ -152,7 +152,7 @@ export default defineSimulation({
     { key: 'kp', type: 'text', label: L('Gewählter Kopf', 'Selected header'), default: '', maxLength: 1, control: false },
     { key: 'st', type: 'text', label: L('Schritt', 'Step'), default: '', maxLength: 2, control: false },
     { key: 'qn', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.mode === 'ueben' },
-    { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 9, placeholder: L('Nummer oder Zahl', 'number'), visibleIf: (v) => v.mode === 'ueben' },
+    { key: 'qa', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 12, placeholder: L('Nummer oder Zahl', 'number'), visibleIf: (v) => v.mode === 'ueben' },
   ],
   actions: [
     { id: 'first', label: L('Anfang', 'Start'), visibleIf: hasSteps },
@@ -200,6 +200,8 @@ export default defineSimulation({
     /** Zeit seit dem letzten Schritt beim Abspielen; `null`, solange nicht abgespielt wird. */
     let clockT: number | null = null;
     let boardChecked = false;
+    /** Verdeckt: „Weiter“ oder Abspielen wurde versucht und ist gesperrt. */
+    let blocked = false;
 
     // Üben
     let task: LayerTask = makeTask(1);
@@ -226,7 +228,7 @@ export default defineSimulation({
     };
     const wrapState = (): WrapState => {
       const kp = String(p.kp) as HeaderId;
-      return { steps: wrapSteps(), step: step(), routers: Number(p.ro), part: HEADER_IDS.includes(kp) ? kp : '', hidden: veiled() };
+      return { steps: wrapSteps(), step: step(), routers: Number(p.ro), part: HEADER_IDS.includes(kp) ? kp : '', hidden: veiled(), blocked };
     };
     const tcpState = (): TcpState => ({ run: run(), count: Number(p.np), step: step(), hidden: veiled() });
     const sortSet = (): SortSet => (p.mode === 'packen' ? 'feld' : (p.sch as SortSet));
@@ -262,6 +264,12 @@ export default defineSimulation({
     function goTo(k: number): void {
       const min = p.mode === 'tcp' ? 0 : 1;
       const next = Math.max(min, Math.min(length(), k));
+      // Verdeckt nicht weiter: Jeder Schritt zeigt mehr von der Lösung
+      if (p.mode === 'packen' && veiled() && next > step()) {
+        blocked = true;
+        ctx.announce(message());
+        return;
+      }
       if (String(p.st) !== String(next)) ctx.set({ st: String(next), ...(p.mode === 'packen' ? { kp: '' } : {}) });
       ctx.announce(next > 0 ? `${tr('stepOf', { i: next, n: length() })}: ${message()}` : message());
     }
@@ -269,6 +277,7 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function tap(id: string): void {
       const rest = id.slice(id.indexOf('-') + 1);
+      blocked = false;
       if (id.startsWith('part-')) ctx.set({ kp: rest });
       else if (id.startsWith('msg-')) {
         const lost = parseLosses(String(p.vl));
@@ -309,7 +318,11 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
-      if (veiled() || res === 'invalid' || solved) return;
+      if (veiled() || res === 'invalid') {
+        ctx.announce(tr(veiled() ? 'qHidden' : 'qInvalid'));
+        return;
+      }
+      if (solved) return;
       qTries++;
       if (qTries === 1) score.total++;
       if (res === 'ok') {
@@ -348,7 +361,7 @@ export default defineSimulation({
         case 'overhead': {
           const s = overState();
           const o = overhead(s.bytes, s.transport);
-          return { key: `${ctx.fmt.num(o.data)}\u00a0B`, res: `${ctx.fmt.num(o.total)}\u00a0B · ${ctx.fmt.num(Math.round(o.share * 1000) / 10)}\u00a0%` };
+          return { key: `${ctx.fmt.num(o.data)}\u00a0B`, res: `${ctx.fmt.num(o.total)}\u00a0B · ${ctx.fmt.num(Math.round(o.share * 1000) / 10)}${ctx.lang === 'en' ? '%' : '\u00a0%'}` };
         }
         default:
           return { key: null, res: null };
@@ -368,6 +381,7 @@ export default defineSimulation({
       update(changed, source) {
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
+        blocked = false;
         const flow = ['mode', 'vt', 'an', 'te', 'ro', 'np', 'fn'];
         // Andere Ansicht oder anderer Fall: Der Ablauf beginnt von vorn
         if (source === 'input' && any(...flow)) ctx.set({ st: '', kp: '' });
@@ -388,6 +402,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           clockT = null;
@@ -429,6 +444,11 @@ export default defineSimulation({
         // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
         if (!hasSteps(p) || veiled()) {
           ctx.clock.pause();
+          if (hasSteps(p)) {
+            blocked = true;
+            ctx.announce(message());
+            refresh();
+          }
           return;
         }
         const tcp = p.mode === 'tcp';
@@ -450,10 +470,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = null;
+        blocked = false;
         if (hasSteps(p)) goTo(1);
         refresh();
       },
-      hiddenChange: refresh,
+      hiddenChange() {
+        blocked = false;
+        refresh();
+      },
       render() {
         surface.begin();
         hits = [];

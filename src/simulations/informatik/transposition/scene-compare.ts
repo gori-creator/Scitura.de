@@ -90,7 +90,11 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     g.fillStyle = withAlpha(v.th.text, 0.4);
     g.fillRect(cx, floor, cw, 1);
     g.restore();
-    if (now?.[i]) text(v, String(now[i]), cx + cw / 2, floor - hOf(now[i]!) - 4, { size: 12, align: 'center', weight: 700 });
+    if (now?.[i]) {
+      // Der Strich darf nicht durch die Zahl laufen: dann steht sie darüber
+      const over = hOf(expected[i]!) - hOf(now[i]!);
+      text(v, String(now[i]), cx + cw / 2, floor - hOf(now[i]!) - (over > 0 && over < 17 ? over + 5 : 4), { size: 12, align: 'center', weight: 700 });
+    }
     text(v, String.fromCharCode(65 + i), cx + cw / 2, floor + 15, { size: 12.5, align: 'center', weight: 700, mono: true });
   }
   y += blocks * blockH + 2;
@@ -100,8 +104,8 @@ export function drawCompare(v: View, r: Rect, s: CompareState): void {
     const n = v.compact ? 2 : 3;
     const w = (full - (n - 1) * 10) / n;
     const h = Math.min(130, bottom - y);
-    drawTile(v, { x, y, w, h }, 'karten', h > 90 ? v.tr('capCards') : '');
-    drawTile(v, { x: x + w + 10, y, w, h }, 'steine', h > 90 ? v.tr('capTiles') : '');
-    if (n === 3) drawTile(v, { x: x + 2 * (w + 10), y, w, h }, 'lupe', h > 90 ? v.tr('capLens') : '');
+    drawTile(v, { x, y, w, h }, 'karten', h > 90 && !s.hidden ? v.tr('capCards') : '');
+    drawTile(v, { x: x + w + 10, y, w, h }, 'steine', h > 90 && !s.hidden ? v.tr('capTiles') : '');
+    if (n === 3) drawTile(v, { x: x + 2 * (w + 10), y, w, h }, 'lupe', h > 90 && !s.hidden ? v.tr('capLens') : '');
   }
 }

@@ -20,7 +20,7 @@ Attacks are shown on learning examples only. The protection is clear: real secre
 
 ## Counting frequencies
 
-In the view “Count frequencies” every letter has a bar with its share in the text. The short red marks show the usual values of the language. They are **approximate**; other text collections give slightly different numbers. In English E is about 13 %, T about 9 % and A about 8 %. In German E is about 17 % and N about 10 %. Umlauts are replaced before counting.
+In the view “Count frequencies” every letter has a bar with its share in the text. The short red marks show the usual values of the language. They are **approximate**; other text collections give slightly different numbers. In English E is about 13%, T about 9% and A about 8%. In German E is about 17% and N about 10%. Umlauts are replaced before counting.
 
 [Load example: count a text](?mode=zaehlen&tx=1)
 
@@ -65,7 +65,7 @@ Neither gives real security. Pairs of symbols still give something away. The Vig
 - Sort by frequency and compare the first six letters with the usual values.
 - Break the Caesar riddle first with E and then with the distance. Do you get the same key?
 - Break the substitution. Which two letters do you know first?
-- Find in “Limits” the smallest length with a hit rate above 90 %.
+- Find in “Limits” the smallest length with a hit rate above 90%.
 
 ## Tasks
 
@@ -81,7 +81,7 @@ P is number 15, E is number 4. The key is 15 − 4 = 11.
 
 <details><summary>Show solution</summary>
 
-26 ÷ 200 = 13 %. It fits the usual value of E well.
+26 ÷ 200 = 13%. It fits the usual value of E well.
 
 </details>
 

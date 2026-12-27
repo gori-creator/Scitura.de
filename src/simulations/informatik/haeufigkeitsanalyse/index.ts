@@ -208,6 +208,8 @@ export default defineSimulation({
     let clockT = 0;
     /** Gezählte Buchstaben in „Zählen“. */
     let pos = 0;
+    /** Verdeckt: Weiterzählen wurde versucht und ist gesperrt. */
+    let blocked = false;
     let note = '';
     let history: string[] = [];
     let task: FreqTask = makeTask(1);
@@ -267,10 +269,17 @@ export default defineSimulation({
       sort: !!p.so,
       pos,
       hidden: veiled(),
+      blocked,
     });
     const startPos = () => (veiled() ? 0 : letterTotal(plainText()));
 
     function goCount(next: number): void {
+      // Verdeckt nicht weiter: Die Säulen zeigen sonst die Lösung
+      if (veiled()) {
+        blocked = true;
+        ctx.announce(countMessage(tv, countState()).text);
+        return;
+      }
       pos = Math.max(0, Math.min(letterTotal(plainText()), next));
       if (pos >= letterTotal(plainText())) ctx.announce(countMessage(tv, countState()).text);
     }
@@ -348,6 +357,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const done = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || done) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -367,7 +377,7 @@ export default defineSimulation({
         const s = countState();
         const top = letterList(s.text)[0];
         ctx.readout('info', countMessage(tv, s).text);
-        ctx.readout('res', top ? `${top.item}: ${top.n} (${ctx.fmt.num(top.share, 1)} %)` : '…');
+        ctx.readout('res', top ? `${top.item}: ${top.n} (${ctx.fmt.num(top.share, 1)}${ctx.lang === 'en' ? '%' : ' %'})` : '…');
       } else if (m === 'caesar') {
         const s = caesarState();
         ctx.readout('info', caesarMessage(tv, s).text);
@@ -383,7 +393,7 @@ export default defineSimulation({
       } else if (m === 'gegen') {
         const s = counterState();
         const r = counterResult(s);
-        ctx.readout('info', tr(`hAfter_${s.mode}`));
+        ctx.readout('info', tr(s.hidden ? 'hHidden' : `hAfter_${s.mode}`));
         ctx.readout('res', tr('hMax', { p: ctx.fmt.num(r.shares[0] ?? 0, 1) }));
       } else {
         ctx.readout('info', tr('qScore', { k: score.right, n: score.total, s: score.streak }));
@@ -420,6 +430,7 @@ export default defineSimulation({
         }
         if (fresh || any('mode', 'tx', 'tt', 'sp')) {
           pos = startPos();
+          blocked = false;
           clockT = 0;
         }
         if (fresh || changed.has('qn')) {
@@ -431,6 +442,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'count10' || id === 'countall') {
           ctx.clock.pause();
           const total = letterTotal(plainText());
@@ -489,6 +501,14 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (m === 'zaehlen' && veiled()) {
+          clockT = 0;
+          ctx.clock.pause();
+          goCount(pos + 1);
+          refresh();
+          return;
+        }
         const total = m === 'zaehlen' ? letterTotal(plainText()) : 0;
         if (m === 'zaehlen' && pos >= total && clockT === 0) pos = 0;
         if (m === 'caesar' && Number(p.k) >= 25 && clockT === 0) ctx.set({ k: 0 });
@@ -517,12 +537,14 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = 0;
+        blocked = false;
         if (mode() === 'caesar') ctx.set({ k: 0 });
         else if (mode() === 'grenzen') ctx.set({ n: 10 });
         else pos = 0;
         refresh();
       },
       hiddenChange() {
+        blocked = false;
         pos = startPos();
         refresh();
       },

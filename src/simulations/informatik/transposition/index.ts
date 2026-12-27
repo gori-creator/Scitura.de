@@ -229,6 +229,8 @@ export default defineSimulation({
     /** Ausgeführte Schritte beim Schreiben und Ablesen. */
     let pos = 0;
     let rot = 0;
+    /** Verdeckt: „Weiter“ oder Abspielen wurde versucht und ist gesperrt. */
+    let blocked = false;
     let tried = new Set<number>();
     let verdict: 'ok' | 'wrong' | 'own' | null = null;
     let picked: number | null = null;
@@ -270,6 +272,7 @@ export default defineSimulation({
     const startPos = () => (veiled() ? 0 : 2 * length());
 
     function walkMessage(r: Run): { text: string; tone: 'info' | 'ok' | 'no' } {
+      if (blocked && veiled()) return { text: tr('locked'), tone: 'info' };
       const w = r.walk;
       const n = w.n;
       const c = w.current;
@@ -367,7 +370,7 @@ export default defineSimulation({
       const k = clampInt(p.k, 1, 25, 3);
       const s = stage();
       const message = veiled() && s !== 'klar' ? tr('vStageHidden') : tr(s === 'klar' ? 'vStageKlar' : s === 'trans' ? 'vStageTrans' : 'vStageCaesar', { k });
-      return { stage: s, plain, trans: encrypt(plain, a), caesar: caesar(plain, k), transName: byWord ? tr('vCols', { w: word() }) : tr('vSky', { u: stickA() }), shift: k, hidden: veiled(), message, tone: s === 'trans' ? 'ok' : 'info' };
+      return { stage: s, plain, trans: encrypt(plain, a), caesar: caesar(plain, k), transName: byWord ? tr('vCols', { w: word() }) : tr('vSky', { u: stickA() }), shift: k, hidden: veiled(), message, tone: s === 'trans' && !veiled() ? 'ok' : 'info' };
     }
     function doubleState(): DoubleState {
       const plain = msg().text;
@@ -381,6 +384,12 @@ export default defineSimulation({
     /* ---------------- Antippen ---------------- */
     function goTo(k: number, announce = true): void {
       const next = Math.max(0, Math.min(2 * length(), k));
+      // Verdeckt nicht weiter: Jeder Schritt zeigt mehr von der Lösung
+      if (veiled() && next > pos) {
+        blocked = true;
+        if (announce) ctx.announce(walkMessage(run()).text);
+        return;
+      }
       if (next === pos) return;
       pos = next;
       if (announce) ctx.announce(walkMessage(run()).text);
@@ -433,6 +442,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa), ctx.lang);
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -509,6 +519,7 @@ export default defineSimulation({
         }
         if (fresh || any('mode', 't', 'di', 'u', 'b', 'kw', 'fu', 'r')) {
           pos = startPos();
+          blocked = false;
           clockT = 0;
           rot = 0;
         }
@@ -526,6 +537,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           const end = 2 * length();
@@ -569,6 +581,14 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (isWalk(m) && veiled()) {
+          clockT = 0;
+          ctx.clock.pause();
+          goTo(pos + 1);
+          refresh();
+          return;
+        }
         if (isWalk(m) && pos >= 2 * length() && clockT === 0) pos = 0;
         clockT += Math.min(dt, 0.2);
         const step = isWalk(m) ? STEP_WALK : m === 'knacken' ? STEP_CRACK : STEP_STAGE;
@@ -602,6 +622,7 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = 0;
+        blocked = false;
         const m = mode();
         if (isWalk(m)) pos = 0;
         else if (m === 'knacken') {
@@ -611,6 +632,7 @@ export default defineSimulation({
         refresh();
       },
       hiddenChange() {
+        blocked = false;
         pos = startPos();
         refresh();
       },

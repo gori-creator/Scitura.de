@@ -142,6 +142,8 @@ export default defineSimulation({
     let keySig = '';
     let clockT = 0;
     let pos = 0;
+    /** Verdeckt: „Weiter“ oder Abspielen wurde versucht und ist gesperrt. */
+    let blocked = false;
     let cache: { sig: string; a: Analysis } | null = null;
 
     let task: VigTask = makeTask(1);
@@ -160,11 +162,17 @@ export default defineSimulation({
 
     /* ---------------- Verschlüsseln ---------------- */
     const msg = () => message(String(p.t), lang);
-    const textState = (): TextState => ({ msg: msg(), key: key(), dir: dir(), pos, same: !!p.hi, hidden: veiled() });
+    const textState = (): TextState => ({ msg: msg(), key: key(), dir: dir(), pos, same: !!p.hi, hidden: veiled(), blocked });
     const startPos = () => (veiled() ? 0 : msg().text.length);
     function goTo(k: number): void {
       const next = Math.max(0, Math.min(msg().text.length, k));
       if (next === pos) return;
+      // Verdeckt nicht weiter: Jeder Buchstabe zeigt mehr von der Lösung
+      if (veiled() && next > pos) {
+        blocked = true;
+        ctx.announce(textMessage(tv, textState()));
+        return;
+      }
       pos = next;
       ctx.announce(textMessage(tv, textState()));
     }
@@ -202,16 +210,23 @@ export default defineSimulation({
     }
     const kasState = (): KasiskiState => {
       const a = analysis();
-      return { a, step: Number(p.ks), length: Number(p.kn), sel: whole(p.wh, 0, Math.max(0, a.reps.length - 1), 0), col: Number(p.sp), shift: whole(p.sh, -1, 25, -1), hidden: veiled() };
+      return { a, step: Number(p.ks), length: Number(p.kn), sel: whole(p.wh, 0, Math.max(0, a.reps.length - 1), 0), col: Number(p.sp), shift: whole(p.sh, -1, 25, -1), hidden: veiled(), blocked };
     };
     function setStep(k: number): void {
       const next = Math.max(1, Math.min(5, k));
       if (next === Number(p.ks)) return;
+      // Verdeckt nicht weiter als bis Schritt 3, solange keine Länge gewählt ist: Schritt 4 nennt den Vorschlag
+      if (veiled() && next > 3 && next > Number(p.ks) && Number(p.kn) === 0) {
+        blocked = true;
+        ctx.announce(kasiskiMessage(tv, kasState()).text);
+        return;
+      }
       ctx.set({ ks: next });
       ctx.announce(kasiskiMessage(tv, kasState()).text);
     }
 
     function tap(id: string): void {
+      blocked = false;
       const num = Number(id.replace(/^\D+/, ''));
       if (id.startsWith('pos')) {
         ctx.clock.pause();
@@ -263,6 +278,7 @@ export default defineSimulation({
       const res = checkTask(task, String(p.qa));
       const solved = qVerdict === 'ok';
       qVerdict = res;
+      if (res === 'invalid') ctx.announce(tr('qInvalid'));
       if (res === 'invalid' || solved) return;
       qTries++;
       if (qTries === 1) score.total++;
@@ -316,11 +332,12 @@ export default defineSimulation({
 
     return {
       update(changed, source) {
+        blocked = false;
         const fresh = source === 'init' || source === 'replace';
         const any = (...keys: string[]) => keys.some((k) => changed.has(k));
         if (source === 'input') {
           // Richtung gewechselt: Das Ergebnis wird zum neuen Eingabetext
-          if (changed.has('di') && mode() === 'text') {
+          if (changed.has('di') && mode() === 'text' && !veiled()) {
             const before: Direction = dir() === 'ver' ? 'ent' : 'ver';
             ctx.set({ t: resultOf({ msg: msg(), key: key(), dir: before }) });
           }
@@ -346,6 +363,7 @@ export default defineSimulation({
         refresh();
       },
       action(id) {
+        blocked = false;
         if (id === 'first' || id === 'prev' || id === 'next' || id === 'last') {
           ctx.clock.pause();
           const t = msg().text;
@@ -375,6 +393,15 @@ export default defineSimulation({
           ctx.clock.pause();
           return;
         }
+        // Verdeckte Aufgabe: Der Ablauf würde die Lösung zeigen
+        if (veiled() && (m === 'text' || (Number(p.ks) >= 3 && Number(p.kn) === 0))) {
+          clockT = 0;
+          ctx.clock.pause();
+          if (m === 'text') goTo(pos + 1);
+          else setStep(Number(p.ks) + 1);
+          refresh();
+          return;
+        }
         const t = msg().text;
         if (m === 'text' && pos >= t.length && clockT === 0) pos = 0;
         if (m === 'kasiski' && Number(p.ks) >= 5 && clockT === 0) setStep(1);
@@ -398,11 +425,13 @@ export default defineSimulation({
       },
       resetTime() {
         clockT = 0;
+        blocked = false;
         if (mode() === 'kasiski') ctx.set({ ks: 1 });
         else pos = 0;
         refresh();
       },
       hiddenChange() {
+        blocked = false;
         pos = startPos();
         refresh();
       },
