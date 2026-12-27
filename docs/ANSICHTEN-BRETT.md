@@ -26,7 +26,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `alkene-alkine` | C | Kleine Gläser, viel weiße Fläche, keine Karten · Ü | Wie alkane; Bromwasser-Probe auf dem Labortisch | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `alkohole` | C | Nur Formel und Text · Ü | Wie alkane, mit Fotos der Alltagsstoffe | PR offen | [910](https://github.com/gori-creator/Scitura.de/pull/910) |
 | `aromatische-substitution` | B | Ansicht 4: Text liegt auf dem Foto und ist schlecht lesbar | Text in eine Karte neben die Szene | fertig | [961](https://github.com/gori-creator/Scitura.de/pull/961) |
-| `arzneimittel` | B | Karten in Ansicht 2 und 3 halb leer | Inhalt größer, Platz nutzen | fertig auf `ansicht/alltag` | |
+| `arzneimittel` | B | Karten in Ansicht 2 und 3 halb leer | Inhalt größer, Platz nutzen | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
 | `atombau` | A | – | – | bleibt | |
 | `atomspektren` | B | Rechte Seite in Ansicht 2 und 3 halb leer, eine Beschriftung überdeckt · Ü | Platz nutzen, Text freistellen | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
 | `batterien-akkus` | B | Textkarten halb leer, Diagramm am Anfang leer | Blasse Vorschaukurve, Karten passend zum Inhalt | fertig | [967](https://github.com/gori-creator/Scitura.de/pull/967) |
@@ -49,7 +49,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `fotometrie` | C | Ansicht 3: Lampe und Detektor nur als Kästchen · Ü | Echter Strahlengang mit Lampe, Küvette und Messgerät | fertig | [937](https://github.com/gori-creator/Scitura.de/pull/937) |
 | `freie-enthalpie` | B | Dicht, aber ordentlich; beim Regler verdeckt eine Zahl die Achse · Ü | Beschriftung freistellen | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `galvanische-zelle` | B | Ansicht 2: Hinweis liegt über den Teilchen, Diagramme am Anfang leer | Hinweis verschieben, Vorschaukurve | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
-| `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | fertig auf `ansicht/alltag` | |
+| `gefahrstoffe` | B | Ansicht 3 unten leer | Platz nutzen | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
 | `gleichgewicht` | B | Karten in Ansicht 1 und 4 halb leer · Ü | Karten passend zum Inhalt | offen | |
 | `haber-bosch` | B | Druckangaben liegen auf den Kurven · Ü | Beschriftung an den Rand | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `halbleiter-solarzelle` | A | – | – | bleibt | |
@@ -65,7 +65,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `konzentration` | C | Glasgeräte schweben auf weißer Fläche · Ü | Labortisch, größere Geräte | fertig | [941](https://github.com/gori-creator/Scitura.de/pull/941) |
 | `korrosion` | B | Glasbeschriftungen überdecken sich, Karten halb leer | Texte kürzer, Karten ordnen | fertig | [957](https://github.com/gori-creator/Scitura.de/pull/957) |
 | `kristalle` | B | Schale flach, viel Platz | Schale plastisch auf dem Labortisch | fertig | [964](https://github.com/gori-creator/Scitura.de/pull/964) |
-| `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | fertig auf `ansicht/alltag` | |
+| `kunststoffe` | B | Ansicht 4 halb leer | Platz nutzen | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
 | `le-chatelier` | C | Kolben und Gläser klein, Karten halb leer · Ü | Kolben und Gläser groß als Blickfang | fertig | [945](https://github.com/gori-creator/Scitura.de/pull/945) |
 | `leitfaehigkeitstitration` | B | Anzeige und Name des Messgeräts überdecken sich · Ü | Texte freistellen | fertig | [962](https://github.com/gori-creator/Scitura.de/pull/962) |
 | `leuchtmittel` | B | Ansicht 3: Lampe nur als Kreis | Echte Lampe zeigen | fertig | [968](https://github.com/gori-creator/Scitura.de/pull/968) |
@@ -118,7 +118,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `veresterung` | B | Marken im Diagramm überdecken sich | Marken versetzen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
 | `wasser` | B | Ansicht 3 und 4: freie Flächen, eine Achsenbeschriftung überdeckt · Ü | Beschriftung freistellen | fertig | [960](https://github.com/gori-creator/Scitura.de/pull/960) |
 | `zellatmung-fotosynthese` | B | Ansicht 4: Gläser ohne Ständer, Karten halb leer | Ständer und Labortisch | fertig | [966](https://github.com/gori-creator/Scitura.de/pull/966) |
-| `zwischenmolekulare-kraefte` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig auf `ansicht/alltag` | |
+| `zwischenmolekulare-kraefte` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | fertig | [980](https://github.com/gori-creator/Scitura.de/pull/980) |
 
 ## Physik
 
