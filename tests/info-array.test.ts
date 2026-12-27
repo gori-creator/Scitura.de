@@ -47,6 +47,8 @@ function mockCanvas() {
       fonts.push(target.font as string);
     },
     measureText: (t: string) => ({ width: t.length * 8 }),
+    createRadialGradient: () => ({ addColorStop: fn }),
+    createLinearGradient: () => ({ addColorStop: fn }),
   };
   let font = '10px sans-serif';
   Object.defineProperty(target, 'font', {
