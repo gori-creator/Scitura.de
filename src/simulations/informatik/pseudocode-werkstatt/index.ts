@@ -167,8 +167,8 @@ export default defineSimulation({
   readouts: [
     { key: 'info', label: L('Gerade', 'Now') },
     { key: 'steps', label: L('Schritte', 'Steps') },
-    { key: 'conds', label: L('Geprüfte Bedingungen', 'Conditions checked') },
-    { key: 'calls', label: L('Funktionsaufrufe', 'Function calls') },
+    { key: 'conds', label: L('Geprüfte Bedingungen', 'Conditions checked'), spoiler: true },
+    { key: 'calls', label: L('Funktionsaufrufe', 'Function calls'), spoiler: true },
   ],
   presets: [
     { id: 'summe', label: L('Summe 1 + … + 5 mit while', 'Sum 1 + … + 5 with while'), values: exampleValues('summe', 'schreiben') },

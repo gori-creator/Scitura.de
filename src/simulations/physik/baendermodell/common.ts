@@ -3,7 +3,7 @@
  * Knöpfe, Tabellen und die Aufteilung der Bühne (oben Inhalt, unten Fotoreihe).
  * Farben nur aus `th`.
  */
-import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
+import { drawCard, keepTogether, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect, type SimContext } from '../../../sim-core';
 import { sciParts, sigDecimals, toSig } from './model';
 
 export type Lang = 'de' | 'en';
@@ -103,7 +103,7 @@ export function text(v: View, s: string, x: number, y: number, o: TextStyle = {}
 export function wrap(v: View, s: string, width: number, size = 13, weight = 400): string[] {
   const lines: string[] = [];
   let line = '';
-  for (const word of s.split(' ')) {
+  for (const word of keepTogether(s).split(' ')) {
     const next = line ? `${line} ${word}` : word;
     if (line && measure(v, next, size, weight) > width) {
       lines.push(line);

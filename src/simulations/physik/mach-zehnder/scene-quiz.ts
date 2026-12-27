@@ -56,7 +56,7 @@ export function drawQuiz(v: View, r: Rect, s: QuizState): void {
       const fh = Math.min(120, bottom - y - need);
       if (fh >= 70) {
         figure(v, { x, y, w: full, h: fh }, task);
-        y += fh + 4;
+        y += fh + 12;
       }
     }
   }

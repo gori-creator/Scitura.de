@@ -628,7 +628,7 @@ export default defineSimulation({
       }
       for (const { i, q } of back) drawDomainPoint(g, c, q, rep.lone[i]!, o, t.series[2]!);
       drawModelCenter(c, 'A', R * 0.9);
-      for (const { i, q } of front) drawDomainPoint(g, c, q, rep.lone[i]!, o, t.series[2]!);
+      for (const { i, q } of front) drawDomainPoint(g, c, q, rep.lone[i]!, o, t.series[2]!, R * 0.9 * 0.2 + 1);
       rotButtons(area);
       // rechts: Werte und Energie
       const col: Rect = wide ? { x: area.x + area.w + 12, y: 8, w: W - area.w - 28, h: H - 16 } : { x: 8, y: area.y + area.h + 8, w: W - 16, h: H - area.h - 24 };

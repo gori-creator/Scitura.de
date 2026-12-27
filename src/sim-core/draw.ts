@@ -326,8 +326,10 @@ export function parseSubText(value: string, options: SubTextOptions = {}): SubTe
           end = close + 1;
         }
       } else {
-        // Summenformeln („Fe_2O_3“): Folgt auf die Zahl ein Großbuchstabe, gehört nur die Zahl in den Index
-        const match = /^(?:\p{N}+(?=\p{Lu})|[\p{L}\p{N}]+)/u.exec(value.slice(end));
+        // Summenformeln („Fe_2O_3“): Folgt auf die Zahl ein Großbuchstabe, gehört nur die Zahl in den Index.
+        // Reaktionsgrößen („Δ_rH“, „Δ_fG°“): Nur r oder f steht tief, die Größe selbst nicht.
+        const delta = value[i - 1] === 'Δ' ? /^[rf](?=[HGSUV](?![\p{L}\p{N}]))/u.exec(value.slice(end)) : null;
+        const match = delta ?? /^(?:\p{N}+(?=\p{Lu})|[\p{L}\p{N}]+)/u.exec(value.slice(end));
         if (match) {
           sub = match[0];
           end += sub.length;

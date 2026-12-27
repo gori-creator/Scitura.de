@@ -122,11 +122,11 @@ step(2)
 step(3)
 ```
 
-With the call `step(2)` the flow jumps into the command, where `h` has the value 2; afterwards it returns to just behind the call. The **call stack** shows where you are, for example “step(2) ← main program”. Own commands make a program shorter and easier to read; the robot still executes all the single commands.
+With the call `step(2)` the flow jumps into the command, where `h` has the value 2; afterwards it returns to just behind the call. The **call stack** shows where you are, for example “step (called in line 9)” above “main program”. Own commands make a program shorter and easier to read; the robot still executes all the single commands.
 
 ## Testing: in which worlds does it work?
 
-A program that works in **one** world is not yet correct. From level 5 on there are several **test worlds** (corridors of different length, coins in other places). The program `for i in range(5): move()` passes the corridor with 5 free squares and fails in the others: in the shorter corridor the robot hits the wall, in the longer one it stops before the goal. Only `while front_is_clear():` fits every length. Good testing means trying **different and special cases** (short corridor, long corridor, no coin, many coins).
+A program that works in **one** world is not yet correct. Many levels from level 5 on have several **test worlds** (corridors of different length, coins in other places). The program `for i in range(5): move()` passes the corridor with 5 free squares and fails in the others: in the shorter corridor the robot hits the wall, in the longer one it stops before the goal. Only `while front_is_clear():` fits every length. Good testing means trying **different and special cases** (short corridor, long corridor, no coin, many coins).
 
 ## Reading error messages
 
