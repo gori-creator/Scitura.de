@@ -133,7 +133,7 @@ function drawTable(v: View, r: Rect, s: LossView): number {
       g.fillStyle = withAlpha(e.percent > 100 ? badColor(v) : okColor(v), on ? 0.9 : 0.5);
       g.fillRect(bx, y + 6, Math.max(2, (bw * e.percent) / max), rowH - 12);
     }
-    text(v, s.hidden ? '?' : `${v.fmt.num(e.percent, 0)} %`, r.x + r.w - 2, mid, { ...o, weight: 700 });
+    text(v, s.hidden ? '?' : `${v.fmt.num(e.percent, 0)}${v.lang === 'de' ? '\u00a0' : ''}%`, r.x + r.w - 2, mid, { ...o, weight: 700 });
   });
   return r.y + 18 + CHOICES.length * rowH;
 }

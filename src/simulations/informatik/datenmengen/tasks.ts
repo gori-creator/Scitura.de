@@ -211,7 +211,7 @@ const TERMS: readonly Fact[] = [
       txt('Er bleibt gleich.', 'It stays the same.'),
       txt('Er wird achtmal so groß.', 'It becomes eight times as large.'),
     ],
-    s: txt('2 · 2 = 4: Es gibt viermal so viele Pixel, und jeder braucht gleich viel Speicher.', '2 · 2 = 4: there are four times as many pixels, and each needs the same storage.'),
+    s: txt('2 · 2 = 4: Es gibt viermal so viele Pixel, und jedes braucht gleich viel Speicher.', '2 · 2 = 4: there are four times as many pixels, and each needs the same storage.'),
   },
   {
     q: txt('Du willst wissen, ob ein Film noch auf den Stick passt. Was vergleichst du?', 'You want to know whether a film still fits on the stick. What do you compare?'),
@@ -419,7 +419,7 @@ export type Verdict = 'ok' | 'wrong' | 'invalid';
 /** Zahl aus der Eingabe: Komma oder Punkt, Leerzeichen in großen Zahlen erlaubt. */
 export function readNumber(raw: string): number | null {
   const s = raw
-    .replace(/(kB|MB|GB|Byte|bytes?|s|sek)\s*$/i, '')
+    .replace(/([kMGT]i?B|Byte|bytes?|bits?|Sekunden|seconds|s|sek)\s*$/i, '')
     .replace(/[\s\u202f\u00a0]/g, '')
     .replace(',', '.');
   return /^\d{1,9}(\.\d{1,3})?$/.test(s) ? Number(s) : null;

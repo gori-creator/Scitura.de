@@ -33,9 +33,9 @@ The picture has 7 × 7 = 49 pixels. It is read like a text: row by row, from the
 
 Example flag: it has three colours, so 2 bits per pixel. Unpacked that is 49 · 2 = **98 bits**. Packed there are 7 runs: 7B 7B 7P 7P 7P 7Y 7Y. Each needs 3 + 2 = 5 bits, **35 bits** altogether. [The packed flag](?mode=bild&pm=flagge&ps=49)
 
-**How much remains?** Divide packed by unpacked: 35 : 98 is about 0.36. **36 %** remain. Some books state the “compression ratio” the other way round. Here we always say how many per cent remain. Below 100 % the picture has become smaller, above 100 % it has grown.
+**How much remains?** Divide packed by unpacked: 35 ÷ 98 is about 0.36. **36%** remain. Some books state the “compression ratio” the other way round. Here we always say how many per cent remain. Below 100% the picture has become smaller, above 100% it has grown.
 
-Packing does not always pay off. On a chess board every pixel has a different colour from its neighbour. 49 bits become 49 runs of 4 bits each, that is **196 bits**. That is 400 %. [The chess board grows](?mode=bild&pm=schach&ps=49)
+Packing does not always pay off. On a chess board every pixel has a different colour from its neighbour. 49 bits become 49 runs of 4 bits each, that is **196 bits**. That is 400%. [The chess board grows](?mode=bild&pm=schach&ps=49)
 
 With “keep counting” a run may go beyond the end of a row. That sometimes saves runs. Try it with the house: [House run by run](?mode=bild&pm=haus&ps=0)
 
@@ -58,8 +58,8 @@ Here all pictures have 16 × 16 pixels in two colours. Unpacked that is always 2
 
 **The direction matters.** Horizontal and vertical stripes have the same amount of black. Read row by row, with 4 bits for the length, you get:
 
-- Horizontal stripes: 16 runs, 80 bits, **31 %**. [Horizontal stripes](?mode=motive&mm=quer&md=zeilen&mk=4)
-- Vertical stripes: 128 runs, 640 bits, **250 %**. [Vertical stripes](?mode=motive&mm=laengs&md=zeilen&mk=4)
+- Horizontal stripes: 16 runs, 80 bits, **31%**. [Horizontal stripes](?mode=motive&mm=quer&md=zeilen&mk=4)
+- Vertical stripes: 128 runs, 640 bits, **250%**. [Vertical stripes](?mode=motive&mm=laengs&md=zeilen&mk=4)
 
 What counts is not the amount of black. What counts is how often the colour changes in reading direction. For the vertical stripes, also try “column by column”.
 
@@ -69,16 +69,16 @@ What counts is not the amount of black. What counts is how often the colour chan
 
 Now every pixel has one of **16 levels**, so 4 bits. Unpacked, the whole picture needs 16 · 16 · 4 = 1024 bits. Here there are 4 bits for the length.
 
-Photos rarely have long areas with exactly the same level. The landscape photo with 16 levels grows when packed: **122 %**. [Photo with 16 levels](?mode=verlust&vm=foto&vn=16)
+Photos rarely have long areas with exactly the same level. The landscape photo with 16 levels grows when packed: **122%**. [Photo with 16 levels](?mode=verlust&vm=foto&vn=16)
 
 A trick helps: you merge neighbouring levels. Then longer runs appear, and every level needs fewer bits. The sphere in the light shows it:
 
 | Levels | Bits per pixel | Runs | Remaining | Error up to |
 |---|---|---|---|---|
-| 16 | 4 | 133 | 104 % | 0 |
-| 8 | 3 | 90 | 62 % | 0.5 |
-| 4 | 2 | 51 | 30 % | 1.5 |
-| 2 | 1 | 27 | 13 % | 3.5 |
+| 16 | 4 | 133 | 104% | 0 |
+| 8 | 3 | 90 | 62% | 0.5 |
+| 4 | 2 | 51 | 30% | 1.5 |
+| 2 | 1 | 27 | 13% | 3.5 |
 
 “Error up to” is the largest distance from the original in levels. The percentages always compare with the unpacked original. [Sphere with 4 levels](?mode=verlust&vm=kugel&vn=4)
 
@@ -160,7 +160,7 @@ Think or calculate first. Then open the link. If the results are covered, tap �
 
 <details><summary>Solution</summary>
 
-**Bigger.** The heart has 17 runs of 4 bits each, that is 68 bits. Unpacked it is 49 bits. 139 % remain.
+**Bigger.** The heart has 17 runs of 4 bits each, that is 68 bits. Unpacked it is 49 bits. 139% remain.
 
 </details>
 
@@ -200,7 +200,7 @@ MMMMMIIMMMMMMMA. Position 7 holds an **I**.
 
 <details><summary>Solution</summary>
 
-**Yes.** There are 29 runs of 5 bits each, that is 145 instead of 256 bits. 57 % remain.
+**Yes.** There are 29 runs of 5 bits each, that is 145 instead of 256 bits. 57% remain.
 
 </details>
 
@@ -210,15 +210,15 @@ MMMMMIIMMMMMMMA. Position 7 holds an **I**.
 
 <details><summary>Solution</summary>
 
-It **grows**, from 49 to 60 bits (15 runs, 122 %). With a new run in every row it would be 19 runs and 76 bits.
+It **grows**, from 49 to 60 bits (15 runs, 122%). With a new run in every row it would be 19 runs and 76 bits.
 
 </details>
 
-**8. Predict first.** The random pattern is packed with 4 bits for the length. Does more or less than 100 % remain? [Go to the task](?mode=motive&mm=rausch&md=zeilen&mk=4&_hide=1)
+**8. Predict first.** The random pattern is packed with 4 bits for the length. Does more or less than 100% remain? [Go to the task](?mode=motive&mm=rausch&md=zeilen&mk=4&_hide=1)
 
 <details><summary>Solution</summary>
 
-**Much more.** There are 109 runs of 5 bits each, that is 545 instead of 256 bits. That is 213 %. Randomness has few long runs.
+**Much more.** There are 109 runs of 5 bits each, that is 545 instead of 256 bits. That is 213%. Randomness has few long runs.
 
 </details>
 
@@ -226,7 +226,7 @@ It **grows**, from 49 to 60 bits (15 runs, 122 %). With a new run in every row i
 
 <details><summary>Solution</summary>
 
-**3 bits.** Then there are 57 runs of 4 bits each, that is 228 bits (89 %). With 8 bits there are 45 runs of 9 bits each, that is 405 bits (158 %). Most runs are short.
+**3 bits.** Then there are 57 runs of 4 bits each, that is 228 bits (89%). With 8 bits there are 45 runs of 9 bits each, that is 405 bits (158%). Most runs are short.
 
 </details>
 
@@ -242,7 +242,7 @@ It **grows**, from 49 to 60 bits (15 runs, 122 %). With a new run in every row i
 
 <details><summary>Solution</summary>
 
-**Less.** There are 70 runs of 6 bits each, that is 420 instead of 1024 bits. 41 % remain. In return the colour is off by up to 1.5 levels.
+**Less.** There are 70 runs of 6 bits each, that is 420 instead of 1024 bits. 41% remain. In return the colour is off by up to 1.5 levels.
 
 </details>
 
@@ -250,7 +250,7 @@ It **grows**, from 49 to 60 bits (15 runs, 122 %). With a new run in every row i
 
 <details><summary>Solution</summary>
 
-**Yes.** There are only 28 runs of 8 bits each, that is 224 instead of 1024 bits. 22 % remain. The picture has large areas of one colour.
+**Yes.** There are only 28 runs of 8 bits each, that is 224 instead of 1024 bits. 22% remain. The picture has large areas of one colour.
 
 </details>
 
@@ -287,4 +287,4 @@ Smaller files need less storage and are sent faster. Run lengths work well when 
 
 **Differentiation:** Those with little prior knowledge only count runs and characters and stay on the basic level (tasks 1 to 6). Fast groups work out up to how many runs packing pays off. They explain why no lossless method makes every file smaller.
 
-**Typical difficulties:** Equal values that are not next to each other are counted together. The bits for the colour are forgotten. “36 % remain” is read as “36 % saved”. Many expect packing to help every time. Reducing colours is confused with packing.
+**Typical difficulties:** Equal values that are not next to each other are counted together. The bits for the colour are forgotten. “36% remain” is read as “36% saved”. Many expect packing to help every time. Reducing colours is confused with packing.
