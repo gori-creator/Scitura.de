@@ -101,7 +101,19 @@ const TEXT = {
   },
 };
 
+/**
+ * Antwort, die das Blatt zeigt: Nach „Richtig!“ bleibt die gelöste Antwort stehen, auch wenn
+ * im Eingabefeld danach etwas anderes steht. Sonst erschiene eine falsche Antwort als richtig.
+ */
+export function shownAnswer(solved: string | null, s: Pick<TaskSheetState, 'answer' | 'verdict'>): { answer: string; solved: string | null } {
+  if (s.verdict !== true) return { answer: s.answer, solved: null };
+  const keep = solved ?? s.answer;
+  return { answer: keep, solved: keep };
+}
+
 export class TaskSheet {
+  /** gelöste Antwort der aktuellen Aufgabe */
+  private solved: string | null = null;
   private hits: Rect[] = [];
   private hovered = -1;
   private owner = false;
@@ -134,6 +146,8 @@ export class TaskSheet {
    */
   draw(W: number, full: number, s: TaskSheetState, short?: number): boolean {
     const H = short ?? full;
+    const given = shownAnswer(this.solved, s);
+    this.solved = given.solved;
     const g = this.surface.g;
     const t = this.ctx.theme;
     const tx = TEXT[this.ctx.lang === 'en' ? 'en' : 'de'];
@@ -263,7 +277,7 @@ export class TaskSheet {
       y += r.h + 12;
     }
 
-    const picked = choices ? Number(s.answer.trim()) - 1 : -1;
+    const picked = choices ? Number(given.answer.trim()) - 1 : -1;
     const hits: Rect[] = [];
     if (choices) {
       const grow = Math.min(narrow ? 10 : 20, (spare * 0.6) / l.rows.length);
@@ -292,7 +306,7 @@ export class TaskSheet {
       });
     } else {
       const r = { x: x0, y, w: Math.min(colW, narrow ? colW : 380), h: l.box };
-      const value = s.answer.trim();
+      const value = given.answer.trim();
       const color = s.verdict === null ? accent : s.verdict ? good : bad;
       panel(r, withAlpha(color, t.dark ? 0.16 : 0.06), withAlpha(color, value ? 0.9 : 0.45), value ? 2 : 1.5, 12, value ? [] : [6, 5]);
       const lab = style(12.5, 600, t.muted);
