@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { certReasons, fromBytes, keyPair, keystream, PAIR_IDS, symmetricKeys, asymmetricKeys, times, txt, unwrapKey, wrapKey, type CertReason, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -270,6 +270,7 @@ export function makeTask(n: number): HtTask {
 
 /** Antwort prüfen: Auswahl als Nummer 1 … n, sonst eine ganze Zahl. */
 export function checkTask(task: HtTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const s = input.trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);

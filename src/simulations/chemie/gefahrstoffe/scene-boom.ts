@@ -7,7 +7,7 @@
  * Keine Herstellung, keine Mengen oder Mischungen von Sprengstoffen.
  */
 import { mixColor, roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { card, cardTitle, label, loc, measure, paragraph, T, type View } from './common';
+import { card, cardTitle, label, loc, measure, paragraph, T, wrap, type View } from './common';
 import { AIRBAG_TIME, airbagGas, CUBE_EDGE_MM, DENSITY_NAN3, dust, energyJ, FUELS, fuel, hash01, logPosition, M_NAN3, POWER_REFS, powerW, timeFromExp, type FuelId } from './model';
 
 export type Part = 'gas' | 'zeit' | 'staub';
@@ -89,12 +89,15 @@ function drawGas(v: View, r: Rect, s: BoomState): void {
   card(v, a, v.th.series[3]);
   const top = cardTitle(v, a, T(v, 'Aus wenig Feststoff wird viel Gas', 'A little solid becomes a lot of gas'), v.th.series[3], T(v, 'Feststoff wird Gas', 'Solid becomes gas'));
   const aw = a.w - 28;
-  const ah = a.h - (top - a.y) - 84;
-  const bigS = Math.max(40, Math.min(aw * 0.66 / 1.45, ah * 0.7));
+  // verfügbare Höhe zwischen Überschrift und den beiden Zeilen unten
+  const ah = a.y + a.h - 50 - top;
+  // Gaswürfel so groß wie möglich; der Feststoff bleibt maßstäblich dazu
+  const gapX = Math.max(20, aw * 0.08);
+  const bigS = Math.max(40, Math.min((aw - gapX) / (1.45 * (1 + 1 / res.edgeRatio)), (ah - 56) / 1.3));
   const smallS = Math.max(6, bigS / res.edgeRatio);
-  const baseY = top + 12 + bigS + bigS * 0.3 * 0.9;
-  const x0 = a.x + 16;
-  const gasX = x0 + smallS * 1.45 + Math.max(24, aw * 0.12);
+  const baseY = top + 8 + bigS * 1.3 + Math.max(0, (ah - 56 - bigS * 1.3) / 2);
+  const x0 = a.x + 14 + Math.max(0, (aw - gapX - (smallS + bigS) * 1.45) / 2);
+  const gasX = x0 + smallS * 1.45 + gapX;
   const hot = Math.max(0, Math.min(1, (s.tg - 25) / 500));
   const gasCol = mixColor(v.th.series[0]!, v.th.series[3]!, hot);
   const p = s.phase;
@@ -331,7 +334,10 @@ function drawStaub(v: View, r: Rect, s: BoomState): void {
   const capY = by + side + 16;
   label(v, T(v, `Kante ${f.sig(d.edgeMm, 2)} mm · ${f.sig(d.count, 3)} Würfel`, `Edge ${f.sig(d.edgeMm, 2)} mm · ${f.sig(d.count, 3)} cubes`), a.x + a.w / 2, capY, { size: 12.5, weight: 650, align: 'center' });
   label(v, dustName(v, d.edgeMm), a.x + a.w / 2, capY + 17, { size: 12.5, color: v.th.series[3], weight: 700, align: 'center' });
-  if (Math.pow(10, s.ka) > n + 0.5) label(v, T(v, 'Gezeichnet sind nur wenige Würfel – in Wirklichkeit viel mehr.', 'Only a few cubes are drawn – in reality there are many more.'), a.x + a.w / 2, capY + 33, { size: 11, color: v.th.muted, align: 'center' });
+  if (Math.pow(10, s.ka) > n + 0.5) {
+    const note = T(v, 'Gezeichnet sind nur wenige Würfel – in Wirklichkeit viel mehr.', 'Only a few cubes are drawn – in reality there are many more.');
+    wrap(v, note, a.w - 24, 11).forEach((ln, i) => label(v, ln, a.x + a.w / 2, capY + 33 + i * 13, { size: 11, color: v.th.muted, align: 'center' }));
+  }
 
   card(v, b, v.th.series[0]);
   let y = cardTitle(v, b, T(v, 'Oberfläche des Stoffs (Log-Skala)', 'Surface of the material (log scale)'), v.th.series[0], T(v, 'Oberfläche (Log-Skala)', 'Surface (log scale)'));
