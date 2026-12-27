@@ -22,11 +22,13 @@ export type Strand = 'a' | 'b';
  * `windung` 0 (Leiter) bis 1 (Doppelhelix). Strang a läuft 5′→3′ in Richtung
  * wachsender `bp`, Strang b entgegengesetzt. Der Winkel wächst mit `bp`: Die
  * Helix ist rechtsgängig (im rechtshändigen Koordinatensystem von `helixPoint`).
+ * Strang a liegt um den Furchenwinkel zurück: Dadurch sind die Phosphate, die sich
+ * über die kleine Furche am nächsten stehen, wie in der B-DNA zum 3′-Ende versetzt.
  */
 export function strandAngle(strand: Strand, bp: number, rot: number, windung: number): number {
   const delta = ((180 - (180 - GROOVE_DEG) * windung) * Math.PI) / 180;
   const twist = ((2 * Math.PI) / BP_PER_TURN) * windung;
-  return twist * bp + rot + Math.PI / 2 + (strand === 'a' ? delta / 2 : -delta / 2);
+  return twist * bp + rot + 1.5 * Math.PI + (strand === 'a' ? -delta / 2 : delta / 2);
 }
 
 export interface Point3 {

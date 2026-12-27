@@ -16,7 +16,7 @@ export const modelName = (lang: 'de' | 'en', m: CopyModel): string =>
   ({ semi: ['semikonservativ', 'semiconservative'], kons: ['konservativ', 'conservative'], disp: ['dispersiv', 'dispersive'] })[m][lang === 'de' ? 0 : 1]!;
 
 /** Lage im Röhrchen: leicht (¹⁴N) oben, schwer (¹⁵N) unten */
-const level = (heavy: number): number => 0.3 + 0.45 * heavy;
+export const level = (heavy: number): number => 0.3 + 0.45 * heavy;
 
 /** Zentrifugenröhrchen mit Banden; `list` = null: noch unbekannt */
 function tube(v: BioView, col: DnaColors, x: number, y: number, w: number, h: number, list: readonly { heavy: number; share: number }[] | null, focus: boolean): void {
@@ -42,7 +42,7 @@ function tube(v: BioView, col: DnaColors, x: number, y: number, w: number, h: nu
   g.clip();
   if (list) {
     for (const b of list) {
-      const by = y + h * (1 - level(b.heavy));
+      const by = y + h * level(b.heavy);
       const color = mixColor(col.fresh, col.old, b.heavy);
       const t = Math.max(5, Math.min(13, h * 0.05)) * (0.6 + 0.6 * b.share);
       const glow = g.createLinearGradient(0, by - t, 0, by + t);
@@ -117,7 +117,7 @@ export function drawMeselsonView(v: BioView, r: Rect, s: MeselsonState): void {
     [0.5, 'mittel', 'middle'],
     [1, 'schwer', 'heavy'],
   ] as const) {
-    const y = ty + th * (1 - level(heavy));
+    const y = ty + th * level(heavy);
     label(v, T(de, en), obs.x + 10, y, { size: 12, color: v.th.muted });
     v.g.fillStyle = withAlpha(v.th.text, 0.12);
     v.g.fillRect(obs.x + left, y, obs.w - left - 10, 1);
@@ -144,7 +144,7 @@ export function drawMeselsonView(v: BioView, r: Rect, s: MeselsonState): void {
     const x = pred.x + 4 + pstep * (i + 0.5);
     const list = bands(m, s.g);
     tube(v, col, x, py, Math.min(narrow ? 36 : 44, pstep * 0.55), ph, s.hide ? null : list, m === s.model);
-    label(v, modelName(v.lang, m), x, py + ph + 14, { size: narrow ? 11.5 : 12, weight: m === s.model ? 800 : 500, align: 'center' });
+    label(v, modelName(v.lang, m), x, py + ph + 14, { size: 11.5, weight: m === s.model ? 700 : 500, align: 'center' });
     const same = JSON.stringify(list) === JSON.stringify(bands('semi', s.g));
     if (!s.hide) label(v, same ? T('✓ passt', '✓ fits') : T('✗ passt nicht', '✗ does not fit'), x, py + ph + 34, { size: 12, weight: 700, align: 'center', color: same ? v.th.series[2] : v.th.series[1] });
     v.hit(`mo_${m}`, { x: x - pstep / 2, y: py - 8, w: pstep, h: ph + 48 }, T(`Modell ${modelName(v.lang, m)}`, `model ${modelName(v.lang, m)}`));
@@ -155,7 +155,7 @@ export function drawMeselsonView(v: BioView, r: Rect, s: MeselsonState): void {
   const name = modelName(v.lang, s.model);
   const y0 = s.hide
     ? cardTitle(v, mol, T('DNA-Moleküle', 'DNA molecules'), col.fresh)
-    : cardTitle(v, mol, T(`DNA-Moleküle, ${name} verdoppelt`, `DNA molecules, copied ${name}`), col.fresh, T(`Moleküle: ${name}`, `Molecules: ${name}`));
+    : cardTitle(v, mol, T(`DNA-Moleküle, ${name} verdoppelt`, `DNA molecules, ${name} copying`), col.fresh, T(`Moleküle: ${name}`, `Molecules: ${name}`));
   const list = molecules(s.model, s.g);
   const legendH = 24;
   const textH = narrow ? 0 : 22;

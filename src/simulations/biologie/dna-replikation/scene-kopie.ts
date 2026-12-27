@@ -163,7 +163,7 @@ function fork(v: BioView, geo: Geo, col: DnaColors, tau: number, s: KopieState, 
           const d = Math.max(0, bp + 0.5 - f);
           const twist = k * (d < 3 ? (d * d) / 6 : d - 1.5);
           const delta = ((180 - (180 - GROOVE_DEG) * smooth(d / 3)) * Math.PI) / 180;
-          const theta = twist + delta / 2 - Math.PI / 2 - (strand === 'b' ? delta : 0);
+          const theta = twist + Math.PI / 2 + (strand === 'a' ? -delta / 2 : delta / 2);
           return { x: (bp + 0.5) * pitch, y: -R * Math.cos(theta), d: Math.sin(theta) };
         },
       }),

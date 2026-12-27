@@ -118,8 +118,8 @@ function drawGrooves(v: BioView, spec: HelixSpec, box: Rect, narrow: boolean): v
   const gap = (GROOVE_DEG * Math.PI) / 180 / k;
   const wrapNear = (bp: number, goal: number) => bp + Math.round((goal - bp) / per) * per;
   const a = front('a');
-  const minor = wrapNear(a + gap / 2, mid + 3.5);
-  const major = wrapNear(a + gap + (per - gap) / 2, mid - 3.5);
+  const minor = wrapNear(a - gap / 2, mid + 3.5);
+  const major = wrapNear(a + (per - gap) / 2, mid - 3.5);
   for (const [bp, text] of [
     [minor, v.lang === 'de' ? 'kleine Furche' : 'minor groove'],
     [major, v.lang === 'de' ? 'große Furche' : 'major groove'],

@@ -1,3 +1,4 @@
+import { level } from '../src/simulations/biologie/dna-replikation/scene-meselson';
 import { describe, expect, it } from 'vitest';
 import { complementDna, hydrogenBonds, reverseComplement } from '../src/sim-core/bio';
 import {
@@ -60,6 +61,12 @@ const onScreen = (s: Strand, o: Orientation, rot: number) => (bp: number) => {
   return { x: q.x, y: q.y, z: q.d };
 };
 
+it('Meselson und Stahl: die schwere Bande liegt im Röhrchen unten', () => {
+  // Anteil der Höhe von oben gemessen
+  expect(level(1)).toBeGreaterThan(level(0.5));
+  expect(level(0.5)).toBeGreaterThan(level(0));
+});
+
 describe('DNA: Doppelhelix', () => {
   it('ist rechtsgängig: beide Stränge, auch nach dem Drehen und in beiden Bildlagen', () => {
     for (const s of ['a', 'b'] as const) {
@@ -92,6 +99,19 @@ describe('DNA: Doppelhelix', () => {
     const { minor, major } = grooveWidths();
     expect(minor + major).toBeCloseTo(3.4, 10);
     expect(major / minor).toBeGreaterThan(1.4);
+  });
+  it('über die kleine Furche stehen sich die 3′-wärts versetzten Phosphate am nächsten (B-DNA)', () => {
+    // Strang a läuft 5′→3′ mit wachsendem Platz, Strang b umgekehrt
+    const dist = (shift: number) => {
+      const p = backbone('a')(shift);
+      const q = backbone('b')(-shift);
+      return Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z);
+    };
+    let best = 0;
+    for (let s = -2.5; s <= 2.5; s += 0.1) if (dist(s) < dist(best)) best = s;
+    expect(best).toBeGreaterThan(0.5);
+    expect(dist(best)).toBeLessThan(dist(0));
+    expect(dist(-1)).toBeGreaterThan(dist(0));
   });
   it('entwunden liegt eine flache Leiter: Rückgrate gegenüber', () => {
     for (const bp of [0, 3, 9]) {
