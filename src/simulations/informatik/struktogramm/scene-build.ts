@@ -32,7 +32,7 @@ export function buildMessage(v: Tv, s: BuildView): Message {
     if (bad.fault === 'endless') return { text: v.tr('bEndless'), tone: 'no' };
     if (bad.fault) return { text: v.tr('bName'), tone: 'no' };
     if (!bad.got!.length) return { text: v.tr('bNothing'), tone: 'no' };
-    return { text: v.tr('bSome', { k: ok, n, i: bad.input.join(', '), g: showValue(bad.got!), w: showValue(bad.want) }), tone: 'no' };
+    return { text: v.tr('bSome', { k: ok, n, i: showValue(bad.input.map(String)), g: showValue(bad.got!), w: showValue(bad.want) }), tone: 'no' };
   }
   if (!s.raw) return { text: v.tr('bStart'), tone: 'info' };
   return { text: v.tr(!left ? 'bFull' : usedBlocks(readTree(s.job, s.job.solution)).length < s.job.blocks.length ? 'bGoExtra' : 'bGo', { k: left }), tone: 'info' };

@@ -13,6 +13,8 @@ export interface SplitView {
   e: Example;
   step: number;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export const splitView = (key: string, step: number): Omit<SplitView, 'hidden'> => ({ e: exampleOf(key), step: Math.min(Math.max(0, step), LEVELS) });
 export const tablesOf = (e: Example, step: number): Grid[] => (step ? tablesAt(e, step) : [listForm(e)]);
@@ -26,6 +28,7 @@ export function offenders(e: Example, step: number): string[] {
 export function splitMessage(tv: Tv, s: SplitView): Message {
   const { tr, lang } = tv;
   const { e, step } = s;
+  if (s.hidden && s.blocked) return { text: tr('locked'), tone: 'info' };
   if (s.hidden) return { text: tr('hiddenMsg'), tone: 'info' };
   const n = (x: string) => say(x, lang);
   const c = offenders(e, step).map(n).join(', ');

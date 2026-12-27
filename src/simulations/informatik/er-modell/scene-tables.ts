@@ -15,6 +15,8 @@ export interface TablesView {
   step: number;
   look: TablesLook;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function tablesView(key: string, raw: string, step: number, look: TablesLook): Omit<TablesView, 'hidden'> {
   const model = modelOf(key);
@@ -34,6 +36,7 @@ export function news(s: Pick<TablesView, 'model' | 'cards' | 'step'>): { table: 
 /** `short`: auf dem Handy ohne Zusatz und Zählung, beides steht im Schema darüber. */
 export function tablesMessage(tv: Tv, s: TablesView, short = false): Message {
   const { tr, lang } = tv;
+  if (s.hidden && s.blocked) return { text: tr('locked'), tone: 'info' };
   if (s.hidden) return { text: tr('hiddenMsg'), tone: 'info' };
   if (!s.step) return { text: tr('sStart'), tone: 'info' };
   const n = (x: string) => say(x, lang);

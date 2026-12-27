@@ -13,6 +13,8 @@ export interface RefsView {
   steps: Snapshot[];
   step: number;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function refsView(key: string, step: number): Omit<RefsView, 'hidden'> {
   const script = scriptOf(key);
@@ -32,6 +34,7 @@ export const REF_TILE: Record<string, ImageKey> = {
 const join = (names: readonly string[], v: Pick<Tv, 'tr'>): string => (names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} ${v.tr('and')} ${names[names.length - 1]}`);
 
 export function refsMessage(v: Tv, s: RefsView): Message {
+  if (s.hidden && s.blocked) return { text: v.tr('locked'), tone: 'info' };
   if (s.hidden) return { text: v.tr('hiddenMsg'), tone: 'info' };
   const t = s.steps[s.step - 1];
   if (!t) return { text: v.tr('rStart'), tone: 'info' };

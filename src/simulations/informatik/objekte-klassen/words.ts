@@ -107,7 +107,7 @@ const EN: Record<string, string> = {
   hole_ball: 'fetch_ball',
   fahre: 'drive',
   antrieb: 'power',
-  öffne_kofferraum: 'open_trunk',
+  öffne_kofferraum: 'open_boot',
   // Werte
   blau: 'blue',
   rot: 'red',

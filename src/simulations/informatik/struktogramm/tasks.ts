@@ -55,7 +55,7 @@ const run = (source: Txt, values: readonly number[]): Trace => traceOf(source.de
 const result = (t: Trace): number => Number(t.output[t.output.length - 1]);
 /** Werte einer Variablen nacheinander, zum Beispiel „12 → 6 → 3“. */
 export const history = (t: Trace, name: string): string[] => t.steps.filter((s) => s.changed.includes(name)).map((s) => s.vars[name]!);
-const chain = (t: Trace, name: string): string => history(t, name).join(' → ');
+const chain = (t: Trace, name: string): string => history(t, name).join(' → ').replace(/-/g, '−');
 
 /* ---------------- Grundniveau ---------------- */
 function kindSequence(rand: Rand, round: number): Draft {
@@ -288,7 +288,7 @@ function kindFault(rand: Rand, round: number): Draft {
         txt('In der Schleife ändert sich n nicht.', 'n does not change in the loop.'),
         txt('z beginnt mit dem falschen Wert.', 'z starts with the wrong value.'),
         txt('print(z) steht an der falschen Stelle.', 'print(z) is in the wrong place.'),
-        txt('n > 0 müsste n < 0 heißen.', 'n > 0 should be n < 0.'),
+        txt('n > 0 müsste n >= 0 heißen.', 'n > 0 should be n >= 0.'),
       ],
       s: txt('Die Bedingung bleibt immer wahr. In den Körper gehört zum Beispiel n = n − 1.', 'The condition stays true for ever. For example n = n − 1 belongs in the body.'),
     },

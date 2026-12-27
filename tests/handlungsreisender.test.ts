@@ -183,7 +183,7 @@ describe('Ansichten', () => {
       expect(say('BDG').text).toContain('132');
       expect(say('BFDGCE')).toMatchObject({ tone: 'ok' });
       expect(say('BDGCEF')).toMatchObject({ tone: 'no' });
-      expect(say('BDGCEF').text).toContain('23 %');
+      expect(say('BDGCEF').text).toContain(lang === 'de' ? '23 %' : ' 23% ');
       expect(say('DBFGCE').text).toMatch(/kreuzen|cross/);
     }
     expect(tourMessage(view('de'), { ...tourView(cityMap(1, 7), 'BDGCE', false), held: null, hidden: false }).text).toContain('Noch 1 Stadt fehlt.');
@@ -215,11 +215,11 @@ describe('Ansichten', () => {
       const say = (n: number, start: number, raw: string, fixes = 0, wrong: number | null = null) => nearMessage(v, { ...nearView(cityMap(1, n), start, raw, fixes), wrong, hidden: false });
       expect(say(7, 0, 'BDG', 0, 5).text).toMatch(/120.*54/);
       expect(say(7, 0, 'BDG', 0, 1)).toMatchObject({ tone: 'no' });
-      expect(say(7, 0, 'BDGCEF').text).toMatch(/511.*23 %.*416.*47/);
+      expect(say(7, 0, 'BDGCEF').text).toMatch(lang === 'de' ? /511.*23 %.*416.*47/ : /511.*23% .*416.*47/);
       expect(say(7, 0, 'BDGCEF', 1).text).toContain('464');
       expect(say(7, 0, 'BDGCEF', 3)).toMatchObject({ tone: 'ok' });
       expect(say(4, 0, 'BDC')).toMatchObject({ tone: 'ok' });
-      expect(say(9, 7, 'DBACGIEF', 9).text).toMatch(/525.*4 %.*504/);
+      expect(say(9, 7, 'DBACGIEF', 9).text).toMatch(lang === 'de' ? /525.*4 %.*504/ : /525.*4% .*504/);
     }
     // Startort, den es bei wenigen Städten nicht gibt
     expect(nearView(cityMap(1, 4), 8, '', 0).start).toBe(0);

@@ -18,6 +18,8 @@ export interface JoinView {
   step: number;
   steps: number;
   hidden: boolean;
+  /** Verdeckt weiterzugehen versucht. */
+  blocked?: boolean;
 }
 export function joinView(key: string, cut: Cut, step: number): Omit<JoinView, 'hidden'> {
   const e = exampleOf(key);
@@ -31,6 +33,7 @@ export const joinSteps = (s: Pick<JoinView, 'e' | 'tables' | 'first'>, n: number
 export const isReal = (e: Example, row: readonly string[]): boolean => e.rows.some((r) => r.every((x, i) => x === row[i]));
 export function joinMessage(tv: Tv, s: JoinView): Message {
   const { tr, lang } = tv;
+  if (s.hidden && s.blocked) return { text: tr('locked'), tone: 'info' };
   if (s.hidden) return { text: tr('hiddenMsg'), tone: 'info' };
   const n = (x: string) => say(x, lang);
   const t = n(s.tables[s.first]!.name);
