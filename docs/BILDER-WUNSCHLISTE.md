@@ -2,6 +2,36 @@
 
 **Stand-Spalte:** Nur Zeilen mit **offen** erzeugen. „übernommen aus …“ und „geliefert“ sind erledigt. „Kopie von …“ heißt: Das Motiv ist an anderer Stelle bestellt; nicht neu erzeugen, nach der Lieferung kopiert `node scripts/bilder-kopien.mjs` die Datei in den Ordner. Vor neuen Bestellungen prüfen, ob es das Motiv schon gibt oder schon bestellt ist.
 
+## Runde 191 · Biologie: Bilder für `zelle-mikroskop` · offen (26.12.2026)
+
+**Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r191-<lauf>`.
+
+Die Simulation zeichnet Mikroskop, Sehfelder, Zellen und Beschriftungen selbst; jede Stelle hat eine gezeichnete Ersatzgrafik. Die Bilder sind noch nicht in `images` deklariert; beim Einbau die Sehfelder nur übernehmen, wenn die Größenverhältnisse (Spalte „Ausschnitt“) stimmen. Vorhanden und mitbenutzt: `wasserpest.webp`.
+
+**Regeln:** WebP (Qualität ca. 85, höchstens 300 KB), Ablage `incoming/biologie/<datei>`. Kein Text, keine Zahlen, keine Logos, keine Menschen. Bei freigestellten Motiven anhängen: „isolated on a fully transparent background (real alpha channel), soft even studio light, photorealistic, no text, no numbers, no logos, no labels“.
+
+| Nr. | Datei | Größe | Hintergrund | Ordner | Priorität | Stand |
+|---|---|---|---|---|---|---|
+| 1 | `lichtmikroskop.webp` | 768 × 896 | transparent | zelle-mikroskop | hoch | offen |
+| 2 | `sehfeld-zwiebelhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 3 | `sehfeld-wasserpest.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 4 | `sehfeld-mundschleimhaut.webp` | 1024 × 1024 | deckend | zelle-mikroskop | mittel | offen |
+| 5 | `sehfeld-bakterien.webp` | 1024 × 1024 | deckend | zelle-mikroskop | niedrig | offen |
+| 6 | `kuechenzwiebel.webp` | 512 × 512 | transparent | zelle-mikroskop | mittel | offen |
+| 7 | `wattestaebchen.webp` | 512 × 512 | transparent | zelle-mikroskop | niedrig | offen |
+| 8 | `petrischale-kolonien.webp` | 512 × 384 | transparent | zelle-mikroskop | niedrig | offen |
+
+### Prompts
+
+1. > A classic school light microscope seen exactly from the side, eyepiece tube tilted to the upper left, revolving nosepiece with three objectives, flat stage with a glass slide, condenser and lamp below, focus knobs on the arm at the right, light grey metal with dark parts, filling about 90 % of the image height
+2. > Light micrograph of onion epidermis stained with iodine, about 0.45 mm wide field, only one to two elongated brick-like cells lengthwise, thin yellow-brown cell walls, one oval nucleus per cell, evenly lit, shallow depth of field, square, no circular frame, no scale bar
+3. > Light micrograph of a living waterweed (Elodea) leaf, about 0.45 mm wide field, rectangular cells about a quarter of the width long, many small green oval chloroplasts along the cell walls, evenly lit, shallow depth of field, square, no frame, no scale bar
+4. > Light micrograph of human cheek epithelial cells stained with methylene blue, about 0.45 mm wide field, flat irregular pale blue cells each about one eighth of the width, small dark blue nucleus, a few tiny bacteria as dots, square, no frame, no scale bar
+5. > Light micrograph of a stained bacterial smear at 400x, about 0.45 mm wide field, very many tiny violet rods and dots, barely resolved, pale background, square, no frame, no scale bar
+6. > A single brown kitchen onion cut in half, one half showing the layers, filling about 85 % of the image, square format
+7. > A single clean cotton swab lying diagonally, filling about 85 % of the image, square format
+8. > A petri dish with light yellow agar and several round bacterial colonies, seen from above at an angle, filling about 90 % of the image
+
 ## Runde 181 · Physik: Bilder für `em-spektrum` (Ausbau) · offen (25.12.2026)
 
 **Auftrag:** wie Runde 134 (`docs/agenten/AUFTRAG-BILDER-INFORMATIK-CODEX.md`), Zweig `bilder/r181-<lauf>`.
