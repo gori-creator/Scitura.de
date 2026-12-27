@@ -2,7 +2,7 @@
  * Ansicht „Code-Sonne“: von innen (1. Base, 5′) nach außen (3. Base, 3′),
  * außen die Aminosäure. Jedes Feld ist antippbar.
  */
-import { mixColor, textOn, withAlpha, type Rect } from '../../../sim-core';
+import { mixColor, roundRect, textOn, withAlpha, type Rect } from '../../../sim-core';
 import { AMINO_ACIDS, anticodon, aminoAcidOf, baseColor, card, cardTitle, codonsFor, label, paragraph, T, type AminoCode, type BioView } from '../../../sim-core/bio';
 import { aaColor, chip, fitLabel, sphere } from './common';
 import { aminoArcs, SUN_CODONS } from './model';
@@ -185,8 +185,7 @@ function result(v: BioView, r: Rect, s: SunState): void {
     const b = code[i] as 'A' | undefined;
     const bx = x + i * (bw + 8) + 16;
     v.g.fillStyle = b ? baseColor(v.th, b) : withAlpha(v.th.text, 0.1);
-    v.g.beginPath();
-    v.g.roundRect(bx, y, bw, 40, 8);
+    roundRect(v.g, bx, y, bw, 40, 8);
     v.g.fill();
     label(v, b ?? '·', bx + bw / 2, y + 21, { size: 22, weight: 800, align: 'center', color: b ? textOn(baseColor(v.th, b), v.th) : v.th.muted });
     label(v, `${i + 1}.`, bx + bw / 2, y + 50, { size: 11, align: 'center', color: v.th.muted });
