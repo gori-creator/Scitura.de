@@ -97,10 +97,11 @@ export function drawMyths(v: View, r: Rect, s: MythState): void {
     v.hit(`ir${i}`, cell, v.tr(`myth${i}`));
   }
   y += Math.ceil(MYTHS / cols) * (ch + 6) + 4;
-  y += banner(v, x, y, w, `${v.tr('yClaim')} ${v.tr(`myth${s.which}`)}`, 'bad') + 8;
+  y += banner(v, x, y, w, `${v.tr('yClaim')} ${v.tr(`myth${s.which}`)}`, s.hidden ? 'info' : 'bad') + 8;
   fitted(v, v.tr('yCheck'), x, y + 13, w, { size: 13, weight: 700, color: v.th.muted });
   y += 20;
-  mythLines(v, s).forEach((line, i) => {
+  // Verdeckt nur der Ansatz: Die Folgezeilen würden schon sagen, dass die Behauptung falsch ist
+  mythLines(v, s).slice(0, s.hidden ? 1 : undefined).forEach((line, i) => {
     text(v, `${i + 1}.`, x + 14, y + 14, { size: 13, align: 'right', color: v.th.muted });
     y += paragraph(v, line, x + 22, y, w - 22, { size: v.compact ? 13.5 : 14 }) + 6;
   });
