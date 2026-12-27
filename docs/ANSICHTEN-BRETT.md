@@ -87,7 +87,7 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `nukleophile-substitution` | B | Texte auf dem Foto | Texte in die Karte | fertig | [952](https://github.com/gori-creator/Scitura.de/pull/952) |
 | `orbitalmodell` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `oxidation-alkohole` | C | Glas und Formel klein, sonst leer · Ü | Brenner, Kupferdraht und Glas groß auf dem Labortisch | fertig | [946](https://github.com/gori-creator/Scitura.de/pull/946) |
-| `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | fertig auf `ansicht/redox` | |
+| `oxidationszahlen` | B | Karten in Ansicht 1 und 4 halb leer | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
 | `periodensystem` | B | Ansicht 5: Zeile am oberen Rand überdeckt Zahlen | Zeile versetzen | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
 | `ph-wert` | B | Nur die Übungsansicht · Ü | Aufgabenkarte | offen | |
 | `polaritaet` | B | Ladungszeichen überdecken sich vereinzelt · Ü | Abstände | fertig | [963](https://github.com/gori-creator/Scitura.de/pull/963) |
@@ -99,8 +99,8 @@ Die Aufgabenkarte für alle Ü-Ansichten steckt in [908](https://github.com/gori
 | `radioaktivitaet` | A | – | – | bleibt | |
 | `reaktionsgeschwindigkeit` | B | Kolben klein, viel weiße Fläche, Zeitmarken überdecken sich | Szene größer auf dem Labortisch | fertig | [958](https://github.com/gori-creator/Scitura.de/pull/958) |
 | `reaktionsgleichung` | B | Ansicht 2 am Anfang leer · Ü | Moleküle schon im ersten Schritt zeigen | fertig | [965](https://github.com/gori-creator/Scitura.de/pull/965) |
-| `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | fertig auf `ansicht/redox` | |
-| `redoxreihe` | B | Karten unten leer | Platz nutzen | fertig auf `ansicht/redox` | |
+| `redox-elektronen` | B | Karten halb leer · Ü | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
+| `redoxreihe` | B | Karten unten leer | Platz nutzen | fertig | [978](https://github.com/gori-creator/Scitura.de/pull/978) |
 | `redoxtitration` | A | – | – | bleibt | |
 | `rotkohl` | B | Ansicht 3 und 6: untere Hälfte leer | Gläser größer im Ständer | fertig | [965](https://github.com/gori-creator/Scitura.de/pull/965) |
 | `saeuren-laugen` | C | Gläser ohne Hintergrund, kleine Flasche · Ü | Labortisch mit Ständer, große Flasche | fertig | [938](https://github.com/gori-creator/Scitura.de/pull/938) |
