@@ -1,8 +1,9 @@
 import { drawPhElectrodePhoto } from './ph-electrode-photo';
-import { defineSimulation, drawCard, drawPhotoRow, Plot, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
+import { defineSimulation, drawCard, drawPhotoRow, measureSubText, Plot, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
 import {
   drawBeaker,
   drawCable,
+  drawLabBench,
   drawChargeBadge,
   drawIon,
   drawPhProbe,
@@ -74,6 +75,7 @@ export default defineSimulation({
     milch: 'milch.webp',
     seife: 'fluessigseife.webp',
     reiniger: 'salmiakreiniger.webp',
+    bench: 'labortisch.webp',
   },
   params: [
     {
@@ -255,6 +257,28 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
+    /** Schrift des Kontexts als Stil für Texte mit Index („pK_B“). */
+    function subStyle(): SubTextStyle {
+      const g = surface.g;
+      const m = /^(?:(\d+|bold|normal) )?([\d.]+)px (.+)$/.exec(g.font);
+      return { weight: m?.[1] ?? 400, size: m ? Number(m[2]) : 12, family: m?.[3] ?? th().font, color: String(g.fillStyle), align: g.textAlign, baseline: g.textBaseline };
+    }
+    const textWidth = (t: string): number => {
+      const g = surface.g;
+      const font = g.font;
+      const w = t.includes('_') ? measureSubText(g, t, subStyle()) : g.measureText(t).width;
+      g.font = font;
+      return w;
+    };
+    /** fillText, das Indizes („K_W“) tiefgestellt zeichnet. */
+    function put(t: string, x: number, y: number): void {
+      const g = surface.g;
+      if (!t.includes('_')) return g.fillText(t, x, y);
+      const font = g.font;
+      subText(g, t, x, y, subStyle());
+      g.font = font;
+    }
+
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number): number {
       const g = surface.g;
       for (const raw of t.split('\n')) {
@@ -263,13 +287,13 @@ export default defineSimulation({
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
-            g.fillText(line, x, y);
+          if (textWidth(next) > maxW && line) {
+            put(line, x, y);
             y += lh;
             line = word;
           } else line = next;
         }
-        if (line) g.fillText(line, x, y);
+        if (line) put(line, x, y);
         y += lh;
       }
       return y;
@@ -318,7 +342,7 @@ export default defineSimulation({
       g.textBaseline = 'top';
       lines.forEach((l, k) => {
         g.fillStyle = l.color;
-        g.fillText(l.text, r.x + r.w - 4, r.y + top + k * 14);
+        put(l.text, r.x + r.w - 4, r.y + top + k * 14);
       });
       g.restore();
     }
@@ -330,9 +354,15 @@ export default defineSimulation({
     function drawScene(r: Rect, pH: number): void {
       const g = surface.g;
       const t = th();
-      const bh = Math.min(r.h * 0.72, 190);
+      // Becher und Messgerät stehen auf dem Labortisch; darunter Platz für die Beschriftung
+      const by = r.y + r.h - 30;
+      const bh = Math.min(r.h * 0.68, 190, by - r.y - 36);
       const bx = r.x + r.w * 0.36;
-      const by = r.y + r.h - 14;
+      g.save();
+      roundRect(g, r.x + 4, r.y + 4, r.w - 8, r.h - 6, 10);
+      g.clip();
+      drawLabBench(g, { x: r.x + 4, y: r.y + 4, w: r.w - 8, h: r.h - 6, top: by - 8, theme: t, image: ctx.images.get('bench') });
+      g.restore();
       drawBeaker(g, { x: bx, y: by, h: bh, theme: t, level: 0.75, liquid: uniColor(pH), marks: false });
       // pH-Elektrode
       const probeTop = Math.max(r.y + 30, by - bh - 24);
@@ -344,7 +374,7 @@ export default defineSimulation({
       const mw = Math.min(img ? 170 : 150, r.w * (img ? 0.4 : 0.36));
       const mh = img ? (mw * img.height) / img.width : Math.min(84, r.h * 0.42);
       const mx = Math.min(r.x + r.w - mw - 12, bx + bh * 0.62);
-      const my = r.y + r.h * 0.22;
+      const my = by - 2 - mh;
       const fixed = pH.toFixed(2).replace('-', '−');
       const value = ctx.lang === 'de' ? fixed.replace('.', ',') : fixed;
       g.save();
@@ -387,16 +417,20 @@ export default defineSimulation({
       }
       g.restore();
       drawCable(g, probe.cable.x, probe.cable.y, mx, my + mh * 0.7, t.text, -30);
-      // Beschriftung
+      // Beschriftung auf deckender Plakette
       g.save();
-      g.fillStyle = t.muted;
       g.font = `600 11px ${t.font}`;
       g.textAlign = 'center';
-      g.textBaseline = 'top';
-      const label = tx('Lösung mit Universalindikator', 'solution with universal indicator');
-      const fits = mx + g.measureText(label).width <= r.x + r.w - 4;
-      g.textAlign = fits ? 'left' : 'right';
-      g.fillText(fits ? label : tx('mit Universalindikator', 'with universal indicator'), fits ? mx : r.x + r.w - 4, my + mh + 8);
+      g.textBaseline = 'middle';
+      let label = tx('Lösung mit Universalindikator', 'solution with universal indicator');
+      if (g.measureText(label).width > r.w - 28) label = tx('mit Universalindikator', 'with universal indicator');
+      const lw = g.measureText(label).width + 14;
+      const lx = Math.max(r.x + 10, Math.min(r.x + r.w - 10 - lw, bx - lw / 2));
+      g.fillStyle = withAlpha(t.bg, 0.94);
+      roundRect(g, lx, by + 6, lw, 18, 6);
+      g.fill();
+      g.fillStyle = t.text;
+      g.fillText(label, lx + lw / 2, by + 15.5);
       g.restore();
     }
 
@@ -419,11 +453,11 @@ export default defineSimulation({
       g.lineWidth = 1;
       g.strokeRect(x0, y, x1 - x0, bh);
       g.fillStyle = t.muted;
-      g.font = `600 10px ${t.font}`;
+      g.font = `600 11px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'bottom';
       for (let v = 0; v <= 14; v += r.w < 420 ? 2 : 1) g.fillText(String(v), X(v), y - 2);
-      g.font = `700 10px ${t.font}`;
+      g.font = `700 11px ${t.font}`;
       g.fillStyle = t.text;
       g.fillText(tx('← sauer', '← acidic'), X(2.5), y - 15);
       g.fillText(tx('neutral', 'neutral'), X(7), y - 15);
@@ -431,26 +465,52 @@ export default defineSimulation({
       g.textBaseline = 'top';
       // Alltagsstoffe (Richtwerte)
       const room = r.y + r.h - (y + bh + 14);
+      let usedRows = 0;
       if (room > 26) {
         const show = r.w < 420 ? EVERYDAY.filter((_, i) => i % 2 === 0) : EVERYDAY;
-        g.font = `500 ${r.w < 420 ? 9 : 10}px ${t.font}`;
-        const rows = Math.max(1, Math.min(3, Math.floor((room - 6) / 13)));
-        show.forEach((e, i) => {
-          const yy = y + bh + 14 + (i % rows) * 13;
-          g.strokeStyle = withAlpha(t.muted, 0.6);
-          g.beginPath();
-          g.moveTo(X(e.pH), y + bh);
-          g.lineTo(X(e.pH), yy);
-          g.stroke();
-          g.fillStyle = t.muted;
-          g.textAlign = e.pH < 1.5 ? 'left' : e.pH > 12.5 ? 'right' : 'center';
-          g.fillText(e.name[ctx.lang], X(e.pH), yy);
-        });
+        g.font = `500 11px ${t.font}`;
+        const rows = Math.max(1, Math.min(4, Math.floor((room - 4) / 14)));
+        type Tag = { x: number; l: number; rr: number; row: number; text: string };
+        const items = show.map((e) => ({ x: X(e.pH), text: e.name[ctx.lang], tw: g.measureText(e.name[ctx.lang]).width }));
+        // ein Strich darf keinen Namen in einer höheren Zeile kreuzen, Namen einer Zeile halten Abstand
+        const fits = (c: Tag, q: Tag): boolean =>
+          q.row === c.row ? q.rr + 5 < c.l || q.l > c.rr + 5 : q.row < c.row ? c.x < q.l - 0.5 || c.x > q.rr + 0.5 : q.x < c.l - 0.5 || q.x > c.rr + 0.5;
+        const placed: Tag[] = [];
+        let best: Tag[] = [];
+        let tries = 0;
+        const place = (i: number): boolean => {
+          if (placed.length > best.length) best = [...placed];
+          if (i >= items.length) return true;
+          const it = items[i]!;
+          for (let row = 0; row < rows; row++) {
+            for (const start of [it.x - it.tw / 2, it.x - 1, it.x - it.tw + 1]) {
+              if (++tries > 4000) return false;
+              const l = Math.max(r.x + 4, Math.min(r.x + r.w - 4 - it.tw, start));
+              const c: Tag = { x: it.x, l, rr: l + it.tw, row, text: it.text };
+              if (c.x < c.l - 1 || c.x > c.rr + 1 || !placed.every((q) => fits(c, q))) continue;
+              placed.push(c);
+              if (place(i + 1)) return true;
+              placed.pop();
+            }
+          }
+          return false;
+        };
+        place(0);
+        g.strokeStyle = withAlpha(t.muted, 0.6);
+        g.beginPath();
+        for (const q of best) {
+          g.moveTo(q.x, y + bh);
+          g.lineTo(q.x, y + bh + 14 + q.row * 14);
+          usedRows = Math.max(usedRows, q.row + 1);
+        }
+        g.stroke();
+        g.fillStyle = t.muted;
+        g.textAlign = 'left';
+        for (const q of best) g.fillText(q.text, q.l, y + bh + 14 + q.row * 14);
       }
       // Fotoreihe der Alltagsstoffe unter den Beschriftungen (nur wenn Platz bleibt; sortiert nach pH)
       {
-        const rowsN = Math.max(1, Math.min(3, Math.floor((room - 6) / 13)));
-        const labelsBottom = y + bh + 14 + rowsN * 13 + 8;
+        const labelsBottom = y + bh + 14 + usedRows * 14 + 8;
         const avail = r.y + r.h - labelsBottom - 6;
         const nShow = r.w < 420 ? 3 : 6;
         if (room > 26 && avail >= 56 && r.w >= 300) {
@@ -550,7 +610,7 @@ export default defineSimulation({
       const items: number[] = [];
       for (let k = 0; k < N - ion; k++) items.push(0);
       for (let k = 0; k < ion; k++) items.push(1, 2);
-      const size = 9.5;
+      const size = 11;
       const br = 9;
       const maxChip = Math.max(...[...new Set(items)].map((k) => chipWidth(s.particles[k]!, br, size))) + 3;
       const cols = Math.max(1, Math.min(items.length, Math.floor(box.w / maxChip)));
@@ -584,9 +644,11 @@ export default defineSimulation({
       w.line(`pH = −lg c(H₃O⁺) = ${num(st.pH, 2)} · pOH = ${num(st.pOH, 2)}`, t.text, 700, 12);
       w.line(tx(`Schulformel: ${approxFormula(s.id, ctx.lang)} → pH ≈ ${num(st.approx, 2)}`, `School formula: ${approxFormula(s.id, ctx.lang)} → pH ≈ ${num(st.approx, 2)}`), t.series[0]!, 600, 11.5);
       const dev = Math.abs(st.approx - st.pH);
+      // Formel landet auf der falschen Seite von pH 7 (z. B. saures Salz „basisch“)
+      const wrongSide = (st.approx - 7) * (st.pH - 7) < 0;
       if (dev > 0.05)
         w.line(
-          tx(`Abweichung ${num(dev, 2)}: Bei so kleiner Konzentration zählen die Ionen aus dem Wasser mit${isWeak(s) && st.alpha > 0.1 ? ' (und der Stoff reagiert nicht mehr nur zu einem kleinen Teil)' : ''}.`, `Deviation ${num(dev, 2)}: at such a low concentration the ions from water count too${isWeak(s) && st.alpha > 0.1 ? ' (and the substance no longer reacts only to a small extent)' : ''}.`),
+          tx(`Abweichung ${num(dev, 2)}: Bei so kleiner Konzentration zählen die Ionen aus dem Wasser mit${isWeak(s) && st.alpha > 0.1 ? ' (und der Stoff reagiert nicht mehr nur zu einem kleinen Teil)' : ''}.${wrongSide ? ' Die Schulformel gilt hier nicht mehr.' : ''}`, `Deviation ${num(dev, 2)}: at such a low concentration the ions from water count too${isWeak(s) && st.alpha > 0.1 ? ' (and the substance no longer reacts only to a small extent)' : ''}.${wrongSide ? ' The school formula no longer applies here.' : ''}`),
           t.series[4]!,
           500,
           11,
@@ -594,18 +656,18 @@ export default defineSimulation({
       w.y += 2;
       w.line(
         isWeak(s)
-          ? tx(`Protolysegrad α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: Nur ein Teil reagiert mit Wasser.`, `Degree of protolysis α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: only part reacts with water.`)
+          ? tx(`Protolysegrad α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: ${st.alpha > 0.9 ? 'Fast alles' : 'Nur ein Teil'} reagiert mit Wasser.`, `Degree of protolysis α = ${num(st.alpha * 100, st.alpha < 0.01 ? 2 : 1)} %: ${st.alpha > 0.9 ? 'almost everything' : 'only part'} reacts with water.`)
           : tx('Reagiert vollständig (α = 100 %).', 'Reacts completely (α = 100 %).'),
         t.muted,
         600,
         11,
       );
-      const space = w.bottom - w.y - 18;
+      const space = w.bottom - w.y - 36;
       if (space > 60) {
         const bh = Math.min(space, 120);
         drawParticles({ x: w.x, y: w.y + 2, w: w.maxW, h: bh }, st.alpha);
         w.y += bh + 6;
-        w.line(tx('Teilchenbild (12 Teilchen des gelösten Stoffs, ohne Wasser)', 'Particle view (12 particles of the dissolved substance, water not shown)'), t.muted, 500, 10);
+        w.line(tx('Teilchenbild (12 Teilchen des gelösten Stoffs, ohne Wasser)', 'Particle view (12 particles of the dissolved substance, water not shown)'), t.muted, 500, 11);
         if (isWeak(sub()) && Math.round(st.alpha * 12) === 0)
           w.line(
             tx(`Von 12 Teilchen hat im Mittel nur ${num(st.alpha * 12, 2)} reagiert – zu wenig für ein ganzes Teilchen im Bild.`, `On average only ${num(st.alpha * 12, 2)} of 12 particles have reacted – too few to show a whole particle.`),
@@ -626,20 +688,39 @@ export default defineSimulation({
       const t = th();
       const n = MAX_STEPS + 1;
       const step = r.w / n;
-      const h = Math.min(r.h - 38, step * 3.2);
+      const h = Math.min(r.h - 44, step * 3.2);
+      const foot = r.y + r.h - 26;
+      const wood = t.dark ? '#8a6238' : '#d9a066';
+      const edge = t.dark ? '#6b4c2b' : '#b98550';
+      const board = (by: number, bh: number, color: string) => {
+        g.fillStyle = color;
+        roundRect(g, r.x + 4, by, r.w - 8, bh, 3);
+        g.fill();
+      };
+      // Holzständer: Pfosten und Fußbrett hinter den Gläsern, Querleiste davor
+      const railY = foot - h * 0.5;
+      for (const x of [r.x + 4, r.x + r.w - 10]) {
+        g.fillStyle = edge;
+        roundRect(g, x, railY, 6, foot - railY + 4, 2);
+        g.fill();
+      }
+      board(foot - 2, 8, edge);
       for (let k = 0; k < n; k++) {
         const x = r.x + step * (k + 0.5);
         const pH = dilutionPH(sub().id, c0(), k);
         const on = k === p.n;
-        drawTestTube(g, { x, y: r.y + r.h - 18, h: on ? h : h * 0.9, theme: t, level: 0.65, liquid: k <= p.n ? uniColor(pH) : undefined });
+        drawTestTube(g, { x, y: foot, h: on ? h : h * 0.9, theme: t, level: 0.65, liquid: k <= p.n ? uniColor(pH) : undefined });
         g.save();
         g.fillStyle = on ? t.text : t.muted;
-        g.font = `${on ? 700 : 500} 10px ${t.font}`;
+        g.font = `${on ? 700 : 500} 11px ${t.font}`;
         g.textAlign = 'center';
         g.textBaseline = 'top';
-        g.fillText(k <= p.n ? num(pH, 1) : '·', x, r.y + r.h - 14);
+        g.fillText(k <= p.n ? num(pH, 1) : '·', x, foot + 12);
         g.restore();
       }
+      board(foot + 2, 8, wood);
+      board(railY, 5, wood);
+      board(railY + 5, 3, edge);
     }
 
     function setupDilPlot(): void {
