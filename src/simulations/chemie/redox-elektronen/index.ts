@@ -1,6 +1,7 @@
 import { defineSimulation, drawCard, prefersReducedMotion, roundRect, Surface, TaskSheet, TapTarget, withAlpha, type KeyTarget, type Rect } from '../../../sim-core';
 import {
   aqueousColor,
+  drawLabBench,
   drawLabelPill,
   equationText,
   formulaText,
@@ -90,6 +91,8 @@ export default defineSimulation({
   // Foto des Bunsenbrenners (Runde 18); das Luftloch und die Flamme bleiben gezeichnet
   images: {
     bunsenbrenner: 'bunsenbrenner.webp',
+    bench: 'labortisch.webp',
+    naCl: 'natrium-chlor.webp',
   },
   params: [
     {
@@ -429,7 +432,7 @@ export default defineSimulation({
       const bb = sceneBounds(sc);
       const bw = bb.x1 - bb.x0;
       const bh = bb.y1 - bb.y0;
-      const u = Math.min(r.w / bw, r.h / bh, r.h / 8, r.w / 12);
+      const u = Math.min(r.w / bw, r.h / bh, r.h / 6.5, r.w / 10);
       const ox = r.x + (r.w - bw * u) / 2 - bb.x0 * u;
       const oy = r.y + (r.h - bh * u) / 2 - bb.y0 * u;
       const X = (v: number) => ox + v * u;
@@ -596,6 +599,26 @@ export default defineSimulation({
       });
     }
 
+    /** Versuch auf dem Labortisch; bei Natrium in Chlor ab Reaktionsbeginn das Foto */
+    function drawTrial(r: Rect, re: Reaction): void {
+      const g = surface.g;
+      const t = th();
+      const photo = re.id === 'na-cl' && prog > 0.02 ? ctx.images.get('naCl') : null;
+      g.save();
+      roundRect(g, r.x, r.y, r.w, r.h, 10);
+      g.clip();
+      if (photo && photo.width > 0) {
+        const k = Math.max(r.w / photo.width, r.h / photo.height);
+        g.drawImage(photo, r.x + (r.w - photo.width * k) / 2, r.y + (r.h - photo.height * k) / 2, photo.width * k, photo.height * k);
+      } else {
+        const floor = r.y + r.h - Math.max(10, r.h * 0.09);
+        drawLabBench(g, { ...r, top: floor, theme: t, image: ctx.images.get('bench') });
+        const burner = ctx.images.get('bunsenbrenner') as (CanvasImageSource & { width: number; height: number }) | null;
+        drawExperiment(g, { x: r.x, y: r.y + 6, w: r.w, h: floor - r.y }, re, { s: prog, time, burner }, t);
+      }
+      g.restore();
+    }
+
     /* -------------------------------------------------------------- */
     /* Ansicht Reaktion                                                */
     /* -------------------------------------------------------------- */
@@ -634,8 +657,8 @@ export default defineSimulation({
       panel(expR);
       label(tx('Versuch', 'Experiment'), expR.x + 12, expR.y + 20, { color: t.text, size: 13, weight: 700 });
       if (narrow) {
-        const pic: Rect = { x: expR.x + 6, y: expR.y + 24, w: expR.w * 0.36, h: expR.h - 28 };
-        drawExperiment(surface.g, pic, re, { s: prog, time, burner: ctx.images.get('bunsenbrenner') as (CanvasImageSource & { width: number; height: number }) | null }, t);
+        const pic: Rect = { x: expR.x + 6, y: expR.y + 28, w: expR.w * 0.38, h: expR.h - 34 };
+        drawTrial(pic, re);
         const tx0 = pic.x + pic.w + 8;
         let y = wrap(re.observation[lang()], tx0, expR.y + 22, expR.x + expR.w - tx0 - 8, { size: 11, color: t.muted, lh: 14, maxLines: 6 });
         if (re.hood)
@@ -645,8 +668,12 @@ export default defineSimulation({
             weight: 700,
           });
       } else {
-        const textTop = expR.y + expR.h * 0.58;
-        drawExperiment(surface.g, { x: expR.x + 10, y: expR.y + 26, w: expR.w - 20, h: textTop - expR.y - 30 }, re, { s: prog, time, burner: ctx.images.get('bunsenbrenner') as (CanvasImageSource & { width: number; height: number }) | null }, t);
+        // Text steht unten, das Bild füllt den Rest der Karte
+        const hoodText = tx('Lehrerversuch im Abzug, Schutzbrille.', 'Teacher demonstration in a fume hood, safety goggles.');
+        const lines = Math.min(7, splitLines(re.observation[lang()], expR.w - 24, `600 11.5px ${t.font}`).length);
+        const hoodLines = re.hood ? splitLines(hoodText, expR.w - 24, `700 11px ${t.font}`).length : 0;
+        const textTop = Math.max(expR.y + expR.h * 0.45, expR.y + expR.h - lines * 15 - hoodLines * 15 - 14);
+        drawTrial({ x: expR.x + 8, y: expR.y + 30, w: expR.w - 16, h: textTop - expR.y - 36 }, re);
         let y = wrap(re.observation[lang()], expR.x + 12, textTop + 12, expR.w - 24, { size: 11.5, color: t.muted, lh: 15, maxLines: 7 });
         if (re.hood)
           wrap(tx('Lehrerversuch im Abzug, Schutzbrille.', 'Teacher demonstration in a fume hood, safety goggles.'), expR.x + 12, y + 4, expR.w - 24, { size: 11, color: t.series[1], weight: 700 });
@@ -659,17 +686,33 @@ export default defineSimulation({
     /* Ansicht Ausgleichen                                             */
     /* -------------------------------------------------------------- */
 
-    /** Reihe von Elektronenpunkten; gibt die Unterkante zurück */
-    function electronRow(x: number, y: number, w: number, n: number, faded = 0): number {
+    /**
+     * Teilchen einer Teilgleichung als Kugeln (Moleküle zu zweit), darunter je
+     * Teilchen die Elektronen, die es abgibt bzw. aufnimmt.
+     */
+    function particleRow(r: Rect, sym: string, size: 1 | 2, count: number, per: number): void {
+      const g = surface.g;
       const t = th();
-      const d = 13;
-      const per = Math.max(1, Math.floor(w / d));
-      for (let i = 0; i < n; i++) {
-        const col = i % per;
-        const row = Math.floor(i / per);
-        drawElectron(surface.g, x + col * d + 5, y + row * d + 5, 4.2, t, i >= n - faded ? 0.35 : 1);
+      const slot = Math.min(r.w / count, 120);
+      // enge Plätze: höchstens zwei Elektronen nebeneinander
+      const cols = Math.min(per, slot < 44 ? 2 : 4);
+      const rows = Math.ceil(per / cols);
+      const er = Math.max(2.4, Math.min(7, slot / (cols * 3), r.h / 14));
+      const gap = er * 2.6;
+      const eh = rows * gap;
+      const rad = Math.max(7, Math.min(26, (slot - 6) / (size === 2 ? 3.7 : 2.1), (r.h - eh - 6) / 2));
+      const cy = r.y + (r.h - eh - 2 * rad - 6) / 2 + rad;
+      for (let i = 0; i < count; i++) {
+        const cx = r.x + slot * (i + 0.5);
+        for (let a = 0; a < size; a++) {
+          const ax = cx + (size === 2 ? (a - 0.5) * rad * 1.5 : 0);
+          drawShellAtom(g, ax, cy, rad, sym, 0, { colors: colors(), theme: t, font: t.font, shell: null });
+        }
+        for (let e = 0; e < per; e++) {
+          const inRow = Math.min(cols, per - Math.floor(e / cols) * cols);
+          drawElectron(g, cx + ((e % cols) - (inRow - 1) / 2) * gap, cy + rad + 6 + er + Math.floor(e / cols) * gap, er, t);
+        }
       }
-      return y + Math.ceil(n / per) * d;
     }
 
     function stepper(id: 'fo' | 'fr', x: number, y: number, s: number, value: number, color: string): number {
@@ -767,7 +810,7 @@ export default defineSimulation({
       const narrow = W < 600;
       hits = [];
       const bal = electronBalance(re, p.fo, p.fr);
-      const rowH = narrow ? H * 0.2 : H * 0.25;
+      const rowH = narrow ? H * 0.23 : H * 0.26;
       const box1: Rect = { x: 8, y: 8, w: W - 16, h: rowH };
       const box2: Rect = { x: 8, y: box1.y + rowH + 8, w: W - 16, h: rowH };
       const s = narrow ? 30 : 34;
@@ -785,15 +828,19 @@ export default defineSimulation({
         const sx = narrow ? box.x + 12 : box.x + 12;
         const end = stepper(id, sx, sy, s, f, col);
         // Elektronen dieser Zeile
-        const ex = narrow ? end + 16 : box.x + box.w * 0.5;
+        const ex = narrow ? end + 8 : box.x + box.w * 0.5;
         const perAtom = id === 'fo' ? re.a : re.k * re.b;
         const head =
           id === 'fo'
-            ? tx(`${f} · ${perAtom} = ${n} Elektronen abgegeben`, `${f} · ${perAtom} = ${n} electrons given off`)
-            : tx(`${f} · ${perAtom} = ${n} Elektronen aufgenommen`, `${f} · ${perAtom} = ${n} electrons taken up`);
-        const hy = narrow ? sy + s * 0.4 : box.y + 22;
-        label(head, ex, hy, { size: narrow ? 11.5 : 12.5, color: col, weight: 700 });
-        electronRow(ex, hy + 8, box.x + box.w - ex - 12, n);
+            ? tx(`${f} · ${perAtom} = ${n} ${n === 1 ? 'Elektron' : 'Elektronen'} abgegeben`, `${f} · ${perAtom} = ${n} ${n === 1 ? 'electron' : 'electrons'} given off`)
+            : tx(`${f} · ${perAtom} = ${n} ${n === 1 ? 'Elektron' : 'Elektronen'} aufgenommen`, `${f} · ${perAtom} = ${n} ${n === 1 ? 'electron' : 'electrons'} taken up`);
+        const hy = narrow ? sy + s + 22 : box.y + 22;
+        const hx = narrow ? box.x + 12 : ex;
+        label(head, hx, hy, { size: narrow ? 11.5 : 12.5, color: col, weight: 700 });
+        const pr: Rect = narrow
+          ? { x: ex, y: box.y + 34, w: box.x + box.w - ex - 8, h: hy - 14 - (box.y + 34) }
+          : { x: ex, y: hy + 10, w: box.x + box.w - ex - 12, h: box.y + box.h - hy - 18 };
+        particleRow(pr, id === 'fo' ? re.metal : re.nonmetal, id === 'fo' ? 1 : (re.k as 1 | 2), f, perAtom);
         // Teilchen, die dazu gehören
         const atoms =
           id === 'fo'
@@ -806,7 +853,7 @@ export default defineSimulation({
       // Waage und Ergebnis
       const restY = box2.y + rowH + 8;
       const restH = H - restY - 8;
-      const balR: Rect = narrow ? { x: 8, y: restY, w: W - 16, h: restH * 0.48 } : { x: 8, y: restY, w: W * 0.42, h: restH };
+      const balR: Rect = narrow ? { x: 8, y: restY, w: W - 16, h: restH * 0.41 } : { x: 8, y: restY, w: W * 0.42, h: restH };
       const resR: Rect = narrow ? { x: 8, y: balR.y + balR.h + 8, w: W - 16, h: restH - balR.h - 8 } : { x: balR.x + balR.w + 8, y: restY, w: W - balR.w - 24, h: restH };
       panel(balR);
       drawBalance(balR, bal.given, bal.taken);
@@ -929,13 +976,21 @@ export default defineSimulation({
       const bh = Math.min(beakR.h - (narrow ? 84 : 70), beakR.w * (narrow ? 1.2 : 1.05));
       // breit: Beobachtung (Stoffebene) im freien Platz über dem Becherglas
       if (!narrow) {
-        const room = Math.floor((beakR.y + beakR.h - 14 - bh - 16 - (ty + 22)) / 15);
+        const room = Math.floor((beakR.y + beakR.h - 26 - bh * 1.18 - (ty + 22)) / 15);
         if (room >= 2) wrap(x.observation[lang()], beakR.x + 10, ty + 26, beakR.w - 20, { size: 11.5, color: t.text, maxLines: Math.min(8, room) });
       }
+      // Labortisch unter dem Becherglas
+      const floor = beakR.y + beakR.h - 26;
+      const benchY = floor - bh * 1.18;
+      surface.g.save();
+      roundRect(surface.g, beakR.x, beakR.y, beakR.w, beakR.h, 12);
+      surface.g.clip();
+      drawLabBench(surface.g, { x: beakR.x, y: benchY, w: beakR.w, h: beakR.y + beakR.h - benchY, top: floor, theme: t, image: ctx.images.get('bench') });
+      surface.g.restore();
       const strip = drawBeakerWithStrip(
         surface.g,
         beakR.x + beakR.w / 2,
-        beakR.y + beakR.h - 14,
+        floor,
         bh,
         { metal: x.metal, liquid: solutionColor(id, ext), coating: ext, coatingColor: metalSurfaceColor('Cu', t) },
         t,
@@ -1050,7 +1105,7 @@ export default defineSimulation({
         const head = re.name[lang()];
         label(head, c.x + 10, c.y + 20, { color: t.text, size: fitSize(head, c.w - 20, 13.5, 700), weight: 700 });
         // schmal: ohne Schalen, sonst drängen sich die Elektronen der kleinen Szene
-        const sceneH = narrow ? rowH * 0.4 : colH * 0.42;
+        const sceneH = narrow ? Math.max(rowH * 0.4, rowH - 160) : Math.max(colH * 0.42, colH - 220);
         drawScene(sceneOf(id), prog, { x: c.x + 4, y: c.y + 26, w: c.w - 8, h: sceneH }, { shells: p.ae && !narrow, taps: false, compact: true });
         let y = c.y + 26 + sceneH + (narrow ? 12 : 16);
         const size = narrow ? 11.5 : 13.5;

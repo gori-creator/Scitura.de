@@ -19,8 +19,8 @@ export interface ReiheView {
 export function drawReihe(v: View, r: Rect, s: ReiheView): void {
   const pad = 12;
   const narrow = r.w < 520 || r.w / r.h < 1.1;
-  const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.52);
-  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.min(Math.round(r.h * 0.5), leftW + 70) : r.h - 2 * pad };
+  const leftW = narrow ? r.w - 2 * pad : Math.round((r.w - 3 * pad) * 0.56);
+  const left: Rect = { x: pad, y: pad, w: leftW, h: narrow ? Math.min(Math.round(r.h * 0.52), leftW + 78) : r.h - 2 * pad };
   const right: Rect = narrow ? { x: pad, y: left.y + left.h + pad, w: r.w - 2 * pad, h: r.h - left.h - 3 * pad } : { x: left.x + left.w + pad, y: pad, w: r.w - leftW - 3 * pad, h: r.h - 2 * pad };
   clipTo(v, left, () => drawMatrix(v, left, s));
   clipTo(v, right, () => drawLadder(v, right, s));
@@ -33,7 +33,7 @@ function drawMatrix(v: View, r: Rect, s: ReiheView): void {
   const y0 = cardTitle(v, r, tx(v, 'Versuchsmatrix: Metall in Salzlösung', 'Test matrix: metal in salt solution'), v.th.series[0]);
   const n = METALS.length;
   const hw = Math.min(58, r.w * 0.14);
-  const cs = Math.max(30, Math.min((r.w - 28 - hw) / (n + 1), (r.h - (y0 - r.y) - 74) / (n + 1)));
+  const cs = Math.max(30, Math.min((r.w - 28 - hw) / (n + 1), (r.h - (y0 - r.y) - 72) / (n + 0.8)));
   const gx = r.x + 14 + hw;
   const gy = y0 + 8 + cs * 0.8;
   const counts = rowCounts(s.cells);
@@ -81,10 +81,12 @@ function drawLadder(v: View, r: Rect, s: ReiheView): void {
   const x0 = r.x + 14;
   const w = r.w - 28;
   let y = y0 + 2;
+  // Schmale Karte (Handy): enger setzen, damit der letzte Satz nicht abgeschnitten wird
+  const tight = r.h < 260;
   const counts = rowCounts(s.cells);
   const known = METALS.filter((_, i) => counts[i] !== null).sort((a, b) => counts[METALS.indexOf(b)]! - counts[METALS.indexOf(a)]!);
   if (known.length < 2) {
-    y += paragraph(v, tx(v, 'Decke alle Felder einer Zeile auf: Das Metall, das mit den meisten Salzlösungen reagiert, ist am unedelsten.', 'Uncover all cells of a row: the metal that reacts with the most salt solutions is the least noble.'), x0, y, w, { size: 13 }) + 10;
+    y += paragraph(v, tx(v, 'Decke alle Felder einer Zeile auf: Das Metall, das mit den meisten Salzlösungen reagiert, ist am unedelsten.', 'Uncover all cells of a row: the metal that reacts with the most salt solutions is the least noble.'), x0, y, w, { size: tight ? 12 : 13 }) + (tight ? 2 : 10);
   } else {
     const sel = s.sel >= 0 ? { m: METALS[Math.floor(s.sel / METALS.length)]!, n: METALS[s.sel % METALS.length]! } : null;
     const mark: Partial<Record<MetalId, string>> = {};
@@ -96,10 +98,10 @@ function drawLadder(v: View, r: Rect, s: ReiheView): void {
     if (known.length < METALS.length) y += paragraph(v, tx(v, `${known.length} von 6 Metallen eingeordnet.`, `${known.length} of 6 metals placed.`), x0, y, w, { size: 12, color: v.th.muted }) + 4;
   }
   if (s.sel < 0) {
-    y += 8;
+    y += tight ? 4 : 8;
     const rule = tx(v, 'Regel: Ein Metall reagiert nur mit den Ionen der Metalle, die rechts von ihm stehen. Das unedlere Metall gibt Elektronen ab (Oxidation, Elektronendonator), die Ionen des edleren Metalls nehmen sie auf (Reduktion, Elektronenakzeptor).', 'Rule: a metal only reacts with the ions of the metals to its right. The less noble metal gives up electrons (oxidation, electron donor); the ions of the nobler metal take them up (reduction, electron acceptor).');
-    y += paragraph(v, rule, x0, y, w, { size: 13 }) + 10;
-    paragraph(v, tx(v, 'Tippe ein Feld der Tüpfelplatte an, um den Versuch hier genauer zu sehen.', 'Tap a cell of the spotting tile to see the test here in more detail.'), x0, y, w, { size: 12.5, color: v.th.muted });
+    y += paragraph(v, rule, x0, y, w, { size: tight ? 12 : 13 }) + (tight ? 5 : 10);
+    paragraph(v, tx(v, 'Tippe ein Feld der Tüpfelplatte an, um den Versuch hier genauer zu sehen.', 'Tap a cell of the spotting tile to see the test here in more detail.'), x0, y, w, { size: tight ? 11.5 : 12.5, color: v.th.muted });
     return;
   }
   const i = Math.floor(s.sel / METALS.length);
