@@ -114,6 +114,7 @@ export default defineSimulation({
       axisT: 't in s',
       axisU: 'U in V',
       fluxLab: 'Φ (skaliert)',
+      preview: 'Vorschau',
       meter: 'Spannungsmesser',
       rangeLab: 'Messbereich',
       infoTitle: 'Rechnung',
@@ -152,6 +153,7 @@ export default defineSimulation({
       axisT: 't in s',
       axisU: 'U in V',
       fluxLab: 'Φ (scaled)',
+      preview: 'preview',
       meter: 'Voltmeter',
       rangeLab: 'range',
       infoTitle: 'Calculation',
@@ -318,8 +320,8 @@ export default defineSimulation({
       return RANGES.find((r) => r >= peak * 1.08) ?? RANGES[RANGES.length - 1]!;
     }
     /** Bereich des Diagramms: „runder“ Wert knapp über dem Scheitel (1; 1,5; 2; 2,5; 3; 4; 5; 6; 8 · 10^k). */
-    function chartRange(): number {
-      const want = peak * 1.12;
+    function chartRange(pk = peak): number {
+      const want = pk * 1.12;
       const e = Math.pow(10, Math.floor(Math.log10(want)));
       const m = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((q) => q * e >= want * (1 - 1e-9)) ?? 10;
       return m * e;
@@ -393,6 +395,13 @@ export default defineSimulation({
       return { x: xa, y, w, h };
     }
 
+    /** Wert neben einem Pfeil; bleibt auch am Rand vollständig in der Szene. */
+    function sideLabel(R: Rect, label: string, x0: number, y: number, size: number, color: string, leftAligned: boolean): void {
+      const w = richWidth(label, size, 750);
+      const left = clamp(leftAligned ? x0 : x0 - w, R.x + 6, R.x + R.w - 6 - w);
+      richText(label, left, y, size, color, 'left', 750, haloCol());
+    }
+
     /** Infokarte im einheitlichen Stil (sim-core). */
     function card(r: Rect): void {
       drawCard(surface.g, r, ctx.theme);
@@ -457,7 +466,7 @@ export default defineSimulation({
       const cy = R.y + R.h * 0.5;
       const k = (R.w * 0.62) / (Z_MAX + MAGNET.length);
       const xc = R.x + R.w * 0.74;
-      const cl = clamp(R.w * 0.2, 70, 170);
+      const cl = clamp(R.w * 0.27, 90, 200);
       const coilImg = ctx.images.get('coil');
       const magImg = ctx.images.get('magnet');
       // Maßstab des Spulen-Fotos: Wicklung so lang wie die gezeichnete Spule
@@ -624,9 +633,7 @@ export default defineSimulation({
       g.lineTo(wxB, R.y + R.h - 14);
       g.stroke();
       // Beschriftung nach links schieben, falls sie sonst am rechten Rand abgeschnitten würde
-      const tmLab = `${ctx.t('toMeter')} →`;
-      const tmX = Math.min(x0 + cl + 8, R.x + R.w - 8 - richWidth(tmLab, sm ? 10 : 11, 650));
-      richText(tmLab, tmX, R.y + R.h - 16, sm ? 10 : 11, theme.muted, 'left', 650, haloCol());
+      pill(R.x + R.w - 8, R.y + R.h - 28, `${ctx.t('toMeter')} →`, theme.muted, 'right', 11);
       if (!drag && !p.auto && !ctx.locked) richText(`↔ ${ctx.t('drag')}`, mxL + ml / 2, cy - mh / 2 - 12, sm ? 10.5 : 11, orange(), 'center', 700, haloCol());
       g.restore();
     }
@@ -671,7 +678,6 @@ export default defineSimulation({
           }
         g.stroke();
         g.restore();
-        richText(ctx.t('intoPage'), fx1 - 6, fy1 - 12, sm ? 10 : 11, purple(), 'right', 700, haloCol());
       }
       // Fläche der Leiterschleife
       const xr = xl + x * k;
@@ -773,15 +779,23 @@ export default defineSimulation({
         const dir = Math.sign(vv);
         const vy = yT - (sm ? 24 : 30);
         arrowPx(xr, vy, xr + dir * (20 + 10 * Math.abs(vv)), vy, green(), 2.6, 8);
-        richText(p.val ? `v = ${fx(Math.abs(vv), 1)} m/s` : 'v', xr + dir * (24 + 10 * Math.abs(vv)), vy, sm ? 10.5 : 11.5, green(), dir > 0 ? 'left' : 'right', 750, haloCol());
+        sideLabel(R, p.val ? `v = ${fx(Math.abs(vv), 1)}\u00a0m/s` : 'v', xr + dir * (24 + 10 * Math.abs(vv)), vy, sm ? 11 : 12, green(), dir > 0);
         const Fv = brakingForce(p.B, current(U, R_RAIL), p.l);
         const fy = yB + (sm ? 24 : 30);
         arrowPx(xr, fy, xr - dir * (18 + Math.min(70, 1200 * Math.abs(Fv))), fy, red(), 2.6, 8);
-        richText(p.val && !ctx.isHidden('calc') ? `F = ${fx(Math.abs(Fv), 3)} N` : 'F', xr - dir * (22 + Math.min(70, 1200 * Math.abs(Fv))), fy, sm ? 10.5 : 11.5, red(), dir > 0 ? 'right' : 'left', 750, haloCol());
+        sideLabel(R, p.val && !ctx.isHidden('calc') ? `F = ${fx(Math.abs(Fv), 3)}\u00a0N` : 'F', xr - dir * (22 + Math.min(70, 1200 * Math.abs(Fv))), fy, sm ? 11 : 12, red(), dir < 0);
       }
       // Maß l
-      if (p.val) richText(`l = ${fx(p.l, 2)} m`, xr + 10, yB - 12, sm ? 10.5 : 11, theme.muted, 'left', 650, haloCol());
+      if (p.val) sideLabel(R, `l = ${fx(p.l, 2)}\u00a0m`, xr + 10, yB - 12, sm ? 11 : 12, theme.muted, true);
       if (!drag && !p.auto && !ctx.locked) richText(`↔ ${ctx.t('dragRod')}`, xr, yT - 46, sm ? 10.5 : 11, orange(), 'center', 700, haloCol());
+      // Hinweis zuletzt, damit die untere Schiene ihn nicht verdeckt
+      if (la > 0.01) {
+        g.save();
+        g.globalAlpha *= Math.min(1, la);
+        // langer Stab: unten ist kein Platz → Hinweis zwischen die Schienen
+        pill(fx1 - 4, yB > fy1 - 34 ? yT + 12 : fy1 - 26, ctx.t('intoPage'), purple(), 'right', 11);
+        g.restore();
+      }
       g.restore();
     }
 
@@ -872,7 +886,7 @@ export default defineSimulation({
       g.lineTo(cx - 40, R.y + R.h - 10);
       g.lineTo(R.x + R.w - 16, R.y + R.h - 10);
       g.stroke();
-      richText(`${ctx.t('toMeter')} →`, R.x + R.w - 18, R.y + R.h - 22, sm ? 10 : 11, theme.muted, 'right', 650, haloCol());
+      pill(R.x + R.w - 8, R.y + R.h - 32, `${ctx.t('toMeter')} →`, theme.muted, 'right', 11);
       // Spulenfläche (Fluss: Feld durch die Fläche ∝ |cos φ|; je stärker durchsetzt, desto kräftiger)
       g.fillStyle = withAlpha(blue(), 0.1 + 0.18 * Math.abs(c));
       g.beginPath();
@@ -946,6 +960,12 @@ export default defineSimulation({
       else drawGenScene(R, ik);
       g.restore();
       const title = mode() === 'magnet' ? 'tMagnet' : mode() === 'rail' ? (R.w < 480 ? 'tRailS' : 'tRail') : 'tGen';
+      // langer Stab: Die obere Schiene reicht bis an den Titel → deckende Unterlage
+      if (mode() === 'rail' && p.l > 0.35) {
+        g.fillStyle = ctx.theme.dark ? 'rgba(16,22,31,0.94)' : 'rgba(255,255,255,0.95)';
+        roundRect(g, R.x + 8, R.y + 5, richWidth(ctx.t(title), R.w < 440 ? 12 : 13, 750) + 12, R.w < 440 ? 22 : 27, 7);
+        g.fill();
+      }
       richText(ctx.t(title), R.x + 14, R.y + (R.w < 440 ? 16 : 19), R.w < 440 ? 12 : 13, ctx.theme.text, 'left', 750, haloCol());
     }
 
@@ -1017,7 +1037,7 @@ export default defineSimulation({
           if (labelled.includes(i)) {
             const v = (i / 10) * rangeLab;
             const lab = v === 0 ? '0' : `${v < 0 ? '−' : ''}${n(Math.abs(v), rangeLab < 0.1 ? 3 : rangeLab < 1 ? 2 : 1)}`;
-            g.font = `600 ${clamp(rad * 0.15, 9, 11)}px ${theme.font}`;
+            g.font = `600 ${clamp(rad * 0.15, 11, 12)}px ${theme.font}`;
             g.fillStyle = ink;
             g.textAlign = 'center';
             g.textBaseline = 'middle';
@@ -1028,7 +1048,7 @@ export default defineSimulation({
         g.fillStyle = '#1d4f91';
         g.textAlign = 'center';
         // mit Foto im Fenster, sonst am Rand der Skalenscheibe
-        if (meterImg) g.fillText('V', cx + rad * 0.6, cy - rad * 0.16);
+        if (meterImg) g.fillText('V', cx + rad * 0.25, cy - rad * 0.12);
         else g.fillText('V', cx + rad * 0.82, cy - 2);
         const f = clamp(ease2('needle', U, 14) / range, -1.06, 1.06);
         const a = -Math.PI / 2 + f * span;
@@ -1064,6 +1084,36 @@ export default defineSimulation({
       g.restore();
     }
 
+    /**
+     * Vorschau für den noch leeren Teil des Diagramms: die gleichförmige
+     * Bewegung (bzw. Drehung), wie sie von selbst abläuft. Ohne automatische
+     * Bewegung, beim Ziehen und bei verdeckten Werten gibt es keine.
+     */
+    function previewSamples(t0: number, t1: number): { t: number; U: number }[] {
+      const m = mode();
+      if (ctx.locked || ctx.isHidden('now') || ctx.isHidden('calc') || drag || keyMove || (m !== 'gen' && !p.auto)) return [];
+      const end = Math.min(t1, history[0]?.t ?? t1);
+      if (end - t0 < (t1 - t0) * 0.04) return [];
+      const uAt = (tt: number) => {
+        if (m === 'gen') return generatorPeak(p.n, p.B, p.A * 1e-4, p.f) * Math.sin(TAU * p.f * tt);
+        if (m === 'magnet') {
+          const om = TAU / 2.6;
+          return magnetVoltage(0.155 + 0.125 * Math.cos(om * tt), -0.125 * om * Math.sin(om * tt), p.n);
+        }
+        // Stab: hin, 0,5 s Pause, zurück, 0,5 s Pause (Start bei x = 0,12 m nach rechts)
+        const go = (X_MAX - X_MIN) / p.v;
+        const P = 2 * (go + 0.5);
+        const q = (((tt + (0.12 - X_MIN) / p.v) % P) + P) % P;
+        const dir = q < go ? 1 : q >= go + 0.5 && q < 2 * go + 0.5 ? -1 : 0;
+        return motionalVoltage(p.B, p.l, dir * p.v);
+      };
+      const N = 320;
+      return Array.from({ length: N + 1 }, (_, i) => {
+        const tt = t0 + ((end - t0) * i) / N;
+        return { t: tt, U: uAt(tt) };
+      });
+    }
+
     /* ---------- Diagramm U(t) ---------- */
     function drawChart(R: Rect, ik: number): void {
       const g = surface.g;
@@ -1081,11 +1131,12 @@ export default defineSimulation({
         g.restore();
         return;
       }
-      const rangeT = chartRange();
-      const range = ease2('rangeC', rangeT, 6);
       const w = window();
       const t1 = t;
       const t0 = t1 - w;
+      const preview = previewSamples(t0, t1);
+      const rangeT = chartRange(preview.reduce((m, q) => Math.max(m, Math.abs(q.U)), peak));
+      const range = ease2('rangeC', rangeT, 6);
       const X = (tt: number) => A.x + ((tt - t0) / w) * A.w;
       const Y = (u: number) => A.y + A.h / 2 - (u / range) * (A.h / 2);
       g.strokeStyle = theme.grid;
@@ -1140,6 +1191,17 @@ export default defineSimulation({
         g.setLineDash([]);
         if (!sm) richText(ctx.t('fluxLab'), A.x + 8, A.y + 9, fs - 0.5, purple(), 'left', 700, haloCol());
 
+      }
+      if (preview.length) {
+        g.strokeStyle = withAlpha(blue(), 0.32);
+        g.lineWidth = sm ? 1.8 : 2.2;
+        g.lineJoin = 'round';
+        g.setLineDash([6, 4]);
+        g.beginPath();
+        preview.forEach((q, i) => (i ? g.lineTo(X(q.t), Y(q.U)) : g.moveTo(X(q.t), Y(q.U))));
+        g.stroke();
+        g.setLineDash([]);
+        if (X(preview[preview.length - 1]!.t) - A.x > 90) richText(ctx.t('preview'), A.x + 8, A.y + A.h - 9, fs, theme.muted, 'left', 700, haloCol());
       }
       g.strokeStyle = blue();
       g.lineWidth = sm ? 2.2 : 2.6;
