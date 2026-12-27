@@ -2,6 +2,7 @@
  * Aminosäuren und Proteine: Säure-Base-Verhalten, Peptidbindung,
  * Strukturebenen, Denaturierung und Nachweise. Reine Rechenlogik.
  */
+import { joinThousands } from '../../../sim-core';
 
 type Loc = { de: string; en: string };
 const L = (de: string, en: string): Loc => ({ de, en });
@@ -330,6 +331,7 @@ export function taskFor(qn: number): ProTask {
 }
 
 export function checkTask(t: ProTask, raw: string): boolean | null {
+  raw = joinThousands(raw, t.answer);
   const v = Number(raw.trim().replace('−', '-').replace(',', '.'));
   if (raw.trim() === '' || !Number.isFinite(v)) return null;
   return Math.abs(v - t.answer) <= t.tol + 1e-9;

@@ -7,6 +7,8 @@
  * haben dieselbe Orientierung, daher gibt es zu jedem Dreieck eine
  * Drehung + Verschiebung von Anordnung 1 nach Anordnung 2.
  */
+import { joinThousands } from '../../../sim-core';
+
 export type Point = readonly [number, number];
 export type Triangle = readonly [Point, Point, Point];
 
@@ -185,6 +187,6 @@ export function parseAnswer(text: string): number | null {
 
 /** Richtig, wenn höchstens 0,01 daneben (Rundung auf zwei Stellen erlaubt). */
 export function checkAnswer(task: QuizTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseAnswer(text);
+  const got = parseAnswer(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= 0.0051 + 1e-9, got };
 }

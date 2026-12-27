@@ -46,6 +46,7 @@ export default defineSimulation({
     pp: 'kunststoff-pp.webp',
     ps: 'kunststoff-ps.webp',
     heizruehrer: 'heizruehrer.webp',
+    labortisch: 'labortisch.webp',
     // Runde 20: Gegenstand je Klasse in „Struktur und Wärme“ (PS und PE-HD wie oben)
     gummiring: 'gummiring.webp',
     bakelit: 'bakelit.webp',

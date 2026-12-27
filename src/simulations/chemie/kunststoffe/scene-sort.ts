@@ -5,7 +5,7 @@
  * und verunreinigen die Fraktionen. Rechts Fraktionen mit Masse und Reinheit.
  */
 import { roundRect, withAlpha, type Rect } from '../../../sim-core';
-import { drawBeaker } from '../../../sim-core/chem';
+import { drawBeaker, drawLabBench } from '../../../sim-core/chem';
 import { card, cardTitle, clipTo, label, measure, paragraph, table, type View } from './common';
 import { CHIP_MASS, CHIPS_PER, chipDepth, hash, MIX, PLASTIC, purity, SEQUENCES, separate, STANDARD, type Chip, type SequenceId } from './model';
 import { drawChip } from './scene-identify';
@@ -50,9 +50,30 @@ function drawLab(v: View, r: Rect, s: SortView): void {
   const res = separate(s.seq, s.wetting);
   const inner: Rect = { x: r.x + 12, y: y0 + 2, w: r.w - 24, h: r.y + r.h - y0 - 26 };
   const slot = inner.w / Math.max(2, st.length);
-  const bh = Math.min(inner.h * 0.56, (slot - 24) / 0.78, 220);
+  // Becher so groß wie möglich; darunter Namen, Schalen, Legende und Uhr
+  const below = (s.simple ? 24 : 36) + 48;
+  const legend = 46;
+  const bh = Math.min(inner.h - below - legend, (slot - 8) / 0.84, 260);
   if (bh <= 0) return;
-  const floor = inner.y + bh + 8;
+  // Block mittig, wenn die Karte höher ist als nötig
+  const top = inner.y + Math.max(0, (inner.h - bh - below - legend) / 2);
+  const floor = top + bh + 6;
+  const benchH = floor + below - inner.y + 10;
+  // Tisch größer zeichnen als sichtbar, damit die Arbeitsplatte auch unter den Schalen liegt
+  g.save();
+  g.beginPath();
+  g.rect(r.x + 8, inner.y, r.w - 16, benchH);
+  g.clip();
+  drawLabBench(g, { x: r.x + 8, y: inner.y, w: r.w - 16, h: floor - inner.y + 170, top: floor - 3, theme: v.th, image: v.image('labortisch') });
+  g.restore();
+  /** deckende Plakette hinter Text auf dem Tisch */
+  const plate = (cx: number, cy: number, pw: number, ph: number) => {
+    g.save();
+    g.fillStyle = withAlpha(v.th.bg, 0.94);
+    roundRect(g, cx - pw / 2, cy - ph / 2, pw, ph, 6);
+    g.fill();
+    g.restore();
+  };
   st.forEach((stage, i) => {
     const cx = inner.x + slot * (i + 0.5);
     const rhoL = STANDARD[stage.liquid].rho;
@@ -69,7 +90,7 @@ function drawLab(v: View, r: Rect, s: SortView): void {
         if (local >= SKIM) return;
         const x = cx - hw + 6 + hash(k * 17 + i * 5) * (2 * hw - 12);
         const y = surface - 2 + (floor - 10 - surface + 2) * d + (d > 0 && d < 1 ? Math.sin(k) * 3 : 0);
-        drawChip(v, x, y, 11, c.id, (hash(k * 3) - 0.5) * 1.2, false);
+        drawChip(v, x, y, 13, c.id, (hash(k * 3) - 0.5) * 1.2, false);
         if (c.bubble) {
           g.save();
           g.strokeStyle = withAlpha('#ffffff', 0.9);
@@ -81,35 +102,48 @@ function drawLab(v: View, r: Rect, s: SortView): void {
         }
       });
     }
-    label(v, `${i + 1}. ${v.tr(`liq_${stage.liquid}`)}`, cx, floor + 12, { size: 11, align: 'center', weight: 600, color: v.th.muted });
-    if (!s.simple) label(v, `ρ = ${v.fmt.fixed(rhoL, 2)} g/cm³`, cx, floor + 25, { size: 10.5, align: 'center', color: v.th.muted });
+    const name = `${i + 1}. ${v.tr(`liq_${stage.liquid}`)}`;
+    const rhoText = `ρ = ${v.fmt.fixed(rhoL, 2)} g/cm³`;
+    const nameSize = Math.max(10, 11.5 * Math.min(1, (slot - 8) / measure(v, name, 11.5, 600)));
+    const pw = Math.min(slot - 2, Math.max(measure(v, name, nameSize, 600), s.simple ? 0 : measure(v, rhoText, 11)) + 8);
+    plate(cx, floor + (s.simple ? 13 : 20), pw, s.simple ? 20 : 33);
+    label(v, name, cx, floor + 13, { size: nameSize, align: 'center', weight: 600, color: v.th.text });
+    if (!s.simple) label(v, rhoText, cx, floor + 28, { size: 11, align: 'center', color: v.th.muted });
     // Schalen: oben schwimmend, unten gesunken
-    const dishY = floor + 52;
+    const dishY = floor + (s.simple ? 46 : 58);
     for (const fl of [true, false]) {
-      const dw = Math.min(slot * 0.21, 52);
-      const dx = cx + (fl ? -1 : 1) * (dw + 4);
+      const dw = Math.min(slot * 0.235, 60);
+      const dx = cx + (fl ? -1 : 1) * (dw + 2);
       const next = st.findIndex((n) => n.from === i && n.fromFloat === fl);
       const shown = local >= SKIM;
       const part = fl ? res.stages[i]!.float : res.stages[i]!.sink;
       g.save();
       g.strokeStyle = withAlpha(v.th.axis, 0.7);
       g.lineWidth = 1.5;
+      g.fillStyle = withAlpha(v.th.bg, 0.92);
       g.beginPath();
-      g.ellipse(dx, dishY, dw, 10, 0, 0, Math.PI);
+      g.ellipse(dx, dishY, dw, 14, 0, 0, Math.PI);
+      g.closePath();
+      g.fill();
       g.stroke();
       g.restore();
-      label(v, v.tr(fl ? 'dishFloat' : 'dishSink'), dx, dishY + 22, { size: 10, align: 'center', color: v.th.muted });
+      const cap = v.tr(fl ? 'dishFloat' : 'dishSink');
+      plate(dx, dishY + 26, measure(v, cap, 11) + 8, 16);
+      label(v, cap, dx, dishY + 26, { size: 11, align: 'center', color: v.th.text });
       if (shown && next < 0) {
         // Häufchen in der Schale: Reihen von unten nach oben
-        const per = Math.max(3, Math.floor((dw * 2 - 10) / 9));
-        part.forEach((c, k) => drawChip(v, dx - ((per - 1) * 9) / 2 + (k % per) * 9 + (Math.floor(k / per) % 2) * 3, dishY + 3 - Math.floor(k / per) * 6, 10, c.id, (hash(k) - 0.5) * 0.8, false));
+        const per = Math.max(3, Math.floor((dw * 2 - 10) / 11));
+        part.forEach((c, k) => drawChip(v, dx - ((per - 1) * 11) / 2 + (k % per) * 11 + (Math.floor(k / per) % 2) * 3, dishY + 5 - Math.floor(k / per) * 7, 12, c.id, (hash(k) - 0.5) * 0.8, false));
       } else if (next >= 0 && shown && part.length) {
-        label(v, dw < 44 ? `→ ${next + 1}` : v.tr('toStage', { n: next + 1 }), dx, dishY - 6, { size: 10.5, align: 'center', color: v.th.series[2], weight: 650 });
+        const to = dw < 44 ? `→ ${next + 1}` : v.tr('toStage', { n: next + 1 });
+        plate(dx, dishY - 8, measure(v, to, 11, 650) + 8, 16);
+        label(v, to, dx, dishY - 8, { size: 11, align: 'center', color: v.th.series[2], weight: 650 });
       }
     }
   });
   // Legende der Schnipsel
-  const ly = r.y + r.h - 36;
+  // Legende direkt unter den Schalen
+  const ly = inner.y + benchH + 16;
   const lw = Math.min(110, (r.w - 28) / MIX.length);
   MIX.forEach((id, i) => {
     const lx = r.x + 14 + i * lw;
@@ -117,8 +151,9 @@ function drawLab(v: View, r: Rect, s: SortView): void {
     label(v, PLASTIC[id].short, lx + 18, ly, { size: 11, color: v.th.text });
   });
   const end = st.length * STAGE_TIME;
-  label(v, v.tr('sortClock', { t: v.fmt.num(Math.min(s.t, end), 0) }), r.x + 14, r.y + r.h - 12, { size: 11.5, color: v.th.muted });
-  if (!s.wetting) label(v, v.tr('bubbleNote'), r.x + r.w - 14, r.y + r.h - 12, { size: 11, align: 'right', color: v.th.series[1] });
+  const cy = Math.min(ly + 20, r.y + r.h - 10);
+  label(v, v.tr('sortClock', { t: v.fmt.num(Math.min(s.t, end), 0) }), r.x + 14, cy, { size: 11.5, color: v.th.muted });
+  if (!s.wetting) label(v, v.tr('bubbleNote'), r.x + r.w - 14, cy, { size: 11, align: 'right', color: v.th.series[1] });
 }
 
 function drawFractions(v: View, r: Rect, s: SortView): void {

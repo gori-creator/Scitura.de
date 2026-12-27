@@ -3,7 +3,7 @@
  * auf erhöhtem Niveau. Personen und Zahlen wechseln mit der Aufgabennummer
  * (reproduzierbar); jede Lösung kommt aus dem Modell bzw. dem Krypto-Kern.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { applyKey, powerSteps, smallestFactor } from '../../../sim-core/info';
 import { asymmetricKeys, PAIRS, symmetricKeys, txt, type PairId, type Txt } from './model';
 
@@ -313,6 +313,7 @@ export function messageFor(id: PairId, seed: number, exp: number): number {
 
 /** Antwort prüfen: Auswahl als Nummer 1 … n, sonst eine ganze Zahl. */
 export function checkTask(task: KeyTask, input: string): 'ok' | 'wrong' | 'invalid' {
+  input = joinThousands(input, task.answer);
   const s = input.trim();
   if (!/^\d{1,6}$/.test(s)) return 'invalid';
   const x = Number(s);

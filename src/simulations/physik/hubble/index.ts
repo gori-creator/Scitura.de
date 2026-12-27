@@ -81,7 +81,7 @@ export default defineSimulation({
           : v.mode === 'history'
             ? L('Tipp: Den Punkt auf der Kurve ziehen – so reist du in die Vergangenheit.', 'Tip: drag the point on the curve – that is how you travel into the past.')
             : L('Tipp: „Galaxie beobachten“ antippen und eine Messreihe aufbauen.', 'Tip: tap “Observe a galaxy” and build up a data set.'),
-  layout: { aspect: 1.55, aspectNarrow: 0.5 },
+  layout: { aspect: 1.55, aspectNarrow: 0.5, aspectPhone: 0.5 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -399,10 +399,11 @@ export default defineSimulation({
         const ch = Math.round((H - 3 * pad) * 0.5);
         return { scene, chart: { x: cx, y: pad, w: cw, h: ch }, card: { x: cx, y: pad * 2 + ch, w: cw, h: H - ch - 3 * pad } };
       }
-      const sh = Math.round(H * (usesChart() ? 0.42 : 0.56));
+      const sh = Math.round(H * (usesChart() ? (p.mode === 'raisin' ? 0.41 : p.mode === 'spectrum' ? 0.37 : 0.42) : 0.56));
       const scene = { x: pad, y: pad, w: W - 2 * pad, h: sh };
       if (!usesChart()) return { scene, chart: null, card: { x: pad, y: sh + 2 * pad, w: W - 2 * pad, h: H - sh - 3 * pad } };
-      const ch = Math.round(H * 0.26);
+      // Ansichten mit viel Text geben der Karte mehr Höhe
+      const ch = Math.round(H * (p.mode === 'raisin' ? 0.24 : p.mode === 'spectrum' ? 0.23 : 0.26));
       return { scene, chart: { x: pad, y: sh + 2 * pad, w: W - 2 * pad, h: ch }, card: { x: pad, y: sh + ch + 3 * pad, w: W - 2 * pad, h: H - sh - ch - 4 * pad } };
     }
     let lay: Lay = layout();
@@ -620,6 +621,22 @@ export default defineSimulation({
       g.restore();
     }
 
+    /** Deckende dunkle Plakette hinter Schrift auf dem Sternenhimmel. */
+    function plate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+      g.save();
+      g.fillStyle = 'rgba(8,12,28,0.86)';
+      roundRect(g, x, y, w, h, 7);
+      g.fill();
+      g.restore();
+    }
+    function textWidth(g: CanvasRenderingContext2D, s: string, size: number, weight: number): number {
+      g.save();
+      g.font = `${weight} ${size}px ${th().font}`;
+      const w = g.measureText(s).width;
+      g.restore();
+      return w;
+    }
+
     /** Pfeil in Pixeln. */
     function arrowPx(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, col: string, w = 2, head = 7): void {
       const L0 = Math.hypot(x1 - x0, y1 - y0);
@@ -654,7 +671,7 @@ export default defineSimulation({
     /** Probelauf: nur messen, nicht zeichnen (für die Schriftgröße im Infokasten). */
     let dry = false;
     function segLine(g: CanvasRenderingContext2D, segs: Seg[], x: number, y: number, maxW: number, size: number): number {
-      let s = size;
+      let s = Math.max(11, size);
       const width = (z: number) =>
         segs.reduce((sum, sg) => {
           g.font = `${sg.w ?? 500} ${z}px ${th().font}`;
@@ -816,6 +833,7 @@ export default defineSimulation({
       // Maßstäbe zu drei Galaxien
       const [hx, hy] = toPx(h.x, h.y);
       const rd = rulerDots();
+      const labels: { txt: string; col: string; x: number; y: number }[] = [];
       rd.forEach((idx, n) => {
         const d = dots[idx]!;
         const [x, y] = toPx(d.x, d.y);
@@ -837,7 +855,7 @@ export default defineSimulation({
           const dist = Math.hypot(d.x - h.x, d.y - h.y) * UNIT_MPC * a;
           const lx = clamp((hx + x) / 2, R.x + 80, R.x + R.w - 80);
           const ly = clamp((hy + y) / 2, R.y + 60, R.y + R.h - 16);
-          spaceText(g, `${N(dist, 0)} Mpc · ${N(p.h0 * dist, 0)} km/s`, lx, ly - 10, { size: narrow() ? 11 : 12, color: col, align: 'center', weight: 700 });
+          labels.push({ txt: `${N(dist, 0)} Mpc · ${N(p.h0 * dist, 0)} km/s`, col, x: lx, y: ly - 10 });
         }
       });
       // Heimat
@@ -848,10 +866,29 @@ export default defineSimulation({
       g.arc(hx, hy, 15, 0, TAU);
       g.stroke();
       g.restore();
-      spaceText(g, ctx.t('home'), hx, hy + 26, { size: 13, weight: 800, color: 'rgba(150,240,170,1)', align: 'center' });
+      // Kopfzeile auf einer Plakette
+      const head = tr('tNow', { t: N(tRun, 1), a: N(a, 2) });
+      const headSize = narrow() ? 12 : 13;
+      const headW = Math.max(textWidth(g, head, headSize, 700), textWidth(g, ctx.t('simple'), 11, 500)) + 16;
+      const headBox: Rect = { x: R.x + 6, y: R.y + 6, w: Math.min(headW, R.w - 12), h: 42 };
+      const homeW = textWidth(g, ctx.t('home'), 13, 800) + 14;
+      const taken: Rect[] = [headBox, { x: hx - homeW / 2, y: hy + 17, w: homeW, h: 19 }, { x: hx - 16, y: hy - 16, w: 32, h: 32 }];
+      const size = narrow() ? 11 : 12;
+      for (const l of labels) {
+        const w = textWidth(g, l.txt, size, 700) + 12;
+        const x = clamp(l.x - w / 2, R.x + 6, R.x + R.w - w - 6);
+        const free = (y: number) => !taken.some((q) => x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + 19 > q.y);
+        const dy = [0, -22, 22, -44, 44, -66, 66].find((d) => free(clamp(l.y - 9.5 + d, R.y + 6, R.y + R.h - 25))) ?? 0;
+        const y = clamp(l.y - 9.5 + dy, R.y + 6, R.y + R.h - 25);
+        taken.push({ x, y, w, h: 19 });
+        plate(g, x, y, w, 19);
+        spaceText(g, l.txt, x + w / 2, y + 10, { size, color: l.col, align: 'center', weight: 700 });
+      }
+      plate(g, hx - homeW / 2, hy + 17, homeW, 19);
+      spaceText(g, ctx.t('home'), hx, hy + 27, { size: 13, weight: 800, color: 'rgba(150,240,170,1)', align: 'center' });
       g.restore();
-      // Kopfzeile
-      spaceText(g, tr('tNow', { t: N(tRun, 1), a: N(a, 2) }), R.x + 14, R.y + 18, { size: narrow() ? 12 : 13, weight: 700 });
+      plate(g, headBox.x, headBox.y, headBox.w, headBox.h);
+      spaceText(g, head, R.x + 14, R.y + 18, { size: headSize, weight: 700 });
       spaceText(g, ctx.t('simple'), R.x + 14, R.y + 36, { size: 11, weight: 500, color: SPACE.inkMuted });
     }
 
@@ -860,7 +897,7 @@ export default defineSimulation({
       const a = scaleNow();
       const h = homeDot();
       const dMax = UNIT_MPC * a * 2.4;
-      plotRV.setRange([-dMax * 0.12, dMax], [-p.h0 * dMax * 0.13, p.h0 * dMax * 1.05]);
+      plotRV.setRange([-dMax * 0.12, dMax], [-p.h0 * dMax * (narrow() ? 0.24 : 0.13), p.h0 * dMax * 1.05]);
       plotRV.resize();
       plotRV.begin();
       plotRV.grid();
@@ -1161,9 +1198,13 @@ export default defineSimulation({
       g.font = `600 11px ${t.font}`;
       g.textAlign = 'center';
       g.fillStyle = t.muted;
+      let free = -Infinity; // rechtes Ende des letzten Namens
       for (const id of narrow() ? ['Hb', 'Ha'] : ['K', 'Hb', 'Na', 'Ha']) {
         const ln = GALAXY_LINES.find((l) => l.id === id)!;
-        g.fillText(ln.label, X(ln.lambda), yLab + stripH + 12);
+        const half = g.measureText(ln.label).width / 2;
+        const x = Math.max(X(ln.lambda), free + half + 4);
+        free = x + half;
+        g.fillText(ln.label, x, yLab + stripH + 12);
       }
       g.restore();
       // Achse
@@ -1262,7 +1303,8 @@ export default defineSimulation({
         plotH.point(q.d, q.v, { color: col, radius: 4.5 * s });
         if (LABELLED.has(q.name) && p.val) {
           const name = ctx.lang === 'en' ? q.name.replace('-Haufen', ' cluster') : q.name;
-          plotH.text(q.d, q.v, name, { color: th().muted, size: 11, weight: '600', align: q.d > diagX() * 0.7 ? 'right' : 'left', offset: [q.d > diagX() * 0.7 ? -8 : 8, -10], halo: true });
+          // M 31 liegt dicht unter M 87: Name unter den Punkt
+          plotH.text(q.d, q.v, name, { color: th().muted, size: 11, weight: '600', align: q.d > diagX() * 0.7 ? 'right' : 'left', offset: [q.d > diagX() * 0.7 ? -8 : 8, q.name === 'M 31' ? 8 : q.name === 'NGC 6822' ? 6 : q.name === 'M 87' && p.set !== '1929' ? -16 : -10], halo: true });
         }
       }
       plotH.text(userEnd(), p.hu * userEnd(), `${ctx.t('yours')}: H = ${N(p.hu, 0)}`, { color: COL.purple(), size: 12, weight: 'bold', align: 'right', offset: [-14, -16], halo: true });
@@ -1344,7 +1386,12 @@ export default defineSimulation({
           g.stroke();
         }
       } else {
-        spaceText(g, '?', cx, cy, { size: 30, weight: 800, align: 'center', color: SPACE.inkMuted });
+        // noch nichts beobachtet: dezent und unscharf irgendeine Galaxie
+        g.save();
+        g.filter = 'blur(3px)';
+        drawGalaxy(g, cx, cy, rad * 0.55, { hue: 0.6, spiral: true }, 0.7, 0.4);
+        g.restore();
+        spaceText(g, '?', cx, cy, { size: 30, weight: 800, align: 'center', color: SPACE.ink });
       }
       g.restore();
       g.strokeStyle = 'rgba(200,215,245,0.55)';
@@ -1535,7 +1582,7 @@ export default defineSimulation({
         for (const o of others) {
           plotA.polyline(curve(o.h), { color: withAlpha(th().muted, 0.45), width: 1.4, dash: [5, 4] });
           // Beschriftung nicht ganz oben, sonst wird sie am Kartenrand abgeschnitten
-          const last = curve(o.h).filter((q) => q[0] <= 21 && q[1] <= 2.45).pop();
+          const last = curve(o.h).filter((q) => q[0] <= 21 && q[1] <= (narrow() ? (o.id === 'eds' ? 1.55 : o.id === 'empty' ? 1.9 : 2.2) : 2.4)).pop();
           if (last && p.val) plotA.text(last[0], last[1], o.label, { color: th().muted, size: 11, weight: '600', align: 'right', offset: [-4, -8], halo: true });
         }
       }
@@ -1547,7 +1594,8 @@ export default defineSimulation({
       const tH = hubbleTimeGyr(p.h0);
       plotA.segment([-tH, 0], [tH * 1.3, 2.3], { color: withAlpha(COL.orange(), 0.8), width: 1.6, dash: [6, 4] });
       plotA.point(-tH, 0, { color: COL.orange(), radius: 4 });
-      if (p.val) plotA.text(-tH, 0, `${ctx.t('tangent')} = ${N(tH, 1)}`, { color: COL.orange(), size: 11, weight: 'bold', align: 'left', offset: [6, -14], halo: true });
+      // knapp über der Achse, rechts unter der Tangente: dort läuft keine Kurve
+      if (p.val) plotA.text(-tH, 0, `${ctx.t('tangent')} = ${N(tH, 1)}`, { color: COL.orange(), size: 11, weight: 'bold', align: 'left', offset: [34, -10], halo: true });
       // heute
       plotA.point(0, 1, { color: COL.green(), radius: 5.5 });
       plotA.text(0, 1, ctx.t('today'), { color: COL.green(), size: 12, weight: 'bold', align: 'left', offset: [8, 14], halo: true });
@@ -1577,12 +1625,12 @@ export default defineSimulation({
       if (m) {
         plotA.segment([m.t, 0], [m.t, m.a], { color: withAlpha(COL.orange(), 0.5), width: 1, dash: [3, 3] });
         plotA.segment([xMin, m.a], [m.t, m.a], { color: withAlpha(COL.orange(), 0.5), width: 1, dash: [3, 3] });
-        if (p.val && zMark() < 20) plotA.text(m.t, m.a, `z = ${S(zMark(), 3)}`, { color: COL.orange(), size: 12, weight: 'bold', align: 'left', offset: [10, -12], halo: true });
+        if (p.val && zMark() < 20) plotA.text(m.t, m.a, `z = ${S(zMark(), 3)}`, { color: COL.orange(), size: 12, weight: 'bold', align: 'right', offset: [-10, -10], halo: true });
       }
       plotA.end();
       // kleines Fenster: so dicht standen die Galaxien damals
       const box = narrow() ? 64 : 88;
-      const bx = R.x + 64;
+      const bx = R.x + (narrow() ? 34 : 64);
       const by = R.y + 22;
       const a = m ? m.a : 1;
       const T = cmbTemp(zMark());
@@ -1659,7 +1707,7 @@ export default defineSimulation({
       // Schrift verkleinern, bis die Überschrift in die Karte passt
       let fs = narrow() ? 12 : 13;
       g.font = `700 ${fs}px ${th().font}`;
-      while (fs > 9.5 && g.measureText(title).width > R.w - 28) g.font = `700 ${(fs -= 0.5)}px ${th().font}`;
+      while (fs > 11 && g.measureText(title).width > R.w - 28) g.font = `700 ${(fs -= 0.5)}px ${th().font}`;
       g.fillStyle = th().text;
       g.fillText(title, R.x + 14, R.y + 22);
       g.restore();
@@ -1674,7 +1722,7 @@ export default defineSimulation({
       // Schrift so weit verkleinern (höchstens 3 px), dass der ganze Text in die Karte passt
       const base = R.w < 330 ? 13 : 14;
       let size = base;
-      for (; size > base - 3; size -= 0.5) {
+      for (; size > base - 2; size -= 0.5) {
         dry = true;
         infoBody(g, R, size);
         dry = false;

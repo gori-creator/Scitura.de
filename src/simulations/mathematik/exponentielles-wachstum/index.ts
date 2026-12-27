@@ -1,57 +1,62 @@
-import { defineSimulation, Plot, prefersReducedMotion, roundRect, scaledSprite, seededRandom, Surface, text, withAlpha, type Rect } from '../../../sim-core';
-import {
-  characteristicTime,
-  checkGrowth,
-  DATASETS,
-  displayDecimals,
-  exponential,
-  fitError,
-  fromTwoPoints,
-  growthFactor,
-  growthTask,
-  isExactTo,
-  linearComparison,
-  type DataSetId,
-  type GrowthTask,
-} from './model';
+import { defineSimulation, Plot, prefersReducedMotion, Surface, TapTarget, type KeyTarget, type Rect } from '../../../sim-core';
+import { characteristicTime, checkGrowth, DATASETS, exponential, fitError, fromTwoPoints, growthFactor, isExactTo, layers, linearComparison, MAX_FOLDS, solveTarget, thicknessMm, type DataSetId } from './model';
+import { drawChart, fitChart, chartY, type ChartState } from './scene-chart';
+import { drawFactor, factorSummary, changesOf, type FactorState } from './scene-factor';
+import { drawFold, lengthText, passed, landmarkName } from './scene-fold';
+import { drawKind, isRevealed, kindName, situationOf, type KindState } from './scene-kind';
+import { drawQuiz } from './scene-quiz';
+import { drawSolve, solveAnswer, type SolveState } from './scene-solve';
+import { drawAtoms, drawCoins, drawData, drawPond, drawTowers, type StageState } from './scene-stage';
+import { SITUATIONS } from './situations';
+import { SIM_STRINGS } from './strings';
+import { checkTask, classicTask, makeTask, type Task, type Verdict } from './tasks';
+import type { View } from './ui';
 
 const L = (de: string, en: string) => ({ de, en });
-type Scenario = 'seerosen' | 'zinsen' | 'zerfall' | 'frei' | 'daten' | 'ueben';
-const POND = 1024;
-const PADS = 520;
-const ATOMS = 400;
+type Scenario = 'seerosen' | 'zinsen' | 'zerfall' | 'frei' | 'falten' | 'faktor' | 'art' | 'zeit' | 'daten' | 'ueben';
+type Values = Record<string, unknown>;
 
-const DEFAULTS: Record<Scenario, { a: number; p: number; span: number }> = {
+const DEFAULTS: Partial<Record<Scenario, { a: number; p: number; span: number }>> = {
   seerosen: { a: 1, p: 100, span: 12 },
   zinsen: { a: 1000, p: 5, span: 40 },
   zerfall: { a: 1000, p: -8, span: 40 },
   frei: { a: 2, p: 50, span: 10 },
+  zeit: { a: 200, p: 8, span: 20 },
   // Messwerte: absichtlich unpassender Start, die Funktion soll angepasst werden
   daten: { a: 100, p: 10, span: 7 },
-  ueben: { a: 2, p: 50, span: 10 },
 };
 
-function layout(w: number, h: number): { visual: Rect; chart: Rect } {
-  // Quer (Laptop, Tablet): Bild links, Graph rechts; hoch (Handy): untereinander
-  if (w >= 1.2 * h) {
-    const vw = Math.min(w * 0.4, h * 1.05);
-    return { visual: { x: 0, y: 0, w: vw, h }, chart: { x: vw + 8, y: 8, w: w - vw - 16, h: h - 16 } };
+/** Ansichten mit Graph neben der Szene. */
+const GRAPH: readonly Scenario[] = ['seerosen', 'zinsen', 'zerfall', 'frei', 'zeit', 'daten'];
+const isGraph = (v: Values) => GRAPH.includes(v.scenario as Scenario);
+const is =
+  (scenario: Scenario, extra: (v: Values) => boolean = () => true) =>
+  (v: Values) =>
+    v.scenario === scenario && extra(v);
+const num = <K extends string>(key: K, label: { de: string; en: string }, min: number, max: number, step: number, def: number, visibleIf: (v: Values) => boolean, unit?: string) => ({ key, type: 'number' as const, label, min, max, step, default: def, unit, visibleIf });
+const flag = <K extends string>(key: K, label: { de: string; en: string }, def: boolean, visibleIf: (v: Values) => boolean, group?: string) => ({ key, type: 'boolean' as const, label, default: def, visibleIf, group });
+
+/** Quer (Laptop, Tablet): Szene links, Graph rechts; hoch (Handy): untereinander. */
+function layout(w: number, h: number, scenario: Scenario): { visual: Rect; chart: Rect } {
+  if (w >= 560) {
+    const vw = Math.round(w * (scenario === 'zeit' ? 0.46 : 0.45));
+    return { visual: { x: 6, y: 6, w: vw - 8, h: h - 12 }, chart: { x: vw + 6, y: 8, w: w - vw - 12, h: h - 16 } };
   }
-  return { visual: { x: 0, y: 0, w, h: h * 0.48 }, chart: { x: 6, y: h * 0.48 + 6, w: w - 12, h: h * 0.52 - 12 } };
+  const split = scenario === 'zeit' ? 0.62 : scenario === 'daten' ? 0.56 : 0.56;
+  const vh = Math.round(h * split);
+  return { visual: { x: 4, y: 4, w: w - 8, h: vh - 4 }, chart: { x: 4, y: vh + 4, w: w - 8, h: h - vh - 8 } };
 }
 
 /**
- * Exponentielles Wachstum und Zerfall f(t) = a · bᵗ an drei Beispielen:
- * Seerosen auf einem Teich, Zinseszins und radioaktiver Zerfall – jeweils mit
- * Graph, Vergleich zum linearen Wachstum und Verdopplungs- bzw. Halbwertszeit.
- * Dazu: eine Exponentialfunktion an Messwerte anpassen (auch aus zwei Punkten
- * berechnen) und Übungsaufgaben.
+ * Exponentielles Wachstum und Zerfall f(t) = a · bᵗ: Seerosen, Zinseszins,
+ * Zerfall und eine freie Funktion mit Graph; Papier falten, Prozent und Faktor,
+ * linear oder exponentiell, Exponentialgleichung, Messwerte und Üben.
  */
 export default defineSimulation({
   id: 'exponentielles-wachstum',
   animated: true,
-  dragHint: true,
-  layout: { aspect: 1.75, aspectNarrow: 0.72 },
+  animatedIf: (v) => v.scenario !== 'art' && v.scenario !== 'ueben',
+  layout: { aspect: 1.45, aspectNarrow: 0.6, aspectPhone: 0.56 },
   groups: [{ id: 'view', label: L('Anzeige', 'Display') }],
   params: [
     {
@@ -63,6 +68,10 @@ export default defineSimulation({
         { value: 'zinsen', label: L('Zinseszins', 'Compound interest') },
         { value: 'zerfall', label: L('Radioaktiver Zerfall', 'Radioactive decay') },
         { value: 'frei', label: L('Frei', 'Free') },
+        { value: 'falten', label: L('Papier falten', 'Folding paper') },
+        { value: 'faktor', label: L('Prozent und Faktor', 'Percent and factor') },
+        { value: 'art', label: L('Linear oder exponentiell?', 'Linear or exponential?') },
+        { value: 'zeit', label: L('Wann ist es so weit?', 'When will it happen?') },
         { value: 'daten', label: L('Messwerte anpassen', 'Fitting measurements') },
         { value: 'ueben', label: L('Üben', 'Practice') },
       ],
@@ -78,199 +87,223 @@ export default defineSimulation({
         { value: 'medikament', label: L('Medikament im Blut', 'Medicine in the blood') },
       ],
       default: 'bakterien',
-      visibleIf: (v) => v.scenario === 'daten',
+      visibleIf: is('daten'),
     },
-    { key: 'q', type: 'number', label: L('Aufgabe Nr.', 'Task no.'), min: 1, max: 999, step: 1, default: 1, visibleIf: (v) => v.scenario === 'ueben' },
-    { key: 'ans', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 20, placeholder: L('z. B. 1157,63', 'e.g. 1157.63'), visibleIf: (v) => v.scenario === 'ueben' },
-    { key: 'a', type: 'number', label: L('Anfangswert a', 'Initial value a'), min: 1, max: 2000, step: 1, default: 1, visibleIf: (v) => v.scenario !== 'ueben' },
-    { key: 'p', type: 'number', label: L('Änderung pro Zeitschritt p', 'Change per time step p'), min: -60, max: 100, step: 1, default: 100, unit: '%', visibleIf: (v) => v.scenario !== 'ueben' },
-    { key: 'span', type: 'number', label: L('Dargestellter Zeitraum', 'Time span shown'), min: 5, max: 60, step: 1, default: 12, visibleIf: (v) => v.scenario !== 'ueben' && v.scenario !== 'daten' },
-    { key: 'linear', type: 'boolean', group: 'view', label: L('Vergleich: lineares Wachstum', 'Compare: linear growth'), default: false },
-    { key: 'steps', type: 'boolean', group: 'view', label: L('Verdopplungs- bzw. Halbwertszeit', 'Doubling time or half-life'), default: true },
-    { key: 'log', type: 'boolean', group: 'view', label: L('y-Achse logarithmisch', 'Logarithmic y-axis'), default: false },
+    {
+      key: 'nv',
+      type: 'choice',
+      label: L('Aufgaben', 'Tasks'),
+      options: [
+        { value: '0', label: L('Start (3 Arten)', 'Start (3 kinds)') },
+        { value: '1', label: L('Grundlagen', 'Basics') },
+        { value: '2', label: L('Erweitert', 'Advanced') },
+      ],
+      default: '0',
+      visibleIf: is('ueben'),
+    },
+    num('q', L('Aufgabe Nr.', 'Task no.'), 1, 999, 1, 1, is('ueben')),
+    { key: 'ans', type: 'text', label: L('Deine Antwort', 'Your answer'), default: '', maxLength: 20, placeholder: L('z. B. 1157,63', 'e.g. 1157.63'), visibleIf: is('ueben') },
+    num('a', L('Anfangswert a', 'Initial value a'), 1, 2000, 1, 1, isGraph),
+    num('p', L('Änderung pro Zeitschritt p', 'Change per time step p'), -60, 100, 1, 100, isGraph, '%'),
+    num('z', L('Zielwert z', 'Target value z'), 1, 100000, 1, 500, is('zeit')),
+    {
+      key: 'zm',
+      type: 'choice',
+      label: L('Lösungsweg', 'Method'),
+      options: [
+        { value: 'log', label: L('mit Logarithmus', 'with logarithm') },
+        { value: 'probe', label: L('durch Probieren', 'by trying') },
+      ],
+      default: 'log',
+      visibleIf: is('zeit'),
+    },
+    num('span', L('Dargestellter Zeitraum', 'Time span shown'), 5, 60, 1, 12, (v) => isGraph(v) && v.scenario !== 'daten'),
+    num('fn', L('Anzahl Faltungen n', 'Number of folds n'), 0, MAX_FOLDS, 1, 7, is('falten')),
+    {
+      key: 'fm',
+      type: 'choice',
+      label: L('Änderungen', 'Changes'),
+      options: [
+        { value: 'zwei', label: L('zwei nacheinander', 'two in a row') },
+        { value: 'oft', label: L('immer wieder p₁', 'p₁ again and again') },
+      ],
+      default: 'zwei',
+      visibleIf: is('faktor'),
+    },
+    num('w0', L('Ausgangswert', 'Starting value'), 10, 1000, 1, 100, is('faktor')),
+    num('p1', L('Erste Änderung p₁', 'First change p₁'), -90, 200, 1, 10, is('faktor'), '%'),
+    num('p2', L('Zweite Änderung p₂', 'Second change p₂'), -90, 200, 1, -10, is('faktor', (v) => v.fm !== 'oft'), '%'),
+    num('fk', L('Anzahl der Schritte', 'Number of steps'), 1, 12, 1, 10, is('faktor', (v) => v.fm === 'oft')),
+    num('fs', L('Sichtbare Schritte', 'Steps shown'), 0, 12, 1, 12, is('faktor')),
+    num('sn', L('Situation Nr.', 'Situation no.'), 1, SITUATIONS.length, 1, 1, is('art')),
+    {
+      key: 'sg',
+      type: 'choice',
+      label: L('Deine Antwort', 'Your answer'),
+      options: [
+        { value: '0', label: L('noch keine', 'none yet') },
+        { value: '1', label: L('linear', 'linear') },
+        { value: '2', label: L('exponentiell', 'exponential') },
+        { value: '3', label: L('weder noch', 'neither') },
+      ],
+      default: '0',
+      visibleIf: is('art'),
+    },
+    flag('sw', L('Differenzen und Quotienten zeigen', 'Show differences and quotients'), false, is('art')),
+    flag('linear', L('Vergleich: lineares Wachstum', 'Compare: linear growth'), false, (v) => isGraph(v) && v.scenario !== 'zeit' && v.scenario !== 'daten', 'view'),
+    flag('steps', L('Verdopplungs- bzw. Halbwertszeit', 'Doubling time or half-life'), true, (v) => isGraph(v) && v.scenario !== 'zeit', 'view'),
+    flag('log', L('y-Achse logarithmisch', 'Logarithmic y-axis'), false, isGraph, 'view'),
   ],
   hint: (v) => {
-    if (v.scenario === 'daten') return L('Tipp: Stell a und p so ein, dass der Graph durch die Messpunkte geht – oder lass die Funktion aus zwei Punkten berechnen.', 'Tip: Set a and p so that the graph passes through the data points – or have the function calculated from two points.');
-    if (v.scenario === 'ueben') return L('Tipp: Rechne mit Stift und Taschenrechner, trag das Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.', 'Tip: Work it out with pen and calculator, enter the result under “Your answer” and tap “Check”.');
-    return L('Tipp: Zieh den Punkt auf dem Graphen, um einen Zeitpunkt t zu wählen.', 'Tip: Drag the point on the graph to choose a time t.');
+    switch (v.scenario as Scenario) {
+      case 'daten':
+        return L('Tipp: Stell a und p so ein, dass der Graph durch die Messpunkte geht, oder lass die Funktion aus zwei Punkten berechnen.', 'Tip: Set a and p so that the graph passes through the data points, or have the function calculated from two points.');
+      case 'ueben':
+        return L('Tipp: Rechne mit Stift und Taschenrechner. Antworte per Antippen oder unter „Deine Antwort“ und tippe auf „Prüfen“.', 'Tip: Work it out with pen and calculator. Tap an answer or type it under “Your answer”, then tap “Check”.');
+      case 'falten':
+        return L('Tipp: Schätze zuerst: Wie oft müsste man falten, um so hoch wie ein Haus zu kommen? Dann spiele ab.', 'Tip: Guess first: how often would you have to fold to reach the height of a house? Then press play.');
+      case 'faktor':
+        return L('Tipp: Stell p₁ und p₂ ein und vergleiche mit der Addition der Prozente.', 'Tip: Set p₁ and p₂ and compare with adding the percentages.');
+      case 'art':
+        return L('Tipp: Vergleiche zuerst Differenzen, dann Quotienten.', 'Tip: Compare differences first, then quotients.');
+      case 'zeit':
+        return L('Tipp: Zieh die grüne Zielgerade nach oben oder unten und verfolge den Schnittpunkt.', 'Tip: Drag the green target line up or down and follow the intersection.');
+      default:
+        return L('Tipp: Zieh den Punkt auf dem Graphen oder drück „Abspielen“, um die Zeit t zu wählen.', 'Tip: Drag the point on the graph or press play to choose the time t.');
+    }
   },
   actions: [
-    { id: 'two', label: L('Aus zwei Punkten berechnen', 'Calculate from two points'), primary: true, visibleIf: (v) => v.scenario === 'daten' },
-    { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: (v) => v.scenario === 'ueben' },
-    { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: (v) => v.scenario === 'ueben' },
+    { id: 'two', label: L('Aus zwei Punkten berechnen', 'Calculate from two points'), primary: true, visibleIf: is('daten') },
+    { id: 'more', label: L('Nächster Schritt', 'Next step'), primary: true, visibleIf: (v) => v.scenario === 'falten' || v.scenario === 'faktor' },
+    { id: 'restart', label: L('Von vorn', 'Start over'), visibleIf: (v) => v.scenario === 'falten' || v.scenario === 'faktor' },
+    { id: 'reveal', label: L('Auflösung zeigen', 'Show answer'), primary: true, visibleIf: is('art') },
+    { id: 'next', label: L('Nächste Situation', 'Next situation'), visibleIf: is('art') },
+    { id: 'check', label: L('Prüfen', 'Check'), primary: true, visibleIf: is('ueben') },
+    { id: 'newq', label: L('Neue Aufgabe', 'New task'), visibleIf: is('ueben') },
   ],
-  images: { pond: 'teich.webp', lily: 'seerose.webp', dish: 'petrischale.webp', tea: 'teetasse.webp', pills: 'tabletten.webp' },
+  images: {
+    pond: 'teich.webp',
+    lily: 'seerose.webp',
+    dish: 'petrischale.webp',
+    tea: 'teetasse.webp',
+    pills: 'tabletten.webp',
+    book: 'buch.webp',
+    house: 'haus.webp',
+    mountain: 'berg.webp',
+    moon: 'mond.webp',
+    taxi: 'taxi.webp',
+    candle: 'kerze.webp',
+    pig: 'sparschwein.webp',
+    car: 'auto.webp',
+    coins: 'muenzen.webp',
+  },
   readouts: [
     { key: 'task', label: L('Aufgabe', 'Task') },
     { key: 'verdict', label: L('Rückmeldung', 'Feedback') },
+    { key: 'res', label: L('Ergebnis', 'Result'), spoiler: true },
     { key: 'fit', label: L('Passt die Funktion?', 'Does the function fit?') },
     { key: 'twoPts', label: L('Aus zwei Punkten', 'From two points'), spoiler: true },
     { key: 'term', label: L('Funktionsterm', 'Function'), spoiler: true },
     { key: 'factor', label: L('Wachstumsfaktor', 'Growth factor') },
     { key: 'time', label: L('Verdopplungs- bzw. Halbwertszeit', 'Doubling time or half-life'), spoiler: true },
-    { key: 'now', label: L('Momentan', 'Right now') },
+    { key: 'now', label: L('Momentan', 'Right now'), spoiler: true },
   ],
   presets: [
     { id: 'lilies', label: L('Seerosen verdoppeln sich täglich', 'Water lilies double daily'), values: {} },
     { id: 'interest', label: L('5 % Zinsen', '5 % interest'), values: { scenario: 'zinsen', a: 1000, p: 5, span: 40, linear: true } },
     { id: 'decay', label: L('Iod-131 (Halbwertszeit ≈ 8 Tage)', 'Iodine-131 (half-life ≈ 8 days)'), values: { scenario: 'zerfall', a: 1000, p: -8, span: 40 } },
     { id: 'compare', label: L('Exponentiell gegen linear', 'Exponential versus linear'), values: { scenario: 'frei', a: 2, p: 50, span: 10, linear: true } },
+    { id: 'slow', label: L('Langsames Wachstum: 1 %', 'Slow growth: 1 %'), values: { scenario: 'frei', a: 100, p: 1, span: 60, linear: true } },
     { id: 'log', label: L('Logarithmische Achse', 'Logarithmic axis'), values: { scenario: 'zinsen', a: 1000, p: 5, span: 60, log: true } },
+    { id: 'fold', label: L('Papier falten: 7-mal', 'Folding paper: 7 times'), values: { scenario: 'falten', fn: 7 } },
+    { id: 'moon', label: L('Papier falten bis zum Mond', 'Folding paper up to the Moon'), values: { scenario: 'falten', fn: 42 } },
+    { id: 'updown', label: L('+10 % und dann −10 %', '+10 % and then −10 %'), values: { scenario: 'faktor', p1: 10, p2: -10 } },
+    { id: 'ten', label: L('10 Jahre lang 10 %', '10 % for 10 years'), values: { scenario: 'faktor', fm: 'oft', p1: 10, fk: 10, fs: 12 } },
+    { id: 'kind', label: L('Linear oder exponentiell?', 'Linear or exponential?'), values: { scenario: 'art', sn: 1 } },
+    { id: 'target', label: L('Wann sind es 500?', 'When is it 500?'), values: { scenario: 'zeit', a: 200, p: 8, z: 500, span: 20 } },
+    { id: 'probe', label: L('Durch Probieren lösen', 'Solve by trying'), values: { scenario: 'zeit', a: 100, p: 20, z: 500, span: 14, zm: 'probe' } },
     { id: 'data', label: L('Messwerte anpassen', 'Fitting measurements'), values: { scenario: 'daten', ds: 'bakterien', a: 100, p: 10 } },
-    { id: 'quiz', label: L('Üben', 'Practice'), values: { scenario: 'ueben', q: 1, ans: '' } },
+    { id: 'quiz', label: L('Üben: Grundlagen', 'Practice: basics'), values: { scenario: 'ueben', nv: '1', q: 1, ans: '' } },
+    { id: 'quiz2', label: L('Üben: erweitert', 'Practice: advanced'), values: { scenario: 'ueben', nv: '2', q: 1, ans: '' } },
   ],
-  strings: {
-    de: {
-      canvas:
-        'Links bzw. oben ein Bild zum Beispiel (Teich mit Seerosen, Münzstapel, Raster aus Atomkernen oder Wertetabelle), daneben der Graph von f(t) = a · bᵗ mit ziehbarem Punkt für den Zeitpunkt t, gestrichelter Treppe für Verdopplungs- bzw. Halbwertszeit und auf Wunsch der gestrichelten Geraden des linearen Wachstums',
-      unitT_seerosen: 'Tage',
-      unitT_zinsen: 'Jahre',
-      unitT_zerfall: 'Tage',
-      unitT_frei: 'Schritte',
-      unitT1_seerosen: 'Tag',
-      unitT1_zinsen: 'Jahr',
-      unitT1_zerfall: 'Tag',
-      unitT1_frei: 'Schritt',
-      unitY_seerosen: 'm²',
-      unitY_zinsen: '€',
-      unitY_zerfall: 'Kerne',
-      unitY_frei: '',
-      axisT_seerosen: 't in Tagen',
-      axisT_zinsen: 't in Jahren',
-      axisT_zerfall: 't in Tagen',
-      axisT_frei: 't in Schritten',
-      mul: '·',
-      covered: '{v} m² von {k} m² bedeckt ({q} %)',
-      full: 'Teich voll',
-      coin: '1 Münze = {v} €',
-      balance: 'Kontostand: {v} €',
-      nuclei: 'noch {v} von {a} Kernen',
-      doubling: 'Verdopplungszeit <var>T</var><sub>d</sub> = log<sub><var>b</var></sub> 2 {r} {t} {u}',
-      half: 'Halbwertszeit <var>T</var><sub>½</sub> = log<sub><var>b</var></sub> 0,5 {r} {t} {u}',
-      constant: 'b = 1: keine Änderung',
-      factor: 'b = 1 + p/100 = {b} ({p} % pro Schritt)',
-      now: 't = {t} {u}: f(t) {r} {f} {y}',
-      linearNow: ' · linear: g(t) {r} {g} {y}',
-      noDecay: 'p ≥ 0: kein Zerfall',
-      linearLabel: 'linear',
-      times2: '· 2',
-      half2: ': 2',
-      table: 'Wertetabelle',
-      unitT_d_bakterien: 'Stunden',
-      unitT1_d_bakterien: 'Stunde',
-      unitY_d_bakterien: 'Tsd.',
-      axisT_d_bakterien: 't in Stunden',
-      unitT_d_tee: 'Minuten',
-      unitT1_d_tee: 'Minute',
-      unitY_d_tee: '°C',
-      axisT_d_tee: 't in Minuten',
-      unitT_d_medikament: 'Stunden',
-      unitT1_d_medikament: 'Stunde',
-      unitY_d_medikament: 'mg',
-      axisT_d_medikament: 't in Stunden',
-      dataTitle_bakterien: 'Bakterien (in Tausend)',
-      dataTitle_tee: 'Tee: Temperatur über Zimmertemperatur',
-      dataTitle_medikament: 'Wirkstoff im Blut',
-      measured: 'Messwert',
-      fitText: 'Mittlere Abweichung: {e} %',
-      fitGood: 'passt gut',
-      fitOk: 'passt ungefähr',
-      fitBad: 'passt noch nicht',
-      twoText: 'b = ({v2} : {v1})^(1/{dt}) ≈ {b}, a ≈ {a}, also p ≈ {p} %',
-      qValue: 'Aufgabe {q}: Ein Bestand beträgt anfangs {a} und ändert sich um {p} % pro Schritt. Wie groß ist er nach {t} Schritten?',
-      qPercent: 'Aufgabe {q}: Ein Bestand ändert sich exponentiell in einem Schritt von {a} auf {v}. Um wie viel Prozent ändert er sich pro Schritt? (Abnahme mit Minus)',
-      qDouble: 'Aufgabe {q}: Ein Bestand wächst um {p} % pro Schritt. Berechne die Verdopplungszeit.',
-      qHalf: 'Aufgabe {q}: Ein Bestand nimmt um {p} % pro Schritt ab. Berechne die Halbwertszeit.',
-      qRound: 'Runde auf zwei Nachkommastellen.',
-      hValue: 'f(t) = a · bᵗ mit b = 1 + p/100.',
-      hPercent: 'b = neuer Wert : alter Wert, dann p = (b − 1) · 100.',
-      hDouble: 'Löse bᵀ = 2: T = log(2) : log(b).',
-      hHalf: 'Löse bᵀ = 0,5: T = log(0,5) : log(b).',
-      okMsg: 'Richtig! {v}',
-      noMsg: 'Noch nicht. Tipp: {hint}',
-      emptyMsg: 'Trag dein Ergebnis unter „Deine Antwort“ ein und tippe auf „Prüfen“.',
-      wait: 'Deine Antwort fehlt noch.',
-      ansSteps: '{v} Schritte',
-    },
-    en: {
-      canvas:
-        'On the left or top a picture of the example (pond with water lilies, stack of coins, grid of nuclei or table of values), next to it the graph of f(t) = a · bᵗ with a draggable point for the time t, a dashed staircase for doubling time or half-life and, if selected, the dashed line of linear growth',
-      unitT_seerosen: 'days',
-      unitT_zinsen: 'years',
-      unitT_zerfall: 'days',
-      unitT_frei: 'steps',
-      unitT1_seerosen: 'day',
-      unitT1_zinsen: 'year',
-      unitT1_zerfall: 'day',
-      unitT1_frei: 'step',
-      unitY_seerosen: 'm²',
-      unitY_zinsen: '€',
-      unitY_zerfall: 'nuclei',
-      unitY_frei: '',
-      axisT_seerosen: 't in days',
-      axisT_zinsen: 't in years',
-      axisT_zerfall: 't in days',
-      axisT_frei: 't in steps',
-      mul: '×',
-      covered: '{v} m² of {k} m² covered ({q} %)',
-      full: 'pond full',
-      coin: '1 coin = {v} €',
-      balance: 'Balance: {v} €',
-      nuclei: '{v} of {a} nuclei left',
-      doubling: 'Doubling time <var>T</var><sub>d</sub> = log<sub><var>b</var></sub> 2 {r} {t} {u}',
-      half: 'Half-life <var>T</var><sub>½</sub> = log<sub><var>b</var></sub> 0.5 {r} {t} {u}',
-      constant: 'b = 1: no change',
-      factor: 'b = 1 + p/100 = {b} ({p} % per step)',
-      now: 't = {t} {u}: f(t) {r} {f} {y}',
-      linearNow: ' · linear: g(t) {r} {g} {y}',
-      noDecay: 'p ≥ 0: no decay',
-      linearLabel: 'linear',
-      times2: '× 2',
-      half2: '÷ 2',
-      table: 'Table of values',
-      unitT_d_bakterien: 'hours',
-      unitT1_d_bakterien: 'hour',
-      unitY_d_bakterien: 'thousand',
-      axisT_d_bakterien: 't in hours',
-      unitT_d_tee: 'minutes',
-      unitT1_d_tee: 'minute',
-      unitY_d_tee: '°C',
-      axisT_d_tee: 't in minutes',
-      unitT_d_medikament: 'hours',
-      unitT1_d_medikament: 'hour',
-      unitY_d_medikament: 'mg',
-      axisT_d_medikament: 't in hours',
-      dataTitle_bakterien: 'Bacteria (in thousands)',
-      dataTitle_tee: 'Tea: temperature above room temperature',
-      dataTitle_medikament: 'Active substance in the blood',
-      measured: 'measured',
-      fitText: 'Mean deviation: {e} %',
-      fitGood: 'fits well',
-      fitOk: 'fits roughly',
-      fitBad: 'does not fit yet',
-      twoText: 'b = ({v2} : {v1})^(1/{dt}) ≈ {b}, a ≈ {a}, so p ≈ {p} %',
-      qValue: 'Task {q}: An amount starts at {a} and changes by {p} % per step. How large is it after {t} steps?',
-      qPercent: 'Task {q}: An amount changes exponentially from {a} to {v} in one step. By what percentage does it change per step? (Decrease with a minus sign)',
-      qDouble: 'Task {q}: An amount grows by {p} % per step. Calculate the doubling time.',
-      qHalf: 'Task {q}: An amount decreases by {p} % per step. Calculate the half-life.',
-      qRound: 'Round to two decimal places.',
-      hValue: 'f(t) = a · bᵗ with b = 1 + p/100.',
-      hPercent: 'b = new value : old value, then p = (b − 1) · 100.',
-      hDouble: 'Solve bᵀ = 2: T = log(2) : log(b).',
-      hHalf: 'Solve bᵀ = 0.5: T = log(0.5) : log(b).',
-      okMsg: 'Correct! {v}',
-      noMsg: 'Not yet. Hint: {hint}',
-      emptyMsg: 'Enter your result under “Your answer” and tap “Check”.',
-      wait: 'Your answer is still missing.',
-      ansSteps: '{v} steps',
-    },
-  },
+  strings: SIM_STRINGS,
 
   mount(ctx) {
     const surface = new Surface(ctx, ctx.t('canvas'));
+    surface.autoZoom(780, 540);
     const p = ctx.params;
+    const lang = ctx.lang as 'de' | 'en';
+    const say = (de: string, en: string) => (lang === 'en' ? en : de);
     const fmt = ctx.fmt;
-    const tr = (key: string, vars: Record<string, string | number>) => ctx.t(key).replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
+    const scenario = () => p.scenario as Scenario;
+    const graphView = () => GRAPH.includes(scenario());
+
+    let t = 0;
+    let held = 0; // Wartezeit bis zum nächsten Sprung
+    let flap = 0; // Fortschritt der Faltanimation
+    let task: Task = classicTask(1);
+    let verdict: Verdict | null = null;
+    let tries = 0;
+    let hits: { id: string; r: Rect; label: string }[] = [];
+    let keySig = '';
+
+    const dataset = () => DATASETS[(p.ds as DataSetId) in DATASETS ? (p.ds as DataSetId) : 'bakterien'];
+    const skey = () => (scenario() === 'daten' ? `d_${p.ds}` : scenario());
+    const f = (x: number) => exponential(p.a, p.p, x);
+    const zSol = () => solveTarget(p.a, p.p, p.z);
+    /** Dargestellter Zeitraum; bei der Zielsuche so weit, dass die Lösung sichtbar ist. */
+    const span = () => {
+      if (scenario() === 'daten') return dataset().span;
+      if (scenario() !== 'zeit') return p.span;
+      const s = zSol();
+      return s.status === 'ok' ? Math.min(400, Math.max(p.span, Math.ceil(s.t * 1.15))) : p.span;
+    };
+    const big = (v: number) => fmt.num(v, v >= 1000 ? 0 : v < 10 ? 2 : 1);
+    const rel = (v: number) => (isExactTo(v, v >= 1000 ? 0 : v < 10 ? 2 : 1) ? '=' : '≈');
+    const unitY = () => ctx.t(`unitY_${skey()}`);
+    const unitFor = (value: string) => ctx.t(`${value === '1' ? 'unitT1' : 'unitT'}_${skey()}`);
+    /** Zahlenwerte im Bild verdeckt (Aufgabenlink)? */
+    const veiled = () =>
+      scenario() === 'ueben' ? false : graphView() && scenario() !== 'zeit' ? ctx.isHidden('term') || ctx.isHidden('time') : ctx.isHidden('res');
+
+    const factorState = (): FactorState => ({
+      mode: p.fm as 'zwei' | 'oft',
+      start: p.w0,
+      p1: p.p1,
+      p2: p.p2,
+      steps: p.fk,
+      shown: p.fs,
+    });
+    const kindState = (): KindState => ({ nr: p.sn, guess: Number(p.sg), show: p.sw });
+    const solveState = (): SolveState => ({ a: p.a, p: p.p, z: p.z, method: p.zm as 'log' | 'probe' });
+
+    function chartState(): ChartState {
+      const s = scenario();
+      const sol = zSol();
+      return {
+        a: p.a,
+        p: p.p,
+        t,
+        span: span(),
+        linear: p.linear && s !== 'zeit' && s !== 'daten',
+        steps: p.steps && s !== 'zeit',
+        log: p.log,
+        unit: unitY(),
+        axisT: ctx.t(`axisT_${skey()}`),
+        target:
+          s === 'seerosen'
+            ? { value: 1024, text: say(`Teich voll (${fmt.num(1024, 0)} m²)`, `pond full (${fmt.num(1024, 0)} m²)`) }
+            : s === 'zeit'
+              ? { value: p.z, text: `z = ${fmt.num(p.z, 0)}` }
+              : undefined,
+        hit: s === 'zeit' && sol.status === 'ok' ? sol.t : undefined,
+        data: s === 'daten' ? dataset().points : undefined,
+        dots: s !== 'zeit',
+        marks: s !== 'daten',
+        veiled: veiled(),
+      };
+    }
+
     const plot = new Plot(surface, {
       x: [0, 12],
       y: [0, 100],
@@ -278,520 +311,197 @@ export default defineSimulation({
       pan: false,
       zoom: false,
       controls: false,
-      region: (w, h) => layout(w, h).chart,
+      region: (w, h) => (graphView() ? layout(w, h, scenario()).chart : { x: -20, y: -20, w: 1, h: 1 }),
     });
-
-    let t = 0;
-    let held = 0; // Wartezeit bis zum nächsten Sprung bei reduzierter Bewegung
-    const scenario = () => p.scenario as Scenario;
-    const dataset = () => DATASETS[(p.ds as DataSetId) in DATASETS ? (p.ds as DataSetId) : 'bakterien'];
-    /** Schlüssel für Einheiten: Messreihen haben eigene, Üben rechnet in Schritten. */
-    const skey = () => (scenario() === 'daten' ? `d_${p.ds}` : scenario() === 'ueben' ? 'frei' : scenario());
-    let task: GrowthTask = growthTask(1, seededRandom(1));
-    let taskState: { ok: boolean; got: number | null } | null = null;
-    const quiz = () => scenario() === 'ueben';
-    const solved = () => taskState?.ok === true;
-    // Beim Üben gelten die Werte der Aufgabe, bei Messwerten der Zeitraum der Messreihe
-    const A = () => (quiz() ? task.a : p.a);
-    const P = () => (quiz() ? task.p : p.p);
-    const S = () => (quiz() ? 10 : scenario() === 'daten' ? dataset().span : p.span);
-    /** Zeiteinheit passend zur Zahl (1 Tag, 2 Tage). */
-    const unitFor = (num: string) => ctx.t(`${num === '1' ? 'unitT1' : 'unitT'}_${skey()}`);
-    /** „=“, wenn der angezeigte Wert exakt ist, sonst „≈“. */
-    const rel = (v: number, decimals: number) => (isExactTo(v, decimals) ? '=' : '≈');
-    const unitY = () => ctx.t(`unitY_${skey()}`);
-    const f = (x: number) => exponential(A(), P(), x);
-    const lin = (x: number) => linearComparison(A(), P(), x);
-    const big = (v: number) => fmt.num(v, displayDecimals(v));
-    const relBig = (v: number) => rel(v, displayDecimals(v));
-
-    // Seerosen-Plätze (gleichmäßig verteilt, von einer Stelle aus wachsend)
-    const pads = (() => {
-      const rnd = seededRandom(7);
-      const pts: [number, number][] = [];
-      let tries = 0;
-      while (pts.length < PADS && tries++ < 40000) {
-        const x = rnd() * 2 - 1;
-        const y = rnd() * 2 - 1;
-        if (x * x + y * y > 0.92) continue;
-        if (pts.some(([qx, qy]) => (qx - x) ** 2 + (qy - y) ** 2 < 0.0042)) continue;
-        pts.push([x, y]);
-      }
-      return pts.sort((a, b) => Math.hypot(a[0] + 0.45, a[1] - 0.3) - Math.hypot(b[0] + 0.45, b[1] - 0.3));
-    })();
-    // Zerfallszeitpunkte der Kerne (gleichverteilte Zufallszahlen U → τ = ln U / ln b)
-    const uniforms = (() => {
-      const rnd = seededRandom(11);
-      return Array.from({ length: ATOMS }, () => Math.max(1e-9, rnd()));
-    })();
-
-    function fitRange(): void {
-      const span = S();
-      let max = Math.max(f(0), f(span));
-      if (p.linear) max = Math.max(max, lin(0), lin(span));
-      // Messpunkte müssen immer sichtbar sein
-      const data = scenario() === 'daten' ? dataset().points.map(([, v]) => v) : [];
-      if (data.length) max = Math.max(max, ...data);
-      if (p.log) {
-        let min = Math.min(f(0), f(span), ...data);
-        if (p.linear) min = Math.min(min, Math.max(1e-3, Math.min(lin(0), lin(span))));
-        const lo = Math.floor(Math.log10(Math.max(1e-6, min)));
-        const hi = Math.ceil(Math.log10(Math.max(max, 1e-6)) + 0.05);
-        plot.setRangePadded([0, span], [lo, Math.max(hi, lo + 1)], { left: 58, right: 16, top: 16, bottom: 26 });
-        plot.setAxes({ x: { label: ctx.t(`axisT_${skey()}`) }, y: { label: unitY() || 'f(t)', minStep: 1, format: (v) => fmt.num(10 ** v, v < 0 ? -v : 0) } });
-      } else {
-        plot.setRangePadded([0, span], [0, max * 1.08], { left: 58, right: 16, top: 16, bottom: 26 });
-        plot.setAxes({ x: { label: ctx.t(`axisT_${skey()}`) }, y: { label: unitY() || 'f(t)', format: (v) => big(v) } });
-      }
-    }
-
-    const Y = (v: number) => (p.log ? Math.log10(Math.max(v, 1e-9)) : v);
-
-    function updateReadouts(): void {
-      for (const k of ['task', 'verdict', 'fit', 'twoPts']) ctx.readout(k, null);
-      if (quiz()) {
-        for (const k of ['term', 'factor', 'time', 'now']) ctx.readout(k, null);
-        ctx.readout('task', taskText());
-        const fb = feedback();
-        ctx.readout('verdict', fb ? fb.text : ctx.t('emptyMsg'));
-        return;
-      }
-      if (scenario() === 'daten') {
-        const pts = dataset().points;
-        const e = fitError(pts, A(), P());
-        ctx.readout('fit', `${tr('fitText', { e: fmt.num(e * 100, 1) })} – ${ctx.t(e < 0.03 ? 'fitGood' : e < 0.12 ? 'fitOk' : 'fitBad')}`);
-        const [t1, v1] = pts[0]!;
-        const [t2, v2] = pts[pts.length - 1]!;
-        const two = fromTwoPoints(t1, v1, t2, v2);
-        ctx.readout('twoPts', tr('twoText', { v1: fmt.num(v1, 1), v2: fmt.num(v2, 1), dt: fmt.num(t2 - t1, 0), b: fmt.num(two.b, 4), a: fmt.num(two.a, 1), p: fmt.num(two.p, 1) }));
-      }
-      const b = growthFactor(P());
-      ctx.readout('term', { html: `<var>f</var>(<var>t</var>) = ${fmt.num(A(), 0)} · ${fmt.num(b, 2)}<sup><var>t</var></sup>` });
-      ctx.readout('factor', tr('factor', { b: fmt.num(b, 2), p: fmt.signed(P(), 0) }));
-      const tc = characteristicTime(P());
-      if (Number.isNaN(tc)) ctx.readout('time', ctx.t('constant'));
-      else {
-        // exakt (z. B. 1 bei p = 100 % oder p = −50 %) ohne Endnullen, sonst gerundet auf 2 Stellen
-        const exact = isExactTo(tc, 2);
-        const tcText = exact ? fmt.num(tc, 2) : fmt.fixed(tc, 2);
-        ctx.readout('time', { html: tr(P() > 0 ? 'doubling' : 'half', { r: exact ? '=' : '≈', t: tcText, u: unitFor(tcText) }) });
-      }
-      const tText = fmt.num(t, 1);
-      ctx.readout(
-        'now',
-        tr('now', { t: tText, u: unitFor(tText), r: relBig(f(t)), f: big(f(t)), y: unitY() }) + (p.linear ? tr('linearNow', { r: relBig(lin(t)), g: big(lin(t)), y: unitY() }) : ''),
-      );
-    }
+    const syncPlot = () => {
+      plot.resize();
+      if (graphView()) fitChart(plot, fmt, chartState());
+    };
 
     // Zeitpunkt auf dem Graphen ziehen
     plot.addHandle({
-      get: () => [t, Y(f(t))],
+      get: () => [t, chartY(p.log, f(t))],
       set: (x) => {
         ctx.clock.pause();
-        t = Math.min(S(), Math.max(0, x));
+        t = Math.min(span(), Math.max(0, x));
         updateReadouts();
         ctx.requestRender();
       },
       axis: 'x',
+      enabled: graphView,
       color: () => ctx.theme.series[3]!,
     });
+    // Zielwert verschieben
+    plot.addHandle({
+      get: () => [span() * 0.3, chartY(p.log, p.z)],
+      set: (_x, y) => {
+        ctx.clock.pause();
+        const z = p.log ? 10 ** y : y;
+        ctx.set({ z: Math.min(100000, Math.max(1, Math.round(z))) });
+      },
+      axis: 'y',
+      enabled: () => scenario() === 'zeit',
+      color: () => ctx.theme.series[2]!,
+    });
 
-    /* ---------- Bildteil ---------- */
-    function drawPond(r: Rect): void {
-      const g = surface.g;
-      const size = Math.min(r.w, r.h) - 20;
-      const cx = r.x + r.w / 2;
-      const cy = r.y + r.h / 2 - 8;
-      const pond = ctx.images.get('pond');
-      const water = { rx: size * 0.42, ry: size * 0.38 };
-      if (pond) {
-        g.save();
-        roundRect(g, cx - size / 2, cy - size / 2, size, size, 16);
-        g.clip();
-        g.drawImage(pond, cx - size / 2, cy - size / 2, size, size);
-        g.restore();
+    function updateReadouts(): void {
+      for (const k of ['task', 'verdict', 'res', 'fit', 'twoPts', 'term', 'factor', 'time', 'now']) ctx.readout(k, null);
+      const s = scenario();
+      if (s === 'ueben') {
+        ctx.readout('task', task.question[lang]);
+        ctx.readout('verdict', feedback());
+        return;
+      }
+      if (s === 'falten') {
+        const n = p.fn;
+        const mark = passed(n);
+        ctx.readout('res', say(`n = ${n}: ${fmt.num(layers(n), 0)} Lagen, Dicke ${lengthText({ fmt }, thicknessMm(n))}${mark ? ` (mindestens so hoch wie: ${landmarkName({ say }, mark)})` : ''}`, `n = ${n}: ${fmt.num(layers(n), 0)} layers, thickness ${lengthText({ fmt }, thicknessMm(n))}${mark ? ` (at least as high as: ${landmarkName({ say }, mark)})` : ''}`));
+        return;
+      }
+      if (s === 'faktor') {
+        const fs = factorState();
+        const sum = factorSummary({ fmt, say }, fs);
+        ctx.readout('res', say(`Gesamtfaktor ${sum.factor}, gesamte Änderung ${sum.total}`, `Overall factor ${sum.factor}, overall change ${sum.total}`));
+        return;
+      }
+      if (s === 'art') {
+        const ks = kindState();
+        const sit = situationOf(ks.nr);
+        ctx.readout('res', isRevealed(ks) ? `${sit.title[lang]}: ${kindName({ say }, sit.kind)}` : say('Noch nicht beantwortet.', 'Not answered yet.'));
+        return;
+      }
+      if (s === 'daten') {
+        const pts = dataset().points;
+        const e = fitError(pts, p.a, p.p);
+        ctx.readout('fit', `${say('Mittlere Abweichung', 'Mean deviation')}: ${fmt.num(e * 100, 1)} % – ${e < 0.03 ? say('passt gut', 'fits well') : e < 0.12 ? say('passt ungefähr', 'fits roughly') : say('passt noch nicht', 'does not fit yet')}`);
+        ctx.readout('twoPts', twoText());
+      }
+      const b = growthFactor(p.p);
+      ctx.readout('term', { html: `<var>f</var>(<var>t</var>) = ${fmt.num(p.a, 0)} · ${fmt.num(b, 2)}<sup><var>t</var></sup>` });
+      ctx.readout('factor', `b = 1 + p/100 = ${fmt.num(b, 2)} (${fmt.signed(p.p, 0)} % ${say('pro Schritt', 'per step')})`);
+      if (s === 'zeit') {
+        ctx.readout('res', solveAnswer({ fmt, say }, solveState(), false));
       } else {
-        g.fillStyle = ctx.theme.dark ? '#26432a' : '#7fb662';
-        roundRect(g, cx - size / 2, cy - size / 2, size, size, 16);
-        g.fill();
-        const grad = g.createRadialGradient(cx - size * 0.1, cy - size * 0.1, size * 0.05, cx, cy, size * 0.45);
-        grad.addColorStop(0, '#3f8fc0');
-        grad.addColorStop(1, '#1d5a82');
-        g.fillStyle = grad;
-        g.beginPath();
-        g.ellipse(cx, cy, water.rx + 6, water.ry + 6, 0, 0, Math.PI * 2);
-        g.fill();
-      }
-      const covered = Math.min(f(t), POND);
-      const count = covered <= 0 ? 0 : Math.max(1, Math.round((PADS * covered) / POND));
-      const lily = ctx.images.get('lily');
-      const padR = Math.sqrt((Math.PI * water.rx * water.ry) / PADS / Math.PI) * 1.18;
-      for (let i = 0; i < Math.min(count, pads.length); i++) {
-        const [u, v] = pads[i]!;
-        const x = cx + u * water.rx;
-        const y = cy + v * water.ry;
-        const rot = (i * 2.4) % (Math.PI * 2);
-        if (lily) {
-          g.save();
-          g.translate(x, y);
-          g.rotate(rot);
-          g.drawImage(lily, -padR, -padR, padR * 2, padR * 2);
-          g.restore();
-        } else {
-          g.fillStyle = i % 5 === 0 ? '#4f9a3a' : '#3f8a30';
-          g.beginPath();
-          g.moveTo(x, y);
-          g.arc(x, y, padR, rot + 0.3, rot + Math.PI * 2 - 0.3);
-          g.closePath();
-          g.fill();
-          if (i % 17 === 0) {
-            g.fillStyle = '#f7c6d9';
-            g.beginPath();
-            g.arc(x, y, padR * 0.35, 0, Math.PI * 2);
-            g.fill();
-          }
+        const tc = characteristicTime(p.p);
+        if (Number.isNaN(tc)) ctx.readout('time', say('b = 1: keine Änderung', 'b = 1: no change'));
+        else {
+          // exakt (z. B. 1 bei p = 100 %) ohne Endnullen, sonst auf 2 Stellen gerundet
+          const exact = isExactTo(tc, 2);
+          const value = exact ? fmt.num(tc, 2) : fmt.fixed(tc, 2);
+          const head = p.p > 0 ? say('Verdopplungszeit', 'Doubling time') : say('Halbwertszeit', 'Half-life');
+          const symbol = p.p > 0 ? '<var>T</var><sub>d</sub> = log<sub><var>b</var></sub> 2' : `<var>T</var><sub>½</sub> = log<sub><var>b</var></sub> ${say('0,5', '0.5')}`;
+          ctx.readout('time', { html: `${head} ${symbol} ${exact ? '=' : '≈'} ${value} ${unitFor(value)}` });
         }
       }
-      label(r, tr('covered', { v: big(covered), k: POND, q: fmt.num((covered / POND) * 100, 1) }));
-    }
-
-    function drawCoins(r: Rect): void {
-      const g = surface.g;
-      const amount = Math.max(0, f(t));
-      let value = 100;
-      while (amount / value > 160) value *= 2;
-      const coins = Math.round(amount / value);
-      const perColumn = 20;
-      const columns = Math.max(1, Math.ceil(coins / perColumn));
-      const coinW = Math.min(46, (r.w - 40) / Math.max(4, Math.ceil(160 / perColumn)) - 6);
-      const coinH = coinW * 0.32;
-      const step = coinH * 0.55;
-      const baseY = r.y + r.h - 50;
-      const x0 = r.x + (r.w - columns * (coinW + 6)) / 2;
-      for (let c = 0; c < columns; c++) {
-        const inCol = Math.min(perColumn, coins - c * perColumn);
-        for (let k = 0; k < inCol; k++) {
-          const x = x0 + c * (coinW + 6) + coinW / 2;
-          const y = baseY - k * step;
-          g.fillStyle = '#a77a14';
-          g.beginPath();
-          g.ellipse(x, y + step * 0.35, coinW / 2, coinH / 2, 0, 0, Math.PI * 2);
-          g.fill();
-          const grad = g.createLinearGradient(x - coinW / 2, 0, x + coinW / 2, 0);
-          grad.addColorStop(0, '#f5d76e');
-          grad.addColorStop(0.5, '#ffeaa0');
-          grad.addColorStop(1, '#d9ac2c');
-          g.fillStyle = grad;
-          g.beginPath();
-          g.ellipse(x, y, coinW / 2, coinH / 2, 0, 0, Math.PI * 2);
-          g.fill();
-        }
+      const tText = fmt.num(t, 1);
+      const y = unitY();
+      let now = `t = ${tText} ${unitFor(tText)}: f(t) ${rel(f(t))} ${big(f(t))} ${y}`;
+      if (p.linear && s !== 'zeit' && s !== 'daten') {
+        const g = linearComparison(p.a, p.p, t);
+        now += ` · linear: g(t) ${rel(g)} ${big(g)} ${y}`;
       }
-      text(g, tr('coin', { v: fmt.num(value, 0) }), r.x + r.w / 2, r.y + 20, { font: `600 12px ${ctx.theme.font}`, color: ctx.theme.muted });
-      label(r, tr('balance', { v: fmt.fixed(amount, 2) }));
+      ctx.readout('now', now.trim());
     }
 
-    function drawAtoms(r: Rect): void {
-      const g = surface.g;
-      const b = growthFactor(P());
-      const cols = 20;
-      const rows = ATOMS / cols;
-      const cell = Math.min((r.w - 30) / cols, (r.h - 70) / rows);
-      const x0 = r.x + (r.w - cell * cols) / 2;
-      const y0 = r.y + 16 + (r.h - 70 - cell * rows) / 2;
-      let alive = 0;
-      for (let i = 0; i < ATOMS; i++) {
-        const tau = b < 1 ? Math.log(uniforms[i]!) / Math.log(b) : Infinity;
-        const intact = t < tau;
-        if (intact) alive++;
-        const x = x0 + (i % cols) * cell + cell / 2;
-        const y = y0 + Math.floor(i / cols) * cell + cell / 2;
-        const justNow = !intact && t - tau < 0.6 && !prefersReducedMotion();
-        if (intact) {
-          const grad = g.createRadialGradient(x - cell * 0.12, y - cell * 0.12, 1, x, y, cell * 0.42);
-          grad.addColorStop(0, '#fff6a8');
-          grad.addColorStop(1, '#e0a417');
-          g.fillStyle = grad;
-          g.beginPath();
-          g.arc(x, y, cell * 0.38, 0, Math.PI * 2);
-          g.fill();
-        } else {
-          g.fillStyle = withAlpha(ctx.theme.muted, 0.35);
-          g.beginPath();
-          g.arc(x, y, cell * 0.22, 0, Math.PI * 2);
-          g.fill();
-          if (justNow) {
-            g.strokeStyle = withAlpha(ctx.theme.series[3]!, 1 - (t - tau) / 0.6);
-            g.lineWidth = 2;
-            g.beginPath();
-            g.arc(x, y, cell * (0.3 + (t - tau)), 0, Math.PI * 2);
-            g.stroke();
-          }
-        }
-      }
-      label(r, b < 1 ? tr('nuclei', { v: fmt.num((alive / ATOMS) * A(), 0), a: fmt.num(A(), 0) }) : ctx.t('noDecay'));
-    }
-
-    function drawTable(r: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const rows = 7;
-      const rowH = Math.min(30, (r.h - 60) / (rows + 1));
-      // Tabelle genauer als die übrigen Anzeigen, damit „· b“ nachrechenbar bleibt
-      const cell = (v: number) => fmt.num(v, Math.abs(v) < 1e4 ? 2 : 0);
-      const cols = p.linear ? 3 : 2;
-      const colW = Math.min(90, r.w * 0.24);
-      const x0 = r.x + (r.w - cols * colW - 40) / 2;
-      const y0 = r.y + 40;
-      text(g, ctx.t('table'), r.x + r.w / 2, r.y + 18, { font: `700 13px ${theme.font}`, color: theme.muted });
-      const head = ['t', 'f(t)', p.linear ? 'g(t)' : ''];
-      head.forEach((h, i) => text(g, h, x0 + i * colW + colW / 2, y0, { font: `italic 700 15px ${theme.mathFont}`, color: i === 2 ? theme.series[1]! : theme.text }));
-      for (let k = 0; k < rows; k++) {
-        const y = y0 + (k + 1) * rowH;
-        const current = Math.floor(t) === k;
-        if (current) {
-          g.fillStyle = withAlpha(theme.series[3]!, 0.15);
-          g.fillRect(x0, y - rowH / 2, colW * (p.linear ? 3 : 2), rowH);
-        }
-        const font = `600 ${Math.min(14, Math.max(10, rowH - 2))}px ${theme.font}`;
-        text(g, String(k), x0 + colW / 2, y, { font, color: theme.text });
-        text(g, cell(f(k)), x0 + colW * 1.5, y, { font, color: theme.series[0]! });
-        if (p.linear) text(g, cell(lin(k)), x0 + colW * 2.5, y, { font, color: theme.series[1]! });
-        if (k < rows - 1) {
-          text(g, `${ctx.t('mul')} ${fmt.num(growthFactor(P()), 2)}`, x0 + colW * cols + 4, y + rowH / 2, { font: `600 12px ${theme.font}`, color: theme.series[0]!, align: 'left' });
-        }
-      }
-    }
-
-    /** Schild am unteren Rand; zu lange Texte werden kleiner bzw. am Gedankenstrich umbrochen. */
-    function label(r: Rect, value: string): void {
-      const { lines, size, w, h } = labelBox(r, value);
-      const g = surface.g;
-      const lh = size * 1.3;
-      g.fillStyle = withAlpha(ctx.theme.bg, 0.9);
-      roundRect(g, r.x + (r.w - w) / 2, r.y + r.h - 10 - h, w, h, 10);
-      g.fill();
-      lines.forEach((l, i) => text(g, l, r.x + r.w / 2, r.y + r.h - 10 - h + 12 + i * lh, { font: `700 ${size}px ${ctx.theme.font}`, color: ctx.theme.text }));
-    }
-
-    function labelBox(r: Rect, value: string): { lines: string[]; size: number; w: number; h: number } {
-      const g = surface.g;
-      const maxW = r.w - 8;
-      let size = 13;
-      let lines = [value];
-      const widest = () => {
-        g.font = `700 ${size}px ${ctx.theme.font}`;
-        return Math.max(...lines.map((l) => g.measureText(l).width)) + 20;
-      };
-      while (widest() > maxW && size > 11) size -= 0.5;
-      if (widest() > maxW && value.includes(' – ')) {
-        const i = value.indexOf(' – ');
-        lines = [value.slice(0, i), value.slice(i + 1)];
-        size = 13;
-        while (widest() > maxW && size > 10) size -= 0.5;
-      }
-      return { lines, size, w: Math.min(maxW, widest()), h: 24 + (lines.length - 1) * size * 1.3 };
-    }
-
-    /* ---------- Messwerte ---------- */
-    function drawData(r: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
+    function twoText(): string {
       const pts = dataset().points;
-      // Titel notfalls kleiner, damit er nicht über den Rand läuft
-      const title = ctx.t(`dataTitle_${p.ds}`);
-      let ts = 13;
-      g.font = `700 ${ts}px ${theme.font}`;
-      while (ts > 10 && g.measureText(title).width > r.w - 12) g.font = `700 ${(ts -= 0.5)}px ${theme.font}`;
-      text(g, title, r.x + r.w / 2, r.y + 18, { font: `700 ${ts}px ${theme.font}`, color: theme.muted });
-      const e = fitError(pts, A(), P());
-      const fitLabel = `${tr('fitText', { e: fmt.num(e * 100, 1) })} – ${ctx.t(e < 0.03 ? 'fitGood' : e < 0.12 ? 'fitOk' : 'fitBad')}`;
-      const labH = labelBox(r, fitLabel).h;
-      const rows = pts.length + 1;
-      const rowH = Math.min(28, (r.h - 56 - labH) / rows);
-      const colW = Math.min(96, (r.w - 20) / 3);
-      const x0 = r.x + (r.w - 3 * colW) / 2;
-      const y0 = r.y + 44;
-      const font = `600 ${Math.min(14, Math.max(10, rowH - 4))}px ${theme.font}`;
-      text(g, 't', x0 + colW / 2, y0, { font: `italic 700 15px ${theme.mathFont}`, color: theme.text });
-      text(g, ctx.t('measured'), x0 + colW * 1.5, y0, { font, color: theme.series[1]! });
-      text(g, 'f(t)', x0 + colW * 2.5, y0, { font: `italic 700 15px ${theme.mathFont}`, color: theme.series[0]! });
-      pts.forEach(([pt, v], i) => {
-        const y = y0 + (i + 1) * rowH;
-        text(g, fmt.num(pt, 0), x0 + colW / 2, y, { font, color: theme.text });
-        text(g, fmt.num(v, 1), x0 + colW * 1.5, y, { font, color: theme.series[1]! });
-        text(g, fmt.num(f(pt), 1), x0 + colW * 2.5, y, { font, color: theme.series[0]! });
-      });
-      // Foto zur Messreihe in der freien Fläche unter der Tabelle
-      const img = ctx.images.get(p.ds === 'tee' ? 'tea' : p.ds === 'medikament' ? 'pills' : 'dish');
-      const top = y0 + pts.length * rowH + rowH * 0.6 + 8;
-      const bottom = r.y + r.h - 22 - labH;
-      if (img && bottom - top >= 48) {
-        const ar = img.width / img.height;
-        const h = Math.min(bottom - top, 130, (r.w - 40) / ar);
-        const w = h * ar;
-        g.save();
-        if (theme.dark) g.globalAlpha = 0.9;
-        g.drawImage(scaledSprite(img, w, h, surface.dpr), r.x + (r.w - w) / 2, top + (bottom - top - h) / 2, w, h);
-        g.restore();
-      }
-      label(r, fitLabel);
+      const [t1, v1] = pts[0]!;
+      const [t2, v2] = pts[pts.length - 1]!;
+      const two = fromTwoPoints(t1, v1, t2, v2);
+      return `b = (${fmt.num(v2, 1)} : ${fmt.num(v1, 1)})^(1/${fmt.num(t2 - t1, 0)}) ≈ ${fmt.num(two.b, 4)}, a ≈ ${fmt.num(two.a, 1)}, ${say('also', 'so')} p ≈ ${fmt.num(two.p, 1)} %`;
     }
 
-    /* ---------- Üben ---------- */
-    function taskText(): string {
-      const pAbs = fmt.num(Math.abs(task.p), 0);
-      let body: string;
-      if (task.kind === 'value') body = tr('qValue', { q: p.q, a: fmt.num(task.a, 0), p: fmt.signed(task.p, 0), t: task.t });
-      else if (task.kind === 'percent') body = tr('qPercent', { q: p.q, a: fmt.num(task.a, 0), v: fmt.num(exponential(task.a, task.p, 1), 2) });
-      else body = tr(task.p > 0 ? 'qDouble' : 'qHalf', { q: p.q, p: pAbs });
-      return task.kind === 'percent' ? body : `${body} ${ctx.t('qRound')}`;
+    function feedback(): string {
+      if (!verdict) return say('Trag dein Ergebnis ein oder tippe eine Antwort an, dann „Prüfen“.', 'Enter your result or tap an answer, then “Check”.');
+      if (verdict.got === null) return say('Deine Antwort fehlt noch.', 'Your answer is still missing.');
+      if (verdict.ok) return say('Richtig!', 'Correct!');
+      return say(`Noch nicht. Tipp: ${task.hint.de}`, `Not yet. Hint: ${task.hint.en}`);
     }
 
-    function feedback(): { text: string; color: string } | null {
-      if (!taskState) return null;
-      if (taskState.got === null) return { text: ctx.t('wait'), color: ctx.theme.muted };
-      if (taskState.ok) {
-        const v =
-          task.kind === 'value'
-            ? `f(${task.t}) ≈ ${fmt.num(task.answer, 2)}`
-            : task.kind === 'percent'
-              ? `p = ${fmt.signed(task.answer, 0)} %`
-              : `T ≈ ${tr('ansSteps', { v: fmt.num(task.answer, 2) })}`;
-        return { text: tr('okMsg', { v }), color: ctx.theme.series[2]! };
-      }
-      const hint = task.kind === 'value' ? 'hValue' : task.kind === 'percent' ? 'hPercent' : task.p > 0 ? 'hDouble' : 'hHalf';
-      return { text: tr('noMsg', { hint: ctx.t(hint) }), color: ctx.theme.series[1]! };
+    function newTask(): void {
+      task = p.nv === '0' ? classicTask(p.q) : makeTask(p.q, p.nv === '1' ? 1 : 2);
+      verdict = null;
+      tries = 0;
     }
 
-    function wrapText(value: string, maxW: number, font: string): string[] {
-      const g = surface.g;
-      g.font = font;
-      const lines: string[] = [];
-      let line = '';
-      for (const w of value.split(' ')) {
-        const next = line ? `${line} ${w}` : w;
-        if (g.measureText(next).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else line = next;
-      }
-      if (line) lines.push(line);
-      return lines;
+    function check(): void {
+      const classic = (task as Task & { classic?: Parameters<typeof checkGrowth>[0] }).classic;
+      const already = verdict?.ok === true;
+      verdict = classic ? checkGrowth(classic, String(p.ans)) : checkTask(task, String(p.ans));
+      if (verdict.got !== null && !already) tries++;
+      updateReadouts();
+      ctx.announce(feedback());
+      ctx.requestRender();
     }
 
-    function drawTaskCard(r: Rect): void {
-      const g = surface.g;
-      const theme = ctx.theme;
-      const fb = feedback();
-      let size = 16;
-      const fits = () => {
-        const a = wrapText(taskText(), r.w - 32, `normal ${size}px ${theme.font}`);
-        const b = fb ? wrapText(fb.text, r.w - 32, `600 ${size}px ${theme.font}`) : [];
-        return { a, b, h: (a.length + b.length) * size * 1.35 + (fb ? 10 : 0) };
-      };
-      let m = fits();
-      while (m.h > r.h - 30 && size > 11) {
-        size--;
-        m = fits();
+    function tap(id: string): void {
+      const [key, value] = id.split(':') as [string, string];
+      if (key === 'sg') {
+        ctx.set({ sg: value as typeof p.sg });
+        updateReadouts();
+        const sit = situationOf(p.sn);
+        ctx.announce(isRevealed(kindState()) ? `${say('Richtig', 'Correct')}: ${kindName({ say }, sit.kind)}` : say('Noch nicht richtig.', 'Not yet right.'));
+      } else {
+        ctx.set({ ans: value });
+        verdict = null;
+        updateReadouts();
       }
-      let y = r.y + Math.max(16, (r.h - m.h) / 2);
-      g.textAlign = 'left';
-      g.textBaseline = 'top';
-      g.font = `normal ${size}px ${theme.font}`;
-      g.fillStyle = theme.text;
-      for (const l of m.a) {
-        g.fillText(l, r.x + 16, y);
-        y += size * 1.35;
-      }
-      if (fb) {
-        y += 10;
-        g.font = `600 ${size}px ${theme.font}`;
-        g.fillStyle = fb.color;
-        for (const l of m.b) {
-          g.fillText(l, r.x + 16, y);
-          y += size * 1.35;
-        }
-      }
+      ctx.requestRender();
+    }
+    new TapTarget(surface, {
+      hit: (px, py) => hits.find(({ r }) => px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h)?.id ?? null,
+      onTap: tap,
+    });
+
+    /** Bewegte Größe der Ansichten „Papier falten“ und „Prozent und Faktor“. */
+    const moving = () =>
+      scenario() === 'falten'
+        ? { key: 'fn' as const, value: p.fn, max: MAX_FOLDS }
+        : scenario() === 'faktor'
+          ? { key: 'fs' as const, value: Math.min(p.fs, changesOf(factorState()).length), max: changesOf(factorState()).length }
+          : null;
+    function advance(): boolean {
+      const m = moving();
+      if (!m || m.value >= m.max) return false;
+      ctx.set({ [m.key]: m.value + 1 });
+      return m.value + 1 < m.max;
+    }
+    function rewind(): void {
+      const m = moving();
+      if (m) ctx.set({ [m.key]: 0 });
     }
 
-    function drawChartExtras(): void {
-      const theme = ctx.theme;
-      if (scenario() === 'daten') {
-        for (const [pt, v] of dataset().points) {
-          plot.point(pt, Y(v), { color: theme.series[1], radius: 6, hollow: true });
-        }
-      } else if (quiz()) {
-        if (task.kind === 'value') {
-          plot.segment([task.t, plot.bounds.yMin], [task.t, Y(f(task.t))], { color: theme.series[4], width: 2, dash: [6, 4] });
-          plot.point(task.t, Y(f(task.t)), { color: theme.series[4], radius: 6 });
-          plot.text(task.t, Y(f(task.t)), solved() ? fmt.num(task.answer, 2) : '?', { color: theme.series[4], size: 16, weight: 'bold', offset: [-10, -14], align: 'right', halo: true });
-        } else if (task.kind === 'percent') {
-          for (const k of [0, 1]) {
-            plot.point(k, Y(f(k)), { color: theme.series[4], radius: 6 });
-            plot.text(k, Y(f(k)), fmt.num(f(k), 2), { color: theme.series[4], size: 14, weight: 'bold', offset: k === 0 ? [12, 16] : [4, -16], align: 'left', halo: true });
-          }
-        }
+    ctx.clock.onChange((playing) => {
+      if (!playing) {
+        flap = 0;
+        ctx.requestRender();
+        return;
       }
-    }
-
-    /* ---------- Graph ---------- */
-    function drawChart(): void {
-      const theme = ctx.theme;
-      plot.begin();
-      plot.grid({ minor: false });
-      plot.axes();
-      const span = S();
-      if (scenario() === 'seerosen') {
-        // Linie und Beschriftung beginnen an der Achse: links ist die Kurve noch weit darunter
-        plot.segment([0, Y(POND)], [span, Y(POND)], { color: theme.series[2], width: 1.5, dash: [6, 5] });
-        plot.text(0, Y(POND), `${ctx.t('full')} (${fmt.num(POND, 0)} m²)`, { color: theme.series[2], size: 12, align: 'left', offset: [10, -11], weight: '600' });
+      held = 0;
+      const m = moving();
+      if (m && m.value >= m.max) rewind();
+      if (graphView()) {
+        const end = scenario() === 'zeit' && zSol().status === 'ok' ? zSol().t : span();
+        if (t >= end - 1e-9) t = 0;
       }
-      // Verdopplungs- bzw. Halbwertszeit als Treppe
-      const tc = characteristicTime(P());
-      if (p.steps && Number.isFinite(tc) && tc > 0 && (!quiz() || (solved() && task.kind === 'doubling'))) {
-        const factor = P() > 0 ? 2 : 0.5;
-        for (let k = 0; (k + 1) * tc <= span + 1e-9 && k < 12; k++) {
-          const v0 = A() * factor ** k;
-          const v1 = v0 * factor;
-          plot.segment([k * tc, Y(v0)], [(k + 1) * tc, Y(v0)], { color: theme.series[4], width: 1.5, dash: [4, 4] });
-          plot.segment([(k + 1) * tc, Y(v0)], [(k + 1) * tc, Y(v1)], { color: theme.series[4], width: 1.5, dash: [4, 4] });
-          // „· 2“ nur an Stufen, die hoch genug für die Schrift sind und nicht am rechten Rand liegen
-          const rise = Math.abs(plot.toPx(0, Y(v0))[1] - plot.toPx(0, Y(v1))[1]);
-          if (rise > 16 && (P() > 0 || k < 4) && (k + 1) * tc < span * 0.97) plot.text((k + 1) * tc, (Y(v0) + Y(v1)) / 2, ctx.t(P() > 0 ? 'times2' : 'half2'), { color: theme.series[4], size: 12, offset: [6, 0], align: 'left', weight: '600' });
-        }
-      }
-      if (p.linear) {
-        // lineares Wachstum gestrichelt und beschriftet (nicht nur über die Farbe erkennbar)
-        plot.fn((x) => Y(lin(x)), { color: theme.series[1], width: 2.5, dash: [9, 5], from: 0, to: span });
-        const tEnd = lin(span) > 0 ? span : Math.max(0, -100 / P()) * 0.85;
-        plot.text(tEnd, Y(lin(tEnd)), ctx.t('linearLabel'), { color: theme.series[1], size: 12, weight: '600', align: 'right', offset: [-6, -10] });
-      }
-      plot.fn((x) => Y(f(x)), { color: theme.series[0], width: 3, from: 0, to: span });
-      // Werte zu ganzzahligen Zeitpunkten (bei langen Zeiträumen nur jeden 5.)
-      const every = span > 15 ? 5 : 1;
-      for (let k = 0; k <= span; k += every) plot.point(k, Y(f(k)), { color: theme.series[0], radius: 3.5 });
-      // aktueller Zeitpunkt
-      plot.segment([t, plot.bounds.yMin], [t, Y(f(t))], { color: theme.series[3], width: 1.5, dash: [4, 4] });
-      plot.point(t, Y(f(t)), { color: theme.series[3], radius: 6 });
-      if (!quiz()) plot.text(t, Y(f(t)), `${big(f(t))} ${unitY()}`, { color: theme.series[3], size: 13, weight: 'bold', offset: [10, -12], align: 'left' });
-      drawChartExtras();
-      plot.end();
-    }
+    });
 
     return {
       update(changed, source) {
+        const first = source === 'init' || source === 'replace';
         if (changed.has('scenario') && source === 'input') {
           const d = DEFAULTS[scenario()];
-          ctx.set({ a: d.a, p: d.p, span: d.span });
+          if (d) ctx.set({ a: d.a, p: d.p, span: d.span });
+          if (scenario() === 'ueben') ctx.set({ nv: '1', ans: '' });
+          if (scenario() === 'art') ctx.set({ sg: '0', sw: false });
+          t = 0;
         }
-        if (changed.has('q') || source === 'init' || source === 'replace') {
-          task = growthTask(p.q, seededRandom(p.q * 7919 + 41));
-          taskState = null;
-        }
-        if (changed.has('ans') && taskState && !taskState.ok) taskState = null;
-        t = Math.min(t, S());
-        fitRange();
+        if (source === 'input' && changed.has('q') && !changed.has('ans')) ctx.set({ ans: '' });
+        if (source === 'input' && changed.has('sn') && !changed.has('sg')) ctx.set({ sg: '0', sw: false });
+        if (first || changed.has('q') || changed.has('nv')) newTask();
+        if (changed.has('ans') && verdict && !verdict.ok) verdict = null;
+        t = Math.min(t, span());
+        syncPlot();
         updateReadouts();
       },
 
@@ -802,52 +512,100 @@ export default defineSimulation({
           const [t2, v2] = pts[pts.length - 1]!;
           const r = fromTwoPoints(t1, v1, t2, v2);
           ctx.set({ a: Math.round(r.a), p: Math.round(r.p) });
-          ctx.announce(tr('twoText', { v1: fmt.num(v1, 1), v2: fmt.num(v2, 1), dt: fmt.num(t2 - t1, 0), b: fmt.num(r.b, 4), a: fmt.num(r.a, 1), p: fmt.num(r.p, 1) }));
-        } else if (id === 'check') {
-          taskState = checkGrowth(task, p.ans);
+          ctx.announce(twoText());
+        } else if (id === 'check') check();
+        else if (id === 'newq') ctx.set({ q: p.q >= 999 ? 1 : p.q + 1, ans: '' });
+        else if (id === 'more') advance();
+        else if (id === 'restart') rewind();
+        else if (id === 'reveal') ctx.set({ sw: true });
+        else if (id === 'next') ctx.set({ sn: p.sn >= SITUATIONS.length ? 1 : p.sn + 1, sg: '0', sw: false });
+        if (id === 'reveal') {
           updateReadouts();
-          const fb = feedback();
-          if (fb) ctx.announce(fb.text);
-          ctx.requestRender();
-        } else if (id === 'newq') {
-          ctx.set({ q: p.q >= 999 ? 1 : p.q + 1, ans: '' });
+          ctx.announce(`${situationOf(p.sn).title[lang]}: ${kindName({ say }, situationOf(p.sn).kind)}`);
         }
       },
 
       tick(dt) {
-        if (t >= S()) t = 0;
-        if (prefersReducedMotion()) {
+        const still = prefersReducedMotion();
+        if (!graphView()) {
+          const m = moving();
+          if (!m) return;
+          held += dt;
+          flap = still ? 0 : Math.min(1, held / 0.9);
+          if (held < 0.9) return;
+          held = 0;
+          flap = 0;
+          if (still) {
+            ctx.set({ [m.key]: m.max });
+            ctx.clock.pause();
+          } else if (!advance()) ctx.clock.pause();
+          return;
+        }
+        const sol = zSol();
+        const end = scenario() === 'zeit' && sol.status === 'ok' ? sol.t : span();
+        if (still) {
           // reduzierte Bewegung: kein Gleiten, sondern Sprünge um ganze Zeitschritte (etwa 10 Sprünge)
           held += dt;
           if (held < 1) return;
           held = 0;
-          const jump = Math.max(1, Math.round(S() / 10));
-          t = Math.min(S(), (Math.floor(t / jump + 1e-9) + 1) * jump);
-        } else t = Math.min(S(), t + (dt * S()) / 10);
-        if (t >= S()) ctx.clock.pause();
+          const jump = Math.max(1, Math.round(end / 10));
+          t = Math.min(end, (Math.floor(t / jump + 1e-9) + 1) * jump);
+        } else t = Math.min(end, t + (dt * Math.max(end, 1)) / 10);
+        if (t >= end) ctx.clock.pause();
         updateReadouts();
       },
 
       resetTime() {
         t = 0;
+        flap = 0;
+        rewind();
+        updateReadouts();
+      },
+
+      hiddenChange() {
         updateReadouts();
       },
 
       render() {
-        const { visual } = layout(surface.width, surface.height);
         surface.begin();
-        const g = surface.g;
-        g.fillStyle = withAlpha(ctx.theme.text, 0.03);
-        roundRect(g, visual.x + 6, visual.y + 6, visual.w - 12, visual.h - 12, 14);
-        g.fill();
-        const inner: Rect = { x: visual.x + 10, y: visual.y + 10, w: visual.w - 20, h: visual.h - 20 };
-        if (scenario() === 'seerosen') drawPond(inner);
-        else if (scenario() === 'zinsen') drawCoins(inner);
-        else if (scenario() === 'zerfall') drawAtoms(inner);
-        else if (scenario() === 'daten') drawData(inner);
-        else if (quiz()) drawTaskCard(inner);
-        else drawTable(inner);
-        drawChart();
+        hits = [];
+        const s = scenario();
+        const narrow = surface.width < 560;
+        const v: View = {
+          g: surface.g,
+          th: ctx.theme,
+          lang,
+          fmt,
+          say,
+          hit: (id, r, label) => hits.push({ id, r, label }),
+          compact: narrow,
+          veiled: veiled(),
+          image: (k) => ctx.images.get(k) ?? null,
+          dpr: surface.dpr,
+        };
+        const full: Rect = { x: 6, y: 6, w: surface.width - 12, h: surface.height - 12 };
+        if (s === 'falten') drawFold(v, full, { n: p.fn, flap });
+        else if (s === 'faktor') drawFactor(v, full, factorState());
+        else if (s === 'art') drawKind(v, full, kindState());
+        else if (s === 'ueben') drawQuiz(v, full, { q: p.q, task, answer: p.ans, verdict, tries, level: Number(p.nv) as 0 | 1 | 2 });
+        else {
+          syncPlot();
+          const { visual } = layout(surface.width, surface.height, s);
+          const st: StageState = { a: p.a, p: p.p, t, span: p.span, linear: p.linear, motion: !prefersReducedMotion() };
+          if (s === 'seerosen') drawPond(v, visual, st);
+          else if (s === 'zinsen') drawCoins(v, visual, st);
+          else if (s === 'zerfall') drawAtoms(v, visual, st);
+          else if (s === 'frei') drawTowers(v, visual, st);
+          else if (s === 'zeit') drawSolve(v, visual, solveState());
+          else drawData(v, visual, { ds: p.ds as DataSetId, a: p.a, p: p.p, measured: say('Messwert', 'measured') });
+          drawChart(plot, v, chartState());
+        }
+        const keys: KeyTarget[] = hits.map((h) => ({ id: h.id, label: h.label, rect: h.r, activate: () => tap(h.id) }));
+        const sig = keys.map((k) => `${k.id}:${k.label}:${Math.round(k.rect!.x)},${Math.round(k.rect!.y)}`).join('|');
+        if (sig !== keySig) {
+          keySig = sig;
+          ctx.setKeyTargets(keys);
+        }
       },
 
       destroy: () => surface.destroy(),

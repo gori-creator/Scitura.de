@@ -4,6 +4,7 @@
  * eines Prismas bzw. Zylinders auf dem Boden: Jede Seitenfläche hinterlässt
  * ihren Abdruck, zusammen ergeben sie den Mantel (Rechteck u × h).
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Pt = readonly [number, number];
 export type BaseId = 'dreieck' | 'neck' | 'kreis';
@@ -197,6 +198,284 @@ export function parseNumber(text: string): number | null {
 
 /** Richtig bei höchstens 0,5 % bzw. 0,051 Abweichung (π ≈ 3,14 und Runden auf eine Stelle sind erlaubt). */
 export function checkSolid(task: SolidTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= Math.max(0.051, 0.005 * task.answer), got };
+}
+
+// ───────────────────────── Besondere Grundflächen ─────────────────────────
+
+export type GroundId = 'trapez' | 'rdreieck' | 'lform' | 'parallel';
+
+export interface GroundDims {
+  /** Breite bzw. Grundseite a */
+  a: number;
+  /** Höhe der Grundfläche */
+  h: number;
+  /** Trapez: zweite parallele Seite c */
+  c: number;
+  /** L-Profil: Dicke d */
+  d: number;
+  /** Parallelogramm: Versatz s */
+  s: number;
+}
+
+export interface Ground {
+  /** Eckpunkte (x nach rechts, y nach oben, ab 0). */
+  pts: Pt[];
+  /** Teilflächen der Zerlegung. */
+  parts: { pts: Pt[]; area: number }[];
+  area: number;
+  perimeter: number;
+  /** wirksame Maße (nach dem Begrenzen) */
+  dims: GroundDims;
+}
+
+export function polygonArea(pts: readonly Pt[]): number {
+  return Math.abs(pts.reduce((s, p, i) => s + (p[0] * pts[(i + 1) % pts.length]![1] - pts[(i + 1) % pts.length]![0] * p[1]) / 2, 0));
+}
+
+export function polygonPerimeter(pts: readonly Pt[]): number {
+  return pts.reduce((s, p, i) => s + Math.hypot(pts[(i + 1) % pts.length]![0] - p[0], pts[(i + 1) % pts.length]![1] - p[1]), 0);
+}
+
+export function ground(kind: GroundId, raw: GroundDims): Ground {
+  const dims = { ...raw, d: Math.max(0.5, Math.min(raw.d, raw.a - 1, raw.h - 1)), s: Math.min(raw.s, raw.a) };
+  const { a, h, c, d, s } = dims;
+  let pts: Pt[];
+  let parts: Pt[][];
+  if (kind === 'trapez') {
+    // a oben, c unten (Kasten, Graben)
+    const x0 = Math.max(0, (c - a) / 2);
+    const x1 = Math.max(0, (a - c) / 2);
+    pts = [
+      [x1, 0],
+      [x1 + c, 0],
+      [x0 + a, h],
+      [x0, h],
+    ];
+    const lo = Math.max(x0, x1);
+    const hi = lo + Math.min(a, c);
+    parts = [
+      [
+        [lo, 0],
+        [hi, 0],
+        [hi, h],
+        [lo, h],
+      ],
+    ];
+    if (a !== c) {
+      const left: Pt[] = c < a ? [[lo, 0], [lo, h], [x0, h]] : [[x1, 0], [lo, 0], [lo, h]];
+      const right: Pt[] = c < a ? [[hi, 0], [x0 + a, h], [hi, h]] : [[hi, 0], [x1 + c, 0], [hi, h]];
+      parts = [left, ...parts, right];
+    }
+  } else if (kind === 'rdreieck') {
+    pts = [
+      [0, 0],
+      [a, 0],
+      [0, h],
+    ];
+    parts = [pts];
+  } else if (kind === 'lform') {
+    pts = [
+      [0, 0],
+      [a, 0],
+      [a, d],
+      [d, d],
+      [d, h],
+      [0, h],
+    ];
+    parts = [
+      [
+        [0, 0],
+        [a, 0],
+        [a, d],
+        [0, d],
+      ],
+      [
+        [0, d],
+        [d, d],
+        [d, h],
+        [0, h],
+      ],
+    ];
+  } else {
+    pts = [
+      [0, 0],
+      [a, 0],
+      [a + s, h],
+      [s, h],
+    ];
+    parts = [
+      [
+        [0, 0],
+        [s, 0],
+        [s, h],
+      ],
+      [
+        [s, 0],
+        [a, 0],
+        [a + s, h],
+        [s, h],
+      ],
+    ];
+  }
+  return { pts, parts: parts.map((p) => ({ pts: p, area: polygonArea(p) })), area: polygonArea(pts), perimeter: polygonPerimeter(pts), dims };
+}
+
+// ───────────────────────── Hohlzylinder ─────────────────────────
+
+export type MaterialId = 'stahl' | 'kupfer' | 'beton' | 'kunststoff';
+
+/** Dichte in g/cm³ */
+export const DENSITY: Record<MaterialId, number> = { stahl: 7.9, kupfer: 8.9, beton: 2.4, kunststoff: 1.4 };
+
+export function tube(ra: number, ri: number, h: number, material: MaterialId) {
+  const inner = Math.max(0, Math.min(ri, ra - 0.5));
+  const volume = Math.PI * (ra * ra - inner * inner) * h;
+  return { ra, ri: inner, h, outer: Math.PI * ra * ra * h, hole: Math.PI * inner * inner * h, volume, density: DENSITY[material], mass: volume * DENSITY[material] };
+}
+
+// ───────────────────────── Dose ─────────────────────────
+
+/** Oberfläche einer Dose mit Volumen V (cm³) und Radius r. */
+export const canSurface = (v: number, r: number): number => 2 * Math.PI * r * r + (2 * v) / r;
+export const canHeight = (v: number, r: number): number => v / (Math.PI * r * r);
+/** Radius mit der kleinsten Oberfläche; dort gilt h = 2r. */
+export const bestRadius = (v: number): number => Math.cbrt(v / (2 * Math.PI));
+
+// ───────────────────────── Füllen ─────────────────────────
+
+export type TankId = 'tonne' | 'aquarium' | 'rinne';
+
+/** Maße in cm: Regentonne (r, h), Aquarium (l, b, h), Rinne (b oben, Tiefe h, Länge l). */
+export const TANKS = {
+  tonne: { r: 30, h: 90, l: 0, b: 0 },
+  aquarium: { r: 0, h: 40, l: 80, b: 35 },
+  rinne: { r: 0, h: 30, l: 150, b: 60 },
+} as const;
+
+/** Fassungsvermögen in cm³. */
+export function tankVolume(id: TankId): number {
+  const t = TANKS[id];
+  if (id === 'tonne') return Math.PI * t.r * t.r * t.h;
+  if (id === 'aquarium') return t.l * t.b * t.h;
+  return (t.b * t.h * t.l) / 2;
+}
+
+/** Füllhöhe in cm beim Anteil f (0 … 1) des Fassungsvermögens. */
+export function fillHeight(id: TankId, f: number): number {
+  const share = Math.max(0, Math.min(1, f));
+  return TANKS[id].h * (id === 'rinne' ? Math.sqrt(share) : share);
+}
+
+// ───────────────────────── Verändern ─────────────────────────
+
+export function cylinderValues(r: number, h: number) {
+  const g = Math.PI * r * r;
+  const mantle = 2 * Math.PI * r * h;
+  return { volume: g * h, mantle, surface: 2 * g + mantle };
+}
+
+export function scaled(r: number, h: number, kr: number, kh: number) {
+  const a = cylinderValues(r, h);
+  const b = cylinderValues(r * kr, h * kh);
+  return { a, b, fv: b.volume / a.volume, fm: b.mantle / a.mantle, fo: b.surface / a.surface };
+}
+
+// ───────────────────────── Netz zum Klappen ─────────────────────────
+
+export type NetId = 'dreieck' | 'rechteck' | 'trapez' | 'neck' | 'kreis';
+
+/** Grundfläche für das Netz (gegen den Uhrzeigersinn, Seite 0 liegt unten), mit exaktem G und u. */
+export function netBase(id: NetId, d: { g: number; hg: number; c: number; r: number; n: number }): { pts: Pt[]; area: number; perimeter: number } {
+  if (id === 'kreis' || id === 'neck') {
+    const n = id === 'kreis' ? 48 : d.n;
+    const pts = Array.from({ length: n }, (_, i) => {
+      const a = -Math.PI / 2 - Math.PI / n + (i * 2 * Math.PI) / n;
+      return [d.r * Math.cos(a), d.r * Math.sin(a)] as Pt;
+    });
+    return id === 'kreis' ? { pts, area: Math.PI * d.r * d.r, perimeter: 2 * Math.PI * d.r } : { pts, area: polygonArea(pts), perimeter: polygonPerimeter(pts) };
+  }
+  const inset = (d.g - d.c) / 2;
+  const pts: Pt[] =
+    id === 'dreieck'
+      ? [
+          [0, 0],
+          [d.g, 0],
+          [d.g / 2, d.hg],
+        ]
+      : id === 'rechteck'
+        ? [
+            [0, 0],
+            [d.g, 0],
+            [d.g, d.hg],
+            [0, d.hg],
+          ]
+        : [
+            [0, 0],
+            [d.g, 0],
+            [d.g - inset, d.hg],
+            [inset, d.hg],
+          ];
+  return { pts, area: polygonArea(pts), perimeter: polygonPerimeter(pts) };
+}
+
+export interface NetFaceSpec {
+  points: Pt[];
+  parent: number;
+  hinge?: [Pt, Pt];
+  angle?: number;
+  kind: 'mantle' | 'base';
+}
+
+/**
+ * Netz eines geraden Prismas der Höhe H über `pts`: Die Mantelflächen liegen als
+ * Streifen entlang x (Seite 0 bleibt liegen), Grund- und Deckfläche hängen an
+ * Seite 0 (y = 0 bzw. y = H).
+ */
+export function netFaces(pts: readonly Pt[], H: number): NetFaceSpec[] {
+  const n = pts.length;
+  const edge = (i: number) => {
+    const a = pts[((i % n) + n) % n]!;
+    const b = pts[(((i + 1) % n) + n) % n]!;
+    return { a, len: Math.hypot(b[0] - a[0], b[1] - a[1]), dir: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+  };
+  const exterior = (i: number) => {
+    let e = edge(i).dir - edge(i - 1).dir;
+    while (e <= 0) e += 2 * Math.PI;
+    while (e > 2 * Math.PI) e -= 2 * Math.PI;
+    return e;
+  };
+  const rect = (x0: number, x1: number): Pt[] => [
+    [x0, 0],
+    [x1, 0],
+    [x1, H],
+    [x0, H],
+  ];
+  const out: NetFaceSpec[] = [{ points: rect(0, edge(0).len), parent: -1, kind: 'mantle' }];
+  const forward = Math.ceil((n - 1) / 2);
+  let x = edge(0).len;
+  for (let k = 1; k <= forward; k++) {
+    const len = edge(k).len;
+    out.push({ points: rect(x, x + len), parent: out.length - 1, hinge: [[x, 0], [x, H]], angle: exterior(k), kind: 'mantle' });
+    x += len;
+  }
+  let left = 0;
+  let parent = 0;
+  for (let m = 1; m < n - forward; m++) {
+    const len = edge(n - m).len;
+    out.push({ points: rect(left - len, left), parent, hinge: [[left, 0], [left, H]], angle: exterior(n - m + 1), kind: 'mantle' });
+    parent = out.length - 1;
+    left -= len;
+  }
+  const first = edge(0);
+  const u = [Math.cos(first.dir), Math.sin(first.dir)] as const;
+  const local = pts.map(([px, py]) => {
+    const dx = px - first.a[0];
+    const dy = py - first.a[1];
+    return [dx * u[0] + dy * u[1], -dx * u[1] + dy * u[0]] as Pt;
+  });
+  out.push({ points: local.map(([a, b]) => [a, -b] as Pt), parent: 0, hinge: [[0, 0], [first.len, 0]], kind: 'base' });
+  out.push({ points: local.map(([a, b]) => [a, H + b] as Pt), parent: 0, hinge: [[0, H], [first.len, H]], kind: 'base' });
+  return out;
 }

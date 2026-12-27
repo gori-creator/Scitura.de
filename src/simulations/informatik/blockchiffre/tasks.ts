@@ -3,7 +3,7 @@
  * Niveau. Die Werte wechseln mit der Aufgabennummer (reproduzierbar); alle
  * Lösungen werden aus den gezeigten Werten berechnet.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { bits16, bits4, encrypt, hex1, hex4, popcount, roundKey, SBOX, SBOX_INV, targetOf } from './model';
 import type { ImageKey } from './tiles';
 
@@ -274,6 +274,7 @@ const PATTERN: Record<Exclude<Format, 'choice'>, [RegExp, number]> = {
 };
 
 export function checkTask(task: Task, input: string): Verdict {
+  input = joinThousands(input, task.answer);
   const s = input.replace(/\s/g, '').toUpperCase();
   if (task.format === 'choice') {
     const i = /^\d$/.test(s) ? Number(s) - 1 : -1;

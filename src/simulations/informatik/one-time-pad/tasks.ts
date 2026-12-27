@@ -4,7 +4,7 @@
  * (reproduzierbar); jede Lösung wird mit der Rechenlogik aus `model.ts`
  * bestimmt.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { bitText, bytesOf, charOf, hex, txt, xorBytes, type Lang, type Txt } from './model';
 
 export const TASK_COUNT = 12;
@@ -342,7 +342,7 @@ export type Verdict = 'ok' | 'wrong' | 'invalid';
 
 /** Prüft eine Eingabe: bei Auswahl die Nummer 1 … 4, sonst die Zahl (auch „1 440“). */
 export function checkTask(task: OtpTask, input: string): Verdict {
-  const s = String(input).replace(/[\s.\u202f\u00a0]/g, '');
+  const s = joinThousands(String(input), task.answer).replace(/[\s.\u202f\u00a0]/g, '');
   if (!/^\d{1,9}$/.test(s)) return 'invalid';
   const v = Number(s);
   if (task.options) {

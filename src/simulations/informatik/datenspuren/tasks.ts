@@ -3,7 +3,7 @@
  * Niveau. Die Werte wechseln mit der Aufgabennummer (reproduzierbar); alle
  * Lösungen werden aus den gezeigten Werten berechnet.
  */
-import { seededRandom } from '../../../sim-core';
+import { joinThousands, seededRandom } from '../../../sim-core';
 import { count } from '../../../sim-core/info';
 import { APPS, SITES, type AppId } from './data';
 import { CITY } from './model';
@@ -304,6 +304,7 @@ export function makeTask(n: number): TraceTask {
 
 /** Antwort prüfen: Nummer der Auswahl (ab 1) oder die Zahl. */
 export function checkTask(task: TraceTask, raw: string): 'ok' | 'wrong' | 'invalid' {
+  raw = joinThousands(raw, task.answer);
   const s = String(raw).replace(/\s/g, '');
   if (!/^\d{1,7}$/.test(s)) return 'invalid';
   const v = Number(s);

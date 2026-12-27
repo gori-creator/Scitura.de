@@ -1,4 +1,5 @@
 /** Rechenlogik „Kreisumfang, Kreisfläche und die Zahl π“. */
+import { joinThousands } from '../../../sim-core';
 
 /**
  * Archimedes: Umfang des einbeschriebenen bzw. umbeschriebenen n-Ecks geteilt
@@ -141,6 +142,6 @@ export function parseNumber(text: string): number | null {
 
 /** Richtig bei höchstens 0,5 % bzw. 0,05 Abweichung – Rechnen mit π ≈ 3,14 und Runden auf eine Nachkommastelle sind erlaubt. */
 export function checkCircleAnswer(task: CircleTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= Math.max(0.051, 0.005 * task.answer), got };
 }
