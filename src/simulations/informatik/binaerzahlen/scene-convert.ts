@@ -330,7 +330,7 @@ export function drawConvert(env: Env, s: ConvScene): void {
   const bottom = H - pad - sentH - 8;
   const tableH = Math.max(40, bottom - y - barH - 6);
   const rows = rowsFor(conv.plan, st.shown, env.lang);
-  drawTable(env, rows, conv.plan.kind === 'same' ? 0 : conv.plan.rows.length, pad, y, leftW, tableH, st.shown - 1, conv.plan, st.done);
+  drawTable(env, rows, conv.plan.rows.length, pad, y, leftW, tableH, st.shown - 1, conv.plan, st.done);
   const by = bottom - barH;
   const accent = bar!.final ? theme.series[2]! : undefined;
   drawPanel(env, pad, by, leftW, barH, accent);
