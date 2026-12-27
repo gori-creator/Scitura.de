@@ -4,6 +4,7 @@
  * eines Prismas bzw. Zylinders auf dem Boden: Jede Seitenfläche hinterlässt
  * ihren Abdruck, zusammen ergeben sie den Mantel (Rechteck u × h).
  */
+import { joinThousands } from '../../../sim-core';
 
 export type Pt = readonly [number, number];
 export type BaseId = 'dreieck' | 'neck' | 'kreis';
@@ -197,6 +198,6 @@ export function parseNumber(text: string): number | null {
 
 /** Richtig bei höchstens 0,5 % bzw. 0,051 Abweichung (π ≈ 3,14 und Runden auf eine Stelle sind erlaubt). */
 export function checkSolid(task: SolidTask, text: string): { ok: boolean; got: number | null } {
-  const got = parseNumber(text);
+  const got = parseNumber(joinThousands(text, task.answer));
   return { ok: got !== null && Math.abs(got - task.answer) <= Math.max(0.051, 0.005 * task.answer), got };
 }
