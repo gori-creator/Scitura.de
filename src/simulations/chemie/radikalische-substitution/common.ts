@@ -2,7 +2,7 @@
  * Gemeinsame Hilfen der Ansichten: Zeichenumgebung, Karten, Gleichungstext,
  * Balken, kleines Diagramm, Tippflächen.
  */
-import { drawCard, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
+import { drawCard, keepTogether, measureSubText, roundRect, subText, withAlpha, type Formatter, type Rect } from '../../../sim-core';
 import { buildMolecule, type AtomColors, type ChemTheme, type Molecule, type MoleculeSpec } from '../../../sim-core/chem';
 /** Zweisprachiger Text (lokal, Simulationen importieren nicht aus i18n). */
 export type Localized = { de: string; en: string };
@@ -70,7 +70,7 @@ export function measure(v: View, s: string, size = 13, weight: number | string =
 
 /** Text umbrechen (Wortgrenzen) – liefert die Zeilen. */
 export function wrap(v: View, s: string, width: number, size = 13, weight: number | string = 400): string[] {
-  const words = s.split(/\s+/);
+  const words = keepTogether(s).split(/[ \n]+/);
   const lines: string[] = [];
   let line = '';
   for (const w of words) {

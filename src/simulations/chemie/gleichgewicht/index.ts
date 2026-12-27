@@ -1,5 +1,5 @@
-import { defineSimulation, drawCard, Plot, prefersReducedMotion, roundRect, Surface, TaskSheet, withAlpha, type Rect } from '../../../sim-core';
-import { drawSphere, labelColorOn, type ChemTheme } from '../../../sim-core/chem';
+import { defineSimulation, drawCard, measureSubText, Plot, prefersReducedMotion, roundRect, subText, Surface, TaskSheet, withAlpha, type Rect, type SubTextStyle } from '../../../sim-core';
+import { drawSphere, labelColorOn, type ChemTheme, drawVessel, mixColor, roundProfile } from '../../../sim-core/chem';
 import {
   BOX_H,
   BOX_W,
@@ -229,8 +229,8 @@ export default defineSimulation({
           const lw = Math.round(w * 0.5);
           return { a: { x: 0, y: 0, w: lw, h: Math.round(h * 0.62) }, b: { x: lw, y: 0, w: w - lw, h: Math.round(h * 0.62) }, c: { x: 0, y: Math.round(h * 0.62), w, h: h - Math.round(h * 0.62) } };
         }
-        const h1 = Math.round(h * 0.4);
-        const h2 = Math.round(h * 0.3);
+        const h1 = Math.round(h * 0.37);
+        const h2 = Math.round(h * 0.26);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       if (m === 'verlauf') {
@@ -246,11 +246,11 @@ export default defineSimulation({
       if (m === 'mwg') {
         if (wide) {
           const lw = Math.round(w * 0.5);
-          const h1 = Math.round(h * 0.6);
+          const h1 = Math.round(h * 0.72);
           return { a: { x: 0, y: 0, w: lw, h: h1 }, b: { x: 0, y: h1, w: lw, h: h - h1 }, c: { x: lw, y: 0, w: w - lw, h } };
         }
-        const h1 = Math.round(h * 0.34);
-        const h2 = Math.round(h * 0.16);
+        const h1 = Math.round(h * 0.33);
+        const h2 = Math.round(h * 0.17);
         return { a: { x: 0, y: 0, w, h: h1 }, b: { x: 0, y: h1, w, h: h2 }, c: { x: 0, y: h1 + h2, w, h: h - h1 - h2 } };
       }
       if (wide) return { a: { x: Math.round(w * 0.56), y: Math.round(h * 0.08), w: Math.round(w * 0.44), h: Math.round(h * 0.6) }, b: { x: 0, y: 0, w: 1, h: 1 }, c: null };
@@ -281,6 +281,29 @@ export default defineSimulation({
     /* Hilfen                                                         */
     /* -------------------------------------------------------------- */
 
+    /** Schrift des Kontexts als Stil für Texte mit Index („K_c“). */
+    function subStyle(): SubTextStyle {
+      const g = surface.g;
+      const m = /^(?:(\d+|bold|normal) )?([\d.]+)px (.+)$/.exec(g.font);
+      return { weight: m?.[1] ?? 400, size: m ? Number(m[2]) : 12, family: m?.[3] ?? th().font, color: String(g.fillStyle), align: g.textAlign, baseline: g.textBaseline };
+    }
+    const textWidth = (t: string): number => {
+      const g = surface.g;
+      if (!t.includes('_')) return g.measureText(t).width;
+      const font = g.font;
+      const w = measureSubText(g, t, subStyle());
+      g.font = font;
+      return w;
+    };
+    /** fillText, das „K_c“ mit tiefgestelltem Index zeichnet. */
+    function put(t: string, x: number, y: number): void {
+      const g = surface.g;
+      if (!t.includes('_')) return g.fillText(t, x, y);
+      const font = g.font;
+      subText(g, t, x, y, subStyle());
+      g.font = font;
+    }
+
     function wrapText(t: string, x: number, y: number, maxW: number, lh: number, bottom = Infinity): number {
       const g = surface.g;
       const lines: string[] = [];
@@ -288,7 +311,7 @@ export default defineSimulation({
         let line = '';
         for (const word of para.split(' ')) {
           const next = line ? `${line} ${word}` : word;
-          if (g.measureText(next).width > maxW && line) {
+          if (textWidth(next) > maxW && line) {
             lines.push(line);
             line = word;
           } else line = next;
@@ -300,10 +323,10 @@ export default defineSimulation({
       for (let i = 0; i < fit; i++) {
         let line = lines[i]!;
         if (i === fit - 1 && fit < lines.length) {
-          while (line.includes(' ') && g.measureText(`${line} …`).width > maxW) line = line.slice(0, line.lastIndexOf(' '));
+          while (line.includes(' ') && textWidth(`${line} …`) > maxW) line = line.slice(0, line.lastIndexOf(' '));
           line += ' …';
         }
-        if (line) g.fillText(line, x, y);
+        if (line) put(line, x, y);
         y += lh;
       }
       return y;
@@ -483,20 +506,25 @@ export default defineSimulation({
         [tx('hin: A + B → C + D', 'forward: A + B → C + D'), rates.f, speciesColor(2)],
         [tx('rück: C + D → A + B', 'back: C + D → A + B'), rates.r, speciesColor(0)],
       ];
+      // Balken unter der Beschriftung: Schrift steht auf dem Kartenhintergrund
+      const barH = Math.max(8, Math.min(wide ? 18 : 12, wide ? (box.h - 90) / 5 : (box.h - 180) / 3));
+      const step = barH + 22;
       rows.forEach(([label, v, col], i) => {
-        const y = box.y + 30 + i * 26;
-        g.fillStyle = withAlpha(col, 0.85);
-        roundRect(g, barX, y, Math.max(2, (barW * v) / maxRate), 18, 4);
-        g.fill();
-        g.font = `700 11px ${t.font}`;
+        const y = box.y + 30 + i * step;
+        g.font = `700 12px ${t.font}`;
         g.fillStyle = t.text;
-        g.textBaseline = 'middle';
-        g.fillText(`${label}: ${num(v, 1)}`, barX + 6, y + 9);
         g.textBaseline = 'top';
+        g.fillText(`${label}: ${num(v, 1)}`, barX, y);
+        g.fillStyle = withAlpha(t.muted, 0.16);
+        roundRect(g, barX, y + 17, barW, barH, 4);
+        g.fill();
+        g.fillStyle = col;
+        roundRect(g, barX, y + 17, Math.max(barH, (barW * v) / maxRate), barH, 4);
+        g.fill();
       });
       // Text
       const tx0 = wide ? barX + barW + 24 : barX;
-      const ty0 = wide ? box.y + 10 : box.y + 86;
+      const ty0 = wide ? box.y + 10 : box.y + 34 + 2 * step;
       const maxW = wide ? box.x + box.w - 14 - tx0 : box.w - 28;
       g.font = `700 12px ${t.font}`;
       g.fillStyle = t.text;
@@ -505,7 +533,7 @@ export default defineSimulation({
       g.font = `600 12px ${t.font}`;
       g.fillStyle = t.series[0]!;
       y = wrapText(`Q = (C · D) / (A · B) = ${Number.isFinite(Qn) ? num(Qn, 2) : '∞'}   ·   pf / pr = ${num(p.pf / p.pr, 2)}`, tx0, y + 2, maxW, 16);
-      g.font = `500 11px ${t.font}`;
+      g.font = `500 12px ${t.font}`;
       g.fillStyle = t.muted;
       const settled = parts.time > 15 && Math.abs(rates.f - rates.r) <= 0.25 * Math.max(rates.f, rates.r, 1);
       wrapText(
@@ -518,7 +546,7 @@ export default defineSimulation({
         tx0,
         y + 4,
         maxW,
-        14,
+        16,
       );
       g.restore();
     }
@@ -549,33 +577,26 @@ export default defineSimulation({
       const cylH = Math.min(r.h - 70, 220);
       const cylW = Math.min(70, r.w * 0.16);
       const base = r.y + 40 + cylH;
-      const centers = [r.x + r.w * 0.3, r.x + r.w * 0.7];
+      const centers = [r.x + r.w * 0.27, r.x + r.w * 0.76];
       const vols = [siphon.vA, siphon.vB];
       const tubes = [p.da, p.db];
       const last = siphon.history[siphon.history.length - 1]!;
-      const water = withAlpha(t.series[0]!, t.dark ? 0.45 : 0.35);
       ['A', 'B'].forEach((name, i) => {
         const cx = centers[i]!;
         const x0 = cx - cylW / 2;
-        // Wasser
         const hW = (vols[i]! / V_TOTAL) * cylH * 0.92;
-        g.fillStyle = water;
-        g.fillRect(x0 + 2, base - hW, cylW - 4, hW);
-        // Glas
-        g.strokeStyle = withAlpha(t.text, 0.6);
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(x0, base - cylH);
-        g.lineTo(x0, base);
-        g.lineTo(x0 + cylW, base);
-        g.lineTo(x0 + cylW, base - cylH);
-        g.stroke();
-        g.fillStyle = withAlpha(t.text, 0.5);
-        g.fillRect(x0 - 10, base, cylW + 20, 4);
+        const liquid = mixColor(t.series[0]!, t.bg, 0.45);
+        // Standfuß
+        g.fillStyle = withAlpha(t.muted, 0.75);
+        roundRect(g, x0 - 10, base, cylW + 20, 6, 3);
+        g.fill();
+        // Glaszylinder mit Wasser
+        const profile = roundProfile([[0, 0], [cylW / 2, 0], [cylW / 2, cylH]], 6);
+        drawVessel(g, profile, { x: cx, y: base, theme: t, fillHeight: hW, liquid, shadow: false });
         // Skala
-        g.strokeStyle = withAlpha(t.muted, 0.7);
+        g.strokeStyle = withAlpha(t.text, 0.55);
         g.lineWidth = 1;
-        g.font = `600 9px ${t.font}`;
+        g.font = `600 11px ${t.font}`;
         g.fillStyle = t.muted;
         g.textAlign = 'right';
         g.textBaseline = 'middle';
@@ -585,29 +606,28 @@ export default defineSimulation({
           g.moveTo(x0, y);
           g.lineTo(x0 + 8, y);
           g.stroke();
-          if (i === 0) g.fillText(String(v), x0 - 4, y);
+          if (i === 0) g.fillText(String(v), x0 - 5, y);
         }
-        // Rohr (Breite nach Durchmesser)
-        const tw = Math.max(3, (tubes[i]! / CYL_D) * (cylW - 4));
+        // Glasrohr (Breite nach Durchmesser)
+        const tw = Math.max(4, (tubes[i]! / CYL_D) * (cylW - 4));
         const tx0 = cx + cylW * 0.12;
-        g.fillStyle = withAlpha(t.text, 0.08);
-        g.fillRect(tx0, base - cylH - 18, tw, cylH + 16);
-        g.fillStyle = water;
-        g.fillRect(tx0, base - hW, tw, hW - 2);
-        g.strokeStyle = withAlpha(t.text, 0.75);
-        g.lineWidth = 1.5;
-        g.strokeRect(tx0, base - cylH - 18, tw, cylH + 16);
+        drawVessel(g, [[tw / 2, 0], [tw / 2, cylH + 16]], { x: tx0 + tw / 2, y: base - 2, theme: t, fillHeight: Math.max(0, hW - 2), liquid, shadow: false, rim: false });
+        g.strokeStyle = withAlpha(t.text, 0.6);
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.ellipse(tx0 + tw / 2, base - cylH - 18, tw / 2, 2, 0, 0, Math.PI * 2);
+        g.stroke();
         // Beschriftung
         g.font = `700 13px ${t.font}`;
         g.fillStyle = t.text;
         g.textAlign = 'center';
         g.textBaseline = 'top';
-        g.fillText(`${name}: ${num(vols[i]!, 1)} mL`, cx, base + 8);
+        g.fillText(`${name}: ${num(vols[i]!, 1)}\u00a0mL`, cx, base + 10);
       });
       // Umfüllpfeile der letzten Runde
       if (siphon.round > 0) {
         const y1 = r.y + 30;
-        g.font = `700 11px ${t.font}`;
+        g.font = `700 12px ${t.font}`;
         g.textAlign = 'center';
         g.textBaseline = 'bottom';
         g.fillStyle = t.series[2]!;
@@ -1022,16 +1042,16 @@ export default defineSimulation({
       const pad = 22;
       const x0 = r.x + pad;
       const x1 = r.x + r.w - pad;
-      const y = r.y + r.h * 0.55;
+      const y = r.y + Math.min(r.h * 0.6, r.h - 48);
       const X = (v: number) => x0 + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (x1 - x0);
       g.save();
       g.font = `700 12px ${t.font}`;
       g.fillStyle = t.text;
       g.textAlign = 'left';
       g.textBaseline = 'top';
-      g.fillText(tx('Reaktionsquotient Q am Start und K_c (log. Skala)', 'Reaction quotient Q at the start and K_c (log scale)'), r.x + 14, r.y + 6);
+      put(tx('Reaktionsquotient Q am Start und K_c (log. Skala)', 'Reaction quotient Q at the start and K_c (log scale)'), r.x + 14, r.y + 6);
       g.strokeStyle = t.axis;
-      g.lineWidth = 2;
+      g.lineWidth = 3;
       g.beginPath();
       g.moveTo(x0, y);
       g.lineTo(x1, y);
@@ -1039,24 +1059,25 @@ export default defineSimulation({
       // K
       g.fillStyle = t.series[0]!;
       g.beginPath();
-      g.moveTo(X(lk), y - 9);
-      g.lineTo(X(lk) + 7, y);
-      g.lineTo(X(lk), y + 9);
-      g.lineTo(X(lk) - 7, y);
+      g.moveTo(X(lk), y - 12);
+      g.lineTo(X(lk) + 10, y);
+      g.lineTo(X(lk), y + 12);
+      g.lineTo(X(lk) - 10, y);
       g.closePath();
       g.fill();
-      g.font = `700 11px ${t.font}`;
+      g.font = `700 13px ${t.font}`;
       g.textAlign = 'center';
       g.textBaseline = 'top';
-      g.fillText(`K_c = ${sig(k, 3)}`, X(lk), y + 12);
+      put(`K_c = ${sig(k, 3)}`, X(lk), y + 13);
       // Q
       const qLabel = Number.isFinite(st.Q) ? (st.Q === 0 ? 'Q = 0' : `Q = ${sig(st.Q, 3)}`) : 'Q = ∞';
       g.fillStyle = t.series[4]!;
       g.beginPath();
-      g.arc(X(lq), y, 6, 0, Math.PI * 2);
+      g.arc(X(lq), y, 8, 0, Math.PI * 2);
       g.fill();
-      g.textBaseline = 'bottom';
-      g.fillText(qLabel, X(lq), y - 10);
+      // Q-Wert unter der Achse (Pfeil oben, Überschrift darüber); bei Q = K oben, sonst läge er auf K_c
+      g.textBaseline = st.dir !== 0 ? 'top' : 'bottom';
+      g.fillText(qLabel, X(lq), st.dir !== 0 ? y + 13 : y - 14);
       if (st.dir !== 0) {
         const a = X(lq) + st.dir * 12;
         const b = X(lk) - st.dir * 12;
@@ -1076,11 +1097,11 @@ export default defineSimulation({
           g.fill();
         }
       }
-      g.font = `600 11px ${t.font}`;
+      g.font = `600 12px ${t.font}`;
       g.fillStyle = t.muted;
       g.textAlign = 'left';
       g.textBaseline = 'bottom';
-      g.fillText(
+      put(
         st.dir > 0 ? tx('Q < K: Reaktion läuft nach rechts', 'Q < K: reaction runs to the right') : st.dir < 0 ? tx('Q > K: Reaktion läuft nach links', 'Q > K: reaction runs to the left') : tx('Q = K: schon im Gleichgewicht', 'Q = K: already at equilibrium'),
         r.x + 14,
         r.y + r.h - 4,
@@ -1138,7 +1159,7 @@ export default defineSimulation({
           g.fillText(fits ? lab : `c${'₁₂₃₄'[i]}`, w.x + cw * (i + 1), y + (stagger && i % 2 === 1 ? 13 : 0));
         });
         g.fillStyle = t.muted;
-        g.fillText('K_c', w.x + cw * (sp.length + 1), y);
+        put('K_c', w.x + cw * (sp.length + 1), y);
         y += stagger ? 29 : 16;
         g.font = `600 10.5px ${t.font}`;
         if (!experiments.length) {

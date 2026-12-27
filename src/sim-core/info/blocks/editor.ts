@@ -314,6 +314,9 @@ export class BlockEditor {
     roundRect(g, pal.x, pal.y, pal.w, pal.h, 10);
     g.fillStyle = withAlpha(theme.grid, theme.dark ? 0.25 : 0.35);
     g.fill();
+    // etwas Luft, damit die Rahmen der Knöpfe am Rand nicht angeschnitten werden
+    g.beginPath();
+    roundRect(g, pal.x - 2, pal.y - 2, pal.w + 4, pal.h + 4, 10);
     g.clip();
     if (this.geo.compact) {
       let y = pal.y;
@@ -582,10 +585,13 @@ export class BlockEditor {
     g.fillStyle = color;
     roundRect(g, x, y - 2, Math.min(w, 220), 4, 2);
     g.fill();
-    g.font = `700 14px ${theme.font}`;
-    g.textAlign = 'right';
-    g.textBaseline = 'middle';
-    g.fillText('▸', x - 1, y);
+    // Pfeil im Zwischenraum, nie außerhalb der Programmfläche
+    g.beginPath();
+    g.moveTo(x - 2, y - 6);
+    g.lineTo(x + 7, y);
+    g.lineTo(x - 2, y + 6);
+    g.closePath();
+    g.fill();
   }
 
   /** Text eines Blocks mit antippbaren Feldern. */

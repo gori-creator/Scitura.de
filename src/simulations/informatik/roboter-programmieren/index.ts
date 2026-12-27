@@ -93,7 +93,7 @@ export default defineSimulation({
       max: 3,
       step: 1,
       default: 1,
-      help: L('Ab Level 5 gibt es mehrere Welten. Gelöst ist ein Level erst, wenn das Programm in jeder Welt klappt.', 'From level 5 on there are several worlds. A level is solved only when the program works in every world.'),
+      help: L('In vielen Leveln ab Level 5 gibt es mehrere Welten. Gelöst ist ein Level erst, wenn das Programm in jeder Welt klappt.', 'Many levels from level 5 on have several worlds. A level is solved only when the program works in every world.'),
       visibleIf: (v) => visibleRun(v) && multiWorld(v),
     },
     {
@@ -225,12 +225,13 @@ export default defineSimulation({
           : L('Antwort antippen oder Nummer bzw. Zahl eingeben, dann „Prüfen“.', 'Tap an answer or enter its number or the figure, then “Check”.'),
   readouts: [
     { key: 'info', label: L('Gerade', 'Now') },
-    { key: 'blocks', label: L('Blöcke im Programm', 'Blocks in the program') },
+    { key: 'blocks', label: L('Blöcke im Programm', 'Blocks in the program'), spoiler: true },
     {
       key: 'cmds',
       label: L('Ausgeführte Roboterbefehle', 'Robot commands executed'),
+      spoiler: true,
     },
-    { key: 'conds', label: L('Geprüfte Bedingungen', 'Conditions checked') },
+    { key: 'conds', label: L('Geprüfte Bedingungen', 'Conditions checked'), spoiler: true },
   ],
   presets: [
     {
