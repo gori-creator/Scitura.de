@@ -1,6 +1,13 @@
 /** Antworten mit Tausendertrennung gelten in allen Aufgaben (`joinThousands`). */
 import { describe, expect, it } from 'vitest';
 import { joinThousands, seededRandom } from '../src/sim-core';
+import { checkGrowth } from '../src/simulations/mathematik/exponentielles-wachstum/model';
+import { checkGalton } from '../src/simulations/mathematik/galtonbrett/model';
+import { checkCircleAnswer } from '../src/simulations/mathematik/kreiszahl-pi/model';
+import { checkDrill } from '../src/simulations/mathematik/potenzgesetze/model';
+import { checkSolid } from '../src/simulations/mathematik/prisma-zylinder/model';
+import { checkAnswer } from '../src/simulations/mathematik/pythagoras/model';
+import { checkCuboid } from '../src/simulations/mathematik/quader-volumen/model';
 
 describe('joinThousands', () => {
   it.each([
@@ -67,4 +74,23 @@ describe('jede Lösung ab 1000 darf in der Schreibweise der Sprache getippt werd
     expect([...bad]).toEqual([]);
     expect(seen).toBeGreaterThan(800);
   }, 180000);
+});
+
+describe('Mathe-Simulationen mit eigener Prüffunktion', () => {
+  const list: [string, (t: never, s: string) => unknown][] = [
+    ['checkGrowth', checkGrowth],
+    ['checkGalton', checkGalton],
+    ['checkCircleAnswer', checkCircleAnswer],
+    ['checkDrill', checkDrill],
+    ['checkSolid', checkSolid],
+    ['checkAnswer', checkAnswer],
+    ['checkCuboid', checkCuboid],
+  ];
+  const right = (r: unknown) => r === true || (r as { ok?: boolean } | null)?.ok === true;
+  it.each(list)('%s: 12.500 richtig, 1.250 bei der Lösung 1,25 weiter richtig', (name, check) => {
+    for (const s of ['12500', '12.500', '12 500']) expect(right(check({ answer: 12500 } as never, s))).toBe(true);
+    expect(right(check({ answer: 12500 } as never, '12.900'))).toBe(false);
+    // Quader: nur ganze Zahlen als Lösung, dort ist der Punkt immer eine Tausendertrennung
+    if (name !== 'checkCuboid') expect(right(check({ answer: 1.25 } as never, '1.250'))).toBe(true);
+  });
 });
