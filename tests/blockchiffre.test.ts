@@ -316,10 +316,10 @@ describe('Meldungen', () => {
       for (const mode of ['ecb', 'cbc', 'ctr'] as const) for (const tamper of [0, 5]) out.push(modeMessage(v, modes({ mode, tamper })).text);
       for (let which = 1; which <= MYTHS; which++) out.push(mythMessage(v, { which, hidden: false }).text);
       for (const bits of m.KEY_LENGTHS) out.push(keyMessage(v, { bits, speed: 9, hidden: false }).text);
-      out.push(avalancheMessage(v, { block: 1, key: 2, rounds: 1, bit: 3, where: 'text', hidden: false }).text);
+      out.push(avalancheMessage(v, { block: 1, key: 2, rounds: 1, bit: 3, where: 'text', hidden: false, notice: '' }).text);
       for (const s of out) expect(s).not.toMatch(/[{}]|undefined|NaN/);
     }
-    expect(avalancheMessage(tv(), { block: 1, key: 2, rounds: 1, bit: 3, where: 'text', hidden: false }).text).toContain('1 Runde:');
+    expect(avalancheMessage(tv(), { block: 1, key: 2, rounds: 1, bit: 3, where: 'text', hidden: false, notice: '' }).text).toContain('1 Runde:');
     expect(modeMessage(tv(), modes({ mode: 'ctr', tamper: 5 })).text).toContain('1 Bit in 1 Block.');
   });
 
@@ -329,7 +329,7 @@ describe('Meldungen', () => {
     const last = stepsOf(round()).length - 1;
     expect(roundMessage(v, round({ at: last, hidden: true })).text).not.toContain(result);
     expect(roundMessage(v, round({ at: last })).text).toContain(result);
-    expect(avalancheMessage(v, { block: 1, key: 2, rounds: 4, bit: 3, where: 'text', hidden: true }).text).toBe(v.tr('aHidden'));
+    expect(avalancheMessage(v, { block: 1, key: 2, rounds: 4, bit: 3, where: 'text', hidden: true, notice: '' }).text).toBe(v.tr('aHidden'));
     expect(mixMessage(v, mix({ hidden: true })).text).toBe(v.tr('guess'));
     expect(modeMessage(v, modes({ hidden: true })).text).toBe(v.tr('bHidden'));
     expect(keyMessage(v, { bits: 56, speed: 9, hidden: true }).text).not.toContain('Tage');
